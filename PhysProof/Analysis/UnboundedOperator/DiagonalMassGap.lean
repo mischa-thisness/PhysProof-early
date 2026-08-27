@@ -279,11 +279,12 @@ theorem diagGapOperator_representsC_raw (b : HilbertBasis ι ℂ H)
     **Honesty note (s719), CLOSED s727, STRUCTURAL since s771.** The s719
     note observed that `SpectralMeasure` carried no compatibility law
     between `pvm` and `T`; s727 proved the law for this pair as an
-    external theorem (`diagGapOperator_represents`,
-    `DiagonalRepresents.lean` — measurable grade); s771 (executing
-    approved prop-2026-07-27-001) moved the law INTO the structure as the
-    clamp-grade `represents` field, so this packaging now *carries* its
-    certificate: `diagGapOperator_representsC_raw` above. The earlier
+    external measurable-grade theorem (`diagGapOperator_represents`,
+    `DiagonalRepresents.lean` — deleted s888 with the measurable bloc,
+    prop-2026-08-12-009); s771 (executing approved prop-2026-07-27-001)
+    moved the law INTO the structure as the clamp-grade `represents`
+    field, so this packaging now *carries* its certificate:
+    `diagGapOperator_representsC_raw` above. The earlier
     partial evidence remains as the working calculus:
     `diagPVM_singleton_repr` (s717 — `E({r})` is the `r`-eigenprojection)
     and `integralBoundedContinuous_diagPVM` (s718 — `∫f dE` recovers

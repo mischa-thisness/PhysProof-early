@@ -1,17 +1,30 @@
 /-
 Copyright (c) 2026 PhysProof. Released under Apache 2.0.
 
-# The diagonal PVM Represents the maximal diagonal operator (s726)
+# The diagonal PVM RepresentsC the maximal diagonal operator (s726 → s732 → s888)
 
 The bridge the s725 journal named as the Berry–Keating carry's honest
-replacement, and the brick its prediction expected to return as a "named
-interface gap": for a real symbol `lam : ℕ → ℝ` and the standard Hilbert
+replacement: for a real symbol `lam : ℕ → ℝ` and the standard Hilbert
 basis of `ℓ²(ℕ, ℂ)`, the s717 constructive diagonal PVM `diagPVM` satisfies
-the repository's `SpectralMeasure.Represents` predicate for the maximal
-diagonal operator `diagOpMax lam` (s596):
+the repository's clamp-grade representation predicate `PVMRepresentsC` for
+the maximal diagonal operator `diagOpMax lam` (s596):
 
-    Represents  =  domain equality  ∧  weak-form agreement
-    D(diagOpMax lam) = D(∫ λ d(diagPVM))   and   ⟪T x, y⟫ = ⟪(∫ λ dE) x, y⟫.
+    RepresentsC  =  domain equality  ∧  weak-form agreement
+    D(diagOpMax lam) = D(∫ λ d(diagPVM))   and   ⟪T x, y⟫ = ⟪(∫ λ dE) x, y⟫
+
+with the integral the AXIOM-FREE `clampedIntegralUnbounded` (s731).
+
+**s888 (prop-2026-08-12-009, the predicate swap):** the measurable-grade
+half of this file — the s726 `PVMRepresents` instance
+(`diagPVM_represents_diagOpMax`), the bounded instance
+(`diagGapOperator_represents`), and their truncation-symbol support bloc —
+was DELETED. The measurable statements carried the two kernel-refuted PVM
+axioms (`weighted_stepFun_L2_convergence`,
+`integralBounded_indicatorBdd_tendsto_axiom`) in their TYPES, their
+clamp-grade successors had superseded every consumer, and a finished
+template is not a dependency (s828). The historical narrative below the
+fold describes the s726 construction; the code that remains is the
+clamp-grade half.
 
 The interface gap the s725 prediction expected is real but closable in one
 pass, because each of its three legs reduces to machinery the s717/s718 arc
@@ -73,8 +86,8 @@ phase: 1
 difficulty: hard
 blocks:
 blockedBy:
-desc: Proves the constructive diagonal PVM satisfies SpectralMeasure.Represents for the maximal diagonal operator diagOpMax (diagPVM_represents_diagOpMax) — domain equality plus strong-form value agreement — and its clamp-calculus mirror RepresentsC (diagPVM_representsC_diagOpMax, s732), plus the bounded instance diagGapOperator_represents.
-relevance: The first Represents instance in the repository produced by construction rather than by spectral_theorem_axiom — it removed that axiom from the Berry-Keating closure in Targets/RiemannHypothesis.lean. Domain equality is a Parseval argument (truncated integrals norm-bounded iff lam·x ∈ ℓ²); value agreement kills the truncation deficit with the s717 vanishing-tail lemma. The s732 clamp mirror carries NO PVM Mathlib-debt axiom at all (certified in PVMIntegrationAxiomAudit.lean), where the measurable instance statement-inherits two.
+desc: Proves the constructive diagonal PVM satisfies the clamp-grade representation predicate PVMRepresentsC for the maximal diagonal operator diagOpMax (diagPVM_representsC_diagOpMax, s732) — domain equality plus strong-form value agreement over the axiom-free clampedIntegralUnbounded — and packages it as the certified SpectralMeasure diagOpMaxSpectralMeasure. The measurable-grade instances were deleted s888 (prop-2026-08-12-009): their statements carried the two kernel-refuted PVM axioms and their clamp successors had superseded every consumer.
+relevance: The first representation instance in the repository produced by construction rather than by spectral_theorem_axiom — it removed that axiom from the Berry-Keating closure in Targets/RiemannHypothesis.lean. Domain equality is a Parseval argument (clamped integrals norm-bounded iff lam·x ∈ ℓ²); value agreement kills the clamp deficit with the s717 vanishing-tail lemma. The clamp instance carries NO PVM Mathlib-debt axiom at all (certified in PVMIntegrationAxiomAudit.lean).
 ref: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean, PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean, PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean, PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean
 integrity: 100
 findings: 0
@@ -84,16 +97,14 @@ links:
   - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII-VIII | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
   - Westerbaan 2020: The Functional Calculus Approach to the Spectral Theorem | https://arxiv.org/abs/2003.06130 | paper
 ---
-# The diagonal PVM Represents the maximal diagonal operator
+# The diagonal PVM RepresentsC the maximal diagonal operator
 
-`T = ∫ λ dE` as a theorem for the diagonal model (s726, clamp mirror s732): the s717
-constructive `diagPVM` represents `diagOpMax lam` under both the measurable `Represents`
-predicate and the axiom-free-calculus `RepresentsC`. Sorry-free; declares no axiom. Honest
-accounting: the measurable instance statement-inherits the two PVM Mathlib-debt axioms
-(they ride the definition of `integralUnbounded`, not the proof), and self-adjointness
-witnesses may carry the Nelson analytic-vector axiom; the `RepresentsC` instance is
-certified free of both PVM axioms. Diagonal (Hilbert-basis) model only — not the
-general spectral theorem.
+`T = ∫ λ dE` as a theorem for the diagonal model (s726 construction, clamp calculus
+s732, measurable half deleted s888 per prop-2026-08-12-009): the s717 constructive
+`diagPVM` represents `diagOpMax lam` under the axiom-free clamp-grade predicate
+`PVMRepresentsC`. Sorry-free; declares no axiom; the instance is certified free of
+both kernel-refuted PVM axioms (`PVMIntegrationAxiomAudit.lean`). Diagonal
+(Hilbert-basis) model only — not the general spectral theorem.
 -/
 /- PLAIN
 An amplifier boosts channel k by a fixed factor, with no upper limit. The file proves you can rebuild this unlimited machine exactly from volume-capped copies assembled out of its own label filters: as the cap grows, both the set of signals safe to feed in and the outputs converge to the original — the machine literally equals the assembly of its own **spectral measure**.
@@ -150,98 +161,6 @@ lemma diagOnBasis_std_apply (c : ℕ → ℂ) (M : ℝ) (hM : ∀ k, ‖c k‖ �
     diagOnBasis stdHilbertBasis c M hM x
       = mulLp (E := fun _ : ℕ => ℂ) c M hM x := rfl
 
-/-! ### The truncation symbol `truncFun idℂ N` -/
-
-/-- The truncation of the identity symbol in closed form: keep `t` on
-`|t| ≤ N`, zero outside. -/
-lemma truncFun_idC_eq (N : ℕ) (t : ℝ) :
-    truncFun idℂ N t = if |t| ≤ (N : ℝ) then (t : ℂ) else 0 := by
-  unfold truncFun idℂ
-  rw [Complex.norm_real, Real.norm_eq_abs]
-
-lemma norm_truncFun_idC_le (N : ℕ) (t : ℝ) :
-    ‖truncFun idℂ N t‖ ≤ (N : ℝ) := by
-  rw [truncFun_idC_eq]
-  split_ifs with h
-  · rwa [Complex.norm_real, Real.norm_eq_abs]
-  · simpa using (Nat.cast_nonneg N : (0 : ℝ) ≤ N) -- ‖0‖ = 0 ≤ N
-
-lemma norm_truncFun_idC_le_abs (N : ℕ) (t : ℝ) :
-    ‖truncFun idℂ N t‖ ≤ |t| := by
-  rw [truncFun_idC_eq]
-  split_ifs with h
-  · rw [Complex.norm_real, Real.norm_eq_abs]
-  · simpa using abs_nonneg t
-
-lemma truncFun_idC_of_abs_le {N : ℕ} {t : ℝ} (h : |t| ≤ (N : ℝ)) :
-    truncFun idℂ N t = (t : ℂ) := by
-  rw [truncFun_idC_eq, if_pos h]
-
-lemma truncFun_idC_of_lt {N : ℕ} {t : ℝ} (h : (N : ℝ) < |t|) :
-    truncFun idℂ N t = 0 := by
-  rw [truncFun_idC_eq, if_neg (not_le.mpr h)]
-
-/-- **Pointwise dyadic sampling converges for the truncation symbol at
-EVERY real point** — continuity handles `|t| ≠ N` (the symbol is locally
-`ofReal` or locally `0`), and exact integer sampling
-(`tendsto_stepScalar_intCast`) handles the two discontinuities `t = ±N`.
-This is the hypothesis form the s726 pointwise tie consumes; no assumption
-on where the eigenvalues sit. -/
-lemma tendsto_stepScalar_truncFun_idC (N : ℕ) (t : ℝ) :
-    Tendsto (fun n => stepScalar (truncFun idℂ N) n t) atTop
-      (nhds (truncFun idℂ N t)) := by
-  rcases lt_trichotomy |t| (N : ℝ) with hlt | heq | hgt
-  · -- interior of the cut: locally equal to `ofReal`, continuous
-    have hopen : IsOpen {s : ℝ | |s| < (N : ℝ)} :=
-      isOpen_lt continuous_abs continuous_const
-    have hev : (fun s : ℝ => truncFun idℂ N s) =ᶠ[nhds t]
-        (fun s : ℝ => (s : ℂ)) := by
-      filter_upwards [hopen.mem_nhds hlt] with s hs
-      exact truncFun_idC_of_abs_le (le_of_lt hs)
-    have hct : ContinuousAt (truncFun idℂ N) t :=
-      ContinuousAt.congr Complex.continuous_ofReal.continuousAt hev.symm
-    exact tendsto_stepScalar _ hct
-  · -- the cut itself: t = ±N, an integer — exact dyadic sampling
-    rcases (abs_eq (Nat.cast_nonneg N)).mp heq with rfl | rfl
-    · simpa using tendsto_stepScalar_intCast (truncFun idℂ N) (N : ℤ)
-    · simpa using tendsto_stepScalar_intCast (truncFun idℂ N) (-(N : ℤ))
-  · -- outside the cut: locally zero, continuous
-    have hopen : IsOpen {s : ℝ | (N : ℝ) < |s|} :=
-      isOpen_lt continuous_const continuous_abs
-    have hev : (fun s : ℝ => truncFun idℂ N s) =ᶠ[nhds t]
-        (fun _ : ℝ => (0 : ℂ)) := by
-      filter_upwards [hopen.mem_nhds hgt] with s hs
-      exact truncFun_idC_of_lt hs
-    have hct : ContinuousAt (truncFun idℂ N) t :=
-      ContinuousAt.congr continuousAt_const hev.symm
-    exact tendsto_stepScalar _ hct
-
-/-! ### The truncated integrals of the diagonal PVM, evaluated -/
-
-/-- **The truncated integral of the diagonal PVM IS the truncated diagonal
-operator, over ANY Hilbert basis**:
-`∫ (truncFun idℂ N) d(diagPVM b lam) = diagOnBasis b (truncFun idℂ N ∘ lam)`.
-The s726 pointwise tie applied to the truncation symbol; the two bound
-witnesses agree by proof irrelevance. -/
-lemma integralBounded_truncFun_idC_diagPVM' {ι : Type*} [Nonempty ι]
-    {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace ℂ H']
-    [CompleteSpace H'] (b : HilbertBasis ι ℂ H') (lam : ι → ℝ) (N : ℕ) :
-    integralBounded (diagPVM b lam) (truncFun idℂ N)
-        (truncFun_bdd idℂ N) (truncFun_measurable idℂ N idℂ_measurable)
-      = diagOnBasis b (fun i => truncFun idℂ N (lam i)) (N : ℝ)
-          (fun i => norm_truncFun_idC_le N (lam i)) :=
-  integralBounded_diagPVM_of_pointwise b lam (truncFun idℂ N)
-    (N : ℝ) (norm_truncFun_idC_le N) (truncFun_measurable idℂ N idℂ_measurable)
-    (fun i => tendsto_stepScalar_truncFun_idC N (lam i))
-
-/-- The standard-basis instance of the truncated-integral evaluation (the
-form the maximal-domain legs below consume). -/
-lemma integralBounded_truncFun_idC_diagPVM (lam : ℕ → ℝ) (N : ℕ) :
-    integralBounded (diagPVM stdHilbertBasis lam) (truncFun idℂ N)
-        (truncFun_bdd idℂ N) (truncFun_measurable idℂ N idℂ_measurable)
-      = diagOnBasis stdHilbertBasis (fun k => truncFun idℂ N (lam k)) (N : ℝ)
-          (fun k => norm_truncFun_idC_le N (lam k)) :=
-  integralBounded_truncFun_idC_diagPVM' stdHilbertBasis lam N
 
 /-! ### Parseval bookkeeping on `ℓ²(ℕ, ℂ)` -/
 
@@ -265,194 +184,16 @@ private lemma maxImage_eq_toFun (lam : ℕ → ℝ) (x : DiagH)
   funext k
   rfl
 
-/-! ### Domain equality -/
 
-/-- **The `integralUnbounded` domain of the diagonal PVM is the maximal
-domain** — the two notions of "where `∫ λ dE` makes sense" coincide:
-truncated integrals stay norm-bounded at `x` iff `(lam k · x k)ₖ ∈ ℓ²`. -/
-theorem diagOpMax_domain_eq_integralUnbounded_domain (lam : ℕ → ℝ) :
-    (((diagOpMax lam).domain : Submodule ℂ DiagH) : Set DiagH)
-      = (((integralUnbounded (diagPVM stdHilbertBasis lam) idℂ
-            idℂ_measurable).domain : Submodule ℂ DiagH) : Set DiagH) := by
-  ext x
-  simp only [SetLike.mem_coe]
-  rw [mem_integralUnbounded_domain_iff]
-  constructor
-  · -- maximal domain ⟹ truncated integrals bounded by ‖maxImage‖
-    intro hx
-    have hxm : Memℓp (fun k => (lam k : ℂ) * (x : ∀ _ : ℕ, ℂ) k) 2 :=
-      (mem_maxDomain lam).mp hx
-    set y₀ : DiagH := maxImage lam x hx with hy₀
-    refine ⟨‖y₀‖, ?_⟩
-    rintro r ⟨N, rfl⟩
-    dsimp only
-    -- the truncated integral is the truncated diagonal = mulLp
-    rw [integralBounded_truncFun_idC_diagPVM lam N, diagOnBasis_std_apply]
-    -- compare squared Parseval masses termwise
-    have hmass_trunc := lp.hasSum_norm h2R
-      (mulLp (E := fun _ : ℕ => ℂ) (fun k => truncFun idℂ N (lam k)) (N : ℝ)
-        (fun k => norm_truncFun_idC_le N (lam k)) x)
-    have hmass_max := lp.hasSum_norm h2R y₀
-    have hterm : ∀ k,
-        ‖(mulLp (E := fun _ : ℕ => ℂ) (fun k => truncFun idℂ N (lam k)) (N : ℝ)
-            (fun k => norm_truncFun_idC_le N (lam k)) x : ∀ _ : ℕ, ℂ) k‖
-            ^ (2 : ℝ≥0∞).toReal
-          ≤ ‖(y₀ : ∀ _ : ℕ, ℂ) k‖ ^ (2 : ℝ≥0∞).toReal := by
-      intro k
-      refine Real.rpow_le_rpow (norm_nonneg _) ?_ h2R.le
-      simp only [mulLp_apply, smul_eq_mul, hy₀, maxImage_apply]
-      calc ‖truncFun idℂ N (lam k) * (x : ∀ _ : ℕ, ℂ) k‖
-          = ‖truncFun idℂ N (lam k)‖ * ‖(x : ∀ _ : ℕ, ℂ) k‖ := norm_mul _ _
-        _ ≤ |lam k| * ‖(x : ∀ _ : ℕ, ℂ) k‖ :=
-            mul_le_mul_of_nonneg_right (norm_truncFun_idC_le_abs N (lam k))
-              (norm_nonneg _)
-        _ = ‖(lam k : ℂ) * (x : ∀ _ : ℕ, ℂ) k‖ := by
-            rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
-    have hsq : ‖(mulLp (E := fun _ : ℕ => ℂ) (fun k => truncFun idℂ N (lam k))
-          (N : ℝ) (fun k => norm_truncFun_idC_le N (lam k)) x)‖
-            ^ (2 : ℝ≥0∞).toReal
-        ≤ ‖y₀‖ ^ (2 : ℝ≥0∞).toReal :=
-      hasSum_le hterm hmass_trunc hmass_max
-    by_contra hgt
-    push_neg at hgt
-    have := Real.rpow_lt_rpow (norm_nonneg _) hgt h2R
-    exact absurd (lt_of_le_of_lt hsq this) (lt_irrefl _)
-  · -- truncated integrals bounded ⟹ maximal domain, via bounded partial sums
-    rintro ⟨B, hB⟩
-    show x ∈ maxDomain lam
-    rw [mem_maxDomain]
-    -- WLOG the bound is a bound on every ‖truncated integral‖
-    have hB' : ∀ N : ℕ, ‖(integralBounded (diagPVM stdHilbertBasis lam)
-        (truncFun idℂ N) (truncFun_bdd idℂ N)
-        (truncFun_measurable idℂ N idℂ_measurable)) x‖ ≤ B :=
-      fun N => hB (Set.mem_range_self N)
-    have hB0 : (0 : ℝ) ≤ B := le_trans (norm_nonneg _) (hB' 0)
-    -- bounded partial sums of the target mass
-    refine memℓp_gen' (C := B ^ (2 : ℝ≥0∞).toReal) ?_
-    intro s
-    -- choose a truncation level dominating every |lam k| on s
-    set N : ℕ := s.sup (fun k => ⌈|lam k|⌉₊) with hN
-    have hcover : ∀ k ∈ s, |lam k| ≤ (N : ℝ) := by
-      intro k hk
-      calc |lam k| ≤ (⌈|lam k|⌉₊ : ℝ) := Nat.le_ceil _
-        _ ≤ (N : ℝ) :=
-          Nat.cast_le.mpr (Finset.le_sup (f := fun j => ⌈|lam j|⌉₊) hk)
-    -- on s, the truncated symbol equals the full symbol
-    have hagree : ∀ k ∈ s,
-        ‖(lam k : ℂ) * (x : ∀ _ : ℕ, ℂ) k‖ ^ (2 : ℝ≥0∞).toReal
-          = ‖(mulLp (E := fun _ : ℕ => ℂ) (fun j => truncFun idℂ N (lam j))
-              (N : ℝ) (fun j => norm_truncFun_idC_le N (lam j)) x
-                : ∀ _ : ℕ, ℂ) k‖ ^ (2 : ℝ≥0∞).toReal := by
-      intro k hk
-      simp only [mulLp_apply, smul_eq_mul,
-        truncFun_idC_of_abs_le (hcover k hk)]
-    rw [Finset.sum_congr rfl hagree]
-    -- partial sum ≤ total mass = squared norm ≤ B²
-    have hmass := lp.hasSum_norm h2R
-      (mulLp (E := fun _ : ℕ => ℂ) (fun j => truncFun idℂ N (lam j)) (N : ℝ)
-        (fun j => norm_truncFun_idC_le N (lam j)) x)
-    have hle_total := sum_le_hasSum s
-      (fun k _ => Real.rpow_nonneg (norm_nonneg _) _) hmass
-    refine le_trans hle_total ?_
-    have hnorm_le : ‖(mulLp (E := fun _ : ℕ => ℂ)
-        (fun j => truncFun idℂ N (lam j)) (N : ℝ)
-        (fun j => norm_truncFun_idC_le N (lam j)) x)‖ ≤ B := by
-      have := hB' N
-      rwa [integralBounded_truncFun_idC_diagPVM lam N,
-        diagOnBasis_std_apply] at this
-    exact Real.rpow_le_rpow (norm_nonneg _) hnorm_le h2R.le
+/-! ### `diagOnBasis` congruence
 
-/-! ### Value agreement -/
-
-/-- **The truncated integrals converge to the maximal diagonal action** on
-the maximal domain: the deficit at level `N` is multiplication by the
-indicator of `|lam| > N` applied to the maximal image — an eventually-zero
-symbol killed by the s717 vanishing-tail lemma. -/
-theorem tendsto_truncIntegrals_diagOpMax (lam : ℕ → ℝ) (x : DiagH)
-    (hx : x ∈ (diagOpMax lam).domain) :
-    Tendsto (fun N : ℕ => (integralBounded (diagPVM stdHilbertBasis lam)
-        (truncFun idℂ N) (truncFun_bdd idℂ N)
-        (truncFun_measurable idℂ N idℂ_measurable)) x) atTop
-      (nhds ((diagOpMax lam).toFun ⟨x, hx⟩)) := by
-  rw [maxImage_eq_toFun lam x hx]
-  set y₀ : DiagH := maxImage lam x hx with hy₀
-  -- the indicator deficit symbol
-  set χ : ℕ → ℕ → ℂ :=
-    fun N k => if (N : ℝ) < |lam k| then (1 : ℂ) else 0 with hχ
-  have hχbdd : ∀ N k, ‖χ N k‖ ≤ 1 := by
-    intro N k
-    simp only [hχ]
-    split_ifs <;> simp
-  have hχvanish : ∀ k, ∃ N₀, ∀ n ≥ N₀, χ n k = 0 := by
-    intro k
-    refine ⟨⌈|lam k|⌉₊, fun n hn => ?_⟩
-    have : |lam k| ≤ (n : ℝ) :=
-      le_trans (Nat.le_ceil _) (by exact_mod_cast hn)
-    simp only [hχ, if_neg (not_lt.mpr this)]
-  -- the coordinate identity: y₀ − trunc_N = mulLp (χ N) y₀
-  have hkey : ∀ N : ℕ,
-      y₀ - (integralBounded (diagPVM stdHilbertBasis lam) (truncFun idℂ N)
-          (truncFun_bdd idℂ N) (truncFun_measurable idℂ N idℂ_measurable)) x
-        = mulLp (E := fun _ : ℕ => ℂ) (χ N) 1 (hχbdd N) y₀ := by
-    intro N
-    rw [integralBounded_truncFun_idC_diagPVM lam N, diagOnBasis_std_apply]
-    apply lp.ext
-    funext k
-    simp only [lp.coeFn_sub, Pi.sub_apply, mulLp_apply, smul_eq_mul, hy₀,
-      maxImage_apply, hχ]
-    rcases le_or_gt |lam k| (N : ℝ) with hle | hlt
-    · rw [truncFun_idC_of_abs_le hle, if_neg (not_lt.mpr hle)]
-      ring
-    · rw [truncFun_idC_of_lt hlt, if_pos hlt]
-      ring
-  -- deficit → 0 in norm
-  rw [← tendsto_sub_nhds_zero_iff, tendsto_zero_iff_norm_tendsto_zero]
-  have hnorm : ∀ N : ℕ,
-      ‖(integralBounded (diagPVM stdHilbertBasis lam) (truncFun idℂ N)
-          (truncFun_bdd idℂ N) (truncFun_measurable idℂ N idℂ_measurable)) x
-        - y₀‖
-      = ‖mulLp (E := fun _ : ℕ => ℂ) (χ N) 1 (hχbdd N) y₀‖ := by
-    intro N
-    rw [norm_sub_rev, hkey N]
-  simp only [hnorm]
-  exact tendsto_mulLp_norm_zero y₀ χ hχbdd hχvanish
-
-/-! ### The Represents instance -/
-
-/-- **The constructive diagonal spectral measure represents the maximal
-diagonal operator** — the first `Represents` instance in the repository
-produced by construction rather than by `spectral_theorem_axiom`. Both
-conjuncts are discharged: the domain equality
-(`diagOpMax_domain_eq_integralUnbounded_domain`) and the weak-form
-agreement, which here holds in the STRONG form `(∫ λ dE) x = (diagOpMax) x`
-(`integralUnbounded_apply_eq_of_tendsto` + `tendsto_truncIntegrals_diagOpMax`).
-
-Since s771 the statement is the raw-pair predicate `PVMRepresents`
-(the s726 mk-form `SpectralMeasure.Represents _ _ ⟨pvm⟩` no longer
-typechecks: the structure's constructor now demands the clamp-grade tie,
-which a measurable-grade statement has no business supplying). -/
-theorem diagPVM_represents_diagOpMax (lam : ℕ → ℝ)
-    (hsa : (diagOpMax lam).IsSelfAdjoint) :
-    PVMRepresents (diagOpMax lam) hsa (diagPVM stdHilbertBasis lam) := by
-  constructor
-  · exact diagOpMax_domain_eq_integralUnbounded_domain lam
-  · intro x hxT hxE y
-    have hval : (integralUnbounded (diagPVM stdHilbertBasis lam) idℂ
-        idℂ_measurable).toFun ⟨x, hxE⟩ = (diagOpMax lam).toFun ⟨x, hxT⟩ :=
-      integralUnbounded_apply_eq_of_tendsto (diagPVM stdHilbertBasis lam) idℂ
-        idℂ_measurable x hxE (tendsto_truncIntegrals_diagOpMax lam x hxT)
-    rw [hval]
-
-/-! ### The bounded case: `diagGapOperator` is represented too (s727)
-
-For a BOUNDED symbol the story trivializes in the best way: once the
-truncation level clears the bound, the truncation does nothing, so the
-truncated-integral sequence is eventually constant. Both `Represents` legs
-follow without any Parseval bookkeeping. This closes the honesty note that
-`DiagonalMassGap.diagSpectralMeasure` has carried since s719 ("the in-house
-`SpectralMeasure` structure carries NO compatibility law tying `pvm` to
-`T`"): for the diagonal mass-gap witness, the compatibility is now a
-theorem. -/
+The one surviving member of the s727 bounded-case section. The
+measurable-grade bounded instance `diagGapOperator_represents` was DELETED
+in s888 (prop-2026-08-12-009, the predicate swap): its clamp-grade
+successor `diagGapOperator_representsC_raw` (`DiagonalMassGap.lean`) is
+what every consumer uses, and the measurable statement carried both
+kernel-refuted PVM axioms in its type. The congruence lemma below is
+pure-kernel `diagOnBasis` API and stays. -/
 
 section Bounded
 
@@ -473,110 +214,23 @@ lemma diagOnBasis_congr (b : HilbertBasis ι ℂ H') {c₁ c₂ : ι → ℂ}
   funext i
   rw [diagOnBasis_repr_apply, diagOnBasis_repr_apply]
 
-/-- Bound-witness irrelevance (the `c₁ = c₂` special case). -/
-lemma diagOnBasis_bound_irrel (b : HilbertBasis ι ℂ H') (c : ι → ℂ)
-    (M₁ M₂ : ℝ) (h₁ : ∀ i, ‖c i‖ ≤ M₁) (h₂ : ∀ i, ‖c i‖ ≤ M₂) :
-    diagOnBasis b c M₁ h₁ = diagOnBasis b c M₂ h₂ :=
-  diagOnBasis_congr b rfl M₁ M₂ h₁ h₂
-
-/-- Above the bound, truncation is the identity on the symbol: for
-`M ≤ N` and `‖(lam i : ℂ)‖ ≤ M`, the level-`N` truncated symbol at `lam i`
-is `lam i` itself. -/
-lemma truncFun_idC_comp_eq_of_le (lam : ι → ℝ) {M : ℝ}
-    (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M) {N : ℕ} (hMN : M ≤ (N : ℝ)) :
-    (fun i => truncFun idℂ N (lam i)) = fun i => ((lam i : ℝ) : ℂ) := by
-  funext i
-  have habs : |lam i| ≤ (N : ℝ) := by
-    have := hM i
-    rw [Complex.norm_real, Real.norm_eq_abs] at this
-    linarith
-  exact truncFun_idC_of_abs_le habs
-
-/-- **The bounded diagonal operator is represented by the diagonal PVM**:
-the s719 mass-gap witness's spectral measure satisfies the measurable-grade
-representation — the compatibility law `diagSpectralMeasure`'s honesty note
-named as missing (and which, since s771, the structure itself carries at
-the CLAMP grade via its `represents` field; this theorem remains the
-measurable-grade sibling, stated raw via `PVMRepresents`).
-
-Both legs ride eventual constancy: for `N ≥ ⌈M⌉₊` the truncated integral
-IS `diagOnBasis b lam` (the truncation does nothing above the bound), so
-the truncated integrals are uniformly bounded by `M · ‖x‖` (domain = ⊤ on
-both sides) and converge as an eventually-constant sequence (value
-agreement). -/
-theorem diagGapOperator_represents (b : HilbertBasis ι ℂ H') (lam : ι → ℝ)
-    (M : ℝ) (hM : ∀ i, ‖(lam i : ℂ)‖ ≤ M)
-    (hsa : (diagGapOperator b lam M hM).IsSelfAdjoint) :
-    PVMRepresents (diagGapOperator b lam M hM) hsa (diagPVM b lam) := by
-  have hM0 : (0 : ℝ) ≤ M :=
-    le_trans (norm_nonneg _) (hM (Classical.arbitrary ι))
-  -- the truncated integral at any level, rewritten to the M-bounded diagonal
-  have htrunc : ∀ (N : ℕ) (x : H'),
-      (integralBounded (diagPVM b lam) (truncFun idℂ N) (truncFun_bdd idℂ N)
-        (truncFun_measurable idℂ N idℂ_measurable)) x
-        = diagOnBasis b (fun i => truncFun idℂ N (lam i)) M
-            (fun i => le_trans (norm_truncFun_idC_le_abs N (lam i))
-              (by have := hM i; rwa [Complex.norm_real, Real.norm_eq_abs] at this)) x := by
-    intro N x
-    rw [integralBounded_truncFun_idC_diagPVM' b lam N,
-      diagOnBasis_bound_irrel b _ (N : ℝ) M _ _]
-  -- eventual constancy: above ⌈M⌉₊ the truncated diagonal IS the diagonal
-  have hconst : ∀ N : ℕ, (⌈M⌉₊ : ℕ) ≤ N → ∀ x : H',
-      (integralBounded (diagPVM b lam) (truncFun idℂ N) (truncFun_bdd idℂ N)
-        (truncFun_measurable idℂ N idℂ_measurable)) x
-        = diagOnBasis b (fun i => ((lam i : ℝ) : ℂ)) M
-            (fun i => hM i) x := by
-    intro N hN x
-    have hMN : M ≤ (N : ℝ) :=
-      le_trans (Nat.le_ceil M) (by exact_mod_cast hN)
-    rw [htrunc N x,
-      diagOnBasis_congr b (truncFun_idC_comp_eq_of_le lam hM hMN) M M _ _]
-  constructor
-  · -- domain equality: both sides are everything
-    ext x
-    simp only [SetLike.mem_coe]
-    constructor
-    · intro _
-      rw [mem_integralUnbounded_domain_iff]
-      refine ⟨M * ‖x‖, ?_⟩
-      rintro r ⟨N, rfl⟩
-      dsimp only
-      rw [htrunc N x]
-      calc ‖diagOnBasis b (fun i => truncFun idℂ N (lam i)) M _ x‖
-          ≤ ‖diagOnBasis b (fun i => truncFun idℂ N (lam i)) M _‖ * ‖x‖ :=
-            ContinuousLinearMap.le_opNorm _ _
-        _ ≤ M * ‖x‖ :=
-            mul_le_mul_of_nonneg_right (diagOnBasis_norm_le b _ M _)
-              (norm_nonneg _)
-    · intro _
-      exact Submodule.mem_top
-  · -- value agreement, via the eventually-constant limit
-    intro x hxT hxE y
-    have hval : (integralUnbounded (diagPVM b lam) idℂ
-        idℂ_measurable).toFun ⟨x, hxE⟩
-          = diagOnBasis b (fun i => ((lam i : ℝ) : ℂ)) M (fun i => hM i) x := by
-      apply integralUnbounded_apply_eq_of_tendsto (diagPVM b lam) idℂ
-        idℂ_measurable x hxE
-      refine tendsto_const_nhds.congr' ?_
-      filter_upwards [Filter.eventually_ge_atTop ⌈M⌉₊] with N hN
-      exact (hconst N hN x).symm
-    rw [hval]
-    rfl
 
 end Bounded
 
-/-! ### The clamp-calculus mirror (ST-A7 path-(b) Stage 3, s732)
+/-! ### The clamp calculus instances (ST-A7 path-(b) Stage 3, s732)
 
-The three s726 legs above, re-founded on the AXIOM-FREE clamp calculus
+The three s726 legs, founded on the AXIOM-FREE clamp calculus
 `clampedIntegralUnbounded` (s731) in place of the measurable
 `integralUnbounded`. The measurable `Represents` instance
-(`diagPVM_represents_diagOpMax`) statement-inherits both PVM
-Mathlib-debt axioms because `Represents` names `integralUnbounded`;
-`RepresentsC` (s732, `ClampedIntegral.lean`) names only the clamp
-calculus, so the instance below carries exactly what its proof uses —
-no PVM axiom at all (certified in `PVMIntegrationAxiomAudit.lean`).
+(`diagPVM_represents_diagOpMax`, s726) statement-inherited both
+kernel-refuted PVM axioms because `Represents` names `integralUnbounded`;
+it was DELETED in s888 (prop-2026-08-12-009, the predicate swap) once
+nothing consumed it. `RepresentsC` (s732, `ClampedIntegral.lean`) names
+only the clamp calculus, so the instance below carries exactly what its
+proof uses — no PVM axiom at all (certified in
+`PVMIntegrationAxiomAudit.lean`).
 
-The s726 proofs transfer with the truncation facts replaced by clamp
+The s726 proofs transferred with the truncation facts replaced by clamp
 facts, SIMPLER at every step the bank predicted:
 
 * **Evaluation.** `clampId N` is globally continuous, so the axiom-free
@@ -627,10 +281,10 @@ lemma clampIntegral_diagPVM (lam : ℕ → ℝ) (N : ℕ) :
 
 /-- **The clamp domain of the diagonal PVM is the maximal domain** — the
 clamp-calculus notion of "where `∫ λ dE` makes sense" coincides with
-`Memℓp (lam · x) 2`. Mirrors `diagOpMax_domain_eq_integralUnbounded_domain`
-(s726) with `norm_clampId_le_abs` replacing `norm_truncFun_idC_le_abs`
-(forward) and `clampId_of_abs_le` replacing `truncFun_idC_of_abs_le`
-(backward). -/
+`Memℓp (lam · x) 2`. Mirrors the s726 measurable-grade domain equality
+(`diagOpMax_domain_eq_integralUnbounded_domain`, deleted s888 with the
+measurable bloc) with `norm_clampId_le_abs` on the forward direction and
+`clampId_of_abs_le` on the backward. -/
 theorem diagOpMax_domain_eq_clampedIntegralUnbounded_domain (lam : ℕ → ℝ) :
     (((diagOpMax lam).domain : Submodule ℂ DiagH) : Set DiagH)
       = (((clampedIntegralUnbounded
@@ -796,10 +450,11 @@ theorem tendsto_clampIntegrals_diagOpMax (lam : ℕ → ℝ) (x : DiagH)
   exact tendsto_mulLp_norm_zero y₀ χ hχbdd hχvanish
 
 /-- **The constructive diagonal spectral measure `RepresentsC` the maximal
-diagonal operator** — the clamp-calculus mirror of
-`diagPVM_represents_diagOpMax`, and the first clamp-grade instance in
-the repository. Unlike the measurable instance (whose STATEMENT names
-`integralUnbounded` and so inherits both PVM Mathlib-debt axioms), this
+diagonal operator** — the first clamp-grade instance in the repository,
+originally (s732) the clamp mirror of the measurable instance
+`diagPVM_represents_diagOpMax` (s726; deleted s888 with the measurable
+bloc, prop-2026-08-12-009). Unlike that instance (whose STATEMENT named
+`integralUnbounded` and so inherited both kernel-refuted PVM axioms), this
 instance's closure is exactly what its proof uses: the kernel set only.
 Certified free of both PVM axioms in `PVMIntegrationAxiomAudit.lean`.
 
@@ -838,14 +493,7 @@ end ClampMirror
 /-! ### Inline validation -/
 
 #check @stdHilbertBasis
-#check @tendsto_stepScalar_truncFun_idC
-#check @integralBounded_truncFun_idC_diagPVM'
-#check @integralBounded_truncFun_idC_diagPVM
-#check @diagOpMax_domain_eq_integralUnbounded_domain
-#check @tendsto_truncIntegrals_diagOpMax
-#check @diagPVM_represents_diagOpMax
 #check @diagOnBasis_congr
-#check @diagGapOperator_represents
 #check @clampIntegral_diagPVM'
 #check @clampIntegral_diagPVM
 #check @diagOpMax_domain_eq_clampedIntegralUnbounded_domain
@@ -853,11 +501,6 @@ end ClampMirror
 #check @diagPVM_representsC_diagOpMax
 #check @diagOpMaxSpectralMeasure
 
--- The Represents instance at a concrete symbol: the constant-zero spectrum.
-example (hsa : (diagOpMax (fun _ : ℕ => (0 : ℝ))).IsSelfAdjoint) :
-    PVMRepresents (diagOpMax (fun _ : ℕ => (0 : ℝ))) hsa
-      (diagPVM stdHilbertBasis (fun _ : ℕ => (0 : ℝ))) :=
-  diagPVM_represents_diagOpMax (fun _ => 0) hsa
 
 -- The RepresentsC instance at the same concrete symbol: the clamp-calculus
 -- mirror is instantiable side by side with the measurable one.
@@ -880,12 +523,6 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (s726): the Represents bridge is entirely sorry-free.
 namespace PhysProof
-assert_no_sorry UnboundedOperator.tendsto_stepScalar_truncFun_idC
-assert_no_sorry UnboundedOperator.integralBounded_truncFun_idC_diagPVM
-assert_no_sorry UnboundedOperator.diagOpMax_domain_eq_integralUnbounded_domain
-assert_no_sorry UnboundedOperator.tendsto_truncIntegrals_diagOpMax
-assert_no_sorry UnboundedOperator.diagPVM_represents_diagOpMax
-assert_no_sorry UnboundedOperator.diagGapOperator_represents
 -- s732 clamp-calculus mirror (ST-A7 path-(b) Stage 3): sorry-free too.
 assert_no_sorry UnboundedOperator.clampIntegral_diagPVM
 assert_no_sorry UnboundedOperator.diagOpMax_domain_eq_clampedIntegralUnbounded_domain

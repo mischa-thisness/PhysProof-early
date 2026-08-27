@@ -1,193 +1,193 @@
 {
- "version": 1,
- "description": "First-class work objects for construction-shaped work (s887, process-reform R1). Managed by scripts/road.py; report-only briefing section until the D2 scheduler decision. A road = target claim + s855 rung + salvage units (each shippable in one session) + non-degeneracy obligations + a named consumer + a reverified stamp. See the reform plan and docs/EFFORT-PROTOCOL.md.",
- "roads": [
-  {
-   "id": "road-2026-08-26-001",
-   "title": "Retire the two kernel-refuted PVM axioms (the prop-005 migration, decomposed)",
-   "target_claim": "No declaration in the tree carries weighted_stepFun_L2_convergence or integralBounded_indicatorBdd_tendsto_axiom in its axiom closure; both axiom declarations are deleted; .refuted-axioms.json moves both to `retired`.",
-   "rung": 3,
-   "consumer": "The Clay-road spine (s836 pins) + the 13 done+genuine headline carriers measured by make warrant-empty (stones_theorem_forward, functionalCalculus_polynomial, integralBounded core, spectralGenerator_*) — their warrants become real.",
-   "authority": "prop-2026-08-08-005 (APPROVED s801) + the s826 standing authorization (DIRECTIVES.md: 'execute the whole weighted_stepFun_L2_convergence retirement road without re-asking', covering carrier sets discovered after grant per s837)",
-   "status": "active",
-   "created_session": 887,
-   "reverified_session": 887,
-   "non_degeneracy": [
-    "Each migrated carrier lands with an assert_not_axiom pin on the retired axiom (the s800 refute-in-hypothesis-form discipline) — a migration without the pin is a claim, not a landing.",
-    "The two refutation theorems KEEP the axiom in their closure by design (tagged is_refutation_artifact in the detector); the road's zero target excludes exactly those two until the declarations are deleted."
-   ],
-   "ingredients": [
+  "version": 1,
+  "description": "First-class work objects for construction-shaped work (s887, process-reform R1). Managed by scripts/road.py; report-only briefing section until the D2 scheduler decision. A road = target claim + s855 rung + salvage units (each shippable in one session) + non-degeneracy obligations + a named consumer + a reverified stamp. See the reform plan and docs/EFFORT-PROTOCOL.md.",
+  "roads": [
     {
-     "id": "U1-reverify-chain",
-     "what": "Re-derive the execution state of the four constituent proposals (prop-2026-08-12-013 / -007 / -009 / prop-2026-08-08-005): git log -S each id, and member-level carrier re-measure via make warrant-empty (baseline artifact: .warrant-empty-report.json of s887 — 62 carriers, 60 actionable, 13 headline). Correct THIS road's unit list against what is already done (s833: the queue records decisions, not state).",
-     "verify": "make warrant-empty (fresh census via make axiom-carriers first) + updated notes on this road naming which proposals are already executed",
-     "status": "landed",
-     "landed_session": 887,
-     "notes": "013 EXECUTED s828 (7 contaminated retired; 7 survivors pure-kernel — queue note corrected s833; nothing further). 009 (predicate swap, the mechanism) NOT executed — stays U2. 005 (bulk) NOT executed. 007 superseded-in-scope by s837-authorized prop-2026-08-13-001 (17 private carriers) + -002 (2 zero-consumer wrappers) — folded into U3/U5. Fresh census s887: see make warrant-empty."
+      "id": "road-2026-08-26-001",
+      "title": "Retire the two kernel-refuted PVM axioms (the prop-005 migration, decomposed)",
+      "target_claim": "No declaration in the tree carries weighted_stepFun_L2_convergence or integralBounded_indicatorBdd_tendsto_axiom in its axiom closure; both axiom declarations are deleted; .refuted-axioms.json moves both to `retired`.",
+      "rung": 3,
+      "consumer": "The Clay-road spine (s836 pins) + the 13 done+genuine headline carriers measured by make warrant-empty (stones_theorem_forward, functionalCalculus_polynomial, integralBounded core, spectralGenerator_*) — their warrants become real.",
+      "authority": "prop-2026-08-08-005 (APPROVED s801) + the s826 standing authorization (DIRECTIVES.md: 'execute the whole weighted_stepFun_L2_convergence retirement road without re-asking', covering carrier sets discovered after grant per s837)",
+      "status": "active",
+      "created_session": 887,
+      "reverified_session": 887,
+      "non_degeneracy": [
+        "Each migrated carrier lands with an assert_not_axiom pin on the retired axiom (the s800 refute-in-hypothesis-form discipline) — a migration without the pin is a claim, not a landing.",
+        "The two refutation theorems KEEP the axiom in their closure by design (tagged is_refutation_artifact in the detector); the road's zero target excludes exactly those two until the declarations are deleted."
+      ],
+      "ingredients": [
+        {
+          "id": "U1-reverify-chain",
+          "what": "Re-derive the execution state of the four constituent proposals (prop-2026-08-12-013 / -007 / -009 / prop-2026-08-08-005): git log -S each id, and member-level carrier re-measure via make warrant-empty (baseline artifact: .warrant-empty-report.json of s887 — 62 carriers, 60 actionable, 13 headline). Correct THIS road's unit list against what is already done (s833: the queue records decisions, not state).",
+          "verify": "make warrant-empty (fresh census via make axiom-carriers first) + updated notes on this road naming which proposals are already executed",
+          "status": "landed",
+          "landed_session": 887,
+          "notes": "013 EXECUTED s828 (7 contaminated retired; 7 survivors pure-kernel — queue note corrected s833; nothing further). 009 (predicate swap, the mechanism) NOT executed — stays U2. 005 (bulk) NOT executed. 007 superseded-in-scope by s837-authorized prop-2026-08-13-001 (17 private carriers) + -002 (2 zero-consumer wrappers) — folded into U3/U5. Fresh census s887: see make warrant-empty."
+        },
+        {
+          "id": "U2-predicate-swap",
+          "what": "Execute prop-2026-08-12-009 (the PVMRepresentsC predicate swap) — the mechanism that actually reaches the hypothesis-type carriers (s815-s817: proof-level repair cannot remove a closure injected through hypothesis binders).",
+          "verify": "bash scripts/lake-build.sh + make warrant-empty carrier count strictly drops",
+          "status": "landed",
+          "landed_session": 888,
+          "notes": "Executed as DELETION of the superseded measurable-grade surface (the s828 template-is-not-a-dependency shape), member-level measured tree-wide first: the DiagonalRepresents measurable bloc (diagPVM_represents_diagOpMax, diagGapOperator_represents, truncation-evaluation lemmas, domain equality, tendsto_truncIntegrals_diagOpMax), integralBounded_diagPVM_of_pointwise (DiagonalFunctionalCalculus), and the Riemann measurable twin diagonalBKSpectralMeasure_represents — every one had a landed clamp-grade successor consuming its consumers. Verify PASSED: carriers 62->53, actionable 60->49, full build green with the two-sided confinement list shrunk by 8. BONUS: the detector's artifact rule was found wrong in both directions and fixed structurally (refutation_decls/namespaces in the registry, shared _warrant_lib.py, planted-regression fixture). DISCOVERED for U4: the remaining hypothesis-type carriers are the StonesTheorem uniqueness chain (6 sites quantifying over E.Represents) + SpectralTheorem's spectralMeasure_unique site — the U4 restatement work; PVMRepresents + SpectralMeasure.Represents stay declared until that chain migrates."
+        },
+        {
+          "id": "U3-integralBounded-core",
+          "what": "Migrate the integralBounded core headline carriers (integralBounded, integralBounded_adjoint, integralBounded_comp, norm_integralBounded_le, cauchySeq_stepApprox_measurable, ib_indep) off the refuted warrant — via the s826 theorem (tendsto_stepApprox_laplaceKernel_schwingerTwoPointB grid-dichotomy route) or Borel-grade twins, per file.",
+          "verify": "make warrant-empty headline_contamination loses these names; assert_not_axiom pins added",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        },
+        {
+          "id": "U4-spectral-consumers",
+          "what": "Migrate the spectral headline carriers (stones_theorem_forward, spectralGenerator_extends, spectralGenerator_restriction, functionalCalculus_polynomial) — these also carry integralBounded_indicatorBdd_tendsto_axiom, so U3's replacement warrant must cover the indicator route or these restate at the Borel grade.",
+          "verify": "make warrant-empty headline_contamination loses these names; assert_not_axiom pins added",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        },
+        {
+          "id": "U5-private-tail",
+          "what": "Migrate or delete the remaining ~47 non-headline actionable carriers (the private PVMIntegration/SpectralTheorem chain: stepApprox_convergence, integralBounded_indicatorBdd_in_domain, integralBounded_inner_diag_eq_integral, ...), member-level measured before touching (s826: the sweep found zero code consumers where prose implied several).",
+          "verify": "make warrant-empty actionable_count reads 0 (only the two refutation artifacts remain)",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        },
+        {
+          "id": "U6-retire-axioms",
+          "what": "Delete both axiom declarations; move both .refuted-axioms.json entries to `retired` with the session; add the two-sided gate (the declarations are gone AND the refutation theorems restate over the hypothesis form so they survive the deletion).",
+          "verify": "grep finds no `axiom weighted_stepFun_L2_convergence` / `axiom integralBounded_indicatorBdd_tendsto_axiom`; make warrant-empty carriers 0; full lake build green; DIRECTIVES s826 entry marked superseded per its own retirement clause",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        }
+      ]
     },
     {
-     "id": "U2-predicate-swap",
-     "what": "Execute prop-2026-08-12-009 (the PVMRepresentsC predicate swap) — the mechanism that actually reaches the hypothesis-type carriers (s815-s817: proof-level repair cannot remove a closure injected through hypothesis binders).",
-     "verify": "bash scripts/lake-build.sh + make warrant-empty carrier count strictly drops",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
+      "id": "road-2026-08-26-002",
+      "title": "Identify the holonomy second-order term as −ε²·F (Next Priority #1)",
+      "target_claim": "For a C1 planar connection, ‖rectangleHolonomy(ε,ε) − (1 − ε² • F(0,0))‖ ≤ K·ε³ with F = ∂₁A₂ − ∂₂A₁ + [A₁,A₂], stated at rung 3 (every ingredient defined) and proved pure-kernel, with the conjectured value numerically confirmed at an in-range point first.",
+      "rung": 1,
+      "consumer": "UnitaryBundleLift's own subdivision-multiplicativity arc (Next Priority #3 — the expansion brick serves both) + the M1/M2 lattice plaquette bridge (rectHolonomy IS the plaquette-holonomy shape) — the island's first named consumers.",
+      "authority": "CLAUDE.md Next Priority #1; charter Layer 1/7 mathematics (L1 proof work, no approval needed)",
+      "status": "open",
+      "created_session": 887,
+      "reverified_session": 887,
+      "non_degeneracy": [
+        "The quaternion witnesses ride every unit (s866 discipline): quat_curvature_ne_zero exercises [A₁,A₂] ≠ 0.",
+        "A NON-CONSTANT C1 witness with nonzero derivative term is mandatory — constant connections have F = [a,b] only, so an arc proved only on constPlanar would be blind to the ∂ half of F (the s866 abelian-blindness trap, one level up)."
+      ],
+      "ingredients": [
+        {
+          "id": "U1-statement-audit",
+          "what": "Statement-audit module for the identification claim (scripts/statement-audit-scaffold.py --file on UnitaryBundleLift): pin the rung, the exact F definition, the sign convention (s881: 'Both orderings typecheck. Only one is true' — this is the FIFTH independent sign choice), and what the O(ε³) remainder regime demands of the existing tower.",
+          "verify": "UnitaryBundleLiftStatementAudit.lean compiles with obligations 1-4 as kernel-checked declarations",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        },
+        {
+          "id": "U2-planar-c1",
+          "what": "PlanarConnectionC1 (differentiability-carrying extension of PlanarConnection — the s868 refusal now realized because a theorem needs it): partial-derivative fields with HasDerivAt witnesses + the F definition.",
+          "verify": "lake build; constPlanar lifts to C1 with F = [a,b] (degenerate check); one non-constant C1 instance with nonzero ∂ term (non-degeneracy witness)",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        },
+        {
+          "id": "U3-expansion-brick",
+          "what": "The exact non-commutative second-order product expansion: x·y·z·w = 1 + ΣXᵢ + ½(ΣXᵢ)² + ½Σᵢ<ⱼ[Xᵢ,Xⱼ] + O(ε³) over 𝔸 (norm-only prodErr cannot produce [A₁,A₂]; this brick replaces norm_mul4_sub_one_sub_add_le at the identification grade and serves subdivision too).",
+          "verify": "lake build; instantiated on quatI/quatJ with the commutator term nonzero",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        },
+        {
+          "id": "U4-derivative-extraction",
+          "what": "Under C1: firstOrderTerm(S,T) = S·T·(∂₂A₁ − ∂₁A₂)(0,0) + o(S·T) — converting the transverse differences the s877 bound only estimates into the derivative half of F.",
+          "verify": "lake build; = 0 on constPlanar (consistency with s877/s886); ≠ 0 on the U2 non-constant witness",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        },
+        {
+          "id": "U5-numeric-check",
+          "what": "Compute-before-you-prove: the conjectured −ε²·F value certified numerically at ε = 1/2 in ℍ (needs the R5c interval bench: certified exp/trig bounds; closes CLAUDE.md Next Priority #2 — s886 named the exact obstacle: exp(−½i)-type values are exact but not clean).",
+          "verify": "a kernel-checked numeric enclosure theorem at ε = 1/2 (no native_decide unless disclosed)",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        },
+        {
+          "id": "U6-identification",
+          "what": "The identification theorem at rung 3, pure kernel, with the ε³ remainder (the prodErr tower one order deeper where U3's exact expansion doesn't already carry it).",
+          "verify": "assert_pure_kernel; both non-degeneracy witnesses instantiate; the s886-style second measurement (an independent code path agreeing) recorded",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        }
+      ]
     },
     {
-     "id": "U3-integralBounded-core",
-     "what": "Migrate the integralBounded core headline carriers (integralBounded, integralBounded_adjoint, integralBounded_comp, norm_integralBounded_le, cauchySeq_stepApprox_measurable, ib_indep) off the refuted warrant — via the s826 theorem (tendsto_stepApprox_laplaceKernel_schwingerTwoPointB grid-dichotomy route) or Borel-grade twins, per file.",
-     "verify": "make warrant-empty headline_contamination loses these names; assert_not_axiom pins added",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
-    },
-    {
-     "id": "U4-spectral-consumers",
-     "what": "Migrate the spectral headline carriers (stones_theorem_forward, spectralGenerator_extends, spectralGenerator_restriction, functionalCalculus_polynomial) — these also carry integralBounded_indicatorBdd_tendsto_axiom, so U3's replacement warrant must cover the indicator route or these restate at the Borel grade.",
-     "verify": "make warrant-empty headline_contamination loses these names; assert_not_axiom pins added",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
-    },
-    {
-     "id": "U5-private-tail",
-     "what": "Migrate or delete the remaining ~47 non-headline actionable carriers (the private PVMIntegration/SpectralTheorem chain: stepApprox_convergence, integralBounded_indicatorBdd_in_domain, integralBounded_inner_diag_eq_integral, ...), member-level measured before touching (s826: the sweep found zero code consumers where prose implied several).",
-     "verify": "make warrant-empty actionable_count reads 0 (only the two refutation artifacts remain)",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
-    },
-    {
-     "id": "U6-retire-axioms",
-     "what": "Delete both axiom declarations; move both .refuted-axioms.json entries to `retired` with the session; add the two-sided gate (the declarations are gone AND the refutation theorems restate over the hypothesis form so they survive the deletion).",
-     "verify": "grep finds no `axiom weighted_stepFun_L2_convergence` / `axiom integralBounded_indicatorBdd_tendsto_axiom`; make warrant-empty carriers 0; full lake build green; DIRECTIVES s826 entry marked superseded per its own retirement clause",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
+      "id": "road-2026-08-26-003",
+      "title": "M1: the finite-lattice Wilson–Gibbs measure as a genuine probability measure",
+      "target_claim": "For a finite lattice with edge set E and gauge group SU(N), the Wilson–Gibbs measure dμ_β = Z⁻¹·exp(−β·S_Wilson)·∏_{e∈E} dHaar is a constructed ProbabilityMeasure (Z > 0 proved, not assumed), and plaquette expectations are genuine integrals with proved positivity/normalization — the repo's first non-trivial gauge measure (WilsonLoopExpectation currently has ASSUMED fields; the OS road is the trivial vacuum).",
+      "rung": 2,
+      "consumer": "LatticeGaugeTheory.lean (WilsonLoopExpectation instantiated, fields proved) + the M2 strong-coupling correlation-decay road (the re-priced Osterwalder–Seiler summit, D1) + the honest rung-3 restatements of latticeGapSurvivesContinuumLimit_unconditional and uv_stability (both blocked on exactly these defined objects).",
+      "authority": "D1 of the s887 consolidated package (summit reframe) — APPROVED by Mischa s888 (prop-2026-08-26-001, D1: YES); the mathematics itself is L1 charter Layer 12 work",
+      "status": "active",
+      "created_session": 887,
+      "reverified_session": 888,
+      "non_degeneracy": [
+        "NOT the trivial vacuum: positivity/normalization are proved FOR THE CONSTRUCTED measure (the MassGapFromOS S_n ≡ 0 trap is the named anti-pattern).",
+        "The 2×2 SU(2) lattice instance must be fully instantiable — the computable non-degeneracy anchor (R5c synergy)."
+      ],
+      "ingredients": [
+        {
+          "id": "U1-ecosystem-audit",
+          "what": "The OSforGFF/ecosystem audit session (D5 input): verify the v2.0 claims in-repo (axiom-freedom incl. bochner/gaussian-field deps, license, pin), decide import/port/ignore for charter Layers 3/4/10; AND check Mathlib's Haar-measure API shape on finite products of compact groups at the pin (the M1 feasibility check — expected elementary, verify not assume).",
+          "verify": "META/osforgff-audit-<date>.md with the decision + the Haar API findings",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        },
+        {
+          "id": "U2-config-space",
+          "what": "Finite-lattice configuration space as the finite product ∏_{e∈E} SU(N) with its product Haar probability measure (compact group, normalized).",
+          "verify": "lake build; ProbabilityMeasure instance; the 2×2 SU(2) instance compiles",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        },
+        {
+          "id": "U3-gibbs-measure",
+          "what": "The Wilson–Gibbs measure: exp(−β·S_Wilson) density against product Haar, with Z > 0 (continuity + compactness) and normalization PROVED.",
+          "verify": "lake build; `gibbs_isProbability` kernel-checked; no assumed positivity fields",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        },
+        {
+          "id": "U4-plaquette-expectation",
+          "what": "Plaquette/Wilson-loop expectation as a genuine integral against the Gibbs measure; instantiate WilsonLoopExpectation with PROVED expectation_pos / expectation_le_one for this measure.",
+          "verify": "lake build; the LatticeGaugeTheory assumed-fields structure has a constructed instance",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        },
+        {
+          "id": "U5-non-degeneracy",
+          "what": "The 2×2 SU(2) anchor: a plaquette expectation bound proved for the concrete smallest lattice (symmetry argument or R5c interval numerics) showing the measure is not degenerate.",
+          "verify": "kernel-checked theorem on the 2×2 SU(2) instance",
+          "status": "open",
+          "landed_session": null,
+          "notes": ""
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "road-2026-08-26-002",
-   "title": "Identify the holonomy second-order term as −ε²·F (Next Priority #1)",
-   "target_claim": "For a C1 planar connection, ‖rectangleHolonomy(ε,ε) − (1 − ε² • F(0,0))‖ ≤ K·ε³ with F = ∂₁A₂ − ∂₂A₁ + [A₁,A₂], stated at rung 3 (every ingredient defined) and proved pure-kernel, with the conjectured value numerically confirmed at an in-range point first.",
-   "rung": 1,
-   "consumer": "UnitaryBundleLift's own subdivision-multiplicativity arc (Next Priority #3 — the expansion brick serves both) + the M1/M2 lattice plaquette bridge (rectHolonomy IS the plaquette-holonomy shape) — the island's first named consumers.",
-   "authority": "CLAUDE.md Next Priority #1; charter Layer 1/7 mathematics (L1 proof work, no approval needed)",
-   "status": "open",
-   "created_session": 887,
-   "reverified_session": 887,
-   "non_degeneracy": [
-    "The quaternion witnesses ride every unit (s866 discipline): quat_curvature_ne_zero exercises [A₁,A₂] ≠ 0.",
-    "A NON-CONSTANT C1 witness with nonzero derivative term is mandatory — constant connections have F = [a,b] only, so an arc proved only on constPlanar would be blind to the ∂ half of F (the s866 abelian-blindness trap, one level up)."
-   ],
-   "ingredients": [
-    {
-     "id": "U1-statement-audit",
-     "what": "Statement-audit module for the identification claim (scripts/statement-audit-scaffold.py --file on UnitaryBundleLift): pin the rung, the exact F definition, the sign convention (s881: 'Both orderings typecheck. Only one is true' — this is the FIFTH independent sign choice), and what the O(ε³) remainder regime demands of the existing tower.",
-     "verify": "UnitaryBundleLiftStatementAudit.lean compiles with obligations 1-4 as kernel-checked declarations",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
-    },
-    {
-     "id": "U2-planar-c1",
-     "what": "PlanarConnectionC1 (differentiability-carrying extension of PlanarConnection — the s868 refusal now realized because a theorem needs it): partial-derivative fields with HasDerivAt witnesses + the F definition.",
-     "verify": "lake build; constPlanar lifts to C1 with F = [a,b] (degenerate check); one non-constant C1 instance with nonzero ∂ term (non-degeneracy witness)",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
-    },
-    {
-     "id": "U3-expansion-brick",
-     "what": "The exact non-commutative second-order product expansion: x·y·z·w = 1 + ΣXᵢ + ½(ΣXᵢ)² + ½Σᵢ<ⱼ[Xᵢ,Xⱼ] + O(ε³) over 𝔸 (norm-only prodErr cannot produce [A₁,A₂]; this brick replaces norm_mul4_sub_one_sub_add_le at the identification grade and serves subdivision too).",
-     "verify": "lake build; instantiated on quatI/quatJ with the commutator term nonzero",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
-    },
-    {
-     "id": "U4-derivative-extraction",
-     "what": "Under C1: firstOrderTerm(S,T) = S·T·(∂₂A₁ − ∂₁A₂)(0,0) + o(S·T) — converting the transverse differences the s877 bound only estimates into the derivative half of F.",
-     "verify": "lake build; = 0 on constPlanar (consistency with s877/s886); ≠ 0 on the U2 non-constant witness",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
-    },
-    {
-     "id": "U5-numeric-check",
-     "what": "Compute-before-you-prove: the conjectured −ε²·F value certified numerically at ε = 1/2 in ℍ (needs the R5c interval bench: certified exp/trig bounds; closes CLAUDE.md Next Priority #2 — s886 named the exact obstacle: exp(−½i)-type values are exact but not clean).",
-     "verify": "a kernel-checked numeric enclosure theorem at ε = 1/2 (no native_decide unless disclosed)",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
-    },
-    {
-     "id": "U6-identification",
-     "what": "The identification theorem at rung 3, pure kernel, with the ε³ remainder (the prodErr tower one order deeper where U3's exact expansion doesn't already carry it).",
-     "verify": "assert_pure_kernel; both non-degeneracy witnesses instantiate; the s886-style second measurement (an independent code path agreeing) recorded",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
-    }
-   ]
-  },
-  {
-   "id": "road-2026-08-26-003",
-   "title": "M1: the finite-lattice Wilson–Gibbs measure as a genuine probability measure",
-   "target_claim": "For a finite lattice with edge set E and gauge group SU(N), the Wilson–Gibbs measure dμ_β = Z⁻¹·exp(−β·S_Wilson)·∏_{e∈E} dHaar is a constructed ProbabilityMeasure (Z > 0 proved, not assumed), and plaquette expectations are genuine integrals with proved positivity/normalization — the repo's first non-trivial gauge measure (WilsonLoopExpectation currently has ASSUMED fields; the OS road is the trivial vacuum).",
-   "rung": 2,
-   "consumer": "LatticeGaugeTheory.lean (WilsonLoopExpectation instantiated, fields proved) + the M2 strong-coupling correlation-decay road (the re-priced Osterwalder–Seiler summit, D1) + the honest rung-3 restatements of latticeGapSurvivesContinuumLimit_unconditional and uv_stability (both blocked on exactly these defined objects).",
-   "authority": "D1 of the s887 consolidated package (summit reframe) — APPROVED by Mischa s888 (prop-2026-08-26-001, D1: YES); the mathematics itself is L1 charter Layer 12 work",
-   "status": "active",
-   "created_session": 887,
-   "reverified_session": 888,
-   "non_degeneracy": [
-    "NOT the trivial vacuum: positivity/normalization are proved FOR THE CONSTRUCTED measure (the MassGapFromOS S_n ≡ 0 trap is the named anti-pattern).",
-    "The 2×2 SU(2) lattice instance must be fully instantiable — the computable non-degeneracy anchor (R5c synergy)."
-   ],
-   "ingredients": [
-    {
-     "id": "U1-ecosystem-audit",
-     "what": "The OSforGFF/ecosystem audit session (D5 input): verify the v2.0 claims in-repo (axiom-freedom incl. bochner/gaussian-field deps, license, pin), decide import/port/ignore for charter Layers 3/4/10; AND check Mathlib's Haar-measure API shape on finite products of compact groups at the pin (the M1 feasibility check — expected elementary, verify not assume).",
-     "verify": "META/osforgff-audit-<date>.md with the decision + the Haar API findings",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
-    },
-    {
-     "id": "U2-config-space",
-     "what": "Finite-lattice configuration space as the finite product ∏_{e∈E} SU(N) with its product Haar probability measure (compact group, normalized).",
-     "verify": "lake build; ProbabilityMeasure instance; the 2×2 SU(2) instance compiles",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
-    },
-    {
-     "id": "U3-gibbs-measure",
-     "what": "The Wilson–Gibbs measure: exp(−β·S_Wilson) density against product Haar, with Z > 0 (continuity + compactness) and normalization PROVED.",
-     "verify": "lake build; `gibbs_isProbability` kernel-checked; no assumed positivity fields",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
-    },
-    {
-     "id": "U4-plaquette-expectation",
-     "what": "Plaquette/Wilson-loop expectation as a genuine integral against the Gibbs measure; instantiate WilsonLoopExpectation with PROVED expectation_pos / expectation_le_one for this measure.",
-     "verify": "lake build; the LatticeGaugeTheory assumed-fields structure has a constructed instance",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
-    },
-    {
-     "id": "U5-non-degeneracy",
-     "what": "The 2×2 SU(2) anchor: a plaquette expectation bound proved for the concrete smallest lattice (symmetry argument or R5c interval numerics) showing the measure is not degenerate.",
-     "verify": "kernel-checked theorem on the 2×2 SU(2) instance",
-     "status": "open",
-     "landed_session": null,
-     "notes": ""
-    }
-   ]
-  }
- ]
+  ]
 }

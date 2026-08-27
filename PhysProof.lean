@@ -597,15 +597,16 @@ assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.norm_sq_truncIntegral_diff
   PhysProof.ProjectionValuedMeasure.stepApprox_convergence
   PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence
-  PhysProof.RiemannHypothesis.diagonalBKSpectralMeasure_represents
+  -- s888 (prop-2026-08-12-009, road-001 U2): the list SHRANK by eight — the
+  -- DiagonalRepresents measurable bloc (diagPVM_represents_diagOpMax,
+  -- diagGapOperator_represents, the truncation-evaluation lemmas, the domain
+  -- equality, tendsto_truncIntegrals_diagOpMax), the pointwise tie
+  -- integralBounded_diagPVM_of_pointwise, and the Riemann measurable twin
+  -- diagonalBKSpectralMeasure_represents were DELETED: their clamp-grade
+  -- successors had superseded every consumer, and the measurable statements
+  -- carried this refuted axiom in their types. This is the intended
+  -- notification firing in the intended direction.
   PhysProof.SpectralMeasure.Represents
-  PhysProof.UnboundedOperator.diagGapOperator_represents
-  PhysProof.UnboundedOperator.diagOpMax_domain_eq_integralUnbounded_domain
-  PhysProof.UnboundedOperator.diagPVM_represents_diagOpMax
-  PhysProof.UnboundedOperator.integralBounded_diagPVM_of_pointwise
-  PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM
-  PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM'
-  PhysProof.UnboundedOperator.tendsto_truncIntegrals_diagOpMax
   PhysProof.borelFunctionalCalculus
   PhysProof.cauchySeq_tfc
   PhysProof.functionalCalculus_polynomial

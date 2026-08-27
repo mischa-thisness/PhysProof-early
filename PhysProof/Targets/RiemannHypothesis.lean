@@ -243,8 +243,11 @@ structure BerryKeatingOperator (H : Type*) [NormedAddCommGroup H]
   this structure used to declare is gone — that retarget removes both PVM
   Mathlib-debt axioms (`weighted_stepFun_L2_convergence`,
   `integralBounded_indicatorBdd_tendsto_axiom`) from the witness shape's
-  statement-inheritance. The measurable-grade tie for the diagonal witness
-  survives as the standalone theorem `diagonalBKSpectralMeasure_represents`. -/
+  statement-inheritance. (The standalone measurable-grade tie
+  `diagonalBKSpectralMeasure_represents` survived until s888, when the
+  predicate swap prop-2026-08-12-009 deleted it: its statement carried both
+  kernel-refuted PVM axioms and `diagonalBKSpectralMeasure_representsC`
+  had superseded it.) -/
   spectralMeasure : SpectralMeasure op isSelfAdjoint
   /-- Nontrivial zeta zeros (shifted to real line) are eigenvalues.
 
@@ -697,20 +700,16 @@ present), no naturality (the enumeration is `Classical.choose`d, not a
 quantization of `H = xp`), no critical-line information (the ordinates
 are consumed as given reals; nothing forces `Re s = 1/2`).
 
-**Axiom trail** (all registered Mathlib-debt, machine-checked by the
-`#print axioms` below). Since session 726 the spectral measure is
-CONSTRUCTED — `diagPVM` (s717) + the `Represents` bridge
-(`diagPVM_represents_diagOpMax`, `DiagonalRepresents.lean`) — so
-`spectral_theorem_axiom` is GONE from this witness's closure. What
-remains: the two PVM-integration axioms
-(`weighted_stepFun_L2_convergence`,
-`integralBounded_indicatorBdd_tendsto_axiom`) — these ride the
-*statement* of `Represents` itself (the definitions of `integralBounded`
-on measurable truncations and of `integralUnbounded`'s dense domain),
-not the retired axiom. `nelson_analytic_vector_ess_self_adjoint_axiom`
-(self-adjointness of `diagOpMax` via the closure route) was also here
-until s808, when `diagOpMax_isSelfAdjoint` was re-proved by the direct
-Riesz computation; it is gone. NOT
+**Axiom trail** (machine-checked by the `#print axioms` below). Since
+session 726 the spectral measure is CONSTRUCTED — `diagPVM` (s717) + the
+representation bridge (`DiagonalRepresents.lean`, clamp grade since s732)
+— so `spectral_theorem_axiom` is GONE from this witness's closure.
+`nelson_analytic_vector_ess_self_adjoint_axiom` (self-adjointness of
+`diagOpMax` via the closure route) was also here until s808, when
+`diagOpMax_isSelfAdjoint` was re-proved by the direct Riesz computation;
+it is gone. The measurable-grade twin theorem that statement-carried the
+two kernel-refuted PVM-integration axioms was deleted s888
+(prop-2026-08-12-009); the clamp-grade tie below is pure kernel. NOT
 `berry_keating_operator_existence_axiom`, and NOT
 `spectral_theorem_axiom`. -/
 
@@ -733,24 +732,16 @@ noncomputable def diagonalBKSpectralMeasure :
     UnboundedOperator.zetaOrdinateEnum
     UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint
 
-/-- The constructed spectral measure represents the zeta-ordinate diagonal
-    operator — the s726 `Represents` bridge
-    (`diagPVM_represents_diagOpMax`) instantiated at the zeta-ordinate
-    enumeration. Domain equality and value agreement are THEOREMS about
-    the constructed measure, not properties of a chosen witness. -/
-theorem diagonalBKSpectralMeasure_represents :
-    diagonalBKSpectralMeasure.Represents
-      UnboundedOperator.zetaDiagonalOperator
-      UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint :=
-  UnboundedOperator.diagPVM_represents_diagOpMax
-    UnboundedOperator.zetaOrdinateEnum
-    UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint
+-- `diagonalBKSpectralMeasure_represents` (the measurable-grade twin of the
+-- theorem below, s726) was DELETED s888 under prop-2026-08-12-009: its
+-- statement carried both kernel-refuted PVM axioms through
+-- `SpectralMeasure.Represents`, and the clamp-grade theorem below had
+-- superseded it. Its positive-control pins in
+-- `PVMIntegrationAxiomAudit.lean` were retired with it.
 
 /-- **The PURE-KERNEL Berry–Keating witness statement** (ST-A7 path-(b)
     Stage 3, s732; Nelson-free since s808): the constructed spectral
-    measure `RepresentsC` the
-    zeta-ordinate diagonal operator — the clamp-calculus restatement of
-    `diagonalBKSpectralMeasure_represents`.
+    measure `RepresentsC` the zeta-ordinate diagonal operator.
 
     This is the endgame theorem of the path-(b) program
     (`META/st-a7-path-b-program-2026-07-23.md`): its axiom closure is
@@ -759,8 +750,9 @@ theorem diagonalBKSpectralMeasure_represents :
     until s808, and carries NEITHER PVM Mathlib-debt axiom
     (`weighted_stepFun_L2_convergence`,
     `integralBounded_indicatorBdd_tendsto_axiom`). The measurable twin
-    above carries both axioms *through its statement* (the `Represents`
-    predicate names `integralUnbounded`, whose definition rides them);
+    (deleted s888, prop-2026-08-12-009) carried both axioms *through its
+    statement* (the `Represents` predicate names `integralUnbounded`,
+    whose definition rides them);
     `RepresentsC` names only the clamp calculus
     (`clampedIntegralUnbounded`, s731), so this theorem's closure is
     exactly what its proof uses: the constructive diagonal bridge
@@ -799,8 +791,8 @@ theorem diagonalBKSpectralMeasure_representsC :
       s771 it carries the clamp-grade tie INSIDE the field
       (`diagOpMaxSpectralMeasure`), and the former standalone measurable
       `represents` field is retired with its two PVM-integration debt
-      axioms (approved prop-2026-07-23-002 — the measurable-grade theorem
-      survives standalone as `diagonalBKSpectralMeasure_represents`);
+      axioms (approved prop-2026-07-23-002; the standalone measurable
+      theorem was itself deleted s888, prop-2026-08-12-009);
     * `zerosAreEigenvalues` — genuine: each nontrivial zero's `isZero`
       field feeds `zetaZero_im_mem_pointSpectrum`, whose eigenvector is
       the explicit basis vector at the enumeration index (standard
@@ -1002,9 +994,9 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 #print axioms BerryKeatingOperatorExistenceProperty.spectralBridge_apply
 #print axioms BerryKeatingOperatorExistenceProperty.toNonemptyExistential
 
--- Session 711 diagonal-instantiation additions
+-- Session 711 diagonal-instantiation additions (the measurable twin's
+-- #check retired s888 with the theorem, prop-2026-08-12-009)
 #check @diagonalBKSpectralMeasure
-#check @diagonalBKSpectralMeasure_represents
 #check @diagonalBerryKeatingOperator
 #check @berryKeatingOperator_exists_diagonal
 #check @diagonalBKSpectralMeasure_representsC
@@ -1018,9 +1010,9 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 -- s732 Nelson-presence positive control in PVMIntegrationAxiomAudit.lean
 -- FIRED when `diagOpMax_isSelfAdjoint` was re-proved without it, exactly as
 -- its standing note said it would, and is now an inverted pin plus
--- `assert_pure_kernel`. Compare against the
--- measurable twin directly above it in this block: same operator, same
--- constructed measure, two extra statement-inherited axioms.
+-- `assert_pure_kernel`. (The measurable twin this block used to contrast
+-- against — same operator, same constructed measure, two extra
+-- statement-inherited axioms — was deleted s888.)
 #print axioms diagonalBKSpectralMeasure_representsC
 
 -- Session 711 axiom hygiene, tightened s726: the diagonal witness must NOT

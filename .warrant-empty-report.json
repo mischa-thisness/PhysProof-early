@@ -1,14 +1,14 @@
 {
-  "generated": "2026-08-27T02:03:20Z",
+  "generated": "2026-08-27T02:21:51Z",
   "registry_size": 2,
   "registry_axioms": [
     "weighted_stepFun_L2_convergence",
     "integralBounded_indicatorBdd_tendsto_axiom"
   ],
-  "census_generated": "2026-08-26T22:15:31.434957+00:00",
-  "census_scanned": 17959,
-  "carrier_count": 62,
-  "actionable_count": 58,
+  "census_generated": "2026-08-27T02:21:51.166556+00:00",
+  "census_scanned": 17942,
+  "carrier_count": 53,
+  "actionable_count": 49,
   "headline_contamination_count": 13,
   "headline_contamination": [
     {
@@ -253,15 +253,6 @@
       "is_refutation_artifact": false
     },
     {
-      "decl": "PhysProof.ProjectionValuedMeasure.integralUnbounded.congr_simp",
-      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
-      "refuted_axioms": [
-        "integralBounded_indicatorBdd_tendsto_axiom",
-        "weighted_stepFun_L2_convergence"
-      ],
-      "is_refutation_artifact": false
-    },
-    {
       "decl": "PhysProof.ProjectionValuedMeasure.integralUnbounded_apply_eq_of_tendsto",
       "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
       "refuted_axioms": [
@@ -288,78 +279,10 @@
       "is_refutation_artifact": true
     },
     {
-      "decl": "PhysProof.RiemannHypothesis.diagonalBKSpectralMeasure_represents",
-      "module": "PhysProof.Targets.RiemannHypothesis",
-      "refuted_axioms": [
-        "integralBounded_indicatorBdd_tendsto_axiom",
-        "weighted_stepFun_L2_convergence"
-      ],
-      "is_refutation_artifact": false
-    },
-    {
       "decl": "PhysProof.SpectralMeasure.Represents",
       "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
       "refuted_axioms": [
         "integralBounded_indicatorBdd_tendsto_axiom",
-        "weighted_stepFun_L2_convergence"
-      ],
-      "is_refutation_artifact": false
-    },
-    {
-      "decl": "PhysProof.UnboundedOperator.diagGapOperator_represents",
-      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
-      "refuted_axioms": [
-        "integralBounded_indicatorBdd_tendsto_axiom",
-        "weighted_stepFun_L2_convergence"
-      ],
-      "is_refutation_artifact": false
-    },
-    {
-      "decl": "PhysProof.UnboundedOperator.diagOpMax_domain_eq_integralUnbounded_domain",
-      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
-      "refuted_axioms": [
-        "integralBounded_indicatorBdd_tendsto_axiom",
-        "weighted_stepFun_L2_convergence"
-      ],
-      "is_refutation_artifact": false
-    },
-    {
-      "decl": "PhysProof.UnboundedOperator.diagPVM_represents_diagOpMax",
-      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
-      "refuted_axioms": [
-        "integralBounded_indicatorBdd_tendsto_axiom",
-        "weighted_stepFun_L2_convergence"
-      ],
-      "is_refutation_artifact": false
-    },
-    {
-      "decl": "PhysProof.UnboundedOperator.integralBounded_diagPVM_of_pointwise",
-      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus",
-      "refuted_axioms": [
-        "weighted_stepFun_L2_convergence"
-      ],
-      "is_refutation_artifact": false
-    },
-    {
-      "decl": "PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM",
-      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
-      "refuted_axioms": [
-        "weighted_stepFun_L2_convergence"
-      ],
-      "is_refutation_artifact": false
-    },
-    {
-      "decl": "PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM'",
-      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
-      "refuted_axioms": [
-        "weighted_stepFun_L2_convergence"
-      ],
-      "is_refutation_artifact": false
-    },
-    {
-      "decl": "PhysProof.UnboundedOperator.tendsto_truncIntegrals_diagOpMax",
-      "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
-      "refuted_axioms": [
         "weighted_stepFun_L2_convergence"
       ],
       "is_refutation_artifact": false

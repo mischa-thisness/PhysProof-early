@@ -555,17 +555,12 @@ theorem integralBoundedContinuous_diagPVM (b : HilbertBasis ι ℂ H)
     (stepApprox_diagPVM_tendsto_diagOnBasis b lam f C hf
       (fun i => hfc.continuousAt) x)
 
-theorem integralBounded_diagPVM_of_pointwise (b : HilbertBasis ι ℂ H)
-    (lam : ι → ℝ) (f : ℝ → ℂ) (C : ℝ) (hf : ∀ t, ‖f t‖ ≤ C)
-    (hm : Measurable f)
-    (hpt : ∀ i, Tendsto (fun n => stepScalar f n (lam i)) atTop (nhds (f (lam i)))) :
-    integralBounded (diagPVM b lam) f ⟨C, hf⟩ hm
-      = diagOnBasis b (fun i => f (lam i)) C (fun i => hf (lam i)) := by
-  ext x
-  exact tendsto_nhds_unique
-    (integralBounded_tendsto_stepApprox_meas (diagPVM b lam) f ⟨C, hf⟩ hm x)
-    (stepApprox_diagPVM_tendsto_diagOnBasis_of_pointwise b lam f C hf hpt x)
-
+-- `integralBounded_diagPVM_of_pointwise` (the measurable-grade pointwise
+-- tie, s726) was DELETED s888 with the DiagonalRepresents measurable bloc
+-- (prop-2026-08-12-009): its statement named `integralBounded`, which
+-- carries a kernel-refuted axiom, and its sole consumer was the deleted
+-- truncation-evaluation lemma. The axiom-free continuous tie
+-- `integralBoundedContinuous_diagPVM` above is the live evaluation.
 
 /-! ### Mass-gap-shaped corollaries
 

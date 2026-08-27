@@ -304,10 +304,12 @@ assert_not_axiom_matching RiemannHypothesis.diagonalBKSpectralMeasure_represents
   "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom"
 assert_pure_kernel RiemannHypothesis.diagonalBKSpectralMeasure_representsC
 
--- POSITIVE CONTROL (contrast): the measurable twin on the SAME operator and
--- SAME constructed measure statement-carries both PVM axioms — the pair of
--- lines below is the machine-checked statement of WHY RepresentsC exists.
-assert_uses_axiom_matching RiemannHypothesis.diagonalBKSpectralMeasure_represents uses
-  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
-assert_uses_axiom_matching RiemannHypothesis.diagonalBKSpectralMeasure_represents uses
-  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+-- RETIRED s888: the POSITIVE CONTROL pair on the measurable twin
+-- (`assert_uses_axiom_matching RiemannHypothesis.diagonalBKSpectralMeasure_represents
+-- uses …` for both PVM axioms) is GONE because the twin it pinned is gone —
+-- deleted with the DiagonalRepresents measurable bloc under
+-- prop-2026-08-12-009 (the predicate swap). This is the pin's designed end
+-- state: it existed to state, machine-checked, WHY `RepresentsC` exists;
+-- with the measurable statement deleted there is nothing left to contrast
+-- against, and the `assert_pure_kernel` line above carries the surviving
+-- claim directly.

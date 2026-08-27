@@ -1,9 +1,9 @@
 {
- "generated": "2026-08-26T22:15:31.434957+00:00",
- "lean_max_mtime": 1787781492.2593324,
- "scanned": 17959,
- "pure": 17200,
- "impure_count": 759,
+ "generated": "2026-08-27T02:21:51.166556+00:00",
+ "lean_max_mtime": 1787797153.715155,
+ "scanned": 17942,
+ "pure": 17192,
+ "impure_count": 750,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -2374,13 +2374,6 @@
     "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
    ]
   },
-  "PhysProof.ProjectionValuedMeasure.integralUnbounded.congr_simp": {
-   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
-    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
-   ]
-  },
   "PhysProof.ProjectionValuedMeasure.integralUnbounded_apply_eq_of_tendsto": {
    "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
    "axioms": [
@@ -2467,13 +2460,6 @@
     "PhysProof.RiemannHypothesis.ConnesTraceFormulaHolds.placeholder"
    ]
   },
-  "PhysProof.RiemannHypothesis.diagonalBKSpectralMeasure_represents": {
-   "module": "PhysProof.Targets.RiemannHypothesis",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
-    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
-   ]
-  },
   "PhysProof.RiemannHypothesis.montgomeryPairCorrelation": {
    "module": "PhysProof.Targets.RiemannHypothesis",
    "axioms": [
@@ -2558,49 +2544,10 @@
     "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder"
    ]
   },
-  "PhysProof.UnboundedOperator.diagGapOperator_represents": {
-   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
-    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
-   ]
-  },
-  "PhysProof.UnboundedOperator.diagOpMax_domain_eq_integralUnbounded_domain": {
-   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
-    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
-   ]
-  },
   "PhysProof.UnboundedOperator.diagOp_isEssSelfAdjoint": {
    "module": "PhysProof.Analysis.UnboundedOperator.DiagonalOperator",
    "axioms": [
     "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom"
-   ]
-  },
-  "PhysProof.UnboundedOperator.diagPVM_represents_diagOpMax": {
-   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
-    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
-   ]
-  },
-  "PhysProof.UnboundedOperator.integralBounded_diagPVM_of_pointwise": {
-   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
-   ]
-  },
-  "PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM": {
-   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
-   ]
-  },
-  "PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM'": {
-   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
    ]
   },
   "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom": {
@@ -2613,12 +2560,6 @@
    "module": "PhysProof.Analysis.UnboundedOperator.DiagonalOperator",
    "axioms": [
     "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom"
-   ]
-  },
-  "PhysProof.UnboundedOperator.tendsto_truncIntegrals_diagOpMax": {
-   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
    ]
   },
   "PhysProof.Wheeler.wheeler_finite_energy_bounds_orthogonalization_time": {
@@ -5695,70 +5636,6 @@
    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermion_definite",
    "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermion_pairingDual_conj"
   ],
-  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence": [
-   "PhysProof.PVMRepresents",
-   "PhysProof.ProjectionValuedMeasure.IndicatorBddRefutation.integralBounded_bad_eq_zero",
-   "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable",
-   "PhysProof.ProjectionValuedMeasure.integralBounded",
-   "PhysProof.ProjectionValuedMeasure.integralBounded.congr_simp",
-   "PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_eq_integralBounded",
-   "PhysProof.ProjectionValuedMeasure.integralBounded_add",
-   "PhysProof.ProjectionValuedMeasure.integralBounded_adjoint",
-   "PhysProof.ProjectionValuedMeasure.integralBounded_comp",
-   "PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp",
-   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto",
-   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false",
-   "PhysProof.ProjectionValuedMeasure.integralBounded_one",
-   "PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox",
-   "PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox_meas",
-   "PhysProof.ProjectionValuedMeasure.integralUnbounded",
-   "PhysProof.ProjectionValuedMeasure.integralUnbounded.congr_simp",
-   "PhysProof.ProjectionValuedMeasure.integralUnbounded_apply_eq_of_tendsto",
-   "PhysProof.ProjectionValuedMeasure.mem_integralUnbounded_domain_iff",
-   "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
-   "PhysProof.RiemannHypothesis.diagonalBKSpectralMeasure_represents",
-   "PhysProof.SpectralMeasure.Represents",
-   "PhysProof.UnboundedOperator.diagGapOperator_represents",
-   "PhysProof.UnboundedOperator.diagOpMax_domain_eq_integralUnbounded_domain",
-   "PhysProof.UnboundedOperator.diagPVM_represents_diagOpMax",
-   "PhysProof.UnboundedOperator.integralBounded_diagPVM_of_pointwise",
-   "PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM",
-   "PhysProof.UnboundedOperator.integralBounded_truncFun_idC_diagPVM'",
-   "PhysProof.UnboundedOperator.tendsto_truncIntegrals_diagOpMax",
-   "PhysProof.borelFunctionalCalculus",
-   "PhysProof.cauchySeq_tfc",
-   "PhysProof.functionalCalculus_polynomial",
-   "PhysProof.ib_indep",
-   "PhysProof.integralUnbounded_eq_limUnder",
-   "PhysProof.norm_integralBounded_le",
-   "PhysProof.spectralGenerator_extends",
-   "PhysProof.spectralGenerator_extends_unconditional",
-   "PhysProof.spectralGenerator_restriction",
-   "PhysProof.spectralGenerator_restriction_unconditional",
-   "PhysProof.stones_theorem_forward",
-   "PhysProof.stones_theorem_forward_unconditional",
-   "PhysProof.tendsto_tfc",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_fixed",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.cauchySeq_truncIntegrals",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.inner_truncIntegrals_eq",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_proof_irrel",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain.congr_simp",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain.match_2",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain_dense",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralLinearMap",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.norm_sq_truncIntegral_diff",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.stepApprox_convergence",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.ib_fun_indep",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.inner_tfc_eq",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_inner_diag_eq_integral",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_inner_eq_of_stepApprox_eq",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_one_plus_z_resolvent",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom"
-  ],
   "PhysProof.LCQFT.CausallyConvexM.placeholder": [
    "PhysProof.LCQFT.CausallyConvexM.placeholder",
    "PhysProof.LCQFT.LocCovQFT",
@@ -5938,6 +5815,61 @@
    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_fieldMap_map_smul_axiom",
    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
   ],
+  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence": [
+   "PhysProof.PVMRepresents",
+   "PhysProof.ProjectionValuedMeasure.IndicatorBddRefutation.integralBounded_bad_eq_zero",
+   "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable",
+   "PhysProof.ProjectionValuedMeasure.integralBounded",
+   "PhysProof.ProjectionValuedMeasure.integralBounded.congr_simp",
+   "PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_eq_integralBounded",
+   "PhysProof.ProjectionValuedMeasure.integralBounded_add",
+   "PhysProof.ProjectionValuedMeasure.integralBounded_adjoint",
+   "PhysProof.ProjectionValuedMeasure.integralBounded_comp",
+   "PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp",
+   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto",
+   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false",
+   "PhysProof.ProjectionValuedMeasure.integralBounded_one",
+   "PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox",
+   "PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox_meas",
+   "PhysProof.ProjectionValuedMeasure.integralUnbounded",
+   "PhysProof.ProjectionValuedMeasure.integralUnbounded_apply_eq_of_tendsto",
+   "PhysProof.ProjectionValuedMeasure.mem_integralUnbounded_domain_iff",
+   "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
+   "PhysProof.SpectralMeasure.Represents",
+   "PhysProof.borelFunctionalCalculus",
+   "PhysProof.cauchySeq_tfc",
+   "PhysProof.functionalCalculus_polynomial",
+   "PhysProof.ib_indep",
+   "PhysProof.integralUnbounded_eq_limUnder",
+   "PhysProof.norm_integralBounded_le",
+   "PhysProof.spectralGenerator_extends",
+   "PhysProof.spectralGenerator_extends_unconditional",
+   "PhysProof.spectralGenerator_restriction",
+   "PhysProof.spectralGenerator_restriction_unconditional",
+   "PhysProof.stones_theorem_forward",
+   "PhysProof.stones_theorem_forward_unconditional",
+   "PhysProof.tendsto_tfc",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_fixed",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.cauchySeq_truncIntegrals",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.inner_truncIntegrals_eq",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_proof_irrel",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain.congr_simp",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain.match_2",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain_dense",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralLinearMap",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.norm_sq_truncIntegral_diff",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.stepApprox_convergence",
+   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.ib_fun_indep",
+   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.inner_tfc_eq",
+   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_inner_diag_eq_integral",
+   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_inner_eq_of_stepApprox_eq",
+   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_one_plus_z_resolvent",
+   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc",
+   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom"
+  ],
   "sorryAx": [
    "PhysProof.Awareness.sun_alphabetization_closure_open",
    "PhysProof.Awareness.sun_empirical_self_coupling_open",
@@ -6017,34 +5949,6 @@
    "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
    "PhysProof.yang_mills_it_from_bit",
    "PhysProof.ym_wightman_from_os"
-  ],
-  "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom": [
-   "PhysProof.PVMRepresents",
-   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto",
-   "PhysProof.ProjectionValuedMeasure.integralUnbounded",
-   "PhysProof.ProjectionValuedMeasure.integralUnbounded.congr_simp",
-   "PhysProof.ProjectionValuedMeasure.integralUnbounded_apply_eq_of_tendsto",
-   "PhysProof.ProjectionValuedMeasure.mem_integralUnbounded_domain_iff",
-   "PhysProof.RiemannHypothesis.diagonalBKSpectralMeasure_represents",
-   "PhysProof.SpectralMeasure.Represents",
-   "PhysProof.UnboundedOperator.diagGapOperator_represents",
-   "PhysProof.UnboundedOperator.diagOpMax_domain_eq_integralUnbounded_domain",
-   "PhysProof.UnboundedOperator.diagPVM_represents_diagOpMax",
-   "PhysProof.borelFunctionalCalculus",
-   "PhysProof.cauchySeq_tfc",
-   "PhysProof.functionalCalculus_polynomial",
-   "PhysProof.integralUnbounded_eq_limUnder",
-   "PhysProof.spectralGenerator_extends",
-   "PhysProof.spectralGenerator_extends_unconditional",
-   "PhysProof.spectralGenerator_restriction",
-   "PhysProof.spectralGenerator_restriction_unconditional",
-   "PhysProof.stones_theorem_forward",
-   "PhysProof.stones_theorem_forward_unconditional",
-   "PhysProof.tendsto_tfc",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain_dense",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom"
   ],
   "PhysProof.LieAlgValued1FormIsSmooth.placeholder": [
    "PhysProof.ConnectionForm.localGaugePotential",
@@ -6150,6 +6054,29 @@
    "PhysProof.LCQFT.minkowskiRegionIncl_refl",
    "PhysProof.LCQFT.minkowskiRegionIncl_trans",
    "PhysProof.LCQFT.spacelikeSeparatedRegions_locMorphism_separated"
+  ],
+  "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom": [
+   "PhysProof.PVMRepresents",
+   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto",
+   "PhysProof.ProjectionValuedMeasure.integralUnbounded",
+   "PhysProof.ProjectionValuedMeasure.integralUnbounded_apply_eq_of_tendsto",
+   "PhysProof.ProjectionValuedMeasure.mem_integralUnbounded_domain_iff",
+   "PhysProof.SpectralMeasure.Represents",
+   "PhysProof.borelFunctionalCalculus",
+   "PhysProof.cauchySeq_tfc",
+   "PhysProof.functionalCalculus_polynomial",
+   "PhysProof.integralUnbounded_eq_limUnder",
+   "PhysProof.spectralGenerator_extends",
+   "PhysProof.spectralGenerator_extends_unconditional",
+   "PhysProof.spectralGenerator_restriction",
+   "PhysProof.spectralGenerator_restriction_unconditional",
+   "PhysProof.stones_theorem_forward",
+   "PhysProof.stones_theorem_forward_unconditional",
+   "PhysProof.tendsto_tfc",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain_dense",
+   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc",
+   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom"
   ],
   "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom": [
    "PhysProof.SU2_is_compact_simple",
