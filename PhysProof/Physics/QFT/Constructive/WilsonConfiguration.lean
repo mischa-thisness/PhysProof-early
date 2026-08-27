@@ -48,6 +48,13 @@ group (compactness and the topological-group structure are the s888 in-house
 bricks in `UnitaryGroupCompact.lean`). -/
 abbrev GaugeGroup (N : ℕ) := Matrix.specialUnitaryGroup (Fin N) ℂ
 
+/-- Second countability of `SU(N)` — Mathlib's subtype instance is stated
+for `(s : Set α)` and never fires on the `SetLike` submonoid coercion, so
+the induced-topology transfer is named here. `Pi.borelSpace` on the
+configuration space consumes this. -/
+instance (N : ℕ) : SecondCountableTopology (GaugeGroup N) :=
+  Topology.IsEmbedding.subtypeVal.secondCountableTopology
+
 /-- **The normalized Haar measure on `SU(N)`** — `haarMeasure` at the whole
 compact group (`⊤ : PositiveCompacts`), so the normalization is by
 construction rather than by a chosen constant. -/

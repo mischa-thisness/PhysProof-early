@@ -4,7 +4,7 @@ Forward-looking view. For session-by-session state, see [`CLAUDE.md`](CLAUDE.md)
 
 ---
 
-## Current state (session <!-- AUTO-STATE:session -->887<!-- /AUTO-STATE:session -->)
+## Current state (session <!-- AUTO-STATE:session -->888<!-- /AUTO-STATE:session -->)
 
 Counts below are AUTO-STATE markers refilled by `scripts/update-doc-state.py`;
 they track the live source-of-truth files rather than a snapshot. This block
@@ -12,7 +12,7 @@ was frozen at session 307 until the session-789 documentation audit.
 
 **Open sorrys: <!-- AUTO-STATE:counts:open -->7<!-- /AUTO-STATE:counts:open --> attackable**, plus <!-- AUTO-STATE:sorrys:permanent -->26<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design admissions (paper-§8 `HonestGaps`, `ChiangTest`, `CompressionIntelligence`, `TaoICM`, `LanguageOfThought`, `Sun`) which are **not** a backlog.
 
-**Honest done: <!-- AUTO-STATE:counts:headline -->677 = 577 genuine + 21 specified + 79 axiom-discharged + 3 vacuous<!-- /AUTO-STATE:counts:headline -->**, of <!-- AUTO-STATE:counts:total -->855<!-- /AUTO-STATE:counts:total --> tracked declarations. Silent axiom-discharge count: 0.
+**Honest done: <!-- AUTO-STATE:counts:headline -->657 = 557 genuine + 21 specified + 79 axiom-discharged (excl. 3 vacuous + 13 warrant-empty + 7 inhabitation-only)<!-- /AUTO-STATE:counts:headline -->**, of <!-- AUTO-STATE:counts:total -->855<!-- /AUTO-STATE:counts:total --> tracked declarations. Silent axiom-discharge count: 0.
 
 **Axioms: <!-- AUTO-STATE:axioms -->158 axioms<!-- /AUTO-STATE:axioms -->** at <!-- AUTO-STATE:axioms:levels -->L2 64 · L3 24 · L4 69 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Average trust level <!-- AUTO-STATE:axioms:trust-avg -->2.14<!-- /AUTO-STATE:axioms:trust-avg --> against a ≥ 2.20 target; <!-- AUTO-STATE:axioms:coverage-pct -->40.0%<!-- /AUTO-STATE:axioms:coverage-pct --> carry experimental-benchmark coverage via the dependency graph.
 

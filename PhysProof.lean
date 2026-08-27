@@ -225,6 +225,7 @@ import PhysProof.Physics.QFT.Axioms.Reconstruction
 import PhysProof.Physics.QFT.Renormalization.EpsteinGlaser
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import PhysProof.Physics.QFT.Constructive.WilsonConfiguration
+import PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit

@@ -167,9 +167,9 @@
           "id": "U3-gibbs-measure",
           "what": "The Wilson–Gibbs measure: exp(−β·S_Wilson) density against product Haar, with Z > 0 (continuity + compactness) and normalization PROVED.",
           "verify": "lake build; `gibbs_isProbability` kernel-checked; no assumed positivity fields",
-          "status": "open",
-          "landed_session": null,
-          "notes": ""
+          "status": "landed",
+          "landed_session": 888,
+          "notes": "wilsonGibbs = Z⁻¹·exp(−β·S)·d(∏Haar) CONSTRUCTED: generic Gibbs engine (integrability by compactness bound, Z>0 proved, withDensity normalization kernel-checked) + honest Wilson action (literal plaquette holonomy product, real Matrix.trace — renamed wilsonGibbsAction for decl-index uniqueness vs the two abstract wilsonActions) + su2_wilsonGibbs_anchor. Bricks en route: SecondCountableTopology for Matrix type synonym + SU(N) (SetLike coercion blocks Mathlib's Set-typed subtype instance). All assert_pure_kernel green; full build 8706 jobs."
         },
         {
           "id": "U4-plaquette-expectation",

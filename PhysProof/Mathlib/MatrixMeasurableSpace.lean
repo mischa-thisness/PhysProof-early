@@ -45,4 +45,12 @@ noncomputable instance matrixMeasurableSpace {m n : Type*} [Fintype m]
 instance matrixBorelSpace {m n : Type*} [Fintype m] [Fintype n] :
     BorelSpace (Matrix m n ℂ) := ⟨rfl⟩
 
+/-- Second countability of the matrix topology — transferred along the type
+synonym (`Matrix`'s `TopologicalSpace` is definitionally the pi instance, so
+`inferInstanceAs` closes it). Needed by `Pi.borelSpace` when the
+configuration space `E → SU(N)` asks for its Borel certificate. -/
+instance matrixSecondCountable {m n : Type*} [Fintype m] [Fintype n] :
+    SecondCountableTopology (Matrix m n ℂ) :=
+  inferInstanceAs (SecondCountableTopology (m → n → ℂ))
+
 end PhysProof
