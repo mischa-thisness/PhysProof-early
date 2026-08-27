@@ -593,6 +593,16 @@ when the relevant unit is built-layer**.
 Ordered by *unblocking power* — work earlier in the list unblocks more
 of the rest of the stack.
 
+> **D1 emphasis (session 888, `prop-2026-08-26-001` approved).** The declared
+> next summit theorem is the **Osterwalder–Seiler strong-coupling gap** —
+> finite-volume lattice Yang–Mills has a mass gap at strong coupling,
+> formulated as decay of correlations of the finite-lattice **Wilson–Gibbs
+> measure** (finite product of Haar on SU(N) + Dobrushin/cluster bound),
+> **not** as transfer-operator spectrum. That elevates the Layer 12 measure
+> construction (M1 — decomposed as road-003, `scripts/road.py`) and the
+> Layer 13 strong-coupling expansion (M2) ahead of their default positions
+> below. See `docs/STRATEGY.md` § Pillar 1 for the M1–M4 ladder.
+
 1. **Layer 1 closure** — finish the unbounded-operator spectral theorem
    and the named PVM convergence lemmas. Highest leverage; underpins
    everything else.

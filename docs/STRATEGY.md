@@ -33,7 +33,39 @@ the demonstration **visible, continuous, and accelerating**.
 
 ### Pillar 1: Yang-Mills Mass Gap ($1M Millennium Prize)
 
-**Current state (session <!-- AUTO-STATE:session -->887<!-- /AUTO-STATE:session -->):** <!-- AUTO-STATE:counts:open -->7<!-- /AUTO-STATE:counts:open --> attackable open, <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions, preserved by policy). **Headline done <!-- AUTO-STATE:counts:headline -->677 = 577 genuine + 21 specified + 79 axiom-discharged + 3 vacuous<!-- /AUTO-STATE:counts:headline -->** (see `.proof-kind-history.jsonl` for the live split). **Pillar 1: SHAPED except 2 ledger-kind blockers** per `release-audit.py --pillar yang-mills` (s711): every YM-scope axiom again carries a named referent — the s711 registry fix ledgered the 20 docstring-declared debt axioms (16 `freeScalarField_*` W-axiom lifts, `bosonGramPerm_cons_laplace`, 2 `fermionDualMapExt_*`, `baez_huerta_commutative_axiom`) into `mathlibDebtItems`, flipping them from L4-unclassified back to L2-named and dropping the audit from 21 blockers to 2 — and every YM-scope `_unconditional` companion is status=done. The 2 remaining blockers are `mathlib_pr` ledger entries (`weighted_stepFun_L2_convergence`, `spectral_theorem_bounded_self_adjoint`, both status=drafted) whose "filed upstream" exit criterion predates the in-house charter; they keep the verdict BLOCKED pending the in-house-referent tooling (s711 proposal). Two attack strategies are formalized (lattice + Euclidean/OS). **Active pillar rotated yang-mills → riemann (session 394)** — yang-mills closed; the remaining deep work is the charter build queue in `docs/YANG-MILLS-CONSTRUCTION.md` (§3). Per-session closure history (s450 three-closure loop, s439–s443 companion sweep, s419 SignedRiesz arc, s394 Kraft/Clebsch reformulations, s392 Yarotsky, s331 Fermion bound ladder, …) lives in `JOURNAL/` and `.sorry-db` attempt history — those track it better than a changelog here.
+**Current state (session <!-- AUTO-STATE:session -->888<!-- /AUTO-STATE:session -->):** <!-- AUTO-STATE:counts:open -->7<!-- /AUTO-STATE:counts:open --> attackable open, <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions, preserved by policy). **Headline done <!-- AUTO-STATE:counts:headline -->657 = 557 genuine + 21 specified + 79 axiom-discharged (excl. 3 vacuous + 13 warrant-empty + 7 inhabitation-only)<!-- /AUTO-STATE:counts:headline -->** (see `.proof-kind-history.jsonl` for the live split). **Pillar 1: SHAPED except 2 ledger-kind blockers** per `release-audit.py --pillar yang-mills` (s711): every YM-scope axiom again carries a named referent — the s711 registry fix ledgered the 20 docstring-declared debt axioms (16 `freeScalarField_*` W-axiom lifts, `bosonGramPerm_cons_laplace`, 2 `fermionDualMapExt_*`, `baez_huerta_commutative_axiom`) into `mathlibDebtItems`, flipping them from L4-unclassified back to L2-named and dropping the audit from 21 blockers to 2 — and every YM-scope `_unconditional` companion is status=done. The 2 remaining blockers are `mathlib_pr` ledger entries (`weighted_stepFun_L2_convergence`, `spectral_theorem_bounded_self_adjoint`, both status=drafted) whose "filed upstream" exit criterion predates the in-house charter; they keep the verdict BLOCKED pending the in-house-referent tooling (s711 proposal). Two attack strategies are formalized (lattice + Euclidean/OS). **Active pillar rotated yang-mills → riemann (session 394)** — yang-mills closed; the remaining deep work is the charter build queue in `docs/YANG-MILLS-CONSTRUCTION.md` (§3). Per-session closure history (s450 three-closure loop, s439–s443 companion sweep, s419 SignedRiesz arc, s394 Kraft/Clebsch reformulations, s392 Yarotsky, s331 Fermion bound ladder, …) lives in `JOURNAL/` and `.sorry-db` attempt history — those track it better than a changelog here.
+
+**Summit reframe (session 888 — D1 of `prop-2026-08-26-001`, approved by
+Mischa).** The next summit theorem on the Yang-Mills road is the
+**Osterwalder–Seiler strong-coupling gap**: *finite-volume lattice Yang–Mills
+has a mass gap at strong coupling*, formulated as **decay of correlations of
+the finite-lattice Wilson–Gibbs measure** (finite product of Haar on SU(N) +
+a Dobrushin/cluster bound — the modern probabilistic route), **not** as
+transfer-operator spectrum, which runs into the repo's own hardest wall (the
+`compact_operator_spectral` shape that ate 82 sessions). Milestone ladder:
+
+- **M1** — the finite-lattice Wilson–Gibbs measure as a genuine probability
+  measure (decomposed as **road-003**, `python3 scripts/road.py show
+  road-2026-08-26-003`): configuration space as the finite product of Haar
+  on SU(N); `exp(−β·S_Wilson)` density with `Z > 0` **proved**; plaquette
+  expectations as genuine integrals. The repo currently has **no** genuine
+  Wilson–Gibbs measure — `WilsonLoopExpectation` has *assumed* fields, and
+  the OS road's measure is the trivial vacuum.
+- **M2** — strong-coupling correlation decay: the Dobrushin/cluster bound
+  for the constructed measure at small β (exponential decay of plaquette
+  correlations; charter Layer 13's strong-coupling milestone).
+- **M3** — the defined lattice gap: the decay rate of the constructed
+  measure as a defined object. M1–M3 supply exactly the defined objects
+  that the honest restatements of
+  `latticeGapSurvivesContinuumLimit_unconditional` and `uv_stability`
+  are blocked on (both are kernel-registered statement bugs today).
+- **M4** — the summit: the Osterwalder–Seiler theorem itself, at finite
+  volume, over the M1 measure with the M2 bound.
+
+Nobody in any proof assistant appears to be working this lane
+(absence-of-search-results evidence, flagged as such in the package's
+inherited-authority list). Charter Layers 12/13 carry the mathematics; the
+D5 decision (OSforGFF: audit-then-port) covers the Layers-3/4/10 overlap.
 
 **The FockSpace architectural pause CLOSED (sessions 266–329):**
 The FockSpace refactor was deferred 60 consecutive sessions before being
