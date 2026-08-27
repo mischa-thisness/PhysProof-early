@@ -151,9 +151,9 @@
           "id": "U1-ecosystem-audit",
           "what": "The OSforGFF/ecosystem audit session (D5 input): verify the v2.0 claims in-repo (axiom-freedom incl. bochner/gaussian-field deps, license, pin), decide import/port/ignore for charter Layers 3/4/10; AND check Mathlib's Haar-measure API shape on finite products of compact groups at the pin (the M1 feasibility check — expected elementary, verify not assume).",
           "verify": "META/osforgff-audit-<date>.md with the decision + the Haar API findings",
-          "status": "open",
-          "landed_session": null,
-          "notes": ""
+          "status": "landed",
+          "landed_session": 888,
+          "notes": "META/osforgff-audit-2026-08-26.md landed (the verify artifact). OSforGFF: now v3.2 (Aug 2026, generic d>=2 — package cited v2.0), claims mechanically pinned at source (Guardrails.lean #guard_msgs pins all six headline theorems to the kernel three + statement types; the same discipline as our assert_pure_kernel), Apache-2.0, BUT pinned Lean 4.33.0-rc1 (above even D6's approved 4.32.2 target) and its own deps ride rev=main (unpinned). VERDICT: port-with-attribution confirmed, DEPEND disqualified twice over; sequence the port after the D6 bump; port step 0 = clone+rebuild+re-run guardrails (turning READ rows into VERIFIED — nothing was rebuilt in this audit, said explicitly). M1 HAAR FEASIBILITY at OUR pin, EXECUTED (lake env lean probes): haarMeasure (⊤ : PositiveCompacts G) is normalized — μ(univ)=1 KERNEL-CHECKED in the probe, IsProbabilityMeasure in 3 lines; Measure.pi + pi.instIsProbabilityMeasure give the product; ONE named absence — unitaryGroup/specialUnitaryGroup compactness does not exist in Mathlib at our pin and is an in-house brick (~40-80 LOC, closed+bounded+finite-dim Heine-Borel), now the first item of U2's pricing. Also: wrap the normalized Haar as abbrev (a def hides Measure.pi from instance search — measured). M1 proceeds independently of the port."
         },
         {
           "id": "U2-config-space",
