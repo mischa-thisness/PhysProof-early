@@ -227,6 +227,10 @@ button, input { font: inherit; }
 .a-more { background: none; border: 0; color: var(--text2); cursor: pointer; padding: 4px 6px; min-height: 28px; font-size: 12px; text-decoration: underline dotted; }
 .a-more:hover { color: var(--text-bright); }
 .a-conf { display: inline-block; padding: 0 6px; border-radius: 999px; font-size: 12px; border: 1px solid var(--border2); color: var(--text2); }
+/* the band-dot picture (touches the world): the proved band as a wash, the datum as a bead */
+#atlas-inspect .a-bd-wrap { margin: 4px 0 6px; }
+#atlas-inspect .a-bd { display: block; width: 100%; max-width: 340px; height: auto; }
+#atlas-inspect .a-bd text { font-family: inherit; }
 
 
 /* ---- the persistent margin: title block, general notes, legend, revisions,

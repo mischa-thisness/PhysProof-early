@@ -11,9 +11,10 @@
 // subject, sorry attempt sessions) · Actions: Light ancestry (pulse), Open
 // source (PPLeanRefs.open + full-viewer link), Open in Graph view, Copy link.
 // Module / continent / bedrock focus render their own summaries.
-import { STATUS, KIND, KIND_NAMES, STATUS_NAMES, FLAG, TRUST, NONE_U8, NONE_U16 } from '../data/format.js';
+import { STATUS, KIND, KIND_NAMES, STATUS_NAMES, FLAG, TRUST, NONE_U8, NONE_U16, EMP_ROLE, EMP_ROLE_NAMES, EMP_KLASS_NAMES, EMPQ, EMPX } from '../data/format.js';
 import { STATUS_PLAIN, statusCss } from '../palette.js';
-import { drawGlyph, shapeForNode, SHAPE_WORD } from './legend.js';
+import { drawGlyph, shapeForNode, SHAPE_WORD, markForNode, MARK_SHORT, MARK_WORD, ROLE_WORD } from './legend.js';
+import { bandDotSvg, fracToNum, fmtNum, fmtMeasure } from './banddot.js';
 import { gloss, STATUS_GLOSS } from './gloss.js';
 import { sortedNeighbours } from '../graph/traverse.js';
 import { humanise, shortDeclName } from '../labels.js';
@@ -22,6 +23,49 @@ import { word } from './guide.js';
 const TRUST_LABEL = { 0: 'kernel-pure', 1: 'L2 Mathlib debt', 2: 'L3 physics standard', 3: 'L4 physics extended', 4: 'L5 placeholder', 5: 'compiler-trusted', 6: 'sorry', 7: 'unstratified', 255: 'not in census' };
 const MARK_LABEL = { cf: 'conditional form (takes its conclusion as a hypothesis)', ad: 'axiom-discharged (body is the axiom it discharges)', ev: 'ex-falso / vacuous', uh: 'unused hypothesis' };
 const PLG_BAND = (c) => (c >= 80 ? 'strong analogy' : c >= 60 ? 'fair analogy' : c >= 40 ? 'loose analogy' : 'weak analogy');
+
+// ---- the third channel (s888): "Touches the world". Words for the discrimination classes and the
+// authored plain-language bank keyed by role x class — analogy, self-rated confidence, and where
+// it breaks (PLAIN-LANGUAGE-PROTOCOL: the confidence is the honesty valve; breaks always stated).
+const KLASS_WORD = {
+  DISCRIMINATING: 'discriminating — the test could plausibly have failed (no more than a decade of room)',
+  WEAK: 'weak — one to six decades of room before the theorem would have broken',
+  NON_DISCRIMINATING: 'non-discriminating — more than six decades of room',
+  UNFALSIFIABLE_BY_WIDTH: 'unfalsifiable by width — the bound has no informative finite endpoint',
+  SELF_BANDED_TAUTOLOGY: 'could not have failed by construction — the bound IS the measurement’s own ±σ window',
+  UNDEFINED_ZERO_WIDTH: 'could not have failed by construction — a zero-width measurement',
+  NEGATED_CLAIM: 'a negated claim — proved NOT inside the band',
+  HYPOTHESIS_POSITION: 'a hypothesis — the containment is assumed, so the theory is refuted if the datum sits inside',
+  unscored: 'unscored — the scanner found the site but no band it could measure',
+  unparsed: 'unparsed — the bound did not parse',
+};
+const PLG_EMP = {
+  measurement: { text: 'A datum record is a witness statement on file: the number, its stated uncertainty, who measured it and where it was published. Nothing here is proved — it is what the world said, copied into the library.', conf: 85, breaks: 'a record can be copied wrongly; the kernel checks arithmetic against it, never the citation itself.' },
+  datum_record: { text: 'A Measurement-typed record with no benchmark row: a theory-side number or a toy wearing the datum’s uniform.', conf: 70, breaks: 'the uniform is the same; only the missing row tells them apart.' },
+  prediction: {
+    DISCRIMINATING: { text: 'An arrow shot at a small target: the proved band is barely wider than the measurement, so the theorem could have missed and did not.', conf: 80, breaks: 'landing inside a narrow band once proves consistency, not truth — a wrong theory can also land inside it.' },
+    WEAK: { text: 'An arrow shot at a barn door with room to spare: the datum sits inside, but the band was wide enough that a miss was unlikely.', conf: 80, breaks: 'the decades of room are the honest number; the tick alone flatters the test.' },
+    NON_DISCRIMINATING: { text: 'An arrow shot at the side of a hill: the band is so wide that almost any value would have landed inside.', conf: 85, breaks: 'this still records a real relationship between a theorem and a datum; it just could not have failed.' },
+    byc: { text: 'A target drawn around the arrow after it landed: the bound is the measurement’s own window, or has no width, so the statement could not have failed by construction.', conf: 90, breaks: 'by-construction claims can still be honest bookkeeping (a definition anchored to data) — they are simply not tests.' },
+    other: { text: 'A prediction whose band the scanner could not measure: the site is real, the room is unknown.', conf: 55, breaks: 'without a parsed band there is no way to say how tight the test was; open the source.' },
+  },
+  derived: { text: 'A lock on the bound: instead of quoting a number from a paper, the theorem ties its band to a computation the kernel performed inside this library.', conf: 75, breaks: 'the lock is the theorem’s NAME matching the project’s _matches_derived convention; the atlas does not re-derive the bound.' },
+  falsifier: { text: 'A trap that sprang: the statement proves the datum sits OUTSIDE the band, so whatever predicted the band is refuted — or the project’s own prediction missed and says so.', conf: 80, breaks: 'a proved miss is a fact about a band and a datum, not a verdict on the theory behind them; read the docstring.' },
+  negation: { text: 'A proved miss: the literal sits outside the interval, kept on the books instead of quietly widened.', conf: 80, breaks: 'the negation is as exact as the literal; a later edition of the datum can move it.' },
+  mutant_rejected: { text: 'A planted wrong answer the check caught: the datum was deliberately falsified and the containment proof failed, as it should.', conf: 90, breaks: 'one caught mutant shows the check can fail; it does not measure how many kinds of error it would catch.' },
+  falsifier_chain: { text: 'Modus tollens armed: if the theory needed the datum inside that band, the theory is out.', conf: 75, breaks: 'the chain refutes a hypothesis, not a named theory; which theory sits behind the hypothesis is prose.' },
+  triangle: { text: 'A structure built from several cited measurements at once — the shape the numbers make together.', conf: 70, breaks: 'the structure is a type-level record; the measurements inside it carry their own tests.' },
+  anchored: { text: 'This statement mentions a cited datum in its statement or its working.', conf: 75, breaks: 'mentioning a datum is not being tested against it; only the marks say a band was checked.' },
+  covered_axiom: { text: 'An assumption some datum-bearing statement leans on: the experiment would not have been checkable without it.', conf: 65, breaks: 'leaning on an assumption is a kernel fact; whether the datum truly supports the assumption is not.' },
+  framework: { text: 'The instrument itself: the definitions and lemmas every validation statement is written with.', conf: 85, breaks: 'the framework touches no datum of its own.' },
+};
+function plgFor(roleName, klassName, byC) {
+  const bank = PLG_EMP[roleName];
+  if (!bank) return null;
+  if (roleName !== 'prediction') return bank;
+  if (byC) return bank.byc;
+  return bank[klassName] || bank.other;
+}
 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; }
 function sec(title) { const s = el('div', 'a-sec'); s.appendChild(el('h4', null, title)); return s; }
@@ -59,7 +103,7 @@ export function createInspect(root, atlas, opts) {
     if (items.length > n) { const li = el('li'); const more = el('button', 'a-more', 'show all ' + items.length); more.type = 'button'; more.addEventListener('click', () => { listExpanded[key] = true; render(current); }); li.appendChild(more); ul.appendChild(li); }
     return ul;
   }
-  function head(title, kindLabel, statusIdx, trust, plainWord, kindIdx) {
+  function head(title, kindLabel, statusIdx, trust, plainWord, kindIdx, markShape) {
     const h = el('div', 'a-panel-head');
     const box = el('div'); box.style.cssText = 'flex:1 1 auto;min-width:0';
     if (statusIdx !== undefined && statusIdx !== null) {
@@ -74,7 +118,18 @@ export function createInspect(root, atlas, opts) {
       cv.title = wordTxt + ' — the mark this node carries on the drawing';
       cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Map glyph: ' + wordTxt);
       const t = el('div', 'a-ins-title', title); t.style.cssText = 'flex:1 1 auto;min-width:0';
-      trow.append(cv, t);
+      trow.appendChild(cv);
+      if (markShape) {
+        // the third channel's mark, drawn the way the drawing draws it (a cut-out in the fill)
+        const mv = document.createElement('canvas'); mv.className = 'a-ins-mark';
+        mv.width = 44; mv.height = 44; mv.style.cssText = 'width:22px;height:22px;flex:0 0 auto;margin-top:1px';
+        drawGlyph(mv, markShape, statusCss(pal, statusIdx, trust));
+        const mw = (MARK_SHORT[markShape] || markShape) + ' — ' + (MARK_WORD[markShape] || '');
+        mv.title = mw + ' (how this statement touches the world)';
+        mv.setAttribute('role', 'img'); mv.setAttribute('aria-label', 'Map mark: ' + mw);
+        trow.appendChild(mv);
+      }
+      trow.appendChild(t);
       box.appendChild(trow);
     } else box.appendChild(el('div', 'a-ins-title', title));
     const badges = el('div', 'a-badges');
@@ -117,7 +172,9 @@ export function createInspect(root, atlas, opts) {
     const full = atlas.name(i);
     const st = statusOf(i), trust = S.TRST[i], flags = S.FLAG[i];
     const kindLbl = word(kindName(i), names);
-    root.appendChild(head(names === 'lean' ? full : humanise(shortDeclName(full)), kindLbl, st, trust, (names !== 'lean' && kindLbl !== (KIND_NAMES[S.KIND[i]] || '')) ? (KIND_NAMES[S.KIND[i]] || '') : null, S.KIND[i]));
+    const empRole = atlas.hasEmpirical ? S.EMPR[i] : 0;
+    const markShape = empRole ? markForNode(empRole, shapeForNode(st, S.KIND[i])) : null;
+    root.appendChild(head(names === 'lean' ? full : humanise(shortDeclName(full)), kindLbl, st, trust, (names !== 'lean' && kindLbl !== (KIND_NAMES[S.KIND[i]] || '')) ? (KIND_NAMES[S.KIND[i]] || '') : null, S.KIND[i], markShape));
     body.appendChild(crumbs([
       { text: 'Atlas', fn: () => app.focusRoot && app.focusRoot() },
       { text: atlas.regionName(r), fn: () => app.focusRegion && app.focusRegion(r), title: atlas.regionGloss(r) },
@@ -182,6 +239,10 @@ export function createInspect(root, atlas, opts) {
     if (S.KIND[i] === KIND.axiom) { const b = el('button', 'a-more', 'light everything resting on this assumption'); b.type = 'button'; b.addEventListener('click', () => app.flood && app.flood(i)); kv('reach', b); }
     s4.appendChild(dl);
     body.appendChild(s4);
+    // ---- the third channel: how this statement touches the world (only when the atlas carries the layer)
+    if (empRole) {
+      try { body.appendChild(touchesTheWorld(i, empRole, nd, markShape)); } catch (e) { console.error(e); body.appendChild(el('div', 'a-muted', 'Could not render the empirical section: ' + (e && e.message))); }
+    }
     // position
     const s5 = sec('Position');
     const d = S.DPTH[i];
@@ -226,6 +287,107 @@ export function createInspect(root, atlas, opts) {
       { label: 'Copy link', fn: (ev) => copyLink(ev.currentTarget) },
     ]));
     root.appendChild(body);
+  }
+  // ---------------------------------------------------------------- touches the world (s888)
+  // Every figure comes from the bin (role, klass bits, band position) or the shard's emp record
+  // (exact Fraction strings from the Lean literal, the YAML row labelled as such); every string is
+  // count-free; a verdict word appears only beside the fact that earns it.
+  function touchesTheWorld(i, role, nd, markShape) {
+    const s = sec('Touches the world');
+    const q = S.EMPQ[i], x = S.EMPX[i];
+    const roleName = EMP_ROLE_NAMES[role] || 'none';
+    const em = nd && nd.emp ? nd.emp : null;
+    const klassName = EMP_KLASS_NAMES[q & EMPQ.KLASS_MASK] || 'unscored';
+    const byC = klassName === 'SELF_BANDED_TAUTOLOGY' || klassName === 'UNDEFINED_ZERO_WIDTH' || klassName === 'UNFALSIFIABLE_BY_WIDTH' || !!(x & EMPX.DEFINITIONAL);
+    const dl = el('dl', 'a-kv');
+    const kv = (k, v) => { dl.appendChild(el('dt', null, k)); const d = el('dd'); if (typeof v === 'string') d.textContent = v; else d.appendChild(v); dl.appendChild(d); };
+    const link = (href, text) => { const a = el('a', null, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+    // the role, in words; every role the pipeline recorded when there are several
+    let roleLine = ROLE_WORD[roleName] || roleName;
+    if (em && Array.isArray(em.roles) && em.roles.length > 1) roleLine += ' (also: ' + em.roles.filter((r2) => r2 !== roleName).map((r2) => (ROLE_WORD[r2] || r2)).join('; ') + ')';
+    if (markShape) roleLine += ' — drawn as ' + (MARK_SHORT[markShape] || markShape);
+    kv('role', roleLine);
+    if (!em) { kv('details', nd ? 'no empirical record in this shard' : 'loading…'); s.appendChild(dl); return s; }
+    const isDatum = role === EMP_ROLE.measurement || role === EMP_ROLE.datum_record;
+    const isBand = role === EMP_ROLE.prediction || role === EMP_ROLE.derived || role === EMP_ROLE.falsifier || role === EMP_ROLE.negation || role === EMP_ROLE.mutant_rejected || role === EMP_ROLE.falsifier_chain;
+    const emp = (pal && pal.css && pal.css.emp) || {};
+    if (isDatum) {
+      const v = fracToNum(em.v), u = fracToNum(em.u);
+      if (v !== null) kv('value', fmtMeasure(v, u) + (em.un ? ' ' + em.un : '') + (em.v && /\//.test(String(em.v)) ? '  (exact: ' + em.v + (em.u ? ' ± ' + em.u : '') + ')' : ''));
+      if (em.un) kv('unit', em.un + ' (from the @experiment block)');
+      if (em.l_dimension) kv('dimension', String(em.l_dimension).replace(/^Dimension\./, ''));
+      if (em.dn) kv('experiment', em.dn);
+      if (em.l_source || em.cite) kv('source', em.l_source || em.cite);
+      if (em.l_year || em.y) kv('year', String(em.l_year || em.y));
+      if (em.lab) kv('lab', em.lab + ' (from the @experiment block)');
+      const doi = em.l_doi || em.doi;
+      if (doi) kv('DOI', link('https://doi.org/' + doi, doi + ' ↗'));
+      if (em.tb || em.bn) kv('theory bound', (em.bn ? em.bn : '') + (em.tb ? (em.bn ? ' — ' : '') + em.tb : '') + ' (from the @experiment block)');
+      if (em.w) kv('witness level', 'declared ' + em.w);
+      if (em.pass !== undefined && em.pass !== null) kv('YAML says', 'pass: ' + String(em.pass) + ' (hand-authored; only a proved negation on another statement corroborates a miss)');
+      if (em.rows && em.rows > 1) kv('benchmark rows', em.rows + ' rows share this record');
+      if (em.toy) kv('hygiene', 'flagged a toy record by the measurement-hygiene report');
+      if (role === EMP_ROLE.datum_record) kv('benchmark row', 'none — a theory constant, a toy, or a demonstration');
+      if (em.d) { const di = atlas.byName.get(String(em.d)); kv('⊢ derived lock in this file', di !== undefined ? nodeButton(di) : el('span', 'a-plain', String(em.d))); }
+    }
+    if (isBand) {
+      // the picture: the proved band as a wash, the datum as a bead with whiskers
+      const lo = em.b ? fracToNum(em.b[0]) : null, hi = em.b ? fracToNum(em.b[1]) : null;
+      const val = fracToNum(em.mv), sg = fracToNum(em.mu);
+      const outside = !!(q & EMPQ.NEGATED);
+      const beadCol = (q & EMPQ.OWN_MISS) ? (emp.ownMiss || pal.css.red) : (q & EMPQ.MUTANT) ? (emp.mutant || pal.css.text3) : outside ? (emp.outside || pal.css.text2)
+        : byC ? ((emp.klass && emp.klass[3]) || pal.css.text3) : klassName === 'DISCRIMINATING' ? ((emp.klass && emp.klass[0]) || pal.css.text) : klassName === 'WEAK' ? ((emp.klass && emp.klass[1]) || pal.css.text2) : ((emp.klass && emp.klass[2]) || pal.css.text3);
+      let picVal = val;
+      if (picVal === null && role === EMP_ROLE.negation && em.lit !== undefined) picVal = fracToNum(em.lit);
+      if (picVal !== null && (lo !== null || hi !== null)) {
+        const svg = bandDotSvg({ lo, hi, openHi: !!(x & EMPX.OPEN_HIGH) || hi === null, openLo: !!(x & EMPX.OPEN_LOW) || lo === null, val: picVal, sigma: sg || 0, color: beadCol, ground: pal && pal.css ? pal.css.stage : undefined,
+          title: 'The proved band as a wash, the datum as a bead with its ±σ whiskers' });
+        if (svg) { const wrap = el('div', 'a-bd-wrap'); wrap.appendChild(svg); s.appendChild(wrap); }
+      }
+      if (em.braw) kv('bound (Lean)', String(em.braw));
+      if (em.b) kv('band', '[' + (lo === null ? '−∞' : fmtNum(lo)) + ', ' + (hi === null || (x & EMPX.OPEN_HIGH) ? '∞' : fmtNum(hi)) + ']' + ((x & EMPX.APPROX_ENDPOINT) ? ' — an endpoint is approximate here; the exact bound is the Lean text' : ''));
+      if (val !== null) kv('datum', fmtMeasure(val, sg) + (em.mv && /\//.test(String(em.mv)) ? '  (exact: ' + em.mv + (em.mu ? ' ± ' + em.mu : '') + ')' : ''));
+      if (role === EMP_ROLE.negation && em.lit !== undefined) kv('proves', em.lit + ' ∉ the interval');
+      // the verdict: icon + word, only beside the fact that earns it
+      let verdict = null;
+      if (q & EMPQ.OWN_MISS) verdict = '○ outside — the project’s own prediction proved outside its band (YAML pass: false, corroborated by this proved negation)';
+      else if (q & EMPQ.MUTANT) verdict = '○ outside — a planted error, rejected as it should be';
+      else if (outside) verdict = '○ outside — proved not inside the band';
+      else if (q & EMPQ.CONTAINED) verdict = '● inside its band';
+      else if (role === EMP_ROLE.falsifier_chain) verdict = '△ hypothesis — if the datum sits inside, the theory is out';
+      if (verdict) kv('verdict', verdict);
+      if (x & EMPX.ALSO_NEGATED) kv('note', 'this statement also carries a negated claim');
+      // accuracy: the approach margin in decades, with its class word
+      if (typeof em.m === 'number' && Number.isFinite(em.m)) kv('margin', em.m.toFixed(2) + ' decades of room before the theorem would have broken — ' + (KLASS_WORD[klassName] || klassName));
+      else if (byC) kv('margin', 'not on the ramp — ' + (KLASS_WORD[klassName] || 'could not have failed by construction'));
+      else if (klassName !== 'unscored' || em.k) kv('class', KLASS_WORD[em.k || klassName] || (em.k || klassName));
+      if (typeof em.sd === 'number' && Number.isFinite(em.sd)) kv('slack', em.sd.toFixed(2) + ' decades (band width over measurement width)');
+      if (em.side) kv('binding side', em.side + ((x & EMPX.EDGE_FROM_DATA) ? ' — this edge was set from the data itself' : ''));
+      if (x & EMPX.DEFINITIONAL) kv('witness level', 'declared definitional — the band was set by definition, not by a test');
+      if (em.sk) kv('claim', em.sk + (em.via ? ' — inherited from the instance ' + String(em.via).replace(/^PhysProof\./, '') : ''));
+      if (Array.isArray(em.meas) && em.meas.length) { const box = el('ul', 'a-list'); for (const mi of em.meas.slice(0, 4)) { const li = el('li'); li.appendChild(nodeButton(mi)); box.appendChild(li); } kv('measurement', box); }
+      if (em.mf) kv('measured in', String(em.mf));
+      if (em.d) { const di = atlas.byName.get(String(em.d)); kv('⊢ derived lock in this file', di !== undefined ? nodeButton(di) : el('span', 'a-plain', String(em.d))); }
+      if (role === EMP_ROLE.derived) kv('lock', 'named ' + '_matches_derived' + ' — the bound is a kernel computation in this library' + (em.outside_pill_scope ? ' (outside the dashboard pill’s scope)' : ''));
+      if (em.hyp) kv('chain', 'the containment is a hypothesis of this statement (modus tollens)');
+    }
+    if (Array.isArray(em.ds) && em.ds.length) kv('docstring says', em.ds.map((d) => '«' + d + '»').join(', '));
+    if (role === EMP_ROLE.triangle && Array.isArray(em.meas)) kv('built from', em.meas.length + ' cited measurements');
+    if (role === EMP_ROLE.anchored && Array.isArray(em.meas) && em.meas.length) { const box = el('ul', 'a-list'); for (const mi of em.meas.slice(0, 4)) { const li = el('li'); li.appendChild(nodeButton(mi)); box.appendChild(li); } kv('mentions', box); }
+    s.appendChild(dl);
+    // plain language: the authored analogy for this role x class, with its confidence and where it breaks
+    const plg = plgFor(roleName, klassName, byC);
+    if (plg) {
+      const p = el('div', 'a-plain', plg.text); p.style.marginTop = '6px'; s.appendChild(p);
+      const c = el('span', 'a-conf', 'confidence ' + plg.conf + ' · ' + PLG_BAND(plg.conf)); c.title = 'How faithfully the analogy preserves the real structure (0–100)'; s.appendChild(c);
+      s.appendChild(el('div', 'a-muted', 'Where this breaks: ' + plg.breaks));
+    }
+    // provenance: the three timestamps this section was joined from
+    const src = em.src || {};
+    const vsrc = (atlas.validation && atlas.validation.sources) || {};
+    const stamp = ['benchmark ' + String(src.benchmark || vsrc.benchmark || '?').slice(0, 10), 'slack ' + String(src.slack || vsrc.slack || '?').slice(0, 10) + (src.slackRefreshed ? ' (refreshed in memory at build)' : ''), vsrc.matrix ? 'matrix ' + String(vsrc.matrix).slice(0, 10) : ''].filter(Boolean).join(' · ');
+    const st2 = el('div', 'a-muted', 'joined from: ' + stamp); st2.style.cssText = 'font-size:11px;margin-top:4px'; s.appendChild(st2);
+    return s;
   }
   // ---------------------------------------------------------------- module
   function renderModule(m, shard) {

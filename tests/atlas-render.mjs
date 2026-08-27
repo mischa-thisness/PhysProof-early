@@ -443,6 +443,38 @@ console.log('using flag set: ' + chosen.name);
     check('inspect(i) over 300 random decls never throws, non-empty', insp.threw === 0 && insp.empty === 0, `ok=${insp.ok} empty=${insp.empty} threw=${insp.threw} ${insp.samples[0] ? '| ' + insp.samples[0] : ''}`);
     // let detail shards resolve
     await new Promise((r) => setTimeout(r, 500));
+
+    // ---- the empirical layer in the inspect panel: known nodes, by NAME (SOFT when a name is gone) ----
+    if (manifest.validation && typeof manifest.validation === 'object') {
+      const KNOWN = [
+        { name: 'PhysProof.hensen2015', re: [/cited datum/, /\u00b1/, /2015/], mark: /reticle/ },
+        { name: 'PhysProof.hensen_consistent_with_qm', re: [/inside its band/, /decades/], mark: /band-dot/, bd: true },
+        { name: 'PhysProof.chsh_tsirelson_matches_derived', re: [/derived cross-reference/, /_matches_derived/], mark: /lock/ },
+        { name: 'PhysProof.bbn_lithium7_not_consistent_with_sbbn_band', re: [/outside/, /own prediction/], mark: /bead outside/ },
+        { name: 'PhysProof.z_mass_mutant_rejected', re: [/planted/], mark: /bead outside/ },
+        { name: 'PhysProof.gr_prediction_not_mem_hulse_taylor_1sigma', re: [/outside/, /honest negation/] },
+      ];
+      for (const k of KNOWN) {
+        const got = await page.evaluate(async (name) => {
+          const a = window.__atlas; const i = a.atlas.byName.get(name);
+          if (i === undefined) return null;
+          a.debug.inspect(i);
+          await new Promise((r) => setTimeout(r, 700));   // the region shard arrives, the panel re-renders
+          const mk = document.querySelector('#atlas-inspect .a-ins-mark');
+          return { text: a.inspect.text(), mark: mk ? mk.getAttribute('aria-label') || '' : '', bd: !!document.querySelector('#atlas-inspect .a-bd') };
+        }, k.name);
+        const short = k.name.replace(/^PhysProof\./, '');
+        if (!got) { check('inspect: ' + short + ' (name present)', false, 'not in this atlas', true); continue; }
+        const okText = k.re.every((re) => re.test(got.text));
+        const okMark = !k.mark || k.mark.test(got.mark);
+        const okBd = !k.bd || got.bd;
+        check('inspect: ' + short + ' says how it touches the world', okText && okMark && okBd, JSON.stringify({ mark: got.mark.slice(0, 60), bd: got.bd, missing: k.re.filter((re) => !re.test(got.text)).map(String) }));
+      }
+      await page.evaluate(() => window.__atlas.debug.clear());
+    } else {
+      const noEmp = await page.evaluate(() => { const a = window.__atlas; const t = a.debug.inspect(0); a.debug.clear(); return { touches: /Touches the world/.test(t), mark: !!document.querySelector('#atlas-inspect .a-ins-mark') }; });
+      check('no validation block: the inspect panel carries no empirical section', !noEmp.touches && !noEmp.mark, JSON.stringify(noEmp));
+    }
     // time-lapse + strata quick exercise
     const tl = await page.evaluate(async () => {
       const a = window.__atlas; a.debug.setSession(Math.floor((a.renderer.sessionMin + a.renderer.sessionMax) / 2)); await a.debug.frame(); const l1 = a.debug.sample().lit;
