@@ -1538,7 +1538,12 @@ def stage7b_empirical(A):
         primary = None
         if pos_claims:
             primary = pos_claims[0]
-            e["roles"].add("prediction")
+            # an UNSCORED positive claim (the scanner found a containment site but no band it could measure —
+            # a framework lemma quantifying over intervals, a literal it could not parse) earns no band role:
+            # a mark without a measured fact would be a verdict without evidence. The claim still rides the
+            # shard with klass 'unscored'.
+            if primary.get("klass") in SCORED_KLASSES:
+                e["roles"].add("prediction")
         if neg_claims:
             nc = neg_claims[0]
             e["q"] |= EMPQ_BITS["NEGATED"]
@@ -1594,7 +1599,7 @@ def stage7b_empirical(A):
     for dc in A.decls:
         if dc.kind in THEOREM_LIKE and dc.idx not in dc_claims:
             for t in dc.deps:
-                if t in tag_claims:
+                if t in tag_claims and "prediction" in emp[tag_claims[t]]["roles"]:
                     src = emp[tag_claims[t]]
                     e = rec_for(dc)
                     e["roles"].add("prediction")
