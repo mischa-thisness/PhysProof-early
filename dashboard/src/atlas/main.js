@@ -197,6 +197,12 @@ function boot() {
     let mask = null;
     let layoutT = store.get().layout === 'strata' ? 1 : 0;
     renderer.setLayoutT(layoutT);
+    // ?lens=empirical on an atlas without the layer: coerce to honesty and say so (never a dim, empty sun).
+    // `initial` feeds the margin / legend / guide below, so it is corrected too.
+    if (store.get().lens === 'empirical' && !atlas.hasEmpirical) {
+      store.set({ lens: 'purity' }, { push: false }); initial.lens = 'purity';
+      setTimeout(() => setStatus('This atlas carries no experimental data — showing honesty instead.'), 80);
+    }
     renderer.setLens(store.get().lens);
     renderer.setStage(stageName);
     const sessionMax = atlas.manifest.sessionMax || renderer.sessionMax || 1;
@@ -429,6 +435,7 @@ function boot() {
       if (lensMenu) { lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); return; }
       lensMenu = document.createElement('div'); lensMenu.className = 'a-menu'; lensMenu.setAttribute('role', 'menu');
       const opts = [['purity', 'Honesty — proved from bedrock vs assumptions'], ['kind', 'Kind — theorems, definitions, instances, axioms'], ['region', 'Continent — which physics'], ['age', 'Age — session the file was born'], ['frontier', 'Frontier — ready to be closed today']];
+      if (atlas.hasEmpirical) opts.push(['empirical', 'Empirical — how tightly each statement was tested against data']);
       for (const [id, label] of opts) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', store.get().lens === id ? 'true' : 'false'); b.textContent = label; b.addEventListener('click', () => { store.set({ lens: id }); renderer.setLens(id); margin.setLens(id); guide.setLens(id); legend.setLens(id); lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); say('Lens: ' + label); }); lensMenu.appendChild(b); }
       els.btnLens.parentElement.appendChild(lensMenu); els.btnLens.setAttribute('aria-expanded', 'true');
     });
@@ -702,7 +709,10 @@ function boot() {
     store.subscribe((s, keys) => {
       if (keys.includes('focus') && ((s.focus || null) !== currentFocusString())) applyFocus(s.focus, true);
       if (keys.includes('layout')) { const t = s.layout === 'strata' ? 1 : 0; if (t !== (layoutT > 0.5 ? 1 : 0)) { els.btnLayout.setAttribute('aria-pressed', t ? 'true' : 'false'); animateLayout(t); } }
-      if (keys.includes('lens')) { renderer.setLens(s.lens); margin.setLens(s.lens); guide.setLens(s.lens); legend.setLens(s.lens); }
+      if (keys.includes('lens')) {
+        if (s.lens === 'empirical' && !atlas.hasEmpirical) { store.set({ lens: 'purity' }, { push: false }); setStatus('This atlas carries no experimental data — showing honesty instead.'); }
+        else { renderer.setLens(s.lens); margin.setLens(s.lens); guide.setLens(s.lens); legend.setLens(s.lens); }
+      }
       if (keys.includes('stage') && s.stage !== stageName) setStage(s.stage);
       if (keys.includes('zone') && s.zone && s.zone !== zoneEcho && !keys.includes('v')) {
         zoneEcho = s.zone;
@@ -786,6 +796,7 @@ function boot() {
       titleRows: els.titleBlock ? Array.from(els.titleBlock.querySelectorAll('.a-tb-rows dt')).map((d) => d.textContent) : [],
     });
     debug.hover = (i) => { setHover(i, 40, 40, true); return (i >= 0 && els.tooltip && !els.tooltip.hidden) ? els.tooltip.textContent : ''; };
+    debug.lens = () => store.get().lens;
     api.labels = labels; api.inspect = inspect; api.legend = legend; api.timeline = timeline; api.margin = margin; api.callouts = callouts; api.book = book; api.tour = tour;
     // last-resort safety: if the first frame never fires (context lost at once), resolve anyway
     setTimeout(() => { if (!firstFrame) resolveReady(); }, 4000);

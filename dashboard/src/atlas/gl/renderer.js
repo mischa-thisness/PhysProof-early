@@ -52,7 +52,7 @@ export function createRenderer(ctx, atlas, opts) {
     pulseT0: 0, pulseOn: false, selDepth: 0, band: 0, isolate: 0, isolateKind: 0,
     hoverModule: -1, maskCount: 0, hoverFan: 0, stage: 0,
   };
-  const LENS_ID = { purity: 0, kind: 1, region: 2, age: 3, frontier: 4 };
+  const LENS_ID = { purity: 0, kind: 1, region: 2, age: 3, frontier: 4, empirical: 5 };
   const dirty = { scene: true, hulls: true };
   let pending = null; // {x, y, resolve}
   let raf = 0, running = false, destroyed = false;

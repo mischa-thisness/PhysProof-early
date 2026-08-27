@@ -387,7 +387,7 @@ console.log('using flag set: ' + chosen.name);
       check('title block appends MARGIN after REV with a live figure', emp.dts[7] === 'REV' && emp.dts[8] === 'MARGIN' && /DEC/.test(emp.dds[8] || ''), JSON.stringify({ dts: emp.dts.slice(6), dd: emp.dds[8] }));
       check('general note 7 is on the sheet', !!emp.info && emp.info.notes === 7, (emp.info && emp.info.notes) + ' notes');
       check('hover tooltip carries the empirical line on a prediction', emp.role3 >= 0 && emp.tip.split('\n').length >= 3 && /band/.test(emp.tip), JSON.stringify(emp.tip).slice(0, 140));
-      check('band-0 continent stat line names cited data', emp.stats.some((s) => /cited data/.test(s)), JSON.stringify(emp.stats.slice(0, 3)).slice(0, 160), true);
+      check('band-0 continent stat lines carry the empirical tallies', emp.stats.some((s) => /cited data|mention a datum/.test(s)), JSON.stringify(emp.stats.slice(0, 3)).slice(0, 160), true);
     } else {
       check('no validation block: no marks group, 8 title rows, 6 notes, 2-line tooltip', emp.rows.length === 0 && emp.dts.length === 8 && !!emp.info && emp.info.notes === 6, JSON.stringify({ rows: emp.rows.length, dts: emp.dts.length, notes: emp.info && emp.info.notes }));
     }
@@ -723,6 +723,45 @@ if (hasData && Array.isArray(manifest.pathways) && manifest.pathways.length) {
   check('the Book starts a tour from its route row', t3.btns.includes('Tour') && t3.active, JSON.stringify(t3.btns));
   const real = filterErrors(errors);
   check('no console errors across the tour', real.length === 0, real.slice(0, 3).join(' | '));
+  await browser.close();
+}
+
+// 4e. the empirical lens (s888): colour is accuracy and verdict. Present <=> manifest.validation;
+//     on the EMP-free fixture ?lens=empirical coerces to honesty with a status line. Motion stays ON
+//     here (the later flood / settle checks need it).
+{
+  const { browser, page, errors } = await launch(chosen.args);
+  await page.goto(ORIGIN + '/atlas?lens=empirical', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  let ok = false;
+  try {
+    await page.waitForFunction(() => window.__atlas && window.__atlas.ready && (window.__atlas.__done = window.__atlas.__done || (window.__atlas.ready.then(() => { window.__atlas.__ok = true; }), true)) && window.__atlas.__ok === true, { timeout: 20000, polling: 100 });
+    ok = true;
+  } catch (e) { /* timeout */ }
+  await new Promise((r) => setTimeout(r, 600));
+  const e0 = await page.evaluate(async () => {
+    const a = window.__atlas; if (a.debug.frame) await a.debug.frame();
+    const leg = document.getElementById('atlas-legend');
+    return {
+      lens: a.debug.lens ? a.debug.lens() : null, glLens: a.renderer ? a.renderer.state.lens : null, on: !!(a.atlas && a.atlas.hasEmpirical),
+      sheet: a.debug.titleBlock ? a.debug.titleBlock() : '',
+      firstGroup: leg ? ((leg.querySelector('.a-leg-group') || {}).textContent || '') : '', rows: leg ? leg.querySelectorAll('.a-leg-row').length : 0,
+      guide: ((document.getElementById('atlas-guide') || {}).textContent || ''), status: ((document.getElementById('atlas-status') || {}).textContent || ''),
+      lit: a.debug.sample ? a.debug.sample().lit : -1,
+    };
+  });
+  const expectOnE = !!(manifest.validation && typeof manifest.validation === 'object');
+  if (expectOnE) {
+    check('?lens=empirical boots on the empirical lens', ok && e0.lens === 'empirical' && e0.glLens === 5, JSON.stringify({ lens: e0.lens, gl: e0.glLens }));
+    check('title block SHEET reads EMPIRICAL', /EMPIRICAL/.test(e0.sheet), e0.sheet.replace(/\s+/g, ' ').slice(0, 80));
+    check('legend swaps to the accuracy group under the lens', /accuracy/i.test(e0.firstGroup) && e0.rows >= 8, JSON.stringify({ firstGroup: e0.firstGroup, rows: e0.rows }));
+    check('guide copy names where the lens breaks', /breaks/i.test(e0.guide) && /decades/i.test(e0.guide), e0.guide.length + ' chars');
+    check('the empirical lens renders', e0.lit > 0, 'lit=' + e0.lit);
+    await page.screenshot({ path: path.join(OUT, 'atlas-empirical-band0.png') });
+  } else {
+    check('?lens=empirical without the layer coerces to honesty and says so', ok && e0.lens === 'purity' && e0.glLens === 0 && /no experimental data/i.test(e0.status), JSON.stringify({ lens: e0.lens, gl: e0.glLens, status: e0.status.slice(0, 70) }));
+  }
+  const realE = filterErrors(errors);
+  check('no console errors under the empirical lens', realE.length === 0, realE.slice(0, 3).join(' | '));
   await browser.close();
 }
 

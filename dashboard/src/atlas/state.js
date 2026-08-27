@@ -1,6 +1,6 @@
 // Proof Atlas — URL-backed store.
 //
-// {layout:'sun'|'strata', lens:'purity'|'kind'|'region'|'age'|'frontier',
+// {layout:'sun'|'strata', lens:'purity'|'kind'|'region'|'age'|'frontier'|'empirical',
 //  stage:'galaxy'|'blueprint', zone:'<SECTOR>/<band>'|null,
 //  focus:'d:<fullName>'|'m:<Module.Path>'|'r:<slug>'|'b:<Const>'|null,
 //  v:'x,y,s', t:<session>|null, names:'plain'|'lean', book:bool, tour:'<pathway-id>'|null, stop:<int>|null, debug, nogl}
@@ -9,7 +9,8 @@
 // t names book tour stop debug nogl.
 
 export const LAYOUTS = new Set(['sun', 'strata']);
-export const LENSES = new Set(['purity', 'kind', 'region', 'age', 'frontier']);
+// 'empirical' (s888) is accepted by the URL and coerced back to 'purity' by main.js when the atlas carries no experimental data
+export const LENSES = new Set(['purity', 'kind', 'region', 'age', 'frontier', 'empirical']);
 export const STAGES = new Set(['galaxy', 'blueprint']);
 export const NAMES = new Set(['plain', 'lean']);
 // Zone strings are "<SECTOR>/<band>": the region slug uppercased (letters,

@@ -47,7 +47,7 @@ export const NOTE_EMPIRICAL = 'Interior marks are how a statement touches the wo
 export const DO_NOT_SCALE = 'DO NOT SCALE AREA — DENSITY IS LAYOUT, NOT EVIDENCE';
 
 const BAND_NAME = ['CONTINENTS', 'FILES', 'STATEMENTS'];
-const LENS_NAME = { purity: 'HONESTY', kind: 'KIND', region: 'CONTINENT', age: 'AGE', frontier: 'FRONTIER' };
+const LENS_NAME = { purity: 'HONESTY', kind: 'KIND', region: 'CONTINENT', age: 'AGE', frontier: 'FRONTIER', empirical: 'EMPIRICAL' };
 
 export function createMargin(els, atlas, opts) {
   opts = opts || {};

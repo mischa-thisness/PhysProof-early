@@ -174,10 +174,23 @@ export function createLegend(el, atlas, opts) {
   // counts
   const statusCount = new Uint32Array(32), kindCount = new Uint32Array(16), regionCount = new Uint32Array(64), carriesByTrust = new Uint32Array(8);
   const markCount = new Uint32Array(8);   // isolate-4 groups, from EMPR (the empirical layer)
+  // the accuracy group under the empirical lens: 0..3 the discrimination ramp (tight / room / wide /
+  // by-construction-or-unscored), then datum, lock, outside, own miss, mutant, mentions
+  const accCount = { ramp: new Uint32Array(4), datum: 0, lock: 0, outside: 0, ownMiss: 0, mutant: 0, mentions: 0 };
   const hasEmp = !!atlas.hasEmpirical;
   for (let i = 0; i < atlas.N; i++) {
     statusCount[S.STAT[i]]++; kindCount[Math.min(15, S.KIND[i])]++;
     if (i < atlas.nDecl) { const r = S.REGN[i]; if (r < 64) regionCount[r]++; if (hasEmp) markCount[markGroupOf(S.EMPR[i])]++; }
+    if (hasEmp && i < atlas.nDecl && S.EMPR[i]) {
+      const role = S.EMPR[i], q = S.EMPQ[i], klass = q & 15, byC = (klass === 4 || klass === 5 || klass === 6) || (S.EMPX[i] & 32);
+      if (role === EMP_ROLE.measurement) accCount.datum++;
+      else if (role === EMP_ROLE.derived) accCount.lock++;
+      else if (role === EMP_ROLE.mutant_rejected) accCount.mutant++;
+      else if (q & 64) accCount.ownMiss++;
+      else if (role === EMP_ROLE.falsifier || role === EMP_ROLE.negation || (q & 32)) accCount.outside++;
+      else if (role === EMP_ROLE.prediction || role === EMP_ROLE.falsifier_chain) accCount.ramp[byC ? 3 : klass === 1 ? 0 : klass === 2 ? 1 : klass === 3 ? 2 : 3]++;
+      else if (role === EMP_ROLE.triangle || role === EMP_ROLE.anchored || role === EMP_ROLE.covered_axiom) accCount.mentions++;
+    }
     if (S.STAT[i] === STATUS.CARRIES_AXIOM) { const t = S.TRST[i]; carriesByTrust[t >= 1 && t <= 4 ? t : 0]++; }
   }
   function censusFooter() {
@@ -243,10 +256,32 @@ export function createLegend(el, atlas, opts) {
       const kn = document.createElement('div'); kn.className = 'a-leg-note'; kn.textContent = 'Shapes repeat the colours, so the kinds stay readable without them. Zoom in for the shapes to resolve.';
       body.appendChild(kn);
     }
+    const empLens = lens === 'empirical' && hasEmp;
+    if (empLens) {
+      // Empirical lens: colour is accuracy and verdict, so the honesty rows would describe colours
+      // that are not on screen — the key swaps groups (as the Kind lens does)
+      const gE = document.createElement('div'); gE.className = 'a-leg-group'; gE.textContent = 'What each colour means (accuracy)';
+      body.appendChild(gE);
+      const emp = pal.css.emp || {};
+      const ramp = emp.klass || [];
+      body.appendChild(staticRow('disc', ramp[0] || pal.css.text2, 'tight — the test could have failed (no more than a decade of room)', accCount.ramp[0]));
+      body.appendChild(staticRow('disc', ramp[1] || pal.css.text2, 'room to spare — one to six decades', accCount.ramp[1]));
+      body.appendChild(staticRow('disc', ramp[2] || pal.css.text3, 'wide band — more than six decades of room', accCount.ramp[2]));
+      body.appendChild(staticRow('disc', ramp[3] || pal.css.text3, 'could not have failed by construction, or unscored', accCount.ramp[3]));
+      body.appendChild(staticRow('reticle', emp.datum || pal.css.text2, 'a cited datum record', accCount.datum));
+      body.appendChild(staticRow('lock', emp.lock || pal.css.text2, 'a derived cross-reference', accCount.lock));
+      body.appendChild(staticRow('banddot-out', emp.outside || pal.css.text2, 'proved outside a band — a falsifier that fired, or an honest miss', accCount.outside));
+      body.appendChild(staticRow('banddot-out', emp.ownMiss || pal.css.red, 'the project’s own prediction proved outside its band', accCount.ownMiss));
+      body.appendChild(staticRow('banddot-out', emp.mutant || pal.css.text3, 'a planted error, rejected', accCount.mutant));
+      body.appendChild(staticRow('disc', emp.covered || pal.css.text2, 'mentions a cited datum, or is built from several', accCount.mentions));
+      const en = document.createElement('div'); en.className = 'a-leg-note';
+      en.textContent = 'A dim dot passed with room to spare — read the decades, not the tick. Colour never says a datum is right, only how tightly a statement was tested against it.';
+      body.appendChild(en);
+    }
     const g1 = document.createElement('div'); g1.className = 'a-leg-group'; g1.textContent = 'What each dot means (honesty)';
-    if (lens !== 'kind') body.appendChild(g1);
+    if (lens !== 'kind' && !empLens) body.appendChild(g1);
     const statusEnum = enums.status || STATUS;
-    for (const name of lens === 'kind' ? [] : STATUS_ORDER) {
+    for (const name of (lens === 'kind' || empLens) ? [] : STATUS_ORDER) {
       if (statusEnum[name] === undefined) continue;
       const idx = statusEnum[name];
       const n = statusCount[idx] || 0;

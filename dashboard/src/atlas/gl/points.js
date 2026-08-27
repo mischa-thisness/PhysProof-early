@@ -31,6 +31,16 @@
 // Every honesty special glyph outranks a mark; marks fade in above ~5-6 px.
 // Mirrored by markForNode() in ui/legend.js. Isolate mode 4 = by mark group.
 //
+// EMPIRICAL LENS (u_lens == 5): colour is accuracy and verdict — one sea-green
+// hue on the discrimination class of the statement's scored claim (bright =
+// the test could have failed, dim = decades of room, grey-green = could not
+// have failed by construction), the datum cyan on measurements, the bright
+// green on derived locks; verdicts ride ONLY beside a mark (purple = proved
+// outside a band, red = the project's own miss with a proved negation, grey =
+// a rejected mutant). Roles that only mention a datum keep the base hue at
+// 0.75; everything without a role dims like the frontier lens. A record built
+// from several measurements reads as a triangle (glyph 13) under this lens.
+//
 // FRONTIER LENS (u_lens == 4): aux.a carries the precomputed "every
 // prerequisite is already proved" flag; frontier nodes take u_lut[28], the rest
 // go dim. u_stage (0 galaxy / 1 blueprint) trims the glow so the blueprint
@@ -108,6 +118,7 @@ void main() {
   // shapes need ~3px to resolve; floor only under the Kind lens where the
   // shape IS the message (costs a little clutter, buys legibility)
   if (u_lens == 1 && !bedrock) rpx = max(rpx, 3.0);
+  if (u_lens == 5 && !bedrock && empRole != 0 && empRole != 2 && empRole != 12) rpx = max(rpx, 3.0);
   rpx *= u_sizeMul;
 
   // glyph — MIRRORED by shapeForNode() in ui/legend.js (the JS single
@@ -137,6 +148,8 @@ void main() {
     else if (kind == 9) g = 11;
     else g = 0;
   }
+  // Empirical lens: a record built from several cited measurements reads as a triangle
+  if (u_lens == 5 && !bedrock && empRole == 8 && (g == 0 || g == 2)) g = 13;
   // definitions / instances are the scaffolding, not the honesty story: a touch quieter than theorems
   float defDim = (g == 2 || g == 3) ? 0.78 : 1.0;
 
@@ -172,6 +185,20 @@ void main() {
   } else if (u_lens == 4) {
     // frontier: cyan where every prerequisite is already proved, dim elsewhere
     col = (x.a > 0u && !bedrock) ? u_lut[28] : u_lut[63];
+  } else if (u_lens == 5) {
+    // empirical: accuracy and verdict (see the header). LUT: 65 datum, 66 lock, 67 own miss,
+    // 68 outside, 69 mutant, 70 base hue, 72..75 the discrimination ramp, 63 dim
+    int klass = empQ & 15;
+    bool byConstruction = (klass == 4 || klass == 5 || klass == 6) || ((empX & 32) != 0);
+    if (bedrock) col = u_lut[15];
+    else if (empRole == 0 || empRole == 2 || empRole == 12) col = u_lut[63];
+    else if (empRole == 1) col = u_lut[65];
+    else if (empRole == 7) col = u_lut[66];
+    else if (empRole == 11) col = u_lut[69];
+    else if ((empQ & 64) != 0) col = u_lut[67];
+    else if (empRole == 4 || empRole == 5 || (empQ & 32) != 0) col = u_lut[68];
+    else if (empRole == 3 || empRole == 6) col = byConstruction ? u_lut[75] : (klass == 1) ? u_lut[72] : (klass == 2) ? u_lut[73] : (klass == 3) ? u_lut[74] : u_lut[75];
+    else col = u_lut[70];
   } else {
     float u = clamp((birth - u_sessionMin) / max(1.0, u_sessionMax - u_sessionMin), 0.0, 1.0);
     col = bedrock ? u_lut[15] : mix(u_lut[61], u_lut[62], u);
@@ -184,6 +211,11 @@ void main() {
   if (u_stage == 1) glow *= 0.45;   // blueprint: linework, not light
   if (ghost > 0.5) { alpha = 0.15; glow = 0.0; }
   if (u_lens == 4 && !(x.a > 0u)) { alpha *= 0.30; glow *= 0.15; }
+  if (u_lens == 5 && !bedrock) {
+    // the empirical lens dims what carries no role (as the frontier lens does) and quiets "mentions a datum"
+    if (empRole == 0 || empRole == 2 || empRole == 12) { alpha *= 0.30; glow *= 0.15; }
+    else if (empRole == 9) alpha *= 0.75;
+  }
   float ring = 0.0;
   if (u_hasSel == 1) {
     if (m <= 0.0) { col = mix(col, u_lut[63], 0.7); alpha *= 0.32; glow *= 0.25; }
@@ -258,6 +290,15 @@ flat in int v_mark; flat in float v_markX; flat in float v_markA;
 uniform int u_pickMode; uniform float u_aa; uniform float u_time; uniform vec3 u_lut[96]; uniform float u_ringPx;
 out vec4 o;
 
+// equilateral triangle, apex up (glyph 13: a record built from several cited measurements)
+float sdTri(vec2 p, float r) {
+  const float k = sqrt(3.0);
+  p.y = -p.y;
+  p.x = abs(p.x) - r; p.y = p.y + r / k;
+  if (p.x + k * p.y > 0.0) p = vec2(p.x - k * p.y, -k * p.x - p.y) / 2.0;
+  p.x -= clamp(p.x, -2.0 * r, 0.0);
+  return -length(p) * sign(p.y);
+}
 float sdStar(vec2 p, float r, float rays, float inner) {
   float ang = atan(p.y, p.x);
   float rr = r * (inner + (1.0 - inner) * pow(abs(cos(rays * 0.5 * ang)), 6.0));
@@ -298,6 +339,7 @@ void main() {
   else if (v_glyph == 9) { d = abs(len - r * 0.8) - r * 0.2; }
   else if (v_glyph == 11) { d = len - r; float notch = length(p - vec2(r * 0.9, 0.0)) - r * 0.45; d = max(d, -notch); }
   else if (v_glyph == 12) { d = len - r * 0.55; float spokes = min(abs(p.x), abs(p.y)) - max(0.6, r * 0.16); d = min(d, max(spokes, len - r * 1.3)); }
+  else if (v_glyph == 13) { d = sdTri(p, r * 1.15); }
   else { d = len - r; }
   float core = 1.0 - smoothstep(-aa, aa, d);
   float glow = exp(-(len * len) / (2.0 * pow(r * 1.05 + 0.5, 2.0))) * 0.42 * v_glow;
