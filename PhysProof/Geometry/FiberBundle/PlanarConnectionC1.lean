@@ -74,6 +74,14 @@ structure PlanarConnectionC1 (𝔸 : Type*) [NormedRing 𝔸] [NormedAlgebra ℝ
   /-- `d₂A₁` really is that derivative, at every point. -/
   hd₂A₁ : ∀ s t : ℝ,
     HasDerivAt (fun t' => toPlanarConnection.A₁ s t') (d₂A₁ s t) t
+  /-- `d₁A₂` is JOINTLY continuous — the "C" of C1. s888 U4 amendment: as
+  first landed (same session, U2) the structure carried only the
+  differentiability witnesses, i.e. it said "differentiable", not "C1";
+  the derivative extraction needs the modulus of continuity at the corner
+  and per-slice FTC integrability, both of which live here. -/
+  contd₁A₂ : Continuous (Function.uncurry d₁A₂)
+  /-- `d₂A₁` is jointly continuous — see `contd₁A₂`. -/
+  contd₂A₁ : Continuous (Function.uncurry d₂A₁)
 
 namespace PlanarConnectionC1
 
@@ -106,6 +114,8 @@ noncomputable def constPlanarC1 (a b : 𝔸) (ha : star a = -a)
     simpa [PlanarConnection.constPlanar] using hasDerivAt_const s b
   hd₂A₁ := fun s t => by
     simpa [PlanarConnection.constPlanar] using hasDerivAt_const t a
+  contd₁A₂ := continuous_const
+  contd₂A₁ := continuous_const
 
 /-- **The degenerate check: for a constant connection `F` is the commutator**
 `[a, b] = a*b − b*a` — the derivative half vanishes, everywhere. This is the
@@ -156,6 +166,11 @@ noncomputable def sinShear (c : 𝔸) (hc : star c = -c) : PlanarConnectionC1 �
   d₂A₁ := fun _ t => Real.cos t • c
   hd₁A₂ := fun s t => hasDerivAt_const s (0 : 𝔸)
   hd₂A₁ := fun s t => (Real.hasDerivAt_sin t).smul_const c
+  contd₁A₂ := continuous_const
+  contd₂A₁ := by
+    have : Continuous fun p : ℝ × ℝ => Real.cos p.2 • c :=
+      (Real.continuous_cos.comp continuous_snd).smul continuous_const
+    simpa [Function.uncurry] using this
 
 /-- **The non-degeneracy witness: the sine shear's field strength at the
 origin is `−c`** — nonzero for `c ≠ 0`, and produced entirely by the

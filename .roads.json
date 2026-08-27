@@ -110,9 +110,9 @@
           "id": "U4-derivative-extraction",
           "what": "Under C1: firstOrderTerm(S,T) = S·T·(∂₂A₁ − ∂₁A₂)(0,0) + o(S·T) — converting the transverse differences the s877 bound only estimates into the derivative half of F.",
           "verify": "lake build; = 0 on constPlanar (consistency with s877/s886); ≠ 0 on the U2 non-constant witness",
-          "status": "open",
-          "landed_session": null,
-          "notes": ""
+          "status": "landed",
+          "landed_session": 888,
+          "notes": "firstOrderTerm_extraction: ∃δ>0 ∀ 0≤S,T≤δ, ‖firstOrderTerm(S,T) − (S·T)•(∂₂A₁−∂₁A₂)(0,0)‖ ≤ ε·S·T — the honest ε-δ box form of o(S·T). Route: per-slice FTC (slice_A₁/slice_A₂ via integral_eq_sub_of_hasDerivAt) + corner modulus from joint continuity, two symmetric halves each ≤ ε/2·S·T. REQUIRED a structure amendment (finding #3): PlanarConnectionC1 as landed at U2 carried only HasDerivAt witnesses — 'differentiable', not C1; contd₁A₂/contd₂A₁ joint-continuity fields added (both witnesses re-instantiate trivially). Consistency: exact 0 on constPlanarC1 (s877 agreement); sinShear extracts coefficient c (= quatI ≠ 0 at the witness). All pure-kernel."
         },
         {
           "id": "U5-numeric-check",
