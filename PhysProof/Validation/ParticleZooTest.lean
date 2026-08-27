@@ -63,14 +63,14 @@ links:
   display_name: "Electron mass (CODATA 2022)"
   lean_def: electron_mass_mev
   value: 0.51099895069
-  uncertainty: 0.00000001
+  uncertainty: 0.00000000016
   unit: "MeV"
   theory_bound: "[0.1, 1.0]"
   theory_bound_name: "Lepton mass range"
   pass: true
-  reference: "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
-  doi: "10.1103/PhysRevD.110.030001"
-  year: 2024
+  reference: "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
+  doi: "10.1103/RevModPhys.97.025002"
+  year: 2025
   lab: "CODATA"
 - name: muon_mass
   display_name: "Muon mass (PDG 2024)"
@@ -94,22 +94,22 @@ links:
   theory_bound: "[900, 980]"
   theory_bound_name: "QCD bound state range"
   pass: true
-  reference: "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
-  doi: "10.1103/PhysRevD.110.030001"
-  year: 2024
+  reference: "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
+  doi: "10.1103/RevModPhys.97.025002"
+  year: 2025
   lab: "CODATA"
 - name: neutron_mass
   display_name: "Neutron mass (CODATA 2022)"
   lean_def: neutron_mass_mev
   value: 939.56542194
-  uncertainty: 0.00000054
+  uncertainty: 0.00000048
   unit: "MeV"
   theory_bound: "[900, 980]"
   theory_bound_name: "QCD bound state range"
   pass: true
-  reference: "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
-  doi: "10.1103/PhysRevD.110.030001"
-  year: 2024
+  reference: "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
+  doi: "10.1103/RevModPhys.97.025002"
+  year: 2025
   lab: "CODATA"
 - name: pion_charged_mass
   display_name: "Charged pion mass (PDG 2024)"

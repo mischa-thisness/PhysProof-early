@@ -26,33 +26,33 @@ contagion: 0
   display_name: "Lightest scalar glueball 0++ (lattice QCD)"
   lean_def: glueball_0pp
   value: 1.710
-  uncertainty: 0.050
+  uncertainty: 0.094
   unit: "GeV"
   theory_bound: "(0, inf)"
   theory_bound_name: "Positive mass gap"
   pass: true
-  reference: "Morningstar & Peardon, Phys. Rev. D 60, 034509 (1999)"
-  doi: "10.1103/PhysRevD.60.034509"
-  year: 1999
+  reference: "Chen et al., Phys. Rev. D 73, 014516 (2006)"
+  doi: "10.1103/PhysRevD.73.014516"
+  year: 2006
   lab: "Lattice QCD"
 - name: glueball_2pp
   display_name: "Tensor glueball 2++ (lattice QCD)"
   lean_def: glueball_2pp
   value: 2.390
-  uncertainty: 0.030
+  uncertainty: 0.124
   unit: "GeV"
   theory_bound: "(0, inf)"
   theory_bound_name: "Positive mass"
   pass: true
-  reference: "Morningstar & Peardon, Phys. Rev. D 60, 034509 (1999)"
-  doi: "10.1103/PhysRevD.60.034509"
-  year: 1999
+  reference: "Chen et al., Phys. Rev. D 73, 014516 (2006)"
+  doi: "10.1103/PhysRevD.73.014516"
+  year: 2006
   lab: "Lattice QCD"
 - name: glueball_0mp
   display_name: "Pseudoscalar glueball 0-+ (lattice QCD)"
   lean_def: glueball_0mp
   value: 2.560
-  uncertainty: 0.035
+  uncertainty: 0.125
   unit: "GeV"
   theory_bound: "(0, inf)"
   theory_bound_name: "Positive mass"
