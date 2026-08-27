@@ -24,11 +24,12 @@ A **road** (the project's own word: "the retirement road", "the OS road") is:
     `road.py reverify <id>` prints the s833 two-command staleness check and
     stamps the session).
 
-SCOPE (governance): this file + `.roads.json` + the report-only briefing
-section are the blanket-L2 half of R1 — bookkeeping the operator reads.
-Making roads the OBJECTIVE SOURCE (reclassifying refused-escape sorrys out of
-`attackable`, size-floor credit) is the D2/L3 half, dormant behind
-`PHYSPROOF_ROADS_RECLASSIFY=1` in `scripts/_sorry_classify.py`.
+SCOPE (governance): this file + `.roads.json` + the briefing section are the
+blanket-L2 half of R1 — bookkeeping the operator reads. Making roads the
+OBJECTIVE SOURCE (reclassifying refused-escape sorrys out of `attackable`,
+size-floor credit for a landed unit) is the D2/L3 half — shipped dormant at
+s887, APPROVED by Mischa s888 (prop-2026-08-26-001 D2: YES) and default-ON in
+`scripts/_sorry_classify.py` (`PHYSPROOF_ROADS_RECLASSIFY=0` opts out).
 
 Usage:
   python3 scripts/road.py list

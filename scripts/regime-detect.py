@@ -147,8 +147,12 @@ def _load_sorry_db() -> Optional[dict]:
 
 def _classify_sorrys(db: dict) -> Dict[str, List[dict]]:
     # Buckets must mirror _sorry_classify.classify() return values.
-    # statement_finding added s348 iter 6.
-    out = {"attackable": [], "fatigued_blocker": [], "permanent": [], "statement_finding": []}
+    # statement_finding added s348 iter 6; orphaned added s888 (it existed in
+    # the classifier since s887, and the fall-through below was silently
+    # counting the orphan record as attackable — the exact routing the s887
+    # reform removed).
+    out = {"attackable": [], "fatigued_blocker": [], "permanent": [],
+           "statement_finding": [], "orphaned": []}
     for s in db.get("sorrys", []):
         if s.get("status") == "done":
             continue

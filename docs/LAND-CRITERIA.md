@@ -98,6 +98,13 @@ Minimum honest session:
 - ≥ 1 substantive commit (not just a journal / SVG / auto-generated artifact), OR
 - regime = LAND (no work was available and the session said so)
 
+**A landed road salvage unit is a substantive commit** (s888, D2 of
+`prop-2026-08-26-001`): a unit recorded via `road.py land` with its
+verify-command run counts toward the size floor exactly as a proved sorry
+does. This is the size-floor half of the D2 approval — construction-shaped
+work banks per unit, so a mid-road session is never "padding" by the rule
+above.
+
 "Substantive" here excludes:
 
 - auto-generated journals with `Auto-generated: yes`

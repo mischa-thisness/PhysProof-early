@@ -1173,9 +1173,9 @@ def s_blocker_reverify() -> str:
 
 def s_roads() -> str:
     """Roads (s887, reform R1): construction-shaped work objects with salvage
-    units. REPORT-ONLY section — roads become the objective source only after
-    the D2 approval (PHYSPROOF_ROADS_RECLASSIFY). Until then this is the
-    visible artifact the decision is made against."""
+    units. Since s888 (D2 approved, PHYSPROOF_ROADS_RECLASSIFY default-on)
+    roads are SCHEDULABLE: refused-escape sorrys classify statement_finding,
+    and the next salvage unit is the default construction pickup."""
     try:
         out = subprocess.run(
             ["python3", str(PROJECT_DIR / "scripts" / "road.py"), "--briefing"],
@@ -1185,7 +1185,8 @@ def s_roads() -> str:
         out = ""
     if not out:
         return "_(road.py unavailable)_"
-    return (out + "\n\n_Report-only until D2 (consolidated package) is approved; "
+    return (out + "\n\n_Schedulable since s888 (D2 approved — refused-escape "
+            "sorrys classify statement_finding; their unit of work is their road); "
             "`python3 scripts/road.py next` for the next salvage unit; "
             "`road.py reverify <id>` before working a stale road._")
 

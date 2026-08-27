@@ -39,16 +39,17 @@ plausible-plays.py, compose-briefing.py:
 - `attackable` — everything else. Full existing treatment (effort ladder,
   attempt logging, RED verdict carries its usual meaning).
 
-Session 887 (process-reform, D2 — DORMANT until approved): when the env flag
-`PHYSPROOF_ROADS_RECLASSIFY=1` is set, a sorry whose `decl_name`/`name`
-appears in `.refused-escapes.json` (kernel-verified degenerate-witness
-registry) classifies as `statement_finding` regardless of its latest attempt
-reason — the registry IS the corroborating evidence, stronger than any tag.
-This is the scheduler half of reform R1 ("roads"); it changes what the loop
-schedules, so it ships default-OFF pending Mischa's D2 approval
-(AUTONOMY L3: loop-scheduling redesign). Flipping it empties the attackable
-pool of the five registered statement bugs and lets the regime reflect
-reality instead of the deadlock.
+Session 887 (process-reform, D2) / session 888 (APPROVED — default ON): a
+sorry whose `decl_name`/`name` appears in `.refused-escapes.json`
+(kernel-verified degenerate-witness registry) classifies as
+`statement_finding` regardless of its latest attempt reason — the registry
+IS the corroborating evidence, stronger than any tag. This is the scheduler
+half of reform R1 ("roads"); it shipped default-OFF at s887 pending Mischa's
+D2 approval (AUTONOMY L3: loop-scheduling redesign) and was flipped default-ON
+at s888 when Mischa approved prop-2026-08-26-001 (D2: YES). Measured effect,
+re-derived at flip time: attackable 7 → 2 (the two honest horizontalLift
+type-gaps), statement_finding 0 → 5. Opt out with
+`PHYSPROOF_ROADS_RECLASSIFY=0`.
 
 Why this module exists. Before session 308 the four tools above were
 independently deciding what to do with each sorry. Effort audit was
@@ -145,8 +146,9 @@ def _refused_escape_names() -> Set[str]:
 
 
 def _roads_reclassify_enabled() -> bool:
-    """The D2 switch. OFF until Mischa approves the scheduler half of R1."""
-    return _os.environ.get("PHYSPROOF_ROADS_RECLASSIFY", "") == "1"
+    """The D2 switch. ON by default since s888 (prop-2026-08-26-001 approved
+    by Mischa, D2: YES). Set PHYSPROOF_ROADS_RECLASSIFY=0 to opt out."""
+    return _os.environ.get("PHYSPROOF_ROADS_RECLASSIFY", "1") == "1"
 
 
 def is_refused_escape(sorry: Dict[str, Any]) -> bool:
