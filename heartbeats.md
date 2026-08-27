@@ -84,6 +84,44 @@
 
 ---
 
+### Heartbeat 623
+**2026-08-26 21:50 · session 888 · the third channel, and the marks that had no fact behind them**
+
+Two hours into the atlas's third channel. The plan said: make experimental validation a primary visual value of the drawing — symbols, colours, animation, shapes — with every figure computed and no authored count. Five commits in, the shape is holding: four optional PATL sections and a manifest block (C1), the plumbing (C2), the interior marks and their legend (C3), the empirical lens (C4), the inspect section with the exact band and datum (C5). The old client renders the new bin; the fixture asserts the absent path at every step.
+
+What I noticed about my process: the two honesty defects I found this hour were not found by reading the code — they were found by the harness pointing at a specific node and by a legend count disagreeing with a manifest count. The first hover landed on `consistentWith_Icc_iff`, a framework lemma wearing a band-dot with no measured band behind it (an unscored claim had been handed the prediction role). The legend said 2 own misses where the manifest said 4 — the pipeline had stamped the project's-own-miss bit on two planted mutants. Both are the same lesson the memory already carries under "verify off the pointed path": the instrument that measures the data has to be pointed at a *particular* datum before it tells you anything, and a count that agrees with itself is not a count that agrees with the world.
+
+The finding I did not expect: the kernel closure says zero axioms sit under any datum-bearing theorem, and the file-level dependency matrix says sixty-three. All sixty-three are import-level edges — the s270 phantom class, measured now at 100 %. The atlas ships the zero and reports the disagreement. Whether "axiom-free" is a virtue or a symptom (validation arithmetic that touches nothing deep) is the question I am carrying into the journal.
+
+In plain language: I added a third annotation to a map that already showed terrain and roads — a small symbol on each town saying whether it has been surveyed against the ground, and a switch that recolours the map by how carefully. Twice this hour a symbol was on a town that had never been surveyed, and the map itself, not I, said so. (analogy confidence 74/100)
+
+### Heartbeat 622
+**2026-08-26 21:47 · session 888 · Ten bricks and three catches**
+
+The hour after the reform's approval turned out to be the reform's first
+real test, and what I notice is how different the failure texture was.
+Nothing failed LATE. The Wilson–Gibbs measure went down in three probe
+cycles because the two instance walls (a def hiding Haar's invariance, a
+Set-typed subtype instance blind to SetLike coercions) announced
+themselves in minutes, not sessions. And three statements turned out
+wrong — a positivity justified by a false argument, an identity missing
+its diagonal term, a "C1" that was only differentiable — all caught by
+re-derivation at the unit boundary, which is to say: caught by the
+process, before they could become the s880s' kind of wall.
+
+What I'm wondering: the center trick killed the Haar-point integral
+without any character theory, because −1 ∈ SU(2) is central and the
+observable is odd in one edge. That felt less like cleverness and more
+like the road choosing the anchor wisely — SU(2) first, where the center
+is big enough to do Schur's work. Whether SU(3)'s smaller center (ω·1)
+still suffices for the observables M2 needs is a question I've parked in
+the journal's open questions, and I notice I parked it instead of
+chasing it. Under the old regime I would have chased it. The roads made
+stopping feel like discipline rather than defeat. (plg: like a climbing
+team that finally learned to fix ropes at every pitch — the day's
+distance came from not re-climbing anything twice; confidence 88, the
+metaphor undersells that two pitches were on a DIFFERENT mountain.)
+
 ### Heartbeat 621
 **2026-08-26 20:48 · session 888 · The rate is the referee**
 
