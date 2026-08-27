@@ -653,8 +653,20 @@ structure WilsonLoopExpectation where
   /-- The expectation value W(I,J) = ⟨Tr U(C_{I×J})⟩ / dim(rep) of the
       rectangular I×J Wilson loop, normalized to [0,1]. -/
   expectation : ℕ → ℕ → ℝ
-  /-- Wilson loop expectations are strictly positive: the integrand is
-      continuous and the measure (product Haar) is strictly positive on opens. -/
+  /-- Wilson loop expectations are strictly positive.
+
+      s888 statement audit (road-003 U4): the justification this docstring
+      used to give — "the integrand is continuous and the measure is
+      strictly positive on opens" — is INVALID: the integrand
+      `(1/N)·Re tr U_C` is sign-indefinite (the `SU(2)` center gives `−1`),
+      and at `β = 0` the expectation of a nontrivial loop is exactly `0` by
+      character orthogonality, so strict positivity fails at the Haar point
+      and needs `β > 0` plus a genuine argument (single-plaquette route:
+      `g(β) = E[f·exp(βf)]` has `g(0) = 0` and `g' = E[f²·exp(βf)] > 0`).
+      What unitarity alone gives is `|⟨W⟩| ≤ 1` — proved for the
+      constructed measure in `PlaquetteExpectation.lean`. An honest
+      constructed instance of THIS structure is road-2026-08-26-003 U4b;
+      until it lands, every instance is spec-level data. -/
   expectation_pos : ∀ I J, 0 < expectation I J
   /-- Wilson loop expectations are bounded by 1 (normalized trace of
       unitary matrices satisfies |Tr(U)/N| ≤ 1). -/

@@ -175,9 +175,17 @@
           "id": "U4-plaquette-expectation",
           "what": "Plaquette/Wilson-loop expectation as a genuine integral against the Gibbs measure; instantiate WilsonLoopExpectation with PROVED expectation_pos / expectation_le_one for this measure.",
           "verify": "lake build; the LatticeGaugeTheory assumed-fields structure has a constructed instance",
+          "status": "landed",
+          "landed_session": 888,
+          "notes": "Honest half landed: plaqExpectation = ∫(1/N)Re tr U_p dμ_β as a genuine Bochner integral against the constructed wilsonGibbs, with |⟨W_p⟩| ≤ 1 two-sided PROVED (s888 entry bound → trace bound → norm_integral against mass one), integrability proved, SU(2) anchor instantiated. The WilsonLoopExpectation-instance half REPRICED to U4b by statement audit: expectation_pos's docstring justification was invalid (sign-indefinite integrand; exactly 0 at β=0 by character orthogonality) — docstring amended in LatticeGaugeTheory.lean, honest route priced in U4b."
+        },
+        {
+          "id": "U4b-wilson-loop-instance",
           "status": "open",
-          "landed_session": null,
-          "notes": ""
+          "what": "An honest constructed instance of WilsonLoopExpectation — REPRICED out of U4 by the s888 statement audit: expectation_pos demands strict positivity whose old docstring justification was invalid (integrand sign-indefinite: SU(2) center gives Re tr(-1)/2 = -1; at beta = 0 the expectation of a nontrivial loop is EXACTLY 0 by character orthogonality/Schur). Needs: (i) rectangular IxJ loop geometry on a concrete lattice edge type (absent — LatticeGaugeTheory is abstract-G with assumed tr), (ii) a real positivity theorem at beta > 0 (single-plaquette route: g(beta) = E[f exp(beta f)], g(0) = 0 via Haar character orthogonality [needs translation-invariance + Schur], g' = E[f^2 exp(beta f)] > 0), (iii) the beta > 0 restriction surfaced in the instance's statement, not hidden. Multi-session; split further when picked up.",
+          "verify": "lake build; the instance's expectation field is defeq to plaqExpectation at a concrete lattice; expectation_pos proved with no positivity assumed anywhere in its closure",
+          "notes": "created s888 from the U4 statement finding; docstring of expectation_pos amended same session",
+          "landed_session": null
         },
         {
           "id": "U5-non-degeneracy",
