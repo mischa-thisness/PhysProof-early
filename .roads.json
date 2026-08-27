@@ -191,9 +191,9 @@
           "id": "U5-non-degeneracy",
           "what": "The 2×2 SU(2) anchor: a plaquette expectation bound proved for the concrete smallest lattice (symmetry argument or R5c interval numerics) showing the measure is not degenerate.",
           "verify": "kernel-checked theorem on the 2×2 SU(2) instance",
-          "status": "open",
-          "landed_session": null,
-          "notes": ""
+          "status": "landed",
+          "landed_session": 888,
+          "notes": "Non-degeneracy via an EXACT value: plaqExpectation at β=0 is exactly 0, kernel-checked by the SU(2) center trick (centerFlip: −1∈SU(2) on one plaquette edge negates the observable, product-Haar left-invariance via pi.isMulLeftInvariant + suHaar instance re-export preserves the measure, integral_eq_zero_of_mul_left_eq_neg closes). gibbsMeasure_zero/wilsonGibbs_zero prove the β=0 collapse honestly. This upgrades the U4 statement finding to theorem grade: haar_point_refutes_positivity is the kernel-checked refutation that expectation_pos can hold for the constructed integral at β=0 — U4b must carry β>0. No character theory needed: the center element replaces Schur orthogonality for SU(2)."
         }
       ]
     }

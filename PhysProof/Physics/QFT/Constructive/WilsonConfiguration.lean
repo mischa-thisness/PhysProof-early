@@ -73,6 +73,13 @@ theorem suHaar_univ (N : ℕ) : suHaar N Set.univ = 1 := by
 instance suHaar_isProbability (N : ℕ) : IsProbabilityMeasure (suHaar N) :=
   ⟨suHaar_univ N⟩
 
+/-- `suHaar` is left-invariant — `haarMeasure`'s own instance, re-exported
+because `suHaar` is a `def` and instance search does not unfold it. The
+product measure inherits invariance through `pi.isMulLeftInvariant`. -/
+instance suHaar_isMulLeftInvariant (N : ℕ) :
+    (suHaar N).IsMulLeftInvariant :=
+  Measure.isMulLeftInvariant_haarMeasure _
+
 /-- **The Wilson configuration space**: one gauge-group element per lattice
 edge. For a finite edge set this is a compact topological group under
 pointwise operations (all instances derived). -/
