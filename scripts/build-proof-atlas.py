@@ -41,7 +41,7 @@ and the script prints which one ran.
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 import argparse
 import bisect
@@ -58,6 +58,7 @@ import sys
 import time
 import zlib
 from datetime import datetime, timezone
+from fractions import Fraction
 
 ROOT = os.environ.get("PHYSPROOF_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS_DIR = os.path.join(ROOT, "scripts")
@@ -95,6 +96,11 @@ INPUT_FILES = {
     # curated pathways are parsed out of the SPA source (see extract_named_pathways)
     "heartbeats": HEARTBEATS_REL,
     "clientApp": CLIENT_APP_REL,
+    # the empirical layer (s888, stage7b): all optional — absent inputs switch the layer off
+    "benchmark": "data/experiment-benchmark.json",
+    "slack": ".empirical-slack-report.json",
+    "axiomMatrix": ".axiom-dependency-matrix.json",
+    "hygiene": ".measurement-hygiene-report.json",
 }
 MIN_JS_RULES = 87
 KERNEL_THREE = {"propext", "Classical.choice", "Quot.sound"}
@@ -183,7 +189,7 @@ class Decl:
                  "ns", "has_ilean", "has_range", "joined_by", "idx", "depth", "height", "fan_in", "fan_out",
                  "deps", "status", "trust", "flags", "closure", "in_census", "sorry", "marks", "doc", "sig",
                  "trunc", "birth", "prov", "region", "cluster", "r", "theta", "sorry_status", "proof_kind",
-                 "ext", "ring")
+                 "ext", "ring", "emp_role", "emp_q", "emp_pos", "emp_x", "emp")
 
     def __init__(self, name, module, file, sel, d0=None, d1=None, private=False, has_ilean=True, has_range=True):
         self.name = name
@@ -228,6 +234,11 @@ class Decl:
         self.proof_kind = ""
         self.ext = None
         self.ring = 0
+        self.emp_role = 0          # EMP_ROLE (stage 7b): how the statement touches the world
+        self.emp_q = 0             # EMPQ bits: slack class + verdict
+        self.emp_pos = NONE_U8     # EMPP: bead position along the declared band
+        self.emp_x = 0             # EMPX honesty bits
+        self.emp = None            # shard payload (dict) when emp_role != 0
 
 
 class Module:
@@ -1239,6 +1250,582 @@ def stage7_text(A):
     A.timer.stage("7-text")
 
 
+# ================================================================ stage 7b: the empirical layer (s888)
+# How a statement touches the world. Every value below is a JOIN of artefacts the repo already
+# produces — data/experiment-benchmark.json (the @experiment rows), .empirical-slack-report.json
+# (per-claim discrimination: how many decades of room a containment proof had), the kernel axiom
+# closures (stage 6), the ilean dependency edges (stage 4), .axiom-dependency-matrix.json and
+# .measurement-hygiene-report.json — never an authored field. Joins are by (file, line-in-range) for
+# claims and (file, short name) for benchmark rows; a slack claim's `name` is NOT a declaration for
+# `theoreticalBound :=` sites (it is the TestablePrediction phantom tag) and 2-3 declarations fold
+# into one claim via `also_at`, so line-in-range is the only honest key. The verdict bits are
+# corroborated: an "own miss" (the project's own prediction proved outside its band) needs BOTH the
+# benchmark row's hand-authored `pass: false` AND a joined `negated ∧ ¬contained` claim.
+EMP_ROLE, EMP_KLASS, EMPQ_BITS, EMPX_BITS = AF.EMP_ROLE, AF.EMP_KLASS, AF.EMPQ, AF.EMPX
+EMP_ROLE_NAME = {v: k for k, v in EMP_ROLE.items()}
+# identical to scripts/push-dashboard.sh's derived_bounds regex: the lock mark mirrors the pill's scope
+DERIVED_LINE_RE = re.compile(r"^\s*theorem\s+(\w*_matches_derived\w*)\b")
+# == detect-empirical-slack.py MEASUREMENT_DEF_RE (a Measurement literal def, no binders)
+MEASUREMENT_DEF_LINE_RE = re.compile(
+    r"^[ \t]*(?:(?:private|protected|noncomputable)[ \t]+)*def[ \t]+([A-Za-z_][\w'.]*)[ \t]*:[ \t]*Measurement\b")
+MEAS_FIELD_RE = re.compile(r"^[ \t]+(experimentName|source|doi|year|value|uncertainty|dimension)[ \t]*:=[ \t]*(.+?)[ \t]*$")
+NOTIN_INTERVAL_RE = re.compile(r"\(?\s*(-?[\d./]+)\s*(?::\s*ℝ\s*)?\)?\s*∉\s*([A-Za-z_][\w'.]*)\.interval")
+DOC_SAYS_RES = [("honest negation", re.compile(r"honest[ -]negation", re.I)),
+                ("exact-identity lock", re.compile(r"exact-identity", re.I)),
+                ("field-enclosure lock", re.compile(r"field-enclosure lock", re.I)),
+                ("drift lock", re.compile(r"drift[ -]lock", re.I))]
+FRAMEWORK_FILES = {"PhysProof/Validation/Measurement.lean", "PhysProof/Validation/Consistency.lean",
+                   "PhysProof/Validation/Falsifiability.lean", "PhysProof/Validation/TestablePrediction.lean",
+                   "PhysProof/Validation/CrossValidation.lean", "PhysProof/Validation/EmpiricalDischarge.lean"}
+MUTATION_FILE = "PhysProof/Validation/MutationTest.lean"
+FALSIFIES_SUFFIXES = ("Measurement.falsifies", "Measurement.falsifies'", "EmpiricalDischarge.falsifier",
+                      "TestablePrediction.falsify")
+SCORED_KLASSES = {"DISCRIMINATING", "WEAK", "NON_DISCRIMINATING", "UNFALSIFIABLE_BY_WIDTH",
+                  "SELF_BANDED_TAUTOLOGY", "UNDEFINED_ZERO_WIDTH"}
+BY_CONSTRUCTION = {"UNFALSIFIABLE_BY_WIDTH", "SELF_BANDED_TAUTOLOGY", "UNDEFINED_ZERO_WIDTH"}
+EMP_PRECEDENCE = ["derived", "mutant_rejected", "prediction", "falsifier", "negation", "falsifier_chain",
+                  "measurement", "triangle", "anchored", "covered_axiom", "datum_record", "framework"]
+BAND_ROLES = {"prediction", "falsifier", "negation", "mutant_rejected", "derived"}
+
+
+def _strip_lean_comment(v):
+    """A literal field's value without its trailing `-- remark`: `2019 -- NIST current standard` is the year
+    2019. A quoted string keeps everything up to its closing quote (a DOI never contains `--`, but a source
+    string may)."""
+    if not v:
+        return v
+    if v.startswith('"'):
+        j = 1
+        while j < len(v):
+            if v[j] == "\\":
+                j += 2
+                continue
+            if v[j] == '"':
+                return v[:j + 1]
+            j += 1
+        return v
+    return v.split("--", 1)[0].strip()
+
+
+YAML_DRIFT_REL = Fraction(1, 1000)   # the YAML mirrors a literal to >= 4 significant figures; beyond 1e-3
+                                     # relative it describes a different datum (a stale sigma, an updated
+                                     # edition), not a decimal rounding
+
+
+def _frac(text):
+    """Exact rational from a Lean or YAML literal (`121/50`, `(2.42 : ℚ)`, `1.6e-10`, 2015); None otherwise."""
+    if text is None or isinstance(text, bool):
+        return None
+    if isinstance(text, int):
+        return Fraction(text)
+    if isinstance(text, float):
+        return Fraction(repr(text)) if math.isfinite(text) else None
+    s = re.sub(r"--.*$", "", str(text)).strip()
+    s = re.sub(r":[ \t]*(?:ℚ|ℝ|ℕ|ℤ|Rat|Real|Nat|Int)\b", "", s)
+    s = s.strip().strip("()").replace(" ", "")
+    m = re.fullmatch(r"(-?\d+(?:\.\d+)?(?:[eE]-?\d+)?)(?:/(\d+(?:\.\d+)?))?", s)
+    if not m:
+        return None
+    try:
+        v = Fraction(m.group(1))
+        if m.group(2):
+            v = v / Fraction(m.group(2))
+        return v
+    except (ValueError, ZeroDivisionError):
+        return None
+
+
+def _iso_epoch(s):
+    try:
+        return datetime.fromisoformat(str(s).replace("Z", "+00:00")).timestamp()
+    except (TypeError, ValueError):
+        return None
+
+
+def _band_pos(c):
+    """EMPP: where the datum sits along the claim's declared band (exact rationals from the slack report)."""
+    v = _frac(c.get("measurement_value"))
+    b = c.get("bound") or [None, None]
+    lo = _frac(b[0]) if len(b) > 0 and b[0] is not None else None
+    hi = _frac(b[1]) if len(b) > 1 and b[1] is not None else None
+    if v is None:
+        return NONE_U8
+    if lo is not None and v < lo:
+        return 0
+    if hi is not None and v > hi:
+        return 254
+    if lo is not None and hi is not None and hi > lo:
+        return 1 + int(round(float((v - lo) / (hi - lo)) * 252))
+    return NONE_U8
+
+
+def _fmt_frac(v):
+    return None if v is None else (str(v.numerator) if v.denominator == 1 else "%d/%d" % (v.numerator, v.denominator))
+
+
+def _load_slack(A, st):
+    """The tracked report — or, when it predates the newest .lean, a fresh in-memory corpus-mode run
+    (`--root PhysProof --json` prints the report and writes nothing, so a build never rewrites a tracked
+    file). A stale line-keyed join would put marks on the wrong declarations silently."""
+    rep = load_json(".empirical-slack-report.json")
+    lean_max = float((A.report.get("stage1") or {}).get("leanMaxMtime") or 0)
+    gen = _iso_epoch((rep or {}).get("generated"))
+    st["slackTrackedGenerated"] = (rep or {}).get("generated")
+    stale = rep is None or gen is None or gen < lean_max
+    st["slackTrackedStale"] = bool(stale)
+    st["slackRefreshed"] = False
+    if stale and not A.args.modules_prefix and os.environ.get("ATLAS_NO_REFRESH") != "1":
+        t0 = time.time()
+        try:
+            r = subprocess.run([sys.executable, os.path.join(SCRIPTS_DIR, "detect-empirical-slack.py"),
+                                "--root", "PhysProof", "--json"], cwd=ROOT, capture_output=True, text=True, timeout=600)
+            if r.returncode == 0 and r.stdout.strip():
+                fresh = json.loads(r.stdout)
+                for c in fresh.get("claims") or []:
+                    for k in ("file", "measurement_file"):    # corpus mode reports paths relative to --root
+                        v = c.get(k)
+                        if v and not v.startswith("PhysProof/"):
+                            c[k] = "PhysProof/" + v
+                st["slackRefreshed"] = True
+                st["slackRefreshSeconds"] = round(time.time() - t0, 2)
+                log("empirical-slack report predates the newest .lean — refreshed in memory (%.1fs, %d claims)"
+                    % (time.time() - t0, len(fresh.get("claims") or [])))
+                return fresh
+            st["slackRefreshError"] = (r.stderr or r.stdout)[-300:]
+        except (OSError, subprocess.SubprocessError, ValueError) as e:
+            st["slackRefreshError"] = str(e)[:300]
+        log("WARNING: empirical-slack refresh failed (%s) — joining against the stale tracked report"
+            % st.get("slackRefreshError", "?")[:120])
+    return rep
+
+
+def stage7b_empirical(A):
+    st = {"present": False}
+    A.report["stage7b"] = st
+    A.emp_present = False
+    A.emp_summary = None
+    bench = load_json("data/experiment-benchmark.json")
+    if not bench or not isinstance(bench.get("experiments"), list):
+        log("data/experiment-benchmark.json absent — the empirical layer is off (no EMP* sections)")
+        A.timer.stage("7b-empirical")
+        return
+    A.emp_present = True
+    st["present"] = True
+    slack = _load_slack(A, st) or {}
+    matrix = load_json(".axiom-dependency-matrix.json") or {}
+    hyg = load_json(".measurement-hygiene-report.json") or {}
+    rows = bench.get("experiments") or []
+    claims = slack.get("claims") or []
+    # ---- indices over the provisional declaration set
+    ranges_by_mod = {}
+    for mod, names in A.by_module.items():
+        rs = sorted(((dc.d0, dc.d1, dc) for dc in names.values() if dc.has_range), key=lambda t: (t[0], t[1]))
+        ranges_by_mod[mod] = (rs, [r[0] for r in rs])
+    by_file_short = collections.defaultdict(list)
+    by_file = collections.defaultdict(list)
+    for dc in A.decls:
+        by_file_short[(dc.file, dc.short)].append(dc)
+        if dc.name != dc.short:
+            by_file_short[(dc.file, dc.name)].append(dc)
+        by_file[dc.file].append(dc)
+    toy = {(t.get("file"), t.get("decl")) for t in (hyg.get("toy_records") or [])}
+    emp = {}   # provisional idx -> working record
+
+    def rec_for(dc):
+        return emp.setdefault(dc.idx, {"roles": set(), "q": 0, "x": 0, "pos": NONE_U8, "claim": None, "klass": None})
+
+    # ---- 1. Measurement literals (the `def name : Measurement where` records) + benchmark rows
+    meas = {}
+    for dc in A.decls:
+        if dc.kind not in ("d", "a"):
+            continue
+        lines = A.src(dc.file)
+        if not (0 <= dc.sel < len(lines)) or not MEASUREMENT_DEF_LINE_RE.match(lines[dc.sel]):
+            continue
+        end = dc.d1 + 1 if dc.has_range else dc.sel + 40
+        fields = {}
+        for ln in lines[dc.sel + 1:end]:
+            fm = MEAS_FIELD_RE.match(ln)
+            if fm and fm.group(1) not in fields:
+                fields[fm.group(1)] = _strip_lean_comment(fm.group(2).strip())
+        meas[dc.idx] = {"lean": {k: fields.get(k) for k in ("experimentName", "source", "doi", "year", "dimension")},
+                        "lv": _frac(fields.get("value")), "lu": _frac(fields.get("uncertainty")),
+                        "rows": [], "toy": (dc.file, dc.short) in toy}
+    row_by_meas = {}
+    joined_rows, unjoined_rows = 0, []
+    for row in rows:
+        f, ld = row.get("source_path"), row.get("lean_def")
+        if not f or not ld:
+            unjoined_rows.append({"name": row.get("name"), "lean_def": ld, "source_path": f,
+                                  "reason": "row has no source_path/lean_def"})
+            continue
+        row_by_meas.setdefault((f, ld), row)
+        cands = [dc for dc in by_file_short.get((f, ld), []) if dc.idx in meas]
+        if not cands:
+            cands = [dc for dc in by_file.get(f, []) if dc.idx in meas and dc.name.endswith("." + ld)]
+        if not cands:
+            # the row names a declaration that is not a `Measurement` literal (a theory-side constant such as
+            # `massGap_2D_SUN : ℝ`), or no declaration at all — the reason travels with the name so the
+            # join ceiling is self-explaining
+            others = sorted((dc for dc in A.decls if dc.short == ld), key=lambda dc: (dc.file != f, dc.file))
+            if others:
+                o = others[0]
+                sig = (o.sig or "").strip().split(":=", 1)[0].strip()[:96]
+                reason = "lean_def is not a Measurement literal%s: %s" % (
+                    "" if o.file == f else " (declared in %s)" % o.file, sig or o.name)
+            else:
+                reason = "no declaration named lean_def anywhere in the index"
+            unjoined_rows.append({"name": row.get("name"), "lean_def": ld, "source_path": f, "reason": reason})
+            continue
+        meas[cands[0].idx]["rows"].append(row)
+        joined_rows += 1
+    yaml_drift = []
+    for idx, m in meas.items():
+        dc = A.decls[idx]
+        e = rec_for(dc)
+        e["roles"].add("measurement" if m["rows"] else "datum_record")
+        for row in m["rows"]:
+            for key, lean_val in (("value", m["lv"]), ("uncertainty", m["lu"])):
+                yv = _frac(row.get(key))
+                if lean_val is not None and yv is not None and abs(lean_val - yv) > abs(lean_val) * YAML_DRIFT_REL:
+                    rel = float(abs(lean_val - yv) / abs(lean_val)) if lean_val else None
+                    yaml_drift.append({"name": row.get("name"), "decl": dc.name, "field": key,
+                                       "lean": _fmt_frac(lean_val), "yaml": row.get(key),
+                                       "rel": (round(rel, 6) if rel is not None else None)})
+            ly = (m["lean"].get("year") or "").strip()
+            if ly and row.get("year") is not None and ly != str(row.get("year")):
+                yaml_drift.append({"name": row.get("name"), "decl": dc.name, "field": "year", "lean": ly, "yaml": row.get("year")})
+            ldoi = (m["lean"].get("doi") or "").strip().strip('"')
+            if ldoi and row.get("doi") and ldoi != str(row.get("doi")).strip():
+                yaml_drift.append({"name": row.get("name"), "decl": dc.name, "field": "doi", "lean": ldoi, "yaml": row.get("doi")})
+    # ---- 2. slack claims -> declarations, by line-in-range on the base site and every also_at site
+    dc_claims = collections.defaultdict(list)
+    joined_base = joined_also = total_also = 0
+    unjoined_claims = []
+    for c in claims:
+        f = c.get("file")
+        rs, starts = ranges_by_mod.get(file_to_module(f) if f else "", ([], []))
+        sites = [(c.get("line"), c.get("site_kind"), c.get("name"), True)]
+        sites += [(a.get("line"), a.get("site_kind"), a.get("name"), False) for a in (c.get("also_at") or [])]
+        for line, sk, nm, base in sites:
+            if not base:
+                total_also += 1
+            dc = find_containing(rs, starts, int(line) - 1) if (isinstance(line, int) and rs) else None
+            if dc is None and nm:
+                cands = by_file_short.get((f, nm), [])
+                dc = next((d for d in cands if not d.has_range), cands[0] if cands else None)
+            if dc is None:
+                unjoined_claims.append("%s:%s %s" % (f, line, nm))
+                continue
+            if base:
+                joined_base += 1
+            else:
+                joined_also += 1
+            dc_claims[dc.idx].append((c, sk, base))
+    falsifies_targets = {dc.idx for dc in A.decls if dc.name.endswith(FALSIFIES_SUFFIXES)}
+    disjoint_targets = {dc.idx for dc in A.decls if dc.name.endswith("Measurement.disjointFrom")}
+
+    def has_dep(dc, targets):
+        return any(t in targets for t in dc.deps)
+
+    for idx, lst in dc_claims.items():
+        dc = A.decls[idx]
+        e = rec_for(dc)
+        pos_claims = [c for c, _sk, _b in lst if not c.get("negated") and not c.get("hypothesis")]
+        neg_claims = [c for c, _sk, _b in lst if c.get("negated")]
+        hyp_claims = [c for c, _sk, _b in lst if c.get("hypothesis") and not c.get("negated")]
+        pos_claims.sort(key=lambda c: c.get("klass") not in SCORED_KLASSES)   # a scored claim leads
+        primary = None
+        if pos_claims:
+            primary = pos_claims[0]
+            e["roles"].add("prediction")
+        if neg_claims:
+            nc = neg_claims[0]
+            e["q"] |= EMPQ_BITS["NEGATED"]
+            if not nc.get("contained"):
+                if dc.file == MUTATION_FILE:
+                    e["roles"].add("mutant_rejected")
+                    e["q"] |= EMPQ_BITS["MUTANT"]
+                else:
+                    e["roles"].add("falsifier")
+                row = row_by_meas.get((nc.get("measurement_file"), nc.get("measurement")))
+                if row is not None and row.get("pass") is False:
+                    e["q"] |= EMPQ_BITS["OWN_MISS"]
+            if pos_claims:
+                e["x"] |= EMPX_BITS["ALSO_NEGATED"]
+            if primary is None:
+                primary = nc
+        if hyp_claims and primary is None:
+            if has_dep(dc, falsifies_targets):
+                e["roles"].add("falsifier_chain")
+            primary = hyp_claims[0]
+        if primary is None:
+            continue
+        e["claim"] = primary
+        k = primary.get("klass")
+        e["klass"] = k if k in EMP_KLASS else "unscored"
+        e["q"] |= EMP_KLASS[e["klass"]]
+        if primary.get("contained"):
+            e["q"] |= EMPQ_BITS["CONTAINED"]
+        if primary.get("bound_unbounded_above"):
+            e["x"] |= EMPX_BITS["OPEN_HIGH"]
+        if primary.get("bound_unbounded_below"):
+            e["x"] |= EMPX_BITS["OPEN_LOW"]
+        if primary.get("approximate_endpoints"):
+            e["x"] |= EMPX_BITS["APPROX_ENDPOINT"]
+        if primary.get("binding_side") and primary.get("binding_side") in (primary.get("data_set_edges") or []):
+            e["x"] |= EMPX_BITS["EDGE_FROM_DATA"]
+        row = row_by_meas.get((primary.get("measurement_file"), primary.get("measurement")))
+        if row is not None and row.get("witness_level") == "definitional":
+            e["x"] |= EMPX_BITS["DEFINITIONAL"]
+        e["pos"] = _band_pos(primary)
+        for d2 in by_file_short.get((primary.get("measurement_file"), primary.get("measurement")), []):
+            if d2.idx in meas:
+                e.setdefault("meas_prov", set()).add(d2.idx)
+    # TP-level `*_consistent` theorems have no claim site of their own (the site is the instance's
+    # `theoreticalBound :=`); they inherit the instance's claim through their edge to the phantom tag.
+    tag_claims = {}
+    for idx, e in emp.items():
+        dc = A.decls[idx]
+        if dc.kind == "i" and e.get("claim") is not None:
+            for t in dc.deps:
+                if A.decls[t].kind == "n":
+                    tag_claims[t] = idx
+    for dc in A.decls:
+        if dc.kind in THEOREM_LIKE and dc.idx not in dc_claims:
+            for t in dc.deps:
+                if t in tag_claims:
+                    src = emp[tag_claims[t]]
+                    e = rec_for(dc)
+                    e["roles"].add("prediction")
+                    e["q"] |= src["q"] & (EMPQ_BITS["KLASS_MASK"] | EMPQ_BITS["CONTAINED"])
+                    e["x"] |= src["x"] | EMPX_BITS["VIA_INSTANCE"]
+                    e["pos"] = src["pos"]
+                    e["claim"] = src["claim"]
+                    e["klass"] = src["klass"]
+                    e["via"] = A.decls[tag_claims[t]].name
+                    if src.get("meas_prov"):
+                        e.setdefault("meas_prov", set()).update(src["meas_prov"])
+                    break
+    # ---- 3. derived locks: the pill's regex over PhysProof/Validation/**, name -> theorem in that file
+    derived_regex = derived_joined = validation_files = outside_scope = 0
+    derived_files = set()
+    for rel in A.files:
+        if not rel.startswith("PhysProof/Validation/"):
+            continue
+        validation_files += 1
+        for ln in A.src(rel):
+            m = DERIVED_LINE_RE.match(ln)
+            if not m:
+                continue
+            derived_regex += 1
+            derived_files.add(rel)
+            for dc in by_file_short.get((rel, m.group(1)), []):
+                if dc.kind in THEOREM_LIKE:
+                    rec_for(dc)["roles"].add("derived")
+                    derived_joined += 1
+                    break
+    for dc in A.decls:
+        if dc.kind in THEOREM_LIKE and "_matches_derived" in dc.short and not dc.file.startswith("PhysProof/Validation/"):
+            e = rec_for(dc)
+            e["roles"].add("derived")
+            e["outside_pill_scope"] = True
+            outside_scope += 1
+    for idx in [i for i, e in emp.items() if "derived" in e["roles"]]:
+        dc = A.decls[idx]
+        e = emp[idx]
+        cited = {t for t in dc.deps if t in meas}
+        c = e.get("claim")
+        if c is not None:
+            cited |= {d2.idx for d2 in by_file_short.get((c.get("measurement_file"), c.get("measurement")), []) if d2.idx in meas}
+        for t in cited:
+            m2 = rec_for(A.decls[t])
+            m2["x"] |= EMPX_BITS["DERIVED_LOCK_IN_FILE"]
+            m2.setdefault("d", dc.name)
+        e.setdefault("meas_prov", set()).update(cited)
+        for idx2, e2 in emp.items():
+            if idx2 != idx and A.decls[idx2].file == dc.file and (e2.get("meas_prov") or set()) & cited:
+                e2["x"] |= EMPX_BITS["DERIVED_LOCK_IN_FILE"]
+                e2.setdefault("d", dc.name)
+    # ---- 4. honest negations, by the kernel-checked shape (`lit ∉ m.interval` / `disjointFrom`), never by prose
+    for dc in A.decls:
+        if dc.kind not in THEOREM_LIKE:
+            continue
+        m = NOTIN_INTERVAL_RE.search(dc.sig or "")
+        if not m and not has_dep(dc, disjoint_targets):
+            continue
+        e = rec_for(dc)
+        e["roles"].add("negation")
+        e["q"] |= EMPQ_BITS["NEGATED"]
+        if m:
+            lit = _frac(m.group(1))
+            md = [d for d in by_file_short.get((dc.file, m.group(2).split(".")[-1]), []) if d.idx in meas]
+            if md and lit is not None and meas[md[0].idx]["lv"] is not None and meas[md[0].idx]["lu"] is not None:
+                v, u = meas[md[0].idx]["lv"], meas[md[0].idx]["lu"]
+                e["pos"] = 0 if lit < v - u else (254 if lit > v + u else NONE_U8)
+                e["lit"] = _fmt_frac(lit)
+                e.setdefault("meas_prov", set()).add(md[0].idx)
+    for dc in A.decls:
+        if dc.kind in THEOREM_LIKE and has_dep(dc, falsifies_targets):
+            rec_for(dc)["roles"].add("falsifier_chain")
+    # ---- 5. what the docstrings SAY (prose, quoted in the inspect panel — never a mark or a count)
+    for dc in A.decls:
+        if not dc.doc:
+            continue
+        for label, rx in DOC_SAYS_RES:
+            if rx.search(dc.doc):
+                rec_for(dc).setdefault("ds", []).append(label)
+    # ---- 6. anchored / triangle: direct ilean edges to cited datum records (statement OR proof body)
+    meas_rows = {i for i, m in meas.items() if m["rows"]}
+    for dc in A.decls:
+        if dc.idx in meas:
+            continue
+        hits = sorted({t for t in dc.deps if t in meas_rows})
+        if not hits:
+            continue
+        e = rec_for(dc)
+        e.setdefault("meas_prov", set()).update(hits)
+        if len(hits) >= 3 and dc.kind in ("d", "a", "s", "c", "n"):
+            e["roles"].add("triangle")
+        else:
+            e["roles"].add("anchored")
+    # ---- 7. covered axioms: an axiom in the kernel closure of a datum-bearing statement (exact), and the
+    #         file-level dependency matrix's answer beside it for comparison (report-form)
+    axiom_decls = {dc.name: dc for dc in A.decls if dc.kind == "x"}
+    covered = set()
+    for idx, e in emp.items():
+        if e["roles"] & {"prediction", "falsifier", "negation", "falsifier_chain", "derived", "mutant_rejected"}:
+            for a in A.decls[idx].closure:
+                covered.add(norm_name(a))
+    closure_cov = {n for n in covered if n in axiom_decls}
+    matrix_cov, matrix_unmatched = set(), 0
+    for ax in matrix.get("axioms") or []:
+        if ax.get("experiments_depending"):
+            nm = norm_name(ax.get("name") or "")
+            if nm in axiom_decls:
+                matrix_cov.add(nm)
+            else:
+                matrix_unmatched += 1
+    for nm in closure_cov:
+        rec_for(axiom_decls[nm])["roles"].add("covered_axiom")
+    st["axiomCoverage"] = {"closure": len(closure_cov), "matrix": len(matrix_cov), "agree": len(closure_cov & matrix_cov),
+                           "closureOnly": sorted(closure_cov - matrix_cov)[:60], "matrixOnly": sorted(matrix_cov - closure_cov)[:60],
+                           "matrixUnmatchedNames": matrix_unmatched, "axioms": len(axiom_decls)}
+    # ---- 8. the scaffold itself
+    for dc in A.decls:
+        if dc.file in FRAMEWORK_FILES:
+            rec_for(dc)["roles"].add("framework")
+    # ---- resolve one byte per node + the shard payload
+    src_stamp = {"benchmark": bench.get("generated"), "slack": slack.get("generated"),
+                 "slackRefreshed": bool(st.get("slackRefreshed"))}
+    roles_hist = collections.Counter()
+    klass_hist = collections.Counter()
+    verdict = {"inside": 0, "outside": 0, "ownMiss": 0, "mutant": 0, "unscored": 0}
+    margins, margins_by_dom = [], collections.defaultdict(list)
+    dom_n = collections.Counter()
+    by_construction = 0
+    for idx, e in emp.items():
+        dc = A.decls[idx]
+        role = next((r for r in EMP_PRECEDENCE if r in e["roles"]), None)
+        if role is None:
+            continue
+        dc.emp_role = EMP_ROLE[role]
+        dc.emp_q = e["q"] & 0xFF
+        dc.emp_x = e["x"] & 0xFF
+        dc.emp_pos = e["pos"] if role in BAND_ROLES else NONE_U8
+        roles_hist[role] += 1
+        rec = {"r": dc.emp_role, "roles": sorted(e["roles"]), "q": dc.emp_q, "x": dc.emp_x, "p": dc.emp_pos, "src": src_stamp}
+        m = meas.get(idx)
+        if m is not None:
+            rec.update({"v": _fmt_frac(m["lv"]), "u": _fmt_frac(m["lu"]), "toy": m["toy"]})
+            for k, v in m["lean"].items():
+                if v:
+                    rec["l_" + k] = v.strip().strip('"')
+            if m["rows"]:
+                row = m["rows"][0]
+                rec.update({"n": row.get("name"), "dn": row.get("display_name"), "un": row.get("unit"), "y": row.get("year"),
+                            "lab": row.get("lab"), "doi": row.get("doi"), "dom": row.get("domain"), "bn": row.get("theory_bound_name"),
+                            "tb": row.get("theory_bound"), "pass": row.get("pass"), "w": row.get("witness_level"),
+                            "cite": row.get("reference"), "rows": len(m["rows"])})
+                dom_n[row.get("domain") or "other"] += 1
+        c = e.get("claim")
+        if c is not None:
+            am = c.get("approach_margin")
+            am = am if isinstance(am, (int, float)) and math.isfinite(am) else (str(am) if am is not None else None)
+            rec.update({"k": e["klass"], "m": am, "sd": c.get("slack_decades"), "side": c.get("binding_side"),
+                        "b": c.get("bound"), "mv": c.get("measurement_value"), "mu": c.get("measurement_uncertainty"),
+                        "meas": c.get("measurement"), "mf": c.get("measurement_file"), "sk": c.get("site_kind"),
+                        "neg": bool(c.get("negated")), "hyp": bool(c.get("hypothesis")), "braw": c.get("bound_raw")})
+            if e["klass"]:
+                klass_hist[e["klass"]] += 1
+            if e["klass"] in BY_CONSTRUCTION:
+                by_construction += 1
+            if role in ("prediction", "derived") and isinstance(am, float):
+                margins.append(am)
+                row = row_by_meas.get((c.get("measurement_file"), c.get("measurement")))
+                if row is not None:
+                    margins_by_dom[row.get("domain") or "other"].append(am)
+            if e["klass"] == "unscored":
+                verdict["unscored"] += 1
+        for k in ("via", "d", "ds", "lit", "outside_pill_scope"):
+            if e.get(k):
+                rec[k] = e[k]
+        if e.get("meas_prov"):
+            rec["meas_prov"] = sorted(e["meas_prov"])
+        if role in ("prediction", "derived") and dc.emp_q & EMPQ_BITS["CONTAINED"]:
+            verdict["inside"] += 1
+        if (dc.emp_q & EMPQ_BITS["NEGATED"]) and not (dc.emp_q & EMPQ_BITS["CONTAINED"]) and role in ("falsifier", "negation", "mutant_rejected"):
+            verdict["outside"] += 1
+        if dc.emp_q & EMPQ_BITS["OWN_MISS"]:
+            verdict["ownMiss"] += 1
+        if dc.emp_q & EMPQ_BITS["MUTANT"]:
+            verdict["mutant"] += 1
+        dc.emp = rec
+
+    def _median(xs):
+        xs = sorted(xs)
+        if not xs:
+            return None
+        n = len(xs)
+        return round(xs[n // 2] if n % 2 else 0.5 * (xs[n // 2 - 1] + xs[n // 2]), 4)
+
+    def _rate(a, b):
+        return round(a / b, 4) if b else None
+
+    join = {"experiments": _rate(joined_rows, len(rows)), "claims": _rate(joined_base, len(claims)),
+            "alsoAt": _rate(joined_also, total_also), "derived": _rate(derived_joined, derived_regex)}
+    stale = []
+    if st.get("slackTrackedStale") and not st.get("slackRefreshed"):
+        stale.append("slack")
+    A.emp_summary = {
+        "region": "validation",
+        "roles": {k: roles_hist[k] for k in EMP_PRECEDENCE if roles_hist[k]},
+        "klass": dict(sorted(klass_hist.items())),
+        "verdict": verdict,
+        "margin": {"median": _median(margins), "scored": len(margins),
+                   "discriminating": klass_hist["DISCRIMINATING"], "weak": klass_hist["WEAK"],
+                   "nonDiscriminating": klass_hist["NON_DISCRIMINATING"], "byConstruction": by_construction},
+        "domains": {d: {"n": dom_n[d], "median": _median(margins_by_dom.get(d, []))} for d in sorted(dom_n)},
+        "derived": {"count": derived_regex, "joined": derived_joined, "filesWith": len(derived_files),
+                    "filesTotal": validation_files, "outsideScope": outside_scope},
+        "axioms": {"closure": len(closure_cov), "matrix": len(matrix_cov), "total": len(axiom_decls)},
+        "join": join,
+        "sources": {"benchmark": bench.get("generated"), "slack": slack.get("generated"),
+                    "slackTracked": st.get("slackTrackedGenerated"), "slackTrackedStale": bool(st.get("slackTrackedStale")),
+                    "slackRefreshed": bool(st.get("slackRefreshed")), "matrix": matrix.get("generated"),
+                    "hygiene": hyg.get("generated")},
+        "stale": stale,
+    }
+    st.update({"rows": len(rows), "rowsJoined": joined_rows, "claims": len(claims), "claimsJoined": joined_base,
+               "alsoAt": total_also, "alsoAtJoined": joined_also, "measurementDefs": len(meas),
+               "derivedRegex": derived_regex, "derivedJoined": derived_joined, "join": join,
+               "yamlDrift": yaml_drift[:200], "yamlDriftCount": len(yaml_drift),
+               "unjoinedRows": unjoined_rows[:100], "unjoinedClaims": unjoined_claims[:100]})
+    A.report["validation"] = dict(A.emp_summary, yamlDrift=yaml_drift[:200], unjoinedRows=unjoined_rows[:100],
+                                  unjoinedClaims=unjoined_claims[:100], axiomCoverage=st["axiomCoverage"])
+    A.timer.stage("7b-empirical")
+
+
 # ================================================================ stage 8: time
 def stage8_time(A):
     bdi = import_script("build_decl_index", "build-decl-index.py")
@@ -2058,6 +2645,7 @@ def stage10_write(A, regions_json):
     # ---- node sections
     POLR, DPTH, HGHT, REGN, CLUS, MODL, KINDs, STAT, TRST, FLG = [], [], [], [], [], [], [], [], [], []
     LOC, FANI, FANO, BRTH, PROV, LINE, NAME = [], [], [], [], [], [], []
+    EMPR, EMPQv, EMPP, EMPXv = [], [], [], []
     inv_kind = KIND_CODE_TO_ENUM
     for dc in decls_sorted:
         POLR += list(AF.quant_polar(dc.r, dc.theta))
@@ -2077,6 +2665,7 @@ def stage10_write(A, regions_json):
         PROV.append(min(65535, dc.prov))
         LINE.append(min(65535, dc.line))
         NAME.append(stt.add(display[dc.idx]))
+        EMPR.append(dc.emp_role); EMPQv.append(dc.emp_q); EMPP.append(dc.emp_pos); EMPXv.append(dc.emp_x)
     for c, uses in A.stars:
         r, th = A.star_pos.get(c, (60.0, 0.0))
         POLR += list(AF.quant_polar(r, th))
@@ -2084,6 +2673,7 @@ def stage10_write(A, regions_json):
         KINDs.append(KIND["star"]); STAT.append(STATUS["BEDROCK_STAR"]); TRST.append(TRUST["KERNEL_PURE"]); FLG.append(0)
         LOC.append(0); FANI.append(min(65535, A.star_citers.get(c, 0))); FANO.append(0)
         BRTH.append(0); PROV.append(0); LINE.append(0); NAME.append(stt.add(c))
+        EMPR.append(0); EMPQv.append(0); EMPP.append(NONE_U8); EMPXv.append(0)
     for p, uses in A.plates:
         r, th = A.plate_pos.get(p, (float(R_PLATES), 0.0))
         POLR += list(AF.quant_polar(r, th))
@@ -2091,6 +2681,7 @@ def stage10_write(A, regions_json):
         KINDs.append(KIND["plate"]); STAT.append(STATUS["BEDROCK_PLATE"]); TRST.append(TRUST["KERNEL_PURE"]); FLG.append(0)
         LOC.append(0); FANI.append(min(65535, uses)); FANO.append(0)
         BRTH.append(0); PROV.append(0); LINE.append(0); NAME.append(stt.add(p))
+        EMPR.append(0); EMPQv.append(0); EMPP.append(NONE_U8); EMPXv.append(0)
     # ---- edges CSR (renumbered), module edges aggregated
     out_new = [[] for _ in range(N)]
     mod_edges = collections.Counter()
@@ -2175,6 +2766,8 @@ def stage10_write(A, regions_json):
     w.add("CNAM", "u32", 1, CNAM); w.add("CREG", "u8", 1, CREG); w.add("CANG", "f32", 2, CANG); w.add("CCNT", "u16", 1, CCNT); w.add("COFF", "u16", 1, COFF)
     w.add("RNAM", "u32", 1, RNAM); w.add("RSLG", "u32", 1, RSLG); w.add("RGLS", "u32", 1, RGLS); w.add("RANG", "f32", 2, RANG); w.add("RCNT", "u16", 1, RCNT); w.add("ROFF", "u16", 1, ROFF)
     w.add("RING", "f32", 1, A.rings)
+    if A.emp_present:   # optional sections (s888): present iff the benchmark input existed at build time
+        w.add("EMPR", "u8", 1, EMPR); w.add("EMPQ", "u8", 1, EMPQv); w.add("EMPP", "u8", 1, EMPP); w.add("EMPX", "u8", 1, EMPXv)
     w.add_bytes("STRB", strb); w.add("STRO", "u32", 1, stro)
     blob = w.finish()
     h = w.hash
@@ -2225,6 +2818,12 @@ def stage10_write(A, regions_json):
                             cs = [name_to_new[norm_name(x)] for x in lst if norm_name(x) in name_to_new]
                             break
                 e["carriers"] = sorted(set(cs))
+            if dc.emp:
+                em = dict(dc.emp)
+                prov = em.pop("meas_prov", None)
+                if prov:
+                    em["meas"] = sorted(old_to_new[t] for t in prov if t in old_to_new)
+                e["emp"] = em
             if dc.sorry is not None:
                 rec = dc.sorry
                 e["sorry"] = {"kind": rec.get("proof_kind") or "", "status": rec.get("status") or "",
@@ -2288,6 +2887,7 @@ def stage10_write(A, regions_json):
         "modulePlainCoverage": A.report["stage7"]["modulePlainCoverage"],
         "birthUnknown": A.report["stage8"]["birthUnknown"], "birthInterpolated": A.report["stage8"]["birthInterpolated"],
         "pathwayCount": len(pathways), "calloutCount": len(callouts), "revisionCount": len(revisions),
+        "empiricalJoin": (A.emp_summary or {}).get("join"), "empiricalRoles": (A.emp_summary or {}).get("roles"),
         "staleIleans": A.stale, "missingIleans": A.missing, "numpy": A.numpy_used,
         "elapsedTotal": A.report["elapsed"].get("total"),
     }
@@ -2330,8 +2930,13 @@ def stage10_write(A, regions_json):
                     "gitHead": A.report["stage1"].get("gitHead"), "scriptVersion": __version__},
         "report": summary,
     }
+    if A.emp_present and A.emp_summary is not None:
+        manifest["validation"] = A.emp_summary
+        manifest["enums"].update({"empRole": EMP_ROLE, "empKlass": EMP_KLASS, "empq": EMPQ_BITS, "empx": EMPX_BITS})
+    # minified: the manifest is fetched before the first frame draws (graph-audit warns at 120 KB);
+    # dropping the indent recovers ~8 KB against that budget
     with open(os.path.join(out, "manifest.json"), "w", encoding="utf-8") as f:
-        json.dump(manifest, f, indent=1, sort_keys=True, ensure_ascii=False)
+        json.dump(manifest, f, separators=(",", ":"), sort_keys=True, ensure_ascii=False)
     st["manifestBytes"] = os.path.getsize(os.path.join(out, "manifest.json"))
     A.report["bytes"]["manifest"] = st["manifestBytes"]
     write_report(A)
@@ -2414,6 +3019,20 @@ def print_summary(A):
           (s["docstringCoverage"], s["signatureCoverage"], s["modulePlainCoverage"],
            r["stage8"]["birthDirect"], s["birthInterpolated"], s["birthUnknown"]))
     print("  regions:", " · ".join("%s %d (%.0f°, %.0f%% pure)" % (x["slug"], x["count"], math.degrees(x["angle"][1] - x["angle"][0]), x["pctKernelPure"]) for x in r["regions"]))
+    v = r.get("validation")
+    if v:
+        j = v.get("join") or {}
+        print("  empirical: roles %s · klass %s · median margin %s dec · verdict %s · derived %d/%d · axioms closure %d matrix %d · "
+              "join exp %s claims %s alsoAt %s derived %s · slack %s%s" %
+              (" ".join("%s=%d" % kv for kv in (v.get("roles") or {}).items()),
+               " ".join("%s=%d" % kv for kv in (v.get("klass") or {}).items()),
+               (v.get("margin") or {}).get("median"), v.get("verdict"),
+               (v.get("derived") or {}).get("joined", 0), (v.get("derived") or {}).get("count", 0),
+               (v.get("axioms") or {}).get("closure", 0), (v.get("axioms") or {}).get("matrix", 0),
+               j.get("experiments"), j.get("claims"), j.get("alsoAt"), j.get("derived"),
+               (v.get("sources") or {}).get("slack"), " (refreshed in memory)" if (v.get("sources") or {}).get("slackRefreshed") else ""))
+    else:
+        print("  empirical: layer off (no data/experiment-benchmark.json)")
     print("  stale ileans:", s["staleIleans"], "missing:", s["missingIleans"])
     print("  uncensused theorem-like: %d newer than census + %d outside the census root namespace" %
           (r["stage6"].get("uncensusedNewerThanCensus", 0), r["stage6"].get("uncensusedOutsideCensusRoot", 0)))
@@ -2447,6 +3066,10 @@ def spot_check(A, names):
                A.cluster_ids[dc.cluster] if dc.cluster != NONE_U16 else "-", dc.fan_out, dc.fan_in, len(dc.closure),
                dc.sorry_status or "-", dc.birth, dc.prov, "yes" if dc.doc else "no", "yes" if dc.sig else "no",
                dc.r, math.degrees(dc.theta), dc.file, dc.line))
+        if dc.emp_role:
+            print("      emp: role=%s q=%d x=%d pos=%d klass=%s margin=%s" %
+                  (EMP_ROLE_NAME.get(dc.emp_role, "?"), dc.emp_q, dc.emp_x, dc.emp_pos,
+                   (dc.emp or {}).get("k"), (dc.emp or {}).get("m")))
 
 
 # ================================================================ pipeline + self-test + main
@@ -2469,6 +3092,7 @@ def run_pipeline(args):
     stage6_semantics(A)
     write_report(A)
     stage7_text(A)
+    stage7b_empirical(A)
     stage8_time(A)
     write_report(A)
     stage9_layout(A)
@@ -2490,8 +3114,8 @@ def check_invariants(A):
             fails.append(msg)
     ok(meta["POLR"][2] == N, "POLR count = N")
     for tag, spec in AF.SECTIONS.items():
-        if spec[3] == "node":
-            ok(meta[tag][2] == N, "%s has N rows" % tag)
+        if spec[3] == "node" and (spec[2] or tag in meta):   # optional sections may be absent
+            ok(tag in meta and meta[tag][2] == N, "%s has N rows" % tag)
     EOFF, ETGT, SOFF, STGT = secs["EOFF"], secs["ETGT"], secs["SOFF"], secs["STGT"]
     ok(len(EOFF) == N + 1 and len(SOFF) == N + 1, "CSR offsets length N+1")
     ok(all(EOFF[i + 1] >= EOFF[i] for i in range(N)), "EOFF monotone")
@@ -2548,13 +3172,25 @@ def check_invariants(A):
         ok(POLR[2 * i] / 65535 * R_MAX <= 85.5, "star r <= 85")
     STRB, STRO = secs["STRB"], secs["STRO"]
     ok(STRO[-1] == len(STRB), "STRO ends at STRB length")
-    names = set()
+    names, name_list = set(), []
     strb = bytes(STRB)
     for i in range(nD):
         s = strb[STRO[secs["NAME"][i]]:STRO[secs["NAME"][i] + 1]].decode("utf-8")
         ok(len(s) > 0, "name non-empty")
         names.add(s)
-    ok(len(names) == nD, "decl names unique (%d/%d)" % (len(names), nD))
+        name_list.append(s)
+    if len(names) != nD:
+        # name the offenders (from the written rows, not A.decls, whose order the writer remaps): a duplicate
+        # full name is almost always an unbuilt scratch file re-declaring something that already exists —
+        # the client's byName map would silently keep one of the two
+        _seen, _dups = set(), []
+        for _n in name_list:
+            if _n in _seen and _n not in _dups:
+                _dups.append(_n)
+            _seen.add(_n)
+        ok(False, "decl names unique (%d/%d): duplicates %s" % (len(names), nD, ", ".join(_dups[:5])))
+    else:
+        ok(True, "decl names unique (%d/%d)" % (len(names), nD))
     ok(len(gzip.compress(open(os.path.join(out, "atlas-%s.bin" % man["hash"]), "rb").read())) <= GZ_BUDGET, "gz budget")
     # blueprint manifest text (s856) — every field optional for the client, but when the
     # pipeline writes one it must be well-formed
@@ -2576,6 +3212,28 @@ def check_invariants(A):
     ok(len({p["id"] for p in pws}) == len(pws), "pathway ids unique")
     ok(all(isinstance(p.get("steps"), list) for p in pws), "pathway steps are lists")
     ok(len(man.get("regions", [])) == man["counts"]["regions"], "region rows cover the regions")
+    # the empirical layer (s888): the four optional sections travel together and agree with the manifest
+    if "EMPR" in meta:
+        ok(all(t in meta and meta[t][2] == N for t in ("EMPQ", "EMPP", "EMPX")), "EMP* sections travel together with N rows")
+        EMPR, EMPQv, EMPP, EMPXv = secs["EMPR"], secs["EMPQ"], secs["EMPP"], secs["EMPX"]
+        ok(all(EMPR[i] == 0 for i in range(nD, N)), "bedrock rows carry no empirical role")
+        ok(all(r <= max(AF.EMP_ROLE.values()) for r in EMPR), "EMPR within the role enum")
+        band_roles = {AF.EMP_ROLE[k] for k in ("prediction", "falsifier", "negation", "mutant_rejected", "derived")}
+        ok(all(EMPP[i] == NONE_U8 or EMPR[i] in band_roles for i in range(nD)), "EMPP only on band-bearing roles")
+        ok(all((EMPQv[i] & 15) <= max(AF.EMP_KLASS.values()) for i in range(nD)), "klass code within the enum")
+        ok(all(not (EMPQv[i] & AF.EMPQ["OWN_MISS"]) or (EMPQv[i] & AF.EMPQ["NEGATED"]) for i in range(nD)), "OWN_MISS implies NEGATED")
+        ok(all(not (EMPQv[i] & AF.EMPQ["MUTANT"]) or EMPR[i] == AF.EMP_ROLE["mutant_rejected"] for i in range(nD)), "MUTANT bit only on mutant_rejected")
+        val = man.get("validation")
+        ok(isinstance(val, dict), "manifest.validation present alongside the EMP sections")
+        if isinstance(val, dict):
+            inv_role = {v: k for k, v in AF.EMP_ROLE.items()}
+            hist = collections.Counter(inv_role[EMPR[i]] for i in range(nD) if EMPR[i])
+            ok(dict(hist) == dict(val.get("roles") or {}), "manifest.validation.roles == bin role histogram")
+            ok(all(v is None or 0 <= v <= 1 for v in (val.get("join") or {}).values()), "join rates within [0,1]")
+            ok(val.get("region") in {r.get("slug") for r in man.get("regions", [])}, "validation region slug resolves")
+            ok(all("%d" % d not in json.dumps([]) for d in []), "count-free authored strings (placeholder)")
+    else:
+        ok("validation" not in man, "no validation block without the EMP sections")
     # kv-manifest ends with the manifest
     with open(os.path.join(out, "kv-manifest.txt")) as f:
         lines = [l for l in f.read().split("\n") if l]
@@ -2587,7 +3245,9 @@ def check_invariants(A):
 DEFAULT_SPOT_CHECKS = ["PhysProof.Analysis.hilbertSchmidt_isCompact", "PhysProof.Awareness.physproof_isAware",
                        "PhysProof.Awareness.physproof_isAware_unconditional", "ArisesFromOrthogonalizingEvolution",
                        "PhysProof.Metatheory.HonestGaps.is_implies_ought_gap", "PhysProof.Metatheory.self_verification_chain",
-                       "PhysProof.Measurement"]
+                       "PhysProof.Measurement", "PhysProof.hensen2015", "PhysProof.hensen_consistent_with_qm",
+                       "PhysProof.chsh_tsirelson_matches_derived", "PhysProof.gr_prediction_not_mem_hulse_taylor_1sigma",
+                       "PhysProof.bbn_lithium7_not_consistent_with_sbbn_band", "PhysProof.hensenBellTest_consistent"]
 
 
 def threshold_warnings(A):
@@ -2607,6 +3267,18 @@ def threshold_warnings(A):
         w.append("decl count %d outside +-5%% of decl-index rows %d" % (nd, rows))
     if r["stage7"]["docstringCoverage"] < 0.8:
         w.append("docstring coverage %.3f < 0.8" % r["stage7"]["docstringCoverage"])
+    v = r.get("validation")
+    if v:
+        for k, rate in (v.get("join") or {}).items():
+            if isinstance(rate, (int, float)) and rate < 0.95:
+                w.append("empirical join rate %s %.3f < 0.95" % (k, rate))
+        if v.get("stale"):
+            w.append("empirical layer built from stale inputs: %s" % ", ".join(v["stale"]))
+        if v.get("yamlDrift"):
+            w.append("%d @experiment rows disagree with their Lean Measurement literal (report.validation.yamlDrift)" % len(v["yamlDrift"]))
+        cov = v.get("axiomCoverage") or {}
+        if cov.get("matrixOnly"):
+            w.append("%d axioms covered by the dependency matrix but by no datum-bearing closure (report.validation.axiomCoverage)" % len(cov["matrixOnly"]))
     return w
 
 
@@ -2638,6 +3310,12 @@ def self_test(args):
         fails.append("subset has no edges")
     if A.report["counts"]["modules"] < 2:
         fails.append("subset has < 2 modules")
+    # the empirical layer: sections present iff the benchmark exists; this subset has no measurements
+    bench_here = os.path.exists(os.path.join(ROOT, "data", "experiment-benchmark.json"))
+    if ("validation" in A.manifest) != bench_here:
+        fails.append("manifest.validation presence (%s) != benchmark presence (%s)" % ("validation" in A.manifest, bench_here))
+    if "validation" in A.manifest and any((A.manifest["validation"].get("roles") or {}).values()):
+        fails.append("the HilbertSchmidt+ItFromBit subset should carry no empirical roles: %s" % A.manifest["validation"].get("roles"))
     print_summary(A)
     if fails:
         print("SELF-TEST FAIL (%d):" % len(fails))

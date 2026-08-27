@@ -384,6 +384,28 @@ def check_atlas_report(atlas_dir: Path, regions_json: Path, client_src: str,
                                 % (len(src_pw), ", ".join(src_pw) or "-", len(got), ", ".join(x or "?" for x in got) or "-")))
                 elif src_pw:
                     out.append(("info", "atlas: %d curated pathways match client-app.js NAMED_PATHWAYS" % len(src_pw)))
+        # (b4) the empirical layer (s888): the manifest's `validation` block carries the join rates and
+        # the source stamps of the four inputs stage7b joined; a layer built from a stale slack report
+        # or with an unjoined benchmark row is a mark on the wrong declaration, so say so.
+        val = manifest.get("validation")
+        bench_exists = (ROOT / "data" / "experiment-benchmark.json").exists()
+        if val is None:
+            if bench_exists and manifest.get("hash"):
+                out.append(("warn", "atlas: manifest carries no `validation` block while data/experiment-benchmark.json "
+                                    "exists — rebuild via scripts/build-proof-atlas.py"))
+        elif isinstance(val, dict):
+            for k, v in sorted((val.get("join") or {}).items()):
+                if isinstance(v, (int, float)) and v < 0.95:
+                    out.append(("warn", "atlas: empirical join rate %s = %.3f < 0.95" % (k, v)))
+            if val.get("stale"):
+                out.append(("warn", "atlas: the empirical layer was built from stale inputs: %s" % ", ".join(val["stale"])))
+            drift = (report.get("validation") or {}).get("yamlDrift") or []
+            if drift:
+                out.append(("warn", "atlas: %d @experiment rows disagree with their Lean Measurement literal "
+                                    "(report.validation.yamlDrift)" % len(drift)))
+            roles = val.get("roles") or {}
+            if roles:
+                out.append(("info", "atlas: empirical layer — %s" % ", ".join("%s %s" % kv for kv in sorted(roles.items()))))
         # (b3) manifest weight — it is fetched before the first frame draws
         try:
             mbytes = (atlas_dir / "manifest.json").stat().st_size
@@ -491,6 +513,26 @@ def self_test() -> int:
         assert not any(l == "error" for l, _ in res), "false positive on matching pathways: %r" % res
         assert any(l == "info" and "curated pathways match" in m for l, m in res), \
             "matching pathways not reported: %r" % res
+        # the empirical layer (b4): a low join rate warns, a healthy block does not, an absent block
+        # while the benchmark exists warns (the benchmark exists in this repo)
+        (ad / "manifest.json").write_text(json.dumps(
+            {"counts": {"decls": 1}, "bin": {"gzBytes": 1}, "hash": "abc",
+             "pathways": [{"id": "one"}, {"id": "two"}],
+             "validation": {"roles": {"measurement": 1}, "join": {"experiments": 0.5, "claims": 1.0}, "stale": []}}))
+        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json")
+        assert any(l == "warn" and "empirical join rate experiments" in m for l, m in res), \
+            "low empirical join rate not flagged: %r" % res
+        (ad / "manifest.json").write_text(json.dumps(
+            {"counts": {"decls": 1}, "bin": {"gzBytes": 1}, "hash": "abc",
+             "pathways": [{"id": "one"}, {"id": "two"}],
+             "validation": {"roles": {"measurement": 1}, "join": {"experiments": 1.0, "claims": 1.0}, "stale": []}}))
+        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json")
+        assert not any(l == "warn" and "empirical" in m for l, m in res), "false positive on a healthy empirical block: %r" % res
+        (ad / "manifest.json").write_text(json.dumps(
+            {"counts": {"decls": 1}, "bin": {"gzBytes": 1}, "hash": "abc", "pathways": [{"id": "one"}, {"id": "two"}]}))
+        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json")
+        assert (not (ROOT / "data" / "experiment-benchmark.json").exists()) or \
+            any(l == "warn" and "no `validation` block" in m for l, m in res), "absent validation block not flagged: %r" % res
         # manifest weight warning is two-sided
         assert not any("blocks the first frame" in m for _, m in res), "size warning fired on a tiny manifest: %r" % res
         (ad / "manifest.json").write_text(json.dumps(

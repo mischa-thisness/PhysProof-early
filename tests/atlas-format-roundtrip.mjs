@@ -12,7 +12,7 @@ import { readFileSync, readdirSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseAtlasBin, contractSnapshot, makeStringTable, SECTIONS, STATUS, KIND } from '../dashboard/src/atlas/data/format.js';
+import { parseAtlasBin, contractSnapshot, makeStringTable, SECTIONS, STATUS, KIND, EMP_ROLE } from '../dashboard/src/atlas/data/format.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let fails = 0;
@@ -42,7 +42,8 @@ function validate(dir, label) {
   const S = parsed.sections, m = parsed.meta;
   const N = m.POLR.count, nDecl = manifest.counts.decls;
   ok(N === manifest.counts.nodes, label + ': N=' + N + ' matches manifest');
-  for (const [tag, spec] of Object.entries(SECTIONS)) if (spec[3] === 'node') ok(m[tag] && m[tag].count === N, label + ': ' + tag + ' has N rows');
+  // optional node sections (the s888 EMP* layer) may be absent; when present they carry N rows like the rest
+  for (const [tag, spec] of Object.entries(SECTIONS)) if (spec[3] === 'node' && (spec[2] || m[tag])) ok(m[tag] && m[tag].count === N, label + ': ' + tag + ' has N rows');
   ok(m.EOFF.count === N + 1 && m.SOFF.count === N + 1, label + ': CSR offsets length N+1');
   let mono = true; for (let i = 0; i < N; i++) if (S.EOFF[i + 1] < S.EOFF[i]) mono = false; ok(mono, label + ': EOFF monotone');
   ok(S.EOFF[N] === m.ETGT.count && S.SOFF[N] === m.STGT.count, label + ': CSR totals match target counts');
@@ -74,6 +75,29 @@ execFileSync('python3', [join(ROOT, 'scripts/atlas_format.py'), '--write-fixture
 const h1 = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/atlas/manifest.json'), 'utf8')).hash;
 const h2 = JSON.parse(readFileSync(join(tmp, 'manifest.json'), 'utf8')).hash;
 ok(h1 === h2, 'fixture rebuild is byte-stable (' + h1 + ')');
+
+// 3b. the optional empirical sections: a fixture written with --empirical must parse, carry the four
+//     EMP* sections with N rows, stay within the role enum, keep bedrock rows role-free, and ship a
+//     manifest.validation block — while the committed fixture (no --empirical) stays byte-identical (3.).
+const tmpE = mkdtempSync(join(tmpdir(), 'atlas-fixture-emp-'));
+execFileSync('python3', [join(ROOT, 'scripts/atlas_format.py'), '--write-fixture', tmpE, '--empirical']);
+const pe = validate(tmpE, 'empirical fixture');
+if (pe) {
+  const S = pe.sections, m = pe.meta;
+  const man = JSON.parse(readFileSync(join(tmpE, 'manifest.json'), 'utf8'));
+  const N = m.POLR.count, nDecl = man.counts.decls;
+  ok(!!(m.EMPR && m.EMPQ && m.EMPP && m.EMPX) && m.EMPR.count === N && m.EMPX.count === N, 'empirical fixture: EMP* sections present with N rows');
+  ok(man.validation && typeof man.validation === 'object' && man.validation.roles && man.validation.join, 'empirical fixture: manifest.validation present');
+  const maxRole = Math.max(...Object.values(EMP_ROLE));
+  let rOk = true, bOk = true, pOk = true;
+  for (let i = 0; i < N; i++) { if (S.EMPR[i] > maxRole) rOk = false; if (i >= nDecl && S.EMPR[i] !== 0) bOk = false; if (S.EMPP[i] !== 255 && S.EMPR[i] === 0) pOk = false; }
+  ok(rOk, 'empirical fixture: EMPR within the role enum'); ok(bOk, 'empirical fixture: bedrock rows carry no role'); ok(pOk, 'empirical fixture: a band position implies a role');
+  const hist = {}; for (let i = 0; i < nDecl; i++) if (S.EMPR[i]) { const k = Object.keys(EMP_ROLE)[Object.values(EMP_ROLE).indexOf(S.EMPR[i])]; hist[k] = (hist[k] || 0) + 1; }
+  const canonRoles = (o) => JSON.stringify(Object.keys(o).sort().map(k => [k, o[k]]));  // key order is not part of the contract
+  ok(canonRoles(hist) === canonRoles(man.validation.roles), 'empirical fixture: manifest.validation.roles == bin histogram');
+}
+const fixtureNoEmp = parseAtlasBin((() => { const b = readFileSync(join(ROOT, 'tests/fixtures/atlas', readdirSync(join(ROOT, 'tests/fixtures/atlas')).find(f => f.startsWith('atlas-')))); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); })());
+ok(!fixtureNoEmp.sections.EMPR, 'committed fixture carries no EMP* sections (byte-identical to before s888)');
 
 // 4. optional real artefact
 const extra = process.argv[2];

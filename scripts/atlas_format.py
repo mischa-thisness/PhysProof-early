@@ -14,9 +14,10 @@ Usage as a library:
     blob = w.finish()          # bytes; header + table + aligned sections
     hash12 = w.hash            # 12-hex sha256 of blob
 
-`python3 scripts/atlas_format.py --write-fixture DIR` writes a small
+`python3 scripts/atlas_format.py --write-fixture DIR [--empirical]` writes a small
 deterministic 2-module fixture (atlas-<hash>.bin + manifest.json) for the
-round-trip test; `--snapshot` prints the contract as JSON.
+round-trip test (`--empirical` adds the optional EMP* sections + manifest.validation);
+`--snapshot` prints the contract as JSON.
 """
 from __future__ import annotations
 
@@ -46,6 +47,12 @@ SECTIONS = {
     "FLAG": ("u8", 1, True, "node"), "LOC": ("u16", 1, True, "node"), "FANI": ("u16", 1, True, "node"),
     "FANO": ("u16", 1, True, "node"), "BRTH": ("u16", 1, True, "node"), "PROV": ("u16", 1, True, "node"),
     "LINE": ("u16", 1, True, "node"), "NAME": ("u32", 1, True, "node"),
+    # ---- the empirical layer (s888): OPTIONAL per-node sections. A client that predates them skips
+    # unknown tags (format.js parseAtlasBin), and the writer only enforces required tags, so a bin
+    # carrying them is readable by every published client — no VERSION bump. Absent iff the build
+    # ran without data/experiment-benchmark.json; present (possibly all-zero) otherwise.
+    "EMPR": ("u8", 1, False, "node"), "EMPQ": ("u8", 1, False, "node"),
+    "EMPP": ("u8", 1, False, "node"), "EMPX": ("u8", 1, False, "node"),
     "EOFF": ("u32", 1, True, "edge"), "ETGT": ("u16", 1, True, "edge"),
     "SOFF": ("u32", 1, True, "star"), "STGT": ("u16", 1, True, "star"),
     "MNAM": ("u32", 1, True, "module"), "MFIL": ("u32", 1, True, "module"), "MREG": ("u8", 1, True, "module"),
@@ -79,6 +86,27 @@ FLAG = {
     "CONDITIONAL_FORM": 1, "AXIOM_DISCHARGED": 2, "EXFALSO_VACUOUS": 4, "UNUSED_HYP": 8,
     "HAS_DOC": 16, "HAS_SORRY_RECORD": 32, "MILESTONE_FILE": 64, "PRIVATE": 128,
 }
+# ---- the empirical layer (s888): how a statement touches the world. Every value is a JOIN of
+# existing artefacts (the experiment benchmark, the empirical-slack report, the kernel closures,
+# the ilean edges) — nothing here is authored. See scripts/build-proof-atlas.py stage7b_empirical.
+EMP_ROLE = {
+    "none": 0, "measurement": 1, "datum_record": 2, "prediction": 3, "falsifier": 4, "negation": 5,
+    "falsifier_chain": 6, "derived": 7, "triangle": 8, "anchored": 9, "covered_axiom": 10,
+    "mutant_rejected": 11, "framework": 12,
+}
+# EMPQ bits 0-3: the empirical-slack discrimination class of the statement's primary claim
+EMP_KLASS = {
+    "unscored": 0, "DISCRIMINATING": 1, "WEAK": 2, "NON_DISCRIMINATING": 3, "UNFALSIFIABLE_BY_WIDTH": 4,
+    "SELF_BANDED_TAUTOLOGY": 5, "UNDEFINED_ZERO_WIDTH": 6, "NEGATED_CLAIM": 7, "HYPOTHESIS_POSITION": 8,
+    "unparsed": 9,
+}
+EMPQ = {"KLASS_MASK": 15, "CONTAINED": 16, "NEGATED": 32, "OWN_MISS": 64, "MUTANT": 128}
+# EMPX: honesty bits — each one names a way the band-dot picture could overclaim if it were hidden
+EMPX = {
+    "OPEN_HIGH": 1, "OPEN_LOW": 2, "APPROX_ENDPOINT": 4, "EDGE_FROM_DATA": 8, "VIA_INSTANCE": 16,
+    "DEFINITIONAL": 32, "DERIVED_LOCK_IN_FILE": 64, "ALSO_NEGATED": 128,
+}
+# EMPP: bead position of the datum along its declared band — 0 below lo, 1..253 inside, 254 above hi, 255 n/a
 WORLD = {"R_MAX": 1000, "R_CORE": 90, "R_PLATES": 100, "R_MIN": 110}
 NONE_U8, NONE_U16 = 255, 65535
 
@@ -87,6 +115,7 @@ def contract_snapshot():
     secs = {t: {"dtype": DTYPE[v[0]], "cols": v[1], "required": v[2], "group": v[3]} for t, v in SECTIONS.items()}
     return {"magic": MAGIC.decode(), "version": VERSION, "headerLen": HEADER_LEN, "tableRow": TABLE_ROW,
             "sections": secs, "STATUS": STATUS, "KIND": KIND, "TRUST": TRUST, "FLAG": FLAG,
+            "EMP_ROLE": EMP_ROLE, "EMP_KLASS": EMP_KLASS, "EMPQ": EMPQ, "EMPX": EMPX,
             "WORLD": WORLD, "manifestSchema": MANIFEST_SCHEMA}
 
 
@@ -181,8 +210,13 @@ class AtlasWriter:
 
 
 # ------------------------------------------------------------------ fixture
-def write_fixture(out_dir):
-    """Deterministic 2-module, 2-region toy atlas exercising every section."""
+def write_fixture(out_dir, empirical=False):
+    """Deterministic 2-module, 2-region toy atlas exercising every section.
+
+    `empirical=True` additionally writes the four OPTIONAL EMP* node sections and a
+    `manifest.validation` block (the s888 empirical layer); the default output is
+    byte-identical to the committed tests/fixtures/atlas so the round-trip test's
+    byte-stability check keeps its meaning."""
     os.makedirs(out_dir, exist_ok=True)
     st = StringTable()
     # regions
@@ -285,6 +319,23 @@ def write_fixture(out_dir):
     w.add("CNAM", "u32", 1, CNAM); w.add("CREG", "u8", 1, CREG); w.add("CANG", "f32", 2, CANG); w.add("CCNT", "u16", 1, CCNT); w.add("COFF", "u16", 1, COFF)
     w.add("RNAM", "u32", 1, RNAM); w.add("RSLG", "u32", 1, RSLG); w.add("RGLS", "u32", 1, RGLS); w.add("RANG", "f32", 2, RANG); w.add("RCNT", "u16", 1, RCNT); w.add("ROFF", "u16", 1, ROFF)
     w.add("RING", "f32", 1, ring)
+    # optional empirical sections: one node per role family, incl. a proved miss and a planted mutant
+    EMPR = [0] * N; EMPQv = [0] * N; EMPP = [255] * N; EMPX_ = [0] * N
+    emp_shard = {}
+    if empirical:
+        R_, Q_, X_, K_ = EMP_ROLE, EMPQ, EMPX, EMP_KLASS
+        EMPR[0] = R_["framework"]
+        EMPR[1] = R_["measurement"]
+        EMPR[2] = R_["prediction"]; EMPQv[2] = K_["DISCRIMINATING"] | Q_["CONTAINED"]; EMPP[2] = 120
+        EMPR[3] = R_["covered_axiom"]
+        EMPR[4] = R_["datum_record"]
+        EMPR[5] = R_["falsifier"]; EMPQv[5] = K_["NEGATED_CLAIM"] | Q_["NEGATED"] | Q_["OWN_MISS"]; EMPP[5] = 254
+        EMPR[6] = R_["derived"]; EMPQv[6] = K_["WEAK"] | Q_["CONTAINED"]; EMPP[6] = 200; EMPX_[6] = X_["DERIVED_LOCK_IN_FILE"]
+        emp_shard = {1: {"r": EMPR[1], "v": "121/50", "u": "1/5", "y": 2015, "doi": "10.0000/toy", "dom": "toy"},
+                     2: {"r": EMPR[2], "k": "DISCRIMINATING", "m": -0.28, "b": ["0", "3"], "p": 120},
+                     5: {"r": EMPR[5], "k": "NEGATED_CLAIM", "b": ["5", "6"], "p": 254},
+                     6: {"r": EMPR[6], "k": "WEAK", "b": ["0", "3"], "p": 200}}
+        w.add("EMPR", "u8", 1, EMPR); w.add("EMPQ", "u8", 1, EMPQv); w.add("EMPP", "u8", 1, EMPP); w.add("EMPX", "u8", 1, EMPX_)
     w.add_bytes("STRB", strb); w.add("STRO", "u32", 1, stro)
     blob = w.finish()
     bin_name = "atlas-%s.bin" % w.hash
@@ -303,6 +354,26 @@ def write_fixture(out_dir):
         "sources": {"fixture": True},
         "report": {"joinRate": 1.0},
     }
+    if empirical:
+        inv_role = {v: k for k, v in EMP_ROLE.items()}
+        roles = {}
+        for r in EMPR[:n_decl]:
+            if r:
+                roles[inv_role[r]] = roles.get(inv_role[r], 0) + 1
+        manifest["enums"].update({"empRole": EMP_ROLE, "empKlass": EMP_KLASS, "empq": EMPQ, "empx": EMPX})
+        manifest["validation"] = {
+            "region": regions[0][1], "roles": roles,
+            "klass": {"DISCRIMINATING": 1, "WEAK": 1, "NEGATED_CLAIM": 1},
+            "verdict": {"inside": 2, "outside": 1, "ownMiss": 1, "mutant": 0, "unscored": 0},
+            "margin": {"median": 0.15, "discriminating": 1, "weak": 1, "nonDiscriminating": 0, "byConstruction": 0, "scored": 2},
+            "domains": {"toy": {"n": 1, "median": 0.15}},
+            "derived": {"count": 1, "joined": 1, "filesWith": 1, "filesTotal": 2, "outsideScope": 0},
+            "axioms": {"closure": 1, "matrix": 0, "total": 1},
+            "join": {"experiments": 1.0, "claims": 1.0, "alsoAt": 1.0, "derived": 1.0},
+            "sources": {"benchmark": "fixture", "slack": "fixture", "matrix": None, "hygiene": None,
+                        "slackTrackedStale": False, "slackRefreshed": False},
+            "stale": [],
+        }
     with open(os.path.join(out_dir, "manifest.json"), "w") as f:
         json.dump(manifest, f, indent=1, sort_keys=True)
     # detail shards (tiny)
@@ -312,6 +383,8 @@ def write_fixture(out_dir):
             if modules[d[1]][2] == i:
                 shard["nodes"][str(j)] = {"sig": "%s : Prop" % d[0], "trunc": False, "doc": "Toy docstring for %s." % d[0],
                                           "src": "%s:%d" % (modules[d[1]][1], d[7]), "closure": [], "marks": []}
+                if j in emp_shard:
+                    shard["nodes"][str(j)]["emp"] = emp_shard[j]
         for mi, m in enumerate(modules):
             if m[2] == i:
                 shard["modules"][str(mi)] = {"label": m[0].split(".")[-1], "desc": "toy", "plain": "A toy module.",
@@ -326,7 +399,7 @@ if __name__ == "__main__":
         print(json.dumps(contract_snapshot(), sort_keys=True))
     elif "--write-fixture" in sys.argv:
         out = sys.argv[sys.argv.index("--write-fixture") + 1]
-        h, n = write_fixture(out)
+        h, n = write_fixture(out, empirical=("--empirical" in sys.argv))
         print("fixture %s (%d bytes) -> %s" % (h, n, out))
     else:
         print(__doc__)

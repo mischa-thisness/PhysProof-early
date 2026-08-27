@@ -15,7 +15,9 @@
 //         tag char[4] | dtype u8 | cols u8 | pad u16 | count u32 | byteOffset u32 | byteLength u32 | crc32 u32
 //   ... sections, each 8-byte aligned, at their byteOffset (absolute).
 //
-// A reader must tolerate unknown tags (skip) and missing optional tags.
+// A reader must tolerate unknown tags (skip) and missing optional tags — the
+// EMP* sections (s888) are the first optional ones; parseAtlasBin stores them
+// when present and nothing reads them unless manifest.validation is present too.
 // dtype codes: 0 u8, 1 u16, 2 u32, 3 f32, 4 i16.
 
 export const MAGIC = 'PATL';
@@ -49,6 +51,12 @@ export const SECTIONS = {
   PROV: ['u16', 1, true,  'node',   'session the sorry was closed (0 = none)'],
   LINE: ['u16', 1, true,  'node',   '1-based keyword line (0 = n/a)'],
   NAME: ['u32', 1, true,  'node',   'string index of full name'],
+  // ---- the empirical layer (s888) — OPTIONAL: absent on an atlas built without
+  // data/experiment-benchmark.json; a client must hide the layer, never throw.
+  EMPR: ['u8',  1, false, 'node',   'EMP_ROLE enum: how the statement touches the world (0 = none)'],
+  EMPQ: ['u8',  1, false, 'node',   'bits 0-3 EMP_KLASS of the primary claim; 16 CONTAINED, 32 NEGATED, 64 OWN_MISS, 128 MUTANT'],
+  EMPP: ['u8',  1, false, 'node',   'bead position of the datum along its declared band: 0 below lo, 1..253 inside, 254 above hi, 255 n/a'],
+  EMPX: ['u8',  1, false, 'node',   'honesty bits: OPEN_HIGH OPEN_LOW APPROX_ENDPOINT EDGE_FROM_DATA VIA_INSTANCE DEFINITIONAL DERIVED_LOCK_IN_FILE ALSO_NEGATED'],
   // ---- internal dependency edges (CSR over nodes; only decl rows non-empty)
   EOFF: ['u32', 1, true,  'edge',   'CSR row offsets, length N+1'],
   ETGT: ['u16', 1, true,  'edge',   'CSR targets (node index), sorted within row'],
@@ -112,6 +120,27 @@ export const TRUST = {
 export const FLAG = {
   CONDITIONAL_FORM: 1, AXIOM_DISCHARGED: 2, EXFALSO_VACUOUS: 4, UNUSED_HYP: 8,
   HAS_DOC: 16, HAS_SORRY_RECORD: 32, MILESTONE_FILE: 64, PRIVATE: 128,
+};
+
+// The empirical layer (s888): how a statement touches the world. Every value is a
+// build-time JOIN of existing artefacts (experiment benchmark, empirical-slack
+// report, kernel closures, ilean edges) — nothing authored. Mirror of atlas_format.py.
+export const EMP_ROLE = {
+  none: 0, measurement: 1, datum_record: 2, prediction: 3, falsifier: 4, negation: 5,
+  falsifier_chain: 6, derived: 7, triangle: 8, anchored: 9, covered_axiom: 10,
+  mutant_rejected: 11, framework: 12,
+};
+export const EMP_ROLE_NAMES = Object.keys(EMP_ROLE);
+export const EMP_KLASS = {
+  unscored: 0, DISCRIMINATING: 1, WEAK: 2, NON_DISCRIMINATING: 3, UNFALSIFIABLE_BY_WIDTH: 4,
+  SELF_BANDED_TAUTOLOGY: 5, UNDEFINED_ZERO_WIDTH: 6, NEGATED_CLAIM: 7, HYPOTHESIS_POSITION: 8,
+  unparsed: 9,
+};
+export const EMP_KLASS_NAMES = Object.keys(EMP_KLASS);
+export const EMPQ = { KLASS_MASK: 15, CONTAINED: 16, NEGATED: 32, OWN_MISS: 64, MUTANT: 128 };
+export const EMPX = {
+  OPEN_HIGH: 1, OPEN_LOW: 2, APPROX_ENDPOINT: 4, EDGE_FROM_DATA: 8, VIA_INSTANCE: 16,
+  DEFINITIONAL: 32, DERIVED_LOCK_IN_FILE: 64, ALSO_NEGATED: 128,
 };
 
 // World geometry (world units). RING is authoritative for radii; these are the
@@ -223,5 +252,5 @@ export function contractSnapshot() {
   const secs = {};
   for (const [tag, v] of Object.entries(SECTIONS)) secs[tag] = { dtype: DTYPE[v[0]], cols: v[1], required: v[2], group: v[3] };
   return { magic: MAGIC, version: VERSION, headerLen: HEADER_LEN, tableRow: TABLE_ROW,
-    sections: secs, STATUS, KIND, TRUST, FLAG, WORLD, manifestSchema: MANIFEST_SCHEMA };
+    sections: secs, STATUS, KIND, TRUST, FLAG, EMP_ROLE, EMP_KLASS, EMPQ, EMPX, WORLD, manifestSchema: MANIFEST_SCHEMA };
 }
