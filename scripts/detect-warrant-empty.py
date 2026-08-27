@@ -49,6 +49,9 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Set
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _warrant_lib import carrier_map  # noqa: E402  (shared with classify-proof-kind.py, s888)
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 REGISTRY_PATH = REPO_ROOT / ".refuted-axioms.json"
@@ -66,54 +69,47 @@ def _load_json(path: Path):
         return json.load(fh)
 
 
-def _axiom_matches(closure_name: str, bare: str) -> bool:
-    """Suffix match on a dot boundary: census names are fully qualified
-    (`PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence`,
-    private ones under `_private...`); registry names are bare."""
-    return closure_name == bare or closure_name.endswith("." + bare)
-
-
 def analyze(registry: Dict, census: Dict, sorry_db: Optional[Dict]) -> Dict:
-    reg_axioms = [a for a in registry.get("axioms", []) if a.get("name")]
-    reg_names = [a["name"] for a in reg_axioms]
-    refutation_text = " ".join(str(a.get("refutation", "")) for a in reg_axioms)
+    reg_names = [a["name"] for a in registry.get("axioms", []) if a.get("name")]
 
-    impure = census.get("impure", {}) or {}
-    carriers: List[Dict] = []
-    for decl, rec in impure.items():
-        hit = sorted({bare for bare in reg_names
-                      for ax in (rec.get("axioms") or [])
-                      if _axiom_matches(str(ax), bare)})
-        if not hit:
-            continue
-        short = decl.split(".")[-1]
-        carriers.append({
-            "decl": decl,
-            "module": rec.get("module"),
-            "refuted_axioms": hit,
-            # A refutation theorem names itself in the registry's refutation
-            # prose (s800 convention) — tag, never hide.
-            "is_refutation_artifact": short in refutation_text,
-        })
+    # Carrier computation + artifact tagging live in scripts/_warrant_lib.py
+    # (shared with classify-proof-kind.py's warrant_empty bucket, s888 D3a).
+    # The s887 prose-substring artifact rule mis-tagged `integralBounded` (a
+    # real carrier, mentioned in the prose) and missed the actual refutation
+    # theorems; the registry now names them structurally (`refutation_decls`
+    # / `refutation_namespaces`).
+    carriers: List[Dict] = [
+        {"decl": decl, **rec}
+        for decl, rec in carrier_map(registry, census).items()
+    ]
     carriers.sort(key=lambda c: c["decl"])
 
-    # Join against the honest count: done+genuine sorry-db entries.
+    # Join against the honest count. Since the s888 taxonomy landing the
+    # classifier itself buckets these as `warrant_empty`, so the join accepts
+    # BOTH `genuine` (a new leak — the tripwire this report becomes) and
+    # `warrant_empty` (the bucketed population, reported for continuity).
+    # Refutation artifacts are excluded — a refutation theorem legitimately
+    # carries the axiom and its warrant is NOT empty.
     headline: List[Dict] = []
     if sorry_db:
         genuine_done: Dict[str, Dict] = {}
         for s in sorry_db.get("sorrys", []):
-            if s.get("status") == "done" and s.get("proof_kind") == "genuine":
+            if s.get("status") == "done" and \
+                    s.get("proof_kind") in ("genuine", "warrant_empty"):
                 for key in ("decl_name", "name"):
                     n = str(s.get(key) or "").strip()
                     n = n.split()[-1] if n else n  # strip 'theorem ' prefixes
                     if n:
                         genuine_done[n] = s
         for c in carriers:
+            if c["is_refutation_artifact"]:
+                continue
             short = c["decl"].split(".")[-1]
             if short in genuine_done:
                 headline.append({
                     "decl": c["decl"],
                     "sorry_db_name": genuine_done[short].get("name"),
+                    "proof_kind": genuine_done[short].get("proof_kind"),
                     "refuted_axioms": c["refuted_axioms"],
                 })
 
@@ -194,8 +190,9 @@ def run(json_out: bool) -> int:
     return 0
 
 
-# ── self-test: planted fixtures, both directions + a mutation control ──────
+# ── self-test: planted fixtures, both directions + mutation controls ──────
 def self_test() -> int:
+    # Legacy registry shape (no refutation_decls): prose fallback governs.
     reg = {"axioms": [{"name": "bad_axiom",
                        "refutation": "bad_axiom_refuted (s000)"}]}
     census = {
@@ -227,12 +224,54 @@ def self_test() -> int:
     check("planted-carrier", r["carrier_count"] == 2,
           "carrier + refutation artifact are found, suffix-trap is not")
     check("artifact-tagged", r["actionable_count"] == 1,
-          "the refutation theorem is tagged, not hidden")
+          "the refutation theorem is tagged, not hidden (prose fallback)")
     check("headline-join", r["headline_contamination_count"] == 1
           and r["headline_contamination"][0]["decl"] == "P.Q.carrier_theorem",
           "done+genuine carrier reaches the headline bucket; clean one does not")
     check("dot-boundary", all("suffix_trap" not in c["decl"] for c in r["carriers"]),
           "notbad_axiom must NOT match bad_axiom (dot-boundary suffix rule)")
+
+    # ── s888 structured-registry fixtures (the integralBounded regression) ──
+    # A carrier whose name is MENTIONED in the refutation prose must NOT be
+    # tagged an artifact when the entry names its refutation decls
+    # structurally; the actual refutation theorem, a namespace member, and
+    # the registry axiom itself MUST be.
+    reg2 = {"axioms": [{
+        "name": "bad_axiom",
+        "refutation": "bad_axiom_yields_false (s000) — the STATEMENT names core_def",
+        "refutation_decls": ["bad_axiom_yields_false"],
+        "refutation_namespaces": ["BadRefutation"],
+    }]}
+    census2 = {
+        "generated": "2026-08-26T00:00:00+00:00",
+        "scanned": 5,
+        "impure": {
+            "P.Q.core_def": {"module": "P.Q", "axioms": ["P.Q.bad_axiom"]},
+            "P.Q.bad_axiom_yields_false": {"module": "P.Q",
+                                           "axioms": ["P.Q.bad_axiom"]},
+            "P.Q.BadRefutation.helper_eq_zero": {"module": "P.Q",
+                                                 "axioms": ["P.Q.bad_axiom"]},
+            "P.Q.bad_axiom": {"module": "P.Q", "axioms": ["P.Q.bad_axiom"]},
+        },
+    }
+    sdb2 = {"sorrys": [
+        {"name": "def core_def", "decl_name": "core_def",
+         "status": "done", "proof_kind": "genuine"},
+    ]}
+    r2 = analyze(reg2, census2, sdb2)
+    by_decl = {c["decl"]: c for c in r2["carriers"]}
+    check("prose-mention-kept",
+          not by_decl["P.Q.core_def"]["is_refutation_artifact"],
+          "a carrier mentioned in prose is NOT an artifact when decls are structured")
+    check("structured-artifacts",
+          by_decl["P.Q.bad_axiom_yields_false"]["is_refutation_artifact"]
+          and by_decl["P.Q.BadRefutation.helper_eq_zero"]["is_refutation_artifact"]
+          and by_decl["P.Q.bad_axiom"]["is_refutation_artifact"],
+          "refutation decl + namespace member + the axiom itself ARE artifacts")
+    check("headline-excl-artifacts",
+          r2["headline_contamination_count"] == 1
+          and r2["headline_contamination"][0]["decl"] == "P.Q.core_def",
+          "headline join keeps core_def, excludes the artifacts")
 
     # Mutation control (pexp-861-01 standard): with an empty registry the
     # detector must find nothing — proves the registry, not the census, is

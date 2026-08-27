@@ -7,7 +7,24 @@ Produces an honest breakdown of the "done" count by joining signals from:
   - .axiom-discharge-report.json   → axiom_discharged
   - .exfalso-vacuous-report.json   → vacuous
   - detect-vacuous.py              → vacuous
+  - .refuted-axioms.json × .axiom-closure-census.json → warrant_empty
+    (s888, D3a of prop-2026-08-26-001: a done entry whose transitive axiom
+    closure contains a currently-declared KERNEL-REFUTED axiom establishes
+    nothing — its warrant is void even though its proof body does real work.
+    Computed from the primitive inputs, NOT from .warrant-empty-report.json's
+    headline join, which reads this classifier's own output and would
+    oscillate. Refutation artifacts are excluded, same rule as the detector.)
+  - .inhabitation-only.json        → inhabitation_only
+    (s888, D3b / prop-2026-08-20-002: a done theorem whose witness is
+    constant AND whose statement admits no failing input. Curated registry —
+    the s858 triage showed the pattern alone cannot distinguish
+    correct-constant-witness theorems from inhabitation-only ones.)
   - else                            → genuine
+
+Both new buckets refine `genuine` only (checked after specified /
+axiom_discharged) and are EXCLUDED from headline_done — the honest
+direction; the s888 landing dropped the headline exactly by the measured
+13 + 7.
 
 Writes enrichment back into .sorry-db (adds `proof_kind` field) and emits
 a standalone summary to .proof-kind-summary.json.
@@ -47,6 +64,9 @@ EXFALSO_REPORT = os.path.join(PROJECT_DIR, ".exfalso-vacuous-report.json")
 CONCLUSION_DEFEQ_REPORT = os.path.join(PROJECT_DIR, ".conclusion-defeq-report.json")
 ROOT_LEAN = os.path.join(PROJECT_DIR, "PhysProof.lean")
 SUMMARY_PATH = os.path.join(PROJECT_DIR, ".proof-kind-summary.json")
+REFUTED_AXIOMS_PATH = os.path.join(PROJECT_DIR, ".refuted-axioms.json")
+AXIOM_CENSUS_PATH = os.path.join(PROJECT_DIR, ".axiom-closure-census.json")
+INHABITATION_ONLY_PATH = os.path.join(PROJECT_DIR, ".inhabitation-only.json")
 
 
 def load_json(path, default=None):
@@ -151,10 +171,34 @@ def _vac_meaning(sets) -> str:
     return "Exfalso on a false hypothesis, or a tagged tautology / True-conclusion"
 
 
+def _warrant_empty_names():
+    """Short (unqualified) decl names whose transitive axiom closure carries a
+    registry-refuted axiom — computed from the PRIMITIVE inputs (registry ×
+    census) via the shared scripts/_warrant_lib.py (same join + artifact rule
+    as detect-warrant-empty.py; single source, s888). Empty registry or
+    missing census ⇒ empty set (never a crash; the bucket simply stays empty,
+    which is the report-form degradation the detector uses too)."""
+    sys.path.insert(0, os.path.join(PROJECT_DIR, "scripts"))
+    from _warrant_lib import actionable_short_names
+    registry = load_json(REFUTED_AXIOMS_PATH, {"axioms": []})
+    census = load_json(AXIOM_CENSUS_PATH, {})
+    return actionable_short_names(registry, census)
+
+
+def _inhabitation_only_names():
+    """Short decl names from the curated .inhabitation-only.json registry
+    (s858 Bucket-C triage, approved s888 via D3)."""
+    reg = load_json(INHABITATION_ONLY_PATH, {"entries": []})
+    return {str(e.get("name", "")).strip()
+            for e in reg.get("entries", []) if e.get("name")}
+
+
 def build_classifier():
     conditional = load_json(CONDITIONAL_REPORT, {"conditional_form": []})
     axiom_disc = load_json(AXIOM_DISCHARGE_REPORT, {"findings": []})
     exfalso = load_json(EXFALSO_REPORT, {"findings": []})
+    warrant_empty = _warrant_empty_names()
+    inhabitation_only = _inhabitation_only_names()
 
     specified = {e["name"] for e in conditional.get("conditional_form", [])}
     specified |= {e["name"] for e in conditional.get("tautological", [])}
@@ -247,6 +291,18 @@ def build_classifier():
             return "specified"
         if name in axiom_discharged:
             return "axiom_discharged"
+        # s888 (D3, prop-2026-08-26-001): the two buckets that refine what
+        # would otherwise be `genuine`. Checked AFTER the form buckets so the
+        # landing moves exactly the measured headline-genuine members (a
+        # carrier that is already specified/axiom_discharged keeps its form
+        # verdict — the form bucket already excludes it from honest "proved").
+        # warrant_empty outranks inhabitation_only: a kernel refutation is
+        # stronger evidence than a weak witness.
+        base = name.split()[-1] if name else name  # strip 'theorem '/'def ' prefix
+        if base in warrant_empty:
+            return "warrant_empty"
+        if base in inhabitation_only:
+            return "inhabitation_only"
         return "genuine"
 
     return classify, {
@@ -255,6 +311,8 @@ def build_classifier():
         "axiom_discharged_set": axiom_discharged,
         "vacuous_set": vacuous,
         "vacuous_by_source": vacuous_by_source,
+        "warrant_empty_set": warrant_empty,
+        "inhabitation_only_set": inhabitation_only,
     }
 
 
@@ -291,6 +349,7 @@ def main():
 
     counts = {
         "genuine": 0, "specified": 0, "axiom_discharged": 0, "vacuous": 0,
+        "warrant_empty": 0, "inhabitation_only": 0,
         "stale": 0,
         "stuck": 0, "ready": 0, "blocked": 0, "open": 0, "other": 0,
     }
@@ -396,11 +455,17 @@ def main():
         "honest_genuine_count": counts["genuine"],
         # Headline "done" = live done entries that removed a real sorry: genuine +
         # specified + axiom_discharged. Excludes vacuous (exfalso/True) AND stale
-        # (provenance vanished/missing/axiomatized) — both are reported separately.
-        # This matches .sorry-db stats.done (which also excludes vacuous + stale),
-        # so the consistency guard below is exact, not a fragile coincidence of
-        # offsetting orphan/vacuous counts. (audit 2026-06-16, #1 + #3)
+        # (provenance vanished/missing/axiomatized) AND, since s888 (D3 of
+        # prop-2026-08-26-001), warrant_empty (closure carries a kernel-refuted
+        # axiom) + inhabitation_only (constant witness, unfalsifiable statement)
+        # — all reported separately. The s888 landing dropped the headline by
+        # the measured 13 + 7; that fall is the point (the honest direction, as
+        # with the s837 684→682 correction).
         "headline_done": counts["genuine"] + counts["specified"] + counts["axiom_discharged"],
+        "warrant_empty_excluded": counts["warrant_empty"],
+        "inhabitation_only_excluded": counts["inhabitation_only"],
+        "warrant_empty_detail": sorted(bucketed["warrant_empty"]),
+        "inhabitation_only_detail": sorted(bucketed["inhabitation_only"]),
         "stale_excluded": counts["stale"],
         "duplicate_entries_skipped": duplicate_entries,
         "vacuous_detail": vacuous_detail,
@@ -425,6 +490,8 @@ def main():
             "specified": "theorem in .conditional-form-report.json (proof projects hypotheses to conclusion)",
             "axiom_discharged": "proof body is a direct invocation of a project axiom",
             "vacuous": "exfalso-on-false-hypothesis or detect-vacuous True-conclusion pattern",
+            "warrant_empty": "transitive axiom closure contains a currently-declared kernel-refuted axiom (.refuted-axioms.json × .axiom-closure-census.json; refutation artifacts excluded) — the proof form may be genuine, the warrant is void; excluded from the headline (s888, D3a)",
+            "inhabitation_only": "curated .inhabitation-only.json registry (s858 Bucket-C triage): constant witness AND statement admits no failing input — closes by inhabiting the type, not by establishing the content; excluded from the headline (s888, D3b / prop-2026-08-20-002)",
             "stale": "done entry whose declaration no longer exists as a proof in the tree (provenance vanished/missing/axiomatized) — excluded from the headline",
             "genuine": "default: proof does actual work (or at least typechecks without the above red flags)",
         },
@@ -495,12 +562,15 @@ def main():
     spec = counts["specified"]
     axd = counts["axiom_discharged"]
     vac = counts["vacuous"]
+    wemp = counts["warrant_empty"]
+    inhab = counts["inhabitation_only"]
     stale = counts["stale"]
-    headline_done = gen + spec + axd  # excludes vacuous + stale (matches stats.done)
+    headline_done = gen + spec + axd  # excl. vacuous + warrant_empty + inhabitation_only + stale
 
     if args.summary:
         print(f"done (headline) = {headline_done}; genuine = {gen}; specified = {spec}; "
-              f"axiom_discharged = {axd}; vacuous = {vac}; stale = {stale}")
+              f"axiom_discharged = {axd}; vacuous = {vac}; warrant_empty = {wemp}; "
+              f"inhabitation_only = {inhab}; stale = {stale}")
         return 0
 
     if args.markdown:
@@ -514,10 +584,12 @@ def main():
         print(f"| Axiom-discharged | {axd} | {sil['axiom_discharged']} | Body is `some_axiom args` |")
         print(f"| Vacuous | {vac} | {sil['vacuous']} | "
               f"{_vac_meaning(sets)} |")
+        print(f"| Warrant-empty | {wemp} | — | Closure carries a kernel-refuted axiom (s888 D3a; registry `.refuted-axioms.json`) |")
+        print(f"| Inhabitation-only | {inhab} | — | Constant witness, statement admits no failing input (s888 D3b; registry `.inhabitation-only.json`) |")
         print(f"| Stale | {stale} | — | Done entry whose decl no longer exists as a proof (vanished/missing/axiomatized) |")
         print(f"| Stuck | {counts['stuck']} | — | Open sorry marked stuck |")
         print("")
-        print(f"**Headline \"done\" in .sorry-db**: {headline_done}  (genuine+specified+axiom_discharged; excl. vacuous+stale)")
+        print(f"**Headline \"done\" in .sorry-db**: {headline_done}  (genuine+specified+axiom_discharged; excl. vacuous+warrant_empty+inhabitation_only+stale)")
         print(f"**Honest \"proved\"** (genuine only): {gen}")
         print(f"**Silent non-genuine** (not in sorry-db but detectable as fake): {sil['specified'] + sil['axiom_discharged'] + sil['vacuous']}")
         print(f"**Total declarations in sorry-db**: {total}")
@@ -533,6 +605,8 @@ def main():
     print(f"  Specified (conditional-form):   {spec}")
     print(f"  Axiom-discharged:      {axd}")
     print(f"  Vacuous:               {vac}")
+    print(f"  Warrant-empty:         {wemp}  (closure carries a kernel-refuted axiom)")
+    print(f"  Inhabitation-only:     {inhab}  (constant witness, unfalsifiable statement)")
     print(f"  Stale (no live proof): {stale}")
     print(f"  Stuck:                 {counts['stuck']}")
     print(f"  Other:                 {counts['other']}")
@@ -543,6 +617,9 @@ def main():
         print(f"  Honest adjustment: {spec + axd + vac} of the 'done' count is not a real proof")
         print(f"    ({spec} repackage hypotheses, {axd} invoke an axiom, "
               f"{_vac_breakdown(sets)})")
+    if wemp + inhab > 0:
+        print(f"  s888 D3 exclusion: {wemp} warrant-empty + {inhab} inhabitation-only "
+              f"held out of the headline (genuine in FORM, excluded by warrant/witness)")
     if stale > 0:
         print(f"  Stale exclusion: {stale} former 'done' entries have no live proof in the tree")
         print(f"    (declaration vanished, file deleted, or converted to an axiom)")

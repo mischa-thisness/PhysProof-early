@@ -5226,8 +5226,10 @@ function showStatTip(which) {
     var pkSpec = pkCounts.specified || 0;
     var pkAxd = pkCounts.axiom_discharged || 0;
     var pkVac = pkCounts.vacuous || 0;
+    var pkWemp = pkCounts.warrant_empty || 0;
+    var pkInhab = pkCounts.inhabitation_only || 0;
     var pkStuck = pkCounts.stuck || 0;
-    var pkHead = pkData.headline_done || (pkGen + pkSpec + pkAxd + pkVac);
+    var pkHead = pkData.headline_done || (pkGen + pkSpec + pkAxd);
     var pkTotal = pkData.total_declarations || (pkHead + pkStuck);
     var twData = intelData && intelData.trust_weighted;
     var hstData = intelData && intelData.honesty_self_test;
@@ -5292,17 +5294,19 @@ function showStatTip(which) {
       defHtml += '<span style="font-size:9.5px;color:var(--amber)">&minus;' + twLost.toFixed(1) + ' trust discounted</span>';
       defHtml += '</div></div>';
     }
-    // ── Four done-kinds (stuck/open are lifecycle, shown separately below). ──
+    // ── Six done-kinds (stuck/open are lifecycle, shown separately below). ──
     var pkCats = [
       { key: 'genuine', label: 'Genuine', color: 'var(--green)', desc: 'Proof does real mathematical work. Default classification when no detector fires. Weight 1.00.' },
       { key: 'specified', label: 'Specified', color: 'var(--cyan)', desc: 'Conditional-form: theorem takes its conclusion as a hypothesis, repackages it via tuple projection. Useful as a reduction lemma; not a proof of the conclusion. Weight 0.30. Detector: <code>detect-conditional-form.py</code>.' },
       { key: 'axiom_discharged', label: 'Axiom-discharged', color: 'var(--purple)', desc: 'Proof body is a single invocation of a project axiom (the axiom IS the conclusion). Weighted by the axiom&apos;s epistemic level &mdash; Mathlib-debt counts more than frontier conjecture. Detector: <code>detect-axiom-discharge.py</code>.', extra: pkAxiomLevelBar(twData) },
-      { key: 'vacuous', label: 'Vacuous', color: 'var(--red)', desc: 'Discharged by <code>exfalso</code> from an unsatisfiable hypothesis, or the conclusion is literally <code>True</code> / <code>&exist; x, True</code>. Weight 0.00. Detectors: <code>detect-exfalso-vacuous.py</code> + <code>detect-vacuous.py</code>.' }
+      { key: 'vacuous', label: 'Vacuous', color: 'var(--red)', desc: 'Discharged by <code>exfalso</code> from an unsatisfiable hypothesis, or the conclusion is literally <code>True</code> / <code>&exist; x, True</code>. Weight 0.00. Detectors: <code>detect-exfalso-vacuous.py</code> + <code>detect-vacuous.py</code>.' },
+      { key: 'warrant_empty', label: 'Warrant-empty', color: 'var(--amber)', desc: 'Transitive axiom closure carries a KERNEL-REFUTED axiom (registry <code>.refuted-axioms.json</code>): the proof body may do real work, but its warrant is void. Excluded from the headline since s888 (D3a). Weight 0.00. Instrument: <code>detect-warrant-empty.py</code>.' },
+      { key: 'inhabitation_only', label: 'Inhabitation-only', color: 'var(--amber)', desc: 'Constant witness AND the statement admits no failing input &mdash; the proof closes by inhabiting the type, not by establishing the intended content (registry <code>.inhabitation-only.json</code>, s858 triage). Excluded from the headline since s888 (D3b). Weight 0.00.' }
     ];
-    var pkSum = pkGen + pkSpec + pkAxd + pkVac;
-    defHtml += '<p>Lean&apos;s kernel checks proof terms; it cannot tell you which proofs do real <em>mathematical</em> work. The honest-count framework (session 247) names four ways a theorem can be marked &ldquo;proved&rdquo; without one. Each is detected and aggregated into <code>.proof-kind-summary.json</code>; the four kinds below classify the <strong>' + pkHead + '</strong> headline done'
-      + (pkSum === pkHead ? ' and sum to it exactly.</p>'
-        : ' (the bucket census counts <strong>' + pkSum + '</strong> &mdash; the two ledgers recount on different triggers and can drift by a declaration between close-outs; the drift is shown, not smoothed).</p>');
+    var pkSum = pkGen + pkSpec + pkAxd;
+    defHtml += '<p>Lean&apos;s kernel checks proof terms; it cannot tell you which proofs do real <em>mathematical</em> work. The honest-count framework (session 247; extended s888) names the ways a theorem can be marked &ldquo;proved&rdquo; without one. Each is detected and aggregated into <code>.proof-kind-summary.json</code>. The headline done <strong>' + pkHead + '</strong> = genuine + specified + axiom-discharged'
+      + (pkSum === pkHead ? ' (sums exactly); ' : ' (the bucket census counts <strong>' + pkSum + '</strong> &mdash; the two ledgers recount on different triggers and can drift by a declaration between close-outs; the drift is shown, not smoothed); '
+      ) + 'vacuous, warrant-empty and inhabitation-only are held out of it.</p>';
     defHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:10px">';
     pkCats.forEach(function(c) {
       var cnt = pkCounts[c.key] || 0;

@@ -7,10 +7,10 @@
 
 ---
 
-## Honest-Count Framework (session 247)
+## Honest-Count Framework (session 247; extended session 888)
 
 Not every typechecking declaration counts as a "proof." The project tracks
-four structurally distinct kinds of "done" declarations, aggregated by
+six structurally distinct kinds of "done" declarations, aggregated by
 `scripts/classify-proof-kind.py` into `.proof-kind-summary.json`:
 
 | Kind | Meaning | Detector |
@@ -19,6 +19,13 @@ four structurally distinct kinds of "done" declarations, aggregated by
 | **specified** | Conditional-form: theorem takes conclusion as input, projects via tuple | `detect-conditional-form.py` |
 | **axiom-discharged** | Proof body is `some_axiom args` | `detect-axiom-discharge.py` |
 | **vacuous** | `exfalso` from false hypothesis, or conclusion is `True`, or structured triviality | `detect-vacuous.py` + `detect-exfalso-vacuous.py` |
+| **warrant-empty** *(s888, D3a of `prop-2026-08-26-001`)* | Transitive axiom closure carries a currently-declared KERNEL-REFUTED axiom — the proof form may be genuine, the warrant is void | `.refuted-axioms.json` × `.axiom-closure-census.json` via `scripts/_warrant_lib.py` (instrument: `detect-warrant-empty.py`; refutation artifacts excluded) |
+| **inhabitation-only** *(s888, D3b / `prop-2026-08-20-002`)* | Constant witness AND the statement admits no failing input — closes by inhabiting the type, not by establishing the content | curated registry `.inhabitation-only.json` (s858 mode-b triage, Bucket C) |
+
+The headline "done" = genuine + specified + axiom-discharged; vacuous,
+warrant-empty, inhabitation-only, and stale are held out. The s888 landing
+dropped the headline 677 → 657 (13 warrant-empty + 7 inhabitation-only) —
+the honest direction, as with the s837 684→682 correction.
 
 Run `make honest` for the markdown breakdown. Run `make honesty` to execute
 all four detectors plus the classifier. The dashboard's "proved" pill is

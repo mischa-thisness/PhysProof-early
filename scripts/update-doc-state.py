@@ -203,10 +203,20 @@ def render_counts_headline() -> str:
     specified = counts.get("specified", 0)
     axd = counts.get("axiom_discharged", 0)
     vac = counts.get("vacuous", 0)
-    headline = c.get("headline_done", genuine + specified + axd + vac)
+    wemp = counts.get("warrant_empty", 0)
+    inhab = counts.get("inhabitation_only", 0)
+    headline = c.get("headline_done", genuine + specified + axd)
+    excl = []
+    if vac:
+        excl.append(f"{vac} vacuous")
+    if wemp:
+        excl.append(f"{wemp} warrant-empty")
+    if inhab:
+        excl.append(f"{inhab} inhabitation-only")
+    excl_s = f" (excl. {' + '.join(excl)})" if excl else ""
     return (
         f"{headline} = {genuine} genuine + {specified} specified + "
-        f"{axd} axiom-discharged + {vac} vacuous"
+        f"{axd} axiom-discharged{excl_s}"
     )
 
 

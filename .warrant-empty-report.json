@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-26T22:15:42Z",
+  "generated": "2026-08-27T02:03:20Z",
   "registry_size": 2,
   "registry_axioms": [
     "weighted_stepFun_L2_convergence",
@@ -8,12 +8,13 @@
   "census_generated": "2026-08-26T22:15:31.434957+00:00",
   "census_scanned": 17959,
   "carrier_count": 62,
-  "actionable_count": 60,
+  "actionable_count": 58,
   "headline_contamination_count": 13,
   "headline_contamination": [
     {
       "decl": "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable",
       "sorry_db_name": "theorem cauchySeq_stepApprox_measurable",
+      "proof_kind": "warrant_empty",
       "refuted_axioms": [
         "weighted_stepFun_L2_convergence"
       ]
@@ -21,6 +22,7 @@
     {
       "decl": "PhysProof.ProjectionValuedMeasure.integralBounded",
       "sorry_db_name": "def integralBounded",
+      "proof_kind": "warrant_empty",
       "refuted_axioms": [
         "weighted_stepFun_L2_convergence"
       ]
@@ -28,6 +30,7 @@
     {
       "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_adjoint",
       "sorry_db_name": "theorem integralBounded_adjoint",
+      "proof_kind": "warrant_empty",
       "refuted_axioms": [
         "weighted_stepFun_L2_convergence"
       ]
@@ -35,6 +38,7 @@
     {
       "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_comp",
       "sorry_db_name": "theorem integralBounded_comp",
+      "proof_kind": "warrant_empty",
       "refuted_axioms": [
         "weighted_stepFun_L2_convergence"
       ]
@@ -42,6 +46,7 @@
     {
       "decl": "PhysProof.functionalCalculus_polynomial",
       "sorry_db_name": "theorem functionalCalculus_polynomial",
+      "proof_kind": "warrant_empty",
       "refuted_axioms": [
         "integralBounded_indicatorBdd_tendsto_axiom",
         "weighted_stepFun_L2_convergence"
@@ -50,6 +55,7 @@
     {
       "decl": "PhysProof.ib_indep",
       "sorry_db_name": "theorem ib_indep",
+      "proof_kind": "warrant_empty",
       "refuted_axioms": [
         "weighted_stepFun_L2_convergence"
       ]
@@ -57,6 +63,7 @@
     {
       "decl": "PhysProof.norm_integralBounded_le",
       "sorry_db_name": "theorem norm_integralBounded_le",
+      "proof_kind": "warrant_empty",
       "refuted_axioms": [
         "weighted_stepFun_L2_convergence"
       ]
@@ -64,6 +71,7 @@
     {
       "decl": "PhysProof.spectralGenerator_extends",
       "sorry_db_name": "theorem spectralGenerator_extends",
+      "proof_kind": "warrant_empty",
       "refuted_axioms": [
         "integralBounded_indicatorBdd_tendsto_axiom",
         "weighted_stepFun_L2_convergence"
@@ -72,6 +80,7 @@
     {
       "decl": "PhysProof.spectralGenerator_restriction",
       "sorry_db_name": "theorem spectralGenerator_restriction",
+      "proof_kind": "warrant_empty",
       "refuted_axioms": [
         "integralBounded_indicatorBdd_tendsto_axiom",
         "weighted_stepFun_L2_convergence"
@@ -80,6 +89,7 @@
     {
       "decl": "PhysProof.stones_theorem_forward",
       "sorry_db_name": "theorem stones_theorem_forward",
+      "proof_kind": "warrant_empty",
       "refuted_axioms": [
         "integralBounded_indicatorBdd_tendsto_axiom",
         "weighted_stepFun_L2_convergence"
@@ -88,6 +98,7 @@
     {
       "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain",
       "sorry_db_name": "theorem integralBounded_indicatorBdd_in_domain",
+      "proof_kind": "warrant_empty",
       "refuted_axioms": [
         "weighted_stepFun_L2_convergence"
       ]
@@ -95,6 +106,7 @@
     {
       "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.stepApprox_convergence",
       "sorry_db_name": "theorem stepApprox_convergence",
+      "proof_kind": "warrant_empty",
       "refuted_axioms": [
         "weighted_stepFun_L2_convergence"
       ]
@@ -102,6 +114,7 @@
     {
       "decl": "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_inner_diag_eq_integral",
       "sorry_db_name": "theorem integralBounded_inner_diag_eq_integral",
+      "proof_kind": "warrant_empty",
       "refuted_axioms": [
         "weighted_stepFun_L2_convergence"
       ]
@@ -123,7 +136,7 @@
       "refuted_axioms": [
         "weighted_stepFun_L2_convergence"
       ],
-      "is_refutation_artifact": false
+      "is_refutation_artifact": true
     },
     {
       "decl": "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable",
@@ -139,7 +152,7 @@
       "refuted_axioms": [
         "weighted_stepFun_L2_convergence"
       ],
-      "is_refutation_artifact": true
+      "is_refutation_artifact": false
     },
     {
       "decl": "PhysProof.ProjectionValuedMeasure.integralBounded.congr_simp",
@@ -204,7 +217,7 @@
       "refuted_axioms": [
         "weighted_stepFun_L2_convergence"
       ],
-      "is_refutation_artifact": false
+      "is_refutation_artifact": true
     },
     {
       "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_one",
@@ -505,7 +518,7 @@
         "integralBounded_indicatorBdd_tendsto_axiom",
         "weighted_stepFun_L2_convergence"
       ],
-      "is_refutation_artifact": false
+      "is_refutation_artifact": true
     },
     {
       "decl": "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_proof_irrel",

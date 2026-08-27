@@ -63,7 +63,8 @@ pregeometry (causal sets + Regge + tensor networks + LCQFT), grand
 unification (SU(5) → Spin(10)), Jacobson's derivation of the Einstein
 equations, and — since April 2026 — an auditable honest-count framework
 that distinguishes genuine proofs from conditional-form, axiom-discharged,
-or vacuous "done" work.
+vacuous, warrant-empty, or inhabitation-only "done" work (six buckets since
+s888, D3 of `prop-2026-08-26-001`).
 
 **Companion papers.** Twelve of them, from *The In-Verse Elephant, Compiled*
 (s306) through *Einselection, Coarse-Grained* (V1.0, s859) — full index in

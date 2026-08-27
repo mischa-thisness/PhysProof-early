@@ -268,6 +268,8 @@ def _honest_count() -> dict[str, Any]:
         "specified": counts.get("specified", 0),
         "axiom_discharged": counts.get("axiom_discharged", 0),
         "vacuous": counts.get("vacuous", 0),
+        "warrant_empty": counts.get("warrant_empty", 0),
+        "inhabitation_only": counts.get("inhabitation_only", 0),
         "open": counts.get("stuck", 0) + counts.get("open", 0),
         "silent": silent_total,
     }
@@ -372,6 +374,8 @@ def render(state: dict[str, Any]) -> str:
         lines.append(f"  specified        : {hc['specified']}")
         lines.append(f"  axiom-discharged : {hc['axiom_discharged']}")
         lines.append(f"  vacuous          : {hc['vacuous']}")
+        lines.append(f"  warrant-empty    : {hc.get('warrant_empty', 0)}")
+        lines.append(f"  inhabitation-only: {hc.get('inhabitation_only', 0)}")
         lines.append(f"  open             : {hc['open']}")
         sil_mark = "✓" if hc["silent"] == 0 else "⚠"
         lines.append(f"  silent           : {hc['silent']} {sil_mark}")

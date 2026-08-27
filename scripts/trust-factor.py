@@ -23,6 +23,8 @@ Base by proof_kind (status 'done'):
                        (compute-trust-weighted's table; unknown level
                        defaults to the L4 weight 0.40)
     vacuous              0
+    warrant_empty        0   (s888 D3a: closure carries a kernel-refuted axiom)
+    inhabitation_only    0   (s888 D3b: constant witness, unfalsifiable statement)
 Base by status (not done): open / ready / blocked / stuck / permanent
     / in_progress → 0. Entries with proof_kind 'stale' (provenance says
     the declaration no longer exists) are EXCLUDED from scoring and
@@ -148,6 +150,13 @@ BASE_BY_KIND = {
     "genuine": 100.0,
     "specified": 30.0,
     "vacuous": 0.0,
+    # s888 D3 (prop-2026-08-26-001): both new buckets score 0 — a void
+    # warrant (kernel-refuted axiom in closure) and an inhabitation-only
+    # close (constant witness, unfalsifiable statement) carry no trust,
+    # exactly like vacuous. Explicit entries, not the unrecognized→0
+    # fallback, so the reason string names the verdict.
+    "warrant_empty": 0.0,
+    "inhabitation_only": 0.0,
     # axiom_discharged handled dynamically: 100 × level-weight
 }
 

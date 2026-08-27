@@ -50,6 +50,11 @@ REPORT_PATH = os.path.join(PROJECT_DIR, ".trust-weighted.json")
 WEIGHTS = {
     "genuine": 1.00,
     "vacuous": 0.00,
+    # s888 D3 (prop-2026-08-26-001): both excluded from the headline and
+    # trust-weighted at 0 — a void warrant / an inhabitation-only close
+    # carries no trust, exactly like vacuous.
+    "warrant_empty": 0.00,
+    "inhabitation_only": 0.00,
     "specified": 0.30,
     "axiom_discharged_default": 0.40,
     "axiom_discharged_by_level": {
@@ -148,6 +153,16 @@ def main():
             "weight": WEIGHTS["vacuous"],
             "contribution": 0.0,
         },
+        "warrant_empty": {
+            "count": counts.get("warrant_empty", 0),
+            "weight": WEIGHTS["warrant_empty"],
+            "contribution": 0.0,
+        },
+        "inhabitation_only": {
+            "count": counts.get("inhabitation_only", 0),
+            "weight": WEIGHTS["inhabitation_only"],
+            "contribution": 0.0,
+        },
         "axiom_discharged": {
             "count": counts.get("axiom_discharged", 0),
             "by_level": {str(k): v for k, v in sorted(by_level.items())},
@@ -167,6 +182,8 @@ def main():
         bucket_results["genuine"]["contribution"]
         + bucket_results["specified"]["contribution"]
         + bucket_results["vacuous"]["contribution"]
+        + bucket_results["warrant_empty"]["contribution"]
+        + bucket_results["inhabitation_only"]["contribution"]
         + bucket_results["axiom_discharged"]["total_contribution"],
         2,
     )

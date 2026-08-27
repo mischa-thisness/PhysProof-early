@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "authority": "prop-2026-08-20-002 (filed s858) approved via prop-2026-08-26-001 D3 (Mischa, s888)",
+  "source": "META/mode-b-triage-s858.md Bucket C — the 7 genuinely-weak constant-witness closures, all classified genuine until s888. Buckets A (constant is the intended witness, 9) and B (disclosed-by-design statement-audit modules, 4) stay genuine deliberately; the detector alone cannot tell A from C, which is why this is a curated registry with reasons rather than an automatic pattern match.",
+  "definition": "inhabitation_only: a done theorem whose witness is constant/degenerate AND whose statement admits no failing input — the proof closes by inhabiting the type, not by establishing the intended content. Distinct from vacuous (no True-conclusion, no exfalso) and from specified (the conclusion is not smuggled as a hypothesis).",
+  "entries": [
+    {
+      "name": "yang_mills_continuum_limit_unconditional",
+      "reason": "own s248 docstring: 'the existential-inhabitation form, not the Yang-Mills content — inhabitation reduces to exists-positive-real-converging-to-itself'; the rung-1 shape of latticeGap and uv_stability, third instance of the class; in the genuine bucket for 610 sessions"
+    },
+    {
+      "name": "Wightman_to_OS",
+      "reason": "closes through the disclosed trivialOSTheory stub; the refused-escapes registry refuses closes through it, this one predates the refusal"
+    },
+    {
+      "name": "typeCheck_rm_simulable",
+      "reason": "instructions := [.halt] — 'strong typeCheck_rm_simulable' named as the missing piece since s649"
+    },
+    {
+      "name": "timeOrderedProduct_causal_factorization_unconditional",
+      "reason": "witnesses are fun f => f (fun _ => 0) — the zero test function throughout"
+    },
+    {
+      "name": "bits_to_geometry_unconditional",
+      "reason": "builds the Lorentzian manifold as carrier := C with volume := fun _ => 0 — a relabelling, not a geometry; named honest strengthening: a non-degenerate carrier"
+    },
+    {
+      "name": "geometry_to_gravity_unconditional",
+      "reason": "the symmetric bilinear form is identically zero; named honest strengthening: a nonzero form"
+    },
+    {
+      "name": "gravity_to_matter_unconditional",
+      "reason": "carrier := PUnit, causalOrder := fun _ _ => True, volume := fun _ => 0"
+    }
+  ]
+}
