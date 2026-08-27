@@ -113,6 +113,7 @@ import PhysProof.Geometry.FiberBundle.HorizontalLiftPicard
 import PhysProof.Geometry.FiberBundle.MatrixHorizontalLift
 import PhysProof.Geometry.FiberBundle.UnitaryBundleLift
 import PhysProof.Geometry.FiberBundle.UnitaryBundleLiftStatementAudit
+import PhysProof.Geometry.FiberBundle.SecondOrderExpansion
 import PhysProof.Geometry.FiberBundle.PlanarConnectionC1
 import PhysProof.Geometry.FiberBundle.CrossChartLift
 import PhysProof.Geometry.FiberBundle.BundleHorizontalLift

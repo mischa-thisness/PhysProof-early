@@ -100,11 +100,11 @@
         },
         {
           "id": "U3-expansion-brick",
-          "what": "The exact non-commutative second-order product expansion: x·y·z·w = 1 + ΣXᵢ + ½(ΣXᵢ)² + ½Σᵢ<ⱼ[Xᵢ,Xⱼ] + O(ε³) over 𝔸 (norm-only prodErr cannot produce [A₁,A₂]; this brick replaces norm_mul4_sub_one_sub_add_le at the identification grade and serves subdivision too).",
+          "what": "The exact non-commutative second-order product expansion, CORRECTED by the s888 statement audit: the s887 draft form '1 + SX + 1/2(SX)^2 + 1/2 S[Xi,Xj] + O(eps^3)' is FALSE — it omits the -1/2 S Xi^2 diagonal term, which is O(eps^2) and not absorbable. True identity: (1+X0)(1+X1)(1+X2)(1+X3) = 1 + SX + 1/2 (SX)^2 - 1/2 S Xi^2 + 1/2 S_{i<j}[Xi,Xj] + R3 with R3 the explicit 4-triple + quadruple sum, ||R3|| <= 4M^3 + M^4. Norm-only prodErr cannot produce [X0,X1]; this brick exposes the commutator sum explicitly and serves subdivision too.",
           "verify": "lake build; instantiated on quatI/quatJ with the commutator term nonzero",
-          "status": "open",
-          "landed_session": null,
-          "notes": ""
+          "status": "landed",
+          "landed_session": 888,
+          "notes": "s888: statement corrected before execution (protocol); the s887 draft identity refuted by direct expansion | Landed with the statement CORRECTED first (the s887 draft identity refuted by direct expansion — it omitted the −½ΣXᵢ² diagonal, O(ε²), not absorbable; finding emitted + desc fixed before any proof attempt). SecondOrderExpansion.lean: mul4_one_add_expand (exact, ring level, ordered pairs), two_nsmul_orderedPairs_eq (characteristic-free bracket form), orderedPairs_eq_half + mul4_second_order_exact (the ½-form headline with the commutator sum EXPLICIT), norm_secondOrderRemainder_le (‖R₃‖ ≤ 4M³+M⁴), bracket_quatI_quatJ_ne_zero + expansion_bracket_witness (⁅i,j⁆ = constF = 2k ≠ 0, riding s865). All pure-kernel."
         },
         {
           "id": "U4-derivative-extraction",
