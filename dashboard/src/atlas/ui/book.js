@@ -17,8 +17,12 @@
 // Degradation contract (same as the margin): every manifest field is optional.
 // No regions[].chapter → chapters open with the gloss alone; no moduleDescs →
 // schedule rows only; no pathways → the routes section is absent. The Book
-// never blocks boot and never throws for a missing field.
-import { STATUS_NAMES, STATUS, NONE_U8 } from '../data/format.js';
+// never blocks boot and never throws for a missing field. The validation
+// continent (manifest.validation.region, by slug) additionally carries the
+// s888 VALIDATION LEDGER — per-file tallies from the bin, per-domain median
+// margins from the manifest, the proved misses with their docstrings from the
+// shard — only when atlas.hasEmpirical.
+import { STATUS_NAMES, STATUS, NONE_U8, EMP_ROLE, EMPQ } from '../data/format.js';
 import { STATUS_PLAIN } from '../palette.js';
 import { humanise, shortDeclName } from '../labels.js';
 import { gloss as glossTerm, STATUS_GLOSS } from './gloss.js';
@@ -137,6 +141,125 @@ export function createBook(el, atlas, opts) {
     return idx.slice(0, cap || 6);
   }
 
+  // ---- the validation ledger (s888) -----------------------------------------
+  // Only the continent the manifest names (validation.region, resolved through regionBySlug — never
+  // an index) carries it. Every figure is computed from EMPR/EMPQ over [MOFF[m], MOFF[m+1]) or read
+  // from manifest.validation; the tightest margins and the misses' docstrings arrive with the shard.
+  // Words are authored and count-free; each column head carries its definition.
+  const validationRegion = (atlas.hasEmpirical && atlas.validation && atlas.validation.region && atlas.regionBySlug) ? atlas.regionBySlug.get(atlas.validation.region) : undefined;
+  function validationLedger(r) {
+    const S2 = atlas.S, V = atlas.validation || {};
+    const frag = document.createDocumentFragment();
+    const h = document.createElement('h4'); h.className = 'a-bk-lmh'; h.textContent = 'Validation ledger';
+    const how = document.createElement('p'); how.className = 'a-bk-plain';
+    how.textContent = 'How to read a validation statement: a cited datum (a Measurement record — value, uncertainty, source), a declared band the theorem must land in, the consistency proof that it does (or the proved miss that it does not), a falsifier saying what would have refuted it, and the cross-references to what rests on it. Think of each as an arrow shot at a target: the band is the target, the datum the arrow, and the decades of room say how big the target was. Every figure below is computed from the atlas data; the words are authored.';
+    const conf = document.createElement('span'); conf.className = 'a-conf'; conf.textContent = 'Analogy confidence 80'; conf.title = 'How faithfully the analogy preserves the real structure (0–100)';
+    const brk = document.createElement('p'); brk.className = 'a-bk-dim';
+    brk.textContent = 'Where this breaks: a band is a target drawn before the shot only when the docstring says so — the ledger cannot tell a pre-registered band from one drawn around the arrow, which is why the by-construction classes are listed apart and never ranked as tightest.';
+    frag.append(h, how, conf, brk);
+
+    // ---- per file
+    const wrap = document.createElement('div'); wrap.className = 'a-bk-tablewrap';
+    const table = document.createElement('table'); table.className = 'a-bk-sched a-bk-ledger';
+    const thead = document.createElement('thead'); const hr = document.createElement('tr');
+    for (const [txt, title] of [['FILE', 'the Lean source file'], ['DATA', 'cited datum records: Measurement literals joined to a benchmark row'], ['IN', 'claims proved inside their declared band'], ['OUT', 'claims proved outside a band: falsifiers that fired, honest misses, rejected mutants'], ['LOCKS', 'theorems named _matches_derived: the bound is a kernel computation in this library'], ['NEGATED', 'statements carrying a negated claim'], ['TIGHTEST', 'the smallest approach margin in the file, in decades of room (by-construction classes excluded)']]) {
+      const th = document.createElement('th'); th.textContent = txt; th.title = title; hr.appendChild(th);
+    }
+    thead.appendChild(hr); table.appendChild(thead);
+    const tbody = document.createElement('tbody');
+    const fileRows = [];
+    for (const m of regionModules[r]) {
+      let data = 0, inB = 0, out = 0, locks = 0, neg = 0;
+      for (let i = S2.MOFF[m]; i < S2.MOFF[m + 1]; i++) {
+        const role = S2.EMPR[i], q = S2.EMPQ[i];
+        if (role === EMP_ROLE.measurement) data++;
+        if ((role === EMP_ROLE.prediction || role === EMP_ROLE.derived) && (q & EMPQ.CONTAINED)) inB++;
+        if (role === EMP_ROLE.falsifier || role === EMP_ROLE.negation || role === EMP_ROLE.mutant_rejected) out++;
+        if (role === EMP_ROLE.derived) locks++;
+        if (q & EMPQ.NEGATED) neg++;
+      }
+      if (!(data || inB || out || locks || neg)) continue;
+      const tr = document.createElement('tr'); tr.tabIndex = 0; tr.dataset.m = String(m);
+      const cells = [(moduleLabels[m] || atlas.moduleFile(m).split('/').pop()), String(data), String(inB), String(out), String(locks), String(neg), '…'];
+      cells.forEach((c, j) => { const td = document.createElement('td'); td.textContent = c; if (j === 0) td.title = atlas.moduleName(m); tr.appendChild(td); });
+      const go = () => { mute(1100); if (app.focusModule) app.focusModule(m); };
+      tr.addEventListener('click', go);
+      tr.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') go(); });
+      tbody.appendChild(tr);
+      fileRows.push({ m, tr });
+    }
+    table.appendChild(tbody); wrap.appendChild(table); frag.appendChild(wrap);
+
+    // ---- per domain (from the manifest: n scored claims, median approach margin)
+    const doms = V.domains && typeof V.domains === 'object' ? Object.entries(V.domains) : [];
+    if (doms.length) {
+      const dh = document.createElement('p'); dh.className = 'a-bk-dim'; dh.textContent = 'By domain — the honest headline is the distribution of margins, never a pass count.';
+      const dw = document.createElement('div'); dw.className = 'a-bk-tablewrap';
+      const dt = document.createElement('table'); dt.className = 'a-bk-sched a-bk-ledger-dom';
+      const dth = document.createElement('thead'); const dhr = document.createElement('tr');
+      for (const [txt, title] of [['DOMAIN', 'the benchmark row’s domain'], ['SCORED', 'scored claims joined to this domain’s data'], ['MEDIAN MARGIN', 'median approach margin, in decades of room before the theorem would have broken']]) { const th = document.createElement('th'); th.textContent = txt; th.title = title; dhr.appendChild(th); }
+      dth.appendChild(dhr); dt.appendChild(dth);
+      const dtb = document.createElement('tbody');
+      doms.sort((a, b) => (b[1].n || 0) - (a[1].n || 0));
+      for (const [name, d] of doms) {
+        const tr = document.createElement('tr');
+        for (const c of [name.replace(/_/g, ' '), String(d.n || 0), (typeof d.median === 'number' ? d.median.toFixed(2) + ' dec' : '—')]) { const td = document.createElement('td'); td.textContent = c; tr.appendChild(td); }
+        dtb.appendChild(tr);
+      }
+      dt.appendChild(dtb); dw.appendChild(dt); frag.append(dh, dw);
+    }
+
+    // ---- the proved misses: the project's own predictions proved outside their band, and the planted errors caught
+    const misses = [];
+    for (let i = 0; i < atlas.nDecl; i++) { if (S2.REGN[i] !== r) continue; const q = S2.EMPQ[i]; if ((q & EMPQ.OWN_MISS) || S2.EMPR[i] === EMP_ROLE.mutant_rejected) misses.push(i); }
+    const mh = document.createElement('p'); mh.className = 'a-bk-dim';
+    mh.textContent = misses.length ? 'Kept on the books — proved misses and planted errors, each with what the source says about it:' : 'No proved miss and no rejected mutant in this continent.';
+    frag.appendChild(mh);
+    const ml = document.createElement('ul'); ml.className = 'a-bk-ledger-fail a-list';
+    const missLis = [];
+    for (const i of misses) {
+      const li = document.createElement('li');
+      const nb = document.createElement('button'); nb.type = 'button'; nb.className = 'a-bk-link';
+      nb.textContent = humanise(shortDeclName(atlas.name(i))); nb.title = atlas.name(i);
+      nb.addEventListener('click', () => { mute(1100); if (app.focusNode) app.focusNode(i); });
+      const word = document.createElement('span'); word.className = 'a-bk-status';
+      word.textContent = (S2.EMPQ[i] & EMPQ.MUTANT) ? 'planted error, rejected' : 'own miss — corroborated by a proved negation';
+      const quote = document.createElement('p'); quote.className = 'a-bk-dim a-bk-ledger-quote'; quote.textContent = '…';
+      li.append(nb, word, quote); ml.appendChild(li); missLis.push({ i, quote });
+    }
+    frag.appendChild(ml);
+
+    // ---- links
+    const lk = document.createElement('p'); lk.className = 'a-bk-dim';
+    for (const [href, text] of [['/falsifiers', 'the falsifiers page'], ['/validation-as-proof', 'Validation as Proof'], ['/glossary#testable-prediction', 'testable prediction']]) {
+      const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; lk.appendChild(a); lk.appendChild(document.createTextNode(' · '));
+    }
+    lk.removeChild(lk.lastChild);
+    frag.appendChild(lk);
+
+    // ---- the shard: tightest margin per file, the misses' docstrings (first sentence, quoted)
+    atlas.detail(r).then((shard) => {
+      const nodes = (shard && shard.nodes) || {};
+      for (const { m, tr } of fileRows) {
+        let best = null;
+        for (let i = S2.MOFF[m]; i < S2.MOFF[m + 1]; i++) {
+          const rec = nodes[String(i)]; const em = rec && rec.emp;
+          if (!em || typeof em.m !== 'number' || !Number.isFinite(em.m)) continue;
+          const k = em.k || ''; if (k === 'SELF_BANDED_TAUTOLOGY' || k === 'UNDEFINED_ZERO_WIDTH' || k === 'UNFALSIFIABLE_BY_WIDTH') continue;
+          if (best === null || em.m < best) best = em.m;
+        }
+        const td = tr.children[6]; if (td) td.textContent = best === null ? '—' : best.toFixed(2) + ' dec';
+      }
+      for (const { i, quote } of missLis) {
+        const rec = nodes[String(i)];
+        const doc = rec && rec.doc ? String(rec.doc).trim() : '';
+        if (doc) { const first = doc.split(/(?<=[.!?])\s+/)[0]; quote.textContent = '«' + first.slice(0, 220) + (first.length > 220 ? '…' : '') + '»'; }
+        else quote.textContent = '(no docstring in the shard)';
+      }
+    }).catch(() => { /* the ledger stands without the shard; ellipses stay */ });
+    return frag;
+  }
+
   // ---- chapters -------------------------------------------------------------
   const chapters = [];       // r → {det, body, built, modSecs: Map(m → element)}
   const moduleChapter = (m) => S.MREG[m];
@@ -190,6 +313,9 @@ export function createBook(el, atlas, opts) {
         tbody.appendChild(tr);
       });
       table.appendChild(tbody); wrap.appendChild(table); body.appendChild(wrap);
+    }
+    if (validationRegion !== undefined && r === validationRegion) {
+      try { body.appendChild(validationLedger(r)); } catch (e) { console.error(e); }
     }
 
     // module sections — the document half of the pair, from the manifest now,

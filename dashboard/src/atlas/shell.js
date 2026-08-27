@@ -231,6 +231,8 @@ button, input { font: inherit; }
 #atlas-inspect .a-bd-wrap { margin: 4px 0 6px; }
 #atlas-inspect .a-bd { display: block; width: 100%; max-width: 340px; height: auto; }
 #atlas-inspect .a-bd text { font-family: inherit; }
+.a-bk-ledger-fail li { margin: 4px 0; }
+.a-bk-ledger-fail .a-bk-ledger-quote { margin: 2px 0 0; font-style: italic; }
 
 
 /* ---- the persistent margin: title block, general notes, legend, revisions,

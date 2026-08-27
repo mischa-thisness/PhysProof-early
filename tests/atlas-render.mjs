@@ -678,6 +678,36 @@ if (hasData) {
   // soft when the book is too short to scroll (fewer than four chapters: the fixture)
   check('selecting a continent on the map turns the book to its chapter', m2b.open && m2b.after > m2b.before + 40, JSON.stringify(m2b), manifest.counts.regions < 4);
 
+  // the validation ledger (s888): only the continent the manifest names carries it
+  const lg = await page.evaluate(async () => {
+    const a = window.__atlas;
+    const on = !!(a.atlas.hasEmpirical && a.atlas.validation);
+    const r = on ? a.atlas.regionBySlug.get(a.atlas.validation.region) : -1;
+    const det = r >= 0 ? document.querySelectorAll('#atlas-book .a-bk-ch')[r] : null;
+    if (det && !det.open) { det.open = true; }
+    await new Promise((res) => setTimeout(res, 1200));
+    const led = document.querySelector('#atlas-book .a-bk-ledger');
+    const txt = det ? (det.textContent || '') : (document.getElementById('atlas-book').textContent || '');
+    return {
+      on, r,
+      ledgers: document.querySelectorAll('#atlas-book .a-bk-ledger').length,
+      rows: led ? led.querySelectorAll('tbody tr').length : 0,
+      tightest: led ? Array.from(led.querySelectorAll('tbody tr')).filter((tr) => /dec/.test((tr.children[6] || {}).textContent || '')).length : 0,
+      fails: document.querySelectorAll('#atlas-book .a-bk-ledger-fail li').length,
+      quoted: Array.from(document.querySelectorAll('#atlas-book .a-bk-ledger-quote')).filter((q) => /«/.test(q.textContent)).length,
+      doms: document.querySelectorAll('#atlas-book .a-bk-ledger-dom tbody tr').length,
+      conf: /Analogy confidence/.test(txt), breaks: /Where this breaks/.test(txt),
+    };
+  });
+  if (manifest.validation && typeof manifest.validation === 'object') {
+    const V = manifest.validation, vd = V.verdict || {};
+    check('the validation chapter carries the ledger (per-file rows with tightest margins from the shard)', lg.ledgers === 1 && lg.rows > 0 && lg.tightest > 0, JSON.stringify({ ledgers: lg.ledgers, rows: lg.rows, tightest: lg.tightest }));
+    check('the ledger lists every proved miss and rejected mutant, quoting the source', lg.fails === (vd.ownMiss || 0) + (vd.mutant || 0) && lg.quoted === lg.fails, JSON.stringify({ fails: lg.fails, expected: (vd.ownMiss || 0) + (vd.mutant || 0), quoted: lg.quoted }));
+    check('the per-domain table has one row per domain, and the how-to-read carries its analogy confidence', lg.doms === Object.keys(V.domains || {}).length && lg.conf && lg.breaks, JSON.stringify({ doms: lg.doms, conf: lg.conf, breaks: lg.breaks }));
+    await page.screenshot({ path: path.join(OUT, 'atlas-empirical-book.png') });
+  } else {
+    check('no validation block: no chapter carries a ledger', lg.ledgers === 0 && lg.fails === 0, JSON.stringify(lg));
+  }
   await page.screenshot({ path: path.join(OUT, 'atlas-book.png') });
   const real = filterErrors(errors);
   check('no console errors with the book open', real.length === 0, real.slice(0, 3).join(' | '));
@@ -809,6 +839,21 @@ if (hasData && Array.isArray(manifest.pathways) && manifest.pathways.length) {
     check('the flood is drawn (lit changes between frames)', !!fl && fl.changed, JSON.stringify(fl && { lit0: fl.lit0, lit1: fl.lit1 }), true);
     check('status says what the datum reaches; the title block shows REACH', !!fl && /reaches \d+ statements in \d+ files/.test(fl.status) && fl.reach, JSON.stringify(fl && { status: fl.status.slice(0, 90), reach: fl.reach }));
     await page.screenshot({ path: path.join(OUT, 'atlas-empirical-flood.png') });
+    await page.evaluate(() => window.__atlas.debug.clear());
+    // band 2 on a selected prediction: the mark must be visible at the selection floor
+    const b2e = await page.evaluate(async () => {
+      const a = window.__atlas, S = a.atlas.S;
+      let i = a.atlas.byName.get('PhysProof.hensen_consistent_with_qm');
+      if (i === undefined) for (let k = 0; k < a.atlas.nDecl; k++) if (S.EMPR[k] === 3) { i = k; break; }
+      if (i === undefined) return null;
+      const p = a.atlas.sunXY(i);
+      await a.camera.flyTo({ cx: p[0], cy: p[1], scale: 9 }, 0);
+      a.debug.focusNode(i, { fly: false });
+      await a.debug.frame(); await new Promise((r) => setTimeout(r, 300)); await a.debug.frame();
+      return { name: a.atlas.name(i), band: a.camera.band(), lit: a.debug.sample().lit };
+    });
+    check('band 2 renders a selected prediction under the lens', !!b2e && b2e.band === 2 && b2e.lit > 0, JSON.stringify(b2e));
+    await page.screenshot({ path: path.join(OUT, 'atlas-empirical-band2.png') });
     await page.evaluate(() => window.__atlas.debug.clear());
   } else {
     check('?lens=empirical without the layer coerces to honesty and says so', ok && e0.lens === 'purity' && e0.glLens === 0 && /no experimental data/i.test(e0.status), JSON.stringify({ lens: e0.lens, gl: e0.glLens, status: e0.status.slice(0, 70) }));
