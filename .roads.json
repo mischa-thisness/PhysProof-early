@@ -94,9 +94,9 @@
           "id": "U2-planar-c1",
           "what": "PlanarConnectionC1 (differentiability-carrying extension of PlanarConnection — the s868 refusal now realized because a theorem needs it): partial-derivative fields with HasDerivAt witnesses + the F definition.",
           "verify": "lake build; constPlanar lifts to C1 with F = [a,b] (degenerate check); one non-constant C1 instance with nonzero ∂ term (non-degeneracy witness)",
-          "status": "open",
-          "landed_session": null,
-          "notes": ""
+          "status": "landed",
+          "landed_session": 888,
+          "notes": "PlanarConnectionC1.lean landed: the differentiability-carrying extension (two partial-derivative fields, each a HasDerivAt WITNESS — a proof, not an asserted companion) + the first in-tree definition of the field strength F = ∂₁A₂ − ∂₂A₁ + [A₁,A₂]. Verify PASSED: full build green (8702 jobs); degenerate check constPlanarC1_F (constant lift has F = a*b − b*a, = the audit's constF, nonzero at quaternions — constPlanarC1_quat_F_ne_zero); non-degeneracy witness sinShear (A₁ = sin(t)•c, A₂ = 0): NON-constant C1 instance with F(0,0) = −c produced ENTIRELY by the derivative half (commutator identically zero) — both halves of F now separately exercised by an instance, so no later theorem over PlanarConnectionC1 can be vacuously about one half. All four theorems assert_no_sorry + assert_pure_kernel. Rung 3 of the identification claim is now STATABLE for the C1 family; next on the road: U3 (the exact non-commutative expansion brick) or U4 (derivative extraction: firstOrderTerm = ST(∂₂A₁−∂₁A₂)(0,0) + o(ST) — sinShear is its ≠0 witness)."
         },
         {
           "id": "U3-expansion-brick",
