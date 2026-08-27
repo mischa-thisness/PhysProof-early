@@ -39,7 +39,7 @@
           "verify": "make warrant-empty headline_contamination loses these names; assert_not_axiom pins added",
           "status": "open",
           "landed_session": null,
-          "notes": ""
+          "notes": "s888 pricing re-derivation (post-U2): the six names carry the axiom through `integralBounded`'s own DEFINITION (its body binds the stepApprox_convergence proof, which rides the refuted axiom), so no lemma-level repair clears them — they clear when the def clears. And the def cannot simply re-prove convergence: the axiom is REFUTED, i.e. measurable-f stepApprox convergence is FALSE in general. Honest routes remain the two prop-005 multi-session paths (averaged-dyadic via conditional expectation, or resolvent-first through the axiom-free continuous calculus / Borel-grade integralBoundedB twins with per-consumer restatement). U3 as one unit is under-priced; split when picked up: U3a = redefine/replace the def (charter Layer 1), U3b = per-file consumer restatement."
         },
         {
           "id": "U4-spectral-consumers",
@@ -86,9 +86,9 @@
           "id": "U1-statement-audit",
           "what": "Statement-audit module for the identification claim (scripts/statement-audit-scaffold.py --file on UnitaryBundleLift): pin the rung, the exact F definition, the sign convention (s881: 'Both orderings typecheck. Only one is true' — this is the FIFTH independent sign choice), and what the O(ε³) remainder regime demands of the existing tower.",
           "verify": "UnitaryBundleLiftStatementAudit.lean compiles with obligations 1-4 as kernel-checked declarations",
-          "status": "open",
-          "landed_session": null,
-          "notes": ""
+          "status": "landed",
+          "landed_session": 888,
+          "notes": "UnitaryBundleLiftStatementAudit.lean landed, all four obligations as kernel-checked declarations (assert_no_sorry + assert_pure_kernel on six theorems, full build green). HEADLINE FINDING: the eps^3 remainder rate is not decoration — constIdentification_F_unique proves any two coefficients satisfying the pinned identification are EQUAL (the rate is what makes F well-defined), so the s881 sign worry is now the kernel-checked sign_dichotomy: at the quaternion instance at most one of the two commutator orderings can ever satisfy the identification. Derivative-half sign pinned against the tower's own proved object: rampShear_firstOrderTerm computes firstOrderTerm = (S*T)•∂₂A₁ (positive sign) on a shear connection — consistent with F = ∂₁A₂ − ∂₂A₁ + [A₁,A₂] under H ≈ 1 − ε²F; the commutator-half consistency (BCH) is deliberately NOT kernel-checked here — it is U3's exact-expansion brick. Rung verdict: ∃F form exactly solvable (gameable) at any ε≠0; rung-2 pinned form falsifiable with unique F; rung 3 for general connections needs U2's C1 structure (constF defined today for constants). The demand on the tower stated as def ThirdOrderDemand (no proof, no sorry — U6's theorem); squareBound is an O(ε²) magnitude bound and cannot serve as the ε³ remainder."
         },
         {
           "id": "U2-planar-c1",
