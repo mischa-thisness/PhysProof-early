@@ -789,6 +789,27 @@ if (hasData && Array.isArray(manifest.pathways) && manifest.pathways.length) {
     check('guide copy names where the lens breaks', /breaks/i.test(e0.guide) && /decades/i.test(e0.guide), e0.guide.length + ' chars');
     check('the empirical lens renders', e0.lit > 0, 'lit=' + e0.lit);
     await page.screenshot({ path: path.join(OUT, 'atlas-empirical-band0.png') });
+    // the evidence flood: select the most leaned-on cited datum; the pulse runs OUTWARD (dir -1), the
+    // mask lights its reverse cone, the status says what it reaches, the title block shows REACH
+    const fl = await page.evaluate(async () => {
+      const a = window.__atlas, S = a.atlas.S;
+      let best = -1, bestFan = -1;
+      for (let i = 0; i < a.atlas.nDecl; i++) if (S.EMPR[i] === 1 && S.FANI[i] > bestFan) { best = i; bestFan = S.FANI[i]; }
+      if (best < 0) return null;
+      const r = a.debug.flood(best);
+      await a.debug.frame();
+      const lit0 = a.debug.sample().lit;
+      let lit1 = lit0, changed = false;
+      for (let k = 0; k < 12 && !changed; k++) { await new Promise((res) => setTimeout(res, 150)); await a.debug.frame(); lit1 = a.debug.sample().lit; changed = lit1 !== lit0; }
+      const status = (document.getElementById('atlas-status') || {}).textContent || '';
+      const tb = a.debug.titleBlock();
+      return { name: a.atlas.name(best), r, lit0, lit1, changed, status, reach: /REACH\s*\d+/.test(tb) };
+    });
+    check('selecting a cited datum floods outward (pulseDir -1, mask lit, pulse on)', !!fl && fl.r.pulseDir === -1 && fl.r.maskCount > 0 && fl.r.pulseOn, JSON.stringify(fl && fl.r));
+    check('the flood is drawn (lit changes between frames)', !!fl && fl.changed, JSON.stringify(fl && { lit0: fl.lit0, lit1: fl.lit1 }), true);
+    check('status says what the datum reaches; the title block shows REACH', !!fl && /reaches \d+ statements in \d+ files/.test(fl.status) && fl.reach, JSON.stringify(fl && { status: fl.status.slice(0, 90), reach: fl.reach }));
+    await page.screenshot({ path: path.join(OUT, 'atlas-empirical-flood.png') });
+    await page.evaluate(() => window.__atlas.debug.clear());
   } else {
     check('?lens=empirical without the layer coerces to honesty and says so', ok && e0.lens === 'purity' && e0.glLens === 0 && /no experimental data/i.test(e0.status), JSON.stringify({ lens: e0.lens, gl: e0.glLens, status: e0.status.slice(0, 70) }));
   }

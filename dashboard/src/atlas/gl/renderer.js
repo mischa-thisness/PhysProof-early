@@ -49,7 +49,7 @@ export function createRenderer(ctx, atlas, opts) {
   const state = {
     cam: null, mat: new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]), scale: 1, viewport: [1, 1],
     t: 0, session: 65535, lens: 0, mask: null, hasSel: false, sel: -1, hover: -1,
-    pulseT0: 0, pulseOn: false, selDepth: 0, band: 0, isolate: 0, isolateKind: 0,
+    pulseT0: 0, pulseOn: false, pulseDir: 1, selDepth: 0, band: 0, isolate: 0, isolateKind: 0,
     hoverModule: -1, maskCount: 0, hoverFan: 0, stage: 0,
   };
   const LENS_ID = { purity: 0, kind: 1, region: 2, age: 3, frontier: 4, empirical: 5 };
@@ -99,7 +99,7 @@ export function createRenderer(ctx, atlas, opts) {
     const lut = pal.lut;
     const common = {
       mat: target.mat, viewport: [target.cssW, target.cssH], scale: target.scale, t: state.t, session: state.session,
-      hasSel: state.hasSel, sel: state.sel, hover: state.hover, time: now, pulseT0: state.pulseT0 / 1000, pulseOn: state.pulseOn,
+      hasSel: state.hasSel, sel: state.sel, hover: state.hover, time: now, pulseT0: state.pulseT0 / 1000, pulseOn: state.pulseOn, pulseDir: state.pulseDir,
       selDepth: state.selDepth, motion: motionOK, lens: state.lens, lut, sessionMin, sessionMax: manifestMax,
       nDecl: atlas.nDecl, isolate: state.isolate, isolateKind: state.isolateKind, aa: 0.75 / ctx.dpr,
       stage: state.stage, ringPx: 1.2, ghost: state.session !== 65535,
@@ -244,7 +244,9 @@ export function createRenderer(ctx, atlas, opts) {
     setMask(u8) { state.mask = u8 || null; textures.setMask(u8); state.hasSel = !!u8; let c = 0; if (u8) for (let i = 0; i < u8.length; i++) if (u8[i]) c++; state.maskCount = c; dirty.scene = true; requestFrame(); },
     setSelection(idx) { idx = idx === undefined ? -1 : idx; if (idx !== state.sel) { state.sel = idx; state.selDepth = (idx >= 0 && idx < atlas.nDecl && S.DPTH[idx] !== 255) ? S.DPTH[idx] : 0; dirty.scene = true; requestFrame(); } },
     setHover(idx) { idx = idx === undefined ? -1 : idx; if (idx !== state.hover) { state.hover = idx; state.hoverFan = idx >= 0 ? (idx >= atlas.nDecl ? atlas.srev.off[idx + 1] - atlas.srev.off[idx] : S.SOFF[idx + 1] - S.SOFF[idx]) : 0; dirty.scene = true; requestFrame(); } },
-    setPulse(t0) { state.pulseT0 = t0 || 0; state.pulseOn = !!t0; dirty.scene = true; requestFrame(); },
+    // dir: +1 (default) the ancestry pulse travelling INWARD from the selection toward the bedrock;
+    // -1 the evidence flood travelling OUTWARD from a cited datum through everything that leans on it
+    setPulse(t0, dir) { state.pulseT0 = t0 || 0; state.pulseOn = !!t0; state.pulseDir = dir === -1 ? -1 : 1; dirty.scene = true; requestFrame(); },
     setBand(b) { if (b !== state.band) { state.band = b; dirty.scene = dirty.hulls = true; requestFrame(); } },
     setIsolate(mode, kind) { mode = mode | 0; kind = kind | 0; if (mode !== state.isolate || kind !== state.isolateKind) { state.isolate = mode; state.isolateKind = kind; dirty.scene = dirty.hulls = true; pick.invalidate(); requestFrame(); } },
     setPalette(p) { palette = p; dirty.scene = dirty.hulls = true; requestFrame(); },

@@ -55,6 +55,7 @@ uniform mat3 u_mat; uniform vec2 u_viewport; uniform float u_scale;
 uniform float u_t; uniform float u_session;
 uniform int u_hasSel; uniform int u_sel; uniform int u_hover;
 uniform float u_time; uniform float u_pulseT0; uniform int u_pulseOn; uniform float u_selDepth; uniform float u_motion;
+uniform float u_pulseDir;   // +1 inward (ancestry), -1 outward (the evidence flood from a cited datum)
 uniform float u_sizeMul; uniform float u_alphaMul; uniform float u_glowMul;
 uniform int u_lens; uniform vec3 u_lut[96];
 uniform float u_sessionMin; uniform float u_sessionMax;
@@ -226,12 +227,14 @@ void main() {
       if (u_pulseOn == 1) {
         float dt = u_time - u_pulseT0;
         float d = bedrock ? -1.0 : float(depth);
-        // one wavefront per depth level, travelling inward from the selection
-        float front = u_selDepth - dt * 9.0;
+        // one wavefront per depth level, travelling inward from the selection — or outward,
+        // through everything that leans on a cited datum (the evidence flood: ambient, a flood
+        // rather than a resolve, in the flood colour)
+        float front = u_selDepth - u_pulseDir * dt * 9.0;
         float w = exp(-pow((d - front) * 0.9, 2.0));
         float cone = clamp(dt * 4.0, 0.0, 1.0);
         if (u_motion < 0.5) { w = 0.0; cone = 1.0; }
-        col = mix(col, u_lut[19], 0.75 * w) * (1.0 + 1.5 * w) * cone + col * (1.0 - cone) * 0.5;
+        col = mix(col, (u_pulseDir < 0.0) ? u_lut[64] : u_lut[19], 0.75 * w) * (1.0 + 1.5 * w) * cone + col * (1.0 - cone) * 0.5;
         glow *= 1.0 + 3.0 * w;
         rpx *= 1.0 + 0.5 * w;
       }
@@ -436,6 +439,7 @@ export function createPoints(gl) {
       prog.f('u_time', u.time);
       prog.f('u_pulseT0', u.pulseT0);
       prog.i('u_pulseOn', u.pulseOn ? 1 : 0);
+      prog.f('u_pulseDir', u.pulseDir === undefined ? 1 : u.pulseDir);
       prog.f('u_selDepth', u.selDepth);
       prog.f('u_motion', u.motion ? 1 : 0);
       prog.f('u_sizeMul', u.sizeMul);

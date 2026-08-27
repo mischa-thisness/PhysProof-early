@@ -47,7 +47,8 @@ import { createTimeline } from './ui/timeline.js';
 import { createInspect } from './ui/inspect.js';
 import { createSearch } from './ui/search.js';
 import { renderFallback } from './fallback.js';
-import { STATUS, STATUS_NAMES, KIND_NAMES, NONE_U8, NONE_U16, EMP_ROLE_NAMES, EMP_KLASS_NAMES, EMPQ } from './data/format.js';
+import { STATUS, STATUS_NAMES, KIND_NAMES, NONE_U8, NONE_U16, EMP_ROLE, EMP_ROLE_NAMES, EMP_KLASS_NAMES, EMPQ } from './data/format.js';
+const EMP_ROLE_MEASUREMENT = EMP_ROLE.measurement;
 
 // the third channel's tooltip line: mark or role word · verdict · discrimination class, all from the bin
 const KLASS_SHORT = { DISCRIMINATING: 'tight test', WEAK: 'room to spare', NON_DISCRIMINATING: 'wide band', UNFALSIFIABLE_BY_WIDTH: 'unfalsifiable by width', SELF_BANDED_TAUTOLOGY: 'by construction', UNDEFINED_ZERO_WIDTH: 'by construction', HYPOTHESIS_POSITION: 'a falsifier chain', NEGATED_CLAIM: '', unscored: '', unparsed: '' };
@@ -485,7 +486,7 @@ function boot() {
     function setMask(m) { mask = m; renderer.setMask(m); labelsDirty = true; }
     function clearSelection(opts) {
       sel = { kind: null, idx: -1 }; selNeighbours = [];
-      setMask(null); renderer.setSelection(-1); renderer.setPulse(0);
+      setMask(null); renderer.setSelection(-1); renderer.setPulse(0); margin.setReach(null);
       inspect.close();
       crumbs([{ text: 'Atlas', fn: () => fit() }]);
       if (!(opts && opts.keepURL)) store.set({ focus: null });
@@ -497,11 +498,13 @@ function boot() {
       if (i < 0 || i >= atlas.N) return;
       sel = { kind: 'd', idx: i };
       const bedrock = i >= atlas.nDecl;
-      const bfs = bedrock ? descendants(atlas, i) : ancestry(atlas, i);
+      // a cited datum reads the other way round: what leans on it (the evidence flood), like a bedrock star
+      const isDatum = !bedrock && !!atlas.hasEmpirical && S.EMPR[i] === EMP_ROLE_MEASUREMENT;
+      const bfs = (bedrock || isDatum) ? descendants(atlas, i) : ancestry(atlas, i);
       setMask(bfs.mask);
       renderer.setSelection(i);
-      selNeighbours = sortedNeighbours(atlas, i, bedrock ? 'down' : 'up', 12);
-      if (bedrock) selNeighbours = []; else selNeighbours = selNeighbours.concat(sortedNeighbours(atlas, i, 'down', 6));
+      selNeighbours = sortedNeighbours(atlas, i, (bedrock || isDatum) ? 'down' : 'up', 12);
+      if (bedrock) selNeighbours = []; else selNeighbours = selNeighbours.concat(sortedNeighbours(atlas, i, isDatum ? 'up' : 'down', 6));
       inspect.render({ kind: 'd', idx: i });
       const m = S.MODL[i], r = S.REGN[i];
       crumbs([
@@ -515,7 +518,14 @@ function boot() {
         if (bedrock) { if (camera.band() >= 2) fit(); }   // a star lights the whole sun: stay in the overview
         else { const c = nodeCentre(i); camera.flyTo({ cx: c.cx, cy: c.cy, scale: Math.max(camera.scale, 4) }, 700); }
       }
-      if (!bedrock) pulse(i); else renderer.setPulse(0);
+      if (isDatum) {
+        // the evidence flood: one wavefront per depth level, OUTWARD, in the flood colour; the title
+        // block's MARGIN row becomes REACH while the datum is selected. "reaches", never "rests on".
+        renderer.setPulse(performance.now(), -1);
+        const mods = modulesTouched(atlas, bfs.mask).size;
+        margin.setReach(bfs.count - 1);
+        setStatus(atlas.name(i) + ' reaches ' + (bfs.count - 1) + ' statements in ' + mods + ' files');
+      } else if (!bedrock) { pulse(i); margin.setReach(null); } else { renderer.setPulse(0); margin.setReach(null); }
       const stName = STATUS_NAMES[S.STAT[i]];
       say((bedrock ? 'Bedrock constant ' : 'Statement ') + atlas.name(i) + ': ' + (STATUS_PLAIN[stName] || stName) + '. ' + (bedrock ? bfs.count - 1 + ' statements rest on it.' : 'Rests on ' + (bfs.count - 1) + ' statements and constants, ' + bfs.maxDepth + ' levels deep.'));
       if (opts.fromClick && window.innerWidth <= 599) { togglePanel('guide', false); togglePanel('legend', false); }
@@ -525,7 +535,7 @@ function boot() {
       opts = opts || {};
       if (m < 0 || m >= atlas.M) return;
       sel = { kind: 'm', idx: m }; selNeighbours = [];
-      setMask(moduleMask(atlas, m).mask); renderer.setSelection(-1); renderer.setPulse(0);
+      setMask(moduleMask(atlas, m).mask); renderer.setSelection(-1); renderer.setPulse(0); margin.setReach(null);
       inspect.render({ kind: 'm', idx: m });
       const r = S.MREG[m];
       crumbs([{ text: 'Atlas', fn: () => { clearSelection(); fit(); } }, { text: atlas.regionName(r), fn: () => focusRegion(r) }, { text: atlas.moduleFile(m).split('/').pop(), fn: () => {}, title: atlas.moduleName(m) }]);
@@ -538,7 +548,7 @@ function boot() {
       opts = opts || {};
       if (r < 0 || r >= atlas.R) return;
       sel = { kind: 'r', idx: r }; selNeighbours = [];
-      setMask(regionMask(atlas, r).mask); renderer.setSelection(-1); renderer.setPulse(0);
+      setMask(regionMask(atlas, r).mask); renderer.setSelection(-1); renderer.setPulse(0); margin.setReach(null);
       inspect.render({ kind: 'r', idx: r });
       crumbs([{ text: 'Atlas', fn: () => { clearSelection(); fit(); } }, { text: atlas.regionName(r), fn: () => {} }]);
       store.set({ focus: 'r:' + atlas.regionSlug(r) });
@@ -797,6 +807,8 @@ function boot() {
     });
     debug.hover = (i) => { setHover(i, 40, 40, true); return (i >= 0 && els.tooltip && !els.tooltip.hidden) ? els.tooltip.textContent : ''; };
     debug.lens = () => store.get().lens;
+    // the evidence flood, for the harness: focus a node without flying and report the pulse state
+    debug.flood = (i) => { focusNode(i, { fly: false }); const st2 = renderer.state; return { pulseDir: st2.pulseDir, pulseOn: st2.pulseOn, maskCount: st2.maskCount, sel: st2.sel }; };
     api.labels = labels; api.inspect = inspect; api.legend = legend; api.timeline = timeline; api.margin = margin; api.callouts = callouts; api.book = book; api.tour = tour;
     // last-resort safety: if the first frame never fires (context lost at once), resolve anyway
     setTimeout(() => { if (!firstFrame) resolveReady(); }, 4000);
