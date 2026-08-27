@@ -13,16 +13,23 @@
 //     which zone the camera is centred on, and how many statements are on the
 //     frontier. Every value is read live — none of it is authored copy.
 //   GENERAL NOTES (left rail) — six numbered notes that state the drawing's
-//     conventions, plus the DO NOT SCALE stamp. Authored, count-free: notes
-//     say how to read the drawing, never what it currently contains.
+//     conventions (a seventh when the atlas carries experimental data), plus
+//     the DO NOT SCALE stamp. Authored, count-free: notes say how to read the
+//     drawing, never what it currently contains.
 //   REVISION TABLE (upper right) — the last sessions, newest first, from
 //     manifest.revisions when the pipeline supplies it. Absent → hidden.
 //   LOCATOR (inside the title block) — the whole sun with the continent seams
 //     and a rectangle showing where the viewport is. Click to jump.
 //
 // Count-free discipline: the only numbers in this file's authored strings are
-// the note numbers 1-6. Everything else arrives from the manifest or is
+// the note numbers 1-7. Everything else arrives from the manifest or is
 // measured from the live camera.
+//
+// The empirical layer (s888) adds one live row — MARGIN, the median approach
+// margin of the scored predictions in decades (the honest headline is the
+// distribution of margins, never a pass count), or REACH while a cited datum
+// is selected — and note 7 (how the interior marks read). Both exist only
+// when atlas.hasEmpirical.
 import { createZones } from '../zones.js';
 import { gloss } from './gloss.js';
 
@@ -36,6 +43,7 @@ export const GENERAL_NOTES = [
   'Rings are measured depth: the figures are dimensions, not decoration.',
   'Unless otherwise noted, counts exclude declarations newer than the axiom census.',
 ];
+export const NOTE_EMPIRICAL = 'Interior marks are how a statement touches the world — a reticle is a cited datum, a band-dot a prediction proved inside its band, a bead beyond the band a proved miss, two slits a derived cross-reference.';
 export const DO_NOT_SCALE = 'DO NOT SCALE AREA — DENSITY IS LAYOUT, NOT EVIDENCE';
 
 const BAND_NAME = ['CONTINENTS', 'FILES', 'STATEMENTS'];
@@ -46,7 +54,8 @@ export function createMargin(els, atlas, opts) {
   const app = opts.app || {};
   const manifest = atlas.manifest || {};
   const zones = createZones(atlas);
-  let camera = null, frontierN = 0, lastZone = '', throttle = 0, pending = false;
+  const validation = atlas.hasEmpirical ? atlas.validation : null;
+  let camera = null, frontierN = 0, lastZone = '', throttle = 0, pending = false, reachN = null;
   const state = { band: 0, lens: 'purity', stage: 'galaxy', layout: 'sun', session: null };
 
   // ---------------------------------------------------------------- title block
@@ -75,6 +84,8 @@ export function createMargin(els, atlas, opts) {
     mk('frontier', 'FRONTIER', 'Statements whose every prerequisite is already proved');
     mk('built', 'BUILT', 'When this atlas data was generated');
     mk('rev', 'REV', 'The session the source was read at');
+    // appended LAST: the harness reads REV at row index 7 and phones hide rows by position
+    if (validation) mk('margin', 'MARGIN', 'Median approach margin of the scored predictions: decades of room the data had before the theorem would have broken. REACH while a cited datum is selected.');
     const loc = document.createElement('canvas');
     loc.id = 'atlas-locator'; loc.width = 2; loc.height = 2;
     loc.setAttribute('role', 'img');
@@ -100,7 +111,8 @@ export function createMargin(els, atlas, opts) {
     // entry (explicit pairs, never auto-linking); the split is on the FIRST
     // occurrence so authoring stays plain strings
     const NOTE_TERMS = [['bedrock', 'bedrock'], ['continents', 'atlas-continent'], ['honestly', 'honest-count'], ['lean on it', 'fan-in'], ['measured depth', 'dependency-depth'], ['axiom census', 'honest-count']];
-    GENERAL_NOTES.forEach((n, k) => {
+    const notes = validation ? GENERAL_NOTES.concat([NOTE_EMPIRICAL]) : GENERAL_NOTES;
+    notes.forEach((n, k) => {
       const li = document.createElement('li');
       const pair = NOTE_TERMS[k];
       const at = pair ? n.indexOf(pair[0]) : -1;
@@ -214,6 +226,10 @@ export function createMargin(els, atlas, opts) {
     rows.band.textContent = state.band + ' ' + (BAND_NAME[state.band] || '');
     rows.stage.textContent = state.stage === 'blueprint' ? 'BLUEPRINT' : 'GALAXY';
     rows.frontier.textContent = String(frontierN);
+    if (rows.margin) {
+      const med = validation && validation.margin ? validation.margin.median : null;
+      rows.margin.textContent = (reachN !== null) ? 'REACH ' + reachN : (typeof med === 'number' ? 'MEDIAN ' + med.toFixed(1) + ' DEC' : '—');
+    }
     const z = camera ? (state.layout === 'strata' ? 'SECTION A–A' : (zones.zoneOfXY(camera.cx, camera.cy) || '—')) : '—';
     rows.zone.textContent = z;
     if (z !== lastZone && state.layout !== 'strata') { lastZone = z; if (app.onZone) app.onZone(z); }
@@ -239,6 +255,8 @@ export function createMargin(els, atlas, opts) {
     setStage(s) { state.stage = s; refresh(); },
     setLayout(l) { state.layout = l; refresh(); },
     setFrontier(n) { frontierN = n | 0; refresh(); },
+    // REACH: how many statements a selected cited datum reaches (null clears back to the median margin)
+    setReach(n) { reachN = (n === null || n === undefined) ? null : (n | 0); refresh(); },
     setPalette() { drawLocator(); },
     zones,
     zone: () => (camera ? zones.zoneOfXY(camera.cx, camera.cy) : null),

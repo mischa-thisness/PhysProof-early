@@ -22,6 +22,15 @@
 // is malformed), 4 heavy pale (bedrock). ~1.2 px screen-space, DPR-aware, faded
 // out below a ~3 px glyph radius where a ring would only be noise.
 //
+// THIRD CHANNEL (s888) — how the statement touches the world. u_aux2 carries the
+// empirical layer (role, klass|bits, band position, honesty bits); a plain disc
+// or square gets an interior MARK cut out of its fill: reticle (a cited datum
+// record), band-dot with the bead inside the slit (a prediction proved inside
+// its declared band, bead at the datum's true position), bead beyond a short
+// slit (a claim proved OUTSIDE a band), two slits (a `_matches_derived` lock).
+// Every honesty special glyph outranks a mark; marks fade in above ~5-6 px.
+// Mirrored by markForNode() in ui/legend.js. Isolate mode 4 = by mark group.
+//
 // FRONTIER LENS (u_lens == 4): aux.a carries the precomputed "every
 // prerequisite is already proved" flag; frontier nodes take u_lut[28], the rest
 // go dim. u_stage (0 galaxy / 1 blueprint) trims the glow so the blueprint
@@ -54,6 +63,9 @@ flat out float v_chan;   // census channel: 0 none, 1 faint, 2 dashed, 3 broken,
 flat out vec3 v_chanCol; // that channel's colour
 flat out float v_chanA;  // channel alpha (fades out on tiny glyphs)
 flat out float v_ghost;  // 1 = not yet born at u_session: hidden-line outline
+flat out int v_mark;     // third channel: 0 none, 1 reticle, 2 band-dot in, 3 band-dot out, 4 lock
+flat out float v_markX;  // bead x in units of r (band-dot forms)
+flat out float v_markA;  // mark alpha: fades in above ~5-6 px, 0 in pick mode / on ghosts
 
 void main() {
   int i = gl_InstanceID;
@@ -78,6 +90,8 @@ void main() {
   if (u_isolate == 1 && statusAt != u_isolateKind && !(u_isolateKind == 7 && statusAt == 7)) isolatedOut = true;
   if (u_isolate == 2 && kind != u_isolateKind) isolatedOut = true;
   if (u_isolate == 3 && region != u_isolateKind) isolatedOut = true;
+  // 4 = by how it touches the world: 1 cited datum, 2 prediction in band, 3 proved outside, 4 derived lock
+  if (u_isolate == 4) { int mg = (empRole == 1) ? 1 : (empRole == 3) ? 2 : (empRole == 4 || empRole == 5 || empRole == 11) ? 3 : (empRole == 7) ? 4 : 0; if (mg != u_isolateKind) isolatedOut = true; }
   // Time-lapse: a statement that does not exist yet at u_session used to be
   // absent. Absence reads as "there is nothing here"; the drawing convention
   // for a feature that exists but is not in this view is a HIDDEN LINE — so
@@ -85,7 +99,7 @@ void main() {
   float ghost = 0.0;
   if (!born) { if (u_ghost == 1 && u_pickMode == 0 && !isolatedOut) ghost = 1.0; }
   bool alive = (born || ghost > 0.5) && !isolatedOut;
-  if (!alive) { gl_Position = vec4(4.0, 4.0, 4.0, 1.0); v_p = vec2(0.0); v_r = 0.0; v_q = 0.0; v_glyph = 0; v_col = vec4(0.0); v_glow = 0.0; v_id = -1; v_ring = 0.0; v_ember = 0.0; v_chan = 0.0; v_chanCol = vec3(0.0); v_chanA = 0.0; v_ghost = 0.0; return; }
+  if (!alive) { gl_Position = vec4(4.0, 4.0, 4.0, 1.0); v_p = vec2(0.0); v_r = 0.0; v_q = 0.0; v_glyph = 0; v_col = vec4(0.0); v_glow = 0.0; v_id = -1; v_ring = 0.0; v_ember = 0.0; v_chan = 0.0; v_chanCol = vec3(0.0); v_chanA = 0.0; v_ghost = 0.0; v_mark = 0; v_markX = 0.0; v_markA = 0.0; return; }
 
   vec2 p = mix(pos4.xy, pos4.zw, smoothstep(0.0, 1.0, u_t));
   float rwu = clamp(1.0 + 0.9 * fanLog, 1.0, 9.0);
@@ -125,6 +139,25 @@ void main() {
   }
   // definitions / instances are the scaffolding, not the honesty story: a touch quieter than theorems
   float defDim = (g == 2 || g == 3) ? 0.78 : 1.0;
+
+  // ---- third channel: how the statement touches the world — MIRRORED by
+  // markForNode() in ui/legend.js; change BOTH or the key lies. Marks live
+  // inside a plain disc or square only: every honesty special glyph wins.
+  int mark = 0; float markX = 0.0;
+  if (empRole > 0 && !bedrock && (g == 0 || g == 2)) {
+    if (empRole == 1) mark = 1;
+    else if (empRole == 7) mark = 4;
+    else if (empRole == 3) mark = 2;
+    else if (empRole == 4 || empRole == 5 || empRole == 11) mark = 3;
+    if (mark == 2) {
+      // the bead at the datum's true position along the declared band (EMPP 1..253), held off the ends
+      float tpos = (empPos >= 1 && empPos <= 253) ? clamp((float(empPos) - 1.0) / 252.0, 0.12, 0.88) : 0.5;
+      markX = (tpos * 2.0 - 1.0) * 0.60;
+    } else if (mark == 3) {
+      // the bead beyond the binding end: below the band's low end (EMPP 0) sits left, above it right
+      markX = (empPos == 0) ? -0.85 : 0.85;
+    }
+  }
 
   // colour by lens
   vec3 col;
@@ -172,8 +205,10 @@ void main() {
       }
     }
   }
-  if (i == u_sel) { ring = 2.0; rpx = max(rpx, 4.0); }
+  // a selected leaf must show its mark: the floor rises to 6.5 px when it carries one
+  if (i == u_sel) { ring = 2.0; rpx = max(rpx, (mark > 0) ? 6.5 : 4.0); }
   else if (i == u_hover) { ring = 1.0; rpx = max(rpx, 3.0); }
+  float markA = (mark > 0 && ghost < 0.5 && u_pickMode == 0) ? ((mark == 4) ? smoothstep(6.0, 7.0, rpx) : smoothstep(5.0, 6.0, rpx)) : 0.0;
 
   float ember = 0.0;
   if (statusAt == 1) {
@@ -212,12 +247,14 @@ void main() {
   v_ember = ember;
   v_chan = chan; v_chanCol = chanCol; v_chanA = chanA;
   v_ghost = ghost;
+  v_mark = mark; v_markX = markX; v_markA = markA;
 }
 `;
 
 export const POINT_FS = GLSL_HEADER + `
 in vec2 v_p; flat in float v_r; flat in float v_q; flat in int v_glyph; flat in vec4 v_col; flat in float v_glow; flat in int v_id; flat in float v_ring; flat in float v_ember;
 flat in float v_chan; flat in vec3 v_chanCol; flat in float v_chanA; flat in float v_ghost;
+flat in int v_mark; flat in float v_markX; flat in float v_markA;
 uniform int u_pickMode; uniform float u_aa; uniform float u_time; uniform vec3 u_lut[96]; uniform float u_ringPx;
 out vec4 o;
 
@@ -267,6 +304,34 @@ void main() {
   glow += exp(-(len * len) / (2.0 * pow(r * 2.2 + 1.0, 2.0))) * 0.10 * v_glow;
   glow *= 1.0 - smoothstep(0.62, 1.0, len / max(v_q, 1.0));   // window: no visible quad edge
   if (v_glyph == 10) { glow *= 1.0 + 0.8 * v_ember; }
+  // ---- third channel: the interior mark, CUT OUT of the fill (reads at any
+  // fill colour and on both stages — it is the stage showing through)
+  if (v_mark > 0 && v_markA > 0.0) {
+    float md = 1e3;
+    float w = max(0.7, r * 0.13);
+    if (v_mark == 1) {
+      // reticle: a + that stops short of the rim
+      md = max(min(abs(p.x), abs(p.y)) - w, len - r * 0.62);
+    } else if (v_mark == 2 || v_mark == 3) {
+      // band-dot: a rounded slit (the declared band) and a bead (the datum);
+      // the "out" form shortens the slit and pushes it opposite the bead
+      float halfLen = (v_mark == 2) ? r * 0.60 : r * 0.38;
+      float slitX = (v_mark == 3) ? ((v_markX < 0.0) ? r * 0.22 : -r * 0.22) : 0.0;
+      vec2 q = vec2(p.x - slitX, p.y);
+      float slit = length(vec2(max(abs(q.x) - halfLen, 0.0), q.y)) - w * 0.9;
+      float bead = length(p - vec2(v_markX * r, 0.0)) - max(0.9, r * 0.21);
+      md = min(slit, bead);
+    } else if (v_mark == 4) {
+      // lock: two slits (=) — a derived cross-reference
+      float hw = r * 0.45;
+      float s1 = length(vec2(max(abs(p.x) - hw, 0.0), p.y - r * 0.30)) - w * 0.8;
+      float s2 = length(vec2(max(abs(p.x) - hw, 0.0), p.y + r * 0.30)) - w * 0.8;
+      md = min(s1, s2);
+    }
+    float ck = (1.0 - smoothstep(-aa, aa, md)) * v_markA;
+    core *= 1.0 - ck;
+    glow *= 1.0 - 0.8 * ck;
+  }
   float cover = core + glow * (1.0 - core * 0.6);
   vec3 rgb = v_col.rgb;
   if (v_glyph == 5 && core > 0.0) rgb = mix(rgb, vec3(1.0), 0.5 * core);

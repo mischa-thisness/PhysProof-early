@@ -69,10 +69,14 @@ export function createLabels(canvas, atlas, opts) {
 
   // ---- per-region stats (once)
   const regionStats = [];
-  for (let r = 0; r < atlas.R; r++) regionStats.push({ n: 0, pure: 0, rsum: 0, a0: S.RANG[2 * r], a1: S.RANG[2 * r + 1] });
+  for (let r = 0; r < atlas.R; r++) regionStats.push({ n: 0, pure: 0, rsum: 0, a0: S.RANG[2 * r], a1: S.RANG[2 * r + 1], meas: 0, inBand: 0, outside: 0, anch: 0 });
+  // the empirical layer's per-continent tallies (s888): cited data, claims proved inside /
+  // outside a band, statements elsewhere that mention a datum — live from EMPR/EMPQ
+  const EMPR = atlas.hasEmpirical ? S.EMPR : null;
   for (let i = 0; i < atlas.nDecl; i++) {
     const r = S.REGN[i]; if (r === NONE_U8 || r >= atlas.R) continue;
     const st = regionStats[r]; st.n++;
+    if (EMPR) { const role = EMPR[i]; if (role === 1) st.meas++; else if ((role === 3 || role === 7) && (S.EMPQ[i] & 16)) st.inBand++; else if (role === 4 || role === 5 || role === 11) st.outside++; else if (role === 8 || role === 9) st.anch++; }
     // share is 'of theorems' — kernel-pure over theorem-like declarations (defs are not proved)
     if (S.KIND[i] === KIND.theorem || S.KIND[i] === KIND.lemma) { st.th = (st.th || 0) + 1; if (S.STAT[i] === STATUS.KERNEL_PURE) st.pure++; }
     const rr = S.POLR[2 * i] / 65535 * R_MAX;
@@ -320,6 +324,12 @@ export function createLabels(canvas, atlas, opts) {
       if (st.isolate === 1) return S.STAT[i] === st.isolateKind;
       if (st.isolate === 2) return S.KIND[i] === st.isolateKind;
       if (st.isolate === 3) return S.REGN[i] === st.isolateKind;
+      if (st.isolate === 4) {
+        if (!EMPR) return true;
+        const role = EMPR[i];
+        const mg = role === 1 ? 1 : role === 3 ? 2 : (role === 4 || role === 5 || role === 11) ? 3 : role === 7 ? 4 : 0;
+        return mg === st.isolateKind;
+      }
       return true;
     };
     const textCol = pal ? pal.css.text : '#ddd', text2 = pal ? pal.css.text2 : '#9a9a9a', text3 = pal ? pal.css.text3 : '#909090';
@@ -480,7 +490,13 @@ export function createLabels(canvas, atlas, opts) {
         // ellipsised all 13 of them on screen. Wrap to <=2 lines instead —
         // the drawing should carry its own words in full.
         const glossLines = phone ? [] : wrapWords(atlas.regionGloss(it.r), 46, 2);
-        const stat = it.n + ' · ' + it.pct + '% of theorems kernel-pure';
+        let stat = it.n + ' · ' + it.pct + '% of theorems kernel-pure';
+        // the empirical layer's line: a continent that carries cited data says so; one that only
+        // mentions data says that (figures live, words authored, no count baked in)
+        if (EMPR) {
+          if (rs.meas || rs.inBand || rs.outside) stat = it.n + ' · ' + it.pct + '% kernel-pure · ' + rs.meas + ' cited data · ' + rs.inBand + ' in band · ' + rs.outside + ' outside';
+          else if (rs.anch) stat += ' · ' + rs.anch + ' mention a datum';
+        }
         const col = pal ? pal.css.regionCss[Math.min(12, it.r)] : textCol;
 
         // Preferred form in the sun: the name curved along its own sector arc,
@@ -551,6 +567,7 @@ export function createLabels(canvas, atlas, opts) {
         if (useGloss) for (const gl2 of glossLines) { drawText(gl2, cx, yy, { size: small, align: 'center', color: text2 }); yy += small + 3; }
         drawText(stat, cx, yy, { size: small, align: 'center', color: text3 });
         placed.add('r' + it.r); list.push({ r: it.r, text: name, x: cx, y: y0, kind: 'region' });
+        list.push({ r: it.r, text: stat, x: cx, y: yy, kind: 'region-stat' });   // the block form lists its stat line too
       }
 
       // bedrock

@@ -36,7 +36,7 @@ import { createCamera } from './camera.js';
 import { createLabels, humanise, shortDeclName } from './labels.js';
 import { ancestry, descendants, moduleMask, regionMask, modulesTouched, sortedNeighbours, frontierCount } from './graph/traverse.js';
 import { createInteract } from './interact.js';
-import { createLegend, shapeForNode, SHAPE_WORD } from './ui/legend.js';
+import { createLegend, shapeForNode, SHAPE_WORD, markForNode, MARK_SHORT, ROLE_WORD } from './ui/legend.js';
 import { createGuide } from './ui/guide.js';
 import { createMargin } from './ui/margin.js';
 import { createCallouts } from './ui/callouts.js';
@@ -47,7 +47,19 @@ import { createTimeline } from './ui/timeline.js';
 import { createInspect } from './ui/inspect.js';
 import { createSearch } from './ui/search.js';
 import { renderFallback } from './fallback.js';
-import { STATUS, STATUS_NAMES, KIND_NAMES, NONE_U8, NONE_U16 } from './data/format.js';
+import { STATUS, STATUS_NAMES, KIND_NAMES, NONE_U8, NONE_U16, EMP_ROLE_NAMES, EMP_KLASS_NAMES, EMPQ } from './data/format.js';
+
+// the third channel's tooltip line: mark or role word · verdict · discrimination class, all from the bin
+const KLASS_SHORT = { DISCRIMINATING: 'tight test', WEAK: 'room to spare', NON_DISCRIMINATING: 'wide band', UNFALSIFIABLE_BY_WIDTH: 'unfalsifiable by width', SELF_BANDED_TAUTOLOGY: 'by construction', UNDEFINED_ZERO_WIDTH: 'by construction', HYPOTHESIS_POSITION: 'a falsifier chain', NEGATED_CLAIM: '', unscored: '', unparsed: '' };
+export function empiricalLine(S, i) {
+  const role = S.EMPR[i]; if (!role) return '';
+  const q = S.EMPQ[i];
+  const mark = markForNode(role, shapeForNode(S.STAT[i], S.KIND[i]));
+  const head = mark ? MARK_SHORT[mark] : (ROLE_WORD[EMP_ROLE_NAMES[role]] || '');
+  const verdict = (q & EMPQ.NEGATED) ? ((q & EMPQ.OWN_MISS) ? 'our own miss, proved' : (q & EMPQ.MUTANT) ? 'mutant rejected' : 'outside the band') : (q & EMPQ.CONTAINED) ? 'inside its band' : '';
+  const klass = KLASS_SHORT[EMP_KLASS_NAMES[q & EMPQ.KLASS_MASK]] || '';
+  return [head, verdict, klass].filter(Boolean).join(' · ');
+}
 
 const $ = (id) => document.getElementById(id);
 
@@ -563,10 +575,13 @@ function boot() {
         // two lines (pre-line CSS): what it is, then the mark it carries —
         // the shape language becomes learnable by pointing at things
         const shapeWord = SHAPE_WORD[shapeForNode(S.STAT[idx], S.KIND[idx])] || '';
+        // a third line when the statement touches the world (the empirical layer)
+        const empLine = (atlas.hasEmpirical && !bedrock) ? empiricalLine(S, idx) : '';
         els.tooltip.textContent = bedrock
           ? (S.FANI[idx] + ' statements rest on ' + atlas.name(idx))
           : (humanise(shortDeclName(atlas.name(idx))) + ' · ' + (STATUS_PLAIN[stName] || '') + '\n'
-             + shapeWord + ' · ' + (KIND_NAMES[S.KIND[idx]] || '') + ' · ' + S.DPTH[idx] + ' steps up');
+             + shapeWord + ' · ' + (KIND_NAMES[S.KIND[idx]] || '') + ' · ' + S.DPTH[idx] + ' steps up'
+             + (empLine ? '\n' + empLine : ''));
         els.tooltip.hidden = false;
         const rect = els.stage.getBoundingClientRect();
         els.tooltip.style.left = Math.min(rect.width - 240, x + 14) + 'px'; els.tooltip.style.top = Math.max(4, y - 30) + 'px';
@@ -762,6 +777,15 @@ function boot() {
     debug.tour = () => tour.current();
     debug.startTour = (k, st2) => tour.start(k, st2 || 0); debug.tourNext = () => tour.next(); debug.tourExit = () => tour.exit();
     debug.toggleBook = toggleBook; debug.showRoute = showRoute; debug.peekRegion = peekRegion;
+    // the empirical layer, for the harness: is it on, what the bin says, what the sheet shows
+    debug.empirical = () => ({
+      on: !!atlas.hasEmpirical, roles: atlas.validation ? atlas.validation.roles : null,
+      markRows: document.querySelectorAll('#atlas-legend .a-leg-mark').length,
+      markCounts: legend.counts.mark ? Array.from(legend.counts.mark) : null,
+      notes: els.notes ? els.notes.querySelectorAll('li').length : 0,
+      titleRows: els.titleBlock ? Array.from(els.titleBlock.querySelectorAll('.a-tb-rows dt')).map((d) => d.textContent) : [],
+    });
+    debug.hover = (i) => { setHover(i, 40, 40, true); return (i >= 0 && els.tooltip && !els.tooltip.hidden) ? els.tooltip.textContent : ''; };
     api.labels = labels; api.inspect = inspect; api.legend = legend; api.timeline = timeline; api.margin = margin; api.callouts = callouts; api.book = book; api.tour = tour;
     // last-resort safety: if the first frame never fires (context lost at once), resolve anyway
     setTimeout(() => { if (!firstFrame) resolveReady(); }, 4000);

@@ -20,7 +20,7 @@
 import { createProgram, GLSL_HEADER, GLSL_TEXEL } from './program.js';
 
 const SPLAT_VS = GLSL_HEADER + GLSL_TEXEL + `
-uniform sampler2D u_pos; uniform usampler2D u_attr; uniform mat3 u_mat; uniform vec2 u_viewport;
+uniform sampler2D u_pos; uniform usampler2D u_attr; uniform usampler2D u_aux2; uniform mat3 u_mat; uniform vec2 u_viewport;
 uniform float u_t; uniform float u_session; uniform float u_radius; uniform int u_nDecl; uniform vec3 u_lut[96];
 uniform int u_isolate; uniform int u_isolateKind;
 out vec2 v_uv; flat out vec3 v_col;
@@ -36,6 +36,12 @@ void main() {
   if (u_isolate == 3 && region != u_isolateKind) alive = false;
   if (u_isolate == 1 && status != u_isolateKind) alive = false;
   if (u_isolate == 2 && kind != u_isolateKind) alive = false;
+  if (u_isolate == 4) {
+    // by how it touches the world — the same grouping as gl/points.js
+    int empRole = int(texelFetch(u_aux2, t, 0).r);
+    int mg = (empRole == 1) ? 1 : (empRole == 3) ? 2 : (empRole == 4 || empRole == 5 || empRole == 11) ? 3 : (empRole == 7) ? 4 : 0;
+    if (mg != u_isolateKind) alive = false;
+  }
   if (!alive) { gl_Position = vec4(4.0, 4.0, 4.0, 1.0); v_uv = vec2(0.0); v_col = vec3(0.0); return; }
   vec2 p = mix(pos4.xy, pos4.zw, smoothstep(0.0, 1.0, u_t));
   vec2 corner = vec2(((gl_VertexID & 1) == 0) ? -1.0 : 1.0, ((gl_VertexID & 2) == 0) ? -1.0 : 1.0);

@@ -381,7 +381,8 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
      band and the build date are readable in the sheet, not on the drawing */
   #atlas-title-block .a-tb-rows dt:nth-of-type(2), #atlas-title-block .a-tb-rows dd:nth-of-type(2),
   #atlas-title-block .a-tb-rows dt:nth-of-type(3), #atlas-title-block .a-tb-rows dd:nth-of-type(3),
-  #atlas-title-block .a-tb-rows dt:nth-of-type(7), #atlas-title-block .a-tb-rows dd:nth-of-type(7) { display: none; }
+  #atlas-title-block .a-tb-rows dt:nth-of-type(7), #atlas-title-block .a-tb-rows dd:nth-of-type(7),
+  #atlas-title-block .a-tb-rows dt:nth-of-type(9), #atlas-title-block .a-tb-rows dd:nth-of-type(9) { display: none; }
   #atlas-margin.is-sheet #atlas-title-block .a-tb-rows dt,
   #atlas-margin.is-sheet #atlas-title-block .a-tb-rows dd { display: block; }
   #atlas-notes > summary, #atlas-revisions > summary { min-height: 44px; }

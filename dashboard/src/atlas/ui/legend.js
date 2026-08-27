@@ -17,7 +17,7 @@
 //   glossary#bedrock-star glossary#time-lapse glossary#proof-kind
 //   glossary#honest-count glossary#trust-level glossary#axiom-discharge
 //   glossary#module-dag
-import { STATUS, KIND, TRUST } from '../data/format.js';
+import { STATUS, KIND, TRUST, EMP_ROLE } from '../data/format.js';
 import { STATUS_PLAIN, statusCss, RING_CHANNEL } from '../palette.js';
 
 const STATUS_ORDER = ['KERNEL_PURE', 'CARRIES_AXIOM', 'COMPILER_TRUSTED', 'AXIOM', 'SORRY_OPEN', 'SORRY_PERMANENT', 'SORRY_TAINTED', 'VACUOUS', 'AXIOM_DISCHARGED', 'CONDITIONAL_FORM', 'DEF', 'STRUCTURE', 'INSTANCE', 'OPAQUE', 'OTHER', 'UNCENSUSED', 'BEDROCK_STAR', 'BEDROCK_PLATE'];
@@ -47,6 +47,51 @@ export function shapeForNode(statusIdx, kindIdx) {
   return shape;
 }
 export const SHAPE_WORD = { disc: 'disc', ring: 'hollow ring', dashed: 'dashed ring', square: 'square', diamond: 'diamond', spoke4: 'four-spoke disc', star4: 'four-pointed star', star6: 'six-pointed star', ember: 'ember', crossed: 'barred disc', ringed: 'ringed disc', notch: 'notched disc' };
+
+// ---- the third channel (s888): how a statement touches the world. The ONE
+// JavaScript source for role → interior mark; mirrors the mark branch in the
+// gl/points.js vertex shader (which points back here). A mark is cut out of a
+// plain disc or square only — every honesty special glyph outranks it — so a
+// node whose shape is not 'disc' / 'square' carries none on the drawing.
+export function markForNode(role, shape) {
+  if (!role) return null;
+  if (shape !== undefined && shape !== 'disc' && shape !== 'square') return null;
+  if (role === EMP_ROLE.measurement) return 'reticle';
+  if (role === EMP_ROLE.derived) return 'lock';
+  if (role === EMP_ROLE.prediction) return 'banddot';
+  if (role === EMP_ROLE.falsifier || role === EMP_ROLE.negation || role === EMP_ROLE.mutant_rejected) return 'banddot-out';
+  return null;
+}
+// isolate mode 4 groups (mirrors the VS): 1 cited datum · 2 prediction in band · 3 proved outside · 4 derived lock
+export function markGroupOf(role) {
+  if (role === EMP_ROLE.measurement) return 1;
+  if (role === EMP_ROLE.prediction) return 2;
+  if (role === EMP_ROLE.falsifier || role === EMP_ROLE.negation || role === EMP_ROLE.mutant_rejected) return 3;
+  if (role === EMP_ROLE.derived) return 4;
+  return 0;
+}
+export const MARK_SHORT = { reticle: 'reticle', banddot: 'band-dot', 'banddot-out': 'bead outside the band', lock: 'lock', tri: 'triangle' };
+export const MARK_WORD = {
+  reticle: 'a cited datum record — value ± σ, source beside it',
+  banddot: 'a prediction proved inside its declared band — the bead sits where the datum falls',
+  'banddot-out': 'a claim proved outside a band — a falsifier that fired, an honest miss, or a planted error',
+  lock: 'named as a derived cross-reference — the bound is a kernel computation in this library',
+  tri: 'a record built from several cited measurements',
+};
+// plain words for the roles that carry no mark (tooltip / inspect)
+export const ROLE_WORD = {
+  measurement: 'a cited datum record', datum_record: 'a Measurement record with no benchmark row', prediction: 'a prediction',
+  falsifier: 'a claim proved outside a band', negation: 'a proved miss', falsifier_chain: 'a falsifier chain — if the datum sits inside, the theory is out',
+  derived: 'named as a derived cross-reference', triangle: 'built from several cited measurements', anchored: 'mentions a cited datum',
+  covered_axiom: 'an assumption a datum-bearing statement leans on', mutant_rejected: 'a planted error, rejected', framework: 'the instrument itself',
+};
+const MARK_ROWS = [
+  { grp: 1, shape: 'reticle', label: 'reticle — a cited datum record' },
+  { grp: 2, shape: 'banddot', label: 'band-dot — a prediction proved inside its band' },
+  { grp: 3, shape: 'banddot-out', label: 'bead outside the band — proved outside it' },
+  { grp: 4, shape: 'lock', label: 'lock — named as a derived cross-reference' },
+];
+const MARK_NOTE = 'Marks sit inside plain discs and squares; an honesty shape always wins. Zoom in for them to resolve.';
 // The four ring styles the shader draws around each glyph, in the order they
 // appear on the drawing.
 const RING_ROWS = [
@@ -90,6 +135,26 @@ export function drawGlyph(cv, shape, color) {
       break;
     }
     case 'ember': { const g = c.createRadialGradient(cx, cy, 0, cx, cy, r * 1.6); g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.arc(cx, cy, r * 1.6, 0, Math.PI * 2); c.fill(); break; }
+    // the third channel's marks: a filled base with the mark CUT OUT (destination-out), as the shader does
+    case 'reticle': case 'banddot': case 'banddot-out': case 'lock': {
+      const R = r * 1.25, w = Math.max(1.2, R * 0.16);
+      if (shape === 'reticle') c.rect(cx - R * 0.85, cy - R * 0.85, R * 1.7, R * 1.7); else c.arc(cx, cy, R, 0, Math.PI * 2);
+      c.fill();
+      c.globalCompositeOperation = 'destination-out';
+      c.lineCap = 'round'; c.lineWidth = w;
+      c.beginPath();
+      if (shape === 'reticle') { c.moveTo(cx - R * 0.6, cy); c.lineTo(cx + R * 0.6, cy); c.moveTo(cx, cy - R * 0.6); c.lineTo(cx, cy + R * 0.6); c.stroke(); }
+      else if (shape === 'lock') { c.moveTo(cx - R * 0.45, cy - R * 0.3); c.lineTo(cx + R * 0.45, cy - R * 0.3); c.moveTo(cx - R * 0.45, cy + R * 0.3); c.lineTo(cx + R * 0.45, cy + R * 0.3); c.stroke(); }
+      else {
+        const out = shape === 'banddot-out';
+        const halfLen = out ? R * 0.38 : R * 0.60, slitX = out ? -R * 0.22 : 0, beadX = out ? R * 0.85 : R * 0.18;
+        c.lineWidth = w * 0.9; c.moveTo(cx + slitX - halfLen, cy); c.lineTo(cx + slitX + halfLen, cy); c.stroke();
+        c.beginPath(); c.arc(cx + beadX, cy, Math.max(1.2, R * 0.22), 0, Math.PI * 2); c.fill();
+      }
+      c.globalCompositeOperation = 'source-over';
+      break;
+    }
+    case 'tri': c.moveTo(cx, cy - r * 1.15); c.lineTo(cx + r * 1.0, cy + r * 0.75); c.lineTo(cx - r * 1.0, cy + r * 0.75); c.closePath(); c.lineWidth = Math.max(1.5, r * 0.3); c.stroke(); break;
     default: c.arc(cx, cy, r, 0, Math.PI * 2); c.fill();
   }
 }
@@ -108,9 +173,11 @@ export function createLegend(el, atlas, opts) {
 
   // counts
   const statusCount = new Uint32Array(32), kindCount = new Uint32Array(16), regionCount = new Uint32Array(64), carriesByTrust = new Uint32Array(8);
+  const markCount = new Uint32Array(8);   // isolate-4 groups, from EMPR (the empirical layer)
+  const hasEmp = !!atlas.hasEmpirical;
   for (let i = 0; i < atlas.N; i++) {
     statusCount[S.STAT[i]]++; kindCount[Math.min(15, S.KIND[i])]++;
-    if (i < atlas.nDecl) { const r = S.REGN[i]; if (r < 64) regionCount[r]++; }
+    if (i < atlas.nDecl) { const r = S.REGN[i]; if (r < 64) regionCount[r]++; if (hasEmp) markCount[markGroupOf(S.EMPR[i])]++; }
     if (S.STAT[i] === STATUS.CARRIES_AXIOM) { const t = S.TRST[i]; carriesByTrust[t >= 1 && t <= 4 ? t : 0]++; }
   }
   function censusFooter() {
@@ -209,6 +276,19 @@ export function createLegend(el, atlas, opts) {
     const amber = document.createElement('div'); amber.className = 'a-leg-note'; amber.textContent = AMBER_NOTE;
     body.appendChild(amber);
 
+    // ---- the third channel: how a statement touches the world (only when the bin carries it)
+    if (hasEmp) {
+      const gM = document.createElement('div'); gM.className = 'a-leg-group'; gM.textContent = 'How it touches the world (the marks)';
+      body.appendChild(gM);
+      for (const mr of MARK_ROWS) {
+        const b = row(4, mr.grp, mr.shape, pal.css.text2, mr.label, MARK_WORD[mr.shape], markCount[mr.grp] || 0);
+        b.classList.add('a-leg-mark');
+        body.appendChild(b);
+      }
+      const mn = document.createElement('div'); mn.className = 'a-leg-note'; mn.textContent = MARK_NOTE;
+      body.appendChild(mn);
+    }
+
     // ---- frontier: the lens the drawing exists to motivate
     const gF = document.createElement('div'); gF.className = 'a-leg-group'; gF.textContent = 'Ready to be closed';
     body.appendChild(gF);
@@ -239,7 +319,7 @@ export function createLegend(el, atlas, opts) {
     setLens(l) { if (l !== lens) { lens = l; render(); } },
     isolate: () => isolate,
     clear() { if (isolate.mode) { isolate = { mode: 0, kind: 0 }; onIsolate(0, 0); render(); } },
-    counts: { status: statusCount, kind: kindCount, region: regionCount, carriesByTrust },
+    counts: { status: statusCount, kind: kindCount, region: regionCount, carriesByTrust, mark: markCount },
   };
 }
 

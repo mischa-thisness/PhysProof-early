@@ -300,8 +300,9 @@ console.log('using flag set: ' + chosen.name);
       await new Promise((r) => setTimeout(r, 60));
       return { gPerm, gAx, lt, glossed, firstGroup, kindRows, terms: document.querySelectorAll('[data-gloss]').length };
     });
+    // soft when the data carries no permanent gap at all (the 2-module fixture); a real atlas always does
     check('inspect header carries the node\u2019s map glyph (hollow ring for a permanent gap)',
-      !!gx.gPerm && gx.gPerm.ink > 40 && /hollow ring/.test(gx.gPerm.word), JSON.stringify(gx.gPerm));
+      !!gx.gPerm && gx.gPerm.ink > 40 && /hollow ring/.test(gx.gPerm.word), JSON.stringify(gx.gPerm), gx.gPerm === null);
     check('inspect glyph follows the shared shape table (star for an axiom)',
       !!gx.gAx && gx.gAx.ink > 40 && /four-pointed star/.test(gx.gAx.word), JSON.stringify(gx.gAx));
     check('load waterfall is attributed by performance marks',
@@ -343,7 +344,7 @@ console.log('using flag set: ' + chosen.name);
       `dwg=${JSON.stringify(bp.dwg)} scale=${JSON.stringify(bp.scale)} rev=${JSON.stringify(bp.rev)} rows=${bp.rowsNonEmpty}`);
     check('legend is on the sheet without interaction', bp.legendVisible && bp.legendText > 200, `visible=${bp.legendVisible} chars=${bp.legendText}`);
     check('general notes are on the sheet', bp.notesVisible && bp.notesText > 200, `visible=${bp.notesVisible} chars=${bp.notesText}`);
-    check('frontier count > 0', bp.frontier > 0, `${bp.frontier} statements closable today`);
+    check('frontier count > 0', bp.frontier > 0, `${bp.frontier} statements closable today`, manifest.counts.decls < 100);
     check('at least one dimension figure drawn', (bp.kinds.dim || 0) >= 1, JSON.stringify(bp.kinds));
     check('zone grid names the bedrock core', bp.zoneOfOrigin === 'BEDROCK/0', String(bp.zoneOfOrigin));
     if (Array.isArray(manifest.callouts) && manifest.callouts.length) {
@@ -359,6 +360,37 @@ console.log('using flag set: ' + chosen.name);
       check('no manifest revisions → revision table stays hidden', !bp.revsVisible, `visible=${bp.revsVisible}`);
     }
     if (bp.labelMs) console.log(`  label pass (band ${stats.band}): last ${bp.labelMs.last.toFixed(2)} ms  p50 ${bp.labelMs.p50.toFixed(2)} ms  p95 ${bp.labelMs.p95.toFixed(2)} ms over ${bp.labelMs.n} passes`);
+
+    // ---- the empirical layer (s888): on exactly when manifest.validation exists ----
+    // Every present check has an absent twin so the EMP-free fixture passes too.
+    const emp = await page.evaluate(() => {
+      const a = window.__atlas; const S = a.atlas.S;
+      const info = a.debug.empirical ? a.debug.empirical() : null;
+      let role3 = -1;
+      if (a.atlas.hasEmpirical) for (let i = 0; i < a.atlas.nDecl; i++) if (S.EMPR[i] === 3) { role3 = i; break; }
+      const tip = (role3 >= 0 && a.debug.hover) ? a.debug.hover(role3) : '';
+      if (a.debug.hover) a.debug.hover(-1);
+      const tb = document.getElementById('atlas-title-block');
+      const dts = tb ? Array.from(tb.querySelectorAll('.a-tb-rows dt')).map((d) => d.textContent.trim()) : [];
+      const dds = tb ? Array.from(tb.querySelectorAll('.a-tb-rows dd')).map((d) => d.textContent.trim()) : [];
+      const rows = Array.from(document.querySelectorAll('#atlas-legend .a-leg-mark')).map((b) => +((b.querySelector('.a-leg-n') || {}).textContent || 0));
+      const stats2 = a.labels ? a.labels.list().filter((l) => l.kind === 'region-stat').map((l) => l.text) : [];
+      return { on: !!a.atlas.hasEmpirical, info, tip, dts, dds, rows, stats: stats2, role3 };
+    });
+    const expectOn = !!(manifest.validation && typeof manifest.validation === 'object');
+    check('empirical layer is on exactly when the manifest carries validation', emp.on === expectOn, JSON.stringify({ on: emp.on, manifest: expectOn }));
+    if (expectOn) {
+      const roles = manifest.validation.roles || {};
+      const markable = (roles.measurement || 0) + (roles.prediction || 0) + (roles.falsifier || 0) + (roles.negation || 0) + (roles.mutant_rejected || 0) + (roles.derived || 0);
+      const rowSum = emp.rows.reduce((s, n) => s + n, 0);
+      check('legend carries the touches-the-world group without interaction (counts = manifest roles)', emp.rows.length === 4 && rowSum === markable, JSON.stringify({ rows: emp.rows, markable }));
+      check('title block appends MARGIN after REV with a live figure', emp.dts[7] === 'REV' && emp.dts[8] === 'MARGIN' && /DEC/.test(emp.dds[8] || ''), JSON.stringify({ dts: emp.dts.slice(6), dd: emp.dds[8] }));
+      check('general note 7 is on the sheet', !!emp.info && emp.info.notes === 7, (emp.info && emp.info.notes) + ' notes');
+      check('hover tooltip carries the empirical line on a prediction', emp.role3 >= 0 && emp.tip.split('\n').length >= 3 && /band/.test(emp.tip), JSON.stringify(emp.tip).slice(0, 140));
+      check('band-0 continent stat line names cited data', emp.stats.some((s) => /cited data/.test(s)), JSON.stringify(emp.stats.slice(0, 3)).slice(0, 160), true);
+    } else {
+      check('no validation block: no marks group, 8 title rows, 6 notes, 2-line tooltip', emp.rows.length === 0 && emp.dts.length === 8 && !!emp.info && emp.info.notes === 6, JSON.stringify({ rows: emp.rows.length, dts: emp.dts.length, notes: emp.info && emp.info.notes }));
+    }
 
     // band 1: fly to a module-scale view
     await page.evaluate(async () => { const a = window.__atlas; await a.camera.flyTo({ cx: a.camera.cx, cy: a.camera.cy, scale: 1.4 }, 0); await a.debug.frame(); });
@@ -600,16 +632,19 @@ if (hasData) {
     scroll.scrollTop = 0;
     await new Promise((r) => setTimeout(r, 200));
     const before = scroll.scrollTop;
-    window.__atlas.debug.focusRegion(7);
+    // the last chapter the data has (7 on the real atlas, 1 on the 2-region fixture)
+    const rr = Math.min(7, document.querySelectorAll('#atlas-book .a-bk-ch').length - 1);
+    window.__atlas.debug.focusRegion(rr);
     let after = scroll.scrollTop;
     for (let k = 0; k < 40 && after <= before + 40; k++) {
       await new Promise((r) => setTimeout(r, 200));
       after = scroll.scrollTop;
     }
-    const det = document.querySelectorAll('#atlas-book .a-bk-ch')[7];
+    const det = document.querySelectorAll('#atlas-book .a-bk-ch')[rr];
     return { before, after, open: !!det && det.open };
   });
-  check('selecting a continent on the map turns the book to its chapter', m2b.open && m2b.after > m2b.before + 40, JSON.stringify(m2b));
+  // soft when the book is too short to scroll (fewer than four chapters: the fixture)
+  check('selecting a continent on the map turns the book to its chapter', m2b.open && m2b.after > m2b.before + 40, JSON.stringify(m2b), manifest.counts.regions < 4);
 
   await page.screenshot({ path: path.join(OUT, 'atlas-book.png') });
   const real = filterErrors(errors);
