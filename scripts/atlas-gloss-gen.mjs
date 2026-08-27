@@ -28,6 +28,11 @@ const IDS = [
   'blueprint-stage', 'atlas-book', 'atlas-tours', 'atlas-continent',
   'mathlib-debt', 'axiom-discharge', 'native-decide', 'sorry-db',
   'witness-depth', 'honesty-self-test',
+  // the empirical layer (s888)
+  'testable-prediction', 'falsifier', 'falsifiability', 'sigma-significance',
+  'precision-ladder', 'experimental-tension', 'measurement-struct', 'tetrahedron',
+  'a4-empirical-coupling', 'mutation-testing', 'validation-as-proof',
+  'empirical-lens', 'band-dot', 'evidence-flood',
 ];
 const CAP = 360;
 

@@ -375,7 +375,7 @@ console.log('using flag set: ' + chosen.name);
       const dds = tb ? Array.from(tb.querySelectorAll('.a-tb-rows dd')).map((d) => d.textContent.trim()) : [];
       const rows = Array.from(document.querySelectorAll('#atlas-legend .a-leg-mark')).map((b) => +((b.querySelector('.a-leg-n') || {}).textContent || 0));
       const stats2 = a.labels ? a.labels.list().filter((l) => l.kind === 'region-stat').map((l) => l.text) : [];
-      return { on: !!a.atlas.hasEmpirical, info, tip, dts, dds, rows, stats: stats2, role3 };
+      return { on: !!a.atlas.hasEmpirical, info, tip, dts, dds, rows, stats: stats2, role3, glossMarks: document.querySelectorAll('#atlas-legend [data-gloss="band-dot"]').length };
     });
     const expectOn = !!(manifest.validation && typeof manifest.validation === 'object');
     check('empirical layer is on exactly when the manifest carries validation', emp.on === expectOn, JSON.stringify({ on: emp.on, manifest: expectOn }));
@@ -386,6 +386,7 @@ console.log('using flag set: ' + chosen.name);
       check('legend carries the touches-the-world group without interaction (counts = manifest roles)', emp.rows.length === 4 && rowSum === markable, JSON.stringify({ rows: emp.rows, markable }));
       check('title block appends MARGIN after REV with a live figure', emp.dts[7] === 'REV' && emp.dts[8] === 'MARGIN' && /DEC/.test(emp.dds[8] || ''), JSON.stringify({ dts: emp.dts.slice(6), dd: emp.dds[8] }));
       check('general note 7 is on the sheet', !!emp.info && emp.info.notes === 7, (emp.info && emp.info.notes) + ' notes');
+      check('the marks group names its glossary term (band-dot)', emp.glossMarks >= 1, emp.glossMarks + ' glossable terms');
       check('hover tooltip carries the empirical line on a prediction', emp.role3 >= 0 && emp.tip.split('\n').length >= 3 && /band/.test(emp.tip), JSON.stringify(emp.tip).slice(0, 140));
       check('band-0 continent stat lines carry the empirical tallies', emp.stats.some((s) => /cited data|mention a datum/.test(s)), JSON.stringify(emp.stats.slice(0, 3)).slice(0, 160), true);
     } else {

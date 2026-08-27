@@ -236,6 +236,12 @@ consider adding an `insight` emission to the live feed.
 - Sessions 269–273 journals — the breadth arc + triangle discovery.
 - `docs/DASHBOARD-GUIDE.md` — how validation metrics appear in the
   dashboard.
+- The Proof Atlas empirical layer (`/atlas?lens=empirical`, session 888) —
+  every `Measurement` record, containment proof, proved miss, rejected mutant
+  and derived lock drawn on the declaration map as an interior mark, coloured
+  by approach margin under the empirical lens, with the exact band and datum
+  in the inspect panel and a validation ledger in the Book. The five-part
+  scaffold above is the "how to read" paragraph of that ledger.
 - `Papers/awareness/` appendix D — the `appendix-D-benchmark.tex`
   protocol for treating benchmarks as formal content.
 - `data/experiment-benchmark.json` — the live "PDG for proof assistants."

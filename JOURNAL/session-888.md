@@ -291,3 +291,158 @@ U3 correction), `PROTOCOLS.md`, `CLAUDE.md`, `ROADMAP.md`.
   amendment) folded into the landing.
 - 21:47 `insight s888-statement-findings-pattern` — the session's shape,
   named while it was still happening.
+
+---
+
+## Second seat (s888b) — the atlas's third channel: experimental validation drawn on the proof map
+
+*(Appended by the atlas seat of session 888, 2026-08-26 evening, concurrent with the reform seat
+whose act is above; commits C1–C6, C1b, C1c and the later C8–C10 are pathspec-scoped to
+`scripts/atlas_format.py`, `scripts/build-proof-atlas.py`, `scripts/graph-audit.py`,
+`tests/atlas-format-roundtrip.mjs`, `tests/atlas-render.mjs`, `dashboard/src/atlas/**`,
+`dashboard/src/styles/theme.js`, and — last, announced first — `dashboard/src/html/client-app.js`
+(`NAMED_PATHWAYS`, two link rosters) and `dashboard/src/html/glossary.js`. Plan file:
+`~/.claude/plans/research-and-plan-experimental-stateless-balloon.md`. Art:
+`JOURNAL/session-888-atlas.svg` + `.mobile.svg`, a second pair beside the reform seat's, per the
+s851 second-seat precedent.)*
+
+**Goal.** Mischa asked, at `/effort max`: make experimental validation proofs and components a
+*primary visual explanatory value* of the Atlas view — symbols, colours, animation, shapes — so
+that the accuracy and importance of experimental validation is well explained. The Proof Atlas
+drew every declaration and explained how honestly each was earned; it said nothing about the
+project's other half of the truth story — the `Measurement` records, the containment proofs,
+the proved misses, the planted mutants, the `_matches_derived` locks — and no validation
+artefact reached the pipeline at all.
+
+**What we proved.** None — instrument work. Every figure on every new surface is computed at
+build time; the seat authored words, never counts.
+
+**What landed (each commit green + deployable on its own).**
+
+- **C1 — the data plane.** `stage7b_empirical` in `scripts/build-proof-atlas.py`: benchmark rows
+  joined to `Measurement` literals by `(source_path, lean_def)` with the six Lean fields parsed
+  from source; empirical-slack claims joined to declarations by *line-in-range* (base site and
+  every `also_at`), never by the `TestablePrediction` tag name; `_matches_derived` by the
+  dashboard pill's own regex (60/60); negations from `∉ … interval` in the signature or a
+  `disjointFrom` edge, with the bead side from the Lean literal; anchored/triangle from edges to
+  row-joined measurements; axiom coverage from the kernel closure. Four optional PATL node
+  sections (`EMPR/EMPQ/EMPP/EMPX`, `required:false`) plus `manifest.validation` and shard `emp`
+  records; the manifest written minified (115 KB against the 122,880 B first-frame budget — it
+  had 1,371 B of headroom before). The unchanged client rendered the new bin 51/51. Invariants:
+  sections travel together, bedrock rows role-free, a band position implies a band role,
+  OWN_MISS implies NEGATED, the roles histogram equals the manifest block; `decl names unique`
+  now names its duplicates.
+- **C2 — plumbing.** `atlas.hasEmpirical`, the one hiding predicate; a fourth node texture
+  `u_aux2`; LUT 64 → 96 (three declarations, zero `u_lut[64]` left); slots 64–75; six galaxy and
+  seven blueprint tokens (`--atlas-emp-*`), one sea-green hue stepping toward the stage, no
+  green.
+- **C3 — the marks.** Cut out of a plain disc or square's fill (so they read on any fill colour
+  and both stages): a reticle for a cited datum record, a slit with the bead at the datum's true
+  band position for a prediction proved inside its band, a shortened slit with the bead beyond
+  the binding end for a claim proved outside one, two slits for a derived lock. Every honesty
+  special glyph outranks a mark; marks fade in above 5–6 px; a selected leaf carrying one rises
+  to a 6.5 px floor. `markForNode` in `ui/legend.js` mirrors the shader branch and both sides
+  point at each other. An always-on legend group with isolating rows (mode 4, through points,
+  hulls and labels), a third tooltip line from the bin alone, continent stat lines, the `MARGIN`
+  title-block row (the median approach margin in decades — the distribution is the headline,
+  never a pass count) appended *after* `REV`, general note 7.
+- **C4 — the empirical lens.** `?lens=empirical`: one hue on the discrimination class
+  (bright = the test could have failed; grey-green = could not have failed by construction);
+  verdict colours ride only beside a mark (purple outside, red only for the project's own miss
+  with a proved negation behind it, grey mutant); triangles for records built from several
+  measurements; the legend swaps to an accuracy group with the count-free caveat; an atlas
+  without the layer coerces the lens back to honesty and says so. The default lens stays honesty.
+- **C5 — "Touches the world".** The inspect panel's new section: the band-dot picture
+  (`ui/banddot.js`, a DOM port of the SPA's `vzBandDotSvg`), the Lean bound text, the exact
+  datum as a fraction with value ± σ, the verdict icon+word only beside its fact, the approach
+  margin in decades and its class word, the slack, the binding side, the instance a claim was
+  inherited from, the lock, docstring markers quoted, a PLG analogy with confidence and "where
+  this breaks", a provenance stamp of the three report timestamps; the mark twin in the header.
+- **C6 — the evidence flood.** Selecting a cited datum runs the pulse *outward* through
+  everything that leans on it (`u_pulseDir`, the flood colour), the status line says what it
+  reaches, the title block reads `REACH n`.
+- **C8 — the Book's validation ledger.** the continent the manifest names (by slug, never an index) carries, under its schedule table, a how-to-read paragraph (the five-part scaffold as an arrow-and-target analogy, confidence 80, breaks stated), a per-file table `DATA · IN · OUT · LOCKS · NEGATED · TIGHTEST` computed from `EMPR/EMPQ` over `[MOFF[m], MOFF[m+1])` with the tightest margin filled from the shard (74 file rows, 63 with a margin), a per-domain table from `manifest.validation.domains` (7 domains; particle physics the widest at a 2.6-decade median, cosmology the tightest at 0.18), and the seven proved misses and rejected mutants each quoted from its docstring's first sentence. Harness 4c asserts all of it and the fixture asserts no chapter carries a ledger; 4e adds the band-2 picture of a selected prediction.
+- **C9 — the Empirical Anchor route and a ninth callout letter.** `NAMED_PATHWAYS` gains `empirical-anchor` — measurement → consistency → falsifiability → the Josephson, Bell and fundamental-constants tests → the information-thermodynamic triangle → the Hawking area theorem → the empirical capstone → the capstone → the awareness test (11 stops, 0 dropped; graph-audit "9 curated pathways match"); the callout budget rises 8 → 9 and letter **I** lands in `PhysProof.Validation` — the plan had measured that with eight letters the validation candidate lost a rank-2.0 tie. README and DASHBOARD-GUIDE read A–I.
+- **C10 — vocabulary and docs.** three glossary entries — `empirical-lens`, `band-dot`, `evidence-flood` — in the PLAIN convention with a Session 888 changelog card; fourteen ids added to the atlas gloss whitelist (36 baked excerpts, fail-loud); rollovers on the marks group, the accuracy group, note 7, the inspect section head and the ledger column heads; the atlas README's empirical-layer bullet and runtime-object lines, a DASHBOARD-GUIDE paragraph, three DASHBOARD-GLOSSARY mirrors, a VALIDATION-AS-PROOF pointer; `validationPapers` and the derived-report modal link to `/atlas?lens=empirical`. Also C10b: a stale flood status line clears when focus leaves the datum (seen in the band-2 screenshot). Gates: glossary-coverage clean (531 entries, 52 UI refs), doc-freshness clean, glossary-semantic unchanged (115 pre-existing advisory findings).
+
+**Four honesty catches — none found by reading code.**
+
+1. The C3 harness's first hover landed on `consistentWith_Icc_iff`, a framework lemma wearing a
+   band-dot: the slack scanner had found a containment *site* with no band it could measure
+   (klass null) and the pipeline had handed it the prediction role. A mark without a measured
+   fact is a verdict without evidence. Fix (C1b): an unscored claim earns no band role —
+   predictions 493 → 484, framework 24 → 30, predictions with klass 0: 9 → 0.
+2. The empirical legend counted 2 own predictions proved outside their band while
+   `manifest.verdict.ownMiss` said 4: the pipeline had stamped OWN_MISS on the two planted
+   mutants whose YAML row says `pass:false`. A planted error is a rejected mutant, not the
+   project's own miss. Fix (C1c): OWN_MISS excludes `MutationTest.lean`; ownMiss 2, mutant 5, and
+   legend, manifest and Book agree.
+3. The kernel closure says **0** axioms sit under any datum-bearing validation theorem; the
+   file-level `.axiom-dependency-matrix.json` says **63**. All 63 are import-level edges — the
+   s270 phantom-edge class, measured at 100 % for this set. The atlas ships the closure figure
+   and reports the disagreement (`report.validation.axiomCoverage`). Whether "axiom-free" here
+   is a virtue or a symptom — validation arithmetic that touches nothing deep — is an open
+   question below.
+4. 15 `@experiment` YAML rows disagree with the Lean literal they describe (`yamlDrift`, with a
+   1e-3 relative tolerance so decimal roundings are not drift): the glueball masses quote a 2006
+   lattice edition in Lean and a 1999 one in YAML; electron, neutron and proton masses are
+   CODATA-2022 in Lean and PDG-2024 in YAML, with σ 60× apart for the electron. Reported, not
+   rewritten — those YAML blocks live in `.lean` docstrings, outside this seat's file set.
+
+Also measured: the join ceiling is 229/235 experiments because six rows name theory-side
+constants (`massGap_2D_SUN : ℝ`, `betaCoefficient_SUN : ℝ`, `langNet*Effect : ℚ`), each carried
+with its reason in `unjoinedRows`; seven unjoined slack claims are anonymous `example` blocks
+(no declaration node exists — the s826 wall).
+
+**What worked / what didn't.** The per-commit pair of render runs (real data + the EMP-free
+fixture) was the gate that mattered: the fixture asserted the absent path at every step, and
+three pre-existing fixture failures (no permanent sorry, frontier 0, `focusRegion(7)` on two
+regions) became data-conditional softenings so that run is now a true gate. Two peer-caused
+interruptions cost minutes, not hours: an untracked `WilsonGibbsMeasure.lean` re-declaring
+`wilsonAction` tripped the atlas's `decl names unique` invariant (the index globs untracked
+files), and the reform seat's `make end` would have swept my in-flight C6 files — both resolved
+by messages, pathspec-scoped commits and a short hold, exactly the s851 two-seats discipline.
+The fish shell ate a `$C1` pathspec variable once (nothing was staged — fish keeps a string with
+spaces as one word); explicit paths thereafter.
+
+**Difficulty calibration.** Plan: ~12–15 h single seat for C1–C11. Actual: C1–C6 in ~3 h
+including the two holds; the pacing item was the ~6-minute render cycle per commit, not the
+authoring. C8–C10 took another ~1.5 h, the same pacing. The estimate's error was the render cycle's share, not the authoring's; the plan's 1.7 k-line size estimate was close (the diffs sum to ~2.1 k including the harness).
+
+**Literature.** Nothing new cited; the design rhymes with the SPA's own `vzBandDotSvg` verdict
+chart and the `/falsifiers` verdict pills, and the discrimination classes are
+`docs/RIGOR-DETECTORS.md`'s approach-margin vocabulary drawn rather than tabulated.
+
+<!-- plg: conf=74 -->
+**In plain language.** The atlas was a map that showed the terrain (what each statement is) and
+how honestly each road was built. This seat added a third annotation: a small symbol cut into
+each town saying whether it was ever surveyed against the ground — a crosshair for a survey
+record, a slit with a bead for a prediction that landed inside its target, a bead past the slit
+for one that missed and said so, two slits for a bound the library computed itself — plus a
+switch that recolours the map by how small each target was, and a ripple that runs outward from
+any survey record through everything that depends on it. Twice this evening a symbol sat on a
+town that had never been surveyed, and the map itself, not the mapmaker, said so.
+*Analogy confidence 74/100.* **Breaks down where:** a map symbol is static, while the atlas mark
+carries a measured band position and a verdict bit; and "surveyed against the ground" flatters
+what a containment proof is — the ground here is a number copied from a paper, and the kernel
+checks arithmetic against the copy, never the copy against the world.
+
+**How this connects to the mass gap.** Not directly. The validation continent's datum-bearing
+theorems lean on no axiom at all (catch 3); the mass-gap road's statements lean on many. The
+third channel makes that asymmetry visible on one drawing: the experiments are kernel-pure and
+shallow, the summit is deep and assumption-laden, and no datum reaches the summit.
+
+**What should happen next.** (1) The 15 YAML drifts are a housekeeping item for a seat that owns
+the `Validation/**` docstrings — each is a one-line edit with the Lean literal as the source of
+truth. (2) The `decl-index` text scanner's namespace tracking on unbuilt files (the
+`wilsonAction` reading) deserves a look if it recurs. (3) The reserved LUT slots 76–95 are the
+room for the s888 warrant-empty / inhabitation-only STATUS re-layout the reform seat's D3 asks
+for. (4) C7 — the band-dot dimension annotation with the strictly gated settle — was cut; the
+static twin in the inspect panel carries the picture, the animation can come later.
+(5) Time-lapse by publication year and a `moduleRefs`→shard budget lever remain v2 candidates.
+
+**Open questions.** Is "0 axioms under any datum" a virtue (the experiments are honest
+arithmetic) or a symptom (they never touch the physics that needs the axioms)? Both readings are
+consistent with the drawing; the drawing now makes the question askable.
+
+**Files modified (this seat).** `scripts/atlas_format.py`, `scripts/build-proof-atlas.py`, `scripts/graph-audit.py`, `scripts/atlas-gloss-gen.mjs`, `tests/atlas-format-roundtrip.mjs`, `tests/atlas-render.mjs`, `dashboard/src/atlas/{data/format.js, data/loader.js, gl/textures.js, gl/points.js, gl/hulls.js, gl/renderer.js, palette.js, state.js, labels.js, main.js, shell.js, README.md, ui/legend.js, ui/margin.js, ui/guide.js, ui/inspect.js, ui/banddot.js (new), ui/book.js, ui/callouts.js, data/gloss.gen.js}`, `dashboard/src/styles/theme.js`, `dashboard/src/html/client-app.js` (NAMED_PATHWAYS + two links), `dashboard/src/html/glossary.js`, `docs/{DASHBOARD-GUIDE, DASHBOARD-GLOSSARY, VALIDATION-AS-PROOF}.md`, `JOURNAL/session-888-atlas.svg` + `.mobile.svg`, `heartbeats.md` (623), memory `project_atlas_empirical_layer.md`. No `.lean` file, no count prose, no `.sorry-db`.

@@ -205,6 +205,24 @@ Computed from the atlas dependency graph: not itself kernel-pure, all direct dep
 
 Toggled with the Stage button or `?stage=blueprint`. Only the palette and chrome change; every colour still traces to the honest-count and trust data, and the DWG number is the content hash of the published payload.
 
+### empirical lens (atlas) {#empirical-lens}
+
+**In plain terms.** Every validation statement is an arrow shot at a cited measurement; the empirical lens recolours the atlas by how big the target was — bright sea-green where the test could genuinely have failed, dim where the band had decades of room, grey-green where it could not have failed by construction; purple for a claim proved outside a band, red for the project’s own prediction proved outside its band, grey for a planted error caught. Where this breaks: a dim dot passed with room to spare — read the decades, not the tick.
+
+`?lens=empirical`, offered only when the payload carries the layer. The ramp is the approach margin class from `detect-empirical-slack.py`, joined by line-in-range at build time; by-construction classes never sit on it; verdict colours ride only beside a mark and a word.
+
+### band-dot (atlas mark) {#band-dot}
+
+**In plain terms.** The mark cut out of a dot that says how the statement touches the world: a slit (the declared band) with a bead (where the cited measurement fell). Bead inside the slit — a prediction proved inside its band; bead beyond a short slit — proved outside it. Siblings: the reticle (a cited datum record) and the lock, two slits (a derived cross-reference). Where this breaks: the bead is exact, the slit is not to scale — the room a band had is a number in the inspect panel.
+
+Drawn by the point shader as a cut-out, only inside plain discs and squares (every honesty shape outranks it), above a few pixels of radius; the bead position comes from the Lean literal, never the hand-authored benchmark row; one shared table (`markForNode`) feeds the map, the legend and the inspect header.
+
+### evidence flood (atlas) {#evidence-flood}
+
+**In plain terms.** Drop a stone in a pond: select a cited datum and a wavefront runs outward through every statement that leans on it, one ring per step of reasoning, while the status line says how many statements in how many files it reaches — the mirror image of the usual inward pulse from a theorem to its bedrock. Where this breaks: “reaches” means a dependency path exists, never that those statements are about the datum.
+
+The ancestry pulse with a direction sign and the flood colour; the title block’s `MARGIN` row reads `REACH` while a datum is selected; reduced motion lights the mask at once.
+
 ### Proof Atlas {#proof-atlas}
 
 **In plain terms.** The whole library drawn as a sun: the bright core is the mathematics the project takes as given (Mathlib and Lean's core), every dot outside is one PhysProof statement, distance from the centre is how many steps of reasoning stand under it, and colour is how honestly it was earned. Zoom in and continents become chapters become single statements.

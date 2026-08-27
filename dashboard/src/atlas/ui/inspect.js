@@ -294,6 +294,7 @@ export function createInspect(root, atlas, opts) {
   // count-free; a verdict word appears only beside the fact that earns it.
   function touchesTheWorld(i, role, nd, markShape) {
     const s = sec('Touches the world');
+    { const h4 = s.querySelector('h4'); if (h4) gloss(h4, 'validation-as-proof'); }
     const q = S.EMPQ[i], x = S.EMPX[i];
     const roleName = EMP_ROLE_NAMES[role] || 'none';
     const em = nd && nd.emp ? nd.emp : null;

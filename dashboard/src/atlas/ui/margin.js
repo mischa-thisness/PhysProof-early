@@ -110,7 +110,7 @@ export function createMargin(els, atlas, opts) {
     // one curated glossable phrase per note where a term has a glossary
     // entry (explicit pairs, never auto-linking); the split is on the FIRST
     // occurrence so authoring stays plain strings
-    const NOTE_TERMS = [['bedrock', 'bedrock'], ['continents', 'atlas-continent'], ['honestly', 'honest-count'], ['lean on it', 'fan-in'], ['measured depth', 'dependency-depth'], ['axiom census', 'honest-count']];
+    const NOTE_TERMS = [['bedrock', 'bedrock'], ['continents', 'atlas-continent'], ['honestly', 'honest-count'], ['lean on it', 'fan-in'], ['measured depth', 'dependency-depth'], ['axiom census', 'honest-count'], ['band-dot', 'band-dot']];
     const notes = validation ? GENERAL_NOTES.concat([NOTE_EMPIRICAL]) : GENERAL_NOTES;
     notes.forEach((n, k) => {
       const li = document.createElement('li');

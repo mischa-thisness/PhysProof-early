@@ -260,7 +260,8 @@ export function createLegend(el, atlas, opts) {
     if (empLens) {
       // Empirical lens: colour is accuracy and verdict, so the honesty rows would describe colours
       // that are not on screen — the key swaps groups (as the Kind lens does)
-      const gE = document.createElement('div'); gE.className = 'a-leg-group'; gE.textContent = 'What each colour means (accuracy)';
+      const gE = document.createElement('div'); gE.className = 'a-leg-group';
+      gE.innerHTML = 'What each colour means (<a href="/glossary#empirical-lens" data-gloss="empirical-lens" class="a-glossable" target="_blank" rel="noopener">accuracy</a>)';
       body.appendChild(gE);
       const emp = pal.css.emp || {};
       const ramp = emp.klass || [];
@@ -313,7 +314,8 @@ export function createLegend(el, atlas, opts) {
 
     // ---- the third channel: how a statement touches the world (only when the bin carries it)
     if (hasEmp) {
-      const gM = document.createElement('div'); gM.className = 'a-leg-group'; gM.textContent = 'How it touches the world (the marks)';
+      const gM = document.createElement('div'); gM.className = 'a-leg-group';
+      gM.innerHTML = 'How it touches the world (<a href="/glossary#band-dot" data-gloss="band-dot" class="a-glossable" target="_blank" rel="noopener">the marks</a>)';
       body.appendChild(gM);
       for (const mr of MARK_ROWS) {
         const b = row(4, mr.grp, mr.shape, pal.css.text2, mr.label, MARK_WORD[mr.shape], markCount[mr.grp] || 0);
@@ -340,7 +342,7 @@ export function createLegend(el, atlas, opts) {
     sz.innerHTML = 'Bigger = more statements lean on it (<a href="/glossary#fan-in" data-gloss="fan-in" class="a-glossable" target="_blank" rel="noopener">fan-in</a>), never importance. Distance from the centre = <a href="/glossary#dependency-depth" data-gloss="dependency-depth" class="a-glossable" target="_blank" rel="noopener">steps of reasoning</a> above the <a href="/glossary#bedrock" data-gloss="bedrock" class="a-glossable" target="_blank" rel="noopener">bedrock</a>.';
     body.appendChild(sz);
     const foot = document.createElement('div'); foot.className = 'a-leg-foot';
-    foot.innerHTML = censusFooter() + ' · <a href="/glossary#proof-atlas" data-gloss="proof-atlas" class="a-glossable" target="_blank" rel="noopener">glossary</a> · <a href="/glossary#kernel-pure" data-gloss="kernel-pure" class="a-glossable" target="_blank" rel="noopener">kernel-pure</a> · <a href="/glossary#axiom-closure" data-gloss="axiom-closure" class="a-glossable" target="_blank" rel="noopener">axiom closure</a> · <a href="/glossary#honest-count" data-gloss="honest-count" class="a-glossable" target="_blank" rel="noopener">honest count</a> · <a href="/glossary#trust-level" data-gloss="trust-level" class="a-glossable" target="_blank" rel="noopener">trust levels</a> · <a href="/glossary#atlas-frontier" data-gloss="atlas-frontier" class="a-glossable" target="_blank" rel="noopener">frontier</a> · <a href="/glossary#blueprint-stage" data-gloss="blueprint-stage" class="a-glossable" target="_blank" rel="noopener">blueprint stage</a>';
+    foot.innerHTML = censusFooter() + ' · <a href="/glossary#proof-atlas" data-gloss="proof-atlas" class="a-glossable" target="_blank" rel="noopener">glossary</a> · <a href="/glossary#kernel-pure" data-gloss="kernel-pure" class="a-glossable" target="_blank" rel="noopener">kernel-pure</a> · <a href="/glossary#axiom-closure" data-gloss="axiom-closure" class="a-glossable" target="_blank" rel="noopener">axiom closure</a> · <a href="/glossary#honest-count" data-gloss="honest-count" class="a-glossable" target="_blank" rel="noopener">honest count</a> · <a href="/glossary#trust-level" data-gloss="trust-level" class="a-glossable" target="_blank" rel="noopener">trust levels</a> · <a href="/glossary#atlas-frontier" data-gloss="atlas-frontier" class="a-glossable" target="_blank" rel="noopener">frontier</a> · <a href="/glossary#blueprint-stage" data-gloss="blueprint-stage" class="a-glossable" target="_blank" rel="noopener">blueprint stage</a>' + (hasEmp ? ' · <a href="/glossary#testable-prediction" data-gloss="testable-prediction" class="a-glossable" target="_blank" rel="noopener">testable prediction</a> · <a href="/glossary#falsifier" data-gloss="falsifier" class="a-glossable" target="_blank" rel="noopener">falsifier</a> · <a href="/glossary#evidence-flood" data-gloss="evidence-flood" class="a-glossable" target="_blank" rel="noopener">evidence flood</a>' : '');
     body.appendChild(foot);
     el.append(head, body);
   }

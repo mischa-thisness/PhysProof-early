@@ -2110,6 +2110,7 @@ function validationPapers(leanModule, domain, sourceFile) {
   if (hay.indexOf('awareness') >= 0) add('/awareness', 'Awareness paper');
   if (hay.indexOf('riemann') >= 0 || hay.indexOf('berry') >= 0) add('/riemann', 'Riemann paper');
   add('/validation-as-proof', 'Validation-as-Proof');
+  add('/atlas?lens=empirical', 'Empirical lens (atlas)');
   return out;
 }
 
@@ -2903,6 +2904,7 @@ function renderDerivedModal() {
   html += '<div class="vz-sec"><div class="mreport-section-title">Related metrics</div><div class="mreport-related">';
   html += '<button class="mreport-related-chip" onclick="closeModal(&apos;derived-modal&apos;); showStatTip(&apos;validation&apos;)">Empirical validation</button>';
   html += '<button class="mreport-related-chip" onclick="closeModal(&apos;derived-modal&apos;); showStatTip(&apos;proof-kind&apos;)">Honest proofs</button>';
+  html += '<a class="mreport-related-chip" href="/atlas?lens=empirical" target="_blank" rel="noopener" style="text-decoration:none">Empirical lens (atlas) &#8599;</a>';
   html += '</div></div>';
   html += '<div class="vz-sec"><div class="mreport-section-title">References</div><div class="mreport-refs">';
   html += '<div><code>META/derive-all-validation-physics-roadmap-2026-06-18.md</code> <span style="color:var(--text3)">&middot; the campaign roadmap + per-pass log</span></div>';

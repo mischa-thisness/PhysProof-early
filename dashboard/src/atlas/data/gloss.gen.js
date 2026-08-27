@@ -90,5 +90,61 @@ export const GLOSS = {
  "honesty-self-test": {
   "t": "honesty self-test",
   "p": "Imagine a building full of smoke detectors that guard against fraud, and once a month you walk around lighting a controlled match under each one to confirm it still shrieks. The honesty self-test plants a corpus of known fakes — a vacuous proof, a circular axiom discharge, an exfalso dodge — and checks that every honest-count detector still flags exactly…"
+ },
+ "testable-prediction": {
+  "t": "TestablePrediction",
+  "p": "Imagine a courtroom where an experimental measurement is the witness and the theory is the charge: instead of just letting the witness testify, you bundle the measured value with its error bars, the theoretical bound it must fit inside, and a sealed proof that the error interval really lies within that bound — checked not by a human but by Lean's kernel. A…"
+ },
+ "falsifier": {
+  "t": "Falsifier / falsifies",
+  "p": "Think of a tightrope walker who has loudly promised to stay inside a painted safety zone on the wire. The moment a photo shows even one foot outside the lines, the promise is broken — no further argument needed, the claim is dead. A falsifier is exactly that snapshot turned into logic: if a theory says \"the measured value must land in this range\" and the…"
+ },
+ "falsifiability": {
+  "t": "Falsifiability / Popper",
+  "p": "Popper's test is the scientific version of sticking your neck out: a claim only counts as science if you can name, in advance, an observation that would kill it. \"All swans are white\" is brave — one black swan ends it — while \"undetectable fairies exist\" is hollow because nothing could ever count against it. PhysProof bakes this into the structure rather…"
+ },
+ "sigma-significance": {
+  "t": "Standard deviation / sigma ($\\\\sigma$) significance",
+  "p": "Picture a dartboard where most throws cluster near the bull's-eye and land farther out ever more rarely — sigma is the typical radius of that scatter, one standard deviation of wobble. A result sitting n sigma from where you expected is measured in these wobble-widths, and because the bell curve's tail thins out steeply, the odds of a big n by pure luck…"
+ },
+ "precision-ladder": {
+  "t": "Precision ladder",
+  "p": "Line up every measurement the library touches on a single ruler where each tick to the right means ten times more precise — one more decimal place pinned down. A rough order-of-magnitude bound (does the graviton weigh less than X?) sits at the far left; the hydrogen 1s–2s transition and the gravitational-wave speed ratio, verified to parts in 10¹⁵, sit at…"
+ },
+ "experimental-tension": {
+  "t": "Experimental tension (disjoint intervals)",
+  "p": "This is the unhappy mirror image of overlap: two error bars that simply refuse to touch, with a clear gap between one bar's top and the other's bottom. No single value can sit inside both, so the two measurements cannot both be right — either an experiment slipped up, or genuinely new physics is hiding in the gap. The lemma no_common_value_of_disjoint…"
+ },
+ "measurement-struct": {
+  "t": "Measurement (with uncertainty)",
+  "p": "A real measurement is never a bare number — it is a number wearing an error bar, like $2.42 \\\\pm 0.20$, plus a paper trail saying who took it and when. PhysProof packs all of that into one tidy parcel: a central value, an uncertainty, the physical dimension, and citation tags (experiment, DOI, year). Crucially the numbers are kept rational, because no…"
+ },
+ "tetrahedron": {
+  "t": "Tetrahedron",
+  "p": "Picture three surveyors who each measured the same mountain from a different theoretical hillside — that shared peak is the Triangle. The Tetrahedron adds a fourth surveyor standing on entirely different ground: not another theoretical viewpoint, but a real instrument planted in the field — an empirical or calibration anchor that ties the three abstract…"
+ },
+ "a4-empirical-coupling": {
+  "t": "A4 empirical coupling / anchoring",
+  "p": "Imagine a brilliant theorist who can spin out beautiful, self-consistent stories all day  A4 is the lab bench that checks whether any of it is actually true. The system's computed numbers must land within a tolerance band of real measured constants from PDG 2024 and CODATA 2022, the way a dart must land inside the scoring ring. Most of the nine checks are…"
+ },
+ "mutation-testing": {
+  "t": "mutation testing",
+  "p": "To trust a metal detector at the airport you don't just watch innocent passengers walk through cleanly — you slip a known knife into a bag and confirm it buzzes. Mutation testing does the same to the validation framework: it deliberately corrupts a measurement (shifting a mass by 10 GeV, transposing digits, or fumbling the units to a 100 GeV Z against the…"
+ },
+ "validation-as-proof": {
+  "t": "Validation as proof",
+  "p": "In most software a passing test only says \"the code ran the way I expected today.\" Here a benchmark is more like a notarized contract with nature: a kernel-checked theorem stating that a real measurement sits inside a formal bound, stamped with the falsifier that would tear it up. Because each one is a genuine claim about the physical world rather than…"
+ },
+ "empirical-lens": {
+  "t": "empirical lens (atlas)",
+  "p": "Think of every validation statement as an arrow shot at a cited measurement. The empirical lens recolours the Proof Atlas by how big the target was: one sea-green, bright where the target was small and the arrow could have missed (the test could genuinely have failed), dim where the target was a barn door (decades of room), grey-green where the statement…"
+ },
+ "band-dot": {
+  "t": "band-dot (atlas mark)",
+  "p": "The small mark cut out of a dot on the Proof Atlas that says how the statement touches the world. A band-dot is a slit with a bead in it: the slit is the band the theorem declared it must land in, the bead is where the cited measurement actually fell — a bead inside the slit is a prediction proved inside its band, a bead beyond a short slit is a claim…"
+ },
+ "evidence-flood": {
+  "t": "evidence flood (atlas)",
+  "p": "Drop a stone in a pond and watch the rings spread. Select a cited datum on the Proof Atlas and the same happens outward: a wavefront runs from the measurement through every statement that leans on it, one ring per step of reasoning, and the status line says how many statements in how many files the datum reaches. It is the mirror image of the usual…"
  }
 };

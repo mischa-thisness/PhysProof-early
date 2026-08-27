@@ -487,6 +487,7 @@ function boot() {
     function clearSelection(opts) {
       sel = { kind: null, idx: -1 }; selNeighbours = [];
       setMask(null); renderer.setSelection(-1); renderer.setPulse(0); margin.setReach(null);
+      if (els.status && / reaches \d+ statements in /.test(els.status.textContent || '')) setStatus('');
       inspect.close();
       crumbs([{ text: 'Atlas', fn: () => fit() }]);
       if (!(opts && opts.keepURL)) store.set({ focus: null });
@@ -525,7 +526,12 @@ function boot() {
         const mods = modulesTouched(atlas, bfs.mask).size;
         margin.setReach(bfs.count - 1);
         setStatus(atlas.name(i) + ' reaches ' + (bfs.count - 1) + ' statements in ' + mods + ' files');
-      } else if (!bedrock) { pulse(i); margin.setReach(null); } else { renderer.setPulse(0); margin.setReach(null); }
+      } else {
+        if (!bedrock) pulse(i); else renderer.setPulse(0);
+        margin.setReach(null);
+        // a flood's "reaches N statements" line belongs to the datum that was selected, not to this node
+        if (els.status && / reaches \d+ statements in /.test(els.status.textContent || '')) setStatus('');
+      }
       const stName = STATUS_NAMES[S.STAT[i]];
       say((bedrock ? 'Bedrock constant ' : 'Statement ') + atlas.name(i) + ': ' + (STATUS_PLAIN[stName] || stName) + '. ' + (bedrock ? bfs.count - 1 + ' statements rest on it.' : 'Rests on ' + (bfs.count - 1) + ' statements and constants, ' + bfs.maxDepth + ' levels deep.'));
       if (opts.fromClick && window.innerWidth <= 599) { togglePanel('guide', false); togglePanel('legend', false); }

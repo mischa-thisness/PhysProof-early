@@ -162,8 +162,8 @@ export function createBook(el, atlas, opts) {
     const wrap = document.createElement('div'); wrap.className = 'a-bk-tablewrap';
     const table = document.createElement('table'); table.className = 'a-bk-sched a-bk-ledger';
     const thead = document.createElement('thead'); const hr = document.createElement('tr');
-    for (const [txt, title] of [['FILE', 'the Lean source file'], ['DATA', 'cited datum records: Measurement literals joined to a benchmark row'], ['IN', 'claims proved inside their declared band'], ['OUT', 'claims proved outside a band: falsifiers that fired, honest misses, rejected mutants'], ['LOCKS', 'theorems named _matches_derived: the bound is a kernel computation in this library'], ['NEGATED', 'statements carrying a negated claim'], ['TIGHTEST', 'the smallest approach margin in the file, in decades of room (by-construction classes excluded)']]) {
-      const th = document.createElement('th'); th.textContent = txt; th.title = title; hr.appendChild(th);
+    for (const [txt, title, gid] of [['FILE', 'the Lean source file', null], ['DATA', 'cited datum records: Measurement literals joined to a benchmark row', 'measurement-struct'], ['IN', 'claims proved inside their declared band', 'testable-prediction'], ['OUT', 'claims proved outside a band: falsifiers that fired, honest misses, rejected mutants', 'falsifier'], ['LOCKS', 'theorems named _matches_derived: the bound is a kernel computation in this library', null], ['NEGATED', 'statements carrying a negated claim', null], ['TIGHTEST', 'the smallest approach margin in the file, in decades of room (by-construction classes excluded)', 'experimental-tension']]) {
+      const th = document.createElement('th'); th.textContent = txt; th.title = title; if (gid) glossTerm(th, gid); hr.appendChild(th);
     }
     thead.appendChild(hr); table.appendChild(thead);
     const tbody = document.createElement('tbody');
@@ -214,6 +214,7 @@ export function createBook(el, atlas, opts) {
     for (let i = 0; i < atlas.nDecl; i++) { if (S2.REGN[i] !== r) continue; const q = S2.EMPQ[i]; if ((q & EMPQ.OWN_MISS) || S2.EMPR[i] === EMP_ROLE.mutant_rejected) misses.push(i); }
     const mh = document.createElement('p'); mh.className = 'a-bk-dim';
     mh.textContent = misses.length ? 'Kept on the books — proved misses and planted errors, each with what the source says about it:' : 'No proved miss and no rejected mutant in this continent.';
+    if (misses.length) glossTerm(mh, 'mutation-testing');
     frag.appendChild(mh);
     const ml = document.createElement('ul'); ml.className = 'a-bk-ledger-fail a-list';
     const missLis = [];

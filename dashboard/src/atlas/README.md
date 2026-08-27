@@ -41,6 +41,8 @@ atlas = {
   polar(i) -> [r, theta],   // world units / radians (from POLR)
   sunXY(i) -> [x, y], strataXY(i) -> [x, y],   // strata: x = (theta/(2 pi) - 0.5) * 2 * R_MAX, y = -r (see below)
   detail(regionIdx) -> Promise<shard>,          // lazy, memoised, hash-checked
+  validation,               // manifest.validation (the empirical layer's summary) or null
+  hasEmpirical,             // ONE predicate: EMPR/EMPQ/EMPP/EMPX all present AND manifest.validation
   world: {R_MAX, R_CORE, R_PLATES, R_MIN}, ring: Float32Array,
 }
 ```
@@ -147,9 +149,26 @@ The atlas annotates itself rather than answering questions on demand:
   not exist yet are drawn as dashed hidden-line ghosts rather than dropped.
 * `graph/traverse.computeFrontier` — leanblueprint's `can_prove`: not yet proved
   from the bedrock, but every prerequisite already is.
+* **The empirical layer (s888)** — a THIRD channel: how each statement touches
+  the world. Four optional PATL node sections (`EMPR` role, `EMPQ` klass|bits,
+  `EMPP` bead position, `EMPX` honesty bits) ride in a fourth node texture
+  (`u_aux2`); `atlas.hasEmpirical` is the one hiding predicate. Interior marks
+  are cut out of plain discs/squares (reticle = cited datum record, band-dot =
+  prediction proved inside its band with the bead at the datum's true position,
+  bead beyond a short slit = proved outside, two slits = `_matches_derived`
+  lock; `markForNode` in `ui/legend.js` mirrors the VS branch). The empirical
+  lens (`?lens=empirical`, LENS_ID 5) colours accuracy (the discrimination ramp
+  on LUT 72–75) and verdict (purple outside, red own miss, grey mutant); the
+  evidence flood (`setPulse(t0, -1)`) runs the pulse OUTWARD from a selected
+  datum; the inspect panel's "Touches the world" section and `ui/banddot.js`
+  draw the exact band/datum picture from the shard `emp` record; the Book's
+  validation chapter carries a ledger; the title block gains `MARGIN`/`REACH`
+  and a seventh general note. Every figure is computed by
+  `scripts/build-proof-atlas.py` (stage 7b) from the benchmark, the slack
+  report and the kernel closure — no authored count anywhere.
 
 **Every manifest field this layer reads is optional.** `callouts`, `revisions`,
-`moduleDescs`, `moduleRefs`, `pathways` and `regions[].chapter` are absent in a
+`moduleDescs`, `moduleRefs`, `pathways`, `validation` and `regions[].chapter` are absent in a
 manifest built before them; each feature must render nothing at all rather than
 throw, and `tests/atlas-render.mjs` asserts both directions.
 
@@ -190,7 +209,13 @@ when the manifest carries them, silently absent when it does not), and
 pixels, not from a CSS variable). Then it relaunches with `--disable-webgl
 --disable-3d-apis` to assert the DOM fallback. Screenshots `atlas-band0/1/2.png`,
 `atlas-galaxy-band0.png`, `atlas-blueprint-band0.png`, `atlas-strata.png`,
-`atlas-fallback.png` land in `--out` (default `.atlas-render-out/`).
+`atlas-fallback.png` land in `--out` (default `.atlas-render-out/`). The
+empirical layer adds present/absent twins for every surface (the layer is on
+exactly when the manifest carries `validation`; legend mark rows equal the
+manifest roles; `MARGIN` after `REV`; note 7; the 3-line tooltip; known-node
+inspects by NAME; the accuracy legend, flood and `REACH` under
+`?lens=empirical`; the Book ledger) and `atlas-empirical-*.png` screenshots;
+the 2-module fixture asserts the absent path and the lens coercion.
 
 **Environment trap (measured 2026-08-17).** A shell exporting
 `VK_LOADER_DRIVERS_SELECT=*nvidia*` makes the Vulkan loader skip Chrome's
