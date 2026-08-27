@@ -1,10 +1,12 @@
 {
-  "generated": "2026-08-26T22:29:31.394975+00:00",
+  "generated": "2026-08-27T03:56:06.209586+00:00",
   "counts": {
-    "genuine": 577,
+    "genuine": 557,
     "specified": 21,
     "axiom_discharged": 79,
     "vacuous": 3,
+    "warrant_empty": 13,
+    "inhabitation_only": 7,
     "stale": 142,
     "stuck": 0,
     "ready": 0,
@@ -13,8 +15,34 @@
     "other": 26
   },
   "total_declarations": 855,
-  "honest_genuine_count": 577,
-  "headline_done": 677,
+  "honest_genuine_count": 557,
+  "headline_done": 657,
+  "warrant_empty_excluded": 13,
+  "inhabitation_only_excluded": 7,
+  "warrant_empty_detail": [
+    "cauchySeq_stepApprox_measurable",
+    "functionalCalculus_polynomial",
+    "ib_indep",
+    "integralBounded",
+    "integralBounded_adjoint",
+    "integralBounded_comp",
+    "integralBounded_indicatorBdd_in_domain",
+    "integralBounded_inner_diag_eq_integral",
+    "norm_integralBounded_le",
+    "spectralGenerator_extends",
+    "spectralGenerator_restriction",
+    "stepApprox_convergence",
+    "stones_theorem_forward"
+  ],
+  "inhabitation_only_detail": [
+    "Wightman_to_OS",
+    "bits_to_geometry_unconditional",
+    "geometry_to_gravity_unconditional",
+    "gravity_to_matter_unconditional",
+    "timeOrderedProduct_causal_factorization_unconditional",
+    "typeCheck_rm_simulable",
+    "yang_mills_continuum_limit_unconditional"
+  ],
   "stale_excluded": 142,
   "duplicate_entries_skipped": 0,
   "vacuous_detail": [
@@ -60,6 +88,8 @@
     "specified": "theorem in .conditional-form-report.json (proof projects hypotheses to conclusion)",
     "axiom_discharged": "proof body is a direct invocation of a project axiom",
     "vacuous": "exfalso-on-false-hypothesis or detect-vacuous True-conclusion pattern",
+    "warrant_empty": "transitive axiom closure contains a currently-declared kernel-refuted axiom (.refuted-axioms.json \u00d7 .axiom-closure-census.json; refutation artifacts excluded) \u2014 the proof form may be genuine, the warrant is void; excluded from the headline (s888, D3a)",
+    "inhabitation_only": "curated .inhabitation-only.json registry (s858 Bucket-C triage): constant witness AND statement admits no failing input \u2014 closes by inhabiting the type, not by establishing the content; excluded from the headline (s888, D3b / prop-2026-08-20-002)",
     "stale": "done entry whose declaration no longer exists as a proof in the tree (provenance vanished/missing/axiomatized) \u2014 excluded from the headline",
     "genuine": "default: proof does actual work (or at least typechecks without the above red flags)"
   }

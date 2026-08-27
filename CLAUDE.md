@@ -283,7 +283,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-26T16:29:38-06:00 -->
+<!-- Last updated: 2026-08-26T21:56:13-06:00 -->
 
 ## Current Project State
 
@@ -294,7 +294,7 @@ Build completed successfully.
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 33 (= open + permanent)
-- Done: 677 — 577 genuine · 79 axiom-discharged · 21 specified (conditional-form)
+- Done: 657 — 557 genuine · 79 axiom-discharged · 21 specified (conditional-form)
 - Done (historical): 819 — 142 excluded as stale: 115 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 7
@@ -316,16 +316,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       887 sessions
+       888 sessions
 
 ### Next Priority
-1. **If Mischa approves any of D1–D6** (`META/reform-package-2026-08-26.md`,
-   `prop-2026-08-26-001`): execute in package order; D2's flag flip is one
-   line and the measured effect is pre-verified.
-2. **Regardless of the package**: road-001 U2 (the prop-2026-08-12-009
-   predicate swap — approved since s826, the mechanism that reaches the
-   hypothesis-type carriers) is the next salvage unit; `make road-next` names
-   it. Then road-002 U1 (the −ε²·F statement-audit module).
-3. **R7 remainder** as listed in the package; R3-P1 (goal-state harness)
-   when a session wants it.
+1. **road-001 U3a** — the integralBounded statement audit + first
+   carrier, using `make statement-audit` (the session's own R2 tool);
+   split per the road note before touching the def level.
+2. **road-002 U6 preparation** — the edge factors need a second-order
+   exp expansion; U3's brick is the consumer-side algebra. When U6
+   lands, read pexp-888-01 (the audit-dichotomy downstream class).
+3. **road-003 U4b** only after the rectangular-loop geometry exists;
+   the `β > 0` positivity route is written in the unit.
+4. **D6 pilot** (4.32.2 bump) when a session wants housekeeping; the
 - …(truncated — see latest journal)

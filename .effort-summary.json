@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-26T22:28:58Z",
+  "generated_at": "2026-08-27T03:55:32Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -9,11 +9,11 @@
   },
   "counts": {
     "total_open": 8,
-    "total_attackable": 7,
+    "total_attackable": 2,
     "total_fatigued_blocker": 0,
     "total_permanent": 26,
     "red": 0,
-    "yellow": 7,
+    "yellow": 2,
     "green": 0,
     "zero_attempts": 0,
     "with_postmortem": 4
@@ -78,160 +78,6 @@
       ]
     },
     {
-      "name": "theorem Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2054,
-      "status": "open",
-      "difficulty": "very-hard",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 24,
-      "real_attempts": 23,
-      "distinct_families": 4,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 3,
-      "postmortem_written": true,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "verification": 1,
-        "decomposition": 3,
-        "brute": 19,
-        "direct": 1
-      },
-      "sessions_touched": [
-        655,
-        674,
-        711,
-        790,
-        826
-      ],
-      "unmet": [
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
-      "name": "theorem self_verification_chain",
-      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 562,
-      "status": "open",
-      "difficulty": "very-hard",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 24,
-      "real_attempts": 22,
-      "distinct_families": 4,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 3,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "verification": 2,
-        "brute": 19,
-        "decomposition": 2,
-        "direct": 1
-      },
-      "sessions_touched": [
-        649,
-        676,
-        711,
-        803
-      ],
-      "unmet": [
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
-      "name": "theorem uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 403,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [
-        "statement-bug"
-      ],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 25,
-      "real_attempts": 23,
-      "distinct_families": 4,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 4,
-      "postmortem_written": true,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 1,
-        "decomposition": 2,
-        "brute": 19,
-        "direct": 2,
-        "verification": 1
-      },
-      "sessions_touched": [
-        648,
-        675,
-        711,
-        795,
-        852,
-        856
-      ],
-      "unmet": [
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
-      "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 198,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [
-        "honest-unconditional",
-        "statement-bug"
-      ],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 27,
-      "real_attempts": 23,
-      "distinct_families": 4,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 3,
-      "postmortem_written": false,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 2,
-        "verification": 2,
-        "brute": 20,
-        "decomposition": 1,
-        "direct": 2
-      },
-      "sessions_touched": [
-        468,
-        469,
-        676,
-        708,
-        711,
-        797,
-        855,
-        856
-      ],
-      "unmet": [
-        "probes 0/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
       "name": "theorem horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "line": 1586,
@@ -274,51 +120,6 @@
       ],
       "unmet": [
         "probes 2/3",
-        "mathlib searches 0/1"
-      ]
-    },
-    {
-      "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 460,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 32,
-      "real_attempts": 27,
-      "distinct_families": 4,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 5,
-      "postmortem_written": true,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 2,
-        "verification": 3,
-        "brute": 21,
-        "decomposition": 3,
-        "direct": 3
-      },
-      "sessions_touched": [
-        468,
-        469,
-        606,
-        646,
-        649,
-        672,
-        709,
-        711,
-        791,
-        792,
-        793,
-        794,
-        799
-      ],
-      "unmet": [
-        "probes 0/3",
         "mathlib searches 0/1"
       ]
     },
@@ -1085,6 +886,190 @@
         469,
         679,
         705
+      ],
+      "unmet": []
+    },
+    {
+      "name": "theorem Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 2054,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [],
+      "class": "statement_finding",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 24,
+      "real_attempts": 23,
+      "distinct_families": 4,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 3,
+      "postmortem_written": true,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "verification": 1,
+        "decomposition": 3,
+        "brute": 19,
+        "direct": 1
+      },
+      "sessions_touched": [
+        655,
+        674,
+        711,
+        790,
+        826
+      ],
+      "unmet": []
+    },
+    {
+      "name": "theorem self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 562,
+      "status": "open",
+      "difficulty": "very-hard",
+      "tags": [],
+      "class": "statement_finding",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 24,
+      "real_attempts": 22,
+      "distinct_families": 4,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 3,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "verification": 2,
+        "brute": 19,
+        "decomposition": 2,
+        "direct": 1
+      },
+      "sessions_touched": [
+        649,
+        676,
+        711,
+        803
+      ],
+      "unmet": []
+    },
+    {
+      "name": "theorem uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 403,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [
+        "statement-bug"
+      ],
+      "class": "statement_finding",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 25,
+      "real_attempts": 23,
+      "distinct_families": 4,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 4,
+      "postmortem_written": true,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 1,
+        "decomposition": 2,
+        "brute": 19,
+        "direct": 2,
+        "verification": 1
+      },
+      "sessions_touched": [
+        648,
+        675,
+        711,
+        795,
+        852,
+        856
+      ],
+      "unmet": []
+    },
+    {
+      "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "line": 198,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [
+        "honest-unconditional",
+        "statement-bug"
+      ],
+      "class": "statement_finding",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 27,
+      "real_attempts": 23,
+      "distinct_families": 4,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 3,
+      "postmortem_written": false,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 2,
+        "verification": 2,
+        "brute": 20,
+        "decomposition": 1,
+        "direct": 2
+      },
+      "sessions_touched": [
+        468,
+        469,
+        676,
+        708,
+        711,
+        797,
+        855,
+        856
+      ],
+      "unmet": []
+    },
+    {
+      "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 460,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [],
+      "class": "statement_finding",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 32,
+      "real_attempts": 27,
+      "distinct_families": 4,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 5,
+      "postmortem_written": true,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 2,
+        "verification": 3,
+        "brute": 21,
+        "decomposition": 3,
+        "direct": 3
+      },
+      "sessions_touched": [
+        468,
+        469,
+        606,
+        646,
+        649,
+        672,
+        709,
+        711,
+        791,
+        792,
+        793,
+        794,
+        799
       ],
       "unmet": []
     }

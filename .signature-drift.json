@@ -1,7 +1,186 @@
 {
-  "generated": "2026-08-26T16:28:39.589327",
-  "previous_snapshot": "2026-08-24T13:30:05.552068",
-  "total_findings": 0,
-  "by_severity": {},
-  "findings": []
+  "generated": "2026-08-26T21:55:12.728680",
+  "previous_snapshot": "2026-08-26T19:44:32.011797",
+  "total_findings": 16,
+  "by_severity": {
+    "medium": 16
+  },
+  "findings": [
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration integralBounded_diagPVM_of_pointwise was removed",
+      "name": "integralBounded_diagPVM_of_pointwise",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean",
+      "line": 558,
+      "old_sig": "theorem integralBounded_diagPVM_of_pointwise (b : HilbertBasis \u03b9 \u2102 H) (lam : \u03b9 \u2192 \u211d) (f : \u211d \u2192 \u2102) (C : \u211d) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hm : Measurable f) (hpt : \u2200 i, Tendsto (fun n => stepScalar f n (lam i)) ",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration truncFun_idC_eq was removed",
+      "name": "truncFun_idC_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 157,
+      "old_sig": "lemma truncFun_idC_eq (N : \u2115) (t : \u211d) : truncFun id\u2102 N t = if |t| \u2264 (N : \u211d) then (t : \u2102) else 0",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration norm_truncFun_idC_le was removed",
+      "name": "norm_truncFun_idC_le",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 162,
+      "old_sig": "lemma norm_truncFun_idC_le (N : \u2115) (t : \u211d) : \u2016truncFun id\u2102 N t\u2016 \u2264 (N : \u211d)",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration norm_truncFun_idC_le_abs was removed",
+      "name": "norm_truncFun_idC_le_abs",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 169,
+      "old_sig": "lemma norm_truncFun_idC_le_abs (N : \u2115) (t : \u211d) : \u2016truncFun id\u2102 N t\u2016 \u2264 |t|",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration truncFun_idC_of_abs_le was removed",
+      "name": "truncFun_idC_of_abs_le",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 176,
+      "old_sig": "lemma truncFun_idC_of_abs_le {N : \u2115} {t : \u211d} (h : |t| \u2264 (N : \u211d)) : truncFun id\u2102 N t = (t : \u2102)",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration truncFun_idC_of_lt was removed",
+      "name": "truncFun_idC_of_lt",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 180,
+      "old_sig": "lemma truncFun_idC_of_lt {N : \u2115} {t : \u211d} (h : (N : \u211d) < |t|) : truncFun id\u2102 N t = 0",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration tendsto_stepScalar_truncFun_idC was removed",
+      "name": "tendsto_stepScalar_truncFun_idC",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 190,
+      "old_sig": "lemma tendsto_stepScalar_truncFun_idC (N : \u2115) (t : \u211d) : Tendsto (fun n => stepScalar (truncFun id\u2102 N) n t) atTop (nhds (truncFun id\u2102 N t))",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration integralBounded_truncFun_idC_diagPVM' was removed",
+      "name": "integralBounded_truncFun_idC_diagPVM'",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 226,
+      "old_sig": "lemma integralBounded_truncFun_idC_diagPVM' {\u03b9 : Type*} [Nonempty \u03b9] {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace \u2102 H'] [CompleteSpace H'] (b : HilbertBasis \u03b9 \u2102 H') (lam : \u03b9 \u2192 \u211d) (N : \u2115) : ",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration integralBounded_truncFun_idC_diagPVM was removed",
+      "name": "integralBounded_truncFun_idC_diagPVM",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 239,
+      "old_sig": "lemma integralBounded_truncFun_idC_diagPVM (lam : \u2115 \u2192 \u211d) (N : \u2115) : integralBounded (diagPVM stdHilbertBasis lam) (truncFun id\u2102 N) (truncFun_bdd id\u2102 N) (truncFun_measurable id\u2102 N id\u2102_measurable) = diag",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration diagOpMax_domain_eq_integralUnbounded_domain was removed",
+      "name": "diagOpMax_domain_eq_integralUnbounded_domain",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 273,
+      "old_sig": "theorem diagOpMax_domain_eq_integralUnbounded_domain (lam : \u2115 \u2192 \u211d) : (((diagOpMax lam).domain : Submodule \u2102 DiagH) : Set DiagH) = (((integralUnbounded (diagPVM stdHilbertBasis lam) id\u2102 id\u2102_measurable)",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration tendsto_truncIntegrals_diagOpMax was removed",
+      "name": "tendsto_truncIntegrals_diagOpMax",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 371,
+      "old_sig": "theorem tendsto_truncIntegrals_diagOpMax (lam : \u2115 \u2192 \u211d) (x : DiagH) (hx : x \u2208 (diagOpMax lam).domain) : Tendsto (fun N : \u2115 => (integralBounded (diagPVM stdHilbertBasis lam) (truncFun id\u2102 N) (truncFun_b",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration diagPVM_represents_diagOpMax was removed",
+      "name": "diagPVM_represents_diagOpMax",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 434,
+      "old_sig": "theorem diagPVM_represents_diagOpMax (lam : \u2115 \u2192 \u211d) (hsa : (diagOpMax lam).IsSelfAdjoint) : PVMRepresents (diagOpMax lam) hsa (diagPVM stdHilbertBasis lam)",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration diagOnBasis_bound_irrel was removed",
+      "name": "diagOnBasis_bound_irrel",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 477,
+      "old_sig": "lemma diagOnBasis_bound_irrel (b : HilbertBasis \u03b9 \u2102 H') (c : \u03b9 \u2192 \u2102) (M\u2081 M\u2082 : \u211d) (h\u2081 : \u2200 i, \u2016c i\u2016 \u2264 M\u2081) (h\u2082 : \u2200 i, \u2016c i\u2016 \u2264 M\u2082) : diagOnBasis b c M\u2081 h\u2081 = diagOnBasis b c M\u2082 h\u2082",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration truncFun_idC_comp_eq_of_le was removed",
+      "name": "truncFun_idC_comp_eq_of_le",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 485,
+      "old_sig": "lemma truncFun_idC_comp_eq_of_le (lam : \u03b9 \u2192 \u211d) {M : \u211d} (hM : \u2200 i, \u2016(lam i : \u2102)\u2016 \u2264 M) {N : \u2115} (hMN : M \u2264 (N : \u211d)) : (fun i => truncFun id\u2102 N (lam i)) = fun i => ((lam i : \u211d) : \u2102)",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration diagGapOperator_represents was removed",
+      "name": "diagGapOperator_represents",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 507,
+      "old_sig": "theorem diagGapOperator_represents (b : HilbertBasis \u03b9 \u2102 H') (lam : \u03b9 \u2192 \u211d) (M : \u211d) (hM : \u2200 i, \u2016(lam i : \u2102)\u2016 \u2264 M) (hsa : (diagGapOperator b lam M hM).IsSelfAdjoint) : PVMRepresents (diagGapOperator b l",
+      "new_sig": "(removed)"
+    },
+    {
+      "type": "declaration_removed",
+      "pattern": "removed",
+      "severity": "medium",
+      "description": "Declaration diagonalBKSpectralMeasure_represents was removed",
+      "name": "diagonalBKSpectralMeasure_represents",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 741,
+      "old_sig": "theorem diagonalBKSpectralMeasure_represents : diagonalBKSpectralMeasure.Represents UnboundedOperator.zetaDiagonalOperator UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint",
+      "new_sig": "(removed)"
+    }
+  ]
 }

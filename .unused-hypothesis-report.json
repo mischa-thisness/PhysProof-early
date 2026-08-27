@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-26T22:29:25.077470+00:00",
+  "generated": "2026-08-27T03:55:59.890376+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -461,6 +461,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hsum : (0 : \u211d) < m1 + m2 := by linarith   have hamgm : 4 * (m1 * m2) \u2264 (m1 + m2) ^ 2 := by     nlinarith [sq_nonneg (m1 - m2)]   have hprod_nn : (0 : "
+    },
+    {
+      "name": "identification_existential_gameable",
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLiftStatementAudit.lean",
+      "line": 112,
+      "unused": [
+        "h\u03b5",
+        "hK"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   refine \u27e8(\u03b5 ^ 2)\u207b\u00b9 \u2022 ((1 : \ud835\udd38) - H), ?_\u27e9   have h\u03b52 : (\u03b5 : \u211d) ^ 2 \u2260 0 := by positivity   have hsolve : (\u03b5 ^ 2) \u2022 ((\u03b5 ^ 2)\u207b\u00b9 \u2022 ((1 : \ud835\udd38) - H)) = (1 : \ud835\udd38) - H :="
     },
     {
       "name": "laughlin_pumped_charge",
@@ -1920,10 +1933,10 @@
     }
   ],
   "stats": {
-    "total_findings": 155,
+    "total_findings": 156,
     "findings_with_3plus": 12,
     "high_confidence": 14,
-    "low_confidence": 141,
+    "low_confidence": 142,
     "high_confidence_3plus": 3
   }
 }
