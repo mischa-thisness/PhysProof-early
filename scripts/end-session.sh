@@ -1840,6 +1840,48 @@ fi
 
 echo "  Live feed: $SESSION_RECAP"
 
+# ── Dashboard-source deploy warning (prop-2026-08-30-004, option (a), s891) ──
+# Phase E's sync is push-dashboard.sh, which is a DATA sync (SKIP_BUILD=1). It
+# does not rebuild or upload the dashboard JS. Meanwhile step 8a above rewrites
+# dashboard/src/html/glossary.js (AUTO-STATE refill) and Phase D commits it — so
+# a session whose counts changed ships a corrected SOURCE file to git while the
+# live /glossary keeps serving the previously built bundle. Measured at the s889
+# close-out: live 235 experiments / 68 files / 231 pass / 4 fail against a true
+# 282 / 76 / 277 / 5, a 47-experiment lag on a public page, until `make deploy`
+# was run by hand.
+#
+# The proposal's predicate was `git diff --cached`; that is empty here because
+# Phase D has already committed. The commit that just landed is the right
+# subject, so this reads HEAD instead.
+#
+# Scope limit, stated rather than silently held: this fires only when the commit
+# SUCCEEDED (the whole block is inside the COMMIT_OK gate). A phantom/vacuous/
+# integrity skip leaves the same staleness on the page, but those paths already
+# print their own loud box and the skip is the bigger finding.
+DASH_SRC_CHANGED=$(git show --stat --name-only --format= HEAD -- dashboard/src 2>/dev/null | grep -c . || true)
+if [ "${DASH_SRC_CHANGED:-0}" -gt 0 ]; then
+    if [ -f .session-loop-state.json ]; then
+        # The autonomous loop masks this by design: the s615 directive has
+        # loop_publish run `make deploy` immediately after end-session.sh
+        # returns. Note it, do not alarm.
+        echo "  Deploy:    $DASH_SRC_CHANGED dashboard/src file(s) in this commit — loop_publish will deploy"
+    else
+        echo ""
+        echo "  ════════════════════════════════════════════════════════════"
+        echo "  ⚠  DASHBOARD SOURCE COMMITTED BUT NOT DEPLOYED"
+        echo "  ════════════════════════════════════════════════════════════"
+        git show --stat --name-only --format= HEAD -- dashboard/src 2>/dev/null | grep . | sed 's/^/       /'
+        echo ""
+        echo "     Phase E synced DATA only. The live page still serves the"
+        echo "     previously built bundle. To publish these changes:"
+        echo ""
+        echo "         make deploy"
+        echo ""
+        echo "  ════════════════════════════════════════════════════════════"
+        echo ""
+    fi
+fi
+
 sysmetrics_stop
 
 fi  # end COMMIT_OK gate for Phase E
