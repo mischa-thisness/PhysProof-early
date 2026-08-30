@@ -1353,6 +1353,29 @@ theorem HO_ground_state_energy (ω : ℝ) (hω : 0 < ω) (x : ℝ) :
   -- Goal: ↑ω * (1/2 * hermiteFunction 0 x) = (↑ω / 2) * hermiteFunction 0 x
   ring
 
+/-- **The full energy ladder: E_n = ω(n + 1/2).**
+
+    Every Hermite function is an energy eigenstate, with eigenvalue
+    `ω(n + 1/2)`. This is the general-`n` statement of which
+    `HO_ground_state_energy` is the `n = 0` case; it follows immediately
+    from `hermiteFunction_eigenstate` (`N φ_n = n φ_n`, proved by
+    induction on the CCR) together with the definition
+    `H = ω(N + 1/2)`.
+
+    The physical content is that the levels are **equally spaced**:
+    `E_{n+1} − E_n = ω` for every `n`, independent of `n`. That
+    equal spacing is the harmonic oscillator's sharpest empirical
+    prediction, and the one a real anharmonic molecule violates —
+    see `Validation/COVibrationTest.lean`, where the measured
+    vibrational intervals of ¹²C¹⁶O give a spacing ratio of 0.98760
+    rather than 1. -/
+theorem HO_energy_eigenstate (ω : ℝ) (hω : 0 < ω) (n : ℕ) (x : ℝ) :
+    HO_Hamiltonian ω hω (hermiteFunction n) x =
+    ((ω : ℂ) * ((n : ℂ) + 1 / 2)) * hermiteFunction n x := by
+  unfold HO_Hamiltonian
+  rw [hermiteFunction_eigenstate]
+  ring
+
 /-! ### Annihilation operator on Hermite functions -/
 
 /-- The annihilation operator distributes over addition:

@@ -2,28 +2,28 @@
   "$schema": "PhysProof Experiment Benchmark v1.0",
   "description": "Formalized experimental physics measurements for proof assistant validation. Each experiment is encoded as a Lean 4 definition with full citation metadata (DOI, reference, lab). Extracted from PhysProof's Validation/ directory.",
   "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
-  "generated": "2026-08-30T20:32:07.406696+00:00",
+  "generated": "2026-08-30T20:41:44.959198+00:00",
   "stats": {
-    "total_experiments": 269,
-    "total_files": 73,
+    "total_experiments": 270,
+    "total_files": 74,
     "domains": {
       "condensed_matter": 28,
       "cosmology_gravity": 33,
       "information_theory": 36,
-      "other": 34,
+      "other": 35,
       "particle_physics": 73,
       "quantum_gravity": 34,
       "quantum_info": 31
     },
     "pass_count": 265,
-    "fail_count": 4,
-    "pass_rate": 0.9851,
-    "sorry_free_files": 73,
-    "sorry_free_experiments": 269,
+    "fail_count": 5,
+    "pass_rate": 0.9815,
+    "sorry_free_files": 74,
+    "sorry_free_experiments": 270,
     "sorry_free_rate": 1.0,
-    "with_doi": 246,
-    "doi_rate": 0.9145,
-    "unique_labs": 156,
+    "with_doi": 247,
+    "doi_rate": 0.9148,
+    "unique_labs": 157,
     "top_labs": [
       {
         "lab": "PDG",
@@ -68,7 +68,7 @@
         "count": 7
       }
     ],
-    "avg_per_file": 3.68,
+    "avg_per_file": 3.65,
     "year_min": 1929,
     "year_max": 2026,
     "year_span": 97,
@@ -77,7 +77,7 @@
       "1940": 2,
       "1950": 2,
       "1960": 9,
-      "1970": 8,
+      "1970": 9,
       "1980": 14,
       "1990": 12,
       "2000": 36,
@@ -86,7 +86,7 @@
     },
     "phases": {
       "1": 7,
-      "10": 187,
+      "10": 188,
       "3": 28,
       "4": 47
     }
@@ -179,6 +179,28 @@
       "phase": 10,
       "witness_level": "stub",
       "source_path": "PhysProof/Validation/AwarenessTest.lean"
+    },
+    {
+      "name": "co_vibrational_spacing_ratio",
+      "display_name": "CO vibrational interval ratio dG(3/2)/dG(1/2) (12C16O, X1Sigma+)",
+      "lean_def": "co_vibrational_spacing_ratio",
+      "value": 0.9876,
+      "uncertainty": 0.0,
+      "unit": "dimensionless (ratio of successive vibrational intervals)",
+      "theory_bound": "[0.999, 1.001]",
+      "theory_bound_name": "Ideal harmonic oscillator equal spacing: ratio exactly 1 (HO_energy_eigenstate)",
+      "pass": false,
+      "reference": "K.P. Huber & G. Herzberg, Molecular Spectra and Molecular Structure IV (1979), via NIST Chemistry WebBook",
+      "doi": "10.1007/978-1-4757-0961-2",
+      "year": 1979,
+      "lab": "NIST Chemistry WebBook (Huber-Herzberg compilation, data through Oct 1976)",
+      "source_file": "COVibrationTest.lean",
+      "domain": "other",
+      "sorry_free": true,
+      "dashboard_id": "co_vibration_test",
+      "phase": 10,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/COVibrationTest.lean"
     },
     {
       "name": "hcp_participants",

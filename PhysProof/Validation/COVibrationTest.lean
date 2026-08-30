@@ -1,0 +1,254 @@
+/- @dashboard
+id: co_vibration_test
+label: CO Vibrational Spacing — the harmonic oscillator's honest miss
+domain: other
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: measurement, consistency, testable_prediction, harmonic_oscillator
+desc: The harmonic oscillator predicts exactly equal vibrational level spacing, so the ratio of successive intervals is exactly 1. Carbon monoxide says 0.98760. This benchmark records that miss as a kernel-checked negation rather than hiding it — the model is right to one percent and wrong at one part in a thousand, and the residual is the anharmonicity that the ideal oscillator omits by construction.
+relevance: Almost every benchmark in this corpus passes. This one fails on purpose, and the failure is the point — a theory that cannot be caught missing is not being tested. The harmonic oscillator's equal-spacing prediction is DERIVED here, not asserted (HO_energy_eigenstate gives E_n = omega*(n+1/2) for every n, from the proved eigenstate ladder), so the comparison is between a theorem and a catalogued measurement, and the 1.24 percent deficit is bracketed rather than waved at. It is also the first downstream consumer of HarmonicOscillator.lean, whose s797 note recorded that wiring as a deliberately open architecture decision.
+diffRationale: One Measurement (the exact rational ratio of two catalogued NIST WebBook vibrational intervals) + a derived equal-spacing ratio from the harmonic ladder + the kernel-backed negation the pass-false flag asserts + a formula lock pinning the ratio to its two source literals + a companion consistency proof at an anharmonicity-sized band, so the miss is bracketed on both sides. No sorrys, no axioms beyond the kernel.
+ref: Huber & Herzberg (1979) via NIST Chemistry WebBook; Guelachvili et al. (1983)
+url: https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Mask=1000
+links:
+  - NIST Chemistry WebBook: Constants of Diatomic Molecules for CO | https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Mask=1000 | data
+  - Huber & Herzberg 1979: Molecular Spectra and Molecular Structure IV | https://doi.org/10.1007/978-1-4757-0961-2 | book
+  - Guelachvili et al. 1983: Dunham coefficients for seven isotopic species of CO | https://doi.org/10.1016/0022-2852(83)90203-5 | paper
+integrity: 100
+findings: 0
+contagion: 0
+-/
+
+/- PLAIN
+A quantum harmonic oscillator is a perfect ladder: every rung is the same distance above the last one, so the gap from rung 1 to 2 divided by the gap from 0 to 1 should be exactly 1. A real carbon monoxide molecule gives 0.9876 — its rungs crowd together slightly as you climb, because a real chemical bond gets easier to stretch as it lengthens and eventually breaks, while the ideal oscillator's spring never tires. This file proves the ladder prediction from the oscillator's own mathematics, records the measured molecular numbers, and then proves — in the kernel, not in a comment — that the two disagree at the tenth-of-a-percent level. The benchmark is filed as failing, which is the honest verdict.
+confidence: 90
+breaks: Calling the deficit "rungs crowding" hides that the model is not merely imprecise but structurally different (a real bond has finitely many bound levels and a dissociation limit; the ideal oscillator has infinitely many), and the WebBook constants come with no published error bars, so the disagreement's size is exact while its uncertainty is unstated.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="14" y1="64" x2="34" y2="64" stroke="var(--green)"/>
+  <line x1="14" y1="49" x2="34" y2="49" stroke="var(--green)"/>
+  <line x1="14" y1="34" x2="34" y2="34" stroke="var(--green)"/>
+  <line x1="14" y1="19" x2="34" y2="19" stroke="var(--green)"/>
+  <text x="16" y="14" font-size="6.5" fill="var(--green)" stroke="none">ideal</text>
+  <line x1="46" y1="64" x2="66" y2="64" stroke="var(--amber)"/>
+  <line x1="46" y1="49.4" x2="66" y2="49.4" stroke="var(--amber)"/>
+  <line x1="46" y1="35.2" x2="66" y2="35.2" stroke="var(--amber)"/>
+  <line x1="46" y1="21.6" x2="66" y2="21.6" stroke="var(--amber)"/>
+  <text x="48" y="14" font-size="6.5" fill="var(--amber)" stroke="none">CO</text>
+  <path d="M38 40 L42 40" stroke="var(--text2)" stroke-dasharray="2 2"/>
+</svg>
+-/
+/- @experiment
+- name: co_vibrational_spacing_ratio
+  display_name: "CO vibrational interval ratio dG(3/2)/dG(1/2) (12C16O, X1Sigma+)"
+  lean_def: co_vibrational_spacing_ratio
+  value: 0.98760
+  uncertainty: 0.0
+  unit: "dimensionless (ratio of successive vibrational intervals)"
+  theory_bound: "[0.999, 1.001]"
+  theory_bound_name: "Ideal harmonic oscillator equal spacing: ratio exactly 1 (HO_energy_eigenstate)"
+  pass: false
+  reference: "K.P. Huber & G. Herzberg, Molecular Spectra and Molecular Structure IV (1979), via NIST Chemistry WebBook"
+  doi: "10.1007/978-1-4757-0961-2"
+  year: 1979
+  lab: "NIST Chemistry WebBook (Huber-Herzberg compilation, data through Oct 1976)"
+  witness_level: intended
+-/
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.Falsifiability
+import PhysProof.Physics.Quantum.HarmonicOscillator
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+-- The @dashboard / @experiment YAML blocks above carry long prose lines (session 269).
+set_option linter.style.longLine false
+namespace PhysProof
+
+/-! # Carbon monoxide breaks the harmonic ladder (NIST WebBook)
+
+The quantum harmonic oscillator has exactly equally spaced levels: `E_n = ω(n + 1/2)`, so
+`E_{n+1} − E_n = ω` for every `n` and the ratio of successive intervals is exactly `1`.
+That is not an assumption here — `HO_energy_eigenstate`
+(`Physics/Quantum/HarmonicOscillator.lean`) proves the eigenvalue for every `n` from the
+proved eigenstate ladder `N φ_n = n φ_n`, and this file's `HO_spacing_ratio_one` reads the
+ratio off it.
+
+A real diatomic molecule disagrees. For `¹²C¹⁶O` in its `X¹Σ⁺` ground state the standard
+constants are `ω_e = 2169.81358 cm⁻¹` and `ω_e x_e = 13.28831 cm⁻¹`, giving vibrational
+intervals `ΔG(v+1/2) = ω_e − 2 ω_e x_e (v+1)`:
+
+    ΔG(1/2) = 2143.23696 cm⁻¹,    ΔG(3/2) = 2116.66034 cm⁻¹,
+    ratio   = 105833017 / 107161848 = 0.9875997752…
+
+The rungs crowd together as `v` climbs — the anharmonicity `ω_e x_e`, which the ideal
+oscillator omits by construction. The deficit is `1328831/107161848 ≈ 1.24 %`.
+
+**This benchmark is filed `pass: false`, and that is the honest verdict.** It is the fifth
+such entry in the corpus and the only one where a *model in this library* is the thing that
+misses. The miss is bracketed on both sides: `co_spacing_ratio_not_consistent_with_harmonic`
+proves the measured ratio is outside the ideal band `[0.999, 1.001]`, and
+`co_spacing_ratio_within_anharmonic_band` proves it *is* inside `[0.985, 0.99]` — so the
+harmonic oscillator is right to about a percent and wrong at a tenth of a percent, which is
+the precise sense in which it is a good model.
+
+**Honest scope.** The WebBook publishes no uncertainties on `ω_e` or `ω_e x_e`, so the
+record carries `uncertainty := 0` as an exact-by-definition ratio of two catalogued
+literals rather than a resolved measurement; the disagreement's size is exact while its
+error bar is unstated. The constants come from the Huber-Herzberg compilation (data through
+October 1976), **not** from Guelachvili et al. 1983 — that later Dunham analysis is the
+modern definitive treatment of CO but is not the source of these two numbers, and citing it
+for them would be a citation error. Both `v = 0, 1` intervals are safely in the low-`v`
+regime where the quadratic `ω_e x_e` term suffices (the WebBook's footnote adds higher-order
+corrections for `v ≤ 37`).
+
+## Main definitions
+- `HO_level` : the real-valued energy ladder `ω(n + 1/2)` whose complex form is the
+  eigenvalue proved in `HO_energy_eigenstate`.
+- `co_vibrational_spacing_ratio` : the exact catalogued ratio, `0.98760`.
+
+## Theorems
+- `HO_level_spacing` / `HO_spacing_ratio_one` : the derived equal-spacing prediction.
+- `co_ratio_matches_webbook_formula` : the value is pinned to its two source literals.
+- `co_spacing_ratio_not_consistent_with_harmonic` : the kernel backing for `pass: false`.
+- `co_anharmonic_deficit_bracket` : the miss is `1.24 %`, bracketed.
+- `co_spacing_ratio_within_anharmonic_band` : and it *passes* at anharmonic tolerance.
+- `equal_spacing_theory_falsified` : equal spacing at 0.1 % is refuted for CO.
+-/
+
+/-! ## The derived harmonic prediction -/
+
+/-- The harmonic-oscillator energy ladder in real form: `E_n = ω(n + 1/2)`.
+
+    This is the real-valued shadow of the eigenvalue proved in
+    `HO_energy_eigenstate`, whose statement gives
+    `H φ_n = (ω(n + 1/2)) φ_n` over `ℂ`. -/
+noncomputable def HO_level (ω : ℝ) (n : ℕ) : ℝ := ω * ((n : ℝ) + 1 / 2)
+
+/-- **Equal spacing.** Successive harmonic levels differ by `ω`, independent of `n`. -/
+theorem HO_level_spacing (ω : ℝ) (n : ℕ) :
+    HO_level ω (n + 1) - HO_level ω n = ω := by
+  unfold HO_level
+  push_cast
+  ring
+
+/-- **The derived interval ratio is exactly 1.**
+
+    For the ideal oscillator the `v = 1` and `v = 0` intervals are both `ω`, so their
+    ratio is `1` for every nonzero `ω` — the prediction CO is tested against. -/
+theorem HO_spacing_ratio_one (ω : ℝ) (hω : ω ≠ 0) :
+    (HO_level ω 2 - HO_level ω 1) / (HO_level ω 1 - HO_level ω 0) = 1 := by
+  unfold HO_level
+  push_cast
+  field_simp
+  norm_num
+
+/-! ## The measurement -/
+
+/-- Ratio of successive vibrational intervals of `¹²C¹⁶O` (`X¹Σ⁺`):
+    `ΔG(3/2)/ΔG(1/2) = 0.9875997752…`, computed exactly from the catalogued
+    `ω_e = 2169.81358 cm⁻¹` and `ω_e x_e = 13.28831 cm⁻¹`. The ideal harmonic value is `1`. -/
+-- exact-by-definition: an exact rational ratio of two catalogued WebBook literals. The
+-- Huber-Herzberg compilation states no uncertainties on the two constants, so no honest
+-- error bar exists to quote; the theory bands, not a sigma, carry the resolution here.
+def co_vibrational_spacing_ratio : Measurement where
+  experimentName := "CO vibrational interval ratio ΔG(3/2)/ΔG(1/2) (12C16O, X¹Σ⁺)"
+  source := "K.P. Huber & G. Herzberg, Molecular Spectra and Molecular Structure IV (1979), via NIST Chemistry WebBook"
+  doi := "10.1007/978-1-4757-0961-2"
+  year := 1979
+  value := 105833017 / 107161848 -- 0.9875997752… (exact ratio of the two catalogued intervals)
+  uncertainty := 0 -- the compilation publishes no error bars on ω_e or ω_e x_e
+  uncertainty_nonneg := le_refl 0
+  dimension := Dimension.dimensionless
+
+/-- **The recorded value is pinned to its two source literals.**
+
+    `ΔG(3/2)/ΔG(1/2) = (ω_e − 4 ω_e x_e)/(ω_e − 2 ω_e x_e)` with
+    `ω_e = 2169.81358` and `ω_e x_e = 13.28831`. A drift in either catalogued
+    constant breaks this equation, so the ratio cannot silently disagree with
+    the numbers it claims to come from. -/
+theorem co_ratio_matches_webbook_formula :
+    (co_vibrational_spacing_ratio.value : ℚ) =
+      (216981358 / 100000 - 4 * (1328831 / 100000)) /
+      (216981358 / 100000 - 2 * (1328831 / 100000)) := by
+  norm_num [co_vibrational_spacing_ratio]
+
+/-! ## The honest miss -/
+
+/-- **Kernel backing for the `pass: false` flag.**
+
+    The measured CO ratio `0.98760` is NOT consistent with the ideal harmonic band
+    `[0.999, 1.001]`: containment would require `0.999 ≤ 0.98760`, false by `0.0114`.
+    This is the direct negation the YAML `pass: false` asserts — the harmonic oscillator,
+    tested at a tenth of a percent against a real molecule, misses. -/
+theorem co_spacing_ratio_not_consistent_with_harmonic :
+    ¬ co_vibrational_spacing_ratio.consistentWith
+      (Set.Icc (999 / 1000 : ℝ) (1001 / 1000)) := by
+  intro h
+  have h1 := ((Measurement.consistentWith_Icc_iff _ _ _).mp h).1
+  norm_num [co_vibrational_spacing_ratio] at h1
+
+/-- **The size of the miss: 1.24 %.**
+
+    `1 − ΔG(3/2)/ΔG(1/2) = 1328831/107161848 ≈ 0.0124`, bracketed strictly between
+    `0.0123` and `0.0125`. Physically this deficit is `2 ω_e x_e / ΔG(1/2)` — the
+    anharmonicity, in units of the first interval. -/
+theorem co_anharmonic_deficit_bracket :
+    (123 : ℚ) / 10 ^ 4 < 1 - co_vibrational_spacing_ratio.value ∧
+    1 - co_vibrational_spacing_ratio.value < 125 / 10 ^ 4 := by
+  constructor <;> norm_num [co_vibrational_spacing_ratio]
+
+/-- **And the model passes at anharmonic tolerance.**
+
+    The same ratio *is* consistent with `[0.985, 0.99]`. Conjoined with the negation
+    above, this brackets the harmonic oscillator's accuracy from both sides: right to
+    about a percent, wrong at a tenth of a percent. A model is only falsified at a
+    stated resolution, and this pair states it. -/
+theorem co_spacing_ratio_within_anharmonic_band :
+    co_vibrational_spacing_ratio.consistentWith (Set.Icc (985 / 1000 : ℝ) (99 / 100)) := by
+  rw [Measurement.consistentWith_Icc_iff]
+  constructor <;> norm_num [co_vibrational_spacing_ratio]
+
+/-- **The derived prediction, the band, and the miss, in one statement.**
+
+    Three conjuncts: the harmonic ratio is exactly `1` for every nonzero `ω` (derived,
+    not asserted); that `1` lies inside the band the benchmark tests; and the CO
+    measurement does not. This is what makes the entry a test rather than a note — the
+    theory side moves if the oscillator's mathematics changes. -/
+theorem co_harmonic_prediction_matches_derived :
+    (∀ ω : ℝ, ω ≠ 0 →
+      (HO_level ω 2 - HO_level ω 1) / (HO_level ω 1 - HO_level ω 0) = 1)
+    ∧ (1 : ℝ) ∈ Set.Icc (999 / 1000 : ℝ) (1001 / 1000)
+    ∧ ¬ co_vibrational_spacing_ratio.consistentWith
+        (Set.Icc (999 / 1000 : ℝ) (1001 / 1000)) := by
+  refine ⟨fun ω hω => HO_spacing_ratio_one ω hω, ?_, co_spacing_ratio_not_consistent_with_harmonic⟩
+  rw [Set.mem_Icc]
+  norm_num
+
+/-! ## Falsifier -/
+
+/-- **Falsifier.** Any theory `T` implying that CO's vibrational intervals are equally
+    spaced to a tenth of a percent — the ideal harmonic ladder — is refuted by the
+    catalogued constants.
+
+    Note the polarity: here it is the *model* that is refuted by the *measurement*, the
+    reverse of the usual direction in this corpus, where a measurement rules out a rival
+    theory. Equal spacing survives at percent-level tolerance
+    (`co_spacing_ratio_within_anharmonic_band`); it is the 0.1 % claim that dies. -/
+theorem equal_spacing_theory_falsified (T : Prop)
+    (hT : T → co_vibrational_spacing_ratio.consistentWith
+      (Set.Icc (999 / 1000 : ℝ) (1001 / 1000))) : ¬ T :=
+  Measurement.falsifies hT co_spacing_ratio_not_consistent_with_harmonic
+
+#check HO_level
+#check HO_level_spacing
+#check HO_spacing_ratio_one
+#check co_vibrational_spacing_ratio
+#check co_ratio_matches_webbook_formula
+#check co_spacing_ratio_not_consistent_with_harmonic
+#check co_anharmonic_deficit_bracket
+#check co_spacing_ratio_within_anharmonic_band
+#check co_harmonic_prediction_matches_derived
+#check equal_spacing_theory_falsified
+#check @HO_energy_eigenstate
+
+end PhysProof

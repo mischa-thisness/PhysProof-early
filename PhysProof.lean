@@ -73,6 +73,7 @@ import PhysProof.Validation.QuantumGravity.LoopQuantumCosmologyBounceTest
 import PhysProof.Validation.InformationEngineTest
 import PhysProof.Validation.QuantumSpeedLimitTest
 import PhysProof.Validation.QuantumSpeedLimitDatumTest
+import PhysProof.Validation.COVibrationTest
 import PhysProof.Validation.QuantumCloningTest
 import PhysProof.Validation.HeisenbergMetrologyTest
 import PhysProof.Validation.QuantumInfo.SuperDenseCodingTest
