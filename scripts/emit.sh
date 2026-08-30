@@ -410,7 +410,27 @@ esac
 EVENT_TYPE="${1:-note}"
 TARGET="${2:-}"
 MESSAGE="${3:-}"
-DEPTH="${4:-2}"
+
+# Depth: 1 general audience · 2 math-literate · 3 Lean/Mathlib-specific.
+#
+# s890 (LEI-B A15). `explain` defaults to 1, everything else keeps 2. Both
+# halves are what the docs already say and the code did not do:
+# DASHBOARD-GUIDE's event table specifies "`explain` | Educate viewers
+# (depth=1)" while its depth paragraph specifies 2 as the general default,
+# and client-app.js:15274 carries `d = 1  // explain defaults to general
+# audience` — but that line is an OUT-OF-RANGE fallback, and emit.sh always
+# sent a value, so it could never fire. The result: no explain event ever
+# reached the Intuitive rung unless an author typed the 1 by hand.
+#
+# The package proposed flipping the global default to 1. That is broader
+# than the evidence: it would re-rung every strategy/discovery/proved event
+# too, and contradict the same file's documented "2 (default)". Narrow fix
+# only — one event type, matching its own spec.
+if [ "$EVENT_TYPE" = "explain" ]; then
+    DEPTH="${4:-1}"
+else
+    DEPTH="${4:-2}"
+fi
 
 # Plain-Language Gloss fields (docs/PLAIN-LANGUAGE-PROTOCOL.md). Cognitive /
 # result events (proved, milestone, discovery, insight, connection,
@@ -429,8 +449,16 @@ ANALOGY_CONF=""
 ANALOGY_BREAKS=""
 # If $4 is a flag (not a numeric depth), depth was omitted — default it and
 # start the flag scan at $4; else flags start at $5.
+#
+# s890 (LEI-B A15): this branch used to hardcode `DEPTH=2`, which silently
+# undid the per-type default for every event authored WITH a PLG gloss — i.e.
+# exactly the cognitive events the protocol asks for a gloss on. An
+# `emit.sh explain t "…" --plg "…" --plg-conf 80` landed at depth 2 while the
+# bare form landed at 1. Re-derive from the event type instead, so the two
+# authoring forms agree.
 case "$DEPTH" in
-    --*) DEPTH=2; _PLG_SCAN_FROM=4 ;;
+    --*) if [ "$EVENT_TYPE" = "explain" ]; then DEPTH=1; else DEPTH=2; fi
+         _PLG_SCAN_FROM=4 ;;
     *)   _PLG_SCAN_FROM=5 ;;
 esac
 _plg_rest=( "${@:$_PLG_SCAN_FROM}" )

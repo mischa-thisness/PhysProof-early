@@ -561,8 +561,8 @@ but do NOT count toward the `cognitive_ratio` denominator.
 
 **Auto-emitted thinking events:** `auto-emit-thinking.py` runs at session end and generates thinking events (pivot, stuck, calibration, discovery) from observable signals. As of session 310 these events carry target prefix `retro:` so `emission-compliance.py` and `emission-analytics.py` can distinguish live cognition from end-of-session backfill. Retro events count toward the live feed but NOT toward manual-emission compliance. Message also carries the legacy `[auto]` tag.
 
-**Depth parameter** (optional 4th arg to emit.sh): `1` = general audience, `2` = math-literate (default), `3` = Lean/Mathlib-specific.
-Example: `./scripts/emit.sh explain "born_rule" "Probability = |amplitude|². Gleason's theorem: it's the ONLY consistent assignment." 1`
+**Depth parameter** (optional 4th arg to emit.sh): `1` = general audience, `2` = math-literate, `3` = Lean/Mathlib-specific. **The default is per event type (s890): `explain` defaults to `1`, every other type to `2`.** Before s890 the default was a flat `2`, so an `explain` event never reached the Intuitive rung unless an author typed the `1` by hand — the renderer's `d = 1` at `client-app.js:15274` is an out-of-range fallback and `emit.sh` always sent a value, so it could not fire. The explicit 4th arg still wins in every case.
+Example: `./scripts/emit.sh explain "born_rule" "Probability = |amplitude|². Gleason's theorem: it's the ONLY consistent assignment."` — depth 1 now comes from the type; passing `1` explicitly is redundant but harmless.
 
 **Channel tagging** (automatic): Events are tagged `channel: "activity"` (proof work) or `channel: "metrics"` (context/limits/sysmetrics/vitals). The dashboard can filter the activity feed to show only proof work events, keeping telemetry in gauges where it belongs.
 
