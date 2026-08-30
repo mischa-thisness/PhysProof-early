@@ -2455,6 +2455,27 @@ def truncate_words(s, limit):
     return cut.rstrip(" ,;:.-—") + "…"
 
 
+def _load_tour_narration():
+    """Authored guided-tour narration, keyed by proof-chain step id (s890 A12).
+
+    Fail-soft by design: a missing or malformed file leaves every stop on its
+    previous `desc` fallback rather than breaking the atlas build. A tour that
+    narrates slightly worse is a much smaller failure than an atlas that does
+    not publish.
+    """
+    path = os.path.join(SCRIPTS_DIR, "atlas-tour-narration.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    got = data.get("narration")
+    return got if isinstance(got, dict) else {}
+
+
+_TOUR_NARRATION = _load_tour_narration()
+
+
 def build_pathways(A):
     """The seven curated arcs, with each @dashboard step id resolved to its module FILE.
 
@@ -2487,8 +2508,18 @@ def build_pathways(A):
             if not f:
                 dropped += 1
                 continue
+            # s890 (LEI-B A12): prefer AUTHORED narration over the node desc.
+            # `desc` was written to label a graph node, not to be read to a
+            # visitor walking a proof, and every tour stop narrated with a
+            # 160-word truncation of it. An unauthored stop falls back to
+            # exactly what it had before, so this can only improve a tour and
+            # never degrade one. The key stays `d` deliberately — the client
+            # already renders that slot as the narration, and the manifest is
+            # fetched before the first frame (graph-audit b3 byte budget), so
+            # a new key would cost bytes for nothing.
             stops.append({"f": f, "l": collapse_ws(nd.get("label") or "") or sid,
-                          "d": truncate_words(nd.get("desc") or "", 160)})
+                          "d": (_TOUR_NARRATION.get(sid)
+                                or truncate_words(nd.get("desc") or "", 160))})
             if steps and steps[-1] == f:
                 continue
             steps.append(f)

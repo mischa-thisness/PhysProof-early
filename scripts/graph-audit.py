@@ -384,6 +384,34 @@ def check_atlas_report(atlas_dir: Path, regions_json: Path, client_src: str,
                                 % (len(src_pw), ", ".join(src_pw) or "-", len(got), ", ".join(x or "?" for x in got) or "-")))
                 elif src_pw:
                     out.append(("info", "atlas: %d curated pathways match client-app.js NAMED_PATHWAYS" % len(src_pw)))
+            # (b2b, s890 LEI-B A12) authored tour narration must key on a REAL
+            # step id. The first draft of scripts/atlas-tour-narration.json
+            # invented plausible names and 9 of its 10 keys matched nothing —
+            # a silent no-op that reads exactly like a working feature, because
+            # every stop falls back to the node desc. An unmatched key is
+            # therefore an ERROR, not a warning: the failure is invisible on
+            # the drawing and only a check can see it.
+            try:
+                narr_path = ROOT / "scripts" / "atlas-tour-narration.json"
+                if narr_path.exists():
+                    narr = (json.loads(narr_path.read_text()) or {}).get("narration") or {}
+                    real = set()
+                    for p in extract(client_src):
+                        real |= set(p.get("steps") or [])
+                    orphan = sorted(set(narr) - real)
+                    if orphan:
+                        out.append(("error",
+                                    "atlas: %d authored tour narration key(s) match no NAMED_PATHWAYS "
+                                    "step id (%s) — they would silently fall back to the node desc"
+                                    % (len(orphan), ", ".join(orphan[:6]))))
+                    elif narr:
+                        authored = sum(1 for p in extract(client_src)
+                                       for s in (p.get("steps") or []) if s in narr)
+                        total = sum(len(p.get("steps") or []) for p in extract(client_src))
+                        out.append(("info", "atlas: tour narration authored for %d of %d stops "
+                                            "(rest fall back to node desc)" % (authored, total)))
+            except Exception as e:  # pragma: no cover
+                out.append(("warn", "atlas: tour-narration check failed (%s)" % e))
         # (b4) the empirical layer (s888): the manifest's `validation` block carries the join rates and
         # the source stamps of the four inputs stage7b joined; a layer built from a stale slack report
         # or with an unjoined benchmark row is a mark on the wrong declaration, so say so.
