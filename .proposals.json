@@ -1476,6 +1476,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-30-003",
+      "created_at": "2026-08-30T20:59:12Z",
+      "expires_at": "2026-09-29T20:59:12Z",
+      "session": 889,
+      "level": 2,
+      "title": "Published benchmark pass/fail conflates deliberate negative controls with honest physics misses: split the count, and state the mutants' kernel guard",
+      "rationale": "README/ROADMAP publish an AUTO-STATE line of the form 'N pass / 5 fail' (live data/experiment-benchmark.json at s889 close-out). Read at source, the 5 failures are three DIFFERENT kinds: (i) honest physics misses -- co_vibrational_spacing_ratio (new this session, the plan's N6 CO anharmonicity item, measured 0.9876 against an ideal-harmonic band [0.999,1.001]), bbn_lithium7_observed (the standing cosmological lithium problem), hogan_holographic_noise_prediction (a prediction the Holometer refuted); and (ii) TWO deliberate mutation-test negative controls, z_mass_mutant and alpha_inverse_mutant, whose failure is the control PASSING. A reader of the published line cannot tell these apart, and 'fail' reads as a deficiency in all five cases when in two of them it is the instrument working. Scope note, and the reason this is legibility rather than soundness: the controls are NOT unguarded. PhysProof/Validation/MutationTest.lean carries kernel-checked negations (z_mass_mutant_rejected, alpha_mutant_rejected, plus proton_unit_mutant_rejected, negative_electron_rejected and the alpha_s band-repair certificate), so a control that silently started passing would fail to COMPILE, not merely move a statistic. That was verified after an initial grep of scripts/ found no gate and nearly produced the opposite, wrong finding -- the guard lives in Lean, not in the tooling. The statistic alone would invert (a broken control raises pass_rate from 0.9823 to 0.9858), which is worth stating in the docstring even though the kernel forecloses it. Proposed: (a) benchmark stats gain control_count alongside pass_count/fail_count, with the two mutants counted there rather than in fail; (b) the published line becomes 'N pass / 3 honest miss / 2 negative control' or similar, via new AUTO-STATE renderer keys; (c) one clause in MutationTest.lean's module docstring recording that the kernel theorems, not the aggregate, are what protect the controls. Filed rather than executed because DIRECTIVES s837 keeps public counts gated even under the blanket L2 for tooling. Belongs with the LEI package (prop-2026-08-30-001) as an addendum: it is the same class of finding -- a true number that reads as a different claim than it makes.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

@@ -1,0 +1,192 @@
+{
+ "shard": "P2",
+ "surface": "papers",
+ "rater": "P2",
+ "date": "2026-08-29",
+ "items": {
+  "paper:awareness": {
+   "persona": "peer",
+   "secondary_persona_delta": -19,
+   "status": "rated",
+   "legibility": {
+    "score": 74,
+    "sub": {
+     "section_orientation": {
+      "score": 74,
+      "why": "§1 roadmap paragraph, §5 'The witness-depth ladder, first', §9 'by design the most uncomfortable one' orient perfectly; Appendix B ('optional' pushout flourish), Appendix E (3,943-word changelog with no lead) and the abstract's inline '808 = 818 − (3 stuck + 7 open)' do not."
+     }
+    }
+   },
+   "educational": {
+    "score": 53,
+    "sub": {
+     "nonspecialist_takeaway": {
+      "score": 60,
+      "why": "§1–§3, §8, §9 and the §4 box carry a lay takeaway; §5 (raw JSON dump, 'commit c7d74337', 'session 706') and §7 (Kleene second recursion theorem) do not; 23 session-ids and 78 'session' words in a public paper."
+     },
+     "plain_box_honest": {
+      "score": 45,
+      "why": "One box (§4 biological analogy); stated confidence: NONE; rater confidence 55 — A3 glossed as 'mark some outputs genuine instead of rubber-stamping everything' inverts Core.lean:209–210 (a rubber-stamp-everything classifier satisfies HonestlyClassifies); A4's 'constant correction' adds feedback dynamics the static ∀-check at Core.lean:233–234 lacks; neither break is named, though A2's declared-grade weakness is."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 77,
+    "sub": {
+     "stakes": {
+      "score": 82,
+      "why": "Specific claim: Lerchner's in-principle mapmaker bar fails against a property PhysProof provably has at both witness grades; plus a pre-registered falsifier (PDG-2026 held-out test, README.md:150)."
+     },
+     "surprise": {
+      "score": 80,
+      "why": "thermostat_isAware (Rich.lean:251) makes the referee's objection a theorem and declared_strictly_below_rich (Rich.lean:281) separates the grades; V4.0 retracts 'strictly weaker' because only non-entailment was proved (Markers.lean:151–163); §5.4 shows the paper's own stated A4 was unsatisfiable-or-trivial (Rydberg misses by ~1e11 σ)."
+     },
+     "tension_resolved": {
+      "score": 68,
+      "why": "Stub-vs-rich resolved by theorem; consciousness deferred honestly (App. C; Chiang first_person_voice_tension); residues: prose Definition 4.1 ≠ Lean IsAware (Core.lean:190, 209); PDG-2026 pre-registered outcome unrecorded at V4.1; V4.1 admits ~110 unfact-checked web paragraphs and 3/9 A4 entries with CODATA-2018 values under a 2022 label; Core.lean:66–67 and Sun.lean:101 still carry the retired 'weaker than' phrasing."
+     }
+    }
+   },
+   "summary": "Superb signposting and a genuinely surprising theorem pair (thermostat passes the declared grade; no extension reaches the rich one), dragged down by insider density and one plain box that states no confidence and mis-describes A3.",
+   "justification": "§4 Props 4.3–4.6 match Markers.lean:174–216 exactly (underdetermination, not denial); the capstone matches PhysProof.lean:403/440/470; §9's three permanent sorrys match HonestGaps.lean:144/188/238 in status but the paper omits the Lean CANDOR (HonestGaps.lean:24) that the literal Props close with degenerate witnesses. The §4 box is careful about A2 but silently wrong about A3 and states no confidence, while the Lean file's own PLAIN block (Core.lean:25) states 78 and names its break. Curious-visitor legibility ≈ 55 (Δ −19): §3.5, §5, Appendix E impassable without CLAUDE.md context."
+  },
+  "paper:compression-intelligence": {
+   "persona": "peer",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 85,
+    "sub": {
+     "section_orientation": {
+      "score": 85,
+      "why": "Every section opens with a sentence that says what it does ('Everything in this section is a genuine theorem…', 'Here is the slogan, and here is the honest thing to do with it', 'These are the only non-tautological statements in the anchor module'); descriptive headings ('a hole shaped like a video'); insider density 0.83/1000; only the abstract's parenthetical density costs."
+     }
+    }
+   },
+   "educational": {
+    "score": 67,
+    "sub": {
+     "nonspecialist_takeaway": {
+      "score": 78,
+      "why": "The video framing hands every section a lay hook; §§1, 3, 6, 7, 8 are lay-readable (robot walk, gzip language trees, three gaps); §§4–5 (mismatched-code bracket, chord-minimality) are technical but each ends on the video's own sentence ('your hand is forced')."
+     },
+     "plain_box_honest": {
+      "score": 55,
+      "why": "No 'In plain terms' box (0 intuition divs; mechanical 0 agrees). Nearest gloss, §7's 'candid caveat' — each literal Lean statement is 'a deliberately weak, non-vacuous shadow' — faithfully relays the CANDOR at CompressionIntelligence.lean:399–403; no analogy to rate; stated confidence: none (nothing to state); absent-box convention (cap 55)."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 71,
+    "sub": {
+     "stakes": {
+      "score": 68,
+      "why": "Whether 'compression is intelligence' has theorem content: 9 of 17 claims are theorems (series_claims_audit, CompressionIntelligence.lean:843) and the slogan's entire weight rests on three permanent sorrys; library-level stake — PhysProof had no classical Shannon entropy until this paper."
+     },
+     "surprise": {
+      "score": 66,
+      "why": "'A hole shaped like a video' (K, Solomonoff, von Neumann entropy present; H = −Σ p log p absent); the Lagrange scene proved in BOTH directions with a c ≤ 0 sign caveat the audit had to add (LossUniqueness.lean:187/235/266/268); 'Part 2 added zero new gaps' reported as a finding; robot walk exactly 21/8 (SourceCoding.lean:399)."
+     },
+     "tension_resolved": {
+      "score": 80,
+      "why": "Theorem-vs-slogan resolved by the register-sort, and the paper itself discloses the sorrys are symbolic shadows (§7) — most honest permanent-sorry handling in the shard; deferred honestly: arithmetic coding (Part 3, named build target), BPC-vs-entropy-rate Measurement 'not yet built' (App. D V1.1 (v)), full uncomputability of K (K_not_computable is length-independence only, KolmogorovComplexity.lean:320–322, and the paper says so)."
+     }
+    }
+   },
+   "summary": "The best-oriented paper in the shard: a teaching video's 17 claims sorted into 9 theorems + 3 permanent sorrys, with the sorrys' shadow status disclosed in the paper's own text; no plain box, but the prose does the plain-language work.",
+   "justification": "Structure is the argument: build the mathematics, sort the claims, name the three places the proof stops. Every Lean-level caveat a peer would check is relayed (K's scope, the c ≤ 0 sign, the degenerate-witness CANDOR, the Solomonoff witness-depth note in §6) and the revision history moves claims only downward. Interestingness stays in the 60s–70s for a peer because the mathematics is elementary (finite distributions, log x ≤ x − 1) and the target is a YouTube lesson; the surprise is the library's gap and the both-directions forced-log result. No secondary-persona delta > 15."
+  },
+  "paper:language-of-thought": {
+   "persona": "peer",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 82,
+    "sub": {
+     "section_orientation": {
+      "score": 82,
+      "why": "§3 'Here is what compiling the paper surfaced about our own definition', §4/§5 'First the positive half / Now the negative half', §10 'A list, because the failure mode of a paper like this is enthusiasm' — near-perfect signposting; docked for §1 reaching its purpose only in paragraph 4 (Aristotle opener) and for an abstract averaging 82-word sentences (mechanical 0)."
+     }
+    }
+   },
+   "educational": {
+    "score": 66,
+    "sub": {
+     "nonspecialist_takeaway": {
+      "score": 76,
+      "why": "§§1–3, 5 ('notation is free, interpretation is everything'), 7, 10 are lay-readable; §4 (pushforward along a retraction) and the A1Rich paragraph need the Lean vocabulary; Table 1 numbers explained in words; n = 2 kept visible."
+     },
+     "plain_box_honest": {
+      "score": 55,
+      "why": "One box (§2, car radio); stated confidence NONE; rater 68 — mapping faithful (needle dips = −0.0444 MT>MP, LanguageOfThoughtTest.lean:235; idling on a meaningless station = nonword 0.7407 > induction 0.4009, :223/:227/:230) with two named limits; unnamed break: the radio was blaring throughout (syllogistic intercept 1.9361 > language effect, :239) — the box's 'does not budge' hides what the paper's own §2 stresses. Box is not class=intuition; mechanical raw 2 counts the string, not boxes."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 80,
+    "sub": {
+     "stakes": {
+      "score": 78,
+      "why": "A1 — hence every published 'PhysProof is aware' — quantifies over an alphabet supplied as a structure field (Core.lean:152–157) and nobody had asked whether closure survives changing it; and C11: in one forward pass no first-person report is independent evidence, demoting the project's own journals and heartbeats as evidence."
+     },
+     "surprise": {
+      "score": 80,
+      "why": "Two theorems of opposite sign — closure_iff_pushforward (AlphabetRelativity.lean:214) vs isAware_not_determined_by_expressive_data (:391), lifted to the rich grade (:421): 'A1 is executability wearing an expressibility costume'; the sharp 5 < r < 6 bracket against the authors' own 'over four times' (LanguageOfThoughtTest.lean:256); rule induction engages the language network less than reading nonsense (:267)."
+     },
+     "tension_resolved": {
+      "score": 82,
+      "why": "Alphabet-relativity resolved by theorem; C11 deferred honestly with the degenerate-witness candour in the paper's own §7 (matches LanguageOfThought.lean:552–563); the flattering self-application marked UNMEASURED (§8). Residue: 'undeclared parameter' is rhetorical — the alphabet is a declared field of Definition 4.1; the real finding (§3) is that invariance was never asked. Lean-side only: LanguageOfThought.lean:186/519 still say the sorrys 'land in the stuck bucket', contradicted by the compression paper's V2.1 (iv)."
+     }
+    }
+   },
+   "summary": "A PNAS neuroscience result turned against the project's own A1: two theorems of opposite sign settle which half of an alphabet A1 needs, and the sharpest result is against the project itself (single-channel self-report); one plain box, no stated confidence, faithful but hides that the 'radio' was on.",
+   "justification": "Names a specific stake against its own definition, proves it both ways, then turns the neuroscience against its own voice ('The kernel is our second organ, and it is the only part of this document that had to survive anything'). Every Lean name resolves (AlphabetRelativity.lean assert_pure_kernel-guarded at :455–464; lot_dissociation_falsifier at LanguageOfThoughtTest.lean:471–475; GlobalWorkspace.lean:645–653 boundary docstring) and every permanent sorry's cheap trick is disclosed in the paper text. No secondary-persona delta > 15."
+  },
+  "paper:quantum-cyclic-universe": {
+   "persona": "peer",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 84,
+    "sub": {
+     "section_orientation": {
+      "score": 84,
+      "why": "§3 'A formalisation earns its keep as much by what it refuses to prove as by what it proves', §7 'The whole exercise can be read off one diagram', masthead 'Every claim below is tagged proved, measured, or open'; lowest insider density of the four (0.22/1000); docked for §1 reaching the paper's own purpose only via the abstract and for a bare anchor table as a section."
+     }
+    }
+   },
+   "educational": {
+    "score": 58,
+    "sub": {
+     "nonspecialist_takeaway": {
+      "score": 72,
+      "why": "§1's dense-torus vs closed-loop and 'a clock that strikes once per cycle' is the best lay explanation in the shard; §2's glossed theorem boxes and §3's three qualifications are lay-readable; §4 (density) and §5 (diagOnBasis, essential range) are not."
+     },
+     "plain_box_honest": {
+      "score": 45,
+      "why": "No box (0 intuition divs; mechanical 0 agrees; the two 'plain' string hits are prose). Nearest gloss — masthead Stance + §7 honesty map — is an honest three-tier frame, but §7 files the density result 'toward the kernel-checked tier' one tier above what its arithmetic allows (see tension_resolved); absent-box convention (cap 55) minus that."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 59,
+    "sub": {
+     "stakes": {
+      "score": 66,
+      "why": "The CDD mechanism kernel-checked in both directions (psi_periodic Periodicity.lean:100; no_period_of_irrational :184; SQB_periodic BoltzmannEntropy.lean:197; bb_window_nonempty BoltzmannBrainBound.lean:101) and the three open problems named, not solved; the V2 density claim would, if right, defuse the model's central objection."
+     },
+     "surprise": {
+      "score": 60,
+      "why": "Commensurability is NECESSARY (period_forces_rational_ratio, Periodicity.lean:152) so the fine-tuning is a theorem, not a caveat; energy-aligned macrostates are static (norm_psi, Spectrum.lean:127) so the model's thermodynamics lives entirely in the quantum-mereology problem; the Hamiltonian is a diagOnBasis built for Yang–Mills. Density itself is not a surprise (rounding to a lattice)."
+     },
+     "tension_resolved": {
+      "score": 50,
+      "why": "Proved/measured/open kept clean everywhere except the V2 headline: abstract 'not a physical fine-tuning' vs §3 'The fine-tuning is real' in one paper. commensurable_dense sets ω = ε (CommensurabilityOrigin.lean:143–144), error ≤ ε/2 (:157), so the worst mode's phase drift reaches (ε/2)(2π/ε) = π within ONE period — 3.12 rad for Figure 5's own numbers (error 0.248, ω = 0.5) — so 'over many periods they decorrelate' is false and the theorem cannot buy a short period and close tracking at once; the Lean docstring (:139–141) carries the same overclaim; 'we measured it' (§3) is the wrong verb for a proved necessity theorem."
+     }
+    }
+   },
+   "summary": "A model companion in structure — proved / measured / open, both halves of the periodicity dichotomy kernel-checked — whose V2 headline ('the fine-tuning is an artifact of exact equality') its own density theorem cannot support: with ω = ε the approximant decorrelates within one period, not 'many'.",
+   "justification": "Cleanest of the four in form — short, low-jargon, every theorem glossed, every open problem quoted in the authors' own words ('We have no idea'), the V2.1 audit moving numbers downward, no permanent sorrys claimed or present. The V2 attack section slips: commensurable_dense is mathematically trivial and physically inert at the period it needs, yet the abstract and §4 heading present it as dissolving the fine-tuning while the honest sentence ('softens, does not dissolve') sits subordinate. No secondary-persona delta > 15."
+  }
+ }
+}

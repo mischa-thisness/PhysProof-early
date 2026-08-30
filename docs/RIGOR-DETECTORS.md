@@ -423,8 +423,8 @@ into the haystack dropped the detector's own founding instance while the
 **self-test stayed green**, because the fixture never defined the type
 the index needed and so the index path was never exercised. A green
 self-test over a fixture that avoids the code path is not a test of that
-path. Full arc, and the read of every first-run hit (4 of 5 genuine), in
-the script docstring.
+path. Full arc, and the read of every first-run hit (four of the five
+were genuine), in the script docstring.
 
 **Session 864 — bug 6, and the false positive retired.** s859 left the
 one false positive (`C0Semigroup`) unsuppressed on purpose: suppressing

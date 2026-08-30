@@ -1610,6 +1610,15 @@ else
     # This session's own additions/modifications under PhysProof/, JOURNAL/,
     # Papers/, META/, docs/, ... are KEPT (s671: dropping them produced a pushed
     # broken commit). ALLOW_PRESTAGED_COMMIT=1 commits ALL pre-staged work.
+    #
+    # s889: `reports/*` and `.lei-audit-shards/*` added to the keep-list. They
+    # were absent, so the guard classified 29 of the LEI audit's 32 pre-staged
+    # deliverables as foreign — 14 shard JSONs and 15 report markdowns. Because
+    # git_add_tracked only re-stages files that are ALREADY TRACKED, unstaging a
+    # NEW file drops it from the commit permanently and silently: the close-out
+    # would have published a journal citing `reports/lei-audit-2026-08-29/**`
+    # while that directory existed nowhere in the repository. Same s671 failure
+    # shape (a guard dropping this session's own new output), one directory over.
     if [ -n "$PRE_STAGED" ] && [ "${ALLOW_PRESTAGED_COMMIT:-0}" != "1" ]; then
         FOREIGN_ENTRIES=""
         while IFS= read -r p; do
@@ -1621,8 +1630,8 @@ else
             fi
             # Non-deletion: keep iff it is one of THIS session's output paths.
             case "$p" in
-                PhysProof/*|JOURNAL/*|scripts/*|dashboard/*|dashboard-v2/*|docs/*|tests/*|Papers/*|META/*|.claude/sessions/*|.devlog/*) : ;;
-                CLAUDE.md|README.md|Makefile|lakefile.toml|lean-toolchain|PhysProof.lean|.gitignore|Linter.lean|AUTONOMY.md|DIRECTIVES.md|MEMORY.md|Claude.Nature.md|heartbeats.md|heartbeats.json|GEMINI*.md) : ;;
+                PhysProof/*|JOURNAL/*|scripts/*|dashboard/*|dashboard-v2/*|docs/*|tests/*|Papers/*|META/*|reports/*|.lei-audit-shards/*|.claude/sessions/*|.devlog/*) : ;;
+                CLAUDE.md|README.md|ROADMAP.md|OPERATIONS.md|PROTOCOLS.md|Makefile|lakefile.toml|lean-toolchain|PhysProof.lean|.gitignore|Linter.lean|AUTONOMY.md|DIRECTIVES.md|MEMORY.md|Claude.Nature.md|heartbeats.md|heartbeats.json|GEMINI*.md) : ;;
                 .sorry-db|.audit-db|.contagion-db|.signature-registry|.proof-metrics-db|.strategy-index.json|.emit-stats-done|.emission-compliance.json|.emission-analytics.json|.retrospective.json|.daemon-registry.json) : ;;
                 *) FOREIGN_ENTRIES="${FOREIGN_ENTRIES}${p}"$'\n' ;;
             esac

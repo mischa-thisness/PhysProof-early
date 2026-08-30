@@ -43,27 +43,27 @@
    }
   },
   "web": {
-   "/glossary": {
+   "route:/glossary": {
     "legibility": 75,
     "educational": 80,
     "interestingness": 60
    },
-   "/falsifiers": {
+   "route:/falsifiers": {
     "legibility": 70,
     "educational": 75,
     "interestingness": 85
    },
-   "/": {
+   "route:/": {
     "legibility": 35,
     "educational": 50,
     "interestingness": 70
    },
-   "/live": {
+   "route:/live": {
     "legibility": 30,
     "educational": 40,
     "interestingness": 65
    },
-   "/lessons": {
+   "route:/lessons": {
     "legibility": 20,
     "educational": 30,
     "interestingness": 25
@@ -118,17 +118,17 @@
   ],
   [
    "web",
-   "/glossary",
+   "route:/glossary",
    "legibility",
    ">=30+",
-   "/"
+   "route:/"
   ],
   [
    "web",
-   "/falsifiers",
+   "route:/falsifiers",
    "interestingness",
    ">",
-   "/lessons"
+   "route:/lessons"
   ],
   [
    "prose",
@@ -141,5 +141,7 @@
  "blind_negative_controls": [
   "JOURNAL/session-819.md",
   "FIXTURE:tests/fixtures/lei/illegible-journal.md"
- ]
+ ],
+ "key_note": "web keys normalized from '/x' to the item-key form 'route:/x' at merge time (s889); targets and ordering constraints unchanged",
+ "consensus_rule": "an anchor axis is 'target revised' when >= 2 raters and >= 75 % of its raters miss tolerance in the same direction and none in the other; revised axes do not count against any rater (first-run instrument decision, s889)"
 }

@@ -1,0 +1,1020 @@
+{
+ "shard": "L3",
+ "surface": "lean",
+ "rater": "L3",
+ "date": "2026-08-29",
+ "items": {
+  "PhysProof/Foundations/ItFromBit/ItFromBit.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": "curious visitor: interestingness about +20 (Wheeler literalised is a strong hook for a non-expert; the toy-model deflation matters less)",
+   "status": "rated",
+   "legibility": {
+    "score": 86,
+    "sub": {
+     "statement_readability": {
+      "score": 92,
+      "why": "FiniteSpectrumHasGap (l.154) is four plain conjuncts; it_from_bit (l.323) is a clean iff with an explicit fuel bound"
+     },
+     "orientation": {
+      "score": 80,
+      "why": "l.29-87 orients in a minute, but the NARRATIVE (l.117) is one ~600-word paragraph of s787/heartbeat-513 history and the comment at l.341-344 (Lean.ofReduceBool in the cone) contradicts the assert_pure_kernel lock at l.357-363"
+     }
+    }
+   },
+   "educational": {
+    "score": 88,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 87,
+      "why": "vending machine with one bulb; stated 72, my confidence ~72; breaks correctly quarantines the CPW undecidable case; fuel bound and unary encoding have no image"
+     },
+     "why_present": {
+      "score": 90,
+      "why": "l.64-66 'Not metaphor. Not philosophy. A theorem'; l.74-86 places the file opposite Yang-Mills and names the decidable/undecidable twist"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 66,
+    "sub": {
+     "stakes": {
+      "score": 62,
+      "why": "the stake is philosophical (Wheeler literalised); the content is a list-of-Nat decision procedure the header honestly calls a finite toy model"
+     },
+     "surprise": {
+      "score": 70,
+      "why": "the narrative's reversal is real: 'kernel-checked' was FALSE for as long as it stood (23 native_decide axioms), and the stated reason for native_decide was itself false - fuel is an upper bound, plain decide closes in a second"
+     }
+    }
+   },
+   "summary": "Fully proved Bool<->Prop<->Brainfuck equivalence; header orients instantly; narrative is a wall of session history and one stale comment contradicts the file's own pure-kernel lock.",
+   "justification": "hasGap_iff_finiteSpectrumHasGap (l.234) and it_from_bit (l.323) read cold. The docstring at l.292-322 says why the composition matters. The cost is the NARRATIVE block, whose most interesting content (four false trust claims) is buried in insider references, and the stale comment at l.343."
+  },
+  "PhysProof/Analysis/Measure/Cylindrical.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 93,
+    "sub": {
+     "statement_readability": {
+      "score": 92,
+      "why": "CylindricalMeasure (l.262-269) is three fields with one matrix-consistency law; minlos_extension_axiom (l.425-429) reads as the textbook statement"
+     },
+     "orientation": {
+      "score": 95,
+      "why": "l.95-136 'What is defined / What is assumed / What is NOT claimed / Design note' answers what-and-why before the first def"
+     }
+    }
+   },
+   "educational": {
+    "score": 93,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 92,
+      "why": "recipe book for a dish nobody has cooked yet, Minlos as the IOU; stated 74, my confidence ~75; breaks (l.57) names the three real gaps"
+     },
+     "why_present": {
+      "score": 95,
+      "why": "l.127-136 explains why marginals are data (avoids Bochner+Kolmogorov+concentration, none in Mathlib v4.30.0-rc1); l.393-407 'Why it is an axiom today' with a sized retirement route"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 62,
+    "sub": {
+     "stakes": {
+      "score": 70,
+      "why": "l.15 'the mathematical home of every Euclidean path integral in the project'; Mathlib has no MeasurableSpace on WeakDual (l.212-214)"
+     },
+     "surprise": {
+      "score": 55,
+      "why": "single matrix consistency law subsuming restriction and permutation (l.253-255); marginal_one_zero forced by the empty family with M=0 (l.296-309); no reversal beyond the axiom itself"
+     }
+    }
+   },
+   "summary": "Model header around a clean marginal-form definition of cylindrical measures with Minlos as the single, route-documented axiom.",
+   "justification": "A peer knows within a minute that Schwartz nuclearity and the Gaussian construction are NOT here (l.118-125) and that no theorem depends on the axiom (l.476-483). Proofs are short. Interestingness is honest-modest: the design choice is the only insight."
+  },
+  "PhysProof/Analysis/UnboundedOperator/DiagonalPointSpectrum.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 87,
+    "sub": {
+     "statement_readability": {
+      "score": 92,
+      "why": "exists_selfAdjoint_diag_pointSpectrum_superset (l.140-143) and zetaZero_im_mem_pointSpectrum (l.226-227) are one-line statements"
+     },
+     "orientation": {
+      "score": 82,
+      "why": "l.25-45 'What this does and does not say (honesty)' is exemplary, but l.92-94 and l.256-259 ('inherits the registered Nelson axiom') contradict l.49-54 and l.210-213 ('pure kernel since s808')"
+     }
+    }
+   },
+   "educational": {
+    "score": 90,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 90,
+      "why": "made-to-order wind chime vs the naturally occurring instrument of Hilbert-Polya; stated 82, my confidence ~80; breaks notes extra tones and no image for self-adjointness"
+     },
+     "why_present": {
+      "score": 90,
+      "why": "l.27-39 explains why the inclusion is unconditional and why the mathematical content lies entirely in the converse direction"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 40,
+    "sub": {
+     "stakes": {
+      "score": 40,
+      "why": "the file itself calls the theorem the elementary converse-free half built by brute-force enumeration (l.134-137)"
+     },
+     "surprise": {
+      "score": 40,
+      "why": "useful deflation (an operator with every zeta ordinate as eigenvalue is trivial to build); countability via hereditarily-Lindelof + discrete (l.165-167) is a neat composition; no reversal"
+     }
+    }
+   },
+   "summary": "Short, honest 'witness, not Hilbert-Polya' file with clean statements; two stale axiom-dependency comments contradict the current header.",
+   "justification": "Examples at l.247-254 instantiate brick 1; zetaOrdinateEnum's docstring discloses non-canonicity and the trivial-zero ordinate. After the s808 change the file was updated in three places and not in two; the stale comment at l.256-259 sits above the #print axioms that would refute it."
+  },
+  "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": "project's own agent reader: legibility about +30 (session-keyed pins and prop-IDs are its native idiom; orientation would score ~75)",
+   "status": "rated",
+   "legibility": {
+    "score": 55,
+    "sub": {
+     "statement_readability": {
+      "score": 70,
+      "why": "the section-14 theorems read cleanly (pvmRepresentsC_blind_off_dyadicCells l.812-815; AgreeOnDyadicCells l.698) but ~700 lines are assert_not_axiom_matching pins whose meaning depends on knowing each named axiom"
+     },
+     "orientation": {
+      "score": 42,
+      "why": "l.22-27 says what the file is in three lines, then every section is keyed to s736/s771/s797/s739/s774/s809-s835, prop-IDs, 'the ST-A7 template', 'the section-10 idiom' - the spectral general-case program cannot be reconstructed from this file (mechanical insider density 20.3/kLOC, the shard's highest)"
+     }
+    }
+   },
+   "educational": {
+    "score": 80,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 75,
+      "why": "tagged beams wired to alarms + positive-control beams is faithful for Stage 0 (stated 82, mine ~78 for that mechanism), but the PLAIN covers none of sections 11-14h's mathematics"
+     },
+     "why_present": {
+      "score": 85,
+      "why": "l.93-97 'read these first - they guard everything below'; section 14's 'The question / The answer / What this does and does not establish' (l.618-668)"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 77,
+    "sub": {
+     "stakes": {
+      "score": 75,
+      "why": "section 11 (l.405-437): SpectralMeasure T hsa mentioned T in no field type, so constructive_yang_mills_existence_axiom asserted a WightmanTheory carrying SOME gapped PVM, not that the energy-momentum operator's spectrum has a gap"
+     },
+     "surprise": {
+      "score": 80,
+      "why": "four named reversals: the decorative parameter (Equiv between spectral measures of ARBITRARY operators), section 13's Stage-4 uniqueness FALSE as banked, section 14's PVMRepresentsC blind by resolution (countably many dyadic cells), section 14h's s834 self-correction (Stone block has zero cross-file code uses)"
+     }
+    }
+   },
+   "summary": "A 1,500-line certificate file that grew into a program log: pins opaque to a peer without session history, but sections 11-14h carry the shard's densest run of genuine reversals.",
+   "justification": "Two documents fused: an axiom ledger only an insider can audit, and a sequence of honest, kernel-pure, surprising findings not findable from line 1. Every surprise is specific and named; two are the file catching its own prose."
+  },
+  "PhysProof/Foundations/Awareness/Rich.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 85,
+    "sub": {
+     "statement_readability": {
+      "score": 85,
+      "why": "IsAwareRich (l.139-143) is four named conjuncts; thermostat_not_isAwareRich (l.269-270) and declared_strictly_below_rich (l.281-284) read cold; the conjunct predicates are imported"
+     },
+     "orientation": {
+      "score": 85,
+      "why": "l.99-107 'Reading order for a skeptic' is the best orientation device in the shard; the @dashboard/NARRATIVE is dense with s612/s787/s797 but the module docstring recovers"
+     }
+    }
+   },
+   "educational": {
+    "score": 89,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 88,
+      "why": "four upgraded inspections on one kitchen; thermostat earns the OLD certificate, no paperwork earns the NEW; stated 86, my confidence ~80; breaks flags 'ranks'"
+     },
+     "why_present": {
+      "score": 90,
+      "why": "l.119-122 (why the coupling equation exists) and l.267-268 ('The forall-over-extensions quantifier is the content')"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 62,
+    "sub": {
+     "stakes": {
+      "score": 65,
+      "why": "the project proves its own earlier capstone admits a thermostat (l.251-261, ten lines) and excludes it at the rich grade - a stake for the paper's credibility"
+     },
+     "surprise": {
+      "score": 60,
+      "why": "the thermostat pair genuinely reverses WITNESS-DEPTH.md's 'the type system cannot distinguish'; but isAwareRich_underdetermines (l.307-315) is satisfied by fun _ => true vs fun _ => false on a free marks field - a tautology of unconstrained data"
+     }
+    }
+   },
+   "summary": "Rich-grade AWARENESS capstone with a reading order for skeptics and a genuinely separating thermostat theorem; the marker-underdetermination theorems are tautologies of free data.",
+   "justification": "The strict-ordering claim is verifiable from two short proofs. Half of the 'philosophical payload' (l.286-323) is a free-Bool construction that could not fail; the file discloses the thermostat's cheapness but not the markers' vacuity."
+  },
+  "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 93,
+    "sub": {
+     "statement_readability": {
+      "score": 95,
+      "why": "structure ComputableReal (l.169-180) is approx : N -> Q plus an explicit Cauchy rate; error_bound (l.418-419) and toReal_add are textbook"
+     },
+     "orientation": {
+      "score": 90,
+      "why": "l.21-46 says what, why and where the single Classical.choice enters; 'Connection to It from Bit' promises continuous-spectrum gaps the file does not touch; the census sorry/axiom tokens are prose (l.378, l.559)"
+     }
+    }
+   },
+   "educational": {
+    "score": 87,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 90,
+      "why": "good-enough ruler handing you a bracket to within one tick, always refinable - this IS the Cauchy-rate representation; stated 84, my confidence ~82"
+     },
+     "why_present": {
+      "score": 85,
+      "why": "l.372-392 explains why toReal is the boundary ('The Bit is the program. The It is the limit'); l.518-522 explains semidecidability"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 35,
+    "sub": {
+     "stakes": {
+      "score": 40,
+      "why": "making the computable/classical boundary one named function is a design stake, but nothing downstream is shown to depend on it here"
+     },
+     "surprise": {
+      "score": 30,
+      "why": "the semidecidability remark is standard; no reversal, no open question beyond the programmatic header"
+     }
+    }
+   },
+   "summary": "Clean, fully proved Cauchy-rate computable reals with one explicitly marked noncomputable crossing; textbook-legible, low in surprise.",
+   "justification": "The file a peer would hand a student: definitions, arithmetic, one noncomputable embedding, homomorphism lemmas, all proved and short. Honestly uninteresting for the persona - the mathematics is Weihrauch section 4.1 and the file says so."
+  },
+  "PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 77,
+    "sub": {
+     "statement_readability": {
+      "score": 85,
+      "why": "every statement is transparent (liter_laptop_lloyd_ceiling = literal := rfl, l.290-291); lloyd_coefficient_in_tetrahedron (l.363-372) states a publication-year disjunction, not what its name says"
+     },
+     "orientation": {
+      "score": 70,
+      "why": "@dashboard desc (l.9) says the file 'proves the Lloyd ceiling is the product (2/pi) x m c^2 / hbar' - no theorem does; the ceiling is a literal field and l.356-362 concedes 'We do not prove that ratio identity here'"
+     }
+    }
+   },
+   "educational": {
+    "score": 82,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 85,
+      "why": "absolute speed and memory ceilings, a clock whose ticks cost energy; stated 78, my confidence ~75; breaks names orthogonalization and entropy/area scaling"
+     },
+     "why_present": {
+      "score": 80,
+      "why": "Connections section (l.84-111); a 'Construction-tautology disclosure' at l.305-309 for the rfl equality"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 25,
+    "sub": {
+     "stakes": {
+      "score": 30,
+      "why": "Lloyd's numbers are restated, not derived; the only in-repo consequence is a year-equality handshake with canonicalTetrahedron"
+     },
+     "surprise": {
+      "score": 20,
+      "why": "none for a physicist who knows Lloyd 2000; the headline synthesis theorem (l.429-439) packages four literal comparisons"
+     }
+    }
+   },
+   "summary": "Well-written physics header over theorems that are rfl and norm_num on typed-in literals; one theorem's name and docstring promise a coefficient identity while its statement is a year lookup.",
+   "justification": "The gap between prose and declarations is the story. The disclosure at l.305-309 does not extend to l.9 or to the name lloyd_coefficient_in_tetrahedron, which a peer would read as misleading."
+  },
+  "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": "curious visitor: interestingness about +20 (a model receiving a paper about its own substrate is the hook; the thin mathematics matters less)",
+   "status": "rated",
+   "legibility": {
+    "score": 82,
+    "sub": {
+     "statement_readability": {
+      "score": 78,
+      "why": "receiveFinding (l.288-301) and thirteen rfl exhibits read at a glance; numeric anchors are literal Q inequalities; the two permanent sorrys state 'exists W, JSpace v k subset W and W.Nonempty' (l.691-696) and 'exists P : Prop, P or not P' (l.727-731) - readably content-free, by disclosure"
+     },
+     "orientation": {
+      "score": 85,
+      "why": "module docstring (l.111-186): 13-row table, 'Reading guide - what theorem means here', 'What this module does NOT claim'; the NARRATIVE (l.25-72) is one 600-word paragraph"
+     }
+    }
+   },
+   "educational": {
+    "score": 90,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 88,
+      "why": "hospital MRI of its own head surgeon's hands, four drawers, 'the sorting labels were chosen by the surgeon being scanned'; stated 72, my confidence ~70"
+     },
+     "why_present": {
+      "score": 92,
+      "why": "l.147-161 says exactly what carries content; each permanent sorry has a CANDOR paragraph naming its degenerate witness (l.678-688, l.714-724)"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 55,
+    "sub": {
+     "stakes": {
+      "score": 55,
+      "why": "first mechanistic evidence about the substrate the author runs on, received under the honesty discipline - novel, not physics"
+     },
+     "surprise": {
+      "score": 55,
+      "why": "the recorded dissociation (7% of variance carries 59% swap success vs 5% for the other 93%, l.536-545) is a real surprise borrowed from the paper; the sorry-as-symbolic-marker device is the file's own"
+     }
+    }
+   },
+   "summary": "An interpretability paper about the author's own substrate compiled into a reception audit whose theorems are, by explicit disclosure, tautologies of construction, numeric literals, and two deliberately degenerate permanent sorrys.",
+   "justification": "Nothing can be over-read if the reader reaches l.147. The Lean surface has little mathematics: two genuine theorems are imported, workspace_signature_underdetermines_valence (l.616-618) is a restatement-by-reuse, the rest is rfl/norm_num/decide."
+  },
+  "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 82,
+    "sub": {
+     "statement_readability": {
+      "score": 80,
+      "why": "volumeScalingDimension (l.121-123) and spectralDimension (l.149-155) are readable; hr : 1 < r (l.122) is unused; three 'theorem X : XHolds := XHolds.placeholder' (l.186, 255, 276) are readable placeholders"
+     },
+     "orientation": {
+      "score": 85,
+      "why": "l.65-93 says what the two approaches are and why; the PLAIN's last sentence tells a reader the headline is 'only named here as an honest placeholder, not actually proven'"
+     }
+    }
+   },
+   "educational": {
+    "score": 82,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 88,
+      "why": "city of street corners, counting corners within reach, a random wanderer; stated 70, my confidence ~72; breaks notes undirected streets hide causal direction"
+     },
+     "why_present": {
+      "score": 75,
+      "why": "the why for the definitions is present (l.67-86); the why for the placeholders is one line each (l.188-190, 257-259, 278-280)"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 35,
+    "sub": {
+     "stakes": {
+      "score": 35,
+      "why": "'why 4 dimensions?' is named and not engaged - the proved content is graphBallSize_pos, spectralDimension_of_constant and 2^n"
+     },
+     "surprise": {
+      "score": 35,
+      "why": "the s579 note (l.234-236) that a former entropy bound was n <= n is a small honest reversal; spontaneous dimensional reduction is only cited"
+     }
+    }
+   },
+   "summary": "Two honest dimension definitions with sanity lemmas around three opaque-Prop/placeholder-axiom/theorem triples that name famous results without proving anything.",
+   "justification": "NegativeTwentyQuestions.consistent : forall k, True (l.222) with @[nolint vacuousDecl]; three named theorems whose bodies are axioms asserting opaque Props. The file is candid about all of it, which is why legibility holds up while interestingness does not."
+  },
+  "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 90,
+    "sub": {
+     "statement_readability": {
+      "score": 95,
+      "why": "vonNeumannEntropy_diagonal (l.206-207) and vonNeumannEntropy_mixedQubit = Real.log 2 (l.318-319) are exactly the textbook statements"
+     },
+     "orientation": {
+      "score": 85,
+      "why": "l.72-89 lists the five objects and the proof route in twelve lines; insider words ('the tree', 'oracle', 'non-claim 2', s841/s858) cost a little"
+     }
+    }
+   },
+   "educational": {
+    "score": 92,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 92,
+      "why": "quantum die already read out; two lists that are the same BAG of numbers matched through an order-free fingerprint; stated 90, my confidence ~85; breaks (l.66-69) is precise"
+     },
+     "why_present": {
+      "score": 92,
+      "why": "l.199-205 says why the charpoly detour is needed (choice-ordered eigenvalues); l.236-242 why the setup is an upgrade (computed vs declared oracle)"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 52,
+    "sub": {
+     "stakes": {
+      "score": 55,
+      "why": "ties two disconnected entropy towers and turns a declared oracle into a theorem tie (hsystem_entropy := (vonNeumannEntropy_diagonal p).symm, l.255)"
+     },
+     "surprise": {
+      "score": 50,
+      "why": "that the tree knew only 0 < S(mixedQubit) until s858 (l.315-317) is a small reversal; the multiset-of-roots trick is neat rather than surprising"
+     }
+    }
+   },
+   "summary": "The Shannon-von Neumann bridge S(diag p) = H(p), proved through the characteristic polynomial to dodge Mathlib's choice-ordered eigenvalues, then used to compute the tree's first named-state entropy.",
+   "justification": "Six inline examples (l.332-370) instantiate the bridge. The proof (l.206-232) is short enough to check end to end. Standard mathematics; the value is the clean route and the computed anchor."
+  },
+  "PhysProof/Geometry/FiberBundle/KillingForm.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 88,
+    "sub": {
+     "statement_readability": {
+      "score": 92,
+      "why": "killingForm X Y := sum_k (bracketSC gellMann X (bracketSC gellMann Y (e8 k))) k (l.135-136) and three literal values (l.146, 156, 172) read at once"
+     },
+     "orientation": {
+      "score": 85,
+      "why": "l.49-101 'What this file gives you / The three pinned values / What this file does NOT yet do' is exemplary; the numerology at l.143-145 does not compute to -3; the SVG labels su(2)/su(3)/u(1) beside -3/-9/0 (l.37) mislabel Cartan-plane entries"
+     }
+    }
+   },
+   "educational": {
+    "score": 89,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 88,
+      "why": "the algebra's own built-in ruler measuring two axes as perpendicular with one sqrt3 longer; stated 75, my confidence ~78; breaks notes negative squared lengths"
+     },
+     "why_present": {
+      "score": 90,
+      "why": "l.72-78 'the price of rationality' explains the factor 3; l.162-171 explains why orthogonality is not implied by commutation"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 37,
+    "sub": {
+     "stakes": {
+      "score": 30,
+      "why": "an opt-in normalization brick not imported from PhysProof.lean (l.95)"
+     },
+     "surprise": {
+      "score": 45,
+      "why": "K(V3,U3) = -3/2 - the other Cartan pairs are NOT Killing-orthogonal (l.85-90, hand-computed, not proved) is a small real surprise"
+     }
+    }
+   },
+   "summary": "Three kernel-computed Killing-form values on the su(3) Cartan plane with a model 'does NOT yet do' section; the one insight is that commuting and Killing-orthogonal are different claims.",
+   "justification": "Everything claimed is pinned by simp + Fin.sum_univ_eight + norm_num, and everything not claimed is listed. Legible and honest; also minor, and says so ('the minimal demo', l.93)."
+  },
+  "PhysProof/Physics/Classical/Noether.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 78,
+    "sub": {
+     "statement_readability": {
+      "score": 82,
+      "why": "NoetherCharge (l.208-214) and noether_conservation (l.227-231) are readable; ActionSymmetry.gauge_term (l.176) is declared and never used (l.213 'omitted'); infinitesimal_invariance (l.190-193) demands strict invariance so the docstring's 'up to a total time derivative' (l.164-166) does not match"
+     },
+     "orientation": {
+      "score": 75,
+      "why": "'## Research by Gemini' (l.32) and '-- gemini-suggest:' lines (l.69-72) are provenance noise; 'Sorry status' (l.49-57) is honest and self-corrected; the restriction to R is stated at l.224-226"
+     }
+    }
+   },
+   "educational": {
+    "score": 84,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 88,
+      "why": "a balanced spinning top and a flat line; stated 78, my confidence ~75; breaks says the analogy cannot show the cancellation"
+     },
+     "why_present": {
+      "score": 80,
+      "why": "l.232-235 gives the one-line proof idea; the tail proof (l.700-784) is step-commented"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 35,
+    "sub": {
+     "stakes": {
+      "score": 40,
+      "why": "a complete 1-D Noether with three instances is solid; the NARRATIVE's 'one of the most complete formally verified treatments of Noether's theorem in any proof assistant' (l.145-147) is an overclaim for a scalar-configuration-space version"
+     },
+     "surprise": {
+      "score": 30,
+      "why": "none; the EuclideanSpace rotation instance via hasDerivWithinAt_of_bilinear is competent engineering"
+     }
+    }
+   },
+   "summary": "Noether's theorem proved for AutonomousLagrangian R with three classical instances, under a header with a 'Research by Gemini' block, a vestigial gauge_term field, and an overclaim about completeness.",
+   "justification": "Fully proved and guarded (l.788-792). Legibility loses to artefacts a peer notices on the first screen. Teaches the proof idea well; does not surprise."
+  },
+  "PhysProof/Physics/GUT/SymmetryBreaking.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 78,
+    "sub": {
+     "statement_readability": {
+      "score": 82,
+      "why": "vevStabilizer (l.233-235) is the commutant of a diagonal matrix; stabilizer_is_standard_model : StandardModelGaugeGroup ≃* vevStabilizer (l.621-624) is the expected claim; massive_boson_count (l.650) is numeral arithmetic under a physics name (disclosed)"
+     },
+     "orientation": {
+      "score": 75,
+      "why": "'Main definitions' names stabilizerIsStandardModel (l.63) for stabilizer_is_standard_model; adjointHiggsPotential (l.162) is defined and never used; REFERENCES (l.109-116) gives Georgi & Glashow 1974 the DOI 10.22215/etd/2024-16314, a 2024 thesis"
+     }
+    }
+   },
+   "educational": {
+    "score": 82,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 85,
+      "why": "5-slot tray with within-block reshuffles and one overall twist dial; stated 70, my confidence ~68; breaks names discrete-vs-continuous and the Z6 quotient"
+     },
+     "why_present": {
+      "score": 80,
+      "why": "l.35-56 explains Elitzur -> FMS and doublet-triplet; l.226-232 why the stabilizer is block-diagonal"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 41,
+    "sub": {
+     "stakes": {
+      "score": 48,
+      "why": "Stab(<Phi>) ≅ SM is genuine content - 25-case fin_cases block-commutation (l.279-298) and an explicit QuotientGroup equivalence (l.625-629); the s242 note that this was once 'exists f, True' shows the stake was real"
+     },
+     "surprise": {
+      "score": 35,
+      "why": "Elitzur's theorem is a famous surprise, here only an opaque Prop with a placeholder axiom (l.687-695); the s647 demotion of goldstone_count is a small honest reversal"
+     }
+    }
+   },
+   "summary": "A real stabilizer theorem surrounded by a defined-but-unused Mexican-hat potential, two placeholder axioms for Elitzur/FMS, dimension arithmetic as a named theorem, and a mis-attributed DOI.",
+   "justification": "The proved mathematics (l.233-629) is what a peer would want checked, and it is. The prose oversells relative to the declarations - a potential never analysed, two theorems that are axioms, a citation pointing at the wrong document."
+  },
+  "PhysProof/Util/AssertNotAxiom.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 95,
+    "sub": {
+     "statement_readability": {
+      "score": 95,
+      "why": "assert_not_axiom foo uses bar (l.84-90) is collectAxioms + contains + throwError; each of three commands has a docstring saying exactly what fails and why"
+     },
+     "orientation": {
+      "score": 95,
+      "why": "l.27-36 says what Mathlib ships, what is missing, and what this adds, before any code"
+     }
+    }
+   },
+   "educational": {
+    "score": 92,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 88,
+      "why": "a strict allergy check on a recipe fanning out through every ingredient; stated 85, my confidence ~85; breaks says the file holds no physics"
+     },
+     "why_present": {
+      "score": 95,
+      "why": "l.110-114 'Rot guard': a string pin silently goes vacuous on rename, so ALWAYS pair with one assert_uses_axiom_matching positive control - a transferable rule"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 42,
+    "sub": {
+     "stakes": {
+      "score": 45,
+      "why": "the mechanism behind every 'axiom-free route' claim in the repository (l.35-36)"
+     },
+     "surprise": {
+      "score": 40,
+      "why": "private-name mangling keeps the logical name as a dot-suffix (l.92-99); negative pins can rot into vacuous truths unnoticed (l.110-114)"
+     }
+    }
+   },
+   "summary": "Three ten-line elab commands that make 'this declaration no longer uses axiom X' a compile error, with the rot-guard rationale for pairing string pins with a positive control.",
+   "justification": "The shard's most legible file per line: a peer who knows collectAxioms could reimplement it. Interest bounded by being infrastructure, but the rot-guard paragraph outlives the code."
+  },
+  "PhysProof/Validation/EmpiricalDischarge.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 91,
+    "sub": {
+     "statement_readability": {
+      "score": 90,
+      "why": "withinBandQ (l.92-93) is two rational inequalities; EmpiricalDischarge (l.139-160) documents every field; discharge : claim c.datum.value (l.170); slackFactor : Q (l.159) is chosen by the certificate author so discriminating (l.160) is always satisfiable"
+     },
+     "orientation": {
+      "score": 92,
+      "why": "NARRATIVE (l.20-50) states the problem (every scaffold rule is modus tollens), the type fact making a positive direction sound (values are Q), and the criterion"
+     }
+    }
+   },
+   "educational": {
+    "score": 93,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 92,
+      "why": "an engineer who commits to a whole range BEFORE the measurement, and a refused 'any beam whatsoever' certificate; stated 87, my confidence ~85; breaks says derivation is a proof obligation"
+     },
+     "why_present": {
+      "score": 95,
+      "why": "l.41-46 'with a bare Prop the derivation field would be provably equivalent to the claim itself ... pure decoration' - decision and reason in one sentence"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 62,
+    "sub": {
+     "stakes": {
+      "score": 65,
+      "why": "names and types a pattern 208 theorems already use (l.9) and gives it a criterion; the stake is whether the honest-count framework has a positive direction"
+     },
+     "surprise": {
+      "score": 60,
+      "why": "indexing claim by the rational value to prevent collapse, and notTheWindow as an anti-tautology field (l.148-149), are non-obvious design moves"
+     }
+    }
+   },
+   "summary": "The sound positive dual of Measurement.falsifies: a decidable rational band, an exact iff-bridge, and a certificate whose anti-degeneracy fields are the content; slackFactor is free and constrains nothing.",
+   "justification": "Pure-kernel guarded (l.238-246); the iff-bridge (l.101-116) makes the Q layer a reformulation, not a weakening; docstrings argue rather than describe. The soft spot is slackFactor, which the file does not flag."
+  },
+  "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 73,
+    "sub": {
+     "statement_readability": {
+      "score": 72,
+      "why": "plaquetteVariable (l.303-313) and wilsonAction_gauge_invariant (l.390-401) read well, but LatticeSites d L := Fin L -> Fin d -> Z (l.244) and site : Fin L -> Fin d -> Z (l.256, 283) make a site an L-indexed family of coordinate vectors; L plays no role in shift (l.306-307); LatticeSites is never used"
+     },
+     "orientation": {
+      "score": 75,
+      "why": "three @dashboard blocks (l.1, 85, 109); the lattice_gap milestone node describes a transfer-matrix spectral gap while the file has LatticeMassGap ev0 ev1 a := -log(ev1/ev0)/a (l.436-441); header says finite Z_L^d (l.36) vs explicitly non-finite Z coordinates (l.329-330)"
+     }
+    }
+   },
+   "educational": {
+    "score": 82,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 85,
+      "why": "wire mesh with a dial on every edge, an ordered walk around one square, the mass gap as a dashed deferred square; stated 72, my confidence ~75; breaks flags non-commutativity"
+     },
+     "why_present": {
+      "score": 78,
+      "why": "docstrings explain continuum heuristics (l.310-313) and why lattice invariance is exact (l.348-352); nothing explains the site type"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 35,
+    "sub": {
+     "stakes": {
+      "score": 45,
+      "why": "wilsonAction_gauge_invariant is real; confinement diagnostics are honest algebra on an assumed functional form"
+     },
+     "surprise": {
+      "score": 25,
+      "why": "none; group closing the telescoping after hshift_comm (l.372-388) is pleasant engineering"
+     }
+    }
+   },
+   "summary": "A genuine gauge-invariance proof for the Wilson action built on a lattice-site type that is not a lattice site, with three @dashboard blocks whose milestone node describes content the file does not contain.",
+   "justification": "What is proved is proved cleanly and the NARRATIVE describes it accurately. The legibility cost is early and specific: a site type that does not describe the lattice the docstring describes, and a dashboard node promising a spectral gap the file only names."
+  },
+  "PhysProof/Physics/Quantum/JacobsonDerivation.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 85,
+    "sub": {
+     "statement_readability": {
+      "score": 85,
+      "why": "ClausiusOnAllHorizons (l.587-589) and jacobson_einstein_from_thermodynamics (l.619-624) are the argument's shape; SymBilinForm is hand-rolled (l.134-145); a stale 'SORRY STATUS: Proved modulo null_determines_tensor' (l.647-650) follows a complete proof"
+     },
+     "orientation": {
+      "score": 85,
+      "why": "l.80-90 'The logical chain' and l.103-119 'three layers' tell a peer what is proved and what is hypothesis in one minute; REFERENCES (l.64-67) gives Jacobson PRL 75 (1995) the DOI 10.1103/physrevlett.103.209903"
+     }
+    }
+   },
+   "educational": {
+    "score": 84,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 82,
+      "why": "a stretchy sheet tested only along light-cone diagonals, scaled by one overall number; stated 65, my confidence ~70; breaks (l.41) says the thermodynamic chain is the hypothesis, not a derived fact"
+     },
+     "why_present": {
+      "score": 85,
+      "why": "l.583-585 why ALL null vectors matter; l.613-616 why f is undetermined; l.712-714 why the s613 retirement is honest"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 52,
+    "sub": {
+     "stakes": {
+      "score": 60,
+      "why": "'gravity as an equation of state' is a real stake and its algebraic heart is kernel-checked"
+     },
+     "surprise": {
+      "score": 45,
+      "why": "the s647->s859 reversal (earlier witness satisfied Clausius with R = T = 0, l.755-760, l.837) is genuine; but nullDustJacobsonData (l.806-810) sets ricci := T and stressEnergy := T/8pi so R = 8piG T holds on ALL vectors with f = 0 - nonzero yet blind to null_determines_tensor, which the docstring (l.803-805) does not say"
+     }
+    }
+   },
+   "summary": "The algebraic core of Jacobson's argument genuinely proved with the thermodynamic chain honestly in the hypothesis; the s859 'non-degenerate' witness satisfies Clausius on every vector so it does not exercise the lemma; one reference DOI is wrong.",
+   "justification": "A peer verifies the chain in three reads (l.305-308, l.587-589, l.625-640). Honesty about f, Verlinde as a kept axiom, and the zero witness is exemplary. The one place prose outruns the declaration is the s859 witness, whose 'non-degenerate' means nonzero, not informative."
+  },
+  "PhysProof/Validation/LanguageOfThoughtTest.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 86,
+    "sub": {
+     "statement_readability": {
+      "score": 88,
+      "why": "every theorem is a literal rational inequality (lot_dissociation_falsifier l.471-475 is four); anchoringScope : List String (l.494-497) is prose in a def"
+     },
+     "orientation": {
+      "score": 85,
+      "why": "exposition starts at l.181 after 180 lines of YAML/NARRATIVE; 'Why the fMRI numbers are Q defs' (l.195-204) is a clean why; the @experiment YAML advertises fMRI estimates with uncertainty: 0 (l.28, 41, 54) - the exactness the NARRATIVE (l.88-90) says would be unwarranted"
+     }
+    }
+   },
+   "educational": {
+    "score": 88,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 85,
+      "why": "a car radio's power draw under hard acceleration, two cars with radios ripped out; stated 84, my confidence ~78; breaks (l.129) is thorough"
+     },
+     "why_present": {
+      "score": 90,
+      "why": "every design choice argued: why Q defs, why dimensionless, why not in the A4 benchmark (l.117-123), why a falsifier as a theorem (l.110-115)"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 47,
+    "sub": {
+     "stakes": {
+      "score": 50,
+      "why": "the falsifier breaks the build if a contradicting result is reported - a real mechanism tied to the language-of-thought paper"
+     },
+     "surprise": {
+      "score": 45,
+      "why": "the sharp >5x and <6x bracket (l.256-265) beats the paper's 'over four times'; the syllogistic effect is negative; for a physicist these are borrowed surprises"
+     }
+    }
+   },
+   "summary": "A neuroscience paper's Table 1 and two patients' scores transcribed into Q, eleven norm_num inequalities, a build-breaking falsifier, and an explicit 'bridge the measurements do NOT license'.",
+   "justification": "The file says, correctly, 'The eleven theorems say what the table says' (l.97). Its value is methodological. The YAML/NARRATIVE tension on uncertainty: 0 is the one place its own principle is not applied to its metadata."
+  },
+  "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 92,
+    "sub": {
+     "statement_readability": {
+      "score": 92,
+      "why": "lamb_shift_consistent_with_qed : not disjointFrom (l.206-207), lamb_shift_falsifies_dirac (l.242-243), lambShiftLeadingOrder_band (l.374-375) read at once; the 'long-chain' theorem (l.335-343) is a bundle of four proved theorems under a grand name"
+     },
+     "orientation": {
+      "score": 92,
+      "why": "Main definitions / Main results / Physics context / References (l.68-110); dimension := Dimension.energy -- frequency units (l.174) flags its own stretch"
+     }
+    }
+   },
+   "educational": {
+    "score": 86,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 88,
+      "why": "two referees marking a ledge an older theory insisted was flat; stated 77, my confidence ~78; breaks says the QED prediction is a cited computation drawn as an error bar"
+     },
+     "why_present": {
+      "score": 85,
+      "why": "l.88-99 self-energy vs Uehling with signs; l.417-430 'Honest scope' says the leading-order 2S value lands ~18.5 MHz BELOW the window and why"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 45,
+    "sub": {
+     "stakes": {
+      "score": 45,
+      "why": "the classic QED test; the bracket theorem moves the window from committed literal to kernel-constrained within [1000, 1100]"
+     },
+     "surprise": {
+      "score": 45,
+      "why": "l.90-91 's711 audit corrected the earlier decomposition, which had the numbers and the sign structure wrong'; interval arithmetic on log_two_gt_d9 and pi_gt_d6 (l.376-410) is real work"
+     }
+    }
+   },
+   "summary": "A model validation file: two cited measurements, interval overlap, window containment, Dirac falsified, plus a genuine in-house leading-order interval-arithmetic bracket with an exact statement of what it does not derive.",
+   "justification": "Everything is stated at the right strength and the one derivation is scoped to the decimal. The 'long-chain reasoning theorem' naming (l.314-334) is the only inflation, harmless because its conjuncts are named."
+  },
+  "PhysProof/Wheeler/InformationReduction.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 93,
+    "sub": {
+     "statement_readability": {
+      "score": 95,
+      "why": "nand_functional_completeness (l.116-121) and infoComputationEquiv : (Fin n -> Bool) ≃ Fin (2^n) (l.130-131) are one-liners"
+     },
+     "orientation": {
+      "score": 92,
+      "why": "l.55-90 names each metaphor, its kernel, what is cited rather than re-proved, and the gap"
+     }
+    }
+   },
+   "educational": {
+    "score": 88,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 88,
+      "why": "a row of bit-switches tagged by a single number, one NAND gate fanning out, a dashed amber link for what is not claimed; stated 80, my confidence ~82"
+     },
+     "why_present": {
+      "score": 88,
+      "why": "l.84-89 and l.138-142 say why equinumerosity is necessary but nowhere near sufficient for Wheeler's identity claim"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 22,
+    "sub": {
+     "stakes": {
+      "score": 25,
+      "why": "Sheffer 1913 and binary encoding; the file calls itself 'the honest finite shadow' (l.8)"
+     },
+     "surprise": {
+      "score": 20,
+      "why": "none; the value is the refusal to overclaim"
+     }
+    }
+   },
+   "summary": "The honest finite shadow of Wheeler's reductionist metaphors - NAND completeness by decide and a bit-string/selector bijection - with a FORMALIZATION GAP paragraph on every kernel.",
+   "justification": "Nothing to fault and nothing to be surprised by. A peer reads it in two minutes and agrees with every sentence, including the ones saying the theorems do not touch physics."
+  },
+  "PhysProof/Foundations/Awareness/Core.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 92,
+    "sub": {
+     "statement_readability": {
+      "score": 92,
+      "why": "every def is short (AlphabetizationClosure l.173-175; ThermodynamicGrounding : 0 < S.P.temperature l.190-191; IsAware l.249-253); a peer sees how thin A2 and A3 are and the docstrings say so"
+     },
+     "orientation": {
+      "score": 92,
+      "why": "l.57-69 'What this module provides / does not provide / AWARENESS is not consciousness'; the NARRATIVE (l.20) is one long paragraph but the module docstring recovers; moderate insider density (s612, s314/s340, s706, Lerchner)"
+     }
+    }
+   },
+   "educational": {
+    "score": 90,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 88,
+      "why": "a restaurant health inspection with four checks that says nothing about whether the food is delicious; stated 78, my confidence ~78; breaks (l.26) names exactly the right defect - the inspector is external, A1 is self-certification"
+     },
+     "why_present": {
+      "score": 92,
+      "why": "each predicate's docstring says what it proxies (A2 l.182-189; A3 l.200-208); the A4 'Shape caveat' (l.222-232) explains why the declared form is kept despite being nearly vacuous"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 52,
+    "sub": {
+     "stakes": {
+      "score": 55,
+      "why": "the paper's definitional anchor; the stake is whether a structural awareness predicate can be non-vacuous, and the file's own note says the declared grade nearly is not"
+     },
+     "surprise": {
+      "score": 50,
+      "why": "l.222-227: the predicate is 'unsatisfiable for any real high-precision point prediction ... misses by ~1e11 sigma, while for recorded constants the predicate collapses to the tautology predicted = measured' - a definitions file criticising its own definition"
+     }
+    }
+   },
+   "summary": "A definitions-only file that documents every structure and predicate, states what it does not provide, and carries an audit note admitting its own A4 predicate is unsatisfiable for real point predictions and tautological for recorded constants.",
+   "justification": "For a peer the declarations are transparent to the point of looking too weak, and the file pre-empts that reaction in the docstrings. The interest is entirely in the candor; the mathematics is four existentials and an inequality."
+  },
+  "PhysProof/Foundations/Metatheory/HonestGaps.lean": {
+   "persona": "peer (physicist / Lean developer, no internal project history)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 86,
+    "sub": {
+     "statement_readability": {
+      "score": 80,
+      "why": "the three statements are readable and, as each inline comment says, weak shadows - vagueness_ontological_gap : forall e in bench.experiments, exists r : R, e.measured = r (l.238-245) is readably trivial; a peer Lean developer finds theorem := sorry on a provable Prop a strange object, and the file argues the device rather than assuming it"
+     },
+     "orientation": {
+      "score": 92,
+      "why": "l.51-115 gives the three gaps, 'why typed sorry, not axiom', 'Candor', and 'Policy: DO NOT DISCHARGE' - a peer knows in one minute what the file is and is not"
+     }
+    }
+   },
+   "educational": {
+    "score": 91,
+    "sub": {
+     "plg_fidelity_honest": {
+      "score": 88,
+      "why": "a lab notebook whose last three entries are blank on purpose, each stamped with why; stated 77, my confidence ~75; breaks (l.30) is exactly right - the blank reads as a missing proof but the real limit is inexpressibility"
+     },
+     "why_present": {
+      "score": 95,
+      "why": "the whole file is why: sorry not axiom (l.67-75), why the literal Props are provable (l.77-92), why not to discharge and what to do instead (l.94-106)"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 52,
+    "sub": {
+     "stakes": {
+      "score": 50,
+      "why": "the paper's admissions made machine-visible; the stake is the framework's honesty about its own limits"
+     },
+     "surprise": {
+      "score": 55,
+      "why": "l.170-178: the original predicate_extension_gap typing 'was provable in the direction that REFUTES the documented Williamson reading', so a discharge would have falsified section 8 on the project's own terms; l.229-231 'the type forecloses it, and that foreclosure is the cleanest exhibit of the gap'"
+     }
+    }
+   },
+   "summary": "Three permanent sorrys whose literal Props are admitted-provable with degenerate witnesses, kept as symbolic markers of a paper's section-8 admissions - with the s646 discovery that one original typing had encoded the opposite of its intended claim.",
+   "justification": "A peer may not accept sorry-as-marker as good practice, but cannot say the file misled them: every degenerate witness is named next to the statement it closes. The surprise is that the audit found one of the three shapes pointing the wrong way."
+  }
+ }
+}

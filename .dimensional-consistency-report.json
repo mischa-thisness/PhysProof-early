@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-17T23:19:28.962002+00:00",
+  "generated": "2026-08-30T21:06:27.849726+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -50,7 +50,7 @@
     {
       "decl": "graphene_rxy_nu2",
       "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
-      "line": 238,
+      "line": 240,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean) AND a dimensionless cue (a count or information measure) \u2014 the tag may be right, but nothing in-source says which",
@@ -61,7 +61,7 @@
     {
       "decl": "graphene_rxy_nu6",
       "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
-      "line": 251,
+      "line": 253,
       "check": "mistagged-dimensionless",
       "severity": "high",
       "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
@@ -72,7 +72,7 @@
     {
       "decl": "graphene_rxy_nu10",
       "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
-      "line": 263,
+      "line": 267,
       "check": "mistagged-dimensionless",
       "severity": "high",
       "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
@@ -259,10 +259,10 @@
     {
       "decl": "speed_of_gravity",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 291,
+      "line": 292,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
-      "detail": "tagged dimensionless; prose carries a dimensionful cue (a time) AND a dimensionless cue (a count or information measure) \u2014 the tag may be right, but nothing in-source says which",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a time) AND a dimensionless cue (the logarithm of a quantity is a pure number) \u2014 the tag may be right, but nothing in-source says which",
       "suggested_dimension": "time_",
       "experimentName": "\"Speed of gravity c_g/c (GW170817)\"",
       "context_cue": "a time"
@@ -303,7 +303,7 @@
     {
       "decl": "proton_charge_radius",
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 302,
+      "line": 304,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a length) AND a dimensionless cue (stated dimensionless) \u2014 the tag may be right, but nothing in-source says which",
@@ -336,7 +336,7 @@
     {
       "decl": "alpha_s_tau",
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 204,
+      "line": 218,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (a dimensionless coupling) \u2014 the tag may be right, but nothing in-source says which",
@@ -347,7 +347,7 @@
     {
       "decl": "alpha_s_mz",
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 216,
+      "line": 230,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (a dimensionless coupling) \u2014 the tag may be right, but nothing in-source says which",
@@ -358,7 +358,7 @@
     {
       "decl": "alpha_s_1tev",
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 228,
+      "line": 242,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (an energy) AND a dimensionless cue (a dimensionless coupling) \u2014 the tag may be right, but nothing in-source says which",
@@ -367,9 +367,20 @@
       "context_cue": "an energy"
     },
     {
+      "decl": "base_qm_ratio_deviation_2022",
+      "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+      "line": 157,
+      "check": "mistagged-dimensionless-ambiguous",
+      "severity": "medium",
+      "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (a ratio of like quantities) \u2014 the tag may be right, but nothing in-source says which",
+      "suggested_dimension": "mass_",
+      "experimentName": "\"BASE proton/antiproton charge-to-mass ratio deviation from unity\"",
+      "context_cue": "a mass"
+    },
+    {
       "decl": "weak_mixing_angle_pdg",
       "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
-      "line": 167,
+      "line": 211,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (SI treats plane/solid angle as dimension 1; a dimensionless coupling) \u2014 the tag may be right, but nothing in-source says which",
@@ -380,7 +391,7 @@
     {
       "decl": "delta_m21_squared",
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
-      "line": 163,
+      "line": 169,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (explicitly relative / in units of another quantity) \u2014 the tag may be right, but nothing in-source says which",
@@ -424,7 +435,7 @@
     {
       "decl": "bec_analog_hawking_agreement_ratio",
       "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
-      "line": 288,
+      "line": 289,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (thermodynamic temperature \u0398) AND a dimensionless cue (a ratio of like quantities) \u2014 the tag may be right, but nothing in-source says which",
@@ -538,7 +549,7 @@
     {
       "decl": "proton_mass_chain_exact_gap",
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 562,
+      "line": 564,
       "check": "inhomogeneous-comparison",
       "severity": "medium",
       "detail": "statement relates measurements carrying different Dimension tags: electron_mass_mev [energy], proton_electron_mass_ratio [dimensionless], proton_mass_mev [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
@@ -551,7 +562,7 @@
     {
       "decl": "proton_mass_chain_within_sigma",
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 572,
+      "line": 574,
       "check": "inhomogeneous-comparison",
       "severity": "medium",
       "detail": "statement relates measurements carrying different Dimension tags: electron_mass_mev [energy], proton_electron_mass_ratio [dimensionless], proton_mass_mev [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
@@ -660,9 +671,19 @@
       "bound_preview": "Set.Icc 4 10"
     },
     {
+      "decl": "gw250114_f_220",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 350,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `gw250114_f_220` is tagged `frequency` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (1 / 1000 : \u211d) (1 / 50)"
+    },
+    {
       "decl": "gw150914_final_mass",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 434,
+      "line": 438,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -672,7 +693,7 @@
     {
       "decl": "gw150914_final_mass",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 441,
+      "line": 445,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -682,7 +703,7 @@
     {
       "decl": "gw150914_primary_initial_mass",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 448,
+      "line": 452,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -692,7 +713,7 @@
     {
       "decl": "gw150914_secondary_initial_mass",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 454,
+      "line": 458,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -702,7 +723,7 @@
     {
       "decl": "gw150914_energy_radiated",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 461,
+      "line": 465,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -712,7 +733,7 @@
     {
       "decl": "gw250114_initial_total_area",
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "line": 473,
+      "line": 477,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -740,9 +761,19 @@
       "bound_preview": "Set.Icc (93/100) 2"
     },
     {
+      "decl": "alpha_antihydrogen_1s2s_2018",
+      "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+      "line": 212,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `alpha_antihydrogen_1s2s_2018` is tagged `frequency` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (-(2 : \u211d) / 10 ^ 17) (2 / 10 ^ 17)"
+    },
+    {
       "decl": "proton_lifetime_limit",
       "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
-      "line": 201,
+      "line": 255,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -800,6 +831,36 @@
       "bound_preview": "Set.Icc 200 300"
     },
     {
+      "decl": "hydrogen_lyman_alpha_nist",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "line": 501,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `hydrogen_lyman_alpha_nist` is tagged `length_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (12156474 / 100000) (12157203 / 100000)"
+    },
+    {
+      "decl": "hydrogen_lyman_alpha_nist",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "line": 506,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `hydrogen_lyman_alpha_nist` is tagged `length_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (6564496 / 10000) (6564889 / 10000)"
+    },
+    {
+      "decl": "hydrogen_balmer_alpha_nist",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "line": 513,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `hydrogen_balmer_alpha_nist` is tagged `length_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (13597887 / 10 ^ 6) (13598702 / 10 ^ 6)"
+    },
+    {
       "decl": "lamb_shift_2s_2p",
       "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
       "line": 263,
@@ -822,7 +883,7 @@
     {
       "decl": "neutrino_mass_katrin",
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
-      "line": 340,
+      "line": 346,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1122,7 +1183,7 @@
     {
       "decl": "graviton_mass_upper_limit",
       "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
-      "line": 222,
+      "line": 223,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1181,41 +1242,41 @@
     }
   ],
   "coverage": {
-    "measurements_parsed": 280,
+    "measurements_parsed": 300,
     "by_dimension": {
-      "dimensionless": 198,
-      "energy": 51,
+      "dimensionless": 211,
+      "energy": 52,
+      "time_": 9,
       "mass_": 7,
-      "time_": 7,
-      "frequency": 4,
-      "length_": 4,
+      "frequency": 6,
+      "length_": 6,
       "temperature_": 4,
       "power": 3,
       "area": 2
     },
-    "dimensionless_count": 198,
-    "dimensionless_fraction": 0.7071,
+    "dimensionless_count": 211,
+    "dimensionless_fraction": 0.7033,
     "dimensionless_breakdown": {
-      "allowlisted": 112,
-      "flagged": 47,
-      "unclassified": 39,
-      "suppressed": 0
+      "allowlisted": 116,
+      "flagged": 48,
+      "unclassified": 41,
+      "suppressed": 6
     },
-    "suppressed": 0
+    "suppressed": 6
   },
   "stats": {
-    "files_scanned": 376,
+    "files_scanned": 405,
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
-    "measurements_parsed": 280,
-    "statements_scanned": 6609,
-    "testable_prediction_instances": 205,
+    "measurements_parsed": 300,
+    "statements_scanned": 7148,
+    "testable_prediction_instances": 222,
     "ambiguous_measurement_names": [],
-    "findings_total": 111,
+    "findings_total": 117,
     "by_severity": {
-      "medium": 36,
+      "medium": 37,
       "high": 16,
-      "informational": 59
+      "informational": 64
     },
     "gating_findings": 16
   }

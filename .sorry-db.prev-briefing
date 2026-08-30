@@ -1,11 +1,11 @@
 {
-  "generated": "2026-08-26T19:44:31.545000",
+  "generated": "2026-08-29T19:26:03.672975",
   "stats": {
     "total": 8,
     "open": 7,
     "orphaned": 1,
     "total_sorry_tokens": 8,
-    "done": 677,
+    "done": 657,
     "done_historical": 819,
     "provenance_census": {
       "present": 680,
@@ -94,6 +94,7 @@
         "done_tokens": 4
       }
     },
+    "done_scanner_raw": 677,
     "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
@@ -5660,7 +5661,7 @@
       "strategy": "",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -5695,7 +5696,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -5730,7 +5731,7 @@
       "strategy": "",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -5765,7 +5766,7 @@
       "strategy": "",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -5800,7 +5801,7 @@
       "strategy": "",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -5835,7 +5836,7 @@
       "strategy": "",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -8280,7 +8281,7 @@
       "strategy": "Show pvmIntegralMap.toFun is independent of C by unfolding",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -8532,7 +8533,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -8581,7 +8582,7 @@
         "transitive-sorry"
       ],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -8742,7 +8743,7 @@
       "strategy": "By induction on degree, using T = \u222b \u03bb dE(\u03bb) and multiplicativity.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -9352,7 +9353,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -9389,7 +9390,7 @@
       "strategy": "If x \u2208 D(generator), the limit lim_{t\u21920} (U(t)x-x)/(it) = y exists.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -9426,7 +9427,7 @@
       "strategy": "--   1. Define U(t) = \u222b e^{it\u03bb} dE(\u03bb) using the PVM functional calculus",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -15523,7 +15524,7 @@
       "strategy": "--   1. G\u00f6del-encode VExpr, VLevel, VEnv, VConstant as natural numbers",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "inhabitation_only",
       "provenance": "present"
     },
     {
@@ -27195,7 +27196,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "inhabitation_only",
       "provenance": "present"
     },
     {
@@ -27967,7 +27968,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "inhabitation_only",
       "attempt_history": [
         {
           "session": 248,
@@ -31979,7 +31980,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "inhabitation_only",
       "attempt_history": [
         {
           "session": 469,
@@ -37202,7 +37203,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "inhabitation_only",
       "attempt_history": [
         {
           "session": 443,
@@ -37263,7 +37264,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "inhabitation_only",
       "provenance": "present"
     },
     {
@@ -37314,7 +37315,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
+      "proof_kind": "inhabitation_only",
       "provenance": "present"
     },
     {
@@ -37472,7 +37473,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 290,
+      "line": 293,
       "name": "theorem berryKeatingConjecture",
       "kind": "theorem",
       "decl_name": "berryKeatingConjecture",
@@ -37507,7 +37508,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 468,
+      "line": 471,
       "name": "theorem berryKeatingOperatorExistenceProperty",
       "kind": "theorem",
       "decl_name": "berryKeatingOperatorExistenceProperty",
@@ -37545,7 +37546,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 521,
+      "line": 524,
       "name": "theorem berryKeatingConjecture_unconditional",
       "kind": "theorem",
       "decl_name": "berryKeatingConjecture_unconditional",
@@ -37582,7 +37583,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 869,
+      "line": 861,
       "name": "theorem spectralBridge",
       "kind": "theorem",
       "decl_name": "spectralBridge",
@@ -37617,7 +37618,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 930,
+      "line": 922,
       "name": "theorem montgomeryPairCorrelation",
       "kind": "theorem",
       "decl_name": "montgomeryPairCorrelation",
@@ -37655,7 +37656,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 958,
+      "line": 950,
       "name": "theorem connesTraceFormula",
       "kind": "theorem",
       "decl_name": "connesTraceFormula",
@@ -39831,6 +39832,27 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean",
+      "body": "# Compactness of the unitary and special unitary groups\n\nThe one missing brick the s888 M1 feasibility probe found: Mathlib (at our\npin) has `Matrix.unitaryGroup`, its group and topological-group structure,\nHaar measures on compact groups, and finite products of probability\nmeasures \u2014 but no statement anywhere that `U(n)` is compact. Without it the\nnormalized Haar measure on the lattice configuration space `\u220f SU(N)` cannot\nbe assembled. Proved here: entries of a unitary matrix are bounded by `1`\n(the diagonal of `U\u1d34 U = 1` is a sum of squared norms), the unitary set is\nclosed, it sits inside the compact product of closed unit balls, and a\nclosed subset of a compact set is compact. `SU(n)` is the intersection with\nthe closed `det = 1` level set.",
+      "id": "unitary_group_compact",
+      "label": "Compactness of U(n) and SU(n)",
+      "phase": 1,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "road-003 U2's first brick, priced by the s888 audit (META/osforgff-audit-2026-08-26.md) \u2014 Mathlib at our pin has NO compactness statement for Matrix.unitaryGroup or specialUnitaryGroup, and the M1 Wilson-Gibbs configuration space needs a compact group for the normalized Haar measure. Proved here in-house \u2014 entry bound (a unitary matrix's entries lie in the closed unit ball, read off the diagonal of star U * U = 1), closedness (preimage of {(1,1)} under the continuous U \u21a6 (star U * U, U * star U)), containment in the compact pi-of-closed-balls (Tychonoff), and closed-subset-of-compact. SU(n) follows as the intersection with the closed det = 1 level set. CompactSpace instances registered for both.",
+      "relevance": "The D1 summit (Osterwalder-Seiler strong-coupling gap via the Wilson-Gibbs measure) needs the finite-lattice configuration space \u220f_{e \u2208 E} SU(N) as a compact group carrying normalized Haar \u2014 the s888 probe verified every other ingredient exists in Mathlib (haarMeasure at \u22a4 PositiveCompacts, pi.instIsProbabilityMeasure); this was the one absent brick. Charter Layer 6/12.",
+      "diffRationale": "Medium \u2014 the four steps are standard (Heine-Borel via Tychonoff on the entry balls), and the value is that the census was right: nothing here existed at the pin.",
+      "ref": "META/osforgff-audit-2026-08-26.md (the pricing measurement); road-2026-08-26-003 U2; docs/YANG-MILLS-CONSTRUCTION.md Layer 12",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-26",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
       "body": "# Cylindrical measures and Minlos's theorem\n\nCharter Layer 3 entry point (docs/YANG-MILLS-CONSTRUCTION.md \u00a71). A\n`CylindricalMeasure E` is the family of finite-dimensional marginals of a\nwould-be measure on the dual of `E`: for every `n` and every `f : Fin n \u2192 E` a\nprobability measure on `\u211d\u207f`, consistent under every linear map between such\nfinite families (Schwartz's definition; the single consistency law subsumes\nrestriction, permutation and every linear relation among test vectors). The\ncharacteristic functional `charFn \u03bc f = \u222b exp(i t) d(marginal of f)` is then a\nDEFINITION, not an application of Bochner's theorem \u2014 so the file needs no\nfinite-dimensional Bochner theorem to state anything. The cylinder \u03c3-algebra\non `WeakDual \u211d E` (generated by the evaluation maps `\u03c9 \u21a6 \u03c9 f`) makes every\ngenuine probability measure `\u03bd` on the dual induce a cylindrical measure\n`ofMeasure \u03bd`; Minlos's theorem is the converse for nuclear `E`, and enters as\nthe ONE axiom `minlos_extension_axiom` (retirement route: the bochner/OSforGFF\nLean 4 proof minus its Bochner step, ~4 k LOC, ported as an in-house build;\nthe marginals are given, so no finite-dimensional Bochner theorem is needed).\nNuclearity is defined for\nreal (Hilbertian seminorms with Hilbert\u2013Schmidt embeddings, verbatim-compatible\nwith bochner's `IsHilbertNuclear`) so the future port is a type bridge, not a\nredesign. Everything definitional \u2014 the Dirac and `ofMeasure` inhabitants,\n`charFn \u03bc 0 = 1`, `charFn (ofMeasure \u03bd) = charFunctional \u03bd` \u2014 is proved\nkernel-pure; no theorem in this file depends on the axiom (the\n`assert_pure_kernel` guards at the end of the file are the build invariant).",
       "id": "cylindrical_measure",
@@ -41294,15 +41316,15 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "body": "# The diagonal PVM Represents the maximal diagonal operator\n\n`T = \u222b \u03bb dE` as a theorem for the diagonal model (s726, clamp mirror s732): the s717\nconstructive `diagPVM` represents `diagOpMax lam` under both the measurable `Represents`\npredicate and the axiom-free-calculus `RepresentsC`. Sorry-free; declares no axiom. Honest\naccounting: the measurable instance statement-inherits the two PVM Mathlib-debt axioms\n(they ride the definition of `integralUnbounded`, not the proof), and self-adjointness\nwitnesses may carry the Nelson analytic-vector axiom; the `RepresentsC` instance is\ncertified free of both PVM axioms. Diagonal (Hilbert-basis) model only \u2014 not the\ngeneral spectral theorem.",
+      "body": "# The diagonal PVM RepresentsC the maximal diagonal operator\n\n`T = \u222b \u03bb dE` as a theorem for the diagonal model (s726 construction, clamp calculus\ns732, measurable half deleted s888 per prop-2026-08-12-009): the s717 constructive\n`diagPVM` represents `diagOpMax lam` under the axiom-free clamp-grade predicate\n`PVMRepresentsC`. Sorry-free; declares no axiom; the instance is certified free of\nboth kernel-refuted PVM axioms (`PVMIntegrationAxiomAudit.lean`). Diagonal\n(Hilbert-basis) model only \u2014 not the general spectral theorem.",
       "id": "diagonal_represents",
       "label": "Diagonal PVM Represents bridge (DiagonalRepresents)",
       "phase": 1,
       "difficulty": "hard",
       "blocks": [],
       "blockedBy": [],
-      "desc": "Proves the constructive diagonal PVM satisfies SpectralMeasure.Represents for the maximal diagonal operator diagOpMax (diagPVM_represents_diagOpMax) \u2014 domain equality plus strong-form value agreement \u2014 and its clamp-calculus mirror RepresentsC (diagPVM_representsC_diagOpMax, s732), plus the bounded instance diagGapOperator_represents.",
-      "relevance": "The first Represents instance in the repository produced by construction rather than by spectral_theorem_axiom \u2014 it removed that axiom from the Berry-Keating closure in Targets/RiemannHypothesis.lean. Domain equality is a Parseval argument (truncated integrals norm-bounded iff lam\u00b7x \u2208 \u2113\u00b2); value agreement kills the truncation deficit with the s717 vanishing-tail lemma. The s732 clamp mirror carries NO PVM Mathlib-debt axiom at all (certified in PVMIntegrationAxiomAudit.lean), where the measurable instance statement-inherits two.",
+      "desc": "Proves the constructive diagonal PVM satisfies the clamp-grade representation predicate PVMRepresentsC for the maximal diagonal operator diagOpMax (diagPVM_representsC_diagOpMax, s732) \u2014 domain equality plus strong-form value agreement over the axiom-free clampedIntegralUnbounded \u2014 and packages it as the certified SpectralMeasure diagOpMaxSpectralMeasure. The measurable-grade instances were deleted s888 (prop-2026-08-12-009): their statements carried the two kernel-refuted PVM axioms and their clamp successors had superseded every consumer.",
+      "relevance": "The first representation instance in the repository produced by construction rather than by spectral_theorem_axiom \u2014 it removed that axiom from the Berry-Keating closure in Targets/RiemannHypothesis.lean. Domain equality is a Parseval argument (clamped integrals norm-bounded iff lam\u00b7x \u2208 \u2113\u00b2); value agreement kills the clamp deficit with the s717 vanishing-tail lemma. The clamp instance carries NO PVM Mathlib-debt axiom at all (certified in PVMIntegrationAxiomAudit.lean).",
       "ref": "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean, PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean, PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean, PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
       "integrity": "100",
       "findings": "0",
@@ -48285,6 +48307,29 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/DerivativeExtraction.lean",
+      "body": "# The derivative extraction: `firstOrderTerm = S\u00b7T\u00b7(\u2202\u2082A\u2081 \u2212 \u2202\u2081A\u2082)(0,0) + o(S\u00b7T)`\n\nThe s877 four-edge cancellation bounds `firstOrderTerm` by `O(S\u00b7T)`.\nThis module identifies the coefficient: in the \u03b5-\u03b4 box form,\n\n`\u2016firstOrderTerm(S,T) \u2212 (S\u00b7T) \u2022 (\u2202\u2082A\u2081 \u2212 \u2202\u2081A\u2082)(0,0)\u2016 \u2264 \u03b5\u00b7S\u00b7T`\n\nfor all `0 \u2264 S,T \u2264 \u03b4(\u03b5)`. The proof is per-slice FTC (each transverse\ndifference IS the integral of the corresponding partial) plus the joint\ncontinuity of the partials at the corner \u2014 which is exactly why the C1\nstructure needed its s888 amendment: differentiability alone provides\nneither the FTC integrability nor the corner modulus.",
+      "id": "derivative_extraction",
+      "label": "The derivative extraction from the first-order term",
+      "phase": 2,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "planar_connection_c1"
+      ],
+      "desc": "road-002 U4 \u2014 firstOrderTerm(S,T) = S\u00b7T\u00b7(\u2202\u2082A\u2081 \u2212 \u2202\u2081A\u2082)(0,0) + o(S\u00b7T), proved in the honest \u03b5-\u03b4 box form. The s877 bound only ESTIMATES the transverse differences (\u2016firstOrderTerm\u2016 \u2264 2L\u00b7S\u00b7T says the term is O(area)); this unit converts them into the derivative half of F: per-slice FTC (A\u2081(\u03c3,T) \u2212 A\u2081(\u03c3,0) = \u222b\u2080\u1d40 \u2202\u2082A\u2081, kernel-checked via integral_eq_sub_of_hasDerivAt) plus the modulus of continuity of the partials at the corner. Required the U2 structure amendment landed with this unit: PlanarConnectionC1 as first landed carried only differentiability witnesses \u2014 \"differentiable\", not C1 \u2014 and the extraction genuinely needs the joint continuity fields (FTC integrability + the corner modulus), the session's third statement-grade finding. Consistency: exact 0 on constPlanarC1 (s877 agreement); the sine-shear witness extracts coefficient c \u2260 0 at quatI.",
+      "relevance": "The derivative half of the \u2212\u03b5\u00b2\u00b7F identification (road-002's target): F = \u2202\u2081A\u2082 \u2212 \u2202\u2082A\u2081 + [A\u2081,A\u2082], and this theorem is what pins \u2202\u2082A\u2081 \u2212 \u2202\u2081A\u2082 as the leading coefficient of the tower's own firstOrderTerm. Together with U3's exact commutator expansion, both halves of F are now extracted from proved objects.",
+      "diffRationale": "Hard \u2014 the two symmetric halves each need slice-FTC inside a pointwise bound inside an outer interval bound, and the statement had to be corrected structurally (the C1 amendment) before it was provable at all.",
+      "ref": "road-2026-08-26-002 U4; PlanarConnectionC1.lean (amended s888); UnitaryBundleLift.lean norm_firstOrderTerm_le (s877)",
+      "integrity": "100",
+      "findings": "1",
+      "contagion": "0",
+      "auditDate": "2026-08-26",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
       "body": "# d\u03c9 \u2014 Discrete-Index Prototype (Charter Layer 7)\n\nThis module is the first brick of charter Layer 7 (`docs/YANG-MILLS-CONSTRUCTION.md`):\nthe in-house exterior derivative on \ud835\udd24-valued forms. The full smooth-manifold d\u03c9 is\nmulti-session work that needs Mathlib's `ContMDiff`/`SmoothManifoldWithCorners` and a\ngenuine tangent bundle. This prototype takes the discrete-index route instead:\n\n  * Spacetime is `Fin 4` (the four directions t, x, y, z).\n  * The gauge algebra is `Fin n \u2192 \u211d` (coordinate tuples \u2014 what `bracketSC` consumes\n    in `PhysProof/Geometry/FiberBundle/Curvature.lean`).\n  * A \ud835\udd24-valued 1-form is `A : Fin 4 \u2192 (Fin n \u2192 \u211d)` \u2014 a gauge potential per direction.\n  * A \ud835\udd24-valued 2-form is `F : Fin 4 \u2192 Fin 4 \u2192 (Fin n \u2192 \u211d)`.\n  * Partial derivatives are abstracted as a \"shift map\" `dop : Fin 4 \u2192 (Fin n \u2192 \u211d) \u2192 (Fin n \u2192 \u211d)`.\n  * The discrete exterior derivative is `dA \u03bc \u03bd = dop \u03bc (A \u03bd) - dop \u03bd (A \u03bc)`.\n  * The Yang-Mills curvature is `F \u03bc \u03bd = dA \u03bc \u03bd + [A \u03bc, A \u03bd]` \u2014 the full\n    structure equation, no longer just the bracket term.\n\nThe point of the discrete-index prototype is not new mathematics; it is to **fix\nthe type signatures** that the eventual smooth version will need to honour, and\nto verify that the structural identities (antisymmetry, zero-shift collapse to\npure bracket, concrete `[e\u2080, e\u2081] = e\u2082` witness) discharge cleanly.\n\n## Relationship to `Curvature.lean`\n\n`Curvature.lean` carries `LieAlgValued2Form` over a continuous principal bundle but\nimplements the bracket term only (the `d\u03c9` term is set to zero in the placeholder).\nThis module is **complementary**: it carries the `d\u03c9` term explicitly over the\ndiscrete spacetime, and combines it with the genuine non-abelian `bracketSC gellMann`\nfrom `Curvature.lean` to deliver the full `F = dA + [A, A]` decomposition in one\nconcrete worked example (the `[e\u2080, e\u2081] = e\u2082` su(3) isospin commutator).\n\nNeither file imports the other's curvature definition: `Fcurv` here lives over the\ndiscrete prototype types `Form1`/`Form2`, while `CurvatureForm` in `Curvature.lean`\nlives over `PrincipalBundle`/`ConnectionForm`. The bridge will be built as part of\nthe multi-session smooth-manifold layer.\n\n## REFERENCES\n\n* Kobayashi & Nomizu, *Foundations of Differential Geometry*, Vol. I (1963),\n  Ch. II \u00a75 (structure equation `F = d\u03c9 + [\u03c9, \u03c9]`).\n* Nakahara, *Geometry, Topology and Physics* (2nd ed., 2003), \u00a710.3\n  (local field strength `F^a_{\u03bc\u03bd} = \u2202_\u03bc A^a_\u03bd - \u2202_\u03bd A^a_\u03bc + f^{abc} A^b_\u03bc A^c_\u03bd`).\n* PhysProof Yang-Mills Construction Charter, `docs/YANG-MILLS-CONSTRUCTION.md`\n  (charter Layer 7: exterior derivative on \ud835\udd24-valued forms).",
       "id": "exterior_derivative",
@@ -48693,6 +48738,27 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean",
+      "body": "# The C1 planar connection, and `F` defined\n\n`PlanarConnection` (s868) carries bounded continuous anti-Hermitian\ncomponents \u2014 enough for transports and the `O(\u03b5\u00b2)` magnitude bound, blind to\nderivatives. The `\u2212\u03b5\u00b2\u00b7F` identification needs the derivative half of\n\n    F = \u2202\u2081A\u2082 \u2212 \u2202\u2082A\u2081 + [A\u2081, A\u2082]\n\nso this module adds the C1 grade: two partial-derivative fields, each\ncarried as a `HasDerivAt` witness (a PROOF the field is the derivative, not\nan asserted companion function), and defines `F`. The two instances are the\ntwo arms of the road's non-degeneracy roster: `constPlanarC1` (commutator\nhalf only \u2014 `F = [a,b]`, nonzero at the quaternions) and `sinShear`\n(derivative half only \u2014 `F(0,0) = \u2212c`, commutator identically zero).",
+      "id": "planar_connection_c1",
+      "label": "The C1 planar connection and the field strength F",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "road-002 U2 \u2014 PlanarConnectionC1, the differentiability-carrying extension of PlanarConnection (the s868 refusal now realized because a theorem needs it) \u2014 two partial-derivative fields with HasDerivAt witnesses \u2014 plus the FIELD STRENGTH definition F = \u2202\u2081A\u2082 \u2212 \u2202\u2082A\u2081 + [A\u2081,A\u2082], the object the \u2212\u03b5\u00b2\u00b7F identification is about, defined for the first time in the tree. Degenerate check \u2014 constPlanar lifts to C1 with F = [a,b] (the commutator, kernel-checked, and \u2260 0 at the quaternion witness). Non-degeneracy witness \u2014 sinShear, a NON-constant C1 connection whose F at the origin is \u2212c, entirely from the DERIVATIVE half (the commutator half vanishes) \u2014 the anti-trap the road demands: an arc proved only on constants would be blind to the \u2202 half of F.",
+      "relevance": "With F defined, the road-002 target claim reaches rung 3 for the C1 family \u2014 the statement audit (UnitaryBundleLiftStatementAudit.lean, U1) proved the \u03b5\u00b3 remainder makes F unique and the sign choice a dichotomy; this module supplies the defined F those results were waiting to be ABOUT. U4 (derivative extraction) and U6 (the identification) both quantify over this structure.",
+      "diffRationale": "Medium \u2014 the structure and instances are direct; the value is the definition being the honest one (HasDerivAt witnesses, not asserted-derivative fields) and both arms of the witness roster (commutator-only and derivative-only).",
+      "ref": "UnitaryBundleLift.lean s865-s886 arc; UnitaryBundleLiftStatementAudit.lean (s888 U1); road-2026-08-26-002 U2",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-26",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
       "body": "# Principal Bundles\n\nA principal G-bundle is a fiber bundle P -> M where the fiber is a Lie group G acting\nfreely and transitively on each fiber. This is the geometric foundation for gauge theories:\nthe connection on P encodes the gauge field, and gauge transformations are bundle automorphisms.\n\n## Connection to Yang-Mills\n\nThe principal bundle is THE starting point of Yang-Mills theory. All of gauge theory\nlives on a principal G-bundle: the gauge potential (connection 1-form) is a geometric\nobject on P, the field strength (curvature 2-form) measures the failure of horizontal\ndistributions to be integrable, and gauge transformations are bundle automorphisms\ncovering the identity on M. The choice of structure group G (e.g., SU(3) for QCD,\nSU(2) x U(1) for electroweak) determines the physics.\n\n## Main definitions\n\n* `PrincipalBundle` -- structure capturing a principal G-bundle with projection,\n  G-action via Mathlib's `MulAction`, and the freeness/transitivity axioms\n* `LocalSection` -- local sections (gauge choices)\n\n## Implementation notes\n\nMathlib's `FiberBundle` class is built around type families `E : B -> Type*` and\n`TotalSpace F E`, which does not directly model principal bundles (where the total\nspace P is a single type with a projection to M). We therefore define `PrincipalBundle`\nas a standalone structure with its own projection map and Mathlib's `MulAction G P`\nfor the G-action, plus local triviality axiom. A future refactor could connect this\nto Mathlib's `FiberBundle` via the fiber family `fun x => proj \u207b\u00b9' {x}`.\n\nThe G-action uses Mathlib's `MulAction G P` (left action notation `g \u2022 p`) rather\nthan a custom right action structure. This integrates better with Mathlib's existing\ngroup action infrastructure.",
       "id": "principal_bundle",
@@ -48779,6 +48845,29 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderExpansion.lean",
+      "body": "# The exact non-commutative second-order product expansion\n\n`norm_mul4_sub_one_sub_add_le` (s877) bounds the 4-product to FIRST\norder: everything beyond `1 + \u03a3X\u1d62` disappears into a `prodErr` norm\nbudget, and a norm budget cannot distinguish `X\u2080X\u2081` from `X\u2081X\u2080` \u2014 the\ncommutator the `\u2212\u03b5\u00b2\u00b7F` identification needs is invisible at that grade.\n\nThis brick is the second-order upgrade, EXACT: the product equals\n\n`1 + \u03a3X\u1d62 + \u00bd(\u03a3X\u1d62)\u00b2 \u2212 \u00bd\u03a3X\u1d62\u00b2 + \u00bd\u03a3\u1d62<\u2c7c\u2045X\u1d62,X\u2c7c\u2046 + R\u2083`\n\nwith `R\u2083` written out (four ordered triples and the quadruple) and\nbounded by `4M\u00b3 + M\u2074`. The `\u2212\u00bd\u03a3X\u1d62\u00b2` term is the s888 statement\ncorrection: the s887 road draft omitted it, and it is second order \u2014\nthe audit refuted the drafted identity by direct expansion before any\nproof attempt was spent on it.",
+      "id": "second_order_expansion",
+      "label": "The exact non-commutative second-order product expansion",
+      "phase": 2,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "unitary_bundle_lift_statement_audit"
+      ],
+      "desc": "road-002 U3 \u2014 the exact algebraic expansion of (1+X\u2080)(1+X\u2081)(1+X\u2082)(1+X\u2083) with the commutator sum EXPLICIT, at the identification grade where norm-only prodErr bookkeeping is structurally blind. Statement CORRECTED before execution (s888 audit): the s887 draft omitted the \u2212\u00bd\u03a3X\u1d62\u00b2 diagonal term \u2014 O(\u03b5\u00b2), not absorbable; the true identity is 1 + \u03a3X + \u00bd(\u03a3X)\u00b2 \u2212 \u00bd\u03a3X\u1d62\u00b2 + \u00bd\u03a3\u1d62<\u2c7c\u2045X\u1d62,X\u2c7c\u2046 + R\u2083, proved here EXACTLY (ring-level, then the \u00bd-form over the \u211d-algebra) with \u2016R\u2083\u2016 \u2264 4M\u00b3+M\u2074 and the quaternion witness \u2045quatI,quatJ\u2046 \u2260 0 riding quat_curvature_ne_zero \u2014 the commutator term the \u2212\u03b5\u00b2\u00b7F identification needs is genuinely nonzero.",
+      "relevance": "The bridge between the road-002 tower's norm bookkeeping and the \u2212\u03b5\u00b2\u00b7F identification: rectHolonomy's four factors are 1+X\u1d62 to first order, and F = \u2202\u2081A\u2082 \u2212 \u2202\u2082A\u2081 + [A\u2081,A\u2082] needs the [A\u2081,A\u2082] that only an EXACT second-order expansion exposes. Also serves the subdivision-multiplicativity arc (same brick, coarser grade).",
+      "diffRationale": "Medium \u2014 the identity is noncomm_ring mechanical once STATED correctly; the session's value was the pre-execution statement audit that refuted the drafted form.",
+      "ref": "road-2026-08-26-002 U3 (corrected s888); UnitaryBundleLiftStatementAudit.lean; UnitaryBundleLift.lean norm_mul4_sub_one_sub_add_le",
+      "integrity": "100",
+      "findings": "1",
+      "contagion": "0",
+      "auditDate": "2026-08-26",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
       "body": "# The unitary bundle lift \u2014 Layer 7 leaves the abelian grade\n\nEvery bundle-grade horizontal lift landed so far (`BundleHorizontalLift.lean` S5,\n`HorizontalVelocity.lean`, `ParallelTransportAlong.lean`) has structure group\n`Multiplicative E` \u2014 an ABELIAN group, so that the chart-local ODE `\u0121 = \u2212A(t)g` could\nbe solved in the additive Banach space `E`. That is a separately-scoped result and does\nnot claim `SU(N)` (DIRECTIVES.md s840). Meanwhile Stage 4 (`CrossChartLift.lean`) is\ngeneric in `G`: `exists_crossChart_pointCurve` takes ANY solver predicate\n`Sol : \u03b9 \u2192 \u211d \u2192 \u211d \u2192 (\u211d \u2192 G) \u2192 Prop` and assembles windowwise `G`-curves through the\ntransitions into one path over `\u03b3`. And the matrix probe (`MatrixHorizontalLift.lean`,\ns847-849) solved exactly the non-abelian chart-local equation \u2014 `g' = \u2212A(t)\u00b7g` in a\ncomplete normed algebra `\ud835\udd38` \u2014 and proved that for anti-Hermitian `A` a solution that\nstarts unitary STAYS unitary (`matrixLift_mem_unitary`).\n\nThis module joins them at `G := unitary \ud835\udd38`:\n\n* `SolOdeUnitary A i lo hi c` \u2014 the coerced fibre coordinate of a `unitary \ud835\udd38`-valued\n  window curve solves `\u0121 = \u2212A_i(t)\u00b7g` on `[lo, hi]` (real `HasDerivWithinAt`);\n* `exists_solOdeUnitary` \u2014 Stage 4's solver hypothesis, discharged: from every unitary\n  starting value on every window (general-linear existence at the algebra grade +\n  unitary-stay shifted to the window);\n* `solOdeUnitary_unique_on_window` \u2014 two window solutions agreeing at `lo` agree on\n  the window (Gronwall, via `horizontalLift_Icc_unique_of_linear`, s850);\n* `exists_bundle_horizontalLift_unitary` / `_from` \u2014 the Stage-5 payload over a\n  locally trivial principal `unitary \ud835\udd38`-bundle, existence of the assembled lift.\n\n## Honest scope\n\n1. **This is the FIRST non-abelian bundle-grade lift in the tree**, and it is\n   existence + windowwise uniqueness \u2014 not the `SU(n)` determinant refinement (out of\n   scope, as in s848), not continuity of the assembled `p`, and not a gauge law\n   relating `A i` to `A j` on overlaps (the per-chart fields are an arbitrary family,\n   exactly as in the abelian payload \u2014 see `exists_bundle_horizontalLift`'s docstring).\n2. **The type gap to `Connection.lean`'s `HorizontalPath` is unchanged.** That marker\n   quantifies over a bare `TopologicalSpace P` with a `Classical.choose` velocity and\n   stays open by the s840 decision. What this module changes is which grade the honest\n   mathematics reaches: from \"abelian only\" to \"any complete normed *-algebra's unitary\n   group\", which includes `U(n)` for every `n`.\n3. Nothing here is manifold Picard-Lindel\u00f6f; every analytic step is a library theorem\n   of this repository or of Mathlib.",
       "id": "unitary_bundle_lift",
@@ -48814,6 +48903,27 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLiftStatementAudit.lean",
+      "body": "# The \u2212\u03b5\u00b2\u00b7F identification, statement-audited\n\nRoad-002's target claim: for a C1 planar connection,\n`\u2016rectangleHolonomy(\u03b5,\u03b5) \u2212 (1 \u2212 \u03b5\u00b2\u2022F(0,0))\u2016 \u2264 K\u00b7\u03b5\u00b3` with\n`F = \u2202\u2081A\u2082 \u2212 \u2202\u2082A\u2081 + [A\u2081,A\u2082]`. Before that claim soaks proof attempts, this\nmodule executes its own never-run statement questions (the s852/s855\ndiscipline). All declarations pure kernel; the target is NOT closed here.\n\n## The ladder\n\n| Rung | What is quantified | Verdict |\n|------|--------------------|---------|\n| 1 \u2014 `\u2203 F` free | any `F : \ud835\udd38` | exactly solvable at every `\u03b5 \u2260 0` for ANY holonomy value \u2014 no content (`identification_existential_gameable`) |\n| 2 \u2014 `F` pinned as a parameter | `ConstIdentification a b F K` | **falsifiable**, and the \u03b5\u00b3 rate makes `F` unique (`constIdentification_F_unique`) |\n| 3 \u2014 `F` defined from the connection | needs the C1 structure | road-002 U2 (`PlanarConnectionC1`); for constants, `constF a b = a*b \u2212 b*a` is definable today |\n\n## The two sign findings\n\n* **Commutator half.** `constF quatI quatJ \u2260 \u2212constF quatI quatJ`, so by\n  uniqueness at most ONE of the two orderings `a*b \u2212 b*a` vs `b*a \u2212 a*b` can\n  satisfy the identification at the quaternion instance (`sign_dichotomy`).\n  The s881 worry (\"Both orderings typecheck. Only one is true\") is now a\n  kernel-checked dichotomy, not prose.\n* **Derivative half.** For the shear connection `A\u2081(\u03c3,t) = ramp(t)\u2022c`,\n  `A\u2082 = 0`, the tower's own proved first-order object computes to\n  `firstOrderTerm S T = (S\u00b7T)\u2022c` \u2014 i.e. `+S\u00b7T\u2022(\u2202\u2082A\u2081 \u2212 \u2202\u2081A\u2082)` \u2014 so with\n  `H \u2248 1 + firstOrderTerm + \u2026` the derivative half of the identification\n  enters as `\u2212S\u00b7T\u2022(\u2202\u2081A\u2082 \u2212 \u2202\u2082A\u2081)`, CONSISTENT with the road's\n  `F = \u2202\u2081A\u2082 \u2212 \u2202\u2082A\u2081 + [A\u2081,A\u2082]` under `H \u2248 1 \u2212 \u03b5\u00b2F`. The commutator half of\n  that consistency (the BCH check `e^{Tb}e^{Sa}e^{\u2212Tb}e^{\u2212Sa} \u2248 1 + ST[b,a]\n  = 1 \u2212 ST[a,b]`) is a paper computation here, NOT kernel-checked \u2014 it is\n  exactly road-002 U3's exact-expansion brick.\n\n## What is NOT done here\n\nThe identification itself (`ThirdOrderDemand`) is stated as a `def : Prop`\nand deliberately carries no proof and no sorry. Proving it is road-002\nU3\u2013U6; proving it here from nothing would be impossible, and closing it\ndegenerately would be the fraud this audit exists to catch.",
+      "id": "unitarybundlelift_statement_audit_unitarybundlelift",
+      "label": "The \u2212\u03b5\u00b2\u00b7F identification, statement-audited",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Executes the statement audit for the road-002 target claim \u2014 \"rectangleHolonomy(\u03b5,\u03b5) = 1 \u2212 \u03b5\u00b2\u00b7F + O(\u03b5\u00b3)\" \u2014 before any proof attempt soaks sessions (s852/s855 pattern, road-002 U1). Four obligations, all kernel-checked. (1) RUNG \u2014 with F existentially quantified the identification is EXACTLY SOLVABLE for any holonomy value at any nonzero \u03b5, so the \u2203F form says nothing; the honest rung-2 form pins F as a parameter (ConstIdentification), and rung 3 for the general connection needs the C1 structure (road-002 U2). (2) The \u03b5\u00b3 remainder regime is what makes F WELL-DEFINED \u2014 constIdentification_F_unique proves any two F satisfying the pinned form are equal, so the identification determines F. (3) The sign choice is REAL \u2014 constF quatI quatJ \u2260 its own negation, so by uniqueness at most one of the two commutator orderings can ever satisfy the identification (sign_dichotomy); and the derivative-half sign is pinned against the tower's own proved object \u2014 rampShear_firstOrderTerm computes firstOrderTerm = (S\u00b7T)\u2022\u2202\u2082A\u2081 for a shear connection, POSITIVE transverse derivative of A\u2081. (4) The rich model constPlanar quatI quatJ is non-degenerate (curvature \u2260 0, holonomy \u2260 1, both cited), the flat instance satisfies the pinned form (satisfiability), and the demand on the tower is stated as ThirdOrderDemand \u2014 a def, deliberately unproved (that theorem is road-002 U6).",
+      "relevance": "The arc's HARD ratings dissolve when the statement is found (hb 605/612); this module is the statement-finding for the \u2212\u03b5\u00b2\u00b7F identification, packaged as a shippable unit generating only obligations. Headline finding: the \u03b5\u00b3 remainder rate is not decoration \u2014 it is exactly what makes the second-order coefficient unique, hence what makes the sign convention (the FIFTH independent sign choice of the arc, s881) a genuine dichotomy rather than a bookkeeping preference. The target identification itself is deliberately NOT closed here.",
+      "diffRationale": "Medium \u2014 the uniqueness argument is a clean \u03b5\u21920 rate separation; the value is identifying that the remainder regime carries the well-definedness, and proving both arms (gameable \u2203-form, unique pinned form) rather than only the flattering one.",
+      "ref": "UnitaryBundleLift.lean s865-s886 arc; LatticeLimitStatementAudit.lean (s855); RenormalizationGroupStatementAudit.lean (s852); road-2026-08-26-002 U1",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-26",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -49016,6 +49126,26 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Mathlib/MatrixMeasurableSpace.lean",
+      "body": "# Borel measurable structure on `Matrix m n \u2102`\n\nMathlib at our pin gives `Matrix` its topology (`Topology/Instances/Matrix`)\nbut no measurable structure \u2014 the type synonym does not inherit the pi\n`MeasurableSpace`. These two instances declare the Borel \u03c3-algebra of that\ntopology, which is what every measure on a matrix group needs. Upstream\ncandidate; if Mathlib grows its own instance at a future pin, this file\nretires in the bump.",
+      "id": "matrix_measurable_space",
+      "label": "Borel measurable structure on complex matrices",
+      "phase": 1,
+      "difficulty": "trivial",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Upstream-candidate shim (s888, road-003 U2): Mathlib at our pin has NO MeasurableSpace instance on Matrix m n \u2102 (the type synonym does not inherit the pi instances), so the Haar measure on matrix groups cannot even be typed. Declares the Borel sigma-algebra and its BorelSpace certificate. Two instances, no theorems \u2014 the smallest honest shim.",
+      "relevance": "The M1 Wilson-Gibbs configuration space (WilsonConfiguration.lean) needs SU(N) as a measurable Borel group; the subtype instances derive from these.",
+      "ref": "META/osforgff-audit-2026-08-26.md; road-2026-08-26-003 U2",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-26",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -51516,6 +51646,29 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
+      "body": "# The plaquette expectation at the Haar point is exactly zero\n\nThe U4 statement audit argued that `expectation_pos` fails at `\u03b2 = 0`\n\"by character orthogonality\". This module removes the argument's one\nunformalized step by proving it \u2014 and for `SU(2)` no character theory is\nneeded. The center element `\u22121 \u2208 SU(2)` left-translated onto a single\nplaquette edge negates the observable pointwise while preserving the\nproduct Haar measure, so the expectation equals its own negation.\n\n`\u03b2 = 0` is reached honestly: `gibbsMeasure_zero` proves the Gibbs\nengine collapses to its base measure at zero coupling (density `1`,\npartition function `1`), so `wilsonGibbs P 0` IS the configuration\nmeasure, and the whole chain from the constructed measure to the exact\nvalue is kernel-checked.",
+      "id": "haar_point_expectation",
+      "label": "The Haar-point plaquette expectation vanishes (center trick)",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "plaquette_expectation"
+      ],
+      "desc": "road-003 U5 \u2014 the s888 U4 statement finding upgraded to theorem grade. At \u03b2 = 0 the Wilson-Gibbs measure collapses to product Haar (gibbsMeasure_zero, wilsonGibbs_zero \u2014 density exp(0) = 1, Z = 1, both PROVED) and the plaquette expectation is EXACTLY zero, by the SU(2) center trick: left-translating one plaquette edge by \u22121 \u2208 SU(2) negates the observable while preserving the measure (Haar left-invariance through pi.isMulLeftInvariant), so \u27e8W_p\u27e9 = \u2212\u27e8W_p\u27e9 = 0. No character theory needed \u2014 the center element replaces Schur orthogonality for SU(2). haar_point_refutes_positivity is the kernel-checked refutation: a WilsonLoopExpectation instance built from THIS integral at \u03b2 = 0 cannot satisfy expectation_pos.",
+      "relevance": "Non-degeneracy for road-003: the framework computes an exact nontrivial closed-form value (0, the known physical answer at infinite coupling distance), which no assumed-fields instance ever exhibited. Also the formal floor under U4b: any honest instance must carry \u03b2 > 0 in its statement.",
+      "diffRationale": "Medium \u2014 the analytic content is one Mathlib lemma (integral_eq_zero_of_mul_left_eq_neg); the work is the invariance instance chain (suHaar re-export, pi transfer) and the pointwise center computation through the coercion.",
+      "ref": "road-2026-08-26-003 U5; PlaquetteExpectation.lean; LatticeGaugeTheory.lean WilsonLoopExpectation.expectation_pos",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-26",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
       "body": "# Lattice Gauge Theory\n\nLattice gauge theory is the primary non-perturbative approach to quantum\nfield theory. Introduced by Kenneth Wilson in 1974, the key insight is that\ngauge theories can be discretized on a spacetime lattice while preserving\nexact gauge invariance at every stage -- unlike most other regularizations\nwhich break gauge symmetry and must restore it in the limit.\n\nThe continuous spacetime R^d is replaced by a finite lattice Lambda = Z_L^d.\nThe gauge field, which in the continuum is a Lie-algebra-valued 1-form A_mu(x),\nbecomes a group element U_{x,mu} in G assigned to each oriented link\n(x, x + mu_hat). This is the parallel transporter along that link:\nU_{x,mu} ~ exp(i a g A_mu(x)) where a is the lattice spacing.\n\nThe Wilson action is built from plaquettes -- elementary square faces of the\nlattice. The plaquette variable U_p = U_{x,mu} U_{x+mu,nu} U_{x+nu,mu}^{-1}\nU_{x,nu}^{-1} approximates the field strength, and the action\nS_W = beta sum_p (1 - (1/N) Re Tr U_p) reproduces the continuum Yang-Mills\naction S = (1/4g^2) integral |F|^2 as a -> 0.\n\nWilson's area law criterion: if <W(C)> ~ exp(-sigma * Area(C)) for large\nloops C, the theory exhibits confinement with string tension sigma.\n\n## Main definitions\n\n* `LatticeSites` -- finite hypercubic lattice Lambda in Z^d\n* `LatticeLinkVar` -- oriented link (site, direction)\n* `GaugeConfig` -- assignment of group elements to links\n* `Plaquette` -- elementary square face of the lattice\n* `plaquetteVariable` -- ordered product U_p around a plaquette\n* `wilsonAction` -- S_W = beta sum_p (1 - (1/N) Re Tr U_p)\n* `wilsonLoop` -- Tr(product_{l in C} U_l) for a closed loop C\n* `LatticeMassGap` -- spectral gap of the transfer matrix",
       "id": "lattice",
@@ -51773,6 +51926,29 @@
           "type": "docs"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean",
+      "body": "# The plaquette expectation, as a genuine integral\n\n`\u27e8W_p\u27e9_\u03b2 = \u222b (1/N)\u00b7Re tr U_p d\u03bc_\u03b2` against the constructed Wilson\u2013Gibbs\nmeasure, with everything proved:\n\n* the **entry bound \u2192 trace bound**: `|Re tr U| \u2264 N` for `U \u2208 SU(N)`\n  (each diagonal entry has norm \u2264 1 by the s888 unitarity bound);\n* the **observable bound** `|W_p(U)| \u2264 1` and its integral consequence\n  `|\u27e8W_p\u27e9| \u2264 1` (norm-of-integral against mass one) \u2014 the honest form of\n  the `[0,1]` normalization `WilsonLoopExpectation` asserts;\n* **integrability** of the observable (continuous, bounded, probability\n  measure).\n\n**What is deliberately NOT here**: an instance of\n`WilsonLoopExpectation`. Its `expectation_pos` field demands strict\npositivity for every loop, justified in its docstring by \"the integrand\nis continuous and the measure is strictly positive on opens\" \u2014 but the\nintegrand is sign-indefinite (`Re tr(\u22121)/2 = \u22121` on the `SU(2)` center)\nand at `\u03b2 = 0` the expectation of a nontrivial loop is exactly `0` by\ncharacter orthogonality, so that justification proves nothing and the\nstatement itself fails at the Haar point. The honest instance (\u03b2 > 0,\nreal positivity argument, rectangular-loop geometry) is road-003 U4b.",
+      "id": "plaquette_expectation",
+      "label": "The plaquette expectation against the Wilson-Gibbs measure",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "wilson_gibbs_measure"
+      ],
+      "desc": "road-003 U4 (the honest half) \u2014 the plaquette/Wilson-loop observable (1/N)\u00b7Re tr U_p as a genuine integral against the constructed Wilson-Gibbs measure, with the two-sided bound |\u27e8W_p\u27e9| \u2264 1 PROVED (entry bound \u2192 trace bound \u2192 norm_integral against mass one) and integrability proved, SU(2) anchor instantiated. The unit's other half \u2014 instantiating LatticeGaugeTheory's WilsonLoopExpectation \u2014 was REPRICED by the statement audit run here: that structure's expectation_pos field demands strict positivity whose docstring justification is invalid (the integrand is sign-indefinite \u2014 the SU(2) center gives Re tr(\u22121)/2 = \u22121 \u2014 and at \u03b2 = 0 the expectation of a nontrivial loop is exactly 0 by character orthogonality), so a constructed instance needs \u03b2 > 0 plus a real positivity argument, now road-003 U4b.",
+      "relevance": "The M2 correlation-decay road (D1 summit) is stated in exactly these expectations; the honest rung-3 restatements of latticeGapSurvivesContinuumLimit_unconditional quantify over them. First genuine observable-expectation against the first interacting gauge measure in the tree.",
+      "diffRationale": "Medium \u2014 the bound chain is short because U3's engine and the s888 entry-bound brick carry it; the value is the statement finding (a false-justified assumed field caught before an instance was forced through it).",
+      "ref": "road-2026-08-26-003 U4/U4b; WilsonGibbsMeasure.lean; LatticeGaugeTheory.lean WilsonLoopExpectation",
+      "integrity": "100",
+      "findings": "1",
+      "contagion": "0",
+      "auditDate": "2026-08-26",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -52177,6 +52353,50 @@
         }
       ],
       "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
+      "body": "# The Wilson configuration space, with its product Haar probability measure\n\nThe finite-lattice gauge configuration space `E \u2192 SU(N)` (one group element\nper edge), carrying the normalized product Haar measure \u2014 the base measure\nof the Wilson\u2013Gibbs measure the D1 summit is priced on. Everything here is\nCONSTRUCTED: the normalization `suHaar univ = 1` is a kernel-checked\ntheorem (not an assumed field), and the product probability instance is\nderived from Mathlib's `pi.instIsProbabilityMeasure`.",
+      "id": "wilson_configuration",
+      "label": "The Wilson configuration space with product Haar",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "road-003 U2 \u2014 the finite-lattice gauge configuration space as the finite product \u220f_{e \u2208 E} SU(N), carrying the NORMALIZED product Haar probability measure, fully constructed (no assumed fields). suHaar = the Haar measure of SU(N) normalized at the whole compact group (haarMeasure \u22a4, normalization kernel-checked via haarMeasure_self); configMeasure = its finite product with the probability instance derived, not asserted. The 2\u00d72-lattice SU(2) anchor instantiates concretely (the road's computable non-degeneracy obligation). Rides the s888 in-house bricks: UnitaryGroupCompact (compactness of SU(N) + its topological-group structure, both absent from Mathlib at our pin) and MatrixMeasurableSpace (the Borel structure on complex matrices, also absent).",
+      "relevance": "M1 of the D1 summit ladder (STRATEGY.md): the Wilson-Gibbs measure d\u03bc_\u03b2 = Z\u207b\u00b9\u00b7exp(\u2212\u03b2\u00b7S_Wilson)\u00b7\u220f dHaar needs exactly this base measure. Until s888 the repo had NO gauge-group measure at all \u2014 WilsonLoopExpectation has assumed fields, and the OS road's measure is the trivial vacuum. This module is the first genuinely constructed measure on a gauge configuration space in the tree. Next (U3): the Gibbs density exp(\u2212\u03b2\u00b7S_Wilson) against this measure with Z > 0 proved.",
+      "diffRationale": "Medium \u2014 the assembly is short BECAUSE the session's two shim bricks made it short; the measured absences (compactness, Borel structure, SU topological-group instance) were the real cost.",
+      "ref": "META/osforgff-audit-2026-08-26.md; road-2026-08-26-003 U2; docs/STRATEGY.md \u00a7 Summit reframe (M1); docs/YANG-MILLS-CONSTRUCTION.md Layer 12",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-26",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "body": "# The Wilson\u2013Gibbs measure, constructed\n\n`d\u03bc_\u03b2 = Z\u207b\u00b9 \u00b7 exp(\u2212\u03b2\u00b7S_Wilson) \u00b7 d(\u220f Haar)` \u2014 the finite-lattice gauge\nmeasure the D1 summit is priced on, built with nothing assumed:\n\n* **the generic engine** \u2014 for ANY continuous action on a compact\n  probability space: the Gibbs density is integrable (compactness bound),\n  the partition function is strictly positive (the density is bounded\n  below by `exp(\u2212|\u03b2|\u00b7M) > 0` and the base measure has mass one), and the\n  normalized `withDensity` measure is a probability measure \u2014 all theorems;\n* **the honest Wilson action** \u2014 plaquettes as oriented edge-4-tuples,\n  the plaquette holonomy the literal ordered product in `SU(N)`, and the\n  trace the real `Matrix.trace` of the coerced matrices (the s726-era\n  `wilsonAction` over an abstract `tr : G \u2192 \u2102` assumed its trace; this one\n  does not).",
+      "id": "wilson_gibbs_measure",
+      "label": "The Wilson-Gibbs measure, constructed",
+      "phase": 4,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "wilson_configuration"
+      ],
+      "desc": "road-003 U3 \u2014 the Wilson-Gibbs measure d\u03bc_\u03b2 = Z\u207b\u00b9\u00b7exp(\u2212\u03b2\u00b7S)\u00b7d(product Haar) as a CONSTRUCTED probability measure. The generic engine (any continuous action on a compact probability space): integrability of the Gibbs density by the compactness bound, Z > 0 proved (the density is bounded below by a positive exponential, and the base measure has mass one), the normalized measure via withDensity with gibbsMeasure_isProbability KERNEL-CHECKED \u2014 no assumed positivity fields anywhere. Instantiated with the honest Wilson action: plaquettes as oriented edge-4-tuples, the plaquette holonomy as the literal ordered product in SU(N), the trace the REAL Matrix.trace of the coerced matrices (not an assumed trace function), continuity proved through the s888 SU(N) topological-group instance. wilsonGibbs_isProbability closes the unit; the SU(2) 2\u00d72-lattice instance with a genuine plaquette anchors non-degeneracy.",
+      "relevance": "M1 of the D1 summit ladder is essentially THIS measure: the repo's first interacting (\u03b2-weighted) gauge measure, where WilsonLoopExpectation has only ever had assumed fields. M2 (Dobrushin/cluster correlation decay at small \u03b2) and the honest restatements of latticeGapSurvivesContinuumLimit_unconditional / uv_stability quantify over exactly these defined objects. Charter Layer 12/13.",
+      "diffRationale": "Hard by position, medium by execution \u2014 the analytic content (Z > 0, normalization) is a compactness argument the s888 bricks made short; the care is in assuming NOTHING (every positivity is proved, the trace is the matrix trace).",
+      "ref": "META/osforgff-audit-2026-08-26.md; road-2026-08-26-003 U3; docs/STRATEGY.md \u00a7 Summit reframe (M1); WilsonConfiguration.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-26",
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -56054,7 +56274,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "body": "/- @experiment\n- name: glueball_0pp\n  display_name: \"Lightest scalar glueball 0++ (lattice QCD)\"\n  lean_def: glueball_0pp\n  value: 1.710\n  uncertainty: 0.050\n  unit: \"GeV\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Positive mass gap\"\n  pass: true\n  reference: \"Morningstar & Peardon, Phys. Rev. D 60, 034509 (1999)\"\n  doi: \"10.1103/PhysRevD.60.034509\"\n  year: 1999\n  lab: \"Lattice QCD\"\n- name: glueball_2pp\n  display_name: \"Tensor glueball 2++ (lattice QCD)\"\n  lean_def: glueball_2pp\n  value: 2.390\n  uncertainty: 0.030\n  unit: \"GeV\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Positive mass\"\n  pass: true\n  reference: \"Morningstar & Peardon, Phys. Rev. D 60, 034509 (1999)\"\n  doi: \"10.1103/PhysRevD.60.034509\"\n  year: 1999\n  lab: \"Lattice QCD\"\n- name: glueball_0mp\n  display_name: \"Pseudoscalar glueball 0-+ (lattice QCD)\"\n  lean_def: glueball_0mp\n  value: 2.560\n  uncertainty: 0.035\n  unit: \"GeV\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Positive mass\"\n  pass: true\n  reference: \"Chen et al., Phys. Rev. D 73, 014516 (2006)\"\n  doi: \"10.1103/PhysRevD.73.014516\"\n  year: 2006\n  lab: \"Lattice QCD\"\n- name: string_tension\n  display_name: \"QCD string tension sqrt(sigma) (lattice)\"\n  lean_def: string_tension\n  value: 0.440\n  uncertainty: 0.010\n  unit: \"GeV\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Confinement scale\"\n  pass: true\n  reference: \"Bali et al., Phys. Rev. D 62, 054503 (2000)\"\n  doi: \"10.1103/PhysRevD.62.054503\"\n  year: 2000\n  lab: \"Lattice QCD\"\n- name: pion_mass_pdg\n  display_name: \"Charged pion mass m_pi (PDG 2022)\"\n  lean_def: pion_mass_pdg\n  value: 139.57039\n  uncertainty: 0.00018\n  unit: \"MeV\"\n  theory_bound: \"[100, 200]\"\n  theory_bound_name: \"Chiral perturbation theory\"\n  pass: true\n  reference: \"PDG 2022, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"PDG\"",
+      "body": "/- @experiment\n- name: glueball_0pp\n  display_name: \"Lightest scalar glueball 0++ (lattice QCD)\"\n  lean_def: glueball_0pp\n  value: 1.710\n  uncertainty: 0.094\n  unit: \"GeV\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Positive mass gap\"\n  pass: true\n  reference: \"Chen et al., Phys. Rev. D 73, 014516 (2006)\"\n  doi: \"10.1103/PhysRevD.73.014516\"\n  year: 2006\n  lab: \"Lattice QCD\"\n- name: glueball_2pp\n  display_name: \"Tensor glueball 2++ (lattice QCD)\"\n  lean_def: glueball_2pp\n  value: 2.390\n  uncertainty: 0.124\n  unit: \"GeV\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Positive mass\"\n  pass: true\n  reference: \"Chen et al., Phys. Rev. D 73, 014516 (2006)\"\n  doi: \"10.1103/PhysRevD.73.014516\"\n  year: 2006\n  lab: \"Lattice QCD\"\n- name: glueball_0mp\n  display_name: \"Pseudoscalar glueball 0-+ (lattice QCD)\"\n  lean_def: glueball_0mp\n  value: 2.560\n  uncertainty: 0.125\n  unit: \"GeV\"\n  theory_bound: \"(0, inf)\"\n  theory_bound_name: \"Positive mass\"\n  pass: true\n  reference: \"Chen et al., Phys. Rev. D 73, 014516 (2006)\"\n  doi: \"10.1103/PhysRevD.73.014516\"\n  year: 2006\n  lab: \"Lattice QCD\"\n- name: string_tension\n  display_name: \"QCD string tension sqrt(sigma) (lattice)\"\n  lean_def: string_tension\n  value: 0.440\n  uncertainty: 0.010\n  unit: \"GeV\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Confinement scale\"\n  pass: true\n  reference: \"Bali et al., Phys. Rev. D 62, 054503 (2000)\"\n  doi: \"10.1103/PhysRevD.62.054503\"\n  year: 2000\n  lab: \"Lattice QCD\"\n- name: pion_mass_pdg\n  display_name: \"Charged pion mass m_pi (PDG 2022)\"\n  lean_def: pion_mass_pdg\n  value: 139.57039\n  uncertainty: 0.00018\n  unit: \"MeV\"\n  theory_bound: \"[100, 200]\"\n  theory_bound_name: \"Chiral perturbation theory\"\n  pass: true\n  reference: \"PDG 2022, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"PDG\"",
       "id": "glueball_test",
       "label": "Glueball Mass Gap Validation",
       "domain": "particle_physics",
@@ -56425,7 +56645,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticleZooTest.lean",
-      "body": "/- @experiment\n- name: z_boson_mass\n  display_name: \"Z boson mass (PDG 2024)\"\n  lean_def: z_boson_mass\n  value: 91.1880\n  uncertainty: 0.0020\n  unit: \"GeV\"\n  theory_bound: \"[88, 95]\"\n  theory_bound_name: \"EW precision fit\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"CERN LEP/LHC\"\n- name: z_boson_width\n  display_name: \"Z boson total width (PDG 2024)\"\n  lean_def: z_boson_width\n  value: 2.4955\n  uncertainty: 0.0023\n  unit: \"GeV\"\n  theory_bound: \"[2.0, 3.0]\"\n  theory_bound_name: \"SM 3-generation prediction\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"CERN LEP\"\n- name: tau_lepton_mass\n  display_name: \"Tau lepton mass (PDG 2024)\"\n  lean_def: tau_lepton_mass\n  value: 1776.93\n  uncertainty: 0.09\n  unit: \"MeV\"\n  theory_bound: \"[1700, 1900]\"\n  theory_bound_name: \"Lepton mass range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: electron_mass\n  display_name: \"Electron mass (CODATA 2022)\"\n  lean_def: electron_mass_mev\n  value: 0.51099895069\n  uncertainty: 0.00000001\n  unit: \"MeV\"\n  theory_bound: \"[0.1, 1.0]\"\n  theory_bound_name: \"Lepton mass range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"CODATA\"\n- name: muon_mass\n  display_name: \"Muon mass (PDG 2024)\"\n  lean_def: muon_mass_mev\n  value: 105.6583755\n  uncertainty: 0.0000023\n  unit: \"MeV\"\n  theory_bound: \"[100, 120]\"\n  theory_bound_name: \"Lepton mass range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: proton_mass\n  display_name: \"Proton mass (CODATA 2022)\"\n  lean_def: proton_mass_mev\n  value: 938.27208943\n  uncertainty: 0.00000029\n  unit: \"MeV\"\n  theory_bound: \"[900, 980]\"\n  theory_bound_name: \"QCD bound state range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"CODATA\"\n- name: neutron_mass\n  display_name: \"Neutron mass (CODATA 2022)\"\n  lean_def: neutron_mass_mev\n  value: 939.56542194\n  uncertainty: 0.00000054\n  unit: \"MeV\"\n  theory_bound: \"[900, 980]\"\n  theory_bound_name: \"QCD bound state range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"CODATA\"\n- name: pion_charged_mass\n  display_name: \"Charged pion mass (PDG 2024)\"\n  lean_def: pion_charged_mass\n  value: 139.57039\n  uncertainty: 0.00018\n  unit: \"MeV\"\n  theory_bound: \"[130, 150]\"\n  theory_bound_name: \"Chiral perturbation theory\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: pion_neutral_mass\n  display_name: \"Neutral pion mass (PDG 2024)\"\n  lean_def: pion_neutral_mass\n  value: 134.9768\n  uncertainty: 0.0005\n  unit: \"MeV\"\n  theory_bound: \"[130, 145]\"\n  theory_bound_name: \"Chiral perturbation theory\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: kaon_charged_mass\n  display_name: \"Charged kaon mass (PDG 2024)\"\n  lean_def: kaon_charged_mass\n  value: 493.677\n  uncertainty: 0.013\n  unit: \"MeV\"\n  theory_bound: \"[480, 510]\"\n  theory_bound_name: \"SU(3) flavor range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: jpsi_mass\n  display_name: \"J/psi(1S) mass (PDG 2024)\"\n  lean_def: jpsi_mass\n  value: 3096.900\n  uncertainty: 0.006\n  unit: \"MeV\"\n  theory_bound: \"[3000, 3200]\"\n  theory_bound_name: \"Charmonium spectroscopy\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: upsilon_mass\n  display_name: \"Upsilon(1S) mass (PDG 2024)\"\n  lean_def: upsilon_mass\n  value: 9460.40\n  uncertainty: 0.10\n  unit: \"MeV\"\n  theory_bound: \"[9300, 9600]\"\n  theory_bound_name: \"Bottomonium spectroscopy\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: neutron_lifetime\n  display_name: \"Neutron mean lifetime (PDG 2024)\"\n  lean_def: neutron_lifetime\n  value: 878.4\n  uncertainty: 0.5\n  unit: \"seconds\"\n  theory_bound: \"[870, 890]\"\n  theory_bound_name: \"SM weak decay prediction\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG (UCN average)\"\n- name: muon_lifetime\n  display_name: \"Muon mean lifetime (PDG 2024)\"\n  lean_def: muon_lifetime_us\n  value: 2.1969811\n  uncertainty: 0.0000022\n  unit: \"microseconds\"\n  theory_bound: \"[2.0, 2.5]\"\n  theory_bound_name: \"SM weak decay prediction\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"",
+      "body": "/- @experiment\n- name: z_boson_mass\n  display_name: \"Z boson mass (PDG 2024)\"\n  lean_def: z_boson_mass\n  value: 91.1880\n  uncertainty: 0.0020\n  unit: \"GeV\"\n  theory_bound: \"[88, 95]\"\n  theory_bound_name: \"EW precision fit\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"CERN LEP/LHC\"\n- name: z_boson_width\n  display_name: \"Z boson total width (PDG 2024)\"\n  lean_def: z_boson_width\n  value: 2.4955\n  uncertainty: 0.0023\n  unit: \"GeV\"\n  theory_bound: \"[2.0, 3.0]\"\n  theory_bound_name: \"SM 3-generation prediction\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"CERN LEP\"\n- name: tau_lepton_mass\n  display_name: \"Tau lepton mass (PDG 2024)\"\n  lean_def: tau_lepton_mass\n  value: 1776.93\n  uncertainty: 0.09\n  unit: \"MeV\"\n  theory_bound: \"[1700, 1900]\"\n  theory_bound_name: \"Lepton mass range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: electron_mass\n  display_name: \"Electron mass (CODATA 2022)\"\n  lean_def: electron_mass_mev\n  value: 0.51099895069\n  uncertainty: 0.00000000016\n  unit: \"MeV\"\n  theory_bound: \"[0.1, 1.0]\"\n  theory_bound_name: \"Lepton mass range\"\n  pass: true\n  reference: \"Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: muon_mass\n  display_name: \"Muon mass (PDG 2024)\"\n  lean_def: muon_mass_mev\n  value: 105.6583755\n  uncertainty: 0.0000023\n  unit: \"MeV\"\n  theory_bound: \"[100, 120]\"\n  theory_bound_name: \"Lepton mass range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: proton_mass\n  display_name: \"Proton mass (CODATA 2022)\"\n  lean_def: proton_mass_mev\n  value: 938.27208943\n  uncertainty: 0.00000029\n  unit: \"MeV\"\n  theory_bound: \"[900, 980]\"\n  theory_bound_name: \"QCD bound state range\"\n  pass: true\n  reference: \"Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: neutron_mass\n  display_name: \"Neutron mass (CODATA 2022)\"\n  lean_def: neutron_mass_mev\n  value: 939.56542194\n  uncertainty: 0.00000048\n  unit: \"MeV\"\n  theory_bound: \"[900, 980]\"\n  theory_bound_name: \"QCD bound state range\"\n  pass: true\n  reference: \"Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: pion_charged_mass\n  display_name: \"Charged pion mass (PDG 2024)\"\n  lean_def: pion_charged_mass\n  value: 139.57039\n  uncertainty: 0.00018\n  unit: \"MeV\"\n  theory_bound: \"[130, 150]\"\n  theory_bound_name: \"Chiral perturbation theory\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: pion_neutral_mass\n  display_name: \"Neutral pion mass (PDG 2024)\"\n  lean_def: pion_neutral_mass\n  value: 134.9768\n  uncertainty: 0.0005\n  unit: \"MeV\"\n  theory_bound: \"[130, 145]\"\n  theory_bound_name: \"Chiral perturbation theory\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: kaon_charged_mass\n  display_name: \"Charged kaon mass (PDG 2024)\"\n  lean_def: kaon_charged_mass\n  value: 493.677\n  uncertainty: 0.013\n  unit: \"MeV\"\n  theory_bound: \"[480, 510]\"\n  theory_bound_name: \"SU(3) flavor range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: jpsi_mass\n  display_name: \"J/psi(1S) mass (PDG 2024)\"\n  lean_def: jpsi_mass\n  value: 3096.900\n  uncertainty: 0.006\n  unit: \"MeV\"\n  theory_bound: \"[3000, 3200]\"\n  theory_bound_name: \"Charmonium spectroscopy\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: upsilon_mass\n  display_name: \"Upsilon(1S) mass (PDG 2024)\"\n  lean_def: upsilon_mass\n  value: 9460.40\n  uncertainty: 0.10\n  unit: \"MeV\"\n  theory_bound: \"[9300, 9600]\"\n  theory_bound_name: \"Bottomonium spectroscopy\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: neutron_lifetime\n  display_name: \"Neutron mean lifetime (PDG 2024)\"\n  lean_def: neutron_lifetime\n  value: 878.4\n  uncertainty: 0.5\n  unit: \"seconds\"\n  theory_bound: \"[870, 890]\"\n  theory_bound_name: \"SM weak decay prediction\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG (UCN average)\"\n- name: muon_lifetime\n  display_name: \"Muon mean lifetime (PDG 2024)\"\n  lean_def: muon_lifetime_us\n  value: 2.1969811\n  uncertainty: 0.0000022\n  unit: \"microseconds\"\n  theory_bound: \"[2.0, 2.5]\"\n  theory_bound_name: \"SM weak decay prediction\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"",
       "id": "particle_zoo_test",
       "label": "Particle Zoo (PDG 2024)",
       "domain": "particle_physics",

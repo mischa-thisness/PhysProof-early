@@ -1,0 +1,197 @@
+{
+ "shard": "P3",
+ "surface": "papers",
+ "rater": "P3",
+ "date": "2026-08-29",
+ "items": {
+  "paper:chiang-reply": {
+   "persona": "peer",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 82,
+    "sub": {
+     "section_orientation": {
+      "score": 88,
+      "why": "Every h2 opens by saying what it does — 'This is a stress test, not a rebuttal' (disclaimer), 'We reconstruct the essay as eight charges' (§2), 'the charge with teeth' (§5) — and §1 gives a §-by-§ roadmap; deductions for ten raw LaTeX fragments rendering as '$\\\\Phi=0$', '$\\\\lceil f\\\\rceil$', '$k_BT\\\\ln 2$' in §7/§9 (index.html lines 332–443) and the §3 correspondence table rendered as two stacked lists whose row pairing is lost."
+     }
+    }
+   },
+   "educational": {
+    "score": 55,
+    "sub": {
+     "nonspecialist_takeaway": {
+      "score": 75,
+      "why": "C1–C8 (§2) are plain English and the §6 line 'a sorry is the honest first-person pronoun' is portable; §9's six-theory table presumes philosophy-of-mind literacy (IIT unfolding argument, access vs phenomenal)."
+     },
+     "plain_box_honest": {
+      "score": 30,
+      "why": "No 'In plain terms' box exists (mechanical plain_terms_boxes=0); nearest analogy is §6's sorry-as-pronoun, my confidence 55 that it preserves the structure (it captures visible-admission vs manufactured-claim, not sincerity, which §5 itself concedes); paper states no confidence."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 65,
+    "sub": {
+     "stakes": {
+      "score": 68,
+      "why": "The specific stake: does any condition A1–A4 adjudicate the sincerity of a machine's 'I understand' (C4)? §5 answers no and the predicate 'bleeds' there — real, but it is the authors auditing their own predicate."
+     },
+     "surprise": {
+      "score": 55,
+      "why": "§4 admits 'the classifier is defined to produce these verdicts, so nothing else could happen', so the 4/2/1/1 theorem surprises nobody; the genuine surprises are that a reply paper concedes the match on C4 and Appendix D's V1.2 fabricated-quotation erratum."
+     },
+     "tension_resolved": {
+      "score": 72,
+      "why": "C4 is deferred honestly as a permanent sorry and V1.4 discloses the literal Prop closes with 'sincere := fun _ => True'; but §5/§10's 'the kernel records the loss' over-sells — a degenerate-provable sorry is recorded by .sorry-db policy, not by the kernel."
+     }
+    }
+   },
+   "summary": "A reply paper that concedes: Chiang's eight charges compiled into a self-declared tautological classifier (4/2/1/1 by decide) whose content is two permanent symbolic sorrys — superbly oriented and unusually candid, but no plain box, ten raw-LaTeX leaks, and a conclusion that over-sells what a symbolic sorry records.",
+   "justification": "Spot-check: chiang_charges_audit (PhysProof/Foundations/Metatheory/ChiangTest.lean:396–402) closes 4/2/1/1 by 'refine ⟨?_,?_,?_,?_⟩ <;> decide' exactly as §4 states; first_person_voice_tension (:435–449) matches the §5 listing and carries the in-source comment 'This shape is a weak shadow', which V1.4 mirrors in prose. Papers/README.md lists the paper (V1.4 ledger row). The TeX twin leaks into the HTML render: ten '$…$' fragments (e.g. '$\\\\Phi=0$' at index.html:367) display raw. For a peer the stake is internal — a self-defined predicate audited by its authors — but the audit is honest to the point of conceding the match."
+  },
+  "paper:einselection-coarse-grained": {
+   "persona": "peer",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 72,
+    "sub": {
+     "section_orientation": {
+      "score": 76,
+      "why": "§1 ('Decoherence begins with an embarrassment'), §2 ('Nobody measures a dust grain by touching it'), §4 ('How much can redundancy vary…?'), §5 ('a proposed instantiation, stated as such everywhere it appears') and §6 ('not printed here — it runs') open with purpose; §3 opens with a fact ('The first concrete QDarwinismSetup in the tree is the GHZ broadcast'); §3–§4 let Lean identifiers (casBroadcast_ceiling_eq_S, synergy_I_proper) carry the argument so a paper reader is reading a ledger; the abstract runs 336 words; Papers/README.md has no bullet and no ledger row (0 hits — confirmed, not fixed)."
+     }
+    }
+   },
+   "educational": {
+    "score": 66,
+    "sub": {
+     "nonspecialist_takeaway": {
+      "score": 74,
+      "why": "The messengers / committee-XOR model and 'the bookkeeping does not mistake a collective secret for an objective fact' (§4) are memorable; the bracket R ∈ [1, N] is a clean takeaway."
+     },
+     "plain_box_honest": {
+      "score": 58,
+      "why": "Three boxes, none states a confidence (all 'stated none'); my fidelity: abstract box 80 (echo = discord, N/N/1 audiences), §2 box 75 ('every handful agrees' is not in I(S:F)), §5.2 box 65 — its 'exactly where a broadcast picture says it should' overclaims against the body's own 'consistent with, never establishes' (§5.2 bullet 3)."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 63,
+    "sub": {
+     "stakes": {
+      "score": 58,
+      "why": "The specific claim: redundancy over classical profiles spans [1, N] with both ends kernel-witnessed, so synergy-dominated emergence is detected (R = 1) rather than misreported as objectivity — true, but at oracle depth it is arithmetic on declared entropies (§2.1 says so)."
+     },
+     "surprise": {
+      "score": 62,
+      "why": "The N = 0 synergy profile admits a PureGlobalState while violating Araki–Lieb (synergyBroadcastZeroPure / synergy_zero_violates_arakiLieb); the tree's quantumDiscord was identically zero and is admitted (§7); 'the number that was five numbers' (§5.3)."
+     },
+     "tension_resolved": {
+      "score": 70,
+      "why": "The declared-vs-computed tension is closed three ways (ghz_reduced_system, vonNeumannEntropy_mixedQubit = log 2, casBroadcastSetupH) and the state-level remainder is deferred explicitly in §7 ('remains the known deferred infrastructure'); the CAS reading's tension is deferred with five named breaking points."
+     }
+    }
+   },
+   "summary": "The quantum-Darwinism profile anatomy (GHZ 2S ceiling vs classical S vs synergy R = 1) assembled from oracle-level Lean witnesses with three declared-vs-computed closures and a kernel-graded simulator; well oriented but identifier-dense, three plain boxes with no stated confidence (one overclaims), and absent from Papers/README.md.",
+   "justification": "Spot-checks: synergy_redundancy (N) (hN : 1 ≤ N) … = 1 (PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean:235–237) and casBroadcast_redundancy … = N (ClassicalBroadcast.lean:373–375) match §4 including the 0 ≤ δ < 1 range; ghz_reduced_system : ghzDensity.traceRight = mixedQubit (BroadcastCircuit.lean:295) is quoted verbatim; DKF 72/100 ± 8/100 and 30/100 ± 13/100 (PhysProof/Validation/CollectiveComputationTest.lean:169–190) match §5.1; the discord vacuity retag is at SpectrumBroadcast.lean:402–405. I re-derived the simulator's closed forms for the branching state with overlap s — S_S = h((1+s^N)/2), S_F = h((1+s^m)/2), S_SF = h((1+s^(N−m))/2) by global purity — they are correct and reproduce the N = 2, s = 0 kernel values. Papers/README.md omits the paper entirely (no bullet, no ledger row) — recorded, not fixed. For a peer the physics is Zwolak–Zurek/Korbicz textbook; the value is the honesty engineering, which is also what makes §3–§4 read like a ledger."
+  },
+  "paper:objectivity-geometry": {
+   "persona": "peer",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 92,
+    "sub": {
+     "section_orientation": {
+      "score": 93,
+      "why": "Every section opens with its question or scope — §4 'V0.2 left exactly one item in its queue: is the factor 2 tight?', §5 'Before this work, QDarwinismSetup … had no instance anywhere', §9 'Nothing in this section is Lean-anchored' — and §2 tells the reader how to read it ('Skim the table on a first read; §§3–5 walk through the content')."
+     }
+    }
+   },
+   "educational": {
+    "score": 80,
+    "sub": {
+     "nonspecialist_takeaway": {
+      "score": 85,
+      "why": "The Moon/photons copy machine (§1 box), 'budget divided by cost-per-knower gives the headcount ceiling' (§3 box) and §9's 'a fact comparable to its container cannot be public at all' are portable and correct."
+     },
+     "plain_box_honest": {
+      "score": 74,
+      "why": "Five boxes (abstract, §1, §3, §4, §5), all faithful — my confidence 85 / 85 / 90 / 85 / 90 — but none states a confidence (the aware-sun convention carries no number), so the rubric's Δ is undefined for all five; the §4 box's 'classical records pay 1' compresses the proper-fragment Holevo premise without distorting it."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 79,
+    "sub": {
+     "stakes": {
+      "score": 76,
+      "why": "The specific claim: a geometric ceiling R_δ ≤ 4πRE/((1−δ)S) on independent knowers of a fact, whose constant is exactly the quantum/classical divide, claimed as the first QD formalization in any proof assistant — at oracle witness depth and 18 orders above everyday supply, both of which §6 and §9 state."
+     },
+     "surprise": {
+      "score": 76,
+      "why": "The headline constant 2 is attained only by a Bell-pair witness with zero objectivity, so the objectivity regime pays 1 (§4); a capacity-filling fact admits at most one knower (§9); the first candidate GHZ oracle was unrealizable by any quantum state (§5)."
+     },
+     "tension_resolved": {
+      "score": 86,
+      "why": "V0.2's open question ('is the factor 2 tight?') is settled both ways in V1.0 with the honest δ > 0 integrality caveat (§6 item 6); the Clausius-from-records middle of the emergence chain is deferred as a named field, 'composition, not derivation'."
+     }
+    }
+   },
+   "summary": "The Bekenstein bound composed with quantum-Darwinist redundancy into R_δ ≤ 4πRE/((1−δ)S), the constant proved sharp by a Bell-pair witness and halved under Holevo classicality — the best-oriented paper in the shard, five faithful plain boxes (no stated confidence), honest about oracle witness depth and the gap between ceiling and practice.",
+   "justification": "Spot-checks: bellPair_saturates_capacity (PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean:554–557) states R₀·((1−0)·S) = 2·2·(S(mixedTwoQubit)/2); capacity_constant_lt_two_fails (c) (hc : c < 2) (:570), bellPair_not_classical (:584) and broadcastQubit_holevo (:273) are the theorem pair §4 names; the file carries 14 assert_no_sorry (§4's 'fourteen theorems') and 7 assert_pure_kernel including the three headline ones (:655–661); objectivity_finite_in_bounded_region (ObjectivityBound.lean:370–376) takes hN / δ < 1 / hsys / hAL as named binders as §3 claims; Chen 2019 fidelities 859/1000 ± 2/1000 and 703/1000 ± 4/1000 (PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean:130–150) match §8. I re-derived the Bell-pair profile: S = 2 ln 2, S_F = |F| ln 2, I(S:{E₁}) = 2 ln 2 = S so f₀ = ½, R₀ = 2 and R₀S = 2NL with equality — the sharpness arithmetic holds, and the GHZ instance meets the Holevo premise with equality on proper fragments. Papers/README.md lists the paper (V1.1 row)."
+  },
+  "paper:validation-as-proof": {
+   "persona": "peer",
+   "secondary_persona_delta": {
+    "persona": "curious_visitor",
+    "axis": "legibility",
+    "delta": -20,
+    "why": "§1 presumes the reader knows seL4, CompCert and CertiCrypt; §5 presumes OSR and Putnam's model-theoretic argument; a physics/CS sophomore would not get past §1."
+   },
+   "status": "rated",
+   "legibility": {
+    "score": 62,
+    "sub": {
+     "section_orientation": {
+      "score": 72,
+      "why": "Every section and A–F sub-section opens with its claim ('Every mature proof-assistant ecosystem has drawn a proved-versus-validated line. None has made that line type-checkable'; 'Committed thesis.'), and the Source Tensions' Side A / Side B / Resolution format is navigable; but 16,618 words with no figure or diagram (svg=0, img=0) under a masthead reading 'figures refreshed June 2026' (numbers, presumably — ambiguous), and §8's sentence 'The query's reference to NSF FoMR appears to be a misremembering' leaks the research prompt into the published paper."
+     }
+    }
+   },
+   "educational": {
+    "score": 40,
+    "sub": {
+     "nonspecialist_takeaway": {
+      "score": 52,
+      "why": "The calibration-vs-validation lesson (AIAA G-077 §4.2) is transferable and concretely taught — 'Z-boson bound [88, 95] GeV contains 91.1880 ± 0.0020 (an 8% interval around a measurement known to 0.002%)'; the remainder presumes seL4/CompCert/OSR/Putnam fluency."
+     },
+     "plain_box_honest": {
+      "score": 18,
+      "why": "No plain box and no analogy anywhere (mechanical plain_terms_boxes=0); nothing to rate for fidelity, and the paper does not self-gloss."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 64,
+    "sub": {
+     "stakes": {
+      "score": 72,
+      "why": "The specific stake: is the project's flagship Validation layer validation or calibration? §2.B answers 'all 21 [inspected bounds] were … constructed to contain the measurement by inspection' and 'roughly 6–8% of PhysProof's axiom set is genuinely AIAA-validated' — a self-damaging honest finding."
+     },
+     "surprise": {
+      "score": 66,
+      "why": "The label-vs-content asymmetry (YAML 'Chiral perturbation theory' over a Set.Icc [130, 150]); the session-270 phantom 71% → 33.6% coverage correction; the alpha_s 5σ-high mutant passing the bound (MutationTest.lean:293)."
+     },
+     "tension_resolved": {
+      "score": 58,
+      "why": "Tension 3 (calibration vs validation) is scoped honestly and the no-widening hook is real, but 'we know we validate ~6–8%' is repeated as the contribution in §2.B, §6.E, Tension 5 and the Conclusion — judo, not resolution — and the derived-bound count is stated as 'sixty' (§2.E, §6.A) and 'Eight' (Conclusion) in the same document (live: 64), with '224 benchmarks' (§3.B) against '227' elsewhere."
+     }
+    }
+   },
+   "summary": "A 16.6k-word methodology memo (hyperresearch output) arguing 'novel, but narrowly' and delivering the shard's most self-damaging honest finding — 21/21 inspected bounds are calibration, ~6–8% of axioms genuinely validated — but with no figures, no plain box, three internally inconsistent counts, and a repeated 'thin coverage is our credibility story' reframe that reads as spin.",
+   "justification": "Spot-checks: class TestablePrediction is at PhysProof/Validation/TestablePrediction.lean:132 with the generic modus-tollens falsify the paper describes; scripts/check-bound-widening.py exists and test-bound-widening is in the Makefile's INTEGRITY_CHECKS (Makefile:387, invoked :444) — the 'first enhancement landed' claim holds; alpha_codata_shift_detected (FundamentalConstantsTest.lean:404) and alpha_s_5sigma_high (MutationTest.lean:293) exist. Counts drift: live Validation has 78 .lean files (paper: 65), 267 experiments in data/experiment-benchmark.json stats.total_experiments (paper: 227 / 224), 286 Measurement records, ~156 axiom declarations (paper: 163), and 64 *_matches_derived theorems across 39 files — so 'sixty' is the near-live figure and the Conclusion's 'Eight' is a stale remnant; the paper dates itself May 2026 so drift is expected, but the internal contradiction is not, in a paper whose thesis is count honesty. Papers/README.md lists the paper (unversioned methodology row)."
+  }
+ }
+}

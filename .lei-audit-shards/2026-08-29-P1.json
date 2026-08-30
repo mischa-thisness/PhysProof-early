@@ -1,0 +1,192 @@
+{
+ "shard": "P1",
+ "surface": "papers",
+ "rater": "P1",
+ "date": "2026-08-29",
+ "items": {
+  "paper:aware-sun": {
+   "persona": "peer",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 85,
+    "sub": {
+     "section_orientation": {
+      "score": 85,
+      "why": "Every body section opens with an 'In plain terms' box and a first paragraph that states its job ('Now the central computation', 'The budget has four axes, not two'); §1 para 3 gives the whole answer up front. Deductions: appendices B and D are bare tables; the box/figure/caption stack pushes the orienting paragraph to third position."
+     }
+    }
+   },
+   "educational": {
+    "score": 65,
+    "sub": {
+     "nonspecialist_takeaway": {
+      "score": 85,
+      "why": "A memorable three-part slogan ('The Sun is the budget; Gaia is the agent; the climb is from light to mass'), one box per section, and the four-axis budget (energy/material/speed/time) is teachable."
+     },
+     "plain_box_honest": {
+      "score": 45,
+      "why": "15 boxes, 0 stated confidences, so each box carries an implied ~100. Three contradict the corrected body: §6 'burn the Sun's mass as fuel' (retracted in §7.1; mine 65), §7.1 'less than the asteroid belt' (withdrawn in V4.0; mine 55), §10 'flunks three of the four boxes — and we prove it' (only A3 is proved to fail, sun_fails_core_A3 Sun.lean:181; mine 60). |Δ| > 20 in all three."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 65,
+    "sub": {
+     "stakes": {
+      "score": 60,
+      "why": "The claim at stake: the Sun's light falls 11–20 OOM short of atom-resolving even the biosphere and only mass-energy clears whole-Earth ab-initio, by 10^9 — but App A shows the margin collapses to ~3 under Kohn-Sham DFT, and the physical question (is Gaia aware?) is disclaimed; Fermi-estimate stakes."
+     },
+     "surprise": {
+      "score": 70,
+      "why": "Reversibility is the SMALLER factor in the 7×10^31 light-vs-mass gap (1.6×10^11 vs a 4.7×10^20 s stock/flow horizon), inverting the paper's own V3.2 (lloyd_over_coldSink_decomposition GaiaSimulation.lean:664); the Sun's whole 5-Gyr output buys < 1 s of whole-Earth ab-initio simulation (radiated_lifetime_below_one_second_of_gaia :719)."
+     },
+     "tension_resolved": {
+      "score": 65,
+      "why": "Capacity-vs-organisation is deferred honestly: three permanent sorrys (Sun.lean:253–311) with a CANDOR block the paper's §10 repeats. The 'asymptotically deterministic simulation' tension is only half-faced — the quantum floor is named, classical chaos (Lyapunov divergence of MD) is not."
+     }
+    }
+   },
+   "summary": "Fermi arithmetic promoted to kernel-checked rationals inside a Gaia narrative; exemplary erratum culture and Lean/paper agreement on all five permanent sorrys, but three of fifteen plain boxes lag the V4.0 corrections and none states a confidence.",
+   "justification": "Legible to a fault for a peer (answer in §1 para 3; every section names its budget axis). Kernel content is norm_num bookkeeping, as App A admits, so the interest is in the corrections: the §8 stock/flow decomposition is a genuine reversal and App E's errata are the most candid pages. Plain boxes were written at V3.0 and three were not re-read after V4.0 (asteroid belt, 'burn the Sun's mass', 'we prove three flunks'); Huston→Wright and the neuron-count re-sourcing also failed to propagate to the body/reference list despite App E V4.1 claiming them. All 26 App B declarations and 5 permanent sorrys verified present at the stated status (Sun.lean:253–311; GaiaSimulation.lean:798–822); the 3 retired names verified absent."
+  },
+  "paper:common-model": {
+   "persona": "peer",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 80,
+    "sub": {
+     "section_orientation": {
+      "score": 80,
+      "why": "§2–§11 each open with a one-sentence statement of the section's job ('Nine claims are about structure, and all nine became theorems'; 'Three claims leave mathematics'); §1 is narrative-first with its purpose only in para 4; the ~750-word abstract is a complete précis but a cost to first orientation."
+     }
+    }
+   },
+   "educational": {
+    "score": 65,
+    "sub": {
+     "nonspecialist_takeaway": {
+      "score": 70,
+      "why": "Each section closes on a carry-away sentence ('Whatever limits human cognition, it is not irreversible-erasure heat'; 'a number carried along to support a point tends not to get checked against the point'), but §3–§5 and §8–§9 (ZMod n convolution, orthonormal cue families, ε-nets) get no in-section gloss."
+     },
+     "plain_box_honest": {
+      "score": 60,
+      "why": "2 boxes in 13 sections (mechanical count of 3 over-counts), both faithful — §1 'a machine that cannot be talked into anything' (mine 85), §10 candour box (mine 95, matches AwarenessBridge.lean:478–490) — neither states a confidence, and none covers the sections where the mathematics is."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 77,
+    "sub": {
+     "stakes": {
+      "score": 75,
+      "why": "At stake: 'a consensus literature reasons carefully about structure and carries its arithmetic loosely' (architecture_survives_arithmetic_does_not), and — the real peer stake — HDM and ACT-R predict different functional forms (F(f−1) vs cube root) for the fan effect that validates both, an experiment nobody has run."
+     },
+     "surprise": {
+      "score": 80,
+      "why": "The exponentials cancel exactly (RT = F(f−1), hdm_retrievalTime_linear_in_fan); Redd & Younger's admitted untestability is a two-line theorem (no_finite_test_certifies_aperiodicity SuperTuring.lean:326); A2 arrives zero times in eleven papers; the ~50 ms cycle is a biological-band event."
+     },
+     "tension_resolved": {
+      "score": 75,
+      "why": "'Our own contribution sits on the boxes-and-arrows level' is deferred honestly as a self-applied permanent sorry (boxological_alignment_not_verification :519) and restated in §11; the sample-bias tension is deferred honestly ('would need a pre-registered selection rule'). Deductions: unflagged spikes-vs-erasures proxy in §9; the strong 'hub' reading of B2 is acknowledged only obliquely."
+     }
+    }
+   },
+   "summary": "The shard's strongest peer-facing paper: nine architectural claims become real (if small) theorems, four printed numbers are corrected from the sources' own equations, and two results absent from the corpus (linear fan-latency; non-commutativity is necessary) are genuinely new; the plain register is thin and no box states a confidence.",
+   "justification": "The theorems are about the source's own claims and each correction comes with arithmetic anyone could have done (§6: 'none of the four required new mathematics, unpublished data, or access a reader lacks'). Self-application is unflattering in the right places (§7 'We made the same class of mistake three times'; the boxology sorry turned on §3). All 48 named declarations located (e.g. hdm_retrievalTime_linear_in_fan HolographicMemory.lean:446, circConv_no_roleSensitive_pair :294, architecture_survives_arithmetic_does_not CommonModelCompiled.lean:359); the three permanent sorrys at AwarenessBridge.lean:493–555 carry the CANDOR the paper's §10 candour box repeats. Thin plain register: one analogy box (§1), one candour box (§10), nothing between; §9's spikes-vs-erasures comparison is a loose proxy the paper does not flag."
+  },
+  "paper:in-verse-elephant": {
+   "persona": "peer",
+   "secondary_persona_delta": -20,
+   "status": "rated",
+   "legibility": {
+    "score": 70,
+    "sub": {
+     "section_orientation": {
+      "score": 70,
+      "why": "Every section opens with an orienting sentence ('Five points of substantive accord'; 'We now formalise the correspondence'), but §1, §4.3, §6 and App B are version palimpsests ('five axioms… of which, since sessions 711–713, only the two falsifiers remain'), the abstract's five-bucket list contradicts the §1 numbers note's six, and insider density (pinned hashes, 39 session mentions) is the highest in the shard."
+     }
+    }
+   },
+   "educational": {
+    "score": 35,
+    "sub": {
+     "nonspecialist_takeaway": {
+      "score": 45,
+      "why": "The reverse-elephant image and 'a typed sorry is irresolution in code' are portable; from §5 on the reader needs the honest-count vocabulary, Čech language and the project's session history."
+     },
+     "plain_box_honest": {
+      "score": 25,
+      "why": "No plain box exists in any of the 15 sections (mechanical count 0 confirmed), so there is no stated confidence to judge; scored for absence per the sub-score definition and flagged as a rubric misfire."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 58,
+    "sub": {
+     "stakes": {
+      "score": 70,
+      "why": "At stake: 'the honesty classifier IS Jaimungal's obstruction taxonomy, non-decoratively', with a stated falsifier in §6 ('If Ĥ¹ is empty but specified is non-empty, the correspondence fails') — a real peer stake that has since been tested."
+     },
+     "surprise": {
+      "score": 55,
+      "why": "The Phantom phenomenon (a scanner regression, coverage 71.1 % → 33.6 %, as a fifth obstruction) and typed sorry as irresolution are genuine; the §5 'theorem' and §4 'closures' deflate to a definition and four relabelled hypotheses, which the paper itself says."
+     },
+     "tension_resolved": {
+      "score": 50,
+      "why": "Decorative-or-not is deferred honestly as a research direction; the §8 gaps are deferred honestly. Deductions: CANDOR under-disclosed for is_implies_ought_gap and vagueness_ontological_gap (HonestGaps.lean:24 vs paper §8); the conclusion's 'computed at every build' overclaims relative to §5; abstract vs §1 bucket count; the s879 live-Ĥ¹ result post-dates the paper unrecorded."
+     }
+    }
+   },
+   "summary": "Candid to the point of self-undermining: the §5 correspondence is a disclosed tautology of construction, the §4 closures are disclosed relabelled hypotheses, the §6 sheaf reading is a disclosed research direction; no plain-language register exists, the abstract still names five buckets where §1 names six, and two of three §8 admissions omit the Lean's own CANDOR.",
+   "justification": "Honest at every load-bearing joint (§5 note, §5.x bodies hA4/hA1/rfl/⟨hA2,hA3⟩, §6 'conjectural'), which leaves a peer with prose arguments and a research programme — as the disclaimer said in advance. Five itemised revisions applied by insertion make §1, §4 and §6 read as strata, and the abstract was never aligned with the V1.3 six-bucket erratum. Lean anchors all exist at the stated status (HonestGaps.lean:144–246; SheafOfSorries.lean two axioms :392/:440, proved H0/H1/H2 companions :560–562; RevElephantTaxonomy :276; CorrelationDecay both assert_no_sorry :1540–1541). Two status gaps: HonestGaps.lean:24 records all three literal Props as degenerate-provable while the paper says so for one; the paper's own §6 falsifier has since been evaluated at s879 (LiveImportHollow.lean: β₁ over F₂ = 0, 3018 hollow triangles, specified non-empty) and the paper is silent on it."
+  },
+  "paper:proof-indigestion": {
+   "persona": "peer",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 90,
+    "sub": {
+     "section_orientation": {
+      "score": 90,
+      "why": "Every section's first sentence states what it does and why ('The algebra is deliberately small'; 'Capacity theorems say what the steady state is. They do not say what happens to the work that does not get through'; 'Two of the sixteen claims we sort as self-applied, and both go against this project'); only §11.1 (Moser spindle) is a tangent."
+     }
+    }
+   },
+   "educational": {
+    "score": 72,
+    "sub": {
+     "nonspecialist_takeaway": {
+      "score": 80,
+      "why": "Each section closes on a portable sentence ('an exposition tool that cannot locate the hard step should flatten rather than guess'; 'What AI capability determines is when, not whether'; 'a stage that keeps up never accumulates anything at all')."
+     },
+     "plain_box_honest": {
+      "score": 65,
+      "why": "2 boxes in 14 sections (mechanical count of 4 over-counts), both faithful — §1 factory line (mine 85), §7 hiking guidebook (mine 88; its one loss, the fully-trusting reader, is named in 'The honest scope of the model') — neither states a confidence; the box-free §3–§6 and §9–§10 are where a non-specialist would most need one."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 80,
+    "sub": {
+     "stakes": {
+      "score": 80,
+      "why": "At stake: 'the Working Hypothesis is the antecedent, not the implication', which reframes the AI-capability dispute as 'not yet' vs 'already'; and the self-applied zero — PhysProof's definitive-output rate — with a one-referee-report falsifier."
+     },
+     "surprise": {
+      "score": 80,
+      "why": "Friction is worth exactly D_KL(d‖a) nats; misleading emphasis is strictly worse than silence (decided by log 3 < log 4); the self-measurement is 'informative and misallocated at the same time' (29–30 % below the shuffle, above the flat baseline); the Moser-spindle √33 cancellation."
+     },
+     "tension_resolved": {
+      "score": 80,
+      "why": "Three gaps → one gap is argued then deferred honestly with full CANDOR (matches TaoICM.lean:723–834); the §7.1 'worse than silence' verdict is weakened by the paper itself (flat baseline small because d is near uniform); deduction for the narrow WH formalisation behind the headline."
+     }
+    }
+   },
+   "summary": "The shard's cleanest paper for a peer: a lecture's flow-network slide becomes a small series-parallel algebra whose theorems are admitted trivial ('Net.saturation is min_le_right'), the Working Hypothesis is shown to feed only the antecedent, the exposition-as-channel section is genuinely new mathematics with a two-sided self-measurement, and the instrument is turned on the project to get a zero with a falsifier; two faithful plain boxes, neither with a stated confidence.",
+   "justification": "The claims survive their own §12 disclaimers: what is left after 'the model is an idealisation, the theorems are trivial, the proxies are unvalidated, the sort is defined' is the antecedent/implication split (indigestion_under_WH TaoICM.lean:408 binds hWH; indigestion_unconditional :422 does not), the exposition-channel ladder (readingCost_* / friction_value_eq_klDiv / misleading_worse_than_flat / slick_exposition_unbounded, all present), and physproof_definitive_rate_eq_zero (ProofEconomyTest.lean:411, literals 682/682/682/13/0) with physproof_indigestion_falsifier (:428). All 23 named ProofEconomy theorems, the three permanent sorrys (TaoICM.lean:747–827 with CANDOR :723–815), ExpositionChannelTest.lean (6 Measurements / 5 theorems) and MoserSpindle.lean:348 verified. One peer reservation: the WH-as-antecedent claim rests on formalising WH as 'gen eventually exceeds every bound', a narrow reading the paper only half-acknowledges."
+  }
+ }
+}

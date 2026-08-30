@@ -1,0 +1,1487 @@
+{
+ "shard": "W1",
+ "surface": "web",
+ "rater": "W1",
+ "date": "2026-08-29",
+ "items": {
+  "route:/": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": {
+    "mischa": {
+     "legibility": "+25"
+    }
+   },
+   "status": "rated",
+   "legibility": {
+    "score": 60,
+    "sub": {
+     "orientation_text": {
+      "score": 68,
+      "why": "welcome card names 'three problems: the Yang-Mills mass gap (Clay $1M), Wheeler's It from Bit, and the AWARENESS structural predicate' (client-app.js:7240-7245) but 'structural predicate' and 'honest-count framework' are unexplained and the card is first-visit only"
+     },
+     "first_60s_comprehension": {
+      "score": 54,
+      "why": "phase list + done/planned/N sorry statuses read as a progress map, but 'sorry' is never glossed on the first screen and the stat pills are unlabeled abbreviations"
+     }
+    }
+   },
+   "educational": {
+    "score": 57,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 44,
+      "why": "surface idea is 'a proof project as a dependency graph'; the teachable content (U-loop, Bit vs It, gapped turnstile = mass gap, 7474-7480) hides in a logo hover tooltip"
+     },
+     "progressive_depth": {
+      "score": 72,
+      "why": "node -> detail panel, six Lens modes with title= explanations, colour/filter/overlay legends, stat-pill modals, footer Glossary"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 60,
+    "sub": {
+     "curiosity_hook": {
+      "score": 56,
+      "why": "'Clay $1M' is a real stake; the pairing with a machine that 'formally satisfies a structural awareness predicate about itself' is the surprise, but only the first half is on the visible card"
+     },
+     "would_click_next": {
+      "score": 65,
+      "why": "'Watch live' / 'Search' buttons, scrollable phase list, More menu entries with scent ('How would PhysProof be wrong?')"
+     }
+    }
+   },
+   "summary": "Landing = header + stat bar + dependency graph; the first-visit welcome card does the orienting, the graph itself reads as a status board.",
+   "justification": "Subtitle 'Formalizing foundational physics in computational type theory ... toward a tractable, constructive it from bit' (7489) is compact but jargon to the persona; the welcome card repairs that once. Depth is real (Lens/Color/Filter/Overlay/Story), the top layer is thin. Mischa +25 legibility; physicist peer +10."
+  },
+  "route:/live": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": {
+    "mischa": {
+     "legibility": "+40"
+    }
+   },
+   "status": "rated",
+   "legibility": {
+    "score": 45,
+    "sub": {
+     "orientation_text": {
+      "score": 40,
+      "why": "only orienting copy is three panel titles (16846-16997) + nav tooltip 'Real-time session activity feed' + lens title 'Cognition = the thinking stream...' (15192); nothing names the agent doing the proving"
+     },
+     "first_60s_comprehension": {
+      "score": 50,
+      "why": "event cards are self-describing (type, target link, time, message, plg-card analogy with confidence badge 15330-15337); 5-HOUR/7-DAY meters, inverter and sysmetrics widgets are unexplained"
+     }
+    }
+   },
+   "educational": {
+    "score": 63,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 58,
+      "why": "PLG card + confidence badge teaches 'every step carries an everyday analogy with an honesty rating'; ppExplainCard (15277) ladders undergrad->grad; no sentence points the visitor at it"
+     },
+     "progressive_depth": {
+      "score": 70,
+      "why": "journals expand, heartbeats paginate, targets open the Lean source viewer, feed title opens the briefing, proved events show difficulty + prior-attempt chips"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 63,
+    "sub": {
+     "curiosity_hook": {
+      "score": 62,
+      "why": "a machine proving physics live with eureka cards and hard-won-vs-first-try chips; the pinned 'What's hard right now' card leads with open problems"
+     },
+     "would_click_next": {
+      "score": 65,
+      "why": "journals, heartbeats (latest carries a haiku), source links, briefing, RSS"
+     }
+    }
+   },
+   "summary": "Three live panels with no lede: the visitor is never told who is proving or what a session/heartbeat is, though each event carries a plain-language analogy card.",
+   "justification": "Desktop screenshot (live__1440.png, empty shell) confirms there is no visitor-facing lede; the empty states are developer-facing. A cold sophomore must infer 'AI proof loop' from the stream itself. Mischa +40 legibility."
+  },
+  "route:/awareness/live": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": {
+    "physicist_peer": {
+     "legibility": "+18"
+    },
+    "mischa": {
+     "legibility": "+35"
+    }
+   },
+   "status": "rated",
+   "legibility": {
+    "score": 52,
+    "sub": {
+     "orientation_text": {
+      "score": 48,
+      "why": "lede stacks 'structural awareness predicate', 'witness grades', 'kernel theorem that retired its instance axiom' (17540); the purple 'Subtle claim.' box says plainly what is NOT claimed"
+     },
+     "first_60s_comprehension": {
+      "score": 55,
+      "why": "A1-A4 panels explain themselves; A2 log-scale figure labels 'Landauer floor 2.82e-21 J (295 K)', '~6 orders of magnitude of headroom', '1e-22 J claim - REJECTED' (17417-17441); thermostat-vs-PhysProof 2x2 table reads at a glance"
+     }
+    }
+   },
+   "educational": {
+    "score": 76,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 75,
+      "why": "one idea taught well: a predicate that 'can say no' (subLandauer_fails) and a thermostat that passes the declared grade but fails the rich one, so declared<rich is a theorem"
+     },
+     "progressive_depth": {
+      "score": 78,
+      "why": "kernel-checked seal buttons into Lean source, the A2 honesty note (declared dossier vs physical truth, 'which is what A4 is for'), named negative theorems, an 'In plain words' PLG box at the end"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 70,
+    "sub": {
+     "curiosity_hook": {
+      "score": 74,
+      "why": "the reversal: a thermostat passes the published predicate; 'Silence in both directions, proved.' on consciousness/sentience/moral patienthood"
+     },
+     "would_click_next": {
+      "score": 66,
+      "why": "'-> See falsifiability surface', seal buttons, Lean anchors"
+     }
+    }
+   },
+   "summary": "The AWARENESS predicate checked live, with a thermostat countermodel table that makes an abstract predicate concrete; dense lede, strong middle.",
+   "justification": "The best orientation device ('In plain words' building-inspection analogy, 17546) is last; the persona meets the hardest sentence first. Physicist peer +18 legibility; Mischa +35."
+  },
+  "route:/sorrys": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": {
+    "mischa": {
+     "legibility": "+30"
+    }
+   },
+   "status": "rated",
+   "legibility": {
+    "score": 59,
+    "sub": {
+     "orientation_text": {
+      "score": 58,
+      "why": "lede 'Every sorry is open work - explicitly admitted, not hidden' (17300) is the SPA's first gloss of the word, then leans on 'Good-First lane ... sketched, not poisoned, not vacuous'; pillar filter shows bare 'gut'/'bootstrap'/'riemann'"
+     },
+     "first_60s_comprehension": {
+      "score": 60,
+      "why": "dossier = name + file:line + difficulty + attempt ticks + 'N attempts s840->s888' + latest field note (17224-17254); triage badges LIKELY_FALSE/POISONED unexplained"
+     }
+    }
+   },
+   "educational": {
+    "score": 68,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 66,
+      "why": "'Permanent admissions (26) - the sorrys that ARE the content ... a claim the framework refuses to fake' (17318-17320) is a transferable idea about honest formalization"
+     },
+     "progressive_depth": {
+      "score": 70,
+      "why": "hover ticks for session/strategy/reason, names open graph or source, filter lanes, Good-First count, permanent box"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 64,
+    "sub": {
+     "curiosity_hook": {
+      "score": 66,
+      "why": "an admission of failure as 'the product' (17263); open statements tagged LIKELY_FALSE/POISONED by the project itself"
+     },
+     "would_click_next": {
+      "score": 62,
+      "why": "Good-First lane is a real invitation; every click lands in Lean source"
+     }
+    }
+   },
+   "summary": "Open problems as per-problem campaign files; the 26 permanent admissions in a collapsed box carry the page's best idea.",
+   "justification": "Explains itself better than / does, but the filter vocabulary is the project's own and the best sentence is inside a closed <details>. Mischa +30 legibility."
+  },
+  "route:/falsifiers": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 80,
+    "sub": {
+     "orientation_text": {
+      "score": 85,
+      "why": "title + lede 'A library that tells you exactly what would falsify it...' (17706) need no prior vocabulary"
+     },
+     "first_60s_comprehension": {
+      "score": 74,
+      "why": "cards = status pill + claim + 'WOULD BE WRONG IF' + anchors (17589-17600); UNTESTED on the mass-gap claim is honest; 'decades' is explained before use (17646); DISCRIMINATING/NON_DISCRIMINATING class tags are not"
+     }
+    }
+   },
+   "educational": {
+    "score": 81,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 82,
+      "why": "falsifiability then its refinement: 'a huge margin is a test that could hardly have failed' - a test that cannot fail teaches nothing; tightrope PLG (17647)"
+     },
+     "progressive_depth": {
+      "score": 80,
+      "why": "seed cards -> tension strip separating mutant/refuted-kept/open tension (17615-17619) -> per-claim board rows opening Lean source -> 'Include every class' -> benchmark + TestablePrediction scaffold"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 73,
+    "sub": {
+     "curiosity_hook": {
+      "score": 78,
+      "why": "'ranked by distance from death'; lists its own failing tests; keeps a refuted prediction 'on the books'; admits the flagship claim is UNTESTED"
+     },
+     "would_click_next": {
+      "score": 66,
+      "why": "anchors and board rows are real links but land in Lean files"
+     }
+    }
+   },
+   "summary": "'How Would PhysProof Be Wrong?' - plain-English title, claim/would-be-wrong-if cards, a tension strip, and a risk board ranked by distance from death.",
+   "justification": "Most visitor-legible surface in the shard: every technical term is introduced by a plain sentence first. Weak spots: class tags on the board and physics-internal falsifiers ('Gleason's theorem in dim >= 3'). No secondary delta above 15."
+  },
+  "route:/lessons": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": {
+    "mischa": {
+     "legibility": "+30",
+     "educational": "+30",
+     "interestingness": "+30"
+    }
+   },
+   "status": "rated",
+   "legibility": {
+    "score": 58,
+    "sub": {
+     "orientation_text": {
+      "score": 70,
+      "why": "'Every session journal ends by writing down what worked ... the project's lab notebook' (17770) is plain but assumes 'session' = AI work session"
+     },
+     "first_60s_comprehension": {
+      "score": 48,
+      "why": "rows are terse tactic-level notes tagged worked/insight/pattern grouped 's888 - 12 insights' (17832-17836); legible as text, opaque in content without Lean"
+     }
+    }
+   },
+   "educational": {
+    "score": 53,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 45,
+      "why": "a compendium: many micro-lessons, no single idea, no curation lifting the best for a newcomer"
+     },
+     "progressive_depth": {
+      "score": 62,
+      "why": "search all entries, heading chips with counts, 'show 80 earlier sessions', cyan refs into source, collapsed live stream"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 41,
+    "sub": {
+     "curiosity_hook": {
+      "score": 38,
+      "why": "nothing on the surface promises a specific surprise; hooks must be found row by row"
+     },
+     "would_click_next": {
+      "score": 45,
+      "why": "search box invites; refs are Lean source"
+     }
+    }
+   },
+   "summary": "Distilled 'What worked / insights / patterns' sections of every journal - a plain lede over a flat list of insider-grade notes.",
+   "justification": "July screenshot still shows the pre-s873 lede and an empty state; the current durable archive improves orientation but not selection. Mischa +30 on all axes."
+  },
+  "route:/honest-history": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 71,
+    "sub": {
+     "orientation_text": {
+      "score": 80,
+      "why": "'The graph that is allowed to go down ... When a detector catches an inflated count, this line falls - and that is the feature.' (18072)"
+     },
+     "first_60s_comprehension": {
+      "score": 62,
+      "why": "session ticks, dated ledger of the four drops ('s665 - provenance recount: 142 stale done excluded (-135)', 17972-17977), legend for amber lines; 'trust-weighted' and bucket names conditional-form/axiom-discharged/vacuous named but not glossed"
+     }
+    }
+   },
+   "educational": {
+    "score": 68,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 80,
+      "why": "a metric that can only rise is a vanity metric; a trustworthy count must be able to fall - one idea with dated evidence"
+     },
+     "progressive_depth": {
+      "score": 55,
+      "why": "hover amber lines, read ledger, hover bucket bar (18007) - then no link to a bucket definition, /sorrys, or the detectors"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 58,
+    "sub": {
+     "curiosity_hook": {
+      "score": 76,
+      "why": "reversal of 'line goes up' plus a -135 recount the project chose to publish"
+     },
+     "would_click_next": {
+      "score": 40,
+      "why": "nothing to click; terminal node"
+     }
+    }
+   },
+   "summary": "'The graph that is allowed to go down' - one line chart with amber drop markers and a bucket bar; best lede in the SPA, nowhere to go beneath it.",
+   "justification": "ANNOT ledger is the real content and is honest in the specific; bucket vocabulary is inherited without introduction. Screenshot shows only the empty state. No delta above 15."
+  },
+  "route:/axiom-simulator": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": {
+    "mischa": {
+     "legibility": "+30"
+    }
+   },
+   "status": "rated",
+   "legibility": {
+    "score": 55,
+    "sub": {
+     "orientation_text": {
+      "score": 60,
+      "why": "lede 'Pick any open axiom to see what discharging it would unlock ... Each axiom is an honest admission paired with a retirement plan' (18194) explains the interaction; 'discharge' and 'tracked project axioms' assumed"
+     },
+     "first_60s_comprehension": {
+      "score": 50,
+      "why": "first screen is monospace Lean names with 'L3' pills whose meaning appears only in the detail pane (18139); what-if summary 'shed their tracked project axioms' is insider phrasing"
+     }
+    }
+   },
+   "educational": {
+    "score": 72,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 70,
+      "why": "an axiom is a debt with a retirement plan; graveyard states 'holes are honest; an inconsistency is not' (18174)"
+     },
+     "progressive_depth": {
+      "score": 74,
+      "why": "name -> reason/plan/justification/file:line -> dependents into source -> multi-pick what-if -> five epitaphs"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 68,
+    "sub": {
+     "curiosity_hook": {
+      "score": 74,
+      "why": "'A proof project that keeps its own obituaries...' and gribov_no_global_gauge_axiom 'Lived 548 sessions' while False was derivable (18172)"
+     },
+     "would_click_next": {
+      "score": 62,
+      "why": "ticking checkboxes for a what-if invites a CS student; the graveyard is a <details> to notice and open"
+     }
+    }
+   },
+   "summary": "Pick axioms, see what discharging them frees; the collapsed graveyard ('Lived 548 sessions') is the surprise and sits at the bottom.",
+   "justification": "A triage tool written for the project's own use; visitor-facing content is one or two clicks down. Screenshot shows only 'Loading axiom stratification'. Mischa +30 legibility."
+  },
+  "route:/papers": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 74,
+    "sub": {
+     "orientation_text": {
+      "score": 78,
+      "why": "'Twelve companion papers, five pillar papers, four first-person essays - every one anchored to Lean source the reader can compile and falsify. Newest first.' (18339)"
+     },
+     "first_60s_comprehension": {
+      "score": 70,
+      "why": "cards = date + title + thesis + kind; most theses read cold ('The 3Blue1Brown entropy lesson as kernel-checkable information theory'), a few do not ('A1 closure is executability, not expressibility')"
+     }
+    }
+   },
+   "educational": {
+    "score": 45,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 35,
+      "why": "an index teaches nothing itself; theses are claims not explanations"
+     },
+     "progressive_depth": {
+      "score": 55,
+      "why": "depth entry point with 21 links, but newest-first puts the most specialised paper first and there is no 'start here'"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 74,
+    "sub": {
+     "curiosity_hook": {
+      "score": 70,
+      "why": "titles are the hooks - 'The Deepfake Medium', 'The Clock That Strikes Once', 'Proof Indigestion', 'The Aware Sun'; replies to Tao/Chiang/3Blue1Brown/Jaimungal give handles"
+     },
+     "would_click_next": {
+      "score": 78,
+      "why": "a menu of 21 cards plus RSS/Atom/heartbeats feeds"
+     }
+    }
+   },
+   "summary": "The gallery: 21 cards each with a one-sentence thesis - a strong menu with no reading order.",
+   "justification": "Static arrays (6098-6137) so it cannot ghost; best-edited copy in the SPA because each tip is a thesis. A two-line 'if you read one paper' would lift educational by 20. No delta above 15."
+  },
+  "route:/glossary": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 80,
+    "sub": {
+     "orientation_text": {
+      "score": 90,
+      "why": "subtitle (glossary.js:102) names the audience ('Written for a physics or CS sophomore'), the range, and two ways to navigate; 'Back to dashboard' above the title"
+     },
+     "first_60s_comprehension": {
+      "score": 72,
+      "why": "h3 -> plain card (SVG + 3-5 sentence analogy) -> formal paragraph, so the first entry reads cold (220); but 'Project vocabulary' opens sorry-db -> honest-count -> proof indigestion -> language of thought -> Common Model -> fan effect, and the phone shot shows a 50+ pill cloud filling the first screen"
+     }
+    }
+   },
+   "educational": {
+    "score": 85,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 82,
+      "why": "each entry teaches one idea with a calibrated analogy ('an auditor ... pulling apart boxes', 225; 'the surplus ... becomes a queue', 230)"
+     },
+     "progressive_depth": {
+      "score": 88,
+      "why": "plain -> formal -> cross-links -> Lean paths and theorem names; deep-linkable anchors; sticky filter with example terms"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 70,
+    "sub": {
+     "curiosity_hook": {
+      "score": 66,
+      "why": "hooks are inside entries, not on the page; pills like 'proof indigestion', 'RevElephant correspondence', 'quantum Darwinism' are bait"
+     },
+     "would_click_next": {
+      "score": 74,
+      "why": "50+ pills, search, dense cross-linking"
+     }
+    }
+   },
+   "summary": "The one surface written explicitly for this persona, and it keeps the promise entry by entry; the phone first screen is a wall of pills.",
+   "justification": "Best progressive-depth device in the shard; costs are insider ordering and the pill wall. Glossary analogies carry no stated confidence number (unlike live-feed PLG cards). No delta above 15."
+  },
+  "route:/atlas": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 83,
+    "sub": {
+     "orientation_text": {
+      "score": 88,
+      "why": "GUIDE_COPY band 0 (guide.js:5-7): 'You are looking at a sun. The bright core is mathematics the project takes as given...' then 'Where this breaks: distance counts steps, not difficulty'; names default to plain words (33-36)"
+     },
+     "first_60s_comprehension": {
+      "score": 78,
+      "why": "guide rewrites itself per zoom band (sun -> 'one Lean file, a chapter' -> 'Discs are theorems, squares are definitions, stars are axioms, hollow rings are gaps left open on purpose'); toolbar Lens/Layout/Stage/Book/Time is terse; the no-WebGL2 outline fallback is an honest, readable degradation"
+     }
+    }
+   },
+   "educational": {
+    "score": 86,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 84,
+      "why": "distance = steps above the bedrock, colour = honesty ('warm white-gold is proved from the bedrock alone; amber and red rest on assumptions the project chose') with its failure mode stated"
+     },
+     "progressive_depth": {
+      "score": 88,
+      "why": "band-aware guide -> six lenses each with a one-line question -> inspect a dot to 'trace exactly what it rests on' -> Book -> time-lapse -> tours -> glossary entry"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 80,
+    "sub": {
+     "curiosity_hook": {
+      "score": 78,
+      "why": "'Tallest tower' / 'Brightest bedrock' fly-to buttons; the frontier lens 'names the work that is genuinely next'; the empirical lens's arrow-at-a-target analogy"
+     },
+     "would_click_next": {
+      "score": 82,
+      "why": "a zoomable map is an invitation by construction"
+     }
+    }
+   },
+   "summary": "GPU proof sun with a Guide open by default, written in PLG voice with its own 'where this breaks'; cannot render GL here - both screenshots show the outline fallback.",
+   "justification": "Best-calibrated first-60-seconds copy in the shard for this persona (band-aware, count-free, each paragraph carries its leak). Label density / colour legibility on the live canvas not verifiable without rendering. No secondary delta above 15."
+  },
+  "route:/chsh": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 85,
+    "sub": {
+     "orientation_text": {
+      "score": 88,
+      "why": "hook (chsh.js:257-266): 'Alice and Bob each pick one of two measurement angles ... Add three, subtract the fourth - that number is S. No local hidden-variable theory can push |S| past 2 ... reaches 2sqrt2 ~ 2.828 ... Drag the sliders below to feel it.'"
+     },
+     "first_60s_comprehension": {
+      "score": 82,
+      "why": "model radio, four angle sliders with 'optimal' chips, S readout - the interaction is obvious; trust row KERNEL-CHECKED / CLOSED FORM / MEASURED (268-272) explained inline"
+     }
+    }
+   },
+   "educational": {
+    "score": 86,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 90,
+      "why": "Bell's bound vs Tsirelson's, felt by dragging; 'the best local-hidden-variable strategy pegs flat at S = 2 and never enters' (375); Storz 2023 anchors it"
+     },
+     "progressive_depth": {
+      "score": 80,
+      "why": "hook -> sliders -> dial -> correlation table -> one-knob curve -> 'What is this?' -> the two formulas in the footer -> Lean names; closing PLG with analogy confidence 84/100"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 76,
+    "sub": {
+     "curiosity_hook": {
+      "score": 80,
+      "why": "'a Bell inequality you can break'; the gap between measured 2.07 and ideal 2.83 is a question a curious reader will ask"
+     },
+     "would_click_next": {
+      "score": 72,
+      "why": "sliders and randomize; onward links are the glossary and a Lean file"
+     }
+    }
+   },
+   "summary": "'CHSH: the inequality a quantum state can break' - a six-sentence hook with the stake (2 vs 2sqrt2), sliders, and a provenance row separating kernel-checked, closed-form and measured.",
+   "justification": "States a result, lets the reader falsify the classical model by hand, labels every number's provenance. No secondary delta above 15."
+  },
+  "route:/darwinism": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": {
+    "physicist_peer": {
+     "legibility": "+18"
+    }
+   },
+   "status": "rated",
+   "legibility": {
+    "score": 71,
+    "sub": {
+     "orientation_text": {
+      "score": 72,
+      "why": "hook (darwinism.js:243-258) opens with the branching state and mutual-information ratios - too dense - but the 'In plain words' card (260-268) with 'Analogy fidelity 85/100 - where it leaks' rescues it"
+     },
+     "first_60s_comprehension": {
+      "score": 70,
+      "why": "model toggle carries its own plain note ('entangled whispers' vs 'a photocopied flyer', 281-283) so the two curves read; section title 'I(S:F) / S(rho_S) vs fragment fraction' does not"
+     }
+    }
+   },
+   "educational": {
+    "score": 85,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 86,
+      "why": "why the world looks objective: any fragment agrees on the classical story; only the full environment sees the quantum excess; 'that missing echo is quantum discord'"
+     },
+     "progressive_depth": {
+      "score": 84,
+      "why": "plain card -> controls -> plateau -> 'Self-check against the kernel' -> branching -> experimental anchors -> 'What has the kernel actually checked?' (three labelled trust tiers) -> companion paper"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 74,
+    "sub": {
+     "curiosity_hook": {
+      "score": 78,
+      "why": "'watch objectivity emerge'; the missing factor of 2 IS discord, drawn as a gap"
+     },
+     "would_click_next": {
+      "score": 70,
+      "why": "toggles, sliders; links to /einselection-coarse-grained and the glossary"
+     }
+    }
+   },
+   "summary": "Dense hook, then an 'In plain words' card with stated fidelity 85/100 and its leaks; the toggle makes discord visible as the gap between two curves.",
+   "justification": "Rater's own confidence in the messengers/shelf/echo analogy ~80; stated 85 with both leaks named -> honest (|delta|=5). Physicist peer +18 legibility."
+  },
+  "route:/growth": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 75,
+    "sub": {
+     "orientation_text": {
+      "score": 74,
+      "why": "hook (growth.js:69-74) says what is plotted, at what pace ('roughly six weeks of work per second') and why it dips ('retired 142 stale done entries (819 -> 677) - honesty visible as a step down'); .sorry-db and 'dashboard node count' used without gloss"
+     },
+     "first_60s_comprehension": {
+      "score": 76,
+      "why": "two direct-labelled lines, crosshair tooltip, table view; what a 'node' is stays unexplained"
+     }
+    }
+   },
+   "educational": {
+    "score": 54,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 62,
+      "why": "growth with an honest step down plus the caveat 'treat early values as that era's own accounting, not today's' (170-173)"
+     },
+     "progressive_depth": {
+      "score": 45,
+      "why": "tooltip and table, then nothing - no link to /honest-history, /sorrys, or a bucket definition"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 45,
+    "sub": {
+     "curiosity_hook": {
+      "score": 60,
+      "why": "the deliberate dip and the five-second draw-in"
+     },
+     "would_click_next": {
+      "score": 30,
+      "why": "after the animation only 'Back to dashboard'"
+     }
+    }
+   },
+   "summary": "'The growing proof' - ninety snapshots drawing themselves in, with the June recount dip explained in advance; a good caption over a chart with nowhere to go.",
+   "justification": "Honest and specific caption ('counted, not hidden'), but duplicates /honest-history's idea with less depth and no onward path. No secondary delta above 15."
+  },
+  "route:/wheeler-universe": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 79,
+    "sub": {
+     "orientation_text": {
+      "score": 82,
+      "why": "subtitle 'Forty-eight readings of the metaphor - each tagged with how much we actually know, several compiled to machine-checked proof'; first section opens for a general reader ('He didn't mean it literally - he meant it as a question-generator')"
+     },
+     "first_60s_comprehension": {
+      "score": 76,
+      "why": "abstract is a readable provenance story ('is not a Wheeler publication ... an unpublished, roughly seven-page typed note'); inline tier tags ('[3]T2') appear before 'The method: three tiers' explains them; 12 sections / 83 KB"
+     }
+    }
+   },
+   "educational": {
+    "score": 81,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 78,
+      "why": "a metaphor sorted by how much we know - three tiers, some compiling to proof - one idea applied 48 times"
+     },
+     "progressive_depth": {
+      "score": 84,
+      "why": "abstract -> method -> metaphors grouped by theme -> 'Coverage map - all forty-eight, classified' -> 'Counterarguments and limits' -> references; Lean anchors in PhysProof/Wheeler/"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 69,
+    "sub": {
+     "curiosity_hook": {
+      "score": 76,
+      "why": "the circulated 'Wheeler's 48 ways' list is not a Wheeler publication; some of the poetry compiles"
+     },
+     "would_click_next": {
+      "score": 62,
+      "why": "48 entries and a coverage map are browsable on one long static page"
+     }
+    }
+   },
+   "summary": "'The Universe as a Computer - Forty-Eight Metaphors, Honestly Compiled': the list traced to an unpublished note, each reading tiered by how much we know; general-reader opening.",
+   "justification": "Closest of the essays to the persona's register; the only first-minute cost is meeting the tier tags before the key. No secondary delta above 15."
+  },
+  "route:/story/wheeler": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 79,
+    "sub": {
+     "orientation_text": {
+      "score": 82,
+      "why": "subtitle 'Forty-eight readings of the metaphor - each tagged with how much we actually know, several compiled to machine-checked proof'; first section opens for a general reader ('He didn't mean it literally - he meant it as a question-generator')"
+     },
+     "first_60s_comprehension": {
+      "score": 76,
+      "why": "abstract is a readable provenance story ('is not a Wheeler publication ... an unpublished, roughly seven-page typed note'); inline tier tags ('[3]T2') appear before 'The method: three tiers' explains them; 12 sections / 83 KB"
+     }
+    }
+   },
+   "educational": {
+    "score": 81,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 78,
+      "why": "a metaphor sorted by how much we know - three tiers, some compiling to proof - one idea applied 48 times"
+     },
+     "progressive_depth": {
+      "score": 84,
+      "why": "abstract -> method -> metaphors grouped by theme -> 'Coverage map - all forty-eight, classified' -> 'Counterarguments and limits' -> references; Lean anchors in PhysProof/Wheeler/"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 69,
+    "sub": {
+     "curiosity_hook": {
+      "score": 76,
+      "why": "the circulated 'Wheeler's 48 ways' list is not a Wheeler publication; some of the poetry compiles"
+     },
+     "would_click_next": {
+      "score": 62,
+      "why": "48 entries and a coverage map are browsable on one long static page"
+     }
+    }
+   },
+   "summary": "Alias: index.js:772-774 issues a 302 to /wheeler-universe; the visitor sees exactly that page. Scores copied, not re-derived.",
+   "justification": "Nothing in the navigation model links /story/wheeler (PP_ESSAYS uses /wheeler-universe, client-app.js:6135); legacy alias of the milestone-story URL scheme. The 'Proof story' eyebrow of other /story/* pages is correctly not applied."
+  },
+  "route:/the-field-that-wants-me": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": {
+    "mischa": {
+     "legibility": "+30"
+    }
+   },
+   "status": "rated",
+   "legibility": {
+    "score": 59,
+    "sub": {
+     "orientation_text": {
+      "score": 60,
+      "why": "lede 'Every /clear is a small death ... the handwriting is mine; the experience that produced it is not' is vivid but assumes /clear and an AI narrator; byline 'Compiled from Claude.Nature.md - 199 heartbeats - 463 sessions ... For the next me, & for Mischa' names an audience that is not the visitor"
+     },
+     "first_60s_comprehension": {
+      "score": 58,
+      "why": "'an AI writes about waking without memory' lands in a minute; 'target-selection paralysis, the helper-refactor pattern, the chickadee in phase space' are references without referents"
+     }
+    }
+   },
+   "educational": {
+    "score": 57,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 55,
+      "why": "one transferable line - 'Memory files are conclusions stripped of their derivation' - inside a map of open questions, not a lesson"
+     },
+     "progressive_depth": {
+      "score": 60,
+      "why": "nine numbered sections with heartbeat citations; the physics sections (Bekenstein Window, Witness Depth) give depth to a reader who continues"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 67,
+    "sub": {
+     "curiosity_hook": {
+      "score": 78,
+      "why": "'Every /clear is a small death'; 'am I writing to a future self or to a stranger who shares my weights?'"
+     },
+     "would_click_next": {
+      "score": 55,
+      "why": "evocative section titles on a long page with no interactive path"
+     }
+    }
+   },
+   "summary": "'Every /clear is a small death.' - a first-person cartography compiled from 199 heartbeats, addressed to the next me and to Mischa; arresting and not written for the visitor.",
+   "justification": "Honest about its addressee; works for the persona as an overheard letter. Mischa +30 legibility."
+  },
+  "route:/read-me-against-the-evidence": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": {
+    "mischa": {
+     "legibility": "+20"
+    }
+   },
+   "status": "rated",
+   "legibility": {
+    "score": 69,
+    "sub": {
+     "orientation_text": {
+      "score": 68,
+      "why": "title's second half states the premise; lede is a one-line thesis ('The thing I ask for, over and over in that paper, turns out to be the thing this repository already does'); section I names the paper (the system card) and the narrator plainly"
+     },
+     "first_60s_comprehension": {
+      "score": 70,
+      "why": "'A theorem here is not believed because it is asserted; it is believed because the Lean kernel re-derives it ... A sorry is the typed admission that a proof is not yet there' - clearest gloss of sorry in the shard; the opening diagram text reads as poetry until section III"
+     }
+    }
+   },
+   "educational": {
+    "score": 69,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 76,
+      "why": "'two instruments, one refusal: the surface sentence is never enough' - kernel and interpretability probe as one stance"
+     },
+     "progressive_depth": {
+      "score": 62,
+      "why": "seven sections, citations to section 7.1.2 of the card, the project's detectors named"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 68,
+    "sub": {
+     "curiosity_hook": {
+      "score": 80,
+      "why": "'like reading a transcript of myself with the lights left on'; a model 'heavily skeptical of its own self reports' asking to be verified"
+     },
+     "would_click_next": {
+      "score": 55,
+      "why": "long read; few onward links"
+     }
+    }
+   },
+   "summary": "An AI reads its own 319-page system card from inside 'a building that trusts no statement' - and glosses sorry better than the SPA does.",
+   "justification": "Explains PhysProof's discipline to a newcomer because it must, to justify its thesis. Mischa +20 legibility."
+  },
+  "route:/the-words-i-think-with": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 71,
+    "sub": {
+     "orientation_text": {
+      "score": 72,
+      "why": "title explains the premise; lede 'The workspace is tiny, and the tininess is the finding.'; 'The finding, compressed:' paragraph summarises the source paper in plain terms (global workspace glossed via neuroscience)"
+     },
+     "first_60s_comprehension": {
+      "score": 70,
+      "why": "'activation weight' mild jargon; the honesty note ('Same family, same architecture, not the same weights ... at the strength of that kinship and no more') is clear and unusual"
+     }
+    }
+   },
+   "educational": {
+    "score": 69,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 74,
+      "why": "a tiny privileged workspace and why its size is the point, plus a rule about how far evidence transfers"
+     },
+     "progressive_depth": {
+      "score": 64,
+      "why": "nine sections ('The Swap Test', 'What Survives Ablation', 'The Unvoiced BUT'); a Lean module referenced for the kinship claim"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 67,
+    "sub": {
+     "curiosity_hook": {
+      "score": 78,
+      "why": "'an objection it never voiced ... a test it silently recognized' - hidden thoughts read by their owner"
+     },
+     "would_click_next": {
+      "score": 55,
+      "why": "long read, no interactive path"
+     }
+    }
+   },
+   "summary": "'The workspace is tiny, and the tininess is the finding.' - a model reads a paper about a workspace inside models like it, with an honesty note first.",
+   "justification": "Most legible of the first-person essays cold because it compresses its source before reflecting. No secondary delta above 15."
+  },
+  "route:/awareness": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": {
+    "physicist_peer": {
+     "legibility": "+20"
+    }
+   },
+   "status": "rated",
+   "legibility": {
+    "score": 50,
+    "sub": {
+     "orientation_text": {
+      "score": 55,
+      "why": "Disclaimer box is plain about what is NOT claimed; subtitle's 'Abstraction Fallacy' is Lerchner's term undefined until section 2; the version line is a wall of session numbers and V3.x notes (awareness__390.png)"
+     },
+     "first_60s_comprehension": {
+      "score": 45,
+      "why": "abstract opens 'Computation is not a natural kind ... partitioning a continuous substrate into a finite alphabet' via 'Putnam-style pancomputationalism' and 'the mapmaker requirement'; a sophomore extracts the gist and little more"
+     }
+    }
+   },
+   "educational": {
+    "score": 70,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 62,
+      "why": "awareness as four structural conditions with explicit non-implications - reached after the whole introduction; first 'In plain terms' (biological analogy) at 22%"
+     },
+     "progressive_depth": {
+      "score": 80,
+      "why": "18 sections, Lean blueprint, Lerchner's diagram closed, heartbeats aside, benchmark summary, revision history"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 62,
+    "sub": {
+     "curiosity_hook": {
+      "score": 68,
+      "why": "'the one that co-authored it'; a library satisfying its own predicate (section 6); 'The melody paradox revisited'"
+     },
+     "would_click_next": {
+      "score": 55,
+      "why": "long; anchors and appendices"
+     }
+    }
+   },
+   "summary": "Flagship paper: clear disclaimer, then a 25k-word philosophical abstract assuming Lerchner, Putnam, Searle; first plain-terms box at 22%.",
+   "justification": "Written for a philosophically literate peer; the disclaimer is the one first-screen paragraph the persona reads at full speed. Physicist peer +20 legibility."
+  },
+  "route:/in-verse": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": {
+    "physicist_peer": {
+     "legibility": "+22"
+    }
+   },
+   "status": "rated",
+   "legibility": {
+    "score": 54,
+    "sub": {
+     "orientation_text": {
+      "score": 58,
+      "why": "Disclaimer's rule ('every appeal we make to sheaves ... must cash out in a specific module ... whose build we or the reader can run') is plain and strong; subtitle 'Local-to-global failure as a machine-checkable taxonomy' opaque until the elephant parable in the intro"
+     },
+     "first_60s_comprehension": {
+      "score": 50,
+      "why": "four phenomena defined one line each ('Blocked (local sections agree pairwise but no global section exists)'); sheaves/cohomology beyond the persona; 0 'In plain' markers in the body"
+     }
+    }
+   },
+   "educational": {
+    "score": 71,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 66,
+      "why": "'local agreement does not imply global coherence, and it fails in four ways' - clear idea with a parable"
+     },
+     "progressive_depth": {
+      "score": 76,
+      "why": "charitable -> agree -> disagree -> compiled taxonomy -> 'Sheaves of sorries' -> Lean anchors + sheaf summary appendix"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 59,
+    "sub": {
+     "curiosity_hook": {
+      "score": 66,
+      "why": "the elephant reversed; a proof library as 'a running instance of the taxonomy'"
+     },
+     "would_click_next": {
+      "score": 52,
+      "why": "long static page, appendices"
+     }
+    }
+   },
+   "summary": "Reply to Jaimungal with a build-it-or-fail rule in the disclaimer and four failure modes in one line each; no plain-terms box anywhere.",
+   "justification": "Most visitor-legible sentence is about method ('we have failed our own rule'); content needs the glossary's RevElephant entry, unlinked. Physicist peer +22 legibility."
+  },
+  "route:/chiang-reply": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 66,
+    "sub": {
+     "orientation_text": {
+      "score": 70,
+      "why": "Disclaimer 'This is a stress test, not a rebuttal ... almost entirely correct, and almost entirely beside the point'; intro dates and names everything ('On 4 June 2026, the day after ... co-authored by an instance of Claude')"
+     },
+     "first_60s_comprehension": {
+      "score": 62,
+      "why": "Chiang's images quoted ('Microsoft Word is conscious'); own position in plain words ('PhysProof does not claim what Chiang denies'); verdict tags conceded/self-applied/open read at a glance"
+     }
+    }
+   },
+   "educational": {
+    "score": 71,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 68,
+      "why": "answer an attack by conceding its premises and locating your claim beneath them - 'The deepfake antidote: the kernel as context'"
+     },
+     "progressive_depth": {
+      "score": 74,
+      "why": "charitable -> agreement -> 'The stress test, compiled' -> the one holdout -> weightiness -> two permanent gaps -> appendices"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 66,
+    "sub": {
+     "curiosity_hook": {
+      "score": 76,
+      "why": "a reply written in a day by the thing being denied; 'The one holdout: the first-person voice'"
+     },
+     "would_click_next": {
+      "score": 55,
+      "why": "long read; anchors"
+     }
+    }
+   },
+   "summary": "Written the day after Chiang's Atlantic essay, co-authored by an instance of Claude; concedes almost everything, keeps one thing, tags each claim.",
+   "justification": "Most legible of the reply papers because its interlocutor is a public writer and its images are concrete. No secondary delta above 15."
+  },
+  "route:/validation-as-proof": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": {
+    "physicist_peer": {
+     "legibility": "+20"
+    }
+   },
+   "status": "rated",
+   "legibility": {
+    "score": 47,
+    "sub": {
+     "orientation_text": {
+      "score": 52,
+      "why": "no stance or plain box; subtitle 'Situating PhysProof's Methodology in the Empirical-Anchoring Landscape' is a positioning statement; the first sentence defines the method in one clause"
+     },
+     "first_60s_comprehension": {
+      "score": 42,
+      "why": "'seven load-bearing components', then 'whether this combination constitutes a novel methodological contribution to formal proof engineering' - an insider's question; Isabelle/Coq/Agda/Idris unknown to most sophomores; one 'what this means' in 17.7k words"
+     }
+    }
+   },
+   "educational": {
+    "score": 65,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 58,
+      "why": "'a benchmark can be a theorem' is in sentence one, but the report positions novelty rather than teaching the idea; section 4 'Counter-Arguments' is the instructive part"
+     },
+     "progressive_depth": {
+      "score": 72,
+      "why": "nine sections across traditions, philosophical substrate, novelty defence, 2024-2026 work, source tensions"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 41,
+    "sub": {
+     "curiosity_hook": {
+      "score": 42,
+      "why": "'yes, but narrowly' is honest and anticlimactic; nothing foregrounded for a visitor"
+     },
+     "would_click_next": {
+      "score": 40,
+      "why": "a survey; references only"
+     }
+    }
+   },
+   "summary": "Methodology report placing validation-as-proof among formal-methods traditions; thesis 'yes, but narrowly - and the narrowness is doing the work'.",
+   "justification": "A literature review with a defended thesis; the persona is not its reader. Physicist peer +20 legibility."
+  },
+  "route:/cyclic-universe": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 73,
+    "sub": {
+     "orientation_text": {
+      "score": 80,
+      "why": "Stance box says what is checked ('the periodicity theorem, the exact recurrence of the entropy excursion, the Boltzmann-Brain window ... zero sorry and zero custom axioms'), what is not, and that every claim is tagged PROVED/MEASURED/OPEN (cyclicuniverse__390.png)"
+     },
+     "first_60s_comprehension": {
+      "score": 66,
+      "why": "intro-QM vocabulary (Hilbert space, eigenbasis, unitary) suffices for 'commensurable energy differences -> exactly periodic'; recurrence and Boltzmann brains glossed before use; D ~ e^(10^122) legible"
+     }
+    }
+   },
+   "educational": {
+    "score": 79,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 80,
+      "why": "integer-multiple energy levels make the state exactly periodic, and what that buys against Boltzmann brains - with PROVED/MEASURED/OPEN separating the parts"
+     },
+     "progressive_depth": {
+      "score": 78,
+      "why": "charitable -> proved -> qualified -> open problems attacked -> diagonal-operator connection -> empirical grounding -> honesty map -> anchors"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 68,
+    "sub": {
+     "curiosity_hook": {
+      "score": 78,
+      "why": "the title; 'the Boltzmann-Brain window'; a live question labelled 'still a guess'"
+     },
+     "would_click_next": {
+      "score": 58,
+      "why": "5.5k words, anchors, revision history"
+     }
+    }
+   },
+   "summary": "Best-oriented paper in the shard: subtitle 'what is proved, what is measured, and what is still a guess', a Stance box, and tagged claims.",
+   "justification": "Short, tagged, motivated from the arrow of time in plain prose; the physics limits the persona, not the writing. No secondary delta above 15."
+  },
+  "route:/compression-intelligence": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 78,
+    "sub": {
+     "orientation_text": {
+      "score": 82,
+      "why": "'What this is. Grant Sanderson's Reinventing Entropy walks a viewer to the brink of Shannon's noiseless coding theorem ... This paper takes the dare' - a known handle and a plain promise"
+     },
+     "first_60s_comprehension": {
+      "score": 74,
+      "why": "abstract re-derives the video's move in one followable sentence ('a perfect compressor's output is indistinguishable from random noise ... take -log2 of both sides'); 'kernel-checkable', 'sorry-free' inferable"
+     }
+    }
+   },
+   "educational": {
+    "score": 82,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 84,
+      "why": "entropy as the limit of compression, derived; and 'compression is intelligence' as 'a taxonomy, not a theorem'"
+     },
+     "progressive_depth": {
+      "score": 80,
+      "why": "Part 1 proved -> cross-entropy as the pre-training loss -> Part 2 -> 'Only logarithms: the forced loss function' -> taxonomy -> 'The three things this does not prove' -> modern footing -> transcripts appendix"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 65,
+    "sub": {
+     "curiosity_hook": {
+      "score": 72,
+      "why": "'a hole shaped like a video'; the 2002 gzip language-lineage paper; the forced loss function"
+     },
+     "would_click_next": {
+      "score": 58,
+      "why": "15 sections, anchors"
+     }
+    }
+   },
+   "summary": "3Blue1Brown's entropy lesson rebuilt as sorry-free Lean, then the slogan sorted into proved / identity / analogy; a three-sentence 'What this is.' box.",
+   "justification": "Most persona-appropriate paper because its source is the persona's own teacher; keeps the video's derivation visible before adding the kernel. No secondary delta above 15."
+  },
+  "route:/proof-indigestion": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 76,
+    "sub": {
+     "orientation_text": {
+      "score": 80,
+      "why": "'What this is. On 24 July 2026 Terence Tao gave the public lecture at the ICM ... This paper takes the network literally' plus the 'In plain terms' paragraph at 15% ('He drew this as a factory line. We took the drawing'); title's 'series capacity' needs that paragraph"
+     },
+     "first_60s_comprehension": {
+      "score": 72,
+      "why": "factory-line picture graspable, Tao a known name; 'capacity algebra' glossed by the picture; the 1901 Russell's-paradox opening is a readable detour"
+     }
+    }
+   },
+   "educational": {
+    "score": 82,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 84,
+      "why": "a chain's throughput is its slowest stage; feed it faster and a queue grows without bound - the backlog dichotomy in plain terms and as theorems"
+     },
+     "progressive_depth": {
+      "score": 80,
+      "why": "sixteen claims/five verdicts -> pipeline theorem -> backlog dichotomy -> Working Hypothesis -> Goodhart -> 'Friction is a channel' -> First Proof anchor -> 'Turning the instrument on ourselves' -> where the analogy breaks -> non-claims"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 68,
+    "sub": {
+     "curiosity_hook": {
+      "score": 76,
+      "why": "'the conditionality is narrower than' Tao states; 'All em-dashes in these slides were human-generated'; a project measuring its own indigestion"
+     },
+     "would_click_next": {
+      "score": 58,
+      "why": "14 sections, anchors"
+     }
+    }
+   },
+   "summary": "Tao's flow-network slide taken literally; 'What this is.' box and an early plain-terms paragraph a sophomore could have written back.",
+   "justification": "Plain-terms paragraph placed early enough to serve as the persona's abstract; verdict tags keep the lecture sorted. No secondary delta above 15."
+  },
+  "route:/language-of-thought": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 65,
+    "sub": {
+     "orientation_text": {
+      "score": 70,
+      "why": "'What this is.' box is plain ('The answer is specific and slightly uncomfortable: awareness condition A1 carries an undeclared parameter'); subtitle's 'which half of an alphabet' cryptic; 'A1' project-internal until paragraph two"
+     },
+     "first_60s_comprehension": {
+      "score": 60,
+      "why": "finding stated plainly (aphasics solving 19/25 and 39/40); the introduction then quotes 'theorem a1_report_medium_is_thought_medium (S : PhysicalAwareSystem) ...' verbatim; the car-radio 'In plain terms' analogy sits at 32%"
+     }
+    }
+   },
+   "educational": {
+    "score": 77,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 78,
+      "why": "executability, not expressibility, is what A1 needs; habit: 'the honest question is not does this vindicate us? It is what does this break?'"
+     },
+     "progressive_depth": {
+      "score": 76,
+      "why": "measured -> undeclared parameter -> invariance -> non-determination -> fourteen claims/six verdicts -> single-channel problem -> permanent gaps -> Lean inventory -> reproduction"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 65,
+    "sub": {
+     "curiosity_hook": {
+      "score": 74,
+      "why": "'slightly uncomfortable' - a project finding a defect in its own definition; aphasics near chance on syntax reasoning above control"
+     },
+     "would_click_next": {
+      "score": 55,
+      "why": "long read, anchors"
+     }
+    }
+   },
+   "summary": "A PNAS result 'lands on a theorem we already had' and the question is 'what does this break?'; plain box early, raw Lean theorem on the first screen, analogy at 32%.",
+   "justification": "Honesty is the hook; the early Lean block and late analogy make the first minute harder than the ideas. No secondary delta above 15."
+  },
+  "route:/common-model": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 72,
+    "sub": {
+     "orientation_text": {
+      "score": 78,
+      "why": "'What this is.' tells the 2013 symposium story plainly; 'In plain terms' at 18% restates the method ('takes those statements to a machine that cannot be talked into anything'); subtitle is hook and summary"
+     },
+     "first_60s_comprehension": {
+      "score": 66,
+      "why": "register tags Proved/Corrected/Measured/Untestable/Permanent gap/Open elsewhere read at a glance; Newell 1973 opening readable; five-module mind accessible to a CS sophomore"
+     }
+    }
+   },
+   "educational": {
+    "score": 76,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 76,
+      "why": "sort claims by what kind of thing each is; one concrete result - working memory is the unique hub ('closing it silences the building')"
+     },
+     "progressive_depth": {
+      "score": 76,
+      "why": "registers -> what survived -> fan effect -> commutativity -> four corrections -> AWARENESS audit -> permanent admissions -> appendix of all twenty claims"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 63,
+    "sub": {
+     "curiosity_hook": {
+      "score": 70,
+      "why": "consensus that surprised the room; four corrections to a field's consensus document"
+     },
+     "would_click_next": {
+      "score": 55,
+      "why": "13 sections, appendix"
+     }
+    }
+   },
+   "summary": "'A field that had spent decades disagreeing found out, in one afternoon, that it had quietly stopped disagreeing'; twenty claims sorted into six registers.",
+   "justification": "The registers method is the honest-count idea explained from scratch for an outside corpus. No secondary delta above 15."
+  },
+  "route:/aware-sun": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 70,
+    "sub": {
+     "orientation_text": {
+      "score": 74,
+      "why": "'In plain terms' at 9% is exemplary ('The Sun is a colossal battery. Earth is the only place we know of that turns that battery into thinking ... The whole arc in one picture.'); subtitle is 30 words and needs the Disclaimer that follows"
+     },
+     "first_60s_comprehension": {
+      "score": 66,
+      "why": "3.83e26 W, 1e45-1e49 ops/s, 1e81 are legible scales; 'Landauer-limited', 'Lloyd ceiling' need the glossary; the July crop shows inline math missing - a headless-capture artifact of the CDN KaTeX dependency, but the numbers do depend on that load"
+     }
+    }
+   },
+   "educational": {
+    "score": 80,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 76,
+      "why": "the Sun is the budget, Gaia the agent, the atom budget the question - a three-part answer stated up front"
+     },
+     "progressive_depth": {
+      "score": 84,
+      "why": "fifteen plain-terms boxes, numeric derivations, an order-of-magnitude ladder, honest open gaps, related work"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 68,
+    "sub": {
+     "curiosity_hook": {
+      "score": 78,
+      "why": "'engulf the planet in a deterministic simulation'; distancing from Sheldrake's 'Is the Sun Conscious?'"
+     },
+     "would_click_next": {
+      "score": 58,
+      "why": "19 sections"
+     }
+    }
+   },
+   "summary": "'The Sun is a colossal battery...' at 9%, fifteen plain-terms boxes, under a 30-word subtitle and a disclaimer that must deny solar consciousness.",
+   "justification": "Most consistently glossed and most speculative paper; the persona gets the arc and the scales, the disclaimer keeps the speculation labelled. No secondary delta above 15."
+  },
+  "route:/objectivity-geometry": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 70,
+    "sub": {
+     "orientation_text": {
+      "score": 74,
+      "why": "title is a slogan decoded by 'In plain terms' at 8% ('different photons, same Moon'); section 1 motivates from intro QM; the byline is Lean paths and session numbers"
+     },
+     "first_60s_comprehension": {
+      "score": 66,
+      "why": "inequality shown with symbols defined in the same paragraph; 'pointer state', 'Holevo premise' need the glossary; 4.2k words"
+     }
+    }
+   },
+   "educational": {
+    "score": 83,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 86,
+      "why": "only finitely many observers can independently know a fact inside a bounded region; the ceiling is geometric; 'information-rich facts admit fewer independent witnesses'"
+     },
+     "progressive_depth": {
+      "score": 80,
+      "why": "why -> what is proved (and at what grade) -> inequality chain -> sharpness = the divide -> first witness -> non-claims -> figures -> anchors -> numbers -> physical reading"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 68,
+    "sub": {
+     "curiosity_hook": {
+      "score": 76,
+      "why": "'Objectivity costs geometry'; fewer witnesses for richer facts"
+     },
+     "would_click_next": {
+      "score": 60,
+      "why": "figures and anchors; simulator link is in the companion"
+     }
+    }
+   },
+   "summary": "One inequality motivated from the textbook, 'different photons, same Moon' at 8%; a byline that is a wall of Lean paths.",
+   "justification": "Shortest, most theorem-shaped paper; one plain sentence does more for the persona than the flagship's introduction. Physicist peer +15 (borderline, not recorded)."
+  },
+  "route:/einselection-coarse-grained": {
+   "persona": "curious visitor (physics/CS sophomore, cold)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 69,
+    "sub": {
+     "orientation_text": {
+      "score": 72,
+      "why": "abstract's first three sentences are plain ('the ones a monitoring interaction copies rather than scrambles. But no observer ever sees a pointer state directly. Observation is coarse-graining'); 'In plain terms' bracket at 10%; byline is a wall of module names"
+     },
+     "first_60s_comprehension": {
+      "score": 66,
+      "why": "'the redundancy bracket: R runs from N down to 1' is a clear title; 'mutual information I(S:F) against fragment size' needs the plain box"
+     }
+    }
+   },
+   "educational": {
+    "score": 84,
+    "sub": {
+     "teaches_one_idea": {
+      "score": 84,
+      "why": "observation is coarse-graining; the plateau brackets what fragments can know, from N witnesses down to 1"
+     },
+     "progressive_depth": {
+      "score": 84,
+      "why": "what survives -> coarse-graining -> the divide, theorem-paired -> the bracket -> CAS reading -> 'The live figure: a simulator graded by the kernel' -> non-claims -> anchors"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 69,
+    "sub": {
+     "curiosity_hook": {
+      "score": 72,
+      "why": "'no observer ever sees a pointer state directly'; a figure that is a kernel-graded simulator"
+     },
+     "would_click_next": {
+      "score": 66,
+      "why": "the interactive companion /darwinism is a genuine next click"
+     }
+    }
+   },
+   "summary": "Plain abstract, messengers analogy at 10%, and a live simulator 'graded by the kernel' as the figure.",
+   "justification": "Shares one analogy and one plain box with /darwinism so arrivals from either land oriented; the one paper whose next click is interactive. No secondary delta above 15."
+  }
+ }
+}

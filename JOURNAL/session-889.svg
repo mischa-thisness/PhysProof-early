@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-label="Session 889: six reading surfaces measured for legibility, educational value and interestingness - report-only, anchored, adjudicated">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 520, 16, "Session 889 · six reading surfaces, one library, three questions")
+  (40, 46, 560, 11, "legibility · educational value · interestingness — measured report-only, anchored, adjudicated")
+  (48, 80, 110, 10, "Lean · 399 files")
+  (48, 96, 120, 9, "exposition <=40: 242")
+  (48, 112, 120, 9, "insider tokens: 4822")
+  (188, 80, 110, 10, "Docs · 44 files")
+  (188, 96, 120, 9, "230k tokens/session")
+  (188, 112, 120, 9, "median read: 0 of 36")
+  (328, 80, 120, 10, "Web · 531 glossary")
+  (328, 96, 120, 9, "plain analogies: 531")
+  (328, 112, 120, 9, "breaks clauses: 6")
+  (468, 80, 120, 10, "Papers · 12")
+  (468, 96, 120, 9, "plain-terms boxes: 7")
+  (468, 112, 120, 9, "ledger rows: 11")
+  (608, 80, 120, 10, "Prose · 815 + 622")
+  (608, 96, 120, 9, "PLG valid: 736/814")
+  (608, 112, 120, 9, "HB marker >=400: 105/224")
+  (748, 80, 120, 10, "SVG · 788")
+  (748, 96, 120, 9, "captions: 787 (weak)")
+  (748, 112, 120, 9, "mobile twins: 217")
+  (40, 152, 380, 10, "what the /-! probe saw: 1 of 399 within 40 lines")
+  (40, 178, 380, 10, "what the corpus has: 242 of 399 — the probe was the defect")
+  (520, 165, 330, 10, "PVMIntegration.lean: richest refutations, first /-! at line 1991")
+  (40, 214, 640, 11, "the most interesting content sits where it is least legible — and a count without its hit list cannot contradict you")
+  (40, 256, 700, 12, "instrument: 9 detector bugs fixed before the first number · 18 rater shards · 16 anchors withheld · 3 proposals-worth of fixes filed, none applied")
+  (40, 292, 500, 9, "session 889 · LEI audit · report-form only, never a gate · Mischa & Claude")
+-->
+<rect width="900" height="300" fill="#0b0f14"/>
+<text x="40" y="30" font-size="16" font-style="italic" fill="#e8e8e8">Session 889 · six reading surfaces, one library, three questions</text>
+<text x="40" y="46" font-size="11" fill="#9aa4b2">legibility · educational value · interestingness — measured report-only, anchored, adjudicated</text>
+<!-- six doors -->
+<g stroke="#3a4656" stroke-width="1.2" fill="#121821">
+  <rect x="40" y="66" width="128" height="52" rx="4"/>
+  <rect x="180" y="66" width="128" height="52" rx="4"/>
+  <rect x="320" y="66" width="128" height="52" rx="4"/>
+  <rect x="460" y="66" width="128" height="52" rx="4"/>
+  <rect x="600" y="66" width="128" height="52" rx="4"/>
+  <rect x="740" y="66" width="128" height="52" rx="4"/>
+</g>
+<g font-size="10" fill="#8fb4ff">
+  <text x="48" y="80">Lean · 399 files</text>
+  <text x="188" y="80">Docs · 44 files</text>
+  <text x="328" y="80">Web · 531 glossary</text>
+  <text x="468" y="80">Papers · 12</text>
+  <text x="608" y="80">Prose · 815 + 622</text>
+  <text x="748" y="80">SVG · 788</text>
+</g>
+<g font-size="9" fill="#c8c8c8">
+  <text x="48" y="96">exposition ≤40: 242</text>
+  <text x="48" y="112">insider tokens: 4822</text>
+  <text x="188" y="96">230k tokens/session</text>
+  <text x="188" y="112">median read: 0 of 36</text>
+  <text x="328" y="96">plain analogies: 531</text>
+  <text x="328" y="112">breaks clauses: 6</text>
+  <text x="468" y="96">plain-terms boxes: 7</text>
+  <text x="468" y="112">ledger rows: 11</text>
+  <text x="608" y="96">PLG valid: 736/814</text>
+  <text x="608" y="112">HB marker ≥400: 105/224</text>
+  <text x="748" y="96">captions: 787 (weak)</text>
+  <text x="748" y="112">mobile twins: 217</text>
+</g>
+<!-- the reversal: two bars -->
+<rect x="40" y="140" width="2" height="8" fill="#ff6b6b"/>
+<rect x="46" y="140" width="380" height="8" fill="#ff6b6b" opacity="0.18"/>
+<text x="40" y="152" font-size="10" fill="#ff6b6b">what the /-! probe saw: 1 of 399 within 40 lines</text>
+<rect x="40" y="166" width="258" height="8" fill="#50fa7b"/>
+<rect x="302" y="166" width="124" height="8" fill="#50fa7b" opacity="0.18"/>
+<text x="40" y="178" font-size="10" fill="#50fa7b">what the corpus has: 242 of 399 — the probe was the defect</text>
+<!-- the inversion: interesting vs legible -->
+<circle cx="500" cy="165" r="6" fill="#f1fa8c"/>
+<line x1="506" y1="165" x2="516" y2="165" stroke="#f1fa8c"/>
+<text x="520" y="165" font-size="10" fill="#f1fa8c">PVMIntegration.lean: richest refutations, first /-! at line 1991</text>
+<!-- principle caption band -->
+<text x="40" y="214" font-size="11" fill="#e8e8e8">the most interesting content sits where it is least legible — and a count without its hit list cannot contradict you</text>
+<!-- metrics band: one line -->
+<text x="40" y="256" font-size="12" fill="#9aa4b2">instrument: 9 detector bugs fixed before the first number · 18 rater shards · 16 anchors withheld · 3 proposals-worth of fixes filed, none applied</text>
+<text x="40" y="292" font-size="9" font-style="italic" fill="#6272a4">session 889 · LEI audit · report-form only, never a gate · Mischa &amp; Claude</text>
+</svg>

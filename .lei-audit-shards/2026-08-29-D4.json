@@ -1,0 +1,560 @@
+{
+ "shard": "D4",
+ "surface": "docs",
+ "rater": "D4",
+ "date": "2026-08-29",
+ "items": {
+  "DIRECTIVES.md": {
+   "persona": "the project's own agent reader — a fresh Claude session reading at session start under a ~200k-token contract",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 76,
+    "sub": {
+     "orientation_first": {
+      "score": 88,
+      "why": "l.3-17 state what the file is, its precedence, what it is not, the entry format and the preserve-don't-delete rule before any directive; the l.19 stamp reads s837 though an s840 entry exists."
+     },
+     "navigability": {
+      "score": 68,
+      "why": "s837 'retire horizontalLift_ode_* (Connection.lean:1156/:1419)' (l.76-84) is contradicted by s840 'delete the jointly-inconsistent pair' (l.107-125) with no SUPERSEDED tag; the executed 684-count directive (l.86-92) still reads as an open imperative; footer counts three inline tags where there are four."
+     }
+    }
+   },
+   "educational": {
+    "score": 86,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 88,
+      "why": "'Holes are honest; an inconsistency is not' (l.116); 'the standing authorization covers the ROAD, not the list' (l.63); 'silence is rejection — the queue was converting diligence into attrition' (l.100-101); reset-countdown rule (l.300)."
+     },
+     "example_present": {
+      "score": 85,
+      "why": "Every major entry has Why + How to apply with concrete referents: prop IDs, the s614 feature-branch push no-op (l.240-243), sessions 809-814 ending in status reports (l.227-228)."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 76,
+    "sub": {
+     "stakes": {
+      "score": 82,
+      "why": "Two axioms jointly deriving False treated as 'a soundness problem, not debt' and the published done count allowed to fall (l.110-122); a REFUTED axiom whose carriers are warrant-empty (l.137-139)."
+     },
+     "would_reread": {
+      "score": 70,
+      "why": "Mandated every session and the reversals reward it (s837 audit, l.58-61), but ~6k tokens with unmarked-stale entries."
+     }
+    }
+   },
+   "summary": "Orients perfectly and teaches the sharpest operating rules; three Active entries are overtaken by later entries or by execution and not marked so.",
+   "justification": "All named scripts/targets resolve and the emission target matches OPERATIONS.md:36. The file's own contract (l.13: mark superseded, never delete) is not applied to the s837 horizontalLift entry that s840 overrode nor to the executed done-count directive, so a fresh agent must reconstruct the timeline to know which of two Active instructions about the same axiom pair is live."
+  },
+  "ROADMAP.md": {
+   "persona": "the project's own agent reader — a fresh Claude session reading at session start under a ~200k-token contract",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 74,
+    "sub": {
+     "orientation_first": {
+      "score": 80,
+      "why": "l.3 says what the file is and points to CLAUDE.md, STRATEGY.md and `.planning/` — the last does not exist; l.9-11 explain AUTO-STATE before the first number."
+     },
+     "navigability": {
+      "score": 70,
+      "why": "All AUTO-STATE values match CLAUDE.md and .axiom-stratification.json, but l.68 calls SheafOfSorries a 'five-axiom skeleton' (2 axioms; CLAUDE.md says retired s711/s713), the paper table stops at s763 with nine papers vs twelve (l.75-92), and l.115 says five honest-count detectors vs six buckets since s888."
+     }
+    }
+   },
+   "educational": {
+    "score": 74,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 78,
+      "why": "'The axioms, not the proofs, carry the millennium content' with the lint forbidden from upgrading it (l.28); 'the level went 0 → 1 as the tree got more honest' (l.106); sorry-count reduction declared out of scope (l.122)."
+     },
+     "example_present": {
+      "score": 70,
+      "why": "L5 case concrete and verified (KillingFormNegativeDefinite.placeholder); unconditional-companion template named (l.114); anchors/Triangle sections restate CLAUDE.md."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 52,
+    "sub": {
+     "stakes": {
+      "score": 60,
+      "why": "Open classification call on the L5 placeholder — L2 textbook or L4 blocked on our own placeholder type (l.106); millennium-status lint refusal (l.28)."
+     },
+     "would_reread": {
+      "score": 44,
+      "why": "Mostly a compression of CLAUDE.md; build-queue item 1 sends the reader to a doc that holds no build queue (l.105)."
+     }
+    }
+   },
+   "summary": "AUTO-STATE counts live and matching; surrounding prose frozen at s763 in three places; one dead opening pointer.",
+   "justification": "Safe on numbers (markers refilled by update-doc-state.py; experiments marker 235/68 trails the JSON's 261/71 as a make-end lag), unsafe on prose: an agent trusting l.68 would look for five axioms in SheafOfSorries.lean and one trusting l.115 would run five detectors where the s888 taxonomy has six buckets."
+  },
+  "docs/AUTONOMOUS-GOVERNANCE.md": {
+   "persona": "the project's own agent reader — a fresh Claude session reading at session start under a ~200k-token contract",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 84,
+    "sub": {
+     "orientation_first": {
+      "score": 90,
+      "why": "Blockquote (l.3-5) and Motivation (l.9: 'the loop is a worker, not an executive') say what the layer is and why before the first component."
+     },
+     "navigability": {
+      "score": 78,
+      "why": "All sixteen named scripts exist, make governance/governance-full exist, Step 0c is at start-session.sh:220-234, Truth-audit/Governance-closing at end-session.sh:493-739, META/review-2026-08-*.md show the cadence firing; l.251 'still one Claude session at a time' is false (make parallel = 6 agents, PARALLEL-SESSIONS.md, this audit)."
+     }
+    }
+   },
+   "educational": {
+    "score": 83,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 82,
+      "why": "'Cron is an execution mechanism, not a governance one' (l.238); 'silence = rejection' (l.30); scheduled meta-review vs ad-hoc audits (l.244); soft vs hard enforcement (l.246)."
+     },
+     "example_present": {
+      "score": 85,
+      "why": "Proposal JSON schema (l.33-51), sample governance-state screen (l.72-97), DIRECTIVES format example (l.139-155), three worked temporal decisions (l.64-66)."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 42,
+    "sub": {
+     "stakes": {
+      "score": 45,
+      "why": "Six real failure modes of an unattended loop, reported as closed at s310 with no later surprise or reversal."
+     },
+     "would_reread": {
+      "score": 40,
+      "why": "Design rationale worth one read; mechanisms unchanged since s311; details live in the scripts."
+     }
+    }
+   },
+   "summary": "Every script, target and wiring point it names exists and is live; instructive rationale; one closing sentence now false in a way that matters to an agent.",
+   "justification": "The most accurate doc in the shard relative to the tree. The residual hazard is l.251 combined with the s804 memory lesson (ListAgents before editing): the doc tells a fresh agent it is alone."
+  },
+  "docs/COERCION-DISPLAY-PATTERNS.md": {
+   "persona": "the project's own agent reader — a fresh Claude session reading at session start under a ~200k-token contract",
+   "secondary_persona_delta": "legibility -20 for Mischa: assumes fluency in AddCon.mk', RCLike.ofReal (K := ℂ) and defeq-vs-syntactic matching with no gloss",
+   "status": "rated",
+   "legibility": {
+    "score": 86,
+    "sub": {
+     "orientation_first": {
+      "score": 95,
+      "why": "l.8-13 give the exact triggering symptom ('rw fails … but the pattern is visibly in the goal') and the instruction 'Don't waste time on the math; the math is right.'"
+     },
+     "navigability": {
+      "score": 78,
+      "why": "Symptom/Workaround/Origin per pattern; Mathlib pointer RCLike/Basic.lean:222 exact; four origin lemmas resolve in FockSpace.lean; but Pattern 6 (l.174) sits after the meta-pattern that claims to synthesize the doc, the closing 'If a sixth pattern lands' (l.221) contradicts l.217, and Pattern 5's open obstacle names creationComponent_op_bounded_zero, gone since s328-329."
+     }
+    }
+   },
+   "educational": {
+    "score": 93,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 92,
+      "why": "'congr_arg₂ unifies via the value, not the display form' (l.41); 'linear_combination unifies modulo ring axioms' + CommRing caveat (l.97-99); 'show crosses the defeq bridge that rw cannot' (l.198-199); best-practice list (l.169-172); 'Wrong reflex' (l.193-196)."
+     },
+     "example_present": {
+      "score": 95,
+      "why": "Every pattern has a failing snippet, a working snippet, and the originating declaration and session."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 58,
+    "sub": {
+     "stakes": {
+      "score": 55,
+      "why": "Real cost named — six failed rw calls (l.102), four build cycles (l.214), a fourth-consecutive-arc recurrence (l.5) — but the stakes are tactical hours."
+     },
+     "would_reread": {
+      "score": 62,
+      "why": "A lookup table with a precise trigger; the meta-pattern 'elaboration history matters' (l.163-165) is a small genuine surprise."
+     }
+    }
+   },
+   "summary": "Best trigger sentence in the shard, verified anchors, transferable tactic rules; closing section still awaits the pattern the doc already contains.",
+   "justification": "The house bar ('two independent uses = this slot earned', l.217) is itself transferable discipline. Two edits would make it current: move Pattern 6 above the meta-pattern and retitle the closing section 'seventh'."
+  },
+  "docs/EFFORT-PROTOCOL.md": {
+   "persona": "the project's own agent reader — a fresh Claude session reading at session start under a ~200k-token contract",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 78,
+    "sub": {
+     "orientation_first": {
+      "score": 90,
+      "why": "l.3-7 state what the protocol is, why it exists (s247 introspection: abandonment at 2-5 attempts when still tractable) and that effort-check.py enforces it; the Core principle box ends 'When in doubt: keep trying.'"
+     },
+     "navigability": {
+      "score": 68,
+      "why": "All 13 scripts, 12 make targets and .refused-escapes.json exist and brute-prove.py carries grind + the interlock; but R4 'never exclude' (l.95-97) vs 'auto-excluded from the plan' (l.273-275, and meta-orchestrator.py:328 'one-way give-up switch'); l.202 'block make end' vs l.208 'The audit is informational'; l.21 points at a CLAUDE.md section that has lived in PROTOCOLS.md:10 since s498."
+     }
+    }
+   },
+   "educational": {
+    "score": 93,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 95,
+      "why": "'Pivot fast between strategies; persist long on the target' (l.198); the vocabulary-ban table (l.152-160); 'a verification re-run is NOT a proof attempt' (l.133); a committed counterexample is a positive outcome (l.261-263); the s887 interlock 'has found the escape, not a proof' (l.311-315)."
+     },
+     "example_present": {
+      "score": 90,
+      "why": "Two verbatim attempt-log.py calls (l.138-144, l.174-180), the quota table (l.223-229), the 2026-06-18 'zero genuine proof attempts' finding (l.69-70), the sweep's 0-for-156 (l.298)."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 77,
+    "sub": {
+     "stakes": {
+      "score": 78,
+      "why": "'The protocol was descriptive: it computed RED and nothing acted on it; the priority ranker actively buried hard targets' (l.67-69); brute force judged 'floor-raising, not wall-cracking … walls are statement-shaped' (l.308-310)."
+     },
+     "would_reread": {
+      "score": 75,
+      "why": "Consulted on every proof target; the amendment log makes each re-read carry something new."
+     }
+    }
+   },
+   "summary": "Strongest teaching document in the shard with tooling that all resolves; two internal contradictions left by its own rebuild and one pointer that moved at s498.",
+   "justification": "Whether an exhausted target is excluded (l.273) or escalated (l.95) changes what meta-orchestrator.py plan is expected to do, and the orchestrator's own comment sides with the older text; the s713 fix note on l.55 shows the doc knows how to reconcile itself, the s311 section was simply not revisited."
+  },
+  "docs/MATHLIB-BLOCKERS-REPORT.md": {
+   "persona": "the project's own agent reader — a fresh Claude session reading at session start under a ~200k-token contract",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 50,
+    "sub": {
+     "orientation_first": {
+      "score": 58,
+      "why": "Three framings before content: the s397 banner (l.3-12), the s273 banner (l.14-23, itself stale: '0 open, 2 stuck' vs 7 open, 0 stuck today) and the s234 header (l.31-37)."
+     },
+     "navigability": {
+      "score": 44,
+      "why": "Consistent per-gap shape and summary table, but s234 line pointers, none of 16 checked sorry names in today's .sorry-db (856 entries), a 'Session 235/236/237' action plan (l.568-585), and recommended paths 'Wait + wire', 'In-flight upstream', 'Coordinate with Mathlib maintainers' (l.601, l.265-266, l.300-302) — the banned vocabulary — with no layer mapping despite ROADMAP.md l.105 sending the agent here for the build queue."
+     }
+    }
+   },
+   "educational": {
+    "score": 74,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 72,
+      "why": "Four criteria for a principled debt axiom (l.503-509); '3 are statement bugs — not false because Mathlib lacks something, false as stated' (l.524-528); the 'Do NOT axiomatize' list (l.552-562)."
+     },
+     "example_present": {
+      "score": 78,
+      "why": "Lean axiom sketches (l.331-337, l.190-193), named Mathlib modules per gap, textbook references with theorem numbers."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 36,
+    "sub": {
+     "stakes": {
+      "score": 48,
+      "why": "At the time, two sorrys 'mathematically false as stated' (l.182-184, l.243) and 'Mathlib has no bounded spectral theorem yet' (l.59); all history now."
+     },
+     "would_reread": {
+      "score": 25,
+      "why": "Nothing current; the charter supersedes every recommendation and the banner says so."
+     }
+    }
+   },
+   "summary": "Historical s234 audit: banners say 'read as the build queue', every recommended-path cell says 'upstream PR / wait', none of its named sorrys is in today's .sorry-db.",
+   "justification": "The largest attention cost in the shard: ~8k tokens (4 % of the contract) put in front of every session by the 'read all docs/*.md' directive, for a document whose value is archaeological. The banners prevent action but not cost; it would be safer under docs/archive/ with the banners kept."
+  },
+  "docs/PITCHES.md": {
+   "persona": "the project's own agent reader — a fresh Claude session reading at session start under a ~200k-token contract",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 80,
+    "sub": {
+     "orientation_first": {
+      "score": 92,
+      "why": "l.3-6 state the purpose and the calibration principle ('what they already believe, what they need to be told versus shown, and the verb that gets them to act') before the first pitch."
+     },
+     "navigability": {
+      "score": 70,
+      "why": "AUTO-STATE markers keep 855/158/889/235 live, but l.27-29 still lists five buckets after the s888 D3 commit added two to the marker on l.124; l.112 'seven published papers' vs twelve; l.125 '0 stuck (permanent-by-design admissions …)' reads as zero permanent admissions when there are 26."
+     }
+    }
+   },
+   "educational": {
+    "score": 80,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 78,
+      "why": "'A pitch that starts with the AI-collaboration framing puts the listener on the wrong axis' (l.169-172); phrases that failed vs phrases that work (l.162-168); 'None of them ask for money' (l.160)."
+     },
+     "example_present": {
+      "score": 85,
+      "why": "The three pitches are worked examples, each with a concrete ask."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 52,
+    "sub": {
+     "stakes": {
+      "score": 60,
+      "why": "'We refuse the headline count proofs done' (l.127-128); 'falsify one … the build will turn red' (l.93-94); 'months, not years' (l.143) against the charter's 'multi-year programme'."
+     },
+     "would_reread": {
+      "score": 45,
+      "why": "Only when pitching; the calibration notes are the durable part."
+     }
+    }
+   },
+   "summary": "Well-calibrated outward prose with live counts; hand-written claims (seven papers, five buckets, '0 stuck (permanent …)') have drifted from the markers beside them.",
+   "justification": "Low-hazard for the persona (no instructions), but the doc an agent would copy from when describing the project externally, and it would copy 'seven published papers'. l.125 placed the counts:stuck marker in a sentence written about a different quantity."
+  },
+  "docs/QUANTUM-GRAVITY-ROADMAP.md": {
+   "persona": "the project's own agent reader — a fresh Claude session reading at session start under a ~200k-token contract",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 90,
+    "sub": {
+     "orientation_first": {
+      "score": 96,
+      "why": "Banner (l.3-7) gives status, companions and the exact question; §0 opens 'No.' and scopes the repo's contribution in six lines (l.11-17)."
+     },
+     "navigability": {
+      "score": 84,
+      "why": "All paths and all eight named declarations resolve; 'zero sorry, zero axiom' for Holography/Triangle holds (only sorry tokens are guard comments); VerlindeEntropicGravityHolds is the lone placeholder axiom as stated. Aged: SpinNetwork '3 axioms, 6 sorry' (l.61-62) is 3/0 now; l.72 'reached this session'; §4.5's not-yet-formalized list predates four tests now in Validation/QuantumGravity/."
+     }
+    }
+   },
+   "educational": {
+    "score": 92,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 92,
+      "why": "The four §5 rules — formalizing a test is not performing it; a contested witness is not a proof; a benchmark is not a theorem about the world; structural unification is not derivation (l.170-181); contested inferences pinned 'in the type signatures of theorems, never in prose' (l.114-115)."
+     },
+     "example_present": {
+      "score": 92,
+      "why": "GW150914's 62.2² > 36² + 29²; BMV's 10⁻¹⁴ kg / 250 µm / 2 s / ~1 rad; GRB 221009A z=0.151, E_QG ≳ 1.2×10¹⁹ GeV; m_g ≲ 1.3×10⁻²³ eV; the 2025 Nature counterexample as a named theorem (l.125-130)."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 78,
+    "sub": {
+     "stakes": {
+      "score": 82,
+      "why": "Refuses the premise of its own question ('no quantum-gravity-scale effect has ever been measured by anyone', l.12-13); the GIE reversal — classical models also entangle, breaking the LOCC premise — encoded as refuted vs conditional witnesses (l.125-130)."
+     },
+     "would_reread": {
+      "score": 72,
+      "why": "The map of what would count as evidence (l.184-185) is durable; numbers will drift, structure will not."
+     }
+    }
+   },
+   "summary": "Answers its question in one word on line 11, every pointer resolves, four crisp epistemic rules; only a few counts have aged.",
+   "justification": "The shard's model of a reference doc for this persona: answer first, scope stated as sharply as the claim, pointers that resolve, hedges placed in theorem names. Residual drift is small and non-hazardous. Mischa would likely rate interestingness ~+10, under the threshold."
+  },
+  "docs/SESSION-PROTOCOL.md": {
+   "persona": "the project's own agent reader — a fresh Claude session reading at session start under a ~200k-token contract",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 56,
+    "sub": {
+     "orientation_first": {
+      "score": 70,
+      "why": "l.3-4 say what it is and when to read it, then drop into lakefile.toml with no map of 468 lines; the command block (l.20-101) is the de-facto index."
+     },
+     "navigability": {
+      "score": 46,
+      "why": "Toolchain pin exact, hooks/guards exist, s860 row rule current; but l.50, l.229-231, l.253-256 and l.278 prescribe auto-stop on regime=LAND / 85 % budget, contradicting DIRECTIVES.md l.41-54 and session-loop.sh l.12-13/21-23/145-150 ('informational … never as a stop trigger'); l.218-222 half-patches then restates the LAND stop; 'default: 12 agents' (l.40) vs Makefile 6; '12 required journal sections' (l.290) vs 15 listed vs REQUIRED_SECTIONS=13."
+     }
+    }
+   },
+   "educational": {
+    "score": 80,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 78,
+      "why": "'A row missing from this table is a cost nobody can see … When adding a lifecycle step, add its row' (l.260-268); the phantom-session guard rationale (l.159); the three-act journal structure (l.356-377)."
+     },
+     "example_present": {
+      "score": 82,
+      "why": "Close-out checklist verbatim (l.201-212), per-phase timing table (l.236-249), the s860 story with numbers (397×397 Laplacian, ~14 min, sixteen sessions without a cache hit, 1.7 s after)."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 54,
+    "sub": {
+     "stakes": {
+      "score": 62,
+      "why": "The s860 reversal — 'the measured per-iteration figures above were cache-hit numbers, i.e. measured on the cycles that changed nothing' (l.265-266); the 33-session drift the doc-freshness guard now blocks (l.400)."
+     },
+     "would_reread": {
+      "score": 45,
+      "why": "The command index is worth re-opening; the loop section re-teaches the LAND stop on every pass."
+     }
+    }
+   },
+   "summary": "Accurate command index and hook table around four sentences that tell the loop to stop at regime=LAND / 85 % — the behaviour DIRECTIVES.md s397 superseded and session-loop.sh no longer implements.",
+   "justification": "Highest-hazard doc in the shard for the persona: always-loaded, consulted to run the loop, and in four places prescribes stopping on a signal the contract defines as 'never a true LAND signal' (DIRECTIVES.md l.50-51). The s320 reframe reached the budget sentences (l.218-220) but not the LAND sentences eight lines away."
+  },
+  "docs/UPSTREAM-STRATEGY.md": {
+   "persona": "the project's own agent reader — a fresh Claude session reading at session start under a ~200k-token contract",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 84,
+    "sub": {
+     "orientation_first": {
+      "score": 94,
+      "why": "Banner (l.3-9) states the question; TL;DR (l.11-19) answers it — 'a peer to Mathlib, not a downstream … The default is build in-house' — before any argument."
+     },
+     "navigability": {
+      "score": 74,
+      "why": "Clean section order and all see-also targets exist; but l.52-57 names horizontalLift_ode_existence/_uniqueness as the Layer-7 retirement route — deleted as jointly inconsistent in s840 (DIRECTIVES.md l.107-125); only pathVelocity_const_coords survives (Connection.lean:566). '123 as of session 469, historical' (l.46) is self-labelled."
+     }
+    }
+   },
+   "educational": {
+    "score": 82,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 85,
+      "why": "'the question is not do we use Mathlib but do we block on Mathlib' (l.37-38); the three-step use-site order with 'never an axiom whose plan is Mathlib will add this' (l.65-79); the velocity/prioritisation/abandonment-risk argument (l.32-35)."
+     },
+     "example_present": {
+      "score": 78,
+      "why": "Categories table (l.101-108) with its one non-exhaustive row named; the s402 FALSE-axiom retirement 'by demonstrating it was provably wrong, not by waiting' (l.132-136); Layer 1's ~360 LOC Nelson plan."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 48,
+    "sub": {
+     "stakes": {
+      "score": 58,
+      "why": "'The Prize is awarded for proof, not for upstream attribution' (l.29-30); revision trigger citing 'the project's Clay-Prize timeline (months)' (l.163) vs the charter's multi-year programme."
+     },
+     "would_reread": {
+      "score": 40,
+      "why": "Short and settled; 'Neither scenario is active. The policy stands.' (l.172)."
+     }
+    }
+   },
+   "summary": "Five-line TL;DR answers its question; transferable use-site priority; its worked example names two axioms deleted in s840 as the Layer-7 retirement route.",
+   "justification": "The policy it states is the one the tree follows (MathLibDebt.lean holds 3 charter-shaped axioms). The single hazard is l.52-57: an agent would look for a Layer-7 retirement of axioms that no longer exist and miss that the real resolution was deletion on soundness grounds."
+  },
+  "docs/YANG-MILLS-CONSTRUCTION.md": {
+   "persona": "the project's own agent reader — a fresh Claude session reading at session start under a ~200k-token contract",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 78,
+    "sub": {
+     "orientation_first": {
+      "score": 94,
+      "why": "Blockquote (l.3-14) states the commitment, the Mathlib relationship and what it supersedes; §0 gives the reason ('The Clay Millennium Prize has no Mathlib clause') and the closing condition (l.16-38)."
+     },
+     "navigability": {
+      "score": 64,
+      "why": "15-layer table is a real index and the s888 D1 box (l.596-604) is current and points at a live road; but l.100-104 still treats weighted_stepFun_L2_convergence as a DCT lemma to prove (DIRECTIVES.md: REFUTED, road = deletion; line :1927 is :1970), l.303-305 and queue item 5 (l.615-617) name the s840-deleted horizontalLift_ode_* pair (paragraph untouched since s397 per git log -L), Layer 8 says the fermionic axioms were retired s333 (l.340-345) then 'we will build' them (l.349-351, l.613-614), home paths drift (Physics/Quantum/FockSpace.lean, Algebra/Lie/CompactSimple.lean, StoneTheorem.lean absent; Layer-12/13 work landed under Physics/QFT/Constructive/ not the named entry points), '~50 k LOC' (l.581) vs 275 738, revision log lacks the s888 entry."
+     }
+    }
+   },
+   "educational": {
+    "score": 89,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 90,
+      "why": "'stop counting velocity in proved-sorry units when the relevant unit is built-layer' (l.588-589); honesty rule 5 on unconditional companions (l.663-667); 'The proposal is a side effect, not a precondition' (l.679-680); the vocabulary table (l.690-696)."
+     },
+     "example_present": {
+      "score": 88,
+      "why": "Axiom-docstring pattern (l.653-655); per-layer provides/depends/exists/will-build/entry-point/LOC; Nelson five-step ~360 LOC arc (l.115-120); aggregate sizing table (l.575-579)."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 77,
+    "sub": {
+     "stakes": {
+      "score": 82,
+      "why": "A $1M problem re-priced as '~100 k LOC … 200-500 sessions … a multi-year programme' (l.579-585); Balaban RG as 'the only proof currently known of UV stability' at ~25 k LOC (l.514-516, l.536-540); the s888 reframe of the summit to the Osterwalder–Seiler strong-coupling gap 'not as transfer-operator spectrum' (l.596-604)."
+     },
+     "would_reread": {
+      "score": 72,
+      "why": "Always-loaded and consulted at every LAND redirect; queue items 1, 4 and 5 describe work that is refuted, done or deleted, eroding trust in the rest."
+     }
+    }
+   },
+   "summary": "Best-structured long doc in the shard and the one that sets direction; per-layer detail is an s397 snapshot in present tense, now contradicting DIRECTIVES.md on two axioms and itself on a third.",
+   "justification": "The charter frame is stated well enough to act on. Three of fourteen build-queue items and the Layer 1/7/8 bullets point at axioms that are refuted, retired or deleted, and the entry-point column no longer says where construction happens. The s888 D1 box shows the fix pattern (a dated, boxed override); Layers 1, 7, 8 and 12 need the same."
+  },
+  "docs/PILLAR-COMPLETION-CRITERIA.md": {
+   "persona": "the project's own agent reader — a fresh Claude session reading at session start under a ~200k-token contract",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 60,
+    "sub": {
+     "orientation_first": {
+      "score": 86,
+      "why": "l.3-5 name the source of truth and the tie-break ('the JSON wins'); Purpose (l.9-18) defines the criterion and gives the evaluating command."
+     },
+     "navigability": {
+      "score": 44,
+      "why": "All 16 scope paths and the release-audit.py flags resolve, but l.76-78 use banned vocabulary ('upstream PR', 'wait + monitor', 'track arXiv') about a now-REFUTED axiom; Pillar 4 is 'Mathlib-gated' with a v4.0.0 gate of '≥3 PRs filed' (l.113-115, l.168, l.185) contradicting the charter (YM l.679-680; UPSTREAM l.16-19), and pillar-criteria.json agrees with the doc while .mathlib-contributions.json has 0 entries; '69 axioms at L5' (l.148) is 1, '184 experiments / 5 domains' (l.172) is 261/7, 'Both papers' (l.176) is twelve, '3 permanent admissions' (l.14) is 26; 'trust ≤ 2.20 (currently 2.35)' (l.155) reverses ROADMAP.md l.17's '≥ 2.20', so 2.11 is met under one doc and unmet under the other."
+     }
+    }
+   },
+   "educational": {
+    "score": 75,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 75,
+      "why": "'The criterion is not zero sorrys, zero axioms … The criterion is named visibility' (l.13-18); attackable / frontier-research / permanent-by-design triage (l.149-151); the JSON-wins rule (l.4-5)."
+     },
+     "example_present": {
+      "score": 76,
+      "why": "Per-pillar retired-axiom lists with sessions (l.36-40), exit criteria per pillar, the verification command block (l.191-202)."
+     }
+    }
+   },
+   "interestingness": {
+    "score": 45,
+    "sub": {
+     "stakes": {
+      "score": 55,
+      "why": "A live governance contradiction — the release gate hinges on a criterion renounced at s397; the Pillar-5 flip from axiom-discharged to genuine at s340 (l.24-27)."
+     },
+     "would_reread": {
+      "score": 35,
+      "why": "Only when running release-audit.py; each re-read re-imports the upstream-campaign framing."
+     }
+    }
+   },
+   "summary": "A transferable definition of done ('named visibility') carried by a doc — and its source-of-truth JSON — whose release gate still requires three Mathlib PRs the charter says do not gate anything.",
+   "justification": "Honest about when each status was written (s340, s394, s648) but a pre-charter document in a post-charter tree whose designated source of truth (pillar-criteria.json 1.1.0, 2026-08-07, kind: mathlib_pr actions) shares the defect. The clearest case in the shard of the mirror and the source agreeing with each other and disagreeing with the contract; an agent following l.122 would start a campaign DIRECTIVES.md l.37 bans the vocabulary of."
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-27T03:56:01.343826+00:00",
+  "generated": "2026-08-30T21:17:32.212687+00:00",
   "total_axioms": 160,
   "total_findings": 70,
   "findings": [
@@ -110,7 +110,7 @@
     {
       "theorem": "margolus_levitin_action_lower_bound",
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
-      "line": 194,
+      "line": 208,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
       "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1767",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
@@ -302,17 +302,17 @@
     {
       "theorem": "myrheimMeyerDimension",
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 252,
+      "line": 261,
       "axiom": "MyrheimMeyerDimensionHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:250",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:259",
       "proof_preview": "MyrheimMeyerDimensionHolds.placeholder                                                               opaque MyrheimMeyer2dHolds : Prop"
     },
     {
       "theorem": "myrheimMeyer_2d",
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 270,
+      "line": 279,
       "axiom": "MyrheimMeyer2dHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:260",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:269",
       "proof_preview": "MyrheimMeyer2dHolds.placeholder"
     },
     {
@@ -390,9 +390,9 @@
     {
       "theorem": "BargmannHallWightmanProperty.feeds_wightman_reconstruction",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1390,
+      "line": 1413,
       "axiom": "wightman_reconstruction_antiunitary_axiom",
-      "axiom_location": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:1247",
+      "axiom_location": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:1270",
       "proof_preview": "wightman_reconstruction_antiunitary_axiom qft     (BargmannHallWightmanProperty.feeds_jost_point qft hForwardTube)"
     },
     {

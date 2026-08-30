@@ -1,0 +1,560 @@
+{
+ "shard": "D3",
+ "surface": "docs",
+ "rater": "D3",
+ "date": "2026-08-29",
+ "items": {
+  "CONTRIBUTING.md": {
+   "persona": "the project's own agent reader (fresh Claude session at session start, ~200k-token contract)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 84,
+    "sub": {
+     "orientation_first": {
+      "score": 88,
+      "why": "line 3 states purpose and audience in one sentence; 'The one rule' (l.7) is the first section"
+     },
+     "navigability": {
+      "score": 80,
+      "why": "eleven separated sections plus 'Where to look next'; but l.134 says read CLAUDE.md 'as needed, not cover-to-cover', contradicting CLAUDE.md l.156's MANDATORY read-all-docs contract"
+     }
+    }
+   },
+   "educational": {
+    "score": 80,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 85,
+      "why": "lines 9-14 give five concrete never-do patterns; l.36 explains WHY the build lock exists; ll.44-48 the five-step statement check"
+     },
+     "example_present": {
+      "score": 75,
+      "why": "l.14's `theorem foo (h : P) : ∃ x, P := ⟨x, h⟩` is a real anti-example; but `make progress` and `make join-discord` (ll.140,143) do not exist"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 60,
+    "sub": {
+     "stakes": {
+      "score": 70,
+      "why": "'load average 119' (l.36) and '12% of sorrys ... false or circular' (l.42) are concrete earned stakes"
+     },
+     "would_reread": {
+      "score": 50,
+      "why": "the honesty list is reusable, but the retired 200k floor (l.63) and stale 'five detectors' (l.18) make the numbers untrustworthy"
+     }
+    }
+   },
+   "summary": "Condensed first-week checklist with an exemplary honesty list; its 'if you get stuck' commands and effort numbers have drifted from the Makefile and EFFORT-PROTOCOL.md.",
+   "justification": "Puts the non-negotiable rule first and explains the reasoning (line 36's load-average-119 lock story). But four actionable sentences are stale: `make progress` (l.140) and `make join-discord` (l.143) are not Makefile targets; the '≥ 200k tokens' floor (l.63) was retired by the s713 fix recorded in docs/EFFORT-PROTOCOL.md l.55; 'five detectors' (l.18) is the claim the Makefile's honesty: comment disowns; 'Signed-off commits' (l.103) matches 0 of the last 30 commits."
+  },
+  "README.md": {
+   "persona": "the project's own agent reader (fresh Claude session at session start, ~200k-token contract)",
+   "secondary_persona_delta": "+18 interestingness for Mischa (bootstrap and Firsts sections are written for a human reader)",
+   "status": "rated",
+   "legibility": {
+    "score": 65,
+    "sub": {
+     "orientation_first": {
+      "score": 70,
+      "why": "l.3 one-line thesis orients instantly, but the first actionable content (status table l.169) sits ~16k tokens in behind a 180-word sentence (l.5)"
+     },
+     "navigability": {
+      "score": 60,
+      "why": "seventeen anchored sections, yet they contradict each other: four vs six honest-count kinds (ll.7/177), six vs twelve papers (l.154), 14 vs 68 Validation files (ll.374/180), 28.7% vs 40.0% (ll.544/179)"
+     }
+    }
+   },
+   "educational": {
+    "score": 80,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 75,
+      "why": "ll.51-53 teach why the bit is not a hidden variable and the lattice is 'a computational tool, not an ontological claim'; ll.85,86,90 downgrade three results honestly; but ll.5/136 still say 'strictly weaker than phenomenal consciousness', which CLAUDE.md says V4.0 retired"
+     },
+     "example_present": {
+      "score": 85,
+      "why": "Clay statement (ll.23-31), it⟺bit equivalence (44-47), 50 ms reproducibility path (500-503); toolchain l.186 matches lean-toolchain"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 60,
+    "sub": {
+     "stakes": {
+      "score": 80,
+      "why": "'Without it, the periodic table has one element' (l.17), the self-referential bootstrap (103-111), 21 claimed Firsts (420-442)"
+     },
+     "would_reread": {
+      "score": 40,
+      "why": "an agent greps the status table rather than rereading 64 KB; the drifts plus the dangling OTS pointer (l.456) make the prose unsafe to quote unverified"
+     }
+    }
+   },
+   "summary": "Rich, well-anchored public tour whose hand-written sentences have drifted from its own AUTO-STATE cells and from CLAUDE.md in at least six places an agent would repeat as fact.",
+   "justification": "Every pillar links to a Lean file and the 'what this is not' paragraphs (ll.51,53,148) model the project's honesty. But prose and AUTO-STATE diverge: l.7 four buckets vs l.177 six; l.154 'Six papers' vs CLAUDE.md's twelve (18 Papers/ dirs); l.165 vs l.178 on permanent admissions; l.374 '14 test files' vs l.180's 68; l.544 28.7% vs l.179 40.0%; ll.5/136 'strictly weaker' retired per CLAUDE.md; l.456 points to an OTS section in CLAUDE.md and `make ots-start`, neither of which exists. Secondary persona Mischa: interestingness ~78 (+18)."
+  },
+  "docs/AUDIT-PROTOCOL.md": {
+   "persona": "the project's own agent reader (fresh Claude session at session start, ~200k-token contract)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 58,
+    "sub": {
+     "orientation_first": {
+      "score": 62,
+      "why": "ll.3-4 say what the file is and when to read it; then l.8 is one unbroken ~1000-word paragraph before the 22-row table at l.10"
+     },
+     "navigability": {
+      "score": 55,
+      "why": "fourteen sections in accretion order; an inline HTML comment in a table row (l.94); 'five detectors' (l.8) vs the self-test roster of 10; 'runs all four' (l.100) under eight rows"
+     }
+    }
+   },
+   "educational": {
+    "score": 86,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 88,
+      "why": "'an unrecognised verdict reads as PASS' (ll.78-79); 'no literal belongs here' (ll.8,233); a Prop-valued def used as a hypothesis binder injects its axiom closure into every theorem quantifying over it (ll.276-310)"
+     },
+     "example_present": {
+      "score": 85,
+      "why": "six-verdict table (59-66), resolved contagion chains (209-211), the never-existed RPI.lean fabrication (320-324), head-not-tail example (347-349)"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 73,
+    "sub": {
+     "stakes": {
+      "score": 82,
+      "why": "'a failing deepest gate was reported as a passing one' (77-78); '48 GB RSS + 10 GB swap ... two concurrent replays is an OOM' (51-54); the s815 repair that 'would have changed no closure at all' (291-294)"
+     },
+     "would_reread": {
+      "score": 65,
+      "why": "verdict table and script descriptions are what an agent needs mid-failure; all 23 Make targets named exist; but the l.8 swamp costs attention every visit"
+     }
+    }
+   },
+   "summary": "Deepest reference in the shard on how the honesty machinery can lie to itself, buried behind a ~1000-word single-paragraph count note that is itself a fossil record of count corrections.",
+   "justification": "The content is among the most valuable in docs/ for an agent: the six-verdict envcheck table, 'an unrecognised verdict reads as PASS', and the hypothesis-type-closure dimension. Its form fights it: l.8 is a self-referential correction log an agent must parse before the table, and the doc carries two of the stale counts it warns against ('five detectors' l.8 vs detectors_total 10 in .honesty-self-test.json; 'all four' l.100 under an eight-row table). INTEGRITY_CHECKS AUTO-STATE (47) does match the Makefile."
+  },
+  "docs/DISASTER-RECOVERY.md": {
+   "persona": "the project's own agent reader (fresh Claude session at session start, ~200k-token contract)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 90,
+    "sub": {
+     "orientation_first": {
+      "score": 92,
+      "why": "italic preamble (ll.3-9) states date, source audit, and the key fact — origin is a Forgejo on 'this same machine and disk' — before any table"
+     },
+     "navigability": {
+      "score": 88,
+      "why": "four sections with an asset table and numbered restore steps; nothing to hunt for"
+     }
+    }
+   },
+   "educational": {
+    "score": 88,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 88,
+      "why": "'Hooks (silently lost on any re-clone)' (36-38); 'Secrets — rotate, do not restore' (40); 'the gdrive bundle carries all refs and is the authoritative DR copy' (57)"
+     },
+     "example_present": {
+      "score": 88,
+      "why": "every step is a command (rclone copy, git clone <bundle>, wrangler secret put SYNC_KEY, make install-hooks); all referents exist"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 67,
+    "sub": {
+     "stakes": {
+      "score": 80,
+      "why": "'the project's durability story was weaker than its vocabulary' (l.5); single-copy 457 MB transcripts (22,55)"
+     },
+     "would_reread": {
+      "score": 55,
+      "why": "reread only in a disaster; recurring value is the one-line hook warning"
+     }
+    }
+   },
+   "summary": "Short, dated, fully concrete recovery runbook whose opening corrects a false sense of safety ('pushed to origin' was never off-machine).",
+   "justification": "Costs ~1.1k tokens and leaves no ambiguity about what protects what; every step is a runnable command and every script/timer named exists (backup-offsite.sh, start-daemons.sh, setup-worktree.sh, physproof-backup.timer). The only persona friction is l.41 '1Password holds the account login' against memory's 'deploy creds from a 0600 file' — not a contradiction, but an over-readable sentence. The Known gaps section keeps it honest."
+  },
+  "docs/LAND-CRITERIA.md": {
+   "persona": "the project's own agent reader (fresh Claude session at session start, ~200k-token contract)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 68,
+    "sub": {
+     "orientation_first": {
+      "score": 62,
+      "why": "the s397 banner (ll.3-19) honestly announces LAND is informational and the loop runs until budget exhaustion — under a title ('When Landing Early Is Honest') and lead (21-26) that argue the retired rule"
+     },
+     "navigability": {
+      "score": 75,
+      "why": "regimes, size-floor, policy, update triggers are cleanly sectioned; the halt list (82-89) is easy to find"
+     }
+    }
+   },
+   "educational": {
+    "score": 72,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 80,
+      "why": "operational definition of 'attackable' (36-41); 'Zero attackable sorrys does not mean no work to do' (70-71); 'the directive is the warrant' (138); s888 road-unit rule (101-106) is current"
+     },
+     "example_present": {
+      "score": 65,
+      "why": "'substantive excludes' list (108-113) and the four halt conditions are concrete; no worked regime classification; thresholds must be trusted (they do match)"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 57,
+    "sub": {
+     "stakes": {
+      "score": 65,
+      "why": "session 307's under-scoping 'at the seam' (21-24); 'Landing before exhausting the attackable pool is under-scoping' (47)"
+     },
+     "would_reread": {
+      "score": 50,
+      "why": "once the halt list and size floor are known, the rest is history"
+     }
+    }
+   },
+   "summary": "A palimpsest — three reframings (s308, s320, s397) plus an s888 addendum — whose own banner tells the reader the title's premise no longer drives anything.",
+   "justification": "Honest layering: the s397 banner states the current rule first, but under a title and lead paragraph that argue the retired one, so a ~200k-token reader pays for three versions of a rule to learn one. Every referent checked exists (make build-queue, make loop-end, regime-detect.py, _sorry_classify.py, road.py) and session-loop.sh logs the exact token `regime_land_informational`; the thresholds 20 and 3 match regime-detect.py ll.82/319. Nothing here would make an agent act wrongly; it would only read slowly."
+  },
+  "docs/PILLAR-COMPLETION-CRITERIA.md": {
+   "persona": "the project's own agent reader (fresh Claude session at session start, ~200k-token contract)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 80,
+    "sub": {
+     "orientation_first": {
+      "score": 86,
+      "why": "ll.3-5 name the source of truth, the parser, and the precedence rule first; ll.13-18 define the criterion in one paragraph"
+     },
+     "navigability": {
+      "score": 74,
+      "why": "identical per-pillar template is easy to scan, but 'Status as of session 340/394' headers and stale Cross-cutting figures (L5 69 vs 1; trust 2.35 vs 2.11; 184/5 vs 235/7; 'both papers' vs twelve) force discounting every number"
+     }
+    }
+   },
+   "educational": {
+    "score": 76,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 82,
+      "why": "'not zero sorrys, zero axioms ... named visibility' (13-18) and the L5 walk tiering (149-151) are reusable; but ll.75-80/113 teach the retired Mathlib-wait framing"
+     },
+     "example_present": {
+      "score": 70,
+      "why": "verification block (191-201) is concrete and --what-blocks exists; `make axiom-stratification` (l.200) does not"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 50,
+    "sub": {
+     "stakes": {
+      "score": 58,
+      "why": "'Currently at 0 PRs filed' (l.115) against a '≥3 PRs' exit criterion is an honest quantified gap; otherwise release bookkeeping"
+     },
+     "would_reread": {
+      "score": 42,
+      "why": "the doc says the JSON wins, so an agent runs release-audit.py instead of rereading"
+     }
+    }
+   },
+   "summary": "(anchor) Disciplined per-pillar exit-criteria mirror whose first three lines are exemplary ('if it diverges from the JSON, the JSON wins') and whose status paragraphs are frozen at s340/s394 with figures the live AUTO-STATE cells contradict.",
+   "justification": "Subordinates itself to docs/pillar-criteria.json (present) and states the 'named visibility' criterion crisply. The narrative layer is unmaintained: '69 axioms at level L5' (l.148) vs live 1; trust 'currently 2.35' (l.155) vs 2.11 (so the ≤2.20 criterion reads unmet when met); '184 experiments across 5 domains' (l.172) vs 235/7; 'Both papers shipped' (l.176) vs twelve; Pillar 1's 'wait + monitor ... upstream PR' (75-80) and Pillar 4's 'Mathlib-gated' (113) are the pre-s397 framing the charter retired; `make axiom-stratification` (l.200) is not a target (it is `stratification`). No charter banner, unlike LAND-CRITERIA.md."
+  },
+  "docs/PROOF-PATTERNS.md": {
+   "persona": "the project's own agent reader (fresh Claude session at session start, ~200k-token contract)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 81,
+    "sub": {
+     "orientation_first": {
+      "score": 85,
+      "why": "ll.3-8 say what the file is for ('Use them before reinventing') and that it is the extracted home of the CLAUDE.md patterns"
+     },
+     "navigability": {
+      "score": 78,
+      "why": "numbered patterns, H1-H6 with fixed sub-structure, admission rule at 300-308; stale path l.54; unconfirmable l.86"
+     }
+    }
+   },
+   "educational": {
+    "score": 88,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 85,
+      "why": "H2's two syntactically-distinct SMul ℝ ℂ instances (163-169) and H5's set -euo pipefail grep trap (248-252) transfer to any Lean/bash project; pattern 2's 'why' is wrong"
+     },
+     "example_present": {
+      "score": 92,
+      "why": "runnable snippets for H1, H3, H4, H5 and the copy-verbatim _unconditional template (94-107); every hazard ends with 'Encountered: session N'"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 75,
+    "sub": {
+     "stakes": {
+      "score": 70,
+      "why": "'~200 s per attempt' (161), '30 LOC over ℂ after weeks of friction' (173-174), 'three deploys of the regex' (265)"
+     },
+     "would_reread": {
+      "score": 80,
+      "why": "an agent hitting Complex.I arithmetic, ambiguous mul_smul, or a silent bash exit comes straight back"
+     }
+    }
+   },
+   "summary": "The best teaching format in the shard — symptom / wrong reflex / root cause / working pattern / where met — with one mis-explained 'why' (pattern 2) and one renamed path.",
+   "justification": "Short, structured, each entry earning its place by a stated cost (~200 s rebuilds, 'weeks of friction', three deploys). Defects: pattern 6 cites InformationThermodynamics/Triangle.lean (l.54), renamed to ThermoTriangle.lean in commit e328d8719; l.86's MassGapFromLattice.lean companion cannot be confirmed by name; pattern 2 (17-23) credits `rfl` between sorry'd proofs to 'Lean 4's sorry is canonical' when the reason is Prop proof irrelevance, and uses `integralBounded` (the s803/s804 defect) as its example. horizontalLift_exists_unconditional and ImpossibilityTriangle.lean exist as claimed."
+  },
+  "docs/RIGOR-DETECTORS.md": {
+   "persona": "the project's own agent reader (fresh Claude session at session start, ~200k-token contract)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 75,
+    "sub": {
+     "orientation_first": {
+      "score": 80,
+      "why": "header (3-8) and the blind-spot table (22-32) tell an agent in 30 lines what these detectors see that the honest-count four cannot"
+     },
+     "navigability": {
+      "score": 70,
+      "why": "clean structure through l.341, then additions appended 845 → 859 → 849; 'nine' (title, l.41) vs 'runs all eleven' (l.320)"
+     }
+    }
+   },
+   "educational": {
+    "score": 92,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 92,
+      "why": "'sorry-free and project-axiom-free is not the same as kernel-checked' (185-186); 'distribution of approach margins, not its pass count' (244-245); 'a fixture that never reaches a branch does not validate it' (322); 'planted mutation, not a coverage number' (331-332)"
+     },
+     "example_present": {
+      "score": 92,
+      "why": "four Quantity probes (93-98), three-line Qty fix (226-230), implemented_by lines (172-175, verified live), proton_charge_radius 10x error bar (156-158)"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 84,
+    "sub": {
+     "stakes": {
+      "score": 90,
+      "why": "'Neither sentence was true' (103); 'no theorem, lemma, or @[csimp] anywhere establishing that the two agree' (181-182) for 94 native_decide sites; Observable with 55 binder sites and no named producer (366-368)"
+     },
+     "would_reread": {
+      "score": 78,
+      "why": "the Calibration section (252-295) is the only place that says which numbers to trust and by how much"
+     }
+    }
+   },
+   "summary": "The most consequential doc in the shard — the flagship It-from-Bit result rests on an implemented_by swap with no agreement theorem — under a title that says 'nine' and a body grown to eleven-plus in non-chronological order.",
+   "justification": "Every spot-checked claim held: Quantity is a structure (Units.lean:421); implemented_by bfRunImplFast still at Interpreter.lean:459-460 with no theorem or csimp relating the two; PolymerType still has no instance; all ten Make targets and five scripts exist. Its honesty about its own instruments ('orphan-premise is the weakest ... 0 of 5 actionable', 275-280) is the transferable lesson. Accretion holds legibility down: 'nine' at the top, 'all eleven' at l.320, sections ordered 845 → 859 → 849."
+  },
+  "docs/TRIANGLE-PATTERN.md": {
+   "persona": "the project's own agent reader (fresh Claude session at session start, ~200k-token contract)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 85,
+    "sub": {
+     "orientation_first": {
+      "score": 90,
+      "why": "blockquote (3-10) and TL;DR (12-27) define a Triangle and its four shipped artefacts before any history"
+     },
+     "navigability": {
+      "score": 80,
+      "why": "each section findable; stale path at ll.37,51,215; 'four families' (25,49-54) vs CLAUDE.md's three"
+     }
+    }
+   },
+   "educational": {
+    "score": 84,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 90,
+      "why": "criterion 2 'three measurements of the same phenomenon ... make a meta-analysis' (72-76); criterion 4 stability under restatement (85-89); '(4) and (5) are discovered post-hoc by trying to break the pattern' (97-98)"
+     },
+     "example_present": {
+      "score": 78,
+      "why": "instances table (49-54) and Tetrahedron role-distinction table (141-145); the Lean template is only cross-referenced (PROOF-PATTERNS §6)"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 67,
+    "sub": {
+     "stakes": {
+      "score": 72,
+      "why": "'The first Triangle was not designed' (31); the s469 reversal that criterion 3 'had been implicitly read as a number' (129-131); open question 2 (N-gons)"
+     },
+     "would_reread": {
+      "score": 62,
+      "why": "needed once when extracting a new family; 'four Wightman axioms' (l.194) is a small trust cost"
+     }
+    }
+   },
+   "summary": "Clear research memo whose five 'what counts' criteria are a reusable pattern-vs-coincidence test, with a renamed file path in three places and a family count CLAUDE.md has not caught up with.",
+   "justification": "Cheap (~2.9k tokens) and its criteria section gives a falsifiable test no other doc in the shard offers. InformationThermodynamics/Triangle.lean (ll.37,51,215) was renamed to ThermoTriangle.lean (commit e328d8719) — shared with PROOF-PATTERNS.md and contradicted by CLAUDE.md, which names ThermoTriangle.lean; the doc's four families vs CLAUDE.md's 'three Triangle families ... 3 x 2 matrix' is CLAUDE.md's staleness, but the agent pays for the disagreement either way; l.194 'the four Wightman axioms' vs the project's seven."
+  },
+  "docs/WORKFLOW-MAP.md": {
+   "persona": "the project's own agent reader (fresh Claude session at session start, ~200k-token contract)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 75,
+    "sub": {
+     "orientation_first": {
+      "score": 88,
+      "why": "ll.3-9 state the purpose ('replace the rebuild-this-mental-model ... tax'); the lifecycle diagram (13-42) is the first content"
+     },
+     "navigability": {
+      "score": 62,
+      "why": "all five line references are wrong; both script line counts are 50-85% under; l.266 re-lists retired stop signals the same page corrected at 200-209; l.257 conflates 47 targets with '22 dims'"
+     }
+    }
+   },
+   "educational": {
+    "score": 75,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 72,
+      "why": "three-wave integrity fan-out (63-71); 'Compose briefing ← SINGLE POINT OF FAILURE' (82); 'Never edit CLAUDE.md auto-section by hand' (268)"
+     },
+     "example_present": {
+      "score": 78,
+      "why": "step listings, 'Where outputs land' table (223-240) and Gates table are concrete; referents exist"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 60,
+    "sub": {
+     "stakes": {
+      "score": 55,
+      "why": "'Prevents the 237/245-style counter inflation' (104) is the one named incident"
+     },
+     "would_reread": {
+      "score": 65,
+      "why": "the outputs table is what an agent greps for when asking who writes .regime.json"
+     }
+    }
+   },
+   "summary": "Exactly the one-page lifecycle map a fresh session needs, whose line numbers, script sizes, and closing 'Quick mental model' have all drifted from the scripts they describe.",
+   "justification": "Design is right — diagram first, then phases, then where outputs land — and short. Maintenance is not: phantom-session guard 'start-session.sh:47–65' is at 76+, warm-start ':103' is at 25, effort audit '472–502' is at ~693-704, phantom-stub '797–822' is at 1362; 'Roughly 780 lines' is 1174 and 'Roughly 1022' is 1891; and l.266 'Stop signals = budget, regime=LAND, regime error' contradicts ll.200-209 and the Gates table. All referents exist (smoke-session-svg.py, update-claude-context.sh, make compliance, regime_land_informational at session-loop.sh:197). An agent that memorises the last section leaves with the wrong loop-stop rule."
+  },
+  "docs/BRIEFING-SYSTEM.md": {
+   "persona": "the project's own agent reader (fresh Claude session at session start, ~200k-token contract)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 64,
+    "sub": {
+     "orientation_first": {
+      "score": 70,
+      "why": "ll.3-6 say what it documents; ll.16-20 state the load-bearing rule ('the first 10KB ... contains the entire strategic load-bearing signal'); then ll.22-183 are changelogs before Architecture (185) and Section ordering (202)"
+     },
+     "navigability": {
+      "score": 58,
+      "why": "shard's highest insider density (18.3); l.204 '60 sections' vs l.293/l.490 '58' (manifest: 60) beside l.295's boast of reconciling stale '56's; ll.53-54 'stop-reason regime_land' retired at s397, corrected only at l.500"
+     }
+    }
+   },
+   "educational": {
+    "score": 83,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 85,
+      "why": "'instruments that were never wrong, just never connected' (117-118); 'one caught contradiction is worth more than smooth prose' (173-174); 'confident fluff must not cache' (177); 'keying on it would re-spend' (398-399); 'add a new check rather than relying on review' (532-535)"
+     },
+     "example_present": {
+      "score": 82,
+      "why": "single-section test command (477-483), manifest one-liner (214-215), Extending recipe with the da39a3ee empty-SHA1 tell (473)"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 70,
+    "sub": {
+     "stakes": {
+      "score": 80,
+      "why": "the $0.50 budget cap 'silently failing since 2026-04-25 and serving stale' (91-93); '~$0.75/call of pure scaffolding overhead' (160-161); a banner grep that 'never fired since s469' (146-148); diff_prev({}) dead code since s267 (137-139)"
+     },
+     "would_reread": {
+      "score": 60,
+      "why": "mandatory before touching the composer; otherwise a map of what the agent just read"
+     }
+    }
+   },
+   "summary": "Reference for the artifact an agent reads first each session; design principle up front, three changelogs before the architecture, and a section count that disagrees with itself (60 at l.204, 58 at ll.293/490; manifest: 60).",
+   "justification": "Explains the artifact the agent is handed first, and its 'Why v2' principle (ll.16-20) belongs at the top. But it is organised as a changelog — 160 lines of s308/s576/s711 fix narratives precede the architecture — and the two live facts an agent would act on appear twice: section count (60 vs 58; .briefing-section-manifest.json has 60) and loop stop reason (ll.53-54 'regime_land', retired s397, 0 hits in session-loop.sh; corrected only at l.500). The changelogs are honest and specific, which keeps the other axes high."
+  },
+  "docs/QUANTUM-GRAVITY-ROADMAP.md": {
+   "persona": "the project's own agent reader (fresh Claude session at session start, ~200k-token contract)",
+   "secondary_persona_delta": null,
+   "status": "rated",
+   "legibility": {
+    "score": 90,
+    "sub": {
+     "orientation_first": {
+      "score": 95,
+      "why": "header says 'Reference-only (load when topical)'; §0 (ll.9-21) answers the standing question in its first word and scopes what the repo actually has"
+     },
+     "navigability": {
+      "score": 85,
+      "why": "numbered §0-§5 with per-pillar and per-channel tables; §5 disclaimer mirrors AWARENESS §4; minor drift at l.72 ('this session' = s613) and l.33 (6 sorry → 2)"
+     }
+    }
+   },
+   "educational": {
+    "score": 90,
+    "sub": {
+     "teaches_transferable_rule": {
+      "score": 90,
+      "why": "'pins any contested inference in the type signatures of theorems, never in prose' (114-115); 'a constraint, not a detection' (138); 'Formalizing a proposed test is not performing it' (170); 'constrain but do not select' (93)"
+     },
+     "example_present": {
+      "score": 90,
+      "why": "#print axioms = [propext, Classical.choice, Quot.sound] for gravity_is_equation_of_state (74-75); BMV numbers (118-120); four caveat theorems (128-130, 156-157) all exist"
+     }
+    }
+   },
+   "interestingness": {
+    "score": 72,
+    "sub": {
+     "stakes": {
+      "score": 85,
+      "why": "'no quantum-gravity-scale effect has ever been measured by anyone' (12-13); the 2025 Nature result that classical gravity also entangles, 'breaking the LOCC premise', encoded as a theorem (125-130); Steinhauer analog caveat (153-157)"
+     },
+     "would_reread": {
+      "score": 60,
+      "why": "reference-only by its own header; an agent in Validation/QuantumGravity would return for §4"
+     }
+    }
+   },
+   "summary": "(anchor) The most honestly oriented doc in the shard — '§0 The one-line answer: No.' — with every named theorem, file, and axiom count verified live except one stale sorry count and a 'this session' that means s613.",
+   "justification": "The claim is stated first and negatively, every positive statement carries a named Lean anchor, and the anchors resolve: 10/10 files, 7/7 declarations (naive_gie_witness_refuted_by_semiclassical, bmv_witness_requires_locc, analog_hawking_requires_bridge_to_spacetime, analog_does_not_prove_spacetime_hawking, gravity_is_equation_of_state, null_determines_tensor, jacobson_einstein_from_thermodynamics), 3/3 axiom counts, the FRONTIER-RESEARCH.md quote (l.43) verbatim, VerlindeEntropicGravityHolds.placeholder still the one axiom (JacobsonDerivation.lean:733). Only drift: SpinNetwork '6 sorry' (l.33) is now 2; 'reached this session' (l.72) means s613. Secondary persona Mischa ~+10 interestingness, under threshold."
+  }
+ }
+}

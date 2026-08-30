@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-27T03:55:59.890376+00:00",
+  "generated": "2026-08-30T21:17:30.690061+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -72,7 +72,7 @@
     {
       "name": "born_probability_consistent_with_QM",
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
-      "line": 331,
+      "line": 385,
       "unused": [
         "h\u03c6"
       ],
@@ -96,7 +96,7 @@
     {
       "name": "cpt_translation_inner_product",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1749,
+      "line": 1772,
       "unused": [
         "hv"
       ],
@@ -744,6 +744,18 @@
       "proof_preview": "by   refine o.summable_complex_smul (Complex.I * (s : \u2102)) ?_   rwa [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]"
     },
     {
+      "name": "HO_spacing_ratio_one",
+      "file": "PhysProof/Validation/COVibrationTest.lean",
+      "line": 146,
+      "unused": [
+        "h\u03c9"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold HO_level   push_cast   field_simp   norm_num"
+    },
+    {
       "name": "InformationMassGap.correlationBound_decreasing",
       "file": "PhysProof/Bridge/QuantumInfoBridge.lean",
       "line": 225,
@@ -1226,7 +1238,7 @@
     {
       "name": "gravitonDispersion_lt_one",
       "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
-      "line": 253,
+      "line": 254,
       "unused": [
         "hE"
       ],
@@ -1898,7 +1910,7 @@
     {
       "name": "weinbergAngle_at_GUT",
       "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
-      "line": 315,
+      "line": 323,
       "unused": [
         "h\u03b1"
       ],
@@ -1933,10 +1945,10 @@
     }
   ],
   "stats": {
-    "total_findings": 156,
+    "total_findings": 157,
     "findings_with_3plus": 12,
     "high_confidence": 14,
-    "low_confidence": 142,
+    "low_confidence": 143,
     "high_confidence_3plus": 3
   }
 }

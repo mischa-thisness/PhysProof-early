@@ -283,7 +283,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-26T21:56:13-06:00 -->
+<!-- Last updated: 2026-08-30T15:17:44-06:00 -->
 
 ## Current Project State
 
@@ -316,16 +316,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       888 sessions
+       889 sessions
 
 ### Next Priority
-1. **road-001 U3a** — the integralBounded statement audit + first
-   carrier, using `make statement-audit` (the session's own R2 tool);
-   split per the road note before touching the def level.
-2. **road-002 U6 preparation** — the edge factors need a second-order
-   exp expansion; U3's brick is the consumer-side algebra. When U6
-   lands, read pexp-888-01 (the audit-dichotomy downstream class).
-3. **road-003 U4b** only after the rectangular-loop geometry exists;
-   the `β > 0` positivity route is written in the unit.
-4. **D6 pilot** (4.32.2 bump) when a session wants housekeeping; the
+1. **Mischa's per-item pass on `META/lei-package-2026-08-29.md`**
+   (`prop-2026-08-30-001`). A14 — the always-load contract — is the
+   load-bearing item; the s887 package precedent is one decision session.
+2. **LEI-B** (`prop-2026-08-30-002`) executes next session under the s837
+   blanket in package order A1, A16, A15, A13, A12, the three report-only
+   linters, `lift-module-header.py` written and self-tested but not applied,
+   the render-audit plumbing — each recorded in journal and live feed.
+3. **Follow-ups deferred by design:** the `s_lei()` briefing section, the
 - …(truncated — see latest journal)

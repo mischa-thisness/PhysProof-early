@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-26T19:44:33.528665",
+  "generated": "2026-08-30T15:06:30.477673",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,10 +7,10 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 389,
+    "files_audited": 405,
     "files_with_findings": 8,
-    "files_clean": 381,
-    "integrity_avg": 96
+    "files_clean": 397,
+    "integrity_avg": 97
   },
   "findings": [
     {
@@ -280,6 +280,16 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean",
+      "id": "unitary_group_compact",
+      "label": "Compactness of U(n) and SU(n)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
     },
     {
       "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
@@ -1965,6 +1975,16 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/DerivativeExtraction.lean",
+      "id": "derivative_extraction",
+      "label": "The derivative extraction from the first-order term",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
       "id": "exterior_derivative",
       "label": "d\u03c9 Exterior Derivative (discrete-index prototype)",
@@ -2048,6 +2068,16 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean",
+      "id": "planar_connection_c1",
+      "label": "The C1 planar connection and the field strength F",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
       "id": "principal_bundle",
       "label": "Principal G-Bundles",
@@ -2058,6 +2088,16 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderExpansion.lean",
+      "id": "second_order_expansion",
+      "label": "The exact non-commutative second-order product expansion",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
       "id": "unitary_bundle_lift",
       "label": "Unitary Bundle Lift (non-abelian, U(n))",
@@ -2066,6 +2106,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-08-17"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLiftStatementAudit.lean",
+      "id": "unitarybundlelift_statement_audit_unitarybundlelift",
+      "label": "The \u2212\u03b5\u00b2\u00b7F identification, statement-audited",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
     },
     {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
@@ -2111,6 +2161,16 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Mathlib/MatrixMeasurableSpace.lean",
+      "id": "matrix_measurable_space",
+      "label": "Borel measurable structure on complex matrices",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
     },
     {
       "file": "PhysProof/Mathlib/PermanentPosSemidef.lean",
@@ -2553,6 +2613,16 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
+      "id": "haar_point_expectation",
+      "label": "The Haar-point plaquette expectation vanishes (center trick)",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
       "id": "lattice",
       "label": "Lattice Gauge Theory",
@@ -2599,6 +2669,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-08-19"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean",
+      "id": "plaquette_expectation",
+      "label": "The plaquette expectation against the Wilson-Gibbs measure",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
@@ -2668,6 +2748,26 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-21"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
+      "id": "wilson_configuration",
+      "label": "The Wilson configuration space with product Haar",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "id": "wilson_gibbs_measure",
+      "label": "The Wilson-Gibbs measure, constructed",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-26"
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -2878,7 +2978,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-26"
+      "auditDate": "2026-08-30"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -2991,7 +3091,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-26"
+      "auditDate": "2026-08-30"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -3052,6 +3152,15 @@
       "file": "PhysProof/Validation/AwarenessTest.lean",
       "id": "awareness_test",
       "label": "AWARENESS Witness \u2014 Self-Measurements",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/COVibrationTest.lean",
+      "id": "co_vibration_test",
+      "label": "CO Vibrational Spacing \u2014 the harmonic oscillator's honest miss",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -3196,6 +3305,15 @@
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
       "id": "cyclic_universe_test",
       "label": "Quantum Cyclic Universe Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "id": "gw250114_ringdown_test",
+      "label": "GW250114 Black-Hole Spectroscopy \u2014 Kerr deviations consistent with zero",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -3381,6 +3499,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+      "id": "cpt_test",
+      "label": "CPT Invariance \u2014 three null tests across matter and antimatter",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
       "id": "cp_violation_test",
       "label": "CP Violation & CKM Matrix",
@@ -3428,6 +3555,15 @@
       "id": "higgs_test",
       "label": "Higgs Boson Mass Validation",
       "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "id": "hydrogen_spectrum_test",
+      "label": "Hydrogen Spectrum \u2014 Computable Bohr Ladder vs NIST Lines",
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -3686,6 +3822,15 @@
       "auditDate": "2026-08-14"
     },
     {
+      "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+      "id": "sorkin_three_slit_test",
+      "label": "Sorkin Three-Slit Parameter \u2014 No Third-Order Interference",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
       "id": "super_dense_coding_test",
       "label": "Superdense Coding \u2014 Channel Capacity Beyond the Classical Limit",
@@ -3699,6 +3844,15 @@
       "id": "teleportation_test",
       "label": "Quantum Teleportation Validation",
       "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
+      "id": "quantum_speed_limit_datum_test",
+      "label": "Margolus-Levitin Falsifier Chain \u2014 the axiom made refutable in form",
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0

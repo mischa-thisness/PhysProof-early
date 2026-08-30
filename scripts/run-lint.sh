@@ -75,10 +75,15 @@ if [ -n "$FOUND_LINE" ]; then
     echo ""
 fi
 
-# Show full output (truncated for very large outputs)
+# Show full output (truncated for very large outputs).
+# The `| head -200` closes the pipe after 200 lines; when $LINT_OUT
+# overflows the pipe buffer, echo takes SIGPIPE (141) and pipefail+set -e
+# killed the whole script — a timing race that hit 2 of 4 `make lint`
+# runs at s889 and was misattributed to the Makefile's lake invocation.
+# Same class as the grep -c footgun above: swallow with `|| true`.
 LINE_COUNT=$(echo "$LINT_OUT" | wc -l)
 if [ "$LINE_COUNT" -gt 200 ]; then
-    echo "$LINT_OUT" | head -200
+    echo "$LINT_OUT" | head -200 || true
     echo ""
     echo "  ... ($((LINE_COUNT - 200)) more lines — run \`lake env lean <tmpfile>\` for full output)"
 else

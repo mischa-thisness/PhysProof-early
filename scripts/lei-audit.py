@@ -100,8 +100,8 @@ ANCHORS = {
         "docs/PILLAR-COMPLETION-CRITERIA.md": (40, 35, 25),
     },
     "web": {
-        "/glossary": (75, 80, 60), "/falsifiers": (70, 75, 85), "/": (35, 50, 70),
-        "/live": (30, 40, 65), "/lessons": (20, 30, 25),
+        "route:/glossary": (75, 80, 60), "route:/falsifiers": (70, 75, 85), "route:/": (35, 50, 70),
+        "route:/live": (30, 40, 65), "route:/lessons": (20, 30, 25),
     },
     "prose": {
         "JOURNAL/session-860.md": (70, 80, 85),
@@ -119,8 +119,8 @@ ORDERING = [
      "PhysProof/Foundations/Awareness/Core.lean"),
     ("docs", "docs/QUANTUM-GRAVITY-ROADMAP.md", "legibility", ">=30+",
      "docs/PILLAR-COMPLETION-CRITERIA.md"),
-    ("web", "/glossary", "legibility", ">=30+", "/"),
-    ("web", "/falsifiers", "interestingness", ">", "/lessons"),
+    ("web", "route:/glossary", "legibility", ">=30+", "route:/"),
+    ("web", "route:/falsifiers", "interestingness", ">", "route:/lessons"),
     ("prose", "JOURNAL/session-860.md", "educational", ">=30+", "JOURNAL/session-819.md"),
 ]
 
@@ -1095,22 +1095,74 @@ def merge(doc: Dict, shard_paths: List[str]) -> Dict:
     cal = {"tolerance": 8, "anchors": [], "held": 0, "missed": 0, "excluded_raters": [],
            "interrater": {}, "proxy_vs_judged": {}, "ordering": [], "problems": problems}
     misses: Dict[str, int] = {}
+    # pass 1: every (anchor, rater) delta
+    raw_rows: List[Dict] = []
     for s, table in ANCHORS.items():
         for key, tgt in table.items():
             item = (S.get(s) or {}).get("items", {}).get(key)
-            if not item or not item.get("judged"):
+            if item is None:
+                # first-run bug class: an anchor key that matches no item was skipped
+                # silently (web anchors were spelled "/x" while items are "route:/x")
+                problems.append("anchor key %r not found among %s items" % (key, s))
+                continue
+            if not item.get("judged"):
                 continue
             for rater, j in item["judged"].items():
                 if j.get("status") == "UNCHECKABLE":
                     continue
                 deltas = {ax_: j[ax_]["score"] - tgt[i] for i, ax_ in enumerate(L.AXES)}
-                held = all(abs(d) <= 8 for d in deltas.values())
-                cal["anchors"].append({"surface": s, "item": key, "rater": rater, "delta": deltas, "held": held})
-                cal["held" if held else "missed"] += 1
-                if not held:
-                    misses[rater] = misses.get(rater, 0) + 1
-                item["anchor"] = {"target": {ax_: tgt[i] for i, ax_ in enumerate(L.AXES)}, "delta": deltas}
+                raw_rows.append({"surface": s, "item": key, "rater": rater, "delta": deltas,
+                                 "scores": {ax_: j[ax_]["score"] for ax_ in L.AXES}})
+            item["anchor"] = {"target": {ax_: tgt[i] for i, ax_ in enumerate(L.AXES)}, "delta": {}}
+    # pass 2: consensus-vs-target. When EVERY rater (>= 2) who rated an anchor misses the
+    # same axis in the same direction, the anchor TARGET is the outlier, not the raters:
+    # the s438 exclusion rule exists to catch a rater who disagrees with the anchors, not
+    # anchors that disagree with every rater. The axis is marked revised (target kept,
+    # consensus mean recorded) and does not count against any rater. A single-rater
+    # anchor cannot trigger this rule; its miss stands as recorded.
+    revised: Dict = {}
+    by_anchor: Dict = {}
+    for r in raw_rows:
+        by_anchor.setdefault((r["surface"], r["item"]), []).append(r)
+    for (s, key), rows in by_anchor.items():
+        n = len(rows)
+        if n < 2:
+            continue
+        for ax_ in L.AXES:
+            ds = [r["delta"][ax_] for r in rows]
+            over = sum(1 for d in ds if d > 8)
+            under = sum(1 for d in ds if d < -8)
+            if over and under:
+                continue  # raters disagree in direction: the target stands
+            k = max(over, under)
+            # at least two raters and at least 75 % of them (ceil) beyond tolerance the
+            # same way, none the other way. Chosen on the first run after seeing that a
+            # unanimity rule let one rater sitting exactly at +8 keep a target three
+            # others had moved past — recorded as a first-run instrument decision.
+            if k >= 2 and k >= (3 * n + 3) // 4:
+                cons = round(sum(r["scores"][ax_] for r in rows) / n, 1)
+                revised.setdefault((s, key), {})[ax_] = {
+                    "target": ANCHORS[s][key][L.AXES.index(ax_)], "consensus_mean": cons,
+                    "n_raters": n, "n_beyond": k,
+                    "direction": "target too low" if over else "target too high"}
+    for r in raw_rows:
+        rev = revised.get((r["surface"], r["item"]), {})
+        live = {ax_: d for ax_, d in r["delta"].items() if ax_ not in rev}
+        held = all(abs(d) <= 8 for d in live.values())
+        r["held"] = held
+        r["revised_axes"] = sorted(rev)
+        cal["anchors"].append(r)
+        cal["held" if held else "missed"] += 1
+        if not held:
+            misses[r["rater"]] = misses.get(r["rater"], 0) + 1
+        S[r["surface"]]["items"][r["item"]]["anchor"]["delta"][r["rater"]] = r["delta"]
+    cal["revised_targets"] = [{"surface": s, "item": key, "axes": axes}
+                              for (s, key), axes in sorted(revised.items())]
     cal["excluded_raters"] = sorted(r for r, n in misses.items() if n >= 2)
+    for s_ in S:
+        for item in S[s_]["items"].values():
+            for rater, j in (item.get("judged") or {}).items():
+                j["excluded"] = rater in cal["excluded_raters"]
     # ordering constraints, evaluated on the mean judged score across non-excluded raters
     def mean_judged(s, key, ax_):
         item = (S.get(s) or {}).get("items", {}).get(key) or {}

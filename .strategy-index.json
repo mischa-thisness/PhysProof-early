@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-26T21:55:16.122515",
+  "generated": "2026-08-30T15:16:44.968535",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -37397,6 +37397,74 @@
       "sorry_refs": [
         "2 \u2022 (pairs) = \u2026"
       ]
+    },
+    {
+      "description": "*The first run measured the detector* (memory `new_detector_first_run`),",
+      "session": 889,
+      "heading": "What worked",
+      "sorry_refs": [
+        "new_detector_first_run"
+      ]
+    },
+    {
+      "description": "*Mutation-proved fixtures* (pexp-861-01 standard): the self-test fails when",
+      "session": 889,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Reading every hit class before recording.* The exposition reversal, the",
+      "session": 889,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Two-seat coordination.* A live peer seat (`physproof-validation-axioms`)",
+      "session": 889,
+      "heading": "What worked",
+      "sorry_refs": [
+        "physproof-validation-axioms"
+      ]
+    },
+    {
+      "description": "The first full run crashed at the last line (a `None` key under",
+      "session": 889,
+      "heading": "What worked",
+      "sorry_refs": [
+        "None"
+      ]
+    },
+    {
+      "description": "Reproducibility is a per-surface claim, not a whole-file one: the feed",
+      "session": 889,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "The planning-stage package text carried the 1/399 headline into three",
+      "session": 889,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What the instrument forced precise.** \"Legible\" split into two",
+      "session": 889,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What was surprising.** The house's own honesty valve has almost no mass",
+      "session": 889,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Where interesting and legible are inversely placed.** `PVMIntegration.lean`",
+      "session": 889,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "PVMIntegration.lean"
+      ]
     }
   ],
   "successful_strategies": [
@@ -41316,6 +41384,76 @@
       "type": "pattern",
       "context": "optional-section-guard-pair",
       "description": "An optional PATL node section needs the SAME guard in two places \u2014 the roundtrip test's every-node-section-has-N-rows loop and check_invariants' node-section loop \u2014 or the first optional section breaks both gates; the guard is (required or present), and the fixture must carry both an EMP-bearing and"
+    },
+    {
+      "type": "strategy",
+      "context": "session_889",
+      "description": "session 889: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "validation-plan-session-A",
+      "description": "Plan: 26 kernel-checked Measurement records were invisible to the benchmark JSON because their files lacked @experiment YAML (the extractor only sees YAML, never Lean), plus 3 more in Computable/HydrogenSpectrum.lean outside the Validation glob; a 10x-inflated proton-radius error bar (0.0064 vs CODA"
+    },
+    {
+      "type": "strategy",
+      "context": "session_889",
+      "description": "session 889: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "lei-audit",
+      "description": "Session 889 is a Mischa-directed audit, not the ranked objective: build a report-only instrument that measures legibility, educational value and interestingness across all six reading surfaces (Lean, docs, dashboard, papers, journals/heartbeats/feed, SVG), then rate an anchored sample with persona-h"
+    },
+    {
+      "type": "discovery",
+      "context": "lei-audit-first-run",
+      "description": "The LEI instrument's first run measured the instrument, as the house rule predicts: five detector bugs found by reading every hit before recording a number \u2014 a word counter that ignored digit-bearing tokens (so a wall of s### ids scored as perfect legibility), a fixture that did not isolate the bran"
+    },
+    {
+      "type": "discovery",
+      "context": "neutrino_mass_katrin",
+      "description": "Citation graft caught while fixing a journal name: NeutrinoTest.neutrino_mass_katrin (0.45 eV, 90% CL) carried DOI 10.1038/s41567-024-02436-w \u2014 which resolves to the IceCube collaboration search for quantum-gravity decoherence with atmospheric neutrinos (Nat. Phys. 20, 913 (2024)), not to any KATRIN"
+    },
+    {
+      "type": "discovery",
+      "context": "Validation/ParticlePhysics/HydrogenSpectrumTest",
+      "description": "At a fine-structure-sized tolerance (3e-5, just above \u03b1\u00b2/2) the reduced-mass Bohr model passes all three NIST data (Lyman margin 9.8\u03c3, Balmer 2.5\u03c3, ionization by construction) while the infinite-mass Bohr model fails all three at the SAME tolerance (309\u03c3, 116\u03c3, eighteen tolerances). Flip test C \u2014 mo"
+    },
+    {
+      "type": "pattern",
+      "context": "Validation/ParticlePhysics/HydrogenSpectrumTest",
+      "description": "Band-lock idiom for asserted bands, used six times: prove (literal band \u2282 prediction\u00b7(1\u00b1tol)) \u2227 (prediction \u2208 literal band). The first conjunct stops a band from quietly exceeding its stated tolerance; the second stops it from missing its own prediction. Both are norm_num over \u211a; the bound-widening "
+    },
+    {
+      "type": "strategy",
+      "context": "session-b-validation",
+      "description": "Session B of the validation-research plan begins: seven items \u2014 GW250114 Kerr two-mode consistency, the Sorkin three-slit identity brick, the gauge-coupling lock that turns the alpha2 drift into a build break, the SUSY-SU(5) refutation, BASE/ALPHA/CPLEAR CPT, the CO anharmonicity honest miss, and th"
+    },
+    {
+      "type": "discovery",
+      "context": "close-out gate catch: doc-stale flagged RIGOR-DETECTORS.md '(4 of 5 genuine)' as a stale done-count citation \u2014 a scanner",
+      "description": "--plg"
+    },
+    {
+      "type": "discovery",
+      "context": "session-b-recon",
+      "description": "Recon fleet (12 agents, 991k tokens) returned before any Lean was drafted: GW250114 delta-f/delta-tau 220 are pSEOBNR full-IMR numbers and the mass/spin consistency pair is the inspiral-vs-postmerger test, not two-mode Kerr \u2014 three docstring misattributions prevented; the planned X3 parametric exclu"
+    },
+    {
+      "type": "strategy",
+      "context": "session-b-implement",
+      "description": "Six worktree implementation agents dispatched in parallel, one per Session B item, each pipelined into an adversarial reviewer that recomputes every inequality in exact rationals before the merge gate: GW250114 ringdown nulls, the Sorkin brick plus Kauten/Sinha, the gauge-coupling ratchet lock with "
+    },
+    {
+      "type": "discovery",
+      "context": "plan-statement-bugs",
+      "description": "Two false statements caught by re-deriving the plan arithmetic in exact rationals before writing Lean: the proposed proton-decay exclusion region capped at 1.4e15 GeV is FALSE against the Super-K kaon floor \u2014 at that cap the curve sits three times ABOVE the limit, and the honest cap is 1.06e15 with "
+    },
+    {
+      "type": "discovery",
+      "context": "the close-out gate would have eaten its own session's output: a five-lane read-only audit of the shared tree found that",
+      "description": "--plg"
     }
   ],
   "effectiveness": [
@@ -46649,10 +46787,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5102,
+    "journal_insights": 5112,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 14,
+    "activity_events": 28,
     "effectiveness_scored": 348
   },
   "by_module": {

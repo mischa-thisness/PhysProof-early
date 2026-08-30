@@ -1,11 +1,13 @@
 {
-  "generated": "2026-08-17T23:18:00.993233+00:00",
+  "generated": "2026-08-30T20:01:14.711433+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
       "genuine": 100.0,
       "specified": 30.0,
-      "vacuous": 0.0
+      "vacuous": 0.0,
+      "warrant_empty": 0.0,
+      "inhabitation_only": 0.0
     },
     "axiom_level_weights": {
       "0": 1.0,
@@ -2155,9 +2157,9 @@
       "name": "cauchySeq_stepApprox_measurable",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "warrant_empty",
+      "base": 0.0,
+      "base_reason": "proof_kind=warrant_empty",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -2166,17 +2168,17 @@
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 0.0,
+      "dominant_factor": "base(proof_kind=warrant_empty)",
       "cross_reports": []
     },
     {
       "name": "stepApprox_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "warrant_empty",
+      "base": 0.0,
+      "base_reason": "proof_kind=warrant_empty",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -2185,17 +2187,17 @@
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 0.0,
+      "dominant_factor": "base(proof_kind=warrant_empty)",
       "cross_reports": []
     },
     {
       "name": "integralBounded",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "warrant_empty",
+      "base": 0.0,
+      "base_reason": "proof_kind=warrant_empty",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -2204,17 +2206,17 @@
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 0.0,
+      "dominant_factor": "base(proof_kind=warrant_empty)",
       "cross_reports": []
     },
     {
       "name": "integralBounded_comp",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "warrant_empty",
+      "base": 0.0,
+      "base_reason": "proof_kind=warrant_empty",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -2223,17 +2225,17 @@
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 0.0,
+      "dominant_factor": "base(proof_kind=warrant_empty)",
       "cross_reports": []
     },
     {
       "name": "integralBounded_adjoint",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "warrant_empty",
+      "base": 0.0,
+      "base_reason": "proof_kind=warrant_empty",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -2242,17 +2244,17 @@
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 0.0,
+      "dominant_factor": "base(proof_kind=warrant_empty)",
       "cross_reports": []
     },
     {
       "name": "integralBounded_indicatorBdd_in_domain",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "warrant_empty",
+      "base": 0.0,
+      "base_reason": "proof_kind=warrant_empty",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -2261,8 +2263,8 @@
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 0.0,
+      "dominant_factor": "base(proof_kind=warrant_empty)",
       "cross_reports": []
     },
     {
@@ -2494,9 +2496,9 @@
       "name": "ib_indep",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "warrant_empty",
+      "base": 0.0,
+      "base_reason": "proof_kind=warrant_empty",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -2510,8 +2512,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 5.0,
+      "dominant_factor": "base(proof_kind=warrant_empty)",
       "cross_reports": []
     },
     {
@@ -2542,9 +2544,9 @@
       "name": "integralBounded_inner_diag_eq_integral",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "warrant_empty",
+      "base": 0.0,
+      "base_reason": "proof_kind=warrant_empty",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -2553,17 +2555,17 @@
         }
       ],
       "bonus": [],
-      "score": 60.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 0.0,
+      "dominant_factor": "base(proof_kind=warrant_empty)",
       "cross_reports": []
     },
     {
       "name": "norm_integralBounded_le",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "warrant_empty",
+      "base": 0.0,
+      "base_reason": "proof_kind=warrant_empty",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -2577,8 +2579,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 5.0,
+      "dominant_factor": "base(proof_kind=warrant_empty)",
       "cross_reports": []
     },
     {
@@ -2628,9 +2630,9 @@
       "name": "functionalCalculus_polynomial",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "warrant_empty",
+      "base": 0.0,
+      "base_reason": "proof_kind=warrant_empty",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -2639,8 +2641,8 @@
         }
       ],
       "bonus": [],
-      "score": 60.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 0.0,
+      "dominant_factor": "base(proof_kind=warrant_empty)",
       "cross_reports": []
     },
     {
@@ -2872,9 +2874,9 @@
       "name": "spectralGenerator_extends",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "warrant_empty",
+      "base": 0.0,
+      "base_reason": "proof_kind=warrant_empty",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -2893,17 +2895,17 @@
         }
       ],
       "bonus": [],
-      "score": 37.8,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 0.0,
+      "dominant_factor": "base(proof_kind=warrant_empty)",
       "cross_reports": []
     },
     {
       "name": "spectralGenerator_restriction",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "warrant_empty",
+      "base": 0.0,
+      "base_reason": "proof_kind=warrant_empty",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -2917,17 +2919,17 @@
         }
       ],
       "bonus": [],
-      "score": 54.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 0.0,
+      "dominant_factor": "base(proof_kind=warrant_empty)",
       "cross_reports": []
     },
     {
       "name": "stones_theorem_forward",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "warrant_empty",
+      "base": 0.0,
+      "base_reason": "proof_kind=warrant_empty",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -2941,8 +2943,8 @@
         }
       ],
       "bonus": [],
-      "score": 54.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 0.0,
+      "dominant_factor": "base(proof_kind=warrant_empty)",
       "cross_reports": []
     },
     {
@@ -5420,9 +5422,9 @@
       "name": "typeCheck_rm_simulable",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "inhabitation_only",
+      "base": 0.0,
+      "base_reason": "proof_kind=inhabitation_only",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -5436,8 +5438,8 @@
           "value": 5.0
         }
       ],
-      "score": 20.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 5.0,
+      "dominant_factor": "base(proof_kind=inhabitation_only)",
       "cross_reports": []
     },
     {
@@ -5476,11 +5478,6 @@
           "name": "axiom_closure_min_level",
           "value": 0.15,
           "evidence": "closure_source=exact; weakest axiom in node closure: [open sorry in metatheory_soundness]"
-        },
-        {
-          "name": "contagion_poisoned",
-          "value": 0.5,
-          "evidence": "poisoned via sorry-def 'verdictByte' (.contagion-db)"
         }
       ],
       "bonus": [],
@@ -10657,9 +10654,9 @@
       "name": "Wightman_to_OS",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "inhabitation_only",
+      "base": 0.0,
+      "base_reason": "proof_kind=inhabitation_only",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -10668,8 +10665,8 @@
         }
       ],
       "bonus": [],
-      "score": 15.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 0.0,
+      "dominant_factor": "base(proof_kind=inhabitation_only)",
       "cross_reports": []
     },
     {
@@ -10918,9 +10915,9 @@
       "name": "yang_mills_continuum_limit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "inhabitation_only",
+      "base": 0.0,
+      "base_reason": "proof_kind=inhabitation_only",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -10934,8 +10931,8 @@
           "value": 5.0
         }
       ],
-      "score": 20.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 5.0,
+      "dominant_factor": "base(proof_kind=inhabitation_only)",
       "cross_reports": []
     },
     {
@@ -12561,9 +12558,9 @@
       "name": "timeOrderedProduct_causal_factorization_unconditional",
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "inhabitation_only",
+      "base": 0.0,
+      "base_reason": "proof_kind=inhabitation_only",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -12577,8 +12574,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 5.0,
+      "dominant_factor": "base(proof_kind=inhabitation_only)",
       "cross_reports": []
     },
     {
@@ -14957,9 +14954,9 @@
       "name": "bits_to_geometry_unconditional",
       "file": "PhysProof/Targets/PregeometryTarget.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "inhabitation_only",
+      "base": 0.0,
+      "base_reason": "proof_kind=inhabitation_only",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -14973,17 +14970,17 @@
           "value": 5.0
         }
       ],
-      "score": 20.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 5.0,
+      "dominant_factor": "base(proof_kind=inhabitation_only)",
       "cross_reports": []
     },
     {
       "name": "geometry_to_gravity_unconditional",
       "file": "PhysProof/Targets/PregeometryTarget.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "inhabitation_only",
+      "base": 0.0,
+      "base_reason": "proof_kind=inhabitation_only",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -14992,17 +14989,17 @@
         }
       ],
       "bonus": [],
-      "score": 15.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 0.0,
+      "dominant_factor": "base(proof_kind=inhabitation_only)",
       "cross_reports": []
     },
     {
       "name": "gravity_to_matter_unconditional",
       "file": "PhysProof/Targets/PregeometryTarget.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "inhabitation_only",
+      "base": 0.0,
+      "base_reason": "proof_kind=inhabitation_only",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -15011,8 +15008,8 @@
         }
       ],
       "bonus": [],
-      "score": 15.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 0.0,
+      "dominant_factor": "base(proof_kind=inhabitation_only)",
       "cross_reports": []
     },
     {
@@ -15780,78 +15777,78 @@
     "count": 714,
     "excluded_stale": 142,
     "decile_histogram": [
-      61,
-      121,
-      78,
-      10,
+      81,
+      118,
+      75,
+      9,
       102,
-      6,
-      77,
+      4,
+      72,
       12,
-      37,
+      31,
       210
     ],
-    "decile_sparkline": "\u2582\u2585\u2583 \u2584 \u2583 \u2581\u2588",
-    "mean": 53.37,
+    "decile_sparkline": "\u2583\u2584\u2583 \u2584 \u2583 \u2581\u2588",
+    "mean": 51.91,
     "median": 45.0,
-    "count_below_50": 372,
-    "done_count_below_50": 338,
+    "count_below_50": 385,
+    "done_count_below_50": 351,
     "ten_lowest": [
+      {
+        "name": "Wightman_to_OS",
+        "score": 0.0,
+        "dominant_factor": "base(proof_kind=inhabitation_only)"
+      },
+      {
+        "name": "cauchySeq_stepApprox_measurable",
+        "score": 0.0,
+        "dominant_factor": "base(proof_kind=warrant_empty)"
+      },
+      {
+        "name": "functionalCalculus_polynomial",
+        "score": 0.0,
+        "dominant_factor": "base(proof_kind=warrant_empty)"
+      },
+      {
+        "name": "geometry_to_gravity_unconditional",
+        "score": 0.0,
+        "dominant_factor": "base(proof_kind=inhabitation_only)"
+      },
       {
         "name": "gluonRep_dim",
         "score": 0.0,
         "dominant_factor": "base(proof_kind=vacuous)"
       },
       {
-        "name": "quantumDiscord_nonneg",
+        "name": "gravity_to_matter_unconditional",
         "score": 0.0,
-        "dominant_factor": "base(proof_kind=vacuous)"
+        "dominant_factor": "base(proof_kind=inhabitation_only)"
       },
       {
-        "name": "killingForm_negative_definite",
-        "score": 1.6,
-        "dominant_factor": "axiom_closure_min_level"
+        "name": "integralBounded",
+        "score": 0.0,
+        "dominant_factor": "base(proof_kind=warrant_empty)"
       },
       {
-        "name": "OS_massGap_implies_Wightman_massGap",
-        "score": 4.1,
-        "dominant_factor": "axiom_closure_min_level"
+        "name": "integralBounded_adjoint",
+        "score": 0.0,
+        "dominant_factor": "base(proof_kind=warrant_empty)"
       },
       {
-        "name": "OS_reconstruction",
-        "score": 4.1,
-        "dominant_factor": "axiom_closure_min_level"
+        "name": "integralBounded_comp",
+        "score": 0.0,
+        "dominant_factor": "base(proof_kind=warrant_empty)"
       },
       {
-        "name": "gribov_no_global_gauge",
-        "score": 4.1,
-        "dominant_factor": "axiom_closure_min_level"
-      },
-      {
-        "name": "neural_extends_bf_gap_detection",
-        "score": 4.1,
-        "dominant_factor": "axiom_closure_min_level"
-      },
-      {
-        "name": "universal_approximation_certified",
-        "score": 4.1,
-        "dominant_factor": "axiom_closure_min_level"
-      },
-      {
-        "name": "yang_mills_3d_mass_gap",
-        "score": 4.1,
-        "dominant_factor": "axiom_closure_min_level"
-      },
-      {
-        "name": "yang_mills_continuum_limit",
-        "score": 4.1,
-        "dominant_factor": "axiom_closure_min_level"
+        "name": "integralBounded_indicatorBdd_in_domain",
+        "score": 0.0,
+        "dominant_factor": "base(proof_kind=warrant_empty)"
       }
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-08-17T23:07:51.840234+00:00",
-    "prev_mean": 53.37,
+    "prev_generated": "2026-08-30T19:58:23.589260+00:00",
+    "prev_mean": 51.91,
     "mean_delta": 0.0,
     "changed": 0,
     "new_declarations": [],
