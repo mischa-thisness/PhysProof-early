@@ -1646,6 +1646,20 @@ else
                 PhysProof/*|JOURNAL/*|scripts/*|dashboard/*|dashboard-v2/*|docs/*|tests/*|Papers/*|META/*|reports/*|.lei-audit-shards/*|.claude/sessions/*|.devlog/*) : ;;
                 CLAUDE.md|README.md|ROADMAP.md|OPERATIONS.md|PROTOCOLS.md|Makefile|lakefile.toml|lean-toolchain|PhysProof.lean|.gitignore|Linter.lean|AUTONOMY.md|DIRECTIVES.md|MEMORY.md|Claude.Nature.md|heartbeats.md|heartbeats.json|GEMINI*.md) : ;;
                 .sorry-db|.audit-db|.contagion-db|.signature-registry|.proof-metrics-db|.strategy-index.json|.emit-stats-done|.emission-compliance.json|.emission-analytics.json|.retrospective.json|.daemon-registry.json) : ;;
+                # s890: three more lifecycle state files, added after the s890
+                # close-out dropped two of them from its own commit. They are
+                # the same class as the line above — written by the lifecycle,
+                # tracked, and belonging to the session that produced them.
+                #
+                # This also corrects an assumption made when the keep-list was
+                # first patched: unstaging a TRACKED file does not merely defer
+                # it, because the guard's `git restore --staged` runs AFTER
+                # `git_add_tracked`, so nothing re-adds it. The file survives on
+                # disk (it is not the permanent loss an untracked file suffers)
+                # but it misses the commit it was staged for — here, a heartbeat
+                # signal index and a process-experiment ledger entry that were
+                # the whole point of the session that wrote them.
+                .heartbeat-signals.json|.process-experiments.jsonl|.plg-confidence.json) : ;;
                 *) FOREIGN_ENTRIES="${FOREIGN_ENTRIES}${p}"$'\n' ;;
             esac
         done <<< "$PRE_STAGED"
