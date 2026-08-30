@@ -889,11 +889,24 @@ PID_JOURNAL=$!
 ) > "$TMPDIR_END/sorry-docs" &
 PID_SORRY_DOCS=$!
 
-# 10a. Journal quality scoring
+# 10a. Journal quality scoring (+ the PLG verdict, s890 LEI-B A16)
 (
     LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
     if [ -n "$LATEST_J" ]; then
         python3 scripts/journal-quality.py "$LATEST_J" 2>/dev/null || echo "(journal quality scorer failed)"
+        # The Plain-Language Gloss verdict, REPORTED not enforced. The hard
+        # gate is `make plg-gate`; this line exists because the gate ran
+        # nowhere in the close-out, so a journal could ship with a missing or
+        # malformed gloss and nothing said so until someone ran integrity by
+        # hand. Non-blocking on purpose — the journal is worth more than the
+        # annotation, and a close-out that refuses to commit over a gloss
+        # would teach people to skip the close-out.
+        if python3 scripts/journal-quality.py --plg-gate "$LATEST_J" >/dev/null 2>&1; then
+            echo "  PLG gate: pass"
+        else
+            echo "  PLG gate: FAIL — $(python3 scripts/journal-quality.py --plg-gate "$LATEST_J" 2>&1 | tail -1)"
+        fi
+        python3 scripts/plg-confidence-metric.py --summary 2>/dev/null || true
     fi
 ) > "$TMPDIR_END/journal-quality" &
 PID_JOURNAL_QUALITY=$!

@@ -400,8 +400,16 @@ nolint-audit:
 # progress. The HARD gates fire at their natural points — heartbeat-lint
 # --strict (#400+), narrative-audit/journal-quality/emission-compliance
 # --plg-gate. Run `make plg-gate` (post-backfill) to enforce them all at once.
+# s890 (LEI-B A16): this ran `--summary`, which computes and prints but does
+# NOT write. `.plg-confidence.json` was therefore last written 2026-06-23 —
+# the day it was created — and rides the dashboard sync, so the public PLG
+# stat showed mean 45.2 with 619 of 623 analogies "lossy" while the live
+# computation said 78.9 with 21. The package diagnosed a parse default; there
+# is no parse bug. The script was right from the start and its only caller
+# used the read-only flag, so the number was never written down. The bare
+# form writes and prints, so one word fixes it.
 plg-coverage:
-	@python3 scripts/plg-confidence-metric.py --summary 2>/dev/null || true
+	@python3 scripts/plg-confidence-metric.py 2>/dev/null || true
 	@python3 scripts/narrative-audit.py --plg-summary 2>/dev/null || true
 	@python3 scripts/heartbeat-lint.py --check 2>/dev/null | grep -oE '[0-9]+ PLG-missing|clean' | head -1 | sed 's/^/  heartbeats: PLG /' || true
 	@python3 scripts/emission-compliance.py --summary 2>/dev/null | grep -oE 'cognitive events missing[^|]*' | sed 's/^/  emissions: /' || true

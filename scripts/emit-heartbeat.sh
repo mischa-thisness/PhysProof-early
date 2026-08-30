@@ -145,6 +145,21 @@ if [ -n "$PLG_CONF" ] && ! printf '%s' "$BODY" | grep -qiE '<!--[[:space:]]*plg:
     fi
 fi
 
+# s890 (LEI-B A16). Omitting --plg-conf used to be silent, which is how
+# heartbeats 611-622 shipped twelve in a row with no marker and only 105 of
+# 224 post-#400 entries carry one. Deliberately a WARNING and not a default
+# value: the PLG confidence is a self-rating, and inventing one to satisfy a
+# gate is precisely the fabrication the honesty valve exists to prevent
+# (docs/PLAIN-LANGUAGE-PROTOCOL.md — "the gate requires an analogy AND a
+# rating, never a HIGH rating"). Non-blocking, because the heartbeat itself
+# is worth more than the annotation; heartbeat-lint --strict is the gate.
+if [ -z "$PLG_CONF" ] && ! printf '%s' "$BODY" | grep -qiE '<!--[[:space:]]*plg:|analogy confidence'; then
+    echo "emit-heartbeat: WARNING — no Plain-Language Gloss marker on this heartbeat." >&2
+    echo "  Add --plg-conf N (0-100: how faithfully your analogy preserves the real" >&2
+    echo "  structure) and --plg-breaks \"…\" when N < 60. A low honest score is the" >&2
+    echo "  right answer when no faithful metaphor exists; a fabricated high one is not." >&2
+fi
+
 if [ ! -f "$NATURE" ]; then
     echo "emit-heartbeat: $NATURE not found" >&2
     exit 3
