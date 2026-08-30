@@ -123,7 +123,12 @@ regardless of the C, P, T labels on the fields.
 
 - `CPTOperator` : antiunitary involution implementing CPT
 - `cpt_theorem` : existence of CPT operator for any Wightman theory
-- `cpt_implies_equal_masses` : particle and antiparticle have equal masses
+- `cpt_implies_equal_masses` : existence of a translation-intertwining CPT
+  operator (conditional form). Note the name over-promises relative to the
+  type: mass equality is the *physical reading* of this intertwining, argued
+  in the docstring, but no mass, spectrum or `M²` term appears in the
+  statement. The empirical mass-equality tests live in
+  `Validation/ParticlePhysics/CPTTest.lean`.
 - `cpt_vacuum_invariant` : the vacuum is CPT-invariant
 
 ## Sorry / honest-count status
@@ -138,10 +143,19 @@ derivation is `cpt_theorem_unconditional`, which obtains the operator via
 (`wightman_forward_tube_analyticity_axiom`,
 `wightman_reconstruction_antiunitary_axiom`). The mass-equality consequence
 follows the same convention: `cpt_implies_equal_masses` is conditional-form,
-`cpt_implies_equal_masses_unconditional` is its genuine companion. Session 151
-identified the prior approach as circular; session 153 resolved it by moving
+`cpt_implies_equal_masses_unconditional` is its premise-free companion. Session
+151 identified the prior approach as circular; session 153 resolved it by moving
 the intertwining property into the existential conclusion where Jost's
 construction produces it.
+
+Two precisions on the word "genuine" here (session 889). First, both
+`_unconditional` companions carry their own s797 CLASSIFICATION blocks reading
+**axiom_discharged (transitively)** — everything substantive lives in
+`jost_cpt_theorem`, whose warrant is the named Wightman Mathlib-debt axioms — so
+they are premise-free but not axiom-free, and "genuine" in the honest-count
+sense would be the wrong label. Second, `cpt_implies_equal_masses` states an
+intertwining property, not a mass equality; the identifier is the over-claim,
+not the proposition.
 -/
 
 /- REFERENCES
@@ -160,11 +174,18 @@ PAPER: Lüders, On the equivalence of invariance under time reversal and under
   doi: 10.1007/978-94-007-2739-7_911
   "First proof for spin-0 and spin-1/2 fields"
 
-EXPERIMENT: CPLEAR Collaboration, A determination of the CPT violation parameter
-  url: https://doi.org/10.1016/S0370-2693(98)01356-2
-  doi: 10.1007/s100520100793
+EXPERIMENT: CPLEAR Collaboration (Angelopoulos et al.), K0-K0bar mass and
+  decay-width differences: CPLEAR evaluation, Phys. Lett. B 471, 332 (1999)
+  url: https://doi.org/10.1016/S0370-2693(99)01333-7
+  doi: 10.1016/S0370-2693(99)01333-7
   cited_by: 22
-  "Most precise test of CPT: |m(K0) - m(K0bar)|/m(K0) < 6e-19"
+  "CPLEAR's unitarity-based two-sided evaluation (m_K0 - m_K0bar)/m_avg =
+   (-3 +- 4)e-18; the tighter one-sided |dm|/m_avg < 6e-19 (90% CL) quoted in
+   the PDG kaon listing is the PDG's own Bell-Steinberger evaluation (PDG 12 =
+   Beringer et al., PRD 86, 010001), not a CPLEAR measurement. Corrected s889:
+   this entry previously carried a url and a doi pointing at two DIFFERENT
+   papers (PLB 444, 43 (1998) on T-violation and EPJC 22, 55 (2001)), neither
+   of which is the source of the quoted mass-difference number."
 
 PAPER: Jost (1957), Lüders (1954), Streater & Wightman Ch.4
   url: https://en.wikipedia.org/wiki/CPT_symmetry
@@ -213,10 +234,12 @@ translation intertwining extends to H by density, the s799 field
 commutes with the Stone generator, and Borel-grade spectral uniqueness turns
 operator commutation into PVM fixity, which the s714/s711 reductions consume.
 `cpt_theorem` and `cpt_implies_equal_masses` are
-stated in conditional (specified) form, each paired with a genuine premise-free
+stated in conditional (specified) form, each paired with a premise-free
 companion (`cpt_theorem_unconditional`, `cpt_implies_equal_masses_unconditional`)
 that discharges through `jost_cpt_theorem` and the two named Wightman Mathlib-debt
-axioms (forward-tube analyticity, Wightman reconstruction). The other downstream
+axioms (forward-tube analyticity, Wightman reconstruction) -- and which are
+therefore axiom-discharged transitively, per their own s797 CLASSIFICATION
+blocks, rather than genuine in the honest-count sense. The other downstream
 results -- including norm preservation, bijectivity, translation inner product
 identities, mass expectation invariance, and the equal-masses corollary -- are
 fully proved and regression-guarded by assert_no_sorry.
@@ -1813,15 +1836,27 @@ theorem cpt_mass_expectation_invariant
 
 /-! ### Experimental tests of CPT -/
 
-/-- **CPLEAR K⁰-K̄⁰ mass difference test**
+/-- **Neutral-kaon CPT mass-difference bound (PDG evaluation)**
 
-    The most precise test of CPT invariance. CPLEAR measured the
-    mass difference between K⁰ and K̄⁰ mesons produced in pp̄ annihilation:
+    One of the most precise null tests of CPT invariance:
 
-    |m(K⁰) - m(K̄⁰)| / m(K⁰) < 6 × 10⁻¹⁹
+    |m(K⁰) − m(K̄⁰)| / m_average < 6 × 10⁻¹⁹   (90 % CL)
 
-    This is 6 parts in 10¹⁹ — one of the most precise null measurements
-    in all of physics. CPT predicts exactly zero. -/
+    **Provenance, corrected in session 889.** Two things in the previous
+    docstring were wrong. (1) The normalization is the *average* of the K⁰ and
+    K̄⁰ masses, not `m(K⁰)`. (2) This figure is not a CPLEAR measurement: it is
+    the PDG's own Bell-Steinberger evaluation, carried in the kaon listing under
+    document id "PDG 12" (Beringer et al., Phys. Rev. D 86, 010001), and it
+    assumes CPT invariance in the decay while neglecting channels other than ππ.
+    CPLEAR's own unitarity-based result is the weaker *two-sided*
+    `(m_K⁰ − m_K̄⁰)/m_average = (−3 ± 4) × 10⁻¹⁸` (Angelopoulos et al., Phys.
+    Lett. B 471, 332 (1999)).
+
+    Being one-sided, the bound below cannot fail a containment test, so it is
+    kept here only as a scale literal. The falsifiable two-sided form is encoded
+    as a `Measurement` in `Validation/ParticlePhysics/CPTTest.lean`
+    (`kaon_cpt_mass_deviation_1999`), alongside the BASE and ALPHA null tests.
+    CPT predicts exactly zero. -/
 noncomputable def cplear_mass_test_bound : ℝ := 6e-19
 
 /-- The CPLEAR bound is positive (sanity check). -/

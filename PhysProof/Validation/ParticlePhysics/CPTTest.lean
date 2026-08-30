@@ -1,0 +1,308 @@
+/- @dashboard
+id: cpt_test
+label: CPT Invariance — three null tests across matter and antimatter
+domain: particle_physics
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: measurement, consistency, testable_prediction
+desc: CPT symmetry is a theorem of any local Lorentz-invariant quantum field theory, and it forces particle and antiparticle to share a mass, a lifetime and a charge-to-mass ratio exactly. Three experiments test that at very different scales — BASE comparing proton and antiproton charge-to-mass ratios to sixteen parts per trillion, ALPHA comparing the antihydrogen 1S-2S transition against hydrogen, and the CPLEAR kaon evaluation bounding the neutral-kaon mass difference. All three are consistent with the predicted exact zero.
+relevance: The library's CPT machinery lives in Physics/QFT/Axioms/CPTTheorem.lean, where cpt_preserves_mass_gap (closed s799) and cpt_mass_expectation_invariant are proved at the Wightman level, and where a lone bare real cplear_mass_test_bound sat as a literal with only a positivity lemma attached and no Measurement, no uncertainty and no DOI. This file gives the theorem's empirical side a home: three cited records whose predicted value is exactly zero, plus a cross-file lock tying the antihydrogen frequency to the landed hydrogen 1S-2S centroid. Domain particle_physics gains 3 benchmarks.
+diffRationale: Three Measurements with symmetric published uncertainties, three TestablePrediction instances and consistency proofs, two zero-inclusion locks, an agreement theorem for the antihydrogen comparison, a cross-file bracket against SpectralTest's hydrogen 1S-2S record, and a falsifier. CPTTheorem.lean is cross-referenced by name only — importing the Wightman axiom module into a benchmark would pull the whole QFT axiom layer into the Validation tier for prose.
+ref: Borchert et al. (2022); Ahmadi et al. (2018); Angelopoulos et al. (1999)
+url: https://doi.org/10.1038/s41586-021-04203-w
+links:
+  - Borchert et al. 2022 (BASE): A 16-parts-per-trillion measurement of the antiproton-to-proton charge-mass ratio | https://doi.org/10.1038/s41586-021-04203-w | paper
+  - Ahmadi et al. 2018 (ALPHA): Characterization of the 1S-2S transition in antihydrogen | https://doi.org/10.1038/s41586-018-0017-2 | paper
+  - Angelopoulos et al. 1999 (CPLEAR): K0-K0bar mass and decay-width differences, CPLEAR evaluation | https://doi.org/10.1016/S0370-2693(99)01333-7 | paper
+integrity: 100
+findings: 0
+contagion: 0
+-/
+
+/- PLAIN
+Swap every particle for its antiparticle, mirror space, and run time backwards: quantum field theory says the world you get obeys exactly the same laws. A sharp consequence is that a particle and its antiparticle must weigh precisely the same and carry precisely opposite charge — no wiggle room at all. Three very different experiments have gone looking for a discrepancy: one weighing antiprotons against protons in a magnetic trap, one shining lasers at anti-hydrogen atoms to compare their colours with ordinary hydrogen, and one watching neutral kaons for a mass difference. Each found nothing, and this file records those three nothings as measurements whose predicted value is exactly zero.
+confidence: 87
+breaks: "Weigh the same" is the readable version of three technically different quantities — a charge-to-mass ratio, a two-photon transition frequency in a one-tesla trap, and a mass difference normalised by the average kaon mass — and the antihydrogen comparison is against a field-shifted hydrogen line, not the textbook one.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="40" y1="12" x2="40" y2="68" stroke="var(--text2)" stroke-dasharray="3 3"/>
+  <circle cx="24" cy="28" r="6" stroke="var(--green)"/>
+  <text x="21" y="31" font-size="8" fill="var(--green)" stroke="none">p</text>
+  <circle cx="56" cy="28" r="6" stroke="var(--amber)"/>
+  <text x="52" y="31" font-size="8" fill="var(--amber)" stroke="none">p̄</text>
+  <line x1="14" y1="50" x2="34" y2="50" stroke="var(--green)"/>
+  <line x1="46" y1="50" x2="66" y2="50" stroke="var(--amber)"/>
+  <line x1="14" y1="58" x2="34" y2="58" stroke="var(--green)"/>
+  <line x1="46" y1="58" x2="66" y2="58" stroke="var(--amber)"/>
+  <text x="33" y="76" font-size="7" fill="var(--text2)" stroke="none">Δ = 0</text>
+</svg>
+-/
+/- @experiment
+- name: base_qm_ratio_deviation_2022
+  display_name: "BASE proton/antiproton charge-to-mass ratio deviation from -1"
+  lean_def: base_qm_ratio_deviation_2022
+  value: 0.000000000003
+  uncertainty: 0.000000000016
+  unit: "dimensionless (fractional deviation of -(q/m)_p/(q/m)_pbar from 1)"
+  theory_bound: "[-0.00000000005, 0.00000000005]"
+  theory_bound_name: "CPT invariance: the ratio is exactly 1, deviation exactly zero"
+  pass: true
+  reference: "Borchert et al. (BASE), Nature 601, 53 (2022)"
+  doi: "10.1038/s41586-021-04203-w"
+  year: 2022
+  lab: "BASE, CERN antiproton decelerator (Penning trap)"
+  witness_level: intended
+- name: alpha_antihydrogen_1s2s_2018
+  display_name: "ALPHA antihydrogen 1S-2S d-d transition frequency"
+  lean_def: alpha_antihydrogen_1s2s_2018
+  value: 2466061103079400
+  uncertainty: 5400
+  unit: "Hz"
+  theory_bound: "[2466061103064100, 2466061103096500]"
+  theory_bound_name: "CPT invariance: equal to the expected hydrogen d-d frequency 2466061103080300 Hz, band +-3 sigma"
+  pass: true
+  reference: "Ahmadi et al. (ALPHA), Nature 557, 71 (2018)"
+  doi: "10.1038/s41586-018-0017-2"
+  year: 2018
+  lab: "ALPHA, CERN antiproton decelerator (magnetically trapped antihydrogen, ~1 T)"
+  witness_level: intended
+- name: kaon_cpt_mass_deviation_1999
+  display_name: "CPLEAR neutral-kaon fractional mass difference"
+  lean_def: kaon_cpt_mass_deviation_1999
+  value: -0.000000000000000003
+  uncertainty: 0.000000000000000004
+  unit: "dimensionless ((m_K0 - m_K0bar)/m_average)"
+  theory_bound: "[-0.00000000000000002, 0.00000000000000002]"
+  theory_bound_name: "CPT invariance: particle and antiparticle masses equal, difference exactly zero"
+  pass: true
+  reference: "Angelopoulos et al. (CPLEAR), Phys. Lett. B 471, 332 (1999)"
+  doi: "10.1016/S0370-2693(99)01333-7"
+  year: 1999
+  lab: "CPLEAR, CERN (unitarity-based evaluation)"
+  witness_level: intended
+-/
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.Falsifiability
+import PhysProof.Validation.ParticlePhysics.SpectralTest
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+-- The @dashboard / @experiment YAML blocks above carry long prose lines (session 269).
+set_option linter.style.longLine false
+namespace PhysProof
+
+/-! # CPT invariance: three null tests
+
+CPT is not an extra postulate but a theorem of any local, Lorentz-invariant quantum field
+theory with a positive-energy spectrum — the Jost/Lüders/Pauli result formalized in
+`Physics/QFT/Axioms/CPTTheorem.lean`. Its sharpest observable consequences are equalities:
+a particle and its antiparticle share a mass, a lifetime, and the magnitude of every
+charge, *exactly*. So every CPT test is a null test, with predicted value zero, and the
+experimental art is entirely in how small an interval one can put around that zero.
+
+Three records at very different scales:
+
+* **BASE** (Borchert et al. 2022) compares the proton and antiproton charge-to-mass ratios
+  in a Penning trap: `−(q/m)_p/(q/m)_p̄ = 1.000 000 000 003 (16)`, i.e. a fractional
+  deviation of `3 × 10⁻¹² ± 16 × 10⁻¹²`. The paper writes the minus on the left-hand side;
+  the deviation encoded here is that ratio minus one.
+* **ALPHA** (Ahmadi et al. 2018) drives the antihydrogen `1S–2S` two-photon transition:
+  measured `2 466 061 103 079.4 (5.4) kHz` against an expected hydrogen value of
+  `2 466 061 103 080.3 (0.6) kHz` — agreement at about `2 × 10⁻¹²`, the paper's own figure.
+* **CPLEAR** (Angelopoulos et al. 1999) evaluates the neutral-kaon mass difference from
+  unitarity: `(m_K⁰ − m_K̄⁰)/m_average = (−3 ± 4) × 10⁻¹⁸`.
+
+**Which kaon number, and why.** The headline figure in the PDG kaon listing is
+`|m_K⁰ − m_K̄⁰|/m_average < 6 × 10⁻¹⁹` at 90 % CL. That is a *one-sided limit* and it is the
+**PDG's own Bell-Steinberger evaluation** (document id "PDG 12", Beringer et al., Phys. Rev.
+D 86, 010001), not a CPLEAR measurement — and a one-sided limit cannot fail a containment
+test, so it makes a poor benchmark. This file therefore encodes CPLEAR's own two-sided
+unitarity result `(−3 ± 4) × 10⁻¹⁸`, which can fail. The correspondingly loose value is the
+price of a falsifiable form. (The bare literal `cplear_mass_test_bound := 6e-19` in
+`CPTTheorem.lean` is the one-sided PDG number; its docstring was corrected in the same
+session to say so, and to fix the normalization — PDG divides by the *average* mass, not by
+`m(K⁰)`.)
+
+**The ALPHA band, honestly.** The comparison is between the *d-d hyperfine component in
+ALPHA's ~1 T trap field* and the hydrogen value corrected to the same conditions — not the
+field-free centroid. The band is centred on that expected hydrogen d-d frequency
+(`2 466 061 103 080 300 Hz`) at `±3σ` of the antihydrogen measurement. The field-free
+hydrogen centroid is a different number entirely, and the ~310 MHz gap between them is
+bracketed below rather than hidden.
+
+**Cross-references (by name, not by import).** `cpt_preserves_mass_gap` (`CPTTheorem.lean`,
+closed end-to-end in s799) and `cpt_mass_expectation_invariant` are the library's
+Wightman-level CPT results. They are cited here in prose only: importing the QFT axiom
+module into a benchmark would drag the whole Wightman axiom layer into the Validation tier
+for a docstring. Note that `cpt_implies_equal_masses` is deliberately *not* cited as mass
+content — it is conditional-form, and its type states an intertwining property, not a mass
+equality.
+
+## Theorems
+- `baseTest_consistent`, `alphaTest_consistent`, `kaonCPTTest_consistent`.
+- `base_deviation_includes_zero`, `kaon_deviation_includes_zero` : the CPT null lies inside.
+- `alpha_agrees_with_expected_hydrogen_within_1sigma` : the antihydrogen line matches the
+  expected hydrogen d-d frequency to 900 Hz, well inside the 5400 Hz resolution.
+- `alpha_dd_vs_centroid_shift_bracket` : the ~310.1 MHz gap to the landed field-free
+  hydrogen centroid, bracketed — a transcription lock across two files.
+- `cpt_violation_theory_falsified` : a theory forcing a BASE deviation outside the band dies.
+-/
+
+/-! ## Measurements -/
+
+/-- BASE 2022: the fractional deviation of `−(q/m)_p/(q/m)_p̄` from `1`, i.e.
+    `3 × 10⁻¹² ± 16 × 10⁻¹²`. CPT predicts exactly `0`; the measurement sits `0.19σ` away. -/
+-- hygiene-ok: a NULL-TEST parameter — CPT predicts exactly 0, so an interval containing 0
+-- is the successful outcome, not an over-claimed positive anchor.
+def base_qm_ratio_deviation_2022 : Measurement where
+  experimentName := "BASE proton/antiproton charge-to-mass ratio deviation from unity"
+  source := "Borchert et al. (BASE), Nature 601, 53 (2022)"
+  doi := "10.1038/s41586-021-04203-w"
+  year := 2022
+  value := 3 / 10 ^ 12 -- 3e-12
+  uncertainty := 16 / 10 ^ 12 -- ± 16e-12 (16 parts per trillion)
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- ALPHA 2018: the measured antihydrogen `1S–2S` d-d transition frequency,
+    `2 466 061 103 079 400 ± 5400 Hz`, in ALPHA's ~1 T trap field. CPT predicts equality
+    with the expected hydrogen d-d frequency `2 466 061 103 080 300 Hz`. -/
+def alpha_antihydrogen_1s2s_2018 : Measurement where
+  experimentName := "ALPHA antihydrogen 1S-2S d-d transition frequency"
+  source := "Ahmadi et al. (ALPHA), Nature 557, 71 (2018)"
+  doi := "10.1038/s41586-018-0017-2"
+  year := 2018
+  value := 2466061103079400 -- Hz (published 2,466,061,103,079.4 kHz)
+  uncertainty := 5400 -- Hz (published ± 5.4 kHz)
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.frequency
+
+/-- CPLEAR 1999: the neutral-kaon fractional mass difference
+    `(m_K⁰ − m_K̄⁰)/m_average = (−3 ± 4) × 10⁻¹⁸`, from the collaboration's unitarity-based
+    evaluation. CPT predicts exactly `0`; the measurement sits `0.75σ` away. -/
+-- hygiene-ok: a NULL-TEST parameter — CPT predicts exactly 0, so an interval containing 0
+-- is the successful outcome, not an over-claimed positive anchor.
+def kaon_cpt_mass_deviation_1999 : Measurement where
+  experimentName := "CPLEAR neutral-kaon fractional mass difference"
+  source := "Angelopoulos et al. (CPLEAR), Phys. Lett. B 471, 332 (1999)"
+  doi := "10.1016/S0370-2693(99)01333-7"
+  year := 1999
+  value := -(3 / 10 ^ 18) -- −3e-18
+  uncertainty := 4 / 10 ^ 18 -- ± 4e-18
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## TestablePrediction instances -/
+
+inductive BaseQMRatioTest : Type
+inductive AlphaAntihydrogenTest : Type
+inductive KaonCPTMassTest : Type
+
+noncomputable instance : TestablePrediction BaseQMRatioTest where
+  theoreticalBound := Set.Icc (-(5 : ℝ) / 10 ^ 11) (5 / 10 ^ 11)
+  measurement := base_qm_ratio_deviation_2022
+
+noncomputable instance : TestablePrediction AlphaAntihydrogenTest where
+  theoreticalBound := Set.Icc (2466061103064100 : ℝ) 2466061103096500
+  measurement := alpha_antihydrogen_1s2s_2018
+
+noncomputable instance : TestablePrediction KaonCPTMassTest where
+  theoreticalBound := Set.Icc (-(2 : ℝ) / 10 ^ 17) (2 / 10 ^ 17)
+  measurement := kaon_cpt_mass_deviation_1999
+
+/-! ## Consistency proofs -/
+
+theorem baseTest_consistent :
+    TestablePrediction.isConsistent (alpha := BaseQMRatioTest) := by
+  change base_qm_ratio_deviation_2022.consistentWith
+    (Set.Icc (-(5 : ℝ) / 10 ^ 11) (5 / 10 ^ 11))
+  rw [Measurement.consistentWith_Icc_iff]
+  constructor <;> norm_num [base_qm_ratio_deviation_2022]
+
+theorem alphaTest_consistent :
+    TestablePrediction.isConsistent (alpha := AlphaAntihydrogenTest) := by
+  change alpha_antihydrogen_1s2s_2018.consistentWith
+    (Set.Icc (2466061103064100 : ℝ) 2466061103096500)
+  rw [Measurement.consistentWith_Icc_iff]
+  constructor <;> norm_num [alpha_antihydrogen_1s2s_2018]
+
+theorem kaonCPTTest_consistent :
+    TestablePrediction.isConsistent (alpha := KaonCPTMassTest) := by
+  change kaon_cpt_mass_deviation_1999.consistentWith
+    (Set.Icc (-(2 : ℝ) / 10 ^ 17) (2 / 10 ^ 17))
+  rw [Measurement.consistentWith_Icc_iff]
+  constructor <;> norm_num [kaon_cpt_mass_deviation_1999]
+
+/-! ## The CPT null lies inside -/
+
+/-- **The BASE interval contains the CPT prediction.** `0 ∈ [−13, 19] × 10⁻¹²`. -/
+theorem base_deviation_includes_zero :
+    (0 : ℝ) ∈ base_qm_ratio_deviation_2022.interval := by
+  rw [Measurement.interval, Set.mem_Icc]
+  constructor <;> norm_num [base_qm_ratio_deviation_2022]
+
+/-- **The CPLEAR interval contains the CPT prediction.** `0 ∈ [−7, 1] × 10⁻¹⁸`. -/
+theorem kaon_deviation_includes_zero :
+    (0 : ℝ) ∈ kaon_cpt_mass_deviation_1999.interval := by
+  rw [Measurement.interval, Set.mem_Icc]
+  constructor <;> norm_num [kaon_cpt_mass_deviation_1999]
+
+/-- **Antihydrogen matches hydrogen well inside the measurement's resolution.**
+
+    The expected hydrogen d-d frequency is `2 466 061 103 080 300 Hz`; the measured
+    antihydrogen value is `900 Hz` below it, against a `5400 Hz` uncertainty — agreement at
+    `0.17σ`, corresponding to the paper's quoted fractional precision of about `2 × 10⁻¹²`. -/
+theorem alpha_agrees_with_expected_hydrogen_within_1sigma :
+    (2466061103080300 : ℚ) - alpha_antihydrogen_1s2s_2018.value = 900 ∧
+    (900 : ℚ) < alpha_antihydrogen_1s2s_2018.uncertainty := by
+  constructor <;> norm_num [alpha_antihydrogen_1s2s_2018]
+
+/-- **Cross-file transcription lock: the d-d component versus the field-free centroid.**
+
+    `SpectralTest.hydrogen_1s_2s` records the field-free hydrogen `1S–2S` centroid
+    (`2 466 061 413 187 018 ± 11 Hz`, Matveev 2013). ALPHA's antihydrogen number is the d-d
+    hyperfine component in a ~1 T field, and the two differ by `310 107 618 Hz ≈ 310.1 MHz`
+    — the hyperfine and Zeeman structure at that field.
+
+    That shift is **not derived** anywhere in this library; the bracket below simply pins it
+    to a 1 MHz window. Its purpose is transcription safety: either frequency literal
+    drifting by a megahertz breaks this theorem, and the two literals live in different
+    files, so a "consistent" edit of one alone is caught. -/
+theorem alpha_dd_vs_centroid_shift_bracket :
+    (310 * 10 ^ 6 : ℚ) <
+      hydrogen_1s_2s.value - alpha_antihydrogen_1s2s_2018.value ∧
+    hydrogen_1s_2s.value - alpha_antihydrogen_1s2s_2018.value < 311 * 10 ^ 6 := by
+  constructor <;> norm_num [hydrogen_1s_2s, alpha_antihydrogen_1s2s_2018]
+
+/-! ## Falsifier -/
+
+/-- **Falsifier.** Any theory `T` predicting a proton/antiproton charge-to-mass asymmetry
+    outside `±5 × 10⁻¹¹` — a CPT-violating extension of the Standard Model at that scale —
+    is refuted by the BASE measurement, which is consistent with the band. -/
+theorem cpt_violation_theory_falsified (T : Prop)
+    (hT : T → ¬ base_qm_ratio_deviation_2022.consistentWith
+      (Set.Icc (-(5 : ℝ) / 10 ^ 11) (5 / 10 ^ 11))) : ¬ T := by
+  intro h
+  exact absurd baseTest_consistent (hT h)
+
+/-- Dimension lock: the antihydrogen record is a frequency, the two ratios are
+    dimensionless. A unit slip in any of the three is kernel-caught. -/
+theorem cpt_test_dimensions :
+    alpha_antihydrogen_1s2s_2018.dimension = Dimension.frequency ∧
+    base_qm_ratio_deviation_2022.dimension = Dimension.dimensionless ∧
+    kaon_cpt_mass_deviation_1999.dimension = Dimension.dimensionless := ⟨rfl, rfl, rfl⟩
+
+#check base_qm_ratio_deviation_2022
+#check alpha_antihydrogen_1s2s_2018
+#check kaon_cpt_mass_deviation_1999
+#check baseTest_consistent
+#check alphaTest_consistent
+#check kaonCPTTest_consistent
+#check base_deviation_includes_zero
+#check kaon_deviation_includes_zero
+#check alpha_agrees_with_expected_hydrogen_within_1sigma
+#check alpha_dd_vs_centroid_shift_bracket
+#check cpt_violation_theory_falsified
+#check cpt_test_dimensions
+
+end PhysProof

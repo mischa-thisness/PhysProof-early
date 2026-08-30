@@ -45,6 +45,7 @@ import PhysProof.Validation.CondensedMatter.CasimirQHETest
 import PhysProof.Validation.ParticlePhysics.ConstructiveQFTTest
 import PhysProof.Validation.ParticlePhysics.QuarkMassTest
 import PhysProof.Validation.ParticlePhysics.CPViolationTest
+import PhysProof.Validation.ParticlePhysics.CPTTest
 import PhysProof.Validation.ParticlePhysics.ElectronGMinus2Test
 import PhysProof.Validation.ParticlePhysics.LambShiftTest
 import PhysProof.Validation.ParticlePhysics.MuonGMinus2Test
