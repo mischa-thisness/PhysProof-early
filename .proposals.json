@@ -1488,6 +1488,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-30-004",
+      "created_at": "2026-08-30T22:11:23Z",
+      "expires_at": "2026-09-29T22:11:23Z",
+      "session": 890,
+      "level": 2,
+      "title": "make end rewrites a dashboard SOURCE file (glossary.js) but never deploys it, so the live glossary serves last session's counts until someone runs make deploy by hand",
+      "rationale": "Measured at the s889 close-out. end-session.sh:860 runs 'update-doc-state.py dashboard/src/html/glossary.js' explicitly -- a deliberate design choice, documented at :856 (glossary.js is refreshed here rather than in doc-freshness-guard.sh because the pre-commit hook runs check-dashboard-build.sh before that guard, so rewriting a dashboard source there would land after its own validation). The refreshed file is committed and pushed to git. But make end's Phase E runs only push-dashboard.sh, which is a DATA sync; it does not rebuild or upload the dashboard JS. grep for 'make deploy|deploy.sh|deploy-dashboard' over end-session.sh returns nothing. Consequence: for any session whose counts change, the live /glossary keeps serving the PREVIOUSLY BUILT javascript. At s889 this was concretely 235 experiments / 68 files / 231 pass / 4 fail against a true 282 / 76 / 277 / 5 -- a 47-experiment lag on a public page -- until a manual 'make deploy' was run during close-out verification, after which the live page read 277 pass / 5 fail and zero stale references remained. The autonomous loop masks this: the s615 directive has loop_publish run make deploy every iteration, so the drift only bites a manual make session / make end cycle, which is precisely the cycle a human-driven session uses. Options, cheapest first: (a) end-session.sh prints a loud close-out warning naming 'make deploy' whenever git diff --cached shows dashboard/src changed -- ~6 lines, no publishing side effect, and it makes the operator the gate; (b) make end runs make deploy automatically when and only when dashboard/src changed -- correct but adds ~2 min and an outward-facing publish to every close-out, so it deserves an explicit decision rather than a silent default; (c) move the glossary AUTO-STATE refresh out of close-out entirely and into the deploy path, where the file's own build validates it. Recommend (a) now and a decision on (b). NOT executed under the s837 blanket despite being lifecycle tooling: end-session.sh was already patched this session for the keep-list defect and that patch shipped UNEXERCISED, so stacking a second untested change onto the script that publishes the session is the wrong order. Do it deliberately with verification. Companion finding to prop-2026-08-30-001/-003: this is the same class the LEI audit exists to catch -- a published number that is true in the repository and stale on the page a reader actually sees.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

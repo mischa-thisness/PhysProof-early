@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-29T19:26:03.672975",
+  "generated": "2026-08-30T16:10:20.767744",
   "stats": {
     "total": 8,
     "open": 7,
@@ -11836,7 +11836,7 @@
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
-      "line": 194,
+      "line": 208,
       "name": "theorem margolus_levitin_action_lower_bound",
       "kind": "theorem",
       "decl_name": "margolus_levitin_action_lower_bound",
@@ -17228,7 +17228,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 252,
+      "line": 261,
       "name": "theorem myrheimMeyerDimension",
       "kind": "theorem",
       "decl_name": "myrheimMeyerDimension",
@@ -17267,7 +17267,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 270,
+      "line": 279,
       "name": "theorem myrheimMeyer_2d",
       "kind": "theorem",
       "decl_name": "myrheimMeyer_2d",
@@ -17462,7 +17462,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 88] [success] (from journal)",
-      "line": 293,
+      "line": 347,
       "missing_typeclasses": [],
       "name": "theorem born_rule_from_algorithmic_probability",
       "reference": "",
@@ -24496,7 +24496,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 141] [success] 5 lines. Antiunitary gives inner(\u0398x,\u0398x)=inner(x,x), then inner_self_eq_norm_sq_to_K converts to \u2102, exact_mod_cast to \u211d, pow_left_inj\u2080 extracts equality.",
-      "line": 280,
+      "line": 303,
       "missing_typeclasses": [],
       "name": "theorem CPTOperator.preserves_norm",
       "reference": "Streater & Wightman Ch. 1",
@@ -24512,7 +24512,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 364,
+      "line": 387,
       "name": "theorem cpt_theorem",
       "kind": "theorem",
       "decl_name": "cpt_theorem",
@@ -24547,7 +24547,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1390,
+      "line": 1413,
       "name": "theorem BargmannHallWightmanProperty.feeds_wightman_reconstruction",
       "kind": "theorem",
       "decl_name": "BargmannHallWightmanProperty.feeds_wightman_reconstruction",
@@ -24585,7 +24585,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1502,
+      "line": 1525,
       "name": "theorem jost_cpt_theorem",
       "kind": "theorem",
       "decl_name": "jost_cpt_theorem",
@@ -24624,7 +24624,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1592,
+      "line": 1615,
       "name": "theorem cpt_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_theorem_unconditional",
@@ -24693,7 +24693,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] restructured cpt_theorem conclusion",
-      "line": 1674,
+      "line": 1697,
       "missing_typeclasses": [],
       "name": "theorem cpt_implies_equal_masses",
       "reference": "Streater & Wightman, Thm 4-4",
@@ -24709,7 +24709,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1711,
+      "line": 1734,
       "name": "theorem cpt_implies_equal_masses_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_implies_equal_masses_unconditional",
@@ -24746,7 +24746,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 2029,
+      "line": 2064,
       "name": "theorem cpt_preserves_mass_gap",
       "kind": "theorem",
       "decl_name": "cpt_preserves_mass_gap",
@@ -32745,7 +32745,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906776",
       "last_attempt_notes": "",
-      "line": 1470,
+      "line": 1493,
       "missing_typeclasses": [],
       "name": "def coherentState",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -32790,7 +32790,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 109] [success] 40 lines. \u222bx\u00b2e^{-x\u00b2}dx = \u221a\u03c0/2 via even symmetry \u2192 half-line \u2192 `integral_rpow_mul_exp_neg_rpow` + `Gamma(3/2) = \u221a\u03c0/2`. Key bridge: `rpow_ofNat`.",
-      "line": 1663,
+      "line": 1686,
       "missing_typeclasses": [],
       "name": "theorem integral_sq_exp_neg_sq",
       "reference": "Standard Gaussian integral identity",
@@ -32851,7 +32851,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 117] [success] (from journal)",
-      "line": 1717,
+      "line": 1740,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_deriv_L2_sq",
       "reference": "",
@@ -32886,7 +32886,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T17:03:20.044853",
       "last_attempt_notes": "",
-      "line": 2433,
+      "line": 2456,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_agmon_squared",
       "reference": "",
@@ -32921,7 +32921,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T13:08:37.681595",
       "last_attempt_notes": "Refactored: main theorem body closed via helper hermiteFunction_agmon_squared. Pure algebra: sq_le_sq monotonicity + arithmetic that 2\u00b7\u221a((2n+1)/2) \u2264 2\u00b7(n+1) since 2n+1 \u2264 2(n+1)\u00b2. C = \u221a2.",
-      "line": 2476,
+      "line": 2499,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_pointwise_bound",
       "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1, Thm 1.5.2",
@@ -32966,7 +32966,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 106] [success] **PROVED** (18 lines). Comparison test: \u221a(n+1)\u22642^n, bound by (2r)^n/\u221a(n!).",
-      "line": 2587,
+      "line": 2610,
       "missing_typeclasses": [],
       "name": "theorem summable_sqrt_rpow_div_sqrt_factorial",
       "reference": "",
@@ -33001,7 +33001,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T14:26:56.200554",
       "last_attempt_notes": "",
-      "line": 2664,
+      "line": 2687,
       "missing_typeclasses": [],
       "name": "theorem hermiteFunction_deriv_pointwise_bound",
       "reference": "",
@@ -33036,7 +33036,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T13:34:25.776797",
       "last_attempt_notes": "Refactored: main theorem body closed via helper hermiteFunction_deriv_pointwise_bound. Summability via n+1 \u2264 2^n reduction to summable_rpow_div_sqrt_factorial(2\u2016\u03b1\u2016). Pointwise via deriv_const_mul_field + helper.",
-      "line": 2793,
+      "line": 2816,
       "missing_typeclasses": [],
       "name": "theorem csInnerSeries_deriv_summable_bound",
       "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1",
@@ -33071,7 +33071,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T21:32:48.826619",
       "last_attempt_notes": "",
-      "line": 2992,
+      "line": 3015,
       "missing_typeclasses": [],
       "name": "theorem coherentState_eigenstate",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -38829,7 +38829,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 132] [success] GUT falsification",
-      "line": 185,
+      "line": 239,
       "missing_typeclasses": [],
       "name": "theorem su5_minimal_falsified",
       "reference": "",
@@ -42485,16 +42485,15 @@
     },
     {
       "file": "PhysProof/Computable/HydrogenSpectrum.lean",
-      "body": "/- @experiment\n- name: hydrogen_ground_state_energy\n  display_name: \"Hydrogen ground state energy (computed)\"\n  lean_def: hydrogen_ground_state_energy\n  value: -13.6\n  uncertainty: 0.1\n  unit: \"eV\"\n  theory_bound: \"[-14, -13]\"\n  theory_bound_name: \"Bohr model E_1 = -13.6 eV\"\n  pass: true\n  reference: \"Computed from Rydberg constant\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"PhysProof (computed)\"\n- name: hydrogen_lyman_alpha\n  display_name: \"Hydrogen Lyman-alpha energy (computed)\"\n  lean_def: hydrogen_lyman_alpha\n  value: 10.2\n  uncertainty: 0.1\n  unit: \"eV\"\n  theory_bound: \"[10, 11]\"\n  theory_bound_name: \"Bohr model E_2 - E_1\"\n  pass: true\n  reference: \"Computed from Rydberg constant\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"PhysProof (computed)\"\n- name: hydrogen_balmer_alpha\n  display_name: \"Hydrogen Balmer-alpha energy (computed)\"\n  lean_def: hydrogen_balmer_alpha\n  value: 1.89\n  uncertainty: 0.01\n  unit: \"eV\"\n  theory_bound: \"[1.8, 2.0]\"\n  theory_bound_name: \"Bohr model E_3 - E_2\"\n  pass: true\n  reference: \"Computed from Rydberg constant\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"PhysProof (computed)\"",
+      "body": "/- PLAIN\nThis file is like a pocket calculator that doesn't just *describe* arithmetic but actually presses the buttons: it takes the textbook recipe for an atom's energy **rungs** (the hydrogen levels that crowd together as they climb toward escape) and a few other simple quantum systems, and grinds them down to **exact fractions** the computer can print, then checks each printed number against the same ruler used for real lab measurements. The trick is swapping slippery never-ending decimals for tidy fractions, so the machine can finish the sum and watch the answer land inside the measured bracket without losing track of how much it rounded.\nconfidence: 84\nbreaks: The convergent ladder is the closed-form Bohr formula only; it hides that most of the surrounding quantum machinery is genuinely uncomputable, not merely awkward to print.\n<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"10\" y1=\"60\" x2=\"30\" y2=\"60\" stroke=\"var(--green)\" stroke-width=\"2.6\"/>\n  <line x1=\"13\" y1=\"36\" x2=\"30\" y2=\"36\" stroke=\"var(--text2)\"/>\n  <line x1=\"15\" y1=\"27\" x2=\"30\" y2=\"27\" stroke=\"var(--text2)\"/>\n  <line x1=\"16\" y1=\"21\" x2=\"30\" y2=\"21\" stroke=\"var(--text2)\"/>\n  <line x1=\"17\" y1=\"17\" x2=\"30\" y2=\"17\" stroke=\"var(--text2)\"/>\n  <path d=\"M30 60 Q41 56 47 44\" stroke=\"var(--text2)\"/>\n  <line x1=\"52\" y1=\"33\" x2=\"64\" y2=\"33\" stroke=\"var(--green)\"/>\n  <line x1=\"49\" y1=\"40\" x2=\"67\" y2=\"40\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"52\" y1=\"47\" x2=\"64\" y2=\"47\" stroke=\"var(--green)\"/>\n  <line x1=\"58\" y1=\"49\" x2=\"58\" y2=\"57\" stroke=\"var(--text2)\"/>\n  <path d=\"M49 58 L45 58 L45 70 L49 70\" stroke=\"var(--text2)\"/>\n  <path d=\"M67 58 L71 58 L71 70 L67 70\" stroke=\"var(--text2)\"/>\n  <circle cx=\"58\" cy=\"64\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n</svg>",
       "id": "computable_hydrogen",
       "label": "Computable Hydrogen Spectrum",
       "phase": 2,
       "difficulty": "easy",
-      "blocks": [],
-      "blockedBy": [
-        "measurement",
-        "consistency"
+      "blocks": [
+        "hydrogen_spectrum_test"
       ],
+      "blockedBy": [],
       "desc": "Computable hydrogen energy levels, harmonic oscillator spectrum, and particle-in-a-box.",
       "relevance": "Formal physics is not just about proofs -- it should compute predictions. This file",
       "ref": "Griffiths, Introduction to Quantum Mechanics, Ch. 4",
@@ -44646,9 +44645,9 @@
       "blockedBy": [
         "mathlib_debt"
       ],
-      "desc": "Foundations-level promotion of the Margolus-Levitin 1998 quantum-speed-limit theorem, previously anchored only as a dimensionless saturation coefficient (15708/10000 \u2248 \u03c0/2) in `QuantumSpeedLimitTest.lean`. Defines an abstract `OrthogonalizingEvolution` carrier with mean-energy and orthogonalization-time fields, then discharges the structural inequality `E\u00b7\u03c4 \u2265 \u03c0\u00b7\u210f/2` via the principled `margolus_levitin_action_lower_bound_axiom` declared in `MathLibDebt.lean`. Provides the dimensionless form `(E\u00b7\u03c4)/\u210f \u2265 \u03c0/2` (matching the Validation file's coefficient), a positivity sanity, and a derivation of the Lloyd ops-ceiling `ops/(E\u00b7\u03c4/\u210f) \u2264 2/\u03c0` from the dimensionless ML bound. The axiom names a precise Mathlib gap (Stone's theorem + spectral functional calculus for unbounded self-adjoint Hamiltonians) with a 50-80 line estimated retirement once that infrastructure lands.",
-      "relevance": "Lloyd's 2000 ultimate-laptop synthesis rides on the Margolus-Levitin theorem as one of three premises. The Validation file `QuantumSpeedLimitTest.lean` (s271) anchors the ML *coefficient* (`15708/10000` for the dimensionless `(E\u00b7\u03c4)/\u210f` ratio) but does not state the *inequality* \u2014 that step requires a Hilbert-space-level statement bridging the abstract speed limit to the concrete numeric coefficient. This module is the bridge: it introduces an `OrthogonalizingEvolution` structure abstracting the necessary physical premise (some unitary evolution between orthogonal states) and proves the structural inequality `E\u00b7\u03c4 \u2265 \u03c0\u00b7\u210f/2` by discharging against the named principled axiom in `MathLibDebt.lean`. The dimensionless rearrangement `(E\u00b7\u03c4)/\u210f \u2265 \u03c0/2 \u2248 1.5708` matches the existing Validation coefficient byte-for-byte. Fills the previously-implicit Foundations gap that prevented `UltimateLaptop.lean` from quoting ML at the structural level. Strengthens the `_unconditional` companion convention (s247) by providing a clean axiom-discharge path with an explicit Mathlib referent.",
-      "diffRationale": "One Foundations module importing `Axioms.MathLibDebt` and re-exporting the structural ML inequality + four derived theorems (dimensionless form, positivity, Lloyd-ceiling derivation, action-product positivity). All consume the named axiom; no new axioms introduced beyond the one declared in MathLibDebt.lean. Pairs with the s391 `UltimateLaptop.lean` synthesis module to close the structural-numeric-empirical loop on Lloyd 2000. Domain `information_theory`.",
+      "desc": "Foundations-level promotion of the Margolus-Levitin 1998 quantum-speed-limit theorem, previously anchored only as a dimensionless saturation coefficient (15708/10000 \u2248 \u03c0/2) in `QuantumSpeedLimitTest.lean`. Defines an abstract `OrthogonalizingEvolution` carrier with mean-energy and orthogonalization-time fields, then discharges the structural inequality `E\u00b7\u03c4 \u2265 \u03c0\u00b7\u210f/2` via the principled `margolus_levitin_action_lower_bound_axiom` declared in `MathLibDebt.lean`. Also proves two positivity sanities, a threshold-magnitude fact placing `\u03c0\u00b7\u210f/2` above 1e-34 J\u00b7s, and a rational-arithmetic check that the project's truncated \u03c0/2 and 2/\u03c0 coefficients are reciprocal to 4 decimals. The axiom names a precise Mathlib gap (Stone's theorem + spectral functional calculus for unbounded self-adjoint Hamiltonians) with a 50-80 line estimated retirement once that infrastructure lands. Its one empirically load-bearing use is the abstract falsifier chain in `Validation/QuantumSpeedLimitDatumTest.lean`.",
+      "relevance": "Lloyd's 2000 ultimate-laptop synthesis rides on the Margolus-Levitin theorem as one of three premises. The Validation file `QuantumSpeedLimitTest.lean` (s271) anchors the ML *coefficient* (`15708/10000` for the dimensionless `(E\u00b7\u03c4)/\u210f` ratio) but does not state the *inequality* \u2014 that step requires a Hilbert-space-level statement bridging the abstract speed limit to the concrete numeric coefficient. This module is the bridge: it introduces an `OrthogonalizingEvolution` structure abstracting the necessary physical premise (some unitary evolution between orthogonal states) and proves the structural inequality `E\u00b7\u03c4 \u2265 \u03c0\u00b7\u210f/2` by discharging against the named principled axiom in `MathLibDebt.lean`. The dimensionless rearrangement `(E\u00b7\u03c4)/\u210f \u2265 \u03c0/2` is stated in prose only \u2014 it is NOT a theorem in this module, and the Validation coefficient is related to it here only through the rational reciprocal check. Fills the previously-implicit Foundations gap that prevented `UltimateLaptop.lean` from quoting ML at the structural level. Strengthens the `_unconditional` companion convention (s247) by providing a clean axiom-discharge path with an explicit Mathlib referent.",
+      "diffRationale": "One Foundations module importing `Axioms.MathLibDebt` and re-exporting the structural ML inequality + four derived theorems (threshold positivity, action-product positivity, action-product threshold, rational reciprocal check). All consume the named axiom; no new axioms introduced beyond the one declared in MathLibDebt.lean. Pairs with the s391 `UltimateLaptop.lean` synthesis module to close the structural-numeric-empirical loop on Lloyd 2000. Domain `information_theory`.",
       "ref": "Margolus-Levitin Physica D 120 (1998); Lloyd Nature 406 (2000); Reed-Simon VIII.8",
       "url": "https://arxiv.org/abs/quant-ph/9710043",
       "integrity": "100",
@@ -54663,6 +54662,49 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/COVibrationTest.lean",
+      "id": "co_vibration_test",
+      "label": "CO Vibrational Spacing \u2014 the harmonic oscillator's honest miss",
+      "domain": "other",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction",
+        "harmonic_oscillator"
+      ],
+      "desc": "The harmonic oscillator predicts exactly equal vibrational level spacing, so the ratio of successive intervals is exactly 1. Carbon monoxide says 0.98760. This benchmark records that miss as a kernel-checked negation rather than hiding it \u2014 the model is right to one percent and wrong at one part in a thousand, and the residual is the anharmonicity that the ideal oscillator omits by construction.",
+      "relevance": "Almost every benchmark in this corpus passes. This one fails on purpose, and the failure is the point \u2014 a theory that cannot be caught missing is not being tested. The harmonic oscillator's equal-spacing prediction is DERIVED here, not asserted (HO_energy_eigenstate gives E_n = omega*(n+1/2) for every n, from the proved eigenstate ladder), so the comparison is between a theorem and a catalogued measurement, and the 1.24 percent deficit is bracketed rather than waved at. It is also the first downstream consumer of HarmonicOscillator.lean, whose s797 note recorded that wiring as a deliberately open architecture decision.",
+      "diffRationale": "One Measurement (the exact rational ratio of two catalogued NIST WebBook vibrational intervals) + a derived equal-spacing ratio from the harmonic ladder + the kernel-backed negation the pass-false flag asserts + a formula lock pinning the ratio to its two source literals + a companion consistency proof at an anharmonicity-sized band, so the miss is bracketed on both sides. No sorrys, no axioms beyond the kernel.",
+      "ref": "Huber & Herzberg (1979) via NIST Chemistry WebBook; Guelachvili et al. (1983)",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Mask=1000",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "NIST Chemistry WebBook: Constants of Diatomic Molecules for CO",
+          "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Mask=1000",
+          "type": "data"
+        },
+        {
+          "title": "Huber & Herzberg 1979: Molecular Spectra and Molecular Structure IV",
+          "url": "https://doi.org/10.1007/978-1-4757-0961-2",
+          "type": "book"
+        },
+        {
+          "title": "Guelachvili et al. 1983: Dunham coefficients for seven isotopic species of CO",
+          "url": "https://doi.org/10.1016/0022-2852(83)90203-5",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "id": "cognitive_architecture_test",
       "label": "Cognitive Architecture Validation (HCP fMRI + Landauer)",
@@ -55330,8 +55372,45 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "id": "gw250114_ringdown_test",
+      "label": "GW250114 Black-Hole Spectroscopy \u2014 Kerr deviations consistent with zero",
+      "domain": "cosmology_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction"
+      ],
+      "desc": "The loudest black-hole merger yet recorded, analysed as a spectroscopy experiment. General relativity predicts that a remnant Kerr hole rings at frequencies and damping times fixed entirely by its mass and spin, so every fractional deviation parameter is exactly zero. LVK report the 220 mode constrained to a few percent and the first overtone to tens of percent, with the mass and spin inferred separately from the inspiral and the post-merger agreeing. This file records five such null parameters against pre-registered tolerances.",
+      "relevance": "The area-theorem side of GW250114 is already formalized (Foundations/Holography/AreaTheoremGW250114.lean, and the two horizon-area Measurements in GravitationalWaveTest.lean), and both files advertise \"Kerr-uniqueness consistent\" in prose. This benchmark closes that advertised-but-unproved claim with the actual spectroscopy numbers. The theoretical content is a null: for a Kerr remnant every fractional deviation vanishes identically, so the measurement can only ever fail, never confirm by construction \u2014 the cleanest shape a benchmark can have. Domain cosmology_gravity gains 7 benchmarks.",
+      "diffRationale": "Seven Measurements (three quasinormal-mode deviation parameters, two inspiral-versus-postmerger consistency parameters, and the 220 frequency and damping time as scale context) with symmetric-superset uncertainties over the published asymmetric credible intervals, each with a TestablePrediction instance and consistency proof, a conjunction recording that all five deviations bracket the GR null, and a falsifier. Bands are pre-registered tolerances, not derived \u2014 no Kerr quasinormal-mode spectrum exists in the library, and the module says so.",
+      "ref": "LIGO-Virgo-KAGRA (2025), arXiv:2509.08099",
+      "url": "https://doi.org/10.48550/arXiv.2509.08099",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "LVK 2025: Black Hole Spectroscopy and Tests of General Relativity with GW250114",
+          "url": "https://doi.org/10.48550/arXiv.2509.08099",
+          "type": "paper"
+        },
+        {
+          "title": "LVK 2025: GW250114 discovery paper (horizon areas, Hawking area theorem)",
+          "url": "https://doi.org/10.48550/arXiv.2509.08054",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
-      "body": "/- @experiment\n- name: gw150914_final_mass\n  display_name: \"GW150914 final BH mass (LIGO 2016)\"\n  lean_def: gw150914_final_mass\n  value: 62.2\n  uncertainty: 3.7\n  unit: \"M_sun\"\n  theory_bound: \"[50, 80]\"\n  theory_bound_name: \"GR BBH merger prediction\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: gw150914_primary_initial_mass\n  display_name: \"GW150914 primary BH initial mass (LIGO 2016)\"\n  lean_def: gw150914_primary_initial_mass\n  value: 36\n  uncertainty: 5\n  unit: \"M_sun\"\n  theory_bound: \"[20, 80]\"\n  theory_bound_name: \"Stellar-mass BH range for LIGO detection band\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: gw150914_secondary_initial_mass\n  display_name: \"GW150914 secondary BH initial mass (LIGO 2016)\"\n  lean_def: gw150914_secondary_initial_mass\n  value: 29\n  uncertainty: 4\n  unit: \"M_sun\"\n  theory_bound: \"[20, 80]\"\n  theory_bound_name: \"Stellar-mass BH range for LIGO detection band\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: gw150914_energy_radiated\n  display_name: \"GW150914 energy radiated (LIGO 2016)\"\n  lean_def: gw150914_energy_radiated\n  value: 3.0\n  uncertainty: 0.5\n  unit: \"M_sun c^2\"\n  theory_bound: \"(0, 10)\"\n  theory_bound_name: \"GR energy emission\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: speed_of_gravity\n  display_name: \"Speed of gravity c_g/c (GW170817)\"\n  lean_def: speed_of_gravity\n  value: 1.00\n  uncertainty: 0\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"GR prediction c_g = c\"\n  pass: true\n  reference: \"Abbott et al., ApJL 848, L13 (2017)\"\n  doi: \"10.3847/2041-8213/aa920c\"\n  year: 2017\n  lab: \"LIGO/Virgo\"\n- name: ligo_bbh_count\n  display_name: \"LIGO/Virgo BBH merger count (O1-O3)\"\n  lean_def: ligo_bbh_count\n  value: 90\n  uncertainty: 5\n  unit: \"events\"\n  theory_bound: \"[10, 500]\"\n  theory_bound_name: \"GR merger rate prediction\"\n  pass: true\n  reference: \"GWTC-3, Abbott et al. (2023)\"\n  doi: \"10.1103/PhysRevX.13.041039\"\n  year: 2023\n  lab: \"LIGO/Virgo\"\n- name: gw250114_initial_total_area\n  display_name: \"GW250114 pre-merger total horizon area (LIGO 2025)\"\n  lean_def: gw250114_initial_total_area\n  value: 240000\n  uncertainty: 24000\n  unit: \"km^2\"\n  theory_bound: \"[100000, 500000]\"\n  theory_bound_name: \"Stellar-mass BBH inspiral horizon-area range\"\n  pass: true\n  reference: \"LIGO-Virgo-KAGRA, Phys. Rev. Lett. (2025), arXiv:2509.08054\"\n  doi: \"10.1103/PhysRevLett.kw5g-d732\"\n  year: 2025\n  lab: \"LIGO\"\n- name: gw250114_final_area\n  display_name: \"GW250114 remnant horizon area (LIGO 2025)\"\n  lean_def: gw250114_final_area\n  value: 400000\n  uncertainty: 40000\n  unit: \"km^2\"\n  theory_bound: \"[216000, 800000]\"\n  theory_bound_name: \"Hawking 1971 area-theorem floor at the initial-area 1\u03c3-lower corner: A_final >= A_initial \u2212 \u03c3 = 216000 km\u00b2\"\n  pass: true\n  reference: \"LIGO-Virgo-KAGRA, Phys. Rev. Lett. (2025), arXiv:2509.08054\"\n  doi: \"10.1103/PhysRevLett.kw5g-d732\"\n  year: 2025\n  lab: \"LIGO\"",
+      "body": "/- @experiment\n- name: gw150914_final_mass\n  display_name: \"GW150914 final BH mass (LIGO 2016)\"\n  lean_def: gw150914_final_mass\n  value: 62.2\n  uncertainty: 3.7\n  unit: \"M_sun\"\n  theory_bound: \"[50, 80]\"\n  theory_bound_name: \"GR BBH merger prediction\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: gw150914_primary_initial_mass\n  display_name: \"GW150914 primary BH initial mass (LIGO 2016)\"\n  lean_def: gw150914_primary_initial_mass\n  value: 36\n  uncertainty: 5\n  unit: \"M_sun\"\n  theory_bound: \"[20, 80]\"\n  theory_bound_name: \"Stellar-mass BH range for LIGO detection band\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: gw150914_secondary_initial_mass\n  display_name: \"GW150914 secondary BH initial mass (LIGO 2016)\"\n  lean_def: gw150914_secondary_initial_mass\n  value: 29\n  uncertainty: 4\n  unit: \"M_sun\"\n  theory_bound: \"[20, 80]\"\n  theory_bound_name: \"Stellar-mass BH range for LIGO detection band\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: gw150914_energy_radiated\n  display_name: \"GW150914 energy radiated (LIGO 2016)\"\n  lean_def: gw150914_energy_radiated\n  value: 3.0\n  uncertainty: 0.5\n  unit: \"M_sun c^2\"\n  theory_bound: \"(0, 10)\"\n  theory_bound_name: \"GR energy emission\"\n  pass: true\n  reference: \"LIGO & Virgo Collaborations, PRL 116, 061102 (2016)\"\n  doi: \"10.1103/PhysRevLett.116.061102\"\n  year: 2016\n  lab: \"LIGO\"\n- name: speed_of_gravity\n  display_name: \"Speed of gravity c_g/c (GW170817)\"\n  lean_def: speed_of_gravity\n  value: 1.00\n  uncertainty: 3.0e-15\n  unit: \"dimensionless\"\n  theory_bound: \"[0.99999999999999, 1.00000000000001]\"\n  theory_bound_name: \"GR prediction c_g = c\"\n  pass: true\n  reference: \"Abbott et al., ApJL 848, L13 (2017)\"\n  doi: \"10.3847/2041-8213/aa920c\"\n  year: 2017\n  lab: \"LIGO/Virgo\"\n- name: ligo_bbh_count\n  display_name: \"LIGO/Virgo BBH merger count (O1-O3)\"\n  lean_def: ligo_bbh_count\n  value: 90\n  uncertainty: 5\n  unit: \"events\"\n  theory_bound: \"[10, 500]\"\n  theory_bound_name: \"GR merger rate prediction\"\n  pass: true\n  reference: \"GWTC-3, Abbott et al. (2023)\"\n  doi: \"10.1103/PhysRevX.13.041039\"\n  year: 2023\n  lab: \"LIGO/Virgo\"\n- name: gw250114_initial_total_area\n  display_name: \"GW250114 pre-merger total horizon area (LIGO 2025)\"\n  lean_def: gw250114_initial_total_area\n  value: 240000\n  uncertainty: 24000\n  unit: \"km^2\"\n  theory_bound: \"[100000, 500000]\"\n  theory_bound_name: \"Stellar-mass BBH inspiral horizon-area range\"\n  pass: true\n  reference: \"LIGO-Virgo-KAGRA, Phys. Rev. Lett. (2025), arXiv:2509.08054\"\n  doi: \"10.1103/PhysRevLett.kw5g-d732\"\n  year: 2025\n  lab: \"LIGO\"\n- name: gw250114_final_area\n  display_name: \"GW250114 remnant horizon area (LIGO 2025)\"\n  lean_def: gw250114_final_area\n  value: 400000\n  uncertainty: 40000\n  unit: \"km^2\"\n  theory_bound: \"[216000, 800000]\"\n  theory_bound_name: \"Hawking 1971 area-theorem floor at the initial-area 1\u03c3-lower corner: A_final >= A_initial \u2212 \u03c3 = 216000 km\u00b2\"\n  pass: true\n  reference: \"LIGO-Virgo-KAGRA, Phys. Rev. Lett. (2025), arXiv:2509.08054\"\n  doi: \"10.1103/PhysRevLett.kw5g-d732\"\n  year: 2025\n  lab: \"LIGO\"",
       "id": "gravitational_wave_test",
       "label": "Gravitational Wave Validation",
       "domain": "cosmology_gravity",
@@ -55635,7 +55714,7 @@
     },
     {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "body": "/- @experiment\n- name: alpha_inverse_codata2022\n  display_name: \"Inverse fine structure constant (CODATA 2022)\"\n  lean_def: alpha_inverse_codata2022\n  value: 137.035999177\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED consistency\"\n  pass: true\n  reference: \"Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: alpha_inverse_codata2018\n  display_name: \"Inverse fine structure constant (CODATA 2018)\"\n  lean_def: alpha_inverse_codata2018\n  value: 137.035999084\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2021\n  lab: \"CODATA\"\n- name: sin2_theta_w\n  display_name: \"Weak mixing angle sin^2(theta_W) MSbar (PDG 2024)\"\n  lean_def: sin2_theta_w\n  value: 0.23129\n  uncertainty: 0.00004\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.24]\"\n  theory_bound_name: \"EW precision fit\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: proton_electron_mass_ratio\n  display_name: \"Proton-to-electron mass ratio (CODATA 2022)\"\n  lean_def: proton_electron_mass_ratio\n  value: 1836.152673426\n  uncertainty: 0.000000032\n  unit: \"dimensionless\"\n  theory_bound: \"[1836.0, 1837.0]\"\n  theory_bound_name: \"QCD+QED consistency\"\n  pass: true\n  reference: \"Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: rydberg_constant\n  display_name: \"Rydberg constant R_inf (CODATA 2022)\"\n  lean_def: rydberg_constant\n  value: 10973731.568157\n  uncertainty: 0.000012\n  unit: \"m^-1\"\n  theory_bound: \"[10973731, 10973732]\"\n  theory_bound_name: \"QED hydrogen spectroscopy\"\n  pass: true\n  reference: \"Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: gravitational_constant\n  display_name: \"Newtonian gravitational constant G (CODATA 2022)\"\n  lean_def: gravitational_constant_scaled\n  value: 6.67430\n  uncertainty: 0.00015\n  unit: \"10^-11 m^3 kg^-1 s^-2\"\n  theory_bound: \"[6.67, 6.68]\"\n  theory_bound_name: \"Gravity measurement range\"\n  pass: true\n  reference: \"Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: proton_charge_radius\n  display_name: \"Proton charge radius (CODATA 2022)\"\n  lean_def: proton_charge_radius\n  value: 0.84075\n  uncertainty: 0.00640\n  unit: \"fm\"\n  theory_bound: \"[0.82, 0.88]\"\n  theory_bound_name: \"Hydrogen spectroscopy range\"\n  pass: true\n  reference: \"Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"",
+      "body": "/- @experiment\n- name: alpha_inverse_codata2022\n  display_name: \"Inverse fine structure constant (CODATA 2022)\"\n  lean_def: alpha_inverse_codata2022\n  value: 137.035999177\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED consistency\"\n  pass: true\n  reference: \"Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: alpha_inverse_codata2018\n  display_name: \"Inverse fine structure constant (CODATA 2018)\"\n  lean_def: alpha_inverse_codata2018\n  value: 137.035999084\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2021\n  lab: \"CODATA\"\n- name: sin2_theta_w\n  display_name: \"Weak mixing angle sin^2(theta_W) MSbar (PDG 2024)\"\n  lean_def: sin2_theta_w\n  value: 0.23129\n  uncertainty: 0.00004\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.24]\"\n  theory_bound_name: \"EW precision fit\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: proton_electron_mass_ratio\n  display_name: \"Proton-to-electron mass ratio (CODATA 2022)\"\n  lean_def: proton_electron_mass_ratio\n  value: 1836.152673426\n  uncertainty: 0.000000032\n  unit: \"dimensionless\"\n  theory_bound: \"[1836.0, 1837.0]\"\n  theory_bound_name: \"QCD+QED consistency\"\n  pass: true\n  reference: \"Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: rydberg_constant\n  display_name: \"Rydberg constant R_inf (CODATA 2022)\"\n  lean_def: rydberg_constant\n  value: 10973731.568157\n  uncertainty: 0.000012\n  unit: \"m^-1\"\n  theory_bound: \"[10973731, 10973732]\"\n  theory_bound_name: \"QED hydrogen spectroscopy\"\n  pass: true\n  reference: \"Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: gravitational_constant\n  display_name: \"Newtonian gravitational constant G (CODATA 2022)\"\n  lean_def: gravitational_constant_scaled\n  value: 6.67430\n  uncertainty: 0.00015\n  unit: \"10^-11 m^3 kg^-1 s^-2\"\n  theory_bound: \"[6.67, 6.68]\"\n  theory_bound_name: \"Gravity measurement range\"\n  pass: true\n  reference: \"Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: proton_charge_radius\n  display_name: \"Proton charge radius (CODATA 2022)\"\n  lean_def: proton_charge_radius\n  value: 0.84075\n  uncertainty: 0.00064\n  unit: \"fm\"\n  theory_bound: \"[0.82, 0.88]\"\n  theory_bound_name: \"Hydrogen spectroscopy range\"\n  pass: true\n  reference: \"Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"",
       "id": "fundamental_constants_test",
       "label": "CODATA 2022 Constants",
       "domain": "particle_physics",
@@ -55994,7 +56073,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "body": "/- @experiment\n- name: alpha_s_tau\n  display_name: \"Strong coupling alpha_s(m_tau) (PDG 2024)\"\n  lean_def: alpha_s_tau\n  value: 0.314\n  uncertainty: 0.014\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2024, Navas et al. (Phys. Rev. D 110, 030001), tau pre-average, Sec. 9.4.1\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling alpha_s(M_Z) world average (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at Z pole\"\n  pass: true\n  reference: \"PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_1tev\n  display_name: \"Strong coupling alpha_s(1 TeV) (CMS 2015)\"\n  lean_def: alpha_s_1tev\n  value: 0.0876\n  uncertainty: 0.0047\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at TeV\"\n  pass: true\n  reference: \"CMS Collaboration, Eur. Phys. J. C 75, 186 (2015)\"\n  doi: \"10.1140/epjc/s10052-015-3376-y\"\n  year: 2015\n  lab: \"CERN CMS\"\n- name: alpha1_inv_mz\n  display_name: \"Inverse U(1) coupling alpha1^-1(M_Z) (derived, PDG 2022 EW inputs)\"\n  lean_def: alpha1_inv_mz\n  value: 59.00\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[55, 65]\"\n  theory_bound_name: \"GUT normalization\"\n  pass: true\n  reference: \"derived from PDG 2022 EW parameters (LEP EWWG data)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"LEP/PDG\"\n- name: alpha2_inv_mz\n  display_name: \"Inverse SU(2) coupling alpha2^-1(M_Z) (derived, PDG 2022 EW inputs)\"\n  lean_def: alpha2_inv_mz\n  value: 29.57\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[27, 32]\"\n  theory_bound_name: \"Electroweak fit\"\n  pass: true\n  reference: \"derived from PDG 2022 EW parameters (LEP EWWG data)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"LEP/PDG\"",
+      "body": "/- @experiment\n- name: alpha_s_tau\n  display_name: \"Strong coupling alpha_s(m_tau) (PDG 2024)\"\n  lean_def: alpha_s_tau\n  value: 0.314\n  uncertainty: 0.014\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2024, Navas et al. (Phys. Rev. D 110, 030001), tau pre-average, Sec. 9.4.1\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling alpha_s(M_Z) world average (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at Z pole\"\n  pass: true\n  reference: \"PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_1tev\n  display_name: \"Strong coupling alpha_s(1 TeV) (CMS 2015)\"\n  lean_def: alpha_s_1tev\n  value: 0.0876\n  uncertainty: 0.0047\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at TeV\"\n  pass: true\n  reference: \"CMS Collaboration, Eur. Phys. J. C 75, 186 (2015)\"\n  doi: \"10.1140/epjc/s10052-015-3376-y\"\n  year: 2015\n  lab: \"CERN CMS\"\n- name: alpha1_inv_mz\n  display_name: \"Inverse U(1) coupling alpha1^-1(M_Z) (derived, PDG 2022 EW inputs)\"\n  lean_def: alpha1_inv_mz\n  value: 59.00\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[55, 65]\"\n  theory_bound_name: \"GUT normalization\"\n  pass: true\n  reference: \"derived from PDG 2022 EW parameters (LEP EWWG data)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"LEP/PDG\"\n- name: alpha2_inv_mz\n  display_name: \"Inverse SU(2) coupling alpha2^-1(M_Z) (derived, PDG 2022 EW inputs)\"\n  lean_def: alpha2_inv_mz\n  value: 29.57\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[27, 32]\"\n  theory_bound_name: \"Electroweak fit\"\n  pass: true\n  reference: \"derived from PDG 2022 EW parameters (LEP EWWG data)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"LEP/PDG\"\n- name: alpha3_inv_mz\n  display_name: \"Inverse SU(3) coupling alpha_3^-1(M_Z)\"\n  lean_def: alpha3_inv_mz\n  value: 8.475\n  uncertainty: 0.065\n  unit: \"dimensionless (inverse strong coupling at M_Z)\"\n  theory_bound: \"[8, 9]\"\n  theory_bound_name: \"Perturbative QCD inverse-coupling window at M_Z\"\n  pass: true\n  reference: \"inverse of the PDG 2024 alpha_s(M_Z) = 0.1180(9) (this file alpha_s_mz)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG world average\"\n  witness_level: intended",
       "id": "asymptotic_freedom_test",
       "label": "Asymptotic Freedom Validation",
       "domain": "particle_physics",
@@ -56123,6 +56202,48 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+      "id": "cpt_test",
+      "label": "CPT Invariance \u2014 three null tests across matter and antimatter",
+      "domain": "particle_physics",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction"
+      ],
+      "desc": "CPT symmetry is a theorem of any local Lorentz-invariant quantum field theory, and it forces particle and antiparticle to share a mass, a lifetime and a charge-to-mass ratio exactly. Three experiments test that at very different scales \u2014 BASE comparing proton and antiproton charge-to-mass ratios to sixteen parts per trillion, ALPHA comparing the antihydrogen 1S-2S transition against hydrogen, and the CPLEAR kaon evaluation bounding the neutral-kaon mass difference. All three are consistent with the predicted exact zero.",
+      "relevance": "The library's CPT machinery lives in Physics/QFT/Axioms/CPTTheorem.lean, where cpt_preserves_mass_gap (closed s799) and cpt_mass_expectation_invariant are proved at the Wightman level, and where a lone bare real cplear_mass_test_bound sat as a literal with only a positivity lemma attached and no Measurement, no uncertainty and no DOI. This file gives the theorem's empirical side a home: three cited records whose predicted value is exactly zero, plus a cross-file lock tying the antihydrogen frequency to the landed hydrogen 1S-2S centroid. Domain particle_physics gains 3 benchmarks.",
+      "diffRationale": "Three Measurements with symmetric published uncertainties, three TestablePrediction instances and consistency proofs, two zero-inclusion locks, an agreement theorem for the antihydrogen comparison, a cross-file bracket against SpectralTest's hydrogen 1S-2S record, and a falsifier. CPTTheorem.lean is cross-referenced by name only \u2014 importing the Wightman axiom module into a benchmark would pull the whole QFT axiom layer into the Validation tier for prose.",
+      "ref": "Borchert et al. (2022); Ahmadi et al. (2018); Angelopoulos et al. (1999)",
+      "url": "https://doi.org/10.1038/s41586-021-04203-w",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Borchert et al. 2022 (BASE): A 16-parts-per-trillion measurement of the antiproton-to-proton charge-mass ratio",
+          "url": "https://doi.org/10.1038/s41586-021-04203-w",
+          "type": "paper"
+        },
+        {
+          "title": "Ahmadi et al. 2018 (ALPHA): Characterization of the 1S-2S transition in antihydrogen",
+          "url": "https://doi.org/10.1038/s41586-018-0017-2",
+          "type": "paper"
+        },
+        {
+          "title": "Angelopoulos et al. 1999 (CPLEAR): K0-K0bar mass and decay-width differences, CPLEAR evaluation",
+          "url": "https://doi.org/10.1016/S0370-2693(99)01333-7",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
       "body": "/- @experiment\n- name: ckm_vud\n  display_name: \"|V_ud| CKM global fit (PDG 2022)\"\n  lean_def: ckm_vud\n  value: 0.97435\n  uncertainty: 0.00016\n  unit: \"dimensionless\"\n  theory_bound: \"[0.97, 0.98]\"\n  theory_bound_name: \"CKM unitarity constraint\"\n  pass: true\n  reference: \"PDG 2022, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"PDG\"\n- name: ckm_vus\n  display_name: \"|V_us| CKM global fit (PDG 2022)\"\n  lean_def: ckm_vus\n  value: 0.22500\n  uncertainty: 0.00067\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.23]\"\n  theory_bound_name: \"Cabibbo angle\"\n  pass: true\n  reference: \"PDG 2022, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"PDG\"\n- name: ckm_vcb\n  display_name: \"|V_cb| CKM global fit (PDG 2022)\"\n  lean_def: ckm_vcb\n  value: 0.04182\n  uncertainty: 0.00085\n  unit: \"dimensionless\"\n  theory_bound: \"[0.03, 0.06]\"\n  theory_bound_name: \"CKM second generation\"\n  pass: true\n  reference: \"PDG 2022, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"PDG\"\n- name: jarlskog_invariant\n  display_name: \"Jarlskog invariant J (PDG 2022)\"\n  lean_def: jarlskog_invariant\n  value: 0.0000308\n  uncertainty: 0.0000015\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 0.0001)\"\n  theory_bound_name: \"CP violation measure\"\n  pass: true\n  reference: \"PDG 2022, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"PDG\"",
       "id": "cp_violation_test",
@@ -56239,7 +56360,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
-      "body": "/- @experiment\n- name: proton_lifetime_limit\n  display_name: \"Proton lifetime p -> e+ pi0 (Super-K 2020)\"\n  lean_def: proton_lifetime_limit\n  value: 2.4e34\n  uncertainty: 0\n  unit: \"years\"\n  theory_bound: \"[1e34, inf)\"\n  theory_bound_name: \"GUT proton stability\"\n  pass: true\n  reference: \"Takenaka et al., Phys. Rev. D 102, 112011 (2020)\"\n  doi: \"10.1103/PhysRevD.102.112011\"\n  year: 2020\n  lab: \"Super-Kamiokande\"\n- name: weak_mixing_angle_pdg\n  display_name: \"Weak mixing angle sin^2 theta_W(M_Z) (PDG 2020)\"\n  lean_def: weak_mixing_angle_pdg\n  value: 0.23121\n  uncertainty: 0.00004\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.24]\"\n  theory_bound_name: \"SM electroweak fit\"\n  pass: true\n  reference: \"PDG 2020 MS-bar scheme\"\n  doi: \"10.1093/ptep/ptaa104\"\n  year: 2020\n  lab: \"PDG\"",
+      "body": "/- @experiment\n- name: proton_lifetime_limit\n  display_name: \"Proton lifetime p -> e+ pi0 (Super-K 2020)\"\n  lean_def: proton_lifetime_limit\n  value: 2.4e34\n  uncertainty: 0\n  unit: \"years\"\n  theory_bound: \"[1e34, inf)\"\n  theory_bound_name: \"GUT proton stability\"\n  pass: true\n  reference: \"Takenaka et al., Phys. Rev. D 102, 112011 (2020)\"\n  doi: \"10.1103/PhysRevD.102.112011\"\n  year: 2020\n  lab: \"Super-Kamiokande\"\n- name: proton_lifetime_nuK_limit\n  display_name: \"Proton lifetime p -> nubar K+ (Super-K 2014)\"\n  lean_def: proton_lifetime_nuK_limit\n  value: 5.9e33\n  uncertainty: 0\n  unit: \"years\"\n  theory_bound: \"[1e33, inf)\"\n  theory_bound_name: \"Surviving-GUT region for the dimension-5 kaon channel\"\n  pass: true\n  reference: \"Super-Kamiokande, Phys. Rev. D 90, 072005 (2014)\"\n  doi: \"10.1103/PhysRevD.90.072005\"\n  year: 2014\n  lab: \"Super-Kamiokande (260 kiloton-year exposure)\"\n  witness_level: intended\n- name: weak_mixing_angle_pdg\n  display_name: \"Weak mixing angle sin^2 theta_W(M_Z) (PDG 2020)\"\n  lean_def: weak_mixing_angle_pdg\n  value: 0.23121\n  uncertainty: 0.00004\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.24]\"\n  theory_bound_name: \"SM electroweak fit\"\n  pass: true\n  reference: \"PDG 2020 MS-bar scheme\"\n  doi: \"10.1093/ptep/ptaa104\"\n  year: 2020\n  lab: \"PDG\"",
       "id": "gut_test",
       "label": "GUT & Symmetry Breaking Validation",
       "domain": "particle_physics",
@@ -56352,6 +56473,44 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "id": "hydrogen_spectrum_test",
+      "label": "Hydrogen Spectrum \u2014 Computable Bohr Ladder vs NIST Lines",
+      "domain": "particle_physics",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction",
+        "computable_hydrogen"
+      ],
+      "desc": "The computable Bohr ladder of PhysProof/Computable/HydrogenSpectrum.lean meets three real NIST data \u2014 the Lyman-\u03b1 and Balmer-\u03b1 vacuum wavelengths and the ionization energy of hydrogen. The Rydberg literal 136057/10000 eV is pinned to the CODATA-2018 Rydberg frequency through the SI-exact e/h; the three Bohr numbers are locked to the formulas that produce them; the reduced-mass Bohr predictions land inside a fine-structure-sized tolerance (3e-5) of the NIST data while the infinite-mass Bohr model, granted the same tolerance, is refuted at every line; and the ionization energy is sandwiched between the reduced-mass Bohr rung and the Dirac \u03b1\u00b2/4 rung, the gap being the size of the 1S Lamb shift.",
+      "relevance": "This is the first benchmark that reaches the computable module \u2014 the file whose whole point is that formal physics should compute numbers. Before session 889 its three \"Measurements\" were the Bohr formula wearing a CODATA DOI, invisible to the benchmark (outside the extractor's Validation glob), with a transition function whose sign was inverted (hydrogenTransition 2 1 evaluated to \u221210.2 eV against its own Expected comment). Now the numbers are derived where the theory permits (every lock is a kernel-checked rational identity) and tested where it does not (the NIST lines could have failed and did not; the infinite-mass rival could have survived and did not). The correction ladder \u2014 Bohr, reduced mass, Dirac, Lamb \u2014 is stated as kernel-checked inequalities, each rung landing closer to the datum. Domain particle_physics gains three real benchmarks.",
+      "diffRationale": "Six Measurement records (three derived Bohr values relabelled honestly with doi empty, three NIST data), three TestablePrediction instances with consistency proofs, four matches_derived locks, three infinite-mass falsifiers plus one modus-tollens chain, one Dirac sandwich \u2014 all closed by norm_num over \u211a. No sorrys, kernel axioms only.",
+      "ref": "NIST Atomic Spectra Database (NIST SRD 78), H I lines and ionization energy; CODATA 2018/2022 via SpectralTest and ParticleZooTest",
+      "url": "https://doi.org/10.18434/T4W30F",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "NIST Atomic Spectra Database (SRD 78), H I lines and ionization energies",
+          "url": "https://doi.org/10.18434/T4W30F",
+          "type": "paper"
+        },
+        {
+          "title": "CODATA 2022 recommended values (Mohr, Newell, Taylor, Tiesinga)",
+          "url": "https://doi.org/10.1103/RevModPhys.97.025002",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
       "body": "/- @experiment\n- name: lamb_shift_2s_2p\n  display_name: \"Hydrogen 2S-2P Lamb shift (Lundeen & Pipkin 1981)\"\n  lean_def: lamb_shift_2s_2p\n  value: 1057.845\n  uncertainty: 0.009\n  unit: \"MHz\"\n  theory_bound: \"[1050, 1065]\"\n  theory_bound_name: \"QED prediction window\"\n  pass: true\n  reference: \"Lundeen & Pipkin, PRL 46, 232 (1981)\"\n  doi: \"10.1103/PhysRevLett.46.232\"\n  year: 1981\n  lab: \"Harvard\"\n- name: lamb_shift_qed_prediction\n  display_name: \"Lamb shift QED prediction (Eides et al. 2001)\"\n  lean_def: lamb_shift_qed_prediction\n  value: 1057.833\n  uncertainty: 0.004\n  unit: \"MHz\"\n  theory_bound: \"[1050, 1065]\"\n  theory_bound_name: \"QED prediction window\"\n  pass: true\n  reference: \"Eides et al., Phys. Rep. 342, 63 (2001)\"\n  doi: \"10.1016/S0370-1573(00)00077-6\"\n  year: 2001\n  lab: \"Theory\"",
       "id": "lamb_shift_test",
@@ -56428,7 +56587,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
-      "body": "/- @experiment\n- name: neutrino_mass_katrin\n  display_name: \"Neutrino mass upper bound (KATRIN 2024)\"\n  lean_def: neutrino_mass_katrin\n  value: 0.45\n  uncertainty: 0\n  unit: \"eV\"\n  theory_bound: \"[0, 2]\"\n  theory_bound_name: \"Seesaw mechanism prediction\"\n  pass: true\n  reference: \"KATRIN Collaboration, Nature Physics (2024)\"\n  doi: \"10.1038/s41567-024-02436-w\"\n  year: 2024\n  lab: \"KATRIN\"\n- name: delta_m21_squared\n  display_name: \"Neutrino mass-squared difference (solar)\"\n  lean_def: delta_m21_squared\n  value: 7.53\n  uncertainty: 0.18\n  unit: \"1e-5 eV^2\"\n  theory_bound: \"[6, 9]\"\n  theory_bound_name: \"Solar neutrino oscillation\"\n  pass: true\n  reference: \"Super-Kamiokande + SNO, PDG 2022\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"Super-Kamiokande\"\n- name: neutrino_generations_lep\n  display_name: \"Number of neutrino generations N_nu (LEP)\"\n  lean_def: neutrino_generations_lep\n  value: 2.9840\n  uncertainty: 0.0082\n  unit: \"dimensionless\"\n  theory_bound: \"[2.9, 3.1]\"\n  theory_bound_name: \"SM 3-generation prediction\"\n  pass: true\n  reference: \"LEP EWWG, Phys. Rept. 427, 257 (2006)\"\n  doi: \"10.1016/j.physrep.2005.12.006\"\n  year: 2006\n  lab: \"LEP\"",
+      "body": "/- @experiment\n- name: neutrino_mass_katrin\n  display_name: \"Neutrino mass upper bound (KATRIN 2025, 259 days)\"\n  lean_def: neutrino_mass_katrin\n  value: 0.45\n  uncertainty: 0\n  unit: \"eV\"\n  theory_bound: \"[0, 2]\"\n  theory_bound_name: \"Seesaw mechanism prediction\"\n  pass: true\n  reference: \"KATRIN Collaboration, Science 388, 180 (2025)\"\n  doi: \"10.1126/science.adq9592\"\n  year: 2025\n  lab: \"KATRIN\"\n- name: delta_m21_squared\n  display_name: \"Neutrino mass-squared difference (solar)\"\n  lean_def: delta_m21_squared\n  value: 7.53\n  uncertainty: 0.18\n  unit: \"1e-5 eV^2\"\n  theory_bound: \"[6, 9]\"\n  theory_bound_name: \"Solar neutrino oscillation\"\n  pass: true\n  reference: \"Super-Kamiokande + SNO, PDG 2022\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"Super-Kamiokande\"\n- name: neutrino_generations_lep\n  display_name: \"Number of neutrino generations N_nu (LEP)\"\n  lean_def: neutrino_generations_lep\n  value: 2.9840\n  uncertainty: 0.0082\n  unit: \"dimensionless\"\n  theory_bound: \"[2.9, 3.1]\"\n  theory_bound_name: \"SM 3-generation prediction\"\n  pass: true\n  reference: \"LEP EWWG, Phys. Rept. 427, 257 (2006)\"\n  doi: \"10.1016/j.physrep.2005.12.006\"\n  year: 2006\n  lab: \"LEP\"",
       "id": "neutrino_test",
       "label": "Neutrino Mass & LEP Validation",
       "domain": "particle_physics",
@@ -56445,7 +56604,7 @@
       ],
       "desc": "KATRIN neutrino mass bound and LEP generation count \u2014 GUT constraints",
       "relevance": "The KATRIN upper bound m_\u03bd < 0.45 eV (Nature Physics, 2024) constrains the",
-      "ref": "KATRIN, Nature Physics (2024); LEP EWWG",
+      "ref": "KATRIN, Science 388, 180 (2025); LEP EWWG",
       "url": "https://www.katrin.kit.edu/",
       "integrity": "100",
       "findings": "0",
@@ -57449,6 +57608,49 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+      "id": "sorkin_three_slit_test",
+      "label": "Sorkin Three-Slit Parameter \u2014 No Third-Order Interference",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction",
+        "born_rule_from_bits"
+      ],
+      "desc": "The Sorkin third-order interference parameter. Because the Born rule is a quadratic form in the amplitude, the three-slit term I_ABC = P_ABC - P_AB - P_AC - P_BC + P_A + P_B + P_C vanishes identically \u2014 pairwise interference already exhausts all interference. Kauten et al. (2017) bound the normalized parameter to (0.0 pm 3.1)e-5 in a five-path interferometer; Sinha et al. (2010) reported the first three-slit test at the e-2 level.",
+      "relevance": "This is a rare benchmark where the theoretical side is DERIVED rather than asserted \u2014 `sorkin_third_order_vanishes` in Foundations/Probability/BornRuleFromBits.lean proves the third-order term is exactly zero by sesquilinearity, with no normalization hypothesis, and the experiments bound the measured parameter against that exact zero. Sorkin proposed the measurement as a test of quantum mechanics itself within the wider space of generalized measure theories, where a nonzero kappa would signal a genuinely third-order (post-quantum) measure. Domain quantum_info gains 2 benchmarks.",
+      "diffRationale": "Two Measurements (Kauten 2017 five-path bound, Sinha 2010 three-slit) + two TestablePrediction instances + two consistency theorems + a derived-value lock conjoining the kernel-checked identity with the band membership + a falsifier excluding third-order interference above the Kauten resolution. No sorrys; the theory side is a proved theorem, not a literal.",
+      "ref": "Sorkin (1994); Sinha et al. (2010); Kauten et al. (2017)",
+      "url": "https://doi.org/10.1088/1367-2630/aa5d98",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Kauten, Keil, Kaufmann, Pressl, Brukner, Weihs 2017: Obtaining tight bounds on higher-order interferences with a 5-path interferometer",
+          "url": "https://doi.org/10.1088/1367-2630/aa5d98",
+          "type": "paper"
+        },
+        {
+          "title": "Sinha, Couteau, Jennewein, Laflamme, Weihs 2010: Ruling Out Multi-Order Interference in Quantum Mechanics",
+          "url": "https://doi.org/10.1126/science.1190545",
+          "type": "paper"
+        },
+        {
+          "title": "Sorkin 1994: Quantum mechanics as quantum measure theory",
+          "url": "https://arxiv.org/abs/gr-qc/9401003",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
       "id": "super_dense_coding_test",
       "label": "Superdense Coding \u2014 Channel Capacity Beyond the Classical Limit",
@@ -57510,6 +57712,44 @@
         {
           "title": "Ren et al. 2017: Ground-to-satellite quantum teleportation",
           "url": "https://arxiv.org/abs/1707.00934",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
+      "id": "quantum_speed_limit_datum_test",
+      "label": "Margolus-Levitin Falsifier Chain \u2014 the axiom made refutable in form",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "falsifiability",
+        "margolus_levitin"
+      ],
+      "desc": "The empirical falsifier chain for the Margolus-Levitin action bound. Given any measurement whose interval is realized by actual orthogonalizing evolutions, the ML axiom predicts every value in it lies at or above pi*hbar/2; contrapositively, a measurement violating that floor refutes the realization premise. The datum stays universally quantified \u2014 no concrete action measurement in joule-seconds has been located, so the chain is stated in the one form that is falsifiable without being vacuous.",
+      "relevance": "The s888 atlas seat found zero axioms in the kernel closure of any datum-bearing validation theorem, and docs/AXIOM-LEDGER.md section 4 asked whether that is structural. This file answers the question for the one zero-coverage axiom that is a real inequality. It is load-bearing in exactly one place \u2014 the physical-premise predicate, the hypothesis that measured values arise from genuine orthogonalizing evolutions \u2014 because every statement about rational literals is provable by arithmetic alone. The chain therefore shows both what empirical grounding of an axiom would look like and why it is so rare. Domain information_theory gains a falsifier chain but no experiment row.",
+      "diffRationale": "Two theorems over an abstract Measurement plus positive axiom pins. The first discharges the ML wrapper under a realization hypothesis; the second is its modus tollens via Measurement.falsifies. No @experiment rows, no TestablePrediction instance, no concrete literals \u2014 deliberately, since no published quantum-speed-limit action datum quotes a scalar with an uncertainty in joule-seconds. Expected axiom closure is the kernel three plus two project axioms, asserted positively rather than with assert_pure_kernel.",
+      "ref": "Margolus-Levitin Physica D 120 (1998); Ness et al., Sci. Adv. 7, eabj9119 (2021)",
+      "url": "https://doi.org/10.1016/S0167-2789(98)00054-2",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Margolus & Levitin 1998: The maximum speed of dynamical evolution",
+          "url": "https://doi.org/10.1016/S0167-2789(98)00054-2",
+          "type": "paper"
+        },
+        {
+          "title": "Ness et al. 2021: Observing crossover between quantum speed limits",
+          "url": "https://doi.org/10.1126/sciadv.abj9119",
           "type": "paper"
         }
       ],

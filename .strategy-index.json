@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-30T15:16:44.968535",
+  "generated": "2026-08-30T16:45:32.500819",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -37465,6 +37465,96 @@
       "sorry_refs": [
         "PVMIntegration.lean"
       ]
+    },
+    {
+      "description": "**The package's diagnosis was wrong in four of five items, and checking each at",
+      "session": 890,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A16 was called a \"parse default\" bug.** There is no parse bug.",
+      "session": 890,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A15 asked for the global depth default to flip 2 \u2192 1.** That is broader",
+      "session": 890,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A13's premise was half right.** `specificity` (backtick density) genuinely",
+      "session": 890,
+      "heading": "What worked",
+      "sorry_refs": [
+        "specificity"
+      ]
+    },
+    {
+      "description": "**A1's renderers alone would have been half a fix.** `check-doc-staleness`",
+      "session": 890,
+      "heading": "What worked",
+      "sorry_refs": [
+        "check-doc-staleness"
+      ]
+    },
+    {
+      "description": "**What didn't work \u2014 my own first drafts, three times:**",
+      "session": 890,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Plant the pre-fix literal.** For any self-healing marker, the test is not",
+      "session": 890,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A taxonomy mirror should verify, not assert.** `render_proof_kinds` carries",
+      "session": 890,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "render_proof_kinds"
+      ]
+    },
+    {
+      "description": "**An invisible failure earns an error, not a warning.** The tour-narration",
+      "session": 890,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Read the JSON keys before querying them.** Cost me a crash on",
+      "session": 890,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "a metric that was correct but never written down (A16),",
+      "session": 890,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "a default that was documented but never delivered (A15),",
+      "session": 890,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "a score that was computed but never remembered, so its decay could not be",
+      "session": 890,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "an authored layer that would have applied cleanly to keys that did not exist",
+      "session": 890,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -41317,11 +41407,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "process-reform",
-      "description": "s887 rethink APPROVED: the hardest theorems are construction-shaped but every scheduler only sees sorrys \u2014 a regime deadlock (5 refused-escape statement bugs keep PROOF-mode alive, 9 consecutive declines of the ranked #1). Executing the blanket-L2 half now: re-derivation gate (R4), warrant_empty det"
-    },
-    {
-      "type": "strategy",
       "context": "session_888",
       "description": "session 888: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -41454,6 +41539,36 @@
       "type": "discovery",
       "context": "the close-out gate would have eaten its own session's output: a five-lane read-only audit of the shared tree found that",
       "description": "--plg"
+    },
+    {
+      "type": "strategy",
+      "context": "session_890",
+      "description": "session 890: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "s890-lei-b",
+      "description": "session plan: execute the LEI-B tooling batch (prop-2026-08-30-002, pre-authorized under the s837 blanket) in package order A1 renderer keys, A16 PLG plumbing, A15 explain depth, A13 journal-scorer persistence, A12 tour narration. Explicitly NOT swinging at horizontalLift_unique: s887 measured targe"
+    },
+    {
+      "type": "discovery",
+      "context": "lei-b-a1-tolerance-blindness",
+      "description": "A1's renderers were only half the fix: check-doc-staleness compares with 'diff > 5 AND rel > 5%', an absolute floor calibrated for counts in the hundreds (done 657, journals 816). At papers=12 that let a doc claim 7 \u2014 a 42 percent error \u2014 because 5 > 5 is false. So the five new small counts would ha"
+    },
+    {
+      "type": "discovery",
+      "context": "journal-scorer-diverges-from-legibility",
+      "description": "persisting the journal score across all 790 scoreable journals made a progressive failure visible for the first time: at-ceiling rate went 2 percent over the first 200 sessions, to 30 percent over 600-799, to 60 percent over the last 50, to 78 percent over the last 18. The scorer used to discriminat"
+    },
+    {
+      "type": "discovery",
+      "context": "journal-scorer-diverges-from-legibility",
+      "description": "persisting the journal score across 790 journals made a progressive failure visible for the first time: at-ceiling rate went 2 percent over the first 200 sessions, to 30 percent over 600-799, to 60 percent over the last 50, to 78 percent over the last 18. The scorer used to discriminate and stopped."
+    },
+    {
+      "type": "discovery",
+      "context": "a13-specificity-anticorrelated",
+      "description": "the journal scorer's specificity dimension is backtick density, and on its own corpus it runs BACKWARDS: before today's change the four journals with the lowest specificity were the four longest and most substantive \u2014 s888 landed ten road units, wrote 31KB, and scored 87, while a 9KB session scored "
     }
   ],
   "effectiveness": [
@@ -46787,10 +46902,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5112,
+    "journal_insights": 5126,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 28,
+    "activity_events": 33,
     "effectiveness_scored": 348
   },
   "by_module": {

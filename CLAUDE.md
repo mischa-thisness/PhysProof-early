@@ -283,7 +283,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-30T15:17:44-06:00 -->
+<!-- Last updated: 2026-08-30T16:46:30-06:00 -->
 
 ## Current Project State
 
@@ -316,15 +316,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       889 sessions
+       890 sessions
 
 ### Next Priority
-1. **Mischa's per-item pass on `META/lei-package-2026-08-29.md`**
-   (`prop-2026-08-30-001`). A14 — the always-load contract — is the
-   load-bearing item; the s887 package precedent is one decision session.
-2. **LEI-B** (`prop-2026-08-30-002`) executes next session under the s837
-   blanket in package order A1, A16, A15, A13, A12, the three report-only
-   linters, `lift-module-header.py` written and self-tested but not applied,
-   the render-audit plumbing — each recorded in journal and live feed.
-3. **Follow-ups deferred by design:** the `s_lei()` briefing section, the
+1. **`prop-2026-08-30-001` still needs Mischa's per-item pass.** A14 (the
+   always-load contract) is the load-bearing item and this session produced its
+   first real measurement — see *Open questions*.
+2. **Finish LEI-B**: the three report-only linters, `lift-module-header.py`
+   (write and self-test; do **not** apply), the papers render-audit plumbing.
+   `prop-2026-08-30-002` stays open until then.
+3. **A12's content half** — 49 unauthored tour stops. One pathway per session,
+   written properly, beats all of them written thinly.
 - …(truncated — see latest journal)
