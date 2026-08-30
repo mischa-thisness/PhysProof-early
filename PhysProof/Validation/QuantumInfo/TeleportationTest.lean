@@ -174,7 +174,8 @@ def teleportation_fidelity : Measurement where
     `teleportation_fidelity` above, which is a measured observable and
     correctly carries ± 0.01.
 
-    Reference: Yin et al., Science 356, 1140-1144 (2017). -/
+    Reference: Yin et al., Science 356, 1140-1144 (2017).
+    exact-by-definition: a surveyed geodetic separation, not an observable. -/
 def entanglement_distance : Measurement where
   experimentName := "Entanglement distribution distance (Micius 2017)"
   source := "Yin et al., Science 356, 1140-1144 (2017)"

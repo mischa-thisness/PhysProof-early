@@ -12,7 +12,7 @@ relevance: The KATRIN upper bound m_ν < 0.45 eV (Nature Physics, 2024) constrai
   PatiSalam.lean. The LEP measurement N_ν = 2.9840 ± 0.0082 (from Z invisible width)
   confirms exactly 3 generations — anomaly cancellation REQUIRES complete generations,
   validating AnomalyCancellation.lean.
-ref: KATRIN, Nature Physics (2024); LEP EWWG
+ref: KATRIN, Science 388, 180 (2025); LEP EWWG
 url: https://www.katrin.kit.edu/
 links:
   - KATRIN Collaboration 2024: Direct neutrino-mass measurement based on 259 days of KATRIN data | https://arxiv.org/abs/2406.13516 | paper
@@ -22,7 +22,7 @@ contagion: 0
 ---
 /- @experiment
 - name: neutrino_mass_katrin
-  display_name: "Neutrino mass upper bound (KATRIN 2024)"
+  display_name: "Neutrino mass upper bound (KATRIN 2025, 259 days)"
   lean_def: neutrino_mass_katrin
   value: 0.45
   uncertainty: 0
@@ -30,9 +30,9 @@ contagion: 0
   theory_bound: "[0, 2]"
   theory_bound_name: "Seesaw mechanism prediction"
   pass: true
-  reference: "KATRIN Collaboration, Nature Physics (2024)"
-  doi: "10.1038/s41567-024-02436-w"
-  year: 2024
+  reference: "KATRIN Collaboration, Science 388, 180 (2025)"
+  doi: "10.1126/science.adq9592"
+  year: 2025
   lab: "KATRIN"
 - name: delta_m21_squared
   display_name: "Neutrino mass-squared difference (solar)"
@@ -90,7 +90,7 @@ on the number of neutrino generations — testing GUT predictions.
 
 ## References
 
-- KATRIN Collaboration, Nature Physics (2024)
+- KATRIN Collaboration, Science 388, 180 (2025) — the 0.45 eV bound (arXiv:2406.13516)
 - Super-Kamiokande: Δm²₂₁ measurement
 - LEP Electroweak Working Group: N_ν from Z invisible width
 -/
@@ -110,9 +110,9 @@ AnomalyCancellation.lean.
 -/
 
 /- REFERENCES
-PAPER: KATRIN Collaboration, "Direct neutrino-mass measurement based on 259 days of KATRIN data", Nature Physics (2024)
-  url: https://doi.org/10.1038/s41567-024-02436-w
-  doi: 10.1038/s41567-024-02436-w
+PAPER: KATRIN Collaboration, "Direct neutrino-mass measurement based on 259 days of KATRIN data", Science 388, 180-185 (2025)
+  url: https://doi.org/10.1126/science.adq9592
+  doi: 10.1126/science.adq9592
   cited_by: 180
   "Kinematic neutrino mass bound: m_nu < 0.45 eV at 90% CL from tritium beta decay"
 
@@ -142,13 +142,19 @@ set_option linter.style.longLine false
 namespace PhysProof
 
 /-- KATRIN direct kinematic neutrino mass upper bound.
-    m_ν < 0.45 eV at 90% CL from tritium β-decay endpoint.
-    Reference: KATRIN Collaboration, Nature Physics (2024). -/
+    m_ν < 0.45 eV at 90% CL from the tritium β-decay endpoint, 259 days of data.
+    Reference: KATRIN Collaboration, Science 388, 180 (2025), arXiv:2406.13516.
+    Session 889 citation repair: the record previously carried
+    `10.1038/s41567-024-02436-w`, which resolves to an IceCube paper (a search
+    for quantum-gravity decoherence with atmospheric neutrinos, Nat. Phys. 20,
+    913 (2024)) — an unrelated paper's DOI grafted onto the value. The 0.8 eV
+    KATRIN bound was Nature Physics 18, 160 (2022); the 0.45 eV bound is the
+    2025 Science paper cited here. -/
 def neutrino_mass_katrin : Measurement where
-  experimentName := "Neutrino mass upper bound (KATRIN 2024)"
-  source := "KATRIN Collaboration, Nature Physics (2024)"
-  doi := "10.1038/s41567-024-02436-w"
-  year := 2024
+  experimentName := "Neutrino mass upper bound (KATRIN 2025, 259 days)"
+  source := "KATRIN Collaboration, Science 388, 180 (2025)"
+  doi := "10.1126/science.adq9592"
+  year := 2025
   value := 45 / 100 -- 0.45 eV (upper bound)
   uncertainty := 0 -- This is an upper bound, not a central value
   uncertainty_nonneg := le_refl 0

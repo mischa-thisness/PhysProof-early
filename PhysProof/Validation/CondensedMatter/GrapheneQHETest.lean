@@ -234,7 +234,9 @@ namespace PhysProof
 /-- Hall resistance at the ν = 2 plateau of monolayer graphene.
     Numerically `R_xy = R_K / 2 = 25812.80745 / 2 = 12906.403725 Ω`
     (post-2019-SI exact up to the final digit).
-    Reference: Novoselov et al., Nature 438, 197 (2005). -/
+    Reference: Novoselov et al., Nature 438, 197 (2005).
+    hygiene-ok: the value is the SI-exact R_K/2 written to its exact decimals; the
+    ± is the plateau tolerance, not the resolution of the value. -/
 def graphene_rxy_nu2 : Measurement where
   experimentName := "Graphene R_xy at filling factor ν = 2 (Novoselov 2005)"
   source := "Novoselov et al., Nature 438, 197 (2005)"
@@ -259,7 +261,9 @@ def graphene_rxy_nu6 : Measurement where
   dimension := Dimension.dimensionless
 
 /-- Hall resistance at the ν = 10 plateau of monolayer graphene.
-    Numerically `R_xy = R_K / 10 = 2581.280745 Ω` (exact). -/
+    Numerically `R_xy = R_K / 10 = 2581.280745 Ω` (exact).
+    hygiene-ok: the value is the SI-exact R_K/10 written to its exact decimals;
+    the ± is the plateau tolerance, not the resolution of the value. -/
 def graphene_rxy_nu10 : Measurement where
   experimentName := "Graphene R_xy at filling factor ν = 10"
   source := "Novoselov et al., Nature 438, 197 (2005); metrological follow-ups"

@@ -79,9 +79,9 @@ contagion: 0
   display_name: "Speed of gravity c_g/c (GW170817)"
   lean_def: speed_of_gravity
   value: 1.00
-  uncertainty: 0
+  uncertainty: 3.0e-15
   unit: "dimensionless"
-  theory_bound: "[0.999, 1.001]"
+  theory_bound: "[0.99999999999999, 1.00000000000001]"
   theory_bound_name: "GR prediction c_g = c"
   pass: true
   reference: "Abbott et al., ApJL 848, L13 (2017)"
@@ -281,12 +281,13 @@ def gw150914_energy_radiated : Measurement where
     nowhere in the cited paper (tighter than the published lower edge by ~4×);
     all four sites now carry the paper's asymmetric window verbatim.
 
-    We encode c_g/c = 1 with `uncertainty := 0` — a deliberate collapse to
-    the point value: the constraint half-widths (≲ 3 × 10⁻¹⁵) sit ~12 orders
-    of magnitude below the [0.999, 1.001] theory band, so it changes no
-    downstream check. Note ℚ could encode the edges exactly; the 0 is a
-    modeling choice that understates the true window (see the in-line
-    comment).
+    We encode c_g/c = 1 with `uncertainty := 3 × 10⁻¹⁵`, the symmetric superset
+    of the published asymmetric window −3 × 10⁻¹⁵ ≤ (c_g − c)/c ≤ +7 × 10⁻¹⁶
+    (Abbott et al. 2017, §4): the encoded interval contains the true one, so
+    nothing is understated, and the theory band below is pre-registered at
+    ±10⁻¹⁴ — ten times the datum's half-width — so this benchmark can fail
+    (session 889; until then the record carried `uncertainty := 0` and a
+    ±10⁻³ band with eleven decades of slack).
     Reference: Abbott et al., ApJL 848, L13 (2017). -/
 def speed_of_gravity : Measurement where
   experimentName := "Speed of gravity c_g/c (GW170817)"
@@ -294,8 +295,8 @@ def speed_of_gravity : Measurement where
   doi := "10.3847/2041-8213/aa920c"
   year := 2017
   value := 1 -- c_g/c = 1.00
-  uncertainty := 0 -- constraint is −3e-15 ≤ Δ ≤ +7e-16 (asymmetric), effectively zero at our precision
-  uncertainty_nonneg := le_refl 0
+  uncertainty := 3 / 10 ^ 15 -- symmetric superset of the asymmetric window −3e-15 ≤ Δ ≤ +7e-16
+  uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
 /-- Number of BBH merger events in LIGO/Virgo O3 run.
@@ -400,14 +401,17 @@ theorem gw250114_area_increase_1sigma :
 inductive GravitySpeedTest : Type
 
 /-- The speed of gravity test: GR predicts c_g/c = 1 exactly.
-    Theoretical bound: [0.999, 1.001]. -/
+    Theoretical bound: [1 − 10⁻¹⁴, 1 + 10⁻¹⁴] (tightened s889 from [0.999, 1.001];
+    the datum's half-width is 3 × 10⁻¹⁵, so the band has ~0.5 decades of room
+    rather than eleven). -/
 noncomputable instance : TestablePrediction GravitySpeedTest where
-  theoreticalBound := Set.Icc (999/1000) (1001/1000)
+  theoreticalBound := Set.Icc (99999999999999/100000000000000) (100000000000001/100000000000000)
   measurement := speed_of_gravity
 
 theorem gravitySpeedTest_consistent :
     TestablePrediction.isConsistent (alpha := GravitySpeedTest) := by
-  change speed_of_gravity.consistentWith (Set.Icc (999/1000) (1001/1000))
+  change speed_of_gravity.consistentWith
+    (Set.Icc (99999999999999/100000000000000) (100000000000001/100000000000000))
   apply Measurement.consistentWith_Icc
   · simp [speed_of_gravity]; norm_num
   · simp [speed_of_gravity]; norm_num

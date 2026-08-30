@@ -104,7 +104,7 @@ links:
   display_name: "Proton charge radius (CODATA 2022)"
   lean_def: proton_charge_radius
   value: 0.84075
-  uncertainty: 0.00640
+  uncertainty: 0.00064
   unit: "fm"
   theory_bound: "[0.82, 0.88]"
   theory_bound_name: "Hydrogen spectroscopy range"
@@ -295,7 +295,9 @@ def gravitational_constant_scaled : Measurement where
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless  -- scaled coefficient
 
-/-- Proton charge radius r_p = 0.84075 +- 0.00640 fm (CODATA 2022).
+/-- Proton charge radius r_p = 0.84075 +- 0.00064 fm (CODATA 2022, concise form 0.84075(64)).
+    Session 889: the error bar had been encoded 10x too wide (0.00640 fm) since
+    s739 flagged it; NIST's CODATA-2022 table reads 8.4075(64) x 10^-16 m.
     The "proton radius puzzle" is resolved: the 2022 value confirms the
     muonic hydrogen result (0.841 fm) with 3x improved precision over
     CODATA 2018 (0.8414 +- 0.0019 fm). -/
@@ -305,7 +307,7 @@ def proton_charge_radius : Measurement where
   doi := "10.1103/RevModPhys.97.025002"
   year := 2025
   value := 84075 / 100000            -- 0.84075 fm
-  uncertainty := 640 / 100000        -- +- 0.00640 fm
+  uncertainty := 64 / 100000         -- +- 0.00064 fm (CODATA 2022: 0.84075(64) fm)
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless  -- encoded as pure number in fm
 
@@ -376,7 +378,7 @@ theorem gravitational_constant_consistent :
     declares `theory_bound [0.82, 0.88]` ("Hydrogen spectroscopy range") with
     `pass: true`, but was the file's only node with no consistency theorem —
     the YAML pass flag was kernel-unbacked. Band = the YAML `theory_bound`
-    exactly; 1σ interval [0.83435, 0.84715] ⊆ [0.82, 0.88] with wide margin.
+    exactly; 1σ interval [0.84011, 0.84139] ⊆ [0.82, 0.88] with wide margin.
     Honest scope: the band is coarse — the superseded CODATA-2018 value
     (0.8414 fm) would also pass — so this lock backs the declared band, not
     the puzzle-resolution claim in the header (which stays with the cited

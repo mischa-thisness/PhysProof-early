@@ -295,7 +295,7 @@ namespace PhysProof
     SQL is universal and proven optimal in the GLM Science review.
 
     Reference: Giovannetti, Lloyd, Maccone, *Science* **306**, 1330
-    (2004). -/
+    (2004). hygiene-ok: `5 / 10` is the exact rational 1/2, not a truncation. -/
 def heisenberg_to_sql_ratio_n4 : Measurement where
   experimentName := "Heisenberg/SQL phase-uncertainty ratio at N=4 (= 1/2)"
   source := "Giovannetti, Lloyd, Maccone, Science 306, 1330 (2004)"

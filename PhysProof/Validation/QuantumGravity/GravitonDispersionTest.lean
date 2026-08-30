@@ -192,7 +192,8 @@ theorem gravitonDispersion_massless (E : ℝ) :
     the GR value `m_g = 0`. (Session 647 audit: a prior encoding stored
     `1.3 ± 0`, a singleton {1.3} that EXCLUDED `m_g = 0` — the very value
     the experiment is fully consistent with.)
-    Units: `10^-23 eV/c^2`. -/
+    Units: `10^-23 eV/c^2`. hygiene-ok: the one-sided-limit idiom above is the
+    deliberate encoding, so `uncertainty ≥ |value|` is by design. -/
 def graviton_mass_upper_limit : Measurement where
   experimentName := "Graviton mass 90% CL upper limit (LIGO-Virgo)"
   source := "Abbott et al. (LIGO-Virgo), PRD 103, 122002 (2021)"
