@@ -199,6 +199,9 @@ with no spectroscopy encoded anywhere until now.
     parameterized full inspiral-merger-ringdown analysis. GR predicts exactly `0`. -/
 -- hygiene-ok: a NULL-TEST parameter — general relativity predicts exactly 0, so an
 -- interval containing 0 is the successful outcome, not an over-claimed positive anchor.
+-- dimensionless-by-design: this is a FRACTIONAL deviation (δX/X), so the units of the
+-- underlying frequency, time or mass cancel in the ratio. The name-based linter reads
+-- the `f`/`tau`/`mass` cue and infers a dimensionful quantity; the ratio is not one.
 def gw250114_delta_f_220 : Measurement where
   experimentName := "GW250114 fractional deviation of the 220 QNM frequency"
   source := "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
@@ -213,6 +216,9 @@ def gw250114_delta_f_220 : Measurement where
     Encoded with the symmetric superset `σ = 0.10`. Same pSEOBNR full-IMR analysis. -/
 -- hygiene-ok: a NULL-TEST parameter — general relativity predicts exactly 0, so an
 -- interval containing 0 is the successful outcome, not an over-claimed positive anchor.
+-- dimensionless-by-design: this is a FRACTIONAL deviation (δX/X), so the units of the
+-- underlying frequency, time or mass cancel in the ratio. The name-based linter reads
+-- the `f`/`tau`/`mass` cue and infers a dimensionful quantity; the ratio is not one.
 def gw250114_delta_tau_220 : Measurement where
   experimentName := "GW250114 fractional deviation of the 220 QNM damping time"
   source := "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
@@ -229,6 +235,9 @@ def gw250114_delta_tau_220 : Measurement where
     from `t ≥ 6 t_Mf`. -/
 -- hygiene-ok: a NULL-TEST parameter — general relativity predicts exactly 0, so an
 -- interval containing 0 is the successful outcome, not an over-claimed positive anchor.
+-- dimensionless-by-design: this is a FRACTIONAL deviation (δX/X), so the units of the
+-- underlying frequency, time or mass cancel in the ratio. The name-based linter reads
+-- the `f`/`tau`/`mass` cue and infers a dimensionful quantity; the ratio is not one.
 def gw250114_delta_f_221 : Measurement where
   experimentName := "GW250114 fractional deviation of the 221 overtone frequency"
   source := "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
@@ -246,6 +255,9 @@ def gw250114_delta_f_221 : Measurement where
     One remnant means one mass, so general relativity predicts exactly `0`. -/
 -- hygiene-ok: a NULL-TEST parameter — general relativity predicts exactly 0, so an
 -- interval containing 0 is the successful outcome, not an over-claimed positive anchor.
+-- dimensionless-by-design: this is a FRACTIONAL deviation (δX/X), so the units of the
+-- underlying frequency, time or mass cancel in the ratio. The name-based linter reads
+-- the `f`/`tau`/`mass` cue and infers a dimensionful quantity; the ratio is not one.
 def gw250114_imr_delta_mass : Measurement where
   experimentName := "GW250114 inspiral-vs-postmerger remnant mass consistency"
   source := "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
@@ -260,6 +272,9 @@ def gw250114_imr_delta_mass : Measurement where
     `Δχ_f/χ̄_f = −0.01 ± 0.11` (symmetric as published). GR predicts exactly `0`. -/
 -- hygiene-ok: a NULL-TEST parameter — general relativity predicts exactly 0, so an
 -- interval containing 0 is the successful outcome, not an over-claimed positive anchor.
+-- dimensionless-by-design: this is a FRACTIONAL deviation (δX/X), so the units of the
+-- underlying frequency, time or mass cancel in the ratio. The name-based linter reads
+-- the `f`/`tau`/`mass` cue and infers a dimensionful quantity; the ratio is not one.
 def gw250114_imr_delta_spin : Measurement where
   experimentName := "GW250114 inspiral-vs-postmerger remnant spin consistency"
   source := "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"

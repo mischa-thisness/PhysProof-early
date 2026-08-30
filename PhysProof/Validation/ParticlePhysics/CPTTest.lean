@@ -182,6 +182,8 @@ def alpha_antihydrogen_1s2s_2018 : Measurement where
     evaluation. CPT predicts exactly `0`; the measurement sits `0.75σ` away. -/
 -- hygiene-ok: a NULL-TEST parameter — CPT predicts exactly 0, so an interval containing 0
 -- is the successful outcome, not an over-claimed positive anchor.
+-- dimensionless-by-design: this is (m_K0 − m_K̄0)/m_average, a ratio of two masses, so
+-- the mass units cancel. The name-based linter sees the `mass` cue and infers M¹.
 def kaon_cpt_mass_deviation_1999 : Measurement where
   experimentName := "CPLEAR neutral-kaon fractional mass difference"
   source := "Angelopoulos et al. (CPLEAR), Phys. Lett. B 471, 332 (1999)"
