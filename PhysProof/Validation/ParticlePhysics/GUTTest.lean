@@ -29,6 +29,20 @@ ref: Super-Kamiokande 2020, Search for proton decay via p -> e+ pi0 (Phys. Rev. 
   doi: "10.1103/PhysRevD.102.112011"
   year: 2020
   lab: "Super-Kamiokande"
+- name: proton_lifetime_nuK_limit
+  display_name: "Proton lifetime p -> nubar K+ (Super-K 2014)"
+  lean_def: proton_lifetime_nuK_limit
+  value: 5.9e33
+  uncertainty: 0
+  unit: "years"
+  theory_bound: "[1e33, inf)"
+  theory_bound_name: "Surviving-GUT region for the dimension-5 kaon channel"
+  pass: true
+  reference: "Super-Kamiokande, Phys. Rev. D 90, 072005 (2014)"
+  doi: "10.1103/PhysRevD.90.072005"
+  year: 2014
+  lab: "Super-Kamiokande (260 kiloton-year exposure)"
+  witness_level: intended
 - name: weak_mixing_angle_pdg
   display_name: "Weak mixing angle sin^2 theta_W(M_Z) (PDG 2020)"
   lean_def: weak_mixing_angle_pdg
@@ -149,6 +163,36 @@ def proton_lifetime_limit : Measurement where
   uncertainty_nonneg := le_refl 0
   dimension := Dimension.time_
 
+/-- Proton lifetime limit in the kaon channel (p → ν̄K⁺).
+    Reference: Super-Kamiokande, Phys. Rev. D 90, 072005 (2014).
+    Lower bound: τ/B > 5.9 × 10³³ years (90% CL), from 260 kiloton·year of data
+    taken between April 1996 and February 2013.
+
+    **Why this channel matters separately.** The `p → e⁺π⁰` limit above constrains
+    the dimension-6 gauge-boson-exchange operator. Supersymmetric GUTs instead decay
+    dominantly through dimension-5 operators mediated by the colour-triplet Higgs,
+    and those favour a kaon in the final state — so `p → ν̄K⁺` is the channel that
+    actually tests minimal SUSY SU(5) (see `minimal_susy_su5_refuted_by_superk`).
+
+    **Which number, and why not the tighter one.** The PDG grand-unification review
+    quotes `> 6.61 × 10³³ yr` from 306 kiloton·year, but its reference for that figure
+    is a conference proceedings (S. Mine, J. Phys. Conf. Ser. 718, 062044 (2016)). We
+    encode the peer-reviewed 2014 PRD limit instead; the refutation margin below is
+    over two decades either way, so nothing rests on the difference.
+
+    **One-sided-limit encoding caveat**: as with `proton_lifetime_limit`, this is a
+    90% CL LOWER limit, and the singleton interval {5.9e33} stands for the edge of the
+    allowed region, not for a measured lifetime. -/
+def proton_lifetime_nuK_limit : Measurement where
+  experimentName := "Proton lifetime p -> nubar K+ (Super-K)"
+  source := "Super-Kamiokande, Phys. Rev. D 90, 072005 (2014)"
+  doi := "10.1103/PhysRevD.90.072005"
+  year := 2014
+  value := 59 * 10 ^ 32 -- 5.9 × 10³³ years
+  uncertainty := 0 -- This is a lower bound, not a central value
+  uncertainty_nonneg := le_refl 0
+  dimension := Dimension.time_
+
 /-- Weak mixing angle (sin²θ_W) at the Z mass.
     Reference: PDG 2020, Zyla et al., PTEP 2020, 083C01 (MS-bar global fit).
 
@@ -181,7 +225,17 @@ Super-Kamiokande measures τ > 2.4 × 10³⁴ years. The prediction is
 inconsistent with the experimental bound by a factor of ~1000.
 
 This is one of the earliest and most dramatic falsifications in particle
-physics — it killed minimal SU(5) but left room for SUSY SU(5) and SO(10). -/
+physics — it killed minimal SU(5) but left room for SUSY SU(5) and SO(10).
+
+**The 10³¹ is now derived, not just quoted** (session 889).
+`minimalSU5_lifetime_bracket_at_1e15` evaluates the in-tree `M_X⁴` scaling at
+`M_X = 10¹⁵ GeV`, `α_GUT = 1/40` and brackets the result strictly between
+`4 × 10³¹` and `5 × 10³¹` years, so the order of magnitude this theorem compares
+against is a consequence of the scaling law rather than a recalled number.
+`superk_epi0_excludes_minimalSU5_region` widens that to a region: every
+`M_X ≤ 1.4 × 10¹⁵ GeV`, with any prefactor correction within two decades, stays
+below this floor. And `minimal_susy_su5_refuted_by_superk` closes the door the
+SUSY variant left open, using the kaon channel that actually tests it. -/
 theorem su5_minimal_falsified :
     ¬ ((10 : ℝ)^31 ≥ (proton_lifetime_limit.value : ℝ) - proton_lifetime_limit.uncertainty) := by
   simp [proton_lifetime_limit]
@@ -273,6 +327,152 @@ theorem proton_stability_floor_crossing_bracket :
         * (6582 / 10 ^ 28) / 31560000 := by
   constructor <;> (simp only [protonLifetime_from_gut]; norm_num)
 
+/-! ## Minimal SUSY SU(5): the kaon channel closes it
+
+The PDG grand-unification review (Hebecker, Hisano & Nagata, revised August 2023, in
+Navas et al., Phys. Rev. D 110, 030001) states the situation in one sentence pair:
+
+> "In the minimal SUSY SU(5), τ_p/Br(p → K⁺ν̄) is smaller than about 10³¹ years if the
+> triplet Higgs mass is 10¹⁶ GeV and m_SUSY = 1 TeV. The triplet Higgs mass bound from
+> nucleon decay is then in conflict with gauge coupling unification so that this model
+> is considered to be ruled out."
+
+The `≲ 10³¹ yr` ceiling is the review's citation of Goto & Nihei, Phys. Rev. D 59,
+115009 (1999); the "ruled out" verdict cites Murayama & Pierce, Phys. Rev. D 65, 055009
+(2002), already linked from this file's header. Note the hedge — "is considered to be
+ruled out" — and note the conditions: the ceiling holds *for the stated inputs*, and the
+review itself lists escape routes (a heavier SUSY scale, non-minimal Higgs sectors).
+-/
+
+/-- **Minimal SUSY SU(5) is refuted by the Super-K kaon channel.**
+
+    The PDG-quoted ceiling for the minimal model, `τ/Br(p → K⁺ν̄) ≲ 10³¹ yr` at
+    `M_T = 10¹⁶ GeV` and `m_SUSY = 1 TeV`, lies below the measured 90% CL floor
+    `5.9 × 10³³ yr` — by `log₁₀(5.9 × 10³³ / 10³¹) ≈ 2.77` decades.
+
+    **Honest scope.** The prediction side here is a *recorded literal* from the PDG
+    review, not an in-tree derivation: the dimension-5 colour-triplet-Higgs amplitude
+    that produces the kaon channel is not modelled anywhere in this library, and the
+    `protonLifetime_from_gut` formula used elsewhere in this file is the dimension-6
+    scaling, a different operator (the file's own honest-scope note at
+    `proton_stability_floor_from_gut_scale` says so). What is kernel-checked is the
+    comparison, not the ceiling. -/
+theorem minimal_susy_su5_refuted_by_superk :
+    ¬ ((10 : ℝ) ^ 31 ≥ (proton_lifetime_nuK_limit.value : ℝ)
+        - proton_lifetime_nuK_limit.uncertainty) := by
+  simp [proton_lifetime_nuK_limit]
+  norm_num
+
+/-- **Falsifier.** Super-K excludes the whole region of lifetimes at or below
+    `5 × 10³³ yr` for the `p → e⁺π⁰` channel: the recorded limit's interval
+    `{2.4 × 10³⁴}` is not contained in `(−∞, 5 × 10³³]`.
+
+    This rules out a *rival theory's* region, not this benchmark's own datum —
+    `proton_lifetime_limit` keeps `pass: true`, and the negation below is the exclusion,
+    not a miss. -/
+theorem superK_excludes_5e33_lifetimes :
+    ¬ proton_lifetime_limit.consistentWith (Set.Iic (5 * 10 ^ 33 : ℝ)) := by
+  intro hc
+  have h := hc (Measurement.value_mem_interval proton_lifetime_limit)
+  simp only [Set.mem_Iic] at h
+  norm_num [proton_lifetime_limit] at h
+
+/-! ### A parametric exclusion region for the non-SUSY minimal model
+
+For the dimension-6 channel the PDG review is explicit that minimal-SU(5) inputs are
+"hard to quantify", so `M_X` is treated below as a *hypothesis*, never as a cited
+literal. The lifetime scales as `M_X⁴`, which makes the exclusion sharp: a two-decade
+theory-uncertainty factor `κ ∈ [1/100, 100]` on the prefactor is absorbed by a factor
+`100^(1/4) ≈ 3.2` in `M_X`, so the excluded region has a well-defined edge and the
+edge is stated rather than hidden.
+-/
+
+/-- Minimal-SU(5) proton lifetime in years, as a function of the unification scale
+    `M_X` (GeV) and `α_GUT`, at the proton mass `m_p = 0.938 GeV`, converted with
+    `ħ = 6.582 × 10⁻²⁵ GeV·s` and `1 yr = 3.156 × 10⁷ s`. -/
+noncomputable def minimalSU5_lifetime_years (M_X α_GUT : ℝ) : ℝ :=
+  protonLifetime_from_gut M_X α_GUT (938 / 1000) * (6582 / 10 ^ 28) / 31560000
+
+/-- **The canonical minimal-SU(5) point.** At `M_X = 10¹⁵ GeV` and `α_GUT = 1/40` the
+    formula gives `4.595 × 10³¹ yr`, bracketed strictly between `4 × 10³¹` and
+    `5 × 10³¹` — the order of magnitude the textbook "minimal SU(5) predicts ~10³¹
+    years" statement refers to, now derived from the scaling law rather than asserted. -/
+theorem minimalSU5_lifetime_bracket_at_1e15 :
+    4 * 10 ^ 31 < minimalSU5_lifetime_years (10 ^ 15) (1 / 40) ∧
+    minimalSU5_lifetime_years (10 ^ 15) (1 / 40) < 5 * 10 ^ 31 := by
+  constructor <;>
+    (simp only [minimalSU5_lifetime_years, protonLifetime_from_gut]; norm_num)
+
+/-- **The excluded region against the kaon-channel floor.**
+
+    For every unification scale up to `1.06 × 10¹⁵ GeV` and every prefactor correction
+    `κ` within two decades of unity, the predicted lifetime stays below the Super-K
+    `p → ν̄K⁺` floor of `5.9 × 10³³ yr`. So no amount of two-decade fudging rescues the
+    minimal model below that scale.
+
+    The cap is not decorative: `1.06 × 10¹⁵` is where the `κ = 100` curve actually meets
+    the floor, with only 1.7% to spare (see `superk_nuK_exclusion_edge_bracket`). An
+    earlier draft of this theorem used a cap of `1.4 × 10¹⁵`, which is FALSE against this
+    floor — at that scale `100 · τ = 1.77 × 10³⁴`, three times *above* it. The `M_X⁴`
+    sensitivity is why the honest cap sits so much lower than intuition suggests. -/
+theorem superk_nuK_excludes_minimalSU5_region
+    (M_X : ℝ) (hM : 0 < M_X) (hcap : M_X ≤ 106 * 10 ^ 13)
+    (κ : ℝ) (_hκlo : 1 / 100 ≤ κ) (hκhi : κ ≤ 100) :
+    κ * minimalSU5_lifetime_years M_X (1 / 40) < 59 * 10 ^ 32 := by
+  have hc : (0 : ℝ) < (6582 / 10 ^ 28) / (31560000 * ((1 / 40 : ℝ) ^ 2 * (938 / 1000) ^ 5)) := by
+    norm_num
+  have hrw : ∀ M : ℝ, minimalSU5_lifetime_years M (1 / 40)
+      = M ^ 4 * ((6582 / 10 ^ 28) / (31560000 * ((1 / 40 : ℝ) ^ 2 * (938 / 1000) ^ 5))) := by
+    intro M
+    simp only [minimalSU5_lifetime_years, protonLifetime_from_gut]
+    ring
+  rw [hrw]
+  have hpow : M_X ^ 4 ≤ (106 * 10 ^ 13 : ℝ) ^ 4 := by
+    apply pow_le_pow_left₀ hM.le hcap
+  calc κ * (M_X ^ 4 * ((6582 / 10 ^ 28) / (31560000 * ((1 / 40 : ℝ) ^ 2 * (938 / 1000) ^ 5))))
+      ≤ 100 * ((106 * 10 ^ 13 : ℝ) ^ 4
+          * ((6582 / 10 ^ 28) / (31560000 * ((1 / 40 : ℝ) ^ 2 * (938 / 1000) ^ 5)))) := by
+        apply mul_le_mul hκhi (mul_le_mul_of_nonneg_right hpow hc.le) (by positivity)
+          (by norm_num)
+    _ < 59 * 10 ^ 32 := by norm_num
+
+/-- **The edge of the excluded region, stated.** At `M_X = 1.06 × 10¹⁵ GeV` the
+    `κ = 100` curve is still below the Super-K kaon floor (`5.80 × 10³³ < 5.9 × 10³³`),
+    and by `1.07 × 10¹⁵` it has crossed above (`6.02 × 10³³ > 5.9 × 10³³`). The exact
+    crossing is a fourth root, so it is bracketed rather than named — the same idiom as
+    `proton_stability_floor_crossing_bracket`. -/
+theorem superk_nuK_exclusion_edge_bracket :
+    100 * minimalSU5_lifetime_years (106 * 10 ^ 13) (1 / 40) < 59 * 10 ^ 32 ∧
+    59 * 10 ^ 32 < 100 * minimalSU5_lifetime_years (107 * 10 ^ 13) (1 / 40) := by
+  constructor <;>
+    (simp only [minimalSU5_lifetime_years, protonLifetime_from_gut]; norm_num)
+
+/-- **The same exclusion against the (weaker but better-established) e⁺π⁰ floor.**
+
+    Against `2.4 × 10³⁴ yr` the excluded region reaches further, up to
+    `1.4 × 10¹⁵ GeV`, because the floor is about four times higher. Kept alongside the
+    kaon-channel version because the two floors constrain different operators. -/
+theorem superk_epi0_excludes_minimalSU5_region
+    (M_X : ℝ) (hM : 0 < M_X) (hcap : M_X ≤ 14 * 10 ^ 14)
+    (κ : ℝ) (_hκlo : 1 / 100 ≤ κ) (hκhi : κ ≤ 100) :
+    κ * minimalSU5_lifetime_years M_X (1 / 40) < 24 * 10 ^ 33 := by
+  have hc : (0 : ℝ) < (6582 / 10 ^ 28) / (31560000 * ((1 / 40 : ℝ) ^ 2 * (938 / 1000) ^ 5)) := by
+    norm_num
+  have hrw : ∀ M : ℝ, minimalSU5_lifetime_years M (1 / 40)
+      = M ^ 4 * ((6582 / 10 ^ 28) / (31560000 * ((1 / 40 : ℝ) ^ 2 * (938 / 1000) ^ 5))) := by
+    intro M
+    simp only [minimalSU5_lifetime_years, protonLifetime_from_gut]
+    ring
+  rw [hrw]
+  have hpow : M_X ^ 4 ≤ (14 * 10 ^ 14 : ℝ) ^ 4 := by
+    apply pow_le_pow_left₀ hM.le hcap
+  calc κ * (M_X ^ 4 * ((6582 / 10 ^ 28) / (31560000 * ((1 / 40 : ℝ) ^ 2 * (938 / 1000) ^ 5))))
+      ≤ 100 * ((14 * 10 ^ 14 : ℝ) ^ 4
+          * ((6582 / 10 ^ 28) / (31560000 * ((1 / 40 : ℝ) ^ 2 * (938 / 1000) ^ 5)))) := by
+        apply mul_le_mul hκhi (mul_le_mul_of_nonneg_right hpow hc.le) (by positivity)
+          (by norm_num)
+    _ < 24 * 10 ^ 33 := by norm_num
+
 /-- TestablePrediction: the weak mixing angle must land in the SM
     electroweak-fit window [0.22, 0.24] (the YAML `theory_bound`). -/
 inductive WeakMixingAngleTest : Type
@@ -292,19 +492,19 @@ theorem weakMixingAngleTest_consistent :
 /-- **Witness-depth upgrade (partial — derived bound).** The node's theoretical
     window is no longer a free `[0.22, 0.24]` literal: the measured PDG value sits
     in the tighter band `[0.231, 0.2315]` that is the *output* of the in-house
-    running formula `PhysProof.weinbergAngle_running 59.0 29.6`
+    running formula `PhysProof.weinbergAngle_running 59.0 29.57`
     (`weinbergAngle_running_MZ_band`), whose GUT limit `3/8` is itself derived
     (`weinbergAngle_at_GUT`). The conjunction records: the derived running value is
     in the band, the PDG measurement is in the band, and the band refines the
     declared `[0.22, 0.24]` YAML window.
 
     **Honest scope.** This is a *partial* upgrade. The running formula's input
-    couplings (59.0, 29.6) and β-coefficients are recorded experimental numerals,
+    couplings (59.0, 29.57) and β-coefficients are recorded experimental numerals,
     so the band is the formula's value at measured inputs — NOT an end-to-end
     first-principles running of `3/8` down to `M_Z` (K2 perturbative-loop stack,
     open). See `weinbergAngle_running_MZ_band`. -/
 theorem weak_mixing_angle_matches_derived :
-    weinbergAngle_running 59.0 29.6 ∈
+    weinbergAngle_running 59.0 29.57 ∈
         Set.Icc ((231 : ℝ) / 1000) ((2315 : ℝ) / 10000) ∧
       weak_mixing_angle_pdg.consistentWith
         (Set.Icc ((231 : ℝ) / 1000) ((2315 : ℝ) / 10000)) ∧
@@ -374,6 +574,14 @@ theorem weinberg_GUT_literal_excluded_from_MZ_band :
 #check weinberg_GUT_value_excluded_from_MZ_band
 #check proton_stability_floor_from_gut_scale
 #check proton_stability_floor_crossing_bracket
+#check proton_lifetime_nuK_limit
+#check minimal_susy_su5_refuted_by_superk
+#check superK_excludes_5e33_lifetimes
+#check minimalSU5_lifetime_years
+#check minimalSU5_lifetime_bracket_at_1e15
+#check superk_nuK_excludes_minimalSU5_region
+#check superk_nuK_exclusion_edge_bracket
+#check superk_epi0_excludes_minimalSU5_region
 
 end PhysProof
 

@@ -2,28 +2,28 @@
   "$schema": "PhysProof Experiment Benchmark v1.0",
   "description": "Formalized experimental physics measurements for proof assistant validation. Each experiment is encoded as a Lean 4 definition with full citation metadata (DOI, reference, lab). Extracted from PhysProof's Validation/ directory.",
   "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
-  "generated": "2026-08-30T20:49:57.724385+00:00",
+  "generated": "2026-08-30T20:57:13.819346+00:00",
   "stats": {
-    "total_experiments": 280,
+    "total_experiments": 282,
     "total_files": 76,
     "domains": {
       "condensed_matter": 28,
       "cosmology_gravity": 40,
       "information_theory": 36,
       "other": 35,
-      "particle_physics": 76,
+      "particle_physics": 78,
       "quantum_gravity": 34,
       "quantum_info": 31
     },
-    "pass_count": 275,
+    "pass_count": 277,
     "fail_count": 5,
-    "pass_rate": 0.9821,
+    "pass_rate": 0.9823,
     "sorry_free_files": 76,
-    "sorry_free_experiments": 280,
+    "sorry_free_experiments": 282,
     "sorry_free_rate": 1.0,
-    "with_doi": 257,
-    "doi_rate": 0.9179,
-    "unique_labs": 164,
+    "with_doi": 259,
+    "doi_rate": 0.9184,
+    "unique_labs": 166,
     "top_labs": [
       {
         "lab": "PDG",
@@ -68,7 +68,7 @@
         "count": 7
       }
     ],
-    "avg_per_file": 3.68,
+    "avg_per_file": 3.71,
     "year_min": 1929,
     "year_max": 2026,
     "year_span": 97,
@@ -81,14 +81,14 @@
       "1980": 14,
       "1990": 13,
       "2000": 36,
-      "2010": 83,
-      "2020": 111
+      "2010": 84,
+      "2020": 112
     },
     "phases": {
       "1": 7,
-      "10": 198,
+      "10": 199,
       "3": 28,
-      "4": 47
+      "4": 48
     }
   },
   "experiments": [
@@ -2953,6 +2953,28 @@
       "source_path": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean"
     },
     {
+      "name": "alpha3_inv_mz",
+      "display_name": "Inverse SU(3) coupling alpha_3^-1(M_Z)",
+      "lean_def": "alpha3_inv_mz",
+      "value": 8.475,
+      "uncertainty": 0.065,
+      "unit": "dimensionless (inverse strong coupling at M_Z)",
+      "theory_bound": "[8, 9]",
+      "theory_bound_name": "Perturbative QCD inverse-coupling window at M_Z",
+      "pass": true,
+      "reference": "inverse of the PDG 2024 alpha_s(M_Z) = 0.1180(9) (this file alpha_s_mz)",
+      "doi": "10.1103/PhysRevD.110.030001",
+      "year": 2024,
+      "lab": "PDG world average",
+      "source_file": "AsymptoticFreedomTest.lean",
+      "domain": "particle_physics",
+      "sorry_free": true,
+      "dashboard_id": "asymptotic_freedom_test",
+      "phase": 4,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean"
+    },
+    {
       "name": "hensen2015",
       "display_name": "Hensen et al. 2015 (loophole-free Bell test)",
       "lean_def": "hensen2015",
@@ -3412,6 +3434,28 @@
       "dashboard_id": "gut_test",
       "phase": 10,
       "witness_level": "stub",
+      "source_path": "PhysProof/Validation/ParticlePhysics/GUTTest.lean"
+    },
+    {
+      "name": "proton_lifetime_nuK_limit",
+      "display_name": "Proton lifetime p -> nubar K+ (Super-K 2014)",
+      "lean_def": "proton_lifetime_nuK_limit",
+      "value": 5.9e+33,
+      "uncertainty": 0.0,
+      "unit": "years",
+      "theory_bound": "[1e33, inf)",
+      "theory_bound_name": "Surviving-GUT region for the dimension-5 kaon channel",
+      "pass": true,
+      "reference": "Super-Kamiokande, Phys. Rev. D 90, 072005 (2014)",
+      "doi": "10.1103/PhysRevD.90.072005",
+      "year": 2014,
+      "lab": "Super-Kamiokande (260 kiloton-year exposure)",
+      "source_file": "GUTTest.lean",
+      "domain": "particle_physics",
+      "sorry_free": true,
+      "dashboard_id": "gut_test",
+      "phase": 10,
+      "witness_level": "intended",
       "source_path": "PhysProof/Validation/ParticlePhysics/GUTTest.lean"
     },
     {

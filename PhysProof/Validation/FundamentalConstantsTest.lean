@@ -632,8 +632,9 @@ theorem sin2_theta_w_msbar_above_onshell :
 
     Prior art (cite): `weak_mixing_angle_matches_derived` (GUTTest) and
     `weinbergAngle_running_MZ_band` (CouplingUnification). The delta here:
-    exact Measurement literals `59.00`/`29.57` (vs the rounded `59.0`/`29.6`
-    there), the independent MS̄ measurement `0.23129` (PDG 2024) vs GUTTest's
+    exact Measurement literals `59.00`/`29.57` (s889 aligned
+    `measuredCouplings.α2_inv` there to `29.57` as well, so the two now agree),
+    the independent MS̄ measurement `0.23129` (PDG 2024) vs GUTTest's
     `0.23121` (the WBosonTest scheme-gap point — the two MS̄ literals differ
     by 2σ, absorbed by the shared `[0.2310, 0.2315]` band), and the
     swap-exclusion negation below, which has no existing counterpart. -/
@@ -657,7 +658,37 @@ theorem gut_normalization_swap_excluded :
   simp [weinbergAngle_running, alpha1_inv_mz, alpha2_inv_mz, Set.mem_Icc]
   norm_num
 
+/-- **The ratchet: the theory module's coupling literals sit inside the measured bands.**
+
+    `Physics/GUT/CouplingUnification.lean` carries its own hard-coded copies of the three
+    inverse couplings at `M_Z`, used by every unification theorem there. This theorem holds
+    those copies to the measurements landed in
+    `Validation/ParticlePhysics/AsymptoticFreedomTest.lean`: each must lie within the
+    corresponding record's ±1σ interval.
+
+    **This lock has already caught one defect.** Until session 889 the theory module read
+    `α₂⁻¹ = 29.6`, which sits OUTSIDE `alpha2_inv_mz`'s interval `[29.55, 29.59]` — a drift
+    that had been invisible because nothing compared the two files. The literal is now
+    `29.57`, the PDG-derived central value, interior with `0.02` of margin on each side.
+    (`29.59` would also have been contained, but exactly at the closed upper edge, so any
+    future refresh of the record would silently break it.) With this theorem in place the
+    same class of drift becomes a build failure rather than a discrepancy waiting to be
+    noticed.
+
+    Note `α₃⁻¹`: the theory module's `8.5` sits inside `alpha3_inv_mz`'s `[8.410, 8.540]`
+    but is *not* its centre — the recorded rounding is coarser there, and that is visible
+    rather than hidden. -/
+theorem measuredCouplings_inside_pdg_bands :
+    measuredCouplings.α1_inv ∈ alpha1_inv_mz.interval ∧
+    measuredCouplings.α2_inv ∈ alpha2_inv_mz.interval ∧
+    measuredCouplings.α3_inv ∈ alpha3_inv_mz.interval := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    · rw [Measurement.interval, Set.mem_Icc]
+      constructor <;>
+        norm_num [measuredCouplings, alpha1_inv_mz, alpha2_inv_mz, alpha3_inv_mz]
+
 #check @gut_normalization_weinberg_matches_derived
+#check @measuredCouplings_inside_pdg_bands
 #check @gut_normalization_swap_excluded
 
 end PhysProof

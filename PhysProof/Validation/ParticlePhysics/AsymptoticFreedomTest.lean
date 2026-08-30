@@ -87,6 +87,20 @@ contagion: 0
   doi: "10.1093/ptep/ptac097"
   year: 2022
   lab: "LEP/PDG"
+- name: alpha3_inv_mz
+  display_name: "Inverse SU(3) coupling alpha_3^-1(M_Z)"
+  lean_def: alpha3_inv_mz
+  value: 8.475
+  uncertainty: 0.065
+  unit: "dimensionless (inverse strong coupling at M_Z)"
+  theory_bound: "[8, 9]"
+  theory_bound_name: "Perturbative QCD inverse-coupling window at M_Z"
+  pass: true
+  reference: "inverse of the PDG 2024 alpha_s(M_Z) = 0.1180(9) (this file alpha_s_mz)"
+  doi: "10.1103/PhysRevD.110.030001"
+  year: 2024
+  lab: "PDG world average"
+  witness_level: intended
 -/
 
 /- PLAIN
@@ -276,6 +290,38 @@ def alpha2_inv_mz : Measurement where
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
+/-! ## Inverse strong coupling at M_Z -/
+
+/-- Inverse SU(3)_C coupling at M_Z: α₃⁻¹(M_Z) = 8.475 ± 0.065.
+
+    **Provenance.** Not a PDG-tabulated number: it is the reciprocal of this file's own
+    `alpha_s_mz` record, the PDG-2024 world average `α_s(M_Z) = 0.1180(9)`. Inverting the
+    endpoints of that band gives `[8.410429, 8.539710]`, and the record encodes the
+    symmetric superset `8.475 ± 0.065 = [8.410, 8.540]` — so the encoded interval contains
+    the true inverse band and nothing is understated. (`1/0.1180 = 8.4746`; the centre is
+    rounded up by `4×10⁻⁴` to make the superset symmetric.)
+
+    Unlike α₁⁻¹ and α₂⁻¹ above, which come from electroweak inputs, this is a strong-sector
+    quantity — hence its own section rather than the electroweak one. -/
+def alpha3_inv_mz : Measurement where
+  experimentName := "Inverse SU(3) coupling α₃⁻¹(M_Z)"
+  source := "inverse of the PDG 2024 α_s(M_Z) = 0.1180(9) world average"
+  doi := "10.1103/PhysRevD.110.030001"
+  year := 2024
+  value := 8475 / 1000 -- 8.475
+  uncertainty := 65 / 1000 -- ± 0.065 (symmetric superset of the inverted α_s band)
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- **The inverse-coupling record really is the reciprocal it claims to be.**
+
+    `α₃⁻¹ × α_s = 8.475 × 0.1180 = 1.00005`, within `10⁻³` of unity. A drift in either
+    record — the world average or its inverse — breaks this, so the two cannot silently
+    disagree about the same physical coupling. -/
+theorem alpha3_inv_times_alpha_s_near_one :
+    |alpha3_inv_mz.value * alpha_s_mz.value - 1| ≤ 1 / 1000 := by
+  norm_num [alpha3_inv_mz, alpha_s_mz]
+
 /-! ## Asymptotic freedom: α_s decreases with energy -/
 
 /-- Asymptotic freedom: α_s(m_τ) > α_s(M_Z).
@@ -427,6 +473,20 @@ theorem alpha2InvMZTest_consistent :
   · simp [alpha2_inv_mz]; norm_num
   · simp [alpha2_inv_mz]; norm_num
 
+/-- α₃⁻¹(M_Z) in the perturbative-QCD window [8, 9]. -/
+inductive Alpha3InvMZTest : Type
+
+noncomputable instance : TestablePrediction Alpha3InvMZTest where
+  theoreticalBound := Set.Icc 8 9
+  measurement := alpha3_inv_mz
+
+theorem alpha3InvMZTest_consistent :
+    TestablePrediction.isConsistent (alpha := Alpha3InvMZTest) := by
+  change alpha3_inv_mz.consistentWith (Set.Icc 8 9)
+  apply Measurement.consistentWith_Icc
+  · simp [alpha3_inv_mz]; norm_num
+  · simp [alpha3_inv_mz]; norm_num
+
 /-! ## Type checks -/
 
 #check alpha_s_tau
@@ -444,6 +504,9 @@ theorem alpha2InvMZTest_consistent :
 #check alphaS1TeVTest_consistent
 #check alpha1InvMZTest_consistent
 #check alpha2InvMZTest_consistent
+#check alpha3_inv_mz
+#check alpha3_inv_times_alpha_s_near_one
+#check alpha3InvMZTest_consistent
 #check ir_free_theory_falsified
 #check strong_coupling_perturbative
 #check AsymptoticFreedomTest

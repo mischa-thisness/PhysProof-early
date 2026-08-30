@@ -242,7 +242,7 @@ The one-loop solution of the RG equation is:
 
 Starting from the measured values at μ₀ = M_Z ≈ 91.2 GeV:
     α₁⁻¹(M_Z) ≈ 59.0  (GUT normalized)
-    α₂⁻¹(M_Z) ≈ 29.6
+    α₂⁻¹(M_Z) ≈ 29.57
     α₃⁻¹(M_Z) ≈ 8.5
 -/
 
@@ -261,17 +261,25 @@ def runningCouplingInverse (α_inv_0 : ℝ) (b : ℝ) (μ μ₀ : ℝ) : ℝ :=
     These are experimental inputs from precision electroweak measurements.
     The U(1) coupling uses the GUT normalization α₁ = (5/3)α'.
 
-    Reference: PDG 2024, Table 1.1 -/
+    **Provenance (corrected s889).** These are not PDG-tabulated numbers in
+    any edition: α₁⁻¹ and α₂⁻¹ are DERIVED from PDG-2022-era electroweak inputs
+    (α̂⁻¹(M_Z), sin²θ̂_W; LEP EWWG data) exactly as documented on the
+    `alpha1_inv_mz` / `alpha2_inv_mz` records in
+    `Validation/ParticlePhysics/AsymptoticFreedomTest.lean`, and α₃⁻¹ is the
+    inverse of the PDG-2024 α_s(M_Z). Session 889 also corrected α₂⁻¹ from
+    29.6 to 29.57: the old value sat OUTSIDE the landed measurement band
+    [29.55, 29.59], a drift now caught by
+    `measuredCouplings_inside_pdg_bands` in `FundamentalConstantsTest.lean`. -/
 structure MeasuredCouplings where
   α1_inv : ℝ  -- 1/α₁(M_Z) ≈ 59.0 (GUT normalized)
-  α2_inv : ℝ  -- 1/α₂(M_Z) ≈ 29.6
+  α2_inv : ℝ  -- 1/α₂(M_Z) ≈ 29.57 (PDG-2022-derived; see AsymptoticFreedomTest.alpha2_inv_mz)
   α3_inv : ℝ  -- 1/α₃(M_Z) ≈ 8.5
   M_Z    : ℝ  -- Z boson mass ≈ 91.19 GeV
 
 /-- Approximate measured couplings at the Z mass. -/
 def measuredCouplings : MeasuredCouplings where
   α1_inv := 59.0
-  α2_inv := 29.6
+  α2_inv := 29.57
   α3_inv := 8.5
   M_Z    := 91.19
 
@@ -303,7 +311,7 @@ def unification_condition (betas : BetaCoefficients) (mc : MeasuredCouplings) (M
 
     At the GUT scale: α₁ = α₂, so sin²θ_W = 3/8 (see `weinbergAngle_at_GUT` —
     derived from this formula, not baked into a prefactor).
-    At M_Z (α₁⁻¹ ≈ 59.0, α₂⁻¹ ≈ 29.6): sin²θ_W ≈ 0.2314, matching the
+    At M_Z (α₁⁻¹ ≈ 59.0, α₂⁻¹ ≈ 29.57): sin²θ_W ≈ 0.2312, matching the
     measured 0.2312 (PDG 2024). Corrected in the s647 audit: the previous
     body `(3/8)·(α₂⁻¹/α₁⁻¹)` gave 0.188 at M_Z and agreed with this formula
     only at the unification point. -/
@@ -322,10 +330,10 @@ theorem weinbergAngle_at_GUT (α_inv : ℝ) (hα : α_inv > 0) :
 /-- **The running Weinberg angle at the measured M_Z couplings lands in the band
     `[0.231, 0.2315]`** — the OUTPUT of the in-house `weinbergAngle_running`
     formula (the same group-theory-weighted formula whose GUT limit `3/8` is
-    derived in `weinbergAngle_at_GUT`), evaluated at `α₁⁻¹ = 59.0, α₂⁻¹ = 29.6`;
-    `88.8/383.8 ≈ 0.23137`, matching the measured `sin²θ_W(M_Z) = 0.23121`.
+    derived in `weinbergAngle_at_GUT`), evaluated at `α₁⁻¹ = 59.0, α₂⁻¹ = 29.57`;
+    `88.71/383.71 ≈ 0.23119`, matching the measured `sin²θ_W(M_Z) = 0.23121`.
 
-    **Honest scope.** The input inverse-couplings `59.0, 29.6` and the underlying
+    **Honest scope.** The input inverse-couplings `59.0, 29.57` and the underlying
     one-loop β-coefficients are *recorded experimental numerals*, not assembled
     from Dynkin/Casimir group theory. So this is the running formula's value at
     measured inputs — **not** an end-to-end first-principles running of `3/8`
@@ -335,7 +343,7 @@ theorem weinbergAngle_at_GUT (α_inv : ℝ) (hα : α_inv > 0) :
     theorem lets the validation node cite the formula's output rather than a free
     literal. -/
 theorem weinbergAngle_running_MZ_band :
-    weinbergAngle_running 59.0 29.6 ∈ Set.Icc ((231 : ℝ) / 1000) ((2315 : ℝ) / 10000) := by
+    weinbergAngle_running 59.0 29.57 ∈ Set.Icc ((231 : ℝ) / 1000) ((2315 : ℝ) / 10000) := by
   rw [Set.mem_Icc]
   constructor <;> norm_num [weinbergAngle_running]
 
@@ -380,6 +388,22 @@ def gutScale_estimate : ℝ := 2e16  -- GeV, MSSM value
 def protonLifetime_from_gut (M_GUT α_GUT m_p : ℝ) : ℝ :=
   M_GUT ^ 4 / (α_GUT ^ 2 * m_p ^ 5)
 
+/-- **Dedup lock: the two proton-lifetime scalings in this library are one formula.**
+
+    `GeorgiGlashow.protonLifetime_scaling` and `protonLifetime_from_gut` above have
+    syntactically identical bodies `M⁴/(α² m_p⁵)`; the former additionally carries three
+    positivity hypotheses which its body never uses. Closing this by `rfl` means the
+    duplication is now kernel-enforced: if either definition is edited — a different
+    exponent, a prefactor, a change of variable — this theorem stops typechecking and the
+    divergence is caught at build time rather than discovered later as two physics
+    formulas that quietly disagree.
+
+    `CouplingUnification` already imports `GeorgiGlashow`, so this adds no import edge. -/
+theorem protonLifetime_scaling_eq_from_gut (M_X α_GUT m_p : ℝ)
+    (hM : 0 < M_X) (hα : 0 < α_GUT) (hm : 0 < m_p) :
+    protonLifetime_scaling M_X α_GUT m_p hM hα hm
+      = protonLifetime_from_gut M_X α_GUT m_p := rfl
+
 /-!
 ### Pass 23 (session 708): the unification condition finally has theorems
 
@@ -400,7 +424,7 @@ load-bearing, and they make the famous SM/MSSM asymmetry *kernel-checked*:
   that made the MSSM agreement historically striking.
 
 **Honest scope (all four):** one-loop RGE at the recorded central-value
-numerals (`59.0, 29.6, 8.5` at `M_Z`; textbook β-coefficients) with no
+numerals (`59.0, 29.57, 8.5` at `M_Z`; textbook β-coefficients) with no
 uncertainty propagation — the formal claim is exact (non-)crossing at the
 recorded inputs; the physical many-σ claim stays with the cited
 literature. The β-coefficients are recorded textbook inputs, NOT
@@ -411,11 +435,11 @@ existence converse ("∃ M near 2×10¹⁶ GeV where the couplings agree to
 /-- **The SM couplings never unify (one-loop, exact).** For EVERY scale
     `M`, the one-loop SM running couplings fail the unification condition:
     the `α₁=α₂` and `α₂=α₃` crossing equations demand
-    `log(M/M_Z)/(2π) = 441/109 ≈ 4.05` and `= 126.6/23 ≈ 5.50`
+    `log(M/M_Z)/(2π) = 81/20 = 4.05` and `= 6321/1150 ≈ 5.497`
     simultaneously — a rational contradiction (eliminating the log atom
     forces `π = 0`). This is the Georgi-Quinn-Weinberg near-miss made
     exact: "nearly converge" is now a theorem about *failing* to converge.
-    Robust at `M ≤ 0` too (that branch collapses to `59 = 29.6`). -/
+    Robust at `M ≤ 0` too (that branch collapses to `59 = 29.57`). -/
 theorem sm_couplings_do_not_unify :
     ∀ M : ℝ, ¬ unification_condition betaCoeff_SM measuredCouplings M := by
   intro M h
@@ -428,7 +452,7 @@ theorem sm_couplings_do_not_unify :
   nlinarith [Real.pi_pos, h1, h2]
 
 /-- **Exact one-loop MSSM unification is ALSO false at the recorded
-    (rounded) inputs.** The two crossing scales are `5.25` and `5.275` —
+    (rounded) inputs.** The two crossing scales are `5.2554` and `5.2675` —
     close (see `mssm_crossing_scales_agree`) but not equal, so the literal
     `unification_condition` fails for every `M`. This kernel-checks the
     honesty caveat: with central-value inputs, "MSSM unifies" is a
@@ -445,9 +469,9 @@ theorem mssm_couplings_do_not_unify_exactly :
   nlinarith [Real.pi_pos, h1, h2]
 
 /-- **The MSSM crossing scales agree to better than 0.5%.** The
-    `α₁=α₂` crossing happens at `log(M/M_Z)/(2π) = (α₁⁻¹−α₂⁻¹)/(b₂−b₁) = 5.25`
-    and the `α₂=α₃` crossing at `(α₂⁻¹−α₃⁻¹)/(b₃−b₂) = 5.275`; their gap
-    is under `1/200` of the scale (actual: `1/211`). Stated over the
+    `α₁=α₂` crossing happens at `log(M/M_Z)/(2π) = (α₁⁻¹−α₂⁻¹)/(b₂−b₁) = 5.2554`
+    and the `α₂=α₃` crossing at `(α₂⁻¹−α₃⁻¹)/(b₃−b₂) = 5.2675`; their gap
+    is under `1/200` of the scale (actual: `1/434`). Stated over the
     STRUCTURE FIELDS so that flipping any β-coefficient or measured
     coupling breaks the build. This is the quantitative content behind
     "MSSM couplings converge" — the historically strongest numerical
@@ -465,8 +489,8 @@ theorem mssm_crossing_scales_agree :
   constructor <;> norm_num
 
 /-- **The SM crossing scales disagree by more than 25%** — the contrast
-    band to `mssm_crossing_scales_agree` (`4.046` vs `5.504`; relative gap
-    `26.5%`). Together the pair kernel-checks the SM/MSSM asymmetry that
+    band to `mssm_crossing_scales_agree` (`4.050` vs `5.497`; relative gap
+    `26.3%`). Together the pair kernel-checks the SM/MSSM asymmetry that
     made one-loop unification the flagship quantitative argument for the
     MSSM. -/
 theorem sm_crossing_scales_disagree :
