@@ -243,8 +243,21 @@ and they reorder comments only — no statement moves.
 
 ## Sorry status changes
 
-None. 7 open, 26 permanent, 677 done (scanner) — untouched by design; no
-`.lean` file was edited by this seat.
+**Counts unchanged: 7 open, 26 permanent** — 657 honest-done, 677 by the
+raw scanner, 685 tracked. That flat ledger needs an explanation, because
+this was not a session without Lean work.
+
+The LEI audit seat edited no `.lean` file, by design — the audit was
+report-only. The concurrent Session B seat edited **32** `.lean` files,
+and the close-out banner records **20 newly proved declarations**
+(`sorkin_third_order_vanishes`, `HO_energy_eigenstate`,
+`measuredCouplings_inside_pdg_bands`, the CPT and GUT null tests and
+their companions). None of them opened or closed a tracked `sorry`: they
+are new theorems standing over new benchmark records, not discharges of
+existing debt. So the sorry ledger is genuinely flat while the library
+grew by 20 proofs and 15 experiments — which is worth naming rather than
+letting "no change" read as "nothing happened". The two numbers measure
+different things, and only one of them moved.
 
 ## Session B — seven ways to let an experiment argue back
 
