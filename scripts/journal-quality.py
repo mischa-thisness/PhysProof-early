@@ -27,6 +27,7 @@ import json
 import os
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -243,7 +244,21 @@ def score_journal(filepath):
     # every honest `rated X, actually Y` bullet (no exemplar regresses).
     _DIFF = (r'(?:trivial|easy|medium|hard|very[\s-]*hard|stuck|false|'
              r'placeholder|impossible|unknown)')
-    cal_re = (r'(?:rated|predicted|expected)\s+\w+.*actual'
+    # s890: two blind spots, both found by scoring a journal whose calibration
+    # section was genuinely well-filled and still read 0/10 (s889).
+    #   1. `\s+\w+` after the verb fails on a parenthetical — "Predicted
+    #      (plan): …" does not match, because `(` is not a word character.
+    #   2. The pattern could not span a newline, so the ordinary two-line
+    #      bullet ("Predicted: … / Actual: …") — the form the template itself
+    #      invites — never matched. Only a single-line "predicted X, actually
+    #      Y" scored.
+    # Both are fixed by matching within a bounded window that may cross a
+    # newline but NEVER a blank line — `\n(?!\s*\n)` is the whole guard. The
+    # first draft of this fix used a plain 200-char `[\s\S]` window and its
+    # negative control caught it immediately: "We predicted rain." paired with
+    # "the actual build was clean" three lines later and scored a calibration
+    # nobody wrote. A paragraph break is the boundary of one claim.
+    cal_re = (r'(?:rated|predicted|expected)\b(?:[^\n]|\n(?!\s*\n)){0,220}?\bactual'
               r'|' + _DIFF + r'\b.*?(?:→|-+>)\s*(?:actually\s+)?' + _DIFF)
     cal_score = 0
     for name, text in sections.items():
@@ -289,8 +304,23 @@ def score_journal(filepath):
     coverage_score = min(15, int(15 * found_sections / len(REQUIRED_SLOTS)))
 
     # ── Total ──
-    total_score = (density_score + specificity_score + strategy_score +
-                   lit_score + cal_score + originality_score + coverage_score)
+    # s890 (LEI-B A13): `specificity` is REPORT-ONLY — computed and printed,
+    # but out of the total. It scored backtick density (backticks ÷ words),
+    # which rewards jargon and mechanically penalises prose: across the 18
+    # journals before this change, the four with the LOWEST specificity were
+    # the four longest and most substantive (s888's ten-road-unit journal
+    # scored 14/15 spec and 87 overall, while a 9 KB session scored 15/15 and
+    # 100). A quality metric anti-correlated with substance on its own corpus
+    # is measuring the wrong thing.
+    #
+    # The remaining six dimensions max at 85. The headline is rescaled to 100
+    # rather than reported as N/85, because `end-session.sh` greps
+    # `[0-9]+/100` with a `|| echo 100` fallback — a changed denominator would
+    # not error, it would silently make the below-floor warning unreachable.
+    _RAW_MAX = 20 + 15 + 10 + 10 + 15 + 15  # density strategy lit cal orig coverage
+    raw_score = (density_score + strategy_score +
+                 lit_score + cal_score + originality_score + coverage_score)
+    total_score = int(round(raw_score * 100 / _RAW_MAX))
 
     if total_score >= 75:
         grade = 'EXCELLENT'
@@ -442,6 +472,94 @@ def format_diagnosis(result):
     return '\n'.join(lines)
 
 
+HISTORY_PATH = Path(__file__).resolve().parent.parent / ".journal-quality.json"
+HISTORY_SCHEMA = 2  # 2 = specificity demoted out of the total (s890)
+
+
+def record_history(result: dict) -> None:
+    """Append this journal's score to `.journal-quality.json`.
+
+    s890 (LEI-B A13). Nothing persisted a score before this, which is exactly
+    why the saturation stayed invisible: 14 of the last 18 journals scored a
+    flat 100/100 and no surface carried the series that would have shown it.
+    A metric with no history cannot be observed going wrong.
+
+    Keyed by session so re-scoring the same journal updates rather than
+    duplicates. `schema` is stamped because the s890 total is not comparable
+    with pre-s890 scores (specificity left the denominator) — a reader
+    diffing across that boundary needs to know the ruler changed.
+    """
+    m = re.search(r'session-(\d+)', Path(result['file']).name)
+    if not m:
+        return
+    session = int(m.group(1))
+    try:
+        blob = json.loads(HISTORY_PATH.read_text()) if HISTORY_PATH.exists() else {}
+    except (json.JSONDecodeError, OSError):
+        blob = {}
+    entries = {int(k): v for k, v in (blob.get("entries") or {}).items()
+               if str(k).isdigit()}
+    dims = result.get("dimensions", {})
+    entries[session] = {
+        "score": result["total_score"],
+        "grade": result["grade"],
+        "bytes": result["total_bytes"],
+        "schema": HISTORY_SCHEMA,
+        "dimensions": {k: v.get("score") for k, v in dims.items()},
+        # Report-only, deliberately outside `score`.
+        "specificity_report_only": dims.get("specificity", {}).get("score"),
+        "lei": _lei_for_journal(session),
+    }
+    scores = [e["score"] for e in entries.values() if isinstance(e.get("score"), int)]
+    out = {
+        "generated": datetime.now(timezone.utc).isoformat(),
+        "schema": HISTORY_SCHEMA,
+        "count": len(entries),
+        "mean": round(sum(scores) / len(scores), 1) if scores else None,
+        # The number A13 exists to surface: how many sit at the ceiling.
+        "at_ceiling": sum(1 for s in scores if s >= 100),
+        "entries": {str(k): entries[k] for k in sorted(entries)},
+    }
+    try:
+        HISTORY_PATH.write_text(json.dumps(out, indent=1) + "\n")
+    except OSError:
+        pass
+
+
+def _lei_for_journal(session: int) -> dict | None:
+    """LEI legibility/education/interest for this journal, if the audit has it.
+
+    Report-only and OUTSIDE the 100-point total, per A13 — a score that
+    absorbs a new signal can be gamed through it, and the LEI instrument is
+    itself report-only until it earns three clean runs.
+    """
+    p = HISTORY_PATH.parent / ".lei-audit.json"
+    if not p.exists():
+        return None
+    try:
+        data = json.loads(p.read_text())
+    except (json.JSONDecodeError, OSError):
+        return None
+    # Schema read at source, not guessed: `surfaces.prose.items` is a DICT
+    # keyed by repo-relative path, and the axis names under `mechanical` are
+    # `legibility` / `educational` / `interestingness`. The first draft here
+    # assumed a list of dicts with `id`/`legibility` and raised AttributeError
+    # on the real file — the same guessed-key mistake `print_json_keys_first`
+    # records. Journals newer than the audit are simply absent; that returns
+    # None rather than a fabricated zero.
+    items = ((data.get("surfaces") or {}).get("prose") or {}).get("items") or {}
+    entry = items.get(f"JOURNAL/session-{session}.md")
+    if not isinstance(entry, dict):
+        return None
+    mech = entry.get("mechanical") or {}
+    out = {}
+    for axis in ("legibility", "educational", "interestingness"):
+        node = mech.get(axis)
+        if isinstance(node, dict) and node.get("score") is not None:
+            out[axis] = node["score"]
+    return out or None
+
+
 def main():
     parser = argparse.ArgumentParser(description='Journal quality scorer')
     parser.add_argument('file', nargs='?', help='Journal file to score')
@@ -563,6 +681,8 @@ def main():
 
     if args.file:
         result = score_journal(args.file)
+        if not result.get('excluded'):
+            record_history(result)
         if args.json:
             json.dump(result, sys.stdout, indent=2)
             print()
