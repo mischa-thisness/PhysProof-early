@@ -1,0 +1,441 @@
+/- @dashboard
+id: gw250114_ringdown_test
+label: GW250114 Black-Hole Spectroscopy — Kerr deviations consistent with zero
+domain: cosmology_gravity
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: measurement, consistency, testable_prediction
+desc: The loudest black-hole merger yet recorded, analysed as a spectroscopy experiment. General relativity predicts that a remnant Kerr hole rings at frequencies and damping times fixed entirely by its mass and spin, so every fractional deviation parameter is exactly zero. LVK report the 220 mode constrained to a few percent and the first overtone to tens of percent, with the mass and spin inferred separately from the inspiral and the post-merger agreeing. This file records five such null parameters against pre-registered tolerances.
+relevance: The area-theorem side of GW250114 is already formalized (Foundations/Holography/AreaTheoremGW250114.lean, and the two horizon-area Measurements in GravitationalWaveTest.lean), and both files advertise "Kerr-uniqueness consistent" in prose. This benchmark closes that advertised-but-unproved claim with the actual spectroscopy numbers. The theoretical content is a null: for a Kerr remnant every fractional deviation vanishes identically, so the measurement can only ever fail, never confirm by construction — the cleanest shape a benchmark can have. Domain cosmology_gravity gains 7 benchmarks.
+diffRationale: Seven Measurements (three quasinormal-mode deviation parameters, two inspiral-versus-postmerger consistency parameters, and the 220 frequency and damping time as scale context) with symmetric-superset uncertainties over the published asymmetric credible intervals, each with a TestablePrediction instance and consistency proof, a conjunction recording that all five deviations bracket the GR null, and a falsifier. Bands are pre-registered tolerances, not derived — no Kerr quasinormal-mode spectrum exists in the library, and the module says so.
+ref: LIGO-Virgo-KAGRA (2025), arXiv:2509.08099
+url: https://doi.org/10.48550/arXiv.2509.08099
+links:
+  - LVK 2025: Black Hole Spectroscopy and Tests of General Relativity with GW250114 | https://doi.org/10.48550/arXiv.2509.08099 | paper
+  - LVK 2025: GW250114 discovery paper (horizon areas, Hawking area theorem) | https://doi.org/10.48550/arXiv.2509.08054 | paper
+integrity: 100
+findings: 0
+contagion: 0
+-/
+
+/- PLAIN
+When two black holes finish merging, the leftover hole rings like a struck bell and then goes quiet. Einstein's theory makes an unusually rigid promise about that ringing: the pitch and the fade time are fixed entirely by the hole's mass and spin, with nothing else allowed to matter. This file records the loudest such ringing yet heard and how far its pitch and fade sit from the predicted values — the answer being "zero, to within a few percent" for the main tone. It also records that the mass and spin read off the spiralling-in phase agree with those read off the ringing afterwards, which is a second, independent way for the theory to have been caught out and was not.
+confidence: 86
+breaks: The bell image suggests we compute the predicted pitch here — we do not. No Kerr ringing spectrum exists in this library, so the tolerance bands are pre-registered by hand rather than derived, and the benchmark tests only that the published deviations sit inside them.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="24" cy="30" r="7" fill="var(--text2)" stroke="var(--text2)"/>
+  <circle cx="42" cy="30" r="5.5" fill="var(--text2)" stroke="var(--text2)"/>
+  <path d="M14 52 Q20 44 26 52 T38 52 T50 52" stroke="var(--green)" stroke-width="2.2"/>
+  <path d="M50 52 Q56 47 62 52 T70 52" stroke="var(--green)" stroke-width="1.4"/>
+  <line x1="10" y1="66" x2="70" y2="66" stroke="var(--text2)"/>
+  <line x1="40" y1="70" x2="40" y2="62" stroke="var(--amber)" stroke-width="2.2"/>
+  <text x="43" y="74" font-size="7" fill="var(--amber)" stroke="none">δ=0</text>
+</svg>
+-/
+/- @experiment
+- name: gw250114_delta_f_220
+  display_name: "GW250114 fractional deviation of the 220 QNM frequency"
+  lean_def: gw250114_delta_f_220
+  value: 0.02
+  uncertainty: 0.02
+  unit: "dimensionless (fractional deviation from the Kerr 220 frequency)"
+  theory_bound: "[-0.1, 0.1]"
+  theory_bound_name: "General relativity: Kerr remnant, deviation exactly zero"
+  pass: true
+  reference: "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
+  doi: "10.48550/arXiv.2509.08099"
+  year: 2025
+  lab: "LIGO Hanford / Livingston (pSEOBNR full inspiral-merger-ringdown analysis)"
+  witness_level: intended
+- name: gw250114_delta_tau_220
+  display_name: "GW250114 fractional deviation of the 220 QNM damping time"
+  lean_def: gw250114_delta_tau_220
+  value: -0.01
+  uncertainty: 0.10
+  unit: "dimensionless (fractional deviation from the Kerr 220 damping time)"
+  theory_bound: "[-0.3, 0.3]"
+  theory_bound_name: "General relativity: Kerr remnant, deviation exactly zero"
+  pass: true
+  reference: "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
+  doi: "10.48550/arXiv.2509.08099"
+  year: 2025
+  lab: "LIGO Hanford / Livingston (pSEOBNR full inspiral-merger-ringdown analysis)"
+  witness_level: intended
+- name: gw250114_delta_f_221
+  display_name: "GW250114 fractional deviation of the 221 overtone frequency"
+  lean_def: gw250114_delta_f_221
+  value: 0.09
+  uncertainty: 0.30
+  unit: "dimensionless (fractional deviation from the Kerr 221 frequency)"
+  theory_bound: "[-1, 1]"
+  theory_bound_name: "General relativity: Kerr remnant, deviation exactly zero"
+  pass: true
+  reference: "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
+  doi: "10.48550/arXiv.2509.08099"
+  year: 2025
+  lab: "LIGO Hanford / Livingston (ringdown-only 220+221 model from t >= 6 t_Mf)"
+  witness_level: intended
+- name: gw250114_imr_delta_mass
+  display_name: "GW250114 inspiral-vs-postmerger remnant mass consistency"
+  lean_def: gw250114_imr_delta_mass
+  value: 0.02
+  uncertainty: 0.07
+  unit: "dimensionless (fractional remnant-mass difference between signal portions)"
+  theory_bound: "[-0.35, 0.35]"
+  theory_bound_name: "General relativity: one remnant, so the difference is exactly zero"
+  pass: true
+  reference: "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
+  doi: "10.48550/arXiv.2509.08099"
+  year: 2025
+  lab: "LIGO Hanford / Livingston (inspiral-merger-ringdown consistency test)"
+  witness_level: intended
+- name: gw250114_imr_delta_spin
+  display_name: "GW250114 inspiral-vs-postmerger remnant spin consistency"
+  lean_def: gw250114_imr_delta_spin
+  value: -0.01
+  uncertainty: 0.11
+  unit: "dimensionless (fractional remnant-spin difference between signal portions)"
+  theory_bound: "[-0.35, 0.35]"
+  theory_bound_name: "General relativity: one remnant, so the difference is exactly zero"
+  pass: true
+  reference: "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
+  doi: "10.48550/arXiv.2509.08099"
+  year: 2025
+  lab: "LIGO Hanford / Livingston (inspiral-merger-ringdown consistency test)"
+  witness_level: intended
+- name: gw250114_f_220
+  display_name: "GW250114 measured 220 quasinormal-mode frequency"
+  lean_def: gw250114_f_220
+  value: 251.7
+  uncertainty: 5.1
+  unit: "Hz"
+  theory_bound: "[100, 500]"
+  theory_bound_name: "Stellar-mass binary-black-hole remnant ringdown band (asserted scale window)"
+  pass: true
+  reference: "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
+  doi: "10.48550/arXiv.2509.08099"
+  year: 2025
+  lab: "LIGO Hanford / Livingston (pSEOBNR full-signal posterior)"
+  witness_level: stub
+- name: gw250114_tau_220
+  display_name: "GW250114 measured 220 quasinormal-mode damping time"
+  lean_def: gw250114_tau_220
+  value: 0.00409
+  uncertainty: 0.00042
+  unit: "s"
+  theory_bound: "[0.001, 0.02]"
+  theory_bound_name: "Stellar-mass binary-black-hole remnant damping band (asserted scale window)"
+  pass: true
+  reference: "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
+  doi: "10.48550/arXiv.2509.08099"
+  year: 2025
+  lab: "LIGO Hanford / Livingston (pSEOBNR full-signal posterior)"
+  witness_level: stub
+-/
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.Falsifiability
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+-- The @dashboard / @experiment YAML blocks above carry long prose lines (session 269).
+set_option linter.style.longLine false
+namespace PhysProof
+
+/-! # GW250114: black-hole spectroscopy as a null test
+
+A perturbed Kerr black hole rings at a discrete set of complex frequencies — the
+quasinormal modes — determined *entirely* by its mass and spin. That rigidity is what makes
+ringdown a test rather than a fit: parameterize each mode's frequency and damping time by a
+fractional deviation `δf̂`, `δτ̂` from the Kerr value, and general relativity predicts every
+such deviation is exactly `0`. GW250114 is the loudest merger recorded to date and gives the
+sharpest constraints so far.
+
+**Every number here carries its analysis provenance, because they differ.**
+
+* `δf̂₂₂₀ = 0.02 −0.02/+0.02` and `δτ̂₂₂₀ = −0.01 −0.09/+0.10` come from the **pSEOBNR
+  parameterized full inspiral-merger-ringdown** analysis — *not* from a ringdown-only fit.
+* `δf̂₂₂₁ = 0.09 −0.30/+0.29` is the only quantity here from the **ringdown-only** `220+221`
+  damped-sinusoid model, at start time `t ≥ 6 t_Mf`.
+* `ΔM_f/M̄_f = 0.02 −0.06/+0.07` and `Δχ_f/χ̄_f = −0.01 ± 0.11` are the
+  **inspiral-versus-postmerger consistency test** — mass and spin inferred separately from
+  the low- and high-frequency portions of the signal. They are *not* a two-mode Kerr
+  consistency check between the 220 and 221 modes, and calling them that would misattribute
+  the measurement.
+* `f₂₂₀ = 251.7 −5.0/+5.1 Hz` and `τ₂₂₀ = 4.09 −0.38/+0.42 ms` are from the pSEOBNR
+  full-signal posterior.
+* The event's network SNR is `76` in total (`65` up to merger, `40` post-merger). The
+  **ringdown** SNR is the `40`, not the `76`.
+
+**Encoding conventions.** Published credible intervals are asymmetric; each record uses the
+*symmetric superset* `σ = max(|lower|, |upper|)`, so the encoded interval contains the
+published one and nothing is understated. The asymmetric values are quoted verbatim in each
+docstring. This follows the `speed_of_gravity` convention in `GravitationalWaveTest.lean`.
+
+**Honest scope — the bands are asserted, not derived.** No Kerr quasinormal-mode spectrum
+exists anywhere in this library, so nothing here computes `f₂₂₀` from a mass and a spin. The
+theory side that *is* exact is the null: for a Kerr remnant every fractional deviation is
+zero, and `0` is what the bands are centred on. The tolerance widths themselves are
+pre-registered by hand at roughly two to three times each datum's half-width. The two
+scale-context records (`f₂₂₀`, `τ₂₂₀`) carry deliberately loose asserted windows and are
+marked `witness_level: stub`; they record what was measured, they do not test it.
+
+This closes a claim the project already advertised: both
+`Foundations/Holography/AreaTheoremGW250114.lean` and the `gw250114_*` horizon-area records
+in `GravitationalWaveTest.lean` describe the event as "Kerr-uniqueness consistent" in prose,
+with no spectroscopy encoded anywhere until now.
+
+## Theorems
+- `gw250114*Test_consistent` : each record lies in its pre-registered band.
+- `gw250114_kerr_deviations_all_include_gr_null` : all five deviation intervals contain the
+  general-relativistic value `0`.
+- `non_kerr_ringdown_theory_falsified` : a theory forcing `δf̂₂₂₀` outside its band is refuted.
+-/
+
+/-! ## Quasinormal-mode deviation parameters -/
+
+/-- Fractional deviation of the `220` quasinormal-mode frequency from the Kerr prediction:
+    published `δf̂₂₂₀ = 0.02 −0.02/+0.02` (symmetric already). From the pSEOBNR
+    parameterized full inspiral-merger-ringdown analysis. GR predicts exactly `0`. -/
+-- hygiene-ok: a NULL-TEST parameter — general relativity predicts exactly 0, so an
+-- interval containing 0 is the successful outcome, not an over-claimed positive anchor.
+def gw250114_delta_f_220 : Measurement where
+  experimentName := "GW250114 fractional deviation of the 220 QNM frequency"
+  source := "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
+  doi := "10.48550/arXiv.2509.08099"
+  year := 2025
+  value := 2 / 100 -- 0.02
+  uncertainty := 2 / 100 -- ± 0.02 (published symmetric)
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Fractional deviation of the `220` damping time: published `δτ̂₂₂₀ = −0.01 −0.09/+0.10`.
+    Encoded with the symmetric superset `σ = 0.10`. Same pSEOBNR full-IMR analysis. -/
+-- hygiene-ok: a NULL-TEST parameter — general relativity predicts exactly 0, so an
+-- interval containing 0 is the successful outcome, not an over-claimed positive anchor.
+def gw250114_delta_tau_220 : Measurement where
+  experimentName := "GW250114 fractional deviation of the 220 QNM damping time"
+  source := "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
+  doi := "10.48550/arXiv.2509.08099"
+  year := 2025
+  value := -(1 / 100) -- −0.01
+  uncertainty := 10 / 100 -- symmetric superset of the published −0.09/+0.10
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Fractional deviation of the `221` overtone frequency: published
+    `δf̂₂₂₁ = 0.09 −0.30/+0.29`, encoded with the symmetric superset `σ = 0.30`. This is the
+    one quantity in this file from the ringdown-only `220+221` damped-sinusoid model, fitted
+    from `t ≥ 6 t_Mf`. -/
+-- hygiene-ok: a NULL-TEST parameter — general relativity predicts exactly 0, so an
+-- interval containing 0 is the successful outcome, not an over-claimed positive anchor.
+def gw250114_delta_f_221 : Measurement where
+  experimentName := "GW250114 fractional deviation of the 221 overtone frequency"
+  source := "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
+  doi := "10.48550/arXiv.2509.08099"
+  year := 2025
+  value := 9 / 100 -- 0.09
+  uncertainty := 30 / 100 -- symmetric superset of the published −0.30/+0.29
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## Inspiral-versus-postmerger consistency -/
+
+/-- Fractional remnant-mass difference between the inspiral-inferred and postmerger-inferred
+    values: published `ΔM_f/M̄_f = 0.02 −0.06/+0.07`, symmetric superset `σ = 0.07`.
+    One remnant means one mass, so general relativity predicts exactly `0`. -/
+-- hygiene-ok: a NULL-TEST parameter — general relativity predicts exactly 0, so an
+-- interval containing 0 is the successful outcome, not an over-claimed positive anchor.
+def gw250114_imr_delta_mass : Measurement where
+  experimentName := "GW250114 inspiral-vs-postmerger remnant mass consistency"
+  source := "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
+  doi := "10.48550/arXiv.2509.08099"
+  year := 2025
+  value := 2 / 100 -- 0.02
+  uncertainty := 7 / 100 -- symmetric superset of the published −0.06/+0.07
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Fractional remnant-spin difference between signal portions: published
+    `Δχ_f/χ̄_f = −0.01 ± 0.11` (symmetric as published). GR predicts exactly `0`. -/
+-- hygiene-ok: a NULL-TEST parameter — general relativity predicts exactly 0, so an
+-- interval containing 0 is the successful outcome, not an over-claimed positive anchor.
+def gw250114_imr_delta_spin : Measurement where
+  experimentName := "GW250114 inspiral-vs-postmerger remnant spin consistency"
+  source := "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
+  doi := "10.48550/arXiv.2509.08099"
+  year := 2025
+  value := -(1 / 100) -- −0.01
+  uncertainty := 11 / 100 -- ± 0.11 (published symmetric)
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## Scale context (measured, not tested) -/
+
+/-- The measured `220` quasinormal-mode frequency, `f₂₂₀ = 251.7 −5.0/+5.1 Hz` (symmetric
+    superset `σ = 5.1`), from the pSEOBNR full-signal posterior. Recorded for scale: the
+    band below is an asserted stellar-mass-remnant window, not a Kerr computation. -/
+def gw250114_f_220 : Measurement where
+  experimentName := "GW250114 measured 220 quasinormal-mode frequency"
+  source := "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
+  doi := "10.48550/arXiv.2509.08099"
+  year := 2025
+  value := 2517 / 10 -- 251.7 Hz
+  uncertainty := 51 / 10 -- symmetric superset of the published −5.0/+5.1
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.frequency
+
+/-- The measured `220` damping time, `τ₂₂₀ = 4.09 −0.38/+0.42 ms` (symmetric superset
+    `σ = 0.42 ms`), encoded in seconds. Recorded for scale. -/
+def gw250114_tau_220 : Measurement where
+  experimentName := "GW250114 measured 220 quasinormal-mode damping time"
+  source := "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025)"
+  doi := "10.48550/arXiv.2509.08099"
+  year := 2025
+  value := 409 / 100000 -- 4.09 ms in seconds
+  uncertainty := 42 / 100000 -- symmetric superset of the published −0.38/+0.42 ms
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.time_
+
+/-! ## TestablePrediction instances -/
+
+inductive GW250114DeltaF220Test : Type
+inductive GW250114DeltaTau220Test : Type
+inductive GW250114DeltaF221Test : Type
+inductive GW250114IMRMassTest : Type
+inductive GW250114IMRSpinTest : Type
+inductive GW250114F220Test : Type
+inductive GW250114Tau220Test : Type
+
+noncomputable instance : TestablePrediction GW250114DeltaF220Test where
+  theoreticalBound := Set.Icc (-(1 : ℝ) / 10) (1 / 10)
+  measurement := gw250114_delta_f_220
+
+noncomputable instance : TestablePrediction GW250114DeltaTau220Test where
+  theoreticalBound := Set.Icc (-(3 : ℝ) / 10) (3 / 10)
+  measurement := gw250114_delta_tau_220
+
+noncomputable instance : TestablePrediction GW250114DeltaF221Test where
+  theoreticalBound := Set.Icc (-1 : ℝ) 1
+  measurement := gw250114_delta_f_221
+
+noncomputable instance : TestablePrediction GW250114IMRMassTest where
+  theoreticalBound := Set.Icc (-(35 : ℝ) / 100) (35 / 100)
+  measurement := gw250114_imr_delta_mass
+
+noncomputable instance : TestablePrediction GW250114IMRSpinTest where
+  theoreticalBound := Set.Icc (-(35 : ℝ) / 100) (35 / 100)
+  measurement := gw250114_imr_delta_spin
+
+noncomputable instance : TestablePrediction GW250114F220Test where
+  theoreticalBound := Set.Icc (100 : ℝ) 500
+  measurement := gw250114_f_220
+
+noncomputable instance : TestablePrediction GW250114Tau220Test where
+  theoreticalBound := Set.Icc (1 / 1000 : ℝ) (1 / 50)
+  measurement := gw250114_tau_220
+
+/-! ## Consistency proofs -/
+
+theorem gw250114DeltaF220Test_consistent :
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF220Test) := by
+  change gw250114_delta_f_220.consistentWith (Set.Icc (-(1 : ℝ) / 10) (1 / 10))
+  rw [Measurement.consistentWith_Icc_iff]
+  constructor <;> norm_num [gw250114_delta_f_220]
+
+theorem gw250114DeltaTau220Test_consistent :
+    TestablePrediction.isConsistent (alpha := GW250114DeltaTau220Test) := by
+  change gw250114_delta_tau_220.consistentWith (Set.Icc (-(3 : ℝ) / 10) (3 / 10))
+  rw [Measurement.consistentWith_Icc_iff]
+  constructor <;> norm_num [gw250114_delta_tau_220]
+
+theorem gw250114DeltaF221Test_consistent :
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF221Test) := by
+  change gw250114_delta_f_221.consistentWith (Set.Icc (-1 : ℝ) 1)
+  rw [Measurement.consistentWith_Icc_iff]
+  constructor <;> norm_num [gw250114_delta_f_221]
+
+theorem gw250114IMRMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := GW250114IMRMassTest) := by
+  change gw250114_imr_delta_mass.consistentWith (Set.Icc (-(35 : ℝ) / 100) (35 / 100))
+  rw [Measurement.consistentWith_Icc_iff]
+  constructor <;> norm_num [gw250114_imr_delta_mass]
+
+theorem gw250114IMRSpinTest_consistent :
+    TestablePrediction.isConsistent (alpha := GW250114IMRSpinTest) := by
+  change gw250114_imr_delta_spin.consistentWith (Set.Icc (-(35 : ℝ) / 100) (35 / 100))
+  rw [Measurement.consistentWith_Icc_iff]
+  constructor <;> norm_num [gw250114_imr_delta_spin]
+
+theorem gw250114F220Test_consistent :
+    TestablePrediction.isConsistent (alpha := GW250114F220Test) := by
+  change gw250114_f_220.consistentWith (Set.Icc (100 : ℝ) 500)
+  rw [Measurement.consistentWith_Icc_iff]
+  constructor <;> norm_num [gw250114_f_220]
+
+theorem gw250114Tau220Test_consistent :
+    TestablePrediction.isConsistent (alpha := GW250114Tau220Test) := by
+  change gw250114_tau_220.consistentWith (Set.Icc (1 / 1000 : ℝ) (1 / 50))
+  rw [Measurement.consistentWith_Icc_iff]
+  constructor <;> norm_num [gw250114_tau_220]
+
+/-! ## The null test -/
+
+/-- **All five deviation parameters bracket the general-relativistic value.**
+
+    For a Kerr remnant each fractional deviation is exactly `0`, and `0` lies inside every
+    one of the five measured intervals. This is the content of "consistent with Kerr".
+
+    One honest detail: for `δf̂₂₂₀` the published offset equals its own uncertainty
+    (`0.02 ± 0.02`), so `0` sits exactly at the *edge* of that interval rather than in its
+    interior — the tightest of the five constraints is also the one closest to excluding
+    the null. The other four contain `0` strictly. -/
+theorem gw250114_kerr_deviations_all_include_gr_null :
+    (0 : ℝ) ∈ gw250114_delta_f_220.interval ∧
+    (0 : ℝ) ∈ gw250114_delta_tau_220.interval ∧
+    (0 : ℝ) ∈ gw250114_delta_f_221.interval ∧
+    (0 : ℝ) ∈ gw250114_imr_delta_mass.interval ∧
+    (0 : ℝ) ∈ gw250114_imr_delta_spin.interval := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+    · rw [Measurement.interval, Set.mem_Icc]
+      constructor <;>
+        norm_num [gw250114_delta_f_220, gw250114_delta_tau_220, gw250114_delta_f_221,
+          gw250114_imr_delta_mass, gw250114_imr_delta_spin]
+
+/-! ## Falsifier -/
+
+/-- **Falsifier.** Any theory `T` predicting a `220` frequency deviation outside
+    `[−0.1, 0.1]` — a remnant that is not a Kerr black hole, or a modified dispersion
+    altering the ringing — is refuted by the GW250114 measurement, which is consistent with
+    that band. -/
+theorem non_kerr_ringdown_theory_falsified (T : Prop)
+    (hT : T → ¬ gw250114_delta_f_220.consistentWith (Set.Icc (-(1 : ℝ) / 10) (1 / 10))) :
+    ¬ T := by
+  intro h
+  exact absurd gw250114DeltaF220Test_consistent (hT h)
+
+/-- Dimension locks for the two scale-context records: a frequency is a frequency and a
+    damping time is a time, so a unit slip in either record is kernel-caught. -/
+theorem gw250114_ringdown_dimensions :
+    gw250114_f_220.dimension = Dimension.frequency ∧
+    gw250114_tau_220.dimension = Dimension.time_ := ⟨rfl, rfl⟩
+
+#check gw250114_delta_f_220
+#check gw250114_delta_tau_220
+#check gw250114_delta_f_221
+#check gw250114_imr_delta_mass
+#check gw250114_imr_delta_spin
+#check gw250114_f_220
+#check gw250114_tau_220
+#check gw250114DeltaF220Test_consistent
+#check gw250114DeltaTau220Test_consistent
+#check gw250114DeltaF221Test_consistent
+#check gw250114IMRMassTest_consistent
+#check gw250114IMRSpinTest_consistent
+#check gw250114F220Test_consistent
+#check gw250114Tau220Test_consistent
+#check gw250114_kerr_deviations_all_include_gr_null
+#check non_kerr_ringdown_theory_falsified
+#check gw250114_ringdown_dimensions
+
+end PhysProof
