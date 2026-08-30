@@ -649,6 +649,26 @@ if [ "$CHANNEL" = "activity" ] && [ -f "$DIR/emission-schema.py" ]; then
     [ -n "$SCHEMA_WARN" ] && printf '%s\n' "$SCHEMA_WARN" >&2
 fi
 
+# ── s891: name the cause, not just the symptom ───────────────────────
+# The gloss flags are parsed from the ARGUMENT LIST (see _PLG_SCAN_FROM
+# above), so a `--plg-conf 80` typed INSIDE the quoted message is inert
+# text: the schema check then reports "confidence rating missing" and the
+# author re-reads the protocol instead of the shell quoting. Hit twice in
+# one session by an author who had the memory note open. If the literal
+# flag is sitting in the message while its parsed value is empty, that is
+# the diagnosis and there is only one thing it can be.
+# Tests the RAW argument, not $MESSAGE: long messages are truncated to 600
+# chars upstream, and a swallowed flag typically sits at the very end.
+case "${3:-}" in
+    *--plg*)
+        if [ -z "$ANALOGY_CONF" ] || [ -z "$ANALOGY" ]; then
+            printf 'PLG_HINT: a --plg flag is inside the quoted message, so it was never parsed.\n' >&2
+            printf '          Put the message in a variable and the flags AFTER it:\n' >&2
+            printf '            MSG="…"; ANA="…"\n' >&2
+            printf '            emit.sh %s <target> "$MSG" --plg "$ANA" --plg-conf 80\n' >&2
+        fi ;;
+esac
+
 # Push with queue-on-failure
 if push_event "$PAYLOAD"; then
     # Success — try flushing any queued events
