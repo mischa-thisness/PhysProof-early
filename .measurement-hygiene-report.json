@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T01:56:39.438688+00:00",
+  "generated": "2026-08-30T01:34:22.174209+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -67,7 +67,7 @@
     {
       "decl": "heisenberg_to_sql_ratio_n4",
       "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
-      "line": 298,
+      "line": 299,
       "check": "sigfig-under-quoted",
       "severity": "high",
       "detail": "value written to a resolution of 1/10 while the uncertainty is 1/10000 \u2014 the whole error bar is finer than the value's last written digit (resolution > uncertainty*10), so the uncertainty cannot be resolved against the quoted value and is probably invented.",
@@ -119,6 +119,17 @@
       "experimentName": "AWARENESS A4 error budget \u03b5",
       "value": "3",
       "uncertainty": "0"
+    },
+    {
+      "decl": "prior_study_participants_per_task",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 398,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "Stocco et al. 2018 CMC test: participants per task",
+      "value": "25",
+      "uncertainty": "5"
     },
     {
       "decl": "qhe_resistance",
@@ -229,7 +240,7 @@
     {
       "decl": "expo_attempts_observed",
       "file": "PhysProof/Validation/ExpositionChannelTest.lean",
-      "line": 165,
+      "line": 252,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -240,7 +251,7 @@
     {
       "decl": "expo_attempts_shuffled",
       "file": "PhysProof/Validation/ExpositionChannelTest.lean",
-      "line": 178,
+      "line": 265,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -251,7 +262,7 @@
     {
       "decl": "expo_attempts_flat",
       "file": "PhysProof/Validation/ExpositionChannelTest.lean",
-      "line": 192,
+      "line": 279,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -262,7 +273,7 @@
     {
       "decl": "expo_prooflen_observed",
       "file": "PhysProof/Validation/ExpositionChannelTest.lean",
-      "line": 207,
+      "line": 294,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -273,7 +284,7 @@
     {
       "decl": "expo_prooflen_shuffled",
       "file": "PhysProof/Validation/ExpositionChannelTest.lean",
-      "line": 218,
+      "line": 305,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -284,7 +295,7 @@
     {
       "decl": "expo_prooflen_flat",
       "file": "PhysProof/Validation/ExpositionChannelTest.lean",
-      "line": 229,
+      "line": 316,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -390,7 +401,7 @@
     {
       "decl": "planck_length_codata",
       "file": "PhysProof/Validation/DigitalTest.lean",
-      "line": 152,
+      "line": 153,
       "check": "stale-codata-edition",
       "severity": "informational",
       "detail": "cites CODATA 2018; the current adjustment is CODATA 2022. Staleness is not an error \u2014 the project deliberately retains superseded editions for shift detection \u2014 but the record should say which it is.",
@@ -402,7 +413,7 @@
     {
       "decl": "holometer_null_result",
       "file": "PhysProof/Validation/DigitalTest.lean",
-      "line": 166,
+      "line": 167,
       "check": "zero-value-with-uncertainty",
       "severity": "informational",
       "detail": "value is exactly 0 with uncertainty 1 \u2014 this is a bound, not a central value; `consistentWith` on it asserts only |x| \u2264 1.",
@@ -521,7 +532,7 @@
     {
       "decl": "weak_mixing_angle_pdg",
       "file": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
-      "line": 166,
+      "line": 167,
       "check": "stale-pdg-edition",
       "severity": "informational",
       "detail": "cites PDG 2020; the Review of Particle Physics is updated annually (current 2026).",
@@ -533,7 +544,7 @@
     {
       "decl": "pion_mass_pdg",
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 261,
+      "line": 271,
       "check": "stale-pdg-edition",
       "severity": "informational",
       "detail": "cites PDG 2022; the Review of Particle Physics is updated annually (current 2026).",
@@ -557,7 +568,7 @@
     {
       "decl": "delta_m21_squared",
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
-      "line": 162,
+      "line": 163,
       "check": "stale-pdg-edition",
       "severity": "informational",
       "detail": "cites PDG 2022; the Review of Particle Physics is updated annually (current 2026).",
@@ -569,7 +580,7 @@
     {
       "decl": "rydbergFrequency",
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 189,
+      "line": 191,
       "check": "stale-codata-edition",
       "severity": "informational",
       "detail": "cites CODATA 2018; the current adjustment is CODATA 2022. Staleness is not an error \u2014 the project deliberately retains superseded editions for shift detection \u2014 but the record should say which it is.",
@@ -581,14 +592,14 @@
     {
       "decl": "w_boson_mass_cms",
       "file": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
-      "line": 155,
+      "line": 156,
       "check": "cross-source-tension",
       "severity": "informational",
       "detail": "\"w boson mass\" is encoded from two different sources with NON-OVERLAPPING intervals: w_boson_mass_cms = 401801/5000 \u00b1 99/10000 (CMS Collaboration, arXiv:2412.13872 (2024), submitted to Nat) vs w_boson_mass_cdf = 160867/2000 \u00b1 47/5000 (CDF Collaboration, Science 376, 170 (2022)). This is usually a genuine experimental tension or a deliberate historical pair (e.g. the CODATA 2018/2022 \u03b1\u207b\u00b9 shift), not an error.",
       "experimentName": "W boson mass (CMS 2024)",
       "value": "401801/5000",
       "uncertainty": "99/10000",
-      "counterpart": "w_boson_mass_cdf @ PhysProof/Validation/ParticlePhysics/WBosonTest.lean:185"
+      "counterpart": "w_boson_mass_cdf @ PhysProof/Validation/ParticlePhysics/WBosonTest.lean:186"
     },
     {
       "decl": "immirzi_dreyer_2003",
@@ -649,6 +660,14 @@
       "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"
     },
     {
+      "decl": "demoMeasurement",
+      "file": "PhysProof/Validation/EmpiricalDischarge.lean",
+      "line": 198,
+      "experimentName": "EmpiricalDischarge worked-instance fixture (not a datum)",
+      "source": "PhysProof docs/AXIOM-LEDGER.md \u00a74",
+      "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"
+    },
+    {
       "decl": "toyMeasurement",
       "file": "PhysProof/Validation/Falsifiability.lean",
       "line": 147,
@@ -659,7 +678,7 @@
     {
       "decl": "sub_landauer_mutant",
       "file": "PhysProof/Validation/LandauerTest.lean",
-      "line": 448,
+      "line": 449,
       "experimentName": "sub-Landauer MUTANT (docstring example 0.5 \u00b1 0.05, deliberately hypothetical)",
       "source": "Falsifier \u2014 hypothetical sub-Landauer complete-erasure claim (kernelizes the LandauerTest instance docstring example)",
       "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"
@@ -772,14 +791,14 @@
     }
   ],
   "stats": {
-    "literal_field_sites": 269,
-    "literals_seen": 268,
-    "literal_sites_upper_bound": 269,
-    "records_parsed": 264,
+    "literal_field_sites": 287,
+    "literals_seen": 286,
+    "literal_sites_upper_bound": 287,
+    "records_parsed": 282,
     "records_skipped": 4,
-    "physics_records": 252,
-    "toy_records_excluded": 12,
-    "parse_success_rate": 98.1,
+    "physics_records": 269,
+    "toy_records_excluded": 13,
+    "parse_success_rate": 98.3,
     "head_vs_field_site_gap": 1,
     "skip_reasons": {
       "derived combinator (uncertainty-propagation def)": 3,
@@ -787,39 +806,39 @@
     },
     "unparsed_value_forms": [],
     "unparsed_uncertainty_forms": [],
-    "suppressed_records": 0,
-    "zero_uncertainty_records": 48,
+    "suppressed_records": 6,
+    "zero_uncertainty_records": 54,
     "zero_uncertainty_buckets": {
       "exact-count": 13,
+      "unclassified": 8,
       "si-exact-2019": 3,
-      "unclassified": 2,
       "theoretical-value": 21,
       "project-self-record": 5,
       "proposal-design": 4
     },
     "value_quote_forms": {
-      "decimal": 169,
-      "compound": 3,
-      "integer": 72,
+      "decimal": 181,
+      "compound": 5,
+      "integer": 76,
       "exact-rational": 10,
       "scientific": 10
     },
     "sigfig_status": {
-      "coherent": 198,
-      "skipped: value written as `compound` \u2014 no decimal resolution is defined for it": 3,
-      "skipped: single-significant-digit integer reference value carries no decimal-place claim": 5,
-      "n/a (uncertainty is exactly 0)": 48,
+      "coherent": 207,
+      "skipped: value written as `compound` \u2014 no decimal resolution is defined for it": 5,
+      "skipped: single-significant-digit integer reference value carries no decimal-place claim": 6,
+      "n/a (uncertainty is exactly 0)": 54,
       "over-quoted": 3,
       "under-quoted": 1,
       "skipped: value written as `exact-rational` \u2014 no decimal resolution is defined for it": 6
     },
-    "findings_total": 51,
+    "findings_total": 52,
     "findings_by_check": {
       "fake-exact-experimental": 2,
       "sigfig-over-quoted": 3,
       "sigfig-under-quoted": 1,
       "uncertainty-exceeds-value": 1,
-      "empty-doi-on-cited-record": 14,
+      "empty-doi-on-cited-record": 15,
       "year-source-mismatch": 7,
       "stale-codata-edition": 6,
       "cross-source-tension": 4,
@@ -829,7 +848,7 @@
     "findings_by_severity": {
       "critical": 2,
       "high": 5,
-      "low": 21,
+      "low": 22,
       "informational": 23
     },
     "duplicate_cluster_count": 0

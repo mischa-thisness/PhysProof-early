@@ -24,6 +24,191 @@ contagion: 0
 auditDate: 2026-07-29
 -/
 
+/- @experiment
+- name: hcp_participants
+  display_name: "HCP CMC test: participants (S1200, both tasks, both sessions)"
+  lean_def: hcp_participants
+  value: 206
+  uncertainty: 0
+  unit: "participants"
+  theory_bound: "(200, inf)"
+  theory_bound_name: "hcp_sample_eightfold_larger (8 x 25 < 206)"
+  pass: true
+  reference: "Steine-Hanson, Koh & Stocco, Procedia Comput. Sci. 145, 813-820 (2018) §3.1.1"
+  doi: "10.1016/j.procs.2018.11.026"
+  year: 2018
+  lab: "University of Washington / HCP S1200"
+  witness_level: intended
+- name: prior_study_participants_per_task
+  display_name: "Stocco et al. 2018 CMC test: participants per task (~25)"
+  lean_def: prior_study_participants_per_task
+  value: 25
+  uncertainty: 5
+  unit: "participants per task"
+  theory_bound: "(0, 25.75)"
+  theory_bound_name: "hcp_sample_eightfold_larger (this value < 206 / 8)"
+  pass: true
+  reference: "Stocco, Laird, Lebiere & Rosenbloom, CogSci 2018, 1094-1099"
+  doi: ""
+  year: 2018
+  lab: "University of Washington (CogSci 2018)"
+  witness_level: intended
+- name: hcp_repetitionTime_s
+  display_name: "HCP task-fMRI repetition time (multiband 8, Siemens 3T)"
+  lean_def: hcp_repetitionTime_s
+  value: 0.72
+  uncertainty: 0
+  unit: "s"
+  theory_bound: "(0, inf)"
+  theory_bound_name: "datum record — positivity only; no theorem constrains TR"
+  pass: true
+  reference: "Steine-Hanson, Koh & Stocco, Procedia Comput. Sci. 145 (2018) §3.1.2"
+  doi: "10.1016/j.procs.2018.11.026"
+  year: 2018
+  lab: "Human Connectome Project (WU-Minn)"
+  witness_level: intended
+- name: mixedCMC_expected_family
+  display_name: "Mixed CMC expected posterior, within-family BMS"
+  lean_def: mixedCMC_expected_family
+  value: 0.394
+  uncertainty: 0
+  unit: "posterior probability"
+  theory_bound: "(0, 1)"
+  theory_bound_name: "bms_posteriors_normalize (component of a vector proved to sum to 1)"
+  pass: true
+  reference: "Steine-Hanson, Koh & Stocco, Procedia Comput. Sci. 145 (2018) Fig. 3"
+  doi: "10.1016/j.procs.2018.11.026"
+  year: 2018
+  lab: "University of Washington / HCP S1200"
+  witness_level: intended
+- name: mixedCMC_exceedance_family
+  display_name: "Mixed CMC exceedance probability, within-family BMS"
+  lean_def: mixedCMC_exceedance_family
+  value: 0.771
+  uncertainty: 0
+  unit: "exceedance probability"
+  theory_bound: "[0.5, 1]"
+  theory_bound_name: "cmc_preference_consistent (TestablePrediction CMCPreferenceExperiment)"
+  pass: true
+  reference: "Steine-Hanson, Koh & Stocco, Procedia Comput. Sci. 145 (2018) Fig. 3"
+  doi: "10.1016/j.procs.2018.11.026"
+  year: 2018
+  lab: "University of Washington / HCP S1200"
+  witness_level: intended
+- name: mixedCMC_expected_vs_alternatives
+  display_name: "Mixed CMC expected posterior vs Hierarchical and Star Procedural (figure value 0.620; text says 65%)"
+  lean_def: mixedCMC_expected_vs_alternatives
+  value: 0.620
+  uncertainty: 0
+  unit: "posterior probability"
+  theory_bound: "(0, 1)"
+  theory_bound_name: "bms_normalization_refutes_text_value (0.620 normalizes, 0.65 does not)"
+  pass: true
+  reference: "Steine-Hanson, Koh & Stocco, Procedia Comput. Sci. 145 (2018) Fig. 3 (right)"
+  doi: "10.1016/j.procs.2018.11.026"
+  year: 2018
+  lab: "University of Washington / HCP S1200"
+  witness_level: intended
+- name: mixedCMC_exceedance_vs_alternatives
+  display_name: "Mixed CMC exceedance probability vs alternatives (p > .99, figure bar at 1)"
+  lean_def: mixedCMC_exceedance_vs_alternatives
+  value: 1
+  uncertainty: 0.01
+  unit: "exceedance probability"
+  theory_bound: "(0.771, inf)"
+  theory_bound_name: "cmc_preference_strong_outside_narrow_inside (within-family 0.771 < this)"
+  pass: true
+  reference: "Steine-Hanson, Koh & Stocco, Procedia Comput. Sci. 145 (2018) Fig. 3 (right)"
+  doi: "10.1016/j.procs.2018.11.026"
+  year: 2018
+  lab: "University of Washington / HCP S1200"
+  witness_level: intended
+- name: brain_power_W
+  display_name: "Human brain resting power consumption (~20 W)"
+  lean_def: brain_power_W
+  value: 20
+  uncertainty: 2
+  unit: "W"
+  theory_bound: "(0, 100)"
+  theory_bound_name: "input to landauer_brain_ceiling_bracket (20 W numerator); physiological range"
+  pass: true
+  reference: "Herculano-Houzel, PNAS 109, 10661-10668 (2012)"
+  doi: "10.1073/pnas.1201895109"
+  year: 2012
+  lab: "Instituto de Ciências Biomédicas, UFRJ"
+  witness_level: intended
+- name: brain_neuron_count
+  display_name: "Human brain neuron count (isotropic fractionation)"
+  lean_def: brain_neuron_count
+  value: 86100000000
+  uncertainty: 8100000000
+  unit: "neurons"
+  theory_bound: "(0, 670000000000)"
+  theory_bound_name: "brain_far_below_landauer_ceiling (86.1e9 x 10 spikes/s < 6.7e21 bits/s ceiling)"
+  pass: true
+  reference: "Azevedo et al., J. Comp. Neurol. 513, 532-541 (2009)"
+  doi: "10.1002/cne.21974"
+  year: 2009
+  lab: "Instituto de Ciências Biomédicas, UFRJ"
+  witness_level: intended
+- name: cognitive_cycle_s
+  display_name: "Common Model cognitive cycle period (consensus ~50 ms, no error bar quoted)"
+  lean_def: cognitive_cycle_s
+  value: 0.05
+  uncertainty: 0
+  unit: "s"
+  theory_bound: "[0.05, 0.05]"
+  theory_bound_name: "cognitiveCyclePeriod exact identity (Cognition/CognitiveCycle.lean regression example)"
+  pass: true
+  reference: "Laird, Lebiere & Rosenbloom, AI Magazine 38(4), 13-26 (2017) Table 1, A4"
+  doi: "10.1609/aimag.v38i4.2744"
+  year: 2017
+  lab: "Consensus (Laird / Lebiere / Rosenbloom)"
+  witness_level: intended
+- name: landauer_energy_310K_J
+  display_name: "Landauer bound kT ln 2 at body temperature 310 K"
+  lean_def: landauer_energy_310K_J
+  value: 2.967e-21
+  uncertainty: 1.0e-24
+  unit: "J"
+  theory_bound: "[2.966e-21, 2.968e-21]"
+  theory_bound_name: "kB (SI-exact) x 310 K x ln 2 with 0.6931 < ln 2 < 0.6932 (landauer_brain_ceiling_bracket)"
+  pass: true
+  reference: "Landauer, IBM J. Res. Dev. 5, 183-191 (1961); kB exact by the 2019 SI"
+  doi: "10.1147/rd.53.0183"
+  year: 1961
+  lab: "IBM (Landauer 1961) / SI 2019"
+  witness_level: intended
+- name: fanCosine_at_2
+  display_name: "HDM cue cosine at fan 2 (reported 0.71)"
+  lean_def: fanCosine_at_2
+  value: 0.71
+  uncertainty: 0.005
+  unit: "dimensionless"
+  theory_bound: "[0.705, 0.715]"
+  theory_bound_name: "fan_cosine_measurements_match_theory (1/sqrt 2 bracketed by squaring)"
+  pass: true
+  reference: "Kelly & Reitter, AAAI FS-17-05, 382-387 (2017) p.385, after Kelly, Kwok & West (2015)"
+  doi: ""
+  year: 2017
+  lab: "Penn State (Kelly & Reitter)"
+  witness_level: intended
+- name: fanCosine_at_3
+  display_name: "HDM cue cosine at fan 3 (reported 0.58)"
+  lean_def: fanCosine_at_3
+  value: 0.58
+  uncertainty: 0.005
+  unit: "dimensionless"
+  theory_bound: "[0.575, 0.585]"
+  theory_bound_name: "fan_cosine_measurements_match_theory (1/sqrt 3 bracketed by squaring)"
+  pass: true
+  reference: "Kelly & Reitter, AAAI FS-17-05, 382-387 (2017) p.385, after Kelly, Kwok & West (2015)"
+  doi: ""
+  year: 2017
+  lab: "Penn State (Kelly & Reitter)"
+  witness_level: intended
+-/
+
 /- NARRATIVE
 The Common Model of Cognition has, by the admission of the people who test it,
 "substantial theoretical evidence in its favor" and "little empirical evidence
@@ -195,7 +380,8 @@ open PhysProof.Cognition
 
 /-- **206 participants.** S1200 release (2017-07-21), aged 22-35, restricted to
     those completing both sessions of both the Relational and the Working Memory
-    task. Exact count, so zero uncertainty. -/
+    task. Exact count, so zero uncertainty (exact-by-definition: an enrollment
+    count, not a measured quantity). -/
 def hcp_participants : Measurement where
   experimentName := "Steine-Hanson/Koh/Stocco CMC test: participants"
   source := "Steine-Hanson, Koh & Stocco, Procedia Comput. Sci. 145 (2018) §3.1.1"
@@ -219,7 +405,9 @@ def prior_study_participants_per_task : Measurement where
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
-/-- **Repetition time, 720 ms.** Multiband factor 8, Siemens 3T. -/
+/-- **Repetition time, 720 ms.** Multiband factor 8, Siemens 3T.
+    exact-by-definition: a protocol parameter fixed by the pulse sequence, not a
+    measured quantity, so the uncertainty field is 0. -/
 def hcp_repetitionTime_s : Measurement where
   experimentName := "HCP task-fMRI repetition time"
   source := "Steine-Hanson, Koh & Stocco, Procedia Comput. Sci. 145 (2018) §3.1.2"
@@ -232,7 +420,8 @@ def hcp_repetitionTime_s : Measurement where
 
 /-- **Mixed CMC, expected posterior within the CMC family: 0.394.** Against 0.335
     for the Direct variant and 0.271 for the Modulatory. Random-effects Bayesian
-    model selection. -/
+    model selection. hygiene-ok: reported to three decimals with no error bar;
+    `bms_posteriors_normalize` is the consistency check. -/
 def mixedCMC_expected_family : Measurement where
   experimentName := "Mixed CMC expected posterior, within-family BMS"
   source := "Steine-Hanson, Koh & Stocco, Procedia Comput. Sci. 145 (2018) Fig. 3"
@@ -244,7 +433,8 @@ def mixedCMC_expected_family : Measurement where
   dimension := Dimension.dimensionless
 
 /-- **Mixed CMC, exceedance probability within the family: 0.771.** The
-    probability that no other family member fits better. -/
+    probability that no other family member fits better. hygiene-ok: reported to
+    three decimals with no error bar; `bms_posteriors_normalize` is the check. -/
 def mixedCMC_exceedance_family : Measurement where
   experimentName := "Mixed CMC exceedance probability, within-family BMS"
   source := "Steine-Hanson, Koh & Stocco, Procedia Comput. Sci. 145 (2018) Fig. 3"
@@ -258,7 +448,9 @@ def mixedCMC_exceedance_family : Measurement where
 /-- **Mixed CMC, expected posterior against the two alternatives: 0.620.**
 
     NOTE — this is the figure value. The paper's Discussion text says 65%.
-    `bms_normalization_refutes_text_value` below shows the figure is right. -/
+    `bms_normalization_refutes_text_value` below shows the figure is right.
+    hygiene-ok: reported to three decimals with no error bar; the normalization
+    theorem is the consistency check. -/
 def mixedCMC_expected_vs_alternatives : Measurement where
   experimentName := "Mixed CMC expected posterior vs Hierarchical and Star Procedural"
   source := "Steine-Hanson, Koh & Stocco, Procedia Comput. Sci. 145 (2018) Fig. 3 (right)"
@@ -362,7 +554,9 @@ def brain_neuron_count : Measurement where
     consensus quotes no uncertainty — it is a round consensus figure, not a
     measurement with an error bar — so the uncertainty field is 0 and this
     docstring is the disclosure. Compare Stewart & Eliasmith, who derive 50 ms
-    from cortex-basal-ganglia-thalamus loop dynamics rather than quoting it. -/
+    from cortex-basal-ganglia-thalamus loop dynamics rather than quoting it.
+    hygiene-ok: a consensus round figure with no published error bar, disclosed
+    here rather than invented. -/
 def cognitive_cycle_s : Measurement where
   experimentName := "Common Model cognitive cycle period"
   source := "Laird, Lebiere & Rosenbloom, AI Magazine 38(4) (2017) Table 1, A4"

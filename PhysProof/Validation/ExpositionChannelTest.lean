@@ -22,6 +22,93 @@ contagion: 0
 auditDate: 2026-07-26
 -/
 
+/- @experiment
+- name: expo_attempts_observed
+  display_name: "Exposition divergence D_KL(d||a), attempts proxy (observed)"
+  lean_def: expo_attempts_observed
+  value: 0.4968
+  uncertainty: 0.0001
+  unit: "nats per step"
+  theory_bound: "(0.2862, 0.6993)"
+  theory_bound_name: "docstrings_beat_chance and docstrings_worse_than_flat (strictly between flat and shuffled)"
+  pass: true
+  reference: "scripts/exposition-channel.py, seed 20260726, 400 permutations per file; Papers/proof-indigestion §7.1"
+  doi: ""
+  year: 2026
+  lab: "PhysProof (self-measurement, 27 files / 161 declarations)"
+  witness_level: intended
+- name: expo_attempts_shuffled
+  display_name: "Exposition divergence under permuted emphasis, attempts proxy (null)"
+  lean_def: expo_attempts_shuffled
+  value: 0.6993
+  uncertainty: 0.0001
+  unit: "nats per step"
+  theory_bound: "(0.4968, inf)"
+  theory_bound_name: "docstrings_beat_chance (observed < shuffled)"
+  pass: true
+  reference: "scripts/exposition-channel.py, seed 20260726, 400 permutations per file"
+  doi: ""
+  year: 2026
+  lab: "PhysProof (self-measurement, 27 files / 161 declarations)"
+  witness_level: intended
+- name: expo_attempts_flat
+  display_name: "Flat-writeup excess log n - H(d), attempts proxy"
+  lean_def: expo_attempts_flat
+  value: 0.2862
+  uncertainty: 0.0001
+  unit: "nats per step"
+  theory_bound: "(0, 0.4968)"
+  theory_bound_name: "docstrings_worse_than_flat (flat < observed)"
+  pass: true
+  reference: "scripts/exposition-channel.py, seed 20260726"
+  doi: ""
+  year: 2026
+  lab: "PhysProof (self-measurement, 27 files / 161 declarations)"
+  witness_level: intended
+- name: expo_prooflen_observed
+  display_name: "Exposition divergence D_KL(d||a), prooflen proxy (observed)"
+  lean_def: expo_prooflen_observed
+  value: 0.7632
+  uncertainty: 0.0001
+  unit: "nats per step"
+  theory_bound: "(0.3726, 1.0926)"
+  theory_bound_name: "docstrings_beat_chance and docstrings_worse_than_flat (strictly between flat and shuffled)"
+  pass: true
+  reference: "scripts/exposition-channel.py, seed 20260726, 400 permutations per file; Papers/proof-indigestion §7.1"
+  doi: ""
+  year: 2026
+  lab: "PhysProof (self-measurement, 324 files / 7338 declarations)"
+  witness_level: intended
+- name: expo_prooflen_shuffled
+  display_name: "Exposition divergence under permuted emphasis, prooflen proxy (null)"
+  lean_def: expo_prooflen_shuffled
+  value: 1.0926
+  uncertainty: 0.0001
+  unit: "nats per step"
+  theory_bound: "(0.7632, inf)"
+  theory_bound_name: "docstrings_beat_chance (observed < shuffled)"
+  pass: true
+  reference: "scripts/exposition-channel.py, seed 20260726, 400 permutations per file"
+  doi: ""
+  year: 2026
+  lab: "PhysProof (self-measurement, 324 files / 7338 declarations)"
+  witness_level: intended
+- name: expo_prooflen_flat
+  display_name: "Flat-writeup excess log n - H(d), prooflen proxy"
+  lean_def: expo_prooflen_flat
+  value: 0.3726
+  uncertainty: 0.0001
+  unit: "nats per step"
+  theory_bound: "(0, 0.7632)"
+  theory_bound_name: "docstrings_worse_than_flat (flat < observed)"
+  pass: true
+  reference: "scripts/exposition-channel.py, seed 20260726"
+  doi: ""
+  year: 2026
+  lab: "PhysProof (self-measurement, 324 files / 7338 declarations)"
+  witness_level: intended
+-/
+
 /- NARRATIVE
 Section 12 of *Proof Indigestion, Compiled* says: "Building an instrument that
 estimates d for a real proof would be a genuine research problem, and is not

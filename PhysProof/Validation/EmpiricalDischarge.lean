@@ -196,7 +196,7 @@ end EmpiricalDischarge
 
 /-- A datum standing in for the shape of a real one: value 2.42 ± 0.20. -/
 def demoMeasurement : Measurement where
-  experimentName := "EmpiricalDischarge worked instance"
+  experimentName := "EmpiricalDischarge worked-instance fixture (not a datum)"
   source := "PhysProof docs/AXIOM-LEDGER.md §4"
   doi := "10.0000/physproof.empirical-discharge.demo"
   year := 2026

@@ -23,6 +23,107 @@ contagion: 0
 auditDate: 2026-07-26
 -/
 
+/- @experiment
+- name: firstProof_passing_problems
+  display_name: "First Proof second batch: problems with at least one passing grade (of 10)"
+  lean_def: firstProof_passing_problems
+  value: 7
+  uncertainty: 0
+  unit: "problems"
+  theory_bound: "(5, 10]"
+  theory_bound_name: "firstProof_majority_solved (and the Fin 1 TestablePrediction floor [1, inf))"
+  pass: true
+  reference: "Abouzaid, Srivastava, Ward & Williams, First Proof Second Batch, arXiv:2606.18119 (2026) §1.3"
+  doi: "10.48550/arXiv.2606.18119"
+  year: 2026
+  lab: "First Proof Foundation (about thirty referees, double blind)"
+  witness_level: intended
+- name: firstProof_min_cost_usd
+  display_name: "First Proof second batch: minimum per-submission compute cost (USD)"
+  lean_def: firstProof_min_cost_usd
+  value: 8
+  uncertainty: 0
+  unit: "USD (recorded dimensionless)"
+  theory_bound: "(0, 10)"
+  theory_bound_name: "slide-14 bracket regression (< 10) and firstProof_cost_spread_two_orders"
+  pass: true
+  reference: "Abouzaid, Srivastava, Ward & Williams, First Proof Second Batch, arXiv:2606.18119 (2026) Table 4"
+  doi: "10.48550/arXiv.2606.18119"
+  year: 2026
+  lab: "First Proof Foundation"
+  witness_level: intended
+- name: firstProof_max_cost_usd
+  display_name: "First Proof second batch: maximum per-submission compute cost (USD)"
+  lean_def: firstProof_max_cost_usd
+  value: 951
+  uncertainty: 0
+  unit: "USD (recorded dimensionless)"
+  theory_bound: "[800, 1000)"
+  theory_bound_name: "firstProof_cost_spread_two_orders (>= 100 x minimum) and the < 1000 regression"
+  pass: true
+  reference: "Abouzaid, Srivastava, Ward & Williams, First Proof Second Batch, arXiv:2606.18119 (2026) Table 4"
+  doi: "10.48550/arXiv.2606.18119"
+  year: 2026
+  lab: "First Proof Foundation"
+  witness_level: intended
+- name: physproof_verified_declarations
+  display_name: "PhysProof provenance-verified proofs (.sorry-db stats.done, 2026-07-26)"
+  lean_def: physproof_verified_declarations
+  value: 682
+  uncertainty: 0
+  unit: "declarations"
+  theory_bound: "(13, inf)"
+  theory_bound_name: "physproof_stage_profile_monotone (published 13 < verified)"
+  pass: true
+  reference: "PhysProof .sorry-db, stats.done, 2026-07-26 (internal instrument)"
+  doi: ""
+  year: 2026
+  lab: "PhysProof (self-measurement)"
+  witness_level: intended
+- name: physproof_published_papers
+  display_name: "PhysProof published papers (dashboard routes, 2026-07-26)"
+  lean_def: physproof_published_papers
+  value: 13
+  uncertainty: 0
+  unit: "papers"
+  theory_bound: "(0, 682)"
+  theory_bound_name: "physproof_stage_profile_monotone (referee reports 0 < published < verified 682)"
+  pass: true
+  reference: "PhysProof dashboard routes, 2026-07-26"
+  doi: ""
+  year: 2026
+  lab: "PhysProof (self-measurement)"
+  witness_level: intended
+- name: physproof_external_referee_reports
+  display_name: "PhysProof external referee reports (2026-07-26)"
+  lean_def: physproof_external_referee_reports
+  value: 0
+  uncertainty: 0
+  unit: "reports"
+  theory_bound: "[0, 0]"
+  theory_bound_name: "physproof_indigestion_falsifier (holds exactly while this is 0)"
+  pass: true
+  reference: "PhysProof project record, 2026-07-26"
+  doi: ""
+  year: 2026
+  lab: "PhysProof (self-measurement)"
+  witness_level: intended
+- name: physproof_canonicalized_results
+  display_name: "PhysProof results incorporated into another library (2026-07-26)"
+  lean_def: physproof_canonicalized_results
+  value: 0
+  uncertainty: 0
+  unit: "results"
+  theory_bound: "[0, 0]"
+  theory_bound_name: "physproof_definitive_rate_eq_zero (taoChain capacity = 0 at this profile)"
+  pass: true
+  reference: "PhysProof project record + docs/UPSTREAM-STRATEGY.md, 2026-07-26"
+  doi: ""
+  year: 2026
+  lab: "PhysProof (self-measurement)"
+  witness_level: intended
+-/
+
 /- NARRATIVE
 Two measurements, one instrument.
 
