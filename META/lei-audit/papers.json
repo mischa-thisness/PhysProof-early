@@ -1,0 +1,100 @@
+{
+ "health": "Peer-legible; visitor-legibility depends on plain-terms boxes that exist in 7 of 12 papers.",
+ "axis_means": {
+  "legibility": {
+   "n": 12,
+   "mean": 71.8
+  },
+  "educational": {
+   "n": 12,
+   "mean": 44.8
+  },
+  "interestingness": {
+   "n": 0,
+   "mean": null
+  }
+ },
+ "lowest_legibility": [
+  [
+   "paper:einselection-coarse-grained",
+   51
+  ],
+  [
+   "paper:language-of-thought",
+   58
+  ],
+  [
+   "paper:in-verse-elephant",
+   59
+  ],
+  [
+   "paper:chiang-reply",
+   67
+  ],
+  [
+   "paper:quantum-cyclic-universe",
+   67
+  ],
+  [
+   "paper:awareness",
+   68
+  ],
+  [
+   "paper:proof-indigestion",
+   71
+  ],
+  [
+   "paper:compression-intelligence",
+   72
+  ],
+  [
+   "paper:validation-as-proof",
+   74
+  ],
+  [
+   "paper:common-model",
+   86
+  ],
+  [
+   "paper:aware-sun",
+   92
+  ],
+  [
+   "paper:objectivity-geometry",
+   97
+  ]
+ ],
+ "findings": [
+  {
+   "kind": "ledger-omission",
+   "severity": "medium",
+   "anchor": "paper:einselection-coarse-grained",
+   "issue": "published paper absent from Papers/README.md",
+   "evidence": "readme_listed=0",
+   "proposed_fix": "A9 README row"
+  },
+  {
+   "kind": "plain-terms-coverage",
+   "severity": "medium",
+   "anchor": "7/12 papers carry any plain-terms box",
+   "issue": "per-paper counts: awareness=2; in-verse-elephant=0; chiang-reply=0; validation-as-proof=0; quantum-cyclic-universe=0; compression-intelligence=0; proof-indigestion=4; language-of-thought=2; common-model=3; aware-sun=15; objectivity-geometry=6; einselection-coarse-grained=3",
+   "evidence": "plain_terms_boxes raw (counts markup, not fidelity)",
+   "proposed_fix": "A9 boxes (L3 per paper)"
+  },
+  {
+   "kind": "render-audit-red",
+   "severity": "medium",
+   "anchor": ".papers-render-audit.json 2026-08-17: 225/250",
+   "issue": "25 kv_populate_failed module renders",
+   "evidence": "planning pass",
+   "proposed_fix": "A9 render plumbing (L2*)"
+  }
+ ],
+ "must_preserve": [
+  "every paper's thesis and §8-style admissions (L3)"
+ ],
+ "file": "papers",
+ "audit_date": "2026-08-29",
+ "rubric_version": "lei-1",
+ "judged_layer": "pending (see adjudication)"
+}

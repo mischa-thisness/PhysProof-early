@@ -1,0 +1,109 @@
+{
+ "health": "The glossary and the atlas are the strongest educational surfaces in the project; the default landings and the lessons page are the weakest; the feed's teaching channel is structurally under-used.",
+ "axis_means": {
+  "legibility": {
+   "n": 531,
+   "mean": 84.5
+  },
+  "educational": {
+   "n": 531,
+   "mean": 50.6
+  },
+  "interestingness": {
+   "n": 1,
+   "mean": 6.0
+  }
+ },
+ "lowest_legibility": [
+  [
+   "glossary#band-dot",
+   50
+  ],
+  [
+   "glossary#atlas-book",
+   51
+  ],
+  [
+   "glossary#awareness",
+   52
+  ],
+  [
+   "glossary#vn-entropy",
+   52
+  ],
+  [
+   "glossary#objectivity-bound",
+   57
+  ],
+  [
+   "glossary#sparse-subframe",
+   58
+  ],
+  [
+   "glossary#quantum-darwinism",
+   60
+  ],
+  [
+   "glossary#evidence-flood",
+   61
+  ],
+  [
+   "glossary#common-model-of-cognition",
+   62
+  ],
+  [
+   "glossary#fan-effect",
+   62
+  ]
+ ],
+ "findings": [
+  {
+   "kind": "no-orientation",
+   "severity": "high",
+   "anchor": "route:/ (renderGraphView), route:/live (renderLiveView)",
+   "issue": "the two default landings carry no persistent orientation text; the welcome card is three sentences, graph-only, dismissed forever",
+   "evidence": "client-app.js renderGraphView/renderLiveView; initWelcomeCard",
+   "proposed_fix": "A3"
+  },
+  {
+   "kind": "glossary-breaks-missing",
+   "severity": "medium",
+   "anchor": "6/531 entries carry a where-it-breaks clause",
+   "issue": "531/531 entries have a plain-language analogy + SVG but no honesty clause, while the atlas guide and PLG cards have one",
+   "evidence": "surfaces.web.stats.glossary",
+   "proposed_fix": "A7"
+  },
+  {
+   "kind": "insider-vocabulary",
+   "severity": "low",
+   "anchor": "glossary 53 tokens; client visible text {\"session_id\": 21, \"session_word\": 4, \"proposal\": 0, \"road\": 0, \"pexp\": 0, \"unit\": 0, \"heartbeat\": 0}",
+   "issue": "session ids in reader-facing prose",
+   "evidence": "stats",
+   "proposed_fix": "A6"
+  },
+  {
+   "kind": "explain-depth-default",
+   "severity": "medium",
+   "anchor": "scripts/emit.sh:413 (DEPTH default 2) vs client-app.js:15274 (documented default 1)",
+   "issue": "the general-audience rung is unreachable unless authored explicitly; explain events 217 of 10481 cognitive (2.1%); surprise 14, deadend 13, counterexample 81",
+   "evidence": "surfaces.web.items.feed.raw",
+   "proposed_fix": "A15"
+  },
+  {
+   "kind": "tour-narration-recycled",
+   "severity": "medium",
+   "anchor": "scripts/build-proof-atlas.py:2491",
+   "issue": "guided tours narrate with truncate_words(node.desc,160) from .sorry-db",
+   "evidence": "planning pass",
+   "proposed_fix": "A12"
+  }
+ ],
+ "must_preserve": [
+  "the glossary's 531 hand-authored analogies + SVGs",
+  "the atlas honesty conventions"
+ ],
+ "file": "web",
+ "audit_date": "2026-08-29",
+ "rubric_version": "lei-1",
+ "judged_layer": "pending (see adjudication)"
+}

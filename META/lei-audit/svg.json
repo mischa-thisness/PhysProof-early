@@ -1,0 +1,84 @@
+{
+ "health": "Recent session art follows the protocol (sketch, twin, caption); the corpus-level legibility mean is dragged down by pre-protocol canvases' overlaps/contrast, and the caption check cannot tell teaching from titling.",
+ "axis_means": {
+  "legibility": {
+   "n": 788,
+   "mean": 51.9
+  },
+  "educational": {
+   "n": 788,
+   "mean": 63.5
+  },
+  "interestingness": {
+   "n": 0,
+   "mean": null
+  }
+ },
+ "lowest_legibility": [
+  [
+   "JOURNAL/session-011.svg",
+   0
+  ],
+  [
+   "JOURNAL/session-012.svg",
+   0
+  ],
+  [
+   "JOURNAL/session-014.svg",
+   0
+  ],
+  [
+   "JOURNAL/session-015.svg",
+   0
+  ],
+  [
+   "JOURNAL/session-021.svg",
+   0
+  ],
+  [
+   "JOURNAL/session-026.svg",
+   0
+  ],
+  [
+   "JOURNAL/session-027.svg",
+   0
+  ],
+  [
+   "JOURNAL/session-028.svg",
+   0
+  ],
+  [
+   "JOURNAL/session-030.svg",
+   0
+  ],
+  [
+   "JOURNAL/session-031.svg",
+   0
+  ]
+ ],
+ "findings": [
+  {
+   "kind": "caption-predicate-weak",
+   "severity": "info",
+   "anchor": "787/788 pass check_principle_caption",
+   "issue": "the linter's caption predicate (any ≥40-char, ≥6-word, mostly-plain text run) is satisfied by almost every canvas — presence, not teaching; the judged teaches_why is the real measure",
+   "evidence": "stats",
+   "proposed_fix": "none (state the limit)"
+  },
+  {
+   "kind": "layout-sketch-adoption",
+   "severity": "low",
+   "anchor": "214/788 carry a LAYOUT sketch; 217/788 ship a mobile twin",
+   "issue": "the s6xx protocol additions cover the recent corpus only (grandfathered by design)",
+   "evidence": "stats",
+   "proposed_fix": "none"
+  }
+ ],
+ "must_preserve": [
+  "every hand-crafted SVG"
+ ],
+ "file": "svg",
+ "audit_date": "2026-08-29",
+ "rubric_version": "lei-1",
+ "judged_layer": "pending (see adjudication)"
+}

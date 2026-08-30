@@ -1,0 +1,145 @@
+{
+ "date": "2026-08-29",
+ "git_sha": "2510d0783",
+ "tolerance": 8,
+ "targets": {
+  "lean": {
+   "PhysProof/Foundations/Awareness/Core.lean": {
+    "legibility": 80,
+    "educational": 85,
+    "interestingness": 80
+   },
+   "PhysProof/Foundations/Metatheory/HonestGaps.lean": {
+    "legibility": 75,
+    "educational": 80,
+    "interestingness": 85
+   },
+   "PhysProof/Foundations/ItFromBit/ItFromBit.lean": {
+    "legibility": 70,
+    "educational": 75,
+    "interestingness": 85
+   },
+   "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean": {
+    "legibility": 60,
+    "educational": 60,
+    "interestingness": 65
+   },
+   "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean": {
+    "legibility": 45,
+    "educational": 50,
+    "interestingness": 35
+   }
+  },
+  "docs": {
+   "docs/QUANTUM-GRAVITY-ROADMAP.md": {
+    "legibility": 80,
+    "educational": 85,
+    "interestingness": 85
+   },
+   "docs/PILLAR-COMPLETION-CRITERIA.md": {
+    "legibility": 40,
+    "educational": 35,
+    "interestingness": 25
+   }
+  },
+  "web": {
+   "/glossary": {
+    "legibility": 75,
+    "educational": 80,
+    "interestingness": 60
+   },
+   "/falsifiers": {
+    "legibility": 70,
+    "educational": 75,
+    "interestingness": 85
+   },
+   "/": {
+    "legibility": 35,
+    "educational": 50,
+    "interestingness": 70
+   },
+   "/live": {
+    "legibility": 30,
+    "educational": 40,
+    "interestingness": 65
+   },
+   "/lessons": {
+    "legibility": 20,
+    "educational": 30,
+    "interestingness": 25
+   }
+  },
+  "prose": {
+   "JOURNAL/session-860.md": {
+    "legibility": 70,
+    "educational": 80,
+    "interestingness": 85
+   },
+   "JOURNAL/session-819.md": {
+    "legibility": 25,
+    "educational": 5,
+    "interestingness": 5
+   },
+   "heartbeat:621": {
+    "legibility": 60,
+    "educational": 70,
+    "interestingness": 80
+   }
+  },
+  "svg": {
+   "JOURNAL/session-294.svg": {
+    "legibility": 30,
+    "educational": 20,
+    "interestingness": 30
+   }
+  }
+ },
+ "ordering": [
+  [
+   "lean",
+   "PhysProof/Foundations/Awareness/Core.lean",
+   "educational",
+   ">=",
+   "PhysProof/Foundations/Metatheory/HonestGaps.lean"
+  ],
+  [
+   "lean",
+   "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+   "interestingness",
+   ">=",
+   "PhysProof/Foundations/Awareness/Core.lean"
+  ],
+  [
+   "docs",
+   "docs/QUANTUM-GRAVITY-ROADMAP.md",
+   "legibility",
+   ">=30+",
+   "docs/PILLAR-COMPLETION-CRITERIA.md"
+  ],
+  [
+   "web",
+   "/glossary",
+   "legibility",
+   ">=30+",
+   "/"
+  ],
+  [
+   "web",
+   "/falsifiers",
+   "interestingness",
+   ">",
+   "/lessons"
+  ],
+  [
+   "prose",
+   "JOURNAL/session-860.md",
+   "educational",
+   ">=30+",
+   "JOURNAL/session-819.md"
+  ]
+ ],
+ "blind_negative_controls": [
+  "JOURNAL/session-819.md",
+  "FIXTURE:tests/fixtures/lei/illegible-journal.md"
+ ]
+}

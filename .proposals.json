@@ -1452,6 +1452,30 @@
       "status": "approved",
       "resolved_at": "2026-08-27T01:51:01Z",
       "resolution_note": "Mischa s888 per-item decisions: D1 summit reframe (OS strong-coupling gap, Gibbs-measure route): YES. D2 roads-as-scheduler (flip PHYSPROOF_ROADS_RECLASSIFY=1): YES. D3 warrant_empty + inhabitation_only honest-count buckets: YES. D4 external solvers: PhysProver-7B local YES; LeanHammer NO; Aristotle API NO; Aristotle grant application NO. D5 OSforGFF posture: audit-then-port. D6 housekeeping batch (4.32.2 direct, quantumInfo->physlib, svg_overlap demotion): YES, sequenced after the pilot. Recorded verbatim from Mischa's session-888 prompt; execution in package order begins s888."
+    },
+    {
+      "id": "prop-2026-08-30-001",
+      "created_at": "2026-08-30T01:51:43Z",
+      "expires_at": "2026-09-29T01:51:43Z",
+      "session": 889,
+      "level": 3,
+      "title": "LEI audit \u2014 consolidated legibility package (per-item yes/no): docs-contract curation, module-header standard, README/landing front doors, papers plain-terms boxes, glossary breaks convention",
+      "rationale": "The session-889 LEI audit measured every human-read surface (Lean 399 files, 44 docs, 31 routes + 531 glossary entries + the feed, 12 papers, 815 journals + 622 heartbeats, 788 session SVGs) with a report-only instrument (scripts/lei-audit.py, make lei) and an anchored persona-hatted rating pass. The same shape appears on every surface: the most interesting content is placed least legibly, and the project's legibility instruments measured presence, never comprehension. Measured: Lean-native /-! module docs open 1 of 399 files within 40 lines (242 do once the exposition carried inside the @dashboard block after --- is counted \u2014 the instrument's own first correction); 4,822 insider tokens in Lean prose, 43% inside hover docstrings; 107 files with no worked example; the 40-file docs contract is 814 KB (~203k tokens) read by a median of zero sessions per its own manifest; / and /live carry no orientation text; 6 of 531 glossary entries say where the analogy breaks; scripts/emit.sh defaults explain depth to 2 while the renderer documents 1 (the general-audience rung is unreachable); 16 of the last 18 journals score 100/100 while shrinking; PLG present in 814/815 journals but valid in 736; heartbeats #611-#622 all lack a recognized PLG marker. Sixteen decisions with defaults, each decidable against an artifact in the tree: META/lei-package-2026-08-29.md; findings META/lei-audit-2026-08-29.md + META/lei-audit/; per Mischa's directive the audit run made NO content edits \u2014 every fix is filed here. The blanket-L2 tooling half (LEI-B) runs first so each box is judged against a visible artifact (s887 package precedent). Nothing here edits a Lean statement, a public count, a permanent-by-design sorry, a past heartbeat, a journal, or a paper thesis; paper items are additive boxes with their own PLG confidence, gated per paper (L3). Cites, not duplicates: prop-2026-08-12-008 (docstring-vs-ledger claims), prop-2026-08-12-012 (refuted-axiom 'debt' prose), prop-2026-08-19-001 (papers masthead).",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-30-002",
+      "created_at": "2026-08-30T01:51:43Z",
+      "expires_at": "2026-09-29T01:51:43Z",
+      "session": 889,
+      "level": 2,
+      "title": "LEI tooling batch (executes next session under the s837 blanket; listed for the audit trail): AUTO-STATE renderer keys, PLG parse-default repair, explain depth default, journal-quality persistence with LEI report-only columns, three report-only linters, tour-narration field, papers render-audit plumbing",
+      "rationale": "Each item is deploy plumbing, detector wiring, or a lifecycle-script fix that DIRECTIVES s837 authorizes without waiting, and each is measured by the session-889 LEI audit (META/lei-audit-2026-08-29.md): scripts/update-doc-state.py has 25 renderer keys and none for journals/papers/docs/glossary counts, so QUICKSTART's '176 benchmark theorems / 20 docs / 306 journals / two papers' and the glossary's '56 files, 198 predictions' cannot be caught by check-doc-staleness (sessions and sorry/axiom counts only); .plg-confidence.json is a parse default (619/623 'lossy', stale since 2026-06-23) and 78 journals fail validate_plg on line format; scripts/emit.sh:413 DEPTH default 2 vs client-app.js:15274 documented default 1; scripts/journal-quality.py persists nothing and its specificity dimension rewards backtick density (16 of the last 18 journals at 100/100 while shrinking); scripts/build-proof-atlas.py:2491 narrates tours with truncate_words(desc,160); the papers render audit has been RED 225/250 since 2026-08-17. Filed rather than executed because Mischa's directive for the audit run is no content edits; execution is recorded in journal and live feed per s837. Every new linter ships report-only and its first run is read against source before a number is recorded (memory new_detector_first_run); graduation into INTEGRITY_CHECKS is a separate three-clean-run decision. Package: META/lei-package-2026-08-29.md items A1, A4-A6 (linter half), A12 (mechanism), A13, A15, A16, A9 (render plumbing).",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

@@ -1,0 +1,101 @@
+{
+ "health": "Mechanically mid-legible (mean sentence length and heading position are fine); the defects are attention budget, stale literals and self-contradiction, which the mechanical layer sees only partly (stale_findings covers docs/*.md keys it knows).",
+ "axis_means": {
+  "legibility": {
+   "n": 44,
+   "mean": 79.7
+  },
+  "educational": {
+   "n": 0,
+   "mean": null
+  },
+  "interestingness": {
+   "n": 44,
+   "mean": 5.9
+  }
+ },
+ "lowest_legibility": [
+  [
+   "DIRECTIVES.md",
+   50
+  ],
+  [
+   "docs/BRIEFING-SYSTEM.md",
+   59
+  ],
+  [
+   "CLAUDE.md",
+   62
+  ],
+  [
+   "README.md",
+   62
+  ],
+  [
+   "docs/PARALLEL-SESSIONS.md",
+   66
+  ],
+  [
+   "docs/ARC-289-299-RETROSPECTIVE.md",
+   67
+  ],
+  [
+   "docs/AUDIT-PROTOCOL.md",
+   68
+  ],
+  [
+   "docs/STRATEGY.md",
+   72
+  ],
+  [
+   "docs/DASHBOARD-GUIDE.md",
+   73
+  ],
+  [
+   "docs/WITNESS-DEPTH.md",
+   73
+  ]
+ ],
+ "findings": [
+  {
+   "kind": "attention-budget",
+   "severity": "high",
+   "anchor": "40 mandated + 4 root manuals = 922520 bytes ≈ 230630 tokens",
+   "issue": "the session contract is read by the primary reader at a median of zero files (scripts/mandatory_docs.py record); historical snapshots and stale docs are mandated",
+   "evidence": "scripts/mandatory_docs.py --json",
+   "proposed_fix": "A14 (L3)"
+  },
+  {
+   "kind": "stale-literal-class",
+   "severity": "medium",
+   "anchor": "docs/QUICKSTART.md, docs/PILLAR-COMPLETION-CRITERIA.md, docs/DASHBOARD-GLOSSARY.md (TestablePrediction entry), docs/PITCHES.md",
+   "issue": "hardcoded counts outside AUTO-STATE that check-doc-staleness cannot see (journals, papers, docs, benchmark theorems)",
+   "evidence": "planning pass; renderer keys",
+   "proposed_fix": "A1"
+  },
+  {
+   "kind": "internal-contradiction",
+   "severity": "medium",
+   "anchor": "docs/WORKFLOW-MAP.md (Quick mental model vs its s397 text), docs/STRATEGY.md (riemann active vs D1 summit), docs/DASHBOARD-GLOSSARY.md (four bins vs six)",
+   "issue": "a doc that contradicts itself after a partial update",
+   "evidence": "planning pass",
+   "proposed_fix": "A8, A10"
+  },
+  {
+   "kind": "exemplars",
+   "severity": "info",
+   "anchor": "docs/QUANTUM-GRAVITY-ROADMAP.md, docs/WITNESS-DEPTH.md, docs/TRIANGLE-PATTERN.md, docs/PROOF-PATTERNS.md, docs/COERCION-DISPLAY-PATTERNS.md",
+   "issue": "the shapes that read best: one-line answer first, what-this-is-NOT, Symptom/Wrong-reflex/Root-cause/Fix",
+   "evidence": "planning pass + judged layer",
+   "proposed_fix": "house style (A4, A10)"
+  }
+ ],
+ "must_preserve": [
+  "AUTONOMY.md/DIRECTIVES.md text (L3/L4 to change)",
+  "the permanent-admission policy sentences"
+ ],
+ "file": "docs",
+ "audit_date": "2026-08-29",
+ "rubric_version": "lei-1",
+ "judged_layer": "pending (see adjudication)"
+}

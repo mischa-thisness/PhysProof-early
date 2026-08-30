@@ -1,0 +1,110 @@
+{
+ "health": "Mechanically legible at the file head (exposition within 40 lines in 242/399) and well-docstringed (91.5% of 9046 decls), but the exposition rides in YAML metadata, insider vocabulary sits in hover text, and a quarter of files show nothing runnable.",
+ "axis_means": {
+  "legibility": {
+   "n": 399,
+   "mean": 87.7
+  },
+  "educational": {
+   "n": 399,
+   "mean": 62.9
+  },
+  "interestingness": {
+   "n": 399,
+   "mean": 8.2
+  }
+ },
+ "lowest_legibility": [
+  [
+   "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+   47
+  ],
+  [
+   "PhysProof/Analysis/Matrix/KroneckerMulVec.lean",
+   50
+  ],
+  [
+   "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
+   51
+  ],
+  [
+   "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+   58
+  ],
+  [
+   "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+   58
+  ],
+  [
+   "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+   59
+  ],
+  [
+   "PhysProof/Foundations/ComputableAnalysis/NeuralGapAxiomAudit.lean",
+   59
+  ],
+  [
+   "PhysProof/Geometry/FiberBundle/ConnectionKernelAudit.lean",
+   60
+  ],
+  [
+   "PhysProof/Util/AssertNotVacuous.lean",
+   60
+  ],
+  [
+   "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
+   61
+  ]
+ ],
+ "findings": [
+  {
+   "kind": "proxy-correction",
+   "severity": "info",
+   "anchor": "exposition_line vs moduledoc_line",
+   "issue": "Lean-native /-! module docs open 1/399 files within 40 lines (median line 143; 42 files have none), but prose exposition of some kind opens 242/399 within 40 lines (median 28): 270 files carry it inside the @dashboard block after a --- line. Both readings are reported; hover and doc-gen show only /-! and /--.",
+   "evidence": ".lei-audit.json surfaces.lean.stats",
+   "proposed_fix": "package A4/A5 (header convention + lift): move the existing exposition to a Lean-native /-! header; new prose only for the 2 files with none"
+  },
+  {
+   "kind": "no-exposition",
+   "severity": "medium",
+   "anchor": "PhysProof/Analysis/Matrix/KroneckerMulVec.lean, PhysProof/Physics/Quantum/Pauli.lean",
+   "issue": "no /-! and no @dashboard --- body anywhere",
+   "evidence": "exposition_line raw = null",
+   "proposed_fix": "A5"
+  },
+  {
+   "kind": "insider-vocabulary",
+   "severity": "high",
+   "anchor": "Geometry/FiberBundle/DerivativeExtraction.lean (32.8/1000); Geometry/FiberBundle/UnitaryBundleLiftStatementAudit.lean (31.4/1000); Analysis/UnboundedOperator/DiagonalRepresents.lean (29.9/1000); Geometry/FiberBundle/PlanarConnectionC1.lean (27.8/1000); Geometry/FiberBundle/SecondOrderExpansion.lean (27.0/1000); Physics/QFT/Constructive/PlaquetteExpectation.lean (25.3/1000); Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean (23.4/1000); Physics/QFT/Constructive/HaarPointExpectation.lean (21.9/1000); Foundations/Metatheory/SheafOfSorries.lean (20.7/1000); Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean (20.3/1000)",
+   "issue": "4822 insider tokens in Lean prose, 43.3% inside /-- docstrings (the hover text); the densest files are the newest road units",
+   "evidence": "surfaces.lean.items[*].raw.insider_by_kind",
+   "proposed_fix": "A6 (expand on first use; ids in a Provenance line, not the sentences)"
+  },
+  {
+   "kind": "no-worked-example",
+   "severity": "medium",
+   "anchor": "107 files",
+   "issue": "files with no example/#check/#eval at all; #eval totals 57 repo-wide",
+   "evidence": "raw.examples/evals/checks",
+   "proposed_fix": "A4 header 'Main results' + a worked example per module (recommendation, never a gate)"
+  },
+  {
+   "kind": "plg-confidence-monoculture",
+   "severity": "medium",
+   "anchor": "383 PLAIN blocks: {\"good\": 370, \"faithful\": 11, \"lossy\": 2} (min 55, max 94)",
+   "issue": "almost no mass in the lossy/mnemonic bands the protocol designed as the honesty valve; the judged layer's plg_fidelity_honest re-rates a sample",
+   "evidence": "raw.plain_confidence",
+   "proposed_fix": "A7 (breaks clause) + publish the self-vs-independent gap"
+  }
+ ],
+ "must_preserve": [
+  "every Lean statement (comment reorders only)",
+  "permanent-by-design sorrys",
+  "the honest seams (refutation records) — they are the interesting content"
+ ],
+ "file": "lean",
+ "audit_date": "2026-08-29",
+ "rubric_version": "lei-1",
+ "judged_layer": "pending (see adjudication)"
+}

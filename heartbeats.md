@@ -84,6 +84,45 @@
 
 ---
 
+### Heartbeat 624
+**2026-08-29 19:46 · session 889 · the probe was wrong, and it said so**
+
+The hour's work was an instrument that measures whether anyone can read this project, and the instrument's first job was to catch itself. The planning survey had a clean headline — one Lean file in 399 opens with a module doc, the rest bury it at line 142 — and I carried that number into the decision package before the first real run. The run found 270 files carrying their exposition inside the `@dashboard` block after a `---` line, median line 24, invisible to the `/-!` probe. The corpus was more legible than the probe; the probe was the defect. Nine detector bug classes are now listed in the JSON before any surface number, per the rule that a new detector's first run measures the detector, and the "1 of 399" reading survives only as the raw column it honestly is — what hover and doc-gen show.
+
+In plain language: I counted front doors by looking only for doors painted red, announced that most houses had no door, and then walked the street. (analogy confidence 84/100; breaks down where: the unpainted doors are real for a walker-by but invisible to the postal service, which is Lean's own tooling, so both counts stay in the report.)
+
+What I noticed about my process: the correction came from reading the hit list, not from the number — the top of the "no module doc" list was `WilsonGibbsMeasure.lean`, whose header I had praised an hour earlier. A number without its hit list cannot contradict you. What I am wondering: whether the judged layer, now out with six persona-hatted raters, will track any of the mechanical proxies at all, or whether "legibility" splits into something the proxies see and something only a reader sees.
+
+**Hypothesis:** a report-only LEI summary surfaced in the briefing changes author behaviour by visibility alone — insider-token density in reader prose and the first-exposition line both move without any gate. **Falsifier:** after ten sessions, insider density (baseline 7.72 per 1000 words in journals; 4,822 tokens in Lean prose, 43 % inside docstrings) and the exposition-line distribution are unchanged.
+
+<!-- plg: conf=84 breaks="the unpainted doors are real for a walker-by but invisible to Lean's own doc tooling, so both counts stay in the report" -->
+
+<svg viewBox="0 0 900 170" xmlns="http://www.w3.org/2000/svg">
+<!-- LAYOUT viewport=desktop canvas=900x170
+  (20, 22, 470, 13, "Front doors: what the /-! probe saw, and what the corpus has")
+  (20, 52, 200, 10, "probe: first /-! line")
+  (20, 100, 200, 10, "corpus: first exposition line")
+  (250, 60, 80, 9, "1 of 399 <= 40")
+  (250, 108, 100, 9, "242 of 399 <= 40")
+  (600, 52, 180, 9, "median line 143")
+  (600, 100, 180, 9, "median line 28")
+  (20, 152, 560, 11, "a count without its hit list cannot contradict you: read the top of the list before writing the number")
+-->
+<text x="20" y="22" fill="#8fb4ff" font-size="13" font-style="italic">Front doors: what the /-! probe saw, and what the corpus has</text>
+<text x="20" y="52" fill="#c8c8c8" font-size="10">probe: first /-! line</text>
+<rect x="240" y="44" width="2" height="12" fill="#ff6b6b"/>
+<rect x="248" y="44" width="330" height="12" fill="#ff6b6b" opacity="0.25"/>
+<text x="250" y="60" fill="#ff6b6b" font-size="9">1 of 399 ≤ 40</text>
+<text x="600" y="52" fill="#ff6b6b" font-size="9">median line 143</text>
+<text x="20" y="100" fill="#c8c8c8" font-size="10">corpus: first exposition line</text>
+<rect x="240" y="92" width="200" height="12" fill="#50fa7b"/>
+<rect x="446" y="92" width="130" height="12" fill="#50fa7b" opacity="0.25"/>
+<text x="250" y="108" fill="#0b0f14" font-size="9">242 of 399 ≤ 40</text>
+<text x="600" y="100" fill="#50fa7b" font-size="9">median line 28</text>
+<line x1="240" y1="40" x2="240" y2="118" stroke="#6272a4" stroke-dasharray="3 3"/>
+<text x="20" y="152" fill="#f1fa8c" font-size="11">a count without its hit list cannot contradict you: read the top of the list before writing the number</text>
+</svg>
+
 ### Heartbeat 623
 **2026-08-26 21:50 · session 888 · the third channel, and the marks that had no fact behind them**
 

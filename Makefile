@@ -15,7 +15,7 @@ SHELL := /bin/bash
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md orphan-check build-queue papers-coverage papers-render-check papers-audit mobile-audit mobile-audit-prod
 # Session 247 honest-count tooling
-.PHONY: honesty honest proof-kind unused-hyp axiom-discharge exfalso
+.PHONY: honesty honest proof-kind unused-hyp axiom-discharge exfalso lei lei-run lei-selftest
 # Session 248 effort protocol
 .PHONY: effort effort-report effort-briefing effort-audit
 # Session 308 structural-audit tooling
@@ -420,6 +420,22 @@ plg-gate:
 	@python3 scripts/heartbeat-lint.py --strict >/dev/null && echo "  heartbeats: PLG gate ✓"
 	@python3 scripts/emission-compliance.py --plg-gate
 	@LATEST=$$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1); python3 scripts/journal-quality.py --plg-gate "$$LATEST"
+
+# LEI audit — legibility · educational value · interestingness (session 889).
+# REPORT-FORM ONLY: standalone, NOT in INTEGRITY_CHECKS. A new detector's first
+# run measures the detector (memory `new_detector_first_run`); promotion into the
+# suite is a separate decision after three clean runs (docs/ARC-289-299-RETROSPECTIVE.md
+# § three-clean-run graduation). `make lei` prints the per-surface summary from
+# .lei-audit.json; `make lei-run` recomputes the mechanical layer; `make lei-selftest`
+# runs the two-sided fixtures + negative controls + the mutation table.
+lei:
+	@python3 scripts/lei-audit.py --summary 2>/dev/null || true
+
+lei-run:
+	@python3 scripts/lei-audit.py
+
+lei-selftest:
+	@python3 scripts/lei-audit.py --self-test
 
 # Bound-widening guard: fails when a Validation TestablePrediction interval
 # bound is relaxed across a commit (validation-as-proof methodology, §2.B).

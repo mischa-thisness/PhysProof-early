@@ -1,0 +1,109 @@
+{
+ "health": "The In-plain-language layer is the best prose in the repo and its own gate fails it on format ~10%% of the time; heartbeat marker discipline has decayed in the newest entries; the journal scorer no longer discriminates.",
+ "axis_means": {
+  "legibility": {
+   "n": 1429,
+   "mean": 68.4
+  },
+  "educational": {
+   "n": 1429,
+   "mean": 51.1
+  },
+  "interestingness": {
+   "n": 0,
+   "mean": null
+  }
+ },
+ "lowest_legibility": [
+  [
+   "JOURNAL/session-871.md",
+   32
+  ],
+  [
+   "JOURNAL/session-888.md",
+   34
+  ],
+  [
+   "JOURNAL/session-727.md",
+   37
+  ],
+  [
+   "JOURNAL/session-887.md",
+   37
+  ],
+  [
+   "JOURNAL/session-799.md",
+   38
+  ],
+  [
+   "JOURNAL/session-885.md",
+   38
+  ],
+  [
+   "JOURNAL/session-701.md",
+   40
+  ],
+  [
+   "JOURNAL/session-866.md",
+   40
+  ],
+  [
+   "JOURNAL/session-715.md",
+   41
+  ],
+  [
+   "JOURNAL/session-697.md",
+   42
+  ]
+ ],
+ "findings": [
+  {
+   "kind": "plg-format-failure",
+   "severity": "medium",
+   "anchor": "journals: PLG present 814/815, valid 736",
+   "issue": "78 journals carry an In-plain-language section that fails validate_plg (missing/unparsable confidence line or missing breaks below 60)",
+   "evidence": "items[*].mechanical.legibility.sub.plg_valid",
+   "proposed_fix": "A16"
+  },
+  {
+   "kind": "heartbeat-marker-decay",
+   "severity": "medium",
+   "anchor": "heartbeats ≥#400: 105 of 224 with a recognized marker; #611–#622 all lack one; forms {\"comment\": 90, \"inline\": 15, \"none\": 509}",
+   "issue": "the canonical <!-- plg: --> marker is used in 90 entries, the inline form in 15, and the newest dozen use neither in a parseable form (heartbeat-lint reports 18 only because it scans its recent window)",
+   "evidence": "surfaces.prose.stats.heartbeats",
+   "proposed_fix": "A16"
+  },
+  {
+   "kind": "insider-vocabulary",
+   "severity": "medium",
+   "anchor": "journals 7.72 tokens/1000 words",
+   "issue": "never expanded on first use; TEMPLATE.md names no audience except the plain-language section",
+   "evidence": "stats",
+   "proposed_fix": "A6 (journals are exempt from the budget but the template should name its reader)"
+  },
+  {
+   "kind": "scorer-saturation",
+   "severity": "high",
+   "anchor": "scripts/journal-quality.py",
+   "issue": "16 of the last 18 journals score 100/100 while shrinking; specificity rewards backtick density; no persisted history",
+   "evidence": "planning pass",
+   "proposed_fix": "A13"
+  },
+  {
+   "kind": "duplicate-heartbeat-numbers",
+   "severity": "low",
+   "anchor": "heartbeat numbers 1, 2, 3, 31, 92, 208 appear twice",
+   "issue": "622 entries, 614 distinct numbers",
+   "evidence": "heartbeat-lint _entries",
+   "proposed_fix": "note only (immutable history)"
+  }
+ ],
+ "must_preserve": [
+  "past heartbeats (invariant 5)",
+  "past journals (invariant 7)"
+ ],
+ "file": "prose",
+ "audit_date": "2026-08-29",
+ "rubric_version": "lei-1",
+ "judged_layer": "pending (see adjudication)"
+}
