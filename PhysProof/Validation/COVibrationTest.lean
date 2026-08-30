@@ -83,9 +83,17 @@ intervals `ΔG(v+1/2) = ω_e − 2 ω_e x_e (v+1)`:
 The rungs crowd together as `v` climbs — the anharmonicity `ω_e x_e`, which the ideal
 oscillator omits by construction. The deficit is `1328831/107161848 ≈ 1.24 %`.
 
-**This benchmark is filed `pass: false`, and that is the honest verdict.** It is the fifth
-such entry in the corpus and the only one where a *model in this library* is the thing that
-misses. The miss is bracketed on both sides: `co_spacing_ratio_not_consistent_with_harmonic`
+**This benchmark is filed `pass: false`, and that is the honest verdict.** It is the third
+*honest miss* in the corpus — joining the primordial lithium-7 discrepancy
+(`BBNDeuteriumTest.lean`) and the holometer holographic-noise null (`DigitalTest.lean`) —
+and the only one of the three where a *model in this library* is the thing that misses.
+
+Counting care: the benchmark reports five `pass: false` records, but two of those are the
+deliberate mutation-test negative controls in `MutationTest.lean` (a wrong Z mass, a
+transposed α⁻¹), whose *failing is the control succeeding* — they are guarded by theorems
+like `z_mass_mutant_rejected`, so a control that silently started passing would break the
+build. Failing records and honest misses are different counts, and this file is the third
+of the latter, not the fifth of the former. The miss is bracketed on both sides: `co_spacing_ratio_not_consistent_with_harmonic`
 proves the measured ratio is outside the ideal band `[0.999, 1.001]`, and
 `co_spacing_ratio_within_anharmonic_band` proves it *is* inside `[0.985, 0.99]` — so the
 harmonic oscillator is right to about a percent and wrong at a tenth of a percent, which is
