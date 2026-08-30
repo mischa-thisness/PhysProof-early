@@ -212,6 +212,60 @@ theorem bornProbability_orthogonal (φ ψ : H) (horth : @inner ℂ _ _ φ ψ = 0
   unfold bornProbability
   simp [horth]
 
+/-- The Born probability of the zero state is zero.
+
+    In a three-slit experiment this is the ideal all-slits-blocked
+    background term `P₀`, which enters the experimental Sorkin
+    numerator with a minus sign (Sinha et al. 2010, Eqs. 4-6). The
+    ideal theory value is exactly `0`; a real detector's `P₀` is the
+    dark-count background it must subtract. -/
+theorem bornProbability_zero_right (φ : H) : bornProbability φ 0 = 0 := by
+  unfold bornProbability
+  simp
+
+/-- **The ℂ-level third-order cancellation.**
+
+    For any three complex amplitudes the alternating sum of squared
+    moduli over the non-empty subsets of `{x, y, z}` vanishes:
+    every real cross-term `2 Re(x conj y)` appears once in the triple
+    term and once among the pairs, so all six cancel exactly. -/
+lemma sq_norm_add_add_third_order (x y z : ℂ) :
+    ‖x + y + z‖ ^ 2 - ‖x + y‖ ^ 2 - ‖x + z‖ ^ 2 - ‖y + z‖ ^ 2
+      + ‖x‖ ^ 2 + ‖y‖ ^ 2 + ‖z‖ ^ 2 = 0 := by
+  simp only [Complex.sq_norm, Complex.normSq_apply, Complex.add_re, Complex.add_im]
+  ring
+
+/-- **Sorkin third-order interference vanishes** (Sorkin 1994).
+
+    For three amplitude contributions `ψA, ψB, ψC` (the three open-slit
+    states) and an outcome state `φ`, the Sorkin third-order term
+
+      I_ABC := P(A∪B∪C) − P(A∪B) − P(A∪C) − P(B∪C) + P(A) + P(B) + P(C)
+
+    of the Born probability is identically zero, with no normalization
+    or unit-vector hypothesis. The reason is structural rather than
+    numerical: the Born rule is a *quadratic* form in the amplitude, so
+    pairwise interference already exhausts all interference and there is
+    no genuinely three-way term left to measure.
+
+    This is the theoretical side of the Sorkin three-slit experiments;
+    the measured normalized parameter κ is bounded near zero in
+    `Validation/QuantumInfo/SorkinThreeSlitTest.lean`. The experimental
+    numerator additionally subtracts the all-blocked background `P₀`
+    (`bornProbability_zero_right`, ideally zero).
+
+    Reference: Sorkin, R. D. (1994). "Quantum mechanics as quantum
+    measure theory." Mod. Phys. Lett. A 9: 3119-3127. -/
+theorem sorkin_third_order_vanishes (φ ψA ψB ψC : H) :
+    bornProbability φ (ψA + ψB + ψC)
+      - bornProbability φ (ψA + ψB)
+      - bornProbability φ (ψA + ψC)
+      - bornProbability φ (ψB + ψC)
+      + bornProbability φ ψA + bornProbability φ ψB + bornProbability φ ψC = 0 := by
+  unfold bornProbability
+  simp only [inner_add_right]
+  exact sq_norm_add_add_third_order _ _ _
+
 /-! ## Part II: Zurek's Envariance Approach
 
 Envariance (environment-assisted invariance) derives the Born rule
@@ -367,6 +421,9 @@ theorem solomonoff_bounds_born_probability
 #check @bornProbability
 #check @bornProbability_nonneg
 #check @bornProbability_orthogonal
+#check @bornProbability_zero_right
+#check @sq_norm_add_add_third_order
+#check @sorkin_third_order_vanishes
 #check @EnvariancePrinciple
 #check @born_rule_from_algorithmic_probability
 #check @born_probability_consistent_with_QM

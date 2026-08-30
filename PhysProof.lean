@@ -83,6 +83,7 @@ import PhysProof.Validation.QuantumInfo.HBTCoherenceTest
 import PhysProof.Validation.QuantumInfo.AharonovBohmTest
 import PhysProof.Validation.QuantumInfo.MerminGHZTest
 import PhysProof.Validation.QuantumInfo.QuantumDarwinismTest
+import PhysProof.Validation.QuantumInfo.SorkinThreeSlitTest
 import PhysProof.Validation.PageWoottersTimeEmergenceTest
 import PhysProof.Validation.UltimateLaptopTest
 import PhysProof.Validation.SolarComputeTest

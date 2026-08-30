@@ -2,10 +2,10 @@
   "$schema": "PhysProof Experiment Benchmark v1.0",
   "description": "Formalized experimental physics measurements for proof assistant validation. Each experiment is encoded as a Lean 4 definition with full citation metadata (DOI, reference, lab). Extracted from PhysProof's Validation/ directory.",
   "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
-  "generated": "2026-08-30T02:06:56.136406+00:00",
+  "generated": "2026-08-30T20:32:07.406696+00:00",
   "stats": {
-    "total_experiments": 267,
-    "total_files": 72,
+    "total_experiments": 269,
+    "total_files": 73,
     "domains": {
       "condensed_matter": 28,
       "cosmology_gravity": 33,
@@ -13,17 +13,17 @@
       "other": 34,
       "particle_physics": 73,
       "quantum_gravity": 34,
-      "quantum_info": 29
+      "quantum_info": 31
     },
-    "pass_count": 263,
+    "pass_count": 265,
     "fail_count": 4,
-    "pass_rate": 0.985,
-    "sorry_free_files": 72,
-    "sorry_free_experiments": 267,
+    "pass_rate": 0.9851,
+    "sorry_free_files": 73,
+    "sorry_free_experiments": 269,
     "sorry_free_rate": 1.0,
-    "with_doi": 244,
-    "doi_rate": 0.9139,
-    "unique_labs": 154,
+    "with_doi": 246,
+    "doi_rate": 0.9145,
+    "unique_labs": 156,
     "top_labs": [
       {
         "lab": "PDG",
@@ -68,7 +68,7 @@
         "count": 7
       }
     ],
-    "avg_per_file": 3.71,
+    "avg_per_file": 3.68,
     "year_min": 1929,
     "year_max": 2026,
     "year_span": 97,
@@ -81,12 +81,12 @@
       "1980": 14,
       "1990": 12,
       "2000": 36,
-      "2010": 80,
+      "2010": 82,
       "2020": 103
     },
     "phases": {
       "1": 7,
-      "10": 185,
+      "10": 187,
       "3": 28,
       "4": 47
     }
@@ -5613,6 +5613,50 @@
       "phase": 10,
       "witness_level": "stub",
       "source_path": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean"
+    },
+    {
+      "name": "sorkin_kappa_kauten2017",
+      "display_name": "Sorkin third-order parameter kappa (Kauten 2017, five-path, classical regime)",
+      "lean_def": "sorkin_kappa_kauten2017",
+      "value": 0.0,
+      "uncertainty": 3.1e-05,
+      "unit": "dimensionless (normalized third-order interference parameter)",
+      "theory_bound": "[-0.0001, 0.0001]",
+      "theory_bound_name": "Born-rule quadratic form: third-order term exactly zero (sorkin_third_order_vanishes)",
+      "pass": true,
+      "reference": "Kauten, Keil, Kaufmann, Pressl, Brukner, Weihs, New J. Phys. 19, 033017 (2017)",
+      "doi": "10.1088/1367-2630/aa5d98",
+      "year": 2017,
+      "lab": "Innsbruck five-path interferometer (classical regime, Si-photodiode power detector)",
+      "source_file": "SorkinThreeSlitTest.lean",
+      "domain": "quantum_info",
+      "sorry_free": true,
+      "dashboard_id": "sorkin_three_slit_test",
+      "phase": 10,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean"
+    },
+    {
+      "name": "sorkin_kappa_sinha2010",
+      "display_name": "Sorkin third-order parameter kappa (Sinha 2010, heralded single photons)",
+      "lean_def": "sorkin_kappa_sinha2010",
+      "value": 0.0064,
+      "uncertainty": 0.0119,
+      "unit": "dimensionless (normalized third-order interference parameter)",
+      "theory_bound": "[-0.025, 0.025]",
+      "theory_bound_name": "Born-rule quadratic form: third-order term exactly zero (sorkin_third_order_vanishes)",
+      "pass": true,
+      "reference": "Sinha, Couteau, Jennewein, Laflamme, Weihs, Science 329, 418 (2010)",
+      "doi": "10.1126/science.1190545",
+      "year": 2010,
+      "lab": "IQC Waterloo three-slit (heralded single-photon source, APD)",
+      "source_file": "SorkinThreeSlitTest.lean",
+      "domain": "quantum_info",
+      "sorry_free": true,
+      "dashboard_id": "sorkin_three_slit_test",
+      "phase": 10,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean"
     },
     {
       "name": "barreiro_2008_sdc_capacity",
