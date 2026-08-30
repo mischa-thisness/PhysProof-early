@@ -239,8 +239,17 @@ to a known function f(d):
 
   f(d) = Gamma(d+1) * Gamma(d/2) / (4 * Gamma(3d/2))
 
-For d = 2: f(2) = 1/2
-For d = 4: f(4) = (2/3) * Gamma(2) / Gamma(6) = ... ≈ 0.064
+normalised as ⟨C₂⟩/⟨N⟩² (expected related pairs over N²), i.e. HALF the
+ordering fraction ⟨R⟩/C(N,2) at large N:
+
+For d = 2: f(2) = Γ(3)Γ(1)/(4Γ(3)) = 1/4   (ordering fraction 1/2 — `myrheimMeyer_2d`)
+For d = 4: f(4) = Γ(5)Γ(2)/(4Γ(6)) = 1/20  (ordering fraction 1/10)
+
+(Session 889: the two values previously printed here — `1/2` and `≈ 0.064` —
+contradicted the formula on the line above; corrected. The chain-abundance
+estimator `d!(d−2)!/(4(2d−2)!)` of `Validation/QuantumGravity/MyrheimMeyerTest.lean`
+(`mmRatio`) is a DIFFERENT estimator: 1/4 at d = 2, 1/60 at d = 4. No lock is
+possible against this theorem — its statement is an opaque placeholder Prop.)
 
 By measuring the causal fraction in a sprinkled causet and inverting
 f(d), one recovers the dimension.

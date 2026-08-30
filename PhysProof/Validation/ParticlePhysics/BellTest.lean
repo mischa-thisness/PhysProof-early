@@ -618,4 +618,43 @@ theorem chsh_tsirelson_matches_derived :
 #check chsh_tsirelson_matches_derived
 assert_no_sorry chsh_tsirelson_matches_derived
 
+/-! ## Cross-reference bundles: the datum next to the theorem (s889, X5)
+
+`BellTheorem.lean` proves two things this file's data are about and, until s889,
+no benchmark cited by name: `quantum_violates_chsh` (the singlet at the CHSH
+angles gives `S = 2√2 > 2`) and `bells_theorem` (no local-hidden-variable model
+reproduces those four singlet correlations). The bundles below put the Hensen
+datum's `2 < S − σ` next to each, so the theorems are reachable from a benchmark:
+the measured value is the empirical witness of the strict inequality the theorem
+proves abstractly. Pure bundles of existing theorems — no new content, new
+reachability (the `docs/AXIOM-LEDGER.md` §4 reach measure). -/
+
+/-- The Hensen 2015 lower edge exceeds 2 (datum) AND the singlet's CHSH value
+    exceeds 2 (`quantum_violates_chsh`). -/
+theorem hensen_and_singlet_both_violate_chsh :
+    (2 : ℝ) < hensen2015.value - hensen2015.uncertainty ∧
+    2 < |quantumCorrelation_singlet 0 (Real.pi / 4) +
+          quantumCorrelation_singlet 0 (-(Real.pi / 4)) +
+          quantumCorrelation_singlet (Real.pi / 2) (Real.pi / 4) -
+          quantumCorrelation_singlet (Real.pi / 2) (-(Real.pi / 4))| :=
+  ⟨by simp [hensen2015]; norm_num, quantum_violates_chsh⟩
+
+/-- The Hensen 2015 datum refutes every LHV model (`hensen_violates_lhv`) AND
+    `bells_theorem` proves no LHV model reproduces the singlet correlations at
+    the CHSH angles — the experimental and the mathematical halves of Bell's
+    argument, bundled. -/
+theorem hensen_witnesses_bells_theorem :
+    ¬ hensen2015.consistentWith (Set.Icc 0 2) ∧
+    ¬ ∃ (model : LocalHiddenVariableModel),
+      model.correlation 0 0 = quantumCorrelation_singlet 0 (Real.pi / 4) ∧
+      model.correlation 0 1 = quantumCorrelation_singlet 0 (-(Real.pi / 4)) ∧
+      model.correlation 1 0 = quantumCorrelation_singlet (Real.pi / 2) (Real.pi / 4) ∧
+      model.correlation 1 1 = quantumCorrelation_singlet (Real.pi / 2) (-(Real.pi / 4)) :=
+  ⟨hensen_violates_lhv, bells_theorem⟩
+
+#check hensen_and_singlet_both_violate_chsh
+#check hensen_witnesses_bells_theorem
+assert_no_sorry hensen_and_singlet_both_violate_chsh
+assert_no_sorry hensen_witnesses_bells_theorem
+
 end PhysProof

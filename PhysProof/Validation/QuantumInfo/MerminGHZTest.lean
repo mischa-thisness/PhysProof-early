@@ -579,4 +579,19 @@ assert_no_sorry mermin_lhv_ceiling_matches_derived
 assert_no_sorry mermin_pan_nine_sigma_derived
 assert_no_sorry mermin_violation_ratio_exceeds_chsh
 
+/-- **Cross-reference bundle (s889, X5).** The Pan et al. central value exceeds
+    the local-realistic ceiling (datum, `mermin_pan_central_above_2`) AND the
+    operator identity behind the all-versus-nothing argument,
+    `XYY · YXY · YYX = −XXX` (`MerminGHZ.mermin_all_versus_nothing`), holds —
+    the theorem that makes a single-shot contradiction with local realism
+    possible, now reachable from the datum. A pure bundle of existing theorems. -/
+theorem pan_witnesses_all_versus_nothing :
+    (mermin_ghz_pan_2000.value : ℝ) > 2 ∧
+    Quantum.MerminGHZ.XYY * Quantum.MerminGHZ.YXY * Quantum.MerminGHZ.YYX =
+      -Quantum.MerminGHZ.XXX :=
+  ⟨mermin_pan_central_above_2, Quantum.MerminGHZ.mermin_all_versus_nothing⟩
+
+#check pan_witnesses_all_versus_nothing
+assert_no_sorry pan_witnesses_all_versus_nothing
+
 end PhysProof

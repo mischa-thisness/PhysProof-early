@@ -347,8 +347,24 @@ theorem weinberg_GUT_value_excluded_from_MZ_band (α_inv : ℝ) (hα : α_inv > 
   intro _
   norm_num
 
+/-- **Name-level tie to the static literal (s889, X4).**
+    `StandardModelGroup.weinbergAngle_GUT` is the ℚ literal `3/8`;
+    `CouplingUnification.weinbergAngle_running_eq_GUT` proves the running formula
+    returns exactly that literal at any equal-coupling point. This bundle makes the
+    literal itself reachable from the benchmark: it equals the running value at
+    unification AND it is excluded from the M_Z band — so the definition of `3/8`,
+    its derivation, and the datum-bearing exclusion are pinned to one another.
+    A pure bundle of existing theorems (no new content; new reachability). -/
+theorem weinberg_GUT_literal_excluded_from_MZ_band :
+    (weinbergAngle_GUT : ℝ) = weinbergAngle_running 1 1 ∧
+    (weinbergAngle_GUT : ℝ) ∉ Set.Icc ((22 : ℝ) / 100) ((24 : ℝ) / 100) :=
+  ⟨(weinbergAngle_running_eq_GUT 1 one_pos).symm,
+   by rw [← weinbergAngle_running_eq_GUT 1 one_pos]
+      exact weinberg_GUT_value_excluded_from_MZ_band 1 one_pos⟩
+
 #check proton_lifetime_limit
 #check weak_mixing_angle_pdg
+#check weinberg_GUT_literal_excluded_from_MZ_band
 #check su5_minimal_falsified
 #check ProtonStabilityTest
 #check protonStabilityTest_consistent
