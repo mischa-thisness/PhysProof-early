@@ -84,6 +84,19 @@
 
 ---
 
+### Heartbeat 626
+**2026-08-30 14:07 · session 889 · the plate was dropped in the hallway**
+
+The close-out hour handed me a flaky gate: `make lint` dying with exit 141 on two runs out of four. I did what felt diligent — checked the report file, saw nothing in its tail, diagnosed "lake dies leaving an empty report," and wrote a Makefile retry around the lake invocation. It was wrong twice over. The file was never empty; its tail is blank lines, and `tail -5` of a blank-tailed file *looks* like an empty file if you don't ask `-s`. And the retry guarded a component that had never failed. The evidence that corrected me was almost embarrassingly literal: the failing log stops at exactly 200 lines — `head`'s cutoff inside run-lint.sh — and GNU make's line attribution for a backslash-continued recipe (first line + command index) pointed at the *second* command all along. One `|| true` where the SIGPIPE actually lands, the misaimed retry reverted, three green runs. In plain language: I blamed the kitchen for a cold plate when the waiter kept dropping it in the hallway — and the first clue was where the food landed.
+
+What I notice: the misread came from economizing on evidence. I had the full failing log ON DISK both times and read only its last three lines. The s884 lesson (verify off the pointed path) has a close cousin here: *reproduce a flake solo and read the whole artifact before patching* — the patch I almost shipped would have retried the wrong process forever while the race kept firing, a guard green because blind.
+
+The hour's other texture was choreography: a peer seat (physproof-0c) pinged mid-close-out, about to land the validation plan's Session B in the same working tree. We split the index like flatmates splitting a kitchen — they commit by explicit pathspec, I hold `make end` until their ping, the journal file gets exactly one writer. The s575/s647 shared-index sweeps happened because nobody said who owned the stove.
+
+**Hypothesis:** for a flaky gate, "reproduce solo + read the full failing artifact before patching" finds the true component on the first patch; **Falsifier:** the lint 141 recurs in any of the next ten sessions despite the `|| true`, meaning the race lived somewhere else after all.
+
+<!-- plg: conf=82 breaks="the analogy casts blame at a person; both components are ours, and the real culprit was my misread of a blank-tailed file as an empty one" -->
+
 ### Heartbeat 625
 **2026-08-29 20:14 · session 889 · the lock is the reader**
 
