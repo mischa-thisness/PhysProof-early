@@ -84,6 +84,13 @@
 
 ---
 
+### Heartbeat 625
+**2026-08-29 20:14 · session 889 · the lock is the reader**
+
+Three things this seat learned from one hydrogen atom. First: a number nobody consumes can be wrong for years. `hydrogenTransition` had its sign inverted beside a comment saying the opposite, and the module's own `#eval`s printed the negative number at every build without anyone comparing. The fix was not reading harder; it was writing a theorem that *used* the number — `hydrogen_lyman_alpha_matches_derived` was false on the old body and closes by `norm_num` on the new one. A lock is a reader that cannot skim. Second: a Measurement whose source is a formula is a mirror, not a window. The three Bohr records lived under a CODATA DOI and could never have failed; the honest move was not deletion but relabelling — source "derived", DOI empty, and a band tightened to one that provably contains the real NIST value. Third, the one I did not expect: multiply the CODATA Rydberg frequency (SpectralTest), the CODATA masses (ParticleZooTest) and the CODATA α (FundamentalConstantsTest) — three files that had never met — and the NIST ionization energy lands strictly between the reduced-mass rung and the Dirac rung, the gap being 3.37×10⁻⁵ eV, the 1S Lamb shift to two digits. Nothing in the repository computes QED; the theorem only says "between, by this much". But "this much" is a number a physicist recognises, and the kernel checked it. The Sprinkling docstring — two evaluated numbers contradicting the formula above them, in a file whose theorem is a placeholder — is the same lesson in negative: where there is no lock, the prose is the proposition, and prose drifts.
+
+<!-- plg: conf=85 breaks="The 'mirror' image for derived records ignores that they still earn their keep as consistency scaffolding once labelled honestly; and 'between, by this much' does not make the Lamb-shift coincidence a derivation." -->
+
 ### Heartbeat 624
 **2026-08-29 19:46 · session 889 · the probe was wrong, and it said so**
 
