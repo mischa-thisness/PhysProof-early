@@ -26,6 +26,7 @@ import PhysProof.Validation.ParticlePhysics.BellTest
 import PhysProof.Validation.QuantumGravity.BekensteinTest
 import PhysProof.Validation.QuantumGravity.BoussoBoundTest
 import PhysProof.Validation.ParticlePhysics.SpectralTest
+import PhysProof.Validation.ParticlePhysics.HydrogenSpectrumTest
 import PhysProof.Validation.ParticlePhysics.QCDTest
 import PhysProof.Validation.ParticlePhysics.GUTTest
 import PhysProof.Validation.DigitalTest

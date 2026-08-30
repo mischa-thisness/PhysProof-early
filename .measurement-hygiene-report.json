@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-30T01:39:51.055228+00:00",
+  "generated": "2026-08-30T02:06:56.687433+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -703,20 +703,62 @@
       "value_expr": "242 / 100",
       "uncertainty_expr": "20 / 100",
       "skip_reason": "documentation `example`, not a database record"
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "line": 244,
+      "decl": "hydrogen_ground_state_energy",
+      "kind": "def",
+      "experimentName": "Hydrogen ground state energy \u2014 Bohr model, derived (not a datum)",
+      "source": "derived",
+      "doi": "",
+      "dimension": "Dimension.energy",
+      "year": 2026,
+      "value_expr": "- 136057 / 10000",
+      "uncertainty_expr": "1 / 100",
+      "skip_reason": "derived combinator (uncertainty-propagation def)"
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "line": 260,
+      "decl": "hydrogen_lyman_alpha",
+      "kind": "def",
+      "experimentName": "Hydrogen Lyman-alpha energy \u2014 Bohr model, derived (not a datum)",
+      "source": "derived",
+      "doi": "",
+      "dimension": "Dimension.energy",
+      "year": 2026,
+      "value_expr": "408171 / 40000",
+      "uncertainty_expr": "1 / 100",
+      "skip_reason": "derived combinator (uncertainty-propagation def)"
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "line": 275,
+      "decl": "hydrogen_balmer_alpha",
+      "kind": "def",
+      "experimentName": "Hydrogen Balmer-alpha energy \u2014 Bohr model, derived (not a datum)",
+      "source": "derived",
+      "doi": "",
+      "dimension": "Dimension.energy",
+      "year": 2026,
+      "value_expr": "136057 / 72000",
+      "uncertainty_expr": "1 / 100",
+      "skip_reason": "derived combinator (uncertainty-propagation def)"
     }
   ],
   "stats": {
-    "literal_field_sites": 287,
-    "literals_seen": 286,
-    "literal_sites_upper_bound": 287,
+    "literal_field_sites": 290,
+    "literals_seen": 289,
+    "literal_sites_upper_bound": 290,
     "records_parsed": 282,
-    "records_skipped": 4,
+    "records_skipped": 7,
     "physics_records": 269,
     "toy_records_excluded": 13,
-    "parse_success_rate": 98.3,
+    "parse_success_rate": 97.2,
     "head_vs_field_site_gap": 1,
     "skip_reasons": {
-      "derived combinator (uncertainty-propagation def)": 3,
+      "derived combinator (uncertainty-propagation def)": 6,
       "documentation `example`, not a database record": 1
     },
     "unparsed_value_forms": [],
@@ -732,17 +774,17 @@
       "proposal-design": 4
     },
     "value_quote_forms": {
-      "decimal": 181,
-      "compound": 5,
+      "decimal": 182,
       "integer": 76,
+      "compound": 4,
       "exact-rational": 10,
       "scientific": 10
     },
     "sigfig_status": {
-      "coherent": 208,
-      "skipped: value written as `compound` \u2014 no decimal resolution is defined for it": 5,
+      "coherent": 209,
       "skipped: single-significant-digit integer reference value carries no decimal-place claim": 7,
       "n/a (uncertainty is exactly 0)": 53,
+      "skipped: value written as `compound` \u2014 no decimal resolution is defined for it": 4,
       "over-quoted": 2,
       "under-quoted": 1,
       "skipped: value written as `exact-rational` \u2014 no decimal resolution is defined for it": 6

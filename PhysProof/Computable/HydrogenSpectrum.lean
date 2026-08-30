@@ -3,15 +3,16 @@ id: computable_hydrogen
 label: Computable Hydrogen Spectrum
 phase: 2
 difficulty: easy
-blocks:
-blockedBy: measurement, consistency
+blocks: hydrogen_spectrum_test
+blockedBy:
 desc: Computable hydrogen energy levels, harmonic oscillator spectrum, and particle-in-a-box.
   Bridges the noncomputable/computable gap -- these are the first physics calculations in
   PhysProof that produce actual numbers via #eval.
 relevance: Formal physics is not just about proofs -- it should compute predictions. This file
   demonstrates that PhysProof can derive the hydrogen ground state energy (-13.6 eV), harmonic
   oscillator energy levels, and particle-in-a-box spectrum from first principles using rational
-  arithmetic. Each computed value is cross-checked against the Validation framework.
+  arithmetic. Each computed value is cross-checked, as a Measurement, in
+  Validation/ParticlePhysics/HydrogenSpectrumTest.lean (moved there s889 so the benchmark can see it).
 ref: Griffiths, Introduction to Quantum Mechanics, Ch. 4
 links:
   - Caruso-Oguri 2015: The Hydrogen Atom -- A Review on the Birth of Modern Quantum Mechanics | https://arxiv.org/abs/1501.05894 | paper
@@ -19,47 +20,6 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
-/- @experiment
-- name: hydrogen_ground_state_energy
-  display_name: "Hydrogen ground state energy (computed)"
-  lean_def: hydrogen_ground_state_energy
-  value: -13.6
-  uncertainty: 0.1
-  unit: "eV"
-  theory_bound: "[-14, -13]"
-  theory_bound_name: "Bohr model E_1 = -13.6 eV"
-  pass: true
-  reference: "Computed from Rydberg constant"
-  doi: "10.1103/RevModPhys.97.025002"
-  year: 2025
-  lab: "PhysProof (computed)"
-- name: hydrogen_lyman_alpha
-  display_name: "Hydrogen Lyman-alpha energy (computed)"
-  lean_def: hydrogen_lyman_alpha
-  value: 10.2
-  uncertainty: 0.1
-  unit: "eV"
-  theory_bound: "[10, 11]"
-  theory_bound_name: "Bohr model E_2 - E_1"
-  pass: true
-  reference: "Computed from Rydberg constant"
-  doi: "10.1103/RevModPhys.97.025002"
-  year: 2025
-  lab: "PhysProof (computed)"
-- name: hydrogen_balmer_alpha
-  display_name: "Hydrogen Balmer-alpha energy (computed)"
-  lean_def: hydrogen_balmer_alpha
-  value: 1.89
-  uncertainty: 0.01
-  unit: "eV"
-  theory_bound: "[1.8, 2.0]"
-  theory_bound_name: "Bohr model E_3 - E_2"
-  pass: true
-  reference: "Computed from Rydberg constant"
-  doi: "10.1103/RevModPhys.97.025002"
-  year: 2025
-  lab: "PhysProof (computed)"
--/
 
 /- PLAIN
 This file is like a pocket calculator that doesn't just *describe* arithmetic but actually presses the buttons: it takes the textbook recipe for an atom's energy **rungs** (the hydrogen levels that crowd together as they climb toward escape) and a few other simple quantum systems, and grinds them down to **exact fractions** the computer can print, then checks each printed number against the same ruler used for real lab measurements. The trick is swapping slippery never-ending decimals for tidy fractions, so the machine can finish the sum and watch the answer land inside the measured bracket without losing track of how much it rounded.
@@ -119,8 +79,10 @@ as a #eval-reducible function with the Rydberg energy approximated as a
 rational, and similar treatment is given to harmonic-oscillator levels
 E_n = (n+1/2) hbar omega and particle-in-a-box levels E_n = n^2 pi^2 hbar^2/(2mL^2).
 Each computed value is cross-checked against the same validation framework used
-for PDG-encoded experimental data, so that the bound-satisfaction theorem is
-the same whether the input comes from CERN or from #eval. This pattern --
+for PDG-encoded experimental data — since session 889 in
+`Validation/ParticlePhysics/HydrogenSpectrumTest.lean`, where the computable
+Bohr values sit beside NIST-measured lines — so that the bound-satisfaction
+theorem is the same whether the input comes from CERN or from #eval. This pattern --
 noncomputable proof-side definitions with parallel rational-approximation
 companions -- is the template for future constructive predictions in QFT,
 including the Yang-Mills mass gap once a numerical extraction method exists.
@@ -134,8 +96,10 @@ TEXTBOOK: Griffiths, "Introduction to Quantum Mechanics", Cambridge University P
   "Standard undergraduate QM textbook with exact hydrogen solutions"
 -/
 
-import PhysProof.Validation.Consistency
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -165,7 +129,13 @@ def hydrogenEnergy (n : ℕ) : ℚ :=
 /-- Hydrogen transition energy Delta E = E_upper - E_lower (in eV).
     Positive for emission (upper -> lower). -/
 def hydrogenTransition (n_upper n_lower : ℕ) : ℚ :=
-  hydrogenEnergy n_lower - hydrogenEnergy n_upper
+  hydrogenEnergy n_upper - hydrogenEnergy n_lower
+-- Session 889: the body read `hydrogenEnergy n_lower - hydrogenEnergy n_upper`,
+-- the NEGATIVE of the documented Delta E = E_upper - E_lower (so
+-- `hydrogenTransition 2 1` evaluated to -10.2043 eV against its own "Expected"
+-- comment). Flip-tested: with the old body the lock
+-- `hydrogen_lyman_alpha_matches_derived` in Validation/ParticlePhysics/
+-- HydrogenSpectrumTest.lean fails; with this body it closes by norm_num.
 
 /-! ## Computable hydrogen calculations via #eval -/
 
@@ -281,65 +251,15 @@ theorem box_has_mass_gap : 0 < boxEnergy 2 - boxEnergy 1 := by
 
 /-! # Validation: Hydrogen vs Experimental Data
 
-Cross-check computed hydrogen energies against known experimental values.
-The Rydberg constant from CODATA 2022 gives E_R = 13.6057 eV (our rational
-approximation). The measured ionization energy of hydrogen is 13.5984 eV
-(NIST). The difference is within our approximation error. -/
-
-/-- Hydrogen ground state energy as a Measurement.
-    Computed from our rational Rydberg approximation. -/
-def hydrogen_ground_state_energy : Measurement where
-  experimentName := "Hydrogen ground state (computed from Rydberg)"
-  source := "PhysProof computable, Rydberg = 136057/10000 eV"
-  doi := "10.1103/RevModPhys.97.025002"
-  year := 2025
-  value := - 136057 / 10000    -- -13.6057 eV
-  uncertainty := 1 / 100       -- +- 0.01 eV (approximation error bound)
-  uncertainty_nonneg := by norm_num
-  dimension := Dimension.energy
-
-/-- Hydrogen Lyman-alpha as a Measurement. -/
-def hydrogen_lyman_alpha : Measurement where
-  experimentName := "Hydrogen Lyman-alpha (computed)"
-  source := "PhysProof computable"
-  doi := "10.1103/RevModPhys.97.025002"
-  year := 2025
-  value := 3 * 136057 / 40000    -- 10.2043 eV
-  uncertainty := 1 / 100          -- +- 0.01 eV
-  uncertainty_nonneg := by norm_num
-  dimension := Dimension.energy
-
-/-- Hydrogen Balmer-alpha as a Measurement. -/
-def hydrogen_balmer_alpha : Measurement where
-  experimentName := "Hydrogen Balmer-alpha (computed)"
-  source := "PhysProof computable"
-  doi := "10.1103/RevModPhys.97.025002"
-  year := 2025
-  value := 5 * 136057 / 360000    -- 1.889 eV
-  uncertainty := 1 / 100           -- +- 0.01 eV
-  uncertainty_nonneg := by norm_num
-  dimension := Dimension.energy
-
-/-- Ground state is consistent with Bohr model: E_1 in [-14, -13] eV. -/
-theorem hydrogen_ground_state_consistent :
-    hydrogen_ground_state_energy.consistentWith (Set.Icc (-14) (-13)) :=
-  Measurement.consistentWith_Icc _ _ _
-    (by simp [hydrogen_ground_state_energy]; norm_num)
-    (by simp [hydrogen_ground_state_energy]; norm_num)
-
-/-- Lyman-alpha is consistent: Delta E in [10, 11] eV. -/
-theorem hydrogen_lyman_alpha_consistent :
-    hydrogen_lyman_alpha.consistentWith (Set.Icc 10 11) :=
-  Measurement.consistentWith_Icc _ _ _
-    (by simp [hydrogen_lyman_alpha]; norm_num)
-    (by simp [hydrogen_lyman_alpha]; norm_num)
-
-/-- Balmer-alpha is consistent: Delta E in [1.8, 2.0] eV. -/
-theorem hydrogen_balmer_alpha_consistent :
-    hydrogen_balmer_alpha.consistentWith (Set.Icc (18/10) 2) :=
-  Measurement.consistentWith_Icc _ _ _
-    (by simp [hydrogen_balmer_alpha]; norm_num)
-    (by simp [hydrogen_balmer_alpha]; norm_num)
+The three Bohr-model `Measurement` records that lived here through session 888
+(`hydrogen_ground_state_energy`, `hydrogen_lyman_alpha`, `hydrogen_balmer_alpha`)
+and their consistency theorems moved to
+`PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean` in session 889:
+outside `Validation/` the benchmark extractor never saw them, and their
+provenance labelled a computed Bohr value with a CODATA DOI. That file now locks
+`rydbergEnergy_eV` to the CODATA Rydberg frequency through the SI-exact `e/h`,
+locks the Bohr fractions 3/4 and 5/36 to `hydrogenTransition`, and tests them
+against NIST-measured lines with the reduced-mass correction. -/
 
 /-! ## Type checks -/
 
@@ -352,8 +272,5 @@ theorem hydrogen_balmer_alpha_consistent :
 #check ho_equal_spacing
 #check ho_zero_point
 #check box_has_mass_gap
-#check hydrogen_ground_state_consistent
-#check hydrogen_lyman_alpha_consistent
-#check hydrogen_balmer_alpha_consistent
 
 end PhysProof.Computable
