@@ -59,6 +59,25 @@ PATTERNS = [
     (re.compile(r"\b(\d+)\s+stuck\b"), "stuck"),
     (re.compile(r"\b(\d+)\s+(?:headline\s+done|done)\b"), "done"),
     (re.compile(r"\b(\d+)\s+open\s+sorrys?\b"), "open"),
+    # s890 (LEI-B A1) — the five count classes the s889 audit found
+    # undetectable outside AUTO-STATE, plus the two benchmark counts that
+    # actually rotted. Phrasings are the ones the corpus really uses
+    # (QUICKSTART's door, the glossary's TestablePrediction entry); kept
+    # narrow on purpose — a missed drift is cheaper than a cried wolf, per
+    # the PAST_TENSE_HINTS note above.
+    (re.compile(r"\b(\d+)\s+session\s+journals?\b"), "journals"),
+    # `papers` MUST carry a qualifier. The unqualified `(\d+) papers?` form
+    # was written first and its whole first run was false positives: it hit
+    # "3 paper-§8 admissions" (a sorry class), "2022 papers" (a year), and
+    # Eriksson's "68 papers" (someone else's corpus) — 6 findings, 0 real.
+    # The project calls its own set "companion papers" / "published papers";
+    # requiring that word is what makes the pattern about us.
+    (re.compile(r"\b(\d+)\s+(?:companion|published)\s+papers?\b"), "papers"),
+    (re.compile(r"\b(\d+)\s+(?:focused\s+)?reference\s+docs?\b"), "docs-files"),
+    (re.compile(r"\b(\d+)\s+glossary\s+entries\b"), "glossary-entries"),
+    (re.compile(r"\b(\d+)\s+benchmark\s+(?:theorems?|experiments?)\b"), "experiments"),
+    (re.compile(r"\b(\d+)\s+such\s+predictions\b"), "experiments"),
+    (re.compile(r"\b(\d+)\s+`?Validation/?`?\s+files?\b"), "validation-files"),
 ]
 
 # Lines that contain these markers/phrases are past-tense or provenance
@@ -132,7 +151,47 @@ def load_current_state() -> dict:
             state["total"] = data.get("total_declarations")
         except json.JSONDecodeError:
             pass
+
+    # s890 (LEI-B A1) — the counts that rot. These are read from
+    # `update-doc-state.py`'s RENDERERS rather than re-derived here, so the
+    # healer and the checker can never disagree about what the live value is;
+    # duplicating the derivation is how the two halves drift apart. A renderer
+    # that returns a "(… unavailable)" string leaves its kind absent from
+    # `state`, and `count_drifted` already reports "(no current data for X)"
+    # rather than inventing a comparison.
+    for kind, key in (
+        ("journals", "journals"),
+        ("papers", "papers"),
+        ("docs-files", "docs-files"),
+        ("docs-mandated", "docs-mandated"),
+        ("glossary-entries", "glossary-entries"),
+        ("experiments", "experiments"),
+        ("validation-files", "validation-files"),
+    ):
+        try:
+            state[kind] = int(_renderers()[key]())
+        except (KeyError, ValueError, TypeError):
+            pass
     return state
+
+
+_RENDERERS_CACHE: dict | None = None
+
+
+def _renderers() -> dict:
+    """RENDERERS from `update-doc-state.py` (hyphenated name → importlib)."""
+    global _RENDERERS_CACHE
+    if _RENDERERS_CACHE is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "_update_doc_state", PROJECT_DIR / "scripts" / "update-doc-state.py")
+        mod = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(mod)
+            _RENDERERS_CACHE = mod.RENDERERS
+        except Exception:
+            _RENDERERS_CACHE = {}
+    return _RENDERERS_CACHE
 
 
 def strip_auto_state(text: str) -> str:
@@ -178,8 +237,14 @@ def count_drifted(current: int | None, value: int, kind: str) -> tuple[bool, str
             return True, f"doc cites session {value}, current is {current} ({diff} behind)"
         return False, ""
     else:
-        # count-like
-        if diff > COUNT_DRIFT_ABS and rel > COUNT_DRIFT_REL:
+        # count-like. The absolute floor scales down for small counts (s890,
+        # LEI-B A1): a flat ±5 is right for `done` (657) or `journals` (816)
+        # but blinds the checker entirely on the small counts A1 added — at
+        # `papers` = 12 it let a doc claim 7, a 42 % error, because 5 > 5 is
+        # false. Every pre-existing kind sits above 20, where min(5, ¼·n) is
+        # still 5, so this tightens nothing that was already being checked.
+        abs_tol = min(COUNT_DRIFT_ABS, max(1, round(current * 0.25)))
+        if diff > abs_tol and rel > COUNT_DRIFT_REL:
             return True, f"doc cites {value} {kind}, current is {current} ({diff:+d}, {rel:.0%})"
         return False, ""
 

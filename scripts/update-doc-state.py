@@ -348,6 +348,93 @@ def render_sorrys_permanent() -> str:
     return str(n) if n is not None else "?"
 
 
+# ── s890, LEI-B item A1 — the counts that rot ────────────────────────────
+# The s889 LEI audit found five reader-facing counts with no renderer, so
+# `check-doc-staleness.py` (which knows only session numbers and sorry/axiom
+# counts) could not fire on any of them. Evidence at the time: QUICKSTART's
+# door read "176 benchmark theorems / 20 focused reference docs / 306 session
+# journals / Two paper sources" against a live 282 / 36 / 816 / 12, and the
+# glossary's TestablePrediction entry said "56 files, 198 predictions" one
+# line above the AUTO-STATE 282/76. Each renderer below names ONE mechanical
+# source; where the quantity is genuinely ambiguous the source is the
+# reader-facing one, because that is the number a reader can check.
+
+
+def render_journals() -> str:
+    n = len(list((PROJECT_DIR / "JOURNAL").glob("session-*.md")))
+    return str(n) if n else "(journal count unavailable)"
+
+
+def render_papers() -> str:
+    """Companion papers, counted from the dashboard's own nav array.
+
+    `PP_PAPERS` in client-app.js is the single source s851 made canonical —
+    every tier's More menu renders from it — so this count cannot drift from
+    what a reader can actually reach. Deliberately NOT `ls Papers/*/`: that
+    directory holds per-module renders and theorem-shorts alongside papers,
+    and the repo carried five different paper counts (7 / 11 / 12 / 13 / 17)
+    across its surfaces when this was written.
+    """
+    path = PROJECT_DIR / "dashboard" / "src" / "html" / "client-app.js"
+    try:
+        src = path.read_text(errors="replace")
+    except OSError:
+        return "(paper count unavailable)"
+    m = re.search(r"PP_PAPERS\s*=\s*\[(.*?)\n\s*\];", src, re.S)
+    if not m:
+        return "(paper count unavailable)"
+    n = len(re.findall(r"\{[^{}]*\}", m.group(1)))
+    return str(n) if n else "(paper count unavailable)"
+
+
+def render_docs_mandated() -> str:
+    """Docs the session contract requires reading, per `mandatory_docs.py`."""
+    try:
+        sys.path.insert(0, str(PROJECT_DIR / "scripts"))
+        import mandatory_docs  # noqa: PLC0415
+        n = len(mandatory_docs.session_tier())
+    except Exception:
+        return "(mandated-doc count unavailable)"
+    return str(n) if n else "(mandated-doc count unavailable)"
+
+
+def render_docs_files() -> str:
+    """Top-level `docs/*.md` reference documents (not the mandated tier)."""
+    n = len(list((PROJECT_DIR / "docs").glob("*.md")))
+    return str(n) if n else "(docs count unavailable)"
+
+
+def render_glossary_entries() -> str:
+    path = PROJECT_DIR / "dashboard" / "src" / "html" / "glossary.js"
+    try:
+        n = len(re.findall(r"<h3 id=", path.read_text(errors="replace")))
+    except OSError:
+        return "(glossary count unavailable)"
+    return str(n) if n else "(glossary count unavailable)"
+
+
+# The six structurally distinct kinds of "done" (PROTOCOLS.md § Honest-Count
+# Framework). There is no single KINDS constant in classify-proof-kind.py —
+# the buckets are built inline — so this list is the doc-side mirror, and the
+# renderer VERIFIES it against the live summary rather than asserting a
+# literal. A kind added to the classifier without being added here reports
+# drift instead of silently publishing a stale 6.
+_PROOF_KIND_KEYS = (
+    "genuine", "specified", "axiom_discharged",
+    "vacuous", "warrant_empty", "inhabitation_only",
+)
+
+
+def render_proof_kinds() -> str:
+    counts = _load_json(".proof-kind-summary.json").get("counts") or {}
+    if not counts:
+        return "(proof-kind taxonomy unavailable)"
+    missing = [k for k in _PROOF_KIND_KEYS if k not in counts]
+    if missing:
+        return f"(proof-kind taxonomy drift: {', '.join(missing)} absent)"
+    return str(len(_PROOF_KIND_KEYS))
+
+
 RENDERERS = {
     "session": render_session,
     "counts": render_counts,
@@ -375,6 +462,14 @@ RENDERERS = {
     "nolint-entries": render_nolint_entries,
     "sorrys:open-tokens": render_sorrys_open_tokens,
     "sorrys:permanent": render_sorrys_permanent,
+    # s890 (LEI-B A1) — the five counts the s889 audit found unrendered,
+    # plus docs-files, which QUICKSTART's "20 focused reference docs" needs.
+    "journals": render_journals,
+    "papers": render_papers,
+    "docs-mandated": render_docs_mandated,
+    "docs-files": render_docs_files,
+    "glossary-entries": render_glossary_entries,
+    "proof-kinds": render_proof_kinds,
 }
 
 # Files that may host markers. Callers used to pass explicit target lists, so
