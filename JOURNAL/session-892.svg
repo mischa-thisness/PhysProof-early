@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif,system-ui,Helvetica,Arial,sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 400, 16, "Session 892 · a control that carries no bits")
+  (40, 46, 470, 10, "fixing the defects I shipped six hours earlier")
+  (40, 78, 150, 10, "1 · CHANNEL CAPACITY")
+  (40, 100, 96, 9, "guard removed")
+  (196, 100, 40, 9, "PASS")
+  (40, 124, 96, 9, "guard present")
+  (196, 124, 40, 9, "PASS")
+  (40, 148, 232, 9, "one symbol out. H = 0 bits. no test.")
+  (40, 172, 250, 9, "a control must be able to say FAIL")
+  (330, 78, 168, 10, "2 · THREE TRIES AT ONE FIXTURE")
+  (330, 104, 148, 9, "v1 prose indented")
+  (330, 128, 148, 9, "v2 import before real")
+  (330, 152, 148, 9, "v3 both halves")
+  (500, 104, 46, 9, "0 bits")
+  (500, 128, 46, 9, "0 bits")
+  (500, 152, 46, 9, "1 bit")
+  (330, 176, 226, 9, "only the third could go red")
+  (600, 78, 150, 10, "3 · PROSE IS NOT CODE")
+  (612, 104, 200, 9, "theorem here is decidable...")
+  (612, 128, 200, 9, "import graph reasoning...")
+  (600, 152, 240, 9, "inside a comment. 18 of 74 false.")
+  (600, 176, 236, 9, "273 / 91, matching the verifier")
+  (40, 206, 690, 11, "A check that cannot fail transmits nothing, and looks exactly like one that passes.")
+  (40, 220, 560, 11, "The only way to measure the difference is to make it fail on purpose.")
+  (40, 256, 320, 11, "6 must-fixes landed · 0 theorems · 0 counts moved")
+  (400, 256, 300, 11, "self-test 87 -> 97 checks")
+  (40, 294, 430, 9, "session 892 · every fix mutation-proved · no Lean statement changed")
+-->
+<defs>
+  <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0d1420"/><stop offset="1" stop-color="#080c14"/>
+  </linearGradient>
+  <marker id="a2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6 z" fill="#6d7f96"/>
+  </marker>
+</defs>
+<rect width="900" height="300" fill="url(#g2)"/>
+
+<text x="40" y="30" font-size="16" font-style="italic" fill="#d6e2f0">Session 892 · a control that carries no bits</text>
+<text x="40" y="46" font-size="10" fill="#7d8fa6">fixing the defects I shipped six hours earlier</text>
+
+<!-- ===== 1 : the zero-capacity channel ===== -->
+<text x="40" y="78" font-size="10" font-weight="600" fill="#8fb4ff" letter-spacing="0.6">1 · CHANNEL CAPACITY</text>
+<text x="40" y="104" font-size="9" fill="#9db2cc">guard removed</text>
+<line x1="140" y1="100" x2="188" y2="100" stroke="#6d7f96" stroke-width="1.2" marker-end="url(#a2)"/>
+<text x="196" y="104" font-size="9" fill="#6fbf8e">PASS</text>
+<text x="40" y="128" font-size="9" fill="#9db2cc">guard present</text>
+<line x1="140" y1="124" x2="188" y2="124" stroke="#6d7f96" stroke-width="1.2" marker-end="url(#a2)"/>
+<text x="196" y="128" font-size="9" fill="#6fbf8e">PASS</text>
+<path d="M244,96 L252,96 L252,128 L244,128" stroke="#e0684f" stroke-width="1.2" fill="none"/>
+<text x="40" y="152" font-size="9" fill="#e0684f">one symbol out. H = 0 bits. no test.</text>
+<text x="40" y="176" font-size="9" fill="#7d8fa6">a control must be able to say FAIL</text>
+
+<!-- ===== 2 : three tries ===== -->
+<text x="330" y="78" font-size="10" font-weight="600" fill="#8fb4ff" letter-spacing="0.6">2 · THREE TRIES AT ONE FIXTURE</text>
+<circle cx="322" cy="100" r="3.5" fill="#e0684f"/><text x="330" y="104" font-size="9" fill="#9db2cc">v1 prose indented</text>
+<circle cx="322" cy="124" r="3.5" fill="#e0684f"/><text x="330" y="128" font-size="9" fill="#9db2cc">v2 import before real</text>
+<circle cx="322" cy="148" r="3.5" fill="#6fbf8e"/><text x="330" y="152" font-size="9" fill="#c2d2e4">v3 both halves</text>
+<text x="500" y="104" font-size="9" fill="#e0684f">0 bits</text>
+<text x="500" y="128" font-size="9" fill="#e0684f">0 bits</text>
+<text x="500" y="152" font-size="9" fill="#6fbf8e">1 bit</text>
+<text x="330" y="176" font-size="9" fill="#7d8fa6">only the third could go red</text>
+
+<!-- ===== 3 : prose is not code ===== -->
+<text x="600" y="78" font-size="10" font-weight="600" fill="#8fb4ff" letter-spacing="0.6">3 · PROSE IS NOT CODE</text>
+<rect x="602" y="90" width="252" height="50" rx="3" fill="#182238" stroke="#2c3d5c" stroke-dasharray="4 3"/>
+<text x="612" y="108" font-size="9" fill="#9db2cc" font-family="ui-monospace,monospace">theorem here is decidable...</text>
+<text x="612" y="132" font-size="9" fill="#9db2cc" font-family="ui-monospace,monospace">import graph reasoning...</text>
+<text x="600" y="156" font-size="9" fill="#e0684f">inside a comment. 18 of 74 false.</text>
+<text x="600" y="180" font-size="9" fill="#6fbf8e">273 / 91, matching the verifier</text>
+
+<!-- ===== caption ===== -->
+<text x="40" y="206" font-size="11" fill="#c2d2e4">A check that cannot fail transmits nothing, and looks exactly like one that passes.</text>
+<text x="40" y="220" font-size="11" fill="#c2d2e4">The only way to measure the difference is to make it fail on purpose.</text>
+
+<line x1="40" y1="240" x2="860" y2="240" stroke="#1c2740"/>
+<text x="40" y="256" font-size="11" fill="#8fb4ff">6 must-fixes landed · 0 theorems · 0 counts moved</text>
+<text x="400" y="256" font-size="11" fill="#6fbf8e">self-test 87 to 97 checks</text>
+
+<text x="40" y="294" font-size="9" font-style="italic" fill="#5d6f86">session 892 · every fix mutation-proved · no Lean statement changed</text>
+</svg>

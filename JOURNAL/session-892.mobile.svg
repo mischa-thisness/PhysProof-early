@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-sans-serif,system-ui,Helvetica,Arial,sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  scale note: in a ~360px column the factor is 360/460 = 0.78, so body 14
+  units = 10.9px effective and fine 11 units = 8.6px effective.
+  (24, 46, 132, 20, "Session 892")
+  (24, 72, 250, 14, "a control that carries no bits")
+  (24, 94, 260, 11, "fixing the defects I shipped six hours earlier")
+  (24, 140, 210, 14, "1 - CHANNEL CAPACITY")
+  (24, 176, 140, 12, "guard removed")
+  (250, 176, 60, 12, "PASS")
+  (24, 214, 140, 12, "guard present")
+  (250, 214, 60, 12, "PASS")
+  (24, 252, 340, 12, "one symbol out. H = 0 bits. no test.")
+  (24, 280, 320, 12, "a control must be able to say FAIL")
+  (24, 330, 300, 14, "2 - THREE TRIES, ONE FIXTURE")
+  (44, 366, 200, 12, "v1 prose indented")
+  (44, 402, 220, 12, "v2 import before real")
+  (44, 438, 180, 12, "v3 both halves")
+  (300, 366, 70, 12, "0 bits")
+  (300, 402, 70, 12, "0 bits")
+  (300, 438, 60, 12, "1 bit")
+  (24, 474, 300, 12, "only the third could go red")
+  (24, 524, 260, 14, "3 - PROSE IS NOT CODE")
+  (36, 562, 300, 12, "theorem here is decidable...")
+  (36, 592, 300, 12, "import graph reasoning...")
+  (24, 632, 340, 12, "inside a comment. 18 of 74 false.")
+  (24, 660, 340, 12, "273 / 91, matching the verifier")
+  (24, 712, 400, 14, "A check that cannot fail transmits")
+  (24, 732, 400, 14, "nothing, and looks exactly like one")
+  (24, 752, 400, 14, "that passes. The only way to measure")
+  (24, 772, 400, 14, "the difference is to make it fail.")
+  (24, 806, 340, 11, "s892 - 6 must-fixes, 0 theorems, 0 counts moved")
+-->
+<defs>
+  <linearGradient id="mg2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0d1420"/><stop offset="1" stop-color="#080c14"/>
+  </linearGradient>
+  <marker id="ma2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+    <path d="M0,0 L7,3.5 L0,7 z" fill="#6d7f96"/>
+  </marker>
+</defs>
+<rect width="460" height="820" fill="url(#mg2)"/>
+
+<text x="24" y="46" font-size="20" font-style="italic" fill="#d6e2f0">Session 892</text>
+<text x="24" y="72" font-size="14" fill="#c2d2e4">a control that carries no bits</text>
+<text x="24" y="94" font-size="11" fill="#7d8fa6">fixing the defects I shipped six hours earlier</text>
+<line x1="24" y1="112" x2="436" y2="112" stroke="#1c2740"/>
+
+<text x="24" y="140" font-size="14" font-weight="600" fill="#8fb4ff">1 - CHANNEL CAPACITY</text>
+<text x="24" y="176" font-size="12" fill="#9db2cc">guard removed</text>
+<line x1="170" y1="172" x2="240" y2="172" stroke="#6d7f96" stroke-width="1.6" marker-end="url(#ma2)"/>
+<text x="250" y="176" font-size="12" fill="#6fbf8e">PASS</text>
+<text x="24" y="214" font-size="12" fill="#9db2cc">guard present</text>
+<line x1="170" y1="210" x2="240" y2="210" stroke="#6d7f96" stroke-width="1.6" marker-end="url(#ma2)"/>
+<text x="250" y="214" font-size="12" fill="#6fbf8e">PASS</text>
+<path d="M312,164 L322,164 L322,214 L312,214" stroke="#e0684f" stroke-width="1.6" fill="none"/>
+<text x="24" y="252" font-size="12" fill="#e0684f">one symbol out. H = 0 bits. no test.</text>
+<text x="24" y="280" font-size="12" fill="#7d8fa6">a control must be able to say FAIL</text>
+
+<line x1="24" y1="304" x2="436" y2="304" stroke="#1c2740"/>
+<text x="24" y="330" font-size="14" font-weight="600" fill="#8fb4ff">2 - THREE TRIES, ONE FIXTURE</text>
+<circle cx="32" cy="362" r="5" fill="#e0684f"/><text x="44" y="366" font-size="12" fill="#9db2cc">v1 prose indented</text>
+<circle cx="32" cy="398" r="5" fill="#e0684f"/><text x="44" y="402" font-size="12" fill="#9db2cc">v2 import before real</text>
+<circle cx="32" cy="434" r="5" fill="#6fbf8e"/><text x="44" y="438" font-size="12" fill="#c2d2e4">v3 both halves</text>
+<text x="300" y="366" font-size="12" fill="#e0684f">0 bits</text>
+<text x="300" y="402" font-size="12" fill="#e0684f">0 bits</text>
+<text x="300" y="438" font-size="12" fill="#6fbf8e">1 bit</text>
+<text x="24" y="474" font-size="12" fill="#7d8fa6">only the third could go red</text>
+
+<line x1="24" y1="498" x2="436" y2="498" stroke="#1c2740"/>
+<text x="24" y="524" font-size="14" font-weight="600" fill="#8fb4ff">3 - PROSE IS NOT CODE</text>
+<rect x="28" y="542" width="392" height="70" rx="4" fill="#182238" stroke="#2c3d5c" stroke-dasharray="5 4"/>
+<text x="36" y="568" font-size="12" fill="#9db2cc" font-family="ui-monospace,monospace">theorem here is decidable...</text>
+<text x="36" y="598" font-size="12" fill="#9db2cc" font-family="ui-monospace,monospace">import graph reasoning...</text>
+<text x="24" y="636" font-size="12" fill="#e0684f">inside a comment. 18 of 74 false.</text>
+<text x="24" y="664" font-size="12" fill="#6fbf8e">273 / 91, matching the verifier</text>
+
+<line x1="24" y1="690" x2="436" y2="690" stroke="#1c2740"/>
+<text x="24" y="718" font-size="14" fill="#c2d2e4">A check that cannot fail transmits</text>
+<text x="24" y="738" font-size="14" fill="#c2d2e4">nothing, and looks exactly like one</text>
+<text x="24" y="758" font-size="14" fill="#c2d2e4">that passes. The only way to measure</text>
+<text x="24" y="778" font-size="14" fill="#c2d2e4">the difference is to make it fail.</text>
+
+<text x="24" y="806" font-size="11" font-style="italic" fill="#5d6f86">s892 - 6 must-fixes, 0 theorems, 0 counts moved</text>
+</svg>
