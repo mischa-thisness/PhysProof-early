@@ -12,6 +12,13 @@ relevance: Interval containment proves that correct values are accepted. Mutatio
   that WRONG values are REJECTED. Together they establish that PhysProof's validation is both
   sound (no false positives) and complete (no false negatives) for the encoded experiments.
   Inspired by CompCert's Csmith testing and seL4's refinement methodology.
+  What protects these controls is the KERNEL, not the benchmark statistic. The mutants below
+  carry proved negations (z_mass_mutant_rejected, alpha_mutant_rejected,
+  proton_unit_mutant_rejected, negative_electron_rejected), so a control that silently started
+  passing would fail to COMPILE. The aggregate could not catch it on its own and would in fact
+  move the wrong way: a broken control RAISES the published pass rate. Read the theorems, not
+  the ratio. The two rows here carrying pass:false are deliberate negative controls whose
+  failure is the instrument working, and are not among the project's honest physics misses.
 ref: DeMillo, Lipton, Sayward, "Hints on Test Data Selection" (1978)
 integrity: 100
 findings: 0
