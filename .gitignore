@@ -216,6 +216,18 @@ docs/papers/*.pdf
 .s[0-9][0-9][0-9]-fullbuild*.log
 .s[0-9][0-9][0-9]-loopstart.log
 .s[0-9][0-9][0-9]-resume.log
+# s891: the three patterns above were written for the suffixes that existed at
+# s820 and have been outrun -- `-build`, `-end`, `-start`, `-session`, and a
+# letter-suffixed session id (.s850b-build.log). Six of them were sitting in
+# `git status` doing precisely what the note above says this block exists to
+# prevent: burying the one list that surfaces orphaned work. Generalized rather
+# than enumerated, so the next suffix does not need a fourth line.
+#
+# Deliberately narrow enough to miss the two logs that must stay visible:
+# `.session-loop-stops.log` (tracked; the loop audit trail) and
+# `.session-run.log` -- neither has three digits after `.s`. Verified by
+# matching the pattern against the live directory before committing.
+.s[0-9][0-9][0-9]*-*.log
 .envcheck-cache-test.*
 # Proof Atlas offline render harness output (tests/atlas-render.mjs)
 .atlas-render-out/
