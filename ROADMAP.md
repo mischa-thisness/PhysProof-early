@@ -4,7 +4,7 @@ Forward-looking view. For session-by-session state, see [`CLAUDE.md`](CLAUDE.md)
 
 ---
 
-## Current state (session <!-- AUTO-STATE:session -->891<!-- /AUTO-STATE:session -->)
+## Current state (session <!-- AUTO-STATE:session -->892<!-- /AUTO-STATE:session -->)
 
 Counts below are AUTO-STATE markers refilled by `scripts/update-doc-state.py`;
 they track the live source-of-truth files rather than a snapshot. This block

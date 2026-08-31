@@ -283,7 +283,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-30T18:46:43-06:00 -->
+<!-- Last updated: 2026-08-30T19:09:15-06:00 -->
 
 ## Current Project State
 
@@ -316,15 +316,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       891 sessions
+       892 sessions
 
 ### Next Priority
-1. **`prop-2026-08-30-001` needs Mischa's per-item pass, and A5 needs two
-   amendments before anyone applies anything.**
-   - *The template is ungrammatical.* It requires the `/-!` above the imports in
-     403 of 405 files, and Lean forbids a command before `import`. The only
-     legal placement is immediately after the last import.
-   - *The move destroys the dashboard's node bodies, and A5's risk list points
-     at the wrong consumers.* A5 names `enrich-references.py` and
-     `apply-paper-links.py` as the inserters to re-test; both are **fine** —
+1. **The ~22 remaining must-fixes**, highest first: `check-insider-density`'s
+   `EW-`/ELECTROWEAK collision and external-paper `bucket_code` matches (both
+   produce wholly-false rows a reader would trip over immediately), then the
+   six `check-module-header` rules surviving mutation — starting with
+   `crosscheck()`, which `self_test()` never calls at all and whose output the
+   report presents as a deliverable.
+2. **The `lei_lib` blank-line decision.** The density baseline is measured
+   invariant; the line-based consumers are not. Measure those, then fix the
 - …(truncated — see latest journal)

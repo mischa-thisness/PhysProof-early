@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-30T18:45:45.139459",
+  "generated": "2026-08-30T19:08:17.079942",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -37671,6 +37671,54 @@
       "session": 891,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**A check that cannot fail transmits nothing.** The session's shape is one",
+      "session": 892,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The most instructive mutation crashed.** Neutralizing `empty-body` does not",
+      "session": 892,
+      "heading": "What worked",
+      "sorry_refs": [
+        "empty-body"
+      ]
+    },
+    {
+      "description": "**A retraction that only reaches the journal has not reached the reader.** I",
+      "session": 892,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The bug was one layer down, and the control was pinning it there.**",
+      "session": 892,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`zero_capacity_control`** \u2014 reusable, and it sharpens the existing mutation",
+      "session": 892,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "zero_capacity_control"
+      ]
+    },
+    {
+      "description": "**A control and the thing it controls are the same kind of object.** The",
+      "session": 892,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What surprised me.** The oracle in `check-insider-density` is a *good*",
+      "session": 892,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "check-insider-density"
+      ]
     }
   ],
   "successful_strategies": [
@@ -41730,6 +41778,36 @@
       "type": "discovery",
       "context": "lei-b-verification",
       "description": "Adversarial verification returned 3x SHIP_WITH_FIXES, 51 live findings spot-checked, 32 must-fixes, 31 false positives, 20 overclaims -- and none of the three scripts was clean, which is the house pattern for every detector this project has audited that way. The sharpest catch is a FOURTH bug class "
+    },
+    {
+      "type": "strategy",
+      "context": "session_892",
+      "description": "session 892: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "vacuous-gate",
+      "description": "The s891 fix confirmed by the real pipeline, not a mutant. .sorry-db's meta.vacuous_count -- the baseline of end-session's vacuous-regression gate -- survived a genuine close-out plus a fresh session scan and now reads {'vacuous_count': 0} at the start of s892. Before the fix it read None after ever"
+    },
+    {
+      "type": "strategy",
+      "context": "892",
+      "description": "Objective s892: fix the defects I shipped, not the wall. The ranked #1 offers horizontalLift_unique for the SIXTH consecutive session against s887's measured target_hit_rate of 0.0 over 100 tracked sessions -- declined again on that warrant. The better claim on this session is that I shipped three r"
+    },
+    {
+      "type": "pattern",
+      "context": "mutation-standard",
+      "description": "Must-fixes 1-3 landed, and the fixture took three attempts to stop being decoration. The comment-span fix reproduces the verifier's independently re-derived rollup EXACTLY -- PRESENT_LATE 278 to 273, PRESENT_PARTIAL 86 to 91 -- and every file it named now reads the true declaration line. The instruc"
+    },
+    {
+      "type": "discovery",
+      "context": "lei_lib-blank-line",
+      "description": "The bug was one layer down, and the control was pinning it there. Must-fix 4 said check-insider-density erases blank lines inside comment blocks, merging paragraph 2 into the first sentence and inflating the rule that carries 755 of 1156 violations. It reproduces exactly -- and the defect is in the "
+    },
+    {
+      "type": "discovery",
+      "context": "gate-with-constant-input",
+      "description": "Two more from the verification list, and the second is the same shape as the dead vacuous gate I fixed hours ago. lift-module-header's --file mode hardcoded its errors list to empty, so a read failure produced a skip that --gate could never see: a gate whose input is constant. Directory mode populat"
     }
   ],
   "effectiveness": [
@@ -47063,10 +47141,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5144,
+    "journal_insights": 5151,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 42,
+    "activity_events": 48,
     "effectiveness_scored": 348
   },
   "by_module": {
