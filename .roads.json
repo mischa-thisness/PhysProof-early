@@ -163,6 +163,14 @@
           "notes": "Appended to SecondOrderTransport.lean. dysonSecond_add_rev: d/dt (INT_0^t A)^2 = A(t)P(t) + P(t)A(t) -- the product rule keeps BOTH orders, which is precisely why forward + reversed is the exact square; integrating gives P(T)^2. crossSum_decomp: the ordered pairs sum over the composite's four edges (L,U,R,B) equals [R,B] - R^2 - B^2 + [U+B,R] + (L+R)(U+B) + (L+R)R + (U+B)B, where lambda = L+R and mu = U+B are TRANSVERSE DIFFERENCES that s877 bounds by O(S*T) rather than by a side, so the last four terms are third order. secondOrder_model_collapses puts the two together: (R^2+B^2) + crossSum = [R,B] + (third-order terms). With R ~ -T*A2 and B ~ -S*A1 that bracket is S*T*[A2,A1] = -S*T*[A1,A2], the commutator half of F. 3 theorems, 0 sorry, all assert_pure_kernel. What remains for U6b-general-c1 is purely analytic: instantiate at the four PlanarConnectionC1 edges and bound the four transverse-difference terms, with U4's firstOrderTerm_extraction supplying the derivative half."
         },
         {
+          "id": "U6b-v-opposite-edge-pairing",
+          "what": "The last analytic gap between U6b's landed identities and the assembly. dysonSecond_add_rev pairs an edge with ITSELF reversed and is exact; a rectangle pairs OPPOSITE edges, whose coefficients are the same component at two values of the transverse coordinate. So the missing brick is how far the Dyson term moves when its coefficient moves.",
+          "verify": "lake build; assert_pure_kernel; the opposite-edge pairing stated in the form the rectangle consumes (norm_dysonPair_sub_sq_le)",
+          "status": "landed",
+          "landed_session": 898,
+          "notes": "Appended to SecondOrderTransport.lean. norm_primitive_sub_le (the primitive is D*t-Lipschitz in its coefficient) + norm_dysonSecond_sub_le (||dysonSecond A T - dysonSecond A' T|| <= (C+C')*D*T^2, by splitting A*P - A'*P' = (A-A')*P + A'*(P-P')) + norm_dysonPair_sub_sq_le (||dysonSecondRev A T + dysonSecond A' T - (INT A)^2|| <= (C+C')*D*T^2 -- the exact self-pairing plus the Lipschitz discrepancy, which is the form the rectangle needs, with D a TRANSVERSE DIFFERENCE and therefore O(S) or O(T) under a Lipschitz connection, making the whole discrepancy third order). 3 theorems, 0 sorry, all assert_pure_kernel."
+        },
+        {
           "id": "U6b-general-c1",
           "what": "The identification for a GENERAL C1 planar connection — the road's actual target claim, where F carries its derivative half. Stated in-tree as def GeneralC1Identification (HolonomyIdentification.lean §7): no proof, no sorry, the s888 idiom. Route: U6b-i's second-order edge expansion + U3's exact four-factor expansion + U4's derivative extraction.",
           "verify": "assert_pure_kernel on a theorem whose statement is GeneralC1Identification instantiated; the sinShear witness (derivative half nonzero, commutator half identically zero) instantiates it non-vacuously",

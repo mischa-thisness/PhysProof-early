@@ -392,6 +392,126 @@ theorem secondOrder_model_collapses (L U R B : 𝔸) :
         + (⁅U + B, R⁆ + (L + R) * (U + B) + (L + R) * R + (U + B) * B) := by
   rw [crossSum_decomp]; abel
 
+/-! ## Pairing OPPOSITE edges
+
+`dysonSecond_add_rev` pairs an edge with *itself* traversed backwards, and
+it is exact. A rectangle does something slightly different: it pairs the
+**bottom** edge with the **top** one, whose coefficients are
+`A₁(·,0)` and `A₁(·,T)` — the same component at two values of the
+transverse coordinate, not the same function. The gap between the exact
+pairing and the one a rectangle actually has is therefore controlled by
+how much the Dyson term moves when its coefficient moves, and that is the
+last analytic brick between the landed identities and the assembly. -/
+
+/-- **The primitive is Lipschitz in its coefficient**: `‖∫₀ᵗ A − ∫₀ᵗ A'‖ ≤ D·t`
+when `‖A u − A' u‖ ≤ D` on the window. -/
+theorem norm_primitive_sub_le {A A' : ℝ → 𝔸} {D T : ℝ} (hT : 0 ≤ T)
+    (hA : Continuous A) (hA' : Continuous A')
+    (hD : ∀ u, ‖A u - A' u‖ ≤ D) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
+    ‖(∫ u in (0 : ℝ)..t, A u) - ∫ u in (0 : ℝ)..t, A' u‖ ≤ D * T := by
+  rw [← intervalIntegral.integral_sub (hA.intervalIntegrable 0 t)
+    (hA'.intervalIntegrable 0 t)]
+  have h := intervalIntegral.norm_integral_le_of_norm_le_const
+    (f := fun u => A u - A' u) (a := (0 : ℝ)) (b := t)
+    (fun u _ => hD u)
+  rw [sub_zero, abs_of_nonneg ht.1] at h
+  exact h.trans (mul_le_mul_of_nonneg_left ht.2 ((norm_nonneg _).trans (hD 0)))
+
+/-- **The Dyson term is Lipschitz in its coefficient.**
+
+    ‖dysonSecond A T − dysonSecond A' T‖ ≤ (C + C')·D·T²
+
+where `C, C'` bound the two coefficients and `D` bounds their pointwise
+difference. Split `A·P − A'·P' = (A − A')·P + A'·(P − P')`: the first factor
+of each product is small, the second is `O(T)`, and the outer integral adds
+one more `T`.
+
+This is what pairs the two *opposite* edges of a rectangle: their
+coefficients are the same component at two values of the transverse
+coordinate, so `D` is a transverse difference — `O(T)` or `O(S)` under a
+Lipschitz connection — and the whole discrepancy is third order. -/
+theorem norm_dysonSecond_sub_le {A A' : ℝ → 𝔸} {C C' D T : ℝ} (hT : 0 ≤ T)
+    (hA : Continuous A) (hA' : Continuous A')
+    (hC : ∀ t, ‖A t‖ ≤ C) (hC' : ∀ t, ‖A' t‖ ≤ C')
+    (hD : ∀ t, ‖A t - A' t‖ ≤ D) :
+    ‖dysonSecond A T - dysonSecond A' T‖ ≤ (C + C') * D * T ^ 2 := by
+  have hCnn : 0 ≤ C := (norm_nonneg _).trans (hC 0)
+  have hC'nn : 0 ≤ C' := (norm_nonneg _).trans (hC' 0)
+  have hDnn : 0 ≤ D := (norm_nonneg _).trans (hD 0)
+  have hPc : Continuous (fun t : ℝ => ∫ u in (0 : ℝ)..t, A u) :=
+    intervalIntegral.continuous_primitive (fun a b => hA.intervalIntegrable a b) 0
+  have hP'c : Continuous (fun t : ℝ => ∫ u in (0 : ℝ)..t, A' u) :=
+    intervalIntegral.continuous_primitive (fun a b => hA'.intervalIntegrable a b) 0
+  have hsplit : dysonSecond A T - dysonSecond A' T
+      = ∫ t in (0 : ℝ)..T,
+          (A t * (∫ u in (0 : ℝ)..t, A u)
+            - A' t * (∫ u in (0 : ℝ)..t, A' u)) :=
+    (intervalIntegral.integral_sub ((hA.mul hPc).intervalIntegrable 0 T)
+      ((hA'.mul hP'c).intervalIntegrable 0 T)).symm
+  have hpt : ∀ t ∈ Set.uIoc (0 : ℝ) T,
+      ‖A t * (∫ u in (0 : ℝ)..t, A u) - A' t * (∫ u in (0 : ℝ)..t, A' u)‖
+        ≤ (C + C') * D * T := by
+    intro t ht
+    have htIcc : t ∈ Icc (0 : ℝ) T := by
+      rw [Set.uIoc_of_le hT] at ht; exact ⟨ht.1.le, ht.2⟩
+    have hfac : A t * (∫ u in (0 : ℝ)..t, A u) - A' t * (∫ u in (0 : ℝ)..t, A' u)
+        = (A t - A' t) * (∫ u in (0 : ℝ)..t, A u)
+          + A' t * ((∫ u in (0 : ℝ)..t, A u) - ∫ u in (0 : ℝ)..t, A' u) := by
+      noncomm_ring
+    have hPb : ‖∫ u in (0 : ℝ)..t, A u‖ ≤ C * T := by
+      have h := intervalIntegral.norm_integral_le_of_norm_le_const
+        (f := A) (a := (0 : ℝ)) (b := t) (fun u _ => hC u)
+      rw [sub_zero, abs_of_nonneg htIcc.1] at h
+      exact h.trans (mul_le_mul_of_nonneg_left htIcc.2 hCnn)
+    have hPd : ‖(∫ u in (0 : ℝ)..t, A u) - ∫ u in (0 : ℝ)..t, A' u‖ ≤ D * T :=
+      norm_primitive_sub_le hT hA hA' hD htIcc
+    rw [hfac]
+    calc ‖(A t - A' t) * (∫ u in (0 : ℝ)..t, A u)
+            + A' t * ((∫ u in (0 : ℝ)..t, A u) - ∫ u in (0 : ℝ)..t, A' u)‖
+        ≤ ‖(A t - A' t) * (∫ u in (0 : ℝ)..t, A u)‖
+          + ‖A' t * ((∫ u in (0 : ℝ)..t, A u) - ∫ u in (0 : ℝ)..t, A' u)‖ :=
+          norm_add_le _ _
+      _ ≤ D * (C * T) + C' * (D * T) := by
+          gcongr
+          · exact (norm_mul_le _ _).trans
+              (mul_le_mul (hD t) hPb (norm_nonneg _) hDnn)
+          · exact (norm_mul_le _ _).trans
+              (mul_le_mul (hC' t) hPd (norm_nonneg _) hC'nn)
+      _ = (C + C') * D * T := by ring
+  rw [hsplit]
+  have h := intervalIntegral.norm_integral_le_of_norm_le_const hpt
+  rw [sub_zero, abs_of_nonneg hT] at h
+  exact h.trans (le_of_eq (by ring))
+
+/-- **The opposite-edge pairing.** For two coefficients differing by at most
+`D` pointwise,
+
+    ‖dysonSecondRev A T + dysonSecond A' T − (∫₀ᵀ A)²‖ ≤ (C + C')·D·T²
+
+— the exact self-pairing of `dysonSecond_add_rev` plus the Lipschitz
+discrepancy. This is the form the rectangle needs: `A` is one edge's
+coefficient, `A'` the opposite edge's, and `D` is the transverse difference
+between them. -/
+theorem norm_dysonPair_sub_sq_le {A A' : ℝ → 𝔸} {C C' D T : ℝ} (hT : 0 ≤ T)
+    (hA : Continuous A) (hA' : Continuous A')
+    (hC : ∀ t, ‖A t‖ ≤ C) (hC' : ∀ t, ‖A' t‖ ≤ C')
+    (hD : ∀ t, ‖A t - A' t‖ ≤ D) :
+    ‖dysonSecondRev A T + dysonSecond A' T
+        - (∫ t in (0 : ℝ)..T, A t) * (∫ t in (0 : ℝ)..T, A t)‖
+      ≤ (C + C') * D * T ^ 2 := by
+  have hsum := dysonSecond_add_rev hA T
+  have hkey : dysonSecondRev A T + dysonSecond A' T
+      - (∫ t in (0 : ℝ)..T, A t) * (∫ t in (0 : ℝ)..T, A t)
+      = dysonSecond A' T - dysonSecond A T := by
+    rw [← hsum]; abel
+  rw [hkey]
+  have := norm_dysonSecond_sub_le (A := A') (A' := A) hT hA' hA hC' hC
+    (fun t => by
+      have h := hD t
+      rw [← norm_neg, neg_sub] at h
+      exact h)
+  exact this.trans (le_of_eq (by ring))
+
 -- Type-check verification (Core Principle 6)
 #check @dysonSecond
 #check @dysonSecond_const
@@ -404,6 +524,9 @@ theorem secondOrder_model_collapses (L U R B : 𝔸) :
 #check @dysonSecond_add_rev
 #check @crossSum_decomp
 #check @secondOrder_model_collapses
+#check @norm_primitive_sub_le
+#check @norm_dysonSecond_sub_le
+#check @norm_dysonPair_sub_sq_le
 
 -- Inline probe (Core Principle 6): at the zero window the Dyson term
 -- vanishes, so the second-order statement degenerates to `‖1 − 1‖ ≤ 0`.
@@ -426,6 +549,9 @@ assert_no_sorry dysonSecond_eq_rev_const
 assert_no_sorry dysonSecond_add_rev
 assert_no_sorry crossSum_decomp
 assert_no_sorry secondOrder_model_collapses
+assert_no_sorry norm_primitive_sub_le
+assert_no_sorry norm_dysonSecond_sub_le
+assert_no_sorry norm_dysonPair_sub_sq_le
 end PhysProof.UnitaryBundleLift
 -- ============================================================
 
@@ -442,5 +568,8 @@ assert_pure_kernel dysonSecond_eq_rev_const
 assert_pure_kernel dysonSecond_add_rev
 assert_pure_kernel crossSum_decomp
 assert_pure_kernel secondOrder_model_collapses
+assert_pure_kernel norm_primitive_sub_le
+assert_pure_kernel norm_dysonSecond_sub_le
+assert_pure_kernel norm_dysonPair_sub_sq_le
 end PhysProof.UnitaryBundleLift
 -- ============================================================
