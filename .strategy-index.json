@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-30T19:26:34.742037",
+  "generated": "2026-08-30T20:58:09.190856",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -37769,6 +37769,100 @@
       "sorry_refs": [
         "driverless_session"
       ]
+    },
+    {
+      "description": "**Worked: measuring the thing before deciding whether to touch it.** The",
+      "session": 894,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: letting an oracle do its job.** s892 refused to weaken the",
+      "session": 894,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work, three times, same shape.** A cross-file coupling guard I wrote",
+      "session": 894,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work: a probe run from the wrong place.** To reproduce the reported",
+      "session": 894,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Nearly shipped: a regression, caught by counting.** The re-export that fixes",
+      "session": 894,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**AN ERASURE FILED AS AN ERROR.** This is the session's shape and it has a",
+      "session": 894,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A COUPLING GUARD ANCHORS ON THE CODE CONSTRUCT, NOT THE NAME.** Two scripts",
+      "session": 894,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A SCAN MUST ASSERT IT FOUND SOMETHING.** The new glossary-completeness check",
+      "session": 894,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**MEASURE THE WIDENING IN BOTH DIRECTIONS.** Letting a colon count as a sentence",
+      "session": 894,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "An erasure filed as an error hides whatever is behind it \u2014 a failure reason naming the instrument's own state must never share a bucket with one naming the subject's, because the mixed bucket gets tri",
+      "session": 894,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "A cross-file coupling guard must match the code construct, never the bare shared name, because the bare name also appears in the comment written beside the guard to explain why it exists.",
+      "session": 894,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "A scan-based check must additionally assert that its scan found something, or a drifted regex makes it pass vacuously while reporting full compliance over an empty population.",
+      "session": 894,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "A mutant must be checked for what it actually evaluates to before its result is believed \u2014 `EXPANSIONS = {} or {...}` returns the original dict, and a mutation that does not mutate makes a sound contr",
+      "session": 894,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "EXPANSIONS = {} or {...}"
+      ]
+    },
+    {
+      "description": "A fixture must reproduce the real geometry of the defect, not merely its vocabulary: the `i.e.` control put the session id before the abbreviation, where the row fires either way, and the live finding",
+      "session": 894,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "i.e."
+      ]
+    },
+    {
+      "description": "*behind* the HTML generated from it, so the generator is no longer idempotent",
+      "session": 894,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -41883,6 +41977,66 @@
       "type": "pattern",
       "context": "window-spans-the-repair",
       "description": "A second counting artifact of the same shape as the meta-review one, found while closing the stuck-log item. The briefing's cross-session digest reports journal_quality x35 and driverless_session x21 as current recurring signals. journal_quality was fixed at s713 by adding a dedup stamp; the digest'"
+    },
+    {
+      "type": "strategy",
+      "context": "session_894",
+      "description": "session 894: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_894",
+      "description": "Objective: DECLINE the ranked #1 horizontalLift_unique for the 8th consecutive session (s887 measured target_hit_rate=0.0 over 100 tracked sessions, both extractors verified; s887-s893 each declined with that warrant). Working the durable queue instead: LEI-B must-fixes (insider-density external-pap"
+    },
+    {
+      "type": "discovery",
+      "context": "check-insider-density",
+      "description": "check-insider-density's bucket_code was a SHAPE pattern in a file whose own philosophy is curation. It flagged D1a/D2a in CommonModel.lean as internal jargon -- they are the Common Model of Cognition's own assumption labels, quoted from Steine-Hanson et al. (2018). Measured the whole tree: 15 shape-"
+    },
+    {
+      "type": "discovery",
+      "context": "check-module-header",
+      "description": "Four check-module-header rules were decoration and one of them is why A5 is blocked. template_literal_ok = 0 is the IMPOSSIBLE-AS-WRITTEN row -- the finding that a Lean /-! cannot precede an import, quoted in three sessions of journals -- and nothing certified it: across all ten fixtures the rule wa"
+    },
+    {
+      "type": "strategy",
+      "context": "session_894",
+      "description": "session 894: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "driverless_session",
+      "description": "ANSWERED the 21 abandoned briefings: no work was lost. 21 of 23 flagged sessions wrote a real journal and authored commits -- they were LATE, not abandoned. s819 orphaned 93 lines and s820 rescued them. s827 is the one session with no commits at all, and s826's own journal says why: a warm start min"
+    },
+    {
+      "type": "pattern",
+      "context": "coupling_guard_anchors_on_the_assignment",
+      "description": "A cross-file coupling guard I wrote passed on my own comment. The two scripts are joined only by a sentinel filename, so I added a check that the other script still names it -- and grepped the bare string, which appears in the comment three lines above the code. Renaming the variable's value left th"
+    },
+    {
+      "type": "pattern",
+      "context": "oracle_forces_the_shared_repair",
+      "description": "An oracle across two instruments did the job it exists for. check-insider-density asserts its segmentation reproduces lei_lib's blob EXACTLY. Fixing lei_lib alone turned that control red on three real files -- which is precisely why s892 refused to weaken it and left the fix reverted. The red was no"
+    },
+    {
+      "type": "discovery",
+      "context": "check-insider-density",
+      "description": "Widening a sentence splitter needs BOTH directions measured. Letting a colon count as a terminator cleared 15 rows -- and NINE were TRUE positives, because a colon label plus a backticked identifier is one clause, not two sentences. Restricted to real terminators it clears 8, all read at source, all"
+    },
+    {
+      "type": "discovery",
+      "context": "papers-render-audit",
+      "description": "A9 ANSWERED, and the answer inverts the package's framing. Of the 25 surface-3 render failures, 20 were the HARNESS: all 25 sit at node indices 0-22 of 235, the first file populates cleanly now in 900ms against a 15s budget, and HTML sizes are indistinguishable between failing and passing. Re-audite"
+    },
+    {
+      "type": "pattern",
+      "context": "record_the_error_not_the_verdict",
+      "description": "A reason string you cannot act on is worse than no check. populateKv caught its exception and returned a bare false, so every failure surfaced as the single token kv_populate_failed -- carried for three sessions as though it named 21 broken papers. One line recording wrangler's own stderr would have"
+    },
+    {
+      "type": "pattern",
+      "context": "a_scan_must_assert_it_found_something",
+      "description": "A source-scanning check can pass by finding nothing. My glossary-completeness check enumerates every skip code the file emits and requires each to have an explanation -- but if the regex drifts from the call shape it finds zero codes and passes vacuously. So it ships with a second assertion that the"
     }
   ],
   "effectiveness": [
@@ -47216,10 +47370,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5158,
+    "journal_insights": 5173,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 53,
+    "activity_events": 65,
     "effectiveness_scored": 348
   },
   "by_module": {

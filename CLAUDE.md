@@ -283,7 +283,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-30T19:27:32-06:00 -->
+<!-- Last updated: 2026-08-30T20:59:06-06:00 -->
 
 ## Current Project State
 
@@ -316,15 +316,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       893 sessions
+       894 sessions
 
 ### Next Priority
-1. **The ~13 remaining must-fixes**, notably `check-insider-density`'s
-   external-paper `bucket_code` matches (`d1a`, `d2a` are the Common Model of
-   Cognition's own assumption labels, quoted from Steine-Hanson et al.) and the
-   remaining `check-module-header` rules that survive mutation.
-2. **The `lei_lib` blank-line decision.** Density baseline measured invariant;
-   the line-based consumers are not. Measure those first.
-3. **Papers render-audit (A9)** — untouched, starts from zero, and its package
-   vocabulary appears nowhere in the tree.
+1. **Take a Lean seat.** Seven consecutive sessions with zero statements
+   touched. The instrument layer is genuinely productive and it is also the only
+   thing being produced. `road-003 U4b` still says "split further when picked
+   up" and nobody has picked it up to split it — that remains the cheapest way
+   back onto the mathematics.
+2. **The `<`-in-math class.** 33 instances across 16 files, at least one
+   deliberate. The rule that separates an unescaped comparison operator from
+   intentional `\text{<code>…</code>}` markup is a small piece of real work and
 - …(truncated — see latest journal)
