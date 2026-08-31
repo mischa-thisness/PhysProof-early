@@ -296,6 +296,16 @@ def lean_blocks(text: str) -> Dict:
     lines = (text or "").split("\n")
     for idx, line in enumerate(lines):
         i, n = 0, len(line)
+        # s894: the same empty-line hole as `lei_lib.lean_prose_regions`, fixed
+        # in BOTH places in one commit. This function's segmentation is pinned
+        # to lei_lib's docstring blob by the oracle in `self_test`, so a fix in
+        # only one turns that control red on three real files — which is why
+        # s892 measured the blast radius and left it reverted rather than
+        # weakening the oracle. The oracle is doing its job: it forced the
+        # repair to the shared library, where every LEI consumer gets it.
+        if n == 0 and depth > 0 and cur is not None:
+            cur["segments"].append("")
+            continue
         while i < n:
             if depth == 0:
                 j = line.find("/-", i)
@@ -1372,6 +1382,32 @@ def self_test() -> int:
           "POS sent.lean: the SHOUTED `SESSION 211` form must be caught")
     check(12 not in by_line,
           "NEG sent.lean: the SAME id named twice is one id, not two")
+
+    # s894: the blank-line control. FX_LEAN_SENTENCE's first docstring DOES
+    # carry a truly-empty line, but it passed through `SENT_END_RE` (the second
+    # paragraph opens `The`, an uppercase letter its lookahead accepts), so
+    # `PARA_RE` was never the reason and the paragraph split was untested — the
+    # verifier's "passes for the wrong reason". This shape denies SENT_END_RE
+    # the rescue: paragraph two opens with a backticked LOWERCASE identifier,
+    # exactly the live form at MatrixHorizontalLift.lean:1949. With the blank
+    # line erased the first sentence swallows paragraph two and the id is
+    # flagged; with it preserved, PARA_RE splits first and it is not.
+    para = analyze_lean(
+        "/-- **The witness exists, with a speed bound.**\n"
+        "\n"
+        "    `exists_restSchedule` (s863) plus the transport law gives it. -/\n"
+        "theorem t : True := trivial\n", "fx/para.lean")
+    check(para["violations"] == [],
+          "NEG para.lean: an id in the second paragraph must not read as the "
+          "first sentence when SENT_END_RE cannot split (backticked lowercase "
+          "opener) — this is the control for the blank-line preservation in "
+          "lean_blocks AND lei_lib.lean_prose_regions")
+    # And pin the SHARED library directly, since lei_lib has no self-test of
+    # its own and this is the only consumer suite that can reach it.
+    _para_blob = L.lean_prose_regions("/-- **T.**\n\nbody s498\n-/")["docstring"]
+    check("\n\n" in _para_blob,
+          "CONTROL lei_lib: lean_prose_regions must preserve a truly-empty "
+          "line inside a comment; got %r" % _para_blob)
 
     # ---- UI strings -------------------------------------------------------
     j = analyze_js(FX_JS_BAD, "fx/bad.js")

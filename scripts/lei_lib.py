@@ -155,6 +155,32 @@ def lean_prose_regions(text: str) -> Dict:
     for idx, line in enumerate(lines):
         i = 0
         n = len(line)
+        # s894 (LEI-B verification must-fix, repaired at the SHARED library
+        # rather than at one consumer). A TRULY EMPTY line inside an open
+        # comment never enters the walk below — `n == 0`, so the `while i < n`
+        # body does not run even once — so it contributed no segment and the
+        # `"\n".join(...)` at the bottom erased every paragraph break. The
+        # commonest docstring form in this corpus is
+        # `/-- **Bold title.**\n\n<paragraph> -/`, so the break that mattered
+        # most was the one always lost: it made `first_sentence`'s `PARA_RE`
+        # split dead in `check-insider-density`, which is where the bug was
+        # first seen. Indenting the blank line by one space restored it, which
+        # is why every fixture that used an indented blank passed.
+        #
+        # MEASURED before shipping, over all 405 files, both directions:
+        # every SCALAR this function returns is invariant —
+        # `first_moduledoc_line` 0 changes, `dashboard_body_line` 0,
+        # `first_exposition_line` 0, `n_lines` 0, `block_kinds` 0 — because
+        # they are computed from line indices and the depth machine, neither of
+        # which this branch touches. Only the four text blobs change
+        # (docstring 350 files, moduledoc 283, block 361, linecomment 0), and
+        # the docstring WORD count is bit-identical at 445,736, so no density
+        # figure moves. `lift-module-header.py`'s `header_zone_has_moduledoc`
+        # scans raw lines and never calls this function, so it is immune by
+        # construction. That is the s892 open question, answered.
+        if n == 0 and depth > 0 and region:
+            out[region].append("")
+            continue
         # walk the line character-wise to find comment openers/closers
         while i < n:
             if depth == 0:

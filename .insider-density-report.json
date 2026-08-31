@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-30T19:47:51",
+  "generated": "2026-08-30T20:05:48",
   "script": "scripts/check-insider-density.py",
   "report_only": true,
   "policy": {
@@ -315,15 +315,15 @@
     }
   },
   "totals": {
-    "violations": 1152,
+    "violations": 1133,
     "by_rule": {
-      "id_in_first_sentence": 752,
+      "id_in_first_sentence": 733,
       "over_one_id": 336,
       "id_in_ui_string": 36,
       "id_in_glossary_body": 28
     },
     "by_driver": {
-      "hard_id_only": 962,
+      "hard_id_only": 943,
       "acronym_only": 107,
       "mixed": 83
     },
@@ -628,7 +628,7 @@
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
       "docstrings": 25,
-      "violations": 17,
+      "violations": 16,
       "all_prose_tokens": 53,
       "all_prose_words": 3326,
       "all_prose_per_1000": 15.935,
@@ -722,12 +722,8 @@
       "violations": 28
     },
     {
-      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "violations": 25
-    },
-    {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "violations": 25
+      "violations": 24
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
@@ -742,8 +738,8 @@
       "violations": 18
     },
     {
-      "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "violations": 17
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "violations": 18
     },
     {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
@@ -755,6 +751,10 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "violations": 16
+    },
+    {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
       "violations": 16
     },
     {
@@ -949,7 +949,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL Gaussian characteristic function \u2014 closed session 347 iter 4."
+      "excerpt": "**UNCONDITIONAL Gaussian characteristic function \u2014 closed session 347 iter 4.**"
     },
     {
       "surface": "lean_docstring",
@@ -1700,19 +1700,17 @@
       "rule": "id_in_first_sentence",
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
       "line": 465,
-      "count": 2,
+      "count": 1,
       "ids": [
-        "s753",
         "s754"
       ],
       "tokens": [
-        "s753",
         "s754"
       ],
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**The density law, upgraded from test symbols to a measure identity** (s754): `\u03bc^B_{\u221aS x} = \u03bc^B_x.withDensity (1 \u2212 t\u00b2)`. s753 proved the law against `C_c` test\u2026"
+      "excerpt": "**The density law, upgraded from test symbols to a measure identity** (s754): `\u03bc^B_{\u221aS x} = \u03bc^B_x.withDensity (1 \u2212 t\u00b2)`."
     },
     {
       "surface": "lean_docstring",
@@ -2407,7 +2405,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Weak-operator-grade uniqueness \u2014 the Stage-4 R-road, CLOSED (s781)."
+      "excerpt": "**Weak-operator-grade uniqueness \u2014 the Stage-4 R-road, CLOSED (s781).**"
     },
     {
       "surface": "lean_docstring",
@@ -2672,7 +2670,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Helper 2 (s448): summability of the Taylor-remainder bound series."
+      "excerpt": "**Helper 2 (s448): summability of the Taylor-remainder bound series.**"
     },
     {
       "surface": "lean_docstring",
@@ -2894,7 +2892,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**The k-th iterated-derivative function at `t = 0` is the orbit's k-th sequence value** (s452). `o.kthExpOrbit k 0 = o.seq k`."
+      "excerpt": "**The k-th iterated-derivative function at `t = 0` is the orbit's k-th sequence value** (s452)."
     },
     {
       "surface": "lean_docstring",
@@ -3234,7 +3232,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**The candidate `U(t)` sends the zero analytic vector to zero** (s476, ST-A3, Nelson Step 4 scaffolding). `candidateU t h0 = 0` for any witness `h0 :"
+      "excerpt": "**The candidate `U(t)` sends the zero analytic vector to zero** (s476, ST-A3, Nelson Step 4 scaffolding)."
     },
     {
       "surface": "lean_docstring",
@@ -3508,7 +3506,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Every analytic vector lies in some uniform-radius vector set** (s498, ST-A3, Nelson Step 4 scaffolding). analyticVectorSet T \u2286 \u22c3 R > 0, uniformAnalyticVector\u2026"
+      "excerpt": "**Every analytic vector lies in some uniform-radius vector set** (s498, ST-A3, Nelson Step 4 scaffolding)."
     },
     {
       "surface": "lean_docstring",
@@ -3661,7 +3659,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**The union of uniform-radius vector sets is contained in `analyticVectorSet`** (s498, ST-A3, Nelson Step 4 scaffolding). \u22c3 R > 0, uniformAnalyticVectorSet T R\u2026"
+      "excerpt": "**The union of uniform-radius vector sets is contained in `analyticVectorSet`** (s498, ST-A3, Nelson Step 4 scaffolding)."
     },
     {
       "surface": "lean_docstring",
@@ -3678,7 +3676,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**`analyticVectorSet` equals the union of uniform-radius vector sets** (s498, ST-A3, Nelson Step 4 scaffolding). analyticVectorSet T = \u22c3 R > 0, uniformAnalytic\u2026"
+      "excerpt": "**`analyticVectorSet` equals the union of uniform-radius vector sets** (s498, ST-A3, Nelson Step 4 scaffolding)."
     },
     {
       "surface": "lean_docstring",
@@ -3763,7 +3761,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Definitional unfolding: `candidateU_LinearMap` to `candidateU_on_submodule`** (s498, ST-A3, Nelson Step 4 scaffolding). candidateU_LinearMap hR t htR \u27e8x, hx\u27e9\u2026"
+      "excerpt": "**Definitional unfolding: `candidateU_LinearMap` to `candidateU_on_submodule`** (s498, ST-A3, Nelson Step 4 scaffolding)."
     },
     {
       "surface": "lean_docstring",
@@ -3984,7 +3982,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Real-form partial-sum-norm\u00b2 formula (collapsed)** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain). \u2016\u2211 n \u2208 range N, a n \u2022 o.seq n\u2016\u00b2 = (\u2211 n \u2026"
+      "excerpt": "**Real-form partial-sum-norm\u00b2 formula (collapsed)** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain)."
     },
     {
       "surface": "lean_docstring",
@@ -4001,7 +3999,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Partial-sum-norm\u00b2 at N = 1 sanity check** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain). \u2016\u2211 n \u2208 range 1, a n \u2022 o.seq n\u2016\u00b2 = \u2016a 0\u2016\u00b2 \u00b7 \u2016x\u2016\u00b2\u2026"
+      "excerpt": "**Partial-sum-norm\u00b2 at N = 1 sanity check** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain)."
     },
     {
       "surface": "lean_docstring",
@@ -4035,7 +4033,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**`\u27e8x, seq n\u27e9` equals the \u2102-cast of its real part** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain). \u27e8x, o.seq n\u27e9 = (((\u27e8x, o.seq n\u27e9).re : \u211d)\u2026"
+      "excerpt": "**`\u27e8x, seq n\u27e9` equals the \u2102-cast of its real part** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain)."
     },
     {
       "surface": "lean_docstring",
@@ -4052,7 +4050,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Partial-sum-norm\u00b2 at N = 0 is zero (trivial)** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain). \u2016\u2211 n \u2208 range 0, a n \u2022 o.seq n\u2016\u00b2 = 0 The em\u2026"
+      "excerpt": "**Partial-sum-norm\u00b2 at N = 0 is zero (trivial)** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain)."
     },
     {
       "surface": "lean_docstring",
@@ -4069,7 +4067,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**All pairwise seq inner products are real** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain). (\u27e8o.seq n, o.seq m\u27e9).im = 0 for all n, m, and \u2026"
+      "excerpt": "**All pairwise seq inner products are real** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain)."
     },
     {
       "surface": "lean_docstring",
@@ -4086,7 +4084,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**All pairwise seq inner products equal their \u2102-cast real parts** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain). \u27e8o.seq n, o.seq m\u27e9 = (((\u27e8\u2026"
+      "excerpt": "**All pairwise seq inner products equal their \u2102-cast real parts** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain)."
     },
     {
       "surface": "lean_docstring",
@@ -4103,7 +4101,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Bilinear expansion with the orbit inner products in pure-real cast form** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain). \u27e8\u2211 n \u2208 range N,\u2026"
+      "excerpt": "**Bilinear expansion with the orbit inner products in pure-real cast form** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain)."
     },
     {
       "surface": "lean_docstring",
@@ -4120,7 +4118,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Real-form bilinear expansion of inner of two partial sums** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain). (\u27e8\u2211 a n \u2022 o.seq n, \u2211 b m \u2022 o.\u2026"
+      "excerpt": "**Real-form bilinear expansion of inner of two partial sums** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain)."
     },
     {
       "surface": "lean_docstring",
@@ -4137,7 +4135,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Real-form partial-sum-norm\u00b2 formula (all-real summands)** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain). \u2016\u2211 n \u2208 range N, a n \u2022 o.seq n\u2016\u00b2\u2026"
+      "excerpt": "**Real-form partial-sum-norm\u00b2 formula (all-real summands)** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain)."
     },
     {
       "surface": "lean_docstring",
@@ -4154,7 +4152,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Diagonal contributions to `\u2016partialSum\u2016\u00b2` are non-negative** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain). 0 \u2264 \u2211 n \u2208 range N, (conj(a n\u2026"
+      "excerpt": "**Diagonal contributions to `\u2016partialSum\u2016\u00b2` are non-negative** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain)."
     },
     {
       "surface": "lean_docstring",
@@ -4171,7 +4169,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Diagonal partial-sum sum equals `\u2211 n \u2016a n\u2016\u00b2 \u00b7 \u2016o.seq n\u2016\u00b2`** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain). \u2211 n \u2208 range N, (conj(a n) \u00b7 a\u2026"
+      "excerpt": "**Diagonal partial-sum sum equals `\u2211 n \u2016a n\u2016\u00b2 \u00b7 \u2016o.seq n\u2016\u00b2`** (s498, ST-A3, Nelson Step 5 / Stone-reconstruction isometry chain)."
     },
     {
       "surface": "lean_docstring",
@@ -4188,7 +4186,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Off-diagonal pair symmetry** (s498, ST-A3 Nelson Step 5 / Stone- reconstruction isometry chain). (conj(a\u2099) \u00b7 a\u2098).re \u00b7 (\u27e8x, seq (n + m)\u27e9).re = (conj(a\u2098) \u00b7 a\u2099)\u2026"
+      "excerpt": "**Off-diagonal pair symmetry** (s498, ST-A3 Nelson Step 5 / Stone- reconstruction isometry chain)."
     },
     {
       "surface": "lean_docstring",
@@ -4526,7 +4524,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Norm of the unitary-orbit coefficient** (s575, ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain \u2014 convergence input). \u2016(i\u00b7t)\u207f / n!\u2016 = |t|\u207f / n!"
+      "excerpt": "**Norm of the unitary-orbit coefficient** (s575, ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain \u2014 convergence input)."
     },
     {
       "surface": "lean_docstring",
@@ -5108,7 +5106,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Domain characterization: membership \u21d4 membership in some per-radius submodule with `R > \u2016t\u2016`** (s578, ST-A4). `x` lies in the glued evolution's domain exactl\u2026"
+      "excerpt": "**Domain characterization: membership \u21d4 membership in some per-radius submodule with `R > \u2016t\u2016`** (s578, ST-A4)."
     },
     {
       "surface": "lean_docstring",
@@ -5267,7 +5265,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**The glued domain (as a set) is the radius-bounded union** (s580, ST-A4). `((candidateU_global T t).domain :"
+      "excerpt": "**The glued domain (as a set) is the radius-bounded union** (s580, ST-A4)."
     },
     {
       "surface": "lean_docstring",
@@ -5666,7 +5664,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**The diagonal scalar spectral measure at Borel grade** (Stage 0 port of `ProjectionValuedMeasure.scalarPVMMeasure`, s736). `\u03bc_x(S) = \u2016E(S)x\u2016\u00b2` as a positive f\u2026"
+      "excerpt": "**The diagonal scalar spectral measure at Borel grade** (Stage 0 port of `ProjectionValuedMeasure.scalarPVMMeasure`, s736)."
     },
     {
       "surface": "lean_docstring",
@@ -6210,7 +6208,7 @@
       "kinds": [
         "acronym"
       ],
-      "excerpt": "**Pushforward of a Borel PVM along a measurable map."
+      "excerpt": "**Pushforward of a Borel PVM along a measurable map.**"
     },
     {
       "surface": "lean_docstring",
@@ -6786,7 +6784,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**The maximal multiplication operator is self-adjoint \u2014 Nelson-free (s808)."
+      "excerpt": "**The maximal multiplication operator is self-adjoint \u2014 Nelson-free (s808).**"
     },
     {
       "surface": "lean_docstring",
@@ -7268,7 +7266,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**The general form is inconsistent, not merely false at one instance** (s801, closing the gap s800 left open). `weighted_stepFun_L2_convergence_refuted` consum\u2026"
+      "excerpt": "**The general form is inconsistent, not merely false at one instance** (s801, closing the gap s800 left open)."
     },
     {
       "surface": "lean_docstring",
@@ -7311,7 +7309,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Continuous-f variant of `weighted_stepFun_L2_convergence` (session 343)."
+      "excerpt": "**Continuous-f variant of `weighted_stepFun_L2_convergence` (session 343).**"
     },
     {
       "surface": "lean_docstring",
@@ -7388,7 +7386,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Continuous-f variant of `stepApprox_convergence` (session 498, ST-A6)."
+      "excerpt": "**Continuous-f variant of `stepApprox_convergence` (session 498, ST-A6).**"
     },
     {
       "surface": "lean_docstring",
@@ -7405,7 +7403,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Continuous-f variant of `integralBounded` (session 498, ST-A6 Artifact 2)."
+      "excerpt": "**Continuous-f variant of `integralBounded` (session 498, ST-A6 Artifact 2).**"
     },
     {
       "surface": "lean_docstring",
@@ -7780,7 +7778,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**`integralBounded_indicatorBdd_tendsto_axiom` is FALSE (session 803)."
+      "excerpt": "**`integralBounded_indicatorBdd_tendsto_axiom` is FALSE (session 803).**"
     },
     {
       "surface": "lean_docstring",
@@ -8128,7 +8126,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Atomic pinning without an injectivity hypothesis (s811).** `proj_congr_of_atomic` (\u00a714c) required the atoms to be enumerated injectively, which `diagPVM b la\u2026"
+      "excerpt": "**Atomic pinning without an injectivity hypothesis (s811).**"
     },
     {
       "surface": "lean_docstring",
@@ -8599,7 +8597,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**The axiom, plus any self-adjoint operator with a proper domain, is inconsistent (session 807)."
+      "excerpt": "**The axiom, plus any self-adjoint operator with a proper domain, is inconsistent (session 807).**"
     },
     {
       "surface": "lean_docstring",
@@ -8627,21 +8625,17 @@
       "rule": "id_in_first_sentence",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "line": 982,
-      "count": 2,
+      "count": 1,
       "ids": [
-        "s807",
         "s808"
       ],
       "tokens": [
-        "s807",
-        "s808",
         "session 808"
       ],
       "kinds": [
-        "session_id",
         "session_word"
       ],
-      "excerpt": "**The domain characterisation is refuted for EVERY choice of spectral PVM (session 808) \u2014 which is what pins the fault on it.** s807 derived `False` and `#prin\u2026"
+      "excerpt": "**The domain characterisation is refuted for EVERY choice of spectral PVM (session 808) \u2014 which is what pins the fault on it.**"
     },
     {
       "surface": "lean_docstring",
@@ -8681,7 +8675,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Public consequence: the spectral axiom set is inconsistent as soon as one self-adjoint operator fails to act on everything (session 807)."
+      "excerpt": "**Public consequence: the spectral axiom set is inconsistent as soon as one self-adjoint operator fails to act on everything (session 807).**"
     },
     {
       "surface": "lean_docstring",
@@ -9128,7 +9122,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Retired Mathlib-debt axiom (session 233 \u2192 session 333):"
+      "excerpt": "**Retired Mathlib-debt axiom (session 233 \u2192 session 333):**"
     },
     {
       "surface": "lean_docstring",
@@ -9311,7 +9305,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**The tripwire for the s801 repair: bare positivity is not enough."
+      "excerpt": "**The tripwire for the s801 repair: bare positivity is not enough.**"
     },
     {
       "surface": "lean_docstring",
@@ -9915,7 +9909,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL Courant-Fischer min-max \u2014 axiom-discharged (session 396)."
+      "excerpt": "**UNCONDITIONAL Courant-Fischer min-max \u2014 axiom-discharged (session 396).**"
     },
     {
       "surface": "lean_docstring",
@@ -9954,7 +9948,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Multi-output scalar-input Universal Approximation Theorem (session 250)."
+      "excerpt": "**Multi-output scalar-input Universal Approximation Theorem (session 250).**"
     },
     {
       "surface": "lean_docstring",
@@ -9971,7 +9965,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Sub-obligation A (genuine theorem, session 345)."
+      "excerpt": "**Sub-obligation A (genuine theorem, session 345).**"
     },
     {
       "surface": "lean_docstring",
@@ -10075,7 +10069,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Affine sub-case retirement of the residual axiom (session 346, Stream C iter 2)."
+      "excerpt": "**Affine sub-case retirement of the residual axiom (session 346, Stream C iter 2).**"
     },
     {
       "surface": "lean_docstring",
@@ -10126,7 +10120,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Yarotsky's Proposition 2 \u2014 unit-interval error bound (genuine theorem, Stream C iter 4, session 346)."
+      "excerpt": "**Yarotsky's Proposition 2 \u2014 unit-interval error bound (genuine theorem, Stream C iter 4, session 346).**"
     },
     {
       "surface": "lean_docstring",
@@ -10143,7 +10137,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Variable-`m` dyadic knot identity for `yarotskyApprox`** (session 386). `yarotskyApprox m (j / 2^m) = (j / 2^m)\u00b2` for every `j \u2208 {0, \u2026, 2^m}`."
+      "excerpt": "**Variable-`m` dyadic knot identity for `yarotskyApprox`** (session 386)."
     },
     {
       "surface": "lean_docstring",
@@ -10253,7 +10247,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Yarotsky scaling \u2014 error bound on `[-M, M]` via `x\u00b2 = M\u00b2 \u00b7 (|x|/M)\u00b2` (genuine theorem, Stream C iter 4, session 346)."
+      "excerpt": "**Yarotsky scaling \u2014 error bound on `[-M, M]` via `x\u00b2 = M\u00b2 \u00b7 (|x|/M)\u00b2` (genuine theorem, Stream C iter 4, session 346).**"
     },
     {
       "surface": "lean_docstring",
@@ -10307,7 +10301,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Variable-`K` knot value at `y = 0`** (session 366). `uniformPLApprox K 0 = 0` \u2014 the PL interpolant agrees with `y\u00b2` at the left endpoint of `[0, 1]`."
+      "excerpt": "**Variable-`K` knot value at `y = 0`** (session 366)."
     },
     {
       "surface": "lean_docstring",
@@ -10358,7 +10352,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Specific-case knot-value at y=1, K=0** (session 374). `uniformPLApprox 0 1 = 1` via the K=0 closed form."
+      "excerpt": "**Specific-case knot-value at y=1, K=0** (session 374)."
     },
     {
       "surface": "lean_docstring",
@@ -10375,7 +10369,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Specific-case knot-value at y=1, K=1** (session 374). `uniformPLApprox 1 1 = 1` via the K=1 closed form `y/2 + relu(y - 1/2)` evaluated at y=1: `1/2 + relu(1\u2026"
+      "excerpt": "**Specific-case knot-value at y=1, K=1** (session 374)."
     },
     {
       "surface": "lean_docstring",
@@ -10392,7 +10386,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Specific-case knot-value at y=1, K=2** (session 374). `uniformPLApprox 2 1 = 1` via the K=2 closed form."
+      "excerpt": "**Specific-case knot-value at y=1, K=2** (session 374)."
     },
     {
       "surface": "lean_docstring",
@@ -10409,7 +10403,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Specific-case interior-knot value, K=1, j=1** (session 378). `uniformPLApprox 1 (1/2) = (1/2)\u00b2` \u2014 the K=1 PL interpolant agrees with `y\u00b2` at the interior kno\u2026"
+      "excerpt": "**Specific-case interior-knot value, K=1, j=1** (session 378)."
     },
     {
       "surface": "lean_docstring",
@@ -10426,7 +10420,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Specific-case interior-knot value, K=2, j=1** (session 378). `uniformPLApprox 2 (1/4) = (1/4)\u00b2` at the leftmost interior knot."
+      "excerpt": "**Specific-case interior-knot value, K=2, j=1** (session 378)."
     },
     {
       "surface": "lean_docstring",
@@ -10443,7 +10437,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Specific-case interior-knot value, K=2, j=2** (session 378). `uniformPLApprox 2 (1/2) = (1/2)\u00b2` at the central interior knot."
+      "excerpt": "**Specific-case interior-knot value, K=2, j=2** (session 378)."
     },
     {
       "surface": "lean_docstring",
@@ -10460,7 +10454,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Specific-case interior-knot value, K=2, j=3** (session 378). `uniformPLApprox 2 (3/4) = (3/4)\u00b2` at the rightmost interior knot."
+      "excerpt": "**Specific-case interior-knot value, K=2, j=3** (session 378)."
     },
     {
       "surface": "lean_docstring",
@@ -10637,7 +10631,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Partial retirement of `relu_squaring_of_yarotsky` \u2014 `k = 0` case (genuine theorem, Stream C iter 3, session 346)."
+      "excerpt": "**Partial retirement of `relu_squaring_of_yarotsky` \u2014 `k = 0` case (genuine theorem, Stream C iter 3, session 346).**"
     },
     {
       "surface": "lean_docstring",
@@ -10722,7 +10716,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Clean structural form for `yarotskyTerms K`** (session 382). `yarotskyTerms K = (List.range (2^K \u2212 1)).map (fun n : \u2115 => (2/2^K, (n+1)/2^K))`."
+      "excerpt": "**Clean structural form for `yarotskyTerms K`** (session 382)."
     },
     {
       "surface": "lean_docstring",
@@ -10739,7 +10733,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Take of `yarotskyTerms K`** (session 383). `(yarotskyTerms K).take j = ((List.range (2^K \u2212 1)).take j).map f` where `f n = (2/2^K, (n+1)/2^K)`."
+      "excerpt": "**Take of `yarotskyTerms K`** (session 383)."
     },
     {
       "surface": "lean_docstring",
@@ -10776,7 +10770,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Drop of `yarotskyTerms K`** (session 383). `(yarotskyTerms K).drop j = ((List.range (2^K \u2212 1)).drop j).map f` where `f n = (2/2^K, (n+1)/2^K)`."
+      "excerpt": "**Drop of `yarotskyTerms K`** (session 383)."
     },
     {
       "surface": "lean_docstring",
@@ -10934,7 +10928,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Take-prefix sum-to-Finset bridge for `yarotskyTerms` at variable `y`** (session 384). `(((yarotskyTerms K).take j).map (fun p => p.1\u00b7(y - p.2))).sum = \u2211 i \u2208 \u2026"
+      "excerpt": "**Take-prefix sum-to-Finset bridge for `yarotskyTerms` at variable `y`** (session 384)."
     },
     {
       "surface": "lean_docstring",
@@ -11008,7 +11002,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Length of `yarotskyTerms`** (session 372). `(yarotskyTerms K).length = 2^K - 1` \u2014 the number of (jump, threshold) pairs in the Yarotsky depth-`K` PL represen\u2026"
+      "excerpt": "**Length of `yarotskyTerms`** (session 372)."
     },
     {
       "surface": "lean_docstring",
@@ -11264,7 +11258,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Variable-`K` interior dyadic knot identity** (session 384). `uniformPLApprox K (j/2^K) = (j/2^K)\u00b2` for every `j \u2208 {0, 1, \u2026, 2^K \u2212 1}`."
+      "excerpt": "**Variable-`K` interior dyadic knot identity** (session 384)."
     },
     {
       "surface": "lean_docstring",
@@ -11310,7 +11304,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Variable-`K` dyadic knot identity (full range)** (session 384, iter 2). `uniformPLApprox K (j/2^K) = (j/2^K)\u00b2` for **every** dyadic knot `j \u2208 {0, 1, \u2026, 2^K}`."
+      "excerpt": "**Variable-`K` dyadic knot identity (full range)** (session 384, iter 2)."
     },
     {
       "surface": "lean_docstring",
@@ -11327,7 +11321,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Bridge corollary at dyadic knots** (session 386, iter 4). `uniformPLApprox K (j/2^K) = yarotskyApprox K (j/2^K)` for every dyadic knot `j \u2208 {0, \u2026, 2^K}`."
+      "excerpt": "**Bridge corollary at dyadic knots** (session 386, iter 4)."
     },
     {
       "surface": "lean_docstring",
@@ -11421,7 +11415,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Variable-`K` first-knot identity** (session 379). `uniformPLApprox K (1/2^K) = (1/2^K)\u00b2` \u2014 the PL interpolant agrees with `y\u00b2` at the **leftmost interior kno\u2026"
+      "excerpt": "**Variable-`K` first-knot identity** (session 379)."
     },
     {
       "surface": "lean_docstring",
@@ -11464,7 +11458,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Variable-`K` rightmost-interior knot identity** (session 380). `uniformPLApprox K ((2^K - 1)/2^K) = ((2^K - 1)/2^K)\u00b2` \u2014 the PL interpolant agrees with `y\u00b2` a\u2026"
+      "excerpt": "**Variable-`K` rightmost-interior knot identity** (session 380)."
     },
     {
       "surface": "lean_docstring",
@@ -11640,7 +11634,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Partial retirement of `relu_squaring_of_yarotsky` \u2014 `k = 1` case (genuine theorem, Stream C iter 5, session 346)."
+      "excerpt": "**Partial retirement of `relu_squaring_of_yarotsky` \u2014 `k = 1` case (genuine theorem, Stream C iter 5, session 346).**"
     },
     {
       "surface": "lean_docstring",
@@ -11657,7 +11651,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Partial retirement of `relu_squaring_of_yarotsky` \u2014 `k = 2` case (session 347 iter 6)."
+      "excerpt": "**Partial retirement of `relu_squaring_of_yarotsky` \u2014 `k = 2` case (session 347 iter 6).**"
     },
     {
       "surface": "lean_docstring",
@@ -11674,7 +11668,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Partial retirement of `relu_squaring_of_yarotsky` \u2014 `k = 3` case (genuine theorem, session 348)."
+      "excerpt": "**Partial retirement of `relu_squaring_of_yarotsky` \u2014 `k = 3` case (genuine theorem, session 348).**"
     },
     {
       "surface": "lean_docstring",
@@ -11691,7 +11685,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Yarotsky as a deep ReLU MLP \u2014 gap #3 closed (Stream C iter 5, session 346)."
+      "excerpt": "**Yarotsky as a deep ReLU MLP \u2014 gap #3 closed (Stream C iter 5, session 346).**"
     },
     {
       "surface": "lean_docstring",
@@ -11708,7 +11702,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**The polarisation identity \u2014 Phase D core (Stream C iter 7, session 347).** `x \u00b7 y = ((x + y)\u00b2 \u2212 (x \u2212 y)\u00b2) / 4`."
+      "excerpt": "**The polarisation identity \u2014 Phase D core (Stream C iter 7, session 347).**"
     },
     {
       "surface": "lean_docstring",
@@ -11725,7 +11719,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Phase D headline \u2014 multiplication via squaring as a deep ReLU MLP (Stream C iter 7, session 347)."
+      "excerpt": "**Phase D headline \u2014 multiplication via squaring as a deep ReLU MLP (Stream C iter 7, session 347).**"
     },
     {
       "surface": "lean_docstring",
@@ -11742,7 +11736,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Phase F partial retirement \u2014 the value-level reformulation (Stream C iter 9, session 348, genuine theorem)."
+      "excerpt": "**Phase F partial retirement \u2014 the value-level reformulation (Stream C iter 9, session 348, genuine theorem).**"
     },
     {
       "surface": "lean_docstring",
@@ -11759,7 +11753,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Phase F partial retirement \u2014 the `n = 1` case (Stream C iter 9, session 348, genuine theorem)."
+      "excerpt": "**Phase F partial retirement \u2014 the `n = 1` case (Stream C iter 9, session 348, genuine theorem).**"
     },
     {
       "surface": "lean_docstring",
@@ -11795,7 +11789,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Stone-Weierstrass density on `C((Fin n \u2192 \u211d), \u211d)` for the coordinate-projection subalgebra (genuine theorem, session 345)."
+      "excerpt": "**Stone-Weierstrass density on `C((Fin n \u2192 \u211d), \u211d)` for the coordinate-projection subalgebra (genuine theorem, session 345).**"
     },
     {
       "surface": "lean_docstring",
@@ -11814,7 +11808,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Multivariate UAT for ReLU MLPs on compact `\u211d\u207f` domains (theorem, session 345 \u2014 replaces the session 250 axiom)."
+      "excerpt": "**Multivariate UAT for ReLU MLPs on compact `\u211d\u207f` domains (theorem, session 345 \u2014 replaces the session 250 axiom).**"
     },
     {
       "surface": "lean_docstring",
@@ -12092,7 +12086,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**UNCONDITIONAL H\u2070 \u2014 PROVED (s711; restated against the definitional Prop)."
+      "excerpt": "**UNCONDITIONAL H\u2070 \u2014 PROVED (s711; restated against the definitional Prop).**"
     },
     {
       "surface": "lean_docstring",
@@ -12172,7 +12166,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**UNCONDITIONAL \u0124\u00b9 \u2014 PROVED (s711; restated against the definitional Prop, existentially and nondegenerately)."
+      "excerpt": "**UNCONDITIONAL \u0124\u00b9 \u2014 PROVED (s711; restated against the definitional Prop, existentially and nondegenerately).**"
     },
     {
       "surface": "lean_docstring",
@@ -12248,7 +12242,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**UNCONDITIONAL \u0124\u00b2 \u2014 PROVED (restated s711; witness built s713)."
+      "excerpt": "**UNCONDITIONAL \u0124\u00b2 \u2014 PROVED (restated s711; witness built s713).**"
     },
     {
       "surface": "lean_docstring",
@@ -12479,7 +12473,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Why pinning the input is a type change, not a proof effort (s803)."
+      "excerpt": "**Why pinning the input is a type change, not a proof effort (s803).**"
     },
     {
       "surface": "lean_docstring",
@@ -12496,7 +12490,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**No faithful input encoder for `VEnv` exists (session 803).** `self_verification_chain`'s docstring plans to remove the `\u2203 inp` slack by pinning the Brainfuck\u2026"
+      "excerpt": "**No faithful input encoder for `VEnv` exists (session 803).**"
     },
     {
       "surface": "lean_docstring",
@@ -12532,7 +12526,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "The **s440 floor witness**, named. `bits_to_geometry_unconditional` closes by exhibiting exactly this manifold \u2014 the causal set relabelled, with `volume \u2261 0` \u2014\u2026"
+      "excerpt": "The **s440 floor witness**, named."
     },
     {
       "surface": "lean_docstring",
@@ -12674,7 +12668,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "The stage metadata, literal from `.graph-capacity.json` (s879) / `.sorry-db` (re-verified 2026-08-21): | stage | status | sorry_count | axiom_count | |---|---|\u2026"
+      "excerpt": "The stage metadata, literal from `.graph-capacity.json` (s879) / `.sorry-db` (re-verified 2026-08-21):"
     },
     {
       "surface": "lean_docstring",
@@ -12976,7 +12970,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Iter-18 retirement (session 398): theorem, no longer an axiom."
+      "excerpt": "**Iter-18 retirement (session 398): theorem, no longer an axiom.**"
     },
     {
       "surface": "lean_docstring",
@@ -13111,23 +13105,6 @@
         "session_id"
       ],
       "excerpt": "Parallel transport along a constant loop returns the starting point. **Status (s840/s845).** Through s839 this theorem was VACUOUS: its proof reached BOTH halv\u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1802,
-      "count": 1,
-      "ids": [
-        "s788"
-      ],
-      "tokens": [
-        "SESSION 788"
-      ],
-      "kinds": [
-        "session_caps"
-      ],
-      "excerpt": "The identity element is always in the holonomy group (from the constant loop). **\u26a0 VACUOUS AS OF SESSION 788 \u2014 this theorem currently proves nothing."
     },
     {
       "surface": "lean_docstring",
@@ -13336,7 +13313,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**The seam hypothesis is load-bearing \u2014 proved, not asserted (session 855)."
+      "excerpt": "**The seam hypothesis is load-bearing \u2014 proved, not asserted (session 855).**"
     },
     {
       "surface": "lean_docstring",
@@ -13783,23 +13760,6 @@
     },
     {
       "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 1692,
-      "count": 1,
-      "ids": [
-        "s864"
-      ],
-      "tokens": [
-        "s864"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**The constant-coefficient transport IS the exponential.** `isTransport_exp` (s864) showed `exp a` is *a* transport."
-    },
-    {
-      "surface": "lean_docstring",
       "rule": "over_one_id",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
       "line": 1692,
@@ -13832,7 +13792,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**s865's `rectHolonomy` is the composite of four genuine edge transports."
+      "excerpt": "**s865's `rectHolonomy` is the composite of four genuine edge transports.**"
     },
     {
       "surface": "lean_docstring",
@@ -13933,25 +13893,6 @@
     },
     {
       "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 2449,
-      "count": 2,
-      "ids": [
-        "s872",
-        "s873"
-      ],
-      "tokens": [
-        "s872",
-        "s873"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**The first Dyson step: the remainder after subtracting `\u222bA` is second order.** `transport_integral_form` gives `g T = 1 \u2212 \u222bA\u00b7g`, and `g` is within `O(T)` of `\u2026"
-    },
-    {
-      "surface": "lean_docstring",
       "rule": "over_one_id",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
       "line": 2449,
@@ -13968,23 +13909,6 @@
         "session_id"
       ],
       "excerpt": "**The first Dyson step: the remainder after subtracting `\u222bA` is second order.** `transport_integral_form` gives `g T = 1 \u2212 \u222bA\u00b7g`, and `g` is within `O(T)` of `\u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 2628,
-      "count": 1,
-      "ids": [
-        "s877"
-      ],
-      "tokens": [
-        "s877"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**The first-order form of a return edge.** `star (g T)` is within `O(T\u00b2)` of `1 + \u222b\u2080\u1d40 A` \u2014 the **plus** sign is the whole point, and it is where the four-edge \u2026"
     },
     {
       "surface": "lean_docstring",
@@ -14025,42 +13949,6 @@
         "session_id"
       ],
       "excerpt": "**The four edge first-order terms sum to `firstOrderTerm`.** Going bottom \u2192 right \u2192 top backwards \u2192 left backwards, and composing in the s854 order, the four c\u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 2880,
-      "count": 1,
-      "ids": [
-        "s877"
-      ],
-      "tokens": [
-        "s877"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**The `O(\u03b5\u00b2)` expansion.** `\u2016H \u2212 1\u2016 \u2264 \u2016firstOrderTerm\u2016 + (second-order budget)`, and `firstOrderTerm` is `O(S\u00b7T)` by `norm_firstOrderTerm_le` (s877)."
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 2947,
-      "count": 2,
-      "ids": [
-        "s876",
-        "s878"
-      ],
-      "tokens": [
-        "s876",
-        "s878"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**The `O(\u03b5\u00b2)` bound on a square, from the connection alone.** `m = P.bd \u00b7 \u03b5` bounds each edge's first-order term and `r` is the s876/s878 second-order remainde\u2026"
     },
     {
       "surface": "lean_docstring",
@@ -14106,23 +13994,6 @@
       "surface": "lean_docstring",
       "rule": "id_in_first_sentence",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 3301,
-      "count": 1,
-      "ids": [
-        "s877"
-      ],
-      "tokens": [
-        "s877"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**`constPlanar`'s first-order term vanishes \u2014 by the second route.** `norm_firstOrderTerm_le` at `L = 0` gives `\u2016firstOrderTerm\u2016 \u2264 0`, hence `= 0`. s877 proved\u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
       "line": 3319,
       "count": 1,
       "ids": [
@@ -14135,23 +14006,6 @@
         "session_id"
       ],
       "excerpt": "**The quarter turn is outside the estimate's range.** `squareBound_le` needs `\u03b5 \u2264 1`; the quaternion square of s865 has `\u03b5 = \u03c0/2 > 1`."
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 3324,
-      "count": 1,
-      "ids": [
-        "s865"
-      ],
-      "tokens": [
-        "s865"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**The arc's one exact answer and its one estimate have never been in contact.** `rectHolonomy quatI quatJ (\u03c0/2) (\u03c0/2) = -1` is exact (s865). `squareBound_le` i\u2026"
     },
     {
       "surface": "lean_docstring",
@@ -14890,23 +14744,6 @@
       "surface": "lean_docstring",
       "rule": "id_in_first_sentence",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1839,
-      "count": 1,
-      "ids": [
-        "s889"
-      ],
-      "tokens": [
-        "session 889"
-      ],
-      "kinds": [
-        "session_word"
-      ],
-      "excerpt": "**Neutral-kaon CPT mass-difference bound (PDG evaluation)** One of the most precise null tests of CPT invariance: |m(K\u2070) \u2212 m(K\u0304\u2070)| / m_average < 6 \u00d7 10\u207b\u00b9\u2079 (90 \u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
       "line": 1868,
       "count": 1,
       "ids": [
@@ -14918,7 +14755,7 @@
       "kinds": [
         "acronym"
       ],
-      "excerpt": "**CPT window stability, conditional on PVM commutation \u2014 the landed Stone-bridge reduction."
+      "excerpt": "**CPT window stability, conditional on PVM commutation \u2014 the landed Stone-bridge reduction.**"
     },
     {
       "surface": "lean_docstring",
@@ -14961,7 +14798,7 @@
         "acronym",
         "session_id"
       ],
-      "excerpt": "**CPT window stability, conditional on PVM conjugation-fixity \u2014 the s714 narrowing of the Stone-bridge gap."
+      "excerpt": "**CPT window stability, conditional on PVM conjugation-fixity \u2014 the s714 narrowing of the Stone-bridge gap.**"
     },
     {
       "surface": "lean_docstring",
@@ -15002,7 +14839,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**CPT stability of the mass-gap spectral window (one-particle subspace) \u2014 CLOSED, session 799."
+      "excerpt": "**CPT stability of the mass-gap spectral window (one-particle subspace) \u2014 CLOSED, session 799.**"
     },
     {
       "surface": "lean_docstring",
@@ -15503,7 +15340,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL existence of a nontrivial Unit-indexed Wightman theory \u2014 PROVED (weak form), session 248."
+      "excerpt": "**UNCONDITIONAL existence of a nontrivial Unit-indexed Wightman theory \u2014 PROVED (weak form), session 248.**"
     },
     {
       "surface": "lean_docstring",
@@ -15649,7 +15486,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Why the `sorry` above must stay \u2014 mechanized, session 790."
+      "excerpt": "**Why the `sorry` above must stay \u2014 mechanized, session 790.**"
     },
     {
       "surface": "lean_docstring",
@@ -15788,7 +15625,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**W3 constrains the Hamiltonian's own spectral measure (session 824)."
+      "excerpt": "**W3 constrains the Hamiltonian's own spectral measure (session 824).**"
     },
     {
       "surface": "lean_docstring",
@@ -15832,7 +15669,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL continuum-mass-gap inhabitation \u2014 PROVED (weak form), session 248."
+      "excerpt": "**UNCONDITIONAL continuum-mass-gap inhabitation \u2014 PROVED (weak form), session 248.**"
     },
     {
       "surface": "lean_docstring",
@@ -15895,29 +15732,6 @@
     },
     {
       "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 656,
-      "count": 3,
-      "ids": [
-        "road-003",
-        "s888",
-        "u4"
-      ],
-      "tokens": [
-        "U4",
-        "road-003",
-        "s888"
-      ],
-      "kinds": [
-        "road",
-        "session_id",
-        "unit"
-      ],
-      "excerpt": "Wilson loop expectations are strictly positive. s888 statement audit (road-003 U4): the justification this docstring used to give \u2014 \"the integrand is continuou\u2026"
-    },
-    {
-      "surface": "lean_docstring",
       "rule": "over_one_id",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
       "line": 656,
@@ -15966,25 +15780,6 @@
         "session_word"
       ],
       "excerpt": "**UNCONDITIONAL lattice-gap-survives-continuum-limit \u2014 OPEN.** For pure Yang-Mills with a compact gauge group `G`, there exists a uniform positive lower bound \u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
-      "line": 160,
-      "count": 2,
-      "ids": [
-        "s573",
-        "s579"
-      ],
-      "tokens": [
-        "s573",
-        "s579"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**Rung 2, executed: pinning the formula while leaving the eigenvalue functions existential does not remove the escape.** `.refused-escapes.json` has carried th\u2026"
     },
     {
       "surface": "lean_docstring",
@@ -16165,7 +15960,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL thermodynamic_limit_exists \u2014 PROVED (session 257)."
+      "excerpt": "**UNCONDITIONAL thermodynamic_limit_exists \u2014 PROVED (session 257).**"
     },
     {
       "surface": "lean_docstring",
@@ -16202,7 +15997,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL thermodynamic_limit_preserves_OS \u2014 PROVED (session 257)."
+      "excerpt": "**UNCONDITIONAL thermodynamic_limit_preserves_OS \u2014 PROVED (session 257).**"
     },
     {
       "surface": "lean_docstring",
@@ -16219,7 +16014,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL thermodynamic_limit_preserves_gap \u2014 PROVED (session 257)."
+      "excerpt": "**UNCONDITIONAL thermodynamic_limit_preserves_gap \u2014 PROVED (session 257).**"
     },
     {
       "surface": "lean_docstring",
@@ -16580,7 +16375,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Definiteness of the Gram-permanent inner product on `Sym[\u2102]^(k+1) h` (session 233):"
+      "excerpt": "**Definiteness of the Gram-permanent inner product on `Sym[\u2102]^(k+1) h` (session 233):**"
     },
     {
       "surface": "lean_docstring",
@@ -16654,7 +16449,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**Definiteness of the Gram-determinant inner product on `\u22c0[\u2102]^n h` (session 233):"
+      "excerpt": "**Definiteness of the Gram-determinant inner product on `\u22c0[\u2102]^n h` (session 233):**"
     },
     {
       "surface": "lean_docstring",
@@ -16771,7 +16566,7 @@
       "kinds": [
         "acronym"
       ],
-      "excerpt": "**Sector-level CCR identity on pure tensors** (Reed-Simon Vol II \u00a7X.7). `bosonGramPerm h (Fin.cons f g) (Fin.cons f g) = \u27e8f, f\u27e9 * bosonGramPerm h g g + \u27e8a(f) \u2a02\u2026"
+      "excerpt": "**Sector-level CCR identity on pure tensors** (Reed-Simon Vol II \u00a7X.7)."
     },
     {
       "surface": "lean_docstring",
@@ -17440,7 +17235,7 @@
       "kinds": [
         "acronym"
       ],
-      "excerpt": "**Sector-level CAR identity (algebraic core of CAR)."
+      "excerpt": "**Sector-level CAR identity (algebraic core of CAR).**"
     },
     {
       "surface": "lean_docstring",
@@ -17901,25 +17696,6 @@
     },
     {
       "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 873,
-      "count": 2,
-      "ids": [
-        "s733",
-        "s797"
-      ],
-      "tokens": [
-        "s733",
-        "s797"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**Mathlib debt axiom:** joint spectral measure of the 4-momentum operators (commuting self-adjoint ops, Reed-Simon Vol I Thm VIII.6). **s797 (2026-08-06 audit \u2026"
-    },
-    {
-      "surface": "lean_docstring",
       "rule": "over_one_id",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
       "line": 873,
@@ -18068,23 +17844,6 @@
       "surface": "lean_docstring",
       "rule": "id_in_first_sentence",
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 374,
-      "count": 1,
-      "ids": [
-        "s197"
-      ],
-      "tokens": [
-        "session 197"
-      ],
-      "kinds": [
-        "session_word"
-      ],
-      "excerpt": "The hydrogen Hamiltonian H = \u2212\u0394 + V_Coulomb is essentially self-adjoint. **\u26a0 STATEMENT BUG (session 197 audit) \u2014 severity:high type:weak-signature."
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
       "line": 423,
       "count": 1,
       "ids": [
@@ -18096,7 +17855,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL self-adjoint-UnboundedOperator existence \u2014 PROVED (weak form), session 248."
+      "excerpt": "**UNCONDITIONAL self-adjoint-UnboundedOperator existence \u2014 PROVED (weak form), session 248.**"
     },
     {
       "surface": "lean_docstring",
@@ -18191,7 +17950,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL grand_unified_proof_su5 \u2014 CLOSED (axiomatic), session 440."
+      "excerpt": "**UNCONDITIONAL grand_unified_proof_su5 \u2014 CLOSED (axiomatic), session 440.**"
     },
     {
       "surface": "lean_docstring",
@@ -18208,7 +17967,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL grand_unified_proof_spin10 \u2014 CLOSED (axiomatic), session 440."
+      "excerpt": "**UNCONDITIONAL grand_unified_proof_spin10 \u2014 CLOSED (axiomatic), session 440.**"
     },
     {
       "surface": "lean_docstring",
@@ -18225,7 +17984,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL mass_gap_universality \u2014 CLOSED (axiomatic), session 440."
+      "excerpt": "**UNCONDITIONAL mass_gap_universality \u2014 CLOSED (axiomatic), session 440.**"
     },
     {
       "surface": "lean_docstring",
@@ -18242,7 +18001,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL grand_unified_bootstrap \u2014 CLOSED (axiomatic + floor witness), session 440."
+      "excerpt": "**UNCONDITIONAL grand_unified_bootstrap \u2014 CLOSED (axiomatic + floor witness), session 440.**"
     },
     {
       "surface": "lean_docstring",
@@ -18385,7 +18144,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL bit_implies_it \u2014 PROVED (session 258)."
+      "excerpt": "**UNCONDITIONAL bit_implies_it \u2014 PROVED (session 258).**"
     },
     {
       "surface": "lean_docstring",
@@ -18403,23 +18162,6 @@
         "session_word"
       ],
       "excerpt": "**Mathlib debt axiom (session 239):"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1048,
-      "count": 1,
-      "ids": [
-        "s648"
-      ],
-      "tokens": [
-        "s648"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "The transfer matrix is a bounded contraction: there is a constant `C` with `0 < C \u2264 1` such that `\u2016T \u03c8\u2016 \u2264 C \u00b7 \u2016\u03c8\u2016` for every state \u03c8. **s648 restatement."
     },
     {
       "surface": "lean_docstring",
@@ -18460,7 +18202,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**STRENGTHENED UNCONDITIONAL lattice_to_wightman \u2014 OPEN (s439)."
+      "excerpt": "**STRENGTHENED UNCONDITIONAL lattice_to_wightman \u2014 OPEN (s439).**"
     },
     {
       "surface": "lean_docstring",
@@ -18501,7 +18243,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL scalar Universal Approximation Theorem \u2014 PROVED (session 249)."
+      "excerpt": "**UNCONDITIONAL scalar Universal Approximation Theorem \u2014 PROVED (session 249).**"
     },
     {
       "surface": "lean_docstring",
@@ -18612,7 +18354,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL bits_to_geometry \u2014 CLOSED (structural witness), session 440."
+      "excerpt": "**UNCONDITIONAL bits_to_geometry \u2014 CLOSED (structural witness), session 440.**"
     },
     {
       "surface": "lean_docstring",
@@ -18651,7 +18393,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL geometry_to_gravity \u2014 CLOSED (floor witness), session 440."
+      "excerpt": "**UNCONDITIONAL geometry_to_gravity \u2014 CLOSED (floor witness), session 440.**"
     },
     {
       "surface": "lean_docstring",
@@ -18690,7 +18432,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL gravity_to_matter \u2014 CLOSED (floor witness), session 440."
+      "excerpt": "**UNCONDITIONAL gravity_to_matter \u2014 CLOSED (floor witness), session 440.**"
     },
     {
       "surface": "lean_docstring",
@@ -18732,7 +18474,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL the_bootstrap \u2014 CLOSED (floor witness), session 440."
+      "excerpt": "**UNCONDITIONAL the_bootstrap \u2014 CLOSED (floor witness), session 440.**"
     },
     {
       "surface": "lean_docstring",
@@ -18769,7 +18511,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL universe_bit_count_bound \u2014 CLOSED (floor witness), session 440."
+      "excerpt": "**UNCONDITIONAL universe_bit_count_bound \u2014 CLOSED (floor witness), session 440.**"
     },
     {
       "surface": "lean_docstring",
@@ -18806,7 +18548,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL pregeometry_thesis \u2014 CLOSED (floor witness), session 440."
+      "excerpt": "**UNCONDITIONAL pregeometry_thesis \u2014 CLOSED (floor witness), session 440.**"
     },
     {
       "surface": "lean_docstring",
@@ -18849,23 +18591,6 @@
         "session_id"
       ],
       "excerpt": "**The bits \u2192 geometry grade separation.** One object, two verdicts: `floorSpacetime C` \u2014 the causal set relabelled with `volume \u2261 0`, the shape `bits_to_geomet\u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 675,
-      "count": 1,
-      "ids": [
-        "s440"
-      ],
-      "tokens": [
-        "s440"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**The gravity \u2192 matter grade separation.** `pointSpacetime` \u2014 the `PUnit` witness \u2014 has positive dimension (so it satisfies the s440 statement), zero total vol\u2026"
     },
     {
       "surface": "lean_docstring",
@@ -19004,7 +18729,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL Berry-Keating conjecture \u2014 CLOSED (axiomatic), session 250."
+      "excerpt": "**UNCONDITIONAL Berry-Keating conjecture \u2014 CLOSED (axiomatic), session 250.**"
     },
     {
       "surface": "lean_docstring",
@@ -19226,7 +18951,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL atoms-form-crystals (band gap) \u2014 PROVED (weak form), session 248."
+      "excerpt": "**UNCONDITIONAL atoms-form-crystals (band gap) \u2014 PROVED (weak form), session 248.**"
     },
     {
       "surface": "lean_docstring",
@@ -19262,7 +18987,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL spectral gap hierarchy \u2014 PROVED (weak-scaling form), session 250."
+      "excerpt": "**UNCONDITIONAL spectral gap hierarchy \u2014 PROVED (weak-scaling form), session 250.**"
     },
     {
       "surface": "lean_docstring",
@@ -19504,7 +19229,7 @@
       "kinds": [
         "session_word"
       ],
-      "excerpt": "**UNCONDITIONAL Clay Millennium Yang-Mills mass gap \u2014 CLOSED (axiomatic), session 250."
+      "excerpt": "**UNCONDITIONAL Clay Millennium Yang-Mills mass gap \u2014 CLOSED (axiomatic), session 250.**"
     },
     {
       "surface": "lean_docstring",
@@ -19694,23 +19419,6 @@
         "session_id"
       ],
       "excerpt": "Is `n` a compiler-generated artefact rather than something a person wrote? Four families are excluded from the reported carrier set: Lean's own internal detail\u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Util/AxiomCarriers.lean",
-      "line": 354,
-      "count": 1,
-      "ids": [
-        "s803"
-      ],
-      "tokens": [
-        "s803"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "Resolve a carrier name written in a confinement list. **s803."
     },
     {
       "surface": "lean_docstring",
@@ -20564,57 +20272,6 @@
         "session_id"
       ],
       "excerpt": "**Exact two-file vintage delta (pass 23; re-derived s738)."
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 201,
-      "count": 1,
-      "ids": [
-        "s797"
-      ],
-      "tokens": [
-        "s797"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "Hydrogen 1S-2S two-photon transition frequency. nu_{1S-2S} = 2466061413187018 +- 11 Hz (Matveev et al., 2013; the record cited Parthey et al. 2011 until s797 \u2014\u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 387,
-      "count": 1,
-      "ids": [
-        "s711"
-      ],
-      "tokens": [
-        "s711"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "Any theory predicting the 1S-2S frequency is outside the Rydberg-consistent interval [2465 THz, 2468 THz] is falsified by the Parthey 2011 measurement. s711 RE\u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 415,
-      "count": 1,
-      "ids": [
-        "s725"
-      ],
-      "tokens": [
-        "s725"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "A theory predicting the 1S-2S frequency is above 2470 THz is falsified: any T entailing inconsistency with [0, 2470 THz] is refuted by the proved consistency `\u2026"
     },
     {
       "surface": "lean_docstring",
