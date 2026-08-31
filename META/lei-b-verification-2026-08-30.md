@@ -240,7 +240,7 @@
   `IndexError` at `plan_file:475 first = body[0]` that the guard exists to
   prevent.
 
-### Still open
+### Still open (as of s893)
 
 The remaining ~22 must-fixes, chiefly: `check-insider-density`'s `EW-` /
 ELECTROWEAK collision and the external-paper `bucket_code` matches (both
@@ -249,3 +249,78 @@ produce wholly-false rows), the sentence-splitter defect downstream of the
 found surviving mutation untouched (`template_literal_ok`, `title_is_module_path`,
 the `untitled` branch, `PROVENANCE_RE`, and the whole `crosscheck()` function,
 which is never called from `self_test()`).
+
+---
+
+## s894 execution notes
+
+**Every remaining must-fix on `check-insider-density` and `check-module-header`
+is now landed. The open set is the `lift-module-header` half plus one
+`check-module-header` branch.**
+
+### Landed (s894) — `check-insider-density` + the shared `lei_lib`
+
+| Must-fix | What was done | Corpus effect |
+|---|---|---|
+| v3 #1 `:255` blank-line erasure | Fixed in **`lei_lib.lean_prose_regions`**, the shared library, with the sibling in `lean_blocks` in the same commit — its oracle went red the moment lei_lib moved, which is the job that oracle exists for | 1152 → 1133, exactly **19** rows, 0 added — reproducing the verifier's independent prediction to the digit |
+| v3 #2 `:308` `SENT_END_RE` | Re-measured **after** the blank-line fix as instructed; widened the opener to a backticked lowercase identifier or a bare session id, **only after a true `.!?` terminator** | 1133 → 1125, **8** rows, 0 added, every one read at source |
+| v3 #4 external `bucket_code` | Curated to `("D3a","D3b")` — the file's own `PROJECT_ACRONYMS` philosophy, applied to the one place it had departed from it | 1153 → 1152, exactly the CommonModel row |
+| v3 #5 `NEG b4.js` decoration | Fixture rebuilt around a **short base64 fragment in prose**, the only reachable shape | none (control) |
+| v3 #6 `EXPANSIONS` no fixture | `e1.lean`: prose-only expansion, the one shape the parenthetical branches cannot reach | none (control) |
+| v3 #7 `UI_EXCLUDE_RE` no fixture | Direct two-sided assertion on the constant; the `run()`-wiring gap is **named, not closed** | none (control) |
+| v3 #8 `is_reader_prose` no fixture | `prose.js`: asserts the exact published word count (12, not 14) | none (control) |
+
+Self-test **61 → 78 checks**. Cumulative: **1156 → 1125**, i.e. 31 of the ≥34
+false rows the verification measured, all four of its named causes retired.
+The residual rate on the remaining 1125 is **unmeasured** and now says so in
+`not_measured`.
+
+Two corrections to the verification itself, both measured:
+
+- **Its prescribed repair for #5 does not work.** "Embed the data: URI in a
+  spaced string" still fails `is_display_text`, because `_BLOB_RE` matches
+  `data:[a-z]+/` and any 40+ non-space run *independently of spacing*. The
+  branch is reachable only by a short base64 fragment inside ordinary prose.
+- **The `:308` widening must exclude the colon.** With `:` admitted, 15 rows
+  cleared and **nine were TRUE positives** (`**Main: … (s476)**`, three
+  `AnalyticVector` colon-labels, `Sanity check: … (session 381)`). A colon
+  label plus a backticked identifier is one clause. Separately, `i.e.` and
+  `a.e.` are the only two abbreviations preceding any of the 83 new split
+  points in the corpus, and without a guard `StonesTheorem.lean:1574` loses a
+  genuine finding.
+
+### Landed (s894) — `check-module-header`
+
+Must-fixes **#4, #6, #7, #8, #10** (`template_literal_ok`,
+`title_is_module_path`, the `untitled` branch, `PROVENANCE_RE`'s negative side,
+and the `--dir`-outside-the-repo crash). Two fixtures added
+(`template-literal.lean`, `untitled-header.lean`); six mutants flip, and the
+two boolean rules are pinned in **both** directions. Corpus unchanged
+(405 files, 41/273/91/0) — correct for coverage work.
+
+`template_literal_ok = 0` is the `IMPOSSIBLE-AS-WRITTEN` row that blocks A5.
+Three sessions of journals quoted it; nothing checked it until now.
+
+### Still open after s894
+
+- **`check-module-header` #9** — the no-imports path (`start = (import_last or 0)`).
+  0 of 405 files lack imports, so corpus impact is nil today.
+- **`lift-module-header`, five of eleven**: the undisclosed blind spot (93 of
+  207 planned lifts move the *smaller* of two invisible prose blocks — the
+  largest remaining item on the whole list, and a reason not to apply A5 even
+  after its ordering is amended), `f_closer_inline` not reaching its documented
+  branch, `over-limit` missing from `SKIP_REASONS`, the dead `also = []`, and
+  the missing placement assertion on `--mode mirror`.
+
+### Method notes worth carrying
+
+- **A cross-file coupling guard must anchor on the code construct.** The first
+  version of the `driverless` sentinel guard grepped the bare filename and
+  passed on the explanatory comment three lines above the code.
+- **A mutation that does not mutate makes a good control look decorative.**
+  `EXPANSIONS = {} or {...}` returns the original dict; `{}` is falsy.
+- **Where you run a probe is part of the probe.** `check-module-header` derives
+  `ROOT` from `__file__`, so a copy run from the scratchpad had a root that
+  swallowed the test directory and the `--dir` crash "did not reproduce".
+- **A fixture must reproduce the real geometry.** The `i.e.` control put the
+  session id *before* the abbreviation, where the row fires either way.
