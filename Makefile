@@ -15,7 +15,7 @@ SHELL := /bin/bash
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md orphan-check build-queue papers-coverage papers-render-check papers-audit mobile-audit mobile-audit-prod
 # Session 247 honest-count tooling
-.PHONY: honesty honest proof-kind unused-hyp axiom-discharge exfalso lei lei-run lei-selftest
+.PHONY: honesty honest proof-kind unused-hyp axiom-discharge exfalso lei lei-run lei-selftest module-header module-header-selftest insider-density insider-density-selftest module-header-lift-plan module-header-lift-selftest
 # Session 248 effort protocol
 .PHONY: effort effort-report effort-briefing effort-audit
 # Session 308 structural-audit tooling
@@ -444,6 +444,30 @@ lei-run:
 
 lei-selftest:
 	@python3 scripts/lei-audit.py --self-test
+
+# LEI-B linter half (s891, prop-2026-08-30-002 items A5/A6). All REPORT-ONLY and
+# deliberately NOT in INTEGRITY_CHECKS: each ships with a `--gate` that is not
+# wired, and promotion is a separate decision after three clean runs (the s290
+# three-clean-run rule). Each was mutation-proved before its first number was
+# recorded, and each carries a `not_measured` section in its JSON naming what it
+# is blind to.
+#
+#   module-header    — does a file open with a Lean-native `/-!`, where, and
+#                      which of the A5 template's sections does it carry?
+#   insider-density  — session/proposal/road ids in reader-facing prose, with
+#                      NARRATIVE / REFERENCES / -- NOTE: / journals exempt.
+#   module-header-lift — the A5 transformer. DRY-RUN BY DEFAULT and deliberately
+#                      unapplied: its own dry run found that a `move` empties
+#                      `.sorry-db` node.body, which the dashboard node-inspect
+#                      panel renders, and that A5's template ordering is
+#                      ungrammatical (a `/-!` cannot precede an `import`).
+#                      Do not pass --apply until prop-2026-08-30-001 A5 is amended.
+module-header:             ; @python3 scripts/check-module-header.py
+module-header-selftest:    ; @python3 scripts/check-module-header.py --self-test
+insider-density:           ; @python3 scripts/check-insider-density.py
+insider-density-selftest:  ; @python3 scripts/check-insider-density.py --self-test
+module-header-lift-plan:   ; @python3 scripts/lift-module-header.py
+module-header-lift-selftest: ; @python3 scripts/lift-module-header.py --self-test
 
 # Bound-widening guard: fails when a Validation TestablePrediction interval
 # bound is relaxed across a commit (validation-as-proof methodology, §2.B).
