@@ -535,9 +535,20 @@ defect was visible from re-reading it — both surfaced on the first attempt to
    bounded. Both coefficient extractions the assembly consumes
    (`firstOrderTerm_extraction`, s888 U4, and `bracket_extraction`, s898
    U6b-vi) are modulus-of-continuity statements of the shape
-   `∀ η > 0, ∃ δ > 0, … ≤ η·(S·T)`. Under C1 alone the identification is
-   `o(ε²)`; a `K·ε³` rate needs regularity the structure does not carry, and
-   the constant case gets it only because its coefficients are constant.
+   `∀ η > 0, ∃ δ > 0, … ≤ η·(S·T)`.
+
+   That observation is about the *route*, not about the mathematics — a slack
+   lemma does not make a bound false — so it is not on its own a reason to
+   weaken a statement. `CubicRateRefuted.cubic_rate_refuted` (s899 U6d)
+   supplies what it was standing in for: `sqrtShear`, a genuine
+   `PlanarConnectionC1` over the quaternions with *both* partials identically
+   zero, whose plaquette deviation is of order `ε^{5/2}` and which therefore
+   admits no `K`. Its `A₂` carries a `√t` modulus in the one direction the
+   structure never differentiates. The companion
+   `sqrtShear_generalC1Identification` shows the same connection *satisfies*
+   the `o(ε²)` form below, so the correction is neither too strong nor too
+   weak. The constant case reaches `K·ε³` only because its coefficients are
+   constant.
 
 Both defects trace to one habit: the statement was written without opening
 `PlanarConnection.exists_rectangleHolonomy` (s868), which had already fixed
