@@ -141,7 +141,7 @@
       "authority": "D1 of the s887 consolidated package (summit reframe) — APPROVED by Mischa s888 (prop-2026-08-26-001, D1: YES); the mathematics itself is L1 charter Layer 12 work",
       "status": "active",
       "created_session": 887,
-      "reverified_session": 888,
+      "reverified_session": 895,
       "non_degeneracy": [
         "NOT the trivial vacuum: positivity/normalization are proved FOR THE CONSTRUCTED measure (the MassGapFromOS S_n ≡ 0 trap is the named anti-pattern).",
         "The 2×2 SU(2) lattice instance must be fully instantiable — the computable non-degeneracy anchor (R5c synergy)."
@@ -180,11 +180,27 @@
           "notes": "Honest half landed: plaqExpectation = ∫(1/N)Re tr U_p dμ_β as a genuine Bochner integral against the constructed wilsonGibbs, with |⟨W_p⟩| ≤ 1 two-sided PROVED (s888 entry bound → trace bound → norm_integral against mass one), integrability proved, SU(2) anchor instantiated. The WilsonLoopExpectation-instance half REPRICED to U4b by statement audit: expectation_pos's docstring justification was invalid (sign-indefinite integrand; exactly 0 at β=0 by character orthogonality) — docstring amended in LatticeGaugeTheory.lean, honest route priced in U4b."
         },
         {
-          "id": "U4b-wilson-loop-instance",
+          "id": "U4b-i-rectangle-geometry",
+          "status": "landed",
+          "what": "The rectangular I×J loop geometry on a concrete finite lattice edge type — sub-unit (i) of the old U4b, split out at s895 per that unit's own note (\"multi-session; split further when picked up\"). No positivity content: this is the construction U4b was priced as needing and that no module supplied (LatticeGaugeTheory's link type is Fin L → Fin d → ℤ, infinite by its own docstring; the s888 Wilson–Gibbs work uses an abstract Fintype E whose one plaquette is four hand-picked labels on Fin 8 with no geometric meaning).",
+          "verify": "lake build; the 1×1 rectangle PROVED equal to the plaquette both existing layers already use; the loop PROVED to be a closed path",
+          "landed_session": 895,
+          "notes": "LANDED in two modules, full build clean (0 errors in 11329 declarations, +33). (1) PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean — Site d L = Fin d → ZMod L (periodic BY CONSTRUCTION, Fintype free), Edge d L = Site × Fin d, rectangleLoop as forwardLeg/reverseWalk giving 2(I+J) oriented edges, loopHolonomy generalizing plaqHolonomy from a Fin-4 tuple to a List, continuity by induction. The load-bearing theorems are the agreement ones: loopHolonomy_rectangle_one_one and loopHolonomy_eq_plaqHolonomy prove the 1×1 rectangle IS the plaquette both layers use, so this is an extension rather than a second parallel geometry. HONESTY REPAIR same session: the module called rectangleLoop a loop and nothing in the build knew what a loop was — a List (Edge × Bool) carries no connectivity, so 'the four legs, in traversal order' was a docstring claim with no forcing function. Added edgeSrc/edgeTgt/IsWalk + rectangleLoop_isClosed (corner identity shiftBy_comm, which holds for μ = ν too, so no side condition), and MUTATION-PROVED the negative control not_isWalk_unreversedRectangle: restore the return legs to the correct order and `decide` reports it proved the opposite proposition. (2) RectangleExpectation.lean — the first fully-constructed W : ℕ → ℕ → ℝ in the tree (creutzRatio and stringTension have only ever been handed hypotheticals or the exponential toy): |W(I,J)| ≤ 1, W(1,1) = the plaquette expectation PlaquetteExpectation.lean already computes, and W(0,0) = 1 EXACTLY — the normalization WilsonLoopExpectation asserts in prose and never establishes, and the only value of W pinned exactly. Three `omit [Fintype E] in` in WilsonGibbsMeasure.lean en route: continuity of an edge factor / plaquette holonomy / Wilson action are product-topology facts that never needed finiteness (Lean auto-includes the section instance in a theorem signature that mentions E). 12 assert_no_sorry + 10 assert_pure_kernel."
+        },
+        {
+          "id": "U4b-ii-positivity-beta-pos",
           "status": "open",
-          "what": "An honest constructed instance of WilsonLoopExpectation — REPRICED out of U4 by the s888 statement audit: expectation_pos demands strict positivity whose old docstring justification was invalid (integrand sign-indefinite: SU(2) center gives Re tr(-1)/2 = -1; at beta = 0 the expectation of a nontrivial loop is EXACTLY 0 by character orthogonality/Schur). Needs: (i) rectangular IxJ loop geometry on a concrete lattice edge type (absent — LatticeGaugeTheory is abstract-G with assumed tr), (ii) a real positivity theorem at beta > 0 (single-plaquette route: g(beta) = E[f exp(beta f)], g(0) = 0 via Haar character orthogonality [needs translation-invariance + Schur], g' = E[f^2 exp(beta f)] > 0), (iii) the beta > 0 restriction surfaced in the instance's statement, not hidden. Multi-session; split further when picked up.",
-          "verify": "lake build; the instance's expectation field is defeq to plaqExpectation at a concrete lattice; expectation_pos proved with no positivity assumed anywhere in its closure",
-          "notes": "created s888 from the U4 statement finding; docstring of expectation_pos amended same session",
+          "what": "A real positivity theorem at β > 0 — sub-unit (ii), the hard half. Single-plaquette route: g(β) = E[f·exp(β·f)] with g(0) = 0 (s888 proved this EXACTLY for SU(2) by the center trick — haar_point_refutes_positivity — no character theory needed) and g'(β) = E[f²·exp(β·f)] > 0. The obstruction is differentiating under the integral sign against the constructed measure and ruling out f ≡ 0 a.e.",
+          "verify": "lake build; 0 < wilsonW P β x μ ν I J for β > 0 on the SU(2) anchor, with no positivity assumed anywhere in its closure",
+          "notes": "split out of U4b at s895. The geometry it needed is U4b-i (landed s895): wilsonW is now a defined object to state positivity ABOUT, and wilsonW_zero_zero = 1 is the exact anchor any argument must reproduce. Still the multi-session half.",
+          "landed_session": null
+        },
+        {
+          "id": "U4b-iii-instance-with-restriction",
+          "status": "open",
+          "what": "The honest WilsonLoopExpectation instance with the β > 0 restriction surfaced in its statement rather than hidden — sub-unit (iii). Depends on (ii).",
+          "verify": "lake build; the instance's expectation field is defeq to wilsonW at a concrete lattice; expectation_pos proved; the β > 0 hypothesis visible in the instance's type, not buried in a docstring",
+          "notes": "split out of U4b at s895. Cheap once (ii) exists; the design question is whether WilsonLoopExpectation itself should carry β as a field (its current shape cannot express the restriction, which is why s888 called every instance spec-level data).",
           "landed_session": null
         },
         {
@@ -195,7 +211,8 @@
           "landed_session": 888,
           "notes": "Non-degeneracy via an EXACT value: plaqExpectation at β=0 is exactly 0, kernel-checked by the SU(2) center trick (centerFlip: −1∈SU(2) on one plaquette edge negates the observable, product-Haar left-invariance via pi.isMulLeftInvariant + suHaar instance re-export preserves the measure, integral_eq_zero_of_mul_left_eq_neg closes). gibbsMeasure_zero/wilsonGibbs_zero prove the β=0 collapse honestly. This upgrades the U4 statement finding to theorem grade: haar_point_refutes_positivity is the kernel-checked refutation that expectation_pos can hold for the constructed integral at β=0 — U4b must carry β>0. No character theory needed: the center element replaces Schur orthogonality for SU(2)."
         }
-      ]
+      ],
+      "reverified_at": "2026-08-31T03:08:19Z"
     }
   ]
 }
