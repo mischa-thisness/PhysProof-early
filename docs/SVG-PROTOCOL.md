@@ -261,6 +261,16 @@ session/heartbeat SVGs write their own, specific to the session's result.
   -->
   ```
 
+  **Never write `-->` inside the sketch** (s891). It closes the XML comment,
+  so every row below it silently becomes markup and the sketch is truncated.
+  The failure does not say so: it presents as a run of
+  `LAYOUT-SKETCH-MISSING-ROW` warnings for exactly the rows that came after,
+  which reads as "you forgot to list these" rather than "your comment ended
+  here". Transliterate the arrow (`-->` → `on`, `→`, or `to`) in **both** the
+  sketch row and the rendered `<text>`, so the row can still quote its run
+  verbatim. Same hazard, different grammar, as the `/-` nesting trap in
+  `docs/GOTCHAS.md` item 13.
+
   **One `(abs_x, abs_y, est_width, font_size, "content")` 5-tuple per
   `<text>` run** — the badge and the principle caption are text runs too,
   so they get a row like any other. Estimate width as

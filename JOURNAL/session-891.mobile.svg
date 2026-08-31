@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" font-family="ui-sans-serif,system-ui,Helvetica,Arial,sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820
+  scale note: rendered in a ~360px column the factor is 360/460 = 0.78,
+  so body 14 units = 10.9px effective and fine 11 units = 8.6px effective.
+  (24, 46, 132, 20, "Session 891")
+  (24, 72, 216, 14, "a specification is a program")
+  (24, 94, 250, 11, "three ran this session; all three failed to")
+  (24, 140, 200, 14, "1 - WHERE THE HEADER GOES")
+  (34, 176, 190, 12, "/- @dashboard ... -/")
+  (34, 208, 120, 12, "import Mathlib")
+  (34, 240, 90, 12, "theorem ...")
+  (34, 158, 130, 12, "spec says: HERE")
+  (24, 284, 320, 11, "error: invalid 'import' command")
+  (24, 308, 280, 12, "403 of 405 files. 0 can comply.")
+  (24, 366, 220, 14, "2 - DISCLOSURE, TWO-SIDED")
+  (40, 406, 110, 12, "note in source")
+  (40, 462, 80, 12, "tag in db")
+  (250, 436, 90, 12, "DISCLOSED")
+  (24, 502, 300, 12, "cut either strand and it re-fires")
+  (24, 560, 200, 14, "3 - ONE DAY IN MAY")
+  (24, 654, 70, 11, "May 23")
+  (330, 654, 80, 11, "Aug 21 on")
+  (24, 678, 320, 12, "982 of 1094, re-reported 3 months")
+  (24, 726, 400, 14, "A specification that names a file, an")
+  (24, 746, 400, 14, "ordering or a count is a program: run the")
+  (24, 766, 400, 14, "smallest version and the machine tells you")
+  (24, 786, 400, 14, "what reading it cannot.")
+  (24, 812, 300, 11, "s891 - 3 specs run, 3 defective, 0 theorems")
+-->
+<defs>
+  <linearGradient id="mf" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0d1420"/><stop offset="1" stop-color="#080c14"/>
+  </linearGradient>
+  <marker id="mar" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+    <path d="M0,0 L7,3.5 L0,7 z" fill="#e0684f"/>
+  </marker>
+  <marker id="mag" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+    <path d="M0,0 L7,3.5 L0,7 z" fill="#6fbf8e"/>
+  </marker>
+</defs>
+<rect width="460" height="820" fill="url(#mf)"/>
+
+<text x="24" y="46" font-size="20" font-style="italic" fill="#d6e2f0">Session 891</text>
+<text x="24" y="72" font-size="14" fill="#c2d2e4">a specification is a program</text>
+<text x="24" y="94" font-size="11" fill="#7d8fa6">three ran this session; all three failed to</text>
+<line x1="24" y1="112" x2="436" y2="112" stroke="#1c2740"/>
+
+<!-- ===== 1 : the ungrammatical template ===== -->
+<text x="24" y="140" font-size="14" font-weight="600" fill="#8fb4ff">1 - WHERE THE HEADER GOES</text>
+<text x="34" y="158" font-size="12" fill="#e0684f">spec says: HERE</text>
+<rect x="28" y="164" width="290" height="6" rx="1" fill="none" stroke="#e0684f" stroke-dasharray="4 3"/>
+<rect x="28" y="176" width="290" height="22" rx="3" fill="#182238" stroke="#2c3d5c"/>
+<text x="36" y="191" font-size="12" fill="#9db2cc" font-family="ui-monospace,monospace">/- @dashboard ... -/</text>
+<rect x="28" y="206" width="290" height="22" rx="3" fill="#1d2a1e" stroke="#3c5a41"/>
+<text x="36" y="221" font-size="12" fill="#8fc79c" font-family="ui-monospace,monospace">import Mathlib</text>
+<rect x="28" y="236" width="290" height="22" rx="3" fill="#182238" stroke="#2c3d5c"/>
+<text x="36" y="251" font-size="12" fill="#9db2cc" font-family="ui-monospace,monospace">theorem ...</text>
+<path d="M340,182 L326,170" stroke="#e0684f" stroke-width="1.6" fill="none" marker-end="url(#mar)"/>
+<line x1="170" y1="262" x2="170" y2="272" stroke="#e0684f" stroke-width="1.2"/>
+<rect x="22" y="272" width="352" height="24" rx="3" fill="#2a1418" stroke="#6b2f34"/>
+<text x="30" y="288" font-size="11" fill="#e88b78" font-family="ui-monospace,monospace">error: invalid 'import' command</text>
+<text x="24" y="318" font-size="12" fill="#7d8fa6">403 of 405 files. 0 can comply.</text>
+
+<!-- ===== 2 : two-sided disclosure ===== -->
+<line x1="24" y1="340" x2="436" y2="340" stroke="#1c2740"/>
+<text x="24" y="366" font-size="14" font-weight="600" fill="#8fb4ff">2 - DISCLOSURE, TWO-SIDED</text>
+<rect x="30" y="388" width="150" height="26" rx="13" fill="#16241c" stroke="#3f6b4e"/>
+<text x="40" y="406" font-size="12" fill="#8fc79c">note in source</text>
+<rect x="30" y="444" width="110" height="26" rx="13" fill="#16241c" stroke="#3f6b4e"/>
+<text x="40" y="462" font-size="12" fill="#8fc79c">tag in db</text>
+<path d="M182,400 C214,400 206,424 224,428" stroke="#6fbf8e" stroke-width="1.6" fill="none" marker-end="url(#mag)"/>
+<path d="M142,456 C196,456 206,438 224,434" stroke="#6fbf8e" stroke-width="1.6" fill="none" marker-end="url(#mag)"/>
+<circle cx="240" cy="431" r="11" fill="none" stroke="#6fbf8e" stroke-width="1.6"/>
+<path d="M235,431 l4,5 l7,-10" stroke="#6fbf8e" stroke-width="1.8" fill="none"/>
+<text x="258" y="436" font-size="12" fill="#6fbf8e">DISCLOSED</text>
+<line x1="190" y1="418" x2="214" y2="394" stroke="#e0684f" stroke-width="1.4"/>
+<line x1="214" y1="418" x2="190" y2="394" stroke="#e0684f" stroke-width="1.4"/>
+<text x="24" y="502" font-size="12" fill="#7d8fa6">cut either strand and it re-fires</text>
+
+<!-- ===== 3 : the frozen storm ===== -->
+<line x1="24" y1="534" x2="436" y2="534" stroke="#1c2740"/>
+<text x="24" y="560" font-size="14" font-weight="600" fill="#8fb4ff">3 - ONE DAY IN MAY</text>
+<line x1="28" y1="642" x2="436" y2="642" stroke="#2c3d5c"/>
+<rect x="42" y="580" width="11" height="62" fill="#e0684f"/>
+<rect x="56" y="626" width="11" height="16" fill="#e0684f" opacity="0.7"/>
+<rect x="96" y="634" width="6" height="8" fill="#4a6285"/><rect x="128" y="636" width="6" height="6" fill="#4a6285"/>
+<rect x="164" y="634" width="6" height="8" fill="#4a6285"/><rect x="200" y="636" width="6" height="6" fill="#4a6285"/>
+<rect x="238" y="636" width="6" height="6" fill="#4a6285"/><rect x="276" y="634" width="6" height="8" fill="#4a6285"/>
+<rect x="312" y="636" width="6" height="6" fill="#4a6285"/>
+<path d="M336,616 L336,606 L420,606 L420,616" stroke="#6fbf8e" stroke-width="1.4" fill="none"/>
+<text x="24" y="662" font-size="11" fill="#7d8fa6">May 23</text>
+<text x="330" y="662" font-size="11" fill="#6fbf8e">Aug 21 on</text>
+<text x="24" y="688" font-size="12" fill="#7d8fa6">982 of 1094, re-reported 3 months</text>
+
+<!-- ===== caption ===== -->
+<line x1="24" y1="706" x2="436" y2="706" stroke="#1c2740"/>
+<text x="24" y="732" font-size="14" fill="#c2d2e4">A specification that names a file, an</text>
+<text x="24" y="752" font-size="14" fill="#c2d2e4">ordering or a count is a program: run the</text>
+<text x="24" y="772" font-size="14" fill="#c2d2e4">smallest version and the machine tells you</text>
+<text x="24" y="792" font-size="14" fill="#c2d2e4">what reading it cannot.</text>
+
+<text x="24" y="812" font-size="11" font-style="italic" fill="#5d6f86">s891 - 3 specs run, 3 defective, 0 theorems</text>
+</svg>
