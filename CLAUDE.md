@@ -283,7 +283,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-30T16:46:30-06:00 -->
+<!-- Last updated: 2026-08-30T18:46:43-06:00 -->
 
 ## Current Project State
 
@@ -316,15 +316,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       890 sessions
+       891 sessions
 
 ### Next Priority
-1. **`prop-2026-08-30-001` still needs Mischa's per-item pass.** A14 (the
-   always-load contract) is the load-bearing item and this session produced its
-   first real measurement — see *Open questions*.
-2. **Finish LEI-B**: the three report-only linters, `lift-module-header.py`
-   (write and self-test; do **not** apply), the papers render-audit plumbing.
-   `prop-2026-08-30-002` stays open until then.
-3. **A12's content half** — 49 unauthored tour stops. One pathway per session,
-   written properly, beats all of them written thinly.
+1. **`prop-2026-08-30-001` needs Mischa's per-item pass, and A5 needs two
+   amendments before anyone applies anything.**
+   - *The template is ungrammatical.* It requires the `/-!` above the imports in
+     403 of 405 files, and Lean forbids a command before `import`. The only
+     legal placement is immediately after the last import.
+   - *The move destroys the dashboard's node bodies, and A5's risk list points
+     at the wrong consumers.* A5 names `enrich-references.py` and
+     `apply-paper-links.py` as the inserters to re-test; both are **fine** —
 - …(truncated — see latest journal)
