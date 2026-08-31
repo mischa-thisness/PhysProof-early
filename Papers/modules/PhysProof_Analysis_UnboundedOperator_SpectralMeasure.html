@@ -116,7 +116,7 @@ A <strong>projection-valued measure</strong> $E$ on $H$ assigns to each $S \subs
 <ol>
 <li><strong>Normalization:</strong> $E(\varnothing) = 0$ and $E(\mathbb{R}) = I$;</li>
 <li><strong>Multiplicativity:</strong> $E(S \cap T) = E(S)\, E(T)$ for all $S, T$;</li>
-<li><strong>$\sigma$-additivity:</strong> for any pairwise-disjoint family $(f_i)_{i\in\mathbb{N}}$ of sets and any $x \in H$, the partial sums $\sum_{i<n} E(f_i)x$ converge in norm to $E\big(\bigcup_i f_i\big)x$.</li>
+<li><strong>$\sigma$-additivity:</strong> for any pairwise-disjoint family $(f_i)_{i\in\mathbb{N}}$ of sets and any $x \in H$, the partial sums $\sum_{i\lt n} E(f_i)x$ converge in norm to $E\big(\bigcup_i f_i\big)x$.</li>
 </ol>
 </div>
 
@@ -143,7 +143,7 @@ $$\Big\|E\big(\textstyle\bigcup_i f_i\big)x\Big\|^2 \;=\; \sum_{i} \|E(f_i)x\|^2
 
 <div class="thm-proof">
 The finite version is the orthogonal Pythagorean identity: if $v_0,\dots,v_{n-1}$ are pairwise orthogonal then $\big\|\sum_i v_i\big\|^2 = \sum_i \|v_i\|^2$, proved by induction—adding one term $v_a$ to an orthogonal block, the cross term $\langle v_a, \sum_{i} v_i\rangle$ vanishes by linearity and pairwise orthogonality, so $\|v_a + \sum_i v_i\|^2 = \|v_a\|^2 + \|\sum_i v_i\|^2$. Applying this to $v_i = E(f_i)x$, which are orthogonal by the disjointness lemma, gives
-$$\Big\|\sum_{i<n} E(f_i)x\Big\|^2 = \sum_{i<n}\|E(f_i)x\|^2.$$
+$$\Big\|\sum_{i\lt n} E(f_i)x\Big\|^2 = \sum_{i\lt n}\|E(f_i)x\|^2.$$
 By $\sigma$-additivity the left side converges, as $n\to\infty$, to $\|E(\bigcup_i f_i)x\|^2$ (the map $v \mapsto \|v\|^2$ being continuous). Hence the nonnegative partial sums on the right converge to the same limit, which is exactly the assertion that the series has the stated sum.
 </div>
 

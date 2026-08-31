@@ -149,7 +149,7 @@ $$\bigl|\{\, w : |w| = n \ \wedge\ K_{\text{bits}}(U,w) < c \,\}\bigr| \;\le\; c
 The map $w \mapsto K_{\text{bits}}(U, w)$ sends this set into $\{0, 1, \ldots, c-1\} = \operatorname{Iio} c$, since membership requires $K_{\text{bits}}(U,w) < c$. It remains to show the map is injective on the set. For a universal $U$, $K_{\text{bits}}$ is globally injective (<code>K_bits_injective_of_universal</code>): if $K_{\text{bits}}(U,w_1) = K_{\text{bits}}(U,w_2) = p$, then by minimality $\operatorname{Nat.find}$ selects the same program $p$, and $\operatorname{eval}(U,p)$ — a function — yields a single output. Hence the byte-encodings of $w_1$ and $w_2$ coincide, and injectivity of <code>encodeBoolListAsBytes</code> forces $w_1 = w_2$. An injection into a $c$-element set bounds the cardinality by $c$ (<code>Set.ncard_le_ncard_of_injOn</code> with <code>Set.ncard_Iio_nat</code>).
 </div>
 
-<p>Composing with the elementary inequality $c \le 2^c$ (<code>Nat.lt_two_pow_self</code>) gives the $2^c$ form (<code>compressible_at_length_bounded_pow</code>) that matches the test cover bound. Introducing the same-length compressibility set $\operatorname{compressibleAtLength}(U,m,n) = \{ w : |w|=n \wedge K_{\text{bits}}(U,w) + m < n \}$ and noting $K(w)+m<n \iff K(w) < n-m$ when $m \le n$ (<code>compressibleAtLength_eq</code>) yields the headline lemma.</p>
+<p>Composing with the elementary inequality $c \le 2^c$ (<code>Nat.lt_two_pow_self</code>) gives the $2^c$ form (<code>compressible_at_length_bounded_pow</code>) that matches the test cover bound. Introducing the same-length compressibility set $\operatorname{compressibleAtLength}(U,m,n) = \{ w : |w|=n \wedge K_{\text{bits}}(U,w) + m < n \}$ and noting $K(w)+m\lt n \iff K(w) < n-m$ when $m \le n$ (<code>compressibleAtLength_eq</code>) yields the headline lemma.</p>
 
 <div class="thm-env thm-lemma">
 <strong>(Restricted Kraft counting, <code>kraft_counting_restricted</code>.)</strong> For a universal interpreter $U$ and $m \le n$,
@@ -157,7 +157,7 @@ $$\bigl|\operatorname{compressibleAtLength}(U, m, n)\bigr| \;\le\; 2^{\,n-m}.$$
 </div>
 
 <div class="thm-proof">
-Rewriting the compressibility condition $K_{\text{bits}}(U,w)+m<n$ as $K_{\text{bits}}(U,w) < n-m$ (valid since $m \le n$), the set becomes $\{w : |w|=n \wedge K_{\text{bits}}(U,w) < n-m\}$. Apply <code>compressible_at_length_bounded_pow</code> with $c = n-m$.
+Rewriting the compressibility condition $K_{\text{bits}}(U,w)+m\lt n$ as $K_{\text{bits}}(U,w) < n-m$ (valid since $m \le n$), the set becomes $\{w : |w|=n \wedge K_{\text{bits}}(U,w) < n-m\}$. Apply <code>compressible_at_length_bounded_pow</code> with $c = n-m$.
 </div>
 
 <p>Geometrically, this exhibits the same-length compressible strings as a subset of the diagonal-test prefix set: extending a compressible $w$ by trailing <code>false</code> bits via <code>extendWithFalse</code> produces a sequence in the compressibility level whose length-$n$ prefix is exactly $w$ (<code>compressibleAtLength_subset_prefixesAt</code>, using <code>seqPrefix_extendWithFalse</code>).</p>

@@ -212,7 +212,7 @@ The combination $p \mapsto \mathrm{tr}\,p_{.1} - \lambda_0 - \lambda_2$ is conti
 Substitute the spectral decomposition $A = U D V$ with $D = \mathrm{diag}(\lambda)$, $U$ the eigenvector unitary, $V = U^\star$. Reassociate $(UDV)(UDV) = UD(VU)DV$ and use $VU = U^\star U = 1$, then cyclicity of trace (<code>trace_mul_comm</code>) to reduce $\mathrm{tr}(UDDV) = \mathrm{tr}(DD)$. By <code>diagonal_mul_diagonal</code> and <code>trace_diagonal</code> this is $\sum_i \lambda_i^2$; the $\mathbb{R}$-coercion is the identity. Reindex to $\mathrm{eigenvalues}_0$ exactly as in the trace lemma.
 </div>
 
-<p>Newton–Girard then delivers the second elementary symmetric polynomial $e_2 = \sum_{i<j}\lambda_i\lambda_j$ via $2e_2 = (\sum_i \lambda_i)^2 - \sum_i \lambda_i^2 = (\mathrm{tr}\,A)^2 - \mathrm{tr}(A^2)$, a continuous quantity (<code>continuous_twice_e2_hermitian_subtype</code>; the factor of $2$ is retained to avoid division). For $n = 4$, writing $s = \lambda_1 + \lambda_2$ and grouping Vieta's relation gives</p>
+<p>Newton–Girard then delivers the second elementary symmetric polynomial $e_2 = \sum_{i\lt j}\lambda_i\lambda_j$ via $2e_2 = (\sum_i \lambda_i)^2 - \sum_i \lambda_i^2 = (\mathrm{tr}\,A)^2 - \mathrm{tr}(A^2)$, a continuous quantity (<code>continuous_twice_e2_hermitian_subtype</code>; the factor of $2$ is retained to avoid division). For $n = 4$, writing $s = \lambda_1 + \lambda_2$ and grouping Vieta's relation gives</p>
 
 $$2\lambda_1\lambda_2 = \big[(\mathrm{tr}\,A)^2 - \mathrm{tr}(A^2)\big] - 2(\lambda_0 + \lambda_3)(\lambda_1+\lambda_2) - 2\lambda_0\lambda_3,$$
 

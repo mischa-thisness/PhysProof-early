@@ -129,7 +129,7 @@ $$\int_{\mathbb{R}} \sum_{k < n} c_k\, \mathbf{1}_{[a_k,\, a_{k+1})}(t)\, d\mu_x
 
 <div class="thm-proof">
 The proof is three rewrites, each a clean application of a Mathlib lemma. First, each summand $t \mapsto c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t)$ is measurable: the indicator of a measurable set with constant value $1$ is measurable (<code>measurable_indicator_const_iff</code> applied to $[a_k, a_{k+1})$), and scaling by the constant $c_k$ preserves measurability (<code>Measurable.const_mul</code>). With measurability of every term in hand, <code>lintegral_finset_sum</code> interchanges the integral and the finite sum,
-$$\int \sum_{k<n} g_k \, d\mu = \sum_{k<n} \int g_k\, d\mu,$$
+$$\int \sum_{k\lt n} g_k \, d\mu = \sum_{k\lt n} \int g_k\, d\mu,$$
 a step that is valid for nonnegative measurable integrands without any integrability side condition — one of the conveniences of working in $\mathbb{R}_{\geq 0}^\infty$, where every $\int^-$ converges. Next, for each fixed $k$, the constant $c_k$ is pulled outside its integral by <code>lintegral_const_mul</code>, again using measurability of the indicator. What remains in each term is exactly the indicator base case, $\int \mathbf{1}_{[a_k, a_{k+1})}\, d\mu_x = \mu_x([a_k, a_{k+1}))$, which the previous lemma supplies. Summing the term-by-term equalities via <code>Finset.sum_congr</code> yields the claim. $\square$
 </div>
 

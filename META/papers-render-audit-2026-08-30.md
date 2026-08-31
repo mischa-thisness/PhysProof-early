@@ -143,14 +143,120 @@ So the live render-failure set is **two**: `MatrixLieGroup.lean` (the unescaped
 
 ## What is still open
 
-- The two failures outside the startup window — `Physics/GUT/CouplingUnification.lean`
-  (`katex_errors`, index 126) and `Validation/QuantumInfo/HBTCoherenceTest.lean`
-  (`no_katex`, index 227) — were not re-audited this session.
-- **The two defect classes are not fixed**, only named and localized. Both are
-  generator-side: `psmallmatrix` needs a KaTeX macro or a rewrite to
-  `\left(\begin{smallmatrix}…\end{smallmatrix}\right)`, and the math emitter
-  needs to escape `<`.
 - The retry is a mechanism fix for a contention hypothesis. It removes the
   15 s ceiling and adds attempts; it has not been proved against the loaded
   conditions of a full cold run, because reproducing those conditions means
   reproducing the run.
+  — **Closed the same session.** The full cold run above went 21 harness
+  faults → 0. See "The full cold run".
+- `Validation/QuantumInfo/HBTCoherenceTest.lean`, the s848 `no_katex` outside
+  the startup window, passes in the cold run with 120 KaTeX elements.
+
+---
+
+# s895 — the `<`-in-math rule, written
+
+The item this file left open was named precisely: *"separating intentional
+HTML from an unescaped comparison operator needs a rule nobody has written
+yet"*. Here it is. It is small because the population is small, and the
+population was only knowable because s894 measured it instead of guessing.
+
+## The rule
+
+> Inside a math span, a tag-shaped `<` is escaped to `\lt` **unless** it opens
+> a recognized inline HTML tag from an allowlist (`code`, `kbd`, `var`, `samp`,
+> `sub`, `sup`, `em`, `strong`, `b`, `i`, `u`, `span`, `br`).
+
+Two boundaries, both deliberate and both pinned by a self-test case:
+
+- **Tag-shaped means `<` followed by an ASCII letter or `/`.** HTML5's
+  tag-open state requires a letter, so `i<2n` was never a defect — the browser
+  emits that `<` as a character. It is left alone. (This boundary was found by
+  the self-test failing on my first expectation, which had `i<2n` escaped. The
+  code was right and the test was wrong.)
+- **Math spans only.** A `<code>` in prose is the paper writer's markup and is
+  not ours to rewrite.
+
+`\lt` rather than `&lt;`: it is a KaTeX *and* MathJax macro, so the character
+never reaches the HTML parser at all, on module papers (KaTeX) and pillar
+papers (MathJax) alike.
+
+## What it moved
+
+All 33 tag-shaped `<` inside math were read at source before the rule was
+written:
+
+| class | count | files | disposition |
+|---|---:|---:|---|
+| comparison operator (`i<j`, `0<C`, `\sum_{I<J<K}`, `\prod_{i<j}`, …) | 29 | 15 | escaped |
+| deliberate markup (`\text{<code>nagata_strictly_above_sql</code>}`) | 4 | 1 | untouched |
+
+The exporter now prints its own footprint — `KaTeX rewrites applied:
+empty_env=1 lt_in_math=29 psmallmatrix=4` — because a transform that silently
+edits 235 published pages is exactly the shape of thing that becomes
+unauditable. The measured 29/15 and the reported 29 agree.
+
+## The third defect: a bare `\end{}`
+
+`CouplingUnification.lean` was the last live render failure and it was not the
+`<` class at all. Its unification-condition display ends
+
+```
+… = \alpha_3^{-1}(M_{\mathrm{GUT}}). \end{}$$
+```
+
+A bare `\end{}` names no environment, is never valid TeX, and makes KaTeX
+abort the entire span — the whole formula rendered as a red ParseError box on
+the published page. **One instance across 235 papers**, so a one-off, not a
+class. Stripped generator-side rather than in `.papers-db` because
+`.papers-db` is a generated artifact: a hand-fix there leaves nothing to catch
+a recurrence the next time `make papers` runs.
+
+## Verification, off the pointed path
+
+The audit harness reaches a paper through `wrangler kv put` → dashboard node.
+A fix verified only through that path is verified where it points. So the
+check here is a separate probe that loads `Papers/modules/*.html` directly in
+puppeteer and reads KaTeX's own `.katex-error` elements, including the `title`
+attribute carrying KaTeX's message — which is how the `\end{}` was identified
+at all, rather than guessed from the source.
+
+| paper | before | after |
+|---|---|---|
+| `MatrixLieGroup` | 1 error (formula + following sentence eaten) | **271 KaTeX / 0** |
+| `CouplingUnification` | 1 error (ParseError, whole span) | **133 KaTeX / 0** |
+| `CompactSimple` | 3 errors (`psmallmatrix`) | **232 / 0** |
+| `SOConnectivity` | 1 error (`psmallmatrix`) | **215 / 0** |
+| `HeisenbergMetrologyTest` | 0 — the deliberate class | **119 / 0**, markup intact |
+
+**The live render-failure set is now empty**, and the escape was checked
+corpus-wide two independent ways, because a rewrite that touches 235 published
+pages can break a formula somewhere nobody was looking:
+
+- **Rendered.** The probe was run over all 236 generated pages and **exited 0**,
+  which it does only when no page reported a `.katex-error` and no page
+  faulted. (The command piped through `tail -80`, so only the last 80 lines
+  were retained; the exit code covers the whole run, the per-page lines for the
+  first 156 do not survive. Stated because a reader should know which half of
+  this is a log and which half is an exit status.)
+- **Statically, on the artifact.** Re-scanning the 236 generated files: **0**
+  tag-shaped `<` inside a math span outside an allowlisted tag, and **0** bare
+  empty environments. This is the complement of the render check — it reads the
+  bytes rather than the browser — and it agrees.
+
+Six mutants were run against the rule; all six were caught, each by the
+fixture written for it: drop the escape (3 fixtures fire), drop `code` from the
+allowlist (`deliberate-code-tag`, `mixed-span`), escape every `<` rather than
+tag-shaped ones (`digit-is-not-tag-shaped`, `space-is-not-tag-shaped`), escape
+outside math (`prose-outside-math`), a non-idempotent replacement (3 fire), and
+an allowlist that shadows the escape (`mixed-span`).
+
+## A standing trap, recorded
+
+Re-exporting reverts two files, because `.papers-db` is **behind** the on-disk
+HTML for them: `BlackHoleShadowTest` (pre-rename
+`kerr_shadow_diameter_coefficient_value`) and `FundamentalConstantsTest` (an
+α⁻¹ band of `[137, 137.04]` where the on-disk page and the Lean statement both
+say `[137.03, 137.04]`). Both were reverted with `git checkout --` in s894 and
+again in s895. Any future `export-papers-html.py` run must check
+`git diff --stat Papers/modules` for these two names.

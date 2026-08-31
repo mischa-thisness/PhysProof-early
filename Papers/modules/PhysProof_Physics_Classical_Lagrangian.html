@@ -121,8 +121,8 @@ $$ \frac{d}{d\varepsilon}\Bigg|_{\varepsilon=0}\int_a^b L\bigl(q(t)+\varepsilon\
 <p>The principal theorem is the biconditional joining these two. We state it now and devote the remainder of the paper to its constituent lemmas and their proofs. Every theorem below is <strong>fully proved in Lean 4 and verified sorry-free</strong> by <code>assert_no_sorry</code> guards; there are no open problems in this module.</p>
 
 <div class="thm-env thm-theorem">
-<p><strong>(Hamilton's Principle.)</strong> Let $q:\mathbb{R}\to\mathbb{R}$ be $C^2$ and let $L$ be jointly $C^2$ in its two arguments. Then $q$ satisfies the Euler–Lagrange equation if and only if $q$ is a stationary point of the action on every interval $[a,b]$ with $a<b$:
-$$ \texttt{isEulerLagrange } L\, q \;\Longleftrightarrow\; \forall\, a<b,\ \texttt{isActionStationary } L\, a\, b\, q. $$</p>
+<p><strong>(Hamilton's Principle.)</strong> Let $q:\mathbb{R}\to\mathbb{R}$ be $C^2$ and let $L$ be jointly $C^2$ in its two arguments. Then $q$ satisfies the Euler–Lagrange equation if and only if $q$ is a stationary point of the action on every interval $[a,b]$ with $a\lt b$:
+$$ \texttt{isEulerLagrange } L\, q \;\Longleftrightarrow\; \forall\, a\lt b,\ \texttt{isActionStationary } L\, a\, b\, q. $$</p>
 </div>
 
 <h2>The Four Pillars</h2>
@@ -132,7 +132,7 @@ $$ \texttt{isEulerLagrange } L\, q \;\Longleftrightarrow\; \forall\, a<b,\ \text
 <h3>1. The Fundamental Lemma of the Calculus of Variations</h3>
 
 <div class="thm-env thm-lemma">
-<p><strong>(Du Bois-Reymond.)</strong> Let $a<b$ and let $f$ be continuous on $[a,b]$. If
+<p><strong>(Du Bois-Reymond.)</strong> Let $a\lt b$ and let $f$ be continuous on $[a,b]$. If
 $$ \int_a^b f(t)\,\eta(t)\,dt = 0 $$
 for every smooth $\eta$ with $\eta(a)=\eta(b)=0$, then $f(t)=0$ for all $t\in[a,b]$.</p>
 </div>
