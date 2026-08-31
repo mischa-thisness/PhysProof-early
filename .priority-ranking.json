@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-30T20:58:09.705835",
+  "generated": "2026-08-31T15:51:44.537931",
   "total_scored": 7,
   "frontier_count": 0,
   "targets": [
@@ -84,6 +84,46 @@
       "triage_verdict": "FATIGUED"
     },
     {
+      "name": "latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "line": 198,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 40,
+      "components": {
+        "base": 50,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
+      "name": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 403,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 40,
+      "components": {
+        "base": 50,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -10,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "FATIGUED"
+    },
+    {
       "name": "horizontalLift_unique",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "line": 1608,
@@ -102,46 +142,6 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
-    },
-    {
-      "name": "latticeGapSurvivesContinuumLimit_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 198,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 16,
-      "components": {
-        "base": 26,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
-    },
-    {
-      "name": "uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 403,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 16,
-      "components": {
-        "base": 26,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": -10,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "FATIGUED"
     }
   ]
 }

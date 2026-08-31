@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T02:58:53.411615+00:00",
+  "generated": "2026-08-31T21:52:30.306847+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -528,6 +528,19 @@
       "proof_preview": "by   have hxn : (0 : \u211d) \u2264 \u2016x\u2016 := norm_nonneg x   have hyn : (0 : \u211d) \u2264 \u2016y\u2016 := norm_nonneg y   calc \u2016x * y - y * x\u2016 \u2264 \u2016x * y\u2016 + \u2016y * x\u2016 := norm_sub_le _ _     _ \u2264"
     },
     {
+      "name": "norm_rectHolonomy_sub_area_le",
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 573,
+      "unused": [
+        "hS1",
+        "hT1"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set N : \u211d := \u2016(1 : \ud835\udd38)\u2016 with hN   set E : \u211d := N * Real.exp m with hEdef   have hNnn : 0 \u2264 N := by rw [hN]; exact norm_nonneg _   have hEnn : 0 \u2264 E := by po"
+    },
+    {
       "name": "redundancy_le_of_capacity",
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
       "line": 275,
@@ -1006,6 +1019,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have h\u03b8\u03c0 : \u03b8 \u2264 Real.pi := by have := Real.pi_pos; linarith   have hmono : Real.cos \u03b8 \u2264 Real.cos (Real.arccos r) :=     Real.cos_le_cos_of_nonneg_of_le_pi ("
+    },
+    {
+      "name": "countP_range_zero_eq_one",
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 267,
+      "unused": [
+        "hI"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   induction I with   | zero => omega   | succ n ih =>       rcases Nat.eq_zero_or_pos n with h | h       \u00b7 subst h; decide       \u00b7 rw [List.range_succ, List."
     },
     {
       "name": "couplingRecursion_increment_uniform_bound",
@@ -1500,6 +1525,30 @@
       "proof_preview": "by               intro \u27e8f, hf\u27e9      have hs00 : @inner \u2102 H_S _ (s 0) (s 0) = 1 :=     inner_self_eq_one_of_norm_eq_one (hs.norm_eq_one 0)   have hs11 : @inner \u2102"
     },
     {
+      "name": "norm_exp_swap_sub_bracket_le",
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 246,
+      "unused": [
+        "hE"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set U : \ud835\udd38 := NormedSpace.exp X - (1 + X) with hU   set V : \ud835\udd38 := NormedSpace.exp Y - (1 + Y) with hV   have hX2E : 0 \u2264 cX ^ 2 * E := by positivity   have hY"
+    },
+    {
+      "name": "norm_rectHolonomy_sub_identification_le",
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 298,
+      "unused": [
+        "h\u03b51"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set N : \u211d := \u2016(1 : \ud835\udd38)\u2016 with hN   set E : \u211d := N * Real.exp m with hEdef   have hNnn : 0 \u2264 N := by rw [hN]; exact norm_nonneg _   have hEnn : 0 \u2264 E := by po"
+    },
+    {
       "name": "normalized_T_images_orthonormal",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
       "line": 410,
@@ -1945,10 +1994,10 @@
     }
   ],
   "stats": {
-    "total_findings": 157,
+    "total_findings": 161,
     "findings_with_3plus": 12,
     "high_confidence": 14,
-    "low_confidence": 143,
+    "low_confidence": 147,
     "high_confidence_3plus": 3
   }
 }

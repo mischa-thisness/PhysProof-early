@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-30T20:58:09.190856",
+  "generated": "2026-08-31T15:51:44.019200",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -37863,6 +37863,191 @@
       "session": 894,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked: reading the repository's own pricing instead of re-deriving it.**",
+      "session": 895,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the refactor that made the theorem possible.** `rectangleLoop`'s",
+      "session": 895,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rectangleLoop"
+      ]
+    },
+    {
+      "description": "**Worked: mutation on every control.** Five mutants this session, all caught:",
+      "session": 895,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work at first: three attempts at a browser probe.** `headless: 'new'`",
+      "session": 895,
+      "heading": "What worked",
+      "sorry_refs": [
+        "headless: 'new'"
+      ]
+    },
+    {
+      "description": "--use-gl=swiftshader`). Two of the three attempts were spent testing a",
+      "session": 895,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work: piping a one-hour background probe through `tail -80`.** It",
+      "session": 895,
+      "heading": "What worked",
+      "sorry_refs": [
+        "tail -80"
+      ]
+    },
+    {
+      "description": "**The name that asserts a property.** `rectangleLoop` is a *loop*; `IsWalk` is",
+      "session": 895,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "rectangleLoop",
+        "IsWalk"
+      ]
+    },
+    {
+      "description": "**The negative control as a mutation of the definition.** `IsWalk` could have",
+      "session": 895,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "IsWalk"
+      ]
+    },
+    {
+      "description": "**Centrality as the thing that survives noncommutativity.** `SU(N)` does not",
+      "session": 895,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "SU(N)"
+      ]
+    },
+    {
+      "description": "**`omit` as a strict generalization.** Lean auto-includes an instance-implicit",
+      "session": 895,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "omit"
+      ]
+    },
+    {
+      "description": "**path**. Informally they are the same object: a Wilson loop *is* the sequence",
+      "session": 895,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 checking the sign numerically with a mutation control, before",
+      "session": 896,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 refusing the drafted route.** The road said U6 was U3 one order",
+      "session": 896,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 independent adversarial verification, dispatched in parallel with",
+      "session": 896,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work, and was caught \u2014 I wrote a definition that already existed.**",
+      "session": 896,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work, and was caught \u2014 my own hour-old docstring was false.** I wrote",
+      "session": 896,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*unwitnessed*\". It does not: the census credits it three witnesses and never",
+      "session": 896,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work, and was caught \u2014 the road reported COMPLETE with its target",
+      "session": 896,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`exact-identity-before-estimate`** \u2014 REUSABLE, and it is a choice of *where",
+      "session": 896,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "exact-identity-before-estimate"
+      ]
+    },
+    {
+      "description": "**`the-detector-credits-a-wrapper`** \u2014 REUSABLE as a reading rule for any",
+      "session": 896,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "the-detector-credits-a-wrapper"
+      ]
+    },
+    {
+      "description": "**`a-silent-cap-hides-the-hit`** \u2014 the `head -N` on a correct search is the",
+      "session": 896,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "a-silent-cap-hides-the-hit",
+        "head -N"
+      ]
+    },
+    {
+      "description": "*was* right. The house rule already says a bounded workflow must log what it",
+      "session": 896,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Lean forced precision on: which order the two sides of an exact identity go",
+      "session": 896,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Surprising: `Exists.choose` on a literal witness is still opaque.**",
+      "session": 896,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Exists.choose"
+      ]
+    },
+    {
+      "description": "**Surprising: a `def : Prop` with no proof and no `sorry` is a better carrier",
+      "session": 896,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "def : Prop",
+        "sorry"
+      ]
+    },
+    {
+      "description": "**The guards caught their own author twice.** `assert_pure_kernel` fired on a",
+      "session": 896,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "assert_pure_kernel"
+      ]
     }
   ],
   "successful_strategies": [
@@ -42037,6 +42222,66 @@
       "type": "pattern",
       "context": "a_scan_must_assert_it_found_something",
       "description": "A source-scanning check can pass by finding nothing. My glossary-completeness check enumerates every skip code the file emits and requires each to have an explanation -- but if the regex drifts from the call shape it finds zero codes and passes vacuously. So it ships with a second assertion that the"
+    },
+    {
+      "type": "strategy",
+      "context": "session_895",
+      "description": "session 895: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "road-2026-08-26-003",
+      "description": "Objective s895: DECLINE the ranked #1 a ninth time (s887 target_hit_rate=0.0, unchanged warrant) and TAKE THE LEAN SEAT after seven instrument sessions. Splitting road-003 U4b as its own note instructs -- the rectangular IxJ loop geometry on a concrete lattice edge type is sub-unit (i) and has NO po"
+    },
+    {
+      "type": "discovery",
+      "context": "lattice_rectangle",
+      "description": "The module I had just written called rectangleLoop a loop and nothing in the build knew what a loop was. A List (Edge x Bool) carries no connectivity. Added IsWalk + rectangleLoop_isClosed, then mutation-proved the negative control: put the return legs back in the correct order and decide reports it"
+    },
+    {
+      "type": "discovery",
+      "context": "papers_render",
+      "description": "The <-in-math class closed: 29 comparison operators escaped to \\lt across 15 papers, 4 deliberate <code> tags in \\text{} left alone. Boundary found by my own self-test failing on my expectation -- HTML5 needs a LETTER after < to open a tag, so i<2n was never a defect. Plus a bare \\end{} in CouplingU"
+    },
+    {
+      "type": "strategy",
+      "context": "session_896",
+      "description": "session 896: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "896",
+      "description": "Objective: road-002 U6 \u2014 the \u2212\u03b5\u00b2\u00b7F identification at rung 3. U1-U4 landed s888; U5 (numeric) + U6 (identification) remain. Following the s895 move that worked: SPLIT the unit before pricing it. Declining ranked #1 horizontalLift_unique for the 10th session on s887's measured target_hit_rate=0.0 warr"
+    },
+    {
+      "type": "strategy",
+      "context": "ThirdOrderDemand",
+      "description": "The route around BCH: H*(exp Y * exp X) = exp X * exp Y is EXACT (the two inverse pairs cancel), so H - 1 = (exp X exp Y - exp Y exp X) * exp(-X) exp(-Y). Expanding only to FIRST order in each exponential -- exp x = 1 + x + E with the Mathlib remainder bound -- the difference is [X,Y] plus six terms"
+    },
+    {
+      "type": "strategy",
+      "context": "ThirdOrderDemand",
+      "description": "The route around BCH: H*(exp Y * exp X) = exp X * exp Y is EXACT (the two inverse pairs cancel), so H - 1 = (exp X exp Y - exp Y exp X) * exp(-X) exp(-Y). Expanding only to FIRST order in each exponential -- exp x = 1 + x + E with the Mathlib remainder bound -- the difference is [X,Y] plus six terms"
+    },
+    {
+      "type": "discovery",
+      "context": "identification_sign_refuted",
+      "description": "The sign is now decided by a PROOF, not a convention. sign_dichotomy (s888) says at most one of ab-ba and its negation can satisfy the identification; thirdOrderDemand_holds exhibits the first, so identification_sign_refuted kills the second outright -- no constant anywhere witnesses it. That is the"
+    },
+    {
+      "type": "discovery",
+      "context": "norm_exp_sub_one_add_le",
+      "description": "Mathlib really has no Banach-algebra exponential bound -- confirmed by an exhaustive independent sweep, not just my grep. Every hit on norm(exp ...) in the vendored tree is Complex.exp, Real.exp, Quaternion or expUnitary. Analysis/Normed/Algebra/Exponential.lean carries SUMMABILITY of the series and"
+    },
+    {
+      "type": "discovery",
+      "context": "holonomy_identification",
+      "description": "SELF-AUDIT CATCH against my own hour-old module. HolonomyIdentification imported SecondOrderExpansion (road-002 U3) and declared blockedBy: second_order_expansion -- and uses NOTHING from it. The import was only a path to StatementAudit. Two surfaces were asserting a consumption the build does not h"
+    },
+    {
+      "type": "discovery",
+      "context": "detect-unwitnessed-structure",
+      "description": "THE WITNESS CENSUS COUNTS A Setoid, a Set, AND A TRANSFORMER AS WITNESSES. Ground-truthed on ConnectionForm: the detector does not flag it (82 binder sites, 3 credited witnesses) and NONE of the three inhabits it -- gaugeSetoid produces Setoid(ConnectionForm), GaugeOrbit produces Set(ConnectionForm)"
     }
   ],
   "effectiveness": [
@@ -47370,10 +47615,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5173,
+    "journal_insights": 5199,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 65,
+    "activity_events": 77,
     "effectiveness_scored": 348
   },
   "by_module": {

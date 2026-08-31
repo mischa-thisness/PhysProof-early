@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-31T02:58:25Z",
+  "generated_at": "2026-08-31T21:52:01Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -49,8 +49,8 @@
       "class": "attackable",
       "verdict": "YELLOW",
       "raw_verdict": "YELLOW",
-      "attempts": 8,
-      "real_attempts": 3,
+      "attempts": 9,
+      "real_attempts": 4,
       "distinct_families": 3,
       "probes": 0,
       "mathlib_searches": 1,
@@ -61,7 +61,7 @@
         "legacy": 2,
         "verification": 3,
         "mathlib-lookup": 1,
-        "decomposition": 2
+        "decomposition": 3
       },
       "sessions_touched": [
         78,
@@ -70,7 +70,8 @@
         850,
         851,
         858,
-        860
+        860,
+        896
       ],
       "unmet": [
         "probes 0/3",

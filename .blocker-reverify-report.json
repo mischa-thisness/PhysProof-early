@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T02:58:08Z",
+  "generated": "2026-08-31T21:51:43Z",
   "pairs": [
     {
       "sorry": "self_verification_chain",
@@ -88,11 +88,14 @@
       "tokens": [
         "BundleHorizontalLift",
         "PrincipalBundle",
+        "SmoothManifoldWithCorners",
         "exists_bundle_horizontalLift",
         "horizontalLift",
         "horizontalLift_exists",
         "horizontalLift_unique",
-        "pathVelocity"
+        "mfderivWithin",
+        "pathVelocity",
+        "pathVelocity_coords"
       ],
       "proposal": "prop-2026-08-04-004",
       "title": "Layer-7 endgame: the two horizontalLift ODE axioms CANNOT be retired as stated, and they are NOT consumer-free \u2014 restate over a real derivative, or keep and re-document"
@@ -100,9 +103,12 @@
     {
       "sorry": "horizontalLift_unique",
       "tokens": [
+        "ConnectionForm",
         "PrincipalBundle",
         "horizontalLift_exists",
-        "horizontalLift_unique"
+        "horizontalLift_unique",
+        "mfderivWithin",
+        "pathVelocity_coords"
       ],
       "proposal": "prop-2026-08-04-006",
       "title": "SOUNDNESS: horizontalLift_ode_existence and horizontalLift_ode_uniqueness are JOINTLY INCONSISTENT \u2014 False is derivable; at least one must change"
@@ -112,7 +118,9 @@
       "tokens": [
         "BundleHorizontalLift",
         "horizontalLift_exists",
-        "horizontalLift_unique"
+        "horizontalLift_unique",
+        "mfderivWithin",
+        "pathVelocity_coords"
       ],
       "proposal": "prop-2026-08-04-007",
       "title": "Option (1) FAILED: [Nontrivial G] does not contain the ODE inconsistency \u2014 horizontality is bundle-blind, so NO bundle-side hypothesis can. Revert-or-keep, and go to option (2)"
@@ -122,7 +130,8 @@
       "tokens": [
         "BundleHorizontalLift",
         "horizontalLift_exists",
-        "horizontalLift_unique"
+        "horizontalLift_unique",
+        "mfderivWithin"
       ],
       "proposal": "prop-2026-08-05-001",
       "title": "CORRECTION to prop-2026-08-04-007: the ODE-pair blast radius is NOT zero \u2014 parallelTransport_const_loop and holonomyGroup_one_mem are vacuous TODAY, and a whole-project guard now enforces the bound"
@@ -141,7 +150,8 @@
         "LocallyTrivialPrincipalBundle",
         "PrincipalBundle",
         "horizontalLift",
-        "horizontalLift_exists"
+        "horizontalLift_exists",
+        "pathVelocity_coords"
       ],
       "proposal": "prop-2026-08-08-003",
       "title": "Retire the jointly-inconsistent horizontalLift ODE axiom pair \u2014 both replacement theorems are now PROVED; migration plan costed"
@@ -153,6 +163,14 @@
       ],
       "proposal": "prop-2026-08-12-011",
       "title": "sorry-scan's vacuous census is blind to contradictory-axiom carriers, so the published done count is 2 too high"
+    },
+    {
+      "sorry": "horizontalLift_unique",
+      "tokens": [
+        "target_hit_rate"
+      ],
+      "proposal": "prop-2026-08-26-001",
+      "title": "s887 process reform \u2014 consolidated D1-D6 package (one approval session): summit reframe, roads-as-scheduler, two honest-count buckets, external solvers, OSforGFF posture, housekeeping batch"
     },
     {
       "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
@@ -396,37 +414,32 @@
     {
       "sorry": "self_verification_chain",
       "newest_entry_session": 803,
-      "age_sessions": 91
+      "age_sessions": 93
     },
     {
       "sorry": "horizontalLift_exists_unconditional",
       "newest_entry_session": 848,
-      "age_sessions": 46
-    },
-    {
-      "sorry": "horizontalLift_unique",
-      "newest_entry_session": 860,
-      "age_sessions": 34
+      "age_sessions": 48
     },
     {
       "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "newest_entry_session": 799,
-      "age_sessions": 95
+      "age_sessions": 97
     },
     {
       "sorry": "Wightman_massGap_implies_OS_massGap",
       "newest_entry_session": 826,
-      "age_sessions": 68
+      "age_sessions": 70
     },
     {
       "sorry": "latticeGapSurvivesContinuumLimit_unconditional",
       "newest_entry_session": 856,
-      "age_sessions": 38
+      "age_sessions": 40
     },
     {
       "sorry": "uv_stability",
       "newest_entry_session": 856,
-      "age_sessions": 38
+      "age_sessions": 40
     }
   ]
 }

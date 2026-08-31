@@ -1,9 +1,9 @@
 {
-  "generated": "2026-08-20T03:56:29.513350+00:00",
+  "generated": "2026-08-31T21:39:03.216351+00:00",
   "root": "PhysProof",
   "threshold": 3,
-  "files_scanned": 386,
-  "structures_total": 230,
+  "files_scanned": 415,
+  "structures_total": 234,
   "findings": [
     {
       "name": "FiniteVolumeSchwingerFamily",
@@ -56,7 +56,7 @@
       "kind": "structure",
       "ambiguous_name": false,
       "suppressed": false,
-      "binder_sites": 19,
+      "binder_sites": 20,
       "binder_files": 5,
       "witnesses": [],
       "witness_count": 0,
@@ -76,25 +76,6 @@
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 18,
-      "binder_files": 2,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "LorentzianManifold",
-      "decls": [
-        {
-          "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-          "line": 110,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 16,
       "binder_files": 2,
       "witnesses": [],
       "witness_count": 0,
@@ -348,6 +329,25 @@
       "example_witnesses": 0
     },
     {
+      "name": "OrthogonalizingEvolution",
+      "decls": [
+        {
+          "file": "PhysProof/Axioms/MathLibDebt.lean",
+          "line": 1721,
+          "kind": "structure",
+          "suppressed": false
+        }
+      ],
+      "kind": "structure",
+      "ambiguous_name": false,
+      "suppressed": false,
+      "binder_sites": 7,
+      "binder_files": 4,
+      "witnesses": [],
+      "witness_count": 0,
+      "example_witnesses": 0
+    },
+    {
       "name": "PrefixFreeInterpreter",
       "decls": [
         {
@@ -409,7 +409,7 @@
       "decls": [
         {
           "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-          "line": 463,
+          "line": 480,
           "kind": "structure",
           "suppressed": false
         }
@@ -438,25 +438,6 @@
       "suppressed": false,
       "binder_sites": 6,
       "binder_files": 1,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "OrthogonalizingEvolution",
-      "decls": [
-        {
-          "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 1721,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 6,
-      "binder_files": 3,
       "witnesses": [],
       "witness_count": 0,
       "example_witnesses": 0
@@ -523,7 +504,7 @@
       "decls": [
         {
           "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-          "line": 895,
+          "line": 908,
           "kind": "structure",
           "suppressed": false
         }
@@ -552,25 +533,6 @@
       "suppressed": false,
       "binder_sites": 4,
       "binder_files": 2,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "FaithfulEmbedding",
-      "decls": [
-        {
-          "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
-          "line": 134,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 4,
-      "binder_files": 1,
       "witnesses": [],
       "witness_count": 0,
       "example_witnesses": 0
@@ -828,25 +790,6 @@
         {
           "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
           "line": 281,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 3,
-      "binder_files": 1,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "JacobsonData",
-      "decls": [
-        {
-          "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-          "line": 564,
           "kind": "structure",
           "suppressed": false
         }

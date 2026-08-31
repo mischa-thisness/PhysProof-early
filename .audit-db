@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-30T17:44:05.836589",
+  "generated": "2026-08-31T14:54:11.715215",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 405,
+    "files_audited": 412,
     "files_with_findings": 8,
-    "files_clean": 397,
+    "files_clean": 404,
     "integrity_avg": 97
   },
   "findings": [
@@ -2613,6 +2613,26 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean",
+      "id": "gibbs_density_integral",
+      "label": "The Gibbs expectation as a density-weighted integral, and the sign reduction",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
+      "id": "haar_moment_derivative",
+      "label": "g(\u03b2) = \u222b f\u00b7exp(\u03b2 f) is differentiable, with derivative \u222b f\u00b2\u00b7exp(\u03b2 f)",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
       "id": "haar_point_expectation",
       "label": "The Haar-point plaquette expectation vanishes (center trick)",
@@ -2671,6 +2691,26 @@
       "auditDate": "2026-08-19"
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "id": "lattice_rectangle",
+      "label": "Rectangular Wilson loops on a finite periodic lattice",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-30"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean",
+      "id": "loop_observable_nondegenerate",
+      "label": "The Wilson observable is not almost-everywhere zero",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean",
       "id": "plaquette_expectation",
       "label": "The plaquette expectation against the Wilson-Gibbs measure",
@@ -2679,6 +2719,36 @@
       "findings": 1,
       "contagion": 0,
       "auditDate": "2026-08-26"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+      "id": "plaquette_positivity",
+      "label": "expectation_pos, proved for the constructed measure at \u03b2 > 0",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "id": "rectangle_expectation",
+      "label": "The rectangular Wilson loop expectation W(I,J), constructed",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "id": "rectangle_haar_point",
+      "label": "The Haar point kills every odd loop, not just the plaquette",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
@@ -2978,7 +3048,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-30"
+      "auditDate": "2026-08-31"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -3091,7 +3161,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-30"
+      "auditDate": "2026-08-31"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

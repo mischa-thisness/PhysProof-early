@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-30T17:44:04.128615",
+  "generated": "2026-08-31T14:54:06.232892",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -49297,6 +49297,94 @@
       "signature": "theorem continuumMassGap_of_pos {Delta : \u211d} (hpos : 0 < Delta) : ContinuumMassGap Delta",
       "hash": "1968eb733faa8183"
     },
+    "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean::integral_gibbsMeasure": {
+      "file": "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean",
+      "line": 81,
+      "name": "integral_gibbsMeasure",
+      "kind": "theorem",
+      "signature": "theorem integral_gibbsMeasure (\u03bc : Measure X) [IsProbabilityMeasure \u03bc] (S : X \u2192 \u211d) (hS : Continuous S) (\u03b2 : \u211d) (g : X \u2192 \u211d) : \u222b x, g x \u2202(gibbsMeasure \u03bc S \u03b2) = (partitionZ \u03bc S \u03b2)\u207b\u00b9 * \u222b x, Real.exp (-\u03b2 * S x) * g x \u2202\u03bc",
+      "hash": "f66cc41818ad195f"
+    },
+    "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean::gibbs_expectation_pos_iff": {
+      "file": "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean",
+      "line": 107,
+      "name": "gibbs_expectation_pos_iff",
+      "kind": "theorem",
+      "signature": "theorem gibbs_expectation_pos_iff (\u03bc : Measure X) [IsProbabilityMeasure \u03bc] (S : X \u2192 \u211d) (hS : Continuous S) (\u03b2 : \u211d) (g : X \u2192 \u211d) : 0 < \u222b x, g x \u2202(gibbsMeasure \u03bc S \u03b2) \u2194 0 < \u222b x, Real.exp (-\u03b2 * S x) * g x \u2202\u03bc",
+      "hash": "252e4fdc2902dc42"
+    },
+    "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean::integral_wilsonGibbs": {
+      "file": "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean",
+      "line": 123,
+      "name": "integral_wilsonGibbs",
+      "kind": "theorem",
+      "signature": "theorem integral_wilsonGibbs (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) (g : ConfigSpace N E \u2192 \u211d) : \u222b U, g U \u2202(wilsonGibbs (N",
+      "hash": "49badc5a232a7a21"
+    },
+    "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean::wilsonGibbs_expectation_pos_iff": {
+      "file": "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean",
+      "line": 137,
+      "name": "wilsonGibbs_expectation_pos_iff",
+      "kind": "theorem",
+      "signature": "theorem wilsonGibbs_expectation_pos_iff (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) (g : ConfigSpace N E \u2192 \u211d) : 0 < \u222b U, g U \u2202(wilsonGibbs (N",
+      "hash": "310400167295149d"
+    },
+    "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean::haarMoment": {
+      "file": "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
+      "line": 73,
+      "name": "haarMoment",
+      "kind": "def",
+      "signature": "noncomputable def haarMoment (l : List (E \u00d7 Bool)) (\u03b2 : \u211d) : \u211d := \u222b U, loopObservable (N",
+      "hash": "499b9493e256e4d6"
+    },
+    "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean::haarMoment_zero": {
+      "file": "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
+      "line": 77,
+      "name": "haarMoment_zero",
+      "kind": "theorem",
+      "signature": "@[simp] theorem haarMoment_zero (l : List (E \u00d7 Bool)) : haarMoment (N",
+      "hash": "1c913dd6f3c7715b"
+    },
+    "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean::hasDerivAt_pointwise": {
+      "file": "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
+      "line": 84,
+      "name": "hasDerivAt_pointwise",
+      "kind": "theorem",
+      "signature": "theorem hasDerivAt_pointwise (c \u03b2 : \u211d) : HasDerivAt (fun b : \u211d => c * Real.exp (b * c)) (c ^ 2 * Real.exp (\u03b2 * c)) \u03b2",
+      "hash": "dc0ae28d58df4393"
+    },
+    "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean::hasDerivAt_haarMoment": {
+      "file": "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
+      "line": 97,
+      "name": "hasDerivAt_haarMoment",
+      "kind": "theorem",
+      "signature": "theorem hasDerivAt_haarMoment (l : List (E \u00d7 Bool)) (\u03b2 : \u211d) : HasDerivAt (haarMoment (N",
+      "hash": "3411fd1f27e1e583"
+    },
+    "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean::haarMoment_pos_of_zero": {
+      "file": "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
+      "line": 157,
+      "name": "haarMoment_pos_of_zero",
+      "kind": "theorem",
+      "signature": "theorem haarMoment_pos_of_zero (hN : 0 < N) (l : List (E \u00d7 Bool)) (h0 : haarMoment (N",
+      "hash": "6c24cf07aeac267e"
+    },
+    "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean::haarMoment_rectangle_pos": {
+      "file": "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
+      "line": 190,
+      "name": "haarMoment_rectangle_pos",
+      "kind": "theorem",
+      "signature": "theorem haarMoment_rectangle_pos {d L : \u2115} [NeZero L] (x : Site d L) (\u03bc \u03bd : Fin d) (h\u03bc\u03bd : \u03bc \u2260 \u03bd) (I J : \u2115) (hI : 0 < I) (hIL : I \u2264 L) (hJ : \u00ac (L \u2223 J)) {\u03b2 : \u211d} (h\u03b2 : 0 < \u03b2) : 0 < haarMoment (N",
+      "hash": "efcef06ce370fa76"
+    },
+    "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean::haarMoment_rectangle_pos_dual": {
+      "file": "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
+      "line": 204,
+      "name": "haarMoment_rectangle_pos_dual",
+      "kind": "theorem",
+      "signature": "theorem haarMoment_rectangle_pos_dual {d L : \u2115} [NeZero L] (x : Site d L) (\u03bc \u03bd : Fin d) (h\u03bc\u03bd : \u03bc \u2260 \u03bd) (I J : \u2115) (hJ : 0 < J) (hJL : J \u2264 L) (hI : \u00ac (L \u2223 I)) {\u03b2 : \u211d} (h\u03b2 : 0 < \u03b2) : 0 < haarMoment (N",
+      "hash": "1c0391011fbeba88"
+    },
     "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean::gibbsMeasure_zero": {
       "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
       "line": 56,
@@ -49657,6 +49745,310 @@
       "signature": "theorem statement_ladder_summary : TargetConclusion \u2227 (\u00ac PinnedGap (fun _ => 1) (fun a => Real.exp (-(a ^ 2)))) \u2227 PinnedGap (fun a => transferEv0 1 a) (fun a => transferEv1 1 2 a)",
       "hash": "d2915e65d75ead85"
     },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::Site": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 96,
+      "name": "Site",
+      "kind": "abbrev",
+      "signature": "abbrev Site (d L : \u2115) : Type := Fin d \u2192 ZMod L /",
+      "hash": "3c7d06d77197903a"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::Edge": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 104,
+      "name": "Edge",
+      "kind": "abbrev",
+      "signature": "abbrev Edge (d L : \u2115) : Type := Site d L \u00d7 Fin d instance (d L : \u2115) [NeZero L] : Fintype (Site d L)",
+      "hash": "18fe8b6f5ba19992"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::shiftBy": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 110,
+      "name": "shiftBy",
+      "kind": "def",
+      "signature": "def shiftBy {d L : \u2115} (x : Site d L) (\u03bc : Fin d) (k : \u2115) : Site d L := Function.update x \u03bc (x \u03bc + (k : ZMod L)) @[simp] theorem shiftBy_zero {d L : \u2115} (x : Site d L) (\u03bc : Fin d) : shiftBy x \u03bc 0 = x",
+      "hash": "f1bfe28895abda6b"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::shift": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 121,
+      "name": "shift",
+      "kind": "abbrev",
+      "signature": "abbrev shift {d L : \u2115} (x : Site d L) (\u03bc : Fin d) : Site d L := shiftBy x \u03bc 1 /",
+      "hash": "d39cf26dc1165115"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::shiftBy_comm": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 127,
+      "name": "shiftBy_comm",
+      "kind": "theorem",
+      "signature": "theorem shiftBy_comm {d L : \u2115} (x : Site d L) (\u03bc \u03bd : Fin d) (a b : \u2115) : shiftBy (shiftBy x \u03bc a) \u03bd b = shiftBy (shiftBy x \u03bd b) \u03bc a",
+      "hash": "05dce47fb7045f66"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::shiftBy_add": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 143,
+      "name": "shiftBy_add",
+      "kind": "theorem",
+      "signature": "theorem shiftBy_add {d L : \u2115} (x : Site d L) (\u03bc : Fin d) (a b : \u2115) : shiftBy (shiftBy x \u03bc a) \u03bc b = shiftBy x \u03bc (a + b)",
+      "hash": "499821e7c85e3a24"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::edgeSrc": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 157,
+      "name": "edgeSrc",
+      "kind": "def",
+      "signature": "def edgeSrc {d L : \u2115} (eb : Edge d L \u00d7 Bool) : Site d L := if eb.2 then eb.1.1 else shift eb.1.1 eb.1.2 /",
+      "hash": "fa54af430c1e408f"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::edgeTgt": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 161,
+      "name": "edgeTgt",
+      "kind": "def",
+      "signature": "def edgeTgt {d L : \u2115} (eb : Edge d L \u00d7 Bool) : Site d L := if eb.2 then shift eb.1.1 eb.1.2 else eb.1.1 @[simp] theorem edgeSrc_flip {d L : \u2115} (eb : Edge d L \u00d7 Bool) : edgeSrc (eb.1, !eb.2) = edgeTgt eb",
+      "hash": "3c95530e9994e55f"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::edgeTgt_flip": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 168,
+      "name": "edgeTgt_flip",
+      "kind": "theorem",
+      "signature": "@[simp] theorem edgeTgt_flip {d L : \u2115} (eb : Edge d L \u00d7 Bool) : edgeTgt (eb.1, !eb.2) = edgeSrc eb",
+      "hash": "1183ed6b5471abfc"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::IsWalk": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 175,
+      "name": "IsWalk",
+      "kind": "def",
+      "signature": "def IsWalk {d L : \u2115} : List (Edge d L \u00d7 Bool) \u2192 Site d L \u2192 Site d L \u2192 Prop | [], a, b => a = b | e :: t, a, b => edgeSrc e = a \u2227 IsWalk t (edgeTgt e) b",
+      "hash": "3b3c5615aee952ad"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::isWalk_append": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 179,
+      "name": "isWalk_append",
+      "kind": "theorem",
+      "signature": "theorem isWalk_append {d L : \u2115} {l\u2081 l\u2082 : List (Edge d L \u00d7 Bool)} {a b c : Site d L} (h\u2081 : IsWalk l\u2081 a b) (h\u2082 : IsWalk l\u2082 b c) : IsWalk (l\u2081 ++ l\u2082) a c",
+      "hash": "7dfbec09f8c6c956"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::reverseWalk": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 190,
+      "name": "reverseWalk",
+      "kind": "def",
+      "signature": "def reverseWalk {d L : \u2115} (l : List (Edge d L \u00d7 Bool)) : List (Edge d L \u00d7 Bool)",
+      "hash": "b974215b687efc27"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::isWalk_reverseWalk": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 194,
+      "name": "isWalk_reverseWalk",
+      "kind": "theorem",
+      "signature": "theorem isWalk_reverseWalk {d L : \u2115} {l : List (Edge d L \u00d7 Bool)} {a b : Site d L} (h : IsWalk l a b) : IsWalk (reverseWalk l) b a",
+      "hash": "9b9960f6e9f9261e"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::forwardLeg": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 205,
+      "name": "forwardLeg",
+      "kind": "def",
+      "signature": "def forwardLeg {d L : \u2115} (x : Site d L) (\u03bc : Fin d) (n : \u2115) : List (Edge d L \u00d7 Bool)",
+      "hash": "ad09d9ad45ca650d"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::forwardLeg_length": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 209,
+      "name": "forwardLeg_length",
+      "kind": "theorem",
+      "signature": "@[simp] theorem forwardLeg_length {d L : \u2115} (x : Site d L) (\u03bc : Fin d) (n : \u2115) : (forwardLeg x \u03bc n).length = n",
+      "hash": "351a28a3ee319fa5"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::isWalk_forwardLeg": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 212,
+      "name": "isWalk_forwardLeg",
+      "kind": "theorem",
+      "signature": "theorem isWalk_forwardLeg {d L : \u2115} (x : Site d L) (\u03bc : Fin d) (n : \u2115) : IsWalk (forwardLeg x \u03bc n) x (shiftBy x \u03bc n)",
+      "hash": "62dce5cee9cfbe33"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::rectangleLoop": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 240,
+      "name": "rectangleLoop",
+      "kind": "def",
+      "signature": "def rectangleLoop {d L : \u2115} (x : Site d L) (\u03bc \u03bd : Fin d) (I J : \u2115) : List (Edge d L \u00d7 Bool)",
+      "hash": "d89d364064342af1"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::rectangleLoop_length": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 249,
+      "name": "rectangleLoop_length",
+      "kind": "theorem",
+      "signature": "@[simp] theorem rectangleLoop_length {d L : \u2115} (x : Site d L) (\u03bc \u03bd : Fin d) (I J : \u2115) : (rectangleLoop x \u03bc \u03bd I J).length = 2 * (I + J)",
+      "hash": "9059f94b2e2e240b"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::rectangleLoop_isClosed": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 262,
+      "name": "rectangleLoop_isClosed",
+      "kind": "theorem",
+      "signature": "theorem rectangleLoop_isClosed {d L : \u2115} (x : Site d L) (\u03bc \u03bd : Fin d) (I J : \u2115) : IsWalk (rectangleLoop x \u03bc \u03bd I J) x x",
+      "hash": "6fd2ea3c400da7b9"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::unreversedRectangle": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 285,
+      "name": "unreversedRectangle",
+      "kind": "def",
+      "signature": "def unreversedRectangle : List (Edge 2 3 \u00d7 Bool) := [(((fun _ => 0 : Site 2 3), 0), true), ((shiftBy (fun _ => 0 : Site 2 3) 0 1, 0), true), ((shiftBy (fun _ => 0 : Site 2 3) 0 2, 1), true), ((shiftBy (fun _ => 0 : Site 2 3) 1 1, 0), false), ((shiftBy (shiftBy (fun _ => 0 : Site 2 3) 1 1) 0 1, 0), false), (((fun _ => 0 : Site 2 3), 1), false)] /",
+      "hash": "f7432bb9d76ba67d"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::not_isWalk_unreversedRectangle": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 296,
+      "name": "not_isWalk_unreversedRectangle",
+      "kind": "theorem",
+      "signature": "theorem not_isWalk_unreversedRectangle (b : Site 2 3) : \u00ac IsWalk unreversedRectangle (fun _ => 0) b",
+      "hash": "a8409fcee3eee64a"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::isWalk_rectangle_two_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 306,
+      "name": "isWalk_rectangle_two_one",
+      "kind": "theorem",
+      "signature": "theorem isWalk_rectangle_two_one : IsWalk (rectangleLoop ((fun _ => 0) : Site 2 3) 0 1 2 1) (fun _ => 0) (fun _ => 0)",
+      "hash": "f273ab63db0285c1"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::loopHolonomy": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 320,
+      "name": "loopHolonomy",
+      "kind": "def",
+      "signature": "def loopHolonomy {N : \u2115} {E : Type*} (U : ConfigSpace N E) (l : List (E \u00d7 Bool)) : GaugeGroup N",
+      "hash": "9ca6746666b64345"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::loopHolonomy_nil": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 324,
+      "name": "loopHolonomy_nil",
+      "kind": "theorem",
+      "signature": "@[simp] theorem loopHolonomy_nil {N : \u2115} {E : Type*} (U : ConfigSpace N E) : loopHolonomy U ([] : List (E \u00d7 Bool)) = 1",
+      "hash": "c5ec5a37d7468318"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::loopHolonomy_cons": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 327,
+      "name": "loopHolonomy_cons",
+      "kind": "theorem",
+      "signature": "@[simp] theorem loopHolonomy_cons {N : \u2115} {E : Type*} (U : ConfigSpace N E) (eb : E \u00d7 Bool) (l : List (E \u00d7 Bool)) : loopHolonomy U (eb :: l) = edgeFactor U eb * loopHolonomy U l",
+      "hash": "67cb61db023fad8f"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::loopHolonomy_append": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 331,
+      "name": "loopHolonomy_append",
+      "kind": "theorem",
+      "signature": "theorem loopHolonomy_append {N : \u2115} {E : Type*} (U : ConfigSpace N E) (l\u2081 l\u2082 : List (E \u00d7 Bool)) : loopHolonomy U (l\u2081 ++ l\u2082) = loopHolonomy U l\u2081 * loopHolonomy U l\u2082",
+      "hash": "75578730f900887c"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::continuous_loopHolonomy": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 341,
+      "name": "continuous_loopHolonomy",
+      "kind": "theorem",
+      "signature": "theorem continuous_loopHolonomy {N : \u2115} {E : Type*} (l : List (E \u00d7 Bool)) : Continuous fun U : ConfigSpace N E => loopHolonomy U l",
+      "hash": "385ccd590ebc80e5"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::rectangleLoop_one_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 352,
+      "name": "rectangleLoop_one_one",
+      "kind": "theorem",
+      "signature": "theorem rectangleLoop_one_one {d L : \u2115} (x : Site d L) (\u03bc \u03bd : Fin d) : rectangleLoop x \u03bc \u03bd 1 1 = [((x, \u03bc), true), ((shift x \u03bc, \u03bd), true), ((shift x \u03bd, \u03bc), false), ((x, \u03bd), false)]",
+      "hash": "fa689f3ec548b48f"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::loopHolonomy_rectangle_one_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 368,
+      "name": "loopHolonomy_rectangle_one_one",
+      "kind": "theorem",
+      "signature": "theorem loopHolonomy_rectangle_one_one {N d L : \u2115} [NeZero L] (U : ConfigSpace N (Edge d L)) (x : Site d L) (\u03bc \u03bd : Fin d) : loopHolonomy U (rectangleLoop x \u03bc \u03bd 1 1) = U (x, \u03bc) * U (shift x \u03bc, \u03bd) * (U (shift x \u03bd, \u03bc))\u207b\u00b9 * (U (x, \u03bd))\u207b\u00b9",
+      "hash": "2ced504149d77d10"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::loopHolonomy_eq_plaqHolonomy": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 378,
+      "name": "loopHolonomy_eq_plaqHolonomy",
+      "kind": "theorem",
+      "signature": "theorem loopHolonomy_eq_plaqHolonomy {N d L : \u2115} [NeZero L] (U : ConfigSpace N (Edge d L)) (x : Site d L) (\u03bc \u03bd : Fin d) : loopHolonomy U (rectangleLoop x \u03bc \u03bd 1 1) = plaqHolonomy U ![((x, \u03bc), true), ((shift x \u03bc, \u03bd), true), ((shift x \u03bd, \u03bc), false), ((x, \u03bd), false)]",
+      "hash": "4151c5be80c16807"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::anchorRectangle": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 391,
+      "name": "anchorRectangle",
+      "kind": "def",
+      "signature": "def anchorRectangle : List (Edge 2 2 \u00d7 Bool) := rectangleLoop (fun _ => 0) 0 1 1 1 theorem anchorRectangle_length : anchorRectangle.length = 4",
+      "hash": "37a878e1d7dcdb38"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::anchorRectangle_length": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 394,
+      "name": "anchorRectangle_length",
+      "kind": "theorem",
+      "signature": "theorem anchorRectangle_length : anchorRectangle.length = 4 := by simp [anchorRectangle] /",
+      "hash": "9aba8d4208c859a7"
+    },
+    "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean::rectangle_two_one_length": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "line": 400,
+      "name": "rectangle_two_one_length",
+      "kind": "theorem",
+      "signature": "theorem rectangle_two_one_length : (rectangleLoop (d",
+      "hash": "bcb1330aa18e4f32"
+    },
+    "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean::suHaar_isOpenPosMeasure": {
+      "file": "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean",
+      "line": 79,
+      "name": "suHaar_isOpenPosMeasure",
+      "kind": "instance",
+      "signature": "instance suHaar_isOpenPosMeasure (N : \u2115) : (suHaar N).IsOpenPosMeasure := by unfold suHaar infer_instance /-! ## The identity configuration -/ variable {N : \u2115} {E : Type*} @[simp] theorem edgeFactor_one (eb : E \u00d7 Bool) : edgeFactor (1 : ConfigSpace N E) eb = 1",
+      "hash": "9ee383293cf7d4e8"
+    },
+    "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean::loopHolonomy_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean",
+      "line": 94,
+      "name": "loopHolonomy_one",
+      "kind": "theorem",
+      "signature": "@[simp] theorem loopHolonomy_one (l : List (E \u00d7 Bool)) : loopHolonomy (1 : ConfigSpace N E) l = 1",
+      "hash": "7265ae414283a015"
+    },
+    "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean::loopObservable_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean",
+      "line": 103,
+      "name": "loopObservable_one",
+      "kind": "theorem",
+      "signature": "theorem loopObservable_one (hN : 0 < N) (l : List (E \u00d7 Bool)) : loopObservable (N",
+      "hash": "38f780e6ae197b1c"
+    },
+    "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean::integral_pos_of_continuous_nonneg": {
+      "file": "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean",
+      "line": 114,
+      "name": "integral_pos_of_continuous_nonneg",
+      "kind": "theorem",
+      "signature": "theorem integral_pos_of_continuous_nonneg {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] (\u03bc : Measure X) [IsFiniteMeasure \u03bc] [\u03bc.IsOpenPosMeasure] (h : X \u2192 \u211d) (hc : Continuous h) (hnn : 0 \u2264 h) (hi : Integrable h \u03bc) (x\u2080 : X) (hx : 0 < h x\u2080) : 0 < \u222b x, h x \u2202\u03bc",
+      "hash": "73632011f9cc636c"
+    },
+    "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean::integral_sq_exp_loopObservable_pos": {
+      "file": "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean",
+      "line": 132,
+      "name": "integral_sq_exp_loopObservable_pos",
+      "kind": "theorem",
+      "signature": "theorem integral_sq_exp_loopObservable_pos [Fintype E] (hN : 0 < N) (l : List (E \u00d7 Bool)) (\u03b2 : \u211d) : 0 < \u222b U, (loopObservable (N",
+      "hash": "28b35c2cd4fff174"
+    },
     "PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean::abs_re_trace_le": {
       "file": "PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean",
       "line": 60,
@@ -49736,6 +50128,470 @@
       "kind": "theorem",
       "signature": "theorem su2_plaqExpectation_anchor (\u03b2 : \u211d) : |plaqExpectation (N",
       "hash": "860661c255256521"
+    },
+    "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean::wilsonGibbsAction_singleton": {
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+      "line": 69,
+      "name": "wilsonGibbsAction_singleton",
+      "kind": "theorem",
+      "signature": "theorem wilsonGibbsAction_singleton (p : Fin 4 \u2192 E \u00d7 Bool) (U : ConfigSpace N E) : wilsonGibbsAction {p} U = 1 - plaqObservable (N",
+      "hash": "fbda02be770e0754"
+    },
+    "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean::loopObservable_ofPlaq": {
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+      "line": 76,
+      "name": "loopObservable_ofPlaq",
+      "kind": "theorem",
+      "signature": "theorem loopObservable_ofPlaq (p : Fin 4 \u2192 E \u00d7 Bool) (U : ConfigSpace N E) : loopObservable (N",
+      "hash": "f1728859bb6a9b99"
+    },
+    "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean::plaqIntegrand_eq": {
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+      "line": 81,
+      "name": "plaqIntegrand_eq",
+      "kind": "theorem",
+      "signature": "theorem plaqIntegrand_eq (p : Fin 4 \u2192 E \u00d7 Bool) (\u03b2 : \u211d) (U : ConfigSpace N E) : Real.exp (-\u03b2 * wilsonGibbsAction {p} U) * plaqObservable (N",
+      "hash": "4bdebc56fab115ad"
+    },
+    "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean::plaqExpectation_pos": {
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+      "line": 103,
+      "name": "plaqExpectation_pos",
+      "kind": "theorem",
+      "signature": "theorem plaqExpectation_pos [DecidableEq E] (e\u2080 : E) (p : Fin 4 \u2192 E \u00d7 Bool) (hp0 : p 0 = (e\u2080, true)) (h1 : (p 1).1 \u2260 e\u2080) (h2 : (p 2).1 \u2260 e\u2080) (h3 : (p 3).1 \u2260 e\u2080) {\u03b2 : \u211d} (h\u03b2 : 0 < \u03b2) : 0 < plaqExpectation (N",
+      "hash": "68e2d05701c7cb2f"
+    },
+    "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean::su2_plaqExpectation_pos": {
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+      "line": 145,
+      "name": "su2_plaqExpectation_pos",
+      "kind": "theorem",
+      "signature": "theorem su2_plaqExpectation_pos {\u03b2 : \u211d} (h\u03b2 : 0 < \u03b2) : 0 < plaqExpectation (N",
+      "hash": "b5dd4350f0bd36d5"
+    },
+    "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean::su2_anchor_zero_at_haar_positive_beyond": {
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+      "line": 159,
+      "name": "su2_anchor_zero_at_haar_positive_beyond",
+      "kind": "theorem",
+      "signature": "theorem su2_anchor_zero_at_haar_positive_beyond : plaqExpectation (N",
+      "hash": "d96dadb329352def"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::loopObservable": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 94,
+      "name": "loopObservable",
+      "kind": "def",
+      "signature": "noncomputable def loopObservable (l : List (E \u00d7 Bool)) (U : ConfigSpace N E) : \u211d",
+      "hash": "3403cd58a0613872"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::continuous_loopObservable": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 99,
+      "name": "continuous_loopObservable",
+      "kind": "theorem",
+      "signature": "theorem continuous_loopObservable (l : List (E \u00d7 Bool)) : Continuous (loopObservable (N",
+      "hash": "e963960dcbc84c3e"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::abs_loopObservable_le_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 110,
+      "name": "abs_loopObservable_le_one",
+      "kind": "theorem",
+      "signature": "theorem abs_loopObservable_le_one (l : List (E \u00d7 Bool)) (U : ConfigSpace N E) : |loopObservable (N",
+      "hash": "480285b03758b563"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::loopObservable_nil": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 127,
+      "name": "loopObservable_nil",
+      "kind": "theorem",
+      "signature": "theorem loopObservable_nil (hN : 0 < N) (U : ConfigSpace N E) : loopObservable (N",
+      "hash": "a4d0725b67352d3a"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::loopObservable_rectangle_one_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 136,
+      "name": "loopObservable_rectangle_one_one",
+      "kind": "theorem",
+      "signature": "theorem loopObservable_rectangle_one_one {d L : \u2115} [NeZero L] (U : ConfigSpace N (Edge d L)) (x : Site d L) (\u03bc \u03bd : Fin d) : loopObservable (N",
+      "hash": "0e9f261d854c8175"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::integrable_loopObservable": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 148,
+      "name": "integrable_loopObservable",
+      "kind": "theorem",
+      "signature": "theorem integrable_loopObservable (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) (l : List (E \u00d7 Bool)) : Integrable (loopObservable (N",
+      "hash": "92bbfd9a250aa938"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::loopExpectation": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 161,
+      "name": "loopExpectation",
+      "kind": "def",
+      "signature": "noncomputable def loopExpectation (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) (l : List (E \u00d7 Bool)) : \u211d",
+      "hash": "7295680738c7c444"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::abs_loopExpectation_le_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 165,
+      "name": "abs_loopExpectation_le_one",
+      "kind": "theorem",
+      "signature": "theorem abs_loopExpectation_le_one (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) (l : List (E \u00d7 Bool)) : |loopExpectation (N",
+      "hash": "1bb0999e6ba5fde0"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::wilsonW": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 186,
+      "name": "wilsonW",
+      "kind": "def",
+      "signature": "noncomputable def wilsonW {d L : \u2115} [NeZero L] (P : Finset (Fin 4 \u2192 Edge d L \u00d7 Bool)) (\u03b2 : \u211d) (x : Site d L) (\u03bc \u03bd : Fin d) : \u2115 \u2192 \u2115 \u2192 \u211d",
+      "hash": "285cad8d1c038781"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::abs_wilsonW_le_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 193,
+      "name": "abs_wilsonW_le_one",
+      "kind": "theorem",
+      "signature": "theorem abs_wilsonW_le_one {d L : \u2115} [NeZero L] (P : Finset (Fin 4 \u2192 Edge d L \u00d7 Bool)) (\u03b2 : \u211d) (x : Site d L) (\u03bc \u03bd : Fin d) (I J : \u2115) : |wilsonW (N",
+      "hash": "20827c3201a30901"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::wilsonW_one_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 205,
+      "name": "wilsonW_one_one",
+      "kind": "theorem",
+      "signature": "theorem wilsonW_one_one {d L : \u2115} [NeZero L] (P : Finset (Fin 4 \u2192 Edge d L \u00d7 Bool)) (\u03b2 : \u211d) (x : Site d L) (\u03bc \u03bd : Fin d) : wilsonW (N",
+      "hash": "d543aa83effe938b"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::wilsonW_zero_zero": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 223,
+      "name": "wilsonW_zero_zero",
+      "kind": "theorem",
+      "signature": "theorem wilsonW_zero_zero {d L : \u2115} [NeZero L] (hN : 0 < N) (P : Finset (Fin 4 \u2192 Edge d L \u00d7 Bool)) (\u03b2 : \u211d) (x : Site d L) (\u03bc \u03bd : Fin d) : wilsonW (N",
+      "hash": "db45876755c162bf"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::anchorW": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 239,
+      "name": "anchorW",
+      "kind": "def",
+      "signature": "noncomputable def anchorW (\u03b2 : \u211d) : \u2115 \u2192 \u2115 \u2192 \u211d := wilsonW (N",
+      "hash": "d12b2256227e39ff"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::anchorW_zero_zero": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 247,
+      "name": "anchorW_zero_zero",
+      "kind": "theorem",
+      "signature": "theorem anchorW_zero_zero (\u03b2 : \u211d) : anchorW \u03b2 0 0 = 1 := wilsonW_zero_zero (by norm_num) _ _ _ _ _ theorem abs_anchorW_le_one (\u03b2 : \u211d) (I J : \u2115) : |anchorW \u03b2 I J| \u2264 1",
+      "hash": "cbe2097530970a30"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::abs_anchorW_le_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 250,
+      "name": "abs_anchorW_le_one",
+      "kind": "theorem",
+      "signature": "theorem abs_anchorW_le_one (\u03b2 : \u211d) (I J : \u2115) : |anchorW \u03b2 I J| \u2264 1 := abs_wilsonW_le_one _ _ _ _ _ _ _ /",
+      "hash": "ed4b62c995304380"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean::anchorCreutzRatio": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "line": 257,
+      "name": "anchorCreutzRatio",
+      "kind": "def",
+      "signature": "noncomputable def anchorCreutzRatio (\u03b2 : \u211d) (I J : \u2115) : \u211d := Constructive.creutzRatio (anchorW \u03b2) I J",
+      "hash": "e7f14c8324685f53"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::negOneSU2_mul_self": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 72,
+      "name": "negOneSU2_mul_self",
+      "kind": "theorem",
+      "signature": "theorem negOneSU2_mul_self : negOneSU2 * negOneSU2 = 1 := by apply Subtype.ext change ((-1 : Matrix (Fin 2) (Fin 2) \u2102)) * (-1) = 1 rw [neg_mul_neg, one_mul] @[simp] theorem negOneSU2_sq : negOneSU2 ^ 2 = 1",
+      "hash": "1a4c2b7aa1df13e5"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::negOneSU2_sq": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 77,
+      "name": "negOneSU2_sq",
+      "kind": "theorem",
+      "signature": "@[simp] theorem negOneSU2_sq : negOneSU2 ^ 2 = 1 := by rw [pow_two, negOneSU2_mul_self] @[simp] theorem negOneSU2_inv : negOneSU2\u207b\u00b9 = negOneSU2",
+      "hash": "5665111375c879a1"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::negOneSU2_inv": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 80,
+      "name": "negOneSU2_inv",
+      "kind": "theorem",
+      "signature": "@[simp] theorem negOneSU2_inv : negOneSU2\u207b\u00b9 = negOneSU2 := inv_eq_of_mul_eq_one_right negOneSU2_mul_self /",
+      "hash": "ca13eac334a6d39a"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::negOneSU2_commute": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 86,
+      "name": "negOneSU2_commute",
+      "kind": "theorem",
+      "signature": "theorem negOneSU2_commute (g : GaugeGroup 2) : Commute negOneSU2 g := by apply Subtype.ext simp [coe_negOneSU2] /-! ## Counting traversals, blind to orientation -/ /",
+      "hash": "714dcb0b8d267a88"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 95,
+      "name": "hits",
+      "kind": "def",
+      "signature": "def hits (l : List (E \u00d7 Bool)) (e\u2080 : E) : \u2115 := l.countP fun eb => decide (eb.1 = e\u2080) omit [Fintype E] in @[simp] theorem hits_nil (e\u2080 : E) : hits ([] : List (E \u00d7 Bool)) e\u2080 = 0",
+      "hash": "e16979e27addba79"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_nil": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 99,
+      "name": "hits_nil",
+      "kind": "theorem",
+      "signature": "@[simp] theorem hits_nil (e\u2080 : E) : hits ([] : List (E \u00d7 Bool)) e\u2080 = 0 := rfl omit [Fintype E] in",
+      "hash": "94a6f1c3c6805db8"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_cons_hit": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 102,
+      "name": "hits_cons_hit",
+      "kind": "theorem",
+      "signature": "theorem hits_cons_hit {eb : E \u00d7 Bool} {e\u2080 : E} (h : eb.1 = e\u2080) (l : List (E \u00d7 Bool)) : hits (eb :: l) e\u2080 = hits l e\u2080 + 1",
+      "hash": "2f3eb69e2e725bef"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_cons_miss": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 107,
+      "name": "hits_cons_miss",
+      "kind": "theorem",
+      "signature": "theorem hits_cons_miss {eb : E \u00d7 Bool} {e\u2080 : E} (h : eb.1 \u2260 e\u2080) (l : List (E \u00d7 Bool)) : hits (eb :: l) e\u2080 = hits l e\u2080",
+      "hash": "7f6ea715a98a04c3"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::edgeFactor_centerFlip_miss": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 114,
+      "name": "edgeFactor_centerFlip_miss",
+      "kind": "theorem",
+      "signature": "theorem edgeFactor_centerFlip_miss (e\u2080 : E) (U : ConfigSpace 2 E) (eb : E \u00d7 Bool) (h : eb.1 \u2260 e\u2080) : edgeFactor (centerFlip e\u2080 * U) eb = edgeFactor U eb",
+      "hash": "73c4aa5b789ffc2a"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::edgeFactor_centerFlip_hit": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 129,
+      "name": "edgeFactor_centerFlip_hit",
+      "kind": "theorem",
+      "signature": "theorem edgeFactor_centerFlip_hit (e\u2080 : E) (U : ConfigSpace 2 E) (eb : E \u00d7 Bool) (h : eb.1 = e\u2080) : edgeFactor (centerFlip e\u2080 * U) eb = negOneSU2 * edgeFactor U eb",
+      "hash": "8775682a6e8fb769"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::negOneSU2_pow_commute": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 146,
+      "name": "negOneSU2_pow_commute",
+      "kind": "theorem",
+      "signature": "theorem negOneSU2_pow_commute (n : \u2115) (g : GaugeGroup 2) : Commute (negOneSU2 ^ n) g",
+      "hash": "69002888ee22fa5d"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::center_rearrange": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 152,
+      "name": "center_rearrange",
+      "kind": "theorem",
+      "signature": "theorem center_rearrange (n : \u2115) (a b : GaugeGroup 2) : negOneSU2 * a * (negOneSU2 ^ n * b) = negOneSU2 ^ (n + 1) * (a * b)",
+      "hash": "fc6869764849b1db"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::loopHolonomy_centerFlip": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 165,
+      "name": "loopHolonomy_centerFlip",
+      "kind": "theorem",
+      "signature": "theorem loopHolonomy_centerFlip (e\u2080 : E) (U : ConfigSpace 2 E) (l : List (E \u00d7 Bool)) : loopHolonomy (centerFlip e\u2080 * U) l = negOneSU2 ^ hits l e\u2080 * loopHolonomy U l",
+      "hash": "d977e2d81083a06a"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::loopObservable_centerFlip_mul": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 182,
+      "name": "loopObservable_centerFlip_mul",
+      "kind": "theorem",
+      "signature": "theorem loopObservable_centerFlip_mul (e\u2080 : E) (l : List (E \u00d7 Bool)) (hodd : Odd (hits l e\u2080)) (U : ConfigSpace 2 E) : loopObservable (N",
+      "hash": "b46b54942c73e9bb"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::loopExpectation_haar_zero": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 201,
+      "name": "loopExpectation_haar_zero",
+      "kind": "theorem",
+      "signature": "theorem loopExpectation_haar_zero (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (e\u2080 : E) (l : List (E \u00d7 Bool)) (hodd : Odd (hits l e\u2080)) : loopExpectation (N",
+      "hash": "de38a9dfccba4bfb"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::wilsonW_haar_zero": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 214,
+      "name": "wilsonW_haar_zero",
+      "kind": "theorem",
+      "signature": "theorem wilsonW_haar_zero {d L : \u2115} [NeZero L] (P : Finset (Fin 4 \u2192 Edge d L \u00d7 Bool)) (x : Site d L) (\u03bc \u03bd : Fin d) (I J : \u2115) (e\u2080 : Edge d L) (hodd : Odd (hits (rectangleLoop x \u03bc \u03bd I J) e\u2080)) : wilsonW (N",
+      "hash": "1cccdc9188d0e051"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_append": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 229,
+      "name": "hits_append",
+      "kind": "theorem",
+      "signature": "theorem hits_append (l\u2081 l\u2082 : List (E \u00d7 Bool)) (e\u2080 : E) : hits (l\u2081 ++ l\u2082) e\u2080 = hits l\u2081 e\u2080 + hits l\u2082 e\u2080",
+      "hash": "9a3d52811c31be7a"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_reverseWalk": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 233,
+      "name": "hits_reverseWalk",
+      "kind": "theorem",
+      "signature": "theorem hits_reverseWalk {d L : \u2115} (l : List (Edge d L \u00d7 Bool)) (e\u2080 : Edge d L) : hits (reverseWalk l) e\u2080 = hits l e\u2080",
+      "hash": "955e59dfbcd452cf"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_forwardLeg": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 237,
+      "name": "hits_forwardLeg",
+      "kind": "theorem",
+      "signature": "theorem hits_forwardLeg {d L : \u2115} (y : Site d L) (\u03bc : Fin d) (n : \u2115) (e\u2080 : Edge d L) : hits (forwardLeg y \u03bc n) e\u2080 = (List.range n).countP fun k => decide ((shiftBy y \u03bc k, \u03bc) = e\u2080)",
+      "hash": "618075641fda854a"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_forwardLeg_dir_ne": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 244,
+      "name": "hits_forwardLeg_dir_ne",
+      "kind": "theorem",
+      "signature": "theorem hits_forwardLeg_dir_ne {d L : \u2115} (y x : Site d L) (\u03bc \u03bd : Fin d) (h : \u03bd \u2260 \u03bc) (n : \u2115) : hits (forwardLeg y \u03bd n) ((x, \u03bc) : Edge d L) = 0",
+      "hash": "bfe4fbce8d68d621"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_forwardLeg_site_ne": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 253,
+      "name": "hits_forwardLeg_site_ne",
+      "kind": "theorem",
+      "signature": "theorem hits_forwardLeg_site_ne {d L : \u2115} [NeZero L] (x : Site d L) (\u03bc \u03bd : Fin d) (h\u03bc\u03bd : \u03bc \u2260 \u03bd) (I J : \u2115) (hJ : \u00ac (L \u2223 J)) : hits (forwardLeg (shiftBy x \u03bd J) \u03bc I) ((x, \u03bc) : Edge d L) = 0",
+      "hash": "629cf2354716680a"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::countP_range_zero_eq_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 267,
+      "name": "countP_range_zero_eq_one",
+      "kind": "theorem",
+      "signature": "theorem countP_range_zero_eq_one {I : \u2115} (hI : 0 < I) : (List.range I).countP (fun k => decide (k = 0)) = 1",
+      "hash": "68aa81c702cd0175"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_forwardLeg_base": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 279,
+      "name": "hits_forwardLeg_base",
+      "kind": "theorem",
+      "signature": "theorem hits_forwardLeg_base {d L : \u2115} [NeZero L] (x : Site d L) (\u03bc : Fin d) (I : \u2115) (hI : 0 < I) (hIL : I \u2264 L) : hits (forwardLeg x \u03bc I) ((x, \u03bc) : Edge d L) = 1",
+      "hash": "00fd1d979e6f0681"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_rectangleLoop_base": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 306,
+      "name": "hits_rectangleLoop_base",
+      "kind": "theorem",
+      "signature": "theorem hits_rectangleLoop_base {d L : \u2115} [NeZero L] (x : Site d L) (\u03bc \u03bd : Fin d) (h\u03bc\u03bd : \u03bc \u2260 \u03bd) (I J : \u2115) (hI : 0 < I) (hIL : I \u2264 L) (hJ : \u00ac (L \u2223 J)) : hits (rectangleLoop x \u03bc \u03bd I J) ((x, \u03bc) : Edge d L) = 1",
+      "hash": "0ea7b5d829cc6994"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::wilsonW_haar_zero_of_ne": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 319,
+      "name": "wilsonW_haar_zero_of_ne",
+      "kind": "theorem",
+      "signature": "theorem wilsonW_haar_zero_of_ne {d L : \u2115} [NeZero L] (P : Finset (Fin 4 \u2192 Edge d L \u00d7 Bool)) (x : Site d L) (\u03bc \u03bd : Fin d) (h\u03bc\u03bd : \u03bc \u2260 \u03bd) (I J : \u2115) (hI : 0 < I) (hIL : I \u2264 L) (hJ : \u00ac (L \u2223 J)) : wilsonW (N",
+      "hash": "93c701aeec4fd4cf"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_rectangleLoop_base_wrapped": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 336,
+      "name": "hits_rectangleLoop_base_wrapped",
+      "kind": "theorem",
+      "signature": "theorem hits_rectangleLoop_base_wrapped {d L : \u2115} [NeZero L] (x : Site d L) (\u03bc \u03bd : Fin d) (h\u03bc\u03bd : \u03bc \u2260 \u03bd) (I : \u2115) (hI : 0 < I) (hIL : I \u2264 L) : hits (rectangleLoop x \u03bc \u03bd I L) ((x, \u03bc) : Edge d L) = 2",
+      "hash": "7c1e5bb125d36ac7"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::countP_le_one_of_unique": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 357,
+      "name": "countP_le_one_of_unique",
+      "kind": "theorem",
+      "signature": "theorem countP_le_one_of_unique {\u03b1 : Type*} (l : List \u03b1) (p : \u03b1 \u2192 Bool) (h : \u2200 a \u2208 l, \u2200 b \u2208 l, p a \u2192 p b \u2192 a = b) (hl : l.Nodup) : l.countP p \u2264 1",
+      "hash": "f58f5c7dadfd1a79"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_forwardLeg_of_dir_ne'": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 375,
+      "name": "hits_forwardLeg_of_dir_ne'",
+      "kind": "theorem",
+      "signature": "theorem hits_forwardLeg_of_dir_ne' {d L : \u2115} (y : Site d L) (\u03bd : Fin d) (n : \u2115) (e\u2080 : Edge d L) (h : e\u2080.2 \u2260 \u03bd) : hits (forwardLeg y \u03bd n) e\u2080 = 0",
+      "hash": "1e9a76f8180bf476"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_forwardLeg_of_coord_ne": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 387,
+      "name": "hits_forwardLeg_of_coord_ne",
+      "kind": "theorem",
+      "signature": "theorem hits_forwardLeg_of_coord_ne {d L : \u2115} (y : Site d L) (\u03bc \u03c1 : Fin d) (h\u03c1\u03bc : \u03c1 \u2260 \u03bc) (n : \u2115) (e\u2080 : Edge d L) (h : e\u2080.1 \u03c1 \u2260 y \u03c1) : hits (forwardLeg y \u03bc n) e\u2080 = 0",
+      "hash": "2cc8b4362d8a9e3d"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_forwardLeg_le_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 401,
+      "name": "hits_forwardLeg_le_one",
+      "kind": "theorem",
+      "signature": "theorem hits_forwardLeg_le_one {d L : \u2115} [NeZero L] (y : Site d L) (\u03bc : Fin d) (n : \u2115) (hn : n \u2264 L) (e\u2080 : Edge d L) : hits (forwardLeg y \u03bc n) e\u2080 \u2264 1",
+      "hash": "c628d2955e8346d5"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::rectangleLoop_hits_le_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 426,
+      "name": "rectangleLoop_hits_le_one",
+      "kind": "theorem",
+      "signature": "theorem rectangleLoop_hits_le_one {d L : \u2115} [NeZero L] (x : Site d L) (\u03bc \u03bd : Fin d) (h\u03bc\u03bd : \u03bc \u2260 \u03bd) (I J : \u2115) (hI : I \u2264 L) (hJ : J \u2264 L) (hIdvd : \u00ac (L \u2223 I)) (hJdvd : \u00ac (L \u2223 J)) (e\u2080 : Edge d L) : hits (rectangleLoop x \u03bc \u03bd I J) e\u2080 \u2264 1",
+      "hash": "80225e46985cb20f"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::not_hits_le_one_wrapped": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 479,
+      "name": "not_hits_le_one_wrapped",
+      "kind": "theorem",
+      "signature": "theorem not_hits_le_one_wrapped {d L : \u2115} [NeZero L] (x : Site d L) (\u03bc \u03bd : Fin d) (h\u03bc\u03bd : \u03bc \u2260 \u03bd) (I : \u2115) (hI : 0 < I) (hIL : I \u2264 L) : \u00ac (\u2200 e\u2080 : Edge d L, hits (rectangleLoop x \u03bc \u03bd I L) e\u2080 \u2264 1)",
+      "hash": "5ebea536573aff6d"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::anchorRect21_hits_base": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 502,
+      "name": "anchorRect21_hits_base",
+      "kind": "theorem",
+      "signature": "theorem anchorRect21_hits_base : hits (rectangleLoop ((fun _ => 0) : Site 2 3) 0 1 2 1) (((fun _ => 0) : Site 2 3), 0) = 1",
+      "hash": "28d2b62086ceff63"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::rectangle_haar_point_refutes_positivity": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 513,
+      "name": "rectangle_haar_point_refutes_positivity",
+      "kind": "theorem",
+      "signature": "theorem rectangle_haar_point_refutes_positivity (P : Finset (Fin 4 \u2192 Edge 2 3 \u00d7 Bool)) : \u00ac (0 < wilsonW (N",
+      "hash": "c63942a960f8cde7"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::hits_rectangleLoop_base_dual": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 533,
+      "name": "hits_rectangleLoop_base_dual",
+      "kind": "theorem",
+      "signature": "theorem hits_rectangleLoop_base_dual {d L : \u2115} [NeZero L] (x : Site d L) (\u03bc \u03bd : Fin d) (h\u03bc\u03bd : \u03bc \u2260 \u03bd) (I J : \u2115) (hJ : 0 < J) (hJL : J \u2264 L) (hI : \u00ac (L \u2223 I)) : hits (rectangleLoop x \u03bc \u03bd I J) ((x, \u03bd) : Edge d L) = 1",
+      "hash": "c39cce0ae195015a"
+    },
+    "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean::wilsonW_haar_zero_of_ne_dual": {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "line": 547,
+      "name": "wilsonW_haar_zero_of_ne_dual",
+      "kind": "theorem",
+      "signature": "theorem wilsonW_haar_zero_of_ne_dual {d L : \u2115} [NeZero L] (P : Finset (Fin 4 \u2192 Edge d L \u00d7 Bool)) (x : Site d L) (\u03bc \u03bd : Fin d) (h\u03bc\u03bd : \u03bc \u2260 \u03bd) (I J : \u2115) (hJ : 0 < J) (hJL : J \u2264 L) (hI : \u00ac (L \u2223 I)) : wilsonW (N",
+      "hash": "738e65919e72b44c"
     },
     "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean::BlockSpinTransformation": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
@@ -51091,7 +51947,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean::continuous_edgeFactor": {
       "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
-      "line": 147,
+      "line": 153,
       "name": "continuous_edgeFactor",
       "kind": "theorem",
       "signature": "theorem continuous_edgeFactor (eb : E \u00d7 Bool) : Continuous fun U : ConfigSpace N E => edgeFactor U eb",
@@ -51099,15 +51955,15 @@
     },
     "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean::plaqHolonomy": {
       "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
-      "line": 157,
+      "line": 163,
       "name": "plaqHolonomy",
       "kind": "def",
-      "signature": "def plaqHolonomy (U : ConfigSpace N E) (p : Fin 4 \u2192 E \u00d7 Bool) : GaugeGroup N := edgeFactor U (p 0) * edgeFactor U (p 1) * edgeFactor U (p 2) * edgeFactor U (p 3)",
-      "hash": "204040f2b72a7acc"
+      "signature": "def plaqHolonomy (U : ConfigSpace N E) (p : Fin 4 \u2192 E \u00d7 Bool) : GaugeGroup N := edgeFactor U (p 0) * edgeFactor U (p 1) * edgeFactor U (p 2) * edgeFactor U (p 3) omit [Fintype E] in",
+      "hash": "401b06d0288aa3f9"
     },
     "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean::continuous_plaqHolonomy": {
       "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
-      "line": 161,
+      "line": 168,
       "name": "continuous_plaqHolonomy",
       "kind": "theorem",
       "signature": "theorem continuous_plaqHolonomy (p : Fin 4 \u2192 E \u00d7 Bool) : Continuous fun U : ConfigSpace N E => plaqHolonomy U p",
@@ -51115,7 +51971,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean::wilsonGibbsAction": {
       "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
-      "line": 176,
+      "line": 183,
       "name": "wilsonGibbsAction",
       "kind": "def",
       "signature": "noncomputable def wilsonGibbsAction (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (U : ConfigSpace N E) : \u211d",
@@ -51123,7 +51979,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean::continuous_wilsonGibbsAction": {
       "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
-      "line": 181,
+      "line": 189,
       "name": "continuous_wilsonGibbsAction",
       "kind": "theorem",
       "signature": "theorem continuous_wilsonGibbsAction (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) : Continuous (wilsonGibbsAction (N",
@@ -51131,7 +51987,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean::wilsonGibbs": {
       "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
-      "line": 191,
+      "line": 199,
       "name": "wilsonGibbs",
       "kind": "def",
       "signature": "noncomputable def wilsonGibbs (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) : Measure (ConfigSpace N E)",
@@ -51139,7 +51995,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean::wilsonGibbs_isProbability": {
       "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
-      "line": 198,
+      "line": 206,
       "name": "wilsonGibbs_isProbability",
       "kind": "theorem",
       "signature": "theorem wilsonGibbs_isProbability (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) : IsProbabilityMeasure (wilsonGibbs (N",
@@ -51147,7 +52003,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean::wilsonPartitionZ_pos": {
       "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
-      "line": 204,
+      "line": 212,
       "name": "wilsonPartitionZ_pos",
       "kind": "theorem",
       "signature": "theorem wilsonPartitionZ_pos (P : Finset (Fin 4 \u2192 E \u00d7 Bool)) (\u03b2 : \u211d) : 0 < partitionZ (configMeasure N E) (wilsonGibbsAction (N",
@@ -51155,7 +52011,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean::anchorPlaquette": {
       "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
-      "line": 212,
+      "line": 220,
       "name": "anchorPlaquette",
       "kind": "def",
       "signature": "def anchorPlaquette : Fin 4 \u2192 Fin 8 \u00d7 Bool := ![((0 : Fin 8), true), ((1 : Fin 8), true), ((2 : Fin 8), false), ((3 : Fin 8), false)] /",
@@ -51163,7 +52019,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean::su2_wilsonGibbs_anchor": {
       "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
-      "line": 219,
+      "line": 227,
       "name": "su2_wilsonGibbs_anchor",
       "kind": "theorem",
       "signature": "theorem su2_wilsonGibbs_anchor (\u03b2 : \u211d) : IsProbabilityMeasure (wilsonGibbs (N",
@@ -64683,7 +65539,7 @@
     },
     "PhysProof/Validation/MutationTest.lean::z_mass_mutant": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 153,
+      "line": 160,
       "name": "z_mass_mutant",
       "kind": "def",
       "signature": "def z_mass_mutant : Measurement where experimentName",
@@ -64691,7 +65547,7 @@
     },
     "PhysProof/Validation/MutationTest.lean::z_mass_mutant_rejected": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 164,
+      "line": 171,
       "name": "z_mass_mutant_rejected",
       "kind": "theorem",
       "signature": "theorem z_mass_mutant_rejected : \u00ac (z_mass_mutant.consistentWith (Set.Icc 88 95))",
@@ -64699,7 +65555,7 @@
     },
     "PhysProof/Validation/MutationTest.lean::alpha_inverse_mutant": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 177,
+      "line": 184,
       "name": "alpha_inverse_mutant",
       "kind": "def",
       "signature": "def alpha_inverse_mutant : Measurement where experimentName",
@@ -64707,7 +65563,7 @@
     },
     "PhysProof/Validation/MutationTest.lean::alpha_mutant_rejected": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 191,
+      "line": 198,
       "name": "alpha_mutant_rejected",
       "kind": "theorem",
       "signature": "theorem alpha_mutant_rejected : \u00ac (alpha_inverse_mutant.consistentWith (Set.Icc ((137035999156 : \u211d) / 1000000000) ((137035999198 : \u211d) / 1000000000)))",
@@ -64715,7 +65571,7 @@
     },
     "PhysProof/Validation/MutationTest.lean::alpha_transposed_passes_canonical_band": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 216,
+      "line": 223,
       "name": "alpha_transposed_passes_canonical_band",
       "kind": "theorem",
       "signature": "theorem alpha_transposed_passes_canonical_band : alpha_inverse_mutant.consistentWith (Set.Icc ((13703 : \u211d)/100) (13704/100))",
@@ -64723,7 +65579,7 @@
     },
     "PhysProof/Validation/MutationTest.lean::alpha_mutant_transposition_delta_lock": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 235,
+      "line": 242,
       "name": "alpha_mutant_transposition_delta_lock",
       "kind": "theorem",
       "signature": "theorem alpha_mutant_transposition_delta_lock : alpha_inverse_mutant.value - alpha_inverse_codata2022.value = 54 / 100000000 \u2227 alpha_inverse_mutant.uncertainty = alpha_inverse_codata2022.uncertainty",
@@ -64731,7 +65587,7 @@
     },
     "PhysProof/Validation/MutationTest.lean::proton_mass_gev_mutant": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 246,
+      "line": 253,
       "name": "proton_mass_gev_mutant",
       "kind": "def",
       "signature": "def proton_mass_gev_mutant : Measurement where experimentName",
@@ -64739,7 +65595,7 @@
     },
     "PhysProof/Validation/MutationTest.lean::proton_unit_mutant_rejected": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 257,
+      "line": 264,
       "name": "proton_unit_mutant_rejected",
       "kind": "theorem",
       "signature": "theorem proton_unit_mutant_rejected : \u00ac (proton_mass_gev_mutant.consistentWith (Set.Icc (8/10) (12/10)))",
@@ -64747,7 +65603,7 @@
     },
     "PhysProof/Validation/MutationTest.lean::electron_mass_negative": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 269,
+      "line": 276,
       "name": "electron_mass_negative",
       "kind": "def",
       "signature": "def electron_mass_negative : Measurement where experimentName",
@@ -64755,7 +65611,7 @@
     },
     "PhysProof/Validation/MutationTest.lean::negative_electron_rejected": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 280,
+      "line": 287,
       "name": "negative_electron_rejected",
       "kind": "theorem",
       "signature": "theorem negative_electron_rejected : \u00ac (electron_mass_negative.consistentWith (Set.Icc (1/10) 1))",
@@ -64763,7 +65619,7 @@
     },
     "PhysProof/Validation/MutationTest.lean::alpha_s_5sigma_high": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 293,
+      "line": 300,
       "name": "alpha_s_5sigma_high",
       "kind": "def",
       "signature": "def alpha_s_5sigma_high : Measurement where experimentName",
@@ -64771,7 +65627,7 @@
     },
     "PhysProof/Validation/MutationTest.lean::alpha_s_5sigma_still_passes": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 305,
+      "line": 312,
       "name": "alpha_s_5sigma_still_passes",
       "kind": "theorem",
       "signature": "theorem alpha_s_5sigma_still_passes : alpha_s_5sigma_high.consistentWith (Set.Icc (10/100) (13/100))",
@@ -64779,7 +65635,7 @@
     },
     "PhysProof/Validation/MutationTest.lean::alpha_s_tighter_band_repair_certificate": {
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 320,
+      "line": 327,
       "name": "alpha_s_tighter_band_repair_certificate",
       "kind": "theorem",
       "signature": "theorem alpha_s_tighter_band_repair_certificate : alpha_s_mz.consistentWith (Set.Icc (115/1000) (121/1000)) \u2227 \u00ac alpha_s_5sigma_high.consistentWith (Set.Icc (115/1000) (121/1000))",

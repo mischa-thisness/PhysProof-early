@@ -283,7 +283,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-30T20:59:06-06:00 -->
+<!-- Last updated: 2026-08-31T15:52:43-06:00 -->
 
 ## Current Project State
 
@@ -316,15 +316,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       894 sessions
+       896 sessions
 
 ### Next Priority
-1. **Take a Lean seat.** Seven consecutive sessions with zero statements
-   touched. The instrument layer is genuinely productive and it is also the only
-   thing being produced. `road-003 U4b` still says "split further when picked
-   up" and nobody has picked it up to split it — that remains the cheapest way
-   back onto the mathematics.
-2. **The `<`-in-math class.** 33 instances across 16 files, at least one
-   deliberate. The rule that separates an unescaped comparison operator from
-   intentional `\text{<code>…</code>}` markup is a small piece of real work and
+1. **`road-002 U6b` — the general C1 identification.** The last unit, now
+   correctly marked open. The route is the one the road always named and U6a
+   turned out not to need: U6b-i's second-order edge expansion (landed
+   today) + U3's exact four-factor expansion + U4's derivative extraction,
+   with the four-edge cancellation carried at second order. Split it before
+   pricing it; the obvious next sub-unit is the four-factor product expanded
+   to second order with named remainders — the analogue of s880's
+   `norm_mul4_sub_one_sub_add_le` one order deeper.
 - …(truncated — see latest journal)
