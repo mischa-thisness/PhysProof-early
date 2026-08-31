@@ -121,6 +121,7 @@ old_db_parsed_ok = False  # gates the .bak refresh below
 old_done_count = 0        # raw done-status entries in the old db
 old_published_done = 0    # previously-PUBLISHED headline (stats.done); provenance-aware floor
 old_prov_census = {}      # previous provenance census, for the anti-laundering delta check
+old_meta = {}             # previous `meta` block (holds the vacuous-gate baseline)
 if os.path.exists(db_file):
     try:
         with open(db_file) as f:
@@ -136,6 +137,23 @@ if os.path.exists(db_file):
         _old_stats = _old_json.get("stats", {})
         old_published_done = _old_stats.get("done", old_done_count)
         old_prov_census = _old_stats.get("provenance_census", {}) or {}
+        # s891: carry `meta` across the rebuild. The db literal below is a fresh
+        # four-key dict (generated/stats/sorrys/nodes), so every scan dropped
+        # `meta` -- and `meta.vacuous_count` is the BASELINE of end-session.sh's
+        # vacuous-regression gate. That gate reads it at line ~135 (default -1)
+        # and at line ~592 treats -1 as "first baseline", i.e. it SKIPS the
+        # comparison. With the key destroyed by the scan, the "!! VACUOUS
+        # REGRESSION" branch cannot be reached. Invisible in git because
+        # end-session.sh re-adds the key at line ~798 before the commit, so
+        # every committed .sorry-db has it and only the working tree between
+        # scan and close-out does not. Observed live in the s891 working tree
+        # (index and HEAD carry meta, worktree does not) and in the s839/s840
+        # close-out logs, both of which print "(first baseline)". s849 printed
+        # "(unchanged)", so the baseline does sometimes survive and the full
+        # story is not established -- but carrying it forward is correct in
+        # every case, and makes the gate's baseline durable rather than
+        # dependent on which lifecycle path ran.
+        old_meta = _old_json.get("meta") or {}
         old_db_parsed_ok = True
     except (json.JSONDecodeError, KeyError, AttributeError, TypeError, ValueError) as e:
         # An unparseable db must never degrade to an empty old_db: the rewrite
@@ -803,6 +821,11 @@ db = {
     'sorrys': entries,
     'nodes': all_nodes
 }
+# s891: preserve `meta` (see the old_meta load above). Written only when the
+# previous db actually carried one, so a first-ever scan still produces the
+# honest "first baseline" rather than a fabricated zero.
+if old_meta:
+    db['meta'] = old_meta
 
 backup_file = db_file + '.bak'
 

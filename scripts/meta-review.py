@@ -235,11 +235,28 @@ def check_honest_count_health(sessions: int) -> Dict[str, Any]:
     elif vac_undisclosed:
         # The real defect: an exfalso discharged from a false hypothesis, or a
         # trivial proof nobody has acknowledged in-source.
+        #
+        # s891: name WHICH of those two it is. The classifier has computed the
+        # `source` field per entry since s751 and this message ignored it,
+        # reporting an either/or instead. That is not cosmetic: the two entries
+        # this fired on for four consecutive reviews (prop-2026-08-12-016,
+        # -08-18-001, -08-21-001) are neither an exfalso nor unacknowledged —
+        # both carry explicit s797 disclosure prose — so every reader who
+        # checked at source saw a description matching nothing and moved on.
+        # A finding worded so that verifying it refutes it will be ignored, and
+        # was, on a cadence, for eighteen days.
+        _src = {v.get("name"): v.get("source") for v in vac_detail}
+        _label = {
+            "exfalso": "exfalso discharged from a false hypothesis",
+            "tagged": "vacuous, with no disclosure the ledger can see "
+                      "(tag it, or add an in-source marker + "
+                      "vacuous-disclosed-in-source)",
+            "contradictory_axioms": "carrier of a jointly-inconsistent axiom set",
+        }
+        _parts = [f"{n} [{_label.get(_src.get(n), _src.get(n) or 'unknown source')}]"
+                  for n in sorted(vac_undisclosed)]
         status = "fail"
-        summary = (f"undisclosed vacuous declaration(s): "
-                   f"{', '.join(sorted(vac_undisclosed))} — an exfalso from a "
-                   f"false hypothesis, or a trivial proof carrying no "
-                   f"disclosure tag")
+        summary = "undisclosed vacuous declaration(s): " + "; ".join(_parts)
     elif vacuous > 0:
         # s751: every vacuous entry is a DISCLOSED tautology. That is the
         # honest-count framework working, not failing. The prior gate

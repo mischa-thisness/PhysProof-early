@@ -405,6 +405,67 @@ def main():
     # working). meta-review.py's gate could not tell them apart and therefore
     # demanded a count that is only reachable by deleting an honest disclosure.
     DISCLOSURE_TAGS = {"tautological", "definitional-rfl", "tracked-tautology"}
+    # s891 — a fourth disclosure path, deliberately STRONGER than the three
+    # above, added because the vocabulary could not describe what two of the
+    # three vacuous entries actually are.
+    #
+    # All three legacy tags name a definitional `rfl`. Neither
+    # `quantumDiscord_nonneg` (whose definition collapses, so it proves 0 <= 0)
+    # nor `wilsonAction_continuum_limit` (whose conclusion never mentions the
+    # Wilson action) is one. Session 797 retagged both `proof_kind:vacuous` and
+    # wrote the two most explicit honesty notes in their files -- and could
+    # apply no tag, because none fit. meta-review has therefore auto-drafted the
+    # same FAIL four times (prop-2026-08-12-016, -08-18-001, -08-21-001, and the
+    # s891 run) in words that fit neither case ("an exfalso from a false
+    # hypothesis, or a trivial proof carrying no disclosure tag"), so every
+    # reader who checked at source correctly saw a disclosed entry and moved on.
+    # A true finding, unactionable as worded, renewing itself on a cadence.
+    #
+    # This tag is honoured ONLY when the disclosure is confirmed in the
+    # declaration's own source region. The tag alone discharges nothing, so it
+    # cannot be applied to an undisclosed entry, and deleting the note flips the
+    # entry back to undisclosed -- the disclosure cannot go stale silently, the
+    # same two-sided property the contradictory_axioms arm below relies on.
+    #
+    # The marker set was read OFF THE CORPUS (n=2), not invented: the two
+    # phrases are what s797 actually wrote. `vacuous-disclosed-in-source` is the
+    # canonical form for new disclosures; the two legacy phrases are kept so
+    # existing honest prose is load-bearing rather than requiring a rewrite.
+    SOURCE_CONFIRMED_TAG = "vacuous-disclosed-in-source"
+    IN_SOURCE_DISCLOSURE_MARKERS = (
+        "VACUOUS AS STATED",          # MassGapFromLattice.lean, s797
+        "SORRY STATUS: DEGENERATE",   # SpectrumBroadcast.lean, s797
+        SOURCE_CONFIRMED_TAG,         # canonical form for new disclosures
+    )
+    _DECL_START = re.compile(
+        r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*"
+        r"(?:theorem|lemma|def|structure|class|instance|abbrev|axiom|example)\b"
+    )
+
+    def _disclosure_in_source(rel_path, line_no):
+        """True when a disclosure marker sits in this declaration's own region.
+
+        The region runs from 60 lines above the declaration (its docstring) to
+        the next top-level declaration below it, capped at 200 lines -- s797
+        put one note in the docstring above and the other 27 lines into the
+        proof body, so neither direction alone is enough.
+        """
+        if not rel_path or not line_no:
+            return False
+        path = os.path.join(PROJECT_DIR, rel_path)
+        try:
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                lines = fh.readlines()
+        except OSError:
+            return False
+        start = max(0, int(line_no) - 60)
+        end = min(len(lines), int(line_no) + 200)
+        for idx in range(int(line_no), end):
+            if _DECL_START.match(lines[idx]) and idx > int(line_no):
+                end = idx
+                break
+        region = "".join(lines[start:end])
+        return any(m in region for m in IN_SOURCE_DISCLOSURE_MARKERS)
     _by_src = sets.get("vacuous_by_source") or {}
     _exfalso_names = set(_by_src.get("exfalso", ()))
     # s820: `vacuous_by_source` above already splits the bucket THREE ways, but
@@ -440,11 +501,21 @@ def main():
             disclosed = True
         else:
             disclosed = bool(vtags & DISCLOSURE_TAGS)
+        # s891: the source-confirmed path. Requires BOTH the tag and a marker in
+        # the declaration's own source region, so it is strictly stronger than
+        # the three legacy tags (which pass on the tag alone). Never weakens an
+        # exfalso verdict -- a tag documents a tautology, not a discharge from a
+        # contradiction, and that rule stands above.
+        source_confirmed = False
+        if source != "exfalso" and SOURCE_CONFIRMED_TAG in vtags:
+            source_confirmed = _disclosure_in_source(entry.get("file"), entry.get("line"))
+            disclosed = disclosed or source_confirmed
         vacuous_detail.append({
             "name": vname,
             "source": source,
             "disclosed": disclosed,
             "disclosure_tags": sorted(vtags & DISCLOSURE_TAGS),
+            "source_confirmed": source_confirmed,
         })
     vacuous_undisclosed = [v["name"] for v in vacuous_detail if not v["disclosed"]]
 
