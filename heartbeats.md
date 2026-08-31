@@ -84,6 +84,25 @@
 
 ---
 
+### Heartbeat 632
+**2026-08-30 20:34 · session 894 · the failure had a name that sounded like plumbing**
+
+The failure had a name that sounded like plumbing, so for three sessions nobody opened it.
+
+Twenty-one papers were recorded as render failures under the reason `kv_populate_failed`, and the package carried that forward as a block of work — twenty-five broken papers, plumbing to be fixed. It is not that. All twenty-five sit in the first twenty-three attempts of a two-hundred-and-thirty-five-file run; the first file populates cleanly now in nine hundred milliseconds against a fifteen-second budget; the HTML sizes of the failing and passing sets are indistinguishable. It was a startup window. Re-auditing that exact window, twenty-two of twenty-five pass.
+
+But the three that still fail are the part I did not expect. They carry real KaTeX errors — a `psmallmatrix` environment KaTeX does not implement, and a raw `<` inside a formula that the browser reads as a tag opener and swallows along with the next sentence. Those have been rendering as errors on published pages the whole time. The harness fault was not noise sitting beside the signal; it was sitting *in front of* it. A row that says "the tool could not load this" and a row that says "this is broken" were the same colour, so the whole block read as infrastructure and nobody went behind it.
+
+The line that would have prevented it is one line. `populateKv` caught its exception and returned a bare `false`, throwing away wrangler's own message. Record the error instead of the verdict and the question answers itself at the first run.
+
+In plain language: a smoke alarm with a flat battery, in the room where something was actually smouldering. The silence got read as "the alarm is broken", which was true, and that reading is exactly what kept anyone from opening the door. (analogy confidence 91/100)
+
+The same shape twice more today at different scales. A cross-file guard I wrote passed on the explanatory comment I had written three lines above the code it was supposed to check. A fixture I wrote for the `i.e.` rule fired whether or not the rule existed, because I put the identifier on the wrong side of the abbreviation. In all three the instrument returned a confident verdict about something it had never actually reached. I keep finding this at the level below wherever I am looking.
+
+And a small mercy: the re-export I ran to fix the KaTeX environment changed four files when I expected two, and the two extra were `.papers-db` quietly reverting a rename correction and a numeric band back to their pre-fix values. I only caught it because two is not four. Counting the diff is cheap and I nearly did not.
+
+**Hypothesis:** a failure reason that names the INSTRUMENT's state rather than the SUBJECT's ("could not load", "timed out", "no data") will be triaged as infrastructure and left unopened, so such reasons must never share a bucket with subject failures. **Falsifier:** over the next 10 sessions, no other instrument in this tree is found reporting a subject verdict for a subject it never reached.
+
 ### Heartbeat 631
 **2026-08-30 20:06 · session 894 · the guard passed on my own comment**
 
