@@ -487,13 +487,48 @@ def check_loop_health(sessions: int) -> Dict[str, Any]:
     except Exception:
         return {"name": "loop_health", "status": "unaudited", "summary": "stop log unreadable"}
 
-    # Count stop reasons
-    stops_by_kind: Dict[str, int] = {}
-    for ln in text.splitlines():
-        m = re.search(r"stop_reason=(\w+)", ln)
-        if m:
-            kind = m.group(1)
-            stops_by_kind[kind] = stops_by_kind.get(kind, 0) + 1
+    # Count stop reasons.
+    #
+    # s891 — WINDOWED. This scan read the whole append-only log while the
+    # review it sits in covers the last N sessions, and the phantom count six
+    # lines below is windowed with [-sessions:]. Two consequences, both live:
+    #
+    #  * The verdict could never return to pass. `other_stops > 0 => warn` over
+    #    a log that only grows means that once any non-healthy stop was
+    #    recorded -- April 2026 -- the check was pinned to WARN forever. The
+    #    mirror image of a gate that cannot fail.
+    #  * The number reads as a claim it does not make. 982 of the 1094
+    #    `svg_overlap` entries are from ONE day, 2026-05-23, with 97 more the
+    #    day after; every day since carries one or two. "1130 non-standard stop
+    #    reasons" reads as ongoing chaos and is a three-month-old incident
+    #    frozen in an append-only file, re-reported verbatim in every review
+    #    since (prop-2026-08-12-006, -016, -08-18-001, -08-21-001 all carry the
+    #    identical dict).
+    #
+    # Windowed by the review period, which is what the reader is being told
+    # they are looking at. Lifetime totals are kept in the result for context,
+    # clearly labelled, so nothing is hidden -- only re-scoped.
+    def _count(lines):
+        by_kind: Dict[str, int] = {}
+        for ln in lines:
+            m = re.search(r"stop_reason=(\w+)", ln)
+            if m:
+                by_kind[m.group(1)] = by_kind.get(m.group(1), 0) + 1
+        return by_kind
+
+    all_lines = text.splitlines()
+    lifetime_by_kind = _count(all_lines)
+    window_start = None
+    state = _load_json(STATE, {}) or {}
+    last_date_s = state.get("last_review_date")
+    if last_date_s:
+        window_start = str(last_date_s)[:10]
+    if window_start:
+        windowed = [ln for ln in all_lines
+                    if (m := re.match(r"\[(\d{4}-\d{2}-\d{2})", ln)) and m.group(1) >= window_start]
+    else:
+        windowed = all_lines
+    stops_by_kind = _count(windowed)
 
     # Phantom session check — sessions with auto-stub journals (< 1500 bytes)
     phantom = 0
@@ -508,26 +543,47 @@ def check_loop_health(sessions: int) -> Dict[str, Any]:
     # informational LAND (loop continues; not a real stop), and pre-s397
     # legacy LAND (kept for backward compatibility). regime_land_informational
     # entries log the LAND verdict but do not halt the loop.
-    healthy_stops = (
-        stops_by_kind.get("budget_pct", 0)
-        + stops_by_kind.get("regime_land", 0)
-        + stops_by_kind.get("regime_land_informational", 0)
-        + stops_by_kind.get("no-op", 0)
-    )
-    other_stops = sum(
-        v for k, v in stops_by_kind.items()
-        if k not in {"budget_pct", "regime_land", "regime_land_informational", "no-op"}
-    )
+    # s891: the healthy set also inverted the documentation. docs/LAND-CRITERIA.md
+    # § LAND lists exactly four legitimate loop halts -- rate-limit,
+    # `regime_error` (fail-closed), the SVG smoke gate, and explicit
+    # `make loop-end` -- and three of those four were being counted as
+    # "non-standard". `user_loop_end` is the user asking the loop to stop; a
+    # review that reports it as a health problem is reporting the contract.
+    # A fail-closed halt is the design working, and it stays visible in the
+    # printed dict either way; what it should not do is score as drift.
+    HEALTHY = {
+        "budget_pct", "regime_land", "regime_land_informational", "no-op",
+        "budget_exhausted",   # rate-limit; the s397 charter's first halt
+        "regime_error",       # fail-closed by design (LAND-CRITERIA 2)
+        "svg_overlap", "svg_missing", "svg_twin_missing",  # SVG smoke gate (3)
+        "user_loop_end",      # explicit `make loop-end` (4)
+        "loop_lock_contended",  # a second action holds the lock; exits 0 cleanly
+    }
+    healthy_stops = sum(v for k, v in stops_by_kind.items() if k in HEALTHY)
+    other_stops = sum(v for k, v in stops_by_kind.items() if k not in HEALTHY)
 
+    # s891: say which window, and never let an EMPTY window read as a clean
+    # one. `loop healthy: {}` cannot distinguish "no stops occurred" from "no
+    # data reached the log", and the difference is the whole value of the
+    # check -- a stop-logger that quietly stopped logging would render
+    # identically to a perfectly healthy loop. Lifetime context rides along so
+    # re-scoping the number hides nothing.
+    _win = f"since {window_start}" if window_start else "lifetime"
+    _life = f" (lifetime {sum(lifetime_by_kind.values())}: {lifetime_by_kind})"
     if phantom > 0:
         status = "warn"
         summary = f"{phantom} short journals in last {sessions} sessions (possible phantoms)"
     elif other_stops > 0:
         status = "warn"
-        summary = f"{other_stops} non-standard stop reasons: {stops_by_kind}"
+        summary = (f"{other_stops} unexpected stop reason(s) {_win}: "
+                   f"{stops_by_kind}{_life}")
+    elif not stops_by_kind:
+        status = "unaudited"
+        summary = (f"no stop-reason entries {_win} — cannot distinguish a "
+                   f"clean loop from a silent logger{_life}")
     else:
         status = "pass"
-        summary = f"loop healthy: {stops_by_kind}"
+        summary = f"loop healthy {_win}: {stops_by_kind}{_life}"
 
     return {
         "name": "loop_health",
