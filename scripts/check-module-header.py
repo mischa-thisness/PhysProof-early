@@ -611,6 +611,11 @@ FIXTURES = {
     # file and no fixture reached it — a mutant returning ("module", "synthetic")
     # left the self-test at PASS.
     "untitled-header": ("PRESENT_LATE", "a `/-!` in header position with no heading at all"),
+    # s894: `start = (import_last or 0)` in `_position` — the only branch no
+    # fixture reached, because every other fixture in this corpus opens with an
+    # `import`. 0 of 405 real files lack imports, so there is no corpus impact
+    # today; an untested branch in the position rule is a latent wrong verdict.
+    "no-imports": ("CONFORMING", "a conforming header in a file with no imports at all"),
 }
 
 
@@ -822,6 +827,21 @@ def self_test() -> int:
     # nothing asserted a body without one scores False, so a regex matching
     # everything left the self-test green while the corpus number would jump
     # from 0 to 364.
+    ni = res["no-imports"]
+    ok &= _expect(ni["import_last_line"] is None and ni["import_first_line"] is None,
+                  "control no-imports: a file with no `import` must report no "
+                  "import lines; got first=%s last=%s"
+                  % (ni["import_first_line"], ni["import_last_line"]))
+    ok &= _expect(ni["position"] == "header",
+                  "control no-imports: the `start = (import_last or 0)` branch "
+                  "must still place a module doc that opens the file in header "
+                  "position; got %s" % ni["position"])
+    ok &= _expect(ni["module_doc_offset_after_imports"] is None,
+                  "control no-imports: an offset with no imports to measure "
+                  "from must be None, never 0 — a 0 would enter the published "
+                  "median as though it were measured; got %s"
+                  % ni["module_doc_offset_after_imports"])
+
     ok &= _expect(res["partial"]["provenance"] is False,
                   "control provenance (negative side): a module doc with no "
                   "`Provenance:` trailer must score False; got %s"
@@ -884,8 +904,8 @@ def self_test() -> int:
     # s894: PRESENT_LATE 3 -> 4 (`untitled-header`), CONFORMING 4 -> 5
     # (`template-literal`).
     ok &= _expect(roll["by_classification"] ==
-                  {"ABSENT": 2, "PRESENT_LATE": 4, "PRESENT_PARTIAL": 1, "CONFORMING": 5},
-                  "control rollup: expected 2/4/1/5, got %s" % roll["by_classification"])
+                  {"ABSENT": 2, "PRESENT_LATE": 4, "PRESENT_PARTIAL": 1, "CONFORMING": 6},
+                  "control rollup: expected 2/4/1/6, got %s" % roll["by_classification"])
 
     print("self-test: PASS" if ok else "self-test: FAIL")
     return 0 if ok else 1

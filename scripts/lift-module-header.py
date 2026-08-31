@@ -179,6 +179,13 @@ SKIP_REASONS = OrderedDict([
     ("insert-point-inside-comment", "insert point would land inside a block comment"),
     ("read-error", "file could not be read as UTF-8"),
     ("invariant-violation", "a planned edit failed I1/I2/I3 and was refused"),
+    # s894 (verification must-fix): `run()` sets this code when `--limit` cuts
+    # the plan short, and it was the one emitted code with no gloss — so the
+    # human summary printed an empty explanation beside it and the JSON
+    # `skip_reason_glossary` could not describe it at all. The self-test now
+    # cross-checks EVERY emitted code against this table, so the class cannot
+    # recur rather than just this instance being patched.
+    ("over-limit", "beyond the `--limit` cut; not examined, not a refusal"),
 ])
 
 
@@ -437,7 +444,8 @@ def plan_file(path, text, mode="move"):
     #    the module doc along with the prose.  They are not prose and must not
     #    move.  The unbalanced case (`3.4 +0.7/-0.6`) is caught upstream by the
     #    depth-aware terminator scan.  Both are refusals; the reason names which.
-    also = []
+    # s894 (verification must-fix): a dead `also = []` lived here, assigned and
+    # never read — left over from an earlier revision.
     n_open, n_close, min_depth, final_depth = body_balance(prose_raw)
     if n_open or n_close:
         nested_kinds = sorted({m.group(1) for m in
@@ -854,12 +862,20 @@ import Mathlib.Logic.Basic
 theorem k_thm : True := trivial
 ''',
 
+    # s894 (verification must-fix): the `desc:` line used to read
+    # "The -/ is not alone on its line", which itself carries a `-/`, so
+    # `find_block_end` terminated the @dashboard block ON THAT YAML LINE and
+    # the prose line below — the one this fixture exists to test — was never
+    # reached. The rule still fired, so the check was load-bearing, but for a
+    # different reason than its own comment claimed. The verifier found this
+    # only by instrumenting `find_block_end` by hand; the block-end assertion
+    # in `self_test` now pins it so it cannot drift back silently.
     "f_closer_inline.lean": '''/- @dashboard
 id: closer_inline
 label: Closer Shares Its Line
 phase: 1
 difficulty: easy
-desc: The -/ is not alone on its line
+desc: the terminator below is not alone on its line
 ---
 # Inline Closer
 
@@ -1097,6 +1113,24 @@ def self_test(keep_dir=None, verbose=True):
                        "mirror mode: /-! added as well")
                 ck.add(plan_file(name, mp["new_text"], mode="mirror")["action"] == "skip",
                        name, "mirror mode: idempotent")
+                # s894 (verification must-fix): mirror asserted only that a
+                # `/-!` EXISTS, never WHERE. The `move` positives pin placement
+                # above and mirror did not, so a mirror inserting ABOVE the last
+                # import — illegal Lean, since `/-!` is a command and the
+                # grammar forbids one before an `import` — flipped only
+                # incidentally through the idempotence check. Same assertion as
+                # move, on the mode the verification recommends as the real fix
+                # for the node.body coupling, so it is the mode most likely to
+                # be the one actually applied.
+                mdepths = line_start_depths(mafter)
+                mli = max(i for i, l in enumerate(mafter)
+                          if IMPORT_RE.match(l) and mdepths[i] == 0)
+                mj = mli + 1
+                while mj < len(mafter) and not mafter[mj].strip():
+                    mj += 1
+                ck.add(mj < len(mafter) and mafter[mj].startswith("/-!"), name,
+                       "mirror mode: /-! is the first thing after the imports",
+                       repr(mafter[mj][:60]) if mj < len(mafter) else "<eof>")
 
         # ── the negative control must not even be a candidate ────────────
         plan_e, _ = plans["e_negative_control.lean"]
@@ -1139,6 +1173,48 @@ def self_test(keep_dir=None, verbose=True):
     finally:
         if keep_dir is None:
             shutil.rmtree(work, ignore_errors=True)
+
+    # s894 — GLOSSARY COMPLETENESS, checked against the source rather than
+    # against a hand-kept list. Every skip code this file can emit reaches a
+    # reader twice: as a line in the human summary and as a key of the JSON
+    # `skip_reason_glossary`. A code with no SKIP_REASONS entry prints an empty
+    # explanation in the first and is absent from the second, which is what
+    # `over-limit` did. Patching that one code would leave the class open, so
+    # this enumerates the emitted codes instead: both the `_skip(path, "…")`
+    # constructor and the direct `p["reason"] = "…"` assignment in `run()`.
+    try:
+        with open(__file__, encoding="utf-8") as _fh:
+            _src = _fh.read()
+        _emitted = set(re.findall(r'_skip\(\s*\w+\s*,\s*"([a-z][a-z-]*)"', _src))
+        _emitted |= set(re.findall(r'\["reason"\]\s*=\s*"([a-z][a-z-]*)"', _src))
+        _ungloss = sorted(c for c in _emitted if c not in SKIP_REASONS)
+        ck.add(not _ungloss, "-", "every emitted skip code has a SKIP_REASONS gloss",
+               "ungloss=%s (emitted=%d)" % (_ungloss, len(_emitted)))
+        ck.add(len(_emitted) >= 10, "-",
+               "the emitted-code scan actually finds the codes",
+               "found only %d — the regex has drifted from the call shape" % len(_emitted))
+    except OSError as e:  # pragma: no cover
+        ck.add(False, "-", "glossary completeness check could run", str(e))
+
+    # s894 — FIXTURE REACHES ITS DOCUMENTED BRANCH. `f_closer_inline` fires
+    # `closer-not-own-line`, so the EXPECT sweep passes; but until this session
+    # it fired because the `desc:` YAML value contained a `-/` and terminated
+    # the block six lines early, never reaching the prose line the fixture is
+    # named for. Passing for the wrong reason is invisible to a
+    # reason-code assertion, so pin the terminator's LINE.
+    _f_src = FIXTURES["f_closer_inline.lean"].split("\n")
+    _d_open = next((i for i, l in enumerate(_f_src)
+                    if l.lstrip().startswith("/- @dashboard")), None)
+    if _d_open is None:
+        ck.add(False, "f_closer_inline.lean", "fixture still opens a @dashboard block", "no opener")
+    else:
+        _end, _ = find_block_end(_f_src, _d_open, _f_src[_d_open].index("/-"))
+        _endline = _f_src[_end] if _end is not None else ""
+        ck.add(_end is not None and "terminator" in _endline and _endline.rstrip().endswith("-/"),
+               "f_closer_inline.lean",
+               "the @dashboard block terminates on the PROSE line that shares "
+               "the `-/`, not on an earlier YAML value containing one",
+               "ends at line %s: %r" % (None if _end is None else _end + 1, _endline))
 
     if verbose:
         print("=== lift-module-header.py --self-test ===")
