@@ -767,6 +767,44 @@ def self_test() -> int:
                       "control oracle-agreement %s: lei_lib says first /-! at %s, "
                       "this walker says %s" % (name, oracle, mine))
 
+    # s893 (verification must-fix): `crosscheck()` -- the six-row re-measurement
+    # of the LEI audit's published numbers -- was never called from here. The
+    # verifier proved it: `return []` at the head of the function left the
+    # self-test at PASS. That function's output is presented in the report as a
+    # deliverable, and one of its rows (IMPOSSIBLE-AS-WRITTEN) is the finding
+    # that stopped the A5 header lift from being applied. An unfixtured function
+    # producing a load-bearing verdict is the shape this whole suite exists to
+    # catch, so it now runs against a synthetic report with known values.
+    # Every key `crosscheck()` reads, derived from the function rather than
+    # guessed, so a future key addition fails loudly here instead of silently
+    # skipping the control.
+    _synthetic = {
+        "files": AUDIT_BASELINE["files"],                       # no drift
+        "module_doc_within_40_lines": 1,                        # matches audit
+        "module_doc_median_line": AUDIT_BASELINE["moduledoc_median_line"],
+        "without_module_doc": AUDIT_BASELINE["moduledoc_missing"],
+        "dashboard_body_files": AUDIT_BASELINE["dashboard_body_files"],
+        "template_literal_ok": 0,
+        "module_doc_before_first_import": 0,
+        "dashboard_above_imports": 403,
+        "module_doc_within_5_lines_of_imports": 91,
+        "module_doc_median_offset_after_imports": 11,
+    }
+    _cc = crosscheck(_synthetic)
+    ok &= _expect(len(_cc) == 6,
+                  "control crosscheck: must return all six audit rows, got %d" % len(_cc))
+    ok &= _expect(all(c.get("verdict") for c in _cc),
+                  "control crosscheck: every row must carry a verdict")
+    _pop = next((c for c in _cc if c["claim"].startswith("population")), None)
+    ok &= _expect(_pop is not None and _pop["verdict"] == "CONFIRMED",
+                  "control crosscheck: a synthetic report matching the audit's file "
+                  "count must NOT read DRIFT, got %s"
+                  % (_pop and _pop["verdict"]))
+    _drift = crosscheck(dict(_synthetic, files=AUDIT_BASELINE["files"] + 7))
+    ok &= _expect(bool(_drift) and _drift[0]["verdict"] == "DRIFT",
+                  "control crosscheck: a file count 7 above the audit MUST read "
+                  "DRIFT, got %s" % (_drift[0]["verdict"] if _drift else "no rows at all"))
+
     roll = rollup(list(res.values()))
     ok &= _expect(sum(roll["by_classification"].values()) == len(FIXTURES),
                   "control rollup: classes must partition the fixtures, got %s"
