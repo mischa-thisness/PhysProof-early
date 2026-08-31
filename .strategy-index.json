@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T15:51:44.019200",
+  "generated": "2026-08-31T16:17:25.971393",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -38048,6 +38048,86 @@
       "sorry_refs": [
         "assert_pure_kernel"
       ]
+    },
+    {
+      "description": "**Worked \u2014 writing the ring identity down and letting `noncomm_ring`",
+      "session": 897,
+      "heading": "What worked",
+      "sorry_refs": [
+        "noncomm_ring"
+      ]
+    },
+    {
+      "description": "**Worked \u2014 looking for the exact form before the estimate.** The obvious",
+      "session": 897,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 pricing the grade claim instead of asserting it.** \"One order",
+      "session": 897,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work at first \u2014 `gcongr`'s goal order.** The ten-term bound's",
+      "session": 897,
+      "heading": "What worked",
+      "sorry_refs": [
+        "gcongr"
+      ]
+    },
+    {
+      "description": "**Didn't work \u2014 `noncomm_ring` on a goal with no multiplication.** The",
+      "session": 897,
+      "heading": "What worked",
+      "sorry_refs": [
+        "noncomm_ring"
+      ]
+    },
+    {
+      "description": "**`the-product-rule-keeps-both-orders`** \u2014 REUSABLE, and it is the reason a",
+      "session": 897,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "the-product-rule-keeps-both-orders"
+      ]
+    },
+    {
+      "description": "**`price-the-grade-claim-at-one-substitution`** \u2014 REUSABLE as a way to make",
+      "session": 897,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "price-the-grade-claim-at-one-substitution"
+      ]
+    },
+    {
+      "description": "**`read-the-neighbouring-proof-for-the-idiom`** \u2014 the s880 lemma one",
+      "session": 897,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "read-the-neighbouring-proof-for-the-idiom"
+      ]
+    },
+    {
+      "description": "**Lean forced precision on: how many orders a norm can hide.** The whole",
+      "session": 897,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Surprising: `star` is where the non-commutativity enters, not the product.**",
+      "session": 897,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "star"
+      ]
+    },
+    {
+      "description": "**A ring identity is a better carrier of a cancellation than a paragraph.**",
+      "session": 897,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -41899,341 +41979,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "strategy",
-      "context": "session_888",
-      "description": "session 888: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "atlas-empirical-layer",
-      "description": "Plan approved: four optional PATL node sections (role, quality bits, band position, honesty bits) joined at build time from the experiment benchmark + the empirical-slack report + kernel closures make experiment the atlas's THIRD channel: fill = how honestly earned, ring = record complete, interior "
-    },
-    {
-      "type": "discovery",
-      "context": "road-002-U1",
-      "description": "ROAD UNIT LANDED: road-002 U1, the \u2212\u03b5\u00b2\u00b7F statement audit \u2014 and the audit found real mathematics. The \u03b5\u00b3 remainder rate IS the identification's content: constIdentification_F_unique (pure kernel) proves the pinned form determines F uniquely \u2014 an O(\u03b5\u00b2) remainder would not separate coefficients, the \u03b5\u00b3"
-    },
-    {
-      "type": "discovery",
-      "context": "road-003-U1",
-      "description": "ROAD UNIT LANDED: road-003 U1, the OSforGFF/ecosystem audit (D5's execution) + the M1 Haar feasibility check. OSforGFF is at v3.2 now (generic d>=2, all five OS axioms, guardrails pin every headline closure to the kernel three) \u2014 port-with-attribution CONFIRMED, depending disqualified (their pin is "
-    },
-    {
-      "type": "discovery",
-      "context": "WilsonLoopExpectation.expectation_pos",
-      "description": "STATEMENT FINDING (s888 audit, road-003 U4): expectation_pos demands strict positivity for every loop, but its docstring justification ('integrand continuous + measure positive on opens') is invalid \u2014 the integrand is sign-indefinite (SU(2) center: Re tr(\u22121)/2 = \u22121) and at \u03b2=0 a nontrivial loop's ex"
-    },
-    {
-      "type": "discovery",
-      "context": "road-002-U3-expansion-statement",
-      "description": "STATEMENT FINDING (s888, pre-execution audit): the road-002 U3 draft identity 'xyzw = 1 + \u03a3X + \u00bd(\u03a3X)\u00b2 + \u00bd\u03a3[X\u1d62,X\u2c7c] + O(\u03b5\u00b3)' is FALSE \u2014 direct expansion gives the ordered-pairs sum \u03a3\u1d62<\u2c7cX\u1d62X\u2c7c, while \u00bd(\u03a3X)\u00b2+\u00bd\u03a3[X,X] = \u00bd\u03a3X\u1d62\u00b2 + \u03a3\u1d62<\u2c7cX\u1d62X\u2c7c: the draft omits the \u2212\u00bd\u03a3X\u1d62\u00b2 diagonal term, which is O(\u03b5\u00b2) and NOT absor"
-    },
-    {
-      "type": "strategy",
-      "context": "atlas-empirical-layer",
-      "description": "Session 888 atlas plan: four OPTIONAL PATL node sections (EMPR role, EMPQ klass|bits, EMPP bead position, EMPX honesty bits) plus manifest.validation make experiment the atlas's third channel \u2014 fill = how honestly earned, ring = is the record complete, interior mark = how the statement touches the w"
-    },
-    {
-      "type": "discovery",
-      "context": "atlas-manifest-headroom",
-      "description": "Measured before touching anything: the atlas manifest sat at 121,509 B against the 122,880 B first-frame warning \u2014 1,371 B of headroom for a validation block; writing the JSON minified recovered ~8 KB (now 115 KB with the block in) || Like weighing the suitcase before packing: it was 1.4 kg under th"
-    },
-    {
-      "type": "discovery",
-      "context": "atlas-axiom-closure-zero",
-      "description": "The kernel closure says 0 axioms are leaned on by any datum-bearing validation theorem; the file-level axiom-dependency matrix says 63 \u2014 every one of the matrix's 'covered' axioms is an import-level phantom edge (the s270 class), so the atlas ships the kernel figure and reports the disagreement || T"
-    },
-    {
-      "type": "discovery",
-      "context": "atlas-unscored-claim-mark",
-      "description": "First hover of the C3 harness landed on consistentWith_Icc_iff \u2014 a framework lemma whose slack claim is unscored (no band the scanner could measure) yet the pipeline had given it a band-dot; fixed: an unscored claim earns no band role (predictions 493 -> 484, framework 24 -> 30, predictions with kla"
-    },
-    {
-      "type": "discovery",
-      "context": "atlas-own-miss-not-mutant",
-      "description": "The empirical legend counted 2 own predictions proved outside their band while manifest.verdict.ownMiss said 4: the pipeline also stamped OWN_MISS on the two planted mutants whose YAML row says pass:false; a planted error is a rejected mutant, not the project's own miss \u2014 OWN_MISS now excludes Mutat"
-    },
-    {
-      "type": "discovery",
-      "context": "atlas-yaml-drift",
-      "description": "Comparing each @experiment YAML row with the Lean Measurement literal it describes: 15 genuine disagreements (glueball masses quote a 2006 lattice edition in Lean but 1999 in YAML; electron/neutron/proton masses are CODATA 2022 in Lean but PDG 2024 in YAML, with sigmas 60x apart) \u2014 reported in repor"
-    },
-    {
-      "type": "pattern",
-      "context": "optional-section-guard-pair",
-      "description": "An optional PATL node section needs the SAME guard in two places \u2014 the roundtrip test's every-node-section-has-N-rows loop and check_invariants' node-section loop \u2014 or the first optional section breaks both gates; the guard is (required or present), and the fixture must carry both an EMP-bearing and"
-    },
-    {
-      "type": "strategy",
-      "context": "session_889",
-      "description": "session 889: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "validation-plan-session-A",
-      "description": "Plan: 26 kernel-checked Measurement records were invisible to the benchmark JSON because their files lacked @experiment YAML (the extractor only sees YAML, never Lean), plus 3 more in Computable/HydrogenSpectrum.lean outside the Validation glob; a 10x-inflated proton-radius error bar (0.0064 vs CODA"
-    },
-    {
-      "type": "strategy",
-      "context": "session_889",
-      "description": "session 889: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "lei-audit",
-      "description": "Session 889 is a Mischa-directed audit, not the ranked objective: build a report-only instrument that measures legibility, educational value and interestingness across all six reading surfaces (Lean, docs, dashboard, papers, journals/heartbeats/feed, SVG), then rate an anchored sample with persona-h"
-    },
-    {
-      "type": "discovery",
-      "context": "lei-audit-first-run",
-      "description": "The LEI instrument's first run measured the instrument, as the house rule predicts: five detector bugs found by reading every hit before recording a number \u2014 a word counter that ignored digit-bearing tokens (so a wall of s### ids scored as perfect legibility), a fixture that did not isolate the bran"
-    },
-    {
-      "type": "discovery",
-      "context": "neutrino_mass_katrin",
-      "description": "Citation graft caught while fixing a journal name: NeutrinoTest.neutrino_mass_katrin (0.45 eV, 90% CL) carried DOI 10.1038/s41567-024-02436-w \u2014 which resolves to the IceCube collaboration search for quantum-gravity decoherence with atmospheric neutrinos (Nat. Phys. 20, 913 (2024)), not to any KATRIN"
-    },
-    {
-      "type": "discovery",
-      "context": "Validation/ParticlePhysics/HydrogenSpectrumTest",
-      "description": "At a fine-structure-sized tolerance (3e-5, just above \u03b1\u00b2/2) the reduced-mass Bohr model passes all three NIST data (Lyman margin 9.8\u03c3, Balmer 2.5\u03c3, ionization by construction) while the infinite-mass Bohr model fails all three at the SAME tolerance (309\u03c3, 116\u03c3, eighteen tolerances). Flip test C \u2014 mo"
-    },
-    {
-      "type": "pattern",
-      "context": "Validation/ParticlePhysics/HydrogenSpectrumTest",
-      "description": "Band-lock idiom for asserted bands, used six times: prove (literal band \u2282 prediction\u00b7(1\u00b1tol)) \u2227 (prediction \u2208 literal band). The first conjunct stops a band from quietly exceeding its stated tolerance; the second stops it from missing its own prediction. Both are norm_num over \u211a; the bound-widening "
-    },
-    {
-      "type": "strategy",
-      "context": "session-b-validation",
-      "description": "Session B of the validation-research plan begins: seven items \u2014 GW250114 Kerr two-mode consistency, the Sorkin three-slit identity brick, the gauge-coupling lock that turns the alpha2 drift into a build break, the SUSY-SU(5) refutation, BASE/ALPHA/CPLEAR CPT, the CO anharmonicity honest miss, and th"
-    },
-    {
-      "type": "discovery",
-      "context": "close-out gate catch: doc-stale flagged RIGOR-DETECTORS.md '(4 of 5 genuine)' as a stale done-count citation \u2014 a scanner",
-      "description": "--plg"
-    },
-    {
-      "type": "discovery",
-      "context": "session-b-recon",
-      "description": "Recon fleet (12 agents, 991k tokens) returned before any Lean was drafted: GW250114 delta-f/delta-tau 220 are pSEOBNR full-IMR numbers and the mass/spin consistency pair is the inspiral-vs-postmerger test, not two-mode Kerr \u2014 three docstring misattributions prevented; the planned X3 parametric exclu"
-    },
-    {
-      "type": "strategy",
-      "context": "session-b-implement",
-      "description": "Six worktree implementation agents dispatched in parallel, one per Session B item, each pipelined into an adversarial reviewer that recomputes every inequality in exact rationals before the merge gate: GW250114 ringdown nulls, the Sorkin brick plus Kauten/Sinha, the gauge-coupling ratchet lock with "
-    },
-    {
-      "type": "discovery",
-      "context": "plan-statement-bugs",
-      "description": "Two false statements caught by re-deriving the plan arithmetic in exact rationals before writing Lean: the proposed proton-decay exclusion region capped at 1.4e15 GeV is FALSE against the Super-K kaon floor \u2014 at that cap the curve sits three times ABOVE the limit, and the honest cap is 1.06e15 with "
-    },
-    {
-      "type": "discovery",
-      "context": "the close-out gate would have eaten its own session's output: a five-lane read-only audit of the shared tree found that",
-      "description": "--plg"
-    },
-    {
-      "type": "strategy",
-      "context": "session_890",
-      "description": "session 890: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "s890-lei-b",
-      "description": "session plan: execute the LEI-B tooling batch (prop-2026-08-30-002, pre-authorized under the s837 blanket) in package order A1 renderer keys, A16 PLG plumbing, A15 explain depth, A13 journal-scorer persistence, A12 tour narration. Explicitly NOT swinging at horizontalLift_unique: s887 measured targe"
-    },
-    {
-      "type": "discovery",
-      "context": "lei-b-a1-tolerance-blindness",
-      "description": "A1's renderers were only half the fix: check-doc-staleness compares with 'diff > 5 AND rel > 5%', an absolute floor calibrated for counts in the hundreds (done 657, journals 816). At papers=12 that let a doc claim 7 \u2014 a 42 percent error \u2014 because 5 > 5 is false. So the five new small counts would ha"
-    },
-    {
-      "type": "discovery",
-      "context": "journal-scorer-diverges-from-legibility",
-      "description": "persisting the journal score across all 790 scoreable journals made a progressive failure visible for the first time: at-ceiling rate went 2 percent over the first 200 sessions, to 30 percent over 600-799, to 60 percent over the last 50, to 78 percent over the last 18. The scorer used to discriminat"
-    },
-    {
-      "type": "discovery",
-      "context": "journal-scorer-diverges-from-legibility",
-      "description": "persisting the journal score across 790 journals made a progressive failure visible for the first time: at-ceiling rate went 2 percent over the first 200 sessions, to 30 percent over 600-799, to 60 percent over the last 50, to 78 percent over the last 18. The scorer used to discriminate and stopped."
-    },
-    {
-      "type": "discovery",
-      "context": "a13-specificity-anticorrelated",
-      "description": "the journal scorer's specificity dimension is backtick density, and on its own corpus it runs BACKWARDS: before today's change the four journals with the lowest specificity were the four longest and most substantive \u2014 s888 landed ten road units, wrote 31KB, and scored 87, while a 9KB session scored "
-    },
-    {
-      "type": "strategy",
-      "context": "session_891",
-      "description": "session 891: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "891",
-      "description": "Objective: session 891 (regime PROOF, pillar riemann). Declining the ranked #1 horizontalLift_unique for the fifth consecutive session per s887's measured target_hit_rate=0.0 over 100 sessions. Plan: finish LEI-B (prop-2026-08-30-002 remaining items), record the OVERDUE pexp-888-01 by hand, execute "
-    },
-    {
-      "type": "strategy",
-      "context": "LEI-B",
-      "description": "Dispatched a 9-agent workflow: 3 read-only scouts (papers render-audit root cause, the OVERDUE pexp-888-01 measurement, the stuck-log emitters) plus 3 build/verify pairs (check-module-header.py, check-insider-density.py, lift-module-header.py -- each mutation-proved, the lifter deliberately NOT appl"
-    },
-    {
-      "type": "discovery",
-      "context": "prop-2026-08-30-004",
-      "description": "EXECUTED option (a), and corrected the proposal's own predicate while doing it. The proposal specified 'git diff --cached shows dashboard/src changed' -- but the natural home for the warning is Phase E, by which point Phase D has already committed and the index is empty, so that predicate can never "
-    },
-    {
-      "type": "discovery",
-      "context": "prop-2026-08-30-004",
-      "description": "EXECUTED option (a), and corrected the proposal's own predicate while doing it. The proposal specified 'git diff --cached shows dashboard/src changed' -- but the natural home for the warning is Phase E, by which point Phase D has already committed and the index is empty, so that predicate can never "
-    },
-    {
-      "type": "strategy",
-      "context": "road-next",
-      "description": "Checked for a Lean seat rather than assuming there was none. make road-next names three units and every one is explicitly multi-session: road-001 U3a is a statement audit across six carriers, road-002 U5 is the numeric enclosure the s886 negative result already named the obstacle for (exp(-i/2)-type"
-    },
-    {
-      "type": "discovery",
-      "context": "meta-review-loop-health",
-      "description": "The repair that fixed the writer and left the skew, found by chasing a number that looked absurd. meta-review has warned '1130 non-standard stop reasons' in every review since April. 982 of the 1094 svg_overlap entries are from ONE day, 2026-05-23. Chasing it to session-loop.sh found the 2026-08-06 "
-    },
-    {
-      "type": "discovery",
-      "context": "journal-quality",
-      "description": "A demoted metric that kept giving advice. s890 measured the journal scorer's specificity dimension -- backtick density -- as anti-correlated with substance and took it out of the 100-point total. It stayed in the --diagnose gap list, so the tool kept naming it as an item to fix and kept telling auth"
-    },
-    {
-      "type": "discovery",
-      "context": "lei-b-verification",
-      "description": "Adversarial verification returned 3x SHIP_WITH_FIXES, 51 live findings spot-checked, 32 must-fixes, 31 false positives, 20 overclaims -- and none of the three scripts was clean, which is the house pattern for every detector this project has audited that way. The sharpest catch is a FOURTH bug class "
-    },
-    {
-      "type": "strategy",
-      "context": "session_892",
-      "description": "session 892: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "vacuous-gate",
-      "description": "The s891 fix confirmed by the real pipeline, not a mutant. .sorry-db's meta.vacuous_count -- the baseline of end-session's vacuous-regression gate -- survived a genuine close-out plus a fresh session scan and now reads {'vacuous_count': 0} at the start of s892. Before the fix it read None after ever"
-    },
-    {
-      "type": "strategy",
-      "context": "892",
-      "description": "Objective s892: fix the defects I shipped, not the wall. The ranked #1 offers horizontalLift_unique for the SIXTH consecutive session against s887's measured target_hit_rate of 0.0 over 100 tracked sessions -- declined again on that warrant. The better claim on this session is that I shipped three r"
-    },
-    {
-      "type": "pattern",
-      "context": "mutation-standard",
-      "description": "Must-fixes 1-3 landed, and the fixture took three attempts to stop being decoration. The comment-span fix reproduces the verifier's independently re-derived rollup EXACTLY -- PRESENT_LATE 278 to 273, PRESENT_PARTIAL 86 to 91 -- and every file it named now reads the true declaration line. The instruc"
-    },
-    {
-      "type": "discovery",
-      "context": "lei_lib-blank-line",
-      "description": "The bug was one layer down, and the control was pinning it there. Must-fix 4 said check-insider-density erases blank lines inside comment blocks, merging paragraph 2 into the first sentence and inflating the rule that carries 755 of 1156 violations. It reproduces exactly -- and the defect is in the "
-    },
-    {
-      "type": "discovery",
-      "context": "gate-with-constant-input",
-      "description": "Two more from the verification list, and the second is the same shape as the dead vacuous gate I fixed hours ago. lift-module-header's --file mode hardcoded its errors list to empty, so a read failure produced a skip that --gate could never see: a gate whose input is constant. Directory mode populat"
-    },
-    {
-      "type": "strategy",
-      "context": "session_893",
-      "description": "session 893: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "package-code-collision",
-      "description": "A detector that could not tell electroweak from a project package code. check-insider-density's package_code pattern put EW beside an alphanumeric suffix, so EW-fit and EW-review -- a GUT-normalized electroweak fit band and the PDG Electroweak Review -- were reported as insider jargon in physics fil"
-    },
-    {
-      "type": "discovery",
-      "context": "unfixtured-crosscheck",
-      "description": "An unfixtured function inside the fixture suite, producing the verdict that stopped a refactor. check-module-header's crosscheck() re-measures the LEI audit's five published numbers and adds a sixth of its own -- and one of those rows, IMPOSSIBLE-AS-WRITTEN, is the finding that the A5 template's lit"
-    },
-    {
-      "type": "discovery",
-      "context": "stuck-log-audit",
-      "description": "The stuck-log hour, owed since s890, and the answer is neither 'broken gate' nor 'ignored true finding'. driverless_session: the predicate is sound and firing correctly right now -- it compares the ingestion marker's mtime against the briefing's, with a 25-minute grace, and dedups once per episode k"
-    },
-    {
-      "type": "pattern",
-      "context": "window-spans-the-repair",
-      "description": "A second counting artifact of the same shape as the meta-review one, found while closing the stuck-log item. The briefing's cross-session digest reports journal_quality x35 and driverless_session x21 as current recurring signals. journal_quality was fixed at s713 by adding a dedup stamp; the digest'"
-    },
-    {
-      "type": "strategy",
-      "context": "session_894",
-      "description": "session 894: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_894",
-      "description": "Objective: DECLINE the ranked #1 horizontalLift_unique for the 8th consecutive session (s887 measured target_hit_rate=0.0 over 100 tracked sessions, both extractors verified; s887-s893 each declined with that warrant). Working the durable queue instead: LEI-B must-fixes (insider-density external-pap"
-    },
-    {
-      "type": "discovery",
-      "context": "check-insider-density",
-      "description": "check-insider-density's bucket_code was a SHAPE pattern in a file whose own philosophy is curation. It flagged D1a/D2a in CommonModel.lean as internal jargon -- they are the Common Model of Cognition's own assumption labels, quoted from Steine-Hanson et al. (2018). Measured the whole tree: 15 shape-"
-    },
-    {
-      "type": "discovery",
-      "context": "check-module-header",
-      "description": "Four check-module-header rules were decoration and one of them is why A5 is blocked. template_literal_ok = 0 is the IMPOSSIBLE-AS-WRITTEN row -- the finding that a Lean /-! cannot precede an import, quoted in three sessions of journals -- and nothing certified it: across all ten fixtures the rule wa"
-    },
-    {
-      "type": "strategy",
-      "context": "session_894",
-      "description": "session 894: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "driverless_session",
-      "description": "ANSWERED the 21 abandoned briefings: no work was lost. 21 of 23 flagged sessions wrote a real journal and authored commits -- they were LATE, not abandoned. s819 orphaned 93 lines and s820 rescued them. s827 is the one session with no commits at all, and s826's own journal says why: a warm start min"
-    },
-    {
-      "type": "pattern",
-      "context": "coupling_guard_anchors_on_the_assignment",
-      "description": "A cross-file coupling guard I wrote passed on my own comment. The two scripts are joined only by a sentinel filename, so I added a check that the other script still names it -- and grepped the bare string, which appears in the comment three lines above the code. Renaming the variable's value left th"
-    },
-    {
-      "type": "pattern",
-      "context": "oracle_forces_the_shared_repair",
-      "description": "An oracle across two instruments did the job it exists for. check-insider-density asserts its segmentation reproduces lei_lib's blob EXACTLY. Fixing lei_lib alone turned that control red on three real files -- which is precisely why s892 refused to weaken it and left the fix reverted. The red was no"
-    },
-    {
-      "type": "discovery",
-      "context": "check-insider-density",
-      "description": "Widening a sentence splitter needs BOTH directions measured. Letting a colon count as a terminator cleared 15 rows -- and NINE were TRUE positives, because a colon label plus a backticked identifier is one clause, not two sentences. Restricted to real terminators it clears 8, all read at source, all"
-    },
-    {
-      "type": "discovery",
-      "context": "papers-render-audit",
-      "description": "A9 ANSWERED, and the answer inverts the package's framing. Of the 25 surface-3 render failures, 20 were the HARNESS: all 25 sit at node indices 0-22 of 235, the first file populates cleanly now in 900ms against a 15s budget, and HTML sizes are indistinguishable between failing and passing. Re-audite"
-    },
-    {
-      "type": "pattern",
-      "context": "record_the_error_not_the_verdict",
-      "description": "A reason string you cannot act on is worse than no check. populateKv caught its exception and returned a bare false, so every failure surfaced as the single token kv_populate_failed -- carried for three sessions as though it named 21 broken papers. One line recording wrangler's own stderr would have"
-    },
-    {
-      "type": "pattern",
-      "context": "a_scan_must_assert_it_found_something",
-      "description": "A source-scanning check can pass by finding nothing. My glossary-completeness check enumerates every skip code the file emits and requires each to have an explanation -- but if the regex drifts from the call shape it finds zero codes and passes vacuously. So it ships with a second assertion that the"
-    },
-    {
-      "type": "strategy",
-      "context": "session_895",
-      "description": "session 895: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "road-2026-08-26-003",
-      "description": "Objective s895: DECLINE the ranked #1 a ninth time (s887 target_hit_rate=0.0, unchanged warrant) and TAKE THE LEAN SEAT after seven instrument sessions. Splitting road-003 U4b as its own note instructs -- the rectangular IxJ loop geometry on a concrete lattice edge type is sub-unit (i) and has NO po"
-    },
-    {
       "type": "discovery",
       "context": "lattice_rectangle",
       "description": "The module I had just written called rectangleLoop a loop and nothing in the build knew what a loop was. A List (Edge x Bool) carries no connectivity. Added IsWalk + rectangleLoop_isClosed, then mutation-proved the negative control: put the return legs back in the correct order and decide reports it"
@@ -42282,6 +42027,36 @@
       "type": "discovery",
       "context": "detect-unwitnessed-structure",
       "description": "THE WITNESS CENSUS COUNTS A Setoid, a Set, AND A TRANSFORMER AS WITNESSES. Ground-truthed on ConnectionForm: the detector does not flag it (82 binder sites, 3 credited witnesses) and NONE of the three inhabits it -- gaugeSetoid produces Setoid(ConnectionForm), GaugeOrbit produces Set(ConnectionForm)"
+    },
+    {
+      "type": "strategy",
+      "context": "session_897",
+      "description": "session 897: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "897",
+      "description": "Iteration 2 objective. The ranked #1 is horizontalLift_unique for the ELEVENTH time -- and this iteration is the first that can decline it with an artifact rather than a warrant: s896 landed lift_uniqueness_underdetermined, which proves no proof can route through the exposed interface. Declining, ci"
+    },
+    {
+      "type": "pattern",
+      "context": "prodErr2_cubic_floor",
+      "description": "The grade claim is a theorem, not an adjective. Calling a budget 'one order deeper' is the kind of sentence nothing checks, and s896 has already caught three of mine. So both budgets are evaluated at the same concrete substitution (r,m,q) = (eps^3, eps, eps^2): prodErr2_cubic_floor gives 2eps^3+2eps"
+    },
+    {
+      "type": "discovery",
+      "context": "dysonSecond_sub_rev",
+      "description": "THE COMMUTATOR HAS A SOURCE, and it is star. At first order star only flips a sign on a return edge (s878). At SECOND order it reverses the ORDER of the Dyson term: the forward edge carries INT A(t)(INT_0^t A), the return edge carries INT (INT_0^t A)A(t), and dysonSecond_sub_rev proves their differe"
+    },
+    {
+      "type": "discovery",
+      "context": "dysonSecond_add_rev",
+      "description": "THE CANCELLATION HAS AN EXACT FORM. dysonSecond A T + dysonSecondRev A T = (INT_0^T A)^2 -- not an estimate, an identity, and it comes from the non-commutative product rule keeping BOTH orders: d/dt P(t)^2 = A(t)P(t) + P(t)A(t), integrate, get P(T)^2. A rectangle traverses each coefficient family on"
+    },
+    {
+      "type": "pattern",
+      "context": "secondOrder_model_collapses",
+      "description": "The collapse is stated as a RING IDENTITY, not described. secondOrder_model_collapses: (R^2 + B^2) + crossSum(L,U,R,B) = [R,B] + (four transverse-difference terms). I wrote the decomposition out by hand first and mis-collected it -- I got 2UR where the truth is UR -- and noncomm_ring is what settled"
     }
   ],
   "effectiveness": [
@@ -47615,10 +47390,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5199,
+    "journal_insights": 5210,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 77,
+    "activity_events": 16,
     "effectiveness_scored": 348
   },
   "by_module": {

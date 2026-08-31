@@ -283,7 +283,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-31T15:52:43-06:00 -->
+<!-- Last updated: 2026-08-31T16:18:25-06:00 -->
 
 ## Current Project State
 
@@ -316,15 +316,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       896 sessions
+       897 sessions
 
 ### Next Priority
-1. **`road-002 U6b` — the general C1 identification.** The last unit, now
-   correctly marked open. The route is the one the road always named and U6a
-   turned out not to need: U6b-i's second-order edge expansion (landed
-   today) + U3's exact four-factor expansion + U4's derivative extraction,
-   with the four-edge cancellation carried at second order. Split it before
-   pricing it; the obvious next sub-unit is the four-factor product expanded
-   to second order with named remainders — the analogue of s880's
-   `norm_mul4_sub_one_sub_add_le` one order deeper.
+1. **`U6b-general-c1` — the assembly.** Instantiate the four edges, apply
+   `secondOrder_model_collapses`, bound the four transverse-difference terms,
+   and feed U4's `firstOrderTerm_extraction` for the derivative half. No
+   algebra left to find; ε-δ bookkeeping over four integrals. Split it if it
+   resists: the natural seam is *bound the four leftover terms* versus
+   *assemble the model*.
+2. **The witness census's wrapper rule** (carried from s896). Needs a planted
+   mutation in the fixture, not just a self-test.
+3. **`road-001 U3a`** — still the named answer to the trust-factor floor,
 - …(truncated — see latest journal)

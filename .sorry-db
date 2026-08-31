@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T15:51:43.183677",
+  "generated": "2026-08-31T16:17:25.145093",
   "stats": {
     "total": 8,
     "open": 7,
@@ -48920,6 +48920,29 @@
       "findings": "1",
       "contagion": "0",
       "auditDate": "2026-08-26",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean",
+      "body": "# The `prodErr` tower, one order deeper\n\ns880's `norm_mul_sub_one_sub_add_le` compares `x\u00b7y` against `1 + (X + Y)`\nand puts everything else into `prodErr`. That is the right grade for an\n`O(\u03b5\u00b2)` magnitude bound and the wrong one for an identification: a norm\nbudget cannot distinguish `X\u00b7Y` from `Y\u00b7X`, so the commutator the `\u2212\u03b5\u00b2\u00b7F`\nstatement is about is invisible at that grade.\n\nThis module carries the same construction one order deeper. Each factor\narrives as\n\n    \u2016x\u1d62 \u2212 (1 + X\u1d62 + Q\u1d62)\u2016 \u2264 r\u1d62\n\nwith `X\u1d62` its first-order term, `Q\u1d62` its own second-order term (for an edge\ntransport, the Dyson term of U6b-i) and `r\u1d62` a third-order remainder. The\ntwo-factor step then compares against\n\n    1 + (X + Y) + (Q + R + X\u00b7Y)\n\n\u2014 the cross term `X\u00b7Y` **in the statement**, in that order \u2014 and every term\nof the resulting budget carries at least three factors.\n\nComposed three times, the four-factor model's second-order part is\n\n    \u03a3Q\u1d62 + \u03a3\u1d62<\u2c7c X\u1d62X\u2c7c\n\nthe *ordered* pairs sum, which is exactly what s888 U3's exact expansion\nproduces when every `Q\u1d62` is zero. `model_agrees_with_expansion` proves that,\nand is the first consumption of U3 in the tree \u2014 U6a turned out not to need\nit, and this is what it was for.",
+      "id": "second_order_product",
+      "label": "The prodErr tower, one order deeper",
+      "phase": 2,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "second_order_expansion"
+      ],
+      "desc": "road-002 U6b-ii \u2014 the product-step error budget carried one order deeper, which is the road's own phrase for what the general C1 identification needs. s880's norm_mul_sub_one_sub_add_le compares a two-factor product against 1 + (X+Y) and hides every second-order term in the prodErr budget; this compares it against 1 + (X+Y) + (Q+R+XY), keeping each factor's own second-order term Q and the cross term XY in the statement, so the budget is genuinely third order. Composed three times it gives the four-factor form whose second-order part is the ORDERED pairs sum, and a consistency theorem proves that model is exactly s888 U3's exact expansion at Q = 0 -- the first consumption of U3 in the tree.",
+      "relevance": "The general C1 identification (U6b) has no exact identity available, because a general connection's four edges are transports rather than exponentials. Each edge must therefore be expanded to second order by hand (U6b-i, landed s896) and the four expansions composed keeping the cross terms visible. This is that composition. The cross term XY is precisely where the commutator half of F = d1A2 - d2A1 + [A1,A2] survives a norm budget.",
+      "diffRationale": "Hard \u2014 each step is one noncomm_ring expansion and ten norm bounds, but the composition has to carry the accumulated second-order term through three nestings without ever collapsing it into the budget, which is exactly what the first-order tower does and why it cannot see a commutator.",
+      "ref": "road-2026-08-26-002 U6b-ii; UnitaryBundleLift.lean norm_mul_sub_one_sub_add_le + prodErr (s879/s880); SecondOrderExpansion.lean mul4_one_add_expand (s888 U3); SecondOrderTransport.lean (s896 U6b-i)",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-31",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
