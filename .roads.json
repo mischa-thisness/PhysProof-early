@@ -171,6 +171,14 @@
           "notes": "Appended to SecondOrderTransport.lean. norm_primitive_sub_le (the primitive is D*t-Lipschitz in its coefficient) + norm_dysonSecond_sub_le (||dysonSecond A T - dysonSecond A' T|| <= (C+C')*D*T^2, by splitting A*P - A'*P' = (A-A')*P + A'*(P-P')) + norm_dysonPair_sub_sq_le (||dysonSecondRev A T + dysonSecond A' T - (INT A)^2|| <= (C+C')*D*T^2 -- the exact self-pairing plus the Lipschitz discrepancy, which is the form the rectangle needs, with D a TRANSVERSE DIFFERENCE and therefore O(S) or O(T) under a Lipschitz connection, making the whole discrepancy third order). 3 theorems, 0 sorry, all assert_pure_kernel."
         },
         {
+          "id": "U6b-vi-bracket-extraction",
+          "what": "The COMMUTATOR half of F, extracted at the corner -- the mirror of U4. U4 pinned the derivative half: firstOrderTerm has leading coefficient (d2A1 - d1A2)(0,0) in the area. This pins the other half: the bracket of the two edge integrals is (S*T) times [A2(0,0), A1(0,0)] plus o(S*T).",
+          "verify": "lake build; assert_pure_kernel; stated in the same honest epsilon-delta box form U4 uses, so the two halves compose",
+          "status": "landed",
+          "landed_session": 898,
+          "notes": "BracketExtraction.lean. norm_edge_le_bd + corner_modulus + edge_concentrates + bracket_extraction. The technique is U4's -- a joint-continuity modulus at the corner inside an interval bound -- but a bracket is BILINEAR, so the error splits as [X,Y] - [X0,Y0] = [X-X0,Y] + [X0,Y-Y0] and each term pairs a concentrating factor with a merely-bounded one. That is where PlanarConnection.bd finally does work no continuity argument can do for it. With U4 and this, every term of F = d1A2 - d2A1 + [A1,A2] is pinned by a theorem. 4 theorems, 0 sorry, all assert_pure_kernel."
+        },
+        {
           "id": "U6b-general-c1",
           "what": "The identification for a GENERAL C1 planar connection — the road's actual target claim, where F carries its derivative half. Stated in-tree as def GeneralC1Identification (HolonomyIdentification.lean §7): no proof, no sorry, the s888 idiom. Route: U6b-i's second-order edge expansion + U3's exact four-factor expansion + U4's derivative extraction.",
           "verify": "assert_pure_kernel on a theorem whose statement is GeneralC1Identification instantiated; the sinShear witness (derivative half nonzero, commutator half identically zero) instantiates it non-vacuously",
