@@ -1,0 +1,71 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 898: both halves of the field strength, pinned">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (24, 30, 370, 16, "Session 898 - both halves of F, pinned by theorems")
+  (24, 46, 380, 10, "F  =  d1A2 - d2A1  +  [A1, A2]        road-002 U6b-v, U6b-vi")
+  (748, 26, 110, 10, "PROVED . PURE KERNEL")
+  (40, 78, 150, 11, "the derivative half")
+  (40, 100, 250, 12, "firstOrderTerm(S,T)")
+  (40, 122, 260, 12, "= (S.T)(d2A1 - d1A2)(0,0) + o(S.T)")
+  (40, 142, 110, 9, "U4, session 888")
+  (40, 176, 150, 11, "the commutator half")
+  (40, 198, 280, 12, "[INT A2(S,.), INT A1(.,0)]")
+  (40, 218, 270, 12, "= (S.T)[A2(0,0), A1(0,0)] + o(S.T)")
+  (40, 238, 130, 9, "U6b-vi, this session")
+  (470, 78, 190, 11, "the chain, end to end")
+  (470, 104, 240, 10, "U6b-i    each edge to 2nd order")
+  (470, 124, 240, 10, "U6b-iii  star reverses the order")
+  (470, 144, 240, 10, "U6b-ii   4 factors, cross kept")
+  (470, 164, 240, 10, "U6b-iv   squares cancel exactly")
+  (470, 184, 240, 10, "U6b-v    opposite edges pair")
+  (470, 204, 240, 10, "U6b-vi   the bracket, at the corner")
+  (470, 222, 381, 11, "every piece is proved now; what remains is putting them together")
+  (40, 268, 330, 10, "road-002 at 12/13 . every coefficient of F is a theorem")
+  (40, 290, 300, 9, "session 898 . 7 declarations . 0 sorry . pure kernel")
+-->
+<rect x="0" y="0" width="900" height="300" fill="#0a0f16"/>
+
+<text x="24" y="30" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#dce8f5">Session 898 — both halves of F, pinned by theorems</text>
+<text x="24" y="46" font-family="monospace" font-size="10" fill="#7f95ab">F  =  ∂₁A₂ − ∂₂A₁  +  ⁅A₁, A₂⁆        road-002 U6b-v, U6b-vi</text>
+<rect x="740" y="15" width="126" height="15" rx="7" fill="none" stroke="#4fbf87" stroke-width="1"/>
+<text x="748" y="26" font-family="monospace" font-size="10" fill="#8fe3b0">PROVED · PURE KERNEL</text>
+
+<!-- left column: the two halves -->
+<line x1="30" y1="66" x2="30" y2="130" stroke="#6fb3ff" stroke-width="2"/>
+<text x="40" y="78" font-family="monospace" font-size="11" fill="#6fb3ff">the derivative half</text>
+<text x="40" y="100" font-family="monospace" font-size="12" fill="#cfe2f5">firstOrderTerm(S,T)</text>
+<text x="40" y="122" font-family="monospace" font-size="12" fill="#cfe2f5">= (S·T)(∂₂A₁ − ∂₁A₂)(0,0) + o(S·T)</text>
+<text x="40" y="142" font-family="monospace" font-size="9" fill="#6b7f93">U4, session 888</text>
+
+<line x1="30" y1="164" x2="30" y2="228" stroke="#8fe3b0" stroke-width="2">
+  <animate attributeName="opacity" values="0.2;1;1" dur="3s" fill="freeze"/>
+</line>
+<text x="40" y="176" font-family="monospace" font-size="11" fill="#8fe3b0">the commutator half</text>
+<text x="40" y="198" font-family="monospace" font-size="12" fill="#cfe2f5">⁅∫ A₂(S,·), ∫ A₁(·,0)⁆</text>
+<text x="40" y="218" font-family="monospace" font-size="12" fill="#cfe2f5">= (S·T)⁅A₂(0,0), A₁(0,0)⁆ + o(S·T)</text>
+<text x="40" y="238" font-family="monospace" font-size="9" fill="#6b7f93">U6b-vi, this session</text>
+
+<!-- right column: the chain -->
+<text x="470" y="78" font-family="monospace" font-size="11" fill="#7f95ab">the chain, end to end</text>
+<circle cx="458" cy="100" r="3.5" fill="#8fe3b0"/>
+<text x="470" y="104" font-family="monospace" font-size="10" fill="#a5b6c7">U6b-i    each edge to 2nd order</text>
+<circle cx="458" cy="120" r="3.5" fill="#8fe3b0"/>
+<text x="470" y="124" font-family="monospace" font-size="10" fill="#a5b6c7">U6b-iii  star reverses the order</text>
+<circle cx="458" cy="140" r="3.5" fill="#8fe3b0"/>
+<text x="470" y="144" font-family="monospace" font-size="10" fill="#a5b6c7">U6b-ii   4 factors, cross kept</text>
+<circle cx="458" cy="160" r="3.5" fill="#8fe3b0"/>
+<text x="470" y="164" font-family="monospace" font-size="10" fill="#a5b6c7">U6b-iv   squares cancel exactly</text>
+<circle cx="458" cy="180" r="3.5" fill="#8fe3b0"/>
+<text x="470" y="184" font-family="monospace" font-size="10" fill="#a5b6c7">U6b-v    opposite edges pair</text>
+<circle cx="458" cy="200" r="3.5" fill="#8fe3b0"/>
+<text x="470" y="204" font-family="monospace" font-size="10" fill="#a5b6c7">U6b-vi   the bracket, at the corner</text>
+<circle cx="456" cy="218" r="4.5" fill="none" stroke="#e0b97b" stroke-width="1.6" stroke-dasharray="3 2">
+  <animate attributeName="r" values="4.5;7;4.5" dur="5s" repeatCount="indefinite"/>
+</circle>
+
+<text x="470" y="222" font-family="Georgia,serif" font-size="11" fill="#9fb6cc">every piece is proved now; what remains is putting them together</text>
+
+<!-- metrics footer -->
+<line x1="40" y1="252" x2="860" y2="252" stroke="#1b2b3c" stroke-width="1"/>
+<text x="40" y="268" font-family="monospace" font-size="10" fill="#a5b6c7">road-002 at 12/13 · every coefficient of F is a theorem</text>
+<text x="40" y="290" font-family="monospace" font-style="italic" font-size="9" fill="#5d7086">session 898 · 7 declarations · 0 sorry · pure kernel</text>
+</svg>
