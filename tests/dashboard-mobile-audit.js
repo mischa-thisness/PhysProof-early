@@ -956,6 +956,20 @@ const OVERLAP_FN = () => {
       const fontMin = r.tier === 'desktop' ? 7 : 11;
       if (r.minFontPx != null && r.minFontPx < fontMin) failures.push(`${where}: font ${r.minFontPx}px < ${fontMin}px`);
       if (r.hamburgerVisible && r.tier !== 'phone') failures.push(`${where}: orphaned hamburger visible`);
+      // The same defect class, for the two tier-scoped Live controls. Both are
+      // built unconditionally by client-app.js and confined to their tier by
+      // CSS alone, so one missing rule leaks an unstyled, dead row into a tier
+      // that has no job for it. The subnav did exactly that above 1023 from
+      // s851 until 2026-08-31 -- and this very probe was already recording
+      // liveSubnavTabs:3 at 1024 and 1280 while the gate stayed green, because
+      // the number fed the printout and nothing else. A probe is not a gate.
+      const tierNav = r.nav || {};
+      if (tierNav.liveSubnavTabs > 0 && r.tier !== 'tablet') {
+        failures.push(`${where}: orphaned Live subnav visible (${tierNav.liveSubnavTabs} tabs) -- it is tablet-only`);
+      }
+      if (tierNav.bottomTabItems > 0 && r.tier !== 'phone') {
+        failures.push(`${where}: orphaned bottom tab bar visible (${tierNav.bottomTabItems} items) -- it is phone-only`);
+      }
     }
     if (failures.length) {
       console.log('\n=== Gate findings (' + failures.length + ') ===');
