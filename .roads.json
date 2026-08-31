@@ -139,6 +139,14 @@
           "notes": "SecondOrderTransport.lean. norm_transport_sub_second_order_le: ‖g T − (1 − ∫₀ᵀA + dysonSecond A T)‖ ≤ C³·(‖1‖·exp(C·T))·T³. Route is ONE substitution — transport_integral_form read at the INNER window t rather than only at T — so the remainder is A(t) times the first-order error at window t, which s876 already bounds. The cost is integrability, not idea: four interval integrals of Banach-valued functions, and the primitive t ↦ ∫₀ᵗ A is why the continuity hypothesis is global rather than window-local (every caller has it — the PlanarConnection edges are fully continuous by the _admissible lemmas, not merely ContinuousOn). Non-degeneracy discharged as a THEOREM: const_second_order_model. 3 theorems, 0 sorry, all assert_pure_kernel. Also the brick the subdivision-multiplicativity arc (Next Priority #3) needs."
         },
         {
+          "id": "U6b-ii-second-order-product",
+          "what": "The prodErr tower one order deeper — the road's own phrase. s880's norm_mul_sub_one_sub_add_le compares a two-factor product against 1 + (X+Y) and absorbs every second-order term into the budget, where X*Y and Y*X are indistinguishable. This compares against 1 + (X+Y) + (Q+R+X*Y), keeping each factor's own second-order term and the ORDERED cross term in the statement.",
+          "verify": "lake build; assert_pure_kernel; the four-factor model's second-order part proved EQUAL to s888 U3's exact expansion at Q = 0 (model_agrees_with_expansion — the first consumption of U3)",
+          "status": "landed",
+          "landed_session": 896,
+          "notes": "SecondOrderProduct.lean. prodErr2 + norm_mul_sub_second_order_le (two-factor) + norm_mul4_sub_second_order_le (three nested applications; the four-factor model's second-order part is SumQ + Sum_{i<j} Xi*Xj, the ordered pairs sum). Two theorems pin the grade claim rather than asserting it: prodErr2_cubic_floor evaluates the new budget at (r,m,q) = (eps^3, eps, eps^2) and its lowest term is eps^3, while prodErr_quadratic_floor evaluates the OLD budget at the same substitution and it carries an eps^2 — the term that makes the first-order tower blind to a commutator. 5 theorems, 0 sorry, all assert_pure_kernel. This is where U3 finally gets consumed: U6a did not need it."
+        },
+        {
           "id": "U6b-general-c1",
           "what": "The identification for a GENERAL C1 planar connection — the road's actual target claim, where F carries its derivative half. Stated in-tree as def GeneralC1Identification (HolonomyIdentification.lean §7): no proof, no sorry, the s888 idiom. Route: U6b-i's second-order edge expansion + U3's exact four-factor expansion + U4's derivative extraction.",
           "verify": "assert_pure_kernel on a theorem whose statement is GeneralC1Identification instantiated; the sinShear witness (derivative half nonzero, commutator half identically zero) instantiates it non-vacuously",
