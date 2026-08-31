@@ -87,17 +87,42 @@ async function waitForServer(url, timeoutMs = 30000) {
   throw new Error(`Server at ${url} did not become ready within ${timeoutMs / 1000}s`);
 }
 
+// s894. This returned a bare `false` and threw the exception away, so every
+// failure surfaced as the single uninterpretable token `kv_populate_failed`.
+// That token was carried for three sessions as though it named 21 broken
+// papers. It did not: measured s894, every one of those files populates in
+// ~900 ms standalone (budget 15 000 ms), their static HTML sizes are
+// indistinguishable from the passing set (median 25 768 vs 24 671 bytes), and
+// all 25 failures of the s848 run sit at node indices 0-22 of 235 — a startup
+// window, with 210 passes and 2 failures in the 212 audits after it. Worse,
+// the token was MASKING real defects: re-auditing three of those files found
+// two with genuine KaTeX errors underneath.
+//
+// So: retry with backoff (the window is contention while `wrangler dev` and
+// Chrome are still coming up), and when it does finally fail, SAY WHAT
+// HAPPENED. A reason string that cannot be acted on is worse than no check.
 function populateKv(leanPath, htmlPath) {
-  // wrangler kv key put --binding PHYSPROOF "paper:<lean>" --path <html> --local
-  try {
-    execSync(
-      `npx wrangler kv key put --binding PHYSPROOF "paper:${leanPath}" --path "${htmlPath}" --local`,
-      { cwd: DASHBOARD_DIR, stdio: 'pipe', timeout: 15000 }
-    );
-    return true;
-  } catch (e) {
-    return false;
+  const attempts = 3;
+  let last = '';
+  for (let i = 0; i < attempts; i++) {
+    try {
+      execSync(
+        `npx wrangler kv key put --binding PHYSPROOF "paper:${leanPath}" --path "${htmlPath}" --local`,
+        { cwd: DASHBOARD_DIR, stdio: 'pipe', timeout: 30000 }
+      );
+      return { ok: true, attempts: i + 1, error: '' };
+    } catch (e) {
+      const stderr = (e.stderr && e.stderr.toString()) || '';
+      const stdout = (e.stdout && e.stdout.toString()) || '';
+      last = (e.signal === 'SIGTERM' ? 'timeout after 30s: ' : '') +
+             (stderr || stdout || e.message || 'unknown').trim().split('\n').slice(-3).join(' | ').slice(0, 400);
+      if (i < attempts - 1) {
+        // synchronous backoff — this function is called from a sync context
+        try { execSync(`sleep ${(i + 1) * 2}`); } catch {}
+      }
+    }
   }
+  return { ok: false, attempts, error: last };
 }
 
 async function auditNode(page, node) {
@@ -107,8 +132,17 @@ async function auditNode(page, node) {
     return { ok: false, reason: 'no_static_html', katex_count: 0, error_count: 0, error_samples: [] };
   }
   const populated = populateKv(node.file, htmlPath);
-  if (!populated) {
-    return { ok: false, reason: 'kv_populate_failed', katex_count: 0, error_count: 0, error_samples: [] };
+  if (!populated.ok) {
+    return {
+      ok: false,
+      // The reason now carries the actual wrangler error. A bare
+      // `kv_populate_failed` is what made this class unreadable for three
+      // sessions — and it is a HARNESS fault, never a statement about the
+      // paper, so it must not be counted as a render failure.
+      reason: `kv_populate_failed after ${populated.attempts} attempts: ${populated.error}`,
+      harness_fault: true,
+      katex_count: 0, error_count: 0, error_samples: [],
+    };
   }
 
   // 2. open modal
@@ -282,15 +316,49 @@ async function auditPillar(page, pillar) {
       }
     }
 
+    // s894: the published summary counted NODE AUDITS while `files` is keyed by
+    // Lean PATH, and four files carry several dashboard nodes each
+    // (WightmanAxioms x7, LatticeGaugeTheory x3, YangMillsClassical x2,
+    // YangMillsMassGap x2 = 10 extra rows). So `files[node.file] = r` collapsed
+    // ten audits and the s848 run published `225 pass / 250 total` against a
+    // record holding 235 files, 210 of them passing: ten phantom passes, and a
+    // denominator a reader reads as "250 papers" when 235 distinct papers were
+    // seen. Report BOTH, and separate the harness faults from the render
+    // verdicts — a paper the harness never managed to load has not failed to
+    // render, and lumping the two is what let 21 rows hide two real KaTeX
+    // errors for three sessions.
+    const fileVals = Object.values(files);
+    const filePass = fileVals.filter(r => r.ok).length;
+    const harnessFaults = fileVals.filter(r => r.harness_fault).length;
+    const pillarVals = Object.values(pillars);
+    const pillarPass = pillarVals.filter(r => r.ok).length;
     const out = {
       generated: new Date().toISOString(),
       total_runtime_sec: Math.round((Date.now() - t0) / 1000),
-      summary: { pass: n_pass, fail: n_fail, total: n_pass + n_fail },
+      // Distinct subjects — what a reader means by "papers".
+      summary: {
+        pass: filePass + pillarPass,
+        fail: (fileVals.length - filePass) + (pillarVals.length - pillarPass),
+        total: fileVals.length + pillarVals.length,
+        distinct_files: fileVals.length,
+        render_fail: (fileVals.length - filePass) - harnessFaults,
+        harness_faults: harnessFaults,
+      },
+      // Raw attempt counters, kept so the duplication is visible rather than
+      // silently absorbed.
+      node_audits: { pass: n_pass, fail: n_fail, total: n_pass + n_fail,
+                     duplicate_rows: n_pass + n_fail - (fileVals.length + pillarVals.length) },
       files,
       pillars,
     };
     fs.writeFileSync(OUTPUT_JSON, JSON.stringify(out, null, 2) + '\n');
-    console.log(`\n${n_pass}/${n_pass + n_fail} render checks passed.`);
+    console.log(`\n${out.summary.pass}/${out.summary.total} distinct subjects passed `
+      + `(${out.summary.render_fail} render failures, ${out.summary.harness_faults} harness faults).`);
+    if (out.node_audits.duplicate_rows > 0) {
+      console.log(`  note: ${out.node_audits.total} node audits over `
+        + `${out.summary.total} distinct subjects — `
+        + `${out.node_audits.duplicate_rows} repeat audits of files carrying several dashboard nodes.`);
+    }
     console.log(`→ wrote .papers-render-audit.json (${out.total_runtime_sec}s total)`);
     if (n_fail > 0) exitCode = 1;
   } catch (err) {
