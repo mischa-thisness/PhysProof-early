@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T16:17:25.971393",
+  "generated": "2026-08-31T17:08:40.588469",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -38128,6 +38128,87 @@
       "session": 897,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 asking what the *rectangle* pairs, not what the algebra pairs.**",
+      "session": 898,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 a term proof where three rewrites failed.**",
+      "session": 898,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 hoisting the two component bounds before using them.** The",
+      "session": 898,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work \u2014 guessing `gcongr`'s side-goal order, again.** Same failure",
+      "session": 898,
+      "heading": "What worked",
+      "sorry_refs": [
+        "gcongr"
+      ]
+    },
+    {
+      "description": "**`ask-what-the-geometry-pairs`** \u2014 REUSABLE, and it is a way of choosing",
+      "session": 898,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "ask-what-the-geometry-pairs"
+      ]
+    },
+    {
+      "description": "*symmetric* pairing (an object with its own reverse), check whether the",
+      "session": 898,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*opposite* edges, so the exact identity needs a Lipschitz-in-the-coefficient",
+      "session": 898,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`hand-lean-the-term-when-rw-refuses`** \u2014 REUSABLE. If the two sides of a",
+      "session": 898,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "hand-lean-the-term-when-rw-refuses"
+      ]
+    },
+    {
+      "description": "**`hoist-the-coercion-bridge`** \u2014 a `set x := \u2191c` folds some occurrences and",
+      "session": 898,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "hoist-the-coercion-bridge",
+        "set x := \u2191c"
+      ]
+    },
+    {
+      "description": "**Lean forced precision on: which pairing the geometry actually has.** In",
+      "session": 898,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Surprising: a structure field can wait thirty sessions to earn its place.**",
+      "session": 898,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The two halves of the field strength want the same statement shape.** U4's",
+      "session": 898,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -42057,6 +42138,21 @@
       "type": "pattern",
       "context": "secondOrder_model_collapses",
       "description": "The collapse is stated as a RING IDENTITY, not described. secondOrder_model_collapses: (R^2 + B^2) + crossSum(L,U,R,B) = [R,B] + (four transverse-difference terms). I wrote the decomposition out by hand first and mis-collected it -- I got 2UR where the truth is UR -- and noncomm_ring is what settled"
+    },
+    {
+      "type": "strategy",
+      "context": "session_898",
+      "description": "session 898: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "898",
+      "description": "Iteration 3. Declining the ranked #1 for the twelfth time, citing s896's lift_uniqueness_underdetermined rather than a warrant. Target: the last gap between U6b's landed identities and the assembly. dysonSecond_add_rev pairs an edge with ITSELF reversed and is exact; a rectangle pairs OPPOSITE edges"
+    },
+    {
+      "type": "pattern",
+      "context": "intervalIntegral.integral_sub",
+      "description": "A term proof beat three rewrite attempts. rw [intervalIntegral.integral_sub ...] would not fire on a goal whose two sides are definitionally the integrals in question -- three variations failed, including the reversed direction and a trailing rfl. Supplying the same lemma as a TERM with .symm typech"
     }
   ],
   "effectiveness": [
@@ -47390,10 +47486,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5210,
+    "journal_insights": 5222,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 16,
+    "activity_events": 19,
     "effectiveness_scored": 348
   },
   "by_module": {

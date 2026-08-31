@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T14:54:06.232892",
+  "generated": "2026-08-31T16:25:57.640982",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -39785,6 +39785,254 @@
       "signature": "theorem gribov_no_global_gauge (\u03c4 : TopologicalSpace (ConnectionForm G P M PB)) (h\u03c4 : GribovAdmissibleTopology \u03c4) (hG : \u00ac \u2200 (g h : G), g * h = h * g) : \u00ac \u2203 (S : Set (ConnectionForm G P M PB)), IsContinuousGaugeSlice \u03c4 S",
       "hash": "8c0dcb9648254fb1"
     },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::expCurve_hasDeriv": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 116,
+      "name": "expCurve_hasDeriv",
+      "kind": "theorem",
+      "signature": "private theorem expCurve_hasDeriv (x : \ud835\udd38) : \u2200 t \u2208 Icc (0 : \u211d) 1, HasDerivWithinAt (fun u : \u211d => NormedSpace.exp (-(u \u2022 (-x)))) (-((-x) * NormedSpace.exp (-(t \u2022 (-x))))) (Icc (0 : \u211d) 1) t",
+      "hash": "da1c5f6cba6e25bc"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::expCurve_start": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 122,
+      "name": "expCurve_start",
+      "kind": "theorem",
+      "signature": "private theorem expCurve_start (x : \ud835\udd38) : (fun u : \u211d => NormedSpace.exp (-(u \u2022 (-x)))) 0 = 1",
+      "hash": "c01f7968c2f3da92"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::expCurve_coeff": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 125,
+      "name": "expCurve_coeff",
+      "kind": "theorem",
+      "signature": "private theorem expCurve_coeff (x : \ud835\udd38) : \u2200 t \u2208 Icc (0 : \u211d) 1, \u2016(-x)\u2016 \u2264 \u2016x\u2016",
+      "hash": "c2d47ec17adca0bd"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::norm_exp_le": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 131,
+      "name": "norm_exp_le",
+      "kind": "theorem",
+      "signature": "theorem norm_exp_le (x : \ud835\udd38) : \u2016NormedSpace.exp x\u2016 \u2264 \u2016(1 : \ud835\udd38)\u2016 * Real.exp \u2016x\u2016",
+      "hash": "e5a593272ec2353e"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::norm_exp_sub_one_le": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 140,
+      "name": "norm_exp_sub_one_le",
+      "kind": "theorem",
+      "signature": "theorem norm_exp_sub_one_le (x : \ud835\udd38) : \u2016NormedSpace.exp x - 1\u2016 \u2264 \u2016x\u2016 * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp \u2016x\u2016)",
+      "hash": "79ea5c641255bf03"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::norm_exp_sub_one_add_le": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 157,
+      "name": "norm_exp_sub_one_add_le",
+      "kind": "theorem",
+      "signature": "theorem norm_exp_sub_one_add_le (x : \ud835\udd38) : \u2016NormedSpace.exp x - (1 + x)\u2016 \u2264 \u2016x\u2016 ^ 2 * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp \u2016x\u2016)",
+      "hash": "0fd1b1e3206b53e1"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::rectHolonomy_sub_one_eq": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 186,
+      "name": "rectHolonomy_sub_one_eq",
+      "kind": "theorem",
+      "signature": "theorem rectHolonomy_sub_one_eq (a b : \ud835\udd38) (S T : \u211d) : rectHolonomy a b S T - 1 = (NormedSpace.exp (T \u2022 b) * NormedSpace.exp (S \u2022 a) - NormedSpace.exp (S \u2022 a) * NormedSpace.exp (T \u2022 b)) * (NormedSpace.exp (-(T \u2022 b)) * NormedSpace.exp (-(S \u2022 a)))",
+      "hash": "fe8944da2676bddd"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::prod_swap_sub_bracket": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 221,
+      "name": "prod_swap_sub_bracket",
+      "kind": "theorem",
+      "signature": "theorem prod_swap_sub_bracket (X Y U V : \ud835\udd38) : (1 + X + U) * (1 + Y + V) - (1 + Y + V) * (1 + X + U) - (X * Y - Y * X) = (X * V - Y * U) + (U * Y - V * X) + (U * V - V * U)",
+      "hash": "6d928da552833b12"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::exp_swap_sub_bracket_eq": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 228,
+      "name": "exp_swap_sub_bracket_eq",
+      "kind": "theorem",
+      "signature": "theorem exp_swap_sub_bracket_eq (X Y : \ud835\udd38) : NormedSpace.exp X * NormedSpace.exp Y - NormedSpace.exp Y * NormedSpace.exp X - (X * Y - Y * X) = (X * (NormedSpace.exp Y - (1 + Y)) - Y * (NormedSpace.exp X - (1 + X))) + ((NormedSpace.exp X - (1 + X)) * Y - (NormedSpace.exp Y - (1 + Y)) * X) + ((NormedSpace.exp X - (1 + X)) * (NormedSpace.exp Y - (1 + Y)) - (NormedSpace.exp Y - (1 + Y)) * (NormedSpace.exp X - (1 + X)))",
+      "hash": "1e66c508369d167d"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::norm_exp_swap_sub_bracket_le": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 246,
+      "name": "norm_exp_swap_sub_bracket_le",
+      "kind": "theorem",
+      "signature": "theorem norm_exp_swap_sub_bracket_le {X Y : \ud835\udd38} {cX cY E : \u211d} (hcX : 0 \u2264 cX) (hcY : 0 \u2264 cY) (hXc : \u2016X\u2016 \u2264 cX) (hYc : \u2016Y\u2016 \u2264 cY) (hXE : \u2016NormedSpace.exp X - (1 + X)\u2016 \u2264 cX ^ 2 * E) (hYE : \u2016NormedSpace.exp Y - (1 + Y)\u2016 \u2264 cY ^ 2 * E) (hE : 0 \u2264 E) : \u2016NormedSpace.exp X * NormedSpace.exp Y - NormedSpace.exp Y * NormedSpace.exp X - (X * Y - Y * X)\u2016 \u2264 2 * cX * cY * (cX + cY) * E + 2 * cX ^ 2 * cY ^ 2 * E ^ 2",
+      "hash": "2996c880e4fa8352"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::thirdOrderConst": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 284,
+      "name": "thirdOrderConst",
+      "kind": "def",
+      "signature": "noncomputable def thirdOrderConst (N m : \u211d) : \u211d := (4 * m ^ 3 * (N * Real.exp m) + 2 * m ^ 4 * (N * Real.exp m) ^ 2) * (N * Real.exp m) ^ 2 + 2 * m ^ 3 * ((N * Real.exp m) ^ 2 + N * Real.exp m) /",
+      "hash": "c65a3730b249f2e2"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::norm_rectHolonomy_sub_identification_le": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 298,
+      "name": "norm_rectHolonomy_sub_identification_le",
+      "kind": "theorem",
+      "signature": "theorem norm_rectHolonomy_sub_identification_le {a b : \ud835\udd38} {m \u03b5 : \u211d} (hm : 0 \u2264 m) (ha : \u2016a\u2016 \u2264 m) (hb : \u2016b\u2016 \u2264 m) (h\u03b50 : 0 \u2264 \u03b5) (h\u03b51 : \u03b5 \u2264 1) : \u2016rectHolonomy a b \u03b5 \u03b5 - (1 - (\u03b5 ^ 2) \u2022 (a * b - b * a))\u2016 \u2264 thirdOrderConst \u2016(1 : \ud835\udd38)\u2016 m * \u03b5 ^ 3",
+      "hash": "5284168884ebfa25"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::constIdentification_holds": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 460,
+      "name": "constIdentification_holds",
+      "kind": "theorem",
+      "signature": "theorem constIdentification_holds {a b : \ud835\udd38} {m : \u211d} (hm : 0 \u2264 m) (ha : \u2016a\u2016 \u2264 m) (hb : \u2016b\u2016 \u2264 m) : StatementAudit.ConstIdentification a b (StatementAudit.constF a b) (thirdOrderConst \u2016(1 : \ud835\udd38)\u2016 m)",
+      "hash": "be11e80a63779aa7"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::norm_rectHolonomy_sub_fieldStrength_le": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 473,
+      "name": "norm_rectHolonomy_sub_fieldStrength_le",
+      "kind": "theorem",
+      "signature": "theorem norm_rectHolonomy_sub_fieldStrength_le {a b : \ud835\udd38} (ha : star a = -a) (hb : star b = -b) {m \u03b5 : \u211d} (hm : 0 \u2264 m) (ha' : \u2016a\u2016 \u2264 m) (hb' : \u2016b\u2016 \u2264 m) (h\u03b50 : 0 \u2264 \u03b5) (h\u03b51 : \u03b5 \u2264 1) : \u2016rectHolonomy a b \u03b5 \u03b5 - (1 - (\u03b5 ^ 2) \u2022 (constPlanarC1 a b ha hb).F 0 0)\u2016 \u2264 thirdOrderConst \u2016(1 : \ud835\udd38)\u2016 m * \u03b5 ^ 3",
+      "hash": "82c2ce2e6fcf4b16"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::thirdOrderDemand_holds": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 491,
+      "name": "thirdOrderDemand_holds",
+      "kind": "theorem",
+      "signature": "theorem thirdOrderDemand_holds : StatementAudit.ThirdOrderDemand := \u27e8thirdOrderConst \u2016(1 : Quaternion \u211d)\u2016 1, constIdentification_holds zero_le_one (le_of_eq norm_quatI) (le_of_eq norm_quatJ)\u27e9 /",
+      "hash": "634623c66e7abde9"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::identification_sign_refuted": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 502,
+      "name": "identification_sign_refuted",
+      "kind": "theorem",
+      "signature": "theorem identification_sign_refuted : \u00ac \u2203 K : \u211d, StatementAudit.ConstIdentification quatI quatJ (-(StatementAudit.constF quatI quatJ)) K",
+      "hash": "a88fcb8805d9fbce"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::identification_coefficient_ne_zero": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 511,
+      "name": "identification_coefficient_ne_zero",
+      "kind": "theorem",
+      "signature": "theorem identification_coefficient_ne_zero : StatementAudit.constF quatI quatJ \u2260 0",
+      "hash": "a90de186ce9771df"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::GeneralC1Identification": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 533,
+      "name": "GeneralC1Identification",
+      "kind": "def",
+      "signature": "def GeneralC1Identification (P : PlanarConnectionC1 \ud835\udd38) (m : \u211d) : Prop := \u2203 K : \u211d, \u2200 \u03b5 : \u211d, 0 \u2264 \u03b5 \u2192 \u03b5 \u2264 1 \u2192 \u2200 gb gr gt gl : \u211d \u2192 \ud835\udd38, (\u2200 u : \u211d, \u2016gb u\u2016 \u2264 m) \u2192 (\u2200 u : \u211d, \u2016gr u\u2016 \u2264 m) \u2192 (\u2200 u : \u211d, \u2016gt u\u2016 \u2264 m) \u2192 (\u2200 u : \u211d, \u2016gl u\u2016 \u2264 m) \u2192 \u2016star (gl \u03b5) * star (gt \u03b5) * gr \u03b5 * gb \u03b5 - (1 - (\u03b5 ^ 2) \u2022 P.F 0 0)\u2016 \u2264 K * \u03b5 ^ 3 /-! ## \u00a78 \u2014 the rectangle: the coefficient is the AREA The square statement says the deviation is `\u03b5\u00b2\u00b7F`. The rectangle statement says what that `\u03b5\u00b2` *is*: the **area** `S\u00b7T`. That is the form t",
+      "hash": "0ca349a0827905ac"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::areaConst": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 555,
+      "name": "areaConst",
+      "kind": "def",
+      "signature": "noncomputable def areaConst (N m : \u211d) : \u211d := 2 * m ^ 3 * (N * Real.exp m) ^ 3 + 2 * m ^ 4 * (N * Real.exp m) ^ 4 + 2 * m ^ 3 * (N * Real.exp m) * ((N * Real.exp m) + 1) /",
+      "hash": "c6b33bc77b210d5e"
+    },
+    "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean::norm_rectHolonomy_sub_area_le": {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 573,
+      "name": "norm_rectHolonomy_sub_area_le",
+      "kind": "theorem",
+      "signature": "theorem norm_rectHolonomy_sub_area_le {a b : \ud835\udd38} {m S T : \u211d} (hm : 0 \u2264 m) (ha : \u2016a\u2016 \u2264 m) (hb : \u2016b\u2016 \u2264 m) (hS0 : 0 \u2264 S) (hS1 : S \u2264 1) (hT0 : 0 \u2264 T) (hT1 : T \u2264 1) : \u2016rectHolonomy a b S T - (1 - (S * T) \u2022 (a * b - b * a))\u2016 \u2264 areaConst \u2016(1 : \ud835\udd38)\u2016 m * (S * T * (S + T))",
+      "hash": "b5b1f335d1ff74bc"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean::canonicalForm": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "line": 120,
+      "name": "canonicalForm",
+      "kind": "def",
+      "signature": "def canonicalForm (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (P : Type*) [TopologicalSpace P] : LieAlgValued1Form G P where apply",
+      "hash": "76ceda75edc28744"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean::canonicalConnection": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "line": 136,
+      "name": "canonicalConnection",
+      "kind": "def",
+      "signature": "def canonicalConnection {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) : ConnectionForm G P M PB where form",
+      "hash": "35f715d604b25e51"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean::zeroAssignment_isWitness": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "line": 150,
+      "name": "zeroAssignment_isWitness",
+      "kind": "theorem",
+      "signature": "theorem zeroAssignment_isWitness (P : Type*) [TopologicalSpace P] : \u2200 (p : P) (t : Set.Icc (0 : \u211d) 1), (fun (_ : Set.Icc (0 : \u211d) 1 \u2192 P) (_ : Set.Icc (0 : \u211d) 1) (_ : \u2115) => (0 : \u211d)) (fun _ => p) t = fun _ => 0",
+      "hash": "0f5082b7239c4f04"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean::horizontal_of_zeroAssignment": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "line": 161,
+      "name": "horizontal_of_zeroAssignment",
+      "kind": "theorem",
+      "signature": "theorem horizontal_of_zeroAssignment {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (l : Set.Icc (0 : \u211d) 1 \u2192 P) : \u2200 t : Set.Icc (0 : \u211d) 1, \u03c9.form.apply (l t) \u27e8l t, fun _ => (0 : \u211d)\u27e9 = LieAlgebraOf.zero G",
+      "hash": "3ded2843acf76b47"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean::zeroPt": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "line": 171,
+      "name": "zeroPt",
+      "kind": "def",
+      "signature": "def zeroPt : Set.Icc (0 : \u211d) 1 := \u27e80, by norm_num\u27e9 /",
+      "hash": "5e0726236b3bc834"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean::onePt": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "line": 174,
+      "name": "onePt",
+      "kind": "def",
+      "signature": "def onePt : Set.Icc (0 : \u211d) 1 := \u27e81, by norm_num\u27e9 open scoped Classical in /",
+      "hash": "2dadc06cac9e7874"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean::jumpLift": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "line": 180,
+      "name": "jumpLift",
+      "kind": "def",
+      "signature": "noncomputable def jumpLift (x : G) : Set.Icc (0 : \u211d) 1 \u2192 G := fun t => if (t : \u211d) = 0 then 1 else x theorem jumpLift_zero (x : G) : jumpLift x zeroPt = 1",
+      "hash": "314c8436b8554cd0"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean::jumpLift_zero": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "line": 183,
+      "name": "jumpLift_zero",
+      "kind": "theorem",
+      "signature": "theorem jumpLift_zero (x : G) : jumpLift x zeroPt = 1 := by simp [jumpLift, zeroPt] theorem jumpLift_one (x : G) : jumpLift x onePt = x",
+      "hash": "8ea946e5c7f5e51d"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean::jumpLift_one": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "line": 186,
+      "name": "jumpLift_one",
+      "kind": "theorem",
+      "signature": "theorem jumpLift_one (x : G) : jumpLift x onePt = x := by simp [jumpLift, onePt] /-! ## \u00a74 \u2014 the gap, stated -/ /",
+      "hash": "44653946d7f45f02"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean::lift_uniqueness_underdetermined": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "line": 211,
+      "name": "lift_uniqueness_underdetermined",
+      "kind": "theorem",
+      "signature": "theorem lift_uniqueness_underdetermined (x : G) (hx : x \u2260 1) : \u2203 (PB : PrincipalBundle G G Unit) (\u03c9 : ConnectionForm G G Unit PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 Unit) (l\u2081 l\u2082 : Set.Icc (0 : \u211d) 1 \u2192 G), (\u2200 t, PB.proj (l\u2081 t) = \u03b3 t) \u2227 (\u2200 t, PB.proj (l\u2082 t) = \u03b3 t) \u2227 (\u2200 t, \u03c9.form.apply (l\u2081 t) \u27e8l\u2081 t, fun _ => (0 : \u211d)\u27e9 = LieAlgebraOf.zero G) \u2227 (\u2200 t, \u03c9.form.apply (l\u2082 t) \u27e8l\u2082 t, fun _ => (0 : \u211d)\u27e9 = LieAlgebraOf.zero G) \u2227 l\u2081 zeroPt = l\u2082 zeroPt \u2227 l\u2081 onePt \u2260 l\u2082 onePt",
+      "hash": "f98436a1d62cea93"
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean::gap_hypothesis_inhabited": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "line": 231,
+      "name": "gap_hypothesis_inhabited",
+      "kind": "theorem",
+      "signature": "theorem gap_hypothesis_inhabited : \u2203 (x : Multiplicative (ZMod 2)), x \u2260 1",
+      "hash": "b4110cd965098bed"
+    },
     "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean::TrivConnectionData": {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
       "line": 164,
@@ -41384,6 +41632,150 @@
       "kind": "theorem",
       "signature": "theorem expansion_bracket_witness : \u2045quatI, quatJ\u2046 + \u2045quatI, (0 : Quaternion \u211d)\u2046 + \u2045quatI, (0 : Quaternion \u211d)\u2046 + \u2045quatJ, (0 : Quaternion \u211d)\u2046 + \u2045quatJ, (0 : Quaternion \u211d)\u2046 + \u2045(0 : Quaternion \u211d), (0 : Quaternion \u211d)\u2046 \u2260 0",
       "hash": "bffa0fd6a21a30f4"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean::prodErr2": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean",
+      "line": 70,
+      "name": "prodErr2",
+      "kind": "def",
+      "signature": "def prodErr2 (rA mA qA rB mB qB : \u211d) : \u211d := rB + rA + mA * qB + qA * mB + mA * rB + qA * rB + rA * mB + rA * qB + qA * qB + rA * rB /",
+      "hash": "9f1250856ff483dc"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean::norm_mul_sub_second_order_le": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean",
+      "line": 81,
+      "name": "norm_mul_sub_second_order_le",
+      "kind": "theorem",
+      "signature": "theorem norm_mul_sub_second_order_le {x y X Y Q R : \ud835\udd38} {rx ry mx my qx qy : \u211d} (hx : \u2016x - (1 + X + Q)\u2016 \u2264 rx) (hy : \u2016y - (1 + Y + R)\u2016 \u2264 ry) (hX : \u2016X\u2016 \u2264 mx) (hY : \u2016Y\u2016 \u2264 my) (hQ : \u2016Q\u2016 \u2264 qx) (hR : \u2016R\u2016 \u2264 qy) : \u2016x * y - (1 + (X + Y) + (Q + R + X * Y))\u2016 \u2264 prodErr2 rx mx qx ry my qy",
+      "hash": "49e30524bbfe5346"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean::norm_mul4_sub_second_order_le": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean",
+      "line": 143,
+      "name": "norm_mul4_sub_second_order_le",
+      "kind": "theorem",
+      "signature": "theorem norm_mul4_sub_second_order_le {x\u2080 x\u2081 x\u2082 x\u2083 X\u2080 X\u2081 X\u2082 X\u2083 Q\u2080 Q\u2081 Q\u2082 Q\u2083 : \ud835\udd38} {r\u2080 r\u2081 r\u2082 r\u2083 m\u2080 m\u2081 m\u2082 m\u2083 q\u2080 q\u2081 q\u2082 q\u2083 : \u211d} (h\u2080 : \u2016x\u2080 - (1 + X\u2080 + Q\u2080)\u2016 \u2264 r\u2080) (h\u2081 : \u2016x\u2081 - (1 + X\u2081 + Q\u2081)\u2016 \u2264 r\u2081) (h\u2082 : \u2016x\u2082 - (1 + X\u2082 + Q\u2082)\u2016 \u2264 r\u2082) (h\u2083 : \u2016x\u2083 - (1 + X\u2083 + Q\u2083)\u2016 \u2264 r\u2083) (hX\u2080 : \u2016X\u2080\u2016 \u2264 m\u2080) (hX\u2081 : \u2016X\u2081\u2016 \u2264 m\u2081) (hX\u2082 : \u2016X\u2082\u2016 \u2264 m\u2082) (hX\u2083 : \u2016X\u2083\u2016 \u2264 m\u2083) (hQ\u2080 : \u2016Q\u2080\u2016 \u2264 q\u2080) (hQ\u2081 : \u2016Q\u2081\u2016 \u2264 q\u2081) (hQ\u2082 : \u2016Q\u2082\u2016 \u2264 q\u2082) (hQ\u2083 : \u2016Q\u2083\u2016 \u2264 q\u2083) : \u2016x\u2080 * x\u2081 * x\u2082 * x\u2083 - (1 + (X\u2080 + X\u2081 + X\u2082 + X\u2083) + ((Q\u2080 + Q\u2081 + Q\u2082 + Q\u2083) + (X\u2080 * X\u2081 + X\u2080 * X\u2082 + X\u2080 * X\u2083 ",
+      "hash": "b1f268cdd7ddf1d9"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean::model_agrees_with_expansion": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean",
+      "line": 206,
+      "name": "model_agrees_with_expansion",
+      "kind": "theorem",
+      "signature": "theorem model_agrees_with_expansion (X\u2080 X\u2081 X\u2082 X\u2083 : \ud835\udd38) : (1 + X\u2080) * (1 + X\u2081) * (1 + X\u2082) * (1 + X\u2083) = (1 + (X\u2080 + X\u2081 + X\u2082 + X\u2083) + (((0 : \ud835\udd38) + 0 + 0 + 0) + (X\u2080 * X\u2081 + X\u2080 * X\u2082 + X\u2080 * X\u2083 + X\u2081 * X\u2082 + X\u2081 * X\u2083 + X\u2082 * X\u2083))) + secondOrderRemainder X\u2080 X\u2081 X\u2082 X\u2083",
+      "hash": "a6d82798542d310a"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean::prodErr2_cubic_floor": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean",
+      "line": 221,
+      "name": "prodErr2_cubic_floor",
+      "kind": "theorem",
+      "signature": "theorem prodErr2_cubic_floor (\u03b5 : \u211d) : prodErr2 (\u03b5 ^ 3) \u03b5 (\u03b5 ^ 2) (\u03b5 ^ 3) \u03b5 (\u03b5 ^ 2) = 2 * \u03b5 ^ 3 + 2 * \u03b5 ^ 3 + 2 * \u03b5 ^ 4 + 2 * \u03b5 ^ 5 + \u03b5 ^ 4 + \u03b5 ^ 6",
+      "hash": "e9675b3a1a22eb20"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean::prodErr_quadratic_floor": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean",
+      "line": 228,
+      "name": "prodErr_quadratic_floor",
+      "kind": "theorem",
+      "signature": "theorem prodErr_quadratic_floor (\u03b5 : \u211d) : prodErr (\u03b5 ^ 3) \u03b5 (\u03b5 ^ 3) \u03b5 = 2 * \u03b5 ^ 3 + \u03b5 ^ 2 + 2 * \u03b5 ^ 4 + \u03b5 ^ 6",
+      "hash": "cde546d7f189dd49"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean::dysonSecond": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "line": 65,
+      "name": "dysonSecond",
+      "kind": "def",
+      "signature": "noncomputable def dysonSecond (A : \u211d \u2192 \ud835\udd38) (T : \u211d) : \ud835\udd38 := \u222b t in (0 : \u211d)..T, A t * (\u222b u in (0 : \u211d)..t, A u) /",
+      "hash": "52aaa600ed68a1b1"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean::dysonSecond_const": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "line": 74,
+      "name": "dysonSecond_const",
+      "kind": "theorem",
+      "signature": "theorem dysonSecond_const (a : \ud835\udd38) (T : \u211d) : dysonSecond (fun _ => a) T = (T ^ 2 / 2) \u2022 (a * a)",
+      "hash": "f27371f700ca435d"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean::const_second_order_model": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "line": 95,
+      "name": "const_second_order_model",
+      "kind": "theorem",
+      "signature": "theorem const_second_order_model (a : \ud835\udd38) (T : \u211d) : (1 : \ud835\udd38) - (\u222b _t in (0 : \u211d)..T, a) + dysonSecond (fun _ => a) T = 1 - T \u2022 a + (2\u207b\u00b9 : \u211d) \u2022 ((T \u2022 a) * (T \u2022 a))",
+      "hash": "a69ec0959f5102bd"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean::norm_transport_sub_second_order_le": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "line": 118,
+      "name": "norm_transport_sub_second_order_le",
+      "kind": "theorem",
+      "signature": "theorem norm_transport_sub_second_order_le {T C : \u211d} (hT : 0 \u2264 T) (hCnn : 0 \u2264 C) {A g : \u211d \u2192 \ud835\udd38} (hA : Continuous A) (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016 \u2264 C) (hg0 : g 0 = 1) (hg : \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) : \u2016g T - (1 - (\u222b t in (0 : \u211d)..T, A t) + dysonSecond A T)\u2016 \u2264 C ^ 3 * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp (C * T)) * T ^ 3",
+      "hash": "eebda637ac430c9f"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean::dysonSecondRev": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "line": 217,
+      "name": "dysonSecondRev",
+      "kind": "def",
+      "signature": "noncomputable def dysonSecondRev (A : \u211d \u2192 \ud835\udd38) (T : \u211d) : \ud835\udd38 := \u222b t in (0 : \u211d)..T, (\u222b u in (0 : \u211d)..t, A u) * A t /",
+      "hash": "c2da0a1bd88f8545"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean::star_dysonSecond": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "line": 223,
+      "name": "star_dysonSecond",
+      "kind": "theorem",
+      "signature": "theorem star_dysonSecond [NormedStarGroup \ud835\udd38] {A : \u211d \u2192 \ud835\udd38} (hA : Continuous A) (hanti : \u2200 t, star (A t) = -A t) (T : \u211d) : star (dysonSecond A T) = dysonSecondRev A T",
+      "hash": "110f892f07c9ccfe"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean::norm_star_transport_sub_second_order_le": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "line": 247,
+      "name": "norm_star_transport_sub_second_order_le",
+      "kind": "theorem",
+      "signature": "theorem norm_star_transport_sub_second_order_le [NormedStarGroup \ud835\udd38] {T C : \u211d} (hT : 0 \u2264 T) (hCnn : 0 \u2264 C) {A g : \u211d \u2192 \ud835\udd38} (hA : Continuous A) (hC : \u2200 t \u2208 Icc (0 : \u211d) T, \u2016A t\u2016 \u2264 C) (hanti : \u2200 t, star (A t) = -A t) (hg0 : g 0 = 1) (hg : \u2200 t \u2208 Icc (0 : \u211d) T, HasDerivWithinAt g (-(A t * g t)) (Icc (0 : \u211d) T) t) : \u2016star (g T) - (1 + (\u222b t in (0 : \u211d)..T, A t) + dysonSecondRev A T)\u2016 \u2264 C ^ 3 * (\u2016(1 : \ud835\udd38)\u2016 * Real.exp (C * T)) * T ^ 3",
+      "hash": "82cfcda8bd350976"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean::dysonSecond_sub_rev": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "line": 279,
+      "name": "dysonSecond_sub_rev",
+      "kind": "theorem",
+      "signature": "theorem dysonSecond_sub_rev [NormedStarGroup \ud835\udd38] {A : \u211d \u2192 \ud835\udd38} (hA : Continuous A) (T : \u211d) : dysonSecond A T - dysonSecondRev A T = \u222b t in (0 : \u211d)..T, \u2045A t, \u222b u in (0 : \u211d)..t, A u\u2046",
+      "hash": "c1c9854bacd5fa19"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean::dysonSecond_eq_rev_const": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "line": 300,
+      "name": "dysonSecond_eq_rev_const",
+      "kind": "theorem",
+      "signature": "theorem dysonSecond_eq_rev_const [NormedStarGroup \ud835\udd38] (a : \ud835\udd38) (T : \u211d) : dysonSecond (fun _ => a) T = dysonSecondRev (fun _ => a) T",
+      "hash": "7055bd4193eae221"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean::dysonSecond_add_rev": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "line": 333,
+      "name": "dysonSecond_add_rev",
+      "kind": "theorem",
+      "signature": "theorem dysonSecond_add_rev {A : \u211d \u2192 \ud835\udd38} (hA : Continuous A) (T : \u211d) : dysonSecond A T + dysonSecondRev A T = (\u222b t in (0 : \u211d)..T, A t) * (\u222b t in (0 : \u211d)..T, A t)",
+      "hash": "3526643c08b0714d"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean::crossSum_decomp": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "line": 377,
+      "name": "crossSum_decomp",
+      "kind": "theorem",
+      "signature": "theorem crossSum_decomp (L U R B : \ud835\udd38) : L * U + L * R + L * B + U * R + U * B + R * B = \u2045R, B\u2046 - R * R - B * B + \u2045U + B, R\u2046 + (L + R) * (U + B) + (L + R) * R + (U + B) * B",
+      "hash": "8c477c4afd0347dd"
+    },
+    "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean::secondOrder_model_collapses": {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "line": 389,
+      "name": "secondOrder_model_collapses",
+      "kind": "theorem",
+      "signature": "theorem secondOrder_model_collapses (L U R B : \ud835\udd38) : (R * R + B * B) + (L * U + L * R + L * B + U * R + U * B + R * B) = \u2045R, B\u2046 + (\u2045U + B, R\u2046 + (L + R) * (U + B) + (L + R) * R + (U + B) * B)",
+      "hash": "c45ef88604d6c0c2"
     },
     "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean::matrixLift_mem_unitary_Icc": {
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",

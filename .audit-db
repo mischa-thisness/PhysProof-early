@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T14:54:11.715215",
+  "generated": "2026-08-31T16:26:01.164515",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 412,
+    "files_audited": 416,
     "files_with_findings": 8,
-    "files_clean": 404,
+    "files_clean": 408,
     "integrity_avg": 97
   },
   "findings": [
@@ -2013,6 +2013,26 @@
       "auditDate": "2026-03-18"
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "id": "holonomy_identification",
+      "label": "The \u2212\u03b5\u00b2\u00b7F identification for the constant connection",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "id": "horizontal_lift_gap",
+      "label": "Why horizontalLift_unique is underdetermined, as a theorem",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
       "id": "horizontal_lift_picard",
       "label": "Horizontal Lift (smooth, Picard-Lindel\u00f6f)",
@@ -2096,6 +2116,26 @@
       "findings": 1,
       "contagion": 0,
       "auditDate": "2026-08-26"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean",
+      "id": "second_order_product",
+      "label": "The prodErr tower, one order deeper",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "id": "second_order_transport",
+      "label": "The transport expanded to second order \u2014 the Dyson term",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",

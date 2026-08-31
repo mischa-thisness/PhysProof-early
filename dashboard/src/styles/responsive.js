@@ -122,9 +122,10 @@ export const RESPONSIVE_CSS = `
   body.mobile-view-heartbeats .journal-panel { display: none !important; }
   body.mobile-view-heartbeats .heartbeats-panel { display: flex !important; min-height: 70vh !important; }
 
-  /* Segmented control that drives those classes (the phone uses the bottom
-     tab bar for the same job, so it is tablet-only -- see below). */
-  .live-subnav { display: none; }
+  /* The segmented control that drives those classes is declared OUTSIDE this
+     block: it is off by default at every width and switched on only by the
+     TABLET section below. The phone drives the same state from the bottom
+     tab bar, so the control itself is tablet-only. */
 
   /* ---- Overlay scroll containment ---------------------------------- */
   body.modal-open #content, body.drawer-open #content { overflow: hidden !important; }
@@ -207,6 +208,19 @@ export const RESPONSIVE_CSS = `
   .detail-drawer { max-height: 78vh; }
   #tab-more-menu { max-height: calc(100dvh - var(--tabbar-h, 52px) - 8px); }
 }
+
+/* The Live segmented control is OFF BY DEFAULT at every width and turned on
+   only by the tablet block below -- the same idiom .bottom-tab-bar uses in
+   components.js for its phone-only life. It used to be hidden by a rule sitting
+   INSIDE the <=1023 block, which left no rule at all above 1023: the div fell
+   back to UA-default block with three native buttons and leaked an unstyled row
+   into the top of the desktop /live view. The tabs cannot even work there --
+   navigateTo only applies body.mobile-view-* when _isCompact() -- so a desktop
+   click just scrolled to top. tests/mobile-audit/local/report.json had been
+   recording liveSubnavTabs:3 at 1024 and 1280 since s851, and the gate passed
+   it: this is the same defect class as the orphaned hamburger that s851 was
+   written to fix, one tier up. */
+.live-subnav { display: none; }
 
 /* ===================================================================== */
 /* == TABLET (600-1023): header nav + Live segmented control =========== */

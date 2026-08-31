@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T16:17:25.145093",
+  "generated": "2026-08-31T17:08:39.716455",
   "stats": {
     "total": 8,
     "open": 7,
@@ -48016,6 +48016,29 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/BracketExtraction.lean",
+      "body": "# The commutator half, extracted at the corner\n\nRoad-002's target coefficient is\n\n    F = \u2202\u2081A\u2082 \u2212 \u2202\u2082A\u2081 + \u2045A\u2081, A\u2082\u2046\n\nand its two halves reach the identification by different routes. U4 (s888)\nextracted the derivative half: the tower's own `firstOrderTerm` has leading\ncoefficient `(\u2202\u2082A\u2081 \u2212 \u2202\u2081A\u2082)(0,0)` in the area `S\u00b7T`.\n\nU6b-iv (s897) showed that the four-edge *second-order* model collapses,\nexactly, to a bracket `\u2045R,B\u2046` of the two edge integrals. This module says\nwhich bracket that is:\n\n    \u2045\u222b\u2080\u1d40 A\u2082(S,\u03c4) d\u03c4, \u222b\u2080\u02e2 A\u2081(\u03c3,0) d\u03c3\u2046 = (S\u00b7T)\u2022\u2045A\u2082(0,0), A\u2081(0,0)\u2046 + o(S\u00b7T)\n\nin the same honest \u03b5-\u03b4 box form U4 uses. With both halves pinned at the\ncorner, every term of `F` is now a theorem rather than a conjecture.\n\n## Why a bracket needs the crude bound\n\nU4's error is linear: replace an integrand by its corner value and\nintegrate the modulus. A bracket is *bilinear*, so the error splits as\n\n    \u2045X, Y\u2046 \u2212 \u2045X\u2080, Y\u2080\u2046 = \u2045X \u2212 X\u2080, Y\u2046 + \u2045X\u2080, Y \u2212 Y\u2080\u2046\n\nand each term pairs a small factor with a merely-bounded one. That is where\n`PlanarConnection.bd` \u2014 a single bound for both components over the whole\nplane, carried in the structure since s868 \u2014 finally does work no\ncontinuity argument can do for it.",
+      "id": "bracket_extraction",
+      "label": "The commutator half, extracted at the corner",
+      "phase": 2,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "second_order_transport"
+      ],
+      "desc": "road-002 U6b-vi \u2014 the mirror of U4. U4 (derivative extraction, s888) proved the tower's firstOrderTerm has leading coefficient (d2A1 - d1A2)(0,0) in the area, which is the DERIVATIVE half of F. This proves the same for the COMMUTATOR half: the bracket of the two edge integrals concentrates on (S*T) times [A2(0,0), A1(0,0)], in the same honest epsilon-delta box form. With both halves extracted at the corner, every term of F = d1A2 - d2A1 + [A1,A2] is now pinned by a theorem rather than a conjecture.",
+      "relevance": "The last coefficient identification U6b needs. U6b-iv showed the four-edge second-order model collapses to a bracket [R,B] of edge integrals; this says WHICH bracket, in the area, at the corner. Together with U4 and the U6b-i..v estimate chain, the general C1 identification's remaining work is assembly bookkeeping, not identification.",
+      "diffRationale": "Hard \u2014 the technique is U4's (a joint-continuity modulus at the corner inside an interval bound), but a bracket is bilinear rather than linear, so the error splits into two products and each needs the OTHER factor's crude bound, which is where P.bd finally earns its place in the structure.",
+      "ref": "road-2026-08-26-002 U6b-vi; DerivativeExtraction.lean firstOrderTerm_extraction (s888 U4); SecondOrderTransport.lean secondOrder_model_collapses (s897 U6b-iv)",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-31",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

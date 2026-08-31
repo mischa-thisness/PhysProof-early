@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T22:17:45.942507+00:00",
+  "generated": "2026-08-31T23:09:01.331613+00:00",
   "axioms": [
     {
       "name": "ArisesFromOrthogonalizingEvolution",
@@ -1267,6 +1267,18 @@
     }
   ],
   "trust_scores": [
+    {
+      "node_id": "bracket_extraction",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "[open sorry in connection]",
+        "KillingFormNegativeDefinite.placeholder",
+        "compact_simple_classification",
+        "su_n_simply_connected_axiom"
+      ]
+    },
     {
       "node_id": "bundle_horizontal_lift",
       "trust_level": 6,
@@ -5155,11 +5167,11 @@
       "4": 69,
       "5": 1
     },
-    "avg_trust_level": 2.09,
-    "avg_node_trust_level": 2.09,
+    "avg_trust_level": 2.1,
+    "avg_node_trust_level": 2.1,
     "avg_axiom_level": 3.04,
-    "nodes_total": 426,
+    "nodes_total": 427,
     "nodes_at_level_0_1": 276,
-    "nodes_at_level_3_plus": 127
+    "nodes_at_level_3_plus": 128
   }
 }

@@ -283,7 +283,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-31T16:18:25-06:00 -->
+<!-- Last updated: 2026-08-31T17:09:43-06:00 -->
 
 ## Current Project State
 
@@ -316,16 +316,16 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       897 sessions
+       898 sessions
 
 ### Next Priority
-1. **`U6b-general-c1` — the assembly.** Instantiate the four edges, apply
-   `secondOrder_model_collapses`, bound the four transverse-difference terms,
-   and feed U4's `firstOrderTerm_extraction` for the derivative half. No
-   algebra left to find; ε-δ bookkeeping over four integrals. Split it if it
-   resists: the natural seam is *bound the four leftover terms* versus
-   *assemble the model*.
-2. **The witness census's wrapper rule** (carried from s896). Needs a planted
-   mutation in the fixture, not just a self-test.
-3. **`road-001 U3a`** — still the named answer to the trust-factor floor,
+1. **`U6b-general-c1` — the assembly.** One focused iteration. Chain in this
+   order: four edge expansions → `norm_mul4_sub_second_order_le` →
+   `edge_firstOrder_sum` for the first-order part →
+   `secondOrder_model_collapses` + `norm_dysonPair_sub_sq_le` ×2 for the
+   second-order part → `firstOrderTerm_extraction` + `bracket_extraction`
+   for the two coefficients. If it resists, the seam is *bound the leftovers*
+   versus *assemble the model*.
+2. **The witness census's wrapper rule** (carried from s896, s897). Needs a
+   planted mutation in the fixture, not just a self-test.
 - …(truncated — see latest journal)
