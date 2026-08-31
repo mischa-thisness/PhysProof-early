@@ -347,6 +347,153 @@ theorem hits_rectangleLoop_base_wrapped {d L : ℕ} [NeZero L] (x : Site d L)
     hits_forwardLeg_dir_ne (shiftBy x μ I) x μ ν (Ne.symm hμν) L,
     hits_forwardLeg_dir_ne x x μ ν (Ne.symm hμν) L]
 
+/-! ### Is it a *rectangle*? Simplicity, the second unchecked name
+
+`IsWalk` made "loop" a theorem. "Rectangle" is still doing informal work: a
+closed path may retrace itself, and for `I ≥ L` this one does — it wraps and
+becomes a Polyakov-like object. The statement that makes the word honest is
+that **no link is traversed twice**, and `hits` is exactly the meter for it. -/
+
+theorem countP_le_one_of_unique {α : Type*} (l : List α) (p : α → Bool)
+    (h : ∀ a ∈ l, ∀ b ∈ l, p a → p b → a = b) (hl : l.Nodup) :
+    l.countP p ≤ 1 := by
+  induction l with
+  | nil => simp
+  | cons a t ih =>
+      rw [List.countP_cons]
+      by_cases hp : p a
+      · have hzero : t.countP p = 0 := by
+          refine List.countP_eq_zero.mpr fun b hb hpb => ?_
+          have hab : a = b := h a (by simp) b (by simp [hb]) hp hpb
+          exact (List.nodup_cons.mp hl).1 (by rw [hab]; exact hb)
+        simp [hzero, hp]
+      · simp only [hp, if_false, Bool.false_eq_true, add_zero]
+        exact ih (fun a' ha' b' hb' => h a' (by simp [ha']) b' (by simp [hb']))
+          (List.nodup_cons.mp hl).2
+
+omit [Fintype E] in
+theorem hits_forwardLeg_of_dir_ne' {d L : ℕ} (y : Site d L) (ν : Fin d)
+    (n : ℕ) (e₀ : Edge d L) (h : e₀.2 ≠ ν) :
+    hits (forwardLeg y ν n) e₀ = 0 := by
+  rw [hits_forwardLeg]
+  refine List.countP_eq_zero.mpr fun k _ => ?_
+  simp only [decide_eq_true_eq]
+  intro hEq
+  exact h (by rw [← hEq])
+
+omit [Fintype E] in
+/-- A `μ`-leg never leaves the line it started on: every site it visits has the
+same `ρ`-coordinate as its base, for every `ρ ≠ μ`. -/
+theorem hits_forwardLeg_of_coord_ne {d L : ℕ} (y : Site d L) (μ ρ : Fin d)
+    (hρμ : ρ ≠ μ) (n : ℕ) (e₀ : Edge d L) (h : e₀.1 ρ ≠ y ρ) :
+    hits (forwardLeg y μ n) e₀ = 0 := by
+  rw [hits_forwardLeg]
+  refine List.countP_eq_zero.mpr fun k _ => ?_
+  simp only [decide_eq_true_eq]
+  intro hEq
+  apply h
+  rw [← hEq]
+  simp [shiftBy, Function.update_of_ne hρμ]
+
+/-- **No leg traverses any link twice**, as long as it is no longer than the
+lattice side: `shiftBy y μ a = shiftBy y μ b` forces `a ≡ b` in `ZMod L`, and
+`a, b < n ≤ L` promotes that to `a = b`. -/
+theorem hits_forwardLeg_le_one {d L : ℕ} [NeZero L] (y : Site d L) (μ : Fin d)
+    (n : ℕ) (hn : n ≤ L) (e₀ : Edge d L) : hits (forwardLeg y μ n) e₀ ≤ 1 := by
+  rw [hits_forwardLeg]
+  refine countP_le_one_of_unique _ _ ?_ (List.nodup_range)
+  intro a ha b hb hpa hpb
+  rw [List.mem_range] at ha hb
+  simp only [decide_eq_true_eq] at hpa hpb
+  have hsite : shiftBy y μ a = shiftBy y μ b :=
+    congrArg Prod.fst (hpa.trans hpb.symm)
+  have hmu := congrFun hsite μ
+  rw [shiftBy, Function.update_self, shiftBy, Function.update_self] at hmu
+  have hcast : ((a : ZMod L)) = (b : ZMod L) := add_left_cancel hmu
+  have hval := congrArg ZMod.val hcast
+  rwa [ZMod.val_cast_of_lt (lt_of_lt_of_le ha hn),
+    ZMod.val_cast_of_lt (lt_of_lt_of_le hb hn)] at hval
+
+/-- **The rectangle is simple**: no link is traversed twice, for `μ ≠ ν` and
+extents that are strictly shorter than a full wrap in each direction. Together
+with `rectangleLoop_isClosed` this is the word "rectangle" made checkable —
+`IsWalk` gave the path, this gives the *simple* part.
+
+The hypotheses are exactly the non-degeneracies: `I, J ≤ L` keeps a single leg
+from retracing itself, and `L ∤ I`, `L ∤ J` keep the two parallel legs from
+landing on the same line. Drop either and the loop genuinely does retrace — see
+`hits_rectangleLoop_base_wrapped`, where the base link is hit twice. -/
+theorem rectangleLoop_hits_le_one {d L : ℕ} [NeZero L] (x : Site d L)
+    (μ ν : Fin d) (hμν : μ ≠ ν) (I J : ℕ) (hI : I ≤ L) (hJ : J ≤ L)
+    (hIdvd : ¬ (L ∣ I)) (hJdvd : ¬ (L ∣ J)) (e₀ : Edge d L) :
+    hits (rectangleLoop x μ ν I J) e₀ ≤ 1 := by
+  have hshiftν : (shiftBy x ν J) ν ≠ x ν := by
+    rw [shiftBy, Function.update_self]
+    intro hEq
+    have hz : x ν + (J : ZMod L) = x ν + 0 := by simpa using hEq
+    exact hJdvd ((ZMod.natCast_eq_zero_iff J L).mp (add_left_cancel hz))
+  have hshiftμ : (shiftBy x μ I) μ ≠ x μ := by
+    rw [shiftBy, Function.update_self]
+    intro hEq
+    have hz : x μ + (I : ZMod L) = x μ + 0 := by simpa using hEq
+    exact hIdvd ((ZMod.natCast_eq_zero_iff I L).mp (add_left_cancel hz))
+  rw [rectangleLoop, hits_append, hits_append, hits_append,
+    hits_reverseWalk, hits_reverseWalk]
+  by_cases hdμ : e₀.2 = μ
+  · -- the two ν-legs cannot carry a μ-link
+    have hν : e₀.2 ≠ ν := by rw [hdμ]; exact hμν
+    rw [hits_forwardLeg_of_dir_ne' (shiftBy x μ I) ν J e₀ hν,
+      hits_forwardLeg_of_dir_ne' x ν J e₀ hν]
+    by_cases hline : e₀.1 ν = x ν
+    · -- on the near line, so the far μ-leg misses
+      rw [hits_forwardLeg_of_coord_ne (shiftBy x ν J) μ ν (Ne.symm hμν) I e₀
+        (by rw [hline]; exact fun h => hshiftν h.symm)]
+      have := hits_forwardLeg_le_one x μ I hI e₀
+      omega
+    · rw [hits_forwardLeg_of_coord_ne x μ ν (Ne.symm hμν) I e₀ hline]
+      have := hits_forwardLeg_le_one (shiftBy x ν J) μ I hI e₀
+      omega
+  · by_cases hdν : e₀.2 = ν
+    · have hμ' : e₀.2 ≠ μ := hdμ
+      rw [hits_forwardLeg_of_dir_ne' x μ I e₀ hμ',
+        hits_forwardLeg_of_dir_ne' (shiftBy x ν J) μ I e₀ hμ']
+      by_cases hline : e₀.1 μ = x μ
+      · rw [hits_forwardLeg_of_coord_ne (shiftBy x μ I) ν μ hμν J e₀
+          (by rw [hline]; exact fun h => hshiftμ h.symm)]
+        have := hits_forwardLeg_le_one x ν J hJ e₀
+        omega
+      · rw [hits_forwardLeg_of_coord_ne x ν μ hμν J e₀ hline]
+        have := hits_forwardLeg_le_one (shiftBy x μ I) ν J hJ e₀
+        omega
+    · -- a direction the rectangle never runs in
+      rw [hits_forwardLeg_of_dir_ne' x μ I e₀ hdμ,
+        hits_forwardLeg_of_dir_ne' (shiftBy x μ I) ν J e₀ hdν,
+        hits_forwardLeg_of_dir_ne' (shiftBy x ν J) μ I e₀ hdμ,
+        hits_forwardLeg_of_dir_ne' x ν J e₀ hdν]
+      omega
+
+/-- **The simplicity hypotheses are load-bearing, by witness rather than by
+edit.** Drop `L ∤ J` and the rectangle really does retrace itself: at `J = L`
+the far `μ`-leg is the near one and the base link is traversed twice, so the
+bound is false. The control and the theorem share no proof. -/
+theorem not_hits_le_one_wrapped {d L : ℕ} [NeZero L] (x : Site d L)
+    (μ ν : Fin d) (hμν : μ ≠ ν) (I : ℕ) (hI : 0 < I) (hIL : I ≤ L) :
+    ¬ (∀ e₀ : Edge d L, hits (rectangleLoop x μ ν I L) e₀ ≤ 1) := by
+  intro h
+  have hbase := h ((x, μ) : Edge d L)
+  rw [hits_rectangleLoop_base_wrapped x μ ν hμν I hI hIL] at hbase
+  omega
+
+/-- Simplicity of the anchor, from the theorem… -/
+example : ∀ e₀ : Edge 2 3,
+    hits (rectangleLoop ((fun _ => 0) : Site 2 3) 0 1 2 1) e₀ ≤ 1 :=
+  fun e₀ => rectangleLoop_hits_le_one _ 0 1 (by decide) 2 1 (by norm_num)
+    (by norm_num) (by decide) (by decide) e₀
+
+/-- …and by kernel evaluation over all eighteen links of the lattice. -/
+example : ∀ e₀ : Edge 2 3,
+    hits (rectangleLoop ((fun _ => 0) : Site 2 3) 0 1 2 1) e₀ ≤ 1 := by decide
+
 /-! ## The concrete anchor: a loop no plaquette tuple can express -/
 
 /-- The `2 × 1` rectangle at the origin of the 2-D side-3 lattice
@@ -447,6 +594,8 @@ example : hits (rectangleLoop ((fun _ => 0) : Site 2 3) 0 1 2 3)
 #check @hits_rectangleLoop_base
 #check @wilsonW_haar_zero_of_ne
 #check @hits_rectangleLoop_base_wrapped
+#check @rectangleLoop_hits_le_one
+#check @not_hits_le_one_wrapped
 #check @hits_rectangleLoop_base_dual
 #check @wilsonW_haar_zero_of_ne_dual
 #check @rectangle_haar_point_refutes_positivity
@@ -466,6 +615,8 @@ assert_no_sorry wilsonW_haar_zero
 assert_no_sorry hits_rectangleLoop_base
 assert_no_sorry wilsonW_haar_zero_of_ne
 assert_no_sorry hits_rectangleLoop_base_wrapped
+assert_no_sorry rectangleLoop_hits_le_one
+assert_no_sorry not_hits_le_one_wrapped
 assert_no_sorry hits_rectangleLoop_base_dual
 assert_no_sorry wilsonW_haar_zero_of_ne_dual
 assert_no_sorry rectangle_haar_point_refutes_positivity
@@ -481,6 +632,8 @@ assert_pure_kernel wilsonW_haar_zero
 assert_pure_kernel hits_rectangleLoop_base
 assert_pure_kernel wilsonW_haar_zero_of_ne
 assert_pure_kernel hits_rectangleLoop_base_wrapped
+assert_pure_kernel rectangleLoop_hits_le_one
+assert_pure_kernel not_hits_le_one_wrapped
 assert_pure_kernel hits_rectangleLoop_base_dual
 assert_pure_kernel wilsonW_haar_zero_of_ne_dual
 assert_pure_kernel rectangle_haar_point_refutes_positivity

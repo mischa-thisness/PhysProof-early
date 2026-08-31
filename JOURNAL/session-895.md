@@ -362,11 +362,13 @@ away from.
 
 ## Open questions
 
-- **Is `rectangleLoop` a *simple* closed path?** `rectangleLoop_isClosed` proves
-  it is closed. It does not prove it is non-self-intersecting, and for `I ≥ L`
-  or `J ≥ L` it certainly is not — the loop wraps and becomes a Polyakov-like
-  object. Every theorem here is true for the wrapped case, so nothing is wrong;
-  but "rectangle" is doing informal work again, in exactly the way "loop" was.
+- ~~**Is `rectangleLoop` a *simple* closed path?**~~ **Closed the same
+  session.** `rectangleLoop_hits_le_one`: for `μ ≠ ν`, `I, J ≤ L` and
+  `L ∤ I`, `L ∤ J`, **no link is traversed twice**. The hypotheses are exactly
+  the non-degeneracies — `I, J ≤ L` stops a single leg retracing itself,
+  `L ∤ I`, `L ∤ J` stop the two parallel legs landing on the same line — and
+  `not_hits_le_one_wrapped` exhibits the failure on the other side of them
+  rather than asserting it. "Rectangle" is now as checkable as "loop".
 - ~~**Does the odd-traversal hypothesis ever fail?**~~ **Answered, later the
   same session** — see *A second Lean pass* below. It fails exactly when the
   rectangle wraps: at `J = L` the far `μ`-leg sits at `x + L·ν̂ = x`, so it *is*
@@ -438,6 +440,29 @@ that some rectangles escape. Between them they cover every rectangle with
 
 What remains of sub-unit (ii) is now only the `g'(β) > 0` half: differentiation
 under the integral sign against `wilsonGibbs`, plus ruling out `f ≡ 0` a.e.
+
+### Simplicity — the second unchecked name
+
+`IsWalk` made "loop" a theorem and left "rectangle" doing informal work in
+exactly the same way. A closed path may retrace itself, and for `I ≥ L` this
+one does.
+
+- `countP_le_one_of_unique` — a general list lemma the repository lacked: a
+  `Nodup` list on which the predicate can hold at most once has `countP ≤ 1`.
+- `hits_forwardLeg_le_one` — no leg traverses a link twice, provided it is no
+  longer than the lattice side: `shiftBy y μ a = shiftBy y μ b` forces
+  `a ≡ b (mod L)`, and `a, b < n ≤ L` promotes that to `a = b`.
+- `hits_forwardLeg_of_coord_ne` — a `μ`-leg never leaves the line it started
+  on, which is what separates the two parallel legs.
+- `rectangleLoop_hits_le_one` — the three combined, by a case split on the
+  direction of the queried link and then on which of the two parallel lines it
+  sits on.
+
+`not_hits_le_one_wrapped` is the control, and it is a **witness rather than a
+mutation**: at `J = L` the base link is traversed twice, so the bound is
+provably false there. The control and the theorem share no proof. And the
+anchor's simplicity is established twice over — from the theorem, and by
+kernel evaluation over all eighteen links of the 2-D side-3 lattice.
 
 ## Sorry status changes
 
