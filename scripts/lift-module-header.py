@@ -163,7 +163,15 @@ SKIP_REASONS = OrderedDict([
     ("no-separator-body", "no `---` separator inside the `@dashboard` block"),
     ("empty-body", "`---` present but the body is blank"),
     ("closer-not-own-line", "the `@dashboard` `-/` shares its line with content"),
-    ("nested-comment-hazard", "body has unbalanced `/-` / `-/` (GOTCHAS item 13)"),
+    # s892 (verification must-fix): this read "body has UNBALANCED `/-` / `-/`",
+    # but the rule at the `if n_open or n_close:` site fires on ANY nested
+    # token, balanced or not — which the author's own comment three lines above
+    # it states is deliberate (a `/- NARRATIVE -/` inside the body is not prose
+    # and must not move). The glossary described a stricter rule than the code,
+    # so a reader reconciling the 40 skips against the source would find the
+    # code "wrong" when the prose was.
+    ("nested-comment-hazard", "body contains a nested `/-` or `-/` at all, "
+                              "balanced or not (GOTCHAS item 13)"),
     ("code-in-body", "body region contains an import or a declaration line"),
     ("already-has-module-doc", "a `/-!` already sits in the header zone"),
     ("moduledoc-inside-dashboard", "the `@dashboard` body itself opens a `/-!`"),
@@ -1160,7 +1168,12 @@ def main(argv=None):
         except (OSError, UnicodeDecodeError) as e:
             plans = [_skip(relpath(root), "read-error", {"detail": str(e)})]
         lifts = [p for p in plans if p["action"] == "lift"]
-        errors = []
+        # s892 (verification must-fix): `errors` was hardcoded to [] here, so a
+        # read failure in --file mode produced a `read-error` skip that --gate
+        # could never see. Directory mode populates it correctly via run(); the
+        # single-file path silently could not fail.
+        errors = [p["file"] for p in plans
+                  if p.get("action") == "skip" and p.get("reason") == "read-error"]
         written = []
         if args.apply:
             for p in lifts:
