@@ -415,11 +415,24 @@ def diagnose(result):
                     f"({dens['dense_sections']} sections >100 bytes) → expand thin "
                     f"sections; 10 dense sections max the dimension")
 
-    spec = d['specificity']
-    if spec['score'] < spec['max']:
-        gaps.append(f"specificity {spec['score']}/{spec['max']} "
-                    f"({spec['backtick_pct']}% backtick) → quote more decl / lemma / "
-                    f"tactic names in `backticks` (target ~5%)")
+    # s891: `specificity` left the TOTAL in s890 (A13) but stayed in this gap
+    # list, so --diagnose kept reporting it as an "item short of max" and kept
+    # advising the author to raise backtick density — the exact behaviour s890
+    # demoted it for, having measured it anti-correlated with substance on this
+    # corpus. A dimension that cannot change the score is not a gap, and advice
+    # the project has measured as backwards should not be printed as guidance.
+    # It is still computed and still printed in the per-dimension line; what
+    # stops is calling it a gap.
+    #
+    # NOT changed, deliberately: `calibration` scores 0 for a session that
+    # attempted no sorrys, because there is no honest per-decl entry to write —
+    # so a pure non-proof session is docked 10 points for refusing to fabricate
+    # three. That is the same shape as the s308 defect where permanent-by-design
+    # sorrys were flagged RED. The fix (an N/A path out of the denominator) is
+    # score-affecting in the LENIENT direction, and s890 measured the scorer as
+    # already saturated (78% at ceiling over 18 sessions) with "a harder rubric"
+    # named as unauthorized. Making it more generous while it is too generous is
+    # Mischa's call, not a blanket-L2 one. Recorded here rather than acted on.
 
     orig = d['originality']
     if orig['score'] < orig['max']:
