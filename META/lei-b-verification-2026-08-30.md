@@ -215,3 +215,37 @@
 
 - **`:308` `SENT_END_RE`** is downstream of the same erasure and should be
   re-measured after it, not before.
+
+### Landed (continued, s892)
+
+- **`lift-module-header` — the retracted `exposition_line` coupling.** The
+  claim the verifier refuted was still being written into
+  `.module-header-lift.json` on every run, three surfaces after I had
+  retracted it in prose. The entry now records the retraction and asserts no
+  coupling.
+- **`lift-module-header:322` — stale figure.** "291 files against 46 real
+  ones" corrected to 90, the number the same artifact's own `skip_reasons`
+  reports.
+- **`lift-module-header:166` — a rule described more strictly than it
+  behaves.** The `nested-comment-hazard` glossary said "unbalanced"; the rule
+  fires on any nested token, which the author's own comment says is
+  deliberate. The prose was wrong, not the code.
+- **`lift-module-header:1155` — a gate whose input was constant.** `--file`
+  mode hardcoded `errors = []`, so a read failure produced a skip `--gate`
+  could never see. Now `--file <nonexistent> --gate` exits 1 (was 0);
+  mutation-proved.
+- **`lift-module-header` — the two unfixtured guards.** `empty-body` and
+  `code-in-body` now have positive controls; self-test 87 → 97 checks, 9 → 11
+  fixtures. `empty-body`'s mutant flips by crashing with the exact
+  `IndexError` at `plan_file:475 first = body[0]` that the guard exists to
+  prevent.
+
+### Still open
+
+The remaining ~22 must-fixes, chiefly: `check-insider-density`'s `EW-` /
+ELECTROWEAK collision and the external-paper `bucket_code` matches (both
+produce wholly-false rows), the sentence-splitter defect downstream of the
+`lei_lib` blank-line bug, and the six `check-module-header` rules the verifier
+found surviving mutation untouched (`template_literal_ok`, `title_is_module_path`,
+the `untitled` branch, `PROVENANCE_RE`, and the whole `crosscheck()` function,
+which is never called from `self_test()`).
