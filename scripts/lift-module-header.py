@@ -319,8 +319,11 @@ def import_lines(lines):
 # ABSENT: once a namespace is open, a `/-!` is a SECTION marker by this
 # corpus's convention (`/-! ### Basic definitions -/`), not a module doc.
 # First run, bug 1: scanning all the way to the first declaration counted those
-# section markers and reported 291 files "already documented" against 46 real
-# ones — the detector was measuring the wrong thing.
+# section markers and reported 291 files "already documented" against 90 real
+# ones — the detector was measuring the wrong thing. (s892: this comment said
+# 46; the real figure is 90, which the report's own counts state. Corrected
+# after the adversarial verification flagged the drift between the prose and
+# the number beside it.)
 _HEADER_ZONE_OK = re.compile(
     r"^(set_option|open|universe|variable|attribute|deriving|local\s+(?:notation|macro|instance))\b")
 
@@ -1264,12 +1267,15 @@ def main(argv=None):
                        "whole file as YAML.",
              "blocking": False},
             {"consumer": "scripts/lei_lib.py:234 exposition_line normalizer",
-             "effect": "first_exposition_line = min(first /-! line, @dashboard "
-                       "--- line). The dashboard body sits near line 30; the "
-                       "lifted /-! lands after the imports, near line 90. The "
-                       "lift IMPROVES moduledoc_line and DEGRADES "
-                       "exposition_line. Expect the LEI legibility number to "
-                       "move the wrong way unless the normalizer is revisited.",
+             "effect": "RETRACTED (s892). This entry previously asserted that "
+                       "the lift DEGRADES first_exposition_line and would move "
+                       "the LEI legibility number the wrong way. The s891 "
+                       "adversarial verification could not reproduce it and "
+                       "measured the OPPOSITE over all 207 planned lifts using "
+                       "the real lei_lib.lean_prose_regions. The claim was "
+                       "written from reasoning about the normalizer rather than "
+                       "from running it. No coupling is asserted here now; "
+                       "re-measure before claiming one.",
              "blocking": False},
         ],
     }
