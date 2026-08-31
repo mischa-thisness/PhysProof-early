@@ -817,6 +817,43 @@ end Fixture
 
     # (f) NEGATIVE — the `@dashboard` `-/` shares its line with prose, so the
     #     body boundary is ambiguous.
+    # s892 (verification must-fix): `empty-body` and `code-in-body` had NO
+    # fixture, and the verifier proved it — replacing either guard with
+    # `if False:` left the self-test at PASS 87/87 exit 0. `code-in-body`
+    # additionally fires 0 times on today's corpus, so nothing else would have
+    # caught a regression either. Both now have a positive control.
+    "j_empty_body.lean": '''/- @dashboard
+id: empty_body
+label: Separator With No Body
+phase: 1
+difficulty: easy
+desc: The --- is present and nothing follows it
+---
+
+-/
+
+import Mathlib.Logic.Basic
+
+theorem j_thm : True := trivial
+''',
+
+    "k_code_in_body.lean": '''/- @dashboard
+id: code_in_body
+label: Code Smuggled Into The Body
+phase: 1
+difficulty: easy
+desc: A real declaration sits below the separator
+---
+# Body With Code
+
+theorem smuggled : True := trivial
+-/
+
+import Mathlib.Logic.Basic
+
+theorem k_thm : True := trivial
+''',
+
     "f_closer_inline.lean": '''/- @dashboard
 id: closer_inline
 label: Closer Shares Its Line
@@ -917,6 +954,8 @@ EXPECT = {
     "g_no_heading.lean": ("lift", None),
     "h_nested_block.lean": ("skip", "nested-comment-hazard"),
     "i_quoted_import.lean": ("lift", None),
+    "j_empty_body.lean": ("skip", "empty-body"),
+    "k_code_in_body.lean": ("skip", "code-in-body"),
 }
 
 
