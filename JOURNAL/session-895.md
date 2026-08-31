@@ -16,11 +16,13 @@ picked up in order to split.
 **Outcome:** 16 commits, seven new Lean modules. road-003 U4b is split into three
 sub-units and **(i) is landed** — the rectangular loop geometry U4b was priced
 as needing and no module supplied. On top of it: the first fully-constructed
-`W : ℕ → ℕ → ℝ` in the tree, and then **all four obligations of sub-unit
-(ii)'s positivity route** — the normalizer removed, `g(0) = 0` upgraded from
-one hand-picked plaquette to the whole odd-traversal family, `g′ > 0` proved as
-a value, and `g′` proved to *be* the derivative. What is left between here and
-`expectation_pos` is bookkeeping, not mathematics. **0 errors across 8722 build jobs, all linting checks passed.** Off the Lean road: the
+`W : ℕ → ℕ → ℝ` in the tree, and then **sub-unit (ii) as well** — the
+normalizer removed, `g(0) = 0` upgraded from one hand-picked plaquette to the
+whole odd-traversal family, `g′ > 0` proved as a value, `g′` proved to *be* the
+derivative, and finally `plaqExpectation_pos`: the expectation is strictly
+positive for every `β > 0`. That is the `expectation_pos` s888 refuted at
+`β = 0` and priced as multi-session. Only sub-unit (iii) remains, and it is a
+design question about a published type rather than a proof. **0 errors across 8722 build jobs, all linting checks passed.** Off the Lean road: the
 `<`-in-math class is closed with a written rule and the live render-failure set
 is now empty; The GUT Ladder tour is authored 8 of 8; the overdue
 `pexp-889-02` is measured and retired.
@@ -465,11 +467,11 @@ provably false there. The control and the theorem share no proof. And the
 anchor's simplicity is established twice over — from the theorem, and by
 kernel evaluation over all eighteen links of the 2-D side-3 lattice.
 
-## The positivity route, closed
+## The positivity route, closed — and U4b-ii landed
 
 After the geometry was fully characterised the session kept going down the
-road, and sub-unit (ii)'s **mathematics** is now done. The single-plaquette
-route has four obligations. All four landed today.
+road, and **sub-unit (ii) is landed**. The single-plaquette route has four
+analytic obligations plus a bookkeeping step. All five landed today.
 
 **1. The normalizer, removed** — `GibbsDensityIntegral.lean`.
 
@@ -512,12 +514,31 @@ compactness of the configuration space pays *directly* rather than through a
 chain. `strictMono_of_deriv_pos` then gives `g(β) > 0` for every `β > 0`, and
 `haarMoment_rectangle_pos` / `_dual` join all four on the rectangle family.
 
-**What this is not.** It is not `expectation_pos`. What stands between is
-**bookkeeping rather than mathematics**: identifying the Wilson–Gibbs
-expectation with `g/Z̃` at a single-plaquette action, where `S = 1 − f` so the
-`exp(−β)` factor cancels and the sign reduction applies. That, plus sub-unit
-(iii)'s design question — `WilsonLoopExpectation` as written cannot express a
-`β > 0` restriction at all — is the whole remaining unit.
+**5. And then the bookkeeping** — `PlaquettePositivity.lean`. Two identities:
+`wilsonGibbsAction_singleton` (for a *one*-plaquette family the action is
+exactly `S = 1 − f`) and `plaqIntegrand_eq` (so `exp(−βS) = exp(−β)·exp(βf)`,
+and the constant factors out of the integral). After that
+`gibbs_expectation_pos_iff` turns positivity of the expectation into positivity
+of the Haar moment.
+
+**`plaqExpectation_pos` — `0 < plaqExpectation {p} β p` for every `β > 0`.**
+
+This is the `expectation_pos` s888 priced as "β > 0 plus a real positivity
+argument, multi-session". `su2_anchor_zero_at_haar_positive_beyond` states the
+whole arc in one theorem: the **same** anchor plaquette against the **same**
+constructed measure is exactly `0` at `β = 0` and strictly positive for every
+`β > 0`. s888 proved the left half and called it a refutation of
+`expectation_pos` — it was, of the version that quantifies over all `β`. This
+is what survives, and the `β > 0` in it is *forced by the theorem that refuted
+the naive form* rather than chosen to make an argument work.
+
+**road-003 U4b-ii is LANDED.** `road.py next` points at U4b-iii.
+
+**What this is still not.** An instance of `WilsonLoopExpectation`. That
+structure as written **cannot express** a `β > 0` restriction at all — exactly
+why s888 called every existing instance spec-level data — so deciding where `β`
+lives in it is a change to a published type, and therefore a proposal rather
+than an edit. That is sub-unit (iii), and it is the only thing left.
 
 ## Sorry status changes
 
@@ -527,12 +548,14 @@ guards between them.
 
 ## Session audit
 
-- **Build:** clean, 0 errors in **11382** declarations with 6 linters (+86
-  over s894's 11296), 8722 jobs, all linting checks passed.
-- **New Lean modules:** 6 — `LatticeRectangle`, `RectangleExpectation`,
+- **Build:** clean, 0 errors in **11388** declarations with 6 linters (+92
+  over s894's 11296), 8723 jobs, all linting checks passed.
+- **New Lean modules:** 7 — `LatticeRectangle`, `RectangleExpectation`,
   `RectangleHaarPoint`, `GibbsDensityIntegral`, `LoopObservableNondegenerate`,
-  `HaarMomentDerivative`.
-- **Guards:** 71 `assert_no_sorry` / `assert_pure_kernel` across the six.
+  `HaarMomentDerivative`, `PlaquettePositivity`.
+- **Guards:** 80 `assert_no_sorry` / `assert_pure_kernel` across the seven.
+- **Road:** road-003 U4b split into i/ii/iii; **(i) and (ii) both landed**;
+  `road.py next` points at (iii).
 - **Mutants run:** 5. Caught: 5. Plus two witness-based controls
   (`not_isWalk_unreversedRectangle`, `not_hits_le_one_wrapped`) which share no
   proof with the theorems they guard.
