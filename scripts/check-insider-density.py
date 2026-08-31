@@ -78,22 +78,57 @@ BASE_PATTERNS: Dict[str, "re.Pattern[str]"] = dict(L.INSIDER_PATTERNS)
 
 # A6 names two families lei_lib does not carry. Both are declared narrowly on
 # purpose; the false negatives are named in `not_measured`.
+# A CURATED exact-match list, for the same reason `PROJECT_ACRONYMS` below is
+# one: "an internal bucket code" is defined by MEMBERSHIP IN THIS PROJECT'S
+# NAMESPACE, and a regex over the namespace's *shape* cannot express that. Every
+# shape the regex admitted that this project does not own was a false positive
+# waiting to happen, and three of them fired.
+#
+# s894 (verification must-fix, the external-paper collision). The shape pattern
+# `[A-D](?:\d|1\d|20)[a-cx]` flagged `D1a`/`D2a` in
+# PhysProof/Foundations/Cognition/CommonModel.lean:200 — the Common Model of
+# Cognition's OWN assumption labels, quoted from Steine-Hanson, Koh & Stocco
+# (2018) and glossed in place. They are not PhysProof bucket codes, they are
+# foreign literature, and they were the ONLY two ids on that line, so the
+# `over_one_id` row was 100% false.
+#
+# MEASURED BOTH DIRECTIONS before narrowing (s894, whole tree —
+# PhysProof/ docs/ scripts/ dashboard/src/ META/ Papers/):
+#   * 15 distinct shape-matching tokens exist. NINE of them (C1a C1b C1c C2a
+#     C2b C3a C3b C4a C4b) are `detect-unfalsifiable-prediction.py`'s own
+#     finding-class codes — a different namespace in a different script.
+#     `D5x` and `A12b` occur nowhere but inside this file's own comment.
+#     `D1a`/`D2a` are the foreign labels above.
+#   * The only tokens that are live PhysProof referents are D3a and D3b, the
+#     two honest-count buckets of prop-2026-08-26-001 (PROTOCOLS.md:22-23).
+#   * In the GOVERNED surfaces the shape pattern produced exactly three rows:
+#     two true (dashboard/src/html/client-app.js:5312-5313, reader-facing
+#     honest-count copy) and one false (CommonModel.lean:200).
+# So the curated list is the whole true-positive population, and it removes the
+# whole false one. Cost: a bucket code coined after this line is invisible
+# until added here — the same trade `PROJECT_ACRONYMS` already makes, disclosed
+# in `not_measured`.
+#
+# Retained as regression pins, not as live logic: bare `A1`-`A4` are the
+# AWARENESS conditions, `C1` is a smoothness class, `D3` a dimension label, and
+# `C27a` is the Moser-spindle constant in the dashboard's phase copy
+# (first-run bug #11). Curation excludes all of them a second way; the b1/b3
+# controls below now pin that the list stays narrower than the old shape.
+BUCKET_CODES = ("D3a", "D3b")
+
 EXTRA_PATTERNS: Dict[str, "re.Pattern[str]"] = {
-    # Internal bucket codes: D3a, D3b, D5x, A12b — the reform/LEI package
-    # namespace, which runs A..D. A TRAILING LOWERCASE LETTER IS REQUIRED and
-    # the leading letter is restricted to A-D. Bare `A1`, `C1`, `D3` are NOT
-    # matched: `A1`-`A4` are the AWARENESS conditions, `C1` is a smoothness
-    # class, `D3` a dimension label. Deliberate false negative.
     # First-run bug #8: `\b[A-Z]\d{1,2}[a-z]\b` fired inside the base64 of an
     # embedded data: URI (`+A2o/`, `/D5x+`, `F9l`, `T6y`), so the lookarounds
-    # exclude the base64 alphabet as well as word characters.
-    # First-run bug #11: it also fired on `C27a`, the Moser-spindle constant
-    # named in the dashboard's phase copy. The bucket namespace actually runs
-    # A1-A16 / D1-D6 with suffixes a, b, c, x — so the number is capped at 20
-    # and the suffix restricted, which excludes C27a and every other
-    # two-digit mathematical constant.
+    # exclude the base64 alphabet as well as word characters. Those lookarounds
+    # are KEPT and are reachable (s894, measured): `is_display_text`'s
+    # `_BLOB_RE` rejects a whole `data:` URI and any 40+ run before the pattern
+    # is consulted, but a SHORT base64 fragment in ordinary prose
+    # ("a fragment +D3a+ of the icon payload") passes that filter and reaches
+    # here. That, not a data: URI, is what the b4 control must carry — see the
+    # note on the b4 fixture in `self_test`.
     "bucket_code": re.compile(
-        r"(?<![A-Za-z0-9/+=])[A-D](?:\d|1\d|20)[a-cx](?![A-Za-z0-9/+=])"),
+        r"(?<![A-Za-z0-9/+=])(?:%s)(?![A-Za-z0-9/+=])"
+        % "|".join(re.escape(c) for c in BUCKET_CODES)),
     # Dotted/dashed package labels: LEI-A, LEI-B, EW-13, D1-D6 when hyphenated.
     # s893 (verification must-fix): `EW` was in the alphanumeric alternation and
     # collided with ELECTROWEAK, the most common physics abbreviation in the
@@ -973,7 +1008,10 @@ def run(root: Path = ROOT) -> Dict:
          "verdict": "CORRECTED — 2 real (client-app.js:5312-5313, the "
                     "honest-count bucket copy). The third raw match, D5x at "
                     "line 5993, is a fragment of the base64 in an embedded "
-                    "data: URI."},
+                    "data: URI. s894: `D5x` is not a live project referent at "
+                    "all — it occurs nowhere but this script's own comment — "
+                    "and the curated BUCKET_CODES list now excludes it by "
+                    "construction as well as by lookaround."},
         {"claim": "the road files top the density table",
          "measured": [w["file"] for w in worst[:8]],
          "unit": "top 8 by tokens per 1000 words of all Lean prose",
@@ -1034,10 +1072,18 @@ def run(root: Path = ROOT) -> Dict:
             "generic undefined-acronym detection is NOT attempted; only the "
             "curated PROJECT_ACRONYMS list is flagged, so acronyms outside it "
             "(SU(5), CODATA, PDG, GW150914) are false negatives by design",
-            "bare bucket codes (A14, D3, C1) are not matched — the pattern "
-            "requires a lowercase suffix and a number <= 20, because A1-A4 are "
-            "the AWARENESS conditions, C1 is a smoothness class and C27a is a "
-            "Moser-spindle constant",
+            "bucket codes are a CURATED exact-match list (BUCKET_CODES), not a "
+            "shape pattern, for the same reason PROJECT_ACRONYMS is: an "
+            "*internal* bucket code is defined by membership in this project's "
+            "namespace, which no regex over its shape can express. So bare "
+            "codes (A14, D3, C1) are false negatives by design, AND a bucket "
+            "code coined after s894 is invisible until added to the list",
+            "s894, measured: the previous shape pattern collided with foreign "
+            "literature — `D1a`/`D2a` at CommonModel.lean:200 are the Common "
+            "Model of Cognition's own assumption labels quoted from "
+            "Steine-Hanson, Koh & Stocco (2018), and were the only two ids on "
+            "that line, so the row was wholly false. Curation removed exactly "
+            "that one row (1153 -> 1152) and kept both true rows",
             "acronym violations are a judgement call the rest of the report is "
             "not: `by_driver` splits them out so the headline can be read "
             "without them (acronym_only / mixed / hard_id_only)",
@@ -1425,10 +1471,33 @@ def self_test() -> int:
                       "theorem t : True := trivial\n", "fx/b3.lean")
     check(b3["violations"] == [],
           "NEG b3.lean: the mathematical constant C27a must not read as a bucket code")
-    b4 = analyze_js("const S = 'data:image/png;base64,IEt4Hj+A2o/+D/8P/wT/wABGwpkTMR37p6vD5x+jcq';",
+    # s894 (verification must-fix #5, and a correction to the remedy it
+    # prescribed). The old b4 fixture was `const S = 'data:image/png;base64,…'`
+    # with NO space, so `is_display_text`'s `" " not in s` guard rejected it and
+    # `token_report` was never called: stripping the lookarounds left the
+    # self-test at PASS 66/66 exit 0, and left the LIVE corpus at 1153 rows
+    # unchanged. The verification's prescribed repair — "embed the data: URI in
+    # a spaced string" — does NOT fix it either: `_BLOB_RE` matches
+    # `data:[a-z]+/` and any 40+ non-space run independently of spacing, so a
+    # spaced data: URI is rejected at the same guard. Measured s894: the branch
+    # is reachable only by a SHORT base64 fragment inside ordinary prose, which
+    # clears `_BLOB_RE` and reaches the pattern. That is what this now carries.
+    b4 = analyze_js("const S = 'a fragment +D3a+ of the icon payload rides in this label';",
                     "fx/b4.js")
     check(b4["violations"] == [],
-          "NEG b4.js: base64 inside a data: URI must not produce bucket codes")
+          "NEG b4.js: a base64-adjacent +D3a+ fragment must not read as a bucket code")
+    # s894: the external-literature collision the shape pattern produced. Shaped
+    # on the live false positive at CommonModel.lean:200 — the Common Model of
+    # Cognition's own assumption labels, quoted and glossed in place. Under the
+    # curated `BUCKET_CODES` list they are not project bucket codes at all.
+    b5 = analyze_lean(
+        "/-- The five modules of the Common Model of Cognition.\n\n"
+        "    The consensus statement allows several perception and motor modules\n"
+        "    (assumptions D1a, D2a: \"there can be many different such modules\"). -/\n"
+        "theorem t : True := trivial\n", "fx/b5.lean")
+    check(b5["violations"] == [],
+          "NEG b5.lean: a foreign paper's assumption labels (D1a, D2a) are not "
+          "PhysProof bucket codes")
 
     # ---- Segmentation agrees with lei_lib on real files -------------------
     reals = sorted(glob.glob(str(ROOT / "PhysProof" / "**" / "*.lean"),
