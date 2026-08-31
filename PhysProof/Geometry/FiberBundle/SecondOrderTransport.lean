@@ -311,6 +311,87 @@ theorem dysonSecond_eq_rev_const [NormedStarGroup 𝔸] (a : 𝔸) (T : ℝ) :
   rw [hzero] at h
   exact sub_eq_zero.mp h
 
+/-! ## The exact cancellation
+
+The forward and reversed Dyson terms have an exact *sum* as well as an
+exact difference, and it is the sum that makes the four-edge second-order
+cancellation work:
+
+    dysonSecond A T + dysonSecondRev A T = (∫₀ᵀ A)²
+
+— the product rule, integrated. Because a rectangle traverses each
+coefficient family once forwards and once backwards, the four second-order
+edge terms add up to `(∫A₁)² + (∫A₂)²`, and those are exactly the two
+squares the cross-term expansion subtracts (`crossSum_decomp` below). What
+survives is a commutator. -/
+
+/-- **The exact sum: forward plus reversed is the square of the primitive.**
+
+`d/dt (P t)² = A(t)·P(t) + P(t)·A(t)` with `P t = ∫₀ᵗ A` — the
+non-commutative product rule, which keeps both orders — and integrating
+that over `[0,T]` gives `P(T)² − P(0)² = (∫₀ᵀ A)²`. -/
+theorem dysonSecond_add_rev {A : ℝ → 𝔸} (hA : Continuous A) (T : ℝ) :
+    dysonSecond A T + dysonSecondRev A T
+      = (∫ t in (0 : ℝ)..T, A t) * (∫ t in (0 : ℝ)..T, A t) := by
+  set P : ℝ → 𝔸 := fun s => ∫ u in (0 : ℝ)..s, A u with hP
+  have hPderiv : ∀ t : ℝ, HasDerivAt P (A t) t := by
+    intro t
+    exact intervalIntegral.integral_hasDerivAt_right
+      (hA.intervalIntegrable 0 t) (hA.stronglyMeasurableAtFilter _ _)
+      hA.continuousAt
+  have hPcont : Continuous P :=
+    intervalIntegral.continuous_primitive
+      (fun a b => (hA.intervalIntegrable a b)) 0
+  have hsq : ∀ t : ℝ, HasDerivAt (fun s => P s * P s) (A t * P t + P t * A t) t := by
+    intro t
+    simpa using (hPderiv t).mul (hPderiv t)
+  have hint : IntervalIntegrable (fun t => A t * P t + P t * A t) volume 0 T :=
+    ((hA.mul hPcont).add (hPcont.mul hA)).intervalIntegrable 0 T
+  have hftc : (∫ t in (0 : ℝ)..T, (A t * P t + P t * A t))
+      = P T * P T - P 0 * P 0 :=
+    intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hsq t) hint
+  have hP0 : P 0 = 0 := by rw [hP]; simp
+  have hsplit : (∫ t in (0 : ℝ)..T, (A t * P t + P t * A t))
+      = dysonSecond A T + dysonSecondRev A T := by
+    rw [dysonSecond, dysonSecondRev]
+    exact intervalIntegral.integral_add
+      ((hA.mul hPcont).intervalIntegrable 0 T)
+      ((hPcont.mul hA).intervalIntegrable 0 T)
+  rw [← hsplit, hftc, hP0, mul_zero, sub_zero]
+
+/-- **The cross-term decomposition** — a pure ring identity, and the reason
+the four-edge cancellation happens at all.
+
+The four edges of the composite `star(gl)·star(gt)·gr·gb` contribute
+first-order terms `L, U, R, B` in that order, so the second-order model's
+cross part is the ordered pairs sum `LU + LR + LB + UR + UB + RB`. Writing
+`λ = L + R` and `μ = U + B` — each a *transverse difference*, which s877
+bounds by `O(S·T)` rather than by a side length — the sum decomposes as
+
+    ⁅R,B⁆ − R² − B² + ⁅μ,R⁆ + λμ + λR + μB
+
+The first three terms are the content: `⁅R,B⁆` is the commutator (with
+`R ≈ −T•A₂` and `B ≈ −S•A₁` it is `S·T·⁅A₂,A₁⁆`), and `−R² − B²` is exactly
+what `dysonSecond_add_rev` supplies with the opposite sign. The last four
+each carry a transverse difference and are therefore third order. -/
+theorem crossSum_decomp (L U R B : 𝔸) :
+    L * U + L * R + L * B + U * R + U * B + R * B
+      = ⁅R, B⁆ - R * R - B * B
+        + ⁅U + B, R⁆ + (L + R) * (U + B) + (L + R) * R + (U + B) * B := by
+  simp only [Ring.lie_def]
+  noncomm_ring
+
+/-- **The mechanism in one statement.** With the four second-order edge
+terms supplied by `dysonSecond_add_rev` as `R² + B²`, the cross sum's own
+`−R² − B²` cancels them exactly and what is left is the commutator plus the
+four transverse-difference terms. Stated as a ring identity so the
+cancellation is checked rather than described. -/
+theorem secondOrder_model_collapses (L U R B : 𝔸) :
+    (R * R + B * B) + (L * U + L * R + L * B + U * R + U * B + R * B)
+      = ⁅R, B⁆
+        + (⁅U + B, R⁆ + (L + R) * (U + B) + (L + R) * R + (U + B) * B) := by
+  rw [crossSum_decomp]; abel
+
 -- Type-check verification (Core Principle 6)
 #check @dysonSecond
 #check @dysonSecond_const
@@ -320,6 +401,9 @@ theorem dysonSecond_eq_rev_const [NormedStarGroup 𝔸] (a : 𝔸) (T : ℝ) :
 #check @star_dysonSecond
 #check @norm_star_transport_sub_second_order_le
 #check @dysonSecond_sub_rev
+#check @dysonSecond_add_rev
+#check @crossSum_decomp
+#check @secondOrder_model_collapses
 
 -- Inline probe (Core Principle 6): at the zero window the Dyson term
 -- vanishes, so the second-order statement degenerates to `‖1 − 1‖ ≤ 0`.
@@ -339,6 +423,9 @@ assert_no_sorry star_dysonSecond
 assert_no_sorry norm_star_transport_sub_second_order_le
 assert_no_sorry dysonSecond_sub_rev
 assert_no_sorry dysonSecond_eq_rev_const
+assert_no_sorry dysonSecond_add_rev
+assert_no_sorry crossSum_decomp
+assert_no_sorry secondOrder_model_collapses
 end PhysProof.UnitaryBundleLift
 -- ============================================================
 
@@ -352,5 +439,8 @@ assert_pure_kernel star_dysonSecond
 assert_pure_kernel norm_star_transport_sub_second_order_le
 assert_pure_kernel dysonSecond_sub_rev
 assert_pure_kernel dysonSecond_eq_rev_const
+assert_pure_kernel dysonSecond_add_rev
+assert_pure_kernel crossSum_decomp
+assert_pure_kernel secondOrder_model_collapses
 end PhysProof.UnitaryBundleLift
 -- ============================================================

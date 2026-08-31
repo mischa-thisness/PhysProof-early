@@ -155,6 +155,14 @@
           "notes": "Appended to SecondOrderTransport.lean. dysonSecondRev + star_dysonSecond (the two sign flips from star(A t) = -A t cancel and leave the factors exchanged) + norm_star_transport_sub_second_order_le (same bound as the forward one, star being an isometry) + dysonSecond_sub_rev (= INT_0^T [A t, INT_0^t A]) + dysonSecond_eq_rev_const (the degenerate check: constant coefficient, bracket identically zero, so the field strength's [A1,A2] comes from two DIFFERENT components, never from one edge with itself). 5 theorems, 0 sorry, all assert_pure_kernel."
         },
         {
+          "id": "U6b-iv-exact-cancellation",
+          "what": "The four-edge second-order cancellation, as exact identities rather than estimates. dysonSecond A T + dysonSecondRev A T = (INT_0^T A)^2 (the non-commutative product rule, integrated) supplies exactly the two squares that the cross-term expansion subtracts, and what survives is a commutator.",
+          "verify": "lake build; assert_pure_kernel; the collapse stated as a RING IDENTITY (secondOrder_model_collapses) so the cancellation is checked rather than described",
+          "status": "landed",
+          "landed_session": 897,
+          "notes": "Appended to SecondOrderTransport.lean. dysonSecond_add_rev: d/dt (INT_0^t A)^2 = A(t)P(t) + P(t)A(t) -- the product rule keeps BOTH orders, which is precisely why forward + reversed is the exact square; integrating gives P(T)^2. crossSum_decomp: the ordered pairs sum over the composite's four edges (L,U,R,B) equals [R,B] - R^2 - B^2 + [U+B,R] + (L+R)(U+B) + (L+R)R + (U+B)B, where lambda = L+R and mu = U+B are TRANSVERSE DIFFERENCES that s877 bounds by O(S*T) rather than by a side, so the last four terms are third order. secondOrder_model_collapses puts the two together: (R^2+B^2) + crossSum = [R,B] + (third-order terms). With R ~ -T*A2 and B ~ -S*A1 that bracket is S*T*[A2,A1] = -S*T*[A1,A2], the commutator half of F. 3 theorems, 0 sorry, all assert_pure_kernel. What remains for U6b-general-c1 is purely analytic: instantiate at the four PlanarConnectionC1 edges and bound the four transverse-difference terms, with U4's firstOrderTerm_extraction supplying the derivative half."
+        },
+        {
           "id": "U6b-general-c1",
           "what": "The identification for a GENERAL C1 planar connection — the road's actual target claim, where F carries its derivative half. Stated in-tree as def GeneralC1Identification (HolonomyIdentification.lean §7): no proof, no sorry, the s888 idiom. Route: U6b-i's second-order edge expansion + U3's exact four-factor expansion + U4's derivative extraction.",
           "verify": "assert_pure_kernel on a theorem whose statement is GeneralC1Identification instantiated; the sinShear witness (derivative half nonzero, commutator half identically zero) instantiates it non-vacuously",
