@@ -1,0 +1,79 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 897: two squares cancel, a commutator survives">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (24, 30, 396, 16, "Session 897 - two squares cancel, a commutator survives")
+  (24, 46, 402, 10, "road-002 U6b-ii/iii/iv   D(A,T) + Drev(A,T) = (INT_0^T A)^2   exactly")
+  (748, 26, 110, 10, "PROVED . PURE KERNEL")
+  (36, 76, 130, 10, "one edge, both ways")
+  (36, 104, 200, 12, "forward   A(t) . P(t)")
+  (36, 126, 200, 12, "reverse   P(t) . A(t)")
+  (36, 156, 190, 11, "sum = (INT A)^2   exact")
+  (36, 176, 200, 11, "difference = INT [A, P]")
+  (36, 196, 180, 9, "product rule keeps both")
+  (300, 76, 150, 10, "four edges of a cell")
+  (352, 140, 31, 11, "S x T")
+  (330, 190, 130, 9, "L, U reversed . R, B forward")
+  (560, 76, 160, 10, "the collapse, as a ring identity")
+  (560, 106, 260, 11, "(R2 + B2)  +  cross(L,U,R,B)")
+  (560, 132, 190, 13, "= [R, B]  +  o(S.T)")
+  (560, 158, 250, 9, "the two squares vanish on the nose")
+  (560, 178, 250, 9, "leftovers each carry a transverse difference")
+  (40, 214, 545, 11, "going one way and back cancels exactly; what is left is the failure of two turns to commute")
+  (40, 250, 500, 11, "R = -T.A2, B = -S.A1  gives  [R,B] = -S.T.[A1,A2]     the commutator half of F")
+  (40, 268, 288, 9, "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean")
+  (40, 295, 330, 9, "session 897 . road-002 at 10/11 . 14 declarations . 0 sorry")
+-->
+<defs>
+  <marker id="fw" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6 z" fill="#6fb3ff"/>
+  </marker>
+  <marker id="rv" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6 z" fill="#e0b97b"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="900" height="300" fill="#0a0f16"/>
+
+<text x="24" y="30" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#dce8f5">Session 897 — two squares cancel, a commutator survives</text>
+<text x="24" y="46" font-family="monospace" font-size="10" fill="#7f95ab">road-002 U6b-ii/iii/iv   D(A,T) + D_rev(A,T) = (∫₀ᵀ A)²   exactly</text>
+<rect x="740" y="15" width="126" height="15" rx="7" fill="none" stroke="#4fbf87" stroke-width="1"/>
+<text x="748" y="26" font-family="monospace" font-size="10" fill="#8fe3b0">PROVED · PURE KERNEL</text>
+
+<!-- left: one edge, both ways -->
+<text x="36" y="76" font-family="monospace" font-size="10" fill="#7f95ab">one edge, both ways</text>
+<line x1="36" y1="90" x2="230" y2="90" stroke="#6fb3ff" stroke-width="1.6" marker-end="url(#fw)"/>
+<text x="36" y="104" font-family="monospace" font-size="12" fill="#cfe2f5">forward   A(t)·P(t)</text>
+<line x1="230" y1="140" x2="36" y2="140" stroke="#e0b97b" stroke-width="1.6" marker-end="url(#rv)"/>
+<text x="36" y="126" font-family="monospace" font-size="12" fill="#e6d3ae">reverse   P(t)·A(t)</text>
+<text x="36" y="156" font-family="monospace" font-size="11" fill="#8fe3b0">sum = (∫A)²   exact</text>
+<text x="36" y="176" font-family="monospace" font-size="11" fill="#8fe3b0">difference = ∫ ⁅A, P⁆</text>
+<text x="36" y="196" font-family="monospace" font-size="9" fill="#6b7f93">product rule keeps both</text>
+
+<!-- middle: the cell with two reversed edges -->
+<text x="300" y="76" font-family="monospace" font-size="10" fill="#7f95ab">four edges of a cell</text>
+<rect x="330" y="96" width="140" height="80" fill="#12202e" stroke="#2b4a68"/>
+<line x1="330" y1="176" x2="465" y2="176" stroke="#6fb3ff" stroke-width="1.8" marker-end="url(#fw)"/>
+<line x1="470" y1="176" x2="470" y2="101" stroke="#6fb3ff" stroke-width="1.8" marker-end="url(#fw)"/>
+<line x1="470" y1="96" x2="335" y2="96" stroke="#e0b97b" stroke-width="1.8" marker-end="url(#rv)"/>
+<line x1="330" y1="96" x2="330" y2="171" stroke="#e0b97b" stroke-width="1.8" marker-end="url(#rv)"/>
+<text x="352" y="140" font-family="monospace" font-size="11" fill="#a5b6c7">S × T</text>
+<text x="330" y="190" font-family="monospace" font-size="9" fill="#6b7f93">L, U reversed · R, B forward</text>
+
+<!-- right: the collapse -->
+<text x="560" y="76" font-family="monospace" font-size="10" fill="#7f95ab">the collapse, as a ring identity</text>
+<text x="560" y="106" font-family="monospace" font-size="11" fill="#cfe2f5">(R² + B²)  +  cross(L,U,R,B)</text>
+<line x1="560" y1="114" x2="640" y2="114" stroke="#e07b7b" stroke-width="1.4" opacity="0.9">
+  <animate attributeName="opacity" values="0;0.9;0.9" dur="4s" fill="freeze"/>
+</line>
+<text x="560" y="132" font-family="monospace" font-size="13" fill="#8fe3b0">= ⁅R, B⁆  +  o(S·T)</text>
+<text x="560" y="158" font-family="monospace" font-size="9" fill="#6b7f93">the two squares vanish on the nose</text>
+<text x="560" y="178" font-family="monospace" font-size="9" fill="#6b7f93">leftovers each carry a transverse difference</text>
+
+<!-- principle caption -->
+<text x="40" y="214" font-family="Georgia,serif" font-size="11" fill="#9fb6cc">going one way and back cancels exactly; what is left is the failure of two turns to commute</text>
+
+<!-- metrics footer -->
+<line x1="40" y1="234" x2="860" y2="234" stroke="#1b2b3c" stroke-width="1"/>
+<text x="40" y="250" font-family="monospace" font-size="11" fill="#a5b6c7">R = −T•A₂, B = −S•A₁  gives  ⁅R,B⁆ = −S·T·⁅A₁,A₂⁆     the commutator half of F</text>
+<text x="40" y="268" font-family="monospace" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean" data-lean-line="200">PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean ↗</text>
+
+<text x="40" y="295" font-family="monospace" font-style="italic" font-size="9" fill="#5d7086">session 897 · road-002 at 10/11 · 14 declarations · 0 sorry</text>
+</svg>
