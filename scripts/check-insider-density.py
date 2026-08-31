@@ -1497,6 +1497,51 @@ def self_test() -> int:
           "stays inside the first sentence (the live StonesTheorem.lean:1574 "
           "finding, which a naive terminator rule silently deletes)")
 
+    # ---- s894: three rules the verification proved were decoration ---------
+    # Each was confirmed still uncovered by mutation before writing the control.
+
+    # EXPANSIONS (:153) — `EXPANSIONS = {}` left the self-test at PASS, because
+    # both existing acronym fixtures clear through `_expanded_nearby`'s
+    # PARENTHETICAL branches instead. So first-run bug #6's fix (GUP is the
+    # Grand Unified Proof pillar here, not the generalized uncertainty
+    # principle) had no cover at all. This fixture expands in PROSE, with no
+    # parenthetical anywhere, so route 1 is the only one that can clear it.
+    e1 = analyze_lean(
+        "/-- The grand unified proof pillar tracks GUP across the tree. -/\n"
+        "theorem t : True := trivial\n", "fx/e1.lean")
+    check(e1["violations"] == [],
+          "NEG e1.lean: an acronym expanded in PROSE in the same block clears "
+          "via the EXPANSIONS table — the parenthetical branches cannot reach "
+          "this shape, so this is the table's only cover")
+
+    # is_reader_prose (:605) — `return True` left the self-test at PASS, and
+    # this function sets the DENOMINATOR of the ui_string density the summary
+    # prints. Two strings: one real sentence, one chrome label that clears the
+    # weak `is_display_text` filter but not the strong one. Assert the exact
+    # word count, which is the number the report publishes.
+    pr = analyze_js(
+        "const A = 'Every claim on this page is checked by the Lean kernel itself.';\n"
+        "const B = 'PVM Bridge';\n", "fx/prose.js")
+    check(pr["surfaces"].get("ui_string", {}).get("words") == 12,
+          "CONTROL prose.js: the ui_string density DENOMINATOR counts only "
+          "reader prose — the 12 words of the sentence, not the 2 of the "
+          "`PVM Bridge` chrome label; got %s"
+          % pr["surfaces"].get("ui_string", {}).get("words"))
+
+    # UI_EXCLUDE_RE (:913) — no fixture, because `self_test` never calls
+    # `run()` and so exercises no path selection at all. This asserts the
+    # constant directly, both sides. It does NOT cover run()'s wiring of it;
+    # that gap stays open and is named here rather than papered over.
+    check(bool(UI_EXCLUDE_RE.search("dashboard/src/assets/field-essay.js")),
+          "CONTROL UI_EXCLUDE_RE: a bundled paper under assets/ must be "
+          "excluded (first-run bugs #10/#11 — 11 false 'UI violations')")
+    check(bool(UI_EXCLUDE_RE.search("dashboard/src/html/glossary.js")),
+          "CONTROL UI_EXCLUDE_RE: glossary.js is scanned as a glossary, not as "
+          "a UI-string source, and must be excluded here")
+    check(not UI_EXCLUDE_RE.search("dashboard/src/html/client-app.js"),
+          "CONTROL UI_EXCLUDE_RE (negative side): the SPA itself must NOT be "
+          "excluded — an over-broad pattern would silence the whole surface")
+
     # ---- UI strings -------------------------------------------------------
     j = analyze_js(FX_JS_BAD, "fx/bad.js")
     ui = [v for v in j["violations"] if v["surface"] == "ui_string"]
