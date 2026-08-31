@@ -1,0 +1,77 @@
+{
+  "tool": "lift-module-header.py",
+  "package_item": "A5 (META/lei-package-2026-08-29.md)",
+  "scope": "PhysProof/Does/Not/Exist.lean",
+  "mode": "move",
+  "applied": false,
+  "counts": {
+    "files_seen": 1,
+    "would_lift": 0,
+    "skipped": 1,
+    "invariant_violations": 0,
+    "read_errors": 1,
+    "written": 0
+  },
+  "skip_reasons": {
+    "read-error": 1
+  },
+  "skip_reason_glossary": {
+    "no-dashboard-block": "no `/- @dashboard` opener line",
+    "dashboard-opener-has-trailing-text": "`/- @dashboard` line carries extra text",
+    "no-dashboard-terminator": "`@dashboard` comment never closes at depth 0",
+    "no-imports": "file has no `import` line \u2014 nowhere legal to put a `/-!`",
+    "no-separator-body": "no `---` separator inside the `@dashboard` block",
+    "empty-body": "`---` present but the body is blank",
+    "closer-not-own-line": "the `@dashboard` `-/` shares its line with content",
+    "nested-comment-hazard": "body contains a nested `/-` or `-/` at all, balanced or not (GOTCHAS item 13)",
+    "code-in-body": "body region contains an import or a declaration line",
+    "already-has-module-doc": "a `/-!` already sits in the header zone",
+    "moduledoc-inside-dashboard": "the `@dashboard` body itself opens a `/-!`",
+    "insert-point-inside-dashboard": "insert point would land inside the `@dashboard` block",
+    "insert-point-inside-comment": "insert point would land inside a block comment",
+    "read-error": "file could not be read as UTF-8",
+    "invariant-violation": "a planned edit failed I1/I2/I3 and was refused"
+  },
+  "batches": [],
+  "violations": [],
+  "errors": [
+    "PhysProof/Does/Not/Exist.lean"
+  ],
+  "plan": [
+    {
+      "file": "PhysProof/Does/Not/Exist.lean",
+      "action": "skip",
+      "reason": "read-error",
+      "reason_text": "file could not be read as UTF-8",
+      "detail": "[Errno 2] No such file or directory: '/home/mischa/projects/PhysProof/PhysProof/Does/Not/Exist.lean'"
+    }
+  ],
+  "placement_erratum": "Package A4/A5 says the header goes 'after the imports, before @dashboard'. In this corpus @dashboard precedes the first import in 403 of 405 files, and Lean forbids a command before `import`, so the only legal placement is immediately after the last import. That is what this script does.",
+  "downstream_coupling": [
+    {
+      "consumer": "scripts/sorry-scan.sh:42 DASHBOARD_RE + :58 node['body']",
+      "effect": "the @dashboard prose body is stored as node.body in .sorry-db and rendered by dashboard/src/html/client-app.js (:6978 getNodeExperiments, :12128, :13379 node-inspect). A `move` empties it. BLOCKING for the apply; use --mode mirror, or teach the pipeline to read the /-! block.",
+      "blocking": true
+    },
+    {
+      "consumer": "scripts/enrich-references.py:665 update_lean_file",
+      "effect": "anchors on re.search(r'^import\\s', content, re.M) \u2014 the FIRST import line \u2014 and inserts the REFERENCES block before it. Pattern-match, not line 1. The lift inserts AFTER the last import, so the anchor is untouched.",
+      "blocking": false
+    },
+    {
+      "consumer": "scripts/apply-paper-links.py:123 insert_paper_lines",
+      "effect": "finds dash_start by `ln.strip() == '/- @dashboard'` and dash_end at the first `---` or `-/`, then edits only inside [dash_start, dash_end). Pattern-match, not line 1. The lift keeps both fences, so the anchor is untouched.",
+      "blocking": false
+    },
+    {
+      "consumer": "scripts/dashboard-yaml-lint.sh (sed range to /^---/)",
+      "effect": "the `---` line is deliberately preserved; deleting it would run the sed range to EOF and hand the linter the whole file as YAML.",
+      "blocking": false
+    },
+    {
+      "consumer": "scripts/lei_lib.py:234 exposition_line normalizer",
+      "effect": "RETRACTED (s892). This entry previously asserted that the lift DEGRADES first_exposition_line and would move the LEI legibility number the wrong way. The s891 adversarial verification could not reproduce it and measured the OPPOSITE over all 207 planned lifts using the real lei_lib.lean_prose_regions. The claim was written from reasoning about the normalizer rather than from running it. No coupling is asserted here now; re-measure before claiming one.",
+      "blocking": false
+    }
+  ]
+}

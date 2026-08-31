@@ -598,6 +598,19 @@ FIXTURES = {
     "prose-decl-in-comment": ("CONFORMING", "comment prose opening with `theorem` / `import`"),
     # control — `/--` is not `/-!`
     "docstring-only": ("ABSENT", "a declaration docstring carrying every heading"),
+    # s894 (verification must-fixes): two rules the verifier proved were
+    # decoration by mutation — `template_literal_ok` (:444) and
+    # `title_is_module_path` (:422) — both held FALSE on all ten prior fixtures,
+    # so an always-False rule scored identically. `template_literal_ok` is the
+    # one that produces the report's IMPOSSIBLE-AS-WRITTEN row, which is the
+    # finding that stopped A5 from being applied. This fixture is the only one
+    # where the A5 template's LITERAL ordering is satisfiable, and it carries a
+    # dotted-path title so both rules read True somewhere.
+    "template-literal": ("CONFORMING", "the `/-!` after the imports and ABOVE the @dashboard"),
+    # s894: the `untitled` arm of `first_heading` (:298). It classifies a live
+    # file and no fixture reached it — a mutant returning ("module", "synthetic")
+    # left the self-test at PASS.
+    "untitled-header": ("PRESENT_LATE", "a `/-!` in header position with no heading at all"),
 }
 
 
@@ -637,6 +650,20 @@ def self_test() -> int:
     CONTROL   wrapped-preamble     must classify CONFORMING through a `variable`
                                    that wraps onto an indented second line
     CONTROL   docstring-only       `/--` is not `/-!` — must classify ABSENT
+    POSITIVE  template-literal     the A5 template's LITERAL ordering (module
+                                   doc after the imports, `@dashboard` below
+                                   it) — the only fixture where
+                                   `template_literal_ok` is True, and the only
+                                   one with a dotted-path h1, so
+                                   `title_is_module_path` is True there and
+                                   False on `conforming` (both sides pinned)
+    POSITIVE  untitled-header      a `/-!` in header position with NO markdown
+                                   heading at all — the `untitled` arm of
+                                   `first_heading`, which decides a live file
+    CONTROL   provenance           `partial` and `untitled-header` carry no
+                                   `Provenance:` trailer and must score False
+                                   (the rule was one-sided until s894: only its
+                                   positive was asserted)
     CONTROL   every fixture's first-moduledoc line must agree with
               `lei_lib.lean_prose_regions` (the in-house oracle)
     CONTROL   the rollup must count each fixture into exactly one class, in the
@@ -759,6 +786,50 @@ def self_test() -> int:
                   "control docstring-only: `/--` must not be read as `/-!`, "
                   "got %s (module_doc_count=%s)" % (ds["classification"], ds["module_doc_count"]))
 
+    # ── s894: the four rules the s891 verification proved were decoration ────
+    # Each was FALSE (or unreached) on every one of the ten prior fixtures, so a
+    # mutant that neutralised it changed no assertion. Each now has BOTH sides.
+    tl = res["template-literal"]
+    ok &= _expect(tl["template_literal_ok"] is True,
+                  "control template-literal: the A5 template's literal ordering "
+                  "(module doc AFTER the imports and ABOVE the @dashboard) must "
+                  "read True on the one fixture that has it; got %s"
+                  % tl["template_literal_ok"])
+    ok &= _expect(res["conforming"]["template_literal_ok"] is False,
+                  "control template-literal (negative side): `conforming` puts "
+                  "@dashboard above the imports — the shape 403 of 405 real "
+                  "files have — so the literal ordering must read False; got %s"
+                  % res["conforming"]["template_literal_ok"])
+    ok &= _expect(tl["title_is_module_path"] is True,
+                  "control template-literal: a dotted `# PhysProof.Foo.Bar` h1 "
+                  "must read title_is_module_path True; got %s"
+                  % tl["title_is_module_path"])
+    ok &= _expect(res["conforming"]["title_is_module_path"] is False,
+                  "control template-literal (negative side): a title in words "
+                  "must NOT read as a module path; got %s"
+                  % res["conforming"]["title_is_module_path"])
+
+    uh = res["untitled-header"]
+    ok &= _expect(uh["module_doc_kind"] == "untitled",
+                  "control untitled-header: a `/-!` with no markdown heading at "
+                  "all must take the `untitled` arm of first_heading, not "
+                  "`module` or `section`; got kind=%s" % uh["module_doc_kind"])
+    ok &= _expect("no heading" in uh["reason"],
+                  "control untitled-header: the reason must name the untitled "
+                  "arm; got %r" % uh["reason"])
+
+    # PROVENANCE_RE was ONE-SIDED: `conforming` asserted the trailer IS found and
+    # nothing asserted a body without one scores False, so a regex matching
+    # everything left the self-test green while the corpus number would jump
+    # from 0 to 364.
+    ok &= _expect(res["partial"]["provenance"] is False,
+                  "control provenance (negative side): a module doc with no "
+                  "`Provenance:` trailer must score False; got %s"
+                  % res["partial"]["provenance"])
+    ok &= _expect(uh["provenance"] is False,
+                  "control provenance (negative side, second body): got %s"
+                  % uh["provenance"])
+
     # oracle agreement with lei_lib on every fixture
     for name, src in src_by_name.items():
         oracle = L.lean_prose_regions(src)["first_moduledoc_line"]
@@ -810,9 +881,11 @@ def self_test() -> int:
                   "control rollup: classes must partition the fixtures, got %s"
                   % roll["by_classification"])
     # s892: CONFORMING 3 -> 4 with the `prose-decl-in-comment` control added.
+    # s894: PRESENT_LATE 3 -> 4 (`untitled-header`), CONFORMING 4 -> 5
+    # (`template-literal`).
     ok &= _expect(roll["by_classification"] ==
-                  {"ABSENT": 2, "PRESENT_LATE": 3, "PRESENT_PARTIAL": 1, "CONFORMING": 4},
-                  "control rollup: expected 2/3/1/4, got %s" % roll["by_classification"])
+                  {"ABSENT": 2, "PRESENT_LATE": 4, "PRESENT_PARTIAL": 1, "CONFORMING": 5},
+                  "control rollup: expected 2/4/1/5, got %s" % roll["by_classification"])
 
     print("self-test: PASS" if ok else "self-test: FAIL")
     return 0 if ok else 1
@@ -828,7 +901,17 @@ def scan(lean_dir: Path) -> List[Dict]:
         except (OSError, UnicodeDecodeError) as e:  # pragma: no cover
             print("skip %s (%s)" % (f, e), file=sys.stderr)
             continue
-        items.append(analyse(str(p.relative_to(ROOT)), text))
+        # s894 (verification must-fix): `--dir` outside the repo root raised an
+        # unhandled `ValueError: … is not in the subpath of …` here and exited 1
+        # with no `--gate` passed, which breaks the house rule that a
+        # report-only instrument exits 0 whatever it finds. Fall back to the
+        # absolute path — the label is cosmetic, and losing it must not turn a
+        # report into a failure.
+        try:
+            label = str(p.relative_to(ROOT))
+        except ValueError:
+            label = str(p)
+        items.append(analyse(label, text))
     return items
 
 
