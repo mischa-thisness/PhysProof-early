@@ -527,11 +527,15 @@ guards between them.
 
 ## Session audit
 
-- **Build:** clean, 0 errors in 11347 declarations with 6 linters (+51 over
-  s894's 11296).
-- **Guards:** 12 + 12 + 11 across `LatticeRectangle`, `RectangleExpectation`,
-  `RectangleHaarPoint`.
-- **Mutants run:** 5. Caught: 5.
+- **Build:** clean, 0 errors in **11382** declarations with 6 linters (+86
+  over s894's 11296), 8722 jobs, all linting checks passed.
+- **New Lean modules:** 6 — `LatticeRectangle`, `RectangleExpectation`,
+  `RectangleHaarPoint`, `GibbsDensityIntegral`, `LoopObservableNondegenerate`,
+  `HaarMomentDerivative`.
+- **Guards:** 71 `assert_no_sorry` / `assert_pure_kernel` across the six.
+- **Mutants run:** 5. Caught: 5. Plus two witness-based controls
+  (`not_isWalk_unreversedRectangle`, `not_hits_le_one_wrapped`) which share no
+  proof with the theorems they guard.
 - **Road:** road-003 U4b split into three; U4b-i landed; `road.py validate` and
   `--self-test` green (5/5 fixtures, live DB valid).
 - **Process experiments:** `pexp-889-02` recorded (814312 → 816336, regressed
