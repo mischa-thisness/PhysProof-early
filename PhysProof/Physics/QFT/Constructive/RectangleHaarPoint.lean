@@ -323,11 +323,16 @@ theorem wilsonW_haar_zero_of_ne {d L : ℕ} [NeZero L]
   wilsonW_haar_zero P x μ ν I J (x, μ)
     (by rw [hits_rectangleLoop_base x μ ν hμν I J hI hIL hJ]; exact odd_one)
 
-/-- **The `¬ (L ∣ J)` hypothesis is load-bearing, exhibited.** At `J = L` the
-rectangle wraps: the far `μ`-leg sits at `x + L·ν̂ = x`, so it is the near leg
-again and the base link is traversed **twice**. The count is even, the center
-trick says nothing, and this is a rectangle `wilsonW_haar_zero_of_ne` genuinely
-cannot reach — not an artifact of how the hypothesis was written. -/
+/-- **The `¬ (L ∣ J)` hypothesis is load-bearing for THIS witness.** At `J = L`
+the rectangle wraps: the far `μ`-leg sits at `x + L·ν̂ = x`, so it is the near
+leg again and the base link `(x, μ)` is traversed **twice**. The count is even
+and the center trick says nothing *about this link*.
+
+**It does not follow that the rectangle is out of reach**, and the first draft
+of this docstring said it did. See `hits_rectangleLoop_base_dual`: at `J = L`
+the `ν`-link `(x, ν)` is still traversed exactly once, so the trick applies
+with a different witness. What the pair actually establishes is that the
+witness must be chosen, not that some rectangles escape. -/
 theorem hits_rectangleLoop_base_wrapped {d L : ℕ} [NeZero L] (x : Site d L)
     (μ ν : Fin d) (hμν : μ ≠ ν) (I : ℕ) (hI : 0 < I) (hIL : I ≤ L) :
     hits (rectangleLoop x μ ν I L) ((x, μ) : Edge d L) = 2 := by
@@ -365,6 +370,48 @@ theorem rectangle_haar_point_refutes_positivity
     (by rw [anchorRect21_hits_base]; exact odd_one)]
   exact lt_irrefl 0
 
+/-! ### The dual witness: the wrapped case is reachable after all
+
+`hits_rectangleLoop_base_wrapped` shows the *base* link's count is even at
+`J = L`. That is a statement about one witness, and reading it as "this
+rectangle is out of reach" is a mistake I made and then checked. The `ν`-legs
+tell the other half of the story: leg 2 runs along `x + I·μ̂` and leg 4 along
+`x`, so they traverse **different** links whenever `L ∤ I`, and the `ν`-link at
+the base point is hit exactly once by leg 4 alone.
+
+Together the two theorems cover every rectangle with `0 < I ≤ L` and
+`0 < J ≤ L` **except** `I = J = L`, where both leg-pairs coincide and every
+count this argument can see is even. -/
+
+theorem hits_rectangleLoop_base_dual {d L : ℕ} [NeZero L] (x : Site d L)
+    (μ ν : Fin d) (hμν : μ ≠ ν) (I J : ℕ) (hJ : 0 < J) (hJL : J ≤ L)
+    (hI : ¬ (L ∣ I)) :
+    hits (rectangleLoop x μ ν I J) ((x, ν) : Edge d L) = 1 := by
+  rw [rectangleLoop, hits_append, hits_append, hits_append,
+    hits_reverseWalk, hits_reverseWalk,
+    hits_forwardLeg_dir_ne x x ν μ hμν I,
+    hits_forwardLeg_site_ne x ν μ (Ne.symm hμν) J I hI,
+    hits_forwardLeg_dir_ne (shiftBy x ν J) x ν μ hμν I,
+    hits_forwardLeg_base x ν J hJ hJL]
+
+/-- **The wrapped rectangle's expectation vanishes too**, through the `ν`-link
+rather than the `μ`-link. This is the theorem that corrects the reading of
+`hits_rectangleLoop_base_wrapped`. -/
+theorem wilsonW_haar_zero_of_ne_dual {d L : ℕ} [NeZero L]
+    (P : Finset (Fin 4 → Edge d L × Bool)) (x : Site d L) (μ ν : Fin d)
+    (hμν : μ ≠ ν) (I J : ℕ) (hJ : 0 < J) (hJL : J ≤ L) (hI : ¬ (L ∣ I)) :
+    wilsonW (N := 2) P 0 x μ ν I J = 0 :=
+  wilsonW_haar_zero P x μ ν I J (x, ν)
+    (by rw [hits_rectangleLoop_base_dual x μ ν hμν I J hJ hJL hI]; exact odd_one)
+
+/-- The wrapped case, reached: `J = L` is excluded by `wilsonW_haar_zero_of_ne`
+and covered by its dual whenever `L ∤ I`. -/
+example {d L : ℕ} [NeZero L] (P : Finset (Fin 4 → Edge d L × Bool))
+    (x : Site d L) (μ ν : Fin d) (hμν : μ ≠ ν) (I : ℕ) (hI0 : 0 < I)
+    (hIL : I < L) : wilsonW (N := 2) P 0 x μ ν I L = 0 :=
+  wilsonW_haar_zero_of_ne_dual P x μ ν hμν I L (Nat.pos_of_ne_zero
+    (NeZero.ne L)) le_rfl (fun h => absurd (Nat.le_of_dvd hI0 h) (not_le.mpr hIL))
+
 /-! ### The general theorem and the kernel agree
 
 `anchorRect21_hits_base` computes the count by kernel evaluation;
@@ -400,6 +447,8 @@ example : hits (rectangleLoop ((fun _ => 0) : Site 2 3) 0 1 2 3)
 #check @hits_rectangleLoop_base
 #check @wilsonW_haar_zero_of_ne
 #check @hits_rectangleLoop_base_wrapped
+#check @hits_rectangleLoop_base_dual
+#check @wilsonW_haar_zero_of_ne_dual
 #check @rectangle_haar_point_refutes_positivity
 
 end LatticeRectangle
@@ -417,6 +466,8 @@ assert_no_sorry wilsonW_haar_zero
 assert_no_sorry hits_rectangleLoop_base
 assert_no_sorry wilsonW_haar_zero_of_ne
 assert_no_sorry hits_rectangleLoop_base_wrapped
+assert_no_sorry hits_rectangleLoop_base_dual
+assert_no_sorry wilsonW_haar_zero_of_ne_dual
 assert_no_sorry rectangle_haar_point_refutes_positivity
 end PhysProof.LatticeRectangle
 -- ============================================================
@@ -430,6 +481,8 @@ assert_pure_kernel wilsonW_haar_zero
 assert_pure_kernel hits_rectangleLoop_base
 assert_pure_kernel wilsonW_haar_zero_of_ne
 assert_pure_kernel hits_rectangleLoop_base_wrapped
+assert_pure_kernel hits_rectangleLoop_base_dual
+assert_pure_kernel wilsonW_haar_zero_of_ne_dual
 assert_pure_kernel rectangle_haar_point_refutes_positivity
 end PhysProof.LatticeRectangle
 -- ============================================================

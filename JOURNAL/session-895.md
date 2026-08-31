@@ -374,11 +374,17 @@ away from.
   `hits_rectangleLoop_base_wrapped` proves the count is exactly `2` there. The
   set is not empty, and the `¬ (L ∣ J)` hypothesis is measured rather than
   convenient.
-- **Is the base link the right witness in the wrapped case?** The count being
-  even *for `(x, μ)`* does not prove every link is even — some other link might
-  still be odd, and the center trick would then apply after all. I did not
-  check, so "a rectangle this argument cannot reach" is proved only for this
-  choice of witness.
+- ~~**Is the base link the right witness in the wrapped case?**~~ **Checked,
+  and the answer reversed my conclusion.** At `J = L` the `ν`-link `(x, ν)` is
+  still traversed exactly once — legs 2 and 4 run along *different* lines
+  whenever `L ∤ I` — so the trick applies with a different witness and the
+  wrapped rectangle is reachable after all. `hits_rectangleLoop_base_dual` and
+  `wilsonW_haar_zero_of_ne_dual`. I had written "a rectangle this argument
+  genuinely cannot reach" into a docstring; it is corrected in place.
+- **What is actually out of reach**, now that both witnesses exist: only
+  `I = J = L`, where both leg-pairs coincide and every count this argument can
+  see is even. Whether the expectation is nonzero there, or merely invisible to
+  the center trick, is open.
 - **Ninth consecutive decline of the ranked #1.** The warrant is measured and
   holds. But nine declines is now itself a fact about the ranking instrument,
   not just about the target, and no instrument has been asked to explain why it
@@ -416,6 +422,19 @@ Both counts are cross-checked two independent ways — derived from hypotheses,
 and evaluated by the kernel with `decide` on the 2-D side-3 lattice — and the
 routes agree at `1` and at `2`. Four `example`s in the file carry that
 agreement, so a later change to either route has to break the other too.
+
+**Then the limit I had just stated turned out to be wrong, and checking it was
+cheap.** I wrote that `J = L` is "a rectangle this argument genuinely cannot
+reach" — into a docstring, in the register of a result. It is not. The base
+`μ`-link is traversed twice there, but the `ν`-link `(x, ν)` is still traversed
+*once*: legs 2 and 4 run along `x + I·μ̂` and `x`, which are different lines
+whenever `L ∤ I`, so only leg 4 can hit `(x, ν)` and it hits it exactly once.
+`hits_rectangleLoop_base_dual` and `wilsonW_haar_zero_of_ne_dual` are the dual
+statements, and the docstring is corrected in place rather than left standing.
+
+What the pair actually establishes is that **the witness must be chosen**, not
+that some rectangles escape. Between them they cover every rectangle with
+`0 < I ≤ L` and `0 < J ≤ L` except `I = J = L`, where both leg-pairs coincide.
 
 What remains of sub-unit (ii) is now only the `g'(β) > 0` half: differentiation
 under the integral sign against `wilsonGibbs`, plus ruling out `f ≡ 0` a.e.
