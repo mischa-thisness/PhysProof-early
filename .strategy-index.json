@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-30T19:08:17.079942",
+  "generated": "2026-08-30T19:26:34.742037",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -37719,6 +37719,56 @@
       "sorry_refs": [
         "check-insider-density"
       ]
+    },
+    {
+      "description": "**Measuring both directions before touching the pattern.** The `EW` fix could",
+      "session": 893,
+      "heading": "What worked",
+      "sorry_refs": [
+        "EW"
+      ]
+    },
+    {
+      "description": "**An unfixtured function inside the fixture suite.** `crosscheck()` is called",
+      "session": 893,
+      "heading": "What worked",
+      "sorry_refs": [
+        "crosscheck()"
+      ]
+    },
+    {
+      "description": "**The stuck-log verdict: neither a broken gate nor an ignored true finding.**",
+      "session": 893,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`window_spans_the_repair`** \u2014 reusable, and it now covers **four** separate",
+      "session": 893,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "window_spans_the_repair"
+      ]
+    },
+    {
+      "description": "**The rule: a count is a claim about a window, and an instrument that prints",
+      "session": 893,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A control's synthetic input should be derived, not written.** The",
+      "session": 893,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What surprised me.** The `driverless_session` text is well written, accurate,",
+      "session": 893,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "driverless_session"
+      ]
     }
   ],
   "successful_strategies": [
@@ -41808,6 +41858,31 @@
       "type": "discovery",
       "context": "gate-with-constant-input",
       "description": "Two more from the verification list, and the second is the same shape as the dead vacuous gate I fixed hours ago. lift-module-header's --file mode hardcoded its errors list to empty, so a read failure produced a skip that --gate could never see: a gate whose input is constant. Directory mode populat"
+    },
+    {
+      "type": "strategy",
+      "context": "session_893",
+      "description": "session 893: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "package-code-collision",
+      "description": "A detector that could not tell electroweak from a project package code. check-insider-density's package_code pattern put EW beside an alphanumeric suffix, so EW-fit and EW-review -- a GUT-normalized electroweak fit band and the PDG Electroweak Review -- were reported as insider jargon in physics fil"
+    },
+    {
+      "type": "discovery",
+      "context": "unfixtured-crosscheck",
+      "description": "An unfixtured function inside the fixture suite, producing the verdict that stopped a refactor. check-module-header's crosscheck() re-measures the LEI audit's five published numbers and adds a sixth of its own -- and one of those rows, IMPOSSIBLE-AS-WRITTEN, is the finding that the A5 template's lit"
+    },
+    {
+      "type": "discovery",
+      "context": "stuck-log-audit",
+      "description": "The stuck-log hour, owed since s890, and the answer is neither 'broken gate' nor 'ignored true finding'. driverless_session: the predicate is sound and firing correctly right now -- it compares the ingestion marker's mtime against the briefing's, with a 25-minute grace, and dedups once per episode k"
+    },
+    {
+      "type": "pattern",
+      "context": "window-spans-the-repair",
+      "description": "A second counting artifact of the same shape as the meta-review one, found while closing the stuck-log item. The briefing's cross-session digest reports journal_quality x35 and driverless_session x21 as current recurring signals. journal_quality was fixed at s713 by adding a dedup stamp; the digest'"
     }
   ],
   "effectiveness": [
@@ -47141,10 +47216,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5151,
+    "journal_insights": 5158,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 48,
+    "activity_events": 53,
     "effectiveness_scored": 348
   },
   "by_module": {

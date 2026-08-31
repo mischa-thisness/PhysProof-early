@@ -283,7 +283,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-30T19:09:15-06:00 -->
+<!-- Last updated: 2026-08-30T19:27:32-06:00 -->
 
 ## Current Project State
 
@@ -316,15 +316,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       892 sessions
+       893 sessions
 
 ### Next Priority
-1. **The ~22 remaining must-fixes**, highest first: `check-insider-density`'s
-   `EW-`/ELECTROWEAK collision and external-paper `bucket_code` matches (both
-   produce wholly-false rows a reader would trip over immediately), then the
-   six `check-module-header` rules surviving mutation — starting with
-   `crosscheck()`, which `self_test()` never calls at all and whose output the
-   report presents as a deliverable.
-2. **The `lei_lib` blank-line decision.** The density baseline is measured
-   invariant; the line-based consumers are not. Measure those, then fix the
+1. **The ~13 remaining must-fixes**, notably `check-insider-density`'s
+   external-paper `bucket_code` matches (`d1a`, `d2a` are the Common Model of
+   Cognition's own assumption labels, quoted from Steine-Hanson et al.) and the
+   remaining `check-module-header` rules that survive mutation.
+2. **The `lei_lib` blank-line decision.** Density baseline measured invariant;
+   the line-based consumers are not. Measure those first.
+3. **Papers render-audit (A9)** — untouched, starts from zero, and its package
+   vocabulary appears nowhere in the tree.
 - …(truncated — see latest journal)
