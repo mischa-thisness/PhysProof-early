@@ -137,19 +137,25 @@ unused-section-variable linter noticed the hypothesis had gone dead.
 
 ## What we advanced but didn't complete
 
-**road-003 U4b-ii, the positivity half.** The single-plaquette route is
-`g(β) = E[f·exp(β·f)]` with `g(0) = 0` (now proved for the whole odd family,
-not just one plaquette) and `g'(β) = E[f²·exp(β·f)] > 0`. The obstruction is
-differentiating under the integral sign against the constructed measure, plus
-ruling out `f ≡ 0` a.e. Untouched. What changed is its footing: `wilsonW` is
-now a defined object to state positivity *about* rather than a hypothetical,
-and `wilsonW_zero_zero = 1` is an exact value any argument must reproduce.
+*(This section was written before the session reached the end of the road.
+`U4b-ii` did not stay incomplete — see "The positivity route, closed" below.
+Left in place, corrected, rather than rewritten, because the order in which
+things looked hard is part of the record.)*
 
-**U4b-iii** is cheap once (ii) exists, but carries a design question: the
-`WilsonLoopExpectation` structure as written **cannot express** a β > 0
-restriction, which is why s888 called every instance spec-level data. Whether
-it should carry β as a field is a change to a published structure, so it is
-recorded rather than made.
+**~~road-003 U4b-ii, the positivity half.~~ LANDED.** What actually happened
+is that the obstruction was misidentified: three of the four obligations were
+not analytic at all, they only looked it because they were stated against a
+measure carrying a `β`-dependent normalizer.
+
+**U4b-iii — filed, not made.** `WilsonLoopExpectation` as written **cannot
+express** a `β > 0` restriction, which is why s888 called every instance
+spec-level data. `expectation_pos` is now *true* of the constructed object on
+`β > 0` and *false* on `β = 0`, and the type cannot say which. Changing that is
+a change to a published structure, so it is **prop-2026-08-31-001** (level 3),
+with three shapes, a recommendation, and one option — weakening
+`expectation_pos` to `0 ≤` — recorded as *considered and rejected*, because it
+retires a true load-bearing statement to make a type inhabitable. Nothing is
+blocked on the answer.
 
 **The empirical-anchor tour pathway** (11 stops) is still fully unauthored. One
 pathway written properly was the instruction and the GUT Ladder was the pick.
@@ -350,13 +356,18 @@ away from.
 
 ## What should happen next
 
-- **U4b-ii, the positivity half.** Differentiation under the integral sign
-  against `wilsonGibbs`, on the route `g(0) = 0` (done, and now for the family)
-  and `g' > 0`. This is the genuinely multi-session item and it is now the
-  narrowest it has ever been.
-- **`WilsonLoopExpectation` cannot express `β > 0`.** Decide whether the
-  structure should carry β as a field. It is a change to a published structure
-  with existing (spec-level) instances, so it is a proposal, not an edit.
+- **prop-2026-08-31-001 needs an answer** — where `β` lives in
+  `WilsonLoopExpectation`. Recommendation is (b), a second structure carrying
+  `β`, because it breaks nothing and loses nothing. Not urgent: nothing is
+  blocked on it.
+- **`I = J = L`** is the one rectangle both Haar-point witnesses miss. Whether
+  its expectation is nonzero there or merely invisible to the center trick
+  needs real Haar integration — the holonomy is a word in which each link
+  appears once as `U` and once as `U⁻¹`, non-adjacently, and `E[tr(ABA⁻¹B⁻¹)]`
+  is not zero in general.
+- **The area law.** `wilsonW` exists now, so `creutzRatio (wilsonW …)` is a
+  real number. Whether it is *positive* — confinement — is the next summit
+  question, and it is M2 on the D1 ladder rather than anything on this road.
 - **The empirical-anchor tour pathway**, 11 stops, still fully unauthored.
 - **The `.papers-db` drift.** Two files where the on-disk HTML is *ahead* of the
   database (`BlackHoleShadowTest`, `FundamentalConstantsTest`). Reverted by hand
