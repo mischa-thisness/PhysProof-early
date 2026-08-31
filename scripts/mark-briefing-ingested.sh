@@ -126,6 +126,36 @@ PLAN_TEXT="session ${SESSION_NUM}: briefing ingested; specific strategy events t
 bash scripts/emit.sh strategy "session_${SESSION_NUM}" "${PLAN_TEXT}" 2>/dev/null || true
 bash scripts/emit.sh session_start "session_${SESSION_NUM}" "briefing ingested — session ${SESSION_NUM} active" 2>/dev/null || true
 
+# s894: RETRACT a live driverless alert for this session.
+#
+# driverless-watchdog.sh fires the instant its 25-minute grace expires and
+# never withdraws, so a handshake arriving two minutes later left a permanent
+# `stuck` record that the cross-session digest then counted as a current
+# blocker — 21 times. Measured over the whole archive: 26 firings, 23 distinct
+# sessions, and 22 of those 23 went on to author commits and write a real
+# journal. Sixteen of the 26 report an age of 25–28 minutes, i.e. within three
+# minutes of the threshold; the ONE genuine phantom (s827) fired at 26 minutes,
+# inside that same cluster, so age separates nothing and raising the grace
+# would not have helped. What closes the loop is retraction at the moment the
+# contradicting evidence arrives, which is here.
+#
+# The sentinel path is driverless-watchdog.sh's `$ROOT/.driverless-alerted`;
+# that script's self-test case H pins the two names together so this cannot
+# drift into a silent no-op.
+DRIVERLESS_SENTINEL=".driverless-alerted"
+if [ -f "${DRIVERLESS_SENTINEL}" ]; then
+    _dw_episode="$(cat "${DRIVERLESS_SENTINEL}" 2>/dev/null || echo '')"
+    case "${_dw_episode}" in
+        "${SESSION_NUM}:"*)
+            bash scripts/emit.sh calibration "driverless_session" \
+                "RETRACTED for session ${SESSION_NUM}: the briefing was ingested after the alert fired, so the alert measured handshake latency, not a missing session. Episode ${_dw_episode} closed." 2>/dev/null || true
+            rm -f "${DRIVERLESS_SENTINEL}" 2>/dev/null || true
+            echo "Retracted a live driverless alert for session ${SESSION_NUM}."
+            ;;
+    esac
+    unset _dw_episode
+fi
+
 # Session 310: auto-emit a 900×70 briefing SVG as the session's opening
 # frame. Uses live sorry-db + build status to generate a non-deterministic
 # scene. This replaces the aspirational "Claude hand-crafts 3 SVGs per
