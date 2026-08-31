@@ -13,13 +13,14 @@ at for four sessions and nobody had followed: road-003 **U4b**, whose own note
 says *"multi-session; split further when picked up"* and which nobody had
 picked up in order to split.
 
-**Outcome:** 8 commits, three of them Lean. road-003 U4b is split into three
+**Outcome:** 16 commits, seven new Lean modules. road-003 U4b is split into three
 sub-units and **(i) is landed** — the rectangular loop geometry U4b was priced
 as needing and no module supplied. On top of it: the first fully-constructed
-`W : ℕ → ℕ → ℝ` in the tree, and the first half of sub-unit (ii), which
-upgrades s888's β = 0 refutation from one hand-picked plaquette to the whole
-odd-traversal family. **+51 declarations, 0 errors, 35 sorry-regression and
-pure-kernel guards across the three new modules.** Off the Lean road: the
+`W : ℕ → ℕ → ℝ` in the tree, and then **all four obligations of sub-unit
+(ii)'s positivity route** — the normalizer removed, `g(0) = 0` upgraded from
+one hand-picked plaquette to the whole odd-traversal family, `g′ > 0` proved as
+a value, and `g′` proved to *be* the derivative. What is left between here and
+`expectation_pos` is bookkeeping, not mathematics. **0 errors across 8722 build jobs, all linting checks passed.** Off the Lean road: the
 `<`-in-math class is closed with a written rule and the live render-failure set
 is now empty; The GUT Ladder tour is authored 8 of 8; the overdue
 `pexp-889-02` is measured and retired.
@@ -463,6 +464,60 @@ mutation**: at `J = L` the base link is traversed twice, so the bound is
 provably false there. The control and the theorem share no proof. And the
 anchor's simplicity is established twice over — from the theorem, and by
 kernel evaluation over all eighteen links of the 2-D side-3 lattice.
+
+## The positivity route, closed
+
+After the geometry was fully characterised the session kept going down the
+road, and sub-unit (ii)'s **mathematics** is now done. The single-plaquette
+route has four obligations. All four landed today.
+
+**1. The normalizer, removed** — `GibbsDensityIntegral.lean`.
+
+Every statement about how a Gibbs expectation depends on `β` had to look
+through a `withDensity` *and* a scalar whose value is itself a `β`-dependent
+integral. That is the actual reason U4b-ii read as hard: the mathematics of the
+argument is about a **fixed** measure, and only `Z⁻¹` made it look otherwise.
+`integral_gibbsMeasure` does the unfolding once; `gibbs_expectation_pos_iff`
+observes that `partitionZ_pos` makes `Z` sign-irrelevant, so
+
+```
+0 < ∫ g dμ_β   ↔   0 < ∫ exp(−β·S)·g dμ
+```
+
+with the right-hand side an integral against **product Haar**.
+
+**2. `g(0) = 0`** — `RectangleHaarPoint.lean`, earlier today, and for the whole
+odd-traversal family rather than one hand-picked plaquette.
+
+**3. `g′ > 0` as a value** — `LoopObservableNondegenerate.lean`.
+
+At the identity configuration every edge factor is `1` — forward gives `1`,
+backward gives `1⁻¹ = 1` — so the holonomy of *any* oriented edge list is the
+identity, `tr 1 = N`, and the observable is exactly `1`. That is a **point**,
+not an a.e. statement, and it is what makes the integrand non-degenerate:
+`f²·exp(βf)` is continuous, non-negative, and equal to `exp β > 0` there, so
+`integral_pos_iff_support_of_nonneg` plus `IsOpenPosMeasure` gives a strictly
+positive integral. One shim was needed — `suHaar` is a `def`, which hides
+`haarMeasure`'s `IsOpenPosMeasure` from instance search, the same trap s888
+documented for `IsMulLeftInvariant`.
+
+**4. `g′` *is* the derivative** — `HaarMomentDerivative.lean`.
+
+`hasDerivAt_integral_of_dominated_loc_of_deriv_le`, and **the domination is a
+constant**. That hypothesis is normally where this argument costs its work;
+here `|f| ≤ 1` is the s888 unitarity entry bound, so on the unit ball around
+`β` the derivative integrand is bounded by `exp(|β| + 1)` — integrable against
+a probability measure with nothing to prove. This is the one place where
+compactness of the configuration space pays *directly* rather than through a
+chain. `strictMono_of_deriv_pos` then gives `g(β) > 0` for every `β > 0`, and
+`haarMoment_rectangle_pos` / `_dual` join all four on the rectangle family.
+
+**What this is not.** It is not `expectation_pos`. What stands between is
+**bookkeeping rather than mathematics**: identifying the Wilson–Gibbs
+expectation with `g/Z̃` at a single-plaquette action, where `S = 1 − f` so the
+`exp(−β)` factor cancels and the sign reduction applies. That, plus sub-unit
+(iii)'s design question — `WilsonLoopExpectation` as written cannot express a
+`β > 0` restriction at all — is the whole remaining unit.
 
 ## Sorry status changes
 

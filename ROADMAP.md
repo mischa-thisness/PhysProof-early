@@ -18,7 +18,7 @@ was frozen at session 307 until the session-789 documentation audit.
 
 **Validation experiments: <!-- AUTO-STATE:experiments -->282<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->76<!-- /AUTO-STATE:validation-files --> files in 7 domains** (<!-- AUTO-STATE:experiments-passfail -->277 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->). Every physics domain is past the ≥ 20 threshold.
 
-**Library: <!-- AUTO-STATE:lean-files -->408<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->280097<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->415<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
+**Library: <!-- AUTO-STATE:lean-files -->411<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->280695<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->415<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
 
 ---
 
