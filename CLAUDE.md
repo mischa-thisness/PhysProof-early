@@ -283,12 +283,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-31T17:09:43-06:00 -->
+<!-- Last updated: 2026-08-31T17:55:31-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -316,16 +316,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       898 sessions
+       899 sessions
 
 ### Next Priority
-1. **`U6b-general-c1` — the assembly.** One focused iteration. Chain in this
-   order: four edge expansions → `norm_mul4_sub_second_order_le` →
-   `edge_firstOrder_sum` for the first-order part →
-   `secondOrder_model_collapses` + `norm_dysonPair_sub_sq_le` ×2 for the
-   second-order part → `firstOrderTerm_extraction` + `bracket_extraction`
-   for the two coefficients. If it resists, the seam is *bound the leftovers*
-   versus *assemble the model*.
-2. **The witness census's wrapper rule** (carried from s896, s897). Needs a
-   planted mutation in the fixture, not just a self-test.
+1. **`U6b-general-c1`, the leftovers half.** The only open unit on the road.
+   Bound the four leftovers of `secondOrder_model_collapses` — `⁅U+B, R⁆`,
+   `(L+R)(U+B)`, `(L+R)·R`, `(U+B)·B` — each of which carries a transverse
+   difference and is `o(area)` by the `corner_modulus` device already in
+   `BracketExtraction.lean`; convert `ΣQ` into `R² + B²` with
+   `norm_dysonPair_sub_sq_le` twice; then chain `firstOrderTerm_extraction`
+   and `bracket_extraction`. No unknown step — and this time the statement it
+   closes is one that has been checked from both sides.
 - …(truncated — see latest journal)

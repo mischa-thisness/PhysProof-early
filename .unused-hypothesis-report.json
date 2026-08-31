@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T23:09:29.558070+00:00",
+  "generated": "2026-08-31T23:55:17.993612+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -542,7 +542,7 @@
     {
       "name": "norm_rectHolonomy_sub_area_le",
       "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
-      "line": 573,
+      "line": 714,
       "unused": [
         "hS1",
         "hT1"
@@ -1549,6 +1549,30 @@
       "proof_preview": "by               intro \u27e8f, hf\u27e9      have hs00 : @inner \u2102 H_S _ (s 0) (s 0) = 1 :=     inner_self_eq_one_of_norm_eq_one (hs.norm_eq_one 0)   have hs11 : @inner \u2102"
     },
     {
+      "name": "norm_dysonSecondRev_le",
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "line": 552,
+      "unused": [
+        "hA"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hinner : \u2200 t \u2208 Set.uIoc (0 : \u211d) T,       \u2016(\u222b u in (0 : \u211d)..t, A u) * A t\u2016 \u2264 C ^ 2 * T := by     intro t ht     have ht' : t \u2208 Ioc (0 : \u211d) T := by rwa "
+    },
+    {
+      "name": "norm_dysonSecond_le",
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "line": 526,
+      "unused": [
+        "hA"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hinner : \u2200 t \u2208 Set.uIoc (0 : \u211d) T,       \u2016A t * (\u222b u in (0 : \u211d)..t, A u)\u2016 \u2264 C ^ 2 * T := by     intro t ht     have ht' : t \u2208 Ioc (0 : \u211d) T := by rwa "
+    },
+    {
       "name": "norm_exp_swap_sub_bracket_le",
       "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
       "line": 246,
@@ -1813,6 +1837,18 @@
       "proof_preview": "by   have h\u0394r : 0 < \u0394 - r := by linarith   set \u03b5 := min r (\u0394 - r) / 2 with h\u03b5_def   have h\u03b5_pos : 0 < \u03b5 := by positivity   have hE_nonzero := hE_support r hr_sp"
     },
     {
+      "name": "sqrtPrim_ge",
+      "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
+      "line": 120,
+      "unused": [
+        "h\u03b50"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hhalf : (0 : \u211d) \u2264 \u03b5 / 2 := by linarith   have hle : \u03b5 / 2 \u2264 \u03b5 := by linarith   have hsq1 : Real.sqrt \u03b5 \u2264 1 := by     rw [show (1 : \u211d) = Real.sqrt 1 by"
+    },
+    {
       "name": "sqrt_mul_truncGram_le_one",
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
       "line": 708,
@@ -2018,10 +2054,10 @@
     }
   ],
   "stats": {
-    "total_findings": 163,
+    "total_findings": 166,
     "findings_with_3plus": 12,
     "high_confidence": 15,
-    "low_confidence": 148,
+    "low_confidence": 151,
     "high_confidence_3plus": 3
   }
 }

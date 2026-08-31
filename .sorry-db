@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T17:08:39.716455",
+  "generated": "2026-08-31T17:54:30.466311",
   "stats": {
     "total": 8,
     "open": 7,
@@ -48262,6 +48262,29 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
+      "body": "# The cubic rate is refuted, not merely doubted\n\nSession 899 rewrote road-002's last unit. Its rate came down from `K\u00b7\u03b5\u00b3` to\n`o(\u03b5\u00b2)`, and the reason given in the module docstring was:\n\n> `PlanarConnectionC1` asks only that the partials be continuous, and both\n> extraction lemmas the assembly consumes deliver `o(S\u00b7T)`.\n\nThat is a fact about the route this development happens to take. It is not a\nproof that no route exists. The honest form of the claim is a counterexample,\nand this module supplies one.\n\n## The witness\n\n`sqrtShear`: over the quaternions,\n\n    A\u2081(s,t) = i,        A\u2082(s,t) = min(\u221at, 1) \u00b7 j\n\nBoth partials `\u2202\u2081A\u2082` and `\u2202\u2082A\u2081` are **identically zero** \u2014 `A\u2082` does not\ndepend on `s` and `A\u2081` is constant \u2014 so this connection is as smooth as any\n`PlanarConnectionC1` field can ask for. The `\u221at` sits in the direction the\nstructure *never differentiates*: `A\u2082`'s dependence on `t`. Nothing in\n`PlanarConnectionC1` constrains it beyond continuity, and it is continuous.\n\nSo `F(0,0) = 0 \u2212 0 + \u2045i, 0\u00b7j\u2046 = 0`, and the identification's claim reduces to\n`\u2016H \u2212 1\u2016 \u2264 K\u00b7\u03b5\u00b3`. But `H` is exactly a group commutator of two exponentials,\n`\u2016H \u2212 1\u2016 = 2|sin \u03b5||sin \u03a8(\u03b5)|` with `\u03a8(\u03b5) = \u222b\u2080^\u03b5 \u221a`, and `\u03a8(\u03b5) \u224d \u03b5^{3/2}`.\nThe deviation is of order `\u03b5^{5/2}`. No `K` bounds that by `K\u00b7\u03b5\u00b3`.\n\n## What this also kills\n\nThe road's own verification plan proposed to check the general-C1 statement\nagainst `sinShear`. `sinShear` is `C^\u221e`; its deviation is `O(\u03b5\u2074)` and it\nsatisfies `K\u00b7\u03b5\u00b3` with room to spare. A non-degeneracy check that cannot see\nthe failure is not a check. This is the s861 standard applied to a statement\nrather than a fixture: the witness has to be able to break the claim.",
+      "id": "cubic_rate_refuted",
+      "label": "The cubic rate is refuted, not merely doubted",
+      "phase": 2,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "holonomy_rate_sharp"
+      ],
+      "desc": "road-002 U6d \u2014 s899 corrected the general-C1 identification from a K*eps^3 rate to o(eps^2), and justified the change in PROSE (\"C1 buys only a modulus of continuity, not a Lipschitz grade\"). That is a claim about the ROUTE, not about the mathematics: a slack lemma does not make a bound false. This module supplies the counterexample the prose was standing in for. sqrtShear is a bona fide PlanarConnectionC1 over the quaternions with BOTH partial derivatives identically zero -- so it is C1 to every order in the differentiated directions -- yet its A2 component carries a sqrt(t) modulus in the UNDIFFERENTIATED direction, which PlanarConnectionC1 never constrains. Its field strength at the corner is 0, its four edge transports are exact exponentials, and its plaquette deviation is 2 |sin eps| |sin (sqrtPrim eps)| ~ eps^(5/2). No K bounds that by K*eps^3.",
+      "relevance": "Converts the second half of the s899 statement correction from a docstring into a kernel-checked refutation, exactly as unconstrained_square_refuted did for the first half. It also kills the road's own verification plan, which proposed to check non-vacuity at sinShear -- sinShear is C-infinity, satisfies K*eps^3 comfortably, and cannot detect the failure.",
+      "diffRationale": "Hard \u2014 the connection is easy, but the four edge transports have to be exhibited and PROVED to be edge transports (two are exponentials in a non-constant coefficient, needing FTC plus the chain rule plus exp commuting with its own argument), the product has to be identified with rectHolonomy, and the eps^(5/2) lower bound has to be assembled from a sqrt-modulus integral estimate without rpow.",
+      "ref": "road-2026-08-26-002 U6d; HolonomyIdentification.lean \u00a77 (s899 correction); HolonomyRateSharp.lean norm_rectHolonomy_quat_sub_one (s899 U6c)",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-31",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
       "body": "# Curvature of a Connection\n\nThe curvature of a connection omega on a principal G-bundle is the g-valued 2-form\nF = D(omega) where D is the exterior covariant derivative. In terms of local data,\nF = dA + A wedge A where A = sigma*omega is the local gauge potential.\n\n## Connection to Yang-Mills\n\nThe curvature F = dA + A wedge A IS the Yang-Mills field strength. This is the\ncentral object of the entire theory:\n- The Yang-Mills action is S[A] = (1/2) int Tr(F wedge *F)\n- The Bianchi identity D_A F = 0 is the \"topological\" Yang-Mills equation\n  (for U(1), this is the homogeneous Maxwell equation dF = 0)\n- The dynamical Yang-Mills equation D_A *F = 0 comes from varying the action\n  (for U(1), this is the source-free Maxwell equation d*F = 0)\n- Self-dual instantons (F = *F) are absolute minima of the action in each\n  topological sector, saturating the Bogomolny bound S >= 8pi^2|k|\n\n## Main definitions\n\n* `CurvatureForm` -- the curvature 2-form F in Omega^2(P; g)\n* `LocalFieldStrength` -- the local field strength F_mu_nu = d_mu A_nu - d_nu A_mu + [A_mu, A_nu]\n* `YangMillsCurvature` -- Yang-Mills curvature with its G-equivariance property\n* `BianchiIdentity` -- D_A F_A = 0 (the Bianchi identity, always satisfied)\n* `YangMillsEquation` -- D_A *F_A = 0 (the Yang-Mills equation, equations of motion)\n* `YangMillsAction` -- the Yang-Mills action functional S[A] = int ||F||^2\n\n## Physics background\n\nThe curvature F is the non-Abelian field strength. For G = U(1), F reduces to\nthe electromagnetic field strength tensor F_mu_nu = d_mu A_nu - d_nu A_mu (dF = 0, Maxwell).\n\nFor G = SU(3) (QCD), the curvature is F_mu_nu^a = d_mu A_nu^a - d_nu A_mu^a + f^{abc} A_mu^b A_nu^c\nwhere f^{abc} are the SU(3) structure constants.\n\nThe Yang-Mills action S[A] = (1/4g^2) int F_mu_nu^a F^{mu nu,a} d^4x is the starting point\nfor the millennium problem.\n\n## Placeholder-trivial theorems (machine-greppable tag)\n\nThe bundle-curvature layer uses placeholder infrastructure (zero Lie bracket,\nidentity Hodge star, `yangMillsActionBundle := 0`, `secondChernNumber := 0`,\n`covariantExteriorDerivative \u2261 0`). Four theorems in this file therefore hold\nfor ANY connection and carry no Yang-Mills content yet:\n`selfDual_is_yangMills`, `antiSelfDual_is_yangMills`, `yangMillsAction_nonneg`,\n`yangMills_topological_bound`. Each is marked with a `PLACEHOLDER_TRIVIAL`\ncomment tag directly above its declaration so that honest-count tooling can\ndistinguish them from genuine theorems (`rg \"PLACEHOLDER_TRIVIAL\" PhysProof/`).\nThey become contentful only when the placeholder layer is replaced per\n`docs/YANG-MILLS-CONSTRUCTION.md`. (Tag added in the session 646 honesty audit.)",
       "id": "curvature",
@@ -48523,10 +48546,33 @@
         "unitary_bundle_lift_statement_audit",
         "planar_connection_c1"
       ],
-      "desc": "road-002 U6a \u2014 the identification theorem, proved. For a constant planar connection the rectangle holonomy satisfies \u2016rectHolonomy a b \u03b5 \u03b5 \u2212 (1 \u2212 \u03b5\u00b2\u2022(a*b \u2212 b*a))\u2016 \u2264 K\u00b7\u03b5\u00b3 on \u03b5 \u2208 [0,1] with K an EXPLICIT function of \u20161\u2016 and the component bound, so ThirdOrderDemand \u2014 the def : Prop the s888 statement audit deliberately left unproved \u2014 is now a theorem. Because constIdentification_F_unique makes the coefficient unique, this also DECIDES the open half of sign_dichotomy: the ordering a*b \u2212 b*a is the true one and its negation is refuted. The route is the exact commutator identity H \u2212 1 = (e^X e^Y \u2212 e^Y e^X)\u00b7e^(\u2212X)\u00b7e^(\u2212Y), which needs only the FIRST-order exponential remainder \u2014 no BCH, no second-order Taylor bound \u2014 and that remainder is itself derived in-house from the road's own transport tower (norm_transport_sub_first_order_le at window 1) rather than from Mathlib, which has no such bound for NormedSpace.exp.",
+      "desc": "road-002 U6a \u2014 the identification theorem, proved. For a constant planar connection the rectangle holonomy satisfies \u2016rectHolonomy a b \u03b5 \u03b5 \u2212 (1 \u2212 \u03b5\u00b2\u2022(a*b \u2212 b*a))\u2016 \u2264 K\u00b7\u03b5\u00b3 on \u03b5 \u2208 [0,1] with K an EXPLICIT function of \u20161\u2016 and the component bound, so ThirdOrderDemand \u2014 the def : Prop the s888 statement audit deliberately left unproved \u2014 is now a theorem. Because constIdentification_F_unique makes the coefficient unique, this also DECIDES the open half of sign_dichotomy: the ordering a*b \u2212 b*a is the true one and its negation is refuted. The route is the exact commutator identity H \u2212 1 = (e^X e^Y \u2212 e^Y e^X)\u00b7e^(\u2212X)\u00b7e^(\u2212Y), which needs only the FIRST-order exponential remainder \u2014 no BCH, no second-order Taylor bound \u2014 and that remainder is itself derived in-house from the road's own transport tower (norm_transport_sub_first_order_le at window 1) rather than from Mathlib, which has no such bound for NormedSpace.exp. s899 CORRECTION to the module's \u00a77: the general-C1 def stated here in s896 was FALSE -- its four edge maps carried only a norm bound and no relation to the connection, so nothing forced them to be the parallel transports; at eps=0 with all four maps zero it reads ||1|| <= 0. unconstrained_square_refuted now PROVES that form false; IsEdgeTransport names the missing hypothesis (the shape s868's exists_rectangleHolonomy already produced 700 lines up the same tower); edgeTransports_exist gives non-vacuity; constPlanarC1_generalC1Identification exhibits the constant family satisfying the corrected form. The rate was wrong too: C1 buys o(eps^2), not K*eps^3.",
       "relevance": "road-002's summit for the constant family, and the object CLAUDE.md Next Priority #1 names. The commutator half of F = \u2202\u2081A\u2082 \u2212 \u2202\u2082A\u2081 + [A\u2081,A\u2082] is now pinned by a proved theorem rather than conjectured; with U4's derivative extraction (the \u2202 half) both halves of the field strength are extracted from proved objects. It is also the plaquette bridge: rectHolonomy IS the lattice plaquette-holonomy shape, and 1 \u2212 \u03b5\u00b2F is where the Wilson action's a\u00b2 comes from.",
       "diffRationale": "Hard \u2014 the mathematics is an exact algebraic identity plus a first-order remainder, but the identity had to be found (the naive route is BCH, which the tree has no machinery for) and the exponential remainder had to be built in-house.",
       "ref": "road-2026-08-26-002 U6; UnitaryBundleLiftStatementAudit.lean (s888 U1); SecondOrderExpansion.lean (s888 U3); UnitaryBundleLift.lean norm_transport_sub_first_order_le (s876)",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-31",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyRateSharp.lean",
+      "body": "# The quaternion plaquette, exactly\n\nSession 896 proved an upper bound on the plaquette deviation. An upper bound\nis only half an answer: it is compatible with the deviation being far smaller\nthan `(S\u00b7T)\u2022F`, which would make the identification true but empty.\n\nOn the rich `(i, j)` quaternion model the deviation has a closed form:\n\n    \u2016rectHolonomy quatI quatJ S T \u2212 1\u2016 = 2 |sin S| |sin T|\n\nThree things follow, none of which the upper bound could say.\n\n* **The leading coefficient is the field strength, at full size.** For small\n  `S, T` the right side is `2\u00b7S\u00b7T + O(\u00b7)`, and `\u2016F\u2016 = \u2016\u2045i,j\u2046\u2016 = \u20162k\u2016 = 2`. So\n  the plaquette deviation really is `(S\u00b7T)\u00b7\u2016F\u2016`, not some fraction of it.\n* **The remainder order in U6a is real.** `2 sin S sin T` differs from `2ST`\n  at order `S\u00b7T\u00b7(S\u00b2+T\u00b2)`, so a bound of the shape `area \u00b7 (S+T)` is the true\n  shape; no `O(area\u00b2)` bound can hold.\n* **The deviation genuinely vanishes on a lattice.** At `S = \u03c0` the holonomy\n  is exactly `1` for every `T` \u2014 a fact about the *global* structure that an\n  `O(\u03b5\u00b3)` local bound cannot see.",
+      "id": "holonomy_rate_sharp",
+      "label": "The quaternion plaquette, exactly",
+      "phase": 2,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "holonomy_identification"
+      ],
+      "desc": "road-002 U6c \u2014 the exact norm of the quaternion group commutator. U6a proved an UPPER bound on the plaquette deviation (norm(rectHolonomy - (1 - S*T*F)) <= areaConst * S*T*(S+T)); nothing said the bound was not slack, and an upper bound alone cannot tell a real second-order coefficient from a vacuous one. This computes the deviation EXACTLY on the rich (i,j) model: norm(rectHolonomy quatI quatJ S T - 1) = 2 |sin S| |sin T|, from Quaternion.exp_of_re_eq_zero and the four-factor product. Consequences: the plaquette really is (S*T)*norm(F) + O(area^3) to leading order (norm(F) = norm(2k) = 2 matches the 2 in 2 sin S sin T), the deviation VANISHES identically iff S or T is a multiple of pi, and U6a's O(area * (S+T)) remainder is the true order, not an artifact.",
+      "relevance": "The sharpness companion to U6a. A one-sided bound is compatible with the quantity being much smaller than claimed; this pins it. It is also the engine of the rate refutation: an exact norm is what lets a counterexample be a counterexample rather than a failure to prove.",
+      "diffRationale": "Medium \u2014 Quaternion.exp_of_re_eq_zero gives each factor in closed form, but the sin(abs S)/abs S scale factor needs a sign case-split at 0, and the four-factor product is a normSq computation that has to survive ring_nf plus the Pythagorean identity.",
+      "ref": "road-2026-08-26-002 U6c; HolonomyIdentification.lean (s896 U6a upper bound); UnitaryBundleLift.lean quatI/quatJ (s865)",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
@@ -48834,6 +48880,32 @@
       "findings": "0",
       "contagion": "0",
       "auditDate": "2026-08-26",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/PlaquetteModel.lean",
+      "body": "# The four-edge second-order model, assembled\n\nThe general C1 identification's route has two halves. This is the first:\nturn the *four transports* into a *polynomial in their edge integrals*, with\nan explicit remainder. After it, nothing about the differential equations is\nneeded again \u2014 what remains is ring algebra on the model plus the two corner\nextractions.\n\nThe model is exactly the one `SecondOrder.norm_mul4_sub_second_order_le`\nproduces:\n\n    1 + (L + U + R + B) + ((Q_L + Q_U + Q_R + Q_B) + cross(L,U,R,B))\n\nwith `L, U` the two *starred* (backwards-traversed) edges \u2014 which enter with\na `+` sign and a *reversed* Dyson term \u2014 and `R, B` the two forward ones,\nwhich enter with a `\u2212`. That asymmetry is not cosmetic: it is where the\ncommutator of `F` comes from (s897 U6b-iii/iv).",
+      "id": "plaquette_model",
+      "label": "The four-edge second-order model, assembled",
+      "phase": 2,
+      "difficulty": "hard",
+      "blocks": [
+        "general_c1_identification"
+      ],
+      "blockedBy": [
+        "second_order_product",
+        "bracket_extraction"
+      ],
+      "desc": "road-002 U6b-vii \u2014 the first half of the general-C1 assembly, and the seam the s898 journal named (\"bound the leftovers versus assemble the model\"). This is the model half. For a general PlanarConnection and any four genuine edge transports over an eps-by-eps window, the plaquette equals 1 + (sum of four first-order edge terms) + (sum of four Dyson terms + the six cross products) to within the prodErr2 tower's budget. Every input is a landed unit \u2014 U6b-i for the two forward edges, U6b-iii for the two starred ones, U6b-ii for the four-factor product, and the two crude Dyson size bounds added with this unit because prodErr2 takes them as inputs and nothing earlier produced them.",
+      "relevance": "With this, what remains of the general C1 identification is arithmetic on the model, not analysis of the transports: U6b-iv collapses the second-order part to a bracket plus four transverse-difference leftovers, U4 identifies the first-order part, U6b-vi identifies the bracket. No further estimate of any g is needed.",
+      "diffRationale": "Hard \u2014 mechanically it is one application of norm_mul4_sub_second_order_le, but every one of its twelve hypotheses has to be produced from the connection's admissibility data, the two forward edges arrive in a 1 - X + Q shape that has to be re-associated into 1 + X + Q, and the budget has to be stated as a closed term rather than left implicit.",
+      "ref": "road-2026-08-26-002 U6b-vii; SecondOrderProduct.lean norm_mul4_sub_second_order_le (s897 U6b-ii); SecondOrderTransport.lean (s897 U6b-i/iii, s899 size bounds)",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-31",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T17:08:40.588469",
+  "generated": "2026-08-31T17:54:31.294923",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -38209,6 +38209,112 @@
       "session": 898,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked: executing the claim instead of re-reading it.** Both statement",
+      "session": 899,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: commissioning an adversary and letting it disagree with my",
+      "session": 899,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work: `ext <;> simp <;> first | ring | linarith [h]`.** It silently",
+      "session": 899,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ext <;> simp <;> first | ring | linarith [h]"
+      ]
+    },
+    {
+      "description": "**Didn't work first time: guessing quaternion product components.** I wrote",
+      "session": 899,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The refutation-as-control pattern, applied to a statement.** `sorry` is the",
+      "session": 899,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "sorry"
+      ]
+    },
+    {
+      "description": "*wrong*, the honest answer is a theorem that says so. `unconstrained_square_refuted`",
+      "session": 899,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "unconstrained_square_refuted"
+      ]
+    },
+    {
+      "description": "**Exactness is what makes refutation possible.** `norm_rectHolonomy_quat_sub_one`",
+      "session": 899,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "norm_rectHolonomy_quat_sub_one"
+      ]
+    },
+    {
+      "description": "**A witness that satisfies and a witness that breaks are the same witness.**",
+      "session": 899,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The undifferentiated direction is where the counterexample lives.**",
+      "session": 899,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Mathlib's `Quaternion.exp_of_re_eq_zero` is the whole of \u00a71.** Every one of",
+      "session": 899,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Quaternion.exp_of_re_eq_zero"
+      ]
+    },
+    {
+      "description": "**`Real.sqrt` is already total.** `Real.sqrt t = 0` for `t < 0`, so",
+      "session": 899,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Real.sqrt",
+        "Real.sqrt t = 0",
+        "t < 0"
+      ]
+    },
+    {
+      "description": "**`hasDerivAt_exp_smul_const'` gives the left-multiplication form,** which is",
+      "session": 899,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "hasDerivAt_exp_smul_const'"
+      ]
+    },
+    {
+      "description": "**`div_le_div_iff`, `div_lt_div_iff`, `le_or_lt` are all gone** from the",
+      "session": 899,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "div_le_div_iff",
+        "div_lt_div_iff",
+        "le_or_lt"
+      ]
+    },
+    {
+      "description": "**`assert_pure_kernel` on a refutation is worth stating explicitly.** A",
+      "session": 899,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "assert_pure_kernel"
+      ]
     }
   ],
   "successful_strategies": [
@@ -42153,6 +42259,46 @@
       "type": "pattern",
       "context": "intervalIntegral.integral_sub",
       "description": "A term proof beat three rewrite attempts. rw [intervalIntegral.integral_sub ...] would not fire on a goal whose two sides are definitionally the integrals in question -- three variations failed, including the reversed direction and a trailing rfl. Supplying the same lemma as a TERM with .symm typech"
+    },
+    {
+      "type": "discovery",
+      "context": "GeneralC1Identification",
+      "description": "The road's last unit pointed at a FALSE proposition. The four edge maps gb/gr/gt/gl carried only a norm bound and no relation to the connection, so nothing forced them to be the parallel transports. At eps=0 with all four maps zero the left side is norm(1) > 0 and the right side is K*0 = 0. || A rec"
+    },
+    {
+      "type": "strategy",
+      "context": "rate-under-C1",
+      "description": "Second defect: the K*eps^3 rate is not what C1 buys. PlanarConnectionC1 asks for the derivatives to exist and be CONTINUOUS -- not Lipschitz, not bounded. Both extractions the assembly consumes are modulus-of-continuity statements. The honest general conclusion is o(eps^2). || A speedometer accurate"
+    },
+    {
+      "type": "discovery",
+      "context": "rectHolonomy_quat_eq_one_iff",
+      "description": "The plaquette is EXACTLY 1 iff a side is a multiple of pi. A global fact no O(eps^3) local bound can see -- a lattice at those spacings would read a flat plaquette on a curved connection. || A stroboscope at exactly the wheel's frequency shows it standing still. (plg 92/100)"
+    },
+    {
+      "type": "discovery",
+      "context": "roads-verify-trap",
+      "description": "The road's own verification plan for U6b proposed checking non-vacuity at sinShear. sinShear is C-infinity: its deviation is O(eps^4) and it satisfies K*eps^3 comfortably. A non-degeneracy check that cannot see the failure is not a check -- the s861 mutation standard, applied to a statement rather t"
+    },
+    {
+      "type": "strategy",
+      "context": "prose-to-theorem",
+      "description": "I fixed a false statement, then justified the fix in prose one paragraph lower -- the same defect class, one level up. Nine skeptics caught it. The repair is the same repair: state it and prove it. || Patching a leak, then writing 'the rest of the pipe is fine' on the wall in marker. (plg 93/100)"
+    },
+    {
+      "type": "discovery",
+      "context": "exactness-precedes-refutation",
+      "description": "U6c had to land before U6d could. You cannot refute a rate with an estimate -- an upper bound never contradicts an upper bound. The sharpness unit was not a detour from the refutation, it was its precondition. || You cannot prove a rope is too short with a tape measure that only says 'at least'. (pl"
+    },
+    {
+      "type": "discovery",
+      "context": "undifferentiated-direction",
+      "description": "Every reflex said 'make the derivative bad'. The cheapest counterexample makes BOTH derivatives identically zero and puts the roughness in A2's t-dependence, which PlanarConnectionC1 never mentions. Look at what a structure does not name. || The security audit covered every door and window; the coun"
+    },
+    {
+      "type": "strategy",
+      "context": "gcongr-first-vs-allgoals",
+      "description": "ext <;> simp <;> first | ring | linarith [h] silently left a goal that ext <;> try simp with all_goals try ring / all_goals try linarith [h] closed at once. Mechanism unknown; the fix is not. Second tactic-idiom lesson of this arc after the s880 gcongr one. || Two spanners the same size, and only on"
     }
   ],
   "effectiveness": [
@@ -47486,10 +47632,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5222,
+    "journal_insights": 5236,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 19,
+    "activity_events": 27,
     "effectiveness_scored": 348
   },
   "by_module": {
