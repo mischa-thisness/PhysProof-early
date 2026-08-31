@@ -644,7 +644,8 @@ def session_findings(path, text, vb, name_idx, recent, opts):
     out += check_mobile_twin_present(path, vb, text)
     out += check_honesty_badge(text, name_idx)
     out += check_principle_caption(text, vb)
-    out += check_layout_sketch(text, vb)
+    # check_layout_sketch moved OUT of this bundle at s895 — it now runs on
+    # every text-bearing SVG at the call site, not only the desktop canvas.
     out += check_uniqueness(path, text, recent)
     out += check_contrast(text, vb)
     return out
@@ -984,10 +985,23 @@ def main():
         text = path.read_text()
         vb = parse_viewbox(text)
         findings = check_svg_text(text)
-        # Session-scoped checks apply only to the 900x300 desktop session canvas
-        # (mobile twins, strips, heartbeats are excluded). Uniqueness compares
-        # against the 8 preceding session canvases (grandfathered: each file is
-        # judged on its own; old files are not re-validated unless listed).
+        # The LAYOUT sketch is required of EVERY text-bearing SVG, not just the
+        # desktop session canvas — docs/SVG-PROTOCOL.md: "Open every text-bearing
+        # SVG with a machine-checked <!-- LAYOUT … --> sketch comment
+        # (MANDATORY)". Until s895 the check rode in the 900x300-only bundle
+        # below, so a mobile twin or a heartbeat SVG with NO sketch at all
+        # passed clean. Found by deleting the opener from a twin and watching
+        # the gate stay green — a documented requirement with no enforcement
+        # behind it, which is the same class this session spent the day on.
+        # Advisory by default (blocks only under --strict --require-sketch), so
+        # widening the scope cannot break a close-out.
+        if vb and (_collect_texts(text) or []):
+            findings += check_layout_sketch(text, vb)
+        # The REST of the session-scoped checks stay desktop-only, on purpose: a
+        # twin does not need a twin, the principle caption and honesty badge
+        # live on the desktop canvas, and uniqueness compares against the 8
+        # preceding session canvases (grandfathered: each file is judged on its
+        # own; old files are not re-validated unless listed).
         if vb and int(round(vb[2])) == 900 and int(round(vb[3])) == 300:
             recent = [q for q in all_sessions if q < p][-8:]
             findings += session_findings(path, text, vb, name_idx, recent, None)

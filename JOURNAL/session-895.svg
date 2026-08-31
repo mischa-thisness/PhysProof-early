@@ -1,0 +1,96 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 895: the SU(2) center flip on one link of a rectangular Wilson loop, showing the factor is orientation-blind and the expectation vanishes for an odd traversal count">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 456, 16, "Session 895 · the hypothesis that looked like bookkeeping")
+  (40, 47, 522, 10, "s888 flipped one link of one plaquette, forwards. Neither restriction was load-bearing.")
+  (52, 80, 174, 10, "ONE LINK FLIPPED BY MINUS ONE")
+  (100, 204, 12, 10, "−1")
+  (52, 224, 178, 9, "traversed once : the count is odd")
+  (52, 238, 167, 9, "perimeter 6 : not a Fin 4 tuple")
+  (340, 80, 96, 10, "EITHER DIRECTION")
+  (340, 104, 167, 9, "forward    (−1·U)     =  −1 · U")
+  (340, 120, 178, 9, "backward   (−1·U)⁻¹   =  −1 · U⁻¹")
+  (340, 140, 205, 9, "because −1 is central and self-inverse")
+  (340, 168, 258, 10, "holonomy(flip · U)  =  (−1)^k · holonomy(U)")
+  (340, 190, 151, 9, "k = hits l e₀, any perimeter")
+  (340, 214, 221, 9, "s888 assumed k = 1 and forward; both free")
+  (630, 80, 162, 10, "k ODD : W VANISHES AT β = 0")
+  (630, 108, 36, 12, "W = −W")
+  (630, 128, 178, 9, "so W(I,J) = 0 for every rectangle")
+  (630, 142, 140, 9, "traversing some link oddly")
+  (630, 168, 156, 10, "the value a β > 0 argument")
+  (630, 184, 114, 10, "must move away from")
+  (630, 210, 173, 9, "U4b-ii stays open: no positivity")
+  (40, 266, 482, 11, "3 modules · +51 declarations · 0 errors · 35 guards · 5 mutants, 5 caught")
+  (40, 294, 464, 9, "session 895 · road-003 U4b split, (i) landed · sorrys unchanged: 7 open / 26 permanent")
+-->
+<defs>
+  <marker id="fw5" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6 z" fill="#7fb08a"/>
+  </marker>
+  <marker id="bk5" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6 z" fill="#c9963f"/>
+  </marker>
+  <marker id="ar5" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6 z" fill="#6f8fb8"/>
+  </marker>
+  <linearGradient id="g5" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#1b2430"/><stop offset="1" stop-color="#12181f"/>
+  </linearGradient>
+</defs>
+<rect width="900" height="300" fill="url(#g5)"/>
+
+<text x="40" y="30" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#e6edf5">Session 895 · the hypothesis that looked like bookkeeping</text>
+<text x="40" y="47" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#8fa6bd">s888 flipped one link of one plaquette, forwards. Neither restriction was load-bearing.</text>
+<line x1="40" y1="58" x2="860" y2="58" stroke="#2a3542" stroke-width="1"/>
+
+<!-- column A: the 2x1 rectangle with one link flipped -->
+<text x="52" y="80" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#7f95ab" letter-spacing="0.5">ONE LINK FLIPPED BY MINUS ONE</text>
+<g fill="#3c4a5c">
+  <circle cx="70"  cy="105" r="2.2"/><circle cx="115" cy="105" r="2.2"/>
+  <circle cx="160" cy="105" r="2.2"/><circle cx="205" cy="105" r="2.2"/>
+  <circle cx="70"  cy="145" r="2.2"/><circle cx="115" cy="145" r="2.2"/>
+  <circle cx="160" cy="145" r="2.2"/><circle cx="205" cy="145" r="2.2"/>
+  <circle cx="70"  cy="185" r="2.2"/><circle cx="115" cy="185" r="2.2"/>
+  <circle cx="160" cy="185" r="2.2"/><circle cx="205" cy="185" r="2.2"/>
+</g>
+<line x1="70" y1="185" x2="113" y2="185" stroke="#d4756f" stroke-width="3.2" marker-end="url(#fw5)"/>
+<line x1="115" y1="185" x2="158" y2="185" stroke="#7fb08a" stroke-width="1.8" marker-end="url(#fw5)"/>
+<line x1="160" y1="185" x2="160" y2="147" stroke="#7fb08a" stroke-width="1.8" marker-end="url(#fw5)"/>
+<line x1="160" y1="145" x2="72" y2="145" stroke="#c9963f" stroke-width="1.8" marker-end="url(#bk5)"/>
+<line x1="70" y1="145" x2="70" y2="183" stroke="#c9963f" stroke-width="1.8" marker-end="url(#bk5)"/>
+<circle cx="70" cy="185" r="3.6" fill="#e6edf5"/>
+<circle cx="92" cy="185" r="7" fill="none" stroke="#d4756f" stroke-width="1.4">
+  <animate attributeName="opacity" values="0.4;1;0.4" dur="4s" repeatCount="indefinite"/></circle>
+<text x="100" y="204" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#d4756f">−1</text>
+<text x="52" y="224" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#9db3c8">traversed once : the count is odd</text>
+<text x="52" y="238" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#6b7f93">perimeter 6 : not a Fin 4 tuple</text>
+
+<!-- column B: the two branches and the power law -->
+<line x1="300" y1="165" x2="330" y2="165" stroke="#6f8fb8" stroke-width="1.1" marker-end="url(#ar5)" opacity="0.75"/>
+<text x="340" y="80" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#7f95ab" letter-spacing="0.5">EITHER DIRECTION</text>
+<text x="340" y="104" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#7fb08a">forward    (−1·U)     =  −1 · U</text>
+<text x="340" y="120" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#c9963f">backward   (−1·U)⁻¹   =  −1 · U⁻¹</text>
+<text x="340" y="140" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#6b7f93">because −1 is central and self-inverse</text>
+<line x1="334" y1="156" x2="334" y2="196" stroke="#7fb08a" stroke-width="2" opacity="0.8"/>
+<text x="340" y="168" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#7fb08a">holonomy(flip · U)  =  (−1)^k · holonomy(U)</text>
+<text x="340" y="190" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#9db3c8">k = hits l e₀, any perimeter</text>
+<text x="340" y="214" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#6b7f93">s888 assumed k = 1 and forward; both free</text>
+
+<!-- column C: the vanishing -->
+<line x1="600" y1="168" x2="620" y2="150" stroke="#6f8fb8" stroke-width="1.1" marker-end="url(#ar5)" opacity="0.75"/>
+<text x="630" y="80" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#7f95ab" letter-spacing="0.5">k ODD : W VANISHES AT β = 0</text>
+<rect x="624" y="92" width="212" height="24" fill="none" stroke="#d4756f" stroke-width="1" rx="3" opacity="0.6"/>
+<text x="630" y="108" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#d4756f">W = −W</text>
+<text x="630" y="128" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#9db3c8">so W(I,J) = 0 for every rectangle</text>
+<text x="630" y="142" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#9db3c8">traversing some link oddly</text>
+<text x="630" y="168" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#8fa6bd">the value a β &gt; 0 argument</text>
+<text x="630" y="184" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#8fa6bd">must move away from</text>
+<text x="630" y="210" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#c9963f">U4b-ii stays open: no positivity</text>
+
+<!-- metrics band -->
+<line x1="40" y1="252" x2="860" y2="252" stroke="#2a3542" stroke-width="1"/>
+<text x="40" y="266" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#7fb08a">3 modules · +51 declarations · 0 errors · 35 guards · 5 mutants, 5 caught</text>
+<rect x="40" y="276" width="820" height="5" fill="#243040" rx="2"/>
+<rect x="40" y="276" width="273" height="5" fill="#7fb08a" rx="2" opacity="0.8"/>
+<text x="40" y="294" font-family="ui-monospace,Menlo,monospace" font-style="italic" font-size="9" fill="#5d7085">session 895 · road-003 U4b split, (i) landed · sorrys unchanged: 7 open / 26 permanent</text>
+</svg>

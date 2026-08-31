@@ -1,0 +1,426 @@
+# Session 895 — 2026-08-31 (the hypothesis that looked like bookkeeping)
+
+## Goal
+
+Decline the ranked #1 for the ninth consecutive session and take the Lean seat
+the last seven sessions did not. `horizontalLift_unique` declined on the
+standing warrant: s887 measured `target_hit_rate = 0.0` across 100 tracked
+sessions with both extractors verified, and s887–s894 each declined it on
+exactly that. Not re-litigated, not swung at.
+
+The route back to the mathematics was the one the repository had been pointing
+at for four sessions and nobody had followed: road-003 **U4b**, whose own note
+says *"multi-session; split further when picked up"* and which nobody had
+picked up in order to split.
+
+**Outcome:** 8 commits, three of them Lean. road-003 U4b is split into three
+sub-units and **(i) is landed** — the rectangular loop geometry U4b was priced
+as needing and no module supplied. On top of it: the first fully-constructed
+`W : ℕ → ℕ → ℝ` in the tree, and the first half of sub-unit (ii), which
+upgrades s888's β = 0 refutation from one hand-picked plaquette to the whole
+odd-traversal family. **+51 declarations, 0 errors, 35 sorry-regression and
+pure-kernel guards across the three new modules.** Off the Lean road: the
+`<`-in-math class is closed with a written rule and the live render-failure set
+is now empty; The GUT Ladder tour is authored 8 of 8; the overdue
+`pexp-889-02` is measured and retired.
+
+Sorry count unchanged: 7 open, 26 permanent. Nothing was added and nothing was
+softened.
+
+## What we proved
+
+**`PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean`** — road-003 U4b
+sub-unit (i), the geometry.
+
+The gap it fills is specific and was measurable before writing a line.
+`LatticeGaugeTheory.lean` types a link as `(site : Fin L → Fin d → ℤ,
+direction : Fin d)` — an **infinite** type, as its own docstring concedes
+("not necessarily finite without periodic identification") — so no finite
+product measure can live over it. The s888 Wilson–Gibbs construction sidesteps
+that with an abstract `[Fintype E]` and writes its one plaquette out by hand:
+`anchorPlaquette` is four hand-picked labels on `Fin 8` carrying no geometric
+meaning at all. Neither layer can express an `I × J` loop. `PlaquetteExpectation.lean`
+names the three things the honest instance needs — *"β > 0, real positivity
+argument, rectangular-loop geometry"* — and the third has no dependency on the
+other two.
+
+- `Site d L := Fin d → ZMod L` — periodic **by construction**. `ZMod L` wraps,
+  so there is no identification lemma to discharge and `Fintype` comes free.
+- `Edge d L := Site d L × Fin d`, the standard `(x, μ)` link labelling.
+- `rectangleLoop x μ ν I J` — `2(I+J)` oriented edges, built as
+  `forwardLeg ++ forwardLeg ++ reverseWalk (forwardLeg …) ++ reverseWalk (forwardLeg …)`.
+- `loopHolonomy` — `plaqHolonomy` generalized from a `Fin 4` tuple to a `List`,
+  with `continuous_loopHolonomy` by induction over the list.
+
+**The load-bearing theorem is the agreement one.** A geometry that merely sits
+beside the old one is worth little. `loopHolonomy_rectangle_one_one` and
+`loopHolonomy_eq_plaqHolonomy` prove the `1 × 1` rectangle **is** the plaquette
+both existing layers already use — edge for edge, orientation for orientation,
+in the same order as `plaquetteVariable`'s
+`U_{x,μ} · U_{x+μ̂,ν} · U_{x+ν̂,μ}⁻¹ · U_{x,ν}⁻¹`.
+
+**The honesty repair, an hour after landing it.** The module called
+`rectangleLoop` a *loop* and nothing in the build knew what a loop was. A
+`List (Edge × Bool)` carries no connectivity whatsoever — `loopHolonomy` would
+happily multiply four unrelated link variables and never complain — so "the
+four legs, in traversal order" was a docstring claim with no forcing function.
+That is precisely the defect class of the last three sessions' audits, written
+into a file of my own an hour old.
+
+- `edgeSrc` / `edgeTgt` / `IsWalk l a b` — each edge starts where the last
+  ended.
+- `rectangleLoop_isClosed` — the rectangle starts at `x` and returns to `x`.
+  The corner identity is `shiftBy_comm` (`x + I·μ̂ + J·ν̂ = x + J·ν̂ + I·μ̂`),
+  which holds for `μ = ν` too — there it is commutativity of addition — so the
+  theorem needs no `μ ≠ ν` side condition.
+- `not_isWalk_unreversedRectangle` — the **negative control**. `IsWalk` is worth
+  exactly what it is hard to satisfy, so: take the natural mistake (flip the
+  return legs' orientation bits but leave them in forward order) on the `2 × 1`
+  rectangle of the side-3 lattice — the smallest case where the two orders
+  differ at all, since at `1 × 1` each leg is one edge and reversing is the
+  identity — and prove it is **not** a walk.
+
+**`PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean`** — the first
+fully-constructed `W : ℕ → ℕ → ℝ` in the tree.
+
+`LatticeGaugeTheory.creutzRatio` and `stringTension` both take
+`W : ℕ → ℕ → ℝ` as **assumed data**, and every use so far has been a
+hypothetical or the exponential toy in `creutzRatio_areaLaw`. Nothing had ever
+handed those definitions a `W` that came from a measure.
+
+- `loopObservable` — `plaqObservable` generalized to any edge list;
+  `abs_loopObservable_le_one` through the s888 unitarity entry bound.
+- `wilsonW P β x μ ν : ℕ → ℕ → ℝ` — the genuine Bochner integral against the
+  constructed Wilson–Gibbs measure, over the constructed geometry.
+- `wilsonW_one_one` — `W(1,1)` **is** the plaquette expectation
+  `PlaquetteExpectation.lean` already computes. The two layers compute one
+  quantity, not two.
+- `wilsonW_zero_zero` — `W(0,0) = 1` **exactly**, for `N > 0`. The empty
+  rectangle has empty holonomy, `tr 1 = N`, the observable is the constant `1`,
+  the measure has mass one. This is the normalization `WilsonLoopExpectation`
+  states in prose and never establishes, and it is the only value of `W` pinned
+  exactly — so it is the check any later positivity argument has to reproduce.
+
+**`PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean`** — sub-unit
+(ii), first half.
+
+s888 proved the plaquette expectation is exactly `0` at β = 0 by the SU(2)
+center trick, under the hypothesis `p 0 = (e₀, true)`: the flipped link
+traversed once, **forward**. Both halves of that hypothesis were unexamined.
+
+- **Orientation.** `negOneSU2` is its own inverse and central, so a *backward*
+  traversal contributes `(−1·U)⁻¹ = U⁻¹·(−1) = (−1)·U⁻¹` — the same factor.
+  `edgeFactor_centerFlip_hit` proves both branches; the count is
+  orientation-blind by theorem rather than by hypothesis.
+- **Perimeter.** `loopHolonomy_centerFlip`: for an oriented edge list of any
+  length, `loopHolonomy (centerFlip e₀ * U) l = negOneSU2 ^ (hits l e₀) * loopHolonomy U l`,
+  by induction, with the one rearrangement `SU(N)`'s noncommutativity forbids
+  `group` from doing (`center_rearrange`).
+- `wilsonW_haar_zero` — `W(I,J) = 0` at β = 0 for every rectangle traversing
+  some link an odd number of times.
+- `rectangle_haar_point_refutes_positivity` — instantiated on the `2 × 1`
+  rectangle, for **every** plaquette family `P`. That rectangle has perimeter
+  six (`rectangleLoop_length`), so it is a loop **no `Fin 4` plaquette tuple
+  can express**. The failure of `expectation_pos` is a property of the family,
+  not an artifact of the four-edge case.
+
+**Three `omit [Fintype E] in` in `WilsonGibbsMeasure.lean`.** Continuity of an
+edge factor, of a plaquette holonomy, and of the Wilson action are facts about
+the product topology on `E → SU(N)` and never needed finiteness; Lean was
+auto-including the section instance because the statements mention `E`. Strict
+generalization, every call site still has `Fintype`. Lean itself reported the
+third one, unprompted, the moment the first two landed and its own
+unused-section-variable linter noticed the hypothesis had gone dead.
+
+## What we advanced but didn't complete
+
+**road-003 U4b-ii, the positivity half.** The single-plaquette route is
+`g(β) = E[f·exp(β·f)]` with `g(0) = 0` (now proved for the whole odd family,
+not just one plaquette) and `g'(β) = E[f²·exp(β·f)] > 0`. The obstruction is
+differentiating under the integral sign against the constructed measure, plus
+ruling out `f ≡ 0` a.e. Untouched. What changed is its footing: `wilsonW` is
+now a defined object to state positivity *about* rather than a hypothetical,
+and `wilsonW_zero_zero = 1` is an exact value any argument must reproduce.
+
+**U4b-iii** is cheap once (ii) exists, but carries a design question: the
+`WilsonLoopExpectation` structure as written **cannot express** a β > 0
+restriction, which is why s888 called every instance spec-level data. Whether
+it should carry β as a field is a change to a published structure, so it is
+recorded rather than made.
+
+**The empirical-anchor tour pathway** (11 stops) is still fully unauthored. One
+pathway written properly was the instruction and the GUT Ladder was the pick.
+
+## What worked / what didn't
+
+**Worked: reading the repository's own pricing instead of re-deriving it.**
+`PlaquetteExpectation.lean` already named the three ingredients U4b needs, in
+its module docstring, in a sentence written by a past session. The split was
+not a judgement call — it was reading a list and noticing that one item had no
+edges into the other two.
+
+**Worked: the refactor that made the theorem possible.** `rectangleLoop`'s
+first form indexed its return legs with `I - 1 - k`, and `IsWalk` over that
+would have been a fight with ℕ subtraction at every step. Rewriting it as
+`reverseWalk (forwardLeg …)` — the same list, byte for byte — turned the proof
+into two lemmas about straight runs plus one about reversal. The definition
+that is easiest to *state* is not always the one that is easiest to *prove
+things about*, and the two were an hour apart here.
+
+**Worked: mutation on every control.** Five mutants this session, all caught:
+the un-reversed rectangle put back in the correct order (`decide` reported it
+had proved the opposite proposition), the `hits` count claimed as 2, and three
+against the `<`-escaping rule. A control that has never been shown to fire is a
+control nobody has tested.
+
+**Didn't work at first: three attempts at a browser probe.** `headless: 'new'`
+with `--no-sandbox` alone never navigated — `file://` timed out at 60 s, and so
+did `http://localhost`, which ruled out the URL scheme I had blamed. The fix
+was copying the audit harness's exact launch args
+(`--disable-setuid-sandbox --disable-dev-shm-usage --disable-gpu
+--use-gl=swiftshader`). Two of the three attempts were spent testing a
+hypothesis about the *page* when the fault was in the *browser*, which is the
+`wrong_layer_diagnoses` pattern by name.
+
+**Didn't work: piping a one-hour background probe through `tail -80`.** It
+buffers, so the run looked dead for fifty minutes and then produced only its
+last 80 lines. The exit code still carries the whole run — the probe exits
+non-zero if any page reports an error — but 156 per-page lines are gone. The
+META file says which half is a log and which half is an exit status.
+
+## Proof patterns discovered
+
+**The name that asserts a property.** `rectangleLoop` is a *loop*; `IsWalk` is
+what makes that a theorem. The general shape: when a definition's **name**
+asserts a structural property — loop, path, measure, ordering, embedding —
+nothing in the build checks the name. The property has to be stated separately
+or it is decoration. Three of this session's four Lean findings are instances:
+`rectangleLoop_isClosed` (my own), the `p 0 = (e₀, true)` hypothesis (s888's),
+and the `unification_condition` node whose description says the couplings
+converge.
+
+**The negative control as a mutation of the definition.** `IsWalk` could have
+been checked with any disconnected list. Instead the control is *the natural
+mistake* — flip the bits, keep the order — which makes it test the specific
+design decision the definition embodies rather than the predicate in general.
+The mutation then closes the loop: restore the correct order and the control's
+`decide` reports it proved the opposite proposition. The control tests the
+definition; the mutant tests the control.
+
+**Centrality as the thing that survives noncommutativity.** `SU(N)` does not
+commute, so `group` and `ring` are unavailable and every holonomy rearrangement
+is manual. The one fact that does survive is that `−1` is a scalar:
+`center_rearrange` is the whole induction step, and once it is a named lemma
+the induction is four lines. Isolating the single commuting fact before
+starting the induction was worth more than any tactic.
+
+**`omit` as a strict generalization.** Lean auto-includes an instance-implicit
+section variable in a *theorem* signature whenever the statement mentions the
+type, which silently attaches unused hypotheses. `omit [C X] in` removes them,
+and the unused-section-variable linter then reports the *next* one — the
+generalization cascades, one warning at a time.
+
+## Difficulty calibration
+
+- `LatticeRectangle` geometry: rated a construction with no proof content, actually correct — but the `IsWalk` addendum, unrated because unplanned, was the half that mattered
+- `rectangleLoop_isClosed`: rated fiddly ℕ-subtraction bookkeeping, actually zero subtraction — the `reverseWalk` refactor deleted the difficulty rather than solving it, and I only saw that after writing the hard version's first two lemmas
+- `loopHolonomy_centerFlip`: rated a short induction, actually a short induction plus one named centrality lemma — the first draft inlined the rearrangement into the induction step and cost three build cycles; extracting it cost none
+- `edgeFactor_centerFlip_hit`: rated the same as s888's forward-only case, actually the *only* new mathematics in the module — the backward branch is where "orientation does not matter" is discharged
+- the `<`-in-math rule: rated "a small piece of real work" by s894, actually small — but the boundary case (`i<2n`) was found by my own self-test failing on my expectation, not by analysis
+- `puppeteer` probe: rated a five-minute script, actually three failed attempts — the launch args, not the page, and I tested the page twice first
+
+## Literature
+
+- **Wilson, K. G. (1974).** "Confinement of quarks,"
+  [*Phys. Rev. D* **10**, 2445](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.10.2445).
+  The paper that defines the object this session constructed: gauge fields
+  quantized on a discrete lattice as angular variables with exact gauge
+  invariance, and the strong-coupling expansion as *sums over all surfaces on
+  the lattice joining quark paths*. The rectangular loop is the boundary of
+  such a surface, which is why the perimeter `2(I+J)` and the enclosed area
+  `I·J` are the two numbers the Creutz ratio plays against each other.
+- **Elitzur, S. (1975).** "Impossibility of spontaneously breaking local
+  symmetries,"
+  [*Phys. Rev. D* **12**, 3978](https://link.aps.org/doi/10.1103/PhysRevD.12.3978).
+  Read for the GUT Ladder narration: only gauge-invariant operators can have
+  non-vanishing expectation values, so the naive reading of the Higgs mechanism
+  as spontaneous breaking of a *gauge* symmetry is wrong, and the repair is the
+  Fröhlich–Morchio–Strocchi reformulation
+  ([Elitzur's theorem](https://en.wikipedia.org/wiki/Elitzur%27s_theorem)).
+  Both are placeholder axioms in `SymmetryBreaking.lean`, and the tour stop now
+  says so.
+- **HTML Standard, §13.2.5.6 "Tag open state."** The tag-open state consumes an
+  ASCII alpha and otherwise emits `<` as a character token. This is the whole
+  content of the `<`-in-math rule's boundary: `i<j` is eaten by the parser and
+  `i<2n` is not, so the fix reaches exactly the first.
+- **KaTeX supported functions** —
+  [katex.org/docs/supported.html](https://katex.org/docs/supported.html).
+  `\lt` is a supported alias for `<` in both KaTeX and MathJax, which is why the
+  escape uses it rather than `&lt;`: the character never reaches the HTML
+  parser, on module papers (KaTeX) and pillar papers (MathJax) alike.
+- **Creutz, M. (1980).** "Monte Carlo study of quantized SU(2) gauge theory,"
+  *Phys. Rev. D* **21**, 2308 — the ratio `LatticeGaugeTheory.creutzRatio`
+  implements, and the reason `W : ℕ → ℕ → ℝ` is the shape it is.
+
+## Formalization insights
+
+What Lean forced precision on today is the difference between a **list** and a
+**path**. Informally they are the same object: a Wilson loop *is* the sequence
+of links you walk. In type theory they are not remotely the same — `List (Edge
+× Bool)` is a free monoid over a product type and knows nothing about which
+site any edge touches, so `loopHolonomy` is total on lists that are not loops,
+not paths, not connected, not anything. Every physics text draws the rectangle
+and the drawing carries the connectivity. The formalization carries none of it
+unless someone writes `IsWalk`.
+
+The second thing Lean forced was that **orientation-blindness is a theorem
+about the group, not a convention.** The reason a backward traversal of the
+flipped link picks up the same factor is `(−1)⁻¹ = −1` together with centrality
+— two facts about `SU(2)`, neither of which is visible in the informal picture
+of "flip a link". s888's hypothesis was not wrong; it was a place where the
+picture and the type theory had not been reconciled, and reconciling them
+turned a single-loop result into a family.
+
+## In plain language
+
+Think of a Wilson loop as a walking tour of a city block. You start at a
+corner, walk east along four streets, north along two, back west along the same
+four one storey up, and south along two to where you began.
+
+What the computer had, before this session, was not a tour. It was a **list of
+street names with a direction beside each** — and nothing anywhere checked that
+the streets connect. You could hand it four street names from four different
+cities and it would compute an answer, confidently, and the answer would be
+meaningless. The word "loop" was doing all the work, and the word was in a
+comment.
+
+So the first job was writing down what a tour *is*: each street starts where
+the last one ended. Then proving the rectangle is one. Then — and this is the
+part I would have skipped a year ago — checking that the definition can be
+*failed*. I built the tour with two streets listed in the wrong order, the
+mistake anyone would make, and proved the computer rejects it. Then I put those
+two streets back in the right order and confirmed the rejection turns into an
+acceptance. A check that has never said no is not a check.
+
+The second job was about a light switch. There is a trick for showing a
+particular average must be zero: flip the sign on one street, and if the tour
+walks that street an odd number of times, the whole answer flips sign — and a
+number equal to its own negative is zero. The previous session used this trick
+but only for a tour that walks the flipped street *forwards*, once. It turns
+out the direction never mattered — walking a flipped street backwards flips the
+sign just the same — and neither did the number of streets. So a result about
+one four-street block is now a result about every tour with an odd number of
+passes, and the example I chose is a six-street tour that the old machinery
+could not even write down.
+
+The tour metaphor is faithful for connectivity and orientation, and it is
+honest about the sign-flip trick being a *parity* argument. Where it breaks:
+streets in a city commute and `SU(2)` matrices do not, so "walk the same
+streets in a different order" is harmless for a tourist and changes the answer
+here. That noncommutativity is the reason the return legs must be reversed
+rather than merely re-signed, and the metaphor cannot show it.
+
+Analogy confidence: 87/100
+
+## How this connects to the mass gap
+
+Directly, through the D1 summit ladder. M1 is the constructed Wilson–Gibbs
+measure (road-003, U1–U5 landed s888); M2 is correlation decay at small β; and
+the honest rung-3 restatements of `latticeGapSurvivesContinuumLimit_unconditional`
+and `uv_stability` quantify over exactly these defined objects. Until today the
+ladder had a measure and a single-plaquette observable and no geometry — and
+the confinement criterion that makes any of it a mass-gap statement is an
+**area law for rectangular loops**, `W(I,J) ~ exp(−σ·I·J)`, which needs `I` and
+`J` to exist as indices of a real object.
+
+They now do. `wilsonW` is the first `W : ℕ → ℕ → ℝ` the repository can hand to
+`creutzRatio` without the argument being a hypothetical, which means the string
+tension `σ` — the energy per unit length of the confining flux tube, the
+quantity paired with the gap `Δ` in every confinement argument — is for the
+first time a functional of something constructed rather than a functional of an
+assumption.
+
+What has *not* happened: no area law, no positivity, no `σ > 0`. The Haar-point
+result runs the other way — it proves the expectation is exactly zero at β = 0
+for a whole family — and that is the value the confinement argument has to move
+away from.
+
+## What should happen next
+
+- **U4b-ii, the positivity half.** Differentiation under the integral sign
+  against `wilsonGibbs`, on the route `g(0) = 0` (done, and now for the family)
+  and `g' > 0`. This is the genuinely multi-session item and it is now the
+  narrowest it has ever been.
+- **`WilsonLoopExpectation` cannot express `β > 0`.** Decide whether the
+  structure should carry β as a field. It is a change to a published structure
+  with existing (spec-level) instances, so it is a proposal, not an edit.
+- **The empirical-anchor tour pathway**, 11 stops, still fully unauthored.
+- **The `.papers-db` drift.** Two files where the on-disk HTML is *ahead* of the
+  database (`BlackHoleShadowTest`, `FundamentalConstantsTest`). Reverted by hand
+  in s894 and again here. Either regenerate the database or write the guard;
+  reverting by hand a third time is the wrong answer.
+
+## Open questions
+
+- **Is `rectangleLoop` a *simple* closed path?** `rectangleLoop_isClosed` proves
+  it is closed. It does not prove it is non-self-intersecting, and for `I ≥ L`
+  or `J ≥ L` it certainly is not — the loop wraps and becomes a Polyakov-like
+  object. Every theorem here is true for the wrapped case, so nothing is wrong;
+  but "rectangle" is doing informal work again, in exactly the way "loop" was.
+- **Does the odd-traversal hypothesis ever fail for a rectangle we care
+  about?** `wilsonW_haar_zero` is conditional on some link being traversed an
+  odd number of times, and the anchor discharges it by `decide` on one concrete
+  case. For which `(d, L, μ, ν, I, J)` does *every* link get an even count? That
+  would be a rectangle whose Haar-point expectation this argument cannot reach,
+  and I do not know whether the set is empty.
+- **Ninth consecutive decline of the ranked #1.** The warrant is measured and
+  holds. But nine declines is now itself a fact about the ranking instrument,
+  not just about the target, and no instrument has been asked to explain why it
+  keeps producing a target with a measured hit rate of zero.
+
+## Sorry status changes
+
+None. 7 open, 26 permanent, 3 vacuous — unchanged. No `sorry` was added; three
+new modules landed sorry-free with 35 `assert_no_sorry` / `assert_pure_kernel`
+guards between them.
+
+## Session audit
+
+- **Build:** clean, 0 errors in 11347 declarations with 6 linters (+51 over
+  s894's 11296).
+- **Guards:** 12 + 12 + 11 across `LatticeRectangle`, `RectangleExpectation`,
+  `RectangleHaarPoint`.
+- **Mutants run:** 5. Caught: 5.
+- **Road:** road-003 U4b split into three; U4b-i landed; `road.py validate` and
+  `--self-test` green (5/5 fixtures, live DB valid).
+- **Process experiments:** `pexp-889-02` recorded (814312 → 816336, regressed
+  against direction "lower") and retired per its own pre-registered falsifier —
+  the contract decision is still gated on Mischa, so this measured the absence
+  of the change.
+- **Papers:** exporter self-test 10/10; 236 generated pages re-scanned; live
+  render-failure set empty.
+- **Atlas:** tour narration 36 → 44 of 75 stops; `graph-audit` unmatched-key
+  check passes on all 8 new keys.
+
+## Files modified
+
+| file | what |
+|---|---|
+| `PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean` | **new** — the geometry, `IsWalk`, the closure theorem, the negative control |
+| `PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean` | **new** — `wilsonW`, the first constructed `W : ℕ → ℕ → ℝ` |
+| `PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean` | **new** — the center trick for any odd loop |
+| `PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean` | three `omit [Fintype E] in` — strict generalization |
+| `PhysProof.lean` | three imports |
+| `scripts/export-papers-html.py` | the `<`-in-math rule, the empty-environment strip, the rewrite-count report, `--self-test` |
+| `Papers/modules/*.html` (15) | 29 escapes + 1 environment strip |
+| `META/papers-render-audit-2026-08-30.md` | the s895 half: the rule, the verification, the `.papers-db` drift trap |
+| `scripts/atlas-tour-narration.json` | The GUT Ladder, 8 stops |
+| `.roads.json` | U4b split into i / ii / iii |
+| `.process-experiments.jsonl` | `pexp-889-02` measured and retired |
+
+## Activity log highlights
+
+`proved lattice_rectangle` · `discovery lattice_rectangle` (the loop that was
+not checked to be a loop) · `proved rectangle_haar_point` · `discovery
+papers_render` (the `<` class closed) · `insight atlas_tour` (the placard that
+contradicted its own file). Heartbeats 634 and 635.
