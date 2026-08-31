@@ -1500,6 +1500,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-08-31-001",
+      "created_at": "2026-08-31T18:07:26Z",
+      "expires_at": "2026-09-30T18:07:26Z",
+      "session": 895,
+      "level": 3,
+      "title": "road-003 U4b-iii: where should beta live in WilsonLoopExpectation?",
+      "rationale": "road-003 U4b-iii is the only sub-unit left, and it cannot be executed as an edit: WilsonLoopExpectation (LatticeGaugeTheory.lean:652) has fields expectation : N -> N -> R, expectation_pos : forall I J, 0 < expectation I J, expectation_le_one. It has NO beta. That is exactly why s888 called every existing instance spec-level data, and why s895 could prove the mathematics without being able to instantiate it.\n\nWHAT IS NOW PROVED (s895, road-003 U4b-i and U4b-ii, seven modules, all sorry-free and pure-kernel):\n  * wilsonW : N -> N -> R -- the first fully-constructed W in the tree, a genuine Bochner integral over a constructed rectangular geometry against the constructed Wilson-Gibbs measure. |W(I,J)| <= 1 two-sided; W(1,1) = the plaquette expectation PlaquetteExpectation.lean already computes; W(0,0) = 1 exactly.\n  * plaqExpectation_pos -- 0 < plaqExpectation {p} beta p for EVERY beta > 0.\n  * su2_anchor_zero_at_haar_positive_beyond -- the same anchor is exactly 0 at beta = 0 and strictly positive beyond.\n\nSo the structure's expectation_pos is TRUE of the constructed object on beta > 0 and FALSE on beta = 0, and the type cannot say which.\n\nTHE DECISION. Three shapes, and I do not think it is mine to pick:\n\n  (a) Add a field `beta : R` and `beta_pos : 0 < beta` to WilsonLoopExpectation, and let expectation_pos stand. Honest and minimal, but it changes a published structure that other declarations and at least one paper reference, and it makes every existing instance a compile error until amended.\n\n  (b) Leave WilsonLoopExpectation alone and add a SECOND structure (WilsonLoopExpectationAt or similar) carrying beta, with the s895 theorems as its fields, plus a documented note on the old one saying it is unsatisfiable as written for a constructed measure. No breakage; two structures to keep in step.\n\n  (c) Weaken expectation_pos in place to `0 <= expectation I J` and move strict positivity to a separate lemma. Smallest diff, but it retires a true and load-bearing statement to make the type inhabitable -- the exact move CLAUDE.md principle 5 forbids (\"weakening a conclusion forfeits the proof's content\"). I record it only to say I considered and rejected it; I would not execute (c) even if asked without discussion.\n\nMy recommendation is (b): it is the only one of the three that breaks nothing and loses nothing, and the cost -- two structures -- is bookkeeping rather than mathematics. But (a) is the cleaner end state if the breakage is acceptable, and that is a judgement about the published surface rather than about the proofs.\n\nBLAST RADIUS, measured: grep for WilsonLoopExpectation across the tree before choosing (a). The structure is referenced by creutzRatio/stringTension consumers and by the docstring amended in s888.\n\nNOT URGENT. U4b-i and U4b-ii are landed and self-contained; nothing is blocked on this. The road is honest as it stands: the mathematics is proved, the instance is not claimed.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
