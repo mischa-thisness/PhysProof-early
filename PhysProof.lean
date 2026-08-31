@@ -238,6 +238,7 @@ import PhysProof.Physics.QFT.Constructive.LatticeRectangle
 import PhysProof.Physics.QFT.Constructive.PlaquetteExpectation
 import PhysProof.Physics.QFT.Constructive.RectangleExpectation
 import PhysProof.Physics.QFT.Constructive.HaarPointExpectation
+import PhysProof.Physics.QFT.Constructive.RectangleHaarPoint
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit
