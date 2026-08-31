@@ -1,0 +1,231 @@
+/-
+Copyright (c) 2026 PhysProof Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/- @dashboard
+id: second_order_transport
+label: The transport expanded to second order — the Dyson term
+phase: 2
+difficulty: hard
+blocks:
+blockedBy: unitary_bundle_lift
+desc: road-002 U6b-i — the transport's SECOND-order expansion, the brick the road names as "the prodErr tower one order deeper". s876's norm_transport_sub_first_order_le stops at ‖g T − (1 − ∫A)‖ ≤ O(T²); this identifies the O(T²) term itself as the second Dyson term ∫₀ᵀ A(t)·(∫₀ᵗ A(u) du) dt and pushes the remainder to O(T³). The route is one substitution — the integral form of the transport, read at the INNER window t rather than only at T — so the remainder is A(t) times the first-order error at window t, which s876 already bounds. Consistency: on a constant coefficient the Dyson term is the exact ½(T·a)² of the exponential series (dysonSecond_const), and the whole statement collapses to the exp second-order expansion.
+relevance: U6a proved the −ε²·F identification for a CONSTANT connection, where the four edges are exponentials and an exact identity is available. The general C1 case (U6b) has no such identity — its edges are transports — so every edge must be expanded to second order by hand. This is that expansion, and it is the same brick the subdivision-multiplicativity arc (Next Priority #3) needs.
+diffRationale: Hard — the mathematics is one substitution, but it is an identity between four interval integrals of Banach-valued functions and every one of them needs its integrability discharged; the primitive t ↦ ∫₀ᵗ A is where the continuity hypothesis has to be global rather than on the window.
+ref: road-2026-08-26-002 U6b; UnitaryBundleLift.lean transport_integral_form + norm_transport_sub_first_order_le (s875/s876); HolonomyIdentification.lean (s896 U6a)
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-08-31
+---
+# The transport to second order
+
+`norm_transport_sub_first_order_le` (s876) says the transport is `1 − ∫A`
+up to `O(T²)`. It does not say *what* the `O(T²)` is. This module does:
+
+    g T = 1 − ∫₀ᵀ A + ∫₀ᵀ A(t)·(∫₀ᵗ A(u) du) dt + O(T³)
+
+The middle term is the second term of the Dyson series, and the whole
+derivation is one substitution. `transport_integral_form` (s875) gives
+`g T = 1 − ∫₀ᵀ A·g`; reading the *same* identity at each inner window `t`
+replaces `g(t)` by `1 − ∫₀ᵗ A·g`, and what is left over is `A(t)` times the
+first-order error at window `t` — which s876 already bounds by `O(t²)`.
+Integrating a `O(T²)` integrand over a window of length `T` gives `O(T³)`.
+
+## Why this is the next brick
+
+Session 896 proved the `−ε²·F` identification for a *constant* connection
+(`HolonomyIdentification.lean`). That proof works because a constant
+connection's four edges are exponentials, so `H·(e^Y e^X) = e^X e^Y` is an
+exact identity and no expansion of any single edge is needed. A general C1
+connection has no such identity: its edges are transports. Every edge then
+has to be expanded to second order by hand, and this is that expansion.
+-/
+
+import PhysProof.Geometry.FiberBundle.UnitaryBundleLift
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
+
+set_option autoImplicit false
+
+namespace PhysProof
+namespace UnitaryBundleLift
+
+open Set MeasureTheory
+
+variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸]
+  [StarRing 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸]
+
+/-- **The second Dyson term.** `∫₀ᵀ A(t)·(∫₀ᵗ A(u) du) dt` — the ordered
+double integral. The inner integral is *not* pulled out: for a
+non-commuting coefficient the order matters, and writing it as `½(∫A)²`
+would be false. -/
+noncomputable def dysonSecond (A : ℝ → 𝔸) (T : ℝ) : 𝔸 :=
+  ∫ t in (0 : ℝ)..T, A t * (∫ u in (0 : ℝ)..t, A u)
+
+/-- **The degenerate check**: for a constant coefficient the Dyson term is
+`½(T•a)²` — exactly the quadratic term of `exp(-(T•a))`'s series, with the
+sign absorbed since the transport solves `g' = −A·g`. So the general
+statement below collapses on constants to the second-order expansion of the
+exponential, which is the consistency the road's non-degeneracy roster
+demands. -/
+theorem dysonSecond_const (a : 𝔸) (T : ℝ) :
+    dysonSecond (fun _ => a) T = (T ^ 2 / 2) • (a * a) := by
+  have hinner : ∀ t : ℝ, (∫ _u in (0 : ℝ)..t, a) = t • a := by
+    intro t; rw [intervalIntegral.integral_const]; simp
+  have : dysonSecond (fun _ => a) T = ∫ t in (0 : ℝ)..T, t • (a * a) := by
+    rw [dysonSecond]
+    refine intervalIntegral.integral_congr (fun t _ => ?_)
+    rw [hinner t, mul_smul_comm]
+  rw [this, intervalIntegral.integral_smul_const]
+  congr 1
+  rw [integral_id]
+  ring
+
+/-- **The constant-coefficient model is the exponential's own truncation.**
+
+    1 − ∫₀ᵀ a + dysonSecond (fun _ => a) T = 1 − T•a + ½(T•a)²
+
+and the right-hand side is `exp(-(T•a))` cut after the quadratic term. This
+is the road's non-degeneracy obligation for this unit discharged as a
+theorem: on the one family where the answer is independently known, the
+second-order model this module builds agrees with it. -/
+theorem const_second_order_model (a : 𝔸) (T : ℝ) :
+    (1 : 𝔸) - (∫ _t in (0 : ℝ)..T, a) + dysonSecond (fun _ => a) T
+      = 1 - T • a + (2⁻¹ : ℝ) • ((T • a) * (T • a)) := by
+  have hsq : (T • a) * (T • a) = (T ^ 2) • (a * a) := by
+    rw [smul_mul_assoc, mul_smul_comm, smul_smul, ← pow_two]
+  rw [dysonSecond_const, intervalIntegral.integral_const, hsq, smul_smul]
+  simp only [sub_zero]
+  congr 2
+  ring
+
+/-- **The transport, to second order.**
+
+    ‖g T − (1 − ∫₀ᵀ A + dysonSecond A T)‖ ≤ C³ · (‖1‖ · exp(C·T)) · T³
+
+with `C` a bound on the coefficient. The `O(T²)` term s876 left unnamed is
+now named, and the error is one order smaller.
+
+`A` is asked to be continuous on all of `ℝ` rather than on the window: the
+primitive `t ↦ ∫₀ᵗ A` has to be continuous for the double integral to be
+integrable, and the window-local hypothesis does not give that. Every caller
+in this development has global continuity — the four edges of a
+`PlanarConnection` are fully continuous by the `_admissible` lemmas, not
+merely `ContinuousOn`. -/
+theorem norm_transport_sub_second_order_le {T C : ℝ} (hT : 0 ≤ T) (hCnn : 0 ≤ C)
+    {A g : ℝ → 𝔸} (hA : Continuous A)
+    (hC : ∀ t ∈ Icc (0 : ℝ) T, ‖A t‖ ≤ C)
+    (hg0 : g 0 = 1)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) :
+    ‖g T - (1 - (∫ t in (0 : ℝ)..T, A t) + dysonSecond A T)‖
+      ≤ C ^ 3 * (‖(1 : 𝔸)‖ * Real.exp (C * T)) * T ^ 3 := by
+  set M : ℝ := ‖(1 : 𝔸)‖ * Real.exp (C * T) with hMdef
+  have hMnn : 0 ≤ M := by positivity
+  have hgcont : ContinuousOn g (Icc 0 T) := HasDerivWithinAt.continuousOn hg
+  -- the primitive is continuous, so the Dyson integrand is
+  have hprim : Continuous (fun t : ℝ => ∫ u in (0 : ℝ)..t, A u) :=
+    intervalIntegral.continuous_primitive
+      (fun a b => (hA.intervalIntegrable a b)) 0
+  -- the three integrands
+  have hi1 : IntervalIntegrable (fun t => A t * g t) volume 0 T := by
+    apply ContinuousOn.intervalIntegrable
+    rw [Set.uIcc_of_le hT]; exact hA.continuousOn.mul hgcont
+  have hi2 : IntervalIntegrable A volume 0 T := hA.intervalIntegrable 0 T
+  have hi3 : IntervalIntegrable
+      (fun t => A t * (∫ u in (0 : ℝ)..t, A u)) volume 0 T :=
+    (hA.mul hprim).intervalIntegrable 0 T
+  have hi12 : IntervalIntegrable (fun t => A t * g t - A t) volume 0 T :=
+    hi1.sub hi2
+  -- the remainder as a single integral
+  set R : ℝ → 𝔸 :=
+    fun t => A t * (g t - (1 - ∫ u in (0 : ℝ)..t, A u)) with hRdef
+  have hRpt : ∀ t : ℝ,
+      R t = (A t * g t - A t) + A t * (∫ u in (0 : ℝ)..t, A u) := by
+    intro t; rw [hRdef]; simp only []; noncomm_ring
+  have hRint : (∫ t in (0 : ℝ)..T, R t)
+      = ((∫ t in (0 : ℝ)..T, A t * g t) - ∫ t in (0 : ℝ)..T, A t)
+        + dysonSecond A T := by
+    have hcongr : (∫ t in (0 : ℝ)..T, R t)
+        = ∫ t in (0 : ℝ)..T,
+            ((A t * g t - A t) + A t * (∫ u in (0 : ℝ)..t, A u)) :=
+      intervalIntegral.integral_congr (fun t _ => hRpt t)
+    rw [hcongr, intervalIntegral.integral_add hi12 hi3,
+      intervalIntegral.integral_sub hi1 hi2, dysonSecond]
+  -- the algebra: the target IS minus that integral
+  have hIF : g T = 1 - ∫ t in (0 : ℝ)..T, A t * g t :=
+    transport_integral_form hT hA.continuousOn hg0 hg
+  have htarget : g T - (1 - (∫ t in (0 : ℝ)..T, A t) + dysonSecond A T)
+      = -∫ t in (0 : ℝ)..T, R t := by
+    rw [hIF, hRint]; abel
+  rw [htarget, norm_neg]
+  -- the pointwise bound, from s876 read at the inner window
+  have hbound : ∀ t ∈ Set.uIoc (0 : ℝ) T, ‖R t‖ ≤ C ^ 3 * M * T ^ 2 := by
+    intro t ht
+    have htIcc : t ∈ Icc (0 : ℝ) T := by
+      rw [Set.uIoc_of_le hT] at ht; exact ⟨ht.1.le, ht.2⟩
+    have hsub : Icc (0 : ℝ) t ⊆ Icc (0 : ℝ) T :=
+      Set.Icc_subset_Icc le_rfl htIcc.2
+    have hgt : ∀ s ∈ Icc (0 : ℝ) t,
+        HasDerivWithinAt g (-(A s * g s)) (Icc (0 : ℝ) t) s :=
+      fun s hs => (hg s (hsub hs)).mono hsub
+    have hinner := norm_transport_sub_first_order_le (T := t) (C := C)
+      htIcc.1 hCnn hA.continuousOn (fun s hs => hC s (hsub hs)) hg0 hgt
+    -- C * (C * (‖1‖ * exp (C*t)) * t) * t ≤ C² * M * T²
+    have hexpmono : Real.exp (C * t) ≤ Real.exp (C * T) :=
+      Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left htIcc.2 hCnn)
+    have hMt : ‖(1 : 𝔸)‖ * Real.exp (C * t) ≤ M := by
+      rw [hMdef]; exact mul_le_mul_of_nonneg_left hexpmono (norm_nonneg _)
+    have hstep : ‖g t - (1 - ∫ u in (0 : ℝ)..t, A u)‖ ≤ C ^ 2 * M * T ^ 2 := by
+      refine hinner.trans ?_
+      have ht2 : t ^ 2 ≤ T ^ 2 := by nlinarith [htIcc.1, htIcc.2]
+      have key : (‖(1 : 𝔸)‖ * Real.exp (C * t)) * t ^ 2 ≤ M * T ^ 2 :=
+        mul_le_mul hMt ht2 (by positivity) hMnn
+      calc C * (C * (‖(1 : 𝔸)‖ * Real.exp (C * t)) * t) * t
+          = C ^ 2 * ((‖(1 : 𝔸)‖ * Real.exp (C * t)) * t ^ 2) := by ring
+        _ ≤ C ^ 2 * (M * T ^ 2) := mul_le_mul_of_nonneg_left key (sq_nonneg C)
+        _ = C ^ 2 * M * T ^ 2 := by ring
+    calc ‖R t‖ ≤ ‖A t‖ * ‖g t - (1 - ∫ u in (0 : ℝ)..t, A u)‖ :=
+          norm_mul_le _ _
+      _ ≤ C * (C ^ 2 * M * T ^ 2) :=
+          mul_le_mul (hC t htIcc) hstep (norm_nonneg _) hCnn
+      _ = C ^ 3 * M * T ^ 2 := by ring
+  have := intervalIntegral.norm_integral_le_of_norm_le_const hbound
+  rw [sub_zero, abs_of_nonneg hT] at this
+  calc ‖∫ t in (0 : ℝ)..T, R t‖ ≤ C ^ 3 * M * T ^ 2 * T := this
+    _ = C ^ 3 * M * T ^ 3 := by ring
+
+-- Type-check verification (Core Principle 6)
+#check @dysonSecond
+#check @dysonSecond_const
+#check @const_second_order_model
+#check @norm_transport_sub_second_order_le
+
+-- Inline probe (Core Principle 6): at the zero window the Dyson term
+-- vanishes, so the second-order statement degenerates to `‖1 − 1‖ ≤ 0`.
+example (A : ℝ → 𝔸) : dysonSecond A 0 = 0 := by
+  rw [dysonSecond, intervalIntegral.integral_same]
+
+end UnitaryBundleLift
+end PhysProof
+
+-- ============================================================
+-- Sorry regression guards
+namespace PhysProof.UnitaryBundleLift
+assert_no_sorry dysonSecond_const
+assert_no_sorry const_second_order_model
+assert_no_sorry norm_transport_sub_second_order_le
+end PhysProof.UnitaryBundleLift
+-- ============================================================
+
+-- ============================================================
+-- Pure-kernel guards
+namespace PhysProof.UnitaryBundleLift
+assert_pure_kernel dysonSecond_const
+assert_pure_kernel const_second_order_model
+assert_pure_kernel norm_transport_sub_second_order_le
+end PhysProof.UnitaryBundleLift
+-- ============================================================

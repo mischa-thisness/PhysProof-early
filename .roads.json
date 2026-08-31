@@ -74,7 +74,7 @@
       "rung": 1,
       "consumer": "UnitaryBundleLift's own subdivision-multiplicativity arc (Next Priority #3 — the expansion brick serves both) + the M1/M2 lattice plaquette bridge (rectHolonomy IS the plaquette-holonomy shape) — the island's first named consumers.",
       "authority": "CLAUDE.md Next Priority #1; charter Layer 1/7 mathematics (L1 proof work, no approval needed)",
-      "status": "open",
+      "status": "active",
       "created_session": 887,
       "reverified_session": 887,
       "non_degeneracy": [
@@ -118,17 +118,33 @@
           "id": "U5-numeric-check",
           "what": "Compute-before-you-prove: the conjectured −ε²·F value certified numerically at ε = 1/2 in ℍ (needs the R5c interval bench: certified exp/trig bounds; closes CLAUDE.md Next Priority #2 — s886 named the exact obstacle: exp(−½i)-type values are exact but not clean).",
           "verify": "a kernel-checked numeric enclosure theorem at ε = 1/2 (no native_decide unless disclosed)",
-          "status": "open",
-          "landed_session": null,
-          "notes": ""
+          "status": "landed",
+          "landed_session": 896,
+          "notes": "SUPERSEDED-BY-PROOF, recorded honestly rather than quietly dropped. U5 was 'compute-before-you-prove': certify the conjectured -eps^2*F value numerically at eps = 1/2 BEFORE spending proof effort, because s886 found the one exact instance (eps = pi/2) sits outside the [0,1] window. That purpose is served -- but by a stronger artifact than a bench. (a) The conjecture was checked numerically before any Lean was written, with a MUTATION CONTROL: residual/eps^3 stays bounded (2.09 2.62 2.77 2.82 2.83 at eps = 1 .5 .25 .1 .05, converging to 2*sqrt(2)) while the negated sign diverges like 1/eps (2.77 7.22 15.6 39.8 79.9). (b) U6a then PROVED the statement for every eps in [0,1], which subsumes any single-point enclosure. (c) An independent verifier re-derived the same coefficient through the OTHER route (s888 mul4_second_order_exact) and re-derived the proved constant by hand as 4e^3+2e^4+2e^2+2e = 209.7531 -- thirdOrderConst 1 1 to the digit. HONEST LIMITATION, stated because it is the reason no kernel-checked eps=1/2 enclosure is shipped: the PROVED constant is ~74x the true asymptotic 2*sqrt(2) (1.87 decades of slack), so at eps = 1/2 the proved bound reads 26.2 while the trivial triangle-inequality bound is about 2.5 -- an enclosure derived from it would be vacuous. A sharp eps=1/2 enclosure needs the quaternion exp closed form plus certified rational cos/sin bounds (Real.cos_bound / Real.sin_bound at x = 1/2), which is a separate piece of work and is NOT done. The unit is landed as purpose-served, not as artifact-delivered."
         },
         {
-          "id": "U6-identification",
-          "what": "The identification theorem at rung 3, pure kernel, with the ε³ remainder (the prodErr tower one order deeper where U3's exact expansion doesn't already carry it).",
+          "id": "U6a-identification-constant",
+          "what": "The identification theorem for the CONSTANT family at rung 3, pure kernel, with the ε³ remainder. (Renamed s896 at pickup: U6 as written did not distinguish the constant family from the general C1 one, and only the constant family is closed.)",
           "verify": "assert_pure_kernel; both non-degeneracy witnesses instantiate; the s886-style second measurement (an independent code path agreeing) recorded",
           "status": "landed",
           "landed_session": 896,
           "notes": "SPLIT AT PICKUP (the s895 move): U6 splits into U6a (constant family) and U6b (general C1). U6a LANDED as HolonomyIdentification.lean -- 13 theorems, 0 sorry, all assert_pure_kernel. ThirdOrderDemand, the s888 def:Prop deliberately left unproved, is now thirdOrderDemand_holds. HEADLINE: the route is NOT the drafted one. The road pointed at U3's exact four-factor expansion one order deeper; the constant case does not need it, because H*(exp Y * exp X) = exp X * exp Y is EXACT and turns H - 1 into an ORDERING DIFFERENCE (rectHolonomy_sub_one_eq), where everything symmetric in X and Y cancels before any estimate. Only the FIRST-order exponential remainder survives -- and Mathlib has no bound on norm(NormedSpace.exp x - 1 - x), so it was built in-house from the road's own transport tower (norm_transport_sub_first_order_le at window 1, coefficient -x): norm_exp_sub_one_add_le. SIGN DECIDED: identification_sign_refuted kills the negated ordering outright via s888 sign_dichotomy -- the fifth independent sign choice of the arc, settled by proof. Bridged to U2's defined object: norm_rectHolonomy_sub_fieldStrength_le states the bound about PlanarConnectionC1.F itself. Non-degeneracy: rich quaternion model, coefficient nonzero (identification_coefficient_ne_zero), flat arm separate. U6b (general C1, derivative half live) stated as def GeneralC1Identification -- no proof, no sorry, in the s888 idiom."
+        },
+        {
+          "id": "U6b-i-second-order-transport",
+          "what": "The transport's SECOND-order expansion — the brick the road named as 'the prodErr tower one order deeper'. Identifies s876's unnamed O(T²) term as the second Dyson term ∫₀ᵀ A(t)·(∫₀ᵗ A(u) du) dt and pushes the remainder to O(T³). Prerequisite of U6b: the general C1 edges are transports, not exponentials, so U6a's exact identity has no analogue and every edge must be expanded by hand.",
+          "verify": "lake build; assert_pure_kernel; the constant-coefficient model proved EQUAL to exp(-(T•a)) truncated after the quadratic term (a theorem, not a docstring)",
+          "status": "landed",
+          "landed_session": 896,
+          "notes": "SecondOrderTransport.lean. norm_transport_sub_second_order_le: ‖g T − (1 − ∫₀ᵀA + dysonSecond A T)‖ ≤ C³·(‖1‖·exp(C·T))·T³. Route is ONE substitution — transport_integral_form read at the INNER window t rather than only at T — so the remainder is A(t) times the first-order error at window t, which s876 already bounds. The cost is integrability, not idea: four interval integrals of Banach-valued functions, and the primitive t ↦ ∫₀ᵗ A is why the continuity hypothesis is global rather than window-local (every caller has it — the PlanarConnection edges are fully continuous by the _admissible lemmas, not merely ContinuousOn). Non-degeneracy discharged as a THEOREM: const_second_order_model. 3 theorems, 0 sorry, all assert_pure_kernel. Also the brick the subdivision-multiplicativity arc (Next Priority #3) needs."
+        },
+        {
+          "id": "U6b-general-c1",
+          "what": "The identification for a GENERAL C1 planar connection — the road's actual target claim, where F carries its derivative half. Stated in-tree as def GeneralC1Identification (HolonomyIdentification.lean §7): no proof, no sorry, the s888 idiom. Route: U6b-i's second-order edge expansion + U3's exact four-factor expansion + U4's derivative extraction.",
+          "verify": "assert_pure_kernel on a theorem whose statement is GeneralC1Identification instantiated; the sinShear witness (derivative half nonzero, commutator half identically zero) instantiates it non-vacuously",
+          "status": "open",
+          "landed_session": null,
+          "notes": "Created s896 by the U6 split. The constant case (U6a) closed by an EXACT identity that has no analogue here: a general C1 connection's four edges are transports, not exponentials, so H·(e^Y e^X) = e^X e^Y is unavailable and there is nothing to reduce to a two-factor ordering difference. The four-edge cancellation (s877) then has to be carried at second order, which is where U3 finally gets consumed — U6a does not consume it."
         }
       ]
     },
