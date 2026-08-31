@@ -147,6 +147,14 @@
           "notes": "SecondOrderProduct.lean. prodErr2 + norm_mul_sub_second_order_le (two-factor) + norm_mul4_sub_second_order_le (three nested applications; the four-factor model's second-order part is SumQ + Sum_{i<j} Xi*Xj, the ordered pairs sum). Two theorems pin the grade claim rather than asserting it: prodErr2_cubic_floor evaluates the new budget at (r,m,q) = (eps^3, eps, eps^2) and its lowest term is eps^3, while prodErr_quadratic_floor evaluates the OLD budget at the same substitution and it carries an eps^2 — the term that makes the first-order tower blind to a commutator. 5 theorems, 0 sorry, all assert_pure_kernel. This is where U3 finally gets consumed: U6a did not need it."
         },
         {
+          "id": "U6b-iii-reversed-edge",
+          "what": "The RETURN edge at second order, and the source of the commutator. s878 flipped the first-order sign (star (1 - INT A) = 1 + INT A for anti-Hermitian A). At second order star does something else: it REVERSES the order of the Dyson term. The forward edge carries INT A(t)(INT_0^t A), the return edge INT (INT_0^t A)A(t), and their difference is an integral of commutators — the only place a bracket can enter the tower, because everything else in it is a norm.",
+          "verify": "lake build; assert_pure_kernel; the forward/reverse difference proved EQUAL to an integral of brackets, and proved to VANISH for a constant coefficient (one edge with itself contributes no commutator)",
+          "status": "landed",
+          "landed_session": 897,
+          "notes": "Appended to SecondOrderTransport.lean. dysonSecondRev + star_dysonSecond (the two sign flips from star(A t) = -A t cancel and leave the factors exchanged) + norm_star_transport_sub_second_order_le (same bound as the forward one, star being an isometry) + dysonSecond_sub_rev (= INT_0^T [A t, INT_0^t A]) + dysonSecond_eq_rev_const (the degenerate check: constant coefficient, bracket identically zero, so the field strength's [A1,A2] comes from two DIFFERENT components, never from one edge with itself). 5 theorems, 0 sorry, all assert_pure_kernel."
+        },
+        {
           "id": "U6b-general-c1",
           "what": "The identification for a GENERAL C1 planar connection — the road's actual target claim, where F carries its derivative half. Stated in-tree as def GeneralC1Identification (HolonomyIdentification.lean §7): no proof, no sorry, the s888 idiom. Route: U6b-i's second-order edge expansion + U3's exact four-factor expansion + U4's derivative extraction.",
           "verify": "assert_pure_kernel on a theorem whose statement is GeneralC1Identification instantiated; the sinShear witness (derivative half nonzero, commutator half identically zero) instantiates it non-vacuously",

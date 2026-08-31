@@ -198,11 +198,128 @@ theorem norm_transport_sub_second_order_le {T C : ℝ} (hT : 0 ≤ T) (hCnn : 0 
   calc ‖∫ t in (0 : ℝ)..T, R t‖ ≤ C ^ 3 * M * T ^ 2 * T := this
     _ = C ^ 3 * M * T ^ 3 := by ring
 
+/-! ## The reversed edge, and where the commutator comes from
+
+A rectangle's four edges are not traversed in the same direction: two of
+them contribute `star` of a forward transport (s878). At first order that
+only flips a sign — `star (1 − ∫A) = 1 + ∫A` for anti-Hermitian `A` — and
+the four first-order terms then pair up into the transverse differences
+s877 bounds.
+
+At second order it does something else, and this is the mechanism the
+`−ε²·F` identification runs on: `star` **reverses the order** of the Dyson
+term. The forward edge carries `∫ A(t)·(∫₀ᵗ A)`, the return edge carries
+`∫ (∫₀ᵗ A)·A(t)`, and their difference is an integral of commutators. A
+norm budget cannot produce that; only keeping the two orders apart can. -/
+
+/-- **The order-reversed Dyson term** — what a return edge contributes at
+second order. -/
+noncomputable def dysonSecondRev (A : ℝ → 𝔸) (T : ℝ) : 𝔸 :=
+  ∫ t in (0 : ℝ)..T, (∫ u in (0 : ℝ)..t, A u) * A t
+
+/-- **`star` reverses the Dyson term** (anti-Hermitian coefficient). The two
+sign flips from `star (A t) = −A t` cancel, and what is left is the same
+double integral with its two factors exchanged. -/
+theorem star_dysonSecond [NormedStarGroup 𝔸] {A : ℝ → 𝔸} (hA : Continuous A)
+    (hanti : ∀ t, star (A t) = -A t) (T : ℝ) :
+    star (dysonSecond A T) = dysonSecondRev A T := by
+  have hprim : Continuous (fun t : ℝ => ∫ u in (0 : ℝ)..t, A u) :=
+    intervalIntegral.continuous_primitive
+      (fun a b => (hA.intervalIntegrable a b)) 0
+  have hi : IntervalIntegrable
+      (fun t => A t * (∫ u in (0 : ℝ)..t, A u)) volume 0 T :=
+    (hA.mul hprim).intervalIntegrable 0 T
+  rw [dysonSecond, star_intervalIntegral _ hi, dysonSecondRev]
+  refine intervalIntegral.integral_congr (fun t _ => ?_)
+  have hstarPrim : star (∫ u in (0 : ℝ)..t, A u) = -∫ u in (0 : ℝ)..t, A u := by
+    rw [star_intervalIntegral A (hA.intervalIntegrable 0 t)]
+    simp only [hanti]
+    rw [intervalIntegral.integral_neg]
+  rw [star_mul, hstarPrim, hanti t, neg_mul_neg]
+
+/-- **The return edge, to second order.**
+
+`‖star (g T) − (1 + ∫₀ᵀ A + dysonSecondRev A T)‖ ≤ C³·(‖1‖·exp(C·T))·T³`
+
+— the `+` on the first-order term is s878's sign flip, and the second-order
+term is the *reversed* Dyson term. `star` is an isometry, so the bound is
+the forward one unchanged. -/
+theorem norm_star_transport_sub_second_order_le [NormedStarGroup 𝔸]
+    {T C : ℝ} (hT : 0 ≤ T) (hCnn : 0 ≤ C)
+    {A g : ℝ → 𝔸} (hA : Continuous A)
+    (hC : ∀ t ∈ Icc (0 : ℝ) T, ‖A t‖ ≤ C)
+    (hanti : ∀ t, star (A t) = -A t)
+    (hg0 : g 0 = 1)
+    (hg : ∀ t ∈ Icc (0 : ℝ) T,
+      HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) T) t) :
+    ‖star (g T) - (1 + (∫ t in (0 : ℝ)..T, A t) + dysonSecondRev A T)‖
+      ≤ C ^ 3 * (‖(1 : 𝔸)‖ * Real.exp (C * T)) * T ^ 3 := by
+  have hAint : IntervalIntegrable A volume 0 T := hA.intervalIntegrable 0 T
+  have hflip : star (1 - (∫ t in (0 : ℝ)..T, A t) + dysonSecond A T)
+      = 1 + (∫ t in (0 : ℝ)..T, A t) + dysonSecondRev A T := by
+    rw [star_add, star_sub, star_one, star_intervalIntegral A hAint,
+      star_dysonSecond hA hanti T]
+    simp only [hanti]
+    rw [intervalIntegral.integral_neg, sub_neg_eq_add]
+  rw [← hflip, ← star_sub, norm_star]
+  exact norm_transport_sub_second_order_le hT hCnn hA hC hg0 hg
+
+/-- **Where the commutator comes from.** The forward and reversed Dyson
+terms differ by an integral of commutators:
+
+    dysonSecond A T − dysonSecondRev A T = ∫₀ᵀ ⁅A t, ∫₀ᵗ A u du⁆ dt
+
+A rectangle pairs each edge with its reverse, so this difference is what
+survives the second-order cancellation — and it is the only place a
+`⁅·,·⁆` can enter, because every other term in the tower is a norm. For a
+constant coefficient the bracket vanishes identically, which is the
+degenerate check: a single constant edge contributes no commutator, and the
+`[A₁,A₂]` of the field strength comes from the *two different* components,
+not from one edge with itself. -/
+theorem dysonSecond_sub_rev [NormedStarGroup 𝔸] {A : ℝ → 𝔸}
+    (hA : Continuous A) (T : ℝ) :
+    dysonSecond A T - dysonSecondRev A T
+      = ∫ t in (0 : ℝ)..T, ⁅A t, ∫ u in (0 : ℝ)..t, A u⁆ := by
+  have hprim : Continuous (fun t : ℝ => ∫ u in (0 : ℝ)..t, A u) :=
+    intervalIntegral.continuous_primitive
+      (fun a b => (hA.intervalIntegrable a b)) 0
+  have hi1 : IntervalIntegrable
+      (fun t => A t * (∫ u in (0 : ℝ)..t, A u)) volume 0 T :=
+    (hA.mul hprim).intervalIntegrable 0 T
+  have hi2 : IntervalIntegrable
+      (fun t => (∫ u in (0 : ℝ)..t, A u) * A t) volume 0 T :=
+    (hprim.mul hA).intervalIntegrable 0 T
+  rw [dysonSecond, dysonSecondRev, ← intervalIntegral.integral_sub hi1 hi2]
+  refine intervalIntegral.integral_congr (fun t _ => ?_)
+  rw [Ring.lie_def]
+
+/-- **The degenerate check**: for a constant coefficient the bracket
+vanishes at every `t`, so forward and reversed Dyson terms coincide. One
+edge with itself contributes no commutator — the field strength's
+`[A₁, A₂]` comes from two *different* components. -/
+theorem dysonSecond_eq_rev_const [NormedStarGroup 𝔸] (a : 𝔸) (T : ℝ) :
+    dysonSecond (fun _ => a) T = dysonSecondRev (fun _ => a) T := by
+  have h := dysonSecond_sub_rev (A := fun _ : ℝ => a) continuous_const T
+  have hzero : (∫ t in (0 : ℝ)..T, ⁅a, ∫ _u in (0 : ℝ)..t, a⁆) = 0 := by
+    have : ∀ t : ℝ, ⁅a, ∫ _u in (0 : ℝ)..t, a⁆ = 0 := by
+      intro t
+      rw [intervalIntegral.integral_const]
+      simp only [sub_zero]
+      rw [Ring.lie_def, mul_smul_comm, smul_mul_assoc, sub_self]
+    rw [intervalIntegral.integral_congr (fun t _ => this t)]
+    simp
+  rw [hzero] at h
+  exact sub_eq_zero.mp h
+
 -- Type-check verification (Core Principle 6)
 #check @dysonSecond
 #check @dysonSecond_const
 #check @const_second_order_model
 #check @norm_transport_sub_second_order_le
+#check @dysonSecondRev
+#check @star_dysonSecond
+#check @norm_star_transport_sub_second_order_le
+#check @dysonSecond_sub_rev
 
 -- Inline probe (Core Principle 6): at the zero window the Dyson term
 -- vanishes, so the second-order statement degenerates to `‖1 − 1‖ ≤ 0`.
@@ -218,6 +335,10 @@ namespace PhysProof.UnitaryBundleLift
 assert_no_sorry dysonSecond_const
 assert_no_sorry const_second_order_model
 assert_no_sorry norm_transport_sub_second_order_le
+assert_no_sorry star_dysonSecond
+assert_no_sorry norm_star_transport_sub_second_order_le
+assert_no_sorry dysonSecond_sub_rev
+assert_no_sorry dysonSecond_eq_rev_const
 end PhysProof.UnitaryBundleLift
 -- ============================================================
 
@@ -227,5 +348,9 @@ namespace PhysProof.UnitaryBundleLift
 assert_pure_kernel dysonSecond_const
 assert_pure_kernel const_second_order_model
 assert_pure_kernel norm_transport_sub_second_order_le
+assert_pure_kernel star_dysonSecond
+assert_pure_kernel norm_star_transport_sub_second_order_le
+assert_pure_kernel dysonSecond_sub_rev
+assert_pure_kernel dysonSecond_eq_rev_const
 end PhysProof.UnitaryBundleLift
 -- ============================================================
