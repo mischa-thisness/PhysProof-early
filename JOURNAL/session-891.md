@@ -14,10 +14,14 @@ last session.
 
 **Outcome.** The rule paid three times over, in a way I did not expect: the
 defective thing was the **specification** in every case, and in one case a
-specification that Lean's own grammar forbids. Seven commits, zero Lean
+specification that Lean's own grammar forbids. Fourteen commits, zero Lean
 statements touched, the honest-count ledger unmoved at 7 open / 657 headline /
 557 genuine — and the meta-review that was due this session went **critical →
-moderate** on repairs that changed no count at all.
+minor**, from two FAILs to zero, on repairs that changed no count at all.
+
+It also cost me two corrections of my own, both on numbers I read rather than
+derived, and both caught before push. Those are in *What worked / what didn't*
+and heartbeat 630, not softened here.
 
 Mandatory-docs contract: **40/40 read, 0 partial, 0 unread**, verified by
 `verify-docs-read.py` before any agent dispatch.
@@ -49,13 +53,51 @@ planting the defect it exists to catch:
   not the aggregate, protects its negative controls.
 - **`docs/SVG-PROTOCOL.md`** — the `-->` trap that silently truncates a LAYOUT
   sketch.
+- **`journal-quality.py`** — stops advertising a dimension that s890 demoted
+  out of the score for being anti-correlated with substance.
+- **`meta-review.py` (second pass)** — `emission_compliance` was dividing four
+  sessions of data by twenty; `thinking` counts an event type nothing emits.
+- **`.gitignore`** — the s820 session-log rule, outrun by its own naming.
+- **Three LEI-B scripts** (`check-module-header`, `check-insider-density`,
+  `lift-module-header`) with fixtures, six report-only `make` targets, and
+  their adversarial verdicts persisted to `META/`.
 
 ## What we advanced but didn't complete
 
-- **`prop-2026-08-30-002` remains open.** The three scripts it names
-  (`check-module-header.py`, `check-insider-density.py`,
-  `lift-module-header.py`) were built and adversarially verified this session;
-  the papers render-audit plumbing (A9) was investigated but not implemented.
+- **`prop-2026-08-30-002` remains open.** The three scripts it names all landed,
+  wired as six report-only `make` targets and deliberately kept out of
+  `INTEGRITY_CHECKS`. The papers render-audit plumbing (A9) is the last item and
+  was **not** delivered — see the scout failures below.
+
+  **Adversarial verification: 3 × SHIP_WITH_FIXES, none clean** — the house
+  pattern for every detector this project has audited that way. 51 live findings
+  spot-checked at source, 32 must-fixes, 31 false positives, 20 overclaims, all
+  persisted to `META/lei-b-verification-2026-08-30.md` rather than left in a
+  session-local transcript. The sharpest catch is a **fourth bug class** in
+  `check-module-header` that the author's own 16-hit first-run pass and five
+  mutants all missed: `DECL_RE` and `IMPORT_RE` match **raw** lines, so
+  declarations and imports written *inside* `@dashboard` and `NARRATIVE` comment
+  blocks count as real ones. 18 of 74 `after_first_decl` verdicts are false —
+  24.3 % on that class — and six further rules survive mutation untouched, so
+  their fixtures are decoration. These ship as **disclosed** defects on
+  report-only, ungated scripts; the fixes are next-session work and the verdicts
+  file is the list.
+
+- **Three of the nine agents failed** — all three read-only scouts, on
+  `StructuredOutput` retry-cap exhaustion (5 failed calls each, no valid
+  output). Consequences, stated rather than glossed:
+  - The **papers render-audit** investigation (A9) produced nothing durable. Its
+    question — what the 25 surface-3 failures actually are, given that the
+    package's own `kv_populate_failed` vocabulary appears **nowhere** in the tree
+    — is still open and is now the last LEI-B item.
+  - The **stuck-log** investigation (`driverless_session` ×21,
+    `journal_quality` ×35) produced nothing durable. The s890 narrative asked for
+    that hour and it did not happen. Two adjacent instruments were audited
+    instead, by accident of the meta-review being due.
+  - **`pexp-888-01` survived its agent's failure**, because that scout was
+    authorized to *write* and did: the measurement is in the ledger with a
+    substantive note. A deliverable that lands in the repo outlives a return
+    channel that does not. That is a design lesson for how these are briefed.
 - **`prop-2026-08-30-003` (a) and (b)** stay for Mischa: they split a
   **published count**, which DIRECTIVES s837 keeps gated even under the
   blanket L2. Only the ungated docstring half landed.
@@ -93,6 +135,26 @@ the thing, none in the hour spent reading the package that contains them:
 before starting. It contains all three defects. Care was not the instrument;
 execution was.
 
+**And the same failure, twice, from me — on data rather than code.** The
+plant-the-defect reflex held for every line I wrote this session and failed
+twice for things I *read*:
+
+1. I quoted `.module-header-report.json`'s rollup as final in a commit message
+   while its author agent was still working. Out by 155 files (PRESENT_LATE
+   123 → 278 → verifier-corrected 273). Caught by re-running the tool.
+2. I repeated the `exposition_line` finding from an agent's report because it
+   was interesting and fit the theme, and never ran it. The verifier measured
+   the opposite. Retracted above.
+
+Plus a third, mechanical: correcting (1), I ran `git commit --amend` with no
+pathspec and swallowed 36 staged state files into a commit about linters —
+the exact trap `memory/feedback_commit_pathspec_not_index` documents, hit one
+command after I had quoted that discipline. All three caught before push, none
+by remembering. Heartbeat 628 named this boundary — the reflex is attached to
+"code I wrote", not "data I am reading" — and writing it down a second time
+has not fixed it. Logged as `pexp-891-02` with a falsifier: re-derive any
+number before quoting it, from the tool rather than from its output file.
+
 **A finding worded so that verifying it refutes it will be ignored.**
 meta-review has auto-filed the same FAIL four times — `prop-2026-08-12-016`,
 `-08-18-001`, `-08-21-001`, and today — about `quantumDiscord_nonneg` and
@@ -124,6 +186,14 @@ committed `.sorry-db` has it; only the working tree between scan and close-out
 does not. Observed in this session's tree and in the s839/s840 close-out logs,
 both printing "(first baseline)". Stated limit: s849 printed "(unchanged)", so
 the baseline *does* sometimes survive and I have not established why.
+
+The confirming detail is the writer's own comment. `end-session.sh:790` reads
+*"Store vacuous count in `.sorry-db` for next session's baseline"* — the intent
+is stated in the source, in those words, and the pipeline between the write and
+the read is what defeated it. With `meta` carried across the rebuild the chain
+closes: close-out writes the count, the next session's scan preserves it, that
+session's close-out reads it as `BEFORE_VACUOUS` and the comparison at line 594
+can finally run.
 
 **The 2026-08-06 repair fixed the writer and left the skew.** Chasing
 meta-review's standing "1130 non-standard stop reasons" found that 982 of the
@@ -323,15 +393,53 @@ human-visible, and wired so that deleting it re-opens the complaint.
 
 ## What should happen next
 
-1. **`prop-2026-08-30-001` needs Mischa's per-item pass, and A5 now needs an
-   amended template first.** The house style as written is ungrammatical: it
-   requires the `/-!` above the imports in 403 of 405 files. The amendment is
-   small — either the header goes *after* the imports and *after* `@dashboard`,
-   or `@dashboard` moves below the imports too, which A5 does not propose and
-   which touches the two `@dashboard` inserters. Do not apply any header lift
-   until this is settled; that is why the lifter ships unapplied.
+1. **`prop-2026-08-30-001` needs Mischa's per-item pass, and A5 needs two
+   amendments before anyone applies anything.**
+   - *The template is ungrammatical.* It requires the `/-!` above the imports in
+     403 of 405 files, and Lean forbids a command before `import`. The only
+     legal placement is immediately after the last import.
+   - *The move destroys the dashboard's node bodies, and A5's risk list points
+     at the wrong consumers.* A5 names `enrich-references.py` and
+     `apply-paper-links.py` as the inserters to re-test; both are **fine** —
+     each pattern-matches its anchor rather than assuming line 1. The consumer
+     it does not name is the one that matters: `sorry-scan.sh` stores the
+     post-`---` body as `node.body` in `.sorry-db`, and `client-app.js` reads it
+     at `:6978` and renders it at `:13379` in the node-inspect panel. A
+     move-mode lift empties that field. Verified on a real node: `mutation_test`'s
+     `body` currently holds its entire `@experiment` YAML block, so for
+     experiment-bearing files a move would take out **benchmark data**, not just
+     prose. A mirror mode, or teaching the pipeline to read the `/-!`, is a
+     precondition.
+   - ~~*And the lift would move the metric the wrong way.*~~ **RETRACTED.** I
+     emitted this, put it in a commit message and wrote it here: that the lift
+     would degrade `lei_lib`'s `exposition_line`. The adversarial verifier could
+     not reproduce it and measured the **opposite** across all 207 planned lifts
+     with the real `lean_prose_regions`. It came from the authoring agent's
+     report, fit the session's theme, and I never ran it. The two findings above
+     I verified myself at source; this one I did not. That is the entire
+     difference between them.
+
+   This is why the lifter ships written, self-tested and **unapplied**, and it
+   is the strongest argument for that discipline the session produced.
 2. **Finish `prop-2026-08-30-002`**: the papers render-audit plumbing (A9) is
-   the last item, and see the render-audit finding below before implementing.
+   the last item and its scout failed, so it starts from zero. Note before
+   beginning: the package attributes the 25 surface-3 failures to
+   `kv_populate_failed`, and that token appears **nowhere** in `scripts/` or
+   `dashboard/src`. Establish what the failures actually are before
+   implementing anything.
+
+2b. **Apply the 32 verified must-fixes** in
+   `META/lei-b-verification-2026-08-30.md`, highest first: the raw-line
+   `DECL_RE`/`IMPORT_RE` scan in `check-module-header` (18 false verdicts, and
+   it changes published numbers), the blank-line erasure and `EW-` =
+   electroweak collision in `check-insider-density`, and the two unfixtured
+   guards in the lifter. Six rules in the header linter survive mutation
+   untouched — those fixtures are decoration and should be made load-bearing
+   or removed.
+
+2c. **The stuck-log hour never happened** (`driverless_session` ×21,
+   `journal_quality` ×35). Its scout failed. The s890 narrative asked for it
+   and it is still owed.
 3. **`prop-2026-08-30-003` (a)/(b) and `-004` (b)** are decisions for Mischa,
    both small, both about published surfaces.
 4. **The dead vacuous gate deserves one more session's attention.** The
