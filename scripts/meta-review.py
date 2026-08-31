@@ -305,19 +305,60 @@ def check_emission_compliance(sessions: int) -> Dict[str, Any]:
             counts["thinking"] += 1
         if "<svg" in ln:
             counts["svg"] += 1
-    per_session = {k: v / max(1, sessions) for k, v in counts.items()}
-    below = [k for k, v in per_session.items() if v < COMPLIANCE_TARGETS[k]]
+    # s891 — DIVIDE BY THE SESSIONS THAT ARE ACTUALLY THERE.
+    #
+    # The window above is `lines[-sessions * 1500:]`, an approximation of "the
+    # last N sessions" at ~1500 lines each. But end-session.sh Phase C ROTATES
+    # activity.log at 5000 lines, so the file can never hold 20 sessions: it
+    # held 3,600 lines spanning FOUR sessions (888-891) when this was measured.
+    # The counts were then divided by the requested 20 regardless, a fivefold
+    # understatement.
+    #
+    # Measured at s891: 103 manual events in the window, 4 sessions present.
+    # Reported 5.2/15 -- a FAIL, carried as standing drift across
+    # prop-2026-08-12-006, -016, -08-18-001 and -08-21-001, whose spread
+    # (3.8, 11.2, 5.0, 3.3) is mostly just how many sessions happened to be in
+    # the rotated log that day. Truthful figure: 25.8/15, i.e. well ABOVE
+    # target. `emission-compliance.py`, the real instrument, independently
+    # scored the same session 95/100 at a 93.3% cognitive ratio -- two
+    # instruments on one subject, 5x apart, never reconciled.
+    #
+    # Count the session_start markers in the window and divide by that. Report
+    # the window actually used, so a short log reads as a short log.
+    sessions_present = len(set(re.findall(r"session_start \| session_(\d+)", "\n".join(tail))))
+    divisor = max(1, sessions_present)
+    per_session = {k: v / divisor for k, v in counts.items()}
+    # s891: `thinking` counts a literal event TYPE that nothing emits. The s310
+    # protocol's "3 thinking" is a CLASS (pivot/discovery/calibration/
+    # counterexample/connection/insight...), all of which already land in
+    # manual_activity above; there is no `thinking` type in emit.sh, none in
+    # emission-schema.py, and zero occurrences in activity.log. So this
+    # sub-target has always read 0.0/3 and always will. A target nothing can
+    # meet is a broken target, not a shortfall, and scoring it as one drags the
+    # whole check down regardless of how the session actually emitted.
+    # Reported as unmeasurable and held out of `below` — the same treatment the
+    # empty stop-log window gets. Re-pointing it at the cognitive class is a
+    # design decision (it would double-count against manual_activity), left for
+    # whoever owns the compliance targets.
+    thinking_measurable = counts["thinking"] > 0
+    below = [k for k, v in per_session.items()
+             if v < COMPLIANCE_TARGETS[k] and (k != "thinking" or thinking_measurable)]
     if not below:
         status = "pass"
     elif len(below) == 3:
         status = "fail"
     else:
         status = "warn"
+    _win = (f"{sessions_present} session(s) in the log window"
+            if sessions_present else "window carries no session_start marker")
+    _short = "" if sessions_present >= sessions else \
+        f"  [log rotates at 5000 lines; {sessions} requested, {sessions_present} available]"
     summary = (
-        f"per-session avg over {sessions}: "
+        f"per-session avg over {_win}: "
         f"manual={per_session['manual_activity']:.1f}/{COMPLIANCE_TARGETS['manual_activity']} · "
-        f"thinking={per_session['thinking']:.1f}/{COMPLIANCE_TARGETS['thinking']} · "
-        f"svg={per_session['svg']:.1f}/{COMPLIANCE_TARGETS['svg']}"
+        + (f"thinking={per_session['thinking']:.1f}/{COMPLIANCE_TARGETS['thinking']} · "
+           if thinking_measurable else "thinking=n/a (no emitter produces this type) · ")
+        + f"svg={per_session['svg']:.1f}/{COMPLIANCE_TARGETS['svg']}{_short}"
     )
     return {
         "name": "emission_compliance",
