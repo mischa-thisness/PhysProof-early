@@ -171,3 +171,47 @@
 - This falsifies one of the author's own hits_read verdicts. `PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean:2947` is listed as 'TRUE FINDING (s876 + s878)'. Two rules fired on that line. The `over_one_id` row is true; the `id_in_first_sentence` twin is FALSE - the docstring's first sentence is the bolded title `**The `O(e^2)` bound on a square, from the connection alone.**`, followed by a blank line, and s876/s878 live in the next paragraph.
 - I spot-checked 24 live hits by opening the real source at the reported line. Line numbers are exact - `grep -n` confirms 's647 regression' at client-app.js:3571, 'axiom retired s314' at :17433, 'REFUTED s800' at :18174, so first-run bug #1 really is fixed. 13 were true findings, 11 were false (but my sample was adversarially stratified toward suspect kinds, so the population rate is the measured 2.9%, not 11/24).
 
+
+---
+
+## s892 execution notes
+
+### Landed
+
+- **must-fix 1 + 2 + 3** (`check-module-header`): `DECL_RE` / `IMPORT_RE` now
+  consult the comment spans the script was already computing. Rollup corrected
+  to PRESENT_LATE 273 · PRESENT_PARTIAL 91, reproducing the verifier's
+  independent re-derivation exactly. New `prose-decl-in-comment` control, made
+  load-bearing for BOTH halves after two decorative attempts (v1 indented the
+  prose and both regexes anchor at column 0; v2 put the fake `import` before
+  the real one so `import_last` never moved).
+
+### Investigated and deliberately NOT changed
+
+- **`check-insider-density:255`, the blank-line erasure.** The defect is real
+  and reproduces exactly as reported:
+  `lean_blocks('/-- **T.**\n\nbody s498\n-/')` returns `'- **T.**\nbody s498\n'`.
+  But **the bug is in `lei_lib.lean_prose_regions`, not here** —
+  `L.lean_prose_regions` on the same input returns the same blank-line-erased
+  blob. `check-insider-density`'s own self-test carries an oracle requiring its
+  segmentation to reproduce `lei_lib`'s docstring blob *exactly*, so a local
+  fix turns the self-test red on three real files. That oracle is pinning
+  bug-compatibility with the shared library, and the right repair is in
+  `lei_lib`, where every LEI consumer would get it.
+
+  **Blast radius measured so the next session does not have to.** The LEI
+  insider-density metric is tokens per 1000 *words*; a blank line contributes
+  neither. Over the whole corpus: 501,825 docstring words, 1,424 insider
+  tokens, 2.838 per 1000 — and inserting newlines anywhere leaves both counts
+  bit-identical. So fixing `lei_lib` does **not** move `pexp-889-01`'s
+  baseline. What is *not* yet measured is the effect on `lean_prose_regions`'
+  other, line-based consumers (`first_exposition_line`, the lifter's
+  `header_zone` scan), and that is the remaining question.
+
+  Left reverted rather than shipped half-fixed: a red self-test would be worse
+  than a disclosed false-positive rate, and weakening the oracle to make a
+  local fix pass is the wrong direction on a control that exists to keep two
+  instruments measuring one corpus.
+
+- **`:308` `SENT_END_RE`** is downstream of the same erasure and should be
+  re-measured after it, not before.
