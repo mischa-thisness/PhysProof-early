@@ -512,6 +512,67 @@ theorem norm_dysonPair_sub_sq_le {A A' : ℝ → 𝔸} {C C' D T : ℝ} (hT : 0 
       exact h)
   exact this.trans (le_of_eq (by ring))
 
+
+/-! ## The Dyson term's own size
+
+The two lemmas above *compare* Dyson terms. The four-factor product expansion
+(`SecondOrder.norm_mul4_sub_second_order_le`) needs each factor's second-order
+term bounded on its own, which no earlier estimate supplies: `q₀ … q₃` are
+inputs there, not outputs. Both bounds are the crude `C²T²` — one `C·T` for
+the primitive, one for the outer integral — which is all the assembly needs,
+since every `q` enters the budget multiplied by something already `O(area)`. -/
+
+/-- **The Dyson term's crude size**: `‖dysonSecond A T‖ ≤ C²·T²`. -/
+theorem norm_dysonSecond_le {A : ℝ → 𝔸} {C T : ℝ} (hT : 0 ≤ T) (hCnn : 0 ≤ C)
+    (hA : Continuous A) (hC : ∀ t, ‖A t‖ ≤ C) :
+    ‖dysonSecond A T‖ ≤ C ^ 2 * T ^ 2 := by
+  have hinner : ∀ t ∈ Set.uIoc (0 : ℝ) T,
+      ‖A t * (∫ u in (0 : ℝ)..t, A u)‖ ≤ C ^ 2 * T := by
+    intro t ht
+    have ht' : t ∈ Ioc (0 : ℝ) T := by rwa [Set.uIoc_of_le hT] at ht
+    have hprim : ‖∫ u in (0 : ℝ)..t, A u‖ ≤ C * T := by
+      have h := intervalIntegral.norm_integral_le_of_norm_le_const
+        (f := A) (a := (0 : ℝ)) (b := t) (fun u _ => hC u)
+      rw [sub_zero, abs_of_pos ht'.1] at h
+      exact h.trans (mul_le_mul_of_nonneg_left ht'.2 hCnn)
+    calc ‖A t * (∫ u in (0 : ℝ)..t, A u)‖
+        ≤ ‖A t‖ * ‖∫ u in (0 : ℝ)..t, A u‖ := norm_mul_le _ _
+      _ ≤ C * (C * T) := mul_le_mul (hC t) hprim (norm_nonneg _) hCnn
+      _ = C ^ 2 * T := by ring
+  have h := intervalIntegral.norm_integral_le_of_norm_le_const
+    (f := fun t => A t * (∫ u in (0 : ℝ)..t, A u)) (a := (0 : ℝ)) (b := T) hinner
+  rw [sub_zero, abs_of_nonneg hT] at h
+  calc ‖dysonSecond A T‖ = ‖∫ t in (0 : ℝ)..T, A t * (∫ u in (0 : ℝ)..t, A u)‖ := by
+        rw [dysonSecond]
+    _ ≤ C ^ 2 * T * T := h
+    _ = C ^ 2 * T ^ 2 := by ring
+
+/-- **The reversed Dyson term's crude size** — the same bound, the same proof
+with the two factors of the integrand swapped. -/
+theorem norm_dysonSecondRev_le {A : ℝ → 𝔸} {C T : ℝ} (hT : 0 ≤ T) (hCnn : 0 ≤ C)
+    (hA : Continuous A) (hC : ∀ t, ‖A t‖ ≤ C) :
+    ‖dysonSecondRev A T‖ ≤ C ^ 2 * T ^ 2 := by
+  have hinner : ∀ t ∈ Set.uIoc (0 : ℝ) T,
+      ‖(∫ u in (0 : ℝ)..t, A u) * A t‖ ≤ C ^ 2 * T := by
+    intro t ht
+    have ht' : t ∈ Ioc (0 : ℝ) T := by rwa [Set.uIoc_of_le hT] at ht
+    have hprim : ‖∫ u in (0 : ℝ)..t, A u‖ ≤ C * T := by
+      have h := intervalIntegral.norm_integral_le_of_norm_le_const
+        (f := A) (a := (0 : ℝ)) (b := t) (fun u _ => hC u)
+      rw [sub_zero, abs_of_pos ht'.1] at h
+      exact h.trans (mul_le_mul_of_nonneg_left ht'.2 hCnn)
+    calc ‖(∫ u in (0 : ℝ)..t, A u) * A t‖
+        ≤ ‖∫ u in (0 : ℝ)..t, A u‖ * ‖A t‖ := norm_mul_le _ _
+      _ ≤ (C * T) * C := mul_le_mul hprim (hC t) (norm_nonneg _) (by positivity)
+      _ = C ^ 2 * T := by ring
+  have h := intervalIntegral.norm_integral_le_of_norm_le_const
+    (f := fun t => (∫ u in (0 : ℝ)..t, A u) * A t) (a := (0 : ℝ)) (b := T) hinner
+  rw [sub_zero, abs_of_nonneg hT] at h
+  calc ‖dysonSecondRev A T‖ = ‖∫ t in (0 : ℝ)..T, (∫ u in (0 : ℝ)..t, A u) * A t‖ := by
+        rw [dysonSecondRev]
+    _ ≤ C ^ 2 * T * T := h
+    _ = C ^ 2 * T ^ 2 := by ring
+
 -- Type-check verification (Core Principle 6)
 #check @dysonSecond
 #check @dysonSecond_const
@@ -552,6 +613,8 @@ assert_no_sorry secondOrder_model_collapses
 assert_no_sorry norm_primitive_sub_le
 assert_no_sorry norm_dysonSecond_sub_le
 assert_no_sorry norm_dysonPair_sub_sq_le
+assert_no_sorry norm_dysonSecond_le
+assert_no_sorry norm_dysonSecondRev_le
 end PhysProof.UnitaryBundleLift
 -- ============================================================
 
@@ -571,5 +634,7 @@ assert_pure_kernel secondOrder_model_collapses
 assert_pure_kernel norm_primitive_sub_le
 assert_pure_kernel norm_dysonSecond_sub_le
 assert_pure_kernel norm_dysonPair_sub_sq_le
+assert_pure_kernel norm_dysonSecond_le
+assert_pure_kernel norm_dysonSecondRev_le
 end PhysProof.UnitaryBundleLift
 -- ============================================================
