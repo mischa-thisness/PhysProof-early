@@ -234,6 +234,7 @@ import PhysProof.Physics.QFT.Renormalization.EpsteinGlaser
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import PhysProof.Physics.QFT.Constructive.WilsonConfiguration
 import PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure
+import PhysProof.Physics.QFT.Constructive.LatticeRectangle
 import PhysProof.Physics.QFT.Constructive.PlaquetteExpectation
 import PhysProof.Physics.QFT.Constructive.HaarPointExpectation
 import PhysProof.Physics.QFT.Constructive.TransferMatrix

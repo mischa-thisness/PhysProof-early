@@ -144,6 +144,12 @@ reversed orientation. -/
 def edgeFactor (U : ConfigSpace N E) (eb : E × Bool) : GaugeGroup N :=
   if eb.2 then U eb.1 else (U eb.1)⁻¹
 
+-- `Fintype E` is spurious here: continuity of a single edge factor is a
+-- fact about the product topology on `E → SU(N)`, which needs no finiteness.
+-- Lean includes the section instance in a `theorem` signature because it
+-- mentions `E`; `omit` drops it so the lemma also serves the arbitrary-length
+-- loops of `LatticeRectangle.lean` (s895).
+omit [Fintype E] in
 theorem continuous_edgeFactor (eb : E × Bool) :
     Continuous fun U : ConfigSpace N E => edgeFactor U eb := by
   unfold edgeFactor
@@ -158,6 +164,7 @@ def plaqHolonomy (U : ConfigSpace N E) (p : Fin 4 → E × Bool) : GaugeGroup N 
   edgeFactor U (p 0) * edgeFactor U (p 1) * edgeFactor U (p 2)
     * edgeFactor U (p 3)
 
+omit [Fintype E] in
 theorem continuous_plaqHolonomy (p : Fin 4 → E × Bool) :
     Continuous fun U : ConfigSpace N E => plaqHolonomy U p := by
   unfold plaqHolonomy
@@ -178,6 +185,7 @@ noncomputable def wilsonGibbsAction (P : Finset (Fin 4 → E × Bool))
   ∑ p ∈ P, (1 - (1 / (N : ℝ))
     * ((plaqHolonomy U p : Matrix (Fin N) (Fin N) ℂ).trace).re)
 
+omit [Fintype E] in
 theorem continuous_wilsonGibbsAction (P : Finset (Fin 4 → E × Bool)) :
     Continuous (wilsonGibbsAction (N := N) (E := E) P) := by
   unfold wilsonGibbsAction
