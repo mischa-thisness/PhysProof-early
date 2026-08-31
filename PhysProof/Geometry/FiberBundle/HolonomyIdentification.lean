@@ -9,7 +9,7 @@ label: The −ε²·F identification for the constant connection
 phase: 2
 difficulty: hard
 blocks:
-blockedBy: second_order_expansion
+blockedBy: unitary_bundle_lift_statement_audit, planar_connection_c1
 desc: road-002 U6a — the identification theorem, proved. For a constant planar connection the rectangle holonomy satisfies ‖rectHolonomy a b ε ε − (1 − ε²•(a*b − b*a))‖ ≤ K·ε³ on ε ∈ [0,1] with K an EXPLICIT function of ‖1‖ and the component bound, so ThirdOrderDemand — the def : Prop the s888 statement audit deliberately left unproved — is now a theorem. Because constIdentification_F_unique makes the coefficient unique, this also DECIDES the open half of sign_dichotomy: the ordering a*b − b*a is the true one and its negation is refuted. The route is the exact commutator identity H − 1 = (e^X e^Y − e^Y e^X)·e^(−X)·e^(−Y), which needs only the FIRST-order exponential remainder — no BCH, no second-order Taylor bound — and that remainder is itself derived in-house from the road's own transport tower (norm_transport_sub_first_order_le at window 1) rather than from Mathlib, which has no such bound for NormedSpace.exp.
 relevance: road-002's summit for the constant family, and the object CLAUDE.md Next Priority #1 names. The commutator half of F = ∂₁A₂ − ∂₂A₁ + [A₁,A₂] is now pinned by a proved theorem rather than conjectured; with U4's derivative extraction (the ∂ half) both halves of the field strength are extracted from proved objects. It is also the plaquette bridge: rectHolonomy IS the lattice plaquette-holonomy shape, and 1 − ε²F is where the Wilson action's a² comes from.
 diffRationale: Hard — the mathematics is an exact algebraic identity plus a first-order remainder, but the identity had to be found (the naive route is BCH, which the tree has no machinery for) and the exponential remainder had to be built in-house.
@@ -58,6 +58,25 @@ that theorem at window `T = 1` with coefficient `−x` gives
 — the charter posture applied to a small gap: build it here, from what the
 road already proved.
 
+## What U3 turned out not to be for
+
+The road priced U6 as U3's exact four-factor expansion
+(`mul4_second_order_exact`, s888) carried one order deeper. **This module
+imports nothing from U3 and uses nothing from it.** The constant case does
+not need a four-factor expansion at all, because the exact identity above
+reduces it to a *two*-factor ordering difference before any expansion
+happens. The first draft of this module imported `SecondOrderExpansion`
+anyway — as a path to `StatementAudit` — which would have left a
+dependency edge in the import graph and a `blockedBy` line in the
+dashboard both asserting a consumption that does not exist. Both were
+corrected to name what is actually consumed.
+
+U3 is not wasted: the general C1 case (§7) has no exact identity available,
+because its four edges are transports rather than exponentials, and there
+the four-factor expansion is the route. U3 is a prerequisite of U6b, not of
+U6a — which is a fact about the road's pricing that only executing it could
+have shown.
+
 ## What it decides
 
 `constIdentification_F_unique` (s888) proves the `ε³` rate makes the
@@ -68,7 +87,7 @@ was open. The theorem below exhibits the first, so
 sign choice of this arc, now settled by a proof rather than a convention.
 -/
 
-import PhysProof.Geometry.FiberBundle.SecondOrderExpansion
+import PhysProof.Geometry.FiberBundle.UnitaryBundleLiftStatementAudit
 import PhysProof.Geometry.FiberBundle.PlanarConnectionC1
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
