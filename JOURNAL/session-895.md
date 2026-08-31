@@ -367,16 +367,58 @@ away from.
   or `J ≥ L` it certainly is not — the loop wraps and becomes a Polyakov-like
   object. Every theorem here is true for the wrapped case, so nothing is wrong;
   but "rectangle" is doing informal work again, in exactly the way "loop" was.
-- **Does the odd-traversal hypothesis ever fail for a rectangle we care
-  about?** `wilsonW_haar_zero` is conditional on some link being traversed an
-  odd number of times, and the anchor discharges it by `decide` on one concrete
-  case. For which `(d, L, μ, ν, I, J)` does *every* link get an even count? That
-  would be a rectangle whose Haar-point expectation this argument cannot reach,
-  and I do not know whether the set is empty.
+- ~~**Does the odd-traversal hypothesis ever fail?**~~ **Answered, later the
+  same session** — see *A second Lean pass* below. It fails exactly when the
+  rectangle wraps: at `J = L` the far `μ`-leg sits at `x + L·ν̂ = x`, so it *is*
+  the near leg and the base link is traversed twice.
+  `hits_rectangleLoop_base_wrapped` proves the count is exactly `2` there. The
+  set is not empty, and the `¬ (L ∣ J)` hypothesis is measured rather than
+  convenient.
+- **Is the base link the right witness in the wrapped case?** The count being
+  even *for `(x, μ)`* does not prove every link is even — some other link might
+  still be odd, and the center trick would then apply after all. I did not
+  check, so "a rectangle this argument cannot reach" is proved only for this
+  choice of witness.
 - **Ninth consecutive decline of the ranked #1.** The warrant is measured and
   holds. But nine declines is now itself a fact about the ranking instrument,
   not just about the target, and no instrument has been asked to explain why it
   keeps producing a target with a measured hit rate of zero.
+
+## A second Lean pass — the count as a theorem
+
+The open question above was answerable in the same session, so it was answered
+rather than carried.
+
+`wilsonW_haar_zero` was conditional on *some* link being traversed an odd
+number of times, and the only way to discharge that was `decide` on a concrete
+lattice — which does not scale and does not say *why*. Now:
+
+- `hits_append`, `hits_reverseWalk`, `hits_forwardLeg` — the count splits over
+  the four legs, and reversing with flipped bits does not change it.
+- `hits_forwardLeg_dir_ne` — a leg running in direction `ν` never traverses a
+  `μ`-link. Legs 2 and 4 contribute nothing.
+- `hits_forwardLeg_site_ne` — the far `μ`-leg sits at `x + J·ν̂`, a different
+  site from `x` exactly when `L ∤ J`. Leg 3 contributes nothing.
+- `hits_forwardLeg_base` — the near leg traverses `(x, μ)` **once**:
+  `shiftBy x μ k = x` forces `L ∣ k` (through `ZMod.natCast_eq_zero_iff`), and
+  `k < I ≤ L` forces `k = 0`.
+- `hits_rectangleLoop_base` — the four together: **exactly one**, for `μ ≠ ν`,
+  `0 < I ≤ L`, `L ∤ J`.
+- `wilsonW_haar_zero_of_ne` — so `W(I,J) = 0` at `β = 0` over an explicit
+  infinite family, with no `decide` and no concrete lattice.
+
+**And the hypothesis is exhibited as load-bearing.**
+`hits_rectangleLoop_base_wrapped` proves that at `J = L` the count is exactly
+`2`. A restriction that is only ever *stated* is indistinguishable from one
+adopted for convenience; this one has a witness on the other side of it.
+
+Both counts are cross-checked two independent ways — derived from hypotheses,
+and evaluated by the kernel with `decide` on the 2-D side-3 lattice — and the
+routes agree at `1` and at `2`. Four `example`s in the file carry that
+agreement, so a later change to either route has to break the other too.
+
+What remains of sub-unit (ii) is now only the `g'(β) > 0` half: differentiation
+under the integral sign against `wilsonGibbs`, plus ruling out `f ≡ 0` a.e.
 
 ## Sorry status changes
 

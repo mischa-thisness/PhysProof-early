@@ -217,6 +217,131 @@ theorem wilsonW_haar_zero {d L : ℕ} [NeZero L]
     wilsonW (N := 2) P 0 x μ ν I J = 0 :=
   loopExpectation_haar_zero P e₀ _ hodd
 
+/-! ## When is the count odd? A theorem, not a `decide`
+
+`wilsonW_haar_zero` is conditional on some link being traversed an odd number
+of times, and the anchor below discharges that by `decide` on one concrete
+lattice. That does not scale and it does not say *why*. This section answers
+the question in general: on a periodic lattice the base link `(x, μ)` is hit
+exactly once precisely when the rectangle does not wrap back onto itself. -/
+
+omit [Fintype E] in
+theorem hits_append (l₁ l₂ : List (E × Bool)) (e₀ : E) :
+    hits (l₁ ++ l₂) e₀ = hits l₁ e₀ + hits l₂ e₀ := by
+  simp [hits, List.countP_append]
+
+theorem hits_reverseWalk {d L : ℕ} (l : List (Edge d L × Bool))
+    (e₀ : Edge d L) : hits (reverseWalk l) e₀ = hits l e₀ := by
+  simp [hits, reverseWalk, List.countP_map, Function.comp_def]
+
+theorem hits_forwardLeg {d L : ℕ} (y : Site d L) (μ : Fin d) (n : ℕ)
+    (e₀ : Edge d L) :
+    hits (forwardLeg y μ n) e₀
+      = (List.range n).countP fun k => decide ((shiftBy y μ k, μ) = e₀) := by
+  simp [hits, forwardLeg, List.countP_map, Function.comp_def]
+
+/-- A leg running in direction `ν` never traverses a link in direction `μ`. -/
+theorem hits_forwardLeg_dir_ne {d L : ℕ} (y x : Site d L) (μ ν : Fin d)
+    (h : ν ≠ μ) (n : ℕ) :
+    hits (forwardLeg y ν n) ((x, μ) : Edge d L) = 0 := by
+  rw [hits_forwardLeg]
+  refine List.countP_eq_zero.mpr fun k _ => ?_
+  simp [Prod.ext_iff, h]
+
+/-- The far `μ`-leg sits at `x + J·ν̂`, which is a different site from `x`
+exactly when `J` is not a multiple of the lattice side. -/
+theorem hits_forwardLeg_site_ne {d L : ℕ} [NeZero L] (x : Site d L)
+    (μ ν : Fin d) (hμν : μ ≠ ν) (I J : ℕ) (hJ : ¬ (L ∣ J)) :
+    hits (forwardLeg (shiftBy x ν J) μ I) ((x, μ) : Edge d L) = 0 := by
+  have hne : ∀ k : ℕ, shiftBy (shiftBy x ν J) μ k ≠ x := by
+    intro k hEq
+    have h1 := congrFun hEq ν
+    rw [shiftBy, Function.update_of_ne (Ne.symm hμν), shiftBy,
+      Function.update_self] at h1
+    have hz : x ν + (J : ZMod L) = x ν + 0 := by simpa using h1
+    exact hJ ((ZMod.natCast_eq_zero_iff J L).mp (add_left_cancel hz))
+  rw [hits_forwardLeg]
+  refine List.countP_eq_zero.mpr fun k _ => ?_
+  simp [Prod.ext_iff, hne k]
+
+theorem countP_range_zero_eq_one {I : ℕ} (hI : 0 < I) :
+    (List.range I).countP (fun k => decide (k = 0)) = 1 := by
+  induction I with
+  | zero => omega
+  | succ n ih =>
+      rcases Nat.eq_zero_or_pos n with h | h
+      · subst h; decide
+      · rw [List.range_succ, List.countP_append, ih h]
+        simp; omega
+
+/-- **The base link is traversed exactly once** by a leg of length `I ≤ L`:
+`shiftBy x μ k = x` forces `L ∣ k`, and `k < I ≤ L` forces `k = 0`. -/
+theorem hits_forwardLeg_base {d L : ℕ} [NeZero L] (x : Site d L) (μ : Fin d)
+    (I : ℕ) (hI : 0 < I) (hIL : I ≤ L) :
+    hits (forwardLeg x μ I) ((x, μ) : Edge d L) = 1 := by
+  rw [hits_forwardLeg]
+  have hcongr : ∀ k ∈ List.range I,
+      (decide ((shiftBy x μ k, μ) = ((x, μ) : Edge d L)) = true
+        ↔ decide (k = 0) = true) := by
+    intro k hk
+    rw [List.mem_range] at hk
+    have hkL : k < L := lt_of_lt_of_le hk hIL
+    have hiff : shiftBy x μ k = x ↔ k = 0 := by
+      constructor
+      · intro hEq
+        have h1 := congrFun hEq μ
+        rw [shiftBy, Function.update_self] at h1
+        have hz : x μ + (k : ZMod L) = x μ + 0 := by simpa using h1
+        exact Nat.eq_zero_of_dvd_of_lt
+          ((ZMod.natCast_eq_zero_iff k L).mp (add_left_cancel hz)) hkL
+      · rintro rfl; simp
+    simp [Prod.ext_iff, hiff]
+  rw [List.countP_congr hcongr]
+  exact countP_range_zero_eq_one hI
+
+/-- **The traversal count of the base link, in general.** No `decide`, no
+concrete lattice: for `μ ≠ ν`, a `μ`-leg no longer than the lattice side, and a
+`ν`-extent that is not a whole number of wraps, the `I × J` rectangle traverses
+`(x, μ)` exactly once. -/
+theorem hits_rectangleLoop_base {d L : ℕ} [NeZero L] (x : Site d L)
+    (μ ν : Fin d) (hμν : μ ≠ ν) (I J : ℕ) (hI : 0 < I) (hIL : I ≤ L)
+    (hJ : ¬ (L ∣ J)) :
+    hits (rectangleLoop x μ ν I J) ((x, μ) : Edge d L) = 1 := by
+  rw [rectangleLoop, hits_append, hits_append, hits_append,
+    hits_reverseWalk, hits_reverseWalk,
+    hits_forwardLeg_base x μ I hI hIL,
+    hits_forwardLeg_dir_ne (shiftBy x μ I) x μ ν (Ne.symm hμν) J,
+    hits_forwardLeg_site_ne x μ ν hμν I J hJ,
+    hits_forwardLeg_dir_ne x x μ ν (Ne.symm hμν) J]
+
+/-- **`W(I,J) = 0` at `β = 0` for an explicit infinite family** — the anchor's
+statement with its `decide` replaced by hypotheses anyone can check. -/
+theorem wilsonW_haar_zero_of_ne {d L : ℕ} [NeZero L]
+    (P : Finset (Fin 4 → Edge d L × Bool)) (x : Site d L) (μ ν : Fin d)
+    (hμν : μ ≠ ν) (I J : ℕ) (hI : 0 < I) (hIL : I ≤ L) (hJ : ¬ (L ∣ J)) :
+    wilsonW (N := 2) P 0 x μ ν I J = 0 :=
+  wilsonW_haar_zero P x μ ν I J (x, μ)
+    (by rw [hits_rectangleLoop_base x μ ν hμν I J hI hIL hJ]; exact odd_one)
+
+/-- **The `¬ (L ∣ J)` hypothesis is load-bearing, exhibited.** At `J = L` the
+rectangle wraps: the far `μ`-leg sits at `x + L·ν̂ = x`, so it is the near leg
+again and the base link is traversed **twice**. The count is even, the center
+trick says nothing, and this is a rectangle `wilsonW_haar_zero_of_ne` genuinely
+cannot reach — not an artifact of how the hypothesis was written. -/
+theorem hits_rectangleLoop_base_wrapped {d L : ℕ} [NeZero L] (x : Site d L)
+    (μ ν : Fin d) (hμν : μ ≠ ν) (I : ℕ) (hI : 0 < I) (hIL : I ≤ L) :
+    hits (rectangleLoop x μ ν I L) ((x, μ) : Edge d L) = 2 := by
+  have hwrap : shiftBy x ν L = x := by
+    funext ρ
+    by_cases h : ρ = ν
+    · subst h; simp [shiftBy, ZMod.natCast_self]
+    · simp [shiftBy, Function.update_of_ne h]
+  rw [rectangleLoop, hits_append, hits_append, hits_append,
+    hits_reverseWalk, hits_reverseWalk, hwrap,
+    hits_forwardLeg_base x μ I hI hIL,
+    hits_forwardLeg_dir_ne (shiftBy x μ I) x μ ν (Ne.symm hμν) L,
+    hits_forwardLeg_dir_ne x x μ ν (Ne.symm hμν) L]
+
 /-! ## The concrete anchor: a loop no plaquette tuple can express -/
 
 /-- The `2 × 1` rectangle at the origin of the 2-D side-3 lattice
@@ -240,12 +365,41 @@ theorem rectangle_haar_point_refutes_positivity
     (by rw [anchorRect21_hits_base]; exact odd_one)]
   exact lt_irrefl 0
 
+/-! ### The general theorem and the kernel agree
+
+`anchorRect21_hits_base` computes the count by kernel evaluation;
+`hits_rectangleLoop_base` derives it from hypotheses. They are independent
+routes to the same number, so each is a check on the other — and the wrapped
+case is checked the same way, which is what makes `¬ (L ∣ J)` a measured
+restriction rather than a convenient one. -/
+
+example : hits (rectangleLoop ((fun _ => 0) : Site 2 3) 0 1 2 1)
+    (((fun _ => 0) : Site 2 3), 0) = 1 :=
+  hits_rectangleLoop_base _ 0 1 (by decide) 2 1 (by norm_num) (by norm_num)
+    (by decide)
+
+/-- The same statement the theorem proves, decided instead — they agree. -/
+example : hits (rectangleLoop ((fun _ => 0) : Site 2 3) 0 1 2 1)
+    (((fun _ => 0) : Site 2 3), 0) = 1 := by decide
+
+/-- At `J = L = 3` the count is two, by the theorem… -/
+example : hits (rectangleLoop ((fun _ => 0) : Site 2 3) 0 1 2 3)
+    (((fun _ => 0) : Site 2 3), 0) = 2 :=
+  hits_rectangleLoop_base_wrapped _ 0 1 (by decide) 2 (by norm_num) (by norm_num)
+
+/-- …and two by kernel evaluation. The wrap is real, not a proof artifact. -/
+example : hits (rectangleLoop ((fun _ => 0) : Site 2 3) 0 1 2 3)
+    (((fun _ => 0) : Site 2 3), 0) = 2 := by decide
+
 -- Type-check verification (Core Principle 6)
 #check @hits
 #check @edgeFactor_centerFlip_hit
 #check @loopHolonomy_centerFlip
 #check @loopExpectation_haar_zero
 #check @wilsonW_haar_zero
+#check @hits_rectangleLoop_base
+#check @wilsonW_haar_zero_of_ne
+#check @hits_rectangleLoop_base_wrapped
 #check @rectangle_haar_point_refutes_positivity
 
 end LatticeRectangle
@@ -260,6 +414,9 @@ assert_no_sorry loopHolonomy_centerFlip
 assert_no_sorry loopObservable_centerFlip_mul
 assert_no_sorry loopExpectation_haar_zero
 assert_no_sorry wilsonW_haar_zero
+assert_no_sorry hits_rectangleLoop_base
+assert_no_sorry wilsonW_haar_zero_of_ne
+assert_no_sorry hits_rectangleLoop_base_wrapped
 assert_no_sorry rectangle_haar_point_refutes_positivity
 end PhysProof.LatticeRectangle
 -- ============================================================
@@ -270,6 +427,9 @@ namespace PhysProof.LatticeRectangle
 assert_pure_kernel loopHolonomy_centerFlip
 assert_pure_kernel loopObservable_centerFlip_mul
 assert_pure_kernel wilsonW_haar_zero
+assert_pure_kernel hits_rectangleLoop_base
+assert_pure_kernel wilsonW_haar_zero_of_ne
+assert_pure_kernel hits_rectangleLoop_base_wrapped
 assert_pure_kernel rectangle_haar_point_refutes_positivity
 end PhysProof.LatticeRectangle
 -- ============================================================
