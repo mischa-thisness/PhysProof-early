@@ -110,6 +110,37 @@ delimiter-balance check because the delimiters *are* balanced.
    node_audits: {pass: 225, fail: 25, total: 250, duplicate_rows: 10}
    ```
 
+## The full cold run (s894, after the fixes)
+
+Recorded because the "not proved against a full cold run" caveat below was true
+when written and is no longer. 245 node audits, 1238 s, from cold:
+
+```
+236/240 distinct subjects passed (4 render failures, 0 harness faults).
+  note: 250 node audits over 240 distinct subjects — 10 repeat audits of
+        files carrying several dashboard nodes.
+summary     {pass: 236, fail: 4, total: 240, distinct_files: 235,
+             render_fail: 4, harness_faults: 0}
+node_audits {pass: 246, fail: 4, total: 250, duplicate_rows: 10}
+```
+
+**Twenty-one harness faults to zero.** The `duplicate_rows: 10` reproduces the
+duplication analysis exactly, from the live run rather than from a recount.
+`HBTCoherenceTest` — the s848 `no_katex` outside the startup window — passes
+with 120 KaTeX elements.
+
+The four survivors are the predicted set. Two of them were audited at node
+indices 1 and 4, **before** the `psmallmatrix` export landed mid-run, so this
+artifact does not reflect their fix; a targeted re-audit does:
+
+| file | before | after |
+|---|---|---|
+| `CompactSimple.lean` | 229 KaTeX / 3 errors | **232 / 0** |
+| `SOConnectivity.lean` | 214 KaTeX / 1 error | **215 / 0** |
+
+So the live render-failure set is **two**: `MatrixLieGroup.lean` (the unescaped
+`<`, deliberately unfixed — see below) and `CouplingUnification.lean`.
+
 ## What is still open
 
 - The two failures outside the startup window — `Physics/GUT/CouplingUnification.lean`

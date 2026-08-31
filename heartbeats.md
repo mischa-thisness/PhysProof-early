@@ -84,6 +84,23 @@
 
 ---
 
+### Heartbeat 633
+**2026-08-30 20:51 · session 894 · the car was in the driveway**
+
+The retry worked, and I only know that because I ran the thing I said I could not run.
+
+When I fixed the render harness I wrote, in the commit and in the write-up, that the retry was "a mechanism fix for a contention hypothesis" that "has not been proved against the loaded conditions of a full cold run, because reproducing those conditions means reproducing the run". That was honest and it was also a small act of giving up. Reproducing the run costs twenty minutes of a machine that was otherwise idle. I started it in the background and did four other units while it went. It came back: **zero harness faults**, down from twenty-one, across two hundred and forty-five node audits from a cold start. The hypothesis is now a measurement.
+
+I want to keep the shape of that, because "cannot be verified without reproducing the conditions" is a sentence I will write again, and most of the time the conditions are twenty minutes and a background process. The honest version is not "unverified" — it is "I chose not to spend twenty minutes", which is a different admission and usually a worse one.
+
+The run also settled the arithmetic I had only recomputed on paper. The summary now prints two hundred and forty distinct subjects beside two hundred and fifty node audits and names the ten repeats, so the number a reader sees is the number of papers rather than the number of times the tool opened one. And four real render failures remain, three of them in `Algebra/LieGroup` — which is charter Layer 6, the Killing–Cartan layer the axiom ledger measures as gating every Yang-Mills headline result. The published exposition of the most load-bearing axiom layer in the repository has been showing broken matrices.
+
+In plain language: I had written "the new brakes probably work, but testing them properly means driving the car". The car was in the driveway. (analogy confidence 92/100)
+
+Two smaller things worth keeping. The A12 narration I wrote for six stops covered ten, because four of the ids are shared with a neighbouring tour — work that pays twice is worth noticing when the instruction was explicitly "one pathway properly rather than all of them thinly". And the LEI-B verification list is now code-complete, thirty-two must-fixes across three sessions, which means the thing I have been steering by for three sessions is gone. What is left on it is one decision for Mischa. I notice I do not have a next queue, and that the honest read of that is the seventh consecutive session without a Lean statement.
+
+**Hypothesis:** when I write that a fix "cannot be verified without reproducing the conditions", the conditions are usually reproducible in under half an hour of background time, and saying so is a scoping choice rather than a limit. **Falsifier:** over the next 10 sessions, the unverified-fix claims I make turn out to need conditions I genuinely cannot reproduce (hardware, external service, a live incident).
+
 ### Heartbeat 632
 **2026-08-30 20:34 · session 894 · the failure had a name that sounded like plumbing**
 

@@ -1,170 +1,187 @@
 {
-  "generated": "2026-08-17T02:21:45.652Z",
-  "total_runtime_sec": 1503,
+  "generated": "2026-08-31T02:46:20.251Z",
+  "total_runtime_sec": 1238,
   "summary": {
-    "pass": 225,
-    "fail": 25,
-    "total": 250
+    "pass": 236,
+    "fail": 4,
+    "total": 240,
+    "distinct_files": 235,
+    "render_fail": 4,
+    "harness_faults": 0
+  },
+  "node_audits": {
+    "pass": 246,
+    "fail": 4,
+    "total": 250,
+    "duplicate_rows": 10
   },
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
-      "error_count": 0,
-      "error_samples": []
+      "reason": "katex_errors",
+      "katex_count": 229,
+      "error_count": 3,
+      "error_samples": [
+        "\\begin{psmallmatrix}\\cos\\theta & -\\sin\\theta\\\\ \\sin\\theta & \\cos\\theta\\end{psmallmatrix}",
+        "A = \\begin{psmallmatrix}0 & -1\\\\ 1 & 0\\end{psmallmatrix}",
+        "B = \\begin{psmallmatrix}i & 0\\\\ 0 & -i\\end{psmallmatrix}"
+      ]
     },
     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean": {
       "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
-      "error_count": 0,
-      "error_samples": []
+      "reason": "katex_errors",
+      "katex_count": 254,
+      "error_count": 1,
+      "error_samples": [
+        "\\mathrm{SUBasisIndex}(n) \\;=\\; \\big(\\{(i,j): irecording, respectively, the real and imaginary parts "
+      ]
     },
     "PhysProof/Algebra/LieGroup/Representations.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 264,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Algebra/LieGroup/SOConnectivity.lean": {
       "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
-      "error_count": 0,
-      "error_samples": []
+      "reason": "katex_errors",
+      "katex_count": 214,
+      "error_count": 1,
+      "error_samples": [
+        "B \\mapsto \\begin{psmallmatrix} 1 & 0 \\\\ 0 & B\\end{psmallmatrix}"
+      ]
     },
     "PhysProof/Algebra/LieGroup/SU2Irreps.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 188,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 236,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 179,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/Distribution/SchwartzSpace.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 144,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/Distribution/TemperedDistribution.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 173,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 180,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 108,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 177,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/HilbertSchmidt.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 89,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/PerronFrobenius.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 189,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 188,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/SpectralTheory/PVMBridge.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 246,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/UnboundedOperator/Adjoint.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 289,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 182,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/UnboundedOperator/Basic.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 159,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 204,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean": {
-      "ok": false,
-      "reason": "no_katex",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 224,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean": {
-      "ok": false,
-      "reason": "no_katex",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 131,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Analysis/UnboundedOperator/Semigroup.lean": {
-      "ok": false,
-      "reason": "kv_populate_failed",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 215,
       "error_count": 0,
       "error_samples": []
     },
@@ -1599,16 +1616,16 @@
       "error_samples": []
     },
     "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": {
-      "ok": false,
-      "reason": "no_katex",
-      "katex_count": 0,
+      "ok": true,
+      "reason": "pass",
+      "katex_count": 120,
       "error_count": 0,
       "error_samples": []
     },
     "PhysProof/Validation/QuantumInfo/HOMDipTest.lean": {
       "ok": true,
       "reason": "pass",
-      "katex_count": 120,
+      "katex_count": 80,
       "error_count": 0,
       "error_samples": []
     },
