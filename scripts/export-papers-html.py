@@ -154,6 +154,43 @@ def path_to_filename(file_path):
     return file_path.replace("/", "_").replace(".lean", "") + ".html"
 
 
+# `psmallmatrix` is `mathtools`, not `amsmath`, and KaTeX does not implement it
+# — it has `pmatrix` and `smallmatrix` but not the combination. The generator
+# emits it anyway; `grep -r psmallmatrix PhysProof/` returns zero, so this comes
+# from the paper writer, not from any Lean docstring.
+#
+# s894: found by re-auditing the render window the s848 run had recorded as
+# `kv_populate_failed`. Four instances across two files
+# (CompactSimple x3, SOConnectivity x1) were producing live `.katex-error`
+# spans on published pages, invisible for three sessions because a harness
+# fault sat in front of them.
+#
+# The rewrite is exactly what mathtools defines `psmallmatrix` to be.
+_PSMALLMATRIX_RE = re.compile(
+    r"\\begin\{psmallmatrix\}(.*?)\\end\{psmallmatrix\}", re.S)
+
+
+def normalize_katex(paper: str) -> str:
+    """Rewrite generated TeX that KaTeX cannot render. Idempotent.
+
+    DELIBERATELY NARROW. The other render defect this audit found — a raw `<`
+    inside a math span, which the HTML parser reads as a tag opener and which
+    ate a formula plus the following sentence in MatrixLieGroup — is NOT fixed
+    here, because the population is not uniform. Measured across all 236 module
+    papers: 33 tag-shaped `<` inside math across 16 files, and at least one
+    class of those is DELIBERATE markup
+    (`\\text{<code>nagata_strictly_above_sql</code>}` in
+    HeisenbergMetrologyTest), which a blanket escape would break. Separating
+    intentional HTML from an unescaped comparison operator needs a rule nobody
+    has written yet; until then the count is an upper bound and this function
+    leaves it alone rather than guessing. See
+    META/papers-render-audit-2026-08-30.md.
+    """
+    return _PSMALLMATRIX_RE.sub(
+        lambda m: r"\left(\begin{smallmatrix}" + m.group(1) + r"\end{smallmatrix}\right)",
+        paper or "")
+
+
 def main():
     clean = "--clean" in sys.argv
 
@@ -185,7 +222,7 @@ def main():
 
         label = data.get("label", file_path.split("/")[-1].replace(".lean", ""))
         filename = path_to_filename(file_path)
-        html = TEMPLATE.format(title=label, content=paper)
+        html = TEMPLATE.format(title=label, content=normalize_katex(paper))
 
         out_path = os.path.join(OUTPUT_DIR, filename)
         with open(out_path, "w", encoding="utf-8") as f:
