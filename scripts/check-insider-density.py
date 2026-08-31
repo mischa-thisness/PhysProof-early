@@ -95,7 +95,15 @@ EXTRA_PATTERNS: Dict[str, "re.Pattern[str]"] = {
     "bucket_code": re.compile(
         r"(?<![A-Za-z0-9/+=])[A-D](?:\d|1\d|20)[a-cx](?![A-Za-z0-9/+=])"),
     # Dotted/dashed package labels: LEI-A, LEI-B, EW-13, D1-D6 when hyphenated.
-    "package_code": re.compile(r"\b(?:LEI|EW|MORE|RSI|PLG|CMCB)-[A-Za-z0-9]{1,6}\b"),
+    # s893 (verification must-fix): `EW` was in the alphanumeric alternation and
+    # collided with ELECTROWEAK, the most common physics abbreviation in the
+    # Validation tree. Measured over PhysProof/**/*.lean: EVERY `EW-` token is a
+    # physics compound (`EW-fit` x2, `EW-review` x1) and NONE is a package code;
+    # measured over docs/, every real package code is `EW-<digits>` (EW-13 x25,
+    # EW-15 x10, EW-3, EW-2, EW-12, EW-9). So EW requires digits and the others
+    # keep the alphanumeric form, because LEI-A / LEI-B and MORE-audit are real.
+    "package_code": re.compile(
+        r"\b(?:(?:LEI|MORE|RSI|PLG|CMCB)-[A-Za-z0-9]{1,6}|EW-[0-9]{1,3})\b"),
     # First-run bug #5: lei_lib's `session_word` is `[Ss]ession`, so the
     # SHOUTED form that opens several of the oldest docstrings
     # ("**SESSION 211 iter7 REFACTOR ...**") was invisible. lei_lib is not
@@ -1259,6 +1267,22 @@ def self_test() -> int:
           "POS bad.lean: id in a docstring's first sentence must be flagged")
     check(any(r == "over_one_id" for r, _ in rules),
           "POS bad.lean: >1 id in a docstring must be flagged")
+    # s893 (verification must-fix): `package_code` collided with ELECTROWEAK,
+    # the most common physics abbreviation in the Validation tree, producing
+    # three wholly-false rows (AsymptoticFreedomTest:448, :462, HiggsTest:359 --
+    # sole id `ew-fit` / `ew-review`). Pinned two-sided at the pattern level,
+    # because the corpus evidence is unambiguous in BOTH directions: measured
+    # over PhysProof/**/*.lean every `EW-` token is a physics compound and none
+    # is a package code, while every real package code in docs/ is EW-<digits>.
+    _pc = EXTRA_PATTERNS["package_code"]
+    for _neg in ("EW-fit band [55, 65]", "PDG Electroweak EW-review eq. 10.24"):
+        check(not _pc.search(_neg),
+              "NEG package_code: %r is electroweak physics, not a package code" % _neg)
+    for _pos in ("EW-13 carved CLAUDE.md", "LEI-B executes next session",
+                 "the MORE-audit programme"):
+        check(bool(_pc.search(_pos)),
+              "POS package_code: %r is a real package code and must match" % _pos)
+
     check(3 in lines, "POS bad.lean: the s888/road-003 docstring at line 3 must be flagged")
     check(11 in lines, "POS bad.lean: the second-sentence-heavy docstring at line 11 must be flagged")
 
