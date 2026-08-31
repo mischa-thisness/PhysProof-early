@@ -124,6 +124,7 @@ import PhysProof.Geometry.FiberBundle.DerivativeExtraction
 import PhysProof.Geometry.FiberBundle.PlanarConnectionC1
 import PhysProof.Geometry.FiberBundle.HolonomyIdentification
 import PhysProof.Geometry.FiberBundle.SecondOrderTransport
+import PhysProof.Geometry.FiberBundle.HorizontalLiftGap
 import PhysProof.Geometry.FiberBundle.CrossChartLift
 import PhysProof.Geometry.FiberBundle.BundleHorizontalLift
 import PhysProof.Geometry.FiberBundle.HorizontalVelocity

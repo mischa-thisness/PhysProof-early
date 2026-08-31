@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-30T20:58:08.372166",
+  "generated": "2026-08-31T14:54:04.931902",
   "stats": {
     "total": 8,
     "open": 7,
@@ -19780,9 +19780,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 8,
-      "last_attempt": "2026-08-20T14:51:11.671675",
-      "last_attempt_notes": "[fail] verification:declined-ninth-consecutive-wall-rotation: Ninth consecutive decline of the ranked #1, clock deliberately unreset. The s846 type-gap verdict stands and the s860 briefing's own narrative instructs the decline ('Do not swing the ranked #1'). Named referent unchanged: charter Layer 7 manifold-valued Picard-Lindelof / the overlap gauge law under differentiable transitions. This entry is a bail, not an attempt, and does not count toward the effort floor.",
+      "attempts": 9,
+      "last_attempt": "2026-08-31T15:42:21.733169",
+      "last_attempt_notes": "[partial] decomposition:underdeterminacy-theorem-instead-of-an-eleventh-decline: GENUINE ATTEMPT, and the first artifact this target has produced in ten declines. Did not attempt a proof: instead determined WHY no proof can exist through the exposed interface, and made that a theorem. HorizontalLiftGap.lean: is_horizontal unfolds to omega.form.apply (lift t) (pathVelocity lift t) = 0, pathVelocity sigma t = <sigma t, pathVelocity_coords sigma t>, and pathVelocity_coords is Exists.choose of pathVelocity_coords_property, whose ENTIRE content is 'constant paths have zero velocity' and whose proof term in the tree is the ZERO assignment. Under the zero assignment every path is horizontal, by the already-proved connectionForm_apply_zero. lift_uniqueness_underdetermined exhibits, for any topological group with a non-identity element, two lifts of one base path that cover it, agree at t=0, differ at t=1, and are both horizontal wrt the zero assignment. CONSEQUENCE: no proof of horizontalLift_unique can route through the only handle the tree exposes; the marker is UNDERDETERMINED by its definitions, not merely unproved. NOT A REFUTATION -- Classical.choose may have selected a genuine derivative, and the module says so explicitly. This converts the in-file NOTE ('the type gap, not ODE mathematics') from prose nothing checks into kernel-checked mathematics, and it explains the measured target_hit_rate = 0.0 over 100 sessions with a theorem rather than a verdict. Side effect: canonicalConnection is the first GROUND witness of ConnectionForm in the tree. NEXT SESSION: do not attempt a proof; the door opens when pathVelocity is replaced by mfderivWithin under SmoothManifoldWithCorners (charter Layer 7), exactly as the marker's own note says.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -19851,9 +19851,18 @@
           "result": "fail",
           "reason": "Ninth consecutive decline of the ranked #1, clock deliberately unreset. The s846 type-gap verdict stands and the s860 briefing's own narrative instructs the decline ('Do not swing the ranked #1'). Named referent unchanged: charter Layer 7 manifold-valued Picard-Lindelof / the overlap gauge law under differentiable transitions. This entry is a bail, not an attempt, and does not count toward the effort floor.",
           "timestamp": "2026-08-20T14:51:11.671675"
+        },
+        {
+          "session": 896,
+          "strategy": "decomposition:underdeterminacy-theorem-instead-of-an-eleventh-decline",
+          "result": "partial",
+          "reason": "GENUINE ATTEMPT, and the first artifact this target has produced in ten declines. Did not attempt a proof: instead determined WHY no proof can exist through the exposed interface, and made that a theorem. HorizontalLiftGap.lean: is_horizontal unfolds to omega.form.apply (lift t) (pathVelocity lift t) = 0, pathVelocity sigma t = <sigma t, pathVelocity_coords sigma t>, and pathVelocity_coords is Exists.choose of pathVelocity_coords_property, whose ENTIRE content is 'constant paths have zero velocity' and whose proof term in the tree is the ZERO assignment. Under the zero assignment every path is horizontal, by the already-proved connectionForm_apply_zero. lift_uniqueness_underdetermined exhibits, for any topological group with a non-identity element, two lifts of one base path that cover it, agree at t=0, differ at t=1, and are both horizontal wrt the zero assignment. CONSEQUENCE: no proof of horizontalLift_unique can route through the only handle the tree exposes; the marker is UNDERDETERMINED by its definitions, not merely unproved. NOT A REFUTATION -- Classical.choose may have selected a genuine derivative, and the module says so explicitly. This converts the in-file NOTE ('the type gap, not ODE mathematics') from prose nothing checks into kernel-checked mathematics, and it explains the measured target_hit_rate = 0.0 over 100 sessions with a theorem rather than a verdict. Side effect: canonicalConnection is the first GROUND witness of ConnectionForm in the tree. NEXT SESSION: do not attempt a proof; the door opens when pathVelocity is replaced by mfderivWithin under SmoothManifoldWithCorners (charter Layer 7), exactly as the marker's own note says.",
+          "timestamp": "2026-08-31T15:42:21.733169"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 896,
+      "last_real_attempt_session": 896
     },
     {
       "attempt_history": [
@@ -51649,6 +51658,52 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean",
+      "body": "# Taking the normalization out of the positivity question\n\n`gibbsMeasure \u03bc S \u03b2 = (ofReal Z)\u207b\u00b9 \u2022 \u03bc.withDensity (fun x => ofReal (exp (\u2212\u03b2\u00b7S x)))`.\n\nEvery statement about how a Gibbs expectation depends on `\u03b2` has, so far, had\nto look through both of those: a `withDensity` and a scalar whose value is\nitself a `\u03b2`-dependent integral. That is the actual reason road-003 U4b-ii\nreads as hard. The mathematics of the single-plaquette argument \u2014\n\n```\ng(\u03b2) = E[f \u00b7 exp(\u03b2 f)],   g(0) = 0,   g\u2032(\u03b2) = E[f\u00b2 \u00b7 exp(\u03b2 f)] > 0\n```\n\n\u2014 is about a **fixed** measure. It is only the `Z\u207b\u00b9` that makes it look\notherwise.\n\n`integral_gibbsMeasure` does the unfolding once:\n\n```\n\u222b g d\u03bc_\u03b2  =  Z\u207b\u00b9 \u00b7 \u222b exp(\u2212\u03b2\u00b7S)\u00b7g  d\u03bc\n```\n\nand `gibbs_expectation_pos_iff` draws the consequence that matters: `Z > 0` is\nalready a theorem (`partitionZ_pos`, s888), so\n\n```\n0 < \u222b g d\u03bc_\u03b2   \u2194   0 < \u222b exp(\u2212\u03b2\u00b7S)\u00b7g  d\u03bc\n```\n\nThe normalization is gone from the sign question. For the Wilson\u2013Gibbs measure\nthe right-hand side is an integral against **product Haar**, which is the\nmeasure `RectangleHaarPoint.lean` already knows how to compute with.\n\n**What this is not.** It is not positivity. `g(0) = 0` is proved\n(`wilsonW_haar_zero_of_ne` and its dual); `g\u2032 > 0` is not, and that is\nsub-unit (ii)'s remaining content. What changed is its shape: differentiation\nunder the integral sign against a fixed probability measure, rather than an\nargument that has to carry a `\u03b2`-dependent normalizer through every step.",
+      "id": "gibbs_density_integral",
+      "label": "The Gibbs expectation as a density-weighted integral, and the sign reduction",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "wilson_gibbs_measure"
+      ],
+      "desc": "road-003 U4b sub-unit (ii), the reduction step \u2014 the missing brick that turns an expectation against the CONSTRUCTED Gibbs measure back into an integral against its base measure. integral_gibbsMeasure unfolds the withDensity and the Z\u207b\u00b9 scaling in one theorem; gibbs_expectation_pos_iff then observes that Z > 0, so the SIGN of a Gibbs expectation is the sign of \u222b exp(\u2212\u03b2S)\u00b7g against the base measure, with the normalization entirely gone. Applied to the Wilson-Gibbs measure this says: the positivity of a Wilson loop expectation at \u03b2 is exactly the positivity of a HAAR integral.",
+      "relevance": "The stated obstacle to road-003 U4b-ii is that expectation_pos needs \u03b2 > 0 plus a real argument, and the naive route (g(\u03b2) = E[f\u00b7exp(\u03b2f)], g(0) = 0, g\u2032 = E[f\u00b2\u00b7exp(\u03b2f)] > 0) is stated against the Gibbs measure, whose Z\u207b\u00b9 makes the \u03b2-dependence opaque. This removes Z from the question. What is left for (ii) is differentiation under the integral sign against a FIXED probability measure \u2014 a Mathlib-shaped problem rather than a normalization problem.",
+      "diffRationale": "Medium. The content is one unfolding done carefully: integral_smul_measure past a real scalar cast through \u211d\u22650\u221e, integral_withDensity_eq_integral_toReal_smul with its finiteness side condition, and toReal of ofReal of a positive exponential. The sign corollary is then free, and it is the half that matters.",
+      "ref": "road-2026-08-26-003 U4b-ii; WilsonGibbsMeasure.lean gibbsMeasure; RectangleHaarPoint.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-31",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
+      "body": "# The analytic step\n\n`g(\u03b2) = \u222b f\u00b7exp(\u03b2\u00b7f) d(product Haar)`, where `f` is the Wilson observable of\nany oriented edge list. The single-plaquette positivity route needs\n`g\u2032(\u03b2) = \u222b f\u00b2\u00b7exp(\u03b2\u00b7f)`, and that is differentiation under the integral sign.\n\nThe hypothesis that usually costs the work \u2014 a dominating function \u2014 is free\nhere. `|f| \u2264 1` is the s888 unitarity entry bound, so on any ball `\u2016\u03b2' \u2212 \u03b2\u2016 < 1`\n\n```\n|f\u00b2 \u00b7 exp(\u03b2'\u00b7f)|  \u2264  exp(|\u03b2| + 1)\n```\n\na **constant**, and a constant is integrable against a probability measure.\nThis is the one place where the compactness of the configuration space pays\ndirectly rather than through a chain.\n\n`hasDerivAt_haarMoment` is the derivative. `haarMoment_pos` is the consequence\nthe road wants: `g(0) = 0` (proved for the whole odd-traversal family in\n`RectangleHaarPoint.lean`) plus `g\u2032 > 0` everywhere (proved as a value in\n`LoopObservableNondegenerate.lean`) gives **`g(\u03b2) > 0` for every `\u03b2 > 0`**, by\nstrict monotonicity.\n\n**What is still not here.** An instance of `WilsonLoopExpectation`. Two things\nstand between: the bookkeeping that identifies the Wilson\u2013Gibbs expectation\nwith `g/Z\u0303` at a single-plaquette action (where `S = 1 \u2212 f`, so the `exp(\u2212\u03b2)`\ncancels), and sub-unit (iii)'s design question \u2014 the structure as written\ncannot express a `\u03b2 > 0` restriction at all, which is a change to a published\nstructure and therefore a proposal rather than an edit.",
+      "id": "haar_moment_derivative",
+      "label": "g(\u03b2) = \u222b f\u00b7exp(\u03b2 f) is differentiable, with derivative \u222b f\u00b2\u00b7exp(\u03b2 f)",
+      "phase": 4,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "loop_observable_nondegenerate"
+      ],
+      "desc": "road-003 U4b sub-unit (ii), the analytic step \u2014 differentiation under the integral sign for the Haar moment g(\u03b2) = \u222b f\u00b7exp(\u03b2\u00b7f) d(product Haar), giving g\u2032(\u03b2) = \u222b f\u00b2\u00b7exp(\u03b2\u00b7f). Mathlib's hasDerivAt_integral_of_dominated_loc_of_deriv_le, with the domination supplied by |f| \u2264 1 (the s888 unitarity entry bound) so the bound is the CONSTANT exp(|\u03b2|+1) \u2014 the one place a compact configuration space pays off directly. Combined with g(0) = 0 and g\u2032 > 0 this gives haarMoment_pos: g(\u03b2) > 0 for every \u03b2 > 0.",
+      "relevance": "The last of the four obligations of the single-plaquette positivity route for road-003 U4b-ii, and the only analytic one. With it, g is strictly monotone (positive derivative everywhere) and starts at 0, so it is positive for \u03b2 > 0 \u2014 over the whole odd-traversal rectangle family, not one plaquette. What is left before an honest WilsonLoopExpectation instance is the bookkeeping that identifies the Wilson-Gibbs expectation with g/Z\u0303 at a single-plaquette action, plus U4b-iii's design question about where \u03b2 lives in the structure.",
+      "diffRationale": "Hard by name, medium by execution \u2014 the domination hypothesis, which is the usual obstacle, is a constant here because the observable is bounded by one on a compact group. The care is in the eventually/almost-everywhere plumbing and in choosing the ball around \u03b2 on which the bound holds uniformly.",
+      "ref": "road-2026-08-26-003 U4b-ii; LoopObservableNondegenerate.lean; RectangleHaarPoint.lean; GibbsDensityIntegral.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-31",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
       "body": "# The plaquette expectation at the Haar point is exactly zero\n\nThe U4 statement audit argued that `expectation_pos` fails at `\u03b2 = 0`\n\"by character orthogonality\". This module removes the argument's one\nunformalized step by proving it \u2014 and for `SU(2)` no character theory is\nneeded. The center element `\u22121 \u2208 SU(2)` left-translated onto a single\nplaquette edge negates the observable pointwise while preserving the\nproduct Haar measure, so the expectation equals its own negation.\n\n`\u03b2 = 0` is reached honestly: `gibbsMeasure_zero` proves the Gibbs\nengine collapses to its base measure at zero coupling (density `1`,\npartition function `1`), so `wilsonGibbs P 0` IS the configuration\nmeasure, and the whole chain from the constructed measure to the exact\nvalue is kernel-checked.",
       "id": "haar_point_expectation",
@@ -51934,6 +51989,52 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "body": "# Rectangular Wilson loops on a finite periodic lattice\n\nroad-003 U4b is priced as multi-session and its own note says *\"split\nfurther when picked up\"*. This is the split: sub-unit **(i)**, the\ngeometry, which has no dependency on the positivity argument that makes\nthe rest of U4b hard.\n\n**What was missing.** `LatticeGaugeTheory.lean` types a link as\n`(site : Fin L \u2192 Fin d \u2192 \u2124, direction : Fin d)` \u2014 infinite, as its own\ndocstring concedes (\"not necessarily finite without periodic\nidentification\"), so no finite product measure can live over it. The\ns888 Wilson\u2013Gibbs construction sidesteps this with an abstract\n`[Fintype E]` and writes its one plaquette out by hand:\n`anchorPlaquette` is four hand-picked labels on `Fin 8` carrying no\ngeometric meaning at all. Neither layer can express an `I \u00d7 J` loop.\n\n**What this supplies.**\n\n* `Site d L := Fin d \u2192 ZMod L` \u2014 periodic *by construction*. `ZMod L`\n  wraps, so no separate identification lemma is needed and `Fintype`\n  comes for free (given `NeZero L`).\n* `Edge d L := Site d L \u00d7 Fin d` \u2014 the link from `x` in direction `\u03bc`,\n  the standard labelling, and a `Fintype` because both factors are.\n* `rectangleLoop x \u03bc \u03bd I J` \u2014 the `I \u00d7 J` rectangle based at `x` in the\n  `(\u03bc,\u03bd)` plane, as an explicit ordered list of `2(I+J)` oriented edges:\n  `I` forward in `\u03bc`, `J` forward in `\u03bd`, `I` backward in `\u03bc`, `J`\n  backward in `\u03bd`.\n* `loopHolonomy` \u2014 `plaqHolonomy` generalized from a `Fin 4` tuple to a\n  list, so a loop of any perimeter has a holonomy.\n* `IsWalk` + `rectangleLoop_isClosed` \u2014 the word \"loop\" as a theorem. A\n  `List (Edge \u00d7 Bool)` carries no connectivity at all, so without this\n  `loopHolonomy` would happily multiply unrelated link variables and the\n  docstring would be the only thing asserting a closed path. The negative\n  control `not_isWalk_unreversedRectangle` shows the predicate is not\n  vacuous *and* that the reversal in legs 3\u20134 is load-bearing: flip the\n  orientation bits without reversing the order \u2014 the natural mistake \u2014\n  and the `2 \u00d7 1` rectangle stops being a walk.\n\n**The load-bearing theorem is the agreement one.** A new geometry that\nmerely sits beside the old one is worth little; `rectangle_one_one` proves\nthat the `1 \u00d7 1` rectangle *is* the plaquette both existing layers\nalready use \u2014 same four edges, same orientations, same order as\n`LatticeGaugeTheory.plaquetteVariable`'s\n`U_{x,\u03bc} \u00b7 U_{x+\u03bc\u0302,\u03bd} \u00b7 U_{x+\u03bd\u0302,\u03bc}\u207b\u00b9 \u00b7 U_{x,\u03bd}\u207b\u00b9`.\n\n**What this is not.** No positivity, no expectation, no\n`WilsonLoopExpectation` instance. Sub-unit (ii) \u2014 a real positivity\ntheorem at `\u03b2 > 0` \u2014 and (iii) \u2014 surfacing that restriction in the\ninstance's statement \u2014 are untouched, and they are the reason U4b stays\nopen. s888 established that the naive route is *refuted*: at `\u03b2 = 0` the\nexpectation of a nontrivial loop is exactly `0`\n(`HaarPointExpectation.lean`), so `expectation_pos` cannot hold without\n`\u03b2 > 0` plus an argument.",
+      "id": "lattice_rectangle",
+      "label": "Rectangular Wilson loops on a finite periodic lattice",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "wilson_gibbs_measure"
+      ],
+      "desc": "road-003 U4b sub-unit (i) \u2014 the rectangular I\u00d7J loop geometry that U4b was priced as needing and that no module supplied. A finite PERIODIC site type (Fin d \u2192 ZMod L, periodicity by construction rather than by an identification lemma), edges as (site, direction) pairs, the I\u00d7J rectangle in the (\u03bc,\u03bd) plane as an explicit ordered list of 2(I+J) oriented edges, and loopHolonomy generalizing plaqHolonomy from a Fin-4 tuple to a list. Carries NO positivity content: sub-units (ii) the \u03b2>0 positivity theorem and (iii) surfacing the \u03b2>0 restriction remain open, which is why this lands as a construction rather than as U4b.",
+      "relevance": "LatticeGaugeTheory's own link type is Fin L \u2192 Fin d \u2192 \u2124 \u2014 an INFINITE type, as its docstring concedes \u2014 so the abstract layer cannot host a finite-lattice Wilson loop, and the s888 Wilson-Gibbs work uses a separate abstract Fintype E with plaquettes written out by hand (anchorPlaquette is four hand-picked labels on Fin 8 with no geometric meaning). This module supplies the missing middle: a concrete geometry whose 1\u00d71 rectangle is PROVED to be the plaquette both layers already use. Charter Layer 12; the Creutz-ratio and string-tension definitions in LatticeGaugeTheory take W : \u2115 \u2192 \u2115 \u2192 \u211d as assumed data, and this is the geometry a real W would be built on.",
+      "diffRationale": "Medium. The content is combinatorial construction plus a continuity induction over List.prod; the care is in the orientation bookkeeping (the return legs are traversed backwards, so their Bool is false) and in proving the 1\u00d71 case agrees with the existing plaquette convention rather than asserting it.",
+      "ref": "road-2026-08-26-003 U4b; WilsonGibbsMeasure.lean; LatticeGaugeTheory.lean plaquetteVariable",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-30",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean",
+      "body": "# `g\u2032 > 0`, as a value\n\nThe single-plaquette route to road-003 U4b-ii is\n\n```\ng(\u03b2) = E[f \u00b7 exp(\u03b2 f)]     g(0) = 0     g\u2032(\u03b2) = E[f\u00b2 \u00b7 exp(\u03b2 f)] > 0\n```\n\nand it has three separable obligations. Two are now closed:\n\n* **the normalizer** \u2014 `GibbsDensityIntegral.lean` proves the sign of a Gibbs\n  expectation is the sign of a base-measure integral, so `Z` is out of it;\n* **`g(0) = 0`** \u2014 `RectangleHaarPoint.lean` proves it for every rectangle\n  traversing some link an odd number of times, not just one plaquette.\n\nThis file closes the third: **the number `E[f\u00b2\u00b7exp(\u03b2f)]` is positive.**\n\nThe argument is short and its two halves are both about non-degeneracy rather\nthan analysis:\n\n1. **The observable is `1` somewhere.** At the identity configuration every\n   edge factor is `1` (forward) or `1\u207b\u00b9 = 1` (backward), so the holonomy of\n   *any* oriented edge list is `1`, `tr 1 = N`, and `f = (1/N)\u00b7N = 1`.\n   `loopObservable_one`.\n2. **Haar sees open sets.** `f\u00b2\u00b7exp(\u03b2f)` is continuous and non-negative, so\n   `{x : 0 < h x}` is open and non-empty, and an `IsOpenPosMeasure` gives it\n   positive mass. `integral_pos_iff_support_of_nonneg` turns the integral into\n   exactly that measure.\n\n**One shim.** `suHaar` is a `def`, which hides `haarMeasure`'s\n`IsOpenPosMeasure` instance from search \u2014 the same trap s888 hit with\nleft-invariance and fixed the same way. `Measure.pi` then inherits it.\n\n**What is left of sub-unit (ii)** is now the analytic step *alone*: that this\npositive number is the derivative of `g`. Differentiation under the integral\nsign against a fixed probability measure on a compact space, where the\ndomination hypothesis is easy because everything in sight is bounded. No\nnormalizer, no `g(0)`, no non-degeneracy \u2014 those are done.",
+      "id": "loop_observable_nondegenerate",
+      "label": "The Wilson observable is not almost-everywhere zero",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "rectangle_expectation"
+      ],
+      "desc": "road-003 U4b sub-unit (ii), the non-degeneracy half \u2014 the VALUE of g\u2032(\u03b2) proved positive. At the identity configuration every edge factor is 1, so the holonomy of ANY loop is 1 and the observable is exactly 1 (for N > 0); the integrand f\u00b2\u00b7exp(\u03b2\u00b7f) is then continuous, non-negative, and strictly positive at that point, so its integral against product Haar is positive because Haar is an open-positive measure. The one shim needed: suHaar is a def, which hides haarMeasure's IsOpenPosMeasure instance, so it is re-exported the same way s888 re-exported left-invariance.",
+      "relevance": "The single-plaquette positivity route for U4b-ii is g(\u03b2) = E[f\u00b7exp(\u03b2f)] with g(0) = 0 and g\u2032(\u03b2) = E[f\u00b2\u00b7exp(\u03b2f)] > 0. GibbsDensityIntegral.lean removed the normalizer from the question; RectangleHaarPoint.lean proved g(0) = 0 for the whole odd-traversal family; this proves the g\u2032 VALUE is positive. What is left is the analytic step alone \u2014 that this integral IS the derivative \u2014 via differentiation under the integral sign against a fixed probability measure on a compact space.",
+      "diffRationale": "Medium. The mathematics is short once the right Mathlib lemma is named (integral_pos_iff_support_of_nonneg reduces it to the measure of the support, and IsOpenPosMeasure closes that); the work is the identity-configuration computation and noticing that the def wrapper hides the instance.",
+      "ref": "road-2026-08-26-003 U4b-ii; GibbsDensityIntegral.lean; RectangleHaarPoint.lean; WilsonConfiguration.lean suHaar",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-31",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean",
       "body": "# The plaquette expectation, as a genuine integral\n\n`\u27e8W_p\u27e9_\u03b2 = \u222b (1/N)\u00b7Re tr U_p d\u03bc_\u03b2` against the constructed Wilson\u2013Gibbs\nmeasure, with everything proved:\n\n* the **entry bound \u2192 trace bound**: `|Re tr U| \u2264 N` for `U \u2208 SU(N)`\n  (each diagonal entry has norm \u2264 1 by the s888 unitarity bound);\n* the **observable bound** `|W_p(U)| \u2264 1` and its integral consequence\n  `|\u27e8W_p\u27e9| \u2264 1` (norm-of-integral against mass one) \u2014 the honest form of\n  the `[0,1]` normalization `WilsonLoopExpectation` asserts;\n* **integrability** of the observable (continuous, bounded, probability\n  measure).\n\n**What is deliberately NOT here**: an instance of\n`WilsonLoopExpectation`. Its `expectation_pos` field demands strict\npositivity for every loop, justified in its docstring by \"the integrand\nis continuous and the measure is strictly positive on opens\" \u2014 but the\nintegrand is sign-indefinite (`Re tr(\u22121)/2 = \u22121` on the `SU(2)` center)\nand at `\u03b2 = 0` the expectation of a nontrivial loop is exactly `0` by\ncharacter orthogonality, so that justification proves nothing and the\nstatement itself fails at the Haar point. The honest instance (\u03b2 > 0,\nreal positivity argument, rectangular-loop geometry) is road-003 U4b.",
       "id": "plaquette_expectation",
@@ -51952,6 +52053,75 @@
       "findings": "1",
       "contagion": "0",
       "auditDate": "2026-08-26",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+      "body": "# `expectation_pos`, at last, and only at `\u03b2 > 0`\n\ns888 proved that strict positivity of the constructed Wilson-loop expectation\n**fails at the Haar point** \u2014 `haar_point_refutes_positivity`. That refutation\nis what forced the `\u03b2 > 0` this file carries: the statement is not \"the\nexpectation is positive\", it is \"the expectation is positive *for* `\u03b2 > 0`\",\nand the difference is a theorem rather than a caveat.\n\nThe chain, each link proved separately and reused here:\n\n| step | where |\n|---|---|\n| `S = 1 \u2212 f` for a single-plaquette family | `wilsonGibbsAction_singleton`, below |\n| `exp(\u2212\u03b2\u00b7S) = exp(\u2212\u03b2)\u00b7exp(\u03b2\u00b7f)`, constant factors out | `plaqIntegrand_eq`, below |\n| the normalizer cannot change a sign | `GibbsDensityIntegral.gibbs_expectation_pos_iff` |\n| `g(0) = 0` by the `SU(2)` center trick | `HaarPointExpectation.plaqExpectation_haar_zero` |\n| `g\u2032 > 0` as a value | `LoopObservableNondegenerate` |\n| `g\u2032` *is* the derivative | `HaarMomentDerivative.hasDerivAt_haarMoment` |\n\n**The honest reading.** `plaqExpectation_pos` is the `expectation_pos` field of\n`WilsonLoopExpectation` \u2014 for *this* measure, at *this* \u03b2 range, on a plaquette\ntraversing the flipped link once. It is not an instance of that structure.\n`WilsonLoopExpectation` as written **cannot express** a `\u03b2 > 0` restriction at\nall, which is exactly why s888 called every existing instance spec-level data;\ndeciding where `\u03b2` should live in it is sub-unit (iii), a change to a published\ntype, and therefore a proposal rather than an edit.",
+      "id": "plaquette_positivity",
+      "label": "expectation_pos, proved for the constructed measure at \u03b2 > 0",
+      "phase": 4,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "haar_moment_derivative"
+      ],
+      "desc": "road-003 U4b sub-unit (ii), CLOSED \u2014 the plaquette expectation against the constructed Wilson-Gibbs measure is strictly positive for every \u03b2 > 0. The last step is the bookkeeping the four analytic obligations were waiting on: for a single-plaquette family the action is exactly S = 1 \u2212 f, so exp(\u2212\u03b2S) = exp(\u2212\u03b2)\u00b7exp(\u03b2f), the constant factors out of the integral, and the sign reduction turns positivity of the expectation into positivity of the Haar moment g(\u03b2) \u2014 which is positive for \u03b2 > 0 because g(0) = 0 (the SU(2) center trick) and g\u2032 > 0 everywhere (differentiation under the integral sign).",
+      "relevance": "This is the field s888 proved CANNOT hold at \u03b2 = 0 (haar_point_refutes_positivity), stated with the \u03b2 > 0 that refutation forced. It is the mathematical content of an honest WilsonLoopExpectation instance; what is left for U4b-iii is the design question of where \u03b2 lives in that structure, which is a change to a published type and therefore a proposal rather than an edit.",
+      "diffRationale": "Hard by position \u2014 it is the join of four separately-hard obligations \u2014 and short by execution, because each was landed as a reusable theorem first. The only new mathematics is the single-plaquette action identity and the exponential split.",
+      "ref": "road-2026-08-26-003 U4b-ii; HaarMomentDerivative.lean; GibbsDensityIntegral.lean; HaarPointExpectation.lean haar_point_refutes_positivity",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-31",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "body": "# `W(I,J)`, built rather than assumed\n\n`LatticeGaugeTheory.lean` defines\n\n```\ncreutzRatio (W : \u2115 \u2192 \u2115 \u2192 \u211d) (I J : \u2115) : \u211d\nstringTension (W : \u2115 \u2192 \u2115 \u2192 \u211d) : \u211d\n```\n\nand every theorem about them so far has been instantiated at a\n*hypothetical* `W` \u2014 `fun i j => Real.exp (-\u03c3 * i * j)` in\n`creutzRatio_areaLaw`, or the `expectation` field of a\n`WilsonLoopExpectation` structure whose positivity axiom s888 showed to\nbe false at `\u03b2 = 0`. Nothing in the tree ever handed those definitions a\n`W` that came from a measure.\n\nThis module does. `wilsonW P \u03b2 x \u03bc \u03bd : \u2115 \u2192 \u2115 \u2192 \u211d` is\n\n```\nW(I,J) = \u222b (1/N)\u00b7Re tr( holonomy of the I\u00d7J rectangle at x ) d\u03bc_\u03b2\n```\n\nagainst the Wilson\u2013Gibbs measure constructed in `WilsonGibbsMeasure.lean`,\nover the rectangular geometry constructed in `LatticeRectangle.lean`.\n\n**Three proved facts, in increasing order of content.**\n\n* `abs_wilsonW_le_one` \u2014 `|W(I,J)| \u2264 1`, for every `I`, `J`, `\u03b2`, base\n  point and plane. What unitarity gives is `[\u22121,1]`; the `[0,1]` of the\n  `WilsonLoopExpectation` docstring is a stronger claim that needs\n  `\u03b2 > 0`.\n* `wilsonW_one_one` \u2014 `W(1,1)` **is** the plaquette expectation\n  `PlaquetteExpectation.lean` already computes, on the nose. The two\n  layers compute one quantity, not two.\n* `wilsonW_zero_zero` \u2014 `W(0,0) = 1` exactly, for `N > 0`. The empty\n  rectangle has empty holonomy, `tr 1 = N`, the observable is the\n  constant `1`, and the measure has mass one. This is the normalization\n  that `WilsonLoopExpectation` states in prose and never establishes,\n  and it is also the only value of `W` currently known *exactly* \u2014 so it\n  is the anchor against which any future positivity argument can be\n  checked.\n\n**What is still not here.** No `WilsonLoopExpectation` instance, and no\nclaim that `W > 0`. `HaarPointExpectation.lean` refutes the naive route:\nat `\u03b2 = 0` the expectation of a nontrivial loop is exactly `0`. Sub-unit\n(ii) \u2014 positivity at `\u03b2 > 0` \u2014 is untouched, and it is why road-003 U4b\nstays open.",
+      "id": "rectangle_expectation",
+      "label": "The rectangular Wilson loop expectation W(I,J), constructed",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "lattice_rectangle"
+      ],
+      "desc": "road-003 U4b sub-unit (i-b) \u2014 the rectangular Wilson loop expectation as a genuine Bochner integral against the constructed Wilson-Gibbs measure, supplying the FIRST fully-constructed W : \u2115 \u2192 \u2115 \u2192 \u211d in the tree. loopObservable generalizes plaqObservable from a Fin-4 tuple to any oriented edge list; |W(I,J)| \u2264 1 is proved through the s888 unitarity entry bound; W(1,1) is PROVED equal to the plaquette expectation PlaquetteExpectation.lean already computes; and W(0,0) = 1 exactly (the empty loop's holonomy is the identity, its normalized trace is one, and the measure has mass one), which is the normalization the WilsonLoopExpectation docstring asserts and never proves.",
+      "relevance": "LatticeGaugeTheory's creutzRatio and stringTension both take W : \u2115 \u2192 \u2115 \u2192 \u211d as ASSUMED data \u2014 every use of them so far has been against a hypothetical or an exponential toy. This module makes creutzRatio (wilsonW ...) a real number built from the constructed Gibbs measure with no assumed field anywhere in its closure. Still NOT a WilsonLoopExpectation instance: that structure's expectation_pos is false at \u03b2 = 0 (HaarPointExpectation.lean), so sub-units (ii) \u03b2 > 0 positivity and (iii) surfacing the restriction remain open.",
+      "diffRationale": "Medium \u2014 the bound chain is the PlaquetteExpectation one re-run over a list, and it is short for the same reason; the content is the two agreement theorems (W(1,1) = the plaquette expectation, W(0,0) = 1), which are what stop this from being a second parallel definition of the same quantity.",
+      "ref": "road-2026-08-26-003 U4b; LatticeRectangle.lean; PlaquetteExpectation.lean; LatticeGaugeTheory.lean creutzRatio",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-31",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "body": "# The Haar point kills every odd loop\n\n`HaarPointExpectation.lean` (s888) proved the constructed plaquette\nexpectation is exactly `0` at `\u03b2 = 0`, by the `SU(2)` center trick: flip\nthe configuration by `\u22121` on one edge of the plaquette, the holonomy is\nnegated, the product Haar measure is left-invariant, so the integral\nequals its own negation.\n\nThat was stated for a `Fin 4` tuple traversing the flipped edge **once,\nforward**, with the other three edges distinct from it. Two questions it\nleft open, and this module answers both:\n\n1. **Does orientation matter?** No. `negOneSU2` is its own inverse, so a\n   *backward* traversal of the flipped link contributes the same factor\n   as a forward one. The count is orientation-blind\n   (`edgeFactor_centerFlip_hit` handles both branches).\n2. **Was the failure an artifact of four edges?** No. The holonomy of any\n   oriented edge list acquires exactly `(\u22121)^(hits l e\u2080)`\n   (`loopHolonomy_centerFlip`), so the observable is negated whenever\n   that count is odd, whatever the perimeter.\n\nThe consequence for road-003 U4b: `wilsonW_haar_zero` gives `W(I,J) = 0`\nat `\u03b2 = 0` for every rectangle that traverses some link an odd number of\ntimes, and `rectangle_haar_point_refutes_positivity` instantiates it on\nthe `2 \u00d7 1` rectangle \u2014 a loop **no `Fin 4` plaquette tuple can\nexpress**. So the refutation of `expectation_pos` is a statement about a\nfamily, not about one hand-picked plaquette, and a positivity argument\nfor sub-unit (ii) has to be an argument about `\u03b2`, not about the shape of\nthe loop.\n\n**What this is not.** No positivity at `\u03b2 > 0`. This fixes the value the\nargument must move away from; it does not move away from it.",
+      "id": "rectangle_haar_point",
+      "label": "The Haar point kills every odd loop, not just the plaquette",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "rectangle_expectation"
+      ],
+      "desc": "road-003 U4b sub-unit (ii), first half \u2014 the s888 center trick generalized from a Fin-4 plaquette to an oriented edge list of any length. The center element \u22121 \u2208 SU(2) is its own inverse, so a BACKWARD traversal of the flipped link picks up the same factor as a forward one; the holonomy therefore acquires exactly (\u22121)^(number of traversals) and the observable is negated whenever that count is ODD. Against the left-invariant product Haar measure the integral then equals its own negation, so W(I,J) = 0 at \u03b2 = 0 for every rectangle traversing some link an odd number of times.",
+      "relevance": "s888 refuted WilsonLoopExpectation.expectation_pos at ONE loop (the anchor plaquette). That left open whether the failure was an artifact of the four-edge case. It is not: the refutation is now a family statement, and the 2\u00d71 rectangle instance is a loop no Fin-4 plaquette tuple can express. This is the half of U4b-ii that does NOT need differentiation under the integral sign \u2014 it fixes the value any \u03b2 > 0 positivity argument has to move away from, and it says the argument must be about \u03b2, not about the shape of the loop.",
+      "diffRationale": "Medium. The centrality bookkeeping is the work: \u22121 commutes through the ordered SU(2) product and is its own inverse, and both facts are needed for the orientation-blind count. The induction itself is short.",
+      "ref": "road-2026-08-26-003 U4b-ii; HaarPointExpectation.lean; RectangleExpectation.lean; LatticeRectangle.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-31",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
