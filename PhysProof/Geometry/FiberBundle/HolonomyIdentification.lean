@@ -511,32 +511,162 @@ model is nonzero, so the statement is not the flat one in disguise. -/
 theorem identification_coefficient_ne_zero :
     StatementAudit.constF quatI quatJ ≠ 0 := quat_curvature_ne_zero
 
-/-! ## §7 — what is still open (road-002 U6b)
+/-! ## §7 — the general C1 statement, corrected (road-002 U6b)
 
 The theorem above is the identification for a **constant** connection. The
 general `PlanarConnectionC1` statement — where `F` genuinely carries its
-derivative half — is the remaining sub-unit. It is stated here as a
-`def : Prop` in the s888 idiom: no proof, no `sorry`, so nothing counts it as
-done and nothing hides it.
+derivative half — is the remaining sub-unit. Session 896 stated it here as a
+`def : Prop` in the s888 idiom: no proof, no `sorry`, so nothing counted it
+as done and nothing hid it.
 
-What it needs that the constant case did not: the four edge transports are no
-longer exponentials, so the exact identity of §2 has no analogue — the route
-is U3's exact four-factor expansion (`mul4_second_order_exact`) with U4's
-derivative extraction (`firstOrderTerm_extraction`) supplying the `∂` half,
-and a remainder one order deeper than the `prodErr` tower currently carries. -/
+**Session 899 correction.** That statement was wrong twice over, and neither
+defect was visible from re-reading it — both surfaced on the first attempt to
+*use* it.
 
-/-- **The general C1 identification — OPEN (road-002 U6b).** For a C1 planar
-connection with all data bounded by `m`, the square holonomy is
-`1 − ε²•F(0,0)` to third order, with `F` the *full* field strength
-(`PlanarConnectionC1.F`), derivative half included. Deliberately a
-`def : Prop` with no proof and no `sorry`. -/
-def GeneralC1Identification (P : PlanarConnectionC1 𝔸) (m : ℝ) : Prop :=
-  ∃ K : ℝ, ∀ ε : ℝ, 0 ≤ ε → ε ≤ 1 →
+1. **It quantified over the wrong functions.** The four edge maps
+   `gb gr gt gl` carried only a norm bound `‖g u‖ ≤ m` and no relation
+   whatsoever to `P`, so nothing forced them to be the parallel transports
+   along the four edges. `unconstrained_square_refuted` below now *proves*
+   that form false: take all four maps to be `0` and read at `ε = 0`. It was
+   not a weak statement; it was a false one — and at `m < 0` the premises are
+   unsatisfiable and the same sentence is vacuously true instead.
+2. **It demanded a rate the hypotheses cannot buy.** `PlanarConnectionC1`
+   asks for `∂₁A₂`, `∂₂A₁` to exist and be *continuous* — not Lipschitz, not
+   bounded. Both coefficient extractions the assembly consumes
+   (`firstOrderTerm_extraction`, s888 U4, and `bracket_extraction`, s898
+   U6b-vi) are modulus-of-continuity statements of the shape
+   `∀ η > 0, ∃ δ > 0, … ≤ η·(S·T)`. Under C1 alone the identification is
+   `o(ε²)`; a `K·ε³` rate needs regularity the structure does not carry, and
+   the constant case gets it only because its coefficients are constant.
+
+Both defects trace to one habit: the statement was written without opening
+`PlanarConnection.exists_rectangleHolonomy` (s868), which had already fixed
+the right hypothesis shape *and* the right product order 700 lines earlier in
+the same tower. The corrected statement below is that shape verbatim.
+
+What the assembly still needs, which the constant case did not: the four edge
+transports are no longer exponentials, so the exact identity of §2 has no
+analogue — the route is U3's four-factor expansion
+(`SecondOrder.norm_mul4_sub_second_order_le`) with U4 supplying the `∂` half
+and U6b-vi the `⁅·,·⁆` half. -/
+
+/-- **An edge transport.** `g` starts at the identity and solves `g' = −(A·g)`
+across the window `[0, L]`.
+
+This is exactly the hypothesis shape `PlanarConnection.exists_rectangleHolonomy`
+produces and `PlanarConnection.rectangleHolonomy_well_defined` consumes (s868).
+It is named here so the identification statement can be read at a glance —
+and so that the thing the s896 statement was missing has a name. -/
+def IsEdgeTransport (A : ℝ → 𝔸) (L : ℝ) (g : ℝ → 𝔸) : Prop :=
+  g 0 = 1 ∧ ∀ t ∈ Icc (0 : ℝ) L,
+    HasDerivWithinAt g (-(A t * g t)) (Icc (0 : ℝ) L) t
+
+/-- **The general C1 identification (road-002 U6b).** For a C1 planar
+connection, the holonomy around `∂([0,ε]²)` based at the origin is
+
+    1 − ε²•F(0,0) + o(ε²)
+
+with `F` the *full* field strength (`PlanarConnectionC1.F`), derivative half
+included. The `o(ε²)` is the honest rate — see §7's preamble.
+
+The four transports are constrained to be the actual edge transports:
+`edgeTransports_exist` shows that constraint is satisfiable (so the statement
+is not vacuous), and `unconstrained_square_refuted` shows that dropping it
+makes the statement false. The product order is
+`rectangleHolonomy`'s: bottom → right → top backwards → left backwards, which
+composes as `star (gl ε) * star (gt ε) * gr ε * gb ε`. -/
+def GeneralC1Identification (P : PlanarConnectionC1 𝔸) : Prop :=
+  ∀ η : ℝ, 0 < η → ∃ δ : ℝ, 0 < δ ∧ ∀ ε : ℝ, 0 ≤ ε → ε ≤ δ →
     ∀ gb gr gt gl : ℝ → 𝔸,
-      (∀ u : ℝ, ‖gb u‖ ≤ m) → (∀ u : ℝ, ‖gr u‖ ≤ m) →
-      (∀ u : ℝ, ‖gt u‖ ≤ m) → (∀ u : ℝ, ‖gl u‖ ≤ m) →
+      IsEdgeTransport P.toPlanarConnection.bottom ε gb →
+      IsEdgeTransport (P.toPlanarConnection.right ε) ε gr →
+      IsEdgeTransport (P.toPlanarConnection.top ε) ε gt →
+      IsEdgeTransport P.toPlanarConnection.left ε gl →
       ‖star (gl ε) * star (gt ε) * gr ε * gb ε
-          - (1 - (ε ^ 2) • P.F 0 0)‖ ≤ K * ε ^ 3
+          - (1 - (ε ^ 2) • P.F 0 0)‖ ≤ η * ε ^ 2
+
+/-- **The hypotheses are inhabited.** `exists_rectangleHolonomy` (s868) builds
+all four edge transports by Picard iteration, so `GeneralC1Identification` is
+not true-by-unsatisfiable-premise. This is the check the s896 form could not
+pass in either direction: at `m ≥ 0` it was false, at `m < 0` vacuous. -/
+theorem edgeTransports_exist (P : PlanarConnection 𝔸) {ε : ℝ} (hε : 0 < ε) :
+    ∃ gb gr gt gl : ℝ → 𝔸,
+      IsEdgeTransport P.bottom ε gb ∧ IsEdgeTransport (P.right ε) ε gr ∧
+        IsEdgeTransport (P.top ε) ε gt ∧ IsEdgeTransport P.left ε gl := by
+  obtain ⟨gb, gr, gt, gl, hb, hr, ht, hl, _⟩ := P.exists_rectangleHolonomy hε hε
+  exact ⟨gb, gr, gt, gl, hb, hr, ht, hl⟩
+
+/-- **Why the transport hypotheses are not decoration: without them the
+statement is false.**
+
+The s896 form of `GeneralC1Identification` bounded the four edge maps and
+otherwise let them range freely. Read at `ε = 0` with all four maps `0`, the
+left side is `‖(1 : 𝔸)‖ > 0` and the right side is `K · 0³ = 0`. So no
+constant `K` works — for *any* connection, at *any* `m ≥ 0`.
+
+This is the control for §7's correction: the repair is not stylistic. It is
+also the reason the correction is stated as a refuted theorem rather than
+recorded only in a docstring — nothing in the build checks a docstring. -/
+theorem unconstrained_square_refuted [Nontrivial 𝔸] (P : PlanarConnectionC1 𝔸)
+    {m : ℝ} (hm : 0 ≤ m) :
+    ¬ ∃ K : ℝ, ∀ ε : ℝ, 0 ≤ ε → ε ≤ 1 →
+        ∀ gb gr gt gl : ℝ → 𝔸,
+          (∀ u : ℝ, ‖gb u‖ ≤ m) → (∀ u : ℝ, ‖gr u‖ ≤ m) →
+          (∀ u : ℝ, ‖gt u‖ ≤ m) → (∀ u : ℝ, ‖gl u‖ ≤ m) →
+          ‖star (gl ε) * star (gt ε) * gr ε * gb ε
+              - (1 - (ε ^ 2) • P.F 0 0)‖ ≤ K * ε ^ 3 := by
+  rintro ⟨K, hK⟩
+  have hz : ∀ _u : ℝ, ‖(0 : 𝔸)‖ ≤ m := fun _ => by rw [norm_zero]; exact hm
+  have h := hK 0 le_rfl zero_le_one (fun _ => (0 : 𝔸)) (fun _ => (0 : 𝔸))
+    (fun _ => (0 : 𝔸)) (fun _ => (0 : 𝔸)) hz hz hz hz
+  norm_num at h
+
+/-- **The constant family satisfies the corrected statement.** The first
+instance, and the check that the correction did not overshoot: `constPlanarC1`
+is a genuine `PlanarConnectionC1`, its four edge transports are forced to be
+the exponentials by `constPlanar_rectangleHolonomy` (s868), and §8's
+`norm_rectHolonomy_sub_fieldStrength_le` then gives a `K·ε³` bound — which is
+`o(ε²)` with room to spare. Choosing `δ = min 1 (η / (K + 1))` converts the
+rate.
+
+The content of the general case is entirely in the two extractions; this
+theorem shows the *shape* is right by exhibiting the family where the answer
+is already known. -/
+theorem constPlanarC1_generalC1Identification (a b : 𝔸)
+    (ha : star a = -a) (hb : star b = -b) :
+    GeneralC1Identification (constPlanarC1 a b ha hb) := by
+  set m : ℝ := max ‖a‖ ‖b‖ with hm
+  have hmnn : 0 ≤ m := le_trans (norm_nonneg a) (le_max_left _ _)
+  set K : ℝ := thirdOrderConst ‖(1 : 𝔸)‖ m with hKdef
+  have hKnn : 0 ≤ K := by
+    rw [hKdef, thirdOrderConst]
+    have : (0 : ℝ) ≤ ‖(1 : 𝔸)‖ := norm_nonneg _
+    positivity
+  intro η hη
+  refine ⟨min 1 (η / (K + 1)), lt_min one_pos (div_pos hη (by linarith)), ?_⟩
+  intro ε hε0 hεδ gb gr gt gl hgb hgr hgt hgl
+  have hε1 : ε ≤ 1 := hεδ.trans (min_le_left _ _)
+  have hεη : ε ≤ η / (K + 1) := hεδ.trans (min_le_right _ _)
+  -- the four transports collapse onto `rectHolonomy` (s868 uniqueness)
+  have hprod : star (gl ε) * star (gt ε) * gr ε * gb ε = rectHolonomy a b ε ε :=
+    PlanarConnection.constPlanar_rectangleHolonomy a b ha hb hε0 hε0
+      hgb.1 hgb.2 hgr.1 hgr.2 hgt.1 hgt.2 hgl.1 hgl.2
+  rw [hprod]
+  have hbound := norm_rectHolonomy_sub_fieldStrength_le (a := a) (b := b) ha hb
+    hmnn (le_max_left _ _) (le_max_right _ _) hε0 hε1
+  refine hbound.trans ?_
+  -- `K·ε³ ≤ η·ε²` because `ε ≤ η/(K+1)`
+  have hε2 : (0 : ℝ) ≤ ε ^ 2 := sq_nonneg ε
+  have hKε : K * ε ≤ η := by
+    have h1 : K * ε ≤ K * (η / (K + 1)) := by
+      exact mul_le_mul_of_nonneg_left hεη hKnn
+    have h2 : K * (η / (K + 1)) ≤ η := by
+      rw [mul_div_assoc'] at h1 ⊢
+      rw [div_le_iff₀ (by linarith : (0:ℝ) < K + 1)]
+      nlinarith [hη.le]
+    linarith
+  calc K * ε ^ 3 = (K * ε) * ε ^ 2 := by ring
+    _ ≤ η * ε ^ 2 := mul_le_mul_of_nonneg_right hKε hε2
 
 /-! ## §8 — the rectangle: the coefficient is the AREA
 
@@ -730,7 +860,10 @@ theorem norm_rectHolonomy_sub_area_le {a b : 𝔸} {m S T : ℝ}
 #check @thirdOrderDemand_holds
 #check @identification_sign_refuted
 #check @norm_rectHolonomy_sub_area_le
+#check @IsEdgeTransport
 #check @GeneralC1Identification
+#check @edgeTransports_exist
+#check @unconstrained_square_refuted
 
 -- Inline probe (Core Principle 6): the flat arm is consistent — a commuting
 -- pair has zero coefficient and the identification degenerates to `0 ≤ K·ε³`,
@@ -759,6 +892,9 @@ assert_no_sorry thirdOrderDemand_holds
 assert_no_sorry identification_sign_refuted
 assert_no_sorry identification_coefficient_ne_zero
 assert_no_sorry norm_rectHolonomy_sub_area_le
+assert_no_sorry edgeTransports_exist
+assert_no_sorry unconstrained_square_refuted
+assert_no_sorry constPlanarC1_generalC1Identification
 end PhysProof.UnitaryBundleLift.Identification
 -- ============================================================
 
@@ -779,5 +915,8 @@ assert_pure_kernel thirdOrderDemand_holds
 assert_pure_kernel identification_sign_refuted
 assert_pure_kernel identification_coefficient_ne_zero
 assert_pure_kernel norm_rectHolonomy_sub_area_le
+assert_pure_kernel edgeTransports_exist
+assert_pure_kernel unconstrained_square_refuted
+assert_pure_kernel constPlanarC1_generalC1Identification
 end PhysProof.UnitaryBundleLift.Identification
 -- ============================================================
