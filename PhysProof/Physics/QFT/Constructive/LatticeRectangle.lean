@@ -48,6 +48,14 @@ geometric meaning at all. Neither layer can express an `I × J` loop.
   backward in `ν`.
 * `loopHolonomy` — `plaqHolonomy` generalized from a `Fin 4` tuple to a
   list, so a loop of any perimeter has a holonomy.
+* `IsWalk` + `rectangleLoop_isClosed` — the word "loop" as a theorem. A
+  `List (Edge × Bool)` carries no connectivity at all, so without this
+  `loopHolonomy` would happily multiply unrelated link variables and the
+  docstring would be the only thing asserting a closed path. The negative
+  control `not_isWalk_unreversedRectangle` shows the predicate is not
+  vacuous *and* that the reversal in legs 3–4 is load-bearing: flip the
+  orientation bits without reversing the order — the natural mistake —
+  and the `2 × 1` rectangle stops being a walk.
 
 **The load-bearing theorem is the agreement one.** A new geometry that
 merely sits beside the old one is worth little; `rectangle_one_one` proves
@@ -112,6 +120,105 @@ def shiftBy {d L : ℕ} (x : Site d L) (μ : Fin d) (k : ℕ) : Site d L :=
 /-- One step: the neighbour of `x` in direction `μ`. -/
 abbrev shift {d L : ℕ} (x : Site d L) (μ : Fin d) : Site d L := shiftBy x μ 1
 
+/-- Two shifts in (possibly equal) directions commute. For `μ ≠ ν` this is
+`Function.update` at distinct indices; for `μ = ν` it is commutativity of
+addition in `ZMod L`. Unconditional, which is what lets the rectangle be
+stated without a `μ ≠ ν` hypothesis. -/
+theorem shiftBy_comm {d L : ℕ} (x : Site d L) (μ ν : Fin d) (a b : ℕ) :
+    shiftBy (shiftBy x μ a) ν b = shiftBy (shiftBy x ν b) μ a := by
+  by_cases h : μ = ν
+  · subst h
+    simp only [shiftBy, Function.update_self, Function.update_idem]
+    rw [add_right_comm]
+  · funext ρ
+    by_cases hρμ : ρ = μ
+    · subst hρμ
+      simp [shiftBy, Function.update_of_ne h, Function.update_of_ne (Ne.symm h)]
+    · by_cases hρν : ρ = ν
+      · subst hρν
+        simp [shiftBy, Function.update_of_ne hρμ]
+      · simp [shiftBy, Function.update_of_ne hρμ, Function.update_of_ne hρν]
+
+/-- Two shifts in the *same* direction add. -/
+theorem shiftBy_add {d L : ℕ} (x : Site d L) (μ : Fin d) (a b : ℕ) :
+    shiftBy (shiftBy x μ a) μ b = shiftBy x μ (a + b) := by
+  simp only [shiftBy, Function.update_self, Function.update_idem]
+  push_cast
+  ring_nf
+
+/-! ## Oriented traversal: what it means for an edge list to be a path
+
+Nothing above forces an edge list to be *connected*, let alone closed.
+`rectangleLoop` is called a loop; this section is what makes that word a
+theorem rather than a docstring claim. -/
+
+/-- The site an oriented edge is traversed *from*. A forward traversal of
+the link `(y, μ)` starts at `y`; a backward one starts at `y + μ̂`. -/
+def edgeSrc {d L : ℕ} (eb : Edge d L × Bool) : Site d L :=
+  if eb.2 then eb.1.1 else shift eb.1.1 eb.1.2
+
+/-- The site an oriented edge is traversed *to*. -/
+def edgeTgt {d L : ℕ} (eb : Edge d L × Bool) : Site d L :=
+  if eb.2 then shift eb.1.1 eb.1.2 else eb.1.1
+
+@[simp] theorem edgeSrc_flip {d L : ℕ} (eb : Edge d L × Bool) :
+    edgeSrc (eb.1, !eb.2) = edgeTgt eb := by
+  cases eb with | mk e b => cases b <;> simp [edgeSrc, edgeTgt]
+
+@[simp] theorem edgeTgt_flip {d L : ℕ} (eb : Edge d L × Bool) :
+    edgeTgt (eb.1, !eb.2) = edgeSrc eb := by
+  cases eb with | mk e b => cases b <;> simp [edgeSrc, edgeTgt]
+
+/-- **`IsWalk l a b`** — the oriented edge list `l` traverses a connected
+path from site `a` to site `b`: each edge starts where the previous one
+ended. The empty list is a walk exactly from `a` to `a`. -/
+def IsWalk {d L : ℕ} : List (Edge d L × Bool) → Site d L → Site d L → Prop
+  | [], a, b => a = b
+  | e :: t, a, b => edgeSrc e = a ∧ IsWalk t (edgeTgt e) b
+
+theorem isWalk_append {d L : ℕ} {l₁ l₂ : List (Edge d L × Bool)}
+    {a b c : Site d L} (h₁ : IsWalk l₁ a b) (h₂ : IsWalk l₂ b c) :
+    IsWalk (l₁ ++ l₂) a c := by
+  induction l₁ generalizing a with
+  | nil => cases h₁; exact h₂
+  | cons e t ih => exact ⟨h₁.1, ih h₁.2⟩
+
+/-- Traverse a walk backwards: reverse the list *and* flip every
+orientation bit. Flipping without reversing, or reversing without
+flipping, both fail to be walks — `SU(N)` does not commute, so the order
+is not cosmetic. -/
+def reverseWalk {d L : ℕ} (l : List (Edge d L × Bool)) :
+    List (Edge d L × Bool) :=
+  (l.map fun eb => (eb.1, !eb.2)).reverse
+
+theorem isWalk_reverseWalk {d L : ℕ} {l : List (Edge d L × Bool)}
+    {a b : Site d L} (h : IsWalk l a b) : IsWalk (reverseWalk l) b a := by
+  induction l generalizing a with
+  | nil => cases h; exact rfl
+  | cons e t ih =>
+      have ht : IsWalk (reverseWalk t) b (edgeTgt e) := ih h.2
+      have hlast : IsWalk [((e.1, !e.2) : Edge d L × Bool)] (edgeTgt e) a :=
+        ⟨by simp, by simpa using h.1⟩
+      simpa [reverseWalk, List.reverse_append] using isWalk_append ht hlast
+
+/-- A straight run of `n` links from `x` in direction `μ`, all forward. -/
+def forwardLeg {d L : ℕ} (x : Site d L) (μ : Fin d) (n : ℕ) :
+    List (Edge d L × Bool) :=
+  (List.range n).map fun k => ((shiftBy x μ k, μ), true)
+
+@[simp] theorem forwardLeg_length {d L : ℕ} (x : Site d L) (μ : Fin d)
+    (n : ℕ) : (forwardLeg x μ n).length = n := by simp [forwardLeg]
+
+theorem isWalk_forwardLeg {d L : ℕ} (x : Site d L) (μ : Fin d) (n : ℕ) :
+    IsWalk (forwardLeg x μ n) x (shiftBy x μ n) := by
+  induction n with
+  | zero => simp [forwardLeg, IsWalk]
+  | succ n ih =>
+      have hlast : IsWalk [((shiftBy x μ n, μ), true)]
+          (shiftBy x μ n) (shiftBy x μ (n + 1)) :=
+        ⟨rfl, shiftBy_add x μ n 1⟩
+      simpa [forwardLeg, List.range_succ] using isWalk_append ih hlast
+
 /-! ## The rectangular loop -/
 
 /-- **The `I × J` rectangular Wilson loop** based at `x` in the `(μ, ν)`
@@ -126,23 +233,80 @@ The four legs, in traversal order:
    orientation bit is `false`;
 4. `J` steps backward in `ν`, down the near `μ` edge, likewise `false`.
 
-Legs 3 and 4 index their edges in decreasing order (`I - 1 - k`), because
-a Wilson loop is a *path*: the holonomy is an ordered product and walking
-the return legs forwards would trace a different curve. -/
+Legs 3 and 4 are `reverseWalk`s of straight runs — the list reversed *and*
+every orientation bit flipped — because a Wilson loop is a *path*: the
+holonomy is an ordered product and walking the return legs forwards would
+trace a different curve. -/
 def rectangleLoop {d L : ℕ} (x : Site d L) (μ ν : Fin d) (I J : ℕ) :
     List (Edge d L × Bool) :=
-  ((List.range I).map fun k => ((shiftBy x μ k, μ), true)) ++
-  ((List.range J).map fun k => ((shiftBy (shiftBy x μ I) ν k, ν), true)) ++
-  ((List.range I).map fun k =>
-      ((shiftBy (shiftBy x ν J) μ (I - 1 - k), μ), false)) ++
-  ((List.range J).map fun k => ((shiftBy x ν (J - 1 - k), ν), false))
+  forwardLeg x μ I ++
+  forwardLeg (shiftBy x μ I) ν J ++
+  reverseWalk (forwardLeg (shiftBy x ν J) μ I) ++
+  reverseWalk (forwardLeg x ν J)
 
 /-- **The perimeter is `2(I + J)`** — the loop visits each of the four
 legs once and no edge is dropped or repeated in the listing. -/
 @[simp] theorem rectangleLoop_length {d L : ℕ} (x : Site d L) (μ ν : Fin d)
     (I J : ℕ) : (rectangleLoop x μ ν I J).length = 2 * (I + J) := by
-  simp [rectangleLoop]
+  simp [rectangleLoop, reverseWalk]
   ring
+
+/-- **The rectangle is a closed path.** It starts at `x`, each edge begins
+where the previous one ended, and it returns to `x`.
+
+Without this the word "loop" is a docstring claim: a `List (Edge × Bool)`
+carries no connectivity, and `loopHolonomy` would happily multiply four
+unrelated link variables. The corner identity is `shiftBy_comm` —
+`x + I·μ̂ + J·ν̂ = x + J·ν̂ + I·μ̂` — which holds for `μ = ν` too (there it
+is commutativity of addition), so no `μ ≠ ν` hypothesis is needed. -/
+theorem rectangleLoop_isClosed {d L : ℕ} (x : Site d L) (μ ν : Fin d)
+    (I J : ℕ) : IsWalk (rectangleLoop x μ ν I J) x x := by
+  have w1 : IsWalk (forwardLeg x μ I) x (shiftBy x μ I) :=
+    isWalk_forwardLeg x μ I
+  have w2 : IsWalk (forwardLeg (shiftBy x μ I) ν J) (shiftBy x μ I)
+      (shiftBy (shiftBy x μ I) ν J) := isWalk_forwardLeg _ ν J
+  have w3 : IsWalk (reverseWalk (forwardLeg (shiftBy x ν J) μ I))
+      (shiftBy (shiftBy x ν J) μ I) (shiftBy x ν J) :=
+    isWalk_reverseWalk (isWalk_forwardLeg _ μ I)
+  have w4 : IsWalk (reverseWalk (forwardLeg x ν J)) (shiftBy x ν J) x :=
+    isWalk_reverseWalk (isWalk_forwardLeg x ν J)
+  rw [shiftBy_comm x μ ν I J] at w2
+  exact isWalk_append (isWalk_append (isWalk_append w1 w2) w3) w4
+
+/-! ### Negative control: `IsWalk` has content, and the reversal is
+load-bearing
+
+`rectangleLoop_isClosed` is worth exactly as much as `IsWalk` is hard to
+satisfy. The mutation below is the natural mistake — flip the orientation
+bits of the return legs but leave them in forward order — and it is
+*rejected*. Written on the `2 × 1` rectangle of the 2-D side-3 lattice,
+the smallest case where the two orders differ at all (at `I = J = 1` each
+leg has one edge, so reversing is the identity). -/
+def unreversedRectangle : List (Edge 2 3 × Bool) :=
+  [(((fun _ => 0 : Site 2 3), 0), true),
+   ((shiftBy (fun _ => 0 : Site 2 3) 0 1, 0), true),
+   ((shiftBy (fun _ => 0 : Site 2 3) 0 2, 1), true),
+   ((shiftBy (fun _ => 0 : Site 2 3) 1 1, 0), false),
+   ((shiftBy (shiftBy (fun _ => 0 : Site 2 3) 1 1) 0 1, 0), false),
+   (((fun _ => 0 : Site 2 3), 1), false)]
+
+/-- **The un-reversed return leg is not a walk**, for any endpoint. After
+the second leg the path stands at `x + 2μ̂ + ν̂`; the un-reversed third leg
+starts at `x + ν̂ + μ̂`, and `1 ≠ 2` in `ZMod 3`. -/
+theorem not_isWalk_unreversedRectangle (b : Site 2 3) :
+    ¬ IsWalk unreversedRectangle (fun _ => 0) b := by
+  rintro ⟨-, -, -, h, -⟩
+  have h0 := congrFun h 0
+  simp [edgeSrc, edgeTgt, shift, shiftBy,
+    Function.update_of_ne (show (0 : Fin 2) ≠ 1 by decide)] at h0
+  exact absurd h0 (by decide)
+
+/-- The correctly-reversed `2 × 1` rectangle over the same data *is* a
+walk — the positive half of the same control. -/
+theorem isWalk_rectangle_two_one :
+    IsWalk (rectangleLoop ((fun _ => 0) : Site 2 3) 0 1 2 1)
+      (fun _ => 0) (fun _ => 0) :=
+  rectangleLoop_isClosed _ 0 1 2 1
 
 /-! ## Holonomy of a loop of any perimeter -/
 
@@ -189,7 +353,7 @@ theorem rectangleLoop_one_one {d L : ℕ} (x : Site d L) (μ ν : Fin d) :
     rectangleLoop x μ ν 1 1 =
       [((x, μ), true), ((shift x μ, ν), true),
        ((shift x ν, μ), false), ((x, ν), false)] := by
-  simp [rectangleLoop, shift, List.range_succ]
+  simp [rectangleLoop, forwardLeg, reverseWalk, shift]
 
 /-- **The `1 × 1` rectangle IS the plaquette.** Its holonomy is
 `U_{x,μ} · U_{x+μ̂,ν} · U_{x+ν̂,μ}⁻¹ · U_{x,ν}⁻¹` — edge for edge,
@@ -255,8 +419,21 @@ end PhysProof
 -- Sorry regression guards
 namespace PhysProof.LatticeRectangle
 assert_no_sorry rectangleLoop_length
+assert_no_sorry rectangleLoop_isClosed
+assert_no_sorry not_isWalk_unreversedRectangle
 assert_no_sorry continuous_loopHolonomy
 assert_no_sorry loopHolonomy_rectangle_one_one
 assert_no_sorry loopHolonomy_eq_plaqHolonomy
 assert_no_sorry rectangle_two_one_length
+end PhysProof.LatticeRectangle
+-- ============================================================
+
+-- ============================================================
+-- Pure-kernel guards
+namespace PhysProof.LatticeRectangle
+assert_pure_kernel shiftBy_comm
+assert_pure_kernel rectangleLoop_length
+assert_pure_kernel rectangleLoop_isClosed
+assert_pure_kernel not_isWalk_unreversedRectangle
+assert_pure_kernel loopHolonomy_eq_plaqHolonomy
 end PhysProof.LatticeRectangle
