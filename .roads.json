@@ -126,9 +126,9 @@
           "id": "U6-identification",
           "what": "The identification theorem at rung 3, pure kernel, with the ε³ remainder (the prodErr tower one order deeper where U3's exact expansion doesn't already carry it).",
           "verify": "assert_pure_kernel; both non-degeneracy witnesses instantiate; the s886-style second measurement (an independent code path agreeing) recorded",
-          "status": "open",
-          "landed_session": null,
-          "notes": ""
+          "status": "landed",
+          "landed_session": 896,
+          "notes": "SPLIT AT PICKUP (the s895 move): U6 splits into U6a (constant family) and U6b (general C1). U6a LANDED as HolonomyIdentification.lean -- 13 theorems, 0 sorry, all assert_pure_kernel. ThirdOrderDemand, the s888 def:Prop deliberately left unproved, is now thirdOrderDemand_holds. HEADLINE: the route is NOT the drafted one. The road pointed at U3's exact four-factor expansion one order deeper; the constant case does not need it, because H*(exp Y * exp X) = exp X * exp Y is EXACT and turns H - 1 into an ORDERING DIFFERENCE (rectHolonomy_sub_one_eq), where everything symmetric in X and Y cancels before any estimate. Only the FIRST-order exponential remainder survives -- and Mathlib has no bound on norm(NormedSpace.exp x - 1 - x), so it was built in-house from the road's own transport tower (norm_transport_sub_first_order_le at window 1, coefficient -x): norm_exp_sub_one_add_le. SIGN DECIDED: identification_sign_refuted kills the negated ordering outright via s888 sign_dichotomy -- the fifth independent sign choice of the arc, settled by proof. Bridged to U2's defined object: norm_rectHolonomy_sub_fieldStrength_le states the bound about PlanarConnectionC1.F itself. Non-degeneracy: rich quaternion model, coefficient nonzero (identification_coefficient_ne_zero), flat arm separate. U6b (general C1, derivative half live) stated as def GeneralC1Identification -- no proof, no sorry, in the s888 idiom."
         }
       ]
     },
