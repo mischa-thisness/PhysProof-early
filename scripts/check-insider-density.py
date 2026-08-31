@@ -358,7 +358,42 @@ def lean_blocks(text: str) -> Dict:
 # and, in files whose docstrings are one long paragraph, the whole docstring.
 # The splitter now steps over trailing markdown closers, and a blank line is
 # itself a sentence boundary.
-SENT_END_RE = re.compile(r"(?<=[.!?:])[*_`\"')\]]*\s+(?=[*_`\"“(\[]*[A-Z])")
+#
+# s894 (verification must-fix :308, re-measured AFTER the blank-line repair as
+# the verification instructed — 19 of the 30 reported false positives cleared on
+# that alone, so measuring first would have priced this wrong).
+#
+# The old lookahead `(?=[*_`"“(\[]*[A-Z])` demanded an UPPERCASE opener, but
+# this corpus routinely opens a sentence with a backticked Lean identifier
+# (`**The witness exists.** `exists_restSchedule` (s863) …`) or with a bare
+# session id (`… the "C" of C1. s888 U4 amendment: …`). Both are lowercase, so
+# sentence 1 swallowed sentence 2 and its id was reported as first-sentence.
+# That is a false positive by the detector's OWN declared policy: the
+# FX_LEAN_SENTENCE control already asserts that an id after a bold title is
+# within budget when the next word happens to be capitalised.
+#
+# TWO narrowings, each of which a measurement forced:
+#
+#   * The widened opener applies ONLY after a true terminator `.!?`, never
+#     after `:`. Measured: with `:` included, 15 rows cleared and NINE of them
+#     were TRUE positives — `**Main: `courantFischerValue …`** (s476, …)`,
+#     three `AnalyticVector` colon-labels, `Sanity check: … (session 381)`,
+#     and so on. A colon-label plus a backticked identifier is one clause, not
+#     two sentences, and splitting there made the "first sentence" the bare
+#     word `Main:`. So `:` keeps the strict uppercase rule.
+#   * `i.e.` and `a.e.` are not sentence ends. Measured over every one of the
+#     83 new earlier split points in the corpus: those two are the ONLY
+#     abbreviations that occur there (i.e. ×3, a.e. ×1 — `a.e.` being "almost
+#     everywhere", which this measure-theory corpus writes constantly).
+#     Everything else preceding a new split is a real sentence end (`band.`,
+#     `data.`, `MLP.`, `law.`, `do.`, `free.`, `lift.`, `name.`, `time.`).
+#     Both are exactly four characters, so both fit a fixed-width lookbehind.
+#     Without the guard, StonesTheorem.lean:1574 loses a genuine finding: its
+#     `s771` really does sit in the first sentence, before an `i.e.`.
+#
+# Net, with every removal read at source: 1133 -> 1125, EIGHT rows removed and
+# zero added, all eight genuine (the id sits in sentence 2 in every case).
+SENT_END_RE = re.compile(r"(?:(?<!i\.e\.)(?<!a\.e\.)(?<=[.!?])[*_`\"')\]]*\s+(?=[*_\"“(\[]*(?:[A-Z]|`[A-Za-z_]|s\d{3,4}\b))|(?<=:)[*_`\"')\]]*\s+(?=[*_`\"“(\[]*[A-Z]))")
 PARA_RE = re.compile(r"\n[ \t]*\n")
 
 
@@ -1094,6 +1129,17 @@ def run(root: Path = ROOT) -> Dict:
             "Steine-Hanson, Koh & Stocco (2018), and were the only two ids on "
             "that line, so the row was wholly false. Curation removed exactly "
             "that one row (1153 -> 1152) and kept both true rows",
+            "THE FALSE-POSITIVE ARC, disclosed because the first run's summary "
+            "called the headline 'trustworthy' while carrying an undisclosed "
+            "rate the s891 adversarial verification measured at >=2.9% (>=34 "
+            "of 1156). Retired since, each with the removal read at source: "
+            "s893 EW-/ELECTROWEAK 3 rows (1156->1153); s894 foreign-literature "
+            "bucket codes 1 row (->1152); s894 the lei_lib blank-line erasure "
+            "19 rows (->1133), fixed in the SHARED library; s894 the "
+            "sentence-splitter's uppercase-only opener 8 rows (->1125). That "
+            "is 31 of the >=34, all four causes named by the verification. "
+            "What is NOT retired: the residual rate on the 1125 is unmeasured "
+            "— no one has re-audited a fresh sample since",
             "acronym violations are a judgement call the rest of the report is "
             "not: `by_driver` splits them out so the headline can be read "
             "without them (acronym_only / mixed / hard_id_only)",
@@ -1408,6 +1454,48 @@ def self_test() -> int:
     check("\n\n" in _para_blob,
           "CONTROL lei_lib: lean_prose_regions must preserve a truly-empty "
           "line inside a comment; got %r" % _para_blob)
+
+    # ---- s894: the sentence splitter, all four sides -----------------------
+    # Same paragraph, NO blank line — so PARA_RE cannot rescue and the
+    # terminator is the only thing that can split. This is the shape the
+    # verification named at MatrixHorizontalLift.lean:1949.
+    s1 = analyze_lean(
+        "/-- **The witness exists, with a speed bound.** `exists_restSchedule` "
+        "(s863) plus the transport law. -/\ntheorem t : True := trivial\n",
+        "fx/s1.lean")
+    check(s1["violations"] == [],
+          "NEG s1.lean: a backticked LOWERCASE identifier opening sentence 2 "
+          "must end sentence 1 — the id is not in the first sentence")
+    # A bare session id opening sentence 2 (PlanarConnectionC1.lean:77).
+    s2 = analyze_lean(
+        "/-- The form is jointly continuous, the C of C1. s888 amendment: the "
+        "structure carried only the weaker clause. -/\ntheorem t : True := trivial\n",
+        "fx/s2.lean")
+    check(s2["violations"] == [],
+          "NEG s2.lean: a bare session id opening sentence 2 must end sentence 1")
+    # NEGATIVE SIDE 1 — a COLON label is not a sentence end. Measured: treating
+    # it as one silently removed nine TRUE positives.
+    s3 = analyze_lean(
+        "/-- **Main: `courantFischerValue T k` bounds the eigenvalue** (s476, "
+        "closure). -/\ntheorem t : True := trivial\n", "fx/s3.lean")
+    check(len(s3["violations"]) >= 1,
+          "POS s3.lean: a colon LABEL is not a sentence end — `Main: … (s476)` "
+          "is one clause and the id IS in the first sentence")
+    # NEGATIVE SIDE 2 — `i.e.` / `a.e.` are abbreviations, not terminators.
+    # Measured: the only two that occur before a new split point in the corpus.
+    # The id must sit AFTER the abbreviation, or the fixture is decoration: a
+    # first draft put s771 before the `i.e.`, so the row fired with or without
+    # the guard and the mutant that dropped the guard left the self-test green.
+    # Caught by mutation, matching the live shape at StonesTheorem.lean:1574
+    # where s771 follows the `i.e.`.
+    s4 = analyze_lean(
+        "/-- The clamped integrals stay bounded — i.e. `x` lies in the domain "
+        "of the s771 clamp calculus. -/\ntheorem t : True := trivial\n",
+        "fx/s4.lean")
+    check(len(s4["violations"]) >= 1,
+          "POS s4.lean: `i.e.` must NOT end a sentence — s771 follows it and "
+          "stays inside the first sentence (the live StonesTheorem.lean:1574 "
+          "finding, which a naive terminator rule silently deletes)")
 
     # ---- UI strings -------------------------------------------------------
     j = analyze_js(FX_JS_BAD, "fx/bad.js")

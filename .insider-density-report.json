@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-30T20:05:48",
+  "generated": "2026-08-30T20:13:21",
   "script": "scripts/check-insider-density.py",
   "report_only": true,
   "policy": {
@@ -315,15 +315,15 @@
     }
   },
   "totals": {
-    "violations": 1133,
+    "violations": 1125,
     "by_rule": {
-      "id_in_first_sentence": 733,
+      "id_in_first_sentence": 725,
       "over_one_id": 336,
       "id_in_ui_string": 36,
       "id_in_glossary_body": 28
     },
     "by_driver": {
-      "hard_id_only": 943,
+      "hard_id_only": 935,
       "acronym_only": 107,
       "mixed": 83
     },
@@ -395,7 +395,7 @@
     {
       "file": "PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean",
       "docstrings": 14,
-      "violations": 4,
+      "violations": 3,
       "all_prose_tokens": 24,
       "all_prose_words": 862,
       "all_prose_per_1000": 27.842,
@@ -661,7 +661,7 @@
     {
       "file": "PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean",
       "docstrings": 14,
-      "violations": 4,
+      "violations": 3,
       "all_prose_tokens": 24,
       "all_prose_words": 862,
       "all_prose_per_1000": 27.842,
@@ -739,7 +739,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "violations": 18
+      "violations": 17
     },
     {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
@@ -7473,7 +7473,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Continuous-f variant of `integralBounded_one`** (s498, ST-A6 Artifact 4). `integralBoundedContinuous` of the constant `1` function equals the identity CLM."
+      "excerpt": "**Continuous-f variant of `integralBounded_one`** (s498, ST-A6 Artifact 4)."
     },
     {
       "surface": "lean_docstring",
@@ -9763,7 +9763,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**The pre-s647 unrestricted SRT quantifier is FALSE for the rich interpreter.** `srtDiagonal` has no fixed code: any candidate `c` is silent on the probe exact\u2026"
+      "excerpt": "**The pre-s647 unrestricted SRT quantifier is FALSE for the rich interpreter."
     },
     {
       "surface": "lean_docstring",
@@ -11999,23 +11999,6 @@
     {
       "surface": "lean_docstring",
       "rule": "id_in_first_sentence",
-      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 711,
-      "count": 1,
-      "ids": [
-        "s735"
-      ],
-      "tokens": [
-        "s735"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**P2 Claim 2 \u2014 cross-entropy is the mismatched-code cost \u2192 proven in house.** `crossEntropy_coding_theorem` (`SourceCoding.lean`, s735): the `q`-Shannon code i\u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
       "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
       "line": 187,
       "count": 1,
@@ -13421,7 +13404,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**The `g \u00b7 g\u2020` conservation \u2014 the Gronwall route the s847 header named.** `u := g \u00b7 g\u2020` solves the linear ODE `u' = -(A\u00b7u) + u\u00b7A` for anti-Hermitian `A`; the c\u2026"
+      "excerpt": "**The `g \u00b7 g\u2020` conservation \u2014 the Gronwall route the s847 header named."
     },
     {
       "surface": "lean_docstring",
@@ -13486,23 +13469,6 @@
     },
     {
       "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1202,
-      "count": 1,
-      "ids": [
-        "s854"
-      ],
-      "tokens": [
-        "s854"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**The endpoint is the product, in the order the transports compose.** `g\u2082 T\u2082 * g\u2081 T\u2081` \u2014 first `g\u2081`, then `g\u2082` \u2014 matching `transport_comp` (s854), where transpo\u2026"
-    },
-    {
-      "surface": "lean_docstring",
       "rule": "over_one_id",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
       "line": 1534,
@@ -13541,23 +13507,6 @@
     },
     {
       "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1949,
-      "count": 1,
-      "ids": [
-        "s863"
-      ],
-      "tokens": [
-        "s863"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**The witness exists, with a speed bound.** `exists_restSchedule` (s863) plus the one extra fact `IsRestTransport` needs about the traversal."
-    },
-    {
-      "surface": "lean_docstring",
       "rule": "over_one_id",
       "file": "PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean",
       "line": 53,
@@ -13574,25 +13523,6 @@
         "session_id"
       ],
       "excerpt": "**A C1 planar connection**: a `PlanarConnection` together with the two partial derivatives the field strength needs, each carried as a `HasDerivAt` witness. On\u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean",
-      "line": 77,
-      "count": 1,
-      "ids": [
-        "s888"
-      ],
-      "tokens": [
-        "U2",
-        "U4",
-        "s888"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "`d\u2081A\u2082` is JOINTLY continuous \u2014 the \"C\" of C1. s888 U4 amendment: as first landed (same session, U2) the structure carried only the differentiability witnesses,\u2026"
     },
     {
       "surface": "lean_docstring",
@@ -13989,23 +13919,6 @@
         "session_id"
       ],
       "excerpt": "**The rate, instantiated: `squareBound` is `O(\u03b5\u00b2)` with an explicit constant, and the constant is the same tower.** With `K\u2081 = C\u00b2\u00b7nrm\u00b7e^C` bounding each edge r\u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 3319,
-      "count": 1,
-      "ids": [
-        "s865"
-      ],
-      "tokens": [
-        "s865"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**The quarter turn is outside the estimate's range.** `squareBound_le` needs `\u03b5 \u2264 1`; the quaternion square of s865 has `\u03b5 = \u03c0/2 > 1`."
     },
     {
       "surface": "lean_docstring",
@@ -17084,7 +16997,7 @@
       "kinds": [
         "acronym"
       ],
-      "excerpt": "**Algebraic sector CCR, sector 0.** `a(f) a\u2020(g) = \u27e8f,g\u27e9` on `Sym[\u2102]^0 h` (the second commutator term is absent at sector 0 because `a(f)` lowers into `Sym^{-1}\u2026"
+      "excerpt": "**Algebraic sector CCR, sector 0."
     },
     {
       "surface": "lean_docstring",
@@ -17101,7 +17014,7 @@
       "kinds": [
         "acronym"
       ],
-      "excerpt": "**Algebraic sector CCR, sector `m+1`.** `a(f) a\u2020(g) \u2212 a\u2020(g) a(f) = \u27e8f,g\u27e9` on `Sym[\u2102]^{m+1} h`."
+      "excerpt": "**Algebraic sector CCR, sector `m+1`."
     },
     {
       "surface": "lean_docstring",
@@ -17712,23 +17625,6 @@
         "session_id"
       ],
       "excerpt": "**Mathlib debt axiom:** joint spectral measure of the 4-momentum operators (commuting self-adjoint ops, Reed-Simon Vol I Thm VIII.6). **s797 (2026-08-06 audit \u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 887,
-      "count": 1,
-      "ids": [
-        "s797"
-      ],
-      "tokens": [
-        "s797"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**Mathlib debt axiom:** spectral condition \u2014 joint support of the 4-momentum lies in the forward light cone V+ (Streater-Wightman Axiom W3). s797: quantified o\u2026"
     },
     {
       "surface": "lean_docstring",
@@ -19551,7 +19447,7 @@
       "kinds": [
         "heartbeat"
       ],
-      "excerpt": "**Cross-file shared-literal lock (exact-identity, hb 419 class).** `qhe_alpha_inverse` and `alpha_inverse_codata2018` (`FundamentalConstantsTest`) carry the *s\u2026"
+      "excerpt": "**Cross-file shared-literal lock (exact-identity, hb 419 class)."
     },
     {
       "surface": "lean_docstring",
@@ -19714,23 +19610,6 @@
       "surface": "lean_docstring",
       "rule": "id_in_first_sentence",
       "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
-      "line": 306,
-      "count": 1,
-      "ids": [
-        "s711"
-      ],
-      "tokens": [
-        "s711"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "The mirror falsifier: the split-the-difference window is inconsistent with the SH0ES measurement too (here the failing edge is the SECOND conjunct, `74.08 \u2264 71\u2026"
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
       "line": 316,
       "count": 1,
       "ids": [
@@ -19776,7 +19655,7 @@
       "kinds": [
         "session_id"
       ],
-      "excerpt": "**Exact prose pin** (s711 pass 27/28): the \"~1.06\u03c3\" in the module prose is EXACT in the stored literals \u2014 `1 \u2212 0.9983 = 0.0017 = (17/16) \u00b7 0.0016`, i.e."
+      "excerpt": "**Exact prose pin** (s711 pass 27/28): the \"~1.06\u03c3\" in the module prose is EXACT in the stored literals \u2014 `1 \u2212 0.9983 = 0.0017 = (17/16) \u00b7 0.0016`, i.e. GR sit\u2026"
     },
     {
       "surface": "lean_docstring",
@@ -20412,23 +20291,6 @@
         "session_id"
       ],
       "excerpt": "Phantom type for the BMV required-coherence-time design parameter (s711 pass 27, missing-instance)."
-    },
-    {
-      "surface": "lean_docstring",
-      "rule": "id_in_first_sentence",
-      "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
-      "line": 306,
-      "count": 1,
-      "ids": [
-        "s268"
-      ],
-      "tokens": [
-        "s268"
-      ],
-      "kinds": [
-        "session_id"
-      ],
-      "excerpt": "**Kernel lock: the ABCK 1998 closed form lies inside the Dreyer band.** `ln 2/(\u03c0\u221a3) \u2208 [0.12, 0.13]` \u2014 the docstring's load-bearing arithmetic claim (\"this valu\u2026"
     },
     {
       "surface": "lean_docstring",
@@ -21766,6 +21628,7 @@
     "generic undefined-acronym detection is NOT attempted; only the curated PROJECT_ACRONYMS list is flagged, so acronyms outside it (SU(5), CODATA, PDG, GW150914) are false negatives by design",
     "bucket codes are a CURATED exact-match list (BUCKET_CODES), not a shape pattern, for the same reason PROJECT_ACRONYMS is: an *internal* bucket code is defined by membership in this project's namespace, which no regex over its shape can express. So bare codes (A14, D3, C1) are false negatives by design, AND a bucket code coined after s894 is invisible until added to the list",
     "s894, measured: the previous shape pattern collided with foreign literature \u2014 `D1a`/`D2a` at CommonModel.lean:200 are the Common Model of Cognition's own assumption labels quoted from Steine-Hanson, Koh & Stocco (2018), and were the only two ids on that line, so the row was wholly false. Curation removed exactly that one row (1153 -> 1152) and kept both true rows",
+    "THE FALSE-POSITIVE ARC, disclosed because the first run's summary called the headline 'trustworthy' while carrying an undisclosed rate the s891 adversarial verification measured at >=2.9% (>=34 of 1156). Retired since, each with the removal read at source: s893 EW-/ELECTROWEAK 3 rows (1156->1153); s894 foreign-literature bucket codes 1 row (->1152); s894 the lei_lib blank-line erasure 19 rows (->1133), fixed in the SHARED library; s894 the sentence-splitter's uppercase-only opener 8 rows (->1125). That is 31 of the >=34, all four causes named by the verification. What is NOT retired: the residual rate on the 1125 is unmeasured \u2014 no one has re-audited a fresh sample since",
     "acronym violations are a judgement call the rest of the report is not: `by_driver` splits them out so the headline can be read without them (acronym_only / mixed / hard_id_only)",
     "a one-word chrome label (`GUP` alone) is not flagged: a single-word string cannot be told from an identifier",
     "'expand on first use' is checked only within one block: an id expanded three paragraphs earlier still counts",
