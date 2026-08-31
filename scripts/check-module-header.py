@@ -368,13 +368,36 @@ def _position(blocks, moduledoc, import_last, first_decl, lines) -> str:
 def analyse(rel: str, text: str) -> Dict:
     lines = text.split("\n")
     blocks = comment_blocks(text)
-    imports = [i + 1 for i, l in enumerate(lines) if IMPORT_RE.match(l)]
+
+    # s892 (verification must-fix #1/#2): both scans below used to run against
+    # RAW lines, so a line of PROSE inside a `/- @dashboard -/` or
+    # `/- NARRATIVE -/` block that happens to begin with `theorem` or `import`
+    # counted as a real declaration or import. This corpus writes exactly that,
+    # routinely -- "theorem here is decidable finite combinatorics…",
+    # "import graph.** This is the module that four sessions of postmortems…".
+    #
+    # Measured cost of the bug: 18 of 74 `after_first_decl` verdicts were false
+    # (24.3% on that class), and four files' whole classification was wrong
+    # (PRESENT_LATE where the truth is PRESENT_PARTIAL). CechSetCohomology.lean
+    # reported `import_last_line: 53` off a prose line inside its own module doc.
+    #
+    # The exact spans were already being computed one line above and simply not
+    # consulted. Found by the adversarial verifier after the author's own 16-hit
+    # first-run pass and five mutants all missed it -- the fourth bug class of
+    # the same shape in one script.
+    commented = set()
+    for b in blocks:
+        for ln in range(b["line"], b["end_line"] + 1):
+            commented.add(ln)
+
+    imports = [i + 1 for i, l in enumerate(lines)
+               if IMPORT_RE.match(l) and (i + 1) not in commented]
     import_first = imports[0] if imports else None
     import_last = imports[-1] if imports else None
 
     first_decl = None
     for i, l in enumerate(lines):
-        if DECL_RE.match(l):
+        if DECL_RE.match(l) and (i + 1) not in commented:
             first_decl = i + 1
             break
 
@@ -568,6 +591,11 @@ FIXTURES = {
     "conforming": ("CONFORMING", "the template, exactly"),
     "conforming-preamble": ("CONFORMING", "an `open`/`set_option` preamble and a nested comment"),
     "wrapped-preamble": ("CONFORMING", "a `variable` wrapped onto a second line"),
+    # s892: the control whose ABSENCE let the raw-line scan bug survive the
+    # author's 16 read hits AND all five mutants. `late-after-decl` uses a REAL
+    # theorem, so nothing ever asked whether a DECL_RE / IMPORT_RE match INSIDE
+    # a comment block must be ignored. This corpus writes exactly that prose.
+    "prose-decl-in-comment": ("CONFORMING", "comment prose opening with `theorem` / `import`"),
     # control — `/--` is not `/-!`
     "docstring-only": ("ABSENT", "a declaration docstring carrying every heading"),
 }
@@ -654,6 +682,25 @@ def self_test() -> int:
                   "positive late-after-decl: expected PRESENT_LATE/"
                   "after_first_decl, got %s / %s" % (d["classification"], d["position"]))
 
+    # s892 — the control whose absence let the raw-line scan bug ship. The
+    # classification assertion above already pins the DECL half (a prose line
+    # opening `theorem` inside a comment must not become `first_decl`). The
+    # IMPORT half needs its own assertion: moving `import_last` onto a prose
+    # line inside the module doc does NOT change this file's classification, so
+    # without an explicit check the import fix is uncovered and the fixture is
+    # decoration for that rule. Verified by mutation both ways.
+    pd = res["prose-decl-in-comment"]
+    _real_import = 18  # the only real `import` line in the fixture
+    ok &= _expect(pd["import_last_line"] == _real_import,
+                  "control prose-decl-in-comment: `import_last_line` must be the "
+                  "real import (%d), not a prose line inside a comment; got %s"
+                  % (_real_import, pd["import_last_line"]))
+    ok &= _expect(pd["first_decl_line"] is not None
+                  and pd["first_decl_line"] > (pd["module_doc_line"] or 0),
+                  "control prose-decl-in-comment: `first_decl_line` must follow the "
+                  "module doc; got decl=%s doc=%s"
+                  % (pd["first_decl_line"], pd["module_doc_line"]))
+
     nb = res["after-narrative"]
     ok &= _expect(nb["classification"] == "PRESENT_LATE" and nb["position"] == "after_imports",
                   "positive after-narrative: expected PRESENT_LATE/after_imports, "
@@ -724,9 +771,10 @@ def self_test() -> int:
     ok &= _expect(sum(roll["by_classification"].values()) == len(FIXTURES),
                   "control rollup: classes must partition the fixtures, got %s"
                   % roll["by_classification"])
+    # s892: CONFORMING 3 -> 4 with the `prose-decl-in-comment` control added.
     ok &= _expect(roll["by_classification"] ==
-                  {"ABSENT": 2, "PRESENT_LATE": 3, "PRESENT_PARTIAL": 1, "CONFORMING": 3},
-                  "control rollup: expected 2/3/1/3, got %s" % roll["by_classification"])
+                  {"ABSENT": 2, "PRESENT_LATE": 3, "PRESENT_PARTIAL": 1, "CONFORMING": 4},
+                  "control rollup: expected 2/3/1/4, got %s" % roll["by_classification"])
 
     print("self-test: PASS" if ok else "self-test: FAIL")
     return 0 if ok else 1
