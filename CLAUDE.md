@@ -283,7 +283,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-31T19:31:18-06:00 -->
+<!-- Last updated: 2026-08-31T20:37:46-06:00 -->
 
 ## Current Project State
 
@@ -316,15 +316,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       900 sessions
+       901 sessions
 
 ### Next Priority
-1. **road-001 U3a**, now that the shape is settled: introduce the
-   convergence-parameterised primitive (a signature change — the body already
-   factors through it), then land one of prop-005's two Layer-1 convergence
-   routes for `tfc`. The averaged-dyadic route via conditional expectation +
-   Mathlib's martingale L² convergence is the better-specified of the two.
-2. **road-001 U3b** follows mechanically once U3a lands: 41 call sites in
-   `SpectralTheorem.lean`, 76 in `PVMIntegration.lean`, member-level measured
-   first per the s826 discipline.
+1. **road-001 U3a**, and it is now one question with no measurement left to
+   take: pick a sampling rule that survives the s900 countermodel — averaged or
+   midpoint dyadic grids, or conditional expectation with Mathlib's martingale
+   L² convergence — and prove convergence for it. Test candidates against
+   `no_limit_at_refutationSymbol` before investing.
+2. **road-001 U4**: the predicate migration for `SpectralMeasure.Represents` /
+   `PVMRepresents`, six sites, the same mechanism `prop-2026-08-12-009` used at
+   U2.
 - …(truncated — see latest journal)

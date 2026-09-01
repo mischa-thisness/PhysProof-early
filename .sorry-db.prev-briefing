@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T18:04:42.637446",
+  "generated": "2026-08-31T19:44:19.666997",
   "stats": {
     "total": 8,
     "open": 7,
@@ -5650,7 +5650,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T20:50:49.026561",
       "last_attempt_notes": "",
-      "line": 2988,
+      "line": 3148,
       "missing_typeclasses": [],
       "name": "theorem cauchySeq_stepApprox_measurable",
       "reference": "",
@@ -5666,7 +5666,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3096,
+      "line": 3266,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -5720,7 +5720,7 @@
       "known_elaborator_errors": "session 98: false statement detected",
       "last_attempt": "2026-04-13T11:44:38.413360",
       "last_attempt_notes": "",
-      "line": 3249,
+      "line": 3435,
       "missing_typeclasses": [],
       "name": "def integralBounded",
       "reference": "",
@@ -5755,7 +5755,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413381",
       "last_attempt_notes": "",
-      "line": 3982,
+      "line": 4168,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_comp",
       "reference": "",
@@ -5790,7 +5790,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413388",
       "last_attempt_notes": "",
-      "line": 4446,
+      "line": 4632,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_adjoint",
       "reference": "",
@@ -5825,7 +5825,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 4704,
+      "line": 4890,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -5841,7 +5841,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4905,
+      "line": 5091,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -48530,6 +48530,30 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/GeneralC1Assembly.lean",
+      "body": "# The general C1 identification, proved\n\n`Identification.GeneralC1Identification P` says: for every `\u03b7 > 0` there is a\n`\u03b4 > 0` such that on every square of side `\u03b5 \u2264 \u03b4`, and for every choice of the\nfour edge transports,\n\n    \u2016plaquette \u2212 (1 \u2212 \u03b5\u00b2\u2022F(0,0))\u2016 \u2264 \u03b7\u00b7\u03b5\u00b2\n\nThis module proves it for every `PlanarConnectionC1`.\n\n## The five pieces\n\nWrite `L, U, R, B` for the four signed edge integrals and `Q_\u2022` for the four\nDyson terms. `norm_plaquette_sub_model_le` (U6b-vii) reduces the plaquette to\n\n    1 + (L+U+R+B) + ((\u03a3Q) + cross(L,U,R,B))\n\nand then nothing about the differential equations is needed again. The rest is\nfive bounds, each driven below `\u03b7/5\u00b7\u03b5\u00b2` by one `\u03b4`:\n\n1. **the model remainder** \u2014 the three-level `prodErr2` budget, shown `O(\u03b5\u00b3)`;\n2. **the first-order sum** \u2014 `sq_firstOrder_sum` turns `L+U+R+B` into\n   `firstOrderTerm \u03b5 \u03b5`, which `firstOrderTerm_extraction` identifies as\n   `\u03b5\u00b2\u2022(\u2202\u2082A\u2081 \u2212 \u2202\u2081A\u2082)(0,0) + o(\u03b5\u00b2)`: the derivative half of `F`;\n3. **the Dyson sum** \u2014 `norm_dysonPair_sub_sq_le` twice, pairing each edge\n   with the OPPOSITE one, gives `\u03a3Q \u2248 L\u00b2 + U\u00b2`;\n4. **the bracket** \u2014 `secondOrder_model_collapses_star` turns `L\u00b2 + U\u00b2 + cross`\n   into `\u2045R,B\u2046` plus leftovers, and `bracket_extraction` identifies `\u2045R,B\u2046` as\n   `\u03b5\u00b2\u2022\u2045A\u2082,A\u2081\u2046(0,0) + o(\u03b5\u00b2)`: the commutator half of `F`;\n5. **the leftovers** \u2014 six terms, each carrying a transverse difference\n   (`L+R` or `U+B`), each `o(\u03b5)` against an `O(\u03b5)` partner.\n\nThe two halves meet exactly: `\u2045A\u2082,A\u2081\u2046 = \u2212(A\u2081A\u2082 \u2212 A\u2082A\u2081)` and\n`(\u2202\u2082A\u2081 \u2212 \u2202\u2081A\u2082) = \u2212(\u2202\u2081A\u2082 \u2212 \u2202\u2082A\u2081)`, so their sum is `\u2212F` and the target is\n`1 \u2212 \u03b5\u00b2\u2022F`.\n\n## What had to be weakened first\n\n`norm_dysonPair_sub_sq_le` as landed at s898 demanded\n`\u2200 t, \u2016A t \u2212 A' t\u2016 \u2264 D` \u2014 globally. The `A, A'` a rectangle hands it are the\nsame component at two values of the transverse coordinate, and their\ndifference is small only ON THE WINDOW: a bounded, jointly continuous field\nneed not be uniformly continuous on the line. The three lemmas only ever used\nthe bound on `[0,T]`, so the hypothesis was weakened to match; no call site\noutside that chain existed.",
+      "id": "general_c1_assembly",
+      "label": "The general C1 identification, proved",
+      "phase": 2,
+      "difficulty": "hard",
+      "blockedBy": [
+        "plaquette_model",
+        "bracket_extraction",
+        "derivative_extraction"
+      ],
+      "desc": "road-002 U6b-general-c1 \u2014 the road's target claim, closed. For EVERY C1 planar connection the holonomy around the boundary of a square of side eps, based at the origin, is 1 - eps^2 * F(0,0) + o(eps^2), with F the full field strength: derivative half and commutator half. The route is the one the road named and every step of it was already landed; this module is the chaining. Five pieces, each driven below eta/5 times eps^2 - the plaquette-vs-model remainder (the three-level prodErr2 budget, shown cubic on [0,1]), the first-order sum (sq_firstOrder_sum then firstOrderTerm_extraction), the four Dyson terms against L^2+U^2 (norm_dysonPair_sub_sq_le twice), the bracket (bracket_extraction), and the six transverse-difference leftovers (sqLR_small, sqUB_small). The collapse identity secondOrder_model_collapses_star is the hinge between the third piece and the fifth.",
+      "relevance": "This is the first time the tree states and proves the plaquette-curvature identification for a connection whose field strength genuinely carries its derivative half. The constant case (U6a) closed by an exact exponential identity that has no analogue here. Both non-degeneracy witnesses now ride the general theorem rather than their own proofs: the constant family, and sqrtShear - the counterexample whose eps^(5/2) deviation refuted the road's original cubic rate and which therefore CAN break a false rate.",
+      "diffRationale": "Hard. Mechanically it is norm bookkeeping over landed lemmas, but the five error budgets have to be driven simultaneously by one delta, the three-level product budget has to be shown cubic through a monotonicity-then-scaling argument, and one landed hypothesis had to be weakened first - the pairing lemma demanded its coefficient difference globally, and a transverse difference is only small on the window.",
+      "ref": "road-2026-08-26-002 U6b-general-c1; PlaquetteModel.lean norm_plaquette_sub_model_le (s899 U6b-vii); SecondOrderTransport.lean secondOrder_model_collapses_star + norm_dysonPair_sub_sq_le (s897/s898); DerivativeExtraction.lean firstOrderTerm_extraction (s888 U4); BracketExtraction.lean bracket_extraction (s898 U6b-vi)",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-08-31",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

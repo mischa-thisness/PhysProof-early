@@ -1,9 +1,8 @@
 {
-  "generated": "2026-08-31T19:30:17.124719",
+  "generated": "2026-08-31T20:36:45.092228",
   "total_triaged": 7,
   "verdicts": {
-    "FATIGUED": 6,
-    "UNKNOWN": 1
+    "FATIGUED": 7
   },
   "results": [
     {
@@ -12,13 +11,31 @@
       "line": 1586,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 33,
+      "attempts": 59,
       "verdict": "FATIGUED",
       "findings": [
         {
           "check": "fatigue",
           "verdict": "FATIGUED",
-          "reason": "24 failed attempts. Reasons: Genuinely blocked. pathVelocity_coords = Classical.choose of Prop-existential PathVelocityCoordsProperty, exposing only the constant-path-vanishing clause; for non-constant gamma the velocity is opaque so is_horizontal is unreachable. Mathlib Picard-Lindelof requires NormedSpace+HasDerivAt; P carries only TopologicalSpace. No hollow close available (degenerate constant witness fails covers for non-constant gamma; Prop-existential design deliberately blocks the vacuous all-paths-horizontal proof). Real fix: replace pathVelocity_coords with mfderivWithin under SmoothManifoldWithCorners then apply manifold-valued PL \u2014 charter Layer 4, multi-session refactor across ~900 LOC + Curvature.lean + YM pipeline.; s576 effort pass (ultracode recon agent + direct read). Ladder: statement-veri probe -> def-unfold -> Mathlib search -> degenerate-route -> POSTMORTEM. Verdict: genuinely-blocked, NOT vacuous, NOT provable-as-stated. Probe: no witness for ARBITRARY gamma. is_horizontal needs omega.form.apply(lift t)(pathVelocity lift t)=0 for all t; pathVelocity_coords is Classical.choose-opaque (pathVelocity_coords_property, Connection.lean:766), constrained =0 only for CONSTANT paths. The sole vanishing lever connectionForm_apply_zero fires only on zero-coord velocity; covers forces non-constant sigma for non-constant gamma => opaque velocity => no route. Constant-lift trick (parallelTransport_const_loop:1637) works only for constant gamma. Antecedent IS inhabitable (constant-gamma), so softening to trivial = fraud. Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching. Mathlib has only Banach-space IsPicardLindelof + exists_isMIntegralCurveAt_of_contMDiffAt (needs C1 vector field + SmoothManifoldWithCorners P, which P lacks). RECOMMEND: preserve honest _unconditional companion; do not re-attempt until Layer 7 lands.; s605 briefing ranked this #1 'attackable'. Re-ran statement verification (read def Connection.lean:1471 + the 2 prior postmortems s573/s576): confirmed genuinely-blocked, NOT vacuous (constant-gamma antecedent is inhabitable, so softening=fraud), NOT provable-as-stated \u2014 pathVelocity_coords is Classical.choose-opaque for non-constant paths so is_horizontal is unreachable; the only vanishing lever (connectionForm_apply_zero) fires only on zero-coord velocity, and covers forces non-constant sigma for non-constant gamma. Did NOT re-attack: per Effort-Protocol scope, charter-layer fatigued blockers stay off the RED ladder (already well-invested, 2 postmortems). Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching (~900 LOC). Redirected to build-queue #1 and landed diagOnBasis (abstract Hilbert-basis diagonal operator, bounded layer) instead. Next session: do not re-attempt until Layer 7 lands."
+          "reason": "50 failed attempts. Reasons: Genuinely blocked. pathVelocity_coords = Classical.choose of Prop-existential PathVelocityCoordsProperty, exposing only the constant-path-vanishing clause; for non-constant gamma the velocity is opaque so is_horizontal is unreachable. Mathlib Picard-Lindelof requires NormedSpace+HasDerivAt; P carries only TopologicalSpace. No hollow close available (degenerate constant witness fails covers for non-constant gamma; Prop-existential design deliberately blocks the vacuous all-paths-horizontal proof). Real fix: replace pathVelocity_coords with mfderivWithin under SmoothManifoldWithCorners then apply manifold-valued PL \u2014 charter Layer 4, multi-session refactor across ~900 LOC + Curvature.lean + YM pipeline.; s576 effort pass (ultracode recon agent + direct read). Ladder: statement-veri probe -> def-unfold -> Mathlib search -> degenerate-route -> POSTMORTEM. Verdict: genuinely-blocked, NOT vacuous, NOT provable-as-stated. Probe: no witness for ARBITRARY gamma. is_horizontal needs omega.form.apply(lift t)(pathVelocity lift t)=0 for all t; pathVelocity_coords is Classical.choose-opaque (pathVelocity_coords_property, Connection.lean:766), constrained =0 only for CONSTANT paths. The sole vanishing lever connectionForm_apply_zero fires only on zero-coord velocity; covers forces non-constant sigma for non-constant gamma => opaque velocity => no route. Constant-lift trick (parallelTransport_const_loop:1637) works only for constant gamma. Antecedent IS inhabitable (constant-gamma), so softening to trivial = fraud. Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching. Mathlib has only Banach-space IsPicardLindelof + exists_isMIntegralCurveAt_of_contMDiffAt (needs C1 vector field + SmoothManifoldWithCorners P, which P lacks). RECOMMEND: preserve honest _unconditional companion; do not re-attempt until Layer 7 lands.; s605 briefing ranked this #1 'attackable'. Re-ran statement verification (read def Connection.lean:1471 + the 2 prior postmortems s573/s576): confirmed genuinely-blocked, NOT vacuous (constant-gamma antecedent is inhabitable, so softening=fraud), NOT provable-as-stated \u2014 pathVelocity_coords is Classical.choose-opaque for non-constant paths so is_horizontal is unreachable; the only vanishing lever (connectionForm_apply_zero) fires only on zero-coord velocity, and covers forces non-constant sigma for non-constant gamma. Did NOT re-attack: per Effort-Protocol scope, charter-layer fatigued blockers stay off the RED ladder (already well-invested, 2 postmortems). Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching (~900 LOC). Redirected to build-queue #1 and landed diagOnBasis (abstract Hilbert-basis diagonal operator, bounded layer) instead. Next session: do not re-attempt until Layer 7 lands."
+        }
+      ],
+      "good_patterns": [],
+      "blocks_count": 3
+    },
+    {
+      "name": "horizontalLift_unique",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1608,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 10,
+      "verdict": "FATIGUED",
+      "findings": [
+        {
+          "check": "fatigue",
+          "verdict": "FATIGUED",
+          "reason": "3 failed attempts. Reasons: ; Ninth consecutive decline of the ranked #1, clock deliberately unreset. The s846 type-gap verdict stands and the s860 briefing's own narrative instructs the decline ('Do not swing the ranked #1'). Named referent unchanged: charter Layer 7 manifold-valued Picard-Lindelof / the overlap gauge law under differentiable transitions. This entry is a bail, not an attempt, and does not count toward the effort floor.; ARCHITECTURE-BLOCKED: charter Layer 7 (replace pathVelocity with mfderivWithin under SmoothManifoldWithCorners, then manifold Picard-Lindelof uniqueness). TRIED: s846 grade pre-flight (verdict: not provable AND not refutable at the topological grade); s850 mathlib-lookup + decomposition, which LANDED horizontalLift_Icc_unique_of_linear (Gronwall, general-linear Banach grade, pure kernel); s851 decomposition, which LANDED the first non-abelian bundle-grade lift (UnitaryBundleLift.lean, U(n) all n); s896 decomposition, which LANDED lift_uniqueness_underdetermined. WHAT ERRORS: none -- there is no failing tactic to cite, and that is the finding. is_horizontal unfolds to omega.form.apply (lift t) (pathVelocity lift t) = 0; pathVelocity_coords is Exists.choose of a property whose ENTIRE content is 'constant paths have zero velocity', and the tree's proof term is the ZERO assignment, under which every path is horizontal. s896's theorem exhibits two lifts of one base path that agree at t=0, differ at t=1, and are both horizontal under that assignment. WHAT WOULD UNBLOCK: replacing pathVelocity by a real derivative (mfderivWithin) -- the general-linear grade of the SAME mathematics is already proved in-house (horizontalLift_Icc_unique_of_linear, s850), so what separates it from this marker is the TYPE GAP (bare TopologicalSpace total space, Classical.choose velocity), not ODE mathematics. NEXT SESSION SHOULD TRY FIRST: nothing on this marker. It is the s840-accepted hole; the door opens when charter Layer 7 lands. NOTE ON CLASSIFICATION: this target and its sibling horizontalLift_exists_unconditional are the only two the classifier still calls 'attackable', which is why the ranked objective has named one of them for eleven consecutive sessions and been declined each time. lift_uniqueness_underdetermined is corroborating evidence of a kind _sorry_classify has no vocabulary for -- neither 'false-statement' nor 'counterexample' (the statement is TRUE classical mathematics, K&N I Prop II.3.2) but UNDERDETERMINED by the exposed interface. Filed as a proposal rather than reclassified unilaterally, since routing both out flips the regime."
         }
       ],
       "good_patterns": [],
@@ -117,18 +134,6 @@
         "has boundedness condition"
       ],
       "blocks_count": 1
-    },
-    {
-      "name": "horizontalLift_unique",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1608,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 9,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 3
     }
   ]
 }
