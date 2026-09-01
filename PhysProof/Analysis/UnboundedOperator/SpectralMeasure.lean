@@ -3697,6 +3697,195 @@ theorem norm_pvmBorelOp_apply_sq (E : ProjectionValuedMeasure H) (f : ℝ → �
   rw [hlhs] at hstep
   exact_mod_cast hstep
 
+/-! ### Toward the unbounded calculus: the truncations are Cauchy (road-001 U4, s902)
+
+`U4`, the predicate migration, needs an *unbounded* calculus built on `pvmBorelOp` —
+`PVMRepresents` quantifies over `integralUnbounded`, which is built from
+`integralBounded`, so the contamination sits in the **type** and no proof-level repair
+reaches it. The standard construction defines the unbounded calculus as the limit of the
+truncations `∫ (symTrunc f n) dE`, and this section proves that limit exists.
+
+The whole content is `norm_pvmBorelOp_apply_sq` — the *equality*
+`‖(∫ g dE) x‖² = ∫ ‖g‖² dμ_x` — plus a tail estimate. Two truncations above level `N`
+differ only where `‖f‖ > N`, and by at most `‖f‖` there, so the squared distance between
+them is at most `∫_{‖f‖>N} ‖f‖² dμ_x`, which vanishes by dominated convergence whenever
+`‖f‖²` is `μ_x`-integrable.
+
+This is why multiplicativity was a prerequisite for `U4` rather than a convenience:
+without `T*T = ∫|f|² dE` there is only an inequality for `‖T x‖`, and an inequality does
+not make a sequence Cauchy.
+
+What is **not** here: the domain as a submodule, the operator itself, its closedness and
+self-adjointness, and the restatement of `PVMRepresents`. Those are the rest of `U4`.
+Charter Layer 1. -/
+
+/-- Hard truncation of a symbol at level `n`: keep `f` where `‖f‖ ≤ n`, zero elsewhere. -/
+noncomputable def symTrunc (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
+  fun t => if ‖f t‖ ≤ (n : ℝ) then f t else 0
+
+theorem symTrunc_measurable {f : ℝ → ℂ} (hf : Measurable f) (n : ℕ) :
+    Measurable (symTrunc f n) := by
+  unfold symTrunc
+  exact Measurable.ite (measurableSet_le hf.norm measurable_const) hf measurable_const
+
+theorem symTrunc_norm_le (f : ℝ → ℂ) (n : ℕ) (t : ℝ) : ‖symTrunc f n t‖ ≤ (n : ℝ) := by
+  unfold symTrunc
+  split_ifs with h
+  · exact h
+  · simp
+
+theorem symTrunc_eq_of_le {f : ℝ → ℂ} {n : ℕ} {t : ℝ} (h : ‖f t‖ ≤ (n : ℝ)) :
+    symTrunc f n t = f t := if_pos h
+
+/-- The truncations converge pointwise to the symbol: past `n ≥ ‖f t‖` they *are* the
+symbol at `t`. Nothing analytic — a hard truncation is eventually the identity at each
+point, unlike a domain sampling, which is never exactly the symbol anywhere. -/
+theorem symTrunc_tendsto (f : ℝ → ℂ) (t : ℝ) :
+    Filter.Tendsto (fun n => symTrunc f n t) Filter.atTop (nhds (f t)) := by
+  obtain ⟨N, hN⟩ := exists_nat_ge ‖f t‖
+  refine tendsto_atTop_of_eventually_const (i₀ := N) (fun n hn => ?_)
+  exact symTrunc_eq_of_le (le_trans hN (Nat.cast_le.mpr hn))
+
+/-- Subtraction in the symbol. -/
+theorem pvmBorelOp_sub (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ) {Cf Cg Cs : ℝ}
+    (hmf : Measurable f) (hbf : ∀ t, ‖f t‖ ≤ Cf)
+    (hmg : Measurable g) (hbg : ∀ t, ‖g t‖ ≤ Cg)
+    (hms : Measurable (fun t => f t - g t)) (hbs : ∀ t, ‖f t - g t‖ ≤ Cs) :
+    pvmBorelOp E (fun t => f t - g t) hms hbs
+      = pvmBorelOp E f hmf hbf - pvmBorelOp E g hmg hbg := by
+  ext y
+  refine ext_inner_left ℂ (fun x => ?_)
+  rw [inner_pvmBorelOp, offDiagIntegral_sub_of_bounded E f g x y hmf hmg hbf hbg,
+      ContinuousLinearMap.sub_apply, inner_sub_right, inner_pvmBorelOp, inner_pvmBorelOp]
+
+/-- The tail integral of `‖f‖²` above level `N` vanishes, when `‖f‖²` is integrable. -/
+theorem tendsto_tail_integral (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf : Measurable f) (x : H)
+    (hint : Integrable (fun t => ‖f t‖ ^ 2) (scalarPVMMeasure E x)) :
+    Filter.Tendsto
+      (fun N : ℕ => ∫ t, ({s : ℝ | (N : ℝ) < ‖f s‖}.indicator (fun s => ‖f s‖ ^ 2)) t
+        ∂(scalarPVMMeasure E x))
+      Filter.atTop (nhds 0) := by
+  have hmeasN : ∀ N : ℕ, MeasurableSet {s : ℝ | (N : ℝ) < ‖f s‖} := fun N =>
+    measurableSet_lt measurable_const hf.norm
+  have hAE : ∀ N : ℕ, AEStronglyMeasurable
+      (fun t => ({s : ℝ | (N : ℝ) < ‖f s‖}.indicator (fun s => ‖f s‖ ^ 2)) t)
+      (scalarPVMMeasure E x) := fun N =>
+    ((hf.norm.pow_const 2).indicator (hmeasN N)).aestronglyMeasurable
+  have hdom : ∀ N : ℕ, ∀ᵐ t ∂(scalarPVMMeasure E x),
+      ‖({s : ℝ | (N : ℝ) < ‖f s‖}.indicator (fun s => ‖f s‖ ^ 2)) t‖ ≤ ‖f t‖ ^ 2 := by
+    intro N
+    refine Filter.Eventually.of_forall (fun t => ?_)
+    by_cases h : t ∈ {s : ℝ | (N : ℝ) < ‖f s‖}
+    · rw [Set.indicator_of_mem h]
+      rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+    · rw [Set.indicator_of_notMem h, norm_zero]
+      positivity
+  have hlim : ∀ᵐ t ∂(scalarPVMMeasure E x), Filter.Tendsto
+      (fun N : ℕ => ({s : ℝ | (N : ℝ) < ‖f s‖}.indicator (fun s => ‖f s‖ ^ 2)) t)
+      Filter.atTop (nhds 0) := by
+    refine Filter.Eventually.of_forall (fun t => ?_)
+    obtain ⟨N₀, hN₀⟩ := exists_nat_ge ‖f t‖
+    refine tendsto_atTop_of_eventually_const (i₀ := N₀) (fun N hN => ?_)
+    have : t ∉ {s : ℝ | (N : ℝ) < ‖f s‖} := by
+      simp only [Set.mem_setOf_eq, not_lt]
+      exact le_trans hN₀ (Nat.cast_le.mpr hN)
+    rw [Set.indicator_of_notMem this]
+  have := tendsto_integral_of_dominated_convergence (fun t => ‖f t‖ ^ 2) hAE hint hdom hlim
+  simpa using this
+
+
+/-- The uniform tail bound: for `n, m ≥ N` the two truncations differ only where
+`‖f‖ > N`, and there by at most `‖f‖`. -/
+theorem norm_symTrunc_sub_le_of_ge (f : ℝ → ℂ) {N n m : ℕ} (hn : N ≤ n) (hm : N ≤ m)
+    (t : ℝ) :
+    ‖symTrunc f n t - symTrunc f m t‖
+      ≤ {s : ℝ | (N : ℝ) < ‖f s‖}.indicator (fun s => ‖f s‖) t := by
+  by_cases hN : ‖f t‖ ≤ (N : ℝ)
+  · have h1 : ‖f t‖ ≤ (n : ℝ) := le_trans hN (Nat.cast_le.mpr hn)
+    have h2 : ‖f t‖ ≤ (m : ℝ) := le_trans hN (Nat.cast_le.mpr hm)
+    rw [symTrunc_eq_of_le h1, symTrunc_eq_of_le h2, sub_self, norm_zero]
+    exact Set.indicator_apply_nonneg (fun _ => norm_nonneg _)
+  · rw [not_le] at hN
+    rw [Set.indicator_of_mem (show t ∈ {s : ℝ | (N : ℝ) < ‖f s‖} from hN)]
+    unfold symTrunc
+    split_ifs <;> simp
+
+/-- **The truncations of any symbol are Cauchy at every state of finite `∫‖f‖² dμ_x`.**
+
+This is the convergence the unbounded calculus is built on, and it is
+`norm_pvmBorelOp_apply_sq` plus a tail estimate: the difference of two truncations above
+level `N` lives on `{‖f‖ > N}` and is bounded there by `‖f‖`, so its squared norm is at
+most the tail integral, which vanishes by dominated convergence. -/
+theorem cauchySeq_pvmBorelOp_symTrunc (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf : Measurable f) (x : H)
+    (hint : Integrable (fun t => ‖f t‖ ^ 2) (scalarPVMMeasure E x)) :
+    CauchySeq (fun n : ℕ => (pvmBorelOp E (symTrunc f n) (symTrunc_measurable hf n)
+      (symTrunc_norm_le f n)) x) := by
+  have hmeasN : ∀ N : ℕ, MeasurableSet {s : ℝ | (N : ℝ) < ‖f s‖} := fun N =>
+    measurableSet_lt measurable_const hf.norm
+  set tail : ℕ → ℝ := fun N =>
+    ∫ t, ({s : ℝ | (N : ℝ) < ‖f s‖}.indicator (fun s => ‖f s‖ ^ 2)) t
+      ∂(scalarPVMMeasure E x) with htail
+  have htail0 : Filter.Tendsto tail Filter.atTop (nhds 0) :=
+    tendsto_tail_integral E f hf x hint
+  have htail_nonneg : ∀ N, 0 ≤ tail N := by
+    intro N
+    refine integral_nonneg (fun t => ?_)
+    exact Set.indicator_apply_nonneg (fun _ => by positivity)
+  refine cauchySeq_of_le_tendsto_0 (fun N => Real.sqrt (tail N)) (fun n m N hn hm => ?_) ?_
+  · -- distance bound
+    set Tn := pvmBorelOp E (symTrunc f n) (symTrunc_measurable hf n) (symTrunc_norm_le f n)
+    set Tm := pvmBorelOp E (symTrunc f m) (symTrunc_measurable hf m) (symTrunc_norm_le f m)
+    have hmd : Measurable (fun t => symTrunc f n t - symTrunc f m t) :=
+      (symTrunc_measurable hf n).sub (symTrunc_measurable hf m)
+    have hbd : ∀ t, ‖symTrunc f n t - symTrunc f m t‖ ≤ (n : ℝ) + (m : ℝ) := by
+      intro t
+      calc ‖symTrunc f n t - symTrunc f m t‖
+          ≤ ‖symTrunc f n t‖ + ‖symTrunc f m t‖ := norm_sub_le _ _
+        _ ≤ (n : ℝ) + (m : ℝ) := by
+            gcongr
+            · exact symTrunc_norm_le f n t
+            · exact symTrunc_norm_le f m t
+    have hsub := pvmBorelOp_sub E (symTrunc f n) (symTrunc f m)
+      (symTrunc_measurable hf n) (symTrunc_norm_le f n)
+      (symTrunc_measurable hf m) (symTrunc_norm_le f m) hmd hbd
+    have hsq : ‖Tn x - Tm x‖ ^ 2
+        = ∫ t, ‖symTrunc f n t - symTrunc f m t‖ ^ 2 ∂(scalarPVMMeasure E x) := by
+      have := norm_pvmBorelOp_apply_sq E (fun t => symTrunc f n t - symTrunc f m t) hmd hbd x
+      rw [← this, hsub]
+      rfl
+    -- pointwise bound, squared
+    have hptwise : ∀ t, ‖symTrunc f n t - symTrunc f m t‖ ^ 2
+        ≤ ({s : ℝ | (N : ℝ) < ‖f s‖}.indicator (fun s => ‖f s‖ ^ 2)) t := by
+      intro t
+      have h := norm_symTrunc_sub_le_of_ge f hn hm t
+      by_cases hmem : t ∈ {s : ℝ | (N : ℝ) < ‖f s‖}
+      · rw [Set.indicator_of_mem hmem] at h ⊢
+        exact pow_le_pow_left₀ (norm_nonneg _) h 2
+      · rw [Set.indicator_of_notMem hmem] at h ⊢
+        have : ‖symTrunc f n t - symTrunc f m t‖ = 0 := le_antisymm h (norm_nonneg _)
+        rw [this]; norm_num
+    have hint1 : Integrable (fun t => ‖symTrunc f n t - symTrunc f m t‖ ^ 2)
+        (scalarPVMMeasure E x) := by
+      refine (integrable_const (((n : ℝ) + m) ^ 2)).mono'
+        ((hmd.norm.pow_const 2).aestronglyMeasurable)
+        (Filter.Eventually.of_forall (fun t => ?_))
+      rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+      exact pow_le_pow_left₀ (norm_nonneg _) (hbd t) 2
+    have hint2 : Integrable
+        (fun t => ({s : ℝ | (N : ℝ) < ‖f s‖}.indicator (fun s => ‖f s‖ ^ 2)) t)
+        (scalarPVMMeasure E x) := hint.indicator (hmeasN N)
+    have hle : ‖Tn x - Tm x‖ ^ 2 ≤ tail N := by
+      rw [hsq, htail]
+      exact integral_mono hint1 hint2 hptwise
+    rw [dist_eq_norm]
+    calc ‖Tn x - Tm x‖ = Real.sqrt (‖Tn x - Tm x‖ ^ 2) := (Real.sqrt_sq (norm_nonneg _)).symm
+      _ ≤ Real.sqrt (tail N) := Real.sqrt_le_sqrt hle
+  · have : Filter.Tendsto (fun N => Real.sqrt (tail N)) Filter.atTop (nhds (Real.sqrt 0)) :=
+      (Real.continuous_sqrt.tendsto 0).comp htail0
+    simpa using this
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -3968,5 +4157,13 @@ assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_mul
 assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_apply_le_sharp
 assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_le_sharp
 assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_apply_sq
+assert_pure_kernel ProjectionValuedMeasure.symTrunc
+assert_pure_kernel ProjectionValuedMeasure.symTrunc_measurable
+assert_pure_kernel ProjectionValuedMeasure.symTrunc_norm_le
+assert_pure_kernel ProjectionValuedMeasure.symTrunc_tendsto
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_sub
+assert_pure_kernel ProjectionValuedMeasure.tendsto_tail_integral
+assert_pure_kernel ProjectionValuedMeasure.norm_symTrunc_sub_le_of_ge
+assert_pure_kernel ProjectionValuedMeasure.cauchySeq_pvmBorelOp_symTrunc
 end PhysProof
 -- ============================================================
