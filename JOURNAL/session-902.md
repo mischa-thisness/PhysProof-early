@@ -650,11 +650,54 @@ than as a single number.
 The zero-consumer seam is now exhausted. What is left has consumers and needs
 migration, not deletion.
 
+### Fourth addendum — `U3a-2` closed, and a named open question answered
+
+**`pvmBorelOp E f = integralBoundedContinuous E f`** for every bounded continuous
+`f`. Not two objects with one name — one operator.
+
+The unit's own note predicted the work would be a `stepApprox → Bochner` link at
+the level of the scalar measures. It was not. Three facts landed earlier the same
+day compose instead: `stepApprox E f n` **is** the reconstruction at the step
+symbol; the step symbols converge pointwise to `f` with a bound uniform in `n`, so
+the reconstruction converges **weakly** along them; and the same sequence
+converges **strongly** to `integralBoundedContinuous` (s573, axiom-free via
+Heine–Cantor). A weak limit and a strong limit of one sequence agree.
+
+The uniform bound was the one place needing a second thought.
+`simpleSymbol_norm_le` gives `∑ₖ ‖f(cellₖ)‖`, which *grows with the level* and is
+useless for a limit. The right bound comes from noticing that at each point at
+most one cell is active. Disjointness of the cells does the work twice — once to
+collapse the sum to a single term, once to bound it.
+
+**Why it mattered.** `integralBoundedContinuous` is the axiom-free object the s498
+ST-A6 consumers were pointed at when `integralBounded` was found unsound. Had the
+reconstruction disagreed, road-001 would have been quietly forking the tree into
+two incompatible calculi under one informal name — and nothing in the build would
+have said so, because they have different names and no theorem related them. Same
+failure shape as the replacement table, one level up.
+
+**And it answers a named open question.** "Does `pvmBorelOp` agree with
+`integralBounded` on the symbols the Yang-Mills road integrates?" For *continuous*
+symbols: **yes**, by one `.trans` of two theorems already in the tree —
+`pvmBorelOp_eq_integralBoundedContinuous` then
+`integralBoundedContinuous_eq_integralBounded`. The old construction produced the
+right values on continuous symbols; the refutation was about the method and about
+*measurable* symbols, exactly as every commit in the arc claimed.
+
+I did **not** instantiate the composite. Its statement names `integralBounded`, so
+it would be a new actionable carrier that can never be migrated — inflating the
+migration-debt count with something that is not debt. That is the same
+classification problem `integralBounded_not_indicatorCalculus` raised, and the
+resolution there (register as a refutation artifact) does not apply, because this
+is not a refutation. Both links are named so a reader can check the claim in one
+step rather than take it on trust.
+
 ### Session totals
 
-27 commits · ~145 declarations, every one `assert_pure_kernel` except the single
+33 commits · ~145 declarations, every one `assert_pure_kernel` except the single
 refutation that is a carrier by design and registered as such · 0 sorrys added ·
 full build 0 errors in 11642 declarations, 6 linters · full integrity suite 47
 checks exit 0, `lean4checker` environment replay CLEAN over 422 modules ·
-road-001 4/9 → 6/12 with `U4`'s destination complete and `U5` started ·
+road-001 4/9 → **7/12**, with `U3a-1`, `U3a-2` and `U3a-3` landed, `U4`'s
+destination complete and its target predicate exhibited, and `U5` started ·
 **actionable carriers 49 → 43, headline contamination 13 → 12.**
