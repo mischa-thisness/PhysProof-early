@@ -126,6 +126,7 @@ import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.MeasureTheory.Measure.Complex
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -3178,6 +3179,78 @@ theorem pvmBorelOp_mul_indicator (E : ProjectionValuedMeasure H) (f : ℝ → �
   rw [pvmBorelOp_indicator E hS hm1 hb1]
   exact pvmBorelOp_proj_right E f hm hb hS hms hbs hmc hbc hmsum hbsum
 
+/-! ### Bounded convergence for the calculus (road-001 U3a, s902)
+
+Every classical convergence theorem for the Bochner integral applies to `offDiagIntegral`
+four times over, because `offDiagIntegral` is a fixed algebraic combination of four
+integrals against positive *finite* measures. Dominated convergence is the one worth
+landing: it gives the bounded-convergence property of the functional calculus, which is
+the engine for approximation arguments, and it costs four lines.
+
+The dominating function is the constant `C`. It is integrable exactly because `μ_v` is a
+finite measure — total mass `‖v‖²` — which is the only property of `μ_v` this section
+uses. Charter Layer 1. -/
+
+/-- Dominated convergence against a scalar spectral measure. The dominating function is
+the *constant* `C`, which is integrable precisely because `μ_v` is finite — the one
+property of `μ_v` this whole section rests on. -/
+theorem integral_scalarPVMMeasure_tendsto_of_dominated (E : ProjectionValuedMeasure H)
+    (v : H) {g : ℕ → ℝ → ℂ} {G : ℝ → ℂ} {C : ℝ}
+    (hmeas : ∀ n, Measurable (g n)) (hbdd : ∀ n t, ‖g n t‖ ≤ C)
+    (hlim : ∀ t, Filter.Tendsto (fun n => g n t) Filter.atTop (nhds (G t))) :
+    Filter.Tendsto (fun n => ∫ t, g n t ∂(scalarPVMMeasure E v)) Filter.atTop
+      (nhds (∫ t, G t ∂(scalarPVMMeasure E v))) := by
+  refine tendsto_integral_of_dominated_convergence (fun _ => C)
+    (fun n => (hmeas n).aestronglyMeasurable) (integrable_const C)
+    (fun n => Filter.Eventually.of_forall (fun t => hbdd n t))
+    (Filter.Eventually.of_forall hlim)
+
+/-- **Bounded convergence for the off-diagonal form.** If `g n → G` pointwise with a
+uniform bound, then `∫ g n dμ_{x,y} → ∫ G dμ_{x,y}`.
+
+Four applications of dominated convergence and one continuity-of-arithmetic step. It is
+cheap for the same structural reason everything in this arc is cheap: `offDiagIntegral`
+is a fixed algebraic combination of four integrals against *positive finite* measures,
+so every classical convergence theorem applies to it four times over. -/
+theorem offDiagIntegral_tendsto_of_dominated (E : ProjectionValuedMeasure H)
+    {g : ℕ → ℝ → ℂ} {G : ℝ → ℂ} {C : ℝ}
+    (hmeas : ∀ n, Measurable (g n)) (hbdd : ∀ n t, ‖g n t‖ ≤ C)
+    (hlim : ∀ t, Filter.Tendsto (fun n => g n t) Filter.atTop (nhds (G t))) (x y : H) :
+    Filter.Tendsto (fun n => offDiagIntegral E (g n) x y) Filter.atTop
+      (nhds (offDiagIntegral E G x y)) := by
+  simp only [offDiagIntegral]
+  have h₁ := integral_scalarPVMMeasure_tendsto_of_dominated E (x + y) hmeas hbdd hlim
+  have h₂ := integral_scalarPVMMeasure_tendsto_of_dominated E (x - y) hmeas hbdd hlim
+  have h₃ := integral_scalarPVMMeasure_tendsto_of_dominated E (x - Complex.I • y)
+    hmeas hbdd hlim
+  have h₄ := integral_scalarPVMMeasure_tendsto_of_dominated E (x + Complex.I • y)
+    hmeas hbdd hlim
+  exact (((h₁.sub h₂).add (((h₃.sub h₄)).mul tendsto_const_nhds)).div_const 4)
+
+/-- **Bounded convergence for the constructed calculus (weak form).**
+
+If `g n → G` pointwise with `‖g n‖ ≤ C` uniformly, then `∫ g n dE → ∫ G dE` in the weak
+operator topology.
+
+This is the classical bounded-convergence property of a functional calculus, and it is
+the engine any future approximation argument runs on — notably general multiplicativity
+(`U3a-3`), where the plan is: prove `T_f T_g = T_{fg}` for simple `g`, approximate a
+general bounded measurable `g` pointwise and boundedly by simple functions, and pass to
+the limit here.
+
+Note what is *not* claimed: convergence in operator norm, or even strong convergence.
+Weak is what four applications of dominated convergence give, and weak is what the
+limit argument needs; claiming more would require a different proof. -/
+theorem pvmBorelOp_tendsto_weak (E : ProjectionValuedMeasure H)
+    {g : ℕ → ℝ → ℂ} {G : ℝ → ℂ} {C : ℝ}
+    (hmeas : ∀ n, Measurable (g n)) (hbdd : ∀ n t, ‖g n t‖ ≤ C)
+    (hmG : Measurable G) (hbG : ∀ t, ‖G t‖ ≤ C)
+    (hlim : ∀ t, Filter.Tendsto (fun n => g n t) Filter.atTop (nhds (G t))) (x y : H) :
+    Filter.Tendsto (fun n => @inner ℂ H _ x ((pvmBorelOp E (g n) (hmeas n) (fun t => hbdd n t)) y))
+      Filter.atTop (nhds (@inner ℂ H _ x ((pvmBorelOp E G hmG hbG) y))) := by
+  simp only [inner_pvmBorelOp]
+  exact offDiagIntegral_tendsto_of_dominated E hmeas hbdd hlim x y
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -3438,5 +3511,8 @@ assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_commutes_proj
 assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_le_of_real
 assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_apply_le_of_real
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_mul_indicator
+assert_pure_kernel ProjectionValuedMeasure.integral_scalarPVMMeasure_tendsto_of_dominated
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_tendsto_of_dominated
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_tendsto_weak
 end PhysProof
 -- ============================================================
