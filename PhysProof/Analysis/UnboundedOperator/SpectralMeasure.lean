@@ -4136,6 +4136,98 @@ theorem inner_pvmUnbOp_self_nonneg (E : ProjectionValuedMeasure H) (g : ℝ → 
   rw [hof, Complex.ofReal_re]
   exact integral_nonneg hpos
 
+/-! ### The unbounded calculus as a first-class operator (road-001 U4, s902)
+
+`UnboundedOperator H` wants three things: a domain submodule, a proof it is dense, and a
+linear action. The first and third are already here; the second is this section.
+
+Density is the sublevel-set argument: `E({‖f‖ ≤ n}) x` lies in the domain, because
+projecting the *state* restricts the *measure* (`scalarPVMMeasure_proj`) and `‖f‖² ≤ n²`
+on that set, so the integral is finite for the crudest possible reason. Those sets
+increase to `ℝ`, and a PVM is continuous from below, so every `x` is a limit of domain
+elements.
+
+The result, `pvmUnbOperator`, is the object `PVMRepresents` should be restated over.
+`integralUnbounded` is built from `integralBounded` and therefore carries the refuted
+axiom into the **type** of every predicate quantifying over it — which is why no
+proof-level repair ever reached the three `_unconditional` companions (s901). This one
+is built from `pvmBorelOp` and is pure kernel.
+
+**What that does and does not accomplish.** The destination now exists in the right type.
+The restatement of `PVMRepresents` and the migration of the six `StonesTheorem` sites and
+the `SpectralTheorem` uniqueness site are not done, and they are where the carrier count
+actually moves. Charter Layer 1. -/
+
+/-- The sublevel set `{t | ‖f t‖ ≤ n}` of a symbol. -/
+def symBddSet (f : ℝ → ℂ) (n : ℕ) : Set ℝ := {t : ℝ | ‖f t‖ ≤ (n : ℝ)}
+
+theorem symBddSet_measurable {f : ℝ → ℂ} (hf : Measurable f) (n : ℕ) :
+    MeasurableSet (symBddSet f n) :=
+  measurableSet_le hf.norm measurable_const
+
+theorem symBddSet_monotone (f : ℝ → ℂ) : Monotone (symBddSet f) := by
+  intro n m hnm t ht
+  simp only [symBddSet, Set.mem_setOf_eq] at ht ⊢
+  exact le_trans ht (Nat.cast_le.mpr hnm)
+
+theorem symBddSet_iUnion (f : ℝ → ℂ) : (⋃ n : ℕ, symBddSet f n) = Set.univ := by
+  ext t
+  simp only [Set.mem_iUnion, Set.mem_univ, iff_true, symBddSet, Set.mem_setOf_eq]
+  exact exists_nat_ge ‖f t‖
+
+/-- Projecting onto a sublevel set lands in the domain: there `‖f‖² ≤ n²`, and the
+restricted measure is finite. -/
+theorem proj_mem_pvmUnbDomain (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf : Measurable f) (n : ℕ) (x : H) :
+    (E.proj (symBddSet f n)).toClm x ∈ pvmUnbDomain E f := by
+  show Integrable _ (scalarPVMMeasure E ((E.proj (symBddSet f n)).toClm x))
+  rw [scalarPVMMeasure_proj E (symBddSet_measurable hf n) x]
+  refine (integrable_const ((n : ℝ) ^ 2)).mono'
+    (hf.norm.pow_const 2).aestronglyMeasurable ?_
+  refine (ae_restrict_iff' (symBddSet_measurable hf n)).mpr ?_
+  refine Filter.Eventually.of_forall (fun t ht => ?_)
+  rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+  exact pow_le_pow_left₀ (norm_nonneg _) ht 2
+
+/-- **The domain is dense.** Every state is the limit of its projections onto the
+sublevel sets `{‖f‖ ≤ n}`, which lie in the domain, and those sets increase to `ℝ`. -/
+theorem pvmUnbDomain_dense (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf : Measurable f) : Dense ((pvmUnbDomain E f : Submodule ℂ H) : Set H) := by
+  intro x
+  have hlim : Filter.Tendsto (fun n : ℕ => (E.proj (symBddSet f n)).toClm x)
+      Filter.atTop (nhds x) := by
+    have h := tendsto_proj_iUnion_of_monotone E (symBddSet_monotone f) x
+    rw [symBddSet_iUnion, E.proj_univ] at h
+    simpa [OrthogonalProjection.id] using h
+  have hmem : ∀ᶠ n : ℕ in Filter.atTop,
+      (E.proj (symBddSet f n)).toClm x ∈ ((pvmUnbDomain E f : Submodule ℂ H) : Set H) :=
+    Filter.Eventually.of_forall (fun n => proj_mem_pvmUnbDomain E f hf n x)
+  exact mem_closure_of_tendsto hlim hmem
+
+
+/-- **The unbounded functional calculus as a first-class `UnboundedOperator`.**
+
+`∫ f dE` packaged with its dense domain and its linear action, in the project's own
+type. This is the object `PVMRepresents` should be restated over: it is built from
+`pvmBorelOp` and is pure kernel, where `integralUnbounded` is built from
+`integralBounded` and carries the refuted axiom into the *type* of every predicate that
+quantifies over it. -/
+noncomputable def pvmUnbOperator (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf : Measurable f) : UnboundedOperator H where
+  domain := pvmUnbDomain E f
+  domain_dense := pvmUnbDomain_dense E f hf
+  toFun :=
+    { toFun := fun x => pvmUnbOp E f hf (x : H)
+      map_add' := fun x y => pvmUnbOp_add E f hf x.2 y.2
+      map_smul' := fun c x => pvmUnbOp_smul E f hf c x.2 }
+
+@[simp] theorem pvmUnbOperator_domain (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf : Measurable f) : (pvmUnbOperator E f hf).domain = pvmUnbDomain E f := rfl
+
+@[simp] theorem pvmUnbOperator_apply (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf : Measurable f) (x : (pvmUnbOperator E f hf).domain) :
+    (pvmUnbOperator E f hf).toFun x = pvmUnbOp E f hf (x : H) := rfl
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -4430,5 +4522,12 @@ assert_pure_kernel ProjectionValuedMeasure.inner_pvmUnbOp_self
 assert_pure_kernel ProjectionValuedMeasure.symTrunc_conj
 assert_pure_kernel ProjectionValuedMeasure.pvmUnbOp_symmetric
 assert_pure_kernel ProjectionValuedMeasure.inner_pvmUnbOp_self_nonneg
+assert_pure_kernel ProjectionValuedMeasure.symBddSet
+assert_pure_kernel ProjectionValuedMeasure.symBddSet_measurable
+assert_pure_kernel ProjectionValuedMeasure.symBddSet_monotone
+assert_pure_kernel ProjectionValuedMeasure.symBddSet_iUnion
+assert_pure_kernel ProjectionValuedMeasure.proj_mem_pvmUnbDomain
+assert_pure_kernel ProjectionValuedMeasure.pvmUnbDomain_dense
+assert_pure_kernel ProjectionValuedMeasure.pvmUnbOperator
 end PhysProof
 -- ============================================================
