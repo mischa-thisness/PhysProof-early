@@ -4208,34 +4208,6 @@ theorem integralBoundedContinuous_tendsto_stepApprox
   rw [h_eq, h_pvmIntOp]
   exact hl
 
-/-- Measurable generalization of `integralBounded_tendsto_stepApprox`: the step
-approximations converge to `integralBounded` for any bounded *measurable* f
-(not just continuous). Uses `cauchySeq_stepApprox_measurable` as the bridge.
-The root sorry in `weighted_stepFun_L2_convergence` is inherited transitively,
-but callers see a clean public API. -/
-theorem integralBounded_tendsto_stepApprox_meas (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hf_meas : Measurable f)
-    (x : H) :
-    Filter.Tendsto (fun n => (stepApprox E f n) x)
-      Filter.atTop (nhds ((integralBounded E f hf_bdd hf_meas) x)) := by
-  set C := hf_bdd.choose
-  set hC := hf_bdd.choose_spec
-  set hC_nn : (0 : ℝ) ≤ C := le_trans (norm_nonneg (f 0)) (hC 0)
-  have hconv : ∀ y, ∃ l, Filter.Tendsto
-      (fun n => (stepApprox E f n) y) Filter.atTop (nhds l) :=
-    fun y => cauchySeq_tendsto_of_complete
-      (cauchySeq_stepApprox_measurable E f C hC_nn hC hf_meas y)
-  have h_eq : integralBounded E f hf_bdd hf_meas = pvmIntegralOp E f hf_bdd hconv :=
-    integralBounded_eq_pvmIntegralOp E f hf_bdd hconv
-  obtain ⟨l, hl⟩ := hconv x
-  have h_pvmIntOp : (pvmIntegralOp E f hf_bdd hconv) x = l := by
-    change (pvmIntegralMap E f C hC_nn hC hconv).mkContinuous C
-      (norm_pvmIntegralMap_le E f C hC_nn hC hconv) x = l
-    simp only [LinearMap.mkContinuous_apply]
-    exact hl.limUnder_eq
-  rw [h_eq, h_pvmIntOp]
-  exact hl
-
 /-- **The bridge: the reconstruction agrees with the axiom-free continuous calculus**
 (road-001 U3a-2, s902).
 
@@ -6351,33 +6323,6 @@ noncomputable def integralUnbounded (E : ProjectionValuedMeasure H)
   domain := integralDomain E f hf_meas
   domain_dense := integralDomain_dense E f hf_meas
   toFun := integralLinearMap E f hf_meas
-
-/-- **Public domain characterization of `integralUnbounded`** (s726): a vector
-lies in the domain of `∫ f dE` iff the truncated integrals
-`integralBounded E (truncFun f n)` stay norm-bounded at it. Definitional —
-the domain IS `integralDomain`, whose carrier is exactly this set. Public
-wrapper so downstream files (the diagonal `Represents` bridge) can reason
-about the domain without access to the private `integralDomain`. -/
-theorem mem_integralUnbounded_domain_iff (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_meas : Measurable f) (x : H) :
-    x ∈ (integralUnbounded E f hf_meas).domain ↔
-      BddAbove (Set.range (fun n : ℕ =>
-        ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)
-            (truncFun_measurable f n hf_meas)) x‖)) :=
-  Iff.rfl
-
-/-- **Public value characterization of `integralUnbounded`** (s726): on its
-domain, `(∫ f dE) x` is the limit of the truncated integrals — so any
-exhibited limit `l` of `n ↦ (∫ truncFun f n dE) x` IS the value. Wraps the
-private `limUnder` definition via limit uniqueness (`Tendsto.limUnder_eq`). -/
-theorem integralUnbounded_apply_eq_of_tendsto (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_meas : Measurable f) (x : H)
-    (hx : x ∈ (integralUnbounded E f hf_meas).domain) {l : H}
-    (hl : Filter.Tendsto (fun n : ℕ =>
-      (integralBounded E (truncFun f n) (truncFun_bdd f n)
-        (truncFun_measurable f n hf_meas)) x) Filter.atTop (nhds l)) :
-    (integralUnbounded E f hf_meas).toFun ⟨x, hx⟩ = l :=
-  hl.limUnder_eq
 
 end ProjectionValuedMeasure
 

@@ -630,16 +630,25 @@ assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.integralBounded_not_indicatorCalculus
   PhysProof.ProjectionValuedMeasure.integralBounded_one
   PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox
-  PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox_meas
   PhysProof.ProjectionValuedMeasure.integralDomain
   PhysProof.ProjectionValuedMeasure.integralDomain_dense
   PhysProof.ProjectionValuedMeasure.integralLinearMap
   PhysProof.ProjectionValuedMeasure.integralUnbounded
-  PhysProof.ProjectionValuedMeasure.integralUnbounded_apply_eq_of_tendsto
-  PhysProof.ProjectionValuedMeasure.mem_integralUnbounded_domain_iff
   PhysProof.ProjectionValuedMeasure.norm_sq_truncIntegral_diff
   PhysProof.ProjectionValuedMeasure.stepApprox_convergence
   PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence
+  -- s902, second sweep: three MORE, after the sweep's instrument was fixed for
+  -- the third time. The zero-consumer question was asked with four successive
+  -- scanners in one session; three of them over-reported deletability, which is
+  -- the flattering direction, and the Lean build caught the last one by
+  -- rejecting a deletion of a lemma that WAS used (through dot notation the
+  -- scanner was excluding). The instrument now lives in
+  -- scripts/zero-consumer-scan.py with a nine-case self-test, one case per shape
+  -- a previous version got wrong. Deleted here: integralBounded_tendsto_stepApprox_meas,
+  -- integralUnbounded_apply_eq_of_tendsto, mem_integralUnbounded_domain_iff --
+  -- internal, non-headline, zero code uses, successors landed s902
+  -- (tendsto_pvmUnbOp, mem_pvmUnbDomain, and a construction with no step
+  -- approximations). See META/zero-consumer-carrier-census-s902.md.
   -- s902: the list SHRANK by six more, and by DELETION rather than migration.
   -- A consumer census over the 49 actionable carriers found seven with no code
   -- consumers at all (the eighth, `match_2`, is compiler-generated). Six were

@@ -1,14 +1,14 @@
 {
-  "generated": "2026-09-01T06:59:56Z",
+  "generated": "2026-09-01T07:52:18Z",
   "registry_size": 2,
   "registry_axioms": [
     "weighted_stepFun_L2_convergence",
     "integralBounded_indicatorBdd_tendsto_axiom"
   ],
-  "census_generated": "2026-09-01T06:59:56.532728+00:00",
-  "census_scanned": 18794,
-  "carrier_count": 48,
-  "actionable_count": 43,
+  "census_generated": "2026-09-01T07:52:18.083878+00:00",
+  "census_scanned": 18807,
+  "carrier_count": 45,
+  "actionable_count": 40,
   "headline_contamination_count": 12,
   "headline_contamination": [
     {
@@ -228,33 +228,7 @@
       "is_refutation_artifact": false
     },
     {
-      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox_meas",
-      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
-      "refuted_axioms": [
-        "weighted_stepFun_L2_convergence"
-      ],
-      "is_refutation_artifact": false
-    },
-    {
       "decl": "PhysProof.ProjectionValuedMeasure.integralUnbounded",
-      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
-      "refuted_axioms": [
-        "integralBounded_indicatorBdd_tendsto_axiom",
-        "weighted_stepFun_L2_convergence"
-      ],
-      "is_refutation_artifact": false
-    },
-    {
-      "decl": "PhysProof.ProjectionValuedMeasure.integralUnbounded_apply_eq_of_tendsto",
-      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
-      "refuted_axioms": [
-        "integralBounded_indicatorBdd_tendsto_axiom",
-        "weighted_stepFun_L2_convergence"
-      ],
-      "is_refutation_artifact": false
-    },
-    {
-      "decl": "PhysProof.ProjectionValuedMeasure.mem_integralUnbounded_domain_iff",
       "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
       "refuted_axioms": [
         "integralBounded_indicatorBdd_tendsto_axiom",

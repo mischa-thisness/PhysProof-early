@@ -1,72 +1,88 @@
 # Zero-consumer census over road-001's actionable carriers (s902)
 
-**Instrument.** A comment-stripping scanner over every `.lean` file in `PhysProof/`:
-Lean's `--` line comments and nested `/- … -/` blocks (including `/-- … -/`
-docstrings) are blanked before the name search, definition sites and
-`assert_*` guard lines are excluded, and bare names on their own line — the shape
-of the acknowledged-carrier list in `PhysProof.lean` — are excluded too.
+> **This document was rewritten once.** Its first version published a list of
+> fifteen names, four of which it described as terminal Clay-road results with no
+> consumers. Three of those four (`stones_theorem_forward`,
+> `spectralGenerator_extends`, `spectralGenerator_restriction`) **do** have
+> consumers, in `StonesTheorem.lean`. The instrument was wrong, again. What
+> follows is the corrected census and the full history of the instrument, which
+> is the more useful artifact.
 
-**Why it exists.** An earlier sweep the same session used a grep with an ad-hoc
-"is this line a comment?" heuristic and found **7** zero-consumer carriers. The
-proper scanner finds **15**. The heuristic missed every name mentioned inside a
-docstring that opened more than a couple of hundred characters earlier — which is
-most of this file's cross-references. The first sweep's conclusion, written into
-a commit message, was that "the zero-consumer seam is now exhausted". It was not;
-the instrument was.
+## The instrument, and its four versions
 
-## The catastrophic false positive
+The question — *which of these declarations has no code use?* — was asked four
+times in one session with four different scanners. **Three over-reported
+deletability.** That is the flattering direction, and it is the direction nobody
+audits.
 
-Four of the fifteen are **terminal results**:
+1. **grep + a hand-rolled "is this line a comment?" test.** Missed every name
+   mentioned inside a docstring that opened more than a couple of hundred
+   characters earlier — most of the cross-references in these files. Reported
+   **7**. On the strength of it I wrote "the zero-consumer seam is now exhausted"
+   into a commit message.
+2. **A real comment stripper, but excluding dot-preceded matches** (meant to
+   avoid matching qualified names of *other* declarations). That also excludes
+   every `E.foo` and `Namespace.foo` **use**. Reported **15**.
+3. **The same, plus a "bare name alone on a line" filter** (meant to skip the
+   acknowledged-carrier list in `PhysProof.lean`). That also skips every
+   term-mode proof line that *applies* the declaration at the start of a line —
+   the single most common shape in this codebase. This is the version that put
+   the spine theorems on the list.
+4. **`scripts/zero-consumer-scan.py`**, with a nine-case self-test, one case per
+   shape a previous version got wrong. Reports **9**.
 
-- `stones_theorem_forward`
-- `spectralGenerator_extends` and `spectralGenerator_extends_unconditional`
-- `spectralGenerator_restriction` and `spectralGenerator_restriction_unconditional`
+Only the **Lean build** caught version 3, by rejecting a deletion of
+`cauchySeq_stepApprox_measurable_fixed`, which is used at `PVMIntegration.lean`
+via exactly the term-mode shape the filter was eating. Nothing else would have.
 
-These have no consumers because **they are the point**, not a step toward it.
-They are on the Clay-road spine (s836 pins) and are named in road-001's own
-`consumer` field as the results whose warrants the road exists to make real.
+**Known residual imprecision in version 4**: it does not strip string literals,
+so a name appearing inside a registry string (e.g. `"tendsto_product_tfc_axiom"`
+in `PhysProof/Axioms/MathLibDebt.lean`) counts as a use. That error is in the
+*conservative* direction — it under-reports deletability — and is left in
+deliberately.
 
-"Zero consumers" therefore does **not** mean "dead". For an intermediate lemma it
-is evidence of deadness; for a terminal theorem it is the expected state. Any
-sweep of this kind must be read by a human against the question *what is this
-declaration for?*, and must never be automated into a deletion.
+## The finding that outlasts the count
 
-That is the finding worth keeping from this census, more than the list itself.
+**Zero consumers is evidence of deadness for an intermediate lemma and is the
+expected state for a terminal one.** Even in the corrected list,
+`spectralGenerator_extends_unconditional` and
+`spectralGenerator_restriction_unconditional` — the honest companions of two
+Clay-road spine theorems — have no consumers, *because being provable is their
+entire purpose*.
 
-## The classified list
+A usage count cannot distinguish "nothing needs this" from "this is what
+everything else was for". Never automate this sweep into a deletion; read every
+name against *what is this declaration for?*, and let the build be the check.
 
-**Terminal — DO NOT DELETE (5).**
-`stones_theorem_forward`, `spectralGenerator_extends`,
-`spectralGenerator_extends_unconditional`, `spectralGenerator_restriction`,
-`spectralGenerator_restriction_unconditional`.
-These are `U4`'s business: restate over `PVMRepresentsBorel`, do not remove.
+## The corrected list (9 of 42 actionable carriers)
 
-**Headline carriers — `U3b`/`U4` say RESTATE, not delete (2).**
-`norm_integralBounded_le` (successor: `norm_pvmBorelOp_le_sharp`, same constant,
-every symbol), `integralBounded_indicatorBdd_in_domain`.
-Both have zero code uses, so restatement here is cheap — but `U3b`'s verify asks
-for the headline contamination to be lost by restatement, and deleting a public
-named result is a different act from migrating it.
+**Terminal — DO NOT DELETE (2).**
+`spectralGenerator_extends_unconditional`,
+`spectralGenerator_restriction_unconditional`. `U4`'s business: restate over
+`PVMRepresentsBorel`.
 
-**Public API, non-headline — judgment needed (3).**
-`SpectralMeasure.Represents` (its own docstring says "kept for the uniqueness
-chain and the legacy consumers"; the scanner says it has neither),
+**Headline carrier — `U3b` prescribes RESTATE, not delete (1).**
+`norm_integralBounded_le`. Successor `norm_pvmBorelOp_le_sharp` (s902) gives the
+same bound at the same constant for every symbol, so nothing mathematical rides
+on the choice — but deleting a public named result is a different act from
+migrating it.
+
+**Public API, non-headline — judgment needed (2).**
 `integralBounded_one`, `tendsto_tfc`.
 
-**Internal, non-headline — `U5`'s business (4).**
-`cauchySeq_stepApprox_measurable_fixed` (private),
-`integralBounded_tendsto_stepApprox_meas`,
-`integralUnbounded_apply_eq_of_tendsto`, `mem_integralUnbounded_domain_iff`.
+**Internal, non-headline — DELETED s902 under `U5` (3).**
+`integralBounded_tendsto_stepApprox_meas`, `integralUnbounded_apply_eq_of_tendsto`,
+`mem_integralUnbounded_domain_iff`. Successors landed the same session
+(`tendsto_pvmUnbOp`, `mem_pvmUnbDomain`, and a construction with no step
+approximations in it). Build green at 11653 declarations; the confinement gate
+then fired STALE on exactly these three.
 
 **Not a declaration (1).** `match_2`, compiler-generated.
 
-## What was done with this
+## Census movement across s902
 
-Nothing, beyond writing it down. The six deletions earlier in s902 were of
-declarations that were private or comment-only-referenced **and** non-headline
-**and** had landed axiom-free successors; that seam is genuinely worked out.
-Everything above is either a terminal result, a headline carrier whose unit
-prescribes restatement, or public API — none of which is mine to delete while
-executing a road whose authority covers the migration.
+`49 actionable → 43` (six dead declarations, first sweep) `→ 40` (three more,
+after the instrument was fixed). Headline contamination `13 → 12`.
 
-Filed as `prop-2026-09-01-003`.
+Filed as `prop-2026-09-01-004` (superseding the withdrawn `-003`, whose list was
+the version-3 output).
