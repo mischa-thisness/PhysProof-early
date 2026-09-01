@@ -126,6 +126,7 @@ import PhysProof.Geometry.FiberBundle.HolonomyIdentification
 import PhysProof.Geometry.FiberBundle.HolonomyRateSharp
 import PhysProof.Geometry.FiberBundle.CubicRateRefuted
 import PhysProof.Geometry.FiberBundle.PlaquetteModel
+import PhysProof.Geometry.FiberBundle.GeneralC1Assembly
 import PhysProof.Geometry.FiberBundle.SecondOrderTransport
 import PhysProof.Geometry.FiberBundle.HorizontalLiftGap
 import PhysProof.Geometry.FiberBundle.SecondOrderProduct

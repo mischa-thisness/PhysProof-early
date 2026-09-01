@@ -407,15 +407,19 @@ last analytic brick between the landed identities and the assembly. -/
 when `‖A u − A' u‖ ≤ D` on the window. -/
 theorem norm_primitive_sub_le {A A' : ℝ → 𝔸} {D T : ℝ} (hT : 0 ≤ T)
     (hA : Continuous A) (hA' : Continuous A')
-    (hD : ∀ u, ‖A u - A' u‖ ≤ D) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
+    (hD : ∀ u ∈ Icc (0 : ℝ) T, ‖A u - A' u‖ ≤ D)
+    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
     ‖(∫ u in (0 : ℝ)..t, A u) - ∫ u in (0 : ℝ)..t, A' u‖ ≤ D * T := by
   rw [← intervalIntegral.integral_sub (hA.intervalIntegrable 0 t)
     (hA'.intervalIntegrable 0 t)]
   have h := intervalIntegral.norm_integral_le_of_norm_le_const
     (f := fun u => A u - A' u) (a := (0 : ℝ)) (b := t)
-    (fun u _ => hD u)
+    (fun u hu => by
+      rw [Set.uIoc_of_le ht.1] at hu
+      exact hD u ⟨hu.1.le, hu.2.trans ht.2⟩)
   rw [sub_zero, abs_of_nonneg ht.1] at h
-  exact h.trans (mul_le_mul_of_nonneg_left ht.2 ((norm_nonneg _).trans (hD 0)))
+  exact h.trans (mul_le_mul_of_nonneg_left ht.2
+    ((norm_nonneg _).trans (hD 0 ⟨le_rfl, hT⟩)))
 
 /-- **The Dyson term is Lipschitz in its coefficient.**
 
@@ -433,11 +437,11 @@ Lipschitz connection — and the whole discrepancy is third order. -/
 theorem norm_dysonSecond_sub_le {A A' : ℝ → 𝔸} {C C' D T : ℝ} (hT : 0 ≤ T)
     (hA : Continuous A) (hA' : Continuous A')
     (hC : ∀ t, ‖A t‖ ≤ C) (hC' : ∀ t, ‖A' t‖ ≤ C')
-    (hD : ∀ t, ‖A t - A' t‖ ≤ D) :
+    (hD : ∀ t ∈ Icc (0 : ℝ) T, ‖A t - A' t‖ ≤ D) :
     ‖dysonSecond A T - dysonSecond A' T‖ ≤ (C + C') * D * T ^ 2 := by
   have hCnn : 0 ≤ C := (norm_nonneg _).trans (hC 0)
   have hC'nn : 0 ≤ C' := (norm_nonneg _).trans (hC' 0)
-  have hDnn : 0 ≤ D := (norm_nonneg _).trans (hD 0)
+  have hDnn : 0 ≤ D := (norm_nonneg _).trans (hD 0 ⟨le_rfl, hT⟩)
   have hPc : Continuous (fun t : ℝ => ∫ u in (0 : ℝ)..t, A u) :=
     intervalIntegral.continuous_primitive (fun a b => hA.intervalIntegrable a b) 0
   have hP'c : Continuous (fun t : ℝ => ∫ u in (0 : ℝ)..t, A' u) :=
@@ -474,7 +478,7 @@ theorem norm_dysonSecond_sub_le {A A' : ℝ → 𝔸} {C C' D T : ℝ} (hT : 0 �
       _ ≤ D * (C * T) + C' * (D * T) := by
           gcongr
           · exact (norm_mul_le _ _).trans
-              (mul_le_mul (hD t) hPb (norm_nonneg _) hDnn)
+              (mul_le_mul (hD t htIcc) hPb (norm_nonneg _) hDnn)
           · exact (norm_mul_le _ _).trans
               (mul_le_mul (hC' t) hPd (norm_nonneg _) hC'nn)
       _ = (C + C') * D * T := by ring
@@ -495,7 +499,7 @@ between them. -/
 theorem norm_dysonPair_sub_sq_le {A A' : ℝ → 𝔸} {C C' D T : ℝ} (hT : 0 ≤ T)
     (hA : Continuous A) (hA' : Continuous A')
     (hC : ∀ t, ‖A t‖ ≤ C) (hC' : ∀ t, ‖A' t‖ ≤ C')
-    (hD : ∀ t, ‖A t - A' t‖ ≤ D) :
+    (hD : ∀ t ∈ Icc (0 : ℝ) T, ‖A t - A' t‖ ≤ D) :
     ‖dysonSecondRev A T + dysonSecond A' T
         - (∫ t in (0 : ℝ)..T, A t) * (∫ t in (0 : ℝ)..T, A t)‖
       ≤ (C + C') * D * T ^ 2 := by
@@ -506,12 +510,67 @@ theorem norm_dysonPair_sub_sq_le {A A' : ℝ → 𝔸} {C C' D T : ℝ} (hT : 0 
     rw [← hsum]; abel
   rw [hkey]
   have := norm_dysonSecond_sub_le (A := A') (A' := A) hT hA' hA hC' hC
-    (fun t => by
-      have h := hD t
+    (fun t ht => by
+      have h := hD t ht
       rw [← norm_neg, neg_sub] at h
       exact h)
   exact this.trans (le_of_eq (by ring))
 
+/-! ### Why that hypothesis is restricted to the window
+
+`norm_primitive_sub_le`, `norm_dysonSecond_sub_le` and
+`norm_dysonPair_sub_sq_le` ask for `‖A t − A' t‖ ≤ D` **on `[0,T]`**, not on
+the line. The `A, A'` a rectangle hands them are the same component of a
+connection read at two values of the transverse coordinate, and what makes `D`
+small is joint continuity at the corner — which is a *local* statement.
+
+That is a reason, and a reason in a docstring is not checked by anything
+(`unconstrained_square_refuted` and `cubic_rate_refuted` are this road's two
+earlier lessons on the point). So it is a theorem instead: `sinShift` below is
+bounded by `1` and jointly continuous, and yet for **every** `ε > 0` its two
+transverse slices differ somewhere by the full amplitude. A global hypothesis
+with `D → 0` is therefore unsatisfiable for a perfectly ordinary field, and the
+window restriction is not a convenience. -/
+
+/-- `A(s,t) = sin(s·t)` — bounded, jointly continuous, and with no uniform
+transverse modulus. -/
+noncomputable def sinShift : ℝ → ℝ → ℝ := fun s t => Real.sin (s * t)
+
+theorem sinShift_continuous : Continuous (Function.uncurry sinShift) :=
+  Real.continuous_sin.comp (continuous_fst.mul continuous_snd)
+
+theorem sinShift_bounded (s t : ℝ) : ‖sinShift s t‖ ≤ 1 := by
+  rw [sinShift, Real.norm_eq_abs]
+  exact Real.abs_sin_le_one _
+
+/-- **No global transverse modulus.** However small `ε` is, the slices
+`sinShift 0 ·` and `sinShift ε ·` are a full amplitude apart somewhere on the
+line — at `t = π/(2ε)`, which runs off to infinity exactly as `ε` shrinks.
+
+So `∀ t, ‖A t − A' t‖ ≤ D` cannot be had with `D → 0` for this field, while
+`∀ t ∈ Icc 0 ε, …` can (by continuity at the corner). This is the theorem the
+window restriction above rests on. -/
+theorem sinShift_no_global_modulus {ε : ℝ} (hε : 0 < ε) :
+    ∃ t : ℝ, ‖sinShift 0 t - sinShift ε t‖ = 1 := by
+  refine ⟨Real.pi / (2 * ε), ?_⟩
+  have h : ε * (Real.pi / (2 * ε)) = Real.pi / 2 := by
+    field_simp
+  rw [sinShift, sinShift, h, zero_mul, Real.sin_zero, Real.sin_pi_div_two,
+    zero_sub, norm_neg, Real.norm_eq_abs, abs_one]
+
+/-- **The window version is satisfiable for the same field** — the positive
+half of the pair, so the restriction is shown to be exactly the right
+weakening rather than merely a weaker one. On `[0,ε]` the two slices differ by
+at most `ε²`. -/
+theorem sinShift_window_modulus {ε : ℝ} (hε : 0 ≤ ε) :
+    ∀ t ∈ Set.Icc (0 : ℝ) ε, ‖sinShift 0 t - sinShift ε t‖ ≤ ε ^ 2 := by
+  intro t ht
+  rw [sinShift, sinShift, zero_mul, Real.sin_zero, zero_sub, norm_neg,
+    Real.norm_eq_abs]
+  calc |Real.sin (ε * t)| ≤ |ε * t| := Real.abs_sin_le_abs
+    _ = ε * t := by rw [abs_of_nonneg (mul_nonneg hε ht.1)]
+    _ ≤ ε * ε := mul_le_mul_of_nonneg_left ht.2 hε
+    _ = ε ^ 2 := by ring
 
 
 /-- **The collapse, read at the two STARRED squares.**
@@ -611,6 +670,7 @@ theorem norm_dysonSecondRev_le {A : ℝ → 𝔸} {C T : ℝ} (hT : 0 ≤ T) (hC
 #check @norm_primitive_sub_le
 #check @norm_dysonSecond_sub_le
 #check @norm_dysonPair_sub_sq_le
+#check @sinShift_no_global_modulus
 
 -- Inline probe (Core Principle 6): at the zero window the Dyson term
 -- vanishes, so the second-order statement degenerates to `‖1 − 1‖ ≤ 0`.
@@ -636,6 +696,8 @@ assert_no_sorry secondOrder_model_collapses
 assert_no_sorry norm_primitive_sub_le
 assert_no_sorry norm_dysonSecond_sub_le
 assert_no_sorry norm_dysonPair_sub_sq_le
+assert_no_sorry sinShift_no_global_modulus
+assert_no_sorry sinShift_window_modulus
 assert_no_sorry norm_dysonSecond_le
 assert_no_sorry norm_dysonSecondRev_le
 assert_no_sorry secondOrder_model_collapses_star
@@ -658,6 +720,8 @@ assert_pure_kernel secondOrder_model_collapses
 assert_pure_kernel norm_primitive_sub_le
 assert_pure_kernel norm_dysonSecond_sub_le
 assert_pure_kernel norm_dysonPair_sub_sq_le
+assert_pure_kernel sinShift_no_global_modulus
+assert_pure_kernel sinShift_window_modulus
 assert_pure_kernel norm_dysonSecond_le
 assert_pure_kernel norm_dysonSecondRev_le
 assert_pure_kernel secondOrder_model_collapses_star
