@@ -3632,6 +3632,71 @@ theorem norm_pvmBorelOp_le_sharp (E : ProjectionValuedMeasure H) (f : ℝ → �
   ContinuousLinearMap.opNorm_le_bound _ (le_trans (norm_nonneg (f 0)) (hb 0))
     (fun x => norm_pvmBorelOp_apply_le_sharp E f hm hb x)
 
+
+/-! ### The isometry identity (road-001, s902)
+
+The bound `‖(∫ f dE) x‖ ≤ ‖f‖_∞ ‖x‖` is an inequality. The same computation gives an
+*equality*, and the equality is what the unbounded calculus needs. -/
+
+/-- **`‖(∫ f dE) x‖² = ∫ ‖f‖² dμ_x`.**
+
+Exactly the computation behind `norm_pvmBorelOp_apply_le_sharp`, stopped one step
+earlier: `⟪Tx, Tx⟫ = ⟪x, (T*T) x⟫ = ∫ f·conj f dμ_x = ∫ ‖f‖² dμ_x`, with the last step
+`Complex.mul_conj` and `integral_ofReal`. Discarding the cap and keeping the identity
+costs nothing and buys much more.
+
+**Why it matters for `U4`.** The predicate migration needs an *unbounded* calculus built
+on `pvmBorelOp` — `∫ λ dE` on the domain where it makes sense — and the standard
+construction defines it as the limit of the truncations `∫ (tfc f n) dE`. That the
+truncations form a Cauchy sequence at `x` is exactly
+
+  `‖(∫ tfc f n dE) x − (∫ tfc f m dE) x‖² = ∫ ‖tfc f n − tfc f m‖² dμ_x → 0`
+
+for `x` with `∫ ‖f‖² dμ_x < ∞`, which is this identity plus dominated convergence. It is
+also why multiplicativity was a prerequisite for `U4` rather than a nicety: without
+`T*T = ∫ |f|² dE` there is no such formula, only an inequality, and an inequality does
+not make a sequence Cauchy. -/
+theorem norm_pvmBorelOp_apply_sq (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    {C : ℝ} (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C) (x : H) :
+    ‖(pvmBorelOp E f hm hb) x‖ ^ 2 = ∫ t, ‖f t‖ ^ 2 ∂(scalarPVMMeasure E x) := by
+  have hC : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hb 0)
+  have hmc : Measurable (fun t => (starRingEnd ℂ) (f t)) :=
+    continuous_star.measurable.comp hm
+  have hbc : ∀ t, ‖(starRingEnd ℂ) (f t)‖ ≤ C := by
+    intro t; rw [RCLike.norm_conj]; exact hb t
+  have hmp : Measurable (fun t => f t * (starRingEnd ℂ) (f t)) := hm.mul hmc
+  have hbp : ∀ t, ‖f t * (starRingEnd ℂ) (f t)‖ ≤ C * C := by
+    intro t
+    rw [norm_mul]
+    exact mul_le_mul (hb t) (hbc t) (norm_nonneg _) hC
+  set T := pvmBorelOp E f hm hb with hT
+  have hadj : ContinuousLinearMap.adjoint T
+      = pvmBorelOp E (fun t => (starRingEnd ℂ) (f t)) hmc hbc :=
+    adjoint_pvmBorelOp E f hm hb hmc hbc
+  have hmul := pvmBorelOp_mul E (fun t => (starRingEnd ℂ) (f t)) f hmc hbc hm hb hmp hbp
+  have hstep : @inner ℂ H _ (T x) (T x)
+      = ∫ t, f t * (starRingEnd ℂ) (f t) ∂(scalarPVMMeasure E x) := by
+    rw [← ContinuousLinearMap.adjoint_inner_right T x (T x), hadj]
+    have hcomp : (pvmBorelOp E (fun t => (starRingEnd ℂ) (f t)) hmc hbc) (T x)
+        = (pvmBorelOp E (fun t => f t * (starRingEnd ℂ) (f t)) hmp hbp) x := by
+      rw [← hmul]; rfl
+    rw [hcomp, inner_pvmBorelOp_self]
+  have hmodulus : (fun t => f t * (starRingEnd ℂ) (f t))
+      = fun t => ((‖f t‖ ^ 2 : ℝ) : ℂ) := by
+    funext t
+    rw [Complex.mul_conj]
+    norm_cast
+    rw [Complex.normSq_eq_norm_sq]
+  rw [hmodulus] at hstep
+  have hof : (∫ t, ((‖f t‖ ^ 2 : ℝ) : ℂ) ∂(scalarPVMMeasure E x))
+      = ((∫ t, ‖f t‖ ^ 2 ∂(scalarPVMMeasure E x) : ℝ) : ℂ) := integral_ofReal
+  rw [hof] at hstep
+  have hlhs : @inner ℂ H _ (T x) (T x) = ((‖T x‖ ^ 2 : ℝ) : ℂ) := by
+    rw [inner_self_eq_norm_sq_to_K]
+    norm_cast
+  rw [hlhs] at hstep
+  exact_mod_cast hstep
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -3902,5 +3967,6 @@ assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_mul_const_indicator
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_mul
 assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_apply_le_sharp
 assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_le_sharp
+assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_apply_sq
 end PhysProof
 -- ============================================================

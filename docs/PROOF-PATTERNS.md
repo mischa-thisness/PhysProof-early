@@ -144,6 +144,91 @@ re-proof.
 
 ---
 
+## 8. Unsign the identity before integrating it (session 902)
+
+**Symptom.** A linear-algebra identity you need has minus signs in it, and the
+step you want to take through it — `Measure.ext`, `integral_add_measure`,
+anything measure-theoretic — only accepts **positive** measures. `∫ f dμ − ∫ f dν`
+is not an integral against anything, and Mathlib will not pretend otherwise.
+
+**Pattern.** Move every term to the side where it appears with a `+`. The signed
+statement `A − B = C − D` is unusable; the unsigned `A + D = C + B` is
+`Measure.ext` followed by `integral_add_measure`. Recover the signed form
+afterwards, in a ring where subtraction is free.
+
+Worked example (`SpectralMeasure.lean`, `scalarPVMMeasure_hexagon`): additivity
+of the polarised off-diagonal integral was described in-file as "the genuinely
+hard analytic step", to be reached by Jordan–von Neumann or by simple-function
+density. It is neither. The whole content is
+
+    μ_{a+b+c} + μ_{a−c} + μ_{b−c} = μ_{a+b−c} + μ_{a+c} + μ_{b+c}
+
+— six terms, all positive, both sides sums of measures — whose set-level content
+is just "`Re ⟪p,q⟫` is additive in `p`". Four lines.
+
+**When to reach for it.** Any time a polarisation, a parallelogram law, or an
+inclusion–exclusion has to pass through positive-measure machinery.
+
+**Corollary worth knowing.** Mathlib's positivity requirement reads as a
+limitation and is really a design hint: it forces you to find the unsigned form
+of your identity, which in this case was shorter, more symmetric, and served both
+slots of the sesquilinear form at once (via the evenness `μ_{−v} = μ_v`).
+
+## 9. The same vector in both slots (session 902)
+
+**Symptom.** You want an operator identity `A = B` and the natural proof needs
+information about `⟪x, A y⟫` for *independent* `x, y` — which means fighting the
+full sesquilinear form.
+
+**Pattern.** Over `ℂ`, a **diagonal** identity is already an operator identity:
+`inner_map_self_eq_zero` gives `(∀ x, ⟪D x, x⟫ = 0) ↔ D = 0`, with **no symmetry
+hypothesis**. So the problem is never "how do I prove this" but "**can I write
+this statement with the same vector in both slots?**"
+
+Worked examples, all in `SpectralMeasure.lean`, all downstream of one lemma
+(`offDiagIntegral_self`, which makes the diagonal an honest integral against
+`μ_x`):
+
+- self-adjointness for real symbols;
+- positivity for nonnegative ones (`integral_nonneg`, and nothing more);
+- `E(S) T E(S) = ∫ (1_S g) dE` — note `E(S) T` does **not** have the right shape
+  and `E(S) T E(S)` does, which is the whole reason to sandwich;
+- the sharp norm constant, via the numerical radius.
+
+**The move when the shape is wrong.** If the statement will not sit on the
+diagonal, look for a *conjugated* form of it that will, prove that, and then peel
+the extra factor off algebraically. Peeling worked here because the sandwiches
+carry their projections on the outside, so `E(S)·(E(S) T E(S)) = E(S) T E(S)` by
+idempotence and `E(S)·(E(Sᶜ) T E(Sᶜ)) = 0` on contact — no orthogonal-complement
+argument needed.
+
+**The blind spot.** It does not reach products of two *different* operators:
+`⟪x, T_f T_g x⟫` has different vectors in the two slots and no sandwich rescues
+it. That is exactly where session 902's reconstruction had to fall back on an
+approximation argument, and the only place it did.
+
+## 10. Bound-witness independence unblocks symbol induction (session 902)
+
+**Symptom.** An operator is defined as `Op f (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C)`.
+Any induction *over the symbol* — split `f` into two pieces, approximate it,
+rewrite it — must produce matching measurability and bound witnesses for every
+piece, and the natural bound on a product or sum is never the `C` the caller
+supplied. `rw` cannot help: the witness *types* mention the symbol.
+
+**Pattern.** Prove once that the operator depends on neither witness:
+
+    theorem Op_congr' (h : f₁ = f₂) (m₁ b₁ m₂ b₂) : Op f₁ m₁ b₁ = Op f₂ m₂ b₂ := by
+      subst h; rfl
+
+`rfl` closes it because the witnesses are `Prop`s and Lean's proof irrelevance is
+definitional — **including when the two bound constants differ**, which is the
+half that actually matters. Reach for this immediately in any such induction;
+without it essentially every rewrite in the argument needs a bespoke transport.
+
+**Measured cost.** In `pvmBorelOp_mul` (session 902) the mathematics was about
+four lines per case and essentially all the remaining length was witness
+plumbing.
+
 ## Encoding hazards — ℂ and Matrix arithmetic
 
 This subsection is *not* about proof strategies; it is about Lean encoding
