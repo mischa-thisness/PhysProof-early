@@ -2937,6 +2937,53 @@ theorem stepApprox_limit_ne_pvm_on_atom :
     exact tendsto_const_nhds
   · exact diracPVM_proj_mem (Set.mem_singleton _) 1
 
+/-- **The grid closes on the atom.** The left endpoint of `1/3`'s own cell is
+within `1/2^n` of it, so it converges — which is why *continuity* is exactly
+the property that rescues the sampler. -/
+private lemma thirdCell_tendsto :
+    Filter.Tendsto (fun n : ℕ => (thirdCell n : ℝ) / (2 : ℝ) ^ n)
+      Filter.atTop (nhds (1 / 3)) := by
+  have hhalf : Filter.Tendsto (fun n : ℕ => (1 : ℝ) / (2 : ℝ) ^ n)
+      Filter.atTop (nhds 0) := by
+    have h := tendsto_pow_atTop_nhds_zero_of_lt_one
+      (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num : (1:ℝ)/2 < 1)
+    refine h.congr (fun n => ?_)
+    rw [div_pow, one_pow]
+  have hlow : Filter.Tendsto (fun n : ℕ => 1 / 3 - (1 : ℝ) / (2 : ℝ) ^ n)
+      Filter.atTop (nhds (1 / 3)) := by
+    simpa using (tendsto_const_nhds (x := (1:ℝ)/3) (f := Filter.atTop (α := ℕ))).sub hhalf
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le hlow tendsto_const_nhds
+    (fun n => ?_) (fun n => (third_mem_thirdCell n).1)
+  have h := (third_mem_thirdCell n).2
+  linarith
+
+/-- **The continuous calculus gets the atom RIGHT.**
+
+Same PVM, same point, opposite verdict from `stepApprox_limit_ne_pvm_on_atom`.
+For a *continuous* symbol the step approximations converge to `f (1/3)`, which
+is exactly the Dirac functional calculus's value — because the grid endpoints
+close on the atom (`thirdCell_tendsto`) and continuity turns that into
+convergence of the sampled values.
+
+The pair is the whole argument for road-001 U3a's surviving route. The sampler
+is not broken; it is *blind to a null set*, and that is invisible to a
+continuous symbol and fatal to a measurable one. So the measurable calculus has
+to be reached by extension from the continuous one, not by sampling harder. -/
+theorem stepApprox_tendsto_atom_of_continuous {f : ℝ → ℂ} (hf : Continuous f) :
+    Filter.Tendsto (fun n => (stepApprox (diracPVM (1 / 3)) f n) (1 : ℂ))
+      Filter.atTop (nhds (f (1 / 3))) := by
+  have hcomp : Filter.Tendsto
+      (fun n : ℕ => f ((thirdCell n : ℝ) / (2 : ℝ) ^ n))
+      Filter.atTop (nhds (f (1 / 3))) :=
+    (hf.tendsto (1 / 3)).comp thirdCell_tendsto
+  refine hcomp.congr' ?_
+  filter_upwards [Filter.eventually_ge_atTop 1] with n hn
+  exact (stepApprox_diracPVM_cell f n hn).symm
+
+assert_no_sorry stepApprox_tendsto_atom_of_continuous
+assert_not_axiom stepApprox_tendsto_atom_of_continuous uses
+  weighted_stepFun_L2_convergence
+
 assert_no_sorry stepApprox_limit_ne_pvm_on_atom
 assert_not_axiom stepApprox_limit_ne_pvm_on_atom uses weighted_stepFun_L2_convergence
 
