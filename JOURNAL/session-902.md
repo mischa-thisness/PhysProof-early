@@ -618,10 +618,43 @@ carefully along the axis I was already looking down.** The Dirac evaluation, the
 negative controls on the guards, the census that had to move 50→49 exactly, and
 the mismatched constants are all the same instrument, pointed sideways.
 
+### Third addendum — the debt actually moves
+
+Everything above built the destination. The last commit moved the debt.
+
+A consumer census over the 49 actionable carriers found seven with **no code
+consumers at all** (one, `match_2`, compiler-generated). The six real ones — five
+private, one public and referenced only from comments — each had a landed
+axiom-free successor by the time of the sweep: `integralBounded_add →
+pvmBorelOp_add`, `integralBounded_proof_irrel → pvmBorelOp_congr'`,
+`integralBounded_inner_diag_eq_integral → inner_pvmBorelOp_self`, and three step-
+approximation lemmas superseded by a construction that has no step approximations
+in it.
+
+Deleted. **The build is the check, not the grep** — a heuristic that says "no
+consumers" is a proxy, and the way to test a proxy is to act on it and let the
+typechecker disagree. It did not: 0 errors in 11642 declarations. Then
+`assert_axiom_carriers_confined` fired STALE on exactly those six, which is the
+same gate that failed this session's *first* build for the opposite reason.
+
+**Census: 54 → 48 carriers, 49 → 43 actionable, headline contamination 13 → 12.**
+
+Two things noted and not acted on. `tendsto_product_tfc_axiom` — a Mathlib-debt
+axiom in its own registry — had exactly one consumer, the theorem just deleted,
+and is now orphaned; retiring it touches a registry I have not studied. And two
+`.sorry-db` records now point at deleted declarations and will land in the
+provenance census's `vanished` bucket on the next scan, which is the correct
+accounting and why the done count is tracked with a provenance breakdown rather
+than as a single number.
+
+The zero-consumer seam is now exhausted. What is left has consumers and needs
+migration, not deletion.
+
 ### Session totals
 
-26 commits · ~145 declarations, every one `assert_pure_kernel` except the single
+27 commits · ~145 declarations, every one `assert_pure_kernel` except the single
 refutation that is a carrier by design and registered as such · 0 sorrys added ·
-full build 0 errors in 11643 declarations, 6 linters · full integrity suite 47
+full build 0 errors in 11642 declarations, 6 linters · full integrity suite 47
 checks exit 0, `lean4checker` environment replay CLEAN over 422 modules ·
-road-001 4/9 → 6/12 with `U4`'s destination complete.
+road-001 4/9 → 6/12 with `U4`'s destination complete and `U5` started ·
+**actionable carriers 49 → 43, headline contamination 13 → 12.**
