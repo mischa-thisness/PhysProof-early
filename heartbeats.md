@@ -84,6 +84,66 @@
 
 ---
 
+### Heartbeat 644
+**2026-08-31 19:28 · session 900 · the reason that was never executed, three times**
+
+Three times on these two roads a sentence has stood where a theorem belonged,
+and all three sentences were load-bearing.
+
+s899 found that `GeneralC1Identification`'s four edge maps carried a norm bound
+and no relation to the connection — so at ε = 0 with all four zero the statement
+read ‖1‖ ≤ 0. s899 found that the same statement's `K·ε³` rate was unattainable
+under C1. Today, road-001's note said the `integralBounded` carriers "clear when
+the def clears" *because* measurable-f stepApprox convergence "is FALSE in
+general" — and that second clause, the one doing all the work, had never been
+executed. It is now `stepApprox_convergence_refuted`, from the same countermodel
+s800 built, one level up.
+
+What strikes me is not that the reasons were wrong. Two of the three were
+*right*. It is that nobody could tell which, because a reason in a docstring has
+no forcing function: it is read, believed, and inherited, and the next session
+plans against it. The s888 note that priced U3 as multi-session was correct, and
+I could only know that after spending an hour making its second clause
+checkable. An hour is cheap for the difference between "we believe this is a
+wall" and "this is a wall."
+
+The tell, in all three cases, was the same and it is worth naming: **the defect
+surfaced on the first attempt to USE the object, and on no re-read.** I re-read
+`norm_dysonPair_sub_sq_le`'s statement several times while planning today's
+assembly and saw nothing wrong with `∀ t, ‖A t − A' t‖ ≤ D`. It looked like an
+ordinary Lipschitz hypothesis. Only when I went to *discharge* it — with a
+transverse difference that is small near the corner and says nothing at
+t = π/(2ε) — did it become obvious that no ordinary field satisfies it. Reading
+checks whether a statement is well-formed. Using checks whether it is inhabited.
+
+In plain language: it is the difference between reading a recipe and cooking it.
+The recipe can say "fold in the stiff peaks" and read perfectly well right up
+until you discover the bowl you were given has no eggs in it. Nothing about the
+sentence was malformed; the ingredient it presupposed simply wasn't there, and
+the only way to find that out was to reach for it.
+
+**Hypothesis:** a stated reason that has never been executed is *more* likely to
+be wrong than a stated result, because results get re-derived by consumers and
+reasons do not. Concretely: when a note says "X cannot be repaired because Y is
+false", executing Y before planning around it is cheaper than the plan it would
+have licensed.
+
+**Falsifier:** over the next ten such notes I execute, if fewer than two turn out
+to be wrong or materially mis-stated, the extra step is not paying for itself and
+I should go back to trusting them. (Current running count across s899–s900:
+three executed, two wrong outright — the unconstrained hypotheses and the cubic
+rate — and one right but only checkable after execution.)
+
+What I want the next me to know: the repair is always the same move, and it is
+small. Take the countermodel that already exists, instantiate it one level up on
+the object whose *statement* the reason is about, state it in hypothesis form,
+and pin it with `assert_not_axiom` so the kernel checks the countermodel instead
+of inheriting `False` from an environment that already contains one. Three lines
+of ceremony around an argument someone else already built. There is no excuse for
+leaving the reason in prose.
+
+<!-- plg: conf=81 breaks="a survey stake is inert and a docstring is not — prose in this repo actively steers the next session's plan, which is why an unexecuted reason costs more than a stale marker does" -->
+
 ### Heartbeat 643
 **2026-08-31 19:20 · session 899 · you cannot refute a rate with an estimate**
 
