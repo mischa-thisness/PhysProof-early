@@ -128,6 +128,8 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
@@ -2472,6 +2474,156 @@ theorem offDiagIntegral_conj_smul_left (E : ProjectionValuedMeasure H) (c : ℂ)
     simp [Complex.ext_iff]
   rw [hconj]; ring
 
+/-! ### The bounded Borel functional calculus, constructed (road-001 U3a, s902)
+
+With `(x, y) ↦ ∫ f dμ_{x,y}` known to be a bounded sesquilinear form, the operator is a
+Riesz representation away. Mathlib's `InnerProductSpace.continuousLinearMapOfBilin`
+takes a bundled `H →L⋆[ℂ] H →L[ℂ] ℂ` to the operator `B♯` with `⟪B♯ x, y⟫ = B x y`; the
+adjoint moves it to the slot the functional calculus wants, giving
+
+  `⟪x, (∫ f dE) y⟫ = ∫ f dμ_{x,y}`.
+
+Every hypothesis of that construction was proved above, and none of it mentions
+`stepApprox`. The consequence worth stating plainly: `∫ 1_S dE = E(S)` holds **by
+construction** (`pvmBorelOp_indicator`), because the form was built to agree with
+`⟨x, E(S) y⟩` on indicators. That is the defining law of a PVM integral, the law
+`IndicatorCalculusProperty` names, and the law `integralBounded` was proved to fail
+(`integralBounded_not_indicatorCalculus`, s902). Refuted for the old definition, proved
+for the new one.
+
+Charter Layer 1 (in-house spectral theory). -/
+
+/-- The form at a fixed left state, bundled as a continuous linear functional
+`y ↦ ∫ f dμ_{x,y}`, with operator norm at most `2C‖x‖`. Linearity is
+`offDiagIntegral_add_right_of_bounded` + `offDiagIntegral_smul_right_of_bounded`;
+continuity is `norm_offDiagIntegral_le_mul`. -/
+noncomputable def offDiagRightCLM (E : ProjectionValuedMeasure H) (x : H) (f : ℝ → ℂ)
+    {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) : H →L[ℂ] ℂ :=
+  LinearMap.mkContinuous
+    { toFun := fun y => offDiagIntegral E f x y
+      map_add' := fun y₁ y₂ => offDiagIntegral_add_right_of_bounded E x y₁ y₂ hf_meas hf_bdd
+      map_smul' := fun c y => by
+        simpa [smul_eq_mul] using
+          offDiagIntegral_smul_right_of_bounded E c x y hf_meas hf_bdd }
+    (2 * C * ‖x‖)
+    (fun y => by
+      have := norm_offDiagIntegral_le_mul E x y hf_meas hf_bdd
+      calc ‖offDiagIntegral E f x y‖ ≤ 2 * C * (‖x‖ * ‖y‖) := this
+        _ = 2 * C * ‖x‖ * ‖y‖ := by ring)
+
+/-- `offDiagRightCLM` is the off-diagonal integral, definitionally. -/
+theorem offDiagRightCLM_apply (E : ProjectionValuedMeasure H) (x y : H) (f : ℝ → ℂ)
+    {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    offDiagRightCLM E x f hf_meas hf_bdd y = offDiagIntegral E f x y := rfl
+
+/-- **The bounded sesquilinear form `(x, y) ↦ ∫ f dμ_{x,y}`, bundled.**
+
+`H →L⋆[ℂ] H →L[ℂ] ℂ` — conjugate-linear and continuous in `x`, linear and continuous in
+`y`, with norm at most `2C`. Every field is one of the lemmas proved above; nothing new
+is required. This is the object Riesz representation consumes. -/
+noncomputable def offDiagSesq (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) : H →L⋆[ℂ] H →L[ℂ] ℂ :=
+  LinearMap.mkContinuous
+    { toFun := fun x => offDiagRightCLM E x f hf_meas hf_bdd
+      map_add' := fun x₁ x₂ => by
+        ext y
+        exact offDiagIntegral_add_left_of_bounded E x₁ x₂ y hf_meas hf_bdd
+      map_smul' := fun c x => by
+        ext y
+        simpa [smul_eq_mul] using
+          offDiagIntegral_conj_smul_left E c x y hf_meas hf_bdd }
+    (2 * C)
+    (fun x => by
+      have hC : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hf_bdd 0)
+      refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) (fun y => ?_)
+      calc ‖offDiagRightCLM E x f hf_meas hf_bdd y‖
+          = ‖offDiagIntegral E f x y‖ := rfl
+        _ ≤ 2 * C * (‖x‖ * ‖y‖) := norm_offDiagIntegral_le_mul E x y hf_meas hf_bdd
+        _ = 2 * C * ‖x‖ * ‖y‖ := by ring)
+
+/-- **The bounded Borel functional calculus, constructed.** `∫ f dE : H →L[ℂ] H` for
+every bounded measurable `f`, defined by Riesz-representing the bounded sesquilinear form
+`offDiagSesq` and taking the adjoint so that the *right* slot carries the operator:
+
+  `⟪x, (∫ f dE) y⟫ = ∫ f dμ_{x,y}`   (`inner_pvmBorelOp`).
+
+This is the honest replacement road-001 U3a exists to produce. It touches `stepApprox`
+nowhere, and it is pure kernel: neither refuted axiom appears in its closure. Compare
+`integralBounded`, whose body binds a convergence that `stepApprox_convergence_refuted`
+(s900) shows to be false, and which `integralBounded_not_indicatorCalculus` (s902) shows
+fails the defining law of a PVM integral. Charter Layer 1. -/
+noncomputable def pvmBorelOp (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) : H →L[ℂ] H :=
+  ContinuousLinearMap.adjoint
+    (InnerProductSpace.continuousLinearMapOfBilin (offDiagSesq E f hf_meas hf_bdd))
+
+/-- **The defining property**: `⟪x, (∫ f dE) y⟫ = ∫ f dμ_{x,y}`. Everything the
+calculus is asked to do follows from this identity and the lemmas about
+`offDiagIntegral`. -/
+theorem inner_pvmBorelOp (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) (x y : H) :
+    @inner ℂ H _ x (pvmBorelOp E f hf_meas hf_bdd y) = offDiagIntegral E f x y := by
+  rw [pvmBorelOp, ContinuousLinearMap.adjoint_inner_right,
+      InnerProductSpace.continuousLinearMapOfBilin_apply]
+  rfl
+
+/-- `‖(∫ f dE) x‖ ≤ 2C‖x‖`, by testing the defining identity at `x = (∫ f dE) y`:
+`‖Ty‖² = ⟪Ty, Ty⟫ = ∫ f dμ_{Ty, y}`, which the sesquilinear bound caps at
+`2C‖Ty‖‖y‖`. -/
+theorem norm_pvmBorelOp_apply_le (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) (y : H) :
+    ‖pvmBorelOp E f hf_meas hf_bdd y‖ ≤ 2 * C * ‖y‖ := by
+  have hC : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hf_bdd 0)
+  set T := pvmBorelOp E f hf_meas hf_bdd with hT
+  rcases eq_or_ne (T y) 0 with h | h
+  · rw [h, norm_zero]; positivity
+  · have hnz : 0 < ‖T y‖ := norm_pos_iff.mpr h
+    have h1 : @inner ℂ H _ (T y) (T y) = offDiagIntegral E f (T y) y :=
+      inner_pvmBorelOp E f hf_meas hf_bdd (T y) y
+    have h2 : ‖offDiagIntegral E f (T y) y‖ ≤ 2 * C * (‖T y‖ * ‖y‖) :=
+      norm_offDiagIntegral_le_mul E (T y) y hf_meas hf_bdd
+    have h3 : ‖(@inner ℂ H _ (T y) (T y))‖ = ‖T y‖ ^ 2 := by
+      rw [inner_self_eq_norm_sq_to_K]
+      simp
+    rw [h1] at h3
+    nlinarith
+
+/-- The operator-norm form: `‖∫ f dE‖ ≤ 2C`. (Not sharp — the true calculus is
+contractive in the sup norm; `2C` is what this route yields.) -/
+theorem norm_pvmBorelOp_le (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    ‖pvmBorelOp E f hf_meas hf_bdd‖ ≤ 2 * C := by
+  have hC : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hf_bdd 0)
+  exact ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    (fun y => norm_pvmBorelOp_apply_le E f hf_meas hf_bdd y)
+
+/-- `pvmBorelOp` in the signature `integralBounded` uses — bound as an existential
+rather than a named constant — so that the two can be compared against the *same*
+property. See `PVMIntegration.pvmBorelOpB_isIndicatorCalculus`. -/
+noncomputable def pvmBorelOpB (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf_bdd : ∃ C : ℝ, ∀ t, ‖f t‖ ≤ C) (hf_meas : Measurable f) : H →L[ℂ] H :=
+  pvmBorelOp E f hf_meas hf_bdd.choose_spec
+
+/-- **The indicator law, proved**: `∫ 1_S dE = E(S)` for every measurable `S`.
+
+Immediate from `inner_pvmBorelOp` and the keystone `offDiagIntegral_indicator`, by
+`ext_inner_left` — it holds *by construction*, because the form the operator represents
+was built to agree with `⟨x, E(S) y⟩` on indicators in the first place.
+
+This is exactly the property `integralBounded` was proved to FAIL this session
+(`integralBounded_not_indicatorCalculus`: at the Dirac PVM on `1/3` with `S = {1/3}` it
+is defined, and equal to `0`, while `E {1/3}` is the identity). Refuted for the old
+construction, proved for the new one — the both-sides discipline. -/
+theorem pvmBorelOp_indicator (E : ProjectionValuedMeasure H) {S : Set ℝ} {C : ℝ}
+    (hS : MeasurableSet S)
+    (hf_meas : Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t))
+    (hf_bdd : ∀ t, ‖S.indicator (fun _ => (1 : ℂ)) t‖ ≤ C) :
+    pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t) hf_meas hf_bdd
+      = (E.proj S).toClm := by
+  ext y
+  refine ext_inner_left ℂ (fun x => ?_)
+  rw [inner_pvmBorelOp, offDiagIntegral_indicator E x y hS]
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -2698,5 +2850,13 @@ assert_pure_kernel ProjectionValuedMeasure.norm_offDiagIntegral_left_le_of_norm_
 assert_pure_kernel ProjectionValuedMeasure.continuous_offDiagIntegral_left
 assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_real_smul_left
 assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_conj_smul_left
+assert_pure_kernel ProjectionValuedMeasure.offDiagRightCLM
+assert_pure_kernel ProjectionValuedMeasure.offDiagSesq
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp
+assert_pure_kernel ProjectionValuedMeasure.inner_pvmBorelOp
+assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_apply_le
+assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_le
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOpB
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_indicator
 end PhysProof
 -- ============================================================

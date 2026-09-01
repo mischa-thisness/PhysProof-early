@@ -3984,6 +3984,53 @@ theorem integralBounded_not_indicatorCalculus :
 
 assert_no_sorry integralBounded_not_indicatorCalculus
 
+/-- **The other side: the reconstruction SATISFIES the law, for every PVM.**
+
+`pvmBorelOpB` — the bounded Borel functional calculus built in `SpectralMeasure.lean`
+from the sesquilinear form `(x, y) ↦ ∫ f dμ_{x,y}` and Riesz representation — satisfies
+`IndicatorCalculusProperty` universally, not merely at some convenient `E`.
+
+Stated against the *same* predicate `integralBounded_not_indicatorCalculus` refutes, in
+the *same* signature, so the two theorems are directly comparable rather than merely
+adjacent. That is the point of `pvmBorelOpB` existing at all: `pvmBorelOp` takes its
+bound as a named constant, `integralBounded` takes it as an existential, and a
+comparison across two different signatures is not a comparison.
+
+Together the pair settles road-001 U3a's design question by exhibition rather than by
+argument: the defining law of a PVM integral fails for the old construction and holds
+for the new one, both in the kernel. -/
+theorem pvmBorelOpB_isIndicatorCalculus (E : ProjectionValuedMeasure H) :
+    IndicatorCalculusProperty E (fun f hb hm => pvmBorelOpB E f hb hm) := by
+  intro S hS hb hm
+  exact pvmBorelOp_indicator E hS hm hb.choose_spec
+
+assert_no_sorry pvmBorelOpB_isIndicatorCalculus
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOpB_isIndicatorCalculus
+assert_not_axiom pvmBorelOpB_isIndicatorCalculus uses weighted_stepFun_L2_convergence
+
+/-- **The contrast, at the one point that decided it.**
+
+`stepApprox_limit_ne_pvm_on_atom` reads `0` where `E {1/3}` reads `1`: the dyadic grid
+never lands on `1/3`, so every approximation of `atomWitness` is identically zero and
+the limit exists and is wrong. The reconstruction reads `1`.
+
+Same PVM, same symbol, same vector, both values kernel-checked. Nothing here is a
+new argument — it is `pvmBorelOpB_isIndicatorCalculus` at a single point — but a
+universally quantified equality and a concrete disagreement are different things to
+read, and the concrete one is what makes the refutation and the repair comparable
+without holding two general statements in mind at once. -/
+theorem pvmBorelOpB_atomWitness_apply :
+    (pvmBorelOpB (diracPVM (1 / 3)) atomWitness ⟨1, atomWitness_norm_le⟩
+      atomWitness_measurable) (1 : ℂ) = 1 := by
+  have h := pvmBorelOpB_isIndicatorCalculus (diracPVM (1 / 3)) {(1 : ℝ) / 3}
+    (measurableSet_singleton _) ⟨1, atomWitness_norm_le⟩ atomWitness_measurable
+  have hpt := congrArg (fun T : ℂ →L[ℂ] ℂ => T (1 : ℂ)) h
+  simp only at hpt
+  exact hpt.trans (diracPVM_proj_mem (Set.mem_singleton _) 1)
+
+assert_no_sorry pvmBorelOpB_atomWitness_apply
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOpB_atomWitness_apply
+
 /-- **Continuous-f variant of `integralBounded_eq_pvmIntegralOp`**
     (s498, ST-A6 Artifact 8). The axiom-free `integralBoundedContinuous`
     coincides with `pvmIntegralOp` for bounded continuous f. -/
