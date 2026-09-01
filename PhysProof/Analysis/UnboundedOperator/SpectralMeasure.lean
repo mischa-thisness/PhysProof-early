@@ -131,6 +131,7 @@ import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
@@ -3081,6 +3082,102 @@ theorem pvmBorelOp_commutes_proj (E : ProjectionValuedMeasure H) (g : ℝ → �
   rw [pvmBorelOp_proj_left E g hm hb hS hms hbs hmc hbc hmsum hbsum,
       pvmBorelOp_proj_right E g hm hb hS hms hbs hmc hbc hmsum hbsum]
 
+/-! ### The sharp constant, on the symbols that matter (road-001 U3a, s902)
+
+`norm_pvmBorelOp_le` gives `2C`, and the carrier it is meant to replace,
+`norm_integralBounded_le`, gives `C`. Those are different theorems, and a replacement
+table that lists them as the same is prose with no forcing function behind it.
+
+For *real* symbols the gap closes completely: the operator is self-adjoint, a
+self-adjoint operator's norm is its numerical radius, and the numerical radius is
+controlled by `offDiagIntegral_self` — the diagonal is `∫ f dμ_x`, capped by `C‖x‖²`.
+Real symbols are what the spectral consumers integrate, so on the migration path the
+replacement is now exactly as strong as what it replaces.
+
+For a general complex symbol `2C` stands. That is a real gap, and it is recorded rather
+than rounded away. Charter Layer 1. -/
+
+/-- **The sharp norm bound, for real symbols**: `‖∫ f dE‖ ≤ C`, no factor of two.
+
+The generic `norm_pvmBorelOp_le` gives `2C`, because the polarisation route bounds the
+sesquilinear form through four shifted states. For a *real* symbol the operator is
+self-adjoint (`pvmBorelOp_isSelfAdjoint`), and a self-adjoint operator's norm is its
+numerical radius (`ContinuousLinearMap.norm_eq_iSup_rayleighQuotient`) — so the bound is
+whatever bounds `⟪T x, x⟫`, and that is `∫ f dμ_x` by `offDiagIntegral_self`, capped by
+`C·μ_x(ℝ) = C‖x‖²`.
+
+Why this matters for road-001 rather than being a cosmetic improvement: the carrier this
+replaces, `norm_integralBounded_le`, states `‖(∫ f dE) x‖ ≤ C‖x‖`. A migration that
+quietly weakened it to `2C‖x‖` would be a migration that breaks a consumer somewhere and
+looks like a Lean problem when it does. On real symbols — which is what
+`stones_theorem_forward`, `spectralGenerator_extends` and the mass-gap chain integrate —
+the replacement is now exactly as strong as the thing it replaces. For a general complex
+symbol `2C` stands, and that gap is real and recorded. -/
+theorem norm_pvmBorelOp_le_of_real (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ}
+    (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C)
+    (hreal : ∀ t, (starRingEnd ℂ) (f t) = f t) :
+    ‖pvmBorelOp E f hm hb‖ ≤ C := by
+  have hC : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hb 0)
+  have hsa : IsSelfAdjoint (pvmBorelOp E f hm hb) :=
+    pvmBorelOp_isSelfAdjoint E f hm hb hreal
+  rw [ContinuousLinearMap.norm_eq_iSup_rayleighQuotient _ hsa.isSymmetric]
+  refine ciSup_le (fun x => ?_)
+  rcases eq_or_ne x 0 with rfl | hx
+  · simp only [ContinuousLinearMap.rayleighQuotient,
+      ContinuousLinearMap.reApplyInnerSelf_apply]
+    simpa using hC
+  · have hx0 : (0 : ℝ) < ‖x‖ ^ 2 := by positivity
+    have hdiag : @inner ℂ H _ ((pvmBorelOp E f hm hb) x) x
+        = (starRingEnd ℂ) (∫ t, f t ∂(scalarPVMMeasure E x)) := by
+      rw [← inner_conj_symm, inner_pvmBorelOp_self]
+    have hle : ‖(∫ t, f t ∂(scalarPVMMeasure E x))‖ ≤ C * ‖x‖ ^ 2 :=
+      norm_integral_scalarPVMMeasure_le E x hb
+    have hre : |RCLike.re (@inner ℂ H _ ((pvmBorelOp E f hm hb) x) x)| ≤ C * ‖x‖ ^ 2 := by
+      rw [hdiag]
+      calc |RCLike.re ((starRingEnd ℂ) (∫ t, f t ∂(scalarPVMMeasure E x)))|
+          = |RCLike.re (∫ t, f t ∂(scalarPVMMeasure E x))| := by simp
+        _ ≤ ‖(∫ t, f t ∂(scalarPVMMeasure E x))‖ := RCLike.abs_re_le_norm _
+        _ ≤ C * ‖x‖ ^ 2 := hle
+    simp only [ContinuousLinearMap.rayleighQuotient,
+      ContinuousLinearMap.reApplyInnerSelf_apply, abs_div, abs_sq]
+    rw [div_le_iff₀ hx0]
+    exact hre
+
+
+/-- `‖(∫ f dE) x‖ ≤ C‖x‖` for real `f` — the apply-level form, stated to match
+`norm_integralBounded_le` clause for clause. -/
+theorem norm_pvmBorelOp_apply_le_of_real (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    {C : ℝ} (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C)
+    (hreal : ∀ t, (starRingEnd ℂ) (f t) = f t) (x : H) :
+    ‖(pvmBorelOp E f hm hb) x‖ ≤ C * ‖x‖ :=
+  (pvmBorelOp E f hm hb).le_of_opNorm_le (norm_pvmBorelOp_le_of_real E f hm hb hreal) x
+
+/-- **Multiplicativity, when one factor is an indicator**:
+`(∫ f dE)(∫ 1_S dE) = ∫ (1_S f) dE`.
+
+`pvmBorelOp_proj_right` read multiplicatively, via `∫ 1_S dE = E(S)`. General
+multiplicativity is still open; this is the case a spectral consumer most often needs,
+because the other factor is usually a spectral projection rather than an arbitrary
+symbol. -/
+theorem pvmBorelOp_mul_indicator (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    {C C₁ : ℝ} (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C) {S : Set ℝ}
+    (hS : MeasurableSet S)
+    (hm1 : Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t))
+    (hb1 : ∀ t, ‖S.indicator (fun _ => (1 : ℂ)) t‖ ≤ C₁)
+    (hms : Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t * f t))
+    (hbs : ∀ t, ‖S.indicator (fun _ => (1 : ℂ)) t * f t‖ ≤ C)
+    (hmc : Measurable (fun t => Sᶜ.indicator (fun _ => (1 : ℂ)) t * f t))
+    (hbc : ∀ t, ‖Sᶜ.indicator (fun _ => (1 : ℂ)) t * f t‖ ≤ C)
+    (hmsum : Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t * f t
+        + Sᶜ.indicator (fun _ => (1 : ℂ)) t * f t))
+    (hbsum : ∀ t, ‖S.indicator (fun _ => (1 : ℂ)) t * f t
+        + Sᶜ.indicator (fun _ => (1 : ℂ)) t * f t‖ ≤ C) :
+    (pvmBorelOp E f hm hb).comp
+        (pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t) hm1 hb1)
+      = pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * f t) hms hbs := by
+  rw [pvmBorelOp_indicator E hS hm1 hb1]
+  exact pvmBorelOp_proj_right E f hm hb hS hms hbs hmc hbc hmsum hbsum
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -3338,5 +3435,8 @@ assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_proj_left
 assert_pure_kernel ProjectionValuedMeasure.proj_compl_mul
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_proj_right
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_commutes_proj
+assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_le_of_real
+assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_apply_le_of_real
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_mul_indicator
 end PhysProof
 -- ============================================================
