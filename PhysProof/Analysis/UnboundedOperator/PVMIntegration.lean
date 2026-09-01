@@ -2428,6 +2428,21 @@ theorem weighted_stepFun_L2_convergence_refuted
 assert_no_sorry weighted_stepFun_L2_convergence_refuted
 assert_not_axiom weighted_stepFun_L2_convergence_refuted uses weighted_stepFun_L2_convergence
 
+-- s902 (road-001 U3a, the non-degeneracy clause): the general-symbol additive
+-- skeleton of the off-diagonal functional calculus lives one module UP, in
+-- SpectralMeasure.lean, which is above this file and cannot name the axiom declared
+-- here. The road requires each migrated carrier to land with a pin on the retired
+-- axiom, so the pins live here, at the first point where both objects are in scope.
+-- They are what makes "the calculus does not need the refuted convergence" a build
+-- invariant rather than a claim about where the proof happens to be written.
+assert_not_axiom offDiagIntegral_add_right_of_bounded uses weighted_stepFun_L2_convergence
+assert_not_axiom offDiagIntegral_add_left_of_bounded uses weighted_stepFun_L2_convergence
+assert_not_axiom norm_offDiagIntegral_le uses weighted_stepFun_L2_convergence
+assert_not_axiom offDiagIntegral_I_smul_right uses weighted_stepFun_L2_convergence
+assert_not_axiom scalarPVMMeasure_hexagon uses weighted_stepFun_L2_convergence
+-- (the pins against the SECOND refuted axiom sit further down, after its own
+-- `private axiom` declaration, for the same scope reason)
+
 /-- **The general form is inconsistent, not merely false at one instance**
 (s801, closing the gap s800 left open).
 
@@ -6248,5 +6263,14 @@ assert_pure_kernel ProjectionValuedMeasure.norm_pvmIntegralOp_le
 assert_pure_kernel ProjectionValuedMeasure.pvmIntegralOp
 assert_pure_kernel ProjectionValuedMeasure.norm_pvmIntegralMap_le
 assert_pure_kernel ProjectionValuedMeasure.integralBoundedContinuous
+
+-- s902 (road-001 U3a): the same three pins against the SECOND refuted axiom. The
+-- off-diagonal additive skeleton is free of both.
+assert_not_axiom ProjectionValuedMeasure.offDiagIntegral_add_right_of_bounded
+  uses ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom
+assert_not_axiom ProjectionValuedMeasure.offDiagIntegral_add_left_of_bounded
+  uses ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom
+assert_not_axiom ProjectionValuedMeasure.norm_offDiagIntegral_le
+  uses ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom
 end PhysProof
 -- ============================================================

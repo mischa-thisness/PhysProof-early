@@ -130,6 +130,7 @@ import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 noncomputable section
 
@@ -1836,6 +1837,343 @@ theorem offDiagIntegral_sub_of_bounded (E : ProjectionValuedMeasure H) (f g : �
     (scalarPVMMeasure_integrable_of_bounded E _ hf_meas.aestronglyMeasurable hf_bdd)
     (scalarPVMMeasure_integrable_of_bounded E _ hg_meas.aestronglyMeasurable hg_bdd)
 
+/-! ### General-symbol sesquilinearity: the additive skeleton (road-001 U3a, s902)
+
+The section header above named the general-`f` lift of
+`offDiagIntegral_indicator_add_right`/`_add_left` "the genuinely hard analytic step",
+to be reached by "the Jordan–von Neumann argument / simple-function density". It is
+neither. There is a **third route**, and it is elementary.
+
+The obstruction was that `v ↦ ∫ f dμ_v` is *quadratic*, so its polarisation is not
+visibly additive. But additivity of the polarisation is equivalent to a single identity
+among the diagonal measures themselves — and, crucially, that identity has **all six
+terms on the correct side of the sign**, so it is an identity between two sums of
+*positive* measures:
+
+  `μ_{a+b+c} + μ_{a−c} + μ_{b−c} = μ_{a+b−c} + μ_{a+c} + μ_{b+c}`   (`scalarPVMMeasure_hexagon`)
+
+Positive measures are exactly what `Measure.ext` compares and what
+`integral_add_measure` integrates, so the identity lifts to the Bochner integral in one
+move (`integral_triple_of_measure_eq`) with no density argument, no Jordan–von Neumann
+polarisation theorem, and no approximation of any kind. The set-level content is a
+three-vector polarisation identity for squared norms
+(`norm_sq_polarization_add`), itself two applications of `norm_add_sq`/`norm_sub_sq`
+plus additivity of `⟪·,·⟫` in the left slot.
+
+Signed rearrangement is the whole trick: `∫ f dμ − ∫ f dν` is not an integral against
+anything, but `∫ f d(μ + ρ) = ∫ f d(ν + σ)` is a statement Mathlib can hear.
+
+What lands here is the **additive skeleton** of the general-symbol sesquilinear form:
+additivity in each slot, vanishing at `0`, oddness in each slot, `i`-homogeneity, and
+the norm bound `‖∫ f dμ_{x,y}‖ ≤ C (‖x‖² + ‖y‖²)`. What does **not** land is
+`ℝ`-homogeneity — the one place where a genuine limiting argument is still required
+(additivity gives `ℚ`-homogeneity; passing to `ℝ` needs continuity of `y ↦ ∫ f dμ_{x,y}`,
+for which the bound above is the input and `AddMonoidHom.toRealLinearMap` the exit).
+That is the next brick, and it is named honestly rather than assumed here.
+
+Charter Layer 1 (in-house spectral theory). -/
+
+omit [CompleteSpace H] in
+/-- **Three-vector polarisation identity for squared norms.**
+
+`‖u+v+w‖² + ‖u−w‖² + ‖v−w‖² = ‖u+v−w‖² + ‖u+w‖² + ‖v+w‖²`.
+
+Equivalently: the real polarisation `(p, q) ↦ (‖p+q‖² − ‖p−q‖²)/4 = Re ⟪p, q⟫` is
+additive in its first slot. Rearranged so that *every* term appears with a `+`, which
+is what makes the measure-level lift (`scalarPVMMeasure_hexagon`) an identity between
+sums of positive measures rather than a signed one. -/
+theorem norm_sq_polarization_add (u v w : H) :
+    ‖u + v + w‖ ^ 2 + ‖u - w‖ ^ 2 + ‖v - w‖ ^ 2
+      = ‖u + v - w‖ ^ 2 + ‖u + w‖ ^ 2 + ‖v + w‖ ^ 2 := by
+  have key : ∀ p q : H, ‖p + q‖ ^ 2 - ‖p - q‖ ^ 2 = 4 * RCLike.re (inner ℂ p q) := by
+    intro p q
+    rw [norm_add_sq (𝕜 := ℂ), norm_sub_sq (𝕜 := ℂ)]; ring
+  have h1 := key (u + v) w
+  have h2 := key u w
+  have h3 := key v w
+  have hlin : RCLike.re (inner ℂ (u + v) w)
+      = RCLike.re (inner ℂ u w) + RCLike.re (inner ℂ v w) := by
+    rw [inner_add_left]; simp
+  linarith
+
+/-- **The diagonal scalar spectral measure is even**: `μ_{−v} = μ_v`.
+
+Immediate from `μ_v(S) = ‖E(S)v‖²`. Small, but load-bearing: it is what lets the single
+hexagon identity serve *both* slots of the polarised form (`scalarPVMMeasure_shift_add`
+is `scalarPVMMeasure_hexagon` read through this evenness). -/
+theorem scalarPVMMeasure_neg (E : ProjectionValuedMeasure H) (v : H) :
+    scalarPVMMeasure E (-v) = scalarPVMMeasure E v := by
+  ext S hS
+  simp only [scalarPVMMeasure_apply E _ S hS, map_neg, norm_neg]
+
+/-- **The hexagon identity for the diagonal scalar spectral measures.**
+
+  `μ_{a+b+c} + μ_{a−c} + μ_{b−c} = μ_{a+b−c} + μ_{a+c} + μ_{b+c}`,
+
+an equality of **positive** measures, proved by `Measure.ext` from
+`norm_sq_polarization_add` applied to `E(S)a, E(S)b, E(S)c`.
+
+This is the whole additive content of general-symbol sesquilinearity, in the one form
+the Bochner integral can consume: both sides are sums of positive measures, so
+`integral_add_measure` splits them (`integral_triple_of_measure_eq`) and the signed
+polarisation identity falls out afterwards, in ℂ, where subtraction is free. -/
+theorem scalarPVMMeasure_hexagon (E : ProjectionValuedMeasure H) (a b c : H) :
+    scalarPVMMeasure E (a + b + c) + scalarPVMMeasure E (a - c)
+        + scalarPVMMeasure E (b - c)
+      = scalarPVMMeasure E (a + b - c) + scalarPVMMeasure E (a + c)
+        + scalarPVMMeasure E (b + c) := by
+  ext S hS
+  simp only [Measure.add_apply, scalarPVMMeasure_apply E _ S hS]
+  have hsq : ∀ z : H, ‖(E.proj S).toClm z‖ * ‖(E.proj S).toClm z‖
+      = ‖(E.proj S).toClm z‖ ^ 2 := fun z => (sq _).symm
+  simp only [hsq]
+  rw [← ENNReal.ofReal_add (by positivity) (by positivity),
+      ← ENNReal.ofReal_add (by positivity) (by positivity),
+      ← ENNReal.ofReal_add (by positivity) (by positivity),
+      ← ENNReal.ofReal_add (by positivity) (by positivity)]
+  congr 1
+  simp only [map_add, map_sub]
+  exact norm_sq_polarization_add ((E.proj S).toClm a) ((E.proj S).toClm b)
+    ((E.proj S).toClm c)
+
+/-- **The hexagon identity in the shifted-state form** the *right* slot needs:
+
+  `μ_{x+u+v} + μ_{x−u} + μ_{x−v} = μ_{x−u−v} + μ_{x+u} + μ_{x+v}`.
+
+Same theorem as `scalarPVMMeasure_hexagon`, read through the evenness
+`scalarPVMMeasure_neg` (which turns `μ_{u−x}` into `μ_{x−u}`) and commutativity. The
+two forms are the two slots of the sesquilinear form; that one lemma covers both is
+exactly the statement that `Re ⟪p, q⟫` is symmetric. -/
+theorem scalarPVMMeasure_shift_add (E : ProjectionValuedMeasure H) (x u v : H) :
+    scalarPVMMeasure E (x + u + v) + scalarPVMMeasure E (x - u)
+        + scalarPVMMeasure E (x - v)
+      = scalarPVMMeasure E (x - u - v) + scalarPVMMeasure E (x + u)
+        + scalarPVMMeasure E (x + v) := by
+  have h := scalarPVMMeasure_hexagon E u v x
+  have e1 : u + v + x = x + u + v := by abel
+  have e2 : u - x = -(x - u) := by abel
+  have e3 : v - x = -(x - v) := by abel
+  have e4 : u + v - x = -(x - u - v) := by abel
+  have e5 : u + x = x + u := by abel
+  have e6 : v + x = x + v := by abel
+  rw [e1, e2, e3, e4, e5, e6, scalarPVMMeasure_neg, scalarPVMMeasure_neg,
+      scalarPVMMeasure_neg] at h
+  exact h
+
+/-- **Integrate a positive-measure triple identity.**
+
+Given `μ_p + μ_q + μ_r = μ_{p'} + μ_{q'} + μ_{r'}` and a bounded measurable symbol,
+the six Bochner integrals satisfy the same identity. `integral_add_measure` is the only
+tool used; it applies precisely because the hypothesis is unsigned. -/
+private theorem integral_triple_of_measure_eq {f : ℝ → ℂ} {C : ℝ}
+    (E : ProjectionValuedMeasure H) (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C)
+    {p q r p' q' r' : H}
+    (hm : scalarPVMMeasure E p + scalarPVMMeasure E q + scalarPVMMeasure E r
+        = scalarPVMMeasure E p' + scalarPVMMeasure E q' + scalarPVMMeasure E r') :
+    (∫ t, f t ∂(scalarPVMMeasure E p)) + (∫ t, f t ∂(scalarPVMMeasure E q))
+        + (∫ t, f t ∂(scalarPVMMeasure E r))
+      = (∫ t, f t ∂(scalarPVMMeasure E p')) + (∫ t, f t ∂(scalarPVMMeasure E q'))
+        + (∫ t, f t ∂(scalarPVMMeasure E r')) := by
+  have I : ∀ v : H, Integrable f (scalarPVMMeasure E v) := fun v =>
+    scalarPVMMeasure_integrable_of_bounded E v hf_meas.aestronglyMeasurable hf_bdd
+  have three : ∀ μ ν ρ : Measure ℝ, Integrable f μ → Integrable f ν → Integrable f ρ →
+      (∫ t, f t ∂μ) + (∫ t, f t ∂ν) + (∫ t, f t ∂ρ) = ∫ t, f t ∂(μ + ν + ρ) := by
+    intro μ ν ρ h1 h2 h3
+    rw [integral_add_measure (h1.add_measure h2) h3, integral_add_measure h1 h2]
+  rw [three _ _ _ (I p) (I q) (I r), three _ _ _ (I p') (I q') (I r'), hm]
+
+/-- **Additivity in the right state, for a general bounded measurable symbol.**
+
+  `∫ f dμ_{x, y₁+y₂} = ∫ f dμ_{x, y₁} + ∫ f dμ_{x, y₂}`.
+
+The general-`f` lift of `offDiagIntegral_indicator_add_right`, and the first of the two
+results the module header called "the named next brick". The real block of the
+polarisation is `scalarPVMMeasure_shift_add` at `(x, y₁, y₂)`; the imaginary block is
+the *same lemma* at `(x, −i y₁, −i y₂)`, since `x + (−i y₁) + (−i y₂) = x − i(y₁+y₂)`
+carries the four `±i` states onto the four `±` ones. Charter Layer 1. -/
+theorem offDiagIntegral_add_right_of_bounded (E : ProjectionValuedMeasure H)
+    (x y₁ y₂ : H) {f : ℝ → ℂ} {C : ℝ}
+    (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    offDiagIntegral E f x (y₁ + y₂)
+      = offDiagIntegral E f x y₁ + offDiagIntegral E f x y₂ := by
+  have hre := integral_triple_of_measure_eq E hf_meas hf_bdd
+    (scalarPVMMeasure_shift_add E x y₁ y₂)
+  have him := integral_triple_of_measure_eq E hf_meas hf_bdd
+    (scalarPVMMeasure_shift_add E x (-(Complex.I • y₁)) (-(Complex.I • y₂)))
+  have a1 : x + y₁ + y₂ = x + (y₁ + y₂) := by abel
+  have a2 : x - y₁ - y₂ = x - (y₁ + y₂) := by abel
+  have b1 : x + -(Complex.I • y₁) + -(Complex.I • y₂) = x - Complex.I • (y₁ + y₂) := by
+    rw [smul_add]; abel
+  have b2 : x - -(Complex.I • y₁) = x + Complex.I • y₁ := by abel
+  have b3 : x - -(Complex.I • y₂) = x + Complex.I • y₂ := by abel
+  have b4 : x - -(Complex.I • y₁) - -(Complex.I • y₂) = x + Complex.I • (y₁ + y₂) := by
+    rw [smul_add]; abel
+  have b5 : x + -(Complex.I • y₁) = x - Complex.I • y₁ := by abel
+  have b6 : x + -(Complex.I • y₂) = x - Complex.I • y₂ := by abel
+  rw [a1, a2] at hre
+  rw [b1, b4, b2, b3, b5, b6] at him
+  simp only [offDiagIntegral]
+  linear_combination hre / 4 + Complex.I * him / 4
+
+/-- **Additivity in the left state, for a general bounded measurable symbol.**
+
+  `∫ f dμ_{x₁+x₂, y} = ∫ f dμ_{x₁, y} + ∫ f dμ_{x₂, y}`.
+
+The general-`f` lift of `offDiagIntegral_indicator_add_left`, and the companion of
+`offDiagIntegral_add_right_of_bounded` — this one uses `scalarPVMMeasure_hexagon`
+in its native `(a, b, c)` shape, at `c = y` and `c = −i y`. Charter Layer 1. -/
+theorem offDiagIntegral_add_left_of_bounded (E : ProjectionValuedMeasure H)
+    (x₁ x₂ y : H) {f : ℝ → ℂ} {C : ℝ}
+    (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    offDiagIntegral E f (x₁ + x₂) y
+      = offDiagIntegral E f x₁ y + offDiagIntegral E f x₂ y := by
+  have hre := integral_triple_of_measure_eq E hf_meas hf_bdd
+    (scalarPVMMeasure_hexagon E x₁ x₂ y)
+  have him := integral_triple_of_measure_eq E hf_meas hf_bdd
+    (scalarPVMMeasure_hexagon E x₁ x₂ (-(Complex.I • y)))
+  have c1 : x₁ + x₂ + -(Complex.I • y) = x₁ + x₂ - Complex.I • y := by abel
+  have c4 : x₁ + x₂ - -(Complex.I • y) = x₁ + x₂ + Complex.I • y := by abel
+  have c2 : x₁ - -(Complex.I • y) = x₁ + Complex.I • y := by abel
+  have c3 : x₂ - -(Complex.I • y) = x₂ + Complex.I • y := by abel
+  have c5 : x₁ + -(Complex.I • y) = x₁ - Complex.I • y := by abel
+  have c6 : x₂ + -(Complex.I • y) = x₂ - Complex.I • y := by abel
+  rw [c1, c4, c2, c3, c5, c6] at him
+  simp only [offDiagIntegral]
+  linear_combination hre / 4 + Complex.I * him / 4
+
+/-- The off-diagonal integral vanishes when the right state is `0` — for *any* symbol,
+integrable or not, since all four shifted states collapse to `x`. -/
+theorem offDiagIntegral_zero_right (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (x : H) :
+    offDiagIntegral E f x 0 = 0 := by
+  simp only [offDiagIntegral, add_zero, sub_zero, smul_zero]
+  ring
+
+/-- The off-diagonal integral vanishes when the left state is `0` — again for any
+symbol; here the four states collapse in pairs `±v`, closed by `scalarPVMMeasure_neg`. -/
+theorem offDiagIntegral_zero_left (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (y : H) :
+    offDiagIntegral E f 0 y = 0 := by
+  simp only [offDiagIntegral, zero_add, zero_sub, scalarPVMMeasure_neg]
+  ring
+
+/-- **Oddness in the right state**, for *any* symbol: negating `y` permutes the four
+shifted states `x ± y`, `x ∓ i y` in exactly the pattern that negates the polarisation.
+No integrability hypothesis — this is an algebraic identity of the definition. -/
+theorem offDiagIntegral_neg_right (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (x y : H) :
+    offDiagIntegral E f x (-y) = -offDiagIntegral E f x y := by
+  have h1 : x + -y = x - y := by abel
+  have h2 : x - -y = x + y := by abel
+  have h3 : x - Complex.I • -y = x + Complex.I • y := by rw [smul_neg]; abel
+  have h4 : x + Complex.I • -y = x - Complex.I • y := by rw [smul_neg]; abel
+  simp only [offDiagIntegral, h1, h2, h3, h4]
+  ring
+
+/-- **Oddness in the left state**, for any symbol. Same permutation as
+`offDiagIntegral_neg_right`, reached through the evenness `scalarPVMMeasure_neg`. -/
+theorem offDiagIntegral_neg_left (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (x y : H) :
+    offDiagIntegral E f (-x) y = -offDiagIntegral E f x y := by
+  have h1 : -x + y = -(x - y) := by abel
+  have h2 : -x - y = -(x + y) := by abel
+  have h3 : -x - Complex.I • y = -(x + Complex.I • y) := by abel
+  have h4 : -x + Complex.I • y = -(x - Complex.I • y) := by abel
+  simp only [offDiagIntegral, h1, h2, h3, h4, scalarPVMMeasure_neg]
+  ring
+
+/-- **`i`-homogeneity in the right state**, for *any* symbol.
+
+`∫ f dμ_{x, i y} = i · ∫ f dμ_{x, y}`. Free of hypotheses, and the reason the remaining
+homogeneity question is only about **real** scalars: `i • (i • y) = −y` rotates the
+imaginary block of the polarisation onto the real block and back, so the identity is
+pure `ℂ`-arithmetic on the four integrals once `Complex.I_sq` is supplied. -/
+theorem offDiagIntegral_I_smul_right (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (x y : H) :
+    offDiagIntegral E f x (Complex.I • y) = Complex.I * offDiagIntegral E f x y := by
+  have h1 : x - Complex.I • (Complex.I • y) = x + y := by
+    rw [smul_smul, Complex.I_mul_I, neg_one_smul]; abel
+  have h2 : x + Complex.I • (Complex.I • y) = x - y := by
+    rw [smul_smul, Complex.I_mul_I, neg_one_smul]; abel
+  simp only [offDiagIntegral, h1, h2]
+  linear_combination (((∫ t, f t ∂(scalarPVMMeasure E (x + Complex.I • y)))
+      - (∫ t, f t ∂(scalarPVMMeasure E (x - Complex.I • y)))) / 4) * Complex.I_sq
+
+/-- The total mass of `μ_v` as a real number: `μ_v(ℝ) = ‖v‖²`. -/
+theorem scalarPVMMeasure_real_univ (E : ProjectionValuedMeasure H) (v : H) :
+    (scalarPVMMeasure E v).real Set.univ = ‖v‖ ^ 2 := by
+  rw [MeasureTheory.measureReal_def, scalarPVMMeasure_univ,
+      ENNReal.toReal_ofReal (mul_self_nonneg _)]
+  ring
+
+/-- **Each diagonal integral is bounded by `C‖v‖²`** for a symbol bounded by `C`,
+because `μ_v` is a finite measure of total mass `‖v‖²`. -/
+theorem norm_integral_scalarPVMMeasure_le (E : ProjectionValuedMeasure H) (v : H)
+    {f : ℝ → ℂ} {C : ℝ} (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    ‖∫ t, f t ∂(scalarPVMMeasure E v)‖ ≤ C * ‖v‖ ^ 2 := by
+  have := MeasureTheory.norm_integral_le_of_norm_le_const
+    (μ := scalarPVMMeasure E v) (f := f) (C := C) (Filter.Eventually.of_forall hf_bdd)
+  rwa [scalarPVMMeasure_real_univ] at this
+
+/-- **The bound on the off-diagonal integral**: `‖∫ f dμ_{x,y}‖ ≤ C (‖x‖² + ‖y‖²)`.
+
+The four shifted states have total squared norm `4(‖x‖² + ‖y‖²)` by the parallelogram
+law applied twice (once to `x, y` and once to `x, i y`, using `‖i • y‖ = ‖y‖`), so the
+quarter-sum of the four `C‖·‖²` bounds is exactly `C(‖x‖² + ‖y‖²)`.
+
+This is a *quadratic* bound, not the sesquilinear `C‖x‖‖y‖` — and deliberately so: the
+sesquilinear form is only known additive at this point, and `C‖x‖‖y‖` follows from this
+bound by the `t ↦ (t x, y/t)` optimisation **once** homogeneity is available. Stating
+the weaker true thing is the point; it is also precisely the input the continuity step
+of the ℝ-homogeneity brick consumes. -/
+theorem norm_offDiagIntegral_le (E : ProjectionValuedMeasure H) (x y : H)
+    {f : ℝ → ℂ} {C : ℝ} (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    ‖offDiagIntegral E f x y‖ ≤ C * (‖x‖ ^ 2 + ‖y‖ ^ 2) := by
+  have hIy : ‖Complex.I • y‖ = ‖y‖ := by
+    rw [norm_smul, Complex.norm_I, one_mul]
+  have hb := fun v : H => norm_integral_scalarPVMMeasure_le E v hf_bdd
+  have hpar1 := parallelogram_law_with_norm ℂ x y
+  have hpar2 := parallelogram_law_with_norm ℂ x (Complex.I • y)
+  rw [hIy] at hpar2
+  set A := ∫ t, f t ∂(scalarPVMMeasure E (x + y))
+  set B := ∫ t, f t ∂(scalarPVMMeasure E (x - y))
+  set D := ∫ t, f t ∂(scalarPVMMeasure E (x - Complex.I • y))
+  set F := ∫ t, f t ∂(scalarPVMMeasure E (x + Complex.I • y))
+  have hstep : ‖(A - B + (D - F) * Complex.I) / 4‖
+      ≤ (‖A‖ + ‖B‖ + ‖D‖ + ‖F‖) / 4 := by
+    rw [norm_div]
+    have h4 : ‖(4 : ℂ)‖ = 4 := by norm_num
+    rw [h4]
+    gcongr
+    calc ‖A - B + (D - F) * Complex.I‖
+        ≤ ‖A - B‖ + ‖(D - F) * Complex.I‖ := norm_add_le _ _
+      _ ≤ (‖A‖ + ‖B‖) + (‖D‖ + ‖F‖) := by
+          gcongr
+          · exact norm_sub_le _ _
+          · rw [norm_mul, Complex.norm_I, mul_one]; exact norm_sub_le _ _
+      _ = ‖A‖ + ‖B‖ + ‖D‖ + ‖F‖ := by ring
+  refine le_trans (le_trans (le_of_eq (by rw [offDiagIntegral])) hstep) ?_
+  have e1 : C * ‖x + y‖ ^ 2 + C * ‖x - y‖ ^ 2 = C * (2 * (‖x‖ ^ 2 + ‖y‖ ^ 2)) := by
+    rw [← mul_add, hpar1]
+  have e2 : C * ‖x + Complex.I • y‖ ^ 2 + C * ‖x - Complex.I • y‖ ^ 2
+      = C * (2 * (‖x‖ ^ 2 + ‖y‖ ^ 2)) := by
+    rw [← mul_add, hpar2]
+  linarith [hb (x + y), hb (x - y), hb (x - Complex.I • y), hb (x + Complex.I • y)]
+
+/-- **Consistency of the general-symbol additivity with the grounded one.**
+
+At an indicator the new `offDiagIntegral_add_right_of_bounded` must agree with the
+already-landed `offDiagIntegral_indicator_add_right`, which was proved by an entirely
+different route (through the keystone and `inner_add_right`, never touching the
+diagonal measures). That they agree is a genuine cross-check on the hexagon: the two
+proofs share no lemma below `scalarPVMMeasure_polarization`. -/
+theorem offDiagIntegral_add_right_indicator_agrees (E : ProjectionValuedMeasure H)
+    (x y₁ y₂ : H) {S : Set ℝ} (hS : MeasurableSet S) :
+    offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) x (y₁ + y₂)
+      = offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) x y₁
+        + offDiagIntegral E (fun t => S.indicator (fun _ => (1 : ℂ)) t) x y₂ := by
+  refine offDiagIntegral_add_right_of_bounded E x y₁ y₂ (C := 1)
+    ((measurable_const.indicator hS)) (fun t => ?_)
+  by_cases h : t ∈ S <;> simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -2022,5 +2360,31 @@ assert_no_sorry ProjectionValuedMeasure.diagMass_empty
 assert_no_sorry ProjectionValuedMeasure.diagMass_univ
 assert_no_sorry ProjectionValuedMeasure.diagMass_nonneg
 assert_no_sorry ProjectionValuedMeasure.diagMass_tendsto_of_disjoint
+
+-- s902 (road-001 U3a): the general-symbol additive skeleton. `assert_no_sorry` is
+-- not the interesting guard here -- `assert_pure_kernel` is. The whole point of this
+-- block is that the off-diagonal functional calculus can be built WITHOUT
+-- `weighted_stepFun_L2_convergence`, the axiom `integralBounded` carries and that
+-- `stepApprox_convergence_refuted` (s900) showed to be false. If any of these ever
+-- starts resting on a project axiom, the build says so here rather than in a docstring.
+-- (The named `assert_not_axiom` pins the road's non-degeneracy clause asks for live
+-- DOWNSTREAM, in PVMIntegration.lean, because that is where the refuted axiom is
+-- declared -- this module is above it and cannot name it. `assert_pure_kernel` is the
+-- stronger statement in any case: it excludes every project axiom, not one.)
+assert_pure_kernel ProjectionValuedMeasure.norm_sq_polarization_add
+assert_pure_kernel ProjectionValuedMeasure.scalarPVMMeasure_neg
+assert_pure_kernel ProjectionValuedMeasure.scalarPVMMeasure_hexagon
+assert_pure_kernel ProjectionValuedMeasure.scalarPVMMeasure_shift_add
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_add_right_of_bounded
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_add_left_of_bounded
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_zero_right
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_zero_left
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_neg_right
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_neg_left
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_I_smul_right
+assert_pure_kernel ProjectionValuedMeasure.scalarPVMMeasure_real_univ
+assert_pure_kernel ProjectionValuedMeasure.norm_integral_scalarPVMMeasure_le
+assert_pure_kernel ProjectionValuedMeasure.norm_offDiagIntegral_le
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_add_right_indicator_agrees
 end PhysProof
 -- ============================================================
