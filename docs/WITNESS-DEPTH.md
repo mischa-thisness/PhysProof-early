@@ -93,6 +93,27 @@ declared-vs-intended distinction explicit. The general `_unconditional`
 companion mechanism below remains the convention for capstones that *are*
 still axiom-discharged or sorry-bearing.
 
+## A companion can be honest in form and warrant-empty in fact (s901)
+
+Witness depth is about the *values* a capstone is proved over. There is a
+second gap on the same axis, measured in session 901, and it is about the
+*types* its hypotheses carry.
+
+A `Prop`-valued definition used as a hypothesis binder injects its own axiom
+closure into every theorem quantifying over it, so no proof-level repair can
+remove it (s815–s817). `SpectralMeasure.Represents` and `PVMRepresents` carry
+both kernel-refuted PVM axioms, and three `_unconditional` companions quantify
+over them (`stones_theorem_forward_unconditional`,
+`spectralGenerator_extends_unconditional`,
+`spectralGenerator_restriction_unconditional`). Each is honest by the
+companion convention's own criterion — s797 removed the conditional hypothesis
+it was written to discharge — and each is warrant-empty anyway.
+
+So "has an `_unconditional` companion" and "the companion's warrant is real"
+are different claims, and only the second is checked, by `make warrant-empty`.
+`make conditional-form` and `make axiom-discharge` cannot see this: nothing
+about the *form* is wrong. Full note in `docs/PROOF-PATTERNS.md` § Pattern 7.
+
 ## Policy for future capstones
 
 When a capstone claim admits a rich-witness vs. stub-witness distinction:

@@ -110,6 +110,38 @@ This pattern is the project's primary defence against "headline done
 count" inflation. Run `make conditional-form` and `make axiom-discharge`
 to find capstones missing companions.
 
+### The blind spot: a warrant-empty hypothesis TYPE (measured s901)
+
+The convention removes a smuggled hypothesis **value** (the conclusion taken
+as input) or a smuggled axiom in the proof **body**. It says nothing about a
+hypothesis whose *type* carries a refuted axiom in its closure — and a
+`Prop`-valued definition used as a binder injects its own closure into every
+theorem quantifying over it, so **no proof-level repair can remove it**
+(the s815–s817 hypothesis-type finding, `docs/AUDIT-PROTOCOL.md` § Manual
+audit dimensions).
+
+Measured instance. `SpectralMeasure.Represents` and `PVMRepresents` are
+predicates whose own `#print axioms` lists *both* kernel-refuted PVM axioms
+(`weighted_stepFun_L2_convergence`, `integralBounded_indicatorBdd_tendsto_axiom`).
+Three `_unconditional` companions quantify over them:
+
+- `stones_theorem_forward_unconditional`
+- `spectralGenerator_extends_unconditional`
+- `spectralGenerator_restriction_unconditional`
+
+All three are honest **by this convention's own criterion** — s797 removed the
+conditional hypothesis each was written to discharge — and all three are
+warrant-empty regardless, because the binder is. `make warrant-empty` sees
+them; `make conditional-form` and `make axiom-discharge` cannot, because
+nothing about their *form* is wrong.
+
+**How to apply.** When adding a companion, run `collectAxioms` on the
+*hypothesis types*, not only on the theorem. A companion over a contaminated
+predicate is not an honest companion; it is the same claim with the
+contamination moved from the body to the binder, where the form-detectors do
+not look. The repair is a predicate migration (road-001 U4), never a
+re-proof.
+
 ---
 
 ## Encoding hazards — ℂ and Matrix arithmetic
