@@ -2835,6 +2835,252 @@ theorem pvmBorelOp_const_smul (E : ProjectionValuedMeasure H) (c : ℂ) (f : ℝ
   rw [inner_pvmBorelOp, ContinuousLinearMap.smul_apply, inner_smul_right,
       inner_pvmBorelOp, offDiagIntegral_smul, smul_eq_mul]
 
+/-! ### The calculus and the spectral projections (road-001 U3a, s902)
+
+Multiplicativity in general — `∫ fg dE = (∫ f dE)(∫ g dE)` — is not proved in this
+module, and the previous section says so. The *projection* case is, and it is the case
+the physics uses.
+
+The route is worth recording because it is not the obvious one. A diagonal identity is
+cheap here (`offDiagIntegral_self` turns `⟪x, T x⟫` into an honest integral against
+`μ_x`), and over `ℂ` a diagonal identity is *enough*: `inner_map_self_eq_zero` lifts
+`⟪D x, x⟫ = 0` to `D = 0` with no symmetry hypothesis. So the problem is to find a form
+of the statement with the same vector in both slots — which `E(S) T E(S)` has and
+`E(S) T` does not. Prove the sandwich, then peel a projection off it using
+`E(S)E(Sᶜ) = 0`.
+
+`scalarPVMMeasure_proj` is the small fact that makes the sandwich collapse: projecting
+the *state* restricts the *measure*, `μ_{E(S)x} = μ_x|_S`. Charter Layer 1. -/
+
+/-- **The scalar measure of a projected state is the restricted measure**:
+`μ_{E(S)x} = μ_x|_S`.
+
+`μ_{E(S)x}(T) = ‖E(T)E(S)x‖² = ‖E(S∩T)x‖² = μ_x(T ∩ S)`, which is exactly
+`Measure.restrict`. One `Measure.ext` and the multiplicativity of `E` on sets. -/
+theorem scalarPVMMeasure_proj (E : ProjectionValuedMeasure H) {S : Set ℝ}
+    (hS : MeasurableSet S) (x : H) :
+    scalarPVMMeasure E ((E.proj S).toClm x) = (scalarPVMMeasure E x).restrict S := by
+  ext T hT
+  rw [Measure.restrict_apply hT, scalarPVMMeasure_apply E _ T hT,
+      scalarPVMMeasure_apply E x (T ∩ S) (hT.inter hS)]
+  have hcomp : (E.proj T).toClm ((E.proj S).toClm x) = (E.proj (T ∩ S)).toClm x := by
+    rw [E.proj_inter]; rfl
+  rw [hcomp]
+
+/-- `1_S · g = S.indicator g`, so the multiplicative form the consumers want and the
+indicator form the integral wants are the same function. -/
+theorem indicator_mul_eq (S : Set ℝ) (g : ℝ → ℂ) :
+    (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) = S.indicator g := by
+  funext t
+  by_cases h : t ∈ S <;> simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+
+/-- **`E(S) (∫ g dE) E(S) = ∫ (1_S g) dE`.**
+
+The first multiplicative law of the constructed calculus, and it costs one diagonal
+computation. On the diagonal,
+`⟪x, E(S) (∫ g dE) E(S) x⟫ = ⟪E(S)x, (∫ g dE) E(S)x⟫ = ∫ g dμ_{E(S)x}` by
+`offDiagIntegral_self` — the projections have moved *into the state*, where
+`scalarPVMMeasure_proj` turns them into a restriction and `integral_indicator` into an
+indicator. Over `ℂ`, `inner_map_self_eq_zero` lifts a diagonal identity to an operator
+identity with no symmetry hypothesis, so the diagonal is all that is needed.
+
+Sandwiching is what makes this cheap: `E(S) T E(S)` is diagonal-friendly in a way that
+`E(S) T` is not, because only the sandwich puts the same vector in both slots. -/
+theorem pvmBorelOp_proj_sandwich (E : ProjectionValuedMeasure H) (g : ℝ → ℂ) {C : ℝ}
+    (hm : Measurable g) (hb : ∀ t, ‖g t‖ ≤ C) {S : Set ℝ} (hS : MeasurableSet S)
+    (hms : Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t))
+    (hbs : ∀ t, ‖S.indicator (fun _ => (1 : ℂ)) t * g t‖ ≤ C) :
+    ((E.proj S).toClm).comp ((pvmBorelOp E g hm hb).comp ((E.proj S).toClm))
+      = pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) hms hbs := by
+  set A : H →L[ℂ] H :=
+    ((E.proj S).toClm).comp ((pvmBorelOp E g hm hb).comp ((E.proj S).toClm)) with hA
+  set B : H →L[ℂ] H :=
+    pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) hms hbs with hB
+  have hzero : ∀ x : H, @inner ℂ H _ ((A - B) x) x = 0 := by
+    intro x
+    have hAx : @inner ℂ H _ (A x) x
+        = (starRingEnd ℂ) (∫ t, S.indicator g t ∂(scalarPVMMeasure E x)) := by
+      have h1 : @inner ℂ H _ (A x) x
+          = @inner ℂ H _ ((pvmBorelOp E g hm hb) ((E.proj S).toClm x)) ((E.proj S).toClm x) := by
+        rw [hA]
+        simp only [ContinuousLinearMap.coe_comp', Function.comp_apply]
+        rw [(E.proj S).self_adjoint]
+      rw [h1, ← inner_conj_symm, inner_pvmBorelOp_self,
+          scalarPVMMeasure_proj E hS x, ← integral_indicator hS]
+    have hBx : @inner ℂ H _ (B x) x
+        = (starRingEnd ℂ) (∫ t, S.indicator g t ∂(scalarPVMMeasure E x)) := by
+      rw [hB, ← inner_conj_symm, inner_pvmBorelOp_self, indicator_mul_eq]
+    rw [ContinuousLinearMap.sub_apply, inner_sub_left, hAx, hBx, sub_self]
+  have hlin := (inner_map_self_eq_zero ((A - B).toLinearMap)).mp hzero
+  have hv : ∀ v : H, (A - B) v = 0 := fun v => LinearMap.ext_iff.mp hlin v
+  ext v
+  have hvv := hv v
+  rw [ContinuousLinearMap.sub_apply, sub_eq_zero] at hvv
+  exact hvv
+
+/-- `E(S) E(Sᶜ) = 0`. -/
+theorem proj_mul_compl (E : ProjectionValuedMeasure H) (S : Set ℝ) (v : H) :
+    (E.proj S).toClm ((E.proj Sᶜ).toClm v) = 0 := by
+  have h := E.proj_inter S Sᶜ
+  rw [Set.inter_compl_self, E.proj_empty] at h
+  have := congrArg (fun T : H →L[ℂ] H => T v) h
+  simp only [ContinuousLinearMap.coe_comp', Function.comp_apply] at this
+  rw [← this]
+  simp [OrthogonalProjection.zero]
+
+/-- `E(S) E(S) = E(S)`. -/
+theorem proj_idem (E : ProjectionValuedMeasure H) (S : Set ℝ) (v : H) :
+    (E.proj S).toClm ((E.proj S).toClm v) = (E.proj S).toClm v := by
+  have h := E.proj_inter S S
+  rw [Set.inter_self] at h
+  have := congrArg (fun T : H →L[ℂ] H => T v) h
+  simp only [ContinuousLinearMap.coe_comp', Function.comp_apply] at this
+  exact this.symm
+
+/-- Equal symbols give equal operators; the boundedness and measurability witnesses are
+`Prop`s and so are irrelevant. Needed because those witnesses' *types* depend on the
+symbol, which blocks a plain `rw`. -/
+theorem pvmBorelOp_congr (E : ProjectionValuedMeasure H) {f₁ f₂ : ℝ → ℂ} (h : f₁ = f₂)
+    {C : ℝ} (m₁ : Measurable f₁) (b₁ : ∀ t, ‖f₁ t‖ ≤ C)
+    (m₂ : Measurable f₂) (b₂ : ∀ t, ‖f₂ t‖ ≤ C) :
+    pvmBorelOp E f₁ m₁ b₁ = pvmBorelOp E f₂ m₂ b₂ := by
+  subst h; rfl
+
+/-- **`E(S) (∫ g dE) = ∫ (1_S g) dE`** — the sandwich with one projection removed.
+
+Split `g = 1_S g + 1_{Sᶜ} g`, so `∫ g dE = A + B` with `A = E(S) T E(S)` and
+`B = E(Sᶜ) T E(Sᶜ)` the two sandwiches. Then `E(S) A = A` by idempotence and
+`E(S) B = 0` because `E(S) E(Sᶜ) = 0`, and the claim is `E(S)(A + B) = A`.
+
+No orthogonal-complement argument is needed: the two sandwiches already carry their
+projections on the outside, which is what makes them annihilate or absorb on contact. -/
+theorem pvmBorelOp_proj_left (E : ProjectionValuedMeasure H) (g : ℝ → ℂ) {C : ℝ}
+    (hm : Measurable g) (hb : ∀ t, ‖g t‖ ≤ C) {S : Set ℝ} (hS : MeasurableSet S)
+    (hms : Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t))
+    (hbs : ∀ t, ‖S.indicator (fun _ => (1 : ℂ)) t * g t‖ ≤ C)
+    (hmc : Measurable (fun t => Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t))
+    (hbc : ∀ t, ‖Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t‖ ≤ C)
+    (hmsum : Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t
+        + Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t))
+    (hbsum : ∀ t, ‖S.indicator (fun _ => (1 : ℂ)) t * g t
+        + Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t‖ ≤ C) :
+    ((E.proj S).toClm).comp (pvmBorelOp E g hm hb)
+      = pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) hms hbs := by
+  have hsplit : (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t
+      + Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t) = g := by
+    funext t
+    by_cases h : t ∈ S <;>
+      simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+  have hsS := pvmBorelOp_proj_sandwich E g hm hb hS hms hbs
+  have hsC := pvmBorelOp_proj_sandwich E g hm hb hS.compl hmc hbc
+  have hTsum : pvmBorelOp E g hm hb
+      = pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) hms hbs
+        + pvmBorelOp E (fun t => Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t) hmc hbc := by
+    rw [pvmBorelOp_congr E hsplit.symm hm hb hmsum hbsum]
+    exact pvmBorelOp_add E _ _ hms hbs hmc hbc hmsum hbsum
+  ext x
+  have hAx : pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) hms hbs x
+      = (E.proj S).toClm ((pvmBorelOp E g hm hb) ((E.proj S).toClm x)) := by
+    conv_lhs => rw [← hsS]
+    rfl
+  have hBx : pvmBorelOp E (fun t => Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t) hmc hbc x
+      = (E.proj Sᶜ).toClm ((pvmBorelOp E g hm hb) ((E.proj Sᶜ).toClm x)) := by
+    conv_lhs => rw [← hsC]
+    rfl
+  have hPA : (E.proj S).toClm
+      (pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) hms hbs x)
+      = pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) hms hbs x := by
+    rw [hAx, proj_idem]
+  have hPB : (E.proj S).toClm
+      (pvmBorelOp E (fun t => Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t) hmc hbc x) = 0 := by
+    rw [hBx, proj_mul_compl]
+  simp only [ContinuousLinearMap.coe_comp', Function.comp_apply]
+  rw [hTsum]
+  simp only [ContinuousLinearMap.add_apply, map_add, hPA, hPB, add_zero]
+
+
+/-- `E(Sᶜ) E(S) = 0`, the other order. -/
+theorem proj_compl_mul (E : ProjectionValuedMeasure H) (S : Set ℝ) (v : H) :
+    (E.proj Sᶜ).toClm ((E.proj S).toClm v) = 0 := by
+  have h := E.proj_inter Sᶜ S
+  rw [Set.compl_inter_self, E.proj_empty] at h
+  have hv := congrArg (fun T : H →L[ℂ] H => T v) h
+  simp only [ContinuousLinearMap.coe_comp', Function.comp_apply] at hv
+  rw [← hv]
+  simp [OrthogonalProjection.zero]
+
+/-- **`(∫ g dE) E(S) = ∫ (1_S g) dE`** — the mirror, by the same two-sandwich argument
+applied on the other side. -/
+theorem pvmBorelOp_proj_right (E : ProjectionValuedMeasure H) (g : ℝ → ℂ) {C : ℝ}
+    (hm : Measurable g) (hb : ∀ t, ‖g t‖ ≤ C) {S : Set ℝ} (hS : MeasurableSet S)
+    (hms : Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t))
+    (hbs : ∀ t, ‖S.indicator (fun _ => (1 : ℂ)) t * g t‖ ≤ C)
+    (hmc : Measurable (fun t => Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t))
+    (hbc : ∀ t, ‖Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t‖ ≤ C)
+    (hmsum : Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t
+        + Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t))
+    (hbsum : ∀ t, ‖S.indicator (fun _ => (1 : ℂ)) t * g t
+        + Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t‖ ≤ C) :
+    (pvmBorelOp E g hm hb).comp ((E.proj S).toClm)
+      = pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) hms hbs := by
+  have hsplit : (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t
+      + Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t) = g := by
+    funext t
+    by_cases h : t ∈ S <;>
+      simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+  have hsS := pvmBorelOp_proj_sandwich E g hm hb hS hms hbs
+  have hsC := pvmBorelOp_proj_sandwich E g hm hb hS.compl hmc hbc
+  have hTsum : pvmBorelOp E g hm hb
+      = pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) hms hbs
+        + pvmBorelOp E (fun t => Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t) hmc hbc := by
+    rw [pvmBorelOp_congr E hsplit.symm hm hb hmsum hbsum]
+    exact pvmBorelOp_add E _ _ hms hbs hmc hbc hmsum hbsum
+  ext x
+  have hAP : pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) hms hbs
+        ((E.proj S).toClm x)
+      = pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) hms hbs x := by
+    have h1 : ∀ v : H,
+        pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) hms hbs v
+          = (E.proj S).toClm ((pvmBorelOp E g hm hb) ((E.proj S).toClm v)) := by
+      intro v
+      conv_lhs => rw [← hsS]
+      rfl
+    rw [h1, h1 x, proj_idem]
+  have hBP : pvmBorelOp E (fun t => Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t) hmc hbc
+      ((E.proj S).toClm x) = 0 := by
+    have h2 : ∀ v : H,
+        pvmBorelOp E (fun t => Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t) hmc hbc v
+          = (E.proj Sᶜ).toClm ((pvmBorelOp E g hm hb) ((E.proj Sᶜ).toClm v)) := by
+      intro v
+      conv_lhs => rw [← hsC]
+      rfl
+    rw [h2, proj_compl_mul]
+    simp
+  simp only [ContinuousLinearMap.coe_comp', Function.comp_apply]
+  rw [hTsum]
+  simp only [ContinuousLinearMap.add_apply, hAP, hBP, add_zero]
+
+/-- **The calculus commutes with every spectral projection**:
+`E(S) (∫ g dE) = (∫ g dE) E(S)`.
+
+Both sides equal `∫ (1_S g) dE`. This is the property the mass-gap arguments use: a
+statement like "`E((0,Δ)) = 0` forces the operator to vanish on that band" is a
+commutation statement, and it now holds for the axiom-free calculus. -/
+theorem pvmBorelOp_commutes_proj (E : ProjectionValuedMeasure H) (g : ℝ → ℂ) {C : ℝ}
+    (hm : Measurable g) (hb : ∀ t, ‖g t‖ ≤ C) {S : Set ℝ} (hS : MeasurableSet S)
+    (hms : Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t))
+    (hbs : ∀ t, ‖S.indicator (fun _ => (1 : ℂ)) t * g t‖ ≤ C)
+    (hmc : Measurable (fun t => Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t))
+    (hbc : ∀ t, ‖Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t‖ ≤ C)
+    (hmsum : Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t
+        + Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t))
+    (hbsum : ∀ t, ‖S.indicator (fun _ => (1 : ℂ)) t * g t
+        + Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t‖ ≤ C) :
+    ((E.proj S).toClm).comp (pvmBorelOp E g hm hb)
+      = (pvmBorelOp E g hm hb).comp ((E.proj S).toClm) := by
+  rw [pvmBorelOp_proj_left E g hm hb hS hms hbs hmc hbc hmsum hbsum,
+      pvmBorelOp_proj_right E g hm hb hS hms hbs hmc hbc hmsum hbsum]
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -3082,5 +3328,15 @@ assert_pure_kernel ProjectionValuedMeasure.inner_pvmBorelOp_self_ofReal
 assert_pure_kernel ProjectionValuedMeasure.inner_pvmBorelOp_self_nonneg
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_add
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_const_smul
+assert_pure_kernel ProjectionValuedMeasure.scalarPVMMeasure_proj
+assert_pure_kernel ProjectionValuedMeasure.indicator_mul_eq
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_proj_sandwich
+assert_pure_kernel ProjectionValuedMeasure.proj_mul_compl
+assert_pure_kernel ProjectionValuedMeasure.proj_idem
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_congr
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_proj_left
+assert_pure_kernel ProjectionValuedMeasure.proj_compl_mul
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_proj_right
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_commutes_proj
 end PhysProof
 -- ============================================================
