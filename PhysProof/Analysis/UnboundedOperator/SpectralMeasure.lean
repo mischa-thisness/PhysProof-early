@@ -3886,6 +3886,126 @@ theorem cauchySeq_pvmBorelOp_symTrunc (E : ProjectionValuedMeasure H) (f : ℝ �
       (Real.continuous_sqrt.tendsto 0).comp htail0
     simpa using this
 
+/-! ### The unbounded calculus (road-001 U4, s902)
+
+`∫ f dE` for a symbol that need not be bounded, defined on the states where it makes
+sense. Three pieces, and each is short because the previous section did the work:
+
+- **the domain** `{x | ∫ ‖f‖² dμ_x < ∞}` is a submodule, because `μ_{x+y} ≤ 2(μ_x + μ_y)`
+  (the parallelogram law with the `μ_{x−y}` term dropped — legitimate because these are
+  positive measures) and `μ_{c x} = ‖c‖² μ_x`;
+- **the operator** is the limit of the truncations, which exists by
+  `cauchySeq_pvmBorelOp_symTrunc` and completeness;
+- **it extends the bounded calculus**: for a bounded symbol the truncation sequence is
+  eventually *constant*, because past `n ≥ C` the truncation IS the symbol.
+
+That last point is the consistency check the construction needed, and it is also the
+sharpest statement of what went wrong with `stepApprox`: a hard truncation converges by
+becoming its target, a domain sampling never is its target anywhere.
+
+Still open in `U4`: closedness and self-adjointness of this operator, and the restatement
+of `PVMRepresents` over it. Charter Layer 1. -/
+
+/-- `μ_{x+y} ≤ 2(μ_x + μ_y)` — the parallelogram law with the `μ_{x−y}` term dropped,
+which is legitimate exactly because these are *positive* measures. This is what makes
+the domain below a submodule. -/
+theorem scalarPVMMeasure_add_le (E : ProjectionValuedMeasure H) (x y : H) :
+    scalarPVMMeasure E (x + y) ≤ (2 : ENNReal) • (scalarPVMMeasure E x + scalarPVMMeasure E y) := by
+  rw [← scalarPVMMeasure_parallelogram_measure E x y]
+  exact MeasureTheory.Measure.le_add_right le_rfl
+
+/-- **The domain of the unbounded calculus**: the states against whose spectral measure
+`‖f‖²` is integrable. -/
+noncomputable def pvmUnbDomain (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) :
+    Submodule ℂ H where
+  carrier := {x : H | Integrable (fun t => ‖f t‖ ^ 2) (scalarPVMMeasure E x)}
+  zero_mem' := by
+    show Integrable _ (scalarPVMMeasure E 0)
+    rw [scalarPVMMeasure_zero]
+    exact integrable_zero_measure
+  add_mem' := by
+    intro x y hx hy
+    show Integrable _ (scalarPVMMeasure E (x + y))
+    refine Integrable.mono_measure ?_ (scalarPVMMeasure_add_le E x y)
+    exact ((hx.add_measure hy)).smul_measure (by simp)
+  smul_mem' := by
+    intro c x hx
+    show Integrable _ (scalarPVMMeasure E (c • x))
+    rw [scalarPVMMeasure_smul_measure]
+    exact hx.smul_measure ENNReal.ofReal_ne_top
+
+theorem mem_pvmUnbDomain (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (x : H) :
+    x ∈ pvmUnbDomain E f ↔ Integrable (fun t => ‖f t‖ ^ 2) (scalarPVMMeasure E x) :=
+  Iff.rfl
+
+/-- On the domain the truncation limit exists: Cauchy plus completeness of `H`. -/
+theorem exists_tendsto_pvmBorelOp_symTrunc (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf : Measurable f) {x : H} (hx : x ∈ pvmUnbDomain E f) :
+    ∃ l : H, Filter.Tendsto
+      (fun n : ℕ => (pvmBorelOp E (symTrunc f n) (symTrunc_measurable hf n)
+        (symTrunc_norm_le f n)) x) Filter.atTop (nhds l) :=
+  cauchySeq_tendsto_of_complete (cauchySeq_pvmBorelOp_symTrunc E f hf x hx)
+
+
+/-- **The unbounded calculus**: `∫ f dE` at a state, as the limit of its truncations.
+Junk (`limUnder` of a non-convergent sequence) off the domain, as usual. -/
+noncomputable def pvmUnbOp (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf : Measurable f) (x : H) : H :=
+  Filter.limUnder Filter.atTop (fun n : ℕ => (pvmBorelOp E (symTrunc f n)
+    (symTrunc_measurable hf n) (symTrunc_norm_le f n)) x)
+
+/-- `pvmUnbOp` is the limit it is defined to be, on the domain. -/
+theorem tendsto_pvmUnbOp (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf : Measurable f) {x : H} (hx : x ∈ pvmUnbDomain E f) :
+    Filter.Tendsto (fun n : ℕ => (pvmBorelOp E (symTrunc f n)
+      (symTrunc_measurable hf n) (symTrunc_norm_le f n)) x) Filter.atTop
+      (nhds (pvmUnbOp E f hf x)) := by
+  obtain ⟨l, hl⟩ := exists_tendsto_pvmBorelOp_symTrunc E f hf hx
+  rw [pvmUnbOp, hl.limUnder_eq]
+  exact hl
+
+/-- Additivity on the domain: a limit of additive maps. -/
+theorem pvmUnbOp_add (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (hf : Measurable f)
+    {x y : H} (hx : x ∈ pvmUnbDomain E f) (hy : y ∈ pvmUnbDomain E f) :
+    pvmUnbOp E f hf (x + y) = pvmUnbOp E f hf x + pvmUnbOp E f hf y := by
+  have hxy : x + y ∈ pvmUnbDomain E f := (pvmUnbDomain E f).add_mem hx hy
+  refine tendsto_nhds_unique (tendsto_pvmUnbOp E f hf hxy) ?_
+  have := (tendsto_pvmUnbOp E f hf hx).add (tendsto_pvmUnbOp E f hf hy)
+  simpa using this
+
+/-- Homogeneity on the domain. -/
+theorem pvmUnbOp_smul (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (hf : Measurable f)
+    (c : ℂ) {x : H} (hx : x ∈ pvmUnbDomain E f) :
+    pvmUnbOp E f hf (c • x) = c • pvmUnbOp E f hf x := by
+  have hcx : c • x ∈ pvmUnbDomain E f := (pvmUnbDomain E f).smul_mem c hx
+  refine tendsto_nhds_unique (tendsto_pvmUnbOp E f hf hcx) ?_
+  have := (tendsto_pvmUnbOp E f hf hx).const_smul c
+  simpa using this
+
+/-- Every state is in the domain of a bounded symbol. -/
+theorem mem_pvmUnbDomain_of_bounded (E : ProjectionValuedMeasure H) {f : ℝ → ℂ} {C : ℝ}
+    (hf : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C) (x : H) : x ∈ pvmUnbDomain E f := by
+  refine (integrable_const (C ^ 2)).mono'
+    (hf.norm.pow_const 2).aestronglyMeasurable
+    (Filter.Eventually.of_forall (fun t => ?_))
+  rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+  exact pow_le_pow_left₀ (norm_nonneg _) (hb t) 2
+
+/-- **The unbounded calculus extends the bounded one.** For a bounded symbol the
+truncation sequence is eventually constant — past `n ≥ C` the truncation IS the symbol —
+so the limit is the bounded operator itself. -/
+theorem pvmUnbOp_eq_pvmBorelOp (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ}
+    (hf : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C) (x : H) :
+    pvmUnbOp E f hf x = (pvmBorelOp E f hf hb) x := by
+  obtain ⟨N, hN⟩ := exists_nat_ge C
+  refine tendsto_nhds_unique
+    (tendsto_pvmUnbOp E f hf (mem_pvmUnbDomain_of_bounded E hf hb x)) ?_
+  refine tendsto_atTop_of_eventually_const (i₀ := N) (fun n hn => ?_)
+  have heq : symTrunc f n = f := by
+    funext t
+    exact symTrunc_eq_of_le (le_trans (hb t) (le_trans hN (Nat.cast_le.mpr hn)))
+  rw [pvmBorelOp_congr' E heq (symTrunc_measurable hf n) (symTrunc_norm_le f n) hf hb]
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -4165,5 +4285,14 @@ assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_sub
 assert_pure_kernel ProjectionValuedMeasure.tendsto_tail_integral
 assert_pure_kernel ProjectionValuedMeasure.norm_symTrunc_sub_le_of_ge
 assert_pure_kernel ProjectionValuedMeasure.cauchySeq_pvmBorelOp_symTrunc
+assert_pure_kernel ProjectionValuedMeasure.scalarPVMMeasure_add_le
+assert_pure_kernel ProjectionValuedMeasure.pvmUnbDomain
+assert_pure_kernel ProjectionValuedMeasure.exists_tendsto_pvmBorelOp_symTrunc
+assert_pure_kernel ProjectionValuedMeasure.pvmUnbOp
+assert_pure_kernel ProjectionValuedMeasure.tendsto_pvmUnbOp
+assert_pure_kernel ProjectionValuedMeasure.pvmUnbOp_add
+assert_pure_kernel ProjectionValuedMeasure.pvmUnbOp_smul
+assert_pure_kernel ProjectionValuedMeasure.mem_pvmUnbDomain_of_bounded
+assert_pure_kernel ProjectionValuedMeasure.pvmUnbOp_eq_pvmBorelOp
 end PhysProof
 -- ============================================================
