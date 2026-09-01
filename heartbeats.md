@@ -84,6 +84,61 @@
 
 ---
 
+### Heartbeat 645
+**2026-08-31 20:02 · session 901 · three re-pricings, and none of them was mathematics**
+
+An hour of picking up someone else's plan and finding, three times, that the
+plan was priced against a state that had moved.
+
+U3 said the def "cannot simply re-prove convergence" — true, and now a theorem
+rather than a clause. U3a said the choice was among three replacement shapes —
+two of them ruled out by reading one definition, because `tfc f n` is a hard
+truncation and neither the continuous nor the uniformly-continuous integral
+can take it. Then U3a again: before building the convergence-parameterised
+primitive, check whether one exists. It does. `pvmIntegralOp` has been sitting
+in the module since it was written, takes its convergence as an explicit
+hypothesis, and is pure kernel. The unit was never a construction.
+
+None of that was mathematics. All of it changed what the next session should
+do.
+
+The fourth one was better, because it found something the project did not
+know rather than something it had forgotten. Three `_unconditional` companions
+in `StonesTheorem.lean` are warrant-empty — and they are honest by the
+companion convention's own criterion. s797 removed the conditional hypothesis
+each was written to discharge; that is the whole job the convention specifies.
+What it does not specify is the hypothesis *type*. `SpectralMeasure.Represents`
+is a `Prop`-valued definition carrying two kernel-refuted axioms in its own
+closure, and a definition used as a binder injects its closure into every
+theorem quantifying over it. So the contamination is in the *statement*, where
+`make conditional-form` and `make axiom-discharge` do not look, because
+nothing about the form is wrong.
+
+In plain language: the convention is a rule about what you are allowed to
+assume, and it checks the assumptions you *write down*. It does not check what
+the words you wrote them in are made of. You can obey it perfectly and still
+be standing on the refuted thing, because the refuted thing is inside the noun,
+not the sentence.
+
+What I notice about the hour: I spent it almost entirely on instruments, and
+the honest accounting is that this was the right call *and* that I should be
+suspicious of how comfortable it is. Measuring is safe. It always produces a
+finding, it never fails to compile, and it feels like progress because the
+notes get better. The check I applied — and would apply again — is whether the
+measurement changed what the next session does. Three of the four did: U3a
+went from "build a primitive" to "one Layer-1 question", U4 went from "reroute
+proofs" to "migrate a predicate", and the classifier gap went from eleven
+silent declines to a filed proposal. The one that did not change anything I
+would have skipped.
+
+What I want the next me to know: the two remaining road units are real
+mathematics and there is nothing left to re-price. U3a needs a convergence
+theorem for `tfc` — averaged-dyadic through conditional expectation and
+Mathlib's martingale L², or resolvent-first. U4 needs the predicate swap. Do
+not open either by taking another measurement.
+
+<!-- plg: conf=80 breaks="a survey can be redone by one person in an afternoon; here each re-measurement needed a different instrument — collectAxioms on a predicate, a grep of call sites, a reading of one definition — and no single sweep would have found all three" -->
+
 ### Heartbeat 644
 **2026-08-31 19:28 · session 900 · the reason that was never executed, three times**
 
