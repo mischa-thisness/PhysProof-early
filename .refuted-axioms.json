@@ -6,8 +6,12 @@
       "name": "weighted_stepFun_L2_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
       "refuted_session": 800,
-      "refutation": "weighted_stepFun_L2_convergence_refuted (s800, Dirac PVM at theta=1/3 + indicator on its own dyadic approach path; left-endpoint dyadic Riemann sampling != Borel integration) + weighted_stepFun_L2_convergence_general_yields_false (s801: instantiating the general axiom at C and feeding it the s800 countermodel derives False in the live environment)",
-      "refutation_decls": ["weighted_stepFun_L2_convergence_refuted", "weighted_stepFun_L2_convergence_general_yields_false"],
+      "refutation": "weighted_stepFun_L2_convergence_refuted (s800, Dirac PVM at theta=1/3 + indicator on its own dyadic approach path; left-endpoint dyadic Riemann sampling != Borel integration) + weighted_stepFun_L2_convergence_general_yields_false (s801: instantiating the general axiom at C and feeding it the s800 countermodel derives False in the live environment) + integralBounded_not_indicatorCalculus (s902: the axiom's falsity has a CONCRETE consequence for the object built on it -- integralBounded fails the defining law of a PVM integral, int 1_S dE = E S, at the Dirac PVM on 1/3 with S = {1/3}, where the approximations converge, so it is DEFINED, and equal to 0 while E{1/3} is the identity). WHY IT IS AN ARTIFACT AND NOT A MIGRATION DEBT: its statement names integralBounded, so it carries the axiom irreducibly -- there is no version of it that does not. It ships the axiom-free core the s804 discipline requires (stepApprox_limit_ne_pvm_on_atom, pure kernel, plus the positive control stepApprox_tendsto_atom_of_continuous), and it is answered from the other side by pvmBorelOpB_isIndicatorCalculus, which proves the same predicate in the same signature for the s902 reconstruction. Registered s902 so that the road's 'actionable_count reads 0' target is not polluted by a declaration that can never be migrated; the count moved 50 -> 49 on registration, which is the number that was there before this theorem was written.",
+      "refutation_decls": [
+        "weighted_stepFun_L2_convergence_refuted",
+        "weighted_stepFun_L2_convergence_general_yields_false",
+        "integralBounded_not_indicatorCalculus"
+      ],
       "retirement_road": "prop-2026-08-08-005 (approved s801, unexecuted since; road #1 of the s887 process reform). The one symbol the OS road integrates already has the convergence as a THEOREM (s826)."
     },
     {
@@ -15,8 +19,12 @@
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
       "refuted_session": 803,
       "refutation": "s803 — the symbol blows up off the dyadic grid; carriers nest strictly inside weighted_stepFun_L2_convergence's because this axiom's own STATEMENT names integralBounded (s833: 'an axiom with no proof can still be contaminated')",
-      "refutation_decls": ["integralBounded_indicatorBdd_tendsto_axiom_yields_false"],
-      "refutation_namespaces": ["IndicatorBddRefutation"],
+      "refutation_decls": [
+        "integralBounded_indicatorBdd_tendsto_axiom_yields_false"
+      ],
+      "refutation_namespaces": [
+        "IndicatorBddRefutation"
+      ],
       "retirement_road": "same road as weighted_stepFun_L2_convergence (prop-2026-08-08-005)"
     }
   ],

@@ -1,9 +1,9 @@
 {
- "generated": "2026-09-01T01:06:16.392569+00:00",
- "lean_max_mtime": 1788224518.520349,
- "scanned": 18623,
- "pure": 17868,
- "impure_count": 755,
+ "generated": "2026-09-01T05:49:43.543980+00:00",
+ "lean_max_mtime": 1788241358.3108397,
+ "scanned": 18761,
+ "pure": 18005,
+ "impure_count": 756,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -2362,6 +2362,12 @@
    ]
   },
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false": {
+   "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "axioms": [
+    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
+   ]
+  },
+  "PhysProof.ProjectionValuedMeasure.integralBounded_not_indicatorCalculus": {
    "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
    "axioms": [
     "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
@@ -5860,6 +5866,7 @@
    "PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp",
    "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto",
    "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false",
+   "PhysProof.ProjectionValuedMeasure.integralBounded_not_indicatorCalculus",
    "PhysProof.ProjectionValuedMeasure.integralBounded_one",
    "PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox",
    "PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox_meas",

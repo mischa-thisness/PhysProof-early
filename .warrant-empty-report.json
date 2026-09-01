@@ -1,13 +1,13 @@
 {
-  "generated": "2026-09-01T01:06:16Z",
+  "generated": "2026-09-01T05:50:35Z",
   "registry_size": 2,
   "registry_axioms": [
     "weighted_stepFun_L2_convergence",
     "integralBounded_indicatorBdd_tendsto_axiom"
   ],
-  "census_generated": "2026-09-01T01:06:16.392569+00:00",
-  "census_scanned": 18623,
-  "carrier_count": 53,
+  "census_generated": "2026-09-01T05:49:43.543980+00:00",
+  "census_scanned": 18761,
+  "carrier_count": 54,
   "actionable_count": 49,
   "headline_contamination_count": 13,
   "headline_contamination": [
@@ -213,6 +213,14 @@
     },
     {
       "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false",
+      "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+      "refuted_axioms": [
+        "weighted_stepFun_L2_convergence"
+      ],
+      "is_refutation_artifact": true
+    },
+    {
+      "decl": "PhysProof.ProjectionValuedMeasure.integralBounded_not_indicatorCalculus",
       "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
       "refuted_axioms": [
         "weighted_stepFun_L2_convergence"
