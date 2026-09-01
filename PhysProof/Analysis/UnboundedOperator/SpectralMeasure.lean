@@ -125,6 +125,7 @@ import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.MeasureTheory.Measure.Complex
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -2624,6 +2625,216 @@ theorem pvmBorelOp_indicator (E : ProjectionValuedMeasure H) {S : Set ℝ} {C : 
   refine ext_inner_left ℂ (fun x => ?_)
   rw [inner_pvmBorelOp, offDiagIntegral_indicator E x y hS]
 
+/-! ### What the constructed calculus does (road-001 U3a, s902)
+
+The construction above gives an operator and one identity. This section turns that into
+the properties a consumer actually cites — unitality, `*`-linearity in the symbol,
+self-adjointness on real symbols, positivity on nonnegative ones — and every one of them
+is a two-line consequence of `inner_pvmBorelOp` plus a lemma about `offDiagIntegral`.
+That the API is cheap is the point: the analysis was all spent upstream, in the
+sesquilinearity.
+
+The load-bearing new fact is `offDiagIntegral_self`: on the diagonal the polarisation
+collapses to `∫ f dμ_x`, the Born-rule expectation. Positivity and self-adjointness
+follow from it directly, and it is what makes the object physical rather than formal —
+`⟪x, (∫ f dE) x⟫` is the expected value of `f` in the state `x`, which is what
+`scalarPVMMeasure` was introduced to mean in the first place.
+
+**Not proved here:** multiplicativity, `∫ fg dE = (∫ f dE)(∫ g dE)`. It is the one
+`*`-algebra law still owed, it needs a genuinely different argument (the product of two
+polarised integrals is not a polarised integral), and no consumer on the current road
+requires it. Named rather than assumed. Charter Layer 1. -/
+
+/-- `μ_0 = 0`: the scalar spectral measure of the zero state is the zero measure. -/
+theorem scalarPVMMeasure_zero (E : ProjectionValuedMeasure H) :
+    scalarPVMMeasure E (0 : H) = 0 := by
+  ext S hS
+  simp [scalarPVMMeasure_apply E _ S hS]
+
+/-- **The diagonal of the off-diagonal form is the Born-rule expectation.**
+
+  `∫ f dμ_{x,x} = ∫ f dμ_x`.
+
+The polarisation collapses: `x + x = 2x` contributes `‖2‖² = 4` times the diagonal
+integral, `x − x = 0` contributes nothing (`scalarPVMMeasure_zero`), and the two
+imaginary states `(1 ∓ i)x` have *equal* measures — `‖1 − i‖ = ‖1 + i‖`, by conjugation —
+so the imaginary block cancels identically without either value being computed.
+
+This is the identity that makes the constructed calculus a *physical* object rather
+than a formal one: `⟪x, (∫ f dE) x⟫` is the expectation of `f` against the Born-rule
+probability measure `μ_x`, which is what `scalarPVMMeasure`'s own docstring promises
+the measure means. -/
+theorem offDiagIntegral_self (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (x : H) :
+    offDiagIntegral E f x x = ∫ t, f t ∂(scalarPVMMeasure E x) := by
+  have e2 : x + x = (2 : ℂ) • x := by
+    rw [two_smul]
+  have e0 : x - x = (0 : H) := sub_self x
+  have em : x - Complex.I • x = ((1 : ℂ) - Complex.I) • x := by
+    rw [sub_smul, one_smul]
+  have ep : x + Complex.I • x = ((1 : ℂ) + Complex.I) • x := by
+    rw [add_smul, one_smul]
+  simp only [offDiagIntegral, e2, e0, em, ep, scalarPVMMeasure_zero,
+    integral_scalarPVMMeasure_smul, integral_zero_measure]
+  have n2 : ‖(2 : ℂ)‖ = 2 := by norm_num
+  have nmp : ‖(1 : ℂ) - Complex.I‖ = ‖(1 : ℂ) + Complex.I‖ := by
+    have hc : (1 : ℂ) - Complex.I = (starRingEnd ℂ) ((1 : ℂ) + Complex.I) := by
+      simp [sub_eq_add_neg]
+    rw [hc, RCLike.norm_conj]
+  rw [n2, nmp]
+  simp only [Complex.real_smul]
+  push_cast
+  ring
+
+/-- `μ_{c v} = μ_v` for any phase `‖c‖ = 1`. Generalises `scalarPVMMeasure_neg` and
+`scalarPVMMeasure_I_smul`; it is what lets the four shifted states of `(y, x)` be
+matched to the four of `(x, y)` in `offDiagIntegral_conj_swap`. -/
+theorem scalarPVMMeasure_smul_of_norm_one (E : ProjectionValuedMeasure H) {c : ℂ}
+    (hc : ‖c‖ = 1) (v : H) :
+    scalarPVMMeasure E (c • v) = scalarPVMMeasure E v := by
+  rw [scalarPVMMeasure_smul_measure E c v, hc]
+  simp
+
+/-- **Hermitian symmetry for a general symbol**:
+`∫ conj(f) dμ_{y,x} = conj (∫ f dμ_{x,y})`.
+
+The four shifted states swap into each other under unit phases —
+`y − x = (−1)(x − y)`, `y − i x = (−i)(x + i y)`, `y + i x = i(x − i y)` — which
+`scalarPVMMeasure_smul_of_norm_one` erases, and `integral_conj` moves the conjugation
+through each positive-measure integral. The sign flip on the imaginary block is
+`conj i = −i`.
+
+Note the symbol conjugates too: the grounded `offDiagIntegral_indicator_conj_symm`
+could leave it alone only because `1_S` is real. -/
+theorem offDiagIntegral_conj_swap (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (x y : H) :
+    offDiagIntegral E (fun t => (starRingEnd ℂ) (f t)) y x
+      = (starRingEnd ℂ) (offDiagIntegral E f x y) := by
+  have hI : ‖Complex.I‖ = 1 := Complex.norm_I
+  have hnI : ‖-Complex.I‖ = 1 := by rw [norm_neg]; exact Complex.norm_I
+  have hn1 : ‖(-1 : ℂ)‖ = 1 := by norm_num
+  have e1 : y + x = x + y := add_comm y x
+  have e2 : y - x = (-1 : ℂ) • (x - y) := by
+    rw [neg_one_smul]; abel
+  have e3 : y - Complex.I • x = (-Complex.I) • (x + Complex.I • y) := by
+    rw [smul_add, smul_smul, neg_mul, Complex.I_mul_I, neg_neg, one_smul, neg_smul]
+    abel
+  have e4 : y + Complex.I • x = Complex.I • (x - Complex.I • y) := by
+    rw [smul_sub, smul_smul, Complex.I_mul_I, neg_one_smul, sub_neg_eq_add]
+    abel
+  have hconj : ∀ v : H, (∫ t, (starRingEnd ℂ) (f t) ∂(scalarPVMMeasure E v))
+      = (starRingEnd ℂ) (∫ t, f t ∂(scalarPVMMeasure E v)) := fun _ => integral_conj
+  have hc4 : (starRingEnd ℂ) (4 : ℂ) = 4 := by simp [Complex.ext_iff]
+  simp only [offDiagIntegral, e1, e2, e3, e4,
+    scalarPVMMeasure_smul_of_norm_one E hn1, scalarPVMMeasure_smul_of_norm_one E hI,
+    scalarPVMMeasure_smul_of_norm_one E hnI, hconj, map_div₀, map_add, map_sub,
+    map_mul, Complex.conj_I, hc4]
+  ring
+
+
+/-- `∫ 1 dμ_{x,y} = ⟪x, y⟫`: the constant symbol `1` is `1_ℝ`, and `E(ℝ) = I`. -/
+theorem offDiagIntegral_one (E : ProjectionValuedMeasure H) (x y : H) :
+    offDiagIntegral E (fun _ => (1 : ℂ)) x y = @inner ℂ H _ x y := by
+  have h := offDiagIntegral_indicator E x y (MeasurableSet.univ (α := ℝ))
+  simp only [Set.indicator_univ] at h
+  rw [h, E.proj_univ]
+  rfl
+
+/-- **`∫ 1 dE = I`.** The calculus is unital. -/
+theorem pvmBorelOp_one (E : ProjectionValuedMeasure H) {C : ℝ}
+    (hm : Measurable (fun _ : ℝ => (1 : ℂ))) (hb : ∀ _t : ℝ, ‖(1 : ℂ)‖ ≤ C) :
+    pvmBorelOp E (fun _ => (1 : ℂ)) hm hb = ContinuousLinearMap.id ℂ H := by
+  ext y
+  refine ext_inner_left ℂ (fun x => ?_)
+  rw [inner_pvmBorelOp, offDiagIntegral_one]
+  rfl
+
+/-- **The adjoint conjugates the symbol**: `(∫ f dE)* = ∫ conj(f) dE`.
+
+Immediate from `offDiagIntegral_conj_swap` and the defining identity. With
+`pvmBorelOp_add` and `pvmBorelOp_const_smul` this makes `f ↦ ∫ f dE` a `*`-linear map;
+multiplicativity (`∫ fg dE = (∫ f dE)(∫ g dE)`) is not proved here and is the natural
+next brick if a consumer needs the full `*`-homomorphism. -/
+theorem adjoint_pvmBorelOp (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ}
+    (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C)
+    (hmc : Measurable (fun t => (starRingEnd ℂ) (f t)))
+    (hbc : ∀ t, ‖(starRingEnd ℂ) (f t)‖ ≤ C) :
+    ContinuousLinearMap.adjoint (pvmBorelOp E f hm hb)
+      = pvmBorelOp E (fun t => (starRingEnd ℂ) (f t)) hmc hbc := by
+  ext y
+  refine ext_inner_left ℂ (fun x => ?_)
+  rw [ContinuousLinearMap.adjoint_inner_right, inner_pvmBorelOp,
+      ← inner_conj_symm, inner_pvmBorelOp]
+  exact (offDiagIntegral_conj_swap E f y x).symm
+
+/-- **A real symbol gives a self-adjoint operator.** The property the spectral
+consumers actually ask for: `stones_theorem_forward`, `spectralGenerator_extends` and
+the mass-gap chain all integrate real symbols. -/
+theorem pvmBorelOp_isSelfAdjoint (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ}
+    (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C)
+    (hreal : ∀ t, (starRingEnd ℂ) (f t) = f t) :
+    IsSelfAdjoint (pvmBorelOp E f hm hb) := by
+  rw [ContinuousLinearMap.isSelfAdjoint_iff']
+  ext y
+  refine ext_inner_left ℂ (fun x => ?_)
+  have h1 : @inner ℂ H _ x ((ContinuousLinearMap.adjoint (pvmBorelOp E f hm hb)) y)
+      = @inner ℂ H _ ((pvmBorelOp E f hm hb) x) y :=
+    ContinuousLinearMap.adjoint_inner_right _ x y
+  have h2 : @inner ℂ H _ ((pvmBorelOp E f hm hb) x) y
+      = (starRingEnd ℂ) (@inner ℂ H _ y ((pvmBorelOp E f hm hb) x)) :=
+    (inner_conj_symm _ _).symm
+  have h3 := inner_pvmBorelOp E f hm hb y x
+  have h4 := offDiagIntegral_conj_swap E f y x
+  have hfe : (fun t => (starRingEnd ℂ) (f t)) = f := funext hreal
+  rw [h1, h2, h3, ← h4, hfe, inner_pvmBorelOp]
+
+/-- `⟪x, (∫ f dE) x⟫ = ∫ f dμ_x` — the defining identity read on the diagonal,
+through `offDiagIntegral_self`. -/
+theorem inner_pvmBorelOp_self (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ}
+    (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C) (x : H) :
+    @inner ℂ H _ x (pvmBorelOp E f hm hb x) = ∫ t, f t ∂(scalarPVMMeasure E x) := by
+  rw [inner_pvmBorelOp, offDiagIntegral_self]
+
+/-- The diagonal at a real-valued symbol is a real number. -/
+theorem inner_pvmBorelOp_self_ofReal (E : ProjectionValuedMeasure H) (g : ℝ → ℝ) {C : ℝ}
+    (hm : Measurable (fun t => ((g t : ℝ) : ℂ))) (hb : ∀ t, ‖((g t : ℝ) : ℂ)‖ ≤ C) (x : H) :
+    @inner ℂ H _ x (pvmBorelOp E (fun t => ((g t : ℝ) : ℂ)) hm hb x)
+      = ((∫ t, g t ∂(scalarPVMMeasure E x) : ℝ) : ℂ) := by
+  rw [inner_pvmBorelOp_self]
+  exact integral_ofReal
+
+/-- **A nonnegative symbol gives a positive operator**: `0 ≤ Re ⟪x, (∫ g dE) x⟫`.
+
+Because the diagonal *is* an integral against a positive measure
+(`offDiagIntegral_self`), positivity is `integral_nonneg` and nothing more. The
+mass-gap statements are inequalities of exactly this shape. -/
+theorem inner_pvmBorelOp_self_nonneg (E : ProjectionValuedMeasure H) (g : ℝ → ℝ) {C : ℝ}
+    (hm : Measurable (fun t => ((g t : ℝ) : ℂ))) (hb : ∀ t, ‖((g t : ℝ) : ℂ)‖ ≤ C)
+    (hg : ∀ t, 0 ≤ g t) (x : H) :
+    0 ≤ (@inner ℂ H _ x (pvmBorelOp E (fun t => ((g t : ℝ) : ℂ)) hm hb x)).re := by
+  rw [inner_pvmBorelOp_self_ofReal, Complex.ofReal_re]
+  exact integral_nonneg hg
+
+/-- Additivity in the symbol: `∫ (f + g) dE = ∫ f dE + ∫ g dE`. -/
+theorem pvmBorelOp_add (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ) {Cf Cg Cs : ℝ}
+    (hmf : Measurable f) (hbf : ∀ t, ‖f t‖ ≤ Cf)
+    (hmg : Measurable g) (hbg : ∀ t, ‖g t‖ ≤ Cg)
+    (hms : Measurable (fun t => f t + g t)) (hbs : ∀ t, ‖f t + g t‖ ≤ Cs) :
+    pvmBorelOp E (fun t => f t + g t) hms hbs
+      = pvmBorelOp E f hmf hbf + pvmBorelOp E g hmg hbg := by
+  ext y
+  refine ext_inner_left ℂ (fun x => ?_)
+  rw [inner_pvmBorelOp, offDiagIntegral_add_of_bounded E f g x y hmf hmg hbf hbg,
+      ContinuousLinearMap.add_apply, inner_add_right, inner_pvmBorelOp, inner_pvmBorelOp]
+
+/-- Homogeneity in the symbol: `∫ (c f) dE = c ∫ f dE`. -/
+theorem pvmBorelOp_const_smul (E : ProjectionValuedMeasure H) (c : ℂ) (f : ℝ → ℂ)
+    {C Cs : ℝ} (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C)
+    (hms : Measurable (fun t => c • f t)) (hbs : ∀ t, ‖c • f t‖ ≤ Cs) :
+    pvmBorelOp E (fun t => c • f t) hms hbs = c • pvmBorelOp E f hm hb := by
+  ext y
+  refine ext_inner_left ℂ (fun x => ?_)
+  rw [inner_pvmBorelOp, ContinuousLinearMap.smul_apply, inner_smul_right,
+      inner_pvmBorelOp, offDiagIntegral_smul, smul_eq_mul]
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -2858,5 +3069,18 @@ assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_apply_le
 assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_le
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOpB
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_indicator
+assert_pure_kernel ProjectionValuedMeasure.scalarPVMMeasure_zero
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_self
+assert_pure_kernel ProjectionValuedMeasure.scalarPVMMeasure_smul_of_norm_one
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_conj_swap
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_one
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_one
+assert_pure_kernel ProjectionValuedMeasure.adjoint_pvmBorelOp
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_isSelfAdjoint
+assert_pure_kernel ProjectionValuedMeasure.inner_pvmBorelOp_self
+assert_pure_kernel ProjectionValuedMeasure.inner_pvmBorelOp_self_ofReal
+assert_pure_kernel ProjectionValuedMeasure.inner_pvmBorelOp_self_nonneg
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_add
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_const_smul
 end PhysProof
 -- ============================================================
