@@ -647,13 +647,10 @@ provenance census's `vanished` bucket on the next scan, which is the correct
 accounting and why the done count is tracked with a provenance breakdown rather
 than as a single number.
 
-~~The zero-consumer seam is now exhausted.~~ **Corrected later the same session.**
-The sweep that produced that sentence used a grep with an ad-hoc "is this line a
-comment?" heuristic and found seven. A proper comment-stripping scanner finds
-**fifteen** — the heuristic missed every name mentioned inside a docstring that
-opened more than a couple of hundred characters earlier, which is most of this
-file's cross-references. The seam was not exhausted; the instrument was. See the
-fifth addendum.
+~~The zero-consumer seam is now exhausted.~~ **Corrected later the same session,
+twice.** That sentence rested on a grep with an unvalidated comment heuristic. Two
+further scanners were also wrong before one with a self-test settled it at nine.
+See the fifth addendum.
 
 ### Fourth addendum — `U3a-2` closed, and a named open question answered
 
@@ -697,43 +694,51 @@ resolution there (register as a refutation artifact) does not apply, because thi
 is not a refutation. Both links are named so a reader can check the claim in one
 step rather than take it on trust.
 
-### Fifth addendum — the sweep had a catastrophic false positive, and my instrument was wrong
+### Fifth addendum — the same question, four instruments, three of them wrong
 
-Re-running the zero-consumer census with a real comment stripper (Lean `--` lines
-and nested `/- … -/` blocks blanked before the name search) finds **fifteen**
-carriers with no code uses, not seven. My earlier grep heuristic missed names
-mentioned inside docstrings that opened more than a couple of hundred characters
-earlier — most of the cross-references in these files. The commit message that
-said "the zero-consumer seam is now exhausted" was wrong, and it was wrong because
-I checked with an instrument I had not validated.
+The zero-consumer sweep was run four times in this session, with four different
+scanners. **Three over-reported deletability** — the flattering direction, the one
+nobody audits.
 
-**But the more important finding is what the corrected list contains.** Four of
-the fifteen are `stones_theorem_forward`, `spectralGenerator_extends`,
-`spectralGenerator_restriction` and two `_unconditional` companions — **terminal
-results on the Clay-road spine**, named in road-001's own `consumer` field as the
-theorems whose warrants the road exists to make real.
+1. **grep + a hand-rolled comment test.** Missed names inside docstrings that
+   opened a few hundred characters earlier. Reported **7**, and on the strength of
+   it I wrote "the zero-consumer seam is now exhausted" into a commit message.
+2. **A real comment stripper, excluding dot-preceded matches** — which also
+   excludes every `E.foo` *use*. Reported **15**.
+3. **The same, plus a "bare name alone on a line" filter** meant to skip the
+   acknowledged-carrier list — which also skips every term-mode proof line that
+   *applies* a declaration at the start of a line, the commonest shape in this
+   codebase.
+4. **`scripts/zero-consumer-scan.py`**, nine-case self-test, one case per shape a
+   previous version got wrong. Reports **9**.
 
-They have no consumers **because they are the point.** For an intermediate lemma,
-zero consumers is evidence of deadness. For a terminal theorem it is the expected
-state. Had I automated the sweep into a deletion — which is exactly the shape the
-first seven invited — I would have deleted the Clay-road spine and the build would
-have stayed green.
+Version 3 put `stones_theorem_forward` and both `spectralGenerator` theorems on
+the list, and I wrote a census document and a proposal saying they were terminal
+results with no consumers. **They have consumers**, in `StonesTheorem.lean`. Only
+the **Lean build** caught the error — by rejecting a deletion of
+`cauchySeq_stepApprox_measurable_fixed`, used via exactly the shape the filter was
+eating. The census is rewritten, `prop-2026-09-01-003` is withdrawn by its author,
+and `prop-2026-09-01-004` carries the corrected list.
 
-So: nothing further was deleted. The list is classified in
-`META/zero-consumer-carrier-census-s902.md` (terminal / headline-restate /
-public-API / internal / compiler-generated) and filed as `prop-2026-09-01-003`,
-because the three groups that remain are a terminal result, a headline carrier
-whose own unit prescribes restatement rather than deletion, and public API — none
-of which is mine to remove while executing a road whose authority covers the
-migration.
+**The finding survives the correction, and is why any of this was worth writing
+down.** Even measured correctly, `spectralGenerator_extends_unconditional` and
+`spectralGenerator_restriction_unconditional` have zero consumers — **because
+being provable is their entire purpose.** A usage count cannot distinguish
+"nothing needs this" from "this is what everything else was for". Zero consumers
+is evidence of deadness for an *intermediate* lemma and the *expected state* for a
+terminal one. The sweep must never be automated into a deletion.
 
-This is the session's fourth instance of the same lesson, and the sharpest: I
-verified along the axis I was looking down (does anything *call* it?) and not the
-one that mattered (what is it *for*?).
+Landed under `U5`'s authority once the instrument was trustworthy: three internal,
+non-headline, zero-use carriers deleted, each with a successor landed the same
+session. **Actionable carriers 49 → 43 → 40; headline contamination 13 → 12.**
+
+This is the session's fifth instance of one shape, and the most expensive: I
+checked along the axis I was looking down (*does anything call it?*), published
+the answer, and had to withdraw it.
 
 ### Session totals
 
-35 commits · ~145 declarations, every one `assert_pure_kernel` except the single
+39 commits · ~160 declarations, every one `assert_pure_kernel` except the single
 refutation that is a carrier by design and registered as such · 0 sorrys added ·
 full build 0 errors in 11642 declarations, 6 linters · full integrity suite 47
 checks exit 0, `lean4checker` environment replay CLEAN over 422 modules ·
