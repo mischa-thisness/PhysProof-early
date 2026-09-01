@@ -2736,6 +2736,210 @@ assert_no_sorry stepApprox_convergence_at_truncations_refuted
 assert_not_axiom stepApprox_convergence_at_truncations_refuted uses
   weighted_stepFun_L2_convergence
 
+/-! #### The sampling rule computes the WRONG operator on an atom (s902)
+
+The two refutations above say the step approximations need not converge. This
+says something worse about the cases where they do.
+
+A PVM integral's *defining* property is `∫ 1_S dE = E(S)` — it is what makes
+the construction a functional calculus rather than an arbitrary limit. That
+property is stated nowhere in this module, and at an atom it fails.
+
+Take the Dirac PVM at `1/3` and the indicator of `{1/3}` itself. Every dyadic
+grid point is rational with a power-of-two denominator, so **no grid point is
+ever `1/3`** — left-endpoint sampling never sees the atom. The approximations
+are identically `0`, so they converge, and they converge to `0`, while
+`E({1/3})` is the identity.
+
+So on this symbol `integralBounded` is not undetermined: it is determined and
+wrong. The failure is not a missing convergence proof and it is not repairable
+by refining the grid — cell statistics cannot see a single point, and the
+calculus must. That is why road-001 U3a's remaining route is the
+resolvent-first reconstruction through the axiom-free continuous calculus
+(`resolventFun_continuous` is the lever, as this file's own §ST-A7 note says)
+and not any averaged or midpoint sampling rule. -/
+
+/-- The cell of the level-`n` dyadic grid that contains `1/3`, as its left
+endpoint's numerator. -/
+private noncomputable def thirdCell (n : ℕ) : ℤ := ⌊(2 : ℝ) ^ n / 3⌋
+
+private lemma thirdCell_nonneg (n : ℕ) : 0 ≤ thirdCell n := by
+  rw [thirdCell]
+  exact Int.floor_nonneg.mpr (by positivity)
+
+private lemma thirdCell_lt (n : ℕ) : thirdCell n < 2 ^ n := by
+  rw [thirdCell]
+  have h2 : (0 : ℝ) < (2 : ℝ) ^ n := two_pow_pos n
+  refine Int.floor_lt.mpr ?_
+  push_cast
+  linarith
+
+/-- `1/3` lies in its own level-`n` cell — the general form of
+`third_mem_cell`, with no `dSeq` bookkeeping. -/
+private lemma third_mem_thirdCell (n : ℕ) :
+    (1 : ℝ) / 3 ∈ Ico ((thirdCell n : ℝ) / (2 : ℝ) ^ n)
+      ((thirdCell n : ℝ) / (2 : ℝ) ^ n + 1 / (2 : ℝ) ^ n) := by
+  have h2 : (0 : ℝ) < (2 : ℝ) ^ n := two_pow_pos n
+  rw [thirdCell]
+  constructor
+  · have h := Int.floor_le ((2 : ℝ) ^ n / 3)
+    rw [div_le_div_iff₀ h2 (by norm_num : (0:ℝ) < 3)]
+    linarith
+  · have h := Int.lt_floor_add_one ((2 : ℝ) ^ n / 3)
+    have hsum : (⌊(2:ℝ)^n/3⌋ : ℝ) / (2:ℝ)^n + 1 / (2:ℝ)^n
+        = ((⌊(2:ℝ)^n/3⌋ : ℝ) + 1) / (2:ℝ)^n := by field_simp
+    rw [hsum, lt_div_iff₀ h2]
+    linarith
+
+/-- **No dyadic grid point is `1/3`** — a power of two is never three times an
+integer. This is the whole reason left-endpoint sampling cannot see the atom. -/
+private lemma thirdCell_ne_third (n : ℕ) :
+    (thirdCell n : ℝ) / (2 : ℝ) ^ n ≠ 1 / 3 := by
+  intro heq
+  have h2 : (0 : ℝ) < (2 : ℝ) ^ n := two_pow_pos n
+  have h3 : (3 : ℝ) * (thirdCell n : ℝ) = (2 : ℝ) ^ n := by
+    field_simp at heq
+    linarith
+  have hz : (3 : ℤ) * thirdCell n = 2 ^ n := by
+    have : ((3 * thirdCell n : ℤ) : ℝ) = ((2 ^ n : ℤ) : ℝ) := by push_cast; linarith
+    exact_mod_cast this
+  set m : ℕ := (thirdCell n).toNat with hm
+  have hmc : ((m : ℤ)) = thirdCell n := Int.toNat_of_nonneg (thirdCell_nonneg n)
+  have hnat : 3 * m = 2 ^ n := by
+    have : ((3 * m : ℕ) : ℤ) = ((2 ^ n : ℕ) : ℤ) := by push_cast [hmc]; exact hz
+    exact_mod_cast this
+  have hdvd : 3 ∣ 2 ^ n := ⟨m, hnat.symm⟩
+  have h32 := (Nat.Prime.dvd_of_dvd_pow Nat.prime_three hdvd)
+  exact absurd h32 (by decide)
+
+/-- **The Dirac PVM reads the step approximation off its own cell**, at every
+level — the general form of `stepApprox_diracPVM_third`, which fixed the level
+to be even only so it could name the endpoint as `tv k`. -/
+private lemma stepApprox_diracPVM_cell (f : ℝ → ℂ) (n : ℕ) (hn : 1 ≤ n) :
+    (stepApprox (diracPVM (1 / 3)) f n) 1 = f ((thirdCell n : ℝ) / (2 : ℝ) ^ n) := by
+  have h2m : (0 : ℝ) < (2 : ℝ) ^ n := two_pow_pos n
+  have hFnn := thirdCell_nonneg n
+  have hd_cast : (((thirdCell n).toNat : ℕ) : ℤ) = thirdCell n :=
+    Int.toNat_of_nonneg hFnn
+  have htn : (thirdCell n).toNat < 2 ^ n := by
+    have h1 : (((thirdCell n).toNat : ℕ) : ℤ) < (2 : ℤ) ^ n := by
+      rw [hd_cast]; exact_mod_cast thirdCell_lt n
+    exact_mod_cast h1
+  set k₀ : ℕ := n * 2 ^ n + (thirdCell n).toNat with hk₀
+  have hk₀_range : k₀ ∈ Finset.range (2 * n * 2 ^ n) := by
+    rw [Finset.mem_range, hk₀]
+    have h2 : (2 : ℕ) ^ n ≤ n * 2 ^ n := Nat.le_mul_of_pos_left _ (by omega : 0 < n)
+    calc n * 2 ^ n + (thirdCell n).toNat
+        < n * 2 ^ n + 2 ^ n := Nat.add_lt_add_left htn _
+      _ ≤ n * 2 ^ n + n * 2 ^ n := Nat.add_le_add_left h2 _
+      _ = 2 * n * 2 ^ n := by ring
+  have hZ : (((2 : ℕ) ^ n : ℕ) : ℤ) = (2 : ℤ) ^ n := by push_cast; ring
+  have hN : (((2 : ℕ) ^ n : ℕ) : ℝ) = (2 : ℝ) ^ n := by push_cast; ring
+  have hgp_k₀ : ((-((n : ℕ) : ℤ) * (2 : ℤ) ^ n + (k₀ : ℤ) : ℤ) : ℝ) / (2 : ℝ) ^ n
+      = (thirdCell n : ℝ) / (2 : ℝ) ^ n := by
+    have hik : (-((n : ℕ) : ℤ) * (2 : ℤ) ^ n + (k₀ : ℤ) : ℤ) = thirdCell n := by
+      rw [hk₀]; push_cast [hd_cast]; ring
+    rw [hik]
+  have hoff : ∀ j : ℕ, j ≠ k₀ →
+      (1 : ℝ) / 3 ∉ Ico
+        (((-((n : ℕ) : ℤ) * (2 : ℤ) ^ n + (j : ℤ) : ℤ) : ℝ) / (2 : ℝ) ^ n)
+        (((-((n : ℕ) : ℤ) * (2 : ℤ) ^ n + (j : ℤ) : ℤ) : ℝ) / (2 : ℝ) ^ n
+          + 1 / (2 : ℝ) ^ n) := by
+    intro j hjne hmem
+    set ij : ℤ := (-((n : ℕ) : ℤ) * (2 : ℤ) ^ n + (j : ℤ) : ℤ) with hij
+    have hfloor : ⌊(2 : ℝ) ^ n / 3⌋ = ij := by
+      have hup : (ij : ℝ) ≤ 1 / 3 * (2 : ℝ) ^ n := by
+        have h1 := hmem.1
+        rw [div_le_iff₀ h2m] at h1
+        linarith
+      have hdown : 1 / 3 * (2 : ℝ) ^ n < (ij : ℝ) + 1 := by
+        have h2 := hmem.2
+        have hsum2 : (ij : ℝ) / (2 : ℝ) ^ n + 1 / (2 : ℝ) ^ n
+            = ((ij : ℝ) + 1) / (2 : ℝ) ^ n := by field_simp
+        rw [hsum2, lt_div_iff₀ h2m] at h2
+        linarith
+      rw [Int.floor_eq_iff]
+      refine ⟨?_, ?_⟩
+      · calc (ij : ℝ) ≤ 1 / 3 * (2 : ℝ) ^ n := hup
+          _ = (2 : ℝ) ^ n / 3 := by ring
+      · push_cast
+        calc (2 : ℝ) ^ n / 3 = 1 / 3 * (2 : ℝ) ^ n := by ring
+          _ < (ij : ℝ) + 1 := hdown
+    apply hjne
+    have hjz : (j : ℤ) = (k₀ : ℤ) := by
+      have hthis : ij = thirdCell n := by rw [thirdCell, hfloor]
+      rw [hij] at hthis
+      rw [hk₀]
+      push_cast [hd_cast] at hthis ⊢
+      linarith
+    exact_mod_cast hjz
+  simp only [stepApprox, ContinuousLinearMap.coe_sum', Finset.sum_apply,
+    ContinuousLinearMap.coe_smul', Pi.smul_apply, hZ, hN]
+  rw [Finset.sum_eq_single k₀]
+  · rw [hgp_k₀, diracPVM_proj_mem (third_mem_thirdCell n) 1, smul_eq_mul, mul_one]
+  · intro j _ hjne
+    rw [diracPVM_proj_not_mem (hoff j hjne) 1, smul_zero]
+  · intro habs; exact absurd hk₀_range habs
+
+/-- The indicator of the atom itself — bounded, measurable, and invisible to
+every dyadic grid point. -/
+private noncomputable def atomWitness : ℝ → ℂ :=
+  ({(1 : ℝ) / 3} : Set ℝ).indicator (fun _ => (1 : ℂ))
+
+private lemma atomWitness_measurable : Measurable atomWitness :=
+  measurable_const.indicator (measurableSet_singleton _)
+
+private lemma atomWitness_norm_le (t : ℝ) : ‖atomWitness t‖ ≤ 1 := by
+  rw [atomWitness]
+  by_cases ht : t ∈ ({(1 : ℝ) / 3} : Set ℝ)
+  · rw [Set.indicator_of_mem ht]; simp
+  · rw [Set.indicator_of_notMem ht]; simp
+
+/-- **The step approximations of the atom's indicator are identically zero.**
+No dyadic grid point is `1/3` (`thirdCell_ne_third`), so the sampler never
+sees the atom. -/
+private lemma stepApprox_atomWitness_eq_zero (n : ℕ) :
+    (stepApprox (diracPVM (1 / 3)) atomWitness n) 1 = 0 := by
+  rcases Nat.eq_zero_or_pos n with h | h
+  · subst h; simp [stepApprox]
+  · rw [stepApprox_diracPVM_cell atomWitness n h, atomWitness,
+      Set.indicator_of_notMem]
+    intro hmem
+    exact thirdCell_ne_third n (by simpa using hmem)
+
+/-- **The step-approximation integral is not the functional calculus.**
+
+A PVM integral's *defining* property is `∫ 1_S dE = E(S)`. At the Dirac PVM on
+`1/3` and `S = {1/3}` the step approximations converge — identically `0`, so
+convergence is not the issue — and the limit is `0`, while `E(S)` is the
+identity.
+
+So on this symbol the construction is not undetermined but **determined and
+wrong**, and no refinement of the grid repairs it: cell statistics cannot see a
+single point, and the calculus must. This is the structural reason road-001
+U3a's route is the resolvent-first reconstruction through the axiom-free
+continuous calculus rather than a better sampling rule.
+
+Note what is NOT claimed: nothing here says `integralBounded` is wrong on the
+symbols the Yang-Mills road integrates. It says the *method* cannot be
+completed to a Borel calculus, which is a statement about the construction, not
+about any particular value it has already produced. -/
+theorem stepApprox_limit_ne_pvm_on_atom :
+    Filter.Tendsto
+        (fun n => (stepApprox (diracPVM (1 / 3)) atomWitness n) (1 : ℂ))
+        Filter.atTop (nhds 0)
+      ∧ ((diracPVM (1 / 3)).proj {(1 : ℝ) / 3}).toClm (1 : ℂ) = 1
+      ∧ (0 : ℂ) ≠ 1 := by
+  refine ⟨?_, ?_, zero_ne_one⟩
+  · have : (fun n => (stepApprox (diracPVM (1 / 3)) atomWitness n) (1 : ℂ))
+        = fun _ : ℕ => (0 : ℂ) := funext stepApprox_atomWitness_eq_zero
+    rw [this]
+    exact tendsto_const_nhds
+  · exact diracPVM_proj_mem (Set.mem_singleton _) 1
+
+assert_no_sorry stepApprox_limit_ne_pvm_on_atom
+assert_not_axiom stepApprox_limit_ne_pvm_on_atom uses weighted_stepFun_L2_convergence
+
 end WeightedStepFunRefutation
 
 /-- **Continuous-f variant of `weighted_stepFun_L2_convergence` (session 343).**
