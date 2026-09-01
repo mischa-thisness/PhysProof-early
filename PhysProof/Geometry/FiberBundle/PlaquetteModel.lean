@@ -174,9 +174,91 @@ theorem norm_plaquette_sub_model_le {ε : ℝ} (hε : 0 ≤ ε)
     norm_dysonSecond_le hε hbnn hbC hbN
   exact norm_mul4_sub_second_order_le h₀ h₁ h₂ h₃ hmL hmU hmR hmB hqL hqU hqR hqB
 
+
+/-! ## §3 — the two transverse differences, and the first-order sum
+
+Everything the collapse identity leaves over is built from `L + R` and
+`U + B`: the *same* component read at two values of the transverse
+coordinate. Under joint continuity alone each of those is `o(ε)` — not
+`O(ε²)`, which would need a Lipschitz grade the structure does not carry —
+and `o(ε)` against an `O(ε)` partner is exactly the `o(ε²)` the corrected
+identification asks for. -/
+
+/-- **The vertical edges agree to `o(ε)`.** Both `∫₀^ε A₂(0,·)` and
+`∫₀^ε A₂(ε,·)` concentrate on `ε • A₂(0,0)`, so their difference — which is
+`sqL + sqR`, the two vertical terms with their opposite signs — is `o(ε)`. -/
+theorem sqLR_small {η : ℝ} (hη : 0 < η) :
+    ∃ δ > 0, ∀ ε : ℝ, 0 ≤ ε → ε ≤ δ → ‖P.sqL ε + P.sqR ε‖ ≤ η * ε := by
+  obtain ⟨δ, hδ, hcon⟩ := edge_concentrates (g := P.A₂) P.cont₂ (half_pos hη)
+  refine ⟨δ, hδ, fun ε hε0 hεδ => ?_⟩
+  have h0 := hcon 0 ε (by simpa using hδ.le) hε0 hεδ
+  have h1 := hcon ε ε (by rwa [abs_of_nonneg hε0]) hε0 hεδ
+  have hkey : P.sqL ε + P.sqR ε
+      = ((∫ τ in (0 : ℝ)..ε, P.A₂ 0 τ) - ε • P.A₂ 0 0)
+        - ((∫ τ in (0 : ℝ)..ε, P.A₂ ε τ) - ε • P.A₂ 0 0) := by
+    rw [sqL, sqR]; simp only [PlanarConnection.left, PlanarConnection.right]; abel
+  rw [hkey]
+  refine (norm_sub_le _ _).trans ?_
+  linarith
+
+/-- **The horizontal edges agree to `o(ε)`** — the same argument on the
+transposed field, since `edge_concentrates` reads its first argument as the
+transverse one. -/
+theorem sqUB_small {η : ℝ} (hη : 0 < η) :
+    ∃ δ > 0, ∀ ε : ℝ, 0 ≤ ε → ε ≤ δ → ‖P.sqU ε + P.sqB ε‖ ≤ η * ε := by
+  have hcont : Continuous (Function.uncurry (fun a t => P.A₁ t a)) := by
+    have h := P.cont₁.comp continuous_swap
+    simpa [Function.uncurry, Function.comp] using h
+  obtain ⟨δ, hδ, hcon⟩ :=
+    edge_concentrates (g := fun a t => P.A₁ t a) hcont (half_pos hη)
+  refine ⟨δ, hδ, fun ε hε0 hεδ => ?_⟩
+  have h0 := hcon ε ε (by rwa [abs_of_nonneg hε0]) hε0 hεδ
+  have h1 := hcon 0 ε (by simpa using hδ.le) hε0 hεδ
+  have hkey : P.sqU ε + P.sqB ε
+      = ((∫ σ in (0 : ℝ)..ε, P.A₁ σ ε) - ε • P.A₁ 0 0)
+        - ((∫ σ in (0 : ℝ)..ε, P.A₁ σ 0) - ε • P.A₁ 0 0) := by
+    rw [sqU, sqB]; simp only [PlanarConnection.top, PlanarConnection.bottom]; abel
+  rw [hkey]
+  refine (norm_sub_le _ _).trans ?_
+  linarith
+
+/-- **The four first-order terms are exactly the tower's `firstOrderTerm`.**
+No estimate: an identity, once the two integrals of differences are split.
+This is what lets U4's extraction be applied to the model's linear part
+without any further analysis. -/
+theorem sq_firstOrder_sum (ε : ℝ) :
+    P.sqL ε + P.sqU ε + P.sqR ε + P.sqB ε = P.firstOrderTerm ε ε := by
+  have c1 : Continuous fun σ : ℝ => P.A₁ σ ε := by
+    have h := P.cont₁.comp
+      (continuous_id.prodMk (continuous_const : Continuous fun _ : ℝ => ε))
+    simpa [Function.uncurry] using h
+  have c2 : Continuous fun σ : ℝ => P.A₁ σ 0 := by
+    have h := P.cont₁.comp
+      (continuous_id.prodMk (continuous_const : Continuous fun _ : ℝ => (0 : ℝ)))
+    simpa [Function.uncurry] using h
+  have c3 : Continuous fun τ : ℝ => P.A₂ ε τ := by
+    have h := P.cont₂.comp
+      ((continuous_const : Continuous fun _ : ℝ => ε).prodMk continuous_id)
+    simpa [Function.uncurry] using h
+  have c4 : Continuous fun τ : ℝ => P.A₂ 0 τ := by
+    have h := P.cont₂.comp
+      ((continuous_const : Continuous fun _ : ℝ => (0 : ℝ)).prodMk continuous_id)
+    simpa [Function.uncurry] using h
+  rw [PlanarConnection.firstOrderTerm,
+    intervalIntegral.integral_sub (c1.intervalIntegrable 0 ε)
+      (c2.intervalIntegrable 0 ε),
+    intervalIntegral.integral_sub (c3.intervalIntegrable 0 ε)
+      (c4.intervalIntegrable 0 ε),
+    sqL, sqU, sqR, sqB]
+  simp only [PlanarConnection.left, PlanarConnection.top,
+    PlanarConnection.right, PlanarConnection.bottom]
+  abel
+
 -- Type-check verification (Core Principle 6)
 #check @plaquetteErr
 #check @norm_plaquette_sub_model_le
+#check @sqLR_small
+#check @sq_firstOrder_sum
 
 end PlanarConnection
 end UnitaryBundleLift
@@ -186,6 +268,9 @@ end PhysProof
 -- Sorry-freedom guards
 namespace PhysProof.UnitaryBundleLift.PlanarConnection
 assert_no_sorry norm_plaquette_sub_model_le
+assert_no_sorry sqLR_small
+assert_no_sorry sqUB_small
+assert_no_sorry sq_firstOrder_sum
 end PhysProof.UnitaryBundleLift.PlanarConnection
 -- ============================================================
 
@@ -193,5 +278,8 @@ end PhysProof.UnitaryBundleLift.PlanarConnection
 -- Pure-kernel guards
 namespace PhysProof.UnitaryBundleLift.PlanarConnection
 assert_pure_kernel norm_plaquette_sub_model_le
+assert_pure_kernel sqLR_small
+assert_pure_kernel sqUB_small
+assert_pure_kernel sq_firstOrder_sum
 end PhysProof.UnitaryBundleLift.PlanarConnection
 -- ============================================================

@@ -513,6 +513,29 @@ theorem norm_dysonPair_sub_sq_le {A A' : ℝ → 𝔸} {C C' D T : ℝ} (hT : 0 
   exact this.trans (le_of_eq (by ring))
 
 
+
+/-- **The collapse, read at the two STARRED squares.**
+
+`secondOrder_model_collapses` needs `R² + B²` — the two *forward* edges. What
+the Dyson pairing actually produces is `L²` and `U²`, the two *starred* ones
+(`norm_dysonPair_sub_sq_le` builds its square out of the reversed coefficient).
+Converting one into the other through norms costs two more estimates; this
+identity does it exactly instead, since `L² − R²` and `U² − B²` are themselves
+built from the transverse differences `L + R` and `U + B`:
+
+    L² − R² = (L+R)L + L(L+R) − (L+R)²
+
+and likewise for `U`, `B`. So the same four leftovers absorb them, and the
+whole second-order part still collapses onto the single bracket `⁅R,B⁆`. -/
+theorem secondOrder_model_collapses_star (L U R B : 𝔸) :
+    (L * L + U * U) + (L * U + L * R + L * B + U * R + U * B + R * B)
+      = (⁅R, B⁆
+          + (⁅U + B, R⁆ + (L + R) * (U + B) + (L + R) * R + (U + B) * B))
+        + (((L + R) * L + L * (L + R) - (L + R) * (L + R))
+            + ((U + B) * U + U * (U + B) - (U + B) * (U + B))) := by
+  rw [← secondOrder_model_collapses L U R B]
+  noncomm_ring
+
 /-! ## The Dyson term's own size
 
 The two lemmas above *compare* Dyson terms. The four-factor product expansion
@@ -615,6 +638,7 @@ assert_no_sorry norm_dysonSecond_sub_le
 assert_no_sorry norm_dysonPair_sub_sq_le
 assert_no_sorry norm_dysonSecond_le
 assert_no_sorry norm_dysonSecondRev_le
+assert_no_sorry secondOrder_model_collapses_star
 end PhysProof.UnitaryBundleLift
 -- ============================================================
 
@@ -636,5 +660,6 @@ assert_pure_kernel norm_dysonSecond_sub_le
 assert_pure_kernel norm_dysonPair_sub_sq_le
 assert_pure_kernel norm_dysonSecond_le
 assert_pure_kernel norm_dysonSecondRev_le
+assert_pure_kernel secondOrder_model_collapses_star
 end PhysProof.UnitaryBundleLift
 -- ============================================================
