@@ -404,3 +404,128 @@ refutation, the carrier-discipline decision, the sibling-file discovery, the
 hexagon, both additivity theorems, homogeneity in both slots, the construction,
 the indicator law proved, the pair, the concrete contrast, the guard firing, and
 the road split.
+
+
+---
+
+## Addendum — the second half of the session
+
+The journal above was written after the calculus was constructed. What followed
+was six more commits, and the shape of the arc changed enough to be worth
+recording separately rather than editing the account above.
+
+### What the diagonal bought
+
+`offDiagIntegral_self` — the diagonal of the form is `∫ f dμ_x`, the Born-rule
+expectation — turned out to be the single most productive lemma of the session,
+because over `ℂ` a diagonal identity *is* an operator identity
+(`inner_map_self_eq_zero`, no symmetry hypothesis). Four results came out of the
+same move, and the move is always the same question: **can I write this statement
+with the same vector in both slots?**
+
+- Self-adjointness for real symbols.
+- Positivity for nonnegative ones (`integral_nonneg`, and nothing more).
+- `E(S) (∫ g dE) E(S) = ∫ (1_S g) dE` — `E(S) T` does not have the right shape,
+  `E(S) T E(S)` does, and once sandwiched the projections move *into the state*
+  where `μ_{E(S)x} = μ_x|_S`.
+- The sharp norm constant on real symbols, via the numerical radius.
+
+Peeling one projection off the sandwich needed no orthogonal-complement argument
+after all: split `g` into its two halves, and each sandwich already carries its
+projections on the outside, so they absorb or annihilate on contact.
+
+### The place I nearly wrote something false
+
+Listing which of the five headline `integralBounded`-core carriers now had
+replacements, I had four of five in the "done" column. One was
+`norm_integralBounded_le → norm_pvmBorelOp_le`. **They are not the same
+theorem.** The old one gives `C‖x‖`; mine gave `2C‖x‖`.
+
+Nothing in the build would have caught it. Both are true theorems about different
+objects; a replacement table is prose, and prose has no forcing function. The
+entry would have stood, some later session would have migrated a consumer and
+found the bound too weak, and it would have looked like a Lean problem rather
+than a bookkeeping lie made sessions earlier.
+
+The tell was that the constants did not look alike. That is the whole tell. It is
+the same shape as s899's *reason weaker than conclusion*: a fact about **my
+route** (the polarisation costs a factor of two) presented as a fact about the
+object. Four of five became three, plus one weaker, plus one open — which reads
+worse and is worth more.
+
+Multiplicativity later closed the gap outright, and the caveat is retired. That
+does not change the lesson; it is exactly the case where getting it right later
+depended on having written it down honestly at the time.
+
+### Multiplicativity, and where the one approximation lives
+
+`(∫ f dE)(∫ g dE) = ∫ (g f) dE` for all bounded measurable symbols. The calculus
+is a unital `*`-homomorphism.
+
+This is **the only place in the reconstruction that uses an approximation
+argument**. Every other property came from an algebraic identity among positive
+measures, with one limit taken in one paragraph to buy `ℝ`-homogeneity. A product
+of two polarised integrals is not a polarised integral, so the diagonal trick
+does not reach it — `⟪x, T_f T_g x⟫` puts different vectors in the two slots.
+
+Three steps: base case at `c·1_S`; `SimpleFunc.induction` to all simple symbols;
+`SimpleFunc.approxOn` plus weak convergence to the general case, with the left
+factor moved into the other slot by `adjoint_pvmBorelOp` first, because only the
+right slot converges weakly. The approximation is used **once, at the end, on
+symbols only** — never on operators, never as the definition of anything. That is
+the whole difference from `stepApprox`, whose approximation was load-bearing in
+the definition and false in general.
+
+Cost note worth carrying: the mathematics was four lines per case and essentially
+all the length was **witness plumbing**, because `pvmBorelOp`'s measurability and
+bound hypotheses mention the symbol, so every decomposition of the symbol needs a
+matching decomposition of its witnesses. `pvmBorelOp_congr'` — bound-witness
+independence, proved by proof irrelevance — is what makes that survivable.
+
+### Validation, which the structural theorems could not provide
+
+By the time multiplicativity landed there were about forty theorems about
+`pvmBorelOp` and **not one of them would have failed if the construction were off
+by a constant, or silently integrated `conj f` instead of `f`.** Structural
+properties are closed under a lot of errors.
+
+So: `pvmBorelOp_diracPVM` — `∫ f d(δ_θ) = f(θ)·I`, for every bounded measurable
+`f`. The Dirac PVM is the one place where the answer is fixed by inspection, and
+it is the same PVM at which `integralBounded` gets a specific symbol wrong. Same
+`E`, opposite verdicts, both in the kernel.
+
+### Both refuted axioms, both sides
+
+`integralBounded_indicatorBdd_tendsto_axiom` — refuted for `integralBounded`
+since s804 — is a **theorem** for the reconstruction, and the proof is three lines
+of PVM continuity, because `pvmBorelOp_indicator` removes the calculus from the
+question: the operators in the sequence *are* the projections `E({‖f‖ ≤ N})`,
+those sets increase to `ℝ`, and a PVM is continuous from below.
+
+Stated twice on purpose — once over `bddSet`, once over `indicatorBdd` itself —
+so that it and the refutation are visibly about the *same* symbol family. Same
+discipline as `pvmBorelOpB`: a comparison across two vocabularies is not a
+comparison.
+
+Both of the road's refuted axioms are now closed from both sides. And the pattern
+explains why the repairs were so much cheaper than the refutations: **both false
+statements are false about a sampling scheme, and the reconstruction has no
+sampling scheme to be wrong about.** The work was never in the analysis. It was
+in noticing that the analysis was optional.
+
+### Revised state
+
+Road-001: 6 landed of 12 (was 4 of 9 at session start). `U3a-1-construction` and
+`U3a-3-multiplicativity` landed; `U3a-2-continuous-bridge` opened and still open;
+`U3b`'s five headline carriers now have **five** equal-strength pure-kernel
+replacements, so that unit is a pure migration with no missing mathematics — a
+materially different unit from the one described in the "What should happen next"
+section above.
+
+`U4` is unchanged and is now the road's real frontier: the predicate migration,
+which needs an unbounded calculus built on `pvmBorelOp`. Multiplicativity is a
+prerequisite for that (`‖T_g x‖² = ∫|g|² dμ_x` is what makes the truncations
+converge), and it now exists.
+
+Session totals: 13 commits, 92 declarations, 0 sorrys added, full build clean at
+11606 declarations.
