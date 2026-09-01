@@ -127,6 +127,7 @@ import Mathlib.MeasureTheory.Measure.Complex
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.MeasureTheory.Function.SimpleFuncDense
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -3251,6 +3252,386 @@ theorem pvmBorelOp_tendsto_weak (E : ProjectionValuedMeasure H)
   simp only [inner_pvmBorelOp]
   exact offDiagIntegral_tendsto_of_dominated E hmeas hbdd hlim x y
 
+/-! ### Multiplicativity (road-001 U3a-3, s902)
+
+`(∫ f dE)(∫ g dE) = ∫ (g f) dE`, the last `*`-algebra law, and the only result in this
+reconstruction that needs an approximation argument.
+
+Why it needs one, when nothing else did: a product of two polarised integrals is not a
+polarised integral. Every other property of the calculus followed from an algebraic
+identity among the four positive measures — the diagonal `⟪x, T x⟫` is an honest integral
+against `μ_x`, and over `ℂ` a diagonal identity is an operator identity — but
+`⟪x, T_f T_g x⟫` puts different vectors in the two slots and no sandwich rescues it.
+
+So the classical route is taken, in three named steps: base case at `c·1_S`, induction to
+all simple symbols, limit via `SimpleFunc.approxOn` and `pvmBorelOp_tendsto_weak`. The
+approximation is used *once*, at the very end, on symbols only — never on operators, and
+never as the definition of anything. That is the difference from `stepApprox`, whose
+approximation was load-bearing in the definition and false in general.
+
+Charter Layer 1 (in-house spectral theory). -/
+
+private theorem indicator_mul_bound {S : Set ℝ} {g : ℝ → ℂ} {C : ℝ} (hC : 0 ≤ C)
+    (hb : ∀ t, ‖g t‖ ≤ C) (t : ℝ) :
+    ‖S.indicator (fun _ => (1 : ℂ)) t * g t‖ ≤ C := by
+  by_cases h : t ∈ S
+  · rw [Set.indicator_of_mem h, one_mul]; exact hb t
+  · rw [Set.indicator_of_notMem h, zero_mul, norm_zero]; exact hC
+
+private theorem indicator_mul_meas {S : Set ℝ} (hS : MeasurableSet S) {g : ℝ → ℂ}
+    (hm : Measurable g) :
+    Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) :=
+  (measurable_const.indicator hS).mul hm
+
+private theorem indicator_split (S : Set ℝ) (g : ℝ → ℂ) :
+    (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t
+      + Sᶜ.indicator (fun _ => (1 : ℂ)) t * g t) = g := by
+  funext t
+  by_cases h : t ∈ S <;>
+    simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+
+/-- `pvmBorelOp_proj_right` with the complement witnesses derived rather than demanded.
+The complement bound needs `0 ≤ C`, which every bound hypothesis carries. -/
+theorem pvmBorelOp_proj_right_of (E : ProjectionValuedMeasure H) (g : ℝ → ℂ) {C : ℝ}
+    (hm : Measurable g) (hb : ∀ t, ‖g t‖ ≤ C) {S : Set ℝ} (hS : MeasurableSet S)
+    (hms : Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t))
+    (hbs : ∀ t, ‖S.indicator (fun _ => (1 : ℂ)) t * g t‖ ≤ C) :
+    (pvmBorelOp E g hm hb).comp ((E.proj S).toClm)
+      = pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) hms hbs := by
+  have hC : 0 ≤ C := le_trans (norm_nonneg (g 0)) (hb 0)
+  have hsum := indicator_split S g
+  refine pvmBorelOp_proj_right E g hm hb hS hms hbs
+    (indicator_mul_meas hS.compl hm) (indicator_mul_bound hC hb) ?_ ?_
+  · rw [hsum]; exact hm
+  · intro t; rw [congrFun hsum t]; exact hb t
+
+/-- `pvmBorelOp_proj_left`, likewise. -/
+theorem pvmBorelOp_proj_left_of (E : ProjectionValuedMeasure H) (g : ℝ → ℂ) {C : ℝ}
+    (hm : Measurable g) (hb : ∀ t, ‖g t‖ ≤ C) {S : Set ℝ} (hS : MeasurableSet S)
+    (hms : Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t))
+    (hbs : ∀ t, ‖S.indicator (fun _ => (1 : ℂ)) t * g t‖ ≤ C) :
+    ((E.proj S).toClm).comp (pvmBorelOp E g hm hb)
+      = pvmBorelOp E (fun t => S.indicator (fun _ => (1 : ℂ)) t * g t) hms hbs := by
+  have hC : 0 ≤ C := le_trans (norm_nonneg (g 0)) (hb 0)
+  have hsum := indicator_split S g
+  refine pvmBorelOp_proj_left E g hm hb hS hms hbs
+    (indicator_mul_meas hS.compl hm) (indicator_mul_bound hC hb) ?_ ?_
+  · rw [hsum]; exact hm
+  · intro t; rw [congrFun hsum t]; exact hb t
+
+
+/-- **Bound-witness independence.** `pvmBorelOp_congr` demands a shared constant `C`;
+this does not, because the operator does not depend on `C` at all — `C` appears only
+inside `Prop`-valued fields, which proof irrelevance collapses. Needed constantly below,
+where the natural bound on a product is `C₁C₂` and the caller supplied something else. -/
+theorem pvmBorelOp_congr' (E : ProjectionValuedMeasure H) {f₁ f₂ : ℝ → ℂ} (h : f₁ = f₂)
+    {C₁ C₂ : ℝ} (m₁ : Measurable f₁) (b₁ : ∀ t, ‖f₁ t‖ ≤ C₁)
+    (m₂ : Measurable f₂) (b₂ : ∀ t, ‖f₂ t‖ ≤ C₂) :
+    pvmBorelOp E f₁ m₁ b₁ = pvmBorelOp E f₂ m₂ b₂ := by
+  subst h; rfl
+
+private theorem indicator_const_eq_smul (S : Set ℝ) (c : ℂ) :
+    (fun t => S.indicator (fun _ => c) t)
+      = fun t => c • (S.indicator (fun _ => (1 : ℂ)) t) := by
+  funext t
+  by_cases h : t ∈ S <;>
+    simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+
+private theorem one_indicator_meas {S : Set ℝ} (hS : MeasurableSet S) :
+    Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t) :=
+  measurable_const.indicator hS
+
+private theorem one_indicator_bound (S : Set ℝ) (t : ℝ) :
+    ‖S.indicator (fun _ => (1 : ℂ)) t‖ ≤ 1 := by
+  by_cases h : t ∈ S <;> simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+
+/-- **Multiplicativity, base case**: a symbol constant on a measurable set and zero off
+it multiplies through the calculus. `c · 1_S` gives `c • E(S)`, the scalar comes out of
+the composition, and `pvmBorelOp_proj_right_of` handles the projection. -/
+theorem pvmBorelOp_mul_const_indicator (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (c : ℂ) {S : Set ℝ} (hS : MeasurableSet S) {Cf Cg Cp : ℝ}
+    (hmf : Measurable f) (hbf : ∀ t, ‖f t‖ ≤ Cf)
+    (hmg : Measurable (fun t => S.indicator (fun _ => c) t))
+    (hbg : ∀ t, ‖S.indicator (fun _ => c) t‖ ≤ Cg)
+    (hmp : Measurable (fun t => S.indicator (fun _ => c) t * f t))
+    (hbp : ∀ t, ‖S.indicator (fun _ => c) t * f t‖ ≤ Cp) :
+    (pvmBorelOp E f hmf hbf).comp
+        (pvmBorelOp E (fun t => S.indicator (fun _ => c) t) hmg hbg)
+      = pvmBorelOp E (fun t => S.indicator (fun _ => c) t * f t) hmp hbp := by
+  have hCf : 0 ≤ Cf := le_trans (norm_nonneg (f 0)) (hbf 0)
+  -- witnesses for the pieces
+  have hm1 := one_indicator_meas hS
+  have hb1 := one_indicator_bound S
+  have hmsf : Measurable (fun t => S.indicator (fun _ => (1 : ℂ)) t * f t) :=
+    indicator_mul_meas hS hmf
+  have hbsf : ∀ t, ‖S.indicator (fun _ => (1 : ℂ)) t * f t‖ ≤ Cf :=
+    indicator_mul_bound hCf hbf
+  have hmcsf : Measurable (fun t => c • (S.indicator (fun _ => (1 : ℂ)) t * f t)) :=
+    hmsf.const_smul c
+  have hbcsf : ∀ t, ‖c • (S.indicator (fun _ => (1 : ℂ)) t * f t)‖ ≤ ‖c‖ * Cf := by
+    intro t
+    rw [norm_smul]
+    exact mul_le_mul_of_nonneg_left (hbsf t) (norm_nonneg c)
+  -- step 1: the left factor is c • E(S)
+  have hgc : pvmBorelOp E (fun t => S.indicator (fun _ => c) t) hmg hbg
+      = c • ((E.proj S).toClm) := by
+    rw [pvmBorelOp_congr' E (indicator_const_eq_smul S c) hmg hbg
+      (hm1.const_smul c) (fun t => by
+        rw [← congrFun (indicator_const_eq_smul S c) t]; exact hbg t)]
+    rw [pvmBorelOp_const_smul E c _ hm1 hb1, pvmBorelOp_indicator E hS hm1 hb1]
+  rw [hgc, ContinuousLinearMap.comp_smul, pvmBorelOp_proj_right_of E f hmf hbf hS hmsf hbsf,
+      ← pvmBorelOp_const_smul E c _ hmsf hbsf hmcsf hbcsf]
+  refine pvmBorelOp_congr' E ?_ hmcsf hbcsf hmp hbp
+  funext t
+  by_cases h : t ∈ S <;>
+    simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+
+
+private theorem simpleFunc_bounded (s : MeasureTheory.SimpleFunc ℝ ℂ) :
+    ∃ C : ℝ, ∀ t : ℝ, ‖s t‖ ≤ C := by
+  obtain ⟨C, hC⟩ := (s.map (fun z : ℂ => ‖z‖)).exists_forall_le
+  exact ⟨C, fun t => hC t⟩
+
+private theorem mul_bound {a b : ℝ → ℂ} {Ca Cb : ℝ}
+    (hCa : 0 ≤ Ca) (ha : ∀ t, ‖a t‖ ≤ Ca) (hb : ∀ t, ‖b t‖ ≤ Cb) (t : ℝ) :
+    ‖a t * b t‖ ≤ Ca * Cb := by
+  rw [norm_mul]
+  exact mul_le_mul (ha t) (hb t) (norm_nonneg _) hCa
+
+/-- The multiplicativity property, as a predicate on simple symbols. -/
+private def MulThrough (E : ProjectionValuedMeasure H)
+    (s : MeasureTheory.SimpleFunc ℝ ℂ) : Prop :=
+  ∀ (f : ℝ → ℂ) {Cf Cg Cp : ℝ}
+    (hmf : Measurable f) (hbf : ∀ t, ‖f t‖ ≤ Cf)
+    (hmg : Measurable (⇑s)) (hbg : ∀ t, ‖s t‖ ≤ Cg)
+    (hmp : Measurable (fun t => s t * f t)) (hbp : ∀ t, ‖s t * f t‖ ≤ Cp),
+    (pvmBorelOp E f hmf hbf).comp (pvmBorelOp E (⇑s) hmg hbg)
+      = pvmBorelOp E (fun t => s t * f t) hmp hbp
+
+/-- **Multiplicativity for every simple symbol**, by `SimpleFunc.induction`.
+
+The base case is `pvmBorelOp_mul_const_indicator`; the additive case is
+`pvmBorelOp_add` plus distributivity of composition, and does not use the disjointness
+of supports that `SimpleFunc.induction` offers. All the length is witness plumbing:
+the measurability and bound hypotheses of `pvmBorelOp` mention the symbol, so every
+decomposition of the symbol has to be accompanied by a decomposition of its witnesses.
+-/
+private theorem mulThrough_all (E : ProjectionValuedMeasure H)
+    (s : MeasureTheory.SimpleFunc ℝ ℂ) : MulThrough E s := by
+  induction s using MeasureTheory.SimpleFunc.induction with
+  | @const c S hS =>
+      intro f Cf Cg Cp hmf hbf hmg hbg hmp hbp
+      have hcoe : ⇑(MeasureTheory.SimpleFunc.piecewise S hS
+          (MeasureTheory.SimpleFunc.const ℝ c) (MeasureTheory.SimpleFunc.const ℝ 0))
+          = fun t => S.indicator (fun _ => c) t := by
+        funext t
+        by_cases h : t ∈ S <;>
+          simp [MeasureTheory.SimpleFunc.coe_piecewise, Set.piecewise, h,
+            Set.indicator_of_mem, Set.indicator_of_notMem]
+      have hmg' : Measurable (fun t => S.indicator (fun _ => c) t) := hcoe ▸ hmg
+      have hbg' : ∀ t, ‖S.indicator (fun _ => c) t‖ ≤ Cg := by
+        intro t; rw [← congrFun hcoe t]; exact hbg t
+      have hmp' : Measurable (fun t => S.indicator (fun _ => c) t * f t) := hmg'.mul hmf
+      have hbp' : ∀ t, ‖S.indicator (fun _ => c) t * f t‖ ≤ Cp := by
+        intro t; rw [← congrFun hcoe t]; exact hbp t
+      rw [pvmBorelOp_congr' E hcoe hmg hbg hmg' hbg',
+          pvmBorelOp_congr' E (by rw [hcoe] :
+            (fun t => (MeasureTheory.SimpleFunc.piecewise S hS
+              (MeasureTheory.SimpleFunc.const ℝ c)
+              (MeasureTheory.SimpleFunc.const ℝ 0)) t * f t)
+              = fun t => S.indicator (fun _ => c) t * f t) hmp hbp hmp' hbp']
+      exact pvmBorelOp_mul_const_indicator E f c hS hmf hbf hmg' hbg' hmp' hbp'
+  | @add s₁ s₂ _hdisj ih₁ ih₂ =>
+      intro f Cf Cg Cp hmf hbf hmg hbg hmp hbp
+      have hCf : 0 ≤ Cf := le_trans (norm_nonneg (f 0)) (hbf 0)
+      obtain ⟨C₁, hC₁⟩ := simpleFunc_bounded s₁
+      obtain ⟨C₂, hC₂⟩ := simpleFunc_bounded s₂
+      have hC₁0 : 0 ≤ C₁ := le_trans (norm_nonneg _) (hC₁ 0)
+      have hC₂0 : 0 ≤ C₂ := le_trans (norm_nonneg _) (hC₂ 0)
+      have hm₁ : Measurable (⇑s₁) := s₁.measurable
+      have hm₂ : Measurable (⇑s₂) := s₂.measurable
+      have hmp₁ : Measurable (fun t => s₁ t * f t) := hm₁.mul hmf
+      have hmp₂ : Measurable (fun t => s₂ t * f t) := hm₂.mul hmf
+      have hbp₁ : ∀ t, ‖s₁ t * f t‖ ≤ C₁ * Cf := mul_bound hC₁0 hC₁ hbf
+      have hbp₂ : ∀ t, ‖s₂ t * f t‖ ≤ C₂ * Cf := mul_bound hC₂0 hC₂ hbf
+      have hcoe : ⇑(s₁ + s₂) = fun t => s₁ t + s₂ t := by
+        funext t; simp [MeasureTheory.SimpleFunc.coe_add]
+      have hsplit : (fun t => (s₁ + s₂) t * f t)
+          = fun t => s₁ t * f t + s₂ t * f t := by
+        funext t; rw [congrFun hcoe t]; ring
+      have hAdd : pvmBorelOp E (⇑(s₁ + s₂)) hmg hbg
+          = pvmBorelOp E (⇑s₁) hm₁ hC₁ + pvmBorelOp E (⇑s₂) hm₂ hC₂ := by
+        rw [pvmBorelOp_congr' E hcoe hmg hbg (hm₁.add hm₂)
+          (fun t => by rw [← congrFun hcoe t]; exact hbg t)]
+        exact pvmBorelOp_add E _ _ hm₁ hC₁ hm₂ hC₂ _ _
+      rw [hAdd, ContinuousLinearMap.comp_add,
+          ih₁ f hmf hbf hm₁ hC₁ hmp₁ hbp₁, ih₂ f hmf hbf hm₂ hC₂ hmp₂ hbp₂,
+          pvmBorelOp_congr' E hsplit hmp hbp (hmp₁.add hmp₂)
+            (fun t => by rw [← congrFun hsplit t]; exact hbp t)]
+      exact (pvmBorelOp_add E _ _ hmp₁ hbp₁ hmp₂ hbp₂ _ _).symm
+
+
+/-- **General multiplicativity of the constructed calculus** (road-001 U3a-3):
+
+    (∫ f dE) ∘ (∫ g dE) = ∫ (g · f) dE
+
+for all bounded measurable `f`, `g`. With `pvmBorelOp_add`, `pvmBorelOp_const_smul`,
+`adjoint_pvmBorelOp` and `pvmBorelOp_one`, the calculus is now a unital `*`-homomorphism
+from the bounded measurable symbols into `H →L[ℂ] H`.
+
+**This is the one place in the whole reconstruction where an approximation argument is
+used**, and it is worth being precise about why. Everything else — the sesquilinear
+form, the operator, the indicator law, self-adjointness, positivity, commutation with
+spectral projections, the sharp norm on real symbols, the Dirac evaluation — came from
+algebraic identities among positive measures, with no limit except the one paragraph
+buying `ℝ`-homogeneity. A product of two polarised integrals is not a polarised
+integral, so the diagonal trick that carried every other property does not reach this
+one, and something has to give.
+
+The argument: the property holds for `g = c·1_S` (`pvmBorelOp_mul_const_indicator`),
+hence for every simple `g` (`mulThrough_all`, by `SimpleFunc.induction`); Mathlib's
+`SimpleFunc.approxOn` approximates a bounded measurable `g` pointwise by simple functions
+bounded by `2‖g‖` (`norm_approxOn_y₀_le` with base point `0`); and
+`pvmBorelOp_tendsto_weak` passes both sides to the limit — the left one after moving
+`∫ f dE` into the other slot with `adjoint_pvmBorelOp`, since only the *right* slot
+converges weakly.
+
+Note the order on the right: `∫ (g · f) dE`, not `∫ (f · g) dE`. They are equal
+(`ℂ` is commutative) but the proof produces the first, and the composition order
+`f ∘ g` is the one that matches. -/
+theorem pvmBorelOp_mul (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ) {Cf Cg Cp : ℝ}
+    (hmf : Measurable f) (hbf : ∀ t, ‖f t‖ ≤ Cf)
+    (hmg : Measurable g) (hbg : ∀ t, ‖g t‖ ≤ Cg)
+    (hmp : Measurable (fun t => g t * f t)) (hbp : ∀ t, ‖g t * f t‖ ≤ Cp) :
+    (pvmBorelOp E f hmf hbf).comp (pvmBorelOp E g hmg hbg)
+      = pvmBorelOp E (fun t => g t * f t) hmp hbp := by
+  have hCf : 0 ≤ Cf := le_trans (norm_nonneg (f 0)) (hbf 0)
+  have hCg : 0 ≤ Cg := le_trans (norm_nonneg (g 0)) (hbg 0)
+  -- the simple approximants
+  set sq : ℕ → MeasureTheory.SimpleFunc ℝ ℂ :=
+    fun n => MeasureTheory.SimpleFunc.approxOn g hmg Set.univ 0 (Set.mem_univ 0) n with hsq
+  have hs_meas : ∀ n, Measurable (⇑(sq n)) := fun n => (sq n).measurable
+  have hs_bdd : ∀ n t, ‖(sq n) t‖ ≤ 2 * Cg := by
+    intro n t
+    have h := MeasureTheory.SimpleFunc.norm_approxOn_y₀_le hmg (Set.mem_univ (0 : ℂ)) t n
+    simp only [sub_zero] at h
+    calc ‖(sq n) t‖ ≤ ‖g t‖ + ‖g t‖ := h
+      _ ≤ Cg + Cg := by gcongr <;> exact hbg t
+      _ = 2 * Cg := by ring
+  have hs_lim : ∀ t, Filter.Tendsto (fun n => (sq n) t) Filter.atTop (nhds (g t)) := by
+    intro t
+    exact MeasureTheory.SimpleFunc.tendsto_approxOn hmg (Set.mem_univ (0 : ℂ)) (by simp)
+  -- the products
+  have hp_meas : ∀ n, Measurable (fun t => (sq n) t * f t) := fun n => (hs_meas n).mul hmf
+  have hp_bdd : ∀ n t, ‖(sq n) t * f t‖ ≤ (2 * Cg) * Cf := by
+    intro n t
+    exact mul_bound (by positivity) (hs_bdd n) hbf t
+  have hp_lim : ∀ t, Filter.Tendsto (fun n => (sq n) t * f t) Filter.atTop
+      (nhds (g t * f t)) := fun t => (hs_lim t).mul tendsto_const_nhds
+  -- conj f, for moving T_f to the left slot
+  -- widened bounds so the limit theorem sees one constant
+  have hbg2 : ∀ t, ‖g t‖ ≤ 2 * Cg := fun t => le_trans (hbg t) (by linarith)
+  have hbp2 : ∀ t, ‖g t * f t‖ ≤ (2 * Cg) * Cf := mul_bound (by positivity) hbg2 hbf
+  set Tf := pvmBorelOp E f hmf hbf with hTf
+  refine ContinuousLinearMap.ext (fun y => ?_)
+  refine ext_inner_left ℂ (fun x => ?_)
+  have hadj : ∀ v : H, @inner ℂ H _ x (Tf v)
+      = @inner ℂ H _ ((ContinuousLinearMap.adjoint Tf) x) v :=
+    fun v => (ContinuousLinearMap.adjoint_inner_left Tf v x).symm
+  -- the n-th identity, from the simple-function case
+  have key : ∀ n : ℕ,
+      @inner ℂ H _ ((ContinuousLinearMap.adjoint Tf) x)
+        ((pvmBorelOp E (⇑(sq n)) (hs_meas n) (hs_bdd n)) y)
+      = @inner ℂ H _ x
+        ((pvmBorelOp E (fun t => (sq n) t * f t) (hp_meas n) (hp_bdd n)) y) := by
+    intro n
+    rw [← hadj]
+    have := mulThrough_all E (sq n) f hmf hbf (hs_meas n) (hs_bdd n)
+      (hp_meas n) (hp_bdd n)
+    rw [← this]
+    rfl
+  -- both sides converge
+  have hL := pvmBorelOp_tendsto_weak E hs_meas hs_bdd hmg hbg2 hs_lim
+    ((ContinuousLinearMap.adjoint Tf) x) y
+  have hR := pvmBorelOp_tendsto_weak E hp_meas hp_bdd hmp hbp2 hp_lim x y
+  simp only [key] at hL
+  have hlimeq := tendsto_nhds_unique hL hR
+  simp only [ContinuousLinearMap.coe_comp', Function.comp_apply]
+  rw [pvmBorelOp_congr' E rfl hmg hbg hmg hbg2,
+      pvmBorelOp_congr' E rfl hmp hbp hmp hbp2, hadj, hlimeq]
+
+/-! ### The sharp constant, unconditionally (road-001 U3a-3, s902)
+
+With multiplicativity in hand the factor of two disappears for every symbol, not just
+real ones: `‖T x‖² = ⟪x, (T* T) x⟫ = ∫ |f|² dμ_x ≤ C²‖x‖²`.
+
+Three norm bounds now coexist and all three are kept deliberately.
+`norm_pvmBorelOp_le` (`2C`) is what the polarisation gives before homogeneity exists,
+and the continuity argument that buys homogeneity consumes it — deleting it would make
+the development circular. `norm_pvmBorelOp_le_of_real` (`C`, real symbols) goes through
+the numerical radius and is independent of multiplicativity. This one is unconditional.
+Two independent proofs of the same constant on the overlap is a check, not clutter. -/
+
+/-- **The sharp norm bound, for every bounded measurable symbol**: `‖(∫ f dE) x‖ ≤ C‖x‖`.
+
+Multiplicativity closes the last gap between the reconstruction and the carrier it
+replaces. `‖T x‖² = ⟪T x, T x⟫ = ⟪x, (T* T) x⟫`, and `T* T = ∫ (f · conj f) dE` by
+`adjoint_pvmBorelOp` and `pvmBorelOp_mul`, so the left side is `∫ |f|² dμ_x`, capped by
+`C² μ_x(ℝ) = C²‖x‖²`.
+
+This supersedes `norm_pvmBorelOp_le_of_real`, which got the same constant for real
+symbols only. That proof is kept: it runs through the numerical radius rather than
+through multiplicativity, so it survives independently of this section, and the two
+routes agreeing is a check on both.
+
+`norm_pvmBorelOp_le` (the `2C` version) is also kept — it is the bound available before
+homogeneity, and the continuity argument that buys homogeneity consumes it. Removing it
+would make this file's own development circular. -/
+theorem norm_pvmBorelOp_apply_le_sharp (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    {C : ℝ} (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C) (x : H) :
+    ‖(pvmBorelOp E f hm hb) x‖ ≤ C * ‖x‖ := by
+  have hC : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hb 0)
+  have hmc : Measurable (fun t => (starRingEnd ℂ) (f t)) :=
+    continuous_star.measurable.comp hm
+  have hbc : ∀ t, ‖(starRingEnd ℂ) (f t)‖ ≤ C := by
+    intro t; rw [RCLike.norm_conj]; exact hb t
+  have hmp : Measurable (fun t => f t * (starRingEnd ℂ) (f t)) := hm.mul hmc
+  have hbp : ∀ t, ‖f t * (starRingEnd ℂ) (f t)‖ ≤ C * C := by
+    intro t
+    rw [norm_mul]
+    exact mul_le_mul (hb t) (hbc t) (norm_nonneg _) hC
+  set T := pvmBorelOp E f hm hb with hT
+  have hadj : ContinuousLinearMap.adjoint T = pvmBorelOp E (fun t => (starRingEnd ℂ) (f t)) hmc hbc :=
+    adjoint_pvmBorelOp E f hm hb hmc hbc
+  have hmul := pvmBorelOp_mul E (fun t => (starRingEnd ℂ) (f t)) f hmc hbc hm hb hmp hbp
+  have hstep : @inner ℂ H _ (T x) (T x)
+      = ∫ t, f t * (starRingEnd ℂ) (f t) ∂(scalarPVMMeasure E x) := by
+    rw [← ContinuousLinearMap.adjoint_inner_right T x (T x), hadj]
+    have : (pvmBorelOp E (fun t => (starRingEnd ℂ) (f t)) hmc hbc) (T x)
+        = (pvmBorelOp E (fun t => f t * (starRingEnd ℂ) (f t)) hmp hbp) x := by
+      rw [← hmul]; rfl
+    rw [this, inner_pvmBorelOp_self]
+  have hnormsq : ‖T x‖ ^ 2 = ‖(∫ t, f t * (starRingEnd ℂ) (f t) ∂(scalarPVMMeasure E x))‖ := by
+    rw [← hstep, inner_self_eq_norm_sq_to_K]
+    simp
+  have hle : ‖(∫ t, f t * (starRingEnd ℂ) (f t) ∂(scalarPVMMeasure E x))‖ ≤ (C * C) * ‖x‖ ^ 2 :=
+    norm_integral_scalarPVMMeasure_le E x hbp
+  have hfinal : ‖T x‖ ^ 2 ≤ (C * ‖x‖) ^ 2 := by
+    rw [hnormsq]
+    calc ‖(∫ t, f t * (starRingEnd ℂ) (f t) ∂(scalarPVMMeasure E x))‖
+        ≤ (C * C) * ‖x‖ ^ 2 := hle
+      _ = (C * ‖x‖) ^ 2 := by ring
+  nlinarith [norm_nonneg (T x), norm_nonneg x, mul_nonneg hC (norm_nonneg x)]
+
+/-- The operator-norm form: `‖∫ f dE‖ ≤ C`, no hypothesis on the symbol beyond bounded
+and measurable. This is `norm_integralBounded_le` exactly, and the reconstruction now
+meets it clause for clause on every symbol rather than only on real ones. -/
+theorem norm_pvmBorelOp_le_sharp (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    {C : ℝ} (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C) :
+    ‖pvmBorelOp E f hm hb‖ ≤ C :=
+  ContinuousLinearMap.opNorm_le_bound _ (le_trans (norm_nonneg (f 0)) (hb 0))
+    (fun x => norm_pvmBorelOp_apply_le_sharp E f hm hb x)
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -3514,5 +3895,12 @@ assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_mul_indicator
 assert_pure_kernel ProjectionValuedMeasure.integral_scalarPVMMeasure_tendsto_of_dominated
 assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_tendsto_of_dominated
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_tendsto_weak
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_proj_right_of
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_proj_left_of
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_congr'
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_mul_const_indicator
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_mul
+assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_apply_le_sharp
+assert_pure_kernel ProjectionValuedMeasure.norm_pvmBorelOp_le_sharp
 end PhysProof
 -- ============================================================
