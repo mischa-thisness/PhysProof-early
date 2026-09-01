@@ -5985,6 +5985,119 @@ assert_not_axiom IndicatorBddRefutation.IbW_spec uses
 assert_not_axiom IndicatorBddRefutation.step_tendsto uses
   weighted_stepFun_L2_convergence
 
+/-! ### The SECOND refuted axiom, settled the same way (s902)
+
+`integralBounded_indicatorBdd_tendsto_axiom` asserts that
+`∫ 1_{‖f‖ ≤ N} dE → I` strongly as `N → ∞`. For `integralBounded` that is refuted
+(`dyadic_reading_refuted`, s804): any construction that reads the dyadic limit gets `0`
+at every `N` for a suitable symbol, and `0` does not converge to `1`.
+
+For the reconstruction it is a **theorem**, and an easy one, because
+`pvmBorelOp_indicator` turns the whole question into a statement about the PVM alone:
+`∫ 1_{S_N} dE = E(S_N)`, the `S_N` increase, their union is everything since `‖f t‖` is
+always finite, and `E` is continuous from below. No estimate, no limit of operators —
+`tendsto_proj_iUnion_of_monotone` does it.
+
+The pattern of both s902 refutation/repair pairs is the same: the false statements are
+false about a *sampling scheme*, and the reconstruction has no sampling scheme to be
+wrong about. -/
+
+/-- The set `{t : ‖f t‖ ≤ N}` that `indicatorBdd f N` indicates. -/
+private def bddSet (f : ℝ → ℂ) (N : ℕ) : Set ℝ := {t : ℝ | ‖f t‖ ≤ (N : ℝ)}
+
+private theorem bddSet_measurable {f : ℝ → ℂ} (hf : Measurable f) (N : ℕ) :
+    MeasurableSet (bddSet f N) :=
+  measurableSet_le (hf.norm) measurable_const
+
+/-- `indicatorBdd f N` IS the indicator of `bddSet f N` — so the statement below is
+literally the axiom's statement, not an analogue of it. -/
+private theorem indicatorBdd_eq_indicator (f : ℝ → ℂ) (N : ℕ) :
+    indicatorBdd f N = fun t => (bddSet f N).indicator (fun _ => (1 : ℂ)) t := by
+  funext t
+  by_cases h : ‖f t‖ ≤ (N : ℝ)
+  · simp [indicatorBdd, bddSet, h, Set.indicator_of_mem]
+  · simp [indicatorBdd, bddSet, h, Set.indicator_of_notMem]
+
+private theorem bddSet_monotone (f : ℝ → ℂ) : Monotone (bddSet f) := by
+  intro N M hNM t ht
+  have hcast : (N : ℝ) ≤ (M : ℝ) := Nat.cast_le.mpr hNM
+  exact le_trans ht hcast
+
+private theorem bddSet_iUnion (f : ℝ → ℂ) : (⋃ N : ℕ, bddSet f N) = Set.univ := by
+  ext t
+  simp only [Set.mem_iUnion, Set.mem_univ, iff_true, bddSet, Set.mem_setOf_eq]
+  obtain ⟨N, hN⟩ := exists_nat_ge ‖f t‖
+  exact ⟨N, hN⟩
+
+/-- **The second refuted axiom's statement, proved for the reconstruction.**
+
+`(∫ 1_{‖f‖ ≤ N} dE) x → x` as `N → ∞`, for every measurable `f`, every PVM and every
+vector — the exact content of `integralBounded_indicatorBdd_tendsto_axiom`, which is
+refuted for `integralBounded` by `dyadic_reading_refuted` (s804).
+
+The proof is three lines of PVM continuity because `pvmBorelOp_indicator` removes the
+calculus from the question entirely: the operators in the sequence *are* the projections
+`E({‖f‖ ≤ N})`, those sets increase to `ℝ` (a complex number always has finite modulus),
+and a PVM is continuous from below. -/
+theorem pvmBorelOp_indicatorBdd_tendsto (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf : Measurable f) (x : H)
+    (hm : ∀ N : ℕ, Measurable (fun t => (bddSet f N).indicator (fun _ => (1 : ℂ)) t))
+    (hb : ∀ N : ℕ, ∀ t : ℝ, ‖(bddSet f N).indicator (fun _ => (1 : ℂ)) t‖ ≤ 1) :
+    Filter.Tendsto (fun N : ℕ =>
+      (pvmBorelOp E (fun t => (bddSet f N).indicator (fun _ => (1 : ℂ)) t)
+        (hm N) (hb N)) x) Filter.atTop (nhds x) := by
+  have hstep : ∀ N : ℕ,
+      (pvmBorelOp E (fun t => (bddSet f N).indicator (fun _ => (1 : ℂ)) t) (hm N) (hb N)) x
+        = (E.proj (bddSet f N)).toClm x := by
+    intro N
+    rw [pvmBorelOp_indicator E (bddSet_measurable hf N) (hm N) (hb N)]
+  simp only [hstep]
+  have hlim := tendsto_proj_iUnion_of_monotone E (bddSet_monotone f) x
+  rw [bddSet_iUnion, E.proj_univ] at hlim
+  simpa [OrthogonalProjection.id] using hlim
+
+assert_no_sorry pvmBorelOp_indicatorBdd_tendsto
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_indicatorBdd_tendsto
+
+private theorem bddSet_indicator_measurable {f : ℝ → ℂ} (hf : Measurable f) (N : ℕ) :
+    Measurable (fun t => (bddSet f N).indicator (fun _ => (1 : ℂ)) t) :=
+  measurable_const.indicator (bddSet_measurable hf N)
+
+private theorem bddSet_indicator_norm_le (f : ℝ → ℂ) (N : ℕ) (t : ℝ) :
+    ‖(bddSet f N).indicator (fun _ => (1 : ℂ)) t‖ ≤ 1 := by
+  by_cases h : t ∈ bddSet f N <;> simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+
+/-- **The same theorem in the axiom's own vocabulary.**
+
+`pvmBorelOp_indicatorBdd_tendsto` is stated over `bddSet`, the set
+`indicatorBdd f N` indicates. Restated here on `indicatorBdd` itself, so that this and
+`integralBounded_indicatorBdd_tendsto_axiom_yields_false` are visibly statements about
+the *same* symbol family rather than about two things that happen to be equal — the
+same discipline `pvmBorelOpB` exists to enforce against `integralBounded`.
+
+Refuted for `integralBounded`, proved for the reconstruction. That is both of s902's
+axiom pairs closed from both sides. -/
+theorem pvmBorelOp_indicatorBdd_tendsto_axiom_form (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf : Measurable f) (x : H)
+    (hm : ∀ N : ℕ, Measurable (indicatorBdd f N))
+    (hb : ∀ (N : ℕ) (t : ℝ), ‖indicatorBdd f N t‖ ≤ 1) :
+    Filter.Tendsto (fun N : ℕ => (pvmBorelOp E (indicatorBdd f N) (hm N) (hb N)) x)
+      Filter.atTop (nhds x) := by
+  have heq : ∀ N : ℕ, pvmBorelOp E (indicatorBdd f N) (hm N) (hb N)
+      = pvmBorelOp E (fun t => (bddSet f N).indicator (fun _ => (1 : ℂ)) t)
+          (bddSet_indicator_measurable hf N) (bddSet_indicator_norm_le f N) :=
+    fun N => pvmBorelOp_congr E (indicatorBdd_eq_indicator f N) _ _ _ _
+  simp only [heq]
+  exact pvmBorelOp_indicatorBdd_tendsto E f hf x
+    (bddSet_indicator_measurable hf) (bddSet_indicator_norm_le f)
+
+assert_no_sorry pvmBorelOp_indicatorBdd_tendsto_axiom_form
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_indicatorBdd_tendsto_axiom_form
+assert_not_axiom pvmBorelOp_indicatorBdd_tendsto_axiom_form uses
+  integralBounded_indicatorBdd_tendsto_axiom
+assert_not_axiom pvmBorelOp_indicatorBdd_tendsto_axiom_form uses
+  weighted_stepFun_L2_convergence
+
 private theorem integralDomain_dense (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_meas : Measurable f) : Dense ((integralDomain E f hf_meas : Submodule ℂ H) : Set H) := by
   -- Strategy: For any x ∈ H, the sequence integralBounded(indicatorBdd f N)(x)
