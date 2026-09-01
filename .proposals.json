@@ -1524,6 +1524,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-09-01-002",
+      "created_at": "2026-09-01T07:02:00Z",
+      "expires_at": "2026-10-01T07:02:00Z",
+      "session": 902,
+      "level": 2,
+      "title": "Retire tendsto_product_tfc_axiom: orphaned by the s902 dead-carrier sweep",
+      "rationale": "FINDING. tendsto_product_tfc_axiom (private, SpectralTheorem.lean; registered in PhysProof/Axioms/MathLibDebt.lean) had exactly ONE consumer in the tree: the theorem tendsto_product_tfc, which s902 deleted as a zero-consumer contaminated carrier with a landed axiom-free successor. Fresh grep after the deletion: no remaining code consumers, only prose mentions (PVMIntegration.lean:5662 cites it as a same-class example, and the MathLibDebt entry itself).\n\nWHY THIS IS A PROPOSAL AND NOT AN EXECUTION. Road-001's authority line covers the two KERNEL-REFUTED axioms (weighted_stepFun_L2_convergence and integralBounded_indicatorBdd_tendsto_axiom) under prop-2026-08-08-005 plus the s826 standing authorization. tendsto_product_tfc_axiom is a different class -- Mathlib-debt, not refuted -- and its registry entry is a documented surface. Deleting it is outside what I was authorized to do while executing the road, so I stopped and filed instead.\n\nWHAT THE CHANGE WOULD BE, and there is a precedent for exactly this shape. MathLibDebt.lean already carries one removal in the required form: 'spectral_theorem_axiom -- entry REMOVED s797 (prop-2026-08-02-004): the axiom was DELETED (superseded by the proved spectral_theoremB, s781; tombstone in SpectralTheorem.lean preserves the s733 ZFC-independence finding).' So: delete the axiom declaration, replace the registry string with a tombstone comment naming the session and the reason, and check whether any doc count needs the AUTO-STATE treatment.\n\nARGUMENT FOR. An axiom with no consumers is dead weight that still counts against the tree in every axiom census, and it is the cheapest possible axiom retirement -- nothing depends on it, so nothing can break. It is also the honest disposition: the axiom existed to discharge one theorem, and that theorem is gone.\n\nARGUMENT AGAINST, stated so the decision is real. The axiom's docstring carries a Reed-Simon citation and an upstream-gap analysis that may be worth keeping as a record of what the product-multiplicativity gap WAS -- the tombstone convention preserves that, but only if whoever executes writes the tombstone properly. And s902 landed pvmBorelOp_mul, general multiplicativity for the bounded calculus, which is most of what that axiom was reaching for; a future session might prefer to RESTATE the axiom's content as a theorem over the reconstruction rather than delete the record of it.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
