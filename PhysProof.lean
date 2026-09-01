@@ -598,6 +598,18 @@ import PhysProof.Interactive.Explore
 -- `assert_not_axiom` guards in PVMIntegration.lean): without that core, a proof
 -- of `False` in this neighbourhood would be worthless, since `False` is already
 -- derivable here.
+-- s902: a THIRD name joins for the same reason and under the same discipline.
+-- `integralBounded_not_indicatorCalculus` proves that `integralBounded` fails
+-- the indicator law `∫ 1_S dE = E S` at the Dirac PVM on 1/3 — so it is not a
+-- functional calculus, which is the statement road-001 U3a's reconstruction
+-- exists to establish. A theorem about `integralBounded` must name
+-- `integralBounded`, hence the carrier. Its axiom-free core is
+-- `stepApprox_limit_ne_pvm_on_atom` (pure kernel, verified): the step
+-- approximations of `1_{1/3}` are identically zero — no dyadic grid point is
+-- ever 1/3 — so they converge, to 0, while `E {1/3}` is the identity. The
+-- companion `stepApprox_tendsto_atom_of_continuous` (also pure kernel) shows
+-- the same sampler gets the same atom RIGHT on continuous symbols, which is
+-- what makes path (b) above the surviving route rather than a preference.
 assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence to
   PhysProof.PVMRepresents
@@ -616,6 +628,7 @@ assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto
   PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom
   PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false
+  PhysProof.ProjectionValuedMeasure.integralBounded_not_indicatorCalculus
   PhysProof.ProjectionValuedMeasure.integralBounded_one
   PhysProof.ProjectionValuedMeasure.integralBounded_proof_irrel
   PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox

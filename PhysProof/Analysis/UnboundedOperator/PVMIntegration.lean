@@ -3881,6 +3881,88 @@ theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
   rw [InnerProductSpace.continuousLinearMapOfBilin_apply]
   rfl
 
+/-! ### The property a PVM integral must have, named (s902)
+
+`∫ 1_S dE = E(S)` is what makes an integral against a projection-valued measure
+a *functional calculus* rather than an arbitrary limit — the whole point of the
+construction. Until now it was written nowhere in this module, so nothing could
+be said to fail it. It is named here as a `def : Prop` in the s888 idiom (no
+proof, no `sorry`, nothing counted), so that the road-001 U3a reconstruction has
+a target and the theorem below has something to refute. -/
+
+/-- **The indicator law**: an integral `I` against `E` deserves the name
+functional calculus only if it sends `1_S` to `E S`. Stated over the candidate
+`I` so that both the measurable and the continuous constructions can be tested
+against it. -/
+def IndicatorCalculusProperty (E : ProjectionValuedMeasure H)
+    (I : ∀ f : ℝ → ℂ, (∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) → Measurable f →
+      (H →L[ℂ] H)) : Prop :=
+  ∀ (S : Set ℝ) (_hS : MeasurableSet S)
+    (hb : ∃ C : ℝ, ∀ t : ℝ, ‖(S.indicator (fun _ => (1 : ℂ))) t‖ ≤ C)
+    (hm : Measurable (S.indicator (fun _ => (1 : ℂ)))),
+    I (S.indicator (fun _ => (1 : ℂ))) hb hm = (E.proj S).toClm
+
+/-- The Dirac step approximations of the atom's indicator vanish on every
+vector, not just on `1` — `stepApprox` is a continuous linear map and `ℂ` is
+one-dimensional. -/
+private lemma stepApprox_atomWitness_apply (x : ℂ) (n : ℕ) :
+    (stepApprox (diracPVM (1 / 3)) atomWitness n) x = 0 := by
+  have hx : x = x • (1 : ℂ) := by rw [smul_eq_mul, mul_one]
+  rw [hx, map_smul, stepApprox_atomWitness_eq_zero n, smul_zero]
+
+/-- **`integralBounded` is provably NOT a functional calculus.**
+
+Not "unproved", not "undetermined": it *fails* the indicator law, at the Dirac
+PVM on `1/3` and `S = {1/3}`. There the step approximations converge — they are
+identically zero, because no dyadic grid point is ever `1/3` — so
+`integralBounded` is genuinely defined and genuinely equal to `0`, while
+`E {1/3}` is the identity.
+
+This is the statement road-001's U3a target needs, and it is the reason that
+target is a reconstruction rather than a proof: one cannot prove a property the
+construction does not have. The companion
+`stepApprox_tendsto_atom_of_continuous` shows the same sampler *does* satisfy
+the law's spirit on continuous symbols, which is what makes the resolvent-first
+route the surviving one. -/
+theorem integralBounded_not_indicatorCalculus :
+    ¬ IndicatorCalculusProperty (diracPVM (1 / 3))
+        (fun f hb hm => integralBounded (diracPVM (1 / 3)) f hb hm) := by
+  intro hcalc
+  have hb : ∃ C : ℝ, ∀ t : ℝ,
+      ‖(({(1 : ℝ) / 3} : Set ℝ).indicator (fun _ => (1 : ℂ))) t‖ ≤ C :=
+    ⟨1, atomWitness_norm_le⟩
+  have hm : Measurable (({(1 : ℝ) / 3} : Set ℝ).indicator (fun _ => (1 : ℂ))) :=
+    atomWitness_measurable
+  have hkey := hcalc {(1 : ℝ) / 3} (measurableSet_singleton _) hb hm
+  -- the left side is 0: the approximations are identically zero, hence converge
+  have hconv : ∀ x : ℂ, ∃ l : ℂ, Filter.Tendsto
+      (fun n => (stepApprox (diracPVM (1 / 3)) atomWitness n) x)
+      Filter.atTop (nhds l) := by
+    intro x
+    refine ⟨0, ?_⟩
+    have : (fun n => (stepApprox (diracPVM (1 / 3)) atomWitness n) x)
+        = fun _ : ℕ => (0 : ℂ) := funext (stepApprox_atomWitness_apply x)
+    rw [this]
+    exact tendsto_const_nhds
+  have hzero : (integralBounded (diracPVM (1 / 3))
+      (({(1 : ℝ) / 3} : Set ℝ).indicator (fun _ => (1 : ℂ))) hb hm) (1 : ℂ) = 0 := by
+    rw [integralBounded_eq_pvmIntegralOp (diracPVM (1 / 3))
+      (({(1 : ℝ) / 3} : Set ℝ).indicator (fun _ => (1 : ℂ))) hb
+      (hf_meas := hm) hconv]
+    simp only [pvmIntegralOp, LinearMap.mkContinuous_apply]
+    show limUnder Filter.atTop
+      (fun n => (stepApprox (diracPVM (1 / 3)) atomWitness n) (1 : ℂ)) = 0
+    exact (stepApprox_limit_ne_pvm_on_atom.1).limUnder_eq
+  -- the right side is 1
+  have hone : ((diracPVM (1 / 3)).proj {(1 : ℝ) / 3}).toClm (1 : ℂ) = 1 :=
+    diracPVM_proj_mem (Set.mem_singleton _) 1
+  have := congrArg (fun T : ℂ →L[ℂ] ℂ => T (1 : ℂ)) hkey
+  simp only at this
+  rw [hzero, hone] at this
+  exact zero_ne_one this
+
+assert_no_sorry integralBounded_not_indicatorCalculus
+
 /-- **Continuous-f variant of `integralBounded_eq_pvmIntegralOp`**
     (s498, ST-A6 Artifact 8). The axiom-free `integralBoundedContinuous`
     coincides with `pvmIntegralOp` for bounded continuous f. -/
