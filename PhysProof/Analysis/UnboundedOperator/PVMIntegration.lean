@@ -79,6 +79,7 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertNotAxiom
+import PhysProof.Util.AssertPureKernel
 import PhysProof.Linter
 
 noncomputable section
@@ -163,6 +164,36 @@ noncomputable def pvmIntegralOp (E : ProjectionValuedMeasure H)
   let hC_nn : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hC 0)
   (pvmIntegralMap E f C hC_nn hC hconv).mkContinuous C
     (norm_pvmIntegralMap_le E f C hC_nn hC hconv)
+
+/-- **The norm bound at the honest primitive** (road-001 U3a, s901).
+
+`‖(∫ f dE) x‖ ≤ C·‖x‖` for any `C` bounding `f`, stated on `pvmIntegralOp` —
+which takes its convergence as an explicit hypothesis and is therefore
+**pure-kernel**.
+
+`norm_integralBounded_le` (`SpectralTheorem.lean`) is this same bound read at
+`integralBounded`, and so inherits that definition's refuted warrant: the
+convergence `integralBounded`'s body binds is false for general measurable `f`
+(`stepApprox_convergence_refuted`, s900). The *mathematical content* carries no
+such debt, and this is where it lives — any consumer able to supply `hconv` by
+some other route (continuity, uniform continuity, or the charter Layer 1
+convergence work) gets the bound with the standard three axioms and nothing
+else.
+
+That the content is clean while the provenance is not is the whole shape of
+road-001: `pvmIntegralOp`, `pvmIntegralMap` and `norm_pvmIntegralMap_le` were
+already pure-kernel; only `integralBounded` is not. U3a is therefore a
+migration, not a construction. -/
+theorem norm_pvmIntegralOp_le (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C)
+    (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hconv : ∀ x, ∃ l, Filter.Tendsto
+        (fun n => (stepApprox E f n) x) Filter.atTop (nhds l))
+    (x : H) :
+    ‖(pvmIntegralOp E f hf_bdd hconv) x‖ ≤ C * ‖x‖ := by
+  simp only [pvmIntegralOp, LinearMap.mkContinuous_apply]
+  change ‖(pvmIntegralMap E f C hC hf hconv) x‖ ≤ C * ‖x‖
+  exact norm_pvmIntegralMap_le E f C hC hf hconv x
 
 noncomputable def sesquilinearFormOfBounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
@@ -5788,5 +5819,12 @@ assert_no_sorry ProjectionValuedMeasure.sub_bdd
 assert_no_sorry ProjectionValuedMeasure.integralBoundedContinuous_smul
 assert_no_sorry ProjectionValuedMeasure.integralBoundedContinuous_neg
 assert_no_sorry ProjectionValuedMeasure.integralBoundedContinuous_sub
+assert_no_sorry ProjectionValuedMeasure.norm_pvmIntegralOp_le
+-- road-001 U3a (s901): the norm bound's CONTENT is axiom-free; only
+-- `integralBounded`'s provenance is not. Pinned so that stays true.
+assert_pure_kernel ProjectionValuedMeasure.norm_pvmIntegralOp_le
+assert_pure_kernel ProjectionValuedMeasure.pvmIntegralOp
+assert_pure_kernel ProjectionValuedMeasure.norm_pvmIntegralMap_le
+assert_pure_kernel ProjectionValuedMeasure.integralBoundedContinuous
 end PhysProof
 -- ============================================================
