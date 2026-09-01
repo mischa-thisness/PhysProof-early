@@ -2174,6 +2174,304 @@ theorem offDiagIntegral_add_right_indicator_agrees (E : ProjectionValuedMeasure 
     ((measurable_const.indicator hS)) (fun t => ?_)
   by_cases h : t ∈ S <;> simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
 
+/-! ### General-symbol sesquilinearity: homogeneity, and the form is complete (s902)
+
+The block above closed the *additive* half and named `ℝ`-homogeneity as the one place a
+genuine limiting argument is still required. It is required, and it is here — but it is
+one paragraph long, not a theory.
+
+`norm_offDiagIntegral_le` is quadratic, so it does not vanish as `y → 0` and cannot give
+continuity by itself. Additivity supplies the missing factor: evaluate at `n • y` (still
+inside the unit ball when `‖y‖ ≤ 1/n`) and divide by `n`. That is
+`norm_offDiagIntegral_le_of_norm_le_inv`, the only limit taken anywhere in the
+general-symbol lift. From there `continuous_of_continuousAt_zero` and
+`AddMonoidHom.toRealLinearMap` are mechanical, `i`-homogeneity is already free, and
+`c = c.re + c.im · i` assembles the two into full `ℂ`-homogeneity.
+
+Both slots are done here, and they are done by the *same* argument run twice, because
+`norm_offDiagIntegral_le` is symmetric in `‖x‖` and `‖y‖`. The asymmetry — antilinear on
+the left, linear on the right — enters at exactly one place, the sign in
+`offDiagIntegral_I_smul_left`, and it enters before any analysis: it is a rearrangement
+of four shifted states, not a limit.
+
+Net: `(x, y) ↦ ∫ f dμ_{x,y}` is a **bounded sesquilinear form** for every bounded
+measurable `f`. Charter Layer 1 (in-house spectral theory). -/
+
+/-- The right slot of the off-diagonal integral, packaged as an additive
+homomorphism `y ↦ ∫ f dμ_{x,y}`. Existence of the bundle is exactly
+`offDiagIntegral_add_right_of_bounded`; what it buys is `map_nsmul`, and through it
+the `ℕ`-homogeneity that turns the *quadratic* bound `norm_offDiagIntegral_le` into a
+*vanishing* one near `0`. -/
+noncomputable def offDiagRightHom (E : ProjectionValuedMeasure H) (x : H) (f : ℝ → ℂ)
+    {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) : H →+ ℂ :=
+  AddMonoidHom.mk' (fun y => offDiagIntegral E f x y)
+    (fun y₁ y₂ => offDiagIntegral_add_right_of_bounded E x y₁ y₂ hf_meas hf_bdd)
+
+/-- `offDiagRightHom` is the off-diagonal integral, definitionally. -/
+theorem offDiagRightHom_apply (E : ProjectionValuedMeasure H) (x y : H) (f : ℝ → ℂ)
+    {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    offDiagRightHom E x f hf_meas hf_bdd y = offDiagIntegral E f x y := rfl
+
+/-- `ℕ`-homogeneity in the right state, free from additivity. -/
+theorem offDiagIntegral_nsmul_right (E : ProjectionValuedMeasure H) (x y : H) (n : ℕ)
+    {f : ℝ → ℂ} {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    offDiagIntegral E f x (n • y) = n • offDiagIntegral E f x y :=
+  map_nsmul (offDiagRightHom E x f hf_meas hf_bdd) n y
+
+/-- **The estimate that converts a quadratic bound into continuity.**
+
+For `‖w‖ ≤ 1/n`, `‖∫ f dμ_{x,w}‖ ≤ C(‖x‖² + 1)/n`.
+
+The bound `norm_offDiagIntegral_le` does not vanish as `w → 0` — its `C‖x‖²` term is
+constant — so it cannot give continuity on its own. Additivity can: evaluate at `n • w`,
+which still has norm `≤ 1`, and divide by `n`. This is the standard
+"additive + locally bounded ⟹ continuous" argument, and it is the only place in the
+whole general-symbol lift where a limit is taken at all. -/
+theorem norm_offDiagIntegral_le_of_norm_le_inv (E : ProjectionValuedMeasure H) (x : H)
+    {f : ℝ → ℂ} {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C)
+    (n : ℕ) (hn : 0 < n) (w : H) (hw : ‖w‖ ≤ 1 / n) :
+    ‖offDiagIntegral E f x w‖ ≤ C * (‖x‖ ^ 2 + 1) / n := by
+  have hC : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hf_bdd 0)
+  have hnR : (0 : ℝ) < n := by exact_mod_cast hn
+  have hnorm_nsmul : ‖(n : ℕ) • w‖ = n * ‖w‖ := by
+    rw [← Nat.cast_smul_eq_nsmul ℝ, norm_smul]; simp
+  have hnw : ‖(n : ℕ) • w‖ ≤ 1 := by
+    rw [hnorm_nsmul]
+    calc (n : ℝ) * ‖w‖ ≤ (n : ℝ) * (1 / n) := by gcongr
+      _ = 1 := by field_simp
+  have hbig := norm_offDiagIntegral_le E x ((n : ℕ) • w) hf_bdd
+  rw [offDiagIntegral_nsmul_right E x w n hf_meas hf_bdd] at hbig
+  have hns : ‖(n : ℕ) • offDiagIntegral E f x w‖ = n * ‖offDiagIntegral E f x w‖ := by
+    rw [nsmul_eq_mul, norm_mul]; simp
+  rw [hns] at hbig
+  have hsq : C * (‖x‖ ^ 2 + ‖(n : ℕ) • w‖ ^ 2) ≤ C * (‖x‖ ^ 2 + 1) := by
+    have h1 : ‖(n : ℕ) • w‖ ^ 2 ≤ 1 := by
+      nlinarith [norm_nonneg ((n : ℕ) • w)]
+    nlinarith
+  rw [le_div_iff₀ hnR]
+  linarith
+
+/-- **Continuity in the right state**, from additivity plus the shrinking estimate.
+`continuous_of_continuousAt_zero` does the rest: an additive map continuous at `0` is
+continuous everywhere. -/
+theorem continuous_offDiagIntegral_right (E : ProjectionValuedMeasure H) (x : H)
+    {f : ℝ → ℂ} {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    Continuous (fun y => offDiagIntegral E f x y) := by
+  have hC : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hf_bdd 0)
+  refine continuous_of_continuousAt_zero (offDiagRightHom E x f hf_meas hf_bdd) ?_
+  show ContinuousAt (fun y => offDiagIntegral E f x y) 0
+  rw [ContinuousAt, offDiagIntegral_zero_right, NormedAddGroup.tendsto_nhds_zero]
+  intro ε hε
+  obtain ⟨n, hn⟩ := exists_nat_gt (C * (‖x‖ ^ 2 + 1) / ε)
+  have hnn : (0 : ℝ) ≤ C * (‖x‖ ^ 2 + 1) / ε := by positivity
+  have hnR : (0 : ℝ) < n := lt_of_le_of_lt hnn hn
+  have hnpos : 0 < n := by exact_mod_cast hnR
+  filter_upwards [Metric.ball_mem_nhds (0 : H) (show (0 : ℝ) < 1 / n by positivity)] with w hw
+  have hwle : ‖w‖ ≤ 1 / n := by
+    have : dist w (0 : H) < 1 / n := hw
+    rw [dist_eq_norm, sub_zero] at this
+    exact this.le
+  calc ‖offDiagIntegral E f x w‖
+      ≤ C * (‖x‖ ^ 2 + 1) / n :=
+        norm_offDiagIntegral_le_of_norm_le_inv E x hf_meas hf_bdd n hnpos w hwle
+    _ < ε := by
+        rw [div_lt_iff₀ hnR]
+        rw [div_lt_iff₀ hε] at hn
+        linarith
+
+/-- **ℝ-homogeneity in the right state** — the brick s902 opened this section by
+naming as *not yet landed*. Additivity gives only `ℚ`-homogeneity; `ℝ` needs
+continuity, and `AddMonoidHom.toRealLinearMap` is the exit once continuity is in hand. -/
+theorem offDiagIntegral_real_smul_right (E : ProjectionValuedMeasure H) (r : ℝ) (x y : H)
+    {f : ℝ → ℂ} {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    offDiagIntegral E f x (r • y) = (r : ℂ) * offDiagIntegral E f x y := by
+  have hcont : Continuous ⇑(offDiagRightHom E x f hf_meas hf_bdd) :=
+    continuous_offDiagIntegral_right E x hf_meas hf_bdd
+  have hmap := ((offDiagRightHom E x f hf_meas hf_bdd).toRealLinearMap hcont).map_smul r y
+  have hco : ∀ z : H,
+      ((offDiagRightHom E x f hf_meas hf_bdd).toRealLinearMap hcont) z
+        = offDiagIntegral E f x z := fun _ => rfl
+  rw [← hco (r • y), hmap, hco y]
+  rw [← Complex.coe_smul, smul_eq_mul]
+
+/-- **ℂ-homogeneity in the right state**: `∫ f dμ_{x, c y} = c ∫ f dμ_{x,y}`.
+
+`c = c.re + c.im · i` splits the scalar into a real part (handled by
+`offDiagIntegral_real_smul_right`) and an imaginary part (handled by the
+hypothesis-free `offDiagIntegral_I_smul_right`). With
+`offDiagIntegral_add_right_of_bounded` this completes **linearity in the right slot**
+for every bounded measurable symbol. -/
+theorem offDiagIntegral_smul_right_of_bounded (E : ProjectionValuedMeasure H) (c : ℂ)
+    (x y : H) {f : ℝ → ℂ} {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    offDiagIntegral E f x (c • y) = c * offDiagIntegral E f x y := by
+  have hdec : c • y = (c.re : ℝ) • y + (c.im : ℝ) • (Complex.I • y) := by
+    rw [← Complex.coe_smul, ← Complex.coe_smul, smul_smul, ← add_smul, Complex.re_add_im]
+  rw [hdec, offDiagIntegral_add_right_of_bounded E _ _ _ hf_meas hf_bdd,
+      offDiagIntegral_real_smul_right E _ _ _ hf_meas hf_bdd,
+      offDiagIntegral_real_smul_right E _ _ _ hf_meas hf_bdd,
+      offDiagIntegral_I_smul_right]
+  linear_combination (offDiagIntegral E f x y) * Complex.re_add_im c
+
+
+/-- **The sesquilinear bound** `‖∫ f dμ_{x,y}‖ ≤ 2C‖x‖‖y‖.
+
+Obtained from the quadratic `norm_offDiagIntegral_le` by the standard rescaling
+`y ↦ t y` with `t = ‖x‖/‖y‖` — which is available only now that homogeneity is proved,
+and is exactly why the quadratic form was the honest thing to state first.
+
+The constant `2C` is not sharp (the true functional calculus satisfies `‖f‖_∞‖x‖‖y‖`);
+`2C` is what this route yields and what a Riesz representation needs. -/
+theorem norm_offDiagIntegral_le_mul (E : ProjectionValuedMeasure H) (x y : H)
+    {f : ℝ → ℂ} {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    ‖offDiagIntegral E f x y‖ ≤ 2 * C * (‖x‖ * ‖y‖) := by
+  have hC : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hf_bdd 0)
+  rcases eq_or_ne y 0 with rfl | hy
+  · rw [offDiagIntegral_zero_right]; simp
+  rcases eq_or_ne x 0 with rfl | hx
+  · rw [offDiagIntegral_zero_left]; simp
+  have hy0 : 0 < ‖y‖ := norm_pos_iff.mpr hy
+  have hx0 : 0 < ‖x‖ := norm_pos_iff.mpr hx
+  set t : ℝ := ‖x‖ / ‖y‖ with ht_def
+  have ht : 0 < t := div_pos hx0 hy0
+  have hbd := norm_offDiagIntegral_le E x (t • y) hf_bdd
+  rw [offDiagIntegral_real_smul_right E t x y hf_meas hf_bdd, norm_mul,
+      Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht] at hbd
+  have hty : ‖t • y‖ = ‖x‖ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos ht, ht_def]; field_simp
+  rw [hty] at hbd
+  have key : t * ‖offDiagIntegral E f x y‖ ≤ t * (2 * C * (‖x‖ * ‖y‖)) := by
+    have ht_eq : t * (2 * C * (‖x‖ * ‖y‖)) = C * (‖x‖ ^ 2 + ‖x‖ ^ 2) := by
+      rw [ht_def]; field_simp; ring
+    rw [ht_eq]; exact hbd
+  exact le_of_mul_le_mul_left key ht
+
+/-- `μ_{i v} = μ_v`: the diagonal measure is invariant under the phase `i`, since
+`‖i‖ = 1`. The companion of `scalarPVMMeasure_neg`, and what makes
+`offDiagIntegral_I_smul_left` hypothesis-free. -/
+theorem scalarPVMMeasure_I_smul (E : ProjectionValuedMeasure H) (v : H) :
+    scalarPVMMeasure E (Complex.I • v) = scalarPVMMeasure E v := by
+  ext S hS
+  simp only [scalarPVMMeasure_apply E _ S hS, map_smul, norm_smul, Complex.norm_I, one_mul]
+
+/-- **`i`-homogeneity in the left state**, *conjugated*:
+`∫ f dμ_{i x, y} = −i ∫ f dμ_{x,y}`.
+
+Free of hypotheses, like its right-slot twin, but the mechanism is different: here the
+four shifted states factor as `i • (x ∓ i y)`, `i • (x ∓ y)`, and the phase is then
+absorbed by `scalarPVMMeasure_I_smul`. The minus sign is the antilinearity of the form's
+first slot, appearing before any analysis is done. -/
+theorem offDiagIntegral_I_smul_left (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (x y : H) :
+    offDiagIntegral E f (Complex.I • x) y = -Complex.I * offDiagIntegral E f x y := by
+  have e1 : Complex.I • x + y = Complex.I • (x - Complex.I • y) := by
+    rw [smul_sub, smul_smul, Complex.I_mul_I, neg_one_smul]; abel
+  have e2 : Complex.I • x - y = Complex.I • (x + Complex.I • y) := by
+    rw [smul_add, smul_smul, Complex.I_mul_I, neg_one_smul]; abel
+  have e3 : Complex.I • x - Complex.I • y = Complex.I • (x - y) := (smul_sub _ _ _).symm
+  have e4 : Complex.I • x + Complex.I • y = Complex.I • (x + y) := (smul_add _ _ _).symm
+  simp only [offDiagIntegral, e1, e2, e3, e4, scalarPVMMeasure_I_smul]
+  linear_combination (((∫ t, f t ∂(scalarPVMMeasure E (x - Complex.I • y)))
+      - (∫ t, f t ∂(scalarPVMMeasure E (x + Complex.I • y)))) / 4) * Complex.I_sq
+
+/-- The left slot as an additive homomorphism `x ↦ ∫ f dμ_{x,y}`. Mirror of
+`offDiagRightHom`; the two slots run the same continuity argument because
+`norm_offDiagIntegral_le` is symmetric in `‖x‖` and `‖y‖`. -/
+noncomputable def offDiagLeftHom (E : ProjectionValuedMeasure H) (y : H) (f : ℝ → ℂ)
+    {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) : H →+ ℂ :=
+  AddMonoidHom.mk' (fun x => offDiagIntegral E f x y)
+    (fun x₁ x₂ => offDiagIntegral_add_left_of_bounded E x₁ x₂ y hf_meas hf_bdd)
+
+/-- The shrinking estimate in the left state. -/
+theorem norm_offDiagIntegral_left_le_of_norm_le_inv (E : ProjectionValuedMeasure H) (y : H)
+    {f : ℝ → ℂ} {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C)
+    (n : ℕ) (hn : 0 < n) (w : H) (hw : ‖w‖ ≤ 1 / n) :
+    ‖offDiagIntegral E f w y‖ ≤ C * (‖y‖ ^ 2 + 1) / n := by
+  have hC : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hf_bdd 0)
+  have hnR : (0 : ℝ) < n := by exact_mod_cast hn
+  have hnorm_nsmul : ‖(n : ℕ) • w‖ = n * ‖w‖ := by
+    rw [← Nat.cast_smul_eq_nsmul ℝ, norm_smul]; simp
+  have hnw : ‖(n : ℕ) • w‖ ≤ 1 := by
+    rw [hnorm_nsmul]
+    calc (n : ℝ) * ‖w‖ ≤ (n : ℝ) * (1 / n) := by gcongr
+      _ = 1 := by field_simp
+  have hbig := norm_offDiagIntegral_le E ((n : ℕ) • w) y hf_bdd
+  have hns0 : offDiagIntegral E f ((n : ℕ) • w) y = n • offDiagIntegral E f w y :=
+    map_nsmul (offDiagLeftHom E y f hf_meas hf_bdd) n w
+  rw [hns0] at hbig
+  have hns : ‖(n : ℕ) • offDiagIntegral E f w y‖ = n * ‖offDiagIntegral E f w y‖ := by
+    rw [nsmul_eq_mul, norm_mul]; simp
+  rw [hns] at hbig
+  have hsq : C * (‖(n : ℕ) • w‖ ^ 2 + ‖y‖ ^ 2) ≤ C * (‖y‖ ^ 2 + 1) := by
+    have h1 : ‖(n : ℕ) • w‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg ((n : ℕ) • w)]
+    nlinarith
+  rw [le_div_iff₀ hnR]
+  linarith
+
+/-- **Continuity in the left state.** -/
+theorem continuous_offDiagIntegral_left (E : ProjectionValuedMeasure H) (y : H)
+    {f : ℝ → ℂ} {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    Continuous (fun x => offDiagIntegral E f x y) := by
+  have hC : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hf_bdd 0)
+  refine continuous_of_continuousAt_zero (offDiagLeftHom E y f hf_meas hf_bdd) ?_
+  show ContinuousAt (fun x => offDiagIntegral E f x y) 0
+  rw [ContinuousAt, offDiagIntegral_zero_left, NormedAddGroup.tendsto_nhds_zero]
+  intro ε hε
+  obtain ⟨n, hn⟩ := exists_nat_gt (C * (‖y‖ ^ 2 + 1) / ε)
+  have hnn : (0 : ℝ) ≤ C * (‖y‖ ^ 2 + 1) / ε := by positivity
+  have hnR : (0 : ℝ) < n := lt_of_le_of_lt hnn hn
+  have hnpos : 0 < n := by exact_mod_cast hnR
+  filter_upwards [Metric.ball_mem_nhds (0 : H) (show (0 : ℝ) < 1 / n by positivity)] with w hw
+  have hwle : ‖w‖ ≤ 1 / n := by
+    have hd : dist w (0 : H) < 1 / n := hw
+    rw [dist_eq_norm, sub_zero] at hd
+    exact hd.le
+  calc ‖offDiagIntegral E f w y‖
+      ≤ C * (‖y‖ ^ 2 + 1) / n :=
+        norm_offDiagIntegral_left_le_of_norm_le_inv E y hf_meas hf_bdd n hnpos w hwle
+    _ < ε := by
+        rw [div_lt_iff₀ hnR]
+        rw [div_lt_iff₀ hε] at hn
+        linarith
+
+/-- **ℝ-homogeneity in the left state.** Real scalars do not see the conjugation. -/
+theorem offDiagIntegral_real_smul_left (E : ProjectionValuedMeasure H) (r : ℝ) (x y : H)
+    {f : ℝ → ℂ} {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    offDiagIntegral E f (r • x) y = (r : ℂ) * offDiagIntegral E f x y := by
+  have hcont : Continuous ⇑(offDiagLeftHom E y f hf_meas hf_bdd) :=
+    continuous_offDiagIntegral_left E y hf_meas hf_bdd
+  have hmap := ((offDiagLeftHom E y f hf_meas hf_bdd).toRealLinearMap hcont).map_smul r x
+  have hco : ∀ z : H,
+      ((offDiagLeftHom E y f hf_meas hf_bdd).toRealLinearMap hcont) z
+        = offDiagIntegral E f z y := fun _ => rfl
+  rw [← hco (r • x), hmap, hco x]
+  rw [← Complex.coe_smul, smul_eq_mul]
+
+/-- **Conjugate-homogeneity in the left state**:
+`∫ f dμ_{c x, y} = conj(c) ∫ f dμ_{x,y}`.
+
+With `offDiagIntegral_add_left_of_bounded`, `offDiagIntegral_add_right_of_bounded` and
+`offDiagIntegral_smul_right_of_bounded`, this completes the statement that
+`(x, y) ↦ ∫ f dμ_{x,y}` is a **bounded sesquilinear form** — antilinear in `x`, linear
+in `y`, `‖·‖ ≤ 2C‖x‖‖y‖` — for every bounded measurable symbol `f`, with no appeal to
+`stepApprox` and no dependence on either refuted axiom.
+
+That is the full analytic content of the bounded Borel functional calculus; what remains
+between here and an operator `H →L[ℂ] H` is Riesz representation, and the indicator law
+`∫ 1_S dE = E S` then holds **by construction** through `offDiagIntegral_indicator` —
+the very property `integralBounded` was proved to fail
+(`integralBounded_not_indicatorCalculus`, s902). -/
+theorem offDiagIntegral_conj_smul_left (E : ProjectionValuedMeasure H) (c : ℂ) (x y : H)
+    {f : ℝ → ℂ} {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    offDiagIntegral E f (c • x) y = (starRingEnd ℂ) c * offDiagIntegral E f x y := by
+  have hdec : c • x = (c.re : ℝ) • x + (c.im : ℝ) • (Complex.I • x) := by
+    rw [← Complex.coe_smul, ← Complex.coe_smul, smul_smul, ← add_smul, Complex.re_add_im]
+  rw [hdec, offDiagIntegral_add_left_of_bounded E _ _ _ hf_meas hf_bdd,
+      offDiagIntegral_real_smul_left E _ _ _ hf_meas hf_bdd,
+      offDiagIntegral_real_smul_left E _ _ _ hf_meas hf_bdd,
+      offDiagIntegral_I_smul_left]
+  have hconj : (starRingEnd ℂ) c = (c.re : ℂ) - (c.im : ℂ) * Complex.I := by
+    simp [Complex.ext_iff]
+  rw [hconj]; ring
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -2386,5 +2684,19 @@ assert_pure_kernel ProjectionValuedMeasure.scalarPVMMeasure_real_univ
 assert_pure_kernel ProjectionValuedMeasure.norm_integral_scalarPVMMeasure_le
 assert_pure_kernel ProjectionValuedMeasure.norm_offDiagIntegral_le
 assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_add_right_indicator_agrees
+assert_pure_kernel ProjectionValuedMeasure.offDiagRightHom
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_nsmul_right
+assert_pure_kernel ProjectionValuedMeasure.norm_offDiagIntegral_le_of_norm_le_inv
+assert_pure_kernel ProjectionValuedMeasure.continuous_offDiagIntegral_right
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_real_smul_right
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_smul_right_of_bounded
+assert_pure_kernel ProjectionValuedMeasure.norm_offDiagIntegral_le_mul
+assert_pure_kernel ProjectionValuedMeasure.scalarPVMMeasure_I_smul
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_I_smul_left
+assert_pure_kernel ProjectionValuedMeasure.offDiagLeftHom
+assert_pure_kernel ProjectionValuedMeasure.norm_offDiagIntegral_left_le_of_norm_le_inv
+assert_pure_kernel ProjectionValuedMeasure.continuous_offDiagIntegral_left
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_real_smul_left
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_conj_smul_left
 end PhysProof
 -- ============================================================

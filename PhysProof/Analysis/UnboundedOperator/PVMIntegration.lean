@@ -2440,6 +2440,12 @@ assert_not_axiom offDiagIntegral_add_left_of_bounded uses weighted_stepFun_L2_co
 assert_not_axiom norm_offDiagIntegral_le uses weighted_stepFun_L2_convergence
 assert_not_axiom offDiagIntegral_I_smul_right uses weighted_stepFun_L2_convergence
 assert_not_axiom scalarPVMMeasure_hexagon uses weighted_stepFun_L2_convergence
+-- s902, second landing: the form is now fully sesquilinear and bounded, and the
+-- homogeneity half is pinned too. If any of these ever acquires the refuted
+-- convergence, the calculus stops being an honest replacement and the build says so.
+assert_not_axiom offDiagIntegral_smul_right_of_bounded uses weighted_stepFun_L2_convergence
+assert_not_axiom offDiagIntegral_conj_smul_left uses weighted_stepFun_L2_convergence
+assert_not_axiom norm_offDiagIntegral_le_mul uses weighted_stepFun_L2_convergence
 -- (the pins against the SECOND refuted axiom sit further down, after its own
 -- `private axiom` declaration, for the same scope reason)
 
@@ -6271,6 +6277,12 @@ assert_not_axiom ProjectionValuedMeasure.offDiagIntegral_add_right_of_bounded
 assert_not_axiom ProjectionValuedMeasure.offDiagIntegral_add_left_of_bounded
   uses ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom
 assert_not_axiom ProjectionValuedMeasure.norm_offDiagIntegral_le
+  uses ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom
+assert_not_axiom ProjectionValuedMeasure.offDiagIntegral_smul_right_of_bounded
+  uses ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom
+assert_not_axiom ProjectionValuedMeasure.offDiagIntegral_conj_smul_left
+  uses ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom
+assert_not_axiom ProjectionValuedMeasure.norm_offDiagIntegral_le_mul
   uses ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom
 end PhysProof
 -- ============================================================
