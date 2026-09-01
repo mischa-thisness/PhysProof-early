@@ -1159,36 +1159,6 @@ private theorem stepApprox_eq_of_proj_Ico_eq
   -- The scalar f(val) is the same; the projections agree by h_proj.
   rw [h_proj]
 
-/-- If step approximations agree at every level, integralBounded values agree.
-
-The integralBounded is the limit of step approximations (by
-`integralBounded_tendsto_stepApprox`). If both sequences have the same
-terms, they converge to the same limit, so the inner products agree. -/
-private theorem integralBounded_inner_eq_of_stepApprox_eq
-    (E₁ E₂ : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf₁ : ∃ C, ∀ t, ‖f t‖ ≤ C)
-    (hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C)
-    (hfc : Continuous f)
-    (h_step : ∀ n x, (E₁.stepApprox f n) x = (E₂.stepApprox f n) x)
-    (x y : H) :
-    @inner ℂ H _ ((E₁.integralBounded f hf₁ hfc.measurable) x) y =
-    @inner ℂ H _ ((E₂.integralBounded f hf₂ hfc.measurable) x) y := by
-  -- Both integralBounded values are limits of the same step approximation sequence
-  have h₁ := E₁.integralBounded_tendsto_stepApprox f hf₁ hfc x
-  have h₂ := E₂.integralBounded_tendsto_stepApprox f hf₂ hfc x
-  -- The sequences agree at each n
-  have h_eq : ∀ n, (E₁.stepApprox f n) x = (E₂.stepApprox f n) x :=
-    fun n => h_step n x
-  -- h₂ with the same terms converges to the E₂ limit
-  have h₂' : Filter.Tendsto
-      (fun n => (E₁.stepApprox f n) x) Filter.atTop
-      (nhds ((E₂.integralBounded f hf₂ hfc.measurable) x)) :=
-    Filter.Tendsto.congr (fun n => (h_eq n).symm) h₂
-  -- Both limits equal, so inner products equal
-  have h_lim : (E₁.integralBounded f hf₁ hfc.measurable) x = (E₂.integralBounded f hf₂ hfc.measurable) x :=
-    tendsto_nhds_unique h₁ h₂'
-  rw [h_lim]
-
 def resolventFun (z : ℂ) : ℝ → ℂ :=
   fun t => ((t : ℂ) - z)⁻¹
 
@@ -1473,54 +1443,6 @@ private theorem stepApprox_add_smul (E : ProjectionValuedMeasure H)
   apply Finset.sum_congr rfl
   intro k _
   rw [add_smul, mul_smul, smul_comm c]
-
-/-- The bounded function h(t) = 1 + z · resolventFun(z)(t) satisfies
-  integralBounded(h)(x) = x + z • integralBounded(rz)(x).
-
-Proof: stepApprox(h, N)(x) = stepApprox(1, N)(x) + z · stepApprox(rz, N)(x)
-by linearity of step approximation. Taking limits:
-  integralBounded(h)(x) = integralBounded(1)(x) + z · integralBounded(rz)(x)
-                        = x + z · R(x)
-using integralBounded_one. -/
-private theorem integralBounded_one_plus_z_resolvent (E : ProjectionValuedMeasure H)
-    {z : ℂ} (hz : z.im ≠ 0) (x : H) :
-    (E.integralBounded (fun t => 1 + z * resolventFun z t) (one_plus_z_resolvent_bdd hz)
-      ((continuous_const.add (continuous_const.mul (resolventFun_continuous hz))).measurable)) x =
-    x + z • (E.integralBounded (resolventFun z) (resolventFun_bdd hz) (resolventFun_measurable hz)) x := by
-  -- Step approximations converge to the integralBounded value
-  -- Continuity proofs for the involved functions
-  have hc_rz : Continuous (resolventFun z) := resolventFun_continuous hz
-  have hc_h : Continuous (fun t => 1 + z * resolventFun z t) :=
-    continuous_const.add (continuous_const.mul hc_rz)
-  have h_conv := E.integralBounded_tendsto_stepApprox
-    (fun t => 1 + z * resolventFun z t) (one_plus_z_resolvent_bdd hz) hc_h x
-  have h_one_conv := E.integralBounded_tendsto_stepApprox
-    (fun _ => (1 : ℂ)) ProjectionValuedMeasure.const_one_bdd continuous_const x
-  have h_rz_conv := E.integralBounded_tendsto_stepApprox
-    (resolventFun z) (resolventFun_bdd hz) hc_rz x
-  -- Step approximations are additive in the function (stepApprox_add_smul)
-  have h_step_eq : ∀ n, (E.stepApprox (fun t => 1 + z * resolventFun z t) n) x =
-      (E.stepApprox (fun _ => (1 : ℂ)) n) x + z • (E.stepApprox (resolventFun z) n) x :=
-    fun n => stepApprox_add_smul E (fun _ => 1) (resolventFun z) z n x
-  -- RHS converges to integralBounded(1)(x) + z · integralBounded(rz)(x)
-  have h_rhs_conv : Filter.Tendsto
-      (fun n => (E.stepApprox (fun _ => (1 : ℂ)) n) x + z • (E.stepApprox (resolventFun z) n) x)
-      Filter.atTop
-      (nhds ((E.integralBounded (fun _ => (1 : ℂ)) ProjectionValuedMeasure.const_one_bdd measurable_const) x +
-        z • (E.integralBounded (resolventFun z) (resolventFun_bdd hz) (resolventFun_measurable hz)) x)) :=
-    h_one_conv.add (h_rz_conv.const_smul z)
-  -- By uniqueness of limits: h_conv shows stepApprox(h,n)(x) → ib(h)(x),
-  -- and h_step_eq gives stepApprox(h,n)(x) = stepApprox(1,n)(x) + z·stepApprox(rz,n)(x),
-  -- while h_rhs_conv shows that RHS → ib(1)(x) + z·ib(rz)(x).
-  -- Convert h_rhs_conv to use the h-function sequence via h_step_eq:
-  have h_rhs_conv' : Filter.Tendsto
-      (fun n => (E.stepApprox (fun t => 1 + z * resolventFun z t) n) x)
-      Filter.atTop
-      (nhds ((E.integralBounded (fun _ => (1 : ℂ)) ProjectionValuedMeasure.const_one_bdd measurable_const) x +
-        z • (E.integralBounded (resolventFun z) (resolventFun_bdd hz) (resolventFun_measurable hz)) x)) :=
-    h_rhs_conv.congr (fun n => (h_step_eq n).symm)
-  have h_unique := tendsto_nhds_unique h_conv h_rhs_conv'
-  rw [h_unique, E.integralBounded_one, ContinuousLinearMap.id_apply]
 
 /-- For N ≤ n, the step approximations of (rz * tfc idℂ n) and h = 1 + z*rz agree:
   stepApprox(rz * tfc idℂ n, N) = stepApprox(h, N)
@@ -2058,92 +1980,6 @@ private lemma integral_bochnerStepFun_tendsto
     refine Filter.Eventually.of_forall (fun t => ?_)
     exact bochnerStepFun_tendsto_pointwise g t
 
-/-- **Bridge lemma (Blocker 1):** The diagonal inner product of `integralBounded`
-against the scalar PVM measure equals the Bochner integral of a real-valued bounded
-continuous function.
-
-For a bounded continuous `g : ℝ →ᵇ ℝ` and orthogonal projection E(S):
-  `⟨x, E.ib(g)x⟩ = ∫ t, g(t) d(ProjectionValuedMeasure.scalarPVMMeasure E x)(t)`
-
-where the LHS is `Re⟨x, E.ib(↑g)x⟩` (the inner product is real since the PVM is
-self-adjoint and g is real-valued), and the RHS is the Bochner integral of g against
-the scalar PVM measure.
-
-This is the key bridge between PhysProof's operator-valued PVM integration and
-Mathlib's measure-theoretic integration. The proof is via limit of Riemann sums:
-- LHS: ⟨x, stepApprox(↑g, n) x⟩ → ⟨x, ib(↑g) x⟩ (continuity of inner product).
-- RHS: ∫ bochnerStepFun(g, n) dμ → ∫ g dμ (dominated convergence for finite μ).
-- Both step-level quantities equal the same real Riemann sum
-  ↑(Σ_k g(val_k) * ‖E(I_k)x‖²), proven via projection self-adjointness.
-
-Reference: Reed & Simon Vol. I, §VII.2. -/
-private theorem integralBounded_inner_diag_eq_integral
-    (E : ProjectionValuedMeasure H) (g : BoundedContinuousFunction ℝ ℝ) (x : H) :
-    @inner ℂ H _ x
-      ((E.integralBounded (fun t => (g t : ℂ))
-        ⟨‖g‖, fun t => by
-          rw [Complex.norm_real]; exact g.norm_coe_le_norm t⟩
-        (Complex.continuous_ofReal.comp g.continuous).measurable) x) =
-    (↑(∫ t, g t ∂(ProjectionValuedMeasure.scalarPVMMeasure E x)) : ℂ) := by
-  -- Set up the function f = ↑g : ℝ → ℂ
-  let f : ℝ → ℂ := fun t => (g t : ℂ)
-  have hf_bdd : ∃ C, ∀ t, ‖f t‖ ≤ C :=
-    ⟨‖g‖, fun t => by rw [Complex.norm_real]; exact g.norm_coe_le_norm t⟩
-  have hfc : Continuous f := Complex.continuous_ofReal.comp g.continuous
-  have hf_meas : Measurable f := hfc.measurable
-  let μ := ProjectionValuedMeasure.scalarPVMMeasure E x
-  -- LHS limit: ⟨x, stepApprox E f n x⟩ → ⟨x, ib(f) x⟩
-  have hstep_tendsto := ProjectionValuedMeasure.integralBounded_tendsto_stepApprox E f hf_bdd hfc x
-  have hLHS_tendsto :
-      Filter.Tendsto (fun n => @inner ℂ H _ x ((E.stepApprox f n) x))
-        Filter.atTop
-        (nhds (@inner ℂ H _ x ((E.integralBounded f hf_bdd hf_meas) x))) :=
-    (tendsto_const_nhds (x := x)).inner hstep_tendsto
-  -- Express LHS step as real Riemann sum cast to ℂ
-  have hLHS_eq : ∀ n,
-      @inner ℂ H _ x ((E.stepApprox f n) x) =
-      (↑((Finset.range (2 * n * 2^n)).sum (fun k =>
-        g (riemannVal n k) *
-          (‖(E.proj (riemannIco n k)).toClm x‖ *
-           ‖(E.proj (riemannIco n k)).toClm x‖))) : ℂ) := by
-    intro n
-    exact inner_stepApprox_real_eq_sum E g n x
-  -- LHS step converges to ⟨x, ib(f) x⟩, via the real Riemann sum expression.
-  have hLHS_tendsto_real :
-      Filter.Tendsto (fun n =>
-        ((Finset.range (2 * n * 2^n)).sum (fun k =>
-          g (riemannVal n k) *
-            (‖(E.proj (riemannIco n k)).toClm x‖ *
-             ‖(E.proj (riemannIco n k)).toClm x‖))))
-        Filter.atTop
-        (nhds (∫ t, g t ∂μ)) := by
-    -- Use: ∫ bochnerStepFun dμ → ∫ g dμ (by DCT); and sum = ∫ bochnerStepFun dμ.
-    have h_tend := integral_bochnerStepFun_tendsto E g x
-    have h_eq : ∀ n,
-        ∫ t, bochnerStepFun g n t ∂μ =
-        (Finset.range (2 * n * 2^n)).sum (fun k =>
-          g (riemannVal n k) *
-            (‖(E.proj (riemannIco n k)).toClm x‖ *
-             ‖(E.proj (riemannIco n k)).toClm x‖)) :=
-      fun n => integral_bochnerStepFun_eq_sum E g n x
-    exact h_tend.congr (fun n => h_eq n)
-  -- Lift the real tendsto to ℂ via cast
-  have hLHS_cast :
-      Filter.Tendsto (fun n => @inner ℂ H _ x ((E.stepApprox f n) x))
-        Filter.atTop
-        (nhds ((↑(∫ t, g t ∂μ)) : ℂ)) := by
-    have h_cast_cont : Continuous ((↑·) : ℝ → ℂ) := Complex.continuous_ofReal
-    have := h_cast_cont.tendsto (∫ t, g t ∂μ)
-    have h_comp : Filter.Tendsto (fun n => ((Finset.range (2 * n * 2^n)).sum (fun k =>
-        g (riemannVal n k) *
-          (‖(E.proj (riemannIco n k)).toClm x‖ *
-           ‖(E.proj (riemannIco n k)).toClm x‖)) : ℝ))
-        Filter.atTop (nhds (∫ t, g t ∂μ)) := hLHS_tendsto_real
-    have h_cast_tend := this.comp h_comp
-    exact h_cast_tend.congr (fun n => (hLHS_eq n).symm)
-  -- Uniqueness of limits: ⟨x, ib(f) x⟩ = ↑(∫ g dμ)
-  exact tendsto_nhds_unique hLHS_tendsto hLHS_cast
-
 def borelFunctionalCalculus (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (f : ℝ → ℂ) (hf_meas : Measurable f) : UnboundedOperator H :=
   E.pvm.integralUnbounded f hf_meas
@@ -2320,27 +2156,6 @@ private axiom tendsto_product_tfc_axiom (E : ProjectionValuedMeasure H) (f g : �
         ((tfc_measurable f n hf_meas).mul (tfc_measurable g n hg_meas))) x)
       Filter.atTop (nhds ((E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).toFun ⟨x, hx⟩))
 
-/-- Product truncation converges to the unbounded product integral.
-
-    Discharged via `tendsto_product_tfc_axiom` (Mathlib-debt; see that
-    axiom for the upstream-gap analysis and Reed-Simon citation). -/
-private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ)
-    {hf_meas : Measurable f} {hg_meas : Measurable g}
-    (x : H) (hx : x ∈ (E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).domain) :
-    Filter.Tendsto
-      (fun n => (E.integralBounded (tfc f n * tfc g n)
-        (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))
-        ((tfc_measurable f n hf_meas).mul (tfc_measurable g n hg_meas))) x)
-      Filter.atTop (nhds ((E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).toFun ⟨x, hx⟩)) :=
-  tendsto_product_tfc_axiom (hf_meas := hf_meas) (hg_meas := hg_meas) E f g x hx
-
--- NOTE (session 194): functionalCalculus_comp was removed because the RHS was
--- literally `sorry` (type-level sorry, not a proof sorry). The correct statement
--- should equate (fg)(T) with f(T) composed with g(T) on appropriate domains,
--- but requires operator composition infrastructure that does not yet exist.
--- Re-add when UnboundedOperator.comp is available.
--- Reference: Reed & Simon Vol. I, Thm VIII.5 (functional calculus multiplicativity)
-
 /-- Evaluate a real polynomial p ∈ ℝ[X] as a complex-valued function ℝ → ℂ.
 This is the function t ↦ p(t) viewed in ℂ, which is the integrand for the
 Borel functional calculus: p(T) = ∫ polyFun(p)(t) dE(t). -/
@@ -2397,7 +2212,6 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 -- assert_no_sorry functionalCalculus_polynomial  -- skip: transitive sorry
--- assert_no_sorry tendsto_product_tfc  -- skip: sorry from PVM discretization fix (session 117)
 -- functionalCalculus_comp removed session 194 (RHS was type-level sorry)
 -- s832: the eight "skip: transitive sorry" reasons on the PVMRepresents
 -- uniqueness chain were measured with `Lean.collectAxioms` and are FALSE —
@@ -2427,7 +2241,6 @@ assert_no_sorry stepApprox_eq_of_proj_Ico_eq
 -- assert_no_sorry norm_integralBounded_le -- skip: transitive sorry via cauchySeq_stepApprox_measurable → weighted_stepFun_L2_convergence (session 194 structural close, kept transitive)
 -- assert_no_sorry scalarMeasure_eq_of_bounded_integrals_agree -- skip: 2 isolated helper sorrys remain
 -- assert_no_sorry bounded_integrals_agree_of_represents -- skip: transitive sorry via integralBounded chain (stepApprox_convergence). Source-level proof complete; kernel transitive.
--- assert_no_sorry integralBounded_inner_diag_eq_integral -- skip: transitive sorry via integralBounded chain. Source-level proof complete; kernel transitive.
 -- assert_no_sorry proj_inner_diag_of_measurable_agreement -- skip: declared as axiom (no body to check)
 assert_no_sorry constructSpectralPVM_domain_scalarMeasure
 -- s771 SUPERSESSION PRESENCE PIN (the positive half of the §12 control pair

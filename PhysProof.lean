@@ -620,7 +620,6 @@ assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.inner_truncIntegrals_eq
   PhysProof.ProjectionValuedMeasure.integralBounded
   PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_eq_integralBounded
-  PhysProof.ProjectionValuedMeasure.integralBounded_add
   PhysProof.ProjectionValuedMeasure.integralBounded_adjoint
   PhysProof.ProjectionValuedMeasure.integralBounded_comp
   PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp
@@ -630,7 +629,6 @@ assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false
   PhysProof.ProjectionValuedMeasure.integralBounded_not_indicatorCalculus
   PhysProof.ProjectionValuedMeasure.integralBounded_one
-  PhysProof.ProjectionValuedMeasure.integralBounded_proof_irrel
   PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox
   PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox_meas
   PhysProof.ProjectionValuedMeasure.integralDomain
@@ -642,6 +640,22 @@ assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.norm_sq_truncIntegral_diff
   PhysProof.ProjectionValuedMeasure.stepApprox_convergence
   PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence
+  -- s902: the list SHRANK by six more, and by DELETION rather than migration.
+  -- A consumer census over the 49 actionable carriers found seven with no code
+  -- consumers at all (the eighth, `match_2`, is compiler-generated). Six were
+  -- real declarations -- five private, one public and referenced only from
+  -- comments -- and every one had a landed axiom-free successor by the time of
+  -- the sweep: integralBounded_add -> pvmBorelOp_add, integralBounded_proof_irrel
+  -- -> pvmBorelOp_congr', integralBounded_inner_diag_eq_integral ->
+  -- inner_pvmBorelOp_self, and the three step-approximation lemmas superseded by
+  -- a construction that has no step approximations in it. Deleted; the build is
+  -- the check, and it stayed green at 11642 declarations. The gate then fired
+  -- STALE on exactly these six, which is the notification working in the
+  -- direction it exists for.
+  -- NOTED, not acted on: `tendsto_product_tfc_axiom` (a Mathlib-debt axiom
+  -- registered in PhysProof/Axioms/MathLibDebt.lean) had exactly one consumer,
+  -- the deleted `tendsto_product_tfc`, and is now orphaned. Retiring it means
+  -- touching that registry, which is a separate decision.
   -- s888 (prop-2026-08-12-009, road-001 U2): the list SHRANK by eight — the
   -- DiagonalRepresents measurable bloc (diagPVM_represents_diagOpMax,
   -- diagGapOperator_represents, the truncation-evaluation lemmas, the domain
@@ -658,9 +672,6 @@ assert_axiom_carriers_confined
   PhysProof.ib_fun_indep
   PhysProof.ib_indep
   PhysProof.inner_tfc_eq
-  PhysProof.integralBounded_inner_diag_eq_integral
-  PhysProof.integralBounded_inner_eq_of_stepApprox_eq
-  PhysProof.integralBounded_one_plus_z_resolvent
   PhysProof.integralUnbounded_eq_limUnder
   PhysProof.norm_integralBounded_le
   PhysProof.spectralGenerator_extends
@@ -669,7 +680,6 @@ assert_axiom_carriers_confined
   PhysProof.spectralGenerator_restriction_unconditional
   PhysProof.stones_theorem_forward
   PhysProof.stones_theorem_forward_unconditional
-  PhysProof.tendsto_product_tfc
   PhysProof.tendsto_product_tfc_axiom
   PhysProof.tendsto_tfc
 

@@ -4982,47 +4982,6 @@ theorem conj_bdd {f : ℝ → ℂ}
   obtain ⟨C, hC⟩ := hf
   exact ⟨C, fun t => by rw [RCLike.norm_conj]; exact hC t⟩
 
-/-- PVM bounded integral is additive in the function argument:
-integralBounded E (f + g) = integralBounded E f + integralBounded E g.
-
-Proof: stepApprox(f+g, n) = stepApprox(f, n) + stepApprox(g, n) by stepApprox_add.
-Taking limits via integralBounded_tendsto_stepApprox_meas and uniqueness of limits
-in Hausdorff spaces gives the result pointwise; ContinuousLinearMap.ext lifts. -/
-theorem integralBounded_add (E : ProjectionValuedMeasure H)
-    (f g : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
-    (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C)
-    {hf_meas : Measurable f} {hg_meas : Measurable g} :
-    integralBounded E (f + g) (add_bdd hf hg) (hf_meas.add hg_meas) =
-    integralBounded E f hf hf_meas + integralBounded E g hg hg_meas := by
-  ext x
-  simp only [ContinuousLinearMap.add_apply]
-  -- Step approximations converge to integralBounded for each function
-  have hfg_conv := integralBounded_tendsto_stepApprox_meas E (f + g) (add_bdd hf hg)
-    (hf_meas.add hg_meas) x
-  have hf_conv := integralBounded_tendsto_stepApprox_meas E f hf hf_meas x
-  have hg_conv := integralBounded_tendsto_stepApprox_meas E g hg hg_meas x
-  -- stepApprox(f+g, n)(x) = stepApprox(f, n)(x) + stepApprox(g, n)(x) by stepApprox_add
-  have hstep_eq : ∀ n, (stepApprox E (f + g) n) x =
-      (stepApprox E f n) x + (stepApprox E g n) x := by
-    intro n
-    exact ContinuousLinearMap.ext_iff.mp (stepApprox_add E f g n) x
-  -- The sum sequence converges to ib(f)(x) + ib(g)(x)
-  have hsum_conv : Filter.Tendsto
-      (fun n => (stepApprox E f n) x + (stepApprox E g n) x)
-      Filter.atTop
-      (nhds ((integralBounded E f hf hf_meas) x +
-             (integralBounded E g hg hg_meas) x)) :=
-    hf_conv.add hg_conv
-  -- The f+g sequence equals the sum sequence
-  have hfg_eq_sum : Filter.Tendsto
-      (fun n => (stepApprox E (f + g) n) x)
-      Filter.atTop
-      (nhds ((integralBounded E f hf hf_meas) x +
-             (integralBounded E g hg hg_meas) x)) :=
-    hsum_conv.congr (fun n => (hstep_eq n).symm)
-  -- By uniqueness of limits in Hausdorff spaces
-  exact tendsto_nhds_unique hfg_conv hfg_eq_sum
-
 /-- **Continuous-f variant of `integralBounded_add`** (s498,
     ST-A6 Artifact 6). For bounded continuous f, g, the axiom-free
     integral is additive in the function argument. -/
@@ -5440,19 +5399,6 @@ private noncomputable def integralDomain (E : ProjectionValuedMeasure H)
     rintro r ⟨n, rfl⟩
     simp only [map_smul, norm_smul]
     exact mul_le_mul_of_nonneg_left (hB ⟨n, rfl⟩) (norm_nonneg c)
-
-/-- integralBounded is proof-irrelevant in the bound witness: for any two
-proofs h₁ h₂ that f is bounded, integralBounded E f h₁ = integralBounded E f h₂.
-This is because both are defined via stepApprox_convergence, and the step
-approximations stepApprox E f n don't depend on the bound proof. -/
-private theorem integralBounded_proof_irrel (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ)
-    (h₁ h₂ : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
-    (hf_meas : Measurable f) :
-    integralBounded E f h₁ hf_meas = integralBounded E f h₂ hf_meas := by
-  -- stepApprox_convergence depends only on f, E, and measurability (not on the bound).
-  -- integralBounded E f h₁ hf_meas and integralBounded E f h₂ hf_meas are definitionally equal.
-  rfl
 
 /-- The product `truncFun f n * indicatorBdd f N` is bounded by N, uniformly in n.
 This is the key bound for domain membership: on the level set {‖f‖ ≤ N},

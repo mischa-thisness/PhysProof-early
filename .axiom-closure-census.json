@@ -1,9 +1,9 @@
 {
- "generated": "2026-09-01T05:49:43.543980+00:00",
- "lean_max_mtime": 1788241358.3108397,
- "scanned": 18761,
- "pure": 18005,
- "impure_count": 756,
+ "generated": "2026-09-01T06:59:56.532728+00:00",
+ "lean_max_mtime": 1788245613.6443698,
+ "scanned": 18794,
+ "pure": 18044,
+ "impure_count": 750,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -2330,12 +2330,6 @@
     "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
    ]
   },
-  "PhysProof.ProjectionValuedMeasure.integralBounded_add": {
-   "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
-   ]
-  },
   "PhysProof.ProjectionValuedMeasure.integralBounded_adjoint": {
    "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
    "axioms": [
@@ -4362,12 +4356,6 @@
     "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
    ]
   },
-  "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_proof_irrel": {
-   "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
-   ]
-  },
   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain": {
    "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
    "axioms": [
@@ -4441,32 +4429,6 @@
    "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
    "axioms": [
     "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
-   ]
-  },
-  "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_inner_diag_eq_integral": {
-   "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
-   ]
-  },
-  "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_inner_eq_of_stepApprox_eq": {
-   "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
-   ]
-  },
-  "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_one_plus_z_resolvent": {
-   "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
-   ]
-  },
-  "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc": {
-   "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
-   "axioms": [
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
-    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
-    "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom"
    ]
   },
   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom": {
@@ -5860,7 +5822,6 @@
    "PhysProof.ProjectionValuedMeasure.integralBounded",
    "PhysProof.ProjectionValuedMeasure.integralBounded.congr_simp",
    "PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_eq_integralBounded",
-   "PhysProof.ProjectionValuedMeasure.integralBounded_add",
    "PhysProof.ProjectionValuedMeasure.integralBounded_adjoint",
    "PhysProof.ProjectionValuedMeasure.integralBounded_comp",
    "PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp",
@@ -5893,7 +5854,6 @@
    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.inner_truncIntegrals_eq",
    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain",
    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
-   "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_proof_irrel",
    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain",
    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain.congr_simp",
    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain.match_2",
@@ -5903,10 +5863,6 @@
    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.stepApprox_convergence",
    "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.ib_fun_indep",
    "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.inner_tfc_eq",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_inner_diag_eq_integral",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_inner_eq_of_stepApprox_eq",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.integralBounded_one_plus_z_resolvent",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc",
    "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom"
   ],
   "sorryAx": [
@@ -6119,7 +6075,6 @@
    "PhysProof.tendsto_tfc",
    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
    "_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.integralDomain_dense",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc",
    "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom"
   ],
   "_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom": [
@@ -7214,10 +7169,6 @@
    "PhysProof.SpecialUnitaryGroup.simply_connected",
    "_private.PhysProof.Algebra.LieGroup.MatrixLieGroup.0.PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom"
   ],
-  "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom": [
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom"
-  ],
   "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.bisectLimit_is_eigenvalue_axiom": [
    "PhysProof.bisectLimit_is_eigenvalue",
    "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.bisectLimit_is_eigenvalue_axiom"
@@ -7328,6 +7279,9 @@
   ],
   "PhysProof.scan_iter_frame_255._native.native_decide.ax_1_1": [
    "PhysProof.scan_iter_frame_255"
+  ],
+  "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom": [
+   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom"
   ],
   "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.countEigsBelow_eq_spectrum_count": [
    "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.countEigsBelow_eq_spectrum_count"
