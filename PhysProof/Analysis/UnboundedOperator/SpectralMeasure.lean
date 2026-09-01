@@ -4065,6 +4065,77 @@ theorem inner_pvmUnbOp_self (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
     fun n => inner_pvmBorelOp_self E _ _ _ x
   simpa only [hEq] using hR
 
+/-! ### Symmetry and positivity of the unbounded calculus (road-001 U4, s902)
+
+The two structural properties the spectral consumers actually cite, both obtained by
+taking limits of the corresponding bounded statements along the truncations.
+
+A caveat stated rather than glossed: `pvmUnbOp_symmetric` is **symmetry**, not
+self-adjointness in the unbounded sense. The latter additionally requires the adjoint's
+domain to be no larger than the operator's, which is a genuine further theorem and is not
+proved here. Charter Layer 1. -/
+
+/-- Truncating a real symbol leaves it real. -/
+theorem symTrunc_conj {f : ℝ → ℂ} (hreal : ∀ t, (starRingEnd ℂ) (f t) = f t) (n : ℕ)
+    (t : ℝ) : (starRingEnd ℂ) (symTrunc f n t) = symTrunc f n t := by
+  unfold symTrunc
+  split_ifs
+  · exact hreal t
+  · simp
+
+/-- **The unbounded calculus is symmetric on a real symbol**:
+`⟪(∫ f dE) x, y⟫ = ⟪x, (∫ f dE) y⟫` for `x, y` in the domain.
+
+Each truncation is self-adjoint (`pvmBorelOp_isSelfAdjoint`, since truncating a real
+symbol leaves it real), and both sides converge because both states are in the domain.
+Symmetry is what the spectral consumers cite; *self-adjointness* in the unbounded sense
+additionally requires the adjoint's domain to be no larger, which is not proved here. -/
+theorem pvmUnbOp_symmetric (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf : Measurable f) (hreal : ∀ t, (starRingEnd ℂ) (f t) = f t)
+    {x y : H} (hx : x ∈ pvmUnbDomain E f) (hy : y ∈ pvmUnbDomain E f) :
+    @inner ℂ H _ (pvmUnbOp E f hf x) y = @inner ℂ H _ x (pvmUnbOp E f hf y) := by
+  have hstep : ∀ n : ℕ,
+      @inner ℂ H _ ((pvmBorelOp E (symTrunc f n) (symTrunc_measurable hf n)
+        (symTrunc_norm_le f n)) x) y
+      = @inner ℂ H _ x ((pvmBorelOp E (symTrunc f n) (symTrunc_measurable hf n)
+        (symTrunc_norm_le f n)) y) := by
+    intro n
+    have hsa : IsSelfAdjoint (pvmBorelOp E (symTrunc f n) (symTrunc_measurable hf n)
+        (symTrunc_norm_le f n)) :=
+      pvmBorelOp_isSelfAdjoint E _ (symTrunc_measurable hf n) (symTrunc_norm_le f n)
+        (symTrunc_conj hreal n)
+    have := ContinuousLinearMap.adjoint_inner_left
+      (pvmBorelOp E (symTrunc f n) (symTrunc_measurable hf n) (symTrunc_norm_le f n)) y x
+    rw [ContinuousLinearMap.isSelfAdjoint_iff'.mp hsa] at this
+    exact this
+  have hA : Filter.Tendsto (fun n : ℕ => @inner ℂ H _
+      ((pvmBorelOp E (symTrunc f n) (symTrunc_measurable hf n)
+        (symTrunc_norm_le f n)) x) y) Filter.atTop
+      (nhds (@inner ℂ H _ (pvmUnbOp E f hf x) y)) :=
+    (tendsto_pvmUnbOp E f hf hx).inner tendsto_const_nhds
+  have hB : Filter.Tendsto (fun n : ℕ => @inner ℂ H _
+      ((pvmBorelOp E (symTrunc f n) (symTrunc_measurable hf n)
+        (symTrunc_norm_le f n)) x) y) Filter.atTop
+      (nhds (@inner ℂ H _ x (pvmUnbOp E f hf y))) := by
+    simpa only [hstep] using tendsto_const_nhds.inner (tendsto_pvmUnbOp E f hf hy)
+  exact tendsto_nhds_unique hA hB
+
+
+/-- **Positivity of the unbounded calculus on a nonnegative symbol.**
+
+`0 ≤ Re ⟪x, (∫ g dE) x⟫` whenever `g` is real and nonnegative and `x` is in the domain.
+This is the shape of every mass-gap inequality, and by `inner_pvmUnbOp_self` it is
+`integral_nonneg` and nothing more. -/
+theorem inner_pvmUnbOp_self_nonneg (E : ProjectionValuedMeasure H) (g : ℝ → ℝ)
+    (hg : Measurable (fun t => ((g t : ℝ) : ℂ))) (hpos : ∀ t, 0 ≤ g t)
+    {x : H} (hx : x ∈ pvmUnbDomain E (fun t => ((g t : ℝ) : ℂ))) :
+    0 ≤ (@inner ℂ H _ x (pvmUnbOp E (fun t => ((g t : ℝ) : ℂ)) hg x)).re := by
+  rw [inner_pvmUnbOp_self E _ hg hx]
+  have hof : (∫ t, ((g t : ℝ) : ℂ) ∂(scalarPVMMeasure E x))
+      = ((∫ t, g t ∂(scalarPVMMeasure E x) : ℝ) : ℂ) := integral_ofReal
+  rw [hof, Complex.ofReal_re]
+  exact integral_nonneg hpos
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -4356,5 +4427,8 @@ assert_pure_kernel ProjectionValuedMeasure.pvmUnbOp_eq_pvmBorelOp
 assert_pure_kernel ProjectionValuedMeasure.norm_symTrunc_le
 assert_pure_kernel ProjectionValuedMeasure.integrable_of_mem_pvmUnbDomain
 assert_pure_kernel ProjectionValuedMeasure.inner_pvmUnbOp_self
+assert_pure_kernel ProjectionValuedMeasure.symTrunc_conj
+assert_pure_kernel ProjectionValuedMeasure.pvmUnbOp_symmetric
+assert_pure_kernel ProjectionValuedMeasure.inner_pvmUnbOp_self_nonneg
 end PhysProof
 -- ============================================================
