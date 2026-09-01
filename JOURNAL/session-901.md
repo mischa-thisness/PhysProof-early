@@ -42,6 +42,57 @@ debt. Four `assert_pure_kernel` guards added alongside (and the
 `AssertPureKernel` import the module had never carried), so the split between
 clean content and dirty provenance is checked by the build.
 
+### Two instrument bugs, found by obeying the effort gate
+
+The loop stopped, fail-closed, on the Effort Protocol's never-give-up gate:
+zero of two attackable RED targets advanced with a genuine attempt. It was
+right to. `horizontalLift_exists_unconditional`'s 33-attempt history had **no
+`brute:` entry at all**, and the protocol prescribes ladder step 5 before any
+bail. Running it found two things, neither about the target.
+
+**(1) `brute-prove.py` reported the 33-attempt wall CLOSED, by `hint`.**
+
+It was not closed. `hint` does not fail when none of its candidates closes the
+goal — it **admits** the goal with `sorryAx` and prints suggestions. The
+engine's cleanliness guard spelled the warning `declaration uses 'sorry'` with
+STRAIGHT quotes while Lean 4.30 emits BACKTICKS. Neither guard ever matched, so
+an admitted goal read as a clean build. Pointed at *any* target the sweep would
+always have "won" on `hint`; with `APPLY=1` it would have written the `hint`
+into the tree and recorded a `sorry` as a proof.
+
+Confirmed by hand before touching anything: patching the `sorry` to `hint`
+builds successfully **and** emits
+`Connection.lean:1586:8: declaration uses \`sorry\``.
+
+Blast radius, measured: exactly **one** recorded brute success in the project's
+history, and it was this one — logged the same session, minutes earlier, by me.
+Corrected in place (result flipped to `fail`, reason naming the bug) rather
+than deleted, so the trail survives.
+
+Fixed: the guard matches every quoting style plus a bare `sorryAx`; the
+predicate is split out as `_output_is_clean` so it can be tested without a
+build; `--self-test` is a seven-case regression whose first case is the exact
+Lean output that was passing, wired into `make test`. Mutation control run
+before shipping — restoring the old guard flips that case back to
+`clean=True`, reproducing the live false positive.
+
+**(2) Wiring that regression into `make test` surfaced a second.**
+
+`docs-gate-selftest`'s **negative** control ran the hook against the REAL HOME
+— the live session's own transcript — and so asserted that the running session
+had not read its mandated docs. That is not a control; it inverts. In a
+compliant session the gate correctly approves and the "negative control"
+reports FAIL, which is exactly how it was found. It had been passing *because*
+sessions were skipping the docs, i.e. because of the failure it exists to
+catch. It now points at a second synthetic HOME whose transcript reads one
+unmandated file — genuinely unmet, and genuinely present (an absent transcript
+is `undetermined`, on which the gate must fail OPEN, testing nothing).
+Mutation-checked in both directions.
+
+Honest sweep verdict, logged as attempt #59: 25 tactics, none closed the goal —
+consistent with the s846 grade verdict and s896's underdeterminacy theorem for
+the sibling. The obstruction is the type gap, not a missing tactic.
+
 ## What we advanced but didn't complete
 
 **road-001 U3a** — re-priced twice, and both re-pricings shrank it.
@@ -259,6 +310,9 @@ record, not an attempt, and does not count toward the effort floor.
 - `#print axioms` on `stepApprox_convergence_at_truncations_refuted` — exactly
   `propext, Classical.choice, Quot.sound`.
 - `road.py validate`: valid.
+- `make test` green — 9 gate harnesses, up from 8 (the new `brute-admission`
+  regression), and `docs-gate-selftest` now verifies in both directions
+  independently of the live session.
 - Warrant-empty census: 53 carriers / 49 actionable / 13 headline, unchanged —
   this session priced the migration, it did not perform it.
 
@@ -268,6 +322,9 @@ record, not an attempt, and does not count toward the effort floor.
  PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean | 141 +++++++++++++--
  docs/PROOF-PATTERNS.md                                   |  +38
  docs/WITNESS-DEPTH.md                                    |  +22
+ scripts/brute-prove.py                                   |  +80
+ Makefile                                                 |  +18
+ docs/EFFORT-PROTOCOL.md                                  |  +32
 ```
 
 Plus `.roads.json` (U3a re-priced twice with a landed sub-unit
