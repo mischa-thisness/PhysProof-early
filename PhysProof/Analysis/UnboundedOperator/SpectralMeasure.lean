@@ -4006,6 +4006,65 @@ theorem pvmUnbOp_eq_pvmBorelOp (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
     exact symTrunc_eq_of_le (le_trans (hb t) (le_trans hN (Nat.cast_le.mpr hn)))
   rw [pvmBorelOp_congr' E heq (symTrunc_measurable hf n) (symTrunc_norm_le f n) hf hb]
 
+/-! ### The Born rule for the unbounded calculus (road-001 U4, s902)
+
+`⟪x, (∫ f dE) x⟫ = ∫ f dμ_x` on the domain — the identity that makes the unbounded
+operator a physical object, and the one every mass-gap statement is an instance of.
+
+The only new ingredient is that `f` is `μ_x`-integrable on the domain, which follows
+from `‖a‖ ≤ 1 + ‖a‖²` and the finiteness of `μ_x` — no `Lᵖ` interpolation. After that it
+is `inner_pvmBorelOp_self` at each truncation, dominated convergence with `‖f‖` as the
+dominating function, and uniqueness of limits. Charter Layer 1. -/
+
+/-- A truncation never exceeds the symbol it truncates. -/
+theorem norm_symTrunc_le (f : ℝ → ℂ) (n : ℕ) (t : ℝ) : ‖symTrunc f n t‖ ≤ ‖f t‖ := by
+  unfold symTrunc
+  split_ifs
+  · exact le_rfl
+  · simp
+
+/-- On the domain, `f` itself is integrable against `μ_x` — from `‖f‖ ≤ 1 + ‖f‖²` and
+the finiteness of `μ_x`, with no Lp interpolation needed. -/
+theorem integrable_of_mem_pvmUnbDomain (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf : Measurable f) {x : H} (hx : x ∈ pvmUnbDomain E f) :
+    Integrable f (scalarPVMMeasure E x) := by
+  have hsq : Integrable (fun t => ‖f t‖ ^ 2) (scalarPVMMeasure E x) := hx
+  have hdom : Integrable (fun t => 1 + ‖f t‖ ^ 2) (scalarPVMMeasure E x) :=
+    (integrable_const (1 : ℝ)).add hsq
+  have hnorm : Integrable (fun t => ‖f t‖) (scalarPVMMeasure E x) := by
+    refine hdom.mono' hf.norm.aestronglyMeasurable
+      (Filter.Eventually.of_forall (fun t => ?_))
+    rw [Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)]
+    nlinarith [norm_nonneg (f t), sq_nonneg (‖f t‖ - 1)]
+  exact (integrable_norm_iff hf.aestronglyMeasurable).mp hnorm
+
+/-- **The Born-rule identity for the unbounded calculus**:
+`⟪x, (∫ f dE) x⟫ = ∫ f dμ_x` for every state in the domain. -/
+theorem inner_pvmUnbOp_self (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf : Measurable f) {x : H} (hx : x ∈ pvmUnbDomain E f) :
+    @inner ℂ H _ x (pvmUnbOp E f hf x) = ∫ t, f t ∂(scalarPVMMeasure E x) := by
+  have hint : Integrable f (scalarPVMMeasure E x) :=
+    integrable_of_mem_pvmUnbDomain E f hf hx
+  have hL : Filter.Tendsto (fun n : ℕ => @inner ℂ H _ x
+      ((pvmBorelOp E (symTrunc f n) (symTrunc_measurable hf n)
+        (symTrunc_norm_le f n)) x)) Filter.atTop
+      (nhds (@inner ℂ H _ x (pvmUnbOp E f hf x))) :=
+    tendsto_const_nhds.inner (tendsto_pvmUnbOp E f hf hx)
+  have hR : Filter.Tendsto (fun n : ℕ =>
+      ∫ t, symTrunc f n t ∂(scalarPVMMeasure E x)) Filter.atTop
+      (nhds (∫ t, f t ∂(scalarPVMMeasure E x))) := by
+    refine tendsto_integral_of_dominated_convergence (fun t => ‖f t‖)
+      (fun n => (symTrunc_measurable hf n).aestronglyMeasurable)
+      ((integrable_norm_iff hf.aestronglyMeasurable).mpr hint)
+      (fun n => Filter.Eventually.of_forall (fun t => norm_symTrunc_le f n t))
+      (Filter.Eventually.of_forall (fun t => symTrunc_tendsto f t))
+  refine tendsto_nhds_unique hL ?_
+  have hEq : ∀ n : ℕ, @inner ℂ H _ x
+      ((pvmBorelOp E (symTrunc f n) (symTrunc_measurable hf n)
+        (symTrunc_norm_le f n)) x) = ∫ t, symTrunc f n t ∂(scalarPVMMeasure E x) :=
+    fun n => inner_pvmBorelOp_self E _ _ _ x
+  simpa only [hEq] using hR
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -4294,5 +4353,8 @@ assert_pure_kernel ProjectionValuedMeasure.pvmUnbOp_add
 assert_pure_kernel ProjectionValuedMeasure.pvmUnbOp_smul
 assert_pure_kernel ProjectionValuedMeasure.mem_pvmUnbDomain_of_bounded
 assert_pure_kernel ProjectionValuedMeasure.pvmUnbOp_eq_pvmBorelOp
+assert_pure_kernel ProjectionValuedMeasure.norm_symTrunc_le
+assert_pure_kernel ProjectionValuedMeasure.integrable_of_mem_pvmUnbDomain
+assert_pure_kernel ProjectionValuedMeasure.inner_pvmUnbOp_self
 end PhysProof
 -- ============================================================
