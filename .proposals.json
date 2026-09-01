@@ -1536,6 +1536,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-09-01-003",
+      "created_at": "2026-09-01T07:37:54Z",
+      "expires_at": "2026-10-01T07:37:54Z",
+      "session": 902,
+      "level": 3,
+      "title": "Fifteen zero-consumer actionable carriers: classified list, and why the sweep must not be automated",
+      "rationale": "See META/zero-consumer-carrier-census-s902.md for the full classified list and the instrument.\n\nTHE FINDING FIRST, because it matters more than the list. A zero-consumer sweep over road-001's actionable carriers has a CATASTROPHIC false-positive class: terminal results. Four of the fifteen names are stones_theorem_forward and the two spectralGenerator theorems with their _unconditional companions -- Clay-road spine results named in road-001's own consumer field. They have no consumers because they ARE the point. Any such sweep must be read against 'what is this declaration for?' and must never be automated into a deletion.\n\nSECOND FINDING, about my own instrument. An earlier sweep this session used grep with an ad-hoc comment heuristic, found 7, and I wrote into a commit message that 'the zero-consumer seam is now exhausted'. The proper comment-stripping scanner finds 15. The heuristic missed every name mentioned inside a docstring that opened more than a couple of hundred characters earlier, which is most of this file's cross-references. The seam was not exhausted; the instrument was. I have corrected that claim in the journal.\n\nWHAT I AM ASKING FOR. Three groups need a decision that is not mine to make while executing a road whose authority covers the migration:\n\n  (a) norm_integralBounded_le and integralBounded_indicatorBdd_in_domain are HEADLINE carriers with zero code uses. U3b's verify asks for the headline contamination to be lost by RESTATEMENT. Restating something with no consumers is nearly free, but so is deleting it, and the two are different acts on a public named result. norm_integralBounded_le's successor norm_pvmBorelOp_le_sharp (s902) states the same bound at the same constant for every symbol, so nothing mathematical is lost either way.\n\n  (b) SpectralMeasure.Represents, integralBounded_one and tendsto_tfc are public, non-headline, and unused. Represents' own docstring says it is 'kept for the uniqueness chain and the legacy consumers' -- the scanner says it has neither, so the docstring is stale in one direction or the other.\n\n  (c) cauchySeq_stepApprox_measurable_fixed (private), integralBounded_tendsto_stepApprox_meas, integralUnbounded_apply_eq_of_tendsto and mem_integralUnbounded_domain_iff are internal and non-headline. These are squarely U5's 'migrate or delete', and I would delete them under the existing road authority if you confirm the reading -- I stopped because deleting four at once off an instrument I had just found to be wrong once seemed like the wrong order of operations.\n\nWORTH KEEPING EITHER WAY: the scanner. It is twenty lines and it is the difference between 7 and 15.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

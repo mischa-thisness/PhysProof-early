@@ -647,8 +647,13 @@ provenance census's `vanished` bucket on the next scan, which is the correct
 accounting and why the done count is tracked with a provenance breakdown rather
 than as a single number.
 
-The zero-consumer seam is now exhausted. What is left has consumers and needs
-migration, not deletion.
+~~The zero-consumer seam is now exhausted.~~ **Corrected later the same session.**
+The sweep that produced that sentence used a grep with an ad-hoc "is this line a
+comment?" heuristic and found seven. A proper comment-stripping scanner finds
+**fifteen** — the heuristic missed every name mentioned inside a docstring that
+opened more than a couple of hundred characters earlier, which is most of this
+file's cross-references. The seam was not exhausted; the instrument was. See the
+fifth addendum.
 
 ### Fourth addendum — `U3a-2` closed, and a named open question answered
 
@@ -692,9 +697,43 @@ resolution there (register as a refutation artifact) does not apply, because thi
 is not a refutation. Both links are named so a reader can check the claim in one
 step rather than take it on trust.
 
+### Fifth addendum — the sweep had a catastrophic false positive, and my instrument was wrong
+
+Re-running the zero-consumer census with a real comment stripper (Lean `--` lines
+and nested `/- … -/` blocks blanked before the name search) finds **fifteen**
+carriers with no code uses, not seven. My earlier grep heuristic missed names
+mentioned inside docstrings that opened more than a couple of hundred characters
+earlier — most of the cross-references in these files. The commit message that
+said "the zero-consumer seam is now exhausted" was wrong, and it was wrong because
+I checked with an instrument I had not validated.
+
+**But the more important finding is what the corrected list contains.** Four of
+the fifteen are `stones_theorem_forward`, `spectralGenerator_extends`,
+`spectralGenerator_restriction` and two `_unconditional` companions — **terminal
+results on the Clay-road spine**, named in road-001's own `consumer` field as the
+theorems whose warrants the road exists to make real.
+
+They have no consumers **because they are the point.** For an intermediate lemma,
+zero consumers is evidence of deadness. For a terminal theorem it is the expected
+state. Had I automated the sweep into a deletion — which is exactly the shape the
+first seven invited — I would have deleted the Clay-road spine and the build would
+have stayed green.
+
+So: nothing further was deleted. The list is classified in
+`META/zero-consumer-carrier-census-s902.md` (terminal / headline-restate /
+public-API / internal / compiler-generated) and filed as `prop-2026-09-01-003`,
+because the three groups that remain are a terminal result, a headline carrier
+whose own unit prescribes restatement rather than deletion, and public API — none
+of which is mine to remove while executing a road whose authority covers the
+migration.
+
+This is the session's fourth instance of the same lesson, and the sharpest: I
+verified along the axis I was looking down (does anything *call* it?) and not the
+one that mattered (what is it *for*?).
+
 ### Session totals
 
-33 commits · ~145 declarations, every one `assert_pure_kernel` except the single
+35 commits · ~145 declarations, every one `assert_pure_kernel` except the single
 refutation that is a carrier by design and registered as such · 0 sorrys added ·
 full build 0 errors in 11642 declarations, 6 linters · full integrity suite 47
 checks exit 0, `lean4checker` environment replay CLEAN over 422 modules ·
