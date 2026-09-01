@@ -4228,6 +4228,137 @@ noncomputable def pvmUnbOperator (E : ProjectionValuedMeasure H) (f : ℝ → �
     (hf : Measurable f) (x : (pvmUnbOperator E f hf).domain) :
     (pvmUnbOperator E f hf).toFun x = pvmUnbOp E f hf (x : H) := rfl
 
+/-! ### Where the old construction sits inside the new one (road-001 U3a-2, s902)
+
+`stepApprox E f n` is a finite combination of projections. So is `∫ s dE` for a finite
+indicator combination `s`, by linearity and the indicator law. They are the *same*
+combination — which makes `stepApprox` not a rival construction but a **value of the new
+one**, at the symbol `stepSymbol f n`.
+
+That is worth stating plainly, because it sharpens what s900 refuted. The old
+construction was never wrong about what it computes at each level. It was wrong about
+the claim that the sequence converges for every bounded measurable `f`
+(`stepApprox_convergence_refuted`), and about the indicator law that the limit was
+supposed to satisfy (`integralBounded_not_indicatorCalculus`). The levels were fine; the
+limit was not.
+
+This is also the first half of the `U3a-2` bridge to `integralBoundedContinuous`. The
+second half — that `stepSymbol f n → f` pointwise for continuous `f`, which is the dyadic
+grid bookkeeping — is not here. Charter Layer 1. -/
+
+/-- A finite combination of indicators, as a symbol. -/
+noncomputable def simpleSymbol {ι : Type*} (s : Finset ι) (c : ι → ℂ) (S : ι → Set ℝ) :
+    ℝ → ℂ :=
+  fun t => ∑ i ∈ s, c i * (S i).indicator (fun _ => (1 : ℂ)) t
+
+theorem simpleSymbol_measurable {ι : Type*} (s : Finset ι) (c : ι → ℂ) (S : ι → Set ℝ)
+    (hS : ∀ i, MeasurableSet (S i)) : Measurable (simpleSymbol s c S) := by
+  unfold simpleSymbol
+  exact Finset.measurable_sum s (fun i _ => measurable_const.mul
+    (measurable_const.indicator (hS i)))
+
+theorem simpleSymbol_norm_le {ι : Type*} (s : Finset ι) (c : ι → ℂ) (S : ι → Set ℝ)
+    (t : ℝ) : ‖simpleSymbol s c S t‖ ≤ ∑ i ∈ s, ‖c i‖ := by
+  unfold simpleSymbol
+  refine le_trans (norm_sum_le _ _) (Finset.sum_le_sum (fun i _ => ?_))
+  rw [norm_mul]
+  by_cases h : t ∈ S i
+  · simp [Set.indicator_of_mem, h]
+  · simp [Set.indicator_of_notMem, h]
+
+/-- **The calculus at a finite indicator combination is the corresponding finite
+combination of projections.** -/
+theorem pvmBorelOp_simpleSymbol {ι : Type*} [DecidableEq ι] (E : ProjectionValuedMeasure H)
+    (s : Finset ι) (c : ι → ℂ) (S : ι → Set ℝ) (hS : ∀ i, MeasurableSet (S i)) :
+    pvmBorelOp E (simpleSymbol s c S) (simpleSymbol_measurable s c S hS)
+        (simpleSymbol_norm_le s c S)
+      = ∑ i ∈ s, c i • (E.proj (S i)).toClm := by
+  classical
+  induction s using Finset.induction with
+  | empty =>
+      simp only [Finset.sum_empty]
+      have hz : simpleSymbol (∅ : Finset ι) c S = fun _ => (0 : ℂ) := by
+        funext t; simp [simpleSymbol]
+      rw [pvmBorelOp_congr' E hz _ _ (measurable_const)
+        (fun t => by simp : ∀ t : ℝ, ‖(0 : ℂ)‖ ≤ (0 : ℝ))]
+      -- ∫ 0 dE = 0
+      ext y
+      refine ext_inner_left ℂ (fun x => ?_)
+      rw [inner_pvmBorelOp]
+      have : offDiagIntegral E (fun _ => (0 : ℂ)) x y = 0 := offDiagIntegral_zero E x y
+      rw [this]
+      simp
+  | insert a s ha ih =>
+      have hmI : Measurable (fun t => (S a).indicator (fun _ => (1 : ℂ)) t) :=
+        measurable_const.indicator (hS a)
+      have hbI : ∀ t : ℝ, ‖(S a).indicator (fun _ => (1 : ℂ)) t‖ ≤ 1 := by
+        intro t
+        by_cases h : t ∈ S a <;> simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+      have hm1 : Measurable (fun t => c a * (S a).indicator (fun _ => (1 : ℂ)) t) :=
+        measurable_const.mul hmI
+      have hb1 : ∀ t : ℝ, ‖c a * (S a).indicator (fun _ => (1 : ℂ)) t‖ ≤ ‖c a‖ := by
+        intro t
+        rw [norm_mul]
+        by_cases h : t ∈ S a <;>
+          simp [Set.indicator_of_mem, Set.indicator_of_notMem, h]
+      have hsplit : simpleSymbol (insert a s) c S
+          = fun t => c a * (S a).indicator (fun _ => (1 : ℂ)) t + simpleSymbol s c S t := by
+        funext t
+        simp [simpleSymbol, Finset.sum_insert ha]
+      have hone : pvmBorelOp E (fun t => c a * (S a).indicator (fun _ => (1 : ℂ)) t) hm1 hb1
+          = c a • (E.proj (S a)).toClm := by
+        have hsm : (fun t => c a * (S a).indicator (fun _ => (1 : ℂ)) t)
+            = fun t => c a • ((S a).indicator (fun _ => (1 : ℂ)) t) := by
+          funext t; rw [smul_eq_mul]
+        rw [pvmBorelOp_congr' E hsm hm1 hb1 (hmI.const_smul (c a))
+          (fun t => by rw [← congrFun hsm t]; exact hb1 t)]
+        rw [pvmBorelOp_const_smul E (c a) _ hmI hbI, pvmBorelOp_indicator E (hS a) hmI hbI]
+      have hmS : Measurable (simpleSymbol s c S) := simpleSymbol_measurable s c S hS
+      have hbS := simpleSymbol_norm_le s c S
+      have hmSum : Measurable (fun t =>
+          c a * (S a).indicator (fun _ => (1 : ℂ)) t + simpleSymbol s c S t) := hm1.add hmS
+      have hbSum : ∀ t : ℝ, ‖c a * (S a).indicator (fun _ => (1 : ℂ)) t
+          + simpleSymbol s c S t‖ ≤ ‖c a‖ + ∑ i ∈ s, ‖c i‖ := fun t =>
+        le_trans (norm_add_le _ _) (add_le_add (hb1 t) (hbS t))
+      calc pvmBorelOp E (simpleSymbol (insert a s) c S)
+              (simpleSymbol_measurable (insert a s) c S hS)
+              (simpleSymbol_norm_le (insert a s) c S)
+          = pvmBorelOp E (fun t => c a * (S a).indicator (fun _ => (1 : ℂ)) t
+              + simpleSymbol s c S t) hmSum hbSum :=
+            pvmBorelOp_congr' E hsplit _ _ hmSum hbSum
+        _ = pvmBorelOp E (fun t => c a * (S a).indicator (fun _ => (1 : ℂ)) t) hm1 hb1
+              + pvmBorelOp E (simpleSymbol s c S) hmS hbS :=
+            pvmBorelOp_add E _ _ hm1 hb1 hmS hbS hmSum hbSum
+        _ = c a • (E.proj (S a)).toClm + ∑ i ∈ s, c i • (E.proj (S i)).toClm := by
+            rw [hone, ih]
+        _ = ∑ i ∈ insert a s, c i • (E.proj (S i)).toClm :=
+            (Finset.sum_insert (f := fun i => c i • (E.proj (S i)).toClm) ha).symm
+
+
+/-- The symbol whose calculus is `stepApprox`: the dyadic step function of `f` at
+level `n`, written as a finite indicator combination. -/
+noncomputable def stepSymbol (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
+  simpleSymbol (Finset.range (2 * n * 2 ^ n))
+    (fun k => f (((-(n : ℤ) * 2 ^ n + k : ℤ) : ℝ) / (2 ^ n : ℕ)))
+    (fun k => Set.Ico (((-(n : ℤ) * 2 ^ n + k : ℤ) : ℝ) / (2 ^ n : ℕ))
+      ((((-(n : ℤ) * 2 ^ n + k : ℤ) : ℝ) / (2 ^ n : ℕ)) + 1 / (2 ^ n : ℕ)))
+
+/-- **`stepApprox` IS the new calculus, at the step symbol.**
+
+The old construction was never wrong about what it computes at each level: at level
+`n` it is `∫ (stepSymbol f n) dE`, exactly. What was wrong was the claim that the
+sequence converges for every bounded measurable `f`, which
+`stepApprox_convergence_refuted` (s900) settles.
+
+This lemma locates the old object inside the new one, and is the first half of the
+bridge to `integralBoundedContinuous`. -/
+theorem pvmBorelOp_stepSymbol (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (n : ℕ) :
+    pvmBorelOp E (stepSymbol f n)
+        (simpleSymbol_measurable _ _ _ (fun _ => measurableSet_Ico))
+        (simpleSymbol_norm_le _ _ _)
+      = stepApprox E f n := by
+  exact (pvmBorelOp_simpleSymbol E _ _ _ (fun _ => measurableSet_Ico)).trans rfl
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -4529,5 +4660,11 @@ assert_pure_kernel ProjectionValuedMeasure.symBddSet_iUnion
 assert_pure_kernel ProjectionValuedMeasure.proj_mem_pvmUnbDomain
 assert_pure_kernel ProjectionValuedMeasure.pvmUnbDomain_dense
 assert_pure_kernel ProjectionValuedMeasure.pvmUnbOperator
+assert_pure_kernel ProjectionValuedMeasure.simpleSymbol
+assert_pure_kernel ProjectionValuedMeasure.simpleSymbol_measurable
+assert_pure_kernel ProjectionValuedMeasure.simpleSymbol_norm_le
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_simpleSymbol
+assert_pure_kernel ProjectionValuedMeasure.stepSymbol
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_stepSymbol
 end PhysProof
 -- ============================================================
