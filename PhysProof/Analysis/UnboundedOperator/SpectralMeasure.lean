@@ -4359,6 +4359,158 @@ theorem pvmBorelOp_stepSymbol (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) 
       = stepApprox E f n := by
   exact (pvmBorelOp_simpleSymbol E _ _ _ (fun _ => measurableSet_Ico)).trans rfl
 
+/-! ### The step symbol converges to a continuous symbol (road-001 U3a-2, s902)
+
+The second half of the bridge. `stepSymbol f n → f` pointwise whenever `f` is
+continuous, with a bound uniform in `n`.
+
+The bound is worth a remark: `simpleSymbol_norm_le` gives only `∑ₖ ‖f(cellₖ)‖`, which
+grows with the level and is useless for passing to a limit. The right bound comes from
+noticing that **at each point at most one cell is active**, so the step symbol never
+exceeds `f`'s own bound. Disjointness of the cells is doing the work in both places —
+there to collapse the sum to a single term, here to bound it.
+
+Convergence itself is then ordinary: for `n > |t|` the point lies in some level-`n`
+cell, the step symbol there is `f` at that cell's left endpoint, which is within `2⁻ⁿ`
+of `t`, and continuity at `t` finishes. Note what is *not* needed: uniform continuity,
+or any control of `f` away from `t`. Charter Layer 1. -/
+
+/-- Left endpoint of the `k`-th dyadic cell at level `n`. -/
+noncomputable def cellL (n : ℕ) (k : ℕ) : ℝ :=
+  (((-(n : ℤ) * 2 ^ n + k : ℤ) : ℝ)) / (2 ^ n : ℕ)
+
+theorem stepSymbol_apply (f : ℝ → ℂ) (n : ℕ) (t : ℝ) :
+    stepSymbol f n t = ∑ k ∈ Finset.range (2 * n * 2 ^ n),
+        f (cellL n k) * (Set.Ico (cellL n k) (cellL n k + 1 / (2 ^ n : ℕ))).indicator
+          (fun _ => (1 : ℂ)) t := rfl
+
+/-- The cells at a fixed level are pairwise disjoint. -/
+theorem cell_disjoint (n : ℕ) {j k : ℕ} (hjk : j ≠ k) :
+    Disjoint (Set.Ico (cellL n j) (cellL n j + 1 / (2 ^ n : ℕ)))
+             (Set.Ico (cellL n k) (cellL n k + 1 / (2 ^ n : ℕ))) := by
+  have hpow : ((2 ^ n : ℕ) : ℝ) = (2 : ℝ) ^ n := by push_cast; ring
+  have hrw : ∀ m : ℕ, Set.Ico (cellL n m) (cellL n m + 1 / (2 ^ n : ℕ))
+      = Set.Ico (((-(n : ℤ) * 2 ^ n + m : ℤ) : ℝ) / (2 : ℝ) ^ n)
+                ((((-(n : ℤ) * 2 ^ n + m : ℤ) : ℝ) + 1) / (2 : ℝ) ^ n) := by
+    intro m
+    have hend : cellL n m + 1 / (2 ^ n : ℕ)
+        = (((-(n : ℤ) * 2 ^ n + m : ℤ) : ℝ) + 1) / (2 : ℝ) ^ n := by
+      rw [cellL, hpow]
+      field_simp
+    rw [hend, cellL, hpow]
+  rw [hrw j, hrw k]
+  have hne : ((-(n : ℤ) * 2 ^ n + j : ℤ)) ≠ ((-(n : ℤ) * 2 ^ n + k : ℤ)) := by
+    intro h
+    exact hjk (by omega)
+  exact ico_dyadic_disjoint n _ _ hne
+
+/-- On a cell, the step symbol is the value of `f` at that cell's left endpoint. -/
+theorem stepSymbol_eq_of_mem (f : ℝ → ℂ) (n : ℕ) {k : ℕ}
+    (hk : k ∈ Finset.range (2 * n * 2 ^ n)) {t : ℝ}
+    (ht : t ∈ Set.Ico (cellL n k) (cellL n k + 1 / (2 ^ n : ℕ))) :
+    stepSymbol f n t = f (cellL n k) := by
+  rw [stepSymbol_apply, Finset.sum_eq_single_of_mem k hk]
+  · rw [Set.indicator_of_mem ht, mul_one]
+  · intro j _ hjk
+    have hnot : t ∉ Set.Ico (cellL n j) (cellL n j + 1 / (2 ^ n : ℕ)) := by
+      intro hmem
+      exact (Set.disjoint_left.mp (cell_disjoint n hjk)) hmem ht
+    rw [Set.indicator_of_notMem hnot, mul_zero]
+
+
+/-- Every point of `[-n, n)` lies in one of the level-`n` cells. -/
+theorem exists_cell (n : ℕ) {t : ℝ} (ht : t ∈ Set.Ico (-(n : ℝ)) (n : ℝ)) :
+    ∃ k ∈ Finset.range (2 * n * 2 ^ n),
+      t ∈ Set.Ico (cellL n k) (cellL n k + 1 / (2 ^ n : ℕ)) := by
+  have hpow : (0 : ℝ) < (2 : ℝ) ^ n := pow_pos two_pos n
+  have hcast : ((2 ^ n : ℕ) : ℝ) = (2 : ℝ) ^ n := by push_cast; ring
+  set u : ℝ := (t + (n : ℝ)) * (2 : ℝ) ^ n with hu
+  have hu0 : 0 ≤ u := by
+    have : 0 ≤ t + (n : ℝ) := by linarith [ht.1]
+    positivity
+  have hulr : u < 2 * (n : ℝ) * (2 : ℝ) ^ n := by
+    rw [hu]
+    have h1 : t + (n : ℝ) < 2 * (n : ℝ) := by linarith [ht.2]
+    calc (t + (n : ℝ)) * (2 : ℝ) ^ n < (2 * (n : ℝ)) * (2 : ℝ) ^ n := by
+          exact mul_lt_mul_of_pos_right h1 hpow
+      _ = 2 * (n : ℝ) * (2 : ℝ) ^ n := by ring
+  refine ⟨⌊u⌋₊, ?_, ?_, ?_⟩
+  · rw [Finset.mem_range]
+    have := (Nat.floor_lt hu0).mpr (by push_cast; exact hulr :
+      u < ((2 * n * 2 ^ n : ℕ) : ℝ))
+    exact this
+  · -- cellL n ⌊u⌋₊ ≤ t
+    rw [cellL, hcast, div_le_iff₀ hpow]
+    have hfl : (⌊u⌋₊ : ℝ) ≤ u := Nat.floor_le hu0
+    push_cast
+    rw [hu] at hfl
+    nlinarith [hfl]
+  · -- t < cellL n ⌊u⌋₊ + 1/2^n
+    rw [cellL, hcast, ← add_div, lt_div_iff₀ hpow]
+    have hfl : u < (⌊u⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one u
+    push_cast
+    rw [hu] at hfl
+    nlinarith [hfl]
+
+/-- **The step symbol converges pointwise to a continuous symbol.**
+
+For `n > |t|` the point `t` lies in some level-`n` cell, where the step symbol is `f`
+evaluated at that cell's left endpoint — within `2⁻ⁿ` of `t`. Continuity at `t` does the
+rest. -/
+theorem stepSymbol_tendsto (f : ℝ → ℂ) (hc : Continuous f) (t : ℝ) :
+    Filter.Tendsto (fun n => stepSymbol f n t) Filter.atTop (nhds (f t)) := by
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  obtain ⟨δ, hδ, hcont⟩ :=
+    Metric.continuousAt_iff.mp (hc.continuousAt (x := t)) ε hε
+  obtain ⟨N₁, hN₁⟩ := exists_nat_gt (|t| + 1)
+  obtain ⟨N₂, hN₂⟩ := pow_unbounded_of_one_lt (1 / δ) (by norm_num : (1 : ℝ) < 2)
+  refine ⟨max N₁ N₂, fun n hn => ?_⟩
+  have hnN₁ : N₁ ≤ n := le_trans (le_max_left _ _) hn
+  have hnN₂ : N₂ ≤ n := le_trans (le_max_right _ _) hn
+  have hpow : (0 : ℝ) < (2 : ℝ) ^ n := pow_pos two_pos n
+  have hcast : ((2 ^ n : ℕ) : ℝ) = (2 : ℝ) ^ n := by push_cast; ring
+  have htn : t ∈ Set.Ico (-(n : ℝ)) (n : ℝ) := by
+    have h1 : |t| + 1 < (n : ℝ) := lt_of_lt_of_le hN₁ (Nat.cast_le.mpr hnN₁)
+    constructor
+    · linarith [neg_abs_le t]
+    · linarith [le_abs_self t]
+  obtain ⟨k, hk, hmem⟩ := exists_cell n htn
+  rw [stepSymbol_eq_of_mem f n hk hmem]
+  have hd : |cellL n k - t| < δ := by
+    rw [abs_lt]
+    have h1 := hmem.1
+    have h2 := hmem.2
+    rw [hcast] at h2
+    have hsmall : (1 : ℝ) / (2 : ℝ) ^ n < δ := by
+      have hmono : (2 : ℝ) ^ N₂ ≤ (2 : ℝ) ^ n :=
+        pow_le_pow_right₀ (by norm_num) hnN₂
+      have hlt : (1 : ℝ) / δ < (2 : ℝ) ^ n := lt_of_lt_of_le hN₂ hmono
+      rw [div_lt_iff₀ hδ] at hlt
+      rw [div_lt_iff₀ hpow]
+      linarith
+    constructor <;> [linarith; linarith]
+  exact hcont (show dist (cellL n k) t < δ by rw [Real.dist_eq]; exact hd)
+
+
+/-- **A uniform bound for the step symbol**: at each point at most one cell is active,
+so the step symbol never exceeds the symbol's own bound. `simpleSymbol_norm_le` gives
+only `∑ₖ ‖f(cellₖ)‖`, which grows with the level and is useless for a limit. -/
+theorem stepSymbol_norm_le {f : ℝ → ℂ} {C : ℝ} (hC : 0 ≤ C) (hb : ∀ t, ‖f t‖ ≤ C)
+    (n : ℕ) (t : ℝ) : ‖stepSymbol f n t‖ ≤ C := by
+  by_cases h : ∃ k ∈ Finset.range (2 * n * 2 ^ n),
+      t ∈ Set.Ico (cellL n k) (cellL n k + 1 / (2 ^ n : ℕ))
+  · obtain ⟨k, hk, hmem⟩ := h
+    rw [stepSymbol_eq_of_mem f n hk hmem]
+    exact hb _
+  · push_neg at h
+    have hz : stepSymbol f n t = 0 := by
+      rw [stepSymbol_apply]
+      refine Finset.sum_eq_zero (fun k hk => ?_)
+      rw [Set.indicator_of_notMem (h k hk), mul_zero]
+    rw [hz, norm_zero]
+    exact hC
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -4666,5 +4818,12 @@ assert_pure_kernel ProjectionValuedMeasure.simpleSymbol_norm_le
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_simpleSymbol
 assert_pure_kernel ProjectionValuedMeasure.stepSymbol
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_stepSymbol
+assert_pure_kernel ProjectionValuedMeasure.cellL
+assert_pure_kernel ProjectionValuedMeasure.stepSymbol_apply
+assert_pure_kernel ProjectionValuedMeasure.cell_disjoint
+assert_pure_kernel ProjectionValuedMeasure.stepSymbol_eq_of_mem
+assert_pure_kernel ProjectionValuedMeasure.exists_cell
+assert_pure_kernel ProjectionValuedMeasure.stepSymbol_tendsto
+assert_pure_kernel ProjectionValuedMeasure.stepSymbol_norm_le
 end PhysProof
 -- ============================================================

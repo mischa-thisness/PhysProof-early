@@ -4236,6 +4236,55 @@ theorem integralBounded_tendsto_stepApprox_meas (E : ProjectionValuedMeasure H)
   rw [h_eq, h_pvmIntOp]
   exact hl
 
+/-- **The bridge: the reconstruction agrees with the axiom-free continuous calculus**
+(road-001 U3a-2, s902).
+
+    ∫ f dE  =  integralBoundedContinuous E f
+
+for every bounded continuous `f`. The two constructions are not two objects with one
+name: they are the same operator.
+
+The argument is three facts already in place. `stepApprox E f n` **is** the
+reconstruction at the step symbol (`pvmBorelOp_stepSymbol`). The step symbols converge
+pointwise to `f`, uniformly bounded (`stepSymbol_tendsto`, `stepSymbol_norm_le`), so the
+reconstruction converges **weakly** along them (`pvmBorelOp_tendsto_weak`). And the same
+sequence converges **strongly** to `integralBoundedContinuous`
+(`integralBoundedContinuous_tendsto_stepApprox`, s573, axiom-free via Heine–Cantor).
+A weak limit and a strong limit of one sequence agree.
+
+Why this matters beyond tidiness: `integralBoundedContinuous` is the axiom-free object
+the s498 ST-A6 consumers were pointed at when `integralBounded` was found unsound. Had
+the reconstruction disagreed with it, road-001 would have been forking the tree into two
+incompatible calculi under one informal name. It does not. -/
+theorem pvmBorelOp_eq_integralBoundedContinuous (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) {C : ℝ} (hC : 0 ≤ C) (hb : ∀ t, ‖f t‖ ≤ C)
+    (hfc : Continuous f) (hf_bdd : ∃ C : ℝ, ∀ t, ‖f t‖ ≤ C) :
+    pvmBorelOp E f hfc.measurable hb = integralBoundedContinuous E f hf_bdd hfc := by
+  ext y
+  refine ext_inner_left ℂ (fun x => ?_)
+  have hmS : ∀ n : ℕ, Measurable (stepSymbol f n) :=
+    fun n => simpleSymbol_measurable _ _ _ (fun _ => measurableSet_Ico)
+  have hbS : ∀ (n : ℕ) (t : ℝ), ‖stepSymbol f n t‖ ≤ C := fun n => stepSymbol_norm_le hC hb n
+  have hstep : ∀ n : ℕ, pvmBorelOp E (stepSymbol f n) (hmS n) (hbS n) = stepApprox E f n := by
+    intro n
+    rw [pvmBorelOp_congr' E rfl (hmS n) (hbS n)
+      (simpleSymbol_measurable _ _ _ (fun _ => measurableSet_Ico))
+      (simpleSymbol_norm_le _ _ _)]
+    exact pvmBorelOp_stepSymbol E f n
+  have hweak := pvmBorelOp_tendsto_weak E hmS hbS hfc.measurable hb
+    (stepSymbol_tendsto f hfc) x y
+  simp only [hstep] at hweak
+  have hstrong : Filter.Tendsto (fun n : ℕ => @inner ℂ H _ x ((stepApprox E f n) y))
+      Filter.atTop
+      (nhds (@inner ℂ H _ x ((integralBoundedContinuous E f hf_bdd hfc) y))) :=
+    tendsto_const_nhds.inner
+      (integralBoundedContinuous_tendsto_stepApprox E f hf_bdd hfc y)
+  exact tendsto_nhds_unique hweak hstrong
+
+assert_no_sorry pvmBorelOp_eq_integralBoundedContinuous
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_eq_integralBoundedContinuous
+assert_not_axiom pvmBorelOp_eq_integralBoundedContinuous uses weighted_stepFun_L2_convergence
+
 theorem integralBounded_one (E : ProjectionValuedMeasure H) :
     integralBounded E (fun _ => (1 : ℂ)) const_one_bdd measurable_const = ContinuousLinearMap.id ℂ H := by
   -- Use extensionality: show for all x, integralBounded E 1 x = x
