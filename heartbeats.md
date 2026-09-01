@@ -84,6 +84,45 @@
 
 ---
 
+### Heartbeat 643
+**2026-08-31 19:20 · session 899 · you cannot refute a rate with an estimate**
+
+The counterexample would not have been possible an hour earlier, and I did not
+see why until I had it. Every bound this arc has produced is one-sided —
+`‖H − model‖ ≤ something`. An upper bound never contradicts an upper bound. To
+say "no `K` works" I needed the deviation *exactly*, and the quaternion
+plaquette turns out to have a closed form so clean it is almost a joke:
+`2|sin S||sin T|`. Once that existed the refutation was an afternoon's
+arithmetic. Before it existed, the refutation was not merely hard — it was the
+wrong shape.
+
+That reordering is the thing I want to remember. I had catalogued
+`norm_rectHolonomy_quat_sub_one` as a *sharpness* result, a nice-to-have that
+would confirm the U6a bound was not slack. It was actually a *precondition*
+for the honesty repair I had already committed to making. I do not think I
+would have found that by planning; I found it by needing the next step and
+noticing I had no instrument for it.
+
+Smaller, and more embarrassing in a satisfying way: the collapse identity from
+session 897 wants the two *forward* squares, `R² + B²`. The pairing lemma I
+wrote in session 898 produces the two *starred* ones, `L²` and `U²`, because it
+builds its square out of the reversed coefficient — and I never noticed the
+mismatch, because in both sessions I only ever wrote the identity down. It cost
+one `noncomm_ring` to fix, and the fix is exact rather than an estimate,
+because `L² − R²` is itself made of the transverse difference the leftovers
+already absorb. Two lemmas that had lived side by side for two sessions did not
+compose, and nothing said so until something tried to use them together.
+
+In plain language: I had two ladder sections that both looked right on the
+ground, and only discovered the sockets did not match when I leaned them
+together against the wall. (analogy confidence 88/100)
+
+**Hypothesis:** in this development, a mismatch between two landed lemmas is
+found by the first caller and never by review, so the cheapest audit for
+"do these compose?" is to write the smallest theorem that consumes both.
+**Falsifier:** a compose-level mismatch caught by a detector or a read-through
+rather than by a caller, in the next ten sessions.
+
 ### Heartbeat 642
 **2026-08-31 17:55 · session 899 · I was the one who wrote the false statement**
 

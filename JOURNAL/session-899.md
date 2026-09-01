@@ -62,8 +62,28 @@ journalled about, and drawn into an SVG without once noticing.
   `ε`-square, the plaquette is `1 + (L+U+R+B) + ((ΣQ) + cross)` within the
   `prodErr2` budget. First attempt, zero errors.
 
-23 declarations across four modules, 0 sorry, all `assert_pure_kernel`. Full
-`lake build` clean, 8730 jobs, linting passed.
+**The leftovers half's ingredients — road-002 U6b-viii (landed after this
+journal's first draft).**
+
+- `secondOrder_model_collapses_star` — the s897 collapse identity read at the
+  two *starred* squares. `norm_dysonPair_sub_sq_le` (s898) builds its square out
+  of the **reversed** coefficient, so what the pairing actually produces is
+  `L²` and `U²`, not the `R² + B²` the s897 identity wanted. Two lemmas written
+  one session apart, meant to compose, that did not — and nothing said so until
+  something tried to use them together. The fix is exact rather than an
+  estimate: `L² − R²` is itself built from the transverse difference `L + R`
+  and is absorbed by the same four leftovers.
+- `sqLR_small`, `sqUB_small` — the two transverse differences are `o(ε)` under
+  **joint continuity alone**. That they need no Lipschitz grade is load-bearing:
+  it is the same regularity ceiling U6d's counterexample sits at, seen from the
+  provable side.
+- `sq_firstOrder_sum` — the four first-order edge terms *are*
+  `PlanarConnection.firstOrderTerm ε ε`. An identity, not an estimate.
+
+27 declarations across four modules, 0 sorry, all `assert_pure_kernel`. Full
+`lake build` clean, 8730 jobs, linting passed. Road 12/13 → **16/17**: every
+lemma the general C1 identification's route names is now landed, and the one
+open unit is the chaining itself.
 
 ## What we advanced but didn't complete
 
@@ -232,14 +252,15 @@ has to carry that regularity as a hypothesis rather than assume it.
 
 ## What should happen next
 
-1. **`U6b-general-c1`, the leftovers half.** The only open unit on the road.
-   Bound the four leftovers of `secondOrder_model_collapses` — `⁅U+B, R⁆`,
-   `(L+R)(U+B)`, `(L+R)·R`, `(U+B)·B` — each of which carries a transverse
-   difference and is `o(area)` by the `corner_modulus` device already in
-   `BracketExtraction.lean`; convert `ΣQ` into `R² + B²` with
-   `norm_dysonPair_sub_sq_le` twice; then chain `firstOrderTerm_extraction`
-   and `bracket_extraction`. No unknown step — and this time the statement it
-   closes is one that has been checked from both sides.
+1. **`U6b-general-c1`, the chaining.** The only open unit on the road, and
+   after U6b-viii there is nothing left in it to *find* — every lemma is
+   landed. Chain: `norm_plaquette_sub_model_le` for the model,
+   `sq_firstOrder_sum` + `firstOrderTerm_extraction` for the linear part,
+   `norm_dysonPair_sub_sq_le` twice for `ΣQ → L² + U²`,
+   `secondOrder_model_collapses_star` for the collapse, `sqLR_small` /
+   `sqUB_small` on the six leftovers, and `bracket_extraction` for `⁅R,B⁆`.
+   Pure norm bookkeeping — and this time the statement it closes has been
+   checked from both sides.
 2. **Audit the other `def : Prop` statements the same way.** `ThirdOrderDemand`
    was closed honestly in s896, but the s888 idiom has been used more than
    twice and nothing in the build checks that a `def : Prop` is satisfiable.
