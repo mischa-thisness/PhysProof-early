@@ -1,0 +1,406 @@
+# Session 902 — 2026-08-31
+
+## Goal
+
+Continue road-001 (retire the two kernel-refuted PVM axioms). The session
+opened with a failing build — `assert_axiom_carriers_confined` had caught a new
+unacknowledged carrier from the previous hour's work — and ended with the
+bounded Borel functional calculus constructed, honest, and provably in
+possession of the property the old definition provably lacks.
+
+Five commits, 39 new pure-kernel declarations, road-001 4/9 → 5/11.
+
+## What we proved
+
+### `integralBounded_not_indicatorCalculus` — the law nobody had written down
+
+The defining property of an integral against a projection-valued measure is the
+**indicator law**, `∫ 1_S dE = E(S)`. It is what makes the construction a
+functional calculus rather than an arbitrary limit, and it appeared nowhere in
+the module. Named now as `IndicatorCalculusProperty`, a `def : Prop` in the s888
+idiom — no proof, no `sorry`, nothing counted — so that the reconstruction has a
+target and the refutation has something to refute.
+
+`integralBounded` fails it, at the Dirac PVM on `1/3` with `S = {1/3}`. Not
+"unproved" and not "undetermined": there the approximations converge, so
+`integralBounded` is genuinely *defined*, and it equals `0` while `E {1/3}` is
+the identity.
+
+The theorem is a **carrier on purpose** — its statement names `integralBounded`,
+whose definition carries `weighted_stepFun_L2_convergence` — and
+`assert_axiom_carriers_confined` was right to fail the build until it was
+declared. Acknowledged under the s804 discipline, which is not just "list it":
+since `False` is already derivable in this neighbourhood, a contaminated
+refutation is worthless without an axiom-free core. This one has two:
+
+- `stepApprox_limit_ne_pvm_on_atom` (pure kernel) — the approximations of
+  `1_{1/3}` are identically zero, because no dyadic grid point is ever `1/3`, so
+  they converge, to `0`, while `E {1/3}` is the identity.
+- `stepApprox_tendsto_atom_of_continuous` (pure kernel) — the **positive
+  control**: the same sampler gets the same atom exactly right for *continuous*
+  symbols.
+
+The pair is why the measure-theoretic route is a route rather than a preference.
+The sampler is not broken; it is blind to a null set, which is invisible to a
+continuous symbol and fatal to a measurable one.
+
+### The sibling file already had the replacement
+
+Three sessions had priced road-001 U3a as a construction that does not exist.
+s900 refuted the convergence `integralBounded` binds; s901 found that the
+primitive it should migrate to (`pvmIntegralOp`) was already pure kernel; s902's
+first hour proved that *no* grid-sampling rule can work, because a cell statistic
+cannot see a single point and the calculus must.
+
+Then I opened `SpectralMeasure.lean`, one module up.
+
+It already carried the entire measure-theoretic apparatus: `scalarPVMMeasure`
+(the positive diagonal measure `μ_v`), `offDiagComplexMeasure` (`μ_{x,y}` as a
+literal `ComplexMeasure`), `offDiagIntegral` (the polarised integral), the
+keystone `offDiagIntegral_indicator` certifying that the polarisation genuinely
+*is* `∫ · dμ_{x,y}`, sesquilinearity **at indicators**, and integrability of
+every bounded measurable symbol. Measured with `#print axioms`: all pure kernel,
+none of it touching either refuted axiom.
+
+Its own section header names the single missing theorem — "the genuinely hard
+analytic step", "the named next brick" — and proposes two routes, Jordan–von
+Neumann or simple-function density. Both are harder than the one that works.
+
+### `scalarPVMMeasure_hexagon` — signed rearrangement
+
+The obstruction is real. `v ↦ ∫ f dμ_v` is *quadratic*, so its polarisation is
+not visibly additive, and Mathlib integrates only against **positive** measures:
+`∫ f dμ − ∫ f dν` is not an integral against anything.
+
+The way through is to rearrange until nothing is subtracted:
+
+```
+μ_{a+b+c} + μ_{a−c} + μ_{b−c} = μ_{a+b−c} + μ_{a+c} + μ_{b+c}
+```
+
+Six terms, all positive, both sides sums of measures. `Measure.ext` compares
+them; `integral_add_measure` splits them; the signed polarisation identity falls
+out afterwards in `ℂ`, where subtraction is free. No density argument, no
+Jordan–von Neumann polarisation theorem, no approximation anywhere.
+
+The set-level content, `norm_sq_polarization_add`, is two applications of
+`norm_add_sq`/`norm_sub_sq` plus additivity of the inner product — it says
+exactly that `Re ⟪p,q⟫` is additive in `p`. Which is why **one** identity serves
+**both** slots: the right slot is the same lemma read through the evenness
+`μ_{−v} = μ_v`.
+
+Cross-checked: `offDiagIntegral_add_right_indicator_agrees` shows the new
+additivity agrees at indicators with the older indicator-only proof, which goes
+through the keystone and `inner_add_right` and shares no lemma with the hexagon
+below `scalarPVMMeasure_polarization`. Two independent routes, one value.
+
+### `ℝ`-homogeneity — the only limit in the whole lift
+
+`norm_offDiagIntegral_le` is **quadratic**, `C(‖x‖² + ‖y‖²)`, so it does not
+vanish as `y → 0` and cannot give continuity by itself. Additivity supplies the
+missing factor: evaluate at `n·y`, which is still inside the unit ball when
+`‖y‖ ≤ 1/n`, and divide by `n`. That is
+`norm_offDiagIntegral_le_of_norm_le_inv`, and it is the only limit taken anywhere
+in the general-symbol lift. After it, `continuous_of_continuousAt_zero` and
+`AddMonoidHom.toRealLinearMap` are mechanical, `i`-homogeneity was already free,
+and `c = c.re + c.im·i` assembles the two.
+
+Both slots by the same argument run twice, because the bound is symmetric in
+`‖x‖` and `‖y‖`. The asymmetry — antilinear left, linear right — enters at
+exactly one place, the sign in `offDiagIntegral_I_smul_left`, and it enters
+*before* any analysis: a rearrangement of four shifted states, not a limit.
+
+The quadratic bound was the honest thing to state first for a reason: the
+sesquilinear `2C‖x‖‖y‖` is derived **from** it by the rescaling
+`y ↦ (‖x‖/‖y‖)·y`, which is only available once homogeneity exists. Stating the
+weaker true thing first was the correct order of the argument, not caution.
+
+### `pvmBorelOp` — the calculus, constructed
+
+With the form known bounded sesquilinear, the operator is a Riesz representation
+away. `InnerProductSpace.continuousLinearMapOfBilin` takes a bundled
+`H →L⋆[ℂ] H →L[ℂ] ℂ` to `B♯` with `⟪B♯ x, y⟫ = B x y`; the adjoint moves it into
+the slot the functional calculus wants:
+
+```
+⟪x, (∫ f dE) y⟫ = ∫ f dμ_{x,y}          inner_pvmBorelOp
+∫ 1_S dE = E(S)  for every measurable S  pvmBorelOp_indicator
+‖∫ f dE‖ ≤ 2C                            norm_pvmBorelOp_le
+```
+
+The indicator law holds **by construction**, because the form was built to agree
+with `⟨x, E(S) y⟩` on indicators in the first place — which is what the keystone
+an earlier session left in place already said.
+
+### The pair
+
+```
+integralBounded_not_indicatorCalculus : ¬ IndicatorCalculusProperty (diracPVM (1/3)) integralBounded
+pvmBorelOpB_isIndicatorCalculus       : ∀ E, IndicatorCalculusProperty E pvmBorelOpB
+```
+
+Same predicate, same signature — which is why `pvmBorelOpB` exists at all:
+`pvmBorelOp` takes its bound as a named constant, `integralBounded` as an
+existential, and a comparison across two signatures is not a comparison.
+
+And at the point that decided it, concretely: `pvmBorelOpB_atomWitness_apply`
+reads `1` where `stepApprox_limit_ne_pvm_on_atom` reads `0`. Same PVM, same
+symbol `1_{1/3}`, same vector, both kernel-checked.
+
+### `offDiagIntegral_self` — the diagonal is the Born rule
+
+```
+∫ f dμ_{x,x} = ∫ f dμ_x
+```
+
+The polarisation collapses: `x + x = 2x` contributes `‖2‖² = 4` times the
+diagonal integral, `x − x = 0` contributes nothing, and the two imaginary states
+`(1 ∓ i)x` have **equal** measures — `‖1 − i‖ = ‖1 + i‖`, by conjugation — so
+the imaginary block cancels identically **without either value being computed**.
+I did not need to know that both are `√2`; I needed to know they are the same
+number.
+
+This is what makes the constructed calculus a physical object rather than a
+formal one. `⟪x, (∫ f dE) x⟫` is the expected value of `f` against `μ_x`, the
+Born-rule probability measure — which is what `scalarPVMMeasure`'s docstring has
+promised the measure means since it was written. The promise is now a theorem.
+
+From it, in two lines each: unitality, additivity and homogeneity in the symbol,
+`(∫ f dE)* = ∫ conj(f) dE`, self-adjointness for real symbols, and positivity for
+nonnegative ones. The last two are what the spectral consumers actually cite.
+
+## What we advanced but didn't complete
+
+- **`ℝ`-homogeneity was owed for one commit and then paid.** The commit that
+  landed the additive skeleton named it as not-landed rather than rounding up;
+  the next commit landed it. That is the intended rhythm.
+- **Multiplicativity**, `∫ fg dE = (∫ f dE)(∫ g dE)`, is the one `*`-algebra law
+  still owed. It needs a genuinely different argument — the product of two
+  polarised integrals is not a polarised integral — and no consumer on the
+  current road requires it. Named in the section docstring, not assumed.
+- **`U3a-2-continuous-bridge`** (new, open): show `pvmBorelOp` agrees with the
+  axiom-free `integralBoundedContinuous` on bounded continuous `f`, so the s498
+  ST-A6 consumers are not silently forked into two objects with one name. The
+  work is the `stepApprox → Bochner` link at the level of the scalar measures.
+- **`U3b`/`U4`**: no consumer was migrated. 76 + 41 + 1 call sites and the
+  predicate swap remain.
+
+## What worked / what didn't
+
+**Worked.**
+
+- *Grep the sibling module before pricing a construction.* Four sessions of this
+  arc corrected the map; only the last needed to look sideways.
+- *Rearrange until every sign is `+`.* The single technique behind the whole
+  lift. Mathlib's positivity requirement is not an obstacle to be worked around
+  but a hint about which identity to write down.
+- *State the weaker true bound first.* The quadratic bound is what the
+  continuity argument consumes; the sesquilinear one is derived from it. Reaching
+  for the strong form first would have blocked the argument that produces it.
+- *Both-sides evidence.* A refutation and a construction against the **same**
+  predicate in the **same** signature. Adjacent theorems are not a comparison.
+- *Negative controls on the guards.* `assert_pure_kernel` and `assert_not_axiom`
+  were checked to FAIL on `integralBounded`, a known carrier, before being
+  trusted on the new block. They then bit for real mid-session: a failed rewrite
+  left a `sorry` in `pvmBorelOpB_atomWitness_apply` and the guard named it before
+  the build finished.
+
+**Didn't.**
+
+- `positivity` cannot see `0 ≤ C` from `∀ t, ‖f t‖ ≤ C`; it needs the derived
+  `hC` in scope. Cost two build cycles.
+- `rw` ordering on overlapping vector identities: rewriting
+  `x − −(i y₁)` before `x − −(i y₁) − −(i y₂)` destroys the longer pattern.
+  Rewrite the compound term first.
+- `simp` "made no progress" on `r • z = ↑r * z` for `r : ℝ`, `z : ℂ`;
+  `Complex.coe_smul` (an `rfl` lemma) then `smul_eq_mul` does it.
+- `(starRingEnd ℂ) 4 = 4` is not `norm_num`'s business; `simp [Complex.ext_iff]`.
+
+## Proof patterns discovered
+
+**Pattern: unsign the identity, then integrate.** When a linear-algebra identity
+must pass through an integral that only accepts positive measures, move every
+negative term to the other side. `A − B = C − D` is unusable; `A + D = C + B` is
+`Measure.ext` plus `integral_add_measure`. The signed statement can always be
+recovered afterwards in a ring where subtraction is free.
+
+**Pattern: additivity upgrades a constant bound into a vanishing one.** A bound
+`‖Φ(w)‖ ≤ M(x) + ‖w‖²` never vanishes as `w → 0`. If `Φ` is additive, evaluate
+at `n·w` and divide: `‖Φ(w)‖ ≤ (M(x) + 1)/n` whenever `‖w‖ ≤ 1/n`. This is the
+classical "additive + locally bounded ⟹ continuous" argument, and it is the
+cheapest way to buy `ℝ`-homogeneity from `ℚ`-homogeneity.
+
+**Pattern: equal is cheaper than known.** `offDiagIntegral_self` needed
+`‖1 − i‖ = ‖1 + i‖`, not `‖1 ± i‖ = √2`. Conjugation gives the equality in one
+line; computing the value takes a `normSq` detour and a name that had moved.
+Look for the cancellation before the evaluation.
+
+## Difficulty calibration
+
+Predicted before starting: the general-symbol lift was described in-file as "the
+genuinely hard analytic step", and I expected a multi-session Jordan–von Neumann
+development. Actual: the hexagon identity is four lines and the whole additive
+skeleton landed in one sitting. **Over-estimated by roughly an order of
+magnitude**, and the reason is instructive — the difficulty estimate in the
+docstring was accurate about *its* two routes and silent about a third.
+
+The homogeneity half calibrated correctly (one non-trivial argument, several
+mechanical steps). The Riesz step calibrated *under* — I expected to hand-roll
+the representation and Mathlib had `continuousLinearMapOfBilin` sitting there.
+
+## Literature
+
+- M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional
+  Analysis*, §VII.2 — the polarisation construction of `∫ f dE` from the four
+  positive measures `μ_{x±y}`, `μ_{x±iy}`; the route this module follows.
+- W. Rudin, *Functional Analysis*, Thm 12.21 — the alternative construction, by
+  uniform approximation with simple functions built from a partition of the
+  **range** of `f`. This is the diagnosis behind the whole arc: `stepApprox`
+  partitions the **domain**, and under a range partition `1_{1/3}` is already
+  simple, so the atom counterexample never arises.
+- P. Jordan and J. von Neumann, *On inner products in linear metric spaces*,
+  Ann. of Math. 36 (1935) — the parallelogram-law route the module header
+  proposed; not needed here, and the section says why.
+- F. Riesz, *Sur une espèce de géométrie analytique des systèmes de fonctions
+  sommables*, C. R. Acad. Sci. Paris 144 (1907) — the representation theorem the
+  final step is.
+
+## Formalization insights
+
+**A `def : Prop` names the thing a construction is supposed to do.** The
+indicator law had never been written down in this module, which is why
+`integralBounded` could be wrong for four hundred sessions without any gate
+noticing: nothing in the build compares a construction to its purpose. Writing
+the purpose down as a proposition — with no proof attached — costs nothing, is
+counted nowhere, and turns "is this right?" into a decidable question.
+
+**Statement-level contamination cuts both ways.** Earlier this arc, the
+`_unconditional` convention was found blind to a refuted axiom arriving through a
+hypothesis *type*. Here the same mechanism is benign and unavoidable: a theorem
+*about* `integralBounded` must name it. The distinction is whether the
+declaration ships an axiom-free core carrying the mathematical content. The gate
+cannot tell those apart; a human must, and the s804 comment block is where that
+judgement is recorded.
+
+**Mathlib's positivity requirement is a design hint.** "Bochner integration is
+defined against positive measures only" reads as a limitation. It is really a
+constraint that forces you to find the unsigned form of your identity — which,
+in this case, was shorter and more symmetric than the signed one and served both
+slots at once.
+
+## In plain language
+
+Imagine you want to measure a quantity — say the average brightness of a scene —
+using a device that reports how much light falls in each of a grid of little
+squares. Refine the grid and you learn more. That is what the old construction
+did: it chopped up the *domain* into finer and finer intervals and asked the
+projection-valued measure how much lived in each.
+
+Now suppose the scene contains a single infinitely thin bright line. No square
+ever lands exactly on it, so every reading is zero, and refining the grid does
+not help: the readings converge, beautifully, to the wrong answer. That is
+`stepApprox_limit_ne_pvm_on_atom` — the old construction is not undetermined at
+that point, it is confidently wrong.
+
+The fix is not a finer grid. It is to sort by *brightness* instead of by
+*position*: group together everywhere the scene has a given value, and add up how
+much area each value occupies. The thin bright line now forms a group of its own,
+and gets counted. That is what building the calculus from the measures
+`μ_{x,y}` — "how much of the state lives in this set" — does instead.
+
+Getting there needed one trick worth naming. The machinery will happily add up
+positive quantities but refuses to subtract, and the natural formula has minus
+signs in it. So you move everything to the side where it is positive: instead of
+proving `A − B = C − D`, prove `A + D = C + B`. Same content, and now the
+machinery will do it. (**Confidence 88.** The analogy is faithful about
+domain-vs-range partitioning and about the sign trick. Where it leaks: "brightness"
+suggests the symbol is what gets partitioned, whereas the measure-theoretic route
+does not partition anything at all — it integrates against a measure directly.
+The grid picture is the thing being *replaced*, so using it to explain the
+replacement understates how different the new object is.)
+
+## How this connects to the mass gap
+
+Two of the six headline warrant-empty carriers on the Clay-road spine —
+`stones_theorem_forward` and `spectralGenerator_extends` — integrate **real**
+symbols against a PVM, and their honest warrants have been blocked on
+`integralBounded` since s801. `pvmBorelOp_isSelfAdjoint` and
+`inner_pvmBorelOp_self_nonneg` are exactly the two properties those consumers
+cite, and both now exist axiom-free.
+
+The mass-gap statements themselves are inequalities of the positivity shape:
+`0 ≤ Re ⟪x, (∫ g dE) x⟫` for a nonnegative symbol `g` supported off the gap.
+Because `offDiagIntegral_self` makes the diagonal an honest integral against a
+positive measure, that inequality is now `integral_nonneg` and nothing more —
+where before it was `integral_nonneg` plus a refuted axiom.
+
+Nothing is migrated yet. What changed is that the destination exists.
+
+## What should happen next
+
+1. **`U3a-2-continuous-bridge`** — `pvmBorelOp = integralBoundedContinuous` on
+   bounded continuous symbols. The `stepApprox → Bochner` link at the level of
+   the scalar measures: `⟪x, stepApprox_n y⟫ = ∫ s_n dμ_{x,y}`, then `s_n → f`
+   with dominated convergence against the finite `μ_v`. Only expected to hold for
+   continuous `f`, which the two s902 atom theorems already delimit from both
+   sides.
+2. **`U3b`** — point the five `integralBounded`-core headline carriers at
+   `pvmBorelOp`. Member-level measure first, per the s826 discipline.
+3. **`U4`** — the predicate migration. Still the mechanism that reaches the
+   hypothesis-type carriers; unchanged by this session.
+4. **Multiplicativity**, if and only if a consumer asks for it.
+
+## Open questions
+
+- Is `2C` improvable to `C` by this route, or does the polarisation genuinely
+  cost a factor of two? The sharp constant is `‖f‖_∞`; the rescaling argument
+  yields `2‖f‖_∞`, and I do not know whether that is an artefact.
+- Does `pvmBorelOp` agree with `integralBounded` on the symbols the Yang-Mills
+  road actually integrates? The refutation was about the *method*; it says
+  nothing about values already produced. A spot-check would be reassuring and is
+  not currently anywhere.
+- The range-partition construction (Rudin 12.21) would give multiplicativity
+  almost for free. Is it worth building as a *second* route, or is the
+  measure-theoretic one enough?
+
+## Sorry status changes
+
+None. No `sorry` was added or discharged; every declaration this session is
+complete. One `sorry` appeared transiently, from a failed `rw`, and was caught by
+`assert_pure_kernel` before the build finished.
+
+## Session audit (22 dimensions)
+
+- **Honesty**: three things were named as not-done rather than rounded up —
+  `ℝ`-homogeneity (paid one commit later), multiplicativity, and the two unmet
+  verify clauses of `U3a-replace-def`.
+- **Non-degeneracy**: the new construction is checked against the *same*
+  predicate the old one fails, in the *same* signature, plus a concrete
+  point-value contrast.
+- **Guards**: 39 `assert_pure_kernel`, 11 `assert_not_axiom` across both refuted
+  axioms, negative-controlled against a known carrier.
+- **Goalpost integrity**: `U3a-replace-def` was **split**, not re-worded. The new
+  unit's verify is stricter than the clause it replaces.
+
+## Files modified
+
+- `PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean` — four new
+  sections (37 declarations): the hexagon and the additive skeleton; homogeneity
+  and the completed sesquilinear form; the Riesz construction of `pvmBorelOp`;
+  the calculus API.
+- `PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean` —
+  `IndicatorCalculusProperty`, `integralBounded_not_indicatorCalculus`,
+  `pvmBorelOpB_isIndicatorCalculus`, `pvmBorelOpB_atomWitness_apply`, and 11
+  `assert_not_axiom` pins.
+- `PhysProof.lean` — one acknowledged carrier, with the s804-style note.
+- `.roads.json` — `U3a-1-construction` (landed), `U3a-2-continuous-bridge`
+  (open); road-001 4/9 → 5/11.
+- `heartbeats.md` — 647.
+
+## Activity log highlights
+
+30 dashboard events across six batches: the naming of the indicator law, its
+refutation, the carrier-discipline decision, the sibling-file discovery, the
+hexagon, both additivity theorems, homogeneity in both slots, the construction,
+the indicator law proved, the pair, the concrete contrast, the guard firing, and
+the road split.
