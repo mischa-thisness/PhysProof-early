@@ -2605,14 +2605,12 @@ inheriting `False` from the environment. `assert_not_axiom` below pins that.
 
 The sequence `n ↦ stepApprox (δ_{1/3}) refutationSymbol n 1` is `0` at every
 level `n = 4(i+1)` and `1` at every level `n = 4(i+1)+2`, so it has no limit. -/
-theorem stepApprox_convergence_refuted
-    (h : ∀ (E : ProjectionValuedMeasure ℂ) (f : ℝ → ℂ),
-      (∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) → Measurable f →
-      ∀ x : ℂ, ∃ l : ℂ, Filter.Tendsto
-        (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) :
+private lemma no_limit_at_refutationSymbol
+    (h : ∃ l : ℂ, Filter.Tendsto
+      (fun n => (stepApprox (diracPVM (1 / 3)) refutationSymbol n) (1 : ℂ))
+      Filter.atTop (nhds l)) :
     False := by
-  obtain ⟨l, hl⟩ := h (diracPVM (1 / 3)) refutationSymbol
-    ⟨1, refutationSymbol_norm_le⟩ refutationSymbol_measurable 1
+  obtain ⟨l, hl⟩ := h
   -- even levels: the symbol vanishes
   have hEven : ∀ i : ℕ,
       (stepApprox (diracPVM (1 / 3)) refutationSymbol (2 * (2 * (i + 1)))) 1 = 0 := by
@@ -2642,10 +2640,101 @@ theorem stepApprox_convergence_refuted
   rw [hl0] at hl1
   exact zero_ne_one hl1
 
+/-- **The convergence `integralBounded` binds is FALSE for measurable `f`.**
+
+Stated in hypothesis form, so this theorem never invokes the axiom that proves
+`stepApprox_convergence` — the kernel checks the countermodel rather than
+inheriting `False` from the environment. `assert_not_axiom` below pins that. -/
+theorem stepApprox_convergence_refuted
+    (h : ∀ (E : ProjectionValuedMeasure ℂ) (f : ℝ → ℂ),
+      (∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) → Measurable f →
+      ∀ x : ℂ, ∃ l : ℂ, Filter.Tendsto
+        (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) :
+    False :=
+  no_limit_at_refutationSymbol
+    (h (diracPVM (1 / 3)) refutationSymbol ⟨1, refutationSymbol_norm_le⟩
+      refutationSymbol_measurable 1)
+
+/-! #### Truncations are not special (s901)
+
+`integralBounded`'s live consumer chain does not integrate arbitrary bounded
+measurable symbols — it integrates **truncations**,
+`tfc f m = fun t => if ‖f t‖ ≤ m then f t else 0` (`SpectralTheorem.lean`),
+which is the mechanism of `integralUnbounded`'s domain truncation. So the
+natural hope after the refutation above is that the truncated family escapes
+it, and that supplying convergence *for truncations* is a smaller problem than
+supplying it in general.
+
+It is not, and the reason is one line: the countermodel symbol **is itself a
+truncation**. `refutationSymbol = tfc truncationWitness 1` for the bounded
+measurable `truncationWitness` below, which takes the value `1` on the
+oscillating set and `2` off it — so cutting at level `1` keeps exactly the
+set and discards exactly the complement.
+
+Consequence, and it is what re-prices road-001 U3a: the repair cannot be "prove
+convergence for the symbols we actually integrate". Those are the symbols the
+countermodel is built from. What has to change is the **sampling rule** —
+left-endpoint dyadic Riemann sampling against a point mass — not the class of
+symbols it is applied to. -/
+
+open Classical in
+/-- Value `1` on the oscillating set, `2` off it. Bounded, measurable, and its
+truncation at level `1` is exactly `refutationSymbol`. -/
+private noncomputable def truncationWitness : ℝ → ℂ :=
+  fun t => if t ∈ refutationSet then 1 else 2
+
+private lemma truncationWitness_measurable : Measurable truncationWitness := by
+  classical
+  exact Measurable.ite ((Set.countable_range _).measurableSet)
+    measurable_const measurable_const
+
+private lemma truncationWitness_norm_le (t : ℝ) : ‖truncationWitness t‖ ≤ 2 := by
+  classical
+  rw [truncationWitness]
+  split_ifs <;> simp
+
+/-- **The countermodel symbol is a truncation.** Cutting `truncationWitness` at
+level `1` keeps the oscillating set and discards its complement. -/
+private lemma tfc_truncationWitness :
+    (fun t => if ‖truncationWitness t‖ ≤ (1 : ℝ) then truncationWitness t else 0)
+      = refutationSymbol := by
+  classical
+  funext t
+  rw [truncationWitness, refutationSymbol]
+  by_cases ht : t ∈ refutationSet
+  · rw [Set.indicator_of_mem ht]
+    simp [ht]
+  · rw [Set.indicator_of_notMem ht]
+    have : ¬ ‖(2 : ℂ)‖ ≤ (1 : ℝ) := by norm_num
+    simp [ht, this]
+
+/-- **The truncated family is refuted too.** Restricting the convergence
+statement to symbols of the form `tfc g m` — the only shape
+`integralUnbounded` ever integrates — does not rescue it.
+
+Same countermodel, read through `tfc_truncationWitness`. Stated in hypothesis
+form and `assert_not_axiom`-pinned like its parent. -/
+theorem stepApprox_convergence_at_truncations_refuted
+    (h : ∀ (E : ProjectionValuedMeasure ℂ) (g : ℝ → ℂ) (m : ℕ),
+      (∃ C : ℝ, ∀ t : ℝ, ‖g t‖ ≤ C) → Measurable g →
+      ∀ x : ℂ, ∃ l : ℂ, Filter.Tendsto
+        (fun n => (stepApprox E
+          (fun t => if ‖g t‖ ≤ (m : ℝ) then g t else 0) n) x)
+        Filter.atTop (nhds l)) :
+    False := by
+  refine no_limit_at_refutationSymbol ?_
+  have hx := h (diracPVM (1 / 3)) truncationWitness 1
+    ⟨2, truncationWitness_norm_le⟩ truncationWitness_measurable 1
+  simp only [Nat.cast_one] at hx
+  rwa [tfc_truncationWitness] at hx
+
 -- Guards: the refutation is sorry-free and does NOT consume the axiom whose
 -- consequence it refutes — the s800 hypothesis-form discipline.
 assert_no_sorry stepApprox_convergence_refuted
 assert_not_axiom stepApprox_convergence_refuted uses weighted_stepFun_L2_convergence
+assert_no_sorry stepApprox_convergence_at_truncations_refuted
+assert_not_axiom stepApprox_convergence_at_truncations_refuted uses
+  weighted_stepFun_L2_convergence
 
 end WeightedStepFunRefutation
 
