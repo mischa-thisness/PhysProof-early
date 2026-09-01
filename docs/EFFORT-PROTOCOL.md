@@ -308,6 +308,40 @@ predates all of them — stood at 0-for-156 lifetime. Three changes:
    is *floor-raising, not wall-cracking*: the sweep went 0-for-156 with `aesop`
    and `nlinarith` aboard, and the open pool's walls are statement-shaped, not
    tactic-shaped. The yield is on ordinary lemma work and road leaf goals.
+### Amendment s901 — the sweep could not tell a closed goal from an admitted one
+
+The s887 amendment above put `hint` into the sweep. Session 901 ran the sweep
+for the first time since, and it reported a win on a 33-attempt wall.
+
+It was a false positive, and the mechanism is worth stating exactly because it
+is the shape every "engine" in this repo can take. `hint` does not fail when
+none of its candidates closes the goal — it **admits** the goal with `sorryAx`
+and reports its suggestions. `brute-prove.py`'s cleanliness guard spelled the
+resulting warning with STRAIGHT quotes (`declaration uses 'sorry'`) while Lean
+4.30 emits BACKTICKS (``declaration uses `sorry` ``), so the guard never
+matched, an admitted goal read as a clean build, and the sweep declared victory.
+Pointed at *any* target, it would always have "won" on `hint`. With `APPLY=1`
+it would have written the `hint` into the tree and recorded a `sorry` as a
+proof.
+
+Blast radius, measured when found: the sweep had exactly **one** recorded
+success in the project's history and it was this one, logged the same session.
+It is corrected in place (result flipped to `fail`, reason naming the bug)
+rather than deleted, so the trail survives.
+
+The guard now matches every quoting style plus a bare `sorryAx`, and
+`python3 scripts/brute-prove.py --self-test` is a seven-case regression whose
+first case is the exact Lean output that was passing. It is wired into
+`make test`. The mutation control — restore the old straight-quote guard and
+the first case flips to PASS-as-clean — was run before the fix shipped, per
+the `pexp-861-01` standard that a fixture must fail when the code it certifies
+is removed.
+
+**The rule this leaves behind.** An engine that decides "did it work?" by
+scanning build output is only as good as its string match, and a *missed*
+match always fails open — toward reporting success. When adding such a check,
+pin the exact bytes the tool emits with a fixture, and mutate it.
+
 3. **The interlock**: `brute-prove.py` REFUSES any target registered in
    `.refused-escapes.json` — a tactic that "closes" a registered-gameable
    statement has found the escape, not a proof, and recording it as a win would

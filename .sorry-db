@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T19:44:19.666997",
+  "generated": "2026-08-31T20:14:39.998445",
   "stats": {
     "total": 8,
     "open": 7,
@@ -5650,7 +5650,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T20:50:49.026561",
       "last_attempt_notes": "",
-      "line": 3148,
+      "line": 3268,
       "missing_typeclasses": [],
       "name": "theorem cauchySeq_stepApprox_measurable",
       "reference": "",
@@ -5666,7 +5666,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3266,
+      "line": 3386,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -5720,7 +5720,7 @@
       "known_elaborator_errors": "session 98: false statement detected",
       "last_attempt": "2026-04-13T11:44:38.413360",
       "last_attempt_notes": "",
-      "line": 3435,
+      "line": 3555,
       "missing_typeclasses": [],
       "name": "def integralBounded",
       "reference": "",
@@ -5755,7 +5755,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413381",
       "last_attempt_notes": "",
-      "line": 4168,
+      "line": 4288,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_comp",
       "reference": "",
@@ -5790,7 +5790,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413388",
       "last_attempt_notes": "",
-      "line": 4632,
+      "line": 4752,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_adjoint",
       "reference": "",
@@ -5825,7 +5825,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 4890,
+      "line": 5010,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -5841,7 +5841,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5091,
+      "line": 5211,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -19509,9 +19509,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 33,
-      "last_attempt": "2026-08-16T19:16:31.864932",
-      "last_attempt_notes": "[partial] probe:matrix-grade-brick-2-unitary-stay-LANDED: Second of the two s847-named matrix-grade bricks landed in MatrixHorizontalLift.lean (kernel-pure, 0 new axioms, module build clean 8265 jobs): matrixLift_mem_unitary \u2014 for anti-Hermitian A (the u(n) condition) a lift-ODE solution starting in unitary \ud835\udd38 stays there on Icc 0 T. Mechanism split MEASURED in the proof: star g * g = 1 needs NO uniqueness theorem (derivative cancels pointwise; constant_of_has_deriv_right_zero closes it), while g * star g = 1 costs the Gronwall route (u' = -(A u) + u A, conjugation field Lipschitz 2*||A||, ODE_solution_unique_of_mem_Icc_right against the constant solution 1) \u2014 exactly the tool the s847 header named. Header prose updated to the landed state in the same touch (carry-forward 14 split-price discipline applied to this file's copies). Remaining matrix-grade brick: interval chaining past L*T <= a (finite induction over a partition). Bundle-grade twins REMAIN open \u2014 their types carry no norm and no star; this brick does not touch them. SU(n) determinant refinement named out of scope.",
+      "attempts": 59,
+      "last_attempt": "2026-08-31T20:33:06.440296",
+      "last_attempt_notes": "[fail] brute:full-ladder-verdict: GENUINE ladder step 5 (the brute sweep), run for the first time on this target -- its 33-attempt history had no brute: entry, and docs/EFFORT-PROTOCOL.md prescribes the sweep before any bail. VERDICT: 25 tactics, none closed the goal. The apparent win on hint was a FALSE POSITIVE in brute-prove.py, found and fixed this session: hint admits the goal with sorryAx when no candidate closes it, and the engine's cleanliness guard spelled the admission warning with STRAIGHT quotes while Lean 4.30 emits BACKTICKS, so an admitted goal read as a clean build. Confirmed by hand -- patching the sorry to hint builds successfully AND warns 'Connection.lean:1586:8: declaration uses sorry'. Guard fixed, --self-test added whose first case is that exact output, mutation control (restoring the old guard) reproduces the false positive. This was the only brute success in the project's history, so nothing else is contaminated. The target's named referent is unchanged: charter Layer 7. What the sweep DOES tell us, and it is worth keeping: no off-the-shelf tactic touches this, which is consistent with the s846 grade verdict and the s896 underdeterminacy theorem for the sibling -- the obstruction is the type gap (bare TopologicalSpace total space, Classical.choose velocity), not a missing tactic.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -19755,9 +19755,193 @@
           "result": "partial",
           "reason": "Second of the two s847-named matrix-grade bricks landed in MatrixHorizontalLift.lean (kernel-pure, 0 new axioms, module build clean 8265 jobs): matrixLift_mem_unitary \u2014 for anti-Hermitian A (the u(n) condition) a lift-ODE solution starting in unitary \ud835\udd38 stays there on Icc 0 T. Mechanism split MEASURED in the proof: star g * g = 1 needs NO uniqueness theorem (derivative cancels pointwise; constant_of_has_deriv_right_zero closes it), while g * star g = 1 costs the Gronwall route (u' = -(A u) + u A, conjugation field Lipschitz 2*||A||, ODE_solution_unique_of_mem_Icc_right against the constant solution 1) \u2014 exactly the tool the s847 header named. Header prose updated to the landed state in the same touch (carry-forward 14 split-price discipline applied to this file's copies). Remaining matrix-grade brick: interval chaining past L*T <= a (finite induction over a partition). Bundle-grade twins REMAIN open \u2014 their types carry no norm and no star; this brick does not touch them. SU(n) determinant refinement named out of scope.",
           "timestamp": "2026-08-16T19:16:31.864932"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:rfl",
+          "result": "fail",
+          "reason": "tactic sweep `rfl`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: Tactic `rfl` failed: The left-hand side",
+          "timestamp": "2026-08-31T20:18:03.137075"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:trivial",
+          "result": "fail",
+          "reason": "tactic sweep `trivial`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: Tactic `assumption` failed",
+          "timestamp": "2026-08-31T20:18:13.006395"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:decide",
+          "result": "fail",
+          "reason": "tactic sweep `decide`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: Expected type must not contain free variables",
+          "timestamp": "2026-08-31T20:18:22.992051"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:simp",
+          "result": "fail",
+          "reason": "tactic sweep `simp`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1593:66: unsolved goals",
+          "timestamp": "2026-08-31T20:18:33.110481"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:simp_all",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1593:66: unsolved goals",
+          "timestamp": "2026-08-31T20:18:42.990267"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:norm_num",
+          "result": "fail",
+          "reason": "tactic sweep `norm_num`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1593:66: unsolved goals",
+          "timestamp": "2026-08-31T20:18:52.976789"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:omega",
+          "result": "fail",
+          "reason": "tactic sweep `omega`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: omega could not prove the goal:",
+          "timestamp": "2026-08-31T20:19:03.047023"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:tauto",
+          "result": "fail",
+          "reason": "tactic sweep `tauto`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: Tactic `tauto` failed",
+          "timestamp": "2026-08-31T20:19:13.008087"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:assumption",
+          "result": "fail",
+          "reason": "tactic sweep `assumption`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: Tactic `assumption` failed",
+          "timestamp": "2026-08-31T20:19:22.972115"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:constructor",
+          "result": "fail",
+          "reason": "tactic sweep `constructor`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1593:66: unsolved goals",
+          "timestamp": "2026-08-31T20:19:32.965673"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:ring1",
+          "result": "fail",
+          "reason": "tactic sweep `ring1`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: ring failed: not an equality",
+          "timestamp": "2026-08-31T20:19:42.948168"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:field_simp",
+          "result": "fail",
+          "reason": "tactic sweep `field_simp`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: `field_simp` made no progress on goal",
+          "timestamp": "2026-08-31T20:19:52.832184"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:positivity",
+          "result": "fail",
+          "reason": "tactic sweep `positivity`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: not a positivity goal",
+          "timestamp": "2026-08-31T20:20:02.799723"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:linarith",
+          "result": "fail",
+          "reason": "tactic sweep `linarith`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: linarith failed to find a contradiction",
+          "timestamp": "2026-08-31T20:20:12.805875"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:nlinarith",
+          "result": "fail",
+          "reason": "tactic sweep `nlinarith`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: linarith failed to find a contradiction",
+          "timestamp": "2026-08-31T20:20:22.761350"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:grind",
+          "result": "fail",
+          "reason": "tactic sweep `grind`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: `grind` failed",
+          "timestamp": "2026-08-31T20:20:32.943961"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:grind_linarith",
+          "result": "fail",
+          "reason": "tactic sweep `grind_linarith`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: `grind` failed",
+          "timestamp": "2026-08-31T20:20:42.911427"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:grobner",
+          "result": "fail",
+          "reason": "tactic sweep `grobner`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: `grind` failed",
+          "timestamp": "2026-08-31T20:20:52.889197"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:bound",
+          "result": "fail",
+          "reason": "tactic sweep `bound`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: tactic 'aesop' failed, failed to prove the goal after exhaustive search.",
+          "timestamp": "2026-08-31T20:21:02.965947"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:gcongr",
+          "result": "fail",
+          "reason": "tactic sweep `gcongr`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:2: gcongr did not make progress",
+          "timestamp": "2026-08-31T20:21:12.868596"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:aesop",
+          "result": "fail",
+          "reason": "tactic sweep `aesop`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1593:66: unsolved goals",
+          "timestamp": "2026-08-31T20:21:22.854344"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:exact absurd rfl (by decide)",
+          "result": "fail",
+          "reason": "tactic sweep `exact absurd rfl (by decide)`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:23: Expected type must not contain metavariables",
+          "timestamp": "2026-08-31T20:21:32.821817"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:simp_all <;> omega",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all <;> omega`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:15: omega could not prove the goal:",
+          "timestamp": "2026-08-31T20:21:42.824813"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:aesop (config := .default)",
+          "result": "fail",
+          "reason": "tactic sweep `aesop (config := .default)`: build not clean \u2014 error: PhysProof/Geometry/FiberBundle/Connection.lean:1594:19: Unknown constant `Aesop.Options.default`",
+          "timestamp": "2026-08-31T20:21:52.801334"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:hint",
+          "result": "fail",
+          "reason": "CORRECTED IN THE SAME SESSION (s901). This entry was written as a SUCCESS by brute-prove.py and it was a FALSE POSITIVE -- the goal was not closed. `hint` admits the goal with sorryAx when none of its candidates closes it, and brute-prove.py's cleanliness guard spelled the warning with STRAIGHT quotes (\"declaration uses 'sorry'\") while Lean 4.30 emits BACKTICKS (declaration uses `sorry`), so the guard never matched and an admitted goal read as a clean build. Verified by patching the sorry to `hint` by hand: the build succeeds AND emits \"Connection.lean:1586:8: declaration uses `sorry`\". The guard is fixed and carries a --self-test whose first case is this exact output; the mutation control (restoring the old guard) reproduces the false positive. This was the ONLY brute success in the project's history. Honest verdict of the sweep: 25 tactics, none closed the goal.",
+          "timestamp": "2026-08-31T20:22:09.988920"
+        },
+        {
+          "session": 901,
+          "strategy": "brute:full-ladder-verdict",
+          "result": "fail",
+          "reason": "GENUINE ladder step 5 (the brute sweep), run for the first time on this target -- its 33-attempt history had no brute: entry, and docs/EFFORT-PROTOCOL.md prescribes the sweep before any bail. VERDICT: 25 tactics, none closed the goal. The apparent win on hint was a FALSE POSITIVE in brute-prove.py, found and fixed this session: hint admits the goal with sorryAx when no candidate closes it, and the engine's cleanliness guard spelled the admission warning with STRAIGHT quotes while Lean 4.30 emits BACKTICKS, so an admitted goal read as a clean build. Confirmed by hand -- patching the sorry to hint builds successfully AND warns 'Connection.lean:1586:8: declaration uses sorry'. Guard fixed, --self-test added whose first case is that exact output, mutation control (restoring the old guard) reproduces the false positive. This was the only brute success in the project's history, so nothing else is contaminated. The target's named referent is unchanged: charter Layer 7. What the sweep DOES tell us, and it is worth keeping: no off-the-shelf tactic touches this, which is consistent with the s846 grade verdict and the s896 underdeterminacy theorem for the sibling -- the obstruction is the type gap (bare TopologicalSpace total space, Classical.choose velocity), not a missing tactic.",
+          "timestamp": "2026-08-31T20:33:06.440296"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 901,
+      "last_real_attempt_session": 901
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -19867,8 +20051,7 @@
           "timestamp": "2026-08-31T19:49:20.794176"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 901
+      "proof_kind": "open"
     },
     {
       "attempt_history": [

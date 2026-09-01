@@ -509,10 +509,11 @@ test: test-bound-widening honesty-self-test
 	@python3 scripts/check-doc-freshness.py --self-test
 	@python3 scripts/detect-phantom-params.py --self-test
 	@python3 scripts/verify-docs-read.py --self-test
+	@python3 scripts/brute-prove.py --self-test
 	@$(MAKE) docs-gate-selftest --no-print-directory
 	@$(MAKE) rigor-selftest --no-print-directory
 	@echo ""
-	@echo "Test umbrella green (8 gate harnesses: bound-widening, honesty self-test, glossary-coverage, doc-freshness, phantom-params, docs-read-selftest, docs-gate-selftest, rigor-selftest)."
+	@echo "Test umbrella green (9 gate harnesses: bound-widening, honesty self-test, glossary-coverage, doc-freshness, phantom-params, docs-read-selftest, brute-admission (s901), docs-gate-selftest, rigor-selftest)."
 
 vacuous:
 ifdef UPDATE
@@ -1474,16 +1475,29 @@ rigor:
 ## docs-gate-selftest — the agent-dispatch gate must BLOCK on an unmet
 ## documentation contract and APPROVE on a met one. A gate only ever observed
 ## approving is not known to work (refutation_needs_a_tripwire, s788-790).
-## The satisfied case is driven by pointing HOME at a synthetic transcript, so
-## the gate itself carries no test bypass.
+## BOTH cases are driven by pointing HOME at a synthetic transcript, so the
+## gate itself carries no test bypass.
+##
+## s901 FIX. The unmet case used to run against the REAL HOME — i.e. against
+## the live session's own transcript — and so asserted that the running
+## session had NOT read its docs. That is not a control: it inverts. In a
+## compliant session (the desired state) the gate correctly approves and the
+## "negative control" reports FAIL, which is exactly how it was found. It now
+## points at a second synthetic HOME whose transcript reads one UNMANDATED
+## file, so the contract is genuinely unmet and the transcript genuinely
+## exists (an absent transcript is `undetermined`, on which the gate must fail
+## OPEN — that would test nothing).
 docs-gate-selftest:
 	@hook=.claude/hooks/enforce-briefing-ingestion.js; fail=0; \
 	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
-	proj="$$tmp/.claude/projects/-$$(pwd | sed 's|^/||; s|/|-|g')"; mkdir -p "$$proj"; \
+	slug="-$$(pwd | sed 's|^/||; s|/|-|g')"; \
+	proj="$$tmp/.claude/projects/$$slug"; mkdir -p "$$proj"; \
+	unmet="$$tmp/unmet"; proju="$$unmet/.claude/projects/$$slug"; mkdir -p "$$proju"; \
 	python3 scripts/mandatory_docs.py | while read -r f; do \
 	  printf '{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","input":{"file_path":"%s/%s"}}]}}\n' "$$(pwd)" "$$f"; \
 	done > "$$proj/all-read.jsonl"; \
-	d=$$(printf '{"tool_name":"Task"}' | CLAUDE_PROJECT_DIR=$$(pwd) node $$hook | python3 -c 'import json,sys; print(json.load(sys.stdin)["decision"])'); \
+	printf '{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","input":{"file_path":"%s/lakefile.toml"}}]}}\n' "$$(pwd)" > "$$proju/none-read.jsonl"; \
+	d=$$(printf '{"tool_name":"Task"}' | HOME="$$unmet" CLAUDE_PROJECT_DIR=$$(pwd) node $$hook | python3 -c 'import json,sys; print(json.load(sys.stdin)["decision"])'); \
 	if [ "$$d" = "block" ]; then printf "  PASS  gate blocks on unmet contract\n"; \
 	  else printf "  FAIL  gate returned '%s' on unmet contract\n" "$$d"; fail=1; fi; \
 	d=$$(printf '{"tool_name":"Task"}' | HOME="$$tmp" CLAUDE_PROJECT_DIR=$$(pwd) node $$hook | python3 -c 'import json,sys; print(json.load(sys.stdin)["decision"])'); \

@@ -201,9 +201,46 @@ def _first_real_error(out: str) -> str:
     return lines[-1].strip() if lines else "no output"
 
 
+# The admission warning, in EVERY quoting style Lean has used for it.
+#
+# s901 BUG, and it is the reason this matters. The two original guards spelled
+# the warning with STRAIGHT quotes — `declaration uses 'sorry'` — while Lean
+# 4.30 emits BACKTICKS: declaration uses `sorry`. Neither guard ever matched.
+# So any tactic that *admits* the goal instead of closing it read as a clean
+# build and was reported as a win, and `hint` admits with `sorryAx` whenever
+# none of its candidates closes the goal. Pointed at any target at all, the
+# sweep would therefore always "win" on `hint`.
+#
+# Measured when found: the sweep had exactly ONE recorded success in the
+# project's history, and it was this false positive (s901,
+# horizontalLift_exists_unconditional). With APPLY=1 it would have written the
+# `hint` into the tree and recorded a 33-attempt wall as closed.
+_SORRY_WARN = re.compile(r"declaration uses\s*[`'\"\u2018\u2019]?sorry", re.IGNORECASE)
+
+
+def _output_is_clean(returncode: int, out: str) -> bool:
+    """True iff the build really succeeded AND the declaration admitted nothing.
+
+    Split out of `build_module` so it can be exercised by `--self-test`
+    without running a build — the house rule that a gate audits its own
+    scanner. The `sorryax` clause is belt-and-braces for any future phrasing:
+    an admitted goal always names the axiom somewhere in the output when the
+    linter reports it."""
+    if returncode != 0:
+        return False
+    low = out.lower()
+    if "error" in low:
+        return False
+    if _SORRY_WARN.search(out):
+        return False
+    if "sorryax" in low:
+        return False
+    return True
+
+
 def build_module(module: str, timeout: int) -> tuple[bool, str]:
     """Run lake build on one module. Returns (clean, output). clean = exit 0 AND
-    no error AND no 'declaration uses sorry' warning in the output."""
+    no error AND no admission warning (see `_output_is_clean`)."""
     try:
         r = subprocess.run(["bash", str(LAKE_BUILD), module],
                            cwd=str(PROJECT_DIR), capture_output=True, text=True,
@@ -211,12 +248,36 @@ def build_module(module: str, timeout: int) -> tuple[bool, str]:
     except subprocess.TimeoutExpired:
         return False, f"(build timed out after {timeout}s)"
     out = (r.stdout or "") + (r.stderr or "")
-    low = out.lower()
-    clean = (r.returncode == 0
-             and "error" not in low
-             and "declaration uses 'sorry'" not in low
-             and "uses 'sorry'" not in low)
-    return clean, out
+    return _output_is_clean(r.returncode, out), out
+
+
+def self_test() -> int:
+    """Regression for the s901 false-positive. Each case is a real fragment of
+    Lean output; the FIRST is the one that was silently passing."""
+    cases = [
+        # (name, returncode, output, expected_clean)
+        ("backtick admission (the s901 bug)", 0,
+         "warning: PhysProof/Geometry/FiberBundle/Connection.lean:1586:8: "
+         "declaration uses `sorry`\nBuild completed successfully.", False),
+        ("straight-quote admission", 0,
+         "warning: Foo.lean:1:1: declaration uses 'sorry'\nBuild completed.", False),
+        ("curly-quote admission", 0,
+         "warning: Foo.lean:1:1: declaration uses \u2018sorry\u2019\nBuild completed.", False),
+        ("sorryAx named directly", 0,
+         "Foo depends on axioms: [sorryAx]\nBuild completed.", False),
+        ("genuinely clean", 0, "Build completed successfully (12 jobs).", True),
+        ("compile error", 0, "error: Foo.lean:3:2: unsolved goals", False),
+        ("nonzero exit", 1, "Build completed successfully.", False),
+    ]
+    failures = 0
+    for name, rc, out, expected in cases:
+        got = _output_is_clean(rc, out)
+        ok = (got == expected)
+        if not ok:
+            failures += 1
+        print(f"  [{'PASS' if ok else 'FAIL'}] {name}: clean={got} expected={expected}")
+    print(f"brute-prove self-test: {len(cases) - failures}/{len(cases)} passed")
+    return 0 if failures == 0 else 1
 
 
 def sweep(target: dict, session: int, tactics: list[str], timeout: int,
@@ -347,7 +408,9 @@ def run_parallel(target: dict) -> dict:
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Brute-force engine for a sorry target")
-    p.add_argument("target", help="sorry name (exact or substring)")
+    p.add_argument("target", nargs="?", help="sorry name (exact or substring)")
+    p.add_argument("--self-test", action="store_true",
+                   help="run the s901 admission-detection regression and exit")
     p.add_argument("--session", type=int, default=None,
                    help="session number for attempt-log (default: .session-number, then $SESSION)")
     p.add_argument("--only", help="comma-separated tactic subset (default: full ladder)")
@@ -359,6 +422,10 @@ def main() -> int:
     p.add_argument("--parallel", action="store_true", help="also prepare parallel agent prompts")
     p.add_argument("--json", action="store_true")
     args = p.parse_args()
+    if args.self_test:
+        return self_test()
+    if not args.target:
+        p.error("target is required (or pass --self-test)")
 
     # s711: 95 historical attempt entries were logged as session 0 because the
     # default was 0 and `make brute` never passed --session. Resolve from the
