@@ -529,3 +529,99 @@ converge), and it now exists.
 
 Session totals: 13 commits, 92 declarations, 0 sorrys added, full build clean at
 11606 declarations.
+
+
+---
+
+## Second addendum — U4, and the destination built
+
+Seven more commits after the first addendum, all on `U4`, the unit s901
+identified as unreachable by proof-level repair.
+
+### The blocker, made visible
+
+`PVMRepresents` is a `def : Prop`. Run as a control:
+
+```
+assert_pure_kernel PhysProof.PVMRepresents
+  FAILS: depends on weighted_stepFun_L2_convergence
+                and integralBounded_indicatorBdd_tendsto_axiom
+assert_pure_kernel PhysProof.PVMRepresentsBorel
+  passes
+```
+
+A **predicate** carrying two refuted axioms — not a theorem with a bad proof.
+Every theorem quantifying over it inherits the closure through a binder, which is
+why three `_unconditional` companions can be honest by the convention's own
+criterion and warrant-empty at the same time. s901 found this and wrote it down;
+it is now a two-line control anyone can rerun, next to a predicate that passes.
+
+### What got built
+
+In dependency order, all pure kernel:
+
+- `symTrunc` and its lemmas. `symTrunc_tendsto` is three lines and needs no
+  analysis, because a hard truncation is *eventually the identity* at each point.
+  A domain sampling is never its target anywhere. Same word, two situations, and
+  the whole s900–s902 arc is downstream of the difference.
+- `cauchySeq_pvmBorelOp_symTrunc` — the truncations converge at every state with
+  `∫‖f‖² dμ_x < ∞`. This is where multiplicativity was the prerequisite:
+  without `T*T = ∫|f|² dE` there is only an inequality for `‖Tx‖`, and an
+  inequality bounds each term without saying anything about their differences.
+- `pvmUnbDomain`, a **submodule** — because `μ_{x+y} ≤ 2(μ_x + μ_y)`, the
+  parallelogram law with the `μ_{x−y}` term simply dropped, legitimate exactly
+  because these are positive measures.
+- `pvmUnbOp`, linear on the domain, and `pvmUnbOp_eq_pvmBorelOp`: it **extends**
+  the bounded calculus, because for a bounded symbol the truncation sequence is
+  eventually *constant*.
+- `inner_pvmUnbOp_self` — the Born rule, `⟪x, (∫ f dE) x⟫ = ∫ f dμ_x`. Getting
+  `f` integrable from `‖f‖²` integrable needed no `Lᵖ` interpolation: `a ≤ 1 + a²`
+  and `μ_x` finite. I went looking for `MemLp.mono_exponent` first and stopped
+  when I noticed the inequality was the whole content.
+- `pvmUnbOp_symmetric` and `inner_pvmUnbOp_self_nonneg` — the two properties the
+  spectral consumers cite. The docstring says **symmetric**, not self-adjoint:
+  the unbounded sense additionally needs the adjoint's domain to be no larger,
+  which is a genuine further theorem and is not proved.
+- `pvmUnbDomain_dense` and `pvmUnbOperator` — the calculus as a first-class
+  `UnboundedOperator` in the project's own type.
+- `PVMRepresentsBorel` and `pvmRepresentsBorel_self` — the migration's target,
+  with a model exhibited so it is not a definition nobody has shown satisfiable.
+
+### What this does not accomplish
+
+**No consumer is migrated.** Nothing in the tree uses `PVMRepresentsBorel`. The
+six `StonesTheorem` sites and the `SpectralTheorem` uniqueness site still
+quantify over the old predicate, and moving them is where the carrier count
+changes. The census confirms it: 54 carriers = 49 actionable + 5 refutation
+artifacts, and 49 is exactly what s901 measured. The destination was built; the
+debt did not move.
+
+Also still open, and still named: the continuous-case bridge (`U3a-2`), and
+whether `pvmBorelOp` agrees with `integralBounded` on the symbols the Yang-Mills
+road actually integrates — the refutation was about the *method* and says nothing
+about values already produced.
+
+### The shape of the session's errors
+
+Three of them, and all the same shape.
+
+1. Three sessions of correct re-pricing that faced the same direction while the
+   material sat one import away, in a file whose docstring named the missing
+   theorem.
+2. A replacement table that nearly recorded a `2C` bound as replacing a `C` one,
+   caught only because the constants did not look alike.
+3. Forty structural theorems about `pvmBorelOp` and not one that would have
+   failed if it computed the wrong number — hence `pvmBorelOp_diracPVM`.
+
+Each time the failure was not getting something wrong. It was **checking
+carefully along the axis I was already looking down.** The Dirac evaluation, the
+negative controls on the guards, the census that had to move 50→49 exactly, and
+the mismatched constants are all the same instrument, pointed sideways.
+
+### Session totals
+
+26 commits · ~145 declarations, every one `assert_pure_kernel` except the single
+refutation that is a carrier by design and registered as such · 0 sorrys added ·
+full build 0 errors in 11643 declarations, 6 linters · full integrity suite 47
+checks exit 0, `lean4checker` environment replay CLEAN over 422 modules ·
+road-001 4/9 → 6/12 with `U4`'s destination complete.
