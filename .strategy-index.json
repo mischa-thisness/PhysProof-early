@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T17:54:31.294923",
+  "generated": "2026-08-31T19:30:17.053434",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -38315,6 +38315,75 @@
       "sorry_refs": [
         "assert_pure_kernel"
       ]
+    },
+    {
+      "description": "**Worked \u2014 reading `DIRECTIVES.md` against the ranked objective.** The briefing's",
+      "session": 900,
+      "heading": "What worked",
+      "sorry_refs": [
+        "DIRECTIVES.md"
+      ]
+    },
+    {
+      "description": "**Worked \u2014 auditing the route before writing Lean.** The full sign chain was",
+      "session": 900,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work first time \u2014 five mechanical Lean issues**, all cheap: `gcongr`",
+      "session": 900,
+      "heading": "What worked",
+      "sorry_refs": [
+        "gcongr"
+      ]
+    },
+    {
+      "description": "**Didn't work \u2014 the first cast normalisation.** In the refutation, `hN`",
+      "session": 900,
+      "heading": "What worked",
+      "sorry_refs": [
+        "hN"
+      ]
+    },
+    {
+      "description": "**Pattern \u2014 refute the statement the *definition* binds, not just the axiom.**",
+      "session": 900,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern \u2014 a hypothesis that is unsatisfiable is a statement defect, not a",
+      "session": 900,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern \u2014 the monotone-then-scale bound for nested error towers.** A budget",
+      "session": 900,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Lean forced precision on:** the difference between a definition's *value* and",
+      "session": 900,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Surprising:** that the *shape* question for U3a was answerable in twenty",
+      "session": 900,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A small trap worth recording:** `\u03bb` is a reserved token in Lean 4, so `h\u03bb` is a",
+      "session": 900,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u03bb",
+        "h\u03bb"
+      ]
     }
   ],
   "successful_strategies": [
@@ -42299,6 +42368,26 @@
       "type": "strategy",
       "context": "gcongr-first-vs-allgoals",
       "description": "ext <;> simp <;> first | ring | linarith [h] silently left a goal that ext <;> try simp with all_goals try ring / all_goals try linarith [h] closed at once. Mechanism unknown; the fix is not. Second tactic-idiom lesson of this arc after the s880 gcongr one. || Two spanners the same size, and only on"
+    },
+    {
+      "type": "strategy",
+      "context": "900",
+      "description": "Objective per execution plan: horizontalLift_unique (hard, 9 attempts, Connection.lean:1608) with wall-rotation secondary horizontalLift_exists_unconditional (FATIGUED, 33 attempts). But DIRECTIVES s840 says the horizontalLift ODE axiom pair was DELETED and these two declarations were deliberately g"
+    },
+    {
+      "type": "strategy",
+      "context": "U6b-general-c1",
+      "description": "Assembly plan fixed. Five pieces, each driven to eta/5 times eps^2: (1) the plaquette-vs-model remainder, bounded by showing the three-level prodErr2 budget is O(eps^3) on [0,1]; (2) the first-order sum via sq_firstOrder_sum then firstOrderTerm_extraction; (3) the four Dyson terms against L^2+U^2 vi"
+    },
+    {
+      "type": "discovery",
+      "context": "U6b-general-c1",
+      "description": "The prerequisite repair is the session's transferable finding, and it is the THIRD instance of one pattern on this road. s899 found a def:Prop that was false because nothing tied its four edge maps to the connection (unconstrained_square_refuted). s899 found a rate that was false because C1 buys a m"
+    },
+    {
+      "type": "discovery",
+      "context": "U3a-replace-def",
+      "description": "Shape measurement for road-001 U3a, and it eliminates two of the three candidate repairs. The main consumer of integralBounded is tfc, the truncated functional calculus: tfc f n = if ||f t|| <= n then f t else 0. That is a HARD truncation -- discontinuous at the level set even when f is continuous -"
     }
   ],
   "effectiveness": [
@@ -47632,10 +47721,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5236,
+    "journal_insights": 5246,
     "successful_attempts": 327,
     "failed_attempts": 222,
-    "activity_events": 27,
+    "activity_events": 31,
     "effectiveness_scored": 348
   },
   "by_module": {

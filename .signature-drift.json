@@ -1,7 +1,21 @@
 {
-  "generated": "2026-08-31T16:25:57.640452",
-  "previous_snapshot": "2026-08-31T14:54:06.232892",
-  "total_findings": 0,
-  "by_severity": {},
-  "findings": []
+  "generated": "2026-08-31T18:04:43.809795",
+  "previous_snapshot": "2026-08-31T16:25:57.640982",
+  "total_findings": 1,
+  "by_severity": {
+    "medium": 1
+  },
+  "findings": [
+    {
+      "type": "signature_drift",
+      "pattern": "forall_removed",
+      "severity": "medium",
+      "description": "Universal quantifier removed",
+      "name": "GeneralC1Identification",
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "line": 589,
+      "old_sig": "def GeneralC1Identification (P : PlanarConnectionC1 \ud835\udd38) (m : \u211d) : Prop := \u2203 K : \u211d, \u2200 \u03b5 : \u211d, 0 \u2264 \u03b5 \u2192 \u03b5 \u2264 1 \u2192 \u2200 gb gr gt gl : \u211d \u2192 \ud835\udd38, (\u2200 u : \u211d, \u2016gb u\u2016 \u2264 m) \u2192 (\u2200 u : \u211d, \u2016gr u\u2016 \u2264 m) \u2192 (\u2200 u : \u211d, \u2016gt u\u2016 \u2264 m) ",
+      "new_sig": "def GeneralC1Identification (P : PlanarConnectionC1 \ud835\udd38) : Prop := \u2200 \u03b7 : \u211d, 0 < \u03b7 \u2192 \u2203 \u03b4 : \u211d, 0 < \u03b4 \u2227 \u2200 \u03b5 : \u211d, 0 \u2264 \u03b5 \u2192 \u03b5 \u2264 \u03b4 \u2192 \u2200 gb gr gt gl : \u211d \u2192 \ud835\udd38, IsEdgeTransport P.toPlanarConnection.bottom \u03b5 gb \u2192 Is"
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T16:26:01.164515",
+  "generated": "2026-08-31T18:04:47.596086",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 416,
+    "files_audited": 420,
     "files_with_findings": 8,
-    "files_clean": 408,
+    "files_clean": 412,
     "integrity_avg": 97
   },
   "findings": [
@@ -1926,6 +1926,16 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/BracketExtraction.lean",
+      "id": "bracket_extraction",
+      "label": "The commutator half, extracted at the corner",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
       "id": "bundle_horizontal_lift",
       "label": "Bundle-Level Horizontal Lift",
@@ -1963,6 +1973,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-08-05"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
+      "id": "cubic_rate_refuted",
+      "label": "The cubic rate is refuted, not merely doubted",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
@@ -2016,6 +2036,16 @@
       "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
       "id": "holonomy_identification",
       "label": "The \u2212\u03b5\u00b2\u00b7F identification for the constant connection",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyRateSharp.lean",
+      "id": "holonomy_rate_sharp",
+      "label": "The quaternion plaquette, exactly",
       "phase": 2,
       "integrity": 100,
       "findings": 0,
@@ -2096,6 +2126,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-08-26"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/PlaquetteModel.lean",
+      "id": "plaquette_model",
+      "label": "The four-edge second-order model, assembled",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-08-31"
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",

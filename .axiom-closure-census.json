@@ -1,9 +1,9 @@
 {
- "generated": "2026-08-27T02:21:51.166556+00:00",
- "lean_max_mtime": 1787797153.715155,
- "scanned": 17942,
- "pure": 17192,
- "impure_count": 750,
+ "generated": "2026-09-01T01:06:16.392569+00:00",
+ "lean_max_mtime": 1788224518.520349,
+ "scanned": 18623,
+ "pure": 17868,
+ "impure_count": 755,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -972,6 +972,24 @@
    "module": "PhysProof.Targets.HolographicEntropy",
    "axioms": [
     "PhysProof.HolographicEntropy.HolographicPrincipleHolds.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftGap.canonicalConnection": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftGap",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftGap.canonicalForm": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftGap",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftGap.lift_uniqueness_underdetermined": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftGap",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
    ]
   },
   "PhysProof.InformationThermodynamics.a1_selfmodel_regress_unpriced_open": {
@@ -3684,6 +3702,20 @@
     "PhysProof.minlos_extension_axiom"
    ]
   },
+  "PhysProof.ml_axiom_predicts_action_datum_in_Ici": {
+   "module": "PhysProof.Validation.QuantumSpeedLimitDatumTest",
+   "axioms": [
+    "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
+    "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom"
+   ]
+  },
+  "PhysProof.ml_falsified_by_sub_threshold_datum": {
+   "module": "PhysProof.Validation.QuantumSpeedLimitDatumTest",
+   "axioms": [
+    "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
+    "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom"
+   ]
+  },
   "PhysProof.multivariate_UAT_relu_mlp_certified": {
    "module": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
    "axioms": [
@@ -5957,6 +5989,9 @@
    "PhysProof.GaugeOrbit",
    "PhysProof.GaugeOrbit.eq_1",
    "PhysProof.GaugeQuotientSpace",
+   "PhysProof.HorizontalLiftGap.canonicalConnection",
+   "PhysProof.HorizontalLiftGap.canonicalForm",
+   "PhysProof.HorizontalLiftGap.lift_uniqueness_underdetermined",
    "PhysProof.IsContinuousGaugeSlice",
    "PhysProof.IsGaugeSlice",
    "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
@@ -6001,7 +6036,9 @@
    "PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos",
    "PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos_threshold",
    "PhysProof.Wheeler.wheeler_finite_energy_bounds_orthogonalization_time",
-   "PhysProof.Wheeler.wheeler_orthogonalization_time_pos"
+   "PhysProof.Wheeler.wheeler_orthogonalization_time_pos",
+   "PhysProof.ml_axiom_predicts_action_datum_in_Ici",
+   "PhysProof.ml_falsified_by_sub_threshold_datum"
   ],
   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder": [
    "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
@@ -6730,6 +6767,14 @@
    "PhysProof.unary_bitmap_agree",
    "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_zero_tail"
   ],
+  "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom": [
+   "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
+   "PhysProof.InformationThermodynamics.margolus_levitin_action_lower_bound",
+   "PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos_threshold",
+   "PhysProof.Wheeler.wheeler_finite_energy_bounds_orthogonalization_time",
+   "PhysProof.ml_axiom_predicts_action_datum_in_Ici",
+   "PhysProof.ml_falsified_by_sub_threshold_datum"
+  ],
   "PhysProof.constructive_yang_mills_existence_axiom": [
    "PhysProof.constructive_yang_mills_existence_axiom",
    "PhysProof.grand_unified_bootstrap_unconditional",
@@ -6816,12 +6861,6 @@
    "PhysProof.cpt_theorem_unconditional",
    "PhysProof.jost_cpt_theorem",
    "PhysProof.wightman_reconstruction_antiunitary_axiom"
-  ],
-  "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom": [
-   "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
-   "PhysProof.InformationThermodynamics.margolus_levitin_action_lower_bound",
-   "PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos_threshold",
-   "PhysProof.Wheeler.wheeler_finite_energy_bounds_orthogonalization_time"
   ],
   "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": [
    "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder",

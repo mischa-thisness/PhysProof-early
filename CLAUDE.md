@@ -283,7 +283,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-31T17:55:31-06:00 -->
+<!-- Last updated: 2026-08-31T19:31:18-06:00 -->
 
 ## Current Project State
 
@@ -316,15 +316,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       899 sessions
+       900 sessions
 
 ### Next Priority
-1. **`U6b-general-c1`, the leftovers half.** The only open unit on the road.
-   Bound the four leftovers of `secondOrder_model_collapses` — `⁅U+B, R⁆`,
-   `(L+R)(U+B)`, `(L+R)·R`, `(U+B)·B` — each of which carries a transverse
-   difference and is `o(area)` by the `corner_modulus` device already in
-   `BracketExtraction.lean`; convert `ΣQ` into `R² + B²` with
-   `norm_dysonPair_sub_sq_le` twice; then chain `firstOrderTerm_extraction`
-   and `bracket_extraction`. No unknown step — and this time the statement it
-   closes is one that has been checked from both sides.
+1. **road-001 U3a**, now that the shape is settled: introduce the
+   convergence-parameterised primitive (a signature change — the body already
+   factors through it), then land one of prop-005's two Layer-1 convergence
+   routes for `tfc`. The averaged-dyadic route via conditional expectation +
+   Mathlib's martingale L² convergence is the better-specified of the two.
+2. **road-001 U3b** follows mechanically once U3a lands: 41 call sites in
+   `SpectralTheorem.lean`, 76 in `PVMIntegration.lean`, member-level measured
+   first per the s826 discipline.
 - …(truncated — see latest journal)
