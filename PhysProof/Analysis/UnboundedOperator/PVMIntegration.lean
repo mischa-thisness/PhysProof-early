@@ -2456,6 +2456,166 @@ assert_no_sorry weighted_stepFun_L2_convergence_general_yields_false
 assert_not_axiom weighted_stepFun_L2_convergence_general_yields_false uses
   weighted_stepFun_L2_convergence
 
+/-! ### The convergence the DEFINITION binds is false too (session 900)
+
+`weighted_stepFun_L2_convergence` is the axiom. `stepApprox_convergence`
+(below) is what the axiom is used to prove, and `integralBounded`'s own body
+binds a proof of it — which is why road-001's U3 note says the six headline
+carriers "clear when the def clears" rather than by any lemma-level repair.
+
+That note rests on a further claim: that `stepApprox_convergence` is itself
+FALSE for measurable `f`, so the def cannot simply be re-proved. The claim was
+prose. Here it is as a theorem, from the SAME countermodel one level up.
+
+At the Dirac PVM on `1/3`, exactly one cell of the level-`n` grid carries any
+mass, so the step approximation applied to `1` is exactly `f` evaluated at that
+cell's left endpoint. At even levels `n = 2k` that endpoint is `θ_{2k} = tv k`,
+and `refutationSymbol` was built to alternate along `k`. So the sequence reads
+`0, 1, 0, 1, …` and has no limit.
+
+**What this prices** (road-001 U3a): a replacement for `integralBounded`
+cannot be *total* on `(bounded, measurable)` — no such construction exists at
+all. The repair is a hypothesis change (uniform continuity, an explicit
+convergence argument, or the Borel grade of `integralBoundedB`), never a
+better proof of the same signature. -/
+
+/-- `(dSeq k).toNat < 2^(2k)` — the truncation numerator fits its own level. -/
+private lemma dSeq_toNat_lt (k : ℕ) : (dSeq k).toNat < 2 ^ (2 * k) := by
+  have hd_cast : ((dSeq k).toNat : ℤ) = dSeq k :=
+    Int.toNat_of_nonneg (dSeq_nonneg k)
+  have hd_lt : dSeq k < 2 ^ (2 * k) := by
+    have h3 := three_mul_dSeq k
+    have h4 : (4 : ℤ) ^ k = 2 ^ (2 * k) := by rw [pow_mul]; norm_num
+    nlinarith [pow_pos (by norm_num : (0 : ℤ) < 4) k]
+  have h1 : ((dSeq k).toNat : ℤ) < (2 : ℤ) ^ (2 * k) := by
+    rw [hd_cast]; exact_mod_cast hd_lt
+  exact_mod_cast h1
+
+/-- **The Dirac PVM reads the step approximation off a single grid point.**
+
+At even level `n = 2k` the only cell of the grid carrying `1/3` is the one
+whose left endpoint is `tv k`, so `stepApprox` applied to `1` collapses to
+`f (tv k)`. This is the s800 single-surviving-cell argument, stated once
+instead of inlined. -/
+private lemma stepApprox_diracPVM_third (f : ℝ → ℂ) (k : ℕ) (hk : 1 ≤ k) :
+    (stepApprox (diracPVM (1 / 3)) f (2 * k)) 1 = f (tv k) := by
+  have h2m : (0 : ℝ) < (2 : ℝ) ^ (2 * k) := two_pow_pos (2 * k)
+  have hd_cast : ((dSeq k).toNat : ℤ) = dSeq k :=
+    Int.toNat_of_nonneg (dSeq_nonneg k)
+  have htn := dSeq_toNat_lt k
+  set k₀ : ℕ := 2 * k * 2 ^ (2 * k) + (dSeq k).toNat with hk₀
+  have hk₀_range : k₀ ∈ Finset.range (2 * (2 * k) * 2 ^ (2 * k)) := by
+    rw [Finset.mem_range, hk₀]
+    have h2 : (2 : ℕ) ^ (2 * k) ≤ 2 * k * 2 ^ (2 * k) :=
+      Nat.le_mul_of_pos_left _ (by omega : 0 < 2 * k)
+    calc 2 * k * 2 ^ (2 * k) + (dSeq k).toNat
+        < 2 * k * 2 ^ (2 * k) + 2 ^ (2 * k) := Nat.add_lt_add_left htn _
+      _ ≤ 2 * k * 2 ^ (2 * k) + 2 * k * 2 ^ (2 * k) := Nat.add_le_add_left h2 _
+      _ = 2 * (2 * k) * 2 ^ (2 * k) := by ring
+  -- the two cast normalisations `stepApprox`'s `let N := 2^n` leaves behind
+  have hZ : (((2 : ℕ) ^ (2 * k) : ℕ) : ℤ) = (2 : ℤ) ^ (2 * k) := by push_cast; ring
+  -- the surviving grid point is `tv k`
+  have hgp_k₀ : ((-((2 * k : ℕ) : ℤ) * (2 : ℤ) ^ (2 * k) + (k₀ : ℤ) : ℤ) : ℝ)
+      / (2 : ℝ) ^ (2 * k) = tv k := by
+    have hik : (-((2 * k : ℕ) : ℤ) * (2 : ℤ) ^ (2 * k) + (k₀ : ℤ) : ℤ) = dSeq k := by
+      rw [hk₀]; push_cast [hd_cast]; ring
+    rw [hik, tv]
+  -- every other index carries no mass
+  have hoff : ∀ j : ℕ, j ≠ k₀ →
+      (1 : ℝ) / 3 ∉ Ico
+        (((-((2 * k : ℕ) : ℤ) * (2 : ℤ) ^ (2 * k) + (j : ℤ) : ℤ) : ℝ) / (2 : ℝ) ^ (2 * k))
+        (((-((2 * k : ℕ) : ℤ) * (2 : ℤ) ^ (2 * k) + (j : ℤ) : ℤ) : ℝ) / (2 : ℝ) ^ (2 * k)
+          + 1 / (2 : ℝ) ^ (2 * k)) := by
+    intro j hjne hmem
+    set ij : ℤ := (-((2 * k : ℕ) : ℤ) * (2 : ℤ) ^ (2 * k) + (j : ℤ) : ℤ) with hij
+    have hfloor : ⌊(2 : ℝ) ^ (2 * k) / 3⌋ = ij := by
+      have hup : (ij : ℝ) ≤ 1 / 3 * (2 : ℝ) ^ (2 * k) := by
+        have h1 := hmem.1
+        rw [div_le_iff₀ h2m] at h1
+        linarith
+      have hdown : 1 / 3 * (2 : ℝ) ^ (2 * k) < (ij : ℝ) + 1 := by
+        have h2 := hmem.2
+        have hsum2 : (ij : ℝ) / (2 : ℝ) ^ (2 * k) + 1 / (2 : ℝ) ^ (2 * k)
+            = ((ij : ℝ) + 1) / (2 : ℝ) ^ (2 * k) := by field_simp
+        rw [hsum2, lt_div_iff₀ h2m] at h2
+        linarith
+      rw [Int.floor_eq_iff]
+      refine ⟨?_, ?_⟩
+      · calc (ij : ℝ) ≤ 1 / 3 * (2 : ℝ) ^ (2 * k) := hup
+          _ = (2 : ℝ) ^ (2 * k) / 3 := by ring
+      · push_cast
+        calc (2 : ℝ) ^ (2 * k) / 3 = 1 / 3 * (2 : ℝ) ^ (2 * k) := by ring
+          _ < (ij : ℝ) + 1 := hdown
+    have hij_eq : ij = dSeq k := by
+      rw [← hfloor, floor_two_pow_third k]
+    apply hjne
+    have hjz : (j : ℤ) = (k₀ : ℤ) := by
+      have hthis : (-((2 * k : ℕ) : ℤ) * (2 : ℤ) ^ (2 * k) + (j : ℤ)) = dSeq k := by
+        rw [← hij]; exact hij_eq
+      rw [hk₀]
+      push_cast [hd_cast] at hthis ⊢
+      linarith
+    exact_mod_cast hjz
+  -- collapse the sum
+  have hN : (((2 : ℕ) ^ (2 * k) : ℕ) : ℝ) = (2 : ℝ) ^ (2 * k) := by push_cast; ring
+  simp only [stepApprox, ContinuousLinearMap.coe_sum', Finset.sum_apply,
+    ContinuousLinearMap.coe_smul', Pi.smul_apply, hZ, hN]
+  rw [Finset.sum_eq_single k₀]
+  · rw [hgp_k₀, diracPVM_proj_mem (third_mem_cell k) 1, smul_eq_mul, mul_one]
+  · intro j _ hjne
+    rw [diracPVM_proj_not_mem (hoff j hjne) 1, smul_zero]
+  · intro habs; exact absurd hk₀_range habs
+
+/-- **The convergence `integralBounded` binds is FALSE for measurable `f`.**
+
+Stated in hypothesis form, so this theorem never invokes the axiom that proves
+`stepApprox_convergence` — the kernel checks the countermodel rather than
+inheriting `False` from the environment. `assert_not_axiom` below pins that.
+
+The sequence `n ↦ stepApprox (δ_{1/3}) refutationSymbol n 1` is `0` at every
+level `n = 4(i+1)` and `1` at every level `n = 4(i+1)+2`, so it has no limit. -/
+theorem stepApprox_convergence_refuted
+    (h : ∀ (E : ProjectionValuedMeasure ℂ) (f : ℝ → ℂ),
+      (∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) → Measurable f →
+      ∀ x : ℂ, ∃ l : ℂ, Filter.Tendsto
+        (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) :
+    False := by
+  obtain ⟨l, hl⟩ := h (diracPVM (1 / 3)) refutationSymbol
+    ⟨1, refutationSymbol_norm_le⟩ refutationSymbol_measurable 1
+  -- even levels: the symbol vanishes
+  have hEven : ∀ i : ℕ,
+      (stepApprox (diracPVM (1 / 3)) refutationSymbol (2 * (2 * (i + 1)))) 1 = 0 := by
+    intro i
+    rw [stepApprox_diracPVM_third _ (2 * (i + 1)) (by omega),
+      refutationSymbol_even (i + 1)]
+  -- odd levels: the symbol is one
+  have hOdd : ∀ i : ℕ,
+      (stepApprox (diracPVM (1 / 3)) refutationSymbol (2 * (2 * (i + 1) + 1))) 1 = 1 := by
+    intro i
+    rw [stepApprox_diracPVM_third _ (2 * (i + 1) + 1) (by omega),
+      refutationSymbol_odd (i + 1)]
+  have hto₁ : Filter.Tendsto (fun i : ℕ => 2 * (2 * (i + 1))) Filter.atTop
+      Filter.atTop :=
+    Filter.tendsto_atTop_atTop.mpr (fun c => ⟨c, fun a ha => by omega⟩)
+  have hto₂ : Filter.Tendsto (fun i : ℕ => 2 * (2 * (i + 1) + 1)) Filter.atTop
+      Filter.atTop :=
+    Filter.tendsto_atTop_atTop.mpr (fun c => ⟨c, fun a ha => by omega⟩)
+  have h0 := hl.comp hto₁
+  have h1 := hl.comp hto₂
+  rw [show ((fun n => (stepApprox (diracPVM (1 / 3)) refutationSymbol n) 1) ∘
+      fun i : ℕ => 2 * (2 * (i + 1))) = fun _ : ℕ => (0 : ℂ) from funext hEven] at h0
+  rw [show ((fun n => (stepApprox (diracPVM (1 / 3)) refutationSymbol n) 1) ∘
+      fun i : ℕ => 2 * (2 * (i + 1) + 1)) = fun _ : ℕ => (1 : ℂ) from funext hOdd] at h1
+  have hl0 : l = 0 := tendsto_nhds_unique h0 tendsto_const_nhds
+  have hl1 : l = 1 := tendsto_nhds_unique h1 tendsto_const_nhds
+  rw [hl0] at hl1
+  exact zero_ne_one hl1
+
+-- Guards: the refutation is sorry-free and does NOT consume the axiom whose
+-- consequence it refutes — the s800 hypothesis-form discipline.
+assert_no_sorry stepApprox_convergence_refuted
+assert_not_axiom stepApprox_convergence_refuted uses weighted_stepFun_L2_convergence
+
 end WeightedStepFunRefutation
 
 /-- **Continuous-f variant of `weighted_stepFun_L2_convergence` (session 343).**
@@ -3092,7 +3252,17 @@ theorem cauchySeq_stepApprox_measurable (E : ProjectionValuedMeasure H)
 
 Session 252: the `cauchySeq_stepApprox_measurable_inner` forward-declaration
 axiom has been eliminated — the proof now calls `cauchySeq_stepApprox_measurable_fixed`
-directly because the file has been reordered so that helper is defined first. -/
+directly because the file has been reordered so that helper is defined first.
+
+**Session 900: this statement is FALSE.** `stepApprox_convergence_refuted`
+above proves it, from the s800 countermodel one level up — the Dirac PVM on
+`1/3` with the oscillating indicator makes the approximations alternate
+`0, 1, 0, 1, …`. The theorem below is derivable only because the environment
+already contains the refuted `weighted_stepFun_L2_convergence`. It is kept,
+rather than deleted, because every consumer of `integralBounded` currently
+routes through it and deleting it now would break the tree without repairing
+anything; the repair is the road-001 U3a hypothesis change. Do not add new
+consumers. -/
 private theorem stepApprox_convergence (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     (hf_meas : Measurable f) :
@@ -3239,11 +3409,27 @@ continuous linear map `H →L[ℂ] H` via `InnerProductSpace.continuousLinearMap
 on `sesquilinearFormOfBounded`. This is the computational engine behind the spectral
 theorem and the mass-gap definition.
 
-**Axiom dependency.** The measurable-f convergence (`stepApprox_convergence`) routes
-through the `weighted_stepFun_L2_convergence` axiom (Mathlib-debt: Lebesgue
-differentiation for finite Borel measures on ℝ). Callers whose `f` is in fact
-continuous should prefer `integralBoundedContinuous` (axiom-free, via Heine-Cantor);
-the two agree on continuous `f` by `integralBoundedContinuous_eq_integralBounded`.
+**WARNING — this definition rests on a refuted premise (s800/s801/s900).**
+The measurable-`f` convergence it binds, `stepApprox_convergence`, routes
+through the `weighted_stepFun_L2_convergence` axiom, and that axiom is
+KERNEL-REFUTED, not Mathlib debt: `weighted_stepFun_L2_convergence_refuted`
+(s800) exhibits the countermodel and
+`weighted_stepFun_L2_convergence_general_yields_false` (s801) derives `False`
+from it in the live environment.
+
+Session 900 closed the remaining gap in that story. It is not only the axiom
+that is false — the *convergence statement this body binds* is false too:
+`stepApprox_convergence_refuted` shows the step approximations genuinely fail
+to converge at the Dirac PVM on `1/3` with the s800 oscillating symbol. So
+this definition cannot be repaired by a better proof of the same signature:
+**no construction total on `(bounded, measurable)` exists.** The repair is a
+hypothesis change — uniform continuity, an explicit convergence argument, or
+the Borel grade of `BorelPVM.integralBoundedB`. That is road-001 U3a; the
+carriers are listed by `make warrant-empty`.
+
+Callers whose `f` is in fact continuous should prefer
+`integralBoundedContinuous` (axiom-free, via Heine-Cantor); the two agree on
+continuous `f` by `integralBoundedContinuous_eq_integralBounded`.
 
 Charter Layer 1, in-house QFT construction (Yang-Mills charter §1). -/
 noncomputable def integralBounded (E : ProjectionValuedMeasure H)

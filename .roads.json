@@ -11,7 +11,7 @@
       "authority": "prop-2026-08-08-005 (APPROVED s801) + the s826 standing authorization (DIRECTIVES.md: 'execute the whole weighted_stepFun_L2_convergence retirement road without re-asking', covering carrier sets discovered after grant per s837)",
       "status": "active",
       "created_session": 887,
-      "reverified_session": 887,
+      "reverified_session": 900,
       "non_degeneracy": [
         "Each migrated carrier lands with an assert_not_axiom pin on the retired axiom (the s800 refute-in-hypothesis-form discipline) — a migration without the pin is a claim, not a landing.",
         "The two refutation theorems KEEP the axiom in their closure by design (tagged is_refutation_artifact in the detector); the road's zero target excludes exactly those two until the declarations are deleted."
@@ -34,12 +34,28 @@
           "notes": "Executed as DELETION of the superseded measurable-grade surface (the s828 template-is-not-a-dependency shape), member-level measured tree-wide first: the DiagonalRepresents measurable bloc (diagPVM_represents_diagOpMax, diagGapOperator_represents, truncation-evaluation lemmas, domain equality, tendsto_truncIntegrals_diagOpMax), integralBounded_diagPVM_of_pointwise (DiagonalFunctionalCalculus), and the Riemann measurable twin diagonalBKSpectralMeasure_represents — every one had a landed clamp-grade successor consuming its consumers. Verify PASSED: carriers 62->53, actionable 60->49, full build green with the two-sided confinement list shrunk by 8. BONUS: the detector's artifact rule was found wrong in both directions and fixed structurally (refutation_decls/namespaces in the registry, shared _warrant_lib.py, planted-regression fixture). DISCOVERED for U4: the remaining hypothesis-type carriers are the StonesTheorem uniqueness chain (6 sites quantifying over E.Represents) + SpectralTheorem's spectralMeasure_unique site — the U4 restatement work; PVMRepresents + SpectralMeasure.Represents stay declared until that chain migrates."
         },
         {
-          "id": "U3-integralBounded-core",
-          "what": "Migrate the integralBounded core headline carriers (integralBounded, integralBounded_adjoint, integralBounded_comp, norm_integralBounded_le, cauchySeq_stepApprox_measurable, ib_indep) off the refuted warrant — via the s826 theorem (tendsto_stepApprox_laplaceKernel_schwingerTwoPointB grid-dichotomy route) or Borel-grade twins, per file.",
+          "id": "U3-0-pricing-refutation",
+          "what": "Price U3 before decomposing it: settle whether integralBounded can be repaired by a better proof of the same signature, or only by a hypothesis change. The s888 note asserted the latter ('the def cannot simply re-prove convergence: the axiom is REFUTED, i.e. measurable-f stepApprox convergence is FALSE in general') but that was PROSE standing in for a countermodel — the same shape road-002 was bitten by twice (unconstrained_square_refuted, cubic_rate_refuted).",
+          "verify": "a kernel-checked refutation of the convergence statement integralBounded's BODY binds, in hypothesis form, with assert_not_axiom pinning that it does not consume the axiom it refutes",
+          "status": "landed",
+          "landed_session": 900,
+          "notes": "LANDED s900. stepApprox_convergence_refuted (PVMIntegration.lean, WeightedStepFunRefutation section): the s800 countermodel one level up. At the Dirac PVM on 1/3 exactly one grid cell carries mass, so stepApprox applied to 1 is exactly f at that cell's left endpoint (stepApprox_diracPVM_third, which states once the single-surviving-cell argument s800 had inlined); at even levels 2k that endpoint is the truncation tv k, and refutationSymbol was built to alternate along k, so the sequence reads 0,1,0,1,... and has no limit. Guards: assert_no_sorry + assert_not_axiom ... uses weighted_stepFun_L2_convergence. THE PRICING: no construction total on (bounded, measurable) exists at all, so U3a is a hypothesis change (uniform continuity / explicit convergence argument / the Borel grade of integralBoundedB), never a better proof of the same signature — and U3b's per-consumer restatement is therefore unavoidable rather than optional. Also corrected two docstrings that narrated the refuted axiom as 'Mathlib-debt' (the detect-modesty-drift class): integralBounded's now carries the WARNING and the named repair, and stepApprox_convergence's states outright that it is false and that no new consumers should be added. Fresh census this session: 53 carriers, 49 actionable, 13 headline (s887 baseline was 62/60/13; U2's s888 landing accounts for the drop)."
+        },
+        {
+          "id": "U3a-replace-def",
+          "what": "Replace integralBounded with a construction whose hypotheses can actually be discharged. Per U3-0's refutation the signature (bounded, measurable) is unachievable, so the choice is among: (a) carry the convergence as an explicit hypothesis, (b) restrict to uniformly continuous symbols, or (c) route through BorelPVM.integralBoundedB (already axiom-free, s777-779, bounded uniformly continuous symbols, resolvent symbol is its live consumer). Decide by measuring which shape the live consumers can supply — that measurement is part of this unit, not a prerequisite for it.",
+          "verify": "the replacement is assert_pure_kernel; integralBoundedContinuous_eq_integralBounded (or its analogue) still bridges the continuous case; make warrant-empty headline_contamination loses integralBounded itself",
+          "status": "open",
+          "landed_session": null,
+          "notes": "Split out of U3 at s900 pickup, priced by U3-0. Charter Layer 1. Note the existing axiom-free assets: integralBoundedContinuous (s498 ST-A6, same CLM by proof-irrelevance on the convergence argument) and BorelPVM.integralBoundedB (s777-779). The two defs integralBounded/integralBoundedContinuous already differ ONLY in which convergence proof they bind — collectAxioms is syntactic, which is why the axiom shows up at all — so (b)/(c) may be closer than the carrier count suggests."
+        },
+        {
+          "id": "U3b-consumer-restatement",
+          "what": "Per-file restatement of the five remaining integralBounded-core headline carriers (integralBounded_adjoint, integralBounded_comp, norm_integralBounded_le, cauchySeq_stepApprox_measurable, ib_indep) over whatever U3a lands, member-level measured before touching (the s826 discipline: that sweep found zero code consumers where prose implied several).",
           "verify": "make warrant-empty headline_contamination loses these names; assert_not_axiom pins added",
           "status": "open",
           "landed_session": null,
-          "notes": "s888 pricing re-derivation (post-U2): the six names carry the axiom through `integralBounded`'s own DEFINITION (its body binds the stepApprox_convergence proof, which rides the refuted axiom), so no lemma-level repair clears them — they clear when the def clears. And the def cannot simply re-prove convergence: the axiom is REFUTED, i.e. measurable-f stepApprox convergence is FALSE in general. Honest routes remain the two prop-005 multi-session paths (averaged-dyadic via conditional expectation, or resolvent-first through the axiom-free continuous calculus / Borel-grade integralBoundedB twins with per-consumer restatement). U3 as one unit is under-priced; split when picked up: U3a = redefine/replace the def (charter Layer 1), U3b = per-file consumer restatement."
+          "notes": "Split out of U3 at s900 pickup. Unavoidable rather than optional: U3-0 proves no lemma-level repair can clear these, because the contamination arrives through integralBounded's own definition."
         },
         {
           "id": "U4-spectral-consumers",
@@ -65,7 +81,8 @@
           "landed_session": null,
           "notes": ""
         }
-      ]
+      ],
+      "reverified_at": "2026-09-01T01:19:54Z"
     },
     {
       "id": "road-2026-08-26-002",
