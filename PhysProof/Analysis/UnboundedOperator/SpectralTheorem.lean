@@ -233,6 +233,48 @@ def PVMRepresents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     @inner ℂ H _ (T.toFun ⟨x, hxT⟩) y =
     @inner ℂ H _ ((pvm.integralUnbounded idℂ idℂ_measurable).toFun ⟨x, hxE⟩) y
 
+/-- **The axiom-free replacement for `PVMRepresents`** (road-001 U4, s902).
+
+Identical in shape to `PVMRepresents` — domain equality plus agreement of the
+inner products on the domain — but stated over `pvmUnbOperator`, the unbounded
+calculus built in `SpectralMeasure.lean` from `pvmBorelOp`, rather than over
+`integralUnbounded`, which is built from `integralBounded`.
+
+That substitution is the whole point of the unit. `integralUnbounded` carries
+`weighted_stepFun_L2_convergence` in its own definition, so `PVMRepresents`
+carries it in its **type**, and every theorem quantifying over `PVMRepresents`
+inherits the refuted axiom through a binder — which is why the `_unconditional`
+companions of `stones_theorem_forward`, `spectralGenerator_extends` and
+`spectralGenerator_restriction` are warrant-empty despite being honest by the
+convention's own criterion (s901). A hypothesis type cannot be repaired by
+improving a proof; it has to be replaced. This is the replacement.
+
+**Status: the target, with no consumer migrated.** Nothing in the tree uses this
+predicate yet. It is shipped with `pvmRepresentsBorel_self` so that it is not
+merely a definition nobody has shown to be satisfiable, but the six
+`StonesTheorem` sites and the `SpectralTheorem` uniqueness site still quantify
+over the old one, and moving them is where the carrier count changes. -/
+def PVMRepresentsBorel (T : UnboundedOperator H)
+    (pvm : ProjectionValuedMeasure H) : Prop :=
+  (T.domain : Set H)
+      = ((pvm.pvmUnbOperator idℂ idℂ_measurable).domain : Set H) ∧
+  ∀ (x : H) (hxT : x ∈ T.domain)
+    (hxE : x ∈ (pvm.pvmUnbOperator idℂ idℂ_measurable).domain) (y : H),
+    @inner ℂ H _ (T.toFun ⟨x, hxT⟩) y
+      = @inner ℂ H _ ((pvm.pvmUnbOperator idℂ idℂ_measurable).toFun ⟨x, hxE⟩) y
+
+/-- **Non-degeneracy**: the predicate is satisfiable — the calculus represents
+itself. Small, but it is the difference between a definition and a definition
+nobody has exhibited a model of (the s866 model-zoo discipline). -/
+theorem pvmRepresentsBorel_self (pvm : ProjectionValuedMeasure H) :
+    PVMRepresentsBorel (pvm.pvmUnbOperator idℂ idℂ_measurable) pvm :=
+  ⟨rfl, fun _ _ _ _ => rfl⟩
+
+assert_no_sorry PVMRepresentsBorel
+assert_no_sorry pvmRepresentsBorel_self
+assert_pure_kernel PhysProof.PVMRepresentsBorel
+assert_pure_kernel PhysProof.pvmRepresentsBorel_self
+
 /-- The measurable-grade tie for a `SpectralMeasure` value: `PVMRepresents`
 of its carried PVM. (The structure's own `represents` FIELD is the
 clamp-grade tie; this predicate is the `integralUnbounded` sibling, kept for
