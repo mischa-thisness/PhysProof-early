@@ -4031,6 +4031,78 @@ theorem pvmBorelOpB_atomWitness_apply :
 assert_no_sorry pvmBorelOpB_atomWitness_apply
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOpB_atomWitness_apply
 
+/-! ### The reconstruction, checked against a case whose answer is known (s902)
+
+Every property proved of `pvmBorelOp` so far is a property *of the construction*. None
+of them says it computes the right number. The Dirac PVM is the one place where the
+right number is known independently — `E = δ_θ` means "all the spectrum sits at `θ`",
+so `∫ f dE` must be multiplication by `f θ` and nothing else — so it is the place to
+check.
+
+It does, for **every** bounded measurable symbol. And it is the same PVM at which
+`integralBounded` was shown to get a specific symbol wrong. -/
+
+/-- `μ_x` for the Dirac PVM is `‖x‖²` times the Dirac measure. -/
+private theorem scalarPVMMeasure_diracPVM (θ : ℝ) (x : ℂ) :
+    scalarPVMMeasure (diracPVM θ) x
+      = (ENNReal.ofReal (‖x‖ * ‖x‖)) • MeasureTheory.Measure.dirac θ := by
+  ext S hS
+  rw [MeasureTheory.Measure.smul_apply, smul_eq_mul,
+      scalarPVMMeasure_apply _ x S hS, MeasureTheory.Measure.dirac_apply' θ hS]
+  by_cases h : θ ∈ S
+  · rw [diracPVM_proj_mem h x]
+    simp [Set.indicator_of_mem, h]
+  · rw [diracPVM_proj_not_mem h x]
+    simp [Set.indicator_of_notMem, h]
+
+/-- Hence `∫ f dμ_x = ‖x‖² f θ`: the diagonal integral just evaluates. -/
+private theorem integral_scalarPVMMeasure_diracPVM (θ : ℝ) (x : ℂ) (f : ℝ → ℂ)
+    (hf : Measurable f) :
+    (∫ t, f t ∂(scalarPVMMeasure (diracPVM θ) x)) = ((‖x‖ * ‖x‖ : ℝ) : ℂ) * f θ := by
+  rw [scalarPVMMeasure_diracPVM, MeasureTheory.integral_smul_measure,
+      MeasureTheory.integral_dirac' f θ hf.stronglyMeasurable,
+      ENNReal.toReal_ofReal (mul_self_nonneg _), ← Complex.coe_smul, smul_eq_mul]
+
+/-- The off-diagonal form at the Dirac PVM is `f θ · ⟪x, y⟫`: the polarisation of the
+four `‖·‖²` is exactly the inner product, so the symbol factors straight out. -/
+private theorem offDiagIntegral_diracPVM (θ : ℝ) (f : ℝ → ℂ) (hf : Measurable f)
+    (x y : ℂ) :
+    offDiagIntegral (diracPVM θ) f x y = f θ * (@inner ℂ ℂ _ x y) := by
+  simp only [offDiagIntegral, integral_scalarPVMMeasure_diracPVM θ _ f hf]
+  have hpol : (@inner ℂ ℂ _ x y)
+      = ((‖x + y‖ : ℂ) ^ 2 - (‖x - y‖ : ℂ) ^ 2
+          + ((‖x - Complex.I • y‖ : ℂ) ^ 2 - (‖x + Complex.I • y‖ : ℂ) ^ 2) * Complex.I) / 4 := by
+    rw [inner_eq_sum_norm_sq_div_four x y]
+    rfl
+  rw [hpol]
+  push_cast
+  ring
+
+/-- **The reconstruction computes the textbook answer at the Dirac PVM**, for every
+bounded measurable symbol:
+
+    ∫ f d(δ_θ) = f θ · I.
+
+This is the validation the construction was missing. `pvmBorelOp_indicator` says the
+calculus is right on indicators; `pvmBorelOp_isSelfAdjoint` and the rest say it has the
+right structure. Neither says it produces the right *number* anywhere. Here it does, on
+the one PVM whose functional calculus is fixed by inspection.
+
+Read against `integralBounded_not_indicatorCalculus`, which fails at this same PVM on
+`1_{1/3}`: same `E`, same class of symbols, opposite verdicts. -/
+theorem pvmBorelOp_diracPVM (θ : ℝ) (f : ℝ → ℂ) {C : ℝ}
+    (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C) :
+    pvmBorelOp (diracPVM θ) f hm hb = f θ • ContinuousLinearMap.id ℂ ℂ := by
+  refine ContinuousLinearMap.ext (fun y => ?_)
+  refine ext_inner_left ℂ (fun x => ?_)
+  rw [inner_pvmBorelOp, offDiagIntegral_diracPVM θ f hm x y]
+  simp
+  ring
+
+assert_no_sorry pvmBorelOp_diracPVM
+assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_diracPVM
+assert_not_axiom pvmBorelOp_diracPVM uses weighted_stepFun_L2_convergence
+
 /-- **Continuous-f variant of `integralBounded_eq_pvmIntegralOp`**
     (s498, ST-A6 Artifact 8). The axiom-free `integralBoundedContinuous`
     coincides with `pvmIntegralOp` for bounded continuous f. -/
