@@ -255,7 +255,7 @@ cred_file_get() {
     grep -m1 -E "^$1=" "$CRED_FILE" 2>/dev/null | cut -d= -f2- || true
 }
 if [ -f "$CRED_FILE" ]; then
-    CRED_FILE_PERMS=$(stat -c '%a' "$CRED_FILE" 2>/dev/null || echo "")
+    CRED_FILE_PERMS=$(stat -c '%a' "$CRED_FILE" 2>/dev/null || stat -f '%Lp' "$CRED_FILE" 2>/dev/null || echo "")  # GNU, then BSD (s902)
     case "$CRED_FILE_PERMS" in
         600|400) ;;
         *) echo "  ⚠ $CRED_FILE is mode ${CRED_FILE_PERMS:-unknown} — expected 600. Fix: chmod 600 $CRED_FILE" ;;
@@ -415,6 +415,22 @@ else
     printf 'X-Auth-Email: %s\nX-Auth-Key: %s\n' "$CF_EMAIL" "$CF_API_KEY" > "$CF_HEADERS_FILE"
 fi
 
+# Preflight (s902): a 7 MB multipart PUT with a token the account refuses does
+# not come back as a 403 — Cloudflare closes the stream early and `curl -sf`
+# reports exit 56/92 with no body, which reads as a network fault. A one-line
+# authorised GET first turns that into the real error. On the Mac satellite
+# the cached token was active (verify OK) yet had no Workers/KV scope on this
+# account; the message below names the cache file so a stale one is not
+# silently preferred over an updated 1Password item.
+PREFLIGHT=$(curl -s --connect-timeout 10 --max-time 30 -H @"$CF_HEADERS_FILE" \
+    "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers/scripts?per_page=1" 2>/dev/null || echo "")
+if ! echo "$PREFLIGHT" | python3 -c "import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get('success') else 1)" 2>/dev/null; then
+    echo "  ❌ Preflight failed: the credential (${CRED_SOURCE}) cannot list Workers scripts on account ${ACCOUNT_ID}."
+    echo "$PREFLIGHT" | python3 -c "import json,sys; d=json.load(sys.stdin); [print('     API:', e.get('code'), e.get('message')) for e in d.get('errors',[])]" 2>/dev/null || echo "     (no JSON body — network or TLS failure before the API answered)"
+    echo "  The token must carry Workers Scripts:Edit + Workers KV Storage:Edit ON THIS ACCOUNT."
+    echo "  If it came from the cache file, update or delete it so 1Password is re-read: $CRED_FILE"
+    exit 1
+fi
 DEPLOY_RESPONSE=$(curl -sf --connect-timeout 10 --max-time 120 -X PUT \
     "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers/scripts/${WORKER_NAME}" \
     -H @"$CF_HEADERS_FILE" \
