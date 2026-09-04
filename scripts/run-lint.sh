@@ -18,8 +18,13 @@ SUMMARY_MODE=false
 [ "${1:-}" = "--summary" ] && SUMMARY_MODE=true
 
 # Create temporary Lean file to run #lint
-TMPFILE=$(umask 077 && mktemp /tmp/physproof-lint-XXXXXX.lean)
-trap "rm -f $TMPFILE" EXIT
+# Portable temp file (s902): BSD mktemp does not randomise a template with a
+# suffix — `mktemp /tmp/physproof-lint-XXXXXX.lean` created that literal name, so an
+# interrupted run left a file that made the next run die with "File exists".
+# A random directory with the .lean inside works on GNU and BSD alike.
+TMPDIR_X=$(umask 077 && mktemp -d /tmp/physproof-lint-XXXXXX)
+TMPFILE="$TMPDIR_X/probe.lean"
+trap 'rm -rf "$TMPDIR_X"' EXIT
 
 # Import the root module PhysProof (which imports everything that compiled)
 # and run all linters. If some modules failed to build, they won't be checked.

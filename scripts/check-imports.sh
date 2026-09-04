@@ -96,8 +96,13 @@ MODULES=$(find PhysProof -name '*.lean' -not -path '*/Test/*' | \
 MODULE_COUNT=$(echo "$MODULES" | wc -l)
 
 # Generate a temporary Lean file that checks redundant imports for each module
-TMPFILE=$(umask 077 && mktemp /tmp/physproof-imports-XXXXXX.lean)
-trap "rm -f $TMPFILE" EXIT
+# Portable temp file (s902): BSD mktemp does not randomise a template with a
+# suffix — `mktemp /tmp/physproof-imports-XXXXXX.lean` created that literal name, so an
+# interrupted run left a file that made the next run die with "File exists".
+# A random directory with the .lean inside works on GNU and BSD alike.
+TMPDIR_X=$(umask 077 && mktemp -d /tmp/physproof-imports-XXXXXX)
+TMPFILE="$TMPDIR_X/probe.lean"
+trap 'rm -rf "$TMPDIR_X"' EXIT
 
 cat > "$TMPFILE" << 'LEANEOF'
 import PhysProof
