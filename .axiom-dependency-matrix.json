@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-01T02:37:29.164448+00:00",
+  "generated": "2026-09-04T01:03:07.777642+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -3375,6 +3375,279 @@
       "file": "PhysProof/Validation/UltimateLaptopTest.lean",
       "pass": true,
       "axioms_required": []
+    },
+    {
+      "name": "dafnybench_program_count",
+      "display_name": "DafnyBench \u2014 programs in the benchmark",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "vericoding_spec_count_total",
+      "display_name": "Vericoding benchmark \u2014 specifications, all three languages",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "vericoding_spec_count_dafny",
+      "display_name": "Vericoding benchmark \u2014 Dafny specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "vericoding_spec_count_verus",
+      "display_name": "Vericoding benchmark \u2014 Verus specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "vericoding_spec_count_lean",
+      "display_name": "Vericoding benchmark \u2014 Lean specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "yao_lean_subset_count",
+      "display_name": "Yao 2026 \u2014 Lean specifications in the evaluated subset",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "yao_subset_bignum",
+      "display_name": "Yao 2026 subset \u2014 bignum specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "yao_subset_verified_cogen",
+      "display_name": "Yao 2026 subset \u2014 verified_cogen specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "yao_subset_verina",
+      "display_name": "Yao 2026 subset \u2014 verina specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mips_task_count",
+      "display_name": "MIPS \u2014 algorithmic tasks in the benchmark",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mips_tasks_solved",
+      "display_name": "MIPS \u2014 tasks solved",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "gpt4_tasks_solved",
+      "display_name": "MIPS benchmark \u2014 tasks solved by GPT-4",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mips_only_tasks",
+      "display_name": "MIPS benchmark \u2014 tasks solved by MIPS but not by GPT-4",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "feynman_equation_count",
+      "display_name": "Feynman Symbolic Regression Database \u2014 equations in the main set",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "aifeynman_solved",
+      "display_name": "AI Feynman \u2014 main-set equations recovered",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "eureqa_solved",
+      "display_name": "Eureqa \u2014 main-set equations recovered",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "bonus_count",
+      "display_name": "Feynman Symbolic Regression Database \u2014 equations in the bonus set",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "aifeynman_bonus_solved",
+      "display_name": "AI Feynman \u2014 bonus-set equations recovered",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "eureqa_bonus_solved",
+      "display_name": "Eureqa \u2014 bonus-set equations recovered",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "engels_month_tasks",
+      "display_name": "Engels et al. \u2014 months-of-the-year problems",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "engels_weekday_tasks",
+      "display_name": "Engels et al. \u2014 days-of-the-week problems",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "llama3_month_correct",
+      "display_name": "Engels et al. \u2014 month problems correct, Llama 3",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "llama3_weekday_correct",
+      "display_name": "Engels et al. \u2014 weekday problems correct, Llama 3",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mistral_month_correct",
+      "display_name": "Engels et al. \u2014 month problems correct, Mistral",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mistral_weekday_correct",
+      "display_name": "Engels et al. \u2014 weekday problems correct, Mistral",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "gpt2_month_correct",
+      "display_name": "Engels et al. \u2014 month problems correct, GPT-2",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "gpt2_weekday_correct",
+      "display_name": "Engels et al. \u2014 weekday problems correct, GPT-2",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "faults_findings_total",
+      "display_name": "Faults in Our Formal Benchmarking \u2014 defect findings raised",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "faults_findings_certified",
+      "display_name": "Faults in Our Formal Benchmarking \u2014 findings certified",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_done_headline",
+      "display_name": "PhysProof headline done count (genuine + specified + axiom-discharged), commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_genuine",
+      "display_name": "PhysProof genuine proofs, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_specified",
+      "display_name": "PhysProof specified (conditional-form) closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_axiom_discharged",
+      "display_name": "PhysProof axiom-discharged closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_vacuous",
+      "display_name": "PhysProof vacuous closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_warrant_empty",
+      "display_name": "PhysProof warrant-empty closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_inhabitation_only",
+      "display_name": "PhysProof inhabitation-only closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_permanent_sorrys",
+      "display_name": "PhysProof permanent-by-design sorrys, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_open_sorrys",
+      "display_name": "PhysProof open sorrys, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_spec_failures_count",
+      "display_name": "PhysProof spec-level failures among kernel-accepted closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
     }
   ],
   "matrix": {
@@ -4287,7 +4560,7 @@
   },
   "stats": {
     "total_axioms": 160,
-    "total_experiments": 92,
+    "total_experiments": 131,
     "axioms_with_experiment_coverage": 64,
     "coverage_pct": 40.0,
     "axioms_with_any_usage": 98,

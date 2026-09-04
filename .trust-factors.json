@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-30T22:41:39.984399+00:00",
+  "generated": "2026-09-04T00:48:32.622000+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -5535,6 +5535,63 @@
           "name": "axiom_closure_min_level",
           "value": 1.0,
           "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        }
+      ],
+      "bonus": [],
+      "score": 0.0,
+      "dominant_factor": "base(status=permanent)",
+      "cross_reports": []
+    },
+    {
+      "name": "extractable_denominator_unmeasurable",
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "status": "permanent",
+      "proof_kind": "open",
+      "base": 0.0,
+      "base_reason": "status=permanent",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        }
+      ],
+      "bonus": [],
+      "score": 0.0,
+      "dominant_factor": "base(status=permanent)",
+      "cross_reports": []
+    },
+    {
+      "name": "asymptotic_internal_transparency_open",
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "status": "permanent",
+      "proof_kind": "open",
+      "base": 0.0,
+      "base_reason": "status=permanent",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        }
+      ],
+      "bonus": [],
+      "score": 0.0,
+      "dominant_factor": "base(status=permanent)",
+      "cross_reports": []
+    },
+    {
+      "name": "deploy_tools_not_minds_is_ought",
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "status": "permanent",
+      "proof_kind": "open",
+      "base": 0.0,
+      "base_reason": "status=permanent",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
         }
       ],
       "bonus": [],
@@ -15774,10 +15831,10 @@
     }
   ],
   "stats": {
-    "count": 714,
+    "count": 717,
     "excluded_stale": 142,
     "decile_histogram": [
-      81,
+      84,
       118,
       75,
       9,
@@ -15789,9 +15846,9 @@
       210
     ],
     "decile_sparkline": "\u2583\u2584\u2583 \u2584 \u2583 \u2581\u2588",
-    "mean": 51.91,
+    "mean": 51.69,
     "median": 45.0,
-    "count_below_50": 385,
+    "count_below_50": 388,
     "done_count_below_50": 351,
     "ten_lowest": [
       {
@@ -15847,8 +15904,8 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-08-30T21:06:22.831216+00:00",
-    "prev_mean": 51.91,
+    "prev_generated": "2026-09-04T00:43:45.518950+00:00",
+    "prev_mean": 51.69,
     "mean_delta": 0.0,
     "changed": 0,
     "new_declarations": [],

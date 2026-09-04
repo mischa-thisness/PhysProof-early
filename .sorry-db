@@ -1,11 +1,11 @@
 {
-  "generated": "2026-09-03T17:54:33.199024",
+  "generated": "2026-09-03T19:01:57.910360",
   "stats": {
     "total": 8,
     "open": 7,
     "orphaned": 1,
     "total_sorry_tokens": 8,
-    "done": 677,
+    "done": 657,
     "done_historical": 819,
     "provenance_census": {
       "present": 680,
@@ -93,7 +93,9 @@
         "open_tokens": 2,
         "done_tokens": 4
       }
-    }
+    },
+    "done_scanner_raw": 677,
+    "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
     {
@@ -15952,7 +15954,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
@@ -15997,7 +15999,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "permanent"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
@@ -16042,7 +16044,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "permanent"
     },
     {
       "attempt_history": [
@@ -46722,7 +46724,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
+      "status": "done",
       "sorry_count": 3
     },
     {
@@ -59007,7 +59009,7 @@
       "witness_level": "intended",
       "domain": "metamathematics",
       "desc": "The empirical anchor for \"The Extractable Fraction, Compiled\", the paper compiled from Max Tegmark's IPAM lecture \"Neural network interpretability: symmetry, geometry and formal verification\" (recorded 2026-09-01). Records, as exact-count Measurements, the benchmark sizes and solve counts the lecture leans on (DafnyBench 782; vericoding 12,504 = 3,029 Dafny + 2,334 Verus + 7,141 Lean; the 423-spec Lean subset behind the \"95 %\" headline; MIPS 32 of 62 against GPT-4's 30; AI Feynman 100 of 100 against Eureqa's 71; the Engels et al. month and weekday accuracies; 4,833 benchmark-defect findings of which 398 certified), the published rates without denominators as \u211a defs, and PhysProof's own honest-count profile at commit 2a36cb2d5 \u2014 557 genuine of a 657 headline (extractable fraction 557/657, between 84 % and 85 %) and 123 spec-level failures among 680 kernel-accepted closures (between 18 % and 19 %). Thirty-nine Measurements, thirteen \u211a defs, forty-five theorems, one TestablePrediction on the spec-failure count, two named falsifiers.",
-      "relevance": "The lecture's thesis is that formal verification makes AI output trustworthy. The paper's reply is that a kernel checks a proof against a specification and never the specification against intent, so the trustworthy part of any verified corpus is its extractable fraction \u2014 the closures whose specification says what was meant. This file measures that fraction on the one corpus it can audit completely (PhysProof itself, through .proof-kind-summary.json) and sets it beside the vericoding paper's manual audit of successful outputs (9 % weak specifications + 15 % poor translations = 24 %). Two independent corpora put spec-level failure above one in seven. None of the benchmark numbers is evidence for any theorem here and no theorem here is evidence for a benchmark number; anchoringScope says which is which.",
+      "relevance": "The lecture's thesis is that formal verification makes AI output trustworthy. The paper's reply is that a kernel checks a proof against a specification and never the specification against intent, so the trustworthy part of any verified corpus is its extractable fraction \u2014 the closures whose specification says what was meant. This file measures that fraction on the one corpus it can audit completely (PhysProof itself, through .proof-kind-summary.json) and sets it beside the vericoding paper's manual audit of successful outputs (9 % weak specifications + 15 % poor translations = 24 %). Two independent corpora put spec-level failure above one in seven. None of the benchmark numbers is evidence for any theorem here and no theorem here is evidence for a benchmark number; vericodingAnchoringScope says which is which.",
       "diffRationale": "Thirty-nine Measurement records (exact counts, DOIs where the source has one, the ProofEconomyTest self-measurement idiom where the instrument is PhysProof's own), thirteen \u211a defs for published rates and derived totals, forty-five theorems including the extractable-fraction and spec-failure-rate identities with two-sided brackets, a TestablePrediction over the spec-failure count with a band violable in both directions, and two falsifiers. Zero sorrys, zero axioms.",
       "ref": "M. Tegmark, \"Neural network interpretability: symmetry, geometry and formal verification\", IPAM lecture (2026-09-01), YouTube nRrt7AczYV4; Loughridge et al., arXiv:2406.08467 (2024); Bursuc et al., arXiv:2509.22908 (2025); Yao, arXiv:2605.27485 (2026); Michaud et al., arXiv:2402.05110 (2024); Udrescu & Tegmark, Sci. Adv. 6, eaay2631 (2020); Engels et al., ICLR 2025, arXiv:2405.14860; Ammanamanchi, Bhat & Biderman, arXiv:2606.29493 (2026); PhysProof .proof-kind-summary.json at 2a36cb2d5",
       "url": "https://physproof.thisness.us/extractable-fraction",

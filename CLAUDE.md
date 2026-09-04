@@ -284,17 +284,17 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-31T20:37:46-06:00 -->
+<!-- Last updated: 2026-09-03T19:03:29-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
-- Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 33 (= open + permanent)
+- Permanent (by design): 29 — documented admissions; DO NOT DISCHARGE
+- Sorry tokens in source: 36 (= open + permanent)
 - Done: 657 — 557 genuine · 79 axiom-discharged · 21 specified (conditional-form)
 - Done (historical): 819 — 142 excluded as stale: 115 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
@@ -317,15 +317,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       901 sessions
+       902 sessions
 
 ### Next Priority
-1. **road-001 U3a**, and it is now one question with no measurement left to
-   take: pick a sampling rule that survives the s900 countermodel — averaged or
-   midpoint dyadic grids, or conditional expectation with Mathlib's martingale
-   L² convergence — and prove convergence for it. Test candidates against
-   `no_limit_at_refutationSymbol` before investing.
-2. **road-001 U4**: the predicate migration for `SpectralMeasure.Represents` /
-   `PVMRepresents`, six sites, the same mechanism `prop-2026-08-12-009` used at
-   U2.
+1. **road-001 U3a** (`PVMIntegration.lean`) stays #1: pick a sampling rule
+   that survives `no_limit_at_refutationSymbol` — averaged or midpoint dyadic
+   grids, or conditional expectation with Mathlib's martingale L²
+   convergence — and prove convergence for it. HARD. Unchanged by this
+   session.
+2. **`FuelBoundedAgree` → BF bridge** (`VerificationAsymmetry.lean` +
+   `ItFromBit/Interpreter.lean`): state fuel-bounded agreement for the BF
+   interpreter and show `it_from_bit`'s theorem is an instance, making
+   `a_self_exported_algorithm_exists` literal. MEDIUM, ~150 lines; risk is
 - …(truncated — see latest journal)

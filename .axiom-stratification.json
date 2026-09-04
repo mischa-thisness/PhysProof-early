@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-01T02:37:05.115131+00:00",
+  "generated": "2026-09-04T01:02:30.766483+00:00",
   "axioms": [
     {
       "name": "ArisesFromOrthogonalizingEvolution",
@@ -3493,6 +3493,17 @@
       ]
     },
     {
+      "node_id": "tegmark_ipam_compiled",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "cubitt_perez_wolf_encoding",
+        "cubitt_perez_wolf_encoding_computable",
+        "cubitt_perez_wolf_encoding_halting",
+        "finite_lattice_gap_decidable_axiom"
+      ]
+    },
+    {
       "node_id": "transfer",
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
@@ -3506,6 +3517,17 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "transferMatrix_spectral_square_root_exists"
+      ]
+    },
+    {
+      "node_id": "verification_asymmetry",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "cubitt_perez_wolf_encoding",
+        "cubitt_perez_wolf_encoding_computable",
+        "cubitt_perez_wolf_encoding_halting",
+        "finite_lattice_gap_decidable_axiom"
       ]
     },
     {
@@ -3912,6 +3934,12 @@
     },
     {
       "node_id": "classical_and_pta_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "clock_representation",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4349,6 +4377,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "hidden_symmetry",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "higgs_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4631,6 +4665,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "modularity_signature",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "momentum_operator_spectrum",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4698,6 +4738,12 @@
     },
     {
       "node_id": "page_wootters_time_emergence_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "pareto_mdl",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4991,6 +5037,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "starvation_bound",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "stress_tensor",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -5129,6 +5181,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "vericoding_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "wboson_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -5203,11 +5261,11 @@
       "4": 69,
       "5": 1
     },
-    "avg_trust_level": 2.11,
-    "avg_node_trust_level": 2.11,
+    "avg_trust_level": 2.1,
+    "avg_node_trust_level": 2.1,
     "avg_axiom_level": 3.04,
-    "nodes_total": 431,
-    "nodes_at_level_0_1": 278,
+    "nodes_total": 439,
+    "nodes_at_level_0_1": 284,
     "nodes_at_level_3_plus": 130
   }
 }

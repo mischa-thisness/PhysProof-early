@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-30T22:41:40.366752+00:00",
+  "generated": "2026-09-04T00:48:25.958739+00:00",
   "root": "PhysProof",
   "registry": ".refused-escapes.json",
   "mode_a_findings": [
@@ -148,6 +148,15 @@
       "proof_preview": "LTB.exists_crossChart_pointCurve h\u03b3 (fun _ _ _ _ => True) c\u2080     (fun _ lo _ a => \u27e8fun _ => a, rfl, trivial\u27e9)"
     },
     {
+      "name": "lift_uniqueness_underdetermined",
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "line": 211,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ => ()` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by   refine \u27e8probeUnitBundle, canonicalConnection (probeUnitBundle), fun _ => (),     fun _ => 1, jumpLift x, fun _ => rfl, fun _ => rfl,   "
+    },
+    {
       "name": "OS_massGap_existential_is_hypothesis_free",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "line": 2102,
@@ -276,8 +285,8 @@
   ],
   "registry_violations": [],
   "stats": {
-    "files_scanned": 405,
-    "done_theorems_scanned": 6575,
+    "files_scanned": 429,
+    "done_theorems_scanned": 6943,
     "open_sorries_checked": 7,
     "registry_entries": 5,
     "registry_missing": false,
@@ -289,7 +298,7 @@
       "trivialOSTheory": "OSTheory"
     },
     "mode_a_count": 5,
-    "mode_b_count": 24,
+    "mode_b_count": 25,
     "registry_violation_count": 0,
     "mode_b_critical": 0
   }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-01T02:37:32.393175+00:00",
+  "generated": "2026-09-04T01:03:11.401134+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1300,6 +1300,42 @@
       "proof_preview": "by   intro L' hLL'         by_cases heq : L = L'   \u00b7 subst heq; simp     apply mul_nonneg     \u00b7 apply div_nonneg hC.le       linarith [Real.exp_lt_one_iff.mpr ("
     },
     {
+      "name": "goldilocks_window",
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 288,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold circleBits tableBits   have hc : 0 < Nat.clog 2 n := Nat.clog_pos one_lt_two (by omega)   have hnn : n < n * n := by nlinarith   exact (Nat.mul_lt_m"
+    },
+    {
+      "name": "gp_pullback",
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 228,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hr0 : 0 < r := by linarith   have hA : 0 < 1 - 2 * M / r := by     rw [sub_pos, div_lt_one hr0]; exact hr   have h\u03b2 : Real.sqrt (2 * M / r) ^ 2 = 2 * "
+    },
+    {
+      "name": "gp_regular_at_horizon",
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 273,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h : 2 * M / (2 * M) = 1 := div_self (by positivity)   unfold gpTR   rw [h]   simp"
+    },
+    {
       "name": "gramResolvent_pow_maps_to_domain",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
       "line": 1028,
@@ -1840,6 +1876,18 @@
       "proof_preview": "fun j =>                if j == 8 then c8 else if j == 9 then c9                else if j == 10 then c10 else if j == 11 then (0 : UInt8)                else if"
     },
     {
+      "name": "schwarzschild_rr_unbounded_near_horizon",
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 295,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hK0 : 0 < max B 1 + 1 := by have := le_max_right B 1; linarith   have h\u03b40 : 0 < 2 * M / (max B 1 + 1) := by positivity   refine \u27e82 * M + 2 * M / (max "
+    },
+    {
       "name": "schwinger_two_point_decay",
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
       "line": 315,
@@ -2105,10 +2153,10 @@
     }
   ],
   "stats": {
-    "total_findings": 169,
+    "total_findings": 173,
     "findings_with_3plus": 15,
     "high_confidence": 14,
-    "low_confidence": 155,
+    "low_confidence": 159,
     "high_confidence_3plus": 3
   }
 }

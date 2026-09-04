@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T19:44:20.900554",
+  "generated": "2026-09-03T19:01:54.370998",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -13427,7 +13427,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::pvmIntegralMap": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 96,
+      "line": 97,
       "name": "pvmIntegralMap",
       "kind": "def",
       "signature": "def pvmIntegralMap (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hconv : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) : H \u2192\u2097[\u2102] H where toFun x",
@@ -13435,7 +13435,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::norm_pvmIntegralMap_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 133,
+      "line": 134,
       "name": "norm_pvmIntegralMap_le",
       "kind": "theorem",
       "signature": "theorem norm_pvmIntegralMap_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hconv : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) (x : H) : \u2016(pvmIntegralMap E f C hC hf hconv) x\u2016 \u2264 C * \u2016x\u2016",
@@ -13443,15 +13443,23 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::pvmIntegralOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 156,
+      "line": 157,
       "name": "pvmIntegralOp",
       "kind": "def",
       "signature": "noncomputable def pvmIntegralOp (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hconv : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) : H \u2192L[\u2102] H",
       "hash": "37df3c0bb81b2b3a"
     },
+    "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::norm_pvmIntegralOp_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 187,
+      "name": "norm_pvmIntegralOp_le",
+      "kind": "theorem",
+      "signature": "theorem norm_pvmIntegralOp_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hconv : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) (x : H) : \u2016(pvmIntegralOp E f hf_bdd hconv) x\u2016 \u2264 C * \u2016x\u2016",
+      "hash": "ccc3b8c13693b066"
+    },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::sesquilinearFormOfBounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 167,
+      "line": 198,
       "name": "sesquilinearFormOfBounded",
       "kind": "def",
       "signature": "noncomputable def sesquilinearFormOfBounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hconv : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) : H \u2192L\u22c6[\u2102] H \u2192L[\u2102] \u2102",
@@ -13459,7 +13467,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::cauchySeq_of_bounded_dense": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 186,
+      "line": 217,
       "name": "cauchySeq_of_bounded_dense",
       "kind": "theorem",
       "signature": "private theorem cauchySeq_of_bounded_dense (T : \u2115 \u2192 H \u2192L[\u2102] H) (C : \u211d) (hC : 0 \u2264 C) (hbdd : \u2200 n, \u2016T n\u2016 \u2264 C) (D : Set H) (hD : Dense D) (hcauchy_D : \u2200 d \u2208 D, CauchySeq (fun n => T n d)) (x : H) : CauchySeq (fun n => T n x)",
@@ -13467,7 +13475,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::coveringFamily": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 246,
+      "line": 277,
       "name": "coveringFamily",
       "kind": "def",
       "signature": "private def coveringFamily : \u2115 \u2192 Set \u211d := fun k => let half : \u211d",
@@ -13475,7 +13483,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::unit_Ico_disjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 254,
+      "line": 285,
       "name": "unit_Ico_disjoint",
       "kind": "theorem",
       "signature": "private theorem unit_Ico_disjoint {a b : \u211d} (h : a + 1 \u2264 b \u2228 b + 1 \u2264 a) : Disjoint (Ico a (a + 1)) (Ico b (b + 1))",
@@ -13483,7 +13491,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::coveringLeftR": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 266,
+      "line": 297,
       "name": "coveringLeftR",
       "kind": "def",
       "signature": "private def coveringLeftR (k : \u2115) : \u211d := if k % 2 = 0 then \u2191(k / 2 : \u2115) else -(\u2191(k / 2 : \u2115) : \u211d) - 1 private theorem coveringFamily_eq (k : \u2115) : coveringFamily k = Ico (coveringLeftR k) (coveringLeftR k + 1)",
@@ -13491,7 +13499,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::coveringLeftR_injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 276,
+      "line": 307,
       "name": "coveringLeftR_injective",
       "kind": "theorem",
       "signature": "private theorem coveringLeftR_injective : Function.Injective coveringLeftR := by intro i j hij simp only [coveringLeftR] at hij split_ifs at hij with hi hj hj \u00b7",
@@ -13499,7 +13507,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::coveringFamily_disjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 298,
+      "line": 329,
       "name": "coveringFamily_disjoint",
       "kind": "theorem",
       "signature": "private theorem coveringFamily_disjoint : Pairwise (Disjoint on coveringFamily)",
@@ -13507,7 +13515,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::coveringFamily_iUnion_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 339,
+      "line": 370,
       "name": "coveringFamily_iUnion_eq",
       "kind": "theorem",
       "signature": "private theorem coveringFamily_iUnion_eq : \u22c3 k, coveringFamily k = Set.univ",
@@ -13515,7 +13523,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::coveringFamily_partial_union": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 387,
+      "line": 418,
       "name": "coveringFamily_partial_union",
       "kind": "theorem",
       "signature": "private theorem coveringFamily_partial_union (n : \u2115) : \u22c3 k \u2208 Finset.range (2 * n), coveringFamily k = Ico (-(n : \u211d)) n",
@@ -13523,7 +13531,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::coveringFamily_partial_sum": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 463,
+      "line": 494,
       "name": "coveringFamily_partial_sum",
       "kind": "theorem",
       "signature": "private theorem coveringFamily_partial_sum (E : ProjectionValuedMeasure H) (n : \u2115) (x : H) : Finset.sum (Finset.range (2 * n)) (fun k => (E.proj (coveringFamily k)).toClm x) = (E.proj (Ico (-(n : \u211d)) n)).toClm x",
@@ -13531,7 +13539,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::tendsto_proj_Ico_to_id": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 501,
+      "line": 532,
       "name": "tendsto_proj_Ico_to_id",
       "kind": "theorem",
       "signature": "theorem tendsto_proj_Ico_to_id (E : ProjectionValuedMeasure H) (x : H) : Filter.Tendsto (fun (n : \u2115) => (E.proj (Ico (-(n : \u211d)) n)).toClm x) Filter.atTop (nhds x)",
@@ -13539,7 +13547,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::const_one_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 534,
+      "line": 565,
       "name": "const_one_bdd",
       "kind": "theorem",
       "signature": "theorem const_one_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(1 : \u2102)\u2016 \u2264 C := \u27e81, fun _ => by simp [norm_one]\u27e9 /",
@@ -13547,7 +13555,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepFun_at_left": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 578,
+      "line": 609,
       "name": "stepFun_at_left",
       "kind": "theorem",
       "signature": "private theorem stepFun_at_left (f : \u211d \u2192 \u2102) (n : \u2115) (j : \u2124) : stepFun f n ((j : \u211d) / (2 : \u211d)^n) = f ((j : \u211d) / (2 : \u211d)^n)",
@@ -13555,7 +13563,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepFun_const_on_interval": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 588,
+      "line": 619,
       "name": "stepFun_const_on_interval",
       "kind": "theorem",
       "signature": "private theorem stepFun_const_on_interval (f : \u211d \u2192 \u2102) (n : \u2115) (j : \u2124) (t : \u211d) (ht : t \u2208 Ico ((j : \u211d) / (2 : \u211d)^n) (((j : \u2124) + 1 : \u211d) / (2 : \u211d)^n)) : stepFun f n t = f ((j : \u211d) / (2 : \u211d)^n)",
@@ -13563,7 +13571,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::dist_stepFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 607,
+      "line": 638,
       "name": "dist_stepFun",
       "kind": "theorem",
       "signature": "private theorem dist_stepFun (f : \u211d \u2192 \u2102) (n : \u2115) (t : \u211d) : dist (f t) (stepFun f n t) \u2264 dist (f t) (f (\u2191\u230at * (2 : \u211d)^n\u230b / (2 : \u211d)^n))",
@@ -13571,7 +13579,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::norm_stepFun_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 612,
+      "line": 643,
       "name": "norm_stepFun_le",
       "kind": "theorem",
       "signature": "private theorem norm_stepFun_le {f : \u211d \u2192 \u2102} {C : \u211d} (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (n : \u2115) (t : \u211d) : \u2016stepFun f n t\u2016 \u2264 C",
@@ -13579,7 +13587,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepFun_stable": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 619,
+      "line": 650,
       "name": "stepFun_stable",
       "kind": "theorem",
       "signature": "private theorem stepFun_stable (f : \u211d \u2192 \u2102) (n m : \u2115) (hnm : n \u2264 m) (t : \u211d) : stepFun (stepFun f n) m t = stepFun f n t",
@@ -13587,7 +13595,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepApprox_sub": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 703,
+      "line": 734,
       "name": "stepApprox_sub",
       "kind": "theorem",
       "signature": "private theorem stepApprox_sub (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (k : \u2115) : stepApprox E f k - stepApprox E g k = stepApprox E (f - g) k",
@@ -13595,7 +13603,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepApprox_stepFun_same_level": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 715,
+      "line": 746,
       "name": "stepApprox_stepFun_same_level",
       "kind": "theorem",
       "signature": "private theorem stepApprox_stepFun_same_level (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) : stepApprox E (stepFun f n) n = stepApprox E f n",
@@ -13603,7 +13611,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::sum_range_pair": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 740,
+      "line": 771,
       "name": "sum_range_pair",
       "kind": "theorem",
       "signature": "private theorem sum_range_pair {\u03b1 : Type*} [AddCommMonoid \u03b1] (f : \u2115 \u2192 \u03b1) (n : \u2115) : Finset.sum (Finset.range (2 * n)) f = Finset.sum (Finset.range n) (fun j => f (2 * j) + f (2 * j + 1))",
@@ -13611,7 +13619,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepApprox_refine_one_step": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 757,
+      "line": 788,
       "name": "stepApprox_refine_one_step",
       "kind": "theorem",
       "signature": "private theorem stepApprox_refine_one_step (E : ProjectionValuedMeasure H) (g : \u211d \u2192 \u2102) (k N : \u2115) (hNk : N \u2264 k) (hg_const : \u2200 (j : \u2124) (t : \u211d), t \u2208 Ico ((j : \u211d) / (2 : \u211d)^k) (((j : \u2124) + 1 : \u211d) / (2 : \u211d)^k) \u2192 g t = g ((j : \u211d) / (2 : \u211d)^k)) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : (stepApprox E g (k + 1)) y = (stepApprox E g k) y",
@@ -13619,7 +13627,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepApprox_stepFun_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1069,
+      "line": 1100,
       "name": "stepApprox_stepFun_eq",
       "kind": "theorem",
       "signature": "private theorem stepApprox_stepFun_eq (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n m N : \u2115) (hnN : N \u2264 n) (hnm : n \u2264 m) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : (stepApprox E (stepFun f n) m) y = (stepApprox E f n) y",
@@ -13627,7 +13635,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::cauchySeq_stepApprox_fixed": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1229,
+      "line": 1260,
       "name": "cauchySeq_stepApprox_fixed",
       "kind": "theorem",
       "signature": "theorem cauchySeq_stepApprox_fixed (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (N : \u2115) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : CauchySeq (fun k => (stepApprox E f k) y)",
@@ -13635,7 +13643,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepFun_sub": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1690,
+      "line": 1721,
       "name": "stepFun_sub",
       "kind": "theorem",
       "signature": "private theorem stepFun_sub (f g : \u211d \u2192 \u2102) (n : \u2115) (t : \u211d) : stepFun (f - g) n t = stepFun f n t - stepFun g n t",
@@ -13643,7 +13651,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::weighted_sum_eq_norm_sq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1697,
+      "line": 1728,
       "name": "weighted_sum_eq_norm_sq",
       "kind": "theorem",
       "signature": "private theorem weighted_sum_eq_norm_sq (E : ProjectionValuedMeasure H) (g : \u211d \u2192 \u2102) (m : \u2115) (y : H) : \u2016(stepApprox E g m) y\u2016 * \u2016(stepApprox E g m) y\u2016 = Finset.sum (Finset.range (2 * m * 2^m)) (fun k => let ik",
@@ -13651,7 +13659,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::coeff_eq_diff_at_val": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1741,
+      "line": 1772,
       "name": "coeff_eq_diff_at_val",
       "kind": "theorem",
       "signature": "private theorem coeff_eq_diff_at_val (f : \u211d \u2192 \u2102) (n m : \u2115) (k : \u2115) : let ik",
@@ -13659,7 +13667,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::weighted_stepFun_sum_eq_norm_sq_diff": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1781,
+      "line": 1812,
       "name": "weighted_stepFun_sum_eq_norm_sq_diff",
       "kind": "theorem",
       "signature": "private theorem weighted_stepFun_sum_eq_norm_sq_diff (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n m N : \u2115) (hnN : N \u2264 n) (hnm : n \u2264 m) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : Finset.sum (Finset.range (2 * m * 2^m)) (fun k => let ik",
@@ -13667,7 +13675,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::dSeq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2027,
+      "line": 2058,
       "name": "dSeq",
       "kind": "def",
       "signature": "private def dSeq : \u2115 \u2192 \u2124 | 0 => 0 | k + 1 => 4 * dSeq k + 1 private lemma three_mul_dSeq (k : \u2115) : 3 * dSeq k = 4 ^ k - 1",
@@ -13675,7 +13683,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::three_mul_dSeq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2031,
+      "line": 2062,
       "name": "three_mul_dSeq",
       "kind": "lemma",
       "signature": "private lemma three_mul_dSeq (k : \u2115) : 3 * dSeq k = 4 ^ k - 1 := by induction k with | zero => simp [dSeq] | succ k ih => calc 3 * dSeq (k + 1) = 4 * (3 * dSeq k) + 3",
@@ -13683,7 +13691,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::dSeq_nonneg": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2039,
+      "line": 2070,
       "name": "dSeq_nonneg",
       "kind": "lemma",
       "signature": "private lemma dSeq_nonneg (k : \u2115) : 0 \u2264 dSeq k := by induction k with | zero => simp [dSeq] | succ k ih => rw [dSeq]; linarith /",
@@ -13691,7 +13699,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::floor_two_pow_third": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2045,
+      "line": 2076,
       "name": "floor_two_pow_third",
       "kind": "lemma",
       "signature": "private lemma floor_two_pow_third (k : \u2115) : \u230a(2 : \u211d) ^ (2 * k) / 3\u230b = dSeq k := by have h4 : ((2 : \u211d) ^ (2 * k)) = ((4 : \u211d) ^ k)",
@@ -13699,7 +13707,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::two_pow_pos": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2066,
+      "line": 2097,
       "name": "two_pow_pos",
       "kind": "lemma",
       "signature": "private lemma two_pow_pos (n : \u2115) : (0 : \u211d) < (2 : \u211d) ^ n := pow_pos two_pos n private lemma tv_le_third (k : \u2115) : tv k \u2264 1 / 3",
@@ -13707,7 +13715,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::tv_le_third": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2068,
+      "line": 2099,
       "name": "tv_le_third",
       "kind": "lemma",
       "signature": "private lemma tv_le_third (k : \u2115) : tv k \u2264 1 / 3 := by have hfl",
@@ -13715,7 +13723,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::third_lt_tv_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2079,
+      "line": 2110,
       "name": "third_lt_tv_add",
       "kind": "lemma",
       "signature": "private lemma third_lt_tv_add (k : \u2115) : 1 / 3 < tv k + 1 / (2 : \u211d) ^ (2 * k) := by have hfl",
@@ -13723,7 +13731,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::tv_succ": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2094,
+      "line": 2125,
       "name": "tv_succ",
       "kind": "lemma",
       "signature": "private lemma tv_succ (k : \u2115) : tv (k + 1) = tv k + 1 / (2 : \u211d) ^ (2 * (k + 1)) := by unfold tv rw [show dSeq (k + 1) = 4 * dSeq k + 1 from rfl] have h1 : (2 : \u211d) ^ (2 * (k + 1)) = 4 * (2 : \u211d) ^ (2 * k)",
@@ -13731,7 +13739,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::tv_strictMono": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2103,
+      "line": 2134,
       "name": "tv_strictMono",
       "kind": "lemma",
       "signature": "private lemma tv_strictMono : StrictMono tv := by apply strictMono_nat_of_lt_succ intro k rw [tv_succ] have",
@@ -13739,7 +13747,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::third_mem_cell": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2112,
+      "line": 2143,
       "name": "third_mem_cell",
       "kind": "lemma",
       "signature": "private lemma third_mem_cell (k : \u2115) : (1 : \u211d) / 3 \u2208 Ico (tv k) (tv k + 1 / (2 : \u211d) ^ (2 * k))",
@@ -13747,7 +13755,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::floor_tv_mul": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2117,
+      "line": 2148,
       "name": "floor_tv_mul",
       "kind": "lemma",
       "signature": "private lemma floor_tv_mul (a b : \u2115) (hab : a \u2264 b) : \u230atv b * (2 : \u211d) ^ (2 * a)\u230b = dSeq a",
@@ -13755,7 +13763,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::refutationSet": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2144,
+      "line": 2175,
       "name": "refutationSet",
       "kind": "def",
       "signature": "private def refutationSet : Set \u211d := Set.range (fun i : \u2115 => tv (2 * i + 1)) /",
@@ -13763,7 +13771,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::refutationSymbol_odd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2150,
+      "line": 2181,
       "name": "refutationSymbol_odd",
       "kind": "lemma",
       "signature": "private lemma refutationSymbol_odd (i : \u2115) : refutationSymbol (tv (2 * i + 1)) = 1",
@@ -13771,7 +13779,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::refutationSymbol_even": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2154,
+      "line": 2185,
       "name": "refutationSymbol_even",
       "kind": "lemma",
       "signature": "private lemma refutationSymbol_even (k : \u2115) : refutationSymbol (tv (2 * k)) = 0",
@@ -13779,7 +13787,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::refutationSymbol_norm_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2161,
+      "line": 2192,
       "name": "refutationSymbol_norm_le",
       "kind": "lemma",
       "signature": "private lemma refutationSymbol_norm_le (t : \u211d) : \u2016refutationSymbol t\u2016 \u2264 1 := by unfold refutationSymbol by_cases ht : t \u2208 refutationSet \u00b7 rw [Set.indicator_of_mem ht]; simp \u00b7 rw [Set.indicator_of_notMem ht]; simp private lemma refutationSymbol_measurable : Measurable refutationSymbol",
@@ -13787,7 +13795,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::refutationSymbol_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2167,
+      "line": 2198,
       "name": "refutationSymbol_measurable",
       "kind": "lemma",
       "signature": "private lemma refutationSymbol_measurable : Measurable refutationSymbol := measurable_const.indicator ((Set.countable_range _).measurableSet) open Classical in /",
@@ -13795,7 +13803,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::diracPVM_proj_mem": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2228,
+      "line": 2259,
       "name": "diracPVM_proj_mem",
       "kind": "lemma",
       "signature": "private lemma diracPVM_proj_mem {\u03b8 : \u211d} {S : Set \u211d} (h : \u03b8 \u2208 S) (x : \u2102) : ((diracPVM \u03b8).proj S).toClm x = x",
@@ -13803,7 +13811,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::diracPVM_proj_not_mem": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2234,
+      "line": 2265,
       "name": "diracPVM_proj_not_mem",
       "kind": "lemma",
       "signature": "private lemma diracPVM_proj_not_mem {\u03b8 : \u211d} {S : Set \u211d} (h : \u03b8 \u2209 S) (x : \u2102) : ((diracPVM \u03b8).proj S).toClm x = 0",
@@ -13811,7 +13819,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::weighted_stepFun_L2_convergence_refuted": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2252,
+      "line": 2283,
       "name": "weighted_stepFun_L2_convergence_refuted",
       "kind": "theorem",
       "signature": "theorem weighted_stepFun_L2_convergence_refuted (h : \u2200 (E : ProjectionValuedMeasure \u2102) (f : \u211d \u2192 \u2102) (C : \u211d), 0 \u2264 C \u2192 (\u2200 t, \u2016f t\u2016 \u2264 C) \u2192 Measurable f \u2192 \u2200 (N : \u2115) (y : \u2102), y = (E.proj (Ico (-(N : \u211d)) N)).toClm y \u2192 \u2200 \u03b5 > 0, \u2203 K : \u2115, \u2200 n \u2265 K, \u2200 m \u2265 n, N \u2264 n \u2192 Finset.sum (Finset.range (2 * m * 2^m)) (fun k => let ik",
@@ -13819,7 +13827,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::weighted_stepFun_L2_convergence_general_yields_false": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2438,
+      "line": 2469,
       "name": "weighted_stepFun_L2_convergence_general_yields_false",
       "kind": "theorem",
       "signature": "theorem weighted_stepFun_L2_convergence_general_yields_false (h : \u2200 (H' : Type) [NormedAddCommGroup H'] [InnerProductSpace \u2102 H'] [CompleteSpace H'] (E : ProjectionValuedMeasure H') (f : \u211d \u2192 \u2102) (C : \u211d), 0 \u2264 C \u2192 (\u2200 t, \u2016f t\u2016 \u2264 C) \u2192 Measurable f \u2192 \u2200 (N : \u2115) (y : H'), y = (E.proj (Ico (-(N : \u211d)) N)).toClm y \u2192 \u2200 \u03b5 > 0, \u2203 K : \u2115, \u2200 n \u2265 K, \u2200 m \u2265 n, N \u2264 n \u2192 Finset.sum (Finset.range (2 * m * 2^m)) (fun k => let ik",
@@ -13827,7 +13835,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::dSeq_toNat_lt": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2483,
+      "line": 2514,
       "name": "dSeq_toNat_lt",
       "kind": "lemma",
       "signature": "private lemma dSeq_toNat_lt (k : \u2115) : (dSeq k).toNat < 2 ^ (2 * k) := by have hd_cast : ((dSeq k).toNat : \u2124) = dSeq k",
@@ -13835,23 +13843,63 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepApprox_diracPVM_third": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2500,
+      "line": 2531,
       "name": "stepApprox_diracPVM_third",
       "kind": "lemma",
       "signature": "private lemma stepApprox_diracPVM_third (f : \u211d \u2192 \u2102) (k : \u2115) (hk : 1 \u2264 k) : (stepApprox (diracPVM (1 / 3)) f (2 * k)) 1 = f (tv k)",
       "hash": "0e37e33fcbacee16"
     },
+    "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::no_limit_at_refutationSymbol": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2608,
+      "name": "no_limit_at_refutationSymbol",
+      "kind": "lemma",
+      "signature": "private lemma no_limit_at_refutationSymbol (h : \u2203 l : \u2102, Filter.Tendsto (fun n => (stepApprox (diracPVM (1 / 3)) refutationSymbol n) (1 : \u2102)) Filter.atTop (nhds l)) : False",
+      "hash": "25abc7c75cd1b530"
+    },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepApprox_convergence_refuted": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2577,
+      "line": 2648,
       "name": "stepApprox_convergence_refuted",
       "kind": "theorem",
       "signature": "theorem stepApprox_convergence_refuted (h : \u2200 (E : ProjectionValuedMeasure \u2102) (f : \u211d \u2192 \u2102), (\u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) \u2192 Measurable f \u2192 \u2200 x : \u2102, \u2203 l : \u2102, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) : False",
       "hash": "acf17e2f839d41eb"
     },
+    "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::truncationWitness_measurable": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2686,
+      "name": "truncationWitness_measurable",
+      "kind": "lemma",
+      "signature": "private lemma truncationWitness_measurable : Measurable truncationWitness := by",
+      "hash": "7645c9f1a5f0fc6c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::truncationWitness_norm_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2691,
+      "name": "truncationWitness_norm_le",
+      "kind": "lemma",
+      "signature": "private lemma truncationWitness_norm_le (t : \u211d) : \u2016truncationWitness t\u2016 \u2264 2 := by",
+      "hash": "d6e0d6407f88be0a"
+    },
+    "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::tfc_truncationWitness": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2698,
+      "name": "tfc_truncationWitness",
+      "kind": "lemma",
+      "signature": "private lemma tfc_truncationWitness : (fun t => if \u2016truncationWitness t\u2016 \u2264 (1 : \u211d) then truncationWitness t else 0) = refutationSymbol",
+      "hash": "db402d7bd112be7a"
+    },
+    "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepApprox_convergence_at_truncations_refuted": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2717,
+      "name": "stepApprox_convergence_at_truncations_refuted",
+      "kind": "theorem",
+      "signature": "theorem stepApprox_convergence_at_truncations_refuted (h : \u2200 (E : ProjectionValuedMeasure \u2102) (g : \u211d \u2192 \u2102) (m : \u2115), (\u2203 C : \u211d, \u2200 t : \u211d, \u2016g t\u2016 \u2264 C) \u2192 Measurable g \u2192 \u2200 x : \u2102, \u2203 l : \u2102, Filter.Tendsto (fun n => (stepApprox E (fun t => if \u2016g t\u2016 \u2264 (m : \u211d) then g t else 0) n) x) Filter.atTop (nhds l)) : False",
+      "hash": "a821c3feb80b55e6"
+    },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::weighted_stepFun_L2_convergence_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2653,
+      "line": 2773,
       "name": "weighted_stepFun_L2_convergence_continuous",
       "kind": "theorem",
       "signature": "theorem weighted_stepFun_L2_convergence_continuous (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (N : \u2115) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : \u2200 \u03b5 > 0, \u2203 K : \u2115, \u2200 n \u2265 K, \u2200 m \u2265 n, N \u2264 n \u2192 Finset.sum (Finset.range (2 * m * 2^m)) (fun k => let ik",
@@ -13859,7 +13907,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::cauchySeq_stepApprox_measurable_fixed": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2883,
+      "line": 3003,
       "name": "cauchySeq_stepApprox_measurable_fixed",
       "kind": "theorem",
       "signature": "private theorem cauchySeq_stepApprox_measurable_fixed (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (N : \u2115) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : CauchySeq (fun k => (stepApprox E f k) y)",
@@ -13867,7 +13915,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::cauchySeq_stepApprox": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3045,
+      "line": 3165,
       "name": "cauchySeq_stepApprox",
       "kind": "theorem",
       "signature": "theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x : H) : CauchySeq (fun n => (stepApprox E f n) x)",
@@ -13875,7 +13923,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::cauchySeq_stepApprox_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3148,
+      "line": 3268,
       "name": "cauchySeq_stepApprox_measurable",
       "kind": "theorem",
       "signature": "theorem cauchySeq_stepApprox_measurable (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (x : H) : CauchySeq (fun n => (stepApprox E f n) x)",
@@ -13883,7 +13931,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepApprox_convergence": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3266,
+      "line": 3386,
       "name": "stepApprox_convergence",
       "kind": "theorem",
       "signature": "private theorem stepApprox_convergence (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)",
@@ -13891,7 +13939,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepApprox_convergence_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3394,
+      "line": 3514,
       "name": "stepApprox_convergence_continuous",
       "kind": "theorem",
       "signature": "theorem stepApprox_convergence_continuous (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)",
@@ -13899,7 +13947,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3435,
+      "line": 3555,
       "name": "integralBounded",
       "kind": "def",
       "signature": "noncomputable def integralBounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) : H \u2192L[\u2102] H",
@@ -13907,7 +13955,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBoundedContinuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3466,
+      "line": 3586,
       "name": "integralBoundedContinuous",
       "kind": "def",
       "signature": "noncomputable def integralBoundedContinuous (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) : H \u2192L[\u2102] H",
@@ -13915,7 +13963,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBoundedContinuous_eq_integralBounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3482,
+      "line": 3602,
       "name": "integralBoundedContinuous_eq_integralBounded",
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_eq_integralBounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) : integralBoundedContinuous E f hf_bdd hfc = integralBounded E f hf_bdd hfc.measurable",
@@ -13923,7 +13971,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBounded_eq_pvmIntegralOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3496,
+      "line": 3616,
       "name": "integralBounded_eq_pvmIntegralOp",
       "kind": "theorem",
       "signature": "theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) {hf_meas : Measurable f} (hconv : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) : integralBounded E f hf_bdd hf_meas = pvmIntegralOp E f hf_bdd hconv",
@@ -13931,7 +13979,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBoundedContinuous_eq_pvmIntegralOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3516,
+      "line": 3636,
       "name": "integralBoundedContinuous_eq_pvmIntegralOp",
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_eq_pvmIntegralOp (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (hconv : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) : integralBoundedContinuous E f hf_bdd hfc = pvmIntegralOp E f hf_bdd hconv",
@@ -13939,7 +13987,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBounded_tendsto_stepApprox": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3539,
+      "line": 3659,
       "name": "integralBounded_tendsto_stepApprox",
       "kind": "theorem",
       "signature": "theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x : H) : Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds ((integralBounded E f hf_bdd hfc.measurable) x))",
@@ -13947,7 +13995,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBoundedContinuous_tendsto_stepApprox": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3587,
+      "line": 3707,
       "name": "integralBoundedContinuous_tendsto_stepApprox",
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_tendsto_stepApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x : H) : Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds ((integralBoundedContinuous E f hf_bdd hfc) x))",
@@ -13955,7 +14003,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBounded_tendsto_stepApprox_meas": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3623,
+      "line": 3743,
       "name": "integralBounded_tendsto_stepApprox_meas",
       "kind": "theorem",
       "signature": "theorem integralBounded_tendsto_stepApprox_meas (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (x : H) : Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds ((integralBounded E f hf_bdd hf_meas) x))",
@@ -13963,7 +14011,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBounded_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3646,
+      "line": 3766,
       "name": "integralBounded_one",
       "kind": "theorem",
       "signature": "theorem integralBounded_one (E : ProjectionValuedMeasure H) : integralBounded E (fun _ => (1 : \u2102)) const_one_bdd measurable_const = ContinuousLinearMap.id \u2102 H",
@@ -13971,7 +14019,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBoundedContinuous_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3671,
+      "line": 3791,
       "name": "integralBoundedContinuous_one",
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_one (E : ProjectionValuedMeasure H) : integralBoundedContinuous E (fun _ => (1 : \u2102)) const_one_bdd continuous_const = ContinuousLinearMap.id \u2102 H",
@@ -13979,7 +14027,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBoundedContinuous_re_inner_nonneg": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3719,
+      "line": 3839,
       "name": "integralBoundedContinuous_re_inner_nonneg",
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_re_inner_nonneg (E : ProjectionValuedMeasure H) (g : \u211d \u2192 \u2102) (hb : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hgc : Continuous g) (hpos : \u2200 t, 0 \u2264 (g t).re) (x : H) : 0 \u2264 RCLike.re (@inner \u2102 H _ x ((integralBoundedContinuous E g hb hgc) x))",
@@ -13987,7 +14035,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::norm_integralBoundedContinuous_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3771,
+      "line": 3891,
       "name": "norm_integralBoundedContinuous_le",
       "kind": "theorem",
       "signature": "theorem norm_integralBoundedContinuous_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) : \u2016integralBoundedContinuous E f hf_bdd hfc\u2016 \u2264 C",
@@ -13995,7 +14043,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::norm_integralBoundedContinuous_apply_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3784,
+      "line": 3904,
       "name": "norm_integralBoundedContinuous_apply_le",
       "kind": "theorem",
       "signature": "theorem norm_integralBoundedContinuous_apply_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x : H) : \u2016(integralBoundedContinuous E f hf_bdd hfc) x\u2016 \u2264 C * \u2016x\u2016",
@@ -14003,7 +14051,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::proj_apply_eq_zero_of_disjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3800,
+      "line": 3920,
       "name": "proj_apply_eq_zero_of_disjoint",
       "kind": "theorem",
       "signature": "theorem proj_apply_eq_zero_of_disjoint (E : ProjectionValuedMeasure H) {S W : Set \u211d} (hSW : Disjoint S W) {y : H} (hy : y = (E.proj W).toClm y) : (E.proj S).toClm y = 0",
@@ -14011,7 +14059,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::proj_dyadic_cell_window_eq_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3822,
+      "line": 3942,
       "name": "proj_dyadic_cell_window_eq_zero",
       "kind": "theorem",
       "signature": "theorem proj_dyadic_cell_window_eq_zero (E : ProjectionValuedMeasure H) (N : \u2115) (m : \u2115) (ik : \u2124) (hout : (ik : \u211d) / (2 : \u211d) ^ m \u2209 Ico (-(N : \u211d)) (N : \u211d)) {y : H} (hy : y = (E.proj (Ico (-(N : \u211d)) (N : \u211d))).toClm y) : (E.proj (Ico ((ik : \u211d) / (2 : \u211d) ^ m) ((ik : \u211d) / (2 : \u211d) ^ m + 1 / (2 : \u211d) ^ m))).toClm y = 0",
@@ -14019,7 +14067,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::norm_stepApprox_proj_window_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3868,
+      "line": 3988,
       "name": "norm_stepApprox_proj_window_le",
       "kind": "theorem",
       "signature": "theorem norm_stepApprox_proj_window_le (E : ProjectionValuedMeasure H) (g : \u211d \u2192 \u2102) (N : \u2115) (Cw : \u211d) (hCw : 0 \u2264 Cw) (hgw : \u2200 t \u2208 Ico (-(N : \u211d)) (N : \u211d), \u2016g t\u2016 \u2264 Cw) (m : \u2115) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) (N : \u211d))).toClm y) : \u2016(stepApprox E g m) y\u2016 \u2264 Cw * \u2016y\u2016",
@@ -14027,7 +14075,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::norm_integralBoundedContinuous_proj_window_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3972,
+      "line": 4092,
       "name": "norm_integralBoundedContinuous_proj_window_le",
       "kind": "theorem",
       "signature": "theorem norm_integralBoundedContinuous_proj_window_le (E : ProjectionValuedMeasure H) (g : \u211d \u2192 \u2102) (hb : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hgc : Continuous g) (N : \u2115) (Cw : \u211d) (hCw : 0 \u2264 Cw) (hgw : \u2200 t \u2208 Ico (-(N : \u211d)) (N : \u211d), \u2016g t\u2016 \u2264 Cw) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) (N : \u211d))).toClm y) : \u2016(integralBoundedContinuous E g hb hgc) y\u2016 \u2264 Cw * \u2016y\u2016",
@@ -14035,7 +14083,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::norm_integralBoundedContinuous_window_clamp_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3990,
+      "line": 4110,
       "name": "norm_integralBoundedContinuous_window_clamp_le",
       "kind": "theorem",
       "signature": "theorem norm_integralBoundedContinuous_window_clamp_le (E : ProjectionValuedMeasure H) (g : \u211d \u2192 \u2102) (hb : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hgc : Continuous g) (N : \u2115) (hgw : \u2200 t \u2208 Ico (-(N : \u211d)) (N : \u211d), \u2016g t\u2016 \u2264 (N : \u211d) + 1) (x : H) : \u2016(integralBoundedContinuous E g hb hgc) ((E.proj (Ico (-(N : \u211d)) (N : \u211d))).toClm x)\u2016 \u2264 ((N : \u211d) + 1) * \u2016(E.proj (Ico (-(N : \u211d)) (N : \u211d))).toClm x\u2016",
@@ -14043,7 +14091,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::mul_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4001,
+      "line": 4121,
       "name": "mul_bdd",
       "kind": "theorem",
       "signature": "theorem mul_bdd {f g : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(f * g) t\u2016 \u2264 C",
@@ -14051,7 +14099,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::add_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4012,
+      "line": 4132,
       "name": "add_bdd",
       "kind": "theorem",
       "signature": "theorem add_bdd {f g : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(f + g) t\u2016 \u2264 C",
@@ -14059,7 +14107,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::smul_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4023,
+      "line": 4143,
       "name": "smul_bdd",
       "kind": "theorem",
       "signature": "theorem smul_bdd (c : \u2102) {f : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(c \u2022 f) t\u2016 \u2264 C",
@@ -14067,7 +14115,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::neg_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4032,
+      "line": 4152,
       "name": "neg_bdd",
       "kind": "theorem",
       "signature": "theorem neg_bdd {f : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(-f) t\u2016 \u2264 C",
@@ -14075,7 +14123,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::sub_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4041,
+      "line": 4161,
       "name": "sub_bdd",
       "kind": "theorem",
       "signature": "theorem sub_bdd {f g : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(f - g) t\u2016 \u2264 C",
@@ -14083,7 +14131,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::proj_dyadic_comp_eq_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4053,
+      "line": 4173,
       "name": "proj_dyadic_comp_eq_zero",
       "kind": "theorem",
       "signature": "private theorem proj_dyadic_comp_eq_zero (E : ProjectionValuedMeasure H) (n : \u2115) (k j : \u2115) (hkj : k \u2260 j) : \u2200 (x : H), let NN",
@@ -14091,7 +14139,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepApprox_comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4083,
+      "line": 4203,
       "name": "stepApprox_comp",
       "kind": "theorem",
       "signature": "private theorem stepApprox_comp (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (n : \u2115) : (stepApprox E f n).comp (stepApprox E g n) = stepApprox E (f * g) n",
@@ -14099,7 +14147,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::inner_stepApprox_comp_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4155,
+      "line": 4275,
       "name": "inner_stepApprox_comp_eq",
       "kind": "theorem",
       "signature": "private theorem inner_stepApprox_comp_eq (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (n : \u2115) (x y : H) : @inner \u2102 H _ ((stepApprox E f n) ((stepApprox E g n) x)) y = @inner \u2102 H _ ((stepApprox E (f * g) n) x) y",
@@ -14107,7 +14155,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBounded_comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4168,
+      "line": 4288,
       "name": "integralBounded_comp",
       "kind": "theorem",
       "signature": "theorem integralBounded_comp (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) {hf_meas : Measurable f} {hg_meas : Measurable g} : (integralBounded E f hf hf_meas).comp (integralBounded E g hg hg_meas) = integralBounded E (f * g) (mul_bdd hf hg) (hf_meas.mul hg_meas)",
@@ -14115,7 +14163,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBoundedContinuous_comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4309,
+      "line": 4429,
       "name": "integralBoundedContinuous_comp",
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_comp (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hfc : Continuous f) (hgc : Continuous g) : (integralBoundedContinuous E f hf hfc).comp (integralBoundedContinuous E g hg hgc) = integralBoundedContinuous E (f * g) (mul_bdd hf hg) (hfc.mul hgc)",
@@ -14123,7 +14171,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::conj_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4386,
+      "line": 4506,
       "name": "conj_bdd",
       "kind": "theorem",
       "signature": "theorem conj_bdd {f : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016starRingEnd \u2102 (f t)\u2016 \u2264 C",
@@ -14131,7 +14179,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBounded_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4398,
+      "line": 4518,
       "name": "integralBounded_add",
       "kind": "theorem",
       "signature": "theorem integralBounded_add (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) {hf_meas : Measurable f} {hg_meas : Measurable g} : integralBounded E (f + g) (add_bdd hf hg) (hf_meas.add hg_meas) = integralBounded E f hf hf_meas + integralBounded E g hg hg_meas",
@@ -14139,7 +14187,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBoundedContinuous_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4436,
+      "line": 4556,
       "name": "integralBoundedContinuous_add",
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_add (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hfc : Continuous f) (hgc : Continuous g) : integralBoundedContinuous E (f + g) (add_bdd hf hg) (hfc.add hgc) = integralBoundedContinuous E f hf hfc + integralBoundedContinuous E g hg hgc",
@@ -14147,7 +14195,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBoundedContinuous_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4485,
+      "line": 4605,
       "name": "integralBoundedContinuous_smul",
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_smul (E : ProjectionValuedMeasure H) (c : \u2102) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) : integralBoundedContinuous E (c \u2022 f) (smul_bdd c hf) (hfc.const_smul c) = c \u2022 integralBoundedContinuous E f hf hfc",
@@ -14155,7 +14203,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBoundedContinuous_neg": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4513,
+      "line": 4633,
       "name": "integralBoundedContinuous_neg",
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_neg (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) : integralBoundedContinuous E (-f) (neg_bdd hf) hfc.neg = - integralBoundedContinuous E f hf hfc",
@@ -14163,7 +14211,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBoundedContinuous_sub": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4541,
+      "line": 4661,
       "name": "integralBoundedContinuous_sub",
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_sub (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hfc : Continuous f) (hgc : Continuous g) : integralBoundedContinuous E (f - g) (sub_bdd hf hg) (hfc.sub hgc) = integralBoundedContinuous E f hf hfc - integralBoundedContinuous E g hg hgc",
@@ -14171,7 +14219,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBoundedContinuous_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4584,
+      "line": 4704,
       "name": "integralBoundedContinuous_zero",
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_zero (E : ProjectionValuedMeasure H) : integralBoundedContinuous E (fun _ => (0 : \u2102)) \u27e80, fun _ => by simp\u27e9 continuous_const = 0",
@@ -14179,7 +14227,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::inner_stepApprox_adjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4610,
+      "line": 4730,
       "name": "inner_stepApprox_adjoint",
       "kind": "theorem",
       "signature": "private theorem inner_stepApprox_adjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) (x y : H) : @inner \u2102 H _ ((stepApprox E f n) x) y = @inner \u2102 H _ x ((stepApprox E (fun t => starRingEnd \u2102 (f t)) n) y)",
@@ -14187,7 +14235,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBounded_adjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4632,
+      "line": 4752,
       "name": "integralBounded_adjoint",
       "kind": "theorem",
       "signature": "theorem integralBounded_adjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) {hf_meas : Measurable f} (x y : H) : @inner \u2102 H _ (integralBounded E f hf hf_meas x) y = @inner \u2102 H _ x (integralBounded E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hf) (continuous_star.measurable.comp hf_meas) y)",
@@ -14195,7 +14243,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBoundedContinuous_adjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4728,
+      "line": 4848,
       "name": "integralBoundedContinuous_adjoint",
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_adjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x y : H) : @inner \u2102 H _ (integralBoundedContinuous E f hf hfc x) y = @inner \u2102 H _ x (integralBoundedContinuous E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hf) (continuous_star.comp hfc) y)",
@@ -14203,7 +14251,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::truncFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4779,
+      "line": 4899,
       "name": "truncFun",
       "kind": "def",
       "signature": "def truncFun (f : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102 := fun t => if \u2016f t\u2016 \u2264 (n : \u211d) then f t else 0",
@@ -14211,7 +14259,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::truncFun_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4782,
+      "line": 4902,
       "name": "truncFun_bdd",
       "kind": "theorem",
       "signature": "theorem truncFun_bdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016truncFun f n t\u2016 \u2264 C",
@@ -14219,7 +14267,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::truncFun_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4790,
+      "line": 4910,
       "name": "truncFun_measurable",
       "kind": "theorem",
       "signature": "theorem truncFun_measurable (f : \u211d \u2192 \u2102) (n : \u2115) (hf : Measurable f) : Measurable (truncFun f n)",
@@ -14227,7 +14275,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::indicatorBdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4800,
+      "line": 4920,
       "name": "indicatorBdd",
       "kind": "def",
       "signature": "def indicatorBdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102 := fun t => if \u2016f t\u2016 \u2264 (n : \u211d) then 1 else 0",
@@ -14235,7 +14283,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::indicatorBdd_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4803,
+      "line": 4923,
       "name": "indicatorBdd_bdd",
       "kind": "theorem",
       "signature": "theorem indicatorBdd_bdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016indicatorBdd f n t\u2016 \u2264 C",
@@ -14243,7 +14291,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::indicatorBdd_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4811,
+      "line": 4931,
       "name": "indicatorBdd_measurable",
       "kind": "theorem",
       "signature": "theorem indicatorBdd_measurable (f : \u211d \u2192 \u2102) (n : \u2115) (hf : Measurable f) : Measurable (indicatorBdd f n)",
@@ -14251,7 +14299,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBounded_proof_irrel": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4855,
+      "line": 4975,
       "name": "integralBounded_proof_irrel",
       "kind": "theorem",
       "signature": "private theorem integralBounded_proof_irrel (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (h\u2081 h\u2082 : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) : integralBounded E f h\u2081 hf_meas = integralBounded E f h\u2082 hf_meas",
@@ -14259,7 +14307,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::truncFun_mul_indicatorBdd_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4867,
+      "line": 4987,
       "name": "truncFun_mul_indicatorBdd_bdd",
       "kind": "theorem",
       "signature": "private theorem truncFun_mul_indicatorBdd_bdd (f : \u211d \u2192 \u2102) (N : \u2115) (n : \u2115) (t : \u211d) : \u2016(truncFun f n * indicatorBdd f N) t\u2016 \u2264 (N : \u211d)",
@@ -14267,7 +14315,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::truncFun_mul_indicatorBdd_bdd'": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4880,
+      "line": 5000,
       "name": "truncFun_mul_indicatorBdd_bdd'",
       "kind": "theorem",
       "signature": "private theorem truncFun_mul_indicatorBdd_bdd' (f : \u211d \u2192 \u2102) (N : \u2115) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(truncFun f n * indicatorBdd f N) t\u2016 \u2264 C",
@@ -14275,7 +14323,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBounded_indicatorBdd_in_domain": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4890,
+      "line": 5010,
       "name": "integralBounded_indicatorBdd_in_domain",
       "kind": "theorem",
       "signature": "private theorem integralBounded_indicatorBdd_in_domain (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_meas : Measurable f) (N : \u2115) (x : H) : (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x \u2208 (integralDomain E f hf_meas : Set H)",
@@ -14283,7 +14331,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::stepApprox_indicatorBdd_eq_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4934,
+      "line": 5054,
       "name": "stepApprox_indicatorBdd_eq_one",
       "kind": "theorem",
       "signature": "private theorem stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (m : \u2115) (N : \u2115) (hN : \u2200 k \u2208 Finset.range (2 * m * 2 ^ m), let ik",
@@ -14291,7 +14339,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::exists_stepApprox_indicatorBdd_eq_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4961,
+      "line": 5081,
       "name": "exists_stepApprox_indicatorBdd_eq_one",
       "kind": "theorem",
       "signature": "private theorem exists_stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (m : \u2115) : \u2203 N\u2080 : \u2115, \u2200 N : \u2115, N\u2080 \u2264 N \u2192 stepApprox E (indicatorBdd f N) m = stepApprox E (fun _ => (1 : \u2102)) m",
@@ -14299,7 +14347,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBounded_indicatorBdd_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5091,
+      "line": 5211,
       "name": "integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "signature": "theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_meas : Measurable f) (x : H) : Filter.Tendsto (fun N : \u2115 => (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x) Filter.atTop (nhds x)",
@@ -14307,7 +14355,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::dpvm": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5148,
+      "line": 5268,
       "name": "dpvm",
       "kind": "def",
       "signature": "noncomputable def dpvm (\u03b8 : \u211d) : ProjectionValuedMeasure \u2102 where proj S",
@@ -14315,7 +14363,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::dpvm_id_of_mem": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5195,
+      "line": 5315,
       "name": "dpvm_id_of_mem",
       "kind": "lemma",
       "signature": "lemma dpvm_id_of_mem {\u03b8 : \u211d} {S : Set \u211d} (h : \u03b8 \u2208 S) (x : \u2102) : ((dpvm \u03b8).proj S).toClm x = x",
@@ -14323,7 +14371,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::dpvm_zero_of_notMem": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5199,
+      "line": 5319,
       "name": "dpvm_zero_of_notMem",
       "kind": "lemma",
       "signature": "lemma dpvm_zero_of_notMem {\u03b8 : \u211d} {S : Set \u211d} (h : \u03b8 \u2209 S) (x : \u2102) : ((dpvm \u03b8).proj S).toClm x = 0",
@@ -14331,7 +14379,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::bad": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5205,
+      "line": 5325,
       "name": "bad",
       "kind": "def",
       "signature": "def bad : \u211d \u2192 \u2102 := fun t => (((|t - 1 / 3|)\u207b\u00b9 : \u211d) : \u2102) lemma bad_meas : Measurable bad",
@@ -14339,7 +14387,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::bad_meas": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5207,
+      "line": 5327,
       "name": "bad_meas",
       "kind": "lemma",
       "signature": "lemma bad_meas : Measurable bad := by unfold bad; fun_prop lemma bad_at_third : bad (1 / 3) = 0",
@@ -14347,7 +14395,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::bad_at_third": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5209,
+      "line": 5329,
       "name": "bad_at_third",
       "kind": "lemma",
       "signature": "lemma bad_at_third : bad (1 / 3) = 0 := by unfold bad; norm_num lemma norm_bad (t : \u211d) : \u2016bad t\u2016 = (|t - 1 / 3|)\u207b\u00b9",
@@ -14355,7 +14403,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::norm_bad": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5211,
+      "line": 5331,
       "name": "norm_bad",
       "kind": "lemma",
       "signature": "lemma norm_bad (t : \u211d) : \u2016bad t\u2016 = (|t - 1 / 3|)\u207b\u00b9 := by unfold bad rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by positivity)] /",
@@ -14363,7 +14411,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::borel_reading_gives_id": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5217,
+      "line": 5337,
       "name": "borel_reading_gives_id",
       "kind": "lemma",
       "signature": "lemma borel_reading_gives_id (N : \u2115) (x : \u2102) : ((dpvm (1 / 3)).proj {t : \u211d | \u2016bad t\u2016 \u2264 (N : \u211d)}).toClm x = x",
@@ -14371,7 +14419,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::not_dyadic": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5225,
+      "line": 5345,
       "name": "not_dyadic",
       "kind": "lemma",
       "signature": "lemma not_dyadic (n : \u2115) (m : \u2124) : ((m : \u211d) / ((2 ^ n : \u2115) : \u211d)) \u2260 1 / 3 := by intro h have hpos : (0 : \u211d) < ((2 ^ n : \u2115) : \u211d)",
@@ -14379,7 +14427,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::step_collapses": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5237,
+      "line": 5357,
       "name": "step_collapses",
       "kind": "lemma",
       "signature": "lemma step_collapses (N n : \u2115) (hn : (N : \u211d) \u2264 2 ^ n) : stepApprox (dpvm (1 / 3)) (indicatorBdd bad N) n = 0",
@@ -14387,7 +14435,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::step_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5279,
+      "line": 5399,
       "name": "step_tendsto",
       "kind": "lemma",
       "signature": "lemma step_tendsto (N : \u2115) (y : \u2102) : Tendsto (fun n => (stepApprox (dpvm (1 / 3)) (indicatorBdd bad N) n) y) atTop (nhds 0)",
@@ -14395,7 +14443,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::control_const_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5292,
+      "line": 5412,
       "name": "control_const_one",
       "kind": "lemma",
       "signature": "lemma control_const_one : (stepApprox (dpvm (1 / 3)) (fun _ => (1 : \u2102)) 1) (1 : \u2102) = (1 : \u2102)",
@@ -14403,7 +14451,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::control_bad_nonzero": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5301,
+      "line": 5421,
       "name": "control_bad_nonzero",
       "kind": "lemma",
       "signature": "lemma control_bad_nonzero : (stepApprox (dpvm (1 / 3)) (indicatorBdd bad 12) 2) (1 : \u2102) = (1 : \u2102)",
@@ -14411,7 +14459,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::dyadic_reading_refuted": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5313,
+      "line": 5433,
       "name": "dyadic_reading_refuted",
       "kind": "theorem",
       "signature": "theorem dyadic_reading_refuted (Ib : ProjectionValuedMeasure \u2102 \u2192 (\u211d \u2192 \u2102) \u2192 (\u2102 \u2192L[\u2102] \u2102)) (hIb : \u2200 (E : ProjectionValuedMeasure \u2102) (f : \u211d \u2192 \u2102) (l : \u2102), Tendsto (fun n => (stepApprox E f n) (1 : \u2102)) atTop (nhds l) \u2192 (Ib E f) 1 = l) (h : \u2200 (E : ProjectionValuedMeasure \u2102) (f : \u211d \u2192 \u2102), Measurable f \u2192 Tendsto (fun N : \u2115 => (Ib E (indicatorBdd f N)) 1) atTop (nhds 1)) : False",
@@ -14419,7 +14467,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::IbW": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5327,
+      "line": 5447,
       "name": "IbW",
       "kind": "def",
       "signature": "noncomputable def IbW (E : ProjectionValuedMeasure \u2102) (f : \u211d \u2192 \u2102) : \u2102 \u2192L[\u2102] \u2102 := (limUnder atTop (fun n => (stepApprox E f n) (1 : \u2102))) \u2022 ContinuousLinearMap.id \u2102 \u2102",
@@ -14427,7 +14475,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::IbW_spec": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5330,
+      "line": 5450,
       "name": "IbW_spec",
       "kind": "lemma",
       "signature": "lemma IbW_spec (E : ProjectionValuedMeasure \u2102) (f : \u211d \u2192 \u2102) (l : \u2102) (hl : Tendsto (fun n => (stepApprox E f n) (1 : \u2102)) atTop (nhds l)) : (IbW E f) 1 = l",
@@ -14435,7 +14483,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBounded_bad_eq_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5338,
+      "line": 5458,
       "name": "integralBounded_bad_eq_zero",
       "kind": "lemma",
       "signature": "lemma integralBounded_bad_eq_zero (N : \u2115) : (integralBounded (dpvm (1 / 3)) (indicatorBdd bad N) (indicatorBdd_bdd bad N) (indicatorBdd_measurable bad N bad_meas)) (1 : \u2102) = 0",
@@ -14443,7 +14491,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralBounded_indicatorBdd_tendsto_axiom_yields_false": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5364,
+      "line": 5484,
       "name": "integralBounded_indicatorBdd_tendsto_axiom_yields_false",
       "kind": "theorem",
       "signature": "theorem integralBounded_indicatorBdd_tendsto_axiom_yields_false (h : \u2200 (E : ProjectionValuedMeasure \u2102) (f : \u211d \u2192 \u2102) (hf_meas : Measurable f) (x : \u2102), Filter.Tendsto (fun N : \u2115 => (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x) Filter.atTop (nhds x)) : False",
@@ -14451,7 +14499,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralDomain_dense": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5395,
+      "line": 5515,
       "name": "integralDomain_dense",
       "kind": "theorem",
       "signature": "private theorem integralDomain_dense (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_meas : Measurable f) : Dense ((integralDomain E f hf_meas : Submodule \u2102 H) : Set H)",
@@ -14459,7 +14507,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::conj_truncFun_mul_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5418,
+      "line": 5538,
       "name": "conj_truncFun_mul_eq",
       "kind": "theorem",
       "signature": "private theorem conj_truncFun_mul_eq (f : \u211d \u2192 \u2102) (n m : \u2115) (hnm : n \u2264 m) (t : \u211d) : starRingEnd \u2102 (truncFun f n t) * truncFun f m t = starRingEnd \u2102 (truncFun f n t) * truncFun f n t",
@@ -14467,7 +14515,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::inner_truncIntegrals_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5443,
+      "line": 5563,
       "name": "inner_truncIntegrals_eq",
       "kind": "theorem",
       "signature": "private theorem inner_truncIntegrals_eq (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) {hf_meas : Measurable f} (x : H) (n m : \u2115) (hnm : n \u2264 m) : @inner \u2102 H _ ((integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x) ((integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x) = (\u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x\u2016 : \u2102) * \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (tru",
@@ -14475,7 +14523,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::norm_sq_truncIntegral_diff": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5498,
+      "line": 5618,
       "name": "norm_sq_truncIntegral_diff",
       "kind": "theorem",
       "signature": "private theorem norm_sq_truncIntegral_diff (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) {hf_meas : Measurable f} (x : H) (n m : \u2115) (hnm : n \u2264 m) : \u2016(integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x - (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x\u2016 ^ 2 = \u2016(integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x\u2016 ^ 2 - \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_me",
@@ -14483,7 +14531,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::cauchySeq_truncIntegrals": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5524,
+      "line": 5644,
       "name": "cauchySeq_truncIntegrals",
       "kind": "theorem",
       "signature": "private theorem cauchySeq_truncIntegrals (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) {hf_meas : Measurable f} (x : H) (hx : x \u2208 (integralDomain E f hf_meas : Set H)) : CauchySeq (fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x)",
@@ -14491,7 +14539,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralUnbounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5648,
+      "line": 5768,
       "name": "integralUnbounded",
       "kind": "def",
       "signature": "noncomputable def integralUnbounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_meas : Measurable f) : UnboundedOperator H where domain",
@@ -14499,7 +14547,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::mem_integralUnbounded_domain_iff": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5660,
+      "line": 5780,
       "name": "mem_integralUnbounded_domain_iff",
       "kind": "theorem",
       "signature": "theorem mem_integralUnbounded_domain_iff (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_meas : Measurable f) (x : H) : x \u2208 (integralUnbounded E f hf_meas).domain \u2194 BddAbove (Set.range (fun n : \u2115 => \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x\u2016))",
@@ -14507,7 +14555,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::integralUnbounded_apply_eq_of_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5672,
+      "line": 5792,
       "name": "integralUnbounded_apply_eq_of_tendsto",
       "kind": "theorem",
       "signature": "theorem integralUnbounded_apply_eq_of_tendsto (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_meas : Measurable f) (x : H) (hx : x \u2208 (integralUnbounded E f hf_meas).domain) {l : H} (hl : Filter.Tendsto (fun n : \u2115 => (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x) Filter.atTop (nhds l)) : (integralUnbounded E f hf_meas).toFun \u27e8x, hx\u27e9 = l",
@@ -14515,7 +14563,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::ProjectionValuedMeasure4": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5691,
+      "line": 5811,
       "name": "ProjectionValuedMeasure4",
       "kind": "structure",
       "signature": "structure ProjectionValuedMeasure4 (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where proj : Set (Fin 4 \u2192 \u211d) \u2192 OrthogonalProjection H proj_empty : proj \u2205 = OrthogonalProjection.zero proj_univ : proj Set.univ = OrthogonalProjection.id proj_inter : \u2200 (S T : Set (Fin 4 \u2192 \u211d)), (proj (S \u2229 T)).toClm = (proj S).toClm.comp (proj T).toClm proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set (Fin 4 \u2192 \u211d)), Pairwise (Disjoint on f) \u2192 \u2200 (x : H), Filter.Tendsto (fun n => Finset.sum (Finset.ra",
@@ -14523,7 +14571,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::ProjectionValuedMeasure4.marginalPVM": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5711,
+      "line": 5831,
       "name": "ProjectionValuedMeasure4.marginalPVM",
       "kind": "def",
       "signature": "noncomputable def ProjectionValuedMeasure4.marginalPVM {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (E4 : ProjectionValuedMeasure4 H) (\u03bc : Fin 4) : ProjectionValuedMeasure H where proj S",
@@ -27553,6 +27601,862 @@
       "signature": "theorem lloyd_2000_ultimate_laptop_synthesis : liter_laptop.ops_per_second_ceiling = black_hole_computer.ops_per_second_ceiling \u2227 black_hole_computer.bit_capacity_ceiling < liter_laptop.bit_capacity_ceiling \u2227 (0 : \u211a) < liter_laptop.ops_per_second_ceiling \u2227 lloyd_rational_ceiling < 1",
       "hash": "0211a1f5bc85daa5"
     },
+    "PhysProof/Foundations/Interpretability/ClockRepresentation.lean::clock_hom": {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "line": 190,
+      "name": "clock_hom",
+      "kind": "theorem",
+      "signature": "theorem clock_hom (n : \u2115) [NeZero n] (a b : ZMod n) : ZMod.toCircle (a + b) = ZMod.toCircle a * ZMod.toCircle b",
+      "hash": "84f9f78d3b3149b0"
+    },
+    "PhysProof/Foundations/Interpretability/ClockRepresentation.lean::clock_faithful": {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "line": 198,
+      "name": "clock_faithful",
+      "kind": "theorem",
+      "signature": "theorem clock_faithful (n : \u2115) [NeZero n] : Function.Injective (ZMod.toCircle : ZMod n \u2192 Circle)",
+      "hash": "6d7eefaf56c91d20"
+    },
+    "PhysProof/Foundations/Interpretability/ClockRepresentation.lean::clock_zero": {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "line": 204,
+      "name": "clock_zero",
+      "kind": "theorem",
+      "signature": "theorem clock_zero (n : \u2115) [NeZero n] : ZMod.toCircle (0 : ZMod n) = 1 := AddChar.map_zero_eq_one _ /-! ## The readout: the logit is a cosine of a phase difference -/ /",
+      "hash": "12211e3f8873d86f"
+    },
+    "PhysProof/Foundations/Interpretability/ClockRepresentation.lean::clock_readout_identity": {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "line": 216,
+      "name": "clock_readout_identity",
+      "kind": "theorem",
+      "signature": "theorem clock_readout_identity (w a b c : \u211d) : Real.cos (w * (a + b - c)) = (Real.cos (w * a) * Real.cos (w * b) - Real.sin (w * a) * Real.sin (w * b)) * Real.cos (w * c) + (Real.cos (w * a) * Real.sin (w * b) + Real.sin (w * a) * Real.cos (w * b)) * Real.sin (w * c)",
+      "hash": "222bad1bb190feb5"
+    },
+    "PhysProof/Foundations/Interpretability/ClockRepresentation.lean::clock_readout_le_one": {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "line": 231,
+      "name": "clock_readout_le_one",
+      "kind": "theorem",
+      "signature": "theorem clock_readout_le_one (w a b : \u211d) : (\u2200 c : \u211d, Real.cos (w * (a + b - c)) \u2264 1) \u2227 Real.cos (w * (a + b - (a + b))) = 1",
+      "hash": "6e424d48b3b8665d"
+    },
+    "PhysProof/Foundations/Interpretability/ClockRepresentation.lean::circles_forget_magnitude_general": {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "line": 244,
+      "name": "circles_forget_magnitude_general",
+      "kind": "theorem",
+      "signature": "theorem circles_forget_magnitude_general {m : \u2115} (T : Fin m \u2192 \u2115) (i : Fin m) : ((\u220f j, T j : \u2115) : ZMod (T i)) = 0",
+      "hash": "d8285076a32df68e"
+    },
+    "PhysProof/Foundations/Interpretability/ClockRepresentation.lean::circles_forget_magnitude": {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "line": 252,
+      "name": "circles_forget_magnitude",
+      "kind": "theorem",
+      "signature": "theorem circles_forget_magnitude (a b : \u2115) : ((a * b : \u2115) : ZMod a) = 0 \u2227 ((a * b : \u2115) : ZMod b) = 0",
+      "hash": "0b9ac346878bdfb5"
+    },
+    "PhysProof/Foundations/Interpretability/ClockRepresentation.lean::torus_not_injective": {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "line": 261,
+      "name": "torus_not_injective",
+      "kind": "theorem",
+      "signature": "theorem torus_not_injective {m : \u2115} (T : Fin m \u2192 \u2115) (hT : \u2200 i, 0 < T i) : \u00ac Function.Injective (fun k : \u2115 => fun i : Fin m => ((k : \u2115) : ZMod (T i)))",
+      "hash": "1484f53c40dbca40"
+    },
+    "PhysProof/Foundations/Interpretability/ClockRepresentation.lean::helix": {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "line": 274,
+      "name": "helix",
+      "kind": "def",
+      "signature": "noncomputable def helix {m : \u2115} (T : Fin m \u2192 \u2115) (k : \u2115) : \u211d \u00d7 (Fin m \u2192 \u211d \u00d7 \u211d) := ((k : \u211d), fun i => (Real.cos (2 * Real.pi * k / T i), Real.sin (2 * Real.pi * k / T i))) /",
+      "hash": "75e49cf8302da2b8"
+    },
+    "PhysProof/Foundations/Interpretability/ClockRepresentation.lean::helix_injective": {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "line": 282,
+      "name": "helix_injective",
+      "kind": "theorem",
+      "signature": "theorem helix_injective {m : \u2115} (T : Fin m \u2192 \u2115) : Function.Injective (helix T) := by intro k\u2081 k\u2082 h have h1 : ((k\u2081 : \u2115) : \u211d) = (k\u2082 : \u2115)",
+      "hash": "302b5387af70b80f"
+    },
+    "PhysProof/Foundations/Interpretability/ClockRepresentation.lean::helix_circle_periodic": {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "line": 291,
+      "name": "helix_circle_periodic",
+      "kind": "theorem",
+      "signature": "theorem helix_circle_periodic {m : \u2115} (T : Fin m \u2192 \u2115) (i : Fin m) (hT : T i \u2260 0) (k : \u2115) : (helix T (k + T i)).2 i = (helix T k).2 i",
+      "hash": "cdd15b93043dac6c"
+    },
+    "PhysProof/Foundations/Interpretability/ClockRepresentation.lean::linearEmbedding": {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "line": 304,
+      "name": "linearEmbedding",
+      "kind": "def",
+      "signature": "def linearEmbedding {E : Type*} [AddCommGroup E] [Module \u211d E] (a b : E) (k : \u2115) : E := a + (k : \u211d) \u2022 b /",
+      "hash": "18b36fd6ce987b9a"
+    },
+    "PhysProof/Foundations/Interpretability/ClockRepresentation.lean::parallelogram_iff": {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "line": 315,
+      "name": "parallelogram_iff",
+      "kind": "theorem",
+      "signature": "theorem parallelogram_iff {E : Type*} [AddCommGroup E] [Module \u211d E] (a b : E) (hb : b \u2260 0) (i j m n : \u2115) : linearEmbedding a b i + linearEmbedding a b j = linearEmbedding a b m + linearEmbedding a b n \u2194 i + j = m + n",
+      "hash": "274bdee3469409b0"
+    },
+    "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean::schwarzschildTR": {
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 195,
+      "name": "schwarzschildTR",
+      "kind": "def",
+      "signature": "noncomputable def schwarzschildTR (M r : \u211d) : Matrix (Fin 2) (Fin 2) \u211d := !![-(1 - 2 * M / r), 0; 0, 1/(1 - 2 * M / r)] /",
+      "hash": "78d3b948be1f12de"
+    },
+    "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean::gpTR": {
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 205,
+      "name": "gpTR",
+      "kind": "def",
+      "signature": "noncomputable def gpTR (M r : \u211d) : Matrix (Fin 2) (Fin 2) \u211d := !![-(1 - 2 * M / r), Real.sqrt (2 * M / r); Real.sqrt (2 * M / r), 1] /",
+      "hash": "bc076e99ccd2be40"
+    },
+    "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean::gpJacobian": {
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 213,
+      "name": "gpJacobian",
+      "kind": "def",
+      "signature": "noncomputable def gpJacobian (M r : \u211d) : Matrix (Fin 2) (Fin 2) \u211d := !![1, -(Real.sqrt (2 * M / r) / (1 - 2 * M / r)); 0, 1] /-! ## The pullback identity -/ /",
+      "hash": "d3fc7c287cbeb3b6"
+    },
+    "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean::gp_pullback": {
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 228,
+      "name": "gp_pullback",
+      "kind": "theorem",
+      "signature": "theorem gp_pullback (M r : \u211d) (hM : 0 < M) (hr : 2 * M < r) : (gpJacobian M r)\u1d40 * schwarzschildTR M r * gpJacobian M r = gpTR M r",
+      "hash": "28b4b87de23be77b"
+    },
+    "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean::gp_slice_flat": {
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 266,
+      "name": "gp_slice_flat",
+      "kind": "theorem",
+      "signature": "theorem gp_slice_flat (M r : \u211d) : gpTR M r 1 1 = 1 := by simp [gpTR] /",
+      "hash": "8ed20b39e7092666"
+    },
+    "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean::gp_regular_at_horizon": {
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 273,
+      "name": "gp_regular_at_horizon",
+      "kind": "theorem",
+      "signature": "theorem gp_regular_at_horizon (M : \u211d) (hM : 0 < M) : gpTR M (2 * M) = !![0, 1; 1, 1] := by have h : 2 * M / (2 * M) = 1",
+      "hash": "f0bdf46c40eeb037"
+    },
+    "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean::schwarzschild_rr_entry": {
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 282,
+      "name": "schwarzschild_rr_entry",
+      "kind": "theorem",
+      "signature": "theorem schwarzschild_rr_entry (M r : \u211d) : schwarzschildTR M r 1 1 = 1/(1 - 2 * M / r)",
+      "hash": "691b331215460c79"
+    },
+    "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean::schwarzschild_rr_unbounded_near_horizon": {
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 295,
+      "name": "schwarzschild_rr_unbounded_near_horizon",
+      "kind": "theorem",
+      "signature": "theorem schwarzschild_rr_unbounded_near_horizon (M : \u211d) (hM : 0 < M) (B : \u211d) : \u2203 r, 2 * M < r \u2227 B < schwarzschildTR M r 1 1",
+      "hash": "1f4ada7370c98545"
+    },
+    "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean::gpJacobian_det": {
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 322,
+      "name": "gpJacobian_det",
+      "kind": "theorem",
+      "signature": "theorem gpJacobian_det (M r : \u211d) : (gpJacobian M r).det = 1 := by rw [gpJacobian, Matrix.det_fin_two_of]; ring /",
+      "hash": "046c555a71990756"
+    },
+    "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean::gpTR_det": {
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 329,
+      "name": "gpTR_det",
+      "kind": "theorem",
+      "signature": "theorem gpTR_det (M r : \u211d) (h : 0 \u2264 2 * M / r) : (gpTR M r).det = -1 := by rw [gpTR, Matrix.det_fin_two_of] have h\u03b2 : Real.sqrt (2 * M / r) * Real.sqrt (2 * M / r) = 2 * M / r",
+      "hash": "edb974c1bcfed619"
+    },
+    "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean::schwarzschildTR_det": {
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 338,
+      "name": "schwarzschildTR_det",
+      "kind": "theorem",
+      "signature": "theorem schwarzschildTR_det (M r : \u211d) (h : 1 - 2 * M / r \u2260 0) : (schwarzschildTR M r).det = -1",
+      "hash": "49f81a605b2dc263"
+    },
+    "PhysProof/Foundations/Interpretability/ModularitySignature.lean::separable_necessary": {
+      "file": "PhysProof/Foundations/Interpretability/ModularitySignature.lean",
+      "line": 172,
+      "name": "separable_necessary",
+      "kind": "theorem",
+      "signature": "theorem separable_necessary (F : \u211d \u2192 \u211d) (hF : Differentiable \u211d F) (p : \u211d \u00d7 \u211d) : fderiv \u211d (fun q : \u211d \u00d7 \u211d => F (q.1 + q.2)) p (1, -1) = 0",
+      "hash": "0e382a1f9a1c339c"
+    },
+    "PhysProof/Foundations/Interpretability/ModularitySignature.lean::separable_slice": {
+      "file": "PhysProof/Foundations/Interpretability/ModularitySignature.lean",
+      "line": 191,
+      "name": "separable_slice",
+      "kind": "theorem",
+      "signature": "theorem separable_slice (f : \u211d \u00d7 \u211d \u2192 \u211d) (hf : Differentiable \u211d f) (h : \u2200 p, fderiv \u211d f p (1, -1) = 0) (x y : \u211d) : f (x, y) = f (x + y, 0)",
+      "hash": "0282bdf3354282c8"
+    },
+    "PhysProof/Foundations/Interpretability/ModularitySignature.lean::separable_sufficient": {
+      "file": "PhysProof/Foundations/Interpretability/ModularitySignature.lean",
+      "line": 214,
+      "name": "separable_sufficient",
+      "kind": "theorem",
+      "signature": "theorem separable_sufficient (f : \u211d \u00d7 \u211d \u2192 \u211d) (hf : Differentiable \u211d f) (h : \u2200 p, fderiv \u211d f p (1, -1) = 0) : \u2203 F : \u211d \u2192 \u211d, \u2200 x y, f (x, y) = F (x + y)",
+      "hash": "57357b641e893c1e"
+    },
+    "PhysProof/Foundations/Interpretability/ModularitySignature.lean::separable_iff": {
+      "file": "PhysProof/Foundations/Interpretability/ModularitySignature.lean",
+      "line": 224,
+      "name": "separable_iff",
+      "kind": "theorem",
+      "signature": "theorem separable_iff (f : \u211d \u00d7 \u211d \u2192 \u211d) (hf : Differentiable \u211d f) : (\u2200 p, fderiv \u211d f p (1, -1) = 0) \u2194 \u2203 F : \u211d \u2192 \u211d, Differentiable \u211d F \u2227 \u2200 x y, f (x, y) = F (x + y)",
+      "hash": "cce19a9cd2073d8b"
+    },
+    "PhysProof/Foundations/Interpretability/ModularitySignature.lean::difference_symmetry_necessary": {
+      "file": "PhysProof/Foundations/Interpretability/ModularitySignature.lean",
+      "line": 242,
+      "name": "difference_symmetry_necessary",
+      "kind": "theorem",
+      "signature": "theorem difference_symmetry_necessary (F : \u211d \u2192 \u211d) (hF : Differentiable \u211d F) (p : \u211d \u00d7 \u211d) : fderiv \u211d (fun q : \u211d \u00d7 \u211d => F (q.1 - q.2)) p (1, 1) = 0",
+      "hash": "dd8813a2ef20b321"
+    },
+    "PhysProof/Foundations/Interpretability/ModularitySignature.lean::compositional_gradient_parallel": {
+      "file": "PhysProof/Foundations/Interpretability/ModularitySignature.lean",
+      "line": 263,
+      "name": "compositional_gradient_parallel",
+      "kind": "theorem",
+      "signature": "theorem compositional_gradient_parallel {E : Type*} [NormedAddCommGroup E] [NormedSpace \u211d E] (g : \u211d \u2192 \u211d) (h : E \u2192 \u211d) (hg : Differentiable \u211d g) (hh : Differentiable \u211d h) (p v : E) : fderiv \u211d (fun x => g (h x)) p v = deriv g (h p) * fderiv \u211d h p v",
+      "hash": "65f8a45ff742d097"
+    },
+    "PhysProof/Foundations/Interpretability/ModularitySignature.lean::compositional_fderiv_eq_smul": {
+      "file": "PhysProof/Foundations/Interpretability/ModularitySignature.lean",
+      "line": 278,
+      "name": "compositional_fderiv_eq_smul",
+      "kind": "theorem",
+      "signature": "theorem compositional_fderiv_eq_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace \u211d E] (g : \u211d \u2192 \u211d) (h : E \u2192 \u211d) (hg : Differentiable \u211d g) (hh : Differentiable \u211d h) (p : E) : fderiv \u211d (fun x => g (h x)) p = deriv g (h p) \u2022 fderiv \u211d h p",
+      "hash": "ba73d236eea83068"
+    },
+    "PhysProof/Foundations/Interpretability/ModularitySignature.lean::generalized_symmetry_gradient_parallel": {
+      "file": "PhysProof/Foundations/Interpretability/ModularitySignature.lean",
+      "line": 291,
+      "name": "generalized_symmetry_gradient_parallel",
+      "kind": "theorem",
+      "signature": "theorem generalized_symmetry_gradient_parallel {E : Type*} [NormedAddCommGroup E] [NormedSpace \u211d E] (g : \u211d \u00d7 \u211d \u2192 \u211d) (h : E \u2192 \u211d) (hg : Differentiable \u211d g) (hh : Differentiable \u211d h) (z : \u211d) (p v : E) : fderiv \u211d (fun x => g (h x, z)) p v = deriv (fun s => g (s, z)) (h p) * fderiv \u211d h p v",
+      "hash": "bcaca28852c63440"
+    },
+    "PhysProof/Foundations/Interpretability/ModularitySignature.lean::multiplicative_separable_necessary": {
+      "file": "PhysProof/Foundations/Interpretability/ModularitySignature.lean",
+      "line": 306,
+      "name": "multiplicative_separable_necessary",
+      "kind": "theorem",
+      "signature": "theorem multiplicative_separable_necessary (F : \u211d \u2192 \u211d) (hF : Differentiable \u211d F) (p : \u211d \u00d7 \u211d) : fderiv \u211d (fun q : \u211d \u00d7 \u211d => F (q.1 * q.2)) p (p.1, -p.2) = 0",
+      "hash": "bbe169d433a53405"
+    },
+    "PhysProof/Foundations/Interpretability/ModularitySignature.lean::multiplicative_separable_sufficient": {
+      "file": "PhysProof/Foundations/Interpretability/ModularitySignature.lean",
+      "line": 331,
+      "name": "multiplicative_separable_sufficient",
+      "kind": "theorem",
+      "signature": "theorem multiplicative_separable_sufficient (f : \u211d \u00d7 \u211d \u2192 \u211d) (hf : Differentiable \u211d f) (h : \u2200 p : \u211d \u00d7 \u211d, fderiv \u211d f p (p.1, -p.2) = 0) : \u2203 F : \u211d \u2192 \u211d, \u2200 x y : \u211d, 0 < x \u2192 0 < y \u2192 f (x, y) = F (x * y)",
+      "hash": "4576df4c06263b4b"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::mdl": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 180,
+      "name": "mdl",
+      "kind": "def",
+      "signature": "def mdl (q : \u211d \u00d7 \u211d) : \u211d := q.1 + q.2 /",
+      "hash": "e89d0e24898832ae"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::mdl_strictMono": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 185,
+      "name": "mdl_strictMono",
+      "kind": "theorem",
+      "signature": "theorem mdl_strictMono : StrictMono mdl := by intro x y h dsimp only [mdl] rcases Prod.lt_iff.mp h with \u27e8h1, h2\u27e9 | \u27e8h1, h2\u27e9 \u00b7 exact add_lt_add_of_lt_of_le h1 h2 \u00b7 exact add_lt_add_of_le_of_lt h1 h2 /",
+      "hash": "5bdc96252a7c1038"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::minimalFor_mdl_minimal": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 195,
+      "name": "minimalFor_mdl_minimal",
+      "kind": "theorem",
+      "signature": "theorem minimalFor_mdl_minimal (P : \u211d \u00d7 \u211d \u2192 Prop) (x : \u211d \u00d7 \u211d) (h : MinimalFor P mdl x) : Minimal P x",
+      "hash": "dea1a983c8663dbe"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::mdl_minimizer_pareto": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 204,
+      "name": "mdl_minimizer_pareto",
+      "kind": "theorem",
+      "signature": "theorem mdl_minimizer_pareto (S : Set (\u211d \u00d7 \u211d)) (x : \u211d \u00d7 \u211d) (h : MinimalFor (\u00b7 \u2208 S) mdl x) : Minimal (\u00b7 \u2208 S) x",
+      "hash": "dc919848b4b392dd"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::mdl_minimizer_exists": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 211,
+      "name": "mdl_minimizer_exists",
+      "kind": "theorem",
+      "signature": "theorem mdl_minimizer_exists (s : Finset (\u211d \u00d7 \u211d)) (hs : s.Nonempty) : \u2203 x, MinimalFor (\u00b7 \u2208 s) mdl x",
+      "hash": "5e6db9f9c9ba7c0b"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::pareto_point_exists": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 218,
+      "name": "pareto_point_exists",
+      "kind": "theorem",
+      "signature": "theorem pareto_point_exists (s : Finset (\u211d \u00d7 \u211d)) (hs : s.Nonempty) : \u2203 x, Minimal (\u00b7 \u2208 s) x",
+      "hash": "f610d76f512ca281"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::weighted_mdl_minimizer_pareto": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 227,
+      "name": "weighted_mdl_minimizer_pareto",
+      "kind": "theorem",
+      "signature": "theorem weighted_mdl_minimizer_pareto (lam : \u211d) (hl : 0 < lam) (S : Set (\u211d \u00d7 \u211d)) (x : \u211d \u00d7 \u211d) (h : MinimalFor (\u00b7 \u2208 S) (fun q => lam * q.1 + q.2) x) : Minimal (\u00b7 \u2208 S) x",
+      "hash": "79e76584f4dcda5f"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::IsScalarizationMinimizer": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 241,
+      "name": "IsScalarizationMinimizer",
+      "kind": "def",
+      "signature": "def IsScalarizationMinimizer (S : Set (\u211d \u00d7 \u211d)) (x : \u211d \u00d7 \u211d) : Prop := \u2203 lam : \u211d, 0 < lam \u2227 MinimalFor (\u00b7 \u2208 S) (fun q => lam * q.1 + q.2) x /",
+      "hash": "182ebd8decb00db2"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::scalarization_minimizer_pareto": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 248,
+      "name": "scalarization_minimizer_pareto",
+      "kind": "theorem",
+      "signature": "theorem scalarization_minimizer_pareto (S : Set (\u211d \u00d7 \u211d)) (x : \u211d \u00d7 \u211d) (h : IsScalarizationMinimizer S x) : Minimal (\u00b7 \u2208 S) x",
+      "hash": "d3d70ccf45e794ca"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::mdl_minimizer_isScalarizationMinimizer": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 254,
+      "name": "mdl_minimizer_isScalarizationMinimizer",
+      "kind": "theorem",
+      "signature": "theorem mdl_minimizer_isScalarizationMinimizer (S : Set (\u211d \u00d7 \u211d)) (x : \u211d \u00d7 \u211d) (h : MinimalFor (\u00b7 \u2208 S) mdl x) : IsScalarizationMinimizer S x",
+      "hash": "f1c41424db85b7e2"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::pareto_of_minimal": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 265,
+      "name": "pareto_of_minimal",
+      "kind": "theorem",
+      "signature": "theorem pareto_of_minimal (S : Set (\u211d \u00d7 \u211d)) (x : \u211d \u00d7 \u211d) (h : Minimal (\u00b7 \u2208 S) x) (y : \u211d \u00d7 \u211d) (hy : y \u2208 S) (h1 : y.1 \u2264 x.1) (h2 : y.2 \u2264 x.2) : x.1 \u2264 y.1 \u2227 x.2 \u2264 y.2",
+      "hash": "ae8f6227dc03b870"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::no_strict_dominator": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 272,
+      "name": "no_strict_dominator",
+      "kind": "theorem",
+      "signature": "theorem no_strict_dominator (S : Set (\u211d \u00d7 \u211d)) (x y : \u211d \u00d7 \u211d) (h : Minimal (\u00b7 \u2208 S) x) (hy : y \u2208 S) : \u00ac (y.1 < x.1 \u2227 y.2 \u2264 x.2 \u2228 y.1 \u2264 x.1 \u2227 y.2 < x.2)",
+      "hash": "f1906b9b9eac2a2d"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::dlNat": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 279,
+      "name": "dlNat",
+      "kind": "def",
+      "signature": "noncomputable def dlNat (n : \u2115) : \u211d := Real.logb 2 n /",
+      "hash": "a0f7266330b250b2"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::dlInt": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 282,
+      "name": "dlInt",
+      "kind": "def",
+      "signature": "noncomputable def dlInt (m : \u2124) : \u211d := Real.logb 2 (1 + |(m : \u211d)|) /",
+      "hash": "6d66447143914a0f"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::logPlus": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 286,
+      "name": "logPlus",
+      "kind": "def",
+      "signature": "noncomputable def logPlus (x : \u211d) : \u211d := (1 / 2) * Real.logb 2 (1 + x ^ 2) /",
+      "hash": "1844d3cf59f1c556"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::mdlEpsilon": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 289,
+      "name": "mdlEpsilon",
+      "kind": "def",
+      "signature": "noncomputable def mdlEpsilon : \u211d := (2 : \u211d) ^ (-30 : \u2124) /",
+      "hash": "642bd80307bc1020"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::dlReal": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 293,
+      "name": "dlReal",
+      "kind": "def",
+      "signature": "noncomputable def dlReal (\u03b5 r : \u211d) : \u211d := logPlus (r / \u03b5) /",
+      "hash": "763e5dbb57d5ec88"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::fitDescriptionLength": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 298,
+      "name": "fitDescriptionLength",
+      "kind": "def",
+      "signature": "noncomputable def fitDescriptionLength (complexity \u03b5 : \u211d) (residuals : List \u211d) : \u211d := complexity + (residuals.map (dlReal \u03b5)).sum /",
+      "hash": "f71b8a01334cacfd"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::fitDescriptionLength_eq_mdl": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 304,
+      "name": "fitDescriptionLength_eq_mdl",
+      "kind": "theorem",
+      "signature": "theorem fitDescriptionLength_eq_mdl (complexity \u03b5 : \u211d) (residuals : List \u211d) : fitDescriptionLength complexity \u03b5 residuals = mdl (complexity, (residuals.map (dlReal \u03b5)).sum)",
+      "hash": "61009c18771d7c6b"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::logPlus_nonneg": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 309,
+      "name": "logPlus_nonneg",
+      "kind": "theorem",
+      "signature": "theorem logPlus_nonneg (x : \u211d) : 0 \u2264 logPlus x := by unfold logPlus exact mul_nonneg (by norm_num) (Real.logb_nonneg one_lt_two (by nlinarith [sq_nonneg x])) /",
+      "hash": "ec322a5663d487ed"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::logPlus_zero": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 314,
+      "name": "logPlus_zero",
+      "kind": "theorem",
+      "signature": "theorem logPlus_zero : logPlus 0 = 0 := by simp [logPlus] /",
+      "hash": "b430227785245309"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::logPlus_neg": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 317,
+      "name": "logPlus_neg",
+      "kind": "theorem",
+      "signature": "theorem logPlus_neg (x : \u211d) : logPlus (-x) = logPlus x := by unfold logPlus rw [neg_sq] /",
+      "hash": "38225f4bc60f2b32"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::logPlus_one": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 322,
+      "name": "logPlus_one",
+      "kind": "theorem",
+      "signature": "theorem logPlus_one : logPlus 1 = 1 / 2 := by unfold logPlus rw [one_pow, show (1 : \u211d) + 1 = 2 by norm_num, Real.logb_self_eq_one one_lt_two, mul_one] /",
+      "hash": "b664b2efad201ba9"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::logPlus_monotoneOn": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 327,
+      "name": "logPlus_monotoneOn",
+      "kind": "theorem",
+      "signature": "theorem logPlus_monotoneOn : MonotoneOn logPlus (Set.Ici 0) := by intro a ha b _ hab have ha' : (0 : \u211d) \u2264 a",
+      "hash": "54f5f6e6ab9bd8f0"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::dlReal_nonneg": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 337,
+      "name": "dlReal_nonneg",
+      "kind": "theorem",
+      "signature": "theorem dlReal_nonneg (\u03b5 r : \u211d) : 0 \u2264 dlReal \u03b5 r := logPlus_nonneg _ /",
+      "hash": "d3809d42c8a7726e"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::dlReal_neg": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 340,
+      "name": "dlReal_neg",
+      "kind": "theorem",
+      "signature": "theorem dlReal_neg (\u03b5 r : \u211d) : dlReal \u03b5 (-r) = dlReal \u03b5 r := by unfold dlReal rw [neg_div, logPlus_neg] /",
+      "hash": "8d6d368cc420dec7"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::inaccuracy_nonneg": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 345,
+      "name": "inaccuracy_nonneg",
+      "kind": "theorem",
+      "signature": "theorem inaccuracy_nonneg (\u03b5 : \u211d) : \u2200 residuals : List \u211d, 0 \u2264 (residuals.map (dlReal \u03b5)).sum | [] => by simp | r :: rs => by rw [List.map_cons, List.sum_cons] exact add_nonneg (dlReal_nonneg \u03b5 r) (inaccuracy_nonneg \u03b5 rs) /",
+      "hash": "a14ece5f5db59dcd"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::dlInt_zero": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 352,
+      "name": "dlInt_zero",
+      "kind": "theorem",
+      "signature": "theorem dlInt_zero : dlInt 0 = 0 := by simp [dlInt] /",
+      "hash": "95546b38d09e95b7"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::dlInt_nonneg": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 355,
+      "name": "dlInt_nonneg",
+      "kind": "theorem",
+      "signature": "theorem dlInt_nonneg (m : \u2124) : 0 \u2264 dlInt m := by unfold dlInt exact Real.logb_nonneg one_lt_two (by linarith [abs_nonneg (m : \u211d)]) /",
+      "hash": "bc14ff939e37835d"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::dlInt_neg": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 360,
+      "name": "dlInt_neg",
+      "kind": "theorem",
+      "signature": "theorem dlInt_neg (m : \u2124) : dlInt (-m) = dlInt m := by simp [dlInt] /",
+      "hash": "f3c113214b5ec5a2"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::dlNat_one": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 363,
+      "name": "dlNat_one",
+      "kind": "theorem",
+      "signature": "theorem dlNat_one : dlNat 1 = 0 := by simp [dlNat] /",
+      "hash": "6cd420960cfea275"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::dlNat_two": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 366,
+      "name": "dlNat_two",
+      "kind": "theorem",
+      "signature": "theorem dlNat_two : dlNat 2 = 1 := by unfold dlNat rw [Nat.cast_ofNat] exact Real.logb_self_eq_one one_lt_two /",
+      "hash": "de1ed6a1c9472b26"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::mdlEpsilon_pos": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 372,
+      "name": "mdlEpsilon_pos",
+      "kind": "theorem",
+      "signature": "theorem mdlEpsilon_pos : 0 < mdlEpsilon := by unfold mdlEpsilon positivity /-! ## The slide at 35:00 -/ /",
+      "hash": "6c2c6f86db403413"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::kineticEnergyFrontier": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 392,
+      "name": "kineticEnergyFrontier",
+      "kind": "def",
+      "signature": "noncomputable def kineticEnergyFrontier : Finset (\u211d \u00d7 \u211d) := {(0, 30), (15, 22), (27, 43 / 2), (27, 0)} /",
+      "hash": "07ff67ffa7747f6d"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::kineticEnergyFrontier_mdl_minimizer": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 398,
+      "name": "kineticEnergyFrontier_mdl_minimizer",
+      "kind": "theorem",
+      "signature": "theorem kineticEnergyFrontier_mdl_minimizer : MinimalFor (\u00b7 \u2208 kineticEnergyFrontier) mdl (27, 0)",
+      "hash": "77893970ea9aae80"
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean::kineticEnergyFrontier_classical_pareto": {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "line": 407,
+      "name": "kineticEnergyFrontier_classical_pareto",
+      "kind": "theorem",
+      "signature": "theorem kineticEnergyFrontier_classical_pareto : Minimal (\u00b7 \u2208 kineticEnergyFrontier) (15, 22)",
+      "hash": "536a7f969f3389e4"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::identification_lower_bound": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 187,
+      "name": "identification_lower_bound",
+      "kind": "theorem",
+      "signature": "theorem identification_lower_bound {H : Type} [Fintype H] (k : \u2115) (learn : (Fin k \u2192 Bool) \u2192 H) (hs : Function.Surjective learn) : Fintype.card H \u2264 2 ^ k",
+      "hash": "20eaef79f9604583"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::identification_bits": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 196,
+      "name": "identification_bits",
+      "kind": "theorem",
+      "signature": "theorem identification_bits {H : Type} [Fintype H] (k : \u2115) (learn : (Fin k \u2192 Bool) \u2192 H) (hs : Function.Surjective learn) : Nat.log 2 (Fintype.card H) \u2264 k",
+      "hash": "77be08b4b2d7d533"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::function_identification_bits": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 206,
+      "name": "function_identification_bits",
+      "kind": "theorem",
+      "signature": "theorem function_identification_bits (n d k : \u2115) (hn : n \u2260 0) (learn : (Fin k \u2192 Bool) \u2192 (Fin d \u2192 Fin n)) (hs : Function.Surjective learn) : d * Nat.log 2 n \u2264 k",
+      "hash": "394ccec4523776b4"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::table_identification_bits": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 222,
+      "name": "table_identification_bits",
+      "kind": "theorem",
+      "signature": "theorem table_identification_bits (n k : \u2115) (hn : n \u2260 0) (learn : (Fin k \u2192 Bool) \u2192 (Fin n \u2192 Fin n \u2192 Fin n)) (hs : Function.Surjective learn) : n * n * Nat.log 2 n \u2264 k",
+      "hash": "895ccfcf88b8effe"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::genericRelationBits": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 237,
+      "name": "genericRelationBits",
+      "kind": "def",
+      "signature": "def genericRelationBits (n : \u2115) : \u2115 := n * n /",
+      "hash": "502dc1119aa2283b"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::symmetricRelationBits": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 241,
+      "name": "symmetricRelationBits",
+      "kind": "def",
+      "signature": "def symmetricRelationBits (n : \u2115) : \u2115 := n * (n + 1) / 2 /",
+      "hash": "87ff4cc27105df1f"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::reflexiveRelationBits": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 245,
+      "name": "reflexiveRelationBits",
+      "kind": "def",
+      "signature": "def reflexiveRelationBits (n : \u2115) : \u2115 := n * (n - 1) /",
+      "hash": "35754be33a4647ff"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::equivalenceBits": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 250,
+      "name": "equivalenceBits",
+      "kind": "def",
+      "signature": "def equivalenceBits (n k : \u2115) : \u2115 := n * Nat.clog 2 k /",
+      "hash": "41ea506b7f4ae4e5"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::totalOrderBits": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 254,
+      "name": "totalOrderBits",
+      "kind": "def",
+      "signature": "def totalOrderBits (n : \u2115) : \u2115 := Nat.clog 2 (Nat.factorial n) /",
+      "hash": "d0d2cd01e150c9c9"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::completeBipartiteBits": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 258,
+      "name": "completeBipartiteBits",
+      "kind": "def",
+      "signature": "def completeBipartiteBits (n : \u2115) : \u2115 := n /",
+      "hash": "d079975ce0f348b3"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::treeBits": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 265,
+      "name": "treeBits",
+      "kind": "def",
+      "signature": "def treeBits (n d : \u2115) : \u2115 := n * Nat.clog 2 d /",
+      "hash": "9cd5e87e1eab0305"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::tableBits": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 270,
+      "name": "tableBits",
+      "kind": "def",
+      "signature": "def tableBits (n : \u2115) : \u2115 := n * n * Nat.clog 2 n /",
+      "hash": "2487382d9d03bab5"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::circleBits": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 275,
+      "name": "circleBits",
+      "kind": "def",
+      "signature": "def circleBits (n : \u2115) : \u2115 := n * Nat.clog 2 n /",
+      "hash": "24d64b607a18752a"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::goldilocks_window": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 288,
+      "name": "goldilocks_window",
+      "kind": "theorem",
+      "signature": "theorem goldilocks_window (n : \u2115) (hn : 2 \u2264 n) : circleBits n < tableBits n := by unfold circleBits tableBits have hc : 0 < Nat.clog 2 n",
+      "hash": "b7a30ee6da4cd0ea"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::goldilocks_width": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 297,
+      "name": "goldilocks_width",
+      "kind": "theorem",
+      "signature": "theorem goldilocks_width (n : \u2115) : tableBits n = circleBits n + n * (n - 1) * Nat.clog 2 n",
+      "hash": "9c8625223c97ec2d"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::goldilocks_width_sub": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 304,
+      "name": "goldilocks_width_sub",
+      "kind": "theorem",
+      "signature": "theorem goldilocks_width_sub (n : \u2115) : tableBits n - circleBits n = n * (n - 1) * Nat.clog 2 n",
+      "hash": "9af55ce5f023ef29"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::circleBits_le_tableBits": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 311,
+      "name": "circleBits_le_tableBits",
+      "kind": "theorem",
+      "signature": "theorem circleBits_le_tableBits (n : \u2115) : circleBits n \u2264 tableBits n := by rw [goldilocks_width] exact Nat.le_add_right _ _ /",
+      "hash": "03019269d19121d9"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::symmetricRelationBits_le": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 317,
+      "name": "symmetricRelationBits_le",
+      "kind": "theorem",
+      "signature": "theorem symmetricRelationBits_le (n : \u2115) : symmetricRelationBits n \u2264 genericRelationBits n := by unfold symmetricRelationBits genericRelationBits apply Nat.div_le_of_le_mul have",
+      "hash": "85f099ad27c0819c"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::reflexiveRelationBits_le": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 325,
+      "name": "reflexiveRelationBits_le",
+      "kind": "theorem",
+      "signature": "theorem reflexiveRelationBits_le (n : \u2115) : reflexiveRelationBits n \u2264 genericRelationBits n := Nat.mul_le_mul_left n (Nat.sub_le n 1) /",
+      "hash": "7b27e8ccc46907dd"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::totalOrderBits_le_circleBits": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 331,
+      "name": "totalOrderBits_le_circleBits",
+      "kind": "theorem",
+      "signature": "theorem totalOrderBits_le_circleBits (n : \u2115) : totalOrderBits n \u2264 circleBits n := by unfold totalOrderBits circleBits rw [Nat.clog_le_iff_le_pow one_lt_two, mul_comm n, pow_mul] exact (Nat.factorial_le_pow n).trans (Nat.pow_le_pow_left (Nat.le_pow_clog one_lt_two n) n) /-! ## Part 3 \u2014 GenEFT's revealed fraction -/ /",
+      "hash": "c52ef3eb436f792b"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::revealedFraction": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 344,
+      "name": "revealedFraction",
+      "kind": "def",
+      "signature": "noncomputable def revealedFraction (b : \u211d) (m : \u2115) : \u211d := 1 - (1 - 1 / b) ^ m /",
+      "hash": "ac2b3a97f0b71a96"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::revealedFraction_zero": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 347,
+      "name": "revealedFraction_zero",
+      "kind": "theorem",
+      "signature": "theorem revealedFraction_zero (b : \u211d) : revealedFraction b 0 = 0 := by simp [revealedFraction] /",
+      "hash": "8fc199ab45ccf42a"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::revealedFraction_one": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 351,
+      "name": "revealedFraction_one",
+      "kind": "theorem",
+      "signature": "theorem revealedFraction_one (b : \u211d) : revealedFraction b 1 = 1 / b := by unfold revealedFraction ring /",
+      "hash": "703822e0b98115c4"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::revealedFraction_lt_one": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 357,
+      "name": "revealedFraction_lt_one",
+      "kind": "theorem",
+      "signature": "theorem revealedFraction_lt_one (b : \u211d) (hb : 1 < b) (m : \u2115) : revealedFraction b m < 1 := by unfold revealedFraction have h0 : 0 < 1 - 1 / b",
+      "hash": "053314037548806d"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::revealedFraction_mono": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 366,
+      "name": "revealedFraction_mono",
+      "kind": "theorem",
+      "signature": "theorem revealedFraction_mono (b : \u211d) (hb : 1 \u2264 b) : Monotone (revealedFraction b) := by intro m n hmn unfold revealedFraction have hb0 : 0 < b",
+      "hash": "c108b1b2419dc9cb"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::revealedFraction_tendsto_one": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 381,
+      "name": "revealedFraction_tendsto_one",
+      "kind": "theorem",
+      "signature": "theorem revealedFraction_tendsto_one (b : \u211d) (hb : 1 < b) : Filter.Tendsto (revealedFraction b) Filter.atTop (nhds 1)",
+      "hash": "cf0b8d34e1ecc44d"
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean::eureka_exists": {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 398,
+      "name": "eureka_exists",
+      "kind": "theorem",
+      "signature": "theorem eureka_exists (b : \u211d) (hb : 1 < b) (\u03b1 : \u211d) (h\u03b1 : \u03b1 < 1) : \u2203 m : \u2115, \u03b1 < revealedFraction b m",
+      "hash": "db1ec2a063c6474d"
+    },
+    "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean::certificate_check_computable": {
+      "file": "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+      "line": 224,
+      "name": "certificate_check_computable",
+      "kind": "theorem",
+      "signature": "theorem certificate_check_computable : Computable (fun p : (\u2115 \u00d7 Nat.Partrec.Code) \u00d7 \u2115 => Nat.Partrec.Code.evaln p.1.1 p.1.2 p.2)",
+      "hash": "0d618b870387583e"
+    },
+    "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean::certificate_search_uncomputable": {
+      "file": "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+      "line": 237,
+      "name": "certificate_search_uncomputable",
+      "kind": "theorem",
+      "signature": "theorem certificate_search_uncomputable (n : \u2115) : \u00ac ComputablePred (fun c : Nat.Partrec.Code => (Nat.Partrec.Code.eval c n).Dom)",
+      "hash": "a2aa54187fe0dc62"
+    },
+    "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean::certificate_iff_halts": {
+      "file": "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+      "line": 247,
+      "name": "certificate_iff_halts",
+      "kind": "theorem",
+      "signature": "theorem certificate_iff_halts (c : Nat.Partrec.Code) (n : \u2115) : (Nat.Partrec.Code.eval c n).Dom \u2194 \u2203 k x, x \u2208 Nat.Partrec.Code.evaln k c n",
+      "hash": "fa459fb3ae309e2c"
+    },
+    "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean::export_equivalence_undecidable": {
+      "file": "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+      "line": 271,
+      "name": "export_equivalence_undecidable",
+      "kind": "theorem",
+      "signature": "theorem export_equivalence_undecidable (c\u2080 : Nat.Partrec.Code) (hne : \u2203 c, Nat.Partrec.Code.eval c \u2260 Nat.Partrec.Code.eval c\u2080) : \u00ac ComputablePred (fun c : Nat.Partrec.Code => Nat.Partrec.Code.eval c = Nat.Partrec.Code.eval c\u2080)",
+      "hash": "34ec4017d5fb6ce1"
+    },
+    "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean::FuelBoundedAgree": {
+      "file": "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+      "line": 303,
+      "name": "FuelBoundedAgree",
+      "kind": "def",
+      "signature": "def FuelBoundedAgree (S : Finset \u2115) (k : \u2115) (c c' : Nat.Partrec.Code) : Prop := \u2200 n \u2208 S, Nat.Partrec.Code.evaln k c n = Nat.Partrec.Code.evaln k c' n /",
+      "hash": "bb3b20f95cf0b025"
+    },
+    "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean::instDecidableFuelBoundedAgree": {
+      "file": "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+      "line": 312,
+      "name": "instDecidableFuelBoundedAgree",
+      "kind": "instance",
+      "signature": "instance instDecidableFuelBoundedAgree (S : Finset \u2115) (k : \u2115) (c c' : Nat.Partrec.Code) : Decidable (FuelBoundedAgree S k c c')",
+      "hash": "5d06aa1b3b96859e"
+    },
+    "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean::fuelBoundedAgree_refl": {
+      "file": "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+      "line": 318,
+      "name": "fuelBoundedAgree_refl",
+      "kind": "theorem",
+      "signature": "theorem fuelBoundedAgree_refl (S : Finset \u2115) (k : \u2115) (c : Nat.Partrec.Code) : FuelBoundedAgree S k c c",
+      "hash": "8d88992ceb9de20b"
+    },
+    "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean::fuelBoundedAgree_of_fuel_zero": {
+      "file": "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+      "line": 328,
+      "name": "fuelBoundedAgree_of_fuel_zero",
+      "kind": "theorem",
+      "signature": "theorem fuelBoundedAgree_of_fuel_zero (S : Finset \u2115) (c c' : Nat.Partrec.Code) : FuelBoundedAgree S 0 c c'",
+      "hash": "f7e49f64da9da781"
+    },
+    "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean::eval_eq_of_forall_fuelBoundedAgree": {
+      "file": "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+      "line": 340,
+      "name": "eval_eq_of_forall_fuelBoundedAgree",
+      "kind": "theorem",
+      "signature": "theorem eval_eq_of_forall_fuelBoundedAgree (c c' : Nat.Partrec.Code) (h : \u2200 (S : Finset \u2115) (k : \u2115), FuelBoundedAgree S k c c') : Nat.Partrec.Code.eval c = Nat.Partrec.Code.eval c'",
+      "hash": "81341a04d2f8a8b8"
+    },
+    "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean::verification_asymmetry": {
+      "file": "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+      "line": 355,
+      "name": "verification_asymmetry",
+      "kind": "theorem",
+      "signature": "theorem verification_asymmetry : Computable (fun p : (\u2115 \u00d7 Nat.Partrec.Code) \u00d7 \u2115 => Nat.Partrec.Code.evaln p.1.1 p.1.2 p.2) \u2227 \u2200 n, \u00ac ComputablePred (fun c : Nat.Partrec.Code => (Nat.Partrec.Code.eval c n).Dom)",
+      "hash": "31dc339f0b917f08"
+    },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean::BFInstruction.decEq": {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
       "line": 184,
@@ -32152,6 +33056,342 @@
       "kind": "def",
       "signature": "def taoPermanentGaps : List String := [ \"community_acceptance_not_author_optimizable\"",
       "hash": "b21aa715621dd10b"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::classifyTegmarkClaim": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 426,
+      "name": "classifyTegmarkClaim",
+      "kind": "def",
+      "signature": "def classifyTegmarkClaim : TegmarkClaim \u2192 TegmarkVerdict | .modularAdditionIsACircle => .provenInHouse | .phaseDiagramHasAGoldilocksZone => .partialAnalogy | .descriptionLengthPredictsTheEurekaPoint => .provenInHouse | .notAllFeaturesAreLinear => .empiricallyAnchored | .numbersLiveOnAHelix => .provenInHouse | .familyTreesEmbedAsCones => .outOfScope | .hiddenSymmetryRediscovered => .provenInHouse | .modularTrainingRevealsStructure => .outOfScope | .conceptsFormCrystalsAndLobes => .outOfScope | .l",
+      "hash": "dcd1c46cde3e659d"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::modularAdditionIsACircle_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 463,
+      "name": "modularAdditionIsACircle_verdict",
+      "kind": "theorem",
+      "signature": "theorem modularAdditionIsACircle_verdict : classifyTegmarkClaim .modularAdditionIsACircle = .provenInHouse",
+      "hash": "01c68aa67553f56a"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::phaseDiagramHasAGoldilocksZone_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 474,
+      "name": "phaseDiagramHasAGoldilocksZone_verdict",
+      "kind": "theorem",
+      "signature": "theorem phaseDiagramHasAGoldilocksZone_verdict : classifyTegmarkClaim .phaseDiagramHasAGoldilocksZone = .partialAnalogy",
+      "hash": "5c91cc1bea6726f6"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::descriptionLengthPredictsTheEurekaPoint_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 484,
+      "name": "descriptionLengthPredictsTheEurekaPoint_verdict",
+      "kind": "theorem",
+      "signature": "theorem descriptionLengthPredictsTheEurekaPoint_verdict : classifyTegmarkClaim .descriptionLengthPredictsTheEurekaPoint = .provenInHouse",
+      "hash": "e65ef3dc075706c8"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::notAllFeaturesAreLinear_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 492,
+      "name": "notAllFeaturesAreLinear_verdict",
+      "kind": "theorem",
+      "signature": "theorem notAllFeaturesAreLinear_verdict : classifyTegmarkClaim .notAllFeaturesAreLinear = .empiricallyAnchored",
+      "hash": "81dad87b6c12d125"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::numbersLiveOnAHelix_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 503,
+      "name": "numbersLiveOnAHelix_verdict",
+      "kind": "theorem",
+      "signature": "theorem numbersLiveOnAHelix_verdict : classifyTegmarkClaim .numbersLiveOnAHelix = .provenInHouse",
+      "hash": "a73cda880cbb892b"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::familyTreesEmbedAsCones_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 511,
+      "name": "familyTreesEmbedAsCones_verdict",
+      "kind": "theorem",
+      "signature": "theorem familyTreesEmbedAsCones_verdict : classifyTegmarkClaim .familyTreesEmbedAsCones = .outOfScope",
+      "hash": "37fc4aa3e051a114"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::hiddenSymmetryRediscovered_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 523,
+      "name": "hiddenSymmetryRediscovered_verdict",
+      "kind": "theorem",
+      "signature": "theorem hiddenSymmetryRediscovered_verdict : classifyTegmarkClaim .hiddenSymmetryRediscovered = .provenInHouse",
+      "hash": "a3c1c65401e77302"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::modularTrainingRevealsStructure_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 530,
+      "name": "modularTrainingRevealsStructure_verdict",
+      "kind": "theorem",
+      "signature": "theorem modularTrainingRevealsStructure_verdict : classifyTegmarkClaim .modularTrainingRevealsStructure = .outOfScope",
+      "hash": "f9ab019b2ad064b5"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::conceptsFormCrystalsAndLobes_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 539,
+      "name": "conceptsFormCrystalsAndLobes_verdict",
+      "kind": "theorem",
+      "signature": "theorem conceptsFormCrystalsAndLobes_verdict : classifyTegmarkClaim .conceptsFormCrystalsAndLobes = .outOfScope",
+      "hash": "abb03eb891acb11f"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::latentSpacesHaveTypes_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 547,
+      "name": "latentSpacesHaveTypes_verdict",
+      "kind": "theorem",
+      "signature": "theorem latentSpacesHaveTypes_verdict : classifyTegmarkClaim .latentSpacesHaveTypes = .outOfScope",
+      "hash": "a1cf2b01f0e693f0"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::generalizationFromStarvation_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 557,
+      "name": "generalizationFromStarvation_verdict",
+      "kind": "theorem",
+      "signature": "theorem generalizationFromStarvation_verdict : classifyTegmarkClaim .generalizationFromStarvation = .partialAnalogy",
+      "hash": "a48dbc33edd00b3a"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::algorithmsCanBeDistilledToCode_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 566,
+      "name": "algorithmsCanBeDistilledToCode_verdict",
+      "kind": "theorem",
+      "signature": "theorem algorithmsCanBeDistilledToCode_verdict : classifyTegmarkClaim .algorithmsCanBeDistilledToCode = .empiricallyAnchored",
+      "hash": "e9f8b371e7a60e05"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::interpretabilityWillNotScale_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 573,
+      "name": "interpretabilityWillNotScale_verdict",
+      "kind": "theorem",
+      "signature": "theorem interpretabilityWillNotScale_verdict : classifyTegmarkClaim .interpretabilityWillNotScale = .outOfScope",
+      "hash": "ba28481a6c6a9bec"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::modularityHasAGradientSignature_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 584,
+      "name": "modularityHasAGradientSignature_verdict",
+      "kind": "theorem",
+      "signature": "theorem modularityHasAGradientSignature_verdict : classifyTegmarkClaim .modularityHasAGradientSignature = .provenInHouse",
+      "hash": "88cc388522f835fe"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::simplicityIsAScalarization_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 595,
+      "name": "simplicityIsAScalarization_verdict",
+      "kind": "theorem",
+      "signature": "theorem simplicityIsAScalarization_verdict : classifyTegmarkClaim .simplicityIsAScalarization = .provenInHouse",
+      "hash": "012192610b08b143"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::aiFeynmanRediscoversPhysics_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 603,
+      "name": "aiFeynmanRediscoversPhysics_verdict",
+      "kind": "theorem",
+      "signature": "theorem aiFeynmanRediscoversPhysics_verdict : classifyTegmarkClaim .aiFeynmanRediscoversPhysics = .empiricallyAnchored",
+      "hash": "ef67d00fe7f4fa32"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::extractableFractionRisesWithIntelligence_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 613,
+      "name": "extractableFractionRisesWithIntelligence_verdict",
+      "kind": "theorem",
+      "signature": "theorem extractableFractionRisesWithIntelligence_verdict : classifyTegmarkClaim .extractableFractionRisesWithIntelligence = .selfApplied",
+      "hash": "dbf9757a15e092b3"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::extractableDenominatorIsMeasurable_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 621,
+      "name": "extractableDenominatorIsMeasurable_verdict",
+      "kind": "theorem",
+      "signature": "theorem extractableDenominatorIsMeasurable_verdict : classifyTegmarkClaim .extractableDenominatorIsMeasurable = .permanentGap",
+      "hash": "63e99920e9966bc8"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::asymptoticInternalTransparency_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 632,
+      "name": "asymptoticInternalTransparency_verdict",
+      "kind": "theorem",
+      "signature": "theorem asymptoticInternalTransparency_verdict : classifyTegmarkClaim .asymptoticInternalTransparency = .permanentGap",
+      "hash": "e7babceeb24a67ba"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::autoverificationNearsSaturation_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 642,
+      "name": "autoverificationNearsSaturation_verdict",
+      "kind": "theorem",
+      "signature": "theorem autoverificationNearsSaturation_verdict : classifyTegmarkClaim .autoverificationNearsSaturation = .correctedInHouse",
+      "hash": "28197e0cf1f7bc24"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::verificationIsEasierThanSearch_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 652,
+      "name": "verificationIsEasierThanSearch_verdict",
+      "kind": "theorem",
+      "signature": "theorem verificationIsEasierThanSearch_verdict : classifyTegmarkClaim .verificationIsEasierThanSearch = .provenInHouse",
+      "hash": "93f101ada9225bc1"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::trustOnlyTheSpecAndTheChecker_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 665,
+      "name": "trustOnlyTheSpecAndTheChecker_verdict",
+      "kind": "theorem",
+      "signature": "theorem trustOnlyTheSpecAndTheChecker_verdict : classifyTegmarkClaim .trustOnlyTheSpecAndTheChecker = .correctedInHouse",
+      "hash": "f1c98b164196f807"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::untrustedAiCanBeAirGapped_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 670,
+      "name": "untrustedAiCanBeAirGapped_verdict",
+      "kind": "theorem",
+      "signature": "theorem untrustedAiCanBeAirGapped_verdict : classifyTegmarkClaim .untrustedAiCanBeAirGapped = .outOfScope",
+      "hash": "914d50ab6420f314"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::verifiedToolsAreArriving_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 678,
+      "name": "verifiedToolsAreArriving_verdict",
+      "kind": "theorem",
+      "signature": "theorem verifiedToolsAreArriving_verdict : classifyTegmarkClaim .verifiedToolsAreArriving = .outOfScope",
+      "hash": "c996448f252a26eb"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::deployTheToolNotTheMind_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 692,
+      "name": "deployTheToolNotTheMind_verdict",
+      "kind": "theorem",
+      "signature": "theorem deployTheToolNotTheMind_verdict : classifyTegmarkClaim .deployTheToolNotTheMind = .permanentGap",
+      "hash": "d2708d7673e6f522"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::clock_is_a_character": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 700,
+      "name": "clock_is_a_character",
+      "kind": "theorem",
+      "signature": "theorem clock_is_a_character (n : \u2115) [NeZero n] : (\u2200 a b : ZMod n, ZMod.toCircle (a + b) = ZMod.toCircle a * ZMod.toCircle b) \u2227 Function.Injective (ZMod.toCircle : ZMod n \u2192 Circle)",
+      "hash": "652ea19b9b596355"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::helix_not_torus": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 708,
+      "name": "helix_not_torus",
+      "kind": "theorem",
+      "signature": "theorem helix_not_torus {m : \u2115} (T : Fin m \u2192 \u2115) : (\u2200 i : Fin m, ((\u220f j, T j : \u2115) : ZMod (T i)) = 0) \u2227 Function.Injective (helix T)",
+      "hash": "4dfa364851329d26"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::starvation_is_counting": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 714,
+      "name": "starvation_is_counting",
+      "kind": "theorem",
+      "signature": "theorem starvation_is_counting {H : Type} [Fintype H] (k : \u2115) (learn : (Fin k \u2192 Bool) \u2192 H) (hs : Function.Surjective learn) : Fintype.card H \u2264 2 ^ k",
+      "hash": "2edec40614a9f7e2"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::gradient_signature_complete": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 722,
+      "name": "gradient_signature_complete",
+      "kind": "theorem",
+      "signature": "theorem gradient_signature_complete (f : \u211d \u00d7 \u211d \u2192 \u211d) (hf : Differentiable \u211d f) (h : \u2200 p, fderiv \u211d f p (1, -1) = 0) : \u2203 F : \u211d \u2192 \u211d, \u2200 x y, f (x, y) = F (x + y)",
+      "hash": "e592b5c77f9a0e88"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::mdl_is_pareto": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 729,
+      "name": "mdl_is_pareto",
+      "kind": "theorem",
+      "signature": "theorem mdl_is_pareto (S : Set (\u211d \u00d7 \u211d)) (x : \u211d \u00d7 \u211d) (h : MinimalFor (\u00b7 \u2208 S) mdl x) : Minimal (\u00b7 \u2208 S) x",
+      "hash": "ee571a2f587ba4e1"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::painleve_symmetry_exists": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 736,
+      "name": "painleve_symmetry_exists",
+      "kind": "theorem",
+      "signature": "theorem painleve_symmetry_exists (M r : \u211d) (hM : 0 < M) (hr : 2 * M < r) : (gpJacobian M r)\u1d40 * schwarzschildTR M r * gpJacobian M r = gpTR M r \u2227 gpTR M r 1 1 = 1",
+      "hash": "cac9c03b55aedcff"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::needle_and_haystack": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 743,
+      "name": "needle_and_haystack",
+      "kind": "theorem",
+      "signature": "theorem needle_and_haystack : Computable (fun p : (\u2115 \u00d7 Nat.Partrec.Code) \u00d7 \u2115 => Nat.Partrec.Code.evaln p.1.1 p.1.2 p.2) \u2227 \u2200 n, \u00ac ComputablePred (fun c : Nat.Partrec.Code => (Nat.Partrec.Code.eval c n).Dom)",
+      "hash": "786ebe290e037d23"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::self_export_must_be_architected": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 753,
+      "name": "self_export_must_be_architected",
+      "kind": "theorem",
+      "signature": "theorem self_export_must_be_architected (c\u2080 : Nat.Partrec.Code) (hne : \u2203 c, Nat.Partrec.Code.eval c \u2260 Nat.Partrec.Code.eval c\u2080) : \u00ac ComputablePred (fun c : Nat.Partrec.Code => Nat.Partrec.Code.eval c = Nat.Partrec.Code.eval c\u2080)",
+      "hash": "98db221bb5394b4d"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::a_self_exported_algorithm_exists": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 764,
+      "name": "a_self_exported_algorithm_exists",
+      "kind": "theorem",
+      "signature": "theorem a_self_exported_algorithm_exists : \u2200 (spec : FiniteSpectrum) (fuel : Nat), (encodeUnary spec).length * 25 + 1200 \u2264 fuel \u2192 ((\u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394) \u2194 bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1])",
+      "hash": "c3b11bf372aaaba3"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::execution_not_expression": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 776,
+      "name": "execution_not_expression",
+      "kind": "theorem",
+      "signature": "theorem execution_not_expression : execSystem.P = inertSystem.P \u2227 execSystem.A = inertSystem.A \u2227 execSystem.f.enc = inertSystem.f.enc \u2227 execSystem.f.f = inertSystem.f.f \u2227 execSystem.classifier = inertSystem.classifier \u2227 execSystem.benchmark = inertSystem.benchmark \u2227 PhysicalAwareSystem.IsAware execSystem 0.03 \u2227 \u00ac PhysicalAwareSystem.IsAware inertSystem 0.03",
+      "hash": "b4920ecd5291bf3e"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::allTegmarkClaims": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 790,
+      "name": "allTegmarkClaims",
+      "kind": "def",
+      "signature": "def allTegmarkClaims : List TegmarkClaim := [ .modularAdditionIsACircle , .phaseDiagramHasAGoldilocksZone , .descriptionLengthPredictsTheEurekaPoint , .notAllFeaturesAreLinear , .numbersLiveOnAHelix , .familyTreesEmbedAsCones , .hiddenSymmetryRediscovered , .modularTrainingRevealsStructure , .conceptsFormCrystalsAndLobes , .latentSpacesHaveTypes , .generalizationFromStarvation , .algorithmsCanBeDistilledToCode , .interpretabilityWillNotScale , .modularityHasAGradientSignature , .simplicityIsASca",
+      "hash": "0a49bcc2eef96596"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::tegmark_claims_audit": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 821,
+      "name": "tegmark_claims_audit",
+      "kind": "theorem",
+      "signature": "theorem tegmark_claims_audit : (allTegmarkClaims.filter (fun c => classifyTegmarkClaim c == .provenInHouse)).length = 7 \u2227 (allTegmarkClaims.filter (fun c => classifyTegmarkClaim c == .partialAnalogy)).length = 2 \u2227 (allTegmarkClaims.filter (fun c => classifyTegmarkClaim c == .empiricallyAnchored)).length = 3 \u2227 (allTegmarkClaims.filter (fun c => classifyTegmarkClaim c == .selfApplied)).length = 1 \u2227 (allTegmarkClaims.filter (fun c => classifyTegmarkClaim c == .correctedInHouse)).length = 2 \u2227 (allTe",
+      "hash": "dfc8a3831d3b0f7f"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::extractable_denominator_unmeasurable": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 866,
+      "name": "extractable_denominator_unmeasurable",
+      "kind": "theorem",
+      "signature": "theorem extractable_denominator_unmeasurable : \u2200 (Knowledge : Type) (attempted : Knowledge \u2192 Prop), (\u2203 k, \u00ac attempted k) \u2192",
+      "hash": "572c3789b327da17"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::asymptotic_internal_transparency_open": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 900,
+      "name": "asymptotic_internal_transparency_open",
+      "kind": "theorem",
+      "signature": "theorem asymptotic_internal_transparency_open : \u2200 (extractable : \u211d \u2192 \u211d), (\u2200 x, 0 \u2264 extractable x \u2227 extractable x \u2264 1) \u2192",
+      "hash": "fa64031bf036bd3d"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::deploy_tools_not_minds_is_ought": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 934,
+      "name": "deploy_tools_not_minds_is_ought",
+      "kind": "theorem",
+      "signature": "theorem deploy_tools_not_minds_is_ought : \u2200 (Artifact : Type) (a\u2080 a\u2081 : Artifact), a\u2080 \u2260 a\u2081 \u2192 \u2200 (verified : Artifact \u2192 Prop), verified a\u2080 \u2192 \u00ac verified a\u2081 \u2192",
+      "hash": "aaadc01ab7fc8722"
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean::tegmarkPermanentGaps": {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 952,
+      "name": "tegmarkPermanentGaps",
+      "kind": "def",
+      "signature": "def tegmarkPermanentGaps : List String := [ \"extractable_denominator_unmeasurable\"",
+      "hash": "02e211e93248d32d"
     },
     "PhysProof/Foundations/Metatheory/VExpr.lean::VExpr.Closed": {
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
@@ -74192,6 +75432,790 @@
       "kind": "theorem",
       "signature": "theorem lloyd_printed_value_consistent_with_own_band : TestablePrediction.isConsistent (alpha",
       "hash": "09fb93d02923d97d"
+    },
+    "PhysProof/Validation/VericodingTest.lean::dafnybench_program_count": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 764,
+      "name": "dafnybench_program_count",
+      "kind": "def",
+      "signature": "def dafnybench_program_count : Measurement where experimentName",
+      "hash": "32a30a2b4041c6d3"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_spec_count_total": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 781,
+      "name": "vericoding_spec_count_total",
+      "kind": "def",
+      "signature": "def vericoding_spec_count_total : Measurement where experimentName",
+      "hash": "01edf9022a23d801"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_spec_count_dafny": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 793,
+      "name": "vericoding_spec_count_dafny",
+      "kind": "def",
+      "signature": "def vericoding_spec_count_dafny : Measurement where experimentName",
+      "hash": "06b4e0ce773e764f"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_spec_count_verus": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 805,
+      "name": "vericoding_spec_count_verus",
+      "kind": "def",
+      "signature": "def vericoding_spec_count_verus : Measurement where experimentName",
+      "hash": "9244a6f42f7230d7"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_spec_count_lean": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 818,
+      "name": "vericoding_spec_count_lean",
+      "kind": "def",
+      "signature": "def vericoding_spec_count_lean : Measurement where experimentName",
+      "hash": "ebc161849e4aeef0"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_counts_add": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 831,
+      "name": "vericoding_counts_add",
+      "kind": "theorem",
+      "signature": "theorem vericoding_counts_add : vericoding_spec_count_dafny.value + vericoding_spec_count_verus.value + vericoding_spec_count_lean.value = vericoding_spec_count_total.value",
+      "hash": "fb2ce8a92c32ce59"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_lean_majority": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 841,
+      "name": "vericoding_lean_majority",
+      "kind": "theorem",
+      "signature": "theorem vericoding_lean_majority : vericoding_spec_count_total.value < 2 * vericoding_spec_count_lean.value",
+      "hash": "8caf6b48129db06b"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_language_order": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 847,
+      "name": "vericoding_language_order",
+      "kind": "theorem",
+      "signature": "theorem vericoding_language_order : vericoding_spec_count_verus.value < vericoding_spec_count_dafny.value \u2227 vericoding_spec_count_dafny.value < vericoding_spec_count_lean.value",
+      "hash": "9cafba585508efad"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_dafny_exceeds_dafnybench": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 858,
+      "name": "vericoding_dafny_exceeds_dafnybench",
+      "kind": "theorem",
+      "signature": "theorem vericoding_dafny_exceeds_dafnybench : dafnybench_program_count.value < vericoding_spec_count_dafny.value",
+      "hash": "71789485e7e46ed9"
+    },
+    "PhysProof/Validation/VericodingTest.lean::yao_lean_subset_count": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 869,
+      "name": "yao_lean_subset_count",
+      "kind": "def",
+      "signature": "def yao_lean_subset_count : Measurement where experimentName",
+      "hash": "cb6ee39673ee435e"
+    },
+    "PhysProof/Validation/VericodingTest.lean::yao_subset_bignum": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 881,
+      "name": "yao_subset_bignum",
+      "kind": "def",
+      "signature": "def yao_subset_bignum : Measurement where experimentName",
+      "hash": "5474bed0c82913d0"
+    },
+    "PhysProof/Validation/VericodingTest.lean::yao_subset_verified_cogen": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 893,
+      "name": "yao_subset_verified_cogen",
+      "kind": "def",
+      "signature": "def yao_subset_verified_cogen : Measurement where experimentName",
+      "hash": "2035843cf0cb5898"
+    },
+    "PhysProof/Validation/VericodingTest.lean::yao_subset_verina": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 905,
+      "name": "yao_subset_verina",
+      "kind": "def",
+      "signature": "def yao_subset_verina : Measurement where experimentName",
+      "hash": "56c731a8fa5dcff1"
+    },
+    "PhysProof/Validation/VericodingTest.lean::yao_subset_counts_add": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 917,
+      "name": "yao_subset_counts_add",
+      "kind": "theorem",
+      "signature": "theorem yao_subset_counts_add : yao_subset_bignum.value + yao_subset_verified_cogen.value + yao_subset_verina.value = yao_lean_subset_count.value",
+      "hash": "905c0717b0c9c253"
+    },
+    "PhysProof/Validation/VericodingTest.lean::yao_subset_fraction_bracket": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 929,
+      "name": "yao_subset_fraction_bracket",
+      "kind": "theorem",
+      "signature": "theorem yao_subset_fraction_bracket : 16 * yao_lean_subset_count.value < vericoding_spec_count_lean.value \u2227 vericoding_spec_count_lean.value < 17 * yao_lean_subset_count.value",
+      "hash": "b4b27720dc58caf1"
+    },
+    "PhysProof/Validation/VericodingTest.lean::yao_subset_order": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 936,
+      "name": "yao_subset_order",
+      "kind": "theorem",
+      "signature": "theorem yao_subset_order : yao_subset_bignum.value < yao_subset_verified_cogen.value \u2227 yao_subset_verified_cogen.value < yao_subset_verina.value",
+      "hash": "d97137177de351db"
+    },
+    "PhysProof/Validation/VericodingTest.lean::mips_task_count": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 948,
+      "name": "mips_task_count",
+      "kind": "def",
+      "signature": "def mips_task_count : Measurement where experimentName",
+      "hash": "e069ace214163e31"
+    },
+    "PhysProof/Validation/VericodingTest.lean::mips_tasks_solved": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 960,
+      "name": "mips_tasks_solved",
+      "kind": "def",
+      "signature": "def mips_tasks_solved : Measurement where experimentName",
+      "hash": "ddccef4cada55f83"
+    },
+    "PhysProof/Validation/VericodingTest.lean::gpt4_tasks_solved": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 972,
+      "name": "gpt4_tasks_solved",
+      "kind": "def",
+      "signature": "def gpt4_tasks_solved : Measurement where experimentName",
+      "hash": "30a9aa432fc7d18c"
+    },
+    "PhysProof/Validation/VericodingTest.lean::mips_only_tasks": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 984,
+      "name": "mips_only_tasks",
+      "kind": "def",
+      "signature": "def mips_only_tasks : Measurement where experimentName",
+      "hash": "9b7b86407a1898c3"
+    },
+    "PhysProof/Validation/VericodingTest.lean::mips_solved_over_half": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 997,
+      "name": "mips_solved_over_half",
+      "kind": "theorem",
+      "signature": "theorem mips_solved_over_half : mips_task_count.value < 2 * mips_tasks_solved.value",
+      "hash": "7eb13437a4a8ff3a"
+    },
+    "PhysProof/Validation/VericodingTest.lean::mips_beats_gpt4": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1003,
+      "name": "mips_beats_gpt4",
+      "kind": "theorem",
+      "signature": "theorem mips_beats_gpt4 : gpt4_tasks_solved.value < mips_tasks_solved.value",
+      "hash": "26e22ffa53ea6b83"
+    },
+    "PhysProof/Validation/VericodingTest.lean::mips_overlap_fits_gpt4": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1010,
+      "name": "mips_overlap_fits_gpt4",
+      "kind": "theorem",
+      "signature": "theorem mips_overlap_fits_gpt4 : mips_tasks_solved.value - mips_only_tasks.value \u2264 gpt4_tasks_solved.value",
+      "hash": "696e7f222f68cdc5"
+    },
+    "PhysProof/Validation/VericodingTest.lean::mips_gpt4_union_le_tasks": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1017,
+      "name": "mips_gpt4_union_le_tasks",
+      "kind": "theorem",
+      "signature": "theorem mips_gpt4_union_le_tasks : mips_tasks_solved.value + gpt4_tasks_solved.value - (mips_tasks_solved.value - mips_only_tasks.value) \u2264 mips_task_count.value",
+      "hash": "898cc4104f75e63b"
+    },
+    "PhysProof/Validation/VericodingTest.lean::feynman_equation_count": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1027,
+      "name": "feynman_equation_count",
+      "kind": "def",
+      "signature": "def feynman_equation_count : Measurement where experimentName",
+      "hash": "1986d2eda6568740"
+    },
+    "PhysProof/Validation/VericodingTest.lean::aifeynman_solved": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1040,
+      "name": "aifeynman_solved",
+      "kind": "def",
+      "signature": "def aifeynman_solved : Measurement where experimentName",
+      "hash": "228149e9991fbdb8"
+    },
+    "PhysProof/Validation/VericodingTest.lean::eureqa_solved": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1052,
+      "name": "eureqa_solved",
+      "kind": "def",
+      "signature": "def eureqa_solved : Measurement where experimentName",
+      "hash": "5eaca67cb55ed4c3"
+    },
+    "PhysProof/Validation/VericodingTest.lean::bonus_count": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1064,
+      "name": "bonus_count",
+      "kind": "def",
+      "signature": "def bonus_count : Measurement where experimentName",
+      "hash": "2a1d1d1bb4559982"
+    },
+    "PhysProof/Validation/VericodingTest.lean::aifeynman_bonus_solved": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1076,
+      "name": "aifeynman_bonus_solved",
+      "kind": "def",
+      "signature": "def aifeynman_bonus_solved : Measurement where experimentName",
+      "hash": "a857c59ce21b4a92"
+    },
+    "PhysProof/Validation/VericodingTest.lean::eureqa_bonus_solved": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1088,
+      "name": "eureqa_bonus_solved",
+      "kind": "def",
+      "signature": "def eureqa_bonus_solved : Measurement where experimentName",
+      "hash": "8f765f072e7d6c1e"
+    },
+    "PhysProof/Validation/VericodingTest.lean::aifeynman_complete": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1100,
+      "name": "aifeynman_complete",
+      "kind": "theorem",
+      "signature": "theorem aifeynman_complete : aifeynman_solved.value = feynman_equation_count.value",
+      "hash": "d1e94277ece316bf"
+    },
+    "PhysProof/Validation/VericodingTest.lean::eureqa_gap": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1106,
+      "name": "eureqa_gap",
+      "kind": "theorem",
+      "signature": "theorem eureqa_gap : eureqa_solved.value + 29 = feynman_equation_count.value",
+      "hash": "19ec02e84c49fb42"
+    },
+    "PhysProof/Validation/VericodingTest.lean::bonus_not_complete": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1113,
+      "name": "bonus_not_complete",
+      "kind": "theorem",
+      "signature": "theorem bonus_not_complete : aifeynman_bonus_solved.value < bonus_count.value",
+      "hash": "e4a0d092ab0096dc"
+    },
+    "PhysProof/Validation/VericodingTest.lean::eureqa_bonus_gap": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1119,
+      "name": "eureqa_bonus_gap",
+      "kind": "theorem",
+      "signature": "theorem eureqa_bonus_gap : 6 * eureqa_bonus_solved.value = aifeynman_bonus_solved.value",
+      "hash": "72fc63902a3e6f1a"
+    },
+    "PhysProof/Validation/VericodingTest.lean::engels_month_tasks": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1129,
+      "name": "engels_month_tasks",
+      "kind": "def",
+      "signature": "def engels_month_tasks : Measurement where experimentName",
+      "hash": "0c3d4a8b415c106f"
+    },
+    "PhysProof/Validation/VericodingTest.lean::engels_weekday_tasks": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1141,
+      "name": "engels_weekday_tasks",
+      "kind": "def",
+      "signature": "def engels_weekday_tasks : Measurement where experimentName",
+      "hash": "86a79f5851af11f0"
+    },
+    "PhysProof/Validation/VericodingTest.lean::llama3_month_correct": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1153,
+      "name": "llama3_month_correct",
+      "kind": "def",
+      "signature": "def llama3_month_correct : Measurement where experimentName",
+      "hash": "e9878858ec1f729b"
+    },
+    "PhysProof/Validation/VericodingTest.lean::llama3_weekday_correct": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1165,
+      "name": "llama3_weekday_correct",
+      "kind": "def",
+      "signature": "def llama3_weekday_correct : Measurement where experimentName",
+      "hash": "318ec2ccd425a40d"
+    },
+    "PhysProof/Validation/VericodingTest.lean::mistral_month_correct": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1177,
+      "name": "mistral_month_correct",
+      "kind": "def",
+      "signature": "def mistral_month_correct : Measurement where experimentName",
+      "hash": "fa6b2900276eef0f"
+    },
+    "PhysProof/Validation/VericodingTest.lean::mistral_weekday_correct": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1189,
+      "name": "mistral_weekday_correct",
+      "kind": "def",
+      "signature": "def mistral_weekday_correct : Measurement where experimentName",
+      "hash": "420bd72376852aea"
+    },
+    "PhysProof/Validation/VericodingTest.lean::gpt2_month_correct": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1201,
+      "name": "gpt2_month_correct",
+      "kind": "def",
+      "signature": "def gpt2_month_correct : Measurement where experimentName",
+      "hash": "aa715f7be909cdfc"
+    },
+    "PhysProof/Validation/VericodingTest.lean::gpt2_weekday_correct": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1213,
+      "name": "gpt2_weekday_correct",
+      "kind": "def",
+      "signature": "def gpt2_weekday_correct : Measurement where experimentName",
+      "hash": "23d3d4985e3f676a"
+    },
+    "PhysProof/Validation/VericodingTest.lean::engels_task_grids": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1227,
+      "name": "engels_task_grids",
+      "kind": "theorem",
+      "signature": "theorem engels_task_grids : engels_month_tasks.value = 12 * 12 \u2227 engels_weekday_tasks.value = 7 * 7",
+      "hash": "e79ec51d15d19fb3"
+    },
+    "PhysProof/Validation/VericodingTest.lean::engels_counts_within_tasks": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1234,
+      "name": "engels_counts_within_tasks",
+      "kind": "theorem",
+      "signature": "theorem engels_counts_within_tasks : llama3_month_correct.value \u2264 engels_month_tasks.value \u2227 mistral_month_correct.value \u2264 engels_month_tasks.value \u2227 gpt2_month_correct.value \u2264 engels_month_tasks.value \u2227 llama3_weekday_correct.value \u2264 engels_weekday_tasks.value \u2227 mistral_weekday_correct.value \u2264 engels_weekday_tasks.value \u2227 gpt2_weekday_correct.value \u2264 engels_weekday_tasks.value",
+      "hash": "6c46012c9bfb3616"
+    },
+    "PhysProof/Validation/VericodingTest.lean::engels_months_near_perfect": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1248,
+      "name": "engels_months_near_perfect",
+      "kind": "theorem",
+      "signature": "theorem engels_months_near_perfect : (140 : \u211a) \u2264 llama3_month_correct.value",
+      "hash": "940e3abd8d5d2502"
+    },
+    "PhysProof/Validation/VericodingTest.lean::engels_weekdays_below_two_thirds": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1255,
+      "name": "engels_weekdays_below_two_thirds",
+      "kind": "theorem",
+      "signature": "theorem engels_weekdays_below_two_thirds : llama3_weekday_correct.value * 3 < engels_weekday_tasks.value * 2",
+      "hash": "a408a910e575cd4a"
+    },
+    "PhysProof/Validation/VericodingTest.lean::engels_llama3_month_rate": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1264,
+      "name": "engels_llama3_month_rate",
+      "kind": "def",
+      "signature": "def engels_llama3_month_rate : \u211a := llama3_month_correct.value / engels_month_tasks.value /",
+      "hash": "cd44f22e70790e3f"
+    },
+    "PhysProof/Validation/VericodingTest.lean::engels_llama3_month_rate_eq": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1268,
+      "name": "engels_llama3_month_rate_eq",
+      "kind": "theorem",
+      "signature": "theorem engels_llama3_month_rate_eq : engels_llama3_month_rate = 143 / 144 := by norm_num [engels_llama3_month_rate, llama3_month_correct, engels_month_tasks] /",
+      "hash": "dc38dcb8115dc44d"
+    },
+    "PhysProof/Validation/VericodingTest.lean::engels_weekday_ranking_reverses": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1274,
+      "name": "engels_weekday_ranking_reverses",
+      "kind": "theorem",
+      "signature": "theorem engels_weekday_ranking_reverses : mistral_month_correct.value < llama3_month_correct.value \u2227 llama3_weekday_correct.value < mistral_weekday_correct.value",
+      "hash": "97dce54375722f24"
+    },
+    "PhysProof/Validation/VericodingTest.lean::engels_gpt2_at_chance": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1285,
+      "name": "engels_gpt2_at_chance",
+      "kind": "theorem",
+      "signature": "theorem engels_gpt2_at_chance : gpt2_month_correct.value * 12 \u2264 engels_month_tasks.value \u2227 engels_weekday_tasks.value \u2264 gpt2_weekday_correct.value * 7",
+      "hash": "ade633a8687d9482"
+    },
+    "PhysProof/Validation/VericodingTest.lean::faults_findings_total": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1298,
+      "name": "faults_findings_total",
+      "kind": "def",
+      "signature": "def faults_findings_total : Measurement where experimentName",
+      "hash": "f0284076f68ae6d2"
+    },
+    "PhysProof/Validation/VericodingTest.lean::faults_findings_certified": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1310,
+      "name": "faults_findings_certified",
+      "kind": "def",
+      "signature": "def faults_findings_certified : Measurement where experimentName",
+      "hash": "ad8b2328ec9095e7"
+    },
+    "PhysProof/Validation/VericodingTest.lean::faults_certified_rate_bracket": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1323,
+      "name": "faults_certified_rate_bracket",
+      "kind": "theorem",
+      "signature": "theorem faults_certified_rate_bracket : (8 : \u211a) / 100 < faults_findings_certified.value / faults_findings_total.value \u2227 faults_findings_certified.value / faults_findings_total.value < (9 : \u211a) / 100",
+      "hash": "7c9db18c7f4d564f"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_done_headline": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1340,
+      "name": "physproof_done_headline",
+      "kind": "def",
+      "signature": "def physproof_done_headline : Measurement where experimentName",
+      "hash": "d942ccc7b3c682bb"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_genuine": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1354,
+      "name": "physproof_genuine",
+      "kind": "def",
+      "signature": "def physproof_genuine : Measurement where experimentName",
+      "hash": "1f5d26550538a2c0"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_specified": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1368,
+      "name": "physproof_specified",
+      "kind": "def",
+      "signature": "def physproof_specified : Measurement where experimentName",
+      "hash": "ba5e33ad18c2efb4"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_axiom_discharged": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1381,
+      "name": "physproof_axiom_discharged",
+      "kind": "def",
+      "signature": "def physproof_axiom_discharged : Measurement where experimentName",
+      "hash": "f3d35dbde28e13dd"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_vacuous": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1396,
+      "name": "physproof_vacuous",
+      "kind": "def",
+      "signature": "def physproof_vacuous : Measurement where experimentName",
+      "hash": "8d3715bd66bea803"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_warrant_empty": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1411,
+      "name": "physproof_warrant_empty",
+      "kind": "def",
+      "signature": "def physproof_warrant_empty : Measurement where experimentName",
+      "hash": "9ac02d100004f714"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_inhabitation_only": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1428,
+      "name": "physproof_inhabitation_only",
+      "kind": "def",
+      "signature": "def physproof_inhabitation_only : Measurement where experimentName",
+      "hash": "2b29cbf763e31ab4"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_permanent_sorrys": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1443,
+      "name": "physproof_permanent_sorrys",
+      "kind": "def",
+      "signature": "def physproof_permanent_sorrys : Measurement where experimentName",
+      "hash": "29c06e6a807ab322"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_open_sorrys": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1456,
+      "name": "physproof_open_sorrys",
+      "kind": "def",
+      "signature": "def physproof_open_sorrys : Measurement where experimentName",
+      "hash": "6bf19e13e4567350"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_headline_partition": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1468,
+      "name": "physproof_headline_partition",
+      "kind": "theorem",
+      "signature": "theorem physproof_headline_partition : physproof_genuine.value + physproof_specified.value + physproof_axiom_discharged.value = physproof_done_headline.value",
+      "hash": "72a57069dfb734b5"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_extractable_fraction": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1480,
+      "name": "physproof_extractable_fraction",
+      "kind": "theorem",
+      "signature": "theorem physproof_extractable_fraction : (physproof_genuine.value / physproof_done_headline.value : \u211a) = 557 / 657",
+      "hash": "1f7b0c48059d2022"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_extractable_fraction_bracket": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1487,
+      "name": "physproof_extractable_fraction_bracket",
+      "kind": "theorem",
+      "signature": "theorem physproof_extractable_fraction_bracket : (84 : \u211a) / 100 < 557 / 657 \u2227 (557 : \u211a) / 657 < 85 / 100",
+      "hash": "58098d0d7774ad59"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproofSpecFailures": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1498,
+      "name": "physproofSpecFailures",
+      "kind": "def",
+      "signature": "def physproofSpecFailures : \u211a := 21 + 79 + 3 + 13 + 7 /",
+      "hash": "d08d011d185ee25d"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproofKernelAccepted": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1505,
+      "name": "physproofKernelAccepted",
+      "kind": "def",
+      "signature": "def physproofKernelAccepted : \u211a := 657 + 3 + 13 + 7 /",
+      "hash": "17a84794b51228f8"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_spec_failures_from_records": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1508,
+      "name": "physproof_spec_failures_from_records",
+      "kind": "theorem",
+      "signature": "theorem physproof_spec_failures_from_records : physproof_specified.value + physproof_axiom_discharged.value + physproof_vacuous.value + physproof_warrant_empty.value + physproof_inhabitation_only.value = physproofSpecFailures",
+      "hash": "740b7f4f1b8f66b1"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_kernel_accepted_from_records": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1517,
+      "name": "physproof_kernel_accepted_from_records",
+      "kind": "theorem",
+      "signature": "theorem physproof_kernel_accepted_from_records : physproof_done_headline.value + physproof_vacuous.value + physproof_warrant_empty.value + physproof_inhabitation_only.value = physproofKernelAccepted",
+      "hash": "2f83c81ef4684eba"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_spec_failure_rate": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1528,
+      "name": "physproof_spec_failure_rate",
+      "kind": "theorem",
+      "signature": "theorem physproof_spec_failure_rate : physproofSpecFailures / physproofKernelAccepted = 123 / 680",
+      "hash": "e405d4f16d145092"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_spec_failure_bracket": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1534,
+      "name": "physproof_spec_failure_bracket",
+      "kind": "theorem",
+      "signature": "theorem physproof_spec_failure_bracket : (18 : \u211a) / 100 < 123 / 680 \u2227 (123 : \u211a) / 680 < 19 / 100",
+      "hash": "b6c75f428d444745"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_axiom_discharge_dominates": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1542,
+      "name": "physproof_axiom_discharge_dominates",
+      "kind": "theorem",
+      "signature": "theorem physproof_axiom_discharge_dominates : physproofSpecFailures < 2 * physproof_axiom_discharged.value",
+      "hash": "8eff294993f26517"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_minor_buckets_small": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1550,
+      "name": "physproof_minor_buckets_small",
+      "kind": "theorem",
+      "signature": "theorem physproof_minor_buckets_small : physproof_vacuous.value + physproof_warrant_empty.value + physproof_inhabitation_only.value < physproof_specified.value + physproof_axiom_discharged.value",
+      "hash": "3f1e69d37e66010b"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_sorry_tokens": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1560,
+      "name": "physproof_sorry_tokens",
+      "kind": "theorem",
+      "signature": "theorem physproof_sorry_tokens : physproof_open_sorrys.value + physproof_permanent_sorrys.value = 33",
+      "hash": "cdb5355a8d66ccdd"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_permanent_exceed_open": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1567,
+      "name": "physproof_permanent_exceed_open",
+      "kind": "theorem",
+      "signature": "theorem physproof_permanent_exceed_open : physproof_open_sorrys.value < physproof_permanent_sorrys.value",
+      "hash": "54cc15c52555e7ed"
+    },
+    "PhysProof/Validation/VericodingTest.lean::dafnybench_claude3opus_rate": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1581,
+      "name": "dafnybench_claude3opus_rate",
+      "kind": "def",
+      "signature": "def dafnybench_claude3opus_rate : \u211a := 68 / 100 /",
+      "hash": "b1b28f72b445e091"
+    },
+    "PhysProof/Validation/VericodingTest.lean::dafnybench_union_rate_2025": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1587,
+      "name": "dafnybench_union_rate_2025",
+      "kind": "def",
+      "signature": "def dafnybench_union_rate_2025 : \u211a := 96 / 100 /",
+      "hash": "b6c9f4b910f2eadc"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_union_rate_dafny": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1592,
+      "name": "vericoding_union_rate_dafny",
+      "kind": "def",
+      "signature": "def vericoding_union_rate_dafny : \u211a := 822 / 1000 /",
+      "hash": "c1f5287dbadfe83b"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_union_rate_verus": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1596,
+      "name": "vericoding_union_rate_verus",
+      "kind": "def",
+      "signature": "def vericoding_union_rate_verus : \u211a := 443 / 1000 /",
+      "hash": "166d78761c6f4d9c"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_union_rate_lean": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1601,
+      "name": "vericoding_union_rate_lean",
+      "kind": "def",
+      "signature": "def vericoding_union_rate_lean : \u211a := 268 / 1000 /",
+      "hash": "ff9c8f0cb9b5b877"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_weak_spec_share": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1607,
+      "name": "vericoding_weak_spec_share",
+      "kind": "def",
+      "signature": "def vericoding_weak_spec_share : \u211a := 9 / 100 /",
+      "hash": "082584abb8461dc5"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_poor_translation_share": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1612,
+      "name": "vericoding_poor_translation_share",
+      "kind": "def",
+      "signature": "def vericoding_poor_translation_share : \u211a := 15 / 100 /",
+      "hash": "644a2afce2f62715"
+    },
+    "PhysProof/Validation/VericodingTest.lean::yao_gpt54_k50_rate": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1618,
+      "name": "yao_gpt54_k50_rate",
+      "kind": "def",
+      "signature": "def yao_gpt54_k50_rate : \u211a := 950 / 1000 /",
+      "hash": "0c2718bca65c0ce0"
+    },
+    "PhysProof/Validation/VericodingTest.lean::yao_gpt54_single_call_rate": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1622,
+      "name": "yao_gpt54_single_call_rate",
+      "kind": "def",
+      "signature": "def yao_gpt54_single_call_rate : \u211a := 246 / 1000 /",
+      "hash": "88b133858b1d38fb"
+    },
+    "PhysProof/Validation/VericodingTest.lean::yao_six_model_union_rate": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1627,
+      "name": "yao_six_model_union_rate",
+      "kind": "def",
+      "signature": "def yao_six_model_union_rate : \u211a := 322 / 1000 /",
+      "hash": "96a7baac1b00aab2"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_success_spec_defect_rate": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1633,
+      "name": "vericoding_success_spec_defect_rate",
+      "kind": "theorem",
+      "signature": "theorem vericoding_success_spec_defect_rate : vericoding_weak_spec_share + vericoding_poor_translation_share = 24 / 100",
+      "hash": "f1c10e298bea84cc"
+    },
+    "PhysProof/Validation/VericodingTest.lean::spec_failure_is_not_negligible": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1642,
+      "name": "spec_failure_is_not_negligible",
+      "kind": "theorem",
+      "signature": "theorem spec_failure_is_not_negligible : (15 : \u211a) / 100 < 123 / 680 \u2227 (15 : \u211a) / 100 < 24 / 100",
+      "hash": "3db3e9e8eb64e9fb"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericoding_union_rates_ordered": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1648,
+      "name": "vericoding_union_rates_ordered",
+      "kind": "theorem",
+      "signature": "theorem vericoding_union_rates_ordered : vericoding_union_rate_lean < vericoding_union_rate_verus \u2227 vericoding_union_rate_verus < vericoding_union_rate_dafny",
+      "hash": "3f0be67d99fa6468"
+    },
+    "PhysProof/Validation/VericodingTest.lean::lean_union_below_dafny_third": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1657,
+      "name": "lean_union_below_dafny_third",
+      "kind": "theorem",
+      "signature": "theorem lean_union_below_dafny_third : 3 * vericoding_union_rate_lean < vericoding_union_rate_dafny",
+      "hash": "be29554835231c35"
+    },
+    "PhysProof/Validation/VericodingTest.lean::dafnybench_rate_climb": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1666,
+      "name": "dafnybench_rate_climb",
+      "kind": "theorem",
+      "signature": "theorem dafnybench_rate_climb : dafnybench_claude3opus_rate < dafnybench_union_rate_2025",
+      "hash": "8da3f07f07ae1127"
+    },
+    "PhysProof/Validation/VericodingTest.lean::yao_search_multiplier": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1674,
+      "name": "yao_search_multiplier",
+      "kind": "theorem",
+      "signature": "theorem yao_search_multiplier : 3 * yao_gpt54_single_call_rate < yao_gpt54_k50_rate \u2227 yao_gpt54_k50_rate < 4 * yao_gpt54_single_call_rate",
+      "hash": "11a89d0f863748e4"
+    },
+    "PhysProof/Validation/VericodingTest.lean::yao_union_below_search": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1681,
+      "name": "yao_union_below_search",
+      "kind": "theorem",
+      "signature": "theorem yao_union_below_search : yao_six_model_union_rate < yao_gpt54_k50_rate",
+      "hash": "09620b4a0b743bd5"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_spec_failures_count": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1696,
+      "name": "physproof_spec_failures_count",
+      "kind": "def",
+      "signature": "def physproof_spec_failures_count : Measurement where experimentName",
+      "hash": "b35b13cb136cfeae"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_spec_failures_count_eq": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1707,
+      "name": "physproof_spec_failures_count_eq",
+      "kind": "theorem",
+      "signature": "theorem physproof_spec_failures_count_eq : physproof_spec_failures_count.value = physproofSpecFailures",
+      "hash": "178b3317537d7bef"
+    },
+    "PhysProof/Validation/VericodingTest.lean::spec_failure_consistent": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1733,
+      "name": "spec_failure_consistent",
+      "kind": "theorem",
+      "signature": "theorem spec_failure_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "b22fac5df503d57b"
+    },
+    "PhysProof/Validation/VericodingTest.lean::physproof_falsifies_free_spec": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1753,
+      "name": "physproof_falsifies_free_spec",
+      "kind": "theorem",
+      "signature": "theorem physproof_falsifies_free_spec (T : Prop) (hT : T \u2192 physproofSpecFailures = 0) : \u00ac T",
+      "hash": "aa5bd316976ebd26"
+    },
+    "PhysProof/Validation/VericodingTest.lean::extractable_fraction_falsifier": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1767,
+      "name": "extractable_fraction_falsifier",
+      "kind": "theorem",
+      "signature": "theorem extractable_fraction_falsifier : physproof_genuine.value < physproof_done_headline.value \u2227 (15 : \u211a) / 100 < physproofSpecFailures / physproofKernelAccepted \u2227 (15 : \u211a) / 100 < vericoding_weak_spec_share + vericoding_poor_translation_share",
+      "hash": "8f3bde95114fed6c"
+    },
+    "PhysProof/Validation/VericodingTest.lean::vericodingAnchoringScope": {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "line": 1787,
+      "name": "vericodingAnchoringScope",
+      "kind": "def",
+      "signature": "def vericodingAnchoringScope : List String := [ \"PROVED, independent of any measurement: the six Interpretability theorem modules of session 902 \u2014 a kernel checks a proof against a specification, never the specification against intent; none of them imports this file and this file imports none of them.\" , \"MEASURED, independent of any theorem: the benchmark sizes and solve counts above, the published rates as printed, and PhysProof's own honest-count profile at commit 2a36cb2d5 (557 genuine of 65",
+      "hash": "13554d93a26309df"
     },
     "PhysProof/Wheeler/Architecture.lean::serialRun": {
       "file": "PhysProof/Wheeler/Architecture.lean",
