@@ -8,7 +8,7 @@ blockedBy: testable_prediction
 witness_level: intended
 domain: metamathematics
 desc: The empirical anchor for "The Extractable Fraction, Compiled", the paper compiled from Max Tegmark's IPAM lecture "Neural network interpretability: symmetry, geometry and formal verification" (recorded 2026-09-01). Records, as exact-count Measurements, the benchmark sizes and solve counts the lecture leans on (DafnyBench 782; vericoding 12,504 = 3,029 Dafny + 2,334 Verus + 7,141 Lean; the 423-spec Lean subset behind the "95 %" headline; MIPS 32 of 62 against GPT-4's 30; AI Feynman 100 of 100 against Eureqa's 71; the Engels et al. month and weekday accuracies; 4,833 benchmark-defect findings of which 398 certified), the published rates without denominators as ℚ defs, and PhysProof's own honest-count profile at commit 2a36cb2d5 — 557 genuine of a 657 headline (extractable fraction 557/657, between 84 % and 85 %) and 123 spec-level failures among 680 kernel-accepted closures (between 18 % and 19 %). Thirty-nine Measurements, thirteen ℚ defs, forty-five theorems, one TestablePrediction on the spec-failure count, two named falsifiers.
-relevance: The lecture's thesis is that formal verification makes AI output trustworthy. The paper's reply is that a kernel checks a proof against a specification and never the specification against intent, so the trustworthy part of any verified corpus is its extractable fraction — the closures whose specification says what was meant. This file measures that fraction on the one corpus it can audit completely (PhysProof itself, through .proof-kind-summary.json) and sets it beside the vericoding paper's manual audit of successful outputs (9 % weak specifications + 15 % poor translations = 24 %). Two independent corpora put spec-level failure above one in seven. None of the benchmark numbers is evidence for any theorem here and no theorem here is evidence for a benchmark number; anchoringScope says which is which.
+relevance: The lecture's thesis is that formal verification makes AI output trustworthy. The paper's reply is that a kernel checks a proof against a specification and never the specification against intent, so the trustworthy part of any verified corpus is its extractable fraction — the closures whose specification says what was meant. This file measures that fraction on the one corpus it can audit completely (PhysProof itself, through .proof-kind-summary.json) and sets it beside the vericoding paper's manual audit of successful outputs (9 % weak specifications + 15 % poor translations = 24 %). Two independent corpora put spec-level failure above one in seven. None of the benchmark numbers is evidence for any theorem here and no theorem here is evidence for a benchmark number; vericodingAnchoringScope says which is which.
 diffRationale: Thirty-nine Measurement records (exact counts, DOIs where the source has one, the ProofEconomyTest self-measurement idiom where the instrument is PhysProof's own), thirteen ℚ defs for published rates and derived totals, forty-five theorems including the extractable-fraction and spec-failure-rate identities with two-sided brackets, a TestablePrediction over the spec-failure count with a band violable in both directions, and two falsifiers. Zero sorrys, zero axioms.
 ref: M. Tegmark, "Neural network interpretability: symmetry, geometry and formal verification", IPAM lecture (2026-09-01), YouTube nRrt7AczYV4; Loughridge et al., arXiv:2406.08467 (2024); Bursuc et al., arXiv:2509.22908 (2025); Yao, arXiv:2605.27485 (2026); Michaud et al., arXiv:2402.05110 (2024); Udrescu & Tegmark, Sci. Adv. 6, eaay2631 (2020); Engels et al., ICLR 2025, arXiv:2405.14860; Ammanamanchi, Bhat & Biderman, arXiv:2606.29493 (2026); PhysProof .proof-kind-summary.json at 2a36cb2d5
 url: https://physproof.thisness.us/extractable-fraction
@@ -656,7 +656,7 @@ breaks: "Re-cut gauge" flattens five different mechanisms into one — a conditi
 PAPER: Tegmark, M. — "Neural network interpretability: symmetry, geometry and formal verification" (2026)
   url: https://www.youtube.com/watch?v=nRrt7AczYV4
   doi:
-  cited_by: dafnybench_union_rate_2025, yao_gpt54_k50_rate, anchoringScope
+  cited_by: dafnybench_union_rate_2025, yao_gpt54_k50_rate, vericodingAnchoringScope
   "The IPAM lecture (recorded 2026-09-01) that the paper compiles. Its '96 % now' and '95 %' figures are recorded here against the papers that carry the denominators; its uncorroborated figures ('one week', 'five months') are not recorded as data."
 
 PAPER: Loughridge, C., Sun, Q., Ahrenbach, S., Cassano, F., Sun, C., Sheng, Y., Mudide, A., Misu, M. R. H., Amin, N., Tegmark, M. — "DafnyBench: A Benchmark for Formal Software Verification" (2024)
@@ -1784,7 +1784,7 @@ Recorded explicitly, because the tempting inference is the one to refuse. -/
     piece of prose the dashboard can display, that no implication runs between
     them, and that the "extractable fraction" measured here is a proxy with a
     headline denominator. -/
-def anchoringScope : List String :=
+def vericodingAnchoringScope : List String :=
   [ "PROVED, independent of any measurement: the six Interpretability theorem modules of session 902 — a kernel checks a proof against a specification, never the specification against intent; none of them imports this file and this file imports none of them."
   , "MEASURED, independent of any theorem: the benchmark sizes and solve counts above, the published rates as printed, and PhysProof's own honest-count profile at commit 2a36cb2d5 (557 genuine of 657; 123 spec-level failures of 680 kernel-accepted)."
   , "NOT CLAIMED: that any benchmark number validates any theorem here; that the extractable fraction has a measured denominator — our proxy counts attempted exports, not intents; that the lecture's uncorroborated figures (\"one week\", \"five months\") are data." ]
@@ -1826,7 +1826,7 @@ example :
   ⟨rfl, rfl⟩
 
 /-- Regression: the three-line anchoring scope is on record. -/
-example : anchoringScope.length = 3 := rfl
+example : vericodingAnchoringScope.length = 3 := rfl
 
 /-- Regression: the two independent corpora agree on the direction but not the
     size — PhysProof's 18 % sits below the vericoding audit's 24 %. -/

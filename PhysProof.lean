@@ -515,6 +515,20 @@ import PhysProof.Foundations.Cognition.AppraisalSurprisal
 import PhysProof.Validation.CognitiveArchitectureTest
 import PhysProof.Validation.CollectiveComputationTest
 import PhysProof.Foundations.Metatheory.CommonModelCompiled
+
+-- Foundations: Interpretability + Metatheory (Phase 10 — The Extractable
+-- Fraction, Compiled, Papers/extractable-fraction/; Max Tegmark's IPAM 2026
+-- lecture "Neural network interpretability: symmetry, geometry and formal
+-- verification" compiled into six theorem modules, a 25-claim register-sort
+-- and the self-measurement of PhysProof's own extractable fraction. s902.)
+import PhysProof.Foundations.Interpretability.ClockRepresentation
+import PhysProof.Foundations.Interpretability.StarvationBound
+import PhysProof.Foundations.Interpretability.ModularitySignature
+import PhysProof.Foundations.Interpretability.ParetoMDL
+import PhysProof.Foundations.Interpretability.HiddenSymmetry
+import PhysProof.Foundations.Interpretability.VerificationAsymmetry
+import PhysProof.Validation.VericodingTest
+import PhysProof.Foundations.Metatheory.TegmarkIPAM
 import PhysProof.Interactive.Explore
 
 -- ============================================================

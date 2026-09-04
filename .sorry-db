@@ -1,11 +1,11 @@
 {
-  "generated": "2026-08-31T20:36:44.133147",
+  "generated": "2026-09-03T17:54:33.199024",
   "stats": {
     "total": 8,
     "open": 7,
     "orphaned": 1,
     "total_sorry_tokens": 8,
-    "done": 657,
+    "done": 677,
     "done_historical": 819,
     "provenance_census": {
       "present": 680,
@@ -18,7 +18,7 @@
     "ready": 7,
     "blocked": 0,
     "stuck": 0,
-    "permanent": 26,
+    "permanent": 29,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -82,9 +82,9 @@
         "done_tokens": 38
       },
       "10": {
-        "open": 24,
+        "open": 27,
         "done": 13,
-        "open_tokens": 24,
+        "open_tokens": 27,
         "done_tokens": 13
       },
       "11": {
@@ -93,9 +93,7 @@
         "open_tokens": 2,
         "done_tokens": 4
       }
-    },
-    "done_scanner_raw": 677,
-    "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
+    }
   },
   "sorrys": [
     {
@@ -15910,6 +15908,141 @@
       "external_tracker_url": "",
       "statement_typechecks": true,
       "proof_kind": "permanent"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 866,
+      "name": "theorem extractable_denominator_unmeasurable",
+      "kind": "theorem",
+      "decl_name": "extractable_denominator_unmeasurable",
+      "status": "permanent",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "Tegmark, IPAM Foundations of Interpretability lecture, 2026-09-01,",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_alphabet_relativity",
+        "clock_representation",
+        "hidden_symmetry",
+        "honest_gaps",
+        "modularity_signature",
+        "pareto_mdl",
+        "starvation_bound",
+        "vericoding_test",
+        "verification_asymmetry"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-open-gap",
+        "paper-admission",
+        "permanent-by-design",
+        "extractable-fraction"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 900,
+      "name": "theorem asymptotic_internal_transparency_open",
+      "kind": "theorem",
+      "decl_name": "asymptotic_internal_transparency_open",
+      "status": "permanent",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "Tegmark, IPAM Foundations of Interpretability lecture, 2026-09-01,",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_alphabet_relativity",
+        "clock_representation",
+        "hidden_symmetry",
+        "honest_gaps",
+        "modularity_signature",
+        "pareto_mdl",
+        "starvation_bound",
+        "vericoding_test",
+        "verification_asymmetry"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-open-gap",
+        "paper-admission",
+        "permanent-by-design",
+        "extractable-fraction"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "line": 934,
+      "name": "theorem deploy_tools_not_minds_is_ought",
+      "kind": "theorem",
+      "decl_name": "deploy_tools_not_minds_is_ought",
+      "status": "permanent",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "Tegmark, IPAM Foundations of Interpretability lecture, 2026-09-01,",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_alphabet_relativity",
+        "clock_representation",
+        "hidden_symmetry",
+        "honest_gaps",
+        "modularity_signature",
+        "pareto_mdl",
+        "starvation_bound",
+        "vericoding_test",
+        "verification_asymmetry"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-open-gap",
+        "paper-admission",
+        "permanent-by-design",
+        "extractable-fraction"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -44991,6 +45124,301 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "id": "clock_representation",
+      "label": "Clock Representation (the clock is an additive character)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "holographic_memory"
+      ],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "The \"clock\" algorithm that grokked modular-addition networks converge on (Liu et al. 2022; Nanda et al. 2023; Zhong et al. 2023; Tegmark, IPAM 2026 lecture at 2:32\u20134:37 and 10:49), stated as mathematics and kernel-checked. The embedding a \u21a6 exp(2\u03c0i a/n) is Mathlib's additive character ZMod.toCircle, so (i) clock_hom \u2014 addition mod n IS angle addition, and associativity and commutativity come for free from the circle group; (ii) clock_faithful \u2014 distinct residues get distinct angles; (iii) clock_readout_identity \u2014 the logit cos(w(a+b\u2212c)) expands into exactly the products of embedded sines and cosines that the network's layers were found to compute, and clock_readout_le_one \u2014 the readout is at most 1 and equals 1 at the correct answer c = a + b. Then the helix (Kantamneni & Tegmark 2025; Engels et al. 2025; lecture 9:18) \u2014 circles_forget_magnitude_general shows every finite torus of clocks with periods T\u2081\u2026T\u2098 has the common kernel \u220fT\u2c7c, torus_not_injective that the torus map \u2115 \u2192 \u220f ZMod T\u1d62 therefore cannot be injective, and helix_injective that one added linear coordinate restores faithfulness while helix_circle_periodic keeps each circle coordinate computing k mod T\u1d62 \u2014 this is WHY a language model representing integers uses a helix, not a torus. Finally parallelogram_iff, Liu et al.'s lemma \u2014 for a linear embedding a + k\u00b7b with b \u2260 0 the parallelogram relation E(i)+E(j) = E(m)+E(n) holds iff i+j = m+n (their RQI = 1 for linear representations).",
+      "relevance": "Tegmark's lecture argues that networks trained on a symmetric task rediscover the symmetry's own representation theory \u2014 the Fourier characters of \u2124/n \u2014 and that this is what makes them interpretable. This module proves the representation-theoretic content that argument rests on \u2014 the clock is a homomorphism into the circle group, it is injective, its readout is the cosine of a phase difference maximised at the right answer, and a magnitude coordinate is forced the moment one wants to represent unbounded integers faithfully. It proves nothing about which representation a network finds; it fixes what the found representation IS once it is found. The same characters diagonalise the circular convolution of holographic_memory, which is why that node is upstream.",
+      "diffRationale": "Easy by design \u2014 every statement is a direct corollary of Mathlib's AddChar / ZMod.toCircle / CharP infrastructure, the trigonometric addition formulas, or a two-line cancellation in a real vector space. The value is in stating the interpretability claims precisely enough to be kernel-checked, not in proof difficulty. Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded.",
+      "ref": "Liu, Kitouni, Nolte, Michaud, Tegmark, Williams, \"Towards Understanding Grokking\", NeurIPS 2022 (arXiv:2205.10343); Nanda, Chan, Lieberum, Smith, Steinhardt, \"Progress measures for grokking via mechanistic interpretability\", ICLR 2023 (arXiv:2301.05217); Zhong, Liu, Tegmark, Andreas, \"The Clock and the Pizza\", NeurIPS 2023 (arXiv:2306.17844); Kantamneni & Tegmark, \"Language Models Use Trigonometry to Do Addition\" (arXiv:2502.00873); Engels, Michaud, Liao, Gurnee, Tegmark, \"Not All Language Model Features Are One-Dimensionally Linear\", ICLR 2025 (arXiv:2405.14860); Tegmark, IPAM 2026 lecture (YouTube nRrt7AczYV4, recorded 2026-09-01) at 2:32\u20134:37, 9:18, 10:49",
+      "url": "https://physproof.thisness.us/extractable-fraction",
+      "links": [
+        {
+          "title": "The Extractable Fraction, Compiled (paper)",
+          "url": "https://physproof.thisness.us/extractable-fraction",
+          "type": "paper"
+        },
+        {
+          "title": "Tegmark, Neural network interpretability \u2014 symmetry, geometry and formal verification (IPAM 2026 lecture)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "type": "video"
+        },
+        {
+          "title": "Liu et al. 2022, Towards Understanding Grokking \u2014 An Effective Theory of Representation Learning",
+          "url": "https://arxiv.org/abs/2205.10343",
+          "type": "paper"
+        },
+        {
+          "title": "Nanda et al. 2023, Progress measures for grokking via mechanistic interpretability",
+          "url": "https://arxiv.org/abs/2301.05217",
+          "type": "paper"
+        },
+        {
+          "title": "Zhong et al. 2023, The Clock and the Pizza",
+          "url": "https://arxiv.org/abs/2306.17844",
+          "type": "paper"
+        },
+        {
+          "title": "Kantamneni & Tegmark 2025, Language Models Use Trigonometry to Do Addition",
+          "url": "https://arxiv.org/abs/2502.00873",
+          "type": "paper"
+        },
+        {
+          "title": "Engels et al. 2025, Not All Language Model Features Are One-Dimensionally Linear",
+          "url": "https://arxiv.org/abs/2405.14860",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "id": "hidden_symmetry",
+      "label": "Hidden Symmetry (Gullstrand\u2013Painlev\u00e9 pullback)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "hawking_area_theorem"
+      ],
+      "witness_level": "intended",
+      "domain": "cosmology_gravity",
+      "desc": "The symmetry Liu & Tegmark's network \"found in about an hour\", verified exactly. Eight theorems on the (t, r) block of the Schwarzschild metric (G = c = 1, signature (\u2212,+)): (i) the Gullstrand\u2013Painlev\u00e9 chart T = t + f(r), f' = \u221a(2M/r)/(1 \u2212 2M/r), pulls the Schwarzschild block back to the GP block \u2014 J\u1d40 g J = g' is an exact matrix identity for every M > 0 and r > 2M; (ii) the T = const slice has radial entry 1, the Euclidean value; (iii) at r = 2M the GP block is the finite matrix !![0, 1; 1, 1]; (iv) the Schwarzschild rr-entry exceeds any bound B at some r > 2M; (v) the Jacobian is unimodular, det J = 1; (vi) det g_GP = \u22121 wherever 2M/r \u2265 0 and (vii) det g_Schw = \u22121 off the horizon, so the GP chart is a nondegenerate Lorentzian metric through and inside the horizon. Zero sorrys, zero axioms.",
+      "relevance": "Tegmark's IPAM 2026 lecture (12:26\u201314:33) uses the Gullstrand\u2013Painlev\u00e9 rediscovery as the flagship example of a hidden symmetry that a symmetry-loss PDE finds automatically \u2014 \"it took about an hour\" for a result that historically took years. This module pins down what is being rediscovered \u2014 an exact coordinate identity, not an approximation \u2014 and its payoff: Schwarzschild's \"you die at r = 2M\" (13:28) is a property of the chart, not the geometry. What the network found is kernel-checkable; whether a network finds it is an empirical claim this module does not make.",
+      "diffRationale": "Easy. 2\u00d72 real matrices with explicit entries; the pullback closes by fin_cases + field_simp + one linear_combination on \u03b2\u00b2 = 1 \u2212 A; horizon regularity is div_self + Real.sqrt_one; unboundedness is a concrete witness r = 2M + 2M/(max B 1 + 1); the determinants are det_fin_two_of. Zero sorrys, zero axioms.",
+      "ref": "Liu & Tegmark, Phys. Rev. Lett. 128, 180201 (2022), App. D; Painlev\u00e9, C. R. Acad. Sci. 173, 677 (1921); Gullstrand, Ark. Mat. Astron. Fys. 16(8), 1 (1922); Schwarzschild, Sitzungsber. Preuss. Akad. Wiss. 189 (1916); Hamilton & Lisle, Am. J. Phys. 76, 519 (2008); Tegmark, IPAM 2026 lecture 12:26\u201314:33",
+      "url": "https://physproof.thisness.us/extractable-fraction",
+      "links": [
+        {
+          "title": "The Extractable Fraction, Compiled (paper)",
+          "url": "https://physproof.thisness.us/extractable-fraction",
+          "type": "paper"
+        },
+        {
+          "title": "Liu & Tegmark 2022, Machine-learning hidden symmetries",
+          "url": "https://doi.org/10.1103/PhysRevLett.128.180201",
+          "type": "paper"
+        },
+        {
+          "title": "Hamilton & Lisle 2008, The river model of black holes",
+          "url": "https://doi.org/10.1119/1.2830526",
+          "type": "paper"
+        },
+        {
+          "title": "Tegmark, IPAM 2026 lecture (YouTube nRrt7AczYV4)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/ModularitySignature.lean",
+      "id": "modularity_signature",
+      "label": "Modularity Signature (the smoking gun is a chain rule)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "The gradient tests AI Feynman 2.0 uses to detect graph modularity in a fitted function, proved as real calculus. Additive symmetry f(x,y) = F(x+y) is characterized exactly for differentiable f on \u211d\u00b2 \u2014 the directional derivative along (1,\u22121) vanishes everywhere IF AND ONLY IF f factors through x+y with a differentiable F (`separable_iff`; the two directions are `separable_necessary` and `separable_sufficient`, the witness being F(s) = f(s,0)). Difference symmetry f = F(x\u2212y) gives the mirror test along (1,1). Compositionality f = g(h(x)) gives Eq. (1) of the paper, \u2207f = g\u2032(h)\u00b7\u2207h, as an identity of Fr\u00e9chet derivatives on any real normed space (`compositional_gradient_parallel`, `compositional_fderiv_eq_smul`), and the generalized-symmetry test \u2207_{x\u2032} f \u2225 \u2207h is its corollary. Multiplicative symmetry f = F(xy) gives x\u00b7\u2202\u2081f = y\u00b7\u2202\u2082f, with the converse on the open positive quadrant by integrating along the product-preserving curve (x\u00b7e\u1d57, y\u00b7e\u207b\u1d57).",
+      "relevance": "Tegmark's IPAM 2026 lecture (29:07\u201336:32) presents graph modularity as the mechanism that lets AI Feynman turn a neural-network fit into a formula \u2014 the fit is probed for gradient signatures, and each signature licenses a decomposition that shrinks the search. This module proves the signatures are sound (a decomposition forces its signature) and, for the additive and multiplicative cases, complete (the signature forces the decomposition). The smoking gun is nothing more exotic than the chain rule plus the mean-value theorem, which is exactly why the tests can be trusted and exactly what any claim of extracted structure rests on.",
+      "diffRationale": "Fr\u00e9chet-derivative bookkeeping on \u211d \u00d7 \u211d (fst/snd composition, comp_hasDerivAt_of_eq for the integration curve, is_const_of_deriv_eq_zero for the integration step); the multiplicative converse needs exp derivatives and exp_log on the positive quadrant. Zero sorrys, zero axioms.",
+      "ref": "Udrescu, Tan, Feng, Neto, Wu & Tegmark, \"AI Feynman 2.0: Pareto-optimal symbolic regression exploiting graph modularity\", NeurIPS 2020, arXiv:2006.10782, Table 1 and Eqs. (1)\u2013(2); Udrescu & Tegmark, \"AI Feynman\", Science Advances 6, eaay2631 (2020), arXiv:1905.11481; Tegmark, IPAM lecture 2026-09-01 (YouTube nRrt7AczYV4), 29:07\u201336:32",
+      "url": "https://physproof.thisness.us/extractable-fraction",
+      "links": [
+        {
+          "title": "The Extractable Fraction, Compiled (paper)",
+          "url": "https://physproof.thisness.us/extractable-fraction",
+          "type": "paper"
+        },
+        {
+          "title": "Udrescu et al., AI Feynman 2.0 (NeurIPS 2020, arXiv:2006.10782)",
+          "url": "https://arxiv.org/abs/2006.10782",
+          "type": "paper"
+        },
+        {
+          "title": "Udrescu & Tegmark, AI Feynman (Science Advances 2020)",
+          "url": "https://doi.org/10.1126/sciadv.aay2631",
+          "type": "paper"
+        },
+        {
+          "title": "Tegmark, Neural network interpretability (IPAM 2026 lecture)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "id": "pareto_mdl",
+      "label": "Pareto MDL (simplicity is a scalarization)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "goodhart_divergence"
+      ],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "The order theory under AI Feynman 2.0's \"Pareto-optimal symbolic regression\", proved. Total description length `mdl` (complexity bits + inaccuracy bits) is strictly monotone for the product order on \u211d \u00d7 \u211d, so every `mdl`-minimizer over any candidate set is Pareto-minimal \u2014 no candidate is both simpler and more accurate (`mdl_strictMono`, `mdl_minimizer_pareto`, `pareto_of_minimal`, `no_strict_dominator`) \u2014 and every finite nonempty candidate set has one (`mdl_minimizer_exists`). The same holds for every positive exchange rate \u03bb between the two kinds of bits (`weighted_mdl_minimizer_pareto`): the \u03bb-family sweeps the supported points of the frontier, the slide's convex corners (`IsScalarizationMinimizer`, `scalarization_minimizer_pareto`). The description-length primitives of \u00a72 \u2014 log\u2082 n, log\u2082(1+|m|), log\u208a(x) = \u00bd log\u2082(1+x\u00b2), \u03b5 = 2\u207b\u00b3\u2070, and complexity + \u03a3 log\u208a(r\u1d62/\u03b5) as a literal `mdl` value \u2014 are defined with their basic properties, and the slide's four-point kinetic-energy frontier is a `Finset` on which the `mdl`-minimizer is Einstein's formula and mv\u00b2/2 is Pareto-minimal (approximate pixel-read coordinates, flagged as such).",
+      "relevance": "At 35:00 of the IPAM lecture Tegmark reads formulas off the convex corners of a Pareto frontier of complexity against inaccuracy. Simplicity there is not a second criterion bolted onto accuracy; it is one axis of a two-dimensional order, and choosing a formula is choosing how to collapse that order to a scalar. This module proves what the collapse can and cannot do: any monotone scalarization \u2014 MDL at any exchange rate \u2014 lands on the frontier and never on a dominated point, which is the positive half of the story whose negative half is `PhysProof.ProofEconomy.no_faithful_proxy_of_no_common_optimum` in Goodhart.lean (when goals diverge, no single scalar has a maximizer). Between them: a Pareto frontier can be swept by scalarizations, but not collapsed into one.",
+      "diffRationale": "StrictMono of a linear form on \u211d \u00d7 \u211d via Prod.lt_iff; Minimal / MinimalFor from Mathlib.Order.Minimal with minimal_of_strictMonoOn and Finset.exists_minimalFor; logb inequalities for log\u208a; norm_num case analysis on a four-element Finset. Zero sorrys, zero axioms.",
+      "ref": "Udrescu, Tan, Feng, Neto, Wu & Tegmark, \"AI Feynman 2.0\", NeurIPS 2020, arXiv:2006.10782, \u00a72 (description lengths) and Fig. 1 caption (\"Convex corners reveal particularly useful formulas\"); Rissanen, \"Modeling by shortest data description\", Automatica 14 (1978) 465\u2013471; Tegmark, IPAM lecture 2026-09-01 (YouTube nRrt7AczYV4), 35:00",
+      "url": "https://physproof.thisness.us/extractable-fraction",
+      "links": [
+        {
+          "title": "The Extractable Fraction, Compiled (paper)",
+          "url": "https://physproof.thisness.us/extractable-fraction",
+          "type": "paper"
+        },
+        {
+          "title": "Udrescu et al., AI Feynman 2.0 (NeurIPS 2020, arXiv:2006.10782)",
+          "url": "https://arxiv.org/abs/2006.10782",
+          "type": "paper"
+        },
+        {
+          "title": "Rissanen 1978, Modeling by shortest data description",
+          "url": "https://doi.org/10.1016/0005-1098(78)90005-5",
+          "type": "paper"
+        },
+        {
+          "title": "Tegmark, Neural network interpretability (IPAM 2026 lecture)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "id": "starvation_bound",
+      "label": "Starvation Bound (identification is counting)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "clock_representation",
+        "shannon_entropy",
+        "source_coding"
+      ],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "The counting content of Tegmark's \"intelligence through starvation\" (IPAM 2026 lecture, phase diagram at 5:08\u20137:16, description-length table at 7:47; Baek, Li & Tegmark arXiv:2410.08255v1; Baek, Liu & Tegmark, GenEFT, Phys. Rev. E 111, 035307). Three parts. (1) IDENTIFICATION IS PIGEONHOLE \u2014 identification_lower_bound: a learner that identifies every one of N hypotheses from k bits of training signal needs 2^k \u2265 N, so identification_bits: log\u2082 N \u2264 k; instantiated for function classes (function_identification_bits: d\u00b7\u230alog\u2082 n\u230b \u2264 k for maps Fin d \u2192 Fin n) and for n\u00d7n lookup tables (table_identification_bits: n\u00b2\u00b7\u230alog\u2082 n\u230b \u2264 k). (2) THE GOLDILOCKS WINDOW \u2014 the slide's description lengths as \u2115-valued definitions (genericRelationBits n\u00b2, symmetricRelationBits n(n+1)/2, reflexiveRelationBits n(n\u22121), equivalenceBits n\u2308log\u2082 k\u2309, totalOrderBits \u2308log\u2082 n!\u2309, completeBipartiteBits n, treeBits n\u2308log\u2082 d\u2309) plus the Cayley-table pair tableBits n\u00b2\u2308log\u2082 n\u2309 and circleBits n\u2308log\u2082 n\u2309; goldilocks_window: for n \u2265 2, circleBits n < tableBits n, and goldilocks_width: the band is exactly n(n\u22121)\u2308log\u2082 n\u2309 bits wide \u2014 a decoder whose capacity lies in [circleBits n, tableBits n) can hold the clock but not the table. (3) THE REVEALED FRACTION \u2014 GenEFT Eq. (3) f(m) = 1 \u2212 (1 \u2212 1/b)^m as revealedFraction, with revealedFraction_zero, revealedFraction_lt_one, revealedFraction_mono, revealedFraction_tendsto_one and eureka_exists: for every target fraction \u03b1 < 1 some sample count m reveals more than \u03b1. This is a counting model of what FITS, not a theorem about what gradient descent FINDS.",
+      "relevance": "The lecture's central mechanism is that a model too small to memorise the lookup table is starved onto the structured solution, and that the number of training bits at which it \"gets it\" is predicted by the description length of the structure. Part (1) is the information-theoretic floor under that prediction \u2014 no learner, however clever, identifies N hypotheses from fewer than log\u2082 N bits; part (2) is the formal shadow of the phase diagram's Goldilocks zone, proved nonempty and measured; part (3) is the effective-theory curve GenEFT fits to real training runs, with its qualitative shape proved. The coding-theoretic reading of \"b bits\" is PhysProof.InformationTheory.entropy_le_expected_length and crossEntropy_coding_theorem in Foundations/InformationTheory/SourceCoding.lean.",
+      "diffRationale": "Easy by design \u2014 Fintype.card_le_of_surjective plus Fintype.card_fun for the pigeonhole; Nat.clog_pos and Nat.mul_lt_mul_right for the window; Nat.mul_sub_one and Nat.add_sub_of_le for its width; pow_pos, pow_le_pow_of_le_one and tendsto_pow_atTop_nhds_zero_of_lt_one for the revealed fraction. The contribution is a precise statement of the counting claims the lecture's argument rests on. Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded.",
+      "ref": "Baek, Li, Tegmark, \"Generalization from Starvation: Hints of Universality in LLM Knowledge Graph Learning\", arXiv:2410.08255v1 (2024); Baek, Liu, Tegmark, \"GenEFT: Understanding Statics and Dynamics of Model Generalization via Effective Theory\", Phys. Rev. E 111, 035307 (2025), arXiv:2402.05916, Eq. (3) and Table 2; Liu, Kitouni, Nolte, Michaud, Tegmark, Williams, \"Towards Understanding Grokking\", NeurIPS 2022 (arXiv:2205.10343), the phase diagram; Tegmark, IPAM 2026 lecture (YouTube nRrt7AczYV4, recorded 2026-09-01) at 5:08\u20137:16 and 7:47",
+      "url": "https://physproof.thisness.us/extractable-fraction",
+      "links": [
+        {
+          "title": "The Extractable Fraction, Compiled (paper)",
+          "url": "https://physproof.thisness.us/extractable-fraction",
+          "type": "paper"
+        },
+        {
+          "title": "Tegmark, Neural network interpretability \u2014 symmetry, geometry and formal verification (IPAM 2026 lecture)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "type": "video"
+        },
+        {
+          "title": "Baek, Li & Tegmark 2024, Generalization from Starvation (v1)",
+          "url": "https://arxiv.org/abs/2410.08255v1",
+          "type": "paper"
+        },
+        {
+          "title": "Baek, Liu & Tegmark 2025, GenEFT (Phys. Rev. E 111, 035307)",
+          "url": "https://arxiv.org/abs/2402.05916",
+          "type": "paper"
+        },
+        {
+          "title": "Liu et al. 2022, Towards Understanding Grokking \u2014 the phase diagram",
+          "url": "https://arxiv.org/abs/2205.10343",
+          "type": "paper"
+        },
+        {
+          "title": "Shannon's source coding theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Shannon%27s_source_coding_theorem",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+      "id": "verification_asymmetry",
+      "label": "Verification Asymmetry (the needle and the haystack)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "gap_undecidability",
+        "cogarch_bisim_undecidable",
+        "bf_it_from_bit"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "The needle-and-haystack asymmetry behind Tegmark's formal-verification programme, proved from Mathlib's computability library. (i) Checking a step-bounded certificate \u2014 fuel k, code c, input n \u21a6 evaln k c n \u2014 is computable, indeed primitive recursive (certificate_check_computable); (ii) deciding whether ANY certificate exists, i.e. whether eval c n halts, is not (certificate_search_uncomputable, the halting problem, for every n); (iii) the two are the same object \u2014 eval c n halts iff some fuel k certifies a value (certificate_iff_halts); (iv) Rice's theorem: whether an exported program computes the same function as a fixed program c\u2080 is undecidable as soon as any program differs from c\u2080 (export_equivalence_undecidable), so self-export cannot be self-verified by a uniform procedure \u2014 transparency has to be architected; (v) the decidable half: on a finite input set with a fixed fuel budget, agreement is a finite conjunction of Option \u2115 equalities and its Decidable instance is inferred (FuelBoundedAgree), agreement at every finite budget is exactly extensional equality (eval_eq_of_forall_fuelBoundedAgree), and at fuel 0 every pair agrees vacuously \u2014 the specification gap in miniature (fuelBoundedAgree_of_fuel_zero). Zero sorrys, zero axioms.",
+      "relevance": "Tegmark's IPAM 2026 lecture (42:14\u201343:15) grounds provable safety in one asymmetry \u2014 \"much harder to find a needle in a haystack than to verify that it's a needle \u2026 the only thing you have to understand is the statement of the theorem or the spec and the 300 line little proof checker\" \u2014 and its Asymptotic Internal Transparency Conjecture (37:03\u201338:36) adds that an extractable fraction \u2192 1 is \"possible to architect\". Both halves of the asymmetry are theorems here, about one predicate; and Rice's theorem is why the conjecture's \"architect\" clause is load-bearing rather than decorative. The finite, decidable regime is where PhysProof's own it_from_bit closes by pure-kernel decide (docs/AXIOM-LEDGER.md \u00a73: 10\u00b3\u201310\u2076 interpreter steps).",
+      "diffRationale": "Medium. All content is one-line applications of Mathlib \u2014 primrec_evaln.to_comp, ComputablePred.halting_problem, ComputablePred.rice\u2082, evaln_sound/evaln_complete \u2014 but the Rice instance needs the set-membership bookkeeping written out and the FuelBoundedAgree layer needs care about what the kernel can and cannot unfold (Mathlib's evaln is well-founded-compiled, so concrete instances close by its equation lemmas, not by decide). Zero sorrys, zero axioms.",
+      "ref": "Tegmark & Omohundro, arXiv:2309.01933 (2023) \u00a73, \u00a75; Dalrymple et al., arXiv:2405.06624 (2024); Church, Am. J. Math. 58, 345 (1936); Turing, Proc. LMS s2-42, 230 (1936); Rice, Trans. AMS 74, 358 (1953); G\u00f6del to von Neumann, 20 March 1956; Carneiro, arXiv:2403.14064 (2024); Tegmark, IPAM 2026 lecture 37:03\u201338:36 and 42:14\u201343:15",
+      "url": "https://physproof.thisness.us/extractable-fraction",
+      "links": [
+        {
+          "title": "The Extractable Fraction, Compiled (paper)",
+          "url": "https://physproof.thisness.us/extractable-fraction",
+          "type": "paper"
+        },
+        {
+          "title": "Tegmark & Omohundro 2023, Provably safe systems",
+          "url": "https://arxiv.org/abs/2309.01933",
+          "type": "paper"
+        },
+        {
+          "title": "Dalrymple et al. 2024, Towards Guaranteed Safe AI",
+          "url": "https://arxiv.org/abs/2405.06624",
+          "type": "paper"
+        },
+        {
+          "title": "Rice 1953, Classes of recursively enumerable sets and their decision problems",
+          "url": "https://doi.org/10.1090/S0002-9947-1953-0053041-6",
+          "type": "paper"
+        },
+        {
+          "title": "Carneiro 2024, Lean4Lean",
+          "url": "https://arxiv.org/abs/2403.14064",
+          "type": "paper"
+        },
+        {
+          "title": "Tegmark, IPAM 2026 lecture (YouTube nRrt7AczYV4)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
       "body": "# Brainfuck: Syntax, Semantics, and Parser\n\nThis file defines the [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck)\nprogramming language in Lean 4:\n- The instruction set as an inductive type\n- Machine state (infinite tape, pointer, I/O buffers)\n- Small-step [operational semantics](https://en.wikipedia.org/wiki/Operational_semantics) (`BFStep` relation)\n- Reflexive-transitive closure (`BFMultiStep`)\n- Determinism of the step relation (`bfStep_deterministic`)\n- A total recursive-descent parser (`bfParse`)\n- Pretty-printer (`instrListToString`)\n- Roundtrip theorem (`parse_instrListToString`)\n\n## Main definitions\n\n* `PhysProof.BFInstruction` -- the 8 BF commands as an inductive type\n* `PhysProof.BFState` -- machine state (infinite tape, pointer, I/O)\n* `PhysProof.BFStep` -- small-step operational semantics relation\n* `PhysProof.BFMultiStep` -- reflexive-transitive closure of `BFStep`\n* `PhysProof.bfParse` -- total recursive-descent parser with well-founded recursion\n\n## \"It from Bit\" context\n\n[Wheeler (1990)](https://philpapers.org/rec/WHEIFB) proposed that every\nphysical quantity derives its meaning from binary yes/no observations --\n\"[it from bit](https://en.wikipedia.org/wiki/It_from_bit).\" Brainfuck, a\n[Turing-complete](https://en.wikipedia.org/wiki/Turing_completeness)\nlanguage operating on a tape of bytes, is the minimal computational substrate\nwe use to ground the connection between computation, information, and physics.\n\n## Connection to Yang-Mills\n\nThe [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nproblem asks whether a spectral gap exists. This file provides the\ncomputational substrate: if such a gap exists, a BF program can detect it\n(see `ItFromBit.lean`). The chain runs: BF syntax -> interpreter ->\ngap detector -> correctness -> It from Bit -> bridge to `HasMassGap`.",
       "id": "bf_syntax",
@@ -46220,6 +46648,81 @@
       ],
       "axiom_count": 0,
       "status": "done",
+      "sorry_count": 3
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "id": "tegmark_ipam_compiled",
+      "label": "Tegmark IPAM 2026 (The Extractable Fraction, compiled)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "clock_representation",
+        "starvation_bound",
+        "modularity_signature",
+        "pareto_mdl",
+        "hidden_symmetry",
+        "verification_asymmetry",
+        "vericoding_test",
+        "awareness_alphabet_relativity",
+        "honest_gaps"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "Max Tegmark's IPAM lecture \"Neural network interpretability: symmetry, geometry and formal verification\" (Foundations of Interpretability workshop, recorded 2026-09-01) compiled into a machine-checkable register-sort of twenty-five claims across seven verdicts \u2014 7 provenInHouse \u00b7 2 partialAnalogy \u00b7 3 empiricallyAnchored \u00b7 1 selfApplied \u00b7 2 correctedInHouse \u00b7 3 permanentGap \u00b7 7 outOfScope (tegmark_claims_audit). Headline: the lecture's trust argument \u2014 \"you only need to trust the spec and the 300-line checker\" \u2014 certifies exactly one member of that two-member trusted base. Mathlib computability certifies the checker (checking a step-bounded certificate is primitive recursive; finding one is the halting problem); nothing certifies the spec, and PhysProof's own honest-count instrument measures the spec-level failure rate of its kernel-accepted closures at 123 of 680 (\u224818 %), beside the vericoding benchmark's own audit of its successes (\u224824 %). Three permanent sorrys by design (the Asymptotic Internal Transparency Conjecture, the unmeasured denominator of the extractable fraction, and deploy-tools-not-minds as an is\u2192ought step), tagged extractable-fraction / permanent-by-design, DO NOT DISCHARGE.",
+      "relevance": "The lecture's fifth act describes, as a programme, what this repository already is \u2014 a neural network exporting learned physics into kernel-checked Lean (it_from_bit is a 102-instruction program with a pure-kernel correctness theorem). The compiled verdicts therefore cut both ways: the geometry claims of the first four acts become elementary theorems (a clock is an additive character; a torus of clocks cannot carry magnitude; the additive-symmetry gradient test is sound and complete; MDL minimizers are Pareto points; the Gullstrand\u2013Painlev\u00e9 slice is flat), while the trust argument of the fifth act is corrected on the one point the honest-count framework exists to see. Self-applied, unflatteringly: this project's extractable fraction, measured with its own instrument, is 557 of 657, not 1.",
+      "diffRationale": "inductive TegmarkClaim (25) + TegmarkVerdict (7) + total classifier + 25 rfl-exhibits + 9 proved-by-reuse bridge theorems (six Interpretability modules, it_from_bit, AlphabetRelativity, VerificationAsymmetry) + omnibus distribution by decide + 3 permanent honest-gap sorrys with CANDOR paragraphs. Zero axioms; three permanent sorrys by design; no native_decide. The classifier is a tautology of construction and says so in-module, per heartbeat 85.",
+      "ref": "M. Tegmark, \"Neural network interpretability: symmetry, geometry and formal verification\", IPAM Foundations of Interpretability workshop, UCLA, 2026-09-01 (YouTube nRrt7AczYV4, CC-BY); Bursuc et al., \"A benchmark for vericoding\", arXiv:2509.22908 (2025); Tegmark & Omohundro, \"Provably safe systems\", arXiv:2309.01933 (2023); Dalrymple et al., \"Towards Guaranteed Safe AI\", arXiv:2405.06624 (2024); Liu & Tegmark, PRL 128, 180201 (2022); Udrescu et al., NeurIPS 2020, arXiv:2006.10782; Liu et al., NeurIPS 2022, arXiv:2205.10343; Kantamneni & Tegmark, arXiv:2502.00873 (2025)",
+      "url": "https://physproof.thisness.us/extractable-fraction",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-09-03",
+      "links": [
+        {
+          "title": "The Extractable Fraction, Compiled (paper)",
+          "url": "https://physproof.thisness.us/extractable-fraction",
+          "type": "paper"
+        },
+        {
+          "title": "Tegmark, IPAM Foundations of Interpretability lecture (video)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "type": "paper"
+        },
+        {
+          "title": "IPAM Foundations of Interpretability workshop (programme)",
+          "url": "https://www.ipam.ucla.edu/programs/workshops/foundations-of-interpretability/",
+          "type": "node"
+        },
+        {
+          "title": "A benchmark for vericoding (arXiv:2509.22908)",
+          "url": "https://arxiv.org/abs/2509.22908",
+          "type": "paper"
+        },
+        {
+          "title": "Towards Guaranteed Safe AI (arXiv:2405.06624)",
+          "url": "https://arxiv.org/abs/2405.06624",
+          "type": "paper"
+        },
+        {
+          "title": "Provably safe systems (arXiv:2309.01933)",
+          "url": "https://arxiv.org/abs/2309.01933",
+          "type": "paper"
+        },
+        {
+          "title": "Proof Indigestion, Compiled (the Goodhart and is\u2192ought precedents)",
+          "url": "https://physproof.thisness.us/proof-indigestion",
+          "type": "paper"
+        },
+        {
+          "title": "The In-Verse Elephant, Compiled (the is\u2192ought admission)",
+          "url": "https://physproof.thisness.us/in-verse-elephant",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
       "sorry_count": 3
     },
     {
@@ -58484,6 +58987,79 @@
         {
           "title": "Margolus & Levitin 1998: The maximum speed of dynamical evolution",
           "url": "https://arxiv.org/abs/quant-ph/9710043",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "id": "vericoding_test",
+      "label": "Vericoding Validation (Tegmark IPAM 2026)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "The empirical anchor for \"The Extractable Fraction, Compiled\", the paper compiled from Max Tegmark's IPAM lecture \"Neural network interpretability: symmetry, geometry and formal verification\" (recorded 2026-09-01). Records, as exact-count Measurements, the benchmark sizes and solve counts the lecture leans on (DafnyBench 782; vericoding 12,504 = 3,029 Dafny + 2,334 Verus + 7,141 Lean; the 423-spec Lean subset behind the \"95 %\" headline; MIPS 32 of 62 against GPT-4's 30; AI Feynman 100 of 100 against Eureqa's 71; the Engels et al. month and weekday accuracies; 4,833 benchmark-defect findings of which 398 certified), the published rates without denominators as \u211a defs, and PhysProof's own honest-count profile at commit 2a36cb2d5 \u2014 557 genuine of a 657 headline (extractable fraction 557/657, between 84 % and 85 %) and 123 spec-level failures among 680 kernel-accepted closures (between 18 % and 19 %). Thirty-nine Measurements, thirteen \u211a defs, forty-five theorems, one TestablePrediction on the spec-failure count, two named falsifiers.",
+      "relevance": "The lecture's thesis is that formal verification makes AI output trustworthy. The paper's reply is that a kernel checks a proof against a specification and never the specification against intent, so the trustworthy part of any verified corpus is its extractable fraction \u2014 the closures whose specification says what was meant. This file measures that fraction on the one corpus it can audit completely (PhysProof itself, through .proof-kind-summary.json) and sets it beside the vericoding paper's manual audit of successful outputs (9 % weak specifications + 15 % poor translations = 24 %). Two independent corpora put spec-level failure above one in seven. None of the benchmark numbers is evidence for any theorem here and no theorem here is evidence for a benchmark number; anchoringScope says which is which.",
+      "diffRationale": "Thirty-nine Measurement records (exact counts, DOIs where the source has one, the ProofEconomyTest self-measurement idiom where the instrument is PhysProof's own), thirteen \u211a defs for published rates and derived totals, forty-five theorems including the extractable-fraction and spec-failure-rate identities with two-sided brackets, a TestablePrediction over the spec-failure count with a band violable in both directions, and two falsifiers. Zero sorrys, zero axioms.",
+      "ref": "M. Tegmark, \"Neural network interpretability: symmetry, geometry and formal verification\", IPAM lecture (2026-09-01), YouTube nRrt7AczYV4; Loughridge et al., arXiv:2406.08467 (2024); Bursuc et al., arXiv:2509.22908 (2025); Yao, arXiv:2605.27485 (2026); Michaud et al., arXiv:2402.05110 (2024); Udrescu & Tegmark, Sci. Adv. 6, eaay2631 (2020); Engels et al., ICLR 2025, arXiv:2405.14860; Ammanamanchi, Bhat & Biderman, arXiv:2606.29493 (2026); PhysProof .proof-kind-summary.json at 2a36cb2d5",
+      "url": "https://physproof.thisness.us/extractable-fraction",
+      "links": [
+        {
+          "title": "The Extractable Fraction, Compiled (paper)",
+          "url": "https://physproof.thisness.us/extractable-fraction",
+          "type": "paper"
+        },
+        {
+          "title": "Tegmark, IPAM 2026 lecture (YouTube)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "type": "node"
+        },
+        {
+          "title": "DafnyBench (arXiv:2406.08467)",
+          "url": "https://arxiv.org/abs/2406.08467",
+          "type": "paper"
+        },
+        {
+          "title": "A benchmark for vericoding (arXiv:2509.22908)",
+          "url": "https://arxiv.org/abs/2509.22908",
+          "type": "paper"
+        },
+        {
+          "title": "Yao, agent-guided tree search (arXiv:2605.27485)",
+          "url": "https://arxiv.org/abs/2605.27485",
+          "type": "paper"
+        },
+        {
+          "title": "MIPS, program synthesis via mechanistic interpretability (arXiv:2402.05110)",
+          "url": "https://arxiv.org/abs/2402.05110",
+          "type": "paper"
+        },
+        {
+          "title": "AI Feynman (Science Advances 2020)",
+          "url": "https://doi.org/10.1126/sciadv.aay2631",
+          "type": "paper"
+        },
+        {
+          "title": "Engels et al., ICLR 2025 (arXiv:2405.14860)",
+          "url": "https://arxiv.org/abs/2405.14860",
+          "type": "paper"
+        },
+        {
+          "title": "Faults in Our Formal Benchmarking (arXiv:2606.29493)",
+          "url": "https://arxiv.org/abs/2606.29493",
+          "type": "paper"
+        },
+        {
+          "title": "Validation as Proof (methodology paper)",
+          "url": "https://physproof.thisness.us/validation-as-proof",
           "type": "paper"
         }
       ],
