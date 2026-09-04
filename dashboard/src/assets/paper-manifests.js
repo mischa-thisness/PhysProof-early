@@ -133,9 +133,9 @@ export const PAPER_MANIFESTS = {
  },
  "proof-indigestion": {
   "title": "Proof Indigestion, Compiled",
-  "anchor_modules": 5,
-  "closure_modules": 15,
-  "node_bearing": 15,
+  "anchor_modules": 6,
+  "closure_modules": 16,
+  "node_bearing": 16,
   "axiom_count_sum": 0,
   "sorry_count_sum": 6,
   "debt_nodes": [
@@ -289,6 +289,23 @@ export const PAPER_MANIFESTS = {
     "axiom_count": 1,
     "sorry_count": 0,
     "status": "done"
+   }
+  ],
+  "missing_anchors": []
+ },
+ "extractable-fraction": {
+  "title": "The Extractable Fraction, Compiled",
+  "anchor_modules": 8,
+  "closure_modules": 28,
+  "node_bearing": 28,
+  "axiom_count_sum": 0,
+  "sorry_count_sum": 3,
+  "debt_nodes": [
+   {
+    "id": "tegmark_ipam_compiled",
+    "axiom_count": 0,
+    "sorry_count": 3,
+    "status": "ready"
    }
   ],
   "missing_anchors": []

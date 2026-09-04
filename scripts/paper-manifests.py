@@ -101,6 +101,10 @@ PAPERS = {
                                      "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast",
                                      "PhysProof.Foundations.InformationTheory.JointDistribution",
                                      "PhysProof.Validation.CollectiveComputationTest"]),
+    "extractable-fraction": ("The Extractable Fraction, Compiled",
+                             ["PhysProof.Foundations.Interpretability.",
+                              "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+                              "PhysProof.Validation.VericodingTest"]),
 }
 
 

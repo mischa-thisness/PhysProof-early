@@ -101,6 +101,10 @@ export const SITE_PAGES = [
     href: '/einselection-coarse-grained', label: 'Einselection, Coarse-Grained', section: 'paper', date: 'August 2026 · V1.0',
     thesis: 'From pointer states to the redundancy bracket, with a live simulator graded by the kernel.',
   },
+  {
+    href: '/extractable-fraction', label: 'The Extractable Fraction', section: 'paper', date: 'September 2026 · V1.0',
+    thesis: 'Tegmark’s IPAM 2026 lecture as theorems about clocks, starvation, gradients and specs — the checker certifies the proof, nothing certifies the spec, and PhysProof measures that failure on itself.',
+  },
 
   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---
   {
