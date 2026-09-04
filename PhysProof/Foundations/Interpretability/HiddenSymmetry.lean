@@ -255,7 +255,14 @@ theorem gp_pullback (M r : ℝ) (hM : 0 < M) (hr : 2 * M < r) :
     sections of a Schwarzschild black hole are ordinary Euclidean space, and
     the gravity is carried by the flow term `√(2M/r) dT dr` (the river model,
     Hamilton & Lisle 2008). The Euclidean reading of the angular part is
-    stated here, not formalized. -/
+    stated here, not formalized.
+
+    Disclosure: this equation holds **by definition** of `gpTR` — the theorem
+    reads the `(1,1)` component off the matrix written down above, so on its
+    own it is a tautology of construction. What makes the reading meaningful
+    is `gp_pullback`, which shows that this matrix, entry for entry, is what
+    the coordinate change produces from `schwarzschildTR`; the flatness is a
+    fact about the pullback, recorded here as a named entry. -/
 theorem gp_slice_flat (M r : ℝ) : gpTR M r 1 1 = 1 := by simp [gpTR]
 
 /-- **Regular at the horizon.** At `r = 2M` (for `M > 0`), `2M/r = 1` and
@@ -269,7 +276,9 @@ theorem gp_regular_at_horizon (M : ℝ) (hM : 0 < M) : gpTR M (2 * M) = !![0, 1;
   rw [h]
   simp
 
-/-- The `rr`-entry of the Schwarzschild block, read off the matrix. -/
+/-- The `rr`-entry of the Schwarzschild block, read off the matrix. Holds by
+    definition (a definitional unfolding, closed by `rfl`); it exists so that
+    `schwarzschild_rr_unbounded_near_horizon` can name the entry it bounds. -/
 theorem schwarzschild_rr_entry (M r : ℝ) :
     schwarzschildTR M r 1 1 = 1/(1 - 2 * M / r) := rfl
 
