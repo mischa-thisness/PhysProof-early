@@ -5,7 +5,11 @@
 # to find transitively redundant imports in PhysProof files.
 
 set -euo pipefail
-shopt -s globstar  # Required for PhysProof/**/*.lean to recurse
+# Portable recursion (s902): macOS ships bash 3.2, which has no `globstar`, so
+# `shopt -s globstar` aborted this script under `set -e` before it checked
+# anything and `make integrity` went red on the Mac satellite. `find` recurses
+# on every bash; Lean paths in this tree carry no whitespace.
+LEAN_FILES=$(find PhysProof -name '*.lean' | sort)
 
 SUMMARY_MODE=false
 [ "${1:-}" = "--summary" ] && SUMMARY_MODE=true
@@ -123,7 +127,7 @@ TOTAL_IMPORTS=0
 TOTAL_FILES=0
 HEAVY_FILES=""
 
-for f in PhysProof/**/*.lean; do
+for f in $LEAN_FILES; do
     [ -f "$f" ] || continue
     # grep -c prints 0 AND exits 1 on zero matches (see run-lint.sh, s854)
     IMPORT_COUNT=$(grep -c '^import ' "$f" 2>/dev/null || true)
@@ -144,7 +148,7 @@ NUCLEAR_COUNT=${NUCLEAR_COUNT:-0}
 
 # Check for duplicate imports within files
 DUPES=""
-for f in PhysProof/**/*.lean; do
+for f in $LEAN_FILES; do
     [ -f "$f" ] || continue
     DUP_LINES=$(grep '^import ' "$f" 2>/dev/null | sort | uniq -d)
     if [ -n "$DUP_LINES" ]; then
