@@ -431,7 +431,20 @@ if ! echo "$PREFLIGHT" | python3 -c "import json,sys; d=json.load(sys.stdin); sy
     echo "  If it came from the cache file, update or delete it so 1Password is re-read: $CRED_FILE"
     exit 1
 fi
-DEPLOY_RESPONSE=$(curl -sf --connect-timeout 10 --max-time 120 -X PUT \
+# CF_UPLOAD_CURL_EXTRA (s902): extra curl flags for the large uploads, e.g.
+# "--http1.1 --limit-rate 400k" in .env on a link that resets a 7 MB burst
+# (the Mac satellite: exit 56/92 at 0 bytes unpaced, 200 OK paced). Empty by
+# default, so legion is unchanged. Word-split on purpose.
+# Optional analytics secret binding, built here rather than inline: a
+# `${CF_ANALYTICS_TOKEN:+...}` expansion inside the heredoc ended at the
+# binding object's own closing brace, so an EMPTY token left a stray `}` and the
+# API answered 10021 "invalid character '}' after array element" (s902; never
+# seen on legion, where the token is always present).
+ANALYTICS_BINDING_JSON=""
+if [ -n "$CF_ANALYTICS_TOKEN" ]; then
+    ANALYTICS_BINDING_JSON=",{\"name\":\"CF_ANALYTICS_TOKEN\",\"type\":\"secret_text\",\"text\":\"${CF_ANALYTICS_TOKEN}\"}"
+fi
+DEPLOY_RESPONSE=$(curl -s ${CF_UPLOAD_CURL_EXTRA:-} --connect-timeout 10 --max-time 300 -X PUT \
     "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers/scripts/${WORKER_NAME}" \
     -H @"$CF_HEADERS_FILE" \
     -F "metadata=@-;type=application/json;filename=metadata.json" <<METADATA \
@@ -443,12 +456,7 @@ DEPLOY_RESPONSE=$(curl -sf --connect-timeout 10 --max-time 120 -X PUT \
       "name": "PHYSPROOF",
       "type": "kv_namespace",
       "namespace_id": "${KV_NAMESPACE_ID}"
-    }${CF_ANALYTICS_TOKEN:+,
-    {
-      \"name\": \"CF_ANALYTICS_TOKEN\",
-      \"type\": \"secret_text\",
-      \"text\": \"${CF_ANALYTICS_TOKEN}\"
-    }}
+    }${ANALYTICS_BINDING_JSON}
   ],
   "compatibility_date": "2025-12-01"
 }
@@ -474,7 +482,7 @@ kv_put_file() {
     # is cached up to 1 h and the manifest swr up to 1 h).
     local ttl_qs=""
     if [ -n "${3:-}" ]; then ttl_qs="?expiration_ttl=$3"; fi
-    curl -sf --connect-timeout 10 --max-time 120 -X PUT \
+    curl -sf ${CF_UPLOAD_CURL_EXTRA:-} --connect-timeout 10 --max-time 300 -X PUT \
         "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/storage/kv/namespaces/${KV_NAMESPACE_ID}/values/${key}${ttl_qs}" \
         -H @"$CF_HEADERS_FILE" \
         -H "Content-Type: application/octet-stream" \

@@ -527,6 +527,47 @@ without a written source stays in prose as spoken; only sourced counts became
 Measurements. The classifier is a tautology of construction and the module
 and paper both say so.
 
+## Post-close-out addendum — the deploy (2026-09-05)
+
+`make deploy` from the Mac satellite took two more sittings after `make end`,
+and every obstacle was in the tooling, none in the content:
+
+- The 1Password CLI answers "account is not signed in" inside the sandboxed
+  Bash tool; with the sandbox disabled, `op signin --account my.1password.com`
+  goes through the desktop app. The app later locked once mid-session
+  ("NoNewAccountsUnlocked … Failed to request delegated session" in its log)
+  and needed Mischa to unlock it.
+- The item's "Deploy API Token" is ACTIVE at `/user/tokens/verify` but returns
+  403 code 10000 for Workers scripts and KV on the deploy account — the wrong
+  token for this job. Cloudflare closes a 7 MB multipart PUT early on a
+  refused credential, so `curl -sf` reported exit 56 / 92 with no body and it
+  read as a network fault for most of an hour. The script now does an
+  authorised preflight GET first and prints the real API error.
+- This link also resets an *unpaced* 7 MB upload at zero bytes even with a
+  valid credential; `--http1.1 --limit-rate 400k` completes it in 20 s. A
+  `CF_UPLOAD_CURL_EXTRA` knob was added to the two upload calls (empty by
+  default, so legion is unchanged) and set in the satellite's `.env`.
+- The item's legacy "Global API Key" passes the preflight, and the script's own
+  fallback path deployed with it (with the script's deprecation warning). A
+  scoped token with Workers Scripts:Edit + Workers KV Storage:Edit on the
+  account is still the right fix, and the stale cache
+  `~/.config/physproof/deploy.env` was removed so it cannot shadow an updated
+  item.
+- A latent script bug surfaced on the first key-based run: the metadata
+  heredoc's `${CF_ANALYTICS_TOKEN:+…}` expansion ends at the binding object's
+  own closing brace, so an EMPTY analytics token left a stray `}` (API 10021
+  "invalid character '}' after array element"). Never seen on legion, where
+  the token is always present. The binding is now built before the heredoc,
+  and the first PUT is `-s` rather than `-sf` so the JSON verdict, not
+  `set -e`, decides.
+
+Final run: "Deployed successfully", CLAUDE.md + 430 Lean files + declaration
+index + Proof Atlas + 235 papers synced to KV, Layers 1–3 green (Puppeteer
+16/16), dashboard synced; live `/extractable-fraction` 200 with the right
+title, both glossary terms, the papers entry and the Session 902 card. The run
+was cut off by the ten-minute tool cap only during the optional journal
+re-push, which `make end` had already completed.
+
 ## Files modified
 
 - `PhysProof/Foundations/Interpretability/{ClockRepresentation, StarvationBound, ModularitySignature, ParetoMDL, HiddenSymmetry, VerificationAsymmetry}.lean` (new)
