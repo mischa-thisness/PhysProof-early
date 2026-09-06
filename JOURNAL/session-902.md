@@ -561,6 +561,20 @@ and every obstacle was in the tooling, none in the content:
   and the first PUT is `-s` rather than `-sf` so the JSON verdict, not
   `set -e`, decides.
 
+2026-09-06, the credential resolved properly. The token inventory (read with
+the Global API Key; names and scopes only) showed that the Mac item's "Deploy
+API Token" field held `kt-kitchen-deploy` — another project's live D1 + Pages
+token, last used the day before — which is why it was refused for Workers,
+and that legion deploys with `physproof-deploy-unattended (s820)`, whose item
+is not in this Mac's 1Password account. So nothing was rotated: a new
+account-scoped token `physproof-deploy-mac-satellite (s902)` (Workers Scripts
+Write + Workers KV Storage Write, no expiry) was minted through the API, stored
+in a new 1Password item "PhysProof Cloudflare Deploy (Mac satellite)" together
+with the existing read-only analytics token, cached in the script's
+credential file, and `.env`'s `OP_CF_ITEM` now points at that item. Legion's
+tokens and item are untouched; the kitchen token stays where it was and
+Mischa was told its value passed through this transcript.
+
 Final run: "Deployed successfully", CLAUDE.md + 430 Lean files + declaration
 index + Proof Atlas + 235 papers synced to KV, Layers 1–3 green (Puppeteer
 16/16), dashboard synced; live `/extractable-fraction` 200 with the right
