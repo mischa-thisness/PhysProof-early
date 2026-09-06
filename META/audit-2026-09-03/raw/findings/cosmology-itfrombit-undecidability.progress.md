@@ -1,0 +1,5 @@
+# progress: cosmology-itfrombit-undecidability
+NOTE: WebSearch budget exhausted (200/200). Using WebFetch on arxiv.org/abs + arxiv.org/search (429 if >6 parallel), arXiv export API (429-prone), Semantic Scholar API via curl (works; cpw_cites.json saved in ../agents/).
+WRITTEN 01-32 (see jsonl). 
+SEARCHES DONE: arXiv API Q1-Q10; arxiv.org/search: pancomputationalism; "it from bit"; "de Sitter entropy"; halting+proof assistant(0); Poincare recurrence; "loophole-free" Bell; digital physics; Lean 4 computability(0); uncomputability; undecidable 2026; Wolfram model; entropy of the universe; Gödel physics; static patch(0); cubitt author page; S2 citations of CPW 2015 (290 total, 2025+ filtered)
+NEXT: fetch 2510.08427 (convergent gap certificates), 2503.02747 (complexity of spectral gap problem), 2507.22950 (undecidability & ToE), 2509.15855 (what does it mean for a system to compute, J Phys Complexity), 2505.11773 (QG consistent & complete IJMP), 2607.10765 (Lee-Yang gap), 2509.22438 (gapped on any graph); retry searches "cyclic universe" 2026 and "Wang tiles" (got 429); then write .done

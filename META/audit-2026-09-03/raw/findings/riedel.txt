@@ -1,0 +1,540 @@
+Quantum Darwinism in an Everyday Environment: Huge Redundancy in Scattered
+Photons
+C. Jess Riedel1 and Wojciech H. Zurek1
+1
+
+Theory Division, LANL, Los Alamos, New Mexico 87545, USA
+(Dated: November 5, 2018)
+
+arXiv:1001.3419v3 [quant-ph] 9 Jul 2010
+
+We study quantum Darwinism—the redundant recording of information about the preferred states
+of a decohering system by its environment—for an object illuminated by a blackbody. In the cases
+of point-source and isotropic illumination, we calculate the quantum mutual information between
+the object and its photon environment. We demonstrate that this realistic model exhibits fast
+and extensive proliferation of information about the object into the environment and results in
+redundancies orders of magnitude larger than the exactly soluble models considered to date.
+PACS numbers: 03.65.Ta, 03.65.Yz, 42.50.Ar
+
+The theory of decoherence [1] is the foundation of the
+modern understanding of the quantum-classical transition. However, the standard analysis largely ignores the
+environment by tracing over it when, in fact, the environment plays a crucial role in how real observers find
+out about the world. Classically, properties of systems
+are objective in that they can be independently measured and agreed upon by arbitrarily many observers
+without disturbing the system itself. This can arise in
+a purely quantum universe when many copies of information about a system’s properties are imprinted onto
+the environment. Under the condition of effective decoherence, this information can only describe the pointer
+states of the system, not superpositions thereof [2]. In
+this sense, pointer states are distinguished not only for
+forming the stable basis in which the density matrix of
+the system diagonalizes but also for being redundantly
+copied into the environment. Quantum Darwinism [3] is
+a framework for analyzing the flow of information about
+these “fittest” states, helping to elucidate the origin of
+classical objectivity.
+Quantum Darwinism has been investigated for a spin- 12
+particle monitored by a pure [4] and mixed [5, 6] bath of
+spins and a harmonic oscillator monitored by a pure bath
+of oscillators [7, 8]. These studies support the intuition
+that redundant proliferation of pointer-state information
+should be common in decohering systems, but the models
+are abstract and limited in size by the feasibility of numerical calculations. Therefore, they do not allow one to
+estimate the redundancies expected in physically realistic systems. In this Letter we shed light on this question
+by considering an object illuminated by a black body.
+When an object in a macroscopic superposition is exposed to radiation, scattering photons will quickly reduce
+its pure, nonlocal state to a mixture of localized alternatives via collisional decoherence [9]. (See also [10–12] for
+refinements and corrections.) The fantastic rate of collisional decoherence has been confirmed experimentally
+[13, 14]. Here we investigate this process as an example
+
+of quantum Darwinism.
+Following Joos and Zeh [9], we consider a dielectric
+sphere of radius a and relative permittivity  initially in
+a superposition, so that |ψ(~x)|2 ≈ [δ(~x −~x1 )+δ(~x −~x2 )]/2
+for some ∆x = |~x1 − ~x2 | (see Fig. 1). We ignore the selfHamiltonian of the object so that its effective Hilbert
+space S is spanned by the two position eigenstates. The
+sphere is illuminated from a single direction by radiation
+from a point-source black body at a temperature T .
+Observers typically access a small part of the environment (in this case, the photons that enter one’s eye), so
+we will estimate how much information about the object
+is available in a subset of the environmental photons. We
+assume our environmentN
+consists of a large but fixed numN
+ber N of photons: E = n=1 Ei , where Ei is the Hilbert
+space of a single
+Nf Nphoton in a box of volume V . We then
+define Ff = n=1 Ei to be the fragment corresponding
+to some fraction f of the environment composed of f N
+photons. Since the photons have identical initial conditions and interactions, the choice of photons with which
+to construct the fragment is unimportant. To get our fi-
+
+!
+a
+
+"x
+x1
+
+$
+
+x2 #
+
+nˆ
+
+!a and permittivity  is iniFIG. 1. A dielecric sphere of radius
+tially in a superposition with separation ∆x = |x1 − x2 |. The
+object is subjected to plane-wave radiation with thermally
+distributed wavelength λ and propagating in a direction n̂
+that makes an angle θ with the vector ~
+∆x.
+
+2
+nal results, we will take V and N to infinity while holding
+the photon density N/V constant.
+The primary quantity investigated will be the quantum mutual information IS:F = HS + HF − HS,F between the system S and fragment F, where H denotes
+the von Neumann entropy. From this we will calculate
+the redundancy Rδ , which is the number of distinct fragments in the environment that supply, up to an information deficit δ, the classical information about the state of
+the system. More precisely, Rδ = 1/fδ , where fδ is the
+smallest fragment such that IS:Ffδ = (1 − δ)HS . (Only
+very large fragments f ≥ 0.5 will have complete classical
+information about the object [4].)
+The sphere and the photons in the environment
+are assumed to be initially unentangled:
+ρ0 =
+0
+0
+0
+ρS ⊗ ρe ⊗ · · · ⊗ ρe , where ρS and ρe are the
+density matrices of the system and of a single photon,
+respectively, and a superscript “0” denotes prescattering
+states.R The photon momenta are distributed according to
+∞
+ρ0e = 0 dk p(k)k 2 |~kih~k| for p(k) ∝ k 2 /[exp(kc/kB T )−1]
+and n̂ = kˆi a unique direction.
+The decoherence of the superposition is governed by
+|hx~1 |ρS |x~2 i|2 = γ N |hx~1 |ρ0S |x~2 i|2 ,
+
+(1)
+
+where
+h
+i2
+γ ≡ Tr S~x1 ρ0e S~x†2
+
+(2)
+
+and S~xp is the scattering matrix acting on the single photon state when the particle is located at ~xp . Because
+γ controls the suppression of the off-diagonal terms of
+the object’s density matrix in the position basis, γ and
+Γ ≡ γ N are the decoherence factors attributable to a single scattering photon and the environment as a whole,
+respectively. The two-dimensional ρS can be diagonalized and its entropy is
+∞
+X
+
+Γn
+2n(2n − 1)
+n=1
+√
+√
+√
+= ln 2 − Γ arctanh Γ − ln 1 − Γ,
+
+HS = ln 2 −
+
+(3)
+(4)
+
+We use the classical cross section of a dielectric sphere
+[15] in the dipole approximation (λ  a) and assume the
+photons are not sufficiently energetic to resolve the superposition individually (λ  ∆x). We further assume
+that the object is heavy enough to have negligible recoil
+and that photon energy is conserved. Under these conditions, the key matrix element (which coincides with γ
+in the case of monochromatic radiation) is
+|h~k(λ)|S~x1 † S~x2 |~k(λ)i|2 =
+7
+
+6
+
+2
+
+ã ∆x tc
+1 256 π
+(3 + 11 cos2 θ)
+1−
+V 15
+λ6
+
+(5)
+
+to leading order in 1/V . Above, ã ≡ a[( − 1)/( − 2)]1/3
+is the effective radius of the object and t is the elapsed
+
+time. The states |~k(λ)i are photon momentum eigenstates with wavelength λ making an angle θ with the
+~
+separation vector ∆x.
+For increasing V , photon momentum eigenstates become diffuse so individual photons decohere the state
+less and less (i.e. γ → 1). This is balanced, of course,
+by an increasing number of photons in the box, which
+will lead to a finite decoherence factor for the whole
+environment, Γ = γ N . In the V → ∞ limit we use
+e = limq→∞ (1 + 1/q)q to get Γ = exp(−t/τD ), where [16]
+5 5
+Iã6 ∆x2 kB
+T
+1
+.
+= CΓ (3 + 11 cos2 θ)
+6
+6
+τD
+c ~
+
+(6)
+
+and CΓ = 161280 ζ(9)/π 3 ≈ 5210 is a numerical constant. We have replaced the photon density N/V with
+the more physical irradiance I (radiative power per unit
+area). Given Eq. (1), we identify τD as the decoherence
+time. Although the rate of decoherence (and, as we shall
+see, the redundancy) depends on the angle of illumination
+θ, decoherence is usually so rapid that it hardly matters.
+To get the mutual information, we can avoid calculating HSF by using the identity [Eq. (8) of [6]]
+
+
+ 
+(7)
+IS:F = HF − HF0 + HSdE − HSdE/F
+where HSdE = HS is the entropy of the system as decohered by the entire environment E and HSdE/F is the
+entropy of the system if it were decohered by only E/F.
+We obtain HSdE/F from HS , Eq. (3), by making the replacement Γ → Γ1−f . Despite the mixedness of the environment, it is possible to diagonalize the post-scattering
+state ρF to get HF because of the special form of our
+model; the photons are of mixed energy but are in directional eigenstates, while the elastic scattering conserves
+energy but mixes photon direction. This allows us to
+write
+Z
+ρF =
+dχF p(χF ) |χF ihχF | ⊗ ρχF̂ ,
+(8)
+" fN
+#
+fN
+O
+†
+†
+1 O ki
+ρχF̂ =
+S~x1 |n̂ihn̂|S~xk1i +
+S~xk2i |n̂ihn̂|S~xk2i , (9)
+2 i=1
+i=1
+where we have broken the momentum eigenstates into
+a tensor product |~ki i = |ki i|n̂i/ki of magnitude and directional eigenstates. Above, χF = (k1 , . . . , kf N ) is the
+vector of the
+Qf Nmagnitudes of the photon momenta of F,
+p(χF ) = i=1 p(ki ) is the momentum probability disNf N
+tribution, and |χF ihχF | = i=1 |ki ihki |. S~xkpi is defined
+by
+S~xp |~ki i = S~xp |ki i|n̂i/k = |ki iS~xkpi |n̂i/k .
+
+(10)
+
+We then have
+HF = f N He0 +
+
+Z
+
+dχF p(χF ) HF̂χ ,
+
+(11)
+
+3
+
+1 1
+λχF̂ = ±
+2 2
+
+fN
+Y
+
+†
+hn̂|S~xk1i S~xk2i |n̂i
+
+1.2
+1.0
+0.8
+
+.
+
+0.6
+
+Γ(1−f )n − Γf n − Γn
+,
+2n(2n − 1)
+n=1
+
+32
+
+10
+
+12
+
+0
+
+10
+
+10
+
+1
+
+10
+
+-12
+
+10
+
+(12)
+
+-1
+t = 10 ΤD
+
+0.2
+
+i=1
+
+∞
+X
+
+10
+
+0.4
+
+0.0
+
+After plugging these into the formula for entropy, we can
+perform the integral in Eq. (11). The divergent pieces
+cancel in the mutual information and we are left with
+IS:Ff = ln 2 +
+
+2
+
+f
+
+I S:F
+
+where HF̂χ is the entropy of ρχF̂ and He0 = HF0 /f N is
+the initial entropy of a single thermal photon (which diverges since the photon Hilbert space is infinite dimensional). Although the conditional state ρχF̂ lives in an
+infinite-dimensional vector space, it has only two nonzero
+eigenvalues,
+
+0.0
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+0.8
+
+1.0
+
+f
+
+(a)Point-source illumination
+
+(13)
+
+1.2
+1.0
+
+1
+IS:Ff ≈ ln 2 − Γf .
+2
+
+(14)
+
+This allows us to estimate the redundancy (for δ < 0.5)
+in the limit t  τD :
+Rδ =
+
+t
+1
+.
+ln[(2 δ ln 2)−1 ] τD
+
+(15)
+
+The key points are these: First, the redundancy depends only weakly (logarithmically) on the information
+deficit δ, which is consistent with previous results [6, 17].
+Second, the redundancy increases linearly with time at a
+rate given by the inverse of the decoherence time. This
+is intuitive because (1) photons scatter off the object
+at a constant rate and (2) it is precisely the dependence of photon out states on the position of the object
+(roughly corresponding to a record) that causes decoherence. Since even very tiny objects have extremely short
+decoherence times [1, 9], the redundancy quickly becomes
+enormous.
+It should be noted that there will not be strong redundancy if the object is illuminated uniformly from all
+directions—despite the fact that the rate of decoherence
+is simply given by averaging Eq. (6) over the solid angle.
+
+f
+
+0.8
+I S:F
+
+The mutual information is plotted in Fig. 2(a) as a
+function of f for different values of t. This is a partial
+information plot [2, 4, 7]. It charts how much information
+about the object is available to an observer depending
+on the size of the fragment captured. For times t 
+τD , the mutual information has a distinctive plateau that
+indicates redundancy.
+The summations in (13) can be written in a closed
+form analogous to Eq. (4), but the power series is more
+useful for calculating the redundancy. For large times,
+Γ = exp(−t/τD ) is exponentially small and the sum is
+dominated by the lowest power of Γ. If f < 1/2, then
+f < (1 − f ) < 1 and
+
+0.6
+0.4
+0.2
+0.0
+
+0.0
+
+0.2
+
+0.4
+
+0.6
+f
+
+(b)Isotropic illumination
+
+FIG. 2. The quantum mutual information IS:Ff versus fragment size f at different elapsed times for an object illuminated by (a) point-source blackbody radiation, Eq. (13), and
+(b) isotropic blackbody radiation, Eq. (17).
+(a) For point-source illumination, individual curves are labeled by the time t in units of the characteristic time τD , Eq.
+(6). For t ≤ τD (red dashed lines), the information about
+the system available in the environment is low. The linearity in f means each piece of the environment contains new,
+independent information. For t > τD (blue solid lines), the
+plateau shape of the curve indicates redundancy; the first few
+pieces of the environment give a large amount of information,
+but additional pieces just confirm what is already known. On
+the plateau, the mutual information approaches it’s maximum
+classical value, IS:Ff = 1 bit = ln 2 nats ≈ 0.69 nats. The
+remaining information (i.e., above the plateau) is highly encoded in the global state, in the sense that it can only read
+by capturing almost all of E.
+(b) For isotropic illumination, the same time slicing is used
+but there is greatly decreased mutual information because
+the directional photon states are already “full” and cannot
+store more information about the state of the object. Zero
+redundant copies are produced and the mutual information
+approaches 0 as t → ∞ for all f < 1.
+
+4
+For isotropic illumination, HF = HF0 and
+IS:Ff = HSdE − HSdE/F
+∞
+X
+Γ(1−f )n − Γn
+,
+=
+2n(2n − 1)
+n=1
+
+(16)
+(17)
+
+which, for large times, vanishes for all proper fragments.
+This is plotted in Fig. 2(b), which shows that the mutual
+information barely rises from zero before fading away,
+never yielding a single redundant copy. This behavior is
+due to the fact that the component of the environment in
+which information about the object is stored—the photon
+directional states—is initially fully mixed and so cannot
+hold any new information.
+However, this situation is very unnatural since the directional photon states must be perfectly mixed. In physical situations (e.g., objects lit by light bulbs, the Sun, or
+ambient light), we expect illumination to be nonuniform
+and the initial mixedness of the photon environment to
+decrease the redundancy by only a factor of order unity,
+in accordance with detailed calculations made of spin- 12
+systems [6]. Future research could explore the precise dependence of the redundancy on the degree of directional
+mixedness as well as investigate the spatial distribution
+of the redundant information.
+We have shown in this Letter that collisional decoherence, a ubiquitous phenomenon in everyday life, leads to
+the proliferation of information about objects into the
+environment at a rate linear in time and (for most systems) on an extremely short time scale. Indeed, after
+being illuminated by the Sun for just 1 µs, a grain of
+dust 1 µm across will have its location imprinted about
+100 × 106 times in the scattered photons. Such extensive
+proliferation allows multiple observers to independently
+determine an object’s position by monitoring the environment, such that the object has an objective, classical
+location. The redundancy seen in the photon scattering system is much larger than the abstract examples of
+quantum Darwinism previously studied because (a) the
+photon environment, like most real decohering environments, is essentially infinite and (b) the photons that
+have scattered from the system keep records of its location forever.
+We thank Michael Zwolak and Haitao Quan for helpful discussion. One of us (WHZ) is especially grateful to Charles Bennett, whose penetrating discussion
+of information propagation and records in (photon and
+other) environments [18] provides a useful setting for
+the study of quantum Darwinism. This research is supported by the U.S. Department of Energy through the
+LANL/LDRD program.
+
+[1] M. Schlosshauer, Decoherence and the Quantum-toClassical Transition (Springer-Verlag, Berlin, 2008);
+E. Joos, H. D. Zeh, C. Kiefer, D. Giulini, J. Kupsch,
+and I.-O. Stamatescu, Decoherence and the Appearance
+of the Classical World in Quantum Theory (SpringerVerlag, Berlin, 2003); W. H. Zurek, Rev. Mod. Phys. 75,
+715 (May 2003).
+[2] W. H. Zurek, Nature Physics 5, 181 (2009).
+[3] W. H. Zurek, Ann. Phys. (Leipzig) 9, 855 (Sept 2000);
+H. Ollivier, D. Poulin, and W. H. Zurek, Phys. Rev. Lett.
+93, 220401 (Nov 2004).
+[4] R. Blume-Kohout and W. H. Zurek, Found. Phys. 35,
+1857 (2005).
+[5] M. Zwolak, H. T. Quan, and W. H. Zurek, Phys. Rev.
+Lett. 103, 110402 (2009).
+[6] M. Zwolak, H. Quan, and W. H. Zurek, Phys. Rev. A 81,
+062110 (2010).
+[7] R. Blume-Kohout and W. H. Zurek, Phys. Rev. Lett.
+101, 240405 (2008).
+[8] J. P. Paz and A. J. Roncaglia, Physical Review A 80,
+042111 (2009).
+[9] E. Joos and H. D. Zeh, Zeitschrift für Physik B Condensed Matter 59, 223 (1985).
+[10] L. Diosi, Europhys. Lett. 30, 63 (1995).
+[11] M. R. Gallis and G. N. Fleming, Phys. Rev. A 42, 38
+(Jul 1990).
+[12] K. Hornberger and J. E. Sipe, Phys. Rev. A 68, 012105
+(Jul 2003); K. Hornberger, Phys. Rev. Lett. 97, 060601
+(2006).
+[13] D. A. Kokorowski, A. D. Cronin, T. D. Roberts, and
+D. E. Pritchard, Phys. Rev. Lett. 86, 2191 (Mar 2001).
+[14] H. Uys, J. D. Perreault, and A. D. Cronin, Phys. Rev.
+Lett. 95, 150403 (Oct 2005).
+[15] J. D. Jackson, “Classical electrodynamics,” (John Wiley,
+New York, 1999) p. 459, 3rd ed.
+[16] The decoherence rate does not increase for arbitrarily
+large ∆x. Rather, this expression is only valid in the
+∆x  λ limit we are considering here. For ∆x  λ,
+the decoherence rate saturates
+
+3
+T3
+Iã6 kB
+1
+= C̃Γ
+τ̃D
+c4 ~4
+
+with C̃Γ = 57600 ζ(7)/π 3 ≈ 1873, in agreement with [11].
+In the intermediate region, ∆x ∼ λ, τD has a complicated
+dependence on both ∆x and θ. The results of the present
+work are valid for all ∆x so long as the correct τD is
+used.
+[17] R. Blume-Kohout and W. H. Zurek, Phys. Rev. A 73,
+062310 (Jun 2006).
+[18] C. H. Bennett, in Quantum Computing: Back Action
+2006, edited by D. Goswami (AIP, New York, 2006) pp.
+11–17.
+
+

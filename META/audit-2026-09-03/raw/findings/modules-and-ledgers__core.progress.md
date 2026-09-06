@@ -1,0 +1,4 @@
+# modules-and-ledgers core — progress
+DONE: Part 1 (all 235 module pages scanned by proxy + ~45 read; drift ML-003/004/005/023/024/025/026/027/028/029; re-export regression ML-002 exhaustive; index links OK; KaTeX static OK), Part 2 (matrix built; ML-006..ML-022), Part 3 (ML-001).
+NEXT: none — writing .done
+OPEN QUESTIONS: (1) whether KV-deployed module pages were re-put after s895 (live render state unverifiable offline); (2) modules/index.html label 'It<->Bit Bridge' has an unescaped '<' (renders fine per HTML5 tag-open rule; not filed); (3) MathLibDebt page predates new axiom ArisesFromOrthogonalizingEvolution (not described; folded into ML-029 rate, not filed separately); (4) FockSpace page's 'single positivity input' — current file has 1 live sorry line and the private axiom bosonGramPerm_cons_laplace still present; roughly consistent, not filed; (5) In-Verse paper/SKILL 'five-axiom skeleton' phrasing flagged for the in-verse auditor (ML-026 note).

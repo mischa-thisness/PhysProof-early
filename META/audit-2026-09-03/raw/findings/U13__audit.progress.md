@@ -1,0 +1,3 @@
+DONE: SpectralGeneralCaseAudit.lean (full); SpectralTheorem.lean (full); SpectralMeasure.lean 1-2960. Findings 001-006 written.
+NEXT: SpectralMeasure.lean:2960 onward (pvmBorelOp_proj_left … end, incl. guards block 4640-4829); then Mathlib-subsumption check (IsStarProjection / orthogonalProjection bridge; PVM in peer libs), strengthening list, interesting theorem (Borel-set agreement of dyadic twins via Measure.ext_of_generateFrom_of_iUnion), .done file.
+OPEN QUESTIONS: 'Not proved here: multiplicativity' header (~2631) vs pvmBorelOp_mul at 3502 — confirm stale under-claim. pvmUnbOperator/PVMRepresentsBorel: check pure kernel + any degenerate-model issue.

@@ -1,0 +1,23 @@
+unit: proof-indigestion | lens: literature | 17 findings (0 critical, 2 major, 8 minor, 7 enhancement)
+REFERENCES CHECKED (refs.bib 20/20 + served list):
+- tao2026icm: verified (52 pp; quotes match) — but deck recompiled 2026-07-28, bib pin '2026-06-18' stale (L-003); 'seven somes' is eight (L-002); slide-38/40 conflation (L-004); slide-42 quote trimmed inside quotes (L-005)
+- firstproof2026batch2 (arXiv:2606.18119, Abouzaid/Srivastava/Ward/Williams, v1 2026-06-16): verified; every §8 number and both quotations verbatim in the report
+- firstproof2026site: verified; third batch announced 2026-08-25 (L-012)
+- leiden2026: verified (2026-06-02, IMU endorsed, recs 1/2/4/6/7 on slides 46/47/48/51); '1000 within 24h' unsourced (L-006); DOI missing (L-015)
+- goodhart1975: verified-secondary (Wikipedia; 1975 statement quoted correctly)
+- strathern1997: verified (Cambridge; DOI alias resolves); Hoskin 1996 link omitted (L-007)
+- thurston1994: verified (arXiv + DOI → BAMS 30(2) 1994)
+- shannon1948, coverthomas2006: verified-standard
+- kullback1951: verified (Project Euclid); absent from served reference list (L-017)
+- fordfulkerson1956: verified (Cambridge CJM 8, 399–404)
+- amdahl1967: verified-standard (ACM page 403)
+- godel1931: verified-standard (Springer page blocked)
+- russell1902: verified-standard (van Heijenoort pp. 124–125)
+- physproof-compression/-inverse/-chiang/-vap: internal, present in repo
+- erdosproblems: verified (Bloom creates/maintains, via Wikipedia; site 403)
+- mathlib: verified
+- optdb C27a (cited in §11.1/MoserSpindle.lean, not in refs.bib): entry exists; quoted sentence NOT in source (L-001); '85-odd' count stale (L-008); 1581-only framing omits Heule 553 / Parts 509 (L-011)
+- MoserSpindle.lean statements: recorded_bounds_are_not_tight is 4<5∧5<7 (L-009); plane-level corollary unstated (L-010)
+NEW LITERATURE: First Proof batch 3 (exposition/attribution scores, 2026-10-14), Palomar registry (2026-08-18), Tao digestion posts (Jul–Aug 2026, Alpöge/Claude Jacobian counterexample), Nature editorial 2026-06-18, Leiden ICM presentation 2026-07-26.
+INTEREST (d): kernel-checked χ(ℝ²) ≥ 5 via Parts' 509-vertex graph + LRAT replay, over Mathlib SimpleGraph.chromaticNumber (L-011, costed).
+LIMITS: WebSearch budget exhausted (200/200) — no general sweep for commentary/replies; Science/NYT/ACM/Springer/erdosproblems/ams.org returned 403/redirect.

@@ -1,0 +1,23 @@
+unit: signed-riesz  lens: literature  date: 2026-09-05
+References checked (refs.bib, 20 entries; HTML prints all 20, TeX cites 12):
+- riesz_1909: verified (C. R. Acad. Sci. Paris 149 (1909) 974-977; Wikipedia RMK refs).
+- markov_1938: verified (Rec. Math. [Mat. Sbornik] N.S. 4(46) (1938) 165-190; Wikipedia RMK refs; mathnet issue page fetched but TOC not rendered).
+- kakutani_1941: verified (Crossref 10.2307/1968778: Ann. Math. 42(4), 994-, Oct 1941).
+- hahn_1921: minor-metadata-error + wrong-attribution (Numdam ASNSP_1933_2_2_4_429_0 confirms the 1933 Pisa paper 429-452 exists, but it is on multiplication of set functions; the decomposition theorem is Hahn's 1921 book Theorie der reellen Funktionen; key year 1921 vs year field 1933) -> L-004.
+- jordan_1881: verified (year/venue via Wikipedia BV page; pages 228-230 from the standard citation, not independently fetched).
+- folland_1999: minor-metadata-error (edition '3rd' does not exist; OpenLibrary 0471317160 = 2nd ed. 1999) -> L-002. §7.3 characterization consistent with the 2nd-ed TOC (from knowledge; Wiley 403).
+- rudin_1991: minor-metadata-error in refs.bib (edition 2nd vs 3rd for ISBN 0-07-054234-1, OpenLibrary) -> L-001; wrong-attribution still LIVE in index.html + bundle (Functional Analysis 1991 ISBN 0-07-054236-8) -> L-003.
+- halmos_1950: verified (archive.org DLI full text: '§ 29. HAHN AND JORDAN DECOMPOSITIONS').
+- bogachev_2007: verified (Crossref 10.1007/978-3-540-34514-5).
+- cybenko_1989: metadata verified (Crossref); characterization errors (§III does not exist; Riesz is in Theorem 1 §2; Lemma 1 is sigmoidal=>discriminatory, no Riesz) -> L-010; ReLU 'Lemma 1' attribution -> L-011.
+- hornik_1991: verified (Crossref); uncited in TeX -> L-006.
+- leshno_lin_pinkus_1993: verified (Crossref); uncited though it is the right source for ReLU -> L-006/L-011.
+- reed_simon_1975, glimm_jaffe_1987 (Crossref verified): irrelevant carry-overs, uncited -> L-006.
+- mathlib_community_2024: verified (repo exists; RMK dir listing fetched).
+- moura_ullrich_2021: verified (Crossref 10.1007/978-3-030-79876-5_37, CADE 28, 625-635); uncited.
+- carneiro_lean4lean_2024: minor-metadata-error (v3 title changed Sept 2025; CPP 2026) -> L-005; uncited.
+- physproof_repo, mischa_yangmills_2026: internal, not externally checkable.
+Anchor: signed_riesz_representation declared at SignedRiesz.lean:1223 today (paper: 1207; 1177 at pinned commit 624d9eac) -> L-007. Other in-paper counts: 'fourteen calendar sessions' -> L-008; 'Mathlib version 4.30' -> L-009.
+New literature: Bryant-Woodcock-Foster Isabelle/HOL UAT (AFP May 2025, arXiv Dec 2025) -> L-012. No signed RMK formalization found elsewhere; Mathlib RMK dir unchanged.
+Interest: regular-Jordan-parts uniqueness on general compact Hausdorff K is cheap via Mathlib's regular_rieszMeasure -> L-013.
+Limits: WebSearch budget exhausted fleet-wide (0 searches available); Springer/Elsevier/JSTOR/Wiley/zbMATH 403; verification done via Crossref, OpenLibrary, Numdam, arXiv API, archive.org, Wikipedia, and pdftotext of fetched PDFs.

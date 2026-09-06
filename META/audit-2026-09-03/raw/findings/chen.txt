@@ -1,0 +1,690 @@
+Emergence of Classical Objectivity of Quantum Darwinism in a Photonic Quantum Simulator
+Ming-Cheng Chen1,2 , Han-Sen Zhong1,2 , Yuan Li1,2 , Dian Wu1,2 , Xi-Lin
+Wang1,2 , Li Li1,2 , Nai-Le Liu1,2 , Chao-Yang Lu1,2 ,∗ and Jian-Wei Pan1,2
+1
+
+arXiv:1808.07388v2 [quant-ph] 5 Aug 2019
+
+Hefei National Laboratory for Physical Sciences at Microscale and Department of Modern Physics,
+University of Science and Technology of China, Hefei, Anhui 230026, China and
+2
+CAS Centre for Excellence and Synergetic Innovation Centre in Quantum Information and Quantum Physics,
+University of Science and Technology of China, Hefei, Anhui 230026, China.
+(Dated: August 6, 2019)
+Quantum-to-classical transition is a fundamental open question in physics frontier. Quantum decoherence
+theory points out that the inevitable interaction with environment is a sink carrying away quantum coherence,
+which is responsible for the suppression of quantum superposition in open quantum system. Recently, quantum
+Darwinism theory further extends the role of environment, serving as communication channel, to explain the
+classical objectivity emerging in quantum measurement process. Here, we used a six-photon quantum simulator
+to investigate classical and quantum information proliferation in quantum Darwinism process. In the simulation,
+many environmental photons are scattered from an observed quantum system and they are collected and used
+to infer the system’s state. We observed redundancy of system’s classical information and suppression of quantum correlation in the fragments of environmental photons. Our results experimentally show that the classical
+objectivity of quantum system can be established through quantum Darwinism mechanism.
+
+Key Words: Quantum Measurement, Quantum Darwinism, Hovelo Bound, Quantum Discord Single Photons.
+
+(a)
+
+Observers
+
+Photons
+
+INTRODUCTION
+Quantum system
+
+Quantum mechanics is a spectacularly successful predictive theory, but there is still an unresolved problem about its
+interpretation in quantum measurement problem [1]. The orthodox Copenhagen interpretation separates the world into
+quantum domain and classical domain, which is bridged by
+observation-induced collapse [2]. How the wave function collapses and classical objectivity emerges from a quantum substrate? A detailed mechanism of this quantum-to-classical
+transition is of fundamentally importance for developing a
+unified view of our physical world.
+Quantum decoherence theory identifies that the uncontrolled interactions with the environment can destroy the coherence of a quantum system into a mixed state. In the theory,
+the environment is traced out and thus the system’s classical
+behavior is explained in the level of ensemble average [3, 4].
+How the quantum system’s classical objectivity arises in a single measurement event is still unresolved. Classical objectivity is a property that many observers can independently observe and establish a consensus view of the state of a quantum system without perturbing it [5]. In a general observation
+process, observers don’t directly touch and interact with the
+quantum system. They perceive the system by collecting information from its surrounding environment.
+Recently, quantum Darwinism explains the emergence of
+classical objectivity of a single quantum system through classical information broadcasting and proliferating in its environment [5, 6]. The key idea is that the environment acts as
+communication channel and only classical information about
+
+(b)
+0
+0
+0
+0
+0
+0
+
+rS
+
+R
+
+q1
+q2
+
+rE
+
+q3
+q4
+q5
+
+Figure 1: Quantum Darwinism process. (a) Multiple observers use
+independent fragments of the scattered environment photons to reveal the state of observed quantum system. They can determine the
+pointer states of the observed quantum system without perturbing it
+and thus agree on the observed outcome. As a result, the quantum
+system becomes classical and objective in this process. (b) A quantum simulator to simulate the system-environment interaction and
+produce quantum Darwinism states. In the simulator, the fist qubit is
+quantum system and the environment particles (other qubits) interact with the system of arbitrary interaction strengths {θi } in parallel
+and have no interaction between themselves. Measurements are performed on these particles to infer the information of quantum system.
+
+the system can reach observers. The environment selects system’s classical information to broadcast and proliferate, and
+observers use the redundant classical information in local environment fragments to perceive the state of system. In this
+process, many observers can independently and simultaneously query separate fragments of the environment and reach a
+
+2
+2
+
+THEORY
+
+3
+
+1
+
+EPR
+
+EPR
+
+4
+
+EPR
+
+LO
+
+5
+
+LO
+
+6
+
+QWP
+HWP
+Filter
+PBS
+
+(q)
+
+BD
+BBO
+EPR
+
+LO
+
+BS
+
+PA
+
+Coupler
+
+Figure 2: Experimental setup. A six-photon interferometer is used
+to produce the system-environment composite quantum Darwinism
+states. Photon 1 is the central quantum system and photons 2 ∼ 6
+are the environment. Infrared laser pulses (775 nm wavelength, 120
+fs pulse duration, 80 MHz repetition rate) pass through three betabarium borate (BBO) nonlinear crystals sequentially to produce three
+pairs of Einstein-Podolsky-Rosen(EPR) polarization-entangled photons. The two components of EPR state are independently produced
+and coherently combined by beam displacers (BDs). Three single
+photons, one from each pair (photons 1, 2 and 3), interfere on two polarization beam splitters (PBSs) to generate an entangled six photons
+in Greenberger-Horne-Zeilinger (GHZ) state. Two single photons (5
+and 6) pass through polarization-dependent Mach-Zehnder (MZ) interferometers to realize local non-unitary operations (LOs). In the
+MZ interferometers, two polarization components of input photons
+are separated by polarization beam splitters and recombined on balanced beam splitters (BSs). The internal half-wave plates (HWP) are
+set at angle θ5 /4 and θ6 /4, respectively. All the photons are sent
+to polarization analysis (PA) setups, each consisting of a quarterwave plate (QWP), a HWP, a spectrum filter, and a PBS. The photons
+are finally detected by fiber-coupled single-photon detectors and sixfold coincidence counting are registered. Note that our experimental
+setup is not a faithful simulator of the scattering process. Instead,
+we mainly want to simulate the process where scattered photons are
+used to infer the state of quantum system.
+
+consensus about the system’s classical state. Specifically, the
+quantum Darwinism theory singles out a branch structure of
+system-environment(observers) composite quantum states [7–
+9] from measurement-like interaction to explain the appearance of classical pointer states. The classical pointer states
+are the eigenstates of the measurement observable.
+In this work, we report a test of quantum Darwinism principle on a photonic quantum simulator [10, 11] in view of information theory. We measured the information correlations between system and environment , where the system is a single
+photon and the environment is another five photons. Quantum mutual information, Holevo bound, and quantum discord
+[12–15] are used to account for the total correlation, classical
+correlation, and pure quantum correlation, respectively. We
+used these correlations to investigate information broadcasting and proliferating.
+
+The basic process of quantum Darwinism is shown in Fig.
+1(a). A central quantum system (single photon) is monitored
+by particles (photons) in the environment [16, 17]. The particles are scattered from the system and caught by observers.
+These environment particles serve as individual memory cells
+which are imprinted of system’s pointer-state information.
+When there are random interactions among the environment’s
+particles, the stored information will be inevitably scrambled
+out. Hence, only non-interaction environment is good memory for redundant records of system’s state.
+We design a quantum Darwinism simulator shown in
+Fig. 1(b) to simulate non-interaction environment, such as
+daily photonic environment. In the simulator, a central
+qubit interacts with the environment qubits through two-qubit
+controlled-rotation gates U (θ) = |0i h0| ⊗ I + |1i h1| ⊗ Ry (θ)
+with random angles to mimic the random scattering process,
+where Ry (θ) rotates a qubit by angle θ along the y axis of
+Bloch sphere. When the system qubit is initialized in superposition state α|0iS + β|1iS , the simulator will produce Darwinist states with branch structure
+N
+α|0iS ⊗N
+i=1 |0ii + β|1iS ⊗i=1 (cos
+
+2
+
+θi
+θi
+|0i + sin |1ii ),
+2 i
+2
+(1)
+
+2
+
+where |α| + |β| = 1 and N is the number of environment
+qubits.
+The interaction with environment selects preferred pointer
+states of the observed system, which are the states left unchanged under the interactions and thus multiple records of
+the state can be faithfully copied into environment. For interactions generated from a Hamiltonian form of Hi = gi A⊗Bi ,
+the eigenstates of monitored observable A are the pointer
+states, where A and Bi are two observables on system and environment particle i, respectively [5]. In our simulator setting,
+A = (σI − σZ )/2, Bi = σX and gi ∆t = θi /2, therefore, the
+pointer states from interaction U (θi ) = e−iHi ∆t are |0i and
+|1i, respectively.
+The pointer states can be quantified by the disappearance of
+quantum coherence
+C(ρS ) = Hcl (ρS ) − H(ρS )
+
+(2)
+
+where ρS is the reduced density matrix of system, H(ρS ) =
+−tr(ρS log2 ρS ) is quantum von-Neumann entropy and
+Hcl (ρS ) = −tr(ps log2 ps ) is classical Shannon entropy, ps
+is the diagonal elements of density matrix ρS in pointer-state
+bases [18, 19]. The reality of pointer states will emerge when
+the quantum system is completely decohered by the environment. In this case, the classical entropy will equal to the quantum entropy. The efficiency of decoherence depends on the
+initial states of environment [17, 20]. Impure or misaligned
+(close to the eigenstate of observable Bi ) environment will reduce the decoherence efficiency. In our simulation, |0i states
+are used as initial environment states with optimal efficiency.
+
+3
+
+(a)
+
+(b)
+
+rij
+
+→1
+111
+11
+
+00
+
+0
+
+00
+
+0→
+
+11
+11
+11
+
+000
+
+(d)
+
+1.6
+
+1.6
+
+1.2
+
+1.2
+
+0.8
+
+0.8
+
+0.4
+
+0.4
+
+0.0
+
+0.0
+2
+3
+4
+5
+6
+23
+24
+25
+26
+34
+35
+36
+45
+46
+56
+234
+235
+236
+245
+246
+256
+345
+346
+356
+456
+2345
+2346
+2356
+2456
+3456
+23456
+
+Mutual information
+
+(c)
+
+000
+
+Scattered photons
+
+000
+
+→1
+111
+11
+
+00
+
+00
+
+0
+
+0→
+
+11
+11
+11
+
+2
+3
+4
+5
+6
+23
+24
+25
+26
+34
+35
+36
+45
+46
+56
+234
+235
+236
+245
+246
+256
+345
+346
+356
+456
+2345
+2346
+2356
+2456
+3456
+23456
+
+000
+
+Scattered photons
+
+Figure 3: Experimental results. (a)(b) The absolute value of restructured density matrix elements of Darwinism states for parameter θ~A and
+θ~B , respectively. The states are estimated by quantum state tomography with 729 measure settings. (c)(d) The mutual information between
+the system and the 31 different pieces of environment fragments for parameter θ~A and θ~B , respectively. The red line indicates the classical
+entropy of system and the dotted line marks 70% of the classical entropy to guide the eye. The short arrows label four special environment
+fragments for further analysis in the main text.
+
+In quantum Darwinism process, the information about the
+quantum system is broadcast to the environment. Local observers can only access small fragments of the whole environment.The quantum mutual information
+I(S: Ei ) = H(ρS ) + H(ρEi ) − H(ρSEi )
+
+(3)
+
+can be used to quantify how much information an observer
+Ei (accessing the environment fragment Ei ) knows about the
+quantum system [5]. When I(S: Ei ) ≈ H(ρS ) for all observers {Ei }, the system’s state can be determined by all the
+observers and thus the quantum system becomes objective.
+
+EXPERIMENT
+
+We use a photonic simulator [10, 11] (shown in Fig. 2)
+to produce quantum Darwinism states consisted of a central
+system qubit (photon 1) and five environment qubits (photons 2 ∼ 6 ) . The quantum state of system is observed at
+
+√
+the superposition state (|0i + |1i)/ 2. Two sets of rotationangle parameter, θ~A = (180◦ , 180◦ , 180◦ , 180◦ , 180◦ ) and
+θ~B = (180◦ , 180◦ , 180◦ , 72◦ , 100◦ ), are used in the experiments from the following considerations. Note that here the
+phases in θ~B are chosen merely to represent nonorthogonal
+case to simulate the small environment fragment without specific optimization.
+A real environment fragment can contain many elementary subsystems. If the fragment is large, its quantum states
+can be simplified and expressed as orthogonal logical states
+|0L i = ⊗ni=1 |0ii and |1L i = ⊗ni=1 (cos θ2i |0ii + sin θ2i |1ii ),
+Qn
+due to h0L | 1L i = i=1 cos θ2i → 0 for sufficiently large
+number n of subsystems in a fragment. Furthermore, if the
+fragment is small, its quantum states can be expressed as
+nonorthogonal logical states |0L i and cos θ2 |0L i + sin θ2 |1L i.
+In our simulation, the photonic qubits represent the quantum
+state of environment fragments logically and an observer can
+access one or more fragments to infer the system’s state. The
+parameter θ~A is used to simulate 5 large environment frag-
+
+Information obtained Information obtained Information obtained Information obtained
+
+4
+1.6
+
+(a)
+
+1.2
+
+r
+qA
+
+Total
+Classical
+Quantum
+
+0.8
+0.4
+0.0
+1.6
+
+(b)
+
+r
+qB
+
+(c)
+
+r
+qB
+
+(d)
+
+r
+qB
+
+2,3,4,5,6
+
+1.2
+0.8
+0.4
+0.0
+1.6
+
+2,3,4,5,6
+
+1.2
+0.8
+0.4
+0.0
+1.6
+
+5,6,2,3,4
+
+1.2
+0.8
+0.4
+2,5,3,6,4
+
+0.0
+0
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1
+
+Fraction of environment
+
+Figure 4: Accessible information of local observers. (a) Quantum
+Darwinism process θ~A . The total correlation, classical correlation
+(Holevo bound) and pure quantum correlation (quantum discord) between the system and the environment are shown. The fraction of
+environment increase in the order of photons 2,3,4,5 and 6. (b)(c)(d)
+Quantum Darwinism process θ~B . The orders of environment photons
+are 23456, 56234 and 25364, respectively. One standard deviation is
+smaller than the size of data marker. Redundancy plateau of classical information correlation in environment fragments is observed
+meanwhile pure quantum correlation is suppressed due to the incompleteness of environment. Local observers use only small fraction
+of environment to infer the system, so only classical information is
+accessible.
+
+ments and parameter θ~B is used to simulate 3 large environment fragments and 2 small environment fragments.
+The experimental setup is shown in Fig. 2. The qubits are
+encoded in the horizontal (H) and vertical (V ) polarization of
+single photons, which are produced by spontaneous parametric down-conversion (SPDC) process [21, 22]. The Darwinism states in equation (1) are synthesized in three steps.
+(1) Preparation of three pairs of polarization-entangled
+photons√in Einstein-Podolsky-Rosen (EPR) state (|HHi +
+|V V i)/ 2 [23] from SPDC process. With a laser pump
+power of 0.9 W , the generation probability of two twin photons is 0.025 and the fidelity of EPR state is above 99%.
+(2) Three EPR pairs are combined on two polarization beam splitters, postselecting the entangled subspace
+of |HHi hHH| + |V V i hV V |, to produce a six-photon
+Greenberger-Horne-Zeilinger (GHZ) state (|HHHHHHi +
+
+√
+|V V V V V V i)/ 2 [24]. The success probability is 0.25.
+(3) Two photons from the GHZ state are further operated
+by polarization-dependent Mach-Zehnder (MZ) interferometer. In the interferometer, the H and V components are separated by polarization beam splitters and then recombined
+on balanced beam splitters to implement non-unitary process
+|Hi hH| + (cos θ2 |Hi + sin θ2 |V i) hV | with a success probability 0.5.
+The experiment runs with repetition rate 80 MHz and the
+single photons are measured with collecting and detecting
+efficiency of 0.65. Thus, we obtain six-photon coincidence
+counting rates about 5 counts/second. The quantum states are
+measured through quantum state tomography. There are 729
+measurement settings and about 700 counts in each setting.
+Fig. 3(a) and (b) show the measured density matrices. For setting θ~A , the quantum state fidelity is 0.859±0.002 and the purity is 0.777±0.004. For setting θ~B , the quantum state fidelity
+is 0.703 ± 0.004 and the purity is 0.692 ± 0.006. The standard
+deviation is estimated from Monte Carlo method with 100 trials.
+The quantum coherence C(ρS ) of system qubit in equation
+(2) are 0.001(4) and 0.020(6) in process θ~A and θ~B , respectively, which indicates that the environment has fully decohered the system. The quantum mutual information I(S: Ei ),
+the equation (3), between the system and 31 different combinations of environment fragments are shown in the Fig. 3(c)
+and (d), respectively. The results have two significant features.
+The mutual information quickly approaches the system’s entropy H(ρS ) (exceeding 70%, mainly limited by the purity of
+prepared entangled quantum states) when accessing small environment fragments, and the mutual information is saturated
+when increasing the size of environment fragments.
+The arrows in Fig. 3(d) show that the environment fragments 5 and 6 are two low-fidelity records of the system’s
+states, which is expected from the corresponding nonorthogonal rotating angles in process θ~B . On the other hand, environment fragments 2346 and 2345 have mutual information
+exceeding the system’s entropy. This indicates that the mutual information contains more information than system’s information alone. We further analyze the information compositions by dividing it into the locally-accessible classical information and the extra information from pure quantum correlations. We show the classical correlation and quantum correlation between system and environment fragments in Fig.
+4.
+The first one, Hovelo bound χ(S: Ei ), measures the capacity of environment acting as communication channel to deliver
+system’s classical information. The Hovelo bound
+X
+X
+χ(S: Ei ) = max {H(
+ps ρEi |s ) −
+ps H(ρEi |s )} (4)
+{Ms }
+
+s
+
+s
+
+is maximum mutual information of the classical-quantum
+state between system and environment fragments with optimal measurement {Ms } on the system [14], where ρEi |s is
+quantum state of environment Ei conditioned on a measured
+
+5
+result s on the system with probability ps . The second one,
+quantum discord
+
+DISCUSSION
+
+step to test the quantum Darwinism in small-scale controllable
+quantum environment. We expect further works to investigate
+the quantum Darwinism with more complex (e.g., larger-scale
+and mixed) quantum environment [17, 20] along with the considerable progress of current experimental quantum simulation technology [11, 29–31] and high-efficient quantum state
+characterization technology [32, 33].
+Acknowledgement: This work was supported by the National Natural Science Foundation of China, the Chinese
+Academy of Sciences, the National Fundamental Research
+Program, the Anhui Initiative in Quantum Information Technologies and the Postdoctoral Innovation Talents Support Program.
+Note: After completing our work, we became aware of two
+related experiments, one using two photons generating a cluster state [34] and the other one using single NV center [35] to
+demonstrate quantum Darwinisim.
+Author Contributions: M.-C.C., C.-Y.L., and J.-W.P. convinced and designed the work.M.-C.C., H.-S.Z., Y.L., D.W.,
+X.-L.W., L.L., and N.-L.L. performed the experiment. M.C.C., analyzed the data and wrote the manuscript with input
+from all authors. C.-Y.L. and J.-W.P. supervised the project.
+
+Our results exhibit that environment not only decoheres
+quantum system but also selectively delivers the system’s information to observers. The environment channel is highefficient for classical information and inefficient for quantum information. Only the classical information of quantum
+system’s decohered pointer states survives the environmentselected broadcasting and proliferates throughout the environment. Consequently, these results show that Quantum Darwinism theory predictions are compatible with the observation that classical objectivity originates from Darwinism-like
+broadcast structure of quantum substrate and quantum objectivity is prohibited by quantum mechanics due to quantum nobroadcast phenomenon [25, 26].
+In the experiment, the observation of quantum state is implemented by projection measurements with single photon
+counters, which is traditionally explained by wavefunction
+collapse from Copenhagen interpretation. The quantum Darwinism experiment provides a further detailed mechanism to
+the emergent classical objectivity during the observation of
+quantum state (the photon 1), in the case of multiple observers
+(the photons 2 to 6). This mechanism is not only compatible with the Copenhagen interpretation of quantum measurement but also demonstrates a concrete Everetts relative state
+[27, 28] and thus consistent with the Many Worlds interpretation.
+In summary, we have experimentally observed the classical
+objectivity emerging from classical information redundancy
+of single quantum system on a six-qubit quantum Darwinism simulator. We have demonstrated that the environment
+acting as communication channel and selectively broadcasting quantum system’s pointer states are the crucial mechanism of quantum Darwinism. Our work presents an essential
+
+∗
+Electronic address: cylu@ustc.edu.cn
+[1] Schlosshauer, M. Decoherence, the measurement problem,
+and interpretations of quantum mechanics. Reviews of Modern
+physics 76, 1267 (2005).
+[2] Bassi, A., Lochan, K., Satin, S., Singh, T. P. & Ulbricht, H.
+Models of wave-function collapse, underlying theories, and experimental tests. Reviews of Modern Physics 85, 471 (2013).
+[3] Joos, E. & Zeh, H. D. The emergence of classical properties
+through interaction with the environment. Zeitschrift für Physik
+B Condensed Matter 59, 223–243 (1985).
+[4] Zurek, W. H. Decoherence, einselection, and the quantum origins of the classical. Reviews of modern physics 75, 715 (2003).
+[5] Zurek, W. H. Quantum darwinism. Nature Physics 5, 181
+(2009).
+[6] Zurek, W. H. Quantum theory of the classical: quantum jumps,
+borns rule and objective classical reality via quantum darwinism. Phil. Trans. R. Soc. A 376, 20180107 (2018).
+[7] Tuziemski, J. & Korbicz, J. Analytical studies of spectrum
+broadcast structures in quantum brownian motion. Journal of
+Physics A: Mathematical and Theoretical 49, 445301 (2016).
+[8] Blume-Kohout, R. & Zurek, W. H. Quantum darwinism: Entanglement, branches, and the emergent classicality of redundantly
+stored quantum information. Physical Review A 73, 062310
+(2006).
+[9] Brandão, F. G., Piani, M. & Horodecki, P. Generic emergence
+of classical features in quantum darwinism. Nature communications 6, 7908 (2015).
+[10] Lloyd, S. Universal quantum simulators. Science 273, 1073–
+1078 (1996).
+[11] Aspuru-Guzik, A. & Walther, P. Photonic quantum simulators.
+Nature Physics 8, 285 (2012).
+[12] Vedral, V. Classical correlations and entanglement in quantum
+measurements. Physical review letters 90, 050401 (2003).
+[13] Streltsov, A., Kampermann, H. & Bruß, D. Linking quantum
+
+D(S: Ei ) = I(S: Ei ) − χ(S: Ei )
+
+(5)
+
+measures the loss of information due to the observers can
+only locally access the environment, which quantifies the pure
+quantum correlation between environment and system [14].
+In Fig. 4, the classical correlations and quantum correlations display very different features. The classical correlations have initial rise and saturate at classical plateau, which
+indicate the environment has recorded redundant copies of
+system’s classical information for independent observers. In
+sharp contrast, the quantum correlations raise when the nearly
+whole environment is accessed, manifesting quantum correlations cannot be shared between the observers [25]. The Fig.
+4 (b) and (c) also demonstrate the effects of low-fidelity environment fragments (photons 5 and 6 in process θ~B ), which
+will lead to early raise of quantum correlation (Fig. 4 (b)) or
+delay the raise of classical correlation (Fig. 4 (c)).
+
+6
+discord to entanglement in a measurement. Physical review letters 106, 160401 (2011).
+[14] Modi, K., Brodutch, A., Cable, H., Paterek, T. & Vedral, V.
+The classical-quantum boundary for correlations: discord and
+related measures. Reviews of Modern Physics 84, 1655 (2012).
+[15] Zwolak, M. & Zurek, W. H. Complementarity of quantum discord and classically accessible information. Scientific reports
+3, 1729 (2013).
+[16] Riedel, C. J. & Zurek, W. H. Quantum darwinism in an everyday environment: Huge redundancy in scattered photons. Physical review letters 105, 020404 (2010).
+[17] Korbicz, J., Horodecki, P. & Horodecki, R. Objectivity in a
+noisy photonic environment through quantum state information
+broadcasting. Physical review letters 112, 120402 (2014).
+[18] Baumgratz, T., Cramer, M. & Plenio, M. Quantifying coherence. Physical review letters 113, 140401 (2014).
+[19] Streltsov, A., Adesso, G. & Plenio, M. B. Colloquium: quantum coherence as a resource. Reviews of Modern Physics 89,
+041003 (2017).
+[20] Zwolak, M., Quan, H. & Zurek, W. H. Redundant imprinting
+of information in nonideal environments: Objective reality via
+a noisy channel. Physical Review A 81, 062110 (2010).
+[21] Kwiat, P. G. et al. New high-intensity source of polarizationentangled photon pairs. Physical Review Letters 75, 4337
+(1995).
+[22] Pan, J.-W. et al. Multiphoton entanglement and interferometry.
+Reviews of Modern Physics 84, 777 (2012).
+[23] Einstein, A., Podolsky, B. & Rosen, N. Can quantummechanical description of physical reality be considered complete? Physical review 47, 777 (1935).
+[24] Greenberger, D. M., Horne, M. A., Shimony, A. & Zeilinger,
+A. Bells theorem without inequalities. American Journal of
+Physics 58, 1131–1143 (1990).
+[25] Streltsov, A. & Zurek, W. H. Quantum discord cannot be
+shared. Physical review letters 111, 040401 (2013).
+[26] Piani, M., Horodecki, P. & Horodecki, R.
+No-localbroadcasting theorem for multipartite quantum correlations.
+Physical review letters 100, 090502 (2008).
+[27] Everett III, H. ” relative state” formulation of quantum mechanics. Reviews of modern physics 29, 454 (1957).
+[28] Wheeler, J. A. Assessment of everett’s” relative state” formulation of quantum theory. Reviews of modern physics 29, 463
+(1957).
+
+[29] Houck, A. A., Türeci, H. E. & Koch, J. On-chip quantum simulation with superconducting circuits. Nature Physics 8, 292
+(2012).
+[30] Blatt, R. & Roos, C. F. Quantum simulations with trapped ions.
+Nature Physics 8, 277 (2012).
+[31] Gross, C. & Bloch, I. Quantum simulations with ultracold
+atoms in optical lattices. Science 357, 995–1001 (2017).
+[32] Gross, D., Liu, Y.-K., Flammia, S. T., Becker, S. & Eisert, J.
+Quantum state tomography via compressed sensing. Physical
+review letters 105, 150401 (2010).
+[33] Torlai, G. et al. Neural-network quantum state tomography.
+Nature Physics 14, 447 (2018).
+[34] Ciampini, M. A., Pinna, G., Mataloni, P. & Paternostro, M. Experimental signature of quantum darwinism in photonic cluster
+states. Phys. Rev. A 98, 020101 (2018).
+[35] Unden, T., Louzon, D., Zwolak, M., Zurek, W. & Jelezko,
+F. Revealing the emergence of classicality in nitrogen-vacancy
+centers. arXiv preprint arXiv:1809.10456 (2018).
+[36] Smolin, J. A., Gambetta, J. M. & Smith, G. Efficient method for
+computing the maximum-likelihood quantum state from measurements with additive gaussian noise. Physical review letters
+108, 070502 (2012).
+
+Supplementary Information
+
+Quantum states measurement and post-processing. The
+Darwinism states are measured through full quantum state tomography. There are 36 measurement settings of Pauli opera⊗6
+tors {σX , σY , σZ } and in each setting, we collect about 700
+six-photon coincidence counts. Due to statistical fluctuation,
+the direct synthesis of density matrix will generate some small
+negative eigenvalues and conflicts with the subsequent calculation of the entropy of information. We use the high-efficient
+algorithm introduced in [36] to renormalize the eigenvalues.
+We further resample the measured density matrix and produce
+100 new density matrices through Monte Carlo bootstrapping
+method. The 100 statistical-fluctuation density matrices are
+used to calculate all the presented error bars.
+
+

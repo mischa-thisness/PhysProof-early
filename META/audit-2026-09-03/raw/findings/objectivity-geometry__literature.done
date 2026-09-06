@@ -1,0 +1,28 @@
+coverage_notes for objectivity-geometry / literature (2026-09-03):
+LEAN CROSS-CHECK: all 22 declarations named in the §2 table + 9 auxiliaries located; every 'kernel-pure' label has a per-declaration assert_pure_kernel (ObjectivityBound.lean:761-768, ObjectivitySharpness.lean:655-661, CausalRecords.lean:206-208, EmergenceChain.lean:227-229); §4 'fourteen theorems, all assert_no_sorry' = 14/14; hypothesis names/shapes (hAL, hcap, hBek, hHolevo proper-fragment, hcapS, hne) and the 2NL / NL / 4πRE / 2πRE conclusions match the paper. Bundle and index.html share commit 52c12086c (in sync). No commits touched ObjectivityBound/ObjectivitySharpness statements the paper names after V1.1 (post-V1.1 QuantumDarwinism commits are Redundancy/BroadcastCircuit/ClassicalBroadcast/SynergyBroadcast/DiagonalEntropy additions).
+REFERENCES (refs.bib + inline), status:
+ zurek2009 Nat.Phys 5,181 doi 10.1038/nphys1202 — verified (Crossref).
+ ollivier2004 PRL 93,220401 — verified.
+ riedel2010 PRL 105,020404 — verified; characterization '1 µm grain, Sun, 1 µs, ~10^8' verified verbatim from PDF; 'superposed over ~1 μm' not in source (L-015).
+ brandao2015 Nat.Commun 6,7908 arXiv:1310.8640 — verified; characterization ('at most classical information about one and the same measurement') verified from abstract.
+ korbicz2021 Quantum 5,571 — verified.
+ ciampini2018 PRA 98,020101 arXiv:1803.01913 — verified; 'Pinna, G.' = Giorgia Pinna (minor-metadata, L-003); 'photonic cluster states' characterization verified.
+ unden2019 PRL 123,140402 arXiv:1809.10456 — verified; NV-center + nuclear-spin environment characterization verified from abstract.
+ blumekohout2006 PRA 73,062310 — verified; DOI missing in ledger (L-003).
+ holevo1973 Probl.Peredachi Inf. 9(3),3-11 — verified via mathnet.ru (English transl. pp.177-183); cq-state Holevo ≤ S(ρ_F) characterization is correct mathematics.
+ korbicz2014 PRL 112,120402 — verified; SBS-are-cq characterization correct.
+ arakilieb1970 CMP 18,160 doi 10.1007/BF01646092 — verified.
+ bekenstein1981 PRD 23,287 — verified.
+ jacobson1995 PRL 75,1260 — verified.
+ chen2019 Sci.Bull 64,580 doi 10.1016/j.scib.2019.03.032 arXiv:1808.07388 — verified; six-photon + fidelities 0.859±0.002 / 0.703±0.004 verified verbatim from PDF.
+ touil2025 Sci.Adv 11,eadx6857 — WRONG ATTRIBUTION (L-004): first author Zitian Zhu, Touil third; full title 'Observation of quantum Darwinism and the origin of classicality with superconducting circuits'; arXiv:2504.00781. Characterization verified: plateau I≃H_S at m=1, full-environment 'about 1.83' at m=N=4, θ=π/2, no error bar stated.
+ zwolak2012 NJP 14,083010 — WRONG ATTRIBUTION (L-001): Riedel, Zurek, Zwolak; title truncated (L-002).
+ zwolak2017 PRA 95,030101 — verified authors; title truncated, no DOI (L-002).
+ fields2010 IJTP 49,2523 arXiv:1003.5136 — verified; DOI 10.1007/s10773-010-0443-x missing (L-003).
+ qd_functional_2025 arXiv:2509.17775 — verified (Arda Batin Tank; now v3); 'no Bekenstein' characterization verified from full text.
+ chsh_isabelle_2023 arXiv:2306.12535 — verified (Echenim & Mhalla).
+ gqsl_lean_2025 arXiv:2510.08672 — verified (Meiburg, Lessa, Soldati).
+ wheeler1990 — verified as the essay title (Crossref index of the CRC reprint); 1990 Zurek-ed. booktitle is the standard original, not independently re-fetched.
+ §9 arithmetic recomputed: 2π·1m·1J/ℏc = 1.99e26 nats, /ln2 = 2.87e26; 4πGM_sun²/ℏc = 1.05e77; Schwarzschild identity algebraically exact — all verified.
+NEW LITERATURE (fetched): arXiv:2608.00365 Gu (redundancy converse, L-008); 2608.05753 Churilov (Landauer–Darwin, L-009); 2608.03944 Maity–Onggadinata–Koh (GHZ-block QEC/QD tradeoff, L-010); 2503.14791 Touil–Yan–Zurek consensus (L-011); Zurek CUP monograph 2025 (L-012); 2608.11319 Schneeweiss et al. (tangential, not reported); 2509.17775v3 (no change to characterization).
+LIMITS: WebSearch budget was exhausted fleet-wide before this unit started; arXiv API and Semantic Scholar search returned 429 for the formalization-novelty query, so 'first formalization of QD in any proof assistant' is confirmed only locally (no 'darwinism' in .lake/packages incl. quantumInfo) — left as an open question, not a finding. Cross-unit: einselection-coarse-grained repeats the 'Touil et al.' attribution (index.html:596,665; refs.bib:117).

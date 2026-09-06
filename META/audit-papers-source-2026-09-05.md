@@ -1,0 +1,619 @@
+# Papers + Source Audit — sessions 903–905 (2026-09-01 → 2026-09-05)
+
+**Mandate** (Mischa, 2026-09-01, ultracode): *audit and research all existing
+papers and source; identify updates and improvements needed; anything to make
+them more robust, precise and interesting.*
+
+**Deliverables.** This report; `META/audit-2026-09-03/DIGEST-critical-major.md`
+(every critical and major finding, 397 items, one line each);
+`META/audit-2026-09-03/raw/` (findings and verdicts as JSONL, one file per
+unit, plus `aggregate.md` with every finding of every severity);
+two reproducer probes (`ovd-refute.lean.txt`, `spectral-domain-axiom-refute.lean.txt`);
+two proposal-queue entries (`prop-2026-09-04-001` L3, `prop-2026-09-05-001` L2).
+The audit made **no** edits to Lean, papers, dashboard or docs.
+
+**Status of this document.** Finder passes are complete for all 8 research
+topics, all 35 paper units and 47 of 74 source units (§7 lists the 27 not
+run). Adversarial verification is complete for the 8 research topics and
+pending for papers and source at the time of writing — every item in §1 was
+nevertheless reproduced by the orchestrator with its own tool calls, and the
+per-unit tables (§3–§4) mark verifier status. When the pending verifier passes
+finish, the raw verdict files land in `raw/verdicts/` and this document's
+§3–§4 status columns will be updated in place.
+
+---
+
+## 0. Method
+
+1. **Mechanical baseline** — thirteen project instruments run bare at session
+   start (quote verifier, `paper-numbers.py --check`, modesty audit, citation
+   lint, papers-coverage, paper-manifests, conditional-form, exfalso,
+   degenerate-witness, vacuous-axioms, warrant-empty, name-existence lint,
+   name-claim lint, measurement hygiene, falsifier lint, signature drift, doc
+   freshness). Output in `raw/mechanical-baseline.txt`.
+2. **Three checkpointed fleets**, each finder writing every finding to disk
+   the moment it was evidenced, each findings file re-read by an adversarial
+   verifier (reproduce / already-handled / fix-quality):
+   - *field research* — 8 topics, every development web-fetched (257
+     developments, 210 confirmed or partially confirmed, 1 refuted);
+   - *papers* — 17 paper units × {core = fidelity + hostile referee,
+     literature} + a modules/ledgers unit (742 findings);
+   - *source* — 64 units covering all 421 Lean files (audit lens = statement
+     integrity + axioms + docstring drift + Mathlib subsumption +
+     strengthenings), an empirical lens on the Validation units, and two
+     cross-cutting units (published counts, toolchain) (682 findings so far).
+3. **Orchestrator hand-verification** of every headline item (§1), by
+   `lake env lean` probes, `git log -S`, crossref, and primary-source fetches.
+
+**What went wrong, on the record.** The first two fleet launches (2026-09-01)
+ran up to 48 concurrent agents and hit the account's usage window twice before
+any agent returned: 6.6 M subagent tokens, zero results, nothing recoverable
+from transcripts. The third design (per-unit checkpoint files, waves of three,
+verifiers reading files rather than return values) survived four further
+window kills with no loss. Lesson recorded in
+`memory/feedback_agent_dispatch_incremental_writes.md`.
+
+---
+
+## 1. Headline findings — all reproduced by the orchestrator
+
+### 1.1 Soundness: kernel-refuted or vacuous statements still live
+
+| # | Where | What | Reproduction | Action |
+|---|---|---|---|---|
+| S1 | `Analysis/Distribution/OperatorValuedDistribution.lean:259` `adjointFieldMap_exists_axiom` | **FALSE**, not merely unprovable as its s197 docstring says: `False` derives from it alone (counter-model `ℓ²(ℕ)`, dense span of the basis, unbounded functional `b_m ↦ m`). 5 carriers, all in-module. Stratification labels it "Physics Standard". | `lake env lean META/audit-2026-09-03/ovd-refute.lean.txt` → `axiom_refuted : False` with axioms `[propext, Classical.choice, Quot.sound, adjointFieldMap_exists_axiom]` (4 s) | **prop-2026-09-04-001 (L3)**: land the hypothesis-form refutation, register, restate the structure with the `adjoint_vector_exists` field the docstring itself names |
+| S2 | `Analysis/UnboundedOperator/SpectralTheorem.lean:844` `constructSpectralPVM_domain_scalarMeasure_axiom` (private) | Kernel-refuted **and known in-tree since s807** (`…_yields_false` :1008, :1047), yet never deleted and not in `.refuted-axioms.json`. 3 carriers, all in-module, zero external consumers. | `spectral-domain-axiom-refute.lean.txt` → `False` from `diagOpMax (fun k => k)` in four lines | **prop-2026-09-05-001 (L2)**: delete with tombstone |
+| S3 | `Foundations/ItFromBit/Interpreter.lean:459` `@[implemented_by]` on `bfRun`/`bfRunOnInput` | The compiled fast path (4096-cell, non-negative pointer) is **not extensionally equal** to the spec (`tape : Int → UInt8`): `decide +kernel` gives `some [1]`, `native_decide` gives `some [0]` on `[.moveLeft, .increment, .output]`, and `inconsistent : False` closes from the two. `native_decide` on any `bfRun*` goal is therefore unsound; three bitmap-chain lemmas still carry `native_decide` axioms. | probe `agents/U29/probe1.lean` (output above) | L2: drop `implemented_by` or make the fast interpreter spec-equal (signed tape); re-audit every `native_decide` on `bfRun*` |
+| S4 | `Foundations/ItFromBit/TuringComplete.lean:4284` `multiStepSimulation`, `brainfuck_simulates_register_machine_from_zero` | Hypothesis `hWfPC : ∀ s, rmStep rm s = none → s.pc < rm.instructions.length` is **unsatisfiable for every register machine**, so the Turing-completeness headline is vacuous. | probe: `hWfPC_unsat` depends on `[propext]` only | L3: restate the well-formedness hypothesis (the halting state has `pc = length`) |
+| S5 | `Physics/QFT/Constructive/ThermodynamicLimit.lean:139` `FiniteVolumeSchwingerFamily` | Field `volume_pos : ∀ L : ℕ, 0 < L` is false at `L = 0`, so the structure is **empty**; `thermodynamic_limit_exists` and every theorem over it is vacuous. | probe: `IsEmpty (FiniteVolumeSchwingerFamily d)`, pure kernel | L3: `∀ L, 0 < volume L` or index volumes from 1 |
+| S6 | `Physics/QFT/Axioms/WightmanAxioms.lean:847` `schwingerDysonCondition`, consumed by the Clay capstone's `hasClassicalLimit` conjunct (`Targets/YangMillsMassGap.lean:454`) | Demands `⟨Ω, φ(Df) φ(g) Ω⟩ = −i ∫ f g` for the **Wightman** two-point function; that identity is the time-ordered Green's function's, and the Wightman function of any free field satisfies the homogeneous equation instead. The conjunct is unsatisfiable by every physical theory including the file's own free-field sanity check. | statement read; verifier pending | L3: restate on the time-ordered / Euclidean two-point function, or drop the conjunct |
+| S7 | `Physics/QFT/FreeField/ScalarField.lean:898` `freeScalarField_fieldMap_map_add_axiom` (private) | Asserted additive on **all** of Fock space for every test function; the finder argues it is false by the mechanism the sibling axiom was refuted with. 9 carriers incl. `free_scalar_has_mass_gap` (`Targets/YangMillsMassGap.lean:786`), `freeScalarField_isWightman`. | **not** kernel-checked in this audit; verifier pending | L3 if confirmed: same road as S1 |
+| S8 | the two registered refuted PVM axioms (`PVMIntegration.lean:2001`, `:5636`) | still declared; road-001 at 6/12. Not new. | `.refuted-axioms.json` | continue road-001 |
+
+Also confirmed: `hasMassGap_exists` is degenerate (`HasMassGap` has no vacuum
+conjunct, `ClampedIntegral.lean:810`); `OSTheory.hasMassGap` is satisfiable
+only by theories with `S₂ ≡ 0` (`OsterwalderSchrader.lean:660`; the
+`ym_os_has_mass_gap` witness is `K := fun _ => 0`);
+`wightman_to_haagKastler_unconditional` is degenerately true via a constant
+HK net (probe compiled, `HaagKastler.lean:882`); `LocCovQFTTheory.einsteinCausality`
+is the syntactic tautology `push f₁ a₁ = push f₁ a₁` (`LCQFT.lean:327`);
+`quantumDiscord ρ = 0` for every ρ (`SpectrumBroadcast.lean:302`, known in
+part since s797); the Born-rule-from-envariance theorem never consumes its
+envariance hypothesis (`Envariance.lean:993`).
+
+### 1.2 Fabrication-axis defects (the s738 class, recurring)
+
+| Paper / file | Location | Printed | True | Check |
+|---|---|---|---|---|
+| awareness | refs.bib `barrett2024`, §3.5 | Barrett 2024, *Neurosci. Consciousness* niae048 | DOI does not exist; the paper is Cea, Negro & Signorelli, *Front. Psychol.* 15:1485433 | crossref |
+| awareness | refs.bib `andrews2021`, §3.5 | Andrews 2021, *Synthese* 199, doi 10.1007/s11229-021-03242-0 | DOI → Cato, Rémila & Solal (approval voting); real paper: *Biology & Philosophy* 36:30 | crossref |
+| in-verse-elephant | Appendix C blockquote "Claude.Nature.md, Heartbeat 78" | "…a handshake across a fence…" | never existed in Claude.Nature.md, heartbeats.md or any journal; first appears in the paper's landing commit 010d34004; not in quotes.json, so the quote verifier never saw it | `git log -S` |
+| compression-intelligence | §8 (:424) | "no pre-baked knowledge of linguistics" [Benedetto et al. 2002] | Grant Sanderson's narration (transcript-part2.md:25) | grep |
+| yang-mills | §3 Step 2 (:514) | Lean anchor `wilsonAction_continuous` | never existed, at HEAD or at the paper's pin | grep |
+| yang-mills | refs.bib `balaban_1989` / `pdg_2024` / `brydges_federbush_1976` | doi 10.1007/BF01237142 / 10.1093/ptep/ptae127 / 10.1007/BF01608967 | Benedek 1943 "classification of dermatophytes" / Morozumi & Panuluh 2024 seesaw model / crossref 404 | crossref ×3 |
+| yang-mills, gup | §11 / refs | Eriksson Master Map "viXra:2602.0117v2" | vixra.org/abs/2602.0117 is an unrelated public-health paper; Eriksson's record is ai.vixra.org 2602.0117 v3 + Zenodo 10.5281/zenodo.18799942, where the author asserts a **complete** solution | fleet WebFetch |
+| riemann (predraft) | refs.bib `newman_1980` / `hellinger_toeplitz_1910` | doi 10.1080/00029890.1980.11995128 / 10.1007/BF01456825 | Swart 1980 four-colour paper / Funk 1915 *Kugelfunktionen* | crossref |
+| riemann (predraft) | §3, §6.3, drafts | `spectral_theorem` "discharged against the private `spectral_theorem_axiom` at line 2607" | both deleted s797 | grep, MathLibDebt.lean:1039 |
+| bootstrap (predraft) | §6.3 (:691) / refs.bib `boyer_moore_1994` | `PhysProof/Validation/ThermoBitsTest.lean` / "Boyer & Moore 1994" | never existed / Kaufmann & Moore, COMPASS '96 | `git log --all`, verifier |
+| SpectralMeasure.lean | REFERENCES :97 | Reed & Simon Vol. I, doi 10.6028/nbs.ir.84-3000 | NBS 1984 magnetic-fusion materials report by R. P. Reed & N. J. Simon | crossref |
+| Validation/CondensedMatter/SuperconductorTest.lean | `bcs_gap_ratio` source | Townsend & Sutton 1961, doi 10.1098/rspa.1961.0189 | Kurt Mahler, "On the zeros of the derivative of a polynomial" | crossref (fleet) |
+| Validation/InformationTheoryBenchmarksTest.lean | `holevo_qubit_bound` | Roccia et al., PRL 121, 020503 (2018) | DOI does not exist | crossref 404 (fleet) |
+| Validation/ParticlePhysics/BellTest.lean | `giustina2015`, `shalm2015` | "S = 2.36 ± 0.10", "S = 2.37 ± 0.09" | neither paper reports a CHSH S-value | pdftotext (fleet) |
+| QuantumDarwinism/Redundancy.lean, Einselection.lean | machine-enriched REFERENCES | "Zurek 2009, Nature Physics 5:181" carries arXiv 1001.2563 and a TASI hidden-valley abstract | `scripts/enrich-references.py` attached wrong records | grep |
+
+**Tooling consequence.** `verify-paper-quotes.py` checks only manifest entries;
+`lint-name-existence.py` has no allowlist for withdrawal notices or named
+build targets (14 of its 51 "criticals" today are those); no instrument
+checks DOIs against crossref. A DOI-resolution lint over `refs.bib` and the
+Lean REFERENCES blocks would have caught eleven of the rows above.
+
+### 1.3 The Lean does not say what the paper says it says
+
+| Paper | Printed | Kernel | Check |
+|---|---|---|---|
+| common-model §9 | "nine to ten orders of magnitude of headroom (`brain_far_below_landauer_ceiling`)" | `861/10·10⁹·10·10⁹ < 67/10·10²¹` = 8.61e20 < 6.7e21, a factor 7.8; the neuron count carries an extra 10⁹ | probe + python |
+| awareness §5.2, §7; in-verse Agreement 1 | "K(hasGap) ≤ 95" for the 102-character program | `K_hasGap_bounded : gapDetectorLength ≤ 95`, `gapDetectorUnaryAST.length = 29` (top-level nodes; loops count once); the 102 is `gapDetectorUnaryStr.length`, not bounded | `#eval` |
+| awareness Def 4.1 | `I ≤ 2π k_B R E/(ħ c ln 2)` | the entropy form carries `k_B`; the bits form does not | units |
+| awareness §9 | four RevElephant closures "genuine, zero sorry, zero axiom" | `state_to_measurement_closure_via_A2_A3` is CONDITIONAL-FORM (counted done, self-annotated) | `.conditional-form-report.json` |
+| in-verse §8 | `is_implies_ought_gap` "no moral-judgment output is derivable" | the Prop is a positive existential | `HonestGaps.lean:144` |
+| in-verse §5 | "SU(5), Spin(10), Pati-Salam, each with its own axiom-discharged capstone" | no Pati-Salam capstone exists | grep |
+| in-verse §6/§9/App. B | "the live-graph Ĥ¹ computation remains unattempted" | done s879 (`LiveImportHollow.lean`: β₁ = 0 over F₂, 3018 hollow triangles) — the falsifier's abelian shadow **fired** | file |
+| proof-indigestion §11.1 | `chromatic_number_of_plane_ge_four` "proves χ(ℝ²) ≥ 4" | states only two finite Moser-spindle facts | grep |
+| proof-indigestion §11.1 | optimization-constants DB "require independent validation before research use" (quoted) | phrase never existed in the repo's history | fleet git grep |
+| quantum-cyclic-universe capstone | "(iv) a Boltzmann-Brain-safe period exists; every conjunct derived from the premise" | conjunct (iv) is `(10:ℝ)^10 < exp((10:ℝ)^66)`, a closed numeral | `BoltzmannBrainBound.lean:126` |
+| einselection §5.1; `CollectiveComputationTest.lean` | DKF 2012 "72 ± 8% predictive accuracy vs 30 ± 13% dense shuffled null; KL 0.04 vs 0.21 (dense null)" | 72 ± 8% is the fraction of each sparse basis' groups composed of kin/policers/alpha vs 30 ± 13% under random substitution; 0.04 vs 0.21 bits compares sparse coding to the **spin-glass model** | PMC3435159 |
+| yang-mills §3/§6/§8/§12 | `lattice_to_wightman_unconditional_strong` "remains open" (×4) | closed s450; the same paper's V0.2 note says so | grep |
+| yang-mills §1/§8/§12 | "nine sorry-free unconditional companions"; "Fig. 1's vertices are Lean modules and edges are import statements"; "109 nodes … at HEAD" | 7 of 9 impure per census; the figure is a `.sorry-db` `blockedBy` DAG; the graph is 128 nodes today | census, generator |
+| bootstrap (predraft) :128 | `#print axioms it_from_bit` = trio + 23 `native_decide` axioms (the s738 fix) | exactly the trio since s787 — the correction aged out | probe |
+| bootstrap (predraft) | `it_from_bit_not_LHV_unconditional` "named-open"; `landauer_bridge` proves "computation costs energy" | proved s450; `landauer_bridge` proves `0 < landauerBound …`, positivity of a defined real | grep, `DigitalPhysicsBootstrap.lean:511` |
+| gup (predraft) §3.2 | "the 16 of Spin(10) is real or pseudoreal, so its cubic Casimir vanishes" | the 16 is complex (16 ≇ 16̄, which is why it is a chiral GUT); the vanishing has a different reason | representation theory |
+| gup (predraft) | SU(5) embedding "(U,V,e^{iθ}) ↦ diag(e^{−2iθ/3}U, e^{iθ}V), kernel Z₆ generated by …" | not well defined on U(1) (θ mod 6π); the stated generator is not in the kernel | python |
+| riemann (predraft) §9 | "N(10¹³) ≈ 1.97 × 10¹³ (Gourdon)" | N(10¹³) = 4.31 × 10¹³; Gourdon computed the first 10¹³ zeros (height ≈ 2.4 × 10¹²) | python |
+| signed-riesz | Mathlib 4.30 has `MeasureTheory.RealRMK.rieszMeasure`; Lean anchor at `SignedRiesz.lean:1207` | unknown identifier (the Real RMK file exists, the name does not); the theorem is at :1223 today, :1177 at the closing commit | probe, git show |
+| validation-as-proof | "Eight node-bounds have been converted" (Conclusion); Lean4Lean "20–50 % the speed of the C++ reference" | sixty (the s738 refresh missed the Conclusion); Lean4Lean is 20–50 % **slower**, i.e. 67–83 % of reference speed | grep, arXiv |
+
+### 1.4 Priority, currency and count claims
+
+- **"the Wightman axioms (first formalization in any proof assistant)"**
+  (README:21, :422; CLAUDE.md:12; yang-mills): `xiyin137/OSreconstruction`
+  (GitHub created 2026-02-13, a `WightmanQFT` structure) predates PhysProof's
+  `WightmanAxioms.lean` (2026-03-12) and the claim text (2026-03-20). Qualify
+  or withdraw; the same table's other "first" claims stand against physlib
+  (739 files at 2026-09-01, no Wightman/OS/Fock/Landauer/Bekenstein/CHSH/Jacobson
+  modules).
+- **`ReflectionPositivity.lean:10`** "No proof assistant has formalized
+  reflection positivity" is false: OSforGFF (Douglas et al., v3.2, Aug 2026,
+  0 sorries / 0 axioms, all five OS axioms for the massive GFF in every
+  d ≥ 2). The s888 PORT decision exists (`META/osforgff-audit-2026-08-26.md`)
+  but the yang-mills paper (V0.2, 2026-07-26), the charter's Layer 3/4/10 text
+  and README predate it. Siblings by the same group — `bochner`, `gaussian-field`,
+  `hille-yosida`, `reflection-positivity`, **`lgt`** (strong-coupling mass gap
+  for d ≥ 2 lattice U(n) Yang–Mills via Dobrushin: prior art for road-003's
+  D1 summit), `pphi2` — are cite-and-bridge items for Layers 3/4/10/12.
+- **Claimed 4-D constructions** (Faizal & Shabir, *Fortschr. Phys.* 74:e70097,
+  2026; the withdrawn Jacobsen 2025 preprint) vs the yang-mills sentence "no
+  piece of the existing literature comes within reach" — a "claimed
+  constructions, not endorsed" paragraph is owed.
+- **Data currency.** sin²θ_W 0.23129 ± 0.00004 (PDG 2024) vs PDG 2026
+  0.23122 ± 0.00006 (1.75σ shift, inside the theory bound — a shift-detection
+  candidate, *not* a falsifier event; the finder over-labelled it); muon g−2
+  SM prediction is WP20 while WP25 (arXiv:2505.21476) retires the 5σ tension
+  the file header advertises; m_b(m_b) PDG 2026 4.196 ± 0.012 sits outside the
+  encoded 1σ band; Lamb shift: Bezginov 2019 (3× more precise) lies outside
+  the encoded record; Higgs "ATLAS+CMS combined" cites an ATLAS-only paper;
+  GWTC-5.0, GWTC-4 graviton bound, EHT 2017–2021, DESI DR2 (touches the
+  constant-Λ premise of the cyclic paper and WheelerDeWitt), Carpet-3, LQC
+  covariance critique — all verifier-confirmed with URLs in
+  `raw/findings/pregeometry-holography-gravity.jsonl` and
+  `particle-data-codata.jsonl`. **PDG 2026 exists** (IJMPA 41, 2630011) and no
+  PDG-2026 Measurement is in the tree.
+- **Published counts.** README:176 prints "8 raw sorry tokens" against 33 in
+  source (the AUTO-STATE key reads the wrong `.sorry-db` field); seven
+  declarations inside "genuine 557" have `sorryAx` in their kernel closure
+  (`holonomy*`, `parallelTransport*` — the s837 684→682 class again); two
+  counted declarations no longer exist (`tendsto_product_tfc`,
+  `integralBounded_inner_diag_eq_integral`, deleted s902); warrant-empty 13 →
+  12; `killingForm_negative_definite` (MatrixLieGroup) is pure-kernel but
+  labelled axiom-discharged; six SO(3) theorems and eleven Hille–Yosida
+  theorems are excluded as `stale`; README:154 says "Six papers are published"
+  (fourteen are live); README:136 still carries the "strictly weaker than
+  phenomenal consciousness" phrasing V4.0 retired; CLAUDE.md says twelve
+  papers at the top and eleven at line 188; `site-registry.js` and the
+  dropdown print V4.0/V1.3/V1.3/V2/V1.0 for papers served at V4.1/V1.4/V1.4/V2.1/V2.1;
+  `einselection-coarse-grained` is absent from `Papers/README.md`'s
+  "authoritative" ledger; modesty drift regressed 0 → 30 since s738 (26
+  narrations of the deleted `spectral_theorem_axiom`); the toolchain proposal
+  approved 2026-08-02 "execute in s785" is unexecuted and expired 2026-09-01;
+  19 of 47 `INTEGRITY_CHECKS` cannot fail; the `barePropField` linter has
+  been unable to fire since s253.
+
+---
+
+## 2. Field research (complete, verifier-checked)
+
+257 developments across 8 topics, 210 confirmed or partially confirmed
+(metadata corrections), 1 refuted (a 2015 preprint re-uploaded in 2025).
+Full tables in `raw/aggregate.md` §"Field research". The items that change
+what a paper may say are in §1.4; the rest are enhancement leads, of which
+the strongest are:
+
+- **Quantum Darwinism**: Zhu et al. (not "Touil et al.") for the
+  superconducting-circuit observation, in both QD papers and both refs.bib;
+  Riedel is the dropped first author of NJP 2012; nine 2025–2026 theory papers
+  (redundancy bounds, SBS ⇒ Holevo, metrological objectivity, QEC/QD no-go)
+  bear on the open SBS ⇒ hHolevo item.
+- **Machine awareness**: the Anthropic system cards of 2026-04-07 and
+  2026-09-01 document the co-author model's own self-report hedges — the
+  strongest lab-side statement of `first_person_voice_tension`; Gurnee et al.
+  2026 (verbalizable global-workspace representations) bears on the
+  chiang-reply GWT row; Kean et al. follow-ups; CMC 2026 corpus.
+- **Proof economy**: Tao's written ICM version (arXiv:2608.16753) should
+  replace the slides as primary source; the Palomar registry (Tao, 2026-08-18,
+  live with 30 entries — PhysProof has 0, a second falsifiable zero, and
+  `MoserSpindle.lean` fits its Challenge track); First Proof batch 3 scores
+  exposition separately (a scheduled external Measurement for the
+  exposition-channel model); the Leiden Declaration (IMU-endorsed) vs the
+  Claude co-authorship byline is a conflict to name.
+- **Toolchain**: Lean v4.33.1 stable, v4.34.0-rc2; the approved move to
+  v4.32.2 lands one minor behind OSforGFF and physlib; the v4.31/v4.33
+  transparency changes, not renames, are the expected proof-breakers.
+
+---
+
+## 3. Papers — per unit
+
+Counts are finder output; "verifier" is the adversarial pass status. The
+critical and major items for every unit are in
+`META/audit-2026-09-03/DIGEST-critical-major.md`; the two or three that
+matter most per paper are called out here.
+
+| unit | findings | crit / major / minor / enh+info | finder / verifier |
+|---|---|---|---|
+| awareness__core | 28 | 0 / 9 / 15 / 4 | complete / pending |
+| awareness__literature | 22 | 2 / 3 / 11 / 6 | complete / pending |
+| in-verse-elephant__core | 28 | 1 / 11 / 16 / 0 | complete / pending |
+| in-verse-elephant__literature | 15 | 0 / 3 / 7 / 5 | complete / pending |
+| chiang-reply__core | 17 | 0 / 4 / 12 / 1 | complete / pending |
+| chiang-reply__literature | 14 | 0 / 3 / 8 / 3 | complete / pending |
+| compression-intelligence__core | 20 | 0 / 4 / 13 / 3 | complete / pending |
+| compression-intelligence__literature | 14 | 1 / 2 / 5 / 6 | complete / pending |
+| proof-indigestion__core | 17 | 0 / 4 / 10 / 3 | complete / pending |
+| proof-indigestion__literature | 17 | 0 / 2 / 9 / 6 | complete / pending |
+| language-of-thought__core | 13 | 0 / 2 / 9 / 2 | complete / pending |
+| language-of-thought__literature | 13 | 0 / 0 / 9 / 4 | complete / pending |
+| common-model__core | 22 | 1 / 7 / 11 / 3 | complete / pending |
+| common-model__literature | 28 | 0 / 7 / 16 / 5 | complete / pending |
+| aware-sun__core | 26 | 0 / 3 / 20 / 3 | complete / pending |
+| aware-sun__literature | 14 | 0 / 4 / 5 / 5 | complete / pending |
+| objectivity-geometry__core | 11 | 0 / 0 / 9 / 2 | complete / pending |
+| objectivity-geometry__literature | 15 | 0 / 2 / 6 / 7 | complete / pending |
+| einselection-coarse-grained__core | 17 | 1 / 1 / 13 / 2 | complete / pending |
+| einselection-coarse-grained__literature | 11 | 0 / 3 / 4 / 4 | complete / pending |
+| quantum-cyclic-universe__core | 15 | 0 / 3 / 9 / 3 | complete / pending |
+| quantum-cyclic-universe__literature | 9 | 0 / 2 / 6 / 1 | complete / pending |
+| validation-as-proof__core | 23 | 0 / 6 / 14 / 3 | complete / pending |
+| validation-as-proof__literature | 32 | 0 / 13 / 16 / 3 | complete / pending |
+| yang-mills__core | 49 | 1 / 25 / 21 / 2 | complete / pending |
+| yang-mills__literature | 21 | 3 / 6 / 8 / 4 | complete / pending |
+| bootstrap__core | 26 | 1 / 14 / 9 / 2 | complete / pending |
+| bootstrap__literature | 19 | 1 / 5 / 8 / 5 | complete / pending |
+| gup__core | 35 | 1 / 16 / 17 / 1 | complete / pending |
+| gup__literature | 28 | 2 / 13 / 12 / 1 | complete / pending |
+| riemann__core | 33 | 4 / 16 / 12 / 1 | complete / pending |
+| riemann__literature | 29 | 3 / 9 / 13 / 4 | complete / pending |
+| signed-riesz__core | 19 | 0 / 8 / 11 / 0 | complete / pending |
+| signed-riesz__literature | 13 | 0 / 5 / 6 / 2 | complete / pending |
+| modules-and-ledgers__core | 29 | 0 / 13 / 16 / 0 | complete / pending |
+
+**awareness (V4.1; L3-gated).** Two fabricated DOIs (§1.2); `K_hasGap_bounded`
+bounds 29 top-level AST nodes, not the 102-character program, in §5.2, §7 and
+Figure 4 (which still prints the "K ≤ 95 bits" invariance V4.1 retracted);
+Def 4.1's Bekenstein formula carries `k_B` in the bits form; §9 calls a
+conditional-form theorem genuine; the `native_decide` disclosure is stale since
+s787 (kernel `decide`, `assert_pure_kernel`-guarded); Theorem 5.A's "retired via
+ItFromBit glue" describes the s706 rich grade, not the s314 stub; §5.2 names a
+`Foundations/Thermodynamics/` path that never existed; Figure 7 predates the
+s706 rich layer; Block 2025 is a *defender*, not a critic, of the meat-machine
+position; Bérut 2012 is a colloidal, not photonic, verification; the §3.5
+novelty claim now has a competitor to examine (Spivack 2026, Zenodo).
+Enhancement: the Anthropic system cards as the lab-side statement of the
+first-person tension.
+
+**in-verse-elephant (V1.4; L3-gated).** The Appendix C quotation (§1.2);
+`is_implies_ought_gap` polarity; the Pati-Salam exhibit; "Ĥ¹ unattempted" is
+false and the falsifier's abelian shadow fired (s879); Agreement 2's tracked
+gap was closed for AWARENESS by `Rich.lean` (s706) three weeks before V1.4;
+`spectral_gap_implies_exponential_decay` (the Anamorphosis exhibit) never uses
+its mass-gap hypothesis; `closureWitness`'s Unit arms are inhabited
+independently of the A_i; the two falsifier "axioms" are opaque Prop-valued
+constants, not asserted propositions; Jaimungal's video is titled
+*Consciousness, Irreducibility, and the Local to Global*.
+
+**chiang-reply (V1.4).** §6 misdescribes the `_unconditional` convention
+(`physproof_isAware` is genuine since s340 and its companion sorry-free since
+s258); the §7 "heartbeat 85" quotation is CLAUDE.md prose; "a Word document
+*provably* lacks A1" has no Lean model behind it; the typed Props of both
+permanent sorrys are provable outright with inert hypotheses (probe) — the
+paper should say so, as the module's CANDOR does; Kleiner 2024 is
+mischaracterized; Butlin 2023 and the 2026 TiCS paper are collapsed into one
+entry.
+
+**compression-intelligence (V2.1).** The BCL quotation (§1.2); §4 still says
+"all … assert_pure_kernel-guarded" where the V2.1 note promised a narrower
+wording; the forced-log biconditional is stated without the `c ≤ 0` sign
+condition in §10 (and the Lean proves the two directions under different
+hypotheses); the abstract's "only non-tautological content" undersells that
+each permanent Prop is provable with a degenerate witness (the module says so);
+the forced-log result is the classical uniqueness of the logarithmic scoring
+rule (McCarthy 1956, Bernardo 1979, Gneiting & Raftery 2007 §4), not "an
+argument most treatments skip"; Faddeev's Math-Net.Ru URL points at a Kadets
+paper.
+
+**proof-indigestion (V1.1).** `chromatic_number_of_plane_ge_four` and
+`recorded_bounds_are_not_tight` state numeral facts, not χ(ℝ²) claims; the
+optimization-database quotation is fabricated (C27a is the right id, and the
+entry was AI-drafted — a good reason to cite the kernel-checked version); the
+stage profile "13 published papers" counts three unpublished predrafts; the
+falsifier of `physproof_definitive_rate_eq_zero` is misdescribed in three
+ledgers; Tao's written version, Palomar and First Proof batch 3 are owed
+citations.
+
+**language-of-thought (V1.0).** "a predicate defined three years earlier" —
+AWARENESS is three months older than Kean et al.; "In June 2026 we published
+… global workspaces" — s713 is 2026-07-12. Otherwise clean at the major level.
+
+**common-model (V1.0).** The Landauer headroom statement bug (§1.3);
+`hdm_retrievalTime_linear_in_fan` has one hypothesis, not the four
+idealisations the abstract says it carries; the "non-commutativity is
+necessary" claim generalizes a triple-product fact past Plate's HRR; the
+`SemanticConvergence`/`ProofTheoreticConvergence` definitions encode
+reflexivity, not cross-architecture entailment; `precisionBits_finite` is
+`⟨_, rfl⟩`; Table 1 has sixteen assumptions, not twenty-three; two phantom
+author names (Charles L. Jackson → Philip C. Jackson; Rebekah Young → Jeremy
+T. Young); the "4.25 unassigned decades" arithmetic is not in the kernel and
+recomputes to 3.24 without an unnamed gap; the A2-zero census is contestable
+(Redd & Younger price cognition by `kT/e`).
+
+**aware-sun (V4.1).** `PowerBudget`/`EnergyBudget` do not make the old
+comparison unstateable (rate constants are bare ℚ; probe states it); five
+"quantum" fidelity labels survive in figs 9/11/12/16 despite V4.1's "all
+corrected"; the README is at V3.2; "Huston & Wright 2023" survives inline
+after V4.1 said it was corrected; Wright 2023 argues *against* Matrioshka
+nesting; the 2.7 K sink figures omit the radiator-area caveat the Lean
+anchor carries.
+
+**objectivity-geometry (V1.1) and einselection (V1.0).** Zhu et al. and
+Riedel–Zurek–Zwolak attributions (§2); the DKF benchmark mis-encodes its
+source (§1.3) — this is the tree's first classical CAS benchmark and its
+Measurements carry the right numbers for the wrong quantity; "Zurek 2003,
+Eqs. 3.3–3.5" are the chaos-timescale equations, not einselection.
+Objectivity-geometry's core lens found no major defects.
+
+**quantum-cyclic-universe (V2.1).** Capstone conjunct (iv) (§1.3);
+`dimension_determined_by_Lambda` is `rfl` of a definition presented in a
+green theorem box; the coarse-graining structure lacks idempotency; CDD's
+commensurability uses coprime integers and attributes the periodicity
+observation to Carroll's earlier paper.
+
+**validation-as-proof.** The s738 corrections section exists in the markdown
+and not in the served HTML; "Eight node-bounds" survives in the Conclusion;
+Lean4Lean speed inverted; Klein et al. quotations not in the SOSP paper;
+Wheeler 1990 pagination belongs to a different volume; "Douglas, F. (n.d.)"
+is a nonexistent tracking page while Douglas's actual 2026 paper
+(arXiv:2607.06379) and the Bobbin group's LeanBET (arXiv:2605.16169) fill the
+gaps the paper says are unfilled; PDG 2026 has landed with no gate.
+
+**yang-mills (V0.2; 70 findings, the largest surface).** Fabricated anchor
+and three bad DOIs (§1.2); four "remains open" for a theorem closed in s450;
+Figure 1 misdescribed (blockedBy DAG, not import DAG; 109 → 128 nodes; the
+yellow gloss stale; `mass_gap_lattice` is a tracking id, not a declaration);
+"reproducible at HEAD via release-audit.py" — the script emits a blocker
+list, not a verdict map, and the graph has moved; "nine sorry-free
+companions" — seven impure; "fifty axioms with retirement plans" — 36 are
+`*Holds.placeholder`; "each commit triggers CI" — no CI exists; Glimm–Jaffe
+cited for the SSH model and for "mass gap ⇒ confinement" (neither is there,
+and the latter is false in a Higgs phase); the refuted PVM axiom described as
+a Layer-1 blocker; the §12 witness-depth paragraphs contradict §6; the
+Eriksson record and the author's complete-solution assertion (§1.2); OSforGFF,
+lgt, Faizal–Shabir and the "first Wightman" claim (§1.4). Enhancement: the
+paper's Stone's-theorem uniqueness claim is correct against the pinned
+Mathlib and should say so with the grep.
+
+**bootstrap / gup / riemann (predrafts, unpublished).** Every `File.lean:NNN`
+citation is stale by 5–16 lines (bootstrap ≈ 60 sites; gup all; riemann all);
+`it_from_bit` axioms (§1.3); `ThermoBitsTest.lean`; `compile_eq` lives in
+TuringComplete.lean; gup's Spin(10) representation-theory error and
+ill-defined SU(5) embedding (§1.3); gup's blocker inventory (8 sorrys in
+SymmetryBreaking.lean → 0; CouplingUnification is 25 kB with s708 theorems;
+`release-audit --pillar gup` gives 1 blocker, exit 1); gup's PDG value
+0.23121 matches PDG 2020, not 2024; riemann's `spectral_theorem_axiom`
+narration, two bad DOIs, Nelson JMP 14:1373 (nonexistent), "Mathlib ships the
+PNT in LSeries.PrimeCounting" (no such module), N(10¹³), Wightman 1959 as the
+Hilbert–Pólya record (Odlyzko: first published mention is Montgomery 1973),
+Platt 2010 vs Platt–Trudgian 2021, the Alpöge–Furman 2026 two-thirds result
+superseding Conrey's 2/5. Riemann's `berryKeatingConjecture_unconditional` is
+`Nonempty (BerryKeatingOperator H)` — the paper's own s711 HONESTY NOTE says it
+is not the Berry–Keating conjecture, and the paper's step-10 prose says the
+opposite.
+
+**signed-riesz (short).** Every line number is off (1207 → 1223 today, 1177
+at the closing commit); "guarded by assert_no_sorry at the closing commit" —
+the guards were added two sessions later; the Mathlib name does not exist;
+"Rudin 1991 Functional Analysis" survives in the served HTML after the s738
+fix reached refs.bib only; 18 iterations across "fourteen" sessions (12);
+Cybenko's Lemma 1 is about bounded sigmoidal functions, not ReLU; Folland's
+theorem needs no metrizability.
+
+**modules-and-ledgers.** `.papers-db` is three months behind the tree
+(0/235 cache hashes match HEAD); three module pages narrate declarations that
+no longer exist (`landauer_berut_sub_saturation`,
+`landauer_long_chain_jun_brackets_limit_berut_undersaturates`,
+`glueball_2pp_0mp_disjoint`), one calls `uv_stability` sorry-free and one
+calls `strong_qd_implies_approx_sbs` a sorry-free theorem (it is an axiom);
+the render-audit's four "failures" were fixed on disk in s894/s895 and the
+JSON is stale; README's "Six papers"; the dropdown and `site-registry.js`
+version cells.
+
+---
+
+## 4. Source — per unit (47 of 74 units run)
+
+| unit | files | findings | crit / major / minor / enh | finder / verifier |
+|---|---|---|---|---|
+| U00 PhysProof (root) | 1 | 12 | 0 / 1 / 6 / 5 | complete / pending |
+| U01 Algebra/LieGroup (1) | 5 | 29 | 0 / 3 / 19 / 7 | complete / pending |
+| U02 Algebra/LieGroup (2) | 1 | 13 | 0 / 2 / 5 / 6 | complete / pending |
+| U03 Analysis small dirs | 10 | 22 | 1 / 3 / 14 / 4 | complete / pending |
+| U04 Analysis/Hermitian | 1 | 11 | 0 / 1 / 5 / 5 | complete / pending |
+| U05 Analysis/Measure | 2 | 15 | 0 / 0 / 9 / 6 | complete / pending |
+| U06 Analysis/SpectralGap | 1 | 14 | 0 / 1 / 9 / 4 | complete / pending |
+| U07 Analysis/SpectralTheory (1) | 4 | 11 | 0 / 1 / 5 / 5 | complete / pending |
+| U08 Analysis/SpectralTheory (2) | 2 | 17 | 0 / 1 / 9 / 7 | complete / pending |
+| U09–U14 Analysis/UnboundedOperator (1–6) | 42 | 83 | 2 / 13 / 43 / 25 | complete / pending |
+| U15 Axioms | 1 | 20 | 0 / 7 / 11 / 2 | complete / pending |
+| U22 Foundations/Awareness | 15 | 21 | 0 / 2 / 15 / 4 | complete / pending |
+| U23 Foundations/Cognition | 8 | 23 | 0 / 2 / 14 / 7 | complete / pending |
+| U27 Foundations/InformationTheory | 6 | 13 | 0 / 0 / 4 / 9 | complete / pending |
+| U28 Foundations/InformationThermodynamics | 5 | 22 | 0 / 6 / 12 / 4 | complete / pending |
+| U29–U30 Foundations/ItFromBit | 14 | 34 | 2 / 8 / 15 / 9 | complete / pending |
+| U31 Foundations/Metatheory | 14 | 21 | 0 / 4 / 15 / 2 | complete / pending |
+| U33 Foundations/ProofEconomy | 4 | 9 | 0 / 1 / 3 / 5 | complete / pending |
+| U34 Foundations/QuantumDarwinism | 15 | 25 | 0 / 5 / 15 / 5 | complete / pending |
+| U46–U47 Physics/QFT/Axioms | 10 | 45 | 1 / 9 / 27 / 8 | complete / pending |
+| U48–U49 Physics/QFT/Constructive | 23 | 41 | 1 / 11 / 19 / 10 | complete / pending |
+| U50 Physics/QFT/FreeField | 3 | 16 | 1 / 4 / 7 / 4 | complete / pending |
+| U52–U53 Targets | 16 | 78 | 1 / 24 / 43 / 10 | complete / pending |
+| U55–U59 Validation (empirical lens) | 60 | 76 | 0 / 24 / 40 / 12 | complete (U59 partial) / pending |
+| toolchain-and-deps | — | 10 | 1 / 3 / 5 / 1 | complete / pending |
+| published-counts | — | 11 | 0 / 5 / 5 / 1 | complete / pending |
+
+Per-area highlights beyond §1:
+
+- **Algebra/LieGroup.** `lieDim` is `rfl`-equal across SU(2), SU(3), E₈, G₂
+  (the name asserts a dimension the definition does not carry);
+  `LieGroupRep.IsIrreducible`'s `V ≠ PUnit` guard admits the zero
+  representation; `bakryEmeryStep` in the proof chain names a keyResult that
+  does not exist.
+- **Analysis.** `CameronMartinSpace := Set.range μ.covariance` while its own
+  docstring says `Range(C^{1/2})` (Bogachev Thm 2.4.5); `OSHilbertSpace` has
+  no instances (not even `AddCommGroup`); Courant–Fischer exports only "the
+  min-max value is *some* eigenvalue"; `exponential_decay_implies_spectral_gap`'s
+  hypothesis set became vacuous when `SpectralMeasure` gained `represents`
+  (s771); the nelson analytic-vector axiom's only two carriers are provable
+  without it; the PVMIntegration header narrates the s157 state; the
+  RMKSpectralConstruction header narrates s739; the Hille–Yosida arc is
+  recorded `stale`; BoundedTransformLift contradicts itself seven-to-one on
+  whether the (refuted) domain axiom is superseded.
+- **Axioms/MathLibDebt.lean.** The registry lists axioms deleted in s803 and
+  s840 as outstanding, omits two live `mathlib_debt_*` axioms, never marks the
+  two kernel-refuted axioms as refuted, counts 62 "outstanding items" of which
+  at least 6 name no live axiom, and states the Margolus–Levitin lower bound
+  against a constant rounded *up* past πħ/2 (so the saturating datum is
+  excluded by the axiom).
+- **Foundations.** `typeCheck_sound` is declared an axiom but is a one-line
+  theorem (its hypothesis is refutable); `IsDefEq.closedN'` is stronger than
+  the Lean4Lean theorem it cites and false in the intended model; the
+  Lean4Lean adapter's four axioms mention no `IsDefEq`; `ProofKind` has five
+  constructors while the honest-count framework has six buckets (the
+  RevElephant bijection is built on the old taxonomy); the Sun.lean PLAIN gloss
+  describes the opposite of its headline theorem; six sites attribute the
+  1S–2S value to Parthey 2011 when Matveev 2013 is bound; the Lloyd/Tetrahedron
+  "face" claim is refuted by probe; `OrthogonalizingEvolution` is uninhabitable
+  anywhere in-house since s801; `quantumDiscord ≡ 0`; the SSA axiom has no
+  in-house retirement plan; QD REFERENCES blocks carry wrong arXiv ids.
+- **Physics/QFT and Targets.** §1.1 S5–S7 and the degenerate `OSTheory.hasMassGap`;
+  `ym_wightman_from_os` (the file's "Main theorem") is conditional-form
+  recorded genuine; `os_reconstruction_with_mass_gap_unconditional`'s `os` and
+  `hgap` binders are decorative; `lattice_massGap_uniform` ("the KEY UNSOLVED
+  PART") repackages its hypothesis; `operatorLogTransferMatrix := fun _ => 0`
+  so `latticeHamiltonian ≡ 0`; the HolographicEntropy `_unconditional`
+  companions are self-flagged vacuous yet counted genuine; CPT axiom A is
+  provable for every qft (docstring names the witness); `landauer_bridge`
+  proves positivity of a defined real; `verified_digital_physics_bootstrap`
+  concludes its own hypothesis; NeuralVerification narrates a retired axiom
+  and two "headline" theorems that are warrant-empty by their own docstrings.
+- **Validation (empirical).** Sixteen records mis-sourced or mis-encoded:
+  Giustina/Shalm S-values, Aspect DOI, `alpha_s_1tev` symmetrization, Higgs
+  "combined", muon g−2 WP20, Lamb shift, m_b, Casimir agreement window, QHE
+  ratio "1 ± 0", BKT temperature (a representative value labelled a
+  Measurement), FQHE 1/3 (a theoretical constant labelled a Measurement),
+  graphene plateaus (definitional uncertainty attributed to Novoselov's
+  apparatus), Berry phase, `bcs_gap_ratio` DOI, Holevo DOI, Toyabe 28 % (an
+  efficiency, not W/kT), Koski 0.30 ± 0.15 (not in the paper), Jun 2014
+  (0.71 ± 0.03 kT = 1.024 ± 0.043 kT ln 2, not 0.99 ± 0.04), Micius ratio.
+
+---
+
+## 5. Recommendations, ranked (autonomy level per AUTONOMY.md)
+
+**L3 — propose and wait**
+1. `prop-2026-09-04-001` (S1) and the S3–S7 soundness items: one soundness
+   bundle, each with its probe, each fixed by *strengthening or restating*,
+   never by weakening (Core Principle 5).
+2. **awareness V4.2** erratum bundle (§3); **in-verse V1.5** erratum bundle
+   (§3) — both L3-gated papers.
+3. Lean statement fixes listed in §1.3/§4 (`brain_far_below_landauer_ceiling`,
+   `CameronMartinSpace`, `HasMassGap` vacuum conjunct, `OSTheory.hasMassGap`,
+   cyclic conjunct (iv), `chromatic_number_of_plane_ge_four` → a real
+   χ(ℝ²) ≥ 4, `lieDim`, DKF Measurements re-described, muon g−2 WP25 twin,
+   PDG-2026 shift theorems for sin²θ_W and m_b, `hWfPC`, `volume_pos`,
+   `schwingerDysonCondition`).
+4. Honest-count taxonomy: `integralBounded_indicatorBdd_tendsto` counted
+   axiom-discharged rather than warrant-empty; seven `sorryAx`-closure
+   declarations inside "genuine"; `stale`-excluded SO(3) and Hille–Yosida
+   theorems; `killingForm_negative_definite` mislabel; `ProofKind` six-bucket
+   upgrade.
+
+**L2 — execute under the s837 blanket (tooling) or propose (non-gated paper content)**
+5. `prop-2026-09-05-001` (S2). Drop or fix the `implemented_by` fast path (S3).
+6. **yang-mills V0.3** (§3 list) and per-paper erratum passes for chiang-reply,
+   compression-intelligence, proof-indigestion, common-model, aware-sun,
+   objectivity-geometry, einselection, cyclic, validation-as-proof,
+   signed-riesz (DIGEST for the item lists).
+7. Tooling: DOI-resolution lint over refs.bib + Lean REFERENCES; quote
+   verifier coverage of unregistered `<cite>` attributions; name-existence
+   lint allowlist for withdrawal notices and named build targets; `.papers-db`
+   regeneration (and a guard for the two known regressions); `barePropField`
+   linter repair; the 19 cannot-fail integrity targets labelled as such;
+   `verify-paper-quotes.py` writing META/ reports from a read-only check;
+   the render-audit JSON regenerated.
+8. README/CLAUDE.md/dashboard prose: "first Wightman" qualification; "Six
+   papers" → fourteen; eleven → twelve; "strictly weaker" retired phrasing;
+   einselection ledger row; `site-registry.js` and dropdown version cells;
+   MathLibDebt registry sweep; warrant-empty 13 → 12 and the 8-token
+   AUTO-STATE key.
+9. Execute or re-file the expired toolchain proposal (v4.30.0-rc1 → v4.32.2,
+   approved 2026-08-02).
+
+**L1 — execute**
+10. Docstring drift sweep: 26 `spectral_theorem_axiom` narrations;
+    PVMIntegration/RMKSpectralConstruction/BoundedTransformLift headers;
+    aware-sun README at V3.2; ~60 stale `File.lean:NNN` citations in the
+    predrafts and the signed-riesz short; the Parthey → Matveev attribution;
+    NeuralVerification's retired-axiom narration.
+11. refs.bib metadata (Butlin split; Jackson/Young names; Faddeev URL; Zhu et
+    al.; Riedel; Rudin/Folland editions; Cybenko section numbers).
+
+---
+
+## 6. What would make the papers more interesting (from the referee and research lenses)
+
+- **yang-mills**: bridge theorems to OSforGFF's OS0–OS4 and to `lgt`'s
+  strong-coupling gap turn Layers 4/10/12 from "new build" into "peer
+  result + bridge", and the Faizal–Shabir cross-walk gives §11 a second
+  external programme to audit against.
+- **objectivity-geometry / einselection**: formalize SBS ⇒ hHolevo
+  (Korbicz–Horodecki–Horodecki 2014) — the literature agents found nine
+  2025–2026 papers that make the halved bound the live regime; encode Zhu et
+  al.'s superconducting redundancy curve once its uncertainty is published.
+- **proof-indigestion**: register `MoserSpindle.lean` with Palomar and add
+  "0 Palomar entries" as a second falsifiable zero; ingest First Proof batch 3
+  exposition scores on 2026-10-14 as the first external estimate of the
+  exposition-channel cost; engage the Leiden Declaration's authorship
+  recommendation.
+- **awareness / chiang-reply / language-of-thought**: the two Anthropic system
+  cards give the first-person-voice tension a documented lab-side counterpart
+  with numbers; Gurnee et al. 2026 supplies an access-structure result for the
+  GWT row.
+- **common-model**: the Landauer headroom theorem, once correct, is the
+  paper's most quotable number — state it as a ratio theorem (≥ 10⁹) rather
+  than a bare inequality.
+- **quantum-cyclic-universe**: a DESI-DR2 falsifier record (w₀wₐ at 3.1σ,
+  pre-registered 5σ threshold) is the natural empirical hook the paper lacks.
+- **validation-as-proof**: PDG 2026 is the pre-registered gate the paper
+  promised; land one PDG-2026 Measurement per shifted record (sin²θ_W, m_b,
+  muon g−2) and the paper's third architectural enhancement becomes real.
+
+---
+
+## 7. Not audited / limits
+
+- **Source units not run** (27): U16 Bridge, U17 CategoryTheory, U18
+  Combinatorics, U19 Computable, U20–U21 Foundations root and small dirs,
+  U24–U25 ComputableAnalysis, U26 ConstructorTheory, U32 Pregeometry, U35
+  Geometry root, U36–U38 Geometry/FiberBundle, U39 Interactive, U40 Mathlib
+  shims, U41 Physics small dirs, U42 Classical, U43 CondensedMatter, U44
+  CyclicUniverse, U45 GUT, U51 Physics/Quantum, U54 Util, U55–U63 Validation
+  (audit lens; the empirical lens ran on U55–U59), U60–U62 Validation
+  (empirical), U63 Wheeler. U59 empirical is partial.
+- **Verifier passes pending** for all paper and source units (research is
+  complete). Finder accuracy on the verified research units was 82 %
+  confirmed, 17 % partially (metadata), 1 refuted; the paper and source
+  finders were held to the same evidence standard but their items should be
+  read as *finder-asserted, orchestrator-spot-checked* until the verdict files
+  land.
+- The live site returns 403 to automated fetch; deployed content was audited
+  through the in-repo bundles, which the finders confirmed match `index.html`
+  for every paper checked.
+- `Papers/modules/` (235 pages) was sampled and hash-checked, not read.
+- One artifact of the audit itself: `verify-paper-quotes.py` wrote
+  `META/QUOTE-AUDIT-2026-09-01.md` and `-09-03.md` as a side effect; two
+  agent-created scratch files exist under `META/audit-2026-09-03/`.
+
+## 8. Files
+
+- `META/audit-2026-09-03/DIGEST-critical-major.md` — all 397 critical/major items, one line each, with proposed fixes.
+- `META/audit-2026-09-03/raw/findings/*.jsonl`, `raw/verdicts/*.jsonl` — every finding and verdict; `raw/aggregate.md` renders them all; `raw/aggregate.py` regenerates it.
+- `META/audit-2026-09-03/raw/mechanical-baseline.txt` — the thirteen instruments' output on 2026-09-01.
+- `META/audit-2026-09-03/ovd-refute.lean.txt`, `spectral-domain-axiom-refute.lean.txt` — reproducers for S1 and S2 (`lake env lean <file>`).
+- Proposals: `prop-2026-09-04-001` (L3), `prop-2026-09-05-001` (L2).

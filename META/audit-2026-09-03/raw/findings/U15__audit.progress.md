@@ -1,0 +1,3 @@
+DONE: PhysProof/Axioms/MathLibDebt.lean read in full (1-1808). 19 findings appended (001-019). Probes: agents/U15/probe1.lean, probe2.lean (both compiled; results cited in findings).
+NEXT: nothing left in unit; final: check code consumers of 5 theorems (last grep), write .done, structured output.
+OPEN QUESTIONS: none blocking. Cross-unit leads handed off in coverage notes: SU2Irreps opaque-Type inhabitation axiom; frontier *.placeholder inhabitation-only carriers; TransferMatrixSquareRootProperty is a bare-function square root; stray untracked PhysProof/Geometry/FiberBundle/Connection.lean.bak in tree.

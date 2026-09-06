@@ -1,0 +1,4 @@
+# awareness core-lens progress
+DONE: whole HTML read (1-978); Lean anchors checked (Core, PhysProof, Rich, RichWitness SRT, RichClassifier, Thermo, Empirical, Separation, Markers, Independence, FixedPoint, KolmogorovComplexity, GapDetector, MutationTest, AwarenessRevElephantBridge); Lean probe run; git pins ba817cd4/c7d74337/be8ea04cb/a81888ea7/781cc6113; census; bundle sync; quotes verifier; figures; anchors/links. Findings 001-024 written.
+NEXT: referee enhancements (what would harden / sharpening / cut) as enhancement rows; final .done file.
+OPEN QUESTIONS (unevidenced, not filed): '124 researchers' IIT letter count not web-verified; Lerchner preprint date (March 19, 2026) unverifiable offline; '2 to 22' open-sorry jump verified only against LUCID-700-DONE.md prose, not git history; 'eleven records' in the 2026-08-07 note vs 13 bucket moves (9+4) — count semantics unclear.

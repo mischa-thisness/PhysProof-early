@@ -1,0 +1,12 @@
+import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
+import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal
+open PhysProof PhysProof.UnboundedOperator
+
+theorem U13_spectral_domain_axiom_live_false : False :=
+  exists_selfAdjoint_proper_domain_yields_false (diagOpMax (fun k : ℕ => (k : ℝ)))
+    (diagOpMax_isSelfAdjoint_direct _)
+    (fun h => diagOpMax_natCast_domain_ne_top
+      (SetLike.coe_injective (h.trans Submodule.top_coe.symm)))
+
+#print axioms U13_spectral_domain_axiom_live_false
+#check @PhysProof.pvmRepresentsC_not_unique_of_dyadic_twin

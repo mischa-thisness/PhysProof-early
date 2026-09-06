@@ -1,0 +1,2152 @@
+Roads to objectivity: Quantum Darwinism, Spectrum Broadcast Structures, and Strong
+quantum Darwinism – a review
+J. K. Korbicz1, *
+1 Center for Theoretical Physics, Polish Academy of Sciences, 02-668 Warsaw, Poland
+
+arXiv:2007.04276v2 [quant-ph] 28 Oct 2021
+
+(Dated: November 1, 2021)
+The problem of objectivity, i.e. how to explain on quantum grounds the objective character of
+the macroscopic world, is one of the aspects of the celebrated quantum-to-classical transition. Initiated by W. H. Zurek and collaborators, this problem gained some attention recently with several
+approaches being developed. The aim of this work is to compare three of them: quantum Darwinism, Spectrum Broadcast Structures, and strong quantum Darwinism. The paper is concentrated on
+foundations, providing a synthetic analysis of how the three approaches realize the idea of objectivity and how they are related to each other. As a byproduct of this analysis, a proof of a generalized
+Spectrum Broadcast Structure theorem is presented. Recent quantum Darwinism experiments are
+also briefly discussed.
+
+I.
+
+INTRODUCTION
+
+The fact that classical limit of quantum theory should
+not only reproduce the correct kinematics and dynamics of classical theory, but on a deeper level also its objective character, has been noted fairly late, at least to
+the author’s knowledge, by W. H. Zurek and collaborators (see e.g. [1–3] and the references therein). Quantum measurements inevitably perturb measured system, unless the state of the system is specially tailored
+for a given measurement, thus precluding in general
+any objective character of the measured quantity as different observations will yield different results. This is in
+a stark contrast to classical mechanics, where system’s
+characteristics, e.g. positions or momenta, have an objective, observer-independent character. This problem
+of objectivity, unlike the well studied problems of uncertainty and contextuality, arises already at the level
+of a single observable. In recent years several objectivization mechanism have been proposed, in particular quantum Darwinism [3], Spectrum Broadcast Structures (SBS) [4, 5], and strong quantum Darwinism [6].
+The aim of this work is to analyze these ideas from a
+foundational point of view and study their mutual interrelations in an attempt to bring more clarity to the
+growing field.
+To set the ground, it is worth to first define what "objectivity" means. A particularly straightforward, and to
+some extent operational, definition has been proposed
+in [3], namely:
+Definition 1 (Objectivity). A state of the system S exists
+objectively if many observers can find out the state of S independently, and without perturbing it.
+It is worth stressing that the notion of objectivity used
+here concerns the state of the system and not the system itself. Definition 1 does not give a hint on how
+
+* jkorbicz@cft.edu.pl
+
+the objectivization process happens and this has to be
+added separately. Here comes the idea of redundant information proliferation [3]: Information about the state
+of the system is multiplied and deposited in many identical records during the dynamical evolution. If it then
+can be independently accessed without a disturbance,
+whatever that may mean, it becomes objective. This
+heuristic idea, central to quantum Darwinism, is actually at the core of all the three approaches. It is in its
+implementation where they differ.
+If one accepts the redundant information proliferation as a possible explanation of the perceived objectivity, then those multiple records of information must
+be physically deposited somewhere. The natural candidate is an environment. Every real-life system is immersed in some sort of environment and most of our
+everyday observations are in fact indirect, mediated by
+the environment. This is the key difference between
+the objectivity studies and the standard quantum open
+systems theory [7]. The environment here is promoted
+to a valuable information carrier and is not a mere
+source of dissipation and noise. As a result, we consider the following physical setup [3]: The system of
+interest S (the central system) interacts with an environment E, itself composed out of a number of subsystems
+E1 , . . . , EN . Some fraction of the environment, denoted
+f E and meaning a collection of f N, 0 < f < 1 subenvironments, is assumed to be under observation and thus
+cannot be traced out as it is usually done. This part is
+where we will be looking for information about the system. The rest, denoted (1 − f ) E, escapes the observation and thus can be traced out, inducing decoherence.
+This setup is an refinement of the standard framework
+of open systems and decoherence in that: i) the environment is structured and not treated as a solid block;
+ii) parts of the environment are observed as they can
+carry a valuable information about the system.
+In what follows, I will use the above general setup
+and discuss the three approaches to objectivity, starting
+with historically the first one, quantum Darwinism, in
+Section II. Then I will make an important detour and
+
+2
+elaborate on the notion of non-disturbance in Section
+III to come back to quantum Darwinism and the role
+of conditional quantum mutual information in Section
+IV. Section V discusses Spectrum Broadcast Structures
+(SBS), including a generalized SBS theorem. Strong
+quantum Darwinism is presented in Section VI. In Section VIII, I briefly discuss recent experiments, aimed at
+simulating/checking for quantum Darwinism.
+
+II.
+
+QUANTUM DARWINISM AND THE MEANING OF
+QUANTUM MUTUAL INFORMATION
+
+As mentioned in the Introduction, the main idea behind quantum Darwinism is that in the course of the
+interaction with the environment, some information
+about the system’s state not only "survives" the interaction but also "multiplies" in the environment in the
+sense that it becomes: i) redundantly encoded in many
+copies in the environment fragments and ii) locally accessible for a readout without disturbance, thus becoming objective. To check if that has taken place, Zurek
+and collaborators proposed an entropic condition [3],
+which in its sharp (ideal) form can be stated as follows:
+Definition 2 (Quantum Darwinism). There exists an environment fraction size f 0 such that for all fractions larger
+than it, f ≥ f 0 , it holds:
+
+I($S: f E ) = H($S ) independently of f .
+
+(1)
+
+Before proceeding with the analysis of the above Definition, it is a good place to introduce the basic notation. Following the usual quantum information practice, quantum states will in general carry indices of
+their corresponding Hilbert spaces. For example, $S
+in a quantum state on the system’s Hilbert space HS ;
+multipartite states will be denoted by $ A:B , meaning a
+state on a tensor product H A ⊗ H B and the colon denotes which partition we are interested in. The function
+H($) ≡ − Tr($ log $) is the von Neumann entropy. Finally, I($S: f E ) is the quantum mutual information between the system S and a fraction f E of the environment, defined as [8]:
+
+I($ A:B ) ≡ H($ A ) + H($ B ) − H($ A:B ),
+
+(2)
+
+where $ A,B ≡ TrB,A $ A:B are reductions (partial traces)
+of the bipartite state $ A:B to respective subspaces A and
+B. In what follows, a simplified notation I( A : B) will
+be used instead of I($ A:B ) whenever this will not lead
+to a confusion.
+Condition (1) is usually motivated as follows: Since
+quantum mutual information captures total correlations present in the state, for the moment interpreted
+intuitively as some sort of information, and enlarging
+the fraction size past some critical size f 0 brings no new
+correlations, this means that fraction f 0 already has the
+full information about the system, as measured by the
+
+entropy of the reduced state H(S). It is then tacitly assumed that any environment fraction of the size f 0 has
+this property and since there are R0 = N/( f 0 N ) = 1/ f 0
+such disjoint fractions, the information is redundantly
+encoded in R0 copies, the number being called information redundancy.
+Of course one cannot expect (1) to hold for arbitrary
+large fractions as for bigger and bigger fractions more
+correlations are taken into account, including quantum
+ones involving large portions of the environment (e.g.
+for pure global states I(S : E) = 2H(S)). So in fact
+the quantification "for all" in (1) is not exactly precise
+as (1) can possibly be expected to hold in some window f 0 ≤ f ≤ f max only, but this is not important here.
+Also in realistic situations one would expects some errors and substitute the ideal condition (1) with a softened version, allowing for some relative error (called
+deficit) δ:
+
+H(S) ≥ I(S : f E) ≥ (1 − δ)H(S).
+
+(3)
+
+The most direct way to check for this condition in concrete situations is via so called partial information plots
+(PiP’s), where I(S : f E) (usually averaged over all environment fractions of a size f ) is plotted as a function of f . If the plot shows a characteristic plateau
+for some range of f , called classicality plateau, then (δapproximate) objectivity of the pointer states [9] is concluded [2]. And indeed the above condition has been
+shown to hold in a variety of fundamental models of
+open quantum systems, including e.g. Collisional decoherence [10], Quantum Brownian Motion [11, 12], Spinspin systems [13] and more. There have been obtained
+also some interesting general results e.g. in [14–16].
+Quantum Darwinism literature is quite numerous and
+this is just a small sample (for the most recent research
+see e. g. [17]). Recently there appeared also experiments aimed at observing (3) [18–20], which I discuss
+separately in Section VIII.
+The above approach has been however constructively
+criticized first in [5] and later in [6] as not always reflecting what it is supposed to. In what follows, I will
+elaborate in more detail and extend the arguments from
+[5], since the original argumentation was quite brief and
+with certain omissions making it perhaps not very clear.
+Let us first look at the quantum mutual information
+alone as it is central to (1). In what sense it quantifies
+the total amount of correlations and represents "what
+the fragment f E and S know about each other"? Of
+course we have a mathematical fact that quantum mutual information vanishes if and only if the state is completely uncorrelated, i.e.:
+
+I( A : B) = 0 iff $ A:B = $ A ⊗ $ B ,
+
+(4)
+
+but if we agree that ultimately objectivity and conditions to test it should posses an operational meaning,
+the things are not as straight forward as in classical information theory. It is a good place to recall the existing
+
+3
+operational meanings of quantum mutual information.
+The first one [21] is that I( A : B) quantifies the asymptotically minimal amount of local noise needed to erase
+all correlations in a given state $ A:B . More precisely,
+define adding local noise through a randomizing map,
+say on the B-side, via:
+σ −→
+
+1 N
+pi (1 ⊗ Ui )σ (1 ⊗ Ui )† ,
+N i∑
+=1
+
+(5)
+
+where pi are probabilities and Ui a collection of unitary
+matrices. Then the central and technical result of [21]
+states that for sufficiently large number of copies n of
+the state $ A:B , one can always find the randomization
+n
+map so that it brings $⊗
+A:B arbitrary close to the n copies
+of the completely uncorrelated state $ A ⊗ $ B , and it uses
+a number of:
+log N ≃ nI( A : B)
+
+(6)
+
+unitaries. There is also a symmetric version of this theorem, using exchange entropy rather then the randomizing ensemble length to quantify the noise, but it is
+not relevant here as the result is the same. The point
+is that this operational definition does not really seem
+to be compatible with what we are aiming at: Instead
+of extracting information about one system by measuring the other it describes a complete destruction of all
+correlations by ignorance.
+The second operational definition of I( A : B) identifies it as, so called, entanglement-assisted classical capacity of a quantum channel [22]. A quantum channel Λ is completely positive, trace preserving map, i.e.
+Tr Λ(σ ) = Tr σ and σ ≥ 0 ⇒ 1 ⊗ Λ(σ ) ≥ 0 for an arbitrary extension by unity 1. The operational task here
+is the following: Two parties share n copies of an entangled state (can be taken pure). One party (say A)
+encodes a classical message of the length n on her subsystems and sends them to B via n independent uses
+of a noisy quantum channel Λ. B tries to decode the
+message using generalized measurements (POVM) on
+the joint state of the n transmitted subsystems and his
+half of the pre-established entangled states. Then one
+can prove tha the capacity of such a scheme is given by:
+Cea (Λ) = max I[(Λ ⊗ 1)|ψ A:B i],
+|ψ A:B i
+
+(7)
+
+where the maximum is taken over bipartite pure states
+|ψ A:B i. Again the result is not easy to show and the
+interested reader is referred to [22]. This interpretation is much closer in spirit to the "objectivity task",
+which indeed admits an attractive view as a broadcasting task. Information about the state of the central system S should be faithfully broadcasted in many copies
+into fragments of the environment by quantum channels ΛS→ f E , effectively established through the system-
+
+environment interaction [3]; symbolically:
+ΛS→ f E ($S ) ≡ TrE\ f E $S:E = $ f E ,
+
+(8)
+
+where TrE\ f E means tracing over the part of E with
+the fraction f E excluded, so that the resulting state is
+a state of the fraction f E. Although as it will become
+clear later, this view has been in general fruitful for the
+objectivity studies, the entanglement-assisted capacity
+interpretation (7) does not really suit it well as there is
+no natural pre-established entanglement here. Indeed,
+it would be rather a highly artificial situation where the
+observers would have access not only to parts of the
+environment but also to some "secret" subsystems, entangled with the central system.
+Thus neither of the operational procedures seem
+suited for the objectivity setup. This suggest that quantum mutual information may not be the best suited figure of merit here. The view is further reinforced if we
+look from the perspective of the operational task of interest, i.e. information extraction through local measurements. It is connected to measurement-induced
+disturbance and so called quantum discord (see e.g.
+[23, 24]), which I discuss in the next Section.
+
+III.
+
+NON-DISTURBANCE, EPR-BOHR DEBATE AND
+OBJECTIVITY
+
+Consider two observers performing generalized measurements M A = { MiA } and M B = { M jB } on their respective subsystems. Recall that a generalized measurement is defined as a collection of Hermitian operators
+M = { Mi }, each corresponding to a given result i, and
+satisfying Mi ≥ 0, ∑i Mi = 1. The probability of occurrence of the result i when measuring M is then given
+by p(i | M ) = Tr( Mi $). In case of the two observers,
+they obtain a joint probability distribution of the results
+according to: p(ij| M A , M B ) = Tr( MiA ⊗ M jB $ A:B ) and
+can calculate the classical mutual information for this
+distribution I ( M A : M B ) ≡ I ( p(ij| M A , M B )), describing the observed correlations between the measurement
+results. Recall that classical mutual information for a
+joint probability distribution pij is defined as I ( pij ) ≡
+H ( pi ) + H ( p j ) − H ( pij ), where H ( pi ) ≡ − ∑i pi log pi is
+the Shannon entropy and pi,j are the marginals of pij .
+It is then a well known fact [25, 26] that for almost all
+quantum states, i.e. except for a set of measure zero, the
+quantity known as two sided discord D ( A : B) satisfies:
+D ( A : B) ≡ I( A : B) − max I ( M A : M B ) > 0,
+M A ,M B
+
+(9)
+
+i.e. information extractable via local measurements,
+as quantified by I ( M A : M B ), is strictly less than the
+quantum mutual information. Moreover, as proven in
+[24, 25], local information extraction typically disturbs
+
+4
+the whole state in the sense that:
+
+∃{ΠiA }, {Π Bj } s.t. ∑ ΠiA ⊗ Π Bj $ A:B ΠiA ⊗ Π Bj = $ A:B
+i,j
+
+⇔ D ( A : B) = 0 ⇔ $ A:B = ∑ pij ΠiA ⊗ Π Bj
+
+(10)
+
+i,j
+
+where pij is some two-party probability distribution
+and {ΠiA ≡ |i ihi |}, {Π Bj ≡ | jih j|} are one-dimensional
+projective (von Neumann) measurements, i.e. measurements associated with some orthonormal bases {|i i}
+and {| ji}. A notation remark: ΠiA will always denote
+a projective measurement, acting on space A with the
+results indexed by i. One-dimensionality, also called
+sharpness, is crucial here as otherwise the above fact
+will not hold. Some of the implications in (10) are
+easy to prove. For example, if the state is of the
+form $ A:B = ∑i,j pij ΠiA ⊗ Π Bj , then it satisfies ∑i,j ΠiA ⊗
+Π Bj $ A:B ΠiA ⊗ Π Bj = ∑ijkl pkl ΠiA ΠkA ΠiA ⊗ Π Bj ΠlB Π Bj =
+$ A:B , since ΠiA Π jA = δij ΠiA (and similarly for B). Moreover, for such $ A:B quantum mutual information I( A :
+B) equals the classical one I ( pij ), since H($ A:B ) =
+− Tr($ A:B log $ A:B ) = − Tr(∑i,j ( pij log pij )ΠiA ⊗ Π Bj ) =
+H ( pij ) (the Shannon entropy) and similarly for the reduced states $ A , $ B . Hence D ( A : B) = 0. The rest is
+a bit more difficult to show. As a remark, the magnitude of discord will not play any role here, only if it is
+non-zero.
+Now it becomes clear where the problem with the
+quantum mutual information lies in the objectivity setting: Eq. (9) implies that the correlations between measurements on the environment fragments and directly
+on S (performed by some reference observer) will be
+typically strictly less than I(S : f E), even if we optimize
+the measurements. Moreover (10) says that they will in
+general disturb the state. Thus the presence of discord
+prevents operational checking for (1) using local measurements. Relaxing to one-sided measurements, will
+not help as the results (9), (10), including genericity, still
+hold for the one-sided discord [26]:
+δ( A| B) ≡ I($ A:B ) − max I[(1 ⊗ M B )$ A:B ],
+MB
+
+(11)
+
+in particular:
+
+∃{Π Bj = | jih j|} s.t. ∑ 1 ⊗ Π Bj $ A:B 1 ⊗ Π Bj = $ A:B ,
+j
+
+⇔ $ A:B = ∑
+
+p j $ jA ⊗ Π Bj ⇔ δ( A| B) = 0
+
+(12)
+
+as it will be useful in later considerations. The notion
+of disturbance discussed so far seems more strict than
+the Definition 1 requires, since it concerns the whole
+state $S: f E . This is an important point where objectivity
+meets the very foundations of quantum mechanics – the
+famous EPR-Bohr debate on the completeness of quantum mechanics [27, 28]. The notion of disturbance plays
+a pivotal role in Bohr’s rebuttal of the EPR conclusion
+that quantum mechanics in incomplete. Requiring that
+the state of the system alone is not disturbed by measurements on the environment is always trivially satisfied, since quantum mechanics obeys the non-signaling
+principle:
+TrE $S:E = TrE [(1 ⊗ Λ)$S:E ],
+
+(13)
+
+for any quantum operation (trace-preserving completely positive map) Λ, including of course measurements. The most straightforward way to see it is to
+decompose $S:E in arbitrary bases of S and E. Then
+the RHS equals ∑ijkl $ijkl TrE [(1 ⊗ Λ)|i ih j| ⊗ |k ihl |] =
+∑ijkl $ijkl TrE [|i ih j| ⊗ Λ(|kihl |)] = ∑ijkl $ijkl |i ih j|hl |ki =
+∑ijk $ijkk |i ih j| = TrE $S:E where the trace preserving
+property of Λ was used. Property (13) may be regarded as a modern reading of the EPR notion of
+non-disturbance (a "mechanical disturbance" in Bohr’s
+words), or at least a sufficient condition for it [29]. But
+Bohr found it too narrow and postulated that a measuring procedure disturbs the system if only there is
+an "influence on the very conditions which define the
+possible types of predictions regarding the future behavior of the system" [28]. While this statement, much
+like the whole of Bohr’s reply, has been notoriously difficult to follow, Wiseman [29] has formalized it recently
+in modern operational terms. He has identified that
+what "defines the possible types of predictions" is the
+whole joint quantum state, not just $S , and a measurement has no influence on the "the possible types of predictions regarding the future behavior of the system"
+only if it preserves the joint state. The idea is that although no measurement on E will change the reduced
+state of S by the property (13), it will in general alter
+results of possible future measurements on the same
+system E and thus will influence what can be predicted
+about S by measuring E. Admittedly it is a very subtle form of disturbance, where mere influence on possible predictions about the state amounts to disturbing
+it. But if one accepts Bohr’s arguments, one has to accept it. We thus arrive at the following definition of
+non-disturbance [29]:
+
+j
+
+As above, some of the implications here are easy to see
+due to the orthogonality of the von Neumann measurements, others being more involved.
+As discord is related to measurement-induced disturbance, it is worth to elaborate more on the notion of
+disturbance, somewhat repeating the arguments of [5],
+
+Definition 3 (Bohr non-disturbance). A measurement
+{Π Ej } on the subsystem E is Bohr non-disturbing on the subsystem S iff:
+
+
+
+
+(14)
+∑ 1 ⊗ ΠEj $S:E 1 ⊗ ΠEj = $S:E .
+j
+
+5
+Clearly, this is a much stronger condition than the
+non-signaling (13). Note that if the measurement
+{Π Ej } consists of one-dimensional projectors, then Bohr
+non-disturbance (14) is equivalent by (12) to nondiscordance, which constitutes the main result of [29].
+
+IV. THE ROLE OF CONDITIONAL QUANTUM
+MUTUAL INFORMATION IN QUANTUM DARWINISM
+
+So far I have analyzed quantum mutual information
+and the notion of disturbance without any reference
+to condition (1). But the right hand side of (1) puts
+strong mathematical constraints on I and it can still
+happen that despite the above objections, these constraints somehow force the discord to vanish. This is
+to some extent so. It will be helpful to first look at
+(1) from the classical information theory point of view,
+substituting density matrices with random variables X,
+Y, and entropic functions H and I with their classical counterparts H and I. Let us consider three random
+variables X, Y, Y 0 with the corresponding joint probability distribution p( x, y, y0 ). Then the "redundancy" part
+of (1), demanding that including more degrees of freedom brings no new information about the system, can
+be in the simplest form written as:
+I ( X : YY 0 ) = I ( X : Y ),
+
+(15)
+
+where only one new environment, Y 0 , is added. The
+quantity I ( X : YY 0 ) is the mutual information between
+X and the joint variable YY 0 , defined as I ( X : YY 0 ) ≡
+H ( X ) + H (YY 0 ) − H ( XYY 0 ). As a remark, demanding
+I ( X : Y ) = H ( X ) is of course way to strong classically
+as it immediately implies that the conditional entropy
+vanishes H ( X |Y ) = 0 or equivalently that the random
+variables X and Y are deterministically related and the
+whole problem trivializes. From the chain rule for the
+mutual information it follows that [30]:
+I ( X : YY 0 ) = I ( X : Y ) + I ( X : Y 0 |Y ),
+
+sequence, the full probability distribution can be recovered from conditioning on Y:
+p( x, y, y0 ) = p(y) p( x |y) p(y0 |y).
+
+(19)
+
+How does this look like in the quantum case? Let
+us again assume the simplest situation of adding one
+subsystem:
+
+I(S : EE0 ) = I(S : E).
+
+(20)
+
+The chain rule (16) extends also to the quantum mutual
+information, i.e. [8]:
+
+I(S : EE0 ) = I(S : E) + I(S : E0 | E)
+
+(21)
+
+where the quantum conditional mutual information is
+defined through von Neumann entropies in a formally
+the same was as its classical counterpart:
+
+I(S : E0 | E) ≡ H(SE) + H( EE0 ) − H( E) − H(SEE0 ).
+(22)
+Thus (20) can be rephrased similarly to (17) as:
+I(S : E0 | E) = 0.
+
+(23)
+
+However, now this condition is much more difficult to
+study than the classical counterpart (the mere fact that
+I(S : E0 | E) ≥ 0 is already a highly non-trivial result,
+known as strong subadditivity of the von Neumann entropy [31]). Fortunately, the structure of states satisfying (23) is known and is given by the following highly
+non-trivial result [32, 33]:
+Theorem 4 (Quantum Markov states). State $S:EE0 satisfies (23) iff the Hilbert space H E can be orthogonally decomL
+posed into "left" and "right" spaces H E = j H jL ⊗ H R
+j s.
+t.:
+$S:EE0 =
+
+(16)
+
+M
+j
+
+p j $S:E L ⊗ $ ER :E0
+j
+
+j
+
+(24)
+
+where I ( X : Y 0 |Y ) ≡ H ( p( x |y)) + H ( p(y0 |y)) −
+H ( p( x, y0 |y)) is the conditional mutual information,
+conditioned on Y. Thus (15) is simply equivalent to:
+
+where p j are probabilities and $S:E L , $ ER :E0 are density ma-
+
+I ( X : Y 0 |Y ) = 0,
+
+Eq. (24) can be seen as a counterpart of (19). A somewhat distant analogue of (18) is the product form, in
+the S : E0 split, of the projections of $S:EE0 onto the each
+of the j-th subspace:
+
+(17)
+
+which in turn means nothing else but the conditional
+independence of X and Y 0 given Y [30]:
+p( x, y0 |y) = p( x |y) p(y0 |y).
+
+(18)
+
+This can be seen by noting that I ( X : Y 0 |Y ) =
+∑ x,y,y0 p( x, y, y0 ) log[ p( x, y|y0 )/p( x |y0 ) p(y|y0 )] and from
+the convexity of the logarithm, the sum vanishes iff each
+term vanishes. Thus in the most direct sense Y 0 adds
+no new information about X other than Y. As a con-
+
+j
+
+j
+
+trices from HS ⊗ H jL and H E0 ⊗ H R
+j respectively.
+
+j
+
+$S:EE0 ≡
+
+1
+1 ⊗ Π Ej $S:EE0 1 ⊗ Π Ej = $S:E L ⊗ $ ER :E0 . (25)
+j
+j
+pj
+
+where Π Ej are orthogonal projectors, projecting on the
+subspace j of the sum
+
+L
+
+L
+R
+j H j ⊗ H j . Although the mea-
+
+surement {Π Ej } is trivially Bohr non-disturbing by the
+
+6
+derstood operationally at all. A strong believe that it
+should brings us to the next approach.
+
+construction (cf. (24,25)):
+
+∑ 1 ⊗ ΠEj $S:EE0 1 ⊗ ΠEj = $S:EE0 ,
+
+(26)
+
+j
+
+it does not reveal the state of the central system. It reveals the sector j in the orthogonal sum (24), and hence
+the states $S:E L and $ ER :E0 . But in general these are not
+j
+
+j
+
+the sates of S (or E0 ) alone since they carry "pieces" of E.
+Moreover, since there are no a priori restrictions on the
+correlations in $S:E L and $ ER :E0 (they can be e.g. entanj
+
+j
+
+gled), any attempt to measure the subsystems EjL and
+EjR will generically disturb the central system S and the
+other environment E0 respectively. This is an especially
+serious consequence for the central system - generically
+information about its state cannot be extracted without
+disturbance although there exists a Bohr non-disturbing
+measurement (26). Obviously, the sistuation is symmetric if we exchange E and E0 starting from (20). Thus,
+although the condition (1) imposes strong constraints
+on the form of the state $S: f E , it does not in general
+guarantee the possibility of non-disturbant, local information extraction. For that, additional conditions must
+be added to (1), leading to what is known as strong
+quantum Darwinism [6]. It will be discussed in Section
+VI.
+Summarizing the consideration of the last three Sections, there are some problems with the use of quantum mutual information when checking for objectivity
+as it: i) does not seem to have the right operational interpretation for objectivity; ii) typically contains more
+correlations than can be extracted locally and without
+disturbance; iii) the condition (1) is in general too weak
+to change that. Of course the authors of the quantum
+Darwinism idea has been well aware that quantum mutual information contains in general more correlations
+than locally accessible as they are also co-inventors of
+discord [23]. The role of discord in quantum Darwinism is analyzed in [14], showing certain complementarity between the locally accessible information (bounded
+by the Holevo quantity χ( E|S) [34], which will be introduced later) and the discord in the LHS of (1). Indeed,
+from definition (11) one immediately obtains a decomposition [14]:
+
+I(S : E) = χ( E|S) + δ( E|S).
+
+(27)
+
+However, as already mentioned the problem is the very
+appearance of the discord in the LHS of (1), making (1)
+effectively non-operational, unless we use global measurements. For even if (1) is satisfied, no local and
+non-disturbing measurements can check for it, unless
+the discord vanishes, cf. (9, 11). This presence of discord has been indeed confirmed in models in [35, 36].
+Thus there appears a discrepancy between the operational character of Definition 1 and the condition (1).
+One may of course ask if Definition 1 should be un-
+
+V.
+
+SPECTRUM BROADCAST STRUCTURES (SBS)
+
+In [4, 5] another approach to the objectivity problem
+was taken. Instead of using somewhat classically motivated conditions for redundant information proliferation, the authors formalized Def. 1 and surprisingly
+were able to derive a unique state structure compatible
+with it. I will repat the process below, generalizing it
+compared to the original derivation [5]
+Let us look at the phrase ’finding out of the state of
+S by many independent observers’ of Def. 1. First of
+all, the ’state of the system’ is understood as one of
+the eigenstates |i i of the reduced density matrix of the
+system:
+$S = TrE $S:E = ∑ pi |i ihi |.
+
+(28)
+
+i
+
+Thus what we are trying to make objective is |i i, or
+more precisely its index i, since when talking about objectivity of a certain property, i.e. position or momentum, we should first of all know which property we are
+talking about. Then ’finding out [...] by many independent observers’ is formalized as observers performing uncorrelated von Neumann measurements, {Πik },
+k
+on their respective subsystems Ek . Note that the number of observers need not be specified at all and is in
+a sense a ’free parameter’. Common sense says that at
+least two as for one observer everything is objective by
+definition. A notation remark: The subscript k enumerates here the environment subsystems so that Πik is a
+k
+projector acting in the space of Ek and corresponding to
+the result ik . Von Neumann measurements are chosen
+over generalized ones as the most informative (due to
+their orthogonality property).
+It is somewhat of an open question in objectivity
+studies if a direct observation of the central system S
+should be allowed or not. In the SBS derivation it is
+allowed [5] and is an important part of the scheme as
+it acts as a reference measurement, making sure that
+the indirect (’environmental’) observations correspond
+to the actual state of the system. This closes a certain "intersubjectivity loop" where all the indirect observers agree but their observations are not referenced
+to the central system. Indeed such situations may appear in models [37]. An important remark is that the
+direct measurement does not have to be performed by
+an agent, it can be a result of a decoherence process.
+On a technical side, without the direct observation not
+much can be derived from Def. 1. We thus assume it.
+A technical assumption now comes: The direct observation is maximally resolving, i.e. only 1D measurements ΠiS = |i ihi | are allowed on S. This echoes the the
+vanishing discord conditions (10, 12). In the language
+
+7
+of decoherence theory, the 1D condition corresponds to
+a complete decoherence, i.e. no decoherence free subspaces (for a relaxation of this condition see [37]). At
+the same time, the environmental measurements {Πik }
+k
+can have an arbitrary rank. This reflects the fact that
+in realistic situations, the observed parts of the environment are large compared to the central system and
+many of its degrees of freedom encode the same information about the system. A final assumption on the
+measurement structure comes from the agreement condition, implicit in Def. 1 : All the observers see the
+same state and this is the state that the direct observation reveals, i.e. only events with i1 = · · · = ik = · · · = i
+have non-zero probabilities. This agreement condition
+is natural and needs no special explanation (see [5] for
+a more formal motivation). We thus arrive at the following, completely product, measurement structure:
+
+|i ihi | ⊗ Π1i ⊗ · · · ⊗ Πik ⊗ · · · ≡ |i ihi | ⊗ Π i ,
+
+(29)
+
+where Π i ≡ Π1i ⊗ · · · ⊗ Πik ⊗ · · · denotes a collective
+measurement operator on the environment, introduced
+to keep the notation below a bit simpler.
+
+Now comes the crucial moment – the use of the nondisturbance condition. As already explained in Section
+III, if we accept Bohr’s 1935 defense of the completeness of quantum mechanics [28] and its formalization
+in modern terms of non-demolition measurement by
+Wiseman [29], then we are bound to use Definition 3
+as the definition of non-disturbance. It forces the following condition:
+
+∑ (|iihi| ⊗ Π i ) $S:E (|iihi| ⊗ Π i ) = $S:E .
+
+(30)
+
+i
+
+Note that the measurement |i ihi | is non-disturbing on
+S alone by its construction – these are by definition the
+eigenprojectors of $S (28). Let us solve the condition
+(30), generalizing the original derivation of [5]. Let |φ α i
+be some basis in the space of all of the environment E.
+An arbitrary state $S:E can always be decomposed as
+$S:E = ∑i,j,α,β $ijαβ |i ih j| ⊗ |φ α ihφ β |. We then have:
+
+∑ (|iihi| ⊗ Π i ) $S:E (|iihi| ⊗ Π i ) =
+i
+
+∑ $iiαβ |iihi| ⊗ Π i |φ α ihφ β |Π i
+
+(31)
+
+i,α,β
+
+Let us now define the following operators on E, numbered by i (cf. (28)):
+$̂ i ≡ ∑ $iiαβΠ i |φ α ihφ β |Π i
+
+(32)
+
+α,β
+
+and their normalized (unit trace) versions $ i ≡ Tr1$̂ $̂ i ,
+i
+
+Tr $̂ i = ∑α,β $iiαβ hφ β |Π i |φ α i. Then (30) implies:
+$S:E = ∑(Tr $̂ i )|i ihi | ⊗ $ i .
+
+(33)
+
+i
+
+Taking the partial trace with respect to E and using orthogonality of the system states |i i, we may identify
+Tr $ˆi as the probabilities pi from (28), i.e. the probabilities of occurrence of states |i i. Taking next the partial
+trace w.r.t. S and observing that pi ≥ 0, we may easily convince ourselves that for any state |ψ i from H E
+it holds hψ |$ i |ψ i ≥ 0, so that $ i ≥ 0 and are thus legitimate quantum states for every i. Thus, the states
+satisfying (30) must be of the form [5]:
+$S:E = ∑ pi |i ihi | ⊗ $ i .
+
+(34)
+
+i
+
+It is important to note that we kept a single, fixed measurement (29) and the part of this measurement on the
+system is 1D; for example if |i i are position eigenstates,
+measurements {Πik } are some kind of position measurements too. But much more can be said about the
+residual states $ i . From the definition (32) and the orthogonality condition Π i Π j = δijΠ i , it follows that:
+Π i$ iΠ i = $ i ,
+$ i $ j = 0 for any i 6= j.
+
+(35)
+(36)
+
+Although condition (36) follows from (35), it is convenient to have both of them written explicitly. In particular, (36) means that states $ i , $ j have orthogonal
+supports, i.e. every eigenvector of $ i is orthogonal to
+every eigenvector of $ j , denoted by $ i ⊥ $ j . This has
+interesting consequences from the quantum information point of view: States $ i are, so called, one-shot
+distinguishable [8], i.e. it is possible to construct a measurement which upon a single application will tell with
+absolute certainty with which state $ i we are dealing.
+Obviously, the operators Π i define such a measurement
+here. Thus distinguishability property allows to unambiguously recover the index i, and hence the state of S,
+from the environment. The fully product nature (29)
+of Π i , implies an even stronger set of conditions – the
+preservation (35) and one-shot distinguishability (36)
+hold for all the reductions of $ i to subenvironments.
+Namely, consider discarding all the environments apart
+from some chosen subset of n, say Ek1 , . . . , Ekn . Define a
+reduction of $ i to the space H Ek ⊗ · · · ⊗ H Ekn through
+1
+the partial trace:
+k ...k
+$ i 1 n ≡ TrE1 ... Ê ... Ê
+k1
+
+k n ...E N
+
+$i,
+
+(37)
+
+i.e. we trace over all the environments apart from
+Ek1 , . . . , Ekn (indicated by the hats). It then follows immediately from (29), (32), and (37) that any reduction
+k ...k
+k
+$ i 1 n : i) is preserved by the measurement Πi 1 ⊗ · · · ⊗
+Πikn and ii) has orthogonal supports for different indices
+
+8
+i [5]. Since the subset Ek1 , . . . , Ekn was arbitrary, the
+above properties hold for any subset. More formally,
+for any n = 1, . . . , N and any subset k1 , . . . , k n it holds:
+k
+
+k ...k n
+
+Πi 1 ⊗ · · · ⊗ Πikn $ i 1
+
+k
+
+k ...k n
+
+Πi 1 ⊗ · · · ⊗ Πikn = $ i 1
+
+k ...k k ...k
+$ i 1 n $ j 1 n = 0 for any i 6= j
+
+These are stronger, "fine-grained", versions of (35,36).
+To prove the above, consider the environment basis
+|φ α i in (32) to be a product one (always possible from
+the definition of tensor product), |φ α i = |α1 · · · α N i;
+α is a multiindex α1 ·· · α N .
+Then from (32,37),
+k
+k ...k
+$ i 1 n = p1 ∑α,β $iiαβ Πl 6={k1 ,...,kn } hαl |Πil | β l i Πi 1 ⊗
+i
+
+· · · ⊗ Πikn |αk1 · · · αkn ih β k1 · · · β kn |Πik1 ⊗ · · · ⊗ Πikn . From
+this and the orthogonal character of the von Neumann
+measurements, the equations (38, 39) follow easily. The
+immediate consequence of (39) is that all the reductions
+k ...k
+$ i 1 n are one-shot perfectly distinguishable for different i. The distinguishing measurements are of course
+{Πik1 ⊗ · · · ⊗ Πikn }, which now project on the orthogok ...k
+nal supports of $ i 1 n for different i. Summarizing the
+above analysis, we obtain the implication:
+(40)
+
+Let us now analyze the implication in the opposite
+direction. Let us assume (34) and (39) to hold. I will
+show that such states fulfill Definition 1. Fix a subenvironment Ek . Then by (39) with n = 1, the states $ ik ,
+i.e. the reductions of $ i to Ek , will have orthogonal supports for different i. Define measurements {Πik } as a
+collection of of orthogonal projectors on these supports,
+Πik Πkj = δij Πik . Repeat the procedure for every subenvironment E1 , . . . , EN . This defines a measurement on
+every subsystem Ek and these will be the measurements
+used by the observers to learn the state of S. Let us first
+check if there is an agreement among the observers, i.e.
+if all will observe the same outcome. As before, let us
+choose an arbitrary subset of environments, say labeled
+by {k1 . . . k n }, on which the measurements will be performed. On the rest of E no action is performed. Consider the probability of observing result i on the central
+system S, result i1 on Ek1 , i2 on Ek2 , and so on:
+
+
+k
+p(i, i1 , . . . , in ) = Tr $S:E |i ihi | ⊗ Πi 1 ⊗ · · · ⊗ Πiknn ⊗ 1
+1
+
+
+k1 ...k n k1
+kn
+= pi Tr $i
+Πi ⊗ · · · ⊗ Πin ,
+(41)
+1
+
+where (34) and (37) were used and 1 is the identity operator on those subenvironments which are
+not measured.
+Using the cyclic property of the
+trace and the projective character of the measurement, we can "isolate" oneof the measurements, e.g.
+k
+
+k ...k
+
+the first one, and write Tr $i 1 n Πi 1 ⊗ · · · ⊗ Πiknn =
+1
+i
+
+h
+k
+k ...k
+k
+Tr Πi 1 ⊗ 1 $i 1 n Πi 1 ⊗ 1 1 k1 ⊗ Πik2 · · · ⊗ Πiknn . Not1
+
+1
+
+2
+
+0 ≤ Tr( AB) ≤ Tr A Tr B,
+
+, (38)
+(39)
+
+Definition 1 =⇒ state (34) with property (39).
+
+ing that the operator in round brackets and the projection after it are both positive semidefinite, we can use a
+well known trace inequality
+
+valid
+It then gives
+h for A, B ≥ 0.
+i 0
+k1
+k1 ...k n k1
+k2
+kn
+Tr Πi ⊗ 1 $i
+Πi ⊗ 1 1 ⊗ Πi · · · ⊗ Πin
+2
+1
+1
+
+
+ 
+k
+k ...k
+k
+Tr Πi 1 ⊗ 1 $i 1 n Πi 1 ⊗ 1 Tr 1 ⊗ Πik2 · · · ⊗ Πiknn
+1
+
+2
+
+1
+
+(42)
+
+≤
+≤
+=
+
+k
+k
+Tr($i 1 Πi 1 ) D, where D is some strictly positive constant,
+1
+
+determined by the dimensionalities of the projectors.
+k
+k
+But by the construction Tr($i 1 Πi 1 ) is non-zero only for
+1
+i1 = i. Applying sequentially the above procedure to
+the remaining measurements, we find that:
+p(i, i1 , . . . , in ) ∼ δii1 · · · δiin ,
+
+(43)
+
+that is p(i, i1 , . . . , in ) 6= 0 only for i = i1 =
+· · · = in , i.e. if observers measure, they all obtain the same result i.
+If the central observer
+is not involved, the
+reasoning
+is similar.
+Then
+
+
+
+k
+p(i1 , . . . , in ) = Tr $S:E 1 S ⊗ Πi 1 ⊗ · · · ⊗ Πiknn ⊗ 1
+=
+
+1
+k1 ...k n k1
+kn
+Πi ⊗ · · · ⊗ Πin , which by the same it∑i pi Tr $i
+1
+erative procedure can be non-zero only for i1 = · · · =
+in . This establishes the agreement – a necessary condition for objectivity.
+
+To prove non-disturbance, I first show that (38) holds.
+Recall that the measurements {Πik } are defined as the
+projectors on the supports of the 1-party reductions $ik .
+k ...k
+
+As such, their tensor products leave the states $i 1 n
+invariant. The easiest way to see it is to first consider pure states, forgetting the index i for the moment. Let |ψi = ∑l1 ...ln ψl1 ...ln |l1 . . . ln i be an n-party
+pure state. Then its 1-party reductions are $k =
+∑l1 ...ln ,l 0 ψl1 ...lk ...ln ψl∗ ...l 0 ...l |lk ihlk0 | and are supported on
+k
+
+1
+
+k
+
+n
+
+span{|lk i}. The projectors on these supports are given
+by Πk = ∑lk |lk ihlk |, where the sum includes only those
+basis vectors |lk i which appear in |ψi. It is now straightforward to see that :
+Π1 ⊗ · · · ⊗ Πn |ψi = ∑ ψl1 ...ln Π1 ⊗ · · · ⊗ Πn |l1 . . . ln i
+l1 ...ln
+
+= | ψ i.
+
+(44)
+
+For mixed states, consider any decomposition $ =
+∑r λr |ψr ihψr |. Now each 1-party reduction is supported
+on a span which runs also across the ensemble index r:
+supp$k = spanr,l r {|lkr i}. There will be in general some
+k
+linearly dependent vectors for different r’s but this does
+not matter as one can always find a orthonormal set
+among them and define Πk using it. Then by construction Π1 ⊗ · · · ⊗ Πn $Π1 ⊗ · · · ⊗ Πn = $. Repeating this
+argument in each of the orthogonal, by the assumption
+
+9
+(39), sectors i, we arrive at (38). Thus the condition (39)
+in fact implies (38).
+The last step is to show that (38) implies Bohr nondisturbance. Consider as before an arbitrary subset of
+environments, labeled by {k1 . . . k n }, on which the measurements will be applied. The rest of the environment
+is left untouched. The average post-measurement state
+then satisfies:
+
+
+
+
+k
+k
+∑ Πi 1 ⊗ · · · ⊗ Πikn ⊗ 1 $S:E Πi 1 ⊗ · · · ⊗ Πikn ⊗ 1
+i
+
+= ∑ p j | jih j| ⊗
+i,j
+
+
+
+ 
+
+⊗ Πik1 ⊗ · · · ⊗ Πikn ⊗ 1 $ j Πik1 ⊗ · · · ⊗ Πikn ⊗ 1 (45)
+
+= ∑ pi |i ihi | ⊗
+i
+
+
+
+ 
+
+⊗ Πik1 ⊗ · · · ⊗ Πikn ⊗ 1 $ i Πik1 ⊗ · · · ⊗ Πikn ⊗ 1 (46)
+
+= ∑ pi |i ihi | ⊗ $ i = $S:E ,
+
+(47)
+
+i
+
+where in the first step (34) was used. Next, by construction Πik project on the subspace orthogonal to the
+support of $ j for i 6= j implying that the only non-zero
+terms in the double sum are those with i = j. In the
+final step (38) was used again, trivially extended by the
+identity to the whole $ i . This concludes the proof of
+Bohr non-disturbance and hence the reverse implication to (40). The above proof can be repeated without
+a change when the direct observer measures as well in
+the basis |i i.
+Summarizing, thanks to the structure (34,39), each of
+the observers (or groups of them) will obtain the same
+result i, identical to what the direct observer will measure, thus unambiguously identifying the state of S.
+Moreover, the whole state $S:E will be unchanged by
+such measurements once the results are forgotten (irrespectively if all of the measurements are performed or
+only some), reproducing (30) as a consequence. Thus,
+many independent observers find out the state of S
+without Bohr-disturbing it or one another and one recovers Def. 1. This gives the central result of the SBS
+approach:
+Theorem 5 (SBS).
+Definition 1 ⇐⇒ state (34) with property (39),
+in the sense that (34,39) is the only state structure
+compatible with Def. (1). The above version of the SBS
+theorem together with its proof is a substantial generalization of the original result from [5] as nothing is
+assumed about the structure of the states $ i apart from
+(39). In the original SBS derivation [5] an additional
+assumption of the, so called, strong independence was
+used: The only correlation between the parts of the environment is common information about the system.
+
+This forces a fully product structure (cf. [38]):
+$ i = $1i ⊗ · · · ⊗ $ik ⊗ · · · ,
+
+(48)
+
+with $ik $ik0 6=i = 0, which finally gives a state structure
+originally known as SBS:
+$SBS = ∑ pi |i ihi | ⊗ $1i ⊗ · · · ⊗ $ik ⊗ · · · ,
+
+$ik $ik0 6=i = 0.
+
+i
+
+(49)
+The only reason for adding the strong independence
+condition was admittedly to reproduce state structures
+found by the same authors in concrete models (e.g. in
+[4]) and it is not needed for the objectivity per se as Theorem 5 shows and as was also noted in [6]. Abandoning strong independence leads to what has been called
+strong quantum Darwinism [6]. I will discuss it in the
+next Section.
+One important property has to be mentioned: SBS
+states (49), or their more general form (34,39), imply
+quantum Darwinism condition (1) thanks to the orthogonality condition (39). Indeed, let us choose an arbitrary fraction 0 < f ≤ 1 and consider a subset of f N
+environments denoted f E. To calculate quantum mutual information of the reduced state $S: f E , first note
+that by (34):
+$S: f E = ∑ pi |i ihi | ⊗ TrE\ f E $ i
+
+(50)
+
+≡ ∑ pi |i ihi | ⊗ $ f i
+
+(51)
+
+i
+
+i
+
+Let us now calculate all the necessary von Neumann entropies one by one, following the definition (2). H(S) ≡
+H($S ) = H(∑i pi |i ihi |) = H ( pi ) (the Shannon entropy
+of pi ). H( f E) ≡ H(TrS $S: f E ) = H(∑i pi $ f i ). Since by
+(39) all $ f i have orthogonal supports for different i, we
+can easily write down the spectral decomposition of $ f i ,
+namely $ f i = ∑α λiα |ψ iα ihψ iα |, where hψ iα |ψ jβ i = δij δαβ
+and λiα ≥ 0, ∑α λiα = 1 for every i. Thus one obtains:
+
+H( f E) = H(∑ pi ∑ λiα |ψ iα ihψ iα |)
+i
+
+(52)
+
+α
+
+= − ∑ pi λiα log( pi λiα ) = H ( pi ) + ∑ pi H (λiα ) (53)
+i,α
+
+i
+
+≡ H(S) + ∑ pi H($ f i ).
+
+(54)
+
+i
+
+Calculation of the remaining entropy H($S: f E ) gives exactly the same result since the spectral decomposition of
+$S: f E reads $S: f E = ∑i pi ∑α λiα |i ihi | ⊗ |ψ iα ihψ iα |. Thus
+from (2):
+
+I(S : f E) = H(S) + H(S) + ∑ pi H($ f i )
+i
+
+−H(S) − ∑ pi H($ f i ) = H(S)
+
+(55)
+
+i
+
+and this holds for any fraction f . We thus reproduce
+the condition (1), identifying each environment Ek with
+
+10
+the critical fraction f 0 of (1). (for more rigorous proof
+albeit in less general setting of (49) but including error
+estimations see [4, 39]). Thus SBS, both in its general
+version (34, 39) and more particular (49), is a stronger
+condition than the quantum Darwinism (1):
+SBS =⇒ Quantum Darwinism.
+
+(56)
+
+But more importantly it is obtained using a very different philosophy: Through the formalization of Def.
+1 rather than heuristic arguments. Quite surprisingly,
+this has lead to a unique quantum state structure. In
+a sense, a philosophical notion of objectivity has been
+translated to quantum states. The question if the opposite implication holds, i.e. if (1) implies SBS turned
+out to be a difficult mathematical problem, solved in [6]
+and discussed in the next Section.
+Interestingly, SBS states (49) have been known in
+quantum Darwinism literature, at least in their simpler, pure version (see e.g. [14]). They appeared under
+the name of branching states (more precisely, branching
+states are quantum correlated states whose reductions
+are SBS). However, they were used only as examples
+of states satisfying quantum Darwinism condition (1)
+and their fundamental meaning as the only state structures compatible with the objectivity Definition 1 has
+not been recognized. It was only done in [4, 5].
+A search for SBS states in concrete applications is the
+hard part of the program as there are no universal tools
+yet allowing to obtain solutions for the dynamics of the
+central system plus a part of the environment. Master
+equation methods are of no use here due to the nature
+of the Born approximation, cutting the influence of the
+central system on the environment. The more appropriate limit is the recoiless limit, where the the recoil of
+the central system due to the environment is neglected.
+The search is then performed in two steps: i) first a part
+of the environment is neglected as unobserved and decoherence checked; ii) the next step is to check if the
+structure (49) appears after the decoherence and if the
+states $ik are orthogonal; the last test is performed using
+state fidelity as a convenient distinguishability measure
+[40]. In many situations a single environment does not
+carry enough information and a grouping into so called
+macrofractions is preformed [4] (see also [2]). The approach to SBS is then governed, at least for pure dephasing Hamiltonians, by the approach theorem [39]
+bounding the trace distance of the actual state to the
+nearest SBS state by the decoherence factor and pairwise state fidelities.
+By this method SBS states, or rather conditions for
+their formation, have been found in the most important models of open quantum system: Collisional decoherence [4], Quantum Brownian Motion in the recoiless
+limit [41], spin-spin systems [37, 39], spin-boson systems [42] as well as in other models e.g. in a simple
+quantum electrodynamics model of a free charge [43]
+and in the recently proposed model of gravitational de-
+
+coherence [44]. Some interesting general results have
+also been obtained. Generic appearance of SBS for generalized von Neumann measurements was shown in
+[45], suggesting that objective measurement results are
+due to the SBS formation at the end of the measurement process. Also SBS turned out to be more universal
+structures than bound to quantum theory and appear in
+a wide class of Generalized Probabilistic Theories (GPT)
+with a suitably defined objectivity notion[46]. In [47] an
+interesting fact was shown that in general entanglement
+is needed to produce SBS states. Finally, an intriguing
+dependence of SBS states on quantum reference frames
+was found in [48, 49].
+
+VI.
+
+STRONG QUANTUM DARWINISM
+
+That SBS states imply quantum Darwinism condition
+(1) is a simple calculation, however the opposite implication turned out to be a difficult mathematical problem. As was shown in Section IV, condition (1) it too
+weak to impose SBS structure. The question how to
+properly supplement it was solved by Le and OlayaCastro in [6], based on an intuition that the presence of
+discord is the obstacle (see also [35, 36]). This can inferred from Secs. III and IV, but historically the works
+[6, 35, 36] where the first to explicitly name the problem.
+The original critique from [5] was admittedly vague
+and heuristic, which I tried to overcome in the previous Sections. Le and Olaya-Castro establish the following, highly non-trivial and technically difficult equivalence [6] (I present below a slightly improved formulation due to [38]) :
+Theorem 6 (Strong quantum Darwinism). Let H E =
+H E1 ⊗ · · · ⊗ H EN . Then a state $S:E is of SBS form (49)
+if and only if the following conditions hold simultaneously:
+
+I(S : E) = χ( E|S)
+I acc (S : Ek ) = H(S) for every k
+I( E1 · · · EN |S) = 0
+
+(57)
+(58)
+(59)
+
+Above χ( E|S) is the Holevo quantity [8] defined as:
+"
+!
+#
+χ( E|S) ≡ max H
+ΠS
+
+∑ pi $ E |i
+i
+
+− ∑ pi H($ E|i ) , (60)
+i
+
+where the maximization is performed over rank-1 measurements ΠS ≡ |i ihi | on S and $ E|i ≡ hi |$S:E |i i are the
+conditional post-measurement states of E. The quantity
+
+I acc (S : E) ≡ max I[( MS ⊗ 1)$S:E ],
+MS
+
+(61)
+
+is the so called accessible information, with the maximization performed over generalized measurements
+
+11
+MS on S. Finally:
+N
+
+I( E1 · · · EN |S) ≡ ∑ H( Ek |S) − H( E1 · · · EN |S), (62)
+
+point of view in [13, 37, 39, 53]. The Hamiltonian in the
+simplest case of the quantum measurement limit is just
+the interaction Hamiltonian:
+
+k =1
+
+H=
+is the multipartite mutual information, conditioned on
+S. The conditional von Neumann entropy is defined
+as: H( E|S) ≡ H(SE) − H(S). Conditions (57, 58) are
+called strong quantum Darwinism. From (11, 12), (57)
+explicitly eliminates the one-sided discord δ( E|S) from
+the state $S:E . The second condition, (58) is the saturation of the accessible information - maximum information about S can be recovered from any fragment of
+the environment. Finally, the last condition (59) is the
+correct mathematical expression of the strong independence condition [38], forcing the totally product structure (48). As a result, after an elaborate mathematical
+derivation [6] (see also [38]), one obtains that the only
+state structure compatible with all the above conditions
+is the SBS structure (49). As authors of [6] correctly
+point out, the strong independence (59) is not necessary
+per se for objectivity, i.e. it does not follow from Definition 1 as the derivation in the previous Section shows.
+This was of course already known to the authors of [5],
+who pointed this fact out explicitly in the formulation
+of their main result (Theorem 1 of [5]), but nevertheless
+added the condition to be both: i) in agreement with
+at that time was discovered in models and ii) provide a
+sort of idealized structure where not only observers act
+independently, but the pieces of the environment they
+observe evolve independently too.
+Theorem 6 establishes the final missing link between
+the two approaches to objectivity: The informationtheoretic of quantum Darwinism and the structural of
+SBS. It requires both a substantial modification of (1)
+and a relaxation of (49) to (34, 39) if we drop strong
+independence. How to check for conditions (57, 58) in
+practice is a separate, non-trivial problem due to e.g.
+the presence of the Holevo quantity. Some ideas can
+be found in [50], but what is missing is some universal
+approach theorem, e.g. of the type [39], which would
+allow for some error in (57,58) and bound the resulting
+departure from the ideal SBS.
+
+(k)
+
+matrices, with σz denoting the matrix acting in the
+space of the k − th spin and gk are coupling constants.
+The dynamics can be easily solved by diagonalizing the
+central spin observable σz = ∑m=±1 m|mihm|, so that:
+N
+
+∑ |mihm| ⊗ ∑ mgk σz .
+
+H=
+
+m=±1
+
+As an example of how objectivization process happens, I will analyze the spin-spin model of decoherence, where a central spin interacts pair-wise with environmental spins. This is one of the canonical model
+of quantum open systems [7], with a series of practical
+implications. I will analyze both the SBS formation and
+the condition (1), skipping the strong quantum Darwinism as the calculation of the accessible information and
+the Holevo quantity is in general a very complicated
+task, beyond the scope of the present work. Spin-spin
+model has been extensively studied from the objectivity
+
+(k)
+
+(64)
+
+k =1
+
+We then find that the evolution US:E = e−itH is of so
+called controlled-unitary type, where the state of the
+central system controls which unitary is applied to the
+environment:
+US:E =
+
+∑
+
+|mihm| ⊗
+
+m=±1
+
+N
+O
+
+(k)
+
+Um (t),
+
+(65)
+
+k =1
+
+where
+(k)
+
+(k)
+
+Um (t) ≡ e−itmgk σz
+
+(66)
+
+We assume a totally uncorrelated initial state as we will
+be interested in the system-environment correlations
+buildup and do not want to inject any initial correlations:
+$S:E (0) = σ0S ⊗
+
+N
+O
+
+$0k .
+
+(67)
+
+k =1
+
+After evolving for time t and discarding a part of the environment assumed to be unobserved, we are left with
+the so called partially traced state:
+h
+i
+†
+$S: f E (t) = Tr(1− f )E US:E $S:E (0)US:E
+(68)
+
+∑ αm |mihm| ⊗
+
+m=±1
+
+CASE STUDY: SPIN-SPIN MODEL
+
+(63)
+
+where k enumerates the environment spins, σi are Pauli
+
+=
+VII.
+
+N
+1
+(k)
+σz ⊗ ∑ gk σz ,
+2
+k =1
+
+O
+
+(k)
+
+$m (t)
+
+(69)
+
+k∈ f E
+
++ ∑ ∑ αmm0 Γmm0 (t)|mihm0 | ⊗
+m m0 6=m
+
+O
+
+(k)
+
+(k)†
+
+Um $0k Um0 ,
+(70)
+
+k ∈ Eobs
+
+where
+Γmm0 (t) ≡
+
+∏
+
+k ∈(1− f ) E
+
+h
+i
+(k)†
+(k)
+Tr $0k Um0 (t)Um (t)
+
+(71)
+
+is the decoherence factor due to the unobserved environment (1 − f ) E, αmm0 ≡ hm|σ0S |m0 i, αm ≡ αmm are
+
+12
+the initial probabilities, and
+(k)
+
+(k)
+
+(k)†
+
+$m (t) ≡ Um $0k Um .
+
+(72)
+
+The partially traced state $S: f E (t) will be the main object
+of the study.
+Let us begin the analysis with the SBS states: Under which conditions $S: f E (t) comes close to the nearest SBS state, so that the spin value m of the central
+spin becomes SBS objective? Intuitively, from (69,70) it
+should happen when: i) the coherent part (70) disap(k)
+
+pears and ii) the states $m (t) become distinguishable
+for m 6= m0 . In [39] this intuition was formalized and
+it was proven using standard state-discrimination techniques that for measurement Hamiltonians of the type
+(64), the approach, in the trace norm, to the nearest SBS
+state is controlled by the expression:
+1
+min ||$S:Eobs (t) − $SBS ||tr ≤ ∑ |αmm0 ||Γmm0 (t)|
+2
+m6=m0
+
+
+√
+(k)
+(k)
++ ∑
+α m α m 0 ∑ F $ m ( t ), $ m 0 ( t ) ,
+(73)
+m6=m0
+
+k ∈(1− f ) E
+
+(74)
+where
+F ($, σ ) ≡ Tr
+
+q√
+
+√
+$σ $,
+
+(75)
+
+is the state fidelity, appearing here as a measure of distinguishability [40]. Indeed, one can easily show that
+$, σ have orthogonal supports, and hence are one-shot
+perfect distinguishable, if and only if F (σ, $) = 0. Thus,
+in practical situations the approach to SBS is controlled
+by two functions: The
+factor (71) and
+ usual decoherence
+
+(k)
+
+(k)
+
+the state fidelity F $m (t), $m0 (t) . Both can be easily
+calculated for spin-1/2 systems as all the matrices can
+be computed explicitly and there is only one decoherence and fidelity factor Γ+− , F+− . (for higher spins see
+[51]).For simplicity, let us assume that all the initial environmental states are the same $0k ≡ $0 . Parametrizing $0 using the usual Euler angles of SU (2),
+$0 = R(α, β, γ)diag[λ, 1 − λ] R(α, β, γ)† ,
+
+(76)
+
+we find easily that:
+Γ+− (t) =
+
+∏
+
+[cos( gk t) + i (2λ − 1) cos β sin( gk t)] .
+
+k ∈(1− f ) E
+
+(77)
+Computation of the fidelity starts by noting that:
+
+
+(k)
+(k)
+F $ m ( t ), $ m 0 ( t ) =
+q
+√
+√
+(k)†
+(k)
+(k)†
+(k)
+Tr
+$0 Um (t)Um0 (t)$0 Um0 (t)Um (t) $0 . (78)
+To calculate the eigenvalues of the matrix M inside the
+
+square root, the best is to use the fact that the eigenvalues satisfy λ+ + λ− = Tr M, λ+ λ− = det M = 1. This
+gives:
+q
+(k)
+F+− (t) = 1 − (2λ − 1)2 sin2 β sin2 ( gk t).
+(79)
+It is clear form the above formula that the fidelity will
+not vanish as it is a periodic function of time. This motivates the introduction of a form of coarse-graining [4]:
+The observed part of the environment is divided into
+fractions, called macrofractions. As there are no direct interactions between the environmental spins, we
+see from (69) that the state of each macrofraction is a
+N
+(k)
+product one: $mac
+k∈mac $m ( t ). A very useful
+m (t) ≡
+property of the fidelity function is that it factorizes w.r.t.
+the tensor product so that the macrofraction fidelity becomes:
+q
+mac
+1 − (2λ − 1)2 sin2 β sin2 ( gk t). (80)
+F+−
+(t) = ∏
+k∈mac
+
+If moreover gk are randomized, which is the standard
+trick in spin environments to induce decoherence [7],
+the product above contains random phases which will
+average out to a typically small value for a big enough
+macrofraction. The same of course applies to the decoherence factor (77). Note that the ranges of products
+in (77) and (80) pertain to different parts of the environment: It is the traced out (unobserved) part in the
+former and a fraction of the observed part in the latter.
+Inserting (77), (80) into (73) gives the final estimate of
+the SBS proximity. Its further analysis must be in general done numerically (see however [37, 39]) and will be
+presented later, after I analyze the quantum Darwinism
+condition.
+The analysis of (1) in the spin-spin model was performed in [13]. From the definition of quantum mutual
+information, we obtain:
+
+I($S: f E ) = H($S ) + H($ f E ) − H($S: f E ),
+
+(81)
+
+where as before H denotes von Neumann entropy. Let
+us start with the last term. Using the specific form (65)
+and the fully product structure of the initial state (67),
+we may manipulate the form of $S: f E in the following
+way:
+h
+i
+†
+$S: f E = Tr(1− f )E US:E $S:E (0)US:E
+=
+h
+
+
+†
+US: f E Tr(1− f )E US:(1− f )E $S:(1− f )E (0)US:
+(1− f ) E (82)
+i
+†
+⊗$ f E (0) US:
+(83)
+f E,
+where the obvious notation was used, e.g. US: f E ≡
+(k)
+
+∑m=±1 |mihm| ⊗ k∈ f E Um (t), $ f E (0) ≡
+k ∈ f E $0k
+and similarly for (1 − f ) E. Using the facts that von
+Neumann entropy does not change under the unitary
+N
+
+N
+
+13
+rotation and H($ ⊗ σ ) = H($) + H(σ ), we obtain:
+
+H($S: f E ) = H($ f E (0)) + H($̃S ),
+(84)
+
+
+†
+where $̃S ≡ Tr(1− f )E US:(1− f )E $S:(1− f )E (0)US:
+(1− f ) E .
+It differs from $S = TrE $S:E only in the smaller size of
+the traced out environment. The entropy of both $S and
+$̃S can be easily calulated from (69, 70) and reads:
+H($S ) = h(λ E ),
+
+(85)
+
+E
+
+λ ≡
+
+q
+1
+E |2 , (86)
+α+ + α− + (α+ − α− )2 + 4|α+− Γ+−
+2
+where h( x ) ≡ − x log x − (1 − x ) log(1 − x ) is the binary
+entropy, α’s denote the initial state parameters (cf. 69,
+E is the decoherence factor due to the whole
+70), and Γ+−
+of the environment, i.e. the product in (71) runs over
+the whole of E. The expression for H($̃S ) is similar
+with the decoherence factor reduced to (1 − f ) E, i.e.
+given by (71). The term H($ f E (0)) is easy calculated as
+well due to the product structure of $ f E (0):
+
+H($ f E (0)) = f N · h(λ),
+
+FIG. 1. Plots of I($S: f E ) [blue curve] and the upper bound
+of the distance to the nearests SBS state (cf. (73)), denoted by
+e [orange curve] as a function of the observed fraction f for
+a sample realization of the coupling constants gk ∈ [0, 1] in
+the spin-spin model. The total number of spins is N = 14, the
+time is set to t = 100. The rest of the parameters are described
+in the text.
+
+(87)
+
+where λ is the eigenvalue of the initial state (76). The
+only problematic term left is H($ f E ) and not much can
+be done here (although see [13, 37, 39])) but a numerical
+analysis to which I now turn.
+The assumptions for the numerics are as follows. For
+definiteness, the environment is divided such that first
+f N spins are the observed fraction f E and the rest, (1 −
+f ) E, is the traced over. This represents a toy-model for
+SBS with only one macrofraction. The system initial
+state is pure:
+
+|ψ0S i =
+
+| − 1i + | + 1i
+√
+,
+2
+
+FIG. 2. Plots of the upper bound of the distance to the nearests
+SBS state (cf. (73)) for N = 50 and different times. The rest of
+the parameters described in the text.
+
+(88)
+
+so that α+ = α− = α+− = 1/2. The environments are
+all initiated in the same state with λ = 0.1, β = 5/8π,
+cf. (76). The coupling constants are drawn from a uniform distribution over [0, 1]. The calculation of H($ f E )
+is resource-consuming and was done only for a rather
+low number of spins N = 14, given the available resources. Much better simulations are available in the
+original works [13]. The results together with the SBS
+error function (73) are presented in Fig. 1. The plot of
+the distance to the nearest SBS, i.e. the right hand side
+of (73) [orange curve] denoted here by e, shows an initial decrease with the increased f , which is due to the
+lowering of the fidelity function with the increasing dephasing due to the higher f N, cf. (80). From f = 0, 3 to
+approximately f = 0.7 there is a slight recession, indicating the best, given the conditions, approach to a toySBS state with one macrofraction. It is then followed
+by an increase due to the increasing decoherence factor
+
+as less and less environments are traced over. The plot
+of I($S: f E ) [blue curve], the partial information plot, is
+less obvious to interpret as the number of spins was too
+small to develop the proper classicality plateau. One
+can see a gentle onset of it after the initial increase past
+f = 0.3 and before the rapid grow past f = 0.8, when
+all possible quantum correlations start to enter I($S: f E ).
+For higher N the plots would have been more obvious
+[13] but it was beyond the available resources.
+Thus in this example both methods show an onset of
+objectivity and approximately in the same region, but
+calculating the SBS bound (73) has proven to be much
+more efficient, apart from the interpretation issues discussed earlier. In fact, as the upper bound in (73) can
+be calculated analytically, plotting it for larger N does
+not present a problem. Sample results for N = 50 are
+shown in Fig. 2, clearly indicating an approach to a
+toy-SBS.
+
+14
+VIII.
+
+COMMENTS ON EXPERIMENTAL TESTS OF
+QUANTUM DARWINISM
+
+Up to author’s best knowledge, three experiments
+have been reported so far that aimed at directly testing
+for quantum Darwinism in the sense of condition (1)
+[18–20]. All of them recently and with a very limited
+resources as the such investigations present a great experimental challenge. Of course the presented critique
+of the operational meaning of the condition (1) does
+not prevent it from being measured, i.e. by performing
+state tomography of the global state $S:E and evaluating
+of I(S : f E) for the reconstructed density matrix. Let
+me briefly comment on these experiments, referring the
+reader to the original publications for more details.
+In [18] four-photon states were used to generate specific qubit graph states. One of the photons was chosen as the central system S, while three others played
+the role of the environment. By a proper state engineering, two graph states were generated: Star shaped,
+where the environmental photons were correlated only
+with the central photon and diamond shaped which
+had also intra-environment correlations. Although the
+resources where rather limited to only few qubits, they
+were enough to observe the condition (1) for the first
+case while not for the second. Let us closely look at the
+target state for the star shaped case. It is a modification
+of the well known cluster states [52] and in the original
+notation of [18] it reads:
+!
+N −2
+
+N
+
+N
+O
+
+j =2
+
+k =2
+
+l =2
+
+| GN +1 i ≡ ∏ Ĉ (θ j,j+1 ) ∏ Ĉ (φS,k ) |+iS ⊗
+
+|+il
+
+(89)
+
+√
+where |±i = 1/ 2(|0i ± |1i) and
+
+Ĉ (φj,k ) ≡ |0ih0| j ⊗ 1 k + |1ih1| j ⊗
+
+,
+
+1 0
+0 eiφj,k
+
+
+.
+
+(90)
+
+k
+
+Star shaped state corresponds to θ j,j+1 = 0, φS,k = π
+for all j, k. Let us pick any fraction of the environment,
+say first n environmental qubits so that in our notation
+f E = {2, . . . , n + 1}. Then:
+$S: f E = Trn+2,...,N | GN +1 ih GN +1 |
+
+=
+
+(91)
+
+N
+N
+O
+O
+1
+1
+|+ih+|k + |1ih1| ⊗
+|−ih−|k
+|0ih0| ⊗
+2
+2
+k = n +2
+k = n +2
+
+
+N
+
+O
+1
+
++ h−|+in |0ih1| ⊗
+|+ih−|k + h.c.
+2 | {z }
+k = n +2
+
+(92)
+
+0
+
+=
+
+N
+N
+O
+O
+1
+1
+|0ih0| ⊗
+|+ih+|k + |1ih1| ⊗
+|−ih−|k ,
+2
+2
+k = n +2
+
+k = n +2
+
+which is an SBS state (49). Thus the reductions of the
+target experimental state were in fact SBS states and
+it comes as no surprise that the condition (1) was ob-
+
+served because of (55). In the experiment state fidelity
+of at least 90% was reported.
+Similar situation took place in [19], where a sixphoton quantum simulator was used to simulate the
+following global target state:
+
+|ΨiS:E =
+α |0i S ⊗
+
+N
+O
+
+|0ii + β |1i S ⊗
+
+i =1
+
+N 
+O
+i =1
+
+(93)
+
+θi
+θi
+cos |0ii + sin |1ii .
+2
+2
+
+The authors then simulated different angels θi , controlling the overlap hθi |0i, and observed that for all θi = π,
+the results followed the condition (1). Indeed, this is to
+be expected as reductions of |ΨiS:E read:
+Tr1,...,n |ΨihΨ|S:E =
+
+|α|2 |0ih0|S ⊗
+
+N
+O
+
+|0ih0|i + | β|2 |1ih1|S ⊗
+
+i = n +1
+
++αβ∗ hθi |0in |0ih1|S ⊗
+
+N
+O
+
+|θi ihθi |
+
+i = n +1
+N
+O
+
+|0ihθi | + h.c.
+
+(94)
+
+i = n +1
+
+where |θi i ≡ cos θ2i |0i + sin θ2i |1i. When hθi |0i = 0
+two things happen: i) decoherence - the coherent part
+in the last line of (94) vanishes; ii) orthogonalization the residual environmental states |0i, |θi i in the second
+line of (94) become orthogonal. Thus again a branching state, whose all reductions are SBS states (49),
+was produced and the condition (1) follows from (55).
+The authors also realize the power of the macrofraction method, introduced in in this context in [4], noting that even if hθi |0i 6= 0, then by taking sufficiently
+large groups of qubits (macrofractions) their collective
+states become approximately orthogonal hθimac |0mac i =
+hθi |0in = cos(θi /2)n ≈ 0. The five ’environmental’ photons were actually meant to simulate large and small
+fractions by varying θi .
+As a side note, for pure states of the environment,
+decoherence is equivalent to SBS as both are controlled
+by the same parameter - the decoherence factor. However for more realistic, noisy states of the environment,
+decoherence is by far not enough for SBS formation as
+orthogonalization must also take place (see e.g. [45] for
+some generic SBS time scales evaluations). For example,
+a hot environment can be very efficient in decohering a
+system, while at the same time being so noisy that it
+carries practically no information about the system and
+thus no SBS can form (see e.g. [41]).
+Finally, in the third experiment [20] nitrogen vacancy
+(NV) center in diamond was used as the central system
+with its nuclear spin surrounding as the environment.
+Unlike in the previous experiments, the decohereing
+interaction here is natural, given by the dynamics of
+the physical medium and not engineered. In a stateof-the-art experiment, four of the environmental spins
+were individually addressed and the Holevo quantity
+χ( f E|S) evaluated. The central result is the experimen-
+
+15
+tal demonstration that:
+χ( f E|S) = H(S) independently of f ,
+
+(95)
+
+from which quantum Darwinism is deduced, based on
+the operational interpretation of χ( f E|S) as the upper
+bound on a communication channel capacity. The fact
+that only the part of (1) accessible via local measurements was considered (cf. (27)), is probably the best
+exemplification of the problems with quantum mutual
+information discussed in Sections II - IV. Indeed, the
+authors clearly state that they focus only on χ( f E|S), as
+the remaining part of the quantum mutual information
+- the discord, involves non-local correlations which do
+not help in establishing objectivity. This immediately
+rises the question if this non-local part is at all necessary? As the SBS approach shows, it is not. At least not
+in the sense of Definition 1. Note that condition (95)
+is too weak to apply the Strong quantum Darwinism
+Theorem 6, precisely because of the unknown discord,
+and hence one cannot deduce what was the underlying
+state structure. As a side remark, a theoretical study
+of SBS in NV centers has been undertaken in [53] in a
+hope to from an interface for future SBS experiments.
+
+IX.
+
+CONCLUSIONS
+
+rators, and is based on the information-theoretical condition employing quantum mutual information (1). I
+have shown in detail that however intuitively appealing, it has a rather unclear operational interpretation
+in the quantum domain due to the generic presence
+of non-local correlations. This gave birth to a different
+approach, Spectrum Broadcast Structures, which to the
+contrary has a straightforward operational meaning. It
+builds directly from the fundamental definition of objectivity (Definition 1) and encodes objectivity in quantum state structure (49), thus providing a reference to
+test against in models or experiments. Finally, the two
+approaches are joined by the third one, strong quantum Darwinism, which identifies what additional constraints must be imposed on the quantum mutual information to make (1) equivalent to (a somewhat generalized) Spectrum Broadcast Structure. It thus identifies
+what precisely information is responsible for objectivity.
+In author’s view, the SBS program and its slight generalization to strong quantum Darwinism are the most
+promising lines of research as both approaches have
+a clear operational foundation. A working hypothesis behind the SBS program is that in realistic macroscopic situations, SBS states are notoriously generated
+leading to what we perceive as objective world. Some
+hints in that direction are presented in [45]. There is
+still quite some work to be done, for example formulations of SBS theory for continuous variable systems
+(for initial ideas see [44]) and SBS-objective motion are
+missing. So are experimental investigations of SBS in
+realistic situations.
+
+I have presented here three approaches to what one
+can call ’the problem of objectivity’, i.e. how to recover the objective character of macroscopic world from
+quantum theory. This is an important aspect of the
+famous quantum-to-classical transition that remained
+overlooked throughout the decades. More precisely, I
+have discussed three approaches to the proposed solution know as quantum Darwinism idea, which says that
+information becomes objective when it is ’fit enough’
+to not only survive the temporal evolution, but also
+to proliferate in some medium (called ’environment’).
+The first and the most popular approach is due to the
+original authors of the idea, W. H. Zurek and collabo-
+
+I would like to thank Mateusz Kiciński for a help
+with numerical simulations and preparing plots in
+SectionVII. I acknowledge the support by Polish National Science Center (NCN) through the grant no.
+2019/35/B/ST2/01896.
+
+[1] H. Ollivier, D. Poulin, W. H. Zurek, Objective properties
+from subjective quantum states: Environment as a witness,
+Phys. Rev. Lett. 93, 220401 (2004). DOI: https://doi.
+org/10.1103/PhysRevLett.93.220401
+[2] R. Blume-Kohout and W. H. Zurek Quantum Darwinism: Entanglement, branches, and the emergent classicality
+of redundantly stored quantum information, Phys. Rev. A
+73, 062310 (2006). DOI: https://doi.org/10.1103/
+PhysRevA.73.062310
+[3] W. H. Zurek, Quantum Darwinism, Nature Phys.
+5, 181 (2009). DOI: https://doi.org/10.1038/
+nphys1202
+[4] J. K. Korbicz, R. Horodecki, and P. Horodecki, Objectivity
+Through State Broadcasting: The Origins Of Quantum Dar-
+
+winism, Phys. Rev. Lett. 112, 120402 (2014). DOI: https:
+//doi.org/10.1103/PhysRevLett.112.120402
+[5] R. Horodecki, J. K. Korbicz, and P. Horodecki, Quantum
+origins of objectivity , Phys. Rev. A 91, 032122 (2015). DOI:
+https://doi.org/10.1103/PhysRevA.91.032122
+[6] T. P. Le and A. Olaya-Castro, Strong Quantum
+Darwinism and Strong Independence is equivalent to
+Spectrum Broadcast Structure, Phys. Rev. Lett. 122,
+010403 (2019). DOI: https://doi.org/10.1103/
+PhysRevLett.122.010403
+[7] H.-P. Breuer and F. Petruccione, The Theory of Open Quantum Systems, Oxford University Press, Oxford (2002);
+E. Joos, et al., Decoherence and the Appearancs of a Classical World in Quantum Theory, Springer, Berlin (2003);
+
+ACKNOWLEDGEMENTS
+
+16
+M. Schlosshauer, Decoherence and the Quantumto- Classical Transition, Springer, Berlin (2007).
+[8] M. A. Nielsen and I. L. Chuang, Quantum Computation
+and Quantum Information, Cambridge University Press,
+Cambridge (2002).
+[9] W. H. Zurek, Pointer basis of quantum apparatus: Into
+what mixture does the wave packet collapse?, Phys. Rev.
+D, 24, 1516 (1981). DOI: https://doi.org/10.1103/
+PhysRevD.24.1516
+[10] C. J. Riedel and W. H. Zurek, Quantum Darwinism in an
+Everyday Environment: Huge Redundancy in Scattered Photons, Phys. Rev. Lett. 105, 020404 (2010). DOI: https:
+//doi.org/10.1103/PhysRevLett.105.020404
+[11] R. Blume-Kohout and W. H. Zurek, Quantum Darwinism in Quantum Brownian Motion, Phys. Rev. Lett.
+101, 240405 (2008). DOI: https://doi.org/10.1103/
+PhysRevLett.101.240405
+[12] J. P. Paz and A. J. Roncaglia, Redundancy of classical
+and quantum correlations during decoherence, Phys. Rev. A
+80, 042111 (2009). DOI :https://doi.org/10.1103/
+PhysRevA.80.042111
+[13] F. M. Cucchietti, J. P. Paz, W. H. Zurek, Decoherence from spin environments, Phys. Rev. A 72, 052113
+(2005) DOI: https://doi.org/10.1103/PhysRevA.
+72.052113; M. Zwolak, C. J. Riedel, and W. H.
+Zurek, Amplification, Decoherence, and the Acquisition
+of Information by Spin Environments, Scientific Reports
+6, 25277 (2016). DOI: https://doi.org/10.1038/
+srep25277
+[14] M. Zwolak and W. H. Zurek, Complementarity of quantum discord and classically accessible information, Scientific
+Reports 3, 1729 (2013). DOI: https://doi.org/10.
+1038/srep01729
+[15] M. Zwolak, C. J. Riedel, and W. H. Zurek, Amplification,
+redundancy, and quantum Chernoff information, Phys. Rev.
+Lett. 112, 140406 (2014). DOI: https://doi.org/10.
+1103/PhysRevLett.112.140406
+[16] F. G. S. L. Brandao, M. Piani, P. Horodecki, Generic
+emergence of classical features in quantum Darwinism, Nat.
+Comm. 6, 7908 (2015). DOI: https://doi.org/10.
+1038/ncomms8908
+[17] S. Lorenzo, M. Paternostro, G. M. Palma, (Anti-)Zenobased dynamical control of the unfolding of quantum
+Darwinism, Phys. Rev. Research 2, 013164 (2020) DOI:
+https://doi.org/10.1103/PhysRevResearch.
+2.013164; S. M. Oliveira, A. L. de Paula Jr.,
+R. C. Drumond, Quantum Darwinism and nonMarkovianity in a model of quantum harmonic oscillators, Phys. Rev. A 100, 052110 (2019). DOI: https:
+//doi.org/10.1103/PhysRevA.100.052110
+[18] M. A. Ciampini, G. Pinna, P. Mataloni, and M. Paternostro, Phys. Rev. A 98, 020101 (2018). DOI: https:
+//doi.org/10.1103/PhysRevA.98.020101
+[19] M.-C. Chen, H.-S. Zhong, Y. Li, D. Wu, X.-L. Wang, L.
+Li, N.-L. Liu, C.-Y. Lu, and J.-W. Pan, Emergence of classical objectivity of quantum Darwinism in a photonic quantum simulator, Sci. Bull. 64, 580 (2019). DOI: https:
+//doi.org/10.1016/j.scib.2019.03.032
+[20] T. Unden, D. Louzon, M. Zwolak, W. H. Zurek,
+and F. Jelezko, Revealing the Emergence of Classicality Using Nitrogen-Vacancy Centers, Phys. Rev. Lett.
+123, 140402 (2019). DOI: https://doi.org/10.1103/
+PhysRevLett.123.140402
+
+[21] B. Groisman, S. Popescu, and A. Winter, Quantum, classical, and total amount of correlations in a quantum state, Phys.
+Rev. A 72, 032317 (2005). DOI: https://doi.org/10.
+1103/PhysRevA.72.032317
+[22] C. H. Bennett, P. W. Shor, J. A. Smolin, A. V. Thapliyal,
+Entanglement-Assisted Classical Capacity of Noisy Quantum
+Channels, Phys. Rev. Lett. 83, 3081 (1999). DOI: https:
+//doi.org/10.1103/PhysRevLett.83.3081
+[23] H. Ollivier and W. H. Zurek, Quantum Discord: A Measure of the Quantumness of Correlations, Phys. Rev. Lett.
+88, 017901 (2001). DOI: https://doi.org/10.1103/
+PhysRevLett.88.017901
+[24] K. Modi, A pedagogical overview of quantum discord, Open
+Syst. Inf. Dyn., 21, 1440006 (2014). DOI: https://doi.
+org/10.1142/S123016121440006X
+[25] S. Luo, Using measurement-induced disturbance to characterize correlations as classical or quantum, Phys. Rev. A
+77, 022301 (2008), DOI: https://doi.org/10.1103/
+PhysRevA.77.022301. S. Wu, U. V. Poulsen, and K.
+Molmer, Correlations in local measurements on a quantum
+state, and complementarity as an explanation of nonclassicality, Phys Rev A 80, 032319 (2009). DOI: https://doi.
+org/10.1103/PhysRevA.80.032319
+[26] A. Ferraro, L. Aolita, D. Cavalcanti, F. M. Cucchietti, and
+A. Acin, Almost all quantum states have non-classical correlations, Phys. Rev. A 81, 052318 (2010). DOI: https:
+//doi.org/10.1103/PhysRevA.81.052318
+[27] A. Einstein, B. Podolsky, and N. Rosen, Can QuantumMechanical Description of Physical Reality Be Considered
+Complete?, Phys. Rev. 47, 777 (1935). DOI: https://
+doi.org/10.1103/PhysRev.47.777
+[28] N. Bohr, Can Quantum-Mechanical Description of Physical
+Reality Be Considered Complete?, Phys. Rev. 48, 696 (1935).
+DOI: https://doi.org/10.1103/PhysRev.48.696
+[29] H. M. Wiseman, Quantum discord is Bohr’s notion of nonmechanical disturbance introduced to counter the EinsteinPodolsky-Rosen argument, Ann. Phys. 338, 361 (2013). DOI:
+https://doi.org/10.1016/j.aop.2013.05.002
+[30] T. M. Cover and J. A. Thomas, Elements of Information Theory, Wiley & Sons, New Jersey (1991).
+[31] E. H. Lieb and M. B. Ruskai, Proof of the strong subadditivity of quantum-mechanical entropy, J. Math. Phys.,
+14, 1938 (1973). DOI: https://doi.org/10.1063/1.
+1666274
+[32] D. Petz, Sufficiency of channels over von Neumann algebras
+Q. J. Math. 39, 97 (1988). DOI: https://doi.org/10.
+1093/qmath/39.1.97
+[33] P. Hayden, R. Jozsa, D. Petz, and A. Winter, Structure of states which satisfy strong subadditivity of quantum entropy with equality, Comm. Math. Phys. 246,
+359 (2004). DOI: DOIhttps://doi.org/10.1007/
+s00220-004-1049-z
+[34] A. S. Holevo, Bounds for the quantity of information
+transmitted by a quantum communication channel, Probl.
+Peredachi Inf. 9, 3 (1973).
+[35] G. Pleasance and B. M. Garraway, Application of quantum Darwinism to a structured environment, Phys. Rev. A
+96, 062105 (2017). DOI: https://doi.org/10.1103/
+PhysRevA.96.062105
+[36] T. P. Le and A. Olaya-Castro, Objectivity (or lack
+thereof): Comparison between predictions of quantum Darwinism and spectrum broadcast structure, Phys. Rev. A
+98, 032103 (2018). DOI: https://doi.org/10.1103/
+PhysRevA.98.032103
+
+17
+[37] P. Mironowicz, P. Należyty, P. Horodecki, and J. K. Korbicz, System information propagation for spin structures ,
+Phys. Rev. A 98, 022124 (2018). DOI: https://doi.
+org/10.1103/PhysRevA.98.022124
+[38] A. Feller, B. Roussel, I. Frérot, and P. Degiovanni , Comment on "Strong Quantum Darwinism and Strong Independence are Equivalent to Spectrum Broadcast Structure", Phys.
+Rev. Lett. 126, 188901 (2021). DOI: https://doi.org/
+10.1103/PhysRevLett.126.188901
+[39] P. Mironowicz, J. K. Korbicz, and P. Horodecki, Monitoring of the process of system information broadcasting in
+time, Phys. Rev. Lett. 118, 150501 (2017). DOI: https:
+//doi.org/10.1103/PhysRevLett.118.150501
+[40] C. A. Fuchs and J. van de Graaf, Cryptographic distinguishability measures for quantum-mechanical states, IEEE
+Trans. on Inf. Theor. 45, 1216 (1999).
+[41] J. Tuziemski and J. K. Korbicz, Dynamical Objectivity in
+Quantum Brownian Motion, EPL 112, 40008 (2015) DOI:
+https://doi.org/10.1209/0295-5075/112/
+40008; J. Tuziemski and J. K. Korbicz, Analytical studies
+of Spectrum Broadcast Structures in Quantum Brownian
+Motion, J. Phys. A 49, 445301 (2016). DOI: https://dx.
+doi.org/10.1088/1751-8113/49/44/445301
+[42] A. Lampo, J. Tuziemski, M. Lewenstein, and J. K. Korbicz, Objectivity in non-Markovian spin-boson model, Phys.
+Rev. A 96, 012120 (2017). DOI: https://doi.org/10.
+1103/PhysRevA.96.012120
+[43] J. Tuziemski, P. Witas, J. K. Korbicz, Redundant information encoding in QED during decoherence, Phys. Rev. A
+97, 012110 (2018). DOI: DOI:https://doi.org/10.
+1103/PhysRevA.97.012110
+[44] J. K. Korbicz and J. Tuziemski, Information transfer
+during the universal gravitational decoherence, Gen. Relativ. Gravit. 49:152 (2017). DOI: https://doi.org/10.
+1007/s10714-017-2319-3
+
+[45] J. K. Korbicz, E. A. Aguilar, P. Ćwikliński, and P.
+Horodecki Generic appearance of objective results in quantum measurements, Phys. Rev. A 96, 032124 (2017). DOI:
+https://doi.org/10.1103/PhysRevA.96.032124
+[46] C. M. Scandolo, R. Salazar, J. K. Korbicz, and
+P. Horodecki, Universal structure of objective states in
+all fundamental causal theories, Phys. Rev. Research
+3, 033148 (2021). DOI: https://doi.org/10.1103/
+PhysRevResearch.3.033148
+[47] K. Roszak and J. K. Korbicz, Entanglement and objectivity
+in pure dephasing models , Phys. Rev. A 100, 062127 (2019).
+DOI: https://doi.org/10.1103/PhysRevA.100.
+062127
+[48] T. P. Le, P. Mironowicz, and P. Horodecki, Blurred quantum Darwinism across quantum reference frames, Phys. Rev.
+A 102, 062420 (2020). DOI: https://doi.org/10.
+1103/PhysRevA.102.062420
+[49] J. Tuziemski, Decoherence and information encoding in quantum reference frames, arXiv:2006.07298 (2020).
+[50] T. P. Le and A. Olaya-Castro, Witnessing non-objectivity in
+the framework of strong quantum Darwinism, Quantum Sci.
+Technol. 5, 045012 (2020). DOI: https://doi.org/10.
+1088/2058-9565/abac4e
+[51] M. Kiciński and J. K. Korbicz, Decoherence and objectivity in higher spin environments, Phys. Rev. A 104, 042216.
+DOI: https://doi.org/10.1103/PhysRevA.104.
+042216
+[52] H. J. Briegel and R. Raussendorf, Persistent Entanglement in Arrays of Interacting Particles, Phys. Rev. Lett.
+86, 910 (2001). DOI: https://doi.org/10.1103/
+PhysRevLett.86.910
+[53] D. Kwiatkowski, Ł. Cywiński, and J. K. Korbicz, New
+J. Phys. 23, 043036 (2021). DOI: http://dx.doi.org/
+10.1088/1367-2630/abeffd
+
+

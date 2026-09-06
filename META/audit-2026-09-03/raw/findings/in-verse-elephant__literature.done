@@ -1,0 +1,25 @@
+COVERAGE (in-verse-elephant, literature lens, 2026-09-03). WebSearch budget was exhausted (200/200) before this audit began; all checks used WebFetch (Crossref/OpenAlex/arXiv/noembed/CPS site) plus local grep.
+References checked (20 refs.bib entries + 16 HTML refs):
+- jaimungal2026reverse: video q2Zgp2EhSk8 EXISTS (noembed: author Curt Jaimungal) but published title is 'Consciousness, Irreducibility, and the Local to Global' -> minor-metadata-error (L-001); CPS retrospective confirms Day-1 (15 Apr 2026) plenary + four-sense irreducibility typology -> characterization VERIFIED at that level; venue/organizer imprecision (L-010); timestamps and six verbatim quotes UNVERIFIABLE (transcript not public, L-009).
+- mischaclaude2026awareness: in-repo, exists; cites V4.0 while companion is V4.1 (L-006).
+- physproof2026 / physproof2026witnessdepth / lucid700: in-repo files exist (docs/WITNESS-DEPTH.md, docs/milestones/LUCID-700-DONE.md); physproof2026 'session 274' pin stale (L-006).
+- lawvere1969: VERIFIED (TAC Reprints 15: LNM 92, 1969, 134-145).
+- putnam1988: VERIFIED (MIT Press 1988; canonical).
+- maclane1992: VERIFIED (Crossref 10.1007/978-1-4612-0927-0; Springer; DOI record year 1994 for the corrected printing, 1992 original — no defect).
+- stacks2020: VERIFIED (site exists; only cited in tex, dropped in HTML — L-005).
+- landauer1961: VERIFIED (Crossref 10.1147/rd.53.0183, 5(3) 183-191).
+- bekenstein1981: VERIFIED (Crossref 10.1103/PhysRevD.23.287, 23(2) 287-298).
+- lerchner2026: EXISTS (six 2026 responses on OpenAlex cite PhilArchive rec/LERTAF) but entry has no locator -> minor-metadata-error (L-012); PhilArchive itself CAPTCHA-blocked.
+- searle1980: VERIFIED (Crossref 10.1017/S0140525X00005756; target article 417-424, bib gives 417-457 incl. commentary — conventional, not flagged).
+- chalmers1996: VERIFIED as book (OUP 1996); wrong BibTeX type (L-006).
+- wheeler1990: VERIFIED (Zurek ed., Addison-Wesley 1990, pp. 3-28; canonical).
+- carneiro2024: VERIFIED (arXiv 2403.14064 v3 Sep 2025, title matches; 'CPP 2026 submitted' — not on CPP 2026 accepted list; uncited in body).
+- abramsky2011sheaf: VERIFIED (IOP NJP 13 113036).
+- attwell2001: VERIFIED (Crossref 10.1097/00004647-200110000-00001, 21(10) 1133-1145).
+- williamson1994: VERIFIED as book (Routledge 1994); wrong BibTeX type (L-006).
+- plantinga1993: VERIFIED (OUP 1993; canonical).
+- Inline numeric sources: Fan et al. PRL 130 071801 VERIFIED (g/2 = 1.001 159 652 180 59(13)); Fermilab PRL 131 161802 EXISTS but the quoted 11 659 205.9 +/- 2.2 is the world average, not the FNAL value -> mischaracterization (L-002).
+- HTML reference list: 9/16 entries never cited in body; no inline citation anchors (L-005).
+Project-state checks: live-graph H1 answered s879 (LiveImportHollow.lean) while paper says 'unattempted' (L-003); paper's own §6/§9 falsifier fired in its F2 shadow, unengaged (L-004); changelog order V1.4 before V1.3 (L-007); Mathlib nonabelian H1 (Riou) exists in pinned Mathlib, contradicting the stated reason for in-house build (L-008).
+New literature (all fetched): Young arXiv:2603.27015; Nakahata arXiv:2608.21458; Sargsyan arXiv:2607.15629; Blore Qeios 10.32388/s0tzm5; Spivack Zenodo 10.5281/zenodo.19646986; Matsumoto Zenodo 10.5281/zenodo.19851157; Kanai-Ma arXiv:2605.21506 (L-013, L-014, L-015). No retraction or v2 of any cited source found. INTEREST: Mathlib nonabelian-H1 bridge (L-011).
+Not covered: Jaimungal transcript timestamps/quotes (source not public); YouTube upload date/duration (all proxies 401/403); SheafOfSorriesAgenda bare-Prop fields (Lean lens, not literature).

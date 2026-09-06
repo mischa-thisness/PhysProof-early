@@ -1,0 +1,4 @@
+# signed-riesz core progress
+DONE: whole index.html read (lines 1-420); Lean anchor decls/lines at pin 624d9eac6, 7bcd7e581, HEAD; Lean probe (#check/#print axioms) done; Mathlib line refs verified; census pure; prior-audit regression checked (rudin, fourteen: regressed/incomplete in HTML+bundle); journals 402/408/415/416/419/421/447/448; bundle JS mirrors HTML defects; refs cited/uncited. Findings C-001..C-019 written.
+NEXT: (1) referee items: degenerate inputs, hardening additions, what to cut; (2) check .inhabitation-only.json / refuted closure for signed_riesz; (3) CHAPTER-PLAN stale (1178/fourteen) note; (4) write .done file.
+OPEN QUESTIONS: exact drafting session (447 vs parallel seat on 05-11) — journal 447 has no theorem-short mention; papers-index skill has no theorem-shorts entry (by design? CLAUDE.md lists twelve companion papers, shorts excluded).

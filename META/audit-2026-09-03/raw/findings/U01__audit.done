@@ -1,0 +1,10 @@
+Unit U01 — PhysProof/Algebra/LieGroup part 1 (CompactSimple, MatrixLieGroup, Representations, SOConnectivity, SU2Irreps; 8212 lines) read in full.
+29 findings in U01__audit.jsonl (2 major, 1 major-documented, 16 minor, 10 enhancement).
+Probes: agents/U01/probe1.lean, probe2.lean (both compiled clean apart from intended #print output):
+  - SpecialUnitaryGroup.killingForm_negative_definite pure kernel (sorry-db says axiom_discharged -> misclassified, classifier keys by bare name);
+  - lieDim SU(2) = lieDim SU(3) = lieDim E₈ = lieDim G₂ by rfl (group-independent, documented but kernel-confirmed);
+  - LieGroupRep.IsIrreducible holds for the zero rep on Fin 0 → ℂ and on PUnit (guard `V ≠ PUnit` is ineffective);
+  - gluonRep acts as identity (rfl); SU2_is_compact_simple carries psu_simple_axiom although n=2 branch is pure.
+Axioms in unit (9 incl. E₈/G₂ instance axioms): all individually true as stated; jointly consistent (SU(2) models the E₈/G₂ postulates; opaque Props/Types are satisfiable); compact_simple_classification is currently a provable (G-independent) statement; su_n_simply_connected_axiom is unregistered in mathlibDebtItems and absent from the charter queue; psu/son plans lack a named in-house file.
+Not found: no false statement, no circular proof, no conditional-form theorem beyond the documented highest_weight_classification (dimension-level), no refuted-axiom carriers in this unit.
+Mathlib overlap: Representation ℂ G V / Representation.IsIrreducible / FDRep.character / Matrix.specialUnitaryGroup+specialOrthogonalGroup / RootPairing+CartanMatrix exist in the pin (bridge candidates); SO(3) simplicity, exp-surjectivity, unitary_diag, NSS-for-matrix-groups, SU(2)→SO(3) double cover are novel (upstreamable). Peer libs: physlib SO3/Basic overlaps only the eigenvalue-1 lemma.

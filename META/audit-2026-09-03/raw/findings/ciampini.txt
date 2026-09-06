@@ -1,0 +1,1009 @@
+Experimental signature of Quantum Darwinism in photonic cluster states
+Mario A. Ciampini,1, 2, ∗ Giorgia Pinna,1 Paolo Mataloni,1 and Mauro Paternostro3
+2
+
+1
+Dipartimento di Fisica, Sapienza Università di Roma, P.le Aldo Moro 5, 00185, Rome, Italy
+University of Vienna, Faculty of Physics, Vienna Center for Quantum Science and Technology (VCQ), Boltzmanngasse 5, 1090 Vienna, Austria
+3
+Centre for Theoretical Atomic, Molecular and Optical Physics,
+School of Mathematics and Physics, Queen’s University Belfast, Belfast BT7 1NN, United Kingdom
+
+arXiv:1803.01913v1 [quant-ph] 5 Mar 2018
+
+We report on an experimental assessment of the emergence of Quantum Darwinism (QD) from engineered
+open-system dynamics. We use a photonic hyperentangled source of graph states to address the effects that
+correlations among the elements of a multi-party environment have on the establishment of objective reality
+ensuing the quantum-to-classical transition. Besides embodying one of the first experimental efforts towards the
+chaarcterization of QD, our work illustrates the non-trivial consequences that multipartite entanglement and, in
+turn, the possibility of having environment-to-system back-action have on the features of the QD framework.
+
+Introduction. – The field of quantum open systems attempts
+at shedding light on the process translating the non-classical
+state of a system all the way down to a mundane classical
+description [1–3]. The origin of such a fundamental mechanism - which is dubbed quantum-to-classical transition - and
+the features of its occurrence remain not completely clear or
+understood, and are the topic of much research effort [4, 5].
+One of the most accredited explanation relies on the action of
+environment-induced decoherence [6], a phenomenon where
+the environment surrounding a given system of interest continuously monitors the state of the latter, thus acquiring information about it. The consequence of the environmental monitoring process is that fragile quantum superpositions of the
+system under scrutiny are removed in time, while classical
+mixtures of more robust macroscopic states survive, leading
+to the transition to classsicality [7].
+Very often, in light of the typical assumption of an environment consisting of a very large number of subsystems whose
+dynamics is virtually impossible to track, the centres of attention are the system itself and its properties. The environment
+is thus eliminated from the dynamical picture, and the effect of
+its coupling to the system retained ”effectively” in the properties of the ensuing system’s non-unitary evolution. However,
+much can be learned from the retention of the state of the environment and the shift of the attention towards the features
+of the information-acquisition process that is at the basis of
+environment-induced decoherence.
+This is precisely what the framework of Quantum Darwinism (QD) aims at doing by putting the environment back into
+the description of the dynamics [8]. Consider a quantum system S interacting with an environment E made up of many
+independent (and mutually non-interacting) subsystems E (j)
+through an information-transfer process. External observers
+that want to get information about S are allowed to do so only
+by directly measuring E (j) . In the QD picture the objective,
+classical description of S emerges from the quantum one due
+to the proliferation of redundant information throughout the
+environment resulting from the S-E correlations established
+by their mutual interaction. More precisely, key to QD is that
+the states produced by environment-induced decoherence encode many local copies of classical information about S. Such
+a proliferation allows information about the system to be ex-
+
+tracted from different fragments of the environment, and intercepted by the observers. The larger the number of fragments
+that acquire information ∼ H(ρS ) about the state ρS of the
+system (here H(ρS ) = −Tr[ρ log2 ρ] is the von Neumann entropy), the more widespread is the classical data recorded by
+the elements of the environment. The phenomenology of QD
+is yet to be fully characterized and it is in general very interesting to determine fully the domain of validity of its framework [9].
+The goal of this work is to experimentally address the possible effects of intra-environment correlations in the occurrence
+of QD, thus addressing a situation that deviates significantly
+form the typical assumption of independent Ej ’s made within
+the QD framework. We build our analysis on the use of specifically tailored multi-qubit graph states [10–14], within which
+we identify a system qubits and environmental ones. Graph
+states result from the evolution of an N -partite register of
+qubits initially prepared in state ⊗N
+j=1 Ĥj |+ij , with |+i the
+eigenstate of the Pauli σx operator with eigenvalue +1H, following the Hamiltonian of interaction
+N
+
+Ĥ =
+
+1 X
+gjk (11 − σzj )(11 − σzk ),
+4
+
+(1)
+
+j,k=1
+
+where gjk is a coupling rate (we assume units such that ~ = 1
+throughout this work). The degree of correlations shared by
+any two qubits in the register is a function of the rate gjk .
+In our investigation we tune such parameters from gjk = 0,
+when the indices j and k pertain to environmental elements
+only, to the case of non-null intra-environment interactions.
+Therefore, we compare explicitly the case of independent subenvironments (in line with the QD assumptions) to that where
+strong intra-environment correlations are set. The corresponding analysis of the occurrence of QD shows that significant
+deviations from the expectations for such phenomenon are in
+order in the latter case, with seemingly no redundant information about the state of the chosen S being recorded by the
+environment.
+Brief description of QD. – Let us assume, for the sake of
+simplicity,
+that the initial state of the system reads |ψiS =
+Pn
+ψ
+|s
+k=1 k k iS with {|sk iS } a basis in the Hilbert space of
+the n-dimensional system. The environment is prepared in
+
+Experimental signature of Quantum Darwinism in photonic cluster
+1 and Mauro Paternostro 2
+Mario A. Ciampini1 , Giorgia Pinna 1 , Paolo2.Mataloni
+Interesting
+questions
+1. Quantum Darwinism
+
+observer
+
+(b)
+• What is the (d)
+information
+exchange between S and E?
+
+(a)
+(c)
+
+(a)What is the role of environment
+as a communication channel
+
+2
+
+���
+
+★
+
+���
+
+◆
+
+◆
+
+◆
+
+Insight: Objectivity of an observable arises from the interaction
+between •
+system
+environment.
+How
+measurements
+���
+���and
+transfer
+this information?
+Introducing correlations in the environment,
+however,
+disrupts
+its
+emergence
+��� ★ ★ ★ ★ ★ ★ ★ ★
+���
+◆ ◆ ◆ ◆
+1. Quantum Darwinism
+
+• How
+���many sub-systems of E
+have to be considered to have
+★ Interesting questions
+◆ ◆ ◆
+2.
+� � � � � � � � �complete
+� � �
+� � �on�S?� �
+information
+
+Decoherence
+Interest on the system
+
+���
+
+Redundancy
+interest on the system
+(b) and fraction of
+What
+is the role
+of environment
+environment
+interaction
+observer
+as a communication channel
+
+• What is the information
+exchange
+between
+S and E?
+Figure 2. Numerical analysis
+of the
+mutual
+information
+between the
+Mutual
+information
+system and fragments of the environment as a function of the num• How
+measurements
+ber of qubits in the fragment. The
+results are
+shown for a ten-element
+4. Darwinism
+in Cluster
+States
+3. Interesting answers
+transfer
+this[panel
+information?
+star-shaped [panel (a)] and diamond-shaped
+(b)] graph state.
+We include the underlying graph
+of the
+states
+that have of
+been
+•
+How
+many
+sub-systems
+E con𝐼𝑆𝐸
+Decoherence No Darwinism
+sidered
+in
+the
+calculations,
+which
+involve
+a
+system
+qubit
+S
+and
+have to be considered to have nine
+Interest on the system
+2
+Small %E carries little information
+onits
+S environment E.E The𝜃
+elements of
+burgundi-colored
+complete
+information
+onare
+S? the in𝜃
+= 0link
+Redundancy
+Quantum behaviour
+teractions set between S and Ej , while the1 blue-colored ones stand
+interest on the system
+for the intra-environment interactions.
+0
+Figure 1. Upper panel: under the and
+assumptions
+N
+1
+fractionof
+of QD (independent
+S
+%E
+sub-environments Ej ), the mutual information
+I
+between
+the
+sysSF
+environment interaction
+Mutual information
+tem S and a fragment F of the environment showcases a plateau
+𝜃 =break-down.
+𝜋
+Darwinism
+2
+Resource state for the study of QD and
+its
+–
+against the size ∆(F) of the fragment itself, which
+witnesses the reS
+replicates
+its
+information
+to
+large
+%E
+4.
+Darwinism
+in
+Cluster
+States
+1
+As anticipated above,
+our analysis will be based on the use of
+3. of the
+Interesting
+answers
+dundancy
+information
+encoded in the state of the elements
+Qubits
+Classical
+behaviourgraph states able to encodeC-Phase
+tuneable 0 1
+correlations N
+between the
+of the environment. Lower panel: under the presence
+of intra%E
+𝐼𝑆𝐸 E . Specifically,
+Blume-Kohout,
+73, 062310
+(2006)
+environment correlations (indicated by the solid No
+lines joining
+pairsZurek, PRA
+Darwinism
+system
+and
+the environmental elements
+we
+j
+E
+of Ej particles), the phenomenology of QD is not Small
+known.%E carries little information
+2
+on
+S
+consider states whose underlying𝜃 graphs are 𝜃akin
+= 0to the those
+5. Experimental setup
+Quantum behaviour
+shown in Fig. 2, and which we dub star-1 and diamond-shaped
+
+?
+
+1
+(|𝐻𝐻〉 + |𝑉𝑉〉) ⊗ ( ℓ𝑟 + |𝑟ℓ〉)
+2
+N
+
+graph states [15]. Both canS be synthesised from the general
+%E
+graph state of N + 11 qubits
+1 = 45°
+0 𝑆 000 𝐸 + 1 𝑆 |111〉𝐸 ) 𝜃 =
+S
+! 𝜋 = 45°
+2
+N
++1
+Y
+O
+2
+S replicates its information to large %E
+Qubits Ĉ(φ
+|GN +1 i =
+|+il ,
+(4)
+j,k )
+C-Phase
+Star Cluster
+0
+
+|0 iE = ⊗j=1 |0 ij with |0 ij the initial state of the j th subenvironment. The paradigm of QD requires the following typDarwinism
+ical evolution of the initial S − E state
+
+1
+
+N
+
+0
+l=1
+1
+
+N
+
+2
+1
+
+|ψiS |0 iE −→
+
+n
+X
+k=1
+
+Classical behaviour
+
+ψk |sk iS |k iE
+
+(2)
+
+j,k
+
+Blume-Kohout, Zurek, PRA 73, 062310 (2006)
+
+%E
+
+1
+= 45°
+1 𝑆 101 𝐸 − 0 𝑆 001 𝐸 +
+1
+where we S
+have 2
+introduced
+the controlled-phase gate
+Ĉ(φj,k )
++ 0 𝑆 |110〉𝐸 + 1 𝑆 |010〉𝐸 )
+= 0°
+
+5. Experimental setup
+(φj,k is a real phase) acting on the qubit pair (j, k)
+2 as
+with |k1 iE = ⊗N
+j=1 |k ij the evolved state of the environment
+Ciampini
+et al., NPJ:
+Quantum Information, 3, 10 (2017)
+Diamond
+Cluster
+(|𝐻𝐻〉 + |𝑉𝑉〉) ⊗ ( ℓ𝑟 + |𝑟ℓ〉)
+2
+
+
+conditional on the system being in |sk iS . As all the sub1 0 = 45°
+environments encode the same state and there is strong cor1 .
+Ĉ(φj,k ) = |0ih0|1j ⊗ 11k + |1ih1|j ⊗
+(5)
+0 𝑆 000 𝐸 + 1 𝑆 |111〉𝐸0) eiφj,k
+S
+What have we learned?
+preliminary
+results
+relation6. Very
+between S
+and E, we
+can say that the information on
+2
+=k45°
+2
+the system𝐼𝑆𝐸is reduntantly recorded into the environment (such
+The choice
+φj,k = π for any pair of qubits results in a
+Star of
+Cluster
+information2 being the classical label k that identifies the state
+First experimental verification of
+standard cluster state1.[16].
+𝐼𝑆𝐸 is constant
+quantum Darwinism
+component of the system).
+1
+= 45°
+order to generate 1the
+graph states of interest, we
+signature of In
+objectivity
+1
+1 perform
+𝑆 101 𝐸 − 0 𝑆 001 𝐸 +
+The redundancy
+that is at the core of the QD phenomenol2
+S
+a controlled-phase
+gate
+with
+phase
+φ
+between
+the
+qubit
+of the
++ 0 𝑆 |110〉𝐸 + 1 𝑆 |010〉𝐸 )
+= 0°
+ogy is well0captured by the degree of total correlations set in
+2. The
+structure
+of (which
+the correlations
+2 between
+register that is chosen
+as the
+system
+we assume
+to be
+2
+3 %E
+1
+Ciampini
+et al., NPJ:
+Quantum
+Information,
+3, 10 (2017) are important
+Diamond
+Cluster
+system
+the joint 𝐼
+state
+of S and a fragment F of the environment, i.e.
+qubit 1 for simplicity)
+andand
+its environment
+neighbouring
+qubits. On the
+𝑆𝐸
+the set of 2
+sub-environments corresponding to a given choice
+other hand, we apply a controlled-phase gate with phase θ
+grows with the size of E
+of the indices
+j preliminary
+= 1, . . . , Nresults
+. Such total correlations are𝐼𝑆𝐸
+quanNon-Markovianity
+isn’t
+wedirectly
+learned?
+between the pairs of 3.
+qubits
+ofWhat
+the have
+environment.
+This results in
+6. Very
+1
+signature of non-darwinism
+tified by the mutual information
+connected to Darwinism (Star cluster)
+!
+𝐼𝑆𝐸
+N
+−2
+N
+N
+0
+Y
+Y
+O
+1.
+First
+experimental
+verification
+of
+2
+3
+%E
+1
+2
+ISF = HS + HF − HS,F .
+|GN +1 i =
+Ĉ(θj,j+1
+) Darwinism
+Ĉ(φS,k ) |+iS
+|+il
+𝐼𝑆𝐸(3)
+is constant
+quantum
+1
+
+signature of objectivity
+
+j=2
+
+k=2
+
+l=2
+
+The emergence of QD, associated with the redundant prolifer(6)
+2. The =
+structure
+of the
+correlations
+between
+0 1
+ation of information
+across E,3 is%E
+marked by the insensitivity of
+with φS,k = φ and θj,j+1
+θ for any
+choice
+of indices.
+By
+2
+system and environment are important
+ISF of the𝐼𝑆𝐸
+dimension ∆(F) of the fragment F being considchanging these values we change the strength of the correla2
+ered. This happens when almost all of the information about
+tions between the qubits. In particular, for φ = π and θ = 0,
+𝐼𝑆𝐸 grows with the size of E
+Non-Markovianity
+isn’t state,
+directly
+S is contained
+in
+F,
+so
+that
+I
+quickly
+rises
+to
+S
+,
+which
+correspond to 3.the
+star-shaped graph
+no interacSF
+S
+1
+signature ofwhich
+non-darwinism
+connected
+to
+Darwinism
+(Star
+is all of the available information about S [cf. Fig. 1]. The
+tion among the elements of the environment is cluster)
+set, and thus
+0
+mutual information
+I2
+main instrument of the analysis
+no intra-environment correlation can be set. This corresponds
+3 %E
+SF is the
+1
+that we present hereafter.
+to the standard assumptions in the QD picture. On the other
+
+3
+hand, a non-zero value of θ corresponds to a diamond-shaped
+graph state of θ-dependent degree of correlations among the
+Ej ’s.
+We analyze the mutual information shared between the system and the environment as a function of fractions of the environment for such systems. The theoretical predictions are
+shown as the lines in Fig. 2c-d. There is a strongly different behaviour between the Star and the Diamond cluster state:
+the former has a substantially constant mutual information,
+which is sign of the presence of Darwinism in the system, the
+latter has a growing mutual information which denotes Darwinism’s disruption. We note that for both the configurations
+considering the whole environment leads to complete retrival
+of the information ISF = 2S(ρS ). Consequently the starshaped graph state shows evidence of objective reality, while
+the diamond-shaped one does not.
+Experimental synthesis of star- and diamond-shaped graph
+states. – We now illustrate the experimental procedure used
+to engineer representatives of the two classes of states discussed above. Our approach is based on the use of a wellconsolidated and tested source of four-qubit path-polarization
+photonic hyperentangled cluster states [10, 11].
+A double-passage scheme through a non linear type-I β
+Barium-Borate (BBO) crystal generates a two-photon state,
+entangled in polarization, while a four-hole mask, symmetrically placed over the centre of the photons emission cone,
+generates entanglement between the paths of the photon pairs.
+The state generated by this source can be written as
+1
+1
+|Ξi = √ (|HHi12 + |V V i12 ) ⊗ √ (|`ri34 + |r`i34 ). (7)
+2
+2
+Here |Hi and |V i are horizontal and vertical polarization
+states of the two photons, respectively, while ` and r are left
+and right path of the photons through the mask. The label
+j = 1, . . . , 4 identify the logical qubits at hand.
+The full form of a four-qubit star-shaped graph state is
+
+
+4
+Y
+Ĉ(φS,j ) | + + + +i1234 ,
+(8)
+|G? i = 
+j=2
+
+where φS,j = π ∀j = 2, .., 4. It can be easily seen that
+
+N4
+j=2 Ĥj |G? i = |GHZ4 i with |GHZ4 i = (|0000i1234 +
+√
+|1111i1234 )/ 2 a four-qubit Greenberger-Horne-Zeilinger
+(GHZ) state, and Ĥj a Hadamard gate applied to qubit j. As
+local operation on single qubits do not change the mutual information within the state, we can equivalently analyze the
+GHZ state. This is retrieved from the experimental state in
+Eq. (7) by selecting only one of the cones of the emission from
+the BBO crystal and introducing two half-wave plates (HWPs)
+at 45◦ on the paths of modes rA and rB . The resulting state
+thus becomes |G? iexp = √12 (|HV `ri1234 + |V Hr`i1234 ).
+The logical encoding |H/V i →
+√ |0/1i, |`/ri → |0/1i gives
+us the state (|0101i + |1010i)/ 2, which is locally equivalent
+to the GHZ state above.
+
+As for the four-qubit diamond-shaped graph state, we
+can proceed as follows. The state is written as |G i =
+Ĉ(θ23 )Ĉ(θ34 )|G? i with θ23 = θ34 = π. A straightforward
+manipulation shows that
+Swap2,3 H1 ⊗ (σx H)2 ⊗ H3 ⊗ (σz H)4 |G i
+1
+= (−|0001i + |0110i + |1010i + |1101i)1234
+2
+
+(9)
+
+with Swap2,3 the swap gate applied to qubits 2 and 3. In
+order to build the state through our experimental setup, we
+start from Eq. (7) and we introduce a HWP at 45◦ over mode
+rA and one at 0◦ over mode rB . The result is |G iexp =
+1
+2 [−(|HHi − |V V i)12 |`ri34 + (|HV i + |V Hi)12 |r`i34 ],
+which is equivalent to Eq. (9).
+Experimental assessment of QD. – As mentioned previously, the mutual information between S and a growingsize environmental fragment F allows us to assess the phenomenology of redundant encoding due to the studied systemenvironment interaction. A possible approach to perform
+such a study is the evaluation of ISF over the reductions of
+the experimentally reconstructed S-E density matrix. As a
+hyperentanglement-based approach allows for the fully independent control over the four qubits of our resource state, it
+represents an optimal platform for this assessment. In Fig. 4
+we present the full state tomographies that have been experimentally determined to evaluate the quality of the generated
+states. We obtained a fidelity of F? = (91.0 ± 0.7)% for the
+star state, and F = (91 ± 1)% for the diamond state which
+highlights the good overall quality of our states.
+However, an experimentally more direct estimation of the
+mutual information is possible adapting the methodology put
+forward by some of us in Ref. [18], which is based on the decomposition of the mutual information between S and a given
+fragment F in terms of multi-qubit correlators of the elements
+of the set of operators {σ} with σ0 = 11 and σ1,2,3 the x,
+y, and z Pauli matrix, respectively. In details, let us define
+the four-point correlation functions evaluated over the density
+matrix ρkexp (k = ?, ) describing the state of our four-qubit
+resource
+
+
+k
+Cαβγδ
+= Tr ρk (σα σβ σγ σδ )
+
+(α, β, γ, δ = 0, . . . , 3),
+(10)
+where we have omitted the symbol of tensor product for easiness of notation. Such correlators can be easily measured in
+our experimental setup, similarly to the procedure used to reconstruct the density matrix, by means of path projections,
+obtained by introducing a beam splitter (BS) over the four
+output modes of the mask [10], and polarization projections,
+obtained by a standard tomographic setup made by a quarter wave-plate (QWP), a HWP and a polarizing BS (PBS).
+Coincidence counts are measured by avalanche photodiodes
+in a gate of ∼ 9ns. Suitable combinations of such correlation functions allow us to reconstruct the element (ρk )ij of
+
+S replicates its information to large %E
+Classical behaviour
+
+Qubits C-Phase
+
+1
+0
+
+N
+
+1
+
+Blume-Kohout, Zurek, PRA 73, 062310 (2006)
+
+%E
+4
+
+5. Experimental setup
+1
+(|𝐻𝐻〉 + |𝑉𝑉〉) ⊗ ( ℓ𝑟 + |𝑟ℓ〉)
+2
+
+1
+
+S
+
+2
+
+1 = 45°
+
+0 𝑆 000 𝐸 + 1 𝑆 |111〉𝐸 )
+
+2
+
+= 45°
+
+Star Cluster
+
+S
+
+1
+1 𝑆 101 𝐸 − 0 𝑆 001 𝐸 +
+2
++ 0 𝑆 |110〉𝐸 + 1 𝑆 |010〉𝐸 )
+
+1
+2
+
+Ciampini
+et al., NPJ:
+Quantum Information, 3, 10 (2017)
+Diamond
+Cluster
+
+= 45°
+= 0°
+
+Figure 3. Experimental scheme for the synthesis of diamond- and star-shaped graph states. In the figure, HWP stands for a half waveplate,
+QWP is a quarter waveplate, PBS is a polarizing beamsplitter, BS is a beamsplitter. In the preparation stage, the resource states are built.
+What have we learned?
+6. Very
+preliminary results
+The yellow halo represents the path-polarization two-photons four-qubit hyperentangled source described in Refs. [10, 17]. Star-shaped graph
+◦
+the source generates the state |HHiAB ⊗ (|`ri + |r`i)AB ; HWP1 and HWP2 are placed at 45 on modes rA and rB (green arrows).
+𝐼state:
+𝑆𝐸
+Diamond-shaped graph state: the source generates (|HHi + |V V i)AB ⊗ (|`ri + |r`i)AB ; the half
+waveplate
+HWP1 onverification
+mode rA is oriented
+1. First
+experimental
+of
+2 ◦
+at 45 , while HWP2 on mode rB is at 0◦ (blue arrows). 𝐼In
+theconstant
+analysis stage, the path qubits quantum
+are analyzed
+through
+a
+phase
+shifter (ϕ) and
+𝑆𝐸 is
+Darwinism
+a BS,
+tomographic
+setup. Interferometric filters select degenerate photons centered at
+signature
+of objectivity
+1 the polarization qubits are analyzed through a standard
+λ = 710nm with a 6nm bandwitdh, and coincidence counts between modes rA and lB are measured using single- photon counting modules
+(SPCMs)
+in a time window of ≈ 9ns. Rates of ≈ 500 coincidences/sec are experimentally observed.
+2. The structure of the correlations between
+0
+
+2
+3 %E
+1
+𝐼𝑆𝐸
+the2 density matrix as
+1
+
+3
+X
+
+k
+k
+aij
+αβγδ Cαβγδ
+0 (ρ )ij =2
+3
+%E
+1
+α,β,γ,δ=0
+
+system and environment are important
+
+h.c.) with
+𝐼𝑆𝐸 grows with the size of E
+signature of non-darwinism
+(i, j = 1, 16)
+(11)
+P = [C
++C
+0000
+
+with {aij
+αβγδ } as set of (in general complex) numbers.
+
+The
+S-F mutual information can then be cast as a function
+of such correlation functions. For instance, for the case
+of a star-shaped graph state we have ρ? = |G? ihG? | =
+P |0101ih0101| + (1 − P )|1010ih1010| + (C|0101ih1010| +
+(a)
+
+3. Non-Markovianity isn’t directly
+connected to Darwinism (Star cluster)
+3333 − P(C0003 ) − P(C0033 ) + P(C0333 )] /16,
+
+C = [C1111 + C2222 − iP(C1112 ) − iP(C1222 ) + P(C1122 )] /16,
+(12)
+where P(Cαβγδ ) is the operator that performs the sum over
+the correlators obtained by permutation of the indices α, β, γ,
+∆(F )
+δ. The mutual information ISF for ∆(F) = 1, 2, 3 is then
+
+(b)
+
+���
+
+◆
+
+���
+���★
+(c)
+
+(d)
+
+★
+
+���
+◆
+
+1
+
+Figure 4. Experimental density matrix of the diamond- (top) and
+star-shaped (bottom) graph state. Panels (a) and (c) [Panels (b) and
+(d)] show the real [imaginary] parts of the density matrix entries.
+
+◆
+★
+
+�
+
+�
+
+Figure 5. Experimental mutual information between system and fractions of the environment, evaluated with the decomposition of the
+density matrix, as described in the main text. Red stars are for a
+star-shaped graph state, while the blue diamonds are for the diamondshaped one. The red-solid and blue-dashed lines represent theoretical
+predictions. The error bars, representing a one-sigma confidence on
+the experimental point, are smaller than the dimensions of the symbols and are evaluated by considering Poissonian statistics on the
+photonic coincidence counts.
+
+5
+given by the following functions of P and C
+1
+2
+ISF
+= ISF
+= −Pr log(Pr ) − (1 − P )r log(1 − P )r ,
+X
+3
+ISF
+=
+frk log frk − 2[Pr log Pr + (1 − P )r log(1 − P )r ]
+k=±
+
+(13)
+with f = (2P − 1 ± 4|C|2 + (1 − 2P )2 )/2 and the subscript r which stands for the real part of the corresponding
+function. Therefore, the experimental estimate of the mutual information can be performed by determining both P and
+C over the experimental state ρ?exp . In the case of ρ?exp this
+method only requires 32 measurements, which compares very
+favourably with respect to the 64 = 1296 measurements that
+are required for a full quantum state tomography. A similar
+analysis can be performed for the state ρ
+exp . The experimental estimate of the mutual information for both the resource
+states are reported in Fig. 5, which demonstrates the striking differences in the behavior associated with the two state
+configurations [19]. The presence of correlations between elements of the environment, as it is the case for a diamondshaped graph state, results in an enhanced ability of the observers to gather information on the state of the system, which
+becomes maximum already when only 75% of the environmental elements is queried. Despite the small size of the resource that has been synthesised in our experiment, this feature emerges strikingly, de facto validating the expected trend
+of the mutual information displayed in Fig. 2. A comment
+is in order: contrary to expectation and examples given in
+this respect [20], the observed breakdown of QD does not
+result from the emergence of non-Markovian dynamics due
+to the enforced interactions among the elements of the (finitesize) environment. In fact, the non-Markovian character of the
+system’s dynamics in the diamond-shaped graph state is less
+pronounced than the one resulting from the star-shaped configuration. This suggests a more convoluted than anticipated
+relationship between memory-bearing environmental mechanisms and the emergence of objective reality. The establishment of such a link goes beyond the scopes of this work and
+will be the focus of further investigations.
+Discussion.– We have assessed the effect that strong intraenvironment correlations have over the emergence of QD in
+a controlled simulator of quantum open-system dynamics.
+We have shown that a simple graph configuration is able to
+encompass fundamental alterations, with respect to the behaviour expected to arise from the typical QD paradigm [6–
+8], in the way information on the state of a quantum system
+is shared by the elements of an environment. Remarkably,
+the onset of such modifications to the QD phenomenology occurs already at a very small size (i.e. they are not emergent),
+which has enabled their experimental verification in a fourqubit photonic cluster state.
+While representing a rare instance of experimental casestudy on the emergence of objective reality (or the lack
+±
+
+p
+
+thereof), our work also highlights the complexity of this phenomenon, and its fragility with respect to critical dependence
+of the actual system-environment dynamics from the prescriptions of QD.
+Acknowledgements.– This work was partially supported
+by the project FP7-ICT-2011-9-600838 (QWAD Quantum
+Waveguides Application and Development; www.qwadproject.eu). MP acknowledge the DfE-SFI Investigator Programme (grant 15/IA/2864), the H2020 Collaborative Project
+TEQ (grant 766900), and the Royal Society for financial support.
+
+∗
+marioarnolfo.ciampini@uniroma1.it
+[1] M. Schlosshauer, Rev. Mod. Phys. 76, 1267 (2004).
+[2] W. H. Zurek, Rev. Mod. Phys. 75, 715 (2003).
+[3] H.-P. Breuer and F. Petruccione, The theory of open quantum
+systems (Oxford University Press, New York, 2002).
+[4] M. Schlosshauer, Decoherence and the Quantum-to-Classical
+Transition (Springer, Berlin/Heidelberg, 2007).
+[5] A. Bassi, K. Lochan, S. Satin, T. P. Singh, and H. Ulbricht, Rev.
+Mod. Phys. 85, 471 (2013).
+[6] W. H. Zurek, Physics Today 44, 36 (1991).
+[7] W. H. Zurek, S. Habib, and J. P. Paz, Phys. Rev. Lett. 70, 1187
+(1993).
+[8] W. H. Zurek, Nature Phys. 5, 181 (2009).
+[9] F. G. S. L. Brandao, M. Piani, and P. Horodecki, Nature Commun. 6, 7908 (2015).
+[10] M. Barbieri, C. Cinelli, P. Mataloni, and F. De Martini, Phys.
+Rev. A 72, 052110 (2005).
+[11] C. Cinelli, M. Barbieri, R. Perris, P. Mataloni, and F. De Martini, Phys. Rev. Lett. 95, 240405 (2005).
+[12] J. T. Barreiro, N. K. Langford, N. A. Peters, and P. G. Kwiat,
+Phys. Rev. Lett. 95, 260501 (2005).
+[13] G. Vallone, E. Pomarico, P. Mataloni, F. De Martini, and V.
+Berardi, Phys. Rev. Lett. 98, 180502 (2007).
+[14] K. Chen, C. M. Li, Q. Zhang, Y. A. Chen, A. Goebel, S. Chen,
+A. Mair, and J.-W. Pan, Phys. Rev. Lett. 99, 120503 (2007).
+[15] A completely symmetric state resulting from the addition of a
+ring-shaped graph to the star-shaped one leads to the vanishing
+of quantum correlations in the environment. Therefore, such
+structure is equivalent to the star-shaped graph state, as far as
+QD is concerned.
+[16] H. Briegel, D. E. Browne, W. Dür, R. Raussendorf, and M. Van
+den Nest, Nature Phys. 5, 19 (2009).
+[17] M. A. Ciampini, A. Orieux, Ss. Paesani, F. Sciarrino, G. Corrielli, A. Crespi, R. Ramponi, R. Osellame, and P. Mataloni,
+Light: Science & Applications 5, e16064 (2016).
+[18] A. Chiuri, L. Mazzola, M. Paternostrostro, and P. Mataloni,
+New J. Phys. 14, 085006 (2012).
+[19] The differences between theoretical predictions and experimental estimates of the mutual information can be explained by considering the effect of unwanted non-zero elements in the reconstructed experimental density matrixes.
+[20] F. Galve, S. Maniscalco, and R. Zambrini, Sci. Rep. 6, 19607
+(2015).
+
+

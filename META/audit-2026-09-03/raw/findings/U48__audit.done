@@ -1,0 +1,7 @@
+U48 (PhysProof/Physics/QFT/Constructive part 1, 18 files / 8617 lines) — all 18 files read in full (sed ranges, no sampling).
+25 findings: 1 critical, 8 major, 10 minor, 6 enhancement. Probes (agents/U48/probe1-3b.lean, all typecheck under lake env lean):
+ - probe1: cluster_expansion_exponentialDecay conclusion admits no failing input; yang_mills_continuum_limit conclusion follows from 0 < Δ alone.
+ - probe2: asymptotic_freedom_SUN statement holds for every N with the identity coupling (betaFunction unconstrained).
+ - probe3/3b: FiniteVolumeSchwingerFamily is UNINHABITED (volume_pos : ∀ L : ℕ, 0 < L); both remaining mathlib_debt_limit_* axioms are provable; headline thermodynamic-limit conclusions follow from `family` alone.
+Checked: .sorry-db records for unit (30), .axiom-closure-census impure entries (unit modules), .inhabitation-only.json (asymptotic_freedom/cluster_expansion absent), .refuted-axioms (none in unit), MathLibDebt.lean registry lines for the three SymmetryRecovery placeholders, YM charter §3 (no entries for unit axioms), pinned Mathlib greps (polymer/cluster/Wilson/lattice gauge absent; cauchySeq_of_le_geometric present), peer libs physlib/OSforGFF/gaussian-field/bochner (no gauge-theory overlap).
+Not done: DOI-by-DOI verification of every REFERENCES block (only the obviously mismatched enrichments reported); no WebSearch used; SymmetryRecovery axiom joint-consistency is trivially fine (opaque Props, no shared symbols).

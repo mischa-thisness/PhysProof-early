@@ -1,0 +1,41 @@
+compression-intelligence / literature lens — coverage notes (2026-09-03)
+
+Method: WebSearch budget was already exhausted fleet-wide (200/200) at start; every check below used WebFetch or curl against Crossref API, arXiv abs/API, GitHub API, OpenAlex, YouTube oembed + watch page, mathnet.ru, dspace.mit.edu, prize.hutter1.net, plus pdftotext on fetched PDFs (Kaplan 2020, Hoffmann 2022, BCL 2002 arXiv, Shannon 1951, Gneiting-Raftery 2007).
+
+References checked (refs.bib 25 + served list 27; status):
+- shannon1948 — verified (Crossref: BSTJ 27(3) 379-423, Jul 1948; part II 27(4) 623-656 verified).
+- coverThomas2006 — verified (Crossref monograph, ISBN 9780471241959 matches; online 2005 / print 2006).
+- brown2020 — verified (arXiv 2005.14165, 31 authors, 2020); NeurIPS venue not on arXiv page (standard). Uncited in body (L-012).
+- hutter2005uai — verified (Crossref 10.1007/b138233, Springer 2005, ISBN 9783540221395 matches).
+- liVitanyi — verified (Crossref 10.1007/978-0-387-49820-1, 3rd ed. 2008, ISBNs match).
+- deletang2023compression — verified (arXiv 2309.10668 v2 2024-03; PNG 58.5% vs 43.4%, FLAC 30.3% vs 16.4% — paper's characterization correct).
+- huang2024compression — verified (arXiv 2404.09937 v2 2024-08; COLM 2024; 'almost linearly' is the abstract's wording). New counter-reading Xuyang 2505.11441 (L-008).
+- faddeev1956 — metadata verified (mathnet paperid 7756: UMN 11:1(67) 227-231) but bib URL rm7903 resolves to Kadets 1956 (L-001, wrong locator). Uncited in body (L-012).
+- khinchin1957 — verified via Crossref record of the Science 1958 review (Dover 1957, tr. Silverman & Friedman); ISBN not verifiable (Google Books no hit). Uncited in body.
+- aczelForteNg1974 — verified (Crossref 10.2307/1426210, Adv. Appl. Prob. 6(1) 131-146). Uncited in body.
+- kraft1949 — verified (dspace 1721.1/12390: Kraft, Leon Gordon, M.S. thesis, MIT EE, 1949).
+- mcmillan1956 — verified (Crossref 10.1109/TIT.1956.1056818, vol 2 issue 4 pp 115-116, Dec 1956).
+- solomonoff1964a/b — verified (Crossref: Inf. Control 7(1) 1-22; 7(2) 224-254).
+- mahoney1999 — verified (AAAI-99 page: Student Abstracts; OpenAlex first page 970); bib ISBN unverified.
+- hutterprize — verified (site: 2006 launch, 2020 10x/enwik9 'Updated Feb.2020', Slashdot 21.Feb'20; exact '2020-02-21' expansion date not stated on page).
+- kaplan2020scaling — verified metadata; CHARACTERIZATION defect: Kaplan fits have no irreducible term and 'see no sign' of approaching L_min (L-003).
+- hoffmann2022chinchilla — verified; E term = 'entropy of natural text' confirmed in PDF.
+- shannon1951english — verified (Crossref BSTJ 30(1) 50-64); 'Betty' not in source (L-004).
+- bengio2003 — verified (JMLR 3, 1137-1155, 2003). Uncited in body.
+- benedetto2002language — verified (Crossref PRL 88(4) 048702; arXiv cond-mat/0108530 full text: 'over 50 languages', Euro-Asiatic groups, Maltese/Basque, authorship). QUOTATION 'no pre-baked knowledge of linguistics' NOT in source — it is the video's narration (L-002 critical).
+- kullback1951information — verified (projecteuclid + Crossref: AMS 22(1) 79-86, 1951).
+- good1952rational — verified (Crossref 10.1111/j.2517-6161.1952.tb00104.x, JRSS-B 14(1) 107-114); DOI missing in bib (L-013).
+- hinton2015distilling — verified (arXiv 1503.02531, stat.ML, NIPS 2014 DL workshop).
+- 3b1b2026crossentropy (2026b) — verified (oembed title 'But what is cross-entropy? | Compression is Intelligence Part 2'; uploadDate 2026-07-16; 33:51 — paper's 'thirty-four minutes' OK).
+- 3b1b 2026a — verified (oembed title 'Reinventing Entropy | Compression is Intelligence Part 1'; uploadDate 2026-06-07; 32:20). Part 3: NOT published as of 2026-09-03 (channel RSS latest 2026-08-18).
+- Self-cites (chiang-reply, awareness) — files exist in repo.
+
+Not-found: none. Wrong-attribution: L-002 (quote), L-003 (Kaplan floor), L-004 (Betty). Locator resolving elsewhere: L-001.
+
+Prior literature the paper omits: McCarthy 1956 / Shuford-Albert-Massengill 1966 / Bernardo 1979 / Gneiting-Raftery 2007 — the forced-log theorem is the classical local-proper-scoring-rule uniqueness (L-005 major), with the ≥3-outcome boundary the prose omits (L-006).
+
+New literature since 2026-07-26: Mathlib #42584 Kraft for prefix-free codes (2026-08-24) + #34108 Kraft-McMillan already in the pin (L-007); Nardone-Ferragina 2608.11249 and Qin-Zhang 2606.25960 (L-009); Lean-QIT 2607.09632, Lean-Quantum 2607.05492, Mittal-Gupta 2606.11417 (L-010); SuperARC 2503.16743 v5 (L-011). Nothing found that contradicts a kernel-checked claim; the register-sort dispositions stand.
+
+name-exists-lint index.html:418 'InformationTheory/ArithmeticCoding.lean': file absent; the sentence calls it 'the named in-house build target waiting for it' and §4 says 'not claimed here' — reads clearly as future; no finding.
+
+Interest (d): L-014 — restate LossUniqueness as the McCarthy-Bernardo theorem with a kernel-checked binary Brier counterexample (~100-150 LOC, pure kernel).

@@ -1,0 +1,10 @@
+# bootstrap core audit progress
+DONE: whole served HTML read (text-extracted, 8 chunks + SVG text); all 103 identifiers + 24 paths existence-checked; Lean probe (#print axioms it_from_bit = pure trio; gapDetectorUnary_correct pure; spectral_gap_undecidable conditional-form pure; _unconditional carries 3 axioms; finite_lattice_gap_decidable carries private axiom; gapDetectorUnaryStr = 102 chars, identical to paper); release-audit.py run (SHAPED, exit 0, 0.047 s); .axiom-closure-census + .axiom-stratification + .sorry-db + docs/pillar-criteria.json cross-checked; LOC recomputed; line refs resolved; prior audit BS-01..BS-05 regression-checked (BS-01 fix now itself stale; BS-02/03/04/05 unfixed); links/SVG/math scan. 26 findings written (C-001..C-026).
+NEXT: nothing — write .done and return structured output.
+OPEN QUESTIONS (unevidenced, not filed):
+- L324 'AWARENESS pillar's Figure 1 shows a mix dominated by axiom-discharged yellows' — likely stale (A1–A4 axioms retired s314/s340 per CLAUDE.md) but the awareness figure was not inspected (grep for 'yellow' in Papers/awareness/index.html returned nothing).
+- L657 'lean4/src/kernel/type_checker.cpp, ~6,000 lines' — not verifiable offline.
+- L780-782 axiom use-counts (12/5/5) from predrafting/03-axiom-inventory.md — not recomputed.
+- Figure 1's exact 31-node membership cannot be reconstructed from HEAD .sorry-db (no generator script cited); C-012 reports the reproducible contradictions only.
+- Lean-side staleness noticed (not paper defects): kernel_simulable_by_bf docstring (DPB:414-416) still says 'two native_decide closures ... Lean.ofReduceBool' though the proof uses `decide`; SpectralGapUndecidability.lean header diffRationale still says '4 open sorrys'; ItFromBit.lean:341-344 comment still mentions Lean.ofReduceBool; TuringComplete.lean header still lists deprecated FALSE theorems.
+- mechanical-baseline.txt: only hit for 'bootstrap' is PregeometryTarget.lean:241 `the_bootstrap` → BootstrapHolds.placeholder — a name coincidence, unrelated to this paper.

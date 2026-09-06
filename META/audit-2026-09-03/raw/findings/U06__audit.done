@@ -1,0 +1,5 @@
+U06 (PhysProof/Analysis/SpectralGap/CorrelationDecay.lean, 1552 lines) — read in full; 14 findings.
+Headline: exponential_decay_implies_spectral_gap became VACUOUS at s771 (represents field makes hOmega+hexcited+hdecay jointly inconsistent; 1-D PVM is Dirac); no detector fires; narration still says "genuine"/"both directions proved". Kernel tripwire (1-D PVM = Dirac, ~150 LOC) not attempted in probe budget.
+Probe agents/U06/probe1.lean: #print axioms (all pure kernel), SpectralMeasure fields, excited-subspace identity without normalisation, Mathlib duplicates, dichotomy tautology, standalone LSI→quadratic-form-gap content — all compile.
+No axioms, no sorrys, no native_decide in unit. Census: module pure kernel. .sorry-db: 5 records, all done; stale notes flagged. Baseline unused-hyp lead (hα in hasMassGap_of_dirichletFormLink) is a false positive (linarith consumes it).
+Peer libs: no clustering/Lieb-Robinson/LSI overlap. Mathlib: no LSI/clustering; two trivial private lemmas duplicated.

@@ -1,0 +1,11 @@
+U56 PhysProof/Validation (part 2) — EMPIRICAL lens — DONE 2026-09-05
+Files read in full (8/8): TestablePrediction, ParticleZooTest, ProofEconomyTest, QuantumCloningTest, QuantumSpeedLimitDatumTest, QuantumSpeedLimitTest, SolarComputeTest, UltimateLaptopTest.
+Source checks performed (WebFetch + pdftotext; WebSearch budget was exhausted so direct URLs only):
+- PDG 2025 summary tables (baryons/mesons/gauge/leptons) + pdgLive 2026 nodes S017T, S010M, M049M, S044W: all 14 ParticleZoo rows re-checked; only neutron lifetime moved (878.3±0.4, S=1.8) — inside window.
+- NIST CODATA 2022 m_e c², m_p c², m_n c²: match the literals exactly.
+- arXiv quant-ph/0205149 (Lamas-Linares): 0.81±0.01 verified. quant-ph/0412041 (Sciarrino): experiment is 0.76±0.01 / 0.80±0.01, NOT 0.833 → finding 001. quant-ph/0111098 (Cummins): no fidelity number in paper → finding 011.
+- arXiv 2606.18119 HTML (First Proof second batch): all ProofEconomy numbers verified ($951 P4/A, $8 P9,P10/C, 39 subs, 7 passing, 2 major-rev, ~30 referees, totals, wall clock, dates). Tao ICM 2026 slides PDF: '10 to 1000 USD per problem' verified.
+- arXiv quant-ph/9908043 (Lloyd): 5.4258e50 verified. Apple newsroom M4 Max: 12P+4E cores → finding 002 (source arithmetic 1.44e11 vs 1.5e13).
+- arXiv 1510.07674 (Prša/IAU 2015): nominal L☉ = 3.828e26 vs recorded measured 3.8275e26 with understated σ → finding 012. SolarCompute arithmetic (Landauer, Bekenstein, 5.5 MW) recomputed OK.
+Not done: no Lean probes needed (all findings are arithmetic/source-level); did not re-derive Bekenstein regime validity beyond GM/Rc² ≈ 2e-6.
+13 findings: 3 major (001 Sciarrino theory-as-experiment with real datum outside bound; 002 M4 Max literal vs its own source, headline-gap theorem depends on it; 011 Cummins fabricated 5/6±0.01), 8 minor, 2 enhancement.

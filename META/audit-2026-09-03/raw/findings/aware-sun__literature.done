@@ -1,0 +1,28 @@
+aware-sun / literature lens — DONE 2026-09-03. 14 findings in aware-sun__literature.jsonl (1 critical-class residual reported as major, 3 major, 5 minor/enhancement-literature, 1 interest).
+
+REFERENCE STATUS (18 served entries + inline-only sources):
+- Aschwanden 2011 Springer-Praxis book — verified (crossref 10.1007/978-3-642-15001-2; Springer Berlin Heidelberg).
+- Bar-On, Phillips & Milo 2018 PNAS 115(25):6506–6511 doi:10.1073/pnas.1711842115 — verified; characterization (550 Gt C) verified via EuropePMC abstract.
+- Bekenstein 1981 PRD 23(2):287–298 — verified (crossref).
+- Bennett 1973 IBM JRD 17(6):525–532 — verified (crossref 10.1147/rd.176.0525).
+- Bradbury 1997/1999 Matrioshka Brains manuscript — verified existence (gwern-hosted PDF, 'Copyright 1997-2000'); minor date variance (in L-005).
+- Lovelock & Margulis 1974 Tellus 26(1–2):2–10 doi — verified (crossref).
+- Dyson 1960 Science 131(3414):1667–1668 doi — verified (crossref); 'swarm' attribution acceptable (Dyson's own later clarification).
+- Wright 2023 ApJ 956(1):34 doi:10.3847/1538-4357/acf44f arXiv:2309.06564 — reference entry verified (crossref + arXiv: sole author); INLINE CITES + refs.bib still 'Huston & Wright' (L-001, phantom co-author residual); CHARACTERIZATION WRONG-DIRECTION (L-002: source finds 'little to no advantage to nesting shells').
+- Prša et al. 2016 AJ 152(2):41 doi arXiv:1605.09788 — verified (crossref). Note L☉ printed 3.8275e26 vs IAU nominal 3.828e26 (rounding, not flagged).
+- Jia et al. 2020 SC20 arXiv:2005.00223 — verified (arXiv abs + PDF); 2.7e-10 s/step/atom at 275 PFLOPS reproduced (mixed-half precision; L-007 nuance); DOI 10.1109/SC41405.2020.00009 absent from entry (minor, not separately filed).
+- Landauer 1961 IBM JRD 5(3):183–191 doi — verified (crossref).
+- Lloyd 2000 Nature 406:1047–1054 doi — verified (crossref); 2E/πℏ and 5.4e50 ops/s/kg recomputed.
+- Lu & Hamilton 1991 ApJ 380:L89 doi:10.1086/186180 — verified (crossref).
+- Margolus & Levitin 1998 Physica D 120(1–2):188–195 — verified (crossref 10.1016/S0167-2789(98)00054-2).
+- Mischa & Claude 2026 Participatory Proof (in-project) — not externally checkable; internal anchor exists.
+- Ray 2017 Eukaryote Writes Blog — verified existence and content (10^23–10^24 neurons, nematodes/arthropods/fish); post dated 2018-03-16 → minor-metadata-error (L-003).
+- Sandberg 1999 JET 5 — verified (jetpress.org/volume5/Brains2.pdf rendered: title/author/'December 22, 1999').
+- Sheldrake 2021 JCS 28 — verified existence/venue/year/volume (OpenAlex); issue 3–4 pp. 8–28 not independently confirmed (ingenta/philpapers 403).
+Inline-only: Pitjeva & Pitjev 2018 Astron. Lett. 44(8–9):554–566 — verified (arXiv:1811.05191; 4.008e-4 M⊕ = 2.39e21 kg); Krasinsky et al. 2002 Icarus 158(1):98–105 — verified (crossref; 3.6e21 kg); 'Dawn-based ~2.1e21' — NOT FOUND / unsourced (L-006). refs.bib landenmark2015 — unused in paper (L-005).
+
+ARITHMETIC: all headline constants recomputed from CODATA/IAU and match (Landauer 6.930e45 / 1.468e49; Lloyd 1.079e81; Bekenstein 3.565e82 bits; sink ratio 2117.8; stock/flow 4.668e20 s; reversibility 1.575e11; product 7.35e31; Earth atoms @27 u 1.332e50; computronium 2.396e21 kg; swarm area 2.812e23 m², flip 1.174 kg/m²; lifetime 2.3e66 ops).
+
+NEW LITERATURE checked (WebFetch): Garrett 2026 arXiv:2608.31153 (after V4.1; L-009); Lacki 2025 ApJ 985:191 + Lacki 2026 arXiv:2606.08373; McInnes 2026 arXiv:2603.00203 (L-010); Scharf & Witkowski 2024 Astrobiology 24:613; Curtis et al. 2026 PASP 138 Dyson Minds (L-011); Guo et al. 2022 PPoPP / Chen et al. 2023 TensorMD (L-012); Menichella 2026 arXiv:2603.17561 (used in L-008/L-014); Huang et al. 2026 arXiv:2608.16060 Gaia DR3 stellar-engine limits and Zackrisson et al. 2026 arXiv:2607.09460 Hephaistos IV (tangential, not filed); Bădescu 2026 Phys. Scr. 101 class-B stellar engines (tangential, not filed); Zenodo 2026 'Sentient Spheres' / 'Sun as 4D Conscious Entity' preprints (non-peer-reviewed, not filed). No Lean/Isabelle/Coq formalization of Landauer/Bekenstein/Lloyd found on arXiv (search returned zero). No JCS reply to Sheldrake 2021 located via crossref.
+
+LIMITS: session WebSearch budget was exhausted before this lens started (200/200), so discovery used arXiv search/API, OpenAlex, Crossref, Semantic Scholar (frequent 429s); paywalled JCS/ingenta returned 403.
