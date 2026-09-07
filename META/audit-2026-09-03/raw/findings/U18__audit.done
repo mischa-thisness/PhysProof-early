@@ -1,0 +1,44 @@
+Unit 18 (PhysProof/Combinatorics/MoserSpindle.lean, 387 lines) audited in full.
+8 findings, none of them surfaced by the mechanical baseline (which had zero leads here).
+The file's mathematics is sound — I recomputed the entire geometry exactly and confirmed
+all 7 points are the claimed rotation image, all 11 edges are unit, both far vertices sit
+at radius sqrt(3), and the 11 edges are exactly the unit-distance pairs among the 7 points.
+Zero sorrys, zero axioms, pure kernel: all confirmed against .axiom-closure-census.json
+(no entry) and #print axioms probes.
+
+The defects are all in the gap between what the file's NAMES and PROSE claim and what its
+STATEMENTS carry:
+  major 001 recorded_bounds_are_not_tight is literally `4 < 5 and 5 < 7` (term:
+        of_decide_eq_true rfl, no axioms, no dependence on anything in the file) while
+        its docstring, the NARRATIVE and the Main-results table all claim it "records
+        the gap in the kernel rather than leaving it to prose". Vacuous-class; the
+        vacuous detector misses it because the conclusion is not `True`.
+  major 002 chromatic_number_of_plane_ge_four never quantifies over a colouring of the
+        plane -- it is the pair of two already-proved lemmas. I proved the real statement
+        in a 6-line pure-kernel probe, so the strengthening is free and the header's
+        witness_level: intended is currently wrong.
+  minor 003 sqDist is Euclidean but Mathlib's ambient metric on the type `R x R` is the
+        SUP metric (probe: dist (0,0) (1,1) = 1 vs sqDist = 2) -- a real trap for any
+        consumer bridging to `dist` in a problem that is about the Euclidean metric.
+  minor 004 the "angle forced by a chord of length 1 on a circle of radius sqrt 3"
+        justification is half unchecked: |0-6|^2 = 3 is true (recomputed) but unstated.
+  minor 005 three anonymous examples carry claims the narrative treats as load-bearing,
+        including the only evidence that the eleventh edge matters; unguardable, unciteable.
+  minor 006 two of six Main-results rows carry no assert_no_sorry / assert_pure_kernel.
+  enh   007 bridge to Mathlib SimpleGraph.chromaticNumber (the exact lemma
+        chromaticNumber_eq_iff_colorable_not_colorable is in the pinned tree) to make
+        moser_spindle_chromatic_number_eq_four's name literal. ~60 LOC.
+  enh   008 upgrade moser_edges_are_unit_distance to an iff -- the eleven pairs are
+        exactly the unit-distance pairs (all 10 non-edge distances recomputed, none = 1).
+        ~90 LOC; this is what turns the entry from "contains the spindle" into
+        "is the unit-distance graph".
+
+Most interesting theorem within one session: findings 002 + 008 together, i.e.
+  theorem chromatic_number_of_plane_ge_four (c : R x R -> Fin 3) :
+      exists p q, sqDist p q = 1 and c p = c q
+with the configuration proved to BE the Moser spindle as a unit-distance graph. That is
+the first statement in the file that is actually about the plane, and it is what makes
+the C27a database entry (Proof Indigestion, Compiled; Tao ICM-2026 slide 52) an auditable
+machine-checked bound rather than a pair of lemmas plus a prose bridge.
+
+Not audited (out of unit): no other files -- Combinatorics/ contains only this module.

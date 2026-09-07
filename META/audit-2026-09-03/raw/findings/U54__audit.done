@@ -1,0 +1,68 @@
+UNIT 54 — PhysProof/Util (small-dirs group), 5 files / 1340 lines. COMPLETE.
+Files read in full: AssertPureKernel.lean (76), AssertNotAxiom.lean (136),
+AssertNotVacuous.lean (223), AxiomCarriers.lean (519), AxiomCooccurrence.lean (386).
+
+This unit contains no mathematics: it is the five metaprogramming commands that
+constitute PhysProof's mechanical-honesty ladder (1005 assert_pure_kernel /
+assert_not_axiom* call sites + 133 string-form pins + 8 carrier gates across the
+tree). Statement verification therefore reduced to (a) does each guard actually
+fire, (b) is each live pin non-vacuous, (c) do the numbers the modules publish
+reproduce. All three were tested with Lean probes, not read.
+
+14 findings: 3 major (004 vacuous-guard, 011 guard-calibration, 001 guard-hole),
+10 minor, 1 enhancement. No critical: nothing here is unsound, and every guard
+that is wired to a live target does fire (verified).
+
+HEADLINE (004): 13 live `assert_not_axiom_matching` pins in three FiberBundle
+files name `horizontalLift_ode_existence` / `_uniqueness`, deleted in s840.
+Probe over the full `import PhysProof` environment: 0 axioms match either name.
+The pins are silently vacuous, the prescribed positive control is absent from
+all three files (0 of 13), and the surrounding prose still describes the pair as
+a live inconsistency to migrate off. AssertNotAxiom.lean:110-114 predicted this
+failure mode by name; AxiomCarriers.lean:466-475, one file over, already solved
+it mechanically for the sweep form and the fix was never back-ported. All 13
+targets already carry assert_pure_kernel, so the pins can be deleted at zero
+loss. (The other 23 dead pins, on spectral_theorem_axiom, are declared vacuous
+BY DESIGN at SpectralGeneralCaseAudit.lean:112-120 and are excluded.)
+
+PROBE-VERIFIED behaviour of assert_not_vacuous (probe1.lean): all five negative
+control fixtures DO fire; def-wrapped `n ≤ n` does NOT (001, the ≤/≥/∣/⊆ family
+loses to whnf's class-projection unfolding while Eq survives it); `def : Prop :=
+True` does not (002, latent — all 9 in-tree targets are theorems); `True ∨ P`
+does not (003).
+
+MEASUREMENT (005, probe2.lean): an axiom is its own carrier, so every
+`#axiom_carriers` count is (consumers + 1) and the census cannot see an orphaned
+axiom — the exact question s902 had to answer by hand. Five quoted counts in the
+tree are one high. The self-carrier must NOT simply be filtered out: it is what
+makes sweepCarriersMatching's built-in positive control work.
+
+CROSS-CHECK that PASSED (reported as context in 009, not as a defect): the Lean
+gate list in PhysProof.lean:613-698 and .axiom-closure-census.json agree exactly
+on 42 hand-written carriers of weighted_stepFun_L2_convergence; they differ only
+by 3 compiler-generated names the Python census does not filter and the Lean one
+does (which is the 009 coherence finding, in the conservative direction).
+
+MATHLIB / PEER (012): pinned Mathlib's whole collectAxioms surface is one 25-line
+file checking sorryAx. None of physlib / OSforGFF / gaussian-field / bochner uses
+collectAxioms at all. This unit is category (c), genuinely novel and upstreamable;
+assert_pure_kernel + assert_not_axiom are the two with no project policy baked in.
+NOT checked: whether Mathlib gained an equivalent AFTER the pin (no network).
+
+BEST NEXT WORK (011): the guard's positive fixture `_anv_real : ∃ n, 0 < n` blesses
+precisely the shape PregeometryTarget.lean:455 flags in its own docstring as
+"⚠ VACUITY". Extending isVacuous with a floor-witness branch (~120 LOC, decidable
+fragment: nested ∃ over an ordered field, body a conjunction of 0 < x / 0 ≤ x /
+closed linear inequalities, canonical minimal assignment + norm_num) fires on
+the_bootstrap_unconditional and universe_bit_count_bound_unconditional — the two
+statements META/honesty-validation-audit-2026-06-16.md:55 calls "the scariest gap"
+and which currently sit in the genuine bucket with zero machine detection. The
+theorem that should follow is the rich-witness companion the ⚠ note says is
+missing, with an honest sorry per docs/WITNESS-DEPTH.md:
+  theorem the_bootstrap_landauer_unconditional :
+    ∃ kT_ln2 : ℝ, kT_ln2 = kB * T_host * Real.log 2 ∧ 0 < kT_ln2 := sorry
+which ties the Landauer floor to AWARENESS A2 instead of witnessing it at 1.
+
+NOT COVERED: the correctness of the 996 assert_pure_kernel call sites themselves
+(out of unit); scripts/detect-vacuous.py (the offline twin); the Python census
+generator behind .axiom-closure-census.json (only its output was diffed).

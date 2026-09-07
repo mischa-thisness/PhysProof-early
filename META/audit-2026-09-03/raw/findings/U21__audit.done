@@ -1,0 +1,25 @@
+Unit 21 (PhysProof/Foundations small-dirs: AlgorithmicInfo x2, Holography x3, Probability x2; 3319 lines) audited in full.
+
+Coverage: every declaration in all 7 files read line by line. Zero axioms, zero sorry tokens, zero
+native_decide, zero opaque in the unit; no declaration from the unit appears in .axiom-closure-census.json's
+impure map (all pure kernel), so items (2) axioms and (6) sorry-db are clean apart from the two correctly
+labelled "stale" records (kraft_counting_lemma, martin_lof_random_incompressible -- decls removed s193).
+
+Six Lean probes under scratchpad/agents/U21/ (p1-p6), all run through `lake env lean` under the shared lock.
+Two kernel-checked refutations of live statements:
+  - `¬ EnvariancePrinciple 2 ![1,2]` (p5) -- a false Prop, flagged by the 2026-08-06 audit and never remediated.
+  - `EffectiveMLRandom U s` for EVERY s at any universal U (p6) -- the corrective notion MartinLofRandomness
+    introduced to repair its own s130 vacuity discovery is itself degenerate, which inverts the file's
+    central honesty narrative and refutes the "future work" biconditional it names.
+Two further kernel-checked countermodels: a legitimately-constructed PrefixFreeInterpreter whose Solomonoff
+prior sums to 2 (the Kraft field is decoupled from the prior), and a HawkingAreaWitness inhabitant that
+violates the area theorem.
+
+Also verified externally: the module's headline empirical citation (Isi et al., area law from GW150914) is
+wrong in volume, page, year and author list in four places including the published @dashboard block
+(WebFetch of arXiv:2012.04486 gives PRL 127, 011103 (2021), authors Isi/Farr/Giesler/Scheel/Teukolsky).
+
+Not found (checked, clean): no in-unit axiom to test for truth/consistency; no vacuous *Holds.placeholder;
+no import-layering violation vs docs/ARCHITECTURE.md; PLAIN/REFERENCES/NARRATIVE sections present in all 7
+files; Mathlib (pinned) has no Kolmogorov complexity, ML-randomness or algorithmic probability, and the one
+overlap (Kraft-McMillan) is already bridged correctly.

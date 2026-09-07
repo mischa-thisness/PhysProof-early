@@ -1,0 +1,30 @@
+UNIT 45 — PhysProof/Physics/GUT (7 files, 3881 lines) — AUDIT complete.
+
+All 7 files read in full (no sampling): StandardModelGroup.lean (519), GeorgiGlashow.lean (662),
+AnomalyCancellation.lean (399), PatiSalam.lean (696), Spin10Model.lean (318),
+CouplingUnification.lean (519), SymmetryBreaking.lean (768).
+
+Machine state consulted: .axiom-closure-census.json (20 impure decls in the unit),
+.sorry-db (28 unit records + 1 in Validation/GUTTest), .refuted-axioms.json, MathLibDebt.lean
+registry entries, PROTOCOLS.md honest-count framework, mechanical-baseline.txt (5 axiom-discharge
+leads — all 5 verified as accurately classified; the critical finding is one the detectors miss).
+
+Lean probes run (scratchpad/agents/U45/, all against live oleans via `lake env lean`):
+  probe3.lean  ¬ Function.Injective inclSU5_Spin10   — proved from baez_huerta_commutative_axiom, no sorryAx
+  probe4.lean  ¬ (inclSM_PS.ker ≤ inclSM.ker)        — PURE KERNEL [propext, Classical.choice, Quot.sound]
+  probe5.lean  the proposed Z6-triviality theorem + its sharpness — both PURE KERNEL
+External checks: crossref on 4 DOIs (3 resolve to the wrong work); PhysLean peer clone compared
+declaration-by-declaration on the SM Z6 generator, the SU(5) embedding and the Pati-Salam embedding.
+
+19 findings. Headline: U45__audit-004 (critical) — the Pati-Salam SU(4) embedding carries the
+inverse U(1) normalisation, so ker(inclSM_PS) is NOT nested in ker(inclSM), and the Baez-Huerta
+commuting-diagram axiom therefore forces the "embedding" inclSU5_Spin10 to be non-injective (and,
+since the element it kills is non-central in SU(5), trivial). Confirmed three independent ways:
+a pure-kernel Lean refutation, a hypercharge derivation from Y = (B-L)/2 + I_3R, and PhysLean's
+own specification of the same map. Blast radius: conjunct 1 of both GUT capstones.
+
+Not covered / deliberately out of scope: PhysProof/Targets/GrandUnification.lean (other unit) beyond
+tracing the blast radius; PhysProof/Algebra/LieGroup/Representations.lean's LieGroupRepIsSmooth
+placeholder (sibling module, known registered debt, noted only where fiveBarRep inherits it);
+Validation/ParticlePhysics/GUTTest.lean (other unit). The dashboard/PLAIN/SVG blocks were read for
+accuracy but produced no finding — the PLG confidence ratings (70-73) and the stated breaks are honest.

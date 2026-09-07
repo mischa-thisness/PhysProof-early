@@ -1,0 +1,34 @@
+VERIFIER pass, unit einselection-coarse-grained / literature (2026-09-06). 11/11 findings verdicted; 0 refuted.
+reproduce: 9 confirmed, 2 partially (L-007 one sub-claim refuted, L-009 framing overstated). fix: 6 fix_ok, 5 fix_needs_change. 0 fix_wrong.
+
+SOURCES RE-FETCHED INDEPENDENTLY (not the finder's scratch captures):
+ Crossref 10.1126/sciadv.adx6857 -> Zhu, Salice, Touil, Bao, Song, Zhang, Li, Wang, Song, Guo, Wang, Mondaini; Sci.Adv. 11(31) eadx6857, 2025-08. Touil is 3rd of 12. (L-001, L-002)
+ arXiv quant-ph/0105127v3 PDF (1,199,665 B, 71 pp) -> pdftotext -layout. TOC + equation bodies verified: (3.3) chi ~= d_xV/d_xxxV, (3.4) L~chi, (3.5) t_hbar ~= Lambda^-1 ln(..) all in SSIII chaos; (4.2) premeasurement and (4.4) <eps0|eps1>=0 in SSIV.A; (2.26) 'N = Dim(H_A) >> Dim(H_S) = n' on p.8, SSII.B starts p.9 -> (2.26) is SSII.A. SSIII HAS NO SUBSECTION D. SSIV.D = 'Predictability sieve and einselection'. (L-005, L-011)
+ arXiv 2007.04276v2 (Korbicz, Quantum 5,571) -> Eq. (56) verbatim 'SBS ==> Quantum Darwinism', preceded by 'SBS ... is a stronger condition than the quantum Darwinism (1)'; SSVI names Feller et al. [38] as giving 'the correct mathematical expression of the strong independence condition'. (L-006, L-007)
+ Crossref 10.1038/ncomms8908 + Semantic Scholar abstract (Brandao-Piani-Horodecki). (L-003)
+ Crossref 10.1103/PhysRevLett.126.188901 (Feller/Roussel/Frerot/Degiovanni Comment) and .188902 (Le & Olaya-Castro Reply), both PRL 126, 2021-05-07. (L-007)
+ WebFetch PMC3435159 (Daniels-Krakauer-Flack 2012) -> verbatim '72 +- 8% of each basis' groups ... randomly substituted according to their frequency in fights (30 +- 13%)' and 'Sparse coding fits the fight size distribution better than the spin-glass model, with a Kullback-Leibler divergence ... 0.04 bits compared to the spin-glass model's 0.21 bits'. Neither 72 nor 30 is a predictive accuracy; the 0.21 comparator is the spin-glass model. (L-004)
+ WebFetch PMC3799327 (Dubuis et al. 2013) -> 'we find I[x;g] = 4.57 bits' and '= 4.97 bits'. (L-009)
+ WebFetch arXiv 2608.05753 (Churilov) -> factuality charge, record number in [0,|P|], Landauer-Darwin bounds all confirmed. (L-010)
+ WebFetch arXiv 2601.05350 (Doucet & Deffner, IonQ+IBM) and 2608.11319 (Schneeweiss et al., fermionic redundancy quote verbatim). (L-008)
+ Crossref x6 on the Einselection.lean header DOIs -> every machine-added doi: resolves to a DIFFERENT work than its own url: field.
+
+SEVERITY CORRECTIONS MADE:
+ L-004 major -> CRITICAL (headline CAS benchmark states a quantity the source never measured; matches core-unit C-016 reached independently).
+ L-011 minor -> MAJOR, and re-scoped from one line to a class: repo-wide scan finds 54 PAPER blocks across 29 .lean files whose url-DOI and doi: field disagree.
+ All others' severities upheld.
+
+DUPLICATION MAP (the digest must merge, or this unit's 11 will double-count):
+ L-001 == L-002 (one defect, split by surface) == core C-007 == objectivity-geometry L-004/C-006 == field-research quantum-darwinism-07 (already verifier-CONFIRMED). Five reports, one defect.
+ L-003 == core C-014. L-004 == core C-016 + C-017 (which correctly SPLIT it in two; prefer theirs). L-006 == core C-008 (prefer L-006's implication-form fix; C-008 keeps the ambiguous subset glyph that caused the error).
+ L-005 and L-011 each appear as a single clause in this audit's own committed interim report (META/audit-papers-source-2026-09-05.md:349 and :102). L-007, L-009, L-010 are novel.
+
+WHY 'handled: partially' ON EIGHT ITEMS: nothing here is fixed. No errata (index.html:687-689 and README record only 'V1.0 (2026-08-21) first publication'), no correcting commit, and .proposals.json (132 entries scanned) has no matching proposal. 'partially' records that the item is already DOCUMENTED -- in the core unit's findings or in the audit's own committed report -- not that it is remediated. No allowlist, permanent-by-design tag or honest-open-gap tag covers any of these, so no fix here is a policy violation; L-004's fix in particular is relabelling only and moves no Lean statement or sorry count (Core Principle 5 respected).
+
+OPEN QUESTIONS (unevidenced; do not act on without resolving):
+ 1. Three of L-008's six arXiv ids are unverified by me -- 2608.03944 (QEC/QD no-go), 2606.06588 (operator-algebra objectivity), 2605.07090 (causal quantum Darwinism). Resolve before any enters a reference list.
+ 2. L-009's '~4.1 bits' decoding cross-check is still unquoted verbatim; the finder flagged it himself. Do not write it down.
+ 3. Whether the PUBLISHED Dubuis text prints the +- 0.02 / +- 0.23 uncertainties could not be settled: PMC renders its math as inline images (the fetch returned literal '[Inline graphic]' fragments), so a negative summariser reading is unreliable. Any Measurement must cite arXiv v1, which does print them.
+ 4. My L-011 scan (url-DOI != doi field) UNDERCOUNTS: SpectrumBroadcast.lean:132-133 has BOTH url and doi = 10.1103/physrevlett.126.188902 on a block titled 'Le & Olaya-Castro (2019), Theorem 1' -- wrong in both fields, so invisible to the mismatch regex. The true blast radius of the enrich-references.py defect is larger than 54 blocks / 29 files; a Crossref-resolution lint (not a self-consistency lint) is what would size it.
+ 5. Einselection.lean:187 ('Reference: Zurek (1981), Eq. (2.1); Zurek (2003), SSII.B') is outside the finder's L-005 line list but has the same defect: SSII.B is 'Information transfer in measurements'; the commutation criterion is Eq. (2.25) in SSII.A and Eq. (4.6) in SSIV.A.
+ 6. Not checked by this unit: whether Redundancy.lean:19 and ObjectivityBound.lean:19's truncated Zhu-et-al title appears on any dashboard surface beyond the two regenerated paper bundles.

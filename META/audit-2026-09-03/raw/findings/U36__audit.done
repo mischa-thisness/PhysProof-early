@@ -1,0 +1,24 @@
+U36 — PhysProof/Geometry/FiberBundle (part 1), 11 files / 8290 lines — COMPLETE.
+
+Coverage: every file read in full via sed ranges (no sampling). Six Lean probes run against
+the pinned toolchain under the probe lock; all cited results reproduce with the axiom closures
+quoted in the findings.
+
+Cross-checks performed: .axiom-closure-census.json for every "pure kernel"/"zero axioms"/
+"vacuous" narration; .sorry-db for the unit's four records; .refuted-axioms.json (neither
+refuted axiom reaches this unit); .proposals.json (prop-2026-08-02-006 re-read for finding 016);
+mechanical-baseline.txt (only lead for this unit was "2 uncited in Connection.lean" — the
+citation defect found is sharper: three K&N entries carrying a 2024 Preprints.org DOI);
+pinned Mathlib grepped for PrincipalBundle (absent — in-house work is genuinely novel),
+Lie/Classical.lean sl, Lie/Killing.lean killingForm, and
+Geometry/Manifold/VectorBundle/CovariantDerivative (present and entirely unreferenced by PhysProof).
+
+Verified-clean (no findings): CrossChartLift.lean is exemplary — trivial_Sol_still_satisfies
+exhibits its own scope boundary and the two-patch witness defeats the transition = 1 degeneracy;
+CubicRateRefuted.lean's sqrtShear counterexample checks out end to end; DerivativeExtraction and
+BracketExtraction are sound; the Gell-Mann structure-constant table was recomputed by hand against
+the standard f^{abc} including the √3-rescaled e₇ entries and every value matches.
+
+Not covered: the eighteen sibling FiberBundle files outside this unit (HorizontalVelocity,
+HorizontalLiftPicard, LocalTriviality, GaugeTransformation, MatrixHorizontalLift, UnitaryBundleLift,
+and the rest) were read only where a claim in this unit pointed at them.

@@ -1,0 +1,73 @@
+# U61 — PhysProof/Validation/QuantumGravity — COVERAGE
+
+All 11 files read in full (5957 lines). 43 findings: 3 critical, 11 major,
+23 minor, 6 enhancement. Zero padding — every finding carries a reproducible check.
+
+## Unit-wide state (verified, not assumed)
+- 0 axioms, 0 `sorry`, 0 `native_decide` in the unit.
+- 0 records in `.sorry-db` for the directory; 0 `impure` entries in
+  `.axiom-closure-census.json` — the whole unit is pure kernel.
+- Guards (`assert_no_sorry`) present in only 2 of 11 files (finding 042).
+- No Mathlib overlap (grep of the pinned tree for myrheim/barbero/immirzi/
+  spin network/Bekenstein returns nothing) and no overlap with the peer
+  libraries physlib / OSforGFF / gaussian-field / bochner. Everything here
+  is physics-benchmark material with no upstream analogue.
+
+## Headline result
+The Myrheim-Meyer closed form committed in `MyrheimMeyerTest.lean:481`
+(`mmRatio d = d!*(d-2)!/(4*(2d-2)!)`) is not the Myrheim-Meyer ratio. It agrees
+with the real estimator only at d=2. Five published benchmark rows are wrong:
+mm_ratio_dim4 (1/60, true 1/20) and mm_ratio_dim{5,6,7} (1/224, 1/840, 1/3168;
+true 64/3003, 1/112, 512/138567). Findings 025 (base file), 028 (high-d),
+029 (the false "two conventions" prose that keeps it alive).
+The decisive evidence is the file's OWN cited source: Reid, Phys. Rev. D 67,
+024034 — named on `mm_ratio_dim7.source` — states verbatim
+`f(d) = <S_2>/<N>^2 = Gamma(d+1)Gamma(d/2)/(4 Gamma(3d/2))`, the same
+normalisation the file's docstring uses and the closed form it rejects.
+Corroborated by Monte Carlo sprinkling (f(4)=0.0516) and by
+`Foundations/Pregeometry/Sprinkling.lean:240-246`, which carries the correct
+formula in-repo.
+
+## Second theme: guards that name a target they do not touch
+- 034: SpinNetworkTest's s711 "locks" declare they close the downstream
+  LoopQuantumCosmologyBounceTest gamma consumer; LQC does not import
+  SpinNetworkTest and no lock mentions it.
+- 035: LQC's `lqc_area_gap_matches_derived` claims to be "fatal to any gamma
+  re-keying" while hardcoding `23753/100000`; its sibling 50 lines above uses
+  `immirzi_meissner_2004.value` correctly.
+- 022 (prior pass): falsifiability inversion in LorentzViolationGRBTest.
+- 018 (prior pass): flip-insensitive Immirzi headline.
+
+## Third theme: citations
+Verified by WebFetch, not assumed. arXiv:2007.03835 is Kambor & Nomaan (2020),
+not "Eichhorn Mizera Surya 2017"; BHS gr-qc/0605006 contains no f(d) formula
+though credited with it; Reid tests d = 2,3,4 only though credited with
+d = 2..6; gr-qc/9711031 is the VOLUME paper though cited as the source of an
+area-operator quantity (the correct area paper, gr-qc/9602046, is listed
+elsewhere in the same file). Findings 030, 039, plus 005/006/009/010/012/014
+from the earlier files.
+
+## Numerics independently recomputed and CORRECT (no finding filed)
+Meissner root 0.23753295796592067 (bisection, 20000 terms) — the quoted digits
+are exact; ABCK ln2/(pi sqrt 3) = 0.127384; the "2.77 at the ABCK value"
+claim; the three Immirzi brackets; the LQC rho_c and area-gap constants; the
+BMV phases 0.50632 / 0.31394; every rational arithmetic step inside the wrong
+mmRatio formula (the arithmetic is right, the formula is not).
+
+## Probes left on disk
+agents/U61/probe3.lean — gamma bridge, min-spin minimality, casimir minimality,
+and the degenerate-model refutation of `meissner_calibrated_area_gap_positive`.
+agents/U61/probe5.lean — finding 043's bridge, CLOSING pure kernel:
+`area_gap g = 4*sqrt 3*pi*g` (new identity) composed with the committed LQC
+brackets to land the LQG area gap at Meissner gamma inside the LQC node's own
+1-sigma band. ~15 LOC, additive, L1.
+
+## Not defects (checked and cleared)
+- The `---` terminator on the @dashboard block in 5 of 11 files is the
+  INTENDED convention (scripts/dashboard-yaml-lint.sh extracts between
+  `/- @dashboard` and `^---`; scripts/check-module-header.py names the
+  `---` body explicitly). The 6 files using `-/` are the deviants.
+- The ten pairwise band-disjointness theorems in MyrheimMeyerHighDimTest are
+  true arithmetic and survive the value correction.
+- The unused-hypothesis baseline lead at LorentzViolationGRBTest:227 is a
+  detector false positive (refuted by probe2.lean).

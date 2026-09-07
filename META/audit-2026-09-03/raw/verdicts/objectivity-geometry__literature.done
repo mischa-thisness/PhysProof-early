@@ -1,0 +1,43 @@
+VERIFIER DONE — objectivity-geometry / literature (15/15 findings verdicted, 2026-09-06)
+
+reproduce: confirmed 14, partially 1 (L-003), refuted 0, cannot_check 0
+handled:   novel 13, partially 2 (L-002, L-003), already_handled 0
+fix:       fix_ok 6 (L-001, L-006, L-009, L-011, L-013, L-015), fix_needs_change 9, fix_wrong 0
+
+Independent re-verification performed (not taken from the finder):
+- Crossref refetched for 10.1088/1367-2630/14/8/083010, 10.1103/PhysRevA.95.030101,
+  10.1126/sciadv.adx6857, 10.1103/PhysRevA.73.062310, 10.1007/s10773-010-0443-x,
+  10.1103/PhysRevA.98.020101, 10.1017/9781009552868.
+- arXiv API refetched for 2509.17775, 2306.12535, 2510.08672, 2504.00781, 2503.14791,
+  2608.00365, 2608.05753, 2608.03944.
+- Riedel–Zurek PRL text re-read from the fetched PDF extraction: Eq. (15) linearity,
+  the closing-paragraph 1 µs / 1 µm / 100×10⁶ sentence, and the λ ≫ Δx validity limit.
+- §9 arithmetic recomputed (2πRE/ħc = 1.987e26 nats; /ln2 = 2.867e26; gap 10^18.46).
+- Lean statement re-read at ObjectivityBound.lean:275-294 (uniform L in hcap).
+- git show 451ea0006 / e2dab14a6 for the two provenance claims (L-005, L-007).
+- Surface sweep: index.html, refs.bib, both paper bundles, dashboard/src/html/darwinism.js,
+  QuantumDarwinismTest.lean, papers-index SKILL.md, README.md, JOURNAL/session-841/843.
+
+Corrections made to the finder's work:
+- L-003 headline over-broad: ciampini2018 already has author+title+doi (only 'Pinna, G.'
+  is short); fields2010 and blumekohout2006 already have author+title (only doi missing).
+- L-005 repro command does not run (the string carries <em> tags); location is line 221.
+- L-007 provenance wrong: the mislabel is present in the V0.2 commit itself, not a
+  renumbering artifact; second surface refs.bib:197 missed.
+- L-008 dating backwards: arXiv 2026-08-01 and PRA 2026-08-13 both PRECEDE the s843/s845
+  sweeps (2026-08-15/16) — a real sweep miss; Gu is published (PRA 114, 10.1103/fm9j-m9lh),
+  and 'redundancy-internal no longer describes the nearest prior work' is over-stated.
+- L-010 second half of the fix (χ = (1−δ)ln2 identification) is unevidenced — drop it.
+- L-014 second half of the fix would inject a new unsupported claim (records accumulate
+  to fill a static in-region ceiling) and its 3×10⁴ years is arithmetically loose (~9×10⁴).
+- L-015 under-confident: raise 65 → 85; the λ ≫ Δx regime makes it a real defect.
+- Autonomy corrected upward on L-002 (HTML half) and L-012 (body-prose citation): L1 → L2.
+- L-004 missing surface: dashboard/src/html/darwinism.js:394.
+
+In-run duplicates (file once, do not double-count): L-001≡C-004, L-005≡C-001, L-006≡C-002,
+L-007≡C-003, L-014≡C-009(ii), L-015≡C-011, L-004≡C-006≡quantum-darwinism-07≡
+einselection-coarse-grained-L-001/-002, L-009≡quantum-darwinism-01, L-011≡quantum-darwinism-05,
+L-012≡quantum-darwinism-21. All independently re-verified here, not inherited.
+
+No Core Principle 5 violations in any proposed fix; no permanent-by-design / honest-open-gap
+sorry targeted; no fix would weaken a Lean statement.

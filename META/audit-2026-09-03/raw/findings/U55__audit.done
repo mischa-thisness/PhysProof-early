@@ -1,0 +1,72 @@
+UNIT 55 — PhysProof/Validation (part 1), 19 files / 8965 lines. Read in full, no sampling.
+
+METHOD. Statement-verification pass over every def/theorem; .sorry-db (0 records for this unit —
+all 19 files are sorry-free); .axiom-closure-census.json (1 impure decl across ALL of Validation,
+none in this unit); .measurement-hygiene-report.json / .unfalsifiable-prediction-report.json /
+.dimensional-consistency-report.json cross-read for leads; 4 Lean probes (all compile clean,
+pure kernel) under scratchpad/agents/U55/; and — the highest-yield axis — PRIMARY-SOURCE
+verification of the benchmark literals by fetching the cited arXiv PDFs (WebSearch budget was
+exhausted; WebFetch + pdftotext worked). Cached: nagata.pdf, toyabe.pdf, koski.pdf, liao.pdf,
+moreva.pdf.
+
+27 findings: 4 critical, 8 major, 13 minor, 2 enhancement.
+
+THE HEADLINE. The mechanical detectors are clean on this unit and miss all four critical
+findings, because every one is a defect in the CORRESPONDENCE between a Lean literal and the
+paper it cites — invisible to any scanner that reads only the repo:
+  * HeisenbergMetrologyTest: Nagata 2007's four-photon visibility is 91±6 %, not the recorded
+    0.82±0.06; and the N=4 SQL-beating threshold is V_th = 1/sqrt(eta_i N) = sqrt(2/3) ≈ 0.816,
+    not the recorded 1/sqrt2 ≈ 0.707 (which is the paper's TWO-photon threshold). The two errors
+    interlock so the pass verdict survives while both halves are wrong; probe2.lean proves the
+    recorded datum FAILS the true threshold and the paper's own datum clears it. The file's
+    flagship EmpiricalDischarge certificate `nagataSubSQLDischarge` discharges a predicate named
+    `beatsSubSQLThresholdN4` over the wrong threshold. Its third datum, "phase sensitivity
+    1.3±0.1 × SQL", appears nowhere in the paper.
+  * InformationEngineTest: Toyabe 2010's 0.28 is the information-to-energy EFFICIENCY (28 %), not
+    W/kT — the paper's extracted work is 0.062 kT — and the repo-manufactured "~40 % of the
+    Szilard ceiling", repeated in five prose sites, is an artifact of that conflation. Koski
+    2014's reported extraction is 0.7 kT ln2 = 0.485 kT, outside the recorded 0.30±0.15 band.
+  * PageWoottersTimeEmergenceTest: the internal/external observer roles are inverted throughout —
+    Moreva et al.'s abstract says the INTERNAL observer sees evolution and the EXTERNAL one
+    proves the state static; the file says the reverse in both Measurement names, both
+    docstrings, the header, the NARRATIVE, the PLAIN gloss and both dashboard rows. This record
+    is also a Tetrahedron vertex per CLAUDE.md (s275), so the inversion propagates.
+
+SECOND PATTERN — bands and fields that cannot fail. EmpiricalDischarge's fourth anti-degeneracy
+field `discriminating` constrains nothing, because `slackFactor` is a freely-chosen field of the
+same structure (probe1.lean builds a certificate over a window 5×10^9 times the 2σ width); the
+module whose entire subject is the honesty criterion has one of its four criteria decorative.
+InformationTheoryBenchmarksTest records a Shannon-Hartley ratio of 1.06 — a super-capacity
+result — and widens the band to [0, 1.3] with `pass: true`, where COVibrationTest's honest-miss
+idiom (kernel negation + companion band) was available and unused.
+
+THIRD PATTERN — drift-locks present where cheap, absent where load-bearing. AwarenessTest has
+four exemplary literal locks; COVibrationTest's "derived, not asserted" claim rests on a local
+re-definition with no kernel link to HarmonicOscillator.lean;
+`fan_cosine_measurements_match_theory` names two measurements and one imported law and mentions
+none of the three. CrossValidation still narrates the s797-RETRACTED "glueball spectrum pairwise
+disjoint" claim in two prose sites while proving the corrected overlap three lines below.
+
+GUARDS. 14 of 19 files carry zero assert_no_sorry / assert_pure_kernel, including the
+Measurement / Consistency / Falsifiability scaffold every other benchmark rests on; probe4.lean
+confirms the guards would pass today, so this is pure omission.
+
+MATHLIB. No substantial in-house mathematics in this unit to subsume. One bridge opportunity:
+`Set.Icc_add_Icc_subset`, `Set.smul_Icc`, and `NonemptyInterval.length_add`/`length_sub` in the
+pinned Mathlib are exactly the three uncertainty-propagation theorems in Measurement.lean,
+including its headline "uncertainties add even for subtraction". No upstreamable novelty found;
+the Measurement/TestablePrediction/EmpiricalDischarge scaffold is domain-specific by design.
+
+BEST NEW THEOREM (finding -027). An `HonestMiss` structure — the negative dual of
+`EmpiricalDischarge` — bundling (kernel negation of the stated bound, a companion band the datum
+does satisfy, a proof the two are properly nested). The idiom already exists three times in prose
+(CO vibration, BBN lithium-7, holometer null) and is hand-tallied in a COVibrationTest docstring;
+typing it makes the corpus's honest-miss count greppable, kernel-backed, and immune to the
+band-widening that finding -017 documents, and supplies Papers/validation-as-proof its missing
+negative half.
+
+CONFIDENCE NOTES. The four primary-source findings quote verbatim from the arXiv PDFs and are
+high-confidence. Finding -014 (the unsourced 1.3× SQL sensitivity) is confidence 80: the arXiv
+v2 postdates the Science publication, so absence there is strong but not conclusive — the fix
+names re-verification against the Science text as step one. Finding -018 recomputes the Micius
+ratio from the paper's own two bit-counts. Nothing in this unit was judged from memory.

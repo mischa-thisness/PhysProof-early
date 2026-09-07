@@ -1,0 +1,25 @@
+Unit 25 — PhysProof/Foundations/ComputableAnalysis (part 2), 2 files / 2268 lines, both read in full.
+
+Coverage:
+- NeuralGapDetection.lean (1843 L): every declaration read — the local Weyl axiom, the s344/s345
+  Rayleigh iInf/iSup ladder, the s346 trace / Newton-Girard / Vieta n=3 and n=4 slices, the
+  symmetrization + unflatten + boundedCube plumbing, the four `_for_n_le_4` / `_unconditional`
+  companions, and the headline `neural_extends_bf_gap_detection_unconditional`, plus the
+  assert_no_sorry / #print axioms trailing blocks.
+- PredictionEquivalence.lean (425 L): all five theorems + the PhysicalPrediction structure.
+
+Verification performed: 3 Lean probes (axiom specialisation; degeneracy of the capstone under
+computableZero; unused-hypothesis generalisation and a Weyl-axiom-free n<=4 headline), plus
+.axiom-closure-census.json, .sorry-db, pinned-Mathlib subsumption search (no eigenvalue
+continuity, no Courant-Fischer), peer-library overlap (physlib/OSforGFF/gaussian-field/bochner:
+none), neighbour modules NeuralVerification.lean / FiniteDimSpectral.lean / ComputableReal.lean,
+and DOI spot-checks on both REFERENCES blocks (all four DOIs correct).
+
+15 findings: 6 major, 5 minor, 4 enhancement. No file was modified.
+
+Highest-value: U25__audit-006 (the "every physical prediction is computable" capstone is
+invariant under replacing the spectral gap with computableZero — its content is the
+Archimedean property plus ComputableReal.error_bound, and nothing links gap.toReal to any
+Mathlib eigenvalue); U25__audit-001 (a demonstrably false #print-axioms claim in a docstring);
+U25__audit-010 (a Weyl-axiom-free headline for n<=4 is 20 lines away and was proved in probe);
+U25__audit-013 (Ky Fan k=2 retires the axiom at its only consumed index for ALL n).

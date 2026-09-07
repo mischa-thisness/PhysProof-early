@@ -1,0 +1,14 @@
+Unit 43 (PhysProof/Physics/CondensedMatter, 6 files / 2784 lines) audited in full.
+All six files read line-by-line. 20 findings: 6 major, 10 minor, 4 enhancement.
+Unit carries no axioms, no sorrys, no native_decide, and no impure axiom closures
+(.axiom-closure-census.json has zero entries for it). Three Lean probes landed
+(scratchpad/agents/U43/probe{1,2,3}.lean), all exit 0, confirming four claims:
+(a) the zero tight-binding Hamiltonian satisfies exists_global_isometry;
+(b) the SSH matrix is nonzero+traceless at t1=t2, so ssh_has_band_gap's conclusion
+    survives the "critical point" its docstring says closes the gap;
+(c) gamma in (0.54564,0.60815) is a ~10-line consequence of PINNED Mathlib, refuting
+    the BCSGapRatio "requires in-house construction, deferred" note;
+(d) both "exact quantum-metrology identities" hold for universally quantified (h,e).
+Not covered: Validation/CondensedMatter/* (different unit) and the downstream
+consumers Targets/SpectralGapHierarchy.lean and SuperconductorTest.lean, read only
+for context.

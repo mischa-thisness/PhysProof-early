@@ -1,0 +1,25 @@
+U58 — PhysProof/Validation/CosmologyGravity — COMPLETE.
+
+Coverage: all 10 files read in full. 14 findings (4 major / 6 minor / 4 enhancement),
+each with a reproducible check; 6 of them additionally confirmed by Lean probes that
+elaborate clean against the live oleans.
+
+Unit shape: 45 Measurement records, 42 @experiment dashboard rows, ~40 TestablePrediction
+instances, zero sorrys, zero axioms, zero impure declarations, zero .sorry-db records.
+No conditional-form, no axiom-discharge, no vacuity, no circularity found: the honest-count
+detectors are correctly silent here, and the real defects are of kinds they cannot see —
+prose that contradicts a kernel theorem in the same file, a band 12 decades wider than its
+datum, dimension tags contradicted by the file's own docstrings, a datum whose NAME asserts
+a subset it is not, an entire subdirectory of purity claims with no guard, and four
+strengthenings whose proofs already exist in the files that decline to state them.
+
+Not filed: WebSearch budget was exhausted before this unit started, so one numeric
+provenance question (Pitrou 2018's 7Li prediction, encoded 5.62 vs my recall of ~5.46)
+and the GWTC-3 BBH-vs-CBC count (finding 007, confidence 84) rest on recall, not lookup.
+
+Overlap with the earlier empirical-lens pass on the same unit (U58__empirical.jsonl, 17
+findings, Sep 5): 4 of my 14 are independent corroborations of items that pass also raised
+(002 hubble_shoes 5-sigma; 005 m87_bh_mass dimension; 007 ligo_bbh_count BBH-vs-CBC + the
+unsourced +/-5; 010 gw_speed_ratio's 3.3e11-times-too-wide band). This pass adds kernel
+probes and concrete statement-preserving fixes for all four. The other 10 are new to this
+lens: 001, 003, 004, 006, 008, 009, 011, 012, 013, 014.

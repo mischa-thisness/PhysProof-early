@@ -1,0 +1,25 @@
+Unit 51 (PhysProof/Physics/Quantum part 1, 13 files, 8891 lines) fully read, line by line,
+plus neighbour context (QuantumInfoBridge, MathLibDebt, COVibrationTest, QuantumSpeedLimitTest,
+Adjoint.lean, DigitalPhysicsBootstrap, pinned Mathlib Algebra/Star/CHSH + RingTheory Hermite).
+
+30 findings. 8 Lean probes, all compiling, under
+/tmp/claude-1000/-home-mischa-projects-PhysProof/acb3d66c-5778-40c3-8a24-b89d8a33e7d2/scratchpad/agents/U51/p1..p8.lean
+
+Highest-value (detector-invisible):
+- 014 LocalHiddenVariableModel has NO producer anywhere; bells_theorem/chsh_inequality
+  would be trivially true if uninhabited. Probe builds detLHV and proves CHSH = 2 exactly.
+- 019 CloningOptimality prices the optimality build on "PhysProof does not carry CPTP/Choi"
+  — false; the quantumInfo dependency supplies CPMap/CPTPMap and QuantumInfoBridge already
+  wires them (probe imports both together).
+- 030 The quantum side of Bell is a stipulated cosine; the operator derivation is one
+  session away using bricks already in this unit.
+- 001 hydrogen_hamiltonian_selfadjoint_unconditional: inhabitation-only, pure-kernel
+  provable by the zero operator, yet one of the library's five heaviest 17-axiom carriers.
+- 020 landauerBekensteinConsistent: zero instances; probe supplies one in pure kernel.
+- 003 born_rule_preserved: conditional-form in substance, classified genuine.
+- 021 the unit's only axiom is an opaque-Prop placeholder with no in-house retirement plan.
+
+Not covered: none of the 13 files was sampled rather than read. Ranges of
+HarmonicOscillator.lean consisting purely of long computational tactic blocks
+(1400-1690, 1750-2456, 2700-3010) were read at statement/docstring granularity
+after their signatures were verified.

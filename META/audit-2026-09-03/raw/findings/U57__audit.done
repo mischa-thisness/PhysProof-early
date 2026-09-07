@@ -1,0 +1,49 @@
+Unit 57 = PhysProof/Validation/CondensedMatter (7 files, 4295 lines). AUDIT lens, complete.
+
+COVERAGE: all seven files read line-by-line in full (sed ranges, no sampling), plus the
+imported scaffold (Validation/Measurement.lean, Consistency.lean, TestablePrediction.lean),
+the two derived-constant neighbours (Physics/CondensedMatter/BCSGapRatio.lean,
+JosephsonRelation.lean), Foundations/Units.lean, and pinned Mathlib's
+NumberTheory/Harmonic/EulerMascheroni.lean.
+
+MACHINE STATE CHECKED: .axiom-closure-census.json (ZERO impure declarations under
+Validation.CondensedMatter -> every declaration in the unit is pure-kernel, so no
+warrant-empty exposure and no refuted-axiom carriers); .sorry-db (no records for the unit --
+no orphans, no permanent sorrys); .refuted-axioms.json (neither refuted axiom reachable);
+.dimensional-consistency-report.json (13 findings here, 10 of the project's 16 gating high);
+.measurement-hygiene-report.json (8 low/informational here); .construction-tautology-report.json
+(zero entries here -- finding 004 is not detector-visible).
+
+The unit contains no `sorry`, no `axiom`, no `native_decide`, no `True`-valued def, and no
+uninhabited-hypothesis theorem. The `inductive X : Type` phantom types are empty by design and
+do NOT make anything vacuous: `TestablePrediction.isConsistent` reads the instance's fields and
+never quantifies over alpha's elements (verified against TestablePrediction.lean:150). So the
+defects here are statement/provenance defects, not proof defects.
+
+WHAT THE FIVE MAJORS ARE:
+- 004 circularity: two graphene "measurements" are the SI-exact R_K/nu written out, cited to
+  Novoselov/Zhang 2005 with pass:true; their consistency theorems check the theory against
+  itself. The repo's own graphene_plateaus_pin_RK docstring is the confession.
+- 012 name-asserts-unchecked-property: josephson_cgpm_consistent_with_exact proves
+  interval subset itself; its name, docstring and Main-results line all claim the SI-2019
+  containment, which is a different theorem in the same file.
+- 013 dimensional: three `dimension` tags carry provably false stated reasons, and the same
+  quantity (superconducting T_c / lambda point) is tagged two opposite ways in two files of
+  this one directory.
+- 014 + 015 duplicate-quantity drift: aluminum's lambda_L is 50 nm in one file and 16 nm in
+  another, both citing Tinkham 2004 / doi 10.1007/b97452; and three records of the
+  "universal" BCS gap ratio include a provably DISJOINT pair (probe-verified).
+
+NOT REPORTED (checked, clean): every consistency theorem's band recomputed against
+value +- uncertainty (all correct except the self-band cases named in 012); R_K/2, R_K/6,
+R_K/10, K_J, Phi_0, the 10 GHz Shapiro step, 8*pi*k_B*(m/h)^2, the atom-vs-nucleus flip, and
+the free-electron xi_0(Al) exclusion all recomputed by hand and correct; the Moore-Read
+half-flux derivation and the Nelson-Kosterlitz formula both check out; morel_value_outside
+_qhe_alpha_band's 5.8x / 5.1-sigma arithmetic checks out; no import-layering violation
+(every file imports only Validation scaffold + Physics/CondensedMatter derived constants).
+
+MATHLIB / PEER SUBSUMPTION: nothing here is duplicated upstream. physlib's
+CondensedMatter/Topology and Response modules are 19- and 17-line stubs with no declarations;
+OSforGFF, gaussian-field and bochner have no condensed-matter or measurement content; pinned
+Mathlib has Real.eulerMascheroniConstant (already used) but no measurement/falsifiability API.
+Recorded as finding 020 (category "extension", upstreamable).

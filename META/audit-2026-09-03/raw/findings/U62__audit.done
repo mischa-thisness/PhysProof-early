@@ -1,0 +1,40 @@
+UNIT 62 — PhysProof/Validation/QuantumInfo (9 files, 3974 lines) — COMPLETE
+
+Coverage: all nine files read in full (sed ranges, no sampling): AharonovBohmTest 187,
+HBTCoherenceTest 690, HOMDipTest 552, MerminGHZTest 597, QuantumAlgorithmBenchmarksTest 517,
+QuantumDarwinismTest 268, SorkinThreeSlitTest 272, SuperDenseCodingTest 588, TeleportationTest 303.
+
+Machine state:
+- .axiom-closure-census.json: no impure declaration in any PhysProof.Validation.QuantumInfo
+  module -> the whole unit is pure kernel. Independently confirmed by probe1 (#print axioms
+  on 14 headline/lock theorems across all nine files; every one [propext, Classical.choice,
+  Quot.sound]).
+- .sorry-db: zero records for the unit; zero orphans. grep confirms zero real `sorry` tokens
+  and zero `axiom` declarations and zero native_decide in the unit.
+- mechanical-baseline: only two leads (ab_phase_one_fluxon / ab_phase_n_fluxons unused-hyp,
+  low-conf). Both FALSE POSITIVES: probe1 example 1 proves the statement is false at e = 0,
+  so `he`/`hℏ` are load-bearing; `field_simp` consumes them from the context, which is why the
+  syntactic scanner cannot see them. No finding filed.
+
+Checks run beyond the baseline:
+- Every @experiment `theory_bound` compared against the corresponding Lean `theoreticalBound`
+  across all 19 benchmark nodes in the unit: all 19 agree.
+- Every DOI in the unit (24 distinct) resolved against Crossref and OpenAlex. Two are wrong
+  (findings 001, 002), one has a wrong title attached (008); the other 21 check out.
+- Lean probes under scratchpad/agents/U62/: probe1 (axiom closures + AB vacuity control),
+  probe3 (g2ofDist scale-dependence, two typechecking examples).
+- Mathlib subsumption: geometricPMFReal / poissonPMFReal + their HasSum-1 normalization
+  lemmas are in the pinned Mathlib and duplicate the HBT in-house weight functions ->
+  bridge proposed (014), never deletion.
+- Peer libs (physlib, OSforGFF, gaussian-field, bochner): no overlap with this unit's
+  subject matter beyond physlib/QuantumInfo/Capacity/Capacity.lean, which is channel
+  capacity in the abstract and does not touch the SDC benchmark literals.
+
+16 findings: 5 major (2 citation-fabrication, 1 unchecked-side-condition, 1 datum-drift,
+1 docstring-overclaim), 9 minor, 2 enhancement. No padding; every finding carries a
+reproducible check (grep line, API response, or probe file path).
+
+Not verifiable in-session (WebSearch budget exhausted at 200/200; paywalled abstracts):
+the Pan 2000 Mermin value (filed as 015 at confidence 45), the Kauten 2017 kappa
+uncertainty, the Sinha 2010 uncertainty, the Higgins 2007 exponent, the HOM 1987 visibility.
+Their DOIs and paper identities are all confirmed; only the extracted numbers are unchecked.

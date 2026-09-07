@@ -5,21 +5,20 @@ papers and source; identify updates and improvements needed; anything to make
 them more robust, precise and interesting.*
 
 **Deliverables.** This report; `META/audit-2026-09-03/DIGEST-critical-major.md`
-(every critical and major finding, 397 items, one line each);
+(every critical and major finding, 624 items, each with its verifier verdict);
 `META/audit-2026-09-03/raw/` (findings and verdicts as JSONL, one file per
 unit, plus `aggregate.md` with every finding of every severity);
 two reproducer probes (`ovd-refute.lean.txt`, `spectral-domain-axiom-refute.lean.txt`);
 two proposal-queue entries (`prop-2026-09-04-001` L3, `prop-2026-09-05-001` L2).
 The audit made **no** edits to Lean, papers, dashboard or docs.
 
-**Status of this document.** Finder passes are complete for all 8 research
-topics, all 35 paper units and 47 of 74 source units (§7 lists the 27 not
-run). Adversarial verification is complete for the 8 research topics and
-pending for papers and source at the time of writing — every item in §1 was
-nevertheless reproduced by the orchestrator with its own tool calls, and the
-per-unit tables (§3–§4) mark verifier status. When the pending verifier passes
-finish, the raw verdict files land in `raw/verdicts/` and this document's
-§3–§4 status columns will be updated in place.
+**Status of this document (updated 2026-09-06).** Finder passes are complete
+for all 8 research topics, all 35 paper units and all 74 source units.
+Adversarial verification is complete for the research topics and for all 35
+paper units; the 74 source verifier passes are running. Paper verdicts:
+**633 confirmed, 102 partially confirmed (severity or wording corrected),
+7 refuted** over 742 findings, with 17 already-handled. §3's table carries the
+per-unit numbers; §4 marks the source units finder-complete, verifier-running.
 
 ---
 
@@ -41,7 +40,7 @@ finish, the raw verdict files land in `raw/verdicts/` and this document's
    - *source* — 64 units covering all 421 Lean files (audit lens = statement
      integrity + axioms + docstring drift + Mathlib subsumption +
      strengthenings), an empirical lens on the Validation units, and two
-     cross-cutting units (published counts, toolchain) (682 findings so far).
+     cross-cutting units (published counts, toolchain) — 1,366 findings.
 3. **Orchestrator hand-verification** of every headline item (§1), by
    `lake env lean` probes, `git log -S`, crossref, and primary-source fetches.
 
@@ -111,7 +110,6 @@ Lean REFERENCES blocks would have caught eleven of the rows above.
 
 | Paper | Printed | Kernel | Check |
 |---|---|---|---|
-| common-model §9 | "nine to ten orders of magnitude of headroom (`brain_far_below_landauer_ceiling`)" | `861/10·10⁹·10·10⁹ < 67/10·10²¹` = 8.61e20 < 6.7e21, a factor 7.8; the neuron count carries an extra 10⁹ | probe + python |
 | awareness §5.2, §7; in-verse Agreement 1 | "K(hasGap) ≤ 95" for the 102-character program | `K_hasGap_bounded : gapDetectorLength ≤ 95`, `gapDetectorUnaryAST.length = 29` (top-level nodes; loops count once); the 102 is `gapDetectorUnaryStr.length`, not bounded | `#eval` |
 | awareness Def 4.1 | `I ≤ 2π k_B R E/(ħ c ln 2)` | the entropy form carries `k_B`; the bits form does not | units |
 | awareness §9 | four RevElephant closures "genuine, zero sorry, zero axiom" | `state_to_measurement_closure_via_A2_A3` is CONDITIONAL-FORM (counted done, self-annotated) | `.conditional-form-report.json` |
@@ -131,6 +129,39 @@ Lean REFERENCES blocks would have caught eleven of the rows above.
 | riemann (predraft) §9 | "N(10¹³) ≈ 1.97 × 10¹³ (Gourdon)" | N(10¹³) = 4.31 × 10¹³; Gourdon computed the first 10¹³ zeros (height ≈ 2.4 × 10¹²) | python |
 | signed-riesz | Mathlib 4.30 has `MeasureTheory.RealRMK.rieszMeasure`; Lean anchor at `SignedRiesz.lean:1207` | unknown identifier (the Real RMK file exists, the name does not); the theorem is at :1223 today, :1177 at the closing commit | probe, git show |
 | validation-as-proof | "Eight node-bounds have been converted" (Conclusion); Lean4Lean "20–50 % the speed of the C++ reference" | sixty (the s738 refresh missed the Conclusion); Lean4Lean is 20–50 % **slower**, i.e. 67–83 % of reference speed | grep, arXiv |
+
+### 1.3a Withdrawn on verification — including one of mine
+
+Seven findings were refuted by the verifier pass. One was in §1.3 of this
+report's first draft, hand-checked by me, and wrong:
+
+- **`brain_far_below_landauer_ceiling` (common-model) — WITHDRAWN.** I read
+  `(861:ℝ)/10 * 10^9 * 10 * 10^9 < 67/10 * 10^21` as carrying an extra 10⁹ in
+  the neuron count, and concluded the kernel proves a factor 7.8 where the
+  paper claims 10⁹–10¹⁰. It does not. The trailing `10^9` is the *headroom
+  factor being proved*: the inequality says (86.1e9 neurons × 10 spikes/s) ×
+  10⁹ < ceiling, i.e. ceiling / spike-rate > 10⁹ — exactly the paper's claim —
+  and the residual 7.78 is the margin beyond nine orders. The verifier proved
+  the two forms interderivable in Lean and found the in-repo `@experiment`
+  block already recording the bound with that same 10⁹ divided out. My proposed
+  fix would have entered a false "transcription error" into the record. This is
+  the s738 lesson landing on the auditor: an over-correction is a defect the
+  audit itself introduces.
+- **`common-model-L-020`**: Table 1 has sixteen numbered assumptions, but
+  Table 2 lists twenty-three; the fix would have put an error into eleven
+  surfaces.
+- **`validation-as-proof-L-012`**: PDG 2026 exists (that half confirmed), but
+  the sentence challenged is accurate and the repo half of the evidence was
+  wrong.
+- Also refuted: `awareness-C-015` (the mutation labels do match the Lean),
+  `compression-intelligence-L-004`, `common-model-L-021` (both
+  over-corrections against sources read only in part), and
+  `validation-as-proof-L-015` (the dead-link claim is false; a different real
+  defect sits underneath).
+
+Seventeen further findings were **already handled** — covered by an open
+proposal, a prior audit, or a documented deliberate choice — and are reported
+as such, not as new defects.
 
 ### 1.4 Priority, currency and count claims
 
@@ -227,43 +258,44 @@ critical and major items for every unit are in
 `META/audit-2026-09-03/DIGEST-critical-major.md`; the two or three that
 matter most per paper are called out here.
 
-| unit | findings | crit / major / minor / enh+info | finder / verifier |
-|---|---|---|---|
-| awareness__core | 28 | 0 / 9 / 15 / 4 | complete / pending |
-| awareness__literature | 22 | 2 / 3 / 11 / 6 | complete / pending |
-| in-verse-elephant__core | 28 | 1 / 11 / 16 / 0 | complete / pending |
-| in-verse-elephant__literature | 15 | 0 / 3 / 7 / 5 | complete / pending |
-| chiang-reply__core | 17 | 0 / 4 / 12 / 1 | complete / pending |
-| chiang-reply__literature | 14 | 0 / 3 / 8 / 3 | complete / pending |
-| compression-intelligence__core | 20 | 0 / 4 / 13 / 3 | complete / pending |
-| compression-intelligence__literature | 14 | 1 / 2 / 5 / 6 | complete / pending |
-| proof-indigestion__core | 17 | 0 / 4 / 10 / 3 | complete / pending |
-| proof-indigestion__literature | 17 | 0 / 2 / 9 / 6 | complete / pending |
-| language-of-thought__core | 13 | 0 / 2 / 9 / 2 | complete / pending |
-| language-of-thought__literature | 13 | 0 / 0 / 9 / 4 | complete / pending |
-| common-model__core | 22 | 1 / 7 / 11 / 3 | complete / pending |
-| common-model__literature | 28 | 0 / 7 / 16 / 5 | complete / pending |
-| aware-sun__core | 26 | 0 / 3 / 20 / 3 | complete / pending |
-| aware-sun__literature | 14 | 0 / 4 / 5 / 5 | complete / pending |
-| objectivity-geometry__core | 11 | 0 / 0 / 9 / 2 | complete / pending |
-| objectivity-geometry__literature | 15 | 0 / 2 / 6 / 7 | complete / pending |
-| einselection-coarse-grained__core | 17 | 1 / 1 / 13 / 2 | complete / pending |
-| einselection-coarse-grained__literature | 11 | 0 / 3 / 4 / 4 | complete / pending |
-| quantum-cyclic-universe__core | 15 | 0 / 3 / 9 / 3 | complete / pending |
-| quantum-cyclic-universe__literature | 9 | 0 / 2 / 6 / 1 | complete / pending |
-| validation-as-proof__core | 23 | 0 / 6 / 14 / 3 | complete / pending |
-| validation-as-proof__literature | 32 | 0 / 13 / 16 / 3 | complete / pending |
-| yang-mills__core | 49 | 1 / 25 / 21 / 2 | complete / pending |
-| yang-mills__literature | 21 | 3 / 6 / 8 / 4 | complete / pending |
-| bootstrap__core | 26 | 1 / 14 / 9 / 2 | complete / pending |
-| bootstrap__literature | 19 | 1 / 5 / 8 / 5 | complete / pending |
-| gup__core | 35 | 1 / 16 / 17 / 1 | complete / pending |
-| gup__literature | 28 | 2 / 13 / 12 / 1 | complete / pending |
-| riemann__core | 33 | 4 / 16 / 12 / 1 | complete / pending |
-| riemann__literature | 29 | 3 / 9 / 13 / 4 | complete / pending |
-| signed-riesz__core | 19 | 0 / 8 / 11 / 0 | complete / pending |
-| signed-riesz__literature | 13 | 0 / 5 / 6 / 2 | complete / pending |
-| modules-and-ledgers__core | 29 | 0 / 13 / 16 / 0 | complete / pending |
+| unit | findings | crit / major / minor / enh | verdict conf/part/refut | already-handled | confirmed crit+major |
+|---|---|---|---|---|---|
+| awareness__core | 28 | 0 / 9 / 15 / 4 | 23 / 4 / 1 | 1 | 9 |
+| awareness__literature | 22 | 2 / 3 / 11 / 6 | 18 / 4 / 0 | 0 | 5 |
+| in-verse-elephant__core | 28 | 1 / 11 / 16 / 0 | 26 / 2 / 0 | 0 | 12 |
+| in-verse-elephant__literature | 15 | 0 / 3 / 7 / 5 | 13 / 2 / 0 | 0 | 3 |
+| chiang-reply__core | 17 | 0 / 4 / 12 / 1 | 15 / 2 / 0 | 0 | 4 |
+| chiang-reply__literature | 14 | 0 / 3 / 8 / 3 | 11 / 3 / 0 | 0 | 3 |
+| compression-intelligence__core | 20 | 0 / 4 / 13 / 3 | 17 / 3 / 0 | 0 | 4 |
+| compression-intelligence__literature | 14 | 1 / 2 / 5 / 6 | 10 / 3 / 1 | 0 | 3 |
+| proof-indigestion__core | 17 | 0 / 4 / 10 / 3 | 13 / 4 / 0 | 6 | 4 |
+| proof-indigestion__literature | 17 | 0 / 2 / 9 / 6 | 14 / 3 / 0 | 0 | 2 |
+| language-of-thought__core | 13 | 0 / 2 / 9 / 2 | 12 / 1 / 0 | 0 | 2 |
+| language-of-thought__literature | 13 | 0 / 0 / 9 / 4 | 11 / 2 / 0 | 0 | 0 |
+| common-model__core | 22 | 1 / 7 / 11 / 3 | 15 / 6 / 1 | 0 | 7 |
+| common-model__literature | 28 | 0 / 7 / 16 / 5 | 21 / 5 / 2 | 0 | 6 |
+| aware-sun__core | 26 | 0 / 3 / 20 / 3 | 23 / 3 / 0 | 0 | 3 |
+| aware-sun__literature | 14 | 0 / 4 / 5 / 5 | 9 / 5 / 0 | 1 | 4 |
+| objectivity-geometry__core | 11 | 0 / 0 / 9 / 2 | 11 / 0 / 0 | 0 | 0 |
+| objectivity-geometry__literature | 15 | 0 / 2 / 6 / 7 | 14 / 1 / 0 | 0 | 2 |
+| einselection-coarse-grained__core | 17 | 1 / 1 / 13 / 2 | 16 / 1 / 0 | 0 | 2 |
+| einselection-coarse-grained__literature | 11 | 0 / 3 / 4 / 4 | 9 / 2 / 0 | 0 | 3 |
+| quantum-cyclic-universe__core | 15 | 0 / 3 / 9 / 3 | 15 / 0 / 0 | 0 | 3 |
+| quantum-cyclic-universe__literature | 9 | 0 / 2 / 6 / 1 | 9 / 0 / 0 | 0 | 2 |
+| validation-as-proof__core | 23 | 0 / 6 / 14 / 3 | 20 / 3 / 0 | 0 | 6 |
+| validation-as-proof__literature | 32 | 0 / 13 / 16 / 3 | 26 / 4 / 2 | 0 | 12 |
+| yang-mills__core | 49 | 1 / 25 / 21 / 2 | 43 / 6 / 0 | 0 | 26 |
+| yang-mills__literature | 21 | 3 / 6 / 8 / 4 | 20 / 1 / 0 | 0 | 9 |
+| bootstrap__core | 26 | 1 / 14 / 9 / 2 | 23 / 3 / 0 | 1 | 15 |
+| bootstrap__literature | 19 | 1 / 5 / 8 / 5 | 17 / 2 / 0 | 1 | 6 |
+| gup__core | 35 | 1 / 16 / 17 / 1 | 29 / 6 / 0 | 3 | 17 |
+| gup__literature | 28 | 2 / 13 / 12 / 1 | 23 / 5 / 0 | 0 | 15 |
+| riemann__core | 33 | 4 / 16 / 12 / 1 | 30 / 3 / 0 | 3 | 20 |
+| riemann__literature | 29 | 3 / 9 / 13 / 4 | 27 / 2 / 0 | 1 | 12 |
+| signed-riesz__core | 19 | 0 / 8 / 11 / 0 | 17 / 2 / 0 | 0 | 8 |
+| signed-riesz__literature | 13 | 0 / 5 / 6 / 2 | 9 / 4 / 0 | 0 | 5 |
+| modules-and-ledgers__core | 29 | 0 / 13 / 16 / 0 | 24 / 5 / 0 | 0 | 13 |
+| **total** | **742** | **10 / 165 / 336 / 231** | **633 / 102 / 7** | **17** | **252** |
 
 **awareness (V4.1; L3-gated).** Two fabricated DOIs (§1.2); `K_hasGap_bounded`
 bounds 29 top-level AST nodes, not the 102-character program, in §5.2, §7 and
@@ -322,17 +354,17 @@ citations.
 AWARENESS is three months older than Kean et al.; "In June 2026 we published
 … global workspaces" — s713 is 2026-07-12. Otherwise clean at the major level.
 
-**common-model (V1.0).** The Landauer headroom statement bug (§1.3);
-`hdm_retrievalTime_linear_in_fan` has one hypothesis, not the four
+**common-model (V1.0).** (The Landauer headroom finding was refuted on
+verification — §1.3a.) `hdm_retrievalTime_linear_in_fan` has one hypothesis, not the four
 idealisations the abstract says it carries; the "non-commutativity is
 necessary" claim generalizes a triple-product fact past Plate's HRR; the
 `SemanticConvergence`/`ProofTheoreticConvergence` definitions encode
 reflexivity, not cross-architecture entailment; `precisionBits_finite` is
 `⟨_, rfl⟩`; Table 1 has sixteen assumptions, not twenty-three; two phantom
 author names (Charles L. Jackson → Philip C. Jackson; Rebekah Young → Jeremy
-T. Young); the "4.25 unassigned decades" arithmetic is not in the kernel and
-recomputes to 3.24 without an unnamed gap; the A2-zero census is contestable
-(Redd & Younger price cognition by `kT/e`).
+T. Young); the "4.25 unassigned decades" arithmetic is not in the kernel and recomputes
+to 3.24 without an unnamed gap. Three findings in this paper were refuted on
+verification (§1.3a).
 
 **aware-sun (V4.1).** `PowerBudget`/`EnergyBudget` do not make the old
 comparison unstateable (rate constants are bare ℚ; probe states it); five
@@ -416,36 +448,85 @@ version cells.
 
 ---
 
-## 4. Source — per unit (47 of 74 units run)
+## 4. Source — per unit (all 74 units; verifier passes running)
 
-| unit | files | findings | crit / major / minor / enh | finder / verifier |
+| unit | files | findings | crit / major / minor / enh | verdict conf/part/refut |
 |---|---|---|---|---|
-| U00 PhysProof (root) | 1 | 12 | 0 / 1 / 6 / 5 | complete / pending |
-| U01 Algebra/LieGroup (1) | 5 | 29 | 0 / 3 / 19 / 7 | complete / pending |
-| U02 Algebra/LieGroup (2) | 1 | 13 | 0 / 2 / 5 / 6 | complete / pending |
-| U03 Analysis small dirs | 10 | 22 | 1 / 3 / 14 / 4 | complete / pending |
-| U04 Analysis/Hermitian | 1 | 11 | 0 / 1 / 5 / 5 | complete / pending |
-| U05 Analysis/Measure | 2 | 15 | 0 / 0 / 9 / 6 | complete / pending |
-| U06 Analysis/SpectralGap | 1 | 14 | 0 / 1 / 9 / 4 | complete / pending |
-| U07 Analysis/SpectralTheory (1) | 4 | 11 | 0 / 1 / 5 / 5 | complete / pending |
-| U08 Analysis/SpectralTheory (2) | 2 | 17 | 0 / 1 / 9 / 7 | complete / pending |
-| U09–U14 Analysis/UnboundedOperator (1–6) | 42 | 83 | 2 / 13 / 43 / 25 | complete / pending |
-| U15 Axioms | 1 | 20 | 0 / 7 / 11 / 2 | complete / pending |
-| U22 Foundations/Awareness | 15 | 21 | 0 / 2 / 15 / 4 | complete / pending |
-| U23 Foundations/Cognition | 8 | 23 | 0 / 2 / 14 / 7 | complete / pending |
-| U27 Foundations/InformationTheory | 6 | 13 | 0 / 0 / 4 / 9 | complete / pending |
-| U28 Foundations/InformationThermodynamics | 5 | 22 | 0 / 6 / 12 / 4 | complete / pending |
-| U29–U30 Foundations/ItFromBit | 14 | 34 | 2 / 8 / 15 / 9 | complete / pending |
-| U31 Foundations/Metatheory | 14 | 21 | 0 / 4 / 15 / 2 | complete / pending |
-| U33 Foundations/ProofEconomy | 4 | 9 | 0 / 1 / 3 / 5 | complete / pending |
-| U34 Foundations/QuantumDarwinism | 15 | 25 | 0 / 5 / 15 / 5 | complete / pending |
-| U46–U47 Physics/QFT/Axioms | 10 | 45 | 1 / 9 / 27 / 8 | complete / pending |
-| U48–U49 Physics/QFT/Constructive | 23 | 41 | 1 / 11 / 19 / 10 | complete / pending |
-| U50 Physics/QFT/FreeField | 3 | 16 | 1 / 4 / 7 / 4 | complete / pending |
-| U52–U53 Targets | 16 | 78 | 1 / 24 / 43 / 10 | complete / pending |
-| U55–U59 Validation (empirical lens) | 60 | 76 | 0 / 24 / 40 / 12 | complete (U59 partial) / pending |
-| toolchain-and-deps | — | 10 | 1 / 3 / 5 / 1 | complete / pending |
-| published-counts | — | 11 | 0 / 5 / 5 / 1 | complete / pending |
+| U00 PhysProof (small dirs) | 1 | 12 | 0 / 1 / 6 / 5 | running |
+| U01 Algebra/LieGroup (part 1) | 5 | 29 | 0 / 3 / 19 / 7 | running |
+| U02 Algebra/LieGroup (part 2) | 1 | 13 | 0 / 2 / 5 / 6 | running |
+| U03 Analysis (small dirs) | 10 | 22 | 1 / 3 / 14 / 4 | running |
+| U04 Analysis/Hermitian | 1 | 11 | 0 / 1 / 5 / 5 | running |
+| U05 Analysis/Measure | 2 | 15 | 0 / 0 / 9 / 6 | running |
+| U06 Analysis/SpectralGap | 1 | 14 | 0 / 1 / 9 / 4 | running |
+| U07 Analysis/SpectralTheory (part 1) | 4 | 11 | 0 / 1 / 5 / 5 | running |
+| U08 Analysis/SpectralTheory (part 2) | 2 | 17 | 0 / 1 / 9 / 7 | running |
+| U09 Analysis/UnboundedOperator (part 1) | 4 | 14 | 0 / 1 / 9 / 4 | running |
+| U10 Analysis/UnboundedOperator (part 2) | 19 | 15 | 0 / 2 / 8 / 5 | running |
+| U11 Analysis/UnboundedOperator (part 3) | 5 | 14 | 0 / 0 / 8 / 6 | running |
+| U12 Analysis/UnboundedOperator (part 4) | 5 | 17 | 1 / 5 / 8 / 3 | running |
+| U13 Analysis/UnboundedOperator (part 5) | 3 | 11 | 1 / 2 / 4 / 4 | running |
+| U14 Analysis/UnboundedOperator (part 6) | 6 | 12 | 0 / 3 / 6 / 3 | running |
+| U15 Axioms | 1 | 20 | 0 / 7 / 11 / 2 | running |
+| U16 Bridge (small dirs) | 1 | 11 | 0 / 2 / 7 / 2 | running |
+| U17 CategoryTheory (small dirs) | 1 | 10 | 0 / 2 / 6 / 2 | running |
+| U18 Combinatorics (small dirs) | 1 | 8 | 0 / 2 / 4 / 2 | running |
+| U19 Computable (small dirs) | 1 | 17 | 0 / 4 / 9 / 4 | running |
+| U20 Foundations | 6 | 32 | 1 / 9 / 19 / 3 | running |
+| U21 Foundations (small dirs) | 7 | 28 | 2 / 8 / 14 / 4 | running |
+| U22 Foundations/Awareness | 15 | 21 | 0 / 2 / 15 / 4 | running |
+| U23 Foundations/Cognition | 8 | 23 | 0 / 2 / 14 / 7 | running |
+| U24 Foundations/ComputableAnalysis (part 1) | 6 | 18 | 4 / 4 / 7 / 3 | running |
+| U25 Foundations/ComputableAnalysis (part 2) | 2 | 15 | 0 / 7 / 4 / 4 | running |
+| U26 Foundations/ConstructorTheory | 4 | 19 | 0 / 8 / 8 / 3 | running |
+| U27 Foundations/InformationTheory | 6 | 13 | 0 / 0 / 4 / 9 | running |
+| U28 Foundations/InformationThermodynamics | 5 | 22 | 0 / 6 / 12 / 4 | running |
+| U29 Foundations/ItFromBit (part 1) | 13 | 19 | 1 / 5 / 10 / 3 | running |
+| U30 Foundations/ItFromBit (part 2) | 1 | 15 | 1 / 3 / 5 / 6 | running |
+| U31 Foundations/Metatheory | 14 | 21 | 0 / 4 / 15 / 2 | running |
+| U32 Foundations/Pregeometry | 12 | 25 | 2 / 4 / 13 / 6 | running |
+| U33 Foundations/ProofEconomy | 4 | 9 | 0 / 1 / 3 / 5 | running |
+| U34 Foundations/QuantumDarwinism | 15 | 25 | 0 / 5 / 15 / 5 | running |
+| U35 Geometry (small dirs) | 1 | 10 | 0 / 2 / 5 / 3 | running |
+| U36 Geometry/FiberBundle (part 1) | 11 | 22 | 0 / 7 / 12 / 3 | running |
+| U37 Geometry/FiberBundle (part 2) | 11 | 21 | 0 / 5 / 10 / 6 | running |
+| U38 Geometry/FiberBundle (part 3) | 8 | 14 | 1 / 4 / 6 / 3 | running |
+| U39 Interactive (small dirs) | 1 | 15 | 0 / 5 / 8 / 2 | running |
+| U40 Mathlib | 7 | 19 | 0 / 2 / 14 / 3 | running |
+| U41 Physics (small dirs) | 3 | 28 | 0 / 12 / 12 / 4 | running |
+| U42 Physics/Classical | 5 | 19 | 0 / 9 / 8 / 2 | running |
+| U43 Physics/CondensedMatter | 6 | 20 | 0 / 7 / 10 / 3 | running |
+| U44 Physics/Cosmology/CyclicUniverse | 8 | 22 | 0 / 6 / 11 / 5 | running |
+| U45 Physics/GUT | 7 | 19 | 1 / 4 / 11 / 3 | running |
+| U46 Physics/QFT/Axioms (part 1) | 8 | 26 | 0 / 6 / 15 / 5 | running |
+| U47 Physics/QFT/Axioms (part 2) | 2 | 19 | 1 / 3 / 12 / 3 | running |
+| U48 Physics/QFT/Constructive (part 1) | 18 | 25 | 1 / 7 / 11 / 6 | running |
+| U49 Physics/QFT/Constructive (part 2) | 5 | 16 | 0 / 4 / 8 / 4 | running |
+| U50 Physics/QFT/FreeField | 3 | 16 | 1 / 4 / 7 / 4 | running |
+| U51 Physics/Quantum (part 1) | 13 | 30 | 0 / 11 / 17 / 2 | running |
+| U52 Targets (part 1) | 11 | 53 | 0 / 15 / 31 / 7 | running |
+| U53 Targets (part 2) | 5 | 25 | 1 / 9 / 12 / 3 | running |
+| U54 Util (small dirs) | 5 | 14 | 0 / 3 / 10 / 1 | running |
+| U55 Validation (part 1) | 19 | 27 | 4 / 8 / 13 / 2 | running |
+| U55 Validation (part 1) — empirical lens | 19 | 13 | 0 / 6 / 5 / 2 | running |
+| U56 Validation (part 2) | 8 | 15 | 2 / 7 / 5 / 1 | running |
+| U56 Validation (part 2) — empirical lens | 8 | 13 | 0 / 3 / 8 / 2 | running |
+| U57 Validation/CondensedMatter | 7 | 21 | 0 / 5 / 10 / 6 | running |
+| U57 Validation/CondensedMatter — empirical lens | 7 | 17 | 0 / 7 / 10 / 0 | running |
+| U58 Validation/CosmologyGravity | 10 | 14 | 0 / 4 / 6 / 4 | running |
+| U58 Validation/CosmologyGravity — empirical lens | 10 | 17 | 0 / 1 / 9 / 7 | running |
+| U59 Validation/ParticlePhysics (part 1) | 16 | 25 | 2 / 10 / 9 / 4 | running |
+| U59 Validation/ParticlePhysics (part 1) — empirical lens | 16 | 16 | 0 / 7 / 8 / 1 | running |
+| U60 Validation/ParticlePhysics (part 2) | 3 | 15 | 0 / 2 / 9 / 4 | running |
+| U60 Validation/ParticlePhysics (part 2) — empirical lens | 3 | 12 | 0 / 3 / 6 / 3 | running |
+| U61 Validation/QuantumGravity | 11 | 43 | 3 / 11 / 23 / 6 | running |
+| U61 Validation/QuantumGravity — empirical lens | 11 | 13 | 1 / 5 / 6 / 1 | running |
+| U62 Validation/QuantumInfo | 9 | 16 | 0 / 5 / 9 / 2 | running |
+| U62 Validation/QuantumInfo — empirical lens | 9 | 15 | 0 / 8 / 3 / 4 | running |
+| U63 Wheeler | 8 | 22 | 0 / 5 / 13 / 4 | running |
+| toolchain-and-deps (cross-cutting) | — | 10 | 1 / 3 / 5 / 1 | running |
+| published-counts (cross-cutting) | — | 11 | 0 / 5 / 5 / 1 | running |
+| **total** | **421 files** | **1366** | | **0 / 0 / 0 so far** |
 
 Per-area highlights beyond §1:
 
@@ -512,8 +593,7 @@ Per-area highlights beyond §1:
    never by weakening (Core Principle 5).
 2. **awareness V4.2** erratum bundle (§3); **in-verse V1.5** erratum bundle
    (§3) — both L3-gated papers.
-3. Lean statement fixes listed in §1.3/§4 (`brain_far_below_landauer_ceiling`,
-   `CameronMartinSpace`, `HasMassGap` vacuum conjunct, `OSTheory.hasMassGap`,
+3. Lean statement fixes listed in §1.3/§4 (`CameronMartinSpace`, `HasMassGap` vacuum conjunct, `OSTheory.hasMassGap`,
    cyclic conjunct (iv), `chromatic_number_of_plane_ge_four` → a real
    χ(ℝ²) ≥ 4, `lieDim`, DKF Measurements re-described, muon g−2 WP25 twin,
    PDG-2026 shift theorems for sin²θ_W and m_b, `hWfPC`, `volume_pos`,
@@ -588,20 +668,14 @@ Per-area highlights beyond §1:
 
 ## 7. Not audited / limits
 
-- **Source units not run** (27): U16 Bridge, U17 CategoryTheory, U18
-  Combinatorics, U19 Computable, U20–U21 Foundations root and small dirs,
-  U24–U25 ComputableAnalysis, U26 ConstructorTheory, U32 Pregeometry, U35
-  Geometry root, U36–U38 Geometry/FiberBundle, U39 Interactive, U40 Mathlib
-  shims, U41 Physics small dirs, U42 Classical, U43 CondensedMatter, U44
-  CyclicUniverse, U45 GUT, U51 Physics/Quantum, U54 Util, U55–U63 Validation
-  (audit lens; the empirical lens ran on U55–U59), U60–U62 Validation
-  (empirical), U63 Wheeler. U59 empirical is partial.
-- **Verifier passes pending** for all paper and source units (research is
-  complete). Finder accuracy on the verified research units was 82 %
-  confirmed, 17 % partially (metadata), 1 refuted; the paper and source
-  finders were held to the same evidence standard but their items should be
-  read as *finder-asserted, orchestrator-spot-checked* until the verdict files
-  land.
+- **Source units**: all 74 finder units are complete. The 74 source verifier
+  passes are running; until each lands, source findings are *finder-asserted,
+  orchestrator-spot-checked*, and §4's table says so.
+- **Verification rates**, for calibrating the unverified remainder: research
+  82 % confirmed / 17 % partially / 1 refuted; papers 85 % confirmed / 14 %
+  partially / 1 % refuted (7 of 742), 17 already-handled. "Partially" almost
+  always means the defect is real and the severity or wording needed
+  correcting, not that the defect is absent.
 - The live site returns 403 to automated fetch; deployed content was audited
   through the in-repo bundles, which the finders confirmed match `index.html`
   for every paper checked.

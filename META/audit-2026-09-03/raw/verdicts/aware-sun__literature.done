@@ -1,0 +1,57 @@
+VERIFIER DONE — aware-sun__literature — 14/14 findings verdicted (2026-09-06).
+
+reproduce: 9 confirmed, 5 partially, 0 refuted, 0 cannot_check
+handled:   13 novel, 1 already_handled (L-007's surrogate half, s738)
+fix:       4 fix_ok, 10 fix_needs_change, 0 fix_wrong
+
+Verification method: every quote re-opened at the file; every number recomputed
+in python from first principles (sigma=5.670374419e-8, L_sun=3.828e26,
+k_B=1.380649e-23, AU=1.495978707e11); every external source re-fetched today.
+
+Sources re-fetched and verified 2026-09-06:
+  arXiv:2309.06564 (Wright 2023)      — sole author; anti-nesting abstract verbatim
+  arXiv:2005.00223 (Jia 2020)         — 275 PFLOPS is ATTAINED mixed-half, not peak
+  arXiv:2608.31153 (Garrett 2026)     — Slysh haloes; abstract verbatim as quoted
+  arXiv:2603.17561 (Menichella 2026)  — 462 M_earth median, 68% CI [451,515]
+  arXiv:2603.00203 (McInnes 2026)     — title is AFFIRMATIVE ("can be stable")
+  arXiv:2201.01446 (Guo 2022)         — 17 billion atoms, 11.2 ns/day
+  arXiv:2310.08439 (Chen 2023)        — 52 billion atoms, 31 ps/step/atom
+  doi:10.3847/1538-4357/adccc5        — Lacki 2025, ApJ 985:191, quotes verbatim
+  doi:10.1089/ast.2023.0035           — Scharf & Witkowski, Astrobiology 24(6):613-627
+  doi:10.1088/1538-3873/ae5a02        — Curtis et al., PASP 138:046001 (2026)
+  eukaryotewritesblog.com/how-many-neurons-are-there/ — "3E23 - 1E24" matches paper
+  NOT verified, do not cite until someone does: arXiv:2606.08373 (Lacki 2026)
+
+Three evidence errors in the finder's own reports (substance survives all three):
+  L-001  evidence line numbers 343/487/546 are wrong (correct: 295/422/506/526)
+  L-004  "no occurrence of 'radiator'" is wrong — 1 occurrence, at :507
+  L-013  "grep herculano|casini -> 0 hits" is wrong — 1 each, at :507; this
+         UNDERSTATES the defect and mislocates it
+
+Two findings whose severity I moved:
+  L-007  minor -> nit  (the "silent rounding" half is refuted by :447's own text)
+  L-006  minor -> nit  (unattributed, not unsourceable — an OpenAlex null proves nothing)
+  L-013  minor -> MAJOR (the false claim is in the paper's own V4.0 changelog)
+
+Extension found while verifying (file as its own item):
+  GaiaSimulation.lean:12 still reads "Pitjeva & Pitjev 2018 [belt mass range]" —
+  the exact attribution V4.1 says it withdrew — and its docstring at :542 gives
+  the range as 2.4-3.2e21 kg while the paper gives ~2.0-3.6e21. Two ranges, two
+  surfaces, one still carrying the retracted attribution. L2, docstring only.
+
+Dedup notes for the aggregator:
+  L-004 + L-008 are one defect at two grains — fix together.
+  L-005 supersedes core-lens aware-sun-C-022 (same refs.bib huston2023 + dyson1960).
+  L-014 is an enhancement, not a defect — do not count it as one.
+
+Autonomy corrections: L-013 L1 -> L2 (paper changelog, not just the index);
+  L-008 should split (prose/figure L2, new Lean theorems L3, not gated together);
+  L-001 L1 holds for the strings but the V4.1 changelog note is L2.
+
+Core Principle 5: no proposed fix weakens a statement. Two proposed Lean additions
+would violate other project rules and are rejected in the verdicts: L-002's
+`nested_shell_rate_eq` (tautology of construction) and L-007's 10^7 -> 10^8 literal
+(moves every margin, no defect motivating it). Two proposed Measurements are
+rejected for fabricating precision from sources that state no uncertainty
+(L-009 Garrett "~10^20 W", L-010 Lacki's order-of-magnitude cascade relation) —
+the same restraint objectivity-geometry applied to Touil et al. 2025.

@@ -1,0 +1,83 @@
+validation-as-proof__literature — VERIFIER COMPLETE (2026-09-06)
+
+32 findings verified, 32 verdicts written. No prior verdicts existed for this unit
+(META/audit-2026-09-03/raw/verdicts/ had no validation-as-proof__literature.jsonl).
+
+REPRODUCE: 26 confirmed · 4 partially · 2 refuted · 0 cannot_check
+HANDLED:   29 novel · 3 partially · 0 already_handled
+FIX:       20 fix_ok · 10 fix_needs_change · 2 fix_wrong
+
+REFUTED (2)
+- L-012 (PDG 2026 forward gate): the repo half of the evidence is wrong. PhysProof
+  DOES anchor to PDG 2026 — HiggsTest.lean:359-370 (G_F, "PDG 2025-update / PDG 2026
+  constants-table Table 1.1", digit history ...87/...88/...85) and TopQuarkTest.lean:317
+  ("CITED: PDG 2026 (G_F) / PDG 2024 (m_t)"), landed in commit 0c32b022e, s726,
+  2026-07-23. And a held-out/pre-registration anchor DOES exist: the finder's grep used
+  the non-recursive glob PhysProof/*.lean; recursively,
+  PhysProof/Foundations/Awareness/A4Invariance.lean carries the commitment (tagged
+  pre-registered-test-set, 2 records in .sorry-db). The paper's own sentences
+  ("remains future work", "still open") are accurate, so there is no paper defect —
+  downgraded to an enhancement, and the proposed gate is fix_wrong because it would
+  test constants that already consumed PDG 2026 data.
+- L-015 (ARIA dead link): https://www.aria.org.uk/safeguarded-ai/ returns 307 -> 200
+  (aria.org.uk/opportunity-spaces/trust-everything-everywhere/safeguarded-ai), not 404;
+  and the "unlocatable" quote IS located, verbatim, on the archived 2024 programme page
+  (web.archive.org/web/20240613163624/.../programme-safeguarded-ai/). A DIFFERENT, real
+  defect is underneath: the paper prints a paraphrase inside quotation marks (the
+  "gatekeeper" clause elided, first person switched to third).
+
+FIX_WRONG (2)
+- L-019 (five vs six buckets): md:203 and md:314 are stale, but md:428 names *The
+  In-Verse Elephant*'s classifier, whose Lean object ProofKind
+  (Foundations/Awareness/Core.lean:115) has exactly five constructors and underwrites
+  that paper's published five_to_four_correspondence. Rewriting md:428 to "six" would
+  misdescribe a published taxonomy. Autonomy raised L2 -> L3.
+- L-012 (above).
+
+STRENGTHENED BY THE VERIFIER
+- L-001: git show 499d01728 proves s738 EDITED the very sentence at md:422 (224->227)
+  and left "Eight node-bounds" three clauses later; META records it as "all FIXED".
+- L-002: the recon paragraph was never touched by that commit, though META names the
+  exact defect under an "all FIXED" heading. Verified that the surviving exclusions
+  (Myrheim-Meyer, su(3) dim = 8, Holevo) are still accurate — no *_matches_derived
+  theorem carries those names.
+- L-006: Papers/in-verse-elephant/index.html:400 already prints the CORRECT Lean4Lean
+  title; two live papers cite one arXiv id under different titles.
+- L-007: the "19-year-old" error has a root cause the finder missed — md:344 dates
+  arXiv:2603.08139 as (2025) when it was submitted 9 Mar 2026, and md:572 files it as a
+  "related preprint" of the separate Advanced Science 2025 perspective.
+- L-009: article number 403 confirmed from the paper's own ACM Reference Format line
+  (pdftotext of the author-hosted PDF), not only from Crossref pagination.
+- L-020: SOSP 2009 and TOCS 2014 both fetched and converted; 340 / 1,200 / "every class"
+  / "small defects" / "hundreds of tests" absent from both, and from the seL4 FAQ.
+- L-025: the rewritten Wikipedia article now says quantum-CA digital physics is NOT a
+  local-hidden-variable theory, which bounds md:243's "the literature is decisive".
+- L-030: three other in-repo surfaces (awareness/refs.bib:472,
+  in-verse-elephant/index.html:404, bootstrap/index.html:1008) cite the Zurek volume as
+  pp. 3-28, so the fix is to correct the pages and KEEP the venue, not switch printings
+  as the finder's first branch proposed. META:263-265 dismissed a prior flag on exactly
+  the wrong ground.
+- L-029: verified that Validation/QuantumInfo/BellTest.lean does not exist (the file is
+  ParticlePhysics/BellTest.lean) and that I3322 appears nowhere in the tree; the Lean
+  half of the fix is a separate L3 proposal, not a paper edit.
+
+AUTONOMY CORRECTIONS
+- L-001 (full re-baseline), L-003 (option b), L-019, L-029 (Lean half): L2 -> L3.
+
+TWO PROCESS DEFECTS FOUND IN THE PRIOR AUDIT RECORD (worth their own item)
+- META/papers-accuracy-audit-2026-07-26.md:397-411 marks the validation-as-proof
+  internals section "all FIXED" while two of its findings (L-001 residual site, L-002
+  recon list) are still live in the tree today.
+- The same section states "md<->html drift is nil"; the ten-item Corrections section is
+  in the .md and on NEITHER served surface (L-004).
+
+UNVERIFIABLE FROM THIS ENVIRONMENT (recorded, not scored against the finder)
+- export.arxiv.org API unreachable (0 bytes, two attempts) — VeriBench full text and
+  the "paper was not submitted to ITP 2026" claim could not be checked.
+- floc2026.org / conferences.au.dk/floc2026 do not resolve — ITP 2026 @ FLoC Lisbon
+  unverified.
+- AIAA G-077-1998 is paywalled — only the three definitions are settled, via the NASA
+  GRC NPARC glossary, which attributes them explicitly; the Sec. 4.2 claim is unchecked.
+- WebSearch budget for this session was exhausted (200/200) partway through; all
+  remaining verification used WebFetch, curl, Crossref, the Wikipedia API, pdftotext
+  and the Wayback Machine.

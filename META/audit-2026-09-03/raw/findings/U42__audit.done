@@ -1,0 +1,36 @@
+UNIT 42 — PhysProof/Physics/Classical (5 files, 4051 lines) — AUDIT COMPLETE
+
+Coverage: all five files read in full via sed ranges (no sampling): YangMillsClassical.lean (792),
+Maxwell.lean (601), Lagrangian.lean (915), Noether.lean (794), Hamiltonian.lean (949).
+Neighbours read for context: Foundations/Convention.lean (minkowskiMetric), Algebra/LieGroup/
+CompactSimple.lean (CompactSimpleLieGroup), Targets/MassGapFromOS.lean (yangMillsEuclideanAction).
+
+Mechanical baseline: today's detectors report ZERO entries for PhysProof/Physics/Classical in every
+section (axiom-discharge, conditional-form, degenerate-witness, doc-freshness, exfalso, name-claim-lint,
+name-exists-lint, unused-hyp, vacuous-axioms, warrant-empty). All 19 findings are detector misses.
+
+Unit facts: 0 sorrys, 0 axioms, 0 native_decide, 0 impure declarations in .axiom-closure-census.json
+(entire unit is pure kernel), 28 .sorry-db records all status=done/proof_kind=genuine/provenance=present.
+0 `#check` and 0 `example` in 4051 lines.
+
+Lean probes (agents/U42/, all elaborated against the pinned toolchain):
+  probe2.lean  YMGaugeGroup G => (G abelian) or (centre = bot)  -> SU(n) can never instantiate it
+  probe1.lean  ymgi_no_hAdDeriv: yangMillsAction_gauge_invariant with hAdDeriv deleted, same proof
+  probe3.lean  -(1/2)*integrand(magnetic) = 1 and -(1/2)*integrand(electric) = -1 with negative-definite kappa
+
+Severity: 9 major, 8 minor, 2 enhancement.
+Headline defects: (001) YMGaugeGroup uninhabitable at SU(n) via IsSimpleGroup while its docstring names
+SU(2)/SU(3) as examples; (002) unused + sign-inverted hAdDeriv degenerating gauge invariance to global
+transformations; (004) kernel-refuted "S[A] >= 0" docstring; (005) delta-vs-eta contraction in
+isYangMillsSolution against eta in yangMillsAction; (006) rotation theorem never uses rotation symmetry;
+(007) ActionSymmetry never instantiated so noether_conservation has no witness; (019) 6 kind=def records
+counted as genuine proofs (182 project-wide).
+
+Mathlib/peer check: pinned Mathlib has no convex conjugate / Fenchel-Moreau, no calculus of variations,
+no Maxwell; physlib (PhyslibAlpha) has ClassicalFieldTheory/Local Euler-Lagrange at greater generality
+(d-dimensional fields) but no Noether and no Legendre transform. Legendre/Fenchel-Moreau and the
+du Bois-Reymond lemma are genuinely novel and upstreamable (finding 016).
+
+Most interesting new theorem (finding 017): isYangMillsSolution_iff_isMaxwellSolution — the
+equations-of-motion leg of "Maxwell is U(1) Yang-Mills", ~60-90 LOC, all ingredients already sorry-free
+in the unit; it is exactly the claim the module header currently fabricates as `isU1YangMills`.

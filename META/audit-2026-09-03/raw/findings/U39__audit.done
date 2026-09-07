@@ -1,0 +1,16 @@
+Unit 39 = PhysProof/Interactive/Explore.lean (378 lines), read in full, no sampling.
+The file declares no theorems and no axioms (0 .sorry-db records, 0 axiom-closure-census entries),
+so the audit surface is: the correctness of what the tour ASSERTS about the rest of the library.
+15 findings, 5 major. Zero came from today's mechanical baseline (its one lead for this file was a
+linter false positive, itself now finding 011); all 15 are detector-invisible.
+Verified by Lean probe rather than reading: every #eval's annotated value, every #check'd signature,
+#print axioms on all 8 exhibited theorems, and the xorRule truth table (two kernel-accepted examples).
+Verified against Crossref: all 4 REFERENCES DOIs.
+Mathlib/peer-library subsumption: n/a — the file constructs nothing (two private toy defs, two
+templates); no bridge or upstream candidate. Cross-module coherence: imports all used, layering clean
+(entry point at the top of PhysProof.lean:518), dashboard blockedBy targets exist
+(Validation/Measurement.lean, Validation/Consistency.lean).
+Not defects (checked and cleared): the two Measurement templates (excluded as toy_records by
+detect-measurement-hygiene.py and contained per .empirical-slack-report.json); the two closing
+examples (arithmetic re-verified: [4.1,4.3] subset [3,6], 4.3 < 99); noether_conservation and the
+reversible-computation exhibits (genuine, pure-kernel closures).

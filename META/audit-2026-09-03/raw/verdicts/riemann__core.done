@@ -1,0 +1,6 @@
+riemann__core VERIFIER done — 33/33 findings verdicted.
+reproduce: 30 confirmed, 3 partially (C-028, C-030, C-032), 0 refuted, 0 cannot_check
+handled:   30 novel, 3 already_handled (C-004 RH-01 regression, C-005 RH-02, C-021 RH-04)
+fix:       26 fix_ok, 7 fix_needs_change (C-007, C-021, C-027, C-028, C-029, C-030, C-032 — see reasons)
+Lean probes: scratchpad/agents/rv_riemann_probe.lean (rv_decomposition_iff_re_half typechecks; axiom closures) and rv_riemann_probe2.lean (spectral_theoremB pure kernel).
+Cross-cutting: Papers/README.md says riemann Deploy="not yet", but dashboard/src/index.js:679 serves it live at /riemann from dashboard/src/assets/riemann-paper.js — every paper fix has that second surface.

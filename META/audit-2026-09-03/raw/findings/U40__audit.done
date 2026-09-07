@@ -1,0 +1,52 @@
+Unit 40 — PhysProof/Mathlib (7 files, 2782 lines) — coverage complete.
+
+All 7 files read in full (no sampling): HilbertTensorProduct (254), IteratedTensor (1433),
+MatrixMeasurableSpace (56), PermanentPosSemidef (301), SchurHadamard (211),
+SymMapDescent (400), ULiftInnerProduct (127).
+
+Mathematics: the unit is clean. Zero axioms, zero sorrys, zero native_decide, zero
+True/trivial placeholders. Zero entries in .axiom-closure-census.json "impure" — every
+declaration's closure is exactly {propext, Classical.choice, Quot.sound}. Zero .sorry-db
+records (no orphans). No mechanical-baseline hits. I found no false, vacuous, circular or
+conditional-form statement: the four load-bearing theorems (permanent_nonneg_of_posSemidef,
+elemMap_injective, symMap_descent_injective_addCon, toTensorPower_injective) all do real
+work with genuine premises. The defects are all in the prose layer and in
+generality/duplication.
+
+19 findings. Two major, both narration: (001) HilbertTensorProduct still narrates, five
+times, two open FockSpace sorrys and a "500+-line refactor" that landed in s328-329 — the
+sorrys were deleted and this module is the wrapper the landed code imports; (002)
+SchurHadamard's stated reason for existing ("needed inline so PermanentPosSemidef can
+reduce the permanent bound") is false — PermanentPosSemidef does not import it and nothing
+in the repo consumes any of its six declarations.
+
+Probes (scratchpad/agents/U40/probe{1,3,4,5,6..9,10,11}.lean, run through the flock wrapper):
+established by construction that HilbertSymmetricPower ≡ HilbertExteriorPower by rfl (006);
+that Finset.subtype_mem_eq_attach is NOT defeq as its docstring says (008); that all three
+MatrixMeasurableSpace instances hold without Fintype (009); that the two Fin-d quadratic-form
+theorems are one-liners from their Fintype siblings (010); that the whole SymMapDescent
+descent argument holds over any RCLike scalar, not only ℂ (011); that antiExtLift_injective
+generalises off ℂ for free (018, proved in 12 lines); and that the elemMap linear
+EQUIVALENCE — the InnerProductSpace-on-PiTensorProduct gap the module exists to work around
+— is one session of instance plumbing away (017, the headline recommendation).
+
+Web-verified: Mathlib PR #37297 merged 2026-04-09 into Mathlib/Analysis/Matrix/SchurProduct.lean,
+so the "verbatim backport" claim is accurate but the file's own deletion plan names the wrong
+target module (007), and this is a hard prop-2026-08-02-006 category-(b) item: at the pin bump
+the duplicate root-namespace declarations become "already declared" errors.
+
+Mathlib subsumption: three files are genuinely novel at the pin and are upstream candidates,
+not duplications — permanent-of-PSD nonnegativity (Mathlib's Permanent.lean has no order
+results at all), MeasurableSpace on Matrix, InnerProductSpace on ULift (016). Peer libraries:
+OSforGFF carries only a real, finite-index schur_product_posDef, strictly weaker than the
+backported RCLike version; physlib/gaussian-field/bochner have no overlap with this unit.
+
+Not filed as findings (measured elsewhere, report-only): module-header conformance —
+.module-header-report.json already classifies MatrixMeasurableSpace ABSENT and
+HilbertTensorProduct/SymMapDescent PRESENT_LATE; I folded only the MatrixMeasurableSpace
+half into 019 because it pairs with a factual "two instances" miscount.
+
+One cross-unit finding filed (012), anchored in Axioms/MathLibDebt.lean because the s333
+retirement that invalidated its docstrings lives in this unit: the ledger still calls
+elemMap_injective a "helper axiom" and antiExtLift_injective "the only pure-algebra step
+still unproved in PhysProof". Both are theorems.

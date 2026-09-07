@@ -1,0 +1,34 @@
+Unit 17 — PhysProof/CategoryTheory (1 file, 988 lines) — COMPLETE.
+
+Coverage: PhysProof/CategoryTheory/CechSetCohomology.lean read in full (lines 1-988, no sampling),
+including the @dashboard / NARRATIVE / PLAIN front-matter and the closing inline-regression block.
+Every Prop-valued definition was statement-verified (MemDown, Overlaps, IsCompatible, GluesTo,
+IsGlobalSection, GluingProperty, IsOneCocycle, IsOneCoboundary, H1Nontrivial, IsTwoCocycle,
+IsTwoCoboundary, H2Nontrivial, onFace) and every headline theorem checked for vacuity, circularity,
+conditional form, degenerate models and false statements.
+
+Machine state used: .axiom-closure-census.json (zero impure entries under any CategoryTheory module ->
+the module's "zero axioms" claim is TRUE, verified per-declaration by probe); .sorry-db (zero records,
+correctly — the file has no sorry tokens); mechanical-baseline.txt (its one lead for this file, the
+H0_global_sections_axiom mention at :55, is an allowlisted historical narration and is correct).
+No axiom declarations, no native_decide, no *Holds.placeholder in the unit.
+
+Four Lean probes under scratchpad/agents/U17/ (all run via the flock/lake env lean recipe):
+  probe1 — #print axioms on 7 declarations + IsGlobalSection is provably true for every argument.
+  probe2 — h1_trivial_of_common_point PROVED (the missing sharp negative pole; subsumes h1_trivial_singleton).
+  probe3 — coboundaryOfOne_not_isTwoCocycle PROVED: delta-squared != 0 at degree 2 for the nonabelian
+           Equiv.Perm ProofKind the witnesses actually use, so B2 is not contained in Z2.
+  probe4 — coboundaryOfOne_isTwoCocycle PROVED for [CommGroup]: the abelian case is fine.
+
+Mathlib subsumption checked against the pin (0c154d67103f74be3a0f2c509f72ccbf5be9f2a7, 2026-04-04):
+CategoryTheory/Sites/NonabelianCohomology/H1.lean overlaps the degree-1 layer one-to-one;
+CategoryTheory/Sites/SheafCohomology/Cech.lean covers the abelian complex. Degree-2 nonabelian is novel.
+Peer libraries physlib / OSforGFF / gaussian-field / bochner: no Cech or cocycle content.
+
+10 findings filed (2 major, 6 minor, 2 enhancement). No false theorem was found: everything in the
+module typechecks and every statement is true as written. The two major findings are about a headline
+predicate being narrated as more than it states (H2Nontrivial is not a cohomology non-vanishing claim
+under the nonabelian convention) and a stale honesty note that deflects that worry to the wrong degree.
+
+Handed forward, unresolved: whether H2Nontrivial can hold for a common-point (solid) cover under the
+nonabelian convention. If it can, the tetrahedron witness does not separate hollow from solid at all.

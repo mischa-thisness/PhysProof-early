@@ -1,0 +1,76 @@
+compression-intelligence / literature — VERIFIER pass (2026-09-06)
+
+14 findings verified, 14 verdicts written. 10 confirmed · 3 partially · 1 refuted · 0 already handled.
+
+Method: reopened every location; recomputed every grep; refetched every URL
+(mathnet.ru rm7903 + rm7756, arXiv abs pages for 2404.09937 / 2505.11441 /
+2608.11249 / 2606.25960 / 2607.09632 / 2607.05492 / 2606.11417 / 2503.16743,
+Crossref for the Good 1952 DOI, raw.githubusercontent + GitHub commits API for
+Mathlib master, en.wikipedia Scoring_rule and Betty_Shannon); re-ran pdftotext on
+BCL cond-mat/0108530, Kaplan 2001.08361, Hoffmann 2203.15556, Shannon 1951
+(princeton mirror), Gneiting-Raftery 2007 (UW mirror); ran one scratch Lean probe
+against the repo's pinned toolchain. WebSearch budget was exhausted fleet-wide
+(200/200) for the verifier too — no prior-art search was possible, which is why
+L-014's "first kernel-checked" priority claim is marked unverified.
+
+REFUTED (1)
+- L-004 (Shannon 1951 / "his wife Betty"). The finder grepped only betty|wife.
+  The paper's ACKNOWLEDGMENT (sh51.txt:1160-1162) reads "The writer is indebted to
+  Mrs. Mary E. Shannon and to Dr. B. M. Oliver for help with the experimental work";
+  Betty Shannon was born Mary Elizabeth Moore and married Claude in 1949. The cited
+  source DOES support the sentence. The proposed removal would delete a true,
+  primary-source-backed detail — an s738-class over-correction. fix_wrong.
+
+PARTIALLY (3)
+- L-005: the identification with the classical local-proper-scoring-rule uniqueness
+  is right (and Wikipedia's Scoring rule page, already linked at
+  LossUniqueness.lean:18, states the finite non-binary form), but the finder's
+  credit of McCarthy 1956 / Shuford-Albert-Massengill 1966 to that theorem is a
+  misreading of Gneiting-Raftery: :211-213 and :562-566 credit them with the SAVAGE
+  REPRESENTATION; local⇒log is credited to Bernardo (1979) alone. Severity
+  downgraded major → minor (the paper makes no priority claim; refs.bib already
+  calls Good 1952 "the classical ancestor"); "most treatments" is true read as
+  ML treatments. Do NOT drop §10's "the piece we least expected to capture whole".
+- L-011: SuperARC verified, but the load-bearing BDM/CTM clause is not in the
+  abstract and must be checked in the body before print. Added the missing note
+  that optimal_compressor_unrealizable is permanent-by-design and untouched.
+- L-014: ingredients all check out and I kernel-checked step (4) myself; but the
+  attribution is over-broad, "[3 ≤ Fintype.card α]" is not a valid instance binder,
+  and the "first kernel-checked" claim is unverified and must not reach print.
+
+CONFIRMED, WITH THE SEVERITY OR FIX AMENDED (5 of the 10)
+- L-002 (critical, BCL quote): confirmed verbatim — "pre-baked" absent from BCL
+  (exit 1), present at transcript-part2.md:25 as the video's narration. Fix must
+  also add an Appendix D V2.2 erratum (the project's canonical mechanism) and note
+  that compression-intelligence has NO quotes.json, so verify-paper-quotes.py never
+  covered this quote.
+- L-003 (Kaplan floor): confirmed; "reverses what that paper reports" softened —
+  Kaplan asserts Lmin > 0 EXISTS, it just omits it from every fit and sees no sign
+  of approach. The sharpest half is the refs.bib:255-257 claim-comment.
+- L-006 (n≥3 boundary): confirmed AND raised minor → major, because I found a
+  second defect the finder missed at the same line: §10 (index.html:438) still
+  drops the `c ≤ 0` sign condition that the V2.1 erratum (iii) announced as fixed —
+  git show e3ed76501 shows the fix applied only to §5's box while the same
+  paragraph was edited for an unrelated phrase. §10's "minimized ONLY at the truth"
+  is also stronger than ChordMinAtTruth's plain IsLocalMin (false at c = 0).
+  Kernel-checked the n=2 boundary: brier excess = (q-p)^2 by `ring`; Brier is not
+  c·log+d; both [propext, Classical.choice, Quot.sound].
+- L-008: category corrected new-literature → missed-literature (2505.11441 v5 is
+  2026-03-26, before V2.1); added CompressionIntelligence.lean:368's "compression
+  ratio" (Huang measures BPC) to the surface list.
+- L-012: counts corrected — 27 defined / 16 linked / 6 uncited (the finder's
+  [a-z0-9] regex dropped #ref-solomonoffA); autonomy corrected L1 → L2, since both
+  branches are content changes to a published paper.
+
+CLEAN AS FILED (5): L-001 (Faddeev URL → Kadets, rm7756 is right), L-007 (Mathlib
+Kraft.lean sha 8aca7eba, 2026-08-24, names exact; pin 0c154d67 has KraftMcMillan
+only; master renamed to IsUniquelyDecodable.*), L-009, L-010, L-013 (Crossref
+matches every field).
+
+CROSS-CUTTING NOTE FOR THE FIXER: L-002, L-003, L-005, L-006, L-008, L-011 and
+L-012 all edit Papers/compression-intelligence/index.html. Bundle them into ONE
+V2.2 Appendix D revision-history entry and ONE rebundle of
+dashboard/src/assets/compression-intelligence-paper.js. main.tex needs touching only
+for L-005 (§5 lineage sentence); its forced-log theorem box at :163-166 already
+carries `c ≤ 0` correctly, which is what makes the index.html §10 omission an
+unapplied erratum rather than a shared wording choice.

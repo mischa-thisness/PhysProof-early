@@ -1,0 +1,34 @@
+Unit 37 (PhysProof/Geometry/FiberBundle part 2) — 11 files, 8,785 lines, ALL read in full
+(sed ranges, no sampling). 21 findings: 5 major, 9 minor, 7 enhancement.
+
+Method. Read CLAUDE.md Core Principles + Statement Verification, PROTOCOLS.md 1-60,
+docs/WITNESS-DEPTH.md, AssertNotAxiom.lean/AssertPureKernel.lean implementations, and the
+mechanical baseline lines touching these files. Cross-referenced .sorry-db (8 records for the
+unit; every line number verified live), .axiom-closure-census.json (25 impure declarations,
+all in GaugeTransformation + HorizontalLiftGap; the other 9 modules are pure kernel),
+.refuted-axioms.json, .conditional-form-report.json, .axiom-discharge-report.json,
+.proof-kind-summary.json, .inhabitation-only.json, and scripts/classify-proof-kind.py.
+Ran 9 Lean probes under the required flock; every load-bearing claim is probe-verified or
+recomputed numerically (python3) rather than asserted.
+
+What the detectors missed and this pass found. (a) Eight assert_not_axiom_matching pins in
+two files guard axioms DELETED in s840 -- provably vacuous, and the project's own command
+docstring warns of exactly this rot; probe confirms env.find? returns false. (b) A structure
+FIELD discharged by an axiom that is its own type (GaugeTransformation.inv'.continuous_toFun),
+invisible to detect-axiom-discharge.py, filed 'genuine'. (c) Two headline-named YM
+gauge-invariance theorems proved by rfl over a constantly-zero placeholder action, filed
+'genuine', not in .inhabitation-only.json. (d) A false docstring claim about the flat
+connection (its lift field is identically zero, so it cannot move at velocity v -- probed).
+(e) A classifier ordering bug whose own allowlist_reason asserts the opposite of what the
+pipeline does. (f) The Gribov repair's vacuity risk: opaque Prop with no producer anywhere.
+(g) The unit's ONE genuine unused hypothesis, separated from four baseline false positives.
+
+Not found. No sorry tokens, no native_decide, no import-layering violation, no false theorem
+statement, no jointly-inconsistent axiom pair. HolonomyIdentification, GeneralC1Assembly,
+LocalTriviality, HorizontalVelocity and MatrixHorizontalLift are exemplary work; the last
+carries 60 pure-kernel guards and named non-degeneracy witnesses.
+
+Coverage gaps. Neighbour files read only for context (Connection.lean, Curvature.lean,
+UnitaryBundleLiftStatementAudit.lean, PlanarConnectionC1.lean, BundleHorizontalLift.lean,
+PlaquetteModel/DerivativeExtraction/CubicRateRefuted) -- the same vacuous-guard defect as
+finding 003 exists in BundleHorizontalLift.lean (5 more pins), outside this unit.

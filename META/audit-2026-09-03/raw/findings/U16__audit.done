@@ -1,0 +1,34 @@
+Unit 16 (PhysProof/Bridge, 1 file, 260 lines) — full read, complete.
+
+Coverage: PhysProof/Bridge/QuantumInfoBridge.lean read line 1-260 in full. All five
+declarations audited (PVMFiniteOutcome, InformationMassGap, correlationBound,
+correlationBound_pos, correlationBound_decreasing, uniqueExports). No axioms, no
+sorrys, no native_decide in the unit; pure kernel confirmed against
+.axiom-closure-census.json (absent from the impure map) and by `#print axioms` on
+both theorems. No .sorry-db record exists for the file. The file has zero lines in
+mechanical-baseline.txt, so all 11 findings are detector-invisible.
+
+Headline: the structure named PVMFiniteOutcome is neither a PVM nor a POVM — it
+lacks self-adjointness, and a kernel-checked counterexample (badPVM over
+EuclideanSpace C (Fin 2), probe p5.lean, pure axioms) inhabits it with a
+non-self-adjoint, non-positive "projection". This makes the module's own named
+next step (PVMFiniteOutcome -> QuantumInfo POVM) false as stated. Its isProjection
+field is separately redundant (proved). InformationMassGap carries no
+information-theoretic content while its docstring and dashboard relevance line
+assert a mutual-information/area-law bound; the whole section holds in the
+prefactor = 0 model where the "correlation bound" is identically zero.
+decayRate is dead and unconstrained (can be -999 with gap = 1).
+
+Also: sole PhysProof import unused (whole file recompiles on Mathlib alone);
+uniqueExports is unchecked prose with two entries that no longer resolve as
+written; the docstring's "See ...SpectralMeasure" is wrong for 3 of 4 exports;
+the deployed dashboard node desc still carries the over-claim the s647 audit
+removed from the Lean file; the "first cross-project theorem" narration
+under-claims work landed in s131 in a same-basename module.
+
+Not found / checked clean: both theorems are TRUE as stated and genuinely proved;
+gap_pos is used (needed for the monotonicity); no vacuity in the sense of
+uninstantiable hypotheses (PVMFiniteOutcome H n is inhabited for n >= 1);
+no conditional-form, no axiom-discharge, no exfalso, no unused binder.
+Mathlib survey: no POVM and no finite resolution-of-identity in the pinned
+Mathlib, so the corrected structure plus the redundancy lemma is upstreamable.

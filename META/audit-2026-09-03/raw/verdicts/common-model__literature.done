@@ -1,0 +1,41 @@
+unit: common-model__literature
+verifier pass complete 2026-09-06
+
+findings verdicted: 28 / 28 (ids L-001 .. L-028, all unique)
+  reproduce: 21 confirmed · 5 partially · 2 refuted · 0 cannot_check
+  handled:   26 novel · 2 partially · 0 already_handled
+  fix:       6 fix_ok · 19 fix_needs_change · 3 fix_wrong
+
+This pass (L-022 .. L-028) verified 7; the preceding 21 were already on disk.
+
+L-022 partially/novel/fix_needs_change — Lebiere "You Can't Play 20 Architectures"
+  attribution unsourced; CONFIRMED for index.html:134 + the deployed bundle only.
+  REFUTED for main.tex:88-90 and CommonModelCompiled.lean:30-32, which carry the
+  same point UNATTRIBUTED and are correct. Finder's reword swaps one unsourced
+  claim for another; the right wording is already in main.tex.
+L-023 confirmed/novel/fix_needs_change — Kelly, Kwok & West 2015 is "Memory MODULE",
+  not "Memory Model" (authors' own PDF title page + abstract; Arora et al. 2020
+  ref [14]). FOUR surfaces, two of which the finder missed (deployed bundle,
+  HolographicMemory.lean:111). Finder's secondary constants point refuted.
+L-024 confirmed/partially/fix_needs_change — Sibert/Hake/Stocco bioRxiv 2025 real
+  and uncited; quoted location wrong (CommonModel.lean:74, not index.html §3);
+  autonomy must split L2 citation / L3 Lean; preprint carries no per-task numbers.
+L-025 partially/novel/fix_needs_change — both 2025 arXiv items verbatim-verified
+  and uncited, but the paper makes NO over-claim; Bello & Bringsjord's Problem 1
+  is the corpus's own consciousness objection and the better anchor.
+L-026 confirmed/novel/fix_needs_change — all four Crossref DOIs verified. "On Minds"
+  postdates the paper by 4 weeks (V1.1 item); only "Extrapolatory Illusions"
+  (2026-04-14) is a genuine miss, bearing unassessed. No over-claim to correct.
+L-027 confirmed/partially/fix_needs_change — Stocco et al. 2021 NeuroImage verified
+  via Europe PMC; substantially a DUPLICATE of L-018, merge. Paper not OA and
+  publishes no posteriors, so no Measurement can be written yet; the hub-and-spoke
+  vertex-set premise is unestablished. Keep L3.
+L-028 confirmed/novel/fix_needs_change — misquotation confirmed against a fresh OJS
+  download (md5 b14b3a6e194cf926495949247f16059c): source says "that word", paper
+  prints "that value". FIVE surfaces, not two. HolographicMemory.lean:319-320
+  already has it RIGHT — an in-repo contradiction from commit 3afe01396.
+
+Systemic note surfaced by this pass: scripts/verify-paper-quotes.py
+(META/QUOTE-AUDIT-2026-09-0*.md) gates only the 7 FIRST-PERSON quotations in the
+paper cluster. Quotations from external literature have no gate at all, which is
+why L-028 (and the L-016 West quotation) could not have been caught by any check.

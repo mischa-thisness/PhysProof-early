@@ -1,0 +1,56 @@
+VERIFIER DONE — signed-riesz__core — 19/19 findings verdicted, 2026-09-06
+
+Verdict tallies
+  reproduce: confirmed 17 · partially 2 (C-014, C-017) · refuted 0 · cannot_check 0
+  handled:   novel 16 · partially 3 (C-005, C-006, C-019)
+  fix:       fix_ok 7 · fix_needs_change 12 · fix_wrong 0
+
+Checks actually run (all read-only)
+  - git show at 624d9eac6 / 7bcd7e581 / 38d15810b / 16cf2ec1f / 07c669491 / 499d01728,
+    line-resolved with a python script (a shell `cd ... && git show` loop returned empty
+    under fish; git -C + python is the reliable form).
+  - 4 Lean probes under flock, `lake env lean`, scratchpad/agents/sr_probe{,2,3,4}.lean:
+    unknown-identifier checks, full #check binder lists, #print axioms x3,
+    #synth LocallyCompactSpace, and a concrete Set.Icc instantiation.
+  - python recomputation of reference citation counts and cross-surface string counts
+    (index.html vs dashboard/src/assets/signed-riesz-paper.js).
+  - Mathlib line-number spot checks at rev 0c154d67 (7 declarations, all exact).
+  - .axiom-closure-census.json / .sorry-db / .inhabitation-only.json / .refuted-axioms.json.
+  - 1 WebFetch (Wikipedia RMK). WebSearch budget was already exhausted (200/200) — this
+    capped the external textbook verification for C-009 and C-019 and is flagged in both.
+
+Two finder errors caught
+  - C-014 first half REFUTED: "Right ballpark again." IS verbatim in
+    JOURNAL/session-419.md, hard-wrapped across lines 99-100. A line-based grep cannot
+    see it. Acting on that half would have replaced a correct quote with a wrong one.
+  - C-017 premise REFUTED: mathlib4 does carry v4.30.0 / -rc1 / -rc2 tags
+    (git -C .lake/packages/mathlib tag). The residual defect is under-specification only;
+    severity dropped major->nit.
+
+One new defect found while verifying (not in the finding set)
+  - The same s738 commit 499d01728 that repaired rudin_1991 also introduced one:
+    `-edition = {2nd}` / `+edition = {3rd}` on folland_1999, so refs.bib:67-74 now carries
+    edition=3rd with year=1999 and isbn=0-471-31716-0, both of which are the 2nd edition
+    (no 3rd edition exists). index.html:401 still correctly says "(2nd ed.)", so refs.bib
+    and the served page now disagree and refs.bib is the wrong one. Folded into the
+    C-005 corrected_finding.
+
+Autonomy corrections issued
+  - C-003 L2 -> split (prose L2 + assert_pure_kernel Lean line L3, proposal only)
+  - C-009 L2 -> split (prose L2 + signed_riesz_representation_regular L3, proposal only)
+  - C-010 -> prose only; the "drop the variable in Lean" alternative is L3 and unnecessary
+  - C-016 L1 -> L3 (restates the honest-count taxonomy on a published page)
+  - C-017 -> paper edit L1; the SignedRiesz.lean:81 docstring twin is a separate L3
+  - C-001/C-002/C-012 -> L1 for a bare renumber, L2 if the citation style changes
+  - C-019(b) Hahn -> do not execute; prior audit's parked needs-confirmation item and
+    web budget exhausted
+
+Cross-surface note for every accepted fix
+  dashboard/src/assets/signed-riesz-paper.js is auto-generated
+  (scripts/bundle-signed-riesz-paper.js, "Bundled from source mtime 2026-07-26T20:16:53Z")
+  and mirrors index.html string-for-string on every defect checked. Re-run the bundler;
+  do not hand-edit. draft.tex, main.tex, CHAPTER-PLAN.md and Papers/README.md:47,65
+  carry subsets of the same text.
+
+Core Principle 5: no proposed fix weakens a Lean statement. C-008's fix moves work from
+"upstream consumed" to in-house — a strengthening, and the honest direction.

@@ -1,0 +1,54 @@
+UNIT 20 — PhysProof/Foundations (6 files, 2052 lines) — COVERAGE NOTES
+
+All six files read in full (sed ranges, no sampling): CellularAutomata.lean (294),
+Convention.lean (250), PhysicalConstants.lean (218), ReversibleComputation.lean (356),
+TrianglePattern.lean (411), Units.lean (523).
+
+32 findings: 1 critical, 9 major, 19 minor, 3 enhancement.
+
+MACHINE STATE CHECKED
+- .axiom-closure-census.json: none of the six modules appear in "impure" -> all pure kernel.
+  Confirmed independently by #print axioms probes.
+- .sorry-db: exactly 2 records for the unit. bennett_reversibility (done/genuine — MISCLASSIFIED,
+  finding 001) and an orphan for triangleFamily_isomorphic_via_role_unconditional
+  (done/stale/vanished — finding 018). No open sorrys, no sorry tokens in any proof body.
+- .inhabitation-only.json: 7 entries, none from this unit; bennett_reversibility belongs there.
+- .refuted-axioms.json: neither refuted axiom reaches this unit.
+- mechanical-baseline.txt: ZERO detector hits for any file in this unit. Every finding here is
+  one the detector suite does not see.
+- No axioms, no native_decide, no *Holds.placeholder in the unit.
+
+PROBES (scratchpad/agents/U20/p1..p6.lean, run via flock + lake env lean)
+- p3: Lean's own "Possibly looping simp theorem" diagnostic + maxRecDepth failure -> finding 013.
+- p5: NaturalUnits/PlanckUnits trivially inhabited by rfl; Quantity.ofReal re-tags any dimension
+  -> findings 019, 022. #print NaturalUnits shows 2 fields, no kB -> finding 020.
+- p4: leviCivita4 normalization and repeat-zero PROVED -> finding 007 fix is real.
+- p6: lorentzInner = Jacobson.minkowskiMetric.toFun PROVED in 4 lines -> finding 029.
+- p2: HEq.trans generalization of triangleFamily_sameRole_commonRole_heq -> finding 014.
+
+WEB
+- arXiv:2509.13142 fetched: "Formalizing dimensional analysis using the Lean theorem prover",
+  Bobbin/Jones/Velkey/Josephson, 2025-09-16 — NOT "Novak & Escardio 2023" -> finding 024.
+
+PEER / MATHLIB
+- Mathlib (pinned): no cellular automata, no Fredkin/Toffoli, no Minkowski metric
+  (only Minkowski functional/inequality). Has LieAlgebra.Orthogonal.indefiniteDiagonal.
+- PhysLean: minkowskiMatrix with OPPOSITE signature diag(1,-1,-1,-1) plus a 15-file Units
+  subsystem -> finding 025.
+
+HIGHEST-VALUE ITEMS
+- 021 (critical): Units.lean's header + NARRATIVE still assert the compile-time guarantee that
+  s739 explicitly disavowed in the sibling file, and the phantom-enforcement detector files them
+  in its CORROBORATED (INFO) tier because Quantity is now a structure — a rigid backing type does
+  not make an arbitrary enforcement claim true.
+- 001, 019, 013, 014, 026, 024: misclassified honest-count bucket; a class that can never fail;
+  a reproducible simp loop; a content-free "honesty correction"; the enforcement mechanism with
+  zero consumers; a mis-attributed citation cited uncaveated in a file that flags it as unverified.
+
+NOT COVERED / LIMITS
+- Downstream consumers were read only for context (PoincareGroup, CPTTheorem, HaagKastler,
+  JacobsonDerivation, DigitalPhysicsBootstrap, BekensteinBousso). Two defects noticed there and
+  reported as context inside findings 015 and 020 belong to other units:
+  ImpossibilityTriangle.lean:95 (same stale Triangle.lean path) and
+  DigitalPhysicsBootstrap.lean:458 (attributes a kB=1 field NaturalUnits does not have).
+- The Buckingham Pi proposal (030) is scoped from Mathlib API names, not prototyped in a probe.
