@@ -11,9 +11,9 @@ Live at **https://physproof.thisness.us/**
 
 | Route | Nav button | Description |
 |-------|-----------|-------------|
-| `/` | **Graph** | Interactive dependency graph of ~360 nodes across phases 0-11 (live count = `.sorry-db` nodes + curated fallbacks). Click to inspect. Top of view carries the **Living Lighthouse** rotating hero card (today's proof / open question / honest count today / session trajectory; auto-rotates 30 s). |
+| `/` | **Graph** | Interactive dependency graph of every `.sorry-db` node across phases 0-11 (431 as of 2026-09-07; the figure moves with the tree, so read it from `.sorry-db` rather than from this table -- the "~360" printed here until the 2026-09-07 audit had been stale by ~70 nodes). Click to inspect. Top of view carries the **Living Lighthouse** rotating hero card (today's proof / open question / honest count today / session trajectory; auto-rotates 30 s). |
 | `/live` | **Live** | Real-time session activity feed with event filtering. |
-| `/sorrys` | **Sorrys** (More menu + bottom-tab) | **Wall of Open Sorrys** (audit follow-up F2). Masonry card grid of every open/stuck sorry with priority/cascade/triage badges. Filter by pillar, difficulty, status. Includes a **Good-First-Sorrys lane** (filter chip): trivial/easy + sketch ≥ 30% + not poisoned + not vacuous. Click navigates to graph and opens the detail panel. |
+| `/sorrys` | **Sorrys** (More menu + bottom-tab) | **Wall of Open Sorrys** (audit follow-up F2). Masonry card grid of every open/stuck sorry with priority/cascade/triage badges. Filter by pillar, difficulty, status. Includes a **Good-First-Sorrys lane** (filter chip): trivial/easy + not poisoned + not vacuous, **excluding** any sorry whose sketch is below 30% complete. A sketch is not *required* -- with `.sketch-db.json` empty (as it has been since ~s251) every trivial/easy, non-poisoned, non-vacuous open sorry qualifies. Before 2026-09-07 the exclusion could not fire at all: the view read `sk.completion`/`sk.proved`/`sk.steps` while the generator emits `progress`/`proved_steps`/`total_steps`. Click navigates to graph and opens the detail panel. |
 | `/glossary` | (More menu) | Deep-linkable glossary page (mirrors `docs/DASHBOARD-GLOSSARY.md`); Cmd-K searchable. |
 | `/atlas` | **Proof Atlas** (More menu / Cmd-K / Graph controls) | **Proof Atlas (s851).** Standalone GPU (WebGL2) page — every module *and every declaration* of the Lean source on one polar map: radius = dependency depth above the Mathlib bedrock, angle = curated continent, colour = honest-count status / trust level, size = fan-in, edges = the compiler's own `.ilean` reference index. Three semantic-zoom bands, inspect panel per declaration, ancestry pulse, session time-lapse. Not an SPA view — its own shell + script (`dashboard/src/atlas/`), see the **Proof Atlas** section below. |
 | `/awareness` | **Awareness** (More menu) | The Participatory Proof paper (April 2026). |
@@ -22,10 +22,9 @@ Live at **https://physproof.thisness.us/**
 | `/lessons` | (More menu) | **Lessons Learned (F10).** Insights extracted from the cognitive event stream — `discovery` / `pivot` / `calibration` / `counterexample` / `pattern` / `insight` events. Filterable, deduplicated. |
 | `/honest-history` | (More menu) | **Honest-Count Trajectory (F6).** SVG line chart of cumulative proved over sessions, annotated at known framework inflection points (s247 / s273 / s308 / s392), plus today's bucket composition as a stacked bar. |
 | `/axiom-simulator` | (More menu) | **Axiom-Discharge Simulator (F7).** Pick any axiom from a sortable list; right pane shows trust level (L0–L5), retirement plan, justification, and projected unlocks. Strategic-triage tool. |
-| `/text` (or `/text.txt`) | — | **Plain-text mode (F15).** Stats + last 25 events as accessible plain text. Low-bandwidth + screen-reader friendly. `Cache-Control: public, max-age=15`. |
 | `/feed.xml`, `/atom.xml`, `/heartbeats.xml` | (More menu / URL) | RSS / Atom / heartbeats feeds of recent events. |
 
-Legacy `/paradigm` and `/learn` 301-redirect to `/` (client render functions removed s156, routes retired s579).
+Legacy `/paradigm` and `/learn` are **gone**, not redirected: the worker has no handler for either and both answer `404`. The plain-text mode `/text` / `/text.txt` (F15) was removed in the same s581-583 commit (`b1b89df61`, which deleted 205 lines from `dashboard/src/index.js`) and also answers `404`. This table listed all three as live until the 2026-09-07 dashboard audit checked them against the running worker.
 
 Curated critical-path (milestone storyline) edges render in the `--edge-critical` lavender/purple; the **blue/cyan** edges belong to the Imports overlay (the real Lean import DAG). Nodes with `status:"planned"` render with dashed borders.
 
@@ -80,7 +79,7 @@ Top bar shows project-wide metrics (hover for explanations):
 
 `proved/total + progress | unblocked | stuck | validated | N% empirical | energy/proof | proof entropy | sessions | burndown sparkline | intelligence links`
 
-Empirical coverage reads from paradigm data (loaded lazily from `/api/paradigm`).
+Empirical coverage reads from `intelligence.experiment_benchmark` (via `/api/intelligence`). The former `/api/paradigm` endpoint and its `.paradigm-data.json` store no longer exist — the route answers `404`, the file is absent from the repo, and no client code references either.
 
 **Empirical + derived pills (s724 redesign).** Both pills carry inline micro-viz
 and open hand-built report modals (no longer `renderMetricReport` specs):
@@ -262,12 +261,12 @@ Clicking a graph node opens a detail panel with these sections (all have hover h
 | **Warning badges** | Statement broken, axiom candidate, tags (statement-bug, mathlib-blocker) | `.sorry-db` |
 | **Confidence card** (s438) | Numeric score (1–100) with colored bar (red ≤40, amber 41–74, green ≥75), 1-line summary, collapsible `<details>` section with all 8 axes (honest_count / open_sorrys / axioms / integrity / contagion / realism / witness_depth / documentation) plus per-file justification text. Generated by 8 parallel rater agents. | `.file-confidence.json` (intel.file_confidence.files[path]) |
 | **Conditional form** | Tautological/conditional-form theorems inflating done count with per-theorem reasons | `.conditional-form-report.json` |
-| **Priority score card** | Composite score/100 with stacked component bar (base, frontier, cascade, sketch, triage, poison). Frontier star badge. "Unblocks N downstream" cascade count | `.priority-ranking.json` |
+| **Priority score card** | Composite score (an open-ended sum, **not** normalised or clamped to 100 -- the heatmap assumes roughly -50..150) with stacked component bar (base, frontier, cascade, sketch, triage, poison). Frontier star badge. "Unblocks N downstream" cascade count | `.priority-ranking.json` |
 | **Missing typeclasses** | Concrete Mathlib blockers when present | `.sorry-db` |
 | **Kolmogorov density** | Information-theoretic complexity (bytes/decl after gzip) | `universeMetrics` |
 | **Physics signature** | Collapsed `R=3 . B=1.2K . T=0.4 . e=2.1x . H=4.8` row — click to expand full Darwinian/Bekenstein/Temperature/Centrality/Entropy detail | `universeMetrics` |
 | **Integrity** | Proof integrity %, axiom health %, tainted warnings | `.audit-db` |
-| **Upstream contagion** | Sorry'd definitions in the dependency chain that poison this node (BFS trace) | `paradigmData` |
+| **Upstream contagion** | Upstream **open theorem sorrys** reached through `.sorry-db` `blockedBy` edges. Despite the name it reads neither `.contagion-db` nor the (nonexistent) `paradigmData`, and does not trace sorry'd *definitions*. Corrected 2026-09-07. | `.sorry-db` `blockedBy` |
 | **Audit findings** | integrity issues for this file | `.audit-db` |
 | **Dependencies** | Blocked-by / unblocks with click-to-navigate | `.sorry-db` nodes |
 | **Open sorrys** | Per-sorry: kind badge, **triage verdict badge**, **attempt count**, **sketch % badge**, sketch progress bar (X/Y steps, N gaps), attempt timeline (S179 X -> S180 X -> S194 V), reference citation, missing typeclasses, goal state | `.sorry-db` + `.triage-report.json` + `.sketch-db.json` + `.priority-ranking.json` |
@@ -307,9 +306,9 @@ Reference deduplication merges `@dashboard ref:`, `/- REFERENCES -/` blocks, and
     - **Layer 1.5:** Inline JS syntax gate — renders HTML, extracts `<script>`, runs through V8 parser. Catches esbuild minification bugs.
     - **Layer 2:** Worker startup test — wrangler dev serves valid HTML
 - **Data sync**: `push-dashboard.sh` syncs to Cloudflare KV:
-  - `.sorry-db` (sorry registry), `.audit-db` (integrity), `.contagion-db` (poison graph)
+  - `.sorry-db` (sorry registry), `.audit-db` (integrity)
   - `.references-db` (ephemeral — parsed from Lean source, includes narratives)
-  - `.paradigm-data.json` (trust/validation/coverage metrics)
+  - **Not synced, despite long-standing claims here:** `.contagion-db` and `.paradigm-data.json`. `push-dashboard.sh` contains no read of either (`grep -n 'contagion-db\|paradigm' scripts/push-dashboard.sh` is empty); the contagion surface the dashboard actually renders is `intelligence.contagion_heatmap`, and `.paradigm-data.json` does not exist. Corrected 2026-09-07.
   - **Intelligence data** (7 analysis stores, ~150KB, served via `/api/intelligence`):
     - `.priority-ranking.json` — composite target scores with component breakdown
     - `.triage-report.json` — 6-dimension sorry triage (vacuity, circularity, contagion, fatigue, false patterns, types)
@@ -613,7 +612,6 @@ Key endpoints in `dashboard/src/api/routes.js`:
 | `/api/event` | POST | Live feed event from `emit.sh` |
 | `/api/events` | GET | Recent live feed events |
 | `/api/references` | GET | Parsed references from `.references-db` (includes narratives) |
-| `/api/paradigm` | GET | Trust pyramid, validation, coverage data |
 | `/api/sessions` | GET | Session journal list |
 | `/api/session` | POST | Push session journal |
 | `/api/history` | GET | Sorry count history over time |

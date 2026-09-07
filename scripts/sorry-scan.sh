@@ -200,6 +200,34 @@ def _strip_block_comments(src: str) -> str:
     return ''.join(out)
 
 
+# Node axiom_count regex. Must accept the modifier prefixes and leading
+# indentation that real declarations carry: the original `^axiom\s+` counted
+# only column-0 `axiom`, so every `private axiom` was invisible and 11 dashboard
+# nodes shipped axiom_count=0 for files carrying 1-16 axioms (worst:
+# ScalarField.lean, 16 `private axiom freeScalarField_*`). The node-inspect
+# panel reads this field to choose between "proved" and "N axioms", so an
+# undercount renders an axiom-carrying module as clean. Same shape as AXIOM_RE
+# below, which is defined after this loop runs and so cannot be reused here.
+_NODE_AXIOM_RE = re.compile(
+    r'^\s*(?:(?:private|protected|noncomputable|scoped|local)\s+)*axiom\s+',
+    re.MULTILINE)
+
+# `axiom <name>` also occurs at line-start INSIDE Lean string literals — e.g.
+# the linter's own `m!"... silent \<newline> axiom contagion ..."` message,
+# which wraps across lines via a trailing backslash. Those are prose, not
+# declarations, so drop string spans before counting. The class deliberately
+# admits newlines: a Lean string may span lines, and a single-line-only pattern
+# leaves exactly the wrapped case (the one that actually bites) unstripped.
+# re.S matters: without it the escape branch `\\.` cannot match a backslash
+# followed by a newline, which is exactly how Lean continues a wrapped string —
+# the one shape this strip exists to catch.
+_STRING_LITERAL_RE = re.compile(r'"(?:[^"\\]|\\.)*"', re.S)
+
+
+def _strip_string_literals(src: str) -> str:
+    return _STRING_LITERAL_RE.sub('""', src)
+
+
 for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=True)):
     with open(filepath) as f:
         lines = f.readlines()
@@ -214,7 +242,7 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
     all_nodes.extend(file_nodes)
 
     # Count axiom declarations in this file
-    axiom_count = len(re.findall(r'^axiom\s+', scan_content, re.MULTILINE))
+    axiom_count = len(_NODE_AXIOM_RE.findall(_strip_string_literals(scan_content)))
     for fn in file_nodes:
         fn['axiom_count'] = axiom_count
 

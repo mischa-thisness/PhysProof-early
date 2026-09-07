@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-05T21:08:49.728866+00:00",
+  "generated": "2026-09-07T20:15:43.125739+00:00",
   "detectors": [
     {
       "key": "dimensional-homogeneity",
@@ -9,19 +9,19 @@
       "family": "physics",
       "asks": "Are units homogeneous, and do Measurement tags match reality?",
       "present": true,
-      "generated": "2026-07-30T01:56:28.390053+00:00",
+      "generated": "2026-09-01T05:51:31.751467+00:00",
       "counts": {
         "critical": 0,
         "high": 16,
-        "medium": 36,
+        "medium": 37,
         "low": 0,
-        "informational": 59
+        "informational": 64
       },
-      "total": 111,
+      "total": 117,
       "actionable": 16,
       "scope": {
         "metric": "files_scanned",
-        "value": 348
+        "value": 421
       },
       "scale": "severity",
       "native": null
@@ -34,16 +34,16 @@
       "family": "physics",
       "asks": "Is the experimental data metrologically coherent?",
       "present": true,
-      "generated": "2026-07-30T01:56:39.438688+00:00",
+      "generated": "2026-09-01T18:24:33.207992+00:00",
       "counts": {
-        "critical": 2,
+        "critical": 0,
         "high": 5,
         "medium": 0,
-        "low": 21,
-        "informational": 23
+        "low": 22,
+        "informational": 24
       },
       "total": 51,
-      "actionable": 7,
+      "actionable": 5,
       "scope": null,
       "scale": "severity",
       "native": null
@@ -56,7 +56,7 @@
       "family": "physics",
       "asks": "How many decades of room did this test have before it failed?",
       "present": true,
-      "generated": "2026-07-30T01:22:08.981236+00:00",
+      "generated": "2026-08-30T20:57:19.013963+00:00",
       "counts": {
         "critical": 0,
         "high": 0,
@@ -68,23 +68,23 @@
       "actionable": 0,
       "scope": {
         "metric": "files_scanned",
-        "value": 342
+        "value": 405
       },
       "scale": "native",
       "native": {
         "count": 42,
         "terms": {
-          "DISCRIMINATING": 120,
-          "WEAK": 68,
-          "NON_DISCRIMINATING": 17,
+          "DISCRIMINATING": 136,
+          "WEAK": 71,
+          "NON_DISCRIMINATING": 18,
           "UNFALSIFIABLE_BY_WIDTH": 2,
           "SELF_BANDED_TAUTOLOGY": 23,
-          "UNDEFINED_ZERO_WIDTH": 30,
-          "NEGATED_CLAIM": 62,
-          "HYPOTHESIS_POSITION": 22
+          "UNDEFINED_ZERO_WIDTH": 32,
+          "NEGATED_CLAIM": 67,
+          "HYPOTHESIS_POSITION": 27
         },
-        "median_approach_margin_decades": 0.7597,
-        "scored_claims": 207,
+        "median_approach_margin_decades": 0.6648,
+        "scored_claims": 227,
         "note": "findings = claims flagged on the discrimination spectrum; see `profile` for the DISCRIMINATING/WEAK/NON_DISCRIMINATING split"
       }
     },
@@ -96,19 +96,19 @@
       "family": "physics",
       "asks": "Could any experimental outcome trigger this falsifier?",
       "present": true,
-      "generated": "2026-07-30T01:57:46.197084+00:00",
+      "generated": "2026-09-01T18:24:36.524224+00:00",
       "counts": {
         "critical": 0,
         "high": 2,
         "medium": 14,
         "low": 1,
-        "informational": 27
+        "informational": 32
       },
-      "total": 44,
+      "total": 49,
       "actionable": 2,
       "scope": {
         "metric": "files_scanned",
-        "value": 348
+        "value": 421
       },
       "scale": "severity",
       "native": null
@@ -121,19 +121,19 @@
       "family": "honesty",
       "asks": "Was the correspondence proved, or stipulated and read back?",
       "present": true,
-      "generated": "2026-08-05T20:56:33.568255+00:00",
+      "generated": "2026-09-01T05:51:32.071613+00:00",
       "counts": {
         "critical": 0,
-        "high": 1,
-        "medium": 10,
-        "low": 52,
-        "informational": 143
+        "high": 0,
+        "medium": 11,
+        "low": 59,
+        "informational": 158
       },
-      "total": 206,
-      "actionable": 1,
+      "total": 228,
+      "actionable": 0,
       "scope": {
         "metric": "files_scanned",
-        "value": 362
+        "value": 421
       },
       "scale": "severity",
       "native": null
@@ -146,19 +146,19 @@
       "family": "honesty",
       "asks": "Machine-checked, or kernel-checked?",
       "present": true,
-      "generated": "2026-08-02T15:53:37.742585+00:00",
+      "generated": "2026-09-01T05:51:38.915110+00:00",
       "counts": {
         "critical": 0,
-        "high": 90,
-        "medium": 9,
+        "high": 1,
+        "medium": 34,
         "low": 4,
         "informational": 0
       },
-      "total": 103,
-      "actionable": 90,
+      "total": 39,
+      "actionable": 1,
       "scope": {
         "metric": "files_scanned",
-        "value": 357
+        "value": 421
       },
       "scale": "severity",
       "native": null
@@ -254,17 +254,17 @@
   "detector_count": 9,
   "reports_present": 9,
   "by_severity": {
-    "critical": 2,
-    "high": 125,
-    "medium": 121,
-    "low": 89,
-    "informational": 267
+    "critical": 0,
+    "high": 35,
+    "medium": 148,
+    "low": 97,
+    "informational": 293
   },
-  "total_findings": 604,
-  "actionable": 127,
+  "total_findings": 573,
+  "actionable": 35,
   "families": {
-    "physics": 25,
-    "honesty": 102
+    "physics": 23,
+    "honesty": 12
   },
   "selftests": {},
   "selftests_passed": null,
@@ -273,5 +273,19 @@
     "empirical-slack",
     "conjunct-independence"
   ],
+  "inputs": {
+    "oldest_generated": "2026-07-30T01:22:20.023355+00:00",
+    "newest_generated": "2026-09-01T18:24:36.524224+00:00",
+    "files_scanned_min": 342,
+    "files_scanned_max": 421,
+    "live_lean_files": 421,
+    "stale_detectors": [
+      "conjunct-independence",
+      "empirical-slack",
+      "orphan-premise",
+      "phantom-enforcement"
+    ],
+    "note": "`generated` on this file is when the nine reports were ADDED UP, not when they were produced. Read `oldest_generated` and `stale_detectors` before quoting the headline: nothing in the session lifecycle re-runs the detectors themselves (`make rigor` does)."
+  },
   "caveat": "total_findings sums heterogeneous detectors and is not a quality score; `actionable` (critical + high) is the number to read. See docs/RIGOR-DETECTORS.md."
 }

@@ -294,8 +294,8 @@ Build not verified at session end (.lean files changed after the last verified c
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 33 (= open + permanent)
-- Done: 657 — 557 genuine · 79 axiom-discharged · 21 specified (conditional-form)
-- Done (historical): 819 — 142 excluded as stale: 115 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-06-16)
+- Done: 656 — 557 genuine · 78 axiom-discharged · 21 specified (conditional-form)
+- Done (historical): 819 — 144 excluded as stale: 117 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-09-07)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 7
 - Blocked: 0

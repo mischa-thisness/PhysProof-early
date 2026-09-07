@@ -205,6 +205,55 @@ def read_detector(key, label, script, report, family, asks):
     return row
 
 
+def _input_freshness(rows):
+    """Summarise how old this aggregate's INPUTS are.
+
+    The aggregate re-reads nine detector dotfiles; it never re-runs the
+    detectors. So `generated` on this file says only when the addition was
+    performed, and a freshly-stamped aggregate can be a sum of months-old
+    reports — the exact freshness illusion the 2026-09-07 dashboard audit was
+    chasing elsewhere. Each row already carries its own `generated` and its
+    `scope.files_scanned`; this rolls them up so a consumer can see the age
+    without walking the rows, and so a stale input is visible on the pill's own
+    payload rather than only to someone who goes looking.
+
+    `files_scanned_min` against the live tree is the second tell: a detector
+    that last ran over 342 files has never seen the 79 added since.
+    """
+    stamps = [r.get("generated") for r in rows if r.get("generated")]
+    scanned = [
+        r["scope"]["value"]
+        for r in rows
+        if isinstance(r.get("scope"), dict)
+        and r["scope"].get("metric") == "files_scanned"
+        and isinstance(r["scope"].get("value"), int)
+    ]
+    live_files = 0
+    lean_root = os.path.join(PROJECT_DIR, "PhysProof")
+    for _dirpath, _dirnames, filenames in os.walk(lean_root):
+        live_files += sum(1 for f in filenames if f.endswith(".lean"))
+    return {
+        "oldest_generated": min(stamps) if stamps else None,
+        "newest_generated": max(stamps) if stamps else None,
+        "files_scanned_min": min(scanned) if scanned else None,
+        "files_scanned_max": max(scanned) if scanned else None,
+        "live_lean_files": live_files,
+        "stale_detectors": sorted(
+            r["key"]
+            for r in rows
+            if isinstance(r.get("scope"), dict)
+            and r["scope"].get("metric") == "files_scanned"
+            and isinstance(r["scope"].get("value"), int)
+            and r["scope"]["value"] < live_files
+        ),
+        "note": ("`generated` on this file is when the nine reports were "
+                 "ADDED UP, not when they were produced. Read "
+                 "`oldest_generated` and `stale_detectors` before quoting the "
+                 "headline: nothing in the session lifecycle re-runs the "
+                 "detectors themselves (`make rigor` does)."),
+    }
+
+
 def run_selftests():
     results = {}
     for key, _lbl, script, _rep, _fam, _asks in DETECTORS:
@@ -232,6 +281,7 @@ def main():
     selftests = run_selftests() if args.check_selftests else {}
 
     totals = {s: sum(r["counts"][s] for r in rows) for s in SEVERITIES}
+
     report = {
         "generated": datetime.now(timezone.utc).isoformat(),
         "detectors": rows,
@@ -248,6 +298,7 @@ def main():
         "selftests_passed": sum(1 for v in selftests.values() if v) if selftests else None,
         "selftests_total": len(selftests) if selftests else None,
         "native_scale_detectors": [r["key"] for r in rows if r["scale"] == "native"],
+        "inputs": _input_freshness(rows),
         "caveat": ("total_findings sums heterogeneous detectors and is not a "
                    "quality score; `actionable` (critical + high) is the "
                    "number to read. See docs/RIGOR-DETECTORS.md."),

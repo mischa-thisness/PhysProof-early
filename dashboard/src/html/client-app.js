@@ -17108,6 +17108,23 @@ function renderSorrysView() {
   var pillarFilter = (window._sorryFilter && window._sorryFilter.pillar) || 'all';
   var diffFilter = (window._sorryFilter && window._sorryFilter.diff) || 'all';
   var qFilter = (window._sorryFilter && window._sorryFilter.q) || '';
+  // Sketch completion as a 0-100 integer, or null when the record carries no
+  // usable progress. extract-sketches.py emits progress (0-1), proved_steps,
+  // gap_steps, total_steps and target -- it has never emitted completion,
+  // proved or steps, which is what this view used to read. The effect was
+  // silent: every sketch percentage rendered 0 and the Good-First lane's
+  // "below 30% is not a good first sorry" exclusion could never fire, because
+  // the fields tested were always undefined. Found in the 2026-09-07 dashboard
+  // audit. The legacy names stay in the fallback chain so an older cached
+  // payload still reads correctly.
+  function _sketchPct(sk) {
+    if (!sk) return null;
+    if (typeof sk.progress === 'number') return Math.round(sk.progress * 100);
+    if (typeof sk.proved_steps === 'number' && sk.total_steps) return Math.round(100 * sk.proved_steps / sk.total_steps);
+    if (typeof sk.completion === 'number') return sk.completion;
+    if (typeof sk.proved === 'number' && sk.steps) return Math.round(100 * sk.proved / sk.steps);
+    return null;
+  }
   function isGoodFirst(s) {
     var d = (s.difficulty || '').toLowerCase();
     if (d !== 'trivial' && d !== 'easy') return false;
@@ -17115,7 +17132,7 @@ function renderSorrysView() {
     if (t.verdict && /LIKELY_FALSE|POISONED|SUSPICIOUS/i.test(t.verdict)) return false;
     if ((s.tags || []).some(function(x) { return /vacuous|conditional-form|honest-open-gap|permanent-by-design/.test(x); })) return false;
     var sk = _sorryJoin(sketch, s.name);
-    if (sk && typeof sk.completion === 'number' && sk.completion < 30) return false;
+    if (sk && _sketchPct(sk) !== null && _sketchPct(sk) < 30) return false;
     return true;
   }
   var enriched = open.map(function(s) {
@@ -17129,7 +17146,7 @@ function renderSorrysView() {
       // sorry_db calls the downstream list "blocks" (there is no "unblocks").
       cascade: p.cascade || ((s.blocks || []).length),
       verdict: t.verdict || '',
-      sketchPct: typeof sk.completion === 'number' ? sk.completion : (sk.proved && sk.steps ? Math.round(100 * sk.proved / sk.steps) : 0),
+      sketchPct: _sketchPct(sk) || 0,
       attempts: (s.attempt_history || []).length,
       goodFirst: isGoodFirst(s)
     };

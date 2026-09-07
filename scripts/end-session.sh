@@ -389,6 +389,21 @@ python3 scripts/axiom-dependency-matrix.py > /dev/null 2>&1 && echo "    Axiom m
 python3 scripts/extract-experiment-benchmark.py > /dev/null 2>&1 && echo "    Benchmark: updated data/experiment-benchmark.json" || echo "    (benchmark unavailable)"
 python3 scripts/pillar-progress.py > /dev/null 2>&1 && echo "    Pillars: refreshed .pillar-progress.json" || echo "    (pillar-progress unavailable)"
 python3 scripts/extract-literature.py --quiet 2>/dev/null && echo "    Literature: refreshed .literature-index.json" || echo "    (literature index unavailable)"
+# Module import DAG — feeds the graph view's Imports overlay via
+# intelligence.module_graph. Previously wired ONLY into superend-session.sh, so
+# an ordinary close-out never refreshed it: by 2026-09-01 the shipped graph
+# covered 387 modules against 421 live .lean files and the overlay was silently
+# missing 34 modules (`make graph-audit` had been warning about it). The walk is
+# a pure text pass over PhysProof/**/*.lean with no build dependency and runs in
+# ~0.05 s, so there is no reason for it to live only on the slow path.
+python3 scripts/export-module-import-graph.py > /dev/null 2>&1 && echo "    Module graph: refreshed .module-import-graph.json" || echo "    (module graph unavailable)"
+# Rigor-suite aggregate — feeds the header's `rigor` pill (actionable / 9
+# detectors). It only re-reads the nine detectors' existing report dotfiles and
+# costs ~0.04 s, but nothing in the lifecycle ran it: by 2026-09-07 the shipped
+# aggregate was dated 2026-08-05 and the public pill read "127 actionable, 2
+# critical" against a true 35 and 0. Aggregating after the detectors above have
+# refreshed keeps the pill honest.
+python3 scripts/rigor-summary.py > /dev/null 2>&1 && echo "    Rigor suite: refreshed .rigor-suite.json" || echo "    (rigor suite unavailable)"
 
 # Honesty audit (session 247+) — structural fraud detectors + proof-kind classifier
 # These refresh in parallel because they're independent of each other.

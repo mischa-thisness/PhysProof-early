@@ -445,7 +445,7 @@ Lean source files contain three types of structured metadata:
 | `.signature-registry` | Committed | `make session` / `make end` (signature-registry.py) |
 | `.proof-metrics-db` | Committed | `make session` (proof-metrics.sh) |
 | `.papers-db` | Committed | `make regenerate` (generate-papers.py) |
-| `.references-db` | **Ephemeral** | `make session` (scan-references.py) |
+| `.references-db` | **Ephemeral** | `make end` / `make loop-end` / `make scan` (scan-references.py). **Not** `make session`: neither the `session:` target nor `start-session.sh` invokes the scanner. Corrected 2026-09-07. |
 | `.narratives-db` | **Ephemeral** | `make regenerate` (generate-narratives.py) |
 | `.session-scan-stamp` | **Ephemeral** | `make session` (dedup for `make end`) |
 | `.triage-report.json` | **Ephemeral** | `make session` / `make end` (triage-statements.py) |

@@ -1,16 +1,16 @@
 {
-  "generated": "2026-08-31T20:36:44.133147",
+  "generated": "2026-09-07T14:11:22.230928",
   "stats": {
     "total": 8,
     "open": 7,
     "orphaned": 1,
     "total_sorry_tokens": 8,
-    "done": 657,
+    "done": 656,
     "done_historical": 819,
     "provenance_census": {
-      "present": 680,
+      "present": 678,
       "axiomatized": 4,
-      "vanished": 115,
+      "vanished": 117,
       "missing": 23,
       "unverifiable": 0
     },
@@ -94,7 +94,7 @@
         "done_tokens": 4
       }
     },
-    "done_scanner_raw": 677,
+    "done_scanner_raw": 675,
     "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
@@ -5650,7 +5650,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T20:50:49.026561",
       "last_attempt_notes": "",
-      "line": 3268,
+      "line": 3540,
       "missing_typeclasses": [],
       "name": "theorem cauchySeq_stepApprox_measurable",
       "reference": "",
@@ -5666,7 +5666,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3386,
+      "line": 3658,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -5720,7 +5720,7 @@
       "known_elaborator_errors": "session 98: false statement detected",
       "last_attempt": "2026-04-13T11:44:38.413360",
       "last_attempt_notes": "",
-      "line": 3555,
+      "line": 3827,
       "missing_typeclasses": [],
       "name": "def integralBounded",
       "reference": "",
@@ -5755,7 +5755,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413381",
       "last_attempt_notes": "",
-      "line": 4288,
+      "line": 4782,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_comp",
       "reference": "",
@@ -5790,7 +5790,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413388",
       "last_attempt_notes": "",
-      "line": 4752,
+      "line": 5205,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_adjoint",
       "reference": "",
@@ -5825,7 +5825,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 5010,
+      "line": 5450,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -5841,7 +5841,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5211,
+      "line": 5651,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -6603,7 +6603,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 117] [success] ~20 lines. `Set.Ico_disjoint_Ico` + integer case analysis.",
-      "line": 338,
+      "line": 345,
       "missing_typeclasses": [],
       "name": "theorem ico_dyadic_disjoint",
       "reference": "",
@@ -6653,7 +6653,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 117] [success] ~40 lines. Bessel inequality via self-adjoint+idempotent telescope + Cauchy-Schwarz.",
-      "line": 363,
+      "line": 370,
       "missing_typeclasses": [],
       "name": "theorem sum_norm_sq_proj_le",
       "reference": "",
@@ -6703,7 +6703,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 117] [success] ~80 lines. Orthogonal scaled projections + Bessel bound. Required `ico_interval_eq` and `stepApprox_apply` helpers.",
-      "line": 495,
+      "line": 502,
       "missing_typeclasses": [],
       "name": "theorem norm_stepApprox_le",
       "reference": "",
@@ -7224,64 +7224,6 @@
       "universe_polymorphism": [],
       "proof_kind": "stale",
       "provenance": "vanished"
-    },
-    {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
-          "session": 74,
-          "source": "backfill",
-          "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
-          "timestamp": "2026-03-19T00:00:00"
-        },
-        {
-          "reason": "",
-          "result": "success",
-          "session": 118,
-          "source": "backfill",
-          "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-          "timestamp": "2026-03-31T00:00:00"
-        }
-      ],
-      "attempts": 2,
-      "blocked_by": [
-        "spectrum"
-      ],
-      "blocks": [
-        "bf_bridge",
-        "corr_decay",
-        "digital_physics",
-        "neural_verification",
-        "pvm_bridge",
-        "spectral_thm"
-      ],
-      "decl_name": "sum_norm_sq_proj_mono",
-      "description": "",
-      "difficulty": "unknown",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-03-31T00:00:00",
-      "last_attempt_notes": "[session 118] [success] THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-      "line": 1839,
-      "missing_typeclasses": [],
-      "name": "theorem sum_norm_sq_proj_mono",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Each level-n interval [ik/2^n, (ik+1)/2^n) decomposes into 2^(m-n) level-m",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine",
-      "provenance": "present"
     },
     {
       "attempts": 0,
@@ -7946,6 +7888,64 @@
       "provenance": "vanished"
     },
     {
+      "attempt_history": [
+        {
+          "reason": "",
+          "result": "success",
+          "session": 74,
+          "source": "backfill",
+          "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
+          "timestamp": "2026-03-19T00:00:00"
+        },
+        {
+          "reason": "",
+          "result": "success",
+          "session": 118,
+          "source": "backfill",
+          "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
+          "timestamp": "2026-03-31T00:00:00"
+        }
+      ],
+      "attempts": 2,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "decl_name": "sum_norm_sq_proj_mono",
+      "description": "",
+      "difficulty": "unknown",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "is_axiom_candidate": false,
+      "kind": "theorem",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-03-31T00:00:00",
+      "last_attempt_notes": "[session 118] [success] THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
+      "line": 4514,
+      "missing_typeclasses": [],
+      "name": "theorem sum_norm_sq_proj_mono",
+      "reference": "",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "Each level-n interval [ik/2^n, (ik+1)/2^n) decomposes into 2^(m-n) level-m",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine",
+      "provenance": "present"
+    },
+    {
       "attempts": 0,
       "blocked_by": [
         "spectral_measure"
@@ -8136,7 +8136,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 821,
+      "line": 863,
       "name": "theorem constructSpectralPVM_domain_scalarMeasure",
       "kind": "theorem",
       "decl_name": "constructSpectralPVM_domain_scalarMeasure",
@@ -8214,7 +8214,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T00:00:00",
       "last_attempt_notes": "[session 157] [success] hypothesis generalization + Finset.sum_congr",
-      "line": 1105,
+      "line": 1147,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_eq_of_proj_Ico_eq",
       "reference": "",
@@ -8270,7 +8270,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] rfl",
-      "line": 1280,
+      "line": 1292,
       "missing_typeclasses": [],
       "name": "theorem ib_indep",
       "reference": "",
@@ -8359,7 +8359,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] dyadic sample points",
-      "line": 1488,
+      "line": 1452,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_product_eq_h",
       "reference": "",
@@ -8460,6 +8460,55 @@
       "provenance": "vanished"
     },
     {
+      "attempt_history": [
+        {
+          "reason": "Existing public API already wraps the same root sorry; 4-line proof once discovered",
+          "result": "success",
+          "session": 194,
+          "strategy": "cauchySeq_stepApprox_measurable + cauchySeq_tendsto_of_complete bridge",
+          "timestamp": "2026-04-14T10:20:01.077866"
+        }
+      ],
+      "attempts": 1,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "decl_name": "norm_integralBounded_le",
+      "description": "Norm bound for integralBounded: \u2016(\u222b f dE) x\u2016 \u2264 C * \u2016x\u2016 where C bounds f. Derived from step approximation convergence and norm_stepApprox_le.",
+      "difficulty": "medium",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "is_axiom_candidate": false,
+      "kind": "theorem",
+      "known_elaborator_errors": "session 193: or (c) a norm bound `norm_integralBounded_le` (itself sorry'd). Circular dependency web.",
+      "last_attempt": "2026-04-14T10:20:01.077866",
+      "last_attempt_notes": "[success] cauchySeq_stepApprox_measurable + cauchySeq_tendsto_of_complete bridge: Existing public API already wraps the same root sorry; 4-line proof once discovered",
+      "line": 2030,
+      "missing_typeclasses": [],
+      "name": "theorem norm_integralBounded_le",
+      "reference": "",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "STRUCTURALLY COMPLETE (session 150): proof chains integralBounded -> pvmIntegralOp -> pvmIntegralMap -> norm_pvmIntegralMap_le. Only sorry is transitive: hconv (stepApprox convergence) re-asserts the same sorry embedded in integralBounded definition. Cannot be eliminated without proving stepApprox_convergence for general bounded measurable f.",
+      "tags": [
+        "transitive-sorry"
+      ],
+      "universe_polymorphism": [],
+      "proof_kind": "warrant_empty",
+      "provenance": "present"
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "line": 2034,
       "name": "theorem bounded_integrals_agree_of_represents",
@@ -8533,17 +8582,18 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "attempt_history": [
         {
-          "reason": "Existing public API already wraps the same root sorry; 4-line proof once discovered",
+          "reason": "",
           "result": "success",
-          "session": 194,
-          "strategy": "cauchySeq_stepApprox_measurable + cauchySeq_tendsto_of_complete bridge",
-          "timestamp": "2026-04-14T10:20:01.077866"
+          "session": 131,
+          "source": "backfill",
+          "strategy": "(from journal)",
+          "timestamp": "2026-04-02T00:00:00"
         }
       ],
       "attempts": 1,
@@ -8556,9 +8606,9 @@
         "mass_gap_def",
         "stones_thm"
       ],
-      "decl_name": "norm_integralBounded_le",
-      "description": "Norm bound for integralBounded: \u2016(\u222b f dE) x\u2016 \u2264 C * \u2016x\u2016 where C bounds f. Derived from step approximation convergence and norm_stepApprox_le.",
-      "difficulty": "medium",
+      "decl_name": "stepApprox_prodInd_eventually_eq",
+      "description": "For each step approximation level k, the step approximations of prodInd and 1 agree for sufficiently large n (at the 2k integer sample points in [-k,k)).",
+      "difficulty": "unknown",
       "downgrade_strategy": "",
       "dummy_model_candidate": null,
       "estimated_lines": 0,
@@ -8566,23 +8616,21 @@
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "is_axiom_candidate": false,
       "kind": "theorem",
-      "known_elaborator_errors": "session 193: or (c) a norm bound `norm_integralBounded_le` (itself sorry'd). Circular dependency web.",
-      "last_attempt": "2026-04-14T10:20:01.077866",
-      "last_attempt_notes": "[success] cauchySeq_stepApprox_measurable + cauchySeq_tendsto_of_complete bridge: Existing public API already wraps the same root sorry; 4-line proof once discovered",
-      "line": 2152,
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 131] [success] (from journal)",
+      "line": 2076,
       "missing_typeclasses": [],
-      "name": "theorem norm_integralBounded_le",
+      "name": "theorem stepApprox_prodInd_eventually_eq",
       "reference": "",
       "required_mathlib_imports": [],
       "sorry_count": 0,
       "statement_typechecks": true,
       "status": "done",
-      "strategy": "STRUCTURALLY COMPLETE (session 150): proof chains integralBounded -> pvmIntegralOp -> pvmIntegralMap -> norm_pvmIntegralMap_le. Only sorry is transitive: hconv (stepApprox convergence) re-asserts the same sorry embedded in integralBounded definition. Cannot be eliminated without proving stepApprox_convergence for general bounded measurable f.",
-      "tags": [
-        "transitive-sorry"
-      ],
+      "strategy": "",
+      "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "warrant_empty",
+      "proof_kind": "genuine",
       "provenance": "present"
     },
     {
@@ -8625,29 +8673,18 @@
       "provenance": "vanished"
     },
     {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
-          "session": 131,
-          "source": "backfill",
-          "strategy": "(from journal)",
-          "timestamp": "2026-04-02T00:00:00"
-        }
-      ],
-      "attempts": 1,
+      "attempts": 0,
       "blocked_by": [
         "spectral_measure"
       ],
       "blocks": [
         "digital_physics",
-        "hilbert_schmidt",
         "mass_gap_def",
         "stones_thm"
       ],
-      "decl_name": "stepApprox_prodInd_eventually_eq",
-      "description": "For each step approximation level k, the step approximations of prodInd and 1 agree for sufficiently large n (at the 2k integer sample points in [-k,k)).",
-      "difficulty": "unknown",
+      "decl_name": "functionalCalculus_polynomial",
+      "description": "",
+      "difficulty": "medium",
       "downgrade_strategy": "",
       "dummy_model_candidate": null,
       "estimated_lines": 0,
@@ -8656,20 +8693,20 @@
       "is_axiom_candidate": false,
       "kind": "theorem",
       "known_elaborator_errors": "",
-      "last_attempt": "2026-04-02T00:00:00",
-      "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 2198,
+      "last_attempt": "2026-03-18T18:57:16.341420",
+      "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
+      "line": 2186,
       "missing_typeclasses": [],
-      "name": "theorem stepApprox_prodInd_eventually_eq",
-      "reference": "",
+      "name": "theorem functionalCalculus_polynomial",
+      "reference": "Reed & Simon Vol I, Theorem VIII.5(d)",
       "required_mathlib_imports": [],
       "sorry_count": 0,
       "statement_typechecks": true,
       "status": "done",
-      "strategy": "",
+      "strategy": "By induction on degree, using T = \u222b \u03bb dE(\u03bb) and multiplicativity.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -8706,45 +8743,8 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "axiom_discharged",
-      "provenance": "present"
-    },
-    {
-      "attempts": 0,
-      "blocked_by": [
-        "spectral_measure"
-      ],
-      "blocks": [
-        "digital_physics",
-        "mass_gap_def",
-        "stones_thm"
-      ],
-      "decl_name": "functionalCalculus_polynomial",
-      "description": "",
-      "difficulty": "medium",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-03-18T18:57:16.341420",
-      "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
-      "line": 2329,
-      "missing_typeclasses": [],
-      "name": "theorem functionalCalculus_polynomial",
-      "reference": "Reed & Simon Vol I, Theorem VIII.5(d)",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "By induction on degree, using T = \u222b \u03bb dE(\u03bb) and multiplicativity.",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -39250,7 +39250,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 0,
+      "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
     },
@@ -39377,7 +39377,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 10,
+      "axiom_count": 12,
       "status": "done",
       "sorry_count": 0
     },
@@ -39782,7 +39782,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 0,
+      "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
     },
@@ -40467,7 +40467,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 0,
+      "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
     },
@@ -41776,7 +41776,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 2,
       "status": "done",
       "sorry_count": 0
     },
@@ -42156,7 +42156,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 0,
+      "axiom_count": 2,
       "status": "done",
       "sorry_count": 0
     },
@@ -43950,7 +43950,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 0,
+      "axiom_count": 3,
       "status": "done",
       "sorry_count": 0
     },
@@ -48719,7 +48719,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 0,
+      "axiom_count": 2,
       "status": "done",
       "sorry_count": 0
     },
@@ -51010,7 +51010,7 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 6,
+      "axiom_count": 7,
       "status": "done",
       "sorry_count": 0
     },
@@ -53054,7 +53054,7 @@
           "type": "mathlib"
         }
       ],
-      "axiom_count": 0,
+      "axiom_count": 5,
       "status": "done",
       "sorry_count": 0
     },
@@ -53168,7 +53168,7 @@
           "type": "mathlib"
         }
       ],
-      "axiom_count": 0,
+      "axiom_count": 16,
       "status": "done",
       "sorry_count": 0
     },
@@ -54528,7 +54528,7 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 0,
+      "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
     },
@@ -54938,7 +54938,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 3,
+      "axiom_count": 4,
       "status": "done",
       "sorry_count": 0
     },
