@@ -61,7 +61,7 @@ window kills with no loss. Lesson recorded in
 | # | Where | What | Reproduction | Action |
 |---|---|---|---|---|
 | S1 | `Analysis/Distribution/OperatorValuedDistribution.lean:259` `adjointFieldMap_exists_axiom` | **FALSE**, not merely unprovable as its s197 docstring says: `False` derives from it alone (counter-model `ℓ²(ℕ)`, dense span of the basis, unbounded functional `b_m ↦ m`). 5 carriers, all in-module. Stratification labels it "Physics Standard". | `lake env lean META/audit-2026-09-03/ovd-refute.lean.txt` → `axiom_refuted : False` with axioms `[propext, Classical.choice, Quot.sound, adjointFieldMap_exists_axiom]` (4 s) | **prop-2026-09-04-001 (L3)**: land the hypothesis-form refutation, register, restate the structure with the `adjoint_vector_exists` field the docstring itself names |
-| S2 | `Analysis/UnboundedOperator/SpectralTheorem.lean:844` `constructSpectralPVM_domain_scalarMeasure_axiom` (private) | Kernel-refuted **and known in-tree since s807** (`…_yields_false` :1008, :1047), yet never deleted and not in `.refuted-axioms.json`. 3 carriers, all in-module, zero external consumers. | `spectral-domain-axiom-refute.lean.txt` → `False` from `diagOpMax (fun k => k)` in four lines | **prop-2026-09-05-001 (L2)**: delete with tombstone |
+| S2 | `Analysis/UnboundedOperator/SpectralTheorem.lean:844` `constructSpectralPVM_domain_scalarMeasure_axiom` (private) | Refuted **and known in-tree since s807/s808**, yet never deleted and not in `.refuted-axioms.json`. 3 carriers, all in-module, zero external consumers. Note the warrant carefully: my reproducer derives `False` from **two** axioms (this one and `spectralPVM_exists_axiom`), so it shows the pair is jointly inconsistent, not which member is false. What isolates the fault is already in the file — `domain_secondMoment_characterisation_yields_false` (:1047) quantifies the PVM assignment universally and derives `False` from the domain characterisation alone, `assert_pure_kernel`, closure `[propext, Classical.choice, Quot.sound]`. The domain axiom is false whatever the spectral PVM is; `spectralPVM_exists_axiom` is a bystander (and ZFC-independent per s805, so unrefutable here). | `#print axioms domain_secondMoment_characterisation_yields_false` → trio only; `spectral-domain-axiom-refute.lean.txt` → `False` live from the pair | **prop-2026-09-05-001 (L2)**: delete with tombstone; deletion costs nothing in the headline (all 3 carriers in-module, 2 are refutation artifacts) |
 | S3 | `Foundations/ItFromBit/Interpreter.lean:459` `@[implemented_by]` on `bfRun`/`bfRunOnInput` | The compiled fast path (4096-cell, non-negative pointer) is **not extensionally equal** to the spec (`tape : Int → UInt8`): `decide +kernel` gives `some [1]`, `native_decide` gives `some [0]` on `[.moveLeft, .increment, .output]`, and `inconsistent : False` closes from the two. `native_decide` on any `bfRun*` goal is therefore unsound; three bitmap-chain lemmas still carry `native_decide` axioms. | probe `agents/U29/probe1.lean` (output above) | L2: drop `implemented_by` or make the fast interpreter spec-equal (signed tape); re-audit every `native_decide` on `bfRun*` |
 | S4 | `Foundations/ItFromBit/TuringComplete.lean:4284` `multiStepSimulation`, `brainfuck_simulates_register_machine_from_zero` | Hypothesis `hWfPC : ∀ s, rmStep rm s = none → s.pc < rm.instructions.length` is **unsatisfiable for every register machine**, so the Turing-completeness headline is vacuous. | probe: `hWfPC_unsat` depends on `[propext]` only | L3: restate the well-formedness hypothesis (the halting state has `pc = length`) |
 | S5 | `Physics/QFT/Constructive/ThermodynamicLimit.lean:139` `FiniteVolumeSchwingerFamily` | Field `volume_pos : ∀ L : ℕ, 0 < L` is false at `L = 0`, so the structure is **empty**; `thermodynamic_limit_exists` and every theorem over it is vacuous. | probe: `IsEmpty (FiniteVolumeSchwingerFamily d)`, pure kernel | L3: `∀ L, 0 < volume L` or index volumes from 1 |
@@ -199,12 +199,23 @@ as such, not as new defects.
   `particle-data-codata.jsonl`. **PDG 2026 exists** (IJMPA 41, 2630011) and no
   PDG-2026 Measurement is in the tree.
 - **Published counts.** README:176 prints "8 raw sorry tokens" against 33 in
-  source (the AUTO-STATE key reads the wrong `.sorry-db` field); seven
+  source (the AUTO-STATE key reads the wrong `.sorry-db` field); **seven**
   declarations inside "genuine 557" have `sorryAx` in their kernel closure
-  (`holonomy*`, `parallelTransport*` — the s837 684→682 class again); two
-  counted declarations no longer exist (`tendsto_product_tfc`,
-  `integralBounded_inner_diag_eq_integral`, deleted s902); warrant-empty 13 →
-  12; `killingForm_negative_definite` (MatrixLieGroup) is pure-kernel but
+  (`holonomy`, `holonomyGroup`, `holonomyGroup_one_mem`, `parallelTransport`,
+  `parallelTransport_const_loop`, `wick_rotation_wightman_to_schwinger`,
+  `massGap_equivalence` — the s837 684→682 class again; correcting it moves
+  genuine 557 → 550). *A mid-audit recount of mine said ten; that used a
+  substring name match and wrongly attributed three `_unconditional`
+  companions' closures to their base theorems. Caught by the sibling session's
+  re-query, 2026-09-07.* **Two of this
+  section's findings were fixed on 2026-09-07 by a sibling session** (commits
+  191ed445e, bd4c9659a, 2209178ae): the two declarations deleted in s902
+  (`tendsto_product_tfc`, `integralBounded_inner_diag_eq_integral`) are no
+  longer counted — the headline is now **656 = 557 genuine + 21 specified +
+  78 axiom-discharged**, warrant-empty 12 — and `.sorry-db`'s per-node
+  `axiom_count` now counts `private axiom`, reconciling with
+  `.axiom-stratification.json` at 158. Every count printed elsewhere in this
+  report as 657/79/13 is the pre-fix figure. Still open: `killingForm_negative_definite` (MatrixLieGroup) is pure-kernel but
   labelled axiom-discharged; six SO(3) theorems and eleven Hille–Yosida
   theorems are excluded as `stale`; README:154 says "Six papers are published"
   (fourteen are live); README:136 still carries the "strictly weaker than
