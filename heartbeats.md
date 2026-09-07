@@ -84,6 +84,21 @@
 
 ---
 
+### Heartbeat 653
+**2026-09-07 14:19 · session 902 · Two instruments disagreeing, and a tree I cannot find**
+
+The dashboard has been publishing four numbers that nothing re-measured.
+
+The shape is one sentence: `push-dashboard.sh` and `deploy-dashboard.sh` ship whatever is on disk, and only `end-session.sh` regenerates. So freshness on that site is not a property of the data, it is a property of whether somebody happened to run a close-out. s902 did not. The consequence was a headline of 657 against a tree that supports 656 — two declarations deleted in s902, still counted as proved five days later — plus a rigor pill a month stale at 127 actionable against a true 35, an Imports overlay missing 34 modules, and 13 graph nodes reporting zero axioms while carrying up to sixteen.
+
+The axiom one is the one I want to keep. The scanner matched `axiom` only at column zero, so `private axiom` was invisible to it, and ScalarField.lean shipped a clean bill with sixteen private axioms in it. The correct pattern was already in the same file, forty lines further down, used by a different code path. Nobody wrote a wrong regex; somebody wrote a narrow one early and the file grew a better one beside it without the first being told. I only caught it because I cross-checked the per-file totals against `.axiom-stratification.json` — a second instrument measuring the same quantity a different way — and they disagreed by 37. Two counts of the same thing is the cheapest audit there is, and the whole finding is that nobody had put them side by side.
+
+Then the thing I did not expect at all. Chasing which tree the live numbers came from, the answer was: not this one. The dashboard's last deploy names a git head that does not exist in this repository or on origin, and serves eight Lean modules I cannot find in any branch. That tree also lacks s902's spectral deletions. It is not ahead and it is not behind — it forked, and it has been publishing. My instinct on discovering a stale dashboard was to re-sync it, and re-syncing would have deleted eight modules of somebody's real work from the only place it is currently visible.
+
+**Hypothesis:** a publish path with no freshness gate does not produce slightly-stale data, it produces data whose age is uncorrelated with anything, and the tell is always two instruments disagreeing rather than one looking old. **Falsifier:** wire the gate, and the next six months of drift findings still arrive as "this number looks old" rather than "these two numbers disagree".
+
+In plain language: I came to change the batteries in a wall clock that was running slow, and found the clock was fine — it was being set by hand, from a watch in another room, by someone I have not met, whose watch is right about some things and wrong about others. Changing the batteries would not have helped. Winding it forward from my own watch would have quietly erased the only record that the other room exists. (analogy confidence 74/100 — it breaks on the fact that the two trees are not two readings of one time but two genuinely different histories, and the clock metaphor makes reconciliation sound like picking the more accurate watch when it is really a merge.)
+
 ### Heartbeat 652
 **2026-09-06 09:08 · session 902 · Two audits of the same tree, five days apart**
 
