@@ -134,7 +134,13 @@ if [ "$SMOKE_READY" = false ]; then
     echo "  ❌ FAIL: Worker did not start within 30s"
     SMOKE_OK=false
 else
-    SMOKE_HTML=$(curl -sf "http://localhost:$SMOKE_PORT/" 2>/dev/null || echo "")
+    # --max-time is load-bearing, not decoration: a wedged `wrangler dev`
+    # accepts the connection and then never answers, so a curl without a
+    # deadline blocks the whole deploy forever instead of failing the gate.
+    # Observed 2026-09-07: two deploys hung here for 10+ minutes each, after
+    # the server had already served one slow 200. A gate that can hang is a
+    # gate that cannot report.
+    SMOKE_HTML=$(curl -sf --max-time 60 "http://localhost:$SMOKE_PORT/" 2>/dev/null || echo "")
     SMOKE_LEN=${#SMOKE_HTML}
 
     # Must return substantial HTML
@@ -170,7 +176,7 @@ else
     # The Proof Atlas standalone page rides on the same Worker (a second esbuild
     # stage inlines its script; dashboard/src/atlas/serve.js). A missing route
     # or a broken atlas shell must fail here, not after the deploy.
-    ATLAS_HTML_SMOKE=$(curl -sf "http://localhost:$SMOKE_PORT/atlas" 2>/dev/null || echo "")
+    ATLAS_HTML_SMOKE=$(curl -sf --max-time 60 "http://localhost:$SMOKE_PORT/atlas" 2>/dev/null || echo "")
     if [[ "$ATLAS_HTML_SMOKE" != *"<!DOCTYPE html>"* ]] || [[ "$ATLAS_HTML_SMOKE" != *"/atlas/atlas."* ]]; then
         echo "  ❌ FAIL: /atlas did not return the Proof Atlas shell (${#ATLAS_HTML_SMOKE} bytes)"
         SMOKE_OK=false
