@@ -706,7 +706,19 @@ Per-area highlights beyond §1:
   `META/QUOTE-AUDIT-2026-09-01.md` and `-09-03.md` as a side effect; two
   agent-created scratch files exist under `META/audit-2026-09-03/`.
 
-## 8. Files
+## 8. Integration
+
+Mischa directed full integration on 2026-09-08 ("I want all findings fully
+integrated into the project"), which is the AUTONOMY.md approval for the
+Level-3 items — the gated papers, the Lean statement changes, and the public
+counts those move. The self-contained next-session prompt, with the batch
+order, the four guardrails and the per-batch protocol, is
+`META/audit-2026-09-03/INTEGRATION-PROMPT.md`. Actionable total: **2,255
+findings** (confirmed or partially confirmed, not already-handled) — 49
+critical, 566 major, 1,049 minor, 492 enhancement, 99 informational; roughly
+1,074 L1, 566 L2, 359 L3.
+
+## 9. Files
 
 - `META/audit-2026-09-03/DIGEST-critical-major.md` — all 397 critical/major items, one line each, with proposed fixes.
 - `META/audit-2026-09-03/raw/findings/*.jsonl`, `raw/verdicts/*.jsonl` — every finding and verdict; `raw/aggregate.md` renders them all; `raw/aggregate.py` regenerates it.
