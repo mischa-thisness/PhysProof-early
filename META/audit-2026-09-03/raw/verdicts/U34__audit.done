@@ -1,0 +1,25 @@
+U34 QuantumDarwinism VERIFIER — DONE. 25/25 findings verdicted, none pre-existing.
+Reproduce: 16 confirmed · 7 partially · 1 refuted (020) · 1 cannot_check (024, a work proposal — premises verified instead).
+Handled: 12 novel · 11 partially · 2 already_handled (015, 020).
+Fix: 6 fix_ok · 18 fix_needs_change · 1 fix_wrong (020).
+
+OWN PROBES (all compile, pure kernel [propext, Classical.choice, Quot.sound]):
+  agents/U34V/p1.lean  — classicalCorrelation ρ = vonNeumannEntropy ρ AND quantumDiscord ρ = 0 for every bipartite ρ (finding 018, reproduced independently of the finder's probe).
+  agents/U34V/p2b.lean — no_broadcast_superposition STRENGTHENED: hE_ortho (= 0) weakened to hE_ne (≠ 1), hαβ dropped, compiles (finding 012). Also surfaced that both FiniteDimensional instances are unused.
+  agents/U34V/p3.lean  — redundancy_scales_linearly with hδ : 0 ≤ δ in place of 0 < δ, compiles (finding 025a).
+
+MOST CONSEQUENTIAL CORRECTIONS TO THE FINDER:
+  020 REFUTED — .sorry-db provenance is "axiomatized" (not "vanished"); classify-proof-kind.py:273-278 buckets that as "stale" BY DESIGN so an axiomatized theorem leaves the headline count. And .axiom-stratification.json carries the axiom at the CORRECT line 513. "Tracked by no accurate record" is false twice over.
+  008c REFUTED — "S_global_zero unused" is wrong: consumed at SynergyBroadcast:252 + ClassicalBroadcast:251, constructed at SynergyBroadcast:264, ObjectivityBound:503, ObjectivitySharpness:439.
+  006/021 — the proposed generator gate ALREADY EXISTS (s738, commit adfa367bf: title_match_score, symmetric Dice ≥ 0.60, `make research-guard`). These entries are the 59 same-surname "PLAUSIBLE" survivors s738 deliberately left for a human eye. Merge 021 into 006.
+  002/020 — both rest on a misreading of PROTOCOLS.md:52-56, which is a DISJUNCTION; .sorry-db tracking satisfies branch 1. 75 of 201 census carrier axioms are absent from MathLibDebt.lean, so that registry is not universal.
+  007 — "follows from hplateau alone" is wrong (hsys and hI_empty are load-bearing via linarith); .unused-hypothesis-report.json is a TEXTUAL scanner and gives false positives on linarith-consumed hypotheses (same for 003's hSSA).
+  003 — "hypothesis redundant since strongSubadditivity is available" is refuted by declaration ORDER (axiom :1090, theorem :1121, both after :992).
+  012 — hE_ortho is used in FOUR places, not two; the one-line patch will not compile. Working four-edit patch supplied and verified.
+  023 — no `physlib` package exists in this checkout; the vendored peer is `quantumInfo`.
+  024 — the proposed biconditional is FALSE at a zero Schmidt coefficient; the hi/hj nondegeneracy binders (present in 017's variant) must be kept.
+  018/016/007 — hand-retagging .sorry-db proof_kind is not durable: classify-proof-kind.py recomputes it from detector output each `make honesty`. Repairs must land in source or in the detector.
+  001 — option (b) (demote the SSA axiom to a sorry because it has no consumer) is the exact inference s902 published a correction about; strongSubadditivity is TERMINAL, and the docstring fix is L1, not L3.
+
+MERGE CANDIDATES: 006+021 (one defect, five files) · 017+024 (one theorem) · 011 and 018 with this audit's einselection-coarse-grained unit (same operator-limit gloss / discord minuend defect).
+NOT DONE: no lake build (read-only); citation entries checked by internal inconsistency (one arXiv id carrying two different abstracts; one DOI on five citations) rather than by refetching Crossref.

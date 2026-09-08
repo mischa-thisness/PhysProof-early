@@ -1,0 +1,19 @@
+U14__audit verification complete — 12/12 findings verdicted.
+
+reproduce: 9 confirmed, 3 partially, 0 refuted, 0 cannot_check
+handled:   1 already_handled (002), 2 partially (001, 003), 9 novel
+fix:       8 fix_ok, 4 fix_needs_change, 0 fix_wrong
+
+Own Lean probes (agents/U14v/):
+  p1.lean — spectralGenerator_extends re-proved verbatim minus the hE binder: pure kernel.
+  p2.lean — assert_no_sorry on a same-file private decl in a re-opened namespace: compiles (refutes 005's "unfixable" sub-claim).
+  p3.lean — finding 004's two triviality/derivability examples; purity of the nine guard targets.
+  p4.lean — restriction + `G.generator = A` on the hE-free chain: pure kernel (settles 001 and 006).
+
+Headline: 001 is the unit's real result and it is confirmed — six warrant-empty
+StonesTheorem carriers retire for a dead-binder deletion, contradicting
+SpectralGeneralCaseAudit.lean:1457-1459 and road-001 U4, both of which price this
+group as a construction. 002 is already filed as prop-2026-08-08-001 (OPEN,
+expires 2026-09-07) and the finding missed it. 003's retirement sketch is blocked
+at the all-sets grade by the s733 CH result and must be re-priced over
+SpectralMeasureB.

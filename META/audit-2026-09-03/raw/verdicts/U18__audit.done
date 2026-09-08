@@ -1,0 +1,69 @@
+# U18__audit — VERIFIER PASS COMPLETE
+
+8 findings verdicted. 8 confirmed, 0 refuted, 0 cannot_check.
+handled: 2 already_handled (001, 002), 6 novel (003-008).
+fix: 2 fix_needs_change (001, 002), 6 fix_ok (003-008).
+
+## Independent verification performed (nothing accepted on the finder's word)
+Probes under scratchpad/agents/U18v/, all run via
+  flock ... lake env lean <probe>
+- p1.lean: #print + #print axioms on recorded_bounds_are_not_tight (term is
+  `of_decide_eq_true (id (Eq.refl true))`, no axioms) AND
+  `example : recorded_bounds_are_not_tight = elsewhere_no_moser := by rfl`
+  where elsewhere_no_moser is proved with no module content — the strongest
+  form of finding 001's claim, and it typechecks.
+  Also proved plane_ge_four_real (finding 002's missing theorem) in 6 lines,
+  pure kernel.
+- p2.lean: probe_sq_dist_03 and probe_sq_dist_06 both = 3, pure kernel
+  (finding 004 — the unstated second radius is TRUE and provable).
+- p3.lean: sqDist_ne_ambient_dist_sq proved pure kernel; ambient
+  dist (moserPoints 0) (moserPoints 2) reduces to `max 2⁻¹ (√3/2)`
+  (finding 003 — the sup-metric trap is real).
+- p4.lean: nonedge_24 and nonedge_16 (the two worst surd cases of finding 008)
+  proved pure kernel by nlinarith + `5 < √33 < 6`.
+- p5.lean: assert_no_sorry + assert_pure_kernel on both unguarded table rows
+  elaborate clean (finding 006's guards are free today).
+- python3 Decimal(prec=60): all 21 pairwise squared distances recomputed;
+  11 edges exactly 1, 10 non-edges none equal to 1 (findings 004, 008).
+- .axiom-closure-census.json: 0 of 747 impure declarations in this module.
+- .sorry-db: 0 records for this file. No orphans.
+- Consumers: `grep -rn MoserSpindle` over all .lean → only PhysProof.lean:376
+  (root import). No downstream module bridges to `dist` today.
+
+## Already-handled evidence (findings 001, 002)
+Both defects are the third report of the same thing inside this audit and are
+already in committed project artifacts:
+- proof-indigestion-L-009 / L-010 — findings + verdicts committed f59e39199
+- proof-indigestion-C-001 / C-002 — verdicts committed 10e15abbf
+- META/audit-papers-source-2026-09-05.md §1.3 row and the proof-indigestion
+  paragraph name both declarations verbatim.
+No FIX has landed: PhysProof/Combinatorics/MoserSpindle.lean is untouched
+since its origin commit 3c29edd9f (s738). No allowlist, proposal, road or
+journal entry covers either.
+
+## Systematic correction applied to every finding
+The finder's line numbers run 1–11 lines low throughout (theorem 348 not 342;
+337 not 327; 241 not 239; 316 not 312; 198 not 196; 215 not 214; examples at
+359/366/370 not 358/364/370; guard block 378-385; Main-results table 155-162).
+Declaration names are all correct, so reproduction was unaffected.
+
+## Evidence corrections that change what should be written up
+- 001: drop the "two different brackets" sub-claim — the table narrates the
+  classical 4≤χ≤7 bracket, the docstring narrates the database's current
+  5≤χ≤7 record; different objects, not a contradiction. A FIFTH prose site
+  the finder missed: module doc line 178, "says so in the kernel rather than
+  in prose". Unlisted coupling: the honest-sorry branch makes a sorry-free
+  file carry two sorrys, contradicting @dashboard line 15 and moving the
+  project open count 7 → 9.
+- 002: the proposed rename breaks guards :381/:385 and the paper anchors;
+  keep the name on the strengthened statement instead.
+- 003: severity must NOT be inflated — no theorem in the file is false and
+  there are zero downstream consumers; the trap is prospective.
+- 005: "invisible to the honest-count classifier" is too strong — the
+  construction-tautology detector DID see it as `example@366`.
+- 007: Mathlib `chromaticNumber` is `ℕ∞`, not `ℝ∞` as the finder wrote; and
+  `Colorable` is `Nonempty (Coloring (Fin n))`, so `decide` does not
+  transport — that is where the ~60 LOC actually go.
+- 008: the stated rationale is wrong (a subgraph always suffices for a LOWER
+  bound); the converse buys the CEILING — that the spindle is the induced
+  unit-distance graph on the seven points.

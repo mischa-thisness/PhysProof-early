@@ -5,20 +5,22 @@ papers and source; identify updates and improvements needed; anything to make
 them more robust, precise and interesting.*
 
 **Deliverables.** This report; `META/audit-2026-09-03/DIGEST-critical-major.md`
-(every critical and major finding, 624 items, each with its verifier verdict);
+(657 critical and major findings, each with evidence, fix and verifier verdict);
 `META/audit-2026-09-03/raw/` (findings and verdicts as JSONL, one file per
 unit, plus `aggregate.md` with every finding of every severity);
-two reproducer probes (`ovd-refute.lean.txt`, `spectral-domain-axiom-refute.lean.txt`);
-two proposal-queue entries (`prop-2026-09-04-001` L3, `prop-2026-09-05-001` L2).
+reproducers `ovd-refute.lean.txt`, `spectral-domain-axiom-refute.lean.txt`,
+`bisect-axioms-refute.lean.txt`;
+three proposal-queue entries (`prop-2026-09-04-001` L3, `prop-2026-09-05-001` L2,
+`prop-2026-09-08-001` L3) and three reproducer probes.
 The audit made **no** edits to Lean, papers, dashboard or docs.
 
-**Status of this document (updated 2026-09-06).** Finder passes are complete
-for all 8 research topics, all 35 paper units and all 74 source units.
-Adversarial verification is complete for the research topics and for all 35
-paper units; the 74 source verifier passes are running. Paper verdicts:
-**633 confirmed, 102 partially confirmed (severity or wording corrected),
-7 refuted** over 742 findings, with 17 already-handled. §3's table carries the
-per-unit numbers; §4 marks the source units finder-complete, verifier-running.
+**Status: COMPLETE (2026-09-08).** All 117 units — 8 research topics, 35 paper
+units, 74 source units — are found *and* adversarially verified. **2,365
+findings; 1,925 confirmed, 330 partially confirmed (the defect is real, its
+severity or wording corrected), 22 refuted, 87 already-handled, 1
+uncheckable.** Per-unit numbers are in §3 (papers) and §4 (source). Every
+finding, verdict and corrected fix is in `raw/`; every critical and major
+finding with its verdict is in the digest.
 
 ---
 
@@ -62,12 +64,13 @@ window kills with no loss. Lesson recorded in
 |---|---|---|---|---|
 | S1 | `Analysis/Distribution/OperatorValuedDistribution.lean:259` `adjointFieldMap_exists_axiom` | **FALSE**, not merely unprovable as its s197 docstring says: `False` derives from it alone (counter-model `ℓ²(ℕ)`, dense span of the basis, unbounded functional `b_m ↦ m`). 5 carriers, all in-module. Stratification labels it "Physics Standard". | `lake env lean META/audit-2026-09-03/ovd-refute.lean.txt` → `axiom_refuted : False` with axioms `[propext, Classical.choice, Quot.sound, adjointFieldMap_exists_axiom]` (4 s) | **prop-2026-09-04-001 (L3)**: land the hypothesis-form refutation, register, restate the structure with the `adjoint_vector_exists` field the docstring itself names |
 | S2 | `Analysis/UnboundedOperator/SpectralTheorem.lean:844` `constructSpectralPVM_domain_scalarMeasure_axiom` (private) | Refuted **and known in-tree since s807/s808**, yet never deleted and not in `.refuted-axioms.json`. 3 carriers, all in-module, zero external consumers. Note the warrant carefully: my reproducer derives `False` from **two** axioms (this one and `spectralPVM_exists_axiom`), so it shows the pair is jointly inconsistent, not which member is false. What isolates the fault is already in the file — `domain_secondMoment_characterisation_yields_false` (:1047) quantifies the PVM assignment universally and derives `False` from the domain characterisation alone, `assert_pure_kernel`, closure `[propext, Classical.choice, Quot.sound]`. The domain axiom is false whatever the spectral PVM is; `spectralPVM_exists_axiom` is a bystander (and ZFC-independent per s805, so unrefutable here). | `#print axioms domain_secondMoment_characterisation_yields_false` → trio only; `spectral-domain-axiom-refute.lean.txt` → `False` live from the pair | **prop-2026-09-05-001 (L2)**: delete with tombstone; deletion costs nothing in the headline (all 3 carriers in-module, 2 are refutation artifacts) |
-| S3 | `Foundations/ItFromBit/Interpreter.lean:459` `@[implemented_by]` on `bfRun`/`bfRunOnInput` | The compiled fast path (4096-cell, non-negative pointer) is **not extensionally equal** to the spec (`tape : Int → UInt8`): `decide +kernel` gives `some [1]`, `native_decide` gives `some [0]` on `[.moveLeft, .increment, .output]`, and `inconsistent : False` closes from the two. `native_decide` on any `bfRun*` goal is therefore unsound; three bitmap-chain lemmas still carry `native_decide` axioms. | probe `agents/U29/probe1.lean` (output above) | L2: drop `implemented_by` or make the fast interpreter spec-equal (signed tape); re-audit every `native_decide` on `bfRun*` |
-| S4 | `Foundations/ItFromBit/TuringComplete.lean:4284` `multiStepSimulation`, `brainfuck_simulates_register_machine_from_zero` | Hypothesis `hWfPC : ∀ s, rmStep rm s = none → s.pc < rm.instructions.length` is **unsatisfiable for every register machine**, so the Turing-completeness headline is vacuous. | probe: `hWfPC_unsat` depends on `[propext]` only | L3: restate the well-formedness hypothesis (the halting state has `pc = length`) |
-| S5 | `Physics/QFT/Constructive/ThermodynamicLimit.lean:139` `FiniteVolumeSchwingerFamily` | Field `volume_pos : ∀ L : ℕ, 0 < L` is false at `L = 0`, so the structure is **empty**; `thermodynamic_limit_exists` and every theorem over it is vacuous. | probe: `IsEmpty (FiniteVolumeSchwingerFamily d)`, pure kernel | L3: `∀ L, 0 < volume L` or index volumes from 1 |
-| S6 | `Physics/QFT/Axioms/WightmanAxioms.lean:847` `schwingerDysonCondition`, consumed by the Clay capstone's `hasClassicalLimit` conjunct (`Targets/YangMillsMassGap.lean:454`) | Demands `⟨Ω, φ(Df) φ(g) Ω⟩ = −i ∫ f g` for the **Wightman** two-point function; that identity is the time-ordered Green's function's, and the Wightman function of any free field satisfies the homogeneous equation instead. The conjunct is unsatisfiable by every physical theory including the file's own free-field sanity check. | statement read; verifier pending | L3: restate on the time-ordered / Euclidean two-point function, or drop the conjunct |
-| S7 | `Physics/QFT/FreeField/ScalarField.lean:898` `freeScalarField_fieldMap_map_add_axiom` (private) | Asserted additive on **all** of Fock space for every test function; the finder argues it is false by the mechanism the sibling axiom was refuted with. 9 carriers incl. `free_scalar_has_mass_gap` (`Targets/YangMillsMassGap.lean:786`), `freeScalarField_isWightman`. | **not** kernel-checked in this audit; verifier pending | L3 if confirmed: same road as S1 |
-| S8 | the two registered refuted PVM axioms (`PVMIntegration.lean:2001`, `:5636`) | still declared; road-001 at 6/12. Not new. | `.refuted-axioms.json` | continue road-001 |
+| S3 | `Foundations/ComputableAnalysis/FiniteDimSpectral.lean:804` `bisectLimit_is_eigenvalue_axiom` and `:841` `bisectNth_converges_to_ith_axiom` (both private) | **Each is FALSE on its own** — cleaner than S2: `False` derives from each axiom alone, no other project axiom in either closure. Countermodel: `A3 = !![-1,0,-2; 0,-2,0; -2,0,1]`, where `computableEigenvalues` returns −1 at index 1 while the true spectrum is {−2, ±√5}. Both s802 docstrings say the *stated reason* is gone but "what this axiom asserts may still be true … kernel-refuting it needs `computableEigenvalues` evaluated to its limit"; that evaluation is what the probe does, and the answer is false. 2 carriers each (the axiom and its public wrapper, both `done`/`axiom_discharged`). | `lake env lean META/audit-2026-09-03/bisect-axioms-refute.lean.txt` → two `False` theorems, closures `[trio, bisectLimit_is_eigenvalue_axiom]` and `[trio, bisectNth_converges_to_ith_axiom]`; countermodel lemmas pure kernel | **prop-2026-09-08-001 (L3)**: land both refutations in hypothesis form, register, restate the two wrappers as open sorrys, correct the two MathLibDebt registry entries that call them ordinary debt |
+| S4 | `Foundations/ItFromBit/Interpreter.lean:459` `@[implemented_by]` on `bfRun`/`bfRunOnInput` | The compiled fast path (4096-cell, non-negative pointer) is **not extensionally equal** to the spec (`tape : Int → UInt8`): `decide +kernel` gives `some [1]`, `native_decide` gives `some [0]` on `[.moveLeft, .increment, .output]`, and `inconsistent : False` closes from the two. `native_decide` on any `bfRun*` goal is therefore unsound; three bitmap-chain lemmas still carry `native_decide` axioms. | probe `agents/U29/probe1.lean` (output above) | L2: drop `implemented_by` or make the fast interpreter spec-equal (signed tape); re-audit every `native_decide` on `bfRun*` |
+| S5 | `Foundations/ItFromBit/TuringComplete.lean:4284` `multiStepSimulation`, `brainfuck_simulates_register_machine_from_zero` | Hypothesis `hWfPC : ∀ s, rmStep rm s = none → s.pc < rm.instructions.length` is **unsatisfiable for every register machine**, so the Turing-completeness headline is vacuous. | probe: `hWfPC_unsat` depends on `[propext]` only | L3: restate the well-formedness hypothesis (the halting state has `pc = length`) |
+| S6 | `Physics/QFT/Constructive/ThermodynamicLimit.lean:139` `FiniteVolumeSchwingerFamily` | Field `volume_pos : ∀ L : ℕ, 0 < L` is false at `L = 0`, so the structure is **empty**; `thermodynamic_limit_exists` and every theorem over it is vacuous. | probe: `IsEmpty (FiniteVolumeSchwingerFamily d)`, pure kernel | L3: `∀ L, 0 < volume L` or index volumes from 1 |
+| S7 | `Physics/QFT/Axioms/WightmanAxioms.lean:847` `schwingerDysonCondition`, consumed by the Clay capstone's `hasClassicalLimit` conjunct (`Targets/YangMillsMassGap.lean:454`) | Demands `⟨Ω, φ(Df) φ(g) Ω⟩ = −i ∫ f g` for the **Wightman** two-point function; that identity is the time-ordered Green's function's, and the Wightman function of any free field satisfies the homogeneous equation instead. The conjunct is unsatisfiable by every physical theory including the file's own free-field sanity check. | statement read; **verifier: confirmed** | L3: restate on the time-ordered / Euclidean two-point function, or drop the conjunct |
+| S8 | `Physics/QFT/FreeField/ScalarField.lean:898` `freeScalarField_fieldMap_map_add_axiom` (private) | Asserted additive on **all** of Fock space for every test function; the finder argues it is false by the mechanism the sibling axiom was refuted with. 9 carriers incl. `free_scalar_has_mass_gap` (`Targets/YangMillsMassGap.lean:786`), `freeScalarField_isWightman`. | **not** kernel-checked by me; **verifier: confirmed** | L3: same road as S1 |
+| S9 | the two registered refuted PVM axioms (`PVMIntegration.lean:2001`, `:5636`) | still declared; road-001 at 6/12. Not new. | `.refuted-axioms.json` | continue road-001 |
 
 Also confirmed: `hasMassGap_exists` is degenerate (`HasMassGap` has no vacuum
 conjunct, `ClampedIntegral.lean:810`); `OSTheory.hasMassGap` is satisfiable
@@ -459,85 +462,85 @@ version cells.
 
 ---
 
-## 4. Source — per unit (all 74 units; verifier passes running)
+## 4. Source — per unit (all 74 units, all verified)
 
-| unit | files | findings | crit / major / minor / enh | verdict conf/part/refut |
-|---|---|---|---|---|
-| U00 PhysProof (small dirs) | 1 | 12 | 0 / 1 / 6 / 5 | running |
-| U01 Algebra/LieGroup (part 1) | 5 | 29 | 0 / 3 / 19 / 7 | running |
-| U02 Algebra/LieGroup (part 2) | 1 | 13 | 0 / 2 / 5 / 6 | running |
-| U03 Analysis (small dirs) | 10 | 22 | 1 / 3 / 14 / 4 | running |
-| U04 Analysis/Hermitian | 1 | 11 | 0 / 1 / 5 / 5 | running |
-| U05 Analysis/Measure | 2 | 15 | 0 / 0 / 9 / 6 | running |
-| U06 Analysis/SpectralGap | 1 | 14 | 0 / 1 / 9 / 4 | running |
-| U07 Analysis/SpectralTheory (part 1) | 4 | 11 | 0 / 1 / 5 / 5 | running |
-| U08 Analysis/SpectralTheory (part 2) | 2 | 17 | 0 / 1 / 9 / 7 | running |
-| U09 Analysis/UnboundedOperator (part 1) | 4 | 14 | 0 / 1 / 9 / 4 | running |
-| U10 Analysis/UnboundedOperator (part 2) | 19 | 15 | 0 / 2 / 8 / 5 | running |
-| U11 Analysis/UnboundedOperator (part 3) | 5 | 14 | 0 / 0 / 8 / 6 | running |
-| U12 Analysis/UnboundedOperator (part 4) | 5 | 17 | 1 / 5 / 8 / 3 | running |
-| U13 Analysis/UnboundedOperator (part 5) | 3 | 11 | 1 / 2 / 4 / 4 | running |
-| U14 Analysis/UnboundedOperator (part 6) | 6 | 12 | 0 / 3 / 6 / 3 | running |
-| U15 Axioms | 1 | 20 | 0 / 7 / 11 / 2 | running |
-| U16 Bridge (small dirs) | 1 | 11 | 0 / 2 / 7 / 2 | running |
-| U17 CategoryTheory (small dirs) | 1 | 10 | 0 / 2 / 6 / 2 | running |
-| U18 Combinatorics (small dirs) | 1 | 8 | 0 / 2 / 4 / 2 | running |
-| U19 Computable (small dirs) | 1 | 17 | 0 / 4 / 9 / 4 | running |
-| U20 Foundations | 6 | 32 | 1 / 9 / 19 / 3 | running |
-| U21 Foundations (small dirs) | 7 | 28 | 2 / 8 / 14 / 4 | running |
-| U22 Foundations/Awareness | 15 | 21 | 0 / 2 / 15 / 4 | running |
-| U23 Foundations/Cognition | 8 | 23 | 0 / 2 / 14 / 7 | running |
-| U24 Foundations/ComputableAnalysis (part 1) | 6 | 18 | 4 / 4 / 7 / 3 | running |
-| U25 Foundations/ComputableAnalysis (part 2) | 2 | 15 | 0 / 7 / 4 / 4 | running |
-| U26 Foundations/ConstructorTheory | 4 | 19 | 0 / 8 / 8 / 3 | running |
-| U27 Foundations/InformationTheory | 6 | 13 | 0 / 0 / 4 / 9 | running |
-| U28 Foundations/InformationThermodynamics | 5 | 22 | 0 / 6 / 12 / 4 | running |
-| U29 Foundations/ItFromBit (part 1) | 13 | 19 | 1 / 5 / 10 / 3 | running |
-| U30 Foundations/ItFromBit (part 2) | 1 | 15 | 1 / 3 / 5 / 6 | running |
-| U31 Foundations/Metatheory | 14 | 21 | 0 / 4 / 15 / 2 | running |
-| U32 Foundations/Pregeometry | 12 | 25 | 2 / 4 / 13 / 6 | running |
-| U33 Foundations/ProofEconomy | 4 | 9 | 0 / 1 / 3 / 5 | running |
-| U34 Foundations/QuantumDarwinism | 15 | 25 | 0 / 5 / 15 / 5 | running |
-| U35 Geometry (small dirs) | 1 | 10 | 0 / 2 / 5 / 3 | running |
-| U36 Geometry/FiberBundle (part 1) | 11 | 22 | 0 / 7 / 12 / 3 | running |
-| U37 Geometry/FiberBundle (part 2) | 11 | 21 | 0 / 5 / 10 / 6 | running |
-| U38 Geometry/FiberBundle (part 3) | 8 | 14 | 1 / 4 / 6 / 3 | running |
-| U39 Interactive (small dirs) | 1 | 15 | 0 / 5 / 8 / 2 | running |
-| U40 Mathlib | 7 | 19 | 0 / 2 / 14 / 3 | running |
-| U41 Physics (small dirs) | 3 | 28 | 0 / 12 / 12 / 4 | running |
-| U42 Physics/Classical | 5 | 19 | 0 / 9 / 8 / 2 | running |
-| U43 Physics/CondensedMatter | 6 | 20 | 0 / 7 / 10 / 3 | running |
-| U44 Physics/Cosmology/CyclicUniverse | 8 | 22 | 0 / 6 / 11 / 5 | running |
-| U45 Physics/GUT | 7 | 19 | 1 / 4 / 11 / 3 | running |
-| U46 Physics/QFT/Axioms (part 1) | 8 | 26 | 0 / 6 / 15 / 5 | running |
-| U47 Physics/QFT/Axioms (part 2) | 2 | 19 | 1 / 3 / 12 / 3 | running |
-| U48 Physics/QFT/Constructive (part 1) | 18 | 25 | 1 / 7 / 11 / 6 | running |
-| U49 Physics/QFT/Constructive (part 2) | 5 | 16 | 0 / 4 / 8 / 4 | running |
-| U50 Physics/QFT/FreeField | 3 | 16 | 1 / 4 / 7 / 4 | running |
-| U51 Physics/Quantum (part 1) | 13 | 30 | 0 / 11 / 17 / 2 | running |
-| U52 Targets (part 1) | 11 | 53 | 0 / 15 / 31 / 7 | running |
-| U53 Targets (part 2) | 5 | 25 | 1 / 9 / 12 / 3 | running |
-| U54 Util (small dirs) | 5 | 14 | 0 / 3 / 10 / 1 | running |
-| U55 Validation (part 1) | 19 | 27 | 4 / 8 / 13 / 2 | running |
-| U55 Validation (part 1) — empirical lens | 19 | 13 | 0 / 6 / 5 / 2 | running |
-| U56 Validation (part 2) | 8 | 15 | 2 / 7 / 5 / 1 | running |
-| U56 Validation (part 2) — empirical lens | 8 | 13 | 0 / 3 / 8 / 2 | running |
-| U57 Validation/CondensedMatter | 7 | 21 | 0 / 5 / 10 / 6 | running |
-| U57 Validation/CondensedMatter — empirical lens | 7 | 17 | 0 / 7 / 10 / 0 | running |
-| U58 Validation/CosmologyGravity | 10 | 14 | 0 / 4 / 6 / 4 | running |
-| U58 Validation/CosmologyGravity — empirical lens | 10 | 17 | 0 / 1 / 9 / 7 | running |
-| U59 Validation/ParticlePhysics (part 1) | 16 | 25 | 2 / 10 / 9 / 4 | running |
-| U59 Validation/ParticlePhysics (part 1) — empirical lens | 16 | 16 | 0 / 7 / 8 / 1 | running |
-| U60 Validation/ParticlePhysics (part 2) | 3 | 15 | 0 / 2 / 9 / 4 | running |
-| U60 Validation/ParticlePhysics (part 2) — empirical lens | 3 | 12 | 0 / 3 / 6 / 3 | running |
-| U61 Validation/QuantumGravity | 11 | 43 | 3 / 11 / 23 / 6 | running |
-| U61 Validation/QuantumGravity — empirical lens | 11 | 13 | 1 / 5 / 6 / 1 | running |
-| U62 Validation/QuantumInfo | 9 | 16 | 0 / 5 / 9 / 2 | running |
-| U62 Validation/QuantumInfo — empirical lens | 9 | 15 | 0 / 8 / 3 / 4 | running |
-| U63 Wheeler | 8 | 22 | 0 / 5 / 13 / 4 | running |
-| toolchain-and-deps (cross-cutting) | — | 10 | 1 / 3 / 5 / 1 | running |
-| published-counts (cross-cutting) | — | 11 | 0 / 5 / 5 / 1 | running |
-| **total** | **421 files** | **1366** | | **0 / 0 / 0 so far** |
+| unit | files | findings | crit / major / minor / enh | verdict conf/part/refut | handled |
+|---|---|---|---|---|---|
+| U00 PhysProof (small dirs) | 1 | 12 | 0 / 1 / 6 / 5 | 11 / 0 / 1 | 1 |
+| U01 Algebra/LieGroup (part 1) | 5 | 29 | 0 / 3 / 19 / 7 | 21 / 8 / 0 | 0 |
+| U02 Algebra/LieGroup (part 2) | 1 | 13 | 0 / 2 / 5 / 6 | 10 / 3 / 0 | 1 |
+| U03 Analysis (small dirs) | 10 | 22 | 1 / 3 / 14 / 4 | 18 / 3 / 1 | 2 |
+| U04 Analysis/Hermitian | 1 | 11 | 0 / 1 / 5 / 5 | 8 / 3 / 0 | 0 |
+| U05 Analysis/Measure | 2 | 15 | 0 / 0 / 9 / 6 | 13 / 2 / 0 | 1 |
+| U06 Analysis/SpectralGap | 1 | 14 | 0 / 1 / 9 / 4 | 13 / 1 / 0 | 0 |
+| U07 Analysis/SpectralTheory (part 1) | 4 | 11 | 0 / 1 / 5 / 5 | 10 / 1 / 0 | 0 |
+| U08 Analysis/SpectralTheory (part 2) | 2 | 17 | 0 / 1 / 9 / 7 | 16 / 1 / 0 | 0 |
+| U09 Analysis/UnboundedOperator (part 1) | 4 | 14 | 0 / 1 / 9 / 4 | 10 / 4 / 0 | 0 |
+| U10 Analysis/UnboundedOperator (part 2) | 19 | 15 | 0 / 2 / 8 / 5 | 13 / 2 / 0 | 0 |
+| U11 Analysis/UnboundedOperator (part 3) | 5 | 14 | 0 / 0 / 8 / 6 | 11 / 3 / 0 | 0 |
+| U12 Analysis/UnboundedOperator (part 4) | 5 | 17 | 1 / 5 / 8 / 3 | 14 / 3 / 0 | 2 |
+| U13 Analysis/UnboundedOperator (part 5) | 3 | 11 | 1 / 2 / 4 / 4 | 9 / 2 / 0 | 0 |
+| U14 Analysis/UnboundedOperator (part 6) | 6 | 12 | 0 / 3 / 6 / 3 | 9 / 3 / 0 | 1 |
+| U15 Axioms | 1 | 20 | 0 / 7 / 11 / 2 | 17 / 3 / 0 | 0 |
+| U16 Bridge (small dirs) | 1 | 11 | 0 / 2 / 7 / 2 | 7 / 4 / 0 | 0 |
+| U17 CategoryTheory (small dirs) | 1 | 10 | 0 / 2 / 6 / 2 | 8 / 2 / 0 | 1 |
+| U18 Combinatorics (small dirs) | 1 | 8 | 0 / 2 / 4 / 2 | 8 / 0 / 0 | 2 |
+| U19 Computable (small dirs) | 1 | 17 | 0 / 4 / 9 / 4 | 15 / 2 / 0 | 0 |
+| U20 Foundations | 6 | 32 | 1 / 9 / 19 / 3 | 26 / 5 / 1 | 1 |
+| U21 Foundations (small dirs) | 7 | 28 | 2 / 8 / 14 / 4 | 24 / 4 / 0 | 3 |
+| U22 Foundations/Awareness | 15 | 21 | 0 / 2 / 15 / 4 | 16 / 5 / 0 | 1 |
+| U23 Foundations/Cognition | 8 | 23 | 0 / 2 / 14 / 7 | 20 / 3 / 0 | 0 |
+| U24 Foundations/ComputableAnalysis (part 1) | 6 | 18 | 4 / 4 / 7 / 3 | 17 / 1 / 0 | 0 |
+| U25 Foundations/ComputableAnalysis (part 2) | 2 | 15 | 0 / 7 / 4 / 4 | 14 / 1 / 0 | 0 |
+| U26 Foundations/ConstructorTheory | 4 | 19 | 0 / 8 / 8 / 3 | 15 / 4 / 0 | 2 |
+| U27 Foundations/InformationTheory | 6 | 13 | 0 / 0 / 4 / 9 | 12 / 1 / 0 | 0 |
+| U28 Foundations/InformationThermodynamics | 5 | 22 | 0 / 6 / 12 / 4 | 19 / 3 / 0 | 1 |
+| U29 Foundations/ItFromBit (part 1) | 13 | 19 | 1 / 5 / 10 / 3 | 16 / 3 / 0 | 0 |
+| U30 Foundations/ItFromBit (part 2) | 1 | 15 | 1 / 3 / 5 / 6 | 13 / 2 / 0 | 0 |
+| U31 Foundations/Metatheory | 14 | 21 | 0 / 4 / 15 / 2 | 19 / 2 / 0 | 0 |
+| U32 Foundations/Pregeometry | 12 | 25 | 2 / 4 / 13 / 6 | 21 / 3 / 1 | 1 |
+| U33 Foundations/ProofEconomy | 4 | 9 | 0 / 1 / 3 / 5 | 8 / 1 / 0 | 0 |
+| U34 Foundations/QuantumDarwinism | 15 | 25 | 0 / 5 / 15 / 5 | 16 / 7 / 1 | 2 |
+| U35 Geometry (small dirs) | 1 | 10 | 0 / 2 / 5 / 3 | 7 / 3 / 0 | 3 |
+| U36 Geometry/FiberBundle (part 1) | 11 | 22 | 0 / 7 / 12 / 3 | 17 / 5 / 0 | 1 |
+| U37 Geometry/FiberBundle (part 2) | 11 | 21 | 0 / 5 / 10 / 6 | 20 / 1 / 0 | 1 |
+| U38 Geometry/FiberBundle (part 3) | 8 | 14 | 1 / 4 / 6 / 3 | 11 / 2 / 1 | 3 |
+| U39 Interactive (small dirs) | 1 | 15 | 0 / 5 / 8 / 2 | 12 / 1 / 2 | 2 |
+| U40 Mathlib | 7 | 19 | 0 / 2 / 14 / 3 | 17 / 1 / 1 | 0 |
+| U41 Physics (small dirs) | 3 | 28 | 0 / 12 / 12 / 4 | 26 / 2 / 0 | 1 |
+| U42 Physics/Classical | 5 | 19 | 0 / 9 / 8 / 2 | 17 / 2 / 0 | 0 |
+| U43 Physics/CondensedMatter | 6 | 20 | 0 / 7 / 10 / 3 | 18 / 2 / 0 | 0 |
+| U44 Physics/Cosmology/CyclicUniverse | 8 | 22 | 0 / 6 / 11 / 5 | 18 / 3 / 1 | 5 |
+| U45 Physics/GUT | 7 | 19 | 1 / 4 / 11 / 3 | 16 / 3 / 0 | 1 |
+| U46 Physics/QFT/Axioms (part 1) | 8 | 26 | 0 / 6 / 15 / 5 | 22 / 3 / 1 | 3 |
+| U47 Physics/QFT/Axioms (part 2) | 2 | 19 | 1 / 3 / 12 / 3 | 18 / 1 / 0 | 1 |
+| U48 Physics/QFT/Constructive (part 1) | 18 | 25 | 1 / 7 / 11 / 6 | 21 / 4 / 0 | 1 |
+| U49 Physics/QFT/Constructive (part 2) | 5 | 16 | 0 / 4 / 8 / 4 | 12 / 3 / 1 | 2 |
+| U50 Physics/QFT/FreeField | 3 | 16 | 1 / 4 / 7 / 4 | 14 / 2 / 0 | 3 |
+| U51 Physics/Quantum (part 1) | 13 | 30 | 0 / 11 / 17 / 2 | 27 / 3 / 0 | 3 |
+| U52 Targets (part 1) | 11 | 53 | 0 / 15 / 31 / 7 | 46 / 7 / 0 | 6 |
+| U53 Targets (part 2) | 5 | 25 | 1 / 9 / 12 / 3 | 19 / 6 / 0 | 1 |
+| U54 Util (small dirs) | 5 | 14 | 0 / 3 / 10 / 1 | 12 / 2 / 0 | 1 |
+| U55 Validation (part 1) | 19 | 27 | 4 / 8 / 13 / 2 | 24 / 2 / 1 | 0 |
+| U55 Validation (part 1) — empirical | 19 | 13 | 0 / 6 / 5 / 2 | 11 / 2 / 0 | 0 |
+| U56 Validation (part 2) | 8 | 15 | 2 / 7 / 5 / 1 | 13 / 2 / 0 | 0 |
+| U56 Validation (part 2) — empirical | 8 | 13 | 0 / 3 / 8 / 2 | 8 / 5 / 0 | 3 |
+| U57 Validation/CondensedMatter | 7 | 21 | 0 / 5 / 10 / 6 | 20 / 1 / 0 | 1 |
+| U57 Validation/CondensedMatter — empirical | 7 | 17 | 0 / 7 / 10 / 0 | 14 / 3 / 0 | 0 |
+| U58 Validation/CosmologyGravity | 10 | 14 | 0 / 4 / 6 / 4 | 14 / 0 / 0 | 0 |
+| U58 Validation/CosmologyGravity — empirical | 10 | 17 | 0 / 1 / 9 / 7 | 14 / 2 / 1 | 2 |
+| U59 Validation/ParticlePhysics (part 1) | 16 | 25 | 2 / 10 / 9 / 4 | 24 / 1 / 0 | 0 |
+| U59 Validation/ParticlePhysics (part 1) — empirical | 16 | 16 | 0 / 7 / 8 / 1 | 15 / 1 / 0 | 0 |
+| U60 Validation/ParticlePhysics (part 2) | 3 | 15 | 0 / 2 / 9 / 4 | 15 / 0 / 0 | 0 |
+| U60 Validation/ParticlePhysics (part 2) — empirical | 3 | 12 | 0 / 3 / 6 / 3 | 11 / 1 / 0 | 0 |
+| U61 Validation/QuantumGravity | 11 | 43 | 3 / 11 / 23 / 6 | 38 / 5 / 0 | 1 |
+| U61 Validation/QuantumGravity — empirical | 11 | 13 | 1 / 5 / 6 / 1 | 9 / 4 / 0 | 5 |
+| U62 Validation/QuantumInfo | 9 | 16 | 0 / 5 / 9 / 2 | 14 / 2 / 0 | 0 |
+| U62 Validation/QuantumInfo — empirical | 9 | 15 | 0 / 8 / 3 / 4 | 12 / 3 / 0 | 3 |
+| U63 Wheeler | 8 | 22 | 0 / 5 / 13 / 4 | 13 / 9 / 0 | 0 |
+| toolchain-and-deps (cross-cutting) | — | 10 | 1 / 3 / 5 / 1 | 10 / 0 / 0 | 2 |
+| published-counts (cross-cutting) | — | 11 | 0 / 5 / 5 / 1 | 9 / 2 / 0 | 1 |
+| **total** | **421 files** | **1366** | **55 crit / 602 major (all findings)** | **1155 / 196 / 14** | **78** |
 
 Per-area highlights beyond §1:
 
@@ -599,9 +602,14 @@ Per-area highlights beyond §1:
 ## 5. Recommendations, ranked (autonomy level per AUTONOMY.md)
 
 **L3 — propose and wait**
-1. `prop-2026-09-04-001` (S1) and the S3–S7 soundness items: one soundness
-   bundle, each with its probe, each fixed by *strengthening or restating*,
-   never by weakening (Core Principle 5).
+1. The soundness bundle — `prop-2026-09-04-001` (S1), `prop-2026-09-08-001`
+   (S3, two axioms), and S4–S8 — each with its probe, each fixed by
+   *strengthening or restating*, never by weakening (Core Principle 5). Four
+   project axioms are now known false: `adjointFieldMap_exists_axiom`,
+   `constructSpectralPVM_domain_scalarMeasure_axiom`,
+   `bisectLimit_is_eigenvalue_axiom`, `bisectNth_converges_to_ith_axiom`. Only
+   the last two are single-axiom refutations; S2 is a joint inconsistency whose
+   culprit an in-tree pure-kernel theorem isolates.
 2. **awareness V4.2** erratum bundle (§3); **in-verse V1.5** erratum bundle
    (§3) — both L3-gated papers.
 3. Lean statement fixes listed in §1.3/§4 (`CameronMartinSpace`, `HasMassGap` vacuum conjunct, `OSTheory.hasMassGap`,
@@ -679,14 +687,17 @@ Per-area highlights beyond §1:
 
 ## 7. Not audited / limits
 
-- **Source units**: all 74 finder units are complete. The 74 source verifier
-  passes are running; until each lands, source findings are *finder-asserted,
-  orchestrator-spot-checked*, and §4's table says so.
-- **Verification rates**, for calibrating the unverified remainder: research
-  82 % confirmed / 17 % partially / 1 refuted; papers 85 % confirmed / 14 %
-  partially / 1 % refuted (7 of 742), 17 already-handled. "Partially" almost
-  always means the defect is real and the severity or wording needed
-  correcting, not that the defect is absent.
+- **Nothing is left unverified.** All 117 units are found and verified.
+  Verification rates: research 82 % confirmed / 17 % partially / 1 refuted;
+  papers 85 % / 14 % / 1 %; source 85 % / 14 % / 1 %. "Partially" almost always
+  means the defect is real and the severity or wording needed correcting.
+  22 findings were refuted outright, one of them mine (§1.3a); 87 were already
+  covered by an open proposal, a prior audit or a documented deliberate choice.
+- **One finding is uncheckable** (`cannot_check`) and is marked as such in
+  `raw/verdicts/`.
+- What the audit did *not* do: it read the served HTML and the in-repo bundles,
+  not the live site (403 to automated fetch); it sampled rather than read all
+  235 per-module HTML pages; and it proposes rather than applies every fix.
 - The live site returns 403 to automated fetch; deployed content was audited
   through the in-repo bundles, which the finders confirmed match `index.html`
   for every paper checked.

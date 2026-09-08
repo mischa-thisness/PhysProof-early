@@ -1,0 +1,32 @@
+U11__audit verifier PASS — 14/14 findings verdicted.
+reproduce: 11 confirmed, 3 partially, 0 refuted, 0 cannot_check
+handled:   14 novel (no prior U11 verdict, no .proposals.json entry, no commit to PhysProof/Analysis/UnboundedOperator/ since 2026-09-02)
+fix:       10 fix_ok, 3 fix_needs_change, 1 fix_wrong
+
+Own probes run (lake env lean, all pure-kernel unless noted):
+  p1  diagPVM_representsC_diagOpMax / diagOpMaxSpectralMeasure -> [propext, Classical.choice, Quot.sound]  (kills 001's live-axiom prose)
+  p2  gappedOperator_isSelfAdjoint' one-liner compiles verbatim, pure kernel  (confirms 002)
+  p3  gappedOperator_continuousSpectrum, gappedOperator_has_gap, momentumOperator_continuousSpectrum,
+      momentumOperator_isSelfAdjoint, diagOnBasis_spectrum, mulLp_spectrum, hille_yosida, lumer_phillips -> all pure kernel
+      + #check @lumer_phillips (RHS carries A.IsClosed, no density condition)  (003, 006, 009)
+  p4  essRange_gapSymbol re-proved with the 0 < D hypothesis DELETED, same body, pure kernel  (confirms 004)
+  p5  spectrum_conjL replaced by the Mathlib two-liner via AlgEquiv.spectrum_eq + conjContinuousAlgEquiv  (confirms 005)
+  WebFetch arXiv 2202.10730 -> Budde and Wegner, not Farkas  (confirms 013)
+
+Downgrades / corrections made:
+  003 partially — REFUTED sub-claim "all five modules claim axiom-cleanliness": grep -c axiom on
+      HilleYosida.lean and MomentumOperatorSpectrum.lean is 0. Only 3 of 5 carry the prose claim.
+  004 fix_needs_change — dropping hD from gappedOperator_has_gap makes the flagship gap conjunct
+      VACUOUS at D <= 0. Drop it only from essRange_gapSymbol (+ optionally the two safe forwards).
+  005 fix_needs_change — deleting the helpers orphans assert_no_sorry at :313/:314/:315.
+      Also: false at birth, not drift (2026-04-10 pin already contained d9996c5f3e).
+  006 partially / framing — an IFF with a redundant conjunct is not a weaker proposition, only
+      harder to apply. NEW adjacent defect: lumer_phillips docstring l.2764 lists "densely defined",
+      a hypothesis the Lean RHS does not carry.
+  012 fix_wrong — the module's prose honesty note is the correct form for an UNATTEMPTED gap;
+      adding a sorry would inflate open 7 -> 8 and invert the honest-count signal.
+
+Location errors corrected: 008 (hG_diss :2205, hG_inj :2298, not :1878/:1974);
+  011 (:267-277 and :441-451, not :243-262/:461-476); 002 (HasMassGapB lives under Analysis/SpectralTheory/).
+Unreproducible sub-claim flagged: 009's peer-library grep (physlib/OSforGFF/gaussian-field/bochner
+  are not vendored in .lake/packages) — does not affect the finding.

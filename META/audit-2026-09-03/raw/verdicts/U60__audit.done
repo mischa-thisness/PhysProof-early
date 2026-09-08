@@ -1,0 +1,26 @@
+U60__audit verifier pass complete — 15/15 findings verdicted.
+reproduce: 15 confirmed, 0 partially, 0 refuted, 0 cannot_check
+handled:   9 novel, 6 partially (duplicates inside this same audit run, not prior project handling)
+fix:       13 fix_ok, 2 fix_needs_change (011, 013)
+
+Files: PhysProof/Validation/ParticlePhysics/{SpectralTest,TopQuarkTest,WBosonTest}.lean
+Probes: scratchpad/agents/U60v/pv1.lean, pv2.lean (both compiled clean under `lake env lean`)
+
+Independently re-derived (exact rationals):
+  pass-22 residual = 19298.2 Hz (docstring says 4.5e6) -- kernel-bracketed 19298 < r < 19299
+  reduced-mass residual = 22989500103.3 Hz = 9.32e-6 rel (docstring says 10^-15)
+  y_t^2 = 0.98246050; band exits at -0.0404 / +0.0474 GeV (docstring says 0.03)
+  alpha->1S-2S chain = 2466038423672449 Hz, residual 2.2990e10 (proposed thm compiles)
+
+Duplicates to dedup in the report: 003=U60__empirical-009, 006=U60__empirical-003,
+007=U60__empirical-008, 011~U60__empirical-005/-011, 012~U59__audit-025, 013~U60__empirical-011.
+
+Two fixes must NOT be landed as written:
+  011 — kernel-backing the CDF @experiment row entrenches pass:true for the 7-sigma anomaly
+        the file exists to exclude (opposite of U60__empirical-005 and prop-2026-08-30-003);
+        the rydbergFrequency bound is the constant bracketing itself at ~500 sigma.
+  013 — do not add a 10th benchmark entry: "nine-entry" is printed at 15+ surfaces including
+        the published awareness paper. Tighten the existing entry instead (ratchet-legal).
+
+Side catch: .unused-hypothesis-report.json names the WRONG binder on `energy_ratio`
+(flags hR, which a probe shows is load-bearing; misses hn1/hn2, which are not).
