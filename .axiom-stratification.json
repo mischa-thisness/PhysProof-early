@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-01T02:37:05.115131+00:00",
+  "generated": "2026-09-08T01:51:41.562484+00:00",
   "axioms": [
     {
       "name": "ArisesFromOrthogonalizingEvolution",
@@ -356,7 +356,7 @@
     {
       "name": "integralBounded_indicatorBdd_tendsto_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5196,
+      "line": 5636,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -436,7 +436,7 @@
     {
       "name": "spectralPVM_exists_axiom",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 551,
+      "line": 565,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -452,7 +452,7 @@
     {
       "name": "tendsto_product_tfc_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2272,
+      "line": 2095,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -570,28 +570,12 @@
       "reason": "Instance axiom for Spin10 (Killing-Cartan classification)"
     },
     {
-      "name": "adjointFieldMap_exists_axiom",
-      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 259,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Physics standard: Wightman axiom: adjoint field existence"
-    },
-    {
       "name": "compact_simple_classification",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
       "line": 850,
       "level": 3,
       "level_name": "Physics Standard",
       "reason": "Physics standard: Killing-Cartan classification theorem"
-    },
-    {
-      "name": "constructSpectralPVM_domain_scalarMeasure_axiom",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 802,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Physics standard (references: reed, simon)"
     },
     {
       "name": "inclPS_Spin10",
@@ -1326,11 +1310,9 @@
         "WickTwoPointCompatible.placeholder",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "transferMatrix_spectral_square_root_exists",
-        "adjointFieldMap_exists_axiom",
         "OSHamiltonian_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "cameron_martin_withDensity_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -1346,6 +1328,17 @@
       ]
     },
     {
+      "node_id": "constructor_impossibility_triangle",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "ConstructorRetainsAbility.placeholder",
+        "[open sorry in ovd]",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
       "node_id": "continuum",
       "trust_level": 6,
       "trust_name": "Open Sorry",
@@ -1354,10 +1347,20 @@
         "[open sorry in os_recon]",
         "transferMatrix_spectral_square_root_exists",
         "OSHamiltonian_axiom",
-        "adjointFieldMap_exists_axiom",
         "cameron_martin_withDensity_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "cpt_theorem",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "wightman_forward_tube_analyticity_axiom",
+        "wightman_reconstruction_antiunitary_axiom",
+        "[open sorry in ovd]",
+        "stones_theorem_bijection_nontrivial_axiom",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -1431,11 +1434,9 @@
         "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -1486,15 +1487,23 @@
         "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
         "constructive_yang_mills_existence_axiom"
+      ]
+    },
+    {
+      "node_id": "epstein_glaser",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in ovd]",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -1508,6 +1517,37 @@
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "su_n_simply_connected_axiom"
+      ]
+    },
+    {
+      "node_id": "free_field",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "freeScalarField_separable_axiom",
+        "freeScalarField_poincareRep_axiom",
+        "freeScalarField_poincareRep_mul_axiom",
+        "freeScalarField_poincareRep_one_axiom",
+        "freeScalarField_poincareRep_unitary_axiom",
+        "freeScalarField_vacuum_invariant_axiom",
+        "freeScalarField_vacuum_unique_axiom",
+        "freeScalarField_energyMomentumOp_axiom",
+        "freeScalarField_momentum_selfAdjoint_axiom",
+        "freeScalarField_jointSpectralMeasure_axiom",
+        "freeScalarField_spectralCondition_axiom",
+        "freeScalarField_fieldMap_map_add_axiom",
+        "freeScalarField_fieldMap_map_smul_axiom",
+        "freeScalarField_covariance_axiom",
+        "freeScalarField_translations_generated_axiom",
+        "freeScalarField_locality_axiom",
+        "bosonGramPerm_cons_laplace",
+        "fermionDualMapExt",
+        "fermionDualMapExt_ιMulti",
+        "fermionDualMapExt_add",
+        "fermionDualMapExt_smul",
+        "[open sorry in ovd]",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -1574,8 +1614,6 @@
         "LieGroupRepIsSmooth.placeholder",
         "PatiSalamSpinIsomorphismHolds.placeholder",
         "[open sorry in renormalization_group]",
-        "adjointFieldMap_exists_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "mathlib_debt_limit_cluster_decomposition",
@@ -1601,6 +1639,18 @@
         "mathlib_debt_limit_cluster_decomposition",
         "mathlib_debt_limit_temperedness",
         "transferMatrix_spectral_square_root_exists"
+      ]
+    },
+    {
+      "node_id": "haag_kastler",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "borchers_wightman_hk_net",
+        "borchers_wightman_hk_gap_transfer",
+        "[open sorry in ovd]",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -1652,9 +1702,7 @@
         "[open sorry in lcqft]",
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
-        "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -1682,10 +1730,8 @@
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "transferMatrix_spectral_square_root_exists",
         "OSHamiltonian_axiom",
-        "adjointFieldMap_exists_axiom",
         "cameron_martin_withDensity_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -1700,10 +1746,8 @@
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "transferMatrix_spectral_square_root_exists",
         "OSHamiltonian_axiom",
-        "adjointFieldMap_exists_axiom",
         "cameron_martin_withDensity_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -1719,9 +1763,28 @@
         "[open sorry in lcqft]",
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
-        "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "mass_gap_def",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "tendsto_product_tfc_axiom",
+        "[open sorry in ovd]",
+        "stones_theorem_bijection_nontrivial_axiom"
+      ]
+    },
+    {
+      "node_id": "mass_gap_impossible",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "ConstructorRetainsAbility.placeholder",
+        "[open sorry in ovd]",
+        "stones_theorem_bijection_nontrivial_axiom",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -1809,11 +1872,9 @@
         "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -1866,11 +1927,9 @@
         "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -1923,11 +1982,9 @@
         "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -1978,11 +2035,9 @@
         "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -1997,10 +2052,18 @@
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "[open sorry in os_recon]",
         "OSHamiltonian_axiom",
-        "adjointFieldMap_exists_axiom",
         "cameron_martin_withDensity_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "ovd",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in ovd]",
+        "stones_theorem_bijection_nontrivial_axiom",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -2076,11 +2139,9 @@
         "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -2180,11 +2241,9 @@
         "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -2206,9 +2265,7 @@
         "strongSubadditivity_axiom",
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
-        "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -2244,6 +2301,26 @@
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "su_n_simply_connected_axiom"
+      ]
+    },
+    {
+      "node_id": "triangle_pattern_meta",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "ConstructorRetainsAbility.placeholder",
+        "BDActionContinuumLimitHolds.placeholder",
+        "VolumeOperatorSelfAdjointHolds.placeholder",
+        "SpinNetworkFromTriangulationHolds.placeholder",
+        "SpinNetworkHolonomyHolds.placeholder",
+        "order_plus_number_eq_geometry",
+        "bekenstein_constrains_causet_size",
+        "clebschGordan_equivariant_iso_inhabited_axiom",
+        "[open sorry in ovd]",
+        "LieGroupRepIsSmooth.placeholder",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "su_n_simply_connected_axiom",
+        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -2290,11 +2367,9 @@
         "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "adjointFieldMap_exists_axiom",
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
@@ -2311,6 +2386,29 @@
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "su_n_simply_connected_axiom"
+      ]
+    },
+    {
+      "node_id": "wick_rotation",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "WickTwoPointCompatible.placeholder",
+        "[open sorry in ovd]",
+        "OSHamiltonian_axiom",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "cameron_martin_withDensity_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "wightman",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "[open sorry in ovd]",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -2348,12 +2446,10 @@
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "adjointFieldMap_exists_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "[open sorry in ovd]",
         "tendsto_product_tfc_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "[open sorry in os_recon]",
         "stones_theorem_bijection_nontrivial_axiom",
         "LieAlgValued2FormIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
@@ -2563,18 +2659,6 @@
       ]
     },
     {
-      "node_id": "constructor_impossibility_triangle",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "ConstructorRetainsAbility.placeholder",
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
       "node_id": "constructor_info_medium",
       "trust_level": 4,
       "trust_name": "Physics Extended",
@@ -2627,38 +2711,6 @@
       ]
     },
     {
-      "node_id": "free_field",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "freeScalarField_separable_axiom",
-        "freeScalarField_poincareRep_axiom",
-        "freeScalarField_poincareRep_mul_axiom",
-        "freeScalarField_poincareRep_one_axiom",
-        "freeScalarField_poincareRep_unitary_axiom",
-        "freeScalarField_vacuum_invariant_axiom",
-        "freeScalarField_vacuum_unique_axiom",
-        "freeScalarField_energyMomentumOp_axiom",
-        "freeScalarField_momentum_selfAdjoint_axiom",
-        "freeScalarField_jointSpectralMeasure_axiom",
-        "freeScalarField_spectralCondition_axiom",
-        "freeScalarField_fieldMap_map_add_axiom",
-        "freeScalarField_fieldMap_map_smul_axiom",
-        "freeScalarField_covariance_axiom",
-        "freeScalarField_translations_generated_axiom",
-        "freeScalarField_locality_axiom",
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul",
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
       "node_id": "holographic_entropy",
       "trust_level": 4,
       "trust_name": "Physics Extended",
@@ -2695,18 +2747,6 @@
       "axioms_in_closure": [
         "correspondence_falsifier_specified_to_H1",
         "correspondence_falsifier_axiom_discharged_to_H2"
-      ]
-    },
-    {
-      "node_id": "mass_gap_impossible",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "ConstructorRetainsAbility.placeholder",
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -2779,7 +2819,6 @@
         "berry_keating_operator_existence_axiom",
         "MontgomeryPairCorrelationHolds.placeholder",
         "ConnesTraceFormulaHolds.placeholder",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom",
         "stones_theorem_bijection_nontrivial_axiom"
       ]
@@ -2896,27 +2935,6 @@
       ]
     },
     {
-      "node_id": "triangle_pattern_meta",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "ConstructorRetainsAbility.placeholder",
-        "BDActionContinuumLimitHolds.placeholder",
-        "VolumeOperatorSelfAdjointHolds.placeholder",
-        "SpinNetworkFromTriangulationHolds.placeholder",
-        "SpinNetworkHolonomyHolds.placeholder",
-        "order_plus_number_eq_geometry",
-        "bekenstein_constrains_causet_size",
-        "clebschGordan_equivariant_iso_inhabited_axiom",
-        "adjointFieldMap_exists_axiom",
-        "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "su_n_simply_connected_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
       "node_id": "wheeler_dewitt",
       "trust_level": 4,
       "trust_name": "Physics Extended",
@@ -2925,21 +2943,6 @@
         "PageWoottersMechanismHolds.placeholder",
         "HartleHawkingNoBoundaryHolds.placeholder",
         "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
-      "node_id": "wick_rotation",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "WickTwoPointCompatible.placeholder",
-        "adjointFieldMap_exists_axiom",
-        "OSHamiltonian_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "cameron_martin_withDensity_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
         "tendsto_product_tfc_axiom"
       ]
     },
@@ -2960,189 +2963,6 @@
       ]
     },
     {
-      "node_id": "cpt_theorem",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "wightman_forward_tube_analyticity_axiom",
-        "wightman_reconstruction_antiunitary_axiom",
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_bb_bound",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_commensurability_origin",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_desitter_constraints",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_entropy",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_fine_tuning",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_periodicity",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_spectrum",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_test",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_time_symmetry",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
-        "bisectLimit_is_eigenvalue_axiom",
-        "bisectNth_converges_to_ith_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "epstein_glaser",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
-      "node_id": "haag_kastler",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "borchers_wightman_hk_net",
-        "borchers_wightman_hk_gap_transfer",
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
-      "node_id": "hilbert_schmidt",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
-      "node_id": "mass_gap_def",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom",
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
       "node_id": "nonlocal_realism",
       "trust_level": 3,
       "trust_name": "Physics Standard",
@@ -3157,26 +2977,6 @@
       "axioms_in_closure": [
         "OSHamiltonian_axiom",
         "cameron_martin_withDensity_axiom"
-      ]
-    },
-    {
-      "node_id": "ovd",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
-      "node_id": "perron_frobenius",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -3277,35 +3077,6 @@
       ]
     },
     {
-      "node_id": "schrodinger",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
-      "node_id": "spectral_thm",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
-      "node_id": "stones_thm",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
-      ]
-    },
-    {
       "node_id": "thermo_limit",
       "trust_level": 3,
       "trust_name": "Physics Standard",
@@ -3313,17 +3084,6 @@
         "mathlib_debt_limit_cluster_decomposition",
         "mathlib_debt_limit_temperedness",
         "transferMatrix_spectral_square_root_exists"
-      ]
-    },
-    {
-      "node_id": "wightman",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -3347,6 +3107,123 @@
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_bb_bound",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_commensurability_origin",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_desitter_constraints",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_entropy",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_fine_tuning",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_periodicity",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_spectrum",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_test",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "tendsto_product_tfc_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_time_symmetry",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "countEigsBelow_eq_spectrum_count",
+        "bisectLimit_is_eigenvalue_axiom",
+        "bisectNth_converges_to_ith_axiom",
+        "tendsto_product_tfc_axiom",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
       ]
     },
@@ -3421,6 +3298,14 @@
       ]
     },
     {
+      "node_id": "hilbert_schmidt",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
       "node_id": "lattice_gap",
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
@@ -3455,6 +3340,14 @@
       ]
     },
     {
+      "node_id": "perron_frobenius",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
       "node_id": "pvm_bridge",
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
@@ -3481,6 +3374,15 @@
       ]
     },
     {
+      "node_id": "schrodinger",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
       "node_id": "spectral_hierarchy",
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
@@ -3490,6 +3392,34 @@
         "cubitt_perez_wolf_encoding_halting",
         "finite_lattice_gap_decidable_axiom",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "spectral_thm",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "stones_thm",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "tendsto_product_tfc_axiom"
+      ]
+    },
+    {
+      "node_id": "tegmark_ipam_compiled",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "cubitt_perez_wolf_encoding",
+        "cubitt_perez_wolf_encoding_computable",
+        "cubitt_perez_wolf_encoding_halting",
+        "finite_lattice_gap_decidable_axiom"
       ]
     },
     {
@@ -3506,6 +3436,17 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "transferMatrix_spectral_square_root_exists"
+      ]
+    },
+    {
+      "node_id": "verification_asymmetry",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "cubitt_perez_wolf_encoding",
+        "cubitt_perez_wolf_encoding_computable",
+        "cubitt_perez_wolf_encoding_halting",
+        "finite_lattice_gap_decidable_axiom"
       ]
     },
     {
@@ -3912,6 +3853,12 @@
     },
     {
       "node_id": "classical_and_pta_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "clock_representation",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4349,6 +4296,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "hidden_symmetry",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "higgs_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4631,6 +4584,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "modularity_signature",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "momentum_operator_spectrum",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4698,6 +4657,12 @@
     },
     {
       "node_id": "page_wootters_time_emergence_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "pareto_mdl",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4991,6 +4956,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "starvation_bound",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "stress_tensor",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -5129,6 +5100,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "vericoding_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "wboson_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -5196,18 +5173,18 @@
     }
   ],
   "stats": {
-    "total_axioms": 158,
+    "total_axioms": 156,
     "by_level": {
       "2": 64,
-      "3": 24,
+      "3": 22,
       "4": 69,
       "5": 1
     },
-    "avg_trust_level": 2.11,
-    "avg_node_trust_level": 2.11,
+    "avg_trust_level": 2.13,
+    "avg_node_trust_level": 2.13,
     "avg_axiom_level": 3.04,
-    "nodes_total": 431,
-    "nodes_at_level_0_1": 278,
-    "nodes_at_level_3_plus": 130
+    "nodes_total": 439,
+    "nodes_at_level_0_1": 284,
+    "nodes_at_level_3_plus": 116
   }
 }

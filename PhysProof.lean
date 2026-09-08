@@ -358,6 +358,19 @@ import PhysProof.CategoryTheory.CechSetCohomology
 -- s879: the live-import hollow-triangle motif (SheafOfSorries' open
 -- live-graph question, resolved at motif level on measured data)
 import PhysProof.Foundations.Metatheory.LiveImportHollow
+
+-- Interpretability (recovered 2026-09-07 from the live dashboard, which was
+-- being published from a clone absent from this repo and from origin; the
+-- modules existed nowhere in git. Provenance and the recovery method are in
+-- META/orphaned-dashboard-tree-2026-09-07/README.md.)
+import PhysProof.Foundations.Interpretability.ClockRepresentation
+import PhysProof.Foundations.Interpretability.HiddenSymmetry
+import PhysProof.Foundations.Interpretability.ModularitySignature
+import PhysProof.Foundations.Interpretability.ParetoMDL
+import PhysProof.Foundations.Interpretability.StarvationBound
+import PhysProof.Foundations.Interpretability.VerificationAsymmetry
+import PhysProof.Foundations.Metatheory.TegmarkIPAM
+import PhysProof.Validation.VericodingTest
 import PhysProof.Foundations.Metatheory.ChiangTest
 import PhysProof.Foundations.Metatheory.CompressionIntelligence
 -- Foundations: Metatheory (Phase 10 — Global Workspace / J-lens paper, s713)

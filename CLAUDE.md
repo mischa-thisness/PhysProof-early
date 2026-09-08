@@ -292,8 +292,8 @@ Clean full `lake build` at 2026-09-07 (8732 jobs, 0 errors, all 6 linters passin
 
 ### Sorry Stats
 - Open: 9 (+1 orphaned DB record(s) with no live declaration)
-- Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 35 (= open + permanent)
+- Permanent (by design): 29 — documented admissions; DO NOT DISCHARGE
+- Sorry tokens in source: 38 (= open + permanent)
 - Done: 647 — 549 genuine · 77 axiom-discharged · 21 specified (conditional-form)
 - Sorry-transitive: 8 — kernel closure carries `sorryAx`; NOT proved, excluded from done (new bucket 2026-09-07)
 - Done (historical): 819 — 145 excluded as stale: 118 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-09-07)
