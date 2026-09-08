@@ -1,7 +1,7 @@
 {
-  "generated": "2026-09-01T02:37:33.989363+00:00",
-  "total_axioms": 160,
-  "total_findings": 70,
+  "generated": "2026-09-08T01:31:30.340218+00:00",
+  "total_axioms": 158,
+  "total_findings": 68,
   "findings": [
     {
       "theorem": "killingForm_negative_definite",
@@ -54,9 +54,9 @@
     {
       "theorem": "spectralPVM_exists",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 566,
+      "line": 580,
       "axiom": "spectralPVM_exists_axiom",
-      "axiom_location": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean:551",
+      "axiom_location": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean:565",
       "proof_preview": "spectralPVM_exists_axiom T"
     },
     {
@@ -70,26 +70,10 @@
     {
       "theorem": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5211,
+      "line": 5651,
       "axiom": "integralBounded_indicatorBdd_tendsto_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:5196",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:5636",
       "proof_preview": "integralBounded_indicatorBdd_tendsto_axiom E f hf_meas x"
-    },
-    {
-      "theorem": "constructSpectralPVM_domain_scalarMeasure",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 821,
-      "axiom": "constructSpectralPVM_domain_scalarMeasure_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:802",
-      "proof_preview": "constructSpectralPVM_domain_scalarMeasure_axiom T hsa                                                                                       "
-    },
-    {
-      "theorem": "tendsto_product_tfc",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2285,
-      "axiom": "tendsto_product_tfc_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:2272",
-      "proof_preview": "tendsto_product_tfc_axiom (hf_meas := hf_meas) (hg_meas := hg_meas) E f g x hx"
     },
     {
       "theorem": "bisectLimit_is_eigenvalue",

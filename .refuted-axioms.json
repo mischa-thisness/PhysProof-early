@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Registry of project axioms that are KERNEL-REFUTED (False is derivable from the axiom as stated) yet still declared in the tree. Consumed by scripts/detect-warrant-empty.py (s887, process-reform R2): any declaration whose axiom closure contains a member is warrant-empty — its proof may do real work, but its warrant is void. Members are CURRENTLY-DECLARED axioms only; a refuted axiom that gets deleted leaves the registry (the s840 horizontalLift_ode_* pair predates it for exactly that reason). Adding a member requires a kernel-checked refutation theorem, named here. Removing a member requires the axiom's deletion or restatement, named here in `retired` with the session.",
+  "description": "Registry of project axioms that are KERNEL-REFUTED (False is derivable from the axiom as stated) yet still declared in the tree. Consumed by scripts/detect-warrant-empty.py (s887, process-reform R2): any declaration whose axiom closure contains a member is warrant-empty — its proof may do real work, but its warrant is void. Members are CURRENTLY-DECLARED axioms only; a refuted axiom that gets deleted leaves the registry (the s840 horizontalLift_ode_* pair predates it for exactly that reason). Adding a member requires a kernel-checked refutation theorem, named here. Removing a member requires the axiom's deletion or restatement, named here in `retired` with the session. `retired` holds axioms that were refuted AND then deleted: they are no longer declared, so they can carry no consumers and must not feed the warrant-empty join, but the refutation and the reason for deletion are kept here rather than lost to a commit message.",
   "axioms": [
     {
       "name": "weighted_stepFun_L2_convergence",
@@ -28,5 +28,37 @@
       "retirement_road": "same road as weighted_stepFun_L2_convergence (prop-2026-08-08-005)"
     }
   ],
-  "retired": []
+  "retired": [
+    {
+      "name": "adjointFieldMap_exists_axiom",
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "refuted_session": 902,
+      "refuted_date": "2026-09-07",
+      "deleted_session": 902,
+      "deleted_date": "2026-09-07",
+      "refutation": "Probe.axiom_refuted : False, with #print axioms returning exactly [propext, Classical.choice, Quot.sound, adjointFieldMap_exists_axiom] -- a SINGLE-axiom refutation, no joint-inconsistency ambiguity. The axiom asserted Riesz representability of x |-> <phi(f)x, y> for EVERY operator-valued distribution with no boundedness hypothesis; Riesz needs the functional bounded and an OVD field map is in general unbounded. The declaration one screen below it (adjointFieldMap) already stated the correct condition in prose and the axiom dropped the clause.",
+      "refutation_decls": [
+        "axiom_refuted"
+      ],
+      "reproducer": "META/audit-2026-09-03/ovd-refute.lean.txt",
+      "resolution": "DELETED. adjointFieldMap_vec and adjointFieldMap_vec_spec now carry honest sorrys (the def tagged @[nolint sorryInDef] deliberately, so the hole shows in #print axioms rather than being hidden behind an opaque constant); OperatorValuedDistribution.adjoint inherits sorryAx and moved from genuine to the sorry_transitive bucket. The real repair is a boundedness field on the OperatorValuedDistribution structure -- a breaking change to every constructor, identified and deferred in s197 and still deferred.",
+      "authorized_by": "Mischa, 2026-09-07 (s840 pattern: delete now, accept the holes)"
+    },
+    {
+      "name": "constructSpectralPVM_domain_scalarMeasure_axiom",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "refuted_session": 807,
+      "refuted_date": "2026-09-07",
+      "deleted_session": 902,
+      "deleted_date": "2026-09-07",
+      "refutation": "domain_secondMoment_characterisation_yields_false (SpectralTheorem.lean, pure kernel: propext, Classical.choice, Quot.sound). It quantifies UNIVERSALLY over the PVM assignment (E : forall T, T.IsSelfAdjoint -> ProjectionValuedMeasure H) and derives False from the second-moment domain characterisation given one self-adjoint operator with proper domain, so the characterisation fails for EVERY assignment and the axiom was an instance of a refuted schema. NOTE on attribution: the earlier probe exists_selfAdjoint_proper_domain_yields_false carries BOTH this axiom and spectralPVM_exists_axiom, so on its own it shows only that the pair is jointly inconsistent. The universal theorem is what isolates the culprit; spectralPVM_exists_axiom merely supplies the subject term and, being independent of ZFC (s805), could not have been refuted.",
+      "refutation_decls": [
+        "domain_secondMoment_characterisation_yields_false",
+        "constructSpectralPVM_domain_scalarMeasure_axiom_yields_false"
+      ],
+      "reproducer": "META/audit-2026-09-03/spectral-domain-axiom-refute.lean.txt",
+      "resolution": "DELETED, together with its private wrapper constructSpectralPVM_domain_scalarMeasure, the s771 SUPERSESSION PRESENCE PIN that rode the wrapper (whose own comment named this as its trigger), and the public corollary exists_selfAdjoint_proper_domain_yields_false that exported the inconsistency. Cost zero headline: all three carriers were in-module and two were refutation artifacts. The true statement lives at its honest home, BoundedTransformLift.mem_domain_iff_integrable_sq.",
+      "authorized_by": "Mischa, 2026-09-07"
+    }
+  ]
 }

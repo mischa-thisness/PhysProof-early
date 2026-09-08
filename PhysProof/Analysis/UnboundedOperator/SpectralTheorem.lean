@@ -796,80 +796,43 @@ private theorem idℂ_comp_invBT_bdd :
 -- as the correct fix path in session 147.
 -- ============================================================
 
-/-- **SUPERSEDED (s771 — Stage 2 of `META/spectral-general-case-program-2026-07-23.md`).**
-The mathematical content of this axiom — `D(T)` is exactly the set of
-vectors with finite spectral second moment — is now a THEOREM at its
-honest home: `BoundedTransformLift.mem_domain_iff_integrable_sq`
-(`Analysis/SpectralTheory/BoundedTransformLift.lean` §14), stated as
-genuine measure-theoretic integrability against the CONSTRUCTED
-`spectralBorelPVMUnbounded`. Machine-checked control pair:
-`SpectralGeneralCaseAudit.lean` §12 (the superseding theorem's closure
-does NOT contain this axiom; the private wrapper below still does —
-presence pin in this file's certificate block). The supersession was
-gated on the represents-design proposals (prop-2026-07-23-002,
-prop-2026-07-27-001), both approved by Mischa 2026-07-30 and executed in
-s771. This integer-grid `BddAbove` surface over `constructSpectralPVM`
-remains only as the private legacy statement; it is OFF the discharge
-queue — do not attempt to prove it here, and do not add new consumers.
+/-! ### RETIRED: `constructSpectralPVM_domain_scalarMeasure_axiom` (2026-09-07)
 
---- original docstring (s148/s239) below ---
+**The axiom was FALSE, and its falsity is a theorem in this file.**
 
-The correct domain characterization for the spectral PVM via scalar
-measures: D(T) equals the set of vectors with finite second moment.
+It characterised `D(T)` as an integer-grid second-moment `BddAbove` set over
+`constructSpectralPVM`. `domain_secondMoment_characterisation_yields_false`
+(below, pure kernel: `propext`, `Classical.choice`, `Quot.sound`) refutes that
+characterisation for **every** assignment of PVMs to self-adjoint operators —
+it quantifies over `E : ∀ T, T.IsSelfAdjoint → ProjectionValuedMeasure H` — so
+the axiom was an instance of a refuted schema. `spectralPVM_exists_axiom`
+appeared alongside it in the s808 closure only because it supplies the subject
+term; being independent of ZFC (s805) it was never a co-defendant.
 
-`D(T) = {x ∈ H : sup_n Σ_{|k|≤n} k² · ⟨x, E_T(Ico(k,k+1))x⟩ < ∞}`
+Retired under Mischa's 2026-09-07 instruction, following the s840 pattern:
+delete now, accept the holes. Deleted with it, having no other consumer:
 
-The sum `Σ_k k² · ⟨x, E_T(Ico(k,k+1))x⟩` is the truncated second moment
-of the spectral distribution μ_x(S) = ⟨x, E_T(S)x⟩. By the energy identity,
-this equals `‖Tx‖²` in the limit. The truncated sums use the PVM's
-scalarMeasure directly (via `inner x (E.proj(Ico(k,k+1)) x)`), bypassing
-the integer-grid stepApprox/integralBounded that causes the collapse issue.
+- `constructSpectralPVM_domain_scalarMeasure` — the private wrapper whose body
+  was the axiom, and the s771 §12 supersession presence pin that rode it. Its
+  own certificate said the pin failing "fires the zero-consumer deletion
+  proposal"; this is that deletion.
+- `exists_selfAdjoint_proper_domain_yields_false` — the public corollary that
+  discharged the refutation's hypothesis *against the axiom*. With the axiom
+  gone there is no inconsistency left to export, which is the point.
 
-This is the mathematically correct statement replacing the false
-`constructSpectralPVM_domain_eq` (which claimed D(T) = D(integralUnbounded),
-but the RHS = H for the pushforward PVM due to integer-grid collapse).
+**What survives, and is the honest record:**
+`domain_secondMoment_characterisation_yields_false` (the universal refutation)
+and `constructSpectralPVM_domain_scalarMeasure_axiom_yields_false` (the same
+refutation with the characterisation taken as a hypothesis, so it still names
+what was wrong without asserting it).
 
-## Proof strategy
+**The true statement lives elsewhere.** The mathematical content the axiom was
+reaching for is a theorem at its honest home:
+`BoundedTransformLift.mem_domain_iff_integrable_sq`, stated as genuine
+measure-theoretic integrability against the constructed
+`spectralBorelPVMUnbounded`. That is the supersession s771 landed; this
+deletion is its last step. Do not restate the integer-grid surface here. -/
 
-Forward: x ∈ D(T) implies ‖Tx‖² = ∫ λ² dμ_x < ∞ via bounded transform.
-Reverse: finite second moment implies truncated spectral vectors are Cauchy,
-and T is closed (self-adjoint), so the limit lies in D(T).
-
-The key difference from the old approach: we work with the scalar measure
-`μ_x(S) = ⟨x, E_T(S)x⟩` directly, using Lebesgue-Stieltjes integration
-against the PVM projections, not through the integer-grid `integralBounded`.
-
-Reference: Reed & Simon Vol I, Thm VIII.4 (energy identity);
-Schmüdgen, *Unbounded Self-adjoint Operators*, Thm 5.8. -/
-private axiom constructSpectralPVM_domain_scalarMeasure_axiom
-    (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
-    (T.domain : Set H) =
-    {x : H | BddAbove (Set.range (fun n : ℕ =>
-      Finset.sum (Finset.Icc (-(n : ℤ)) n) (fun k =>
-        (k : ℝ) ^ 2 * Complex.re (@inner ℂ H _
-          x (((constructSpectralPVM T hsa).proj
-            (Set.Ico (k : ℝ) ((k : ℝ) + 1))).toClm
-              x)))))}
-
-/-- **Mathlib debt discharge (session 239):** Second-moment characterization
-    of `D(T)` via the scalar spectral measure (session 148 replacement
-    for the false `constructSpectralPVM_domain_eq`). This statement is
-    *true* — it is the energy identity for self-adjoint operators.
-    Blocked in-tree on the bounded-transform identity chain
-    (`T = B·(I+T²)^{1/2}` → `‖Tx‖² = ∫ λ² dμ_x`) which would close it
-    in ~100 lines once the scalar-PVM-measure infrastructure is in
-    place. Citations: Reed-Simon Vol I Thm VIII.4; Schmüdgen,
-    *Unbounded Self-adjoint Operators on Hilbert Space*, Thm 5.8. -/
-private theorem constructSpectralPVM_domain_scalarMeasure
-    (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
-    (T.domain : Set H) =
-    {x : H | BddAbove (Set.range (fun n : ℕ =>
-      Finset.sum (Finset.Icc (-(n : ℤ)) n) (fun k =>
-        (k : ℝ) ^ 2 * Complex.re (@inner ℂ H _
-          x (((constructSpectralPVM T hsa).proj
-            (Set.Ico (k : ℝ) ((k : ℝ) + 1))).toClm
-              x)))))} :=
-  constructSpectralPVM_domain_scalarMeasure_axiom T hsa
 
 /-! ### The right-hand side collapses (session 806)
 
@@ -1062,31 +1025,13 @@ theorem domain_secondMoment_characterisation_yields_false
 assert_no_sorry domain_secondMoment_characterisation_yields_false
 assert_pure_kernel domain_secondMoment_characterisation_yields_false
 
-/-- **Public consequence: the spectral axiom set is inconsistent as soon as one
-    self-adjoint operator fails to act on everything (session 807).**
-
-    The hypothesis of the theorem above is discharged here against the axiom
-    itself, which is legal inside this module and is the whole point: the
-    resulting statement is public, so a downstream module can instantiate it at
-    a concrete operator without needing to name the private axiom, and without
-    this file gaining a dependency on any concrete-operator module.
-
-    `#print axioms` on this theorem names
-    `constructSpectralPVM_domain_scalarMeasure_axiom` explicitly, which is the
-    honest reading: the inconsistency is *that axiom's*, and anything derived
-    through here inherits it rather than hiding it.
-
-    The instantiation exists — `diagOpMax (fun k : ℕ => (k : ℝ))` is
-    self-adjoint (`diagOpMax_isSelfAdjoint`) with a proper domain
-    (`maxDomain_natCast_ne_top`, s807) — and belongs downstream of both
-    modules, not here. -/
-theorem exists_selfAdjoint_proper_domain_yields_false
-    (T₀ : UnboundedOperator H) (hsa₀ : T₀.IsSelfAdjoint)
-    (hproper : (T₀.domain : Set H) ≠ Set.univ) : False :=
-  constructSpectralPVM_domain_scalarMeasure_axiom_yields_false
-    (fun T hsa => constructSpectralPVM_domain_scalarMeasure T hsa) T₀ hsa₀ hproper
-
-assert_no_sorry exists_selfAdjoint_proper_domain_yields_false
+/-! **Deleted 2026-09-07 with the axiom it instantiated:**
+`exists_selfAdjoint_proper_domain_yields_false`. It took the refutation's
+hypothesis and discharged it against
+`constructSpectralPVM_domain_scalarMeasure_axiom`, exporting the inconsistency
+publicly so a downstream module could instantiate it at a concrete operator
+(`diagOpMax (fun k : ℕ => (k : ℝ))`, s807). The axiom is gone, so the premise
+is gone. The two theorems above keep the refutation itself on the record. -/
 
 end SecondMomentCollapse
 
@@ -2242,13 +2187,17 @@ assert_no_sorry stepApprox_eq_of_proj_Ico_eq
 -- assert_no_sorry scalarMeasure_eq_of_bounded_integrals_agree -- skip: 2 isolated helper sorrys remain
 -- assert_no_sorry bounded_integrals_agree_of_represents -- skip: transitive sorry via integralBounded chain (stepApprox_convergence). Source-level proof complete; kernel transitive.
 -- assert_no_sorry proj_inner_diag_of_measurable_agreement -- skip: declared as axiom (no body to check)
-assert_no_sorry constructSpectralPVM_domain_scalarMeasure
--- s771 SUPERSESSION PRESENCE PIN (the positive half of the §12 control pair
--- in SpectralGeneralCaseAudit.lean — it lives HERE because the wrapper is
--- private and only visible in this module): the legacy wrapper still rides
--- the superseded axiom. If this line ever fails, the axiom lost its last
--- consumer and the zero-consumer deletion proposal fires (Stage-5 idiom).
-assert_uses_axiom_matching constructSpectralPVM_domain_scalarMeasure uses
-  "constructSpectralPVM_domain_scalarMeasure_axiom"
+-- s771 SUPERSESSION PRESENCE PIN — RETIRED 2026-09-07 by reaching its own
+-- stated end state. The pin asserted that the private wrapper
+-- `constructSpectralPVM_domain_scalarMeasure` still rode
+-- `constructSpectralPVM_domain_scalarMeasure_axiom`, and said in its own
+-- comment: "If this line ever fails, the axiom lost its last consumer and the
+-- zero-consumer deletion proposal fires." The axiom was then shown false
+-- outright (`domain_secondMoment_characterisation_yields_false`, pure kernel),
+-- so wrapper and axiom were both deleted rather than merely un-consumed. A pin
+-- on an absent declaration cannot be a control, so it goes with them; the
+-- absence half of the §12 control pair lives in SpectralGeneralCaseAudit.lean.
+assert_no_sorry domain_secondMoment_characterisation_yields_false
+assert_pure_kernel domain_secondMoment_characterisation_yields_false
 end PhysProof
 -- ============================================================

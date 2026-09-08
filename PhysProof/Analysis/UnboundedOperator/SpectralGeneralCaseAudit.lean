@@ -106,6 +106,12 @@ again (the anti-rot policy from the s731 ST-A7 certificates). -/
 -- constructSpectralPVM_domain_scalarMeasure_axiom's statement), so its
 -- presence control re-homes to `spectralPVM`, the surviving choose base —
 -- keeping every string pin on that axiom below honest.
+-- 2026-09-07: the last link of that chain is gone — the terminal axiom was
+-- deleted as FALSE. `constructSpectralPVM` now occurs only in the hypothesis
+-- of the conditional refutation, so the chain ends in a refutation artifact,
+-- not in a claim. The presence control below still passes and still tests
+-- something real (spectralPVM genuinely rides the axiom); what changed is the
+-- REASON the axiom is retained, which is now weaker than this note recorded.
 assert_uses_axiom_matching spectralPVM uses
   "PhysProof.spectralPVM_exists_axiom"
 
@@ -510,16 +516,28 @@ the CONSTRUCTED `spectralBorelPVMUnbounded`. The supersession was gated on
 the represents-design proposals (prop-2026-07-23-002, prop-2026-07-27-001),
 approved 2026-07-30 and executed in s771.
 
-The pins below are the machine-checked supersession claim, per the §10
-idiom. NEGATIVE pins: the superseding theorem's closure contains neither
-the superseded axiom, nor either PVM-integration debt axiom, nor
-`spectral_theorem_axiom` — supersession would be circular if the new
-surface secretly rode the old one. The POSITIVE (presence) pin — the
-legacy private wrapper `constructSpectralPVM_domain_scalarMeasure` still
-riding its axiom — lives in `SpectralTheorem.lean`'s certificate block,
-because the wrapper is `private` and only visible there. If that pin ever
-fails, the axiom lost its last consumer and the zero-consumer deletion
-proposal fires (program Stage-5 idiom). -/
+**Stage 5 completed 2026-09-07: the axiom is deleted, and not for being
+un-consumed.** It was shown FALSE outright — the second-moment
+characterisation fails for *every* assignment of PVMs to self-adjoint
+operators, by `SpectralTheorem.domain_secondMoment_characterisation_yields_false`
+(pure kernel: `propext`, `Classical.choice`, `Quot.sound`). So the axiom
+was an instance of a refuted schema, not merely superseded debt. Deleted
+with it: the private wrapper `constructSpectralPVM_domain_scalarMeasure`,
+the positive presence pin that rode it, and the public corollary
+`exists_selfAdjoint_proper_domain_yields_false` that exported the
+inconsistency. Retired under Mischa's 2026-09-07 instruction, s840 pattern.
+
+**Read the pins below accordingly.** They are `assert_not_axiom_matching`
+against a name that no longer denotes anything, so they can no longer
+FAIL — they are absence guards against reintroduction by that name, not
+supersession controls, and they are not evidence that the supersession
+holds. The live evidence for supersession is the superseding theorem
+itself (`mem_domain_iff_integrable_sq`, §14) together with the remaining
+negative pins against axioms that DO still exist
+(`spectral_theorem_axiom`, `weighted_stepFun_L2_convergence`), which can
+still fail and therefore still test something. Keeping a pin that cannot
+fail is only honest while it is labelled as one — see the s852
+`gates_that_cannot_fail` finding. -/
 
 assert_not_axiom_matching PhysProof.BoundedTransformLift.mem_domain_iff_integrable_sq
   uses "constructSpectralPVM_domain_scalarMeasure_axiom"

@@ -24,7 +24,7 @@ would have written.
 > physics-formalising projects like ours can in-principle have.
 >
 > The interesting technical contribution is the *honest-count
-> framework*: <!-- AUTO-STATE:counts:total -->855<!-- /AUTO-STATE:counts:total --> typechecking declarations partition into
+> framework*: <!-- AUTO-STATE:counts:total -->857<!-- /AUTO-STATE:counts:total --> typechecking declarations partition into
 > genuine proofs, conditional-form specifications,
 > axiom-discharged capstones, vacuous closures, and stuck sorrys.
 > A classifier runs at every build and publishes a JSON file the
@@ -120,8 +120,8 @@ about it" framings.
 > What makes this different from "AI mathematics" projects you
 > have probably seen:
 >
-> We publish honest counts. Of <!-- AUTO-STATE:counts:total -->855<!-- /AUTO-STATE:counts:total --> typechecking declarations,
-> the honest headline is <!-- AUTO-STATE:counts:headline -->656 = 557 genuine + 21 specified + 78 axiom-discharged (excl. 3 vacuous + 12 warrant-empty + 7 inhabitation-only)<!-- /AUTO-STATE:counts:headline -->,
+> We publish honest counts. Of <!-- AUTO-STATE:counts:total -->857<!-- /AUTO-STATE:counts:total --> typechecking declarations,
+> the honest headline is <!-- AUTO-STATE:counts:headline -->647 = 549 genuine + 21 specified + 77 axiom-discharged (excl. 3 vacuous + 12 warrant-empty + 7 inhabitation-only + 8 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->,
 > with <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions,
 > do-not-discharge by policy). The dashboard's "proved" pill opens a
 > modal showing this breakdown live. We refuse the headline

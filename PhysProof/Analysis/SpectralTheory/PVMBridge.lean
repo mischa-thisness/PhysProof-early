@@ -538,6 +538,20 @@ end BoundedSelfAdjoint
     waits on the spectralPVM-consumer migration (~500-800 LOC, priced
     in Axioms/MathLibDebt.lean).
 
+    **The last link of that chain changed 2026-09-07.** The terminal
+    axiom was deleted for being FALSE (universal refutation:
+    `SpectralTheorem.domain_secondMoment_characterisation_yields_false`,
+    pure kernel). `constructSpectralPVM` now appears in exactly one
+    statement — the HYPOTHESIS of
+    `constructSpectralPVM_domain_scalarMeasure_axiom_yields_false`,
+    the conditional form of that refutation, which names the false
+    characterisation without asserting it. So this axiom's surviving
+    consumer chain terminates in a refutation artifact rather than in a
+    claim the library makes. That is a weaker warrant for keeping it
+    than the s797 grep recorded, and re-pricing the migration against
+    it is open work, not a settled reason. Do not read the sentence
+    above as still current on its own.
+
     **References.**
     * Reed & Simon Vol. I, Thm VII.7-VII.8 (spectral theorem, PVM form).
     * Birman & Solomyak, *Spectral Theory of Self-Adjoint Operators*,
@@ -613,7 +627,10 @@ live-consumed via `spectralPVM_exists` → `spectralPVM` →
 `constructSpectralPVM` (SpectralTheorem.lean) → the statement of
 `constructSpectralPVM_domain_scalarMeasure_axiom`; its deletion waits
 on the spectralPVM-consumer migration (~500-800 LOC, priced in
-Axioms/MathLibDebt.lean).
+Axioms/MathLibDebt.lean). **Superseded 2026-09-07:** that terminal axiom
+was deleted as FALSE, so the chain now ends in the hypothesis of the
+conditional refutation rather than in a live claim — see the expanded
+note on the `spectralPVM_exists_axiom` docstring above.
 ══════════════════════════════════════════════════════════════════════ -/
 
 /-- For a self-adjoint unbounded operator T, the imaginary unit i is in the

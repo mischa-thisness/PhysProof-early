@@ -288,16 +288,17 @@ distinction explicit. See heartbeat 85 for extended reflection.
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Clean full `lake build` at 2026-09-07 (8732 jobs, 0 errors, all 6 linters passing) after the two refuted-axiom retirements.
 
 ### Sorry Stats
-- Open: 7 (+1 orphaned DB record(s) with no live declaration)
+- Open: 9 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 26 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 33 (= open + permanent)
-- Done: 656 — 557 genuine · 78 axiom-discharged · 21 specified (conditional-form)
-- Done (historical): 819 — 144 excluded as stale: 117 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-09-07)
+- Sorry tokens in source: 35 (= open + permanent)
+- Done: 647 — 549 genuine · 77 axiom-discharged · 21 specified (conditional-form)
+- Sorry-transitive: 8 — kernel closure carries `sorryAx`; NOT proved, excluded from done (new bucket 2026-09-07)
+- Done (historical): 819 — 145 excluded as stale: 118 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-09-07)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 7
+- Ready: 9
 - Blocked: 0
 - Stuck: 0
 

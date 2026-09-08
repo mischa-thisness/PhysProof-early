@@ -193,12 +193,65 @@ def _inhabitation_only_names():
             for e in reg.get("entries", []) if e.get("name")}
 
 
+def _sorry_transitive_names():
+    """Short decl names whose transitive KERNEL closure contains `sorryAx`.
+
+    Read straight off `.axiom-closure-census.json` — the kernel's own answer
+    via `collectAxioms`, not a source scan. A declaration here is not proved:
+    something it depends on is still a `sorry`, whether or not its own body
+    contains one. That is strictly weaker than every other "done" bucket, so
+    it is checked FIRST among the refinements (2026-09-07).
+
+    Why this bucket has to exist. The sorry scanner counts `sorry` TOKENS in
+    a declaration's own text, so a theorem with a clean body that calls a
+    sorry'd definition scanned as fully proved and was bucketed `genuine`.
+    Eight done records were in that state when this landed: the six-member
+    holonomy / parallelTransport cluster in `Connection.lean` and the two
+    WickRotation results, all inheriting `sorryAx` from the s840 deletion of
+    the `horizontalLift_ode_*` pair, plus `OperatorValuedDistribution.adjoint`
+    from the 2026-09-07 deletion of `adjointFieldMap_exists_axiom`. Both
+    deletions were correct and directed; what was wrong was that the holes
+    they deliberately opened kept being counted as proofs.
+
+    Missing census ⇒ empty set: the bucket degrades to nothing rather than
+    crashing, matching `_warrant_empty_names`. Note that this makes the
+    bucket FAIL OPEN — a stale or absent census silently returns everything
+    to `genuine` — so the census must be regenerated before the classifier
+    for the count to mean anything. `make axiom-carriers` does that in ~6 s.
+
+    Returns (module, short-name) PAIRS, not bare short names, and the join
+    is on both. Bare short names over-count: `adjoint` names two unrelated
+    declarations here, `OperatorValuedDistribution.adjoint` (carries
+    `sorryAx`) and `UnboundedOperator.adjoint` (pure kernel — `propext`,
+    `Classical.choice`, `Quot.sound`), and a last-segment match pulled the
+    innocent one into the bucket on this bucket's first run. Caught by
+    checking the census for every entry whose last segment is `adjoint`
+    instead of trusting the count. `_warrant_empty_names` above still joins
+    on bare short names and has the same latent hazard.
+    """
+    census = load_json(AXIOM_CENSUS_PATH, {})
+    impure = census.get("impure", {}) or {}
+    return {(rec.get("module") or "", decl.split(".")[-1])
+            for decl, rec in impure.items()
+            if "sorryAx" in (rec.get("axioms") or [])}
+
+
+def _module_of_file(path):
+    """`PhysProof/A/B/C.lean` -> `PhysProof.A.B.C`, matching the census's
+    `module` field. Returns "" for a missing/odd path so the caller's tuple
+    simply fails to match rather than matching everything."""
+    if not path or not path.endswith(".lean"):
+        return ""
+    return path[:-len(".lean")].replace("/", ".")
+
+
 def build_classifier():
     conditional = load_json(CONDITIONAL_REPORT, {"conditional_form": []})
     axiom_disc = load_json(AXIOM_DISCHARGE_REPORT, {"findings": []})
     exfalso = load_json(EXFALSO_REPORT, {"findings": []})
     warrant_empty = _warrant_empty_names()
     inhabitation_only = _inhabitation_only_names()
+    sorry_transitive = _sorry_transitive_names()
 
     specified = {e["name"] for e in conditional.get("conditional_form", [])}
     specified |= {e["name"] for e in conditional.get("tautological", [])}
@@ -299,6 +352,13 @@ def build_classifier():
         # warrant_empty outranks inhabitation_only: a kernel refutation is
         # stronger evidence than a weak witness.
         base = name.split()[-1] if name else name  # strip 'theorem '/'def ' prefix
+        # sorry_transitive outranks both: warrant-empty and inhabitation-only
+        # describe a COMPLETE proof whose warrant or witness is bad, whereas
+        # `sorryAx` in the closure means the proof is not finished at all.
+        # Checked first so a declaration that is both is reported by the
+        # stronger defect (2026-09-07).
+        if (_module_of_file(entry.get("file")), base) in sorry_transitive:
+            return "sorry_transitive"
         if base in warrant_empty:
             return "warrant_empty"
         if base in inhabitation_only:
@@ -313,6 +373,7 @@ def build_classifier():
         "vacuous_by_source": vacuous_by_source,
         "warrant_empty_set": warrant_empty,
         "inhabitation_only_set": inhabitation_only,
+        "sorry_transitive_set": sorry_transitive,
     }
 
 
@@ -349,7 +410,7 @@ def main():
 
     counts = {
         "genuine": 0, "specified": 0, "axiom_discharged": 0, "vacuous": 0,
-        "warrant_empty": 0, "inhabitation_only": 0,
+        "warrant_empty": 0, "inhabitation_only": 0, "sorry_transitive": 0,
         "stale": 0,
         "stuck": 0, "ready": 0, "blocked": 0, "open": 0, "other": 0,
     }
@@ -636,7 +697,8 @@ def main():
     wemp = counts["warrant_empty"]
     inhab = counts["inhabitation_only"]
     stale = counts["stale"]
-    headline_done = gen + spec + axd  # excl. vacuous + warrant_empty + inhabitation_only + stale
+    # excl. vacuous + warrant_empty + inhabitation_only + sorry_transitive + stale
+    headline_done = gen + spec + axd
 
     if args.summary:
         print(f"done (headline) = {headline_done}; genuine = {gen}; specified = {spec}; "

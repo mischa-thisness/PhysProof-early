@@ -205,6 +205,7 @@ def render_counts_headline() -> str:
     vac = counts.get("vacuous", 0)
     wemp = counts.get("warrant_empty", 0)
     inhab = counts.get("inhabitation_only", 0)
+    sorryt = counts.get("sorry_transitive", 0)
     headline = c.get("headline_done", genuine + specified + axd)
     excl = []
     if vac:
@@ -213,6 +214,11 @@ def render_counts_headline() -> str:
         excl.append(f"{wemp} warrant-empty")
     if inhab:
         excl.append(f"{inhab} inhabitation-only")
+    if sorryt:
+        # 2026-09-07 bucket: kernel closure carries `sorryAx`, so the
+        # declaration is not proved at all. Listed with the other exclusions
+        # so the published headline states every discount it applied.
+        excl.append(f"{sorryt} sorry-transitive")
     excl_s = f" (excl. {' + '.join(excl)})" if excl else ""
     return (
         f"{headline} = {genuine} genuine + {specified} specified + "

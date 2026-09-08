@@ -1,9 +1,9 @@
 {
- "generated": "2026-09-01T07:52:18.083878+00:00",
- "lean_max_mtime": 1788248768.0902722,
- "scanned": 18807,
+ "generated": "2026-09-08T01:26:45.768034+00:00",
+ "lean_max_mtime": 1788830654.402722,
+ "scanned": 18803,
  "pure": 18060,
- "impure_count": 747,
+ "impure_count": 743,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -1846,31 +1846,25 @@
   "PhysProof.OperatorValuedDistribution.adjoint": {
    "module": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
    "axioms": [
-    "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom"
+    "sorryAx"
    ]
   },
   "PhysProof.OperatorValuedDistribution.adjointFieldMap": {
    "module": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
    "axioms": [
-    "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom"
-   ]
-  },
-  "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom": {
-   "module": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
-   "axioms": [
-    "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom"
+    "sorryAx"
    ]
   },
   "PhysProof.OperatorValuedDistribution.adjointFieldMap_vec": {
    "module": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
    "axioms": [
-    "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom"
+    "sorryAx"
    ]
   },
   "PhysProof.OperatorValuedDistribution.adjointFieldMap_vec_spec": {
    "module": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
    "axioms": [
-    "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom"
+    "sorryAx"
    ]
   },
   "PhysProof.PVMRepresents": {
@@ -2941,13 +2935,6 @@
    "module": "PhysProof.Physics.GUT.SymmetryBreaking",
    "axioms": [
     "PhysProof.ElitzurTheoremHolds.placeholder"
-   ]
-  },
-  "PhysProof.exists_selfAdjoint_proper_domain_yields_false": {
-   "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
-   "axioms": [
-    "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom",
-    "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom"
    ]
   },
   "PhysProof.finite_lattice_gap_decidable": {
@@ -4385,20 +4372,6 @@
     "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom"
    ]
   },
-  "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.constructSpectralPVM_domain_scalarMeasure": {
-   "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
-   "axioms": [
-    "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom",
-    "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom"
-   ]
-  },
-  "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom": {
-   "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
-   "axioms": [
-    "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom",
-    "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom"
-   ]
-  },
   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.ib_fun_indep": {
    "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
    "axioms": [
@@ -5795,6 +5768,55 @@
    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_fieldMap_map_smul_axiom",
    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
   ],
+  "sorryAx": [
+   "PhysProof.Awareness.sun_alphabetization_closure_open",
+   "PhysProof.Awareness.sun_empirical_self_coupling_open",
+   "PhysProof.Awareness.sun_honest_classifier_absent",
+   "PhysProof.Cognition.boxological_alignment_not_verification",
+   "PhysProof.Cognition.exogenous_parameters_unpriced",
+   "PhysProof.Cognition.smm_convergence_unexhibited",
+   "PhysProof.Constructive.uv_stability",
+   "PhysProof.InformationThermodynamics.a1_selfmodel_regress_unpriced_open",
+   "PhysProof.InformationThermodynamics.quantum_exact_cost_open",
+   "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional",
+   "PhysProof.Metatheory.Chiang.first_person_voice_tension",
+   "PhysProof.Metatheory.Chiang.structural_weightiness_gap",
+   "PhysProof.Metatheory.Compression.compression_is_not_understanding",
+   "PhysProof.Metatheory.Compression.loss_minimization_is_not_agency",
+   "PhysProof.Metatheory.Compression.optimal_compressor_unrealizable",
+   "PhysProof.Metatheory.GlobalWorkspace.jlens_true_workspace_gap",
+   "PhysProof.Metatheory.GlobalWorkspace.workspace_monitoring_sufficiency_gap",
+   "PhysProof.Metatheory.HonestGaps.is_implies_ought_gap",
+   "PhysProof.Metatheory.HonestGaps.predicate_extension_gap",
+   "PhysProof.Metatheory.HonestGaps.vagueness_ontological_gap",
+   "PhysProof.Metatheory.LanguageOfThought.language_as_compression_tool_uncompared",
+   "PhysProof.Metatheory.LanguageOfThought.lot_positive_format_open",
+   "PhysProof.Metatheory.LanguageOfThought.single_channel_report_independence_gap",
+   "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+   "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1_unconditional",
+   "PhysProof.Metatheory.TaoICM.community_acceptance_not_author_optimizable",
+   "PhysProof.Metatheory.TaoICM.expert_talk_gate_has_no_verifier",
+   "PhysProof.Metatheory.TaoICM.values_codification_meets_is_ought",
+   "PhysProof.Metatheory.self_verification_chain",
+   "PhysProof.OperatorValuedDistribution.adjoint",
+   "PhysProof.OperatorValuedDistribution.adjointFieldMap",
+   "PhysProof.OperatorValuedDistribution.adjointFieldMap_vec",
+   "PhysProof.OperatorValuedDistribution.adjointFieldMap_vec_spec",
+   "PhysProof.Wightman_massGap_implies_OS_massGap",
+   "PhysProof.holonomy",
+   "PhysProof.holonomyGroup",
+   "PhysProof.holonomyGroup_one_mem",
+   "PhysProof.holonomy_spec",
+   "PhysProof.horizontalLift_exists_unconditional",
+   "PhysProof.horizontalLift_unique",
+   "PhysProof.latticeGapSurvivesContinuumLimit_unconditional",
+   "PhysProof.massGap_equivalence",
+   "PhysProof.parallelTransport",
+   "PhysProof.parallelTransport_const_loop",
+   "PhysProof.parallelTransport_fiber",
+   "PhysProof.parallelTransport_same_fiber",
+   "PhysProof.wick_rotation_wightman_to_schwinger"
+  ],
   "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence": [
    "PhysProof.PVMRepresents",
    "PhysProof.ProjectionValuedMeasure.IndicatorBddRefutation.integralBounded_bad_eq_zero",
@@ -5841,51 +5863,6 @@
    "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.ib_fun_indep",
    "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.inner_tfc_eq",
    "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom"
-  ],
-  "sorryAx": [
-   "PhysProof.Awareness.sun_alphabetization_closure_open",
-   "PhysProof.Awareness.sun_empirical_self_coupling_open",
-   "PhysProof.Awareness.sun_honest_classifier_absent",
-   "PhysProof.Cognition.boxological_alignment_not_verification",
-   "PhysProof.Cognition.exogenous_parameters_unpriced",
-   "PhysProof.Cognition.smm_convergence_unexhibited",
-   "PhysProof.Constructive.uv_stability",
-   "PhysProof.InformationThermodynamics.a1_selfmodel_regress_unpriced_open",
-   "PhysProof.InformationThermodynamics.quantum_exact_cost_open",
-   "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional",
-   "PhysProof.Metatheory.Chiang.first_person_voice_tension",
-   "PhysProof.Metatheory.Chiang.structural_weightiness_gap",
-   "PhysProof.Metatheory.Compression.compression_is_not_understanding",
-   "PhysProof.Metatheory.Compression.loss_minimization_is_not_agency",
-   "PhysProof.Metatheory.Compression.optimal_compressor_unrealizable",
-   "PhysProof.Metatheory.GlobalWorkspace.jlens_true_workspace_gap",
-   "PhysProof.Metatheory.GlobalWorkspace.workspace_monitoring_sufficiency_gap",
-   "PhysProof.Metatheory.HonestGaps.is_implies_ought_gap",
-   "PhysProof.Metatheory.HonestGaps.predicate_extension_gap",
-   "PhysProof.Metatheory.HonestGaps.vagueness_ontological_gap",
-   "PhysProof.Metatheory.LanguageOfThought.language_as_compression_tool_uncompared",
-   "PhysProof.Metatheory.LanguageOfThought.lot_positive_format_open",
-   "PhysProof.Metatheory.LanguageOfThought.single_channel_report_independence_gap",
-   "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2_unconditional",
-   "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1_unconditional",
-   "PhysProof.Metatheory.TaoICM.community_acceptance_not_author_optimizable",
-   "PhysProof.Metatheory.TaoICM.expert_talk_gate_has_no_verifier",
-   "PhysProof.Metatheory.TaoICM.values_codification_meets_is_ought",
-   "PhysProof.Metatheory.self_verification_chain",
-   "PhysProof.Wightman_massGap_implies_OS_massGap",
-   "PhysProof.holonomy",
-   "PhysProof.holonomyGroup",
-   "PhysProof.holonomyGroup_one_mem",
-   "PhysProof.holonomy_spec",
-   "PhysProof.horizontalLift_exists_unconditional",
-   "PhysProof.horizontalLift_unique",
-   "PhysProof.latticeGapSurvivesContinuumLimit_unconditional",
-   "PhysProof.massGap_equivalence",
-   "PhysProof.parallelTransport",
-   "PhysProof.parallelTransport_const_loop",
-   "PhysProof.parallelTransport_fiber",
-   "PhysProof.parallelTransport_same_fiber",
-   "PhysProof.wick_rotation_wightman_to_schwinger"
   ],
   "PhysProof.compact_simple_classification": [
    "PhysProof.compact_simple_classification",
@@ -6656,16 +6633,6 @@
    "PhysProof.unary_bitmap_agree",
    "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructure.0.PhysProof.bitmap_nonzero_tail_eq_canonical"
   ],
-  "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom": [
-   "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom_yields_false",
-   "PhysProof.exists_selfAdjoint_proper_domain_yields_false",
-   "PhysProof.spectralPVM",
-   "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists",
-   "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.constructSpectralPVM",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.constructSpectralPVM_domain_scalarMeasure",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom"
-  ],
   "_private.PhysProof.Geometry.FiberBundle.GaugeTransformation.0.PhysProof.gaugeElement_inv_continuous_axiom": [
    "PhysProof.GaugeQuotientSpace",
    "PhysProof.GaugeTransformation.inv'",
@@ -6764,13 +6731,6 @@
    "PhysProof.instT2SpaceG\u2082",
    "PhysProof.instTopologicalSpaceG\u2082"
   ],
-  "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom": [
-   "PhysProof.OperatorValuedDistribution.adjoint",
-   "PhysProof.OperatorValuedDistribution.adjointFieldMap",
-   "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
-   "PhysProof.OperatorValuedDistribution.adjointFieldMap_vec",
-   "PhysProof.OperatorValuedDistribution.adjointFieldMap_vec_spec"
-  ],
   "PhysProof.cubitt_perez_wolf_encoding": [
    "PhysProof.cubittPerezWolfEncodingProperty",
    "PhysProof.cubitt_perez_wolf_encoding",
@@ -6798,6 +6758,13 @@
    "PhysProof.cpt_theorem_unconditional",
    "PhysProof.jost_cpt_theorem",
    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+  ],
+  "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom": [
+   "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom_yields_false",
+   "PhysProof.spectralPVM",
+   "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists",
+   "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom",
+   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.constructSpectralPVM"
   ],
   "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": [
    "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder",
@@ -6878,11 +6845,6 @@
    "PhysProof.cameron_martin",
    "PhysProof.cameron_martin_withDensity",
    "_private.PhysProof.Analysis.FunctionalIntegral.GaussianMeasure.0.PhysProof.cameron_martin_withDensity_axiom"
-  ],
-  "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom": [
-   "PhysProof.exists_selfAdjoint_proper_domain_yields_false",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.constructSpectralPVM_domain_scalarMeasure",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom"
   ],
   "PhysProof.BekensteinVerificationBoundHolds.placeholder": [
    "PhysProof.BekensteinVerificationBoundHolds.placeholder",

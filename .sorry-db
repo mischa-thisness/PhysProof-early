@@ -1,21 +1,21 @@
 {
-  "generated": "2026-09-07T14:11:22.230928",
+  "generated": "2026-09-07T19:31:24.881231",
   "stats": {
-    "total": 8,
-    "open": 7,
+    "total": 10,
+    "open": 9,
     "orphaned": 1,
-    "total_sorry_tokens": 8,
-    "done": 656,
+    "total_sorry_tokens": 10,
+    "done": 647,
     "done_historical": 819,
     "provenance_census": {
-      "present": 678,
+      "present": 677,
       "axiomatized": 4,
-      "vanished": 117,
+      "vanished": 118,
       "missing": 23,
       "unverifiable": 0
     },
     "vacuous": 3,
-    "ready": 7,
+    "ready": 9,
     "blocked": 0,
     "stuck": 0,
     "permanent": 26,
@@ -28,9 +28,9 @@
         "done_tokens": 58
       },
       "1": {
-        "open": 0,
+        "open": 2,
         "done": 171,
-        "open_tokens": 0,
+        "open_tokens": 2,
         "done_tokens": 171
       },
       "2": {
@@ -94,7 +94,7 @@
         "done_tokens": 4
       }
     },
-    "done_scanner_raw": 675,
+    "done_scanner_raw": 674,
     "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
@@ -3138,7 +3138,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:54:15.027962",
       "last_attempt_notes": "OVD version proved; WightmanAxioms version stuck (needs nuclear theorem)",
-      "line": 232,
+      "line": 240,
       "missing_typeclasses": [],
       "name": "def wightmanFunction",
       "reference": "[Streater & Wightman, Ch. 3](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -3190,6 +3190,78 @@
       "provenance": "vanished"
     },
     {
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "line": 346,
+      "name": "def adjointFieldMap_vec",
+      "kind": "def",
+      "decl_name": "adjointFieldMap_vec",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "stones_thm",
+        "tempered_dist"
+      ],
+      "blocks": [
+        "digital_physics",
+        "wightman"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "line": 361,
+      "name": "theorem adjointFieldMap_vec_spec",
+      "kind": "theorem",
+      "decl_name": "adjointFieldMap_vec_spec",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "stones_thm",
+        "tempered_dist"
+      ],
+      "blocks": [
+        "digital_physics",
+        "wightman"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "open"
+    },
+    {
       "attempts": 0,
       "blocked_by": [
         "stones_thm",
@@ -3212,7 +3284,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T10:40:09.154156",
       "last_attempt_notes": "",
-      "line": 327,
+      "line": 407,
       "missing_typeclasses": [],
       "name": "def adjoint",
       "reference": "[Streater & Wightman, Ch. 3](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -3223,7 +3295,7 @@
       "strategy": "Define \u03c6*(f) on D using the inner product identity.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "sorry_transitive",
       "provenance": "present"
     },
     {
@@ -4766,7 +4838,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 566,
+      "line": 580,
       "name": "theorem spectralPVM_exists",
       "kind": "theorem",
       "decl_name": "spectralPVM_exists",
@@ -4798,42 +4870,6 @@
       "external_tracker_url": "",
       "statement_typechecks": true,
       "proof_kind": "axiom_discharged",
-      "provenance": "present"
-    },
-    {
-      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 578,
-      "name": "def spectralPVM",
-      "kind": "def",
-      "decl_name": "spectralPVM",
-      "status": "done",
-      "difficulty": "hard",
-      "sorry_count": 0,
-      "description": "The spectral PVM for a bounded self-adjoint operator.  Given a bounded self-adjoint T, there exists a unique PVM E on \u211d supported on \u03c3(T) \u2286 [-\u2016T\u2016, \u2016T\u2016] such that T = \u222b \u03bb dE(\u03bb).",
-      "strategy": "Two approaches:",
-      "reference": "[Reed & Simon Vol. I, Thm VII.2](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "spectral_measure"
-      ],
-      "blocks": [
-        "digital_physics",
-        "spectral_thm"
-      ],
-      "attempts": 0,
-      "last_attempt": "2026-04-16T12:40:44.905383",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "genuine",
       "provenance": "present"
     },
     {
@@ -4871,6 +4907,42 @@
       "statement_typechecks": true,
       "proof_kind": "stale",
       "provenance": "vanished"
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 592,
+      "name": "def spectralPVM",
+      "kind": "def",
+      "decl_name": "spectralPVM",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "The spectral PVM for a bounded self-adjoint operator.  Given a bounded self-adjoint T, there exists a unique PVM E on \u211d supported on \u03c3(T) \u2286 [-\u2016T\u2016, \u2016T\u2016] such that T = \u222b \u03bb dE(\u03bb).",
+      "strategy": "Two approaches:",
+      "reference": "[Reed & Simon Vol. I, Thm VII.2](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "spectral_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-04-16T12:40:44.905383",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "genuine",
+      "provenance": "present"
     },
     {
       "attempt_history": [
@@ -4912,7 +4984,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 78] [success] (from journal)",
-      "line": 1141,
+      "line": 1158,
       "missing_typeclasses": [],
       "name": "theorem gramResolvent_comm_resolventAtI",
       "reference": "",
@@ -4959,7 +5031,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] CRITICAL PATH!",
-      "line": 1542,
+      "line": 1559,
       "missing_typeclasses": [],
       "name": "theorem gramSqrt_maps_to_domain",
       "reference": "Schm\u00fcdgen, Unbounded Self-adjoint Operators, Prop. 10.2",
@@ -5006,7 +5078,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] (from journal)",
-      "line": 1651,
+      "line": 1668,
       "missing_typeclasses": [],
       "name": "def boundedTransformClm",
       "reference": "Schm\u00fcdgen, Prop. 10.2",
@@ -5053,7 +5125,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 79] [success] (from journal)",
-      "line": 1917,
+      "line": 1934,
       "missing_typeclasses": [],
       "name": "theorem boundedTransformClm_isSelfAdjoint",
       "reference": "Schm\u00fcdgen, Prop. 10.2",
@@ -5089,7 +5161,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:23:33.943213",
       "last_attempt_notes": "",
-      "line": 2002,
+      "line": 2019,
       "missing_typeclasses": [],
       "name": "def boundedTransform",
       "reference": "[Schm\u00fcdgen, Unbounded Self-adjoint Operators, Prop. 10.3](https://scholar.google.com/scholar?q=Schm%C3%BCdgen%2C%20Unbounded%20Self-adjoint%20Operators%2C%20Prop.%2010.3)",
@@ -8169,8 +8241,8 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "axiom_discharged",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "attempt_history": [
@@ -8214,7 +8286,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T00:00:00",
       "last_attempt_notes": "[session 157] [success] hypothesis generalization + Finset.sum_congr",
-      "line": 1147,
+      "line": 1092,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_eq_of_proj_Ico_eq",
       "reference": "",
@@ -8270,7 +8342,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] rfl",
-      "line": 1292,
+      "line": 1237,
       "missing_typeclasses": [],
       "name": "theorem ib_indep",
       "reference": "",
@@ -8282,6 +8354,54 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "warrant_empty",
+      "provenance": "present"
+    },
+    {
+      "attempt_history": [
+        {
+          "reason": "",
+          "result": "success",
+          "session": 129,
+          "source": "backfill",
+          "strategy": "dyadic sample points",
+          "timestamp": "2026-04-02T00:00:00"
+        }
+      ],
+      "attempts": 1,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "decl_name": "stepApprox_product_eq_h",
+      "description": "For N \u2264 n, the step approximations of (rz * tfc id\u2102 n) and h = 1 + z*rz agree: stepApprox(rz * tfc id\u2102 n, N) = stepApprox(h, N)  because all sample points j \u2208 {-N, ..., N-1} satisfy |j| \u2264 N \u2264 n, and r",
+      "difficulty": "unknown",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "is_axiom_candidate": false,
+      "kind": "theorem",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 129] [success] dyadic sample points",
+      "line": 1397,
+      "missing_typeclasses": [],
+      "name": "theorem stepApprox_product_eq_h",
+      "reference": "",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "dyadic sample points",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine",
       "provenance": "present"
     },
     {
@@ -8324,54 +8444,6 @@
       "universe_polymorphism": [],
       "proof_kind": "stale",
       "provenance": "vanished"
-    },
-    {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
-          "session": 129,
-          "source": "backfill",
-          "strategy": "dyadic sample points",
-          "timestamp": "2026-04-02T00:00:00"
-        }
-      ],
-      "attempts": 1,
-      "blocked_by": [
-        "spectral_measure"
-      ],
-      "blocks": [
-        "digital_physics",
-        "hilbert_schmidt",
-        "mass_gap_def",
-        "stones_thm"
-      ],
-      "decl_name": "stepApprox_product_eq_h",
-      "description": "For N \u2264 n, the step approximations of (rz * tfc id\u2102 n) and h = 1 + z*rz agree: stepApprox(rz * tfc id\u2102 n, N) = stepApprox(h, N)  because all sample points j \u2208 {-N, ..., N-1} satisfy |j| \u2264 N \u2264 n, and r",
-      "difficulty": "unknown",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-04-02T00:00:00",
-      "last_attempt_notes": "[session 129] [success] dyadic sample points",
-      "line": 1452,
-      "missing_typeclasses": [],
-      "name": "theorem stepApprox_product_eq_h",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "dyadic sample points",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine",
-      "provenance": "present"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -8492,7 +8564,7 @@
       "known_elaborator_errors": "session 193: or (c) a norm bound `norm_integralBounded_le` (itself sorry'd). Circular dependency web.",
       "last_attempt": "2026-04-14T10:20:01.077866",
       "last_attempt_notes": "[success] cauchySeq_stepApprox_measurable + cauchySeq_tendsto_of_complete bridge: Existing public API already wraps the same root sorry; 4-line proof once discovered",
-      "line": 2030,
+      "line": 1975,
       "missing_typeclasses": [],
       "name": "theorem norm_integralBounded_le",
       "reference": "",
@@ -8506,6 +8578,54 @@
       ],
       "universe_polymorphism": [],
       "proof_kind": "warrant_empty",
+      "provenance": "present"
+    },
+    {
+      "attempt_history": [
+        {
+          "reason": "",
+          "result": "success",
+          "session": 131,
+          "source": "backfill",
+          "strategy": "(from journal)",
+          "timestamp": "2026-04-02T00:00:00"
+        }
+      ],
+      "attempts": 1,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "decl_name": "stepApprox_prodInd_eventually_eq",
+      "description": "For each step approximation level k, the step approximations of prodInd and 1 agree for sufficiently large n (at the 2k integer sample points in [-k,k)).",
+      "difficulty": "unknown",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "is_axiom_candidate": false,
+      "kind": "theorem",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 131] [success] (from journal)",
+      "line": 2021,
+      "missing_typeclasses": [],
+      "name": "theorem stepApprox_prodInd_eventually_eq",
+      "reference": "",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine",
       "provenance": "present"
     },
     {
@@ -8586,29 +8706,18 @@
       "provenance": "vanished"
     },
     {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
-          "session": 131,
-          "source": "backfill",
-          "strategy": "(from journal)",
-          "timestamp": "2026-04-02T00:00:00"
-        }
-      ],
-      "attempts": 1,
+      "attempts": 0,
       "blocked_by": [
         "spectral_measure"
       ],
       "blocks": [
         "digital_physics",
-        "hilbert_schmidt",
         "mass_gap_def",
         "stones_thm"
       ],
-      "decl_name": "stepApprox_prodInd_eventually_eq",
-      "description": "For each step approximation level k, the step approximations of prodInd and 1 agree for sufficiently large n (at the 2k integer sample points in [-k,k)).",
-      "difficulty": "unknown",
+      "decl_name": "functionalCalculus_polynomial",
+      "description": "",
+      "difficulty": "medium",
       "downgrade_strategy": "",
       "dummy_model_candidate": null,
       "estimated_lines": 0,
@@ -8617,20 +8726,20 @@
       "is_axiom_candidate": false,
       "kind": "theorem",
       "known_elaborator_errors": "",
-      "last_attempt": "2026-04-02T00:00:00",
-      "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 2076,
+      "last_attempt": "2026-03-18T18:57:16.341420",
+      "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
+      "line": 2131,
       "missing_typeclasses": [],
-      "name": "theorem stepApprox_prodInd_eventually_eq",
-      "reference": "",
+      "name": "theorem functionalCalculus_polynomial",
+      "reference": "Reed & Simon Vol I, Theorem VIII.5(d)",
       "required_mathlib_imports": [],
       "sorry_count": 0,
       "statement_typechecks": true,
       "status": "done",
-      "strategy": "",
+      "strategy": "By induction on degree, using T = \u222b \u03bb dE(\u03bb) and multiplicativity.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "warrant_empty",
       "provenance": "present"
     },
     {
@@ -8671,43 +8780,6 @@
       "statement_typechecks": true,
       "proof_kind": "stale",
       "provenance": "vanished"
-    },
-    {
-      "attempts": 0,
-      "blocked_by": [
-        "spectral_measure"
-      ],
-      "blocks": [
-        "digital_physics",
-        "mass_gap_def",
-        "stones_thm"
-      ],
-      "decl_name": "functionalCalculus_polynomial",
-      "description": "",
-      "difficulty": "medium",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-03-18T18:57:16.341420",
-      "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
-      "line": 2186,
-      "missing_typeclasses": [],
-      "name": "theorem functionalCalculus_polynomial",
-      "reference": "Reed & Simon Vol I, Theorem VIII.5(d)",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "By induction on degree, using T = \u222b \u03bb dE(\u03bb) and multiplicativity.",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -20096,7 +20168,7 @@
       "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "sorry_transitive",
       "provenance": "present"
     },
     {
@@ -20144,7 +20216,7 @@
       "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "sorry_transitive",
       "provenance": "present"
     },
     {
@@ -20191,7 +20263,7 @@
       "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "sorry_transitive",
       "provenance": "present"
     },
     {
@@ -20239,7 +20311,7 @@
       "strategy": "The constant path t \u21a6 p is the unique horizontal lift of the constant loop.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "sorry_transitive",
       "provenance": "present"
     },
     {
@@ -20286,7 +20358,7 @@
       "strategy": "The constant loop \u03b3(t) = \u03c0(p) has horizontal lift \u03b3\u0303(t) = p (constant),",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "sorry_transitive",
       "provenance": "present"
     },
     {
@@ -29872,7 +29944,7 @@
       "strategy": "--   1. Use Wightman's reconstruction theorem to get the analytic continuation",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "sorry_transitive",
       "provenance": "present"
     },
     {
@@ -29966,7 +30038,7 @@
       "strategy": "--   Forward (\u2192): Wick rotation, proved in wick_rotation_wightman_to_schwinger",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine",
+      "proof_kind": "sorry_transitive",
       "provenance": "present"
     },
     {
@@ -39483,7 +39555,7 @@
       ],
       "desc": "Maps from test functions to operators on Hilbert space; quantum fields are these",
       "relevance": "Quantum fields ARE operator-valued distributions: for each test function f in S(R^4), the quantum field phi(f) is an unbounded operator on Hilbert space. This is Wightman Axiom W3 and is the mathematical object the entire Yang-Mills problem is about.",
-      "diffRationale": "0 sorrys; 1 axiom (adjointFieldMap_exists_axiom, promoted from a sorry in s197 \u2014 the Riesz-representation boundedness debt). Requires combining three independently hard formalizations: tempered distributions, unbounded operators, and strong operator topology on unbounded operators. No proof assistant has formalized OVDs.",
+      "diffRationale": "2 open sorrys (adjointFieldMap_vec and its spec); 0 axioms. The former axiom adjointFieldMap_exists_axiom \u2014 a s197 sorry promoted to an axiom for the Riesz-representation boundedness debt \u2014 was DELETED 2026-09-07 as kernel-refuted: it asserted Riesz representability with no boundedness hypothesis, which is false for unbounded field maps, and a single-axiom probe derives False from it. The debt is now visible as sorrys rather than assumed away. Requires combining three independently hard formalizations: tempered distributions, unbounded operators, and strong operator topology on unbounded operators. No proof assistant has formalized OVDs.",
       "ref": "Streater & Wightman, Ch. 3",
       "url": "https://en.wikipedia.org/wiki/Wightman_axioms",
       "integrity": "100",
@@ -39542,9 +39614,9 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 1,
-      "status": "done",
-      "sorry_count": 0
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/Distribution/SchwartzSpace.lean",
@@ -42156,7 +42228,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 2,
+      "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
     },
