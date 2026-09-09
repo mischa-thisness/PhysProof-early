@@ -283,22 +283,21 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-08-31T20:37:46-06:00 -->
+<!-- Last updated: 2026-09-08T20:55:26-06:00 -->
 
 ## Current Project State
 
 ### Build
-Clean full `lake build` at 2026-09-07 (8732 jobs, 0 errors, all 6 linters passing) after the two refuted-axiom retirements.
+Build completed successfully.
 
 ### Sorry Stats
-- Open: 9 (+1 orphaned DB record(s) with no live declaration)
+- Open: 11 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 29 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 38 (= open + permanent)
-- Done: 647 — 549 genuine · 77 axiom-discharged · 21 specified (conditional-form)
-- Sorry-transitive: 8 — kernel closure carries `sorryAx`; NOT proved, excluded from done (new bucket 2026-09-07)
-- Done (historical): 819 — 145 excluded as stale: 118 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-09-07)
+- Sorry tokens in source: 40 (= open + permanent)
+- Done: 645 — 549 genuine · 75 axiom-discharged · 21 specified (conditional-form)
+- Done (historical): 817 — 145 excluded as stale: 118 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 9
+- Ready: 11
 - Blocked: 0
 - Stuck: 0
 
@@ -317,15 +316,16 @@ Clean full `lake build` at 2026-09-07 (8732 jobs, 0 errors, all 6 linters passin
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       901 sessions
+       903 sessions
 
 ### Next Priority
-1. **road-001 U3a**, and it is now one question with no measurement left to
-   take: pick a sampling rule that survives the s900 countermodel — averaged or
-   midpoint dyadic grids, or conditional expectation with Mathlib's martingale
-   L² convergence — and prove convergence for it. Test candidates against
-   `no_limit_at_refutationSymbol` before investing.
-2. **road-001 U4**: the predicate migration for `SpectralMeasure.Represents` /
-   `PVMRepresents`, six sites, the same mechanism `prop-2026-08-12-009` used at
-   U2.
+1. **Answer `prop-2026-09-09-002`.** The refutation is closed and a published
+   paper states the refuted claim as true. Option (a), narrowing to the
+   finite-particle domain, is the one I would take: 2 false axioms out, 1 true
+   axiom in.
+2. **Answer `prop-2026-09-09-003`.** Fifteen minutes of build against an
+   inconsistency derivable in three BF instructions. Five of the 23 load-bearing
+   axioms close by plain kernel `decide` in under a second and are free to
+   retire whatever is decided.
+3. **`prop-2026-09-09-001`** is the hardest and least urgent; option (D) —
 - …(truncated — see latest journal)

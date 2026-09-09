@@ -1,37 +1,38 @@
 {
-  "generated": "2026-08-16T19:56:42",
-  "node_count": 386,
+  "generated": "2026-09-01T12:24:08",
+  "node_count": 431,
   "stats": {
     "surface1": {
-      "with_paper_link": 319,
-      "with_textbook_link": 55,
-      "with_arxiv_link": 178,
-      "with_ref_string": 386,
-      "with_references_db": 266,
-      "with_any_literature": 386,
-      "missing_paper_link_only": 67,
+      "with_paper_link": 337,
+      "with_textbook_link": 60,
+      "with_arxiv_link": 181,
+      "with_ref_string": 431,
+      "with_references_db": 267,
+      "with_any_literature": 431,
+      "missing_paper_link_only": 94,
       "missing_all_literature": 0
     },
     "surface2": {
       "with_papers_db_entry": 245,
       "with_static_html": 245,
-      "covered_by_bespoke_pillar": 112,
-      "modal_loadable": 271,
-      "not_loadable": 115
+      "covered_by_bespoke_pillar": 125,
+      "modal_loadable": 284,
+      "not_loadable": 147
     },
     "surface3": {
       "static_wellformed_pass": 244,
       "static_wellformed_fail": 1,
-      "static_not_applicable": 141,
-      "render_pass": 227,
-      "render_fail": 1,
-      "render_unknown": 158
+      "static_not_applicable": 186,
+      "render_pass": 241,
+      "render_fail": 4,
+      "render_unknown": 186
     }
   },
   "missing": {
     "no_paper_link": [
       "courant_fischer_min_max",
       "kronecker_mulvec",
+      "unitary_group_compact",
       "borel_spectral_measure",
       "bounded_borel_integration",
       "bounded_transform_lift",
@@ -73,16 +74,31 @@
       "gap_corr_structure_native",
       "gap_corr_structure_scan_checks",
       "hardware_in_the_loop",
+      "qd_diagonal_entropy",
+      "bracket_extraction",
       "bundle_horizontal_lift",
       "connection_kernel_audit",
       "cross_chart_lift",
+      "cubic_rate_refuted",
+      "derivative_extraction",
       "exterior_derivative",
+      "general_c1_assembly",
+      "holonomy_identification",
+      "holonomy_rate_sharp",
+      "horizontal_lift_gap",
       "horizontal_lift_picard",
       "horizontal_velocity",
       "killing_form",
       "local_triviality",
       "parallel_transport_along",
+      "planar_connection_c1",
+      "plaquette_model",
+      "second_order_expansion",
+      "second_order_product",
+      "second_order_transport",
+      "unitarybundlelift_statement_audit_unitarybundlelift",
       "interactive_explore",
+      "matrix_measurable_space",
       "ulift_inner_product",
       "bcs_gap_ratio",
       "josephson_relation",
@@ -91,6 +107,17 @@
       "local_op_assign",
       "stress_tensor",
       "clustering",
+      "gibbs_density_integral",
+      "haar_moment_derivative",
+      "haar_point_expectation",
+      "lattice_rectangle",
+      "loop_observable_nondegenerate",
+      "plaquette_expectation",
+      "plaquette_positivity",
+      "rectangle_expectation",
+      "rectangle_haar_point",
+      "wilson_configuration",
+      "wilson_gibbs_measure",
       "buzek_hillery_cloner",
       "cloning_optimality_substrate",
       "mandelstam_tamm_constant",
@@ -100,7 +127,10 @@
     ],
     "no_any_literature": [],
     "no_modal_paper": [
+      "matrix_determinant_derivative",
       "kronecker_mulvec",
+      "unitary_group_compact",
+      "cylindrical_measure",
       "signed_riesz",
       "borel_spectral_measure",
       "bounded_borel_integration",
@@ -151,6 +181,7 @@
       "cybenko_lemma1",
       "neural_gap_axiom_audit",
       "cross_entropy_kl",
+      "info_joint_distribution",
       "loss_uniqueness",
       "shannon_entropy",
       "source_coding",
@@ -160,23 +191,44 @@
       "compression_intelligence",
       "global_workspace",
       "language_of_thought_compiled",
+      "live_import_hollow",
       "tao_icm_compiled",
       "exposition_channel",
       "goodhart_divergence",
+      "live_road",
       "proof_pipeline",
+      "qd_broadcast_circuit",
       "qd_causal_records",
+      "classical_broadcast",
+      "qd_diagonal_entropy",
       "qd_emergence_chain",
       "qd_objectivity_bound",
       "qd_objectivity_sharpness",
+      "qd_synergy_broadcast",
+      "bracket_extraction",
       "bundle_horizontal_lift",
       "connection_kernel_audit",
       "cross_chart_lift",
+      "cubic_rate_refuted",
+      "derivative_extraction",
+      "general_c1_assembly",
+      "holonomy_identification",
+      "holonomy_rate_sharp",
+      "horizontal_lift_gap",
       "horizontal_lift_picard",
       "horizontal_velocity",
       "killing_form",
       "local_triviality",
       "matrix_horizontal_lift",
       "parallel_transport_along",
+      "planar_connection_c1",
+      "plaquette_model",
+      "second_order_expansion",
+      "second_order_product",
+      "second_order_transport",
+      "unitary_bundle_lift",
+      "unitarybundlelift_statement_audit_unitarybundlelift",
+      "matrix_measurable_space",
       "bcs_gap_ratio",
       "josephson_relation",
       "buzek_hillery_cloner",
@@ -193,12 +245,17 @@
       "assert_pure_kernel",
       "axiom_carriers",
       "axiom_cooccurrence",
+      "co_vibration_test",
       "cognitive_architecture_test",
+      "collective_computation_test",
       "bbn_deuterium_test",
+      "gw250114_ringdown_test",
       "neutron_interferometry_test",
       "empirical_discharge",
       "exposition_channel_test",
       "language_of_thought_test",
+      "cpt_test",
+      "hydrogen_spectrum_test",
       "proof_economy_test",
       "grav_entanglement_test",
       "graviton_dispersion_test",
@@ -206,6 +263,8 @@
       "aharonov_bohm_test",
       "mermin_ghz_test",
       "qd_darwinism_test",
+      "sorkin_three_slit_test",
+      "quantum_speed_limit_datum_test",
       "solar_compute_test",
       "wheeler_architecture",
       "wheeler_basic",
@@ -220,7 +279,10 @@
       "refl_pos"
     ],
     "render_failures": [
-      "classical_and_pta_test"
+      "compact_simple",
+      "matrix_lie",
+      "so_connectivity",
+      "gut_coupling"
     ]
   },
   "orphan_papers": [],
@@ -247,9 +309,13 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "pass",
-        "render_katex_count": 343,
-        "render_errors": []
+        "render_status": "fail",
+        "render_katex_count": 229,
+        "render_errors": [
+          "\\begin{psmallmatrix}\\cos\\theta & -\\sin\\theta\\\\ \\sin\\theta & \\cos\\theta\\end{psmallmatrix}",
+          "A = \\begin{psmallmatrix}0 & -1\\\\ 1 & 0\\end{psmallmatrix}",
+          "B = \\begin{psmallmatrix}i & 0\\\\ 0 & -i\\end{psmallmatrix}"
+        ]
       }
     },
     {
@@ -274,9 +340,11 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "pass",
-        "render_katex_count": 315,
-        "render_errors": []
+        "render_status": "fail",
+        "render_katex_count": 254,
+        "render_errors": [
+          "\\mathrm{SUBasisIndex}(n) \\;=\\; \\big(\\{(i,j): irecording, respectively, the real and imaginary parts "
+        ]
       }
     },
     {
@@ -302,7 +370,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 237,
+        "render_katex_count": 264,
         "render_errors": []
       }
     },
@@ -328,9 +396,11 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "pass",
-        "render_katex_count": 218,
-        "render_errors": []
+        "render_status": "fail",
+        "render_katex_count": 214,
+        "render_errors": [
+          "B \\mapsto \\begin{psmallmatrix} 1 & 0 \\\\ 0 & B\\end{psmallmatrix}"
+        ]
       }
     },
     {
@@ -356,7 +426,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 152,
+        "render_katex_count": 188,
         "render_errors": []
       }
     },
@@ -383,7 +453,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 205,
+        "render_katex_count": 236,
         "render_errors": []
       }
     },
@@ -410,7 +480,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 234,
+        "render_katex_count": 179,
         "render_errors": []
       }
     },
@@ -437,7 +507,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 143,
+        "render_katex_count": 144,
         "render_errors": []
       }
     },
@@ -464,7 +534,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 163,
+        "render_katex_count": 173,
         "render_errors": []
       }
     },
@@ -491,7 +561,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 176,
+        "render_katex_count": 180,
         "render_errors": []
       }
     },
@@ -520,7 +590,7 @@
           "odd $ count (after $$ strip): 223"
         ],
         "render_status": "pass",
-        "render_katex_count": 149,
+        "render_katex_count": 108,
         "render_errors": []
       }
     },
@@ -546,8 +616,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 177,
         "render_errors": []
       }
     },
@@ -574,7 +644,34 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 209,
+        "render_katex_count": 89,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "matrix_determinant_derivative",
+      "file": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "label": "Determinant Derivative (Jacobi / Liouville)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -586,6 +683,60 @@
       "surface1": {
         "has_paper_link": false,
         "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "unitary_group_compact",
+      "file": "PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean",
+      "label": "Compactness of U(n) and SU(n)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "cylindrical_measure",
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "label": "Cylindrical measures + Minlos (Cylindrical)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": true,
         "has_arxiv_link": false,
         "has_ref_string": true,
         "has_references_db": false,
@@ -655,7 +806,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 278,
+        "render_katex_count": 189,
         "render_errors": []
       }
     },
@@ -682,7 +833,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 211,
+        "render_katex_count": 188,
         "render_errors": []
       }
     },
@@ -790,7 +941,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 355,
+        "render_katex_count": 246,
         "render_errors": []
       }
     },
@@ -871,7 +1022,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 231,
+        "render_katex_count": 289,
         "render_errors": []
       }
     },
@@ -898,7 +1049,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 257,
+        "render_katex_count": 182,
         "render_errors": []
       }
     },
@@ -1006,7 +1157,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 155,
+        "render_katex_count": 159,
         "render_errors": []
       }
     },
@@ -1546,7 +1697,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 176,
+        "render_katex_count": 204,
         "render_errors": []
       }
     },
@@ -1627,7 +1778,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 280,
+        "render_katex_count": 224,
         "render_errors": []
       }
     },
@@ -1681,7 +1832,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 119,
+        "render_katex_count": 131,
         "render_errors": []
       }
     },
@@ -1789,7 +1940,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 259,
+        "render_katex_count": 228,
         "render_errors": []
       }
     },
@@ -1816,7 +1967,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 286,
+        "render_katex_count": 218,
         "render_errors": []
       }
     },
@@ -1843,7 +1994,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 280,
+        "render_katex_count": 275,
         "render_errors": []
       }
     },
@@ -1870,7 +2021,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 279,
+        "render_katex_count": 195,
         "render_errors": []
       }
     },
@@ -2005,7 +2156,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 60,
+        "render_katex_count": 70,
         "render_errors": []
       }
     },
@@ -2032,7 +2183,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 104,
+        "render_katex_count": 85,
         "render_errors": []
       }
     },
@@ -2113,7 +2264,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 113,
+        "render_katex_count": 89,
         "render_errors": []
       }
     },
@@ -2140,7 +2291,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 124,
+        "render_katex_count": 142,
         "render_errors": []
       }
     },
@@ -2167,7 +2318,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 135,
+        "render_katex_count": 151,
         "render_errors": []
       }
     },
@@ -2193,8 +2344,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 64,
         "render_errors": []
       }
     },
@@ -2247,8 +2398,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 84,
         "render_errors": []
       }
     },
@@ -2301,8 +2452,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 39,
         "render_errors": []
       }
     },
@@ -2382,8 +2533,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 76,
         "render_errors": []
       }
     },
@@ -2599,7 +2750,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 102,
+        "render_katex_count": 71,
         "render_errors": []
       }
     },
@@ -2842,7 +2993,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 140,
+        "render_katex_count": 133,
         "render_errors": []
       }
     },
@@ -2869,7 +3020,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 165,
+        "render_katex_count": 164,
         "render_errors": []
       }
     },
@@ -2923,7 +3074,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 144,
+        "render_katex_count": 182,
         "render_errors": []
       }
     },
@@ -2950,7 +3101,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 128,
+        "render_katex_count": 210,
         "render_errors": []
       }
     },
@@ -3004,7 +3155,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 129,
+        "render_katex_count": 188,
         "render_errors": []
       }
     },
@@ -3031,7 +3182,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 108,
+        "render_katex_count": 118,
         "render_errors": []
       }
     },
@@ -3057,8 +3208,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 82,
         "render_errors": []
       }
     },
@@ -3085,7 +3236,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 122,
+        "render_katex_count": 88,
         "render_errors": []
       }
     },
@@ -3112,7 +3263,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 125,
+        "render_katex_count": 120,
         "render_errors": []
       }
     },
@@ -3139,7 +3290,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 93,
+        "render_katex_count": 85,
         "render_errors": []
       }
     },
@@ -3166,7 +3317,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 145,
+        "render_katex_count": 124,
         "render_errors": []
       }
     },
@@ -3192,8 +3343,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 71,
         "render_errors": []
       }
     },
@@ -3219,8 +3370,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 48,
         "render_errors": []
       }
     },
@@ -3246,8 +3397,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 49,
         "render_errors": []
       }
     },
@@ -3259,6 +3410,33 @@
       "surface1": {
         "has_paper_link": true,
         "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "info_joint_distribution",
+      "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+      "label": "Joint Distributions & Mutual Information",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": true,
         "has_arxiv_link": false,
         "has_ref_string": true,
         "has_references_db": false,
@@ -3435,8 +3613,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 99,
         "render_errors": []
       }
     },
@@ -3489,8 +3667,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 101,
         "render_errors": []
       }
     },
@@ -3516,8 +3694,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 73,
         "render_errors": []
       }
     },
@@ -3544,7 +3722,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 190,
+        "render_katex_count": 112,
         "render_errors": []
       }
     },
@@ -3571,7 +3749,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 286,
+        "render_katex_count": 238,
         "render_errors": []
       }
     },
@@ -3598,7 +3776,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 226,
+        "render_katex_count": 113,
         "render_errors": []
       }
     },
@@ -3625,7 +3803,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 119,
+        "render_katex_count": 233,
         "render_errors": []
       }
     },
@@ -3679,7 +3857,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 128,
+        "render_katex_count": 203,
         "render_errors": []
       }
     },
@@ -3706,7 +3884,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 75,
+        "render_katex_count": 209,
         "render_errors": []
       }
     },
@@ -3733,7 +3911,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 101,
+        "render_katex_count": 145,
         "render_errors": []
       }
     },
@@ -3760,7 +3938,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 146,
+        "render_katex_count": 174,
         "render_errors": []
       }
     },
@@ -3787,7 +3965,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 141,
+        "render_katex_count": 47,
         "render_errors": []
       }
     },
@@ -3814,7 +3992,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 151,
+        "render_katex_count": 130,
         "render_errors": []
       }
     },
@@ -3841,7 +4019,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 133,
+        "render_katex_count": 119,
         "render_errors": []
       }
     },
@@ -3868,7 +4046,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 117,
+        "render_katex_count": 107,
         "render_errors": []
       }
     },
@@ -4111,7 +4289,34 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 101,
+        "render_katex_count": 59,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "live_import_hollow",
+      "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "label": "Live Import Hollow (\u0124\u00b9 motif on real data)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -4165,7 +4370,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 83,
+        "render_katex_count": 71,
         "render_errors": []
       }
     },
@@ -4192,7 +4397,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 113,
+        "render_katex_count": 75,
         "render_errors": []
       }
     },
@@ -4273,7 +4478,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 127,
+        "render_katex_count": 91,
         "render_errors": []
       }
     },
@@ -4327,7 +4532,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 127,
+        "render_katex_count": 81,
         "render_errors": []
       }
     },
@@ -4354,7 +4559,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 120,
+        "render_katex_count": 91,
         "render_errors": []
       }
     },
@@ -4381,7 +4586,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 147,
+        "render_katex_count": 91,
         "render_errors": []
       }
     },
@@ -4408,7 +4613,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 121,
+        "render_katex_count": 109,
         "render_errors": []
       }
     },
@@ -4435,7 +4640,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 118,
+        "render_katex_count": 67,
         "render_errors": []
       }
     },
@@ -4462,7 +4667,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 176,
+        "render_katex_count": 114,
         "render_errors": []
       }
     },
@@ -4489,7 +4694,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 101,
+        "render_katex_count": 113,
         "render_errors": []
       }
     },
@@ -4516,7 +4721,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 120,
+        "render_katex_count": 100,
         "render_errors": []
       }
     },
@@ -4543,7 +4748,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 129,
+        "render_katex_count": 153,
         "render_errors": []
       }
     },
@@ -4570,7 +4775,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 84,
+        "render_katex_count": 75,
         "render_errors": []
       }
     },
@@ -4596,8 +4801,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 66,
         "render_errors": []
       }
     },
@@ -4624,7 +4829,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 123,
+        "render_katex_count": 95,
         "render_errors": []
       }
     },
@@ -4651,7 +4856,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 199,
+        "render_katex_count": 169,
         "render_errors": []
       }
     },
@@ -4710,6 +4915,33 @@
       }
     },
     {
+      "id": "live_road",
+      "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+      "label": "The Live Road (capacity algebra on our own critical path)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "proof_pipeline",
       "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
       "label": "Proof Pipeline (capacity algebra)",
@@ -4737,9 +4969,63 @@
       }
     },
     {
+      "id": "qd_broadcast_circuit",
+      "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+      "label": "GHZ Broadcast Circuit",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": true,
+        "has_arxiv_link": true,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "qd_causal_records",
       "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
       "label": "QD Causal Records",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "classical_broadcast",
+      "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+      "label": "Classical Broadcast (CAS)",
       "pillar": null,
       "surface1": {
         "has_paper_link": true,
@@ -4786,7 +5072,34 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 182,
+        "render_katex_count": 164,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "qd_diagonal_entropy",
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "label": "Diagonal Entropy (Shannon Bridge)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -4813,7 +5126,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 115,
+        "render_katex_count": 181,
         "render_errors": []
       }
     },
@@ -4867,7 +5180,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 203,
+        "render_katex_count": 206,
         "render_errors": []
       }
     },
@@ -4894,7 +5207,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 42,
+        "render_katex_count": 50,
         "render_errors": []
       }
     },
@@ -4975,7 +5288,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 154,
+        "render_katex_count": 78,
         "render_errors": []
       }
     },
@@ -5002,7 +5315,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 180,
+        "render_katex_count": 156,
         "render_errors": []
       }
     },
@@ -5029,7 +5342,34 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 158,
+        "render_katex_count": 146,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "qd_synergy_broadcast",
+      "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+      "label": "Synergy Broadcast (CAS Counterexample)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -5056,7 +5396,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 134,
+        "render_katex_count": 143,
         "render_errors": []
       }
     },
@@ -5082,8 +5422,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 80,
         "render_errors": []
       }
     },
@@ -5110,7 +5450,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 145,
+        "render_katex_count": 151,
         "render_errors": []
       }
     },
@@ -5137,7 +5477,34 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 167,
+        "render_katex_count": 218,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "bracket_extraction",
+      "file": "PhysProof/Geometry/FiberBundle/BracketExtraction.lean",
+      "label": "The commutator half, extracted at the corner",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -5191,7 +5558,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 234,
+        "render_katex_count": 174,
         "render_errors": []
       }
     },
@@ -5250,6 +5617,33 @@
       }
     },
     {
+      "id": "cubic_rate_refuted",
+      "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
+      "label": "The cubic rate is refuted, not merely doubted",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "curvature",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
       "label": "Curvature 2-Form",
@@ -5272,7 +5666,34 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 227,
+        "render_katex_count": 245,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "derivative_extraction",
+      "file": "PhysProof/Geometry/FiberBundle/DerivativeExtraction.lean",
+      "label": "The derivative extraction from the first-order term",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -5298,8 +5719,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 121,
         "render_errors": []
       }
     },
@@ -5326,7 +5747,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 134,
+        "render_katex_count": 111,
         "render_errors": []
       }
     },
@@ -5353,7 +5774,115 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 203,
+        "render_katex_count": 160,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "general_c1_assembly",
+      "file": "PhysProof/Geometry/FiberBundle/GeneralC1Assembly.lean",
+      "label": "The general C1 identification, proved",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "holonomy_identification",
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+      "label": "The \u2212\u03b5\u00b2\u00b7F identification for the constant connection",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "holonomy_rate_sharp",
+      "file": "PhysProof/Geometry/FiberBundle/HolonomyRateSharp.lean",
+      "label": "The quaternion plaquette, exactly",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "horizontal_lift_gap",
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+      "label": "Why horizontalLift_unique is underdetermined, as a theorem",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -5520,6 +6049,60 @@
       }
     },
     {
+      "id": "planar_connection_c1",
+      "file": "PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean",
+      "label": "The C1 planar connection and the field strength F",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "plaquette_model",
+      "file": "PhysProof/Geometry/FiberBundle/PlaquetteModel.lean",
+      "label": "The four-edge second-order model, assembled",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
       "id": "principal_bundle",
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
       "label": "Principal G-Bundles",
@@ -5542,7 +6125,142 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 246,
+        "render_katex_count": 199,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "second_order_expansion",
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderExpansion.lean",
+      "label": "The exact non-commutative second-order product expansion",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "second_order_product",
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean",
+      "label": "The prodErr tower, one order deeper",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "second_order_transport",
+      "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+      "label": "The transport expanded to second order \u2014 the Dyson term",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "unitary_bundle_lift",
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "label": "Unitary Bundle Lift (non-abelian, U(n))",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "unitarybundlelift_statement_audit_unitarybundlelift",
+      "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLiftStatementAudit.lean",
+      "label": "The \u2212\u03b5\u00b2\u00b7F identification, statement-audited",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -5569,7 +6287,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 203,
+        "render_katex_count": 159,
         "render_errors": []
       }
     },
@@ -5596,7 +6314,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 67,
+        "render_katex_count": 58,
         "render_errors": []
       }
     },
@@ -5623,7 +6341,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 64,
+        "render_katex_count": 92,
         "render_errors": []
       }
     },
@@ -5650,7 +6368,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 92,
+        "render_katex_count": 80,
         "render_errors": []
       }
     },
@@ -5677,7 +6395,34 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 111,
+        "render_katex_count": 154,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "matrix_measurable_space",
+      "file": "PhysProof/Mathlib/MatrixMeasurableSpace.lean",
+      "label": "Borel measurable structure on complex matrices",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -5704,7 +6449,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 129,
+        "render_katex_count": 149,
         "render_errors": []
       }
     },
@@ -5731,7 +6476,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 126,
+        "render_katex_count": 102,
         "render_errors": []
       }
     },
@@ -5758,7 +6503,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 205,
+        "render_katex_count": 163,
         "render_errors": []
       }
     },
@@ -5812,7 +6557,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 210,
+        "render_katex_count": 214,
         "render_errors": []
       }
     },
@@ -5839,7 +6584,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 204,
+        "render_katex_count": 194,
         "render_errors": []
       }
     },
@@ -5866,7 +6611,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 174,
+        "render_katex_count": 155,
         "render_errors": []
       }
     },
@@ -5893,7 +6638,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 123,
+        "render_katex_count": 149,
         "render_errors": []
       }
     },
@@ -5920,7 +6665,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 145,
+        "render_katex_count": 152,
         "render_errors": []
       }
     },
@@ -5947,7 +6692,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 145,
+        "render_katex_count": 152,
         "render_errors": []
       }
     },
@@ -6001,7 +6746,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 187,
+        "render_katex_count": 145,
         "render_errors": []
       }
     },
@@ -6028,7 +6773,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 147,
+        "render_katex_count": 160,
         "render_errors": []
       }
     },
@@ -6055,7 +6800,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 175,
+        "render_katex_count": 131,
         "render_errors": []
       }
     },
@@ -6109,7 +6854,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 125,
+        "render_katex_count": 129,
         "render_errors": []
       }
     },
@@ -6352,7 +7097,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 170,
+        "render_katex_count": 104,
         "render_errors": []
       }
     },
@@ -6378,9 +7123,11 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "pass",
-        "render_katex_count": 180,
-        "render_errors": []
+        "render_status": "fail",
+        "render_katex_count": 132,
+        "render_errors": [
+          " \\alpha_1^{-1}(M_{\\mathrm{GUT}}) = \\alpha_2^{-1}(M_{\\mathrm{GUT}}) \\quad\\wedge\\quad \\alpha_2^{-1}(M_"
+        ]
       }
     },
     {
@@ -6406,7 +7153,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 204,
+        "render_katex_count": 211,
         "render_errors": []
       }
     },
@@ -6433,7 +7180,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 204,
+        "render_katex_count": 207,
         "render_errors": []
       }
     },
@@ -6460,7 +7207,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 142,
+        "render_katex_count": 164,
         "render_errors": []
       }
     },
@@ -6487,7 +7234,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 191,
+        "render_katex_count": 178,
         "render_errors": []
       }
     },
@@ -6514,7 +7261,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 179,
+        "render_katex_count": 194,
         "render_errors": []
       }
     },
@@ -6541,7 +7288,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 171,
+        "render_katex_count": 133,
         "render_errors": []
       }
     },
@@ -6622,7 +7369,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 157,
+        "render_katex_count": 182,
         "render_errors": []
       }
     },
@@ -6649,7 +7396,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 154,
+        "render_katex_count": 126,
         "render_errors": []
       }
     },
@@ -6703,7 +7450,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 161,
+        "render_katex_count": 202,
         "render_errors": []
       }
     },
@@ -6730,7 +7477,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 249,
+        "render_katex_count": 203,
         "render_errors": []
       }
     },
@@ -6757,7 +7504,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 167,
+        "render_katex_count": 205,
         "render_errors": []
       }
     },
@@ -6784,7 +7531,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 164,
+        "render_katex_count": 156,
         "render_errors": []
       }
     },
@@ -6811,7 +7558,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 164,
+        "render_katex_count": 156,
         "render_errors": []
       }
     },
@@ -6838,7 +7585,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 164,
+        "render_katex_count": 156,
         "render_errors": []
       }
     },
@@ -6865,7 +7612,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 164,
+        "render_katex_count": 156,
         "render_errors": []
       }
     },
@@ -6892,7 +7639,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 164,
+        "render_katex_count": 156,
         "render_errors": []
       }
     },
@@ -6919,7 +7666,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 164,
+        "render_katex_count": 156,
         "render_errors": []
       }
     },
@@ -6946,7 +7693,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 164,
+        "render_katex_count": 156,
         "render_errors": []
       }
     },
@@ -6973,7 +7720,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 165,
+        "render_katex_count": 166,
         "render_errors": []
       }
     },
@@ -7000,7 +7747,88 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 132,
+        "render_katex_count": 121,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "gibbs_density_integral",
+      "file": "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean",
+      "label": "The Gibbs expectation as a density-weighted integral, and the sign reduction",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "haar_moment_derivative",
+      "file": "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
+      "label": "g(\u03b2) = \u222b f\u00b7exp(\u03b2 f) is differentiable, with derivative \u222b f\u00b2\u00b7exp(\u03b2 f)",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "haar_point_expectation",
+      "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
+      "label": "The Haar-point plaquette expectation vanishes (center trick)",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -7027,7 +7855,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 163,
+        "render_katex_count": 140,
         "render_errors": []
       }
     },
@@ -7054,7 +7882,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 163,
+        "render_katex_count": 140,
         "render_errors": []
       }
     },
@@ -7081,7 +7909,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 163,
+        "render_katex_count": 140,
         "render_errors": []
       }
     },
@@ -7108,7 +7936,196 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 119,
+        "render_katex_count": 52,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "lattice_limit_statement_audit",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
+      "label": "latticeGap statement ladder \u2014 executed",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "lattice_rectangle",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "label": "Rectangular Wilson loops on a finite periodic lattice",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "loop_observable_nondegenerate",
+      "file": "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean",
+      "label": "The Wilson observable is not almost-everywhere zero",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "plaquette_expectation",
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean",
+      "label": "The plaquette expectation against the Wilson-Gibbs measure",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "plaquette_positivity",
+      "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+      "label": "expectation_pos, proved for the constructed measure at \u03b2 > 0",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "rectangle_expectation",
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+      "label": "The rectangular Wilson loop expectation W(I,J), constructed",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "rectangle_haar_point",
+      "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+      "label": "The Haar point kills every odd loop, not just the plaquette",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -7135,7 +8152,34 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 120,
+        "render_katex_count": 226,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "renormalization_group_statement_audit",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+      "label": "uv_stability gaming witness \u2014 executed",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -7162,7 +8206,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 158,
+        "render_katex_count": 134,
         "render_errors": []
       }
     },
@@ -7189,7 +8233,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 153,
+        "render_katex_count": 170,
         "render_errors": []
       }
     },
@@ -7216,7 +8260,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 179,
+        "render_katex_count": 165,
         "render_errors": []
       }
     },
@@ -7270,7 +8314,61 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 129,
+        "render_katex_count": 146,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "wilson_configuration",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
+      "label": "The Wilson configuration space with product Haar",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "wilson_gibbs_measure",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "label": "The Wilson-Gibbs measure, constructed",
+      "pillar": "yang-mills",
+      "surface1": {
+        "has_paper_link": false,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": "yang-mills",
+        "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -7297,7 +8395,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 184,
+        "render_katex_count": 144,
         "render_errors": []
       }
     },
@@ -7323,8 +8421,8 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "unknown",
-        "render_katex_count": null,
+        "render_status": "pass",
+        "render_katex_count": 72,
         "render_errors": []
       }
     },
@@ -7351,7 +8449,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 276,
+        "render_katex_count": 203,
         "render_errors": []
       }
     },
@@ -7378,7 +8476,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 187,
+        "render_katex_count": 98,
         "render_errors": []
       }
     },
@@ -7405,7 +8503,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 183,
+        "render_katex_count": 210,
         "render_errors": []
       }
     },
@@ -7432,7 +8530,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 140,
+        "render_katex_count": 120,
         "render_errors": []
       }
     },
@@ -7459,7 +8557,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 121,
+        "render_katex_count": 142,
         "render_errors": []
       }
     },
@@ -7540,7 +8638,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 223,
+        "render_katex_count": 225,
         "render_errors": []
       }
     },
@@ -7567,7 +8665,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 149,
+        "render_katex_count": 142,
         "render_errors": []
       }
     },
@@ -7594,7 +8692,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 158,
+        "render_katex_count": 183,
         "render_errors": []
       }
     },
@@ -7729,7 +8827,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 195,
+        "render_katex_count": 162,
         "render_errors": []
       }
     },
@@ -7783,7 +8881,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 139,
+        "render_katex_count": 107,
         "render_errors": []
       }
     },
@@ -7837,7 +8935,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 97,
+        "render_katex_count": 69,
         "render_errors": []
       }
     },
@@ -7864,7 +8962,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 109,
+        "render_katex_count": 98,
         "render_errors": []
       }
     },
@@ -7891,7 +8989,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 148,
+        "render_katex_count": 137,
         "render_errors": []
       }
     },
@@ -7918,7 +9016,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 98,
+        "render_katex_count": 106,
         "render_errors": []
       }
     },
@@ -7972,7 +9070,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 198,
+        "render_katex_count": 226,
         "render_errors": []
       }
     },
@@ -8026,7 +9124,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 178,
+        "render_katex_count": 176,
         "render_errors": []
       }
     },
@@ -8053,7 +9151,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 139,
+        "render_katex_count": 149,
         "render_errors": []
       }
     },
@@ -8080,7 +9178,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 127,
+        "render_katex_count": 154,
         "render_errors": []
       }
     },
@@ -8107,7 +9205,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 102,
+        "render_katex_count": 74,
         "render_errors": []
       }
     },
@@ -8134,7 +9232,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 96,
+        "render_katex_count": 104,
         "render_errors": []
       }
     },
@@ -8161,7 +9259,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 72,
+        "render_katex_count": 78,
         "render_errors": []
       }
     },
@@ -8188,7 +9286,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 124,
+        "render_katex_count": 188,
         "render_errors": []
       }
     },
@@ -8215,7 +9313,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 120,
+        "render_katex_count": 107,
         "render_errors": []
       }
     },
@@ -8242,7 +9340,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 120,
+        "render_katex_count": 107,
         "render_errors": []
       }
     },
@@ -8403,6 +9501,33 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
+        "render_status": "pass",
+        "render_katex_count": 79,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "co_vibration_test",
+      "file": "PhysProof/Validation/COVibrationTest.lean",
+      "label": "CO Vibrational Spacing \u2014 the harmonic oscillator's honest miss",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": true,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
         "render_status": "unknown",
         "render_katex_count": null,
         "render_errors": []
@@ -8412,6 +9537,33 @@
       "id": "cognitive_architecture_test",
       "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "label": "Cognitive Architecture Validation (HCP fMRI + Landauer)",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": true,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "collective_computation_test",
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "label": "Collective Computation Test (CAS)",
       "pillar": null,
       "surface1": {
         "has_paper_link": true,
@@ -8458,7 +9610,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 99,
+        "render_katex_count": 59,
         "render_errors": []
       }
     },
@@ -8485,7 +9637,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 127,
+        "render_katex_count": 98,
         "render_errors": []
       }
     },
@@ -8512,7 +9664,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 107,
+        "render_katex_count": 71,
         "render_errors": []
       }
     },
@@ -8539,7 +9691,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 121,
+        "render_katex_count": 115,
         "render_errors": []
       }
     },
@@ -8566,7 +9718,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 127,
+        "render_katex_count": 110,
         "render_errors": []
       }
     },
@@ -8593,7 +9745,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 159,
+        "render_katex_count": 122,
         "render_errors": []
       }
     },
@@ -8620,7 +9772,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 85,
+        "render_katex_count": 98,
         "render_errors": []
       }
     },
@@ -8647,7 +9799,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 101,
+        "render_katex_count": 85,
         "render_errors": []
       }
     },
@@ -8701,7 +9853,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 117,
+        "render_katex_count": 88,
         "render_errors": []
       }
     },
@@ -8728,7 +9880,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 93,
+        "render_katex_count": 107,
         "render_errors": []
       }
     },
@@ -8755,7 +9907,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 109,
+        "render_katex_count": 97,
         "render_errors": []
       }
     },
@@ -8781,12 +9933,9 @@
       "surface3": {
         "static_wellformed": true,
         "static_issues": [],
-        "render_status": "fail",
-        "render_katex_count": 76,
-        "render_errors": [
-          "42.5\\text{\u2013}43.5\\,''",
-          "[0, 30]\\,''"
-        ]
+        "render_status": "pass",
+        "render_katex_count": 61,
+        "render_errors": []
       }
     },
     {
@@ -8807,6 +9956,33 @@
         "has_static_html": false,
         "bespoke_pillar": "quantum-cyclic-universe",
         "modal_loadable": true
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "gw250114_ringdown_test",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "label": "GW250114 Black-Hole Spectroscopy \u2014 Kerr deviations consistent with zero",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
       },
       "surface3": {
         "static_wellformed": null,
@@ -8839,7 +10015,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 90,
+        "render_katex_count": 72,
         "render_errors": []
       }
     },
@@ -8893,7 +10069,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 94,
+        "render_katex_count": 70,
         "render_errors": []
       }
     },
@@ -8920,7 +10096,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 120,
+        "render_katex_count": 101,
         "render_errors": []
       }
     },
@@ -8947,7 +10123,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 57,
+        "render_katex_count": 43,
         "render_errors": []
       }
     },
@@ -9055,7 +10231,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 129,
+        "render_katex_count": 116,
         "render_errors": []
       }
     },
@@ -9082,7 +10258,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 143,
+        "render_katex_count": 119,
         "render_errors": []
       }
     },
@@ -9109,7 +10285,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 102,
+        "render_katex_count": 85,
         "render_errors": []
       }
     },
@@ -9136,7 +10312,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 88,
+        "render_katex_count": 78,
         "render_errors": []
       }
     },
@@ -9163,7 +10339,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 69,
+        "render_katex_count": 83,
         "render_errors": []
       }
     },
@@ -9217,7 +10393,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 91,
+        "render_katex_count": 93,
         "render_errors": []
       }
     },
@@ -9244,7 +10420,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 117,
+        "render_katex_count": 59,
         "render_errors": []
       }
     },
@@ -9271,7 +10447,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 95,
+        "render_katex_count": 81,
         "render_errors": []
       }
     },
@@ -9298,7 +10474,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 144,
+        "render_katex_count": 119,
         "render_errors": []
       }
     },
@@ -9325,7 +10501,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 127,
+        "render_katex_count": 95,
         "render_errors": []
       }
     },
@@ -9352,7 +10528,34 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 124,
+        "render_katex_count": 112,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "cpt_test",
+      "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+      "label": "CPT Invariance \u2014 three null tests across matter and antimatter",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -9379,7 +10582,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 107,
+        "render_katex_count": 110,
         "render_errors": []
       }
     },
@@ -9406,7 +10609,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 151,
+        "render_katex_count": 106,
         "render_errors": []
       }
     },
@@ -9433,7 +10636,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 135,
+        "render_katex_count": 81,
         "render_errors": []
       }
     },
@@ -9460,7 +10663,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 95,
+        "render_katex_count": 90,
         "render_errors": []
       }
     },
@@ -9487,7 +10690,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 167,
+        "render_katex_count": 109,
         "render_errors": []
       }
     },
@@ -9514,7 +10717,34 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 128,
+        "render_katex_count": 94,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "hydrogen_spectrum_test",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "label": "Hydrogen Spectrum \u2014 Computable Bohr Ladder vs NIST Lines",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -9541,7 +10771,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 113,
+        "render_katex_count": 90,
         "render_errors": []
       }
     },
@@ -9568,7 +10798,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 130,
+        "render_katex_count": 88,
         "render_errors": []
       }
     },
@@ -9595,7 +10825,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 89,
+        "render_katex_count": 66,
         "render_errors": []
       }
     },
@@ -9622,7 +10852,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 139,
+        "render_katex_count": 98,
         "render_errors": []
       }
     },
@@ -9649,7 +10879,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 164,
+        "render_katex_count": 106,
         "render_errors": []
       }
     },
@@ -9676,7 +10906,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 118,
+        "render_katex_count": 121,
         "render_errors": []
       }
     },
@@ -9703,7 +10933,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 117,
+        "render_katex_count": 103,
         "render_errors": []
       }
     },
@@ -9730,7 +10960,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 140,
+        "render_katex_count": 135,
         "render_errors": []
       }
     },
@@ -9757,7 +10987,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 102,
+        "render_katex_count": 98,
         "render_errors": []
       }
     },
@@ -9811,7 +11041,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 136,
+        "render_katex_count": 131,
         "render_errors": []
       }
     },
@@ -9838,7 +11068,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 127,
+        "render_katex_count": 85,
         "render_errors": []
       }
     },
@@ -9865,7 +11095,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 84,
+        "render_katex_count": 89,
         "render_errors": []
       }
     },
@@ -9892,7 +11122,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 155,
+        "render_katex_count": 113,
         "render_errors": []
       }
     },
@@ -9973,7 +11203,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 102,
+        "render_katex_count": 84,
         "render_errors": []
       }
     },
@@ -10000,7 +11230,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 114,
+        "render_katex_count": 120,
         "render_errors": []
       }
     },
@@ -10054,7 +11284,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 171,
+        "render_katex_count": 144,
         "render_errors": []
       }
     },
@@ -10081,7 +11311,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 227,
+        "render_katex_count": 134,
         "render_errors": []
       }
     },
@@ -10162,7 +11392,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 166,
+        "render_katex_count": 120,
         "render_errors": []
       }
     },
@@ -10189,7 +11419,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 90,
+        "render_katex_count": 80,
         "render_errors": []
       }
     },
@@ -10243,7 +11473,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 94,
+        "render_katex_count": 95,
         "render_errors": []
       }
     },
@@ -10256,6 +11486,33 @@
         "has_paper_link": true,
         "has_textbook_link": false,
         "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "sorkin_three_slit_test",
+      "file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+      "label": "Sorkin Three-Slit Parameter \u2014 No Third-Order Interference",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": true,
         "has_ref_string": true,
         "has_references_db": false,
         "any_literature": true
@@ -10297,7 +11554,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 99,
+        "render_katex_count": 106,
         "render_errors": []
       }
     },
@@ -10324,7 +11581,34 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 85,
+        "render_katex_count": 80,
+        "render_errors": []
+      }
+    },
+    {
+      "id": "quantum_speed_limit_datum_test",
+      "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
+      "label": "Margolus-Levitin Falsifier Chain \u2014 the axiom made refutable in form",
+      "pillar": null,
+      "surface1": {
+        "has_paper_link": true,
+        "has_textbook_link": false,
+        "has_arxiv_link": false,
+        "has_ref_string": true,
+        "has_references_db": false,
+        "any_literature": true
+      },
+      "surface2": {
+        "has_papers_db_entry": false,
+        "has_static_html": false,
+        "bespoke_pillar": null,
+        "modal_loadable": false
+      },
+      "surface3": {
+        "static_wellformed": null,
+        "static_issues": [],
+        "render_status": "unknown",
+        "render_katex_count": null,
         "render_errors": []
       }
     },
@@ -10351,7 +11635,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 117,
+        "render_katex_count": 101,
         "render_errors": []
       }
     },
@@ -10432,7 +11716,7 @@
         "static_wellformed": true,
         "static_issues": [],
         "render_status": "pass",
-        "render_katex_count": 103,
+        "render_katex_count": 86,
         "render_errors": []
       }
     },

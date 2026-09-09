@@ -74,7 +74,7 @@ it claims about itself.
 > names the in-house file + LOC. Charter document at
 > `docs/YANG-MILLS-CONSTRUCTION.md`.
 >
-> Second, an empirical benchmark. <!-- AUTO-STATE:experiments -->282<!-- /AUTO-STATE:experiments --> experiments across 7
+> Second, an empirical benchmark. <!-- AUTO-STATE:experiments -->321<!-- /AUTO-STATE:experiments --> experiments across 7
 > physics domains (PDG 2024, CODATA 2022, LIGO, GW150914,
 > spectroscopy, condensed matter, quantum info). Each
 > experiment is a Lean theorem asserting that a predicted
@@ -90,7 +90,7 @@ it claims about itself.
 
 **The ask.** If a physical claim downstream of your work depends
 on a Lean module we have formalised, cite it. If you can
-falsify one of the <!-- AUTO-STATE:experiments -->282<!-- /AUTO-STATE:experiments --> benchmark experiments, please do — the
+falsify one of the <!-- AUTO-STATE:experiments -->321<!-- /AUTO-STATE:experiments --> benchmark experiments, please do — the
 build will turn red and we will know.
 
 ## Audience 3 — A funder / institution / intellectual ally

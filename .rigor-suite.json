@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-07T20:15:43.125739+00:00",
+  "generated": "2026-09-09T02:55:09.788468+00:00",
   "detectors": [
     {
       "key": "dimensional-homogeneity",
@@ -278,12 +278,16 @@
     "newest_generated": "2026-09-01T18:24:36.524224+00:00",
     "files_scanned_min": 342,
     "files_scanned_max": 421,
-    "live_lean_files": 421,
+    "live_lean_files": 429,
     "stale_detectors": [
       "conjunct-independence",
+      "construction-tautology",
+      "dimensional-homogeneity",
       "empirical-slack",
+      "kernel-trust",
       "orphan-premise",
-      "phantom-enforcement"
+      "phantom-enforcement",
+      "unfalsifiable-prediction"
     ],
     "note": "`generated` on this file is when the nine reports were ADDED UP, not when they were produced. Read `oldest_generated` and `stale_detectors` before quoting the headline: nothing in the session lifecycle re-runs the detectors themselves (`make rigor` does)."
   },

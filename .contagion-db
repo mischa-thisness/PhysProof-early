@@ -1,14 +1,30 @@
 {
-  "generated": "2026-08-31T19:44:24.442486",
+  "generated": "2026-09-08T20:54:19.131421",
   "stats": {
-    "sorry_definitions": 0,
-    "total_downstream_poisoned": 0,
+    "sorry_definitions": 1,
+    "total_downstream_poisoned": 4,
     "critical": 0,
     "high": 0,
-    "medium": 0,
+    "medium": 1,
     "low": 0
   },
-  "chains": [],
+  "chains": [
+    {
+      "name": "adjointFieldMap_vec",
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "line": 346,
+      "kind": "def",
+      "direct_users": 4,
+      "downstream_poisoned": 4,
+      "severity": "medium",
+      "direct_user_names": [
+        "a",
+        "adjointFieldMap_vec_spec",
+        "adjointFieldMap",
+        "adjoint"
+      ]
+    }
+  ],
   "milestones": [
     {
       "milestone": "yang_mills_existence_and_mass_gap",

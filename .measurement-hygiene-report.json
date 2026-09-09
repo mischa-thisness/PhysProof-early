@@ -1,7 +1,62 @@
 {
-  "generated": "2026-08-30T20:57:14.328048+00:00",
+  "generated": "2026-09-01T18:24:33.207992+00:00",
   "root": "PhysProof",
   "findings": [
+    {
+      "decl": "gw250114_delta_f_220",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 205,
+      "check": "uncertainty-exceeds-value",
+      "severity": "high",
+      "detail": "uncertainty 1/50 \u2265 |value| 1/50 \u2014 the interval [0, 1/25] contains 0, so the record is statistically consistent with the quantity not existing, yet it is encoded as a positive anchor.",
+      "experimentName": "GW250114 fractional deviation of the 220 QNM frequency",
+      "value": "1/50",
+      "uncertainty": "1/50"
+    },
+    {
+      "decl": "gw250114_delta_tau_220",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 222,
+      "check": "uncertainty-exceeds-value",
+      "severity": "high",
+      "detail": "uncertainty 1/10 \u2265 |value| 1/100 \u2014 the interval [-11/100, 9/100] contains 0, so the record is statistically consistent with the quantity not existing, yet it is encoded as a positive anchor.",
+      "experimentName": "GW250114 fractional deviation of the 220 QNM damping time",
+      "value": "-1/100",
+      "uncertainty": "1/10"
+    },
+    {
+      "decl": "gw250114_delta_f_221",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 241,
+      "check": "uncertainty-exceeds-value",
+      "severity": "high",
+      "detail": "uncertainty 3/10 \u2265 |value| 9/100 \u2014 the interval [-21/100, 39/100] contains 0, so the record is statistically consistent with the quantity not existing, yet it is encoded as a positive anchor.",
+      "experimentName": "GW250114 fractional deviation of the 221 overtone frequency",
+      "value": "9/100",
+      "uncertainty": "3/10"
+    },
+    {
+      "decl": "gw250114_imr_delta_mass",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 261,
+      "check": "uncertainty-exceeds-value",
+      "severity": "high",
+      "detail": "uncertainty 7/100 \u2265 |value| 1/50 \u2014 the interval [-1/20, 9/100] contains 0, so the record is statistically consistent with the quantity not existing, yet it is encoded as a positive anchor.",
+      "experimentName": "GW250114 inspiral-vs-postmerger remnant mass consistency",
+      "value": "1/50",
+      "uncertainty": "7/100"
+    },
+    {
+      "decl": "gw250114_imr_delta_spin",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 278,
+      "check": "uncertainty-exceeds-value",
+      "severity": "high",
+      "detail": "uncertainty 11/100 \u2265 |value| 1/100 \u2014 the interval [-3/25, 1/10] contains 0, so the record is statistically consistent with the quantity not existing, yet it is encoded as a positive anchor.",
+      "experimentName": "GW250114 inspiral-vs-postmerger remnant spin consistency",
+      "value": "-1/100",
+      "uncertainty": "11/100"
+    },
     {
       "decl": "awareness_A1_witness_length",
       "file": "PhysProof/Validation/AwarenessTest.lean",
@@ -612,7 +667,7 @@
     {
       "decl": "z_mass_mutant",
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 153,
+      "line": 160,
       "experimentName": "Z mass MUTANT (deliberately wrong)",
       "source": "Mutation test",
       "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"
@@ -620,7 +675,7 @@
     {
       "decl": "alpha_inverse_mutant",
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 177,
+      "line": 184,
       "experimentName": "alpha^{-1} MUTANT (transposed digits)",
       "source": "Mutation test",
       "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"
@@ -628,7 +683,7 @@
     {
       "decl": "proton_mass_gev_mutant",
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 246,
+      "line": 253,
       "experimentName": "Proton mass MUTANT (MeV in GeV field)",
       "source": "Mutation test",
       "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"
@@ -636,7 +691,7 @@
     {
       "decl": "electron_mass_negative",
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 269,
+      "line": 276,
       "experimentName": "Electron mass MUTANT (negative)",
       "source": "Mutation test",
       "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"
@@ -644,7 +699,7 @@
     {
       "decl": "alpha_s_5sigma_high",
       "file": "PhysProof/Validation/MutationTest.lean",
-      "line": 293,
+      "line": 300,
       "experimentName": "alpha_s MUTANT (5 sigma high)",
       "source": "Mutation test",
       "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"
@@ -774,7 +829,7 @@
     },
     "unparsed_value_forms": [],
     "unparsed_uncertainty_forms": [],
-    "suppressed_records": 20,
+    "suppressed_records": 15,
     "zero_uncertainty_records": 55,
     "zero_uncertainty_buckets": {
       "exact-count": 13,
@@ -800,8 +855,9 @@
       "under-quoted": 1,
       "skipped: value written as `exact-rational` \u2014 no decimal resolution is defined for it": 6
     },
-    "findings_total": 46,
+    "findings_total": 51,
     "findings_by_check": {
+      "uncertainty-exceeds-value": 5,
       "empty-doi-on-cited-record": 15,
       "year-source-mismatch": 7,
       "stale-codata-edition": 6,
@@ -810,6 +866,7 @@
       "stale-pdg-edition": 11
     },
     "findings_by_severity": {
+      "high": 5,
       "low": 22,
       "informational": 24
     },

@@ -14,9 +14,9 @@ was frozen at session 307 until the session-789 documentation audit.
 
 **Honest done: <!-- AUTO-STATE:counts:headline -->645 = 549 genuine + 21 specified + 75 axiom-discharged (excl. 3 vacuous + 12 warrant-empty + 7 inhabitation-only + 8 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->**, of <!-- AUTO-STATE:counts:total -->860<!-- /AUTO-STATE:counts:total --> tracked declarations. Silent axiom-discharge count: 0.
 
-**Axioms: <!-- AUTO-STATE:axioms -->154 axioms<!-- /AUTO-STATE:axioms -->** at <!-- AUTO-STATE:axioms:levels -->L2 59 · L3 22 · L4 72 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Average trust level <!-- AUTO-STATE:axioms:trust-avg -->2.22<!-- /AUTO-STATE:axioms:trust-avg --> against a ≥ 2.20 target; <!-- AUTO-STATE:axioms:coverage-pct -->40.0%<!-- /AUTO-STATE:axioms:coverage-pct --> carry experimental-benchmark coverage via the dependency graph.
+**Axioms: <!-- AUTO-STATE:axioms -->154 axioms<!-- /AUTO-STATE:axioms -->** at <!-- AUTO-STATE:axioms:levels -->L2 59 · L3 22 · L4 72 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Average trust level <!-- AUTO-STATE:axioms:trust-avg -->2.22<!-- /AUTO-STATE:axioms:trust-avg --> against a ≥ 2.20 target; <!-- AUTO-STATE:axioms:coverage-pct -->39.1%<!-- /AUTO-STATE:axioms:coverage-pct --> carry experimental-benchmark coverage via the dependency graph.
 
-**Validation experiments: <!-- AUTO-STATE:experiments -->282<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->76<!-- /AUTO-STATE:validation-files --> files in 7 domains** (<!-- AUTO-STATE:experiments-passfail -->277 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->). Every physics domain is past the ≥ 20 threshold.
+**Validation experiments: <!-- AUTO-STATE:experiments -->321<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->77<!-- /AUTO-STATE:validation-files --> files in 7 domains** (<!-- AUTO-STATE:experiments-passfail -->316 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->). Every physics domain is past the ≥ 20 threshold.
 
 **Library: <!-- AUTO-STATE:lean-files -->429<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->294650<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->439<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
 

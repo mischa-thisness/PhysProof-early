@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-07T20:10:40.167809+00:00",
+  "generated": "2026-09-09T02:55:09.746942+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -128,6 +128,12 @@
     "PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate",
     "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
     "PhysProof.Foundations.InformationThermodynamics.UltimateLaptop",
+    "PhysProof.Foundations.Interpretability.ClockRepresentation",
+    "PhysProof.Foundations.Interpretability.HiddenSymmetry",
+    "PhysProof.Foundations.Interpretability.ModularitySignature",
+    "PhysProof.Foundations.Interpretability.ParetoMDL",
+    "PhysProof.Foundations.Interpretability.StarvationBound",
+    "PhysProof.Foundations.Interpretability.VerificationAsymmetry",
     "PhysProof.Foundations.ItFromBit.Brainfuck",
     "PhysProof.Foundations.ItFromBit.Compiler",
     "PhysProof.Foundations.ItFromBit.GapCorrectness",
@@ -155,6 +161,7 @@
     "PhysProof.Foundations.Metatheory.SheafOfSorries",
     "PhysProof.Foundations.Metatheory.Soundness",
     "PhysProof.Foundations.Metatheory.TaoICM",
+    "PhysProof.Foundations.Metatheory.TegmarkIPAM",
     "PhysProof.Foundations.Metatheory.VExpr",
     "PhysProof.Foundations.PhysicalConstants",
     "PhysProof.Foundations.Pregeometry.BenincasaDowkerAction",
@@ -415,6 +422,7 @@
     "PhysProof.Validation.SolarComputeTest",
     "PhysProof.Validation.TestablePrediction",
     "PhysProof.Validation.UltimateLaptopTest",
+    "PhysProof.Validation.VericodingTest",
     "PhysProof.Wheeler.Architecture",
     "PhysProof.Wheeler.Basic",
     "PhysProof.Wheeler.Catalogue",
@@ -496,6 +504,10 @@
     {
       "from": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
       "to": "PhysProof.Analysis.UnboundedOperator.Basic"
+    },
+    {
+      "from": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
+      "to": "PhysProof.Linter"
     },
     {
       "from": "PhysProof.Analysis.Distribution.TemperedDistribution",
@@ -1486,6 +1498,30 @@
       "to": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle"
     },
     {
+      "from": "PhysProof.Foundations.Interpretability.ClockRepresentation",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.Interpretability.HiddenSymmetry",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.Interpretability.ModularitySignature",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.Interpretability.ParetoMDL",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.Interpretability.StarvationBound",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.Interpretability.VerificationAsymmetry",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Foundations.ItFromBit.Compiler",
       "to": "PhysProof.Foundations.ItFromBit.RegisterMachine"
     },
@@ -1560,6 +1596,10 @@
     {
       "from": "PhysProof.Foundations.ItFromBit.TuringComplete",
       "to": "PhysProof.Foundations.ItFromBit.Compiler"
+    },
+    {
+      "from": "PhysProof.Foundations.ItFromBit.TuringComplete",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
@@ -1743,6 +1783,42 @@
     },
     {
       "from": "PhysProof.Foundations.Metatheory.TaoICM",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+      "to": "PhysProof.Foundations.Interpretability.ClockRepresentation"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+      "to": "PhysProof.Foundations.Interpretability.StarvationBound"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+      "to": "PhysProof.Foundations.Interpretability.ModularitySignature"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+      "to": "PhysProof.Foundations.Interpretability.ParetoMDL"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+      "to": "PhysProof.Foundations.Interpretability.HiddenSymmetry"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+      "to": "PhysProof.Foundations.Interpretability.VerificationAsymmetry"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+      "to": "PhysProof.Foundations.Awareness.AlphabetRelativity"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+      "to": "PhysProof.Foundations.ItFromBit.ItFromBit"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.TegmarkIPAM",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -4242,6 +4318,14 @@
       "to": "PhysProof.Foundations.InformationThermodynamics.GaiaSimulation"
     },
     {
+      "from": "PhysProof.Validation.VericodingTest",
+      "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.VericodingTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Wheeler.Architecture",
       "to": "PhysProof.Wheeler.Basic"
     },
@@ -4335,14 +4419,14 @@
     }
   ],
   "stats": {
-    "node_count": 421,
-    "edge_count": 977,
-    "external_count": 297,
-    "total_bytes": 15115923,
-    "avg_bytes_per_module": 35904.8,
-    "root_count": 133,
+    "node_count": 429,
+    "edge_count": 996,
+    "external_count": 306,
+    "total_bytes": 15469351,
+    "avg_bytes_per_module": 36059.1,
+    "root_count": 135,
     "leaf_count": 42,
-    "max_fan_in": 119,
+    "max_fan_in": 128,
     "max_fan_out": 18,
     "subareas": {
       "Algebra": 6,
@@ -4352,7 +4436,7 @@
       "CategoryTheory": 1,
       "Combinatorics": 1,
       "Computable": 1,
-      "Foundations": 118,
+      "Foundations": 125,
       "Geometry": 31,
       "Interactive": 1,
       "root": 1,
@@ -4360,13 +4444,13 @@
       "Physics": 78,
       "Targets": 16,
       "Util": 5,
-      "Validation": 83,
+      "Validation": 84,
       "Wheeler": 8
     },
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        252
+        260
       ],
       [
         "Mathlib",
@@ -4378,7 +4462,7 @@
       ],
       [
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
-        12
+        13
       ],
       [
         "Mathlib.Analysis.SpecialFunctions.Exp",
@@ -4397,16 +4481,16 @@
         8
       ],
       [
+        "Mathlib.Data.Real.Sqrt",
+        7
+      ],
+      [
         "Mathlib.Topology.Algebra.Module.Basic",
         7
       ],
       [
         "Mathlib.Analysis.Real.Pi.Bounds",
         7
-      ],
-      [
-        "Mathlib.Data.Real.Sqrt",
-        6
       ],
       [
         "Mathlib.Analysis.InnerProductSpace.PiL2",
@@ -4417,11 +4501,27 @@
         6
       ],
       [
+        "Mathlib.Data.Real.Basic",
+        6
+      ],
+      [
         "Mathlib.Logic.Function.Basic",
         6
       ],
       [
+        "Mathlib.Analysis.SpecialFunctions.Log.Base",
+        6
+      ],
+      [
+        "Mathlib.Tactic",
+        6
+      ],
+      [
         "Mathlib.LinearAlgebra.Matrix.Hermitian",
+        6
+      ],
+      [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
         6
       ],
       [
@@ -4441,18 +4541,6 @@
         5
       ],
       [
-        "Mathlib.Data.Real.Basic",
-        5
-      ],
-      [
-        "Mathlib.Analysis.SpecialFunctions.Log.Base",
-        5
-      ],
-      [
-        "Mathlib.Tactic",
-        5
-      ],
-      [
         "Mathlib.Data.Fintype.Card",
         5
       ],
@@ -4461,12 +4549,12 @@
         5
       ],
       [
-        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Lean.Elab.Command",
         5
       ],
       [
-        "Lean.Elab.Command",
-        5
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        4
       ],
       [
         "Mathlib.Topology.Algebra.InfiniteSum.Basic",
@@ -4493,6 +4581,10 @@
         4
       ],
       [
+        "Mathlib.Computability.Halting",
+        4
+      ],
+      [
         "Mathlib.Data.List.Basic",
         4
       ],
@@ -4505,38 +4597,30 @@
         4
       ],
       [
+        "Mathlib.Analysis.Calculus.MeanValue",
+        4
+      ],
+      [
         "Mathlib.Data.Set.Card",
         4
       ],
       [
         "Lean.Util.CollectAxioms",
         4
-      ],
-      [
-        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
-        3
-      ],
-      [
-        "Mathlib.LinearAlgebra.Matrix.PosDef",
-        3
-      ],
-      [
-        "Mathlib.Analysis.InnerProductSpace.l2Space",
-        3
       ]
     ],
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        119
+        128
       ],
       [
         "PhysProof.Validation.TestablePrediction",
-        76
+        77
       ],
       [
         "PhysProof.Linter",
-        56
+        57
       ],
       [
         "PhysProof.Validation.Falsifiability",
@@ -4625,6 +4709,10 @@
         10
       ],
       [
+        "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+        9
+      ],
+      [
         "PhysProof.Targets.ConstructiveProofChain",
         9
       ],
@@ -4683,10 +4771,6 @@
       [
         "PhysProof.Foundations.Awareness.Empirical",
         6
-      ],
-      [
-        "PhysProof.Physics.CondensedMatter.BandGap",
-        6
       ]
     ]
   },
@@ -4728,6 +4812,7 @@
     "PhysProof.Foundations.Metatheory.LanguageOfThought",
     "PhysProof.Foundations.Metatheory.LiveImportHollow",
     "PhysProof.Foundations.Metatheory.TaoICM",
+    "PhysProof.Foundations.Metatheory.TegmarkIPAM",
     "PhysProof.Foundations.Pregeometry.Triangle",
     "PhysProof.Foundations.Probability.MartinLofRandomness",
     "PhysProof.Foundations.ProofEconomy.LiveRoad",
@@ -4823,6 +4908,7 @@
     "PhysProof.Validation.QuantumSpeedLimitDatumTest",
     "PhysProof.Validation.SolarComputeTest",
     "PhysProof.Validation.UltimateLaptopTest",
+    "PhysProof.Validation.VericodingTest",
     "PhysProof.Wheeler.Catalogue"
   ],
   "leaves": [

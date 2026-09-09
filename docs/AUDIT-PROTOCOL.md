@@ -38,10 +38,10 @@ Four additional analysis tools run during session lifecycle (steps 5g-5j in `mak
 
 | Check | Script | What it provides | Standalone |
 |-------|--------|-----------------|------------|
-| **Axiom dependency matrix** | `axiom-dependency-matrix.py` | Maps which experiments validate which axioms. Answers: "if axiom X is wrong, which experiments break?" Live coverage: <!-- AUTO-STATE:axioms:coverage-pct -->40.0%<!-- /AUTO-STATE:axioms:coverage-pct -->. | `make axiom-matrix` |
+| **Axiom dependency matrix** | `axiom-dependency-matrix.py` | Maps which experiments validate which axioms. Answers: "if axiom X is wrong, which experiments break?" Live coverage: <!-- AUTO-STATE:axioms:coverage-pct -->39.1%<!-- /AUTO-STATE:axioms:coverage-pct -->. | `make axiom-matrix` |
 | **Axiom stratification** | `axiom-stratification.py` | Classifies <!-- AUTO-STATE:axioms -->154 axioms<!-- /AUTO-STATE:axioms --> into epistemic levels (kernel/mathlib-debt/physics-standard/physics-extended/placeholder), currently <!-- AUTO-STATE:axioms:levels -->L2 59 · L3 22 · L4 72 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Computes per-node trust scores across <!-- AUTO-STATE:dashboard-nodes -->439<!-- /AUTO-STATE:dashboard-nodes --> nodes. | `make stratification` |
 | **Conditional-form detection** | `detect-conditional-form.py` | Finds tautological theorems (P->P with existential wrapping) that pass `assert_no_sorry` while proving nothing. The s247 run found 22, all of which had been counted as "done" — the finding that split *genuine* from *specified*. Live split: <!-- AUTO-STATE:counts:headline -->645 = 549 genuine + 21 specified + 75 axiom-discharged (excl. 3 vacuous + 12 warrant-empty + 7 inhabitation-only + 8 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->. | `make conditional-form` |
-| **Experiment benchmark** | `extract-experiment-benchmark.py` | Extracts <!-- AUTO-STATE:experiments -->282<!-- /AUTO-STATE:experiments --> formalized experiments to `data/experiment-benchmark.json` across <!-- AUTO-STATE:validation-files -->76<!-- /AUTO-STATE:validation-files --> files in 7 domains. First standalone experiment dataset for proof assistants. | `make benchmark` |
+| **Experiment benchmark** | `extract-experiment-benchmark.py` | Extracts <!-- AUTO-STATE:experiments -->321<!-- /AUTO-STATE:experiments --> formalized experiments to `data/experiment-benchmark.json` across <!-- AUTO-STATE:validation-files -->77<!-- /AUTO-STATE:validation-files --> files in 7 domains. First standalone experiment dataset for proof assistants. | `make benchmark` |
 
 ## Environment replay: reading the verdict (session 803)
 
@@ -245,7 +245,7 @@ Prevents weakening type signatures to make a sorry disappear. Detection patterns
 | `synTaut` | Batteries | syntactic tautologies (`a = a`) | 3 |
 | `checkUnivs` | Batteries | bad `max u v` universe levels | 6 |
 
-The `Suppressed` counts are a snapshot — run `make nolint-audit` for the live tally tracked in `.nolint-registry` (<!-- AUTO-STATE:nolint-entries -->24<!-- /AUTO-STATE:nolint-entries --> entries).
+The `Suppressed` counts are a snapshot — run `make nolint-audit` for the live tally tracked in `.nolint-registry` (<!-- AUTO-STATE:nolint-entries -->26<!-- /AUTO-STATE:nolint-entries --> entries).
 
 **13 informational linters** (don't block build): unusedArguments (~156), docBlame (~75), simpNF/simpVarHead/simpComm, dupNamespace, defLemma, unusedHavesSuffices, structureInType, checkType/nonClassInstance, deprecatedNoSince/tacticDocs.
 

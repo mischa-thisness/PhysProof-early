@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T20:36:41.411999",
+  "generated": "2026-09-08T20:54:17.808786",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -810,7 +810,7 @@
           ]
         }
       ],
-      "narrative": "This file formalizes operator-valued tempered distributions, the precise mathematical\nobjects that quantum fields are \u2014 making rigorous the idea that a quantum field is not a\nfunction of spacetime, but a machine that eats smooth test functions and produces\noperators on a Hilbert space. Following Wightman's 1956 formulation and the treatment in\nStreater and Wightman's \"PCT, Spin and Statistics, and All That\" (Ch. 3), the\nformalization captures the essential structure: a common dense invariant domain D in a\nHilbert space H, a linear map from Schwartz space S(R^n) to operators on D, domain\ninvariance under both the field operators and their adjoints, and weak continuity\nensuring that matrix elements f maps to the inner product of x with phi(f)y are\nthemselves tempered distributions. The central construction is the adjoint OVD phi*,\nbuilt via the Riesz representation theorem to produce the unique vector z satisfying the\ninner product of x with z equals the inner product of phi(f)x with y; its linearity,\ndomain invariance, weak continuity, and double-adjoint closure are all fully proved using\ndensity arguments and conjugate symmetry of the inner product. Every quantum field theory\nexperiment \u2014 from particle scattering cross-sections at the LHC to the anomalous magnetic\nmoment of the electron \u2014 ultimately computes n-point Wightman functions W_n(f_1,...,f_n)\n= the inner product of the vacuum with phi(f_1)...phi(f_n) applied to the vacuum, which\nthis file defines via the iterated applyFields construction. Of five declarations, four\nare fully proved including the complete adjoint OVD and its double-adjoint domain\ninvariance; the file carries no open sorry \u2014 the remaining debt is the named axiom\nadjointFieldMap_exists_axiom (a sorry promoted to an explicit axiom in session 197,\nstopping the transitive contagion), which records that the functional x maps to the\ninner product of phi(f)x with y extends from the dense domain to a bounded functional\non all of H \u2014 a Riesz representation argument that depends on upstream boundedness\ninfrastructure not yet available.",
+      "narrative": "This file formalizes operator-valued tempered distributions, the precise mathematical\nobjects that quantum fields are \u2014 making rigorous the idea that a quantum field is not a\nfunction of spacetime, but a machine that eats smooth test functions and produces\noperators on a Hilbert space. Following Wightman's 1956 formulation and the treatment in\nStreater and Wightman's \"PCT, Spin and Statistics, and All That\" (Ch. 3), the\nformalization captures the essential structure: a common dense invariant domain D in a\nHilbert space H, a linear map from Schwartz space S(R^n) to operators on D, domain\ninvariance under both the field operators and their adjoints, and weak continuity\nensuring that matrix elements f maps to the inner product of x with phi(f)y are\nthemselves tempered distributions. The central construction is the adjoint OVD phi*,\nbuilt via the Riesz representation theorem to produce the unique vector z satisfying the\ninner product of x with z equals the inner product of phi(f)x with y; its linearity,\ndomain invariance, weak continuity, and double-adjoint closure are all fully proved using\ndensity arguments and conjugate symmetry of the inner product. Every quantum field theory\nexperiment \u2014 from particle scattering cross-sections at the LHC to the anomalous magnetic\nmoment of the electron \u2014 ultimately computes n-point Wightman functions W_n(f_1,...,f_n)\n= the inner product of the vacuum with phi(f_1)...phi(f_n) applied to the vacuum, which\nthis file defines via the iterated applyFields construction. Of five declarations, four\nare fully proved including the complete adjoint OVD and its double-adjoint domain\ninvariance. The remaining debt is two open sorrys, adjointFieldMap_vec and\nadjointFieldMap_vec_spec. They were an axiom until 2026-09-07:\nadjointFieldMap_exists_axiom, a session-197 sorry promoted to an explicit axiom to stop\nthe transitive contagion, asserting that the functional x maps to the inner product of\nphi(f)x with y extends from the dense domain to a bounded functional on all of H. That\nassertion is FALSE as stated \u2014 it quantified over every OVD with no boundedness\nhypothesis, while Riesz representability needs one and a field map is in general\nunbounded \u2014 and a probe derives False from it using no other project axiom. The axiom\nwas deleted; the contagion it stopped is real and is now visible as sorryAx downstream,\nwhich is the honest form of the same debt. The repair is a boundedness field on the\nOperatorValuedDistribution structure, a breaking change to every constructor.",
       "plain": {
         "text": "A quantum field is like a microphone that's too sensitive to report the sound at a single sharp instant \u2014 raw, that reading is an infinite spike with no usable value. You first **smear** it against a smooth window (a test function) spread over a little patch of time, and only then does a finite reading come out on the dial. This file pins down exactly that rule, and sets up the bookkeeping \u2014 including a \"mirror-image\" adjoint version of the same reading \u2014 for combining several such readings against a quietest-possible background state.",
         "confidence": 73,
@@ -5526,6 +5526,500 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"8\" y1=\"13\" x2=\"72\" y2=\"13\" stroke=\"var(--amber)\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"24\" y1=\"31\" x2=\"24\" y2=\"15\" stroke=\"var(--text2)\"/>\n  <line x1=\"61\" y1=\"30\" x2=\"61\" y2=\"15\" stroke=\"var(--text2)\"/>\n  <circle cx=\"24\" cy=\"44\" r=\"13\" stroke=\"var(--green)\"/>\n  <circle cx=\"24\" cy=\"44\" r=\"1.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"24\" y1=\"44\" x2=\"24\" y2=\"34\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"24\" y1=\"44\" x2=\"31\" y2=\"48\" stroke=\"var(--green)\"/>\n  <line x1=\"35\" y1=\"44\" x2=\"37\" y2=\"44\" stroke=\"var(--text2)\"/>\n  <line x1=\"24\" y1=\"55\" x2=\"24\" y2=\"57\" stroke=\"var(--text2)\"/>\n  <polyline points=\"22,70 26,63 23,63 27,57\" stroke=\"var(--text2)\"/>\n  <rect x=\"50\" y=\"30\" width=\"22\" height=\"28\" rx=\"2\" stroke=\"var(--green)\"/>\n  <line x1=\"54\" y1=\"38\" x2=\"68\" y2=\"38\" stroke=\"var(--text2)\"/>\n  <line x1=\"54\" y1=\"45\" x2=\"68\" y2=\"45\" stroke=\"var(--text2)\"/>\n  <line x1=\"54\" y1=\"52\" x2=\"68\" y2=\"52\" stroke=\"var(--text2)\"/>\n</svg>"
       }
     },
+    "PhysProof/Foundations/Interpretability/ClockRepresentation.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Tegmark, \"Neural network interpretability: symmetry, geometry and formal verification\", IPAM lecture, YouTube nRrt7AczYV4 (2026)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Recorded 2026-09-01. The clock at 2:32\u20134:37 and the 'for free' moral at 10:49; the helix at 9:18.",
+          "urls": [
+            "https://www.youtube.com/watch?v=nRrt7AczYV4"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Liu, Kitouni, Nolte, Michaud, Tegmark, Williams, \"Towards Understanding Grokking: An Effective Theory of Representation Learning\", NeurIPS 2022 (2022)",
+          "url": "https://arxiv.org/abs/2205.10343",
+          "doi": "10.48550/arXiv.2205.10343",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "\u00a73: the parallelogram relation and the representation quality index; linear representations have RQI = 1 \u2014 `parallelogram_iff`.",
+          "urls": [
+            "https://arxiv.org/abs/2205.10343"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Nanda, Chan, Lieberum, Smith, Steinhardt, \"Progress measures for grokking via mechanistic interpretability\", ICLR 2023 (2023)",
+          "url": "https://arxiv.org/abs/2301.05217",
+          "doi": "10.48550/arXiv.2301.05217",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The reverse-engineered modular-addition algorithm: Fourier embedding, trigonometric identities in the MLP, logit cos(w(a+b\u2212c)) \u2014 `clock_readout_identity`.",
+          "urls": [
+            "https://arxiv.org/abs/2301.05217"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Zhong, Liu, Tegmark, Andreas, \"The Clock and the Pizza: Two Stories in Mechanistic Explanation of Neural Networks\", NeurIPS 2023 (2023)",
+          "url": "https://arxiv.org/abs/2306.17844",
+          "doi": "10.48550/arXiv.2306.17844",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Names the Clock algorithm (Eq. (1)) and exhibits an alternative, the Pizza, for the same task; this module formalizes the Clock only.",
+          "urls": [
+            "https://arxiv.org/abs/2306.17844"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Kantamneni, Tegmark, \"Language Models Use Trigonometry to Do Addition\", arXiv:2502.00873 (2025)",
+          "url": "https://arxiv.org/abs/2502.00873",
+          "doi": "10.48550/arXiv.2502.00873",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Integers are represented on a helix with periods T = 2, 5, 10, 100 plus a linear coordinate \u2014 `helix`, `helix_injective`, `circles_forget_magnitude_general`.",
+          "urls": [
+            "https://arxiv.org/abs/2502.00873"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Engels, Michaud, Liao, Gurnee, Tegmark, \"Not All Language Model Features Are One-Dimensionally Linear\", ICLR 2025 (2025)",
+          "url": "https://arxiv.org/abs/2405.14860",
+          "doi": "10.48550/arXiv.2405.14860",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Circular, genuinely multi-dimensional features for days of the week and months of the year \u2014 the clock outside the toy task.",
+          "urls": [
+            "https://arxiv.org/abs/2405.14860"
+          ]
+        }
+      ],
+      "narrative": "Tegmark's IPAM lecture opens with the result his group and Nanda's found\nindependently in 2022\u201323: a small network trained to add modulo n, once it\n\"groks\", represents each number a as a point on a circle at angle 2\u03c0a/n, adds\nby rotating, and reads the answer c off the logit cos(w(a+b\u2212c)) (2:32\u20134:37).\nAt 10:49 he draws the moral \u2014 the representation the network found is the\ngroup's own, the Fourier characters of \u2124/n, so associativity and commutativity\nare not learned facts but structural ones. This module proves the mathematics\nthat reading rests on. It does not prove that any network finds it.\n\nTHE CLOCK IS AN ADDITIVE CHARACTER (`clock_hom`, `clock_zero`, `clock_faithful`).\nMathlib's `ZMod.toCircle : AddChar (ZMod n) Circle` is the map a \u21a6 exp(2\u03c0i a/n).\n`clock_hom` is the statement that it converts addition into multiplication of\nunit complex numbers, i.e. rotation, so the associativity and commutativity of\naddition mod n are inherited from the circle group rather than memorised;\n`clock_faithful` says it is injective, so the clock face has n distinct hours;\n`clock_zero` that zero sits at angle zero. Nothing here is trained: this is the\nrepresentation theory of the cyclic group, and it is the same structure that\ndiagonalises the circular convolution of `holographic_memory`.\n\nTHE READOUT (`clock_readout_identity`, `clock_readout_le_one`). Nanda et al.\nand Zhong et al. (their Eq. (1), the \"Clock\" algorithm) read the logit for a\ncandidate answer c as cos(w(a+b\u2212c)). The identity expands this into the four\nproducts cos\u00b7cos\u00b7cos, sin\u00b7sin\u00b7cos, cos\u00b7sin\u00b7sin and sin\u00b7cos\u00b7sin of the embedded\nangles \u2014 exactly the terms the attention and MLP layers were found to compute \u2014\nand `clock_readout_le_one` says the readout never exceeds 1 and equals 1 at\nc = a + b. (For w = 2\u03c0k/n with gcd(k, n) = 1 that maximum is attained only at\nc \u2261 a + b mod n; uniqueness is not part of the theorem as stated.)\n\nWHY A HELIX (`circles_forget_magnitude_general`, `circles_forget_magnitude`,\n`torus_not_injective`, `helix_injective`, `helix_circle_periodic`). Kantamneni\nand Tegmark found that language models represent integers on a helix with\nperiods T = 2, 5, 10, 100 plus a linear coordinate (lecture 9:18); Engels et al.\nfound circular features for days of the week and months of the year. Why not\ncircles alone? Because every finite family of clocks forgets magnitude: the\nproduct \u220fT\u2c7c is zero on every clock (`circles_forget_magnitude_general`, a\ncharacteristic-p fact that needs no `NeZero`), so the torus map\n\u2115 \u2192 \u220f ZMod T\u1d62 identifies 0 with \u220fT\u2c7c and is not injective (`torus_not_injective`).\nAdding the linear coordinate makes the map injective (`helix_injective`) while\neach circle coordinate still computes k mod T\u1d62 (`helix_circle_periodic`). A\nhelix is the least structure with both properties.\n\nTHE PARALLELOGRAM (`parallelogram_iff`). Liu et al. (arXiv:2205.10343 \u00a73)\ndefine their representation-quality index from the parallelogram relation\nE(i)+E(j) = E(m)+E(n) \u27fa i+j = m+n; a linear embedding k \u21a6 a + k\u00b7b with b \u2260 0\nsatisfies it exactly, which is what \"RQI = 1 for linear representations\"\nmeans. The proof is a cancellation in a real vector space plus the injectivity\nof \u2115 \u2192 \u211d.\n\nWHAT IS NOT CLAIMED. Nothing here says a network will find the clock, that the\nhelix is unique, or anything about training dynamics; those are the lecture's\nempirical claims, and the description-length argument for why they should hold\nis the subject of the companion module `StarvationBound`. This module fixes\nwhat the found representation is, precisely enough that the kernel checks it.",
+      "plain": {
+        "text": "Think of adding hours on a wall clock: nine o'clock plus five hours is two\no'clock. You do not need a table of all 144 pairs \u2014 you turn the hand nine\nsteps, then five more, and read where it stopped. Turning is the same whichever\norder you do it in, so the clock \"knows\" that 9 + 5 = 5 + 9 without ever being\ntold. This file proves the wall clock really is such a machine: each hour is a\ndistinct position, turning-then-turning equals turning by the sum, and the\nscore for a proposed answer is highest exactly when the hand lands on the right\nhour. It also proves what a clock forgets \u2014 it cannot tell two o'clock from\nfourteen hours or twenty-six. Any shelf of clocks with different dial sizes\neventually wraps all the way round together, so to count without losing track\nyou need a rising line beside the dials: a coil spring, where the height says\nhow far you have counted and the turn says the remainder. Finally, if you lay\nthe numbers along a straight line at equal spacing, then \"i + j = m + n\" is\nexactly the statement that the four points form a parallelogram.",
+        "confidence": 88,
+        "breaks": "the wall-clock picture suggests a network adopts rotation because it is natural; the theorems say only that rotation computes modular addition and that a shelf of dials cannot count \u2014 nothing here shows a trained network will discover either, and the readout theorem does not say the right hour is the ONLY one scoring highest.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"40\" r=\"28\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"12\" x2=\"40\" y2=\"17\" stroke=\"var(--text3)\"/>\n  <line x1=\"68\" y1=\"40\" x2=\"63\" y2=\"40\" stroke=\"var(--text3)\"/>\n  <line x1=\"40\" y1=\"68\" x2=\"40\" y2=\"63\" stroke=\"var(--text3)\"/>\n  <line x1=\"12\" y1=\"40\" x2=\"17\" y2=\"40\" stroke=\"var(--text3)\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"40\" y2=\"18\" stroke=\"var(--text3)\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"58\" y2=\"26\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <circle cx=\"40\" cy=\"40\" r=\"2.2\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <path d=\"M40 22 A18 18 0 0 1 54.2 29\" stroke=\"var(--amber)\" stroke-width=\"1.8\"/>\n  <path d=\"M53.7 24.3 L54.2 29 L49.8 27.4\" stroke=\"var(--amber)\" stroke-width=\"1.8\"/>\n  <circle cx=\"58\" cy=\"26\" r=\"2.4\" stroke=\"var(--red)\"/>\n  <text x=\"36\" y=\"77\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">+b</text>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Liu & Tegmark, \"Machine-learning hidden symmetries\", Phys. Rev. Lett. 128, 180201 (2022)",
+          "url": "https://arxiv.org/abs/2109.09721",
+          "doi": "10.1103/PhysRevLett.128.180201",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "A neural diffeomorphism z' = z + f_NN(z) trained to minimize a symmetry loss \u2014 the normalized residual of a generalized-symmetry PDE L\u0302T = 0 \u2014 rediscovers the Gullstrand\u2013Painlev\u00e9 form of the Schwarzschild metric. Appendix D: under the transformation t' = t + 2M[2u + ln((u\u22121)/(u+1))], u = \u221a(r/2M), 'we obtain a spatial metric which, remarkably, is the same as for Euclidean space'. This module verifies the identity the network found.",
+          "urls": [
+            "https://arxiv.org/abs/2109.09721"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Painlev\u00e9, \"La m\u00e9canique classique et la th\u00e9orie de la relativit\u00e9\", C. R. Acad. Sci. (Paris) 173, 677\u2013680 (1921)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "First appearance of the regular chart: T = t + f(r) with f' = \u221a(2M/r)/(1 \u2212 2M/r).",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Gullstrand, \"Allgemeine L\u00f6sung des statischen Eink\u00f6rperproblems in der Einsteinschen Gravitationstheorie\", Arkiv f\u00f6r Matematik, Astronomi och Fysik 16(8), 1\u201315 (1922)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Independent derivation of the same chart; hence Gullstrand\u2013Painlev\u00e9.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Schwarzschild, \"\u00dcber das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie\", Sitzungsber. Preuss. Akad. Wiss. (Berlin), 189\u2013196 (1916)",
+          "url": "https://arxiv.org/abs/physics/9905030",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The original static chart, whose rr-entry 1/(1 \u2212 2M/r) is unbounded as r \u2192 2M\u207a (`schwarzschild_rr_unbounded_near_horizon`). The English translation is at the arXiv URL.",
+          "urls": [
+            "https://arxiv.org/abs/physics/9905030"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Hamilton & Lisle, \"The river model of black holes\", Am. J. Phys. 76, 519\u2013532 (2008)",
+          "url": "https://arxiv.org/abs/gr-qc/0411060",
+          "doi": "10.1119/1.2830526",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The physical reading of the flat slice: space is Euclidean and flows inward at \u221a(2M/r), reaching c at the horizon. Source of the PLAIN analogy.",
+          "urls": [
+            "https://arxiv.org/abs/gr-qc/0411060"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Tegmark, \"Neural network interpretability: symmetry, geometry and formal verification\", IPAM lecture, recorded 2026-09-01 (YouTube nRrt7AczYV4)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "12:26\u201314:33: the Gullstrand\u2013Painlev\u00e9 rediscovery as the flagship hidden symmetry \u2014 'it took 17 years \u2026 we didn't have to wait 34 years, it took about an hour'. 13:28: Schwarzschild's 'you die at r = 2M'.",
+          "urls": [
+            "https://www.youtube.com/watch?v=nRrt7AczYV4"
+          ]
+        }
+      ],
+      "narrative": "Liu and Tegmark (Phys. Rev. Lett. 128, 180201, 2022) train a neural diffeomorphism\nz' = z + f_NN(z) to minimize a symmetry loss: the mean-square residual of a\ngeneralized-symmetry condition L\u0302T = 0 \u2014 translation invariance L\u0302_j = \u2202_j, or Lie\ninvariance under a generator K_j z\u00b7\u2207 \u2014 normalized by the field's own scale. Fed the\nSchwarzschild metric in Cartesian form, the network finds the transformation to\nGullstrand\u2013Painlev\u00e9 coordinates, t' = t + 2M[2u + ln((u\u22121)/(u+1))] with u = \u221a(r/2M),\nunder which (their Appendix D) \"we obtain a spatial metric which, remarkably, is the\nsame as for Euclidean space\". Tegmark's IPAM 2026 lecture (12:26\u201314:33) tells this as\nthe flagship story of a hidden symmetry \u2014 the years it took the field to see that the\nSchwarzschild singularity at r = 2M belonged to the chart and not to the geometry,\nagainst \"it took about an hour\" for the loss to find the chart that shows it.\n\nThis module verifies the symmetry, exactly, on the block where it lives.\n\nTHE PULLBACK (`gp_pullback`). Write A = 1 \u2212 2M/r and \u03b2 = \u221a(2M/r). The transformation\nabove has derivative f'(r) = \u03b2/A (differentiate: dt'/dr = u/(u\u00b2 \u2212 1) = \u03b2/A), so the\nsubstitution t = T \u2212 f(r) has Jacobian J = !![1, \u2212\u03b2/A; 0, 1], columns \u2202/\u2202T and \u2202/\u2202r\nof (t, r). The theorem is the matrix identity J\u1d40 \u00b7 g_Schw \u00b7 J = g_GP for every M > 0\nand r > 2M, with g_Schw = !![\u2212A, 0; 0, 1/A] and g_GP = !![\u2212A, \u03b2; \u03b2, 1]. Three entries\nclose by field arithmetic; the one non-trivial entry, the rr-entry\n\u2212A\u00b7(\u03b2/A)\u00b2 + 1/A = (1 \u2212 \u03b2\u00b2)/A, reduces to \u03b2\u00b2 = 1 \u2212 A, which is the definition of \u03b2.\n\nTHE FLAT SLICE (`gp_slice_flat`). g_GP 1 1 = 1: the T = const slice carries dr\u00b2 with\nunit coefficient. Because r is unchanged by the transformation, the (\u03b8, \u03c6) block\nr\u00b2 d\u03a9\u00b2 is the same in both charts, so the slice metric is dr\u00b2 + r\u00b2 d\u03a9\u00b2 \u2014 Euclidean\nspace in spherical coordinates. This is the \"hidden translational symmetry\" the loss\ndiscovers: the spatial sections of a Schwarzschild black hole are ordinary flat\nspace, and it is the flow \u2014 the off-diagonal \u03b2 dT dr \u2014 that carries the gravity.\n\nREGULARITY AT THE HORIZON (`gp_regular_at_horizon`, `gpTR_det`,\n`schwarzschild_rr_unbounded_near_horizon`). At r = 2M the GP block is the finite\nmatrix !![0, 1; 1, 1], and `gpTR_det` gives det g_GP = \u22121 wherever 2M/r \u2265 0 \u2014 through\nthe horizon and inside it \u2014 so the chart stays a nondegenerate Lorentzian metric. The\nSchwarzschild rr-entry 1/(1 \u2212 2M/r), by contrast, exceeds any bound B at some r > 2M\n(witness r = 2M + 2M/(max B 1 + 1)). Same geometry, two charts: one blows up, the\nother does not. That is the entire content of \"you die at r = 2M\" (13:28) being a\ncoordinate artefact.\n\nUNIMODULARITY (`gpJacobian_det`, `schwarzschildTR_det`). det J = 1, so the pullback\nis a genuine change of coordinates and not a rescaling, consistent with\ndet g_Schw = det g_GP = \u22121 off the horizon.\n\nHonest scope. (1) We verify that the symmetry EXISTS: the identity is exact and\nkernel-checked. We prove nothing about whether a neural network, a symmetry loss, or\na training run finds it \u2014 that is an empirical claim about Liu and Tegmark's\nexperiment, which this module records and does not assess. (2) Only the (t, r) block\nis formalized; the angular block is identical in both charts and is omitted rather\nthan proved identical. (3) \"The slice is flat\" is proved as the radial entry being 1;\nthe Euclidean reading of dr\u00b2 + r\u00b2 d\u03a9\u00b2 is stated in prose, not formalized as a\ncurvature computation. (4) The chart is the ingoing one (t = T \u2212 f(r), f' > 0,\ng_Tr = +\u03b2 in signature (\u2212,+)); Liu and Tegmark write the same metric in Cartesian\nform with signature (+,\u2212,\u2212,\u2212), g_tt = 1 \u2212 2M/r, g_ti = \u2212\u221a(2M/r) x^i/r, g_ij = \u2212\u03b4_ij.\n(5) The transformation is defined by its derivative; the closed form\n2M[2u + ln((u\u22121)/(u+1))] is quoted from the paper and not differentiated in Lean.",
+      "plain": {
+        "text": "Picture a black hole as a **river of space** flowing into a drain. On the map that Schwarzschild drew in 1916 the grid lines bunch up without limit at the drain's rim, and it looks as though anything crossing the rim is destroyed. Painlev\u00e9 and Gullstrand drew a second map a few years later: on theirs the ground is an ordinary flat grid, and the only thing happening is that the water moves faster as it nears the drain, reaching the speed of light exactly at the rim. Nothing tears. This file proves, entry by entry, that the two maps describe the *same* river \u2014 one converts to the other by an exact rule with no stretching (the conversion has \"volume factor\" one) \u2014 that on the second map the rim is a perfectly ordinary place, and that on the first map the numbers there exceed any bound you care to name. The story in Tegmark's lecture is that a neural network found the second map in about an hour; this file checks that the second map is right, not that a network can find it.",
+        "confidence": 82,
+        "breaks": "the river image (Hamilton & Lisle 2008) is a faithful reading of the Gullstrand\u2013Painlev\u00e9 chart, but the file only formalizes the time\u2013radius block of the metric; \"flat ground\" is proved as one matrix entry equalling 1 plus the observation that the angular part is untouched, not as a curvature computation; and nothing here touches the neural network \u2014 the hour-long discovery is reported, not verified.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <g stroke=\"var(--text3)\">\n    <line x1=\"8\" y1=\"20\" x2=\"72\" y2=\"20\"/>\n    <line x1=\"8\" y1=\"40\" x2=\"72\" y2=\"40\"/>\n    <line x1=\"8\" y1=\"60\" x2=\"72\" y2=\"60\"/>\n    <line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"72\"/>\n    <line x1=\"40\" y1=\"8\" x2=\"40\" y2=\"72\"/>\n    <line x1=\"60\" y1=\"8\" x2=\"60\" y2=\"72\"/>\n  </g>\n  <g stroke=\"var(--green)\" stroke-width=\"2\">\n    <path d=\"M8 12 C 22 14, 30 24, 35 33\"/>\n    <path d=\"M72 12 C 58 14, 50 24, 45 33\"/>\n    <path d=\"M8 68 C 22 66, 30 56, 35 47\"/>\n    <path d=\"M72 68 C 58 66, 50 56, 45 47\"/>\n  </g>\n  <g stroke=\"var(--amber)\" stroke-width=\"1.6\">\n    <path d=\"M12 40 L 31 40\"/>\n    <path d=\"M27 36 L 31 40 L 27 44\"/>\n    <path d=\"M68 40 L 49 40\"/>\n    <path d=\"M53 36 L 49 40 L 53 44\"/>\n  </g>\n  <circle cx=\"40\" cy=\"40\" r=\"7\" stroke=\"var(--red)\" stroke-width=\"2\"/>\n  <circle cx=\"40\" cy=\"40\" r=\"2\" fill=\"var(--red)\" stroke=\"var(--red)\"/>\n  <text x=\"50\" y=\"77\" font-size=\"7\" fill=\"var(--text2)\" stroke=\"none\">r = 2M</text>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Interpretability/ModularitySignature.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Udrescu, Tan, Feng, Neto, Wu & Tegmark, \"AI Feynman 2.0: Pareto-optimal symbolic regression exploiting graph modularity\", NeurIPS 2020",
+          "url": "https://arxiv.org/abs/2006.10782",
+          "doi": "10.48550/arXiv.2006.10782",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Table 1 lists the graph-modularity signatures: compositionality f = g(h(x)) with \u2207f \u2225 \u2207h; generalized symmetry f = g(h(x\u2032), x\u2033) with \u2207_{x\u2032} f \u2225 \u2207h; simple symmetry f = g(x\u2081 \u2299 x\u2082, \u2026) for \u2299 \u2208 {+, \u2212, \u00d7, /}. Eq. (1) is the chain-rule identity \u2207f = g\u2032(h)\u2207h behind the normalized-gradient test; Eq. (2) is its generalized-symmetry form. This module proves the signatures as theorems and, for + and \u00d7, their converses.",
+          "urls": [
+            "https://arxiv.org/abs/2006.10782"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Udrescu & Tegmark, \"AI Feynman: A physics-inspired method for symbolic regression\", Science Advances 6, eaay2631 (2020)",
+          "url": "https://arxiv.org/abs/1905.11481",
+          "doi": "10.1126/sciadv.aay2631",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The first AI Feynman: a neural network is fit to the data and then probed for symmetry and separability \u2014 additive and multiplicative \u2014 by numerically testing the corresponding gradient identities on the fit. The additive test is \u2202\u2081f = \u2202\u2082f; the multiplicative test is x\u2202\u2081f = y\u2202\u2082f.",
+          "urls": [
+            "https://arxiv.org/abs/1905.11481"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Tegmark, \"Neural network interpretability: symmetry, geometry and formal verification\", IPAM lecture, recorded 2026-09-01",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "AI Feynman 2.0 is presented at 29:07\u201336:32 as the extraction step: the network's structure is read off through modularity tests on its gradients. The convex-corner reading of the Pareto frontier at 35:00 is the subject of the sibling module `ParetoMDL`.",
+          "urls": [
+            "https://www.youtube.com/watch?v=nRrt7AczYV4"
+          ]
+        }
+      ],
+      "narrative": "Tegmark's IPAM lecture (29:07\u201336:32) presents AI Feynman as the existence proof\nthat the structure a neural network has absorbed can be *extracted* rather than\nmerely admired: fit a network to the data, then interrogate the fit for\nmodularity \u2014 does the function depend on two inputs only through their sum?\nonly through their product? only through some inner function h? \u2014 and every yes\nshrinks the search for a formula. The interrogation is done with gradients.\nThis module proves that the gradient signatures in Table 1 of AI Feynman 2.0 are\nwhat the paper says they are.\n\nSOUNDNESS. If f(x,y) = F(x+y) with F differentiable, the derivative of f along\n(1,\u22121) vanishes identically (`separable_necessary`); if f = F(x\u2212y), the\nderivative along (1,1) vanishes (`difference_symmetry_necessary`); if f = F(xy),\nthen x\u00b7\u2202\u2081f = y\u00b7\u2202\u2082f (`multiplicative_separable_necessary`). Each is one\napplication of the chain rule to the composite of F with a linear or bilinear\nmap of \u211d\u00b2.\n\nCOMPLETENESS. The converse is the content. If f is differentiable on \u211d\u00b2 and its\n(1,\u22121)-derivative vanishes everywhere, then f(x,y) = f(x+y, 0) for all x, y\n(`separable_slice`), so f factors through the sum with the explicit\ndifferentiable witness F(s) = f(s,0) (`separable_sufficient`, `separable_iff`).\nThe proof integrates along the line t \u21a6 (x+y\u2212t, t) from t = 0 to t = y: the\ncomposite has zero derivative, so it is constant (`is_const_of_deriv_eq_zero`,\nMathlib's mean-value-theorem corollary). The multiplicative converse holds on the\nopen positive quadrant by the same integration along the product-preserving\ncurve t \u21a6 (x\u00b7e\u1d57, y\u00b7e\u207b\u1d57), from t = 0 to t = log y\n(`multiplicative_separable_sufficient`).\n\nCOMPOSITIONALITY. Eq. (1) of the paper, \u2207f = g\u2032(h)\u00b7\u2207h, is\n`compositional_gradient_parallel` \u2014 stated for h on an arbitrary real normed\nspace, so it covers every input dimension at once \u2014 and its packaged form\n`compositional_fderiv_eq_smul` says the Fr\u00e9chet derivative of g\u2218h IS a scalar\nmultiple of that of h: the gradients are parallel, which is what AI Feynman's\nnormalized-gradient test looks for. Generalized symmetry, f = g(h(x\u2032), x\u2033), is\nthe corollary with the block x\u2033 frozen (`generalized_symmetry_gradient_parallel`).\n\nHonest scope. These are theorems about differentiable functions, not about\nneural networks or symbolic-regression runs. They say the *tests* are\ntrustworthy: a decomposition forces its signature, and \u2014 exactly in the additive\ncase, on the positive quadrant in the multiplicative case \u2014 a signature forces\nits decomposition. They do not say that a fitted network is differentiable in\nthe relevant sense, that finite-sample gradient estimates are exact, or that any\nparticular AI Feynman run recovered the right formula. The lecture's claim that\na network's structure was extracted rests on runs; what this module establishes\nis that the extraction step's mathematics is the chain rule and the mean-value\ntheorem, no more and no less \u2014 which is why it can be trusted, and also why it\ncan only see modularity of these specific shapes.",
+      "plain": {
+        "text": "Think of a landscape whose height depends on two map coordinates. If the height\nreally depends only on east-plus-north \u2014 a ridge running diagonally across the\nmap \u2014 then any step that trades one unit of east for one unit of north leaves\nyou at exactly the same height. That flatness along the diagonal is the smoking\ngun. This file proves the gun smokes exactly when the ridge is there: flat along\nevery such diagonal step **if and only if** the height is a function of\neast-plus-north alone, and the same for products on the positive quarter of the\nmap. It also proves the general version: if the height is any function of some\nhidden quantity h, then the steepest-ascent arrow of the height always points\nalong the steepest-ascent arrow of h \u2014 the two arrows are parallel \u2014 which is\nhow AI Feynman reads a hidden quantity off a trained network without being told\nwhat it is.",
+        "confidence": 88,
+        "breaks": "the landscape makes \"flat along the diagonal\" sound like something you check at one spot; the completeness direction needs it at every point of the plane, and the product version needs the open positive quadrant (the curves along which xy is constant are hyperbolas, and the theorem does not cross the axes). A trained network is also only approximately a smooth landscape, and nothing here is about the approximation.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"8\" y1=\"42\" x2=\"42\" y2=\"8\" stroke=\"var(--text3)\"/>\n  <line x1=\"8\" y1=\"58\" x2=\"58\" y2=\"8\" stroke=\"var(--text3)\"/>\n  <line x1=\"22\" y1=\"72\" x2=\"72\" y2=\"22\" stroke=\"var(--text3)\"/>\n  <line x1=\"28\" y1=\"28\" x2=\"46\" y2=\"46\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <path d=\"M46 46 l-7 -2 M46 46 l-2 -7\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"40\" y1=\"22\" x2=\"66\" y2=\"48\" stroke=\"var(--amber)\" stroke-width=\"2.2\"/>\n  <path d=\"M66 48 l-8 -2.5 M66 48 l-2.5 -8\" stroke=\"var(--amber)\" stroke-width=\"2.2\"/>\n  <circle cx=\"28\" cy=\"28\" r=\"2.2\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"22\" r=\"2.2\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <text x=\"10\" y=\"76\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">\u2207f \u2225 \u2207h</text>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Interpretability/ParetoMDL.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Udrescu, Tan, Feng, Neto, Wu & Tegmark, \"AI Feynman 2.0: Pareto-optimal symbolic regression exploiting graph modularity\", NeurIPS 2020",
+          "url": "https://arxiv.org/abs/2006.10782",
+          "doi": "10.48550/arXiv.2006.10782",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "\u00a72 defines the description lengths: a natural number n costs log\u2082 n bits, an integer m costs log\u2082(1+|m|), a real r costs log\u208a(r/\u03b5) with log\u208a(x) = \u00bd log\u2082(1+x\u00b2) and \u03b5 = 2\u207b\u00b3\u2070; a fit's total description length is its complexity plus the bits needed to describe its residuals. Pareto-optimal means no function is both simpler and more accurate. Fig. 1 caption: 'Convex corners reveal particularly useful formulas, in this case Einstein's formula and the classical approximation mv\u00b2/2.'",
+          "urls": [
+            "https://arxiv.org/abs/2006.10782"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Rissanen, \"Modeling by shortest data description\", Automatica 14 (1978) 465\u2013471",
+          "url": "https://doi.org/10.1016/0005-1098(78)90005-5",
+          "doi": "10.1016/0005-1098(78)90005-5",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The minimum-description-length principle: choose the model that minimizes the total code length of model plus data-given-model. AI Feynman 2.0's complexity + inaccuracy is this sum; `mdl` here is the sum as a function of the pair.",
+          "urls": [
+            "https://doi.org/10.1016/0005-1098(78)90005-5"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Tegmark, \"Neural network interpretability: symmetry, geometry and formal verification\", IPAM lecture, recorded 2026-09-01",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "At 35:00 the kinetic-energy Pareto frontier is shown with the points 0, mv\u00b2/2, mc\u00b2(1/cos(v/c) \u2212 1) and mc\u00b2(1/\u221a(1\u2212v\u00b2/c\u00b2) \u2212 1), and formulas are read off its convex corners. `kineticEnergyFrontier` encodes the four points at pixel-read resolution.",
+          "urls": [
+            "https://www.youtube.com/watch?v=nRrt7AczYV4"
+          ]
+        }
+      ],
+      "narrative": "The slide at 35:00 shows a Pareto frontier for the relativistic kinetic energy:\nthe trivial function 0 at the simple, inaccurate end; the classical mv\u00b2/2; the\ncuriosity mc\u00b2(1/cos(v/c) \u2212 1); and Einstein's mc\u00b2(1/\u221a(1\u2212v\u00b2/c\u00b2) \u2212 1) at the\ncomplex, exact end. \"Pareto-optimal\", AI Feynman 2.0 says, means no candidate is\nboth simpler and more accurate; \"convex corners reveal particularly useful\nformulas\". Simplicity, in that picture, is not a second criterion added to\naccuracy \u2014 it is one axis of a two-dimensional order, and the choice of a\nformula is the choice of how to collapse the order to a scalar.\n\nTHE SCALARIZATION. `mdl` is the paper's total description length, complexity\nbits plus inaccuracy bits, and it is strictly monotone for the product order on\n\u211d \u00d7 \u211d (`mdl_strictMono`). Consequently every `mdl`-minimizer over any candidate\nset is Pareto-minimal (`mdl_minimizer_pareto`): nothing in the set weakly\ndominates it without being dominated back (`pareto_of_minimal`), and nothing\nstrictly dominates it (`no_strict_dominator`). Every finite nonempty candidate\nset has an `mdl`-minimizer (`mdl_minimizer_exists`), hence a Pareto-minimal\npoint (`pareto_point_exists`). The same holds for every positive exchange rate\n\u03bb between the two kinds of bits (`weighted_mdl_minimizer_pareto`): the family of\nscalarizations \u03bb\u00b7complexity + inaccuracy sweeps the supported points of the\nfrontier \u2014 the convex corners of the slide, `IsScalarizationMinimizer` \u2014 and\nnever lands off it (`scalarization_minimizer_pareto`). MDL itself is the\nexchange rate \u03bb = 1 (`mdl_minimizer_isScalarizationMinimizer`).\n\nTHE BITS. The description-length primitives of \u00a72 are here as definitions with\ntheir basic properties: `dlNat` (log\u2082 n), `dlInt` (log\u2082(1+|m|)), `logPlus`\n(\u00bd log\u2082(1+x\u00b2)), `dlReal` (log\u208a(r/\u03b5)) with the paper's \u03b5 = 2\u207b\u00b3\u2070 as `mdlEpsilon`,\nand `fitDescriptionLength` (complexity + \u03a3 log\u208a(r\u1d62/\u03b5) over the residuals),\nwhich is definitionally an `mdl` value (`fitDescriptionLength_eq_mdl`).\n`logPlus` is nonnegative, even, zero at zero, \u00bd at one, and monotone on [0, \u221e);\n`dlInt` is nonnegative, even, and zero at zero; the inaccuracy term is\nnonnegative.\n\nTHE SLIDE. `kineticEnergyFrontier` carries the slide's four labelled points as\n(complexity, inaccuracy) pairs read off at pixel resolution \u2014 approximate\nreadings, flagged as such in the docstring, not the paper's numbers. On those\nreadings the `mdl`-minimizer is Einstein's formula\n(`kineticEnergyFrontier_mdl_minimizer`), and both the classical mv\u00b2/2\n(`kineticEnergyFrontier_classical_pareto`) and the zero function are\nPareto-minimal.\n\nTHE OTHER HALF. `PhysProof.ProofEconomy.no_faithful_proxy_of_no_common_optimum`\n(Foundations/ProofEconomy/Goodhart.lean; not imported) is the negative\nstatement this module brackets: when a family of goals has no common maximizer,\nno scalar metric faithful to all of them attains a maximum. Here the goals are\ntwo \u2014 simplicity and accuracy \u2014 and they genuinely conflict. What makes MDL\nwork is not that it reconciles them but that it is monotone in both, so it can\nnever be fooled into a dominated point. What it cannot do is pick out an\nunsupported Pareto point: a frontier point sitting in a concave dent is minimal\nfor no \u03bb, and no theorem here says otherwise \u2014 the converse of\n`scalarization_minimizer_pareto` is false in general and is not claimed.\n\nHonest scope: the order theory is proved; the arithmetic on the slide's numbers\nis proved for the numbers as read; the claim that any symbolic-regression run\nfound the right formula is not made; and the description-length primitives are\nstated as the paper states them, not derived from a coding theorem.",
+      "plain": {
+        "text": "Think of packing for a trip where every gram costs money. A formula's weight is\nhow many bits it takes to write down (its complexity); the weight of using it is\nhow many bits you still need to describe the data it gets wrong (its\ninaccuracy). Minimum description length says: pay the sum. This file proves that\nwhoever pays the least total can never be beaten on both counts at once \u2014 no\nrival formula is both shorter *and* more accurate \u2014 and that this stays true for\nany positive exchange rate between the two kinds of bits. In the language of the\nslide: each convex corner of the frontier is where some exchange rate makes the\ntotal smallest, and the total-smallest point always sits on the frontier. The\nreverse is deliberately not claimed: a point on the frontier need not be a\ncorner.",
+        "confidence": 85,
+        "breaks": "the packing picture makes the frontier sound like a smooth curve every point of which some exchange rate would pick; a frontier point can sit in a concave dent that no exchange rate ever selects, and the theorem here runs only one way. The slide's four coordinates are pixel readings, not the paper's numbers, and \"bits\" for a real-valued residual is a convention (log\u208a at a fixed precision), not a coding theorem.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"10\" y1=\"70\" x2=\"74\" y2=\"70\" stroke=\"var(--text2)\"/>\n  <line x1=\"10\" y1=\"70\" x2=\"10\" y2=\"8\" stroke=\"var(--text2)\"/>\n  <polyline points=\"12,14 30,14 30,34 46,34 46,52 66,52 66,64\" stroke=\"var(--text2)\" stroke-width=\"1.8\"/>\n  <circle cx=\"12\" cy=\"14\" r=\"2.6\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <circle cx=\"30\" cy=\"34\" r=\"2.6\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <circle cx=\"46\" cy=\"52\" r=\"2.6\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <circle cx=\"66\" cy=\"64\" r=\"3.2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"44\" y1=\"42\" x2=\"78\" y2=\"76\" stroke=\"var(--amber)\" stroke-width=\"2\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"56\" cy=\"28\" r=\"2.4\" stroke=\"var(--red)\"/>\n  <text x=\"14\" y=\"78\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">bits</text>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Interpretability/StarvationBound.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Tegmark, \"Neural network interpretability: symmetry, geometry and formal verification\", IPAM lecture, YouTube nRrt7AczYV4 (2026)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Recorded 2026-09-01. The phase diagram and 'intelligence through starvation' at 5:08\u20137:16; the description-length table at 7:47.",
+          "urls": [
+            "https://www.youtube.com/watch?v=nRrt7AczYV4"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Baek, Li, Tegmark, \"Generalization from Starvation: Hints of Universality in LLM Knowledge Graph Learning\", arXiv:2410.08255v1 (2024)",
+          "url": "https://arxiv.org/abs/2410.08255v1",
+          "doi": "10.48550/arXiv.2410.08255",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Version 1 is cited deliberately \u2014 v2 was retitled. The starvation thesis: a model too small to memorise is forced onto the structured solution.",
+          "urls": [
+            "https://arxiv.org/abs/2410.08255v1"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Baek, Liu, Tegmark, \"GenEFT: Understanding Statics and Dynamics of Model Generalization via Effective Theory\", Phys. Rev. E 111, 035307 (2025)",
+          "url": "https://arxiv.org/abs/2402.05916",
+          "doi": "10.1103/PhysRevE.111.035307",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Eq. (3): f(m) = 1 \u2212 (1 \u2212 1/b)^m, the revealed fraction after m samples; Table 2: b = n log\u2082 k for an equivalence relation with k classes, log\u2082 n! for a total order \u2014 `revealedFraction`, `equivalenceBits`, `totalOrderBits`.",
+          "urls": [
+            "https://arxiv.org/abs/2402.05916"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Liu, Kitouni, Nolte, Michaud, Tegmark, Williams, \"Towards Understanding Grokking: An Effective Theory of Representation Learning\", NeurIPS 2022 (2022)",
+          "url": "https://arxiv.org/abs/2205.10343",
+          "doi": "10.48550/arXiv.2205.10343",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The phase diagram in weight decay \u00d7 decoder learning rate \u2014 comprehension / grokking / memorisation / confusion \u2014 and its Goldilocks zone: `goldilocks_window`.",
+          "urls": [
+            "https://arxiv.org/abs/2205.10343"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Shannon, \"A Mathematical Theory of Communication\", Bell System Technical Journal 27 (1948)",
+          "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+          "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The coding-theoretic reading of 'b bits' \u2014 already in-house as entropy_le_expected_length in Foundations/InformationTheory/SourceCoding.lean.",
+          "urls": [
+            "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"
+          ]
+        }
+      ],
+      "narrative": "Between 5:08 and 7:16 of the IPAM lecture Tegmark shows the phase diagram of\nLiu et al. (arXiv:2205.10343): in the plane of weight decay against decoder\nlearning rate a small network trained on modular addition lands in one of four\nphases \u2014 comprehension, grokking, memorisation, confusion \u2014 and the structured\n\"clock\" solution appears only in a Goldilocks band where the decoder is starved\nof the capacity it would need to memorise the lookup table. At 7:47 he puts up\na table of description lengths \u2014 a generic relation on n items costs n\u00b2 bits, a\nsymmetric one n(n+1)/2, an equivalence relation about n log\u2082 k, a total order\nlog\u2082 n!, and so on \u2014 and predicts that the \"Eureka moment\" arrives once the\nmodel has seen about that many bits. This module proves the counting that the\nprediction rests on. It is careful about what it does not prove.\n\nIDENTIFICATION IS PIGEONHOLE (`identification_lower_bound`, `identification_bits`,\n`function_identification_bits`, `table_identification_bits`). A learner is a\nmap from k bits of training signal to a hypothesis. If it can output every one\nof N hypotheses it is a surjection from a set of size 2\u1d4f, so 2\u1d4f \u2265 N and\nk \u2265 log\u2082 N. Nothing about the learner enters \u2014 not its architecture, not its\noptimiser. Specialised to the class of all maps `Fin d \u2192 Fin n` this reads\nk \u2265 d\u00b7\u230alog\u2082 n\u230b, and to n\u00d7n lookup tables k \u2265 n\u00b2\u00b7\u230alog\u2082 n\u230b. Reading these bits\nas code lengths is `PhysProof.InformationTheory.entropy_le_expected_length` and\n`crossEntropy_coding_theorem` (`Foundations/InformationTheory/SourceCoding.lean`),\nwhich say that b bits is what a source of entropy b costs to transmit.\n\nTHE GOLDILOCKS WINDOW (`goldilocks_window`, `goldilocks_width`, and the\ndescription-length definitions). The slide's table becomes \u2115-valued\ndefinitions; two more entries make the phase diagram's mechanism explicit.\n`tableBits n = n\u00b2\u00b7\u2308log\u2082 n\u2309` is the cost of writing an n\u00d7n Cayley table of\nn-valued entries, the memorisation solution; `circleBits n = n\u00b7\u2308log\u2082 n\u2309` is the\ncost of writing one angle per residue, the clock. `goldilocks_window` proves\nthat for n \u2265 2 the clock is strictly cheaper, and `goldilocks_width` that the\ngap is exactly n(n\u22121)\u00b7\u2308log\u2082 n\u2309 bits. A decoder whose capacity lies in the band\n[circleBits n, tableBits n) can hold the clock and cannot hold the table \u2014 the\nformal shadow of the starvation band in the phase diagram. Alongside sit the\nslide's other rows and two orderings among them (`symmetricRelationBits_le`,\n`reflexiveRelationBits_le`, `totalOrderBits_le_circleBits`): the structured\nrelations really are shorter than the generic one.\n\nTHE REVEALED FRACTION (`revealedFraction` and its five theorems). GenEFT's\nEq. (3) models each sample as revealing an independent 1/b of the structure, so\nthe fraction revealed after m samples is f(m) = 1 \u2212 (1 \u2212 1/b)\u1d50. We prove the\ncurve starts at 0, stays below 1 for b > 1, is monotone for b \u2265 1, tends to 1,\nand therefore crosses every target level \u03b1 < 1 at some finite m\n(`eureka_exists`). The sample count at which it crosses a chosen \u03b1 is the\nEureka point the lecture predicts from the description length b.\n\nWHAT IS NOT CLAIMED. This is a counting model of what fits, not a theorem\nabout what gradient descent finds. The phase boundaries in the diagram are\nmeasured, not derived; the window here is a capacity band, not a training\noutcome; the revealed-fraction curve is the effective theory GenEFT fits to\nruns, and its independence assumption is theirs, not proved. The honest\nreading of `goldilocks_window` is: starvation is at least consistent, because\nthe band a starved decoder must live in is nonempty and of known width.",
+      "plain": {
+        "text": "Picture a narrow gate between two walls, and a crowd of possible explanations\ntrying to get through. The gate lets through only as many as its width allows:\nif you have answered k yes-or-no questions, at most 2\u1d4f explanations can be told\napart, and no cleverness gets round that count. Now picture a student with a\nsmall notebook. If the notebook is large enough to copy out the whole answer\nkey, the student memorises and understands nothing. If it is too small even for\nthe underlying rule, the student is confused. In between there is a window \u2014\nroom for the clock rule, one angle per number, but not for the answer key \u2014\nwhere the only thing that fits is the pattern itself. That window is the\n\"Goldilocks zone\"; this file proves it is never empty once there are at least\ntwo numbers, and measures exactly how wide it is. The last part is a leak\nmodel: if each worked example reveals a fixed fraction of the secret, the\nfraction revealed after m examples starts at zero, only ever rises, never quite\nreaches the whole, and gets as close to it as you like.",
+        "confidence": 80,
+        "breaks": "the notebook analogy implies the student switches to the rule once the answer key stops fitting; the theorems are a counting model of what FITS, not a dynamics theorem about what gradient descent FINDS \u2014 the phase diagram's boundaries are measured, the window here is only the capacity band, and the leak model's independence assumption is GenEFT's, not proved.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"6\" y=\"30\" width=\"28\" height=\"44\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <rect x=\"46\" y=\"30\" width=\"28\" height=\"44\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <line x1=\"6\" y1=\"41\" x2=\"34\" y2=\"41\" stroke=\"var(--text3)\"/>\n  <line x1=\"46\" y1=\"41\" x2=\"74\" y2=\"41\" stroke=\"var(--text3)\"/>\n  <line x1=\"6\" y1=\"52\" x2=\"34\" y2=\"52\" stroke=\"var(--text3)\"/>\n  <line x1=\"46\" y1=\"52\" x2=\"74\" y2=\"52\" stroke=\"var(--text3)\"/>\n  <line x1=\"6\" y1=\"63\" x2=\"34\" y2=\"63\" stroke=\"var(--text3)\"/>\n  <line x1=\"46\" y1=\"63\" x2=\"74\" y2=\"63\" stroke=\"var(--text3)\"/>\n  <line x1=\"34\" y1=\"30\" x2=\"46\" y2=\"30\" stroke=\"var(--amber)\" stroke-dasharray=\"2 2\"/>\n  <circle cx=\"14\" cy=\"12\" r=\"3\" stroke=\"var(--red)\"/>\n  <circle cx=\"27\" cy=\"12\" r=\"3\" stroke=\"var(--red)\"/>\n  <circle cx=\"53\" cy=\"12\" r=\"3\" stroke=\"var(--red)\"/>\n  <circle cx=\"66\" cy=\"12\" r=\"3\" stroke=\"var(--red)\"/>\n  <circle cx=\"40\" cy=\"12\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"17\" x2=\"40\" y2=\"70\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <path d=\"M35 64 L40 70 L45 64\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <text x=\"33\" y=\"26\" font-size=\"6\" fill=\"var(--text3)\" stroke=\"none\">2^k</text>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Tegmark & Omohundro, \"Provably safe systems: the only path to controllable AGI\", arXiv:2309.01933 (2023)",
+          "url": "https://arxiv.org/abs/2309.01933",
+          "doi": "10.48550/arXiv.2309.01933",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "\u00a73: MetaMath's verifier 'is only 300 lines of Python, runs in linear time'. \u00a75: 'it can be notoriously difficult to find proofs, they are fast and simple to verify'. The asymmetry this module proves in Mathlib's setting: `certificate_check_computable` vs `certificate_search_uncomputable`.",
+          "urls": [
+            "https://arxiv.org/abs/2309.01933"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Dalrymple, Skalse, Bengio, Russell, Tegmark, Seshia, Omohundro, Szegedy, Goldhaber, Ammann, Abate, Halpern, Barrett, Zhao, Zhi-Xuan, Wing, Tenenbaum, \"Towards Guaranteed Safe AI: A Framework for Ensuring Robust and Reliable AI Systems\", arXiv:2405.06624 (2024)",
+          "url": "https://arxiv.org/abs/2405.06624",
+          "doi": "10.48550/arXiv.2405.06624",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The needle-in-a-haystack framing; a verifier of 'a few hundred lines'; and the warning that 'it is difficult to create such specifications without leaving a substantial gap between what was specified and what was intended' \u2014 `fuelBoundedAgree_of_fuel_zero` is that gap at its most literal.",
+          "urls": [
+            "https://arxiv.org/abs/2405.06624"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Turing, \"On computable numbers, with an application to the Entscheidungsproblem\", Proc. London Math. Soc. s2-42, 230\u2013265 (1936)",
+          "url": "https://doi.org/10.1112/plms/s2-42.1.230",
+          "doi": "10.1112/plms/s2-42.1.230",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The halting problem, here as Mathlib's `ComputablePred.halting_problem`.",
+          "urls": [
+            "https://doi.org/10.1112/plms/s2-42.1.230"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Church, \"An unsolvable problem of elementary number theory\", Am. J. Math. 58, 345\u2013363 (1936)",
+          "url": "https://doi.org/10.2307/2371045",
+          "doi": "10.2307/2371045",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The independent undecidability result; the Church\u2013Turing pair is the floor under `certificate_search_uncomputable`.",
+          "urls": [
+            "https://doi.org/10.2307/2371045"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Rice, \"Classes of recursively enumerable sets and their decision problems\", Trans. Amer. Math. Soc. 74, 358\u2013366 (1953)",
+          "url": "https://doi.org/10.1090/S0002-9947-1953-0053041-6",
+          "doi": "10.1090/S0002-9947-1953-0053041-6",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Every non-trivial extensional property of programs is undecidable; Mathlib's `ComputablePred.rice\u2082` is the form used by `export_equivalence_undecidable`.",
+          "urls": [
+            "https://doi.org/10.1090/S0002-9947-1953-0053041-6"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "G\u00f6del, letter to von Neumann, 20 March 1956; in G\u00f6del, Collected Works, vol. V (Oxford, 2003)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Asks how fast the number of steps needed to decide whether a formula has a proof of length n grows with n \u2014 the quantitative form of the needle/haystack asymmetry, before P vs NP was named. Not formalized; the undecidable case here is its absolute limit.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Carneiro, \"Lean4Lean: Towards a formalized metatheory for the Lean theorem prover\", arXiv:2403.14064 (2024)",
+          "url": "https://arxiv.org/abs/2403.14064",
+          "doi": "10.48550/arXiv.2403.14064",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The reference for the checker that actually verifies this file. The formal counterpart of the '300-line checker' in this module is Mathlib's `evaln`, not the Lean kernel; Lean4Lean is where the kernel's own trust is being pinned down.",
+          "urls": [
+            "https://arxiv.org/abs/2403.14064"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Tegmark, \"Neural network interpretability: symmetry, geometry and formal verification\", IPAM lecture, recorded 2026-09-01 (YouTube nRrt7AczYV4)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "42:14\u201343:15: 'discovering a proof \u2026 is a search problem \u2026 much harder to find a needle in a haystack than to verify that it's a needle \u2026 the only thing you have to understand is the statement of the theorem or the spec and the 300 line little proof checker'. 37:03\u201338:36: the Asymptotic Internal Transparency Conjecture \u2014 as intelligence rises the extractable fraction \u2192 1, 'possible to architect it in such a way'.",
+          "urls": [
+            "https://www.youtube.com/watch?v=nRrt7AczYV4"
+          ]
+        }
+      ],
+      "narrative": "Tegmark's IPAM 2026 lecture (42:14\u201343:15) rests its formal-verification programme\non one asymmetry: \"discovering a proof \u2026 is a search problem \u2026 much harder to find a\nneedle in a haystack than to verify that it's a needle\", so that \"the only thing you\nhave to understand is the statement of the theorem or the spec and the 300 line\nlittle proof checker\". Tegmark and Omohundro (arXiv:2309.01933) make the same point\nwith MetaMath's verifier \u2014 \u00a73: \"only 300 lines of Python, runs in linear time\"; \u00a75:\n\"it can be notoriously difficult to find proofs, they are fast and simple to verify\"\n\u2014 and Dalrymple et al. (arXiv:2405.06624) with a verifier of \"a few hundred lines\".\nThis module states the asymmetry as two theorems about one object and proves both\nfrom Mathlib's computability library.\n\nTHE NEEDLE IS CHEAP TO CHECK (`certificate_check_computable`). A certificate that\nprogram c halts on input n is a fuel bound k together with the value that the\nstep-bounded evaluator evaln k c n returns. Mathlib's evaln is primitive recursive\n(primrec_evaln), hence computable: the checker's half of the trusted base is not\nmerely small, it is certified by Mathlib.\n\nTHE HAYSTACK CANNOT BE SEARCHED (`certificate_search_uncomputable`). Whether ANY\ncertificate exists \u2014 whether eval c n halts \u2014 is the halting problem (Turing 1936;\nChurch 1936). Mathlib's ComputablePred.halting_problem says no computable predicate\ndecides it, for every fixed input n.\n\nTHEY ARE THE SAME OBJECT (`certificate_iff_halts`). eval c n halts iff there are k\nand x with x \u2208 evaln k c n \u2014 this is evaln_sound together with evaln_complete. So the\ntwo theorems do not talk past each other: the very predicate whose instances are\ncheaply checkable is the one no procedure decides. That is the needle/haystack\nasymmetry in its absolute form. Its quantitative form \u2014 how fast the cost of search\ngrows with the size of the needle \u2014 is the question G\u00f6del put to von Neumann in his\nletter of 20 March 1956, before P vs NP had a name; the undecidable case here is the\nlimit that question sits beneath.\n\nRICE, FOR SELF-EXPORT (`export_equivalence_undecidable`). The lecture's Asymptotic\nInternal Transparency Conjecture (37:03\u201338:36) says that as intelligence rises the\nextractable fraction of a network's knowledge tends to one \u2014 and that it is\n\"possible to architect it in such a way\". The theorem shows the second clause is not\ndecoration. Fix a program c\u2080 (the network) and the predicate \"c computes the same\nfunction as c\u2080\". Rice's theorem (ComputablePred.rice\u2082) says no computable predicate\ndecides it as soon as some program differs from c\u2080. So there is no uniform procedure\nthat takes an exported program and certifies that it matches the network\nextensionally. Transparency cannot be verified after the fact by a general checker;\nthe certificate has to be part of the export \u2014 built in, architected.\n\nTHE DECIDABLE HALF (`FuelBoundedAgree`, `fuelBoundedAgree_refl`,\n`eval_eq_of_forall_fuelBoundedAgree`, `fuelBoundedAgree_of_fuel_zero`). On a finite\ninput set with a fixed fuel budget, agreement of two programs is a finite\nconjunction of equalities in Option \u2115, hence decidable \u2014 the Decidable instance is\ninferred, not proved. This is the regime PhysProof's own capstone lives in:\nPhysProof.it_from_bit (Foundations/ItFromBit/ItFromBit.lean) closes by pure-kernel\ndecide at about 10\u00b3 interpreter steps, and docs/AXIOM-LEDGER.md \u00a73 measures the\nkernel's practical ceiling at 10\u00b3\u201310\u2076 steps. eval_eq_of_forall_fuelBoundedAgree\nsays the undecidable predicate is exactly the limit of the decidable ones: agreement\nat every finite (S, k) is extensional equality, which is where Rice bites. And\nfuelBoundedAgree_of_fuel_zero is the specification gap in miniature: with fuel 0 no\ncertificate certifies anything, so every pair of programs \"agrees\" \u2014 Dalrymple et\nal.'s warning that \"it is difficult to create such specifications without leaving a\nsubstantial gap between what was specified and what was intended\", as a theorem.\n\nTwo sibling results in this repository use the same Rice mechanism and are\ncross-referenced by name only (this module imports nothing beyond\nMathlib.Computability.Halting): PhysProof.Cognition.cogarch_bisim_undecidable\n(Foundations/Cognition/BisimUndecidable.lean) and PhysProof.spectral_gap_undecidable\n(Targets/SpectralGapUndecidability.lean).\n\nHonest scope. (1) Certificates here are fuel bounds for Mathlib's partial-recursive\ncodes, not proof objects in a logic. The asymmetry is stated in the cleanest setting\nMathlib certifies; the \"300-line checker\" is the lecture's analogy, and its formal\ncounterpart here is evaln, not a Lean kernel. Carneiro's Lean4Lean (arXiv:2403.14064)\nis the reference for the kernel itself and is not formalized. (2) Nothing is proved\nabout the extractable fraction, about intelligence, or about the conjecture's truth;\nthe Rice theorem bears on its \"architect\" clause only. (3) Mathlib's evaln is\ncompiled by well-founded recursion, which the kernel does not unfold under decide;\nthe concrete FuelBoundedAgree instances in the inline tests therefore close by\nrewriting with evaln's equation lemmas \u2014 still pure kernel, but not the decide path\nit_from_bit uses for its structurally fuel-recursive Brainfuck interpreter.\n(4) \"Computable\" bounds the cost of checking only as far as \"primitive recursive\";\nthat is the honest formal shadow of \"linear time\", not the thing itself.",
+      "plain": {
+        "text": "Finding a needle in a haystack and checking that the thing in your hand is a needle are not the same kind of job. This file proves that, for computer programs, they are not even the same kind of *possible*. Checking a claimed run \u2014 \"this program, on this input, within this many steps, produces this answer\" \u2014 is mechanical work any machine can do: the magnifying glass. Deciding whether such a run exists at all, for a program and input you are handed, is work no machine can do in general: the haystack has no bottom. And the two jobs concern literally the same question \u2014 a run exists exactly when the program halts \u2014 so it is one question with a cheap \"yes, here it is\" and no procedure for \"no, there is none\". The same wall stands in front of the lecture's dream of a fully transparent AI: no general checker can confirm that an exported explanation of a network computes what the network computes, so transparency has to be designed in \u2014 the certificate has to ship with the export. What *can* be done is the finite version: on a fixed list of inputs with a fixed step budget, agreement is decidable, and that finite regime is exactly where this repository's own kernel-checked capstone lives.",
+        "confidence": 84,
+        "breaks": "the \"needle\" here is a step-bounded run of a partial-recursive code, not a proof in a logic, and the \"magnifying glass\" is Mathlib's evaln, not a 300-line proof checker \u2014 the analogy carries the asymmetry but not the size claim; and \"no procedure\" means no computable predicate, which says nothing about how hard the finite, decidable cases are in practice.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <g stroke=\"var(--amber)\">\n    <path d=\"M6 66 L14 44\"/>\n    <path d=\"M10 68 L24 40\"/>\n    <path d=\"M16 70 L18 46\"/>\n    <path d=\"M22 70 L34 46\"/>\n    <path d=\"M28 68 L20 50\"/>\n    <path d=\"M32 70 L40 52\"/>\n    <path d=\"M8 60 L30 58\"/>\n    <path d=\"M12 52 L36 62\"/>\n    <path d=\"M4 70 L44 70\"/>\n  </g>\n  <line x1=\"26\" y1=\"60\" x2=\"30\" y2=\"50\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"30\" font-size=\"12\" fill=\"var(--red)\" stroke=\"none\">?</text>\n  <circle cx=\"58\" cy=\"30\" r=\"12\" stroke=\"var(--text2)\" stroke-width=\"2\"/>\n  <line x1=\"66.5\" y1=\"38.5\" x2=\"76\" y2=\"48\" stroke=\"var(--text2)\" stroke-width=\"3\"/>\n  <line x1=\"52\" y1=\"36\" x2=\"64\" y2=\"24\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <circle cx=\"63.5\" cy=\"24.5\" r=\"1.2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <text x=\"49\" y=\"66\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">check</text>\n  <text x=\"6\" y=\"12\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">search</text>\n</svg>"
+      }
+    },
     "PhysProof/Foundations/ItFromBit/Brainfuck.lean": {
       "references": [
         {
@@ -6607,6 +7101,183 @@
         "confidence": 87,
         "breaks": "the tray picture makes the sixteen claims look like independent items to be filed, but the nine proved ones are about an idealized model of the pipeline (no latency, no volunteer fatigue), and the classifier itself is defined to give these verdicts \u2014 the real content is in the citations and in the three that stay open.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"6\" y=\"8\" width=\"30\" height=\"9\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <rect x=\"6\" y=\"20\" width=\"30\" height=\"9\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <rect x=\"6\" y=\"32\" width=\"30\" height=\"9\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <path d=\"M36 12.5 L 50 12.5\" stroke=\"var(--green)\"/>\n  <path d=\"M36 24.5 L 50 30\" stroke=\"var(--amber)\"/>\n  <path d=\"M36 36.5 L 50 47\" stroke=\"var(--red)\" stroke-dasharray=\"2.5 2\"/>\n  <polyline points=\"52,6 52,19 70,19 70,6\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <polyline points=\"52,24 52,37 70,37 70,24\" stroke=\"var(--amber)\"/>\n  <polyline points=\"52,42 52,55 70,55 70,42\" stroke=\"var(--red)\"/>\n  <text x=\"55\" y=\"15.5\" font-size=\"8\" fill=\"var(--green)\" stroke=\"none\">9</text>\n  <text x=\"55\" y=\"33.5\" font-size=\"8\" fill=\"var(--amber)\" stroke=\"none\">4</text>\n  <text x=\"55\" y=\"51.5\" font-size=\"8\" fill=\"var(--red)\" stroke=\"none\">3</text>\n  <path d=\"M14 62 L 66 62\" stroke=\"var(--text3)\"/>\n  <path d=\"M20 68 L 60 68\" stroke=\"var(--text3)\" stroke-dasharray=\"2 3\"/>\n  <circle cx=\"40\" cy=\"74\" r=\"2.4\" stroke=\"var(--red)\" stroke-dasharray=\"1.6 1.6\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Tegmark, M., \"Neural network interpretability: symmetry, geometry and formal verification\", IPAM Foundations of Interpretability workshop, UCLA (2026-09-01)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The compiled source. Fifty-two minutes; every claim below cites a timestamp. The auto-caption transcript and thirty-four slide frames were read; the Asymptotic Internal Transparency Conjecture and the VeriLib tool are named only on the slides, not in any written source.",
+          "urls": [
+            "https://www.youtube.com/watch?v=nRrt7AczYV4"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Bursuc, S., Ehrenborg, T., Lin, S., Astefanoaei, L., Chiosa, I. E., Kukovec, J., Singh, A., Butterley, O., Bizid, A., Dougherty, Q., Zhao, M., Tan, M., Tegmark, M., \"A benchmark for vericoding: formally verified program synthesis\", arXiv:2509.22908 (2025)",
+          "url": "https://arxiv.org/abs/2509.22908",
+          "doi": "10.48550/arXiv.2509.22908",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "12,504 specifications (Dafny 3,029 \u00b7 Verus 2,334 \u00b7 Lean 7,141); the source of the lecture's '96 % now' (model union on DafnyBench) and of the \u22489 % too-weak / \u224815 % poorly-translated audit of successful outputs \u2014 the external half of the spec-failure measurement.",
+          "urls": [
+            "https://arxiv.org/abs/2509.22908"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Tegmark, M., Omohundro, S., \"Provably safe systems: the only path to controllable AGI\", arXiv:2309.01933 (2023)",
+          "url": "https://arxiv.org/abs/2309.01933",
+          "doi": "10.48550/arXiv.2309.01933",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Origin of the '300 lines of Python' figure (Metamath's verifier) and of 'humans merely need to understand the simple verifier code'.",
+          "urls": [
+            "https://arxiv.org/abs/2309.01933"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Dalrymple, D., Skalse, J., Bengio, Y., Russell, S., Tegmark, M., Seshia, S., Omohundro, S., Szegedy, C., Goldhaber, B., Ammann, N., Abate, A., Halpern, J., Barrett, C., Zhao, D., Zhi-Xuan, T., Wing, J., Tenenbaum, J., \"Towards Guaranteed Safe AI\", arXiv:2405.06624 (2024)",
+          "url": "https://arxiv.org/abs/2405.06624",
+          "doi": "10.48550/arXiv.2405.06624",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The needle-in-a-haystack framing and the admission this module builds on: specifications are hard to write 'without leaving a substantial gap between what was specified and what was intended'.",
+          "urls": [
+            "https://arxiv.org/abs/2405.06624"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Yao, L., \"Automating Formal Verification with Agent-Guided Tree Search\", arXiv:2605.27485 (2026)",
+          "url": "https://arxiv.org/abs/2605.27485",
+          "doi": "10.48550/arXiv.2605.27485",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The lecture's '95 %' for Lean vericoding: 95.0 % on a 423-specification subset at K = 50 calls, single-call baseline 24.6 %.",
+          "urls": [
+            "https://arxiv.org/abs/2605.27485"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Ammanamanchi, S., Bhat, S., Biderman, S., \"Faults in Our Formal Benchmarking: Dataset Defects and Evaluation Failures in Lean Theorem Proving\", arXiv:2606.29493 (2026)",
+          "url": "https://arxiv.org/abs/2606.29493",
+          "doi": "10.48550/arXiv.2606.29493",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "4,833 findings, 398 mechanically certified, across five Lean benchmarks: the kernel 'does not verify that the statement faithfully encodes the intended informal problem' \u2014 the spec gap, measured elsewhere.",
+          "urls": [
+            "https://arxiv.org/abs/2606.29493"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Liu, Z., Tegmark, M., \"Machine-learning hidden symmetries\", Phys. Rev. Lett. 128, 180201 (2022)",
+          "url": "https://arxiv.org/abs/2109.09721",
+          "doi": "10.1103/PhysRevLett.128.180201",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The Schwarzschild \u2192 Gullstrand\u2013Painlev\u00e9 rediscovery; the identity is proved exactly in Interpretability/HiddenSymmetry.lean.",
+          "urls": [
+            "https://arxiv.org/abs/2109.09721"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Udrescu, S.-M., Tan, A., Feng, J., Neto, O., Wu, T., Tegmark, M., \"AI Feynman 2.0: Pareto-optimal symbolic regression exploiting graph modularity\", NeurIPS 2020, arXiv:2006.10782",
+          "url": "https://arxiv.org/abs/2006.10782",
+          "doi": "10.48550/arXiv.2006.10782",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The gradient signatures of modularity and the description-length Pareto frontier; both compiled in Interpretability/{ModularitySignature,ParetoMDL}.lean.",
+          "urls": [
+            "https://arxiv.org/abs/2006.10782"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Liu, Z., Kitouni, O., Nolte, N., Michaud, E. J., Tegmark, M., Williams, M., \"Towards Understanding Grokking: An Effective Theory of Representation Learning\", NeurIPS 2022, arXiv:2205.10343",
+          "url": "https://arxiv.org/abs/2205.10343",
+          "doi": "10.48550/arXiv.2205.10343",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The circle, the parallelogram lemma, and the phase diagram with its Goldilocks zone.",
+          "urls": [
+            "https://arxiv.org/abs/2205.10343"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Kantamneni, S., Tegmark, M., \"Language Models Use Trigonometry to Do Addition\", arXiv:2502.00873 (2025)",
+          "url": "https://arxiv.org/abs/2502.00873",
+          "doi": "10.48550/arXiv.2502.00873",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The helix with periods 2, 5, 10, 100; why a torus of circles would not do is `helix_not_torus`.",
+          "urls": [
+            "https://arxiv.org/abs/2502.00873"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Michaud, E. J., Liao, I., Lad, V., Liu, Z., Mudide, A., Loughridge, C., Guo, Z. C., Rezaei Kheirkhah, T., Vukeli\u0107, M., Tegmark, M., \"Opening the AI black box: program synthesis via mechanistic interpretability\", arXiv:2402.05110 (2024)",
+          "url": "https://arxiv.org/abs/2402.05110",
+          "doi": "10.48550/arXiv.2402.05110",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "MIPS: 32 of 62 tasks distilled to Python, 13 of them unsolved by GPT-4; the exact counts are Measurements in Validation/VericodingTest.lean.",
+          "urls": [
+            "https://arxiv.org/abs/2402.05110"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Rice, H. G., \"Classes of recursively enumerable sets and their decision problems\", Trans. AMS 74 (1953), 358\u2013366",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The undecidability behind `export_equivalence_undecidable`: no uniform procedure decides whether an exported program computes a fixed network's function.",
+          "urls": []
+        }
+      ],
+      "narrative": "On 1 September 2026 Max Tegmark gave the second-morning lecture at IPAM's\n*Foundations of Interpretability* workshop. The first four of its five acts are\na survey of his group's geometric interpretability results \u2014 modular addition\nlearned as a circle, the grokking phase diagram and \"intelligence through\nstarvation\", numbers on a helix, a hidden Schwarzschild symmetry rediscovered\n\"in an hour, not seventeen years\", brain-inspired modular training, concept\ncrystals, latent types, program synthesis from recurrent networks, and the\nAI Feynman symbolic-regression engine. The fifth act is a programme:\n\"vericoding\". A human writes only a formal specification; an untrusted neural\nnetwork writes code and a proof; a small proof checker accepts or rejects; and\nthe deployed artefact is the verified tool, never the network. The talk's most\noptimistic sentence is that one need trust only two things \u2014 the statement of\nthe spec and \"the 300-line little proof checker\" \u2014 because finding a proof is a\nsearch problem and checking one is easy. Behind it sits a conjecture the slide\nnames the *Asymptotic Internal Transparency Conjecture*: as intelligence rises,\nthe fraction of a network's knowledge and algorithms that it can export into\ncode tends to one.\n\nThis module compiles the lecture into a register-sort of twenty-five claims\nacross seven verdicts, in the idiom of `RevElephantTaxonomy`, `ChiangTest`,\n`CompressionIntelligence`, `TaoICM`, `LanguageOfThought` and\n`CommonModelCompiled`. As in those modules, the CLASSIFIER IS A TAUTOLOGY OF\nCONSTRUCTION: `classifyTegmarkClaim` is *defined* to return these verdicts, so\nthe twenty-five `rfl`-exhibits carry no surprise whatever. The load-bearing\ncontent is (a) the per-claim docstring citations with lecture timestamps, (b)\nthe nine bridge theorems whose bodies are genuine proofs imported by reuse from\nthe six `Foundations/Interpretability/` modules, from `it_from_bit`, and from\n`Awareness/AlphabetRelativity.lean`, and (c) the three permanent sorrys read\ntogether with their CANDOR paragraphs.\n\nTHE HEADLINE FINDING is about the fifth act and is not in the lecture. The\ntrusted base of vericoding has two members, and the talk's argument certifies\nexactly one of them. The checker is certified by Mathlib's computability\nlibrary: checking a step-bounded certificate (`Nat.Partrec.Code.evaln`) is\nprimitive recursive, while deciding whether any certificate exists is the\nhalting problem (`certificate_check_computable`,\n`certificate_search_uncomputable`, `certificate_iff_halts` in\n`Interpretability/VerificationAsymmetry.lean`) \u2014 that IS the needle-in-a-\nhaystack asymmetry, as a theorem. Nothing certifies the spec. A kernel accepts\na proof of whatever proposition was written; whether that proposition says what\nwas meant is exactly what the honest-count framework was built to audit \u2014\nconditional form, axiom discharge, vacuity, warrant-empty binders,\ninhabitation-only closures, witness depth. Turned on this repository at commit\n2a36cb2d5, the instrument classifies 123 of the 680 kernel-accepted closures\n(\u224818 %) as not establishing their intended claim; the vericoding benchmark's\nown manual audit of its *successful* outputs found \u22489 % of specs too weak and\n\u224815 % poorly translated (\u224824 % together). Two independent corpora agree that\ntrusting the checker alone over-counts by roughly one theorem in five\n(`Validation/VericodingTest.lean`).\n\nA second finding, also not in the lecture: the conjecture's own clause\n\"possible to architect it in such a way\" is load-bearing. Whether an exported\nprogram computes the same function as a fixed network is undecidable in\ngeneral \u2014 Rice's theorem, `export_equivalence_undecidable` \u2014 so self-export\ncannot be self-verified by any uniform procedure. What IS decidable is\nfuel-bounded agreement on a finite input set, which is precisely why\n`it_from_bit` closes by pure-kernel `decide` and why `docs/AXIOM-LEDGER.md`\nmeasures the kernel's practical ceiling at 10\u00b3\u201310\u2076 interpreter steps. The\nexistence proof the fifth act asks for already sits in this tree: a physics\nalgorithm (gap detection) exported as a 102-instruction Brainfuck program with\na correctness theorem whose axiom closure is the standard three\n(`a_self_exported_algorithm_exists`).\n\nThe first four acts compile to elementary but genuine mathematics. Modular\naddition on a circle is the additive character `ZMod.toCircle`, injective and\nmultiplicative (`clock_is_a_character`); a finite torus of clocks has a common\nkernel, so it cannot carry magnitude, which is why the representation is a\nhelix (`helix_not_torus`); the description-length prediction of the Eureka\npoint is a pigeonhole bound (`starvation_is_counting`); the additive-symmetry\ngradient test of AI Feynman 2.0 is sound AND complete for differentiable\nfunctions on the plane (`gradient_signature_complete`); every minimum-\ndescription-length minimizer is Pareto-optimal (`mdl_is_pareto`); and the\nGullstrand\u2013Painlev\u00e9 chart is the exact pullback of Schwarzschild by a\nunimodular Jacobian, with a Euclidean spatial slice\n(`painleve_symmetry_exists`). Each is stated at the grade it deserves: these\nare theorems about the mathematics the claims rest on, not theorems that any\nnetwork finds it.\n\nSELF-APPLIED, UNFLATTERINGLY. The lecture's y-axis \u2014 the extractable fraction \u2014\nhas a measurable proxy here: the share of this project's attempted exports the\nhonest-count instrument accepts as genuine, 557 of 657 at the pinned commit\n(`physproof_extractable_fraction` in `Validation/VericodingTest.lean`). It is\nnot 1, and the shortfall is exactly the six honest-count buckets. The\ndenominator the lecture draws \u2014 what the network *knows* \u2014 has no measurement\nat all, and that is the second permanent admission below.\n\nWHAT THE ANALOGY DOES NOT SURVIVE. The \"300-line checker\" is Metamath's\nverifier (Tegmark & Omohundro 2023 \u00a73); Lean's C++ kernel is thousands of\nlines, and the external checker is Lean4Lean; `native_decide` enlarges the\ntrusted base to the compiler; a verified-runtime bug was found in lean-zip\nafter its proofs closed. The talk's \"95 %\" for Lean vericoding is Yao (2026) on\na 423-specification subset at fifty calls per problem. All of this is recorded\nin the paper, not smoothed over.\n\nStatus: zero axioms; three permanent sorrys by design; every substantive\nsorry-free declaration is `assert_no_sorry` and `assert_pure_kernel` guarded.\nThe paper takes no position that any network is interpretable, aware or safe,\nno position that the conjecture is false, and no position on Beneficial AI\nFoundation's tools; it takes one position, that the spec is the uncertified\nmember of the trusted base, and measures it.",
+      "plain": {
+        "text": "Imagine a customs desk for twenty-five claims arriving from a lecture. Seven go\nthrough the \"we already proved this ourselves\" lane, with the proof stapled to\nthe form \u2014 a clock is a rotation, a torus cannot count, a smoking gun really is\na chain rule. Three go through \"we have the receipts\" \u2014 counts copied from the\npapers. Two get a courteous correction stamped on them: the numbers are real\nbut the fine print says what they are numbers *of*. One is turned around and\npointed at the desk itself: the lecture asks what fraction of what a mind knows\nit can write down, and this desk's own ledger says 557 of 657. Seven are waved\nthrough as not ours to judge. And three are put in a locked drawer with a note\non the front: the drawer is the answer, and the note says why it must stay\nlocked. The desk's one strong opinion is about the lecture's trust argument.\nThe lecture says you need trust only two things, the rulebook and the\ninspector. The desk agrees about the inspector \u2014 Mathlib certifies it \u2014 and\npoints out that nobody has ever certified the rulebook, then measures how often\nits own rulebook was empty.",
+        "confidence": 74,
+        "breaks": "A customs desk implies an external authority applying independent rules, whereas this classifier is written by the same author as the claims it sorts \u2014 the tautology-of-construction problem the module discloses in its own text. The \"locked drawer\" also flatters the three sorrys: each is a symbolic marker whose literal typed statement is provable with a degenerate witness, not an open formal problem; and the \"rulebook\" metaphor hides that the spec is not one document but every theorem statement in the tree.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"6\" y=\"14\" width=\"40\" height=\"52\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"24\" x2=\"40\" y2=\"24\" stroke=\"var(--text3)\"/>\n  <line x1=\"12\" y1=\"32\" x2=\"40\" y2=\"32\" stroke=\"var(--text3)\"/>\n  <line x1=\"12\" y1=\"40\" x2=\"34\" y2=\"40\" stroke=\"var(--text3)\"/>\n  <polyline points=\"12,52 17,57 26,48\" stroke=\"var(--green)\"/>\n  <circle cx=\"62\" cy=\"26\" r=\"10\" stroke=\"var(--green)\"/>\n  <polyline points=\"56,26 61,31 69,22\" stroke=\"var(--green)\"/>\n  <rect x=\"52\" y=\"44\" width=\"22\" height=\"22\" rx=\"2\" stroke=\"var(--red)\" stroke-dasharray=\"3 2\"/>\n  <text x=\"56\" y=\"60\" font-size=\"9\" fill=\"var(--red)\" stroke=\"none\">spec?</text>\n</svg>"
       }
     },
     "PhysProof/Foundations/Metatheory/VExpr.lean": {
@@ -20442,6 +21113,143 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"22\" y1=\"74\" x2=\"22\" y2=\"14\" stroke=\"var(--text2)\"/>\n  <line x1=\"16\" y1=\"74\" x2=\"54\" y2=\"74\" stroke=\"var(--text2)\"/>\n  <line x1=\"18\" y1=\"60\" x2=\"22\" y2=\"60\" stroke=\"var(--text2)\"/>\n  <line x1=\"18\" y1=\"48\" x2=\"22\" y2=\"48\" stroke=\"var(--text2)\"/>\n  <polyline points=\"22,44 17,40 27,36 17,32 27,28 22,24\" stroke=\"var(--text2)\"/>\n  <line x1=\"14\" y1=\"14\" x2=\"48\" y2=\"14\" stroke=\"var(--amber)\" stroke-width=\"2.4\"/>\n  <circle cx=\"22\" cy=\"14\" r=\"2.6\" fill=\"var(--amber)\" stroke=\"var(--amber)\"/>\n  <rect x=\"30\" y=\"67\" width=\"6\" height=\"7\" stroke=\"var(--green)\"/>\n  <rect x=\"40\" y=\"58\" width=\"6\" height=\"16\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"14\" y1=\"9\" x2=\"40\" y2=\"9\" stroke=\"var(--red)\" stroke-dasharray=\"2 2\"/>\n</svg>"
       }
     },
+    "PhysProof/Validation/VericodingTest.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Tegmark, M. \u2014 \"Neural network interpretability: symmetry, geometry and formal verification\" (2026)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "doi": "",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The IPAM lecture (recorded 2026-09-01) that the paper compiles. Its '96 % now' and '95 %' figures are recorded here against the papers that carry the denominators; its uncorroborated figures ('one week', 'five months') are not recorded as data.",
+          "urls": [
+            "https://www.youtube.com/watch?v=nRrt7AczYV4"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Loughridge, C., Sun, Q., Ahrenbach, S., Cassano, F., Sun, C., Sheng, Y., Mudide, A., Misu, M. R. H., Amin, N., Tegmark, M. \u2014 \"DafnyBench: A Benchmark for Formal Software Verification\" (2024)",
+          "url": "https://arxiv.org/abs/2406.08467",
+          "doi": "10.48550/arXiv.2406.08467",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "782 Dafny programs; Claude 3 Opus at about 68 % in the original evaluation. The benchmark the vericoding paper's Dafny slice and the lecture's '96 % now' both build on.",
+          "urls": [
+            "https://arxiv.org/abs/2406.08467"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Bursuc, S., Ehrenborg, T., Lin, S., Astefanoaei, I., Chiosa, I., Kukovec, J., Singh, N., Butterley, T., Bizid, M., Dougherty, Q., Zhao, S., Tan, T., Tegmark, M. \u2014 \"A benchmark for vericoding: formally verified program synthesis\" (2025)",
+          "url": "https://arxiv.org/abs/2509.22908",
+          "doi": "10.48550/arXiv.2509.22908",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "12,504 specifications (3,029 Dafny, 2,334 Verus, 7,141 Lean); model-union success 82.2 / 44.3 / 26.8 %; the manual audit of successful outputs (9 % weak specs, 15 % poor translations) that supplies the second corpus in spec_failure_is_not_negligible.",
+          "urls": [
+            "https://arxiv.org/abs/2509.22908"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Yao, L. \u2014 \"Automating Formal Verification with Agent-Guided Tree Search\" (2026)",
+          "url": "https://arxiv.org/abs/2605.27485",
+          "doi": "10.48550/arXiv.2605.27485",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The 423-specification Lean subset (62 bignum + 172 verified_cogen + 189 verina) on which GPT-5.4 reaches 95.0 % at K = 50 calls, against 24.6 % single-call and a 32.2 % six-model union. The subset is under a sixteenth of the 7,141 Lean specifications \u2014 yao_subset_fraction_bracket.",
+          "urls": [
+            "https://arxiv.org/abs/2605.27485"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Michaud, E. J., Liao, I., Lad, V., Liu, Z., Mudide, A., Loughridge, C., Guo, Z. C., Rezaei Kheirkhah, T., Vukeli\u0107, M., Tegmark, M. \u2014 \"Opening the AI black box: program synthesis via mechanistic interpretability\" (2024)",
+          "url": "https://arxiv.org/abs/2402.05110",
+          "doi": "10.48550/arXiv.2402.05110",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "MIPS solves 32 of 62 algorithmic tasks, GPT-4 solves 30, and 13 are solved by MIPS alone; the overlap (19) and the union (43) are derived arithmetically and checked against the task count.",
+          "urls": [
+            "https://arxiv.org/abs/2402.05110"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Udrescu, S.-M., Tegmark, M. \u2014 \"AI Feynman: A physics-inspired method for symbolic regression\" (2020)",
+          "url": "https://doi.org/10.1126/sciadv.aay2631",
+          "doi": "10.1126/sciadv.aay2631",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "All 100 equations of the Feynman Symbolic Regression Database recovered, against Eureqa's 71; 18 of the 20 bonus equations against Eureqa's 3.",
+          "urls": [
+            "https://doi.org/10.1126/sciadv.aay2631"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Engels, J., Michaud, E. J., Liao, I., Gurnee, W., Tegmark, M. \u2014 \"Not All Language Model Features Are One-Dimensionally Linear\" (2025)",
+          "url": "https://arxiv.org/abs/2405.14860",
+          "doi": "10.48550/arXiv.2405.14860",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Table 1: 144 month problems and 49 weekday problems; Llama 3 143 / 29, Mistral 125 / 31, GPT-2 10 / 8 correct. The circular-feature paper the lecture uses for its 'geometry' third.",
+          "urls": [
+            "https://arxiv.org/abs/2405.14860"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Ammanamanchi, P. S., Bhat, S., Biderman, S. \u2014 \"Faults in Our Formal Benchmarking: Dataset Defects and Evaluation Failures in Lean Theorem Proving\" (2026)",
+          "url": "https://arxiv.org/abs/2606.29493",
+          "doi": "10.48550/arXiv.2606.29493",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "4,833 defect findings raised across Lean theorem-proving benchmarks, 398 of them certified \u2014 between 8 % and 9 %. The benchmarks themselves carry a defect rate; the lecture's headline numbers sit on top of it.",
+          "urls": [
+            "https://arxiv.org/abs/2606.29493"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "PhysProof \u2014 \".proof-kind-summary.json at commit 2a36cb2d5\" (2026)",
+          "url": "https://physproof.thisness.us/",
+          "doi": "",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The honest-count instrument's output (classify-proof-kind.py, s837; six buckets since s888): counts.genuine 557, counts.specified 21, counts.axiom_discharged 79, counts.vacuous 3, counts.warrant_empty 13, counts.inhabitation_only 7, counts.open 7, headline_done 657; permanent 26 from CLAUDE.md \u00a7 Current Project State and .sorry-db stats.permanent. Pinned to one commit because the next `make honesty` run is the falsifier.",
+          "urls": [
+            "https://physproof.thisness.us/"
+          ]
+        }
+      ],
+      "narrative": "This module is the empirical half of \"The Extractable Fraction, Compiled\". The\npaper's formal half \u2014 the session-902 Interpretability theorem modules \u2014 proves\nthat a kernel checks a proof against a specification and never the specification\nagainst intent, so that \"verified\" bounds the trustworthy part of a corpus from\nabove, not from below. This module records what that bound looks like on real\ncorpora, including the one corpus PhysProof can audit to the last declaration:\nitself.\n\nTwo kinds of number, recorded two different ways, for a reason. The benchmark\nsizes and solve counts that Tegmark's IPAM lecture leans on are exact integers:\n782 DafnyBench programs; 12,504 vericoding specifications, of which 3,029 Dafny,\n2,334 Verus and 7,141 Lean; the 423-specification Lean subset (62 bignum + 172\nverified_cogen + 189 verina) on which Yao's \"95 %\" is measured; 32 of 62 MIPS\ntasks against GPT-4's 30, with 13 solved by MIPS alone; 100 of 100 Feynman\nequations for AI Feynman against Eureqa's 71, and 18 of the 20 bonus equations\nagainst Eureqa's 3; the Engels et al. Table 1 month and weekday counts; 4,833\ndefect findings across Lean benchmarks with 398 certified. Those become\n`Measurement` records, and the `uncertainty := 0` on each is warranted by being\nan integer count. The rates the lecture and the papers quote WITHOUT a\ndenominator \u2014 \"\u223c68 %\", \"96 % now\", the 82.2 / 44.3 / 26.8 % model-union rates, the\n9 % + 15 % audit shares, the 95.0 / 24.6 / 32.2 % Yao rates \u2014 are transcribed as \u211a\ndefs and reasoned about arithmetically, the s763 rule: a `Measurement` with\n`uncertainty := 0` would assert an exactness those figures do not carry.\n\nThe self-measurement. At commit 2a36cb2d5 (2026-09-03, the last commit before this\nsession) `.proof-kind-summary.json` reports a headline of 657 done declarations:\n557 genuine, 21 specified (conditional-form), 79 axiom-discharged. Three further\nbuckets are kernel-accepted but excluded from the headline since s888: 3 vacuous,\n13 warrant-empty, 7 inhabitation-only. So 680 closures passed the kernel and 123\nof them \u2014 every bucket but genuine \u2014 the honest-count instrument classifies as not\nestablishing the claim they were meant to establish. The extractable fraction of\nthe headline is 557/657, strictly between 84 % and 85 %; the spec-level failure\nrate among kernel-accepted closures is 123/680, strictly between 18 % and 19 %.\nAxiom discharge is the majority mode (79 of 123).\n\nThe comparison. The vericoding paper's manual audit of successful outputs \u2014 five\nper language per source, conditioned on success \u2014 found 9 % with a weak\nspecification and 15 % with a poor translation of the natural-language intent, 24 %\ntogether. Two corpora that share no code, no instrument and no authorship both put\nspec-level failure among kernel-accepted closures above one in seven. That is the\nnumber the paper's title is about, and `spec_failure_is_not_negligible` is the\ntheorem that says it.\n\nFALSIFIERS, stated in the `Validation/` idiom. `physproof_falsifies_free_spec` is\nPopper's form: any theory implying that spec-level failures are absent is refuted\nby the count. `extractable_fraction_falsifier` holds exactly while the headline\nover-counts the genuine, the spec-failure rate exceeds 15 % and the vericoding\naudit's defect share exceeds 15 %. The refutation in the other direction is the\nNEXT `make honesty` run: a re-measurement at which every kernel-accepted closure\nis genuine puts 0 in the `[34, 340]` band, fails `spec_failure_consistent`, and\nbreaks this build. A self-measurement is refutable by re-measurement, which is why\nevery PhysProof number here is pinned to one commit.\n\nHONEST SCOPE, three times. First: the \"extractable fraction\" here has a measured\nnumerator and a headline denominator \u2014 PhysProof counts attempted exports, not the\nintents behind them, so 557/657 is a proxy for the paper's quantity, not the\nquantity. Second: the vericoding 24 % is an audit of five successes per cell, not\na census, and is conditioned on success. Third: none of the lecture's\nuncorroborated figures \u2014 \"one week\", \"five months\" \u2014 is recorded as data.",
+      "plain": {
+        "text": "Picture a factory that stamps PASSED on every part that fits through a gauge. The gauge is honest \u2014 nothing that fails it ever gets the stamp \u2014 but it only checks the shape of the hole, never whether that hole is the one the customer ordered. This file writes down, from several published audits and from PhysProof's own inspection log, how often a stamped part is not what was ordered: in PhysProof, 123 of 680 stamped parts (a bit over 18 %) passed a gauge that had been re-cut, or was broken, or was checking nothing at all; in an audit of programs that a verifier had stamped, 24 % of the passing ones had a wrong or watered-down order sheet. It also writes down the reading that would prove the worry unfounded \u2014 a re-inspection finding zero re-cut gauges \u2014 so that if such a run ever happens, this file stops compiling.",
+        "confidence": 78,
+        "breaks": "\"Re-cut gauge\" flattens five different mechanisms into one \u2014 a conditional-form proof assumes its conclusion as a hypothesis, an axiom discharge takes it outright, a vacuous proof checks an empty hole, a warrant-empty proof rests on a gauge already shown broken, and an inhabitation-only proof fits any part whatsoever; and the 24 % audit is five successful outputs per language per source, conditioned on success, which the analogy's \"24 % of the passing ones\" makes sound like a census.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <text x=\"10\" y=\"17\" font-size=\"5.5\" fill=\"var(--text2)\" stroke=\"none\">PhysProof \u00b7 680 kernel-accepted</text>\n  <rect x=\"10\" y=\"21\" width=\"49.1\" height=\"11\" stroke=\"var(--green)\" fill=\"none\"/>\n  <rect x=\"59.1\" y=\"21\" width=\"8.9\" height=\"11\" stroke=\"var(--amber)\" fill=\"var(--amber)\"/>\n  <rect x=\"68\" y=\"21\" width=\"2\" height=\"11\" stroke=\"var(--red)\" fill=\"var(--red)\"/>\n  <text x=\"10\" y=\"45\" font-size=\"5.5\" fill=\"var(--text2)\" stroke=\"none\">vericoding successes \u00b7 audited</text>\n  <rect x=\"10\" y=\"49\" width=\"45.6\" height=\"11\" stroke=\"var(--green)\" fill=\"none\"/>\n  <rect x=\"55.6\" y=\"49\" width=\"14.4\" height=\"11\" stroke=\"var(--red)\" fill=\"var(--red)\"/>\n  <text x=\"70\" y=\"71\" font-size=\"5.5\" fill=\"var(--text3)\" stroke=\"none\" text-anchor=\"end\">123/680 \u00b7 24 %</text>\n</svg>"
+      }
+    },
     "PhysProof/Wheeler/Architecture.lean": {
       "narrative": "This file formalizes the first cluster of Wheeler's \"universe as a computer\" metaphors (1-7 and 13), which ask what KIND of computer the cosmos might resemble: a serial Turing tape, a parallel array of sub-computers, a network with no global clock, or a finite/homogeneous/heterogeneous collection. Rather than claiming the universe IS any such machine, it gives each metaphor a precise mathematical referent. A serial computer is the n-fold iteration of a step map f, and serialRun_add records the iteration semigroup law (m+n steps factor as n then m). A parallel array updates each site independently, and parallelRun_iterate proves the global n-step evolution factors componentwise with no cross-talk. Finite arrays get exact state counts via homogeneous_array_card (card S ^ n) and heterogeneous_array_card (\u220f card S\u1d62). The network case is carried by the NetworkMachine structure, whose genuine content is asyncStep_comm: under LocalUpdates, asynchronous single-node steps at distinct nodes commute (the diamond property), so a local network is schedule-independent despite having no global clock, with ofParallel_asyncStep_comm and ofParallel_localUpdates as non-vacuous witnesses. The empirical bite is deferred by design: metaphor 7's \"infinite power\" is honestly answered not here but by the finite-energy operation-rate ceiling in Thermodynamics.lean. Formally the file is sorry-free and axiom-free; the only \"sorry\" token sits in a comment asserting that absence, and seven assert_pure_kernel guards certify the kernels rest on classical logic alone.",
       "plain": {
@@ -20516,13 +21324,13 @@
     }
   },
   "stats": {
-    "files_with_references": 257,
-    "files_with_narratives": 339,
-    "files_with_plain": 389,
-    "total_entries": 1190,
+    "files_with_references": 265,
+    "files_with_narratives": 347,
+    "files_with_plain": 397,
+    "total_entries": 1242,
     "by_type": {
-      "PAPER": 989,
-      "TEXTBOOK": 191,
+      "PAPER": 1040,
+      "TEXTBOOK": 192,
       "EXPERIMENT": 3,
       "OPEN": 7
     }

@@ -790,6 +790,15 @@ if os.path.isfile('.rigor-suite.json'):
         'selftests': rs.get('selftests', {}),
         'caveat': rs.get('caveat'),
         'native_scale_detectors': rs.get('native_scale_detectors', []),
+        # Input freshness (2026-09-07). `generated` above says only when the
+        # nine detector reports were ADDED UP; the aggregator never re-runs
+        # them, so a fresh stamp can sit on a sum of months-old files. This
+        # block carries oldest_generated, files_scanned_min against the live
+        # tree, and the detectors below that floor, so the pill's own payload
+        # discloses its staleness instead of implying currency it does not
+        # have. Without it a consumer cannot tell a current 35 from a
+        # July 35.
+        'inputs': rs.get('inputs', {}),
         'detectors': [
             # `scope` carries each detector's denominator (files scanned,
             # claims parsed) — without it the modal can show findings but not

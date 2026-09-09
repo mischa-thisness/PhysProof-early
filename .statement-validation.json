@@ -1,13 +1,53 @@
 {
-  "generated": "2026-08-31T20:37:44.881920",
+  "generated": "2026-09-08T20:55:24.821255",
   "stats": {
-    "total": 7,
+    "total": 11,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 7,
+    "valid": 11,
     "duplicate_sets": 0
   },
   "results": [
+    {
+      "name": "adjointFieldMap_vec",
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "line": 346,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def adjointFieldMap_vec (\u03c6 : OperatorValuedDistribution n H) (f : SchwartzSpace n) (y : \u03c6.commonDomain) : H := sorry ",
+      "goal_state": null
+    },
+    {
+      "name": "adjointFieldMap_vec_spec",
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "line": 361,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem adjointFieldMap_vec_spec (\u03c6 : OperatorValuedDistribution n H) (f : SchwartzSpace n) (y : \u03c6.commonDomain) : \u2200 (x : \u03c6.commonDomain), @inner \u2102 H _ (x : H) (\u03c6.adjointFieldMap_vec f y) = @inner \u2102 H _ (\u03c6.fieldMap f x) (y : H) := -- NOTE (2026-09-07): open with `adjointFieldMap_vec` above. Unlike the -- deleted axiom this STATEMENT is not refuted \u2014 it characterises whatever -- vector `adjointFieldMap_vec` returns, so it becomes provable the moment -- that definition is given a real (boundedness",
+      "goal_state": null
+    },
+    {
+      "name": "bisectLimit_is_eigenvalue",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 1131,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem bisectLimit_is_eigenvalue {n : \u2115} (H : RatHermitian n) (hn : 0 < n) (htri : IsUnreducedTridiagonal H.entries) (i : Fin n) : (H.computableEigenvalues hn i).toReal \u2208 spectrum \u211d (H.toRealMatrix) := by",
+      "goal_state": null
+    },
+    {
+      "name": "bisectNth_converges_to_ith",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 1152,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem bisectNth_converges_to_ith {n : \u2115} (H : RatHermitian n) (hn : 0 < n) (htri : IsUnreducedTridiagonal H.entries) (i : Fin n) (eigenvalues_sorted : Fin n \u2192 \u211d) (hsorted : Monotone eigenvalues_sorted) (hspec : \u2200 j, eigenvalues_sorted j \u2208 spectrum \u211d (H.toRealMatrix)) (hcount : \u2200 j, Finset.card (Finset.univ.filter (fun k => eigenvalues_sorted k \u2264 eigenvalues_sorted j)) = j.val + 1) : (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i := by",
+      "goal_state": null
+    },
     {
       "name": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",

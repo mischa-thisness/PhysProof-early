@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T20:36:45.019548",
+  "generated": "2026-09-08T20:54:25.710843",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -38434,6 +38434,196 @@
       "session": 901,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "*Grep the sibling module before pricing a construction.* Four sessions of this",
+      "session": 902,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Rearrange until every sign is `+`.* The single technique behind the whole",
+      "session": 902,
+      "heading": "What worked",
+      "sorry_refs": [
+        "+"
+      ]
+    },
+    {
+      "description": "*State the weaker true bound first.* The quadratic bound is what the",
+      "session": 902,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Both-sides evidence.* A refutation and a construction against the **same**",
+      "session": 902,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*Negative controls on the guards.* `assert_pure_kernel` and `assert_not_axiom`",
+      "session": 902,
+      "heading": "What worked",
+      "sorry_refs": [
+        "assert_pure_kernel",
+        "assert_not_axiom"
+      ]
+    },
+    {
+      "description": "`positivity` cannot see `0 \u2264 C` from `\u2200 t, \u2016f t\u2016 \u2264 C`; it needs the derived",
+      "session": 902,
+      "heading": "What worked",
+      "sorry_refs": [
+        "positivity",
+        "0 \u2264 C",
+        "\u2200 t, \u2016f t\u2016 \u2264 C"
+      ]
+    },
+    {
+      "description": "`rw` ordering on overlapping vector identities: rewriting",
+      "session": 902,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rw"
+      ]
+    },
+    {
+      "description": "`simp` \"made no progress\" on `r \u2022 z = \u2191r * z` for `r : \u211d`, `z : \u2102`;",
+      "session": 902,
+      "heading": "What worked",
+      "sorry_refs": [
+        "simp",
+        "r \u2022 z = \u2191r * z",
+        "r : \u211d",
+        "z : \u2102"
+      ]
+    },
+    {
+      "description": "`(starRingEnd \u2102) 4 = 4` is not `norm_num`'s business; `simp [Complex.ext_iff]`.",
+      "session": 902,
+      "heading": "What worked",
+      "sorry_refs": [
+        "(starRingEnd \u2102) 4 = 4",
+        "norm_num",
+        "simp [Complex.ext_iff]"
+      ]
+    },
+    {
+      "description": "**Pattern: unsign the identity, then integrate.** When a linear-algebra identity",
+      "session": 902,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern: additivity upgrades a constant bound into a vanishing one.** A bound",
+      "session": 902,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pattern: equal is cheaper than known.** `offDiagIntegral_self` needed",
+      "session": 902,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "offDiagIntegral_self"
+      ]
+    },
+    {
+      "description": "**A `def : Prop` names the thing a construction is supposed to do.** The",
+      "session": 902,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "def : Prop"
+      ]
+    },
+    {
+      "description": "**Statement-level contamination cuts both ways.** Earlier this arc, the",
+      "session": 902,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*about* `integralBounded` must name it. The distinction is whether the",
+      "session": 902,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "integralBounded"
+      ]
+    },
+    {
+      "description": "**Mathlib's positivity requirement is a design hint.** \"Bochner integration is",
+      "session": 902,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The adversarial stage earned its cost four times over.** It caught a",
+      "session": 903,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't work: trusting the audit's Action column.** I read \u00a71.1 for an",
+      "session": 903,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "S5's `pc = length` breaks `haltSimulation_of_halt`, which needs `pc < length`.",
+      "session": 903,
+      "heading": "What worked",
+      "sorry_refs": [
+        "pc = length",
+        "haltSimulation_of_halt",
+        "pc < length"
+      ]
+    },
+    {
+      "description": "S6's two suggestions both name a `volume` field that does not exist.",
+      "session": 903,
+      "heading": "What worked",
+      "sorry_refs": [
+        "volume"
+      ]
+    },
+    {
+      "description": "S3's `hminors` lift is **vacuous for every rational Hermitian matrix of",
+      "session": 903,
+      "heading": "What worked",
+      "sorry_refs": [
+        "hminors"
+      ]
+    },
+    {
+      "description": "S4's stated reason for the fast interpreter is refuted by a 1.1-second",
+      "session": 903,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**And my own first measurement was wrong in the same way.** I emitted that",
+      "session": 903,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Hypothesis-form refutation as the retirement artefact.** Stating a refutation",
+      "session": 903,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pin a replacement hypothesis from both sides.** A restatement is only honest",
+      "session": 903,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A guard, not a sentence.** Three defects today were docstrings asserting",
+      "session": 903,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -38935,20 +39125,6 @@
       "difficulty": "medium"
     },
     {
-      "sorry": "sum_norm_sq_proj_mono",
-      "module": "Analysis/UnboundedOperator/SpectralMeasure",
-      "session": 74,
-      "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
-      "difficulty": "unknown"
-    },
-    {
-      "sorry": "sum_norm_sq_proj_mono",
-      "module": "Analysis/UnboundedOperator/SpectralMeasure",
-      "session": 118,
-      "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-      "difficulty": "unknown"
-    },
-    {
       "sorry": "cauchySeq_stepApprox",
       "module": "Analysis/UnboundedOperator/SpectralMeasure",
       "session": 74,
@@ -38996,6 +39172,20 @@
       "session": 76,
       "strategy": "definition filled",
       "difficulty": "medium"
+    },
+    {
+      "sorry": "sum_norm_sq_proj_mono",
+      "module": "Analysis/UnboundedOperator/SpectralMeasure",
+      "session": 74,
+      "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
+      "difficulty": "unknown"
+    },
+    {
+      "sorry": "sum_norm_sq_proj_mono",
+      "module": "Analysis/UnboundedOperator/SpectralMeasure",
+      "session": 118,
+      "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
+      "difficulty": "unknown"
     },
     {
       "sorry": "stepApprox_eq_of_proj_Ico_eq",
@@ -42474,169 +42664,34 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "lattice_rectangle",
-      "description": "The module I had just written called rectangleLoop a loop and nothing in the build knew what a loop was. A List (Edge x Bool) carries no connectivity. Added IsWalk + rectangleLoop_isClosed, then mutation-proved the negative control: put the return legs back in the correct order and decide reports it"
-    },
-    {
-      "type": "discovery",
-      "context": "papers_render",
-      "description": "The <-in-math class closed: 29 comparison operators escaped to \\lt across 15 papers, 4 deliberate <code> tags in \\text{} left alone. Boundary found by my own self-test failing on my expectation -- HTML5 needs a LETTER after < to open a tag, so i<2n was never a defect. Plus a bare \\end{} in CouplingU"
+      "type": "strategy",
+      "context": "Resuming the battery-interrupted session at Batch 1 of the audit integration. Two of the four axiom retirements landed o",
+      "description": "--target"
     },
     {
       "type": "strategy",
-      "context": "session_896",
-      "description": "session 896: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "896",
-      "description": "Objective: road-002 U6 \u2014 the \u2212\u03b5\u00b2\u00b7F identification at rung 3. U1-U4 landed s888; U5 (numeric) + U6 (identification) remain. Following the s895 move that worked: SPLIT the unit before pricing it. Declining ranked #1 horizontalLift_unique for the 10th session on s887's measured target_hit_rate=0.0 warr"
-    },
-    {
-      "type": "strategy",
-      "context": "ThirdOrderDemand",
-      "description": "The route around BCH: H*(exp Y * exp X) = exp X * exp Y is EXACT (the two inverse pairs cancel), so H - 1 = (exp X exp Y - exp Y exp X) * exp(-X) exp(-Y). Expanding only to FIRST order in each exponential -- exp x = 1 + x + E with the Mathlib remainder bound -- the difference is [X,Y] plus six terms"
-    },
-    {
-      "type": "strategy",
-      "context": "ThirdOrderDemand",
-      "description": "The route around BCH: H*(exp Y * exp X) = exp X * exp Y is EXACT (the two inverse pairs cancel), so H - 1 = (exp X exp Y - exp Y exp X) * exp(-X) exp(-Y). Expanding only to FIRST order in each exponential -- exp x = 1 + x + E with the Mathlib remainder bound -- the difference is [X,Y] plus six terms"
+      "context": "batch-1-soundness",
+      "description": "Resuming the battery-interrupted run at Batch 1 of the audit integration. Two of four axiom retirements landed 2026-09-07; the bisection pair and S4-S8 did not. Six agents re-verify each finding against HEAD before any line is edited, because the tree moved after the audit and a defect already gone "
     },
     {
       "type": "discovery",
-      "context": "identification_sign_refuted",
-      "description": "The sign is now decided by a PROOF, not a convention. sign_dichotomy (s888) says at most one of ab-ba and its negation can satisfy the identification; thirdOrderDemand_holds exhibits the first, so identification_sign_refuted kills the second outright -- no constant anywhere witnesses it. That is the"
+      "context": "hWfPC",
+      "description": "S5 confirmed hWfPC unsatisfiable on [propext] alone, and then refuted the AUDIT'S OWN proposed fix. Setting pc = length at the halting state breaks haltSimulation_of_halt, which needs pc < length. The minimal repair is hHaltPC : s_n.pc < length, and a probe re-proves both multiStepSimulation and the"
     },
     {
       "type": "discovery",
-      "context": "norm_exp_sub_one_add_le",
-      "description": "Mathlib really has no Banach-algebra exponential bound -- confirmed by an exhaustive independent sweep, not just my grep. Every hit on norm(exp ...) in the vendored tree is Complex.exp, Real.exp, Quaternion or expUnitary. Analysis/Normed/Algebra/Exponential.lean carries SUMMABILITY of the series and"
-    },
-    {
-      "type": "discovery",
-      "context": "holonomy_identification",
-      "description": "SELF-AUDIT CATCH against my own hour-old module. HolonomyIdentification imported SecondOrderExpansion (road-002 U3) and declared blockedBy: second_order_expansion -- and uses NOTHING from it. The import was only a path to StatementAudit. Two surfaces were asserting a consumption the build does not h"
-    },
-    {
-      "type": "discovery",
-      "context": "detect-unwitnessed-structure",
-      "description": "THE WITNESS CENSUS COUNTS A Setoid, a Set, AND A TRANSFORMER AS WITNESSES. Ground-truthed on ConnectionForm: the detector does not flag it (82 binder sites, 3 credited witnesses) and NONE of the three inhabits it -- gaugeSetoid produces Setoid(ConnectionForm), GaugeOrbit produces Set(ConnectionForm)"
-    },
-    {
-      "type": "strategy",
-      "context": "session_897",
-      "description": "session 897: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "897",
-      "description": "Iteration 2 objective. The ranked #1 is horizontalLift_unique for the ELEVENTH time -- and this iteration is the first that can decline it with an artifact rather than a warrant: s896 landed lift_uniqueness_underdetermined, which proves no proof can route through the exposed interface. Declining, ci"
+      "context": "bisect-hypothesis-form",
+      "description": "S3 converted both bisection refutations to HYPOTHESIS form and they compile pure kernel: [propext, Classical.choice, Quot.sound] with assert_pure_kernel passing. That is the shape that matters, because it survives the axioms' deletion. The consumer sweep found no Lean proof anywhere outside the two "
     },
     {
       "type": "pattern",
-      "context": "prodErr2_cubic_floor",
-      "description": "The grade claim is a theorem, not an adjective. Calling a budget 'one order deeper' is the kind of sentence nothing checks, and s896 has already caught three of mine. So both budgets are evaluated at the same concrete substitution (r,m,q) = (eps^3, eps, eps^2): prodErr2_cubic_floor gives 2eps^3+2eps"
+      "context": "freeScalarField_fieldMap_map_add",
+      "description": "S8 found the strongest argument is not a new probe but a precedent already in the tree. creation_adjoint_axiom was deleted as FALSE at s650 and ccr_axiom at s651, both by the same dite(Memlp) escape mechanism, both with an in-file NOTE naming the same escaper. This axiom is the third member of that "
     },
     {
       "type": "discovery",
-      "context": "dysonSecond_sub_rev",
-      "description": "THE COMMUTATOR HAS A SOURCE, and it is star. At first order star only flips a sign on a return edge (s878). At SECOND order it reverses the ORDER of the Dyson term: the forward edge carries INT A(t)(INT_0^t A), the return edge carries INT (INT_0^t A)A(t), and dysonSecond_sub_rev proves their differe"
-    },
-    {
-      "type": "discovery",
-      "context": "dysonSecond_add_rev",
-      "description": "THE CANCELLATION HAS AN EXACT FORM. dysonSecond A T + dysonSecondRev A T = (INT_0^T A)^2 -- not an estimate, an identity, and it comes from the non-commutative product rule keeping BOTH orders: d/dt P(t)^2 = A(t)P(t) + P(t)A(t), integrate, get P(T)^2. A rectangle traverses each coefficient family on"
-    },
-    {
-      "type": "pattern",
-      "context": "secondOrder_model_collapses",
-      "description": "The collapse is stated as a RING IDENTITY, not described. secondOrder_model_collapses: (R^2 + B^2) + crossSum(L,U,R,B) = [R,B] + (four transverse-difference terms). I wrote the decomposition out by hand first and mis-collected it -- I got 2UR where the truth is UR -- and noncomm_ring is what settled"
-    },
-    {
-      "type": "strategy",
-      "context": "session_898",
-      "description": "session 898: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "898",
-      "description": "Iteration 3. Declining the ranked #1 for the twelfth time, citing s896's lift_uniqueness_underdetermined rather than a warrant. Target: the last gap between U6b's landed identities and the assembly. dysonSecond_add_rev pairs an edge with ITSELF reversed and is exact; a rectangle pairs OPPOSITE edges"
-    },
-    {
-      "type": "pattern",
-      "context": "intervalIntegral.integral_sub",
-      "description": "A term proof beat three rewrite attempts. rw [intervalIntegral.integral_sub ...] would not fire on a goal whose two sides are definitionally the integrals in question -- three variations failed, including the reversed direction and a trailing rfl. Supplying the same lemma as a TERM with .symm typech"
-    },
-    {
-      "type": "discovery",
-      "context": "GeneralC1Identification",
-      "description": "The road's last unit pointed at a FALSE proposition. The four edge maps gb/gr/gt/gl carried only a norm bound and no relation to the connection, so nothing forced them to be the parallel transports. At eps=0 with all four maps zero the left side is norm(1) > 0 and the right side is K*0 = 0. || A rec"
-    },
-    {
-      "type": "strategy",
-      "context": "rate-under-C1",
-      "description": "Second defect: the K*eps^3 rate is not what C1 buys. PlanarConnectionC1 asks for the derivatives to exist and be CONTINUOUS -- not Lipschitz, not bounded. Both extractions the assembly consumes are modulus-of-continuity statements. The honest general conclusion is o(eps^2). || A speedometer accurate"
-    },
-    {
-      "type": "discovery",
-      "context": "rectHolonomy_quat_eq_one_iff",
-      "description": "The plaquette is EXACTLY 1 iff a side is a multiple of pi. A global fact no O(eps^3) local bound can see -- a lattice at those spacings would read a flat plaquette on a curved connection. || A stroboscope at exactly the wheel's frequency shows it standing still. (plg 92/100)"
-    },
-    {
-      "type": "discovery",
-      "context": "roads-verify-trap",
-      "description": "The road's own verification plan for U6b proposed checking non-vacuity at sinShear. sinShear is C-infinity: its deviation is O(eps^4) and it satisfies K*eps^3 comfortably. A non-degeneracy check that cannot see the failure is not a check -- the s861 mutation standard, applied to a statement rather t"
-    },
-    {
-      "type": "strategy",
-      "context": "prose-to-theorem",
-      "description": "I fixed a false statement, then justified the fix in prose one paragraph lower -- the same defect class, one level up. Nine skeptics caught it. The repair is the same repair: state it and prove it. || Patching a leak, then writing 'the rest of the pipe is fine' on the wall in marker. (plg 93/100)"
-    },
-    {
-      "type": "discovery",
-      "context": "exactness-precedes-refutation",
-      "description": "U6c had to land before U6d could. You cannot refute a rate with an estimate -- an upper bound never contradicts an upper bound. The sharpness unit was not a detour from the refutation, it was its precondition. || You cannot prove a rope is too short with a tape measure that only says 'at least'. (pl"
-    },
-    {
-      "type": "discovery",
-      "context": "undifferentiated-direction",
-      "description": "Every reflex said 'make the derivative bad'. The cheapest counterexample makes BOTH derivatives identically zero and puts the roughness in A2's t-dependence, which PlanarConnectionC1 never mentions. Look at what a structure does not name. || The security audit covered every door and window; the coun"
-    },
-    {
-      "type": "strategy",
-      "context": "gcongr-first-vs-allgoals",
-      "description": "ext <;> simp <;> first | ring | linarith [h] silently left a goal that ext <;> try simp with all_goals try ring / all_goals try linarith [h] closed at once. Mechanism unknown; the fix is not. Second tactic-idiom lesson of this arc after the s880 gcongr one. || Two spanners the same size, and only on"
-    },
-    {
-      "type": "strategy",
-      "context": "900",
-      "description": "Objective per execution plan: horizontalLift_unique (hard, 9 attempts, Connection.lean:1608) with wall-rotation secondary horizontalLift_exists_unconditional (FATIGUED, 33 attempts). But DIRECTIVES s840 says the horizontalLift ODE axiom pair was DELETED and these two declarations were deliberately g"
-    },
-    {
-      "type": "strategy",
-      "context": "U6b-general-c1",
-      "description": "Assembly plan fixed. Five pieces, each driven to eta/5 times eps^2: (1) the plaquette-vs-model remainder, bounded by showing the three-level prodErr2 budget is O(eps^3) on [0,1]; (2) the first-order sum via sq_firstOrder_sum then firstOrderTerm_extraction; (3) the four Dyson terms against L^2+U^2 vi"
-    },
-    {
-      "type": "discovery",
-      "context": "U6b-general-c1",
-      "description": "The prerequisite repair is the session's transferable finding, and it is the THIRD instance of one pattern on this road. s899 found a def:Prop that was false because nothing tied its four edge maps to the connection (unconstrained_square_refuted). s899 found a rate that was false because C1 buys a m"
-    },
-    {
-      "type": "discovery",
-      "context": "U3a-replace-def",
-      "description": "Shape measurement for road-001 U3a, and it eliminates two of the three candidate repairs. The main consumer of integralBounded is tfc, the truncated functional calculus: tfc f n = if ||f t|| <= n then f t else 0. That is a HARD truncation -- discontinuous at the level set even when f is continuous -"
-    },
-    {
-      "type": "strategy",
-      "context": "session_901",
-      "description": "session 901: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "unconditional_companion_blind_spot",
-      "description": "The _unconditional companion convention has a blind spot, measured: a warrant-empty hypothesis TYPE. The convention removes a smuggled hypothesis VALUE (the conclusion as input) or a smuggled axiom in the proof BODY. It says nothing about a hypothesis whose TYPE carries a refuted axiom in its closur"
+      "context": "kernel-trust-gate",
+      "description": "S4 found the gate that was supposed to catch this, and why it could not. kernel-trust-gate IS in INTEGRITY_CHECKS. It fires only on critical findings, and it explicitly SOFTENS the two implemented_by findings from medium to low with the rationale 'file discloses compiler trust elsewhere'. Its own de"
     }
   ],
   "effectiveness": [
@@ -45906,7 +45961,7 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
+      "strategy": "critical path",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
@@ -45921,7 +45976,7 @@
       "verdict": "RECOMMENDED"
     },
     {
-      "strategy": "critical path",
+      "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
       "win_rate": 1.0,
       "successes": 1,
       "failures": 0,
@@ -48108,10 +48163,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5254,
+    "journal_insights": 5280,
     "successful_attempts": 327,
     "failed_attempts": 249,
-    "activity_events": 33,
+    "activity_events": 6,
     "effectiveness_scored": 356
   },
   "by_module": {
@@ -48543,16 +48598,6 @@
           "session": 129
         },
         {
-          "sorry": "sum_norm_sq_proj_mono",
-          "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
-          "session": 74
-        },
-        {
-          "sorry": "sum_norm_sq_proj_mono",
-          "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_m",
-          "session": 118
-        },
-        {
           "sorry": "cauchySeq_stepApprox",
           "strategy": "CRITICAL PATH",
           "session": 74
@@ -48586,6 +48631,16 @@
           "sorry": "integralLinearMap",
           "strategy": "definition filled",
           "session": 76
+        },
+        {
+          "sorry": "sum_norm_sq_proj_mono",
+          "strategy": "monotonicity of projection norm-squared partial sums (sorry-free)",
+          "session": 74
+        },
+        {
+          "sorry": "sum_norm_sq_proj_mono",
+          "strategy": "THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_m",
+          "session": 118
         },
         {
           "sorry": "stepApprox_eq_of_proj_Ico_eq",

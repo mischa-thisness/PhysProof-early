@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-01T02:37:29.164448+00:00",
+  "generated": "2026-09-09T02:55:09.007695+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -242,34 +242,6 @@
       ]
     },
     {
-      "name": "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
-      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 259,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "electron_mass",
-        "hogan_holographic_noise_prediction",
-        "holometer_null_result",
-        "jpsi_mass",
-        "kaon_charged_mass",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "muon_lifetime",
-        "muon_mass",
-        "neutron_lifetime",
-        "neutron_mass",
-        "pion_charged_mass",
-        "pion_neutral_mass",
-        "planck_length_codata",
-        "proton_mass",
-        "tau_lepton_mass",
-        "upsilon_mass",
-        "z_boson_mass",
-        "z_boson_width"
-      ]
-    },
-    {
       "name": "PhysProof.cameron_martin_withDensity_axiom",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
       "line": 781,
@@ -336,7 +308,7 @@
     {
       "name": "PhysProof.spectralPVM_exists_axiom",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 551,
+      "line": 565,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -366,66 +338,18 @@
     {
       "name": "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5196,
+      "line": 5636,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
     },
     {
-      "name": "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 802,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "electron_mass",
-        "hogan_holographic_noise_prediction",
-        "holometer_null_result",
-        "jpsi_mass",
-        "kaon_charged_mass",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "muon_lifetime",
-        "muon_mass",
-        "neutron_lifetime",
-        "neutron_mass",
-        "pion_charged_mass",
-        "pion_neutral_mass",
-        "planck_length_codata",
-        "proton_mass",
-        "tau_lepton_mass",
-        "upsilon_mass",
-        "z_boson_mass",
-        "z_boson_width"
-      ]
-    },
-    {
       "name": "PhysProof.tendsto_product_tfc_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2272,
+      "line": 2095,
       "level": 2,
       "level_label": "physics",
-      "experiments_depending": [
-        "electron_mass",
-        "hogan_holographic_noise_prediction",
-        "holometer_null_result",
-        "jpsi_mass",
-        "kaon_charged_mass",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "muon_lifetime",
-        "muon_mass",
-        "neutron_lifetime",
-        "neutron_mass",
-        "pion_charged_mass",
-        "pion_neutral_mass",
-        "planck_length_codata",
-        "proton_mass",
-        "tau_lepton_mass",
-        "upsilon_mass",
-        "z_boson_mass",
-        "z_boson_width"
-      ]
+      "experiments_depending": []
     },
     {
       "name": "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
@@ -458,7 +382,7 @@
     {
       "name": "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1685,
+      "line": 1699,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -466,7 +390,7 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1767,
+      "line": 1781,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -483,22 +407,6 @@
       "name": "PhysProof.countEigsBelow_eq_spectrum_count",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
       "line": 588,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.bisectLimit_is_eigenvalue_axiom",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 804,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.bisectNth_converges_to_ith_axiom",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 841,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1361,7 +1269,7 @@
     {
       "name": "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 1241,
+      "line": 1301,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1384,7 +1292,7 @@
     {
       "name": "PhysProof.Constructive.mathlib_debt_limit_temperedness",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 1283,
+      "line": 1343,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -2185,7 +2093,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
@@ -2196,7 +2103,6 @@
         "PhysProof.bosonGramPerm_cons_laplace",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.cubitt_perez_wolf_encoding",
         "PhysProof.cubitt_perez_wolf_encoding_computable",
@@ -2227,7 +2133,6 @@
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "PhysProof.spectralPVM_exists_axiom",
-        "PhysProof.tendsto_product_tfc_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
       ]
     },
@@ -2243,7 +2148,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
@@ -2254,7 +2158,6 @@
         "PhysProof.bosonGramPerm_cons_laplace",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.cubitt_perez_wolf_encoding",
         "PhysProof.cubitt_perez_wolf_encoding_computable",
@@ -2285,7 +2188,6 @@
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "PhysProof.spectralPVM_exists_axiom",
-        "PhysProof.tendsto_product_tfc_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
       ]
     },
@@ -2301,7 +2203,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
@@ -2312,7 +2213,6 @@
         "PhysProof.bosonGramPerm_cons_laplace",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.cubitt_perez_wolf_encoding",
         "PhysProof.cubitt_perez_wolf_encoding_computable",
@@ -2343,7 +2243,6 @@
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "PhysProof.spectralPVM_exists_axiom",
-        "PhysProof.tendsto_product_tfc_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
       ]
     },
@@ -2520,7 +2419,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
@@ -2529,7 +2427,6 @@
         "PhysProof.bosonGramPerm_cons_laplace",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.cubitt_perez_wolf_encoding",
         "PhysProof.cubitt_perez_wolf_encoding_computable",
@@ -2560,7 +2457,6 @@
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "PhysProof.spectralPVM_exists_axiom",
-        "PhysProof.tendsto_product_tfc_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
       ]
     },
@@ -2576,7 +2472,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
@@ -2585,7 +2480,6 @@
         "PhysProof.bosonGramPerm_cons_laplace",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.cubitt_perez_wolf_encoding",
         "PhysProof.cubitt_perez_wolf_encoding_computable",
@@ -2616,7 +2510,6 @@
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "PhysProof.spectralPVM_exists_axiom",
-        "PhysProof.tendsto_product_tfc_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
       ]
     },
@@ -2700,7 +2593,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2713,13 +2605,11 @@
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.tendsto_product_tfc_axiom"
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
     {
@@ -2739,7 +2629,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2752,13 +2641,11 @@
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.tendsto_product_tfc_axiom"
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
     {
@@ -2778,7 +2665,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2791,13 +2677,11 @@
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.tendsto_product_tfc_axiom"
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
     {
@@ -2817,7 +2701,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2830,13 +2713,11 @@
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.tendsto_product_tfc_axiom"
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
     {
@@ -2856,7 +2737,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2869,13 +2749,11 @@
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.tendsto_product_tfc_axiom"
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
     {
@@ -2895,7 +2773,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2908,13 +2785,11 @@
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.tendsto_product_tfc_axiom"
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
     {
@@ -2934,7 +2809,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2947,13 +2821,11 @@
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.tendsto_product_tfc_axiom"
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
     {
@@ -2973,7 +2845,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2986,13 +2857,11 @@
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.tendsto_product_tfc_axiom"
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
     {
@@ -3012,7 +2881,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -3025,13 +2893,11 @@
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.tendsto_product_tfc_axiom"
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
     {
@@ -3051,7 +2917,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -3064,13 +2929,11 @@
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.tendsto_product_tfc_axiom"
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
     {
@@ -3090,7 +2953,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -3103,13 +2965,11 @@
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.tendsto_product_tfc_axiom"
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
     {
@@ -3129,7 +2989,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -3142,13 +3001,11 @@
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.tendsto_product_tfc_axiom"
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
     {
@@ -3168,7 +3025,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -3181,13 +3037,11 @@
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.tendsto_product_tfc_axiom"
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
     {
@@ -3207,7 +3061,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -3220,13 +3073,11 @@
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
-        "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
         "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "PhysProof.tendsto_product_tfc_axiom"
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
     {
@@ -3375,6 +3226,279 @@
       "file": "PhysProof/Validation/UltimateLaptopTest.lean",
       "pass": true,
       "axioms_required": []
+    },
+    {
+      "name": "dafnybench_program_count",
+      "display_name": "DafnyBench \u2014 programs in the benchmark",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "vericoding_spec_count_total",
+      "display_name": "Vericoding benchmark \u2014 specifications, all three languages",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "vericoding_spec_count_dafny",
+      "display_name": "Vericoding benchmark \u2014 Dafny specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "vericoding_spec_count_verus",
+      "display_name": "Vericoding benchmark \u2014 Verus specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "vericoding_spec_count_lean",
+      "display_name": "Vericoding benchmark \u2014 Lean specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "yao_lean_subset_count",
+      "display_name": "Yao 2026 \u2014 Lean specifications in the evaluated subset",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "yao_subset_bignum",
+      "display_name": "Yao 2026 subset \u2014 bignum specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "yao_subset_verified_cogen",
+      "display_name": "Yao 2026 subset \u2014 verified_cogen specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "yao_subset_verina",
+      "display_name": "Yao 2026 subset \u2014 verina specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mips_task_count",
+      "display_name": "MIPS \u2014 algorithmic tasks in the benchmark",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mips_tasks_solved",
+      "display_name": "MIPS \u2014 tasks solved",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "gpt4_tasks_solved",
+      "display_name": "MIPS benchmark \u2014 tasks solved by GPT-4",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mips_only_tasks",
+      "display_name": "MIPS benchmark \u2014 tasks solved by MIPS but not by GPT-4",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "feynman_equation_count",
+      "display_name": "Feynman Symbolic Regression Database \u2014 equations in the main set",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "aifeynman_solved",
+      "display_name": "AI Feynman \u2014 main-set equations recovered",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "eureqa_solved",
+      "display_name": "Eureqa \u2014 main-set equations recovered",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "bonus_count",
+      "display_name": "Feynman Symbolic Regression Database \u2014 equations in the bonus set",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "aifeynman_bonus_solved",
+      "display_name": "AI Feynman \u2014 bonus-set equations recovered",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "eureqa_bonus_solved",
+      "display_name": "Eureqa \u2014 bonus-set equations recovered",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "engels_month_tasks",
+      "display_name": "Engels et al. \u2014 months-of-the-year problems",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "engels_weekday_tasks",
+      "display_name": "Engels et al. \u2014 days-of-the-week problems",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "llama3_month_correct",
+      "display_name": "Engels et al. \u2014 month problems correct, Llama 3",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "llama3_weekday_correct",
+      "display_name": "Engels et al. \u2014 weekday problems correct, Llama 3",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mistral_month_correct",
+      "display_name": "Engels et al. \u2014 month problems correct, Mistral",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mistral_weekday_correct",
+      "display_name": "Engels et al. \u2014 weekday problems correct, Mistral",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "gpt2_month_correct",
+      "display_name": "Engels et al. \u2014 month problems correct, GPT-2",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "gpt2_weekday_correct",
+      "display_name": "Engels et al. \u2014 weekday problems correct, GPT-2",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "faults_findings_total",
+      "display_name": "Faults in Our Formal Benchmarking \u2014 defect findings raised",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "faults_findings_certified",
+      "display_name": "Faults in Our Formal Benchmarking \u2014 findings certified",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_done_headline",
+      "display_name": "PhysProof headline done count (genuine + specified + axiom-discharged), commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_genuine",
+      "display_name": "PhysProof genuine proofs, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_specified",
+      "display_name": "PhysProof specified (conditional-form) closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_axiom_discharged",
+      "display_name": "PhysProof axiom-discharged closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_vacuous",
+      "display_name": "PhysProof vacuous closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_warrant_empty",
+      "display_name": "PhysProof warrant-empty closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_inhabitation_only",
+      "display_name": "PhysProof inhabitation-only closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_permanent_sorrys",
+      "display_name": "PhysProof permanent-by-design sorrys, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_open_sorrys",
+      "display_name": "PhysProof open sorrys, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_spec_failures_count",
+      "display_name": "PhysProof spec-level failures among kernel-accepted closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
     }
   ],
   "matrix": {
@@ -3499,27 +3623,6 @@
       "holometer_null_result",
       "planck_length_codata"
     ],
-    "PhysProof.OperatorValuedDistribution.adjointFieldMap_exists_axiom": [
-      "electron_mass",
-      "hogan_holographic_noise_prediction",
-      "holometer_null_result",
-      "jpsi_mass",
-      "kaon_charged_mass",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "muon_lifetime",
-      "muon_mass",
-      "neutron_lifetime",
-      "neutron_mass",
-      "pion_charged_mass",
-      "pion_neutral_mass",
-      "planck_length_codata",
-      "proton_mass",
-      "tau_lepton_mass",
-      "upsilon_mass",
-      "z_boson_mass",
-      "z_boson_width"
-    ],
     "PhysProof.cameron_martin_withDensity_axiom": [
       "electron_mass",
       "hogan_holographic_noise_prediction",
@@ -3573,48 +3676,7 @@
     "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom": [],
     "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence": [],
     "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom": [],
-    "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom": [
-      "electron_mass",
-      "hogan_holographic_noise_prediction",
-      "holometer_null_result",
-      "jpsi_mass",
-      "kaon_charged_mass",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "muon_lifetime",
-      "muon_mass",
-      "neutron_lifetime",
-      "neutron_mass",
-      "pion_charged_mass",
-      "pion_neutral_mass",
-      "planck_length_codata",
-      "proton_mass",
-      "tau_lepton_mass",
-      "upsilon_mass",
-      "z_boson_mass",
-      "z_boson_width"
-    ],
-    "PhysProof.tendsto_product_tfc_axiom": [
-      "electron_mass",
-      "hogan_holographic_noise_prediction",
-      "holometer_null_result",
-      "jpsi_mass",
-      "kaon_charged_mass",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "muon_lifetime",
-      "muon_mass",
-      "neutron_lifetime",
-      "neutron_mass",
-      "pion_charged_mass",
-      "pion_neutral_mass",
-      "planck_length_codata",
-      "proton_mass",
-      "tau_lepton_mass",
-      "upsilon_mass",
-      "z_boson_mass",
-      "z_boson_width"
-    ],
+    "PhysProof.tendsto_product_tfc_axiom": [],
     "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom": [
       "electron_mass",
       "hogan_holographic_noise_prediction",
@@ -3640,8 +3702,6 @@
     "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom": [],
     "PhysProof.CybenkoLemma1.relu_discriminatory_axiom": [],
     "PhysProof.countEigsBelow_eq_spectrum_count": [],
-    "PhysProof.bisectLimit_is_eigenvalue_axiom": [],
-    "PhysProof.bisectNth_converges_to_ith_axiom": [],
     "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom": [],
     "PhysProof.hermitian_eigenvalues\u2080_continuous": [],
     "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": [],
@@ -4286,14 +4346,14 @@
     "was": []
   },
   "stats": {
-    "total_axioms": 160,
-    "total_experiments": 92,
-    "axioms_with_experiment_coverage": 64,
-    "coverage_pct": 40.0,
-    "axioms_with_any_usage": 98,
-    "reachable_coverage_pct": 61.2,
+    "total_axioms": 156,
+    "total_experiments": 131,
+    "axioms_with_experiment_coverage": 61,
+    "coverage_pct": 39.1,
+    "axioms_with_any_usage": 94,
+    "reachable_coverage_pct": 60.3,
     "dead_axioms": 62,
-    "reserved_axioms": 34,
+    "reserved_axioms": 33,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -4304,8 +4364,8 @@
         "covered": 0
       },
       "physics": {
-        "count": 157,
-        "covered": 64
+        "count": 153,
+        "covered": 61
       },
       "placeholder": {
         "count": 1,

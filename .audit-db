@@ -1,5 +1,5 @@
 {
-  "generated": "2026-08-31T19:44:24.337468",
+  "generated": "2026-09-08T19:46:53.877381",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 421,
+    "files_audited": 429,
     "files_with_findings": 8,
-    "files_clean": 413,
+    "files_clean": 421,
     "integrity_avg": 97
   },
   "findings": [
@@ -17,7 +17,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2345,
+      "line": 2147,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -1305,6 +1305,54 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+      "id": "clock_representation",
+      "label": "Clock Representation (the clock is an additive character)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "id": "hidden_symmetry",
+      "label": "Hidden Symmetry (Gullstrand\u2013Painlev\u00e9 pullback)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/ModularitySignature.lean",
+      "id": "modularity_signature",
+      "label": "Modularity Signature (the smoking gun is a chain rule)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+      "id": "pareto_mdl",
+      "label": "Pareto MDL (simplicity is a scalarization)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "id": "starvation_bound",
+      "label": "Starvation Bound (identification is counting)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+      "id": "verification_asymmetry",
+      "label": "Verification Asymmetry (the needle and the haystack)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
       "id": "bf_syntax",
       "label": "BF Syntax & Semantics",
@@ -1564,6 +1612,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-07-26"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+      "id": "tegmark_ipam_compiled",
+      "label": "Tegmark IPAM 2026 (The Extractable Fraction, compiled)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-03"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
@@ -3138,7 +3196,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-31"
+      "auditDate": "2026-09-08"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -3251,7 +3309,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-08-31"
+      "auditDate": "2026-09-08"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -4052,6 +4110,14 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "id": "vericoding_test",
+      "label": "Vericoding Validation (Tegmark IPAM 2026)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Wheeler/Architecture.lean",

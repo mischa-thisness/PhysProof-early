@@ -42,8 +42,8 @@ dashboard/                      The public-facing live feed (physproof.thisness.
 
 **Live sizes** (self-healing — a code fence cannot host an `AUTO-STATE`
 marker without printing it, so the counts live here in prose instead):
-<!-- AUTO-STATE:experiments -->282<!-- /AUTO-STATE:experiments --> benchmark
-experiments across <!-- AUTO-STATE:validation-files -->76<!-- /AUTO-STATE:validation-files -->
+<!-- AUTO-STATE:experiments -->321<!-- /AUTO-STATE:experiments --> benchmark
+experiments across <!-- AUTO-STATE:validation-files -->77<!-- /AUTO-STATE:validation-files -->
 `Validation/` files · <!-- AUTO-STATE:docs-files -->36<!-- /AUTO-STATE:docs-files -->
 reference documents in `docs/` (of which
 <!-- AUTO-STATE:docs-mandated -->40<!-- /AUTO-STATE:docs-mandated --> files are
