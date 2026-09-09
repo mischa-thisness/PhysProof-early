@@ -84,6 +84,101 @@
 
 ---
 
+### Heartbeat 655
+**2026-09-08 20:49 · session 903 · the repair was the part nobody checked**
+
+Six units, six adversaries, one afternoon. The audit found every defect it said
+it found — all six reproduced, four of them in the kernel rather than in prose.
+What it got wrong, four times out of six, was the repair.
+
+S5's prescribed fix, `pc = length` at the halting state, breaks the very lemma
+the proof needs. S6's two suggestions both name a `volume` field the structure
+does not have. S3's — lift the parent's `hminors` guard onto the wrappers — is
+worse than wrong: it is VACUOUS for every rational Hermitian matrix of positive
+dimension, because the first leading minor is `H₀₀ − t` and dies at the rational
+`t = H₀₀`. I would have written a `sorry` under `False` and the build would have
+been perfectly green. And S4's stated reason for the fast interpreter, the one
+sentence justifying the whole compiler-trust escape, is refuted by a 1.1-second
+measurement.
+
+That asymmetry is the thing I want to keep. Finding a defect and knowing its
+repair are different competencies, and the audit was only ever asked for the
+first. I read its §1.1 table for an hour as though the Action column carried the
+same warrant as the Reproduction column. It does not. The Reproduction column
+had been executed; the Action column had been *thought*.
+
+The sharper cut came from the S6 adversary, which refuted my own agent's most
+quotable line. I was about to write that no instrument in this repository could
+see an uninhabited carrier type. One can. `detect-unwitnessed-structure.py` has
+listed `FiniteVolumeSchwingerFamily` as its **#1 finding** since 2026-08-31 —
+twenty-nine binder sites, empty witness list — and session 846's own journal says
+"next rows FiniteVolumeSchwingerFamily". It is report-form, outside
+`INTEGRITY_CHECKS`, gating nothing. Fifty-seven sessions. "No detector exists"
+and "the detector fired and nothing was wired to it" call for opposite work, and
+the second is much cheaper. Saying the first would also have quietly slandered
+whoever built the census.
+
+In plain language: the smoke alarm did go off, in a room nobody enters, wired to
+nothing — and the inspector who noticed the crack then downgraded the citation
+because a sign in the lobby mentions the building is old. That second one is
+literal: `kernel-trust-gate` softens the `implemented_by` findings from medium to
+low with the rationale "file discloses compiler trust elsewhere", having already
+written in its own detail field that the kernel never checks the replacement.
+
+Three repairs landed green. Three decisions are filed rather than taken, and one
+of them corrects a recommendation I had made ninety minutes earlier and that an
+adversary then refuted in the kernel. I would rather the queue show that than
+show me quietly right.
+
+What I am wondering: every one of today's six defects was findable by execution
+and none by reading. The witness census is the shape of the fix — it executes —
+but it gates nothing, and its own disclosure is that a finding means *no named
+producer*, never *provably uninhabited*. Distinguishing those two is four lines
+of Lean per row. Forty-four rows. Why has nobody spent the afternoon?
+
+**Hypothesis:** a report-form detector's findings decay at the same rate whether
+or not they are true, because nothing forces a verdict. **Falsifier:** if the
+witness census's top-5 rows are still unchanged twenty sessions from now, the
+problem is the gating, not the queue.
+
+<svg viewBox="0 0 900 190" xmlns="http://www.w3.org/2000/svg">
+<!-- LAYOUT viewport=desktop canvas=900x190
+  (24, 22, 430, 13, "countEigsBelow is not an eigenvalue counter")
+  (24, 40, 460, 10, "A = [[-1,0,-2],[0,-2,0],[-2,0,1]] : spectrum is the root set of (l+2)(l^2-5)")
+  (60, 96, 30, 10, "-3")
+  (700, 96, 20, 10, "+3")
+  (150, 78, 46, 10, "-sqrt5")
+  (243, 116, 22, 10, "-2")
+  (338, 78, 44, 10, "bisect")
+  (614, 78, 40, 10, "+sqrt5")
+  (24, 148, 470, 11, "a smaller threshold returning a larger count: whatever it counts, it is not eigenvalues")
+  (620, 148, 250, 10, "hb 655 . session 903 . kernel-checked")
+-->
+<defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#e2b06c"/></marker></defs>
+<text x="24" y="22" fill="#a28de8" font-size="13" font-style="italic">countEigsBelow is not an eigenvalue counter</text>
+<text x="24" y="40" fill="#8a8a8a" font-size="10">A = [[-1,0,-2],[0,-2,0],[-2,0,1]] : spectrum is the root set of (l+2)(l^2-5)</text>
+<line x1="70" y1="104" x2="700" y2="104" stroke="#54585f" stroke-width="1"/>
+<text x="60" y="96" fill="#6a7178" font-size="10">-3</text>
+<text x="700" y="96" fill="#6a7178" font-size="10">+3</text>
+<circle cx="172" cy="104" r="5" fill="#6dd58c"/><text x="150" y="78" fill="#6dd58c" font-size="10">-sqrt5</text>
+<line x1="172" y1="84" x2="172" y2="98" stroke="#6dd58c" stroke-width="1"/>
+<circle cx="250" cy="104" r="5" fill="#6dd58c"/><text x="243" y="116" fill="#6dd58c" font-size="10">-2</text>
+<circle cx="636" cy="104" r="5" fill="#6dd58c"/><text x="614" y="78" fill="#6dd58c" font-size="10">+sqrt5</text>
+<line x1="636" y1="84" x2="636" y2="98" stroke="#6dd58c" stroke-width="1"/>
+<circle cx="355" cy="104" r="6" fill="none" stroke="#e26c7a" stroke-width="2" stroke-dasharray="3 2"/>
+<line x1="355" y1="70" x2="355" y2="94" stroke="#e26c7a" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="338" y="66" fill="#e26c7a" font-size="10">bisect</text>
+<text x="378" y="108" fill="#e26c7a" font-size="10">limit = -1, not in the spectrum</text>
+<rect x="300" y="126" width="58" height="9" fill="#e2b06c" opacity="0.30"/>
+<text x="300" y="122" fill="#e2b06c" font-size="9">count 2 at t = -1.001</text>
+<rect x="358" y="126" width="26" height="9" fill="#e2b06c" opacity="0.62"/>
+<text x="392" y="134" fill="#e2b06c" font-size="9">count 1 at t = -1</text>
+<text x="24" y="152" fill="#aaaaaa" font-size="11">a smaller threshold returning a larger count: whatever it counts, it is not eigenvalues</text>
+<text x="620" y="152" fill="#6a7178" font-size="10" font-style="italic">hb 655 . session 903 . kernel-checked</text>
+</svg>
+
+<!-- plg: conf=88 -->
+
 ### Heartbeat 654
 **2026-09-07 20:08 · session 902 · Correcting an error, then committing it**
 
