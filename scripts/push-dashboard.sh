@@ -1093,11 +1093,42 @@ if os.path.isfile('.session-briefing.md'):
     except Exception:
         briefing = ''
 
+# build_status / git_hash: fall back to what is ON DISK rather than to the
+# string 'unknown' (s903). These were read only from the environment, which
+# start-session.sh sets and the deploy path does not, so every `make deploy`
+# published build_status='unknown' no matter how the build had actually gone --
+# the publish path re-measuring nothing, again. `.last-build-output.exit` is
+# written by scripts/lake-build.sh and `.build-clean-stamp` only exists after a
+# clean build, so between them the answer is already recorded.
+def _build_status_from_disk():
+    env = os.environ.get('BUILD_STATUS')
+    if env:
+        return env
+    try:
+        code = open('.last-build-output.exit').read().strip()
+    except Exception:
+        return 'unknown'
+    if code != '0':
+        return 'errors'
+    return 'clean' if os.path.exists('.build-clean-stamp') else 'unknown'
+
+def _git_hash_from_disk():
+    env = os.environ.get('GIT_HASH')
+    if env:
+        return env
+    try:
+        import subprocess as _sp
+        r = _sp.run(['git', 'rev-parse', '--short', 'HEAD'],
+                    capture_output=True, text=True, timeout=10)
+        return r.stdout.strip() or 'unknown'
+    except Exception:
+        return 'unknown'
+
 payload = {
     'sorry_db': sorry_db,
     'audit': audit_db,
-    'build_status': os.environ.get('BUILD_STATUS', 'unknown'),
-    'git_hash': os.environ.get('GIT_HASH', 'unknown'),
+    'build_status': _build_status_from_disk(),
+    'git_hash': _git_hash_from_disk(),
     'claude_md': claude_md,
     'claude_nature': claude_nature,
     'claude_nature_meta': claude_nature_meta,
