@@ -134,6 +134,9 @@ PAPER: [Standard simulation argument; see Jones (1997),](https://scholar.google.
 
 import PhysProof.Foundations.ItFromBit.Compiler
 import Mathlib.Util.AssertNoSorry
+-- s903: for `assert_pure_kernel hWfPC_unsatisfiable`. AssertPureKernel
+-- imports only Lean.Elab.Command + Lean.Util.CollectAxioms, so no cycle.
+import PhysProof.Util.AssertPureKernel
 
 /- TRUST BASE — session 787
 The prose in this file below describes the pre-s787 state, when these proofs were
@@ -4268,6 +4271,35 @@ private theorem rmStep_none_of_valid_pc
       split <;> exact fun h => by cases h
     exact this hstep
 
+/-- **The pre-2026-09-08 `hWfPC` binder was unsatisfiable (audit unit S5).**
+
+    `hWfPC : ∀ s, rmStep rm s = none → s.pc < rm.instructions.length` holds for
+    NO register machine. Instantiate at `s := ⟨rm.instructions.length, 0⟩`: the
+    program counter is out of range, so `rmStep` returns `none` through its
+    invalid-PC branch, and the conclusion `length < length` is false.
+
+    This is kept as a theorem rather than a comment because the sentence it
+    replaces — "for well-formed RM programs … this condition is always
+    satisfied" — was in the source for years and read as reassurance. Nothing in
+    the build checks a docstring; this it checks. -/
+theorem hWfPC_unsatisfiable (rm : RegisterMachine)
+    (hWfPC : ∀ (s : RMState rm.numRegisters),
+      rmStep rm s = none → s.pc < rm.instructions.length) :
+    False := by
+  have hoob : rm.instructions[rm.instructions.length]? = none := by simp
+  have hstep : rmStep rm ⟨rm.instructions.length, fun _ => 0⟩ = none := by
+    show (match rm.instructions[rm.instructions.length]? with
+      | none => none
+      | some RMInstruction.halt => none
+      | some (RMInstruction.inc r) => _
+      | some (RMInstruction.decBranch r target) => _) = none
+    rw [hoob]
+  have hlt := hWfPC ⟨rm.instructions.length, fun _ => 0⟩ hstep
+  simp at hlt
+
+assert_no_sorry hWfPC_unsatisfiable
+assert_pure_kernel hWfPC_unsatisfiable
+
 /-- Multi-step simulation: if RM runs for `fuel` steps and halts,
 the compiled BF program simulates all steps and then halts.
 
@@ -4277,10 +4309,24 @@ for each step and `haltSimulation_of_halt` for the final halt.
 **Note:** The compiler stores new PC in cell 4 (`next_pc`) rather than
 cell 1 (`pc`), ensuring exactly one dispatch block fires per loop
 iteration. This makes the "one RM step = one BF loop iteration"
-decomposition correct. The `hWfPC` hypothesis excludes the invalid-PC
-case (where `haltSimulation` was false). For well-formed RM programs
-that only halt via explicit `halt` instructions, this condition is
-always satisfied. -/
+decomposition correct.
+
+**RESTATED 2026-09-08 (audit unit S5).** The binder used to read
+`hWfPC : ∀ s, rmStep rm s = none → s.pc < rm.instructions.length`, and the
+paragraph here said "for well-formed RM programs … this condition is always
+satisfied". It is satisfied by NO register machine: take
+`s := ⟨rm.instructions.length, fun _ => 0⟩`; the index is out of range, so
+`rmStep` returns `none` through its invalid-PC branch, and `length < length` is
+false. `hWfPC_unsatisfiable` below records this in the kernel. Every theorem
+carrying that binder — this one and the Turing-completeness headline — was
+therefore VACUOUSLY true.
+
+The replacement `hHaltPC : sₙ.pc < rm.instructions.length` constrains the actual
+final state named by `hrun`, so it is satisfiable, and it is exactly what the
+proof needs: in the halting branch `hrun` gives `s₀ = sₙ`. Note that the audit
+report's own summary row proposed `pc = length` instead; that is refuted as a
+repair, because `haltSimulation_of_halt` requires `pc < length` and the base
+case would become unprovable. The proof body is otherwise unchanged. -/
 theorem multiStepSimulation
     (rm : RegisterMachine)
     (s₀ : RMState rm.numRegisters)
@@ -4291,8 +4337,7 @@ theorem multiStepSimulation
     (hWfInc : ∀ (idx : Nat) (r : Nat),
       rm.instructions[idx]? = some (RMInstruction.inc r) →
       r < rm.numRegisters)
-    (hWfPC : ∀ (s : RMState rm.numRegisters),
-      rmStep rm s = none → s.pc < rm.instructions.length)
+    (hHaltPC : sₙ.pc < rm.instructions.length)
     (hWfDec : ∀ (idx : Nat) (r target : Nat),
       rm.instructions[idx]? = some (RMInstruction.decBranch r target) →
       r < rm.numRegisters)
@@ -4319,7 +4364,9 @@ theorem multiStepSimulation
         simp only [BFState.current, mkBFState, beq_self_eq_true, ↓reduceIte]
         decide
       -- Extract valid PC and halt instruction from well-formedness
-      have hpc := hWfPC s₀ hstep
+      -- `hrun : s₀ = sₙ` in this branch (the machine halted immediately),
+      -- so the final-state bound IS the current-state bound.
+      have hpc : s₀.pc < rm.instructions.length := by rw [hrun]; exact hHaltPC
       have hhalt_instr := rmStep_none_of_valid_pc rm s₀ hstep hpc hWfDec
       obtain ⟨nHalt, bfF, hHalt⟩ := haltSimulation_of_halt rm s₀ hpc hhalt_instr hSmall
       -- The loop_nonzero step produces body ++ [loop body] ++ []
@@ -4389,8 +4436,7 @@ theorem brainfuck_simulates_register_machine_from_zero
     (hWfInc : ∀ (idx : Nat) (r : Nat),
       rm.instructions[idx]? = some (RMInstruction.inc r) →
       r < rm.numRegisters)
-    (hWfPC : ∀ (s : RMState rm.numRegisters),
-      rmStep rm s = none → s.pc < rm.instructions.length)
+    (hHaltPC : sₙ.pc < rm.instructions.length)
     (hWfDec : ∀ (idx : Nat) (r target : Nat),
       rm.instructions[idx]? = some (RMInstruction.decBranch r target) →
       r < rm.numRegisters)
@@ -4409,7 +4455,7 @@ theorem brainfuck_simulates_register_machine_from_zero
   -- Apply multiStepSimulation for the main loop
   obtain ⟨nLoop, bfF, hLoop⟩ :=
     multiStepSimulation rm (rmInitialState rm.numRegisters) fuel sₙ hrun hSmall
-      hWfInc hWfPC hWfDec hTraceSmall
+      hWfInc hHaltPC hWfDec hTraceSmall
   refine ⟨1 + nLoop, bfF, ?_⟩
   exact bfMultiStep_trans
     (BFMultiStep.step 0 _ _ _ hincStep (BFMultiStep.refl _))
