@@ -11125,9 +11125,9 @@
       "blocks": [
         "prediction_equiv"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-19T15:20:17.386829",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-09-08T20:59:08.373686",
+      "last_attempt_notes": "[partial] decomposition:refute-then-restate: RESTATED s903. The pre-2026-09-08 statement was FALSE (bisectLimit_is_eigenvalue_hypothesis_yields_false, pure kernel, countermodel !![-1,0,-2; 0,-2,0; -2,0,1] where the bisection at index 1 converges to -1 and the spectrum is {-2, +-sqrt5}). Now carries IsUnreducedTridiagonal, which the countermodel provably fails and pathTridiag3 provably satisfies. NOT inherited debt: this record starts here. To prove: (i) the Sturm count for unreduced tridiagonal matrices, ~600-900 LOC in-house (Mathlib has no Sturm sequence and no Matrix.inertia); (ii) a Gershgorin bracket lemma, ~60 LOC over Mathlib's eigenvalue_mem_ball; (iii) the bisection invariant and its Archimedean limit, ~150-250 LOC, template already in the refutation lemmas above it.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -11138,7 +11138,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "attempt_history": [
+        {
+          "session": 903,
+          "strategy": "decomposition:refute-then-restate",
+          "result": "partial",
+          "reason": "RESTATED s903. The pre-2026-09-08 statement was FALSE (bisectLimit_is_eigenvalue_hypothesis_yields_false, pure kernel, countermodel !![-1,0,-2; 0,-2,0; -2,0,1] where the bisection at index 1 converges to -1 and the spectrum is {-2, +-sqrt5}). Now carries IsUnreducedTridiagonal, which the countermodel provably fails and pathTridiag3 provably satisfies. NOT inherited debt: this record starts here. To prove: (i) the Sturm count for unreduced tridiagonal matrices, ~600-900 LOC in-house (Mathlib has no Sturm sequence and no Matrix.inertia); (ii) a Gershgorin bracket lemma, ~60 LOC over Mathlib's eigenvalue_mem_ball; (iii) the bisection invariant and its Archimedean limit, ~150-250 LOC, template already in the refutation lemmas above it.",
+          "timestamp": "2026-09-08T20:59:08.373686"
+        }
+      ],
+      "last_attempt_session": 903
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
@@ -11160,9 +11170,9 @@
       "blocks": [
         "prediction_equiv"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-19T15:20:17.450413",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-09-08T20:59:08.467967",
+      "last_attempt_notes": "[partial] decomposition:refute-then-restate: RESTATED s903, same treatment as bisectLimit_is_eigenvalue and strictly stronger (implies it). The refutation here was sharper: the axiom's own three hypotheses hsorted/hspec/hcount are ALL satisfiable at the countermodel by the TRUE sorted spectrum ![-sqrt5,-2,sqrt5], and the axiom then forced -2 where the bisection converges to -1. Visible cost of that falsity: computableSpectralGap returned 1 on that matrix while the true gap is sqrt5-2. hcount forces the eigenvalues distinct, which is consistent with unreduced tridiagonality rather than in tension with it. NOT inherited debt: this record starts here. Same three prerequisites as its sibling.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -11173,7 +11183,17 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "attempt_history": [
+        {
+          "session": 903,
+          "strategy": "decomposition:refute-then-restate",
+          "result": "partial",
+          "reason": "RESTATED s903, same treatment as bisectLimit_is_eigenvalue and strictly stronger (implies it). The refutation here was sharper: the axiom's own three hypotheses hsorted/hspec/hcount are ALL satisfiable at the countermodel by the TRUE sorted spectrum ![-sqrt5,-2,sqrt5], and the axiom then forced -2 where the bisection converges to -1. Visible cost of that falsity: computableSpectralGap returned 1 on that matrix while the true gap is sqrt5-2. hcount forces the eigenvalues distinct, which is consistent with unreduced tridiagonality rather than in tension with it. NOT inherited debt: this record starts here. Same three prerequisites as its sibling.",
+          "timestamp": "2026-09-08T20:59:08.467967"
+        }
+      ],
+      "last_attempt_session": 903
     },
     {
       "attempt_history": [
