@@ -1067,12 +1067,26 @@ def mathlibDebtItems : List String :=
       -- Sibling `su_n_simply_connected_axiom` is level 3 (established
       -- literature, ~2-3 k LOC) and stays out of this list.
     "countEigsBelow_eq_spectrum_count",
-    "bisectLimit_is_eigenvalue_axiom",
-    "bisectNth_converges_to_ith_axiom",
       -- Foundations/ComputableAnalysis/FiniteDimSpectral.lean. Outside
       -- Layers 1-15 (computable spectral bisection is not on the YM road)
-      -- but squarely provable in-house: ~400-600 LOC for the eigenvalue
-      -- count and ~100-150 each for the bisection limit/convergence pair.
+      -- but squarely provable in-house under its 2026-08-06 `hminors` guard
+      -- (Jacobi's theorem): ~400-600 LOC. NOTE (audit S3, 2026-09-08): it has
+      -- ZERO carriers today -- the two axioms that used to "follow from" it
+      -- were independent axioms, and they are now gone.
+      --
+      -- REMOVED 2026-09-08: "bisectLimit_is_eigenvalue_axiom" and
+      -- "bisectNth_converges_to_ith_axiom". They were never build-queue debt:
+      -- each is KERNEL-REFUTED (`False` from each alone; audit unit S3,
+      -- countermodel `!![-1,0,-2; 0,-2,0; -2,0,1]`) and both were deleted, the
+      -- refutations kept in hypothesis form and registered in
+      -- `.refuted-axioms.json` -> `retired`. A refuted axiom is a false
+      -- statement, not work we are queued to build; listing one here reads as
+      -- "planned" and hides a soundness defect -- the same class
+      -- `prop-2026-08-12-012` was filed against. What IS queued is the
+      -- mathematics the two restated wrappers now need: the Sturm count for
+      -- unreduced tridiagonal matrices (~600-900 LOC) plus the bisection
+      -- invariant (~150-250 LOC), tracked as open sorrys in
+      -- FiniteDimSpectral.lean rather than as axioms.
     "relu_discriminatory_axiom",
       -- Foundations/ComputableAnalysis/CybenkoLemma1.lean. ReLU is
       -- discriminatory in Cybenko's sense. ~150 LOC.

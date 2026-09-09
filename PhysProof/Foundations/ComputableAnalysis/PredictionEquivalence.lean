@@ -215,7 +215,9 @@ theorem physical_predictions_are_computable
   -- DIFFICULTY: Trivial once `computableSpectralGap` is a real ComputableReal
   --   (which it is — the def body uses `computableEigenvalues` which is
   --   a non-sorry'd def, even though its *agreement* with Mathlib eigenvalues
-  --   is sorry'd in `bisectNth_converges_to_ith`). The error bound itself
+  --   is sorry'd in `bisectNth_converges_to_ith` — restated 2026-09-08 under
+  --   `IsUnreducedTridiagonal` after the axiom beneath it was kernel-refuted
+  --   and deleted; see that theorem's docstring). The error bound itself
   --   is `ComputableReal.error_bound`, which is sorry-free.
   -- STATEMENT PROVED: session 205
 
@@ -311,10 +313,15 @@ theorem bekenstein_limits_prediction_precision
 -- `gapDetector_agrees` false-statement audit, session 203).
 --
 -- Honest upgrade path: once `toFiniteSpectrum` is redesigned to use
--- `H.computableEigenvalues` (blocked on bisectNth_converges_to_ith →
--- Sylvester's law), this theorem's third conjunct should state
+-- `H.computableEigenvalues` (blocked on bisectNth_converges_to_ith → an
+-- in-house Sturm count; the pre-2026-09-08 axiom form of that theorem was
+-- FALSE, see `bisectNth_converges_to_ith_hypothesis_yields_false`, so this is
+-- an open construction rather than a deferred one), this theorem's third
+-- conjunct should state
 -- `spec[i] = (H.computableEigenvalues hn i).approx k * scale`.floor.toNat
--- for a chosen precision k. Since the Sylvester step is Mathlib-blocked,
+-- for a chosen precision k. The Sturm step is an in-house build item
+-- (FiniteDimSpectral.lean, ~600-900 LOC for the unreduced-tridiagonal
+-- count plus ~150-250 for the bisection invariant), not a Mathlib wait,
 -- we close the *structural* bridge here and leave the *eigenvalue-agreement*
 -- bridge for the Mathlib frontier.
 theorem computable_physics_complete_bridge

@@ -733,42 +733,32 @@ assert_axiom_carriers_confined
   PhysProof.grand_unified_proof_su5_unconditional
 
 -- ============================================================
--- Carrier confinement: the two bisection axioms (session 803)
+-- Carrier confinement: the two bisection axioms — RETIRED (session 903)
 -- ============================================================
--- Neither is known false. What IS established (s802,
--- `no_eigenvalue_labelling_matches_countEigsBelow`) is that the reason both
--- docstrings gave — "follows from `countEigsBelow_eq_spectrum_count`" — is not
--- available: that parent was hypothesis-guarded on 2026-08-06 with `hminors`,
--- neither corollary carries it, and `countEigsBelow` is provably not a count of
--- eigenvalues `<= t` under ANY labelling. So each is an assertion the repository
--- currently has no argument for.
+-- s803 pinned `bisectLimit_is_eigenvalue_axiom` and
+-- `bisectNth_converges_to_ith_axiom` at two carriers each (the axiom and its
+-- own wrapper) and wrote "Neither is known false ... the truth question stays
+-- open". It is no longer open. Each is KERNEL-REFUTED on its own — `False`
+-- from each axiom alone, with no other project axiom in either closure — at
+-- the file's own s802 countermodel `!![-1,0,-2; 0,-2,0; -2,0,1]`, where the
+-- bisection at index 1 converges to `-1` and `-1` is not an eigenvalue.
+-- Found by the 2026-09-05 papers+source audit (unit S3), reproduced twice.
 --
--- Both are `private`, so they need the string-addressed form. Measured s803:
--- exactly ONE carrier each, their own wrapper theorem. That is the good news —
--- if either turns out false, the repair is one declaration wide. The gate keeps
--- it that way while the truth question stays open.
+-- Both axioms were DELETED. The refutations survive the deletion because they
+-- are stated in hypothesis form —
+-- `bisectLimit_is_eigenvalue_hypothesis_yields_false` and
+-- `bisectNth_converges_to_ith_hypothesis_yields_false`
+-- (FiniteDimSpectral.lean, both `assert_pure_kernel`). The two public wrappers
+-- kept their names and their conclusions and gained the classical Sturm
+-- hypothesis `IsUnreducedTridiagonal`, which the countermodel provably fails
+-- and a witness provably satisfies; both now carry honest sorrys.
 --
--- CORRECTED later in s803: that measurement was taken with a filter that
--- bucketed every `private` declaration as compiler-generated, so it could not
--- see these two axioms at all — including as carriers of themselves.
--- Re-measured after the repair in PhysProof/Util/AxiomCarriers.lean: TWO
--- carriers each, the second being the axiom itself. The substantive claim
--- survives unchanged (one wrapper apiece, so a repair is still one declaration
--- wide); what was wrong was a number read off a blind instrument, hours after
--- that instrument was cited as the reason to trust the number.
---
--- The pattern form fails on a pattern matching NO axiom, so retiring or
--- renaming either target breaks the build here rather than turning these lines
--- silently vacuous.
-assert_axiom_carriers_confined_matching
-  "PhysProof.bisectLimit_is_eigenvalue_axiom" to
-  PhysProof.bisectLimit_is_eigenvalue
-  PhysProof.bisectLimit_is_eigenvalue_axiom
-
-assert_axiom_carriers_confined_matching
-  "PhysProof.bisectNth_converges_to_ith_axiom" to
-  PhysProof.bisectNth_converges_to_ith
-  PhysProof.bisectNth_converges_to_ith_axiom
+-- The two `assert_axiom_carriers_confined_matching` blocks that stood here are
+-- REMOVED rather than edited. With the axioms gone their patterns match no
+-- axiom, and the matching form throws STALE PATTERN on that rather than going
+-- silently vacuous — which is exactly what the s803 comment predicted would
+-- happen if either target were retired. It did. Registry:
+-- `.refuted-axioms.json` -> `retired`.
 
 -- ============================================================
 -- Carrier confinement: the Nelson analytic-vector axiom (session 808)

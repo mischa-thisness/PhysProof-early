@@ -1,21 +1,21 @@
 {
-  "generated": "2026-09-07T19:51:22.223864",
+  "generated": "2026-09-08T20:37:13.845385",
   "stats": {
-    "total": 10,
-    "open": 9,
+    "total": 12,
+    "open": 11,
     "orphaned": 1,
-    "total_sorry_tokens": 10,
-    "done": 647,
-    "done_historical": 819,
+    "total_sorry_tokens": 12,
+    "done": 645,
+    "done_historical": 817,
     "provenance_census": {
-      "present": 677,
+      "present": 675,
       "axiomatized": 4,
       "vanished": 118,
       "missing": 23,
       "unverifiable": 0
     },
     "vacuous": 3,
-    "ready": 9,
+    "ready": 11,
     "blocked": 0,
     "stuck": 0,
     "permanent": 29,
@@ -64,10 +64,10 @@
         "done_tokens": 77
       },
       "7": {
-        "open": 0,
-        "done": 35,
-        "open_tokens": 0,
-        "done_tokens": 35
+        "open": 2,
+        "done": 33,
+        "open_tokens": 2,
+        "done_tokens": 33
       },
       "8": {
         "open": 0,
@@ -94,7 +94,7 @@
         "done_tokens": 4
       }
     },
-    "done_scanner_raw": 674,
+    "done_scanner_raw": 672,
     "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
@@ -11107,14 +11107,14 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 814,
+      "line": 1131,
       "name": "theorem bisectLimit_is_eigenvalue",
       "kind": "theorem",
       "decl_name": "bisectLimit_is_eigenvalue",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
-      "sorry_count": 0,
-      "description": "The bisection limit is an eigenvalue of the real matrix: there exists an eigenvector v with A *\u1d65 v = \u03bb \u2022 v where \u03bb is the bisection limit. This follows from the fact that bisection narrows an interval",
+      "sorry_count": 1,
+      "description": "",
       "strategy": "",
       "reference": "",
       "estimated_lines": 0,
@@ -11138,19 +11138,18 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "axiom_discharged",
-      "provenance": "present"
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 855,
+      "line": 1152,
       "name": "theorem bisectNth_converges_to_ith",
       "kind": "theorem",
       "decl_name": "bisectNth_converges_to_ith",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
-      "sorry_count": 0,
-      "description": "The bisection sequence for the i-th eigenvalue converges to the i-th smallest eigenvalue. The key property is that countEigsBelow correctly counts eigenvalues (via leading principal minor sign changes",
+      "sorry_count": 1,
+      "description": "",
       "strategy": "",
       "reference": "",
       "estimated_lines": 0,
@@ -11174,8 +11173,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "axiom_discharged",
-      "provenance": "present"
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -11209,7 +11207,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] definition filled as eigs[1] - eigs[0] via ComputableReal.sub. Structurally correct, inherits from computableEigenvalues.",
-      "line": 923,
+      "line": 1222,
       "missing_typeclasses": [],
       "name": "def RatHermitian.computableSpectralGap",
       "reference": "",
@@ -11225,7 +11223,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1047,
+      "line": 1346,
       "name": "theorem truncation_eigenvalue_upper_bound",
       "kind": "theorem",
       "decl_name": "truncation_eigenvalue_upper_bound",
@@ -11264,7 +11262,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1096,
+      "line": 1395,
       "name": "theorem truncation_eigenvalue_upper_bound_unconditional",
       "kind": "theorem",
       "decl_name": "truncation_eigenvalue_upper_bound_unconditional",
@@ -29406,7 +29404,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] all proved (weak form via L=1 instantiation)",
-      "line": 155,
+      "line": 215,
       "missing_typeclasses": [],
       "name": "theorem thermodynamic_limit_exists",
       "reference": "Glimm & Jaffe, Quantum Physics, Thm 18.1.1",
@@ -29454,7 +29452,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] (from journal)",
-      "line": 183,
+      "line": 243,
       "missing_typeclasses": [],
       "name": "theorem thermodynamic_limit_preserves_OS",
       "reference": "Glimm & Jaffe, Quantum Physics, Thm 18.2.2",
@@ -29502,7 +29500,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] (from journal)",
-      "line": 205,
+      "line": 265,
       "missing_typeclasses": [],
       "name": "theorem thermodynamic_limit_preserves_gap",
       "reference": "Glimm & Jaffe, Quantum Physics, Thm 18.2.3",
@@ -29550,7 +29548,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 141] [success] 29 lines. Telescoping via dist_le_Ico_sum_dist + geometric partial sum bound via geom_sum_Ico_le_of_lt_one. Key: exp(-mk) = exp(-m)^k via exp_nsmul factoring.",
-      "line": 279,
+      "line": 339,
       "missing_typeclasses": [],
       "name": "theorem geometric_cauchy_bound",
       "reference": "Standard analysis, see e.g. Rudin, Principles, Ch. 3",
@@ -29598,7 +29596,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] (from journal)",
-      "line": 340,
+      "line": 400,
       "missing_typeclasses": [],
       "name": "theorem schwinger_cauchy",
       "reference": "Standard real analysis",
@@ -29646,7 +29644,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] (from journal)",
-      "line": 436,
+      "line": 496,
       "missing_typeclasses": [],
       "name": "theorem schwinger_limit_tendsto",
       "reference": "Standard real analysis",
@@ -29662,7 +29660,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 500,
+      "line": 560,
       "name": "def thermodynamic_limit_full",
       "kind": "def",
       "decl_name": "thermodynamic_limit_full",
@@ -29699,7 +29697,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 1434,
+      "line": 1494,
       "name": "theorem thermodynamic_limit_exists_unconditional",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_exists_unconditional",
@@ -29747,7 +29745,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 1458,
+      "line": 1518,
       "name": "theorem thermodynamic_limit_preserves_OS_unconditional",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_preserves_OS_unconditional",
@@ -29795,7 +29793,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 1482,
+      "line": 1542,
       "name": "theorem thermodynamic_limit_preserves_gap_unconditional",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_preserves_gap_unconditional",
@@ -44160,9 +44158,9 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 3,
-      "status": "done",
-      "sorry_count": 0
+      "axiom_count": 1,
+      "status": "ready",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",

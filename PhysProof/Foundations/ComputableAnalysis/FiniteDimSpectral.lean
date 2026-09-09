@@ -737,18 +737,20 @@ theorem countEigsBelow_not_monotone :
 
 /-- **No assignment of eigenvalues reproduces `countEigsBelow`.**
 
-The strongest honest form of the finding, and the one that bites the two axioms
-below: there is no function `e : Fin 3 → ℝ` — the true spectrum, a mislabelled
+The strongest honest form of the finding, and the one that bit the two axioms
+that used to stand below (deleted 2026-09-08, see the banner): there is no
+function `e : Fin 3 → ℝ` — the true spectrum, a mislabelled
 spectrum, any list of three reals at all — whose counting function agrees with
 `countEigsBelow` on this matrix at every rational threshold. The proof uses only
 that `{i | e i ≤ t}` grows with `t`, so it does not depend on which reals `e`
 names, nor on any spectral theory.
 
-Consequently the sentence "this follows from `countEigsBelow_eq_spectrum_count`"
-in the docstrings of `bisectLimit_is_eigenvalue_axiom` and
-`bisectNth_converges_to_ith_axiom` is not available as written: since the
-2026-08-06 repair that parent holds only under `hminors`, and at the threshold
-this matrix's bisection can reach, `hminors` fails. -/
+Consequently the sentence "this follows from `countEigsBelow_eq_spectrum_count`",
+which both deleted axioms' docstrings carried, was not available as written:
+since the 2026-08-06 repair that parent holds only under `hminors`, and at the
+threshold this matrix's bisection can reach, `hminors` fails. s802 stopped
+there, at "the stated reason is gone"; s903 went the rest of the way and
+refuted the statements themselves. -/
 theorem no_eigenvalue_labelling_matches_countEigsBelow :
     ¬ ∃ e : Fin 3 → ℝ, ∀ t : ℚ,
       countEigsBelow sturmCounterexampleMatrix t
@@ -774,96 +776,389 @@ assert_pure_kernel countEigsBelow_not_monotone
 assert_pure_kernel countEigsBelow_sturm_neg_one
 assert_pure_kernel countEigsBelow_sturm_below
 
-/-- **Mathlib debt axiom (session 236, Gap 5):** As bisection refines, the
-    limit of `bisectNth` is an eigenvalue of `H.toRealMatrix`.
+/-! ### ⚠ Both bisection axioms were KERNEL-REFUTED and deleted (session 903)
 
-    **⚠ THE STATED REASON IS NO LONGER AVAILABLE (s802).** This docstring used
-    to continue: "This follows from `countEigsBelow_eq_spectrum_count`
-    (Sylvester) together with the observation that each bisection interval
-    contains an eigenvalue (when `i < n`) … The formal derivation requires
-    ~80-120 lines of bisection convergence analysis." Two things have changed
-    under that sentence:
+`bisectLimit_is_eigenvalue_axiom` and `bisectNth_converges_to_ith_axiom` stood
+here from session 236 to 2026-09-08. The s802 note above said the *stated
+reason* for each was gone but that "what this axiom asserts may still be true …
+kernel-refuting it needs `computableEigenvalues` evaluated to its limit at
+`sturmCounterexampleMatrix`". The 2026-09-05 audit (unit S3) performed that
+evaluation. Each axiom is FALSE **on its own** — `False` derives from each
+alone, with no other project axiom in either closure.
 
-    * `countEigsBelow_eq_spectrum_count` was repaired on 2026-08-06 and now
-      holds only under `hminors` (no leading principal minor of `H - t•1`
-      vanishes). This axiom carries no such hypothesis, so it cannot be a
-      corollary of the repaired parent as stated.
-    * `no_eigenvalue_labelling_matches_countEigsBelow` (above, pure kernel)
-      shows `countEigsBelow` is not a count of eigenvalues `≤ t` under *any*
-      labelling — and the failure is at `t = -1` for a matrix with two
-      vanishing minors there, which is precisely a threshold a bisection can
-      land on. The lost `hminors` is not a technicality; it is the whole
-      correctness argument.
+The refutations below are stated in **hypothesis form**, taking each axiom's
+statement as an argument, so they survive the axioms' deletion and are checkable
+without them. Both are `assert_pure_kernel`. The two public wrappers keep their
+names and their conclusions and now carry the classical Sturm hypothesis; they
+follow the refutation section. -/
 
-    What this axiom asserts may still be true — a bisection could reach an
-    eigenvalue despite miscounting on the way — but nothing in the repository
-    currently argues for it, and the argument it names has been refuted at the
-    relevant configuration. Treated as an open lead, not a result:
-    kernel-refuting or repairing it needs `computableEigenvalues` evaluated to
-    its limit at `sturmCounterexampleMatrix`. -/
-private axiom bisectLimit_is_eigenvalue_axiom
-    {n : ℕ} (H : RatHermitian n) (hn : 0 < n) (i : Fin n) :
-    (H.computableEigenvalues hn i).toReal ∈
-      spectrum ℝ (H.toRealMatrix)
+/-- The countermodel matrix as a `RatHermitian`. -/
+private def sturmHermitian : RatHermitian 3 := ⟨sturmCounterexampleMatrix, by decide⟩
 
-/-- The bisection limit is an eigenvalue of the real matrix: there exists an
-    eigenvector v with A *ᵥ v = λ • v where λ is the bisection limit.
-    This follows from the fact that bisection narrows an interval that always
-    contains at least one eigenvalue (by the eigenvalue counting property of
-    leading principal minors / Sylvester's law of inertia). -/
+/-- The leading-minor sequence of the countermodel at an ARBITRARY threshold. -/
+private lemma leadingMinorSeq_sturm_general (t : ℚ) :
+    leadingMinorSeq (sturmCounterexampleMatrix - t • 1) =
+      ![1, -1 - t, (1 + t) * (2 + t), -(2 + t) * (t ^ 2 - 5)] := by
+  funext k
+  rcases k with ⟨kv, hkv⟩
+  interval_cases kv
+  · simp [leadingMinorSeq]
+  · rw [leadingMinorSeq, dif_neg (by simp)]
+    rw [Matrix.det_fin_one]
+    simp [sturmCounterexampleMatrix, Matrix.submatrix, Fin.castLE]
+  · rw [leadingMinorSeq, dif_neg (by simp)]
+    rw [Matrix.det_fin_two]
+    simp [sturmCounterexampleMatrix, Matrix.submatrix, Fin.castLE]
+    ring
+  · rw [leadingMinorSeq, dif_neg (by simp)]
+    rw [Matrix.det_fin_three]
+    simp [sturmCounterexampleMatrix, Matrix.submatrix, Fin.castLE]
+    ring
+
+-- (`countEigsBelow_sturm_neg_one` already exists at :712 — reused, not re-added.)
+
+private lemma countEigsBelow_sturm_zero :
+    countEigsBelow sturmCounterexampleMatrix 0 = 2 := by
+  unfold countEigsBelow; rw [leadingMinorSeq_sturm_general]; unfold signChanges
+  rw [show (List.finRange 3) = [0, 1, 2] from rfl]
+  simp
+
+private lemma countEigsBelow_sturm_neg_two :
+    countEigsBelow sturmCounterexampleMatrix (-2) = 0 := by
+  unfold countEigsBelow; rw [leadingMinorSeq_sturm_general]; unfold signChanges
+  rw [show (List.finRange 3) = [0, 1, 2] from rfl]
+  simp
+
+private lemma countEigsBelow_sturm_open (t : ℚ) (h1 : -1 < t) (h2 : t < 0) :
+    countEigsBelow sturmCounterexampleMatrix t = 2 := by
+  unfold countEigsBelow; rw [leadingMinorSeq_sturm_general]; unfold signChanges
+  rw [show (List.finRange 3) = [0, 1, 2] from rfl]
+  have hp1 : 0 < (1 + t) * (2 + t) := mul_pos (by linarith) (by linarith)
+  have hp2 : 0 < (-t + -2) * (t ^ 2 - 5) := mul_pos_of_neg_of_neg (by linarith) (by nlinarith)
+  have hp2' : 0 < -(2 + t) * (t ^ 2 - 5) := mul_pos_of_neg_of_neg (by linarith) (by nlinarith)
+  have hP : 0 < (1 + t) * (2 + t) * ((-t + -2) * (t ^ 2 - 5)) := mul_pos hp1 hp2
+  have hb : (-1 - t) * ((1 + t) * (2 + t)) < 0 := mul_neg_of_neg_of_pos (by linarith) hp1
+  have hb0 : (1 + t) * (2 + t) ≠ 0 := ne_of_gt hp1
+  simp [List.countP_cons, hb0, hb]
+  split_ifs <;> first | omega | (exfalso; linarith)
+
+private lemma bisectInterval_sturm_tail (s : ℕ) : ∀ hi : ℚ, -1 < hi → hi ≤ 0 →
+    bisectInterval sturmCounterexampleMatrix 1 (-1) hi s = (-1, -1 + (hi + 1) / 2 ^ s) := by
+  induction s with
+  | zero => intro hi _ _; simp [bisectInterval]
+  | succ s ih =>
+    intro hi h1 h2
+    simp only [bisectInterval]
+    have hmid1 : -1 < (-1 + hi) / 2 := by linarith
+    have hmid2 : (-1 + hi) / 2 < 0 := by linarith
+    rw [countEigsBelow_sturm_open _ hmid1 hmid2]
+    simp only [show ¬ (2 ≤ 1) from by omega, if_false]
+    rw [ih _ hmid1 hmid2.le]
+    congr 1
+    rw [pow_succ]; field_simp; ring
+
+private lemma bisectInterval_sturm_head (s : ℕ) :
+    bisectInterval sturmCounterexampleMatrix 1 (-4) 4 (s + 3) = (-1, -1 + 1 / 2 ^ s) := by
+  simp only [bisectInterval]
+  rw [show ((-4 : ℚ) + 4) / 2 = 0 from by norm_num, countEigsBelow_sturm_zero]
+  simp only [show ¬ (2 ≤ 1) from by omega, if_false]
+  rw [show ((-4 : ℚ) + 0) / 2 = -2 from by norm_num, countEigsBelow_sturm_neg_two]
+  simp only [show (0 ≤ 1) from by omega, if_true]
+  rw [show ((-2 : ℚ) + 0) / 2 = -1 from by norm_num, countEigsBelow_sturm_neg_one]
+  simp only [le_refl, if_true]
+  rw [bisectInterval_sturm_tail s 0 (by norm_num) le_rfl]
+  norm_num
+
+private lemma eigLowerBound_sturm : eigLowerBound sturmCounterexampleMatrix (by omega) = -4 := by
+  decide +kernel
+
+private lemma eigUpperBound_sturm : eigUpperBound sturmCounterexampleMatrix (by omega) = 4 := by
+  decide +kernel
+
+private lemma eigApprox_sturm_one (k : ℕ) :
+    |eigApprox sturmHermitian (by omega) ⟨1, by omega⟩ k - (-1)| ≤ 1 / (2 * ((k : ℚ) + 1)) := by
+  unfold eigApprox
+  simp only
+  change |bisectNth sturmCounterexampleMatrix 1
+      (eigLowerBound sturmCounterexampleMatrix _) (eigUpperBound sturmCounterexampleMatrix _)
+      (bisectStepsNeeded (eigUpperBound sturmCounterexampleMatrix _
+        - eigLowerBound sturmCounterexampleMatrix _) k) - (-1)| ≤ _
+  rw [eigLowerBound_sturm, eigUpperBound_sturm]
+  have hprec := bisectStepsNeeded_precision (4 - (-4)) (by norm_num) k
+  generalize hst : bisectStepsNeeded (4 - (-4)) k = st at hprec ⊢
+  have hst3 : 3 ≤ st := by
+    by_contra hlt
+    push Not at hlt
+    have h2 : (2 : ℚ) ^ st ≤ 4 := by
+      interval_cases st <;> norm_num
+    have hk : (1 : ℚ) / (2 * ((k : ℚ) + 1)) ≤ 1 / 2 := by
+      rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+      have : (0 : ℚ) ≤ k := by positivity
+      nlinarith
+    have hpos : (0 : ℚ) < 2 ^ st := by positivity
+    have : (4 - (-4) : ℚ) / 2 ^ st ≥ 2 := by
+      rw [ge_iff_le, le_div_iff₀ hpos]; linarith
+    linarith
+  obtain ⟨s, rfl⟩ : ∃ s, st = s + 3 := ⟨st - 3, by omega⟩
+  rw [bisectNth_eq_midpoint, bisectInterval_sturm_head s]
+  simp only
+  have hpow : (0 : ℚ) < 2 ^ s := by positivity
+  have hprec' : (8 : ℚ) / 2 ^ (s + 3) ≤ 1 / (2 * ((k : ℚ) + 1)) := by
+    have : (4 - (-4) : ℚ) = 8 := by norm_num
+    rw [this] at hprec; exact hprec
+  have heq : (-1 + (-1 + 1 / 2 ^ s)) / 2 - (-1 : ℚ) = 8 / 2 ^ (s + 3) / 2 := by
+    rw [pow_add]; field_simp; ring
+  rw [heq, abs_of_nonneg (by positivity)]
+  have h8 : (0 : ℚ) ≤ 8 / 2 ^ (s + 3) := by positivity
+  linarith
+
+/-- **The bisection limit at index 1 is exactly `-1`.** -/
+private lemma computableEigenvalues_sturm_one :
+    (sturmHermitian.computableEigenvalues (by omega) ⟨1, by omega⟩).toReal = -1 := by
+  set x := sturmHermitian.computableEigenvalues (by omega) ⟨1, by omega⟩ with hx
+  have hb : ∀ k : ℕ, |x.toReal - (-1)| ≤ 3 / (2 * ((k : ℝ) + 1)) := by
+    intro k
+    have h1 := x.error_bound k
+    have h2 : |(x.approx k : ℝ) - (-1)| ≤ 1 / (2 * ((k : ℝ) + 1)) := by
+      have := eigApprox_sturm_one k
+      have hcast : ((|eigApprox sturmHermitian (by omega) ⟨1, by omega⟩ k - (-1)| : ℚ) : ℝ)
+          ≤ ((1 / (2 * ((k : ℚ) + 1)) : ℚ) : ℝ) := by exact_mod_cast this
+      push_cast at hcast
+      exact hcast
+    calc |x.toReal - (-1)| = |(x.toReal - (x.approx k : ℝ)) + ((x.approx k : ℝ) - (-1))| := by
+          ring_nf
+      _ ≤ |x.toReal - (x.approx k : ℝ)| + |(x.approx k : ℝ) - (-1)| := abs_add_le _ _
+      _ ≤ 1 / ((k : ℝ) + 1) + 1 / (2 * ((k : ℝ) + 1)) := add_le_add h1 h2
+      _ = 3 / (2 * ((k : ℝ) + 1)) := by field_simp; ring
+  by_contra hne
+  have hpos : 0 < |x.toReal - (-1)| := abs_pos.mpr (sub_ne_zero.mpr hne)
+  obtain ⟨N, hN⟩ := exists_nat_gt (3 / (2 * |x.toReal - (-1)|))
+  have := hb N
+  have hN1 : (0 : ℝ) < (N : ℝ) + 1 := by positivity
+  have : 3 / (2 * ((N : ℝ) + 1)) < |x.toReal - (-1)| := by
+    rw [div_lt_iff₀ (by positivity)]
+    have : 3 / (2 * |x.toReal - (-1)|) < (N : ℝ) + 1 := by linarith
+    rw [div_lt_iff₀ (by positivity)] at this
+    linarith
+  linarith
+
+/-- The real spectrum of the countermodel is the root set of `(l+2)(l²-5)`. -/
+private lemma mem_spectrum_sturm_iff (l : ℝ) :
+    l ∈ spectrum ℝ sturmHermitian.toRealMatrix ↔ (l + 2) * (l ^ 2 - 5) = 0 := by
+  rw [spectrum.mem_iff, Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, not_not]
+  rw [Matrix.algebraMap_eq_diagonal, Matrix.det_fin_three]
+  simp [RatHermitian.toRealMatrix, sturmHermitian, sturmCounterexampleMatrix, Matrix.diagonal]
+  constructor
+  · intro h
+    have h' : (l + 2) * (l ^ 2 - 5) = 0 := by linear_combination h
+    rcases mul_eq_zero.mp h' with h1 | h1
+    · exact Or.inl h1
+    · exact Or.inr h1
+  · intro h
+    have h' : (l + 2) * (l ^ 2 - 5) = 0 := by rcases h with h1 | h1 <;> simp [h1]
+    linear_combination h'
+
+/-- `-1` is NOT an eigenvalue of the countermodel. -/
+private lemma neg_one_notMem_spectrum_sturm :
+    (-1 : ℝ) ∉ spectrum ℝ sturmHermitian.toRealMatrix := by
+  rw [mem_spectrum_sturm_iff]
+  norm_num
+
+/-- The true spectrum of the countermodel, in increasing order. -/
+private noncomputable def sturmSpectrumSorted : Fin 3 → ℝ :=
+  ![-Real.sqrt 5, -2, Real.sqrt 5]
+
+private lemma two_lt_sqrt_five : (2 : ℝ) < Real.sqrt 5 := by
+  rw [show (2 : ℝ) = Real.sqrt 4 by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
+  exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+
+private lemma sturmSpectrumSorted_mem :
+    ∀ j, sturmSpectrumSorted j ∈ spectrum ℝ sturmHermitian.toRealMatrix := by
+  intro j
+  rw [mem_spectrum_sturm_iff]
+  fin_cases j <;> simp [sturmSpectrumSorted]
+
+private lemma sturmSpectrumSorted_monotone : Monotone sturmSpectrumSorted := by
+  have h := two_lt_sqrt_five
+  rw [Fin.monotone_iff_le_succ]
+  intro i
+  fin_cases i <;> simp [sturmSpectrumSorted] <;> linarith
+
+private lemma sturmSpectrumSorted_count :
+    ∀ j : Fin 3, Finset.card
+      (Finset.univ.filter (fun k => sturmSpectrumSorted k ≤ sturmSpectrumSorted j)) = j.val + 1 := by
+  have h := two_lt_sqrt_five
+  have h1 : ¬ (-2 : ℝ) ≤ -Real.sqrt 5 := by push Not; linarith
+  have h2 : ¬ Real.sqrt 5 ≤ -Real.sqrt 5 := by push Not; linarith
+  have h3 : ¬ Real.sqrt 5 ≤ -2 := by push Not; linarith
+  have h4 : -Real.sqrt 5 ≤ -2 := by linarith
+  have h5 : -Real.sqrt 5 ≤ Real.sqrt 5 := by linarith
+  have h6 : (-2 : ℝ) ≤ Real.sqrt 5 := by linarith
+  intro j
+  rw [Finset.card_filter, Fin.sum_univ_three]
+  fin_cases j <;> simp [sturmSpectrumSorted, h1, h2, h3, h4, h5, h6]
+
+/-! ### The two hypothesis-form refutations -/
+
+theorem bisectLimit_is_eigenvalue_hypothesis_yields_false
+    (h : ∀ {n : ℕ} (H : RatHermitian n) (hn : 0 < n) (i : Fin n),
+      (H.computableEigenvalues hn i).toReal ∈ spectrum ℝ (H.toRealMatrix)) :
+    False :=
+  neg_one_notMem_spectrum_sturm
+    (computableEigenvalues_sturm_one ▸ h sturmHermitian (by omega) ⟨1, by omega⟩)
+
+theorem bisectNth_converges_to_ith_hypothesis_yields_false
+    (h : ∀ {n : ℕ} (H : RatHermitian n) (hn : 0 < n) (i : Fin n)
+      (eigenvalues_sorted : Fin n → ℝ),
+      Monotone eigenvalues_sorted →
+      (∀ j, eigenvalues_sorted j ∈ spectrum ℝ (H.toRealMatrix)) →
+      (∀ j, Finset.card
+        (Finset.univ.filter (fun k => eigenvalues_sorted k ≤
+            eigenvalues_sorted j)) = j.val + 1) →
+      (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i) :
+    False := by
+  have hh := h sturmHermitian (by omega) ⟨1, by omega⟩ sturmSpectrumSorted
+    sturmSpectrumSorted_monotone sturmSpectrumSorted_mem sturmSpectrumSorted_count
+  rw [computableEigenvalues_sturm_one] at hh
+  simp [sturmSpectrumSorted] at hh
+
+assert_no_sorry bisectLimit_is_eigenvalue_hypothesis_yields_false
+assert_no_sorry bisectNth_converges_to_ith_hypothesis_yields_false
+assert_pure_kernel bisectLimit_is_eigenvalue_hypothesis_yields_false
+assert_pure_kernel bisectNth_converges_to_ith_hypothesis_yields_false
+assert_pure_kernel computableEigenvalues_sturm_one
+assert_pure_kernel neg_one_notMem_spectrum_sturm
+assert_pure_kernel sturmSpectrumSorted_mem
+assert_pure_kernel sturmSpectrumSorted_count
+
+/-! ### The classical Sturm hypothesis
+
+`signChanges` counts a `(0, nonzero)` pair as one change and a `(0, 0)` pair as
+none.  For a general symmetric matrix that convention is simply wrong at a
+threshold where a leading minor vanishes, which is what
+`no_eigenvalue_labelling_matches_countEigsBelow` (above) and the two
+`*_hypothesis_yields_false` theorems record.  For an **unreduced tridiagonal**
+matrix it is exactly right: the leading minors then satisfy the three-term
+recurrence `p (k+1) = (a k - t) * p k - (b k)^2 * p (k-1)`, so `p k = 0` forces
+`p (k+1) = -(b k)^2 * p (k-1)` — consecutive zeros are impossible and the
+neighbours of a zero always have opposite signs, which is precisely the case in
+which this implementation's convention agrees with the classical
+"a zero inherits the sign of its predecessor" rule.
+
+This is the hypothesis the two theorems below carry, and it is the hypothesis
+the classical algorithm has always carried (Parlett, *The Symmetric Eigenvalue
+Problem* (1998), §8.4; Golub & Van Loan, *Matrix Computations*, §8.4.1). -/
+
+/-- `A` is tridiagonal with no vanishing off-diagonal neighbour entry. -/
+def IsUnreducedTridiagonal {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) : Prop :=
+  (∀ i j : Fin n, i.val + 1 < j.val ∨ j.val + 1 < i.val → A i j = 0) ∧
+  (∀ i : Fin n, ∀ h : i.val + 1 < n, A i ⟨i.val + 1, h⟩ ≠ 0)
+
+instance {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) :
+    Decidable (IsUnreducedTridiagonal A) := by
+  unfold IsUnreducedTridiagonal; infer_instance
+
+/-- **The countermodel fails the hypothesis**, so the restatements below are
+not refuted by it: `A 0 2 = -2 ≠ 0` while `0 + 1 < 2`. -/
+theorem sturmCounterexample_not_unreducedTridiagonal :
+    ¬ IsUnreducedTridiagonal sturmCounterexampleMatrix := by
+  decide
+
+/-- **The hypothesis is not vacuous.**  Without this the restatements would be
+a `sorry` on an unsatisfiable premise, which is the trap the `∀ t` lift of
+`countEigsBelow_eq_spectrum_count`'s `hminors` falls into
+(`hminors_forall_threshold_unsatisfiable`, below). -/
+def pathTridiag3 : Matrix (Fin 3) (Fin 3) ℚ := !![0, 1, 0; 1, 0, 1; 0, 1, 0]
+
+theorem pathTridiag3_isUnreducedTridiagonal :
+    IsUnreducedTridiagonal pathTridiag3 := by
+  decide
+
+/-- **Why the obvious repair is not available.**  The parent
+`countEigsBelow_eq_spectrum_count` was guarded on 2026-08-06 with
+`hminors : ∀ k : Fin (n + 1), k.val ≠ 0 → leadingMinorSeq (H.entries - t • 1) k ≠ 0`
+at a FIXED `t`.  The two theorems below quantify over no `t`, so the only way to
+carry that guard is to demand it at every threshold — and that demand is
+unsatisfiable for every rational Hermitian matrix of positive dimension, because
+the `k = 1` minor is `H 0 0 - t` and vanishes at the rational `t = H 0 0`.
+A `sorry` under it would be a `sorry` under `False`. -/
+theorem hminors_forall_threshold_unsatisfiable
+    {n : ℕ} (hn : 0 < n) (H : RatHermitian n) :
+    ¬ (∀ t : ℚ, ∀ k : Fin (n + 1), k.val ≠ 0 →
+        leadingMinorSeq (H.entries - t • 1) k ≠ 0) := by
+  intro h
+  refine h (H.entries ⟨0, hn⟩ ⟨0, hn⟩) ⟨1, by omega⟩ (by simp) ?_
+  rw [leadingMinorSeq, dif_neg (by simp)]
+  rw [Matrix.det_fin_one]
+  simp [Fin.castLE]
+
+assert_no_sorry sturmCounterexample_not_unreducedTridiagonal
+assert_no_sorry pathTridiag3_isUnreducedTridiagonal
+assert_no_sorry hminors_forall_threshold_unsatisfiable
+assert_pure_kernel sturmCounterexample_not_unreducedTridiagonal
+assert_pure_kernel pathTridiag3_isUnreducedTridiagonal
+assert_pure_kernel hminors_forall_threshold_unsatisfiable
+
+/-- **RESTATED 2026-09-08 (audit unit S3, `prop-2026-09-08-001`).**  The
+2026-04 form of this theorem quantified over every `RatHermitian` and was
+discharged against `bisectLimit_is_eigenvalue_axiom`.  Both are gone: the axiom
+is kernel-refuted (`bisectLimit_is_eigenvalue_hypothesis_yields_false`) and was
+deleted, and the unhypothesised statement is FALSE — at
+`sturmCounterexampleMatrix` the bisection at index 1 converges to `-1`, which is
+not an eigenvalue.
+
+The conclusion is unchanged.  What changed is that the theorem now carries the
+classical hypothesis under which the algorithm it describes is the classical
+algorithm.  `sturmCounterexample_not_unreducedTridiagonal` records that the
+countermodel does not satisfy it; `pathTridiag3_isUnreducedTridiagonal` records
+that something does.
+
+-- NOTE: open. Proving this needs, in order: (i) the Sturm-sequence count
+--   `countEigsBelow A t = (Finset.univ.filter (fun i => eigenvalues i < t)).card`
+--   for unreduced tridiagonal `A` — the three-term recurrence for the leading
+--   minors, consecutive-zero impossibility, and induction on the leading
+--   principal submatrices (~600-900 LOC in-house, charter-style; Mathlib has no
+--   Sturm sequence and no `Matrix.inertia`); (ii) the Gershgorin bracket lemma
+--   `μ ∈ spectrum ℝ H.toRealMatrix → eigLowerBound H.entries hn < μ ∧
+--   μ < eigUpperBound H.entries hn`, which the file does not yet have
+--   (~60 LOC over Mathlib's `eigenvalue_mem_ball`); (iii) the bisection
+--   invariant `count lo ≤ i < count hi` and its Archimedean limit
+--   (~150-250 LOC; the template is in the refutation lemmas above).
+--   A compiler `#eval` smoke sweep supports the statement but does NOT
+--   establish it: `countEigsBelow` is monotone and runs `0 → n` on four
+--   unreduced tridiagonal matrices and non-monotone on the countermodel. -/
 theorem bisectLimit_is_eigenvalue {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
-    (i : Fin n) :
+    (htri : IsUnreducedTridiagonal H.entries) (i : Fin n) :
     (H.computableEigenvalues hn i).toReal ∈
-      spectrum ℝ (H.toRealMatrix) :=
-  -- Discharged via Mathlib-debt axiom (Gap 5, MATHLIB-BLOCKERS-REPORT).
-  bisectLimit_is_eigenvalue_axiom H hn i
+      spectrum ℝ (H.toRealMatrix) := by
+  sorry
 
-/-- **Mathlib debt axiom (session 236, Gap 5):** The bisection sequence
-    for the i-th eigenvalue converges to the i-th-smallest eigenvalue,
-    given a monotone labelling of the spectrum.
+/-- **RESTATED 2026-09-08 (audit unit S3, `prop-2026-09-08-001`).**  Same
+treatment as its sibling above, and the refutation here was sharper: the axiom's
+own three hypotheses (`hsorted`, `hspec`, `hcount`) are all satisfiable at the
+countermodel by the TRUE sorted spectrum `![-√5, -2, √5]`, and the axiom then
+forced `-2` where the bisection actually converges to `-1`
+(`bisectNth_converges_to_ith_hypothesis_yields_false`).  The visible cost of
+that falsity: `RatHermitian.computableSpectralGap` returns `1` on this matrix
+while the true gap is `√5 - 2`.
 
-    **⚠ THE STATED REASON IS NO LONGER AVAILABLE (s802)**, and here the gap is
-    sharper than for its sibling above. The removed sentence read: "Follows from
-    `countEigsBelow_eq_spectrum_count` + bisection narrowing: at step s,
-    `bisectNth` keeps i + 1 eigenvalues ≤ midpoint and others above, so the
-    interval bracketing the i-th labelled eigenvalue shrinks to zero width."
+`hcount` forces `eigenvalues_sorted` injective, i.e. `n` distinct eigenvalues.
+That is consistent with `htri` rather than in tension with it: an unreduced
+symmetric tridiagonal matrix has simple eigenvalues.
 
-    "`bisectNth` keeps `i + 1` eigenvalues ≤ midpoint" is a claim about
-    `countEigsBelow`, which is the only thing `bisectNth` consults — and
-    `no_eigenvalue_labelling_matches_countEigsBelow` (above, pure kernel) shows
-    that claim is false for some matrices and thresholds, for every possible
-    labelling. The hypotheses this axiom *does* carry (`hsorted`, `hspec`,
-    `hcount`) constrain `eigenvalues_sorted`; none of them constrains the
-    minors, which is what the narrowing argument needs.
-
-    Open lead, not a result — see the note on `bisectLimit_is_eigenvalue_axiom`
-    above for what a refutation would require. -/
-private axiom bisectNth_converges_to_ith_axiom
-    {n : ℕ} (H : RatHermitian n) (hn : 0 < n) (i : Fin n)
-    (eigenvalues_sorted : Fin n → ℝ)
-    (hsorted : Monotone eigenvalues_sorted)
-    (hspec : ∀ j, eigenvalues_sorted j ∈ spectrum ℝ (H.toRealMatrix))
-    (hcount : ∀ j, Finset.card
-      (Finset.univ.filter (fun k => eigenvalues_sorted k ≤
-          eigenvalues_sorted j)) = j.val + 1) :
-    (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i
-
-/-- The bisection sequence for the i-th eigenvalue converges to the i-th
-    smallest eigenvalue. The key property is that countEigsBelow correctly
-    counts eigenvalues (via leading principal minor sign changes = Sylvester's
-    law of inertia), so bisectNth isolates eigenvalues in increasing order. -/
+-- NOTE: open. Same three prerequisites as `bisectLimit_is_eigenvalue`; this
+--   statement is the stronger of the two and implies it. -/
 theorem bisectNth_converges_to_ith {n : ℕ} (H : RatHermitian n)
-    (hn : 0 < n) (i : Fin n)
+    (hn : 0 < n) (htri : IsUnreducedTridiagonal H.entries) (i : Fin n)
     (eigenvalues_sorted : Fin n → ℝ)
     (hsorted : Monotone eigenvalues_sorted)
     (hspec : ∀ j, eigenvalues_sorted j ∈ spectrum ℝ (H.toRealMatrix))
     (hcount : ∀ j, Finset.card
       (Finset.univ.filter (fun k => eigenvalues_sorted k ≤
           eigenvalues_sorted j)) = j.val + 1) :
-    (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i :=
-  -- Discharged via Mathlib-debt axiom (Gap 5, MATHLIB-BLOCKERS-REPORT).
-  bisectNth_converges_to_ith_axiom H hn i eigenvalues_sorted
-    hsorted hspec hcount
+    (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i := by
+  sorry
 
 /-- Each Mathlib eigenvalue of a RatHermitian is in the real spectrum of the
     complex matrix. Direct application of Mathlib's eigenvalues_mem_spectrum_real. -/
@@ -912,7 +1207,11 @@ theorem eigenvalues₀_rev_monotone {n : ℕ} [Fintype (Fin n)] [DecidableEq (Fi
     To restore: write a `RatHermitian.sortedEigenvalues : Fin n → ℝ`
     helper that bypasses `Fintype.equivOfCardEq`, then state and prove
     `(H.computableEigenvalues hn i).toReal = H.sortedEigenvalues i`
-    using `bisectNth_converges_to_ith_axiom`. -/
+    from the restated `bisectNth_converges_to_ith` — which now carries
+    `IsUnreducedTridiagonal` and is itself open. **Not** from the axiom that
+    used to sit under it: that axiom was kernel-refuted and deleted on
+    2026-09-08, so the s239 restoration route as written would have imported a
+    false statement. -/
 
 /-! ### Computable spectral gap -/
 
@@ -1133,8 +1432,6 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry RatHermitian.isHermitian
-assert_no_sorry bisectLimit_is_eigenvalue
-assert_no_sorry bisectNth_converges_to_ith
 assert_no_sorry truncation_eigenvalue_upper_bound
 assert_no_sorry truncation_eigenvalue_upper_bound_unconditional
 end PhysProof

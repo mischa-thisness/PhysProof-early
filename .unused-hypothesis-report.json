@@ -1,10 +1,10 @@
 {
-  "generated": "2026-09-01T02:37:32.393175+00:00",
+  "generated": "2026-09-09T02:37:41.092257+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 155,
+      "line": 215,
       "unused": [
         "hd",
         "family",
@@ -18,7 +18,7 @@
     {
       "name": "thermodynamic_limit_preserves_OS",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 183,
+      "line": 243,
       "unused": [
         "hd",
         "family",
@@ -32,7 +32,7 @@
     {
       "name": "thermodynamic_limit_preserves_gap",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 205,
+      "line": 265,
       "unused": [
         "hd",
         "h\u0394\u2080",
@@ -68,6 +68,31 @@
       "confidence": "high",
       "self_annotated": true,
       "proof_preview": "by   exact hn"
+    },
+    {
+      "name": "bisectNth_converges_to_ith",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 1152,
+      "unused": [
+        "htri",
+        "hsorted"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "high",
+      "self_annotated": false,
+      "proof_preview": "by   sorry"
+    },
+    {
+      "name": "bisectLimit_is_eigenvalue",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 1131,
+      "unused": [
+        "htri"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "high",
+      "self_annotated": false,
+      "proof_preview": "by   sorry"
     },
     {
       "name": "born_probability_consistent_with_QM",
@@ -1026,7 +1051,7 @@
     {
       "name": "computable_physics_complete_bridge",
       "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
-      "line": 320,
+      "line": 327,
       "unused": [
         "hn"
       ],
@@ -1290,7 +1315,7 @@
     {
       "name": "geometric_cauchy_bound",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 279,
+      "line": 339,
       "unused": [
         "hm"
       ],
@@ -1300,9 +1325,45 @@
       "proof_preview": "by   intro L' hLL'         by_cases heq : L = L'   \u00b7 subst heq; simp     apply mul_nonneg     \u00b7 apply div_nonneg hC.le       linarith [Real.exp_lt_one_iff.mpr ("
     },
     {
+      "name": "goldilocks_window",
+      "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+      "line": 288,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold circleBits tableBits   have hc : 0 < Nat.clog 2 n := Nat.clog_pos one_lt_two (by omega)   have hnn : n < n * n := by nlinarith   exact (Nat.mul_lt_m"
+    },
+    {
+      "name": "gp_pullback",
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 228,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hr0 : 0 < r := by linarith   have hA : 0 < 1 - 2 * M / r := by     rw [sub_pos, div_lt_one hr0]; exact hr   have h\u03b2 : Real.sqrt (2 * M / r) ^ 2 = 2 * "
+    },
+    {
+      "name": "gp_regular_at_horizon",
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 273,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h : 2 * M / (2 * M) = 1 := div_self (by positivity)   unfold gpTR   rw [h]   simp"
+    },
+    {
       "name": "gramResolvent_pow_maps_to_domain",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1028,
+      "line": 1045,
       "unused": [
         "hn"
       ],
@@ -1624,6 +1685,30 @@
       "proof_preview": "by   set U : \ud835\udd38 := NormedSpace.exp X - (1 + X) with hU   set V : \ud835\udd38 := NormedSpace.exp Y - (1 + Y) with hV   have hX2E : 0 \u2264 cX ^ 2 * E := by positivity   have hY"
     },
     {
+      "name": "norm_offDiagIntegral_le_of_norm_le_inv",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 2236,
+      "unused": [
+        "hw"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hC : 0 \u2264 C := le_trans (norm_nonneg (f 0)) (hf_bdd 0)   have hnR : (0 : \u211d) < n := by exact_mod_cast hn   have hnorm_nsmul : \u2016(n : \u2115) \u2022 w\u2016 = n * \u2016w\u2016 :="
+    },
+    {
+      "name": "norm_offDiagIntegral_left_le_of_norm_le_inv",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 2390,
+      "unused": [
+        "hw"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hC : 0 \u2264 C := le_trans (norm_nonneg (f 0)) (hf_bdd 0)   have hnR : (0 : \u211d) < n := by exact_mod_cast hn   have hnorm_nsmul : \u2016(n : \u2115) \u2022 w\u2016 = n * \u2016w\u2016 :="
+    },
+    {
       "name": "norm_rectHolonomy_sub_identification_le",
       "file": "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
       "line": 298,
@@ -1710,7 +1795,7 @@
     {
       "name": "preimage_band_empty",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 886,
+      "line": 891,
       "unused": [
         "hk'"
       ],
@@ -1838,6 +1923,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "fun j =>                if j == 8 then c8 else if j == 9 then c9                else if j == 10 then c10 else if j == 11 then (0 : UInt8)                else if"
+    },
+    {
+      "name": "schwarzschild_rr_unbounded_near_horizon",
+      "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+      "line": 295,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hK0 : 0 < max B 1 + 1 := by have := le_max_right B 1; linarith   have h\u03b40 : 0 < 2 * M / (max B 1 + 1) := by positivity   refine \u27e82 * M + 2 * M / (max "
     },
     {
       "name": "schwinger_two_point_decay",
@@ -2105,10 +2202,10 @@
     }
   ],
   "stats": {
-    "total_findings": 169,
+    "total_findings": 177,
     "findings_with_3plus": 15,
-    "high_confidence": 14,
-    "low_confidence": 155,
+    "high_confidence": 16,
+    "low_confidence": 161,
     "high_confidence_3plus": 3
   }
 }

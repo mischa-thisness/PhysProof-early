@@ -1,7 +1,7 @@
 {
-  "generated": "2026-09-08T01:31:30.340218+00:00",
-  "total_axioms": 158,
-  "total_findings": 68,
+  "generated": "2026-09-09T02:37:38.831354+00:00",
+  "total_axioms": 156,
+  "total_findings": 66,
   "findings": [
     {
       "theorem": "killingForm_negative_definite",
@@ -76,27 +76,11 @@
       "proof_preview": "integralBounded_indicatorBdd_tendsto_axiom E f hf_meas x"
     },
     {
-      "theorem": "bisectLimit_is_eigenvalue",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 814,
-      "axiom": "bisectLimit_is_eigenvalue_axiom",
-      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:804",
-      "proof_preview": "bisectLimit_is_eigenvalue_axiom H hn i"
-    },
-    {
-      "theorem": "bisectNth_converges_to_ith",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 855,
-      "axiom": "bisectNth_converges_to_ith_axiom",
-      "axiom_location": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:841",
-      "proof_preview": "bisectNth_converges_to_ith_axiom H hn i eigenvalues_sorted     hsorted hspec hcount"
-    },
-    {
       "theorem": "margolus_levitin_action_lower_bound",
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "line": 208,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1767",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1781",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {

@@ -1,9 +1,9 @@
 {
- "generated": "2026-09-08T01:48:22.561304+00:00",
- "lean_max_mtime": 1788831969.9532192,
- "scanned": 19258,
- "pure": 18512,
- "impure_count": 746,
+ "generated": "2026-09-09T02:37:33.441808+00:00",
+ "lean_max_mtime": 1788921299.5938866,
+ "scanned": 19289,
+ "pure": 18545,
+ "impure_count": 744,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -2676,13 +2676,13 @@
   "PhysProof.bisectLimit_is_eigenvalue": {
    "module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
    "axioms": [
-    "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.bisectLimit_is_eigenvalue_axiom"
+    "sorryAx"
    ]
   },
   "PhysProof.bisectNth_converges_to_ith": {
    "module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
    "axioms": [
-    "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.bisectNth_converges_to_ith_axiom"
+    "sorryAx"
    ]
   },
   "PhysProof.bit_implies_it_unconditional": {
@@ -4410,18 +4410,6 @@
     "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.tendsto_product_tfc_axiom"
    ]
   },
-  "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.bisectLimit_is_eigenvalue_axiom": {
-   "module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
-   "axioms": [
-    "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.bisectLimit_is_eigenvalue_axiom"
-   ]
-  },
-  "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.bisectNth_converges_to_ith_axiom": {
-   "module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
-   "axioms": [
-    "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.bisectNth_converges_to_ith_axiom"
-   ]
-  },
   "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.countEigsBelow_eq_spectrum_count": {
    "module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
    "axioms": [
@@ -5824,6 +5812,8 @@
    "PhysProof.OperatorValuedDistribution.adjointFieldMap_vec",
    "PhysProof.OperatorValuedDistribution.adjointFieldMap_vec_spec",
    "PhysProof.Wightman_massGap_implies_OS_massGap",
+   "PhysProof.bisectLimit_is_eigenvalue",
+   "PhysProof.bisectNth_converges_to_ith",
    "PhysProof.holonomy",
    "PhysProof.holonomyGroup",
    "PhysProof.holonomyGroup_one_mem",
@@ -7126,14 +7116,6 @@
   "_private.PhysProof.Algebra.LieGroup.MatrixLieGroup.0.PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom": [
    "PhysProof.SpecialUnitaryGroup.simply_connected",
    "_private.PhysProof.Algebra.LieGroup.MatrixLieGroup.0.PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom"
-  ],
-  "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.bisectLimit_is_eigenvalue_axiom": [
-   "PhysProof.bisectLimit_is_eigenvalue",
-   "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.bisectLimit_is_eigenvalue_axiom"
-  ],
-  "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.bisectNth_converges_to_ith_axiom": [
-   "PhysProof.bisectNth_converges_to_ith",
-   "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.bisectNth_converges_to_ith_axiom"
   ],
   "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative.0.PhysProof.all_positions_match._native.native_decide.ax_1_1": [
    "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative.0.PhysProof.all_positions_match",
