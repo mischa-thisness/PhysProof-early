@@ -28,3 +28,14 @@
 - S5-hWfPC-4.lean  end-to-end instantiation rmJ_bf_halts     [propext, Classical.choice, Quot.sound]
 - S5-hWfPC-5.lean  RMPCClosed / rmStep_pc_lt / rmRun_pc_lt   [propext]
 - S5-hWfPC-6.lean  in-file declaration text + assert_pure_kernel
+
+## Probe results (final, all observed)
+- probe1: 'S5Probe.hWfPC_unsat' depends on axioms: [propext]
+- probe1: 'S5Probe.no_rm_satisfies_hWfPC' depends on axioms: [propext]
+- probe2: 'S5Probe2.multiStepSimulation'' depends on axioms: [propext, Classical.choice, Quot.sound]
+- probe2: 'S5Probe2.brainfuck_simulates_register_machine_from_zero'' -> same trio
+- probe3: PROBE3 OK (witnesses rmH, rmJ; rfl-level rmRun equalities)
+- probe4: 'S5Probe4.rmJ_bf_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+- probe5: 'S5Probe5.rmStep_pc_lt' / 'rmRun_pc_lt' / 'rmJ_pcClosed' -> [propext]
+- probe6: 'PhysProof.hWfPC_unsatisfiable' -> [propext]; assert_pure_kernel accepted
+- probe7: 'S5Probe7.capstone_conclusion_for_any_program' -> [propext]

@@ -18,3 +18,16 @@
 - => Recommend RESTATE (a'), not delete.
 
 ## Step 4 — consumers: DONE (see jsonl)
+
+## Step 5 — deliverables written
+- scratchpad/MODULE-TEXT-S3.lean          (compiled refutation section, module-ready)
+- scratchpad/RESTATED-WRAPPERS-S3.lean    (predicate + restated wrappers + vacuity proof)
+- scratchpad/refuted-axioms-entries-S3.json
+- scratchpad/CONSUMER-EDITS-S3.md
+Pending: probe 8 (module-context revalidation of the renamed text) queued behind another agent's build lock.
+
+## FINAL — all probes green
+- probe 8: module text compiles verbatim in module context, 0 errors 0 warnings.
+- probe 9: restated wrappers elaborate (only the expected duplicate-name errors).
+- Counts: done 647->645, axiom_discharged 77->75, open 9->11, tokens 38->40, axioms 156->154.
+DONE.
