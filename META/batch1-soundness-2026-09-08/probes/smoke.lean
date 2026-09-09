@@ -1,0 +1,4 @@
+import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
+open PhysProof
+#check @bisectLimit_is_eigenvalue
+#print axioms bisectLimit_is_eigenvalue
