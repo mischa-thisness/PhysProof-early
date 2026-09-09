@@ -3245,3 +3245,22 @@
 [20:55:24] pipeline_step | phase_a | end: scan complete — 12 open, 672 done (+27), 11 ready
 [20:55:25] insight | proposals_expired | expired 4 proposal(s) — 30-day silence = rejection per AUTONOMY.md
 [20:55:31] stuck | journal_quality | JOURNAL BELOW FLOOR (88/100, target ≥95) in JOURNAL/session-903.md. Run 'make journal-lint' for the per-dimension gap list; enrich with real content (no fabrication).
+[20:55:40] pipeline_step | phase_d | end: pushed 466653397 to Forgejo
+[20:55:40] session_end | 903 | 27 proved. 12 open, 672 done
+[20:55:40] context |  | 875383/1000000
+[20:55:41] limits |  | 5h:23/100/13458,7d:87/100/68658,ts:1788922541
+[20:55:42] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 12,   "sorrys_done": 645,   "build_status": "clean",   "build_age_s": 777,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     7,     7,     7,     7,     7   ],   "session_elapsed_min": 660,   "ts": "2026-09-08T20:55:42" }
+[20:55:53] context |  | 875383/1000000
+[20:55:54] limits |  | 5h:23/100/13445,7d:87/100/68645,ts:1788922554
+[20:55:55] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 12,   "sorrys_done": 645,   "build_status": "clean",   "build_age_s": 790,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     7,     7,     7,     7,     7   ],   "session_elapsed_min": 660,   "ts": "2026-09-08T20:55:55" }
+[20:56:58] context |  | 875383/1000000
+[20:57:00] limits |  | 5h:23/100/13380,7d:87/100/68580,ts:1788922620
+[20:57:00] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 12,   "sorrys_done": 645,   "build_status": "clean",   "build_age_s": 855,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     7,     7,     7,     7,     7   ],   "session_elapsed_min": 661,   "ts": "2026-09-08T20:57:00" }
+[20:58:18] pipeline_step | complete | session 903 complete: +27 proofs, 672 done, 241s
+[20:59:40] context |  | 889194/1000000
+[20:59:41] limits |  | 5h:23/100/13218,7d:87/100/68418,ts:1788922781
+[20:59:42] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 12,   "sorrys_done": 645,   "build_status": "clean",   "build_age_s": 1017,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     7,     7,     7,     7,     7   ],   "session_elapsed_min": 664,   "ts": "2026-09-08T20:59:42" }
+[21:00:17] discovery | dashboard-divergence | Checked the deploy guardrail before honouring it, and the ground has moved. The integration prompt forbids make deploy because the live dashboard was published from a git head present in neither this repo nor origin. Today /api/atlas/manifest reports sources.gitHead = a1d69174e, and git cat-file resolves it here: it is the commit this session started from. Commit 1f2385d82 landed the eight orphaned modules on main, which is presumably why. I am still NOT deploying. One manifest field is not proof the whole publish path is safe, the s902 finding was that the divergence runs BOTH ways, and deplo || The road was closed because the bridge was out. The bridge appears to be back. You still send someone to look before driving the truck over it. (plg 91/100)
+[21:00:45] context |  | 892223/1000000
+[21:00:47] limits |  | 5h:23/100/13152,7d:87/100/68352,ts:1788922847
+[21:00:48] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 12,   "sorrys_done": 645,   "build_status": "clean",   "build_age_s": 1083,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 0,   "contagion_count": 1,   "sorry_trajectory": [     7,     7,     7,     7,     7   ],   "session_elapsed_min": 665,   "ts": "2026-09-08T21:00:48" }
