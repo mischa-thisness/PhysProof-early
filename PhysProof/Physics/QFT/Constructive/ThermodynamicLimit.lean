@@ -135,10 +135,70 @@ number (the expectation value of the observable f in the Euclidean theory).
 
 Reference: Glimm & Jaffe, Quantum Physics, Ch. 18.1. -/
 structure FiniteVolumeSchwingerFamily (d : ℕ) where
-  /-- The n-point Schwinger function at volume L^d -/
+  /-- The n-point Schwinger function at volume L^d.
+
+      Only `L > 0` is physically meaningful. That restriction is carried by
+      the hypotheses of the theorems that need it (see `huniform` in
+      `thermodynamic_limit_exists` below, which quantifies `∀ L, 0 < L → …`),
+      **not** by a field — see the session-903 note under the structure. -/
   schwingerAtVolume : ℕ → (n : ℕ) → SchwingerFunction n
+
+/-! ### ⚠ This structure was EMPTY until session 903
+
+The structure carried a second field
+
+```lean
   /-- Volume parameter is positive -/
   volume_pos : ∀ L, 0 < L
+```
+
+whose binder has no type ascription, so Lean defaulted it to `ℕ` and the field
+asserted `∀ L : ℕ, 0 < L` — false at `L = 0`. `#print` confirmed the elaborated
+form, `volume_pos : ∀ (L : ℕ), 0 < L`. Consequently
+`FiniteVolumeSchwingerFamily d` was **uninhabited**, and every theorem in this
+file that quantifies over it (nine of the ten `.sorry-db` entries for this
+module, all recorded `done`/`genuine`) was vacuously true. `geometric_cauchy_bound`
+is the one exception — it carries no family binder.
+
+**Why the field was deleted rather than repaired.** The 2026-09-05 audit
+proposed "`∀ L, 0 < volume L`, or index volumes from 1". Neither applies:
+there is no `volume` field to assert positivity *of* — `schwingerAtVolume` is
+indexed by `ℕ` directly — and re-indexing from 1 would retype every downstream
+binder without adding content, because the hypotheses that actually need
+positivity already carry it. The field was not a weakened form of a true
+statement; it was a false arithmetic claim about the index type, load-bearing
+for nothing (`grep volume_pos` over the tree found the declaration and no use).
+
+**Direction of the change.** Removing a false premise from a carrier type
+STRENGTHENS every theorem over it: each was vacuous and is now a contentful
+claim about a provably non-empty class. No conclusion was touched.
+
+**The instrument that already knew.** `detect-unwitnessed-structure.py` — the
+s845 witness census — has listed this structure as its **#1 finding** since
+2026-08-31 (29 binder sites, empty witness list), and `JOURNAL/session-846.md`
+queued it as the next triage row. The census is report-form and sits outside
+`INTEGRITY_CHECKS`, so nothing gated on it. Note also what the census can and
+cannot say: a finding there means *no named producer*, never *provably
+uninhabited*. Distinguishing the two is the four-line probe below. -/
+
+/-- **Inhabitation guard (session 903).** The structure above was uninhabited
+    for its whole life. A report-form detector saw it and nothing acted; this
+    witness is the missing gate. It makes the emptiness un-reintroducible: any
+    future field that is not satisfiable by the constant trivial family breaks
+    the build here rather than silently turning every theorem in this file
+    vacuous again. Prefer a guard over a sentence — nothing in the build checks
+    a docstring, and this structure is the proof of that.
+
+    Deliberately a named `def` + theorem rather than an `example`, so the
+    witness census sees a producer. -/
+noncomputable def trivialFiniteVolumeFamily (d : ℕ) : FiniteVolumeSchwingerFamily d where
+  schwingerAtVolume := fun _ n => trivialSchwingerFunction n
+
+theorem finiteVolumeSchwingerFamily_nonempty (d : ℕ) :
+    Nonempty (FiniteVolumeSchwingerFamily d) :=
+  ⟨trivialFiniteVolumeFamily d⟩
+
+assert_no_sorry finiteVolumeSchwingerFamily_nonempty
 
 /-- The thermodynamic limit exists: finite-volume Schwinger functions converge
 as L → ∞.
