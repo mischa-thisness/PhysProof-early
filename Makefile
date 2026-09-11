@@ -384,7 +384,7 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion contagion-gate deps csimp-gate sig-drift sorry-docs csimp lint imports architecture-layers axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate conditional-form-gate orphan-check
+INTEGRITY_CHECKS := audit vacuous-update contagion contagion-gate deps csimp-gate sig-drift sorry-docs csimp lint imports architecture-layers axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate conditional-form-gate orphan-check docstring-kind-lint
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
@@ -1202,6 +1202,16 @@ atlas-render: ; @node tests/atlas-render.mjs
 # start-session Wave 1 (folded into audit.out). Gate: exit 1 on any non-allowlisted
 # orphan (scripts/orphan-allowlist.txt, one module per line with a reason comment).
 orphan-check: ; @bash scripts/check-orphans.sh   # fail if any module is unreachable from PhysProof.lean
+
+# docstring-kind-lint (s814 script, joined INTEGRITY_CHECKS s903 per prop-2026-08-12-008):
+# a docstring that ASSERTS its own proof-kind ("genuine") must agree with the
+# classify-proof-kind ledger. s813/s814 found four declarations — including the
+# Clay headline yang_mills_existence_and_mass_gap_unconditional — whose docstring
+# said genuine while the in-body CLASSIFICATION comment said axiom_discharged,
+# for 15–17 sessions; the ledger was right, the prose unchecked. ADVISORY
+# (report-only): wired after the three-clean-run graduation (0 hits at s814,
+# 0/0/0 on three runs at s903). Run `--strict` by hand to make it a gate.
+docstring-kind-lint: ; @python3 scripts/detect-docstring-kind-mismatch.py || true
 
 # ── Honest-count tooling (session 247) ───────────────────────
 # These detectors expose structured fraud that the token-counting
