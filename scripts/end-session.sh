@@ -1690,6 +1690,10 @@ else
         fi
     fi
     COMMIT_OK=0
+    # s903: remember HEAD before committing so the deploy notice in Phase E
+    # can tell "this close-out committed" from "nothing to commit, HEAD is
+    # someone else's commit" (prop-2026-08-30-004).
+    PRE_COMMIT_HEAD=$(git rev-parse HEAD 2>/dev/null || true)
     COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && { echo "  Committed"; COMMIT_OK=1; } || {
         if grep -q "nothing to commit" <<< "$COMMIT_OUTPUT"; then
             echo "  (nothing to commit)"
@@ -1852,14 +1856,25 @@ echo "  Live feed: $SESSION_RECAP"
 #
 # The proposal's predicate was `git diff --cached`; that is empty here because
 # Phase D has already committed. The commit that just landed is the right
-# subject, so this reads HEAD instead.
+# subject, so this reads HEAD — but only when HEAD moved in Phase D
+# (PRE_COMMIT_HEAD != HEAD). "nothing to commit" also sets COMMIT_OK=1, and
+# then HEAD is an older commit, possibly another session's; s903 found the
+# s891 form re-warned about it on every idle close-out.
 #
 # Scope limit, stated rather than silently held: this fires only when the commit
 # SUCCEEDED (the whole block is inside the COMMIT_OK gate). A phantom/vacuous/
 # integrity skip leaves the same staleness on the page, but those paths already
 # print their own loud box and the skip is the bigger finding.
-DASH_SRC_CHANGED=$(git show --stat --name-only --format= HEAD -- dashboard/src 2>/dev/null | grep -c . || true)
-if [ "${DASH_SRC_CHANGED:-0}" -gt 0 ]; then
+#
+# Exercised by tests/end-session-deploy-notice.sh, which sed-extracts the
+# marked block below and runs it in a throwaway repo — keep the markers.
+# BEGIN deploy-notice block (s903)
+DASH_SRC_FILES=""
+if [ "${PRE_COMMIT_HEAD:-}" != "$(git rev-parse HEAD 2>/dev/null || true)" ]; then
+    DASH_SRC_FILES=$({ git diff-tree --no-commit-id --name-only -r HEAD -- dashboard/src 2>/dev/null || true; } | { grep . || true; })
+fi
+if [ -n "$DASH_SRC_FILES" ]; then
+    DASH_SRC_CHANGED=$(printf '%s\n' "$DASH_SRC_FILES" | { grep -c . || true; })
     if [ -f .session-loop-state.json ]; then
         # The autonomous loop masks this by design: the s615 directive has
         # loop_publish run `make deploy` immediately after end-session.sh
@@ -1870,7 +1885,7 @@ if [ "${DASH_SRC_CHANGED:-0}" -gt 0 ]; then
         echo "  ════════════════════════════════════════════════════════════"
         echo "  ⚠  DASHBOARD SOURCE COMMITTED BUT NOT DEPLOYED"
         echo "  ════════════════════════════════════════════════════════════"
-        git show --stat --name-only --format= HEAD -- dashboard/src 2>/dev/null | grep . | sed 's/^/       /'
+        printf '%s\n' "$DASH_SRC_FILES" | sed 's/^/       /'
         echo ""
         echo "     Phase E synced DATA only. The live page still serves the"
         echo "     previously built bundle. To publish these changes:"
@@ -1879,8 +1894,10 @@ if [ "${DASH_SRC_CHANGED:-0}" -gt 0 ]; then
         echo ""
         echo "  ════════════════════════════════════════════════════════════"
         echo ""
+        bash scripts/emit.sh pipeline_step "deploy_needed" "close-out committed $DASH_SRC_CHANGED dashboard/src file(s) ($(printf '%s' "$DASH_SRC_FILES" | tr '\n' ' ')) but Phase E syncs data only — run make deploy or the live page keeps serving the previous build" 2>/dev/null || true
     fi
 fi
+# END deploy-notice block (s903)
 
 sysmetrics_stop
 
