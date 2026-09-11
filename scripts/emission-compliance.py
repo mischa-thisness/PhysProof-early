@@ -34,6 +34,18 @@ Usage:
   python3 scripts/emission-compliance.py --history          # trend across sessions
   python3 scripts/emission-compliance.py --summary          # one-line for briefing
   python3 scripts/emission-compliance.py --json             # machine-readable
+  python3 scripts/emission-compliance.py --record N [--force-record]
+  python3 scripts/emission-compliance.py --db PATH --activity-log PATH   # test seams
+
+Session 903 (prop-2026-08-19-002): `--record N` no longer lets the LAST
+close-out own the row. record_session() used to drop any prior entry for N
+and append — so a second `make end`, measuring the near-empty post-close-out
+window, replaced the session's true record (s851: 100/100 became 22/100).
+Now an existing record with strictly more manual activity is KEPT (and an
+incoming window with zero manual activity never replaces anything); the
+script says so with both windows' start times; `--force-record` overrides.
+Every score is printed next to `window since <event> at HH:MM` so a reader
+can see which window produced it.
 """
 
 import argparse
@@ -438,7 +450,9 @@ def save_compliance_db(db):
     """Save compliance data atomically (tmp + os.replace) — an interrupt
     mid-write must not leave a truncated/corrupt DB."""
     db['updated'] = datetime.now().isoformat()
-    with tempfile.NamedTemporaryFile('w', dir=str(PROJECT_ROOT),
+    # s903: the temp file lives beside the DB (not PROJECT_ROOT) so os.replace
+    # is a same-filesystem rename when --db points elsewhere.
+    with tempfile.NamedTemporaryFile('w', dir=str(COMPLIANCE_DB.parent),
                                      suffix='.emission-compliance.tmp',
                                      delete=False) as tmp:
         tmp.write(json.dumps(db, indent=2))
@@ -446,9 +460,42 @@ def save_compliance_db(db):
     os.replace(tmp_path, COMPLIANCE_DB)
 
 
-def record_session(compliance, session_num=None):
-    """Record a session's compliance metrics."""
+def window_since(session):
+    """Provenance of a measured window: `<event> at HH:MM`.
+
+    Windows are opened by `session_start` (parse_session_events); a window
+    with no opener is the head of a rotated log. If the window runs past a
+    `session_end` — the post-close-out case of prop-2026-08-19-002 — say so,
+    because the score then counts events from BOTH sides of a close-out.
+    """
+    if not session:
+        return 'unknown window'
+    events = session.get('events') or []
+    start = session.get('start_time')
+    if start:
+        label = f"session_start at {start[:5]}"
+    elif events:
+        label = f"log head at {events[0]['time'][:5]} (no session_start — rotated log?)"
+    else:
+        return 'empty window'
+    ends = [e['time'] for e in events if e['type'] == 'session_end']
+    if ends:
+        label += f", past session_end at {ends[-1][:5]}"
+    return label
+
+
+def record_session(compliance, session_num=None, window=None, force=False):
+    """Record a session's compliance metrics.
+
+    Returns (written, note). `window` is the parsed session dict the
+    compliance was computed from (for provenance). Session 903: when a
+    record for `session_num` already exists and it saw strictly more manual
+    activity than this window — or this window saw none — the existing
+    record is KEPT and `note` explains which two windows were compared.
+    `force=True` (CLI `--force-record`) restores last-write-wins.
+    """
     db = load_compliance_db()
+    since = window_since(window)
 
     entry = {
         'session': session_num,
@@ -459,25 +506,40 @@ def record_session(compliance, session_num=None):
         'thinking_events': compliance['thinking_events'],
         'svg_count': compliance['svg_count'],
         'signal_to_noise': compliance['signal_to_noise'],
+        'window_since': since,
     }
 
-    # Avoid duplicate session entries
     if session_num is not None:
+        existing = [s for s in db['sessions'] if s.get('session') == session_num]
+        if existing and not force:
+            prior = existing[-1]
+            prior_act = prior.get('manual_activity', 0) or 0
+            new_act = entry['manual_activity']
+            if prior_act > new_act or new_act == 0:
+                note = (f"  Emission record for session {session_num} KEPT: existing "
+                        f"{prior.get('score', '?')}/100 ({prior_act} activity, window since "
+                        f"{prior.get('window_since', 'unrecorded')}) outranks this run's "
+                        f"{entry['score']}/100 ({new_act} activity, window since {since}); "
+                        f"--force-record replaces it")
+                return False, note
+        # Avoid duplicate session entries (last write wins from here on)
         db['sessions'] = [s for s in db['sessions'] if s.get('session') != session_num]
 
     db['sessions'].append(entry)
     # Keep last 50 sessions
     db['sessions'] = db['sessions'][-50:]
     save_compliance_db(db)
+    return True, f"  Emission record for session {session_num} written (window since {since})"
 
 
-def format_report(compliance, session_label="Current session"):
+def format_report(compliance, session_label="Current session", since=None):
     """Format a human-readable compliance report."""
     c = compliance
+    since_str = f"  window since {since}" if since else ""
     lines = [
         f"  Emission Compliance: {session_label}",
         f"  {'='*50}",
-        f"  Score: {c['activity_score']}/100 ({c['grade']})",
+        f"  Score: {c['activity_score']}/100 ({c['grade']}){since_str}",
         f"",
         f"  Manual activity events: {c['manual_activity']}/{MIN_ACTIVITY_EVENTS} target"
         f" ({c.get('manual_primary',0)} primary, {c.get('manual_deprecated',0)} deprecated)",
@@ -561,12 +623,26 @@ def main():
     parser.add_argument('--summary', action='store_true', help='One-line summary for briefing')
     parser.add_argument('--json', action='store_true', help='Machine-readable output')
     parser.add_argument('--record', type=int, default=None, metavar='N',
-                        help='Record compliance for session N')
+                        help='Record compliance for session N (keeps an existing record '
+                             'that saw more manual activity — see --force-record)')
+    parser.add_argument('--force-record', action='store_true',
+                        help='With --record: replace the existing record for N even if '
+                             'it saw more manual activity than this window')
+    parser.add_argument('--db', type=Path, default=None, metavar='PATH',
+                        help='Compliance DB to read/write (default .emission-compliance.json)')
+    parser.add_argument('--activity-log', type=Path, default=None, metavar='PATH',
+                        help='Activity log to measure (default JOURNAL/activity.log)')
     parser.add_argument('--plg-gate', action='store_true',
                         help='Exit 1 if any cognitive/result event this session '
                              'lacks a Plain-Language Gloss. For make integrity; the '
                              'close-out summary stays advisory (never deadlocks the loop).')
     args = parser.parse_args()
+
+    global COMPLIANCE_DB, ACTIVITY_LOG
+    if args.db is not None:
+        COMPLIANCE_DB = args.db.resolve()
+    if args.activity_log is not None:
+        ACTIVITY_LOG = args.activity_log.resolve()
 
     if args.history:
         db = load_compliance_db()
@@ -581,6 +657,8 @@ def main():
 
     last_session = sessions[-1]
     compliance = compute_compliance(last_session['events'])
+    since = window_since(last_session)
+    compliance['window_since'] = since
 
     if args.plg_gate:
         c = compliance
@@ -595,7 +673,10 @@ def main():
         sys.exit(1)
 
     if args.record is not None:
-        record_session(compliance, args.record)
+        written, note = record_session(compliance, args.record,
+                                       window=last_session, force=args.force_record)
+        if not written or not args.summary:
+            print(note)
 
     if args.summary:
         c = compliance
@@ -617,6 +698,7 @@ def main():
             plg_flag = (f" ⚠ {c['plg_missing']}/{c['plg_required']} cognitive events "
                         f"missing a plain-language analogy")
         print(f"  Emission: {c['activity_score']}/100 ({c['grade']}) | "
+              f"window since {since} | "
               f"ratio {ratio:.0%} | {c['manual_activity']} activity, "
               f"{c['thinking_events']} thinking, {c['svg_count']} SVG{gap_str}{floor_flag}{plg_flag}")
         return
@@ -626,7 +708,7 @@ def main():
         print()
         return
 
-    print(format_report(compliance))
+    print(format_report(compliance, since=since))
 
 
 if __name__ == '__main__':
