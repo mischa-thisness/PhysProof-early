@@ -169,7 +169,7 @@ here as the load-bearing minimum.
 - **[docs/LAND-CRITERIA.md](docs/LAND-CRITERIA.md)** — Three session regimes (PROOF / HOUSEKEEPING / LAND) and the size-floor rule. Answers session 307's under-scoping failure. Consumed by the autonomous loop's `check_regime` gate in `scripts/session-loop.sh`.
 - **[docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md)** — Per-target effort minimums, pre-attempt checklist, attempt ladder, vocabulary ban, post-mortem format. Enforced via `make effort TARGET=X`.
 - **[docs/PARALLEL-SESSIONS.md](docs/PARALLEL-SESSIONS.md)** — Architecture, sub-agent template, journal format, post-parallel checklist, constraints
-- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — integrity system (22 documented dimensions; `make integrity` runs <!-- AUTO-STATE:integrity-checks -->47<!-- /AUTO-STATE:integrity-checks --> standalone checks — the live count is the Makefile's own `$(words $(INTEGRITY_CHECKS))` closing line, and this figure is now an AUTO-STATE marker rather than a hand-written literal, per OPERATIONS.md's rule that live counts never be hardcoded into an always-loaded doc; s853 added `contagion-gate` and `csimp-gate`), audit script details, build-gated linters, known findings, resolved issues
+- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — integrity system (22 documented dimensions; `make integrity` runs <!-- AUTO-STATE:integrity-checks -->48<!-- /AUTO-STATE:integrity-checks --> standalone checks — the live count is the Makefile's own `$(words $(INTEGRITY_CHECKS))` closing line, and this figure is now an AUTO-STATE marker rather than a hand-written literal, per OPERATIONS.md's rule that live counts never be hardcoded into an always-loaded doc; s853 added `contagion-gate` and `csimp-gate`), audit script details, build-gated linters, known findings, resolved issues
 - **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol (event types + examples)
 - **[docs/GOTCHAS.md](docs/GOTCHAS.md)** — Lean4/Mathlib pitfalls, PhysProof-specific traps, physics formalization gotchas
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 5-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann, AWARENESS), ecosystem positioning, attack order, self-referential metrics
@@ -284,7 +284,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-03T19:03:29-06:00 -->
+<!-- Last updated: 2026-09-11T06:30:06-06:00 -->
 
 ## Current Project State
 
@@ -317,16 +317,14 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       902 sessions
+       903 sessions
 
 ### Next Priority
-1. **road-001 U3a** (`PVMIntegration.lean`) stays #1: pick a sampling rule
-   that survives `no_limit_at_refutationSymbol` — averaged or midpoint dyadic
-   grids, or conditional expectation with Mathlib's martingale L²
-   convergence — and prove convergence for it. HARD. Unchanged by this
-   session.
-2. **`FuelBoundedAgree` → BF bridge** (`VerificationAsymmetry.lean` +
-   `ItFromBit/Interpreter.lean`): state fuel-bounded agreement for the BF
-   interpreter and show `it_from_bit`'s theorem is an instance, making
-   `a_self_exported_algorithm_exists` literal. MEDIUM, ~150 lines; risk is
+1. **road-001 U3a, from W2's plan** (`PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean`,
+   new): prove the two kill-predictions as counterexample theorems first
+   (midpoint at odd level = left endpoint at the next even level; the
+   offset-α family against a Dirac at 0), then define the cell-averaged
+   approximant `𝔼[f | 𝒟ₙ]` on the dyadic filtration and land its L²
+   convergence for bounded measurable `f` against a finite measure from
+   Mathlib's martingale convergence (`Mathlib/Probability/Martingale/Convergence.lean`).
 - …(truncated — see latest journal)

@@ -1,0 +1,108 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 903: every event gets a picture; the kernel grades the program it praised — fuel-bounded agreement stated on the Brainfuck interpreter, it_from_bit as its singleton instance, road-001 U3a cut at the countermodel">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 594, 15, "Session 903 - every event gets a picture; the kernel grades the program")
+  (40, 47, 632, 10, "fuel-bounded agreement on the BF interpreter itself · it_from_bit as its singleton instance · U3a cut at the countermodel")
+  (742, 22, 110, 10, "PROVED · pure kernel")
+  (40, 76, 253, 10, "spectra to encodeUnary to tape to 102 instr to byte")
+  (40, 104, 30, 9, "[0, 2]")
+  (232, 104, 45, 9, "[1] · gap")
+  (40, 134, 45, 9, "[0, 1, 2]")
+  (232, 134, 60, 9, "[0] · no gap")
+  (40, 164, 60, 9, "[0, 3, 5, 7]")
+  (232, 164, 60, 9, "meets oracle")
+  (40, 190, 248, 9, "fuel 1400 >= 25·L + 1200 · decide +kernel ~ 70 ms")
+  (350, 76, 187, 10, "halted at k: same output at k + n")
+  (432, 134, 5, 9, "k")
+  (460, 100, 75, 9, "some t, forever")
+  (350, 160, 218, 9, "fuel 0: none for p != [] - every pair agrees")
+  (350, 176, 178, 9, "except []: halts at 0 with output []")
+  (350, 192, 183, 9, "Meets S enc fuel p oracle : decidable")
+  (620, 76, 226, 10, "OPEN · road-001 U3a (W2 cut at analysis)")
+  (770, 104, 69, 9, "f(t(2k)) = k mod 2")
+  (770, 140, 40, 9, "no limit")
+  (620, 160, 183, 9, "one point per cell: killed by a Dirac")
+  (620, 176, 153, 9, "next: cell-averaged E[f | D_n]")
+  (620, 192, 173, 9, "predictions logged, no Lean written")
+  (40, 214, 714, 11, "a finite check certifies a program only on the inputs and step budget you name - and the kernel can run that check itself")
+  (40, 258, 605, 11, "23 theorems · 0 sorry · every one pure-kernel · 7 event strips live of 17 composed, 11 reviewed, 1 refuted")
+  (712, 258, 144, 9, "FuelBoundedAgreeBF.lean:449")
+  (40, 295, 356, 9, "PhysProof · session 903 · stopped by directive at 21:47 · heartbeat 647")
+  (620, 295, 262, 9, "hook fix a7187cf49 · W3 783264f17 a1ff01f69 10037ff24")
+-->
+<rect x="0" y="0" width="900" height="300" fill="#0a0f16"/>
+
+<!-- title band -->
+<text x="40" y="30" font-family="Georgia,serif" font-style="italic" font-size="15" fill="#cfe2f5">Session 903 — every event gets a picture; the kernel grades the program</text>
+<text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#7f95ab">fuel-bounded agreement on the BF interpreter itself · it_from_bit as its singleton instance · U3a cut at the countermodel</text>
+<rect x="730" y="9" width="136" height="19" rx="9" fill="none" stroke="#5ad6a0" stroke-width="1"/>
+<text x="742" y="22" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#5ad6a0" letter-spacing="1">PROVED · pure kernel</text>
+
+<!-- left panel: the instance -->
+<text x="40" y="76" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#e8edff">spectra → encodeUnary → tape → 102 instr → byte</text>
+<g font-family="ui-monospace,Menlo,monospace" font-size="9">
+  <text x="40" y="104" fill="#cfe2f5">[0, 2]</text>
+  <g fill="#1b2a3a" stroke="#67aef9" stroke-width="0.8">
+    <rect x="100" y="96" width="10" height="11"/><rect x="112" y="96" width="10" height="11"/><rect x="124" y="96" width="10" height="11"/><rect x="136" y="96" width="10" height="11"/><rect x="148" y="96" width="10" height="11"/>
+  </g>
+  <path d="M164 101 H222" stroke="#5ad6a0" stroke-width="1.4"/><path d="M216 97 L224 101 L216 105 Z" fill="#5ad6a0"/>
+  <text x="232" y="104" fill="#5ad6a0">[1] · gap</text>
+
+  <text x="40" y="134" fill="#cfe2f5">[0, 1, 2]</text>
+  <g fill="#1b2a3a" stroke="#67aef9" stroke-width="0.8">
+    <rect x="100" y="126" width="10" height="11"/><rect x="112" y="126" width="10" height="11"/><rect x="124" y="126" width="10" height="11"/><rect x="136" y="126" width="10" height="11"/><rect x="148" y="126" width="10" height="11"/><rect x="160" y="126" width="10" height="11"/>
+  </g>
+  <path d="M176 131 H222" stroke="#f5c26b" stroke-width="1.4"/><path d="M216 127 L224 131 L216 135 Z" fill="#f5c26b"/>
+  <text x="232" y="134" fill="#f5c26b">[0] · no gap</text>
+
+  <text x="40" y="164" fill="#cfe2f5">[0, 3, 5, 7]</text>
+  <g fill="#1b2a3a" stroke="#67aef9" stroke-width="0.8">
+    <rect x="112" y="156" width="10" height="11"/><rect x="124" y="156" width="10" height="11"/><rect x="136" y="156" width="10" height="11"/><rect x="148" y="156" width="10" height="11"/><rect x="160" y="156" width="10" height="11"/><rect x="172" y="156" width="10" height="11"/><rect x="184" y="156" width="10" height="11"/>
+  </g>
+  <path d="M200 161 H222" stroke="#67aef9" stroke-width="1.4"/><path d="M216 157 L224 161 L216 165 Z" fill="#67aef9"/>
+  <text x="232" y="164" fill="#67aef9">meets oracle</text>
+  <text x="40" y="190" fill="#7f95ab">fuel 1400 ≥ 25·L + 1200 · decide +kernel ≈ 70 ms</text>
+</g>
+<!-- kernel pulse on the arrows: the checker running the program (genuine result: resolves) -->
+<circle r="2.6" fill="#e8edff"><animateMotion dur="2.4s" fill="freeze" path="M104 101 H222"/></circle>
+
+<!-- middle panel: fuel -->
+<line x1="335" y1="64" x2="335" y2="198" stroke="#1f2b3a"/>
+<text x="350" y="76" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#e8edff">halted at k ⇒ same output at k + n</text>
+<line x1="360" y1="120" x2="580" y2="120" stroke="#3a4757"/>
+<line x1="440" y1="112" x2="440" y2="128" stroke="#f5c26b" stroke-dasharray="3 2"/>
+<text x="432" y="134" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#f5c26b">k</text>
+<path d="M360 120 L400 112 L440 104 H580" fill="none" stroke="#5ad6a0" stroke-width="1.6"/>
+<text x="460" y="100" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#5ad6a0">some t, forever</text>
+<circle cx="440" cy="104" r="3" fill="#5ad6a0"/>
+<g font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#7f95ab">
+  <text x="350" y="160">fuel 0: none for p ≠ [] — every pair agrees</text>
+  <text x="350" y="176">except []: halts at 0 with output []</text>
+  <text x="350" y="192" fill="#67aef9">Meets S enc fuel p oracle : decidable</text>
+</g>
+
+<!-- right panel: the open seam -->
+<rect x="610" y="64" width="256" height="134" rx="4" fill="none" stroke="#67aef9" stroke-dasharray="5 3" opacity="0.75"/>
+<text x="620" y="76" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#67aef9">OPEN · road-001 U3a (W2 cut at analysis)</text>
+<path d="M625 100 H760 M625 140 H760" stroke="#2a3644" stroke-dasharray="2 2"/>
+<polyline points="632,140 656,100 680,140 704,100 728,140 752,100" fill="none" stroke="#f9676e" stroke-width="1.3"/>
+<g fill="#f9676e"><circle cx="632" cy="140" r="2.4"/><circle cx="656" cy="100" r="2.4"/><circle cx="680" cy="140" r="2.4"/><circle cx="704" cy="100" r="2.4"/><circle cx="728" cy="140" r="2.4"/><circle cx="752" cy="100" r="2.4"/></g>
+<circle r="3" fill="#f9676e" opacity="0.8"><animateMotion dur="6s" repeatCount="indefinite" path="M632 140 L656 100 L680 140 L704 100 L728 140 L752 100 L728 140 L704 100 L680 140 L656 100 Z"/></circle>
+<g font-family="ui-monospace,Menlo,monospace" font-size="9">
+  <text x="770" y="104" fill="#f9676e">f(θ₂ₖ) = k mod 2</text>
+  <text x="770" y="140" fill="#f9676e">no limit</text>
+  <text x="620" y="160" fill="#cfe2f5">one point per cell: killed by a Dirac</text>
+  <text x="620" y="176" fill="#67aef9">next: cell-averaged 𝔼[f | 𝒟ₙ]</text>
+  <text x="620" y="192" fill="#7f95ab">predictions logged, no Lean written</text>
+</g>
+
+<!-- principle caption -->
+<text x="40" y="214" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#f5c26b">a finite check certifies a program only on the inputs and step budget you name — and the kernel can run that check itself</text>
+
+<!-- metrics footer -->
+<text x="40" y="258" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#cfe2f5">23 theorems · 0 sorry · every one pure-kernel · 7 event strips live of 17 composed, 11 reviewed, 1 refuted</text>
+<text x="712" y="258" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean" data-lean-line="449">FuelBoundedAgreeBF.lean:449 ↗</text>
+
+<!-- attribution -->
+<text x="40" y="295" font-family="Georgia,serif" font-style="italic" font-size="9" fill="#5b6a7c">PhysProof · session 903 · stopped by directive at 21:47 · heartbeat 647</text>
+<text x="620" y="295" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#5b6a7c">hook fix a7187cf49 · W3 783264f17 a1ff01f69 10037ff24</text>
+</svg>

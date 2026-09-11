@@ -1,5 +1,5 @@
 {
-  "total_checks": 46,
+  "total_checks": 48,
   "rows": [
     {
       "target": "audit",
@@ -173,6 +173,22 @@
       "declared_intent": "gate"
     },
     {
+      "target": "architecture-layers",
+      "scripts": [
+        "check-architecture-layers.py"
+      ],
+      "can_fail": true,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": true,
+      "gate_mode_unused": false,
+      "has_control": true,
+      "control_reasons": [
+        "check-architecture-layers.py --self-test"
+      ],
+      "declared_intent": null
+    },
+    {
       "target": "axioms",
       "scripts": [
         "axiom-audit.sh"
@@ -313,8 +329,10 @@
       "recipe_missing": false,
       "gate": false,
       "gate_mode_unused": false,
-      "has_control": false,
-      "control_reasons": [],
+      "has_control": true,
+      "control_reasons": [
+        "controlled by `make module-header-lift-selftest` (derived)"
+      ],
       "declared_intent": null
     },
     {
@@ -389,8 +407,10 @@
       "recipe_missing": false,
       "gate": true,
       "gate_mode_unused": false,
-      "has_control": false,
-      "control_reasons": [],
+      "has_control": true,
+      "control_reasons": [
+        "controlled by `make lei-selftest` (derived)"
+      ],
       "declared_intent": null
     },
     {
@@ -714,13 +734,29 @@
       "has_control": false,
       "control_reasons": [],
       "declared_intent": null
+    },
+    {
+      "target": "docstring-kind-lint",
+      "scripts": [
+        "detect-docstring-kind-mismatch.py"
+      ],
+      "can_fail": false,
+      "recipe_lines": 1,
+      "recipe_missing": false,
+      "gate": false,
+      "gate_mode_unused": true,
+      "has_control": true,
+      "control_reasons": [
+        "detect-docstring-kind-mismatch.py --self-test"
+      ],
+      "declared_intent": null
     }
   ],
   "matrix": {
-    "gate_with_control": 24,
-    "gate_without_control": 12,
-    "advisory_with_control": 3,
-    "advisory_without_control": 7,
+    "gate_with_control": 26,
+    "gate_without_control": 11,
+    "advisory_with_control": 5,
+    "advisory_without_control": 6,
     "recipe_unresolved": 0,
     "syntactic_gate_that_cannot_fail": 10
   },
@@ -746,7 +782,8 @@
     "trust-factor",
     "name-exists-lint",
     "allsets-lint",
-    "rigor-gate-advisory"
+    "rigor-gate-advisory",
+    "docstring-kind-lint"
   ],
   "gate_without_control": [
     "audit",
@@ -755,7 +792,6 @@
     "lint",
     "axioms",
     "envcheck",
-    "doc-stale",
     "pillar-links",
     "nolint-audit",
     "plg-coverage",

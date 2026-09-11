@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-03T19:01:57.910360",
+  "generated": "2026-09-11T06:28:32.105449",
   "stats": {
     "total": 8,
     "open": 7,
@@ -39224,54 +39224,6 @@
       "universe_polymorphism": [],
       "proof_kind": "genuine",
       "provenance": "present"
-    },
-    {
-      "name": "bfRun_add_of_eq_some",
-      "file": "",
-      "line": 0,
-      "status": "orphan-logged",
-      "difficulty": "unknown",
-      "kind": "orphan",
-      "attempt_history": [
-        {
-          "session": 903,
-          "strategy": "direct: induction on fuel k generalising p s; base bfRun p s 0 = some t forces p = [] via List.isEmpty_iff then bfRun_nil; step case splits on bfExecOne p s and recurses with k+1+n rewritten to (k+n)+1",
-          "result": "success",
-          "reason": "bfRun is structural recursion on fuel, so the split-at-h / cases hx : bfExecOne pattern closes in one pass; the carry-forward's named risk did not materialise",
-          "timestamp": "2026-09-10T21:29:28.087133",
-          "lines_written": 20
-        }
-      ],
-      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
-      "attempts": 1,
-      "last_attempt": "2026-09-10T21:29:28.087133",
-      "last_attempt_notes": "[success] direct: induction on fuel k generalising p s; base bfRun p s 0 = some t forces p = [] via List.isEmpty_iff then bfRun_nil; step case splits on bfExecOne p s and recurses with k+1+n rewritten to (k+n)+1: bfRun is structural recursion on fuel, so the split-at-h / cases hx : bfExecOne pattern closes in one pass; the carry-forward's named risk did not materialise",
-      "last_attempt_session": 903,
-      "last_real_attempt_session": 903
-    },
-    {
-      "name": "it_from_bit_via_meets",
-      "file": "",
-      "line": 0,
-      "status": "orphan-logged",
-      "difficulty": "unknown",
-      "kind": "orphan",
-      "attempt_history": [
-        {
-          "session": 903,
-          "strategy": "direct: it_from_bit re-derived through BFFuelBoundedMeets \u2014 gapDetectorUnary_correct gives the meets instance on any Finset of spectra, hasGap_iff_finiteSpectrumHasGap + cases on hasGap turns the oracle equality into the it_from_bit iff, singleton Finset recovers the original statement",
-          "result": "success",
-          "reason": "statement-for-statement recovery of it_from_bit; axiom closure the standard three",
-          "timestamp": "2026-09-10T21:29:28.198844",
-          "lines_written": 30
-        }
-      ],
-      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
-      "attempts": 1,
-      "last_attempt": "2026-09-10T21:29:28.198844",
-      "last_attempt_notes": "[success] direct: it_from_bit re-derived through BFFuelBoundedMeets \u2014 gapDetectorUnary_correct gives the meets instance on any Finset of spectra, hasGap_iff_finiteSpectrumHasGap + cases on hasGap turns the oracle equality into the it_from_bit iff, singleton Finset recovers the original statement: statement-for-statement recovery of it_from_bit; axiom closure the standard three",
-      "last_attempt_session": 903,
-      "last_real_attempt_session": 903
     }
   ],
   "nodes": [
@@ -45225,6 +45177,62 @@
           "title": "Engels et al. 2025, Not All Language Model Features Are One-Dimensionally Linear",
           "url": "https://arxiv.org/abs/2405.14860",
           "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "id": "fuel_bounded_agree_bf",
+      "label": "Fuel-Bounded Agreement on the Brainfuck Interpreter (it_from_bit as an instance)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "verification_asymmetry",
+        "bf_it_from_bit",
+        "bf_gap_correctness",
+        "bf_interpreter"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "The decidable half of the verification asymmetry stated DIRECTLY on PhysProof's fuel-bounded Brainfuck interpreter, so that it_from_bit is literally an instance of it rather than an analogue. (i) BFFuelBoundedAgree S fuel p p' \u2014 two BF programs agree on every input in a finite set S within a fuel budget \u2014 is a finite conjunction of Option (List UInt8) equalities and its Decidable instance is inferred; it is reflexive, symmetric, transitive and antitone in S. (ii) The specification gap in miniature, with its one exception named: at fuel 0 every pair of NONEMPTY programs agrees vacuously (bfFuelBoundedAgree_zero_of_ne_nil), because bfRun p s 0 = none for p \u2260 [] \u2014 but the empty program halts at fuel 0 with output [] (bfRunOnInput_nil_zero). (iii) A halted run is stable under more fuel: bfRun p s k = some t \u2192 bfRun p s (k + n) = some t (bfRun_add_of_eq_some, induction on fuel), with corollaries for bfRunOnInput and for agreement of halted runs (bfFuelBoundedAgree_of_le). (iv) BFFuelBoundedMeets S enc fuel p oracle \u2014 a program meets a specification, written on the physics side and reached through an encoder \u2014 is decidable for the same reason; two programs meeting one oracle agree on the encoded set. (v) THE INSTANCE: with gapOracle spec := some [if hasGap spec then 1 else 0], the 102-instruction gap detector meets gapOracle on every finite set of spectra at every fuel above each member's bound (gapDetector_meets_gapOracle, from gapDetectorUnary_correct); meeting gapOracle is exactly the it_from_bit equivalence for any program (it_from_bit_of_meets); and it_from_bit itself is recovered statement-for-statement through the layer (it_from_bit_via_meets). (vi) The decidable half made literal \u2014 gapDetector_meets_gapOracle_three_spectra closes by pure-kernel decide on three spectra at fuel 1400 in about 70 ms of kernel time. (vii) The limit: agreement on every finite set at every budget is extensional equality of bfRunOnInput (bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree). Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded, no native_decide.",
+      "relevance": "VerificationAsymmetry (s902) proved the needle/haystack asymmetry for Mathlib's partial-recursive codes and said, in its narrative, that it_from_bit lives in the finite decidable regime \"by analogy\" \u2014 the Brainfuck interpreter was never the object of FuelBoundedAgree. TegmarkIPAM's bridge C25 (a_self_exported_algorithm_exists) rests on that analogy. This module removes it: the agreement predicate is stated on bfRunOnInput itself, the gap detector is shown to meet a specification written on FiniteSpectrum through the unary encoder, and it_from_bit is re-derived as the singleton instance. Because bfRun is structural recursion on fuel, the kernel executes the interpreter under decide \u2014 the path Mathlib's well-founded evaln cannot take \u2014 so the \"decidable half\" is not just decidable in principle but kernel-checked in practice, with the wall-time measured and recorded.",
+      "diffRationale": "Medium by the carry-forward's own estimate; in the event every statement closed on its first probe. The one named risk \u2014 fuel monotonicity of a halted run \u2014 is a two-case induction on fuel generalising program and state, because bfRun is structural on fuel and bfRun p s 0 = some t forces p = []. The it_from_bit instance is an eta-expansion of gapDetectorUnary_correct once the specification predicate is generalised over an encoder, which is what lets the oracle live on spectra (where hasGap is defined) while the program runs on bytes \u2014 no decode-of-unary lemma is needed. Zero sorrys, zero axioms.",
+      "ref": "Tegmark, IPAM 2026 lecture (YouTube nRrt7AczYV4) 37:03\u201338:36 and 42:14\u201343:15; Tegmark & Omohundro, arXiv:2309.01933 (2023); Dalrymple et al., arXiv:2405.06624 (2024); Wheeler, Information, Physics, Quantum (1990); Winskel, The Formal Semantics of Programming Languages (1993) ch. 4; PhysProof docs/AXIOM-LEDGER.md \u00a73 (s787)",
+      "url": "https://physproof.thisness.us/extractable-fraction",
+      "links": [
+        {
+          "title": "The Extractable Fraction, Compiled (paper)",
+          "url": "https://physproof.thisness.us/extractable-fraction",
+          "type": "paper"
+        },
+        {
+          "title": "Tegmark & Omohundro 2023, Provably safe systems",
+          "url": "https://arxiv.org/abs/2309.01933",
+          "type": "paper"
+        },
+        {
+          "title": "Dalrymple et al. 2024, Towards Guaranteed Safe AI",
+          "url": "https://arxiv.org/abs/2405.06624",
+          "type": "paper"
+        },
+        {
+          "title": "Tegmark, IPAM 2026 lecture (YouTube nRrt7AczYV4)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "type": "paper"
+        },
+        {
+          "title": "Wheeler 1990, Information, Physics, Quantum",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "type": "paper"
+        },
+        {
+          "title": "Brainfuck",
+          "url": "https://en.wikipedia.org/wiki/Brainfuck",
+          "type": "wiki"
         }
       ],
       "axiom_count": 0,

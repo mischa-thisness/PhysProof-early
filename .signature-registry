@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-03T19:01:54.370998",
+  "generated": "2026-09-11T06:28:28.477744",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -27704,6 +27704,238 @@
       "kind": "theorem",
       "signature": "theorem parallelogram_iff {E : Type*} [AddCommGroup E] [Module \u211d E] (a b : E) (hb : b \u2260 0) (i j m n : \u2115) : linearEmbedding a b i + linearEmbedding a b j = linearEmbedding a b m + linearEmbedding a b n \u2194 i + j = m + n",
       "hash": "274bdee3469409b0"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::BFFuelBoundedAgree": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 222,
+      "name": "BFFuelBoundedAgree",
+      "kind": "def",
+      "signature": "def BFFuelBoundedAgree (S : Finset (List UInt8)) (fuel : \u2115) (p p' : List BFInstruction) : Prop := \u2200 inp \u2208 S, bfRunOnInput p inp fuel = bfRunOnInput p' inp fuel /",
+      "hash": "8c607ad968ccae3c"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::instDecidableBFFuelBoundedAgree": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 228,
+      "name": "instDecidableBFFuelBoundedAgree",
+      "kind": "instance",
+      "signature": "instance instDecidableBFFuelBoundedAgree (S : Finset (List UInt8)) (fuel : \u2115) (p p' : List BFInstruction) : Decidable (BFFuelBoundedAgree S fuel p p')",
+      "hash": "686bdc1a6885914f"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedAgree_refl": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 233,
+      "name": "bfFuelBoundedAgree_refl",
+      "kind": "theorem",
+      "signature": "theorem bfFuelBoundedAgree_refl (S : Finset (List UInt8)) (fuel : \u2115) (p : List BFInstruction) : BFFuelBoundedAgree S fuel p p",
+      "hash": "f8a195bed9f5a6ca"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedAgree_symm": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 238,
+      "name": "bfFuelBoundedAgree_symm",
+      "kind": "theorem",
+      "signature": "theorem bfFuelBoundedAgree_symm {S : Finset (List UInt8)} {fuel : \u2115} {p p' : List BFInstruction} (h : BFFuelBoundedAgree S fuel p p') : BFFuelBoundedAgree S fuel p' p",
+      "hash": "6c6f0f17e71977e5"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedAgree_trans": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 243,
+      "name": "bfFuelBoundedAgree_trans",
+      "kind": "theorem",
+      "signature": "theorem bfFuelBoundedAgree_trans {S : Finset (List UInt8)} {fuel : \u2115} {p p' p'' : List BFInstruction} (h : BFFuelBoundedAgree S fuel p p') (h' : BFFuelBoundedAgree S fuel p' p'') : BFFuelBoundedAgree S fuel p p''",
+      "hash": "32ae42ea4fa9f3c1"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedAgree_mono": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 251,
+      "name": "bfFuelBoundedAgree_mono",
+      "kind": "theorem",
+      "signature": "theorem bfFuelBoundedAgree_mono {S S' : Finset (List UInt8)} (hS : S \u2286 S') {fuel : \u2115} {p p' : List BFInstruction} (h : BFFuelBoundedAgree S' fuel p p') : BFFuelBoundedAgree S fuel p p'",
+      "hash": "b74883cac725e662"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRun_zero_of_ne_nil": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 259,
+      "name": "bfRun_zero_of_ne_nil",
+      "kind": "theorem",
+      "signature": "theorem bfRun_zero_of_ne_nil (p : List BFInstruction) (hp : p \u2260 []) (s : BFState) : bfRun p s 0 = none",
+      "hash": "31e11e452ecce820"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRunOnInput_zero_of_ne_nil": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 264,
+      "name": "bfRunOnInput_zero_of_ne_nil",
+      "kind": "theorem",
+      "signature": "theorem bfRunOnInput_zero_of_ne_nil (p : List BFInstruction) (hp : p \u2260 []) (inp : List UInt8) : bfRunOnInput p inp 0 = none",
+      "hash": "533727b5a3801394"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedAgree_zero_of_ne_nil": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 279,
+      "name": "bfFuelBoundedAgree_zero_of_ne_nil",
+      "kind": "theorem",
+      "signature": "theorem bfFuelBoundedAgree_zero_of_ne_nil (S : Finset (List UInt8)) {p p' : List BFInstruction} (hp : p \u2260 []) (hp' : p' \u2260 []) : BFFuelBoundedAgree S 0 p p'",
+      "hash": "b588bd0c63f52db1"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRunOnInput_nil_zero": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 287,
+      "name": "bfRunOnInput_nil_zero",
+      "kind": "theorem",
+      "signature": "theorem bfRunOnInput_nil_zero (inp : List UInt8) : bfRunOnInput [] inp 0 = some [] := by simp [bfRunOnInput, bfRun, BFState.initial] /-! ## A halted run is stable under more fuel -/ /",
+      "hash": "752e2a38d2657538"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRun_nil": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 293,
+      "name": "bfRun_nil",
+      "kind": "theorem",
+      "signature": "theorem bfRun_nil (s : BFState) : \u2200 n : \u2115, bfRun [] s n = some s | 0 => by simp [bfRun] | _ + 1 => by simp [bfRun, bfExecOne] /",
+      "hash": "380733245efed619"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRun_add_of_eq_some": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 303,
+      "name": "bfRun_add_of_eq_some",
+      "kind": "theorem",
+      "signature": "theorem bfRun_add_of_eq_some : \u2200 (k : \u2115) (p : List BFInstruction) (s t : BFState), bfRun p s k = some t \u2192 \u2200 n : \u2115, bfRun p s (k + n) = some t | 0, p, s, t, h, n => by simp only [bfRun] at h split at h \u00b7 rename_i hp have hp' : p = []",
+      "hash": "95ce59ef58b99e64"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRun_of_eq_some_of_le": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 326,
+      "name": "bfRun_of_eq_some_of_le",
+      "kind": "theorem",
+      "signature": "theorem bfRun_of_eq_some_of_le {p : List BFInstruction} {s t : BFState} {k : \u2115} (h : bfRun p s k = some t) {k' : \u2115} (hk : k \u2264 k') : bfRun p s k' = some t",
+      "hash": "74900aad603e66b7"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRunOnInput_of_eq_some_of_le": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 333,
+      "name": "bfRunOnInput_of_eq_some_of_le",
+      "kind": "theorem",
+      "signature": "theorem bfRunOnInput_of_eq_some_of_le {p : List BFInstruction} {inp out : List UInt8} {k : \u2115} (h : bfRunOnInput p inp k = some out) {k' : \u2115} (hk : k \u2264 k') : bfRunOnInput p inp k' = some out",
+      "hash": "2a67ccc6a32f6a1a"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedAgree_of_le": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 346,
+      "name": "bfFuelBoundedAgree_of_le",
+      "kind": "theorem",
+      "signature": "theorem bfFuelBoundedAgree_of_le {S : Finset (List UInt8)} {fuel : \u2115} {p p' : List BFInstruction} (h : BFFuelBoundedAgree S fuel p p') (hhalt : \u2200 inp \u2208 S, (bfRunOnInput p inp fuel).isSome) {fuel' : \u2115} (hk : fuel \u2264 fuel') : BFFuelBoundedAgree S fuel' p p'",
+      "hash": "635e328349f8ed6c"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::BFFuelBoundedMeets": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 364,
+      "name": "BFFuelBoundedMeets",
+      "kind": "def",
+      "signature": "def BFFuelBoundedMeets {\u03b1 : Type} (S : Finset \u03b1) (enc : \u03b1 \u2192 List UInt8) (fuel : \u2115) (p : List BFInstruction) (oracle : \u03b1 \u2192 Option (List UInt8)) : Prop",
+      "hash": "3a6fb0aea2911f5f"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::instDecidableBFFuelBoundedMeets": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 370,
+      "name": "instDecidableBFFuelBoundedMeets",
+      "kind": "instance",
+      "signature": "instance instDecidableBFFuelBoundedMeets {\u03b1 : Type} (S : Finset \u03b1) (enc : \u03b1 \u2192 List UInt8) (fuel : \u2115) (p : List BFInstruction) (oracle : \u03b1 \u2192 Option (List UInt8)) : Decidable (BFFuelBoundedMeets S enc fuel p oracle)",
+      "hash": "d0ddbbbbe4827dab"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedAgree_of_meets": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 377,
+      "name": "bfFuelBoundedAgree_of_meets",
+      "kind": "theorem",
+      "signature": "theorem bfFuelBoundedAgree_of_meets {\u03b1 : Type} {S : Finset \u03b1} {enc : \u03b1 \u2192 List UInt8} {fuel : \u2115} {p p' : List BFInstruction} {oracle : \u03b1 \u2192 Option (List UInt8)} (h : BFFuelBoundedMeets S enc fuel p oracle) (h' : BFFuelBoundedMeets S enc fuel p' oracle) : BFFuelBoundedAgree (S.image enc) fuel p p'",
+      "hash": "6ca297e77e0bef5c"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedMeets_of_le": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 387,
+      "name": "bfFuelBoundedMeets_of_le",
+      "kind": "theorem",
+      "signature": "theorem bfFuelBoundedMeets_of_le {\u03b1 : Type} {S : Finset \u03b1} {enc : \u03b1 \u2192 List UInt8} {fuel : \u2115} {p : List BFInstruction} {oracle : \u03b1 \u2192 Option (List UInt8)} (h : BFFuelBoundedMeets S enc fuel p oracle) (hsome : \u2200 a \u2208 S, (oracle a).isSome) {fuel' : \u2115} (hk : fuel \u2264 fuel') : BFFuelBoundedMeets S enc fuel' p oracle",
+      "hash": "67962d427e9f98d1"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::gapOracle": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 402,
+      "name": "gapOracle",
+      "kind": "def",
+      "signature": "def gapOracle (spec : FiniteSpectrum) : Option (List UInt8) := some [if hasGap spec then 1 else 0] /",
+      "hash": "83ae5746082475f4"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::gapOracle_isSome": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 406,
+      "name": "gapOracle_isSome",
+      "kind": "theorem",
+      "signature": "theorem gapOracle_isSome (spec : FiniteSpectrum) : (gapOracle spec).isSome := rfl /",
+      "hash": "6d5adb9c794b05c4"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::gapDetector_meets_gapOracle": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 414,
+      "name": "gapDetector_meets_gapOracle",
+      "kind": "theorem",
+      "signature": "theorem gapDetector_meets_gapOracle (T : Finset FiniteSpectrum) (fuel : \u2115) (hfuel : \u2200 spec \u2208 T, (encodeUnary spec).length * 25 + 1200 \u2264 fuel) : BFFuelBoundedMeets T encodeUnary fuel gapDetectorUnaryAST gapOracle",
+      "hash": "cd10ec388bcb30ba"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::it_from_bit_of_meets": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 425,
+      "name": "it_from_bit_of_meets",
+      "kind": "theorem",
+      "signature": "theorem it_from_bit_of_meets {T : Finset FiniteSpectrum} {fuel : \u2115} {p : List BFInstruction} (h : BFFuelBoundedMeets T encodeUnary fuel p gapOracle) : \u2200 spec \u2208 T, (\u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394) \u2194 bfRunOnInput p (encodeUnary spec) fuel = some [1]",
+      "hash": "683f6154bba93cdc"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::it_from_bit_on_finset": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 436,
+      "name": "it_from_bit_on_finset",
+      "kind": "theorem",
+      "signature": "theorem it_from_bit_on_finset (T : Finset FiniteSpectrum) (fuel : \u2115) (hfuel : \u2200 spec \u2208 T, (encodeUnary spec).length * 25 + 1200 \u2264 fuel) : \u2200 spec \u2208 T, (\u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394) \u2194 bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1]",
+      "hash": "a5f3ea530d6f9b6c"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::it_from_bit_via_meets": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 449,
+      "name": "it_from_bit_via_meets",
+      "kind": "theorem",
+      "signature": "theorem it_from_bit_via_meets (spec : FiniteSpectrum) (fuel : Nat) (hfuel : (encodeUnary spec).length * 25 + 1200 \u2264 fuel) : (\u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394) \u2194 bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1]",
+      "hash": "1717f394754eb2c9"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::gapDetector_meets_gapOracle_of_le": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 459,
+      "name": "gapDetector_meets_gapOracle_of_le",
+      "kind": "theorem",
+      "signature": "theorem gapDetector_meets_gapOracle_of_le (T : Finset FiniteSpectrum) {fuel fuel' : \u2115} (h : BFFuelBoundedMeets T encodeUnary fuel gapDetectorUnaryAST gapOracle) (hk : fuel \u2264 fuel') : BFFuelBoundedMeets T encodeUnary fuel' gapDetectorUnaryAST gapOracle",
+      "hash": "f96f0a80d44a2133"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::gapDetector_meets_gapOracle_three_spectra": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 474,
+      "name": "gapDetector_meets_gapOracle_three_spectra",
+      "kind": "theorem",
+      "signature": "theorem gapDetector_meets_gapOracle_three_spectra : BFFuelBoundedMeets ({[0, 2], [0, 1, 2], [0, 3, 5, 7]} : Finset FiniteSpectrum) encodeUnary 1400 gapDetectorUnaryAST gapOracle",
+      "hash": "c70747c77c099876"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 486,
+      "name": "bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree",
+      "kind": "theorem",
+      "signature": "theorem bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree (p p' : List BFInstruction) : (\u2200 (S : Finset (List UInt8)) (fuel : \u2115), BFFuelBoundedAgree S fuel p p') \u2194 bfRunOnInput p = bfRunOnInput p'",
+      "hash": "6d9422af42fd0c8e"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::gapDetectorUnaryAST_ne_nil": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 506,
+      "name": "gapDetectorUnaryAST_ne_nil",
+      "kind": "theorem",
+      "signature": "private theorem gapDetectorUnaryAST_ne_nil : gapDetectorUnaryAST \u2260 [] := by decide /",
+      "hash": "994e5e563cd52840"
     },
     "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean::schwarzschildTR": {
       "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",

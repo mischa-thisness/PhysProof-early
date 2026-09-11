@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-03T19:01:59.038684",
+  "generated": "2026-09-11T06:28:33.279669",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -38621,6 +38621,106 @@
       "session": 902,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Probe-then-promote worked again.** W1 elaborated every statement in a",
+      "session": 903,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Stating the predicate on the interpreter, not on Partrec codes, was the",
+      "session": 903,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The adversarial reviewer earned its place.** Every strip that reached the",
+      "session": 903,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**What didn't:** the stop cut W2 at the exact point where the analysis",
+      "session": 903,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Rejected alternative:** emitting the strips as `figure` (the decoration",
+      "session": 903,
+      "heading": "What worked",
+      "sorry_refs": [
+        "figure"
+      ]
+    },
+    {
+      "description": "Generalise a fuel-bounded specification predicate over an encoder (`enc : \u03b1",
+      "session": 903,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Fuel monotonicity of a structurally-fuelled interpreter: induction on the",
+      "session": 903,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "State a vacuity theorem with the exception as a hypothesis and record the",
+      "session": 903,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Plant the countermodel before the construction: for a sampling-rule repair,",
+      "session": 903,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(a) What Lean forced:**",
+      "session": 903,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The exception to the vacuity.** Mathlib's `evaln 0 c n = none` holds for",
+      "session": 903,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "evaln 0 c n = none"
+      ]
+    },
+    {
+      "description": "**Fuel is a bound, not a count.** The kernel ran three detector executions",
+      "session": 903,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The oracle must live on the physics type.** With `oracle : \u03b1 \u2192 Option",
+      "session": 903,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**(b) What was revealing:**",
+      "session": 903,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The verification asymmetry's decidable half was, until today, a fact about",
+      "session": 903,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The countermodel that has blocked road-001 for seven sessions is not about",
+      "session": 903,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -42661,16 +42761,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "lattice_rectangle",
-      "description": "The module I had just written called rectangleLoop a loop and nothing in the build knew what a loop was. A List (Edge x Bool) carries no connectivity. Added IsWalk + rectangleLoop_isClosed, then mutation-proved the negative control: put the return legs back in the correct order and decide reports it"
-    },
-    {
-      "type": "discovery",
-      "context": "papers_render",
-      "description": "The <-in-math class closed: 29 comparison operators escaped to \\lt across 15 papers, 4 deliberate <code> tags in \\text{} left alone. Boundary found by my own self-test failing on my expectation -- HTML5 needs a LETTER after < to open a tag, so i<2n was never a defect. Plus a bare \\end{} in CouplingU"
-    },
-    {
       "type": "strategy",
       "context": "session_896",
       "description": "session 896: briefing ingested; specific strategy events to follow as work begins"
@@ -42879,6 +42969,46 @@
       "type": "pattern",
       "context": "honest_gaps",
       "description": "s902: deploy_tools_not_minds_is_ought is the is\u2192ought gap's seventh independent arrival (after In-Verse Elephant \u00a78, Tao's values codification, the Common Model's norm-fixing, \u2026): a deployment recommendation is a value choice no theorem about extractability reaches || Every paper in the series event"
+    },
+    {
+      "type": "strategy",
+      "context": "session_903",
+      "description": "session 903: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_903",
+      "description": "Session 903 plan under an art-per-activity mandate: (W1) state fuel-bounded agreement DIRECTLY on the BF interpreter so a_self_exported_algorithm_exists stops being an analogy and it_from_bit becomes its instance; (W2) road-001 U3a \u2014 test midpoint vs cell-averaged dyadic sampling against no_limit_at"
+    },
+    {
+      "type": "strategy",
+      "context": "end-session.sh",
+      "description": "W3 item 1 (prop-2026-08-30-004 a): the s891 box already names make deploy, but it reads HEAD even when Phase D had nothing to commit, so a second make end re-warns about a commit that may be another session's; and it never emits the pipeline_step the proposal asked for. Plan: gate on a fresh commit,"
+    },
+    {
+      "type": "strategy",
+      "context": "FuelBoundedAgreeBF",
+      "description": "Stating fuel-bounded agreement directly on the BF interpreter (bfRunOnInput), not via Partrec codes: BFFuelBoundedAgree S fuel p p' as a Finset-bounded forall over Option (List UInt8) equalities, so Decidable is inferred; BFFuelBoundedMeets generalised over an encoder alpha -> List UInt8 so the gap "
+    },
+    {
+      "type": "strategy",
+      "context": "emission-compliance.py",
+      "description": "W3 item 2 (prop-2026-08-19-002): record_session dedupes by session number and appends, so whichever make end runs LAST owns the row \u2014 s851 saw 100/100 (25 activity) replaced by 22/100 (2 activity) from the post-close-out window. Plan: at --record time, compare the incoming window's manual_activity w"
+    },
+    {
+      "type": "discovery",
+      "context": "bfRun_add_of_eq_some",
+      "description": "The carry-forward's named risk \u2014 fuel monotonicity of a halted BF run \u2014 closed on the first probe: bfRun is structural recursion on fuel, so induction on k generalising p and s works with the base case forced to p = [] by bfRun p s 0 = some t (List.isEmpty_iff) and bfRun [] s n = some s, and the ste"
+    },
+    {
+      "type": "pattern",
+      "context": "FuelBoundedAgreeBF",
+      "description": "Pattern worth keeping: state a fuel-bounded specification predicate generalised over an encoder (alpha -> List UInt8) rather than on raw inputs, so the oracle lives on the physics type and correctness theorems of the form 'bfRunOnInput p (enc a) fuel = spec a' become instances by eta-expansion. The "
+    },
+    {
+      "type": "strategy",
+      "context": "road-001-U3a",
+      "description": "s903 plan: the s900 countermodel kills LEFT-ENDPOINT sampling because a Dirac mass at 1/3 sits inside a cell whose left endpoint hops along the truncations of 1/3, and an indicator that is hot on every other hop makes the readings alternate. Any rule that samples ONE point per cell has the same expo"
     }
   ],
   "effectiveness": [
@@ -48350,10 +48480,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5280,
+    "journal_insights": 5296,
     "successful_attempts": 327,
     "failed_attempts": 249,
-    "activity_events": 44,
+    "activity_events": 50,
     "effectiveness_scored": 356
   },
   "by_module": {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-03T19:01:54.081343",
+  "generated": "2026-09-11T06:28:28.170805",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -5619,6 +5619,87 @@
         "confidence": 88,
         "breaks": "the wall-clock picture suggests a network adopts rotation because it is natural; the theorems say only that rotation computes modular addition and that a shelf of dials cannot count \u2014 nothing here shows a trained network will discover either, and the readout theorem does not say the right hour is the ONLY one scoring highest.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"40\" r=\"28\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"12\" x2=\"40\" y2=\"17\" stroke=\"var(--text3)\"/>\n  <line x1=\"68\" y1=\"40\" x2=\"63\" y2=\"40\" stroke=\"var(--text3)\"/>\n  <line x1=\"40\" y1=\"68\" x2=\"40\" y2=\"63\" stroke=\"var(--text3)\"/>\n  <line x1=\"12\" y1=\"40\" x2=\"17\" y2=\"40\" stroke=\"var(--text3)\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"40\" y2=\"18\" stroke=\"var(--text3)\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"58\" y2=\"26\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <circle cx=\"40\" cy=\"40\" r=\"2.2\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <path d=\"M40 22 A18 18 0 0 1 54.2 29\" stroke=\"var(--amber)\" stroke-width=\"1.8\"/>\n  <path d=\"M53.7 24.3 L54.2 29 L49.8 27.4\" stroke=\"var(--amber)\" stroke-width=\"1.8\"/>\n  <circle cx=\"58\" cy=\"26\" r=\"2.4\" stroke=\"var(--red)\"/>\n  <text x=\"36\" y=\"77\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">+b</text>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Tegmark, \"Neural network interpretability: symmetry, geometry and formal verification\", IPAM lecture, recorded 2026-09-01 (YouTube nRrt7AczYV4)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "42:14\u201343:15: the needle/haystack asymmetry; 37:03\u201338:36: the Asymptotic Internal Transparency Conjecture. The decidable half of the asymmetry is here stated on the interpreter that runs PhysProof's own self-exported algorithm.",
+          "urls": [
+            "https://www.youtube.com/watch?v=nRrt7AczYV4"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Tegmark & Omohundro, \"Provably safe systems: the only path to controllable AGI\", arXiv:2309.01933 (2023)",
+          "url": "https://arxiv.org/abs/2309.01933",
+          "doi": "10.48550/arXiv.2309.01933",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "\u00a75: proofs 'are fast and simple to verify'. `gapDetector_meets_gapOracle_three_spectra` is the fast verification, executed by the kernel: about 70 ms for three spectra.",
+          "urls": [
+            "https://arxiv.org/abs/2309.01933"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Dalrymple, Skalse, Bengio, Russell, Tegmark, Seshia, Omohundro, Szegedy, Goldhaber, Ammann, Abate, Halpern, Barrett, Zhao, Zhi-Xuan, Wing, Tenenbaum, \"Towards Guaranteed Safe AI: A Framework for Ensuring Robust and Reliable AI Systems\", arXiv:2405.06624 (2024)",
+          "url": "https://arxiv.org/abs/2405.06624",
+          "doi": "10.48550/arXiv.2405.06624",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The specification gap \u2014 'a substantial gap between what was specified and what was intended' \u2014 is `bfFuelBoundedAgree_zero_of_ne_nil`, with its one exception `bfRunOnInput_nil_zero` stated rather than hidden.",
+          "urls": [
+            "https://arxiv.org/abs/2405.06624"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Wheeler, \"Information, Physics, Quantum: The Search for Links\", in Zurek (ed.), Complexity, Entropy, and the Physics of Information, Addison-Wesley (1990)",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "It from bit. `it_from_bit_via_meets` recovers PhysProof.it_from_bit statement-for-statement as the singleton instance of `BFFuelBoundedMeets`.",
+          "urls": [
+            "https://philpapers.org/rec/WHEIPQ"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Winskel, The Formal Semantics of Programming Languages (1993)",
+          "url": "https://doi.org/10.7551/mitpress/3054.001.0001",
+          "doi": "10.7551/mitpress/3054.001.0001",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Chapter 4: induction on the structure of an evaluation. `bfRun_add_of_eq_some` is an induction on the fuel of a structurally fuel-recursive interpreter.",
+          "urls": [
+            "https://doi.org/10.7551/mitpress/3054.001.0001"
+          ]
+        }
+      ],
+      "narrative": "VerificationAsymmetry (session 902) proved both halves of Tegmark's needle/haystack\nasymmetry for Mathlib's partial-recursive codes, and its decidable half \u2014\nFuelBoundedAgree S k c c' := \u2200 n \u2208 S, evaln k c n = evaln k c' n \u2014 was the finite\nregime in which, the narrative said, PhysProof's own it_from_bit lives. That was an\nanalogy: evaln is Mathlib's step-bounded evaluator for Nat.Partrec.Code, and the\n102-instruction Brainfuck gap detector is run by a different machine, bfRun, whose\nfuel is a different fuel. TegmarkIPAM's bridge C25, a_self_exported_algorithm_exists,\ninherits the analogy. This module states fuel-bounded agreement on the Brainfuck\ninterpreter itself and shows that it_from_bit is an instance of it \u2014 literally, by\nre-deriving it through the new layer \u2014 without encoding Brainfuck programs as\npartial-recursive codes (the carry-forward named that encoding as the risk to avoid).\n\nAGREEMENT ON THE INTERPRETER (`BFFuelBoundedAgree`, `instDecidableBFFuelBoundedAgree`,\n`bfFuelBoundedAgree_refl`, `_symm`, `_trans`, `_mono`). Two programs p, p' agree on a\nfinite set S of input byte-lists within fuel budget `fuel` when bfRunOnInput p inp fuel\n= bfRunOnInput p' inp fuel for every inp \u2208 S. This is a Finset-bounded conjunction of\nequalities in Option (List UInt8), so its Decidable instance is inferred by unfolding.\nIt is an equivalence relation on programs for each (S, fuel), and antitone in S.\n\nTHE SPECIFICATION GAP, WITH ITS EXCEPTION (`bfRun_zero_of_ne_nil`,\n`bfRunOnInput_zero_of_ne_nil`, `bfFuelBoundedAgree_zero_of_ne_nil`,\n`bfRunOnInput_nil_zero`). Mathlib's evaln 0 c n is none for every code, so on that\nside every pair agrees at fuel 0. On the Brainfuck side the statement is true of every\nNONEMPTY program \u2014 bfRun p s 0 = none when p \u2260 [] \u2014 and false of exactly one program:\nthe empty one, which halts at fuel 0 with output []. The vacuity theorem carries both\nne_nil hypotheses and the exception is recorded as a theorem of its own rather than\nabsorbed into a weaker statement. Dalrymple et al.'s \"substantial gap between what was\nspecified and what was intended\" is the content of the first; the honesty of the\nsecond is that a zero-step budget does certify one thing.\n\nA HALTED RUN IS STABLE UNDER MORE FUEL (`bfRun_nil`, `bfRun_add_of_eq_some`,\n`bfRun_of_eq_some_of_le`, `bfRunOnInput_of_eq_some_of_le`, `bfFuelBoundedAgree_of_le`).\nThis was the carry-forward's named risk and it closed on the first probe: bfRun is\nstructural recursion on fuel, so induction on k generalising the program and the state\nworks, with the base case forced to p = [] by bfRun p s 0 = some t, and the step case\na single case split on bfExecOne p s. So a certificate at fuel k is a certificate at\nevery larger fuel, and two halted runs that agree keep agreeing. The inline test uses\nthis to lift a kernel-checked run at fuel 1400 to fuel 5000 without re-running the\ninterpreter.\n\nMEETING A SPECIFICATION THROUGH AN ENCODER (`BFFuelBoundedMeets`,\n`instDecidableBFFuelBoundedMeets`, `bfFuelBoundedAgree_of_meets`,\n`bfFuelBoundedMeets_of_le`). The specification is written on the physics side \u2014 an\noracle \u03b1 \u2192 Option (List UInt8) on a type \u03b1 of physical objects \u2014 and the program is\ngraded through an encoder \u03b1 \u2192 List UInt8. Decidable for the same reason as agreement;\ntwo programs meeting one oracle agree on the encoded set; and a met specification\nwhose values are all `some` stays met at every larger fuel. The generalisation over\nthe encoder is the whole trick: it is exactly the shape of gapDetectorUnary_correct,\nso no decode-of-unary lemma is needed.\n\nTHE INSTANCE (`gapOracle`, `gapOracle_isSome`, `gapDetector_meets_gapOracle`,\n`it_from_bit_of_meets`, `it_from_bit_on_finset`, `it_from_bit_via_meets`,\n`gapDetector_meets_gapOracle_of_le`). With gapOracle spec := some [if hasGap spec then 1\nelse 0], the gap detector meets gapOracle on every finite set of spectra at every fuel\nabove each member's bound \u2014 that is gapDetectorUnary_correct, member by member. Meeting\ngapOracle is exactly the it_from_bit equivalence, for ANY program: hasGap_iff_\nfiniteSpectrumHasGap turns the oracle's Boolean into the propositional gap. And\nit_from_bit itself is recovered statement-for-statement as the singleton instance.\nSo TegmarkIPAM's C25 no longer rests on an analogy between two fuels: the self-exported\nalgorithm meets a decidable, fuel-bounded specification on the very interpreter that\nruns it.\n\nTHE DECIDABLE HALF, LITERALLY (`gapDetector_meets_gapOracle_three_spectra`). Three\nspectra \u2014 [0, 2], [0, 1, 2], [0, 3, 5, 7] \u2014 at fuel 1400, closed by pure-kernel decide\nand locked by assert_pure_kernel. Measured: about 70 ms of kernel type-checking for the\nwhole statement, against the ~1 s per run recorded in session 787 \u2014 fuel is an upper\nbound and the detector halts after a few hundred steps. The same fact is proved a\nsecond time from the theorem, with the fuel hypothesis discharged by decide, so the\nexecuted run and the proved bound are seen to agree.\n\nTHE LIMIT (`bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree`). Agreement on every finite\nset at every budget is extensional equality of bfRunOnInput \u2014 the Brainfuck form of\neval_eq_of_forall_fuelBoundedAgree. The undecidable predicate is the limit of the\ndecidable ones here too; this module does not prove a Rice theorem for Brainfuck and\ndoes not claim one.\n\nHonest scope. (1) Nothing here encodes Brainfuck into Nat.Partrec.Code; the two\nFuelBoundedAgree predicates are siblings, not one predicate. (2) The oracle is on\nFiniteSpectrum, not on byte-lists; a program that meets gapOracle through encodeUnary\nis certified on encoded inputs only, and this module says nothing about its behaviour\non byte-lists that are not encodings. (3) The fuel-0 exception is real and is stated,\nnot smoothed over. (4) Nothing is claimed about the extractable fraction, intelligence,\nor the truth of Tegmark's conjecture; the module makes one bridge theorem literal.",
+      "plain": {
+        "text": "Last session proved that checking a program's answer is cheap and finding one is not, but it proved it about a textbook machine, and then said \"and our toy computer lives in the same cheap-to-check world\" \u2014 a comparison, not a theorem. This file makes the comparison a theorem by grading the toy computer in its own language. Pick a finite list of inputs and a step budget; two programs agree if they give the same answer on every listed input within the budget, and a program meets a specification if its answers match an answer key. Because the toy computer's step counter is a plain countdown, the proof checker itself can run the programs and grade them \u2014 three physics spectra, graded in about a fourteenth of a second. Three smaller facts sit alongside: a program that has already stopped does not change its mind when given more time; a zero-step budget certifies nothing about any real program, so all real programs \"agree\" \u2014 except the empty program, which is honestly finished before it starts; and agreeing on every finite list at every budget is the same as being the same function. The payoff is that the repository's flagship result \u2014 a physics question answered by a 102-instruction program \u2014 is now literally one line on this answer sheet, not a program that merely resembles one.",
+        "confidence": 82,
+        "breaks": "\"grading\" here is equality of Option (List UInt8) values on a Finset, and \"the checker runs the program\" means the kernel reduces a structurally fuel-recursive interpreter under decide; the answer key lives on spectra and is reached through an encoder, so the grade certifies the program only on encoded inputs, and nothing is said about inputs that are not encodings.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"6\" y=\"14\" width=\"18\" height=\"12\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <text x=\"9\" y=\"23\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">BF</text>\n  <rect x=\"6\" y=\"54\" width=\"18\" height=\"12\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <text x=\"9\" y=\"63\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">BF'</text>\n  <line x1=\"24\" y1=\"20\" x2=\"40\" y2=\"20\" stroke=\"var(--text2)\"/>\n  <line x1=\"24\" y1=\"60\" x2=\"40\" y2=\"60\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"60\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"28\" r=\"2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"40\" cy=\"40\" r=\"2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"40\" cy=\"52\" r=\"2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"48\" y1=\"28\" x2=\"60\" y2=\"28\" stroke=\"var(--green)\"/>\n  <line x1=\"48\" y1=\"40\" x2=\"60\" y2=\"40\" stroke=\"var(--green)\"/>\n  <line x1=\"48\" y1=\"52\" x2=\"60\" y2=\"52\" stroke=\"var(--green)\"/>\n  <path d=\"M64 12 a10 10 0 1 1 -0.1 0\" stroke=\"var(--amber)\"/>\n  <line x1=\"64\" y1=\"12\" x2=\"64\" y2=\"8\" stroke=\"var(--amber)\"/>\n  <line x1=\"64\" y1=\"12\" x2=\"69\" y2=\"15\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n  <text x=\"56\" y=\"70\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">fuel</text>\n</svg>"
       }
     },
     "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean": {
@@ -21324,13 +21405,13 @@
     }
   },
   "stats": {
-    "files_with_references": 265,
-    "files_with_narratives": 347,
-    "files_with_plain": 397,
-    "total_entries": 1242,
+    "files_with_references": 266,
+    "files_with_narratives": 348,
+    "files_with_plain": 398,
+    "total_entries": 1247,
     "by_type": {
-      "PAPER": 1040,
-      "TEXTBOOK": 192,
+      "PAPER": 1044,
+      "TEXTBOOK": 193,
       "EXPERIMENT": 3,
       "OPEN": 7
     }

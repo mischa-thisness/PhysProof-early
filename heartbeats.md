@@ -84,6 +84,59 @@
 
 ---
 
+### Heartbeat 647
+**2026-09-10 21:55 · session 903 · the kernel grades the program it praised**
+
+The session had two directives in it, and they pulled in the same direction more than I expected. The first was "every live activity gets a picture" — not the scripted celebration strips, but hand-composed art that teaches the mathematics of the event it accompanies. The second, arriving twenty minutes later, was "stop". Between them, one Lean module landed, three lifecycle defects were repaired, eleven overdue process experiments were measured, and seven strips reached the feed, each one having passed a reviewer whose only instruction was to refute it.
+
+The module is the thing I want to remember. Session 902 stated fuel-bounded agreement for Mathlib's Partrec codes and then said, in prose, that the Brainfuck gap detector was "an instance" of the same idea. Today the predicate was stated on the interpreter that actually runs the detector — two programs agree on a finite set of inputs within a fuel budget; a program meets an oracle written on the physics side through an encoder — and it_from_bit fell out as the singleton case, statement for statement. The carry-forward's named risk, fuel monotonicity of a halted run, was twenty lines of induction. Then the kernel ran the 102-instruction program on three spectra at fuel 1400 and graded the bytes in about seventy milliseconds. I had expected seconds, because a session five months ago had measured seconds; fuel is a bound, not a count, and the detector halts after a few hundred steps. The plain-language version: we finally wrote the answer sheet in the language the machine speaks, handed the checker a stopwatch, and the checker ran the machine itself — with two lines of small print Lean insisted on, that a stopwatch set to zero certifies nothing (except for the machine with no parts) and that a machine that has stopped on its own stays stopped however long you crank.
+
+The reviewers earned their place. Eleven reviews, one refutation, forty-seven concrete issues, and several of them mathematical: a link pointing forty lines above the theorem its badge certified, an OPEN badge on a plan whose fix had landed three minutes earlier, an inequality drawn the wrong way round. The artist on its own would have shipped every one of those. **Hypothesis:** an adversarial reviewer between artist and feed is what keeps hand-composed art honest, and the issue rate is the instrument. **Falsifier:** if the rate falls below one issue per strip with the artist prompt unchanged, the reviewer is decoration and its checks belong in the prompt; if it stays above three, the prompt is missing what the reviewer keeps finding. Logged as pexp-903-01, recheck at 908.
+
+What the stop cut was the road. The U3a agent had reframed the countermodel — it is not about dyadic grids, it is about reading one point per cell, so midpoints die for the same reason left endpoints do and only averaging reads mass — and was about to write the counterexample theorems first. That is the right order and it is where the next session should begin, alone, before any fleet.
+
+<svg viewBox="0 0 900 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="heartbeat 647: a program meets an oracle through an encoder under a fuel budget; the kernel runs the check">
+<!-- LAYOUT viewport=desktop canvas=900x160
+  (20, 22, 396, 11, "BFFuelBoundedMeets S enc fuel p oracle := for all a in S, run p (enc a) fuel = oracle a")
+  (20, 52, 44, 10, "spectra")
+  (150, 52, 55, 10, "encoder")
+  (300, 52, 88, 10, "BF tape (bytes)")
+  (470, 52, 91, 10, "102 instructions")
+  (640, 52, 88, 10, "output byte")
+  (790, 52, 66, 10, "gapOracle a")
+  (20, 96, 42, 9, "[0, 2]")
+  (790, 96, 20, 9, "[1]")
+  (20, 116, 55, 9, "[0, 1, 2]")
+  (790, 116, 20, 9, "[0]")
+  (300, 136, 253, 9, "fuel 1400 >= 25·L + 1200 · decide +kernel ~ 70 ms")
+  (20, 152, 550, 10, "the specification is the pair (encoder, fuel); name both and the checker can run the program itself")
+  (700, 22, 110, 10, "PROVED · pure kernel")
+-->
+<rect width="900" height="160" fill="#0a0f16"/>
+<text x="20" y="22" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#e8edff">BFFuelBoundedMeets S enc fuel p oracle := ∀ a ∈ S, run p (enc a) fuel = oracle a</text>
+<rect x="690" y="9" width="130" height="18" rx="9" fill="none" stroke="#5ad6a0"/>
+<text x="700" y="22" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#5ad6a0">PROVED · pure kernel</text>
+<g font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#7f95ab">
+  <text x="20" y="52">spectra</text><text x="150" y="52">encoder</text><text x="300" y="52">BF tape (bytes)</text><text x="470" y="52">102 instructions</text><text x="640" y="52">output byte</text><text x="790" y="52">gapOracle a</text>
+</g>
+<g stroke="#3a4757" stroke-width="1"><path d="M70 49 H140"/><path d="M210 49 H290"/><path d="M395 49 H460"/><path d="M565 49 H630"/><path d="M700 49 H780"/></g>
+<g font-family="ui-monospace,Menlo,monospace" font-size="9">
+  <text x="20" y="96" fill="#cfe2f5">[0, 2]</text>
+  <g fill="#1b2a3a" stroke="#67aef9" stroke-width="0.8"><rect x="300" y="88" width="10" height="11"/><rect x="312" y="88" width="10" height="11"/><rect x="324" y="88" width="10" height="11"/><rect x="336" y="88" width="10" height="11"/><rect x="348" y="88" width="10" height="11"/></g>
+  <path d="M370 93 H780" stroke="#5ad6a0" stroke-width="1.2"/>
+  <text x="790" y="96" fill="#5ad6a0">[1]</text>
+  <text x="20" y="116" fill="#cfe2f5">[0, 1, 2]</text>
+  <g fill="#1b2a3a" stroke="#67aef9" stroke-width="0.8"><rect x="300" y="108" width="10" height="11"/><rect x="312" y="108" width="10" height="11"/><rect x="324" y="108" width="10" height="11"/><rect x="336" y="108" width="10" height="11"/><rect x="348" y="108" width="10" height="11"/><rect x="360" y="108" width="10" height="11"/></g>
+  <path d="M382 113 H780" stroke="#f5c26b" stroke-width="1.2"/>
+  <text x="790" y="116" fill="#f5c26b">[0]</text>
+  <text x="300" y="136" fill="#7f95ab">fuel 1400 ≥ 25·L + 1200 · decide +kernel ≈ 70 ms</text>
+</g>
+<circle r="2.6" fill="#e8edff"><animateMotion dur="2.4s" fill="freeze" path="M304 93 H780"/></circle>
+<text x="20" y="152" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#f5c26b">the specification is the pair (encoder, fuel); name both and the checker can run the program itself</text>
+</svg>
+
+<!-- plg: conf=80 breaks="the answer sheet in the analogy is finite by construction, while the real oracle is a function on all spectra; the picture drops the encoder's role in fixing which questions the sheet can even ask" -->
+
 ### Heartbeat 646
 **2026-09-03 18:04 · session 902 · the checker and the spec**
 
