@@ -39224,6 +39224,54 @@
       "universe_polymorphism": [],
       "proof_kind": "genuine",
       "provenance": "present"
+    },
+    {
+      "name": "bfRun_add_of_eq_some",
+      "file": "",
+      "line": 0,
+      "status": "orphan-logged",
+      "difficulty": "unknown",
+      "kind": "orphan",
+      "attempt_history": [
+        {
+          "session": 903,
+          "strategy": "direct: induction on fuel k generalising p s; base bfRun p s 0 = some t forces p = [] via List.isEmpty_iff then bfRun_nil; step case splits on bfExecOne p s and recurses with k+1+n rewritten to (k+n)+1",
+          "result": "success",
+          "reason": "bfRun is structural recursion on fuel, so the split-at-h / cases hx : bfExecOne pattern closes in one pass; the carry-forward's named risk did not materialise",
+          "timestamp": "2026-09-10T21:29:28.087133",
+          "lines_written": 20
+        }
+      ],
+      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
+      "attempts": 1,
+      "last_attempt": "2026-09-10T21:29:28.087133",
+      "last_attempt_notes": "[success] direct: induction on fuel k generalising p s; base bfRun p s 0 = some t forces p = [] via List.isEmpty_iff then bfRun_nil; step case splits on bfExecOne p s and recurses with k+1+n rewritten to (k+n)+1: bfRun is structural recursion on fuel, so the split-at-h / cases hx : bfExecOne pattern closes in one pass; the carry-forward's named risk did not materialise",
+      "last_attempt_session": 903,
+      "last_real_attempt_session": 903
+    },
+    {
+      "name": "it_from_bit_via_meets",
+      "file": "",
+      "line": 0,
+      "status": "orphan-logged",
+      "difficulty": "unknown",
+      "kind": "orphan",
+      "attempt_history": [
+        {
+          "session": 903,
+          "strategy": "direct: it_from_bit re-derived through BFFuelBoundedMeets \u2014 gapDetectorUnary_correct gives the meets instance on any Finset of spectra, hasGap_iff_finiteSpectrumHasGap + cases on hasGap turns the oracle equality into the it_from_bit iff, singleton Finset recovers the original statement",
+          "result": "success",
+          "reason": "statement-for-statement recovery of it_from_bit; axiom closure the standard three",
+          "timestamp": "2026-09-10T21:29:28.198844",
+          "lines_written": 30
+        }
+      ],
+      "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
+      "attempts": 1,
+      "last_attempt": "2026-09-10T21:29:28.198844",
+      "last_attempt_notes": "[success] direct: it_from_bit re-derived through BFFuelBoundedMeets \u2014 gapDetectorUnary_correct gives the meets instance on any Finset of spectra, hasGap_iff_finiteSpectrumHasGap + cases on hasGap turns the oracle equality into the it_from_bit iff, singleton Finset recovers the original statement: statement-for-statement recovery of it_from_bit; axiom closure the standard three",
+      "last_attempt_session": 903,
+      "last_real_attempt_session": 903
     }
   ],
   "nodes": [

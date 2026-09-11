@@ -527,6 +527,7 @@ import PhysProof.Foundations.Interpretability.ModularitySignature
 import PhysProof.Foundations.Interpretability.ParetoMDL
 import PhysProof.Foundations.Interpretability.HiddenSymmetry
 import PhysProof.Foundations.Interpretability.VerificationAsymmetry
+import PhysProof.Foundations.Interpretability.FuelBoundedAgreeBF
 import PhysProof.Validation.VericodingTest
 import PhysProof.Foundations.Metatheory.TegmarkIPAM
 import PhysProof.Interactive.Explore
