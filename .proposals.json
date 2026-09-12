@@ -1548,6 +1548,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-09-12-001",
+      "created_at": "2026-09-12T02:35:06Z",
+      "expires_at": "2026-10-12T02:35:06Z",
+      "session": 904,
+      "level": 2,
+      "title": "Install numpy on the Mac satellite (or ship a vendored eigensolver) so make end stops paying 14 minutes per node-changing session",
+      "rationale": "scripts/compute-universe-metrics.py imports numpy optionally and falls back to a pure-Python Jacobi eigendecomposition of the module-dependency Laplacian. The s860 fix that cut this from ~14 min to 1.7 s IS the numpy path; its docstring and the SESSION-PROTOCOL table both quote the 1.7 s figure as the fixed state. numpy is NOT importable on this Mac satellite, so the fallback is what runs here, and the cache is content-keyed on the matrix so any session that adds a dashboard node is a guaranteed miss. Measured this session (s904, 6 new nodes): 14 min of Phase E, single-threaded, after everything else had finished \u2014 the close-out looked hung. Options: (a) pip install numpy for the satellite's python3.14 (one dependency, no repo change); (b) vendor a small symmetric-eigenvalue routine so the fallback is not quadratic-in-wall-clock; (c) make the metrics step opt-out on satellites via an env flag, documenting that the dashboard's spectral panel goes stale there. (a) is cheapest and restores the figure the docs already claim.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

@@ -791,6 +791,100 @@ the register's classifier is a tautology of construction and both the
 module and the paper say so. The three permanent sorrys are deliberately
 unguarded and live outside `Validation/`.
 
+## Post-close-out addendum — review, commit, deploy (2026-09-11 evening)
+
+Written after the events, as the entry above promised.
+
+**An adversarial review of this close-out ran before `make end`** — five
+independent lenses over the journal (facts, honesty, template form), the SVG
+pair and heartbeat 648, each required to verify claims against the tree rather
+than read them. It returned 40 findings, of which 9 were substantive, and the
+corrections are in the text above. The one worth recording: I had written in
+six places that `p_ne_np_open` is the *only* permanent sorry whose CANDOR says
+its literal Prop is not degenerately provable. `three_sat_threshold_constant_open`
+says the same thing nine lines below it, and `PvsNPCompiled.lean` contradicted
+itself between its own line 684 and line 89. Corrected in the module docstring
+and `@dashboard` desc, the `papers-index` skill, both glossary entries,
+`Papers/README.md`, this journal and the heartbeat. The paper itself was
+already right — it says the candour "points the other way from the series'
+usual paragraph" and never claimed uniqueness — which is why the error is
+worth naming: the prose surfaces drifted from the artifact they describe, in
+the direction that flatters. Also corrected: P4's registered unit
+(propagations, not decisions — the docstring is the pre-registration and it
+says propagations), a claim that the `it_from_bit` lattice decision is an
+`InNP` member when no such instance exists, `SATHardnessTest.lean`'s header
+count of its own records (twenty-one → twenty), the self-test's instance size,
+the consistency lemma actually applied, the script's line count, two
+timestamps no log entry supports, and a sentence that had the specimen preprint
+arriving three months *after* the paper it exemplifies when it was published
+three months before.
+
+**Commits.** `d5c2cb567` — the session (the six modules, the paper, this
+journal, both SVGs, heartbeat 648, the registration set). `38792b9c0` — a
+follow-up carrying three deliverables that Phase D's concurrent-session guard
+unstaged as "foreign" because they sit outside its session-output directories:
+`.sat-hardness.json` (the run the Measurements and the paper's self-check are
+pinned to), `.name-existence-allowlist.json` (what holds name-exists-lint at 0
+fabricated names over the specimen's quoted identifiers) and the `papers-index`
+skill entry. Both pushed to sourcehut (`7bbb94daf..38792b9c0`); the Forgejo
+mirror took `d5c2cb567`. `make sync-srht`: already up to date. Phase C pruned
+three agent worktrees; the fourth was kept as dirty and removed by hand after
+checking its only modification was `.last-build-emit` and its module was
+byte-identical to the committed copy.
+
+**A bug this close-out found in the close-out.** Phase E's dashboard sync died
+with `mkstemp failed … File exists`: `scripts/emit.sh` built
+`/tmp/physproof-api-XXXXXX.json` with a suffixed template, which BSD `mktemp`
+creates as that literal filename — `docs/GOTCHAS.md` PhysProof-6 exactly, in a
+fifth script the session-902 sweep missed. One run never shows it; the second
+run of a session inherits the leftover file and then sources an empty path.
+Fixed to one `mktemp -d` with both files inside, verified by running the path
+twice, and the sync then completed (831 journals pushed, dashboard synced).
+
+**A sixth macOS portability bug, found by reading a success message.** The
+deploy printed "(push-dashboard failed)" *after* printing that the dashboard
+was synced and 831 journals pushed. The cause was the last line of
+`push-dashboard.sh`: `grep -oP 'session-\K\d+'` to extract the newest journal
+number. BSD grep rejects `-P`, so `LATEST_SESSION` was empty, the script's own
+"is the latest journal on the dashboard?" check was **silently skipped on every
+satellite run** — not failed, skipped — and the failed grep set the non-zero
+exit that the deploy reported. The message named work that had succeeded and
+concealed a check that had never run. Replaced with a portable `sed`, tested
+against `/usr/bin/sed`; the verification it restores is the one I had already
+done by hand (`/api/session/904` → 200, 74,039 bytes). The near-miss is worth
+more than the fix: reproducing the bug from this session's own shell shows it
+*passing*, because the Claude Code shell defines a `grep` function (a ugrep
+shim) that accepts `-P`. `/usr/bin/grep -P` is what the script reaches, and it
+answers "invalid option -- P". A portability fix tested in the interactive
+shell is not tested. Recorded in `docs/GOTCHAS.md` beside the other five.
+
+**`make end` Phase E took 14 minutes after everything else had printed**, in
+`compute-universe-metrics.py`. Its s860 fix — 1.7 s, the figure
+`docs/SESSION-PROTOCOL.md` quotes — *is* the numpy path, and numpy is not
+importable on this satellite, so the pure-Python Jacobi eigendecomposition of
+the module Laplacian is what runs here; the cache is keyed on matrix content
+and this session added six nodes, so the miss was guaranteed. Filed as
+`prop-2026-09-12-001`; recorded in memory as a satellite cost.
+
+**Deploy and live verification.** `make deploy` passed its pre-deploy gates
+(dashboard JS valid, Worker startup, 2,086,541 B of HTML, narrative-overclaim
+gate clean) and reported "Deployed successfully". Verified against production
+with redirects disabled: `/p-vs-np` HTTP 200, 227,797 bytes, 0 redirects,
+title *The Polynomial Haystack, Compiled — PhysProof*, nine `<canvas>` tags,
+the self-check element present, zero Google-Fonts links, MathJax kept; the
+site root 200 with a 2,091,643-byte body. Rendered headless against the live
+URL: 9/9 canvases painted and the fail-loud strip green at 14 of 14 with zero
+failures — the deployed JavaScript agrees with the rationals pinned in the Lean
+file. All six new nodes (`poly_time`, `bounded_verification_asymmetry`,
+`random_sat_first_moment`, `physical_search_budget`, `p_vs_np_compiled`,
+`sat_hardness_test`) are on `/api/state`; this journal is on
+`/api/session/904` (74,039 bytes); heartbeat 648 is on `/api/heartbeats`;
+`/papers` lists the fourteenth paper and `/glossary` carries all three new
+terms plus the Session 904 card. The two console errors the render reports —
+Cloudflare's analytics beacon unresolvable in this sandbox, and a site-wide
+`/favicon.ico` 404 — reproduce identically on `/extractable-fraction`, so
+neither is from this session.
+
 ## Files modified
 
 - `PhysProof/Foundations/Complexity/{PolyTime, BoundedVerificationAsymmetry, RandomSAT, PhysicalSearchBudget}.lean` (new; 626 + 486 + 764 + 410 lines)
