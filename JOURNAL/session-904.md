@@ -866,6 +866,43 @@ the module Laplacian is what runs here; the cache is keyed on matrix content
 and this session added six nodes, so the miss was guaranteed. Filed as
 `prop-2026-09-12-001`; recorded in memory as a satellite cost.
 
+**The close-out box reports a proof count that is not a measurement.**
+`make end` finished 0 in 1818 s and printed "Proved: 20 new this session" —
+for a session whose journal says, correctly, that no sorry-db target was
+attacked. The public `session_end` feed event says the same. It is not a
+rounding error or a stale cache: `end-session.sh:121` reads `BEFORE_DONE`
+from `.sorry-db` `stats.done`, the **honest** classified count (657), and
+line 468 reads `DONE` from the scanner's raw stats line (677), so line 488's
+`NEW_PROOFS = DONE − BEFORE_DONE` is raw-minus-honest — a constant equal to
+the s888 exclusion set that `PROTOCOLS.md` records as "677 → 657 (13
+warrant-empty + 7 inhabitation-only)". The activity log confirms it directly:
+sessions 896, 897, 898, 899, 900, 903 and 904 **all** emitted "20 proved",
+across sessions that proved zero, one and two. So the externally-visible
+reasoning trace has been publishing the honest-count *exclusion total* as each
+session's new proofs for at least nine sessions. This is a public count and
+the honest-count taxonomy's own subject matter, so it is filed rather than
+self-fixed (`prop-2026-09-12-002`, level 3) — the fix is to read both sides
+from one metric, and the past nine events stay wrong on the feed until a
+correction goes with it. The irony is the finding: the framework built to
+catch a count that overstates proved work was itself the thing overstating it,
+in the one place a reader looks first.
+
+**A seventh GNU-ism, in the same box.** `WEAK_AXIOMS` ended
+`… | paste -sd+ | bc`; `paste -sd+` with no file operand is a GNU extension,
+so BSD paste printed its usage into the middle of the summary box (visible in
+the close-out log, between "Ready" and "Weak") and the pipeline fell to its
+`|| echo "0"` fallback. Fixed to `paste -sd+ -`, which reads stdin on both.
+The honest part: the displayed `0` was **correct** — no file in the tree
+carries `@[nolint … barePropField]`, so the sum really is empty. The count was
+right by luck and the instrument was broken; had a bare-Prop structure existed,
+this machine would have reported zero of them every session.
+
+**Not fixed, environmental.** The offsite backup step failed with rclone IO
+errors against the `PhysProof-Backup/memory` Google Drive remote ("directory
+not found", three attempts). It prints its own re-run command
+(`bash scripts/backup-offsite.sh --light`) and is outside this session's
+subject; recorded, not chased.
+
 **Deploy and live verification.** `make deploy` passed its pre-deploy gates
 (dashboard JS valid, Worker startup, 2,086,541 B of HTML, narrative-overclaim
 gate clean) and reported "Deployed successfully". Verified against production

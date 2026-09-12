@@ -1958,7 +1958,12 @@ fi
 echo "|   Done:   $(printf '%-30s' "$DONE (of $((TOTAL + DONE)))")|"
 echo "|   Open:   $(printf '%-30s' "$TOTAL remaining")|"
 echo "|   Ready:  $(printf '%-30s' "$READY for next session")|"
-WEAK_AXIOMS=$(grep -rc '@\[nolint.*barePropField' PhysProof/ --include="*.lean" --exclude=Linter.lean 2>/dev/null | grep -v ':0$' | cut -d: -f2 | paste -sd+ | bc 2>/dev/null || echo "0")
+# `paste -sd+` without a file operand is a GNU extension; BSD paste prints its
+# usage and exits non-zero, so this whole pipeline fell to the `|| echo 0`
+# fallback on macOS and the box has been showing "Weak: 0" unconditionally here
+# (s904; the seventh GNU-ism in the docs/GOTCHAS.md PhysProof-6 family). The
+# explicit `-` reads stdin on both.
+WEAK_AXIOMS=$(grep -rc '@\[nolint.*barePropField' PhysProof/ --include="*.lean" --exclude=Linter.lean 2>/dev/null | grep -v ':0$' | cut -d: -f2 | paste -sd+ - | bc 2>/dev/null || echo "0")
 echo "|   Weak:   $(printf '%-30s' "$WEAK_AXIOMS bare-Prop structures")|"
 if [ "$INTEGRITY_WARNINGS" -gt 0 ]; then
 echo "|                                          |"
