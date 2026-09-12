@@ -1,18 +1,5 @@
 {
-  "fabricated_name": [
-    {
-      "kind": "name",
-      "name": "g_rr",
-      "file": "Papers/extractable-fraction/README.md",
-      "line": 42
-    },
-    {
-      "kind": "name",
-      "name": "lean_alloc_sarray",
-      "file": "Papers/extractable-fraction/index.html",
-      "line": 695
-    }
-  ],
+  "fabricated_name": [],
   "fabricated_path": [
     {
       "kind": "path",
@@ -94,9 +81,21 @@
     },
     {
       "kind": "path",
+      "name": "/tmp/physproof-axioms-XXXXXX.lean",
+      "file": "docs/GOTCHAS.md",
+      "line": 48
+    },
+    {
+      "kind": "path",
       "name": "SignedFunctionalDecomposition.lean",
       "file": "docs/milestones/BUILDING-800-DONE.md",
       "line": 29
+    },
+    {
+      "kind": "path",
+      "name": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "file": "CLAUDE.md",
+      "line": 323
     }
   ],
   "moved_path": [],
@@ -486,6 +485,18 @@
       "line": 44
     },
     {
+      "kind": "path",
+      "name": "Foundations/Complexity/CookLevin.lean",
+      "file": "Papers/p-vs-np/index.html",
+      "line": 440
+    },
+    {
+      "kind": "path",
+      "name": "Foundations/Complexity/SATInNP.lean",
+      "file": "Papers/p-vs-np/index.html",
+      "line": 441
+    },
+    {
       "kind": "name",
       "name": "gapDetector_output",
       "file": "Papers/awareness/README.md",
@@ -801,7 +812,7 @@
       "kind": "name",
       "name": "last_revised",
       "file": "docs/POST-PUBLICATION-PLAN.md",
-      "line": 132
+      "line": 133
     },
     {
       "kind": "path",
@@ -2477,7 +2488,7 @@
       "kind": "name",
       "name": "requires_mischa_approval",
       "file": "docs/POST-PUBLICATION-PLAN.md",
-      "line": 47,
+      "line": 48,
       "reason": "referent exists outside the Lean tree"
     },
     {
@@ -2809,12 +2820,41 @@
       "reason": "referent exists outside the Lean tree"
     }
   ],
-  "allowlisted": [],
+  "allowlisted": [
+    {
+      "kind": "name",
+      "name": "p_equals_np",
+      "file": "Papers/p-vs-np/index.html",
+      "line": 408,
+      "reason": "Quoted verbatim from arXiv:2606.03194 (Arthanari, 'Lean-verified P = NP' preprint) as the specimen analysed in Papers/p-vs-np \u00a710; not a PhysProof declaration and deliberately not one."
+    },
+    {
+      "kind": "name",
+      "name": "P_equals_NP",
+      "file": "Papers/p-vs-np/index.html",
+      "line": 408,
+      "reason": "Quoted verbatim from arXiv:2606.03194 \u00a710.3 (the preprint's own theorem-statement type); specimen only, not a PhysProof declaration."
+    },
+    {
+      "kind": "name",
+      "name": "P_class",
+      "file": "Papers/p-vs-np/index.html",
+      "line": 408,
+      "reason": "Quoted verbatim from arXiv:2606.03194 (the preprint's class definitions, which its text does not show); specimen only, not a PhysProof declaration."
+    },
+    {
+      "kind": "name",
+      "name": "NP_class",
+      "file": "Papers/p-vs-np/index.html",
+      "line": 408,
+      "reason": "Quoted verbatim from arXiv:2606.03194 (the preprint's class definitions, which its text does not show); specimen only, not a PhysProof declaration."
+    }
+  ],
   "stats": {
-    "referents_checked": 12588,
-    "lean_tokens_indexed": 627643,
+    "referents_checked": 12843,
+    "lean_tokens_indexed": 693647,
     "critical": 16,
     "advisory": 297,
-    "planned": 139
+    "planned": 141
   }
 }

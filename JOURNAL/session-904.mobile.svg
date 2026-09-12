@@ -1,0 +1,107 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 904 (mobile): the polynomial haystack, compiled — P subset NP, exactly 2^k certificates, the measured 3-SAT phase transition, brute force against the universe, and P not equal NP left open">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale 360/460=0.78: body 14 -> 10.9px, fine 11 -> 8.6px
+  (20, 34, 109, 18, "Session 904")
+  (20, 58, 254, 14, "the polynomial haystack, compiled")
+  (312, 34, 92, 12, "OPEN · P != NP")
+  (20, 112, 246, 14, "haystack: 2^k straws, one glance")
+  (200, 144, 39, 14, "k = 5")
+  (200, 166, 116, 14, "2^5 = 32 straws")
+  (200, 188, 85, 14, "search: all")
+  (200, 210, 77, 14, "check: one")
+  (20, 240, 191, 12, "P subset NP: the empty certificate")
+  (20, 258, 205, 12, "finite data fixes no growth law")
+  (20, 312, 262, 14, "random 3-SAT, n = 60, 200 per cell")
+  (252, 345, 86, 12, "5.19 · proved")
+  (24, 448, 20, 12, "3.0")
+  (142, 448, 26, 12, "4.26")
+  (318, 448, 20, 12, "6.0")
+  (418, 448, 20, 12, "7.0")
+  (286, 426, 79, 11, "0/200 <= 0.085")
+  (20, 466, 277, 12, "blue sat fraction · amber median decisions")
+  (20, 512, 293, 14, "brute force vs two budgets (log scale)")
+  (340, 566, 36, 11, "10^120")
+  (32, 579, 36, 11, "2.4e68")
+  (20, 616, 339, 14, "laptop lifetime: n >= 228 · universe: n >= 399")
+  (20, 640, 354, 14, "Grover-speed search still leaves it at n >= 798")
+  (20, 680, 285, 14, "finding a needle by brute force costs")
+  (20, 700, 316, 14, "the haystack; checking one costs a glance;")
+  (20, 720, 277, 14, "no finite table of timings settles it")
+  (20, 756, 331, 14, "6 modules · 4087 lines · 3 permanent sorrys")
+  (20, 780, 308, 14, "24 claims · 20 Measurements · P4 refuted")
+  (20, 808, 212, 11, "PhysProof · s904 · heartbeat 648 ·")
+  (244, 808, 145, 11, "PvsNPCompiled.lean:708")
+-->
+<rect x="0" y="0" width="460" height="820" fill="#0a0f16"/>
+
+<text x="20" y="34" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#cfe2f5">Session 904</text>
+<text x="20" y="58" font-family="Georgia,serif" font-style="italic" font-size="14" fill="#cfe2f5">the polynomial haystack, compiled</text>
+<rect x="300" y="20" width="140" height="20" rx="10" fill="none" stroke="#67aef9" stroke-dasharray="4 3">
+  <animate attributeName="opacity" values="0.55;1;0.55" dur="4s" repeatCount="indefinite"/>
+</rect>
+<text x="312" y="34" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#67aef9">OPEN · P ≠ NP</text>
+
+<!-- section 1: the haystack -->
+<text x="20" y="112" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#e8edff">haystack: 2^k straws, one glance</text>
+<g fill="#1b2a3a" stroke="#67aef9">
+  <rect x="20" y="130" width="16" height="16"/><rect x="40" y="130" width="16" height="16"/><rect x="60" y="130" width="16" height="16"/><rect x="80" y="130" width="16" height="16"/><rect x="100" y="130" width="16" height="16"/><rect x="120" y="130" width="16" height="16"/><rect x="140" y="130" width="16" height="16"/><rect x="160" y="130" width="16" height="16"/>
+  <rect x="20" y="150" width="16" height="16"/><rect x="40" y="150" width="16" height="16"/><rect x="60" y="150" width="16" height="16"/><rect x="80" y="150" width="16" height="16"/><rect x="100" y="150" width="16" height="16"/><rect x="120" y="150" width="16" height="16"/><rect x="140" y="150" width="16" height="16"/><rect x="160" y="150" width="16" height="16"/>
+  <rect x="20" y="170" width="16" height="16"/><rect x="40" y="170" width="16" height="16"/><rect x="60" y="170" width="16" height="16"/><rect x="80" y="170" width="16" height="16"/><rect x="120" y="170" width="16" height="16"/><rect x="140" y="170" width="16" height="16"/><rect x="160" y="170" width="16" height="16"/>
+  <rect x="20" y="190" width="16" height="16"/><rect x="40" y="190" width="16" height="16"/><rect x="60" y="190" width="16" height="16"/><rect x="80" y="190" width="16" height="16"/><rect x="100" y="190" width="16" height="16"/><rect x="120" y="190" width="16" height="16"/><rect x="140" y="190" width="16" height="16"/><rect x="160" y="190" width="16" height="16"/>
+</g>
+<rect x="100" y="170" width="16" height="16" fill="#1f4d3a" stroke="#5ad6a0" stroke-width="1.5"/>
+<circle r="3.5" fill="#5ad6a0"><animateMotion dur="1.8s" fill="freeze" path="M6 178 H106"/></circle>
+<g font-family="ui-monospace,Menlo,monospace" font-size="14">
+  <text x="200" y="144" fill="#cfe2f5">k = 5</text>
+  <text x="200" y="166" fill="#cfe2f5">2^5 = 32 straws</text>
+  <text x="200" y="188" fill="#f5c26b">search: all</text>
+  <text x="200" y="210" fill="#5ad6a0">check: one</text>
+</g>
+<text x="20" y="240" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#5ad6a0">P ⊆ NP: the empty certificate</text>
+<text x="20" y="258" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#67aef9">finite data fixes no growth law</text>
+
+<!-- section 2: the measured transition -->
+<line x1="20" y1="280" x2="440" y2="280" stroke="#1f2b3a"/>
+<text x="20" y="312" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#e8edff">random 3-SAT, n = 60, 200 per cell</text>
+<line x1="30" y1="430" x2="430" y2="430" stroke="#3a4757"/>
+<line x1="30" y1="350" x2="30" y2="430" stroke="#3a4757"/>
+<polyline points="30,350 70,350 110,355.6 130,369.2 140,374 150,386 156,392.4 160,390 170,397.2 180,413.6 190,415.6 210,423.2 230,426.4 280,430 330,430 430,430" fill="none" stroke="#67aef9" stroke-width="2"/>
+<polyline points="30,417.2 70,414.9 110,410.3 130,391.2 140,380.1 150,369.1 156,366.2 160,365.7 170,363.9 180,350 190,351.2 210,362.8 230,369.7 280,384.8 330,395.2 430,406.8" fill="none" stroke="#f5c26b" stroke-width="2"/>
+<line x1="249" y1="346" x2="249" y2="434" stroke="#5ad6a0" stroke-dasharray="4 3"/>
+<text x="252" y="345" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#5ad6a0">5.19 · proved</text>
+<circle cx="280" cy="430" r="4" fill="#5ad6a0"/>
+<text x="286" y="426" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#5ad6a0">0/200 ≤ 0.085</text>
+<g font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#7f95ab">
+  <text x="24" y="448">3.0</text>
+  <text x="142" y="448">4.26</text>
+  <text x="318" y="448">6.0</text>
+  <text x="418" y="448">7.0</text>
+  <text x="20" y="466">blue sat fraction · amber median decisions</text>
+</g>
+
+<!-- section 3: the budget -->
+<line x1="20" y1="486" x2="440" y2="486" stroke="#1f2b3a"/>
+<text x="20" y="512" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#e8edff">brute force vs two budgets (log scale)</text>
+<line x1="30" y1="600" x2="430" y2="600" stroke="#3a4757"/>
+<line x1="30" y1="569" x2="430" y2="569" stroke="#f9676e" stroke-dasharray="5 3"/>
+<line x1="30" y1="582.3" x2="430" y2="582.3" stroke="#f5c26b" stroke-dasharray="5 3"/>
+<line x1="30" y1="600" x2="430" y2="530" stroke="#e8edff" stroke-width="2"/>
+<line x1="30" y1="600" x2="430" y2="565" stroke="#67aef9" stroke-width="1.5"/>
+<circle cx="131.3" cy="582.3" r="4" fill="#f5c26b"/>
+<circle cx="207.3" cy="569" r="4" fill="#f9676e"/>
+<circle cx="384.7" cy="569" r="4" fill="#67aef9"/>
+<text x="340" y="566" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#f9676e">10^120</text>
+<text x="32" y="579" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#f5c26b">2.4e68</text>
+<text x="20" y="616" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="#cfe2f5">laptop lifetime: n ≥ 228 · universe: n ≥ 399</text>
+<text x="20" y="640" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="#67aef9">Grover-speed search still leaves it at n ≥ 798</text>
+
+<!-- caption -->
+<text x="20" y="680" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#f5c26b">finding a needle by brute force costs</text>
+<text x="20" y="700" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#f5c26b">the haystack; checking one costs a glance;</text>
+<text x="20" y="720" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#f5c26b">no finite table of timings settles it</text>
+
+<!-- metrics + attribution -->
+<text x="20" y="756" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#cfe2f5">6 modules · 4087 lines · 3 permanent sorrys</text>
+<text x="20" y="780" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#cfe2f5">24 claims · 20 Measurements · P4 refuted</text>
+<text x="20" y="808" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#5b6a7c">PhysProof · s904 · heartbeat 648 ·</text>
+<text x="244" y="808" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Foundations/Metatheory/PvsNPCompiled.lean" data-lean-line="708">PvsNPCompiled.lean:708 ↗</text>
+</svg>

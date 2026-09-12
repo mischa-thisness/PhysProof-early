@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-11T12:29:42.487822+00:00",
+  "generated": "2026-09-12T02:18:38.184715+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -2025,7 +2025,16 @@
       "line": 476,
       "level": 2,
       "level_label": "physics",
-      "experiments_depending": []
+      "experiments_depending": [
+        "sat3_median_decisions_n60_a30",
+        "sat3_median_decisions_n60_a426",
+        "sat3_median_decisions_n60_a60",
+        "sat3_median_visits_n60_a426",
+        "sat3_sat_count_n60_a55",
+        "sat3_sat_count_n60_a70",
+        "sat3_sat_fraction_n60_a55",
+        "sat3_scaling_slope_w"
+      ]
     }
   ],
   "experiments": [
@@ -3328,6 +3337,78 @@
       "axioms_required": []
     },
     {
+      "name": "sat3_sat_fraction_n60_a55",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 5.5 \u2014 satisfiable fraction",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_sat_count_n60_a55",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 5.5 \u2014 satisfiable instances of 200",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_sat_count_n60_a70",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 7 \u2014 satisfiable instances of 200 (the Popper cell)",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_median_decisions_n60_a30",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 3.0 \u2014 median DPLL decisions",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_median_decisions_n60_a426",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 4.26 \u2014 median DPLL decisions (the hard band)",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_median_decisions_n60_a60",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 6.0 \u2014 median DPLL decisions",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_median_visits_n60_a426",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 4.26 \u2014 median literal evaluations during search",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_scaling_slope_w",
+      "display_name": "Random 3-SAT (model W), \u03b1 = 4.26, n = 20\u2026100 \u2014 slope of log\u2082(median decisions) per variable",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
       "name": "sun_landauer_rate_ops_per_second",
       "display_name": "Sun Landauer compute ceiling (photospheric sink)",
       "file": "PhysProof/Validation/SolarComputeTest.lean",
@@ -4556,17 +4637,26 @@
       "z_boson_mass",
       "z_boson_width"
     ],
-    "was": []
+    "was": [
+      "sat3_median_decisions_n60_a30",
+      "sat3_median_decisions_n60_a426",
+      "sat3_median_decisions_n60_a60",
+      "sat3_median_visits_n60_a426",
+      "sat3_sat_count_n60_a55",
+      "sat3_sat_count_n60_a70",
+      "sat3_sat_fraction_n60_a55",
+      "sat3_scaling_slope_w"
+    ]
   },
   "stats": {
     "total_axioms": 160,
-    "total_experiments": 131,
-    "axioms_with_experiment_coverage": 64,
-    "coverage_pct": 40.0,
+    "total_experiments": 139,
+    "axioms_with_experiment_coverage": 65,
+    "coverage_pct": 40.6,
     "axioms_with_any_usage": 98,
     "reachable_coverage_pct": 61.2,
     "dead_axioms": 62,
-    "reserved_axioms": 34,
+    "reserved_axioms": 33,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -4578,7 +4668,7 @@
       },
       "physics": {
         "count": 157,
-        "covered": 64
+        "covered": 65
       },
       "placeholder": {
         "count": 1,

@@ -37,7 +37,9 @@ PhysProof/
 │   │   │   └── HardwareInTheLoop.lean         # Bridge: BF computation ↔ physical hardware (Phase 6)
 │   │   ├── Metatheory/                          # Lean4Lean: verified kernel types (Phase 9)
 │   │   │   ├── VExpr.lean                       # VLevel, VExpr, VEnv — the kernel's actual types
-│   │   │   └── Soundness.lean                   # Type uniqueness, soundness, kernel-BF bridge
+│   │   │   ├── Soundness.lean                   # Type uniqueness, soundness, kernel-BF bridge
+│   │   │   └── PvsNPCompiled.lean               # P vs NP register-sort: 24 claims, 7 verdicts, 3 permanent
+│   │   │                                        #   sorrys (p_ne_np_open is the conjecture itself) (Phase 10, s904)
 │   │   ├── Awareness/AlphabetRelativity.lean    # A1 alphabet-relativity (Phase 10, s763):
 │   │   │                                        #   closure_iff_pushforward (relabelling is free,
 │   │   │                                        #   both directions) + isAware_not_determined_by_
@@ -53,6 +55,14 @@ PhysProof/
 │   │   │   └── ExpositionChannel.lean          # Exposition as a difficulty channel: reading cost as
 │   │   │                                        #   cross-entropy, friction worth D_KL, flattening
 │   │   │                                        #   carries no signal, misleading worse than silence
+│   │   ├── Complexity/                          # P versus NP, compiled (Phase 10, s904)
+│   │   │   ├── PolyTime.lean                    # P and NP over Mathlib's TM2 model; P ⊆ NP; PNeNP typed
+│   │   │   ├── BoundedVerificationAsymmetry.lean # the 2^k haystack, exhaustive search finite, every
+│   │   │   │                                    #   polynomial below 2^n, finite data fixes no growth law
+│   │   │   ├── RandomSAT.lean                   # first-moment bound satProb ≤ 2^n (7/8)^m, threshold
+│   │   │   │                                    #   constant in (5.19, 5.20), the n = 60 numeric cells
+│   │   │   └── PhysicalSearchBudget.lean        # brute force vs Lloyd's 10^120 (n ≥ 399) and a lifetime
+│   │   │                                        #   ultimate laptop (n ≥ 228); Grover-speed search n ≥ 798
 │   │   ├── AlgorithmicInfo/
 │   │   │   ├── KolmogorovComplexity.lean       # K(x) definition, K≤95, incomputability (Phase 6A)
 │   │   │   └── AlgorithmicProbability.lean     # Solomonoff prior, dominance theorem (Phase 6A)
@@ -228,7 +238,8 @@ PhysProof/
 │   │   ├── MutationTest.lean                   # Specification strength via deliberate mutation (session 214)
 │   │   ├── ParticleZooTest.lean                # PDG particle masses + Z width + lifetimes (session 214)
 │   │   ├── FundamentalConstantsTest.lean       # CODATA constants + σ-shift detection (session 214)
-│   │   ├── (loose *Test.lean)                  # DigitalTest, LandauerTest, AwarenessTest, + other top-level tests
+│   │   ├── (loose *Test.lean)                  # DigitalTest, LandauerTest, AwarenessTest, SATHardnessTest (s904: random-3-SAT
+│   │   │                                        #   run as pinned Measurements + a theorem-edged TestablePrediction), + other top-level tests
 │   │   ├── ParticlePhysics/                    # 17 files: QCD, GUT, Higgs, Bell, W/Top quark, electron/muon g-2, Lamb shift, neutrino, CP violation, spectral, ...
 │   │   ├── CondensedMatter/                    # 7 files: Casimir/QHE, superconductor, Josephson, graphene QHE, FQHE, ...
 │   │   ├── QuantumInfo/                        # 5 files: teleportation, super-dense coding, HOM dip, HBT coherence, quantum-algorithm benchmarks
@@ -248,8 +259,8 @@ PhysProof/
 
 Three types of structured metadata live directly in Lean source files:
 
-- **`/- REFERENCES ... -/`** blocks — Academic citations enriched with DOIs, abstracts, citation counts via `scripts/enrich-references.py` (arXiv, Semantic Scholar, Crossref APIs). <!-- AUTO-STATE:reference-files -->267<!-- /AUTO-STATE:reference-files --> files have these.
-- **`/- NARRATIVE ... -/`** blocks — AI-generated prose descriptions of each module's mathematical content. <!-- AUTO-STATE:narrative-files -->348<!-- /AUTO-STATE:narrative-files --> files have these.
+- **`/- REFERENCES ... -/`** blocks — Academic citations enriched with DOIs, abstracts, citation counts via `scripts/enrich-references.py` (arXiv, Semantic Scholar, Crossref APIs). <!-- AUTO-STATE:reference-files -->273<!-- /AUTO-STATE:reference-files --> files have these.
+- **`/- NARRATIVE ... -/`** blocks — AI-generated prose descriptions of each module's mathematical content. <!-- AUTO-STATE:narrative-files -->354<!-- /AUTO-STATE:narrative-files --> files have these.
 - **`/- @dashboard ... -/`** blocks — Dashboard node metadata (id, label, phase, difficulty, ref, url). All Targets/ and Validation/ files.
 
 ### Derived Databases (Ephemeral)

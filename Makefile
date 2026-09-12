@@ -1148,6 +1148,13 @@ research-guard: ; @python3 scripts/enrich-references.py --self-test
 .PHONY: exposition-channel exposition-channel-test
 exposition-channel: ; @python3 scripts/exposition-channel.py --top $(if $(TOP),$(TOP),12)
 exposition-channel-test: ; @python3 scripts/exposition-channel.py --self-test
+
+# Random 3-SAT hardness experiment (session 904, Papers/p-vs-np): seeded DPLL
+# sweep over (model, n, α); writes .sat-hardness.json + reports/sat-hardness-YYYYMMDD.md.
+# Deterministic: the same seed reproduces summary_pins byte for byte. ~10 min on 6 cores.
+.PHONY: sat-hardness sat-hardness-test
+sat-hardness: ; @python3 scripts/sat-hardness.py --workers $(if $(WORKERS),$(WORKERS),6) --report reports/sat-hardness-$(shell date +%Y%m%d).md
+sat-hardness-test: ; @python3 scripts/sat-hardness.py --self-test
 research-audit:
 	@python3 scripts/enrich-references.py --audit-untitled \
 	  $(if $(VERIFY),--verify-suspects,) $(if $(STRIP),--verify-suspects --strip-bad,)

@@ -66,8 +66,8 @@ that distinguishes genuine proofs from conditional-form, axiom-discharged,
 vacuous, warrant-empty, or inhabitation-only "done" work (six buckets since
 s888, D3 of `prop-2026-08-26-001`).
 
-**Companion papers.** Thirteen of them, from *The In-Verse Elephant, Compiled*
-(s306) through *The Extractable Fraction, Compiled* (V1.0, s902) — full index in
+**Companion papers.** Fourteen of them, from *The In-Verse Elephant, Compiled*
+(s306) through *The Polynomial Haystack, Compiled* (V1.0, s904) — full index in
 the `papers-index` skill; invoke it when the papers are in scope.
 
 Real, long-term open-source research. Every line typechecks. Every `sorry`
@@ -185,11 +185,11 @@ here as the load-bearing minimum.
 - **[docs/MATHLIB-BLOCKERS-REPORT.md](docs/MATHLIB-BLOCKERS-REPORT.md)** — Historical snapshot (session 234, banner-updated 273, charter-banner-updated 397) of what *was* called the Mathlib-blocker set. Now read as the in-house build queue: each entry's "upstream gap" is what we will construct in PhysProof per the Yang-Mills charter.
 - **[docs/archive/FOCKSPACE-BLUEPRINT.md](docs/archive/FOCKSPACE-BLUEPRINT.md)** — *(ARCHIVED session 329)* Pre-plan for the ~500-line `BosonNParticleSpace` / `FermionNParticleSpace` completion refactor (session 291). The 3-commit plan landed in sessions 328-329; the 2 fatigued mathlib-blocker sorrys are now closed (orphans deleted in Commit 3). Preserved as historical reference for the s325-cascade-permeability insight (heartbeat 107) and the smallest-blueprint-piece scoping pattern (heartbeat 106).
 - **Other topical docs** (unlisted above; the briefing's "read all `docs/*.md`" directive covers them): `QUICKSTART.md` (setup + build), `PROOF-PATTERNS.md`, `TRIANGLE-PATTERN.md`, `COERCION-DISPLAY-PATTERNS.md`, `SVG-PROTOCOL.md`, `WORKFLOW-MAP.md`, `QUANTUM-GRAVITY-ROADMAP.md`, `RESEARCH-EXPERIMENTAL-BENCHMARKS.md`, `PILLAR-COMPLETION-CRITERIA.md`, `UPSTREAM-STRATEGY.md`, `PITCHES.md`, `POST-PUBLICATION-PLAN.md`, `ARC-289-299-RETROSPECTIVE.md` (historical, not maintained), `DASHBOARD-GLOSSARY.md` (non-authoritative companion to the live dashboard glossary).
-- **The thirteen companion papers** (awareness, in-verse-elephant, chiang-reply,
+- **The fourteen companion papers** (awareness, in-verse-elephant, chiang-reply,
   validation-as-proof, quantum-cyclic-universe, compression-intelligence,
   proof-indigestion, language-of-thought, common-model, aware-sun,
-  objectivity-geometry, einselection-coarse-grained, extractable-fraction) —
-  theses, publication
+  objectivity-geometry, einselection-coarse-grained, extractable-fraction,
+  p-vs-np) — theses, publication
   URLs, Lean anchors, permanent sorrys and headline findings are indexed in
   the `papers-index` skill (`.claude/skills/papers-index/SKILL.md`), loaded
   on demand rather than every session. Invoke it before working on, citing,
@@ -284,7 +284,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-11T06:30:06-06:00 -->
+<!-- Last updated: 2026-09-11T20:19:02-06:00 -->
 
 ## Current Project State
 
@@ -293,8 +293,8 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
-- Permanent (by design): 29 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 36 (= open + permanent)
+- Permanent (by design): 32 — documented admissions; DO NOT DISCHARGE
+- Sorry tokens in source: 39 (= open + permanent)
 - Done: 657 — 557 genuine · 79 axiom-discharged · 21 specified (conditional-form)
 - Done (historical): 819 — 142 excluded as stale: 115 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
@@ -317,14 +317,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       903 sessions
+       904 sessions
 
 ### Next Priority
-1. **road-001 U3a, from W2's plan** (`PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean`,
-   new): prove the two kill-predictions as counterexample theorems first
-   (midpoint at odd level = left endpoint at the next even level; the
-   offset-α family against a Dirac at 0), then define the cell-averaged
-   approximant `𝔼[f | 𝒟ₙ]` on the dyadic filtration and land its L²
-   convergence for bounded measurable `f` against a finite measure from
-   Mathlib's martingale convergence (`Mathlib/Probability/Martingale/Convergence.lean`).
+1. **road-001 U3a, from s903 W2's plan**
+   (`PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean`, new):
+   the two kill-predictions as counterexample theorems first (midpoint at an
+   odd level = left endpoint at the next even level; the offset-α family
+   against a Dirac at 0), then the cell-averaged approximant `𝔼[f | 𝒟ₙ]` on
+   the dyadic filtration and its L² convergence for bounded measurable `f`
+   against a finite measure from `Mathlib/Probability/Martingale/Convergence.lean`.
+   HARD, ~250 lines; run it first and alone. Unchanged by this session, which
 - …(truncated — see latest journal)

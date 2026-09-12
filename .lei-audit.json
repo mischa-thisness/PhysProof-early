@@ -7,7 +7,7 @@
   "script": "scripts/lei-audit.py",
   "git_sha": "2510d0783",
   "seed": 20260826,
-  "self_test": "pass (2026-08-30)",
+  "self_test": "pass (2026-09-11)",
   "first_run_bug_classes": [
    "word counter ignored digit-bearing tokens: 's888' counted as zero words, so the illegible negative control scored 100 on insider density",
    "bad.lean fixture did not isolate the s### branch: other insider kinds kept its density above threshold, so the drop-s### mutant could not flip",

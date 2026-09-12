@@ -530,6 +530,20 @@ import PhysProof.Foundations.Interpretability.VerificationAsymmetry
 import PhysProof.Foundations.Interpretability.FuelBoundedAgreeBF
 import PhysProof.Validation.VericodingTest
 import PhysProof.Foundations.Metatheory.TegmarkIPAM
+
+-- Foundations: Complexity + Metatheory (Phase 10 — The Polynomial Haystack,
+-- Compiled, Papers/p-vs-np/; P versus NP as the polynomial-budget form of the
+-- session-902 verification asymmetry: P and NP over Mathlib's TM2 model with
+-- P ⊆ NP, the 2^k haystack, finite data cannot fix growth, the random-3-SAT
+-- first-moment bound and its threshold constant, the Lloyd operation budgets,
+-- a 24-claim register-sort with P ≠ NP as a permanent-by-design sorry, and the
+-- seeded DPLL experiment's Validation module. s904.)
+import PhysProof.Foundations.Complexity.PolyTime
+import PhysProof.Foundations.Complexity.BoundedVerificationAsymmetry
+import PhysProof.Foundations.Complexity.RandomSAT
+import PhysProof.Foundations.Complexity.PhysicalSearchBudget
+import PhysProof.Validation.SATHardnessTest
+import PhysProof.Foundations.Metatheory.PvsNPCompiled
 import PhysProof.Interactive.Explore
 
 -- ============================================================

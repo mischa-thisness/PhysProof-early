@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-04T00:48:47.909847+00:00",
+  "generated": "2026-09-12T02:13:40.067188+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1922,6 +1922,10 @@
     "PhysProof.Foundations.Cognition.CommonModel": "kernel-pure",
     "PhysProof.Foundations.Cognition.HolographicMemory": "kernel-pure",
     "PhysProof.Foundations.Cognition.SuperTuring": "kernel-pure",
+    "PhysProof.Foundations.Complexity.BoundedVerificationAsymmetry": "kernel-pure",
+    "PhysProof.Foundations.Complexity.PhysicalSearchBudget": "kernel-pure",
+    "PhysProof.Foundations.Complexity.PolyTime": "kernel-pure",
+    "PhysProof.Foundations.Complexity.RandomSAT": "kernel-pure",
     "PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation": "kernel-pure",
     "PhysProof.Foundations.ComputableAnalysis.ComputableReal": "kernel-pure",
     "PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1": "compiler-trusted-transitive",
@@ -1950,6 +1954,7 @@
     "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle": "kernel-pure",
     "PhysProof.Foundations.InformationThermodynamics.UltimateLaptop": "kernel-pure",
     "PhysProof.Foundations.Interpretability.ClockRepresentation": "kernel-pure",
+    "PhysProof.Foundations.Interpretability.FuelBoundedAgreeBF": "compiler-trusted-transitive",
     "PhysProof.Foundations.Interpretability.HiddenSymmetry": "kernel-pure",
     "PhysProof.Foundations.Interpretability.ModularitySignature": "kernel-pure",
     "PhysProof.Foundations.Interpretability.ParetoMDL": "kernel-pure",
@@ -1978,6 +1983,7 @@
     "PhysProof.Foundations.Metatheory.LanguageOfThought": "compiler-trusted-transitive",
     "PhysProof.Foundations.Metatheory.Lean4LeanAdapter": "kernel-pure",
     "PhysProof.Foundations.Metatheory.LiveImportHollow": "kernel-pure",
+    "PhysProof.Foundations.Metatheory.PvsNPCompiled": "kernel-pure",
     "PhysProof.Foundations.Metatheory.RevElephantTaxonomy": "kernel-pure",
     "PhysProof.Foundations.Metatheory.SheafOfSorries": "kernel-pure",
     "PhysProof.Foundations.Metatheory.Soundness": "compiler-trusted-transitive",
@@ -2240,6 +2246,7 @@
     "PhysProof.Validation.QuantumInfo.TeleportationTest": "kernel-pure",
     "PhysProof.Validation.QuantumSpeedLimitDatumTest": "kernel-pure",
     "PhysProof.Validation.QuantumSpeedLimitTest": "kernel-pure",
+    "PhysProof.Validation.SATHardnessTest": "kernel-pure",
     "PhysProof.Validation.SolarComputeTest": "compiler-trusted-transitive",
     "PhysProof.Validation.TestablePrediction": "kernel-pure",
     "PhysProof.Validation.UltimateLaptopTest": "kernel-pure",
@@ -2254,9 +2261,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 429,
-    "modules": 429,
-    "import_edges": 993,
+    "files_scanned": 436,
+    "modules": 436,
+    "import_edges": 1011,
     "escape_sites": 47,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2276,9 +2283,9 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 356,
+      "kernel-pure": 362,
       "compiler-trusted-direct": 7,
-      "compiler-trusted-transitive": 66
+      "compiler-trusted-transitive": 67
     },
     "module_tier_pct": {
       "kernel-pure": 83.0,

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-11T12:29:07.066890+00:00",
+  "generated": "2026-09-12T02:18:02.039623+00:00",
   "conditional_form": [
     {
       "name": "pvmRepresentsC_not_unique_of_dyadic_twin",
@@ -220,6 +220,15 @@
   ],
   "tautological": [
     {
+      "name": "polynomial_haystack_is_finite",
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 426,
+      "classification": "TAUTOLOGICAL",
+      "reason": "Forwards 3 hypotheses to `bounded_search_is_finite` with existential conclusion",
+      "self_annotated": false,
+      "counted_as_done": false
+    },
+    {
       "name": "gribov_no_global_gauge",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
       "line": 758,
@@ -231,9 +240,9 @@
     }
   ],
   "stats": {
-    "total_theorems": 7012,
+    "total_theorems": 7114,
     "conditional_count": 24,
-    "tautological_count": 1,
+    "tautological_count": 2,
     "done_counted": 21,
     "done_counted_undisclosed": 0,
     "done_counted_allowlisted": 1

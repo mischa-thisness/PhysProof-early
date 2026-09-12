@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-11T06:28:28.477744",
+  "generated": "2026-09-11T20:17:21.407472",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -21929,6 +21929,542 @@
       "signature": "theorem consistent_with_is_the_strongest_finite_verdict (s : \u2115 \u2192 \u211d) (N : \u2115) : \u2203 t : \u2115 \u2192 \u211d, (\u2203 p : \u2115, 0 < p \u2227 Function.Periodic t p) \u2227 \u2200 k \u2264 N, t k = s k",
       "hash": "d6f0cf0ab7b4a2ad"
     },
+    "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean::certificate_space_card": {
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 225,
+      "name": "certificate_space_card",
+      "kind": "theorem",
+      "signature": "theorem certificate_space_card (k : \u2115) : Fintype.card (List.Vector Bool k) = 2 ^ k := by simp [card_vector] /-! ## The search: decidable by inference -/ /",
+      "hash": "9be851fa30da3469"
+    },
+    "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean::np_witness_iff_vector": {
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 239,
+      "name": "np_witness_iff_vector",
+      "kind": "theorem",
+      "signature": "theorem np_witness_iff_vector (V : List Bool \u2192 Bool) (k : \u2115) (x : List Bool) : (\u2203 u : List Bool, u.length = k \u2227 V (x ++ u) = true) \u2194 \u2203 u : List.Vector Bool k, V (x ++ u.1) = true",
+      "hash": "e2b8b75ee5fd50c6"
+    },
+    "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean::decidableBoundedWitness": {
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 258,
+      "name": "decidableBoundedWitness",
+      "kind": "instance",
+      "signature": "instance decidableBoundedWitness (V : List Bool \u2192 Bool) (k : \u2115) (x : List Bool) : Decidable (\u2203 u : List.Vector Bool k, V (x ++ u.1) = true)",
+      "hash": "c93850e12a409957"
+    },
+    "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean::bounded_search_is_finite": {
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 268,
+      "name": "bounded_search_is_finite",
+      "kind": "theorem",
+      "signature": "theorem bounded_search_is_finite (V : List Bool \u2192 Bool) (k : \u2115) (x : List Bool) : ((\u2203 u : List Bool, u.length = k \u2227 V (x ++ u) = true) \u2194 \u2203 u : List.Vector Bool k, V (x ++ u.1) = true) \u2227 Fintype.card (List.Vector Bool k) = 2 ^ k",
+      "hash": "2a6b52997dec2584"
+    },
+    "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean::Polynomial.eval_le_mul_pow": {
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 282,
+      "name": "Polynomial.eval_le_mul_pow",
+      "kind": "theorem",
+      "signature": "theorem Polynomial.eval_le_mul_pow (p : Polynomial \u2115) : \u2203 C d : \u2115, \u2200 n, p.eval n \u2264 C * (n + 1) ^ d",
+      "hash": "88f6e4d75132cc5b"
+    },
+    "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean::Polynomial.exists_lt_two_pow": {
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 313,
+      "name": "Polynomial.exists_lt_two_pow",
+      "kind": "theorem",
+      "signature": "theorem Polynomial.exists_lt_two_pow (p : Polynomial \u2115) (M : \u2115) : \u2203 n, M < n \u2227 p.eval n < 2 ^ n",
+      "hash": "465f16a8d7a8faf5"
+    },
+    "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean::agree_below_not_determine_growth": {
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 353,
+      "name": "agree_below_not_determine_growth",
+      "kind": "theorem",
+      "signature": "theorem agree_below_not_determine_growth (N : \u2115) : \u2203 f g : \u2115 \u2192 \u2115, (\u2200 n \u2264 N, f n = g n) \u2227 (\u2203 p : Polynomial \u2115, \u2200 n, f n \u2264 p.eval n) \u2227 \u2200 p : Polynomial \u2115, \u2203 n, p.eval n < g n",
+      "hash": "64d233fffcf3ced0"
+    },
+    "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean::unbounded_verification_asymmetry": {
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 379,
+      "name": "unbounded_verification_asymmetry",
+      "kind": "theorem",
+      "signature": "theorem unbounded_verification_asymmetry : Computable (fun p : (\u2115 \u00d7 Nat.Partrec.Code) \u00d7 \u2115 => Nat.Partrec.Code.evaln p.1.1 p.1.2 p.2) \u2227 \u2200 n, \u00ac ComputablePred (fun c : Nat.Partrec.Code => (Nat.Partrec.Code.eval c n).Dom)",
+      "hash": "adad4143186ca24e"
+    },
+    "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean::universeOps_lloyd2002": {
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 237,
+      "name": "universeOps_lloyd2002",
+      "kind": "def",
+      "signature": "def universeOps_lloyd2002 : \u211a := 10 ^ 120 /",
+      "hash": "f2116a1e841a599c"
+    },
+    "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean::universeAge_s": {
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 247,
+      "name": "universeAge_s",
+      "kind": "def",
+      "signature": "def universeAge_s : \u211a := 4351 * 10 ^ 14 /",
+      "hash": "b28b524eec0140f9"
+    },
+    "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean::laptopLifetimeOps": {
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 257,
+      "name": "laptopLifetimeOps",
+      "kind": "def",
+      "signature": "def laptopLifetimeOps : \u211a := liter_laptop.ops_per_second_ceiling * universeAge_s /-! ## The universe's crossover: 399 bits -/",
+      "hash": "4de87243248e2889"
+    },
+    "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean::two_pow_crossover_universe": {
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 269,
+      "name": "two_pow_crossover_universe",
+      "kind": "theorem",
+      "signature": "theorem two_pow_crossover_universe : (2 : \u211a) ^ 398 < 10 ^ 120 \u2227 (10 : \u211a) ^ 120 < 2 ^ 399 := by norm_num set_option exponentiation.threshold 1000 in /",
+      "hash": "8a183dce3b610844"
+    },
+    "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean::brute_force_exceeds_universe": {
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 279,
+      "name": "brute_force_exceeds_universe",
+      "kind": "theorem",
+      "signature": "theorem brute_force_exceeds_universe (n : \u2115) (hn : 399 \u2264 n) : universeOps_lloyd2002 < 2 ^ n",
+      "hash": "edb6b920d30643ff"
+    },
+    "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean::laptopLifetimeOps_eq": {
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 289,
+      "name": "laptopLifetimeOps_eq",
+      "kind": "theorem",
+      "signature": "theorem laptopLifetimeOps_eq : laptopLifetimeOps = 236076558 * 10 ^ 60 := by unfold laptopLifetimeOps universeAge_s simp only [liter_laptop] norm_num /",
+      "hash": "ea6daa1ff5208848"
+    },
+    "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean::two_pow_crossover_laptop": {
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 299,
+      "name": "two_pow_crossover_laptop",
+      "kind": "theorem",
+      "signature": "theorem two_pow_crossover_laptop : (2 : \u211a) ^ 227 < laptopLifetimeOps \u2227 laptopLifetimeOps < 2 ^ 228",
+      "hash": "50fd78724d080829"
+    },
+    "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean::brute_force_exceeds_laptop_lifetime": {
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 308,
+      "name": "brute_force_exceeds_laptop_lifetime",
+      "kind": "theorem",
+      "signature": "theorem brute_force_exceeds_laptop_lifetime (n : \u2115) (hn : 228 \u2264 n) : laptopLifetimeOps < 2 ^ n",
+      "hash": "8af6dd3cfc3ea7a8"
+    },
+    "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean::sqrt_search_exceeds_universe": {
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 325,
+      "name": "sqrt_search_exceeds_universe",
+      "kind": "theorem",
+      "signature": "theorem sqrt_search_exceeds_universe (n : \u2115) (hn : 798 \u2264 n) : universeOps_lloyd2002 < 2 ^ (n / 2)",
+      "hash": "24ca314996a95179"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::DecisionProblem": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 260,
+      "name": "DecisionProblem",
+      "kind": "abbrev",
+      "signature": "abbrev DecisionProblem := List Bool \u2192 Bool /",
+      "hash": "6a0fe1fd03d49ae3"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::InP": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 277,
+      "name": "InP",
+      "kind": "def",
+      "signature": "def InP (L : DecisionProblem) : Prop := Nonempty (Turing.TM2ComputableInPolyTime (fun x : List Bool => x) (fun b : Bool => [b]) L) /",
+      "hash": "f9e5f0e4f7b346fb"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::InNP": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 296,
+      "name": "InNP",
+      "kind": "def",
+      "signature": "def InNP (L : DecisionProblem) : Prop := \u2203 (p : Polynomial \u2115) (V : DecisionProblem), InP V \u2227 \u2200 x, L x = true \u2194 \u2203 u : List Bool, u.length = p.eval x.length \u2227 V (x ++ u) = true /-! ## P \u2286 NP -/ /",
+      "hash": "9cb55cbfd4fd7157"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::InP.toInNP": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 306,
+      "name": "InP.toInNP",
+      "kind": "theorem",
+      "signature": "theorem InP.toInNP {L : DecisionProblem} (h : InP L) : InNP L := by refine \u27e80, L, h, fun x => ?_\u27e9 constructor \u00b7 intro hx exact \u27e8[], by simp, by simpa using hx\u27e9 \u00b7 rintro \u27e8u, hu, hV\u27e9 simp only [Polynomial.eval_zero, List.length_eq_zero_iff] at hu subst hu simpa using hV /",
+      "hash": "061ccec7c9d163b1"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::p_subset_np": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 317,
+      "name": "p_subset_np",
+      "kind": "theorem",
+      "signature": "theorem p_subset_np : \u2200 L : DecisionProblem, InP L \u2192 InNP L := fun _ h => h.toInNP /",
+      "hash": "303b2d386c645344"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::p_eq_np_iff": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 325,
+      "name": "p_eq_np_iff",
+      "kind": "theorem",
+      "signature": "theorem p_eq_np_iff : (\u2200 L : DecisionProblem, InNP L \u2192 InP L) \u2194 (\u2200 L : DecisionProblem, InP L \u2194 InNP L)",
+      "hash": "3f65a427c907e6bc"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::PNeNP": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 339,
+      "name": "PNeNP",
+      "kind": "def",
+      "signature": "def PNeNP : Prop := \u2203 L : DecisionProblem, InNP L \u2227 \u00ac InP L /",
+      "hash": "6d2e10d07b85792f"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::pNeNP_iff": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 345,
+      "name": "pNeNP_iff",
+      "kind": "theorem",
+      "signature": "theorem pNeNP_iff : PNeNP \u2194 \u00ac (\u2200 L : DecisionProblem, InNP L \u2192 InP L) := by constructor \u00b7 rintro \u27e8L, hNP, hP\u27e9 h exact hP (h L hNP) \u00b7 intro h by_contra hne apply h intro L hL by_contra hP exact hne \u27e8L, hL, hP\u27e9 /-! ## Inhabitation: the constant-true machine -/ /",
+      "hash": "2350b48ed03fd5aa"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::constTrueMachine": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 365,
+      "name": "constTrueMachine",
+      "kind": "def",
+      "signature": "def constTrueMachine : Turing.FinTM2 where K",
+      "hash": "ab11ee92f6148a95"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::inStacks": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 383,
+      "name": "inStacks",
+      "kind": "def",
+      "signature": "def inStacks (l : List Bool) : \u2200 k : Bool, List (constTrueMachine.\u0393 k) := fun k => bif k then [] else l /",
+      "hash": "3b0d346c70e4b215"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::outStacks": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 388,
+      "name": "outStacks",
+      "kind": "def",
+      "signature": "def outStacks : \u2200 k : Bool, List (constTrueMachine.\u0393 k) := fun k => bif k then [true] else [] /",
+      "hash": "204115386dbbe3ac"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::flip_bind_some": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 394,
+      "name": "flip_bind_some",
+      "kind": "theorem",
+      "signature": "theorem flip_bind_some {\u03c3 : Type} (f : \u03c3 \u2192 Option \u03c3) (c : \u03c3) : flip bind f (some c) = f c",
+      "hash": "b78f9b2989476a93"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::constTrue_step_cons": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 401,
+      "name": "constTrue_step_cons",
+      "kind": "theorem",
+      "signature": "theorem constTrue_step_cons (b : Bool) (l : List Bool) : constTrueMachine.step \u27e8some (), false, inStacks (b :: l)\u27e9 = some \u27e8some (), false, inStacks l\u27e9",
+      "hash": "7817d762b3829945"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::constTrue_step_nil": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 412,
+      "name": "constTrue_step_nil",
+      "kind": "theorem",
+      "signature": "theorem constTrue_step_nil : constTrueMachine.step \u27e8some (), false, inStacks []\u27e9 = some \u27e8none, false, outStacks\u27e9",
+      "hash": "d841b84493b5a2ba"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::constTrue_iter": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 423,
+      "name": "constTrue_iter",
+      "kind": "theorem",
+      "signature": "theorem constTrue_iter (l : List Bool) : (flip bind constTrueMachine.step)^[l.length + 1] (some \u27e8some (), false, inStacks l\u27e9) = some \u27e8none, false, outStacks\u27e9",
+      "hash": "51beafecddf8191b"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::initList_constTrue": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 437,
+      "name": "initList_constTrue",
+      "kind": "theorem",
+      "signature": "theorem initList_constTrue (l : List Bool) : Turing.initList constTrueMachine l = \u27e8some (), false, inStacks l\u27e9",
+      "hash": "dd31c84f3f1dbacc"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::haltList_constTrue": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 446,
+      "name": "haltList_constTrue",
+      "kind": "theorem",
+      "signature": "theorem haltList_constTrue : Turing.haltList constTrueMachine [true] = \u27e8none, false, outStacks\u27e9",
+      "hash": "45b4b24d3dd7faee"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::map_refl_invFun_in": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 458,
+      "name": "map_refl_invFun_in",
+      "kind": "theorem",
+      "signature": "theorem map_refl_invFun_in (x : List Bool) : (List.map (Equiv.refl Bool).invFun x : List (constTrueMachine.\u0393 constTrueMachine.k\u2080)) = x",
+      "hash": "949cac2af8a11a8c"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::map_refl_invFun_out": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 467,
+      "name": "map_refl_invFun_out",
+      "kind": "theorem",
+      "signature": "theorem map_refl_invFun_out : (List.map (Equiv.refl Bool).invFun [true] : List (constTrueMachine.\u0393 constTrueMachine.k\u2081)) = [true]",
+      "hash": "77f529d20452317e"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::constTrueComputable": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 480,
+      "name": "constTrueComputable",
+      "kind": "def",
+      "signature": "noncomputable def constTrueComputable : Turing.TM2ComputableInPolyTime (fun x : List Bool => x) (fun b : Bool => [b]) (fun _ : List Bool => true) where tm",
+      "hash": "6aec0a82762e0063"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::inP_const_true": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 501,
+      "name": "inP_const_true",
+      "kind": "theorem",
+      "signature": "theorem inP_const_true : InP (fun _ : List Bool => true) := \u27e8constTrueComputable\u27e9 /",
+      "hash": "c00dd16c1f831ca3"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean::inNP_const_true": {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 505,
+      "name": "inNP_const_true",
+      "kind": "theorem",
+      "signature": "theorem inNP_const_true : InNP (fun _ : List Bool => true) := inP_const_true.toInNP /-! ## Axiom trace -/",
+      "hash": "b85472efe98d6929"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::Literal": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 291,
+      "name": "Literal",
+      "kind": "abbrev",
+      "signature": "abbrev Literal (n : \u2115) := Fin n \u00d7 Bool /",
+      "hash": "410384ed81e52b15"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::Clause3": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 297,
+      "name": "Clause3",
+      "kind": "abbrev",
+      "signature": "abbrev Clause3 (n : \u2115) := Literal n \u00d7 Literal n \u00d7 Literal n /",
+      "hash": "fec62a20ab6079d7"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::Formula": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 302,
+      "name": "Formula",
+      "kind": "abbrev",
+      "signature": "abbrev Formula (n m : \u2115) := Fin m \u2192 Clause3 n /",
+      "hash": "f56282950c8b359c"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::litTrue": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 306,
+      "name": "litTrue",
+      "kind": "def",
+      "signature": "def litTrue {n : \u2115} (\u03c3 : Fin n \u2192 Bool) (l : Literal n) : Bool := \u03c3 l.1 == l.2 /",
+      "hash": "58bda4ae9eb451a4"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::satisfies": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 310,
+      "name": "satisfies",
+      "kind": "def",
+      "signature": "def satisfies {n : \u2115} (\u03c3 : Fin n \u2192 Bool) (c : Clause3 n) : Bool := litTrue \u03c3 c.1 || litTrue \u03c3 c.2.1 || litTrue \u03c3 c.2.2 /",
+      "hash": "1f9997f0e6a6f16d"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::Formula.Sat": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 315,
+      "name": "Formula.Sat",
+      "kind": "def",
+      "signature": "def Formula.Sat {n m : \u2115} (F : Formula n m) (\u03c3 : Fin n \u2192 Bool) : Prop := \u2200 i, satisfies \u03c3 (F i) = true /",
+      "hash": "e9a77a2939d7cd68"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::instDecidableFormulaSat": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 321,
+      "name": "instDecidableFormulaSat",
+      "kind": "instance",
+      "signature": "instance instDecidableFormulaSat {n m : \u2115} (F : Formula n m) (\u03c3 : Fin n \u2192 Bool) : Decidable (F.Sat \u03c3)",
+      "hash": "58118c4c6554df63"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::satisfiable": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 330,
+      "name": "satisfiable",
+      "kind": "def",
+      "signature": "def satisfiable (n m : \u2115) : Finset (Formula n m) := Finset.univ.filter (fun F => \u2203 \u03c3 : Fin n \u2192 Bool, F.Sat \u03c3) /",
+      "hash": "0402b6bb223e3a26"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::satProb": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 346,
+      "name": "satProb",
+      "kind": "def",
+      "signature": "def satProb (n m : \u2115) : \u211a := (satisfiable n m).card / Fintype.card (Formula n m) /-! ## Counting clauses -/ /",
+      "hash": "1129af82d4c17c23"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::card_Clause3": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 352,
+      "name": "card_Clause3",
+      "kind": "theorem",
+      "signature": "theorem card_Clause3 (n : \u2115) : Fintype.card (Clause3 n) = (2 * n) ^ 3 := by simp only [Fintype.card_prod, Fintype.card_fin, Fintype.card_bool] ring /",
+      "hash": "4e8251ca8418013c"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::litFalse_card": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 360,
+      "name": "litFalse_card",
+      "kind": "theorem",
+      "signature": "theorem litFalse_card {n : \u2115} (\u03c3 : Fin n \u2192 Bool) : (Finset.univ.filter (fun l : Literal n => litTrue \u03c3 l = false)).card = n",
+      "hash": "13a2b0733b4e15e7"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::card_filter_and3": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 380,
+      "name": "card_filter_and3",
+      "kind": "theorem",
+      "signature": "theorem card_filter_and3 {\u03b1 \u03b2 \u03b3 : Type*} [Fintype \u03b1] [Fintype \u03b2] [Fintype \u03b3] (p : \u03b1 \u2192 Prop) (q : \u03b2 \u2192 Prop) (r : \u03b3 \u2192 Prop) [DecidablePred p] [DecidablePred q] [DecidablePred r] : (Finset.univ.filter (fun x : \u03b1 \u00d7 \u03b2 \u00d7 \u03b3 => p x.1 \u2227 q x.2.1 \u2227 r x.2.2)).card = (Finset.univ.filter p).card * ((Finset.univ.filter q).card * (Finset.univ.filter r).card)",
+      "hash": "44adf94ad95dcf8d"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::falsified_card": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 394,
+      "name": "falsified_card",
+      "kind": "theorem",
+      "signature": "theorem falsified_card {n : \u2115} (\u03c3 : Fin n \u2192 Bool) : (Finset.univ.filter (fun c : Clause3 n => satisfies \u03c3 c = false)).card = n ^ 3",
+      "hash": "d84a9d2c73bed732"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::satisfied_card": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 410,
+      "name": "satisfied_card",
+      "kind": "theorem",
+      "signature": "theorem satisfied_card {n : \u2115} (\u03c3 : Fin n \u2192 Bool) : (Finset.univ.filter (fun c : Clause3 n => satisfies \u03c3 c = true)).card = 7 * n ^ 3",
+      "hash": "d93b6d252515628b"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::card_formula": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 423,
+      "name": "card_formula",
+      "kind": "theorem",
+      "signature": "theorem card_formula (n m : \u2115) : Fintype.card (Formula n m) = ((2 * n) ^ 3) ^ m := by rw [Fintype.card_fun, card_Clause3, Fintype.card_fin] /",
+      "hash": "02d6f030bff34907"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::sat_by_card": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 432,
+      "name": "sat_by_card",
+      "kind": "theorem",
+      "signature": "theorem sat_by_card {n m : \u2115} (\u03c3 : Fin n \u2192 Bool) : (Finset.univ.filter (fun F : Formula n m => F.Sat \u03c3)).card = (7 * n ^ 3) ^ m",
+      "hash": "9c6f682c4d006e25"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::satisfiable_card_le": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 448,
+      "name": "satisfiable_card_le",
+      "kind": "theorem",
+      "signature": "theorem satisfiable_card_le (n m : \u2115) : (satisfiable n m).card \u2264 2 ^ n * (7 * n ^ 3) ^ m",
+      "hash": "5ad6f59932b943e8"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::satProb_le": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 473,
+      "name": "satProb_le",
+      "kind": "theorem",
+      "signature": "theorem satProb_le (n m : \u2115) (hn : 0 < n) : satProb n m \u2264 2 ^ n * (7 / 8 : \u211a) ^ m := by unfold satProb rw [card_formula, div_le_iff\u2080 (by positivity)] have hcast : ((satisfiable n m).card : \u211a) \u2264 2 ^ n * (7 * (n : \u211a) ^ 3) ^ m",
+      "hash": "9ac124e4f4468edf"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::first_moment_n60_alpha55": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 498,
+      "name": "first_moment_n60_alpha55",
+      "kind": "theorem",
+      "signature": "theorem first_moment_n60_alpha55 : (2 : \u211a) ^ 60 * (7 / 8 : \u211a) ^ 330 < 85 / 1000 := by norm_num set_option exponentiation.threshold 1000 in /",
+      "hash": "e667872ccd49c919"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::first_moment_n60_alpha6": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 502,
+      "name": "first_moment_n60_alpha6",
+      "kind": "theorem",
+      "signature": "theorem first_moment_n60_alpha6 : (2 : \u211a) ^ 60 * (7 / 8 : \u211a) ^ 360 < 2 / 1000 := by norm_num set_option exponentiation.threshold 1000 in /",
+      "hash": "660b8aabd132b3bc"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::first_moment_n60_alpha7": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 511,
+      "name": "first_moment_n60_alpha7",
+      "kind": "theorem",
+      "signature": "theorem first_moment_n60_alpha7 : 200 * ((2 : \u211a) ^ 60 * (7 / 8 : \u211a) ^ 420) < 1 / 1000 := by norm_num /-! ## The literature constants (distinct-variable model) Four rational constants transcribed with citations \u2014 the s763 rule: literature constants are \u211a `def`s, not `Measurement` records (a `Measurement` with `uncertainty",
+      "hash": "d1747efca5d68ee4"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::kkl_lower": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 526,
+      "name": "kkl_lower",
+      "kind": "def",
+      "signature": "def kkl_lower : \u211a := 352 / 100 /",
+      "hash": "23593101d58c83fb"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::dkmp_upper": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 532,
+      "name": "dkmp_upper",
+      "kind": "def",
+      "signature": "def dkmp_upper : \u211a := 44898 / 10000 /",
+      "hash": "9f9cad6d1d6e7250"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::mmz_cavity": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 537,
+      "name": "mmz_cavity",
+      "kind": "def",
+      "signature": "def mmz_cavity : \u211a := 42667 / 10000 /",
+      "hash": "cfd838c759bdb036"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::first_moment_alpha": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 544,
+      "name": "first_moment_alpha",
+      "kind": "def",
+      "signature": "def first_moment_alpha : \u211a := 5191 / 1000 /",
+      "hash": "3a8cd83fa582e18e"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::bracket_consistent": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 550,
+      "name": "bracket_consistent",
+      "kind": "theorem",
+      "signature": "theorem bracket_consistent : kkl_lower < mmz_cavity \u2227 mmz_cavity < dkmp_upper \u2227 dkmp_upper < first_moment_alpha",
+      "hash": "73f7bab388fd45ab"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::first_moment_tendsto_zero": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 564,
+      "name": "first_moment_tendsto_zero",
+      "kind": "theorem",
+      "signature": "theorem first_moment_tendsto_zero (\u03b1 : \u211d) (h\u03b1 : Real.log 2 / Real.log (8 / 7) < \u03b1) : Tendsto (fun n : \u2115 => (2 : \u211d) ^ n * (7 / 8 : \u211d) ^ (\u03b1 * n)) atTop (\ud835\udcdd 0)",
+      "hash": "4b639d40631aba41"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean::first_moment_constant_bracket": {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 590,
+      "name": "first_moment_constant_bracket",
+      "kind": "theorem",
+      "signature": "theorem first_moment_constant_bracket : (519 / 100 : \u211d) < Real.log 2 / Real.log (8 / 7) \u2227 Real.log 2 / Real.log (8 / 7) < 52 / 10",
+      "hash": "37827bf393c3c3c3"
+    },
     "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean::CertifiedApprox": {
       "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
       "line": 123,
@@ -32648,6 +33184,350 @@
       "kind": "theorem",
       "signature": "theorem live_import_hollow_h1 : H1Nontrivial imp liveCover (Equiv.Perm ProofKind)",
       "hash": "d52c28be20ee9445"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::classifyPvsNPClaim": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 378,
+      "name": "classifyPvsNPClaim",
+      "kind": "def",
+      "signature": "def classifyPvsNPClaim : PvsNPClaim \u2192 PvsNPVerdict | .pSubsetNP => .provenInHouse | .pEqNPIffNPSubsetP => .provenInHouse | .pNeNP => .openProblem | .cookLevin => .citedTheorem | .karpThreeSat => .citedTheorem | .modelRobustness => .citedTheorem | .closureProperties => .outOfScope | .unboundedAsymmetry => .provenInHouse | .boundedSearchIsFinite => .provenInHouse | .finiteDataDoesNotFixGrowth => .provenInHouse | .polynomialBelowExponential => .provenInHouse | .clauseFalsifiedOneEighth => .provenIn",
+      "hash": "da136b2254b1bff6"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::p_within_np": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 408,
+      "name": "p_within_np",
+      "kind": "theorem",
+      "signature": "theorem p_within_np : \u2200 L : DecisionProblem, InP L \u2192 InNP L := p_subset_np /",
+      "hash": "634ad047d2dfdbbf"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::p_eq_np_iff_np_within_p": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 411,
+      "name": "p_eq_np_iff_np_within_p",
+      "kind": "theorem",
+      "signature": "theorem p_eq_np_iff_np_within_p : (\u2200 L : DecisionProblem, InNP L \u2192 InP L) \u2194 (\u2200 L : DecisionProblem, InP L \u2194 InNP L)",
+      "hash": "a4666c7e22d8f8ad"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::unbounded_needle_and_haystack": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 418,
+      "name": "unbounded_needle_and_haystack",
+      "kind": "theorem",
+      "signature": "theorem unbounded_needle_and_haystack : Computable (fun p : (\u2115 \u00d7 Nat.Partrec.Code) \u00d7 \u2115 => Nat.Partrec.Code.evaln p.1.1 p.1.2 p.2) \u2227 \u2200 n, \u00ac ComputablePred (fun c : Nat.Partrec.Code => (Nat.Partrec.Code.eval c n).Dom)",
+      "hash": "d8418d8ce160f17a"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::polynomial_haystack_is_finite": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 426,
+      "name": "polynomial_haystack_is_finite",
+      "kind": "theorem",
+      "signature": "theorem polynomial_haystack_is_finite (V : List Bool \u2192 Bool) (k : \u2115) (x : List Bool) : ((\u2203 u : List Bool, u.length = k \u2227 V (x ++ u) = true) \u2194 \u2203 u : List.Vector Bool k, V (x ++ u.1) = true) \u2227 Fintype.card (List.Vector Bool k) = 2 ^ k",
+      "hash": "da8e7c8a73556436"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::finite_table_does_not_fix_growth": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 437,
+      "name": "finite_table_does_not_fix_growth",
+      "kind": "theorem",
+      "signature": "theorem finite_table_does_not_fix_growth (N : \u2115) : \u2203 f g : \u2115 \u2192 \u2115, (\u2200 n \u2264 N, f n = g n) \u2227 (\u2203 p : Polynomial \u2115, \u2200 n, f n \u2264 p.eval n) \u2227 \u2200 p : Polynomial \u2115, \u2203 n, p.eval n < g n",
+      "hash": "ac660d8faf902950"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::every_polynomial_falls_below_two_pow": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 445,
+      "name": "every_polynomial_falls_below_two_pow",
+      "kind": "theorem",
+      "signature": "theorem every_polynomial_falls_below_two_pow (p : Polynomial \u2115) (M : \u2115) : \u2203 n, M < n \u2227 p.eval n < 2 ^ n",
+      "hash": "976ba605974d60f0"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::one_clause_in_eight_is_falsified": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 453,
+      "name": "one_clause_in_eight_is_falsified",
+      "kind": "theorem",
+      "signature": "theorem one_clause_in_eight_is_falsified (n : \u2115) (\u03c3 : Fin n \u2192 Bool) : 8 * (Finset.univ.filter (fun c : Clause3 n => satisfies \u03c3 c = false)).card = Fintype.card (Clause3 n)",
+      "hash": "256704fb38c80fe3"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::first_moment_bound_holds": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 460,
+      "name": "first_moment_bound_holds",
+      "kind": "theorem",
+      "signature": "theorem first_moment_bound_holds (n m : \u2115) (hn : 0 < n) : satProb n m \u2264 2 ^ n * (7 / 8 : \u211a) ^ m",
+      "hash": "1e4364f06ce68d7b"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::first_moment_threshold_bracketed": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 468,
+      "name": "first_moment_threshold_bracketed",
+      "kind": "theorem",
+      "signature": "theorem first_moment_threshold_bracketed : (\u2200 \u03b1 : \u211d, Real.log 2 / Real.log (8 / 7) < \u03b1 \u2192 Tendsto (fun n : \u2115 => (2 : \u211d) ^ n * (7 / 8 : \u211d) ^ (\u03b1 * n)) atTop (\ud835\udcdd 0)) \u2227 ((519 / 100 : \u211d) < Real.log 2 / Real.log (8 / 7) \u2227 Real.log 2 / Real.log (8 / 7) < 52 / 10)",
+      "hash": "e75f8d4327c489ae"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::brute_force_leaves_the_universe": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 477,
+      "name": "brute_force_leaves_the_universe",
+      "kind": "theorem",
+      "signature": "theorem brute_force_leaves_the_universe (n : \u2115) (hn : 399 \u2264 n) : universeOps_lloyd2002 < 2 ^ n",
+      "hash": "c865db50e4b9637c"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::brute_force_leaves_the_laptop": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 484,
+      "name": "brute_force_leaves_the_laptop",
+      "kind": "theorem",
+      "signature": "theorem brute_force_leaves_the_laptop (n : \u2115) (hn : 228 \u2264 n) : laptopLifetimeOps < 2 ^ n",
+      "hash": "40c51bd63e0fb5c5"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::pSubsetNP_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 492,
+      "name": "pSubsetNP_verdict",
+      "kind": "theorem",
+      "signature": "theorem pSubsetNP_verdict : classifyPvsNPClaim .pSubsetNP = .provenInHouse := rfl /",
+      "hash": "e5f27ff6e37f5e2f"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::pEqNPIffNPSubsetP_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 496,
+      "name": "pEqNPIffNPSubsetP_verdict",
+      "kind": "theorem",
+      "signature": "theorem pEqNPIffNPSubsetP_verdict : classifyPvsNPClaim .pEqNPIffNPSubsetP = .provenInHouse",
+      "hash": "a969a05e463d866c"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::pNeNP_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 502,
+      "name": "pNeNP_verdict",
+      "kind": "theorem",
+      "signature": "theorem pNeNP_verdict : classifyPvsNPClaim .pNeNP = .openProblem := rfl /",
+      "hash": "e20889ad87b9f4cf"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::cookLevin_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 509,
+      "name": "cookLevin_verdict",
+      "kind": "theorem",
+      "signature": "theorem cookLevin_verdict : classifyPvsNPClaim .cookLevin = .citedTheorem := rfl /",
+      "hash": "78e8154f47e589ff"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::karpThreeSat_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 514,
+      "name": "karpThreeSat_verdict",
+      "kind": "theorem",
+      "signature": "theorem karpThreeSat_verdict : classifyPvsNPClaim .karpThreeSat = .citedTheorem := rfl /",
+      "hash": "be24d2d6b56e9a0e"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::modelRobustness_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 520,
+      "name": "modelRobustness_verdict",
+      "kind": "theorem",
+      "signature": "theorem modelRobustness_verdict : classifyPvsNPClaim .modelRobustness = .citedTheorem",
+      "hash": "3f2a40ab35051108"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::closureProperties_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 527,
+      "name": "closureProperties_verdict",
+      "kind": "theorem",
+      "signature": "theorem closureProperties_verdict : classifyPvsNPClaim .closureProperties = .outOfScope",
+      "hash": "cc404ec972ec9243"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::unboundedAsymmetry_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 533,
+      "name": "unboundedAsymmetry_verdict",
+      "kind": "theorem",
+      "signature": "theorem unboundedAsymmetry_verdict : classifyPvsNPClaim .unboundedAsymmetry = .provenInHouse",
+      "hash": "391f6722f8f34a72"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::boundedSearchIsFinite_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 538,
+      "name": "boundedSearchIsFinite_verdict",
+      "kind": "theorem",
+      "signature": "theorem boundedSearchIsFinite_verdict : classifyPvsNPClaim .boundedSearchIsFinite = .provenInHouse",
+      "hash": "031d6b36b28ca9bb"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::finiteDataDoesNotFixGrowth_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 544,
+      "name": "finiteDataDoesNotFixGrowth_verdict",
+      "kind": "theorem",
+      "signature": "theorem finiteDataDoesNotFixGrowth_verdict : classifyPvsNPClaim .finiteDataDoesNotFixGrowth = .provenInHouse",
+      "hash": "5ce319971feb0b11"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::polynomialBelowExponential_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 549,
+      "name": "polynomialBelowExponential_verdict",
+      "kind": "theorem",
+      "signature": "theorem polynomialBelowExponential_verdict : classifyPvsNPClaim .polynomialBelowExponential = .provenInHouse",
+      "hash": "65bdf4cc47a34616"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::clauseFalsifiedOneEighth_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 554,
+      "name": "clauseFalsifiedOneEighth_verdict",
+      "kind": "theorem",
+      "signature": "theorem clauseFalsifiedOneEighth_verdict : classifyPvsNPClaim .clauseFalsifiedOneEighth = .provenInHouse",
+      "hash": "9f5d82e1f58d602f"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::firstMomentBound_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 559,
+      "name": "firstMomentBound_verdict",
+      "kind": "theorem",
+      "signature": "theorem firstMomentBound_verdict : classifyPvsNPClaim .firstMomentBound = .provenInHouse",
+      "hash": "21827b78b8761d14"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::firstMomentThreshold_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 564,
+      "name": "firstMomentThreshold_verdict",
+      "kind": "theorem",
+      "signature": "theorem firstMomentThreshold_verdict : classifyPvsNPClaim .firstMomentThreshold = .provenInHouse",
+      "hash": "3a3a0d8e92adefd4"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::rigorousBracket_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 573,
+      "name": "rigorousBracket_verdict",
+      "kind": "theorem",
+      "signature": "theorem rigorousBracket_verdict : classifyPvsNPClaim .rigorousBracket = .citedTheorem",
+      "hash": "ef7ce41adfd213be"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::cavityPrediction_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 579,
+      "name": "cavityPrediction_verdict",
+      "kind": "theorem",
+      "signature": "theorem cavityPrediction_verdict : classifyPvsNPClaim .cavityPrediction = .outOfScope",
+      "hash": "7cb57f82d52a98cf"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::thresholdConstantExists_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 586,
+      "name": "thresholdConstantExists_verdict",
+      "kind": "theorem",
+      "signature": "theorem thresholdConstantExists_verdict : classifyPvsNPClaim .thresholdConstantExists = .openProblem",
+      "hash": "e5d3df46d423f406"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::easyHardEasy_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 593,
+      "name": "easyHardEasy_verdict",
+      "kind": "theorem",
+      "signature": "theorem easyHardEasy_verdict : classifyPvsNPClaim .easyHardEasy = .empiricallyAnchored",
+      "hash": "37cb8d937c7d5607"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::firstMomentCellN60_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 600,
+      "name": "firstMomentCellN60_verdict",
+      "kind": "theorem",
+      "signature": "theorem firstMomentCellN60_verdict : classifyPvsNPClaim .firstMomentCellN60 = .selfMeasured",
+      "hash": "0a16a81d11efe535"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::searchVerifyRatio_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 608,
+      "name": "searchVerifyRatio_verdict",
+      "kind": "theorem",
+      "signature": "theorem searchVerifyRatio_verdict : classifyPvsNPClaim .searchVerifyRatio = .selfMeasured",
+      "hash": "ba18c2cb93605180"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::bruteForceExceedsUniverse_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 613,
+      "name": "bruteForceExceedsUniverse_verdict",
+      "kind": "theorem",
+      "signature": "theorem bruteForceExceedsUniverse_verdict : classifyPvsNPClaim .bruteForceExceedsUniverse = .provenInHouse",
+      "hash": "12bdd8b3735f2689"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::bruteForceExceedsLaptop_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 619,
+      "name": "bruteForceExceedsLaptop_verdict",
+      "kind": "theorem",
+      "signature": "theorem bruteForceExceedsLaptop_verdict : classifyPvsNPClaim .bruteForceExceedsLaptop = .provenInHouse",
+      "hash": "cc4abbe16653e651"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::groverOptimal_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 626,
+      "name": "groverOptimal_verdict",
+      "kind": "theorem",
+      "signature": "theorem groverOptimal_verdict : classifyPvsNPClaim .groverOptimal = .citedTheorem := rfl /",
+      "hash": "178c38baa012611c"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::physicalNPHardness_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 631,
+      "name": "physicalNPHardness_verdict",
+      "kind": "theorem",
+      "signature": "theorem physicalNPHardness_verdict : classifyPvsNPClaim .physicalNPHardness = .permanentGap",
+      "hash": "7113f68062cd7eae"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::allPvsNPClaims": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 637,
+      "name": "allPvsNPClaims",
+      "kind": "def",
+      "signature": "def allPvsNPClaims : List PvsNPClaim := [ .pSubsetNP , .pEqNPIffNPSubsetP , .pNeNP , .cookLevin , .karpThreeSat , .modelRobustness , .closureProperties , .unboundedAsymmetry , .boundedSearchIsFinite , .finiteDataDoesNotFixGrowth , .polynomialBelowExponential , .clauseFalsifiedOneEighth , .firstMomentBound , .firstMomentThreshold , .rigorousBracket , .cavityPrediction , .thresholdConstantExists , .easyHardEasy , .firstMomentCellN60 , .searchVerifyRatio , .bruteForceExceedsUniverse , .bruteForceEx",
+      "hash": "7e285a2525a0eb99"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::pvsnp_claims_audit": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 666,
+      "name": "pvsnp_claims_audit",
+      "kind": "theorem",
+      "signature": "theorem pvsnp_claims_audit : (allPvsNPClaims.filter (fun c => classifyPvsNPClaim c == .provenInHouse)).length = 11 \u2227 (allPvsNPClaims.filter (fun c => classifyPvsNPClaim c == .citedTheorem)).length = 5 \u2227 (allPvsNPClaims.filter (fun c => classifyPvsNPClaim c == .empiricallyAnchored)).length = 1 \u2227 (allPvsNPClaims.filter (fun c => classifyPvsNPClaim c == .selfMeasured)).length = 2 \u2227 (allPvsNPClaims.filter (fun c => classifyPvsNPClaim c == .openProblem)).length = 2 \u2227 (allPvsNPClaims.filter (fun c => ",
+      "hash": "30224b07a7e6e000"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::p_ne_np_open": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 709,
+      "name": "p_ne_np_open",
+      "kind": "theorem",
+      "signature": "theorem p_ne_np_open : PNeNP := by sorry",
+      "hash": "c2b06c8ae6df0f83"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::three_sat_threshold_constant_open": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 738,
+      "name": "three_sat_threshold_constant_open",
+      "kind": "theorem",
+      "signature": "theorem three_sat_threshold_constant_open : \u2203 \u03b1c : \u211d, 0 < \u03b1c \u2227 \u2200 \u03b5 > 0, Tendsto (fun n : \u2115 => (satProb n \u230a(\u03b1c - \u03b5) * n\u230b\u208a : \u211d)) atTop (\ud835\udcdd 1) \u2227 Tendsto (fun n : \u2115 => (satProb n \u230a(\u03b1c + \u03b5) * n\u230b\u208a : \u211d)) atTop (\ud835\udcdd 0)",
+      "hash": "a75782e2e525b672"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::PhysicalModel": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 752,
+      "name": "PhysicalModel",
+      "kind": "structure",
+      "signature": "structure PhysicalModel where /",
+      "hash": "52b4142c76759023"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::physical_np_hardness_open": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 777,
+      "name": "physical_np_hardness_open",
+      "kind": "theorem",
+      "signature": "theorem physical_np_hardness_open : \u2203 (Realizable : PhysicalModel \u2192 Prop), (\u2203 M, Realizable M) \u2227",
+      "hash": "bf1338ce9debf046"
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::pvsnpPermanentGaps": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 791,
+      "name": "pvsnpPermanentGaps",
+      "kind": "def",
+      "signature": "def pvsnpPermanentGaps : List String := [ \"p_ne_np_open\"",
+      "hash": "b7fd910fd611c6d4"
     },
     "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean::classifyPhenomenon": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
@@ -75328,6 +76208,366 @@
       "kind": "theorem",
       "signature": "theorem mandelstam_tamm_inequality_derived {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (H_op : Observable H) (\u03c8 : QuantumState H) {\u03c4 : \u211d} (h\u03c4 : 0 \u2264 \u03c4) (horth : survivalProbability H_op \u03c8 \u03c4 = 0) : Real.pi / 2 \u2264 stdDev H_op \u03c8 * \u03c4",
       "hash": "66bf03d6ed3337d5"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_source": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 361,
+      "name": "sat3_source",
+      "kind": "def",
+      "signature": "def sat3_source : String := \"PhysProof scripts/sat-hardness.py, seed 20260910, model W (with replacement), n = 60, 200 instances per cell, DPLL with unit propagation and pure-literal elimination, decision cap 2\u00b710\u2076 (no instance censored); session 904, 2026-09-11; .sat-hardness.json summary_pins\" /",
+      "hash": "fa60824a9e5b4824"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_verifyCost": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 367,
+      "name": "sat3_verifyCost",
+      "kind": "def",
+      "signature": "def sat3_verifyCost (m : \u2115) : \u2115 := 3 * m /-! ## B. Exact counts \u2014 satisfiable instances per cell (`uncertainty",
+      "hash": "c30fa820ad383bf7"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_sat_count_n60_a30": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 372,
+      "name": "sat3_sat_count_n60_a30",
+      "kind": "def",
+      "signature": "def sat3_sat_count_n60_a30 : Measurement where experimentName",
+      "hash": "420b349e2b7e42a9"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_sat_count_n60_a426": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 384,
+      "name": "sat3_sat_count_n60_a426",
+      "kind": "def",
+      "signature": "def sat3_sat_count_n60_a426 : Measurement where experimentName",
+      "hash": "381067d5a77cebe0"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_sat_count_n60_a55": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 397,
+      "name": "sat3_sat_count_n60_a55",
+      "kind": "def",
+      "signature": "def sat3_sat_count_n60_a55 : Measurement where experimentName",
+      "hash": "0a2f0ef2c50b07eb"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_sat_count_n60_a60": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 408,
+      "name": "sat3_sat_count_n60_a60",
+      "kind": "def",
+      "signature": "def sat3_sat_count_n60_a60 : Measurement where experimentName",
+      "hash": "c3223454c6c495c4"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_sat_count_n60_a70": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 422,
+      "name": "sat3_sat_count_n60_a70",
+      "kind": "def",
+      "signature": "def sat3_sat_count_n60_a70 : Measurement where experimentName",
+      "hash": "bce395c64d4672c3"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_sat_fraction_n60_a426": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 436,
+      "name": "sat3_sat_fraction_n60_a426",
+      "kind": "def",
+      "signature": "def sat3_sat_fraction_n60_a426 : Measurement where experimentName",
+      "hash": "65ca8c33541235c8"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_sat_fraction_n60_a55": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 451,
+      "name": "sat3_sat_fraction_n60_a55",
+      "kind": "def",
+      "signature": "def sat3_sat_fraction_n60_a55 : Measurement where experimentName",
+      "hash": "5e8221757e7426f3"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_median_decisions_n60_a30": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 464,
+      "name": "sat3_median_decisions_n60_a30",
+      "kind": "def",
+      "signature": "def sat3_median_decisions_n60_a30 : Measurement where experimentName",
+      "hash": "8c1106039440198d"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_median_decisions_n60_a426": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 475,
+      "name": "sat3_median_decisions_n60_a426",
+      "kind": "def",
+      "signature": "def sat3_median_decisions_n60_a426 : Measurement where experimentName",
+      "hash": "37802c8429bafc6e"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_median_decisions_n60_a55": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 486,
+      "name": "sat3_median_decisions_n60_a55",
+      "kind": "def",
+      "signature": "def sat3_median_decisions_n60_a55 : Measurement where experimentName",
+      "hash": "25c1fb532a537448"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_median_decisions_n60_a60": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 497,
+      "name": "sat3_median_decisions_n60_a60",
+      "kind": "def",
+      "signature": "def sat3_median_decisions_n60_a60 : Measurement where experimentName",
+      "hash": "afb2036c754384cd"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_median_decisions_n60_a70": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 508,
+      "name": "sat3_median_decisions_n60_a70",
+      "kind": "def",
+      "signature": "def sat3_median_decisions_n60_a70 : Measurement where experimentName",
+      "hash": "bc645b992fb9bbdc"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_median_visits_n60_a30": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 521,
+      "name": "sat3_median_visits_n60_a30",
+      "kind": "def",
+      "signature": "def sat3_median_visits_n60_a30 : Measurement where experimentName",
+      "hash": "7b8902de85c74df9"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_median_visits_n60_a426": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 534,
+      "name": "sat3_median_visits_n60_a426",
+      "kind": "def",
+      "signature": "def sat3_median_visits_n60_a426 : Measurement where experimentName",
+      "hash": "ca7a06a98cfa97ab"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_median_visits_n60_a60": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 545,
+      "name": "sat3_median_visits_n60_a60",
+      "kind": "def",
+      "signature": "def sat3_median_visits_n60_a60 : Measurement where experimentName",
+      "hash": "f2501a6d4c7718f6"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_median_propagations_n60_a426": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 557,
+      "name": "sat3_median_propagations_n60_a426",
+      "kind": "def",
+      "signature": "def sat3_median_propagations_n60_a426 : Measurement where experimentName",
+      "hash": "812303cf2b0f4bd4"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_alpha_half_n20": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 571,
+      "name": "sat3_alpha_half_n20",
+      "kind": "def",
+      "signature": "def sat3_alpha_half_n20 : Measurement where experimentName",
+      "hash": "e70ed06483d2bd43"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_alpha_half_n60": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 584,
+      "name": "sat3_alpha_half_n60",
+      "kind": "def",
+      "signature": "def sat3_alpha_half_n60 : Measurement where experimentName",
+      "hash": "683daabfc27d83d7"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_alpha_half_n100": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 596,
+      "name": "sat3_alpha_half_n100",
+      "kind": "def",
+      "signature": "def sat3_alpha_half_n100 : Measurement where experimentName",
+      "hash": "b3544470ae3de6eb"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_scaling_slope_w": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 610,
+      "name": "sat3_scaling_slope_w",
+      "kind": "def",
+      "signature": "def sat3_scaling_slope_w : Measurement where experimentName",
+      "hash": "983e67cfef92b641"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3FirstMomentN60Test_consistent": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 637,
+      "name": "sat3FirstMomentN60Test_consistent",
+      "kind": "theorem",
+      "signature": "theorem sat3FirstMomentN60Test_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "1d6a4560a2f1ad71"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_bound_edge_is_theorem_backed": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 648,
+      "name": "sat3_bound_edge_is_theorem_backed",
+      "kind": "theorem",
+      "signature": "theorem sat3_bound_edge_is_theorem_backed : satProb 60 330 \u2264 85 / 1000 := le_trans (satProb_le 60 330 (by norm_num)) (le_of_lt first_moment_n60_alpha55)",
+      "hash": "e85d92bd49e462ca"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_expected_count_n60_a55_lt": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 656,
+      "name": "sat3_expected_count_n60_a55_lt",
+      "kind": "theorem",
+      "signature": "theorem sat3_expected_count_n60_a55_lt : 200 * ((2 : \u211a) ^ 60 * (7 / 8 : \u211a) ^ 330) < 1681 / 100",
+      "hash": "6e24ceb927108552"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_expected_sat_count_n60_a70": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 664,
+      "name": "sat3_expected_sat_count_n60_a70",
+      "kind": "def",
+      "signature": "def sat3_expected_sat_count_n60_a70 : \u211a := 200 * ((2 : \u211a) ^ 60 * (7 / 8 : \u211a) ^ 420) /",
+      "hash": "2af969366980dc27"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_expected_count_tiny": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 668,
+      "name": "sat3_expected_count_tiny",
+      "kind": "theorem",
+      "signature": "theorem sat3_expected_count_tiny : sat3_expected_sat_count_n60_a70 < 1 / 1000 := by unfold sat3_expected_sat_count_n60_a70 exact first_moment_n60_alpha7 /",
+      "hash": "2f636609674b626b"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_markov_falsifier": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 675,
+      "name": "sat3_markov_falsifier",
+      "kind": "theorem",
+      "signature": "theorem sat3_markov_falsifier (k : \u2115) (hk : 1 \u2264 k) : sat3_expected_sat_count_n60_a70 / k < 1 / 1000",
+      "hash": "7e98fc907552e7c8"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_popper_cell_observed_zero": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 684,
+      "name": "sat3_popper_cell_observed_zero",
+      "kind": "theorem",
+      "signature": "theorem sat3_popper_cell_observed_zero : sat3_sat_count_n60_a70.value = 0 := rfl /-! ## I. Easy\u2013hard\u2013easy (P1, confirmed) -/ /",
+      "hash": "70712b9f05bd3d13"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_easy_hard_easy_n60": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 690,
+      "name": "sat3_easy_hard_easy_n60",
+      "kind": "theorem",
+      "signature": "theorem sat3_easy_hard_easy_n60 : sat3_median_decisions_n60_a30.disjointFrom sat3_median_decisions_n60_a426 \u2227 sat3_median_decisions_n60_a60.disjointFrom sat3_median_decisions_n60_a426",
+      "hash": "cef8317305151877"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_unsat_side_harder": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 701,
+      "name": "sat3_unsat_side_harder",
+      "kind": "theorem",
+      "signature": "theorem sat3_unsat_side_harder : sat3_median_decisions_n60_a30.disjointFrom sat3_median_decisions_n60_a60",
+      "hash": "14aaae7b763e40fb"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_unsat_side_decreases": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 709,
+      "name": "sat3_unsat_side_decreases",
+      "kind": "theorem",
+      "signature": "theorem sat3_unsat_side_decreases : sat3_median_decisions_n60_a55.disjointFrom sat3_median_decisions_n60_a426 \u2227 sat3_median_decisions_n60_a60.disjointFrom sat3_median_decisions_n60_a55 \u2227 sat3_median_decisions_n60_a70.disjointFrom sat3_median_decisions_n60_a60",
+      "hash": "45618db149cced31"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_easy_hard_easy_visits_n60": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 723,
+      "name": "sat3_easy_hard_easy_visits_n60",
+      "kind": "theorem",
+      "signature": "theorem sat3_easy_hard_easy_visits_n60 : sat3_median_visits_n60_a30.disjointFrom sat3_median_visits_n60_a426 \u2227 sat3_median_visits_n60_a60.disjointFrom sat3_median_visits_n60_a426",
+      "hash": "856bb5041c9b0f5c"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_falsifies_no_peak": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 733,
+      "name": "sat3_falsifies_no_peak",
+      "kind": "theorem",
+      "signature": "theorem sat3_falsifies_no_peak (T : Prop) (hT : T \u2192 sat3_median_decisions_n60_a426.value \u2264 sat3_median_decisions_n60_a30.value) : \u00ac T",
+      "hash": "2a855688ce228efb"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_a426_straddles_half": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 741,
+      "name": "sat3_a426_straddles_half",
+      "kind": "theorem",
+      "signature": "theorem sat3_a426_straddles_half : (1 / 2 : \u211d) \u2208 sat3_sat_fraction_n60_a426.interval := by simp only [Measurement.interval, Set.mem_Icc, sat3_sat_fraction_n60_a426] norm_num /-! ## J. Search against verification (P4 refuted as registered; like-for-like descriptive) -/ /",
+      "hash": "df54278347715ed0"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_verify_n60_a426": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 748,
+      "name": "sat3_verify_n60_a426",
+      "kind": "theorem",
+      "signature": "theorem sat3_verify_n60_a426 : sat3_verifyCost 256 = 768 := rfl /",
+      "hash": "81586f73d646370f"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_p4_refuted_on_decisions": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 753,
+      "name": "sat3_p4_refuted_on_decisions",
+      "kind": "theorem",
+      "signature": "theorem sat3_p4_refuted_on_decisions : sat3_median_decisions_n60_a426.value + sat3_median_decisions_n60_a426.uncertainty < (sat3_verifyCost 256 : \u211a)",
+      "hash": "58b1f5b6343b1b32"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_p4_refuted_on_propagations": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 760,
+      "name": "sat3_p4_refuted_on_propagations",
+      "kind": "theorem",
+      "signature": "theorem sat3_p4_refuted_on_propagations : sat3_median_propagations_n60_a426.value + sat3_median_propagations_n60_a426.uncertainty < 100 * (sat3_verifyCost 256 : \u211a)",
+      "hash": "dbaa33c2f44e29a6"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_search_exceeds_verify_100x": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 768,
+      "name": "sat3_search_exceeds_verify_100x",
+      "kind": "theorem",
+      "signature": "theorem sat3_search_exceeds_verify_100x : 100 * (sat3_verifyCost 256 : \u211a) < sat3_median_visits_n60_a426.value - sat3_median_visits_n60_a426.uncertainty",
+      "hash": "4a36ee7a00ff7194"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_visits_ratio_bracket": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 775,
+      "name": "sat3_visits_ratio_bracket",
+      "kind": "theorem",
+      "signature": "theorem sat3_visits_ratio_bracket : (215 : \u211a) < (sat3_median_visits_n60_a426.value - sat3_median_visits_n60_a426.uncertainty) / sat3_verifyCost 256 \u2227 (sat3_median_visits_n60_a426.value + sat3_median_visits_n60_a426.uncertainty) / sat3_verifyCost 256 < 323",
+      "hash": "b8554a70bfef5074"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_crossover_drifts_down": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 787,
+      "name": "sat3_crossover_drifts_down",
+      "kind": "theorem",
+      "signature": "theorem sat3_crossover_drifts_down : sat3_alpha_half_n60.disjointFrom sat3_alpha_half_n20",
+      "hash": "c5cacbd3b93a20c0"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_crossover_flattens": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 794,
+      "name": "sat3_crossover_flattens",
+      "kind": "theorem",
+      "signature": "theorem sat3_crossover_flattens : (sat3_alpha_half_n60.value : \u211d) \u2208 sat3_alpha_half_n100.interval",
+      "hash": "7889f9d583608e20"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_slope_positive": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 801,
+      "name": "sat3_slope_positive",
+      "kind": "theorem",
+      "signature": "theorem sat3_slope_positive : 0 < (sat3_scaling_slope_w.value : \u211d) - sat3_scaling_slope_w.uncertainty",
+      "hash": "6fe57990fab68521"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::sat3_doubling_between_12_and_14": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 807,
+      "name": "sat3_doubling_between_12_and_14",
+      "kind": "theorem",
+      "signature": "theorem sat3_doubling_between_12_and_14 : (1 / 14 : \u211d) \u2264 (sat3_scaling_slope_w.value : \u211d) - sat3_scaling_slope_w.uncertainty \u2227 (sat3_scaling_slope_w.value : \u211d) + sat3_scaling_slope_w.uncertainty \u2264 1 / 12",
+      "hash": "634d3ef7d429fe34"
+    },
+    "PhysProof/Validation/SATHardnessTest.lean::satHardnessAnchoringScope": {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 817,
+      "name": "satHardnessAnchoringScope",
+      "kind": "def",
+      "signature": "def satHardnessAnchoringScope : List String := [ \"PROVED, independent of any measurement: P \u2286 NP over Mathlib's TM2 model; the 2^k certificate count and the decidability of bounded search; every polynomial eventually below 2^n; finitely many agreeing data points fix neither growth law; the with-replacement 3-SAT first-moment bound satProb n m \u2264 2^n (7/8)^m and its threshold constant in (5.19, 5.20); the brute-force crossovers n \u2265 399 (universe) and n \u2265 228 (lifetime laptop). None of these uses a",
+      "hash": "3a3b8a15cd303e4d"
     },
     "PhysProof/Validation/SolarComputeTest.lean::sun_landauer_rate_measurement": {
       "file": "PhysProof/Validation/SolarComputeTest.lean",

@@ -105,6 +105,10 @@ export const SITE_PAGES = [
     href: '/extractable-fraction', label: 'The Extractable Fraction', section: 'paper', date: 'September 2026 · V1.0',
     thesis: 'Tegmark’s IPAM 2026 lecture as theorems about clocks, starvation, gradients and specs — the checker certifies the proof, nothing certifies the spec, and PhysProof measures that failure on itself.',
   },
+  {
+    href: '/p-vs-np', label: 'The Polynomial Haystack', section: 'paper', date: 'September 2026 · V1.0',
+    thesis: 'P versus NP as the polynomial-budget form of the verification asymmetry — P ⊆ NP proved over Mathlib’s Turing machines, the haystack counted, the random-3-SAT threshold bracketed, brute force priced against the universe, and the conjecture itself left open as a permanent sorry.',
+  },
 
   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---
   {

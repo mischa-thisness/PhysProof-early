@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-11T12:29:46.519511+00:00",
+  "generated": "2026-09-12T02:18:41.879615+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1864,6 +1864,18 @@
       "proof_preview": "by   obtain \u27e8hlo, hhi\u27e9 := h   intro t ht   by_cases hcase : t < \u03b5   \u00b7 exact hlo t ht.1 hcase   \u00b7 exact hhi t (by linarith [not_lt.mp hcase]) ht.2"
     },
     {
+      "name": "satProb_le",
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 473,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold satProb   rw [card_formula, div_le_iff\u2080 (by positivity)]   have hcast : ((satisfiable n m).card : \u211a) \u2264 2 ^ n * (7 * (n : \u211a) ^ 3) ^ m := by     exact"
+    },
+    {
       "name": "scanBodyPrefix_run",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
       "line": 608,
@@ -1958,6 +1970,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold truncGram   have hpos : 0 < Real.sqrt (max (1 - t ^ 2) (1 / ((n : \u211d) + 1) ^ 2)) :=     Real.sqrt_pos.mpr (lt_of_lt_of_le (by positivity) (le_max_rig"
+    },
+    {
+      "name": "sqrt_search_exceeds_universe",
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 325,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "brute_force_exceeds_universe (n / 2) (by omega)"
     },
     {
       "name": "squareBound_le",
@@ -2153,10 +2177,10 @@
     }
   ],
   "stats": {
-    "total_findings": 173,
+    "total_findings": 175,
     "findings_with_3plus": 15,
     "high_confidence": 14,
-    "low_confidence": 159,
+    "low_confidence": 161,
     "high_confidence_3plus": 3
   }
 }

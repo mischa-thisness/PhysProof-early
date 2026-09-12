@@ -31,6 +31,8 @@ Read when stuck on errors or starting work in an unfamiliar module.
 
 13. **Lean block comments NEST — a literal `/-` substring in prose breaks `/- ... -/` (session 348).** Block comments nest (`/- /- ... -/ -/`), so a `/-` inside prose opens a sub-comment needing its own `-/`. Asymmetric uncertainty like `+0.7/-0.6` or `+0.004/-0.002 M☉` (common in physics reports) contains `/-`; inside a `/- @dashboard ... -/` YAML block or a `/-- ... -/` docstring it opens a nested comment and yields "unterminated comment" at EOF. Fix: use `± 0.7` (cleanest, most common in physics), spaces (`+0.7 / -0.6`), or em-dash (`+0.7 / −0.6`); keep asymmetric `(+x/-y)` notation outside comment blocks. Detected by `lake build`.
 
+14. **`exponentiation.threshold` stops `norm_num` silently (session 904).** Lean 4.30's default `exponentiation.threshold` (256) makes the elaborator refuse to evaluate a numeral power whose exponent exceeds it — `(2 : ℚ) ^ 398`, `(7 / 8 : ℚ) ^ 330` — so `norm_num` hands back the goal with the power intact and no message names the cause; it reads as "norm_num cannot prove this". `set_option exponentiation.threshold 1000 in` on the declaration lifts the guard and assumes nothing (`#print axioms` is unchanged); `7 ^ 420` (355 digits) then closes in seconds. Three numeric cells in `RandomSAT.lean` and both Lloyd crossovers in `PhysicalSearchBudget.lean` needed it. Grep for `exponentiation.threshold` before diagnosing a stuck `norm_num` on a big power as a mathematics problem.
+
 ## PhysProof-Specific
 
 1. **Sorry'd typeclass instances are the most dangerous sorrys.** Lean resolves `[InnerProductSpace ℂ X]` implicitly, silently bringing in sorry'd fields. Tracked by `instance-sorry-audit.py`.

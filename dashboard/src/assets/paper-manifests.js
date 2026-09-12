@@ -295,14 +295,31 @@ export const PAPER_MANIFESTS = {
  },
  "extractable-fraction": {
   "title": "The Extractable Fraction, Compiled",
-  "anchor_modules": 8,
-  "closure_modules": 28,
-  "node_bearing": 28,
+  "anchor_modules": 9,
+  "closure_modules": 29,
+  "node_bearing": 29,
   "axiom_count_sum": 0,
   "sorry_count_sum": 3,
   "debt_nodes": [
    {
     "id": "tegmark_ipam_compiled",
+    "axiom_count": 0,
+    "sorry_count": 3,
+    "status": "done"
+   }
+  ],
+  "missing_anchors": []
+ },
+ "p-vs-np": {
+  "title": "The Polynomial Haystack, Compiled",
+  "anchor_modules": 6,
+  "closure_modules": 24,
+  "node_bearing": 24,
+  "axiom_count_sum": 0,
+  "sorry_count_sum": 3,
+  "debt_nodes": [
+   {
+    "id": "p_vs_np_compiled",
     "axiom_count": 0,
     "sorry_count": 3,
     "status": "ready"

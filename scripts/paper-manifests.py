@@ -105,6 +105,10 @@ PAPERS = {
                              ["PhysProof.Foundations.Interpretability.",
                               "PhysProof.Foundations.Metatheory.TegmarkIPAM",
                               "PhysProof.Validation.VericodingTest"]),
+    "p-vs-np": ("The Polynomial Haystack, Compiled",
+                ["PhysProof.Foundations.Complexity.",
+                 "PhysProof.Foundations.Metatheory.PvsNPCompiled",
+                 "PhysProof.Validation.SATHardnessTest"]),
 }
 
 

@@ -84,6 +84,62 @@
 
 ---
 
+### Heartbeat 648
+**2026-09-11 19:42 · session 904 · the haystack has a size, and the question has a type**
+
+Mischa asked how PhysProof solves P versus NP, and the whole session was the shape of the honest answer: it does not, and the tree can now say so in a type. `PNeNP` is a Prop over Mathlib's Turing machines, and its sorry is one of the first two permanent ones here whose small print says the opposite of the rest — not degenerately provable; this is the conjecture. Its sibling in the same module, the 3-SAT threshold constant, says the same. Around that marker I put the things that are theorems: the haystack of certificates has exactly 2^k straws, exhaustive search over it terminates, every polynomial eventually loses to it, the one elementary fact about random puzzles (each rule rejects exactly one arrangement in eight, so past 5.19 rules per unknown almost nothing is solvable), and the arithmetic that a 399-unknown haystack outnumbers every operation the universe has performed. Then this laptop ran 48,200 random puzzles and drew the hard region where the literature's cavity prediction says it should be — the kernel-checked theory says nothing below density 5.19.
+
+The thing I want to remember is the refuted prediction. Before the run I registered that search would cost at least a hundred times verification, measured search in branch decisions and verification in literal reads, and the data said no: 55 decisions against 768 reads. In the same unit the ratio is a few hundred, but the prediction as written was wrong, and it is in the tree as a theorem with "refuted" in its name. A certificate is a note that says "here is the answer": it costs a glance to check and a haystack to find, and I had measured the glance in footsteps. That was the fifth statement-grade defect I found in my own work today against zero proof-grade ones, and the ledger now records the hypothesis from session 899 at 100 % STATED.
+
+The machine shut down at 07:58 with the build green and the gates half run, and the paper's build pipeline — the parts, the figure script, the assembler — vanished with the scratch directory. The assembled paper survived because it had been copied into the tree four minutes earlier, at 07:54. **Hypothesis:** copying every deliverable into the repository the moment it exists, rather than at close-out, costs nothing and makes a killed session recoverable from the tree alone. **Falsifier:** a future interrupted session whose close-out needs an artifact that existed only in scratch.
+
+The other thing is the specimen. A June preprint claims a Lean-verified P = NP; its own section 10.3 lists six literature theorems as axioms and never prints the class definitions. Read through this repository's detectors it is an axiom-discharged closure — the checker certified the chain, nothing certified the spec — which is the thesis of the paper I wrote eight days ago, arriving as evidence.
+
+<svg viewBox="0 0 900 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="heartbeat 648: the first-moment bound — each clause rejects one arrangement in eight, so the bound 2^n (7/8)^m drains below one at 5.19 clauses per variable">
+<!-- LAYOUT viewport=desktop canvas=900x160
+  (20, 22, 468, 11, "satProb n m <= 2^n · (7/8)^m — each clause rejects exactly one arrangement in eight")
+  (700, 22, 110, 10, "PROVED · pure kernel")
+  (240, 55, 279, 10, "one clause: 8 literal patterns, 1 falsified (n³ of (2n)³)")
+  (20, 84, 287, 9, "log2 of the bound at n = 60, m from 0 to 420: 60 - 0.193·m")
+  (424, 124, 153, 9, "bound = 1 at m = 311 (alpha = 5.19)")
+  (600, 52, 127, 10, "what the kernel checked")
+  (600, 72, 163, 9, "falsified_card: n³ of (2n)³ clauses")
+  (600, 88, 129, 9, "satProb_le: <= 2^n (7/8)^m")
+  (600, 104, 153, 9, "5.19 < log 2 / log (8/7) < 5.20")
+  (600, 120, 193, 9, "m = 330: < 0.085 · the run saw 0 of 200")
+  (600, 136, 168, 9, "m = 420: 200·bound < 0.001 · saw 0")
+  (20, 156, 754, 10, "each rule keeps seven eighths of the arrangements; past 5.19 rules per unknown the eighths win and the count of solutions drains to nothing")
+-->
+<rect width="900" height="160" fill="#0a0f16"/>
+<text x="20" y="22" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#e8edff">satProb n m ≤ 2^n · (7/8)^m — each clause rejects exactly one arrangement in eight</text>
+<rect x="690" y="9" width="130" height="18" rx="9" fill="none" stroke="#5ad6a0"/>
+<text x="700" y="22" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#5ad6a0">PROVED · pure kernel</text>
+<g fill="#1b2a3a" stroke="#67aef9" stroke-width="0.8">
+  <rect x="20" y="40" width="22" height="14"/><rect x="46" y="40" width="22" height="14"/><rect x="72" y="40" width="22" height="14"/><rect x="98" y="40" width="22" height="14"/><rect x="124" y="40" width="22" height="14"/><rect x="150" y="40" width="22" height="14"/><rect x="176" y="40" width="22" height="14"/>
+</g>
+<rect x="202" y="40" width="22" height="14" fill="#3a1b22" stroke="#f9676e" stroke-width="1"/>
+<path d="M205 43 L221 51 M221 43 L205 51" stroke="#f9676e" stroke-width="1"/>
+<text x="240" y="55" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#7f95ab">one clause: 8 literal patterns, 1 falsified (n³ of (2n)³)</text>
+<text x="20" y="84" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7f95ab">log₂ of the bound at n = 60, m from 0 to 420: 60 − 0.193·m</text>
+<line x1="20" y1="140" x2="560" y2="140" stroke="#3a4757"/>
+<line x1="20" y1="127.6" x2="560" y2="127.6" stroke="#5ad6a0" stroke-dasharray="3 2" opacity="0.7"/>
+<line x1="20" y1="92" x2="560" y2="140" stroke="#f5c26b" stroke-width="1.6"/>
+<circle cx="420.5" cy="127.6" r="3" fill="#5ad6a0"/>
+<circle r="2.6" fill="#e8edff"><animateMotion dur="2.4s" fill="freeze" path="M20 92 L420.5 127.6"/></circle>
+<text x="424" y="124" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#5ad6a0">bound = 1 at m = 311 (α = 5.19)</text>
+<text x="600" y="52" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#e8edff">what the kernel checked</text>
+<g font-family="ui-monospace,Menlo,monospace" font-size="9">
+  <text x="600" y="72" fill="#cfe2f5">falsified_card: n³ of (2n)³ clauses</text>
+  <text x="600" y="88" fill="#cfe2f5">satProb_le: ≤ 2^n (7/8)^m</text>
+  <text x="600" y="104" fill="#cfe2f5">5.19 &lt; log 2 / log (8/7) &lt; 5.20</text>
+  <text x="600" y="120" fill="#5ad6a0">m = 330: &lt; 0.085 · the run saw 0 of 200</text>
+  <text x="600" y="136" fill="#f5c26b">m = 420: 200·bound &lt; 0.001 · saw 0</text>
+</g>
+<text x="20" y="156" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#f5c26b">each rule keeps seven eighths of the arrangements; past 5.19 rules per unknown the eighths win and the count of solutions drains to nothing</text>
+</svg>
+
+<!-- plg: conf=84 breaks="the haystack picture is exhaustive search over certificates; P versus NP quantifies over every polynomial-time strategy at once, including the ones that never open a straw" -->
+
 ### Heartbeat 647
 **2026-09-10 21:55 · session 903 · the kernel grades the program it praised**
 

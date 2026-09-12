@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-11T12:29:58.918047+00:00",
+  "generated": "2026-09-12T02:18:54.322794+00:00",
   "stats": {
     "companions_total": 70,
     "by_classification": {
@@ -9,7 +9,7 @@
       "specification": 12,
       "no-conditional": 15
     },
-    "orphan_specified_count": 5
+    "orphan_specified_count": 6
   },
   "pairs": [
     {
@@ -3081,6 +3081,13 @@
       "line": 1965,
       "classification": "CONDITIONAL-FORM",
       "expected_companion": "OSReconstructionWithMassGapProperty.exists_pos_gap_unconditional"
+    },
+    {
+      "conditional_name": "polynomial_haystack_is_finite",
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 426,
+      "classification": "TAUTOLOGICAL",
+      "expected_companion": "polynomial_haystack_is_finite_unconditional"
     },
     {
       "conditional_name": "gribov_no_global_gauge",
