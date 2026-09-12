@@ -870,22 +870,80 @@ and this session added six nodes, so the miss was guaranteed. Filed as
 `make end` finished 0 in 1818 s and printed "Proved: 20 new this session" —
 for a session whose journal says, correctly, that no sorry-db target was
 attacked. The public `session_end` feed event says the same. It is not a
-rounding error or a stale cache: `end-session.sh:121` reads `BEFORE_DONE`
-from `.sorry-db` `stats.done`, the **honest** classified count (657), and
-line 468 reads `DONE` from the scanner's raw stats line (677), so line 488's
-`NEW_PROOFS = DONE − BEFORE_DONE` is raw-minus-honest — a constant equal to
-the s888 exclusion set that `PROTOCOLS.md` records as "677 → 657 (13
-warrant-empty + 7 inhabitation-only)". The activity log confirms it directly:
-sessions 896, 897, 898, 899, 900, 903 and 904 **all** emitted "20 proved",
-across sessions that proved zero, one and two. So the externally-visible
-reasoning trace has been publishing the honest-count *exclusion total* as each
-session's new proofs for at least nine sessions. This is a public count and
-the honest-count taxonomy's own subject matter, so it is filed rather than
-self-fixed (`prop-2026-09-12-002`, level 3) — the fix is to read both sides
-from one metric, and the past nine events stay wrong on the feed until a
-correction goes with it. The irony is the finding: the framework built to
-catch a count that overstates proved work was itself the thing overstating it,
-in the one place a reader looks first.
+rounding error or a stale cache: `end-session.sh` read its baseline from
+`.sorry-db` `stats.done`, the **honest** classified count (657), and its
+after-value from the scanner's raw stats line (677), so the subtraction was
+raw-minus-honest — a constant equal to the exclusion set that `PROTOCOLS.md`
+records as "677 → 657 (13 warrant-empty + 7 inhabitation-only)".
+
+The activity log and its archive give the exact extent, and it is larger and
+older than my first reading: **fifteen** `session_end` events carried a wrong
+count. Two of them, s837 and s838, read "2 proved" — the same mismatch over
+that era's 684/682 gap, which dates the defect to s837 rather than s888, about
+fifty sessions earlier than I first wrote. The other thirteen — s888, s889,
+s891–894, s896–900, s903 and s904 — each read "20 proved". Sessions between
+s838 and s888 looked correct only because the two censuses agreed; s890's
+event carried no count at all, and s895, s901 and s902 emitted no `session_end`.
+Every session in the s888–s904 window in fact proved zero by the headline
+measure, so "20" was never tracking anything. A correction to the feed has to
+cover fifteen events, not the nine I first claimed.
+
+This is a public count and the honest-count taxonomy's own subject matter, so
+it was filed rather than self-fixed (`prop-2026-09-12-002`, level 3) and is
+implemented below only because Mischa approved it the same evening. The irony
+is the finding: the framework built to catch counts that overstate proved work
+was itself the thing overstating it, in the one place a reader looks first.
+
+**How the fix was implemented, and what an adversarial review of it caught.**
+Mischa approved both proposals the same evening, so the fix landed here rather
+than waiting. My first attempt pinned the *after* operand to the honest count
+and left the baseline reading `.sorry-db` `stats.done` — and a four-lens review
+of that patch found, independently in three lenses, that this does not fix the
+defect but mirrors it. `stats.done` is metric-**ambiguous**: the scanner writes
+a raw census, the classifier repairs it to the honest headline and stamps
+`stats.done_source`, and `_sorry_stats.recount_stats` replaces the whole stats
+dict with the raw census again while **deleting** both provenance keys. That
+recount is called by `update-sorry.py` — the documented per-proof mark-done
+step, run immediately before `make end`. So on exactly the sessions that record
+a proof, my patch would have reported **−20**: the same constant, negated and
+now silently negative. Verified directly rather than taken on faith:
+`recount_stats` on a copy of the live database moves `stats.done` from 657 to
+677 and drops `done_source` and `done_scanner_raw`.
+
+The corrected fix takes **both** operands from `.proof-kind-summary.json`'s
+`headline_done` — the one field with a single writer (`classify-proof-kind.py`;
+every other reference in `scripts/` is a read) and which no recount touches.
+The computation now lives in one place, `scripts/proof-delta.sh`, sourced by
+both close-out scripts and by the fixture, so the test exercises the shipped
+code instead of re-implementing its arithmetic — which the review also caught
+my first fixture doing, and which would have let it stay green through a
+regression. When either operand cannot be established the helper reports
+`unavailable` and the close-out says so, instead of printing a raw census under
+the word "honest": the previous fail-safe gated on the value being positive,
+which the raw census satisfies, so it could not detect the condition it named.
+The helper also renders the sign once, because a negative delta is reachable by
+design and `"+" + "-2"` had shipped before as `+-682`.
+
+Two further findings from the same review, both fixed here: the phantom-stub
+guard's age and size signals used GNU-only `stat -c`, so on this satellite the
+journal's age computed as 1.79 × 10⁹ seconds and neither signal could ever
+fire — an eighth member of the portability family, and the reason my claim that
+this fix "reactivates" that guard held only on the Linux box. And superend's
+raw baseline now checks `stats.done_source` before preferring
+`done_scanner_raw`, because the classifier writes that key only when the two
+censuses diverge and it can otherwise persist stale.
+
+The review also found six **sibling** defects of the same shape on other
+surfaces — the live `vitals` event publishing `stats.total` (8, open plus
+orphaned) as `sorrys_open` beside a `sorry_trajectory` of 7s; the briefing's
+state table printing the raw 677 as "Proven (done)" twenty-five lines above its
+own honest 657; `next-target.py` subtracting `stuck` from a total that contains
+`orphaned` instead; `generate-auto-journal.py` writing a third and fourth
+number for the same two quantities into committed journals; `update-sorry.py`'s
+own summary line mislabelling both; and the close-out box's "Open: N remaining"
+plus its `$((TOTAL + DONE))` denominator adding across metrics. Those are
+public counts outside the approved scope, so they are filed
+(`prop-2026-09-12-003`) with the evidence rather than changed here.
 
 **A seventh GNU-ism, in the same box.** `WEAK_AXIOMS` ended
 `… | paste -sd+ | bc`; `paste -sd+` with no file operand is a GNU extension,

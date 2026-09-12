@@ -139,6 +139,27 @@ except json.JSONDecodeError as e:
     sys.exit(1)
 " 2>/dev/null || echo 0)
 BEFORE_DONE="${BEFORE_DONE//[!0-9]/}"; BEFORE_DONE="${BEFORE_DONE:-0}"
+# shellcheck source=scripts/proof-delta.sh
+. "$(dirname "${BASH_SOURCE[0]}")/proof-delta.sh"
+# The delta baseline is the single-writer field, not `.sorry-db` stats.done
+# (metric-ambiguous — see scripts/proof-delta.sh). Superend runs its sorry-scan
+# in Phase A and its classifier in Phase B, so the early progress line can only
+# show a like-for-like RAW delta; the honest one is computed after the classifier
+# (search: PROOF DELTA RECOMPUTE) and is what every downstream consumer reads.
+BEFORE_HEADLINE=$(proof_delta_headline)
+BEFORE_DONE_RAW=$(python3 -c "
+import json
+try:
+    with open('.sorry-db') as f:
+        st = json.load(f).get('stats', {})
+        # done_scanner_raw only exists when the classifier found a divergence;
+        # when it is absent, stats.done IS the raw census (the scanner or a
+        # recount wrote it last), so the fallback is correct rather than stale.
+        print(st.get('done_scanner_raw') if st.get('done_source') else st.get('done', 0))
+except Exception:
+    print(0)
+" 2>/dev/null || echo 0)
+BEFORE_DONE_RAW="${BEFORE_DONE_RAW//[!0-9]/}"; BEFORE_DONE_RAW="${BEFORE_DONE_RAW:-0}"
 
 BEFORE_VACUOUS=$(python3 -c "
 import json, sys
@@ -358,7 +379,9 @@ IFS='|' read -r TOTAL DONE READY <<< "$(tail -n 1 "$TMPDIR_END/sorry-stats" 2>/d
 TOTAL="${TOTAL//[!0-9]/}"; TOTAL="${TOTAL:-0}"
 DONE="${DONE//[!0-9]/}"; DONE="${DONE:-0}"
 READY="${READY//[!0-9]/}"; READY="${READY:-0}"
-NEW_PROOFS=$((DONE - BEFORE_DONE))
+DONE_SCANNER_RAW="$DONE"
+NEW_PROOFS=$((DONE_SCANNER_RAW - BEFORE_DONE_RAW))
+PROOF_DELTA_STR=$(proof_delta_format "$NEW_PROOFS")
 
 REF_STATS=$(cat "$TMPDIR_END/ref-stats" 2>/dev/null || echo "unknown")
 AFTER_VACUOUS=$(cat "$TMPDIR_END/vacuous-count" 2>/dev/null || echo "0")
@@ -375,7 +398,7 @@ NONCOMP_OUT=$(cat "$TMPDIR_END/noncomputable" 2>/dev/null || echo "")
 AUDIT_SCAN_OUT=$(cat "$TMPDIR_END/audit-scan" 2>/dev/null || echo "")
 SORRY_DOCS_OUT=$(cat "$TMPDIR_END/sorry-docs" 2>/dev/null || echo "")
 
-echo "  Sorry: $TOTAL open, $DONE done (+$NEW_PROOFS this session), $READY ready"
+echo "  Sorry: $TOTAL open, $DONE done raw ($PROOF_DELTA_STR raw this session), $READY ready"
 echo "  References: $REF_STATS"
 
 # ── Integrity gates ──
@@ -545,6 +568,23 @@ wait $PID_SE_AXD $PID_SE_EXF $PID_SE_UH 2>/dev/null || true
 cat "$TMPDIR_END/se-hon-axd" "$TMPDIR_END/se-hon-exf" "$TMPDIR_END/se-hon-uh" 2>/dev/null || true
 SE_PKIND_OUT=$(python3 scripts/classify-proof-kind.py --summary 2>/dev/null || echo "(proof-kind unavailable)")
 echo "    Proof-kind: $SE_PKIND_OUT"
+# ── PROOF DELTA RECOMPUTE (prop-2026-09-12-002) ──────────────────────────────
+# The classifier has now rewritten `.proof-kind-summary.json`, so both operands
+# can come from its single-writer headline_done field. Everything downstream —
+# the commit-message generator, the recap emission, the phase marks and the final
+# summary — reads NEW_PROOFS, PROOF_DELTA_STR and DONE from here.
+AFTER_HEADLINE=$(proof_delta_headline)
+SE_DELTA=$(proof_delta_compute "$BEFORE_HEADLINE" "$AFTER_HEADLINE")
+if proof_delta_is_number "$SE_DELTA"; then
+    NEW_PROOFS="$SE_DELTA"
+    DONE="$AFTER_HEADLINE"
+    PROOF_DELTA_STR=$(proof_delta_format "$NEW_PROOFS")
+    echo "    Proof delta: $PROOF_DELTA_STR honest ($BEFORE_HEADLINE -> $AFTER_HEADLINE); scanner raw $DONE_SCANNER_RAW"
+else
+    NEW_PROOFS=0
+    PROOF_DELTA_STR="unavailable"
+    echo "    !! proof delta UNAVAILABLE — headline_done unreadable (baseline '[$BEFORE_HEADLINE]', after '[$AFTER_HEADLINE]'); run: make honesty"
+fi
 python3 scripts/pillar-progress.py > /dev/null 2>&1 && echo "    Pillars: refreshed .pillar-progress.json" || echo "    (pillar-progress unavailable)"
 python3 scripts/extract-literature.py --quiet 2>/dev/null && echo "    Literature: refreshed .literature-index.json" || echo "    (literature index unavailable)"
 
@@ -726,7 +766,7 @@ if [ -n "$LATEST_JOURNAL" ]; then
     EXPECTED_PADDED=$(printf "%03d" "$EXPECTED_SID")
     EXPECTED_JOURNAL="JOURNAL/session-${EXPECTED_PADDED}.md"
 
-    JOURNAL_AGE=$(( $(date +%s) - $(stat -c%Y "$LATEST_JOURNAL" 2>/dev/null || echo 0) ))
+    JOURNAL_AGE=$(( $(date +%s) - $(proof_delta_mtime "$LATEST_JOURNAL") ))
     if [ "$JOURNAL_AGE" -gt 7200 ] && [ ! -f "$EXPECTED_JOURNAL" ]; then
         echo "  Auto-generating journal stub for session ${EXPECTED_SID}..."
         bash scripts/generate-journal-stub.sh "$EXPECTED_SID" 2>&1 | sed 's/^/    /'
@@ -1029,7 +1069,7 @@ else
     pkill -f 'emit-sysmetrics.py' 2>/dev/null && echo "  Sysmetrics: daemon stopped (pkill)" || true
 fi
 
-mark_phase "H_emit" "PASS" "recap + ${NEW_PROOFS} proved events"
+mark_phase "H_emit" "PASS" "recap ${PROOF_DELTA_STR} proved events"
 
 fi  # end of SKIP_REMAINING guard
 
@@ -1094,7 +1134,7 @@ done
 
 echo "╠══════════════════════════════════════════════════════════════╣"
 if [ "$SKIP_REMAINING" = false ]; then
-    SUMMARY="Proofs: +${NEW_PROOFS} | Open: ${TOTAL} | Done: ${DONE} | Build: clean"
+    SUMMARY="Proofs: ${PROOF_DELTA_STR} | Open: ${TOTAL} | Done: ${DONE} | Build: clean"
 else
     SUMMARY="Build FAILED — remaining phases skipped"
 fi

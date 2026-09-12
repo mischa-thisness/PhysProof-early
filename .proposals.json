@@ -1557,9 +1557,9 @@
       "level": 2,
       "title": "Install numpy on the Mac satellite (or ship a vendored eigensolver) so make end stops paying 14 minutes per node-changing session",
       "rationale": "scripts/compute-universe-metrics.py imports numpy optionally and falls back to a pure-Python Jacobi eigendecomposition of the module-dependency Laplacian. The s860 fix that cut this from ~14 min to 1.7 s IS the numpy path; its docstring and the SESSION-PROTOCOL table both quote the 1.7 s figure as the fixed state. numpy is NOT importable on this Mac satellite, so the fallback is what runs here, and the cache is content-keyed on the matrix so any session that adds a dashboard node is a guaranteed miss. Measured this session (s904, 6 new nodes): 14 min of Phase E, single-threaded, after everything else had finished \u2014 the close-out looked hung. Options: (a) pip install numpy for the satellite's python3.14 (one dependency, no repo change); (b) vendor a small symmetric-eigenvalue routine so the fallback is not quadratic-in-wall-clock; (c) make the metrics step opt-out on satellites via an env flag, documenting that the dashboard's spectral panel goes stale there. (a) is cheapest and restores the figure the docs already claim.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "approved",
+      "resolved_at": "2026-09-12T03:04:09Z",
+      "resolution_note": "Mischa approved 2026-09-11: install numpy on the Mac satellite."
     },
     {
       "id": "prop-2026-09-12-002",
@@ -1569,6 +1569,18 @@
       "level": 3,
       "title": "end-session.sh NEW_PROOFS subtracts two different metrics, so every session_end since s888 reports '20 proved' \u2014 the honest-count exclusion total, not this session's proofs",
       "rationale": "scripts/end-session.sh:121 sets BEFORE_DONE from .sorry-db stats.done (the HONEST classified count, 657). Line 468 sets DONE from the scanner's sorry-stats line (the RAW count, 677). Line 488 computes NEW_PROOFS=DONE-BEFORE_DONE, i.e. raw-minus-honest, which is a constant: exactly the s888 exclusion set that PROTOCOLS.md records as '677 -> 657 (13 warrant-empty + 7 inhabitation-only)' = 20. Evidence: session_end events for s896, s897, s898, s899, s900, s903 and s904 ALL read '20 proved', across sessions that proved zero, one and two sorrys; s904 proved none and its journal says so, while its close-out box and its public feed event both claim 20. This is a public count on the externally-visible reasoning trace, and it is the exact failure mode the honest-count framework exists to catch, so it is filed rather than self-fixed (DIRECTIVES s837 keeps public counts gated). Fix: read both sides from the same metric. Either BEFORE_DONE reads done_scanner_raw (making NEW_PROOFS a true raw delta) or DONE reads the classified count after classify-proof-kind.py has run in Phase A (making it a true honest delta); the second is the one the journals and the dashboard quote, so it is probably the intended one. Whichever is chosen, the past nine sessions' session_end events remain wrong on the feed and a correction note belongs with the fix.",
+      "status": "approved",
+      "resolved_at": "2026-09-12T03:04:09Z",
+      "resolution_note": "Mischa approved 2026-09-11: fix the NEW_PROOFS metric mismatch so session_end stops publishing the honest-count exclusion total as this session's proofs."
+    },
+    {
+      "id": "prop-2026-09-12-003",
+      "created_at": "2026-09-12T03:33:34Z",
+      "expires_at": "2026-10-12T03:33:34Z",
+      "session": 904,
+      "level": 3,
+      "title": "Six sibling metric-mismatch defects: raw census published as 'open'/'done' on the live vitals feed, in the briefing state table, in next-target, in auto-journals, in update-sorry's summary, and in the close-out box",
+      "rationale": "Found by the four-lens review of prop-2026-09-12-002 (s904). All six are the same shape as that defect \u2014 a raw census and an honest/classified count sharing a label or meeting an operator \u2014 and all six reach a surface a reader trusts. (1) scripts/session-vitals.py:85 reads stats.total (8 = 7 open + 1 orphaned) and emits it as 'sorrys_open' on the live vitals event, beside sorrys_done=657 and a sorry_trajectory of 7s scraped from journal prose: the same event carries 8 and 7 for one quantity. (2) scripts/compose-briefing.py:1347 prints the raw census 677 as '| Proven (done) |' and the same briefing states the honest 657 twenty-five lines later; s855 re-based the row directly above it and left this one. (3) scripts/next-target.py:330 computes _open = stats.total - stats.stuck with a comment saying total is open+stuck, but sorry-scan.sh:535 documents total as open+ORPHANED, so the subtraction removes the wrong set and the briefing prints 8 as open. (4) scripts/generate-auto-journal.py:66 counts every record whose status is not 'done' as Open (open+permanent+orphaned = 40 today) and the raw record count as Done (822), writing both into committed journals (session-819/825/827 carry 'Open: 33 -> 33'). (5) scripts/update-sorry.py:232 prints stats.total as 'open' and the post-recount raw census as 'done' at the moment it puts the DB into the state that breaks any honest baseline. (6) end-session.sh's close-out box prints 'Open: N remaining' from the scanner total and computes its denominator as 0, adding open+orphaned to the honest headline. Each is a public count, so each is filed rather than self-fixed. Suggested fixes are per-site and small: read stats.open (with stats.orphaned reported separately where the 8 is wanted), source the briefing row from .proof-kind-summary.json headline_done, drop the stuck subtraction, mirror _sorry_stats' open_entries definition in the auto-journal, and label the census in update-sorry's line. A seventh, enabling item: _sorry_stats.recount_stats rebuilds db['stats'] wholesale and deletes done_source/done_scanner_raw, which is what makes every downstream consumer unable to tell a raw stats.done from an honest one \u2014 carrying those two keys forward would make the ambiguity detectable everywhere.",
       "status": "open",
       "resolved_at": null,
       "resolution_note": null

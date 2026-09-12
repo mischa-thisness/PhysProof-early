@@ -512,8 +512,11 @@ test: test-bound-widening honesty-self-test
 	@python3 scripts/brute-prove.py --self-test
 	@$(MAKE) docs-gate-selftest --no-print-directory
 	@$(MAKE) rigor-selftest --no-print-directory
+	@bash tests/end-session-proof-delta.sh
+	@bash tests/end-session-deploy-notice.sh
+	@bash tests/emission-compliance-record-guard.sh
 	@echo ""
-	@echo "Test umbrella green (9 gate harnesses: bound-widening, honesty self-test, glossary-coverage, doc-freshness, phantom-params, docs-read-selftest, brute-admission (s901), docs-gate-selftest, rigor-selftest)."
+	@echo "Test umbrella green (12 harnesses: 9 gate self-tests + 3 lifecycle fixtures — proof-delta, deploy-notice, compliance-record-guard)"
 
 vacuous:
 ifdef UPDATE

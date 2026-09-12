@@ -118,6 +118,16 @@ if [ ! -f "$EXPECTED_JOURNAL" ]; then
 fi
 
 # Capture before-counts for diff summary
+# shellcheck source=scripts/proof-delta.sh
+. "$(dirname "${BASH_SOURCE[0]}")/proof-delta.sh"
+# The proof-delta baseline comes from `.proof-kind-summary.json` headline_done,
+# NOT from `.sorry-db` stats.done: that field is metric-ambiguous (the scanner
+# writes a raw census, classify-proof-kind.py repairs it to the honest headline,
+# and `_sorry_stats.recount_stats` — which `update-sorry.py` calls for every
+# marked-done sorry — replaces it with the raw census again and deletes the
+# provenance keys). Full rationale in scripts/proof-delta.sh.
+BEFORE_HEADLINE=$(proof_delta_headline)
+# Kept for the legacy vacuous/raw diff lines below; NOT used for the delta.
 BEFORE_DONE=$(python3 -c "
 import json
 try:
@@ -485,9 +495,32 @@ TAUTOLOGY_COUNT="${TAUTOLOGY_COUNT//[!0-9]/}"; TAUTOLOGY_COUNT="${TAUTOLOGY_COUN
 FALSE_DONE_COUNT="${FALSE_DONE_COUNT//[!0-9]/}"; FALSE_DONE_COUNT="${FALSE_DONE_COUNT:-0}"
 NOLINT_AUDIT_OUT=$(cat "$TMPDIR_END/nolint-audit" 2>/dev/null || echo "")
 
-NEW_PROOFS=$((DONE - BEFORE_DONE))
-echo "  Sorry: $TOTAL open, $DONE done (+$NEW_PROOFS this session), $READY ready"
-emit_pipeline "phase_a" "end: scan complete — $TOTAL open, $DONE done (+$NEW_PROOFS), $READY ready"
+# ── The proof delta: ONE field, ONE writer (prop-2026-09-12-002) ─────────────
+# Both operands are `.proof-kind-summary.json` headline_done — see
+# scripts/proof-delta.sh for why `.sorry-db` stats.done cannot serve, what the
+# old raw-minus-honest subtraction published (fifteen wrong session_end events,
+# s837/s838 at "2 proved" and s888-s904 at "20 proved"), and the one residual
+# imprecision this leaves. DONE keeps naming the honest headline because that is
+# the figure CLAUDE.md, the journals and the dashboard quote; the scanner census
+# stays available, labelled, as DONE_SCANNER_RAW.
+DONE_SCANNER_RAW="$DONE"
+AFTER_HEADLINE=$(proof_delta_headline)
+NEW_PROOFS=$(proof_delta_compute "$BEFORE_HEADLINE" "$AFTER_HEADLINE")
+if proof_delta_is_number "$NEW_PROOFS"; then
+    DONE="$AFTER_HEADLINE"
+    PROOF_DELTA_STR=$(proof_delta_format "$NEW_PROOFS")
+else
+    # The classifier did not run or its summary is unreadable. Say so instead of
+    # printing a raw census under the word "honest", and keep NEW_PROOFS
+    # arithmetic-safe for the `-gt 0` gates downstream.
+    NEW_PROOFS=0
+    PROOF_DELTA_STR="unavailable"
+    echo "  !! proof delta UNAVAILABLE — .proof-kind-summary.json headline_done"
+    echo "     unreadable (baseline '[$BEFORE_HEADLINE]', after '[$AFTER_HEADLINE]');"
+    echo "     reporting the scanner census only. Run: make honesty"
+fi
+echo "  Sorry: $TOTAL open, $DONE done honest ($PROOF_DELTA_STR this session), $DONE_SCANNER_RAW raw, $READY ready"
+emit_pipeline "phase_a" "end: scan complete — $TOTAL open, $DONE done honest ($PROOF_DELTA_STR), $DONE_SCANNER_RAW raw, $READY ready"
 echo "  References: $REF_STATS"
 
 # ── Truth audit (truth-critical checks not reached by the hand-picked subset) ──
@@ -1336,7 +1369,7 @@ if [ -n "$LATEST_JOURNAL" ]; then
     EXPECTED_PADDED=$(printf "%03d" "$EXPECTED_SID")
     EXPECTED_JOURNAL="JOURNAL/session-${EXPECTED_PADDED}.md"
 
-    JOURNAL_AGE=$(( $(date +%s) - $(stat -c%Y "$LATEST_JOURNAL" 2>/dev/null || echo 0) ))
+    JOURNAL_AGE=$(( $(date +%s) - $(proof_delta_mtime "$LATEST_JOURNAL") ))
     # Ghost-session gate (prop-2026-08-02-001, approved 2026-08-06): journal
     # age is a CLOCK inference and misfires exactly when the system is
     # recovering from a delayed close (s772 minted ghost s773 this way). The
@@ -1411,8 +1444,8 @@ fi
 PHANTOM_DETECTED=0
 if [ -n "$LATEST_JOURNAL" ] && grep -q 'Auto-generated: yes' "$LATEST_JOURNAL" 2>/dev/null; then
     if [ "${ALLOW_PHANTOM_COMMIT:-0}" != "1" ]; then
-        STUB_AGE=$(( $(date +%s) - $(stat -c%Y "$LATEST_JOURNAL" 2>/dev/null || echo 0) ))
-        STUB_SIZE=$(stat -c%s "$LATEST_JOURNAL" 2>/dev/null || echo 0)
+        STUB_AGE=$(( $(date +%s) - $(proof_delta_mtime "$LATEST_JOURNAL") ))
+        STUB_SIZE=$(proof_delta_size "$LATEST_JOURNAL")
         PROVED_THIS_SESSION="${NEW_PROOFS:-0}"
 
         # Signal (a): original NEW_PROOFS heuristic.
@@ -1936,7 +1969,7 @@ fi
 # or phantom cycle). The session didn't really complete in any meaningful
 # sense; suppressing the emit keeps the audit log honest and the feed quiet.
 if [ "$SID" != "?" ]; then
-    emit_pipeline "complete" "session $SID complete: +$NEW_PROOFS proofs, $DONE done, ${ELAPSED}s"
+    emit_pipeline "complete" "session $SID complete: $PROOF_DELTA_STR proofs, $DONE done, ${ELAPSED}s"
 fi
 
 # s611: nudge the heartbeat→memory promotion (the reflection feedback loop).
