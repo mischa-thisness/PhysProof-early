@@ -4,8 +4,9 @@ Copyright (c) 2026 PhysProof. Released under Apache 2.0.
 # The dyadic filtration and the cell-averaged sampling rule (road-001 U3a, scalar grade, s905)
 
 The scalar half of road-001 U3a — the "cell-averaged rule" that session 903's
-W2 analysis predicted would survive where every one-point sampling rule dies,
-made a theorem.
+W2 analysis predicted would survive where the one-point sampling rules die —
+made a theorem, together with the scalar-grade kills of the midpoint and
+offset-α rules that the same analysis predicted and had not yet tested.
 
 **The setting.** `dyadicLevel n t = ⌊t · 2ⁿ⌋` indexes the level-`n` dyadic cell
 `[j / 2ⁿ, (j + 1) / 2ⁿ)` that owns `t`; `dyadicSigma n` is the σ-algebra those
@@ -21,10 +22,15 @@ measurable.
   library does not supply and the whole module turns on it: `Iio a` is the
   countable union over `n` of `{t | ⌊t 2ⁿ⌋ < ⌊a 2ⁿ⌋}`, each of which is a
   level-`n` cylinder set.
+* `condExp_dyadic_tendsto_ae` — Lévy's upward theorem on the dyadic
+  filtration, exported on its own: `μ[g | 𝒟ₙ] → g` μ-a.e. for integrable
+  measurable `g` and finite `μ` (`Integrable.tendsto_ae_condExp`,
+  Ying–Degenne, once the σ-algebras exhaust). Exported because the
+  operator-level unit needs the a.e. form against a dominating measure, not
+  the `L²`-against-the-same-`μ` form (see "What is NOT proved").
 * `condExp_dyadic_tendsto_sq` — the **L²(μ) convergence of the cell-averaged
-  rule**: `∫ (μ[g | 𝒟ₙ] − g)² dμ → 0`. Lévy's upward theorem
-  (`Integrable.tendsto_ae_condExp`, Ying–Degenne) gives `μ[g | 𝒟ₙ] → g` a.e.
-  once the σ-algebras exhaust; the conditional expectations inherit the bound
+  rule**: `∫ (μ[g | 𝒟ₙ] − g)² dμ → 0`. The a.e. convergence above, lifted:
+  the conditional expectations inherit the bound
   `C` on `g` (`ae_bdd_condExp_of_ae_bdd`), so dominated convergence with the
   constant bound `(2C)²` — integrable because `μ` is finite — lifts a.e.
   convergence to L².
@@ -35,22 +41,39 @@ measurable.
   countable disjoint union of cells, both set integrals split cell by cell,
   and on each cell the average integrates to what `g` integrates to.
 * `dyadicCondExpC_tendsto_sq` and `cellAvgC_tendsto_sq` — the complex-valued
-  consumer forms, real and imaginary parts averaged separately, with
-  `‖a + i b − z‖² = (a − Re z)² + (b − Im z)²` gluing the two real statements.
+  forms the operator-level unit starts from, real and imaginary parts averaged
+  separately, with `‖a + i b − z‖² = (a − Re z)² + (b − Im z)²` gluing the two
+  real statements.
+* `offsetSample_dirac_zero_not_tendsto_sq` and
+  `midpointSample_dirac_zero_not_tendsto_sq` — the **scalar-grade kills of
+  the one-point rules**, session 903's two predictions kernel-checked: for
+  every offset `α ≠ 0` (midpoint `α = 1/2` included) there is a bounded
+  measurable `g` (the indicator of `{0}`) such that against the finite
+  measure `Measure.dirac 0` the offset-`α` readings never converge to `g` in
+  `L²` — the rule reads at `α / 2ⁿ ≠ 0` at every level while `g 0 = 1`.
+  `dyadicOffsetPoint_half` records the s903 observation that a midpoint at
+  level `n` is a left endpoint at level `n + 1`.
 
 Together: for `μ = ⟨x, E(·) x⟩` the scalar spectral measure of a vector, the
 cell-averaged dyadic approximant of a bounded measurable symbol converges to
-the symbol in `L²(μ)`. This is exactly the rule that "reads the mass where it
-sits". Every *one-point-per-cell* rule — left endpoint (`stepApprox`),
-midpoint, offset-α — is refuted at the Dirac PVM in `PVMIntegration.lean`
-(`WeightedStepFunRefutation`: the s800 countermodel, sharpened to the honest
-primitive in s900 and to truncations in s901): a Dirac mass at a non-sample
-point plus an indicator hot on every other sample point makes the readings
-oscillate forever. Averaging over the cell that owns the point has no such
-exposure, and the theorem holds for *every* finite measure — so it also
-answers session 903's open question about a Dirac mass sitting exactly on a
-dyadic endpoint at every level (`example` after `condExp_dyadic_tendsto_sq`,
-instantiated at `Measure.dirac 0`).
+the symbol in `L²(μ)`. This is the rule that "reads the mass where it sits".
+The one-point-per-cell rules do not, but the two halves of that claim stand
+at different grades and the distinction matters. The *left-endpoint* rule
+(`stepApprox`) is refuted at the **operator** level in `PVMIntegration.lean`
+(section `WeightedStepFunRefutation`: the s800 countermodel — a Dirac at `1/3`
+plus an indicator hot on every other truncation of `1/3` — sharpened to the
+honest primitive in s900, `stepApprox_convergence_refuted`, and to truncations
+in s901, `stepApprox_convergence_at_truncations_refuted`). The *midpoint* and
+*offset-α* rules, which session 903 predicted would share the exposure, are
+killed **here, at the scalar grade** and by a different countermodel — a Dirac
+at `0` against the indicator of `{0}` (`offsetSample_dirac_zero_not_tendsto_sq`,
+`midpointSample_dirac_zero_not_tendsto_sq`). No operator-level statement about
+the midpoint or offset rules exists anywhere in the tree. Averaging over the
+cell that owns the point has no such exposure, and the theorem holds for
+*every* finite measure — so it also answers session 903's open question about
+a Dirac mass sitting exactly on a dyadic endpoint at every level (`example`
+after `condExp_dyadic_tendsto_sq`, instantiated at `Measure.dirac 0`, the same
+measure that kills every offset rule).
 
 **What is NOT proved here.** This is the scalar grade only. The `H`-level
 operator — the PVM integral of the cell-averaged approximant, its linearity,
@@ -59,8 +82,24 @@ hypothesis of the honest primitive `pvmIntegralOp` — is the next unit.
 `pvmIntegralOp`'s `hconv` is the per-vector strong convergence of the
 *left-endpoint* operators `stepApprox E f n`, which is false in general
 (`stepApprox_convergence_refuted`); nothing in this file touches that
-definition, its hypothesis, or its consumers. The bridge from `L²(⟨x, E(·)x⟩)`
-convergence to operator convergence is where the operator-level unit begins.
+definition, its hypothesis, or its consumers. Whether the cell-averaged rule
+*can* replace `stepApprox` inside that primitive is the operator-level unit's
+question, and two cautions for it are visible from the statements here.
+First, every theorem above averages and measures error against the *same*
+`μ`: at `μ_x = ⟨x, E(·)x⟩` the weights `cellAvgOf μ_x g n j` are ratios of two
+quadratic forms in `x`, so `x ↦ Σ_j cellAvgOf μ_x g n j • E(cell_j) x` is not
+linear in `x` and is not a sequence of continuous linear maps. Linearity has
+to come from polarization, or from averaging against one dominating scalar
+measure `ν` with every `μ_x ≪ ν` and pushing the error into `L²(μ_x)` by
+`condExp_dyadic_tendsto_ae` at `ν` plus dominated convergence — which is why
+the a.e. statement is exported on its own. Lebesgue measure is not such a `ν`
+for a PVM with a point mass (a Dirac PVM has every `μ_x` singular to it); a
+scalar-type spectral measure of `E`, `⟨x₀, E(·)x₀⟩` for a separating vector
+`x₀`, is — and building it is that unit's business, not this one's. Second,
+the kills of the midpoint and offset-α rules are scalar-grade counterexamples
+to the `L²(μ)` convergence claim; operator-level analogues of
+`stepApprox_convergence_refuted` for those rules are not stated or proved
+anywhere.
 
 Charter Layer 1 — unbounded-operator spectral theory, in-house QFT
 construction (Yang-Mills charter §1). No axiom introduced, no sorry; every
@@ -77,8 +116,12 @@ public declaration pinned pure-kernel below.
 * Reed & Simon, *Methods of Modern Mathematical Physics I*, Thm VII.2 — the
   spectral measure `⟨x, E(·)x⟩` the scalar statement is written against.
 * `PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean`, section
-  `WeightedStepFunRefutation` — the s800/s900/s901 refutations of one-point
-  dyadic sampling that this rule is built to escape.
+  `WeightedStepFunRefutation` — the s800/s900/s901 operator-level refutations
+  of *left-endpoint* dyadic sampling (`stepApprox`) that this rule is built
+  to escape.
+* `JOURNAL/session-903.md` — the W2 analysis that predicted the midpoint and
+  offset-α kills (proved here at the scalar grade) and the cell-averaged
+  rule's survival.
 -/
 
 /- @dashboard
@@ -88,8 +131,8 @@ phase: 1
 difficulty: hard
 blocks:
 blockedBy:
-desc: The scalar half of road-001 U3a. Builds the dyadic filtration on the real line (sigma-algebras generated by the level-n dyadic cells), proves it exhausts the Borel sigma-algebra, and proves that for any finite Borel measure and any bounded measurable symbol the conditional expectation on the level-n dyadic sigma-algebra converges to the symbol in L^2 — via Mathlib's Levy upward theorem plus dominated convergence. Identifies that conditional expectation with the explicit cell average (integral over the owning cell divided by its measure) almost everywhere, and packages both statements in the complex-valued form the PVM primitive will consume. The H-level operator, its linearity, and the strong convergence that would discharge pvmIntegralOp's hconv are the next unit and are not touched here.
-relevance: Every one-point-per-cell dyadic sampling rule (left endpoint, midpoint, offset) is refuted at the Dirac PVM in PVMIntegration.lean (WeightedStepFunRefutation, s800/s900/s901) — the mass can sit where the rule never looks. The cell-averaged rule reads mass where it sits, and this module proves, at the scalar-measure grade mu = <x, E(.)x>, that it converges for every finite measure — including a Dirac on a dyadic endpoint at every level, session 903's open question. It is the sampling rule that can replace stepApprox inside the honest primitive without the refuted convergence premise.
+desc: The scalar half of road-001 U3a. Builds the dyadic filtration on the real line (sigma-algebras generated by the level-n dyadic cells), proves it exhausts the Borel sigma-algebra, and proves that for any finite Borel measure and any bounded measurable symbol the conditional expectation on the level-n dyadic sigma-algebra converges to the symbol in L^2 — via Mathlib's Levy upward theorem plus dominated convergence. Identifies that conditional expectation with the explicit cell average (integral over the owning cell divided by its measure) almost everywhere, and packages both statements in the complex-valued form the operator-level unit starts from. Exports the a.e. Levy statement on its own, and kernel-checks session 903's two kill-predictions at the scalar grade: for every offset alpha != 0 (midpoint included) a Dirac at 0 against the indicator of {0} defeats the offset-alpha one-point rule in L^2. The H-level operator, its linearity, and the strong convergence that would discharge pvmIntegralOp's hconv are the next unit and are not touched here.
+relevance: The left-endpoint dyadic sampling rule stepApprox is refuted at the operator level in PVMIntegration.lean (WeightedStepFunRefutation, s800/s900/s901) — the mass can sit where the rule never looks. Session 903 predicted that the midpoint and offset rules share the exposure; this module kernel-checks those two kills at the scalar grade (a Dirac at 0 against the indicator of {0}), and proves that the cell-averaged rule, which reads mass where it sits, converges at the scalar-measure grade mu = <x, E(.)x> for every finite measure — including a Dirac on a dyadic endpoint at every level, session 903's open question. It is the candidate rule for the operator-level unit; whether it can replace stepApprox inside the honest primitive is that unit's question, not settled here, and the cell weights' dependence on x is the obstacle it must clear.
 diffRationale: Three ingredients Mathlib lacks had to be built in-house: the exhaustion iSup_n dyadicSigma n = Borel(R) (a floor-function argument on Iio a), the identification of the comap conditional expectation with an explicit cell average (no partition-condExp lemma exists in Mathlib; proved from ae_eq_condExp_of_forall_setIntegral_eq via a countable disjoint-union split of every comap-measurable set), and the L^2 lift of the a.e. Levy statement under a uniform bound. The martingale convergence itself is Mathlib's.
 links:
   - Ying & Degenne 2022, A Formalization of Doob's Martingale Convergence Theorems in mathlib | https://arxiv.org/abs/2212.05578 | paper
@@ -118,17 +161,22 @@ rule PhysProof had been using to integrate a bounded measurable symbol against
 a projection-valued measure does not converge: read the symbol at the left
 endpoint of each dyadic cell, and a point mass sitting inside the cell (at 1/3,
 say) together with a symbol that flips between the successive left endpoints
-makes the readings alternate forever. Session 903's analysis showed the defect
-is not about left endpoints but about reading one point per cell at all: the
-midpoint rule and every offset rule share the exposure. It predicted that the
-one rule which escapes is the cell average -- replace the reading at a point by
-the average of the symbol over the cell, weighted by the spectral measure --
-and noted that this average is precisely a conditional expectation on the
-dyadic sigma-algebra, so Mathlib's martingale convergence library might carry
-it.
+makes the readings alternate forever. Session 903's analysis argued the defect
+is not about left endpoints but about reading one point per cell at all, and
+predicted -- with no Lean behind it at the time -- that the midpoint rule and
+every offset rule share the exposure. It predicted that the one rule which
+escapes is the cell average -- replace the reading at a point by the average
+of the symbol over the cell, weighted by the spectral measure -- and noted that
+this average is precisely a conditional expectation on the dyadic
+sigma-algebra, so Mathlib's martingale convergence library might carry it.
 
-This module makes that prediction a theorem at the scalar grade. It builds the
-dyadic filtration on the real line, proves the fact Mathlib does not supply
+This module makes both predictions theorems at the scalar grade. The kills are
+short: against a point mass at zero, a rule that reads the symbol a fixed
+nonzero fraction of the way across each cell reads it at a point that is never
+zero, so the indicator of zero is read as zero at every level while its true
+value is one, and the error never shrinks. The survival takes the file. It
+builds the dyadic filtration on the real line, proves the fact Mathlib does not
+supply
 (that the dyadic sigma-algebras exhaust the Borel sigma-algebra), and derives
 from Levy's upward theorem plus dominated convergence that the cell-averaged
 approximants of any bounded measurable symbol converge to the symbol in L^2 of
@@ -136,15 +184,19 @@ any finite measure. A second theorem identifies the abstract conditional
 expectation with the concrete cell average -- integral over the owning cell
 divided by its measure, zero on a null cell -- almost everywhere, so that a
 downstream consumer may compute with the explicit formula and reason with the
-abstract one. The complex-valued forms the projection-valued-measure primitive
-will consume close the file.
+abstract one. The complex-valued forms the operator-level unit will start from
+close the file.
 
 What remains is the operator-level unit: lifting this L^2 statement, taken at
 every scalar spectral measure <x, E(.)x>, to strong convergence of the
-corresponding operators, and hence to a replacement for the refuted
-convergence hypothesis of the honest primitive pvmIntegralOp. That is
-deliberately not attempted here; the scalar theorem is the load-bearing piece
-it will rest on.
+corresponding operators, and hence to a candidate replacement for the refuted
+convergence hypothesis of the honest primitive pvmIntegralOp. That lift is not
+a formality: the cell weights depend on the vector whose spectral measure is
+being averaged, so the approximants are not a fixed sequence of linear maps,
+and linearity has to come from polarization or from averaging against a single
+dominating scalar measure. The almost-everywhere statement is exported on its
+own for that purpose. The lift is deliberately not attempted here; the scalar
+theorem is the load-bearing piece it will rest on.
 -/
 
 /- PLAIN
@@ -343,34 +395,53 @@ lemma integrable_condExp_dyadic_sub_sq (μ : Measure ℝ) [IsFiniteMeasure μ]
   refine pow_le_pow_left₀ (abs_nonneg _) ?_ 2
   linarith [abs_sub (μ[g | dyadicFiltration n] t) (g t), hC t]
 
+/-- **A.e. convergence of the cell-averaged rule** — Lévy's upward theorem on
+the dyadic filtration. For a finite measure `μ` and an integrable measurable
+`g`, `μ[g | 𝒟ₙ] → g` `μ`-a.e.: `g` is strongly measurable for
+`⨆ n, 𝒟ₙ = Borel(ℝ)` (`iSup_dyadicSigma`), which is exactly the hypothesis of
+`Integrable.tendsto_ae_condExp` (Ying–Degenne arXiv:2212.05578).
+
+Exported on its own, not folded into `condExp_dyadic_tendsto_sq`, because the
+operator-level unit needs this a.e. form against a *dominating* scalar
+measure `ν` (every `⟨x, E(·)x⟩ ≪ ν`) and then dominated convergence in
+`L²(⟨x, E(·)x⟩)`; the `L²(μ)`-against-the-same-`μ` statement does not open
+that route. -/
+lemma condExp_dyadic_tendsto_ae (μ : Measure ℝ) [IsFiniteMeasure μ]
+    (g : ℝ → ℝ) (hg : Measurable g) (hgi : Integrable g μ) :
+    ∀ᵐ t ∂μ, Tendsto (fun n => μ[g | dyadicFiltration n] t) atTop (𝓝 (g t)) := by
+  have hgm : StronglyMeasurable[⨆ n, dyadicFiltration n] g := by
+    have h : (⨆ n, (dyadicFiltration n : MeasurableSpace ℝ)) =
+        (inferInstance : MeasurableSpace ℝ) := iSup_dyadicSigma
+    rw [h]; exact hg.stronglyMeasurable
+  exact hgi.tendsto_ae_condExp hgm
+
+#check @condExp_dyadic_tendsto_ae
+
 /-- **L² convergence of the cell-averaged rule** (road-001 U3a, scalar grade).
 
 For a finite Borel measure `μ` on `ℝ` and a bounded measurable `g`, the
 conditional expectations of `g` on the dyadic σ-algebras converge to `g` in
 `L²(μ)`: `∫ (μ[g | 𝒟ₙ] − g)² dμ → 0`.
 
-Proof. `g` is integrable (bounded, finite measure) and strongly measurable for
-`⨆ n, 𝒟ₙ = Borel(ℝ)` (`iSup_dyadicSigma`), so Lévy's upward theorem
-(`Integrable.tendsto_ae_condExp`, Ying–Degenne arXiv:2212.05578) gives
-`μ[g | 𝒟ₙ] → g` a.e. The conditional expectations are bounded by `C` a.e.
-(`abs_condExp_dyadic_le`), so the squared errors are dominated by the constant
-`(2C)²`, integrable against the finite `μ`; dominated convergence finishes.
+Proof. `g` is integrable (bounded, finite measure), so
+`condExp_dyadic_tendsto_ae` gives `μ[g | 𝒟ₙ] → g` a.e. The conditional
+expectations are bounded by `C` a.e. (`abs_condExp_dyadic_le`), so the squared
+errors are dominated by the constant `(2C)²`, integrable against the finite
+`μ`; dominated convergence finishes.
 
 Read at `μ = ⟨x, E(·)x⟩` this is the statement that the cell-averaged dyadic
-approximant of a bounded measurable symbol converges in the weighted `L²` sense
-that every one-point rule fails (`PVMIntegration.lean`,
-`WeightedStepFunRefutation`). -/
+approximant of a bounded measurable symbol converges in the weighted `L²`
+sense — the sense in which the offset-`α` one-point rules fail at this same
+grade (`offsetSample_dirac_zero_not_tendsto_sq` below) and in which the
+left-endpoint rule fails at the operator level (`PVMIntegration.lean`,
+`stepApprox_convergence_refuted`). -/
 theorem condExp_dyadic_tendsto_sq (μ : Measure ℝ) [IsFiniteMeasure μ]
     (g : ℝ → ℝ) (hg : Measurable g) (C : ℝ) (hC : ∀ t, |g t| ≤ C) :
     Tendsto (fun n => ∫ t, (μ[g | dyadicFiltration n] t - g t) ^ 2 ∂μ) atTop (𝓝 0) := by
   have hgi : Integrable g μ :=
     Integrable.of_bound hg.aestronglyMeasurable C
       (Eventually.of_forall fun t => by simpa [Real.norm_eq_abs] using hC t)
-  have hgm : StronglyMeasurable[⨆ n, dyadicFiltration n] g := by
-    have h : (⨆ n, (dyadicFiltration n : MeasurableSpace ℝ)) = (inferInstance : MeasurableSpace ℝ) :=
-      iSup_dyadicSigma
-    rw [h]; exact hg.stronglyMeasurable
-  have hae := hgi.tendsto_ae_condExp hgm
+  have hae := condExp_dyadic_tendsto_ae μ g hg hgi
   have h := tendsto_integral_of_dominated_convergence (μ := μ)
     (F := fun n t => (μ[g | dyadicFiltration n] t - g t) ^ 2) (f := fun _ => (0 : ℝ))
     (fun _ => (2 * C) ^ 2) (fun n => aestronglyMeasurable_condExp_dyadic_sub_sq μ g hg n)
@@ -391,11 +462,115 @@ theorem condExp_dyadic_tendsto_sq (μ : Measure ℝ) [IsFiniteMeasure μ]
 mass sitting exactly on a dyadic endpoint at every level? — is a special case:
 `Measure.dirac 0` is a finite measure, and `0` is a dyadic endpoint at every
 level. The theorem does not care which cell the boundary convention assigns
-the point to, because the average is always taken over the cell that owns it. -/
+the point to, because the average is always taken over the cell that owns it.
+The same measure kills every offset-`α` one-point rule with `α ≠ 0`
+(`offsetSample_dirac_zero_not_tendsto_sq`, next section). -/
 example (g : ℝ → ℝ) (hg : Measurable g) (C : ℝ) (hC : ∀ t, |g t| ≤ C) :
     Tendsto (fun n => ∫ t, ((Measure.dirac (0 : ℝ))[g | dyadicFiltration n] t - g t) ^ 2
       ∂(Measure.dirac (0 : ℝ))) atTop (𝓝 0) :=
   condExp_dyadic_tendsto_sq (Measure.dirac 0) g hg C hC
+
+/-! ### The one-point rules at the same Dirac: the scalar-grade kills
+
+Session 903's W2 analysis predicted that every rule reading the symbol at *one
+point per cell* shares the exposure of the left-endpoint rule, and in
+particular that the offset-`α` family (midpoint included) is killed by a Dirac
+mass at `0`. The theorems below make that prediction kernel-checked at the
+scalar grade — the same grade as `condExp_dyadic_tendsto_sq`, with the
+one-point reading in place of the conditional expectation. They are
+counterexamples to the scalar `L²` convergence claim, not refutations of any
+operator-level hypothesis: the operator-level refutation of the left-endpoint
+rule is `stepApprox_convergence_refuted` in `PVMIntegration.lean`, and no
+operator-level statement about the midpoint or offset rules exists anywhere
+in the tree. -/
+
+/-- **The offset-`α` sample point at level `n`**: `(⌊t 2ⁿ⌋ + α) / 2ⁿ`, the point
+a fraction `α` of the way across the level-`n` cell owning `t`. `α = 0` is the
+left endpoint (the point `stepApprox` reads), `α = 1/2` the midpoint. -/
+def dyadicOffsetPoint (α : ℝ) (n : ℕ) (t : ℝ) : ℝ :=
+  ((dyadicLevel n t : ℝ) + α) / (2 : ℝ) ^ n
+
+/-- **The offset-`α` one-point rule**: read `g` at the offset-`α` point of the
+cell owning `t`. The one-point analogue of `cellAvg`. -/
+def offsetSample (α : ℝ) (g : ℝ → ℝ) (n : ℕ) (t : ℝ) : ℝ := g (dyadicOffsetPoint α n t)
+
+#check @dyadicOffsetPoint
+#check @offsetSample
+
+/-- `0` has level index `0` at every level. -/
+lemma dyadicLevel_zero (n : ℕ) : dyadicLevel n 0 = 0 := by
+  simp [dyadicLevel]
+
+/-- At `t = 0` the offset-`α` point is `α / 2ⁿ`. -/
+lemma dyadicOffsetPoint_zero (α : ℝ) (n : ℕ) : dyadicOffsetPoint α n 0 = α / (2 : ℝ) ^ n := by
+  simp [dyadicOffsetPoint, dyadicLevel_zero]
+
+/-- Session 903's structural observation, made exact: the midpoint of the
+level-`n` cell with index `j` is the left endpoint of the level-`(n + 1)` cell
+with index `2 j + 1`. So the midpoint rule at level `n` reads a level-`(n + 1)`
+left endpoint and inherits the left-endpoint rule's exposure. The kill below
+does not route through this; the Dirac at `0` is more direct. -/
+lemma dyadicOffsetPoint_half (n : ℕ) (t : ℝ) :
+    dyadicOffsetPoint (1 / 2) n t = ((2 * dyadicLevel n t + 1 : ℤ) : ℝ) / (2 : ℝ) ^ (n + 1) := by
+  unfold dyadicOffsetPoint
+  push_cast
+  rw [pow_succ]
+  field_simp
+
+/-- **The offset-`α` rules are killed at the scalar grade** (session 903 W2
+prediction, kernel-checked). For every `α ≠ 0` there is a bounded measurable
+`g` — the indicator of `{0}` — such that against the finite measure
+`Measure.dirac 0` the offset-`α` readings never converge to `g` in `L²`: the
+rule reads `g` at `α / 2ⁿ ≠ 0`, where `g` is `0`, while `g 0 = 1`, so the
+squared error is `1` at every level. Contrast `condExp_dyadic_tendsto_sq` at
+the same measure (the `example` above), which converges for every bounded
+measurable `g`.
+
+`α = 0` — the left endpoint — is *not* killed by this measure (`0` is its own
+left endpoint at every level; see the `example` after the midpoint corollary),
+which is why the s800/s900 countermodel for `stepApprox` lives at `1/3` with
+an oscillating symbol instead. -/
+theorem offsetSample_dirac_zero_not_tendsto_sq (α : ℝ) (hα : α ≠ 0) :
+    ∃ g : ℝ → ℝ, Measurable g ∧ (∀ t, |g t| ≤ 1) ∧
+      ¬ Tendsto (fun n => ∫ t, (offsetSample α g n t - g t) ^ 2 ∂(Measure.dirac (0 : ℝ)))
+        atTop (𝓝 0) := by
+  refine ⟨Set.indicator {0} fun _ => (1 : ℝ),
+    measurable_const.indicator (measurableSet_singleton 0), ?_, ?_⟩
+  · intro t
+    by_cases h : t = 0 <;> simp [h]
+  · have hval : ∀ n, (∫ t, (offsetSample α (Set.indicator {0} fun _ => (1 : ℝ)) n t
+        - Set.indicator {0} (fun _ => (1 : ℝ)) t) ^ 2 ∂(Measure.dirac (0 : ℝ))) = 1 := by
+      intro n
+      rw [integral_dirac]
+      have hne : dyadicOffsetPoint α n 0 ≠ 0 := by
+        rw [dyadicOffsetPoint_zero]
+        exact div_ne_zero hα (pow_ne_zero _ two_ne_zero)
+      simp [offsetSample, hne]
+    intro h
+    have h1 : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 0) := h.congr hval
+    rw [tendsto_const_nhds_iff] at h1
+    exact one_ne_zero h1
+
+#check @offsetSample_dirac_zero_not_tendsto_sq
+
+/-- **The midpoint rule is killed at the scalar grade**: the `α = 1/2` case of
+`offsetSample_dirac_zero_not_tendsto_sq`. Session 903's first kill-prediction. -/
+theorem midpointSample_dirac_zero_not_tendsto_sq :
+    ∃ g : ℝ → ℝ, Measurable g ∧ (∀ t, |g t| ≤ 1) ∧
+      ¬ Tendsto (fun n => ∫ t, (offsetSample (1 / 2) g n t - g t) ^ 2 ∂(Measure.dirac (0 : ℝ)))
+        atTop (𝓝 0) :=
+  offsetSample_dirac_zero_not_tendsto_sq (1 / 2) (by norm_num)
+
+#check @midpointSample_dirac_zero_not_tendsto_sq
+
+/-- The same measure does *not* kill the left-endpoint rule (`α = 0`): `0` is
+its own left endpoint at every level, so the reading there is exact for every
+`g`. The Dirac-at-`0` countermodel is specific to `α ≠ 0`; the `stepApprox`
+countermodel needs the Dirac at `1/3`. -/
+example (g : ℝ → ℝ) (n : ℕ) :
+    ∫ t, (offsetSample 0 g n t - g t) ^ 2 ∂(Measure.dirac (0 : ℝ)) = 0 := by
+  rw [integral_dirac]
+  simp [offsetSample, dyadicOffsetPoint_zero]
 
 /-! ### Cells and the explicit cell average -/
 
@@ -584,8 +759,10 @@ theorem cellAvg_ae_eq_condExp (μ : Measure ℝ) [IsFiniteMeasure μ]
 /-! ### The complex-valued consumer form -/
 
 /-- **The complex cell-averaged rule, abstract form**: conditional expectations
-of the real and imaginary parts, recombined as `Re + i·Im`. This is the shape
-a PVM-level spectral integral consumes, with `μ = ⟨x, E(·)x⟩`. -/
+of the real and imaginary parts, recombined as `Re + i·Im`. Read at
+`μ = ⟨x, E(·)x⟩` this is the scalar-valued input the operator-level unit starts
+from — not an operator: its weights depend on `x` through `μ`, so nothing here
+is a continuous linear map in `x`. -/
 def dyadicCondExpC (μ : Measure ℝ) (g : ℝ → ℂ) (n : ℕ) (t : ℝ) : ℂ :=
   ((μ[fun s => (g s).re | dyadicFiltration n]) t : ℂ)
     + Complex.I * ((μ[fun s => (g s).im | dyadicFiltration n]) t : ℂ)
@@ -671,7 +848,15 @@ assert_pure_kernel PhysProof.Dyadic.iSup_dyadicSigma
 assert_pure_kernel PhysProof.Dyadic.abs_condExp_dyadic_le
 assert_pure_kernel PhysProof.Dyadic.aestronglyMeasurable_condExp_dyadic_sub_sq
 assert_pure_kernel PhysProof.Dyadic.integrable_condExp_dyadic_sub_sq
+assert_pure_kernel PhysProof.Dyadic.condExp_dyadic_tendsto_ae
 assert_pure_kernel PhysProof.Dyadic.condExp_dyadic_tendsto_sq
+assert_pure_kernel PhysProof.Dyadic.dyadicOffsetPoint
+assert_pure_kernel PhysProof.Dyadic.offsetSample
+assert_pure_kernel PhysProof.Dyadic.dyadicLevel_zero
+assert_pure_kernel PhysProof.Dyadic.dyadicOffsetPoint_zero
+assert_pure_kernel PhysProof.Dyadic.dyadicOffsetPoint_half
+assert_pure_kernel PhysProof.Dyadic.offsetSample_dirac_zero_not_tendsto_sq
+assert_pure_kernel PhysProof.Dyadic.midpointSample_dirac_zero_not_tendsto_sq
 assert_pure_kernel PhysProof.Dyadic.dyadicCellOf
 assert_pure_kernel PhysProof.Dyadic.dyadicCell
 assert_pure_kernel PhysProof.Dyadic.mem_dyadicCellOf_iff
@@ -699,7 +884,10 @@ assert_pure_kernel PhysProof.Dyadic.dyadicCondExpC_tendsto_sq
 assert_pure_kernel PhysProof.Dyadic.cellAvgC_tendsto_sq
 
 assert_no_sorry PhysProof.Dyadic.iSup_dyadicSigma
+assert_no_sorry PhysProof.Dyadic.condExp_dyadic_tendsto_ae
 assert_no_sorry PhysProof.Dyadic.condExp_dyadic_tendsto_sq
+assert_no_sorry PhysProof.Dyadic.offsetSample_dirac_zero_not_tendsto_sq
+assert_no_sorry PhysProof.Dyadic.midpointSample_dirac_zero_not_tendsto_sq
 assert_no_sorry PhysProof.Dyadic.cellAvg_ae_eq_condExp
 assert_no_sorry PhysProof.Dyadic.dyadicCondExpC_tendsto_sq
 assert_no_sorry PhysProof.Dyadic.cellAvgC_tendsto_sq
