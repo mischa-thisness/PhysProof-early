@@ -2,9 +2,9 @@
 Copyright (c) 2026 PhysProof Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
-# One-point dyadic sampling dies at a Dirac; Lebesgue averaging is blind to singletons (road-001 U3a, session 905)
+# One-point dyadic sampling dies at a Dirac, and so does Lebesgue averaging (road-001 U3a, session 905)
 
-**What.** Three kernel-checked results about candidate replacements for the
+**What.** Four kernel-checked results about candidate replacements for the
 left-endpoint step approximation `stepApprox` whose convergence the s900
 countermodel refuted (`stepApprox_convergence_refuted`, PVMIntegration.lean,
 section `WeightedStepFunRefutation`):
@@ -45,15 +45,20 @@ section `WeightedStepFunRefutation`):
    instance the rule has exactly the convergence shape that the `hconv`
    hypothesis of `pvmIntegralOp` asks for, and still misses
    `∫ 𝟙_S dE = E(S)`. The averaging measure has to be the spectral measure
-   itself. NOT claimed: that the Lebesgue rule converges in general. It does
-   not — on the block symbol `𝟙_S`, `S = ⋃ᵢ [2^{-(2i+1)}, 2^{-2i})`, at `δ₀`
-   the level-`n` reading is `2ⁿ · vol(S ∩ [0, 2^{-n}))`, which alternates
-   `1/3, 2/3, 1/3, …` from level 1 — but that second kill is a remark here,
-   not a theorem of this file (`lebesgueAvgApprox_convergence_refuted` is a
-   named next unit). What is kernel-checked is the singleton blindness at
-   every level and the constant-`0` limit on `𝟙_{0}`.
+   itself.
 
-**Scope and honesty.** All three countermodels live on `H = ℂ`; every
+4. **Lebesgue cell-averaging need not converge at all**
+   (`lebesgueAvgApprox_convergence_refuted`). On the block symbol `𝟙_S`,
+   `S = ⋃ᵢ [2^{-(2i+1)}, 2^{-2i})` (`blockSet`, `blockSymbol`), at `δ₀` the
+   level-`n` reading is the Lebesgue density `2ⁿ · vol(S ∩ [0, 2^{-n}))`
+   (`lebesgueAvgApprox_pointPVM_zero`), which is `2 / 3` at every even level
+   and `1 / 3` at every odd level (`blockSet_inter_even`, `blockSet_inter_odd`,
+   `volume_blockTail` — σ-additivity plus the geometric series
+   `Σᵢ (1 / 4)ⁱ = 4 / 3`), so no limit exists. Hypothesis form, same shape as
+   results 1–2. Together with result 3 this is the whole picture: Lebesgue
+   averaging can converge to the wrong operator, and it can fail to converge.
+
+**Scope and honesty.** All four countermodels live on `H = ℂ`; every
 refutation is in HYPOTHESIS form (the alleged convergence is a premise, the
 conclusion is `False`), exactly as `stepApprox_convergence_refuted`, so no
 axiom is consumed and `assert_pure_kernel` pins each one. `pvmIntegralOp` and
@@ -74,10 +79,17 @@ are the next units.
 level-`n` dyadic sum `Σ_k c k • E(cell k) 1` collapses to the single
 coefficient `c (n · 2ⁿ)` of the cell `[0, 1 / 2ⁿ)` that owns the origin.
 Every one-point rule then reads its origin-cell sample, and the alternating
-indicator trick of s900 finishes it. One collapse lemma, three refutations.
+indicator trick of s900 finishes it; the Lebesgue rule reads its origin-cell
+Lebesgue density, and the block set makes that alternate. One collapse lemma,
+four refutations.
 
 Charter Layer 1 — unbounded-operator spectral theory, in-house QFT
 construction (Yang-Mills charter §1). No axiom introduced, no sorry.
+
+Result 4 was added at review (s905): the reviewer observed that the file's
+original headline "Lebesgue averaging converges — to the wrong operator" was a
+general convergence claim backed by no declaration, and false; the block
+symbol is the reviewer's counterexample, here made a theorem.
 
 ## References
 
@@ -93,12 +105,12 @@ construction (Yang-Mills charter §1). No axiom introduced, no sorry.
 
 /- @dashboard
 id: dyadic_averaged_sampling
-label: One-point dyadic rules die at a Dirac, Lebesgue averaging is blind to singletons (DyadicAveragedSampling)
+label: One-point dyadic rules and Lebesgue averaging die at a Dirac (DyadicAveragedSampling)
 phase: 1
 difficulty: medium
 blocks:
 blockedBy:
-desc: Kernel-checked kill theorems for the candidate replacements of the refuted left-endpoint step approximation (road-001 U3a). The offset-α family (midpoint at α = 1 over 2, left endpoint at α = 0) has no limit at the Dirac PVM on 0 for every α > 0 (offsetApprox_convergence_refuted, midpointApprox_convergence_refuted); any rule reading one point per dyadic cell with an injective origin-cell sample sequence dies the same way (onePointApprox_convergence_refuted); and Lebesgue cell-averaging is blind to every singleton at every PVM (lebesgueAvgApprox_indicator_singleton), so at the Dirac its readings on the indicator of {0} are constantly 0 - a convergent sequence (lebesgueAvgApprox_pointPVM_zero_indicator_tendsto) - while E({0}) = 1; its convergence in general is not claimed. Hypothesis form, H = ℂ, no axiom consumed, every public declaration assert_pure_kernel.
+desc: Kernel-checked kill theorems for the candidate replacements of the refuted left-endpoint step approximation (road-001 U3a). The offset-α family (midpoint at α = 1 over 2, left endpoint at α = 0) has no limit at the Dirac PVM on 0 for every α > 0 (offsetApprox_convergence_refuted, midpointApprox_convergence_refuted); any rule reading one point per dyadic cell with an injective origin-cell sample sequence dies the same way (onePointApprox_convergence_refuted); and Lebesgue cell-averaging is blind to every singleton at every PVM (lebesgueAvgApprox_indicator_singleton), so at the Dirac its readings on the indicator of {0} are constantly 0 - a convergent sequence (lebesgueAvgApprox_pointPVM_zero_indicator_tendsto) - while E({0}) = 1; and on the block symbol, the indicator of the union of every other dyadic block below 1, its readings at the Dirac alternate 2 over 3 and 1 over 3 along levels, so it has no limit at all (lebesgueAvgApprox_convergence_refuted). Hypothesis form, H = ℂ, no axiom consumed, every public declaration assert_pure_kernel.
 relevance: road-001 U3a is the open sampling-rule question left by the s900 refutation of weighted_stepFun_L2_convergence's consequence. W2 (s903) reframed the countermodel as an attack on reading one point per cell rather than on dyadic grids; this file proves that reframing and shows that convergence alone (the hconv argument of pvmIntegralOp) cannot certify a rule — only the identity of the integral of an indicator with the projection can. The averaging measure must be the spectral measure; that construction is the companion unit DyadicFiltration.lean (scalar grade, built this session in a sibling worktree and not present in this tree), and its H-level operator is the unit after.
 diffRationale: Medium — the mechanism is the s900 single-surviving-cell argument at θ = 0, where the surviving index is n·2ⁿ and no floor computation is needed; the value is factoring it once (pointPVM_zero_cell_sum) so that three rules are refuted by one collapse, and noticing that the in-cell constraint α < 1 is not needed.
 links:
@@ -117,11 +129,12 @@ The s900 countermodel killed left-endpoint dyadic sampling at a Dirac on `1 / 3`
 This file proves W2's reframing: the countermodel is about reading ONE POINT PER
 CELL, not about dyadic grids. The offset family (midpoint included) dies at a Dirac
 on `0` for every `α > 0`; an arbitrary one-point rule with an injective origin-cell
-sample sequence dies the same way; and Lebesgue cell-averaging is blind to every
+sample sequence dies the same way; Lebesgue cell-averaging is blind to every
 singleton at every PVM, so at the Dirac it reads `0` on `𝟙_{0}` at every level
-while `E({0}) = 1` — convergence-where-it-happens is not a correctness criterion
-(the Lebesgue rule's convergence in general is not claimed). Hypothesis form,
-`H = ℂ`, sorry-free, no axiom declared or consumed.
+while `E({0}) = 1` — convergence-where-it-happens is not a correctness criterion;
+and on the block symbol the Lebesgue readings alternate `2 / 3, 1 / 3, …`, so the
+Lebesgue rule has no limit either. Hypothesis form, `H = ℂ`, sorry-free, no axiom
+declared or consumed.
 -/
 
 /- NARRATIVE
@@ -145,11 +158,13 @@ The second result is a warning about what "convergence" certifies. Averaging the
 symbol over each cell against Lebesgue measure reads zero on the indicator of the
 origin at every level - a sequence that converges, to zero - while the spectral
 projection onto the origin is the identity. Lebesgue measure does not see points, so
-any rule that averages against it is blind to atoms of the spectral measure. (Whether
-the Lebesgue rule converges on other symbols is not claimed here; it does not in
-general, but that second failure is a remark, not a theorem of this file.) The lesson
-for the integration primitive is that a convergence hypothesis alone is not a
-correctness criterion; the rule must reproduce the projection on indicators. The rule
+any rule that averages against it is blind to atoms of the spectral measure. And the
+Lebesgue rule need not converge at all: on the symbol that is 1 on every other dyadic
+block below 1 and 0 elsewhere, the Dirac at the origin reads the Lebesgue density of
+that set at scale 2^-n, which is two thirds at even levels and one third at odd
+levels, forever. The lesson for the integration primitive is that a convergence
+hypothesis alone is not a correctness criterion; the rule must reproduce the
+projection on indicators. The rule
 that does - the cell average against the spectral measure itself, a conditional
 expectation on the dyadic filtration - is the subject of the companion
 DyadicFiltration unit (scalar grade, built this session in a sibling worktree and not
@@ -157,9 +172,9 @@ present in this tree), and its operator-level form is the next unit of the road.
 -/
 
 /- PLAIN
-Imagine checking whether a wall has any nails by poking one spot per tile: whatever spot you choose - the corner, the middle, a fixed fraction along - a single nail placed where you never poke, on a wall painted so that every other tile you WOULD poke is marked, makes your readings flip between "marked" and "clear" forever and never settle. Sanding each tile smooth and reading the average paint colour reads "no nail" at every scale, steadily, while the nail is right there, because sanding never feels a single point. The **only** honest check is to weigh each tile with the same scale that knows where the nails are.
+Imagine checking whether a wall has any nails by poking one spot per tile: whatever spot you choose - the corner, the middle, a fixed fraction along - a single nail placed where you never poke, on a wall painted so that every other tile you WOULD poke is marked, makes your readings flip between "marked" and "clear" forever and never settle. Sanding each tile smooth and reading the average paint colour reads "no nail" at every scale, steadily, while the nail is right there, because sanding never feels a single point - and on a wall striped in ever-finer alternating bands the sanded reading never settles at all. The **only** honest check is to weigh each tile with the same scale that knows where the nails are.
 confidence: 85
-breaks: the "nail" is a Dirac spectral measure on ℂ and the "readings" are operator values applied to the vector 1; the alternation is between levels of a dyadic filtration, and "weighing with the scale that knows the nails" means averaging against the spectral measure rather than Lebesgue measure - a conditional expectation, not a physical weighing. The sanded reading is only shown to be steadily wrong on the single-nail wall; whether it settles on other walls is not part of this file's claim.
+breaks: the "nail" is a Dirac spectral measure on ℂ and the "readings" are operator values applied to the vector 1; the alternation is between levels of a dyadic filtration, and "weighing with the scale that knows the nails" means averaging against the spectral measure rather than Lebesgue measure - a conditional expectation, not a physical weighing. The "striped wall" is the indicator of the union of every other dyadic block below 1, whose Lebesgue density at the origin along dyadic scales alternates between 2/3 and 1/3.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="8" y1="40" x2="72" y2="40" stroke="var(--text3)"/>
   <line x1="8" y1="36" x2="8" y2="44" stroke="var(--text2)"/>
@@ -649,9 +664,8 @@ which is not this rule. The Lebesgue reading escapes the one-point
 countermodel (the countable-set indicators of results 1–2 are Lebesgue-null,
 so every cell mean is `0`) but is blind to every singleton at every PVM
 (`lebesgueAvgApprox_indicator_singleton`), so at `δ₀` it reads `0` on
-`𝟙_{0}` while `E({0}) = 1`. Its convergence in general is not claimed — and
-fails on the block symbol of the header remark, which is not kernel-checked
-here. -/
+`𝟙_{0}` while `E({0}) = 1` — and it has no limit at all on `blockSymbol`
+(`lebesgueAvgApprox_convergence_refuted`). -/
 def lebesgueAvgApprox (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (n : ℕ) : H →L[ℂ] H :=
   let N := 2 ^ n
   Finset.sum (Finset.range (2 * n * N)) (fun k =>
@@ -722,6 +736,243 @@ theorem lebesgueAvgApprox_ne_proj_singleton (n : ℕ) :
   rw [lebesgueAvgApprox_pointPVM_zero_indicator, pointPVM_zero_proj_singleton]
   exact zero_ne_one
 
+/-! ### Result 4: the Lebesgue rule has no limit either — the block symbol -/
+
+/-- **At `δ₀`, the Lebesgue rule reads the Lebesgue mean of `f` over the
+origin cell.** The collapse lemma `pointPVM_zero_cell_sum` leaves the single
+coefficient `2ⁿ · ∫_{[0, 1 / 2ⁿ)} f` — the Lebesgue density of `f` at the
+origin along the dyadic scale `2^{-n}`. -/
+theorem lebesgueAvgApprox_pointPVM_zero (f : ℝ → ℂ) (n : ℕ) (hn : 1 ≤ n) :
+    (lebesgueAvgApprox (pointPVM 0) f n) 1
+      = (2 : ℂ) ^ n * ∫ s in Ico 0 (1 / (2 : ℝ) ^ n), f s := by
+  have hZ : (((2 : ℕ) ^ n : ℕ) : ℤ) = (2 : ℤ) ^ n := by push_cast; ring
+  have hN : (((2 : ℕ) ^ n : ℕ) : ℝ) = (2 : ℝ) ^ n := by push_cast; ring
+  have hC : (((2 : ℕ) ^ n : ℕ) : ℂ) = (2 : ℂ) ^ n := by push_cast; ring
+  simp only [lebesgueAvgApprox, ContinuousLinearMap.coe_sum', Finset.sum_apply,
+    ContinuousLinearMap.coe_smul', Pi.smul_apply, hZ, hN, hC]
+  rw [pointPVM_zero_cell_sum (fun k => (2 : ℂ) ^ n *
+    ∫ s in Ico ((((-(n : ℤ) * (2 : ℤ) ^ n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ) ^ n))
+      ((((-(n : ℤ) * (2 : ℤ) ^ n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ) ^ n)
+        + 1 / (2 : ℝ) ^ n), f s) n hn]
+  have hgp : (((-(n : ℤ) * (2 : ℤ) ^ n + ((n * 2 ^ n : ℕ) : ℤ) : ℤ) : ℝ)
+      / (2 : ℝ) ^ n) = 0 := by
+    have hik : (-(n : ℤ) * (2 : ℤ) ^ n + ((n * 2 ^ n : ℕ) : ℤ) : ℤ) = 0 := by
+      push_cast; ring
+    rw [hik]; simp
+  rw [hgp, zero_add]
+
+/-- **The block set** `S = ⋃ᵢ [2^{-(2i+1)}, 2^{-2i})` — every other dyadic-scale
+block below `1`. Its Lebesgue density at the origin along dyadic scales
+alternates: `2ⁿ · vol(S ∩ [0, 2^{-n}))` is `1 / 3` at odd `n` and `2 / 3` at
+even `n` (`lebesgueAvgApprox_blockSymbol_odd`, `_even`). -/
+def blockSet : Set ℝ := ⋃ i : ℕ, Ico (1 / (2 : ℝ) ^ (2 * i + 1)) (1 / (2 : ℝ) ^ (2 * i))
+
+/-- The `i`-th block of the tail of `blockSet` from block `m` on:
+`[2^{-(2(i+m)+1)}, 2^{-2(i+m)})`. -/
+def blockCell (m i : ℕ) : Set ℝ :=
+  Ico (1 / (2 : ℝ) ^ (2 * (i + m) + 1)) (1 / (2 : ℝ) ^ (2 * (i + m)))
+
+/-- The tail `⋃ᵢ blockCell m i` of `blockSet` from block `m` on. It is
+`blockSet ∩ [0, 2^{-2m})` (`blockSet_inter_even`) and, at index `m + 1`,
+`blockSet ∩ [0, 2^{-(2m+1)})` (`blockSet_inter_odd`); its volume is
+`(2 / 3) · 2^{-2m}` (`volume_blockTail`). -/
+def blockTail (m : ℕ) : Set ℝ := ⋃ i : ℕ, blockCell m i
+
+/-- **The countermodel symbol for the Lebesgue rule:** the indicator of
+`blockSet`. Bounded by `1`, measurable, and — unlike the countable-set
+indicators of results 1–2 — not Lebesgue-null, so the cell means see it. -/
+def blockSymbol : ℝ → ℂ := blockSet.indicator (fun _ => (1 : ℂ))
+
+#check @blockSymbol
+
+/-- `blockSet` is measurable: a countable union of intervals. -/
+theorem blockSet_measurableSet : MeasurableSet blockSet :=
+  MeasurableSet.iUnion (fun _ => measurableSet_Ico)
+
+/-- The symbol is bounded by `1`. -/
+theorem blockSymbol_norm_le (t : ℝ) : ‖blockSymbol t‖ ≤ 1 := by
+  unfold blockSymbol
+  by_cases ht : t ∈ blockSet
+  · rw [Set.indicator_of_mem ht]; simp
+  · rw [Set.indicator_of_notMem ht]; simp
+
+/-- The symbol is measurable: the indicator of a measurable set. -/
+theorem blockSymbol_measurable : Measurable blockSymbol :=
+  measurable_const.indicator blockSet_measurableSet
+
+/-- Distinct tail blocks are disjoint: for `i < j` the right endpoint of block
+`j` is at most the left endpoint of block `i`. -/
+theorem blockCell_disjoint_of_lt (m i j : ℕ) (hij : i < j) :
+    Disjoint (blockCell m i) (blockCell m j) := by
+  rw [blockCell, blockCell, Set.disjoint_left]
+  rintro t ⟨h1, _⟩ ⟨_, h4⟩
+  have hle : (1 : ℝ) / (2 : ℝ) ^ (2 * (j + m)) ≤ 1 / (2 : ℝ) ^ (2 * (i + m) + 1) :=
+    one_div_le_one_div_of_le (by positivity) (pow_le_pow_right₀ one_le_two (by omega))
+  linarith
+
+/-- The tail blocks are pairwise disjoint. -/
+theorem blockCell_pairwise_disjoint (m : ℕ) :
+    Pairwise (Function.onFun Disjoint (blockCell m)) := by
+  intro i j hij
+  rcases lt_or_gt_of_ne hij with h | h
+  · exact blockCell_disjoint_of_lt m i j h
+  · exact (blockCell_disjoint_of_lt m j i h).symm
+
+/-- Each tail block is measurable. -/
+theorem blockCell_measurableSet (m i : ℕ) : MeasurableSet (blockCell m i) :=
+  measurableSet_Ico
+
+/-- **The volume of the tail from block `m`:** `Σᵢ 2^{-(2(i+m)+1)} = (2 / 3) · 2^{-2m}`.
+σ-additivity over the disjoint blocks, `volume (Ico a b) = ofReal (b - a)`,
+and the geometric series `Σᵢ (1 / 4)ⁱ = 4 / 3`. -/
+theorem volume_blockTail (m : ℕ) :
+    volume (blockTail m) = ENNReal.ofReal (2 / 3 / (2 : ℝ) ^ (2 * m)) := by
+  unfold blockTail
+  rw [measure_iUnion (blockCell_pairwise_disjoint m) (blockCell_measurableSet m)]
+  simp_rw [blockCell, Real.volume_Ico]
+  have hterm : ∀ i : ℕ,
+      (1 / (2 : ℝ) ^ (2 * (i + m)) - 1 / (2 : ℝ) ^ (2 * (i + m) + 1))
+        = (1 / (2 : ℝ) ^ (2 * m + 1)) * (1 / 4) ^ i := by
+    intro i
+    have h2 : (2 : ℝ) ^ (2 * (i + m)) = 2 ^ (2 * m) * 4 ^ i := by
+      rw [show 2 * (i + m) = 2 * m + 2 * i by ring, pow_add, pow_mul (2 : ℝ) 2 i]
+      norm_num
+    have h4 : (2 : ℝ) ^ (2 * (i + m) + 1) = 2 ^ (2 * m + 1) * 4 ^ i := by
+      rw [show 2 * (i + m) + 1 = (2 * m + 1) + 2 * i by ring, pow_add, pow_mul (2 : ℝ) 2 i]
+      norm_num
+    rw [h2, h4, one_div_pow]
+    field_simp
+    ring
+  simp_rw [hterm]
+  rw [← ENNReal.ofReal_tsum_of_nonneg (fun i => by positivity)
+    ((summable_geometric_of_lt_one (by norm_num) (by norm_num)).mul_left _)]
+  congr 1
+  rw [tsum_mul_left, tsum_geometric_of_lt_one (by norm_num) (by norm_num)]
+  field_simp
+  ring
+
+/-- **The even-level origin cell cuts `blockSet` at a block boundary:**
+`blockSet ∩ [0, 2^{-2m}) = blockTail m`. Blocks `i < m` lie at or above
+`2^{-2m}`; blocks `i ≥ m` lie below it. -/
+theorem blockSet_inter_even (m : ℕ) :
+    blockSet ∩ Ico 0 (1 / (2 : ℝ) ^ (2 * m)) = blockTail m := by
+  ext t
+  simp only [blockSet, blockTail, blockCell, mem_inter_iff, mem_iUnion, mem_Ico]
+  constructor
+  · rintro ⟨⟨i, h1, h2⟩, h0, h3⟩
+    rcases lt_or_ge i m with him | him
+    · exfalso
+      have hle : (1 : ℝ) / (2 : ℝ) ^ (2 * m) ≤ 1 / (2 : ℝ) ^ (2 * i + 1) :=
+        one_div_le_one_div_of_le (by positivity) (pow_le_pow_right₀ one_le_two (by omega))
+      linarith
+    · obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le him
+      refine ⟨j, ?_, ?_⟩
+      · rwa [show 2 * (j + m) + 1 = 2 * (m + j) + 1 by ring]
+      · rwa [show 2 * (j + m) = 2 * (m + j) by ring]
+  · rintro ⟨j, h1, h2⟩
+    refine ⟨⟨j + m, h1, h2⟩, le_trans (by positivity) h1, lt_of_lt_of_le h2 ?_⟩
+    exact one_div_le_one_div_of_le (by positivity) (pow_le_pow_right₀ one_le_two (by omega))
+
+/-- **The odd-level origin cell cuts `blockSet` inside a gap:**
+`blockSet ∩ [0, 2^{-(2m+1)}) = blockTail (m + 1)`. Block `m` is
+`[2^{-(2m+1)}, 2^{-2m})`, entirely outside the cell. -/
+theorem blockSet_inter_odd (m : ℕ) :
+    blockSet ∩ Ico 0 (1 / (2 : ℝ) ^ (2 * m + 1)) = blockTail (m + 1) := by
+  ext t
+  simp only [blockSet, blockTail, blockCell, mem_inter_iff, mem_iUnion, mem_Ico]
+  constructor
+  · rintro ⟨⟨i, h1, h2⟩, h0, h3⟩
+    rcases lt_or_ge i (m + 1) with him | him
+    · exfalso
+      have hle : (1 : ℝ) / (2 : ℝ) ^ (2 * m + 1) ≤ 1 / (2 : ℝ) ^ (2 * i + 1) :=
+        one_div_le_one_div_of_le (by positivity) (pow_le_pow_right₀ one_le_two (by omega))
+      linarith
+    · obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le him
+      refine ⟨j, ?_, ?_⟩
+      · rwa [show 2 * (j + (m + 1)) + 1 = 2 * (m + 1 + j) + 1 by ring]
+      · rwa [show 2 * (j + (m + 1)) = 2 * (m + 1 + j) by ring]
+  · rintro ⟨j, h1, h2⟩
+    refine ⟨⟨j + (m + 1), h1, h2⟩, le_trans (by positivity) h1, lt_of_lt_of_le h2 ?_⟩
+    exact one_div_le_one_div_of_le (by positivity) (pow_le_pow_right₀ one_le_two (by omega))
+
+/-- The integral of `blockSymbol` over an interval is the volume of the
+overlap, as a complex number. -/
+theorem integral_blockSymbol_Ico (a b : ℝ) :
+    ∫ s in Ico a b, blockSymbol s = ((volume (blockSet ∩ Ico a b)).toReal : ℂ) := by
+  unfold blockSymbol
+  rw [MeasureTheory.integral_indicator_const _ blockSet_measurableSet,
+    measureReal_restrict_apply blockSet_measurableSet, measureReal_def]
+  generalize (volume (blockSet ∩ Ico a b)).toReal = r
+  exact (Complex.real_smul (x := r) (z := 1)).trans (mul_one _)
+
+/-- **At every even level `2m ≥ 2`, the Lebesgue rule reads `2 / 3` on
+`blockSymbol` at `δ₀`:** `2^{2m} · (2 / 3) · 2^{-2m}`. -/
+theorem lebesgueAvgApprox_blockSymbol_even (m : ℕ) (hm : 1 ≤ m) :
+    (lebesgueAvgApprox (pointPVM 0) blockSymbol (2 * m)) 1 = 2 / 3 := by
+  rw [lebesgueAvgApprox_pointPVM_zero _ _ (by omega), integral_blockSymbol_Ico,
+    blockSet_inter_even, volume_blockTail, ENNReal.toReal_ofReal (by positivity)]
+  push_cast
+  field_simp
+
+/-- **At every odd level `2m + 1`, the Lebesgue rule reads `1 / 3` on
+`blockSymbol` at `δ₀`:** `2^{2m+1} · (2 / 3) · 2^{-(2m+2)}`. -/
+theorem lebesgueAvgApprox_blockSymbol_odd (m : ℕ) :
+    (lebesgueAvgApprox (pointPVM 0) blockSymbol (2 * m + 1)) 1 = 1 / 3 := by
+  rw [lebesgueAvgApprox_pointPVM_zero _ _ (by omega), integral_blockSymbol_Ico,
+    blockSet_inter_odd, volume_blockTail, ENNReal.toReal_ofReal (by positivity)]
+  push_cast
+  field_simp
+  ring
+
+/-- Sanity: level `2` reads `2 / 3`, level `1` reads `1 / 3`. -/
+example : (lebesgueAvgApprox (pointPVM 0) blockSymbol 2) 1 = 2 / 3 :=
+  lebesgueAvgApprox_blockSymbol_even 1 le_rfl
+
+example : (lebesgueAvgApprox (pointPVM 0) blockSymbol 1) 1 = 1 / 3 :=
+  lebesgueAvgApprox_blockSymbol_odd 0
+
+/-- **The Lebesgue-average rule has no limit at `δ₀` on `blockSymbol`.**
+Hypothesis form, exactly as the three one-point refutations: the alleged
+convergence for all `E`, all bounded measurable `f`, all `x` is the premise;
+at `pointPVM 0`, `blockSymbol`, `x = 1` the readings are `2 / 3` along the
+even levels `2(i+1)` and `1 / 3` along the odd levels `2(i+1)+1`, so
+`tendsto_nhds_unique` forces `2 / 3 = 1 / 3`.
+
+With `lebesgueAvgApprox_pointPVM_zero_indicator_tendsto` this is the whole
+honest picture of Lebesgue averaging at a Dirac: where it converges it can
+converge to the wrong operator (`𝟙_{0}`), and it need not converge at all
+(`blockSymbol`). Neither failure touches the cell average against the
+spectral measure, which sees the Dirac's mass because it averages against
+`E` itself. -/
+theorem lebesgueAvgApprox_convergence_refuted
+    (h : ∀ (E : ProjectionValuedMeasure ℂ) (f : ℝ → ℂ),
+      (∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) → Measurable f →
+      ∀ x : ℂ, ∃ l : ℂ, Filter.Tendsto
+        (fun n => (lebesgueAvgApprox E f n) x) Filter.atTop (nhds l)) :
+    False := by
+  obtain ⟨l, hl⟩ := h (pointPVM 0) blockSymbol ⟨1, blockSymbol_norm_le⟩
+    blockSymbol_measurable 1
+  have hEven : ∀ i : ℕ,
+      (lebesgueAvgApprox (pointPVM 0) blockSymbol (2 * (i + 1))) 1 = 2 / 3 :=
+    fun i => lebesgueAvgApprox_blockSymbol_even (i + 1) (by omega)
+  have hOdd : ∀ i : ℕ,
+      (lebesgueAvgApprox (pointPVM 0) blockSymbol (2 * (i + 1) + 1)) 1 = 1 / 3 :=
+    fun i => lebesgueAvgApprox_blockSymbol_odd (i + 1)
+  have hto₁ : Filter.Tendsto (fun i : ℕ => 2 * (i + 1)) Filter.atTop Filter.atTop :=
+    Filter.tendsto_atTop_atTop.mpr (fun c => ⟨c, fun a ha => by omega⟩)
+  have hto₂ : Filter.Tendsto (fun i : ℕ => 2 * (i + 1) + 1) Filter.atTop Filter.atTop :=
+    Filter.tendsto_atTop_atTop.mpr (fun c => ⟨c, fun a ha => by omega⟩)
+  have h1 := hl.comp hto₁
+  have h0 := hl.comp hto₂
+  rw [show ((fun n => (lebesgueAvgApprox (pointPVM 0) blockSymbol n) 1) ∘
+      fun i : ℕ => 2 * (i + 1)) = fun _ : ℕ => (2 / 3 : ℂ) from funext hEven] at h1
+  rw [show ((fun n => (lebesgueAvgApprox (pointPVM 0) blockSymbol n) 1) ∘
+      fun i : ℕ => 2 * (i + 1) + 1) = fun _ : ℕ => (1 / 3 : ℂ) from funext hOdd] at h0
+  have hl1 : l = 2 / 3 := tendsto_nhds_unique h1 tendsto_const_nhds
+  have hl0 : l = 1 / 3 := tendsto_nhds_unique h0 tendsto_const_nhds
+  rw [hl0] at hl1
+  norm_num at hl1
+
 end ProjectionValuedMeasure
 end PhysProof
 
@@ -758,6 +1009,20 @@ assert_no_sorry PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_indicator_si
 assert_no_sorry PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_pointPVM_zero_indicator
 assert_no_sorry PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_pointPVM_zero_indicator_tendsto
 assert_no_sorry PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_ne_proj_singleton
+assert_no_sorry PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_pointPVM_zero
+assert_no_sorry PhysProof.ProjectionValuedMeasure.blockSet_measurableSet
+assert_no_sorry PhysProof.ProjectionValuedMeasure.blockSymbol_norm_le
+assert_no_sorry PhysProof.ProjectionValuedMeasure.blockSymbol_measurable
+assert_no_sorry PhysProof.ProjectionValuedMeasure.blockCell_disjoint_of_lt
+assert_no_sorry PhysProof.ProjectionValuedMeasure.blockCell_pairwise_disjoint
+assert_no_sorry PhysProof.ProjectionValuedMeasure.blockCell_measurableSet
+assert_no_sorry PhysProof.ProjectionValuedMeasure.volume_blockTail
+assert_no_sorry PhysProof.ProjectionValuedMeasure.blockSet_inter_even
+assert_no_sorry PhysProof.ProjectionValuedMeasure.blockSet_inter_odd
+assert_no_sorry PhysProof.ProjectionValuedMeasure.integral_blockSymbol_Ico
+assert_no_sorry PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_blockSymbol_even
+assert_no_sorry PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_blockSymbol_odd
+assert_no_sorry PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_convergence_refuted
 
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.pointPVM
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.pointPVM_proj_mem
@@ -789,3 +1054,21 @@ assert_pure_kernel PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_indicator
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_pointPVM_zero_indicator
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_pointPVM_zero_indicator_tendsto
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_ne_proj_singleton
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.blockSet
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.blockCell
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.blockTail
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.blockSymbol
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_pointPVM_zero
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.blockSet_measurableSet
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.blockSymbol_norm_le
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.blockSymbol_measurable
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.blockCell_disjoint_of_lt
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.blockCell_pairwise_disjoint
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.blockCell_measurableSet
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.volume_blockTail
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.blockSet_inter_even
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.blockSet_inter_odd
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.integral_blockSymbol_Ico
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_blockSymbol_even
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_blockSymbol_odd
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_convergence_refuted
