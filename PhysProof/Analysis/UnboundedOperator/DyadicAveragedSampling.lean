@@ -2,8 +2,7 @@
 Copyright (c) 2026 PhysProof Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
-# One-point dyadic sampling dies at a Dirac; Lebesgue averaging converges
-# to the wrong operator (road-001 U3a, session 905)
+# One-point dyadic sampling dies at a Dirac; Lebesgue averaging is blind to singletons (road-001 U3a, session 905)
 
 **What.** Three kernel-checked results about candidate replacements for the
 left-endpoint step approximation `stepApprox` whose convergence the s900
@@ -33,25 +32,41 @@ section `WeightedStepFunRefutation`):
    escapes only because it samples the point `0` itself at every level
    (which is why s900 placed its Dirac at `1 / 3`).
 
-3. **Lebesgue cell-averaging converges — to the wrong operator**
+3. **Lebesgue cell-averaging is blind to singletons**
    (`lebesgueAvgApprox_indicator_singleton`,
-   `lebesgueAvgApprox_pointPVM_zero_indicator`, `pointPVM_zero_proj_singleton`).
-   Weighting each cell by the Lebesgue mean of `f` over it reads `0` for the
-   indicator of ANY singleton at ANY PVM, as an operator identity, because
-   `volume {θ} = 0` kills every cell mean before `E` is consulted. At `δ₀`
-   the sequence is constantly `0` while `E({0}) = 1`. So convergence alone —
-   the `hconv` hypothesis that `pvmIntegralOp` takes as an argument — is not
-   a correctness criterion; `∫ 𝟙_S dE = E(S)` is. The averaging measure has
-   to be the spectral measure itself.
+   `lebesgueAvgApprox_pointPVM_zero_indicator`,
+   `lebesgueAvgApprox_pointPVM_zero_indicator_tendsto`,
+   `pointPVM_zero_proj_singleton`). Weighting each cell by the Lebesgue mean
+   of `f` over it reads `0` for the indicator of ANY singleton at ANY PVM, as
+   an operator identity, because `volume {θ} = 0` kills every cell mean before
+   `E` is consulted. At `δ₀` on `𝟙_{0}` the readings are constantly `0` — a
+   convergent sequence, limit `0` — while `E({0}) = 1`. So
+   convergence-where-it-happens is not a correctness criterion: on this
+   instance the rule has exactly the convergence shape that the `hconv`
+   hypothesis of `pvmIntegralOp` asks for, and still misses
+   `∫ 𝟙_S dE = E(S)`. The averaging measure has to be the spectral measure
+   itself. NOT claimed: that the Lebesgue rule converges in general. It does
+   not — on the block symbol `𝟙_S`, `S = ⋃ᵢ [2^{-(2i+1)}, 2^{-2i})`, at `δ₀`
+   the level-`n` reading is `2ⁿ · vol(S ∩ [0, 2^{-n}))`, which alternates
+   `1/3, 2/3, 1/3, …` from level 1 — but that second kill is a remark here,
+   not a theorem of this file (`lebesgueAvgApprox_convergence_refuted` is a
+   named next unit). What is kernel-checked is the singleton blindness at
+   every level and the constant-`0` limit on `𝟙_{0}`.
 
 **Scope and honesty.** All three countermodels live on `H = ℂ`; every
 refutation is in HYPOTHESIS form (the alleged convergence is a premise, the
 conclusion is `False`), exactly as `stepApprox_convergence_refuted`, so no
-axiom is consumed and `assert_pure_kernel` pins each one. Nothing here
-constructs the surviving rule. The surviving rule — the cell average against
-the SPECTRAL measure, i.e. the conditional expectation `𝔼[f | 𝒟ₙ]` on the
-dyadic filtration — is built at the scalar grade in `DyadicFiltration.lean`
-(same session); its `H`-level operator, and the general-`θ` version of result
+axiom is consumed and `assert_pure_kernel` pins each one. `pvmIntegralOp` and
+its `hconv` hypothesis (PVMIntegration.lean) are not modified, redefined, or
+referenced by any statement in this file — PVMIntegration.lean is not
+imported, directly or transitively; this file only argues that supplying
+`hconv` is not by itself a correctness certificate. Nothing here constructs
+the surviving rule. The surviving rule — the cell average against the
+SPECTRAL measure, i.e. the conditional expectation `𝔼[f | 𝒟ₙ]` on the dyadic
+filtration — is the subject of the companion unit `DyadicFiltration.lean`
+(scalar grade; built this session in a sibling worktree and NOT present in
+this tree, so every cross-reference to it in this file is conditional on that
+unit landing); its `H`-level operator, and the general-`θ` version of result
 2 (which needs the floor-index bookkeeping of `stepApprox_diracPVM_third`),
 are the next units.
 
@@ -78,23 +93,23 @@ construction (Yang-Mills charter §1). No axiom introduced, no sorry.
 
 /- @dashboard
 id: dyadic_averaged_sampling
-label: One-point dyadic rules die at a Dirac (DyadicAveragedSampling)
+label: One-point dyadic rules die at a Dirac, Lebesgue averaging is blind to singletons (DyadicAveragedSampling)
 phase: 1
 difficulty: medium
 blocks:
 blockedBy:
-desc: Kernel-checked kill theorems for the candidate replacements of the refuted left-endpoint step approximation (road-001 U3a). The offset-α family (midpoint at α = 1 over 2, left endpoint at α = 0) has no limit at the Dirac PVM on 0 for every α > 0 (offsetApprox_convergence_refuted, midpointApprox_convergence_refuted); any rule reading one point per dyadic cell with an injective origin-cell sample sequence dies the same way (onePointApprox_convergence_refuted); and Lebesgue cell-averaging is blind to every singleton at every PVM (lebesgueAvgApprox_indicator_singleton), so at the Dirac it converges to 0 while E({0}) = 1. Hypothesis form, H = ℂ, no axiom consumed, every public declaration assert_pure_kernel.
-relevance: road-001 U3a is the open sampling-rule question left by the s900 refutation of weighted_stepFun_L2_convergence's consequence. W2 (s903) reframed the countermodel as an attack on reading one point per cell rather than on dyadic grids; this file proves that reframing and shows that convergence alone (the hconv argument of pvmIntegralOp) cannot certify a rule — only the identity of the integral of an indicator with the projection can. The averaging measure must be the spectral measure, which is the scalar-grade construction in DyadicFiltration.lean; its H-level operator is the next unit.
+desc: Kernel-checked kill theorems for the candidate replacements of the refuted left-endpoint step approximation (road-001 U3a). The offset-α family (midpoint at α = 1 over 2, left endpoint at α = 0) has no limit at the Dirac PVM on 0 for every α > 0 (offsetApprox_convergence_refuted, midpointApprox_convergence_refuted); any rule reading one point per dyadic cell with an injective origin-cell sample sequence dies the same way (onePointApprox_convergence_refuted); and Lebesgue cell-averaging is blind to every singleton at every PVM (lebesgueAvgApprox_indicator_singleton), so at the Dirac its readings on the indicator of {0} are constantly 0 - a convergent sequence (lebesgueAvgApprox_pointPVM_zero_indicator_tendsto) - while E({0}) = 1; its convergence in general is not claimed. Hypothesis form, H = ℂ, no axiom consumed, every public declaration assert_pure_kernel.
+relevance: road-001 U3a is the open sampling-rule question left by the s900 refutation of weighted_stepFun_L2_convergence's consequence. W2 (s903) reframed the countermodel as an attack on reading one point per cell rather than on dyadic grids; this file proves that reframing and shows that convergence alone (the hconv argument of pvmIntegralOp) cannot certify a rule — only the identity of the integral of an indicator with the projection can. The averaging measure must be the spectral measure; that construction is the companion unit DyadicFiltration.lean (scalar grade, built this session in a sibling worktree and not present in this tree), and its H-level operator is the unit after.
 diffRationale: Medium — the mechanism is the s900 single-surviving-cell argument at θ = 0, where the surviving index is n·2ⁿ and no floor computation is needed; the value is factoring it once (pointPVM_zero_cell_sum) so that three rules are refuted by one collapse, and noticing that the in-cell constraint α < 1 is not needed.
 links:
   - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.2 | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
-  - Rudin, Real and Complex Analysis, Ch. 6 | https://doi.org/10.1002/zamm.19870670419 | source
+  - Rudin, Real and Complex Analysis, Ch. 6 | https://books.google.com/books?vid=ISBN9780070542341 | source
   - Colbrook, Horning, Townsend 2020: Computing spectral measures of self-adjoint operators | https://arxiv.org/abs/2006.01766 | paper
 integrity: 100
 findings: 0
 contagion: 0
 auditDate: 2026-09-15
-ref: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean, PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean, JOURNAL/session-903.md
+ref: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean, JOURNAL/session-903.md
 ---
 # One-point dyadic sampling dies at a Dirac
 
@@ -102,9 +117,11 @@ The s900 countermodel killed left-endpoint dyadic sampling at a Dirac on `1 / 3`
 This file proves W2's reframing: the countermodel is about reading ONE POINT PER
 CELL, not about dyadic grids. The offset family (midpoint included) dies at a Dirac
 on `0` for every `α > 0`; an arbitrary one-point rule with an injective origin-cell
-sample sequence dies the same way; and Lebesgue cell-averaging converges to the
-wrong operator (blind to every singleton at every PVM). Hypothesis form, `H = ℂ`,
-sorry-free, no axiom declared or consumed.
+sample sequence dies the same way; and Lebesgue cell-averaging is blind to every
+singleton at every PVM, so at the Dirac it reads `0` on `𝟙_{0}` at every level
+while `E({0}) = 1` — convergence-where-it-happens is not a correctness criterion
+(the Lebesgue rule's convergence in general is not claimed). Hypothesis form,
+`H = ℂ`, sorry-free, no axiom declared or consumed.
 -/
 
 /- NARRATIVE
@@ -125,21 +142,24 @@ through a single collapse lemma: at a Dirac at the origin, the level-n sum reads
 exactly the coefficient of the one cell that owns the origin.
 
 The second result is a warning about what "convergence" certifies. Averaging the
-symbol over each cell against Lebesgue measure does converge at the Dirac - but to
-zero, while the spectral projection onto the origin is the identity. Lebesgue measure
-does not see points, so any rule that averages against it is blind to atoms of the
-spectral measure. The lesson for the integration primitive is that a convergence
-hypothesis alone is not a correctness criterion; the rule must reproduce the
-projection on indicators. The rule that does - the cell average against the spectral
-measure itself, a conditional expectation on the dyadic filtration - is constructed at
-the scalar grade in the companion DyadicFiltration module, and its operator-level
-form is the next unit of the road.
+symbol over each cell against Lebesgue measure reads zero on the indicator of the
+origin at every level - a sequence that converges, to zero - while the spectral
+projection onto the origin is the identity. Lebesgue measure does not see points, so
+any rule that averages against it is blind to atoms of the spectral measure. (Whether
+the Lebesgue rule converges on other symbols is not claimed here; it does not in
+general, but that second failure is a remark, not a theorem of this file.) The lesson
+for the integration primitive is that a convergence hypothesis alone is not a
+correctness criterion; the rule must reproduce the projection on indicators. The rule
+that does - the cell average against the spectral measure itself, a conditional
+expectation on the dyadic filtration - is the subject of the companion
+DyadicFiltration unit (scalar grade, built this session in a sibling worktree and not
+present in this tree), and its operator-level form is the next unit of the road.
 -/
 
 /- PLAIN
-Imagine checking whether a wall has any nails by poking one spot per tile: whatever spot you choose - the corner, the middle, a fixed fraction along - a single nail placed where you never poke, on a wall painted so that every other tile you WOULD poke is marked, makes your readings flip between "marked" and "clear" forever and never settle. Sanding each tile smooth and reading the average paint colour does settle, but it settles on "no nail" while the nail is right there, because sanding never feels a single point. The **only** honest check is to weigh each tile with the same scale that knows where the nails are.
+Imagine checking whether a wall has any nails by poking one spot per tile: whatever spot you choose - the corner, the middle, a fixed fraction along - a single nail placed where you never poke, on a wall painted so that every other tile you WOULD poke is marked, makes your readings flip between "marked" and "clear" forever and never settle. Sanding each tile smooth and reading the average paint colour reads "no nail" at every scale, steadily, while the nail is right there, because sanding never feels a single point. The **only** honest check is to weigh each tile with the same scale that knows where the nails are.
 confidence: 85
-breaks: the "nail" is a Dirac spectral measure on ℂ and the "readings" are operator values applied to the vector 1; the alternation is between levels of a dyadic filtration, and "weighing with the scale that knows the nails" means averaging against the spectral measure rather than Lebesgue measure - a conditional expectation, not a physical weighing.
+breaks: the "nail" is a Dirac spectral measure on ℂ and the "readings" are operator values applied to the vector 1; the alternation is between levels of a dyadic filtration, and "weighing with the scale that knows the nails" means averaging against the spectral measure rather than Lebesgue measure - a conditional expectation, not a physical weighing. The sanded reading is only shown to be steadily wrong on the single-nail wall; whether it settles on other walls is not part of this file's claim.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="8" y1="40" x2="72" y2="40" stroke="var(--text3)"/>
   <line x1="8" y1="36" x2="8" y2="44" stroke="var(--text2)"/>
@@ -161,11 +181,11 @@ breaks: the "nail" is a Dirac spectral measure on ℂ and the "readings" are ope
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press (1980)
   url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
-  doi: 10.1016/C2013-0-10345-9
+  doi: 10.1016/B978-0-12-585001-8.X5001-6
   "Theorem VII.2: the functional calculus and spectral measure; the integral is against the spectral measure, whose atoms Lebesgue averages cannot see"
 
 TEXTBOOK: Rudin, Real and Complex Analysis, 3rd ed., McGraw-Hill (1987)
-  url: https://www.mheducation.com/highered/product/real-complex-analysis-rudin/M9780070542341.html
+  url: https://books.google.com/books?vid=ISBN9780070542341
   "Chapter 6: Radon-Nikodym; a measure with atoms is singular to Lebesgue measure on those atoms"
 
 PAPER: Colbrook, Horning, Townsend, Computing spectral measures of self-adjoint operators, SIAM Review 63 (2021)
@@ -292,7 +312,7 @@ other cell misses `0`: for `j < n · 2ⁿ` its right endpoint is `≤ 0`, for
 `j > n · 2ⁿ` its left endpoint is `≥ 1 / 2ⁿ > 0`. Requires `1 ≤ n` so that
 the origin cell is in range (`n · 2ⁿ < 2n · 2ⁿ`).
 
-This is the s800 single-surviving-cell argument of `stepApprox_diracPVM_third`
+This is the s900 single-surviving-cell argument of `stepApprox_diracPVM_third`
 at `θ = 0`, where the surviving index is `n · 2ⁿ` and no floor computation is
 needed; every one-point rule in this file collapses through it. -/
 theorem pointPVM_zero_cell_sum (c : ℕ → ℂ) (n : ℕ) (hn : 1 ≤ n) :
@@ -618,13 +638,20 @@ theorem offset_sample_injective {α : ℝ} (hα : 0 < α) :
   have := mul_left_cancel₀ hα.ne' hab
   exact (pow_right_injective₀ (by norm_num : (0 : ℝ) < 2) (by norm_num : (2 : ℝ) ≠ 1) this).symm
 
-/-! ### Result 3: Lebesgue cell-averaging converges to the wrong operator -/
+/-! ### Result 3: Lebesgue cell-averaging is blind to singletons -/
 
 /-- **The Lebesgue cell-average rule.** Each level-`n` cell `[val, val + 1 / 2ⁿ)`
 is weighted by the Lebesgue mean `2ⁿ · ∫_{cell} f` of `f` over it, rather than
-by one sampled value. This is the rule W2 predicted would escape the
-one-point countermodel — and it does escape it, but by converging to the
-wrong operator (`lebesgueAvgApprox_indicator_singleton`). -/
+by one sampled value. This is the Lebesgue-measure reading of the phrase
+"cell average"; W2's actual prediction (s903) concerned the cell average
+against the SPECTRAL measure, i.e. the conditional expectation `𝔼[f | 𝒟ₙ]`,
+which is not this rule. The Lebesgue reading escapes the one-point
+countermodel (the countable-set indicators of results 1–2 are Lebesgue-null,
+so every cell mean is `0`) but is blind to every singleton at every PVM
+(`lebesgueAvgApprox_indicator_singleton`), so at `δ₀` it reads `0` on
+`𝟙_{0}` while `E({0}) = 1`. Its convergence in general is not claimed — and
+fails on the block symbol of the header remark, which is not kernel-checked
+here. -/
 def lebesgueAvgApprox (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (n : ℕ) : H →L[ℂ] H :=
   let N := 2 ^ n
   Finset.sum (Finset.range (2 * n * N)) (fun k =>
@@ -656,12 +683,14 @@ theorem lebesgueAvgApprox_indicator_singleton (E : ProjectionValuedMeasure H) (�
 
 /-- **Lebesgue averaging reads `0` for the indicator of `{0}` at `δ₀`, at every
 level** — while `pointPVM_zero_proj_singleton` says the spectral projection
-onto `{0}` is `1`. The sequence converges (constantly `0`), so the rule
-satisfies the convergence hypothesis (`hconv`) that `pvmIntegralOp` takes as
-an argument, and yet `∫ 𝟙_{0} dE ≠ E({0})`. Convergence alone is not a
-correctness criterion; reproducing the projection on indicators is. The
-averaging measure must be the spectral measure itself — the scalar-grade
-construction of `DyadicFiltration.lean`. -/
+onto `{0}` is `1`. The readings are constantly `0`, hence convergent
+(`lebesgueAvgApprox_pointPVM_zero_indicator_tendsto`): on this instance the
+rule has exactly the convergence shape that the `hconv` hypothesis of
+`pvmIntegralOp` (PVMIntegration.lean, stated there for `stepApprox`) asks
+for, and yet `∫ 𝟙_{0} dE ≠ E({0})`. Convergence alone is not a correctness
+criterion; reproducing the projection on indicators is. The averaging measure
+must be the spectral measure itself — the companion `DyadicFiltration.lean`
+unit (scalar grade; not present in this tree). -/
 theorem lebesgueAvgApprox_pointPVM_zero_indicator (n : ℕ) :
     (lebesgueAvgApprox (pointPVM 0) (({0} : Set ℝ).indicator (fun _ => (1 : ℂ))) n) 1 = 0 := by
   rw [lebesgueAvgApprox_indicator_singleton]
@@ -669,6 +698,20 @@ theorem lebesgueAvgApprox_pointPVM_zero_indicator (n : ℕ) :
 
 example : (lebesgueAvgApprox (pointPVM 0) (({0} : Set ℝ).indicator (fun _ => (1 : ℂ))) 3) 1 = 0 :=
   lebesgueAvgApprox_pointPVM_zero_indicator 3
+
+/-- The one instance of "converges" this file relies on, as a declaration: at
+`δ₀` on `𝟙_{0}` the Lebesgue-average readings tend to `0` — the wrong limit,
+since `pointPVM_zero_proj_singleton` says `E({0}) 1 = 1`. -/
+theorem lebesgueAvgApprox_pointPVM_zero_indicator_tendsto :
+    Filter.Tendsto
+      (fun n => (lebesgueAvgApprox (pointPVM 0)
+        (({0} : Set ℝ).indicator (fun _ => (1 : ℂ))) n) 1)
+      Filter.atTop (nhds 0) := by
+  have hconst : (fun n => (lebesgueAvgApprox (pointPVM 0)
+      (({0} : Set ℝ).indicator (fun _ => (1 : ℂ))) n) 1) = fun _ : ℕ => (0 : ℂ) :=
+    funext lebesgueAvgApprox_pointPVM_zero_indicator
+  rw [hconst]
+  exact tendsto_const_nhds
 
 /-- The wrong-operator gap, stated as one inequality: at level `n` the
 Lebesgue-average rule and the spectral projection disagree on the indicator
@@ -713,6 +756,7 @@ assert_no_sorry PhysProof.ProjectionValuedMeasure.onePointApprox_convergence_ref
 assert_no_sorry PhysProof.ProjectionValuedMeasure.offset_sample_injective
 assert_no_sorry PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_indicator_singleton
 assert_no_sorry PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_pointPVM_zero_indicator
+assert_no_sorry PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_pointPVM_zero_indicator_tendsto
 assert_no_sorry PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_ne_proj_singleton
 
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.pointPVM
@@ -743,4 +787,5 @@ assert_pure_kernel PhysProof.ProjectionValuedMeasure.offset_sample_injective
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_indicator_singleton
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_pointPVM_zero_indicator
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_pointPVM_zero_indicator_tendsto
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.lebesgueAvgApprox_ne_proj_singleton
