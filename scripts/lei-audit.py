@@ -30,7 +30,7 @@ normalization maps are declared v1 guesses (lei_lib.NORMALIZERS) and stay
 Usage:
     python3 scripts/lei-audit.py                  # all surfaces → .lei-audit.json + report
     python3 scripts/lei-audit.py --surface lean   # one surface
-    python3 scripts/lei-audit.py --summary        # one line per surface (make lei)
+    python3 scripts/lei-audit.py --summary        # one line per surface + journal insider density (make lei)
     python3 scripts/lei-audit.py --self-test      # fixtures + negative control + mutations
     python3 scripts/lei-audit.py --shards --date 2026-08-29 [--sizes lean=80,...]
     python3 scripts/lei-audit.py --merge .lei-audit-shards/2026-08-29-*.json
@@ -649,7 +649,9 @@ def collect_journals(paths: Optional[List[Path]] = None) -> Dict:
             plg_conf = parsed.get("confidence")
         body = L.strip_markdown_code(text)
         ss = L.sentence_stats(body)
-        ins = L.insider_tokens(body)
+        # s905: the shared helper (strip code, then count) — the same call
+        # `make lei` and the briefing's LEI capsule make, so the figures agree.
+        ins = L.journal_insider_tokens(text)
         placeholders = sum(len(re.findall(pat, text, re.I)) for pat in jq.PLACEHOLDER_PATTERNS)
         n_sections = max(1, len(sections))
         leg = {
@@ -933,6 +935,34 @@ def summary_lines(doc: Dict) -> List[str]:
         fr = res["frame"]
         lines.append("  lei/%-6s %s · judged %s/%s" % (s, " · ".join(parts), fr["judged"], fr["population"]))
     return lines
+
+
+def density_lines(current_session: Optional[int] = None) -> List[str]:
+    """`make lei` prints the journal insider-density figure (s905,
+    prop-2026-09-11-002). pexp-889-01 hypothesised that visibility alone
+    would lower it and measured "regressed" at s903 — the number had never
+    been printed anywhere a session reads. One line for the last completed
+    journal, one for the corpus baseline, both from
+    lei_lib.journal_density_figures (the prose collector's computation).
+    Honest-empty (`— none`) when an input is missing; never a made-up number."""
+    fig = L.journal_density_figures(ROOT, OUT_JSON, current_session)
+    last, base = fig.get("last"), fig.get("baseline")
+    out: List[str] = []
+    if last:
+        out.append("  lei/prose insider density · last completed journal %s (s%d): %.2f tokens / 1000 prose words"
+                   " (%d tok / %d words; lower is more legible)"
+                   % (last["path"], last["session"], last["per_1000"], last["total"], last["words"]))
+    else:
+        out.append("  lei/prose insider density · last completed journal: — none (no completed JOURNAL/session-*.md)")
+    if base and base.get("source") == "lei-audit-json":
+        out.append("  lei/prose insider density · corpus baseline: %.2f (%s journals, .lei-audit.json audit %s s%s)"
+                   % (base["per_1000"], base.get("n_journals"), base.get("audit_date"), base.get("audit_session")))
+    elif base:
+        out.append("  lei/prose insider density · corpus baseline: %.2f (%s journals, computed live — no .lei-audit.json)"
+                   % (base["per_1000"], base.get("n_journals")))
+    else:
+        out.append("  lei/prose insider density · corpus baseline: — none")
+    return out
 
 
 # ═════════════════════════════════════════════════════════════════════════
@@ -1403,6 +1433,8 @@ def main(argv: List[str]) -> int:
     if a.summary:
         if not OUT_JSON.is_file():
             print("  lei: no .lei-audit.json yet — run `python3 scripts/lei-audit.py`")
+            for ln in density_lines(_session()):   # live-computed fallback
+                print(ln)
             return 0
         d = json.loads(_read(OUT_JSON))
         print("  lei (%s, %s, self-test %s):" % (d.get("audit_date"), d.get("rubric_version"), d["instrument"].get("self_test")))
@@ -1412,6 +1444,8 @@ def main(argv: List[str]) -> int:
         if cal.get("anchors"):
             print("  lei calibration: anchors held %s / missed %s · excluded raters %s" % (
                 cal.get("held"), cal.get("missed"), cal.get("excluded_raters")))
+        for ln in density_lines(_session()):
+            print(ln)
         return 0
     if a.shards:
         if not OUT_JSON.is_file():
@@ -1447,6 +1481,8 @@ def main(argv: List[str]) -> int:
     if not a.no_write:
         write_outputs(d)
     for ln in summary_lines(d):
+        print(ln)
+    for ln in density_lines(_session()):
         print(ln)
     for s_ in surfaces:
         print("  sha1 %-8s %s" % (s_, d["surfaces"][s_]["stats"]["surface_sha1"]))

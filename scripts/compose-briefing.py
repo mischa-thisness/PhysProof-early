@@ -15,8 +15,9 @@ Outputs:
   - .session-briefing.prev.md is preserved from the previous run for diffing
 
 Ordering:
-  [BRIEF] Header → meta → diff-since-last → reset-countdown capsule → heartbeat pointer →
-          strategic carry-forward → today's plays → top-target strategy card
+  [BRIEF] Header → meta → budget + LEI capsules → diff-since-last → heartbeat pointer →
+          strategic carry-forward → today's plays → top-target strategy card →
+          roads → re-derivation unit (one record per session) → effort audit
   [AWARENESS] Build → sorry/honest-kind stats → integrity → in-house build-queue inventory
   [INVESTIGATIVE] Priority → triage → sketches → axiom-per-target → empirical alignment
                   → cross-session digest → cheat detectors
@@ -653,6 +654,49 @@ def s_budget() -> str:
     return run_helper("budget-capsule.py")
 
 
+def s_lei_capsule() -> str:
+    """LEI capsule (s905, prop-2026-09-11-002): one line, the last completed
+    journal's insider density (insider tokens per 1000 prose words) against
+    the corpus baseline. pexp-889-01 hypothesised that seeing this number
+    would lower it and measured "regressed" at s903 — the number had never
+    been rendered anywhere a session reads. Same computation as `make lei`
+    and the prose collector (`lei_lib.journal_density_figures`): the baseline
+    is read from `.lei-audit.json` and computed live only when the report is
+    absent. Honest-empty (`— none`) when there is nothing to measure."""
+    try:
+        import importlib
+        _here = str(Path(__file__).resolve().parent)
+        if _here not in sys.path:
+            sys.path.insert(0, _here)
+        lei_lib = importlib.import_module("lei_lib")
+        try:
+            sid: Optional[int] = int(SESSION_ID)
+        except ValueError:
+            sid = None
+        fig = lei_lib.journal_density_figures(PROJECT_DIR, PROJECT_DIR / ".lei-audit.json", sid)
+    except Exception as exc:
+        return f"— none (lei_lib unavailable: {exc})"
+    last, base = fig.get("last"), fig.get("baseline")
+    if not last:
+        return "— none (no completed `JOURNAL/session-*.md` to measure)"
+    parts = [
+        f"last completed journal `{last['path']}` (s{last['session']}): "
+        f"**{last['per_1000']:.2f}** insider tokens / 1000 prose words "
+        f"({last['total']} tok / {last['words']} words)"
+    ]
+    if base:
+        if base.get("source") == "lei-audit-json":
+            src_note = f".lei-audit.json audit {base.get('audit_date')} s{base.get('audit_session')}"
+        else:
+            src_note = "computed live — no .lei-audit.json"
+        parts.append(f"corpus baseline **{base['per_1000']:.2f}** ({base.get('n_journals')} journals, {src_note})")
+        parts.append(f"Δ {last['per_1000'] - base['per_1000']:+.2f} vs baseline")
+    else:
+        parts.append("corpus baseline — none")
+    parts.append("lower is more legible · the figure pexp-889-01 assumed was visible; `make lei` prints it too")
+    return " · ".join(parts)
+
+
 def s_regime() -> str:
     """Regime & scope (PROOF / HOUSEKEEPING / LAND) capsule for the BRIEF tier.
 
@@ -1127,16 +1171,83 @@ def s_top_targets() -> str:
     return section_or_generate("targets", ("next-target.py", "--top", "9")) or "_(no ready targets surfaced)_"
 
 
+def _blocker_reverify_report() -> Optional[dict]:
+    """Parsed `.blocker-reverify-report.json` (written at session start by
+    scripts/blocker-reverify-trigger.py), or None when absent/unreadable. The
+    one data source behind both the REFERENCE-tier gate list and the
+    BRIEF-tier re-derivation unit (s905, prop-2026-09-11-001)."""
+    try:
+        return json.loads((PROJECT_DIR / ".blocker-reverify-report.json").read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def _sorry_location(name: str) -> Tuple[str, Optional[int]]:
+    """(file, line) for a sorry from `.sorry-db` — records store the name
+    with its keyword (`theorem foo`), so match on the last token too."""
+    db = get_sorry_db() or {}
+    for rec in db.get("sorrys", []) or []:
+        n = (rec.get("name") or "").strip()
+        if n == name or n.split()[-1:] == [name]:
+            return rec.get("file") or "", rec.get("line")
+    return "", None
+
+
+def s_rederivation_unit() -> str:
+    """Re-derivation unit (s905, prop-2026-09-11-001). Exactly ONE unverified
+    blocker record per session — index = session number mod the sorted list
+    — with its file:line and the two-command verify recipe the road tool
+    uses, so re-derivation is a unit with a landing (a fresh attempt-log
+    entry) rather than a banner. Replaces the full gate list in the BRIEF
+    tier: pexp-887-01 measured that list for 15 sessions (s888–s903) and
+    found zero blocker-record corrections — its own falsifier. The full list
+    still renders in the REFERENCE tier (`s_blocker_reverify`)."""
+    rep = _blocker_reverify_report()
+    if rep is None:
+        return "— none (no `.blocker-reverify-report.json` — run `python3 scripts/blocker-reverify-trigger.py`)"
+    records = [u for u in (rep.get("unverified") or []) if u.get("sorry")]
+    names = sorted({u["sorry"] for u in records})
+    thr = rep.get("age_threshold", 20)
+    if not names:
+        return (f"✓ none — every open blocker record is fresher than {thr} sessions; "
+                "nothing to re-derive this session")
+    try:
+        sid = int(SESSION_ID)
+    except ValueError:
+        sid = 0
+    idx = sid % len(names)
+    name = names[idx]
+    rec = next((u for u in records if u["sorry"] == name), {})
+    f, ln = _sorry_location(name)
+    loc = f"`{f}:{ln}`" if f and ln else "_(location not in .sorry-db)_"
+    age = rec.get("age_sessions")
+    last = rec.get("newest_entry_session")
+    return (
+        f"**`{name}`** — {loc} · newest attempt entry s{last} "
+        f"({age if age is not None else '?'} sessions ago) · unit {idx + 1}/{len(names)} "
+        "(rotates by session number; full list in REFERENCE § Blocker re-derivation gate). "
+        f"Verify, two commands: (1) `python3 scripts/attempt-log.py {name} --show` — what the record "
+        f"claims blocks it; (2) read the declaration at that line and `#print axioms {name}` "
+        f"(or `make obligations TARGET={name}`) — is the blocker still what the source says? "
+        f"Landing: `python3 scripts/attempt-log.py {name} --session {SESSION_ID} "
+        "--strategy verification:rederivation --result <fail|partial|success> --reason '…'` — "
+        "the record's newest entry becomes this session and it leaves the unverified list; a "
+        "blocker that changed is a record correction, the outcome pexp-887-01 counted zero of."
+    )
+
+
 def s_blocker_reverify() -> str:
     """Re-derivation gate (s887, process-reform R4): open-sorry blocker records
     that are UNVERIFIED — older than the age threshold, or naming things an
     approved proposal touched. A stale blocker record is an inherited claim,
     not a measurement; the s796→s799 precedent (a 116-session-stale record
-    concealed a closable 32-attempt wall) is why this renders BEFORE the
-    effort audit: re-derive from source before scheduling against a record."""
-    try:
-        rep = json.loads((PROJECT_DIR / ".blocker-reverify-report.json").read_text())
-    except Exception:
+    concealed a closable 32-attempt wall) is why it was first rendered
+    BEFORE the effort audit. Demoted BRIEF → REFERENCE in s905
+    (prop-2026-09-11-001): pexp-887-01 measured zero record corrections in
+    15 sessions of BRIEF-tier rendering. The BRIEF tier now carries one
+    scheduled unit per session instead (`s_rederivation_unit`)."""
+    rep = _blocker_reverify_report()
+    if rep is None:
         return "_(no .blocker-reverify-report.json — run scripts/blocker-reverify-trigger.py)_"
     unverified = rep.get("unverified", []) or []
     pairs = rep.get("pairs", []) or []
@@ -2485,6 +2596,10 @@ def compose() -> str:
     # them populated.
     brief_blocks.append(("Briefing meta", s_meta()))
     brief_blocks.append(("Budget capsule", s_budget()))
+    # LEI capsule (s905, prop-2026-09-11-002): last completed journal's insider
+    # density vs the corpus baseline — the number pexp-889-01 assumed was
+    # visible and never was. Same computation as `make lei`.
+    brief_blocks.append(("LEI capsule", s_lei_capsule()))
     # Regime capsule (session 308): tells Claude whether to treat this session
     # as PROOF / HOUSEKEEPING / LAND *before* reading the tactical detail.
     # Reuses regime_md captured above (computed before the objective).
@@ -2516,7 +2631,10 @@ def compose() -> str:
     brief_blocks.append(("Per-target strategy cards", s_strategy_cards()))
     brief_blocks.append(("Top proof targets (ranked by impact)", s_top_targets()))
     brief_blocks.append(("Roads (construction-shaped work — salvage units)", s_roads()))
-    brief_blocks.append(("Blocker re-derivation gate (UNVERIFIED records — re-derive before attempting)", s_blocker_reverify()))
+    # s905 (prop-2026-09-11-001): the full UNVERIFIED gate list rendered here
+    # for 15 sessions with zero record corrections (pexp-887-01, flat). It now
+    # lives in the REFERENCE tier; this slot names ONE record to re-derive.
+    brief_blocks.append(("Re-derivation unit (this session)", s_rederivation_unit()))
     brief_blocks.append(("Effort audit — under-invested targets", s_effort_audit()))
     # Confidence frontier (session 439): bottom-N files by 8-axis confidence
     # rating + dominant dragging axis + named intervention. Surfaces the
@@ -2586,6 +2704,10 @@ def compose() -> str:
     # ── REFERENCE layer (lazy-loaded by default) ───────────────────────────
     emit("briefing", target_id, "tier: REFERENCE (koans · docs · intelligence · history · git · index)")
     reference_blocks: List[Tuple[str, str]] = []
+    # Demoted BRIEF → REFERENCE in s905 (prop-2026-09-11-001): the full list of
+    # UNVERIFIED blocker records + proposal-touched pairs. The BRIEF tier's
+    # "Re-derivation unit" names one of these per session instead.
+    reference_blocks.append(("Blocker re-derivation gate (UNVERIFIED records — re-derive before attempting)", s_blocker_reverify()))
     # Demoted from the main briefing in session 576 (WS-4): reference/forensic
     # detail that doesn't drive target selection, parked in the lazy tier.
     reference_blocks.append(("Papers coverage (3 surfaces: literature · modal · render)", s_papers_coverage()))
@@ -2686,7 +2808,7 @@ def compose() -> str:
         src = prev_src if prev_src.exists() else prev_path
         prev_fps = dict(re.findall(r"^## (.+?)\s+<!-- fp:([0-9a-f]+) -->", src.read_text(
             encoding="utf-8", errors="replace"), re.M)) if src.exists() else {}
-        NOISE = {"Δ since last briefing", "Briefing meta", "Budget capsule"}
+        NOISE = {"Δ since last briefing", "Briefing meta", "Budget capsule", "LEI capsule"}
         changed = [t for t, fp in current_fps.items()
                    if t not in NOISE and t in prev_fps and prev_fps[t] != fp]
         if not prev_fps:

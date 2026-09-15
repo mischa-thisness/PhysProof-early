@@ -1533,9 +1533,9 @@
       "level": 2,
       "title": "Demote the R4 blocker re-derivation gate out of BRIEF tier \u2014 its own falsifier fired (pexp-887-01: 0 corrections in 15 sessions)",
       "rationale": "Measured s903 (pexp-887-01, recorded): the UNVERIFIED section rendered in every briefing from s888 to s903 and the five records it lists (self_verification_chain, haagKastler_is_lcqft_on_minkowski_unconditional, Wightman_massGap_implies_OS_massGap, latticeGapSurvivesContinuumLimit_unconditional, uv_stability) are byte-identical in .sorry-db between the s887 close commit and HEAD; the three record changes in the window (horizontalLift_unique s896/s901, horizontalLift_exists_unconditional s901) cite the ranked-#1 decline count and the Effort Protocol gate, never the re-derivation list. The experiment's own text says: 'if after 15 sessions the unverified list has produced zero blocker-record corrections/reclassifications, the gate is decoration \u2014 demote it.' Proposed shape: move the section from BRIEF to REFERENCE tier in compose-briefing.py and replace it with a scheduled re-derivation UNIT (one named record per N sessions, road-style, with a verify command), so re-derivation becomes work with a landing rather than a banner. Minor composer change (level 2); redesign of the tiering itself would be level 3 and is not proposed.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "approved",
+      "resolved_at": "2026-09-15T23:04:02Z",
+      "resolution_note": "executed s905 under the s837 blanket L2 authorization; compose-briefing.py: full UNVERIFIED gate list moved BRIEF -> REFERENCE, BRIEF slot now 'Re-derivation unit (this session)' naming one record (session mod sorted count) with file:line + attempt-log/#print-axioms verify recipe + attempt-log landing; manifest + BRIEFING-SYSTEM.md resynced"
     },
     {
       "id": "prop-2026-09-11-002",
@@ -1545,9 +1545,9 @@
       "level": 2,
       "title": "Wire the LEI insider-density figure into compose-briefing.py and 'make lei' \u2014 pexp-889-01's visibility hypothesis was never exercised",
       "rationale": "Measured s903 (pexp-889-01, recorded): journal insider density went 7.72 -> 7.80 cumulative and 10.47 in-window vs 10.64 before \u2014 never lower \u2014 and the mechanism is that the report-only LEI summary the s889 change relied on was never wired into compose-briefing.py, and 'make lei' does not print the density figure, so no session ever saw the number the experiment assumed would change behaviour by visibility. Proposed: (1) print the per-journal insider density in 'make lei' output; (2) add a one-line LEI capsule to the briefing's BRIEF tier (last journal's density vs the corpus baseline); (3) re-log the experiment with a fresh baseline once the number is actually visible for 3 sessions. Level 2 (a minor briefing-section addition, detector wiring); the density operationalisation itself is unchanged.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "approved",
+      "resolved_at": "2026-09-15T23:04:02Z",
+      "resolution_note": "executed s905 under the s837 blanket L2 authorization; make lei prints last-completed-journal insider density + corpus baseline (lei_lib.journal_density_figures, shared with the prose collector); briefing BRIEF tier gained a one-line 'LEI capsule' after Budget capsule; pexp-905-01 logged (metric lei_reader_prose_insider_density, baseline 9.85 = pooled s890..s904, horizon 3)"
     },
     {
       "id": "prop-2026-09-12-001",
