@@ -7,9 +7,9 @@ blocks:
 blockedBy: verification_asymmetry, bf_it_from_bit, bf_gap_correctness, bf_interpreter
 witness_level: intended
 domain: metamathematics
-desc: The decidable half of the verification asymmetry stated DIRECTLY on PhysProof's fuel-bounded Brainfuck interpreter, so that it_from_bit is literally an instance of it rather than an analogue. (i) BFFuelBoundedAgree S fuel p p' — two BF programs agree on every input in a finite set S within a fuel budget — is a finite conjunction of Option (List UInt8) equalities and its Decidable instance is inferred; it is reflexive, symmetric, transitive and antitone in S. (ii) The specification gap in miniature, with its one exception named: at fuel 0 every pair of NONEMPTY programs agrees vacuously (bfFuelBoundedAgree_zero_of_ne_nil), because bfRun p s 0 = none for p ≠ [] — but the empty program halts at fuel 0 with output [] (bfRunOnInput_nil_zero). (iii) A halted run is stable under more fuel: bfRun p s k = some t → bfRun p s (k + n) = some t (bfRun_add_of_eq_some, induction on fuel), with corollaries for bfRunOnInput and for agreement of halted runs (bfFuelBoundedAgree_of_le). (iv) BFFuelBoundedMeets S enc fuel p oracle — a program meets a specification, written on the physics side and reached through an encoder — is decidable for the same reason; two programs meeting one oracle agree on the encoded set. (v) THE INSTANCE: with gapOracle spec := some [if hasGap spec then 1 else 0], the 102-instruction gap detector meets gapOracle on every finite set of spectra at every fuel above each member's bound (gapDetector_meets_gapOracle, from gapDetectorUnary_correct); meeting gapOracle is exactly the it_from_bit equivalence for any program (it_from_bit_of_meets); and it_from_bit itself is recovered statement-for-statement through the layer (it_from_bit_via_meets). (vi) The decidable half made literal — gapDetector_meets_gapOracle_three_spectra closes by pure-kernel decide on three spectra at fuel 1400 in about 70 ms of kernel time. (vii) The limit: agreement on every finite set at every budget is extensional equality of bfRunOnInput (bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree). Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded, no native_decide.
+desc: The decidable half of the verification asymmetry stated DIRECTLY on PhysProof's fuel-bounded Brainfuck interpreter, so that it_from_bit is literally an instance of it rather than an analogue. (i) BFFuelBoundedAgree S fuel p p' — two BF programs agree on every input in a finite set S within a fuel budget — is a finite conjunction of Option (List UInt8) equalities and its Decidable instance is inferred; it is reflexive, symmetric, transitive and antitone in S. (ii) The specification gap in miniature, with its one exception named: at fuel 0 every pair of NONEMPTY programs agrees vacuously (bfFuelBoundedAgree_zero_of_ne_nil), because bfRun p s 0 = none for p ≠ [] — but the empty program halts at fuel 0 with output [] (bfRunOnInput_nil_zero). (iii) A halted run is stable under more fuel: bfRun p s k = some t → bfRun p s (k + n) = some t (bfRun_add_of_eq_some, induction on fuel), with corollaries for bfRunOnInput and for agreement of halted runs (bfFuelBoundedAgree_of_le). (iv) BFFuelBoundedMeets S enc fuel p oracle — a program meets a specification, written on the physics side and reached through an encoder — is decidable for the same reason; two programs meeting one oracle agree on the encoded set. (v) THE INSTANCE: with gapOracle spec := some [if hasGap spec then 1 else 0], the 102-instruction gap detector meets gapOracle on every finite set of spectra at every fuel above each member's bound (gapDetector_meets_gapOracle, from gapDetectorUnary_correct); meeting gapOracle is exactly the it_from_bit equivalence for any program (it_from_bit_of_meets); and it_from_bit itself is recovered statement-for-statement through the layer (it_from_bit_via_meets). (vi) The decidable half made literal — gapDetector_meets_gapOracle_three_spectra closes by pure-kernel decide on three spectra at fuel 1400 in about 70 ms of kernel time. (vii) The limit: agreement on every finite set at every budget is extensional equality of bfRunOnInput (bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree). (viii) THE BITMAP INSTANCE (s905): the equivalence is encoder-general (it_from_bit_of_meets', pure kernel, from which the unary form is re-derived), and the 32-byte bitmap detector meets gapOracle on every finite set of spectra whose levels are below 256 at every fuel of at least 40000 (gapDetectorBitmap_meets_gapOracle, from gapDetectorBitmap_correct, with it_from_bit_bitmap_on_finset and it_from_bit_via_meets_bitmap as the twins of the unary chain and a kernel-executed instance on [0, 2] in about a second) — but those three theorems are COMPILER-TRUSTED, inheriting 23 native_decide sites through gapDetectorBitmap_correct, so they carry assert_no_sorry only, while the encoder-general theorem, the unary instance and the bitmap fuel-monotonicity twin are pure kernel. Zero sorrys; no axiom declared and no native_decide in this file; every theorem except the three that go through gapDetectorBitmap_correct is assert_pure_kernel-guarded.
 relevance: VerificationAsymmetry (s902) proved the needle/haystack asymmetry for Mathlib's partial-recursive codes and said, in its narrative, that it_from_bit lives in the finite decidable regime "by analogy" — the Brainfuck interpreter was never the object of FuelBoundedAgree. TegmarkIPAM's bridge C25 (a_self_exported_algorithm_exists) rests on that analogy. This module removes it: the agreement predicate is stated on bfRunOnInput itself, the gap detector is shown to meet a specification written on FiniteSpectrum through the unary encoder, and it_from_bit is re-derived as the singleton instance. Because bfRun is structural recursion on fuel, the kernel executes the interpreter under decide — the path Mathlib's well-founded evaln cannot take — so the "decidable half" is not just decidable in principle but kernel-checked in practice, with the wall-time measured and recorded.
-diffRationale: Medium by the carry-forward's own estimate; in the event every statement closed on its first probe. The one named risk — fuel monotonicity of a halted run — is a two-case induction on fuel generalising program and state, because bfRun is structural on fuel and bfRun p s 0 = some t forces p = []. The it_from_bit instance is an eta-expansion of gapDetectorUnary_correct once the specification predicate is generalised over an encoder, which is what lets the oracle live on spectra (where hasGap is defined) while the program runs on bytes — no decode-of-unary lemma is needed. Zero sorrys, zero axioms.
+diffRationale: Medium by the carry-forward's own estimate; in the event every statement closed on its first probe. The one named risk — fuel monotonicity of a halted run — is a two-case induction on fuel generalising program and state, because bfRun is structural on fuel and bfRun p s 0 = some t forces p = []. The it_from_bit instance is an eta-expansion of gapDetectorUnary_correct once the specification predicate is generalised over an encoder, which is what lets the oracle live on spectra (where hasGap is defined) while the program runs on bytes — no decode-of-unary lemma is needed. Zero sorrys, zero axioms. The s905 bitmap instance is the same eta-expansion on gapDetectorBitmap_correct with the e < 256 side condition carried on the members of the Finset; its trust grade is that theorem's (23 native_decide sites), not this file's, and the guards say so.
 ref: Tegmark, IPAM 2026 lecture (YouTube nRrt7AczYV4) 37:03–38:36 and 42:14–43:15; Tegmark & Omohundro, arXiv:2309.01933 (2023); Dalrymple et al., arXiv:2405.06624 (2024); Wheeler, Information, Physics, Quantum (1990); Winskel, The Formal Semantics of Programming Languages (1993) ch. 4; PhysProof docs/AXIOM-LEDGER.md §3 (s787)
 url: https://physproof.thisness.us/extractable-fraction
 links:
@@ -92,6 +92,25 @@ bound and the detector halts after a few hundred steps. The same fact is proved 
 second time from the theorem, with the fuel hypothesis discharged by decide, so the
 executed run and the proved bound are seen to agree.
 
+THE BITMAP INSTANCE, AND ITS TRUST GRADE (`it_from_bit_of_meets'`,
+`gapDetectorBitmap_meets_gapOracle`, `it_from_bit_bitmap_on_finset`,
+`it_from_bit_via_meets_bitmap`, `gapDetectorBitmap_meets_gapOracle_of_le`; session 905).
+The proof of it_from_bit_of_meets never used anything about encodeUnary, so the
+equivalence is now stated for any encoder and the unary theorem is re-derived from it.
+The 32-byte bitmap detector then meets gapOracle through encodeBitmap on every finite
+set of spectra whose levels are all below 256, at every fuel of at least 40000 — that is
+gapDetectorBitmap_correct member by member, with the side condition carried on the
+members of the Finset rather than folded into the encoder. The trust grade differs, and
+is stated rather than smoothed over: #print axioms on gapDetectorBitmap_correct lists 23
+native_decide axioms beyond the standard three (2 in GapCorrectnessComputation, 4 in
+GapCorrectnessStructureNative, 17 in GapCorrectnessStructureScanChecks; the measurements
+behind their retention are in docs/AXIOM-LEDGER.md §3), so the three theorems that go
+through it are compiler-trusted and carry assert_no_sorry only, while the encoder-general
+theorem and the fuel-monotonicity twin — which name the bitmap program but never its
+correctness proof — are pure kernel like the unary instance. The kernel-executed
+instance on [0, 2] at fuel 40000 closes by decide +kernel in about a second: fuel is an
+upper bound, and the bitmap program halts after a few thousand steps.
+
 THE LIMIT (`bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree`). Agreement on every finite
 set at every budget is extensional equality of bfRunOnInput — the Brainfuck form of
 eval_eq_of_forall_fuelBoundedAgree. The undecidable predicate is the limit of the
@@ -101,10 +120,12 @@ does not claim one.
 Honest scope. (1) Nothing here encodes Brainfuck into Nat.Partrec.Code; the two
 FuelBoundedAgree predicates are siblings, not one predicate. (2) The oracle is on
 FiniteSpectrum, not on byte-lists; a program that meets gapOracle through encodeUnary
-is certified on encoded inputs only, and this module says nothing about its behaviour
-on byte-lists that are not encodings. (3) The fuel-0 exception is real and is stated,
-not smoothed over. (4) Nothing is claimed about the extractable fraction, intelligence,
-or the truth of Tegmark's conjecture; the module makes one bridge theorem literal.
+or encodeBitmap is certified on encoded inputs only, and this module says nothing about
+its behaviour on byte-lists that are not encodings. (3) The fuel-0 exception is real and
+is stated, not smoothed over. (4) Nothing is claimed about the extractable fraction,
+intelligence, or the truth of Tegmark's conjecture; the module makes one bridge theorem
+literal. (5) The bitmap instance is compiler-trusted through gapDetectorBitmap_correct and
+is guarded as such; nothing here converts those native_decide sites to kernel decide.
 -/
 
 /- PLAIN
@@ -195,11 +216,18 @@ Brainfuck into partial-recursive codes.
 | `it_from_bit_via_meets` | `PhysProof.it_from_bit`, recovered through the layer |
 | `gapDetector_meets_gapOracle_three_spectra` | the decidable half, executed by the kernel |
 | `bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree` | agreement at every finite budget is extensional equality |
+| `it_from_bit_of_meets'` | the same equivalence for any encoder (pure kernel; the unary form is its instance) |
+| `gapDetectorBitmap_meets_gapOracle` | the bitmap detector meets `gapOracle` on spectra below `256` — compiler-trusted |
+| `it_from_bit_via_meets_bitmap` | the bitmap sibling of `it_from_bit`, through the layer — compiler-trusted |
+| `gapDetectorBitmap_meets_gapOracle_of_le` | fuel monotonicity for the bitmap instance (pure kernel) |
 
 ## What is not claimed
 
-No Rice theorem for Brainfuck. No statement about the gap detector on
-byte-lists that are not unary encodings. Nothing about the extractable
+No Rice theorem for Brainfuck. No statement about either gap detector on
+byte-lists that are not unary or bitmap encodings. The bitmap instance is
+compiler-trusted (23 `native_decide` sites through `gapDetectorBitmap_correct`,
+session 905's `#print axioms`); this module does not convert them, and the
+guards below record the split. Nothing about the extractable
 fraction or Tegmark's conjecture; the module makes the C25 bridge in
 `Foundations/Metatheory/TegmarkIPAM.lean` (`a_self_exported_algorithm_exists`)
 literal, where it was an analogy between two different fuels.
@@ -416,20 +444,39 @@ theorem gapDetector_meets_gapOracle (T : Finset FiniteSpectrum) (fuel : ℕ)
     BFFuelBoundedMeets T encodeUnary fuel gapDetectorUnaryAST gapOracle :=
   fun spec hs => gapDetectorUnary_correct spec fuel (hfuel spec hs)
 
+/-- **Meeting the gap oracle is the `it_from_bit` equivalence — for any program
+    and any encoder.** If a program `p` meets `gapOracle` on `T` through an
+    arbitrary encoder `enc`, then for every spectrum in `T` the physical property
+    (some `Δ` with `FiniteSpectrumHasGap spec Δ`) holds iff `p` outputs `[1]` on
+    `enc spec`. `hasGap_iff_finiteSpectrumHasGap` turns the oracle's Boolean into
+    the propositional gap; the program and the encoder are otherwise arbitrary.
+    Session 903's unary proof never used anything about `encodeUnary`, which is
+    why this generalisation is free: `it_from_bit_of_meets` is its instance at
+    `enc = encodeUnary`, and `it_from_bit_bitmap_on_finset` below is its instance
+    at `enc = encodeBitmap`. Pure kernel. -/
+theorem it_from_bit_of_meets' {T : Finset FiniteSpectrum} {enc : FiniteSpectrum → List UInt8}
+    {fuel : ℕ} {p : List BFInstruction}
+    (h : BFFuelBoundedMeets T enc fuel p gapOracle) :
+    ∀ spec ∈ T, (∃ Δ : Nat, FiniteSpectrumHasGap spec Δ) ↔
+      bfRunOnInput p (enc spec) fuel = some [1] := by
+  intro spec hs
+  rw [← hasGap_iff_finiteSpectrumHasGap, h spec hs]
+  unfold gapOracle
+  cases hasGap spec <;> simp
+
 /-- **Meeting the gap oracle is the `it_from_bit` equivalence — for any program.**
     If a program `p` meets `gapOracle` on `T` through the unary encoder, then for
     every spectrum in `T` the physical property (some `Δ` with
     `FiniteSpectrumHasGap spec Δ`) holds iff `p` outputs `[1]` on the encoding.
     `hasGap_iff_finiteSpectrumHasGap` turns the oracle's Boolean into the
-    propositional gap; the program is otherwise arbitrary. -/
+    propositional gap; the program is otherwise arbitrary. Since session 905 the
+    proof is the `enc = encodeUnary` instance of `it_from_bit_of_meets'`; the
+    statement is unchanged. -/
 theorem it_from_bit_of_meets {T : Finset FiniteSpectrum} {fuel : ℕ} {p : List BFInstruction}
     (h : BFFuelBoundedMeets T encodeUnary fuel p gapOracle) :
     ∀ spec ∈ T, (∃ Δ : Nat, FiniteSpectrumHasGap spec Δ) ↔
-      bfRunOnInput p (encodeUnary spec) fuel = some [1] := by
-  intro spec hs
-  rw [← hasGap_iff_finiteSpectrumHasGap, h spec hs]
-  unfold gapOracle
-  cases hasGap spec <;> simp
+      bfRunOnInput p (encodeUnary spec) fuel = some [1] :=
+  it_from_bit_of_meets' h
 
 /-- `it_from_bit` on a finite set of spectra: the composition of
     `gapDetector_meets_gapOracle` and `it_from_bit_of_meets`. -/
@@ -459,6 +506,66 @@ theorem it_from_bit_via_meets (spec : FiniteSpectrum) (fuel : Nat)
 theorem gapDetector_meets_gapOracle_of_le (T : Finset FiniteSpectrum) {fuel fuel' : ℕ}
     (h : BFFuelBoundedMeets T encodeUnary fuel gapDetectorUnaryAST gapOracle)
     (hk : fuel ≤ fuel') : BFFuelBoundedMeets T encodeUnary fuel' gapDetectorUnaryAST gapOracle :=
+  bfFuelBoundedMeets_of_le h (fun spec _ => gapOracle_isSome spec) hk
+
+/-! ## The bitmap instance, and its trust grade -/
+
+/-- **The bitmap gap detector meets the gap oracle** on every finite set `T` of
+    spectra whose levels are all below `256`, at every fuel of at least `40000`.
+    This is `gapDetectorBitmap_correct` (`Foundations/ItFromBit/GapCorrectness.lean`),
+    member by member; the `e < 256` side condition is carried as a hypothesis on
+    the members of `T` — the set of spectra is restricted, the encoder is not
+    changed. The bitmap twin of `gapDetector_meets_gapOracle`.
+
+    **Trust grade — compiler-trusted, unlike the unary instance.** `#print axioms
+    PhysProof.gapDetectorBitmap_correct` (session 905) lists, beyond the standard
+    three, 23 `native_decide` axioms: 2 in `GapCorrectnessComputation`
+    (`bitmap_correct_zero_tail`, `bitmap_correct_nonzero_tail`), 4 in
+    `GapCorrectnessStructureNative` and 17 in `GapCorrectnessStructureScanChecks`
+    (`docs/AXIOM-LEDGER.md` §3 records the measurements behind their retention).
+    This theorem inherits all 23, so it is guarded by `assert_no_sorry` only; an
+    `assert_pure_kernel` on it would fail the build. The unary instance is pure
+    kernel. Deliberate, disclosed here, accepted: compiler-trusted-by-design. -/
+theorem gapDetectorBitmap_meets_gapOracle (T : Finset FiniteSpectrum)
+    (hbound : ∀ spec ∈ T, ∀ e ∈ spec, e < 256) (fuel : ℕ) (hfuel : 40000 ≤ fuel) :
+    BFFuelBoundedMeets T encodeBitmap fuel gapDetectorBitmapAST gapOracle :=
+  fun spec hs => gapDetectorBitmap_correct spec (hbound spec hs) fuel hfuel
+
+/-- `it_from_bit` on a finite set of spectra, through the bitmap encoder: the
+    composition of `gapDetectorBitmap_meets_gapOracle` and the encoder-general
+    `it_from_bit_of_meets'`. The bitmap twin of `it_from_bit_on_finset`.
+    Inherits the 23 `native_decide` sites of `gapDetectorBitmap_correct`;
+    `assert_no_sorry` only — compiler-trusted-by-design. -/
+theorem it_from_bit_bitmap_on_finset (T : Finset FiniteSpectrum)
+    (hbound : ∀ spec ∈ T, ∀ e ∈ spec, e < 256) (fuel : ℕ) (hfuel : 40000 ≤ fuel) :
+    ∀ spec ∈ T, (∃ Δ : Nat, FiniteSpectrumHasGap spec Δ) ↔
+      bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel = some [1] :=
+  it_from_bit_of_meets' (gapDetectorBitmap_meets_gapOracle T hbound fuel hfuel)
+
+/-- **The bitmap sibling of `it_from_bit`, through the agreement layer.**
+    `ItFromBit.lean` states `it_from_bit` for the unary detector only, so this is
+    not a re-derivation of an existing statement but its bitmap form, obtained
+    as the singleton instance `T = {spec}` of `it_from_bit_bitmap_on_finset`.
+    The bitmap twin of `it_from_bit_via_meets`. Inherits the 23 `native_decide`
+    sites of `gapDetectorBitmap_correct`; `assert_no_sorry` only —
+    compiler-trusted-by-design. -/
+theorem it_from_bit_via_meets_bitmap (spec : FiniteSpectrum) (hbound : ∀ e ∈ spec, e < 256)
+    (fuel : Nat) (hfuel : 40000 ≤ fuel) :
+    (∃ Δ : Nat, FiniteSpectrumHasGap spec Δ) ↔
+      bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel = some [1] :=
+  it_from_bit_bitmap_on_finset {spec}
+    (fun s hs => by rw [Finset.mem_singleton] at hs; subst hs; exact hbound)
+    fuel hfuel spec (Finset.mem_singleton_self spec)
+
+/-- A met bitmap gap specification propagates to every larger fuel by fuel
+    monotonicity alone. The bitmap twin of `gapDetector_meets_gapOracle_of_le` —
+    and, because it takes the met specification as a hypothesis and never
+    invokes `gapDetectorBitmap_correct`, it is pure kernel although it names the
+    bitmap program: the trust grade attaches to the correctness proof, not to
+    the program. -/
+theorem gapDetectorBitmap_meets_gapOracle_of_le (T : Finset FiniteSpectrum) {fuel fuel' : ℕ}
+    (h : BFFuelBoundedMeets T encodeBitmap fuel gapDetectorBitmapAST gapOracle)
+    (hk : fuel ≤ fuel') : BFFuelBoundedMeets T encodeBitmap fuel' gapDetectorBitmapAST gapOracle :=
   bfFuelBoundedMeets_of_le h (fun spec _ => gapOracle_isSome spec) hk
 
 /-! ## The decidable half, literally -/
@@ -501,6 +608,11 @@ theorem bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree (p p' : List BFInstruction
 #check (it_from_bit_of_meets)
 #check (it_from_bit_via_meets)
 #check (bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree)
+#check (it_from_bit_of_meets')
+#check (gapDetectorBitmap_meets_gapOracle)
+#check (it_from_bit_bitmap_on_finset)
+#check (it_from_bit_via_meets_bitmap)
+#check (gapDetectorBitmap_meets_gapOracle_of_le)
 
 /-- The gap detector is not the empty program. -/
 private theorem gapDetectorUnaryAST_ne_nil : gapDetectorUnaryAST ≠ [] := by decide
@@ -567,6 +679,35 @@ example : ¬ ∃ Δ : Nat, FiniteSpectrumHasGap [0, 1, 2] Δ := by
   rw [it_from_bit_via_meets [0, 1, 2] 1275 (by decide)]
   decide +kernel
 
+/-- **The bitmap instance, executed by the kernel.** The bitmap detector meets
+    the gap oracle on `[0, 2]` at fuel `40000` by `decide +kernel`, in about a
+    second of elaboration (session 905: 0.94 s user for the scratch file, import
+    load included; 4.4 s wall) — fuel is an upper bound, and the bitmap program
+    halts after a few thousand steps. No `native_decide` here: the kernel runs
+    the bitmap program itself. Only the general theorems that go through
+    `gapDetectorBitmap_correct` are compiler-trusted. -/
+example : BFFuelBoundedMeets ({[0, 2]} : Finset FiniteSpectrum)
+    encodeBitmap 40000 gapDetectorBitmapAST gapOracle := by decide +kernel
+
+/-- The same fact from `gapDetectorBitmap_meets_gapOracle`, with the `e < 256`
+    side condition discharged by `decide`: the executed run and the proved
+    (compiler-trusted) bound agree. -/
+example : BFFuelBoundedMeets ({[0, 2]} : Finset FiniteSpectrum)
+    encodeBitmap 40000 gapDetectorBitmapAST gapOracle :=
+  gapDetectorBitmap_meets_gapOracle _ (by decide) 40000 le_rfl
+
+/-- Negative control: the empty program does not meet the gap oracle through
+    the bitmap encoder either. -/
+example : ¬ BFFuelBoundedMeets ({[0, 2]} : Finset FiniteSpectrum)
+    encodeBitmap 40000 [] gapOracle := by decide +kernel
+
+/-- And through the bitmap encoder, `[0, 1, 2]` has no gap: the bitmap program
+    outputs `[0]`. The rewrite is the theorem's, hence compiler-trusted; the run
+    itself is the kernel's. -/
+example : ¬ ∃ Δ : Nat, FiniteSpectrumHasGap [0, 1, 2] Δ := by
+  rw [it_from_bit_via_meets_bitmap [0, 1, 2] (by decide) 40000 le_rfl]
+  decide +kernel
+
 end PhysProof.Interpretability
 
 -- ============================================================
@@ -595,6 +736,11 @@ assert_no_sorry it_from_bit_via_meets
 assert_no_sorry gapDetector_meets_gapOracle_of_le
 assert_no_sorry gapDetector_meets_gapOracle_three_spectra
 assert_no_sorry bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree
+assert_no_sorry it_from_bit_of_meets'
+assert_no_sorry gapDetectorBitmap_meets_gapOracle
+assert_no_sorry it_from_bit_bitmap_on_finset
+assert_no_sorry it_from_bit_via_meets_bitmap
+assert_no_sorry gapDetectorBitmap_meets_gapOracle_of_le
 assert_pure_kernel bfFuelBoundedAgree_refl
 assert_pure_kernel bfFuelBoundedAgree_symm
 assert_pure_kernel bfFuelBoundedAgree_trans
@@ -618,5 +764,13 @@ assert_pure_kernel it_from_bit_via_meets
 assert_pure_kernel gapDetector_meets_gapOracle_of_le
 assert_pure_kernel gapDetector_meets_gapOracle_three_spectra
 assert_pure_kernel bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree
+assert_pure_kernel it_from_bit_of_meets'
+assert_pure_kernel gapDetectorBitmap_meets_gapOracle_of_le
+-- Deliberately NOT assert_pure_kernel-guarded (s905, compiler-trusted-by-design):
+-- gapDetectorBitmap_meets_gapOracle, it_from_bit_bitmap_on_finset and
+-- it_from_bit_via_meets_bitmap go through gapDetectorBitmap_correct, whose
+-- closure carries 23 native_decide axioms (verified by #print axioms, s905);
+-- an assert_pure_kernel on any of the three would fail the build. They are
+-- assert_no_sorry-guarded above. The unary instance stays pure kernel.
 end PhysProof.Interpretability
 -- ============================================================
