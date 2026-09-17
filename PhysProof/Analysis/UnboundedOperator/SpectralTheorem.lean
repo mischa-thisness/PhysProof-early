@@ -283,6 +283,38 @@ def SpectralMeasure.Represents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) : Prop :=
   PVMRepresents T hsa E.pvm
 
+/-- **The Borel-grade twin of `SpectralMeasure.Represents`** (road-001 U4c, s904):
+`PVMRepresentsBorel` of the carried PVM, wrapped at the `SpectralMeasure` level
+exactly as `SpectralMeasure.Represents` wraps `PVMRepresents`.
+
+This is the binder the six `StonesTheorem` sites migrate to. `Represents`
+carries both refuted PVM axioms in its **type** (the s901 finding: a
+Prop-valued definition mentioning `integralUnbounded` injects
+`weighted_stepFun_L2_convergence` and
+`integralBounded_indicatorBdd_tendsto_axiom` into every theorem that
+quantifies over it), while this twin is stated over `pvmUnbOperator` and is
+pure kernel — `assert_pure_kernel` below is the check.
+
+**Non-degeneracy, honestly stated.** The predicate unfolds definitionally to
+`PVMRepresentsBorel T E.pvm` (`representsBorel_iff`), whose model is
+`pvmRepresentsBorel_self`. A model at THIS level — a value of type
+`SpectralMeasure (pvmUnbOperator E idℂ _) hsa` — is not yet available: it
+needs self-adjointness of `pvmUnbOperator` (the open s902 item (a)) and a
+`PVMRepresentsC` tie for it. Named here rather than papered over. -/
+def SpectralMeasure.RepresentsBorel (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa) : Prop :=
+  PVMRepresentsBorel T E.pvm
+
+/-- The twin is exactly `PVMRepresentsBorel` of the carried PVM. -/
+theorem SpectralMeasure.representsBorel_iff (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) :
+    E.RepresentsBorel T hsa ↔ PVMRepresentsBorel T E.pvm := Iff.rfl
+
+assert_no_sorry SpectralMeasure.RepresentsBorel
+assert_no_sorry SpectralMeasure.representsBorel_iff
+assert_pure_kernel PhysProof.SpectralMeasure.RepresentsBorel
+assert_pure_kernel PhysProof.SpectralMeasure.representsBorel_iff
+
 /-- The inverse bounded transform map: `ψ(λ) = λ / √(1 + λ²)`.
 
 This maps ℝ → (-1, 1) and is the inverse of `φ(t) = t / √(1 - t²)`.
@@ -1929,6 +1961,19 @@ def borelFunctionalCalculus (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (f : ℝ → ℂ) (hf_meas : Measurable f) : UnboundedOperator H :=
   E.pvm.integralUnbounded f hf_meas
 
+/-- **The pure-kernel twin of `borelFunctionalCalculus`** (road-001 U4c, s904):
+the same packaging of `∫ f dE` as an `UnboundedOperator`, but backed by
+`pvmUnbOperator` (built from `pvmBorelOp`, `SpectralMeasure.lean`) instead of
+`integralUnbounded` (built from `integralBounded`, which carries both refuted
+PVM axioms into the TYPE of everything mentioning it). `functionalCalculus_polynomial`
+names `borelFunctionalCalculus` in its conclusion, so a predicate swap alone
+cannot clean it — the calculus in the statement has to move too. -/
+def pvmUnbFunctionalCalculus (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa) (f : ℝ → ℂ) (hf_meas : Measurable f) : UnboundedOperator H :=
+  E.pvm.pvmUnbOperator f hf_meas
+
+assert_pure_kernel PhysProof.pvmUnbFunctionalCalculus
+
 
 private def prodInd (f g : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
   fun t => if ‖f t‖ ≤ (n : ℝ) ∧ ‖g t‖ ≤ (n : ℝ) then 1 else 0
@@ -2150,6 +2195,35 @@ theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfA
 -- `#print axioms PhysProof.BoundedTransformLift.spectral_theoremB` in
 -- SpectralGeneralCaseAudit.lean.
 #print axioms functionalCalculus_polynomial
+
+/-- `functionalCalculus_polynomial` restated over the Borel-grade tie and the
+pure-kernel calculus (road-001 U4c, s904): for the identity symbol, the
+`pvmUnbOperator` calculus and `T` agree on their common domain via inner
+products. Same one-line proof — the second conjunct of the representing
+predicate, read at the Borel grade. The original stays: it is the one whose
+conclusion names `borelFunctionalCalculus`, and deleting it is U6's business. -/
+theorem functionalCalculus_polynomial_borel (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hE : E.RepresentsBorel T hsa) :
+    ∀ (x : H)
+      (hx_T : x ∈ T.domain)
+      (hx_FC : x ∈ (pvmUnbFunctionalCalculus T hsa E idℂ idℂ_measurable).domain)
+      (y : H),
+      @inner ℂ H _
+        ((pvmUnbFunctionalCalculus T hsa E idℂ idℂ_measurable).toFun ⟨x, hx_FC⟩) y =
+      @inner ℂ H _ (T.toFun ⟨x, hx_T⟩) y := by
+  intro x hx_T hx_FC y
+  exact (hE.2 x hx_T hx_FC y).symm
+
+assert_no_sorry functionalCalculus_polynomial_borel
+assert_not_axiom functionalCalculus_polynomial_borel uses
+  ProjectionValuedMeasure.weighted_stepFun_L2_convergence
+-- Positive control for the string-matching pin below (rot guard): the original
+-- carries the private axiom, so a rename of that axiom breaks the build here.
+assert_uses_axiom_matching functionalCalculus_polynomial uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching functionalCalculus_polynomial_borel uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_pure_kernel PhysProof.functionalCalculus_polynomial_borel
 
 end PhysProof
 

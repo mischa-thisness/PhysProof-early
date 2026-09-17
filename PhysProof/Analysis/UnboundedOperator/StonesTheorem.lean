@@ -2329,6 +2329,249 @@ assert_no_sorry spectralGenerator_extends_unconditional
 assert_no_sorry spectralGenerator_restriction_unconditional
 assert_no_sorry stones_theorem_forward_unconditional
 
+-- ============================================================
+-- road-001 U4c (s904): the six sites restated over the Borel-grade tie
+-- ============================================================
+
+/-! ### Why a second copy of each theorem exists (road-001 U4c, s904)
+
+The six theorems above quantify over `hE : E.Represents A hsa`, and that
+predicate's TYPE carries both kernel-refuted PVM axioms
+(`weighted_stepFun_L2_convergence`,
+`integralBounded_indicatorBdd_tendsto_axiom`): a Prop-valued definition that
+mentions `integralUnbounded` injects its closure into every theorem quantifying
+over it (the s901 finding). Their PROOFS consume `hE` only through `hE.1`, the
+domain equality, and even that value is unused — every other ingredient
+(`spectralUnitaryGroup`, `stone_quotient_tendsto`, `generator_isSymmetric`,
+`adjointDomain_antitone_of_extension`) measured pure kernel in s904. So the
+contamination is in the binder, and the repair is a predicate swap: the same
+statements over `SpectralMeasure.RepresentsBorel` (`SpectralTheorem.lean`),
+which is stated over `pvmUnbOperator` and is pure kernel.
+
+The originals stay untouched: they are terminal results with no code consumers
+by design (s902), and deleting them is U6's business, after the axioms are
+gone. Each `_borel` twin carries `assert_not_axiom` pins against BOTH refuted
+axioms (the s800 refute-in-hypothesis-form discipline — a migration without
+the pin is a claim, not a landing) and `assert_pure_kernel`. -/
+
+/-- `spectralGenerator_extends`, restated over the Borel-grade tie
+`SpectralMeasure.RepresentsBorel` (road-001 U4c, s904). Same conclusion,
+same non-`hE` hypotheses; the proof is the original one with the domain step
+read off `hE.1` at the Borel grade. As in the original (s749 honesty note),
+`hE` supplies only that domain step and `hG` is not consumed. -/
+theorem spectralGenerator_extends_borel (E : SpectralMeasure A hsa)
+    (hE : E.RepresentsBorel A hsa)
+    (G : StronglyContUnitaryGroup H)
+    (hG : ∀ t, G.U t = spectralUnitaryGroup E t)
+    (h_stone_quot_conv : ∀ (x : H) (hx : x ∈ A.domain),
+      ∃ (y : H), Filter.Tendsto
+        (fun (t : ℝ) => ((↑t : ℂ) * Complex.I)⁻¹ •
+          ((G.U t).toClm x - x))
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds y) ∧
+        y = A.toFun ⟨x, hx⟩) :
+    G.generator.IsExtensionOf A := by
+  intro p hp
+  obtain ⟨⟨x, hx⟩, hpx⟩ := hp
+  rw [← hpx]
+  -- Step 1: x ∈ D(∫ λ dE) at the Borel grade (from RepresentsBorel: D(A) = D(∫ λ dE))
+  have _hxE : x ∈ (E.pvm.pvmUnbOperator idℂ idℂ_measurable).domain := by
+    have h := hE.1
+    change x ∈ (E.pvm.pvmUnbOperator idℂ idℂ_measurable).domain
+    rw [show (x ∈ (E.pvm.pvmUnbOperator idℂ idℂ_measurable).domain) ↔
+      (x ∈ (↑(E.pvm.pvmUnbOperator idℂ idℂ_measurable).domain : Set H)) from Iff.rfl]
+    rw [← h]
+    exact hx
+  -- Step 2: the quotient-convergence hypothesis
+  obtain ⟨y, hy_conv, hy_eq⟩ := h_stone_quot_conv x hx
+  -- Step 3: x ∈ D(generator) and generator(x) = y = Ax
+  have hx_gen : x ∈ G.generator.domain := ⟨y, hy_conv⟩
+  have hgen_spec : Filter.Tendsto
+      (fun (t : ℝ) => ((↑t : ℂ) * Complex.I)⁻¹ •
+        ((G.U t).toClm x - x))
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds hx_gen.choose) :=
+    hx_gen.choose_spec
+  have h_unique : hx_gen.choose = y :=
+    tendsto_nhds_unique hgen_spec hy_conv
+  have h_gen_val : G.generator.toFun ⟨x, hx_gen⟩ = A.toFun ⟨x, hx⟩ := by
+    change hx_gen.choose = A.toFun ⟨x, hx⟩
+    rw [h_unique, hy_eq]
+  exact ⟨⟨x, hx_gen⟩, Prod.ext rfl h_gen_val⟩
+
+/-- `spectralGenerator_extends_unconditional` over the Borel-grade tie
+(road-001 U4c, s904): the generator of the spectral unitary group extends `A`,
+outright, with the quotient hypothesis discharged by
+`spectral_stone_quot_conv`. -/
+theorem spectralGenerator_extends_borel_unconditional (E : SpectralMeasure A hsa)
+    (hE : E.RepresentsBorel A hsa) (G : StronglyContUnitaryGroup H)
+    (hG : ∀ t, G.U t = spectralUnitaryGroup E t) :
+    G.generator.IsExtensionOf A :=
+  spectralGenerator_extends_borel E hE G hG (spectral_stone_quot_conv E G hG)
+
+/-- `spectralGenerator_restriction`, restated over the Borel-grade tie
+(road-001 U4c, s904). Same strategy: generator ⊆ generator* ⊆ A* = A, via
+`generator_isSymmetric`, `adjointDomain_antitone_of_extension` and
+self-adjointness of `A`; `hE` enters only through
+`spectralGenerator_extends_borel`. -/
+theorem spectralGenerator_restriction_borel (E : SpectralMeasure A hsa)
+    (hE : E.RepresentsBorel A hsa)
+    (G : StronglyContUnitaryGroup H)
+    (hG : ∀ t, G.U t = spectralUnitaryGroup E t)
+    (h_stone_quot_conv : ∀ (x : H) (hx : x ∈ A.domain),
+      ∃ (y : H), Filter.Tendsto
+        (fun (t : ℝ) => ((↑t : ℂ) * Complex.I)⁻¹ •
+          ((G.U t).toClm x - x))
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds y) ∧
+        y = A.toFun ⟨x, hx⟩) :
+    A.IsExtensionOf G.generator := by
+  have hA_sub_gen : G.generator.IsExtensionOf A :=
+    spectralGenerator_extends_borel E hE G hG h_stone_quot_conv
+  have hgen_sym : G.generator.IsSymmetric := StronglyContUnitaryGroup.generator_isSymmetric G
+  intro p hp
+  obtain ⟨⟨x, hx_gen⟩, hpx⟩ := hp
+  rw [← hpx]
+  have hx_in_gen_adj : (x : H) ∈ G.generator.adjointDomain := by
+    refine ⟨G.generator.toFun ⟨x, hx_gen⟩, fun u => ?_⟩
+    exact (hgen_sym ⟨x, hx_gen⟩ u).symm
+  have hx_in_A_adj : (x : H) ∈ A.adjointDomain :=
+    adjointDomain_antitone_of_extension hA_sub_gen hx_in_gen_adj
+  have hx_in_A : x ∈ A.domain := by
+    change x ∈ (A.domain : Set H)
+    rw [hsa.1]; exact hx_in_A_adj
+  have hval_eq : A.toFun ⟨x, hx_in_A⟩ = G.generator.toFun ⟨x, hx_gen⟩ := by
+    have hsa_val := hsa.2 ⟨x, hx_in_A⟩ hx_in_A_adj
+    rw [← hsa_val]
+    have h_choose_spec := (⟨x, hx_in_A_adj⟩ : A.adjointDomain).property.choose_spec
+    symm
+    apply A.domain_dense.eq_of_inner_left ℂ
+    intro v hv
+    have h1 := h_choose_spec ⟨v, hv⟩
+    have hv_gen : v ∈ G.generator.domain := by
+      have hmem : (v, A.toFun ⟨v, hv⟩) ∈ (G.generator.graph : Set (H × H)) :=
+        hA_sub_gen ⟨⟨v, hv⟩, rfl⟩
+      obtain ⟨⟨v', hv'⟩, hpair⟩ := hmem
+      have hveq : v' = v := congr_arg Prod.fst hpair
+      rw [← hveq]; exact hv'
+    have hgen_v_eq : G.generator.toFun ⟨v, hv_gen⟩ = A.toFun ⟨v, hv⟩ := by
+      have hmem : (v, A.toFun ⟨v, hv⟩) ∈ (G.generator.graph : Set (H × H)) :=
+        hA_sub_gen ⟨⟨v, hv⟩, rfl⟩
+      obtain ⟨⟨v', hv'⟩, hpair⟩ := hmem
+      have hveq : v' = v := congr_arg Prod.fst hpair
+      have hval : G.generator.toFun ⟨v', hv'⟩ = A.toFun ⟨v, hv⟩ :=
+        congr_arg Prod.snd hpair
+      subst hveq
+      exact hval
+    have h2 : @inner ℂ H _ (G.generator.toFun ⟨x, hx_gen⟩) (v : H) =
+        @inner ℂ H _ (x : H) (A.toFun ⟨v, hv⟩) := by
+      rw [← hgen_v_eq]
+      exact hgen_sym ⟨x, hx_gen⟩ ⟨v, hv_gen⟩
+    exact h2.trans h1
+  exact ⟨⟨x, hx_in_A⟩, Prod.ext rfl hval_eq⟩
+
+/-- `spectralGenerator_restriction_unconditional` over the Borel-grade tie
+(road-001 U4c, s904). With `spectralGenerator_extends_borel_unconditional`
+this gives `A = generator(U)` for the spectral group, both inclusions
+genuine and both axiom-free. -/
+theorem spectralGenerator_restriction_borel_unconditional
+    (E : SpectralMeasure A hsa) (hE : E.RepresentsBorel A hsa)
+    (G : StronglyContUnitaryGroup H)
+    (hG : ∀ t, G.U t = spectralUnitaryGroup E t) :
+    A.IsExtensionOf G.generator :=
+  spectralGenerator_restriction_borel E hE G hG (spectral_stone_quot_conv E G hG)
+
+/-- **Stone's theorem (forward direction), over the Borel-grade tie**
+(road-001 U4c, s904): the statement of `stones_theorem_forward` with
+`hE : E.RepresentsBorel A hsa` in place of `hE : E.Represents A hsa`. The
+group is the same `spectralUnitaryGroup E` (pure kernel); only the binder
+changed. -/
+theorem stones_theorem_forward_borel (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
+    (E : SpectralMeasure A hsa) (hE : E.RepresentsBorel A hsa)
+    (h_stone_quot_conv : ∀ (G : StronglyContUnitaryGroup H),
+      (∀ t, G.U t = spectralUnitaryGroup E t) →
+      ∀ (x : H) (hx : x ∈ A.domain),
+        ∃ (y : H), Filter.Tendsto
+          (fun (t : ℝ) => ((↑t : ℂ) * Complex.I)⁻¹ •
+            ((G.U t).toClm x - x))
+          (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds y) ∧
+          y = A.toFun ⟨x, hx⟩) :
+    ∃ (G : StronglyContUnitaryGroup H),
+      G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator := by
+  set G : StronglyContUnitaryGroup H := {
+    U := spectralUnitaryGroup E
+    map_zero := spectralUnitaryGroup_map_zero E
+    map_add := spectralUnitaryGroup_map_add E
+    strong_continuity := spectralUnitaryGroup_strong_continuity E
+  }
+  have hG : ∀ t, G.U t = spectralUnitaryGroup E t := fun _ => rfl
+  exact ⟨G,
+    spectralGenerator_extends_borel E hE G hG (h_stone_quot_conv G hG),
+    spectralGenerator_restriction_borel E hE G hG (h_stone_quot_conv G hG)⟩
+
+/-- **Stone's theorem, forward direction, Borel-grade and unconditional**
+(road-001 U4c, s904): every self-adjoint operator with a Borel-grade-represented
+spectral measure generates a strongly continuous unitary group whose generator
+is exactly `A`. This is `stones_theorem_forward_unconditional` with the
+contaminated binder replaced; its axiom closure is the kernel set. -/
+theorem stones_theorem_forward_borel_unconditional (A : UnboundedOperator H)
+    (hsa : A.IsSelfAdjoint) (E : SpectralMeasure A hsa)
+    (hE : E.RepresentsBorel A hsa) :
+    ∃ (G : StronglyContUnitaryGroup H),
+      G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator :=
+  stones_theorem_forward_borel A hsa E hE fun G hG =>
+    spectral_stone_quot_conv E G hG
+
+#check @spectralGenerator_extends_borel
+#check @spectralGenerator_restriction_borel
+#check @stones_theorem_forward_borel
+#check @stones_theorem_forward_borel_unconditional
+
+-- Guards: the s904 Borel-grade layer is sorry-free at birth.
+assert_no_sorry spectralGenerator_extends_borel
+assert_no_sorry spectralGenerator_extends_borel_unconditional
+assert_no_sorry spectralGenerator_restriction_borel
+assert_no_sorry spectralGenerator_restriction_borel_unconditional
+assert_no_sorry stones_theorem_forward_borel
+assert_no_sorry stones_theorem_forward_borel_unconditional
+
+-- Pins against the FIRST refuted axiom (public: ident form).
+assert_not_axiom spectralGenerator_extends_borel uses
+  ProjectionValuedMeasure.weighted_stepFun_L2_convergence
+assert_not_axiom spectralGenerator_extends_borel_unconditional uses
+  ProjectionValuedMeasure.weighted_stepFun_L2_convergence
+assert_not_axiom spectralGenerator_restriction_borel uses
+  ProjectionValuedMeasure.weighted_stepFun_L2_convergence
+assert_not_axiom spectralGenerator_restriction_borel_unconditional uses
+  ProjectionValuedMeasure.weighted_stepFun_L2_convergence
+assert_not_axiom stones_theorem_forward_borel uses
+  ProjectionValuedMeasure.weighted_stepFun_L2_convergence
+assert_not_axiom stones_theorem_forward_borel_unconditional uses
+  ProjectionValuedMeasure.weighted_stepFun_L2_convergence
+
+-- Pins against the SECOND refuted axiom (private in PVMIntegration: string form),
+-- with the mandatory positive control on a declaration known to carry it, so a
+-- rename of the axiom breaks the build here instead of vacuating the pins.
+assert_uses_axiom_matching spectralGenerator_extends uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching spectralGenerator_extends_borel uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching spectralGenerator_extends_borel_unconditional uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching spectralGenerator_restriction_borel uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching spectralGenerator_restriction_borel_unconditional uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching stones_theorem_forward_borel uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+assert_not_axiom_matching stones_theorem_forward_borel_unconditional uses
+  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+
+-- The whole layer is pure kernel (propext, Classical.choice, Quot.sound only).
+assert_pure_kernel PhysProof.spectralGenerator_extends_borel
+assert_pure_kernel PhysProof.spectralGenerator_extends_borel_unconditional
+assert_pure_kernel PhysProof.spectralGenerator_restriction_borel
+assert_pure_kernel PhysProof.spectralGenerator_restriction_borel_unconditional
+assert_pure_kernel PhysProof.stones_theorem_forward_borel
+assert_pure_kernel PhysProof.stones_theorem_forward_borel_unconditional
+
 /-- **Range(A + iI) = H for the generator of a unitary group.**
 
 For any z ∈ H, the vector w = -i ∫₀^∞ e^{-s} U(s)z ds lies in D(A)
