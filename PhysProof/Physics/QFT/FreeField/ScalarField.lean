@@ -903,14 +903,143 @@ private axiom freeScalarField_fieldMap_map_add_axiom (m : ℝ) (hm : 0 < m)
       ⟨segalFieldFn m hm f x.val, Submodule.mem_top⟩ +
       ⟨segalFieldFn m hm f y.val, Submodule.mem_top⟩
 
-/-- **Mathlib debt axiom:** scalar-multiplication linearity of the Segal field
-    operator. Same blocker as `freeScalarField_fieldMap_map_add_axiom`. -/
-private axiom freeScalarField_fieldMap_map_smul_axiom (m : ℝ) (hm : 0 < m)
+/-- `Memℓp` at exponent 2 is invariant under a nonzero scalar (s904). The
+    forward direction is Mathlib's `Memℓp.const_smul`; the converse rescales
+    by `c⁻¹`. This is the whole reason the scalar-multiplication linearity of
+    the Segal field holds on the FULL Fock space while additivity does not:
+    the `dite (Memℓp …)` guard inside `BoseFockSpace.creation` /
+    `annihilation` is a *homogeneous* condition (a scalar cannot move a
+    component family into or out of ℓ²) but not an *additive* one. -/
+private lemma memℓp_two_smul_iff {E : ℕ → Type*} [∀ i, NormedAddCommGroup (E i)]
+    [∀ i, NormedSpace ℂ (E i)] {g : ∀ i, E i} {c : ℂ} (hc : c ≠ 0) :
+    Memℓp (c • g) 2 ↔ Memℓp g 2 := by
+  refine ⟨fun h => ?_, fun h => h.const_smul c⟩
+  have := h.const_smul c⁻¹
+  rwa [smul_smul, inv_mul_cancel₀ hc, one_smul] at this
+
+/-- **Creation is homogeneous on the whole Fock space** (s904), not only on
+    finite-particle states. For `c = 0` both sides vanish by `creation_zero`;
+    for `c ≠ 0` the component family of `c • Ψ` is `c •` the component family
+    of `Ψ` (each `creationH` is a CLM), so the `Memℓp` branch condition is
+    invariant (`memℓp_two_smul_iff`) and both `dite`s take the same branch. -/
+private lemma creation_smul_full {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [CompleteSpace h] (g : h) (c : ℂ) (Ψ : BoseFockSpace h) :
+    BoseFockSpace.creation h g (c • Ψ) = c • BoseFockSpace.creation h g Ψ := by
+  by_cases hc : c = 0
+  · subst hc; rw [zero_smul, zero_smul, BoseFockSpace.creation_zero]
+  · have hcomp : (fun n : ℕ => match n with
+        | 0 => (0 : BosonNParticleSpace h 0)
+        | k + 1 => BoseFockSpace.creationH h g k ((c • Ψ).1 k)) =
+        c • ((fun n : ℕ => match n with
+        | 0 => (0 : BosonNParticleSpace h 0)
+        | k + 1 => BoseFockSpace.creationH h g k (Ψ.1 k)) :
+          (n : ℕ) → BosonNParticleSpace h n) := by
+      funext n
+      match n with
+      | 0 => change (0 : BosonNParticleSpace h 0) = c • (0 : BosonNParticleSpace h 0); rw [smul_zero]
+      | k + 1 =>
+        change BoseFockSpace.creationH h g k (c • Ψ.1 k) =
+          c • BoseFockSpace.creationH h g k (Ψ.1 k)
+        exact map_smul _ c _
+    have hiff : Memℓp (fun n : ℕ => match n with
+        | 0 => (0 : BosonNParticleSpace h 0)
+        | k + 1 => BoseFockSpace.creationH h g k ((c • Ψ).1 k)) 2 ↔
+        Memℓp (fun n : ℕ => match n with
+        | 0 => (0 : BosonNParticleSpace h 0)
+        | k + 1 => BoseFockSpace.creationH h g k (Ψ.1 k)) 2 := by
+      rw [hcomp]; exact memℓp_two_smul_iff hc
+    simp only [BoseFockSpace.creation]
+    split
+    · rename_i h1
+      split
+      · rename_i h2
+        apply Subtype.ext; funext n
+        exact congrFun hcomp n
+      · rename_i h2; exact absurd (hiff.mp h1) h2
+    · rename_i h1
+      split
+      · rename_i h2; exact absurd (hiff.mpr h2) h1
+      · rw [smul_zero]
+
+/-- **Annihilation is homogeneous on the whole Fock space** (s904). Same
+    mechanism as `creation_smul_full`, with `annihilation_zero` for `c = 0`. -/
+private lemma annihilation_smul_full {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [CompleteSpace h] (g : h) (c : ℂ) (Ψ : BoseFockSpace h) :
+    BoseFockSpace.annihilation h g (c • Ψ) = c • BoseFockSpace.annihilation h g Ψ := by
+  by_cases hc : c = 0
+  · subst hc; rw [zero_smul, zero_smul, BoseFockSpace.annihilation_zero]
+  · have hcomp : (fun n : ℕ => BoseFockSpace.annihilationH h g n ((c • Ψ).1 (n + 1))) =
+        c • (fun n : ℕ => BoseFockSpace.annihilationH h g n (Ψ.1 (n + 1))) := by
+      funext n
+      change BoseFockSpace.annihilationH h g n (c • Ψ.1 (n + 1)) =
+        c • BoseFockSpace.annihilationH h g n (Ψ.1 (n + 1))
+      exact map_smul _ c _
+    have hiff : Memℓp (fun n : ℕ => BoseFockSpace.annihilationH h g n ((c • Ψ).1 (n + 1))) 2 ↔
+        Memℓp (fun n : ℕ => BoseFockSpace.annihilationH h g n (Ψ.1 (n + 1))) 2 := by
+      rw [hcomp]; exact memℓp_two_smul_iff hc
+    simp only [BoseFockSpace.annihilation]
+    split
+    · rename_i h1
+      split
+      · rename_i h2
+        apply Subtype.ext; funext n
+        exact congrFun hcomp n
+      · rename_i h2; exact absurd (hiff.mp h1) h2
+    · rename_i h1
+      split
+      · rename_i h2; exact absurd (hiff.mpr h2) h1
+      · rw [smul_zero]
+
+/-- The Segal field is homogeneous on the whole Fock space (s904):
+    `φ(f)(c • Ψ) = c • φ(f) Ψ`. Composition of the two full-domain lemmas. -/
+private lemma segalFieldFn_smul (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) (c : ℂ)
+    (Ψ : ScalarFockSpace m hm) :
+    segalFieldFn m hm f (c • Ψ) = c • segalFieldFn m hm f Ψ := by
+  -- `ScalarFockSpace` is a `def` over `BoseFockSpace`, so the two `SMul`
+  -- instance paths differ syntactically; unify at default transparency
+  -- with `exact` rather than keyed `rw`.
+  unfold segalFieldFn
+  have h1 := annihilation_smul_full (h := OneParticleSpace m hm) (massShellRestriction m hm f) c Ψ
+  have h2 := creation_smul_full (h := OneParticleSpace m hm) (massShellRestriction m hm f) c Ψ
+  exact (congrArg₂ (· + ·) h1 h2).trans (smul_add c _ _).symm
+
+/-- **Scalar-multiplication linearity of the Segal field operator on the (top)
+    common domain — PROVED (s904).** Until session 904 this was a `private
+    axiom` whose docstring read "Same blocker as
+    `freeScalarField_fieldMap_map_add_axiom`". That was wrong in both
+    directions:
+
+    * this statement is TRUE on the top domain and is now a theorem —
+      `segalFieldFn_smul` + `Subtype.ext`; closure
+      `[propext, Classical.choice, Quot.sound, bosonGramPerm_cons_laplace]`
+      (the last is FockSpace's permanent inner-product-instance debt,
+      unavoidable in any statement about this Fock space), no `sorryAx`;
+    * its sibling `freeScalarField_fieldMap_map_add_axiom` is FALSE on the
+      top domain: kernel-refuted by `freeScalarField_fieldMap_map_add_yields_false`
+      (META/batch1-soundness-2026-09-08, probes S8-fieldmap-*; filed as
+      `prop-2026-09-09-002`, open, Level 3). Additivity fails because the
+      `dite (Memℓp …)` guard is homogeneous but not additive: an escaper
+      `Φ ∉ D(a†)` plus the vacuum lands off the summable class while each
+      summand's image does not.
+
+    The `_axiom` suffix is retained deliberately so that the constructor
+    site below, the census JSONs and `Axioms/MathLibDebt.lean`'s ledger
+    string keep resolving; the declaration is a `theorem`, and the guard
+    block at the end of the file asserts it sorry-free.
+    Reed-Simon Vol II §X.7. -/
+private theorem freeScalarField_fieldMap_map_smul_axiom (m : ℝ) (hm : 0 < m)
     (f : SchwartzSpace4) :
     ∀ (c : ℂ) (x : (⊤ : Submodule ℂ (ScalarFockSpace m hm))),
       (⟨segalFieldFn m hm f ((c • x).val), Submodule.mem_top⟩ :
         (⊤ : Submodule ℂ (ScalarFockSpace m hm))) =
-      (RingHom.id ℂ) c • ⟨segalFieldFn m hm f x.val, Submodule.mem_top⟩
+      (RingHom.id ℂ) c • ⟨segalFieldFn m hm f x.val, Submodule.mem_top⟩ := by
+  intro c x
+  apply Subtype.ext
+  change segalFieldFn m hm f (c • x.val) = c • segalFieldFn m hm f x.val
+  exact segalFieldFn_smul m hm f c x.val
+
+#check @freeScalarField_fieldMap_map_smul_axiom
+#print axioms freeScalarField_fieldMap_map_smul_axiom
 
 /-- **Mathlib debt axiom:** full Poincare covariance of the free scalar field
     (Streater-Wightman Axiom W6 for spin-0 fields). The `spinRep` is trivial (1)
@@ -1418,5 +1547,11 @@ assert_no_sorry massShellRestriction_nonzero
 assert_no_sorry freeScalarField_massGap
 assert_no_sorry freeScalarField_isWightman
 assert_no_sorry freeScalarField_twoPoint
+-- s904: the scalar-multiplication fieldMap axiom retired to a theorem
+-- (full-domain homogeneity of creation/annihilation); guard it.
+assert_no_sorry freeScalarField_fieldMap_map_smul_axiom
+assert_no_sorry segalFieldFn_smul
+assert_no_sorry creation_smul_full
+assert_no_sorry annihilation_smul_full
 end PhysProof
 -- ============================================================
