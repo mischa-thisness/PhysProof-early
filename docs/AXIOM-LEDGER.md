@@ -103,7 +103,7 @@ inherited by the two remaining `SpectralTheorem.lean` axioms):
 | `stones_theorem_bijection_nontrivial_axiom` | 43 | Layer 1 |
 | `KillingFormNegativeDefinite.placeholder` — **the tree's only L5** | 40 | Layer 6 |
 | `compact_simple_classification` | 40 | Layer 6 |
-| `adjointFieldMap_exists_axiom` | 30 | Layer 2 |
+| `adjointFieldMap_exists_axiom` — **deleted 2026-09-07 as kernel-refuted (prop-2026-09-04-001); repaired s904 as the structure field `adjoint_vector_exists`, so the 30 nodes now rest on a per-constructor obligation, not an axiom** | 30 (at s887) | Layer 2 |
 | `transferMatrix_spectral_square_root_exists` | 23 | Layer 12 |
 
 **Charter Layer 1 (spectral) + Layer 6 (Killing–Cartan) is the entire
