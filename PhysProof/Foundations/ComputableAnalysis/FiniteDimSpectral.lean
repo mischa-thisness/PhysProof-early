@@ -100,6 +100,9 @@ import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
+import Mathlib.LinearAlgebra.Matrix.Gershgorin
+import Mathlib.LinearAlgebra.Eigenspace.Matrix
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 
 namespace PhysProof
 
@@ -1127,7 +1130,13 @@ that something does.
 --   (~150-250 LOC; the template is in the refutation lemmas above).
 --   A compiler `#eval` smoke sweep supports the statement but does NOT
 --   establish it: `countEigsBelow` is monotone and runs `0 → n` on four
---   unreduced tridiagonal matrices and non-monotone on the countermodel. -/
+--   unreduced tridiagonal matrices and non-monotone on the countermodel.
+--   s904: (ii) and (iii) landed sorry-free in the decomposition section below
+--   (`spectrum_mem_gershgorin_bracket`, `bisectInterval_count_invariant`,
+--   `ComputableReal.toReal_eq_of_approx_near`), and
+--   `bisectLimit_is_eigenvalue_of_sturm` closes this statement from
+--   `IsSturmCount H.entries H.isHermitian.eigenvalues` alone. Only (i), the
+--   Sturm count for unreduced tridiagonal matrices, remains. -/
 theorem bisectLimit_is_eigenvalue {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
     (htri : IsUnreducedTridiagonal H.entries) (i : Fin n) :
     (H.computableEigenvalues hn i).toReal ∈
@@ -1148,7 +1157,11 @@ That is consistent with `htri` rather than in tension with it: an unreduced
 symmetric tridiagonal matrix has simple eigenvalues.
 
 -- NOTE: open. Same three prerequisites as `bisectLimit_is_eigenvalue`; this
---   statement is the stronger of the two and implies it. -/
+--   statement is the stronger of the two and implies it.
+--   s904: `bisectNth_converges_to_ith_of_sturm` closes this statement from
+--   `IsSturmCount H.entries H.isHermitian.eigenvalues` — the same canonical
+--   hypothesis as its sibling (`hcount` transfers it to the sorted
+--   enumeration, `isSturmCount_of_eigenvalues`); only brick (i) remains. -/
 theorem bisectNth_converges_to_ith {n : ℕ} (H : RatHermitian n)
     (hn : 0 < n) (htri : IsUnreducedTridiagonal H.entries) (i : Fin n)
     (eigenvalues_sorted : Fin n → ℝ)
@@ -1159,6 +1172,544 @@ theorem bisectNth_converges_to_ith {n : ℕ} (H : RatHermitian n)
           eigenvalues_sorted j)) = j.val + 1) :
     (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i := by
   sorry
+
+/-! ### The bisection decomposition (session 904)
+
+The NOTEs on the two restated theorems above name three prerequisites. This
+section lands two of them sorry-free — **(ii)** the Gershgorin bracket and
+**(iii)** the bisection invariant with its Archimedean limit — and reduces both
+theorems to the third, **(i)** the Sturm count, which is stated here as the
+hypothesis `IsSturmCount` and NOT proved (it is the ~600-900 LOC in-house brick).
+The reductions `bisectLimit_is_eigenvalue_of_sturm` and
+`bisectNth_converges_to_ith_of_sturm` are pure kernel; the two `sorry`s above
+are untouched and route through nothing here.
+
+Two things turned out simpler than the s903 pricing assumed.
+
+* The invariant `countEigsBelow lo_s ≤ i < countEigsBelow hi_s` is preserved by
+  `bisectInterval` with **no hypothesis on `countEigsBelow` at all**: the
+  `if` condition is exactly the new left half and its negation exactly the new
+  right half (`bisectInterval_count_invariant`). Monotonicity — which the
+  countermodel refutes in general and which `IsSturmCount` restores — is needed
+  only to seed the invariant at the Gershgorin endpoints.
+* `bisectLimit_is_eigenvalue` needs no sorted enumeration. Under `IsSturmCount`
+  the count strictly increases from `lo_s` to `hi_s`, so *some* eigenvalue lies
+  in every `[lo_s, hi_s)`; the limit is therefore within `3/(2(k+1))` of the
+  finite set of eigenvalues for every `k`, hence is one of them. Sorting enters
+  only for the indexed statement `bisectNth_converges_to_ith`.
+
+Both public reductions carry ONE hypothesis,
+`IsSturmCount H.entries H.isHermitian.eigenvalues`: the indexed theorem's own
+`hspec`/`hcount` transfer it to the sorted enumeration
+(`isSturmCount_of_eigenvalues`), because an injective enumeration of `n`
+spectrum points forces the spectrum to be simple and equal to `range e`. -/
+
+/-- The Gershgorin radius, cast to `ℝ`, is the off-diagonal row sum of norms that
+Mathlib's `eigenvalue_mem_ball` speaks about. -/
+theorem gershRadius_cast {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : Fin n) :
+    ((gershRadius A k : ℚ) : ℝ) =
+      ∑ j ∈ Finset.univ.erase k, ‖(A.map (fun q : ℚ => (q : ℝ))) k j‖ := by
+  unfold gershRadius
+  rw [← Finset.filter_ne' Finset.univ k, Finset.sum_filter, Rat.cast_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  by_cases h : k = j
+  · subst h; simp
+  · rw [if_neg h, if_pos (Ne.symm h)]
+    simp only [Matrix.map_apply, Real.norm_eq_abs, Rat.cast_abs]
+
+/-- **(ii) Gershgorin bracket.** Every point of the real spectrum lies strictly
+between `eigLowerBound` and `eigUpperBound`; the `∓ 1` slack in those two
+definitions is what turns Mathlib's closed disc into strict inequalities.
+Route: `spectrum ℝ A = spectrum ℝ A.toLin'` (`Matrix.spectrum_toLin'`),
+spectrum-to-eigenvalue in finite dimension
+(`Module.End.hasEigenvalue_iff_mem_spectrum`), then `eigenvalue_mem_ball`. -/
+theorem spectrum_mem_gershgorin_bracket {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
+    (μ : ℝ) (hμ : μ ∈ spectrum ℝ H.toRealMatrix) :
+    (eigLowerBound H.entries hn : ℝ) < μ ∧ μ < (eigUpperBound H.entries hn : ℝ) := by
+  have hev : Module.End.HasEigenvalue (Matrix.toLin' H.toRealMatrix) μ := by
+    rw [Module.End.hasEigenvalue_iff_mem_spectrum, Matrix.spectrum_toLin']
+    exact hμ
+  obtain ⟨k, hk⟩ := eigenvalue_mem_ball hev
+  rw [Metric.mem_closedBall, Real.dist_eq] at hk
+  have hrad : ∑ j ∈ Finset.univ.erase k, ‖H.toRealMatrix k j‖ =
+      (gershRadius H.entries k : ℝ) := (gershRadius_cast H.entries k).symm
+  have hdiag : H.toRealMatrix k k = (H.entries k k : ℝ) := rfl
+  rw [hrad, hdiag] at hk
+  have hlo : eigLowerBound H.entries hn ≤ H.entries k k - gershRadius H.entries k - 1 := by
+    unfold eigLowerBound
+    have := Finset.inf'_le (fun i => H.entries i i - gershRadius H.entries i)
+      (Finset.mem_univ k)
+    linarith
+  have hhi : H.entries k k + gershRadius H.entries k + 1 ≤ eigUpperBound H.entries hn := by
+    unfold eigUpperBound
+    have := Finset.le_sup' (fun i => H.entries i i + gershRadius H.entries i)
+      (Finset.mem_univ k)
+    linarith
+  have hlo' : (eigLowerBound H.entries hn : ℝ) ≤
+      (H.entries k k : ℝ) - (gershRadius H.entries k : ℝ) - 1 := by exact_mod_cast hlo
+  have hhi' : (H.entries k k : ℝ) + (gershRadius H.entries k : ℝ) + 1 ≤
+      (eigUpperBound H.entries hn : ℝ) := by exact_mod_cast hhi
+  rw [abs_le] at hk
+  constructor <;> linarith [hk.1, hk.2]
+
+/-- The real spectrum of the complexified matrix is the real spectrum of the
+real matrix. This is the bridge between Mathlib's `IsHermitian.eigenvalues`
+(which live in `spectrum ℝ H.toComplexMatrix` via
+`eigenvalues_mem_spectrum_real`) and the vocabulary of the two restated
+theorems (`spectrum ℝ H.toRealMatrix`). Proof: both sides are "root of the
+characteristic polynomial", and `charpoly` commutes with `map` along the
+injective `ℝ →+* ℂ`. -/
+theorem RatHermitian.mem_spectrum_toComplexMatrix_iff {n : ℕ} (H : RatHermitian n) (μ : ℝ) :
+    μ ∈ spectrum ℝ H.toComplexMatrix ↔ μ ∈ spectrum ℝ H.toRealMatrix := by
+  have hC : H.toComplexMatrix = H.toRealMatrix.map (Complex.ofRealHom : ℝ →+* ℂ) := by
+    ext i j; simp [RatHermitian.toComplexMatrix]
+  rw [hC, ← spectrum.algebraMap_mem_iff ℂ, Matrix.mem_spectrum_iff_isRoot_charpoly,
+    Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_map,
+    Polynomial.IsRoot.def, Polynomial.IsRoot.def, Polynomial.eval_map,
+    show (algebraMap ℝ ℂ μ) = Complex.ofRealHom μ from rfl, Polynomial.eval₂_hom]
+  exact map_eq_zero_iff Complex.ofRealHom Complex.ofReal_injective
+
+/-- **(iii) The bisection invariant.** If `countEigsBelow A lo ≤ i < countEigsBelow A hi`
+holds at the start, it holds at every step: the `if` branch of `bisectInterval`
+moves `lo` to a midpoint whose count is `≤ i` and the `else` branch moves `hi` to
+one whose count is `> i`. No property of `countEigsBelow` is used — in
+particular not monotonicity, which `countEigsBelow_not_monotone` refutes for a
+general matrix. -/
+theorem bisectInterval_count_invariant {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (i : ℕ)
+    (lo hi : ℚ) (hlo : countEigsBelow A lo ≤ i) (hhi : i < countEigsBelow A hi) (s : ℕ) :
+    countEigsBelow A (bisectInterval A i lo hi s).1 ≤ i ∧
+      i < countEigsBelow A (bisectInterval A i lo hi s).2 := by
+  induction s generalizing lo hi with
+  | zero => exact ⟨hlo, hhi⟩
+  | succ s ih =>
+    simp only [bisectInterval]
+    split_ifs with h
+    · exact ih _ _ h hhi
+    · exact ih _ _ hlo (Nat.lt_of_not_le h)
+
+/-- **(i) The Sturm count, as a hypothesis.** `e` is a *Sturm enumeration* for
+`A` when, at every rational threshold `t`, `countEigsBelow A t` equals the number
+of indices `j` with `e j < t` — **strictly** below. The strictness is forced by
+`signChanges`' treatment of a trailing zero: at `t` an eigenvalue the last minor
+`det(A - tI)` vanishes and the pair `(p_{n-1}, 0)` registers no change, so `t`
+itself is not counted (the `1 × 1` case: minors `(1, a - t)`, count `1` iff
+`a < t`).
+
+**Why this is true for unreduced tridiagonal `A`** (Parlett, *The Symmetric
+Eigenvalue Problem* (1998), §7.4/§8.4 (Sturm sequences); Golub & Van Loan,
+*Matrix Computations*, Thm 8.4.1): the leading minors `p_k(t) = det(A_k - tI)`
+obey `p_{k+1} = (a_k - t) p_k - b_k² p_{k-1}` with every `b_k ≠ 0`, so
+`p_k = 0` forces `p_{k+1} = -b_k² p_{k-1} ≠ 0` with the sign opposite to
+`p_{k-1}`: consecutive zeros never occur, and around an interior zero the
+sequence crosses exactly once — which is exactly what `signChanges` counts for the
+pair `(p_{k-1}, 0), (0, p_{k+1})` (no change, one change). With that convention
+the classical theorem says the number of changes in `(p_0, …, p_n)(t)` is the
+number of eigenvalues of `A` strictly below `t`, counted with multiplicity (all
+`1` here, since unreduced tridiagonal matrices have simple spectrum).
+
+**Why it is not vacuous.** `pathTridiag3 = !![0,1,0; 1,0,1; 0,1,0]` has
+eigenvalues `-√2, 0, √2` and minor sequence `(1, -t, t² - 1, -t(t² - 2))`. At
+`t = 0` that is `(1, 0, -1, 0)`: one change (`(0,-1)`), one eigenvalue below `0`.
+At `t = 1`: `(1, -1, 0, 1)`, two changes, two eigenvalues below. At `t = 2`:
+`(1, -2, 3, -4)`, three changes; at `t = -2`: `(1, 2, 3, 4)`, none. The
+hypothesis is satisfiable with `e = ![-√2, 0, √2]` (and with Mathlib's own
+`pathTridiag3`-Hermitian `eigenvalues`, up to the opaque permutation, which the
+count does not see). It is, by contrast, provably FALSE at
+`sturmCounterexampleMatrix` for every `e`
+(`no_eigenvalue_labelling_matches_countEigsBelow`), so the two reductions
+below are exactly as strong as the classical hypothesis and no stronger.
+
+This is the hypothesis form of the parent `countEigsBelow_eq_spectrum_count`
+with two corrections that the 2026-08-06 repair's `hminors` guard could not
+make: strict `<` instead of `≤`, and quantification over every `t` (which
+`hminors_forall_threshold_unsatisfiable` shows the guard cannot survive). -/
+def IsSturmCount {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (e : Fin n → ℝ) : Prop :=
+  ∀ t : ℚ, countEigsBelow A t = (Finset.univ.filter (fun j => e j < (t : ℝ))).card
+
+/-- Under a Sturm enumeration `countEigsBelow` is monotone in the threshold —
+the property the countermodel lacks (`countEigsBelow_not_monotone`). -/
+theorem countEigsBelow_mono_of_sturm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (e : Fin n → ℝ)
+    (h : IsSturmCount A e) : Monotone (countEigsBelow A) := by
+  intro s t hst
+  rw [h s, h t]
+  apply Finset.card_le_card
+  intro j hj
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj ⊢
+  exact lt_of_lt_of_le hj (by exact_mod_cast hst)
+
+/-- Under a Sturm enumeration the count never exceeds the dimension. -/
+theorem countEigsBelow_le_of_sturm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (e : Fin n → ℝ)
+    (h : IsSturmCount A e) (t : ℚ) : countEigsBelow A t ≤ n := by
+  rw [h t]
+  exact (Finset.card_filter_le _ _).trans (by simp)
+
+/-- Sorted sandwich, lower half: if at most `i` entries of a monotone `e` lie
+strictly below `t`, then `t ≤ e i` (else `e 0, …, e i` are `i + 1` of them). -/
+theorem le_of_card_filter_lt_le {n : ℕ} (e : Fin n → ℝ) (he : Monotone e) (i : Fin n) (t : ℝ)
+    (h : (Finset.univ.filter (fun j => e j < t)).card ≤ i.val) : t ≤ e i := by
+  by_contra hlt
+  push Not at hlt
+  have hsub : Finset.Iic i ⊆ Finset.univ.filter (fun j => e j < t) := by
+    intro j hj
+    rw [Finset.mem_Iic] at hj
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    exact lt_of_le_of_lt (he hj) hlt
+  have := Finset.card_le_card hsub
+  rw [Fin.card_Iic] at this
+  omega
+
+/-- Sorted sandwich, upper half: if more than `i` entries of a monotone `e` lie
+strictly below `t`, then `e i < t` (else only `e 0, …, e (i-1)` can). -/
+theorem lt_of_lt_card_filter_lt {n : ℕ} (e : Fin n → ℝ) (he : Monotone e) (i : Fin n) (t : ℝ)
+    (h : i.val < (Finset.univ.filter (fun j => e j < t)).card) : e i < t := by
+  by_contra hge
+  push Not at hge
+  have hsub : Finset.univ.filter (fun j => e j < t) ⊆ Finset.Iio i := by
+    intro j hj
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj
+    rw [Finset.mem_Iio]
+    by_contra hij
+    push Not at hij
+    exact absurd (lt_of_le_of_lt (he hij) hj) (not_lt.mpr hge)
+  have := Finset.card_le_card hsub
+  rw [Fin.card_Iio] at this
+  omega
+
+/-- **The Archimedean limit.** A `ComputableReal` whose approximations are
+within `C/(k+1)` of `L` for every `k` has `toReal = L`. Generalises the inline
+argument of `computableEigenvalues_sturm_one` (s903) from `L = -1, C = 1/2`. -/
+theorem ComputableReal.toReal_eq_of_approx_near (x : ComputableReal) (L C : ℝ)
+    (h : ∀ k : ℕ, |(x.approx k : ℝ) - L| ≤ C / ((k : ℝ) + 1)) : x.toReal = L := by
+  have hb : ∀ k : ℕ, |x.toReal - L| ≤ (1 + C) / ((k : ℝ) + 1) := by
+    intro k
+    have h1 := x.error_bound k
+    have h2 := h k
+    calc |x.toReal - L|
+        = |(x.toReal - (x.approx k : ℝ)) + ((x.approx k : ℝ) - L)| := by ring_nf
+      _ ≤ |x.toReal - (x.approx k : ℝ)| + |(x.approx k : ℝ) - L| := abs_add_le _ _
+      _ ≤ 1 / ((k : ℝ) + 1) + C / ((k : ℝ) + 1) := add_le_add h1 h2
+      _ = (1 + C) / ((k : ℝ) + 1) := by ring
+  by_contra hne
+  have hpos : 0 < |x.toReal - L| := abs_pos.mpr (sub_ne_zero.mpr hne)
+  obtain ⟨N, hN⟩ := exists_nat_gt ((1 + C) / |x.toReal - L|)
+  have hbN := hb N
+  have hN1 : (0 : ℝ) < (N : ℝ) + 1 := by positivity
+  have hlt : (1 + C) / ((N : ℝ) + 1) < |x.toReal - L| := by
+    rw [div_lt_iff₀ hpos] at hN
+    rw [div_lt_iff₀ hN1]
+    nlinarith
+  linarith
+
+/-- Seeding the invariant, left end: nothing lies below the Gershgorin floor. -/
+theorem countEigsBelow_eigLowerBound_of_sturm {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
+    (e : Fin n → ℝ) (hspec : ∀ j, e j ∈ spectrum ℝ H.toRealMatrix)
+    (hsturm : IsSturmCount H.entries e) :
+    countEigsBelow H.entries (eigLowerBound H.entries hn) = 0 := by
+  rw [hsturm, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  intro j _
+  exact not_lt.mpr (spectrum_mem_gershgorin_bracket H hn (e j) (hspec j)).1.le
+
+/-- Seeding the invariant, right end: everything lies below the Gershgorin ceiling. -/
+theorem countEigsBelow_eigUpperBound_of_sturm {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
+    (e : Fin n → ℝ) (hspec : ∀ j, e j ∈ spectrum ℝ H.toRealMatrix)
+    (hsturm : IsSturmCount H.entries e) :
+    countEigsBelow H.entries (eigUpperBound H.entries hn) = n := by
+  rw [hsturm]
+  have : Finset.univ.filter (fun j => e j < (eigUpperBound H.entries hn : ℝ)) =
+      Finset.univ := by
+    rw [Finset.filter_eq_self]
+    intro j _
+    exact (spectrum_mem_gershgorin_bracket H hn (e j) (hspec j)).2
+  rw [this, Finset.card_univ, Fintype.card_fin]
+
+/-- `eigApprox` unfolded: bisection from the Gershgorin bracket for
+`bisectStepsNeeded` steps. -/
+theorem eigApprox_eq {n : ℕ} (H : RatHermitian n) (hn : 0 < n) (i : Fin n) (k : ℕ) :
+    eigApprox H hn i k =
+      bisectNth H.entries i.val (eigLowerBound H.entries hn) (eigUpperBound H.entries hn)
+        (bisectStepsNeeded (eigUpperBound H.entries hn - eigLowerBound H.entries hn) k) := rfl
+
+/-- The approximation sequence of `computableEigenvalues` is `eigApprox`. -/
+theorem computableEigenvalues_approx {n : ℕ} (H : RatHermitian n) (hn : 0 < n) (i : Fin n)
+    (k : ℕ) : (H.computableEigenvalues hn i).approx k = eigApprox H hn i k := rfl
+
+/-- Under a monotone Sturm enumeration, the `i`-th entry lies in every bisection
+interval `[lo_s, hi_s)` — the invariant read through the two sandwich lemmas. -/
+theorem bisectInterval_sandwich_of_sturm {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
+    (i : Fin n) (e : Fin n → ℝ) (he : Monotone e)
+    (hspec : ∀ j, e j ∈ spectrum ℝ H.toRealMatrix) (hsturm : IsSturmCount H.entries e)
+    (s : ℕ) :
+    ((bisectInterval H.entries i.val (eigLowerBound H.entries hn)
+        (eigUpperBound H.entries hn) s).1 : ℝ) ≤ e i ∧
+      e i < ((bisectInterval H.entries i.val (eigLowerBound H.entries hn)
+        (eigUpperBound H.entries hn) s).2 : ℝ) := by
+  obtain ⟨hlo, hhi⟩ := bisectInterval_count_invariant H.entries i.val
+    (eigLowerBound H.entries hn) (eigUpperBound H.entries hn)
+    (by rw [countEigsBelow_eigLowerBound_of_sturm H hn e hspec hsturm]; exact Nat.zero_le _)
+    (by rw [countEigsBelow_eigUpperBound_of_sturm H hn e hspec hsturm]; exact i.isLt) s
+  rw [hsturm] at hlo hhi
+  exact ⟨le_of_card_filter_lt_le e he i _ hlo, lt_of_lt_card_filter_lt e he i _ hhi⟩
+
+/-- Under a monotone Sturm enumeration, `eigApprox` at precision index `k` is
+within `1/(2(k+1))` of the `i`-th entry: midpoint and entry share an interval of
+that width (`bisectStepsNeeded_precision`). -/
+theorem eigApprox_near_of_sturm {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
+    (i : Fin n) (e : Fin n → ℝ) (he : Monotone e)
+    (hspec : ∀ j, e j ∈ spectrum ℝ H.toRealMatrix) (hsturm : IsSturmCount H.entries e)
+    (k : ℕ) :
+    |(eigApprox H hn i k : ℝ) - e i| ≤ (1 / 2) / ((k : ℝ) + 1) := by
+  rw [eigApprox_eq]
+  set lo := eigLowerBound H.entries hn
+  set hi := eigUpperBound H.entries hn
+  set st := bisectStepsNeeded (hi - lo) k
+  have hle : lo ≤ hi := eigLowerBound_le_eigUpperBound H.entries hn
+  obtain ⟨hlo_s, hhi_s⟩ := bisectInterval_sandwich_of_sturm H hn i e he hspec hsturm st
+  have hmid := bisectNth_in_bisectInterval H.entries i.val lo hi hle st
+  have hw := bisectInterval_width H.entries i.val lo hi st
+  have hprec := bisectStepsNeeded_precision (hi - lo) (sub_nonneg.mpr hle) k
+  have hmid1 : ((bisectInterval H.entries i.val lo hi st).1 : ℝ) ≤
+      (bisectNth H.entries i.val lo hi st : ℝ) := by exact_mod_cast hmid.1
+  have hmid2 : ((bisectNth H.entries i.val lo hi st : ℚ) : ℝ) ≤
+      ((bisectInterval H.entries i.val lo hi st).2 : ℝ) := by exact_mod_cast hmid.2
+  have hwidth : ((bisectInterval H.entries i.val lo hi st).2 : ℝ) -
+      ((bisectInterval H.entries i.val lo hi st).1 : ℝ) ≤ 1 / (2 * ((k : ℝ) + 1)) := by
+    have : (bisectInterval H.entries i.val lo hi st).2 -
+        (bisectInterval H.entries i.val lo hi st).1 ≤ 1 / (2 * ((k : ℚ) + 1)) := by
+      rw [hw]; exact hprec
+    have h' := (Rat.cast_le (K := ℝ)).mpr this
+    push_cast at h'
+    exact h'
+  have hid : (1 / 2 : ℝ) / ((k : ℝ) + 1) = 1 / (2 * ((k : ℝ) + 1)) := div_div 1 2 _
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Reduction of `bisectNth_converges_to_ith` to the Sturm count on the
+sorted enumeration.** Same signature as the open theorem plus `hsturm`, stated
+for the sorted enumeration the theorem already carries. `hcount` is not
+consulted here — only monotonicity and spectrum membership are used — and is
+retained for signature parity; it does the work in
+`bisectNth_converges_to_ith_of_sturm` below, which trades this enumeration-
+relative hypothesis for the canonical one. Pure kernel. -/
+theorem bisectNth_converges_to_ith_of_sturm_enum {n : ℕ} (H : RatHermitian n)
+    (hn : 0 < n) (i : Fin n)
+    (eigenvalues_sorted : Fin n → ℝ)
+    (hsorted : Monotone eigenvalues_sorted)
+    (hspec : ∀ j, eigenvalues_sorted j ∈ spectrum ℝ (H.toRealMatrix))
+    (_hcount : ∀ j, Finset.card
+      (Finset.univ.filter (fun k => eigenvalues_sorted k ≤
+          eigenvalues_sorted j)) = j.val + 1)
+    (hsturm : IsSturmCount H.entries eigenvalues_sorted) :
+    (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i := by
+  apply ComputableReal.toReal_eq_of_approx_near _ _ (1 / 2)
+  intro k
+  rw [computableEigenvalues_approx]
+  exact eigApprox_near_of_sturm H hn i eigenvalues_sorted hsorted hspec hsturm k
+
+/-- **The unsorted limit.** For ANY Sturm enumeration `e` valued in the spectrum
+— no ordering, no injectivity — the bisection limit at every index is a spectrum
+point. Each step's interval `[lo_s, hi_s)` contains some `e j` because the count
+strictly increases across it; so the limit is within `3/(2(k+1))` of the finite
+set `range e` for every `k`, and a positive minimum distance would contradict
+that. -/
+theorem bisectLimit_mem_spectrum_of_sturm_enum {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
+    (i : Fin n) (e : Fin n → ℝ)
+    (hspec : ∀ j, e j ∈ spectrum ℝ H.toRealMatrix) (hsturm : IsSturmCount H.entries e) :
+    (H.computableEigenvalues hn i).toReal ∈ spectrum ℝ H.toRealMatrix := by
+  set L := (H.computableEigenvalues hn i).toReal with hL
+  have hnear : ∀ k : ℕ, ∃ j, |e j - L| ≤ (3 / 2) * (1 / ((k : ℝ) + 1)) := by
+    intro k
+    set lo := eigLowerBound H.entries hn
+    set hi := eigUpperBound H.entries hn
+    set st := bisectStepsNeeded (hi - lo) k
+    have hle : lo ≤ hi := eigLowerBound_le_eigUpperBound H.entries hn
+    obtain ⟨hlo_s, hhi_s⟩ := bisectInterval_count_invariant H.entries i.val lo hi
+      (by rw [countEigsBelow_eigLowerBound_of_sturm H hn e hspec hsturm]; exact Nat.zero_le _)
+      (by rw [countEigsBelow_eigUpperBound_of_sturm H hn e hspec hsturm]; exact i.isLt) st
+    rw [hsturm] at hlo_s hhi_s
+    obtain ⟨j, hj2, hj1⟩ :=
+      Finset.exists_mem_notMem_of_card_lt_card (lt_of_le_of_lt hlo_s hhi_s)
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hj2 hj1
+    refine ⟨j, ?_⟩
+    have hmid := bisectNth_in_bisectInterval H.entries i.val lo hi hle st
+    have hw := bisectInterval_width H.entries i.val lo hi st
+    have hprec := bisectStepsNeeded_precision (hi - lo) (sub_nonneg.mpr hle) k
+    have herr := (H.computableEigenvalues hn i).error_bound k
+    rw [computableEigenvalues_approx, eigApprox_eq] at herr
+    have hmid1 : ((bisectInterval H.entries i.val lo hi st).1 : ℝ) ≤
+        (bisectNth H.entries i.val lo hi st : ℝ) := by exact_mod_cast hmid.1
+    have hmid2 : ((bisectNth H.entries i.val lo hi st : ℚ) : ℝ) ≤
+        ((bisectInterval H.entries i.val lo hi st).2 : ℝ) := by exact_mod_cast hmid.2
+    have hwidth : ((bisectInterval H.entries i.val lo hi st).2 : ℝ) -
+        ((bisectInterval H.entries i.val lo hi st).1 : ℝ) ≤ 1 / (2 * ((k : ℝ) + 1)) := by
+      have : (bisectInterval H.entries i.val lo hi st).2 -
+          (bisectInterval H.entries i.val lo hi st).1 ≤ 1 / (2 * ((k : ℚ) + 1)) := by
+        rw [hw]; exact hprec
+      have h' := (Rat.cast_le (K := ℝ)).mpr this
+      push_cast at h'
+      exact h'
+    have hid : (1 / 2 : ℝ) * (1 / ((k : ℝ) + 1)) = 1 / (2 * ((k : ℝ) + 1)) :=
+      one_div_mul_one_div 2 _
+    rw [abs_le] at herr ⊢
+    constructor <;> linarith [herr.1, herr.2]
+  by_contra hL_notin
+  have hne : ∀ j, e j ≠ L := fun j h => hL_notin (h ▸ hspec j)
+  have hne' : (Finset.univ : Finset (Fin n)).Nonempty := ⟨i, Finset.mem_univ i⟩
+  set δ := Finset.univ.inf' hne' (fun j => |e j - L|) with hδ
+  have hδpos : 0 < δ := by
+    rw [hδ, Finset.lt_inf'_iff]
+    intro j _
+    exact abs_pos.mpr (sub_ne_zero.mpr (hne j))
+  obtain ⟨N, hN⟩ := exists_nat_gt ((3 / 2) / δ)
+  obtain ⟨j, hj⟩ := hnear N
+  have hδle : δ ≤ |e j - L| := Finset.inf'_le (fun j => |e j - L|) (Finset.mem_univ j)
+  have hN1 : (0 : ℝ) < (N : ℝ) + 1 := by positivity
+  have hlt : (3 / 2) * (1 / ((N : ℝ) + 1)) < δ := by
+    rw [div_lt_iff₀ hδpos] at hN
+    rw [mul_one_div, div_lt_iff₀ hN1]
+    nlinarith
+  linarith
+
+/-- **Reduction of `bisectLimit_is_eigenvalue` to the Sturm count**, with the
+count taken against Mathlib's own `IsHermitian.eigenvalues` of the complexified
+matrix — the canonical enumeration (with multiplicity) that the in-house Sturm
+brick will be proved for. The `IsUnreducedTridiagonal` hypothesis of the open
+theorem is deliberately NOT a parameter here: this reduction holds for every
+`RatHermitian`, and tridiagonality enters only in discharging `hsturm`. Pure
+kernel. -/
+theorem bisectLimit_is_eigenvalue_of_sturm {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
+    (i : Fin n) (hsturm : IsSturmCount H.entries H.isHermitian.eigenvalues) :
+    (H.computableEigenvalues hn i).toReal ∈ spectrum ℝ H.toRealMatrix :=
+  bisectLimit_mem_spectrum_of_sturm_enum H hn i H.isHermitian.eigenvalues
+    (fun j => (H.mem_spectrum_toComplexMatrix_iff _).mp
+      (H.isHermitian.eigenvalues_mem_spectrum_real j))
+    hsturm
+
+/-- Mathlib's `IsHermitian.eigenvalues` of the complexified matrix enumerate
+exactly the real spectrum of the real matrix
+(`spectrum_real_eq_range_eigenvalues` through the real/complex bridge). -/
+theorem RatHermitian.range_eigenvalues_eq_spectrum {n : ℕ} (H : RatHermitian n) :
+    Set.range H.isHermitian.eigenvalues = spectrum ℝ H.toRealMatrix := by
+  rw [← H.isHermitian.spectrum_real_eq_range_eigenvalues]
+  ext μ
+  exact H.mem_spectrum_toComplexMatrix_iff μ
+
+/-- The `hcount` hypothesis of `bisectNth_converges_to_ith` forces the sorted
+enumeration to be injective: equal values give equal `≤`-filters, hence equal
+indices. -/
+theorem injective_of_card_filter_le {n : ℕ} (e : Fin n → ℝ)
+    (hcount : ∀ j, Finset.card
+      (Finset.univ.filter (fun k => e k ≤ e j)) = j.val + 1) :
+    Function.Injective e := by
+  intro a b hab
+  have ha := hcount a
+  have hb := hcount b
+  rw [hab] at ha
+  exact Fin.ext (by omega)
+
+/-- **Strict-below counts do not depend on the enumeration.** An injective
+`e : Fin n → ℝ` valued in the spectrum takes `n` distinct spectrum values, so
+`range e = range eigenvalues` (the latter has at most `n` points) — which also
+forces Mathlib's `eigenvalues` to be injective, i.e. the spectrum to be simple.
+Both filters are then images of the same set under injective maps. This is
+where `hcount` earns its place in the signature of the open theorem. -/
+theorem card_filter_lt_eq_eigenvalues {n : ℕ} (H : RatHermitian n) (e : Fin n → ℝ)
+    (hspec : ∀ j, e j ∈ spectrum ℝ H.toRealMatrix) (hinj : Function.Injective e) (t : ℝ) :
+    (Finset.univ.filter (fun j => e j < t)).card =
+      (Finset.univ.filter (fun j => H.isHermitian.eigenvalues j < t)).card := by
+  set ev := H.isHermitian.eigenvalues with hev
+  have hsub : Finset.univ.image e ⊆ Finset.univ.image ev := by
+    intro x hx
+    rw [Finset.mem_image] at hx ⊢
+    obtain ⟨j, _, rfl⟩ := hx
+    have : e j ∈ Set.range ev := by rw [H.range_eigenvalues_eq_spectrum]; exact hspec j
+    obtain ⟨k, hk⟩ := this
+    exact ⟨k, Finset.mem_univ k, hk⟩
+  have hcard_e : (Finset.univ.image e).card = n := by
+    rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_fin]
+  have hcard_ev : (Finset.univ.image ev).card ≤ n := by
+    calc (Finset.univ.image ev).card ≤ (Finset.univ : Finset (Fin n)).card :=
+          Finset.card_image_le
+      _ = n := by rw [Finset.card_univ, Fintype.card_fin]
+  have himg : Finset.univ.image e = Finset.univ.image ev :=
+    Finset.eq_of_subset_of_card_le hsub (by rw [hcard_e]; exact hcard_ev)
+  have hev_inj : Function.Injective ev := by
+    have h1 : (Finset.univ.image ev).card = (Finset.univ : Finset (Fin n)).card := by
+      rw [← himg, hcard_e, Finset.card_univ, Fintype.card_fin]
+    have h2 := Finset.card_image_iff.mp h1
+    rw [Finset.coe_univ] at h2
+    exact Set.injOn_univ.mp h2
+  calc (Finset.univ.filter (fun j => e j < t)).card
+      = ((Finset.univ.filter (fun j => e j < t)).image e).card :=
+        (Finset.card_image_of_injective _ hinj).symm
+    _ = ((Finset.univ.image e).filter (fun x => x < t)).card := by
+        rw [Finset.filter_image]
+    _ = ((Finset.univ.image ev).filter (fun x => x < t)).card := by rw [himg]
+    _ = ((Finset.univ.filter (fun j => ev j < t)).image ev).card := by
+        rw [Finset.filter_image]
+    _ = (Finset.univ.filter (fun j => ev j < t)).card :=
+        Finset.card_image_of_injective _ hev_inj
+
+/-- The canonical Sturm hypothesis transfers to any sorted enumeration that
+satisfies the open theorem's `hspec` and `hcount`. -/
+theorem isSturmCount_of_eigenvalues {n : ℕ} (H : RatHermitian n) (e : Fin n → ℝ)
+    (hspec : ∀ j, e j ∈ spectrum ℝ H.toRealMatrix)
+    (hcount : ∀ j, Finset.card
+      (Finset.univ.filter (fun k => e k ≤ e j)) = j.val + 1)
+    (hsturm : IsSturmCount H.entries H.isHermitian.eigenvalues) :
+    IsSturmCount H.entries e := by
+  intro t
+  rw [hsturm t]
+  exact (card_filter_lt_eq_eigenvalues H e hspec (injective_of_card_filter_le e hcount) t).symm
+
+/-- **Reduction of `bisectNth_converges_to_ith` to the Sturm count** — the same
+canonical hypothesis as `bisectLimit_is_eigenvalue_of_sturm`, against Mathlib's
+`IsHermitian.eigenvalues`. Once brick (i) proves
+`IsSturmCount H.entries H.isHermitian.eigenvalues` for unreduced tridiagonal
+`H.entries`, BOTH open theorems above close through these two reductions. Pure
+kernel. -/
+theorem bisectNth_converges_to_ith_of_sturm {n : ℕ} (H : RatHermitian n)
+    (hn : 0 < n) (i : Fin n)
+    (eigenvalues_sorted : Fin n → ℝ)
+    (hsorted : Monotone eigenvalues_sorted)
+    (hspec : ∀ j, eigenvalues_sorted j ∈ spectrum ℝ (H.toRealMatrix))
+    (hcount : ∀ j, Finset.card
+      (Finset.univ.filter (fun k => eigenvalues_sorted k ≤
+          eigenvalues_sorted j)) = j.val + 1)
+    (hsturm : IsSturmCount H.entries H.isHermitian.eigenvalues) :
+    (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i :=
+  bisectNth_converges_to_ith_of_sturm_enum H hn i eigenvalues_sorted hsorted hspec hcount
+    (isSturmCount_of_eigenvalues H eigenvalues_sorted hspec hcount hsturm)
+
+#check @IsSturmCount
+#check @spectrum_mem_gershgorin_bracket
+#check @bisectInterval_count_invariant
+#check @bisectLimit_is_eigenvalue_of_sturm
+#check @bisectNth_converges_to_ith_of_sturm
+
+assert_no_sorry spectrum_mem_gershgorin_bracket
+assert_no_sorry RatHermitian.mem_spectrum_toComplexMatrix_iff
+assert_no_sorry bisectInterval_count_invariant
+assert_no_sorry ComputableReal.toReal_eq_of_approx_near
+assert_no_sorry bisectLimit_mem_spectrum_of_sturm_enum
+assert_no_sorry bisectLimit_is_eigenvalue_of_sturm
+assert_no_sorry bisectNth_converges_to_ith_of_sturm_enum
+assert_no_sorry card_filter_lt_eq_eigenvalues
+assert_no_sorry bisectNth_converges_to_ith_of_sturm
+-- The reductions must not rest on project debt: `sorryAx`-free AND free of every
+-- in-house axiom (the parent `countEigsBelow_eq_spectrum_count` in particular).
+assert_pure_kernel spectrum_mem_gershgorin_bracket
+assert_pure_kernel RatHermitian.mem_spectrum_toComplexMatrix_iff
+assert_pure_kernel bisectInterval_count_invariant
+assert_pure_kernel countEigsBelow_mono_of_sturm
+assert_pure_kernel ComputableReal.toReal_eq_of_approx_near
+assert_pure_kernel bisectLimit_mem_spectrum_of_sturm_enum
+assert_pure_kernel bisectLimit_is_eigenvalue_of_sturm
+assert_pure_kernel bisectNth_converges_to_ith_of_sturm_enum
+assert_pure_kernel RatHermitian.range_eigenvalues_eq_spectrum
+assert_pure_kernel card_filter_lt_eq_eigenvalues
+assert_pure_kernel bisectNth_converges_to_ith_of_sturm
+
 
 /-- Each Mathlib eigenvalue of a RatHermitian is in the real spectrum of the
     complex matrix. Direct application of Mathlib's eigenvalues_mem_spectrum_real. -/
