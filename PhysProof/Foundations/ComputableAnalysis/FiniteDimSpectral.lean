@@ -1159,8 +1159,9 @@ symmetric tridiagonal matrix has simple eigenvalues.
 -- NOTE: open. Same three prerequisites as `bisectLimit_is_eigenvalue`; this
 --   statement is the stronger of the two and implies it.
 --   s904: `bisectNth_converges_to_ith_of_sturm` closes this statement from
---   `IsSturmCount H.entries eigenvalues_sorted` (the Sturm count taken against
---   the sorted enumeration the theorem carries); only brick (i) remains. -/
+--   `IsSturmCount H.entries H.isHermitian.eigenvalues` — the same canonical
+--   hypothesis as its sibling (`hcount` transfers it to the sorted
+--   enumeration, `isSturmCount_of_eigenvalues`); only brick (i) remains. -/
 theorem bisectNth_converges_to_ith {n : ℕ} (H : RatHermitian n)
     (hn : 0 < n) (htri : IsUnreducedTridiagonal H.entries) (i : Fin n)
     (eigenvalues_sorted : Fin n → ℝ)
@@ -1195,7 +1196,13 @@ Two things turned out simpler than the s903 pricing assumed.
   the count strictly increases from `lo_s` to `hi_s`, so *some* eigenvalue lies
   in every `[lo_s, hi_s)`; the limit is therefore within `3/(2(k+1))` of the
   finite set of eigenvalues for every `k`, hence is one of them. Sorting enters
-  only for the indexed statement `bisectNth_converges_to_ith`. -/
+  only for the indexed statement `bisectNth_converges_to_ith`.
+
+Both public reductions carry ONE hypothesis,
+`IsSturmCount H.entries H.isHermitian.eigenvalues`: the indexed theorem's own
+`hspec`/`hcount` transfer it to the sorted enumeration
+(`isSturmCount_of_eigenvalues`), because an injective enumeration of `n`
+spectrum points forces the spectrum to be simple and equal to `range e`. -/
 
 /-- The Gershgorin radius, cast to `ℝ`, is the off-diagonal row sum of norms that
 Mathlib's `eigenvalue_mem_ball` speaks about. -/
@@ -1477,12 +1484,14 @@ theorem eigApprox_near_of_sturm {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
   rw [abs_le]
   constructor <;> linarith
 
-/-- **Reduction of `bisectNth_converges_to_ith` to the Sturm count.** Same
-signature as the open theorem plus `hsturm`, stated for the sorted enumeration
-the theorem already carries. `hcount` is not consulted — only monotonicity and
-spectrum membership are used — and is retained for signature parity. Pure
-kernel. -/
-theorem bisectNth_converges_to_ith_of_sturm {n : ℕ} (H : RatHermitian n)
+/-- **Reduction of `bisectNth_converges_to_ith` to the Sturm count on the
+sorted enumeration.** Same signature as the open theorem plus `hsturm`, stated
+for the sorted enumeration the theorem already carries. `hcount` is not
+consulted here — only monotonicity and spectrum membership are used — and is
+retained for signature parity; it does the work in
+`bisectNth_converges_to_ith_of_sturm` below, which trades this enumeration-
+relative hypothesis for the canonical one. Pure kernel. -/
+theorem bisectNth_converges_to_ith_of_sturm_enum {n : ℕ} (H : RatHermitian n)
     (hn : 0 < n) (i : Fin n)
     (eigenvalues_sorted : Fin n → ℝ)
     (hsorted : Monotone eigenvalues_sorted)
@@ -1576,6 +1585,102 @@ theorem bisectLimit_is_eigenvalue_of_sturm {n : ℕ} (H : RatHermitian n) (hn : 
       (H.isHermitian.eigenvalues_mem_spectrum_real j))
     hsturm
 
+/-- Mathlib's `IsHermitian.eigenvalues` of the complexified matrix enumerate
+exactly the real spectrum of the real matrix
+(`spectrum_real_eq_range_eigenvalues` through the real/complex bridge). -/
+theorem RatHermitian.range_eigenvalues_eq_spectrum {n : ℕ} (H : RatHermitian n) :
+    Set.range H.isHermitian.eigenvalues = spectrum ℝ H.toRealMatrix := by
+  rw [← H.isHermitian.spectrum_real_eq_range_eigenvalues]
+  ext μ
+  exact H.mem_spectrum_toComplexMatrix_iff μ
+
+/-- The `hcount` hypothesis of `bisectNth_converges_to_ith` forces the sorted
+enumeration to be injective: equal values give equal `≤`-filters, hence equal
+indices. -/
+theorem injective_of_card_filter_le {n : ℕ} (e : Fin n → ℝ)
+    (hcount : ∀ j, Finset.card
+      (Finset.univ.filter (fun k => e k ≤ e j)) = j.val + 1) :
+    Function.Injective e := by
+  intro a b hab
+  have ha := hcount a
+  have hb := hcount b
+  rw [hab] at ha
+  exact Fin.ext (by omega)
+
+/-- **Strict-below counts do not depend on the enumeration.** An injective
+`e : Fin n → ℝ` valued in the spectrum takes `n` distinct spectrum values, so
+`range e = range eigenvalues` (the latter has at most `n` points) — which also
+forces Mathlib's `eigenvalues` to be injective, i.e. the spectrum to be simple.
+Both filters are then images of the same set under injective maps. This is
+where `hcount` earns its place in the signature of the open theorem. -/
+theorem card_filter_lt_eq_eigenvalues {n : ℕ} (H : RatHermitian n) (e : Fin n → ℝ)
+    (hspec : ∀ j, e j ∈ spectrum ℝ H.toRealMatrix) (hinj : Function.Injective e) (t : ℝ) :
+    (Finset.univ.filter (fun j => e j < t)).card =
+      (Finset.univ.filter (fun j => H.isHermitian.eigenvalues j < t)).card := by
+  set ev := H.isHermitian.eigenvalues with hev
+  have hsub : Finset.univ.image e ⊆ Finset.univ.image ev := by
+    intro x hx
+    rw [Finset.mem_image] at hx ⊢
+    obtain ⟨j, _, rfl⟩ := hx
+    have : e j ∈ Set.range ev := by rw [H.range_eigenvalues_eq_spectrum]; exact hspec j
+    obtain ⟨k, hk⟩ := this
+    exact ⟨k, Finset.mem_univ k, hk⟩
+  have hcard_e : (Finset.univ.image e).card = n := by
+    rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_fin]
+  have hcard_ev : (Finset.univ.image ev).card ≤ n := by
+    calc (Finset.univ.image ev).card ≤ (Finset.univ : Finset (Fin n)).card :=
+          Finset.card_image_le
+      _ = n := by rw [Finset.card_univ, Fintype.card_fin]
+  have himg : Finset.univ.image e = Finset.univ.image ev :=
+    Finset.eq_of_subset_of_card_le hsub (by rw [hcard_e]; exact hcard_ev)
+  have hev_inj : Function.Injective ev := by
+    have h1 : (Finset.univ.image ev).card = (Finset.univ : Finset (Fin n)).card := by
+      rw [← himg, hcard_e, Finset.card_univ, Fintype.card_fin]
+    have h2 := Finset.card_image_iff.mp h1
+    rw [Finset.coe_univ] at h2
+    exact Set.injOn_univ.mp h2
+  calc (Finset.univ.filter (fun j => e j < t)).card
+      = ((Finset.univ.filter (fun j => e j < t)).image e).card :=
+        (Finset.card_image_of_injective _ hinj).symm
+    _ = ((Finset.univ.image e).filter (fun x => x < t)).card := by
+        rw [Finset.filter_image]
+    _ = ((Finset.univ.image ev).filter (fun x => x < t)).card := by rw [himg]
+    _ = ((Finset.univ.filter (fun j => ev j < t)).image ev).card := by
+        rw [Finset.filter_image]
+    _ = (Finset.univ.filter (fun j => ev j < t)).card :=
+        Finset.card_image_of_injective _ hev_inj
+
+/-- The canonical Sturm hypothesis transfers to any sorted enumeration that
+satisfies the open theorem's `hspec` and `hcount`. -/
+theorem isSturmCount_of_eigenvalues {n : ℕ} (H : RatHermitian n) (e : Fin n → ℝ)
+    (hspec : ∀ j, e j ∈ spectrum ℝ H.toRealMatrix)
+    (hcount : ∀ j, Finset.card
+      (Finset.univ.filter (fun k => e k ≤ e j)) = j.val + 1)
+    (hsturm : IsSturmCount H.entries H.isHermitian.eigenvalues) :
+    IsSturmCount H.entries e := by
+  intro t
+  rw [hsturm t]
+  exact (card_filter_lt_eq_eigenvalues H e hspec (injective_of_card_filter_le e hcount) t).symm
+
+/-- **Reduction of `bisectNth_converges_to_ith` to the Sturm count** — the same
+canonical hypothesis as `bisectLimit_is_eigenvalue_of_sturm`, against Mathlib's
+`IsHermitian.eigenvalues`. Once brick (i) proves
+`IsSturmCount H.entries H.isHermitian.eigenvalues` for unreduced tridiagonal
+`H.entries`, BOTH open theorems above close through these two reductions. Pure
+kernel. -/
+theorem bisectNth_converges_to_ith_of_sturm {n : ℕ} (H : RatHermitian n)
+    (hn : 0 < n) (i : Fin n)
+    (eigenvalues_sorted : Fin n → ℝ)
+    (hsorted : Monotone eigenvalues_sorted)
+    (hspec : ∀ j, eigenvalues_sorted j ∈ spectrum ℝ (H.toRealMatrix))
+    (hcount : ∀ j, Finset.card
+      (Finset.univ.filter (fun k => eigenvalues_sorted k ≤
+          eigenvalues_sorted j)) = j.val + 1)
+    (hsturm : IsSturmCount H.entries H.isHermitian.eigenvalues) :
+    (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i :=
+  bisectNth_converges_to_ith_of_sturm_enum H hn i eigenvalues_sorted hsorted hspec hcount
+    (isSturmCount_of_eigenvalues H eigenvalues_sorted hspec hcount hsturm)
+
 #check @IsSturmCount
 #check @spectrum_mem_gershgorin_bracket
 #check @bisectInterval_count_invariant
@@ -1588,6 +1693,8 @@ assert_no_sorry bisectInterval_count_invariant
 assert_no_sorry ComputableReal.toReal_eq_of_approx_near
 assert_no_sorry bisectLimit_mem_spectrum_of_sturm_enum
 assert_no_sorry bisectLimit_is_eigenvalue_of_sturm
+assert_no_sorry bisectNth_converges_to_ith_of_sturm_enum
+assert_no_sorry card_filter_lt_eq_eigenvalues
 assert_no_sorry bisectNth_converges_to_ith_of_sturm
 -- The reductions must not rest on project debt: `sorryAx`-free AND free of every
 -- in-house axiom (the parent `countEigsBelow_eq_spectrum_count` in particular).
@@ -1598,6 +1705,9 @@ assert_pure_kernel countEigsBelow_mono_of_sturm
 assert_pure_kernel ComputableReal.toReal_eq_of_approx_near
 assert_pure_kernel bisectLimit_mem_spectrum_of_sturm_enum
 assert_pure_kernel bisectLimit_is_eigenvalue_of_sturm
+assert_pure_kernel bisectNth_converges_to_ith_of_sturm_enum
+assert_pure_kernel RatHermitian.range_eigenvalues_eq_spectrum
+assert_pure_kernel card_filter_lt_eq_eigenvalues
 assert_pure_kernel bisectNth_converges_to_ith_of_sturm
 
 
