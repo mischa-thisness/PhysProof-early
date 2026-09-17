@@ -249,11 +249,14 @@ companions of `stones_theorem_forward`, `spectralGenerator_extends` and
 convention's own criterion (s901). A hypothesis type cannot be repaired by
 improving a proof; it has to be replaced. This is the replacement.
 
-**Status: the target, with no consumer migrated.** Nothing in the tree uses this
-predicate yet. It is shipped with `pvmRepresentsBorel_self` so that it is not
-merely a definition nobody has shown to be satisfiable, but the six
-`StonesTheorem` sites and the `SpectralTheorem` uniqueness site still quantify
-over the old one, and moving them is where the carrier count changes. -/
+**Status (s904): the migration target, now in use.** `pvmRepresentsBorel_self`
+shows it is satisfiable; `SpectralMeasure.RepresentsBorel` wraps it at the
+`SpectralMeasure` level, and every theorem that quantified over the old predicate
+(the six `StonesTheorem` sites and `functionalCalculus_polynomial` here; the
+`spectralMeasure_unique` site named in earlier drafts was deleted at s839) has a
+pure-kernel `_borel` twin over it, pinned against both refuted axioms (road-001
+U4c). The originals still exist, so the carrier count does not move until U6
+deletes them: the twins add clean names, they do not remove contaminated ones. -/
 def PVMRepresentsBorel (T : UnboundedOperator H)
     (pvm : ProjectionValuedMeasure H) : Prop :=
   (T.domain : Set H)
