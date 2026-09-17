@@ -1,0 +1,27 @@
+import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
+
+open PhysProof.Constructive
+
+/-- Witness at the smallest parameters d = 1, L = 1: the origin, direction 0. -/
+def probeWitness_LatticeLinkVar : LatticeLinkVar 1 1 where
+  site := fun _ _ => 0
+  direction := 0
+
+/-- Physical dimension d = 4, any L: the origin link in direction 0. -/
+def probeWitness_LatticeLinkVar_d4 (L : ℕ) : LatticeLinkVar 4 L where
+  site := fun _ _ => 0
+  direction := 0
+
+/-- Inhabited for every d > 0 (Fin d nonempty) and every L. -/
+def probeWitness_LatticeLinkVar_general (d L : ℕ) [NeZero d] : LatticeLinkVar d L where
+  site := fun _ _ => 0
+  direction := 0
+
+/-- Parameter dependence: at d = 0 the structure is EMPTY (direction : Fin 0). -/
+theorem probeEmpty_LatticeLinkVar_d0 (L : ℕ) : IsEmpty (LatticeLinkVar 0 L) :=
+  ⟨fun v => v.direction.elim0⟩
+
+#print axioms probeWitness_LatticeLinkVar
+#print axioms probeWitness_LatticeLinkVar_d4
+#print axioms probeWitness_LatticeLinkVar_general
+#print axioms probeEmpty_LatticeLinkVar_d0

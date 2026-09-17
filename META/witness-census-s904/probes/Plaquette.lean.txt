@@ -1,0 +1,24 @@
+import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
+
+open PhysProof.Constructive
+
+/-- Probe A: Plaquette at d = 2 (the smallest dimension with two distinct
+directions), L = 1, sited at the origin, spanning directions 0 and 1. -/
+def probeWitness_Plaquette : Plaquette 2 1 :=
+  { site := fun _ _ => 0
+    dir1 := 0
+    dir2 := 1
+    distinct := by decide }
+
+#print axioms probeWitness_Plaquette
+
+/-- Parameter dependence: the `distinct : dir1 ≠ dir2` field over `Fin d`
+makes `Plaquette d L` EMPTY for d ≤ 1 (no two distinct directions). -/
+theorem probeEmpty_Plaquette_d1 (L : ℕ) : IsEmpty (Plaquette 1 L) :=
+  ⟨fun p => p.distinct (Subsingleton.elim _ _)⟩
+
+theorem probeEmpty_Plaquette_d0 (L : ℕ) : IsEmpty (Plaquette 0 L) :=
+  ⟨fun p => p.dir1.elim0⟩
+
+#print axioms probeEmpty_Plaquette_d1
+#print axioms probeEmpty_Plaquette_d0

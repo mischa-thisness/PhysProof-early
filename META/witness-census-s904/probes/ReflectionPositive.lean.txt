@@ -1,0 +1,13 @@
+import PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity
+
+open PhysProof PhysProof.ReflPos
+
+/-- Probe A: the zero two-point form is reflection-positive. Degenerate witness. -/
+noncomputable def probeWitness_ReflectionPositive : ReflectionPositive where
+  S₂ := fun _ _ => 0
+  bilinear_left := by intros; simp
+  bilinear_right := by intros; simp
+  symmetry := by intros; rfl
+  positivity := by intros; exact le_refl 0
+
+#print axioms probeWitness_ReflectionPositive

@@ -1,0 +1,22 @@
+import PhysProof.Foundations.Pregeometry.TensorNetwork
+
+open PhysProof.Pregeometry
+
+/-- Probe A: minimal named witness. Fields numBulk/numBoundary are unconstrained;
+    bondDim_ge : 2 ≤ bondDim is met by bondDim := 2; isPerfect defaults to the
+    named axiom IsPerfectHaPPY.placeholder. -/
+def probeWitness_HaPPYCode : HaPPYCode :=
+  { numBulk := 0
+    numBoundary := 0
+    bondDim := 2
+    bondDim_ge := le_refl 2 }
+
+/-- Same, with the paper's pentagon-code parameters (one bulk, five boundary, χ = 2). -/
+def probeWitness_HaPPYCode_pentagon : HaPPYCode :=
+  { numBulk := 1
+    numBoundary := 5
+    bondDim := 2
+    bondDim_ge := le_refl 2 }
+
+#print axioms probeWitness_HaPPYCode
+#print axioms probeWitness_HaPPYCode_pentagon

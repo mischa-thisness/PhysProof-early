@@ -1,0 +1,25 @@
+import PhysProof.Physics.QFT.Constructive.ClusterExpansion
+
+open PhysProof.ClusterExpansion
+
+/-- Degenerate polymer type: one polymer of size 1. -/
+instance probePolymerType_Unit : PolymerType Unit where
+  size := fun _ => 1
+  size_pos := fun _ => Nat.one_pos
+
+/-- Degenerate polymer model: nothing is incompatible, all activities are zero. -/
+noncomputable def probeModel_Unit : PolymerModel Unit where
+  incompatible := fun _ _ => False
+  incomp_symm := fun _ _ h => h.elim
+  incomp_irrefl := fun _ h => h
+  activity := fun _ => 0
+
+noncomputable def probeWitness_KoteckyPreissCondition :
+    KoteckyPreissCondition probeModel_Unit where
+  sizeFunction := fun _ => 0
+  sizeFunction_nonneg := fun _ => le_refl 0
+  kp_bound := by
+    intro p S _
+    simp [probeModel_Unit]
+
+#print axioms probeWitness_KoteckyPreissCondition

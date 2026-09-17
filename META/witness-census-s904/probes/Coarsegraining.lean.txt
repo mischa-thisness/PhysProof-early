@@ -1,0 +1,32 @@
+import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy
+
+open PhysProof.CyclicUniverse Matrix
+
+/-- Probe A: the trivial coarse-graining of a D-dimensional space into ONE macrostate
+(the whole space), projector = identity, dim = D. Instantiated for every D. -/
+noncomputable def probeWitness_Coarsegraining (D : ℕ) : Coarsegraining D 1 :=
+  { M := fun _ => 1
+    dim := fun _ => D
+    herm := by
+      intro a i j
+      by_cases h : i = j
+      · subst h; simp
+      · simp [h, Ne.symm h]
+    complete := by simp }
+
+/-- Probe A' (physical): D = 2, m = 2, two one-dimensional macrostates
+(projectors onto |0⟩ and |1⟩). -/
+noncomputable def probeWitness_Coarsegraining_2 : Coarsegraining 2 2 :=
+  { M := fun a => Matrix.diagonal (fun i => if i = a then (1 : ℂ) else 0)
+    dim := fun _ => 1
+    herm := by
+      intro a i j
+      by_cases h : i = j
+      · subst h; simp [Matrix.diagonal_apply_eq]
+      · simp [Matrix.diagonal_apply_ne _ h, Matrix.diagonal_apply_ne _ (Ne.symm h)]
+    complete := by
+      ext i j
+      simp [Matrix.sum_apply, Matrix.diagonal_apply, Matrix.one_apply] }
+
+#print axioms probeWitness_Coarsegraining
+#print axioms probeWitness_Coarsegraining_2

@@ -1,0 +1,19 @@
+import PhysProof.Foundations.QuantumDarwinism.Einselection
+
+open scoped TensorProduct
+open PhysProof.QuantumDarwinism
+
+/-- Probe: is `PureDecoherenceModel d H_S H_E` inhabited? d = 1, H_S = H_E = ℂ,
+single pointer state 1, environment state 1 for all times. -/
+noncomputable def probeWitness_PureDecoherenceModel : PureDecoherenceModel 1 ℂ ℂ where
+  pointer_states := fun _ => (1 : ℂ)
+  hortho := by
+    refine ⟨fun i => by simp, fun i j hij => absurd (Subsingleton.elim i j) hij⟩
+  env_init := (1 : ℂ)
+  henv_norm := by simp
+  amplitudes := fun _ => (1 : ℂ)
+  hnorm := by simp
+  env_evolved := fun _ _ => (1 : ℂ)
+  henv_evolved_norm := by intro t i; simp
+
+#print axioms probeWitness_PureDecoherenceModel

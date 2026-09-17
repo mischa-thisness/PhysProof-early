@@ -1,0 +1,55 @@
+import PhysProof.Analysis.UnboundedOperator.PVMIntegration
+
+open PhysProof Filter Set
+
+open Classical in
+/-- Probe A: the point-mass (Dirac) 4-component PVM at the origin of `ℝ⁴`
+on `H = ℂ` — the direct transcript of the file's own 1-D `dpvm` witness
+with `Set ℝ` replaced by `Set (Fin 4 → ℝ)`. -/
+noncomputable def probeWitness_ProjectionValuedMeasure4 : ProjectionValuedMeasure4 ℂ where
+  proj S := if (0 : Fin 4 → ℝ) ∈ S then OrthogonalProjection.id else OrthogonalProjection.zero
+  proj_empty := if_neg (Set.notMem_empty _)
+  proj_univ := if_pos (Set.mem_univ _)
+  proj_inter S T := by
+    by_cases hS : (0 : Fin 4 → ℝ) ∈ S <;> by_cases hT : (0 : Fin 4 → ℝ) ∈ T <;>
+      simp [Set.mem_inter_iff, hS, hT, OrthogonalProjection.id,
+        OrthogonalProjection.zero, ContinuousLinearMap.comp_zero]
+  proj_iUnion_disjoint g hdisj x := by
+    by_cases hU : (0 : Fin 4 → ℝ) ∈ ⋃ i, g i
+    · obtain ⟨i₀, hi₀⟩ := Set.mem_iUnion.mp hU
+      rw [if_pos hU]
+      have hterm : ∀ i : ℕ,
+          ((if (0 : Fin 4 → ℝ) ∈ g i then OrthogonalProjection.id
+            else OrthogonalProjection.zero (H := ℂ)).toClm x)
+            = if i = i₀ then x else 0 := by
+        intro i
+        by_cases hii : i = i₀
+        · subst hii; rw [if_pos hi₀, if_pos rfl]; rfl
+        · have hnot : (0 : Fin 4 → ℝ) ∉ g i := fun hmem =>
+            Set.disjoint_left.mp (hdisj hii) hmem hi₀
+          rw [if_neg hnot, if_neg hii]; rfl
+      apply tendsto_atTop_of_eventually_const (i₀ := i₀ + 1)
+      intro m hm
+      calc (Finset.range m).sum (fun i =>
+              (if (0 : Fin 4 → ℝ) ∈ g i then OrthogonalProjection.id
+               else OrthogonalProjection.zero (H := ℂ)).toClm x)
+          = (Finset.range m).sum (fun i => if i = i₀ then x else 0) :=
+            Finset.sum_congr rfl (fun i _ => hterm i)
+        _ = x := by
+            rw [Finset.sum_ite_eq' (Finset.range m) i₀ (fun _ => x)]
+            rw [if_pos (Finset.mem_range.mpr (by omega))]
+    · rw [if_neg hU]
+      have hall : ∀ i : ℕ, (0 : Fin 4 → ℝ) ∉ g i := fun i hmem =>
+        hU (Set.mem_iUnion.mpr ⟨i, hmem⟩)
+      have hz : ∀ m, (Finset.range m).sum (fun i =>
+          (if (0 : Fin 4 → ℝ) ∈ g i then OrthogonalProjection.id
+           else OrthogonalProjection.zero (H := ℂ)).toClm x) = 0 := by
+        intro m
+        refine Finset.sum_eq_zero (fun i _ => ?_)
+        rw [if_neg (hall i)]; rfl
+      simp only [hz]
+      have hzz : (OrthogonalProjection.zero (H := ℂ)).toClm x = 0 := rfl
+      rw [hzz]
+      exact tendsto_const_nhds
+
+#print axioms probeWitness_ProjectionValuedMeasure4

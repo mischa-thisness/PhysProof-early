@@ -1,0 +1,17 @@
+import PhysProof.Physics.QFT.Constructive.ClusterExpansion
+
+open PhysProof.ClusterExpansion
+
+/-- The simplest polymer type: one polymer of size 1. -/
+instance probeInst_PolymerType_Unit : PolymerType Unit where
+  size := fun _ => 1
+  size_pos := fun _ => Nat.one_pos
+
+/-- Probe A: the one-polymer model with no incompatibilities and zero activity. -/
+noncomputable def probeWitness_PolymerModel : PolymerModel Unit where
+  incompatible := fun _ _ => False
+  incomp_symm := fun _ _ h => h.elim
+  incomp_irrefl := fun _ h => h
+  activity := fun _ => 0
+
+#print axioms probeWitness_PolymerModel

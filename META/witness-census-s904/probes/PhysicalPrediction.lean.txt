@@ -1,0 +1,13 @@
+import PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence
+
+open PhysProof
+
+/-- Probe A: `PhysicalPrediction` at dim = 2, the zero 2x2 Hamiltonian, precision 1. -/
+noncomputable def probeWitness_PhysicalPrediction : PhysicalPrediction :=
+  { dim := 2
+    dim_ge := le_refl 2
+    hamiltonian := { entries := 0, sym := fun _ _ => rfl }
+    precision := 1
+    precision_pos := by norm_num }
+
+#print axioms probeWitness_PhysicalPrediction

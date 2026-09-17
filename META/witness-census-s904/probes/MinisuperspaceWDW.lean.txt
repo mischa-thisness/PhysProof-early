@@ -1,0 +1,16 @@
+import PhysProof.Physics.Quantum.WheelerDeWitt
+
+open PhysProof.WheelerDeWitt
+
+/-- Degenerate witness: Λ = 0, flat (k = 0). -/
+def probeWitness_MinisuperspaceWDW : MinisuperspaceWDW :=
+  { cosmologicalConstant := 0
+    spatialCurvature := 0 }
+
+/-- Physical witness: closed de Sitter, Λ = 1, k = +1 (the case the docstring names). -/
+def probeWitness_MinisuperspaceWDW_physical : MinisuperspaceWDW :=
+  { cosmologicalConstant := 1
+    spatialCurvature := 1 }
+
+#print axioms probeWitness_MinisuperspaceWDW
+#print axioms probeWitness_MinisuperspaceWDW_physical

@@ -1,0 +1,19 @@
+import PhysProof.Targets.RiemannHypothesis
+
+open PhysProof.RiemannHypothesis Complex
+
+/-- Probe A: a nontrivial zeta zero. Compiles EXCEPT the `isZero` field.
+Obstruction (s904 census): no nontrivial zero has a closed form, so `val` cannot be
+a literal (1/2 + 14.134725 i is only an approximation); a kernel witness must be
+`Classical.choose` of an existence theorem `∃ s, 0 < s.re ∧ s.re < 1 ∧ riemannZeta s = 0`
+(Hardy 1914 / argument-principle certificate). Mathlib (ZetaZeros.lean) proves only
+closedness + discreteness of `riemannZetaZeros`, never nonemptiness in the strip.
+The trivial zeros `riemannZeta_neg_two_mul_nat_add_one` are excluded by `re_pos`.
+Probe B (EMPTY) is not attempted: the structure is mathematically inhabited. -/
+noncomputable def probeWitness_NontrivialZetaZero : NontrivialZetaZero where
+  val := ⟨1/2, 14.134725⟩
+  re_pos := by norm_num
+  re_lt_one := by norm_num
+  isZero := by exact?
+
+#print axioms probeWitness_NontrivialZetaZero

@@ -1,0 +1,15 @@
+import PhysProof.Physics.QFT.Constructive.TransferMatrix
+
+open PhysProof.Constructive
+
+/-- Probe: is `OSKernelDecomposition G N` inhabited? Trivial group `Unit`, N = 1,
+all actions identically zero. -/
+noncomputable def probeWitness_OSKernelDecomposition : OSKernelDecomposition Unit 1 where
+  temporalAction := fun _ _ => 0
+  spatialAction := fun _ => 0
+  kineticAction := fun _ _ => 0
+  decomposition := by intro U V; simp
+  spatialAction_nonneg := by intro U; exact le_refl 0
+  kineticAction_symm := by intro U V; rfl
+
+#print axioms probeWitness_OSKernelDecomposition

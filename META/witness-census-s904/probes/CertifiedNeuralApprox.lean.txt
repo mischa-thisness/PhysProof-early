@@ -1,0 +1,43 @@
+import PhysProof.Foundations.ComputableAnalysis.NeuralApproximation
+
+open PhysProof
+
+-- Probe A (witness census c05, s904): n = k = 1, f = 0, domain = univ,
+-- zero-width hidden layer, ε = 1. The MLP output is identically 0.
+noncomputable def probeWitness_CertifiedNeuralApprox :
+    CertifiedNeuralApprox 1 1 (fun _ => 0) Set.univ where
+  hiddenDim := 0
+  W₁ := 0
+  b₁ := 0
+  W₂ := 0
+  b₂ := 0
+  ε := 1
+  ε_pos := one_pos
+  approx_bound := by
+    intro x _ i
+    simp [reluMLP]
+
+#print axioms probeWitness_CertifiedNeuralApprox
+
+-- Physical witness: the network computes relu exactly (hidden width 1,
+-- W₁ = W₂ = 1, biases 0) so the target f = relu is matched with error 0 ≤ ε.
+noncomputable def probeWitness_CertifiedNeuralApprox_relu :
+    CertifiedNeuralApprox 1 1 (fun x i => relu (x i)) Set.univ where
+  hiddenDim := 1
+  W₁ := 1
+  b₁ := 0
+  W₂ := 1
+  b₂ := 0
+  ε := 1
+  ε_pos := one_pos
+  approx_bound := by
+    intro x _ i
+    have hi : i = 0 := Subsingleton.elim _ _
+    subst hi
+    have h : reluMLP (1 : Matrix (Fin 1) (Fin 1) ℝ) 0 (1 : Matrix (Fin 1) (Fin 1) ℝ) 0 x 0
+        = relu (x 0) := by
+      simp [reluMLP, Matrix.one_apply]
+    rw [h, sub_self, abs_zero]
+    exact zero_le_one
+
+#print axioms probeWitness_CertifiedNeuralApprox_relu

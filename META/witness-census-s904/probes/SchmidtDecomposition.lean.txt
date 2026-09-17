@@ -1,0 +1,32 @@
+import PhysProof.Foundations.QuantumDarwinism.Envariance
+
+open scoped TensorProduct
+open PhysProof.QuantumDarwinism
+
+-- Probe A (witness census c05, s904): d = 1, H_S = H_E = EuclideanSpace ℂ (Fin 1).
+-- A rank-1 Schmidt decomposition (product state, coefficient 1).
+noncomputable def probeWitness_SchmidtDecomposition :
+    SchmidtDecomposition 1 (EuclideanSpace ℂ (Fin 1)) (EuclideanSpace ℂ (Fin 1)) where
+  system_basis := EuclideanSpace.basisFun (Fin 1) ℂ
+  env_basis := EuclideanSpace.basisFun (Fin 1) ℂ
+  system_ortho := (EuclideanSpace.basisFun (Fin 1) ℂ).orthonormal
+  env_ortho := (EuclideanSpace.basisFun (Fin 1) ℂ).orthonormal
+  coefficients := fun _ => 1
+  hcoeff_nonneg := fun _ => zero_le_one
+  hcoeff_norm := by simp
+
+#print axioms probeWitness_SchmidtDecomposition
+
+-- Physical witness: d = 2, Bell-type state, coefficients 1/√2 each (Schmidt rank 2).
+noncomputable def probeWitness_SchmidtDecomposition_bell :
+    SchmidtDecomposition 2 (EuclideanSpace ℂ (Fin 2)) (EuclideanSpace ℂ (Fin 2)) where
+  system_basis := EuclideanSpace.basisFun (Fin 2) ℂ
+  env_basis := EuclideanSpace.basisFun (Fin 2) ℂ
+  system_ortho := (EuclideanSpace.basisFun (Fin 2) ℂ).orthonormal
+  env_ortho := (EuclideanSpace.basisFun (Fin 2) ℂ).orthonormal
+  coefficients := fun _ => 1 / Real.sqrt 2
+  hcoeff_nonneg := fun _ => by positivity
+  hcoeff_norm := by
+    simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+
+#print axioms probeWitness_SchmidtDecomposition_bell

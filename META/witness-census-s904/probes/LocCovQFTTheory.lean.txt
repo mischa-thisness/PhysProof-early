@@ -1,0 +1,26 @@
+import PhysProof.Physics.QFT.Axioms.LCQFT
+
+open CategoryTheory
+open PhysProof.LCQFT
+
+/-- Degenerate witness: the constant functor to `Unit` (one observable, trivial push). -/
+noncomputable def probeWitness_LocCovQFTTheory : LocCovQFTTheory where
+  algebra := fun _ => PUnit
+  push := fun _ _ => PUnit.unit
+  push_id := fun _ _ => rfl
+  push_comp := fun _ _ _ => rfl
+  einsteinCausality := fun _ _ _ _ _ _ _ _ => rfl
+  timeSlice := fun _ _ _ _ => fun _ => ⟨PUnit.unit, rfl⟩
+
+/-- Less degenerate witness: the constant functor to `ℕ` with identity push
+    (a non-trivial observable algebra, but morphism-independent). -/
+noncomputable def probeWitnessConst_LocCovQFTTheory : LocCovQFTTheory where
+  algebra := fun _ => ℕ
+  push := fun _ a => a
+  push_id := fun _ _ => rfl
+  push_comp := fun _ _ _ => rfl
+  einsteinCausality := fun _ _ _ _ _ _ _ _ => rfl
+  timeSlice := fun _ _ _ _ => Function.surjective_id
+
+#print axioms probeWitness_LocCovQFTTheory
+#print axioms probeWitnessConst_LocCovQFTTheory

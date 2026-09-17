@@ -1,0 +1,22 @@
+import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
+
+open PhysProof
+
+/-- Simplest interpreter: empty program set, every program diverges. -/
+noncomputable def probeWitness_PrefixFreeInterpreter_empty : PrefixFreeInterpreter :=
+  { programs := ∅
+    length := fun _ => 0
+    kraft_inequality := KraftInequalityHolds.empty_programs (fun _ => 0)
+    eval := fun _ => none }
+
+/-- Probe A: `ComputableMeasure` at the empty interpreter, with the zero measure.
+    `dominated_by_prior` reduces to `0 ≤ 2^0 * M_U x`, which is `solomonoffPrior_nonneg`. -/
+noncomputable def probeWitness_ComputableMeasure :
+    ComputableMeasure probeWitness_PrefixFreeInterpreter_empty :=
+  { prob := fun _ => 0
+    nonneg := fun _ => le_refl 0
+    descriptionLength := 0
+    dominated_by_prior := fun x => by
+      simpa using solomonoffPrior_nonneg probeWitness_PrefixFreeInterpreter_empty x }
+
+#print axioms probeWitness_ComputableMeasure

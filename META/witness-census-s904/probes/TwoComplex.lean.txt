@@ -1,0 +1,14 @@
+import PhysProof.Foundations.Pregeometry.SpinfoamModel
+
+open PhysProof.Pregeometry
+
+/-- One vertex, one loop edge, one face bounded by that loop. -/
+noncomputable def probeWitness_TwoComplex : TwoComplex where
+  Vertices := Fin 1
+  Edges := Fin 1
+  Faces := Fin 1
+  edgeSource := fun _ => 0
+  edgeTarget := fun _ => 0
+  faceBoundary := fun _ => [0]
+
+#print axioms probeWitness_TwoComplex

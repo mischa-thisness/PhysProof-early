@@ -1,0 +1,44 @@
+import PhysProof.Foundations.Pregeometry.Sprinkling
+
+open PhysProof.Pregeometry
+
+/-- Degenerate witness: zero sprinkled points into the one-point spacetime, density 1. -/
+noncomputable def probeWitness_Sprinkling : Sprinkling pointSpacetime 1 where
+  Points := Fin 0
+  embed := Fin.elim0
+  embed_injective := fun a => a.elim0
+  density_pos := one_pos
+
+#print axioms probeWitness_Sprinkling
+
+/-- One sprinkled point into the one-point spacetime. -/
+noncomputable def probeWitness_Sprinkling_one : Sprinkling pointSpacetime 1 where
+  Points := Fin 1
+  embed := fun _ => PUnit.unit
+  embed_injective := fun a b _ => Subsingleton.elim a b
+  density_pos := one_pos
+
+#print axioms probeWitness_Sprinkling_one
+
+/-- Two sprinkled points into the two-point antichain spacetime, density 2:
+    the induced causal order is genuinely a partial order with a spacelike pair. -/
+noncomputable def probeWitness_Sprinkling_pair : Sprinkling spacelikePairSpacetime 2 where
+  Points := Bool
+  embed := id
+  embed_injective := fun _ _ h => h
+  density_pos := two_pos
+
+#print axioms probeWitness_Sprinkling_pair
+
+/-- Parameter dependence: density ≤ 0 makes the structure empty, and this is
+    the only way it can be empty (any manifold admits the Fin 0 sprinkling). -/
+theorem probeEmpty_Sprinkling_nonpos_density (M : LorentzianManifold) (d : ℝ) (hd : d ≤ 0) :
+    IsEmpty (Sprinkling M d) :=
+  ⟨fun S => absurd S.density_pos (not_lt.mpr hd)⟩
+
+theorem probeInhabited_Sprinkling_pos_density (M : LorentzianManifold) (d : ℝ) (hd : 0 < d) :
+    Nonempty (Sprinkling M d) :=
+  ⟨{ Points := PEmpty, embed := PEmpty.elim, embed_injective := fun a => a.elim, density_pos := hd }⟩
+
+#print axioms probeEmpty_Sprinkling_nonpos_density
+#print axioms probeInhabited_Sprinkling_pos_density

@@ -1,0 +1,12 @@
+import PhysProof.Targets.HolographicEntropy
+
+open PhysProof.HolographicEntropy
+
+/-- Probe A: named witness for `RTSetup` (no parameters). Degenerate values:
+    boundary of size 0, G = 1. -/
+noncomputable def probeWitness_RTSetup : RTSetup :=
+  { boundarySize := 0
+    G_newton := 1
+    G_pos := by norm_num }
+
+#print axioms probeWitness_RTSetup

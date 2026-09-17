@@ -1,0 +1,22 @@
+import PhysProof.Analysis.UnboundedOperator.Semigroup
+
+open PhysProof
+
+/-- Probe A: the constant identity semigroup T(t) = I on H = ℂ. Degenerate witness. -/
+noncomputable def probeWitness_C0Semigroup : C0Semigroup ℂ where
+  T := fun _ => ContinuousLinearMap.id ℂ ℂ
+  map_zero := rfl
+  map_add := by intros; rfl
+  strong_continuity := fun _ => continuous_const
+
+#print axioms probeWitness_C0Semigroup
+
+/-- Probe A': the constant identity semigroup on an arbitrary Hilbert space (parameter-independent). -/
+noncomputable def probeWitness_C0Semigroup_general (H : Type*) [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] : C0Semigroup H where
+  T := fun _ => ContinuousLinearMap.id ℂ H
+  map_zero := rfl
+  map_add := by intros; rfl
+  strong_continuity := fun _ => continuous_const
+
+#print axioms probeWitness_C0Semigroup_general

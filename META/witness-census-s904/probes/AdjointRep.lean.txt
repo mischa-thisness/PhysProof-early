@@ -1,0 +1,30 @@
+import PhysProof.Physics.Classical.YangMillsClassical
+
+open PhysProof
+
+/-- Probe A: the trivial adjoint representation Ad(g) = id, for ANY group G and
+    ANY normed space gAlg. -/
+noncomputable def probeWitness_AdjointRep (G : Type*) [Group G] (gAlg : Type*)
+    [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg] : AdjointRep G gAlg :=
+  { toFun := fun _ => ContinuousLinearMap.id ℝ gAlg
+    map_mul := fun _ _ => rfl
+    map_one := rfl
+    bracket_equivariant := fun _ _ _ _ => rfl }
+
+/-- Concrete instantiation: trivial group, gAlg = ℝ. -/
+noncomputable def probeWitness_AdjointRep_concrete : AdjointRep Unit ℝ :=
+  probeWitness_AdjointRep Unit ℝ
+
+/-- Probe C (rigidity): `bracket_equivariant` quantifies over EVERY binary function
+    `bracket : gAlg → gAlg → gAlg`, including the constant functions; so every
+    inhabitant is forced to be the trivial representation. -/
+theorem probeRigid_AdjointRep {G : Type*} [Group G] {gAlg : Type*}
+    [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg] (Ad : AdjointRep G gAlg) (g : G) :
+    Ad.toFun g = ContinuousLinearMap.id ℝ gAlg := by
+  ext c
+  have h := Ad.bracket_equivariant g (fun _ _ => c) 0 0
+  simpa using h
+
+#print axioms probeWitness_AdjointRep
+#print axioms probeWitness_AdjointRep_concrete
+#print axioms probeRigid_AdjointRep

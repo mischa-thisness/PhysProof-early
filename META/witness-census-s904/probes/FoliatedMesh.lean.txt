@@ -1,0 +1,33 @@
+import PhysProof.Foundations.Pregeometry.CausalDynamicalTriangulations
+
+open PhysProof.Pregeometry
+
+/-- Underlying mesh: a 2-vertex 1-simplex with unit edge (the c01 SimplicialMesh witness). -/
+noncomputable abbrev probeMesh_FoliatedMesh : SimplicialMesh 1 where
+  vertices := Fin 2
+  numSimplices := 1
+  edgeLengthSq := fun v w => if v = w then 0 else 1
+  symmetric := by
+    intro v w
+    by_cases h : v = w
+    · subst h; simp
+    · simp [h, Ne.symm h]
+  diagonal_zero := by intro v; simp
+  positive := by
+    intro v w hvw
+    simp [hvw]
+
+/-- Probe A: two vertices on adjacent time slices 0 and 1 joined by a single
+(timelike) edge; spacelike length² = 1, timelike length² = -1. -/
+noncomputable def probeWitness_FoliatedMesh : FoliatedMesh 1 where
+  mesh := probeMesh_FoliatedMesh
+  timeSlice := fun v => (show Fin 2 from v).val
+  causalEdge := by
+    intro v w _
+    fin_cases v <;> fin_cases w <;> simp
+  spacelikeEdgeSq := 1
+  timelikeEdgeSq := -1
+  spacelike_pos := by norm_num
+  timelike_neg := by norm_num
+
+#print axioms probeWitness_FoliatedMesh

@@ -1,0 +1,29 @@
+import PhysProof.Physics.QFT.Constructive.RenormalizationGroup
+
+open PhysProof.Constructive
+
+/-- Degenerate witness at N = 2: constant coupling g_k = 1, remainder r_k = -b₀ exactly
+    cancelling the one-loop term (so the recursion 1 = 1 + b₀ - b₀ holds), p₀ ≡ 1,
+    C_sf = |b₀| + 1, C_lf = 1. The remainder bound |−b₀| ≤ (|b₀|+1)·1 + 1·exp(−1) holds
+    because exp(−1) > 0. -/
+noncomputable def probeWitness_CouplingRecursion : CouplingRecursion :=
+  { N := 2
+    hN := le_refl 2
+    b₀ := betaCoefficient_SUN 2
+    hb₀ := rfl
+    C_sf := |betaCoefficient_SUN 2| + 1
+    hC_sf := by positivity
+    C_lf := 1
+    hC_lf := one_pos
+    p₀ := fun _ => 1
+    hp₀_pos := fun _ _ => one_pos
+    g := fun _ => 1
+    hg_pos := fun _ => one_pos
+    r := fun _ => -betaCoefficient_SUN 2
+    recursion := fun _ => by ring
+    remainder_bound := fun _ => by
+      have h1 : (0:ℝ) < Real.exp (-1) := Real.exp_pos _
+      simp only [abs_neg, one_pow, mul_one, one_mul]
+      linarith }
+
+#print axioms probeWitness_CouplingRecursion

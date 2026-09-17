@@ -1,0 +1,11 @@
+import PhysProof.Physics.CondensedMatter.CrystalLattice
+
+open PhysProof
+
+/-- Probe A: the simple cubic lattice in every dimension d — standard basis of ℝ^d. -/
+noncomputable def probeWitness_BravaisLattice (d : ℕ) : BravaisLattice d :=
+  { basis := (EuclideanSpace.basisFun (Fin d) ℝ).toBasis
+    linearIndependent := (EuclideanSpace.basisFun (Fin d) ℝ).toBasis.linearIndependent }
+
+#check (probeWitness_BravaisLattice 3 : BravaisLattice 3)
+#print axioms probeWitness_BravaisLattice

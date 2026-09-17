@@ -1,0 +1,52 @@
+import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
+
+open MeasureTheory
+open PhysProof
+
+/-- Probe A (degenerate): H = ℝ, mean 0, covariance 0, measure δ₀. -/
+noncomputable def probeWitness_GaussianMeasure : GaussianMeasure ℝ where
+  mean := 0
+  covariance := 0
+  covariance_pos := by intro x; simp
+  covariance_symm := by intro x y; simp
+  measure := Measure.dirac 0
+  isProbability := inferInstance
+  charFunction := GaussianCharFunctionHolds.dirac_zero_covariance (0 : ℝ)
+  mgf := by
+    intro k
+    refine ⟨?_, ?_⟩
+    · exact integrable_dirac (by simp)
+    · rw [integral_dirac]
+      simp
+
+#print axioms probeWitness_GaussianMeasure
+
+open ProbabilityTheory in
+/-- Probe A' (physical): H = ℝ, mean 0, covariance = identity (variance 1),
+measure = Mathlib's `gaussianReal 0 1` — the standard normal. -/
+noncomputable def probeWitness_GaussianMeasure_physical : GaussianMeasure ℝ where
+  mean := 0
+  covariance := 1
+  covariance_pos := by intro x; simp; positivity
+  covariance_symm := by intro x y; simp
+  measure := gaussianReal 0 1
+  isProbability := inferInstance
+  charFunction := by
+    intro ξ
+    rw [charFun_gaussianReal]
+    simp [sq]
+  mgf := by
+    intro k
+    have hinner : ∀ x : ℝ, @inner ℝ ℝ _ k x = k * x := fun x => by rw [real_inner_eq_re_inner]; simp [mul_comm]
+    simp only [hinner]
+    refine ⟨?_, ?_⟩
+    · exact integrable_exp_mul_gaussianReal (μ := 0) (v := 1) k
+    · have h := mgf_gaussianReal (p := gaussianReal 0 1) (X := id) (μ := 0) (v := 1)
+        (by simp) k
+      simp only [mgf, id] at h
+      rw [h]
+      congr 1
+      simp [ContinuousLinearMap.one_apply]
+      ring
+
+#print axioms probeWitness_GaussianMeasure_physical

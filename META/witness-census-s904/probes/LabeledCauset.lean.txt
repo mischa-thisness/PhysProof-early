@@ -1,0 +1,13 @@
+import PhysProof.Foundations.Pregeometry.ClassicalSequentialGrowth
+
+open PhysProof.Pregeometry
+
+/-- Two-element chain 0 ≺ 1 (a genuine, non-degenerate causet). -/
+noncomputable def probeWitness_LabeledCauset : LabeledCauset where
+  size := 2
+  order := fun i j => i ≤ j
+  order_refl := fun i => le_refl i
+  order_antisymm := fun _ _ h1 h2 => le_antisymm h1 h2
+  order_trans := fun _ _ _ h1 h2 => le_trans h1 h2
+
+#print axioms probeWitness_LabeledCauset

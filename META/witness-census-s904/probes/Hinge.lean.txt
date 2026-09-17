@@ -1,0 +1,27 @@
+import PhysProof.Foundations.Pregeometry.ReggeCalculus
+
+open PhysProof.Pregeometry
+
+/-- Underlying mesh: an equilateral triangle (3 vertices, all edges length² = 1) in d = 2. -/
+noncomputable abbrev probeMesh_Hinge : SimplicialMesh 2 where
+  vertices := Fin 3
+  numSimplices := 1
+  edgeLengthSq := fun v w => if v = w then 0 else 1
+  symmetric := by
+    intro v w
+    by_cases h : v = w
+    · subst h; simp
+    · simp [h, Ne.symm h]
+  diagonal_zero := by intro v; simp
+  positive := by
+    intro v w hvw
+    simp [hvw]
+
+/-- Probe A: in d = 2 a hinge is a single vertex (codimension 2, card = 1);
+the one incident triangle contributes dihedral angle π/3. -/
+noncomputable def probeWitness_Hinge : Hinge 2 probeMesh_Hinge where
+  hingeVertices := ({0} : Finset (Fin 3))
+  card_eq := by simp
+  dihedralAngles := [Real.pi / 3]
+
+#print axioms probeWitness_Hinge

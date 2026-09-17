@@ -1,0 +1,19 @@
+import PhysProof.Foundations.Pregeometry.TensorNetwork
+
+open PhysProof.Pregeometry
+
+/-- Two sites joined by one bond of dimension 2 (complete graph on Fin 2). -/
+noncomputable def probeWitness_TensorNetwork : TensorNetwork (Fin 2) where
+  graph := ⊤
+  bondDim := fun v w => if v = w then 0 else 2
+  bondDim_symm := by
+    intro v w
+    by_cases h : v = w
+    · subst h; rfl
+    · simp [h, Ne.symm h]
+  bondDim_zero := by
+    intro v w hne
+    simp only [SimpleGraph.top_adj, not_not] at hne
+    simp [hne]
+
+#print axioms probeWitness_TensorNetwork

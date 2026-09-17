@@ -1,0 +1,27 @@
+import PhysProof.Foundations.Awareness.Empirical
+
+open PhysProof PhysProof.Awareness PhysicalAwareSystem
+
+/-- Degenerate witness: a zero-valued dimensionless Measurement with an empty citation,
+    theory window [0, 0]. -/
+noncomputable def probeWitness_IntervalBenchmarkExperiment : IntervalBenchmarkExperiment :=
+  { measured :=
+      { experimentName := ""
+        source := ""
+        doi := ""
+        year := 0
+        value := 0
+        uncertainty := 0
+        uncertainty_nonneg := le_refl 0
+        dimension := Dimension.dimensionless }
+    predictedLo := 0
+    predictedHi := 0 }
+
+/-- Physical witness: the hydrogen 1S-2S entry exactly as `pdgCodataBenchmarkEmpirical` builds it. -/
+noncomputable def probeWitness_IntervalBenchmarkExperiment_physical : IntervalBenchmarkExperiment :=
+  { measured := hydrogen_1s_2s
+    predictedLo := 2465000000000000
+    predictedHi := 2468000000000000 }
+
+#print axioms probeWitness_IntervalBenchmarkExperiment
+#print axioms probeWitness_IntervalBenchmarkExperiment_physical

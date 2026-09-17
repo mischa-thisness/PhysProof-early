@@ -1,0 +1,19 @@
+import PhysProof.Targets.NeuralVerification
+
+open PhysProof
+
+/-- Probe A: the degenerate point interval [0, 0]. -/
+def probeWitness_Interval : Interval :=
+  { lo := 0
+    hi := 0
+    valid := le_refl 0 }
+
+#print axioms probeWitness_Interval
+
+/-- A non-degenerate interval [0, 1]. -/
+def probeWitness_Interval_01 : Interval :=
+  { lo := 0
+    hi := 1
+    valid := zero_le_one }
+
+#print axioms probeWitness_Interval_01

@@ -1,0 +1,27 @@
+import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
+
+open PhysProof
+
+/-- Degenerate witness: no programs, zero length, everything diverges. -/
+noncomputable def probeWitness_PrefixFreeInterpreter : PrefixFreeInterpreter where
+  programs := (∅ : Set ℕ)
+  length := fun _ => 0
+  kraft_inequality := KraftInequalityHolds.empty_programs _
+  eval := fun _ => none
+
+#print axioms probeWitness_PrefixFreeInterpreter
+
+/-- Physical-ish witness: one program (code 0) of length 1 that outputs the
+    empty string; Kraft sum = 1/2 ≤ 1. -/
+noncomputable def probeWitness_PrefixFreeInterpreter_one : PrefixFreeInterpreter where
+  programs := ({0} : Set ℕ)
+  length := fun _ => 1
+  kraft_inequality := by
+    apply KraftInequalityHolds.of_summable_le_one
+    rw [tsum_eq_single (⟨0, rfl⟩ : ({0} : Set ℕ))]
+    · norm_num
+    · intro b hb
+      exact absurd (Subtype.ext (Set.mem_singleton_iff.mp b.2)) hb
+  eval := fun p => if p = 0 then some [] else none
+
+#print axioms probeWitness_PrefixFreeInterpreter_one

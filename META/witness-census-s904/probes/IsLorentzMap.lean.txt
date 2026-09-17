@@ -1,0 +1,16 @@
+import PhysProof.Physics.QFT.Axioms.MinkowskiCausal
+
+open PhysProof
+
+/-- Probe A: the identity is a Lorentz map. -/
+theorem probeWitness_IsLorentzMap : IsLorentzMap id :=
+  { map_sub := fun _ _ => rfl
+    map_inner := fun _ _ => rfl }
+
+/-- Non-identity witness: time reversal / total inversion x ↦ -x preserves the form. -/
+theorem probeWitness_IsLorentzMap_neg : IsLorentzMap (fun x => -x) :=
+  { map_sub := fun x y => by funext i; simp [Pi.sub_apply]; ring
+    map_inner := fun x y => by simp only [lorentzInner_apply, Pi.neg_apply]; ring }
+
+#print axioms probeWitness_IsLorentzMap
+#print axioms probeWitness_IsLorentzMap_neg

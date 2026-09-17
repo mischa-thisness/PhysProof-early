@@ -1,0 +1,24 @@
+import PhysProof.Targets.ItFromBitUAT
+
+open PhysProof
+
+/-- Probe A: DigitalEncoding with zero hidden units (m = 0) and all-zero
+weights/biases: the constant-zero network. -/
+def probeWitness_DigitalEncoding : DigitalEncoding :=
+  { m := 0
+    W₁ := 0
+    b₁ := fun _ => 0
+    W₂ := 0
+    b₂ := fun _ => 0 }
+
+#print axioms probeWitness_DigitalEncoding
+
+/-- A non-degenerate one-hidden-unit witness (identity-ish: relu(x)). -/
+def probeWitness_DigitalEncoding_m1 : DigitalEncoding :=
+  { m := 1
+    W₁ := fun _ _ => 1
+    b₁ := fun _ => 0
+    W₂ := fun _ _ => 1
+    b₂ := fun _ => 0 }
+
+#print axioms probeWitness_DigitalEncoding_m1

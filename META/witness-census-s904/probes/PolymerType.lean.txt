@@ -1,0 +1,16 @@
+import PhysProof.Physics.QFT.Constructive.ClusterExpansion
+
+open PhysProof.ClusterExpansion
+
+/-- Probe A: PolymerType at γ = Unit (one polymer of size 1). -/
+noncomputable def probeWitness_PolymerType : PolymerType Unit :=
+  { size := fun _ => 1
+    size_pos := fun _ => Nat.one_pos }
+
+/-- Probe A' (physical-ish): PolymerType at γ = ℕ, size = n+1. -/
+noncomputable def probeWitness_PolymerType_nat : PolymerType ℕ :=
+  { size := fun n => n + 1
+    size_pos := fun n => Nat.succ_pos n }
+
+#print axioms probeWitness_PolymerType
+#print axioms probeWitness_PolymerType_nat

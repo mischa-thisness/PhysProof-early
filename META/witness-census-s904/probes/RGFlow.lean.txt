@@ -1,0 +1,24 @@
+import PhysProof.Physics.QFT.Constructive.ContinuumLimit
+
+open PhysProof.Constructive
+
+/-- Non-degenerate witness: g(a) = a, positive for a > 0, asymptotically free. -/
+noncomputable def probeWitness_RGFlow : RGFlow where
+  coupling := fun a => a
+  coupling_pos := fun _ ha => ha
+  betaFunction := fun _ => 0
+
+/-- Degenerate witness: constant coupling 1. -/
+noncomputable def probeWitness_RGFlow_const : RGFlow where
+  coupling := fun _ => 1
+  coupling_pos := fun _ _ => one_pos
+  betaFunction := fun _ => 0
+
+/-- The non-degenerate witness carries the intended content: it is asymptotically free. -/
+theorem probeWitness_RGFlow_asymptoticFreedom : AsymptoticFreedom probeWitness_RGFlow := by
+  unfold AsymptoticFreedom probeWitness_RGFlow
+  exact tendsto_nhdsWithin_of_tendsto_nhds Filter.tendsto_id
+
+#print axioms probeWitness_RGFlow
+#print axioms probeWitness_RGFlow_const
+#print axioms probeWitness_RGFlow_asymptoticFreedom

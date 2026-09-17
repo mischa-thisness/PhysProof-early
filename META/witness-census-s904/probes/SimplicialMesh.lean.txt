@@ -1,0 +1,20 @@
+import PhysProof.Foundations.Pregeometry.ReggeCalculus
+
+open PhysProof.Pregeometry
+
+/-- Probe A: a 2-vertex mesh in d = 1 with unit edge length (one edge). -/
+noncomputable def probeWitness_SimplicialMesh : SimplicialMesh 1 where
+  vertices := Fin 2
+  numSimplices := 1
+  edgeLengthSq := fun v w => if v = w then 0 else 1
+  symmetric := by
+    intro v w
+    by_cases h : v = w
+    · subst h; simp
+    · simp [h, Ne.symm h]
+  diagonal_zero := by intro v; simp
+  positive := by
+    intro v w hvw
+    simp [hvw]
+
+#print axioms probeWitness_SimplicialMesh

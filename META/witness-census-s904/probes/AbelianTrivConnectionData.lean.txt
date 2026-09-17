@@ -1,0 +1,18 @@
+import PhysProof.Geometry.FiberBundle.HorizontalLiftPicard
+
+open PhysProof
+
+/-- Degenerate witness at B = ℝ, E = ℝ: constant base path, zero velocity, zero potential. -/
+noncomputable def probeWitness_AbelianTrivConnectionData : AbelianTrivConnectionData ℝ ℝ where
+  basePath := fun _ => 0
+  baseVel := fun _ => 0
+  gaugePotential := fun _ => 0
+
+/-- Physical witness: base path t ↦ t, velocity 1, potential α(b) = b · id (so drift a(t) = t). -/
+noncomputable def probeWitnessPhysical_AbelianTrivConnectionData : AbelianTrivConnectionData ℝ ℝ where
+  basePath := fun t => t
+  baseVel := fun _ => 1
+  gaugePotential := fun b => b • (ContinuousLinearMap.id ℝ ℝ)
+
+#print axioms probeWitness_AbelianTrivConnectionData
+#print axioms probeWitnessPhysical_AbelianTrivConnectionData

@@ -1,0 +1,20 @@
+import PhysProof.Bridge.QuantumInfoBridge
+
+open PhysProof.Bridge
+
+/-- Probe A: degenerate witness (gap = 1, prefactor = 0, decayRate defaulted to gap). -/
+noncomputable def probeWitness_InformationMassGap : InformationMassGap :=
+  { gap := 1
+    gap_pos := one_pos
+    prefactor := 0
+    prefactor_nn := le_refl 0 }
+
+/-- Probe A': physical witness (gap = 1, prefactor = 1). -/
+noncomputable def probeWitnessPhysical_InformationMassGap : InformationMassGap :=
+  { gap := 1
+    gap_pos := one_pos
+    prefactor := 1
+    prefactor_nn := zero_le_one }
+
+#print axioms probeWitness_InformationMassGap
+#print axioms probeWitnessPhysical_InformationMassGap
