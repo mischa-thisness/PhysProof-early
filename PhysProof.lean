@@ -169,6 +169,7 @@ import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
 import PhysProof.Analysis.Distribution.SchwartzSpace
 import PhysProof.Analysis.Distribution.TemperedDistribution
 import PhysProof.Analysis.Distribution.OperatorValuedDistribution
+import PhysProof.Analysis.Distribution.OVDAdjointCounterexample
 
 -- Analysis: Hilbert-Schmidt & Perron-Frobenius (Constructive QFT infrastructure)
 import PhysProof.Analysis.HilbertSchmidt

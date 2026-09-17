@@ -7,7 +7,7 @@ blocks: wightman
 blockedBy: stones_thm, tempered_dist
 desc: Maps from test functions to operators on Hilbert space; quantum fields are these
 relevance: Quantum fields ARE operator-valued distributions: for each test function f in S(R^4), the quantum field phi(f) is an unbounded operator on Hilbert space. This is Wightman Axiom W3 and is the mathematical object the entire Yang-Mills problem is about.
-diffRationale: 2 open sorrys (adjointFieldMap_vec and its spec); 0 axioms. The former axiom adjointFieldMap_exists_axiom — a s197 sorry promoted to an axiom for the Riesz-representation boundedness debt — was DELETED 2026-09-07 as kernel-refuted: it asserted Riesz representability with no boundedness hypothesis, which is false for unbounded field maps, and a single-axiom probe derives False from it. The debt is now visible as sorrys rather than assumed away. Requires combining three independently hard formalizations: tempered distributions, unbounded operators, and strong operator topology on unbounded operators. No proof assistant has formalized OVDs.
+diffRationale: 0 open sorrys; 0 axioms (since 2026-09-17, s904). The former axiom adjointFieldMap_exists_axiom — a s197 sorry promoted to an axiom for the Riesz-representation boundedness debt — was DELETED 2026-09-07 as kernel-refuted: it asserted Riesz representability with no boundedness hypothesis, which is false for unbounded field maps, and a single-axiom probe derives False from it. s904 executed the repair the s197 note already named: Riesz representability of x -> <phi(f)x, y> on D is now a FIELD of the structure (adjoint_vector_exists), which every constructor must discharge; adjointFieldMap_vec is Classical.choose of it and the adjoint chain is pure-kernel. OVDAdjointCounterexample.lean proves the field is not derivable from the others. Requires combining three independently hard formalizations: tempered distributions, unbounded operators, and strong operator topology on unbounded operators. No proof assistant has formalized OVDs.
 ref: Streater & Wightman, Ch. 3
 url: https://en.wikipedia.org/wiki/Wightman_axioms
 links:
@@ -84,9 +84,7 @@ breaks: The dial shows a single number, but smearing actually yields an unbounde
 import PhysProof.Analysis.Distribution.TemperedDistribution
 import PhysProof.Analysis.UnboundedOperator.Basic
 import Mathlib.Util.AssertNoSorry
--- for `@[nolint sorryInDef]` on adjointFieldMap_vec (2026-09-07). PhysProof.Linter
--- imports only Mathlib.Tactic.Linter.Lint, so this adds no project cycle.
-import PhysProof.Linter
+import PhysProof.Util.AssertPureKernel
 
 /- REFERENCES
 TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That, Princeton 1964
@@ -146,19 +144,22 @@ density arguments and conjugate symmetry of the inner product. Every quantum fie
 experiment — from particle scattering cross-sections at the LHC to the anomalous magnetic
 moment of the electron — ultimately computes n-point Wightman functions W_n(f_1,...,f_n)
 = the inner product of the vacuum with phi(f_1)...phi(f_n) applied to the vacuum, which
-this file defines via the iterated applyFields construction. Of five declarations, four
-are fully proved including the complete adjoint OVD and its double-adjoint domain
-invariance. The remaining debt is two open sorrys, adjointFieldMap_vec and
-adjointFieldMap_vec_spec. They were an axiom until 2026-09-07:
-adjointFieldMap_exists_axiom, a session-197 sorry promoted to an explicit axiom to stop
-the transitive contagion, asserting that the functional x maps to the inner product of
-phi(f)x with y extends from the dense domain to a bounded functional on all of H. That
-assertion is FALSE as stated — it quantified over every OVD with no boundedness
-hypothesis, while Riesz representability needs one and a field map is in general
-unbounded — and a probe derives False from it using no other project axiom. The axiom
-was deleted; the contagion it stopped is real and is now visible as sorryAx downstream,
-which is the honest form of the same debt. The repair is a boundedness field on the
-OperatorValuedDistribution structure, a breaking change to every constructor.
+this file defines via the iterated applyFields construction. Every declaration in the
+file is fully proved, including the complete adjoint OVD and its double-adjoint domain
+invariance, and the whole adjoint chain is pure-kernel. The history of that chain is
+worth recording. Until 2026-09-07 it rested on adjointFieldMap_exists_axiom, a
+session-197 sorry promoted to an explicit axiom to stop the transitive contagion,
+asserting that the functional x maps to the inner product of phi(f)x with y extends from
+the dense domain to a bounded functional on all of H. That assertion is FALSE as stated
+— it quantified over every OVD with no boundedness hypothesis, while Riesz
+representability needs one and a field map is in general unbounded — and a probe
+derives False from it using no other project axiom. The axiom was deleted, leaving two
+honest sorrys. On 2026-09-17 (s904) the repair the session-197 note had already named
+was executed: Riesz representability of that functional is now a field of the
+OperatorValuedDistribution structure itself, adjoint_vector_exists, which every
+constructor must discharge, and the adjoint field vector is its chosen witness. The
+companion module OVDAdjointCounterexample.lean keeps the pre-s904 field set frozen as a
+structure and proves, pure-kernel, that the new field is not derivable from it.
 -/
 
 namespace PhysProof
@@ -189,6 +190,32 @@ structure OperatorValuedDistribution (n : ℕ)
   /-- Invariance: φ(f) maps D to D -/
   domain_invariant : ∀ (f : SchwartzSpace n) (x : commonDomain),
     fieldMap f x ∈ commonDomain
+  /-- Riesz representability of the adjoint functional: for each test function
+  f and domain vector y, the functional x ↦ ⟨φ(f)x, y⟩ on D is represented by
+  a vector z ∈ H, i.e. ⟨x, z⟩ = ⟨φ(f)x, y⟩ for all x ∈ D. Equivalently, that
+  functional is bounded on D (Riesz: Reed & Simon Vol. I, Thm II.4), so it
+  extends to all of H and has a representative there.
+
+  This is a genuine hypothesis on the field, NOT a consequence of the other
+  fields: `OVDAdjointCounterexample.lean` builds an inhabitant of the
+  pre-s904 field set (`OVDWithoutAdjointExistence`) on ℓ²(ℕ, ℂ) whose field
+  map is `(δ₀ f) · (b_m ↦ m) ⊗ b_0`, for which the would-be representative
+  needs ⟨b_m, z⟩ = m for every m — impossible in ℓ². It is exactly the
+  statement the deleted FALSE axiom `adjointFieldMap_exists_axiom` asserted
+  for every OVD (2026-09-07); stated as a field it becomes a per-constructor
+  obligation, which is where the textbook puts it. In Streater & Wightman
+  Ch. 3 the boundedness is part of the Wightman axioms; the constructive
+  route (Glimm & Jaffe Ch. 6–8) proves it from explicit Fock-space
+  estimates ‖φ(f)ψ‖ ≤ C_f ‖(N+1)^{1/2} ψ‖.
+
+  Added 2026-09-17 (s904) executing `prop-2026-09-04-001` step (3).
+
+  References: Streater & Wightman, *PCT, Spin and Statistics, and All That*,
+  Ch. 3; Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
+  Thm II.4. -/
+  adjoint_vector_exists : ∀ (f : SchwartzSpace n) (y : commonDomain),
+    ∃ (z : H), ∀ (x : commonDomain),
+      @inner ℂ H _ (x : H) z = @inner ℂ H _ (fieldMap f x) (y : H)
   /-- Adjoint invariance: φ*(f) maps D to D.
 
   For each test function f and domain vector y, the adjoint field vector
@@ -199,11 +226,12 @@ structure OperatorValuedDistribution (n : ℕ)
   be derived from `domain_invariant` alone — the forward direction
   φ(f)(D) ⊆ D does not imply φ*(f)(D) ⊆ D in general.
 
-  This is stated in terms of the adjoint field vector existence theorem
-  `adjointFieldMap_exists` to avoid a circular dependency: we need the
-  adjoint field map to state domain invariance, but the adjoint OVD
-  definition needs this field. We break the circularity by using the
-  raw inner product characterization.
+  This is stated by the raw inner-product characterisation of the adjoint
+  field vector rather than through `adjointFieldMap_vec`, to avoid a
+  circular dependency: we need the adjoint field map to state domain
+  invariance, but the adjoint OVD definition needs this field. Existence
+  of such a z is the preceding field `adjoint_vector_exists`; this field
+  says every such z lies in D. (Uniqueness is automatic from density.)
 
   Reference: Streater & Wightman, *PCT, Spin and Statistics, and All That*, Ch. 3. -/
   domain_invariant_adjoint : ∀ (f : SchwartzSpace n) (y : commonDomain),
@@ -295,67 +323,41 @@ Promoting the s197 `sorry` to an axiom did stop the transitive contagion it
 was aimed at, but it converted an honest gap into a false assumption, which
 is strictly worse: everything downstream became unsound rather than unproved.
 
-**What replaces it: nothing, deliberately.** Under Mischa's 2026-09-07
-instruction, s840 pattern — delete now, accept the holes. The two
-declarations that invoked the axiom directly now carry honest `sorry`s and
-the OVD adjoint chain inherits `sorryAx` rather than a falsehood. No
-restatement is offered here because the correct statement needs a
-boundedness field on `OperatorValuedDistribution` itself, i.e. the breaking
-change to every OVD constructor that the s197 note already identified and
-deferred. That refactor is the real repair and is not attempted in a
-deletion pass.
+**What replaced it on 2026-09-07: nothing, deliberately.** Under Mischa's
+2026-09-07 instruction, s840 pattern — delete now, accept the holes. The two
+declarations that invoked the axiom directly carried honest `sorry`s for ten
+days and the OVD adjoint chain inherited `sorryAx` rather than a falsehood.
 
-**Do not restate the universal form.** Any `∃ z, ∀ x, ⟪x, z⟫ = ⟪φ(f)x, y⟫`
-without a boundedness hypothesis is the refuted statement again. -/
+**What replaced it on 2026-09-17 (s904): the field `adjoint_vector_exists`.**
+Executing `prop-2026-09-04-001` step (3), the statement moved from an axiom
+quantified over every OVD to a structure field that every constructor must
+discharge. That is the difference between the two: the axiom claimed the
+representability held for all inhabitants of the old field set, which is
+false (`OVDAdjointCounterexample.lean` exhibits an inhabitant where it
+fails); the field makes it part of what it means to be an OVD, so the
+counter-model simply is not one. `adjointFieldMap_vec` is now
+`Classical.choose` of the field and `adjointFieldMap_vec_spec` is its
+`choose_spec`; the adjoint chain is pure-kernel.
 
-/-- The characterizing property of the adjoint field vector:
-    ⟨x, adjointFieldMap_vec φ f y⟩ = ⟨φ(f)x, y⟩ for all x ∈ D.
-    Built directly from `adjointFieldMap_exists_axiom` to avoid the
-    tautological wrapper theorem (removed session 241 — the wrapper
-    was a hypothesis-for-hypothesis forward to the axiom, inflating
-    the "done" count with conditional-form content). -/
--- NOTE (2026-09-07): open because `adjointFieldMap_exists_axiom` was deleted
--- as FALSE (see the retirement block above). This vector is the Riesz
--- representative of `x ↦ ⟪φ(f)x, y⟫`, which exists exactly when that
--- functional is bounded on the common domain — a hypothesis this signature
--- does not carry and cannot carry without a boundedness field on
--- `OperatorValuedDistribution`. TODO: add that field, then build this from
--- `InnerProductSpace.toDual` / Riesz rather than from an assumption.
--- Honest `sorryAx` here is the point: it replaces a false assumption with a
--- visible hole, and everything downstream inherits the hole instead of the
--- falsehood.
---
--- `nolint sorryInDef` is deliberate and is the least-bad of the three options
--- the linter offers, for a reason worth stating. The linter's objection is to
--- *silent* contagion, and it suggests `axiom` or `opaque` instead. Both would
--- be worse here:
---   * `axiom` is what was just deleted. An axiom supplying the *vector* alone
---     would be harmless, but the only useful form supplies the vector together
---     with its adjoint property, and that conjunction is the refuted statement.
---   * `opaque` would typecheck and would leave `#print axioms` on this
---     definition and on every downstream consumer looking CLEAN, because an
---     opaque constant carries no `sorryAx`. That hides a real hole behind a
---     green closure, which is the precise failure the honest-count framework
---     exists to catch.
--- Carrying `sorryAx` makes the debt show up in `#print axioms`, in the sorry
--- scanner, and in the dashboard's node panel. It is contagion, but it is
--- disclosed contagion, and disclosure is the property worth preserving. This
--- follows Mischa's s840 decision on the `horizontalLift_ode_*` pair: let
--- downstream inherit `sorryAx` rather than a false axiom.
-@[nolint sorryInDef]
+**Do not restate the universal form as a theorem.** Any theorem
+`∃ z, ∀ x, ⟪x, z⟫ = ⟪φ(f)x, y⟫` over the pre-s904 field set is the refuted
+statement again — `adjointFieldMap_exists_hypothesis_yields_false` in the
+counterexample module derives `False` from it. -/
+
+/-- The adjoint field vector φ*(f)y: the Riesz representative of the
+    functional x ↦ ⟨φ(f)x, y⟩ on D, chosen from the structure field
+    `adjoint_vector_exists`. Its characterising property is
+    `adjointFieldMap_vec_spec`; it is unique by density of D. -/
 noncomputable def adjointFieldMap_vec (φ : OperatorValuedDistribution n H)
     (f : SchwartzSpace n) (y : φ.commonDomain) : H :=
-  sorry
+  Classical.choose (φ.adjoint_vector_exists f y)
 
 /-- The defining property of the adjoint field vector: for all x in the
 common domain D, the inner product ⟨x, φ*(f)y⟩ equals ⟨φ(f)x, y⟩.
 
-This is the characterising property of `adjointFieldMap_vec`: it says that
-vector is the Riesz representative of the functional x ↦ ⟨φ(f)x, y⟩
-restricted to the common domain. It used to be extracted from
-`adjointFieldMap_exists_axiom`'s existential witness; that axiom was deleted
-as FALSE on 2026-09-07 (see the retirement block above), so this is now an
-honest open sorry rather than a consequence of a false assumption.
+This says `adjointFieldMap_vec` is the Riesz representative of the
+functional x ↦ ⟨φ(f)x, y⟩ restricted to the common domain; it is the
+`choose_spec` of the structure field `adjoint_vector_exists`.
 
 Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I, Thm II.4. -/
 theorem adjointFieldMap_vec_spec (φ : OperatorValuedDistribution n H)
@@ -363,16 +365,13 @@ theorem adjointFieldMap_vec_spec (φ : OperatorValuedDistribution n H)
     ∀ (x : φ.commonDomain),
       @inner ℂ H _ (x : H) (φ.adjointFieldMap_vec f y) =
       @inner ℂ H _ (φ.fieldMap f x) (y : H) :=
-  -- NOTE (2026-09-07): open with `adjointFieldMap_vec` above. Unlike the
-  -- deleted axiom this STATEMENT is not refuted — it characterises whatever
-  -- vector `adjointFieldMap_vec` returns, so it becomes provable the moment
-  -- that definition is given a real (boundedness-hypothesised) construction.
-  sorry
+  Classical.choose_spec (φ.adjoint_vector_exists f y)
 
 /-- The adjoint field map: for each test function f and domain vector y,
     φ*(f)y is the unique vector satisfying ⟨x, φ*(f)y⟩ = ⟨φ(f)x, y⟩
-    for all x ∈ D. This exists by Riesz representation when the functional
-    x ↦ ⟨φ(f)x, y⟩ is bounded on the common domain.
+    for all x ∈ D. It exists by Riesz representation because the functional
+    x ↦ ⟨φ(f)x, y⟩ is bounded on the common domain — which is what the
+    structure field `adjoint_vector_exists` supplies.
 
     Since SchwartzSpace n is real-valued (S(ℝⁿ) → ℝ), complex conjugation
     of test functions is trivial, so the adjoint relation simplifies. -/
@@ -476,6 +475,21 @@ noncomputable def adjoint (φ : OperatorValuedDistribution n H) :
     rw [inner_conj_symm]
     -- Goal: inner (φ.fieldMap f x) y = inner x (adjointFieldMap φ f y)
     exact (φ.adjointFieldMap_vec_spec f y x).symm
+  adjoint_vector_exists := by
+    -- For the adjoint OVD φ*, the representative of x ↦ ⟨φ*(f)x, y⟩ is
+    -- φ(f)y itself: ⟨x, φ(f)y⟩ = conj ⟨φ(f)y, x⟩ = conj ⟨y, φ*(f)x⟩ = ⟨φ*(f)x, y⟩,
+    -- the middle step being `adjointFieldMap_vec_spec` with the roles of x
+    -- and y swapped.
+    intro f y
+    refine ⟨φ.fieldMap f y, fun x => ?_⟩
+    have h := φ.adjointFieldMap_vec_spec f x y
+    -- h : ⟨y, φ*(f)x⟩ = ⟨φ(f)y, x⟩
+    calc @inner ℂ H _ (x : H) (φ.fieldMap f y)
+        = (starRingEnd ℂ) (@inner ℂ H _ (φ.fieldMap f y) (x : H)) :=
+          (inner_conj_symm _ _).symm
+      _ = (starRingEnd ℂ) (@inner ℂ H _ (y : H) (φ.adjointFieldMap_vec f x)) :=
+          congrArg _ h.symm
+      _ = @inner ℂ H _ (φ.adjointFieldMap f x) (y : H) := inner_conj_symm _ _
   domain_invariant_adjoint := by
     -- For the adjoint OVD φ*, the "adjoint of adjoint" field vector z satisfies:
     --   ⟨x, z⟩ = ⟨φ*(f)x, y⟩  for all x ∈ D
@@ -538,8 +552,18 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry OperatorValuedDistribution.wightmanFunction
 -- (adjointFieldMap_exists wrapper removed session 241. The axiom it forwarded
---  to, `adjointFieldMap_exists_axiom`, was itself deleted 2026-09-07 as FALSE;
---  `adjointFieldMap_vec` and `adjointFieldMap_vec_spec` now carry honest
---  sorrys, so no assert_no_sorry is claimed for them.)
+--  to, `adjointFieldMap_exists_axiom`, was deleted 2026-09-07 as FALSE and
+--  its content became the structure field `adjoint_vector_exists` on
+--  2026-09-17 (s904). The adjoint chain is now sorry-free AND pure-kernel:
+--  the four guards below are a build invariant that no project axiom and no
+--  sorry has crept back under it.)
+assert_no_sorry OperatorValuedDistribution.adjointFieldMap_vec
+assert_no_sorry OperatorValuedDistribution.adjointFieldMap_vec_spec
+assert_no_sorry OperatorValuedDistribution.adjointFieldMap
+assert_no_sorry OperatorValuedDistribution.adjoint
+assert_pure_kernel OperatorValuedDistribution.adjointFieldMap_vec
+assert_pure_kernel OperatorValuedDistribution.adjointFieldMap_vec_spec
+assert_pure_kernel OperatorValuedDistribution.adjointFieldMap
+assert_pure_kernel OperatorValuedDistribution.adjoint
 end PhysProof
 -- ============================================================
