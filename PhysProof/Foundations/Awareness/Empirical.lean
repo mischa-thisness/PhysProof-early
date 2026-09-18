@@ -121,6 +121,38 @@ structure IntervalBenchmarkExperiment where
   /-- Upper edge of the theory window. -/
   predictedHi : ℝ
 
+/-- **Inhabitation guard (session 905).** The named lift of the FIRST entry of
+    `pdgCodataBenchmarkEmpirical` below — the Rydberg 1S-2S row, the one entry of
+    the nine that is a genuine Lean-derived point prediction. All nine entries of
+    that benchmark are anonymous `{ measured := … }` literals, which the witness
+    census cannot see; this lifts one of them into a named producer instead of
+    inventing a second, degenerate witness (`rydbergIntervalExperiment_mem` below
+    certifies it is the same term, not a copy). NOT degenerate: `measured` is the
+    real Matveev 2013 / Parthey 2011 measurement (2466061413187018 ± 11 Hz) and
+    the window is the one `hydrogen_1s_2s_consistent_with_rydberg` certifies. What
+    it does NOT carry: the theory window is a hand-set sanity band, not itself a
+    Lean-derived bound. Named `def` rather than `example` so the witness census
+    sees a producer. -/
+noncomputable def rydbergIntervalExperiment : IntervalBenchmarkExperiment where
+  measured := hydrogen_1s_2s
+  predictedLo := 2465000000000000
+  predictedHi := 2468000000000000
+
+theorem intervalBenchmarkExperiment_nonempty : Nonempty IntervalBenchmarkExperiment :=
+  ⟨rydbergIntervalExperiment⟩
+
+assert_no_sorry intervalBenchmarkExperiment_nonempty
+assert_pure_kernel intervalBenchmarkExperiment_nonempty
+
+/-- The lifted witness sits in the domain the consumers quantify over: its
+    measurement interval lands inside its theory window (the hypothesis of
+    `toPoint_anchored_of_consistent` in `RichBenchmark`). Reuses the Validation
+    theorem verbatim — no new arithmetic. -/
+theorem rydbergIntervalExperiment_consistent :
+    rydbergIntervalExperiment.measured.consistentWith
+      (Set.Icc rydbergIntervalExperiment.predictedLo rydbergIntervalExperiment.predictedHi) :=
+  hydrogen_1s_2s_consistent_with_rydberg
+
 /-- A finite, fixed, external interval benchmark. -/
 structure IntervalBenchmark where
   /-- The list of entries. -/
@@ -157,6 +189,16 @@ noncomputable def pdgCodataBenchmarkEmpirical : IntervalBenchmark where
       { measured := proton_mass_mev,             predictedLo := 900,       predictedHi := 980 },
       { measured := muon_mass_mev,               predictedLo := 100,       predictedHi := 120 } ]
   nonempty := by simp
+
+/-- **The witness is a lift, not a copy (session 905).** `rydbergIntervalExperiment`
+    is literally the head of `pdgCodataBenchmarkEmpirical.experiments`, so the named
+    inhabitation witness above is the same term the A4 proof already quantifies
+    over — the census-blind anonymous literal, made visible. -/
+theorem rydbergIntervalExperiment_mem :
+    rydbergIntervalExperiment ∈ pdgCodataBenchmarkEmpirical.experiments :=
+  List.mem_cons_self ..
+
+assert_no_sorry rydbergIntervalExperiment_mem
 
 /-- **A4 at the intended witness level.** PhysProof's nine-entry PDG/CODATA
     benchmark is empirically anchored: every measurement lands inside its theory

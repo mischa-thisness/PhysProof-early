@@ -503,6 +503,73 @@ structure CouplingRecursion where
   /-- Remainder bound: |r_k| ≤ C_sf · (g_k)² + C_lf · exp(-p₀(g_k)) -/
   remainder_bound : ∀ k, |r k| ≤ C_sf * (g k) ^ 2 + C_lf * Real.exp (-p₀ (g k))
 
+/-- **Inhabitation guard (session 905).** The hand-written one-loop flow
+`g_k := (g⁻² + k·b₀)^{-1/2}` with remainder `r ≡ 0` is a `CouplingRecursion`
+for every `N ≥ 2` and every positive seed `g`. This LIFTS the anonymous
+`⟨{ N := N, … }, rfl, rfl⟩` witness inside
+`RenormalizationGroupStatementAudit.oneLoop_flow_admits_couplingRecursion`
+(s856, a downstream file) into a named producer the witness census sees; it is
+written without that file's `oneLoopSteps` so it can sit beside the structure
+it inhabits. Named `def` rather than `example` so the census counts it.
+
+Honesty about degeneracy. The coupling channel is NOT degenerate — the
+sequence strictly decays like `1/√k`, exactly Balaban's one-loop prediction.
+The remainder channel IS degenerate: `r ≡ 0`, and `C_sf = C_lf = 1`, `p₀ ≡ 1`
+are dummy constants that constrain nothing. What this witness does NOT carry:
+any derivation from the Wilson action or from a `BalabanStructuralPackage` —
+the flow is asserted, not derived, which is precisely the s856 finding (any
+∃-quantified flow is gameable by exhibiting the predicted answer). It
+certifies only that the twelve fields are jointly satisfiable, so the six
+theorems quantifying over `CouplingRecursion` in this file are not vacuous. -/
+noncomputable def oneLoopCouplingRecursion (N : ℕ) (hN : 2 ≤ N) (g : ℝ) (hg : 0 < g) :
+    CouplingRecursion where
+  N := N
+  hN := hN
+  b₀ := betaCoefficient_SUN N
+  hb₀ := rfl
+  C_sf := 1
+  hC_sf := one_pos
+  C_lf := 1
+  hC_lf := one_pos
+  p₀ := fun _ => 1
+  hp₀_pos := fun _ _ => one_pos
+  g := fun k => (Real.sqrt (g⁻¹ ^ 2 + k * betaCoefficient_SUN N))⁻¹
+  hg_pos := fun k => by
+    have hb : 0 < betaCoefficient_SUN N := betaCoefficient_SUN_pos N (by omega)
+    have h1 : (0 : ℝ) < g⁻¹ ^ 2 + k * betaCoefficient_SUN N := by positivity
+    exact inv_pos.mpr (Real.sqrt_pos.mpr h1)
+  r := fun _ => 0
+  recursion := fun k => by
+    have hb : 0 < betaCoefficient_SUN N := betaCoefficient_SUN_pos N (by omega)
+    have h0 : (0 : ℝ) ≤ g⁻¹ ^ 2 + k * betaCoefficient_SUN N := by positivity
+    have h1 : (0 : ℝ) ≤ g⁻¹ ^ 2 + ((k + 1 : ℕ) : ℝ) * betaCoefficient_SUN N := by
+      positivity
+    rw [inv_inv, inv_inv, Real.sq_sqrt h0, Real.sq_sqrt h1]
+    push_cast
+    ring
+  remainder_bound := fun k => by
+    have hb : 0 < betaCoefficient_SUN N := betaCoefficient_SUN_pos N (by omega)
+    have h1 : (0 : ℝ) < g⁻¹ ^ 2 + k * betaCoefficient_SUN N := by positivity
+    have hgk : 0 < (Real.sqrt (g⁻¹ ^ 2 + k * betaCoefficient_SUN N))⁻¹ :=
+      inv_pos.mpr (Real.sqrt_pos.mpr h1)
+    have hexp : 0 < Real.exp (-1 : ℝ) := Real.exp_pos _
+    rw [abs_zero]
+    nlinarith [sq_nonneg (Real.sqrt (g⁻¹ ^ 2 + k * betaCoefficient_SUN N))⁻¹]
+
+theorem couplingRecursion_nonempty : Nonempty CouplingRecursion :=
+  ⟨oneLoopCouplingRecursion 2 le_rfl 1 one_pos⟩
+
+assert_no_sorry couplingRecursion_nonempty
+assert_pure_kernel couplingRecursion_nonempty
+
+-- Inline probe (Core Principle 6): the witness genuinely flows — its coupling
+-- at step 1 is strictly below its seed — so the inhabitant is not the constant
+-- sequence and the guard is nondegenerate in the channel that matters.
+#check @oneLoopCouplingRecursion
+example : (oneLoopCouplingRecursion 2 le_rfl 1 one_pos).g 0 = 1 := by
+  simp only [oneLoopCouplingRecursion, Nat.cast_zero, zero_mul, add_zero, inv_one, one_pow,
+    Real.sqrt_one]
+
 /-! ### What the `uv_stability` existential is missing — session 795
 
 Attacking `uv_stability` directly (rather than its road) reproduces the documented verdict

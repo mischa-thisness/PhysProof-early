@@ -63,6 +63,7 @@ PAPER: Isham, "Canonical quantum gravity and the problem of time", arXiv:gr-qc/9
 import PhysProof.Linter
 import PhysProof.Physics.Quantum.SchrodingerEquation
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 /-!
 # The Wheeler-DeWitt Equation: Quantum Cosmology
 
@@ -130,6 +131,36 @@ structure MinisuperspaceWDW where
 /-- The potential: U(a) = k·a² - (Λ/3)·a⁴ -/
 noncomputable def MinisuperspaceWDW.potential (m : MinisuperspaceWDW) (a : ℝ) : ℝ :=
   m.spatialCurvature * a ^ 2 - (m.cosmologicalConstant / 3) * a ^ 4
+
+/-- **Inhabitation guard (session 905).** The flat (k = 0), Λ = 0 minisuperspace
+    model. `MinisuperspaceWDW` carries two data fields and no Prop field, so
+    inhabitation is immediate; this witness exists so the s845 witness census
+    sees a named producer rather than an empty witness list (the tree held no
+    anonymous `⟨…⟩` or `.mk` term of this structure to lift — this is the first).
+
+    HONESTLY: this witness is degenerate. Its potential is identically zero
+    (`U(a) = 0·a² − (0/3)·a⁴ = 0`), so it carries none of the physical content
+    the file is about — no closed-universe curvature term, no de Sitter turning
+    point (`deSitter_turning_point` needs `0 < Λ`), and no non-trivial ODE for
+    `WheelerDeWittEquation` to bind. The non-degenerate closed de Sitter model
+    is `⟨Λ, 1⟩` with `0 < Λ`; it is equally a term of this structure, and the
+    degenerate choice here is deliberate so the guard states no physics it has
+    not earned. Named def rather than example so the witness census sees a
+    producer. -/
+noncomputable def trivialMinisuperspaceWDW : MinisuperspaceWDW where
+  cosmologicalConstant := 0
+  spatialCurvature := 0
+
+theorem minisuperspaceWDW_nonempty : Nonempty MinisuperspaceWDW :=
+  ⟨trivialMinisuperspaceWDW⟩
+
+assert_no_sorry minisuperspaceWDW_nonempty
+assert_pure_kernel minisuperspaceWDW_nonempty
+
+-- The degeneracy claimed in the docstring, checked (CLAUDE.md principle 6):
+-- the trivial model's potential vanishes identically.
+example (a : ℝ) : trivialMinisuperspaceWDW.potential a = 0 := by
+  simp [MinisuperspaceWDW.potential, trivialMinisuperspaceWDW]
 
 /-- The Wheeler-DeWitt equation and its key properties.
 

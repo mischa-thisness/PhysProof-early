@@ -104,6 +104,7 @@ breaks: Carbon copies are independent classical imprints, whereas the real 'smea
 import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.DensityOperator
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 /- REFERENCES
 PAPER: Zurek 1981
@@ -231,6 +232,41 @@ structure PureDecoherenceModel (d : ℕ) (H_S H_E : Type*)
   env_evolved : ℕ → Fin d → H_E
   /-- Environment states are normalized at all times. -/
   henv_evolved_norm : ∀ t i, ‖env_evolved t i‖ = 1
+
+/-- **Inhabitation guard (session 905).** A one-branch pure decoherence model:
+    `d = 1`, the single pointer state is a given unit vector `s`, the
+    environment sits in a given unit vector `e` and is frozen there at every
+    time step, and the lone amplitude is `1`. Every field is discharged from
+    `‖s‖ = 1` and `‖e‖ = 1` alone. The tree held no `⟨…⟩`/`.mk` term of this
+    structure anywhere before this — the four theorems quantifying over it
+    (`einselection`, `pointer_states_minimize_entropy`,
+    `quantum_darwinism_implies_born_rule`, and the `QuantumToClassicalChain`
+    field) had no exhibited instance.
+
+    **Honestly degenerate.** With one branch there is no pair `i ≠ j`, so
+    `HasDecoherence` holds vacuously and nothing is decohered; the environment
+    never evolves and records nothing. This witnesses inhabitation, not
+    einselection. Note also the boundary the fields impose: `d = 0` is EMPTY
+    (`hnorm` forces `∑ i : Fin 0, … = 1`), which is physically right — a
+    superposition over no branches cannot be normalized — and the Envariance
+    consumer already assumes `0 < d`. Named `def` rather than `example` so the
+    witness census sees a producer. -/
+def trivialPureDecoherenceModel (s : H_S) (hs : ‖s‖ = 1) (e : H_E) (he : ‖e‖ = 1) :
+    PureDecoherenceModel 1 H_S H_E where
+  pointer_states := fun _ => s
+  hortho := ⟨fun _ => hs, Subsingleton.pairwise⟩
+  env_init := e
+  henv_norm := he
+  amplitudes := fun _ => 1
+  hnorm := by simp
+  env_evolved := fun _ _ => e
+  henv_evolved_norm := fun _ _ => he
+
+theorem pureDecoherenceModel_nonempty : Nonempty (PureDecoherenceModel 1 ℂ ℂ) :=
+  ⟨trivialPureDecoherenceModel (1 : ℂ) norm_one (1 : ℂ) norm_one⟩
+
+assert_no_sorry pureDecoherenceModel_nonempty
+assert_pure_kernel pureDecoherenceModel_nonempty
 
 /-- Decoherence condition: environment states for different pointer states
 become orthogonal as t → ∞.
@@ -748,6 +784,8 @@ theorem pointer_states_minimize_entropy {d : ℕ}
 -- Type-check verification
 #check @PointerObservable
 #check @PureDecoherenceModel
+#check @trivialPureDecoherenceModel
+#check @pureDecoherenceModel_nonempty
 #check @PureDecoherenceModel.HasDecoherence
 #check @einselection
 #check @no_broadcast_superposition
