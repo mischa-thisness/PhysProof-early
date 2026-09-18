@@ -1,0 +1,363 @@
+@pvmBorelOp : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        ProjectionValuedMeasure H → (f : ℝ → ℂ) → {C : ℝ} → Measurable f → (∀ (t : ℝ), ‖f t‖ ≤ C) → H →L[ℂ] H
+@pvmBorelOpB : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        ProjectionValuedMeasure H → (f : ℝ → ℂ) → (∃ C, ∀ (t : ℝ), ‖f t‖ ≤ C) → Measurable f → H →L[ℂ] H
+@adjoint_pvmBorelOp : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ} (hm : Measurable f)
+  (hb : ∀ (t : ℝ), ‖f t‖ ≤ C) (hmc : Measurable fun t => (starRingEnd ℂ) (f t))
+  (hbc : ∀ (t : ℝ), ‖(starRingEnd ℂ) (f t)‖ ≤ C),
+  ContinuousLinearMap.adjoint (E.pvmBorelOp f hm hb) = E.pvmBorelOp (fun t => (starRingEnd ℂ) (f t)) hmc hbc
+@pvmBorelOp_congr : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) {f₁ f₂ : ℝ → ℂ},
+  f₁ = f₂ →
+    ∀ {C : ℝ} (m₁ : Measurable f₁) (b₁ : ∀ (t : ℝ), ‖f₁ t‖ ≤ C) (m₂ : Measurable f₂) (b₂ : ∀ (t : ℝ), ‖f₂ t‖ ≤ C),
+      E.pvmBorelOp f₁ m₁ b₁ = E.pvmBorelOp f₂ m₂ b₂
+@pvmBorelOp_congr' : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) {f₁ f₂ : ℝ → ℂ},
+  f₁ = f₂ →
+    ∀ {C₁ C₂ : ℝ} (m₁ : Measurable f₁) (b₁ : ∀ (t : ℝ), ‖f₁ t‖ ≤ C₁) (m₂ : Measurable f₂) (b₂ : ∀ (t : ℝ), ‖f₂ t‖ ≤ C₂),
+      E.pvmBorelOp f₁ m₁ b₁ = E.pvmBorelOp f₂ m₂ b₂
+@norm_pvmBorelOp_le_sharp : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ} (hm : Measurable f)
+  (hb : ∀ (t : ℝ), ‖f t‖ ≤ C), ‖E.pvmBorelOp f hm hb‖ ≤ C
+@norm_pvmBorelOp_apply_le_sharp : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ} (hm : Measurable f)
+  (hb : ∀ (t : ℝ), ‖f t‖ ≤ C) (x : H), ‖(E.pvmBorelOp f hm hb) x‖ ≤ C * ‖x‖
+@norm_pvmBorelOp_apply_le_of_real : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ} (hm : Measurable f)
+  (hb : ∀ (t : ℝ), ‖f t‖ ≤ C),
+  (∀ (t : ℝ), (starRingEnd ℂ) (f t) = f t) → ∀ (x : H), ‖(E.pvmBorelOp f hm hb) x‖ ≤ C * ‖x‖
+@norm_pvmBorelOp_le_of_real : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ} (hm : Measurable f)
+  (hb : ∀ (t : ℝ), ‖f t‖ ≤ C), (∀ (t : ℝ), (starRingEnd ℂ) (f t) = f t) → ‖E.pvmBorelOp f hm hb‖ ≤ C
+@norm_pvmBorelOp_apply_le : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C) (y : H), ‖(E.pvmBorelOp f hf_meas hf_bdd) y‖ ≤ 2 * C * ‖y‖
+@norm_pvmBorelOp_le : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C), ‖E.pvmBorelOp f hf_meas hf_bdd‖ ≤ 2 * C
+@pvmBorelOp_mul : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ) {Cf Cg Cp : ℝ} (hmf : Measurable f)
+  (hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf) (hmg : Measurable g) (hbg : ∀ (t : ℝ), ‖g t‖ ≤ Cg) (hmp : Measurable fun t => g t * f t)
+  (hbp : ∀ (t : ℝ), ‖g t * f t‖ ≤ Cp),
+  (E.pvmBorelOp f hmf hbf).comp (E.pvmBorelOp g hmg hbg) = E.pvmBorelOp (fun t => g t * f t) hmp hbp
+@pvmBorelOp_mul_indicator : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C C₁ : ℝ} (hm : Measurable f)
+  (hb : ∀ (t : ℝ), ‖f t‖ ≤ C) {S : Set ℝ},
+  MeasurableSet S →
+    ∀ (hm1 : Measurable fun t => S.indicator (fun x => 1) t) (hb1 : ∀ (t : ℝ), ‖S.indicator (fun x => 1) t‖ ≤ C₁)
+      (hms : Measurable fun t => S.indicator (fun x => 1) t * f t)
+      (hbs : ∀ (t : ℝ), ‖S.indicator (fun x => 1) t * f t‖ ≤ C),
+      (Measurable fun t => Sᶜ.indicator (fun x => 1) t * f t) →
+        (∀ (t : ℝ), ‖Sᶜ.indicator (fun x => 1) t * f t‖ ≤ C) →
+          (Measurable fun t => S.indicator (fun x => 1) t * f t + Sᶜ.indicator (fun x => 1) t * f t) →
+            (∀ (t : ℝ), ‖S.indicator (fun x => 1) t * f t + Sᶜ.indicator (fun x => 1) t * f t‖ ≤ C) →
+              (E.pvmBorelOp f hm hb).comp (E.pvmBorelOp (fun t => S.indicator (fun x => 1) t) hm1 hb1) =
+                E.pvmBorelOp (fun t => S.indicator (fun x => 1) t * f t) hms hbs
+@pvmBorelOp_one : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) {C : ℝ} (hm : Measurable fun x => 1)
+  (hb : ∀ (_t : ℝ), ‖1‖ ≤ C), E.pvmBorelOp (fun x => 1) hm hb = ContinuousLinearMap.id ℂ H
+@pvmBorelOp_indicator : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) {S : Set ℝ} {C : ℝ},
+  MeasurableSet S →
+    ∀ (hf_meas : Measurable fun t => S.indicator (fun x => 1) t) (hf_bdd : ∀ (t : ℝ), ‖S.indicator (fun x => 1) t‖ ≤ C),
+      E.pvmBorelOp (fun t => S.indicator (fun x => 1) t) hf_meas hf_bdd = (E.proj S).toClm
+@norm_pvmBorelOp_apply_sq : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ} (hm : Measurable f)
+  (hb : ∀ (t : ℝ), ‖f t‖ ≤ C) (x : H), ‖(E.pvmBorelOp f hm hb) x‖ ^ 2 = ∫ (t : ℝ), ‖f t‖ ^ 2 ∂E.scalarPVMMeasure x
+@pvmBorelOp_eq_integralBoundedContinuous : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ},
+  0 ≤ C →
+    ∀ (hb : ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f) (hf_bdd : ∃ C, ∀ (t : ℝ), ‖f t‖ ≤ C),
+      E.pvmBorelOp f ⋯ hb = E.integralBoundedContinuous f hf_bdd hfc
+@pvmUnbOperator : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → ProjectionValuedMeasure H → (f : ℝ → ℂ) → Measurable f → UnboundedOperator H
+@pvmUnbOp : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → ProjectionValuedMeasure H → (f : ℝ → ℂ) → Measurable f → H → H
+@pvmUnbDomain : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → ProjectionValuedMeasure H → (ℝ → ℂ) → Submodule ℂ H
+@mem_pvmUnbDomain : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (x : H),
+  x ∈ E.pvmUnbDomain f ↔ MeasureTheory.Integrable (fun t => ‖f t‖ ^ 2) (E.scalarPVMMeasure x)
+@tendsto_pvmUnbOp : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (hf : Measurable f) {x : H},
+  x ∈ E.pvmUnbDomain f →
+    Filter.Tendsto (fun n => (E.pvmBorelOp (symTrunc f n) ⋯ ⋯) x) Filter.atTop (nhds (E.pvmUnbOp f hf x))
+@cauchySeq_pvmBorelOp_symTrunc : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (hf : Measurable f) (x : H),
+  MeasureTheory.Integrable (fun t => ‖f t‖ ^ 2) (E.scalarPVMMeasure x) →
+    CauchySeq fun n => (E.pvmBorelOp (symTrunc f n) ⋯ ⋯) x
+@pvmUnbOp_eq_pvmBorelOp : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ} (hf : Measurable f)
+  (hb : ∀ (t : ℝ), ‖f t‖ ≤ C) (x : H), E.pvmUnbOp f hf x = (E.pvmBorelOp f hf hb) x
+@inner_pvmUnbOp_self : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) (hf : Measurable f) {x : H},
+  x ∈ E.pvmUnbDomain f → inner ℂ x (E.pvmUnbOp f hf x) = ∫ (t : ℝ), f t ∂E.scalarPVMMeasure x
+@integralBoundedContinuous_comp : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ) (hf : ∃ C, ∀ (t : ℝ), ‖f t‖ ≤ C)
+  (hg : ∃ C, ∀ (t : ℝ), ‖g t‖ ≤ C) (hfc : Continuous f) (hgc : Continuous g),
+  (E.integralBoundedContinuous f hf hfc).comp (E.integralBoundedContinuous g hg hgc) =
+    E.integralBoundedContinuous (f * g) ⋯ ⋯
+@pvmBorelOp_indicatorBdd_tendsto_axiom_form : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ),
+  Measurable f →
+    ∀ (x : H) (hm : ∀ (N : ℕ), Measurable (indicatorBdd f N)) (hb : ∀ (N : ℕ) (t : ℝ), ‖indicatorBdd f N t‖ ≤ 1),
+      Filter.Tendsto (fun N => (E.pvmBorelOp (indicatorBdd f N) ⋯ ⋯) x) Filter.atTop (nhds x)
+@PVMRepresentsBorel : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → UnboundedOperator H → ProjectionValuedMeasure H → Prop
+@pvmRepresentsBorel_self : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (pvm : ProjectionValuedMeasure H),
+  PVMRepresentsBorel (pvm.pvmUnbOperator idℂ idℂ_measurable) pvm
+@SpectralMeasure.RepresentsBorel : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → (T : UnboundedOperator H) → (hsa : T.IsSelfAdjoint) → SpectralMeasure T hsa → Prop
+@SpectralMeasure.representsBorel_iff : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa),
+  SpectralMeasure.RepresentsBorel T hsa E ↔ PVMRepresentsBorel T E.pvm
+@pvmUnbFunctionalCalculus : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        (T : UnboundedOperator H) →
+          (hsa : T.IsSelfAdjoint) → SpectralMeasure T hsa → (f : ℝ → ℂ) → Measurable f → UnboundedOperator H
+@functionalCalculus_polynomial_borel : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa),
+  SpectralMeasure.RepresentsBorel T hsa E →
+    ∀ (x : H) (hx_T : x ∈ T.domain) (hx_FC : x ∈ (pvmUnbFunctionalCalculus T hsa E idℂ idℂ_measurable).domain) (y : H),
+      inner ℂ ((pvmUnbFunctionalCalculus T hsa E idℂ idℂ_measurable).toFun ⟨x, hx_FC⟩) y = inner ℂ (T.toFun ⟨x, hx_T⟩) y
+@spectralGenerator_extends_borel : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {A : UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : SpectralMeasure A hsa),
+  SpectralMeasure.RepresentsBorel A hsa E →
+    ∀ (G : StronglyContUnitaryGroup H),
+      (∀ (t : ℝ), G.U t = spectralUnitaryGroup E t) →
+        (∀ (x : H) (hx : x ∈ A.domain),
+            ∃ y,
+              Filter.Tendsto (fun t => (↑t * Complex.I)⁻¹ • ((G.U t).toClm x - x)) (nhdsWithin 0 {0}ᶜ) (nhds y) ∧
+                y = A.toFun ⟨x, hx⟩) →
+          G.generator.IsExtensionOf A
+@spectralGenerator_extends_borel_unconditional : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {A : UnboundedOperator H} {hsa : A.IsSelfAdjoint}
+  (E : SpectralMeasure A hsa),
+  SpectralMeasure.RepresentsBorel A hsa E →
+    ∀ (G : StronglyContUnitaryGroup H), (∀ (t : ℝ), G.U t = spectralUnitaryGroup E t) → G.generator.IsExtensionOf A
+@spectralGenerator_restriction_borel : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {A : UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : SpectralMeasure A hsa),
+  SpectralMeasure.RepresentsBorel A hsa E →
+    ∀ (G : StronglyContUnitaryGroup H),
+      (∀ (t : ℝ), G.U t = spectralUnitaryGroup E t) →
+        (∀ (x : H) (hx : x ∈ A.domain),
+            ∃ y,
+              Filter.Tendsto (fun t => (↑t * Complex.I)⁻¹ • ((G.U t).toClm x - x)) (nhdsWithin 0 {0}ᶜ) (nhds y) ∧
+                y = A.toFun ⟨x, hx⟩) →
+          A.IsExtensionOf G.generator
+@spectralGenerator_restriction_borel_unconditional : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {A : UnboundedOperator H} {hsa : A.IsSelfAdjoint}
+  (E : SpectralMeasure A hsa),
+  SpectralMeasure.RepresentsBorel A hsa E →
+    ∀ (G : StronglyContUnitaryGroup H), (∀ (t : ℝ), G.U t = spectralUnitaryGroup E t) → A.IsExtensionOf G.generator
+@stones_theorem_forward_borel : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint) (E : SpectralMeasure A hsa),
+  SpectralMeasure.RepresentsBorel A hsa E →
+    (∀ (G : StronglyContUnitaryGroup H),
+        (∀ (t : ℝ), G.U t = spectralUnitaryGroup E t) →
+          ∀ (x : H) (hx : x ∈ A.domain),
+            ∃ y,
+              Filter.Tendsto (fun t => (↑t * Complex.I)⁻¹ • ((G.U t).toClm x - x)) (nhdsWithin 0 {0}ᶜ) (nhds y) ∧
+                y = A.toFun ⟨x, hx⟩) →
+      ∃ G, G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator
+@stones_theorem_forward_borel_unconditional : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
+  (E : SpectralMeasure A hsa),
+  SpectralMeasure.RepresentsBorel A hsa E → ∃ G, G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator
+'PhysProof.ProjectionValuedMeasure.pvmBorelOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmBorelOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.adjoint_pvmBorelOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmBorelOp_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmBorelOp_congr'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_le_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_apply_le_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_apply_le_of_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_le_of_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_apply_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmBorelOp_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmBorelOp_mul_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmBorelOp_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmBorelOp_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_apply_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmBorelOp_eq_integralBoundedContinuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmUnbOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmUnbOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.tendsto_pvmUnbOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.cauchySeq_pvmBorelOp_symTrunc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmUnbOp_eq_pvmBorelOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.inner_pvmUnbOp_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.ProjectionValuedMeasure.integralBoundedContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmIntegralOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.norm_pvmIntegralOp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmBorelOp_indicatorBdd_tendsto_axiom_form' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.PVMRepresentsBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.pvmRepresentsBorel_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SpectralMeasure.RepresentsBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SpectralMeasure.representsBorel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.pvmUnbFunctionalCalculus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.functionalCalculus_polynomial_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGenerator_extends_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGenerator_extends_borel_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGenerator_restriction_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGenerator_restriction_borel_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_forward_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_forward_borel_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.PVMRepresents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.SpectralMeasure.Represents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence]
+'PhysProof.ProjectionValuedMeasure.integralBounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence]
+'PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_eq_integralBounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence]
+'PhysProof.ProjectionValuedMeasure.integralBounded_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence]
+'PhysProof.ProjectionValuedMeasure.integralBounded_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence]
+'PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence]
+'PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.ProjectionValuedMeasure.integralBounded_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence]
+'PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence]
+'PhysProof.ProjectionValuedMeasure.integralUnbounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.borelFunctionalCalculus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.cauchySeq_tfc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.functionalCalculus_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.ib_indep' depends on axioms: [propext, Classical.choice, Quot.sound, weighted_stepFun_L2_convergence]
+'PhysProof.integralUnbounded_eq_limUnder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.norm_integralBounded_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence]
+'PhysProof.spectralGenerator_extends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.spectralGenerator_extends_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.spectralGenerator_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.spectralGenerator_restriction_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.stones_theorem_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.stones_theorem_forward_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.tendsto_tfc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence,
+ PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom✝]
+'PhysProof.ProjectionValuedMeasure.IndicatorBddRefutation.integralBounded_bad_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence]
+'PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence]
+'PhysProof.ProjectionValuedMeasure.integralBounded_not_indicatorCalculus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ weighted_stepFun_L2_convergence]

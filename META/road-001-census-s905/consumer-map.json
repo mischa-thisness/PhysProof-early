@@ -1,0 +1,2382 @@
+{
+ "PVMRepresents": {
+  "decl_tail": "PhysProof.PVMRepresents",
+  "module": "SpectralTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 287,
+    "text": "PVMRepresents T hsa E.pvm",
+    "enclosing": "def SpectralMeasure.Represents",
+    "enclosing_line": 285
+   }
+  ]
+ },
+ "integralBounded_bad_eq_zero": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.IndicatorBddRefutation.integralBounded_bad_eq_zero",
+  "module": "PVMIntegration",
+  "artifact": true,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5932,
+    "text": "simp only [IndicatorBddRefutation.integralBounded_bad_eq_zero] at hax",
+    "enclosing": "theorem integralBounded_indicatorBdd_tendsto_axiom_yields_false",
+    "enclosing_line": 5924
+   }
+  ]
+ },
+ "cauchySeq_stepApprox_measurable": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 2055,
+    "text": "(E.cauchySeq_stepApprox_measurable f C hC hf hf_meas y)",
+    "enclosing": "theorem norm_integralBounded_le",
+    "enclosing_line": 2023
+   }
+  ]
+ },
+ "integralBounded": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralBounded",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 3879,
+    "text": "= integralBounded E f hf_bdd hfc.measurable := by",
+    "enclosing": "theorem integralBoundedContinuous_eq_integralBounded",
+    "enclosing_line": 3874
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 3885,
+    "text": "unfold integralBoundedContinuous integralBounded",
+    "enclosing": "theorem integralBoundedContinuous_eq_integralBounded",
+    "enclosing_line": 3874
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 3893,
+    "text": "integralBounded E f hf_bdd hf_meas = pvmIntegralOp E f hf_bdd hconv := by",
+    "enclosing": "theorem integralBounded_eq_pvmIntegralOp",
+    "enclosing_line": 3888
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 3950,
+    "text": "(fun f hb hm => integralBounded (diracPVM (1 / 3)) f hb hm) := by",
+    "enclosing": "theorem integralBounded_not_indicatorCalculus",
+    "enclosing_line": 3948
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 3968,
+    "text": "have hzero : (integralBounded (diracPVM (1 / 3))",
+    "enclosing": "theorem integralBounded_not_indicatorCalculus",
+    "enclosing_line": 3948
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4136,
+    "text": "Filter.atTop (nhds ((integralBounded E f hf_bdd hfc.measurable) x)) := by",
+    "enclosing": "theorem integralBounded_tendsto_stepApprox",
+    "enclosing_line": 4132
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4144,
+    "text": "have h_eq : integralBounded E f hf_bdd hfc.measurable = pvmIntegralOp E f hf_bdd hconv :=",
+    "enclosing": "theorem integralBounded_tendsto_stepApprox",
+    "enclosing_line": 4132
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4261,
+    "text": "integralBounded E (fun _ => (1 : \u2102)) const_one_bdd measurable_const = ContinuousLinearMap.id \u2102 H := by",
+    "enclosing": "theorem integralBounded_one",
+    "enclosing_line": 4260
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4786,
+    "text": "(integralBounded E f hf hf_meas).comp (integralBounded E g hg hg_meas) =",
+    "enclosing": "theorem integralBounded_comp",
+    "enclosing_line": 4782
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4786,
+    "text": "(integralBounded E f hf hf_meas).comp (integralBounded E g hg hg_meas) =",
+    "enclosing": "theorem integralBounded_comp",
+    "enclosing_line": 4782
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4787,
+    "text": "integralBounded E (f * g) (mul_bdd hf hg) (hf_meas.mul hg_meas) := by",
+    "enclosing": "theorem integralBounded_comp",
+    "enclosing_line": 4782
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5209,
+    "text": "@inner \u2102 H _ (integralBounded E f hf hf_meas x) y =",
+    "enclosing": "theorem integralBounded_adjoint",
+    "enclosing_line": 5205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5210,
+    "text": "@inner \u2102 H _ x (integralBounded E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hf)",
+    "enclosing": "theorem integralBounded_adjoint",
+    "enclosing_line": 5205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5392,
+    "text": "\u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x\u2016))}",
+    "enclosing": "def integralDomain",
+    "enclosing_line": 5389
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5403,
+    "text": "calc \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (x + y)\u2016",
+    "enclosing": "def integralDomain",
+    "enclosing_line": 5389
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5404,
+    "text": "= \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x +",
+    "enclosing": "def integralDomain",
+    "enclosing_line": 5389
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5405,
+    "text": "(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) y\u2016 := by",
+    "enclosing": "def integralDomain",
+    "enclosing_line": 5389
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5407,
+    "text": "_ \u2264 \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x\u2016 +",
+    "enclosing": "def integralDomain",
+    "enclosing_line": 5389
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5408,
+    "text": "\u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) y\u2016 := norm_add_le _ _",
+    "enclosing": "def integralDomain",
+    "enclosing_line": 5389
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5452,
+    "text": "(integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x \u2208",
+    "enclosing": "theorem integralBounded_indicatorBdd_in_domain",
+    "enclosing_line": 5450
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5459,
+    "text": "have hcomp := show (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)).com",
+    "enclosing": "theorem integralBounded_indicatorBdd_in_domain",
+    "enclosing_line": 5450
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5460,
+    "text": "(integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) =",
+    "enclosing": "theorem integralBounded_indicatorBdd_in_domain",
+    "enclosing_line": 5450
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5461,
+    "text": "integralBounded E (truncFun f n * indicatorBdd f N)",
+    "enclosing": "theorem integralBounded_indicatorBdd_in_domain",
+    "enclosing_line": 5450
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5470,
+    "text": "change \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas))",
+    "enclosing": "theorem integralBounded_indicatorBdd_in_domain",
+    "enclosing_line": 5450
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5471,
+    "text": "((integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x)\u2016 \u2264 _",
+    "enclosing": "theorem integralBounded_indicatorBdd_in_domain",
+    "enclosing_line": 5450
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5472,
+    "text": "rw [show (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas))",
+    "enclosing": "theorem integralBounded_indicatorBdd_in_domain",
+    "enclosing_line": 5450
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5473,
+    "text": "((integralBounded E (indicatorBdd f N)",
+    "enclosing": "theorem integralBounded_indicatorBdd_in_domain",
+    "enclosing_line": 5450
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5475,
+    "text": "((integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)).comp",
+    "enclosing": "theorem integralBounded_indicatorBdd_in_domain",
+    "enclosing_line": 5450
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5476,
+    "text": "(integralBounded E (indicatorBdd f N)",
+    "enclosing": "theorem integralBounded_indicatorBdd_in_domain",
+    "enclosing_line": 5450
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5639,
+    "text": "(integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)",
+    "enclosing": "axiom integralBounded_indicatorBdd_tendsto_axiom",
+    "enclosing_line": 5636
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5654,
+    "text": "(integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x)",
+    "enclosing": "theorem integralBounded_indicatorBdd_tendsto",
+    "enclosing_line": 5651
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5899,
+    "text": "(integralBounded (dpvm (1 / 3)) (indicatorBdd bad N)",
+    "enclosing": "lemma integralBounded_bad_eq_zero",
+    "enclosing_line": 5898
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5927,
+    "text": "(integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)",
+    "enclosing": "theorem integralBounded_indicatorBdd_tendsto_axiom_yields_false",
+    "enclosing_line": 5924
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6084,
+    "text": "exact \u27e8(integralBounded E (indicatorBdd f N\u2080) (indicatorBdd_bdd f N\u2080) (indicatorBdd_measurable f N\u2080 hf_meas)) ",
+    "enclosing": "theorem integralDomain_dense",
+    "enclosing_line": 6068
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6119,
+    "text": "((integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x)",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6120,
+    "text": "((integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x) =",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6121,
+    "text": "(\u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x\u2016 : \u2102) *",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6122,
+    "text": "\u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x\u2016 := by",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6139,
+    "text": "set Tn_x := (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6140,
+    "text": "set Tm_x := (integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6157,
+    "text": "have h1 : (integralBounded E fbar_n hfbar_bdd hfbar_meas) Tm_x =",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6158,
+    "text": "((integralBounded E fbar_n hfbar_bdd hfbar_meas).comp",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6159,
+    "text": "(integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas))) x := rfl",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6160,
+    "text": "have h2 : (integralBounded E fbar_n hfbar_bdd hfbar_meas) Tn_x =",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6161,
+    "text": "((integralBounded E fbar_n hfbar_bdd hfbar_meas).comp",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6162,
+    "text": "(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas))) x := rfl",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6174,
+    "text": "\u2016(integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x -",
+    "enclosing": "theorem norm_sq_truncIntegral_diff",
+    "enclosing_line": 6171
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6175,
+    "text": "(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x\u2016 ^ 2 =",
+    "enclosing": "theorem norm_sq_truncIntegral_diff",
+    "enclosing_line": 6171
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6176,
+    "text": "\u2016(integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x\u2016 ^ 2 -",
+    "enclosing": "theorem norm_sq_truncIntegral_diff",
+    "enclosing_line": 6171
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6177,
+    "text": "\u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x\u2016 ^ 2 := by",
+    "enclosing": "theorem norm_sq_truncIntegral_diff",
+    "enclosing_line": 6171
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6179,
+    "text": "set Tn_x := (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x",
+    "enclosing": "theorem norm_sq_truncIntegral_diff",
+    "enclosing_line": 6171
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6180,
+    "text": "set Tm_x := (integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x",
+    "enclosing": "theorem norm_sq_truncIntegral_diff",
+    "enclosing_line": 6171
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6201,
+    "text": "(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x) := by",
+    "enclosing": "theorem cauchySeq_truncIntegrals",
+    "enclosing_line": 6197
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6204,
+    "text": "set T := fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x",
+    "enclosing": "theorem cauchySeq_truncIntegrals",
+    "enclosing_line": 6197
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6259,
+    "text": "(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (x : H))",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6271,
+    "text": "have hlin : \u2200 n, (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (\u2191(x ",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6272,
+    "text": "(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (x : H) +",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6273,
+    "text": "(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (y : H) := by",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6278,
+    "text": "(fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (\u2191(x + y) : ",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6294,
+    "text": "have hlin : \u2200 n, (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (\u2191(c ",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6295,
+    "text": "c \u2022 (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (x : H) := by",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6300,
+    "text": "(fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) (\u2191(c \u2022 x) : ",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1263,
+    "text": "(E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) (x : H)) := rfl",
+    "enclosing": "theorem integralUnbounded_eq_limUnder",
+    "enclosing_line": 1258
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1274,
+    "text": "E.integralBounded f hf\u2081 hf_meas = E.integralBounded f hf\u2082 hf_meas := by",
+    "enclosing": "theorem ib_indep",
+    "enclosing_line": 1272
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1274,
+    "text": "E.integralBounded f hf\u2081 hf_meas = E.integralBounded f hf\u2082 hf_meas := by",
+    "enclosing": "theorem ib_indep",
+    "enclosing_line": 1272
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1300,
+    "text": "E.integralBounded f\u2081 hf\u2081 hf\u2081_meas = E.integralBounded f\u2082 hf\u2082 hf\u2082_meas := by",
+    "enclosing": "theorem ib_fun_indep",
+    "enclosing_line": 1297
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1300,
+    "text": "E.integralBounded f\u2081 hf\u2081 hf\u2081_meas = E.integralBounded f\u2082 hf\u2082 hf\u2082_meas := by",
+    "enclosing": "theorem ib_fun_indep",
+    "enclosing_line": 1297
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1324,
+    "text": "((E.integralBounded (tfc f m) (tfc_bdd f m) (tfc_measurable f m hf_meas)) x)",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1325,
+    "text": "((E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x) =",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1327,
+    "text": "((E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x)",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1328,
+    "text": "((E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x) := by",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1329,
+    "text": "set Tn := E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1332,
+    "text": "have h_key : (E.integralBounded (fun t => starRingEnd \u2102 (tfc f m t)) cBm (hf_meas := continuous_star.measurabl",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1333,
+    "text": "(E.integralBounded (fun t => starRingEnd \u2102 (tfc f n t)) cBn (hf_meas := continuous_star.measurable.comp (tfc_m",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1334,
+    "text": "change ((E.integralBounded _ cBm (hf_meas := continuous_star.measurable.comp (tfc_measurable f m hf_meas))).co",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1334,
+    "text": "change ((E.integralBounded _ cBm (hf_meas := continuous_star.measurable.comp (tfc_measurable f m hf_meas))).co",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1343,
+    "text": "calc @inner \u2102 H _ ((E.integralBounded (tfc f m) (tfc_bdd f m) (tfc_measurable f m hf_meas)) x) (Tn x)",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1344,
+    "text": "= @inner \u2102 H _ x ((E.integralBounded (fun t => starRingEnd \u2102 (tfc f m t)) cBm (hf_meas := continuous_star.meas",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1346,
+    "text": "_ = @inner \u2102 H _ x ((E.integralBounded (fun t => starRingEnd \u2102 (tfc f n t)) cBn (hf_meas := continuous_star.me",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1353,
+    "text": "CauchySeq (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x) := by",
+    "enclosing": "theorem cauchySeq_tfc",
+    "enclosing_line": 1351
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1354,
+    "text": "set T := fun n => (E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x",
+    "enclosing": "theorem cauchySeq_tfc",
+    "enclosing_line": 1351
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1402,
+    "text": "(fun n => (E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) (x : H))",
+    "enclosing": "theorem tendsto_tfc",
+    "enclosing_line": 1398
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 2026,
+    "text": "\u2016(E.integralBounded f hf_bdd hf_meas) x\u2016 \u2264 C * \u2016x\u2016 := by",
+    "enclosing": "theorem norm_integralBounded_le",
+    "enclosing_line": 2023
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 2147,
+    "text": "(fun n => (E.integralBounded (tfc f n * tfc g n)",
+    "enclosing": "axiom tendsto_product_tfc_axiom",
+    "enclosing_line": 2143
+   },
+   {
+    "file": "PhysProof/Bridge/QuantumInfoBridge.lean",
+    "line": 250,
+    "text": "\"integralBounded \u2014 PVM-based functional calculus\",",
+    "enclosing": "def uniqueExports",
+    "enclosing_line": 247
+   }
+  ]
+ },
+ "integralBoundedContinuous_eq_integralBounded": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_eq_integralBounded",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 103,
+    "text": "#print axioms integralBoundedContinuous_eq_integralBounded",
+    "enclosing": "GUARD #print",
+    "enclosing_line": 103
+   }
+  ]
+ },
+ "integralBounded_adjoint": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralBounded_adjoint",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6149,
+    "text": "rw [integralBounded_adjoint (hf_meas := truncFun_measurable f n hf_meas) (E := E)",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6151,
+    "text": "integralBounded_adjoint (hf_meas := truncFun_measurable f n hf_meas) (E := E)",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1345,
+    "text": "rw [E.integralBounded_adjoint (hf_meas := tfc_measurable f m hf_meas)]",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1349,
+    "text": "rw [\u2190 E.integralBounded_adjoint (hf_meas := tfc_measurable f n hf_meas)]",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   }
+  ]
+ },
+ "integralBounded_comp": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralBounded_comp",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5464,
+    "text": "from integralBounded_comp E (truncFun f n) (indicatorBdd f N) (truncFun_bdd f n) (indicatorBdd_bdd f N)",
+    "enclosing": "theorem integralBounded_indicatorBdd_in_domain",
+    "enclosing_line": 5450
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6134,
+    "text": "have hcm := integralBounded_comp (hf_meas := hfbar_meas) (hg_meas := truncFun_measurable f m hf_meas)",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6136,
+    "text": "have hcn := integralBounded_comp (hf_meas := hfbar_meas) (hg_meas := truncFun_measurable f n hf_meas)",
+    "enclosing": "theorem inner_truncIntegrals_eq",
+    "enclosing_line": 6116
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1335,
+    "text": "rw [E.integralBounded_comp _ _ cBm (tfc_bdd f n) (hf_meas := continuous_star.measurable.comp (tfc_measurable f",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1336,
+    "text": "E.integralBounded_comp _ _ cBn (tfc_bdd f n) (hf_meas := continuous_star.measurable.comp (tfc_measurable f n h",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   }
+  ]
+ },
+ "integralBounded_eq_pvmIntegralOp": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 3970,
+    "text": "rw [integralBounded_eq_pvmIntegralOp (diracPVM (1 / 3))",
+    "enclosing": "theorem integralBounded_not_indicatorCalculus",
+    "enclosing_line": 3948
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4145,
+    "text": "integralBounded_eq_pvmIntegralOp E f hf_bdd hconv",
+    "enclosing": "theorem integralBounded_tendsto_stepApprox",
+    "enclosing_line": 4132
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4800,
+    "text": "rw [integralBounded_eq_pvmIntegralOp E f hf hconv_f,",
+    "enclosing": "theorem integralBounded_comp",
+    "enclosing_line": 4782
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4801,
+    "text": "integralBounded_eq_pvmIntegralOp E g hg hconv_g,",
+    "enclosing": "theorem integralBounded_comp",
+    "enclosing_line": 4782
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4802,
+    "text": "integralBounded_eq_pvmIntegralOp E (f * g) (mul_bdd hf hg) hconv_fg]",
+    "enclosing": "theorem integralBounded_comp",
+    "enclosing_line": 4782
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5221,
+    "text": "have hf_eq := integralBounded_eq_pvmIntegralOp (hf_meas := hf_meas) (E := E) (f := f) (hf_bdd := hf) (hconv :=",
+    "enclosing": "theorem integralBounded_adjoint",
+    "enclosing_line": 5205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5222,
+    "text": "have hfbar_eq := integralBounded_eq_pvmIntegralOp (hf_meas := hfbar_meas) (E := E) (f := fbar) (hf_bdd := conj",
+    "enclosing": "theorem integralBounded_adjoint",
+    "enclosing_line": 5205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5485,
+    "text": "have h_eq := integralBounded_eq_pvmIntegralOp (hf_meas := hg_meas) (E := E) (f := g) (hf_bdd := hg_bdd) (hconv",
+    "enclosing": "theorem integralBounded_indicatorBdd_in_domain",
+    "enclosing_line": 5450
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5905,
+    "text": "rw [integralBounded_eq_pvmIntegralOp (dpvm (1 / 3)) (indicatorBdd bad N)",
+    "enclosing": "lemma integralBounded_bad_eq_zero",
+    "enclosing_line": 5898
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 2057,
+    "text": "rw [E.integralBounded_eq_pvmIntegralOp f hf_bdd (hf_meas := hf_meas) hconv]",
+    "enclosing": "theorem norm_integralBounded_le",
+    "enclosing_line": 2023
+   }
+  ]
+ },
+ "integralBounded_indicatorBdd_tendsto": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6080,
+    "text": "have htend := integralBounded_indicatorBdd_tendsto E f hf_meas x",
+    "enclosing": "theorem integralDomain_dense",
+    "enclosing_line": 6068
+   }
+  ]
+ },
+ "integralBounded_indicatorBdd_tendsto_axiom_yields_false": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false",
+  "module": "PVMIntegration",
+  "artifact": true,
+  "private": false,
+  "hits": []
+ },
+ "integralBounded_not_indicatorCalculus": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralBounded_not_indicatorCalculus",
+  "module": "PVMIntegration",
+  "artifact": true,
+  "private": false,
+  "hits": []
+ },
+ "integralBounded_one": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralBounded_one",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": false,
+  "hits": []
+ },
+ "integralBounded_tendsto_stepApprox": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4265,
+    "text": "have htend1 := integralBounded_tendsto_stepApprox E (fun _ => (1 : \u2102)) const_one_bdd",
+    "enclosing": "theorem integralBounded_one",
+    "enclosing_line": 4260
+   }
+  ]
+ },
+ "integralUnbounded": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralUnbounded",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 227,
+    "text": "(T.domain : Set H) = ((pvm.integralUnbounded id\u2102 id\u2102_measurable).domain : Set H) \u2227",
+    "enclosing": "def PVMRepresents",
+    "enclosing_line": 224
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 232,
+    "text": "(hxE : x \u2208 (pvm.integralUnbounded id\u2102 id\u2102_measurable).domain) (y : H),",
+    "enclosing": "def PVMRepresents",
+    "enclosing_line": 224
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 234,
+    "text": "@inner \u2102 H _ ((pvm.integralUnbounded id\u2102 id\u2102_measurable).toFun \u27e8x, hxE\u27e9) y",
+    "enclosing": "def PVMRepresents",
+    "enclosing_line": 224
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1260,
+    "text": "(x : (E.integralUnbounded f hf_meas).domain) :",
+    "enclosing": "theorem integralUnbounded_eq_limUnder",
+    "enclosing_line": 1258
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1261,
+    "text": "(E.integralUnbounded f hf_meas).toFun x =",
+    "enclosing": "theorem integralUnbounded_eq_limUnder",
+    "enclosing_line": 1258
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1352,
+    "text": "(f : \u211d \u2192 \u2102) {hf_meas : Measurable f} (x : H) (hx : x \u2208 (E.integralUnbounded f hf_meas).domain) :",
+    "enclosing": "theorem cauchySeq_tfc",
+    "enclosing_line": 1351
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1400,
+    "text": "(x : (E.integralUnbounded f hf_meas).domain) :",
+    "enclosing": "theorem tendsto_tfc",
+    "enclosing_line": 1398
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1403,
+    "text": "Filter.atTop (nhds ((E.integralUnbounded f hf_meas).toFun x)) := by",
+    "enclosing": "theorem tendsto_tfc",
+    "enclosing_line": 1398
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1965,
+    "text": "E.pvm.integralUnbounded f hf_meas",
+    "enclosing": "def borelFunctionalCalculus",
+    "enclosing_line": 1963
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 2145,
+    "text": "(x : H) (hx : x \u2208 (E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).domain) :",
+    "enclosing": "axiom tendsto_product_tfc_axiom",
+    "enclosing_line": 2143
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 2150,
+    "text": "Filter.atTop (nhds ((E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).toFun \u27e8x, hx\u27e9))",
+    "enclosing": "axiom tendsto_product_tfc_axiom",
+    "enclosing_line": 2143
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2052,
+    "text": "have _hxE : x \u2208 (E.pvm.integralUnbounded id\u2102 id\u2102_measurable).domain := by",
+    "enclosing": "theorem spectralGenerator_extends",
+    "enclosing_line": 2031
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2054,
+    "text": "change x \u2208 (E.pvm.integralUnbounded id\u2102 id\u2102_measurable).domain",
+    "enclosing": "theorem spectralGenerator_extends",
+    "enclosing_line": 2031
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2055,
+    "text": "rw [show (x \u2208 (E.pvm.integralUnbounded id\u2102 id\u2102_measurable).domain) \u2194",
+    "enclosing": "theorem spectralGenerator_extends",
+    "enclosing_line": 2031
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2056,
+    "text": "(x \u2208 (\u2191(E.pvm.integralUnbounded id\u2102 id\u2102_measurable).domain : Set H)) from Iff.rfl]",
+    "enclosing": "theorem spectralGenerator_extends",
+    "enclosing_line": 2031
+   }
+  ]
+ },
+ "weighted_stepFun_L2_convergence": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
+  "module": "PVMIntegration",
+  "artifact": true,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 2509,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "theorem weighted_stepFun_L2_convergence_general_yields_false",
+    "enclosing_line": 2490
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 2758,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "theorem stepApprox_convergence_at_truncations_refuted",
+    "enclosing_line": 2738
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 3006,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "theorem stepApprox_tendsto_atom_of_continuous",
+    "enclosing_line": 2993
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 3289,
+    "text": "weighted_stepFun_L2_convergence E f C hC hf hf_meas N y hy",
+    "enclosing": "theorem cauchySeq_stepApprox_measurable_fixed",
+    "enclosing_line": 3275
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5949,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "theorem integralBounded_indicatorBdd_tendsto_axiom_yields_false",
+    "enclosing_line": 5924
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5951,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "theorem integralBounded_indicatorBdd_tendsto_axiom_yields_false",
+    "enclosing_line": 5924
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5953,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "theorem integralBounded_indicatorBdd_tendsto_axiom_yields_false",
+    "enclosing_line": 5924
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6066,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "theorem pvmBorelOp_indicatorBdd_tendsto_axiom_form",
+    "enclosing_line": 6047
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 163,
+    "text": "\"PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 266,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 272,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 278,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 284,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 131,
+    "text": "\"PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 190,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 209,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 214,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 219,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 224,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 229,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 249,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 258,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 275,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 292,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 335,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "structure alone",
+    "enclosing_line": 310
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 344,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "structure alone",
+    "enclosing_line": 310
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 349,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "structure alone",
+    "enclosing_line": 310
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 356,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "structure alone",
+    "enclosing_line": 310
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 378,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "structure alone",
+    "enclosing_line": 310
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 405,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "theorem carry",
+    "enclosing_line": 392
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 547,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "def jointSpectralMeasure_transport_costs_tie",
+    "enclosing_line": 492
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 586,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "def jointSpectralMeasure_transport_costs_tie",
+    "enclosing_line": 492
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 607,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "def jointSpectralMeasure_transport_costs_tie",
+    "enclosing_line": 492
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 626,
+    "text": "weighted_stepFun_L2_convergence",
+    "enclosing": "def jointSpectralMeasure_transport_costs_tie",
+    "enclosing_line": 492
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 1270,
+    "text": "\"PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence\"",
+    "enclosing": "theorem proj_congr_of_atomic_of_range",
+    "enclosing_line": 1133
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 1520,
+    "text": "\"PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence\"",
+    "enclosing": "theorem proj_congr_of_atomic_of_range",
+    "enclosing_line": 1133
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 2222,
+    "text": "ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
+    "enclosing": "theorem functionalCalculus_polynomial_borel",
+    "enclosing_line": 2208
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2537,
+    "text": "ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
+    "enclosing": "theorem stones_theorem_forward_borel_unconditional",
+    "enclosing_line": 2514
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2539,
+    "text": "ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
+    "enclosing": "theorem stones_theorem_forward_borel_unconditional",
+    "enclosing_line": 2514
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2541,
+    "text": "ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
+    "enclosing": "theorem stones_theorem_forward_borel_unconditional",
+    "enclosing_line": 2514
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2543,
+    "text": "ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
+    "enclosing": "theorem stones_theorem_forward_borel_unconditional",
+    "enclosing_line": 2514
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2545,
+    "text": "ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
+    "enclosing": "theorem stones_theorem_forward_borel_unconditional",
+    "enclosing_line": 2514
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2547,
+    "text": "ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
+    "enclosing": "theorem stones_theorem_forward_borel_unconditional",
+    "enclosing_line": 2514
+   }
+  ]
+ },
+ "Represents": {
+  "decl_tail": "PhysProof.SpectralMeasure.Represents",
+  "module": "SpectralTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 285,
+    "text": "def SpectralMeasure.Represents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)",
+    "enclosing": "def SpectralMeasure.Represents",
+    "enclosing_line": 285
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 2180,
+    "text": "(E : SpectralMeasure T hsa) (hE : E.Represents T hsa) :",
+    "enclosing": "theorem functionalCalculus_polynomial",
+    "enclosing_line": 2179
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2032,
+    "text": "(hE : E.Represents A hsa)",
+    "enclosing": "theorem spectralGenerator_extends",
+    "enclosing_line": 2031
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2132,
+    "text": "(hE : E.Represents A hsa)",
+    "enclosing": "theorem spectralGenerator_restriction",
+    "enclosing_line": 2131
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2238,
+    "text": "(E : SpectralMeasure A hsa) (hE : E.Represents A hsa)",
+    "enclosing": "theorem stones_theorem_forward",
+    "enclosing_line": 2237
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2291,
+    "text": "(hE : E.Represents A hsa) (G : StronglyContUnitaryGroup H)",
+    "enclosing": "theorem spectralGenerator_extends_unconditional",
+    "enclosing_line": 2290
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2301,
+    "text": "(E : SpectralMeasure A hsa) (hE : E.Represents A hsa)",
+    "enclosing": "theorem spectralGenerator_restriction_unconditional",
+    "enclosing_line": 2300
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2313,
+    "text": "(hE : E.Represents A hsa) :",
+    "enclosing": "theorem stones_theorem_forward_unconditional",
+    "enclosing_line": 2311
+   },
+   {
+    "file": "PhysProof/Targets/RiemannHypothesis.lean",
+    "line": 987,
+    "text": "#check @SpectralMeasure.Represents",
+    "enclosing": "GUARD #check",
+    "enclosing_line": 987
+   }
+  ]
+ },
+ "borelFunctionalCalculus": {
+  "decl_tail": "PhysProof.borelFunctionalCalculus",
+  "module": "SpectralTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 2185,
+    "text": "(hx_FC : x \u2208 (borelFunctionalCalculus T hsa E id\u2102 id\u2102_measurable).domain)",
+    "enclosing": "theorem functionalCalculus_polynomial",
+    "enclosing_line": 2179
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 2188,
+    "text": "((borelFunctionalCalculus T hsa E id\u2102 id\u2102_measurable).toFun \u27e8x, hx_FC\u27e9) y =",
+    "enclosing": "theorem functionalCalculus_polynomial",
+    "enclosing_line": 2179
+   }
+  ]
+ },
+ "cauchySeq_tfc": {
+  "decl_tail": "PhysProof.cauchySeq_tfc",
+  "module": "SpectralTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1404,
+    "text": "obtain \u27e8L, hL\u27e9 := cauchySeq_tendsto_of_complete (cauchySeq_tfc E f x x.prop)",
+    "enclosing": "theorem tendsto_tfc",
+    "enclosing_line": 1398
+   }
+  ]
+ },
+ "functionalCalculus_polynomial": {
+  "decl_tail": "PhysProof.functionalCalculus_polynomial",
+  "module": "SpectralTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 2200,
+    "text": "#print axioms functionalCalculus_polynomial",
+    "enclosing": "GUARD #print",
+    "enclosing_line": 2200
+   }
+  ]
+ },
+ "ib_indep": {
+  "decl_tail": "PhysProof.ib_indep",
+  "module": "SpectralTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1301,
+    "text": "subst hf; exact ib_indep E _ _ _",
+    "enclosing": "theorem ib_fun_indep",
+    "enclosing_line": 1297
+   }
+  ]
+ },
+ "integralUnbounded_eq_limUnder": {
+  "decl_tail": "PhysProof.integralUnbounded_eq_limUnder",
+  "module": "SpectralTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1405,
+    "text": "rw [integralUnbounded_eq_limUnder, hL.limUnder_eq]",
+    "enclosing": "theorem tendsto_tfc",
+    "enclosing_line": 1398
+   }
+  ]
+ },
+ "norm_integralBounded_le": {
+  "decl_tail": "PhysProof.norm_integralBounded_le",
+  "module": "SpectralTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": []
+ },
+ "spectralGenerator_extends": {
+  "decl_tail": "PhysProof.spectralGenerator_extends",
+  "module": "StonesTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2145,
+    "text": "spectralGenerator_extends E hE G hG h_stone_quot_conv",
+    "enclosing": "theorem spectralGenerator_restriction",
+    "enclosing_line": 2131
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2258,
+    "text": "spectralGenerator_extends E hE G hG (h_stone_quot_conv G hG),",
+    "enclosing": "theorem stones_theorem_forward",
+    "enclosing_line": 2237
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2294,
+    "text": "spectralGenerator_extends E hE G hG (spectral_stone_quot_conv E G hG)",
+    "enclosing": "theorem spectralGenerator_extends_unconditional",
+    "enclosing_line": 2290
+   }
+  ]
+ },
+ "spectralGenerator_extends_unconditional": {
+  "decl_tail": "PhysProof.spectralGenerator_extends_unconditional",
+  "module": "StonesTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": []
+ },
+ "spectralGenerator_restriction": {
+  "decl_tail": "PhysProof.spectralGenerator_restriction",
+  "module": "StonesTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2259,
+    "text": "spectralGenerator_restriction E hE G hG (h_stone_quot_conv G hG)\u27e9",
+    "enclosing": "theorem stones_theorem_forward",
+    "enclosing_line": 2237
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2305,
+    "text": "spectralGenerator_restriction E hE G hG (spectral_stone_quot_conv E G hG)",
+    "enclosing": "theorem spectralGenerator_restriction_unconditional",
+    "enclosing_line": 2300
+   }
+  ]
+ },
+ "spectralGenerator_restriction_unconditional": {
+  "decl_tail": "PhysProof.spectralGenerator_restriction_unconditional",
+  "module": "StonesTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": []
+ },
+ "stones_theorem_forward": {
+  "decl_tail": "PhysProof.stones_theorem_forward",
+  "module": "StonesTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2316,
+    "text": "stones_theorem_forward A hsa E hE fun G hG =>",
+    "enclosing": "theorem stones_theorem_forward_unconditional",
+    "enclosing_line": 2311
+   }
+  ]
+ },
+ "stones_theorem_forward_unconditional": {
+  "decl_tail": "PhysProof.stones_theorem_forward_unconditional",
+  "module": "StonesTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2322,
+    "text": "#check @stones_theorem_forward_unconditional",
+    "enclosing": "GUARD #check",
+    "enclosing_line": 2322
+   }
+  ]
+ },
+ "tendsto_tfc": {
+  "decl_tail": "PhysProof.tendsto_tfc",
+  "module": "SpectralTheorem",
+  "artifact": false,
+  "private": false,
+  "hits": []
+ },
+ "cauchySeq_stepApprox_measurable_fixed": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_fixed",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": true,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 3572,
+    "text": "cauchySeq_stepApprox_measurable_fixed E f C hC hf hf_meas N\u2081 y hy_proj",
+    "enclosing": "theorem cauchySeq_stepApprox_measurable",
+    "enclosing_line": 3540
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 3697,
+    "text": "cauchySeq_stepApprox_measurable_fixed E f C hC_nn hC_bound hf_meas N\u2081 y hy_proj",
+    "enclosing": "theorem stepApprox_convergence",
+    "enclosing_line": 3658
+   }
+  ]
+ },
+ "cauchySeq_truncIntegrals": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.cauchySeq_truncIntegrals",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": true,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6262,
+    "text": "have hx_cauchy := cauchySeq_truncIntegrals E f (x : H) x.property",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6263,
+    "text": "have hy_cauchy := cauchySeq_truncIntegrals E f (y : H) y.property",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6265,
+    "text": "have hxy_cauchy := cauchySeq_truncIntegrals E f (\u2191(x + y) : H) hxy_mem",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6287,
+    "text": "have hx_cauchy := cauchySeq_truncIntegrals E f (x : H) x.property",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6289,
+    "text": "have hcx_cauchy := cauchySeq_truncIntegrals E f (\u2191(c \u2022 x) : H) hcx_mem",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   }
+  ]
+ },
+ "inner_truncIntegrals_eq": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.inner_truncIntegrals_eq",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": true,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6185,
+    "text": "have hinner := inner_truncIntegrals_eq (hf_meas := hf_meas) (E := E) (f := f) (x := x) (n := n) (m := m) (hnm ",
+    "enclosing": "theorem norm_sq_truncIntegral_diff",
+    "enclosing_line": 6171
+   }
+  ]
+ },
+ "integralBounded_indicatorBdd_in_domain": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": true,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6085,
+    "text": "integralBounded_indicatorBdd_in_domain E f hf_meas N\u2080 x,",
+    "enclosing": "theorem integralDomain_dense",
+    "enclosing_line": 6068
+   }
+  ]
+ },
+ "integralBounded_indicatorBdd_tendsto_axiom": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+  "module": "PVMIntegration",
+  "artifact": true,
+  "private": true,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5656,
+    "text": "integralBounded_indicatorBdd_tendsto_axiom E f hf_meas x",
+    "enclosing": "theorem integralBounded_indicatorBdd_tendsto",
+    "enclosing_line": 5651
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6064,
+    "text": "integralBounded_indicatorBdd_tendsto_axiom",
+    "enclosing": "theorem pvmBorelOp_indicatorBdd_tendsto_axiom_form",
+    "enclosing_line": 6047
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6448,
+    "text": "uses ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+    "enclosing": "def ProjectionValuedMeasure4.marginalPVM",
+    "enclosing_line": 6357
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6450,
+    "text": "uses ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+    "enclosing": "def ProjectionValuedMeasure4.marginalPVM",
+    "enclosing_line": 6357
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6452,
+    "text": "uses ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+    "enclosing": "def ProjectionValuedMeasure4.marginalPVM",
+    "enclosing_line": 6357
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6454,
+    "text": "uses ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+    "enclosing": "def ProjectionValuedMeasure4.marginalPVM",
+    "enclosing_line": 6357
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6456,
+    "text": "uses ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+    "enclosing": "def ProjectionValuedMeasure4.marginalPVM",
+    "enclosing_line": 6357
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6458,
+    "text": "uses ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+    "enclosing": "def ProjectionValuedMeasure4.marginalPVM",
+    "enclosing_line": 6357
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 165,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 170,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 173,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 176,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 179,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 182,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 185,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 188,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 191,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 194,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 197,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 202,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 205,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 208,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 215,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 218,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 221,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 226,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 229,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 232,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 235,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 251,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 257,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 262,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 268,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 274,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 280,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+    "line": 286,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 133,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 144,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 151,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 158,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 165,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 172,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 178,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 185,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 192,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 198,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "<none>",
+    "enclosing_line": 0
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 242,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 251,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 260,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 268,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 277,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 285,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 294,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "axiom <anonymous>",
+    "enclosing_line": 205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 337,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "structure alone",
+    "enclosing_line": 310
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 380,
+    "text": "uses \"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "structure alone",
+    "enclosing_line": 310
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 407,
+    "text": "uses \"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "theorem carry",
+    "enclosing_line": 392
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 549,
+    "text": "uses \"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "def jointSpectralMeasure_transport_costs_tie",
+    "enclosing_line": 492
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 588,
+    "text": "uses \"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "def jointSpectralMeasure_transport_costs_tie",
+    "enclosing_line": 492
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 609,
+    "text": "uses \"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "def jointSpectralMeasure_transport_costs_tie",
+    "enclosing_line": 492
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 628,
+    "text": "uses \"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "def jointSpectralMeasure_transport_costs_tie",
+    "enclosing_line": 492
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 1272,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "theorem proj_congr_of_atomic_of_range",
+    "enclosing_line": 1133
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+    "line": 1522,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "theorem proj_congr_of_atomic_of_range",
+    "enclosing_line": 1133
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 2226,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "theorem functionalCalculus_polynomial_borel",
+    "enclosing_line": 2208
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 2228,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "theorem functionalCalculus_polynomial_borel",
+    "enclosing_line": 2208
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2553,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "theorem stones_theorem_forward_borel_unconditional",
+    "enclosing_line": 2514
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2555,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "theorem stones_theorem_forward_borel_unconditional",
+    "enclosing_line": 2514
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2557,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "theorem stones_theorem_forward_borel_unconditional",
+    "enclosing_line": 2514
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2559,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "theorem stones_theorem_forward_borel_unconditional",
+    "enclosing_line": 2514
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2561,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "theorem stones_theorem_forward_borel_unconditional",
+    "enclosing_line": 2514
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2563,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "theorem stones_theorem_forward_borel_unconditional",
+    "enclosing_line": 2514
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "line": 2565,
+    "text": "\"PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom\"",
+    "enclosing": "theorem stones_theorem_forward_borel_unconditional",
+    "enclosing_line": 2514
+   },
+   {
+    "file": "PhysProof/Axioms/MathLibDebt.lean",
+    "line": 1059,
+    "text": "\"integralBounded_indicatorBdd_tendsto_axiom\",",
+    "enclosing": "def mathlibDebtItems",
+    "enclosing_line": 179
+   }
+  ]
+ },
+ "integralDomain": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralDomain",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": true,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5453,
+    "text": "(integralDomain E f hf_meas : Set H) := by",
+    "enclosing": "theorem integralBounded_indicatorBdd_in_domain",
+    "enclosing_line": 5450
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6069,
+    "text": "(f : \u211d \u2192 \u2102) (hf_meas : Measurable f) : Dense ((integralDomain E f hf_meas : Submodule \u2102 H) : Set H) := by",
+    "enclosing": "theorem integralDomain_dense",
+    "enclosing_line": 6068
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6199,
+    "text": "(hx : x \u2208 (integralDomain E f hf_meas : Set H)) :",
+    "enclosing": "theorem cauchySeq_truncIntegrals",
+    "enclosing_line": 6197
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6257,
+    "text": "(f : \u211d \u2192 \u2102) (hf_meas : Measurable f) : (integralDomain E f hf_meas) \u2192\u2097[\u2102] H where",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6264,
+    "text": "have hxy_mem : (\u2191(x + y) : H) \u2208 (integralDomain E f hf_meas : Set H) := (x + y).property",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6288,
+    "text": "have hcx_mem : (\u2191(c \u2022 x) : H) \u2208 (integralDomain E f hf_meas : Set H) := (c \u2022 x).property",
+    "enclosing": "def integralLinearMap",
+    "enclosing_line": 6256
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6323,
+    "text": "domain := integralDomain E f hf_meas",
+    "enclosing": "def integralUnbounded",
+    "enclosing_line": 6321
+   }
+  ]
+ },
+ "integralDomain_dense": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralDomain_dense",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": true,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6324,
+    "text": "domain_dense := integralDomain_dense E f hf_meas",
+    "enclosing": "def integralUnbounded",
+    "enclosing_line": 6321
+   }
+  ]
+ },
+ "integralLinearMap": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.integralLinearMap",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": true,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6325,
+    "text": "toFun := integralLinearMap E f hf_meas",
+    "enclosing": "def integralUnbounded",
+    "enclosing_line": 6321
+   }
+  ]
+ },
+ "norm_sq_truncIntegral_diff": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.norm_sq_truncIntegral_diff",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": true,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6210,
+    "text": "have hdiff := norm_sq_truncIntegral_diff (hf_meas := hf_meas) (E := E) (f := f) (x := x) (n := n) (m := m) (hn",
+    "enclosing": "theorem cauchySeq_truncIntegrals",
+    "enclosing_line": 6197
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6236,
+    "text": "have hdiff := norm_sq_truncIntegral_diff (hf_meas := hf_meas) (E := E) (f := f) (x := x) (n := n) (m := m) (hn",
+    "enclosing": "theorem cauchySeq_truncIntegrals",
+    "enclosing_line": 6197
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 6248,
+    "text": "have hdiff := norm_sq_truncIntegral_diff (hf_meas := hf_meas) (E := E) (f := f) (x := x) (n := m) (m := n) (hn",
+    "enclosing": "theorem cauchySeq_truncIntegrals",
+    "enclosing_line": 6197
+   }
+  ]
+ },
+ "stepApprox_convergence": {
+  "decl_tail": "PhysProof.ProjectionValuedMeasure.stepApprox_convergence",
+  "module": "PVMIntegration",
+  "artifact": false,
+  "private": true,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 3831,
+    "text": "have hconv := stepApprox_convergence E f hf_bdd hf_meas",
+    "enclosing": "def integralBounded",
+    "enclosing_line": 3827
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4796,
+    "text": "have hconv_f := stepApprox_convergence E f hf hf_meas",
+    "enclosing": "theorem integralBounded_comp",
+    "enclosing_line": 4782
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4797,
+    "text": "have hconv_g := stepApprox_convergence E g hg hg_meas",
+    "enclosing": "theorem integralBounded_comp",
+    "enclosing_line": 4782
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 4798,
+    "text": "have hconv_fg := stepApprox_convergence E (f * g) (mul_bdd hf hg) (hf_meas.mul hg_meas)",
+    "enclosing": "theorem integralBounded_comp",
+    "enclosing_line": 4782
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5218,
+    "text": "have hconv_f := stepApprox_convergence E f hf hf_meas",
+    "enclosing": "theorem integralBounded_adjoint",
+    "enclosing_line": 5205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5219,
+    "text": "have hconv_fbar := stepApprox_convergence E fbar (conj_bdd hf) hfbar_meas",
+    "enclosing": "theorem integralBounded_adjoint",
+    "enclosing_line": 5205
+   },
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+    "line": 5484,
+    "text": "have hconv := stepApprox_convergence E g hg_bdd hg_meas",
+    "enclosing": "theorem integralBounded_indicatorBdd_in_domain",
+    "enclosing_line": 5450
+   }
+  ]
+ },
+ "ib_fun_indep": {
+  "decl_tail": "PhysProof.ib_fun_indep",
+  "module": "SpectralTheorem",
+  "artifact": false,
+  "private": true,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1338,
+    "text": "(ib_fun_indep E (conj_tfc_mul_eq f hmn) _ _",
+    "enclosing": "theorem inner_tfc_eq",
+    "enclosing_line": 1321
+   }
+  ]
+ },
+ "inner_tfc_eq": {
+  "decl_tail": "PhysProof.inner_tfc_eq",
+  "module": "SpectralTheorem",
+  "artifact": false,
+  "private": true,
+  "hits": [
+   {
+    "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "line": 1362,
+    "text": "rw [inner_sub_left, inner_tfc_eq E f hmn (hf_meas := hf_meas) x, sub_self]",
+    "enclosing": "theorem cauchySeq_tfc",
+    "enclosing_line": 1351
+   }
+  ]
+ },
+ "tendsto_product_tfc_axiom": {
+  "decl_tail": "PhysProof.tendsto_product_tfc_axiom",
+  "module": "SpectralTheorem",
+  "artifact": false,
+  "private": true,
+  "hits": [
+   {
+    "file": "PhysProof/Axioms/MathLibDebt.lean",
+    "line": 1058,
+    "text": "\"tendsto_product_tfc_axiom\",",
+    "enclosing": "def mathlibDebtItems",
+    "enclosing_line": 179
+   }
+  ]
+ }
+}

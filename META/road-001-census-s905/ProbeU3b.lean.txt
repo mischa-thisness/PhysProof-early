@@ -1,0 +1,116 @@
+import PhysProof.Analysis.UnboundedOperator.StonesTheorem
+
+open PhysProof PhysProof.ProjectionValuedMeasure
+
+/-! ## Successors: exact signatures -/
+#check @PhysProof.ProjectionValuedMeasure.pvmBorelOp
+#check @PhysProof.ProjectionValuedMeasure.pvmBorelOpB
+#check @PhysProof.ProjectionValuedMeasure.adjoint_pvmBorelOp
+#check @PhysProof.ProjectionValuedMeasure.pvmBorelOp_congr
+#check @PhysProof.ProjectionValuedMeasure.pvmBorelOp_congr'
+#check @PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_le_sharp
+#check @PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_apply_le_sharp
+#check @PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_apply_le_of_real
+#check @PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_le_of_real
+#check @PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_apply_le
+#check @PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_le
+#check @PhysProof.ProjectionValuedMeasure.pvmBorelOp_mul
+#check @PhysProof.ProjectionValuedMeasure.pvmBorelOp_mul_indicator
+#check @PhysProof.ProjectionValuedMeasure.pvmBorelOp_one
+#check @PhysProof.ProjectionValuedMeasure.pvmBorelOp_indicator
+#check @PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_apply_sq
+#check @PhysProof.ProjectionValuedMeasure.pvmBorelOp_eq_integralBoundedContinuous
+#check @PhysProof.ProjectionValuedMeasure.pvmUnbOperator
+#check @PhysProof.ProjectionValuedMeasure.pvmUnbOp
+#check @PhysProof.ProjectionValuedMeasure.pvmUnbDomain
+#check @PhysProof.ProjectionValuedMeasure.mem_pvmUnbDomain
+#check @PhysProof.ProjectionValuedMeasure.tendsto_pvmUnbOp
+#check @PhysProof.ProjectionValuedMeasure.cauchySeq_pvmBorelOp_symTrunc
+#check @PhysProof.ProjectionValuedMeasure.pvmUnbOp_eq_pvmBorelOp
+#check @PhysProof.ProjectionValuedMeasure.inner_pvmUnbOp_self
+#check @PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_comp
+#check @PhysProof.ProjectionValuedMeasure.pvmBorelOp_indicatorBdd_tendsto_axiom_form
+#check @PhysProof.PVMRepresentsBorel
+#check @PhysProof.pvmRepresentsBorel_self
+#check @PhysProof.SpectralMeasure.RepresentsBorel
+#check @PhysProof.SpectralMeasure.representsBorel_iff
+#check @PhysProof.pvmUnbFunctionalCalculus
+#check @PhysProof.functionalCalculus_polynomial_borel
+#check @PhysProof.spectralGenerator_extends_borel
+#check @PhysProof.spectralGenerator_extends_borel_unconditional
+#check @PhysProof.spectralGenerator_restriction_borel
+#check @PhysProof.spectralGenerator_restriction_borel_unconditional
+#check @PhysProof.stones_theorem_forward_borel
+#check @PhysProof.stones_theorem_forward_borel_unconditional
+
+/-! ## Successors: axiom closures -/
+#print axioms PhysProof.ProjectionValuedMeasure.pvmBorelOp
+#print axioms PhysProof.ProjectionValuedMeasure.pvmBorelOpB
+#print axioms PhysProof.ProjectionValuedMeasure.adjoint_pvmBorelOp
+#print axioms PhysProof.ProjectionValuedMeasure.pvmBorelOp_congr
+#print axioms PhysProof.ProjectionValuedMeasure.pvmBorelOp_congr'
+#print axioms PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_le_sharp
+#print axioms PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_apply_le_sharp
+#print axioms PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_apply_le_of_real
+#print axioms PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_le_of_real
+#print axioms PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_apply_le
+#print axioms PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_le
+#print axioms PhysProof.ProjectionValuedMeasure.pvmBorelOp_mul
+#print axioms PhysProof.ProjectionValuedMeasure.pvmBorelOp_mul_indicator
+#print axioms PhysProof.ProjectionValuedMeasure.pvmBorelOp_one
+#print axioms PhysProof.ProjectionValuedMeasure.pvmBorelOp_indicator
+#print axioms PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_apply_sq
+#print axioms PhysProof.ProjectionValuedMeasure.pvmBorelOp_eq_integralBoundedContinuous
+#print axioms PhysProof.ProjectionValuedMeasure.pvmUnbOperator
+#print axioms PhysProof.ProjectionValuedMeasure.pvmUnbOp
+#print axioms PhysProof.ProjectionValuedMeasure.tendsto_pvmUnbOp
+#print axioms PhysProof.ProjectionValuedMeasure.cauchySeq_pvmBorelOp_symTrunc
+#print axioms PhysProof.ProjectionValuedMeasure.pvmUnbOp_eq_pvmBorelOp
+#print axioms PhysProof.ProjectionValuedMeasure.inner_pvmUnbOp_self
+#print axioms PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_comp
+#print axioms PhysProof.ProjectionValuedMeasure.integralBoundedContinuous
+#print axioms PhysProof.ProjectionValuedMeasure.pvmIntegralOp
+#print axioms PhysProof.ProjectionValuedMeasure.norm_pvmIntegralOp_le
+#print axioms PhysProof.ProjectionValuedMeasure.pvmBorelOp_indicatorBdd_tendsto_axiom_form
+#print axioms PhysProof.PVMRepresentsBorel
+#print axioms PhysProof.pvmRepresentsBorel_self
+#print axioms PhysProof.SpectralMeasure.RepresentsBorel
+#print axioms PhysProof.SpectralMeasure.representsBorel_iff
+#print axioms PhysProof.pvmUnbFunctionalCalculus
+#print axioms PhysProof.functionalCalculus_polynomial_borel
+#print axioms PhysProof.spectralGenerator_extends_borel
+#print axioms PhysProof.spectralGenerator_extends_borel_unconditional
+#print axioms PhysProof.spectralGenerator_restriction_borel
+#print axioms PhysProof.spectralGenerator_restriction_borel_unconditional
+#print axioms PhysProof.stones_theorem_forward_borel
+#print axioms PhysProof.stones_theorem_forward_borel_unconditional
+
+/-! ## Public carriers at HEAD: ground truth (census is 10 days old) -/
+#print axioms PhysProof.PVMRepresents
+#print axioms PhysProof.SpectralMeasure.Represents
+#print axioms PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
+#print axioms PhysProof.ProjectionValuedMeasure.integralBounded
+#print axioms PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_eq_integralBounded
+#print axioms PhysProof.ProjectionValuedMeasure.integralBounded_adjoint
+#print axioms PhysProof.ProjectionValuedMeasure.integralBounded_comp
+#print axioms PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp
+#print axioms PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto
+#print axioms PhysProof.ProjectionValuedMeasure.integralBounded_one
+#print axioms PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox
+#print axioms PhysProof.ProjectionValuedMeasure.integralUnbounded
+#print axioms PhysProof.borelFunctionalCalculus
+#print axioms PhysProof.cauchySeq_tfc
+#print axioms PhysProof.functionalCalculus_polynomial
+#print axioms PhysProof.ib_indep
+#print axioms PhysProof.integralUnbounded_eq_limUnder
+#print axioms PhysProof.norm_integralBounded_le
+#print axioms PhysProof.spectralGenerator_extends
+#print axioms PhysProof.spectralGenerator_extends_unconditional
+#print axioms PhysProof.spectralGenerator_restriction
+#print axioms PhysProof.spectralGenerator_restriction_unconditional
+#print axioms PhysProof.stones_theorem_forward
+#print axioms PhysProof.stones_theorem_forward_unconditional
+#print axioms PhysProof.tendsto_tfc
+#print axioms PhysProof.ProjectionValuedMeasure.IndicatorBddRefutation.integralBounded_bad_eq_zero
+#print axioms PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false
+#print axioms PhysProof.ProjectionValuedMeasure.integralBounded_not_indicatorCalculus
