@@ -12,8 +12,9 @@
     "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
     "degenerate_witness_shape": "constant-lambda",
     "refused_since_session": 579,
-    "note": "Abstract `∃ latticeGap : ℝ → ℝ` existential is gameable by gapBound := 1, latticeGap := fun _ => 1. Constant-witness escape REFUSED in the s468 proof-body NOTE; statement-level vacuity flagged s579; s573 finding shows tying latticeGap to the LatticeMassGap formula does NOT remove the escape (exp(-a)/exp(-2a) game). Honest closure: Wilson transfer-matrix spectrum + Balaban UV stability + cluster expansion.",
-    "source_comment_line": 187
+    "note": "Abstract `∃ latticeGap : ℝ → ℝ` existential is gameable by gapBound := 1, latticeGap := fun _ => 1. Constant-witness escape REFUSED in the s468 proof-body NOTE; statement-level vacuity flagged s579; s573 finding shows tying latticeGap to the LatticeMassGap formula does NOT remove the escape (exp(-a)/exp(-2a) game). Honest closure: Wilson transfer-matrix spectrum + Balaban UV stability + cluster expansion. s904 re-derivation (META/blocker-rederive-s904): a DEFINED, axiom-clean 4-D eigenvalue pair exists (Targets/MassGapFromLattice.lean transferMatrix_largestEigenvalue / _secondEigenvalue), but restating at rung 3 over it is kernel-refutable — that transfer matrix takes no lattice spacing, so latticeMassGap = C/a and no uniform floor exists (lattice_massGap_uniform_hbound_unsatisfiable). Honest rung-3 restatement needs a spacing-dependent transfer operator with renormalised β(a) (charter Layer 14).",
+    "source_comment_line": 225,
+    "reverified_session": 904
   },
   {
     "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -36,7 +37,8 @@
     "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
     "degenerate_witness_shape": "geometric-coupling-sequence",
     "refused_since_session": 852,
-    "note": "PROVED gameable, not merely suspected. The conclusion is a CLOSED statement -- N, _hN and _bsp appear nowhere in it -- and the halving flow g/2^k discharges all three conjuncts (initial condition, chaining, strict decrease). Exhibited as a term: RenormalizationGroupStatementAudit.uv_stability_conclusion_is_gameable (pure kernel, zero sorry). The separation is proved too: no_couplingRecursion_of_halving shows NO CouplingRecursion has that sequence as its coupling flow, because the recursion forces r_k = 3*4^k/g^2 - b0 (unbounded) while remainder_bound caps |r_k| by the constant C_sf*g^2 + C_lf. DO NOT CLOSE AS STATED -- a one-line close is now literally available and taking it is the forbidden vacuous close (s573 LatticeLimit ruling + Physical Realism Principle). Honest repair: add a rate-bound clause demanding the flow lie between the two linear envelopes the file already proves (couplingRecursion_invSq_growth_linear upper, coupling_control lower). Statement change, gated: prop-2026-08-19-003.",
-    "source_comment_line": 412
+    "note": "PROVED gameable, not merely suspected. The conclusion is a CLOSED statement -- N, _hN and _bsp appear nowhere in it -- and the halving flow g/2^k discharges all three conjuncts (initial condition, chaining, strict decrease). Exhibited as a term: RenormalizationGroupStatementAudit.uv_stability_conclusion_is_gameable (pure kernel, zero sorry). The separation is proved too: no_couplingRecursion_of_halving shows NO CouplingRecursion has that sequence as its coupling flow, because the recursion forces r_k = 3*4^k/g^2 - b0 (unbounded) while remainder_bound caps |r_k| by the constant C_sf*g^2 + C_lf. DO NOT CLOSE AS STATED -- a one-line close is now literally available and taking it is the forbidden vacuous close (s573 LatticeLimit ruling + Physical Realism Principle). The rate-bound repair (prop-2026-08-19-003: demand the flow lie between the two linear envelopes couplingRecursion_invSq_growth_linear / coupling_control) was executed against itself and REJECTED at s856; no repair is currently proposed. Re-derived by execution s904 (META/blocker-rederive-s904): record HOLDS — the package fields are still opaque placeholder Props and no module defines an RG map.",
+    "source_comment_line": 412,
+    "reverified_session": 904
   }
 ]
