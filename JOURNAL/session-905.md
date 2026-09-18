@@ -275,25 +275,17 @@ restored three sections `docs/BRIEFING-SYSTEM.md` had silently dropped.
 
 ## Difficulty calibration
 
-- `DyadicFiltration` (W2's whole scalar plan): predicted HARD, ~250 lines —
-  landed at 905 with every skeleton statement proved on the first pass and
-  the fix pass adding ~250 lines of kill theorems and prose; MEDIUM in
-  mathematics, the size is docs, guards and review additions.
-- `DyadicAveragedSampling` (kill theorems): predicted EASY, ~80 lines — landed
-  at 1077; the mathematics was EASY as predicted (the collapse lemma), the
-  Lebesgue block-symbol refutation added at review was MEDIUM, and the rest
-  is negative controls and documentation. Calibration: over-rated in size,
-  right in difficulty.
-- `OffDiagOperator` (not in any plan; opened after the tree was re-read):
-  self-rated MEDIUM-HARD, ~300 lines — landed at 813 on the first pass with
-  all five requested items, 22 minutes of agent time; the sharp constant fell
-  to the fibre route rather than resisting. Under-rated in yield.
-- Bitmap instance: predicted EASY, ~40 lines — 154 net, all docs and
-  negative controls; the one real content was the trust-grade measurement.
-- Previous predictions scored: `DyadicAveragedSampling` HARD ~250 (s903/s904)
-  → the HARD part turned out to be a different file; `gapDetectorBitmap`
-  EASY ~40 → EASY, size over-rated; `SATInNP` MEDIUM-HARD ~800 → not
-  attempted (the session took the U3a fleet instead), unscored.
+No pre-existing sorry was touched. Ratings are for the modules as planned
+versus as landed, one line per declaration set whose difficulty was predicted:
+
+- `DyadicFiltration` (W2's scalar plan: `iSup_dyadicSigma`, `condExp_dyadic_tendsto_sq`, `cellAvg_ae_eq_condExp`): rated HARD (~250 lines), actually MEDIUM — every skeleton statement proved on the first pass and the filtration's three structural lemmas closed in the probe; the 905 lines are guards, docs and the review-added kill theorems, not resistance.
+- `DyadicAveragedSampling` (`offsetApprox_convergence_refuted`, `midpointApprox_convergence_refuted`): rated EASY (~80 lines), actually EASY — one collapse lemma over any coefficient sequence refutes three rules; size over-rated (1077 lines of negative controls and prose).
+- `lebesgueAvgApprox_convergence_refuted`: unrated at dispatch (the plan only had the wrong-operator reading), actually MEDIUM — the block symbol's alternating readings 2/3, 1/3 needed a real countermodel computation, added at review.
+- `OffDiagOperator` (`offDiagIntegral_add_right` … `offDiagOp_inner`, `norm_offDiagIntegral_le`): rated MEDIUM-HARD (~300 lines, opened mid-session), actually MEDIUM — all five requested items landed in one pass (813 lines, 22 minutes of agent time); the sharp constant fell to the fibre route instead of resisting. Under-rated in yield.
+- `norm_offDiagIntegral_le` (the sharp constant): rated HARD by me (I had planned to accept 2C from scaling), actually EASY once the fibre-sum formula existed — Cauchy–Schwarz over disjoint fibres.
+- `gapDetectorBitmap_meets_gapOracle` + twins: rated EASY (~40 lines), actually EASY — 154 net lines, all docs and negative controls; the real content was the trust-grade measurement (23 `native_decide` axioms), which no prediction had named.
+- `cellAvg_ae_eq_condExp`: rated MEDIUM (the countable-partition bookkeeping), actually MEDIUM — Mathlib had no lemma, `ae_eq_condExp_of_forall_setIntegral_eq` + `integral_iUnion` closed it as designed.
+- Previous predictions scored: `DyadicAveragedSampling` HARD ~250 (s903/s904) → the HARD half turned out to be a different construction entirely; `gapDetectorBitmap` EASY ~40 → EASY, size over-rated; `SATInNP` MEDIUM-HARD ~800 → not attempted (the U3a fleet took the session), unscored.
 
 ## Literature
 
