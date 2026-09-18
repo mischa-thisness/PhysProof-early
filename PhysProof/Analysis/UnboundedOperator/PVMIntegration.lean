@@ -559,8 +559,9 @@ theorem tendsto_proj_Ico_to_id (E : ProjectionValuedMeasure H) (x : H) :
 -- `stepApprox_convergence`, `integralBounded`, and `integralBounded_eq_pvmIntegralOp`
 -- are now defined later in the file, after `cauchySeq_stepApprox_measurable_fixed`
 -- (see the block right after `cauchySeq_stepApprox_measurable_fixed` below).
--- integralBounded_tendsto_stepApprox and const_one_bdd are defined after
--- cauchySeq_stepApprox (which they depend on). See below tendsto_proj_Ico_to_id.
+-- const_one_bdd is defined after cauchySeq_stepApprox (which it depends on);
+-- integralBounded_tendsto_stepApprox was deleted s905 (road-001 step C). See
+-- below tendsto_proj_Ico_to_id.
 
 theorem const_one_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖(1 : ℂ)‖ ≤ C :=
   ⟨1, fun _ => by simp [norm_one]⟩
@@ -1903,8 +1904,8 @@ proof and hit the same plumbing gap.
 route was made genuinely axiom-free in s573 (ST-A6) — verified mechanically by
 `PVMIntegrationAxiomAudit.lean` via the new `assert_not_axiom` command. A
 `#print axioms` sweep over the measurable consumers confirms this axiom is
-still load-bearing for `cauchySeq_stepApprox_measurable`, `norm_integralBounded_le`
-(deleted s905), `borelFunctionalCalculus` (deleted s905), and `spectral_theorem` (deleted s797,
+still load-bearing for `cauchySeq_stepApprox_measurable`, `norm_integralBounded_le`,
+`borelFunctionalCalculus` (all three deleted s905), and `spectral_theorem` (deleted s797,
 prop-2026-08-02-004): the *measurable* functional
 calculus genuinely rests on it, so ST-A7 cannot be closed by a one-shot proof.
 
@@ -2277,7 +2278,7 @@ Stated in hypothesis form on purpose — this theorem never invokes the
 axiom, so the kernel checks the countermodel without a `False`-typed
 declaration entering the environment through the axiom. Consumers of the
 axiom (the measurable-grade chain: `cauchySeq_stepApprox_measurable`,
-`norm_integralBounded_le` [deleted s905], `borelFunctionalCalculus` [deleted s905]) are hereby proved
+`norm_integralBounded_le`, `borelFunctionalCalculus` — all three deleted s905) are hereby proved
 to rest on a false premise; re-routing them is the repair the audit
 sanctioned, with this refutation as its mandatory first step. -/
 theorem weighted_stepFun_L2_convergence_refuted
@@ -3526,114 +3527,6 @@ theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H)
         rw [div_le_div_iff₀ h2C1 two_pos]
         nlinarith
 
-/-- CauchySeq for step approximations of bounded **measurable** f.
-
-This is the measurable generalization of `cauchySeq_stepApprox` (continuous case).
-The proof uses the same outer/inner decomposition:
-  - **Outer:** tendsto_proj_Ico_to_id makes ‖x - E([-N,N))x‖ small
-  - **Inner:** For y = E([-N,N))y and m ≥ n ≥ N, the Pythagorean identity gives
-    ‖stepApprox(f,m)y - stepApprox(f,n)y‖² = Σ_k |f(val_k)-stepFun(f,n)(val_k)|²·‖E(I_k)y‖²
-    This weighted sum → 0 as n → ∞ by L²(μ_y) dominated convergence:
-    stepFun(f,n) → f μ_y-a.e. (bounded measurable → dyadic conditional expectations converge),
-    |stepFun(f,n)| ≤ C, μ_y finite.
-  - Combined via triangle inequality (identical to continuous case). -/
-theorem cauchySeq_stepApprox_measurable (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
-    (hf : ∀ t, ‖f t‖ ≤ C) (hf_meas : Measurable f) (x : H) :
-    CauchySeq (fun n => (stepApprox E f n) x) := by
-  -- Outer/inner decomposition, same structure as cauchySeq_stepApprox.
-  rw [Metric.cauchySeq_iff]
-  intro ε hε
-  -- Step 1: Choose N₁ for outer control (E_N x → x)
-  have h_proj_tend := tendsto_proj_Ico_to_id E x
-  have h_outer : Filter.Tendsto
-      (fun n : ℕ => ‖x - (E.proj (Ico (-(n : ℝ)) n)).toClm x‖)
-      Filter.atTop (nhds 0) := by
-    have h0 : Filter.Tendsto
-        (fun n : ℕ => x - (E.proj (Ico (-(n : ℝ)) n)).toClm x)
-        Filter.atTop (nhds 0) := by
-      rw [show (0 : H) = x - x from (sub_self x).symm]
-      exact Filter.Tendsto.sub tendsto_const_nhds h_proj_tend
-    rw [show (0 : ℝ) = ‖(0 : H)‖ from by simp]
-    exact h0.norm
-  obtain ⟨N₁, hN₁⟩ := (Filter.Tendsto.eventually h_outer
-    (Metric.ball_mem_nhds 0 (div_pos hε (mul_pos (by norm_num : (0:ℝ) < 4)
-      (show (0:ℝ) < C + 1 from by linarith))))).exists_forall_of_atTop
-  -- Step 2: For fixed N₁, inner CauchySeq on E_{N₁} x
-  set y := (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x
-  have hy_proj : y = (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm y := by
-    show (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x =
-      (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm
-        ((E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x)
-    rw [(E.proj (Ico (-(N₁ : ℝ)) N₁)).apply_apply]
-  -- Inner CauchySeq for bounded measurable f on fixed window.
-  -- Uses cauchySeq_stepApprox_measurable_fixed (Pythagorean framework + L² convergence).
-  have hcauchy_y : CauchySeq (fun k => (stepApprox E f k) y) :=
-    cauchySeq_stepApprox_measurable_fixed E f C hC hf hf_meas N₁ y hy_proj
-  rw [Metric.cauchySeq_iff] at hcauchy_y
-  obtain ⟨N₂, hN₂⟩ := hcauchy_y (ε / 2) (half_pos hε)
-  -- Step 3: M = max(N₁, N₂) works for the full sequence
-  refine ⟨max N₁ N₂, fun m hm n hn => ?_⟩
-  have hm_N₂ : N₂ ≤ m := le_trans (le_max_right _ _) hm
-  have hn_N₂ : N₂ ≤ n := le_trans (le_max_right _ _) hn
-  rw [dist_eq_norm]
-  -- Decompose: T_m x - T_n x = T_m(x-y) + (T_m y - T_n y) + T_n(y-x)
-  have h1 : (stepApprox E f m) x - (stepApprox E f n) x =
-      (stepApprox E f m) (x - y) +
-      ((stepApprox E f m) y - (stepApprox E f n) y) +
-      (stepApprox E f n) (y - x) := by simp [map_sub]
-  have hxy_small : ‖x - y‖ < ε / (4 * (C + 1)) := by
-    have := hN₁ N₁ (le_refl N₁)
-    rwa [Real.dist_0_eq_abs, abs_of_nonneg (norm_nonneg _)] at this
-  have hinner : ‖(stepApprox E f m) y -
-      (stepApprox E f n) y‖ < ε / 2 := by
-    rw [← dist_eq_norm]; exact hN₂ m hm_N₂ n hn_N₂
-  have htri : ‖(stepApprox E f m) x -
-      (stepApprox E f n) x‖ ≤
-      ‖(stepApprox E f m) (x - y)‖ +
-      ‖(stepApprox E f m) y - (stepApprox E f n) y‖ +
-      ‖(stepApprox E f n) (y - x)‖ := by
-    rw [h1]
-    calc ‖_ + _ + _‖
-        ≤ ‖_ + _‖ + ‖(stepApprox E f n) (y - x)‖ :=
-          norm_add_le _ _
-      _ ≤ (‖(stepApprox E f m) (x - y)‖ +
-           ‖(stepApprox E f m) y -
-            (stepApprox E f n) y‖) +
-          ‖(stepApprox E f n) (y - x)‖ := by
-        gcongr; exact norm_add_le _ _
-      _ = _ := by ring
-  calc ‖(stepApprox E f m) x - (stepApprox E f n) x‖
-      ≤ ‖(stepApprox E f m) (x - y)‖ +
-        ‖(stepApprox E f m) y -
-         (stepApprox E f n) y‖ +
-        ‖(stepApprox E f n) (y - x)‖ := htri
-    _ ≤ C * ‖x - y‖ +
-        ‖(stepApprox E f m) y -
-         (stepApprox E f n) y‖ +
-        C * ‖x - y‖ := by
-        gcongr
-        · exact norm_stepApprox_le E f C hC hf m _
-        · rw [norm_sub_rev]
-          exact norm_stepApprox_le E f C hC hf n _
-    _ = 2 * C * ‖x - y‖ +
-        ‖(stepApprox E f m) y -
-         (stepApprox E f n) y‖ := by ring
-    _ < 2 * C * (ε / (4 * (C + 1))) + ε / 2 := by
-        have hCn : 0 ≤ 2 * C := by linarith
-        have := mul_le_mul_of_nonneg_left
-          (le_of_lt hxy_small) hCn
-        linarith
-    _ ≤ ε := by
-        suffices h : 2 * C * (ε / (4 * (C + 1))) ≤ ε / 2
-          by linarith
-        have h2C1 : (0 : ℝ) < 2 * (C + 1) := by positivity
-        have key : 2 * C * (ε / (4 * (C + 1))) =
-            ε * C / (2 * (C + 1)) := by
-          field_simp; ring
-        rw [key, div_le_div_iff₀ h2C1 two_pos]
-        nlinarith
-
 /-- Convergence of PVM step approximations for bounded measurable f.
 
 **Proof structure (session 158):** Outer/inner decomposition + CompleteSpace.
@@ -3820,8 +3713,9 @@ the Borel grade of `BorelPVM.integralBoundedB`. That is road-001 U3a; the
 carriers are listed by `make warrant-empty`.
 
 Callers whose `f` is in fact continuous should prefer
-`integralBoundedContinuous` (axiom-free, via Heine-Cantor); the two agree on
-continuous `f` by `integralBoundedContinuous_eq_integralBounded`.
+`integralBoundedContinuous` (axiom-free, via Heine-Cantor); the two agreed on
+continuous `f` by `integralBoundedContinuous_eq_integralBounded` (deleted s905,
+road-001 step C; the clean-side bridge is `pvmBorelOp_eq_integralBoundedContinuous`).
 
 Charter Layer 1, in-house QFT construction (Yang-Mills charter §1). -/
 noncomputable def integralBounded (E : ProjectionValuedMeasure H)
@@ -3845,8 +3739,8 @@ already-proved `cauchySeq_stepApprox`).
 level theorems whose `f` is in fact continuous can swap
 `integralBounded E f hf_bdd hfc.measurable` for
 `integralBoundedContinuous E f hf_bdd hfc` to obtain the same operator
-through the axiom-free path. The agreement is witnessed by
-`integralBoundedContinuous_eq_integralBounded` below.
+through the axiom-free path. (The agreement theorem that witnessed this,
+`integralBoundedContinuous_eq_integralBounded`, was deleted s905, road-001 step C.)
 
 **The two defs produce equal continuous linear maps** because both
 unfold to `InnerProductSpace.continuousLinearMapOfBilin` of the same
@@ -3861,29 +3755,6 @@ noncomputable def integralBoundedContinuous (E : ProjectionValuedMeasure H)
     H →L[ℂ] H :=
   have hconv := stepApprox_convergence_continuous E f hf_bdd hfc
   InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd hconv)
-
-/-- **Agreement of `integralBoundedContinuous` with `integralBounded`.**
-
-For bounded continuous `f`, the axiom-free path produces the same
-continuous linear map as the measurable-f path. The two defs differ
-only in which convergence proof they use to build the same
-`sesquilinearFormOfBounded`; by proof-irrelevance on the convergence
-hypothesis, the resulting CLMs are equal.
-
-Session 498, ST-A6 Artifact 2. -/
-theorem integralBoundedContinuous_eq_integralBounded
-    (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
-    (hfc : Continuous f) :
-    integralBoundedContinuous E f hf_bdd hfc
-      = integralBounded E f hf_bdd hfc.measurable := by
-  -- Both defs unfold to InnerProductSpace.continuousLinearMapOfBilin
-  -- of sesquilinearFormOfBounded E f hf_bdd <some_convergence_proof>.
-  -- The convergence proofs differ (axiom-free vs axiom-using) but
-  -- the bilinear form depends on the proof only by proof-irrelevance,
-  -- so the resulting CLMs coincide.
-  unfold integralBoundedContinuous integralBounded
-  rfl
 
 theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
@@ -4115,8 +3986,8 @@ theorem integralBoundedContinuous_eq_pvmIntegralOp
     integralBoundedContinuous E f hf_bdd hfc = pvmIntegralOp E f hf_bdd hconv := by
   -- DIRECT proof (s573): mirror `integralBounded_eq_pvmIntegralOp` on the
   -- axiom-free continuous def, rather than bridging through
-  -- `integralBoundedContinuous_eq_integralBounded` (which mentions the
-  -- measurable `integralBounded` in its type and so drags in the
+  -- `integralBoundedContinuous_eq_integralBounded` (deleted s905; it mentioned the
+  -- measurable `integralBounded` in its type and so dragged in the
   -- `weighted_stepFun_L2_convergence` axiom). Both `integralBoundedContinuous`
   -- and `pvmIntegralOp` unfold to `continuousLinearMapOfBilin` of the same
   -- `sesquilinearFormOfBounded`; the two convergence proofs coincide by
@@ -4129,31 +4000,8 @@ theorem integralBoundedContinuous_eq_pvmIntegralOp
   rw [InnerProductSpace.continuousLinearMapOfBilin_apply]
   rfl
 
-theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f)
-    (x : H) :
-    Filter.Tendsto (fun n => (stepApprox E f n) x)
-      Filter.atTop (nhds ((integralBounded E f hf_bdd hfc.measurable) x)) := by
-  set C := hf_bdd.choose
-  set hC := hf_bdd.choose_spec
-  set hC_nn : (0 : ℝ) ≤ C := le_trans (norm_nonneg (f 0)) (hC 0)
-  -- Derive convergence from cauchySeq_stepApprox + CompleteSpace
-  have hconv : ∀ y, ∃ l, Filter.Tendsto
-      (fun n => (stepApprox E f n) y) Filter.atTop (nhds l) :=
-    fun y => cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C hC_nn hC hfc y)
-  have h_eq : integralBounded E f hf_bdd hfc.measurable = pvmIntegralOp E f hf_bdd hconv :=
-    integralBounded_eq_pvmIntegralOp E f hf_bdd hconv
-  obtain ⟨l, hl⟩ := hconv x
-  have h_pvmIntOp : (pvmIntegralOp E f hf_bdd hconv) x = l := by
-    change (pvmIntegralMap E f C hC_nn hC hconv).mkContinuous C
-      (norm_pvmIntegralMap_le E f C hC_nn hC hconv) x = l
-    simp only [LinearMap.mkContinuous_apply]
-    exact hl.limUnder_eq
-  rw [h_eq, h_pvmIntOp]
-  exact hl
-
-/-- **Continuous-f sibling of `integralBounded_tendsto_stepApprox`**
-    (s498, ST-A6 Artifact 3).
+/-- **Continuous-f sibling of `integralBounded_tendsto_stepApprox`** (the
+    measurable original deleted s905, road-001 step C; s498, ST-A6 Artifact 3).
 
     For bounded continuous f, the step approximations converge to
     the value of `integralBoundedContinuous` — the axiom-free CLM
@@ -4171,8 +4019,8 @@ theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
     **Proof (s573, direct).** Build the convergence witness from the
     axiom-free `cauchySeq_stepApprox` (Heine-Cantor) and identify the
     limit through `integralBoundedContinuous_eq_pvmIntegralOp`. The s498
-    proof bridged through `integralBoundedContinuous_eq_integralBounded`,
-    whose type names the measurable `integralBounded` and so dragged in
+    proof bridged through `integralBoundedContinuous_eq_integralBounded`
+    (deleted s905), whose type named the measurable `integralBounded` and so dragged in
     `weighted_stepFun_L2_convergence`; the direct route keeps the whole
     chain axiom-free (certified in `PVMIntegrationAxiomAudit.lean`).
 
@@ -4257,37 +4105,20 @@ assert_no_sorry pvmBorelOp_eq_integralBoundedContinuous
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_eq_integralBoundedContinuous
 assert_not_axiom pvmBorelOp_eq_integralBoundedContinuous uses weighted_stepFun_L2_convergence
 
-theorem integralBounded_one (E : ProjectionValuedMeasure H) :
-    integralBounded E (fun _ => (1 : ℂ)) const_one_bdd measurable_const = ContinuousLinearMap.id ℂ H := by
-  -- Use extensionality: show for all x, integralBounded E 1 x = x
-  ext x
-  -- By integralBounded_tendsto_stepApprox, stepApprox E 1 n x → integralBounded E 1 x
-  have htend1 := integralBounded_tendsto_stepApprox E (fun _ => (1 : ℂ)) const_one_bdd
-    continuous_const x
-  -- stepApprox E 1 n x = E([-n,n)) x by stepApprox_one
-  have heq : (fun n => (stepApprox E (fun _ => (1 : ℂ)) n) x) =
-      (fun (n : ℕ) => (E.proj (Ico (-(n : ℝ)) (n : ℝ))).toClm x) := by
-    ext n; exact stepApprox_one E n x
-  rw [heq] at htend1
-  -- E([-n,n)) x → x by tendsto_proj_Ico_to_id
-  have htend2 := tendsto_proj_Ico_to_id E x
-  -- By uniqueness of limits: integralBounded E 1 x = x
-  simp only [ContinuousLinearMap.id_apply]
-  exact tendsto_nhds_unique htend1 htend2
-
-/-- **Continuous-f variant of `integralBounded_one`** (s498,
-    ST-A6 Artifact 4). `integralBoundedContinuous` of the constant
+/-- **Continuous-f variant of `integralBounded_one`** (the measurable original
+    deleted s905, road-001 step C; s498, ST-A6 Artifact 4). `integralBoundedContinuous` of the constant
     `1` function equals the identity CLM. Routes through the
     axiom-free path. **Proof (s573, direct):** mirror `integralBounded_one`
     on the axiom-free continuous tendsto + `tendsto_proj_Ico_to_id`, rather
-    than reducing to the measurable `integralBounded_one` (which carries the
+    than reducing to the measurable `integralBounded_one` (which carried the
     axiom). Certified axiom-free in `PVMIntegrationAxiomAudit.lean`. -/
 theorem integralBoundedContinuous_one (E : ProjectionValuedMeasure H) :
     integralBoundedContinuous E (fun _ => (1 : ℂ)) const_one_bdd continuous_const
       = ContinuousLinearMap.id ℂ H := by
   -- DIRECT proof (s573): mirror `integralBounded_one` on the axiom-free
   -- continuous tendsto, rather than bridging through the measurable
-  -- `integralBounded_one` (which carries `weighted_stepFun_L2_convergence`).
+  -- `integralBounded_one` (which carried `weighted_stepFun_L2_convergence`;
+  -- deleted s905).
   ext x
   have htend1 := integralBoundedContinuous_tendsto_stepApprox E (fun _ => (1 : ℂ))
     const_one_bdd continuous_const x
@@ -4777,7 +4608,8 @@ For continuous f, g: (∫f dE) ∘ (∫g dE) = ∫(f·g) dE.
 
 The proof uses:
 1. stepApprox_comp: step functions compose exactly (proved above)
-2. integralBounded_tendsto_stepApprox: step functions converge to the integral
+2. step functions converge to the integral (`stepApprox_convergence`, used
+   directly below; the wrapper `integralBounded_tendsto_stepApprox` was deleted s905)
 3. Continuity of composition and inner product to pass to limits -/
 theorem integralBounded_comp (E : ProjectionValuedMeasure H)
     (f g : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
@@ -4917,7 +4749,7 @@ finished copying is not a dependency. -/
 
     The argument runs on the axiom-free continuous `tendsto` throughout
     rather than bridging through `integralBoundedContinuous_eq_integralBounded`
-    — that bridge names the measurable `integralBounded` and would drag in
+    (deleted s905) — that bridge named the measurable `integralBounded` and would drag in
     the REFUTED `weighted_stepFun_L2_convergence`. Certified axiom-free in
     `PVMIntegrationAxiomAudit.lean`. -/
 theorem integralBoundedContinuous_comp (E : ProjectionValuedMeasure H)
@@ -4931,8 +4763,8 @@ theorem integralBoundedContinuous_comp (E : ProjectionValuedMeasure H)
   -- continuous tendsto — a_n = stepApprox(f,n)(stepApprox(g,n)(x)) converges
   -- to BOTH (∫f·g dE)x (via stepApprox_comp) and (∫f dE)((∫g dE)x) (via the
   -- uniform bound on stepApprox f), so the two agree. NOT via
-  -- `integralBoundedContinuous_eq_integralBounded`: that bridge names the
-  -- measurable `integralBounded` and so drags in the REFUTED
+  -- `integralBoundedContinuous_eq_integralBounded` (deleted s905): that bridge named
+  -- the measurable `integralBounded` and so dragged in the REFUTED
   -- `weighted_stepFun_L2_convergence` axiom.
   ext x
   set b := (integralBoundedContinuous E g hg hgc) x
@@ -5295,7 +5127,7 @@ the same identity on the continuous path and is certified in
 
     The argument runs on the axiom-free continuous `tendsto` throughout
     rather than bridging through `integralBoundedContinuous_eq_integralBounded`
-    — that bridge names the measurable `integralBounded` and would carry the
+    (deleted s905) — that bridge named the measurable `integralBounded` and would carry the
     REFUTED `weighted_stepFun_L2_convergence`. Certified axiom-free in
     `PVMIntegrationAxiomAudit.lean`. -/
 theorem integralBoundedContinuous_adjoint
@@ -5309,8 +5141,8 @@ theorem integralBoundedContinuous_adjoint
   -- DIRECT proof (s573): pass `inner_stepApprox_adjoint` to the limit along
   -- the axiom-free continuous tendsto at f and at conj f, using continuity of
   -- the inner product in each argument. NOT via
-  -- `integralBoundedContinuous_eq_integralBounded`: that bridge names the
-  -- measurable `integralBounded` and so carries the REFUTED
+  -- `integralBoundedContinuous_eq_integralBounded` (deleted s905): that bridge named
+  -- the measurable `integralBounded` and so carried the REFUTED
   -- `weighted_stepFun_L2_convergence`.
   have hfc_conj : Continuous (fun t => starRingEnd ℂ (f t)) :=
     continuous_star.comp hfc
@@ -5592,7 +5424,7 @@ private theorem exists_stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasu
     axiom already kernel-refuted (s800/s801) whose re-routing repair is
     blocked on `prop-2026-08-08-005`. Add it with the repair, not before.)
     See `cauchySeq_stepApprox_measurable`
-    (proved up to the inner Cauchy gap, session 157).
+    (proved up to the inner Cauchy gap, session 157; deleted s905, road-001 step C).
 
     **⛔ REFUTED (session 803).** See
     `integralBounded_indicatorBdd_tendsto_axiom_yields_false` and the
@@ -5643,7 +5475,7 @@ private axiom integralBounded_indicatorBdd_tendsto_axiom
 /-- As N → ∞, integralBounded(indicatorBdd f N)(x) → x.
 
 The indicator function indicatorBdd f N converges pointwise to the constant function 1.
-Since integralBounded(1) = id (integralBounded_one), the integral of indicatorBdd f N
+Since integralBounded(1) = id (integralBounded_one, deleted s905), the integral of indicatorBdd f N
 applied to x converges to x.
 
 Discharged in session 239 via `integralBounded_indicatorBdd_tendsto_axiom`
@@ -6386,13 +6218,9 @@ namespace PhysProof
 assert_no_sorry ProjectionValuedMeasure.tendsto_proj_Ico_to_id
 assert_no_sorry ProjectionValuedMeasure.stepApprox_one
 assert_no_sorry ProjectionValuedMeasure.const_one_bdd
--- integralBounded_one depends on integralBounded_tendsto_stepApprox, which uses
--- cauchySeq_stepApprox (sorry-free) but also stepApprox_convergence (sorry).
--- The sorry in stepApprox_convergence is only for general bounded f;
--- integralBounded_tendsto_stepApprox requires continuous f and uses the sorry-free path.
--- However, integralBounded itself calls stepApprox_convergence internally, so the
--- kernel proof term transitively contains sorry even though the continuous path is valid.
--- assert_no_sorry ProjectionValuedMeasure.integralBounded_one
+-- integralBounded_one / integralBounded_tendsto_stepApprox: DELETED s905 (road-001
+-- step C); the surviving forms are pvmBorelOp_one (SpectralMeasure.lean) and
+-- integralBoundedContinuous_tendsto_stepApprox (above).
 -- skip: transitive sorry via stepApprox_convergence in integralBounded def
 assert_no_sorry ProjectionValuedMeasure.coveringFamily_disjoint
 assert_no_sorry ProjectionValuedMeasure.coveringFamily_iUnion_eq
@@ -6414,7 +6242,6 @@ assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq
 -- assert_no_sorry ProjectionValuedMeasure.cauchySeq_truncIntegrals
 -- assert_no_sorry ProjectionValuedMeasure.norm_sq_truncIntegral_diff
 -- skip: transitive sorry via integralBounded (stepApprox_convergence)
-assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
 -- assert_no_sorry ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain
 -- skip: transitive sorry via integralBounded_comp (hf_meas parameter propagation)
 -- NOTE: `assert_no_sorry` checks only for `sorryAx`, NOT for regular axioms.

@@ -752,7 +752,7 @@ theorem expFun_conj_mul (t : ℝ) :
   rw [neg_add_cancel] at h
   rw [h, expFun_zero]
 
--- PVM integral infrastructure (integralBounded_one, integralBounded_comp,
+-- PVM integral infrastructure (integralBounded_one [deleted s905], integralBounded_comp,
 -- integralBounded_adjoint, mul_bdd, const_one_bdd, conj_bdd) is now in
 -- SpectralMeasure.lean in the ProjectionValuedMeasure namespace.
 
@@ -3399,7 +3399,7 @@ assert_no_sorry StronglyContUnitaryGroup.generator_isSymmetric
 -- because re-enabling needs a build-checked pass over transitive imports; candidate
 -- for re-enable next build session.
 -- assert_no_sorry spectralUnitaryGroup_map_add  -- skip: transitive via integralBounded_comp
--- assert_no_sorry spectralUnitaryGroup_map_zero  -- skip: transitive via integralBounded_one
+-- assert_no_sorry spectralUnitaryGroup_map_zero  -- skip: transitive via integralBounded_one (deleted s905; reason stale)
 -- assert_no_sorry spectralUnitaryGroup_strong_continuity  -- skip: transitive via inner_continuous
 -- assert_no_sorry spectralUnitaryOp_inner_preserving  -- skip: transitive via integralBounded
 -- assert_no_sorry spectralUnitaryOp_surjective  -- skip: transitive via integralBounded

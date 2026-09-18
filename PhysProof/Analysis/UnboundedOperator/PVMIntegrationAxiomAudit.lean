@@ -30,7 +30,7 @@ ST-A6 retires `weighted_stepFun_L2_convergence` along the *continuous-f route*:
 for continuous `f`, the dyadic step approximations converge by Heine-Cantor
 uniform continuity alone, with no Lebesgue-differentiation input. Session 498
 built nine continuous-f "artifacts" but proved seven of them by *bridging*
-through `integralBoundedContinuous_eq_integralBounded` — an agreement theorem
+through `integralBoundedContinuous_eq_integralBounded` (deleted s905) — an agreement theorem
 whose statement names the measurable `integralBounded`, which is the
 axiom-backed object. `Lean.collectAxioms` follows that reference, so those
 seven theorems silently re-acquired the very axiom the route was meant to
@@ -45,10 +45,11 @@ Cauchy lemma instead of the axiom. This file is the resulting fail-closed
 certificate. Every assertion below is a compile error if the named
 declaration ever transitively re-acquires `weighted_stepFun_L2_convergence`.
 
-`integralBoundedContinuous_eq_integralBounded` is deliberately NOT asserted:
-its conclusion equates the continuous CLM to the measurable `integralBounded`,
-so it MUST carry the axiom. It is a bridge for callers who already hold the
-measurable object, not a continuous-route result.
+`integralBoundedContinuous_eq_integralBounded` was deliberately NOT asserted:
+its conclusion equated the continuous CLM to the measurable `integralBounded`,
+so it HAD to carry the axiom. It was a bridge for callers who already held the
+measurable object, not a continuous-route result. Deleted s905 (road-001
+step C) with zero code consumers.
 -/
 
 /- PLAIN
@@ -96,11 +97,9 @@ assert_not_axiom integralBoundedContinuous_comp uses weighted_stepFun_L2_converg
 assert_not_axiom integralBoundedContinuous_adjoint uses weighted_stepFun_L2_convergence
 assert_not_axiom integralBoundedContinuous_zero uses weighted_stepFun_L2_convergence
 
--- Sanity: the command actually fires. The agreement theorem genuinely DOES
--- depend on the axiom (its type names the measurable `integralBounded`), so
--- asserting the negation here would (correctly) fail the build. We instead
--- record its true status with `#print axioms` for the audit trail.
-#print axioms integralBoundedContinuous_eq_integralBounded
+-- (The `#print axioms integralBoundedContinuous_eq_integralBounded` sanity probe
+-- that sat here was removed with its subject at s905, road-001 step C. The
+-- positive controls below still show the command fires.)
 
 -- ============================================================
 -- Stage 1 of ST-A7 path-b (s729, META/st-a7-path-b-program-2026-07-23.md):

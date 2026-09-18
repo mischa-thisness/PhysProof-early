@@ -1520,14 +1520,15 @@ the remaining road is: nothing on it is blocked on new mathematics, nothing
 above `Analysis/` is waiting on it, and its actionable half is two level-2
 approvals.
 
-**The pin below is the nesting claim, two-sided.** `integralBounded_one`
+**The pin below is the nesting claim, two-sided.** `integralBounded` (the
+witness was `integralBounded_one` until its deletion at s905, road-001 step C)
 carries the first axiom and NOT the second, so it witnesses that the two sets
 are genuinely different (34 ⊊ 70) rather than equal; §14e pinned (until s905,
 when `PVMRepresents` was deleted) that it carried both, witnessing that they do meet. If a future repair
-makes `integralBounded_one` clean, or makes it acquire the second axiom, this
+makes `integralBounded` clean, or makes it acquire the second axiom, this
 section's partition is wrong and the build says so. -/
 
-assert_uses_axiom_matching PhysProof.ProjectionValuedMeasure.integralBounded_one uses
+assert_uses_axiom_matching PhysProof.ProjectionValuedMeasure.integralBounded uses
   "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
-assert_not_axiom_matching PhysProof.ProjectionValuedMeasure.integralBounded_one uses
+assert_not_axiom_matching PhysProof.ProjectionValuedMeasure.integralBounded uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"

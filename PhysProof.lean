@@ -632,12 +632,15 @@ assert_axiom_carriers_confined
   -- DELETED; their s904 `_borel` / `pvmUnb*` twins are pure kernel and the
   -- deletions broke nothing outside the contaminated bloc (census u3b, s905).
   PhysProof.ProjectionValuedMeasure.IndicatorBddRefutation.integralBounded_bad_eq_zero
-  PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
+  -- s905 (road-001 step C): cauchySeq_stepApprox_measurable,
+  -- integralBoundedContinuous_eq_integralBounded, integralBounded_one and
+  -- integralBounded_tendsto_stepApprox DELETED (successors
+  -- cauchySeq_pvmBorelOp_symTrunc, pvmBorelOp_eq_integralBoundedContinuous,
+  -- pvmBorelOp_one, integralBoundedContinuous_tendsto_stepApprox).
   PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_fixed
   PhysProof.ProjectionValuedMeasure.cauchySeq_truncIntegrals
   PhysProof.ProjectionValuedMeasure.inner_truncIntegrals_eq
   PhysProof.ProjectionValuedMeasure.integralBounded
-  PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_eq_integralBounded
   PhysProof.ProjectionValuedMeasure.integralBounded_adjoint
   PhysProof.ProjectionValuedMeasure.integralBounded_comp
   PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp
@@ -646,8 +649,6 @@ assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom
   PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false
   PhysProof.ProjectionValuedMeasure.integralBounded_not_indicatorCalculus
-  PhysProof.ProjectionValuedMeasure.integralBounded_one
-  PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox
   PhysProof.ProjectionValuedMeasure.integralDomain
   PhysProof.ProjectionValuedMeasure.integralDomain_dense
   PhysProof.ProjectionValuedMeasure.integralLinearMap

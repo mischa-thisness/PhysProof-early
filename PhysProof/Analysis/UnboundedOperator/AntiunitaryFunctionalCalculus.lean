@@ -366,7 +366,8 @@ example : ∀ t : ℝ, starRingEnd ℂ ((fun _ => (1 : ℂ)) t) = (fun _ => (1 :
   fun _ => by simp
 
 -- … so on a fixed PVM, Θ commutes with ∫ 1 dE (sanity instance of the
--- main corollary; `integralBounded_one` says this operator is `id` on
+-- main corollary; `integralBounded_one` (deleted s905; `pvmBorelOp_one` is the
+-- surviving form) says this operator is `id` on
 -- the relevant part, making the commutation unsurprising — the content
 -- is that the GENERAL theorem specializes without friction).
 example (Θ : AntiunitaryInvolution H) (E : ProjectionValuedMeasure H)
