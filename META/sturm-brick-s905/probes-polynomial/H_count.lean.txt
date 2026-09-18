@@ -1,0 +1,88 @@
+import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
+
+/-- **S9 (I3)** -/
+theorem card_filter_le_le_of_interlace {k : ℕ} (lam : Fin k → ℝ) (mu : Fin (k + 1) → ℝ)
+    (hint : ∀ j : Fin k, mu j.castSucc < lam j ∧ lam j < mu j.succ) (t : ℝ) :
+    (Finset.univ.filter (fun j => lam j ≤ t)).card ≤ (Finset.univ.filter (fun i => mu i < t)).card := by
+  apply Finset.card_le_card_of_injOn Fin.castSucc
+  · intro j hj
+    simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hj ⊢
+    exact lt_of_lt_of_le (hint j).1 hj
+  · exact (Fin.castSucc_injective k).injOn
+
+/-- **S9 (I4)** -/
+theorem card_filter_le_le_succ_of_interlace {k : ℕ} (lam : Fin k → ℝ) (mu : Fin (k + 1) → ℝ)
+    (hint : ∀ j : Fin k, mu j.castSucc < lam j ∧ lam j < mu j.succ) (t : ℝ) :
+    (Finset.univ.filter (fun i => mu i ≤ t)).card ≤
+      (Finset.univ.filter (fun j => lam j < t)).card + 1 := by
+  calc (Finset.univ.filter (fun i => mu i ≤ t)).card
+      ≤ (insert (0 : Fin (k + 1)) ((Finset.univ.filter (fun j => lam j < t)).image Fin.succ)).card := by
+        apply Finset.card_le_card
+        intro i hi
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
+        rw [Finset.mem_insert, Finset.mem_image]
+        rcases Fin.eq_zero_or_eq_succ i with h | ⟨j, rfl⟩
+        · left; exact h
+        · right
+          refine ⟨j, ?_, rfl⟩
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+          exact lt_of_lt_of_le (hint j).2 hi
+    _ ≤ ((Finset.univ.filter (fun j => lam j < t)).image Fin.succ).card + 1 :=
+        Finset.card_insert_le _ _
+    _ ≤ _ := by rw [Finset.card_image_of_injective _ (Fin.succ_injective k)]
+
+/-- `≤`-count is `<`-count plus one at a value of an injective enumeration. -/
+theorem card_filter_le_eq_succ_of_eq {k : ℕ} (f : Fin k → ℝ) (hf : Function.Injective f) (j₀ : Fin k) :
+    (Finset.univ.filter (fun j => f j ≤ f j₀)).card =
+      (Finset.univ.filter (fun j => f j < f j₀)).card + 1 := by
+  have : Finset.univ.filter (fun j => f j ≤ f j₀) =
+      insert j₀ (Finset.univ.filter (fun j => f j < f j₀)) := by
+    ext j
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert]
+    constructor
+    · intro h
+      rcases h.lt_or_eq with h | h
+      · right; exact h
+      · left; exact hf h
+    · rintro (rfl | h)
+      · exact le_rfl
+      · exact h.le
+  rw [this, Finset.card_insert_of_notMem]
+  simp
+
+/-- `≤`-count is `<`-count off the values. -/
+theorem card_filter_le_eq_of_ne {k : ℕ} (f : Fin k → ℝ) (t : ℝ) (ht : ∀ j, f j ≠ t) :
+    (Finset.univ.filter (fun j => f j ≤ t)).card = (Finset.univ.filter (fun j => f j < t)).card := by
+  congr 1
+  apply Finset.filter_congr
+  intro j _
+  exact ⟨fun h => lt_of_le_of_ne h (ht j), fun h => h.le⟩
+
+/-- **S7a** count of `lam` strictly below `mu i` is exactly `i`. -/
+theorem card_filter_lt_mu_eq {k : ℕ} (lam : Fin k → ℝ) (mu : Fin (k + 1) → ℝ)
+    (hlam : StrictMono lam) (hmu : StrictMono mu)
+    (hint : ∀ j : Fin k, mu j.castSucc < lam j ∧ lam j < mu j.succ) (i : Fin (k + 1)) :
+    (Finset.univ.filter (fun j => lam j < mu i)).card = (i : ℕ) := by
+  have hset : Finset.univ.filter (fun j => lam j < mu i) =
+      Finset.univ.filter (fun j : Fin k => (j : ℕ) < (i : ℕ)) := by
+    ext j
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · intro h
+      by_contra hcon
+      push_neg at hcon
+      have : mu i ≤ mu j.castSucc := hmu.monotone (by rw [Fin.le_iff_val_le_val]; simpa using hcon)
+      exact absurd (lt_of_le_of_lt this (hint j).1) (not_lt.mpr h.le)
+    · intro h
+      have : mu j.succ ≤ mu i := hmu.monotone (by rw [Fin.le_iff_val_le_val]; simp; omega)
+      exact lt_of_lt_of_le (hint j).2 this
+  rw [hset]
+  have hi : (i : ℕ) ≤ k := by have := i.isLt; omega
+  have : Finset.univ.filter (fun j : Fin k => (j : ℕ) < (i : ℕ)) =
+      (Finset.univ : Finset (Fin (i : ℕ))).map (Fin.castLEEmb hi) := by
+    ext j
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_map]
+    constructor
+    · intro h; exact ⟨⟨j, h⟩, by ext; simp⟩
+    · rintro ⟨j', _, rfl⟩; simp
+  rw [this, Finset.card_map, Finset.card_univ, Fintype.card_fin]

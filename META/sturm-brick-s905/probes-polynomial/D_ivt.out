@@ -1,0 +1,29 @@
+/tmp/claude-1000/-home-mischa-projects-PhysProof/7b323a31-12ca-42a2-a9e1-55b5826d099a/scratchpad/sturm-design/polynomial/D_ivt.lean:9:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/claude-1000/-home-mischa-projects-PhysProof/7b323a31-12ca-42a2-a9e1-55b5826d099a/scratchpad/sturm-design/polynomial/D_ivt.lean:14:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/claude-1000/-home-mischa-projects-PhysProof/7b323a31-12ca-42a2-a9e1-55b5826d099a/scratchpad/sturm-design/polynomial/D_ivt.lean:20:8: warning: declaration uses `sorry`
+/tmp/claude-1000/-home-mischa-projects-PhysProof/7b323a31-12ca-42a2-a9e1-55b5826d099a/scratchpad/sturm-design/polynomial/D_ivt.lean:30:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/claude-1000/-home-mischa-projects-PhysProof/7b323a31-12ca-42a2-a9e1-55b5826d099a/scratchpad/sturm-design/polynomial/D_ivt.lean:49:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```

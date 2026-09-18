@@ -1,0 +1,879 @@
+import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
+open Polynomial
+namespace PhysProof
+
+/-- The `k × k` leading principal submatrix. -/
+def lead {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) : Matrix (Fin k) (Fin k) ℚ :=
+  A.submatrix (Fin.castLE hk) (Fin.castLE hk)
+
+/-- Its real image. -/
+noncomputable def leadR {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) :
+    Matrix (Fin k) (Fin k) ℝ :=
+  (lead A k hk).map ((↑) : ℚ → ℝ)
+
+/-- The signed leading-minor polynomial `p_k(x) = det(A_k - x·1) = (-1)^k charpoly(A_k)`. -/
+noncomputable def leadPoly {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) : ℝ[X] :=
+  C ((-1 : ℝ) ^ k) * (leadR A k hk).charpoly
+
+theorem submatrix_castLE_one {n k : ℕ} (hk : k ≤ n) :
+    (1 : Matrix (Fin n) (Fin n) ℚ).submatrix (Fin.castLE hk) (Fin.castLE hk) = 1 :=
+  Matrix.submatrix_one _ (Fin.castLE_injective hk)
+
+theorem leadR_n {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) :
+    leadR A n le_rfl = A.map ((↑) : ℚ → ℝ) := by
+  ext i j; rfl
+
+theorem leadPoly_natDegree {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) :
+    (leadPoly A k hk).natDegree = k := by
+  unfold leadPoly
+  rw [natDegree_C_mul (by simp), Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin]
+
+theorem leadPoly_leadingCoeff {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) :
+    (leadPoly A k hk).leadingCoeff = (-1) ^ k := by
+  unfold leadPoly
+  rw [leadingCoeff_mul, leadingCoeff_C, (Matrix.charpoly_monic _).leadingCoeff, mul_one]
+
+theorem leadPoly_ne_zero {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) :
+    leadPoly A k hk ≠ 0 := by
+  intro h
+  have := leadPoly_leadingCoeff A k hk
+  rw [h, leadingCoeff_zero] at this
+  have : ((-1 : ℝ) ^ k) ≠ 0 := by simp
+  exact this (by linarith)
+
+/-- **S1** the bridge: the `k`-th leading minor of `A - t·1` is `p_k(t)`. -/
+theorem leadingMinorSeq_eq_leadPoly_eval {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (t : ℚ)
+    (k : Fin (n + 1)) :
+    (leadingMinorSeq (A - t • 1) k : ℝ) = (leadPoly A k (by omega)).eval (t : ℝ) := by
+  unfold leadingMinorSeq leadPoly
+  rw [eval_mul, eval_C, Matrix.eval_charpoly]
+  split_ifs with h
+  · haveI : IsEmpty (Fin (k : ℕ)) := by rw [h]; infer_instance
+    rw [Matrix.det_isEmpty, h]; simp
+  · have h1 : ∀ (B : Matrix (Fin (k : ℕ)) (Fin (k : ℕ)) ℚ), ((B.det : ℚ) : ℝ) = (B.map ((↑) : ℚ → ℝ)).det := by
+      intro B
+      rw [show ((↑) : ℚ → ℝ) = ⇑(Rat.castHom ℝ) from rfl, ← RingHom.mapMatrix_apply, ← RingHom.map_det]
+    rw [h1]
+    have h2 : ((A - t • 1).submatrix (Fin.castLE (by omega)) (Fin.castLE (by omega))).map ((↑) : ℚ → ℝ)
+        = -(Matrix.scalar (Fin (k : ℕ)) (t : ℝ) - leadR A k (by omega)) := by
+      ext i j
+      simp only [Matrix.map_apply, Matrix.submatrix_apply, Matrix.sub_apply, Matrix.smul_apply,
+        Matrix.one_apply, Matrix.neg_apply, Matrix.scalar_apply, Matrix.diagonal_apply, leadR, lead,
+        smul_eq_mul, (Fin.castLE_injective _).eq_iff]
+      split_ifs <;> push_cast <;> ring
+    rw [h2, Matrix.det_neg, Fintype.card_fin]
+
+
+/-- Laplace expansion along the last row when that row vanishes except in its last two entries. -/
+theorem det_last_row_two_entries {R : Type*} [CommRing R] {k : ℕ}
+    (M : Matrix (Fin (k + 2)) (Fin (k + 2)) R)
+    (h : ∀ j : Fin (k + 2), (j : ℕ) < k → M (Fin.last (k + 1)) j = 0) :
+    M.det = M (Fin.last (k + 1)) (Fin.last (k + 1)) * (M.submatrix Fin.castSucc Fin.castSucc).det
+      - M (Fin.last (k + 1)) ⟨k, by omega⟩ *
+        (M.submatrix Fin.castSucc (Fin.succAbove ⟨k, by omega⟩)).det := by
+  rw [Matrix.det_succ_row M (Fin.last (k + 1))]
+  rw [Fintype.sum_eq_add (Fin.last (k + 1)) ⟨k, by omega⟩ (by simp [Fin.ext_iff]) ?_]
+  · rw [Fin.succAbove_last]
+    have h1 : ((Fin.last (k + 1) : ℕ) + (Fin.last (k + 1) : ℕ)) = 2 * (k + 1) := by
+      simp only [Fin.val_last]; ring
+    have h2 : ((Fin.last (k + 1) : ℕ) + ((⟨k, by omega⟩ : Fin (k + 2)) : ℕ)) = 2 * k + 1 := by
+      simp only [Fin.val_last]; ring
+    rw [h1, h2, pow_mul, neg_one_sq, one_pow, pow_succ, pow_mul, neg_one_sq, one_pow]
+    ring
+  · intro j hj
+    obtain ⟨hj1, hj2⟩ := hj
+    rw [Ne, Fin.ext_iff, Fin.val_last] at hj1
+    rw [Ne, Fin.ext_iff] at hj2
+    have hjk : (j : ℕ) < k := by have := j.isLt; simp at hj2; omega
+    rw [h j hjk]; ring
+
+/-- Laplace expansion along the last column when it vanishes except in its last entry. -/
+theorem det_last_col_single_entry {R : Type*} [CommRing R] {k : ℕ}
+    (N : Matrix (Fin (k + 1)) (Fin (k + 1)) R)
+    (h : ∀ i : Fin (k + 1), i ≠ Fin.last k → N i (Fin.last k) = 0) :
+    N.det = N (Fin.last k) (Fin.last k) * (N.submatrix Fin.castSucc Fin.castSucc).det := by
+  rw [Matrix.det_succ_column N (Fin.last k)]
+  rw [Fintype.sum_eq_single (Fin.last k) (fun i hi => by rw [h i hi]; ring)]
+  rw [Fin.succAbove_last]
+  have h1 : ((Fin.last k : ℕ) + (Fin.last k : ℕ)) = 2 * k := by simp only [Fin.val_last]; ring
+  rw [h1, pow_mul, neg_one_sq, one_pow, one_mul]
+
+theorem charmatrix_submatrix {R : Type*} [CommRing R] {m n : Type*} [DecidableEq m] [Fintype m]
+    [DecidableEq n] [Fintype n] (M : Matrix n n R) (e : m → n) (he : Function.Injective e) :
+    (Matrix.charmatrix M).submatrix e e = Matrix.charmatrix (M.submatrix e e) := by
+  ext i j
+  simp only [Matrix.submatrix_apply, Matrix.charmatrix_apply, Matrix.diagonal_apply]
+  by_cases hij : i = j
+  · subst hij; simp
+  · rw [if_neg hij, if_neg (fun h => hij (he h))]
+
+
+theorem leadR_castSucc {n k : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (hk : k + 1 ≤ n) :
+    (leadR A (k + 1) hk).submatrix Fin.castSucc Fin.castSucc = leadR A k (by omega) := by
+  ext i j; rfl
+
+theorem leadR_castSucc_castSucc {n k : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (hk : k + 2 ≤ n) :
+    (leadR A (k + 2) hk).submatrix (Fin.castSucc ∘ Fin.castSucc) (Fin.castSucc ∘ Fin.castSucc)
+      = leadR A k (by omega) := by
+  ext i j; rfl
+
+theorem succAbove_k_castSucc {k : ℕ} (j : Fin k) :
+    Fin.succAbove (⟨k, by omega⟩ : Fin (k + 2)) j.castSucc = j.castSucc.castSucc := by
+  rw [Fin.succAbove_of_castSucc_lt]
+  rw [Fin.lt_def]; simp
+
+theorem succAbove_k_last {k : ℕ} :
+    Fin.succAbove (⟨k, by omega⟩ : Fin (k + 2)) (Fin.last k) = Fin.last (k + 1) := by
+  rw [Fin.succAbove_of_le_castSucc]
+  · rfl
+  · rw [Fin.le_iff_val_le_val]; simp
+
+/-- **S3** the three-term recurrence for the monic leading charpolys. -/
+theorem leadR_charpoly_rec {n k : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (hA : ∀ i j, A i j = A j i)
+    (htri : IsUnreducedTridiagonal A) (hk : k + 2 ≤ n) :
+    (leadR A (k + 2) hk).charpoly =
+      (X - C ((A ⟨k + 1, by omega⟩ ⟨k + 1, by omega⟩ : ℚ) : ℝ)) * (leadR A (k + 1) (by omega)).charpoly
+        - C ((A ⟨k, by omega⟩ ⟨k + 1, by omega⟩ : ℚ) : ℝ) ^ 2 * (leadR A k (by omega)).charpoly := by
+  unfold Matrix.charpoly
+  set M := leadR A (k + 2) hk with hM
+  have hrow : ∀ j : Fin (k + 2), (j : ℕ) < k → Matrix.charmatrix M (Fin.last (k + 1)) j = 0 := by
+    intro j hj
+    rw [Matrix.charmatrix_apply_ne _ _ _ (by rw [Ne, Fin.ext_iff, Fin.val_last]; omega)]
+    have : M (Fin.last (k + 1)) j = 0 := by
+      show ((A (Fin.castLE hk (Fin.last (k + 1))) (Fin.castLE hk j) : ℚ) : ℝ) = 0
+      rw [htri.1 _ _ (Or.inr (by simp only [Fin.val_castLE, Fin.val_last]; omega))]
+      simp
+    rw [this, map_zero, neg_zero]
+  rw [det_last_row_two_entries _ hrow]
+  rw [charmatrix_submatrix _ _ (Fin.castSucc_injective _), leadR_castSucc]
+  set N := (Matrix.charmatrix M).submatrix Fin.castSucc (Fin.succAbove ⟨k, by omega⟩) with hN
+  have hcol : ∀ i : Fin (k + 1), i ≠ Fin.last k → N i (Fin.last k) = 0 := by
+    intro i hi
+    rw [hN, Matrix.submatrix_apply, succAbove_k_last]
+    rw [Matrix.charmatrix_apply_ne _ _ _ (by
+      rw [Ne, Fin.ext_iff, Fin.val_last, Fin.val_castSucc]; have := i.isLt; omega)]
+    have : M i.castSucc (Fin.last (k + 1)) = 0 := by
+      show ((A (Fin.castLE hk i.castSucc) (Fin.castLE hk (Fin.last (k + 1))) : ℚ) : ℝ) = 0
+      rw [htri.1 _ _ (Or.inl (by
+        simp only [Fin.val_castLE, Fin.val_last, Fin.val_castSucc]
+        rw [Ne, Fin.ext_iff, Fin.val_last] at hi; have := i.isLt; omega))]
+      simp
+    rw [this, map_zero, neg_zero]
+  rw [det_last_col_single_entry _ hcol]
+  have hNsub : N.submatrix Fin.castSucc Fin.castSucc = Matrix.charmatrix (leadR A k (by omega)) := by
+    rw [hN, Matrix.submatrix_submatrix]
+    have hc : (Fin.succAbove (⟨k, by omega⟩ : Fin (k + 2))) ∘ Fin.castSucc
+        = (Fin.castSucc ∘ Fin.castSucc : Fin k → Fin (k + 2)) := by
+      funext j; exact succAbove_k_castSucc j
+    rw [hc, charmatrix_submatrix _ _ (by
+      intro a b hab
+      exact Fin.castSucc_injective _ (Fin.castSucc_injective _ hab)), leadR_castSucc_castSucc]
+  rw [hNsub]
+  have hMll : Matrix.charmatrix M (Fin.last (k + 1)) (Fin.last (k + 1))
+      = X - C ((A ⟨k + 1, by omega⟩ ⟨k + 1, by omega⟩ : ℚ) : ℝ) := by
+    rw [Matrix.charmatrix_apply_eq]; rfl
+  have hMlk : Matrix.charmatrix M (Fin.last (k + 1)) ⟨k, by omega⟩
+      = -C ((A ⟨k, by omega⟩ ⟨k + 1, by omega⟩ : ℚ) : ℝ) := by
+    rw [Matrix.charmatrix_apply_ne _ _ _ (by rw [Ne, Fin.ext_iff, Fin.val_last]; simp)]
+    show -C ((A (Fin.castLE hk (Fin.last (k + 1))) (Fin.castLE hk ⟨k, by omega⟩) : ℚ) : ℝ) = _
+    rw [hA]; rfl
+  have hNll : N (Fin.last k) (Fin.last k) = -C ((A ⟨k, by omega⟩ ⟨k + 1, by omega⟩ : ℚ) : ℝ) := by
+    rw [hN, Matrix.submatrix_apply, succAbove_k_last]
+    rw [Matrix.charmatrix_apply_ne _ _ _ (by rw [Ne, Fin.ext_iff, Fin.val_last]; simp)]
+    rfl
+  rw [hMll, hMlk, hNll]
+  ring
+
+
+theorem prod_sub_sign_pos (t : ℝ) (s : Multiset ℝ) (hs : ∀ r ∈ s, r ≠ t) :
+    0 < (s.map (fun r => t - r)).prod * (-1) ^ (Multiset.card (s.filter (fun r => t < r))) := by
+  induction s using Multiset.induction_on with
+  | empty => simp
+  | cons r s ih =>
+    have hr : r ≠ t := hs r (Multiset.mem_cons_self r s)
+    have ih' := ih (fun x hx => hs x (Multiset.mem_cons_of_mem hx))
+    rw [Multiset.map_cons, Multiset.prod_cons, Multiset.filter_cons]
+    by_cases hlt : t < r
+    · rw [if_pos hlt, Multiset.card_add, Multiset.card_singleton, add_comm 1, pow_succ]
+      have hneg : 0 < -(t - r) := by linarith
+      have := mul_pos hneg ih'
+      nlinarith
+    · rw [if_neg hlt, zero_add]
+      have hpos : 0 < t - r := by
+        rcases lt_or_gt_of_ne hr with h | h
+        · linarith
+        · exfalso; exact hlt h
+      have := mul_pos hpos ih'
+      nlinarith
+
+/-- **S6** sign of a real-rooted polynomial off its roots: `lc · p(t) · (-1)^{#roots > t} > 0`. -/
+theorem eval_sign_of_roots_card (p : ℝ[X]) (hp : Multiset.card p.roots = p.natDegree) (t : ℝ)
+    (ht : p.eval t ≠ 0) :
+    0 < p.leadingCoeff * p.eval t * (-1) ^ (Multiset.card (p.roots.filter (fun r => t < r))) := by
+  have hfac := C_leadingCoeff_mul_prod_multiset_X_sub_C hp
+  have hne : ∀ r ∈ p.roots, r ≠ t := by
+    intro r hr hrt; subst hrt
+    exact ht (mem_roots'.mp hr).2
+  have h := prod_sub_sign_pos t p.roots hne
+  have heval : p.eval t = p.leadingCoeff * (p.roots.map (fun r => t - r)).prod := by
+    conv_lhs => rw [← hfac]
+    rw [eval_mul, eval_C, eval_multiset_prod, Multiset.map_map]
+    congr 2
+    apply Multiset.map_congr rfl
+    intro r _
+    simp
+  rw [heval]
+  have hlc : p.leadingCoeff ≠ 0 := by
+    intro h0; rw [leadingCoeff_eq_zero] at h0; rw [h0] at ht; simp at ht
+  have hsq : 0 < p.leadingCoeff ^ 2 := by positivity
+  have : p.leadingCoeff * (p.leadingCoeff * (p.roots.map (fun r => t - r)).prod) *
+      (-1) ^ (Multiset.card (p.roots.filter (fun r => t < r)))
+      = p.leadingCoeff ^ 2 * ((p.roots.map (fun r => t - r)).prod *
+        (-1) ^ (Multiset.card (p.roots.filter (fun r => t < r)))) := by ring
+  rw [this]
+  exact mul_pos hsq h
+
+/-- roots above + roots below = all roots, off a root. -/
+theorem card_filter_gt_add_card_filter_lt (p : ℝ[X]) (t : ℝ) (ht : p.eval t ≠ 0) :
+    Multiset.card (p.roots.filter (fun r => t < r)) + Multiset.card (p.roots.filter (fun r => r < t))
+      = Multiset.card p.roots := by
+  have h := Multiset.filter_add_not (fun r => t < r) p.roots
+  have hcongr : p.roots.filter (fun r => ¬ t < r) = p.roots.filter (fun r => r < t) := by
+    apply Multiset.filter_congr
+    intro r hr
+    have hne : r ≠ t := by
+      intro hrt; subst hrt; exact ht (mem_roots'.mp hr).2
+    constructor
+    · intro h'; exact lt_of_le_of_ne (not_lt.mp h') hne
+    · intro h'; exact not_lt.mpr h'.le
+  rw [hcongr] at h
+  rw [← Multiset.card_add, h]
+
+/-- **S6'** for `lc = (-1)^k`: `p(t) · (-1)^{#roots < t} > 0` off a root. -/
+theorem eval_mul_neg_one_pow_card_lt_pos (p : ℝ[X]) (k : ℕ) (hp : Multiset.card p.roots = p.natDegree)
+    (hdeg : p.natDegree = k) (hlc : p.leadingCoeff = (-1) ^ k) (t : ℝ) (ht : p.eval t ≠ 0) :
+    0 < p.eval t * (-1) ^ (Multiset.card (p.roots.filter (fun r => r < t))) := by
+  have h := eval_sign_of_roots_card p hp t ht
+  have hsum := card_filter_gt_add_card_filter_lt p t ht
+  rw [hlc] at h
+  set a := Multiset.card (p.roots.filter (fun r => t < r))
+  set b := Multiset.card (p.roots.filter (fun r => r < t))
+  have hk : k = a + b := by rw [hsum, hp, hdeg]
+  rw [hk, pow_add] at h
+  have : (-1 : ℝ) ^ a * (-1) ^ a = 1 := by rw [← pow_add, ← two_mul, pow_mul]; simp
+  nlinarith [this]
+
+theorem exists_root_Ioo (p : ℝ[X]) {a b : ℝ} (hab : a < b) (h : p.eval a * p.eval b < 0) :
+    ∃ x ∈ Set.Ioo a b, p.eval x = 0 := by
+  have ha0 : p.eval a ≠ 0 := fun h0 => by rw [h0, zero_mul] at h; exact lt_irrefl _ h
+  rcases lt_or_gt_of_ne ha0 with ha | ha
+  · have hb : 0 < p.eval b := by
+      by_contra hb; push Not at hb; nlinarith
+    obtain ⟨x, hx, hx0⟩ := intermediate_value_Ioo hab.le p.continuousOn
+      (show (0 : ℝ) ∈ Set.Ioo (p.eval a) (p.eval b) from ⟨ha, hb⟩)
+    exact ⟨x, hx, hx0⟩
+  · have hb : p.eval b < 0 := by
+      by_contra hb; push Not at hb; nlinarith
+    obtain ⟨x, hx, hx0⟩ := intermediate_value_Ioo' hab.le p.continuousOn
+      (show (0 : ℝ) ∈ Set.Ioo (p.eval b) (p.eval a) from ⟨hb, ha⟩)
+    exact ⟨x, hx, hx0⟩
+
+/-- endpoint, lower: if the sign at `c` disagrees with the sign at `-∞`, a root lies below `c`. -/
+theorem exists_root_lt_of_sign (p : ℝ[X]) (hp : Multiset.card p.roots = p.natDegree) (c : ℝ)
+    (hc : p.leadingCoeff * p.eval c * (-1) ^ p.natDegree < 0) :
+    ∃ x < c, p.eval x = 0 := by
+  by_contra hcon
+  push Not at hcon
+  have hc0 : p.eval c ≠ 0 := by
+    intro h0; rw [h0] at hc; simp at hc
+  have hall : p.roots.filter (fun r => c < r) = p.roots := by
+    rw [Multiset.filter_eq_self]
+    intro r hr
+    rcases lt_trichotomy c r with h | h | h
+    · exact h
+    · exfalso; subst h; exact hc0 (mem_roots'.mp hr).2
+    · exfalso; exact hcon r h (mem_roots'.mp hr).2
+  have := eval_sign_of_roots_card p hp c hc0
+  rw [hall, hp] at this
+  linarith
+
+/-- endpoint, upper. -/
+theorem exists_root_gt_of_sign (p : ℝ[X]) (hp : Multiset.card p.roots = p.natDegree) (c : ℝ)
+    (hc : p.leadingCoeff * p.eval c < 0) :
+    ∃ x, c < x ∧ p.eval x = 0 := by
+  by_contra hcon
+  push Not at hcon
+  have hc0 : p.eval c ≠ 0 := by
+    intro h0; rw [h0] at hc; simp at hc
+  have hnone : p.roots.filter (fun r => c < r) = 0 := by
+    rw [Multiset.filter_eq_nil]
+    intro r hr h
+    exact hcon r h (mem_roots'.mp hr).2
+  have := eval_sign_of_roots_card p hp c hc0
+  rw [hnone] at this
+  simp at this
+  linarith
+
+def flagB (a b : ℚ) : Bool := a * b < 0 || (a == 0 && b != 0)
+
+def prefixChanges {n : ℕ} (f : Fin (n + 1) → ℚ) (k : ℕ) (hk : k ≤ n) : ℕ :=
+  (List.finRange k).countP fun i => flagB (f ⟨i.val, by omega⟩) (f ⟨i.val + 1, by omega⟩)
+
+theorem prefixChanges_n {n : ℕ} (f : Fin (n + 1) → ℚ) :
+    prefixChanges f n le_rfl = signChanges f := rfl
+
+theorem prefixChanges_zero {n : ℕ} (f : Fin (n + 1) → ℚ) :
+    prefixChanges f 0 (Nat.zero_le _) = 0 := rfl
+
+theorem prefixChanges_succ {n : ℕ} (f : Fin (n + 1) → ℚ) (k : ℕ) (hk : k + 1 ≤ n) :
+    prefixChanges f (k + 1) hk =
+      prefixChanges f k (by omega) +
+        (if flagB (f ⟨k, by omega⟩) (f ⟨k + 1, by omega⟩) then 1 else 0) := by
+  unfold prefixChanges
+  rw [List.finRange_succ_last, List.countP_append, List.countP_map, List.countP_singleton]
+  rfl
+
+theorem flagB_iff (a b : ℚ) : flagB a b = true ↔ (a * b < 0 ∨ (a = 0 ∧ b ≠ 0)) := by
+  simp [flagB]
+
+theorem flagB_iff_cast (a b : ℚ) :
+    flagB a b = true ↔ ((a : ℝ) * (b : ℝ) < 0 ∨ ((a : ℝ) = 0 ∧ (b : ℝ) ≠ 0)) := by
+  rw [flagB_iff]; norm_cast
+
+theorem countEigsBelow_eq_prefixChanges {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (t : ℚ) :
+    countEigsBelow A t = prefixChanges (leadingMinorSeq (A - t • 1)) n le_rfl := rfl
+
+
+/-- **S12** real charpoly of a real matrix whose complexification is Hermitian splits with the
+Hermitian eigenvalues as roots. Stated with the Hermitian proof as an argument so that at
+`k = n` it instantiates with `H.isHermitian` syntactically. -/
+theorem charpoly_real_of_isHermitian {k : ℕ} (MR : Matrix (Fin k) (Fin k) ℝ)
+    (hH : (MR.map (fun r : ℝ => (r : ℂ))).IsHermitian) :
+    MR.charpoly = ∏ i, (X - C (hH.eigenvalues i)) := by
+  have h1 : (MR.map (fun r : ℝ => (r : ℂ))).charpoly = (MR.charpoly).map Complex.ofRealHom :=
+    Matrix.charpoly_map MR Complex.ofRealHom
+  have h2 := hH.charpoly_eq
+  rw [h1] at h2
+  apply Polynomial.map_injective Complex.ofRealHom Complex.ofReal_injective
+  rw [h2, Polynomial.map_prod]
+  simp
+
+theorem roots_charpoly_real_of_isHermitian {k : ℕ} (MR : Matrix (Fin k) (Fin k) ℝ)
+    (hH : (MR.map (fun r : ℝ => (r : ℂ))).IsHermitian) :
+    MR.charpoly.roots = Multiset.map hH.eigenvalues Finset.univ.val := by
+  rw [charpoly_real_of_isHermitian MR hH, Polynomial.roots_prod]
+  · simp [Polynomial.roots_X_sub_C]
+  · simp [Finset.prod_ne_zero_iff, Polynomial.X_sub_C_ne_zero]
+
+theorem charpoly_real_roots_card {k : ℕ} (MR : Matrix (Fin k) (Fin k) ℝ)
+    (hH : (MR.map (fun r : ℝ => (r : ℂ))).IsHermitian) :
+    Multiset.card MR.charpoly.roots = MR.charpoly.natDegree := by
+  rw [roots_charpoly_real_of_isHermitian MR hH, Multiset.card_map, Matrix.charpoly_natDegree_eq_dim]
+  simp
+
+/-- a symmetric rational matrix, cast to ℝ then ℂ, is Hermitian. -/
+theorem isHermitian_of_symm {k : ℕ} (M : Matrix (Fin k) (Fin k) ℚ) (hM : ∀ i j, M i j = M j i) :
+    ((M.map ((↑) : ℚ → ℝ)).map (fun r : ℝ => (r : ℂ))).IsHermitian := by
+  ext i j
+  simp only [Matrix.conjTranspose_apply, Matrix.map_apply, hM i j]
+  rw [← starRingEnd_apply, Complex.conj_ofReal]
+
+/-- at `k = n` the specific Hermitian proof of the file is literally the argument. -/
+example {n : ℕ} (H : RatHermitian n) :
+    H.toRealMatrix.charpoly = ∏ i, (X - C (H.isHermitian.eigenvalues i)) :=
+  charpoly_real_of_isHermitian H.toRealMatrix H.isHermitian
+
+theorem roots_eq_map_of_injective (p : ℝ[X]) {m : ℕ} (f : Fin m → ℝ) (hf : Function.Injective f)
+    (hroots : ∀ j, p.eval (f j) = 0) (hdeg : p.natDegree = m) (hp : p ≠ 0) :
+    p.roots = Multiset.map f Finset.univ.val := by
+  symm
+  apply Multiset.eq_of_le_of_card_le
+  · rw [Multiset.le_iff_subset (Finset.univ.nodup.map hf)]
+    intro x hx
+    rw [Multiset.mem_map] at hx
+    obtain ⟨j, _, rfl⟩ := hx
+    rw [mem_roots hp]; exact hroots j
+  · rw [Multiset.card_map]
+    simp only [Finset.card_val, Finset.card_univ, Fintype.card_fin]
+    exact (card_roots' p).trans hdeg.le
+
+/-- **S7e** a degree-`m` polynomial with `m` distinct known roots factors over them. -/
+theorem eq_C_mul_prod_of_distinct_roots (p : ℝ[X]) {m : ℕ} (f : Fin m → ℝ)
+    (hf : Function.Injective f) (hroots : ∀ j, p.eval (f j) = 0) (hdeg : p.natDegree = m)
+    (hp : p ≠ 0) :
+    p = C p.leadingCoeff * ∏ j, (X - C (f j)) := by
+  have h := roots_eq_map_of_injective p f hf hroots hdeg hp
+  have hcard : Multiset.card p.roots = p.natDegree := by
+    rw [h, Multiset.card_map]; simp [hdeg]
+  conv_lhs => rw [← C_leadingCoeff_mul_prod_multiset_X_sub_C hcard]
+  rw [h, Multiset.map_map, Finset.prod_eq_multiset_prod]
+  rfl
+
+/-- root multiset of the factored form, and the count below `t` as a `Finset` count. -/
+theorem roots_C_mul_prod {m : ℕ} (c : ℝ) (hc : c ≠ 0) (f : Fin m → ℝ) :
+    (C c * ∏ j, (X - C (f j))).roots = Multiset.map f Finset.univ.val := by
+  rw [roots_C_mul _ hc, Polynomial.roots_prod]
+  · simp [Polynomial.roots_X_sub_C]
+  · simp [Finset.prod_ne_zero_iff, Polynomial.X_sub_C_ne_zero]
+
+theorem card_filter_map_eq {m : ℕ} (f : Fin m → ℝ) (t : ℝ) :
+    Multiset.card ((Multiset.map f Finset.univ.val).filter (fun r => r < t))
+      = (Finset.univ.filter (fun j => f j < t)).card := by
+  rw [Multiset.filter_map, Multiset.card_map, Finset.card_def, Finset.filter_val]
+  rfl
+
+/-- **S9 (I3)** -/
+theorem card_filter_le_le_of_interlace {k : ℕ} (lam : Fin k → ℝ) (mu : Fin (k + 1) → ℝ)
+    (hint : ∀ j : Fin k, mu j.castSucc < lam j ∧ lam j < mu j.succ) (t : ℝ) :
+    (Finset.univ.filter (fun j => lam j ≤ t)).card ≤ (Finset.univ.filter (fun i => mu i < t)).card := by
+  apply Finset.card_le_card_of_injOn Fin.castSucc
+  · intro j hj
+    simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hj ⊢
+    exact lt_of_lt_of_le (hint j).1 hj
+  · exact (Fin.castSucc_injective k).injOn
+
+/-- **S9 (I4)** -/
+theorem card_filter_le_le_succ_of_interlace {k : ℕ} (lam : Fin k → ℝ) (mu : Fin (k + 1) → ℝ)
+    (hint : ∀ j : Fin k, mu j.castSucc < lam j ∧ lam j < mu j.succ) (t : ℝ) :
+    (Finset.univ.filter (fun i => mu i ≤ t)).card ≤
+      (Finset.univ.filter (fun j => lam j < t)).card + 1 := by
+  calc (Finset.univ.filter (fun i => mu i ≤ t)).card
+      ≤ (insert (0 : Fin (k + 1)) ((Finset.univ.filter (fun j => lam j < t)).image Fin.succ)).card := by
+        apply Finset.card_le_card
+        intro i hi
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
+        rw [Finset.mem_insert, Finset.mem_image]
+        rcases Fin.eq_zero_or_eq_succ i with h | ⟨j, rfl⟩
+        · left; exact h
+        · right
+          refine ⟨j, ?_, rfl⟩
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+          exact lt_of_lt_of_le (hint j).2 hi
+    _ ≤ ((Finset.univ.filter (fun j => lam j < t)).image Fin.succ).card + 1 :=
+        Finset.card_insert_le _ _
+    _ ≤ _ := by rw [Finset.card_image_of_injective _ (Fin.succ_injective k)]
+
+/-- `≤`-count is `<`-count plus one at a value of an injective enumeration. -/
+theorem card_filter_le_eq_succ_of_eq {k : ℕ} (f : Fin k → ℝ) (hf : Function.Injective f) (j₀ : Fin k) :
+    (Finset.univ.filter (fun j => f j ≤ f j₀)).card =
+      (Finset.univ.filter (fun j => f j < f j₀)).card + 1 := by
+  have : Finset.univ.filter (fun j => f j ≤ f j₀) =
+      insert j₀ (Finset.univ.filter (fun j => f j < f j₀)) := by
+    ext j
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert]
+    constructor
+    · intro h
+      rcases h.lt_or_eq with h | h
+      · right; exact h
+      · left; exact hf h
+    · rintro (rfl | h)
+      · exact le_rfl
+      · exact h.le
+  rw [this, Finset.card_insert_of_notMem]
+  simp
+
+/-- `≤`-count is `<`-count off the values. -/
+theorem card_filter_le_eq_of_ne {k : ℕ} (f : Fin k → ℝ) (t : ℝ) (ht : ∀ j, f j ≠ t) :
+    (Finset.univ.filter (fun j => f j ≤ t)).card = (Finset.univ.filter (fun j => f j < t)).card := by
+  congr 1
+  apply Finset.filter_congr
+  intro j _
+  exact ⟨fun h => lt_of_le_of_ne h (ht j), fun h => h.le⟩
+
+/-- **S7a** count of `lam` strictly below `mu i` is exactly `i`. -/
+theorem card_filter_lt_mu_eq {k : ℕ} (lam : Fin k → ℝ) (mu : Fin (k + 1) → ℝ)
+    (_hlam : StrictMono lam) (hmu : StrictMono mu)
+    (hint : ∀ j : Fin k, mu j.castSucc < lam j ∧ lam j < mu j.succ) (i : Fin (k + 1)) :
+    (Finset.univ.filter (fun j => lam j < mu i)).card = (i : ℕ) := by
+  have hset : Finset.univ.filter (fun j => lam j < mu i) =
+      Finset.univ.filter (fun j : Fin k => (j : ℕ) < (i : ℕ)) := by
+    ext j
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · intro h
+      by_contra hcon
+      push Not at hcon
+      have : mu i ≤ mu j.castSucc := hmu.monotone (by rw [Fin.le_iff_val_le_val]; simpa using hcon)
+      exact absurd (lt_of_le_of_lt this (hint j).1) (not_lt.mpr h.le)
+    · intro h
+      have : mu j.succ ≤ mu i := hmu.monotone (by rw [Fin.le_iff_val_le_val]; simp; omega)
+      exact lt_of_lt_of_le (hint j).2 this
+  rw [hset]
+  have hi : (i : ℕ) ≤ k := by have := i.isLt; omega
+  have : Finset.univ.filter (fun j : Fin k => (j : ℕ) < (i : ℕ)) =
+      (Finset.univ : Finset (Fin (i : ℕ))).map (Fin.castLEEmb hi) := by
+    ext j
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_map]
+    constructor
+    · intro h; exact ⟨⟨j, h⟩, by ext; simp⟩
+    · rintro ⟨j', _, rfl⟩; simp
+  rw [this, Finset.card_map, Finset.card_univ, Fintype.card_fin]
+
+/-- **S7d** the "uniform existence" packaging: one root per slot gives a strictly monotone
+enumeration that interlaces `mu`, with no `Fin.cons`/`Fin.snoc` surgery. -/
+theorem strictMono_of_uniform {k : ℕ} (mu : Fin (k + 1) → ℝ)
+    (ex : ∀ i : Fin (k + 2), ∃ x : ℝ, (∀ i' : Fin (k + 1), i'.succ ≤ i → mu i' < x) ∧
+                                     (∀ i' : Fin (k + 1), i ≤ i'.castSucc → x < mu i')) :
+    ∃ nu : Fin (k + 2) → ℝ, StrictMono nu ∧
+      (∀ i : Fin (k + 1), nu i.castSucc < mu i ∧ mu i < nu i.succ) ∧
+      ∀ i, (∀ i' : Fin (k + 1), i'.succ ≤ i → mu i' < nu i) ∧
+           (∀ i' : Fin (k + 1), i ≤ i'.castSucc → nu i < mu i') := by
+  choose nu hnu using ex
+  refine ⟨nu, ?_, ?_, hnu⟩
+  · intro i i' hii'
+    have hii'' : (i : ℕ) < (i' : ℕ) := Fin.lt_def.mp hii'
+    have hi : (i : ℕ) < k + 1 := by have := i'.isLt; omega
+    have h1 := (hnu i).2 ⟨i, hi⟩ (by rw [Fin.le_iff_val_le_val]; simp)
+    have h2 := (hnu i').1 ⟨i, hi⟩ (by rw [Fin.le_iff_val_le_val]; simp; omega)
+    exact h1.trans h2
+  · intro m
+    exact ⟨(hnu m.castSucc).2 m le_rfl, (hnu m.succ).1 m le_rfl⟩
+
+/-- the three slot cases: `i = 0`, interior, `i = last`. -/
+theorem slot_cases {k : ℕ} (i : Fin (k + 2)) :
+    i = 0 ∨ (∃ m : Fin k, i = m.succ.castSucc) ∨ i = Fin.last (k + 1) := by
+  rcases Fin.eq_zero_or_eq_succ i with h | ⟨j, rfl⟩
+  · left; exact h
+  · right
+    rcases Fin.eq_castSucc_or_eq_last j with ⟨m, rfl⟩ | rfl
+    · left; exact ⟨m, rfl⟩
+    · right; rfl
+
+/-! ## S7: interlacing data by induction (the heart of the route) -/
+
+theorem lam_ne_mu {k : ℕ} {lam : Fin k → ℝ} {mu : Fin (k + 1) → ℝ} (hmu : StrictMono mu)
+    (hint : ∀ j : Fin k, mu j.castSucc < lam j ∧ lam j < mu j.succ) (j : Fin k) (i : Fin (k + 1)) :
+    lam j ≠ mu i := by
+  intro h
+  rcases le_or_gt i j.castSucc with hi | hi
+  · have := hmu.monotone hi; linarith [(hint j).1]
+  · have hi' : j.succ ≤ i := by
+      rw [Fin.lt_def] at hi; rw [Fin.le_iff_val_le_val]; simp at hi ⊢; omega
+    have := hmu.monotone hi'; linarith [(hint j).2]
+
+theorem strictMono_of_uniform' {k : ℕ} (mu : Fin (k + 1) → ℝ) (P : ℝ → Prop)
+    (ex : ∀ i : Fin (k + 2), ∃ x : ℝ, P x ∧ (∀ i' : Fin (k + 1), i'.succ ≤ i → mu i' < x) ∧
+                                     (∀ i' : Fin (k + 1), i ≤ i'.castSucc → x < mu i')) :
+    ∃ nu : Fin (k + 2) → ℝ, StrictMono nu ∧ (∀ i, P (nu i)) ∧
+      (∀ i : Fin (k + 1), nu i.castSucc < mu i ∧ mu i < nu i.succ) := by
+  choose nu hnu using ex
+  refine ⟨nu, ?_, fun i => (hnu i).1, ?_⟩
+  · intro i i' hii'
+    have hii'' : (i : ℕ) < (i' : ℕ) := Fin.lt_def.mp hii'
+    have hi : (i : ℕ) < k + 1 := by have := i'.isLt; omega
+    have h1 := (hnu i).2.2 ⟨i, hi⟩ (by rw [Fin.le_iff_val_le_val]; simp)
+    have h2 := (hnu i').2.1 ⟨i, hi⟩ (by rw [Fin.le_iff_val_le_val]; simp; omega)
+    exact h1.trans h2
+  · intro m
+    exact ⟨(hnu m.castSucc).2.2 m le_rfl, (hnu m.succ).2.1 m le_rfl⟩
+
+/-- **S7-core** (pure polynomial): from the recurrence `r = (a - X) q - b² p`, `b ≠ 0`, a strictly
+interlacing pair `(lam, mu)` of root enumerations for `(p, q)`, and `r` real-rooted of degree `k+2`
+with leading coefficient `(-1)^(k+2)`, produce the root enumeration `nu` of `r` interlacing `mu`. -/
+theorem interlace_step_core (k : ℕ) (p q r : ℝ[X]) (a b : ℝ) (hb0 : b ≠ 0)
+    (hrec : r = (C a - X) * q - C (b ^ 2) * p)
+    (hp_deg : p.natDegree = k) (hp_lc : p.leadingCoeff = (-1) ^ k)
+    (hr_deg : r.natDegree = k + 2) (hr_lc : r.leadingCoeff = (-1) ^ (k + 2)) (hr_ne : r ≠ 0)
+    (hr_split : Multiset.card r.roots = r.natDegree)
+    (lam : Fin k → ℝ) (mu : Fin (k + 1) → ℝ) (hlam : StrictMono lam) (hmu : StrictMono mu)
+    (hpk : p = C ((-1 : ℝ) ^ k) * ∏ j, (X - C (lam j)))
+    (hpk1 : q = C ((-1 : ℝ) ^ (k + 1)) * ∏ j, (X - C (mu j)))
+    (hint : ∀ j : Fin k, mu j.castSucc < lam j ∧ lam j < mu j.succ) :
+    ∃ nu : Fin (k + 2) → ℝ, StrictMono nu ∧
+      r = C ((-1 : ℝ) ^ (k + 2)) * ∏ j, (X - C (nu j)) ∧
+      ∀ i : Fin (k + 1), nu i.castSucc < mu i ∧ mu i < nu i.succ := by
+  have hp_ne : p ≠ 0 := by
+    intro h; rw [h, leadingCoeff_zero] at hp_lc
+    have : ((-1 : ℝ) ^ k) ≠ 0 := by simp
+    exact this hp_lc.symm
+  have hq_ne : q ≠ 0 := by
+    rw [hpk1]
+    exact mul_ne_zero (by simp) (Finset.prod_ne_zero_iff.mpr (fun j _ => X_sub_C_ne_zero _))
+  have hproots : p.roots = Multiset.map lam Finset.univ.val := by
+    rw [hpk, roots_C_mul_prod _ (by simp)]
+  have hqroots : q.roots = Multiset.map mu Finset.univ.val := by
+    rw [hpk1, roots_C_mul_prod _ (by simp)]
+  have hp_zero_iff : ∀ t, p.eval t = 0 ↔ ∃ j, lam j = t := by
+    intro t; rw [← IsRoot.def, ← mem_roots hp_ne, hproots, Multiset.mem_map]; simp
+  have hq_zero_iff : ∀ t, q.eval t = 0 ↔ ∃ i, mu i = t := by
+    intro t; rw [← IsRoot.def, ← mem_roots hq_ne, hqroots, Multiset.mem_map]; simp
+  -- (a) sign of p at mu i is (-1)^i
+  have hsign_p : ∀ i : Fin (k + 1), 0 < p.eval (mu i) * (-1) ^ (i : ℕ) := by
+    intro i
+    have hne : p.eval (mu i) ≠ 0 := by
+      rw [Ne, hp_zero_iff]; rintro ⟨j, hj⟩; exact lam_ne_mu hmu hint j i hj
+    have := eval_mul_neg_one_pow_card_lt_pos p k
+      (by rw [hproots, Multiset.card_map, hp_deg]; simp) hp_deg hp_lc (mu i) hne
+    rwa [hproots, card_filter_map_eq, card_filter_lt_mu_eq lam mu hlam hmu hint i] at this
+  -- (b) sign of r at mu i is (-1)^(i+1), by the recurrence
+  have hsign_r : ∀ i : Fin (k + 1), 0 < r.eval (mu i) * (-1) ^ ((i : ℕ) + 1) := by
+    intro i
+    have hq0 : q.eval (mu i) = 0 := (hq_zero_iff _).mpr ⟨i, rfl⟩
+    have hr' : r.eval (mu i) = -(b ^ 2 * p.eval (mu i)) := by
+      rw [hrec, eval_sub, eval_mul, eval_mul, eval_C, eval_sub, eval_C, eval_X, hq0]; ring
+    have hb2 : 0 < b ^ 2 := by positivity
+    have : r.eval (mu i) * (-1) ^ ((i : ℕ) + 1) = b ^ 2 * (p.eval (mu i) * (-1) ^ (i : ℕ)) := by
+      rw [hr', pow_succ]; ring
+    rw [this]; exact mul_pos hb2 (hsign_p i)
+  have hsq : ∀ m : ℕ, ((-1 : ℝ) ^ m) ^ 2 = 1 := by
+    intro m; rw [← pow_mul, mul_comm, pow_mul]; simp
+  -- (c) one root per slot
+  have ex : ∀ i : Fin (k + 2), ∃ x : ℝ, r.eval x = 0 ∧
+      (∀ i' : Fin (k + 1), i'.succ ≤ i → mu i' < x) ∧
+      (∀ i' : Fin (k + 1), i ≤ i'.castSucc → x < mu i') := by
+    intro i
+    rcases slot_cases i with rfl | ⟨m, rfl⟩ | rfl
+    · have h0 := hsign_r 0
+      simp only [Fin.val_zero, zero_add, pow_one] at h0
+      obtain ⟨x, hx, hx0⟩ := exists_root_lt_of_sign r hr_split (mu 0) (by
+        rw [hr_lc, hr_deg]
+        have : (-1 : ℝ) ^ (k + 2) * r.eval (mu 0) * (-1) ^ (k + 2)
+            = ((-1 : ℝ) ^ (k + 2)) ^ 2 * r.eval (mu 0) := by ring
+        rw [this, hsq]; linarith)
+      refine ⟨x, hx0, ?_, ?_⟩
+      · intro i' hi'; exfalso
+        rw [Fin.le_iff_val_le_val] at hi'; simp at hi'
+      · intro i' _; exact lt_of_lt_of_le hx (hmu.monotone (Fin.zero_le _))
+    · have hlt : mu m.castSucc < mu m.succ := hmu (Fin.castSucc_lt_succ (i := m))
+      have h1 := hsign_r m.castSucc
+      have h2 := hsign_r m.succ
+      simp only [Fin.val_castSucc, Fin.val_succ] at h1 h2
+      obtain ⟨x, hx, hx0⟩ := exists_root_Ioo r hlt (by
+        have hprod := mul_pos h1 h2
+        have : r.eval (mu m.castSucc) * (-1) ^ ((m : ℕ) + 1) *
+            (r.eval (mu m.succ) * (-1) ^ ((m : ℕ) + 1 + 1))
+            = -(r.eval (mu m.castSucc) * r.eval (mu m.succ)) * ((-1 : ℝ) ^ ((m : ℕ) + 1)) ^ 2 := by
+          ring
+        rw [this, hsq] at hprod
+        linarith)
+      refine ⟨x, hx0, ?_, ?_⟩
+      · intro i' hi'
+        have : i' ≤ m.castSucc := by
+          rw [Fin.le_iff_val_le_val] at hi' ⊢; simp at hi' ⊢; omega
+        exact lt_of_le_of_lt (hmu.monotone this) hx.1
+      · intro i' hi'
+        have : m.succ ≤ i' := by
+          rw [Fin.le_iff_val_le_val] at hi' ⊢; simp at hi' ⊢; omega
+        exact lt_of_lt_of_le hx.2 (hmu.monotone this)
+    · have hl := hsign_r (Fin.last k)
+      simp only [Fin.val_last] at hl
+      obtain ⟨x, hx, hx0⟩ := exists_root_gt_of_sign r hr_split (mu (Fin.last k)) (by
+        rw [hr_lc]
+        have : (-1 : ℝ) ^ (k + 2) * r.eval (mu (Fin.last k))
+            = -(r.eval (mu (Fin.last k)) * (-1) ^ (k + 1)) := by ring
+        rw [this]; linarith)
+      refine ⟨x, hx0, ?_, ?_⟩
+      · intro i' _; exact lt_of_le_of_lt (hmu.monotone (Fin.le_last i')) hx
+      · intro i' hi'; exfalso
+        rw [Fin.le_iff_val_le_val] at hi'; simp at hi'; have := i'.isLt; omega
+  obtain ⟨nu, hnu, hroot, hint'⟩ := strictMono_of_uniform' mu (fun x => r.eval x = 0) ex
+  refine ⟨nu, hnu, ?_, hint'⟩
+  have := eq_C_mul_prod_of_distinct_roots r nu hnu.injective hroot hr_deg hr_ne
+  rwa [hr_lc] at this
+
+/-- The signed recurrence `p_{k+2} = (a_{k+1} - x) p_{k+1} - b_k² p_k`. -/
+theorem leadPoly_rec {n k : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (hA : ∀ i j, A i j = A j i)
+    (htri : IsUnreducedTridiagonal A) (hk : k + 2 ≤ n) :
+    leadPoly A (k + 2) hk =
+      (C ((A ⟨k + 1, by omega⟩ ⟨k + 1, by omega⟩ : ℚ) : ℝ) - X) * leadPoly A (k + 1) (by omega)
+        - C (((A ⟨k, by omega⟩ ⟨k + 1, by omega⟩ : ℚ) : ℝ) ^ 2) * leadPoly A k (by omega) := by
+  unfold leadPoly
+  rw [leadR_charpoly_rec A hA htri hk]
+  simp only [pow_succ, map_mul, map_neg, map_one, map_pow]
+  ring
+
+theorem leadPoly_zero {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (hk : 0 ≤ n) : leadPoly A 0 hk = 1 := by
+  unfold leadPoly Matrix.charpoly
+  rw [Matrix.det_isEmpty]; simp
+
+theorem leadPoly_one {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (hk : 1 ≤ n) :
+    leadPoly A 1 hk = C ((-1 : ℝ) ^ 1) *
+      ∏ _j : Fin 1, (X - C ((A ⟨0, by omega⟩ ⟨0, by omega⟩ : ℚ) : ℝ)) := by
+  unfold leadPoly Matrix.charpoly
+  rw [Matrix.det_unique, Matrix.charmatrix_apply_eq, Fin.prod_univ_one]
+  rfl
+
+def InterlaceData {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k + 1 ≤ n) : Prop :=
+  ∃ (lam : Fin k → ℝ) (mu : Fin (k + 1) → ℝ), StrictMono lam ∧ StrictMono mu ∧
+    leadPoly A k (by omega) = C ((-1 : ℝ) ^ k) * ∏ j, (X - C (lam j)) ∧
+    leadPoly A (k + 1) hk = C ((-1 : ℝ) ^ (k + 1)) * ∏ j, (X - C (mu j)) ∧
+    ∀ j : Fin k, mu j.castSucc < lam j ∧ lam j < mu j.succ
+
+theorem interlace_base {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (hn : 0 + 1 ≤ n) :
+    InterlaceData A 0 hn := by
+  refine ⟨Fin.elim0, fun _ => ((A ⟨0, by omega⟩ ⟨0, by omega⟩ : ℚ) : ℝ), ?_, ?_, ?_, ?_, ?_⟩
+  · intro i; exact i.elim0
+  · intro i j h; rw [Fin.lt_def] at h; have := i.isLt; have := j.isLt; omega
+  · rw [leadPoly_zero]; simp
+  · exact leadPoly_one A hn
+  · intro j; exact j.elim0
+
+theorem interlace_step {n k : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (hA : ∀ i j, A i j = A j i)
+    (htri : IsUnreducedTridiagonal A) (hk : k + 2 ≤ n) (ih : InterlaceData A k (by omega)) :
+    InterlaceData A (k + 1) hk := by
+  obtain ⟨lam, mu, hlam, hmu, hpk, hpk1, hint⟩ := ih
+  have hb0 : ((A ⟨k, by omega⟩ ⟨k + 1, by omega⟩ : ℚ) : ℝ) ≠ 0 := by
+    exact_mod_cast htri.2 ⟨k, by omega⟩ (show k + 1 < n by omega)
+  have hsplit : Multiset.card (leadPoly A (k + 2) hk).roots = (leadPoly A (k + 2) hk).natDegree := by
+    unfold leadPoly
+    rw [roots_C_mul _ (by simp), natDegree_C_mul (by simp)]
+    exact charpoly_real_roots_card (leadR A (k + 2) hk)
+      (isHermitian_of_symm (lead A (k + 2) hk) (fun i j => hA (Fin.castLE hk i) (Fin.castLE hk j)))
+  obtain ⟨nu, hnu, hfac, hint'⟩ := interlace_step_core k (leadPoly A k (by omega))
+    (leadPoly A (k + 1) (by omega)) (leadPoly A (k + 2) hk) _ _ hb0 (leadPoly_rec A hA htri hk)
+    (leadPoly_natDegree A k _) (leadPoly_leadingCoeff A k _)
+    (leadPoly_natDegree A (k + 2) hk) (leadPoly_leadingCoeff A (k + 2) hk)
+    (leadPoly_ne_zero A (k + 2) hk) hsplit lam mu hlam hmu hpk hpk1 hint
+  exact ⟨mu, nu, hmu, hnu, hpk1, hfac, hint'⟩
+
+theorem interlace_all {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (hA : ∀ i j, A i j = A j i)
+    (htri : IsUnreducedTridiagonal A) : ∀ k, (hk : k + 1 ≤ n) → InterlaceData A k hk := by
+  intro k
+  induction k with
+  | zero => intro hk; exact interlace_base A hk
+  | succ k ih => intro hk; exact interlace_step A hA htri hk (ih (by omega))
+
+
+/-! ## S10 + S13: the count step and the assembly -/
+
+/-- **S10** the local Sturm identity (pure polynomial): the number of roots of `q` strictly below
+`t` exceeds that of `p` by exactly the `signChanges` flag of `(p(t), q(t))`. -/
+theorem sturm_step (k : ℕ) (p q : ℝ[X]) (lam : Fin k → ℝ) (mu : Fin (k + 1) → ℝ)
+    (hlam : StrictMono lam) (hmu : StrictMono mu)
+    (hpk : p = C ((-1 : ℝ) ^ k) * ∏ j, (X - C (lam j)))
+    (hpk1 : q = C ((-1 : ℝ) ^ (k + 1)) * ∏ j, (X - C (mu j)))
+    (hint : ∀ j : Fin k, mu j.castSucc < lam j ∧ lam j < mu j.succ)
+    (hp_deg : p.natDegree = k) (hp_lc : p.leadingCoeff = (-1) ^ k)
+    (hq_deg : q.natDegree = k + 1) (hq_lc : q.leadingCoeff = (-1) ^ (k + 1)) (t : ℝ) :
+    Multiset.card (q.roots.filter (fun r => r < t)) =
+      Multiset.card (p.roots.filter (fun r => r < t)) +
+        (if (p.eval t * q.eval t < 0 ∨ (p.eval t = 0 ∧ q.eval t ≠ 0)) then 1 else 0) := by
+  have hproots : p.roots = Multiset.map lam Finset.univ.val := by
+    rw [hpk, roots_C_mul_prod _ (by simp)]
+  have hqroots : q.roots = Multiset.map mu Finset.univ.val := by
+    rw [hpk1, roots_C_mul_prod _ (by simp)]
+  have hp_ne : p ≠ 0 := by
+    rw [hpk]; exact mul_ne_zero (by simp) (Finset.prod_ne_zero_iff.mpr (fun j _ => X_sub_C_ne_zero _))
+  have hq_ne : q ≠ 0 := by
+    rw [hpk1]; exact mul_ne_zero (by simp) (Finset.prod_ne_zero_iff.mpr (fun j _ => X_sub_C_ne_zero _))
+  have hp_zero_iff : ∀ t, p.eval t = 0 ↔ ∃ j, lam j = t := by
+    intro t; rw [← IsRoot.def, ← mem_roots hp_ne, hproots, Multiset.mem_map]; simp
+  have hq_zero_iff : ∀ t, q.eval t = 0 ↔ ∃ i, mu i = t := by
+    intro t; rw [← IsRoot.def, ← mem_roots hq_ne, hqroots, Multiset.mem_map]; simp
+  have hpsplit : Multiset.card p.roots = p.natDegree := by
+    rw [hproots, Multiset.card_map, hp_deg]; simp
+  have hqsplit : Multiset.card q.roots = q.natDegree := by
+    rw [hqroots, Multiset.card_map, hq_deg]; simp
+  have I3 := card_filter_le_le_of_interlace lam mu hint t
+  have I4 := card_filter_le_le_succ_of_interlace lam mu hint t
+  rw [hproots, hqroots, card_filter_map_eq, card_filter_map_eq]
+  by_cases hp0 : p.eval t = 0
+  · obtain ⟨j₀, rfl⟩ := (hp_zero_iff t).mp hp0
+    have hq0 : q.eval (lam j₀) ≠ 0 := by
+      rw [Ne, hq_zero_iff]; rintro ⟨i, hi⟩; exact lam_ne_mu hmu hint j₀ i hi.symm
+    rw [if_pos (Or.inr ⟨hp0, hq0⟩)]
+    have e1 := card_filter_le_eq_succ_of_eq lam hlam.injective j₀
+    have e2 := card_filter_le_eq_of_ne mu (lam j₀) (fun i h => lam_ne_mu hmu hint j₀ i h.symm)
+    omega
+  · by_cases hq0 : q.eval t = 0
+    · obtain ⟨i₀, rfl⟩ := (hq_zero_iff t).mp hq0
+      rw [if_neg (by
+        rintro (h | ⟨h, _⟩)
+        · rw [hq0, mul_zero] at h; exact lt_irrefl _ h
+        · exact hp0 h)]
+      have e1 := card_filter_le_eq_succ_of_eq mu hmu.injective i₀
+      have e2 := card_filter_le_eq_of_ne lam (mu i₀) (fun j h => lam_ne_mu hmu hint j i₀ h)
+      omega
+    · have e1 := card_filter_le_eq_of_ne lam t (fun j h => hp0 ((hp_zero_iff t).mpr ⟨j, h⟩))
+      have e2 := card_filter_le_eq_of_ne mu t (fun i h => hq0 ((hq_zero_iff t).mpr ⟨i, h⟩))
+      have sp := eval_mul_neg_one_pow_card_lt_pos p k hpsplit hp_deg hp_lc t hp0
+      have sq := eval_mul_neg_one_pow_card_lt_pos q (k + 1) hqsplit hq_deg hq_lc t hq0
+      rw [hproots, card_filter_map_eq] at sp
+      rw [hqroots, card_filter_map_eq] at sq
+      set L := (Finset.univ.filter (fun j => lam j < t)).card with hL
+      set M := (Finset.univ.filter (fun i => mu i < t)).card with hM
+      have hsq : ((-1 : ℝ) ^ L) ^ 2 = 1 := by rw [← pow_mul, mul_comm, pow_mul]; simp
+      rcases (show M = L ∨ M = L + 1 by omega) with h | h
+      · rw [h] at sq
+        rw [if_neg]
+        · omega
+        · rintro (h' | ⟨h', _⟩)
+          · have hprod := mul_pos sp sq
+            have : p.eval t * (-1) ^ L * (q.eval t * (-1) ^ L)
+                = (p.eval t * q.eval t) * ((-1 : ℝ) ^ L) ^ 2 := by ring
+            rw [this, hsq] at hprod
+            linarith
+          · exact hp0 h'
+      · rw [h, pow_succ] at sq
+        rw [if_pos (Or.inl (by
+          have hprod := mul_pos sp sq
+          have : p.eval t * (-1) ^ L * (q.eval t * ((-1) ^ L * -1))
+              = -(p.eval t * q.eval t) * ((-1 : ℝ) ^ L) ^ 2 := by ring
+          rw [this, hsq] at hprod
+          linarith))]
+        omega
+
+/-- **S13** THE BRICK. -/
+theorem sturm_count_of_unreducedTridiagonal {n : ℕ} (H : RatHermitian n)
+    (htri : IsUnreducedTridiagonal H.entries) :
+    IsSturmCount H.entries H.isHermitian.eigenvalues := by
+  intro t
+  rw [countEigsBelow_eq_prefixChanges]
+  have main : ∀ k, (hk : k ≤ n) → prefixChanges (leadingMinorSeq (H.entries - t • 1)) k hk =
+      Multiset.card ((leadPoly H.entries k hk).roots.filter (fun r => r < (t : ℝ))) := by
+    intro k
+    induction k with
+    | zero =>
+      intro hk
+      rw [prefixChanges_zero, leadPoly_zero, roots_one]
+      simp
+    | succ k ih =>
+      intro hk
+      rw [prefixChanges_succ, ih (by omega)]
+      obtain ⟨lam, mu, hlam, hmu, hpk, hpk1, hint⟩ := interlace_all H.entries H.sym htri k hk
+      rw [sturm_step k _ _ lam mu hlam hmu hpk hpk1 hint (leadPoly_natDegree _ _ _)
+        (leadPoly_leadingCoeff _ _ _) (leadPoly_natDegree _ _ _) (leadPoly_leadingCoeff _ _ _) (t : ℝ)]
+      congr 1
+      apply if_congr _ rfl rfl
+      have e1 := leadingMinorSeq_eq_leadPoly_eval H.entries t ⟨k, by omega⟩
+      have e2 := leadingMinorSeq_eq_leadPoly_eval H.entries t ⟨k + 1, by omega⟩
+      rw [flagB_iff_cast, e1, e2]
+  rw [main n le_rfl]
+  have hroots : (leadPoly H.entries n le_rfl).roots =
+      Multiset.map H.isHermitian.eigenvalues Finset.univ.val := by
+    unfold leadPoly
+    rw [roots_C_mul _ (by simp), leadR_n]
+    exact roots_charpoly_real_of_isHermitian H.toRealMatrix H.isHermitian
+  rw [hroots, card_filter_map_eq]
+
+#print axioms sturm_count_of_unreducedTridiagonal
+
+/-! ## Closing the two open targets through the s904 reductions -/
+
+theorem bisectLimit_is_eigenvalue_closed {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
+    (htri : IsUnreducedTridiagonal H.entries) (i : Fin n) :
+    (H.computableEigenvalues hn i).toReal ∈ spectrum ℝ (H.toRealMatrix) :=
+  bisectLimit_is_eigenvalue_of_sturm H hn i (sturm_count_of_unreducedTridiagonal H htri)
+
+theorem bisectNth_converges_to_ith_closed {n : ℕ} (H : RatHermitian n)
+    (hn : 0 < n) (htri : IsUnreducedTridiagonal H.entries) (i : Fin n)
+    (eigenvalues_sorted : Fin n → ℝ)
+    (hsorted : Monotone eigenvalues_sorted)
+    (hspec : ∀ j, eigenvalues_sorted j ∈ spectrum ℝ (H.toRealMatrix))
+    (hcount : ∀ j, Finset.card
+      (Finset.univ.filter (fun k => eigenvalues_sorted k ≤
+          eigenvalues_sorted j)) = j.val + 1) :
+    (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i :=
+  bisectNth_converges_to_ith_of_sturm H hn i eigenvalues_sorted hsorted hspec hcount
+    (sturm_count_of_unreducedTridiagonal H htri)
+
+assert_no_sorry sturm_count_of_unreducedTridiagonal
+assert_pure_kernel sturm_count_of_unreducedTridiagonal
+assert_pure_kernel bisectLimit_is_eigenvalue_closed
+assert_pure_kernel bisectNth_converges_to_ith_closed
+#print axioms bisectNth_converges_to_ith_closed
+
+-- the hypothesis is satisfiable: the file's own witness
+example : IsUnreducedTridiagonal pathTridiag3 := pathTridiag3_isUnreducedTridiagonal
+
+end PhysProof

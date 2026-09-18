@@ -1,0 +1,66 @@
+import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
+open Polynomial
+namespace PhysProof
+
+/-- The `k × k` leading principal submatrix. -/
+def lead {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) : Matrix (Fin k) (Fin k) ℚ :=
+  A.submatrix (Fin.castLE hk) (Fin.castLE hk)
+
+/-- Its real image. -/
+noncomputable def leadR {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) :
+    Matrix (Fin k) (Fin k) ℝ :=
+  (lead A k hk).map ((↑) : ℚ → ℝ)
+
+/-- The signed leading-minor polynomial `p_k(x) = det(A_k - x·1) = (-1)^k charpoly(A_k)`. -/
+noncomputable def leadPoly {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) : ℝ[X] :=
+  C ((-1 : ℝ) ^ k) * (leadR A k hk).charpoly
+
+theorem submatrix_castLE_one {n k : ℕ} (hk : k ≤ n) :
+    (1 : Matrix (Fin n) (Fin n) ℚ).submatrix (Fin.castLE hk) (Fin.castLE hk) = 1 :=
+  Matrix.submatrix_one _ (Fin.castLE_injective hk)
+
+theorem leadR_n {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) :
+    leadR A n le_rfl = A.map ((↑) : ℚ → ℝ) := by
+  ext i j; rfl
+
+theorem leadPoly_natDegree {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) :
+    (leadPoly A k hk).natDegree = k := by
+  unfold leadPoly
+  rw [natDegree_C_mul (by simp), Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin]
+
+theorem leadPoly_leadingCoeff {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) :
+    (leadPoly A k hk).leadingCoeff = (-1) ^ k := by
+  unfold leadPoly
+  rw [leadingCoeff_mul, leadingCoeff_C, (Matrix.charpoly_monic _).leadingCoeff, mul_one]
+
+theorem leadPoly_ne_zero {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) :
+    leadPoly A k hk ≠ 0 := by
+  intro h
+  have := leadPoly_leadingCoeff A k hk
+  rw [h, leadingCoeff_zero] at this
+  have : ((-1 : ℝ) ^ k) ≠ 0 := by simp
+  exact this (by linarith)
+
+/-- **S1** the bridge: the `k`-th leading minor of `A - t·1` is `p_k(t)`. -/
+theorem leadingMinorSeq_eq_leadPoly_eval {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (t : ℚ)
+    (k : Fin (n + 1)) :
+    (leadingMinorSeq (A - t • 1) k : ℝ) = (leadPoly A k (by omega)).eval (t : ℝ) := by
+  unfold leadingMinorSeq leadPoly
+  rw [eval_mul, eval_C, Matrix.eval_charpoly]
+  split_ifs with h
+  · haveI : IsEmpty (Fin (k : ℕ)) := by rw [h]; infer_instance
+    rw [Matrix.det_isEmpty, h]; simp
+  · have h1 : ∀ (B : Matrix (Fin (k : ℕ)) (Fin (k : ℕ)) ℚ), ((B.det : ℚ) : ℝ) = (B.map ((↑) : ℚ → ℝ)).det := by
+      intro B
+      rw [show ((↑) : ℚ → ℝ) = ⇑(Rat.castHom ℝ) from rfl, ← RingHom.mapMatrix_apply, ← RingHom.map_det]
+    rw [h1]
+    have h2 : ((A - t • 1).submatrix (Fin.castLE (by omega)) (Fin.castLE (by omega))).map ((↑) : ℚ → ℝ)
+        = -(Matrix.scalar (Fin (k : ℕ)) (t : ℝ) - leadR A k (by omega)) := by
+      ext i j
+      simp only [Matrix.map_apply, Matrix.submatrix_apply, Matrix.sub_apply, Matrix.smul_apply,
+        Matrix.one_apply, Matrix.neg_apply, Matrix.scalar_apply, Matrix.diagonal_apply, leadR, lead,
+        smul_eq_mul, (Fin.castLE_injective _).eq_iff]
+      split_ifs <;> push_cast <;> ring
+    rw [h2, Matrix.det_neg, Fintype.card_fin]
+
+end PhysProof

@@ -1,0 +1,41 @@
+import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
+open Polynomial
+
+theorem roots_eq_map_of_injective (p : ℝ[X]) {m : ℕ} (f : Fin m → ℝ) (hf : Function.Injective f)
+    (hroots : ∀ j, p.eval (f j) = 0) (hdeg : p.natDegree = m) (hp : p ≠ 0) :
+    p.roots = Multiset.map f Finset.univ.val := by
+  symm
+  apply Multiset.eq_of_le_of_card_le
+  · rw [Multiset.le_iff_subset (Finset.univ.nodup.map hf)]
+    intro x hx
+    rw [Multiset.mem_map] at hx
+    obtain ⟨j, _, rfl⟩ := hx
+    rw [mem_roots hp]; exact hroots j
+  · rw [Multiset.card_map]
+    simp only [Finset.card_val, Finset.card_univ, Fintype.card_fin]
+    exact (card_roots' p).trans hdeg.le
+
+/-- **S7e** a degree-`m` polynomial with `m` distinct known roots factors over them. -/
+theorem eq_C_mul_prod_of_distinct_roots (p : ℝ[X]) {m : ℕ} (f : Fin m → ℝ)
+    (hf : Function.Injective f) (hroots : ∀ j, p.eval (f j) = 0) (hdeg : p.natDegree = m)
+    (hp : p ≠ 0) :
+    p = C p.leadingCoeff * ∏ j, (X - C (f j)) := by
+  have h := roots_eq_map_of_injective p f hf hroots hdeg hp
+  have hcard : Multiset.card p.roots = p.natDegree := by
+    rw [h, Multiset.card_map]; simp [hdeg]
+  conv_lhs => rw [← C_leadingCoeff_mul_prod_multiset_X_sub_C hcard]
+  rw [h, Multiset.map_map, Finset.prod_eq_multiset_prod]
+  rfl
+
+/-- root multiset of the factored form, and the count below `t` as a `Finset` count. -/
+theorem roots_C_mul_prod {m : ℕ} (c : ℝ) (hc : c ≠ 0) (f : Fin m → ℝ) :
+    (C c * ∏ j, (X - C (f j))).roots = Multiset.map f Finset.univ.val := by
+  rw [roots_C_mul _ hc, Polynomial.roots_prod]
+  · simp [Polynomial.roots_X_sub_C]
+  · simp [Finset.prod_ne_zero_iff, Polynomial.X_sub_C_ne_zero]
+
+theorem card_filter_map_eq {m : ℕ} (f : Fin m → ℝ) (t : ℝ) :
+    Multiset.card ((Multiset.map f Finset.univ.val).filter (fun r => r < t))
+      = (Finset.univ.filter (fun j => f j < t)).card := by
+  rw [Multiset.filter_map, Multiset.card_map, Finset.card_def, Finset.filter_val]
+  rfl

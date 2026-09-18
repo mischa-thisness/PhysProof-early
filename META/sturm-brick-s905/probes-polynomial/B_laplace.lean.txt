@@ -1,0 +1,132 @@
+import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
+open Polynomial
+
+/-- Laplace expansion along the last row when that row vanishes except in its last two entries. -/
+theorem det_last_row_two_entries {R : Type*} [CommRing R] {k : ℕ}
+    (M : Matrix (Fin (k + 2)) (Fin (k + 2)) R)
+    (h : ∀ j : Fin (k + 2), (j : ℕ) < k → M (Fin.last (k + 1)) j = 0) :
+    M.det = M (Fin.last (k + 1)) (Fin.last (k + 1)) * (M.submatrix Fin.castSucc Fin.castSucc).det
+      - M (Fin.last (k + 1)) ⟨k, by omega⟩ *
+        (M.submatrix Fin.castSucc (Fin.succAbove ⟨k, by omega⟩)).det := by
+  rw [Matrix.det_succ_row M (Fin.last (k + 1))]
+  rw [Fintype.sum_eq_add (Fin.last (k + 1)) ⟨k, by omega⟩ (by simp [Fin.ext_iff]) ?_]
+  · rw [Fin.succAbove_last]
+    have h1 : ((Fin.last (k + 1) : ℕ) + (Fin.last (k + 1) : ℕ)) = 2 * (k + 1) := by
+      simp only [Fin.val_last]; ring
+    have h2 : ((Fin.last (k + 1) : ℕ) + ((⟨k, by omega⟩ : Fin (k + 2)) : ℕ)) = 2 * k + 1 := by
+      simp only [Fin.val_last]; ring
+    rw [h1, h2, pow_mul, neg_one_sq, one_pow, pow_succ, pow_mul, neg_one_sq, one_pow]
+    ring
+  · intro j hj
+    obtain ⟨hj1, hj2⟩ := hj
+    rw [Ne, Fin.ext_iff, Fin.val_last] at hj1
+    rw [Ne, Fin.ext_iff] at hj2
+    have hjk : (j : ℕ) < k := by have := j.isLt; simp at hj2; omega
+    rw [h j hjk]; ring
+
+/-- Laplace expansion along the last column when it vanishes except in its last entry. -/
+theorem det_last_col_single_entry {R : Type*} [CommRing R] {k : ℕ}
+    (N : Matrix (Fin (k + 1)) (Fin (k + 1)) R)
+    (h : ∀ i : Fin (k + 1), i ≠ Fin.last k → N i (Fin.last k) = 0) :
+    N.det = N (Fin.last k) (Fin.last k) * (N.submatrix Fin.castSucc Fin.castSucc).det := by
+  rw [Matrix.det_succ_column N (Fin.last k)]
+  rw [Fintype.sum_eq_single (Fin.last k) (fun i hi => by rw [h i hi]; ring)]
+  rw [Fin.succAbove_last]
+  have h1 : ((Fin.last k : ℕ) + (Fin.last k : ℕ)) = 2 * k := by simp only [Fin.val_last]; ring
+  rw [h1, pow_mul, neg_one_sq, one_pow, one_mul]
+
+theorem charmatrix_submatrix {R : Type*} [CommRing R] {m n : Type*} [DecidableEq m] [Fintype m]
+    [DecidableEq n] [Fintype n] (M : Matrix n n R) (e : m → n) (he : Function.Injective e) :
+    (Matrix.charmatrix M).submatrix e e = Matrix.charmatrix (M.submatrix e e) := by
+  ext i j
+  simp only [Matrix.submatrix_apply, Matrix.charmatrix_apply, Matrix.diagonal_apply]
+  by_cases hij : i = j
+  · subst hij; simp
+  · rw [if_neg hij, if_neg (fun h => hij (he h))]
+
+namespace PhysProof
+
+def lead {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) : Matrix (Fin k) (Fin k) ℚ :=
+  A.submatrix (Fin.castLE hk) (Fin.castLE hk)
+
+noncomputable def leadR {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) :
+    Matrix (Fin k) (Fin k) ℝ :=
+  (lead A k hk).map ((↑) : ℚ → ℝ)
+
+theorem leadR_castSucc {n k : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (hk : k + 1 ≤ n) :
+    (leadR A (k + 1) hk).submatrix Fin.castSucc Fin.castSucc = leadR A k (by omega) := by
+  ext i j; rfl
+
+theorem leadR_castSucc_castSucc {n k : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (hk : k + 2 ≤ n) :
+    (leadR A (k + 2) hk).submatrix (Fin.castSucc ∘ Fin.castSucc) (Fin.castSucc ∘ Fin.castSucc)
+      = leadR A k (by omega) := by
+  ext i j; rfl
+
+theorem succAbove_k_castSucc {k : ℕ} (j : Fin k) :
+    Fin.succAbove (⟨k, by omega⟩ : Fin (k + 2)) j.castSucc = j.castSucc.castSucc := by
+  rw [Fin.succAbove_of_castSucc_lt]
+  rw [Fin.lt_iff_val_lt_val]; simp
+
+theorem succAbove_k_last {k : ℕ} :
+    Fin.succAbove (⟨k, by omega⟩ : Fin (k + 2)) (Fin.last k) = Fin.last (k + 1) := by
+  rw [Fin.succAbove_of_le_castSucc]
+  · rfl
+  · rw [Fin.le_iff_val_le_val]; simp
+
+/-- **S3** the three-term recurrence for the monic leading charpolys. -/
+theorem leadR_charpoly_rec {n k : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (hA : ∀ i j, A i j = A j i)
+    (htri : IsUnreducedTridiagonal A) (hk : k + 2 ≤ n) :
+    (leadR A (k + 2) hk).charpoly =
+      (X - C ((A ⟨k + 1, by omega⟩ ⟨k + 1, by omega⟩ : ℚ) : ℝ)) * (leadR A (k + 1) (by omega)).charpoly
+        - C ((A ⟨k, by omega⟩ ⟨k + 1, by omega⟩ : ℚ) : ℝ) ^ 2 * (leadR A k (by omega)).charpoly := by
+  unfold Matrix.charpoly
+  set M := leadR A (k + 2) hk with hM
+  have hrow : ∀ j : Fin (k + 2), (j : ℕ) < k → Matrix.charmatrix M (Fin.last (k + 1)) j = 0 := by
+    intro j hj
+    rw [Matrix.charmatrix_apply_ne _ _ _ (by rw [Ne, Fin.ext_iff, Fin.val_last]; omega)]
+    have : M (Fin.last (k + 1)) j = 0 := by
+      show ((A (Fin.castLE hk (Fin.last (k + 1))) (Fin.castLE hk j) : ℚ) : ℝ) = 0
+      rw [htri.1 _ _ (Or.inr (by simp only [Fin.coe_castLE, Fin.val_last]; omega))]
+      simp
+    rw [this, map_zero, neg_zero]
+  rw [det_last_row_two_entries _ hrow]
+  rw [charmatrix_submatrix _ _ (Fin.castSucc_injective _), leadR_castSucc]
+  set N := (Matrix.charmatrix M).submatrix Fin.castSucc (Fin.succAbove ⟨k, by omega⟩) with hN
+  have hcol : ∀ i : Fin (k + 1), i ≠ Fin.last k → N i (Fin.last k) = 0 := by
+    intro i hi
+    rw [hN, Matrix.submatrix_apply, succAbove_k_last]
+    rw [Matrix.charmatrix_apply_ne _ _ _ (by
+      rw [Ne, Fin.ext_iff, Fin.val_last, Fin.coe_castSucc]; have := i.isLt; omega)]
+    have : M i.castSucc (Fin.last (k + 1)) = 0 := by
+      show ((A (Fin.castLE hk i.castSucc) (Fin.castLE hk (Fin.last (k + 1))) : ℚ) : ℝ) = 0
+      rw [htri.1 _ _ (Or.inl (by
+        simp only [Fin.coe_castLE, Fin.val_last, Fin.coe_castSucc]
+        rw [Ne, Fin.ext_iff, Fin.val_last] at hi; have := i.isLt; omega))]
+      simp
+    rw [this, map_zero, neg_zero]
+  rw [det_last_col_single_entry _ hcol]
+  have hNsub : N.submatrix Fin.castSucc Fin.castSucc = Matrix.charmatrix (leadR A k (by omega)) := by
+    rw [hN, Matrix.submatrix_submatrix]
+    have hc : (Fin.succAbove (⟨k, by omega⟩ : Fin (k + 2))) ∘ Fin.castSucc
+        = (Fin.castSucc ∘ Fin.castSucc : Fin k → Fin (k + 2)) := by
+      funext j; exact succAbove_k_castSucc j
+    rw [hc, charmatrix_submatrix _ _ (by
+      intro a b hab
+      exact Fin.castSucc_injective _ (Fin.castSucc_injective _ hab)), leadR_castSucc_castSucc]
+  rw [hNsub]
+  have hMll : Matrix.charmatrix M (Fin.last (k + 1)) (Fin.last (k + 1))
+      = X - C ((A ⟨k + 1, by omega⟩ ⟨k + 1, by omega⟩ : ℚ) : ℝ) := by
+    rw [Matrix.charmatrix_apply_eq]; rfl
+  have hMlk : Matrix.charmatrix M (Fin.last (k + 1)) ⟨k, by omega⟩
+      = -C ((A ⟨k, by omega⟩ ⟨k + 1, by omega⟩ : ℚ) : ℝ) := by
+    rw [Matrix.charmatrix_apply_ne _ _ _ (by rw [Ne, Fin.ext_iff, Fin.val_last]; simp)]
+    show -C ((A (Fin.castLE hk (Fin.last (k + 1))) (Fin.castLE hk ⟨k, by omega⟩) : ℚ) : ℝ) = _
+    rw [hA]; rfl
+  have hNll : N (Fin.last k) (Fin.last k) = -C ((A ⟨k, by omega⟩ ⟨k + 1, by omega⟩ : ℚ) : ℝ) := by
+    rw [hN, Matrix.submatrix_apply, succAbove_k_last]
+    rw [Matrix.charmatrix_apply_ne _ _ _ (by rw [Ne, Fin.ext_iff, Fin.val_last]; simp)]
+    rfl
+  rw [hMll, hMlk, hNll]
+  ring
+
+end PhysProof

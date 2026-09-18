@@ -1,0 +1,59 @@
+import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
+open Polynomial
+
+theorem exists_root_Ioo (p : ℝ[X]) {a b : ℝ} (hab : a < b) (h : p.eval a * p.eval b < 0) :
+    ∃ x ∈ Set.Ioo a b, p.eval x = 0 := by
+  have ha0 : p.eval a ≠ 0 := fun h0 => by rw [h0, zero_mul] at h; exact lt_irrefl _ h
+  rcases lt_or_gt_of_ne ha0 with ha | ha
+  · have hb : 0 < p.eval b := by
+      by_contra hb; push_neg at hb; nlinarith
+    obtain ⟨x, hx, hx0⟩ := intermediate_value_Ioo hab.le p.continuousOn
+      (show (0 : ℝ) ∈ Set.Ioo (p.eval a) (p.eval b) from ⟨ha, hb⟩)
+    exact ⟨x, hx, hx0⟩
+  · have hb : p.eval b < 0 := by
+      by_contra hb; push_neg at hb; nlinarith
+    obtain ⟨x, hx, hx0⟩ := intermediate_value_Ioo' hab.le p.continuousOn
+      (show (0 : ℝ) ∈ Set.Ioo (p.eval b) (p.eval a) from ⟨hb, ha⟩)
+    exact ⟨x, hx, hx0⟩
+
+-- (copy of S6 from C_sign so this probe is self-contained; hypotheses only)
+theorem eval_sign_of_roots_card' (p : ℝ[X]) (hp : Multiset.card p.roots = p.natDegree) (t : ℝ)
+    (ht : p.eval t ≠ 0) :
+    0 < p.leadingCoeff * p.eval t * (-1) ^ (Multiset.card (p.roots.filter (fun r => t < r))) := by
+  sorry
+
+/-- endpoint, lower: if the sign at `c` disagrees with the sign at `-∞`, a root lies below `c`. -/
+theorem exists_root_lt_of_sign (p : ℝ[X]) (hp : Multiset.card p.roots = p.natDegree) (c : ℝ)
+    (hc : p.leadingCoeff * p.eval c * (-1) ^ p.natDegree < 0) :
+    ∃ x < c, p.eval x = 0 := by
+  by_contra hcon
+  push_neg at hcon
+  have hc0 : p.eval c ≠ 0 := by
+    intro h0; rw [h0] at hc; simp at hc
+  have hall : p.roots.filter (fun r => c < r) = p.roots := by
+    rw [Multiset.filter_eq_self]
+    intro r hr
+    rcases lt_trichotomy c r with h | h | h
+    · exact h
+    · exfalso; subst h; exact hc0 (mem_roots'.mp hr).2
+    · exfalso; exact hcon r h (mem_roots'.mp hr).2
+  have := eval_sign_of_roots_card' p hp c hc0
+  rw [hall, hp] at this
+  linarith
+
+/-- endpoint, upper. -/
+theorem exists_root_gt_of_sign (p : ℝ[X]) (hp : Multiset.card p.roots = p.natDegree) (c : ℝ)
+    (hc : p.leadingCoeff * p.eval c < 0) :
+    ∃ x, c < x ∧ p.eval x = 0 := by
+  by_contra hcon
+  push_neg at hcon
+  have hc0 : p.eval c ≠ 0 := by
+    intro h0; rw [h0] at hc; simp at hc
+  have hnone : p.roots.filter (fun r => c < r) = 0 := by
+    rw [Multiset.filter_eq_nil]
+    intro r hr h
+    exact hcon r h (mem_roots'.mp hr).2
+  have := eval_sign_of_roots_card' p hp c hc0
+  rw [hnone] at this
+  simp at this
+  linarith

@@ -1,0 +1,31 @@
+import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
+
+/-- **S7d** the "uniform existence" packaging: one root per slot gives a strictly monotone
+enumeration that interlaces `mu`, with no `Fin.cons`/`Fin.snoc` surgery. -/
+theorem strictMono_of_uniform {k : ℕ} (mu : Fin (k + 1) → ℝ)
+    (ex : ∀ i : Fin (k + 2), ∃ x : ℝ, (∀ i' : Fin (k + 1), i'.succ ≤ i → mu i' < x) ∧
+                                     (∀ i' : Fin (k + 1), i ≤ i'.castSucc → x < mu i')) :
+    ∃ nu : Fin (k + 2) → ℝ, StrictMono nu ∧
+      (∀ i : Fin (k + 1), nu i.castSucc < mu i ∧ mu i < nu i.succ) ∧
+      ∀ i, (∀ i' : Fin (k + 1), i'.succ ≤ i → mu i' < nu i) ∧
+           (∀ i' : Fin (k + 1), i ≤ i'.castSucc → nu i < mu i') := by
+  choose nu hnu using ex
+  refine ⟨nu, ?_, ?_, hnu⟩
+  · intro i i' hii'
+    have hii'' : (i : ℕ) < (i' : ℕ) := Fin.lt_iff_val_lt_val.mp hii'
+    have hi : (i : ℕ) < k + 1 := by have := i'.isLt; omega
+    have h1 := (hnu i).2 ⟨i, hi⟩ (by rw [Fin.le_iff_val_le_val]; simp)
+    have h2 := (hnu i').1 ⟨i, hi⟩ (by rw [Fin.le_iff_val_le_val]; simp; omega)
+    exact h1.trans h2
+  · intro m
+    exact ⟨(hnu m.castSucc).2 m le_rfl, (hnu m.succ).1 m le_rfl⟩
+
+/-- the three slot cases: `i = 0`, interior, `i = last`. -/
+theorem slot_cases {k : ℕ} (i : Fin (k + 2)) :
+    i = 0 ∨ (∃ m : Fin k, i = m.succ.castSucc) ∨ i = Fin.last (k + 1) := by
+  rcases Fin.eq_zero_or_eq_succ i with h | ⟨j, rfl⟩
+  · left; exact h
+  · right
+    rcases Fin.eq_castSucc_or_eq_last j with ⟨m, rfl⟩ | rfl
+    · left; exact ⟨m, rfl⟩
+    · right; rfl

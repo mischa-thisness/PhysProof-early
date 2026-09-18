@@ -1,0 +1,185 @@
+@Matrix.det_succ_row : ∀ {R : Type u_1} [inst : CommRing R] {n : ℕ} (A : Matrix (Fin n.succ) (Fin n.succ) R)
+  (i : Fin n.succ), A.det = ∑ j, (-1) ^ (↑i + ↑j) * A i j * (A.submatrix i.succAbove j.succAbove).det
+@Matrix.det_succ_column : ∀ {R : Type u_1} [inst : CommRing R] {n : ℕ} (A : Matrix (Fin n.succ) (Fin n.succ) R)
+  (j : Fin n.succ), A.det = ∑ i, (-1) ^ (↑i + ↑j) * A i j * (A.submatrix i.succAbove j.succAbove).det
+@Matrix.det_neg : ∀ {n : Type u_2} [inst : DecidableEq n] [inst_1 : Fintype n] {R : Type u_1} [inst_2 : CommRing R]
+  (A : Matrix n n R), (-A).det = (-1) ^ Fintype.card n * A.det
+@Matrix.det_fin_zero : ∀ {R : Type u_1} [inst : CommRing R] {A : Matrix (Fin 0) (Fin 0) R}, A.det = 1
+@Matrix.det_isEmpty : ∀ {n : Type u_2} [inst : DecidableEq n] [inst_1 : Fintype n] {R : Type u_1} [inst_2 : CommRing R]
+  [IsEmpty n] {A : Matrix n n R}, A.det = 1
+@Matrix.det_fin_one : ∀ {R : Type u_1} [inst : CommRing R] (A : Matrix (Fin 1) (Fin 1) R), A.det = A 0 0
+@Matrix.det_unique : ∀ {R : Type u_1} [inst : CommRing R] {n : Type u_2} [inst_1 : Unique n] [inst_2 : DecidableEq n]
+  [inst_3 : Fintype n] (A : Matrix n n R), A.det = A default default
+@Matrix.eval_charpoly : ∀ {R : Type u_1} [inst : CommRing R] {m : Type u_2} [inst_1 : DecidableEq m]
+  [inst_2 : Fintype m] (M : Matrix m m R) (t : R), eval t M.charpoly = ((Matrix.scalar m) t - M).det
+@Matrix.charpoly_natDegree_eq_dim : ∀ {R : Type u_1} [inst : CommRing R] {n : Type u_2} [inst_1 : DecidableEq n]
+  [inst_2 : Fintype n] [Nontrivial R] (M : Matrix n n R), M.charpoly.natDegree = Fintype.card n
+@Matrix.charpoly_monic : ∀ {R : Type u_1} [inst : CommRing R] {n : Type u_2} [inst_1 : DecidableEq n]
+  [inst_2 : Fintype n] (M : Matrix n n R), M.charpoly.Monic
+@Matrix.charpoly_map : ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] [inst_1 : CommRing S] {n : Type u_3}
+  [inst_2 : DecidableEq n] [inst_3 : Fintype n] (M : Matrix n n R) (f : R →+* S), (M.map ⇑f).charpoly = map f M.charpoly
+@Matrix.charpoly_diagonal : ∀ {R : Type u_1} [inst : CommRing R] {n : Type u_2} [inst_1 : DecidableEq n]
+  [inst_2 : Fintype n] (d : n → R), (Matrix.diagonal d).charpoly = ∏ i, (X - C (d i))
+@Matrix.charmatrix_apply : ∀ {R : Type u_1} [inst : CommRing R] {n : Type u_2} [inst_1 : DecidableEq n]
+  [inst_2 : Fintype n] (M : Matrix n n R) (i j : n), M.charmatrix i j = Matrix.diagonal (fun x => X) i j - C (M i j)
+@Matrix.charmatrix_apply_eq : ∀ {R : Type u_1} [inst : CommRing R] {n : Type u_2} [inst_1 : DecidableEq n]
+  [inst_2 : Fintype n] (M : Matrix n n R) (i : n), M.charmatrix i i = X - C (M i i)
+@Matrix.charmatrix_apply_ne : ∀ {R : Type u_1} [inst : CommRing R] {n : Type u_2} [inst_1 : DecidableEq n]
+  [inst_2 : Fintype n] (M : Matrix n n R) (i j : n), i ≠ j → M.charmatrix i j = -C (M i j)
+/tmp/claude-1000/-home-mischa-projects-PhysProof/7b323a31-12ca-42a2-a9e1-55b5826d099a/scratchpad/sturm-design/polynomial/names.lean:22:8: error(lean.unknownIdentifier): Unknown constant `Matrix.charpoly_fin_one`
+@Matrix.IsHermitian.charpoly_eq : ∀ {𝕜 : Type u_1} [inst : RCLike 𝕜] {n : Type u_2} [inst_1 : Fintype n]
+  {A : Matrix n n 𝕜} [inst_2 : DecidableEq n] (hA : A.IsHermitian), A.charpoly = ∏ i, (X - C ↑(hA.eigenvalues i))
+@Matrix.IsHermitian.roots_charpoly_eq_eigenvalues : ∀ {𝕜 : Type u_1} [inst : RCLike 𝕜] {n : Type u_2}
+  [inst_1 : Fintype n] {A : Matrix n n 𝕜} [inst_2 : DecidableEq n] (hA : A.IsHermitian),
+  A.charpoly.roots = Multiset.map (RCLike.ofReal ∘ hA.eigenvalues) Finset.univ.val
+@Matrix.IsHermitian.splits_charpoly : ∀ {𝕜 : Type u_1} [inst : RCLike 𝕜] {n : Type u_2} [inst_1 : Fintype n]
+  {A : Matrix n n 𝕜} [inst_2 : DecidableEq n], A.IsHermitian → A.charpoly.Splits
+@Matrix.mem_spectrum_iff_isRoot_charpoly : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] {K : Type u_2}
+  [inst_2 : Field K] {A : Matrix n n K} {r : K}, r ∈ spectrum K A ↔ A.charpoly.IsRoot r
+@Matrix.submatrix_one_embedding : ∀ {l : Type u_2} {m : Type u_3} {α : Type u_1} [inst : Zero α] [inst_1 : One α]
+  [inst_2 : DecidableEq m] [inst_3 : DecidableEq l] (e : l ↪ m), Matrix.submatrix 1 ⇑e ⇑e = 1
+@Matrix.submatrix_one : ∀ {l : Type u_2} {m : Type u_3} {α : Type u_1} [inst : Zero α] [inst_1 : One α]
+  [inst_2 : DecidableEq m] [inst_3 : DecidableEq l] (e : l → m), Function.Injective e → Matrix.submatrix 1 e e = 1
+@Matrix.submatrix_sub : ∀ {l : Type u_2} {m : Type u_3} {n : Type u_4} {o : Type u_5} {α : Type u_1} [inst : Sub α]
+  (A B : Matrix m n α), (A - B).submatrix = A.submatrix - B.submatrix
+@Matrix.submatrix_smul : ∀ {l : Type u_2} {m : Type u_3} {n : Type u_4} {o : Type u_5} {α : Type u_1} {R : Type u_6}
+  [inst : SMul R α] (r : R) (A : Matrix m n α), (r • A).submatrix = r • A.submatrix
+@Matrix.submatrix_submatrix : ∀ {l : Type u_2} {m : Type u_3} {n : Type u_4} {o : Type u_5} {α : Type u_1}
+  {l₂ : Type u_6} {o₂ : Type u_7} (A : Matrix m n α) (r₁ : l → m) (c₁ : o → n) (r₂ : l₂ → l) (c₂ : o₂ → o),
+  (A.submatrix r₁ c₁).submatrix r₂ c₂ = A.submatrix (r₁ ∘ r₂) (c₁ ∘ c₂)
+@Matrix.submatrix_map : ∀ {l : Type u_3} {m : Type u_4} {n : Type u_5} {o : Type u_6} {α : Type u_1} {β : Type u_2}
+  (f : α → β) (e₁ : l → m) (e₂ : o → n) (A : Matrix m n α), (A.map f).submatrix e₁ e₂ = (A.submatrix e₁ e₂).map f
+@Matrix.scalar_apply : ∀ {n : Type u_1} {α : Type u_2} [inst : Semiring α] [inst_1 : DecidableEq n] [inst_2 : Fintype n]
+  (a : α), (Matrix.scalar n) a = Matrix.diagonal fun x => a
+@Matrix.smul_one_eq_diagonal : ∀ {m : Type u_2} {α : Type u_1} [inst : NonAssocSemiring α] [inst_1 : DecidableEq m]
+  (a : α), a • 1 = Matrix.diagonal fun x => a
+@Fin.castLE_refl : ∀ {n : ℕ} (h : n ≤ n) (i : Fin n), Fin.castLE h i = i
+@Fin.castLE_injective : ∀ {n m : ℕ} (hmn : m ≤ n), Function.Injective (Fin.castLE hmn)
+@Fin.succAbove_last : ∀ {n : ℕ}, (Fin.last n).succAbove = Fin.castSucc
+@Fin.succAbove_castSucc_self : ∀ {n : ℕ} (j : Fin n), j.castSucc.succAbove j = j.succ
+Fin.castSucc_injective : ∀ (n : ℕ), Function.Injective Fin.castSucc
+@Fin.card_Ici : ∀ {n : ℕ} (a : Fin n), (Finset.Ici a).card = n - ↑a
+@Fin.card_Iio : ∀ {n : ℕ} (b : Fin n), (Finset.Iio b).card = ↑b
+@Fin.succAbove_of_castSucc_lt : ∀ {n : ℕ} (p : Fin (n + 1)) (i : Fin n), i.castSucc < p → p.succAbove i = i.castSucc
+@Fin.succAbove_of_le_castSucc : ∀ {n : ℕ} (p : Fin (n + 1)) (i : Fin n), p ≤ i.castSucc → p.succAbove i = i.succ
+@C_leadingCoeff_mul_prod_multiset_X_sub_C : ∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] {p : R[X]},
+  p.roots.card = p.natDegree → C p.leadingCoeff * (Multiset.map (fun a => X - C a) p.roots).prod = p
+@roots_prod_X_sub_C : ∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] (s : Finset R),
+  (∏ a ∈ s, (X - C a)).roots = s.val
+@roots_prod : ∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] {ι : Type u_2} (f : ι → R[X]) (s : Finset ι),
+  s.prod f ≠ 0 → (s.prod f).roots = s.val.bind fun i => (f i).roots
+@roots_multiset_prod_X_sub_C : ∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] (s : Multiset R),
+  (Multiset.map (fun a => X - C a) s).prod.roots = s
+@card_roots' : ∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R] (p : R[X]), p.roots.card ≤ p.natDegree
+@roots_C_mul : ∀ {R : Type u_1} {a : R} [inst : CommRing R] [inst_1 : IsDomain R] (p : R[X]),
+  a ≠ 0 → (C a * p).roots = p.roots
+@roots_one : ∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R], roots 1 = ∅
+@map_injective : ∀ {R : Type u_1} {S : Type u_2} [inst : Semiring R] [inst_1 : Semiring S] (f : R →+* S),
+  Function.Injective ⇑f → Function.Injective (map f)
+@eval_multiset_prod : ∀ {R : Type u_1} [inst : CommSemiring R] (s : Multiset R[X]) (x : R),
+  eval x s.prod = (Multiset.map (eval x) s).prod
+@eval_prod : ∀ {R : Type u_1} [inst : CommSemiring R] {ι : Type u_2} (s : Finset ι) (p : ι → R[X]) (x : R),
+  eval x (∏ j ∈ s, p j) = ∏ j ∈ s, eval x (p j)
+@natDegree_map_eq_of_injective : ∀ {R : Type u_1} {S : Type u_2} [inst : Semiring R] [inst_1 : Semiring S]
+  {f : R →+* S}, Function.Injective ⇑f → ∀ (p : R[X]), (map f p).natDegree = p.natDegree
+@leadingCoeff_map_of_injective : ∀ {R : Type u_1} {S : Type u_2} [inst : Semiring R] [inst_1 : Semiring S]
+  {f : R →+* S}, Function.Injective ⇑f → ∀ (p : R[X]), (map f p).leadingCoeff = f p.leadingCoeff
+@mem_roots : ∀ {R : Type u_1} {a : R} [inst : CommRing R] [inst_1 : IsDomain R] {p : R[X]},
+  p ≠ 0 → (a ∈ p.roots ↔ p.IsRoot a)
+@mem_roots' : ∀ {R : Type u_1} {a : R} [inst : CommRing R] [inst_1 : IsDomain R] {p : R[X]},
+  a ∈ p.roots ↔ p ≠ 0 ∧ p.IsRoot a
+/tmp/claude-1000/-home-mischa-projects-PhysProof/7b323a31-12ca-42a2-a9e1-55b5826d099a/scratchpad/sturm-design/polynomial/names.lean:62:8: error(lean.unknownIdentifier): Unknown constant `Polynomial.leadingCoeff_C_mul_X_sub_C`
+@natDegree_C_mul : ∀ {R : Type u_1} [inst : Semiring R] {p : R[X]} {a : R} [NoZeroDivisors R],
+  a ≠ 0 → (C a * p).natDegree = p.natDegree
+@leadingCoeff_mul : ∀ {R : Type u_1} [inst : Semiring R] [NoZeroDivisors R] (p q : R[X]),
+  (p * q).leadingCoeff = p.leadingCoeff * q.leadingCoeff
+@leadingCoeff_C : ∀ {R : Type u_1} [inst : Semiring R] (a : R), (C a).leadingCoeff = a
+@degree_C_mul : ∀ {R : Type u_1} [inst : Semiring R] {p : R[X]} {a : R} [NoZeroDivisors R],
+  a ≠ 0 → (C a * p).degree = p.degree
+@leadingCoeff_comp : ∀ {R : Type u_1} [inst : Semiring R] {p q : R[X]} [NoZeroDivisors R],
+  q.natDegree ≠ 0 → (p.comp q).leadingCoeff = p.leadingCoeff * q.leadingCoeff ^ p.natDegree
+@natDegree_comp : ∀ {R : Type u_1} [inst : Semiring R] {p q : R[X]} [NoZeroDivisors R],
+  (p.comp q).natDegree = p.natDegree * q.natDegree
+@eval_comp : ∀ {R : Type u_1} [inst : CommSemiring R] {p q : R[X]} {x : R}, eval x (p.comp q) = eval (eval x q) p
+@Polynomial.continuous : ∀ {R : Type u_1} [inst : Semiring R] [inst_1 : TopologicalSpace R] [IsTopologicalSemiring R]
+  (p : R[X]), Continuous fun x => eval x p
+@Polynomial.continuousOn : ∀ {R : Type u_1} [inst : Semiring R] [inst_1 : TopologicalSpace R] [IsTopologicalSemiring R]
+  (p : R[X]) {s : Set R}, ContinuousOn (fun x => eval x p) s
+@tendsto_atTop_of_leadingCoeff_nonneg : ∀ {𝕜 : Type u_1} [inst : NormedField 𝕜] [inst_1 : LinearOrder 𝕜]
+  [IsStrictOrderedRing 𝕜] (P : 𝕜[X]) [OrderTopology 𝕜],
+  0 < P.degree → 0 ≤ P.leadingCoeff → Filter.Tendsto (fun x => eval x P) Filter.atTop Filter.atTop
+@tendsto_atBot_of_leadingCoeff_nonpos : ∀ {𝕜 : Type u_1} [inst : NormedField 𝕜] [inst_1 : LinearOrder 𝕜]
+  [IsStrictOrderedRing 𝕜] (P : 𝕜[X]) [OrderTopology 𝕜],
+  0 < P.degree → P.leadingCoeff ≤ 0 → Filter.Tendsto (fun x => eval x P) Filter.atTop Filter.atBot
+@isEquivalent_atBot_lead : ∀ {𝕜 : Type u_1} [inst : NormedField 𝕜] [inst_1 : LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  (P : 𝕜[X]) [OrderTopology 𝕜],
+  Asymptotics.IsEquivalent Filter.atBot (fun x => eval x P) fun x => P.leadingCoeff * x ^ P.natDegree
+@intermediate_value_Ioo : ∀ {α : Type u_1} [inst : ConditionallyCompleteLinearOrder α] [inst_1 : TopologicalSpace α]
+  [OrderTopology α] [DenselyOrdered α] {δ : Type u_2} [inst_4 : LinearOrder δ] [inst_5 : TopologicalSpace δ]
+  [OrderClosedTopology δ] {a b : α},
+  a ≤ b → ∀ {f : α → δ}, ContinuousOn f (Set.Icc a b) → Set.Ioo (f a) (f b) ⊆ f '' Set.Ioo a b
+@intermediate_value_Ioo' : ∀ {α : Type u_1} [inst : ConditionallyCompleteLinearOrder α] [inst_1 : TopologicalSpace α]
+  [OrderTopology α] [DenselyOrdered α] {δ : Type u_2} [inst_4 : LinearOrder δ] [inst_5 : TopologicalSpace δ]
+  [OrderClosedTopology δ] {a b : α},
+  a ≤ b → ∀ {f : α → δ}, ContinuousOn f (Set.Icc a b) → Set.Ioo (f b) (f a) ⊆ f '' Set.Ioo a b
+@Filter.Tendsto.eventually_gt_atTop : ∀ {α : Type u_1} {β : Type u_2} [inst : Preorder β] [NoTopOrder β] {f : α → β}
+  {l : Filter α}, Filter.Tendsto f l Filter.atTop → ∀ (c : β), ∀ᶠ (x : α) in l, c < f x
+@Filter.eventually_atTop : ∀ {α : Type u_1} [inst : Preorder α] [IsDirectedOrder α] {p : α → Prop} [Nonempty α],
+  (∀ᶠ (x : α) in Filter.atTop, p x) ↔ ∃ a, ∀ b ≥ a, p b
+@List.finRange_succ_last : ∀ {n : ℕ}, List.finRange (n + 1) = List.map Fin.castSucc (List.finRange n) ++ [Fin.last n]
+@List.countP_append : ∀ {α : Type u_1} {p : α → Bool} {l₁ l₂ : List α},
+  List.countP p (l₁ ++ l₂) = List.countP p l₁ + List.countP p l₂
+@List.countP_map : ∀ {α : Type u_2} {β : Type u_1} {p : β → Bool} {f : α → β} {l : List α},
+  List.countP p (List.map f l) = List.countP (p ∘ f) l
+@List.countP_singleton : ∀ {α : Type u_1} {p : α → Bool} {a : α}, List.countP p [a] = if p a = true then 1 else 0
+@List.countP_congr : ∀ {α : Type u_1} {p q : α → Bool} {l : List α},
+  (∀ x ∈ l, p x = true ↔ q x = true) → List.countP p l = List.countP q l
+@Multiset.filter_map : ∀ {α : Type u_2} {β : Type u_1} (p : α → Prop) [inst : DecidablePred p] (f : β → α)
+  (s : Multiset β), Multiset.filter p (Multiset.map f s) = Multiset.map f (Multiset.filter (p ∘ f) s)
+@Multiset.le_iff_subset : ∀ {α : Type u_1} {s t : Multiset α}, s.Nodup → (s ≤ t ↔ s ⊆ t)
+@Multiset.eq_of_le_of_card_le : ∀ {α : Type u_1} {s t : Multiset α}, s ≤ t → t.card ≤ s.card → s = t
+/tmp/claude-1000/-home-mischa-projects-PhysProof/7b323a31-12ca-42a2-a9e1-55b5826d099a/scratchpad/sturm-design/polynomial/names.lean:89:8: error(lean.unknownIdentifier): Unknown constant `Multiset.nodup_map`
+@Multiset.filter_add_not : ∀ {α : Type u_1} (p : α → Prop) [inst : DecidablePred p] (s : Multiset α),
+  Multiset.filter p s + Multiset.filter (fun a => ¬p a) s = s
+@Multiset.induction_on : ∀ {α : Type u_1} {p : Multiset α → Prop} (s : Multiset α),
+  p 0 → (∀ (a : α) (s : Multiset α), p s → p (a ::ₘ s)) → p s
+@Multiset.filter_cons : ∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p] {a : α} (s : Multiset α),
+  Multiset.filter p (a ::ₘ s) = (if p a then {a} else 0) + Multiset.filter p s
+/tmp/claude-1000/-home-mischa-projects-PhysProof/7b323a31-12ca-42a2-a9e1-55b5826d099a/scratchpad/sturm-design/polynomial/names.lean:93:8: error(lean.unknownIdentifier): Unknown constant `Multiset.card_filter_le`
+@Finset.sum_eq_add : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommMonoid M] {s : Finset ι} {f : ι → M} (a b : ι),
+  a ≠ b → (∀ c ∈ s, c ≠ a ∧ c ≠ b → f c = 0) → (a ∉ s → f a = 0) → (b ∉ s → f b = 0) → ∑ x ∈ s, f x = f a + f b
+@Finset.sum_eq_add_of_mem : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommMonoid M] {s : Finset ι} {f : ι → M}
+  (a b : ι), a ∈ s → b ∈ s → a ≠ b → (∀ c ∈ s, c ≠ a ∧ c ≠ b → f c = 0) → ∑ x ∈ s, f x = f a + f b
+@Fintype.sum_eq_add : ∀ {α : Type u_1} {M : Type u_2} [inst : Fintype α] [inst_1 : AddCommMonoid M] {f : α → M}
+  (a b : α), a ≠ b → (∀ (x : α), x ≠ a ∧ x ≠ b → f x = 0) → ∑ x, f x = f a + f b
+@Finset.sum_eq_single : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι),
+  (∀ b ∈ s, b ≠ a → f b = 0) → (a ∉ s → f a = 0) → ∑ x ∈ s, f x = f a
+@Fintype.sum_eq_single : ∀ {α : Type u_1} {M : Type u_2} [inst : Fintype α] [inst_1 : AddCommMonoid M] {f : α → M}
+  (a : α), (∀ (x : α), x ≠ a → f x = 0) → ∑ x, f x = f a
+@Finset.card_le_card_of_injOn : ∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (f : α → β),
+  Set.MapsTo f ↑s ↑t → Set.InjOn f ↑s → s.card ≤ t.card
+@Finset.card_image_of_injective : ∀ {α : Type u_1} {β : Type u_2} {f : α → β} [inst : DecidableEq β] (s : Finset α),
+  Function.Injective f → (Finset.image f s).card = s.card
+@Finset.card_insert_le : ∀ {α : Type u_1} [inst : DecidableEq α] (a : α) (s : Finset α), (insert a s).card ≤ s.card + 1
+@Finset.card_image_le : ∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {f : α → β} [inst : DecidableEq β],
+  (Finset.image f s).card ≤ s.card
+@Finset.card_le_one : ∀ {α : Type u_1} {s : Finset α}, s.card ≤ 1 ↔ ∀ a ∈ s, ∀ b ∈ s, a = b
+@Finset.card_def : ∀ {α : Type u_1} (s : Finset α), s.card = s.val.card
+@Finset.filter_val : ∀ {α : Type u_1} (p : α → Prop) [inst : DecidablePred p] (s : Finset α),
+  (Finset.filter p s).val = Multiset.filter p s.val
+@Finset.orderEmbOfFin_unique : ∀ {α : Type u_1} [inst : LinearOrder α] {s : Finset α} {k : ℕ} (h : s.card = k)
+  {f : Fin k → α}, (∀ (x : Fin k), f x ∈ s) → StrictMono f → f = ⇑(s.orderEmbOfFin h)
+Complex.ofRealHom : ℝ →+* ℂ
+Complex.ofReal_injective : Function.Injective Complex.ofReal
+@PhysProof.RatHermitian.isHermitian : ∀ {n : ℕ} (H : PhysProof.RatHermitian n),
+  (H.toRealMatrix.map fun r => ↑r).IsHermitian
+@PhysProof.RatHermitian.toComplexMatrix : {n : ℕ} → PhysProof.RatHermitian n → Matrix (Fin n) (Fin n) ℂ
+@PhysProof.IsSturmCount : {n : ℕ} → Matrix (Fin n) (Fin n) ℚ → (Fin n → ℝ) → Prop
+@PhysProof.leadingMinorSeq : {n : ℕ} → Matrix (Fin n) (Fin n) ℚ → Fin (n + 1) → ℚ
+@PhysProof.signChanges : {n : ℕ} → (Fin (n + 1) → ℚ) → ℕ
+@PhysProof.countEigsBelow : {n : ℕ} → Matrix (Fin n) (Fin n) ℚ → ℚ → ℕ
+@PhysProof.IsUnreducedTridiagonal : {n : ℕ} → Matrix (Fin n) (Fin n) ℚ → Prop
+@PhysProof.RatHermitian.range_eigenvalues_eq_spectrum : ∀ {n : ℕ} (H : PhysProof.RatHermitian n),
+  Set.range ⋯.eigenvalues = spectrum ℝ H.toRealMatrix
+@PhysProof.RatHermitian.mem_spectrum_toComplexMatrix_iff : ∀ {n : ℕ} (H : PhysProof.RatHermitian n) (μ : ℝ),
+  μ ∈ spectrum ℝ H.toComplexMatrix ↔ μ ∈ spectrum ℝ H.toRealMatrix

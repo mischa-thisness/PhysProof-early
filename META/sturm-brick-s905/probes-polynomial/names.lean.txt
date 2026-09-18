@@ -1,0 +1,128 @@
+import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
+import Mathlib.Analysis.Polynomial.Order
+
+open Polynomial
+
+-- determinants / charpoly
+#check @Matrix.det_succ_row
+#check @Matrix.det_succ_column
+#check @Matrix.det_neg
+#check @Matrix.det_fin_zero
+#check @Matrix.det_isEmpty
+#check @Matrix.det_fin_one
+#check @Matrix.det_unique
+#check @Matrix.eval_charpoly
+#check @Matrix.charpoly_natDegree_eq_dim
+#check @Matrix.charpoly_monic
+#check @Matrix.charpoly_map
+#check @Matrix.charpoly_diagonal
+#check @Matrix.charmatrix_apply
+#check @Matrix.charmatrix_apply_eq
+#check @Matrix.charmatrix_apply_ne
+#check @Matrix.charpoly_fin_one
+-- Hermitian
+#check @Matrix.IsHermitian.charpoly_eq
+#check @Matrix.IsHermitian.roots_charpoly_eq_eigenvalues
+#check @Matrix.IsHermitian.splits_charpoly
+#check @Matrix.mem_spectrum_iff_isRoot_charpoly
+-- submatrix
+#check @Matrix.submatrix_one_embedding
+#check @Matrix.submatrix_one
+#check @Matrix.submatrix_sub
+#check @Matrix.submatrix_smul
+#check @Matrix.submatrix_submatrix
+#check @Matrix.submatrix_map
+#check @Matrix.scalar_apply
+#check @Matrix.smul_one_eq_diagonal
+-- Fin
+#check @Fin.castLE_refl
+#check @Fin.castLE_injective
+#check @Fin.succAbove_last
+#check @Fin.succAbove_castSucc_self
+#check @Fin.castSucc_injective
+#check @Fin.card_Ici
+#check @Fin.card_Iio
+#check @Fin.succAbove_of_castSucc_lt
+#check @Fin.succAbove_of_le_castSucc
+-- polynomial roots
+#check @Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C
+#check @Polynomial.roots_prod_X_sub_C
+#check @Polynomial.roots_prod
+#check @Polynomial.roots_multiset_prod_X_sub_C
+#check @Polynomial.card_roots'
+#check @Polynomial.roots_C_mul
+#check @Polynomial.roots_one
+#check @Polynomial.map_injective
+#check @Polynomial.eval_multiset_prod
+#check @Polynomial.eval_prod
+#check @Polynomial.natDegree_map_eq_of_injective
+#check @Polynomial.leadingCoeff_map_of_injective
+#check @Polynomial.mem_roots
+#check @Polynomial.mem_roots'
+#check @Polynomial.leadingCoeff_C_mul_X_sub_C
+#check @Polynomial.natDegree_C_mul
+#check @Polynomial.leadingCoeff_mul
+#check @Polynomial.leadingCoeff_C
+#check @Polynomial.degree_C_mul
+#check @Polynomial.leadingCoeff_comp
+#check @Polynomial.natDegree_comp
+#check @Polynomial.eval_comp
+-- analysis
+#check @Polynomial.continuous
+#check @Polynomial.continuousOn
+#check @Polynomial.tendsto_atTop_of_leadingCoeff_nonneg
+#check @Polynomial.tendsto_atBot_of_leadingCoeff_nonpos
+#check @Polynomial.isEquivalent_atBot_lead
+#check @intermediate_value_Ioo
+#check @intermediate_value_Ioo'
+#check @Filter.Tendsto.eventually_gt_atTop
+#check @Filter.eventually_atTop
+-- lists / multisets / finsets
+#check @List.finRange_succ_last
+#check @List.countP_append
+#check @List.countP_map
+#check @List.countP_singleton
+#check @List.countP_congr
+#check @Multiset.filter_map
+#check @Multiset.le_iff_subset
+#check @Multiset.eq_of_le_of_card_le
+#check @Multiset.nodup_map
+#check @Multiset.filter_add_not
+#check @Multiset.induction_on
+#check @Multiset.filter_cons
+#check @Multiset.card_filter_le
+#check @Finset.sum_eq_add
+#check @Finset.sum_eq_add_of_mem
+#check @Fintype.sum_eq_add
+#check @Finset.sum_eq_single
+#check @Fintype.sum_eq_single
+#check @Finset.card_le_card_of_injOn
+#check @Finset.card_image_of_injective
+#check @Finset.card_insert_le
+#check @Finset.card_image_le
+#check @Finset.card_le_one
+#check @Finset.card_def
+#check @Finset.filter_val
+#check @Finset.orderEmbOfFin_unique
+-- complex
+#check @Complex.ofRealHom
+#check @Complex.ofReal_injective
+-- in-house
+#check @PhysProof.RatHermitian.isHermitian
+#check @PhysProof.RatHermitian.toComplexMatrix
+#check @PhysProof.IsSturmCount
+#check @PhysProof.leadingMinorSeq
+#check @PhysProof.signChanges
+#check @PhysProof.countEigsBelow
+#check @PhysProof.IsUnreducedTridiagonal
+#check @PhysProof.RatHermitian.range_eigenvalues_eq_spectrum
+#check @PhysProof.RatHermitian.mem_spectrum_toComplexMatrix_iff
+-- BEq on ℚ is lawful (Rat derives DecidableEq, no custom BEq)
+example (a : ℚ) : (a == 0) = true ↔ a = 0 := by simp
+example (a : ℚ) : (a != 0) = true ↔ a ≠ 0 := by simp
+example (a b : ℚ) : (a * b < 0 || (a == 0 && b != 0)) = true ↔ (a * b < 0 ∨ (a = 0 ∧ b ≠ 0)) := by simp
+-- signChanges unfolds to a countP over finRange
+example {n : ℕ} (f : Fin (n+1) → ℚ) : PhysProof.signChanges f =
+    (List.finRange n).countP fun k =>
+      f ⟨k.val, by omega⟩ * f ⟨k.val + 1, by omega⟩ < 0 ||
+        (f ⟨k.val, by omega⟩ == 0 && f ⟨k.val + 1, by omega⟩ != 0) := rfl

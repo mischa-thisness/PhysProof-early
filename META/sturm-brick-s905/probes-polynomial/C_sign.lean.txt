@@ -1,0 +1,80 @@
+import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
+open Polynomial
+
+theorem prod_sub_sign_pos (t : ℝ) (s : Multiset ℝ) (hs : ∀ r ∈ s, r ≠ t) :
+    0 < (s.map (fun r => t - r)).prod * (-1) ^ (Multiset.card (s.filter (fun r => t < r))) := by
+  induction s using Multiset.induction_on with
+  | empty => simp
+  | cons r s ih =>
+    have hr : r ≠ t := hs r (Multiset.mem_cons_self r s)
+    have ih' := ih (fun x hx => hs x (Multiset.mem_cons_of_mem hx))
+    rw [Multiset.map_cons, Multiset.prod_cons, Multiset.filter_cons]
+    by_cases hlt : t < r
+    · rw [if_pos hlt, Multiset.card_add, Multiset.card_singleton, add_comm 1, pow_succ]
+      have hneg : 0 < -(t - r) := by linarith
+      have := mul_pos hneg ih'
+      nlinarith
+    · rw [if_neg hlt, zero_add]
+      have hpos : 0 < t - r := by
+        rcases lt_or_gt_of_ne hr with h | h
+        · linarith
+        · exfalso; exact hlt h
+      have := mul_pos hpos ih'
+      nlinarith
+
+/-- **S6** sign of a real-rooted polynomial off its roots: `lc · p(t) · (-1)^{#roots > t} > 0`. -/
+theorem eval_sign_of_roots_card (p : ℝ[X]) (hp : Multiset.card p.roots = p.natDegree) (t : ℝ)
+    (ht : p.eval t ≠ 0) :
+    0 < p.leadingCoeff * p.eval t * (-1) ^ (Multiset.card (p.roots.filter (fun r => t < r))) := by
+  have hfac := C_leadingCoeff_mul_prod_multiset_X_sub_C hp
+  have hne : ∀ r ∈ p.roots, r ≠ t := by
+    intro r hr hrt; subst hrt
+    exact ht (mem_roots'.mp hr).2
+  have h := prod_sub_sign_pos t p.roots hne
+  have heval : p.eval t = p.leadingCoeff * (p.roots.map (fun r => t - r)).prod := by
+    conv_lhs => rw [← hfac]
+    rw [eval_mul, eval_C, eval_multiset_prod, Multiset.map_map]
+    congr 2
+    apply Multiset.map_congr rfl
+    intro r _
+    simp
+  rw [heval]
+  have hlc : p.leadingCoeff ≠ 0 := by
+    intro h0; rw [leadingCoeff_eq_zero] at h0; rw [h0] at ht; simp at ht
+  have hsq : 0 < p.leadingCoeff ^ 2 := by positivity
+  have : p.leadingCoeff * (p.leadingCoeff * (p.roots.map (fun r => t - r)).prod) *
+      (-1) ^ (Multiset.card (p.roots.filter (fun r => t < r)))
+      = p.leadingCoeff ^ 2 * ((p.roots.map (fun r => t - r)).prod *
+        (-1) ^ (Multiset.card (p.roots.filter (fun r => t < r)))) := by ring
+  rw [this]
+  exact mul_pos hsq h
+
+/-- roots above + roots below = all roots, off a root. -/
+theorem card_filter_gt_add_card_filter_lt (p : ℝ[X]) (t : ℝ) (ht : p.eval t ≠ 0) :
+    Multiset.card (p.roots.filter (fun r => t < r)) + Multiset.card (p.roots.filter (fun r => r < t))
+      = Multiset.card p.roots := by
+  have h := Multiset.filter_add_not (fun r => t < r) p.roots
+  have hcongr : p.roots.filter (fun r => ¬ t < r) = p.roots.filter (fun r => r < t) := by
+    apply Multiset.filter_congr
+    intro r hr
+    have hne : r ≠ t := by
+      intro hrt; subst hrt; exact ht (mem_roots'.mp hr).2
+    constructor
+    · intro h'; exact lt_of_le_of_ne (not_lt.mp h') hne
+    · intro h'; exact not_lt.mpr h'.le
+  rw [hcongr] at h
+  rw [← Multiset.card_add, h]
+
+/-- **S6'** for `lc = (-1)^k`: `p(t) · (-1)^{#roots < t} > 0` off a root. -/
+theorem eval_mul_neg_one_pow_card_lt_pos (p : ℝ[X]) (k : ℕ) (hp : Multiset.card p.roots = p.natDegree)
+    (hdeg : p.natDegree = k) (hlc : p.leadingCoeff = (-1) ^ k) (t : ℝ) (ht : p.eval t ≠ 0) :
+    0 < p.eval t * (-1) ^ (Multiset.card (p.roots.filter (fun r => r < t))) := by
+  have h := eval_sign_of_roots_card p hp t ht
+  have hsum := card_filter_gt_add_card_filter_lt p t ht
+  rw [hlc] at h
+  set a := Multiset.card (p.roots.filter (fun r => t < r))
+  set b := Multiset.card (p.roots.filter (fun r => r < t))
+  have hk : k = a + b := by rw [hsum, hp, hdeg]
+  rw [hk, pow_add] at h
+  have : (-1 : ℝ) ^ a * (-1) ^ a = 1 := by rw [← pow_add, ← two_mul, pow_mul]; simp
+  nlinarith [this]

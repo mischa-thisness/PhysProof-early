@@ -1,0 +1,43 @@
+import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
+open Polynomial
+
+/-- **S12** real charpoly of a real matrix whose complexification is Hermitian splits with the
+Hermitian eigenvalues as roots. Stated with the Hermitian proof as an argument so that at
+`k = n` it instantiates with `H.isHermitian` syntactically. -/
+theorem charpoly_real_of_isHermitian {k : ℕ} (MR : Matrix (Fin k) (Fin k) ℝ)
+    (hH : (MR.map (fun r : ℝ => (r : ℂ))).IsHermitian) :
+    MR.charpoly = ∏ i, (X - C (hH.eigenvalues i)) := by
+  have h1 : (MR.map (fun r : ℝ => (r : ℂ))).charpoly = (MR.charpoly).map Complex.ofRealHom :=
+    Matrix.charpoly_map MR Complex.ofRealHom
+  have h2 := hH.charpoly_eq
+  rw [h1] at h2
+  apply Polynomial.map_injective Complex.ofRealHom Complex.ofReal_injective
+  rw [h2, Polynomial.map_prod]
+  simp
+
+theorem roots_charpoly_real_of_isHermitian {k : ℕ} (MR : Matrix (Fin k) (Fin k) ℝ)
+    (hH : (MR.map (fun r : ℝ => (r : ℂ))).IsHermitian) :
+    MR.charpoly.roots = Multiset.map hH.eigenvalues Finset.univ.val := by
+  rw [charpoly_real_of_isHermitian MR hH, Polynomial.roots_prod]
+  · simp [Polynomial.roots_X_sub_C]
+  · simp [Finset.prod_ne_zero_iff, Polynomial.X_sub_C_ne_zero]
+
+theorem charpoly_real_roots_card {k : ℕ} (MR : Matrix (Fin k) (Fin k) ℝ)
+    (hH : (MR.map (fun r : ℝ => (r : ℂ))).IsHermitian) :
+    Multiset.card MR.charpoly.roots = MR.charpoly.natDegree := by
+  rw [roots_charpoly_real_of_isHermitian MR hH, Multiset.card_map, Matrix.charpoly_natDegree_eq_dim]
+  simp
+
+/-- a symmetric rational matrix, cast to ℝ then ℂ, is Hermitian. -/
+theorem isHermitian_of_symm {k : ℕ} (M : Matrix (Fin k) (Fin k) ℚ) (hM : ∀ i j, M i j = M j i) :
+    ((M.map ((↑) : ℚ → ℝ)).map (fun r : ℝ => (r : ℂ))).IsHermitian := by
+  ext i j
+  simp only [Matrix.conjTranspose_apply, Matrix.map_apply, hM i j]
+  rw [← starRingEnd_apply, Complex.conj_ofReal]
+
+namespace PhysProof
+/-- at `k = n` the specific Hermitian proof of the file is literally the argument. -/
+example {n : ℕ} (H : RatHermitian n) :
+    H.toRealMatrix.charpoly = ∏ i, (X - C (H.isHermitian.eigenvalues i)) :=
+  charpoly_real_of_isHermitian H.toRealMatrix H.isHermitian
+end PhysProof

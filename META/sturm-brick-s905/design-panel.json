@@ -1,0 +1,1443 @@
+{
+ "plans": [
+  {
+   "route": "Inertia route, RESTRICTION variant: Sylvester's law (Mathlib `sigNeg_of_equiv_weightedSumSquares`) + sigNeg of the leading-block restriction (±1 inequality) + stepwise two-sided threshold perturbation for zeros. No LDLᵀ pivots (Mathlib's `Matrix.LDL` is a deprecated empty module; pivots would force a global perturbation with polynomial-continuity sign persistence).",
+   "recommended": true,
+   "argument": "THE INERTIA ROUTE IS COMPETITIVE AND IS THE ONE I WOULD IMPLEMENT — but in its restriction/signature form, not the LDLᵀ-pivot form. Mathlib already contains the uniqueness half of Sylvester's law of inertia for quadratic forms over ordered fields: root-level `sigPos Q`/`sigNeg Q` (max finrank of a positive/negative-definite subspace) with `QuadraticMap.Equivalent.sigNeg_eq` (congruence invariance) and `QuadraticForm.sigNeg_of_equiv_weightedSumSquares` (sigNeg = number of negative weights). So congruence-invariance of the negative-eigenvalue count is FREE; the only in-house work is building `Equivalent` witnesses from matrix congruences (verified: 12 lines via `Matrix.toLinearEquiv'`). Argument. Fix a RatHermitian H, write A = H.entries, and for k ≤ n let B_k(t) := (A_k − t·1) over ℝ where A_k is the leading k×k block (`A.submatrix (Fin.castLE hk) (Fin.castLE hk)`); d_k(t) := leadingMinorSeq (A − t•1) k = det B_k(t) for EVERY k including k = 0 (verified). Let N_k(t) := #{i : eig_i(A_k) < t} using Mathlib's real-Hermitian `IsHermitian.eigenvalues` of A_k. Three inertia facts, all verified by compiled probes: (K1) N_k(t) ≤ N_{k+1}(t) ≤ N_k(t)+1 for ALL real t — because N_j(t) = sigNeg(Q_{B_j(t)}) (spectral theorem: Uᵀ(A_j − t)U = diagonal(eig − t), so Q_{B_j} ≅ weightedSumSquares(eig − t)), and Q_{B_{k+1}} restricted along the zero-padding injection `Fin.snoc x 0` IS Q_{B_k}, while sigPos(Q∘f) ≤ sigPos Q ≤ sigPos(Q∘f) + codim(range f) for injective f (finrank counting: `Submodule.finrank_sup_add_finrank_inf_eq`); (K2) if d_k(t) ≠ 0 then 0 < d_k(t) ↔ Even N_k(t) (det = ∏ eig of B_k, no zero factor, #negative factors = sigNeg = N_k(t)); (K3) d_k(t) = 0 ↔ t ∈ range eig(A_k) (`mem_spectrum_iff_isRoot_charpoly` + `eval_charpoly`). Step lemma: for every k < n and rational t, N_{k+1}(t) = N_k(t) + c_k(t) where c_k(t) is exactly signChanges' pair indicator [d_k·d_{k+1} < 0 ∨ (d_k = 0 ∧ d_{k+1} ≠ 0)]. Generic case (both minors nonzero): K1 gives N_{k+1} − N_k ∈ {0,1}; K2 gives sign(d_k d_{k+1}) = (−1)^{N_{k+1}−N_k}; done (verified, `step_generic`). Zero cases: the tridiagonal three-term recurrence d_{k+2} = (a_{k+1} − t) d_{k+1} − b_{k+1}² d_k (verified by Laplace along last row then last column, 65 LOC) with b ≠ 0 forbids two consecutive zeros; a single zero is handled by picking rational t′ < t < t″ so close that no eigenvalue of A_k or A_{k+1} lies in [t′,t) ∪ (t,t″] (finite sets — no polynomials, no continuity, no IVT), applying the generic case at t′ and t″, and doing pure counting arithmetic (verified by `omega`). Telescoping: signChanges peels off its last pair (`List.finRange_succ_last`, verified), so signChanges(d(t)) = Σ c_k = N_n(t) − N_0(t) = N_n(t) (verified abstractly, `signChanges_eq_of_step`). Finally N_n(t) counts eigenvalues of the REAL Hermitian H.toRealMatrix; the target counts Mathlib's eigenvalues of the COMPLEXIFIED matrix, and the two multisets coincide via `roots_charpoly_eq_eigenvalues` twice + `charpoly_map` + `Splits.roots_map_of_injective` + `Multiset.map_injective Complex.ofReal_injective` (verified). The top-level assembly typechecks in hypothesis form (verified `assembly`). Bonus: S6–S8+S10 prove Jacobi's theorem for EVERY RatHermitian (under `hminors`, countEigsBelow = #{eig < t} = #{eig ≤ t}), so the s236 private axiom `countEigsBelow_eq_spectrum_count` (FiniteDimSpectral.lean:591) can be retired as a theorem for ~40 extra LOC. Comparison. (i) LDLᵀ-pivot inertia: Mathlib `Matrix.LDL` is deprecated/empty (`Matrix.LDL.lower` = unknown constant) and was PosDef-only; an in-house bidiagonal LDLᵀ (≈150 LOC) + det L = 1 (≈30) + wSS(pivots) equivalence (≈40) replaces K1+K2 (≈220), BUT the pivots exist only when d_1..d_{k} ≠ 0, so zeros need a GLOBAL perturbation (all minors nonzero at t′) with sign persistence of every nonzero d_j via polynomial continuity (≈150) and a pairwise regrouping induction over the whole sequence (≈150): ≈1000–1100 LOC with more distinct risk items. Competitive but strictly dominated. (ii) Polynomial Sturm sequence via IVT: sorted real-root enumerations of p_0..p_n, strict interlacing by IVT on every gap plus leading-coefficient asymptotics; Mathlib has no Sturm sequences (grep: nothing); ≥1500 LOC, high risk. Not competitive. (iii) Cauchy interlacing from in-house Courant–Fischer: `courant_fischer_min_max : HasEigenvalue T (courantFischerValue T k)` over `H →L[ℂ] H` only says the min-max value is SOME eigenvalue; it never identifies it with the sorted `eigenvalues₀ k`, and no interlacing theorem is stated (the word occurs only in comments at lines 1152/1324/1422). Deriving interlacing would cost ≥600 LOC before the count argument starts, whereas K1 — which IS the interlacing content — costs 110 verified lines via `sigPos`. Not competitive.",
+   "sublemmas": [
+    {
+     "name": "S1 leadingBlock glue",
+     "statement": "def leadingBlock {n} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) : Matrix (Fin k) (Fin k) ℚ := A.submatrix (Fin.castLE hk) (Fin.castLE hk)\ntheorem leadingMinorSeq_eq_det_leadingBlock {n} (A) (k : Fin (n+1)) : leadingMinorSeq A k = (leadingBlock A k.val (by omega)).det  -- k = 0 via Matrix.det_isEmpty\ntheorem leadingBlock_sub_smul (A) (t : ℚ) (k) (hk) : leadingBlock (A - t • 1) k hk = leadingBlock A k hk - t • 1\ntheorem map_leadingBlock_sub_smul : (leadingBlock (A - t • 1) k hk).map (fun q : ℚ => (q:ℝ)) = (leadingBlock A k hk).map (·:ℝ) - (t:ℝ) • 1\ntheorem cast_det_leadingBlock : (((leadingBlock A k hk).det : ℚ) : ℝ) = ((leadingBlock A k hk).map (fun q : ℚ => (q:ℝ))).det  -- RingHom.map_det (Rat.castHom ℝ) + RingHom.mapMatrix_apply\ntheorem leadingBlock_isHermitian (H : RatHermitian n) (k) (hk) : ((leadingBlock H.entries k hk).map (fun q : ℚ => (q:ℝ))).IsHermitian\ntheorem leadingBlock_n (H) : (leadingBlock H.entries n le_rfl).map (fun q : ℚ => (q:ℝ)) = H.toRealMatrix\ntheorem leadingBlock_succ_submatrix (A) (k) (hk : k+1 ≤ n) : (leadingBlock A (k+1) hk).submatrix Fin.castSucc Fin.castSucc = leadingBlock A k (by omega)  -- rfl after simp [submatrix_submatrix]\ntheorem count_congr {k} (M M' : Matrix (Fin k) (Fin k) ℝ) (hM : M.IsHermitian) (hM' : M'.IsHermitian) (h : M = M') (t : ℝ) : (univ.filter (fun i => hM.eigenvalues i < t)).card = (univ.filter (fun i => hM'.eigenvalues i < t)).card",
+     "loc": 60,
+     "uses": [
+      "Matrix.det_isEmpty",
+      "RingHom.map_det",
+      "RingHom.mapMatrix_apply",
+      "Matrix.submatrix_submatrix",
+      "Fin.succAbove_last",
+      "Fin.castLE_inj",
+      "Matrix.one_apply",
+      "Matrix.conjTranspose_apply"
+     ],
+     "depends_on": [],
+     "parallel_group": "P0 (land first, 60 LOC; every other group imports it)"
+    },
+    {
+     "name": "S2 leadingBlock_det_succ_succ (three-term recurrence)",
+     "statement": "theorem leadingBlock_det_succ_succ {n} (A : Matrix (Fin n) (Fin n) ℚ) (htri : ∀ i j : Fin n, i.val + 1 < j.val ∨ j.val + 1 < i.val → A i j = 0) (k : ℕ) (hk : k + 2 ≤ n) :\n  (leadingBlock A (k+2) hk).det = A ⟨k+1, by omega⟩ ⟨k+1, by omega⟩ * (leadingBlock A (k+1) (by omega)).det - A ⟨k+1, by omega⟩ ⟨k, by omega⟩ * A ⟨k, by omega⟩ ⟨k+1, by omega⟩ * (leadingBlock A k (by omega)).det\n-- Proof (verified verbatim in probe p9c_laplace.lean, 65 LOC): det_succ_row _ (Fin.last (k+1)); Fin.sum_univ_castSucc twice; tail sum = 0 by htri; (last,last) cofactor = leadingBlock (k+1) by leadingBlock_succ_submatrix; (last,k) cofactor by det_succ_column _ (Fin.last k) with Fin.succAbove_of_castSucc_lt / Fin.succAbove_of_le_castSucc + Fin.succ_last; signs (-1)^(k+k)=1, (-1)^(k+1+k)=-1; ring.",
+     "loc": 70,
+     "uses": [
+      "Matrix.det_succ_row",
+      "Matrix.det_succ_column",
+      "Fin.sum_univ_castSucc",
+      "Finset.sum_eq_zero",
+      "Fin.succAbove_last",
+      "Fin.succAbove_of_castSucc_lt",
+      "Fin.succAbove_of_le_castSucc",
+      "Fin.succ_last",
+      "Matrix.submatrix_submatrix",
+      "pow_mul",
+      "pow_succ"
+     ],
+     "depends_on": [
+      "S1 leadingBlock glue"
+     ],
+     "parallel_group": "P1a"
+    },
+    {
+     "name": "S3 leadingMinorSeq_no_consecutive_zeros",
+     "statement": "theorem leadingMinorSeq_no_consecutive_zeros {n} (A : Matrix (Fin n) (Fin n) ℚ) (htri : IsUnreducedTridiagonal A) (t : ℚ) : ∀ k (hk : k + 1 ≤ n), ¬ (leadingMinorSeq (A - t • 1) ⟨k, by omega⟩ = 0 ∧ leadingMinorSeq (A - t • 1) ⟨k+1, by omega⟩ = 0)\n-- induction on k: k=0 uses leadingMinorSeq 0 = 1; step: S2 on (A - t•1) (still tridiagonal: off-diagonal entries of t•1 vanish; super-diagonal entries unchanged, ≠ 0 by htri.2) gives d_{k+2} = (..)·0 - b² d_k, so d_{k+2}=0 forces d_k = 0, contradicting IH.",
+     "loc": 50,
+     "uses": [
+      "Matrix.sub_apply",
+      "Matrix.one_apply_ne",
+      "mul_eq_zero",
+      "pow_eq_zero_iff"
+     ],
+     "depends_on": [
+      "S1 leadingBlock glue",
+      "S2 leadingBlock_det_succ_succ (three-term recurrence)"
+     ],
+     "parallel_group": "P1a"
+    },
+    {
+     "name": "S4 quadratic-form toolkit",
+     "statement": "theorem toQuadraticMap'_apply' (k) (M : Matrix (Fin k) (Fin k) ℝ) (x) : M.toQuadraticMap' x = x ⬝ᵥ (M *ᵥ x)  -- simp [Matrix.toQuadraticMap', LinearMap.BilinMap.toQuadraticMap_apply, Matrix.toLinearMap₂'_apply']\ntheorem diagonal_toQuadraticMap' (k) (w : Fin k → ℝ) : (Matrix.diagonal w).toQuadraticMap' = QuadraticMap.weightedSumSquares ℝ w\ntheorem ncard_neg_eq_card_filter (k) (w : Fin k → ℝ) : {i | w i < 0}.ncard = (Finset.univ.filter (fun i => w i < 0)).card\ntheorem toQuadraticMap'_comp_toLin' (k) (M P : Matrix (Fin k) (Fin k) ℝ) : (M.toQuadraticMap').comp (Matrix.toLin' P) = (Pᵀ * M * P).toQuadraticMap'\ntheorem equivalent_congr (k) (M P : Matrix (Fin k) (Fin k) ℝ) [hP : Invertible P] : QuadraticMap.Equivalent (Pᵀ * M * P).toQuadraticMap' M.toQuadraticMap'  -- ⟨{ toLinearEquiv := Matrix.toLinearEquiv' P hP, map_app' := .. }⟩",
+     "loc": 45,
+     "uses": [
+      "LinearMap.BilinMap.toQuadraticMap_apply",
+      "Matrix.toLinearMap₂'_apply'",
+      "QuadraticMap.weightedSumSquares_apply",
+      "Matrix.mulVec_diagonal",
+      "Set.ncard_eq_toFinset_card'",
+      "Set.toFinset_setOf",
+      "Matrix.toLin'_apply",
+      "Matrix.mulVec_mulVec",
+      "Matrix.dotProduct_mulVec",
+      "Matrix.vecMul_transpose",
+      "Matrix.toLinearEquiv'",
+      "QuadraticMap.IsometryEquiv.mk"
+     ],
+     "depends_on": [],
+     "parallel_group": "P1b"
+    },
+    {
+     "name": "S5 real spectral unfolding",
+     "statement": "theorem eigenvectorUnitary_transpose_mul_self (k) (M : Matrix (Fin k) (Fin k) ℝ) (h : M.IsHermitian) : (h.eigenvectorUnitary : Matrix _ _ ℝ)ᵀ * h.eigenvectorUnitary = 1 ∧ (h.eigenvectorUnitary : Matrix _ _ ℝ) * (h.eigenvectorUnitary : Matrix _ _ ℝ)ᵀ = 1  -- star U = Uᵀ over ℝ (Matrix.star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial) + unitary.coe_star_mul_self / coe_mul_star_self\ntheorem transpose_eigenvectorUnitary_mul_mul (k) (M) (h : M.IsHermitian) : (h.eigenvectorUnitary : Matrix _ _ ℝ)ᵀ * M * h.eigenvectorUnitary = Matrix.diagonal h.eigenvalues  -- spectral_theorem + Unitary.conjStarAlgAut_apply + RCLike.ofReal_real_eq_id; avoid `rw [hU]` on M (motive error, verified): use congrArg (fun X => Uᵀ * X * U) on M = U D Uᵀ",
+     "loc": 40,
+     "uses": [
+      "Matrix.IsHermitian.spectral_theorem",
+      "Unitary.conjStarAlgAut_apply",
+      "unitary.coe_star_mul_self",
+      "unitary.coe_mul_star_self",
+      "Matrix.star_eq_conjTranspose",
+      "Matrix.conjTranspose_eq_transpose_of_trivial",
+      "RCLike.ofReal_real_eq_id",
+      "Matrix.mul_assoc"
+     ],
+     "depends_on": [],
+     "parallel_group": "P1b"
+    },
+    {
+     "name": "S6 sigNeg_toQuadraticMap'_sub_smul (K2a)",
+     "statement": "theorem sigNeg_toQuadraticMap'_sub_smul (k) (M : Matrix (Fin k) (Fin k) ℝ) (h : M.IsHermitian) (s : ℝ) : sigNeg (M - s • (1 : Matrix (Fin k) (Fin k) ℝ)).toQuadraticMap' = (Finset.univ.filter (fun i => h.eigenvalues i < s)).card\n-- Uᵀ(M - s•1)U = diagonal (eig - s) (S5, Matrix.mul_sub, Matrix.smul_one_eq_diagonal, Matrix.diagonal_sub); Invertible U := ⟨Uᵀ, ..⟩; equivalent_congr; sigNeg_of_equiv_weightedSumSquares heq.symm; ncard_neg_eq_card_filter; sub_neg",
+     "loc": 20,
+     "uses": [
+      "QuadraticForm.sigNeg_of_equiv_weightedSumSquares",
+      "QuadraticMap.Equivalent.symm",
+      "Matrix.smul_one_eq_diagonal",
+      "Matrix.diagonal_sub",
+      "Matrix.mul_sub",
+      "Matrix.sub_mul",
+      "Matrix.mul_smul",
+      "Matrix.smul_mul"
+     ],
+     "depends_on": [
+      "S4 quadratic-form toolkit",
+      "S5 real spectral unfolding"
+     ],
+     "parallel_group": "P1b"
+    },
+    {
+     "name": "S7 det sign and det zero (K2b, K3/K4)",
+     "statement": "theorem det_sub_smul_pos_iff_even (k) (M : Matrix (Fin k) (Fin k) ℝ) (h : M.IsHermitian) (s : ℝ) (hne : (M - s • 1).det ≠ 0) : (0 < (M - s • (1 : Matrix (Fin k) (Fin k) ℝ)).det) ↔ Even (Finset.univ.filter (fun i => h.eigenvalues i < s)).card\n-- (M - s•1).IsHermitian by ext; det = ∏ eig(M - s•1) (det_eq_prod_eigenvalues over ℝ, `simpa`); #{eig(M-s•1) < 0} = sigNeg Q_{M-s•1} = #{eig M < s} by S6 applied twice (once at shift 0, zero_smul/sub_zero); product sign: prod_filter_mul_prod_filter_not, Finset.prod_neg, Finset.prod_pos, Odd/Even.neg_one_pow\ntheorem det_sub_smul_eq_zero_iff (k) (M) (h : M.IsHermitian) (s : ℝ) : (M - s • (1 : Matrix (Fin k) (Fin k) ℝ)).det = 0 ↔ ∃ i, h.eigenvalues i = s\n-- mem_spectrum_iff_isRoot_charpoly, eval_charpoly, scalar_apply, smul_one_eq_diagonal, det_neg; spectrum_real_eq_range_eigenvalues; Set.mem_range",
+     "loc": 60,
+     "uses": [
+      "Matrix.IsHermitian.det_eq_prod_eigenvalues",
+      "Finset.prod_filter_mul_prod_filter_not",
+      "Finset.prod_neg",
+      "Finset.prod_pos",
+      "Finset.prod_eq_zero",
+      "Nat.not_even_iff_odd",
+      "Odd.neg_one_pow",
+      "Even.neg_one_pow",
+      "Matrix.mem_spectrum_iff_isRoot_charpoly",
+      "Matrix.eval_charpoly",
+      "Matrix.scalar_apply",
+      "Matrix.smul_one_eq_diagonal",
+      "Matrix.det_neg",
+      "Matrix.IsHermitian.spectrum_real_eq_range_eigenvalues",
+      "Set.mem_range"
+     ],
+     "depends_on": [
+      "S6 sigNeg_toQuadraticMap'_sub_smul (K2a)"
+     ],
+     "parallel_group": "P1b"
+    },
+    {
+     "name": "S8 restriction inequality (K1)",
+     "statement": "theorem sigPos_comp_le_of_injective (k m) (Q : QuadraticForm ℝ (Fin m → ℝ)) (f : (Fin k → ℝ) →ₗ[ℝ] (Fin m → ℝ)) (hf : Function.Injective f) : sigPos (Q.comp f) ≤ sigPos Q\ntheorem sigPos_le_sigPos_comp_add_of_injective (k m) (Q) (f) (hf : Function.Injective f) : sigPos Q ≤ sigPos (Q.comp f) + (m - k)  -- V.comap f posdef; finrank (V.comap f) = finrank (range f ⊓ V) via inf_comm, Submodule.map_comap_eq, Submodule.equivMapOfInjective; finrank_sup_add_finrank_inf_eq; Submodule.finrank_le; LinearMap.finrank_range_of_inj; omega\ntheorem neg_comp (Q) (f) : (-Q).comp f = -(Q.comp f)\ndef padLast (k : ℕ) : (Fin k → ℝ) →ₗ[ℝ] (Fin (k+1) → ℝ) := { toFun := fun x => Fin.snoc x 0, .. }  -- Fin.lastCases + Fin.snoc_last/snoc_castSucc\ntheorem padLast_injective (k) : Function.Injective (padLast k)\ntheorem toQuadraticMap'_comp_padLast (k) (M : Matrix (Fin (k+1)) (Fin (k+1)) ℝ) : (M.toQuadraticMap').comp (padLast k) = (M.submatrix Fin.castSucc Fin.castSucc).toQuadraticMap'  -- Fin.sum_univ_castSucc twice\ntheorem sigNeg_submatrix_castSucc_le (k) (M : Matrix (Fin (k+1)) (Fin (k+1)) ℝ) : sigNeg (M.submatrix Fin.castSucc Fin.castSucc).toQuadraticMap' ≤ sigNeg M.toQuadraticMap' ∧ sigNeg M.toQuadraticMap' ≤ sigNeg (M.submatrix Fin.castSucc Fin.castSucc).toQuadraticMap' + 1  -- via sigPos_neg\ntheorem submatrix_castSucc_sub_smul (k) (M) (s : ℝ) : (M - s • 1).submatrix Fin.castSucc Fin.castSucc = M.submatrix Fin.castSucc Fin.castSucc - s • 1",
+     "loc": 110,
+     "uses": [
+      "exists_finrank_eq_sigPos_and_posDef",
+      "le_sigPos_of_posDef",
+      "sigPos_neg",
+      "Submodule.equivMapOfInjective",
+      "LinearEquiv.finrank_eq",
+      "Submodule.mem_map",
+      "Submodule.mem_comap",
+      "Submodule.map_comap_eq",
+      "Submodule.finrank_sup_add_finrank_inf_eq",
+      "Submodule.finrank_le",
+      "LinearMap.finrank_range_of_inj",
+      "Module.finrank_fin_fun",
+      "QuadraticMap.restrict_apply",
+      "QuadraticMap.comp_apply",
+      "QuadraticMap.neg_apply",
+      "Fin.snoc_last",
+      "Fin.snoc_castSucc",
+      "Fin.lastCases",
+      "Fin.sum_univ_castSucc",
+      "Fin.castSucc_inj"
+     ],
+     "depends_on": [
+      "S4 quadratic-form toolkit"
+     ],
+     "parallel_group": "P1c"
+    },
+    {
+     "name": "S9 count constancy near a threshold (K5)",
+     "statement": "theorem exists_left_nbhd (m) (e : Fin m → ℝ) (t : ℝ) : ∃ ε > 0, ∀ s : ℝ, t - ε < s → s < t → (∀ i, e i ≠ s) ∧ (Finset.univ.filter (fun i => e i < s)).card = (Finset.univ.filter (fun i => e i < t)).card  -- ε := min' of image (t - e i) over {e i < t}, or 1\ntheorem exists_right_nbhd (m) (e : Fin m → ℝ) (t : ℝ) : ∃ ε > 0, ∀ s : ℝ, t < s → s < t + ε → (∀ i, e i ≠ s) ∧ (∀ i, e i < s ↔ e i ≤ t)\ntheorem card_filter_lt_succ_le (m) (e) (t) (i) (hi : e i = t) (s) (hs : ∀ j, e j < s ↔ e j ≤ t) : (univ.filter (fun j => e j < t)).card + 1 ≤ (univ.filter (fun j => e j < s)).card  -- insert i, Finset.card_insert_of_notMem, card_le_card",
+     "loc": 80,
+     "uses": [
+      "Finset.lt_min'_iff",
+      "Finset.min'_le",
+      "Finset.mem_image",
+      "Finset.image_eq_empty",
+      "Finset.not_nonempty_iff_eq_empty",
+      "Finset.card_le_card",
+      "Finset.card_insert_of_notMem",
+      "Finset.filter_eq_empty_iff"
+     ],
+     "depends_on": [],
+     "parallel_group": "P1d"
+    },
+    {
+     "name": "S10 arithmetic cores of the step (generic / zero-left / zero-right)",
+     "statement": "theorem step_generic (Nk Nk1 : ℕ) (dk dk1 : ℚ) (hK1 : Nk ≤ Nk1 ∧ Nk1 ≤ Nk + 1) (hdk : dk ≠ 0) (hdk1 : dk1 ≠ 0) (hK2k : (0 < dk) ↔ Even Nk) (hK2k1 : (0 < dk1) ↔ Even Nk1) : Nk1 = Nk + (if dk * dk1 < 0 ∨ (dk = 0 ∧ dk1 ≠ 0) then 1 else 0)\ntheorem step_zero_left (Nk Nk1 Nk' Nk1' Nk'' Nk1'' ck' ck'' : ℕ) (hgen' : Nk1' = Nk' + ck') (hgen'' : Nk1'' = Nk'' + ck'') (hc' : ck' ≤ 1) (hc'' : ck'' ≤ 1) (hNk1_left : Nk1' = Nk1) (hNk1_right : Nk1'' = Nk1) (hNk_left : Nk' = Nk) (hNk_right : Nk + 1 ≤ Nk'') : Nk1 = Nk + 1  -- omega\ntheorem step_zero_right (Nk Nk1 Nk' Nk1' Nk'' Nk1'' ck' ck'' : ℕ) (hgen' : Nk1' = Nk' + ck') (hgen'' : Nk1'' = Nk'' + ck'') (hc' : ck' ≤ 1) (hc'' : ck'' ≤ 1) (hK1 : Nk ≤ Nk1) (hNk1_left : Nk1' = Nk1) (hNk1_right : Nk1 + 1 ≤ Nk1'') (hNk_left : Nk' = Nk) (hNk_right : Nk'' = Nk) : Nk1 = Nk  -- omega",
+     "loc": 55,
+     "uses": [
+      "Nat.even_add_one",
+      "mul_pos",
+      "mul_pos_of_neg_of_neg",
+      "mul_neg_of_neg_of_pos",
+      "mul_neg_of_pos_of_neg",
+      "lt_or_gt_of_ne",
+      "omega"
+     ],
+     "depends_on": [],
+     "parallel_group": "P1d"
+    },
+    {
+     "name": "S11 concrete step lemma count_leadingBlock_succ",
+     "statement": "/-- N t k := #eigenvalues of the real leading k×k block strictly below t (0 for k > n). -/\nnoncomputable def blockCount {n} (H : RatHermitian n) (t : ℝ) (k : ℕ) : ℕ := if hk : k ≤ n then (Finset.univ.filter (fun i => (leadingBlock_isHermitian H k hk).eigenvalues i < t)).card else 0\ntheorem count_leadingBlock_succ {n} (H : RatHermitian n) (htri : IsUnreducedTridiagonal H.entries) (t : ℚ) (k : ℕ) (hk : k < n) :\n  blockCount H t (k+1) = blockCount H t k + (if leadingMinorSeq (H.entries - t • 1) ⟨k, by omega⟩ * leadingMinorSeq (H.entries - t • 1) ⟨k+1, by omega⟩ < 0 ∨ (leadingMinorSeq (H.entries - t • 1) ⟨k, by omega⟩ = 0 ∧ leadingMinorSeq (H.entries - t • 1) ⟨k+1, by omega⟩ ≠ 0) then 1 else 0)\n-- Case A (both minors ≠ 0): S1 (minor = det of real block − t•1, via cast_det_leadingBlock + map_leadingBlock_sub_smul) + S7 det_sub_smul_pos_iff_even for k and k+1 + S8 sigNeg_submatrix_castSucc_le with S6 on both sides (leadingBlock_succ_submatrix, submatrix_castSucc_sub_smul) → step_generic (Rat.cast_pos/Rat.cast_ne_zero for the ℚ→ℝ sign transfer).\n-- Case B (d_k = 0, d_{k+1} ≠ 0): ε := min of the four S9 radii for eig(A_k), eig(A_{k+1}); t' , t'' : ℚ from exists_rat_btwn in (t-ε,t) and (t,t+ε); Case A at t', t''; S7 det_sub_smul_eq_zero_iff: t ∈ range eig(A_k), t ∉ range eig(A_{k+1}); S9 → step_zero_left.\n-- Case C (d_k ≠ 0, d_{k+1} = 0): symmetric, → step_zero_right (uses K1 lower bound).\n-- Case D: S3.",
+     "loc": 160,
+     "uses": [
+      "exists_rat_btwn",
+      "Rat.cast_lt",
+      "Rat.cast_pos",
+      "Rat.cast_ne_zero",
+      "min_lt_iff",
+      "lt_min_iff"
+     ],
+     "depends_on": [
+      "S1 leadingBlock glue",
+      "S3 leadingMinorSeq_no_consecutive_zeros",
+      "S6 sigNeg_toQuadraticMap'_sub_smul (K2a)",
+      "S7 det sign and det zero (K2b, K3/K4)",
+      "S8 restriction inequality (K1)",
+      "S9 count constancy near a threshold (K5)",
+      "S10 arithmetic cores of the step (generic / zero-left / zero-right)"
+     ],
+     "parallel_group": "P2 (can be drafted in parallel with P1 by taking S3/S6/S7/S8/S9 as hypotheses in hypothesis form; integrates last-but-one)"
+    },
+    {
+     "name": "S12 signChanges telescoping",
+     "statement": "theorem signChanges_zero (f : Fin 1 → ℚ) : signChanges f = 0\ntheorem signChanges_succ {n} (f : Fin (n + 2) → ℚ) : signChanges f = signChanges (fun k : Fin (n + 1) => f (Fin.castSucc k)) + (if f ⟨n, by omega⟩ * f ⟨n + 1, by omega⟩ < 0 ∨ (f ⟨n, by omega⟩ = 0 ∧ f ⟨n + 1, by omega⟩ ≠ 0) then 1 else 0)  -- List.finRange_succ_last, countP_append, countP_map, countP_cons; split_ifs <;> simp_all\ntheorem signChanges_eq_of_step : ∀ (m : ℕ) (g : Fin (m + 1) → ℚ) (N : ℕ → ℕ), N 0 = 0 → (∀ k (hk : k < m), N (k + 1) = N k + (if g ⟨k, by omega⟩ * g ⟨k + 1, by omega⟩ < 0 ∨ (g ⟨k, by omega⟩ = 0 ∧ g ⟨k + 1, by omega⟩ ≠ 0) then 1 else 0)) → signChanges g = N m  -- induction on m generalizing g",
+     "loc": 35,
+     "uses": [
+      "List.finRange_succ_last",
+      "List.countP_append",
+      "List.countP_map",
+      "List.countP_cons",
+      "List.countP_nil"
+     ],
+     "depends_on": [],
+     "parallel_group": "P1d"
+    },
+    {
+     "name": "S13 ℝ/ℂ eigenvalue-multiset bridge (F3)",
+     "statement": "theorem card_filter_lt_eigenvalues_real_eq_complex {n} (H : RatHermitian n) (hR : H.toRealMatrix.IsHermitian) (t : ℝ) : (Finset.univ.filter (fun i => hR.eigenvalues i < t)).card = (Finset.univ.filter (fun j => H.isHermitian.eigenvalues j < t)).card\n-- hC : H.toComplexMatrix = H.toRealMatrix.map Complex.ofRealHom; roots_charpoly_eq_eigenvalues (both); charpoly_map; hR.splits_charpoly.roots_map_of_injective Complex.ofRealHom.injective; Multiset.map_map; Multiset.map_injective Complex.ofReal_injective gives map eigℂ univ.val = map eigℝ univ.val; then Finset.card_def, filter_val, Multiset.countP_eq_card_filter, Multiset.countP_map",
+     "loc": 45,
+     "uses": [
+      "Matrix.IsHermitian.roots_charpoly_eq_eigenvalues",
+      "Matrix.charpoly_map",
+      "Matrix.IsHermitian.splits_charpoly",
+      "Polynomial.Splits.roots_map_of_injective",
+      "RingHom.injective",
+      "Multiset.map_map",
+      "Multiset.map_injective",
+      "Complex.ofReal_injective",
+      "Finset.card_def",
+      "Finset.filter_val",
+      "Multiset.countP_eq_card_filter",
+      "Multiset.countP_map"
+     ],
+     "depends_on": [],
+     "parallel_group": "P1d"
+    },
+    {
+     "name": "S14 sturm_count_of_unreducedTridiagonal (assembly)",
+     "statement": "theorem sturm_count_of_unreducedTridiagonal {n : ℕ} (H : RatHermitian n) (htri : IsUnreducedTridiagonal H.entries) : IsSturmCount H.entries H.isHermitian.eigenvalues\n-- intro t; unfold countEigsBelow; rw [signChanges_eq_of_step n _ (blockCount H t) (blockCount_zero) (count_leadingBlock_succ H htri t)]; blockCount H t n = complex count via leadingBlock_n + count_congr + card_filter_lt_eigenvalues_real_eq_complex. (Verified in hypothesis form as `assembly` in p17_final.lean.)\n-- Then: bisectLimit_is_eigenvalue := bisectLimit_is_eigenvalue_of_sturm H hn i (sturm_count_of_unreducedTridiagonal H htri); bisectNth_converges_to_ith likewise via bisectNth_converges_to_ith_of_sturm.\n-- Bonus (optional, +40 LOC): countEigsBelow_eq_spectrum_count (private axiom, line 591) becomes a theorem: under hminors every step is Case A, so no tridiagonality needed; ≤ and < agree since det(H - t•1) ≠ 0.",
+     "loc": 50,
+     "uses": [
+      "Finset.filter_eq_empty_iff",
+      "Fintype.card_fin",
+      "IsEmpty"
+     ],
+     "depends_on": [
+      "S11 concrete step lemma count_leadingBlock_succ",
+      "S12 signChanges telescoping",
+      "S13 ℝ/ℂ eigenvalue-multiset bridge (F3)",
+      "S1 leadingBlock glue"
+     ],
+     "parallel_group": "P3 (integration)"
+    }
+   ],
+   "verified_lemmas": [
+    {
+     "name": "QuadraticForm.sigNeg_of_equiv_weightedSumSquares",
+     "probe_output": "p1_inertia.out: @QuadraticForm.sigNeg_of_equiv_weightedSumSquares : ∀ {M} [AddCommGroup M] {𝕜} [Field 𝕜] [LinearOrder 𝕜] [Module 𝕜 M] {Q : QuadraticForm 𝕜 M} {ι} [Fintype ι] {w : ι → 𝕜} [IsStrictOrderedRing 𝕜], QuadraticMap.Equivalent Q (QuadraticMap.weightedSumSquares 𝕜 w) → sigNeg Q = {i | w i < 0}.ncard  (instantiated on Fin k → ℝ in p1/p12: OK)"
+    },
+    {
+     "name": "QuadraticMap.Equivalent.sigNeg_eq / sigPos_eq",
+     "probe_output": "p1_inertia.out: @QuadraticMap.Equivalent.sigNeg_eq : ∀ ... {Q : QuadraticForm R M} {Q' : QuadraticForm R M'}, QuadraticMap.Equivalent Q Q' → sigNeg Q = sigNeg Q'"
+    },
+    {
+     "name": "sigNeg, sigPos, sigPos_neg, le_sigPos_of_posDef, exists_finrank_eq_sigPos_and_posDef (ROOT namespace, not QuadraticForm.*)",
+     "probe_output": "p7_inertia2.out: @sigPos_neg : ∀ {R M} [AddCommGroup M] [CommRing R] [LinearOrder R] ... sigPos (-Q) = sigNeg Q ; @le_sigPos_of_posDef : ... (Q) {V} (hV : (Q.restrict V).PosDef) → finrank V ≤ sigPos Q ; QuadraticForm.sigNeg = Unknown constant"
+    },
+    {
+     "name": "QuadraticMap.weightedSumSquares / weightedSumSquares_apply",
+     "probe_output": "p7_inertia2.out: @QuadraticMap.weightedSumSquares_apply : ∀ {S R} [CommSemiring R] {ι} ... (QuadraticForm.weightedSumSquares is Unknown constant)"
+    },
+    {
+     "name": "Matrix.toQuadraticMap' + LinearMap.BilinMap.toQuadraticMap_apply + Matrix.toLinearMap₂'_apply'",
+     "probe_output": "p7_inertia2.out: probe_toQuadraticMap'_apply : M.toQuadraticMap' x = x ⬝ᵥ (M *ᵥ x) — compiled (no error); Matrix.toQuadraticMap'_apply does NOT exist"
+    },
+    {
+     "name": "toQuadraticMap' congruence ⇒ QuadraticMap.Equivalent (Matrix.toLinearEquiv', QuadraticMap.IsometryEquiv.mk)",
+     "probe_output": "p12_k2.out: comp_toLin' and equiv_congr compiled (no errors at their lines); @Matrix.toLinearEquiv' : (P : Matrix n n R) → Invertible P → (n → R) ≃ₗ[R] n → R"
+    },
+    {
+     "name": "Matrix.IsHermitian.spectral_theorem + Unitary.conjStarAlgAut_apply (real unfolding Uᵀ M U = diagonal eig)",
+     "probe_output": "p15_fixes.out: real_spectral compiled (only error in file is the bridge tail rfl at line 70); p8: hU : M = ((Unitary.conjStarAlgAut ℝ (Matrix ..)) h.eigenvectorUnitary) (diagonal (RCLike.ofReal ∘ h.eigenvalues)); Matrix.conjStarAlgAut_apply = Unknown"
+    },
+    {
+     "name": "unitary.coe_star_mul_self / coe_mul_star_self, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial, RCLike.ofReal_real_eq_id",
+     "probe_output": "p12_k2.out: unitary_UtU compiled; p2: RCLike.ofReal_real_eq_id : RCLike.ofReal = id"
+    },
+    {
+     "name": "Matrix.IsHermitian.det_eq_prod_eigenvalues (over ℝ)",
+     "probe_output": "p2_spectral.out: example M.det = ∏ i, h.eigenvalues i := by simpa using h.det_eq_prod_eigenvalues — compiled"
+    },
+    {
+     "name": "(K2a) sigNeg_eq_card and (K2b) det_pos_iff_even",
+     "probe_output": "p12_k2.out: sigNeg_eq_card and det_pos_iff_even compiled (errors in that file only at real_spectral motive (fixed in p15) and the throwaway det_eq_zero_iff lines)"
+    },
+    {
+     "name": "Matrix.mem_spectrum_iff_isRoot_charpoly + Matrix.eval_charpoly + Matrix.scalar_apply + Matrix.det_neg + IsHermitian.spectrum_real_eq_range_eigenvalues (det(M − s•1)=0 ↔ ∃ i, eig i = s)",
+     "probe_output": "p15_fixes.out: det_eq_zero_iff compiled; p2: @Matrix.eval_charpoly : M.charpoly.eval t = (Matrix.scalar _ t - M).det ; Matrix.eval_det / det_eval = Unknown"
+    },
+    {
+     "name": "(K1) sigPos_comp_le, sigPos_le_comp_add, neg_comp, pad, pad_injective, comp_pad, sigNeg_sub_le, submatrix_sub_smul",
+     "probe_output": "p13b_k1.out: exit=0 (entire file compiles: Submodule.finrank_sup_add_finrank_inf_eq, Submodule.equivMapOfInjective, Submodule.map_comap_eq (needs inf_comm), LinearMap.finrank_range_of_inj, Module.finrank_fin_fun, Fin.snoc_last/snoc_castSucc, Fin.sum_univ_castSucc)"
+    },
+    {
+     "name": "Matrix.det_succ_row / det_succ_column / Fin.succAbove_last / Fin.succAbove_of_castSucc_lt / Fin.succAbove_of_le_castSucc / Fin.succ_last (three-term recurrence)",
+     "probe_output": "p9c_laplace.out: lb_det_rec compiled — the only error is 'No goals to be solved' at 25:19 (an unreachable `omega` after simp); @Matrix.det_succ_row : A.det = ∑ j, (-1) ^ (↑i + ↑j) * A i j * (A.submatrix i.succAbove j.succAbove).det"
+    },
+    {
+     "name": "leadingMinorSeq = det of leading block (incl. k=0), lb_sub_smul, map_lb_sub_smul, lb_isHermitian, lb_n, count_congr, assembly (hypothesis form)",
+     "probe_output": "p17_final.out: single error at 61:6 (cast_det_lb, fixed in p18 via RingHom.map_det + RingHom.mapMatrix_apply + simpa); everything else compiled including `assembly : ... → IsSturmCount H.entries H.isHermitian.eigenvalues`"
+    },
+    {
+     "name": "RingHom.map_det + RingHom.mapMatrix_apply (ℚ→ℝ cast of det)",
+     "probe_output": "p18: @RingHom.map_det : f M.det = (f.mapMatrix M).det ; @RingHom.mapMatrix_apply : f.mapMatrix M = M.map ⇑f ; example ((M.det:ℚ):ℝ) = (M.map (·:ℝ)).det compiled"
+    },
+    {
+     "name": "ℝ/ℂ bridge: IsHermitian.roots_charpoly_eq_eigenvalues, charpoly_map, splits_charpoly, Polynomial.Splits.roots_map_of_injective, Multiset.map_injective, Complex.ofReal_injective, Multiset.countP_map, Multiset.countP_eq_card_filter",
+     "probe_output": "p15_fixes.out: bridge compiled up to hmul' (multiset equality of ℝ- and ℂ-eigenvalues) — only the final `rfl` failed; p17_final.out: the countP tail `rw [Multiset.countP_map, Multiset.countP_eq_card_filter]` compiled. Polynomial.roots_map is deprecated (2025-11-27)"
+    },
+    {
+     "name": "signChanges_succ, signChanges_zero, signChanges_eq_of_step (List.finRange_succ_last, countP_append, countP_map, countP_cons)",
+     "probe_output": "p15_fixes.out: all three compiled; p5: @List.finRange_succ_last : List.finRange (n + 1) = List.map Fin.castSucc (List.finRange n) ++ [Fin.last n]"
+    },
+    {
+     "name": "exists_left_nbhd / exists_right_nbhd / count jump by insert (Finset.lt_min'_iff, Finset.min'_le, Finset.card_insert_of_notMem)",
+     "probe_output": "p14_misc2.out: exit=0 (exists_left_nbhd, signChanges_succ, insert example); p15_fixes.out: exists_right_nbhd compiled"
+    },
+    {
+     "name": "step_generic, step_zero_left, step_zero_right",
+     "probe_output": "p17_final.out: step_generic compiled (clean version); p16_step.out: step_zero_left/step_zero_right compiled by omega (only error was in the old step_generic)"
+    },
+    {
+     "name": "prod sign lemma (Finset.prod_filter_mul_prod_filter_not, Finset.prod_neg, Finset.prod_pos, Odd/Even.neg_one_pow)",
+     "probe_output": "p11_sign.out: probe_prod_pos_iff compiled (file's only errors are in the signChanges rfl branch, fixed in p14)"
+    },
+    {
+     "name": "exists_rat_btwn",
+     "probe_output": "p5_misc.out: @exists_rat_btwn : ∀ {K} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K] {x y : K}, x < y → ∃ q : ℚ, x < ↑q ∧ ↑q < y"
+    },
+    {
+     "name": "In-house: IsSturmCount, countEigsBelow, leadingMinorSeq, signChanges, IsUnreducedTridiagonal, RatHermitian.*, bisectLimit_is_eigenvalue_of_sturm, bisectNth_converges_to_ith_of_sturm, isSturmCount_of_eigenvalues, target statement",
+     "probe_output": "p6_inhouse.out: exit=0; @IsSturmCount : {n : ℕ} → Matrix (Fin n) (Fin n) ℚ → (Fin n → ℝ) → Prop ; @bisectLimit_is_eigenvalue_of_sturm : ∀ {n} (H : RatHermitian n) (hn : 0 < n) (i : Fin n), IsSturmCount H.entries ⋯.eigenvalues → (H.computableEigenvalues hn i).toReal ∈ spectrum ℝ H.toRealMatrix ; target `example ... : IsSturmCount H.entries H.isHermitian.eigenvalues := by sorry` typechecks"
+    },
+    {
+     "name": "In-house: PhysProof.Analysis.Hermitian.courant_fischer_min_max (checked for interlacing — none)",
+     "probe_output": "p6_inhouse.out: @Analysis.Hermitian.courant_fischer_min_max : ∀ {H} [NormedAddCommGroup H] ... (T : H →L[ℂ] H), IsSelfAdjoint T → ∀ k < finrank ℂ H, HasEigenvalue T ↑(courantFischerValue T k); grep 'interlac' in CourantFischerMinMax.lean hits only comments (lines 1152, 1324, 1422); no interlacing theorem stated"
+    }
+   ],
+   "not_found": [
+    "Matrix.LDL.lower / Matrix.LDL.diag / Matrix.LDL.lower_conj_diag — Unknown constants; `import Mathlib.LinearAlgebra.Matrix.LDL` now only emits a 'module deprecated' warning (empty). The pivot variant has NO Mathlib LDLᵀ at all (it was PosDef-only even before). In-house tridiagonal LDLᵀ priced at ~150 LOC + det L = 1 ~30 LOC; not needed on the recommended route.",
+    "Cauchy interlacing (in-house): CourantFischerMinMax.lean states only `courant_fischer_min_max : HasEigenvalue T (courantFischerValue T k)`; no identification with sorted eigenvalues₀ and no interlacing theorem; 'interlac' occurs only in comments. Replacement = S8 (110 LOC, verified).",
+    "Sturm sequences / Matrix.inertia in Mathlib: grep -rln Sturm → nothing; inertia hits are only number-theoretic RamificationInertia. Replacement = S6–S8.",
+    "QuadraticForm.sigNeg / QuadraticForm.sigPos / QuadraticForm.weightedSumSquares / QuadraticForm.le_sigPos_of_posDef — wrong namespaces; the actual names are root-level `sigNeg`, `sigPos`, `le_sigPos_of_posDef`, `exists_finrank_eq_sigPos_and_posDef`, `sigPos_neg` and `QuadraticMap.weightedSumSquares`.",
+    "Matrix.toQuadraticMap'_apply — does not exist; use `simp [Matrix.toQuadraticMap', LinearMap.BilinMap.toQuadraticMap_apply, Matrix.toLinearMap₂'_apply']` (verified).",
+    "Matrix.conjStarAlgAut_apply — actual name `Unitary.conjStarAlgAut_apply` (Mathlib/Algebra/Star/UnitaryStarAlgAut.lean).",
+    "Matrix.eval_det / Matrix.det_eval — use `Matrix.eval_charpoly : M.charpoly.eval t = (Matrix.scalar _ t - M).det`.",
+    "Matrix.IsSymm.isHermitian / Matrix.isHermitian_iff_isSymm — absent; real symmetric ⇒ IsHermitian is a 2-line `ext; simp [Matrix.conjTranspose_apply, hs]` (verified).",
+    "QuadraticMap.neg_comp — absent; `(-Q).comp f = -(Q.comp f)` by `ext; simp [comp_apply, neg_apply]` (verified).",
+    "Finset.prod_sign / SignType.sign_prod — absent; the in-house `prod_pos_iff_even` (45 LOC) is verified instead.",
+    "Polynomial.roots_map — deprecated since 2025-11-27; use `Polynomial.Splits.roots_map_of_injective (hf : f.Splits) (hi : Function.Injective i)` (i implicit) — verified.",
+    "Finset.min'_lt_iff — absent; use `Finset.lt_min'_iff` (after `show 0 < S.min' hS`).",
+    "Matrix.dotProduct — now root-level `dotProduct` (notation ⬝ᵥ).",
+    "Deprecations to respect: Fin.coe_castSucc → Fin.val_castSucc; push_neg → `push Not`; countEigsBelow_eq_spectrum_count's `[Fintype (Fin n)] [DecidableEq (Fin n)]` binders are redundant."
+   ],
+   "zero_handling": "signChanges counts pair k as a change iff d_k·d_{k+1} < 0 ∨ (d_k = 0 ∧ d_{k+1} ≠ 0), where d_j(t) = leadingMinorSeq (A − t•1) j = det(A_j − t·1) (also for j = 0, d_0 = 1). The plan matches this to the STRICT count N_j(t) = #{i : eig_i(A_j) < t} by proving, for every rational t and every k < n, N_{k+1}(t) − N_k(t) = c_k(t) := [d_k d_{k+1} < 0 ∨ (d_k = 0 ∧ d_{k+1} ≠ 0)]. Ingredients valid at ALL real t: (K1) 0 ≤ N_{k+1} − N_k ≤ 1 (sigNeg restriction); (K2) if d_j(t) ≠ 0 then sign d_j(t) = (−1)^{N_j(t)} (det = ∏(eig − t), no zero factor); (K3) d_j(t) = 0 ⟺ t ∈ range eig(A_j) ⟺ t is an eigenvalue of the j×j block. Case A (d_k, d_{k+1} ≠ 0): the `a==0` clause is false, c_k = [d_k d_{k+1} < 0] = [N_{k+1} − N_k odd] = N_{k+1} − N_k. Case B (d_k(t) = 0, d_{k+1}(t) ≠ 0 — t is an eigenvalue of A_k but not of A_{k+1}; the convention returns c_k = 1): choose rationals t′ < t < t″ with no eigenvalue of A_k or A_{k+1} in [t′,t) ∪ (t,t″] (finite sets; S9). Case A holds at t′ and t″ with values c′,c″ ≤ 1. N_{k+1}(t′) = N_{k+1}(t) = N_{k+1}(t″) (t not an eigenvalue of A_{k+1}); N_k(t′) = N_k(t) and N_k(t″) ≥ N_k(t)+1 (t is one). Hence c′ − c″ = N_k(t″) − N_k(t′) ≥ 1, forcing c′ = 1, c″ = 0 and (as a by-product) multiplicity exactly 1; so N_{k+1}(t) = N_{k+1}(t′) = N_k(t′) + 1 = N_k(t) + 1 = N_k(t) + c_k(t). Case C (d_k(t) ≠ 0, d_{k+1}(t) = 0 — t is an eigenvalue of A_{k+1}, not of A_k; convention returns c_k = 0 since (nonzero, 0) is not a change): same t′,t″; N_k constant on [t′,t″]; N_{k+1}(t′) = N_{k+1}(t), N_{k+1}(t″) ≥ N_{k+1}(t)+1; c″ = N_{k+1}(t″) − N_k(t) ≤ 1 gives N_{k+1}(t) ≤ N_k(t), and K1 gives ≥, so N_{k+1}(t) = N_k(t) = N_k(t) + 0. Case D (both zero) is impossible by the three-term recurrence d_{k+2} = (a_{k+1} − t)d_{k+1} − b_{k+1}² d_k with b ≠ 0 (unreduced) and d_0 = 1 — the ONLY place tridiagonality is used; it is also why the s802 countermodel (a (0,0) pair) is excluded. When t is an eigenvalue of A itself (d_n(t) = 0), the last pair is Case C: (d_{n−1}(t) ≠ 0, 0) contributes 0 and N_n(t) = N_{n−1}(t), so t is NOT counted — exactly the strict `<` of IsSturmCount (1×1 sanity check: minors (1, a − t), count 1 iff a < t). Multiplicity never needs to be assumed; simplicity of the spectrum falls out of Case B/C. No polynomial-in-t machinery, no continuity, no IVT and no sign persistence are needed anywhere, because the generic case is re-derived from scratch at the perturbed thresholds rather than compared pairwise with the sequence at t. Telescoping Σ_{k<n} c_k(t) = N_n(t) − N_0(t) = N_n(t) then gives countEigsBelow A t = N_n(t), and the ℝ/ℂ multiset bridge turns N_n(t) into the count over H.isHermitian.eigenvalues.",
+   "risks": [
+    "RISK 1 — S11 (the concrete step lemma) is the only unverified assembly and carries dependent-type friction: `IsHermitian.eigenvalues` depends on the Hermitian proof, so any `rw` that changes the matrix under it fails with 'motive is not type correct' (observed in p12 real_spectral; fixed by rewriting via congrArg on a side equation). S11 juggles four counts (blocks k, k+1 at t′, t″), the ℚ→ℝ casts of the minors (cast_det_leadingBlock, map_leadingBlock_sub_smul, Rat.cast_pos/ne_zero) and eight neighbourhood facts. Mitigation: state S6/S7/S8/S9 for an arbitrary `(M) (h : M.IsHermitian)` and never rewrite M; use the verified `count_congr` (subst) for propositional block equalities; keep `blockCount` as a `dite` over `k ≤ n`. Realistic LOC 150–250 rather than 160 if the cast plumbing fights back; this is where the ±150 LOC of the total estimate lives.",
+    "RISK 2 — ℚ/ℝ threshold mixing: minors and t live in ℚ (leadingMinorSeq is over ℚ), counts and ε live in ℝ, and t′,t″ must be rational (exists_rat_btwn) so Case A can be invoked at them. Every inequality crosses a cast (`Rat.cast_lt`, `Rat.cast_sub`, `Rat.cast_pos`). Evidence: p17 map_leadingBlock_sub_smul needed `split_ifs <;> simp` for the cast of `t • 1`, and the s904 section already spends ~10 lines per lemma on `exact_mod_cast`/`push_cast`. Cost creep +50–100 LOC; no correctness risk.",
+    "RISK 3 — Mathlib API drift on this checkout: `Polynomial.roots_map` is deprecated (2025-11-27) for `Splits.roots_map_of_injective` (injectivity argument only, hom implicit); `Matrix.LDL` is a deprecated empty module (so the pivot alternative has zero Mathlib support); `Fin.coe_castSucc`, `push_neg` deprecated; sig* lemmas are root-level not `QuadraticForm.*`. An implementing agent that guesses names from older Mathlib will lose a build cycle per guess — every name in this plan was compiled, so use them verbatim. Also `QuadraticMap.toMatrix'_comp` requires `[Invertible (2:ℝ)]`; the plan avoids toMatrix' entirely by proving the congruence at the `toQuadraticMap'` apply level (verified comp_toLin'). Residual risk: the `Invertible U` from the unitary needs `⟨Uᵀ, hUU, hUU'⟩` with the two products in the right order (verified in p12)."
+   ],
+   "total_loc": 900,
+   "confidence": 0.8,
+   "probe_dir": "/tmp/claude-1000/-home-mischa-projects-PhysProof/7b323a31-12ca-42a2-a9e1-55b5826d099a/scratchpad/sturm-design/inertia"
+  },
+  {
+   "route": "MATRIX / INTERLACING (inertia-count form): leading blocks as RatHermitian, det(A_k − tI) = ∏(λ_i − t) via Mathlib's IsHermitian.charpoly_eq, sign = (−1)^{ν_k(t)}, weak Cauchy interlacing in COUNT form proved DIRECTLY by an inertia/dimension argument (not from the in-house Courant–Fischer file), three-term recurrence by two Laplace expansions, and an abstract sign-change induction.",
+   "recommended": true,
+   "argument": "Fix H : RatHermitian n unreduced tridiagonal and a rational t. Let A_k = leadingBlock H.entries k (k ≤ n), K_k := H.leading k : RatHermitian k, p_k(t) := det(A_k − tI) ∈ ℚ (p_0 = 1 = det of the empty matrix, and leadingMinorSeq (H.entries − t•1) ⟨k,_⟩ = p_k for ALL k), and ν_k(t) := #{j : Fin k | K_k.isHermitian.eigenvalues j < t}. (c) Over ℂ, det(M − tI) = (−1)^k charpoly.eval t = ∏(λ_j − t) by Matrix.IsHermitian.charpoly_eq + Matrix.eval_charpoly + det_neg; cast back to ℝ by injectivity, so p_k = 0 ⇔ some λ_j = t, and when p_k ≠ 0, 0 < p_k ⇔ Even ν_k (split the real product into negative and nonnegative factors). (d) Inertia: for Hermitian M on ℂ^m with orthonormal eigenbasis b, re⟪x,Mx⟫ = Σ λ_i‖⟪b_i,x⟫‖² and ‖x‖² = Σ‖⟪b_i,x⟫‖² (both from OrthonormalBasis.sum_inner_mul_inner and mulVec_eigenvectorBasis). Lemma A: any subspace W on which re⟪x,Mx⟫ < t‖x‖² (x ≠ 0) has finrank W ≤ ν(t), because W ⊓ span{b_i : λ_i ≥ t} = ⊥ and finrank_sup_add_finrank_inf_eq. Lemma B: span{b_i : λ_i < t} has finrank ν(t) and is t-negative. Interlacing ν_k ≤ ν_{k+1} ≤ ν_k + 1 (for every REAL threshold) follows by zero-padding ℂ^k → ℂ^{k+1} (a t-negative W for A_k pads to one for A_{k+1}, so ν_k ≤ ν_{k+1}) and by intersecting a t-negative W for A_{k+1} with the kernel of the last coordinate (dimension drops by ≤ 1, pulls back to a t-negative subspace for A_k, so ν_{k+1} − 1 ≤ ν_k). (e) Laplace along the last row (two terms) then along the last column of the (k,k+1)-minor (one term) gives p_{k+2} = (a_{k+1} − t) p_{k+1} − b_k² p_k with b_k = A k (k+1) ≠ 0; hence no two consecutive p's vanish (induction down to p_0 = 1) and p_{k+1} = 0 ⇒ p_k p_{k+2} = −b_k² p_k² < 0. Zero law (Z): if p_{k+1}(t) = 0 and p_k(t) ≠ 0 then ν_{k+1}(t) = ν_k(t): pick δ > 0 below every eigenvalue gap above t of both blocks, so the strict counts at t+δ are the ≤-counts at t; interlacing at t+δ gives ν̄_{k+1}(t) ≤ ν̄_k(t) + 1 = ν_k(t) + 1 while ν̄_{k+1}(t) ≥ ν_{k+1}(t) + 1 since t is an eigenvalue of A_{k+1}; with ν_k ≤ ν_{k+1} this is equality. (f) Abstract induction: with S_k := sign changes in (p_0..p_k) under signChanges' convention, the invariant is simply S_k = ν_k for all k ≤ n, proved from interlacing + sign law + no-consecutive-zeros + opposite-signs-around-a-zero + Z; the pair (p_k,p_{k+1}) contributes 1 iff parities of ν_k, ν_{k+1} differ (both nonzero), 0 for (nonzero, 0) [and Z says ν does not move], 1 for (0, nonzero) [and ν moves by exactly 1]. At k = n, countEigsBelow = S_n = ν_n = #{H.isHermitian.eigenvalues < t} after H.leading n le_rfl = H (cases; rfl), which is IsSturmCount. The in-house Courant–Fischer file gives nothing usable here: courant_fischer_min_max only asserts HasEigenvalue of the inf-sup value, its helpers are stated for LinearMap.IsSymmetric.eigenvectorBasis rfl on an abstract H, and Matrix.IsHermitian.eigenvalues is eigenvalues₀ composed with the opaque Fintype.equivOfCardEq — translating would cost more than the ~250-LOC direct inertia proof, which is now compiled.",
+   "sublemmas": [
+    {
+     "name": "S1 leading-block plumbing (leadingBlock, RatHermitian.leading, leading_self, leadingMinorSeq_eq_det_leadingBlock, leadingBlock_sub_smul_one, RatHermitian.countLt, countLt_leading_self, countLt_zero, countLt_le)",
+     "statement": "def leadingBlock {n} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) : Matrix (Fin k) (Fin k) ℚ := A.submatrix (Fin.castLE hk) (Fin.castLE hk);  def RatHermitian.leading {n} (H : RatHermitian n) (k) (hk : k ≤ n) : RatHermitian k := ⟨leadingBlock H.entries k hk, fun i j => H.sym _ _⟩;  theorem RatHermitian.leading_self (H : RatHermitian n) : H.leading n le_rfl = H (proof: cases H; rfl);  theorem leadingMinorSeq_eq_det_leadingBlock (A) (k) (hk : k ≤ n) : leadingMinorSeq A ⟨k, by omega⟩ = (leadingBlock A k hk).det (covers k = 0 via Matrix.det_isEmpty);  theorem leadingBlock_sub_smul_one (A) (t : ℚ) (k) (hk) : leadingBlock (A - t • 1) k hk = leadingBlock A k hk - t • 1;  noncomputable def RatHermitian.countLt {k} (K : RatHermitian k) (t : ℝ) : ℕ := (Finset.univ.filter (fun j => K.isHermitian.eigenvalues j < t)).card;  theorem RatHermitian.countLt_leading_self (H) (t) : (H.leading n le_rfl).countLt t = (Finset.univ.filter (fun j => H.isHermitian.eigenvalues j < t)).card (proof: rw [leading_self]; rfl — countLt must take the WHOLE RatHermitian as argument or the motive is not type-correct)",
+     "loc": 45,
+     "uses": [
+      "Matrix.det_isEmpty",
+      "Matrix.submatrix_sub",
+      "Matrix.submatrix_smul",
+      "Matrix.submatrix_one",
+      "Fin.castLE_injective"
+     ],
+     "depends_on": [],
+     "parallel_group": "A"
+    },
+    {
+     "name": "S2 determinant = product of shifted eigenvalues, zero test, sign law (det_sub_smul_one_eq_prod, det_sub_smul_one_cast, det_sub_smul_one_eq_prod_real, det_sub_smul_one_eq_zero_iff, prod_eq_neg_one_pow_mul_prod_abs, det_sub_smul_one_pos_iff)",
+     "statement": "theorem det_sub_smul_one_eq_prod {m} (M : Matrix (Fin m) (Fin m) ℂ) (hM : M.IsHermitian) (t : ℂ) : Matrix.det (M - t • 1) = ∏ i, (((hM.eigenvalues i : ℝ) : ℂ) - t);  theorem det_sub_smul_one_eq_prod_real {m} (K : RatHermitian m) (t : ℚ) : ((Matrix.det (K.entries - t • 1) : ℚ) : ℝ) = ∏ i, (K.isHermitian.eigenvalues i - (t : ℝ));  theorem det_sub_smul_one_eq_zero_iff (K : RatHermitian m) (t : ℚ) : Matrix.det (K.entries - t • 1) = 0 ↔ ∃ i, K.isHermitian.eigenvalues i = (t : ℝ);  theorem det_sub_smul_one_pos_iff (K : RatHermitian m) (t : ℚ) (hne : ∀ i, K.isHermitian.eigenvalues i ≠ (t : ℝ)) : 0 < Matrix.det (K.entries - t • 1) ↔ Even (Finset.univ.filter (fun j => K.isHermitian.eigenvalues j < (t : ℝ))).card",
+     "loc": 80,
+     "uses": [
+      "Matrix.IsHermitian.charpoly_eq",
+      "Matrix.eval_charpoly",
+      "Matrix.det_neg",
+      "Matrix.scalar_apply",
+      "Matrix.smul_one_eq_diagonal",
+      "Polynomial.eval_prod",
+      "RingHom.map_det",
+      "Complex.ofReal_injective",
+      "Finset.prod_eq_zero_iff",
+      "Finset.prod_filter_mul_prod_filter_not",
+      "Finset.prod_pos",
+      "Odd.neg_one_pow",
+      "Even.neg_one_pow"
+     ],
+     "depends_on": [],
+     "parallel_group": "A"
+    },
+    {
+     "name": "S3 quadratic form in the eigenbasis (toEuclideanLin_eigenvectorBasis, inner_eigenvectorBasis_toEuclideanLin, re_inner_toEuclideanLin_self_eq_sum, norm_sq_eq_sum_eigenvectorBasis, inner_eq_zero_of_mem_span, finrank_span_eigenvectorBasis_subset)",
+     "statement": "theorem re_inner_toEuclideanLin_self_eq_sum {m} {M : Matrix (Fin m) (Fin m) ℂ} (hM : M.IsHermitian) (x : EuclideanSpace ℂ (Fin m)) : RCLike.re (inner ℂ x (Matrix.toEuclideanLin M x)) = ∑ i, hM.eigenvalues i * ‖inner ℂ (hM.eigenvectorBasis i) x‖ ^ 2;  theorem norm_sq_eq_sum_eigenvectorBasis (hM) (x) : ‖x‖ ^ 2 = ∑ i, ‖inner ℂ (hM.eigenvectorBasis i) x‖ ^ 2;  theorem inner_eq_zero_of_mem_span (hM) (S : Finset (Fin m)) (x) (hx : x ∈ Submodule.span ℂ (Set.range (fun i : S => hM.eigenvectorBasis i))) (j) (hj : j ∉ S) : inner ℂ (hM.eigenvectorBasis j) x = 0;  theorem finrank_span_eigenvectorBasis_subset (hM) (S : Finset (Fin m)) : Module.finrank ℂ (Submodule.span ℂ (Set.range (fun i : S => hM.eigenvectorBasis i))) = S.card",
+     "loc": 70,
+     "uses": [
+      "Matrix.IsHermitian.mulVec_eigenvectorBasis",
+      "Matrix.toEuclideanLin_apply (deprecated; Matrix.toLpLin_apply)",
+      "Matrix.isSymmetric_toEuclideanLin_iff",
+      "RCLike.real_smul_eq_coe_mul",
+      "inner_smul_left",
+      "inner_smul_right",
+      "inner_conj_symm",
+      "RCLike.conj_mul",
+      "OrthonormalBasis.sum_inner_mul_inner",
+      "inner_self_eq_norm_sq",
+      "Submodule.mem_span_range_iff_exists_fun",
+      "orthonormal_iff_ite",
+      "Orthonormal.linearIndependent",
+      "finrank_span_eq_card",
+      "Fintype.card_coe"
+     ],
+     "depends_on": [],
+     "parallel_group": "A"
+    },
+    {
+     "name": "S4 three-term recurrence (det_last_row_two_terms, det_last_column_one_term, succAbove_castSucc_last_comp_castSucc, succAbove_castSucc_last_last, castLE_comp_castSucc, castLE_comp_castSucc_castSucc, leadingBlock_det_recurrence)",
+     "statement": "theorem leadingBlock_det_recurrence {n} (A : Matrix (Fin n) (Fin n) ℚ) (htri : ∀ i j : Fin n, i.val + 1 < j.val ∨ j.val + 1 < i.val → A i j = 0) (t : ℚ) (k : ℕ) (hk : k + 2 ≤ n) : (leadingBlock (A - t • 1) (k + 2) hk).det = (A ⟨k + 1, _⟩ ⟨k + 1, _⟩ - t) * (leadingBlock (A - t • 1) (k + 1) _).det - (A ⟨k + 1, _⟩ ⟨k, _⟩ * A ⟨k, _⟩ ⟨k + 1, _⟩) * (leadingBlock (A - t • 1) k _).det   (symmetry turns the product into a square in the glue);  helper: theorem det_last_row_two_terms {k} (B : Matrix (Fin (k+2)) (Fin (k+2)) ℚ) (hrow : ∀ j, j.val + 1 < k + 1 → B (Fin.last (k+1)) j = 0) : B.det = B last last * (B.submatrix castSucc castSucc).det - B last (castSucc (last k)) * (B.submatrix castSucc (castSucc (last k)).succAbove).det;  theorem det_last_column_one_term {k} (C : Matrix (Fin (k+1)) (Fin (k+1)) ℚ) (hcol : ∀ i, i ≠ Fin.last k → C i (Fin.last k) = 0) : C.det = C (last k) (last k) * (C.submatrix castSucc castSucc).det",
+     "loc": 110,
+     "uses": [
+      "Matrix.det_succ_row",
+      "Matrix.det_succ_column",
+      "Fintype.sum_eq_add",
+      "Finset.sum_eq_single",
+      "Fin.succAbove_last",
+      "Fin.succAbove_of_castSucc_lt",
+      "Fin.succAbove_of_le_castSucc",
+      "Matrix.submatrix_submatrix",
+      "Function.comp_assoc",
+      "Matrix.one_apply_ne"
+     ],
+     "depends_on": [
+      "S1"
+     ],
+     "parallel_group": "A"
+    },
+    {
+     "name": "S5 signChanges combinatorics (sturmChange, signChanges_zero, signChanges_succ, sturmChange_of_zero_left/right, sturmChange_of_ne, signChanges_eq_of_sturm_data)",
+     "statement": "def sturmChange (a b : ℚ) : Bool := a * b < 0 || (a == 0 && b != 0);  theorem signChanges_succ {k} (f : Fin (k + 2) → ℚ) : signChanges f = signChanges (fun i : Fin (k + 1) => f (Fin.castSucc i)) + (if sturmChange (f ⟨k, _⟩) (f ⟨k + 1, _⟩) then 1 else 0);  theorem signChanges_eq_of_sturm_data (n : ℕ) (p : ℕ → ℚ) (ν : ℕ → ℕ) (h0 : p 0 = 1) (hν0 : ν 0 = 0) (hinter : ∀ k, k + 1 ≤ n → ν k ≤ ν (k + 1) ∧ ν (k + 1) ≤ ν k + 1) (hsign : ∀ k, k ≤ n → p k ≠ 0 → (0 < p k ↔ Even (ν k))) (hnocz : ∀ k, k + 1 ≤ n → ¬ (p k = 0 ∧ p (k + 1) = 0)) (hopp : ∀ k, k + 2 ≤ n → p (k + 1) = 0 → p k * p (k + 2) < 0) (hZ : ∀ k, k + 1 ≤ n → p (k + 1) = 0 → ν (k + 1) = ν k) : signChanges (fun i : Fin (n + 1) => p i.val) = ν n",
+     "loc": 100,
+     "uses": [
+      "List.finRange_succ_last",
+      "List.countP_append",
+      "List.countP_map",
+      "List.countP_cons",
+      "Nat.even_iff",
+      "mul_neg_iff",
+      "mul_pos_iff",
+      "omega (needs `have e : ν (j+1+1) = ν (j+2) := rfl` to unify atoms)"
+     ],
+     "depends_on": [],
+     "parallel_group": "A"
+    },
+    {
+     "name": "S6 zero-padding and dimension plumbing (padLin, padLin_apply_castSucc/last, padLin_injective, norm_padLin, inner_padLin_toEuclideanLin, exists_padLin_of_last_eq_zero, lastCoord, lastCoord_apply, finrank_ker_lastCoord, finrank_inf_ker_last, finrank_map_padLin, finrank_comap_padLin)",
+     "statement": "def padLin (k : ℕ) : EuclideanSpace ℂ (Fin k) →ₗ[ℂ] EuclideanSpace ℂ (Fin (k + 1)) := { toFun := fun x => WithLp.toLp 2 (Fin.snoc (WithLp.ofLp x) 0), .. };  theorem norm_padLin (k) (x) : ‖padLin k x‖ = ‖x‖;  theorem inner_padLin_toEuclideanLin (k) (M : Matrix (Fin (k+1)) (Fin (k+1)) ℂ) (x) : inner ℂ (padLin k x) (Matrix.toEuclideanLin M (padLin k x)) = inner ℂ x (Matrix.toEuclideanLin (M.submatrix Fin.castSucc Fin.castSucc) x);  noncomputable def lastCoord (k) : EuclideanSpace ℂ (Fin (k+1)) →ₗ[ℂ] ℂ := ((EuclideanSpace.proj (Fin.last k) : _ →L[ℂ] ℂ) : _ →ₗ[ℂ] ℂ);  theorem finrank_inf_ker_last (k) (W : Submodule ℂ (EuclideanSpace ℂ (Fin (k+1)))) : Module.finrank ℂ W ≤ Module.finrank ℂ (W ⊓ LinearMap.ker (lastCoord k) : Submodule ℂ _) + 1;  theorem finrank_map_padLin (k) (W) : Module.finrank ℂ (W.map (padLin k)) = Module.finrank ℂ W;  theorem finrank_comap_padLin (k) (W') (hW' : ∀ y ∈ W', y (Fin.last k) = 0) : Module.finrank ℂ (W'.comap (padLin k)) = Module.finrank ℂ W'",
+     "loc": 105,
+     "uses": [
+      "Fin.snoc",
+      "Fin.lastCases",
+      "Fin.init",
+      "EuclideanSpace.norm_eq",
+      "Fin.sum_univ_castSucc",
+      "EuclideanSpace.inner_eq_star_dotProduct",
+      "Matrix.toEuclideanLin_apply",
+      "EuclideanSpace.proj",
+      "LinearMap.finrank_range_add_finrank_ker",
+      "LinearMap.range_eq_top",
+      "finrank_top",
+      "Module.finrank_self",
+      "finrank_euclideanSpace_fin",
+      "Submodule.finrank_sup_add_finrank_inf_eq",
+      "Submodule.finrank_le",
+      "Submodule.equivMapOfInjective",
+      "LinearEquiv.finrank_eq",
+      "Submodule.map_comap_eq"
+     ],
+     "depends_on": [],
+     "parallel_group": "A"
+    },
+    {
+     "name": "S7 gap lemma and zero law (exists_gap, exists_gap₂, countLt_eq_of_interlace_of_mem)",
+     "statement": "theorem exists_gap {a} (e : Fin a → ℝ) (t : ℝ) : ∃ δ > 0, ∀ i, e i < t + δ ↔ e i ≤ t;  theorem countLt_eq_of_interlace_of_mem {a b} (e₁ : Fin a → ℝ) (e₂ : Fin b → ℝ) (hinter : ∀ s : ℝ, (Finset.univ.filter (fun i => e₁ i < s)).card ≤ (Finset.univ.filter (fun j => e₂ j < s)).card ∧ (Finset.univ.filter (fun j => e₂ j < s)).card ≤ (Finset.univ.filter (fun i => e₁ i < s)).card + 1) (t : ℝ) (h₂ : ∃ j, e₂ j = t) (h₁ : ∀ i, e₁ i ≠ t) : (Finset.univ.filter (fun j => e₂ j < t)).card = (Finset.univ.filter (fun i => e₁ i < t)).card",
+     "loc": 75,
+     "uses": [
+      "Finset.inf'",
+      "Finset.lt_inf'_iff",
+      "Finset.inf'_le",
+      "Finset.card_lt_card",
+      "Finset.ssubset_iff_of_subset",
+      "lt_min"
+     ],
+     "depends_on": [],
+     "parallel_group": "A"
+    },
+    {
+     "name": "S8 inertia lemmas A and B (quadForm, IsNegSubspace, finrank_le_countLt_of_isNegSubspace, exists_isNegSubspace_finrank_eq_countLt)",
+     "statement": "noncomputable def quadForm (M : Matrix (Fin m) (Fin m) ℂ) (x : EuclideanSpace ℂ (Fin m)) : ℝ := RCLike.re (inner ℂ x (Matrix.toEuclideanLin M x));  def IsNegSubspace (M) (t : ℝ) (W : Submodule ℂ (EuclideanSpace ℂ (Fin m))) : Prop := ∀ x ∈ W, x ≠ 0 → quadForm M x < t * ‖x‖ ^ 2;  theorem finrank_le_countLt_of_isNegSubspace {M} (hM : M.IsHermitian) (t : ℝ) (W) (hW : IsNegSubspace M t W) : Module.finrank ℂ W ≤ (Finset.univ.filter (fun i => hM.eigenvalues i < t)).card;  theorem exists_isNegSubspace_finrank_eq_countLt (hM) (t) : ∃ W, Module.finrank ℂ W = (Finset.univ.filter (fun i => hM.eigenvalues i < t)).card ∧ IsNegSubspace M t W   (developed with hq := re_inner_toEuclideanLin_self_eq_sum, hn := norm_sq_eq_sum_eigenvectorBasis, hfr := finrank_span_eigenvectorBasis_subset as hypotheses)",
+     "loc": 110,
+     "uses": [
+      "Finset.sum_le_sum",
+      "Finset.sum_lt_sum",
+      "Finset.mul_sum",
+      "mul_le_mul_of_nonneg_right",
+      "mul_lt_mul_of_pos_right",
+      "Finset.sum_nonpos",
+      "Submodule.eq_bot_iff",
+      "Submodule.finrank_sup_add_finrank_inf_eq",
+      "finrank_bot",
+      "Submodule.finrank_le",
+      "finrank_euclideanSpace_fin",
+      "Finset.card_filter_add_card_filter_not"
+     ],
+     "depends_on": [
+      "S3"
+     ],
+     "parallel_group": "B"
+    },
+    {
+     "name": "S9 weak Cauchy interlacing, count form (countLt_interlace)",
+     "statement": "theorem countLt_interlace {k} {M : Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ} (hM : M.IsHermitian) (t : ℝ) : (Finset.univ.filter (fun i => (hM.submatrix Fin.castSucc).eigenvalues i < t)).card ≤ (Finset.univ.filter (fun i => hM.eigenvalues i < t)).card ∧ (Finset.univ.filter (fun i => hM.eigenvalues i < t)).card ≤ (Finset.univ.filter (fun i => (hM.submatrix Fin.castSucc).eigenvalues i < t)).card + 1   (developed with the S6 API and S8 lemmas A/B as hypotheses)",
+     "loc": 70,
+     "uses": [
+      "Matrix.IsHermitian.submatrix",
+      "Submodule.mem_inf",
+      "Submodule.mem_comap",
+      "LinearMap.mem_ker",
+      "map_zero"
+     ],
+     "depends_on": [
+      "S6",
+      "S8"
+     ],
+     "parallel_group": "B"
+    },
+    {
+     "name": "S10 glue: minorSeq, nuSeq, countEigsBelow_eq_signChanges_minorSeq, sturm_count_of_unreducedTridiagonal",
+     "statement": "noncomputable def minorSeq (A : Matrix (Fin n) (Fin n) ℚ) (t : ℚ) (k : ℕ) : ℚ := if hk : k ≤ n then (leadingBlock (A - t • 1) k hk).det else 0;  noncomputable def nuSeq (H : RatHermitian n) (t : ℝ) (k : ℕ) : ℕ := if hk : k ≤ n then (H.leading k hk).countLt t else 0;  theorem countEigsBelow_eq_signChanges_minorSeq (A) (t) : countEigsBelow A t = signChanges (fun i : Fin (n + 1) => minorSeq A t i.val);  theorem sturm_count_of_unreducedTridiagonal {n} (H : RatHermitian n) (htri : IsUnreducedTridiagonal H.entries) : IsSturmCount H.entries H.isHermitian.eigenvalues  — body: intro t; rewrite to signChanges/nuSeq; derive hrec (S4 + H.sym), hb (htri.2), hzero (S1+S2), hnocz (induction on k via hrec), hopp (nlinarith from hrec), hsign (S2), hinter (S9 applied to (H.leading (k+1) hk).isHermitian — the identification countLtC ((H.leading (k+1) hk).isHermitian.submatrix Fin.castSucc) t = (H.leading k _).countLt t is rfl), hZ (S7); exact signChanges_eq_of_sturm_data. Then bisectLimit_is_eigenvalue := bisectLimit_is_eigenvalue_of_sturm H hn i (sturm_count_of_unreducedTridiagonal H htri) and bisectNth_converges_to_ith := bisectNth_converges_to_ith_of_sturm … (sturm_count_of_unreducedTridiagonal H htri) — after moving the two sorry'd theorems below the s904 decomposition section.",
+     "loc": 130,
+     "uses": [
+      "IsUnreducedTridiagonal",
+      "RatHermitian.sym",
+      "mul_eq_zero",
+      "pow_eq_zero_iff",
+      "nlinarith",
+      "positivity"
+     ],
+     "depends_on": [
+      "S1",
+      "S2",
+      "S4",
+      "S5",
+      "S7",
+      "S9"
+     ],
+     "parallel_group": "C"
+    }
+   ],
+   "verified_lemmas": [
+    {
+     "name": "Matrix.IsHermitian.charpoly_eq",
+     "probe_output": "p1_names: @Matrix.IsHermitian.charpoly_eq : ∀ … (hA : A.IsHermitian), A.charpoly = ∏ i, (Polynomial.X - Polynomial.C ↑(hA.eigenvalues i))"
+    },
+    {
+     "name": "Matrix.eval_charpoly",
+     "probe_output": "p1_names: @Matrix.eval_charpoly : ∀ … (M : Matrix m m R) (t : R), Polynomial.eval t M.charpoly = ((Matrix.scalar m) t - M).det"
+    },
+    {
+     "name": "Matrix.IsHermitian.det_eq_prod_eigenvalues",
+     "probe_output": "p1_names: A.det = ∏ i, ↑(hA.eigenvalues i)  (available; NOT used on the main path — charpoly_eq is used instead because it shifts by t)"
+    },
+    {
+     "name": "Matrix.IsHermitian.mulVec_eigenvectorBasis",
+     "probe_output": "p1_names: A.mulVec (hA.eigenvectorBasis j).ofLp = hA.eigenvalues j • (hA.eigenvectorBasis j).ofLp"
+    },
+    {
+     "name": "Matrix.IsHermitian.eigenvalues₀_antitone / eigenvalues def",
+     "probe_output": "p1_names: Antitone hA.eigenvalues₀; Mathlib/Analysis/Matrix/Spectrum.lean:65 eigenvalues i := eigenvalues₀ ((Fintype.equivOfCardEq (Fintype.card_fin _)).symm i) — opaque bijection, so the count form is used throughout"
+    },
+    {
+     "name": "Matrix.isSymmetric_toEuclideanLin_iff",
+     "probe_output": "p1_names: (Matrix.toEuclideanLin A).IsSymmetric ↔ A.IsHermitian"
+    },
+    {
+     "name": "Matrix.det_succ_row / det_succ_column",
+     "probe_output": "p1_names: A.det = ∑ j, (-1) ^ (↑i + ↑j) * A i j * (A.submatrix i.succAbove j.succAbove).det (and the column version)"
+    },
+    {
+     "name": "Fin.succAbove_last",
+     "probe_output": "p1_names: (Fin.last n).succAbove = Fin.castSucc"
+    },
+    {
+     "name": "Fintype.sum_eq_add",
+     "probe_output": "p1_names: a ≠ b → (∀ x, x ≠ a ∧ x ≠ b → f x = 0) → ∑ x, f x = f a + f b"
+    },
+    {
+     "name": "Matrix.submatrix_one / submatrix_sub / submatrix_smul",
+     "probe_output": "p1_names: Function.Injective e → Matrix.submatrix 1 e e = 1; (A - B).submatrix = A.submatrix - B.submatrix; (r • A).submatrix = r • A.submatrix"
+    },
+    {
+     "name": "Matrix.det_isEmpty",
+     "probe_output": "p1_names: [IsEmpty n] {A : Matrix n n R}, A.det = 1"
+    },
+    {
+     "name": "RingHom.map_det",
+     "probe_output": "p1_names: f M.det = (f.mapMatrix M).det"
+    },
+    {
+     "name": "Matrix.det_neg",
+     "probe_output": "p1_names: (-A).det = (-1) ^ Fintype.card n * A.det"
+    },
+    {
+     "name": "OrthonormalBasis.sum_inner_mul_inner",
+     "probe_output": "p1_names: ∑ i, inner 𝕜 x (b i) * inner 𝕜 (b i) y = inner 𝕜 x y"
+    },
+    {
+     "name": "Submodule.finrank_sup_add_finrank_inf_eq",
+     "probe_output": "p1_names: finrank (s ⊔ t) + finrank (s ⊓ t) = finrank s + finrank t"
+    },
+    {
+     "name": "finrank_span_eq_card",
+     "probe_output": "p1_names: LinearIndependent R b → finrank R (span R (Set.range b)) = Fintype.card ι"
+    },
+    {
+     "name": "Submodule.equivMapOfInjective + LinearEquiv.finrank_eq",
+     "probe_output": "p1_names: (f : M →ₛₗ[σ₁₂] M₂) → Injective f → (p) → p ≃ₛₗ p.map f; finrank M = finrank N"
+    },
+    {
+     "name": "LinearMap.finrank_range_add_finrank_ker",
+     "probe_output": "p1_names: finrank f.range + finrank f.ker = finrank V"
+    },
+    {
+     "name": "Submodule.mem_span_range_iff_exists_fun",
+     "probe_output": "p1_names: x ∈ span R (Set.range v) ↔ ∃ c, ∑ i, c i • v i = x"
+    },
+    {
+     "name": "EuclideanSpace.inner_eq_star_dotProduct",
+     "probe_output": "p1_names: inner 𝕜 x y = y.ofLp ⬝ᵥ star x.ofLp"
+    },
+    {
+     "name": "Matrix.toEuclideanLin_apply",
+     "probe_output": "p1_names: (Matrix.toEuclideanLin M) v = WithLp.toLp 2 (M.mulVec v.ofLp) — DEPRECATED, use Matrix.toLpLin_apply"
+    },
+    {
+     "name": "List.finRange_succ_last / List.countP_append / List.countP_cons",
+     "probe_output": "p1_names: finRange (n+1) = map castSucc (finRange n) ++ [last n]; countP p (l₁ ++ l₂) = …; countP p (a :: l) = countP p l + if p a then 1 else 0"
+    },
+    {
+     "name": "Finset.sum_lt_sum / Finset.prod_eq_zero_iff / Finset.prod_filter_mul_prod_filter_not / Finset.card_filter_add_card_filter_not",
+     "probe_output": "p1_names + p2b: all four #check lines printed (card_filter_add_card_filter_not is the non-deprecated name)"
+    },
+    {
+     "name": "spectrum.mem_iff / Matrix.isUnit_iff_isUnit_det",
+     "probe_output": "p1_names: r ∈ spectrum R a ↔ ¬IsUnit (algebraMap r - a); IsUnit A ↔ IsUnit A.det (available; not needed on the main path)"
+    },
+    {
+     "name": "RCLike.real_smul_eq_coe_mul",
+     "probe_output": "p4c_quad: r • z = ↑r * z"
+    },
+    {
+     "name": "Fin.castLE_injective",
+     "probe_output": "p2_leading: Function.Injective (Fin.castLE hmn)"
+    },
+    {
+     "name": "IN-HOUSE S1 (p2b_leading.lean)",
+     "probe_output": "EXIT 0 — leadingBlock, leading, leading_self (cases;rfl), countLt, countLt_leading_self, countLt_zero, countLt_le, IsSturmCount assembly example all compile; leadingMinorSeq_eq_det_leadingBlock + leadingBlock_sub_smul_one compiled in p2_leading and p12b_glue"
+    },
+    {
+     "name": "IN-HOUSE S2 (p3c_det.lean)",
+     "probe_output": "EXIT 0 — det_sub_smul_one_eq_prod, det_sub_smul_one_cast, det_sub_smul_one_eq_prod_real, det_sub_smul_one_eq_zero_iff, prod_eq_neg_one_pow_mul_prod_abs, det_sub_smul_one_pos_iff"
+    },
+    {
+     "name": "IN-HOUSE S3 (p4d_quad.lean, inner_eq_zero_of_mem_span in p9b_inertia.lean)",
+     "probe_output": "EXIT 0 — toEuclideanLin_eigenvectorBasis, inner_eigenvectorBasis_toEuclideanLin, re_inner_toEuclideanLin_self_eq_sum, norm_sq_eq_sum_eigenvectorBasis, finrank_span_eigenvectorBasis_subset; inner_eq_zero_of_mem_span EXIT 0 in p9b"
+    },
+    {
+     "name": "IN-HOUSE S4 (p5c_laplace.lean)",
+     "probe_output": "EXIT 0 — det_last_row_two_terms, det_last_column_one_term, succAbove_castSucc_last_comp_castSucc, succAbove_castSucc_last_last, castLE_comp_castSucc(_castSucc), leadingBlock_det_recurrence"
+    },
+    {
+     "name": "IN-HOUSE S5 (p6_signchanges.lean, p8b_induction.lean)",
+     "probe_output": "EXIT 0 both — signChanges_zero, signChanges_succ (rfl after countP_map), sturmChange lemmas (ℚ BEq is lawful: `simp [h]` closes a == 0), signChanges_eq_of_sturm_data"
+    },
+    {
+     "name": "IN-HOUSE S6 (p7_dim.lean round 1 for norm_padLin/inner_padLin_toEuclideanLin; p7c_dim.lean)",
+     "probe_output": "p7_dim: no errors on padLin, padLin_apply_castSucc/last, padLin_injective, norm_padLin, inner_padLin_toEuclideanLin, exists_padLin_of_last_eq_zero; p7c_dim EXIT 0 — lastCoord, finrank_ker_lastCoord, finrank_inf_ker_last, finrank_map_padLin, finrank_comap_padLin"
+    },
+    {
+     "name": "IN-HOUSE S7 (p11b_gap.lean)",
+     "probe_output": "EXIT 0 — exists_gap, exists_gap₂, countLt_eq_of_interlace_of_mem"
+    },
+    {
+     "name": "IN-HOUSE S8 (p9b_inertia.lean)",
+     "probe_output": "EXIT 0 — finrank_le_countLt_of_isNegSubspace (Lemma A), exists_isNegSubspace_finrank_eq_countLt (Lemma B), with hq/hn/hfr as hypotheses"
+    },
+    {
+     "name": "IN-HOUSE S9 (p10b_interlace.lean)",
+     "probe_output": "EXIT 0 — countLt_interlace with padLin API + lemA/lemB as hypotheses"
+    },
+    {
+     "name": "IN-HOUSE S10 glue (p12b_glue.lean)",
+     "probe_output": "EXIT 0 — countLtC_submatrix_leading is `rfl`, countLtC_eq_countLt is `rfl`, countEigsBelow_eq_signChanges_minorSeq, sturm_count_of_unreducedTridiagonal proved from S2/S4/S5/S7/S9 as hypotheses"
+    },
+    {
+     "name": "CourantFischerMinMax.lean (read, not usable)",
+     "probe_output": "courant_fischer_min_max : IsSelfAdjoint T → k < finrank → HasEigenvalue (T : H →ₗ H) ((courantFischerValue T k : ℝ) : ℂ); helpers finrank_span_bottom/top_eigenvectors, rayleighQuotient_le_top_on_bottom_eigenspan, rayleighQuotient_ge_bottom_on_top_eigenspan are stated for hsa.isSymmetric.eigenvectorBasis rfl on abstract H; no interlacing statement — Cauchy interlacing appears only in comments (lines 1471–1499)"
+    }
+   ],
+   "not_found": [
+    "Cauchy interlacing theorem for leading principal submatrices: NOT stated anywhere in PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean (comment-only at lines 1471–1499); replaced in-house by S8+S9 (~180 LOC, compiled)",
+    "Sturm sequence / matrix inertia lemma in Mathlib: not used and not searched for beyond IsHermitian API; the plan does not need one",
+    "LinearMap.finrank_map_le: Unknown constant (p1); not needed — Submodule.equivMapOfInjective + LinearEquiv.finrank_eq used instead",
+    "Finset.exists_pos_of_sum_pos: Unknown constant (p9); replaced by by_contra + Finset.sum_nonpos",
+    "Finset.filter_card_add_filter_neg_card_eq_card: deprecated → Finset.card_filter_add_card_filter_not (verified)",
+    "Matrix.toEuclideanLin_apply: deprecated → Matrix.toLpLin_apply (p q) (M) (v) : toLpLin p q M v = WithLp.toLp q (M.mulVec v.ofLp); the probes use the deprecated name, the implementer should switch",
+    "List.finRange_succ_eq_map: deprecated → List.finRange_succ (head version; the tail version List.finRange_succ_last is what S5 uses and is current)"
+   ],
+   "zero_handling": "Convention of signChanges: pair (a,b) counts iff a*b < 0 or (a = 0 and b ≠ 0); so (nonzero, 0) contributes 0, (0, nonzero) contributes 1, (0,0) contributes 0. Let p_k = det(A_k − tI) (p_0 = 1 exactly: leadingMinorSeq's `if k = 0 then 1` agrees with det of the 0×0 block via Matrix.det_isEmpty, so the whole sequence is uniformly minorSeq k) and ν_k = #{eigenvalues of A_k STRICTLY below t}. The proved invariant is S_k = ν_k for EVERY k ≤ n, with no special clause for zeros; the four cases of the step k → k+1 (all inside signChanges_eq_of_sturm_data, compiled): (i) p_k, p_{k+1} ≠ 0: contribution 1 iff sign(p_k) ≠ sign(p_{k+1}) iff parity(ν_k) ≠ parity(ν_{k+1}) (sign law) iff ν_{k+1} = ν_k + 1 (interlacing ν_k ≤ ν_{k+1} ≤ ν_k + 1). (ii) p_k ≠ 0, p_{k+1} = 0 — i.e. t IS an eigenvalue of the (k+1)-block but not of the k-block: contribution 0, and the zero law Z gives ν_{k+1} = ν_k: ≤-interlacing at t (obtained as strict interlacing at t+δ via the gap lemma) gives ν̄_{k+1}(t) ≤ ν̄_k(t) + 1 = ν_k(t) + 1 while ν̄_{k+1}(t) ≥ ν_{k+1}(t) + 1 because the eigenvalue t itself is counted by ≤ and not by <; so ν_{k+1} ≤ ν_k, and ν_k ≤ ν_{k+1} by interlacing. This is exactly the classical 'a zero inherits the sign of its predecessor' rule, and it is also what makes the count STRICTLY below t: when p_n(t) = 0 (t an eigenvalue of H) the last pair (p_{n−1}, 0) contributes 0 and S_n = ν_{n−1} = ν_n. (iii) p_k = 0, p_{k+1} ≠ 0 (so k ≥ 1, p_{k−1} ≠ 0 by no-consecutive-zeros): contribution 1; the recurrence gives p_{k+1} = −b_k² p_{k−1}, hence p_{k−1} p_{k+1} < 0, hence parities of ν_{k−1} and ν_{k+1} differ; with ν_{k−1} ≤ ν_{k+1} ≤ ν_{k−1} + 2 (interlacing twice) that forces ν_{k+1} = ν_{k−1} + 1, and Z at k gives ν_k = ν_{k−1}, so ν_{k+1} = ν_k + 1 as required. (iv) p_k = p_{k+1} = 0 is impossible: b_k² p_{k−1} = (a_k − t)p_k − p_{k+1} = 0 with b_k ≠ 0 (IsUnreducedTridiagonal, second clause; symmetry H.sym turns A(k+1)k·A k(k+1) into b_k²) pushes the double zero down to p_0 = 1. Multiplicity: ν counts Mathlib's IsHermitian.eigenvalues with multiplicity and IsSturmCount is stated against that same enumeration, so simplicity of the spectrum is never needed (it is a corollary: (ii)+(iv) show no eigenvalue of A_{k} is an eigenvalue of A_{k−1}).",
+   "risks": [
+    "R1 (cost centre (d), resolved but with a lesson): the count-form interlacing could NOT be sourced from the in-house Courant–Fischer file — its exported theorem only says the inf-sup value is SOME eigenvalue, its helpers live on LinearMap.IsSymmetric.eigenvectorBasis rfl of an abstract H, and Matrix.IsHermitian.eigenvalues routes through the opaque Fintype.equivOfCardEq (Mathlib/Analysis/Matrix/Spectrum.lean:65), so any sorted-index bridge is a permutation-transport job. The direct inertia proof (S3+S6+S8+S9 ≈ 355 LOC) compiled in probes p4d/p7c/p9b/p10b; the risk that remains is only that an implementer re-derives it via CF and burns the budget. Evidence: CF statements read at lines 453–1516; p9b/p10b EXIT 0.",
+    "R2 (dependent-type identification): the glue needs countLtC ((H.leading (k+1) hk).isHermitian.submatrix Fin.castSucc) t = (H.leading k _).countLt t and (H.leading n le_rfl) = H to hold by `rfl` / `cases H; rfl`. Both are green in p12b_glue.lean and p2b, BUT they depend on leadingBlock being literally A.submatrix (Fin.castLE hk) (Fin.castLE hk), toComplexMatrix being map-of-map, and countLt taking the whole RatHermitian as its argument: p2_leading round 1 showed the naive `rw [leading_self]` inside a filter over `.isHermitian.eigenvalues` fails with 'motive is not type correct'. Any deviation (Matrix.of, castAdd, a different RatHermitian.leading) costs a ~30-LOC IsHermitian transport lemma or a HEq detour.",
+    "R3 (fragile plumbing, three known traps seen in the probes): (a) `set K := …` followed by `have` creates two syntactically different atoms for omega — p7b and p10 both failed on exactly this; write `have` before `set` or avoid `set`. (b) omega ignores an anonymous `k + 2 ≤ n →` binder inside a `have` statement — p12 failed until the binder was named. (c) simp normal forms in the Laplace brick: Function.comp associativity after Matrix.submatrix_submatrix broke p5b (fixed with Function.comp_assoc), and Matrix.toEuclideanLin_apply is deprecated (Mathlib will remove it; use Matrix.toLpLin_apply). None of these change LOC materially but each cost a probe round.",
+    "R4 (file surgery, not mathematics): the two sorry'd theorems (lines ~1140/1165) sit ABOVE the s904 decomposition section and above IsSturmCount (~1327), so closing them requires either moving them below the new brick + reductions or placing the ~900-LOC brick between the IsUnreducedTridiagonal block and the theorems; .sorry-db tracks by name, and the assert_no_sorry / assert_pure_kernel guard blocks at 1685–1711 and 1985–1987 must be extended (the brick is pure kernel: no native_decide, no in-house axioms, only Mathlib)."
+   ],
+   "total_loc": 900,
+   "confidence": 0.9,
+   "probe_dir": "/tmp/claude-1000/-home-mischa-projects-PhysProof/7b323a31-12ca-42a2-a9e1-55b5826d099a/scratchpad/sturm-design/matrix"
+  },
+  {
+   "route": "POLYNOMIAL / STURM-SEQUENCE ROUTE (three-term recurrence + strict interlacing by IVT + parity counting) — fully compiled end-to-end in the probe file Z_all.lean, pure kernel",
+   "recommended": true,
+   "argument": "Let A = H.entries (rational, symmetric, unreduced tridiagonal) and for k ≤ n let A_k be the k×k leading submatrix. Define the real polynomial p_k := (-1)^k · charpoly(A_k ⊗ ℝ); then p_k(t) = det(A_k − t·1) = leadingMinorSeq (A − t•1) k for every rational t (Matrix.eval_charpoly + RingHom.map_det), p_k is monic-up-to-sign with natDegree k and leadingCoeff (−1)^k, and p_0 = 1, p_1 = a_0 − X. Laplace expansion of charmatrix(A_{k+2}) along its last row (two nonzero entries) and then of the (k+1)-minor along its last column (one nonzero entry) gives the recurrence charpoly_{k+2} = (X − a_{k+1})·charpoly_{k+1} − b_k²·charpoly_k, i.e. p_{k+2} = (a_{k+1} − X)p_{k+1} − b_k² p_k with b_k = A k (k+1) ≠ 0. Every p_k is real-rooted (its leading submatrix is symmetric, so Mathlib's IsHermitian.charpoly_eq descends along ℝ→ℂ to charpoly = ∏(X − C e_i) with p_k.roots.card = k); this replaces the ±∞ asymptotics for the endpoint roots. Induction on k carries the data (lam : Fin k → ℝ, mu : Fin (k+1) → ℝ) both StrictMono, p_k = C((−1)^k)·∏(X − C lam_j), p_{k+1} = C((−1)^{k+1})·∏(X − C mu_i), and strict interlacing mu_{j} < lam_j < mu_{j+1}. Step: the sign lemma (lc·p(t)·(−1)^{#roots>t} > 0 off roots) plus the count #{j : lam_j < mu_i} = i gives sign p_k(mu_i) = (−1)^i; the recurrence at mu_i (where p_{k+1} vanishes) gives sign p_{k+2}(mu_i) = (−1)^{i+1}; IVT (intermediate_value_Ioo/Ioo') yields a root of p_{k+2} in each (mu_i, mu_{i+1}), and the sign lemma with real-rootedness yields one root below mu_0 and one above mu_k (if none were below, all k+2 roots would be above and the sign at mu_0 would be +); a `choose` over a 'uniform slot' predicate packages these k+2 roots into a StrictMono nu interlacing mu, and 'k+2 distinct roots of a degree-(k+2) polynomial' gives the factorisation of p_{k+2} over nu. Counting: from interlacing, #{lam ≤ t} ≤ #{mu < t} and #{mu ≤ t} ≤ #{lam < t} + 1; combined with sign p_k(t) = (−1)^{#{lam<t}} off roots and the parity of p_k(t)p_{k+1}(t), the number of roots of p_{k+1} strictly below t exceeds that of p_k by exactly the signChanges flag of (p_k(t), p_{k+1}(t)) in every case (both nonzero / p_k(t)=0 / p_{k+1}(t)=0). Summing over k (signChanges = prefix count over List.finRange via finRange_succ_last) gives countEigsBelow A t = #{roots of p_n < t}, and p_n.roots = map H.isHermitian.eigenvalues univ.val (charpoly_real_of_isHermitian instantiated with the file's own H.isHermitian, so the enumeration is literally the one in the target), which is IsSturmCount.",
+   "sublemmas": [
+    {
+     "name": "S1 definitions + bridge: lead, leadR, leadPoly, submatrix_castLE_one, leadR_n, leadPoly_natDegree, leadPoly_leadingCoeff, leadPoly_ne_zero, leadingMinorSeq_eq_leadPoly_eval",
+     "statement": "def lead {n} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) : Matrix (Fin k) (Fin k) ℚ := A.submatrix (Fin.castLE hk) (Fin.castLE hk); noncomputable def leadR A k hk : Matrix (Fin k) (Fin k) ℝ := (lead A k hk).map ((↑) : ℚ → ℝ); noncomputable def leadPoly A k hk : ℝ[X] := C ((-1:ℝ)^k) * (leadR A k hk).charpoly; theorem leadPoly_natDegree : (leadPoly A k hk).natDegree = k; theorem leadPoly_leadingCoeff : (leadPoly A k hk).leadingCoeff = (-1)^k; theorem leadPoly_ne_zero : leadPoly A k hk ≠ 0; theorem leadR_n (A) : leadR A n le_rfl = A.map ((↑) : ℚ → ℝ); theorem leadingMinorSeq_eq_leadPoly_eval (A) (t : ℚ) (k : Fin (n+1)) : (leadingMinorSeq (A - t • 1) k : ℝ) = (leadPoly A k (by omega)).eval (t : ℝ)",
+     "loc": 75,
+     "uses": [
+      "Matrix.eval_charpoly",
+      "Matrix.det_neg",
+      "Matrix.det_isEmpty",
+      "Matrix.submatrix_one",
+      "Fin.castLE_injective",
+      "RingHom.map_det",
+      "RingHom.mapMatrix_apply",
+      "Matrix.scalar_apply",
+      "Matrix.diagonal_apply",
+      "Matrix.charpoly_natDegree_eq_dim",
+      "Matrix.charpoly_monic",
+      "Polynomial.natDegree_C_mul",
+      "Polynomial.leadingCoeff_mul",
+      "Polynomial.leadingCoeff_C"
+     ],
+     "depends_on": [],
+     "parallel_group": "G2-defs (compiled: A_defs.lean, 0 errors)"
+    },
+    {
+     "name": "S3a generic Laplace: det_last_row_two_entries, det_last_col_single_entry, charmatrix_submatrix",
+     "statement": "theorem det_last_row_two_entries {R} [CommRing R] {k} (M : Matrix (Fin (k+2)) (Fin (k+2)) R) (h : ∀ j : Fin (k+2), (j:ℕ) < k → M (Fin.last (k+1)) j = 0) : M.det = M (Fin.last (k+1)) (Fin.last (k+1)) * (M.submatrix Fin.castSucc Fin.castSucc).det - M (Fin.last (k+1)) ⟨k, _⟩ * (M.submatrix Fin.castSucc (Fin.succAbove ⟨k, _⟩)).det; theorem det_last_col_single_entry (N : Matrix (Fin (k+1)) (Fin (k+1)) R) (h : ∀ i, i ≠ Fin.last k → N i (Fin.last k) = 0) : N.det = N (Fin.last k) (Fin.last k) * (N.submatrix Fin.castSucc Fin.castSucc).det; theorem charmatrix_submatrix (M : Matrix n n R) (e : m → n) (he : Function.Injective e) : (Matrix.charmatrix M).submatrix e e = Matrix.charmatrix (M.submatrix e e)",
+     "loc": 45,
+     "uses": [
+      "Matrix.det_succ_row",
+      "Matrix.det_succ_column",
+      "Fintype.sum_eq_add",
+      "Fintype.sum_eq_single",
+      "Fin.succAbove_last",
+      "Fin.val_last",
+      "Fin.ext_iff",
+      "Matrix.charmatrix_apply",
+      "Matrix.diagonal_apply"
+     ],
+     "depends_on": [],
+     "parallel_group": "G1-independent (compiled: B_laplace.lean, 0 errors)"
+    },
+    {
+     "name": "S3b the three-term recurrence: leadR_castSucc, leadR_castSucc_castSucc, succAbove_k_castSucc, succAbove_k_last, leadR_charpoly_rec, leadPoly_rec, leadPoly_zero, leadPoly_one",
+     "statement": "theorem leadR_charpoly_rec (A) (hA : ∀ i j, A i j = A j i) (htri : IsUnreducedTridiagonal A) (hk : k + 2 ≤ n) : (leadR A (k+2) hk).charpoly = (X - C ((A ⟨k+1,_⟩ ⟨k+1,_⟩ : ℚ) : ℝ)) * (leadR A (k+1) _).charpoly - C ((A ⟨k,_⟩ ⟨k+1,_⟩ : ℚ) : ℝ) ^ 2 * (leadR A k _).charpoly; theorem leadPoly_rec … : leadPoly A (k+2) hk = (C a_{k+1} - X) * leadPoly A (k+1) _ - C (b_k ^ 2) * leadPoly A k _; theorem leadPoly_zero : leadPoly A 0 hk = 1; theorem leadPoly_one : leadPoly A 1 hk = C ((-1:ℝ)^1) * ∏ _j : Fin 1, (X - C ((A ⟨0,_⟩ ⟨0,_⟩ : ℚ) : ℝ))",
+     "loc": 95,
+     "uses": [
+      "det_last_row_two_entries",
+      "det_last_col_single_entry",
+      "charmatrix_submatrix",
+      "Matrix.charmatrix_apply_eq",
+      "Matrix.charmatrix_apply_ne",
+      "Matrix.submatrix_submatrix",
+      "Fin.succAbove_of_castSucc_lt",
+      "Fin.succAbove_of_le_castSucc",
+      "Fin.castSucc_injective",
+      "Matrix.det_unique",
+      "Fin.prod_univ_one",
+      "IsUnreducedTridiagonal (both conjuncts)"
+     ],
+     "depends_on": [
+      "S1",
+      "S3a"
+     ],
+     "parallel_group": "G2-defs (compiled inside B_laplace.lean and Z_all.lean, 0 errors)"
+    },
+    {
+     "name": "S6 sign lemma: prod_sub_sign_pos, eval_sign_of_roots_card, card_filter_gt_add_card_filter_lt, eval_mul_neg_one_pow_card_lt_pos",
+     "statement": "theorem prod_sub_sign_pos (t : ℝ) (s : Multiset ℝ) (hs : ∀ r ∈ s, r ≠ t) : 0 < (s.map (fun r => t - r)).prod * (-1) ^ (Multiset.card (s.filter (fun r => t < r))); theorem eval_sign_of_roots_card (p : ℝ[X]) (hp : Multiset.card p.roots = p.natDegree) (t) (ht : p.eval t ≠ 0) : 0 < p.leadingCoeff * p.eval t * (-1) ^ (Multiset.card (p.roots.filter (fun r => t < r))); theorem eval_mul_neg_one_pow_card_lt_pos (p) (k) (hp : card p.roots = p.natDegree) (hdeg : p.natDegree = k) (hlc : p.leadingCoeff = (-1)^k) (t) (ht : p.eval t ≠ 0) : 0 < p.eval t * (-1) ^ (Multiset.card (p.roots.filter (fun r => r < t)))",
+     "loc": 80,
+     "uses": [
+      "Multiset.induction_on",
+      "Multiset.filter_cons",
+      "Multiset.prod_cons",
+      "Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C",
+      "Polynomial.eval_multiset_prod",
+      "Multiset.map_congr",
+      "Polynomial.mem_roots'",
+      "Multiset.filter_add_not",
+      "Multiset.filter_congr",
+      "Multiset.card_add"
+     ],
+     "depends_on": [],
+     "parallel_group": "G1-independent (compiled: C_sign.lean, 0 errors)"
+    },
+    {
+     "name": "S7c IVT + endpoints: exists_root_Ioo, exists_root_lt_of_sign, exists_root_gt_of_sign",
+     "statement": "theorem exists_root_Ioo (p : ℝ[X]) {a b} (hab : a < b) (h : p.eval a * p.eval b < 0) : ∃ x ∈ Set.Ioo a b, p.eval x = 0; theorem exists_root_lt_of_sign (p) (hp : card p.roots = p.natDegree) (c) (hc : p.leadingCoeff * p.eval c * (-1) ^ p.natDegree < 0) : ∃ x < c, p.eval x = 0; theorem exists_root_gt_of_sign (p) (hp) (c) (hc : p.leadingCoeff * p.eval c < 0) : ∃ x, c < x ∧ p.eval x = 0",
+     "loc": 50,
+     "uses": [
+      "intermediate_value_Ioo",
+      "intermediate_value_Ioo'",
+      "Polynomial.continuousOn",
+      "Multiset.filter_eq_self",
+      "Multiset.filter_eq_nil",
+      "eval_sign_of_roots_card"
+     ],
+     "depends_on": [
+      "S6"
+     ],
+     "parallel_group": "G1-independent (compiled: D_ivt.lean, 0 errors; no Polynomial.tendsto_* asymptotics needed)"
+    },
+    {
+     "name": "S12 real-rootedness from Hermitian: charpoly_real_of_isHermitian, roots_charpoly_real_of_isHermitian, charpoly_real_roots_card, isHermitian_of_symm",
+     "statement": "theorem charpoly_real_of_isHermitian {k} (MR : Matrix (Fin k) (Fin k) ℝ) (hH : (MR.map (fun r : ℝ => (r : ℂ))).IsHermitian) : MR.charpoly = ∏ i, (X - C (hH.eigenvalues i)); theorem roots_charpoly_real_of_isHermitian … : MR.charpoly.roots = Multiset.map hH.eigenvalues Finset.univ.val; theorem charpoly_real_roots_card … : Multiset.card MR.charpoly.roots = MR.charpoly.natDegree; theorem isHermitian_of_symm (M : Matrix (Fin k) (Fin k) ℚ) (hM : ∀ i j, M i j = M j i) : ((M.map ((↑) : ℚ → ℝ)).map (fun r : ℝ => (r : ℂ))).IsHermitian   -- at k = n: charpoly_real_of_isHermitian H.toRealMatrix H.isHermitian typechecks verbatim (probe example)",
+     "loc": 40,
+     "uses": [
+      "Matrix.IsHermitian.charpoly_eq",
+      "Matrix.charpoly_map",
+      "Polynomial.map_injective",
+      "Complex.ofRealHom",
+      "Complex.ofReal_injective",
+      "Polynomial.map_prod",
+      "Polynomial.roots_prod",
+      "Polynomial.roots_X_sub_C",
+      "Polynomial.X_sub_C_ne_zero",
+      "Complex.conj_ofReal",
+      "starRingEnd_apply"
+     ],
+     "depends_on": [],
+     "parallel_group": "G1-independent (compiled: F_hermitian.lean, 0 errors)"
+    },
+    {
+     "name": "S7e factorisation from distinct roots: roots_eq_map_of_injective, eq_C_mul_prod_of_distinct_roots, roots_C_mul_prod, card_filter_map_eq",
+     "statement": "theorem eq_C_mul_prod_of_distinct_roots (p : ℝ[X]) {m} (f : Fin m → ℝ) (hf : Function.Injective f) (hroots : ∀ j, p.eval (f j) = 0) (hdeg : p.natDegree = m) (hp : p ≠ 0) : p = C p.leadingCoeff * ∏ j, (X - C (f j)); theorem roots_C_mul_prod (c : ℝ) (hc : c ≠ 0) (f : Fin m → ℝ) : (C c * ∏ j, (X - C (f j))).roots = Multiset.map f Finset.univ.val; theorem card_filter_map_eq (f) (t) : Multiset.card ((Multiset.map f Finset.univ.val).filter (fun r => r < t)) = (Finset.univ.filter (fun j => f j < t)).card",
+     "loc": 45,
+     "uses": [
+      "Multiset.eq_of_le_of_card_le",
+      "Multiset.le_iff_subset",
+      "Multiset.Nodup.map",
+      "Polynomial.mem_roots",
+      "Polynomial.card_roots'",
+      "Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C",
+      "Finset.prod_eq_multiset_prod",
+      "Polynomial.roots_C_mul",
+      "Polynomial.roots_prod",
+      "Multiset.filter_map",
+      "Finset.filter_val",
+      "Finset.card_def"
+     ],
+     "depends_on": [],
+     "parallel_group": "G1-independent (compiled: G_distinct.lean, 0 errors)"
+    },
+    {
+     "name": "S9 counting under interlacing: card_filter_le_le_of_interlace (I3), card_filter_le_le_succ_of_interlace (I4), card_filter_le_eq_succ_of_eq, card_filter_le_eq_of_ne, card_filter_lt_mu_eq",
+     "statement": "theorem card_filter_le_le_of_interlace (lam : Fin k → ℝ) (mu : Fin (k+1) → ℝ) (hint : ∀ j, mu j.castSucc < lam j ∧ lam j < mu j.succ) (t) : (univ.filter (fun j => lam j ≤ t)).card ≤ (univ.filter (fun i => mu i < t)).card; theorem card_filter_le_le_succ_of_interlace … : (univ.filter (fun i => mu i ≤ t)).card ≤ (univ.filter (fun j => lam j < t)).card + 1; theorem card_filter_le_eq_succ_of_eq (f) (hf : Injective f) (j₀) : #{f j ≤ f j₀} = #{f j < f j₀} + 1; theorem card_filter_le_eq_of_ne (f) (t) (ht : ∀ j, f j ≠ t) : #{f j ≤ t} = #{f j < t}; theorem card_filter_lt_mu_eq (lam mu) (_hlam) (hmu : StrictMono mu) (hint) (i : Fin (k+1)) : (univ.filter (fun j => lam j < mu i)).card = (i : ℕ)",
+     "loc": 90,
+     "uses": [
+      "Finset.card_le_card_of_injOn",
+      "Fin.castSucc_injective",
+      "Finset.card_le_card",
+      "Finset.card_insert_le",
+      "Finset.card_image_of_injective",
+      "Fin.succ_injective",
+      "Fin.eq_zero_or_eq_succ",
+      "Finset.card_insert_of_notMem",
+      "Finset.filter_congr",
+      "Fin.castLEEmb",
+      "Finset.card_map",
+      "Fin.le_iff_val_le_val"
+     ],
+     "depends_on": [],
+     "parallel_group": "G1-independent (compiled: H_count.lean, 0 errors)"
+    },
+    {
+     "name": "S7d packaging: strictMono_of_uniform', slot_cases, lam_ne_mu",
+     "statement": "theorem strictMono_of_uniform' (mu : Fin (k+1) → ℝ) (P : ℝ → Prop) (ex : ∀ i : Fin (k+2), ∃ x, P x ∧ (∀ i' : Fin (k+1), i'.succ ≤ i → mu i' < x) ∧ (∀ i', i ≤ i'.castSucc → x < mu i')) : ∃ nu : Fin (k+2) → ℝ, StrictMono nu ∧ (∀ i, P (nu i)) ∧ ∀ i : Fin (k+1), nu i.castSucc < mu i ∧ mu i < nu i.succ; theorem slot_cases (i : Fin (k+2)) : i = 0 ∨ (∃ m : Fin k, i = m.succ.castSucc) ∨ i = Fin.last (k+1); theorem lam_ne_mu (hmu : StrictMono mu) (hint) (j) (i) : lam j ≠ mu i",
+     "loc": 40,
+     "uses": [
+      "choose tactic",
+      "Fin.lt_def",
+      "Fin.le_iff_val_le_val",
+      "Fin.eq_zero_or_eq_succ",
+      "Fin.eq_castSucc_or_eq_last",
+      "StrictMono.monotone",
+      "le_or_gt"
+     ],
+     "depends_on": [],
+     "parallel_group": "G1-independent (compiled: I_choose.lean + Z_all.lean, 0 errors)"
+    },
+    {
+     "name": "S7 core (pure polynomial): interlace_step_core",
+     "statement": "theorem interlace_step_core (k) (p q r : ℝ[X]) (a b : ℝ) (hb0 : b ≠ 0) (hrec : r = (C a - X) * q - C (b ^ 2) * p) (hp_deg : p.natDegree = k) (hp_lc : p.leadingCoeff = (-1)^k) (hr_deg : r.natDegree = k+2) (hr_lc : r.leadingCoeff = (-1)^(k+2)) (hr_ne : r ≠ 0) (hr_split : card r.roots = r.natDegree) (lam : Fin k → ℝ) (mu : Fin (k+1) → ℝ) (hlam : StrictMono lam) (hmu : StrictMono mu) (hpk : p = C ((-1:ℝ)^k) * ∏ j, (X - C (lam j))) (hpk1 : q = C ((-1:ℝ)^(k+1)) * ∏ j, (X - C (mu j))) (hint : ∀ j, mu j.castSucc < lam j ∧ lam j < mu j.succ) : ∃ nu : Fin (k+2) → ℝ, StrictMono nu ∧ r = C ((-1:ℝ)^(k+2)) * ∏ j, (X - C (nu j)) ∧ ∀ i : Fin (k+1), nu i.castSucc < mu i ∧ mu i < nu i.succ",
+     "loc": 102,
+     "uses": [
+      "eval_mul_neg_one_pow_card_lt_pos",
+      "card_filter_map_eq",
+      "card_filter_lt_mu_eq",
+      "roots_C_mul_prod",
+      "lam_ne_mu",
+      "exists_root_Ioo",
+      "exists_root_lt_of_sign",
+      "exists_root_gt_of_sign",
+      "slot_cases",
+      "strictMono_of_uniform'",
+      "eq_C_mul_prod_of_distinct_roots",
+      "Polynomial.IsRoot.def",
+      "Polynomial.mem_roots",
+      "Fin.castSucc_lt_succ",
+      "Fin.le_last",
+      "Fin.zero_le"
+     ],
+     "depends_on": [
+      "S6",
+      "S7c",
+      "S7e",
+      "S9",
+      "S7d"
+     ],
+     "parallel_group": "G3-core (compiled in Z_all.lean, 0 errors)"
+    },
+    {
+     "name": "S7 wrapper + induction: InterlaceData, interlace_base, interlace_step, interlace_all",
+     "statement": "def InterlaceData (A) (k) (hk : k + 1 ≤ n) : Prop := ∃ (lam : Fin k → ℝ) (mu : Fin (k+1) → ℝ), StrictMono lam ∧ StrictMono mu ∧ leadPoly A k _ = C ((-1:ℝ)^k) * ∏ j, (X - C (lam j)) ∧ leadPoly A (k+1) hk = C ((-1:ℝ)^(k+1)) * ∏ j, (X - C (mu j)) ∧ ∀ j : Fin k, mu j.castSucc < lam j ∧ lam j < mu j.succ; theorem interlace_all (A) (hA : ∀ i j, A i j = A j i) (htri : IsUnreducedTridiagonal A) : ∀ k, (hk : k + 1 ≤ n) → InterlaceData A k hk",
+     "loc": 45,
+     "uses": [
+      "interlace_step_core",
+      "leadPoly_rec",
+      "leadPoly_zero",
+      "leadPoly_one",
+      "leadPoly_natDegree",
+      "leadPoly_leadingCoeff",
+      "leadPoly_ne_zero",
+      "charpoly_real_roots_card",
+      "isHermitian_of_symm",
+      "Polynomial.roots_C_mul",
+      "Polynomial.natDegree_C_mul",
+      "IsUnreducedTridiagonal.2 (b_k ≠ 0, via exact_mod_cast)"
+     ],
+     "depends_on": [
+      "S1",
+      "S3b",
+      "S12",
+      "S7 core"
+     ],
+     "parallel_group": "G4-integration (compiled in Z_all.lean)"
+    },
+    {
+     "name": "S11 signChanges as a prefix count: flagB, prefixChanges, prefixChanges_n, prefixChanges_zero, prefixChanges_succ, flagB_iff, flagB_iff_cast, countEigsBelow_eq_prefixChanges",
+     "statement": "def flagB (a b : ℚ) : Bool := a * b < 0 || (a == 0 && b != 0); def prefixChanges (f : Fin (n+1) → ℚ) (k) (hk : k ≤ n) : ℕ := (List.finRange k).countP fun i => flagB (f ⟨i.val, _⟩) (f ⟨i.val + 1, _⟩); theorem prefixChanges_n : prefixChanges f n le_rfl = signChanges f := rfl; theorem prefixChanges_succ (hk : k+1 ≤ n) : prefixChanges f (k+1) hk = prefixChanges f k _ + (if flagB (f ⟨k,_⟩) (f ⟨k+1,_⟩) then 1 else 0); theorem flagB_iff_cast (a b : ℚ) : flagB a b = true ↔ ((a:ℝ) * (b:ℝ) < 0 ∨ ((a:ℝ) = 0 ∧ (b:ℝ) ≠ 0)); theorem countEigsBelow_eq_prefixChanges (A) (t) : countEigsBelow A t = prefixChanges (leadingMinorSeq (A - t • 1)) n le_rfl := rfl",
+     "loc": 35,
+     "uses": [
+      "List.finRange_succ_last",
+      "List.countP_append",
+      "List.countP_map",
+      "List.countP_singleton",
+      "beq_iff_eq (Rat derives DecidableEq, no custom BEq)",
+      "bne_iff_ne",
+      "norm_cast"
+     ],
+     "depends_on": [],
+     "parallel_group": "G1-independent (compiled: E_signchanges.lean, 0 errors)"
+    },
+    {
+     "name": "S10 the local Sturm identity (pure polynomial): sturm_step",
+     "statement": "theorem sturm_step (k) (p q : ℝ[X]) (lam : Fin k → ℝ) (mu : Fin (k+1) → ℝ) (hlam : StrictMono lam) (hmu : StrictMono mu) (hpk : p = C ((-1:ℝ)^k) * ∏ j, (X - C (lam j))) (hpk1 : q = C ((-1:ℝ)^(k+1)) * ∏ j, (X - C (mu j))) (hint : ∀ j, mu j.castSucc < lam j ∧ lam j < mu j.succ) (hp_deg : p.natDegree = k) (hp_lc : p.leadingCoeff = (-1)^k) (hq_deg : q.natDegree = k+1) (hq_lc : q.leadingCoeff = (-1)^(k+1)) (t : ℝ) : Multiset.card (q.roots.filter (fun r => r < t)) = Multiset.card (p.roots.filter (fun r => r < t)) + (if (p.eval t * q.eval t < 0 ∨ (p.eval t = 0 ∧ q.eval t ≠ 0)) then 1 else 0)",
+     "loc": 76,
+     "uses": [
+      "roots_C_mul_prod",
+      "card_filter_map_eq",
+      "card_filter_le_le_of_interlace",
+      "card_filter_le_le_succ_of_interlace",
+      "card_filter_le_eq_succ_of_eq",
+      "card_filter_le_eq_of_ne",
+      "lam_ne_mu",
+      "eval_mul_neg_one_pow_card_lt_pos",
+      "Polynomial.IsRoot.def",
+      "Polynomial.mem_roots",
+      "omega",
+      "nlinarith-free (explicit ring identities + linarith)"
+     ],
+     "depends_on": [
+      "S6",
+      "S7e",
+      "S9",
+      "S7d"
+     ],
+     "parallel_group": "G3-core (compiled in Z_all.lean, 0 errors)"
+    },
+    {
+     "name": "S13 THE BRICK + closings: sturm_count_of_unreducedTridiagonal, bisectLimit_is_eigenvalue (closed), bisectNth_converges_to_ith (closed)",
+     "statement": "theorem sturm_count_of_unreducedTridiagonal {n : ℕ} (H : RatHermitian n) (htri : IsUnreducedTridiagonal H.entries) : IsSturmCount H.entries H.isHermitian.eigenvalues  -- body: intro t; rw [countEigsBelow_eq_prefixChanges]; induction on k ≤ n of `prefixChanges (leadingMinorSeq (H.entries - t•1)) k hk = card ((leadPoly H.entries k hk).roots.filter (· < t))` via prefixChanges_succ + interlace_all + sturm_step + if_congr + flagB_iff_cast + leadingMinorSeq_eq_leadPoly_eval; then roots of leadPoly n = map H.isHermitian.eigenvalues univ.val via leadR_n + roots_charpoly_real_of_isHermitian H.toRealMatrix H.isHermitian; then card_filter_map_eq.  Closings: bisectLimit_is_eigenvalue H hn htri i := bisectLimit_is_eigenvalue_of_sturm H hn i (sturm_count_of_unreducedTridiagonal H htri); bisectNth_converges_to_ith H hn htri i es hs hspec hcount := bisectNth_converges_to_ith_of_sturm H hn i es hs hspec hcount (sturm_count_of_unreducedTridiagonal H htri)",
+     "loc": 55,
+     "uses": [
+      "countEigsBelow_eq_prefixChanges",
+      "prefixChanges_zero",
+      "prefixChanges_succ",
+      "leadPoly_zero",
+      "Polynomial.roots_one",
+      "interlace_all",
+      "sturm_step",
+      "if_congr",
+      "flagB_iff_cast",
+      "leadingMinorSeq_eq_leadPoly_eval",
+      "leadR_n",
+      "roots_charpoly_real_of_isHermitian",
+      "Polynomial.roots_C_mul",
+      "card_filter_map_eq",
+      "bisectLimit_is_eigenvalue_of_sturm",
+      "bisectNth_converges_to_ith_of_sturm"
+     ],
+     "depends_on": [
+      "S1",
+      "S7 wrapper",
+      "S10",
+      "S11",
+      "S12",
+      "S7e"
+     ],
+     "parallel_group": "G4-integration (compiled in Z_all.lean; assert_no_sorry + assert_pure_kernel pass on the brick and on both closed targets)"
+    }
+   ],
+   "verified_lemmas": [
+    {
+     "name": "Matrix.det_succ_row",
+     "probe_output": "@Matrix.det_succ_row : ∀ {R} [CommRing R] {n : ℕ} (A : Matrix (Fin n.succ) (Fin n.succ) R) (i : Fin n.succ), A.det = ∑ j, (-1) ^ (↑i + ↑j) * A i j * (A.submatrix i.succAbove j.succAbove).det"
+    },
+    {
+     "name": "Matrix.det_succ_column",
+     "probe_output": "@Matrix.det_succ_column : … (j : Fin n.succ), A.det = ∑ i, (-1) ^ (↑i + ↑j) * A i j * (A.submatrix i.succAbove j.succAbove).det"
+    },
+    {
+     "name": "Matrix.eval_charpoly",
+     "probe_output": "@Matrix.eval_charpoly : ∀ … (M : Matrix m m R) (t : R), eval t M.charpoly = ((Matrix.scalar m) t - M).det"
+    },
+    {
+     "name": "Matrix.det_neg",
+     "probe_output": "@Matrix.det_neg : ∀ … (A : Matrix n n R), (-A).det = (-1) ^ Fintype.card n * A.det"
+    },
+    {
+     "name": "Matrix.charpoly_natDegree_eq_dim / Matrix.charpoly_monic",
+     "probe_output": "M.charpoly.natDegree = Fintype.card n ; M.charpoly.Monic"
+    },
+    {
+     "name": "Matrix.charpoly_map",
+     "probe_output": "@Matrix.charpoly_map : ∀ … (M : Matrix n n R) (f : R →+* S), (M.map ⇑f).charpoly = map f M.charpoly"
+    },
+    {
+     "name": "Matrix.IsHermitian.charpoly_eq",
+     "probe_output": "@Matrix.IsHermitian.charpoly_eq : ∀ {𝕜} [RCLike 𝕜] {n} [Fintype n] {A : Matrix n n 𝕜} [DecidableEq n] (hA : A.IsHermitian), A.charpoly = ∏ i, (X - C ↑(hA.eigenvalues i))   (Mathlib/Analysis/Matrix/Spectrum.lean:158)"
+    },
+    {
+     "name": "Matrix.IsHermitian.roots_charpoly_eq_eigenvalues",
+     "probe_output": "A.charpoly.roots = Multiset.map (RCLike.ofReal ∘ hA.eigenvalues) Finset.univ.val"
+    },
+    {
+     "name": "Matrix.IsHermitian.splits_charpoly",
+     "probe_output": "A.IsHermitian → A.charpoly.Splits"
+    },
+    {
+     "name": "Matrix.mem_spectrum_iff_isRoot_charpoly",
+     "probe_output": "r ∈ spectrum K A ↔ A.charpoly.IsRoot r (not needed by the route; used already in-file)"
+    },
+    {
+     "name": "Matrix.submatrix_one / submatrix_one_embedding",
+     "probe_output": "(e : l → m), Function.Injective e → Matrix.submatrix 1 e e = 1 ; (e : l ↪ m), Matrix.submatrix 1 ⇑e ⇑e = 1"
+    },
+    {
+     "name": "Matrix.charmatrix_apply_eq / charmatrix_apply_ne",
+     "probe_output": "M.charmatrix i i = X - C (M i i) ; i ≠ j → M.charmatrix i j = -C (M i j)"
+    },
+    {
+     "name": "Fin.succAbove_last",
+     "probe_output": "@Fin.succAbove_last : ∀ {n : ℕ}, (Fin.last n).succAbove = Fin.castSucc"
+    },
+    {
+     "name": "Fin.succAbove_of_castSucc_lt / Fin.succAbove_of_le_castSucc",
+     "probe_output": "i.castSucc < p → p.succAbove i = i.castSucc ; p ≤ i.castSucc → p.succAbove i = i.succ"
+    },
+    {
+     "name": "Fin.castLE_refl / Fin.castLE_injective",
+     "probe_output": "Fin.castLE h i = i (rfl) ; Function.Injective (Fin.castLE hmn)"
+    },
+    {
+     "name": "Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C",
+     "probe_output": "p.roots.card = p.natDegree → C p.leadingCoeff * (Multiset.map (fun a => X - C a) p.roots).prod = p"
+    },
+    {
+     "name": "Polynomial.roots_prod / roots_C_mul / card_roots' / roots_one / mem_roots / mem_roots'",
+     "probe_output": "s.prod f ≠ 0 → (s.prod f).roots = s.val.bind fun i => (f i).roots ; a ≠ 0 → (C a * p).roots = p.roots ; p.roots.card ≤ natDegree p ; roots 1 = ∅ ; p ≠ 0 → (a ∈ p.roots ↔ p.IsRoot a) ; a ∈ p.roots ↔ p ≠ 0 ∧ p.IsRoot a"
+    },
+    {
+     "name": "Polynomial.map_injective",
+     "probe_output": "(f : R →+* S), Function.Injective ⇑f → Function.Injective (map f)"
+    },
+    {
+     "name": "Polynomial.eval_multiset_prod / eval_prod",
+     "probe_output": "eval x s.prod = (Multiset.map (eval x) s).prod ; eval x (∏ j ∈ s, p j) = ∏ j ∈ s, eval x (p j)"
+    },
+    {
+     "name": "Polynomial.continuousOn",
+     "probe_output": "(p : R[X]) {s : Set R}, ContinuousOn (fun x => eval x p) s"
+    },
+    {
+     "name": "intermediate_value_Ioo / intermediate_value_Ioo'",
+     "probe_output": "a ≤ b → ContinuousOn f (Set.Icc a b) → Set.Ioo (f a) (f b) ⊆ f '' Set.Ioo a b ; … Set.Ioo (f b) (f a) ⊆ f '' Set.Ioo a b"
+    },
+    {
+     "name": "Polynomial.tendsto_atTop_of_leadingCoeff_nonneg / tendsto_atBot_of_leadingCoeff_nonpos / isEquivalent_atBot_lead",
+     "probe_output": "exist in Mathlib/Analysis/Polynomial/Order.lean (0 < P.degree → 0 ≤ P.leadingCoeff → Tendsto (eval · P) atTop atTop, etc.) — verified but NOT USED: endpoints come from real-rootedness instead"
+    },
+    {
+     "name": "List.finRange_succ_last",
+     "probe_output": "@List.finRange_succ_last : ∀ {n : ℕ}, List.finRange (n + 1) = List.map Fin.castSucc (List.finRange n) ++ [Fin.last n]"
+    },
+    {
+     "name": "List.countP_append / countP_map / countP_singleton",
+     "probe_output": "List.countP p (l₁ ++ l₂) = … + … ; List.countP p (List.map f l) = List.countP (p ∘ f) l ; List.countP p [a] = if p a = true then 1 else 0"
+    },
+    {
+     "name": "Multiset.filter_map / le_iff_subset / eq_of_le_of_card_le / filter_add_not / filter_cons / induction_on",
+     "probe_output": "filter p (map f s) = map f (filter (p ∘ f) s) ; s.Nodup → (s ≤ t ↔ s ⊆ t) ; s ≤ t → t.card ≤ s.card → s = t ; filter p s + filter (¬p ·) s = s ; filter p (a ::ₘ s) = (if p a then {a} else 0) + filter p s"
+    },
+    {
+     "name": "Fintype.sum_eq_add / Fintype.sum_eq_single",
+     "probe_output": "(a b : α), a ≠ b → (∀ x, x ≠ a ∧ x ≠ b → f x = 0) → ∑ x, f x = f a + f b ; (a), (∀ x, x ≠ a → f x = 0) → ∑ x, f x = f a"
+    },
+    {
+     "name": "Finset.card_le_card_of_injOn / card_image_of_injective / card_insert_le / card_def / filter_val",
+     "probe_output": "all present with the expected shapes (see names.out)"
+    },
+    {
+     "name": "Fin.card_Ici / Fin.card_Iio",
+     "probe_output": "(Finset.Ici a).card = n - ↑a ; (Finset.Iio b).card = ↑b (not needed; card_filter_lt_mu_eq uses Fin.castLEEmb + Finset.card_map instead)"
+    },
+    {
+     "name": "Rat BEq lawfulness",
+     "probe_output": "example (a b : ℚ) : (a * b < 0 || (a == 0 && b != 0)) = true ↔ (a * b < 0 ∨ (a = 0 ∧ b ≠ 0)) := by simp  — compiled; Rat `deriving DecidableEq` in Init/Data/Rat/Basic.lean:45, no custom BEq"
+    },
+    {
+     "name": "signChanges definitional unfolding",
+     "probe_output": "example (f : Fin (n+1) → ℚ) : signChanges f = (List.finRange n).countP (fun k => f ⟨k.val,_⟩ * f ⟨k.val+1,_⟩ < 0 || (f ⟨k.val,_⟩ == 0 && f ⟨k.val+1,_⟩ != 0)) := rfl — compiled; and prefixChanges f n le_rfl = signChanges f := rfl, countEigsBelow A t = prefixChanges (leadingMinorSeq (A - t • 1)) n le_rfl := rfl"
+    },
+    {
+     "name": "PhysProof.RatHermitian.isHermitian shape",
+     "probe_output": "(H.toRealMatrix.map fun r => ↑r).IsHermitian — matches charpoly_real_of_isHermitian's hH argument verbatim (probe example in F_hermitian.lean compiled)"
+    },
+    {
+     "name": "In-house CourantFischerMinMax.lean interlacing check",
+     "probe_output": "grep: 'Cauchy interlacing' appears only in comments (lines 1152, 1324-1325, 1422, 1448-1501) as a proof technique for courant_fischer_min_max; NO interlacing theorem for leading principal submatrices is stated. Not needed by this route."
+    },
+    {
+     "name": "Z_all.lean (end-to-end)",
+     "probe_output": "lake env lean Z_all.lean: 0 errors, 0 warnings, 2.8 s wall. 'PhysProof.sturm_count_of_unreducedTridiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]; 'PhysProof.bisectNth_converges_to_ith_closed' depends on axioms: [propext, Classical.choice, Quot.sound]; assert_no_sorry + assert_pure_kernel on the brick and on both closed targets pass."
+    }
+   ],
+   "not_found": [
+    "Matrix.charpoly_fin_one — not in Mathlib; replaced by Matrix.det_unique + Matrix.charmatrix_apply_eq (leadPoly_one, 7 LOC)",
+    "Polynomial.leadingCoeff_C_mul_X_sub_C — not in Mathlib; not needed (leadingCoeff comes from charpoly_monic)",
+    "Multiset.nodup_map — wrong name; the correct one is Multiset.Nodup.map (used as Finset.univ.nodup.map hf)",
+    "Multiset.card_filter_le — not in Mathlib; not needed",
+    "le_or_lt — removed/renamed in this Mathlib; use le_or_gt",
+    "Fin.lt_iff_val_lt_val / Fin.coe_castSucc / Fin.coe_castLE / push_neg — deprecated in this checkout (use Fin.lt_def / Fin.val_castSucc / Fin.val_castLE / push Not); the final probe uses the new names and is warning-free",
+    "Any Mathlib Sturm sequence, Matrix.inertia, or Cauchy interlacing theorem — none exist (as the s903 NOTE said); all built in-house in the probe",
+    "In-house Cauchy interlacing for leading principal submatrices in CourantFischerMinMax.lean — only mentioned in comments, never stated"
+   ],
+   "zero_handling": "signChanges counts a pair (d_k, d_{k+1}) as a change iff d_k·d_{k+1} < 0 || (d_k == 0 && d_{k+1} != 0), so (nonzero, 0) is NOT a change and (0, nonzero) IS. With p_k(t) = d_k (leadingMinorSeq_eq_leadPoly_eval) and L_k(t) := #{roots of p_k strictly below t} the step identity (sturm_step) is L_{k+1}(t) = L_k(t) + flag, proved in three cases. (Case A, both nonzero) strict interlacing gives L_k ≤ L_{k+1} ≤ L_k + 1 (I3/I4 with ≤-counts = <-counts off the roots), the sign lemma gives sign p_k(t) = (-1)^{L_k(t)} and sign p_{k+1}(t) = (-1)^{L_{k+1}(t)} (leading coefficients (-1)^k, (-1)^{k+1}), so p_k(t)p_{k+1}(t) < 0 ⟺ L_{k+1} = L_k + 1: the flag is exactly the increment. (Case B, t is a root of a leading submatrix, p_k(t) = 0) then t = lam_{j₀} for a unique j₀ (roots of p_k are the simple values lam_j), p_{k+1}(t) ≠ 0 because lam_j ≠ mu_i for all i, j (strict interlacing, lam_ne_mu) — this is the 'no two consecutive p's vanish together' fact, obtained here as a consequence of interlacing rather than from the recurrence; the ≤-count of lam at t is L_k + 1 so I3 gives L_{k+1} ≥ L_k + 1 and I4 gives L_{k+1} ≤ L_k + 1: L_{k+1} = L_k + 1, and the flag is true via the (0, nonzero) branch. So a vanishing interior minor is counted as exactly one change, which matches the classical 'a zero takes the sign of its predecessor' rule because the recurrence forces p_{k+1}(t) = -b_k² p_{k-1}(t), opposite in sign to p_{k-1}(t). (Case C, t is a root of p_{k+1}, i.e. t = mu_{i₀}) then p_k(t) ≠ 0, the ≤-count of mu at t is L_{k+1} + 1 ≤ L_k + 1 so L_{k+1} ≤ L_k, and I3 gives L_k ≤ L_{k+1}: L_{k+1} = L_k; the flag is false (product is 0, not < 0; d_k ≠ 0). In particular at the top level, when t IS an eigenvalue of A (p_n(t) = 0), the trailing pair (p_{n-1}(t), 0) registers no change and t is not counted — which is exactly the STRICT '<' in IsSturmCount (the 1×1 case: minors (1, a - t), count 1 iff a < t). The base p_0 = 1 ≠ 0 means the leading pair can never be (0, ·). Summation over k uses prefixChanges_succ (List.finRange_succ_last), and the Bool flag is bridged to the Prop flag on real casts by flagB_iff_cast (Rat derives DecidableEq, so a == 0 ↔ a = 0 by simp).",
+   "risks": [
+    "RISK 1 (integration order, now the only real one): the two open targets sit at lines ~1140/1165, ABOVE `IsSturmCount` (~1327) and the `_of_sturm` reductions (~1580/~1671), so they cannot be closed in place. The brick must be inserted after the s904 `assert_pure_kernel` block (~line 1711) and the two open theorem statements (with their docstrings, NOTE lines updated) must be MOVED below it and given the one-line bodies `bisectLimit_is_eigenvalue_of_sturm H hn i (sturm_count_of_unreducedTridiagonal H htri)` / `bisectNth_converges_to_ith_of_sturm H hn i es hs hspec hcount (sturm_count_of_unreducedTridiagonal H htri)`. Evidence: repo-wide grep shows the two names are referenced only in comments/docstrings (PredictionEquivalence.lean:218,316 and in-file prose), no `#check`/`assert` lines name them, so relocation breaks nothing; both closings compile and pass assert_pure_kernel in Z_all.lean. Also update the .sorry-db attempt log (python3 scripts/attempt-log.py) and the s903 NOTEs that say 'only (i) remains'.",
+    "RISK 2 (scoping of Polynomial notation): the whole probe lives inside `namespace PhysProof` with `open Polynomial` at file top (for `ℝ[X]`, `X`, `C`); FiniteDimSpectral.lean does not currently `open Polynomial` (it writes `Polynomial.IsRoot.def` etc.). Wrap the ported section in `section SturmBrick … open Polynomial … end SturmBrick` (or `open Polynomial in` per declaration) rather than opening it file-wide, so the ~1990 existing lines are not re-elaborated under a new open. Evidence: the probe compiled importing the file with `open Polynomial` inside the PhysProof namespace with zero ambiguity errors, so no existing PhysProof name collides with `X`/`C`; the repo-wide clash grep for all 59 new declaration names returned nothing.",
+    "RISK 3 (Mathlib drift, not present today): the proof is pinned to this checkout's Mathlib (Lean v4.30.0-rc1). Names that recently moved and that the proof relies on: `le_or_gt` (not `le_or_lt`), `Fin.lt_def`, `Fin.val_castSucc`, `Fin.val_castLE`, `Finset.card_insert_of_notMem`, `push Not`, `Multiset.Nodup.map`, `Fin.castSucc_lt_succ` (implicit argument), `Matrix.IsHermitian.charpoly_eq` (Analysis/Matrix/Spectrum.lean). If Mathlib is bumped, expect ≤10 mechanical renames; no mathematical content is at stake. Evidence: the first Z_all compile hit exactly six such name-level errors and zero logical ones; the final compile is 0 errors / 0 warnings. Residual tactic fragility: two `omega` calls in `interlace_step_core`/`sturm_step` read Fin-valued hypotheses after `simp at`, and `sturm_step` uses `set L`/`set M` after all `subst`s are done — keep that order if editing."
+   ],
+   "total_loc": 800,
+   "confidence": 0.97,
+   "probe_dir": "/tmp/claude-1000/-home-mischa-projects-PhysProof/7b323a31-12ca-42a2-a9e1-55b5826d099a/scratchpad/sturm-design/polynomial"
+  }
+ ],
+ "judge": {
+  "chosen_route": "POLYNOMIAL / STURM-SEQUENCE route (Z_all.lean), adopted as-is — it is not a design any more but a compiled, kernel-checked brick; the judge re-ran Z_all.lean (EXIT 0, 3.1 s) and then spliced it into a scratch copy of the real FiniteDimSpectral.lean, moving the two open theorems below it with one-line bodies: the full 2850-line file compiles with NO errors, and sturm_count_of_unreducedTridiagonal, bisectLimit_is_eigenvalue and bisectNth_converges_to_ith all pass assert_no_sorry + assert_pure_kernel in place ([propext, Classical.choice, Quot.sound] only). No graft from the other two routes is needed for the brick; the only graft worth carrying forward is the inertia/matrix K1 machinery as a FOLLOW-UP to retire the private axiom countEigsBelow_eq_spectrum_count (line 591), which the polynomial route cannot do because its interlacing comes from the tridiagonal recurrence.",
+  "scores": [
+   {
+    "route": "POLYNOMIAL / STURM-SEQUENCE (Z_all.lean)",
+    "score": 97,
+    "why": "Correctness 100: the whole argument is kernel-checked end-to-end against the file's own definitions (countEigsBelow_eq_prefixChanges and prefixChanges_n are rfl against signChanges; IsSturmCount is the file's; the brick statement is literally `IsSturmCount H.entries H.isHermitian.eigenvalues`; both closings are byte-identical to the file's open theorem statements). I independently re-derived the zero handling from sturm_step: (0,nonzero) forces L_{k+1}=L_k+1 via I3 (#{lam≤t}=L_k+1≤L_{k+1}) and I4 (L_{k+1}=#{mu≤t}≤L_k+1); (nonzero,0) forces L_{k+1}=L_k via I4 (L_{k+1}+1≤L_k+1) and I3 — which is exactly why an eigenvalue at t itself is NOT counted, matching the strict '<' of IsSturmCount; (0,0) never occurs because lam_j≠mu_i (strict interlacing) and p_0=1. Grounding 100: I re-ran Z_all.lean myself (EXIT 0, 3.1 s wall, no sorry/axiom/native_decide tokens; 61 new declarations, none clashing with any declaration under PhysProof/ or with Mathlib root names) and then spliced it into the real file (scratchpad/FiniteDimSpectral_spliced.lean, md5 d5016bc3…): NO errors, closings pass assert_pure_kernel in place, 6.4 s wall — so RISK 1 (integration) is now a verified script, not a risk. LOC realism 100: claimed 800, measured 801 non-blank non-comment lines. Parallelizability: moot (already integrated); units below are review/port units. Deductions: the two open theorems' docstrings/NOTEs and PredictionEquivalence.lean comments still need editing; the downstream `lake build` of the two importers was not run (I may not edit the verify checkout); `make exfalso` may flag two genuine-contradiction exfalso uses in interlace_step_core; docstrings carry design-panel labels (**S6'** etc.) that should be rewritten to file style."
+   },
+   {
+    "route": "MATRIX / INTERLACING (inertia-count form)",
+    "score": 74,
+    "why": "Correctness ~95: mathematics sound; I checked the four-case zero argument (Z law via t+δ gap lemma; case (iii) via p_{k+1}=-b_k²p_{k-1} parity + double interlacing + Z at k) against the a*b<0||(a==0&&b!=0) convention and the strict '<' — it matches; the combinatorial core signChanges_eq_of_sturm_data is kernel-checked (p8b EXIT 0). Grounding ~75: all eleven final probes exit 0 (I read the .out files), but the route was never integrated: the glue p12b takes SIX sub-lemma statements as `variable`s, S9 (p10b) takes ELEVEN upstream statements (padLin API + lemA/lemB) as hypotheses, S8 (p9b) takes three (hq/hn/hfr) — a three-deep hypothesis chain whose splicing (dependent-type `rfl` identifications countLtC_submatrix_leading, leading_self) is exactly where R2 says `motive is not type correct` already bit once. Uses the deprecated Matrix.toEuclideanLin_apply. LOC realism ~65: 900 claimed for the pieces; integration of the chain realistically +100–200. Parallelizability 90: three clean groups. Net: a genuine, grounded second proof of the same theorem, strictly dominated by a route that is already done; its K1 (countLt_interlace) for GENERAL Hermitian matrices is the one asset the polynomial route lacks."
+   },
+   {
+    "route": "INERTIA (Sylvester sigNeg restriction variant)",
+    "score": 58,
+    "why": "Correctness ~90 on paper: the two-sided threshold-perturbation zero argument (Cases B/C at rational t′<t<t″ with no eigenvalue of A_k or A_{k+1} in [t′,t)∪(t,t″]) is sound against the convention and the strict '<'; the Mathlib names sigNeg/sigPos/sigNeg_of_equiv_weightedSumSquares were verified. Grounding ~50: the central concrete step S11 (count_leadingBlock_succ, four counts × two thresholds × ℚ→ℝ casts) is compiled NOWHERE — the plan admits it; `assembly` (p17) takes the entire step AND the telescoping as hypotheses, so it verifies nothing beyond IsSturmCount unfolding; several probe files exit 1 (p17_final cast_det_lb — I re-ran the p18 fix, EXIT 0, so that one is real; p9c_laplace 'No goals' trivial; p16_step old step_generic; p14_misc2 carries a sorry on a superseded exists_right_nbhd). LOC realism ~55: 900 claimed, but the plan's own risks add +50–100 (S11) and +50–100 (cast creep) ⇒ 1000–1150, i.e. the most optimistic of the three. Parallelizability 85. Its one lasting contribution is the observation that K1+K2 retire the private axiom countEigsBelow_eq_spectrum_count for ~40 extra LOC — a follow-up, not this brick."
+   }
+  ],
+  "synthesized_plan": "# Brick plan: `sturm_count_of_unreducedTridiagonal` — LANDING plan for the compiled polynomial route\n\n## 0. Status the fleet must know\n\nThe brick is **already proved, kernel-checked, and spliced**. Judge-verified artifacts (all under the session scratchpad `/tmp/claude-1000/-home-mischa-projects-PhysProof/7b323a31-12ca-42a2-a9e1-55b5826d099a/scratchpad/`):\n\n| artifact | what it is | judge check |\n|---|---|---|\n| `sturm-design/polynomial/Z_all.lean` (879 lines, 801 LOC) | the brick + both closings, importing the real `FiniteDimSpectral` | re-run: `EXIT=0`, 3.1 s; axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`/`axiom`/`native_decide` tokens |\n| `FiniteDimSpectral_spliced.lean` (2850 lines, md5 `d5016bc35f76d8ededfb538b18e51bbb`) | the real file with the brick inserted after line 1711 and the two open theorems moved below it with one-line bodies | `lake env lean`: **NO errors**, 6.4 s; `assert_no_sorry` + `assert_pure_kernel` pass on `sturm_count_of_unreducedTridiagonal`, `bisectLimit_is_eigenvalue`, `bisectNth_converges_to_ith` in place |\n| `splice-sturm-brick.sh` | reproducible splice (line numbers of commit `1df553bf3` = main's file, `diff -q` identical) | produced the file above |\n| `spliced.out` | compile log | only 2 warnings, both pre-existing `push_neg` at original lines 363/377 |\n\nVerified facts the fleet may rely on without re-checking: the 61 new declaration names clash with nothing under `PhysProof/` (bash-quoted grep) nor with Mathlib root names; the two open theorems are referenced outside their declarations **only in comments/docstrings** (`PredictionEquivalence.lean:218,316`, in-file 1199/1597/1761), so relocation breaks nothing; downstream importers are exactly `PredictionEquivalence.lean` and `NeuralApproximation.lean`; `.sorry-db` records are list indices 248/249 (`theorem bisectLimit_is_eigenvalue` @1140, `theorem bisectNth_converges_to_ith` @1165, status open, attempts 2).\n\n## 1. Mathematics (one paragraph, for the docstring)\n\nLet `A = H.entries`, `A_k` its `k×k` leading block, `p_k := C((-1)^k) * charpoly(A_k ⊗ ℝ)` so `p_k(t) = det(A_k − t·1) = leadingMinorSeq (A − t•1) k` for every rational `t` (including `k = 0`: `p_0 = 1`). Laplace along the last row then last column gives `p_{k+2} = (a_{k+1} − X) p_{k+1} − b_k² p_k` with `b_k = A k (k+1) ≠ 0` (second clause of `IsUnreducedTridiagonal`; symmetry `H.sym` makes the product a square). Each `p_k` is real-rooted (`Matrix.IsHermitian.charpoly_eq` descended along ℝ→ℂ). Induction carries strictly increasing root vectors `lam : Fin k → ℝ`, `mu : Fin (k+1) → ℝ` with `mu_j < lam_j < mu_{j+1}`; the step uses sign `p_k(mu_i) = (−1)^i`, the recurrence to get sign `p_{k+2}(mu_i) = (−1)^{i+1}`, IVT in each gap, and real-rootedness for the two endpoint roots. Counting: with `L_k(t) := #{roots of p_k < t}`, `sturm_step` proves `L_{k+1}(t) = L_k(t) + [p_k(t)p_{k+1}(t) < 0 ∨ (p_k(t)=0 ∧ p_{k+1}(t)≠0)]` in all three cases; the `(nonzero, 0)` pair contributes 0 and leaves the count unchanged, which is exactly why an eigenvalue at `t` is NOT counted — the strict `<` of `IsSturmCount`. `prefixChanges f n = signChanges f` by `rfl`, and `p_n.roots = map H.isHermitian.eigenvalues univ.val` closes the enumeration.\n\n## 2. Sub-lemmas with Lean statements (all PROVED in Z_all.lean; line numbers refer to it)\n\nEvery statement is in terms of the file's real definitions `leadingMinorSeq`, `signChanges`, `countEigsBelow`, `IsSturmCount`, `RatHermitian`, `IsUnreducedTridiagonal`, plus three new defs.\n\n**U1 — definitions + bridge (Z_all 4–66, 77 LOC)**\n```lean\ndef lead {n} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) : Matrix (Fin k) (Fin k) ℚ :=\n  A.submatrix (Fin.castLE hk) (Fin.castLE hk)\nnoncomputable def leadR {n} (A) (k) (hk : k ≤ n) : Matrix (Fin k) (Fin k) ℝ := (lead A k hk).map ((↑) : ℚ → ℝ)\nnoncomputable def leadPoly {n} (A) (k) (hk : k ≤ n) : ℝ[X] := C ((-1 : ℝ) ^ k) * (leadR A k hk).charpoly\ntheorem submatrix_castLE_one {n k} (hk : k ≤ n) : (1 : Matrix (Fin n) (Fin n) ℚ).submatrix (Fin.castLE hk) (Fin.castLE hk) = 1\ntheorem leadR_n {n} (A) : leadR A n le_rfl = A.map ((↑) : ℚ → ℝ)\ntheorem leadPoly_natDegree : (leadPoly A k hk).natDegree = k\ntheorem leadPoly_leadingCoeff : (leadPoly A k hk).leadingCoeff = (-1) ^ k\ntheorem leadPoly_ne_zero : leadPoly A k hk ≠ 0\ntheorem leadingMinorSeq_eq_leadPoly_eval {n} (A) (t : ℚ) (k : Fin (n + 1)) :\n  (leadingMinorSeq (A - t • 1) k : ℝ) = (leadPoly A k (by omega)).eval (t : ℝ)\n```\n\n**U2 — generic Laplace + three-term recurrence (Z_all 67–187, 75 LOC)**\n```lean\ntheorem det_last_row_two_entries {R} [CommRing R] {k} (M : Matrix (Fin (k+2)) (Fin (k+2)) R)\n  (h : ∀ j : Fin (k+2), (j : ℕ) < k → M (Fin.last (k+1)) j = 0) :\n  M.det = M (Fin.last (k+1)) (Fin.last (k+1)) * (M.submatrix Fin.castSucc Fin.castSucc).det\n        - M (Fin.last (k+1)) ⟨k, by omega⟩ * (M.submatrix Fin.castSucc (Fin.succAbove ⟨k, by omega⟩)).det\ntheorem det_last_col_single_entry {R} [CommRing R] {k} (N : Matrix (Fin (k+1)) (Fin (k+1)) R)\n  (h : ∀ i, i ≠ Fin.last k → N i (Fin.last k) = 0) :\n  N.det = N (Fin.last k) (Fin.last k) * (N.submatrix Fin.castSucc Fin.castSucc).det\ntheorem charmatrix_submatrix (M : Matrix n n R) (e : m → n) (he : Function.Injective e) :\n  (Matrix.charmatrix M).submatrix e e = Matrix.charmatrix (M.submatrix e e)\ntheorem leadR_castSucc / leadR_castSucc_castSucc / succAbove_k_castSucc / succAbove_k_last   -- Fin plumbing\ntheorem leadR_charpoly_rec {n k} (A) (hA : ∀ i j, A i j = A j i) (htri : IsUnreducedTridiagonal A) (hk : k + 2 ≤ n) :\n  (leadR A (k+2) hk).charpoly = (X - C ((A ⟨k+1,_⟩ ⟨k+1,_⟩ : ℚ) : ℝ)) * (leadR A (k+1) _).charpoly\n                                 - C ((A ⟨k,_⟩ ⟨k+1,_⟩ : ℚ) : ℝ) ^ 2 * (leadR A k _).charpoly\ntheorem leadPoly_rec … : leadPoly A (k+2) hk = (C a_{k+1} - X) * leadPoly A (k+1) _ - C (b_k ^ 2) * leadPoly A k _   -- Z_all 675\ntheorem leadPoly_zero : leadPoly A 0 hk = 1\ntheorem leadPoly_one : leadPoly A 1 hk = C ((-1:ℝ)^1) * ∏ _j : Fin 1, (X - C ((A ⟨0,_⟩ ⟨0,_⟩ : ℚ) : ℝ))\n```\n\n**U3 — sign lemma (Z_all 188–265, 123 LOC)**\n```lean\ntheorem prod_sub_sign_pos (t : ℝ) (s : Multiset ℝ) (hs : ∀ r ∈ s, r ≠ t) :\n  0 < (s.map (fun r => t - r)).prod * (-1) ^ Multiset.card (s.filter (fun r => t < r))\ntheorem eval_sign_of_roots_card (p : ℝ[X]) (hp : Multiset.card p.roots = p.natDegree) (t) (ht : p.eval t ≠ 0) :\n  0 < p.leadingCoeff * p.eval t * (-1) ^ Multiset.card (p.roots.filter (fun r => t < r))\ntheorem card_filter_gt_add_card_filter_lt (p : ℝ[X]) (t) (ht : p.eval t ≠ 0) : …   -- #{>t} + #{<t} = card roots\ntheorem eval_mul_neg_one_pow_card_lt_pos (p) (k) (hp : card p.roots = p.natDegree) (hdeg : p.natDegree = k)\n  (hlc : p.leadingCoeff = (-1)^k) (t) (ht : p.eval t ≠ 0) :\n  0 < p.eval t * (-1) ^ Multiset.card (p.roots.filter (fun r => r < t))\n```\n\n**U4 — IVT + endpoints (Z_all 266–316, ~50 LOC)**\n```lean\ntheorem exists_root_Ioo (p : ℝ[X]) {a b} (hab : a < b) (h : p.eval a * p.eval b < 0) : ∃ x ∈ Set.Ioo a b, p.eval x = 0\ntheorem exists_root_lt_of_sign (p) (hp : card p.roots = p.natDegree) (c) (hc : p.leadingCoeff * p.eval c * (-1) ^ p.natDegree < 0) : ∃ x < c, p.eval x = 0\ntheorem exists_root_gt_of_sign (p) (hp) (c) (hc : p.leadingCoeff * p.eval c < 0) : ∃ x, c < x ∧ p.eval x = 0\n```\n(no `Polynomial.tendsto_*` asymptotics; endpoints come from real-rootedness.)\n\n**U5 — signChanges as a prefix count (Z_all 317–346, ~30 LOC)**\n```lean\ndef flagB (a b : ℚ) : Bool := a * b < 0 || (a == 0 && b != 0)\ndef prefixChanges {n} (f : Fin (n+1) → ℚ) (k) (hk : k ≤ n) : ℕ :=\n  (List.finRange k).countP fun i => flagB (f ⟨i.val, by omega⟩) (f ⟨i.val + 1, by omega⟩)\ntheorem prefixChanges_n : prefixChanges f n le_rfl = signChanges f := rfl\ntheorem prefixChanges_zero : prefixChanges f 0 _ = 0 := rfl\ntheorem prefixChanges_succ (hk : k+1 ≤ n) : prefixChanges f (k+1) hk = prefixChanges f k _ + (if flagB (f ⟨k,_⟩) (f ⟨k+1,_⟩) then 1 else 0)\ntheorem flagB_iff_cast (a b : ℚ) : flagB a b = true ↔ ((a:ℝ) * (b:ℝ) < 0 ∨ ((a:ℝ) = 0 ∧ (b:ℝ) ≠ 0))\ntheorem countEigsBelow_eq_prefixChanges (A) (t) : countEigsBelow A t = prefixChanges (leadingMinorSeq (A - t • 1)) n le_rfl := rfl\n```\n\n**U6 — real-rootedness from Hermitian (Z_all 347–385, ~47 LOC)**\n```lean\ntheorem charpoly_real_of_isHermitian {k} (MR : Matrix (Fin k) (Fin k) ℝ) (hH : (MR.map (fun r : ℝ => (r : ℂ))).IsHermitian) :\n  MR.charpoly = ∏ i, (X - C (hH.eigenvalues i))\ntheorem roots_charpoly_real_of_isHermitian … : MR.charpoly.roots = Multiset.map hH.eigenvalues Finset.univ.val\ntheorem charpoly_real_roots_card … : Multiset.card MR.charpoly.roots = MR.charpoly.natDegree\ntheorem isHermitian_of_symm (M : Matrix (Fin k) (Fin k) ℚ) (hM : ∀ i j, M i j = M j i) :\n  ((M.map ((↑) : ℚ → ℝ)).map (fun r : ℝ => (r : ℂ))).IsHermitian\n-- at k = n: `charpoly_real_of_isHermitian H.toRealMatrix H.isHermitian` typechecks verbatim (example at Z_all 382)\n```\n\n**U7 — factorisation from distinct roots + counting combinatorics (Z_all 386–511, ~110 LOC)**\n```lean\ntheorem eq_C_mul_prod_of_distinct_roots (p : ℝ[X]) {m} (f : Fin m → ℝ) (hf : Function.Injective f)\n  (hroots : ∀ j, p.eval (f j) = 0) (hdeg : p.natDegree = m) (hp : p ≠ 0) : p = C p.leadingCoeff * ∏ j, (X - C (f j))\ntheorem roots_C_mul_prod (c : ℝ) (hc : c ≠ 0) (f : Fin m → ℝ) : (C c * ∏ j, (X - C (f j))).roots = Multiset.map f Finset.univ.val\ntheorem card_filter_map_eq (f) (t) : Multiset.card ((Multiset.map f Finset.univ.val).filter (fun r => r < t)) = (Finset.univ.filter (fun j => f j < t)).card\ntheorem card_filter_le_le_of_interlace (lam : Fin k → ℝ) (mu : Fin (k+1) → ℝ) (hint : ∀ j, mu j.castSucc < lam j ∧ lam j < mu j.succ) (t) :\n  (univ.filter (fun j => lam j ≤ t)).card ≤ (univ.filter (fun i => mu i < t)).card                      -- I3\ntheorem card_filter_le_le_succ_of_interlace … : (univ.filter (fun i => mu i ≤ t)).card ≤ (univ.filter (fun j => lam j < t)).card + 1   -- I4\ntheorem card_filter_le_eq_succ_of_eq (f) (hf : Injective f) (j₀) : #{f j ≤ f j₀} = #{f j < f j₀} + 1\ntheorem card_filter_le_eq_of_ne (f) (t) (ht : ∀ j, f j ≠ t) : #{f j ≤ t} = #{f j < t}\ntheorem card_filter_lt_mu_eq (lam mu) (hlam) (hmu : StrictMono mu) (hint) (i : Fin (k+1)) : (univ.filter (fun j => lam j < mu i)).card = (i : ℕ)\n```\n\n**U8 — packaging (Z_all 512–569, ~50 LOC)**\n```lean\ntheorem strictMono_of_uniform' (mu : Fin (k+1) → ℝ) (P : ℝ → Prop)\n  (ex : ∀ i : Fin (k+2), ∃ x, P x ∧ (∀ i' : Fin (k+1), i'.succ ≤ i → mu i' < x) ∧ (∀ i', i ≤ i'.castSucc → x < mu i')) :\n  ∃ nu : Fin (k+2) → ℝ, StrictMono nu ∧ (∀ i, P (nu i)) ∧ ∀ i : Fin (k+1), nu i.castSucc < mu i ∧ mu i < nu i.succ\ntheorem slot_cases (i : Fin (k+2)) : i = 0 ∨ (∃ m : Fin k, i = m.succ.castSucc) ∨ i = Fin.last (k+1)\ntheorem lam_ne_mu (hmu : StrictMono mu) (hint) (j) (i) : lam j ≠ mu i\n```\n\n**U9 — interlacing core + induction (Z_all 570–736, ~180 LOC)**\n```lean\ntheorem interlace_step_core (k) (p q r : ℝ[X]) (a b : ℝ) (hb0 : b ≠ 0) (hrec : r = (C a - X) * q - C (b ^ 2) * p)\n  (hp_deg : p.natDegree = k) (hp_lc : p.leadingCoeff = (-1)^k) (hr_deg : r.natDegree = k+2) (hr_lc : r.leadingCoeff = (-1)^(k+2))\n  (hr_ne : r ≠ 0) (hr_split : card r.roots = r.natDegree) (lam : Fin k → ℝ) (mu : Fin (k+1) → ℝ) (hlam : StrictMono lam) (hmu : StrictMono mu)\n  (hpk : p = C ((-1:ℝ)^k) * ∏ j, (X - C (lam j))) (hpk1 : q = C ((-1:ℝ)^(k+1)) * ∏ j, (X - C (mu j)))\n  (hint : ∀ j, mu j.castSucc < lam j ∧ lam j < mu j.succ) :\n  ∃ nu : Fin (k+2) → ℝ, StrictMono nu ∧ r = C ((-1:ℝ)^(k+2)) * ∏ j, (X - C (nu j)) ∧ ∀ i : Fin (k+1), nu i.castSucc < mu i ∧ mu i < nu i.succ\ndef InterlaceData (A) (k) (hk : k + 1 ≤ n) : Prop := ∃ (lam : Fin k → ℝ) (mu : Fin (k+1) → ℝ), StrictMono lam ∧ StrictMono mu ∧\n  leadPoly A k _ = C ((-1:ℝ)^k) * ∏ j, (X - C (lam j)) ∧ leadPoly A (k+1) hk = C ((-1:ℝ)^(k+1)) * ∏ j, (X - C (mu j)) ∧\n  ∀ j : Fin k, mu j.castSucc < lam j ∧ lam j < mu j.succ\ntheorem interlace_base / interlace_step\ntheorem interlace_all (A) (hA : ∀ i j, A i j = A j i) (htri : IsUnreducedTridiagonal A) : ∀ k, (hk : k + 1 ≤ n) → InterlaceData A k hk\n```\n\n**U10 — the local Sturm identity (Z_all 739–815, 76 LOC)**\n```lean\ntheorem sturm_step (k) (p q : ℝ[X]) (lam : Fin k → ℝ) (mu : Fin (k+1) → ℝ) (hlam : StrictMono lam) (hmu : StrictMono mu)\n  (hpk : p = C ((-1:ℝ)^k) * ∏ j, (X - C (lam j))) (hpk1 : q = C ((-1:ℝ)^(k+1)) * ∏ j, (X - C (mu j)))\n  (hint : ∀ j, mu j.castSucc < lam j ∧ lam j < mu j.succ)\n  (hp_deg : p.natDegree = k) (hp_lc : p.leadingCoeff = (-1)^k) (hq_deg : q.natDegree = k+1) (hq_lc : q.leadingCoeff = (-1)^(k+1)) (t : ℝ) :\n  Multiset.card (q.roots.filter (fun r => r < t)) = Multiset.card (p.roots.filter (fun r => r < t)) +\n    (if (p.eval t * q.eval t < 0 ∨ (p.eval t = 0 ∧ q.eval t ≠ 0)) then 1 else 0)\n```\n\n**U11 — THE BRICK + closings (Z_all 816–869, ~56 LOC)**\n```lean\ntheorem sturm_count_of_unreducedTridiagonal {n : ℕ} (H : RatHermitian n) (htri : IsUnreducedTridiagonal H.entries) :\n  IsSturmCount H.entries H.isHermitian.eigenvalues\n-- body: intro t; rw [countEigsBelow_eq_prefixChanges]; induction on k ≤ n of\n--   prefixChanges (leadingMinorSeq (H.entries - t•1)) k hk = card ((leadPoly H.entries k hk).roots.filter (· < t))\n--   via prefixChanges_succ, interlace_all, sturm_step, if_congr + flagB_iff_cast + leadingMinorSeq_eq_leadPoly_eval;\n--   then roots of leadPoly n = map H.isHermitian.eigenvalues univ.val (leadR_n + roots_charpoly_real_of_isHermitian H.toRealMatrix H.isHermitian); card_filter_map_eq.\ntheorem bisectLimit_is_eigenvalue {n} (H : RatHermitian n) (hn : 0 < n) (htri : IsUnreducedTridiagonal H.entries) (i : Fin n) :\n  (H.computableEigenvalues hn i).toReal ∈ spectrum ℝ (H.toRealMatrix) :=\n  bisectLimit_is_eigenvalue_of_sturm H hn i (sturm_count_of_unreducedTridiagonal H htri)\ntheorem bisectNth_converges_to_ith {n} (H : RatHermitian n) (hn : 0 < n) (htri : IsUnreducedTridiagonal H.entries) (i : Fin n)\n  (eigenvalues_sorted : Fin n → ℝ) (hsorted : Monotone eigenvalues_sorted) (hspec : ∀ j, eigenvalues_sorted j ∈ spectrum ℝ (H.toRealMatrix))\n  (hcount : ∀ j, Finset.card (Finset.univ.filter (fun k => eigenvalues_sorted k ≤ eigenvalues_sorted j)) = j.val + 1) :\n  (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i :=\n  bisectNth_converges_to_ith_of_sturm H hn i eigenvalues_sorted hsorted hspec hcount (sturm_count_of_unreducedTridiagonal H htri)\n```\n\n## 3. Dependency DAG\n```\nU1 ──┬──────────────────────────────┐\nU2 (needs U1) ──────────────────────┤\nU3 ──┬── U4 (needs U3) ─────────────┤\nU6 ─────────────────────────────────┼── U9 (needs U1,U2,U3,U4,U6,U7,U8) ──┐\nU7 ─────────────────────────────────┤                                     ├── U11 (needs U1,U5,U6,U7,U9,U10)\nU8 ─────────────────────────────────┼── U10 (needs U3,U7,U8) ─────────────┘\nU5 ─────────────────────────────────┘\n```\nParallel groups if re-derived/reviewed independently: **G1** = {U1, U3, U5, U6, U7, U8} (no upstream); **G2** = {U2 (hyp: U1 defs), U4 (hyp: eval_sign_of_roots_card)}; **G3** = {U9, U10} (each takes its G1/G2 upstream as `variable … include`); **G4** = U11. Integration order = U1, U3, U5, U6, U7, U8, U2, U4, U9, U10, U11 — which is exactly the textual order of Z_all.lean, so integration = concatenation.\n\n## 4. Landing procedure (this is the actual work; ~1 agent, ~1 hour, no proof search)\n\n1. **On `main`, in the primary checkout** (never the verify worktree), run `scratchpad/splice-sturm-brick.sh PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean scratchpad/sturm-design/polynomial/Z_all.lean /tmp/out.lean` and `diff` against `scratchpad/FiniteDimSpectral_spliced.lean` (md5 `d5016bc3…`) — must be identical — then copy over the real file. The brick lands as `section SturmBrick / open Polynomial / … / end SturmBrick` after line 1711 (`assert_pure_kernel bisectNth_converges_to_ith_of_sturm`), so the file-wide namespace never sees `X`/`C`.\n2. **Docstrings**: rewrite the `**S1**…**S13**`/`**S6'**`/`**S7-core**` design-panel labels into file-style prose; keep the `example : IsUnreducedTridiagonal pathTridiag3` non-vacuity witness. Update the NOTE lines at (original numbering) 1138–1139 and 1164 (“only (i) remains”) and the prose at 1667 (“Once brick (i) proves…”) to say the brick landed; update the two comment references in `PredictionEquivalence.lean:218` and `:316` (“sorry'd in / blocked on bisectNth_converges_to_ith”).\n3. **Build gate**: `scripts/lake-build.sh PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral`, then the two importers `…PredictionEquivalence` and `…NeuralApproximation`, then full `lake build`.\n4. **Honesty gates**: `make conditional-form`, `make axiom-discharge`, `make exfalso` (two `exfalso` calls in `interlace_step_core` close genuine `Fin` contradictions — `i'.succ ≤ 0` and `Fin.last ≤ castSucc`; if the detector flags them, replace with `absurd`/`omega` rather than whitelisting), `make integrity`.\n5. **Records**: never edit `.sorry-db` by hand — `make end` flips records 248/249 to done; write attempt-log entries (`python3 scripts/attempt-log.py bisectLimit_is_eigenvalue …` and `… bisectNth_converges_to_ith …`) naming the route and the probe dir; `git add` nothing new (the brick is in an existing file); commit with `git commit -- <paths>`.\n6. **Emit/journal** per OPERATIONS.md (session_end via `make end`, PLG on cognitive emits).\n\n## 5. What the other routes contribute (not to this brick)\n\n- Matrix S8/S9 (`finrank_le_countLt_of_isNegSubspace`, `exists_isNegSubspace_finrank_eq_countLt`, `countLt_interlace`) or inertia S8 (`sigNeg_submatrix_castSucc_le` via Mathlib's root-level `sigPos`/`sigNeg`) give weak Cauchy interlacing for **every** Hermitian matrix. That is the ingredient needed to retire the private axiom `countEigsBelow_eq_spectrum_count` (line 591, `hminors` form) as a theorem — the inertia planner priced it at +40 LOC on top of ~350 LOC of K1/K2 machinery. File as a separate proposal; do not bundle with this landing.",
+  "parallel_units": [
+   {
+    "unit": "U1 definitions + bridge (Z_all.lean 4–66): lead, leadR, leadPoly, submatrix_castLE_one, leadR_n, leadPoly_natDegree, leadPoly_leadingCoeff, leadPoly_ne_zero, leadingMinorSeq_eq_leadPoly_eval",
+    "sublemmas": [
+     "def lead {n} (A : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) (hk : k ≤ n) : Matrix (Fin k) (Fin k) ℚ := A.submatrix (Fin.castLE hk) (Fin.castLE hk)",
+     "noncomputable def leadR A k hk : Matrix (Fin k) (Fin k) ℝ := (lead A k hk).map ((↑) : ℚ → ℝ)",
+     "noncomputable def leadPoly A k hk : ℝ[X] := C ((-1:ℝ)^k) * (leadR A k hk).charpoly",
+     "theorem leadPoly_natDegree : (leadPoly A k hk).natDegree = k",
+     "theorem leadPoly_leadingCoeff : (leadPoly A k hk).leadingCoeff = (-1)^k",
+     "theorem leadPoly_ne_zero : leadPoly A k hk ≠ 0",
+     "theorem leadR_n (A) : leadR A n le_rfl = A.map ((↑) : ℚ → ℝ)",
+     "theorem leadingMinorSeq_eq_leadPoly_eval (A) (t : ℚ) (k : Fin (n+1)) : (leadingMinorSeq (A - t • 1) k : ℝ) = (leadPoly A k (by omega)).eval (t : ℝ)"
+    ],
+    "hypotheses_from_other_units": [],
+    "loc": 77
+   },
+   {
+    "unit": "U2 Laplace + three-term recurrence (Z_all.lean 67–187 and 675–695): det_last_row_two_entries, det_last_col_single_entry, charmatrix_submatrix, leadR_castSucc, leadR_castSucc_castSucc, succAbove_k_castSucc, succAbove_k_last, leadR_charpoly_rec, leadPoly_rec, leadPoly_zero, leadPoly_one",
+    "sublemmas": [
+     "theorem det_last_row_two_entries {R} [CommRing R] {k} (M : Matrix (Fin (k+2)) (Fin (k+2)) R) (h : ∀ j, (j:ℕ) < k → M (Fin.last (k+1)) j = 0) : M.det = M (Fin.last (k+1)) (Fin.last (k+1)) * (M.submatrix Fin.castSucc Fin.castSucc).det - M (Fin.last (k+1)) ⟨k,_⟩ * (M.submatrix Fin.castSucc (Fin.succAbove ⟨k,_⟩)).det",
+     "theorem det_last_col_single_entry (N : Matrix (Fin (k+1)) (Fin (k+1)) R) (h : ∀ i, i ≠ Fin.last k → N i (Fin.last k) = 0) : N.det = N (Fin.last k) (Fin.last k) * (N.submatrix Fin.castSucc Fin.castSucc).det",
+     "theorem charmatrix_submatrix (M : Matrix n n R) (e : m → n) (he : Injective e) : (charmatrix M).submatrix e e = charmatrix (M.submatrix e e)",
+     "theorem leadR_charpoly_rec (A) (hA : ∀ i j, A i j = A j i) (htri : IsUnreducedTridiagonal A) (hk : k+2 ≤ n) : (leadR A (k+2) hk).charpoly = (X - C a_{k+1}) * (leadR A (k+1) _).charpoly - C b_k ^ 2 * (leadR A k _).charpoly",
+     "theorem leadPoly_rec : leadPoly A (k+2) hk = (C a_{k+1} - X) * leadPoly A (k+1) _ - C (b_k^2) * leadPoly A k _",
+     "theorem leadPoly_zero : leadPoly A 0 hk = 1",
+     "theorem leadPoly_one : leadPoly A 1 hk = C ((-1:ℝ)^1) * ∏ _j : Fin 1, (X - C a_0)"
+    ],
+    "hypotheses_from_other_units": [
+     "U1 definitions (lead/leadR/leadPoly) — proved; if re-derived standalone, copy the three defs"
+    ],
+    "loc": 95
+   },
+   {
+    "unit": "U3 sign lemma (Z_all.lean 188–265): prod_sub_sign_pos, eval_sign_of_roots_card, card_filter_gt_add_card_filter_lt, eval_mul_neg_one_pow_card_lt_pos",
+    "sublemmas": [
+     "theorem prod_sub_sign_pos (t : ℝ) (s : Multiset ℝ) (hs : ∀ r ∈ s, r ≠ t) : 0 < (s.map (fun r => t - r)).prod * (-1) ^ card (s.filter (fun r => t < r))",
+     "theorem eval_sign_of_roots_card (p : ℝ[X]) (hp : card p.roots = p.natDegree) (t) (ht : p.eval t ≠ 0) : 0 < p.leadingCoeff * p.eval t * (-1) ^ card (p.roots.filter (fun r => t < r))",
+     "theorem card_filter_gt_add_card_filter_lt (p) (t) (ht : p.eval t ≠ 0) : card (p.roots.filter (t < ·)) + card (p.roots.filter (· < t)) = card p.roots",
+     "theorem eval_mul_neg_one_pow_card_lt_pos (p) (k) (hp : card p.roots = p.natDegree) (hdeg : p.natDegree = k) (hlc : p.leadingCoeff = (-1)^k) (t) (ht : p.eval t ≠ 0) : 0 < p.eval t * (-1) ^ card (p.roots.filter (fun r => r < t))"
+    ],
+    "hypotheses_from_other_units": [],
+    "loc": 80
+   },
+   {
+    "unit": "U4 IVT + endpoints (Z_all.lean 266–316): exists_root_Ioo, exists_root_lt_of_sign, exists_root_gt_of_sign",
+    "sublemmas": [
+     "theorem exists_root_Ioo (p : ℝ[X]) {a b} (hab : a < b) (h : p.eval a * p.eval b < 0) : ∃ x ∈ Set.Ioo a b, p.eval x = 0",
+     "theorem exists_root_lt_of_sign (p) (hp : card p.roots = p.natDegree) (c) (hc : p.leadingCoeff * p.eval c * (-1) ^ p.natDegree < 0) : ∃ x < c, p.eval x = 0",
+     "theorem exists_root_gt_of_sign (p) (hp) (c) (hc : p.leadingCoeff * p.eval c < 0) : ∃ x, c < x ∧ p.eval x = 0"
+    ],
+    "hypotheses_from_other_units": [
+     "eval_sign_of_roots_card (U3) — proved"
+    ],
+    "loc": 50
+   },
+   {
+    "unit": "U5 signChanges as a prefix count (Z_all.lean 317–346): flagB, prefixChanges, prefixChanges_n, prefixChanges_zero, prefixChanges_succ, flagB_iff, flagB_iff_cast, countEigsBelow_eq_prefixChanges",
+    "sublemmas": [
+     "def flagB (a b : ℚ) : Bool := a * b < 0 || (a == 0 && b != 0)",
+     "def prefixChanges (f : Fin (n+1) → ℚ) (k) (hk : k ≤ n) : ℕ := (List.finRange k).countP fun i => flagB (f ⟨i.val,_⟩) (f ⟨i.val+1,_⟩)",
+     "theorem prefixChanges_n : prefixChanges f n le_rfl = signChanges f := rfl",
+     "theorem prefixChanges_succ (hk : k+1 ≤ n) : prefixChanges f (k+1) hk = prefixChanges f k _ + (if flagB (f ⟨k,_⟩) (f ⟨k+1,_⟩) then 1 else 0)",
+     "theorem flagB_iff_cast (a b : ℚ) : flagB a b = true ↔ ((a:ℝ) * (b:ℝ) < 0 ∨ ((a:ℝ) = 0 ∧ (b:ℝ) ≠ 0))",
+     "theorem countEigsBelow_eq_prefixChanges (A) (t) : countEigsBelow A t = prefixChanges (leadingMinorSeq (A - t • 1)) n le_rfl := rfl"
+    ],
+    "hypotheses_from_other_units": [],
+    "loc": 30
+   },
+   {
+    "unit": "U6 real-rootedness from Hermitian (Z_all.lean 347–385): charpoly_real_of_isHermitian, roots_charpoly_real_of_isHermitian, charpoly_real_roots_card, isHermitian_of_symm",
+    "sublemmas": [
+     "theorem charpoly_real_of_isHermitian (MR : Matrix (Fin k) (Fin k) ℝ) (hH : (MR.map (fun r : ℝ => (r : ℂ))).IsHermitian) : MR.charpoly = ∏ i, (X - C (hH.eigenvalues i))",
+     "theorem roots_charpoly_real_of_isHermitian … : MR.charpoly.roots = Multiset.map hH.eigenvalues Finset.univ.val",
+     "theorem charpoly_real_roots_card … : card MR.charpoly.roots = MR.charpoly.natDegree",
+     "theorem isHermitian_of_symm (M : Matrix (Fin k) (Fin k) ℚ) (hM : ∀ i j, M i j = M j i) : ((M.map ((↑) : ℚ → ℝ)).map (fun r : ℝ => (r : ℂ))).IsHermitian"
+    ],
+    "hypotheses_from_other_units": [],
+    "loc": 47
+   },
+   {
+    "unit": "U7 factorisation from distinct roots + counting combinatorics (Z_all.lean 386–511): roots_eq_map_of_injective, eq_C_mul_prod_of_distinct_roots, roots_C_mul_prod, card_filter_map_eq, card_filter_le_le_of_interlace (I3), card_filter_le_le_succ_of_interlace (I4), card_filter_le_eq_succ_of_eq, card_filter_le_eq_of_ne, card_filter_lt_mu_eq",
+    "sublemmas": [
+     "theorem eq_C_mul_prod_of_distinct_roots (p : ℝ[X]) (f : Fin m → ℝ) (hf : Injective f) (hroots : ∀ j, p.eval (f j) = 0) (hdeg : p.natDegree = m) (hp : p ≠ 0) : p = C p.leadingCoeff * ∏ j, (X - C (f j))",
+     "theorem roots_C_mul_prod (c : ℝ) (hc : c ≠ 0) (f : Fin m → ℝ) : (C c * ∏ j, (X - C (f j))).roots = Multiset.map f Finset.univ.val",
+     "theorem card_filter_map_eq (f) (t) : card ((Multiset.map f univ.val).filter (· < t)) = (univ.filter (fun j => f j < t)).card",
+     "theorem card_filter_le_le_of_interlace (lam : Fin k → ℝ) (mu : Fin (k+1) → ℝ) (hint) (t) : #{lam j ≤ t} ≤ #{mu i < t}",
+     "theorem card_filter_le_le_succ_of_interlace … : #{mu i ≤ t} ≤ #{lam j < t} + 1",
+     "theorem card_filter_le_eq_succ_of_eq (f) (hf : Injective f) (j₀) : #{f j ≤ f j₀} = #{f j < f j₀} + 1",
+     "theorem card_filter_le_eq_of_ne (f) (t) (ht : ∀ j, f j ≠ t) : #{f j ≤ t} = #{f j < t}",
+     "theorem card_filter_lt_mu_eq (lam mu) (hlam) (hmu : StrictMono mu) (hint) (i) : #{lam j < mu i} = (i : ℕ)"
+    ],
+    "hypotheses_from_other_units": [],
+    "loc": 110
+   },
+   {
+    "unit": "U8 packaging (Z_all.lean 512–569): strictMono_of_uniform, strictMono_of_uniform', slot_cases, lam_ne_mu",
+    "sublemmas": [
+     "theorem strictMono_of_uniform' (mu : Fin (k+1) → ℝ) (P : ℝ → Prop) (ex : ∀ i : Fin (k+2), ∃ x, P x ∧ (∀ i', i'.succ ≤ i → mu i' < x) ∧ (∀ i', i ≤ i'.castSucc → x < mu i')) : ∃ nu : Fin (k+2) → ℝ, StrictMono nu ∧ (∀ i, P (nu i)) ∧ ∀ i, nu i.castSucc < mu i ∧ mu i < nu i.succ",
+     "theorem slot_cases (i : Fin (k+2)) : i = 0 ∨ (∃ m : Fin k, i = m.succ.castSucc) ∨ i = Fin.last (k+1)",
+     "theorem lam_ne_mu (hmu : StrictMono mu) (hint) (j) (i) : lam j ≠ mu i"
+    ],
+    "hypotheses_from_other_units": [],
+    "loc": 50
+   },
+   {
+    "unit": "U9 interlacing core + induction (Z_all.lean 570–736): interlace_step_core, InterlaceData, interlace_base, interlace_step, interlace_all",
+    "sublemmas": [
+     "theorem interlace_step_core (k) (p q r : ℝ[X]) (a b : ℝ) (hb0 : b ≠ 0) (hrec : r = (C a - X) * q - C (b^2) * p) (hp_deg) (hp_lc) (hr_deg : r.natDegree = k+2) (hr_lc) (hr_ne) (hr_split : card r.roots = r.natDegree) (lam) (mu) (hlam) (hmu) (hpk) (hpk1) (hint) : ∃ nu : Fin (k+2) → ℝ, StrictMono nu ∧ r = C ((-1:ℝ)^(k+2)) * ∏ j, (X - C (nu j)) ∧ ∀ i, nu i.castSucc < mu i ∧ mu i < nu i.succ",
+     "def InterlaceData (A) (k) (hk : k+1 ≤ n) : Prop := ∃ lam mu, StrictMono lam ∧ StrictMono mu ∧ leadPoly A k _ = C ((-1:ℝ)^k) * ∏ j, (X - C (lam j)) ∧ leadPoly A (k+1) hk = C ((-1:ℝ)^(k+1)) * ∏ j, (X - C (mu j)) ∧ ∀ j, mu j.castSucc < lam j ∧ lam j < mu j.succ",
+     "theorem interlace_all (A) (hA : ∀ i j, A i j = A j i) (htri : IsUnreducedTridiagonal A) : ∀ k, (hk : k+1 ≤ n) → InterlaceData A k hk"
+    ],
+    "hypotheses_from_other_units": [
+     "U1 (leadPoly_natDegree/leadingCoeff/ne_zero)",
+     "U2 (leadPoly_rec/zero/one)",
+     "U3 (eval_mul_neg_one_pow_card_lt_pos)",
+     "U4 (exists_root_Ioo/lt_of_sign/gt_of_sign)",
+     "U6 (charpoly_real_roots_card, isHermitian_of_symm)",
+     "U7 (roots_C_mul_prod, card_filter_map_eq, card_filter_lt_mu_eq, eq_C_mul_prod_of_distinct_roots)",
+     "U8 (slot_cases, lam_ne_mu, strictMono_of_uniform')"
+    ],
+    "loc": 180
+   },
+   {
+    "unit": "U10 the local Sturm identity (Z_all.lean 739–815): sturm_step",
+    "sublemmas": [
+     "theorem sturm_step (k) (p q : ℝ[X]) (lam) (mu) (hlam) (hmu) (hpk) (hpk1) (hint) (hp_deg) (hp_lc) (hq_deg : q.natDegree = k+1) (hq_lc) (t : ℝ) : card (q.roots.filter (· < t)) = card (p.roots.filter (· < t)) + (if (p.eval t * q.eval t < 0 ∨ (p.eval t = 0 ∧ q.eval t ≠ 0)) then 1 else 0)"
+    ],
+    "hypotheses_from_other_units": [
+     "U3 (eval_mul_neg_one_pow_card_lt_pos)",
+     "U7 (roots_C_mul_prod, card_filter_map_eq, I3, I4, card_filter_le_eq_succ_of_eq, card_filter_le_eq_of_ne)",
+     "U8 (lam_ne_mu)"
+    ],
+    "loc": 76
+   },
+   {
+    "unit": "U11 THE BRICK + closings + guards (Z_all.lean 816–873): sturm_count_of_unreducedTridiagonal, bisectLimit_is_eigenvalue (moved, one-line body), bisectNth_converges_to_ith (moved, one-line body), assert_no_sorry/assert_pure_kernel ×3",
+    "sublemmas": [
+     "theorem sturm_count_of_unreducedTridiagonal {n} (H : RatHermitian n) (htri : IsUnreducedTridiagonal H.entries) : IsSturmCount H.entries H.isHermitian.eigenvalues",
+     "theorem bisectLimit_is_eigenvalue … := bisectLimit_is_eigenvalue_of_sturm H hn i (sturm_count_of_unreducedTridiagonal H htri)",
+     "theorem bisectNth_converges_to_ith … := bisectNth_converges_to_ith_of_sturm H hn i eigenvalues_sorted hsorted hspec hcount (sturm_count_of_unreducedTridiagonal H htri)"
+    ],
+    "hypotheses_from_other_units": [
+     "U1 (leadingMinorSeq_eq_leadPoly_eval, leadR_n, leadPoly_natDegree/leadingCoeff)",
+     "U2 (leadPoly_zero)",
+     "U5 (countEigsBelow_eq_prefixChanges, prefixChanges_zero/succ, flagB_iff_cast)",
+     "U6 (roots_charpoly_real_of_isHermitian)",
+     "U7 (card_filter_map_eq)",
+     "U9 (interlace_all)",
+     "U10 (sturm_step)",
+     "file: bisectLimit_is_eigenvalue_of_sturm, bisectNth_converges_to_ith_of_sturm"
+    ],
+    "loc": 56
+   }
+  ],
+  "unresolved": [
+   "Downstream build not run: the spliced file compiles standalone, but `lake build` of the two importers (PredictionEquivalence.lean, NeuralApproximation.lean) after the insertion was not executed because the verify checkout may not be edited. Expected clean (61 names clash with nothing under PhysProof/; `open Polynomial` is section-scoped), but it is the first thing the landing agent must run.",
+   "Honesty gates not run on the spliced file: `make conditional-form`, `make axiom-discharge`, `make exfalso`, `make integrity`. Two `exfalso` calls in interlace_step_core close genuine Fin contradictions (`i'.succ ≤ 0`, `Fin.last k+1 ≤ i'.castSucc`); if `make exfalso` flags them, rewrite with `absurd`/`omega` rather than whitelist.",
+   "Docstring hygiene: Z_all.lean's docstrings carry design-panel labels (**S1**, **S6'**, **S7-core**, **S13** THE BRICK) and the moved theorems' NOTE lines (orig. 1138–1139, 1164) plus prose at 1667 and PredictionEquivalence.lean:218/316 still say brick (i) is open — nobody priced or wrote these edits (~30 lines of prose).",
+   ".sorry-db records 248/249 (`theorem bisectLimit_is_eigenvalue`, `theorem bisectNth_converges_to_ith`, status open, attempts 2) must flip via `make end` only; attempt-log entries for the s905 closure not yet written.",
+   "Mathlib drift: everything is pinned to this checkout (Lean v4.30.0-rc1); names known to have moved recently and used here: le_or_gt, Fin.lt_def, Fin.val_castSucc, Fin.val_castLE, Finset.card_insert_of_notMem, Multiset.Nodup.map, Matrix.IsHermitian.charpoly_eq. A bump costs ≤10 mechanical renames; no mathematics at stake.",
+   "Follow-up not in scope and unpriced end-to-end: retiring the private axiom `countEigsBelow_eq_spectrum_count` (line 591, hminors form) needs weak Cauchy interlacing for GENERAL Hermitian matrices, which the polynomial route cannot supply (its interlacing comes from the tridiagonal recurrence); the matrix route's S8/S9 (~180 LOC, compiled with hypothesis chains) or the inertia route's S8 via Mathlib sigNeg (110 LOC, compiled p13b) would; the inertia planner's '+40 LOC on top' was never compiled.",
+   "Matrix route: never integrated — p12b_glue takes six sub-lemma statements as `variable`s, p10b takes eleven, p9b takes three; every piece exits 0 but the dependent-type `rfl` identifications (countLtC_submatrix_leading, leading_self) were only checked in isolation. Inertia route: S11 (count_leadingBlock_succ, the concrete step) compiled nowhere; `assembly` takes the whole step as a hypothesis; p14_misc2 carries a sorry on a superseded statement. Neither is needed now.",
+   "Minor: the polynomial plan's '0 warnings' claim is true for Z_all.lean; the spliced file shows two pre-existing `push_neg` deprecation warnings at original lines 363/377, unrelated to the brick."
+  ],
+  "total_loc": 801,
+  "confidence": 0.98
+ }
+}

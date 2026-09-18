@@ -1,0 +1,33 @@
+import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
+namespace PhysProof
+
+def flagB (a b : ℚ) : Bool := a * b < 0 || (a == 0 && b != 0)
+
+def prefixChanges {n : ℕ} (f : Fin (n + 1) → ℚ) (k : ℕ) (hk : k ≤ n) : ℕ :=
+  (List.finRange k).countP fun i => flagB (f ⟨i.val, by omega⟩) (f ⟨i.val + 1, by omega⟩)
+
+theorem prefixChanges_n {n : ℕ} (f : Fin (n + 1) → ℚ) :
+    prefixChanges f n le_rfl = signChanges f := rfl
+
+theorem prefixChanges_zero {n : ℕ} (f : Fin (n + 1) → ℚ) :
+    prefixChanges f 0 (Nat.zero_le _) = 0 := rfl
+
+theorem prefixChanges_succ {n : ℕ} (f : Fin (n + 1) → ℚ) (k : ℕ) (hk : k + 1 ≤ n) :
+    prefixChanges f (k + 1) hk =
+      prefixChanges f k (by omega) +
+        (if flagB (f ⟨k, by omega⟩) (f ⟨k + 1, by omega⟩) then 1 else 0) := by
+  unfold prefixChanges
+  rw [List.finRange_succ_last, List.countP_append, List.countP_map, List.countP_singleton]
+  rfl
+
+theorem flagB_iff (a b : ℚ) : flagB a b = true ↔ (a * b < 0 ∨ (a = 0 ∧ b ≠ 0)) := by
+  simp [flagB]
+
+theorem flagB_iff_cast (a b : ℚ) :
+    flagB a b = true ↔ ((a : ℝ) * (b : ℝ) < 0 ∨ ((a : ℝ) = 0 ∧ (b : ℝ) ≠ 0)) := by
+  rw [flagB_iff]; norm_cast
+
+theorem countEigsBelow_eq_prefixChanges {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (t : ℚ) :
+    countEigsBelow A t = prefixChanges (leadingMinorSeq (A - t • 1)) n le_rfl := rfl
+
+end PhysProof
