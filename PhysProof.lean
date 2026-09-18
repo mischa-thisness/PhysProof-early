@@ -626,7 +626,11 @@ import PhysProof.Interactive.Explore
 -- what makes path (b) above the surviving route rather than a preference.
 assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence to
-  PhysProof.PVMRepresents
+  -- s905 (road-001 step A, road-2026-08-26-001): the seven `Represents`-quantified
+  -- terminal sites (StonesTheorem ×6, functionalCalculus_polynomial),
+  -- `PVMRepresents`, `SpectralMeasure.Represents` and `borelFunctionalCalculus`
+  -- DELETED; their s904 `_borel` / `pvmUnb*` twins are pure kernel and the
+  -- deletions broke nothing outside the contaminated bloc (census u3b, s905).
   PhysProof.ProjectionValuedMeasure.IndicatorBddRefutation.integralBounded_bad_eq_zero
   PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
   PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_fixed
@@ -688,21 +692,12 @@ assert_axiom_carriers_confined
   -- successors had superseded every consumer, and the measurable statements
   -- carried this refuted axiom in their types. This is the intended
   -- notification firing in the intended direction.
-  PhysProof.SpectralMeasure.Represents
-  PhysProof.borelFunctionalCalculus
   PhysProof.cauchySeq_tfc
-  PhysProof.functionalCalculus_polynomial
   PhysProof.ib_fun_indep
   PhysProof.ib_indep
   PhysProof.inner_tfc_eq
   PhysProof.integralUnbounded_eq_limUnder
   PhysProof.norm_integralBounded_le
-  PhysProof.spectralGenerator_extends
-  PhysProof.spectralGenerator_extends_unconditional
-  PhysProof.spectralGenerator_restriction
-  PhysProof.spectralGenerator_restriction_unconditional
-  PhysProof.stones_theorem_forward
-  PhysProof.stones_theorem_forward_unconditional
   PhysProof.tendsto_product_tfc_axiom
   PhysProof.tendsto_tfc
 
@@ -801,8 +796,8 @@ assert_axiom_carriers_confined_matching
 -- (REFUTED s803) has 34, the 34 strictly inside the 70; every one of the 70
 -- lives under `Analysis/`; the six code uses of the measurable-grade integral
 -- API above that layer all name the Borel-grade successor `integralBoundedB`;
--- and the single contaminated hypothesis-predicate, `PVMRepresents`, is not
--- in the spine (`SpectralGeneralCaseAudit.lean` §14e–§14h).
+-- and the single contaminated hypothesis-predicate, `PVMRepresents` (deleted
+-- s905), was not in the spine (`SpectralGeneralCaseAudit.lean` §14e–§14h).
 --
 -- What none of that says out loud is the claim a reader actually wants: that
 -- the declarations the Clay statement is *made of* carry neither refuted
@@ -812,11 +807,14 @@ assert_axiom_carriers_confined_matching
 --
 -- Hazard, disclosed (per `AssertNotAxiom.lean`): a *_matching negative pin
 -- goes silently vacuous if the axiom is renamed, since no resolution error
--- fires. The positive controls that prevent that are already in this file —
--- the `assert_axiom_carriers_confined_matching` blocks above name both
--- axioms and fail if either stops existing — plus the two
--- `assert_uses_axiom_matching PVMRepresents uses …` lines in
--- `SpectralGeneralCaseAudit.lean` §14e.
+-- fires. The positive controls that prevent that: the ident-form
+-- `assert_axiom_carriers_confined` block above resolves
+-- `weighted_stepFun_L2_convergence` as a constant and fails if it stops
+-- existing; for BOTH strings the `assert_uses_axiom_matching integralUnbounded
+-- uses …` lines in `SpectralGeneralCaseAudit.lean` / `PVMIntegrationAxiomAudit.lean`
+-- are the live positive controls (the `PVMRepresents` controls that used to sit
+-- in §14e were deleted with the predicate at s905, road-001 step A; nothing in
+-- this file positively controls the private second axiom's string).
 assert_not_axiom_matching PhysProof.WightmanTheory uses
   "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
 assert_not_axiom_matching PhysProof.WightmanTheory uses

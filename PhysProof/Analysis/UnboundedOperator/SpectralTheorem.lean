@@ -47,12 +47,14 @@ projection-valued measure giving its spectral decomposition T = ∫ λ dE(λ).
 * `spectral_theorem` — DELETED s797 (prop-2026-08-02-004); superseded by
   the proved `spectral_theoremB` (SpectralUniqueness.lean, s781). See the
   tombstone comment at the former site below.
-* `borelFunctionalCalculus` — the Borel functional calculus
-  f(T) = ∫ f(λ) dE(λ) for measurable functions f.
+* `pvmUnbFunctionalCalculus` — the Borel functional calculus
+  f(T) = ∫ f(λ) dE(λ) for measurable functions f, pure kernel (the
+  measurable-grade `borelFunctionalCalculus` was deleted s905, road-001 step A).
 * `functionalCalculus_comp` — the functional calculus preserves
   multiplication: (fg)(T) = f(T)g(T) on appropriate domains.
-* `functionalCalculus_polynomial` — polynomial functional calculus
-  agrees with algebraic composition (placeholder).
+* `functionalCalculus_polynomial_borel` — polynomial functional calculus
+  agrees with algebraic composition, identity case (the measurable-grade
+  `functionalCalculus_polynomial` was deleted s905, road-001 step A).
 
 ## Strategy
 
@@ -159,7 +161,8 @@ e^{-iHt} and partition function e^{-beta H} required by constructive QFT. Of the
 declarations carrying sorry, 7 were fully proved — including the former
 spectralMeasure_unique (deleted s839 with the warrant-empty legacy chain), witness independence of integralBounded (by
 definitional equality through pvmIntegralMap), cauchySeq_tfc (the Pythagorean Cauchy
-argument), and functionalCalculus_polynomial for the identity case — while the remaining
+argument), and functionalCalculus_polynomial for the identity case (deleted s905; its
+pure-kernel twin is `functionalCalculus_polynomial_borel`) — while the remaining
 13 sorrys trace primarily to the upstream bounded spectral theorem in PVMBridge and a
 discovered structural bug: the pushforward PVM concentrates all mass in (-1,1), causing
 integer-grid step approximations to collapse into two bands, which makes the original
@@ -196,44 +199,8 @@ def idℂ : ℝ → ℂ := fun t => (t : ℂ)
 
 theorem idℂ_measurable : Measurable idℂ := Complex.continuous_ofReal.measurable
 
-/-- **Raw-PVM form of the representation predicate** (s771, executing
-prop-2026-07-27-001's migration): the measurable-grade tie stated over a bare
-`ProjectionValuedMeasure`, so hypothesis sites that quantify over raw PVMs
-(the uniqueness chain below) need no structure value — `SpectralMeasure` now
-carries a clamp-grade `represents` FIELD, so wrapping a raw PVM requires a
-proof, which pure hypothesis sites do not have and do not need.
-
-The predicate asserts that the PVM represents the self-adjoint operator T
-via the spectral integral: for all x ∈ D(T) and all y ∈ H,
-
-  ⟪T x, y⟫_ℂ = ⟪(∫ λ dE(λ)) x, y⟫_ℂ
-
-where ∫ λ dE(λ) := pvm.integralUnbounded idℂ.
-
-The full spectral theorem states T = ∫ λ dE(λ) as unbounded operators:
-same domain and same values. We express this via inner products (weak form)
-since it avoids dependent-type coercion between the two domain submodules,
-and the weak form is equivalent to the strong form by the Riesz lemma.
-
--- gemini-suggest: domain equality `D(T) = D(∫ λ dE(λ))` is extremely subtle for unbounded operators; ensure that the PVM integration partitions are fine enough to capture the domain's graph norm properties correctly.
--- STATUS: ACCEPTED — important warning about D(T) = D(integral lambda dE(lambda)).
-
-Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
-Thm VIII.6; Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*,
-Thm 5.8. -/
-def PVMRepresents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (pvm : ProjectionValuedMeasure H) : Prop :=
-  -- Domain equality: D(T) = D(∫ λ dE(λ))
-  (T.domain : Set H) = ((pvm.integralUnbounded idℂ idℂ_measurable).domain : Set H) ∧
-  -- Representation: T and ∫ λ dE(λ) agree on D(T) via inner products.
-  -- We quantify over x : H with explicit membership hypotheses for both
-  -- domains to avoid dependent-type coercion issues.
-  ∀ (x : H) (hxT : x ∈ T.domain)
-    (hxE : x ∈ (pvm.integralUnbounded idℂ idℂ_measurable).domain) (y : H),
-    @inner ℂ H _ (T.toFun ⟨x, hxT⟩) y =
-    @inner ℂ H _ ((pvm.integralUnbounded idℂ idℂ_measurable).toFun ⟨x, hxE⟩) y
-
-/-- **The axiom-free replacement for `PVMRepresents`** (road-001 U4, s902).
+/-- **The axiom-free replacement for `PVMRepresents`** (road-001 U4, s902; the
+original deleted s905, road-001 step A).
 
 Identical in shape to `PVMRepresents` — domain equality plus agreement of the
 inner products on the domain — but stated over `pvmUnbOperator`, the unbounded
@@ -242,21 +209,22 @@ calculus built in `SpectralMeasure.lean` from `pvmBorelOp`, rather than over
 
 That substitution is the whole point of the unit. `integralUnbounded` carries
 `weighted_stepFun_L2_convergence` in its own definition, so `PVMRepresents`
-carries it in its **type**, and every theorem quantifying over `PVMRepresents`
-inherits the refuted axiom through a binder — which is why the `_unconditional`
+carried it in its **type**, and every theorem quantifying over `PVMRepresents`
+inherited the refuted axiom through a binder — which is why the `_unconditional`
 companions of `stones_theorem_forward`, `spectralGenerator_extends` and
-`spectralGenerator_restriction` are warrant-empty despite being honest by the
+`spectralGenerator_restriction` were warrant-empty despite being honest by the
 convention's own criterion (s901). A hypothesis type cannot be repaired by
 improving a proof; it has to be replaced. This is the replacement.
 
-**Status (s904): the migration target, now in use.** `pvmRepresentsBorel_self`
+**Status (s905): the only form in the tree.** `pvmRepresentsBorel_self`
 shows it is satisfiable; `SpectralMeasure.RepresentsBorel` wraps it at the
 `SpectralMeasure` level, and every theorem that quantified over the old predicate
 (the six `StonesTheorem` sites and `functionalCalculus_polynomial` here; the
 `spectralMeasure_unique` site named in earlier drafts was deleted at s839) has a
 pure-kernel `_borel` twin over it, pinned against both refuted axioms (road-001
-U4c). The originals still exist, so the carrier count does not move until U6
-deletes them: the twins add clean names, they do not remove contaminated ones. -/
+U4c, s904). The originals — `PVMRepresents`, `SpectralMeasure.Represents`,
+`borelFunctionalCalculus`, `functionalCalculus_polynomial` and the six
+`StonesTheorem` sites — were deleted at s905 (road-001 step A). -/
 def PVMRepresentsBorel (T : UnboundedOperator H)
     (pvm : ProjectionValuedMeasure H) : Prop :=
   (T.domain : Set H)
@@ -278,20 +246,13 @@ assert_no_sorry pvmRepresentsBorel_self
 assert_pure_kernel PhysProof.PVMRepresentsBorel
 assert_pure_kernel PhysProof.pvmRepresentsBorel_self
 
-/-- The measurable-grade tie for a `SpectralMeasure` value: `PVMRepresents`
-of its carried PVM. (The structure's own `represents` FIELD is the
-clamp-grade tie; this predicate is the `integralUnbounded` sibling, kept for
-the uniqueness chain and the legacy consumers.) -/
-def SpectralMeasure.Represents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (E : SpectralMeasure T hsa) : Prop :=
-  PVMRepresents T hsa E.pvm
+/-- **The Borel-grade twin of `SpectralMeasure.Represents`** (road-001 U4c, s904;
+the original deleted s905, road-001 step A): `PVMRepresentsBorel` of the carried
+PVM, wrapped at the `SpectralMeasure` level exactly as `SpectralMeasure.Represents`
+wrapped `PVMRepresents`.
 
-/-- **The Borel-grade twin of `SpectralMeasure.Represents`** (road-001 U4c, s904):
-`PVMRepresentsBorel` of the carried PVM, wrapped at the `SpectralMeasure` level
-exactly as `SpectralMeasure.Represents` wraps `PVMRepresents`.
-
-This is the binder the six `StonesTheorem` sites migrate to. `Represents`
-carries both refuted PVM axioms in its **type** (the s901 finding: a
+This is the binder the six `StonesTheorem` sites migrated to. `Represents`
+carried both refuted PVM axioms in its **type** (the s901 finding: a
 Prop-valued definition mentioning `integralUnbounded` injects
 `weighted_stepFun_L2_convergence` and
 `integralBounded_indicatorBdd_tendsto_axiom` into every theorem that
@@ -1960,17 +1921,13 @@ private lemma integral_bochnerStepFun_tendsto
     refine Filter.Eventually.of_forall (fun t => ?_)
     exact bochnerStepFun_tendsto_pointwise g t
 
-def borelFunctionalCalculus (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (E : SpectralMeasure T hsa) (f : ℝ → ℂ) (hf_meas : Measurable f) : UnboundedOperator H :=
-  E.pvm.integralUnbounded f hf_meas
-
-/-- **The pure-kernel twin of `borelFunctionalCalculus`** (road-001 U4c, s904):
-the same packaging of `∫ f dE` as an `UnboundedOperator`, but backed by
+/-- **The pure-kernel twin of `borelFunctionalCalculus`** (road-001 U4c, s904; the
+original deleted s905, road-001 step A): the same packaging of `∫ f dE` as an `UnboundedOperator`, but backed by
 `pvmUnbOperator` (built from `pvmBorelOp`, `SpectralMeasure.lean`) instead of
 `integralUnbounded` (built from `integralBounded`, which carries both refuted
 PVM axioms into the TYPE of everything mentioning it). `functionalCalculus_polynomial`
-names `borelFunctionalCalculus` in its conclusion, so a predicate swap alone
-cannot clean it — the calculus in the statement has to move too. -/
+named `borelFunctionalCalculus` in its conclusion, so a predicate swap alone
+could not clean it — the calculus in the statement had to move too. -/
 def pvmUnbFunctionalCalculus (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (f : ℝ → ℂ) (hf_meas : Measurable f) : UnboundedOperator H :=
   E.pvm.pvmUnbOperator f hf_meas
@@ -2155,56 +2112,19 @@ Borel functional calculus: p(T) = ∫ polyFun(p)(t) dE(t). -/
 def polyFun (p : ℝ[X]) : ℝ → ℂ :=
   fun t => Polynomial.eval (algebraMap ℝ ℂ t) (p.map (algebraMap ℝ ℂ))
 
-/-- For a polynomial p ∈ ℝ[X], the Borel functional calculus ∫ p(t) dE(t)
-agrees with algebraic evaluation of p at T on the appropriate domain.
-
-The identity polynomial case (p = X) reduces to the spectral theorem:
-∫ t dE(t) = T on D(T). The constant case (p = C(a)) gives a·I.
-
-For general p of degree n, the algebraic evaluation p(T) = Σᵢ aᵢ Tⁱ
-requires defining iterated operator composition Tⁱ on D(Tⁱ) = D(Tⁿ).
-This infrastructure does not yet exist in PhysProof, so we state the
-theorem for general p using `polyFun p` on the FC side and a sorry'd
-algebraic evaluation on the operator side.
-
-The correct general statement (to be filled in when operator powers
-are available):
-  For all x ∈ D(Tⁿ) where n = natDegree(p), and all y ∈ H,
-    ⟪(∫ p(t) dE(t)) x, y⟫ = ⟪Σᵢ aᵢ Tⁱ x, y⟫
-
-For now we state and sorry the concrete identity polynomial case,
-which is the most important one for applications.
-
-Reference: Reed & Simon Vol. I, Thm VIII.5(d). -/
-theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (E : SpectralMeasure T hsa) (hE : E.Represents T hsa) :
-    -- For the identity polynomial X, the FC gives back T:
-    -- ∫ t dE(t) and T agree on their common domain.
-    ∀ (x : H)
-      (hx_T : x ∈ T.domain)
-      (hx_FC : x ∈ (borelFunctionalCalculus T hsa E idℂ idℂ_measurable).domain)
-      (y : H),
-      @inner ℂ H _
-        ((borelFunctionalCalculus T hsa E idℂ idℂ_measurable).toFun ⟨x, hx_FC⟩) y =
-      @inner ℂ H _ (T.toFun ⟨x, hx_T⟩) y := by
-  intro x hx_T hx_FC y
-  -- hE.2 gives: inner (T.toFun ⟨x, hxT⟩) y = inner ((E.pvm.integralUnbounded idℂ idℂ_measurable).toFun ⟨x, hxE⟩) y
-  -- borelFunctionalCalculus T hsa E idℂ idℂ_measurable is definitionally E.pvm.integralUnbounded idℂ idℂ_measurable
-  exact (hE.2 x hx_T hx_FC y).symm
-
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 -- s797 (prop-2026-08-02-004): `#print axioms spectral_theorem` removed —
 -- the declaration was deleted (tombstone above); the successor's trace is
 -- `#print axioms PhysProof.BoundedTransformLift.spectral_theoremB` in
--- SpectralGeneralCaseAudit.lean.
-#print axioms functionalCalculus_polynomial
+-- SpectralGeneralCaseAudit.lean. (`#print axioms functionalCalculus_polynomial`
+-- removed s905 with its subject, road-001 step A.)
 
 /-- `functionalCalculus_polynomial` restated over the Borel-grade tie and the
 pure-kernel calculus (road-001 U4c, s904): for the identity symbol, the
 `pvmUnbOperator` calculus and `T` agree on their common domain via inner
 products. Same one-line proof — the second conjunct of the representing
-predicate, read at the Borel grade. The original stays: it is the one whose
-conclusion names `borelFunctionalCalculus`, and deleting it is U6's business. -/
+predicate, read at the Borel grade. The original — the one whose conclusion
+named `borelFunctionalCalculus` — was deleted s905 (road-001 step A). -/
 theorem functionalCalculus_polynomial_borel (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hE : E.RepresentsBorel T hsa) :
     ∀ (x : H)
@@ -2220,10 +2140,10 @@ theorem functionalCalculus_polynomial_borel (T : UnboundedOperator H)
 assert_no_sorry functionalCalculus_polynomial_borel
 assert_not_axiom functionalCalculus_polynomial_borel uses
   ProjectionValuedMeasure.weighted_stepFun_L2_convergence
--- Positive control for the string-matching pin below (rot guard): the original
--- carries the private axiom, so a rename of that axiom breaks the build here.
-assert_uses_axiom_matching functionalCalculus_polynomial uses
-  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
+-- Positive controls for the string-matching pin below (rot guard) live in
+-- `SpectralGeneralCaseAudit.lean` / `PVMIntegrationAxiomAudit.lean`; the one that
+-- sat here (`functionalCalculus_polynomial`) was deleted with its subject at s905
+-- (road-001 step A).
 assert_not_axiom_matching functionalCalculus_polynomial_borel uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_pure_kernel PhysProof.functionalCalculus_polynomial_borel
@@ -2233,10 +2153,9 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
--- assert_no_sorry functionalCalculus_polynomial  -- skip: transitive sorry
 -- functionalCalculus_comp removed session 194 (RHS was type-level sorry)
 -- s832: the eight "skip: transitive sorry" reasons on the PVMRepresents
--- uniqueness chain were measured with `Lean.collectAxioms` and are FALSE —
+-- uniqueness chain (predicate deleted s905, road-001 step A) were measured with `Lean.collectAxioms` and are FALSE —
 -- `sorryAx` appears in none of the eight closures. What they actually carry is
 -- axioms (both REFUTED ones through `PVMRepresents`'s type, plus this file's
 -- two private axioms), which `assert_no_sorry` does not and should not object
@@ -2245,7 +2164,7 @@ namespace PhysProof
 -- on every one of them, correctly; the axiom story is §14g in
 -- `SpectralGeneralCaseAudit.lean`.
 -- assert_no_sorry spectral_theorem  -- skip: transitive sorry through the TYPE
--- (SpectralMeasure.Represents → integralUnbounded → stepApprox_convergence), not
+-- (SpectralMeasure.Represents [deleted s905] → integralUnbounded → stepApprox_convergence), not
 -- via PVMBridge — bounded_spectral_theorem is axiom-backed, and its statement
 -- was corrected in s647 (the pre-647 form was inconsistent; see PVMBridge.lean)
 -- assert_no_sorry constructSpectralPVM_represents  -- skip: transitive sorry

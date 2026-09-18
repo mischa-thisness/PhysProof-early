@@ -7,7 +7,7 @@ The big prize of the ST-A7 path-(b) program
 (`META/st-a7-path-b-program-2026-07-23.md`): an unbounded functional
 calculus for the identity symbol built ENTIRELY on the axiom-free
 continuous route, as an ADDITIVE parallel construction — the measurable
-`integralBounded` / `integralUnbounded` / `Represents` chain is never
+`integralBounded` / `integralUnbounded` / `Represents` (the last deleted s905) chain is never
 touched, redefined, or referenced by any statement in this file.
 
 **The clamp symbol.** `clampId N : t ↦ max (−N) (min N t)` (real-cast to
@@ -729,8 +729,8 @@ when `T`'s domain is exactly the clamp domain of `pvm` and the two
 operators agree there in weak (inner-product) form. This is the predicate
 the `SpectralMeasure.represents` field carries (s771); the wrapper
 `SpectralMeasure.RepresentsC` below restates it over a packaged
-`SpectralMeasure`. The measurable-grade sibling is `PVMRepresents`
-(`SpectralTheorem.lean`); that one keeps an `hsa` argument for
+`SpectralMeasure`. The measurable-grade sibling was `PVMRepresents`
+(`SpectralTheorem.lean`, deleted s905); that one kept an `hsa` argument for
 statement-compatibility with its s726 mk-form ancestors, while this
 predicate omits it — the tie itself never consumes self-adjointness. -/
 def PVMRepresentsC (T : UnboundedOperator H)
@@ -759,7 +759,7 @@ executes the fix recorded in that audit note: a `represents` field tying
 
 **Grade choice (load-bearing).** The field states the CLAMP-grade tie —
 the body of `SpectralMeasure.RepresentsC` below, inlined over `pvm` — not
-the measurable-grade `Represents` (`SpectralTheorem.lean`), whose statement
+the measurable-grade `Represents` (`SpectralTheorem.lean`, deleted s905), whose statement
 names `integralUnbounded` and would therefore bake both PVM Mathlib-debt
 axioms into every construction site. The clamp route is axiom-free; the
 diagonal witness discharges it via `diagPVM_representsC_diagOpMax`
@@ -848,15 +848,15 @@ structure JointSpectralMeasure (P : Fin 4 → UnboundedOperator H)
 /-! ### `RepresentsC`: the spectral-representation predicate over the clamp
 calculus (ST-A7 path-(b) Stage 3, s732)
 
-The sibling of `SpectralMeasure.Represents` (`SpectralTheorem.lean`),
-restated over `clampedIntegralUnbounded`. The measurable predicate's
-statement names `integralUnbounded idℂ idℂ_measurable`, whose definition
+The sibling of `SpectralMeasure.Represents` (`SpectralTheorem.lean`; deleted
+s905, road-001 step A), restated over `clampedIntegralUnbounded`. The measurable
+predicate's statement named `integralUnbounded idℂ idℂ_measurable`, whose definition
 rides BOTH PVM Mathlib-debt axioms — so every `Represents` instance
-statement-inherits them regardless of how it is proved. `RepresentsC`
+statement-inherited them regardless of how it was proved. `RepresentsC`
 names only the clamp calculus, certified free of both axioms; an instance
 of `RepresentsC` carries exactly the axioms of its own proof.
 
-**No symbol argument.** Where `Represents` passes the identity symbol
+**No symbol argument.** Where `Represents` passed the identity symbol
 explicitly (`integralUnbounded idℂ idℂ_measurable` — the measurable
 calculus is generic in `f`), the clamp calculus is monolithically ABOUT
 the identity: `clampId N` IS the clamped identity symbol, and
@@ -868,7 +868,7 @@ open ProjectionValuedMeasure in
 /-- **The clamp-calculus spectral-representation predicate**: `E` represents
 `T` when the domain of `T` is exactly the clamp domain of `E.pvm` and the
 two operators agree there in weak (inner-product) form. Mirrors
-`SpectralMeasure.Represents` binder-for-binder — domain-set equality plus
+`SpectralMeasure.Represents` (deleted s905) binder-for-binder — domain-set equality plus
 weak-form agreement with explicit membership binders on both sides
 (avoiding dependent-type coercion between the two domain submodules) —
 with `clampedIntegralUnbounded E.pvm` in place of
@@ -902,7 +902,7 @@ theorem SpectralMeasure.representsC_of_mk {T : UnboundedOperator H}
 
 `prop-2026-08-12-009` names the `weighted_stepFun_L2_convergence` migration
 for what it is: a **predicate swap**, not a proof reroute. `PVMRepresents`
-(`SpectralTheorem.lean`) is a *definition used as a hypothesis*, and its body
+(`SpectralTheorem.lean`; deleted s905) was a *definition used as a hypothesis*, and its body
 names `integralUnbounded`; so every theorem quantifying over it carries both
 refuted axioms **through its type**, no matter how its proof is written.
 s815 set out to re-route those proofs onto the axiom-free bounded integral

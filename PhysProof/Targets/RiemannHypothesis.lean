@@ -734,7 +734,8 @@ two kernel-refuted PVM-integration axioms was deleted s888
     this def was `Classical.choose (spectral_theorem …).exists`, riding the
     registered Mathlib-debt axiom `spectral_theorem_axiom`; the
     `DiagonalRepresents.lean` bridge (s726) makes the constructive measure
-    carry the same `Represents` guarantee, so the axiom is retired from
+    carry the same `Represents` guarantee (measurable grade; the bridge theorem
+    was deleted s888 and the predicate itself s905), so the axiom is retired from
     this witness's closure. -/
 noncomputable def diagonalBKSpectralMeasure :
     SpectralMeasure UnboundedOperator.zetaDiagonalOperator
@@ -749,7 +750,7 @@ noncomputable def diagonalBKSpectralMeasure :
 -- `diagonalBKSpectralMeasure_represents` (the measurable-grade twin of the
 -- theorem below, s726) was DELETED s888 under prop-2026-08-12-009: its
 -- statement carried both kernel-refuted PVM axioms through
--- `SpectralMeasure.Represents`, and the clamp-grade theorem below had
+-- `SpectralMeasure.Represents` (itself deleted s905), and the clamp-grade theorem below had
 -- superseded it. Its positive-control pins in
 -- `PVMIntegrationAxiomAudit.lean` were retired with it.
 
@@ -765,7 +766,7 @@ noncomputable def diagonalBKSpectralMeasure :
     (`weighted_stepFun_L2_convergence`,
     `integralBounded_indicatorBdd_tendsto_axiom`). The measurable twin
     (deleted s888, prop-2026-08-12-009) carried both axioms *through its
-    statement* (the `Represents` predicate names `integralUnbounded`,
+    statement* (the `Represents` predicate, deleted s905, named `integralUnbounded`,
     whose definition rides them);
     `RepresentsC` names only the clamp calculus
     (`clampedIntegralUnbounded`, s731), so this theorem's closure is
@@ -984,7 +985,7 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 #check @UnboundedOperator.pointSpectrum
 #check @UnboundedOperator.spectrum
 #check @SpectralMeasure
-#check @SpectralMeasure.Represents
+#check @SpectralMeasure.RepresentsBorel
 #check @PhysProof.UnboundedOperator.spectrum_real
 
 -- Iter-15 (session 346) structural-typing additions
@@ -1033,7 +1034,7 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 -- depend on berry_keating_operator_existence_axiom NOR (since the s726
 -- re-founding on the constructive diagPVM + Represents bridge) on
 -- spectral_theorem_axiom — only on the two PVM-integration Mathlib-debt
--- axioms (statement-level dependencies of Represents itself) nor the
+-- axioms (statement-level dependencies of Represents itself, deleted s905) nor the
 -- Nelson axiom — since s808 the closure is the kernel set alone. This is
 -- the machine-checked content of the
 -- statement-verification catch: bare BerryKeatingOperator existence

@@ -2769,8 +2769,8 @@ theorem adjoint_pvmBorelOp (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C 
   exact (offDiagIntegral_conj_swap E f y x).symm
 
 /-- **A real symbol gives a self-adjoint operator.** The property the spectral
-consumers actually ask for: `stones_theorem_forward`, `spectralGenerator_extends` and
-the mass-gap chain all integrate real symbols. -/
+consumers actually ask for: `stones_theorem_forward_borel`, `spectralGenerator_extends_borel`
+and the mass-gap chain all integrate real symbols. -/
 theorem pvmBorelOp_isSelfAdjoint (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ}
     (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C)
     (hreal : ∀ t, (starRingEnd ℂ) (f t) = f t) :
@@ -3112,7 +3112,7 @@ Why this matters for road-001 rather than being a cosmetic improvement: the carr
 replaces, `norm_integralBounded_le`, states `‖(∫ f dE) x‖ ≤ C‖x‖`. A migration that
 quietly weakened it to `2C‖x‖` would be a migration that breaks a consumer somewhere and
 looks like a Lean problem when it does. On real symbols — which is what
-`stones_theorem_forward`, `spectralGenerator_extends` and the mass-gap chain integrate —
+`stones_theorem_forward_borel`, `spectralGenerator_extends_borel` and the mass-gap chain integrate —
 the replacement is now exactly as strong as the thing it replaces. For a general complex
 symbol `2C` stands, and that gap is real and recorded. -/
 theorem norm_pvmBorelOp_le_of_real (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ}
@@ -3700,7 +3700,7 @@ theorem norm_pvmBorelOp_apply_sq (E : ProjectionValuedMeasure H) (f : ℝ → �
 /-! ### Toward the unbounded calculus: the truncations are Cauchy (road-001 U4, s902)
 
 `U4`, the predicate migration, needs an *unbounded* calculus built on `pvmBorelOp` —
-`PVMRepresents` quantifies over `integralUnbounded`, which is built from
+`PVMRepresents` (deleted s905) quantified over `integralUnbounded`, which is built from
 `integralBounded`, so the contamination sits in the **type** and no proof-level repair
 reaches it. The standard construction defines the unbounded calculus as the limit of the
 truncations `∫ (symTrunc f n) dE`, and this section proves that limit exists.
@@ -3716,7 +3716,8 @@ without `T*T = ∫|f|² dE` there is only an inequality for `‖T x‖`, and an 
 not make a sequence Cauchy.
 
 What is **not** here: the domain as a submodule, the operator itself, its closedness and
-self-adjointness, and the restatement of `PVMRepresents`. Those are the rest of `U4`.
+self-adjointness, and the restatement of `PVMRepresents` (done: `PVMRepresentsBorel`,
+s902; the original deleted s905). Those were the rest of `U4`.
 Charter Layer 1. -/
 
 /-- Hard truncation of a symbol at level `n`: keep `f` where `‖f‖ ≤ n`, zero elsewhere. -/
@@ -3904,7 +3905,8 @@ sharpest statement of what went wrong with `stepApprox`: a hard truncation conve
 becoming its target, a domain sampling never is its target anywhere.
 
 Still open in `U4`: closedness and self-adjointness of this operator, and the restatement
-of `PVMRepresents` over it. Charter Layer 1. -/
+of `PVMRepresents` over it (done s902 as `PVMRepresentsBorel`; the original deleted
+s905). Charter Layer 1. -/
 
 /-- `μ_{x+y} ≤ 2(μ_x + μ_y)` — the parallelogram law with the `μ_{x−y}` term dropped,
 which is legitimate exactly because these are *positive* measures. This is what makes
@@ -4147,16 +4149,18 @@ on that set, so the integral is finite for the crudest possible reason. Those se
 increase to `ℝ`, and a PVM is continuous from below, so every `x` is a limit of domain
 elements.
 
-The result, `pvmUnbOperator`, is the object `PVMRepresents` should be restated over.
+The result, `pvmUnbOperator`, is the object `PVMRepresents` was restated over
+(`PVMRepresentsBorel`, s902; the original deleted s905).
 `integralUnbounded` is built from `integralBounded` and therefore carries the refuted
 axiom into the **type** of every predicate quantifying over it — which is why no
 proof-level repair ever reached the three `_unconditional` companions (s901). This one
 is built from `pvmBorelOp` and is pure kernel.
 
 **What that does and does not accomplish.** The destination now exists in the right type.
-The restatement of `PVMRepresents` and the migration of the six `StonesTheorem` sites and
-the `SpectralTheorem` uniqueness site are not done, and they are where the carrier count
-actually moves. Charter Layer 1. -/
+The restatement of `PVMRepresents` (s902) and the migration of the six `StonesTheorem`
+sites and the `SpectralTheorem` site (s904) followed, and the originals were deleted at
+s905 (road-001 step A) — which is where the carrier count actually moved. Charter
+Layer 1. -/
 
 /-- The sublevel set `{t | ‖f t‖ ≤ n}` of a symbol. -/
 def symBddSet (f : ℝ → ℂ) (n : ℕ) : Set ℝ := {t : ℝ | ‖f t‖ ≤ (n : ℝ)}
@@ -4208,7 +4212,7 @@ theorem pvmUnbDomain_dense (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
 /-- **The unbounded functional calculus as a first-class `UnboundedOperator`.**
 
 `∫ f dE` packaged with its dense domain and its linear action, in the project's own
-type. This is the object `PVMRepresents` should be restated over: it is built from
+type. This is the object `PVMRepresents` was restated over (`PVMRepresentsBorel`): it is built from
 `pvmBorelOp` and is pure kernel, where `integralUnbounded` is built from
 `integralBounded` and carries the refuted axiom into the *type* of every predicate that
 quantifies over it. -/

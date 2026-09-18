@@ -15,7 +15,7 @@ the maximal diagonal operator `diagOpMax lam` (s596):
 with the integral the AXIOM-FREE `clampedIntegralUnbounded` (s731).
 
 **s888 (prop-2026-08-12-009, the predicate swap):** the measurable-grade
-half of this file — the s726 `PVMRepresents` instance
+half of this file — the s726 `PVMRepresents` instance (the predicate itself deleted s905)
 (`diagPVM_represents_diagOpMax`), the bounded instance
 (`diagGapOperator_represents`), and their truncation-symbol support bloc —
 was DELETED. The measurable statements carried the two kernel-refuted PVM

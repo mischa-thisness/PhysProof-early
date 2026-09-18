@@ -313,7 +313,7 @@ EVERY `v : H`, so the route-(ii) resolvent argument lives entirely inside
 `D(T) × D(T)`.
 
 The `hsa` parameter is carried for signature uniformity with the
-representation-predicate family (`PVMRepresents`, `PVMRepresentsC`,
+representation-predicate family (`PVMRepresents` — deleted s905 — `PVMRepresentsC`,
 `RepresentsC`, `RepresentsB`) — explicit binder, per the s772 lesson on
 variable-inclusion. -/
 def RepresentsBW (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
@@ -1704,8 +1704,8 @@ This is the measure-level heart of `spectral_uniqueBW`, extracted so it can
 be cited. It is strictly stronger than the legacy private axiom
 `SpectralTheorem.scalarMeasure_agree_Ico_of_represents` (deleted s839), which
 asserted the same agreement only on half-open intervals and only at the
-measurable grade (whose predicate `PVMRepresents` carries two REFUTED axioms in
-its type). -/
+measurable grade (whose predicate `PVMRepresents` carried two REFUTED axioms in
+its type; deleted s905). -/
 theorem scalarPVMMeasureB_agree_of_representsBW (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) (E₁ E₂ : BorelPVM H)
     (h₁ : RepresentsBW T hsa E₁) (h₂ : RepresentsBW T hsa E₂) (x : H) :

@@ -927,10 +927,11 @@ def mathlibDebtItems : List String :=
       --     (same NEW file, +~250 LOC, charter Layer 8): realize the
       --     translation subgroup as the spectral unitary group of a
       --     represented spectral measure of dΓ(P_μ); then the tie
-      --     discharges from the s797/s798 unconditional Stone layer
-      --     (stones_theorem_forward_unconditional,
-      --     spectralGenerator_extends_unconditional /
-      --     spectralGenerator_restriction_unconditional,
+      --     discharges from the s797/s798 unconditional Stone layer, Borel
+      --     grade since s904 (the measurable-grade originals deleted s905)
+      --     (stones_theorem_forward_borel_unconditional,
+      --     spectralGenerator_extends_borel_unconditional /
+      --     spectralGenerator_restriction_borel_unconditional,
       --     spectralUnitaryGroup_strong_continuity — StonesTheorem.lean)
       --     with no remaining hypothesis.
     "freeScalarField_locality_axiom",

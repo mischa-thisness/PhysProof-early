@@ -109,8 +109,8 @@ assert_not_axiom integralBoundedContinuous_zero uses weighted_stepFun_L2_converg
 -- and the five unitary-group algebra proofs were re-pointed onto the
 -- continuous twins above. These pins certify that U(t)'s calculus no longer
 -- rides `weighted_stepFun_L2_convergence`. The generator half of Stone's
--- theorem still statement-inherits the axiom via `Represents` — untouched,
--- and deliberately NOT asserted here (same policy as the agreement theorem).
+-- theorem statement-inherited the axiom via `Represents` until s905, when the
+-- `Represents`-quantified sites were deleted (road-001 step A).
 assert_not_axiom expFun_continuous uses weighted_stepFun_L2_convergence
 assert_not_axiom spectralUnitaryOp uses weighted_stepFun_L2_convergence
 assert_not_axiom spectralUnitaryOp_inner_preserving uses weighted_stepFun_L2_convergence
@@ -238,11 +238,11 @@ assert_not_axiom_matching clampedIntegralUnbounded_apply_eq_of_tendsto uses
 -- Stage 3 of ST-A7 path-b (s732, META/st-a7-path-b-program-2026-07-23.md):
 -- the Berry-Keating endgame — Nelson-only at s732, PURE KERNEL since s808
 -- (see the positive-control note below). `RepresentsC` (the clamp-calculus
--- sibling of `SpectralMeasure.Represents`), the diagonal domain-equality /
+-- sibling of `SpectralMeasure.Represents`, deleted s905), the diagonal domain-equality /
 -- value-agreement legs, the first `RepresentsC` instance, and the BK
 -- witness restatement — every link dual-pinned against BOTH PVM
--- Mathlib-debt axioms. The measurable `Represents` chain keeps both axioms
--- BY STATEMENT (its predicate names `integralUnbounded`); these pins
+-- Mathlib-debt axioms. The measurable `Represents` chain kept both axioms
+-- BY STATEMENT (its predicate named `integralUnbounded`; deleted s905); these pins
 -- certify the parallel chain never re-acquires them.
 
 -- The clamp-deficit pointwise bound (Stage-3 division-form deficit engine).
@@ -251,7 +251,7 @@ assert_not_axiom_matching norm_sub_clampId_le_abs uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 
 -- The predicate itself: statement-clean of both axioms (the design goal —
--- `Represents` cannot be pinned this way, its statement carries them).
+-- `Represents` could not be pinned this way, its statement carried them; deleted s905).
 assert_not_axiom SpectralMeasure.RepresentsC uses weighted_stepFun_L2_convergence
 assert_not_axiom_matching SpectralMeasure.RepresentsC uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"

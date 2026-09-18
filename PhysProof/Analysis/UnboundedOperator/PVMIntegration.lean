@@ -1904,7 +1904,7 @@ route was made genuinely axiom-free in s573 (ST-A6) — verified mechanically by
 `PVMIntegrationAxiomAudit.lean` via the new `assert_not_axiom` command. A
 `#print axioms` sweep over the measurable consumers confirms this axiom is
 still load-bearing for `cauchySeq_stepApprox_measurable`, `norm_integralBounded_le`,
-`borelFunctionalCalculus`, and `spectral_theorem` (the last deleted s797,
+`borelFunctionalCalculus` (deleted s905), and `spectral_theorem` (deleted s797,
 prop-2026-08-02-004): the *measurable* functional
 calculus genuinely rests on it, so ST-A7 cannot be closed by a one-shot proof.
 
@@ -1913,9 +1913,9 @@ The list in the previous paragraph was assembled by hand in s573 and carried
 unchanged for 228 sessions. `#axiom_carriers` (`PhysProof/Util/AxiomCarriers.lean`)
 sweeps all 774k declarations and reports **54** reportable project carriers
 (+37 compiler-generated) at the time of that sweep. The four named above are in
-it; so are `SpectralMeasure.Represents` — a *definition*, which is why the axiom
-sits in statements and not only in proofs — `stones_theorem_forward` and its
-`_unconditional` companion, and
+it; so were `SpectralMeasure.Represents` (deleted s905) — a *definition*, which is why the axiom
+sat in statements and not only in proofs — `stones_theorem_forward` and its
+`_unconditional` companion (both deleted s905), and
 `RiemannHypothesis.diagonalBKSpectralMeasure_represents`. Three pillars, not one
 chain. The set is pinned two-sided in `PhysProof.lean`, so it can neither grow
 nor rot unnoticed.
@@ -1974,7 +1974,7 @@ s800 do not survive execution:
   for `_private.…`). The 54 was understated by 28 private carriers; the
   s801 conclusion is unchanged and the reach is larger than recorded. The
   clamp/Borel chain is indeed unaffected — that part holds — but
-  `SpectralMeasure.Represents`, Stone's theorem forward direction, the
+  `SpectralMeasure.Represents` (deleted s905), Stone's theorem forward direction, the
   Schwinger two-point decay on the OS road and the Riemann pillar's spectral
   measure are all carriers.
 
@@ -2277,7 +2277,7 @@ Stated in hypothesis form on purpose — this theorem never invokes the
 axiom, so the kernel checks the countermodel without a `False`-typed
 declaration entering the environment through the axiom. Consumers of the
 axiom (the measurable-grade chain: `cauchySeq_stepApprox_measurable`,
-`norm_integralBounded_le`, `borelFunctionalCalculus`) are hereby proved
+`norm_integralBounded_le`, `borelFunctionalCalculus` [deleted s905]) are hereby proved
 to rest on a false premise; re-routing them is the repair the audit
 sanctioned, with this refutation as its mandatory first step. -/
 theorem weighted_stepFun_L2_convergence_refuted
@@ -2478,9 +2478,9 @@ therefore establishes nothing, whatever its statement says and however clean its
 proof looks. That set is measured — not estimated — by
 `#axiom_carriers` (`PhysProof/Util/AxiomCarriers.lean`, s801) and pinned
 two-sided in `PhysProof.lean`. It was 54 declarations, spanning the spectral
-bridge (`SpectralMeasure.Represents`, a *definition*, so the axiom sits in
-statements and not only in proofs), Stone's theorem
-(`stones_theorem_forward`), the Osterwalder–Schrader road and the Riemann
+bridge (`SpectralMeasure.Represents`, a *definition*, so the axiom sat in
+statements and not only in proofs; deleted s905), Stone's theorem
+(`stones_theorem_forward`, deleted s905), the Osterwalder–Schrader road and the Riemann
 pillar (`RiemannHypothesis.diagonalBKSpectralMeasure_represents`). **The OS
 seven were deleted in s828** (`prop-2026-08-12-013`) once their pure-kernel
 replacements existed; the rest still await the migration below.

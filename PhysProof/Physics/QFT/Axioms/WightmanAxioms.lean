@@ -569,9 +569,10 @@ structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq 
       **Vocabulary / dischargeability.** Stated over
       `StronglyContUnitaryGroup` and two-sided `IsExtensionOf` — exactly
       the shape the discharged Stone layer produces
-      (`stones_theorem_forward_unconditional`,
-      `spectralGenerator_extends_unconditional` /
-      `spectralGenerator_restriction_unconditional`, s797/s798,
+      (`stones_theorem_forward_borel_unconditional`,
+      `spectralGenerator_extends_borel_unconditional` /
+      `spectralGenerator_restriction_borel_unconditional`, s797/s798, Borel
+      grade since s904 — the measurable-grade originals deleted s905 —
       `StonesTheorem.lean`): a construction site that realizes its
       translation subgroup as the spectral unitary group of a
       represented spectral measure of P_μ discharges this field from
