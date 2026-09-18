@@ -801,49 +801,150 @@ def WightmanTheory.isNontrivial {FI : Type*} [Fintype FI] [DecidableEq FI]
 
 /-! ### Classical limit -/
 
-/-- The Schwinger-Dyson condition: the Euler-Lagrange operator D of the
-    classical action connects to the quantum 2-point function via
-    D_x W_2(x,y) = -i delta(x-y) distributionally.
+/-- **`D` is the Euler-Lagrange operator of the classical action `S`**
+    (session 904, `prop-2026-09-09-001` option (D)) — the variational tie
+    that the Clay axiom `constructive_yang_mills_existence_axiom` takes as a
+    HYPOTHESIS, so that an action with no Euler-Lagrange operator simply
+    fails to trigger the axiom rather than falsifying it.
 
-    In smeared form, for all test functions f, g in S(R^4):
-      integral (D_x W_2(x,y)) f(x) g(y) dx dy = -i integral f(x) g(x) dx
-    where W_2 is the 2-point Wightman function. Using the formal
+    Two clauses, both consumed by `schwingerDysonCondition`:
+
+    1. **Variational derivative.** Along every Schwartz direction `h`, at
+       every Schwartz configuration `φ`, `t ↦ S(φ + t·h)` is differentiable
+       at `t = 0` with derivative `∫ (D φ)(x) · h(x) dx` — i.e. `D φ` IS
+       `δS/δφ` tested against `h`. Configurations are restricted to the
+       Schwartz class: the action's domain type `MinkowskiSpace → ℝ`
+       admits non-measurable configurations on which Mathlib's Bochner
+       integral takes junk values, and quantifying the derivative formula
+       over those would make the predicate unsatisfiable for every
+       action with an integral in it.
+    2. **Schwartz preservation.** `D f` has a Schwartz representative for
+       every test function `f`. Without this clause the pinned
+       representative inside `schwingerDysonCondition` can fail to exist:
+       the admissible action `S(φ) = (∫ φ)²` has `D φ = 2(∫φ)·1`, a
+       nonzero constant for `∫ f ≠ 0`, which is not Schwartz — so the
+       conjunct would be unsatisfiable and the axiom false again, by a
+       different channel than the s903 one. Genuine differential
+       operators with polynomial coefficients (Klein-Gordon, the
+       Yang-Mills field equations) satisfy it.
+
+    **Why in the hypotheses and not the conclusion.** The s903 audit's first
+    recommendation (option (B)) put this tie inside the conclusion's
+    `hasClassicalLimit`; its adversarial verifier refuted that pure-kernel:
+    `badAction := fun φ => if φ = 0 then 0 else 1` satisfies all three
+    admissibility hypotheses and has NO Euler-Lagrange operator (it is
+    discontinuous along every nonzero direction at `φ = 0`), so the axiom
+    would have had satisfiable hypotheses and an unsatisfiable conclusion —
+    the exact defect the s856 repair was for. As a hypothesis the tie
+    narrows what the axiom claims: only actions that genuinely vary to first
+    order come with a quantum theory realizing their field equations.
+    `not_isEulerLagrangeOpOf_zero_of_hasDerivAt_ne` below records that the
+    junk operator `fun _ _ => 0` is excluded for every action with a nonzero
+    first variation — the s799 "decorative existential" hole is closed at
+    the hypothesis, not in the conjunct.
+
+    **Reference:** Glimm & Jaffe, *Quantum Physics*, Ch. 6; Gelfand & Fomin,
+    *Calculus of Variations*, §3 (the first variation as a linear
+    functional). -/
+def IsEulerLagrangeOpOf
+    (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
+    (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ) : Prop :=
+  (∀ (φ h : SchwartzSpace4),
+    HasDerivAt
+      (fun t : ℝ => classicalAction
+        (fun x : MinkowskiSpace =>
+          φ ((WithLp.equiv 2 (Fin 4 → ℝ)).symm x) + t * h ((WithLp.equiv 2 (Fin 4 → ℝ)).symm x)))
+      (∫ x : EuclideanSpace ℝ (Fin 4),
+        eulerLagrangeOp (fun p => φ ((WithLp.equiv 2 (Fin 4 → ℝ)).symm p))
+          (WithLp.equiv 2 (Fin 4 → ℝ) x) * h x)
+      0) ∧
+  (∀ f : SchwartzSpace4, ∃ Df : SchwartzSpace4,
+    ∀ x : EuclideanSpace ℝ (Fin 4),
+      Df x = eulerLagrangeOp (fun p => f ((WithLp.equiv 2 (Fin 4 → ℝ)).symm p))
+        (WithLp.equiv 2 (Fin 4 → ℝ) x))
+
+/-- A constant action has the zero operator as its Euler-Lagrange operator —
+    the instance the grand-unification capstones feed the Clay axiom. -/
+theorem isEulerLagrangeOpOf_const (c : ℝ) :
+    IsEulerLagrangeOpOf (fun _ => c) (fun _ _ => 0) := by
+  refine ⟨fun φ h => ?_, fun f => ⟨0, fun x => rfl⟩⟩
+  simp only [zero_mul, MeasureTheory.integral_zero]
+  exact hasDerivAt_const 0 c
+
+/-- The junk operator `fun _ _ => 0` is NOT the Euler-Lagrange operator of any
+    action that varies to first order along some Schwartz direction. This is
+    the s799/s856 "decorative existential" hole, closed at the hypothesis:
+    under `IsEulerLagrangeOpOf`, the zero operator is available only to
+    actions whose first variation vanishes identically. -/
+theorem not_isEulerLagrangeOpOf_zero_of_hasDerivAt_ne
+    (S : (MinkowskiSpace → ℝ) → ℝ) (φ h : SchwartzSpace4) (d : ℝ) (hd : d ≠ 0)
+    (hS : HasDerivAt
+      (fun t : ℝ => S (fun x : MinkowskiSpace =>
+        φ ((WithLp.equiv 2 (Fin 4 → ℝ)).symm x) + t * h ((WithLp.equiv 2 (Fin 4 → ℝ)).symm x)))
+      d 0) :
+    ¬ IsEulerLagrangeOpOf S (fun _ _ => 0) := by
+  rintro ⟨h1, -⟩
+  have := h1 φ h
+  simp only [zero_mul, MeasureTheory.integral_zero] at this
+  exact hd (hS.unique this)
+
+/-- The Schwinger-Dyson condition on the Wightman two-point function: the
+    Euler-Lagrange operator D of the classical action annihilates W₂ in its
+    first argument, D_x W₂(x,y) = 0 distributionally.
+
+    In smeared form, for all test functions f, g in S(R⁴):
+      W₂(D f, g) = ⟨Ω, φ(Df) φ(g) Ω⟩ = 0,
+    with D moved onto the first test-function slot using the formal
     self-adjointness of the physical Euler-Lagrange operators (for the
-    Klein-Gordon operator D = □ + m² and the linearized Yang-Mills
-    operator, D† = D), the left side is W₂(D f, g): the operator moved
-    onto the first test-function slot.
+    Klein-Gordon operator D = □ + m² and the linearized Yang-Mills operator,
+    D† = D).
 
-    **Statement (s799, 2026-08-06 audit P0 §1).** For every field index
-    `i` and test functions `f, g`, there is a Schwartz representative
-    `Df` of `D f` — pinned POINTWISE to `eulerLagrangeOp` applied to
-    `f`, so the existential has exactly one possible witness — such that
-    the actual smeared 2-point function of the theory at `(Df, g)`
-    equals `-i ∫ f·g`.
+    **Why HOMOGENEOUS (s904, `prop-2026-09-09-001`).** From s799 to s904 the
+    right-hand side read `-i ∫ f·g` — the contact term of the Schwinger-Dyson
+    equation. That identity belongs to the TIME-ORDERED two-point function
+    (the Feynman propagator, `(□+m²)Δ_F = -iδ`); the Wightman function of a
+    free field satisfies the homogeneous equation, `(□+m²)_x W₂(x,y) = 0`,
+    because `φ((□+m²)f) = 0` on the mass shell. The s903 audit kernel-checked
+    the consequence: with the contact term present, any theory with a
+    vacuum-annihilating test function of nonzero self-integral makes the
+    condition false for EVERY operator D
+    (`schwingerDyson_inhomogeneous_vacuum_annihilating_yields_false` below,
+    hypothesis form), and the repository's own free scalar field is such a
+    theory via the PROVED `freeScalarField_twoPoint`. Since the conjunct sits
+    inside the Clay axiom's conclusion, whose hypotheses are satisfiable and
+    discharged in-tree, the contact term made that axiom entail `False`.
 
-    **Why the s799 restatement (provenance).** The previous form
-    existentially quantified two free complex numbers `DW₂_smeared`,
-    `coincidence` subject only to `DW₂ = -i·coincidence` and
-    `(coincidence = 0 → W₂ = 0)`; the junk witness `⟨-I, 1⟩` satisfied
-    it for EVERY theory and EVERY `eulerLagrangeOp` (which the body
-    never used), so the sole conjunct of `hasClassicalLimit` tying the
-    QFT to its classical action was universally true. The audit
-    (2026-08-06, P0 §1) flagged this; the present form consumes both
-    the theory's 2-point data (left side) and the Euler-Lagrange
-    operator (the pointwise pin on `Df`), and is false for generic
-    (theory, action) pairs — e.g. `eulerLagrangeOp = fun φ _ => 0`
-    forces `∫ f·g = 0` for all `f, g`, which fails.
+    **Statement (s799 shape, s904 right-hand side).** For every field index
+    `i` and test functions `f, g`, there is a Schwartz representative `Df` of
+    `D f` — pinned POINTWISE to `eulerLagrangeOp` applied to `f`, so the
+    existential has exactly one possible witness — such that the theory's
+    actual smeared 2-point function at `(Df, g)` vanishes.
 
-    **Honest remainder.** (1) The statement moves `D` onto the test
-    function, which encodes the distributional equation only for
-    formally self-adjoint `D` — the physically relevant class; the
-    general form needs the formal adjoint `D†`, i.e. distributional
-    calculus on operator-valued distributions (not yet built). (2) For
-    an `eulerLagrangeOp` that maps some Schwartz function outside the
-    Schwartz class, no representative `Df` exists and the condition is
-    vacuously true at that `f`; genuine differential operators preserve
-    the Schwartz class, so the physical instances are unaffected.
+    **Where the tie to the ACTION now lives.** This condition consumes the
+    theory's 2-point data and the operator `D`; the fact that `D` is the
+    Euler-Lagrange operator OF THE ACTION is `IsEulerLagrangeOpOf`, a
+    HYPOTHESIS of the Clay axiom (option (D)). Restating this conjunct alone
+    as the homogeneous equation would have reopened the s799 hole — at
+    `eulerLagrangeOp = fun _ _ => 0` the smeared argument is `0` and the
+    conjunct holds for any theory with `φ(0) = 0` — and putting the tie in
+    the conclusion instead was refuted (see `IsEulerLagrangeOpOf`). The
+    `s799` provenance stands: before s799 the body existentially quantified
+    two free complex numbers and was universally true.
 
-    **Reference:** Glimm & Jaffe, *Quantum Physics*, Ch. 6 -/
+    **Honest remainder.** (1) Moving `D` onto the test function encodes the
+    distributional equation only for formally self-adjoint `D` — the
+    physically relevant class; the general form needs the formal adjoint
+    `D†`, i.e. distributional calculus on operator-valued distributions
+    (not yet built). (2) The existential over `Df` means that for an
+    `eulerLagrangeOp` mapping some Schwartz function OUTSIDE the Schwartz
+    class no representative exists and the condition is FALSE at that `f`
+    — not "vacuously true", as the s799–s903 text of this clause claimed
+    (corrected s904, the inversion having been caught by the audit). Inside
+    the Clay axiom this cannot arise: `IsEulerLagrangeOpOf`'s second clause
+    requires `D` to preserve the Schwartz class.
+
+    **Reference:** Glimm & Jaffe, *Quantum Physics*, Ch. 6; Streater &
+    Wightman, *PCT*, §3.4 (the field equation on Wightman functions). -/
 def schwingerDysonCondition {FI : Type*}
     [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
@@ -851,12 +952,13 @@ def schwingerDysonCondition {FI : Type*}
     (qft : WightmanTheory FI H)
     (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ) :
     Prop :=
-  -- The Schwinger-Dyson equation in smeared form:
+  -- The field equation on the Wightman two-point function, smeared:
   -- For each field index i and test functions f, g in S(R^4),
-  --   W₂(D f, g) = -i ∫ f(x) g(x) dx,
+  --   W₂(D f, g) = 0,
   -- where W₂(h, g) = ⟨Ω, φ_i(h) φ_i(g) Ω⟩ is the theory's actual
   -- smeared 2-point function and D f is pinned pointwise to
-  -- eulerLagrangeOp applied to f.
+  -- eulerLagrangeOp applied to f. (s904: the contact term `-i ∫ f·g`
+  -- that stood here from s799 belongs to the time-ordered function.)
   --
   -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6
   let vac : qft.commonDomain :=
@@ -870,11 +972,46 @@ def schwingerDysonCondition {FI : Type*}
         Df x = eulerLagrangeOp
           (fun p => f ((WithLp.equiv 2 (Fin 4 → ℝ)).symm p))
           (WithLp.equiv 2 (Fin 4 → ℝ) x)) ∧
-      -- The smeared SD equation against the theory's 2-point data:
-      -- ⟨Ω, φ_i(Df) φ_i(g) Ω⟩ = -i ∫ f·g.
+      -- The smeared field equation against the theory's 2-point data:
+      -- ⟨Ω, φ_i(Df) φ_i(g) Ω⟩ = 0.
       @inner ℂ H _ qft.vacuum
-          (qft.fieldMap i Df (qft.fieldMap i g vac) : H)
-        = -Complex.I * ((∫ x : EuclideanSpace ℝ (Fin 4), f x * g x : ℝ) : ℂ)
+          (qft.fieldMap i Df (qft.fieldMap i g vac) : H) = 0
+
+/-- **Refutation record of the s799–s904 form (s903 audit S7).** The
+    hypothesis `hSD` is the PRE-s904 `schwingerDysonCondition` written out
+    verbatim — with the contact term `-i ∫ f·g` on the right. If some test
+    function `f` annihilates the vacuum (`φ_i(f)Ω = 0`) yet has nonvanishing
+    self-integral, then NO operator `D` satisfies that condition for the
+    theory. Pure kernel. The repository's free scalar field supplies such an
+    `f` (any `f` with `massShellRestriction m hm f = 0` and `∫ f·f ≠ 0` — a
+    real bump supported off the mass shell; its construction needs a
+    Fourier-transform-of-a-conjugate lemma, ~250 LOC, not yet in-tree, so the
+    specialisation to the free field is stated in the audit but not landed).
+    Kept in hypothesis form so it survives the restatement it motivated. -/
+theorem schwingerDyson_inhomogeneous_vacuum_annihilating_yields_false
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (D : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ)
+    (i : FI) (f : SchwartzSpace4)
+    (hann : qft.fieldMap i f ⟨qft.vacuum, qft.vacuum_in_domain⟩ = 0)
+    (hnz : (∫ x : EuclideanSpace ℝ (Fin 4), f x * f x) ≠ 0)
+    (hSD : ∀ (i : FI) (f g : SchwartzSpace4),
+      ∃ (Df : SchwartzSpace4),
+        (∀ x : EuclideanSpace ℝ (Fin 4),
+          Df x = D (fun p => f ((WithLp.equiv 2 (Fin 4 → ℝ)).symm p))
+            (WithLp.equiv 2 (Fin 4 → ℝ) x)) ∧
+        @inner ℂ H _ qft.vacuum
+            (qft.fieldMap i Df (qft.fieldMap i g ⟨qft.vacuum, qft.vacuum_in_domain⟩) : H)
+          = -Complex.I * ((∫ x : EuclideanSpace ℝ (Fin 4), f x * g x : ℝ) : ℂ)) :
+    False := by
+  obtain ⟨Df, _hpin, heq⟩ := hSD i f f
+  rw [hann, map_zero] at heq
+  rw [Submodule.coe_zero, inner_zero_right] at heq
+  have hI : (-Complex.I) ≠ 0 := by simp [Complex.I_ne_zero]
+  have : ((∫ x : EuclideanSpace ℝ (Fin 4), f x * f x : ℝ) : ℂ) = 0 :=
+    (mul_eq_zero.mp heq.symm).resolve_left hI
+  exact hnz (by exact_mod_cast this)
 
 /-- A Wightman theory has a given classical action S as its classical limit.
 
@@ -884,14 +1021,20 @@ def schwingerDysonCondition {FI : Type*}
     1. **Stability:** The action is bounded below (the classical vacuum exists).
     2. **Vacuum correspondence:** The action has a minimizer.
     3. **Nondegeneracy:** The action is nontrivial.
-    4. **Schwinger-Dyson:** The Euler-Lagrange operator D of the action connects
-       to the quantum 2-point function: D_x W_2(x,y) = -i delta(x-y)
-       distributionally. This is the minimal non-trivial content relating the
-       quantum theory to the classical equations of motion.
+    4. **Field equation on the Wightman function:** The Euler-Lagrange
+       operator D of the action annihilates the quantum 2-point function in
+       its first argument, D_x W_2(x,y) = 0 distributionally
+       (`schwingerDysonCondition`; homogeneous since s904 — the contact term
+       `-i δ` belongs to the time-ordered function). This is the minimal
+       non-trivial content relating the quantum theory to the classical
+       equations of motion.
 
     The `eulerLagrangeOp` parameter is the differential operator D arising from
     the action via the variational principle: D phi = 0 are the classical field
-    equations (e.g., for Yang-Mills, D = d*F + [A, *F]).
+    equations (e.g., for Yang-Mills, D = d*F + [A, *F]). That it IS the
+    action's operator is `IsEulerLagrangeOpOf classicalAction eulerLagrangeOp`,
+    which the Clay axiom takes as a hypothesis (s904); this predicate does not
+    restate it.
 
     **Reference:** Glimm & Jaffe, *Quantum Physics*, Ch. 6;
     Streater & Wightman, *PCT, Spin and Statistics*, Ch. 3 -/
@@ -1276,6 +1419,12 @@ theorem WightmanTheory.spectralMeasureH_vanishes_below_zero
 
 assert_no_sorry WightmanTheory.applyFieldOps_cons
 assert_no_sorry WightmanTheory.spectralMeasureH_vanishes_below_zero
+-- s904 (prop-2026-09-09-001, option (D)): the variational tie and the
+-- refutation record of the s799–s904 contact-term form.
+assert_no_sorry isEulerLagrangeOpOf_const
+assert_pure_kernel isEulerLagrangeOpOf_const
+assert_no_sorry not_isEulerLagrangeOpOf_zero_of_hasDerivAt_ne
+assert_no_sorry schwingerDyson_inhomogeneous_vacuum_annihilating_yields_false
 assert_pure_kernel WightmanTheory.spectralMeasureH_vanishes_below_zero
 end PhysProof
 -- ============================================================

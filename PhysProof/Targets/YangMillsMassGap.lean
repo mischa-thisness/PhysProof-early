@@ -407,23 +407,45 @@ theorem yang_mills_existence_and_mass_gap
     true thing the Clay statement says: for an ADMISSIBLE classical action
     there is a nontrivial gapped Wightman theory realizing it.
 
-    **The Euler-Lagrange operator moved into the conclusion (same repair,
-    second channel).** The pre-s856 form also universally quantified
-    `eulerLagrangeOp`, and the s799 note above already concedes that channel:
-    an operator unrelated to any genuine field equation (e.g. `fun _ _ => 0`)
-    makes the strengthened Schwinger-Dyson conjunct unsatisfiable — the same
-    quantifier disease on the second input, mathematically false even where
-    the kernel cannot yet refute it (a formal refutation needs a concrete
-    Schwartz function with nonvanishing self-integral, not built in-tree).
-    Repair: the conclusion now asserts `∃ eulerLagrangeOp, hasClassicalLimit
-    classicalAction eulerLagrangeOp` — the theory comes with field equations
-    compatible with its own 2-point data, rather than being promised for an
-    arbitrary given operator. HONEST REMAINDER: this loosens the action↔theory
-    tie to "SD holds for some operator"; the tie to *the action's own*
-    Euler-Lagrange operator needs the variational derivative, which is not
-    formalized. When it lands, replace the existential with
-    `eulerLagrangeOp := eulerLagrange classicalAction` — that upgrade is on
-    the retirement path below.
+    **The Euler-Lagrange operator (s856 → s904).** The pre-s856 form
+    universally quantified `eulerLagrangeOp`, and the s799 note above already
+    conceded that channel: an operator unrelated to any genuine field
+    equation (e.g. `fun _ _ => 0`) made the strengthened Schwinger-Dyson
+    conjunct unsatisfiable. s856 moved the operator into the conclusion as
+    `∃ eulerLagrangeOp, hasClassicalLimit …`, with the honest remainder that
+    this loosened the action↔theory tie to "SD holds for SOME operator".
+
+    **REPAIRED AGAIN (s904, `prop-2026-09-09-001`, Mischa's option (D)).**
+    The s903 audit found the conjunct itself false: `schwingerDysonCondition`
+    demanded the contact-term identity `W₂(Df, g) = -i ∫ f·g`, which belongs
+    to the TIME-ORDERED two-point function; the Wightman function of any free
+    field satisfies the HOMOGENEOUS equation instead
+    (`schwingerDyson_inhomogeneous_vacuum_annihilating_yields_false`,
+    WightmanAxioms.lean, pure kernel). With satisfiable, in-tree-discharged
+    hypotheses and an unsatisfiable conjunct in the conclusion, this axiom
+    entailed `False` a second time. Two changes land together:
+
+    * `schwingerDysonCondition` is now the homogeneous field equation on the
+      Wightman function, `⟨Ω, φ(Df) φ(g) Ω⟩ = 0`;
+    * the operator is back in the BINDERS, tied to the action by the new
+      HYPOTHESIS `hEL : IsEulerLagrangeOpOf classicalAction eulerLagrangeOp`
+      (the variational derivative along Schwartz directions plus Schwartz
+      preservation, WightmanAxioms.lean). The s856 existential is gone: the
+      axiom no longer promises field equations "for some operator" but
+      realizes the action's OWN.
+
+    Why the tie is a hypothesis and not a fourth conjunct: the s903 audit's
+    first recommendation put it in the conclusion, and its adversarial
+    verifier refuted that pure-kernel — `badAction := fun φ => if φ = 0 then 0
+    else 1` satisfies all three admissibility hypotheses and has no
+    Euler-Lagrange operator, so the axiom would have been false a third way.
+    As a hypothesis, an action with no Euler-Lagrange operator simply fails
+    to trigger the axiom. This NARROWS what the axiom claims (only actions
+    that genuinely vary to first order, with Schwartz-preserving field
+    equations), which is the direction the Clay statement itself takes: the
+    Yang-Mills action is such an action. The upgrade path named at s856 —
+    `eulerLagrangeOp := eulerLagrange classicalAction`, a computed
+    variational derivative — is still the retirement path for `hEL`.
 
     Carriers, measured with `#axiom_carriers` (s801): six —
     `yang_mills_existence_and_mass_gap_unconditional`,
@@ -455,6 +477,8 @@ axiom constructive_yang_mills_existence_axiom
     (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G]
     (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
+    (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ)
+    (hEL : IsEulerLagrangeOpOf classicalAction eulerLagrangeOp)
     (hBoundedBelow : ∃ C : ℝ, ∀ φ : MinkowskiSpace → ℝ, classicalAction φ ≥ C)
     (hMinimizer : ∃ φ₀ : MinkowskiSpace → ℝ,
       ∀ φ : MinkowskiSpace → ℝ, classicalAction φ₀ ≤ classicalAction φ)
@@ -466,8 +490,7 @@ axiom constructive_yang_mills_existence_axiom
       (qft : WightmanTheory (yangMillsFieldContent G) H_space),
       qft.isNontrivial ∧
       (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
-      ∃ eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ,
-        qft.hasClassicalLimit classicalAction eulerLagrangeOp
+      qft.hasClassicalLimit classicalAction eulerLagrangeOp
 
 /-- **UNCONDITIONAL Clay Millennium Yang-Mills mass gap — CLOSED (axiomatic), session 250.**
 
@@ -505,11 +528,17 @@ axiom constructive_yang_mills_existence_axiom
     was FALSE; `prop-2026-08-08-006` (approved and executed s856) moved its
     admissibility conditions from conclusion to hypotheses and its
     Euler-Lagrange operator from binder to conclusion-existential — this
-    theorem's signature moved with it. -/
+    theorem's signature moved with it. And s903/s904
+    (`prop-2026-09-09-001`, option (D)): the classical-limit conjunct was
+    false again (contact term on the Wightman function); the operator is
+    back in the binders, tied to the action by the hypothesis `hEL`, and the
+    conjunct is the homogeneous field equation — the signature moved again. -/
 theorem yang_mills_existence_and_mass_gap_unconditional
     (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G]
     (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
+    (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ)
+    (hEL : IsEulerLagrangeOpOf classicalAction eulerLagrangeOp)
     (hBoundedBelow : ∃ C : ℝ, ∀ φ : MinkowskiSpace → ℝ, classicalAction φ ≥ C)
     (hMinimizer : ∃ φ₀ : MinkowskiSpace → ℝ,
       ∀ φ : MinkowskiSpace → ℝ, classicalAction φ₀ ≤ classicalAction φ)
@@ -521,14 +550,13 @@ theorem yang_mills_existence_and_mass_gap_unconditional
       (qft : WightmanTheory (yangMillsFieldContent G) H_space),
       qft.isNontrivial ∧
       (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
-      ∃ eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ,
-        qft.hasClassicalLimit classicalAction eulerLagrangeOp := by
+      qft.hasClassicalLimit classicalAction eulerLagrangeOp := by
   -- Unpack the full Clay-Millennium data from the principled Mathlib-debt
   -- axiom `constructive_yang_mills_existence_axiom`: a Hilbert space, the
   -- inner-product / completeness structure, a Wightman theory, and three
   -- conjuncts (nontriviality + mass gap + classical-limit compatibility).
   obtain ⟨H, hnag, hips, hcs, qft, hnt, hmass, hcl⟩ :=
-    constructive_yang_mills_existence_axiom G classicalAction
+    constructive_yang_mills_existence_axiom G classicalAction eulerLagrangeOp hEL
       hBoundedBelow hMinimizer hNontrivial
   -- Repackage the output into the target existential. (s814: the sentence
   -- that stood here called this "a genuine structural reconstruction …
@@ -587,11 +615,17 @@ admissibility conditions into its hypotheses, this theorem keeps standing as
 the record of why — and if anyone moves them back, it stops being history.
 
 **The repair landed (s856, prop-2026-08-08-006).** The axiom above now takes
-the three admissibility conditions as hypotheses and existentially quantifies
-the Euler-Lagrange operator in its conclusion. The hypothesis `h` of THIS
-theorem is the PRE-s856 statement, kept verbatim: this is the record of what
-was wrong, and it refutes exactly the form that stood for 606 sessions. It no
-longer matches the live axiom's statement — that is the point. -/
+the three admissibility conditions as hypotheses. The hypothesis `h` of THIS
+theorem is the PRE-s856 statement: this is the record of what was wrong, and
+it refutes exactly the form that stood for 606 sessions. It no longer matches
+the live axiom's statement — that is the point.
+
+**Frozen (s904).** Until s904 `h` was written through `hasClassicalLimit`,
+so it silently tracked every later change to that predicate and to
+`schwingerDysonCondition` while claiming to be "kept verbatim" — the s903
+audit caught the drift. The four conjuncts are now INLINED, with the
+pre-s904 contact-term Schwinger-Dyson clause written out, so this hypothesis
+is the s250–s856 statement and stays that way. -/
 theorem constructive_yang_mills_existence_unbounded_action_yields_false
     {G : Type} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
     (h : ∀ (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
@@ -603,7 +637,22 @@ theorem constructive_yang_mills_existence_unbounded_action_yields_false
         (qft : WightmanTheory (yangMillsFieldContent G) H_space),
         qft.isNontrivial ∧
         (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
-        qft.hasClassicalLimit classicalAction eulerLagrangeOp) : False := by
+        -- `hasClassicalLimit classicalAction eulerLagrangeOp`, s250–s904 form:
+        ((∃ (C : ℝ), ∀ φ : MinkowskiSpace → ℝ, classicalAction φ ≥ C) ∧
+         (∃ φ₀ : MinkowskiSpace → ℝ,
+           ∀ φ : MinkowskiSpace → ℝ, classicalAction φ₀ ≤ classicalAction φ) ∧
+         (∃ φ : MinkowskiSpace → ℝ, classicalAction φ ≠ 0) ∧
+         (∀ (i : yangMillsFieldContent G) (f g : SchwartzSpace4),
+           ∃ (Df : SchwartzSpace4),
+             (∀ x : EuclideanSpace ℝ (Fin 4),
+               Df x = eulerLagrangeOp
+                 (fun p => f ((WithLp.equiv 2 (Fin 4 → ℝ)).symm p))
+                 (WithLp.equiv 2 (Fin 4 → ℝ) x)) ∧
+             @inner ℂ H_space _ qft.vacuum
+                 (qft.fieldMap i Df
+                   (qft.fieldMap i g ⟨qft.vacuum, qft.vacuum_in_domain⟩) : H_space)
+               = -Complex.I *
+                   ((∫ x : EuclideanSpace ℝ (Fin 4), f x * g x : ℝ) : ℂ)))) : False := by
   obtain ⟨_, _, _, _, _, _, _, hcl⟩ := h (fun φ => -(φ 0)) (fun _ x => x 0)
   obtain ⟨⟨C, hC⟩, _, _, _⟩ := hcl
   have hlt := hC (fun _ => 1 - C)
@@ -858,7 +907,8 @@ theorem yang_mills_it_from_bit
 
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms yang_mills_existence_and_mass_gap
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice + 16 named project axioms, no sorryAx (s904)
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice
+-- (+ 16 named project axioms, no sorryAx — s904)
 #print axioms free_scalar_has_mass_gap
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms yang_mills_it_from_bit
