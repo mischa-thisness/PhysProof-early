@@ -232,10 +232,10 @@
           "estimated_sessions": 15,
           "referent_theorems": [
             "berryKeatingOperator_exists_diagonal",
-            "diagonalBKSpectralMeasure_represents"
+            "diagonalBKSpectralMeasure_representsC"
           ],
           "referent_file": "PhysProof/Targets/RiemannHypothesis.lean",
-          "referent_note": "verified 2026-08-07: the s711 diagonal instantiation (BerryKeatingOperator witnessed on DiagH via zetaDiagonalOperator + constructive diagPVM Represents bridge, spectral_theorem_axiom and berry_keating_operator_existence_axiom both absent from its closure per the in-file #print axioms block). Openly weak by design: one-directional inclusion only, no Berry-Keating naturality, no progress toward RH claimed."
+          "referent_note": "verified 2026-08-07: the s711 diagonal instantiation (BerryKeatingOperator witnessed on DiagH via zetaDiagonalOperator + constructive diagPVM Represents bridge, spectral_theorem_axiom and berry_keating_operator_existence_axiom both absent from its closure per the in-file #print axioms block). Openly weak by design: one-directional inclusion only, no Berry-Keating naturality, no progress toward RH claimed. | re-verified 2026-09-18 (s905): the measurable-grade twin diagonalBKSpectralMeasure_represents was DELETED at s888 (road-001 U2, the PVMRepresentsC predicate swap), so the referent had pointed at a vanished name for 17 sessions and the audit read 'not done' for a reason that was the registry's, not the tree's; the live clamp-grade referent diagonalBKSpectralMeasure_representsC (RiemannHypothesis.lean:787) has closure exactly [propext, Classical.choice, Quot.sound] (lake env lean probe, s905)."
         }
       ],
       "out_of_scope": [
