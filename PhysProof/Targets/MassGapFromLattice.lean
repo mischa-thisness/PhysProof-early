@@ -203,6 +203,9 @@ import PhysProof.Physics.Classical.YangMillsClassical
 import PhysProof.Targets.YangMillsMassGap
 import PhysProof.Targets.MassGapFromOS
 import Mathlib.Util.AssertNoSorry
+-- s904: for `assert_pure_kernel lattice_massGap_uniform_hbound_unsatisfiable`.
+-- AssertPureKernel imports only Lean.Elab.Command + Lean.Util.CollectAxioms, so no cycle.
+import PhysProof.Util.AssertPureKernel
 import PhysProof.Linter
 
 namespace PhysProof
@@ -751,7 +754,9 @@ theorem transferMatrix_memLp {G : Type*}
     Wraps `transferMatrixFun` into the L2 space using `transferMatrix_memLp`.
 
     The function value is the actual Bochner integral from `transferMatrixFun`;
-    only the L2 membership proof (transferMatrix_memLp) is sorry'd. -/
+    the L2 membership proof `transferMatrix_memLp` is PROVED (axiom-clean,
+    guarded by `assert_no_sorry` below). The sentence that stood here —
+    "only the L2 membership proof is sorry'd" — was stale; corrected s904. -/
 @[nolint sorryInDef]
 noncomputable def transferMatrix {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]
@@ -1328,13 +1333,35 @@ theorem lattice_massGap_pos {G : Type*}
     (transferMatrix_eigenvalue_gap (G := G) _β trace n htrace _hβ _hN hgap)
     _ha
 
-/-- The lattice mass gap is uniform in the lattice spacing a.
+/-- The lattice mass gap is uniform in the lattice spacing a — stated as a
+    reduction lemma **whose premise nothing can supply**.
 
-    **This is the KEY UNSOLVED PART of the mass gap problem.**
+    **s904 VACUITY NOTICE (re-derivation unit lattice-massGap-uniform-hbound).**
+    The hypothesis `hbound` is kernel-UNSATISFIABLE at every parameter
+    `(G, N, β, trace, n, Δ₀)`: `lattice_massGap_uniform_hbound_unsatisfiable`,
+    directly below, proves `¬ hbound` under this theorem's own binders
+    (pure kernel, guarded by `assert_pure_kernel`). The reason is structural,
+    not analytic: `transferMatrix_largestEigenvalue` and
+    `transferMatrix_secondEigenvalue` take NO lattice spacing, so `a` enters
+    `latticeMassGap` only through the `-(1/a)` prefactor, and
+    `latticeMassGap β a … = C / a → 0` as `a → ∞` for an `a`-independent
+    `C = -log(λ₁/λ₀)`. No positive floor `Δ₀` survives `a := (|C| + 1) / Δ₀`.
 
-    The finite-lattice mass gap Delta(a) > 0 depends on the lattice
-    spacing a. The millennium-prize question reduces to showing that
-    as a -> 0 (the continuum limit), the gap does not vanish:
+    Consequently this theorem is a VACUOUS reduction lemma: true, sorry-free,
+    and carrying no content — the same class as the s903
+    `FiniteVolumeSchwingerFamily` / `hWfPC` findings. It acquires content only
+    once `latticeMassGap` is restated over a spacing-dependent transfer
+    operator with a renormalised coupling `β(a)` (charter Layer 14, Balaban
+    ultraviolet stability), at which point the uniform floor becomes a real
+    question again. **It is NOT to be counted as evidence for the mass gap**
+    in any tally, dashboard, or paper. The statement is deliberately left
+    unchanged (a statement change is gated); its honest-count bucket remains
+    conditional-form (`⟨Δ₀, hΔ₀, hbound⟩` repackages the premise).
+
+    **Historical intent (retained for the record).** The finite-lattice mass
+    gap Delta(a) > 0 depends on the lattice spacing a. The millennium-prize
+    question reduces to showing that as a -> 0 (the continuum limit), the
+    gap does not vanish:
 
       exists Delta_0 > 0, forall a > 0, Delta(a) >= Delta_0
 
@@ -1347,7 +1374,8 @@ theorem lattice_massGap_pos {G : Type*}
     ultraviolet stability of lattice Yang-Mills in a block-spin
     renormalization group framework, controlling the theory down to
     lattice spacing ~ exp(-1/g^2). Completing the argument to a = 0
-    remains open. -/
+    remains open — and, per the notice above, is not even *posed* by the
+    present `latticeMassGap`. -/
 theorem lattice_massGap_uniform {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
@@ -1369,6 +1397,54 @@ theorem lattice_massGap_uniform {G : Type*}
   ⟨Δ₀, hΔ₀, hbound⟩
   -- REFERENCE: Balaban (1984-1989), 14 papers on ultraviolet
   --   stability; Glimm-Jaffe-Spencer cluster expansion.
+
+/-- **`lattice_massGap_uniform`'s premise `hbound` is unsatisfiable at every
+    parameter (s904, re-derivation unit lattice-massGap-uniform-hbound).**
+
+    The conclusion is `¬ hbound` VERBATIM, under `lattice_massGap_uniform`'s
+    own binders. Proof: the two eigenvalue functions
+    `transferMatrix_largestEigenvalue` / `transferMatrix_secondEigenvalue`
+    take no lattice spacing, so with the `a`-independent constant
+    `C := -log(λ₁/λ₀)` one has `latticeMassGap β a trace n htrace = C / a`
+    for every `a > 0`. Instantiating the supposed floor at
+    `a := (|C| + 1) / Δ₀ > 0` gives `C / a = C·Δ₀/(|C|+1) ≤ |C|·Δ₀/(|C|+1) < Δ₀`,
+    contradicting `hbound`.
+
+    Kept as a theorem rather than a docstring because the binder comment it
+    corrects — "the uniform lower bound … axiomatizing the output of Balaban's
+    block-spin RG" — read as if the hypothesis could in principle be supplied
+    by a future construction. It cannot, for THIS `latticeMassGap`; only a
+    spacing-dependent transfer operator with renormalised `β(a)` (charter
+    Layer 14) can make the premise satisfiable. Nothing in the build checks a
+    docstring; this it checks. Pure kernel: no PhysProof axiom, no sorry. -/
+theorem lattice_massGap_uniform_hbound_unsatisfiable {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
+    [SecondCountableTopology G]
+    (_N : ℕ) (_β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace)
+    (Δ₀ : ℝ) (hΔ₀ : 0 < Δ₀) :
+    ¬ (∀ a : ℝ, 0 < a →
+      latticeMassGap (G := G) (N := _N) _β a trace n htrace ≥ Δ₀) := by
+  intro hall
+  -- the a-independent constant
+  set C : ℝ := -Real.log (transferMatrix_secondEigenvalue (G := G) (N := _N) _β trace n htrace /
+                           transferMatrix_largestEigenvalue (G := G) (N := _N) _β trace n htrace)
+    with hC
+  have hgap : ∀ a : ℝ, 0 < a →
+      latticeMassGap (G := G) (N := _N) _β a trace n htrace = C / a := by
+    intro a _; simp only [latticeMassGap, hC]; ring
+  -- choose a large enough that C / a < Δ₀
+  have ha : 0 < (|C| + 1) / Δ₀ := by positivity
+  have h := hall _ ha
+  rw [hgap _ ha] at h
+  have hCle : C ≤ |C| := le_abs_self C
+  have hpos : 0 < |C| + 1 := by positivity
+  -- C / ((|C|+1)/Δ₀) = C * Δ₀ / (|C|+1) ≤ |C| Δ₀ / (|C|+1) < Δ₀
+  have hlt : C / ((|C| + 1) / Δ₀) < Δ₀ := by
+    rw [div_div_eq_mul_div, div_lt_iff₀ hpos]
+    nlinarith [abs_nonneg C]
+  linarith
 
 /-- Taking the continuum limit gives a Wightman theory with mass
     gap.
@@ -1698,5 +1774,9 @@ assert_no_sorry latticeHamiltonian
 assert_no_sorry latticeMassGap
 assert_no_sorry transferMatrix_largestEigenvalue
 assert_no_sorry transferMatrix_secondEigenvalue
+-- s904: the premise-refutation of lattice_massGap_uniform is pure kernel and must
+-- stay so — if it ever acquires a PhysProof axiom or a sorry, the build fails here.
+assert_no_sorry lattice_massGap_uniform_hbound_unsatisfiable
+assert_pure_kernel lattice_massGap_uniform_hbound_unsatisfiable
 end PhysProof
 -- ============================================================
