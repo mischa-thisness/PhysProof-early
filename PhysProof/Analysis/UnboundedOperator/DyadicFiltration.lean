@@ -67,8 +67,11 @@ in s901, `stepApprox_convergence_at_truncations_refuted`). The *midpoint* and
 *offset-α* rules, which session 903 predicted would share the exposure, are
 killed **here, at the scalar grade** and by a different countermodel — a Dirac
 at `0` against the indicator of `{0}` (`offsetSample_dirac_zero_not_tendsto_sq`,
-`midpointSample_dirac_zero_not_tendsto_sq`). No operator-level statement about
-the midpoint or offset rules exists anywhere in the tree. Averaging over the
+`midpointSample_dirac_zero_not_tendsto_sq`), and at the **operator** level, in
+the same hypothesis form as `stepApprox_convergence_refuted`, in the companion
+`DyadicAveragedSampling.lean` (same session: `offsetApprox_convergence_refuted`,
+`midpointApprox_convergence_refuted`, and `lebesgueAvgApprox_convergence_refuted`
+for Lebesgue cell-averaging). Averaging over the
 cell that owns the point has no such exposure, and the theorem holds for
 *every* finite measure — so it also answers session 903's open question about
 a Dirac mass sitting exactly on a dyadic endpoint at every level (`example`
@@ -96,10 +99,12 @@ the a.e. statement is exported on its own. Lebesgue measure is not such a `ν`
 for a PVM with a point mass (a Dirac PVM has every `μ_x` singular to it); a
 scalar-type spectral measure of `E`, `⟨x₀, E(·)x₀⟩` for a separating vector
 `x₀`, is — and building it is that unit's business, not this one's. Second,
-the kills of the midpoint and offset-α rules are scalar-grade counterexamples
-to the `L²(μ)` convergence claim; operator-level analogues of
-`stepApprox_convergence_refuted` for those rules are not stated or proved
-anywhere.
+the kills of the midpoint and offset-α rules in this file are scalar-grade
+counterexamples to the `L²(μ)` convergence claim; their operator-level
+analogues of `stepApprox_convergence_refuted` live in the companion
+`DyadicAveragedSampling.lean`, and the operator that needs no sampling rule at
+all — the Reed–Simon form `∫ f dμ_{x,y}` represented by Riesz — is `offDiagOp`
+in `OffDiagOperator.lean` (both same session).
 
 Charter Layer 1 — unbounded-operator spectral theory, in-house QFT
 construction (Yang-Mills charter §1). No axiom introduced, no sorry; every
@@ -480,9 +485,11 @@ scalar grade — the same grade as `condExp_dyadic_tendsto_sq`, with the
 one-point reading in place of the conditional expectation. They are
 counterexamples to the scalar `L²` convergence claim, not refutations of any
 operator-level hypothesis: the operator-level refutation of the left-endpoint
-rule is `stepApprox_convergence_refuted` in `PVMIntegration.lean`, and no
-operator-level statement about the midpoint or offset rules exists anywhere
-in the tree. -/
+rule is `stepApprox_convergence_refuted` in `PVMIntegration.lean`, and the
+operator-level refutations of the offset-`α` and midpoint rules — same
+hypothesis form, Dirac PVM at `0` — are `offsetApprox_convergence_refuted` and
+`midpointApprox_convergence_refuted` in `DyadicAveragedSampling.lean` (same
+session). -/
 
 /-- **The offset-`α` sample point at level `n`**: `(⌊t 2ⁿ⌋ + α) / 2ⁿ`, the point
 a fraction `α` of the way across the level-`n` cell owning `t`. `α = 0` is the

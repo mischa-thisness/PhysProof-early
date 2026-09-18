@@ -69,9 +69,10 @@ imported, directly or transitively; this file only argues that supplying
 the surviving rule. The surviving rule — the cell average against the
 SPECTRAL measure, i.e. the conditional expectation `𝔼[f | 𝒟ₙ]` on the dyadic
 filtration — is the subject of the companion unit `DyadicFiltration.lean`
-(scalar grade; built this session in a sibling worktree and NOT present in
-this tree, so every cross-reference to it in this file is conditional on that
-unit landing); its `H`-level operator, and the general-`θ` version of result
+(scalar grade, same session: `condExp_dyadic_tendsto_sq`, `cellAvg_ae_eq_condExp`);
+the operator that needs no sampling rule at all — the Reed–Simon form
+`∫ f dμ_{x,y}` represented by Riesz — is `offDiagOp` in `OffDiagOperator.lean`
+(same session). The `H`-level averaged approximant, and the general-`θ` version of result
 2 (which needs the floor-index bookkeeping of `stepApprox_diracPVM_third`),
 are the next units.
 
@@ -111,7 +112,7 @@ difficulty: medium
 blocks:
 blockedBy:
 desc: Kernel-checked kill theorems for the candidate replacements of the refuted left-endpoint step approximation (road-001 U3a). The offset-α family (midpoint at α = 1 over 2, left endpoint at α = 0) has no limit at the Dirac PVM on 0 for every α > 0 (offsetApprox_convergence_refuted, midpointApprox_convergence_refuted); any rule reading one point per dyadic cell with an injective origin-cell sample sequence dies the same way (onePointApprox_convergence_refuted); and Lebesgue cell-averaging is blind to every singleton at every PVM (lebesgueAvgApprox_indicator_singleton), so at the Dirac its readings on the indicator of {0} are constantly 0 - a convergent sequence (lebesgueAvgApprox_pointPVM_zero_indicator_tendsto) - while E({0}) = 1; and on the block symbol, the indicator of the union of every other dyadic block below 1, its readings at the Dirac alternate 2 over 3 and 1 over 3 along levels, so it has no limit at all (lebesgueAvgApprox_convergence_refuted). Hypothesis form, H = ℂ, no axiom consumed, every public declaration assert_pure_kernel.
-relevance: road-001 U3a is the open sampling-rule question left by the s900 refutation of weighted_stepFun_L2_convergence's consequence. W2 (s903) reframed the countermodel as an attack on reading one point per cell rather than on dyadic grids; this file proves that reframing and shows that convergence alone (the hconv argument of pvmIntegralOp) cannot certify a rule — only the identity of the integral of an indicator with the projection can. The averaging measure must be the spectral measure; that construction is the companion unit DyadicFiltration.lean (scalar grade, built this session in a sibling worktree and not present in this tree), and its H-level operator is the unit after.
+relevance: road-001 U3a is the open sampling-rule question left by the s900 refutation of weighted_stepFun_L2_convergence's consequence. W2 (s903) reframed the countermodel as an attack on reading one point per cell rather than on dyadic grids; this file proves that reframing and shows that convergence alone (the hconv argument of pvmIntegralOp) cannot certify a rule — only the identity of the integral of an indicator with the projection can. The averaging measure must be the spectral measure; that construction is the companion unit DyadicFiltration.lean (scalar grade, same session), and the operator that needs no sampling rule at all is offDiagOp in OffDiagOperator.lean (same session); the H-level averaged approximant is the unit after.
 diffRationale: Medium — the mechanism is the s900 single-surviving-cell argument at θ = 0, where the surviving index is n·2ⁿ and no floor computation is needed; the value is factoring it once (pointPVM_zero_cell_sum) so that three rules are refuted by one collapse, and noticing that the in-cell constraint α < 1 is not needed.
 links:
   - Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.2 | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
@@ -167,8 +168,9 @@ hypothesis alone is not a correctness criterion; the rule must reproduce the
 projection on indicators. The rule
 that does - the cell average against the spectral measure itself, a conditional
 expectation on the dyadic filtration - is the subject of the companion
-DyadicFiltration unit (scalar grade, built this session in a sibling worktree and not
-present in this tree), and its operator-level form is the next unit of the road.
+DyadicFiltration unit (scalar grade, same session); the operator that needs no
+sampling rule at all is offDiagOp in OffDiagOperator.lean (same session), and the
+operator-level averaged approximant is the next unit of the road.
 -/
 
 /- PLAIN
@@ -704,7 +706,8 @@ rule has exactly the convergence shape that the `hconv` hypothesis of
 for, and yet `∫ 𝟙_{0} dE ≠ E({0})`. Convergence alone is not a correctness
 criterion; reproducing the projection on indicators is. The averaging measure
 must be the spectral measure itself — the companion `DyadicFiltration.lean`
-unit (scalar grade; not present in this tree). -/
+unit (scalar grade, same session); `offDiagOp` (`OffDiagOperator.lean`) needs no
+averaging at all. -/
 theorem lebesgueAvgApprox_pointPVM_zero_indicator (n : ℕ) :
     (lebesgueAvgApprox (pointPVM 0) (({0} : Set ℝ).indicator (fun _ => (1 : ℂ))) n) 1 = 0 := by
   rw [lebesgueAvgApprox_indicator_singleton]

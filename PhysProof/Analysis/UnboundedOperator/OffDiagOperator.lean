@@ -5,13 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 /- @dashboard
 id: off_diag_operator
-label: Bounded Borel calculus off the diagonal (OffDiagOperator)
+label: Spectral integral operator off the diagonal (OffDiagOperator)
 phase: 1
 difficulty: hard
 blocks:
 blockedBy: spectral_measure
-desc: The Reed-Simon construction of the bounded Borel functional calculus from the polarised off-diagonal spectral integral, total on bounded measurable symbols with no sampling rule and no convergence hypothesis. For every bounded measurable f the form B_f(x,y) = ∫ f dμ_{x,y} is proved sesquilinear with the sharp bound ‖B_f(x,y)‖ ≤ ‖f‖∞ ‖x‖ ‖y‖ (simple-function fibre sums + Cauchy-Schwarz over the fibres + dominated convergence), packaged as a continuous sesquilinear map offDiagForm, and represented by Riesz as the bounded operator offDiagOp with ⟪x, offDiagOp f y⟫ = ∫ f dμ_{x,y}, ‖offDiagOp f‖ ≤ ‖f‖∞, offDiagOp 1_S = E(S), adjoint = offDiagOp (conj f). Zero sorry, pure kernel.
-relevance: This is the honest replacement, on the road-001 U3a charter road, for the sampling-rule framing of the bounded functional calculus. PVMIntegration's integralBounded binds its body to a step-function convergence axiom whose left-endpoint sampling rule was refuted in s900-s901 (WeightedStepFunRefutation). The Reed-Simon construction needs no sampling rule at all: bounded measurable symbols are uniform limits of simple functions under a fixed ceiling, and everything the operator needs is bookkeeping on the simple functions plus dominated convergence. This module does NOT yet migrate integralBounded's consumers; the bridge theorems and API restatements are the next units.
+desc: The Reed-Simon construction of the bounded spectral integral operator (the bounded Borel calculus minus multiplicativity, which is a later unit) from the polarised off-diagonal spectral integral, total on bounded measurable symbols with no sampling rule and no convergence hypothesis. For every bounded measurable f the form B_f(x,y) = ∫ f dμ_{x,y} is proved sesquilinear with Reed-Simon's constant, ‖B_f(x,y)‖ ≤ C ‖x‖ ‖y‖ for any pointwise bound C (simple-function fibre sums + Cauchy-Schwarz over the fibres + dominated convergence), packaged as a continuous sesquilinear map offDiagForm, and represented by Riesz as the bounded operator offDiagOp with ⟪x, offDiagOp f y⟫ = ∫ f dμ_{x,y}, unique with that property (eq_offDiagOp_of_inner), ‖offDiagOp f‖ ≤ C, offDiagOp 1_S = E(S), adjoint = offDiagOp (conj f). Stated at the all-sets ProjectionValuedMeasure grade, the grade integralBounded lives at; the BorelPVM companion is a later unit. Zero sorry, pure kernel.
+relevance: This is a candidate honest replacement, on the road-001 U3a charter road, for the sampling-rule framing of the bounded functional calculus; whether the road retires that framing is a road-record decision, not this module's claim. PVMIntegration's integralBounded binds its body to a step-function convergence axiom whose left-endpoint sampling rule was refuted in s900-s901 (WeightedStepFunRefutation). The Reed-Simon construction needs no sampling rule at all: bounded measurable symbols are uniform limits of simple functions under a fixed ceiling, and everything the operator needs is bookkeeping on the simple functions plus dominated convergence. This module does NOT yet migrate integralBounded's consumers; the bridge theorems and API restatements are the next units.
 diffRationale: The general-f lift of sesquilinearity was the named next brick of the offDiagIntegral docstring. The route that lands the SHARP constant (Reed-Simon's ‖f‖∞ rather than 2‖f‖∞ from the scaling argument on the quadratic bound) goes through an explicit fibre-sum formula for simple functions, a finite Cauchy-Schwarz over the spectral fibres with the total-mass identity Σ ‖E(A_c)x‖² = μ_x(⋃ A_c) ≤ ‖x‖², and Mathlib's StronglyMeasurable.approxBounded with dominated convergence; the instance diamond on the real scalar action of ℂ (s665) had to be routed around at the measure level.
 ref: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean, docs/YANG-MILLS-CONSTRUCTION.md
 integrity: 100
@@ -27,7 +27,7 @@ links:
   - Mathlib: MeasureTheory.tendsto_integral_of_dominated_convergence | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Integral/DominatedConvergence.html | mathlib
   - Mathlib: MeasureTheory.StronglyMeasurable.approxBounded | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Function/StronglyMeasurable/Basic.html | mathlib
 ---
-# The bounded Borel functional calculus, off the diagonal
+# The bounded spectral integral operator, off the diagonal (Reed–Simon Thm VII.2, minus multiplicativity)
 
 `SpectralMeasure.lean` ends with the polarised off-diagonal spectral integral
 `offDiagIntegral E f x y = ∫ f dμ_{x,y}` (four Bochner integrals against the
@@ -52,10 +52,20 @@ simple functions, and dominated convergence carries it to `f`.
 
 ## What this file does NOT do
 
-It does not yet replace `integralBounded`'s consumers. The sampling-rule
-framing of road-001 U3a (the s903 W2 plan: cell-averaged dyadic approximants
-and their L² convergence) is superseded by this operator, but the bridge
-theorems `integralBounded = offDiagOp` for continuous symbols (through
+It does not yet replace `integralBounded`'s consumers. It is stated at the
+all-sets `ProjectionValuedMeasure` grade — the grade `integralBounded` lives
+at, and the one whose existence at continuous spectrum is CH-sensitive
+(`BorelPVM.lean` header) — so the `BorelPVM` companion is a later unit; every
+projection this file evaluates is on a measurable set, so that transfer is
+expected to be routine. It does not prove multiplicativity, so it is the
+bounded *spectral integral* of Rudin 12.21, not yet the *-homomorphism of
+Reed & Simon VII.2(a). And it does not retire the sampling-rule framing of
+road-001 U3a by itself: the scalar cell-average theorem
+(`DyadicFiltration.lean`) and the kill theorems (`DyadicAveragedSampling.lean`,
+both same session) answer which sampling rule survives one-point sampling,
+while this file shows that *existence* needs no sampling at all; whether the
+road records the sampling route as retired is a `.roads.json` decision. The
+bridge theorems `integralBounded = offDiagOp` for continuous symbols (through
 `integralBoundedContinuous`), the restatement of the downstream API on
 `offDiagOp`, and the multiplicativity `offDiagOp (f g) = offDiagOp f ∘ offDiagOp g`
 are the next units. Charter Layer 1 (in-house spectral theory).
@@ -107,10 +117,11 @@ import Mathlib.Util.AssertNoSorry
 /-! # PhysProof.Analysis.UnboundedOperator.OffDiagOperator
 One-line answer: for every bounded measurable symbol `f`, the polarised
 off-diagonal spectral integral `(x, y) ↦ ∫ f dμ_{x,y}` is a bounded
-sesquilinear form with the sharp bound `‖f‖∞ ‖x‖ ‖y‖`, hence (Riesz) there is a
-bounded operator `T_f` with `⟪x, T_f y⟫ = ∫ f dμ_{x,y}` and `‖T_f‖ ≤ ‖f‖∞`; the
-construction is total on bounded measurable symbols and uses no sampling rule
-and no convergence hypothesis.
+sesquilinear form with Reed & Simon's constant, `C ‖x‖ ‖y‖` for any pointwise
+bound `C`, hence (Riesz) there is a bounded operator `T_f` with
+`⟪x, T_f y⟫ = ∫ f dμ_{x,y}` and `‖T_f‖ ≤ C`; the construction is total on bounded
+measurable symbols, at the all-sets PVM grade, and uses no sampling rule and no
+convergence hypothesis.
 ## Main definitions  `offDiagSesq`, `offDiagForm`, `offDiagOp`
 ## Main results      `offDiagIntegral_simpleFunc` — the fibre-sum formula for simple symbols;
 `offDiagIntegral_add_right`, `offDiagIntegral_smul_right`, `offDiagIntegral_add_left`,
@@ -121,10 +132,10 @@ and no convergence hypothesis.
 `offDiagOp_inner` — `⟪x, T_f y⟫ = ∫ f dμ_{x,y}`; `norm_offDiagOp_le` — `‖T_f‖ ≤ C`;
 `offDiagOp_indicator` — `T_{1_S} = E(S)`; `offDiagOp_one` — `T_1 = 1`;
 `offDiagOp_adjoint` — `T_f† = T_{conj f}`; `offDiagOp_isSelfAdjoint` — real symbols.
-## Why this matters  This is the Reed-Simon construction of the bounded Borel
-functional calculus, the layer of charter Layer 1 that `PVMIntegration.integralBounded`
-was meant to provide; that definition binds a refuted sampling-rule axiom, this one
-binds nothing.
+## Why this matters  This is the Reed-Simon construction of the bounded spectral
+integral operator — the bounded Borel calculus minus multiplicativity — the layer of
+charter Layer 1 that `PVMIntegration.integralBounded` was meant to provide; that
+definition binds a refuted sampling-rule axiom, this one binds nothing.
 ## Where it breaks   Nothing here is open, but nothing here is yet consumed: the
 bridge `integralBounded = offDiagOp` on continuous symbols, the restatement of the
 downstream API on `offDiagOp`, and multiplicativity `T_{fg} = T_f T_g` are later units.
@@ -426,9 +437,10 @@ theorem offDiagIntegral_conj_symm (E : ProjectionValuedMeasure H) (f : ℝ → �
 
 /-! ### The bounds -/
 
-/-- **Sharp bound for a bounded measurable symbol.** If `‖f t‖ ≤ C` for all `t` then
-  `‖∫ f dμ_{x,y}‖ ≤ C ‖x‖ ‖y‖`.
-This is Reed & Simon's `|⟨x, f(A) y⟩| ≤ ‖f‖∞ ‖x‖ ‖y‖` with the sharp constant. Each bounded
+/-- **Reed & Simon's bound for a bounded measurable symbol.** If `‖f t‖ ≤ C` for all `t`
+then `‖∫ f dμ_{x,y}‖ ≤ C ‖x‖ ‖y‖`.
+This is Reed & Simon's `|⟨x, f(A) y⟩| ≤ ‖f‖∞ ‖x‖ ‖y‖` with their constant `C` (not the `2C`
+a scaling argument on the quadratic bound would give); optimality is not claimed. Each bounded
 approximant satisfies the simple-symbol bound `norm_offDiagIntegral_simpleFunc_le` with the
 same `C`, and the norm of the limit is at most the limit of the bounds (`le_of_tendsto'`).
 Charter Layer 1 (in-house spectral theory). -/
@@ -510,7 +522,7 @@ theorem indicator_one_measurable {S : Set ℝ} (hS : MeasurableSet S) :
   measurable_const.indicator hS
 
 /-- The constant symbol `1` is bounded. -/
-theorem const_one_bdd : ∃ C, ∀ t : ℝ, ‖(fun _ : ℝ => (1 : ℂ)) t‖ ≤ C :=
+theorem bdd_const_one : ∃ C, ∀ t : ℝ, ‖(fun _ : ℝ => (1 : ℂ)) t‖ ≤ C :=
   ⟨1, fun _ => le_of_eq norm_one⟩
 
 /-- **The off-diagonal form as a sesquilinear map** `H →ₗ⋆[ℂ] H →ₗ[ℂ] ℂ`
@@ -555,9 +567,9 @@ theorem norm_offDiagForm_le (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
 
 /-! ### The operator: Riesz representation -/
 
-/-- **The bounded Borel functional calculus off the diagonal**: for a bounded measurable
+/-- **The bounded spectral integral operator off the diagonal**: for a bounded measurable
 symbol `f`, the unique bounded operator `T_f = offDiagOp E f` with
-  `⟪x, T_f y⟫ = ∫ f dμ_{x,y}`   (`offDiagOp_inner`).
+  `⟪x, T_f y⟫ = ∫ f dμ_{x,y}`   (`offDiagOp_inner`; uniqueness is `eq_offDiagOp_of_inner`).
 Built by Mathlib's Riesz representation `InnerProductSpace.continuousLinearMapOfBilin`,
 whose convention is `⟪B♯ v, w⟫ = B v w`; applying it to the form of the *conjugate*
 symbol and using `offDiagIntegral_conj_symm` yields the characterisation in the textbook
@@ -586,6 +598,18 @@ theorem offDiagOp_inner (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
     @inner ℂ H _ x (offDiagOp E f hf_bdd hf_meas y) = offDiagIntegral E f x y := by
   rw [← inner_conj_symm, offDiagOp_inner_left, offDiagIntegral_conj_symm]
   simp only [Complex.conj_conj]
+
+/-- **Uniqueness:** any bounded operator whose inner products are the off-diagonal
+integrals of `f` is `offDiagOp E f`. Inner-product extensionality in both slots; this is
+what makes the docstring's "the unique bounded operator" a theorem rather than a claim.
+Charter Layer 1. -/
+theorem eq_offDiagOp_of_inner (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf_bdd : ∃ C, ∀ t, ‖f t‖ ≤ C) (hf_meas : Measurable f) (T : H →L[ℂ] H)
+    (hT : ∀ x y, @inner ℂ H _ x (T y) = offDiagIntegral E f x y) :
+    T = offDiagOp E f hf_bdd hf_meas := by
+  ext y
+  refine ext_inner_left ℂ fun x => ?_
+  rw [hT, offDiagOp_inner]
 
 /-- **Operator-norm bound:** `‖T_f‖ ≤ C` for any `C` bounding the symbol.
 `‖T_f y‖² = Re ⟪T_f y, T_f y⟫ ≤ ‖∫ f dμ_{T_f y, y}‖ ≤ C ‖T_f y‖ ‖y‖`, then divide.
@@ -722,7 +746,7 @@ example (E : ProjectionValuedMeasure H) {S : Set ℝ} (hS : MeasurableSet S) :
 
 /-- The constant-`1` operator is the identity, with the packaged hypotheses. -/
 example (E : ProjectionValuedMeasure H) :
-    offDiagOp E (fun _ => (1 : ℂ)) const_one_bdd measurable_const = 1 :=
+    offDiagOp E (fun _ => (1 : ℂ)) bdd_const_one measurable_const = 1 :=
   offDiagOp_one E _ _
 
 end ProjectionValuedMeasure
@@ -736,6 +760,8 @@ axioms. In particular nothing here depends on `weighted_stepFun_L2_convergence` 
 other PhysProof axiom: the construction is total on bounded measurable symbols by
 Mathlib's dominated convergence alone. -/
 
+assert_no_sorry PhysProof.ProjectionValuedMeasure.eq_offDiagOp_of_inner
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.eq_offDiagOp_of_inner
 assert_no_sorry PhysProof.ProjectionValuedMeasure.integral_scalarPVMMeasure_simpleFunc
 assert_no_sorry PhysProof.ProjectionValuedMeasure.offDiagIntegral_simpleFunc
 assert_no_sorry PhysProof.ProjectionValuedMeasure.offDiagIntegral_simpleFunc_add_right
@@ -758,7 +784,7 @@ assert_no_sorry PhysProof.ProjectionValuedMeasure.bdd_conj
 assert_no_sorry PhysProof.ProjectionValuedMeasure.measurable_conj_comp
 assert_no_sorry PhysProof.ProjectionValuedMeasure.indicator_one_bdd
 assert_no_sorry PhysProof.ProjectionValuedMeasure.indicator_one_measurable
-assert_no_sorry PhysProof.ProjectionValuedMeasure.const_one_bdd
+assert_no_sorry PhysProof.ProjectionValuedMeasure.bdd_const_one
 assert_no_sorry PhysProof.ProjectionValuedMeasure.offDiagSesq
 assert_no_sorry PhysProof.ProjectionValuedMeasure.offDiagForm
 assert_no_sorry PhysProof.ProjectionValuedMeasure.offDiagForm_apply
@@ -796,7 +822,7 @@ assert_pure_kernel PhysProof.ProjectionValuedMeasure.bdd_conj
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.measurable_conj_comp
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.indicator_one_bdd
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.indicator_one_measurable
-assert_pure_kernel PhysProof.ProjectionValuedMeasure.const_one_bdd
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.bdd_const_one
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.offDiagSesq
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.offDiagForm
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.offDiagForm_apply

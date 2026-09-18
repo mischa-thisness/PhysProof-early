@@ -1,0 +1,93 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 905: the average reads the mass where it sits. One-point-per-cell rules die at a point mass; the cell average against the state's own spectral measure converges; polarizing four scalar integrals builds the spectral integral operator with no sampling rule at all.">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 484, 16, "Session 905 · the average reads the mass where it sits")
+  (40, 46, 605, 11, "road-001 U3a · three modules, 0 sorry, 133 pure-kernel guards · the spectral integral needs no sampling rule")
+  (728, 22, 110, 10, "PROVED · pure kernel")
+  (30, 72, 165, 10, "1 · one point per cell: killed")
+  (36, 165, 5, 8, "0")
+  (112, 165, 22, 8, "alpha/2^n")
+  (188, 165, 22, 8, "1/2^n")
+  (40, 197, 149, 9, "readings 1,0,1,0,... no limit")
+  (320, 72, 209, 10, "2 · cell average against mu_x: survives")
+  (400, 112, 110, 9, "int |E[g|D_n] - g|^2 dmu → 0")
+  (326, 165, 5, 8, "0")
+  (462, 165, 22, 8, "1/2^n")
+  (320, 197, 173, 9, "Lévy upward + dominated convergence")
+  (600, 72, 242, 10, "3 · no sampling at all: polarize, then Riesz")
+  (626, 90, 18, 8, "x+y")
+  (626, 152, 18, 8, "x-y")
+  (576, 124, 20, 8, "x-iy")
+  (666, 124, 20, 8, "x+iy")
+  (724, 123, 60, 9, "int f dmu_xy")
+  (826, 123, 16, 10, "T_f")
+  (600, 176, 120, 8, "<x, T_f y> = int f dmu_xy")
+  (600, 190, 170, 8, "T_1S = E(S) · |T_f| <= C · T_f* = T_conj f")
+  (36, 220, 825, 10, "one point per cell can be fooled by a point mass; weighing each cell against the state's own measure cannot; polarizing four weighings needs no cells at all")
+  (40, 252, 514, 11, "offDiagOp_inner : <x, T_f y> = int f dmu_xy — Reed–Simon VII.2 with no sampling rule")
+  (580, 252, 287, 9, "3 modules · 2,821 lines · 0 sorry · 133 pure-kernel guards")
+  (40, 270, 330, 9, "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean:596 ↗")
+  (40, 293, 520, 9, "session 905 · 2026-09-15/17 · road-001 U3a · DyadicFiltration · DyadicAveragedSampling · OffDiagOperator")
+-->
+<rect width="900" height="300" fill="#0a0f16"/>
+<text x="40" y="30" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#e8edff">Session 905 · the average reads the mass where it sits</text>
+<text x="40" y="46" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#7f95ab">road-001 U3a · three modules, 0 sorry, 133 pure-kernel guards · the spectral integral needs no sampling rule</text>
+<rect x="720" y="10" width="160" height="18" rx="9" fill="none" stroke="#5ad6a0"/>
+<text x="728" y="22" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#5ad6a0">PROVED · pure kernel</text>
+<line x1="0" y1="56" x2="900" y2="56" stroke="#1c2633"/>
+
+<text x="30" y="72" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#f9676e">1 · one point per cell: killed</text>
+<line x1="40" y1="150" x2="270" y2="150" stroke="#3a4757"/>
+<line x1="40" y1="144" x2="40" y2="156" stroke="#7f95ab"/>
+<line x1="200" y1="144" x2="200" y2="156" stroke="#7f95ab"/>
+<line x1="40" y1="150" x2="40" y2="110" stroke="#f5c26b" stroke-width="3"/>
+<circle cx="40" cy="108" r="3.5" fill="#f5c26b"/>
+<circle cx="120" cy="150" r="3" fill="#f9676e"/>
+<circle cx="80" cy="150" r="2.2" fill="#f9676e" opacity="0.6"/>
+<circle cx="60" cy="150" r="1.8" fill="#f9676e" opacity="0.4"/>
+<text x="36" y="165" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7f95ab">0</text>
+<text x="112" y="165" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#f9676e">α/2ⁿ</text>
+<text x="188" y="165" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7f95ab">1/2ⁿ</text>
+<polyline points="40,176 62,186 84,176 106,186 128,176 150,186 172,176 194,186 216,176 238,186 260,176" fill="none" stroke="#f9676e" stroke-width="1.4"/>
+<text x="40" y="197" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#f9676e">readings 1,0,1,0,… no limit</text>
+
+<text x="320" y="72" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#5ad6a0">2 · cell average against μₓ: survives</text>
+<rect x="330" y="136" width="140" height="14" fill="#5ad6a0" opacity="0.18"/>
+<rect x="330" y="136" width="140" height="14" fill="none" stroke="#5ad6a0" stroke-width="0.8"/>
+<line x1="330" y1="150" x2="560" y2="150" stroke="#3a4757"/>
+<line x1="330" y1="144" x2="330" y2="156" stroke="#7f95ab"/>
+<line x1="470" y1="144" x2="470" y2="156" stroke="#7f95ab"/>
+<line x1="330" y1="150" x2="330" y2="110" stroke="#f5c26b" stroke-width="3"/>
+<circle cx="330" cy="108" r="3.5" fill="#f5c26b"/>
+<path d="M340 118 C 380 120, 420 128, 470 134 S 540 140, 560 141" fill="none" stroke="#5ad6a0" stroke-width="1.6"/>
+<circle r="2.6" fill="#e8edff"><animateMotion dur="3s" repeatCount="indefinite" path="M340 118 C 380 120, 420 128, 470 134 S 540 140, 560 141"/></circle>
+<text x="400" y="112" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#5ad6a0">∫|𝔼[g|𝒟ₙ]−g|² dμ → 0</text>
+<text x="326" y="165" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7f95ab">0</text>
+<text x="462" y="165" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7f95ab">1/2ⁿ</text>
+<text x="320" y="197" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#5ad6a0">Lévy upward + dominated convergence</text>
+
+<text x="600" y="72" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#67aef9">3 · no sampling at all: polarize, then Riesz</text>
+<circle cx="640" cy="124" r="20" fill="none" stroke="#3a4757" stroke-dasharray="2 2"/>
+<circle cx="640" cy="104" r="2.5" fill="#67aef9"/><circle cx="640" cy="144" r="2.5" fill="#67aef9"/><circle cx="620" cy="124" r="2.5" fill="#67aef9"/><circle cx="660" cy="124" r="2.5" fill="#67aef9"/>
+<text x="626" y="90" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7f95ab">x+y</text>
+<text x="626" y="152" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7f95ab">x−y</text>
+<text x="576" y="124" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7f95ab">x−iy</text>
+<text x="666" y="124" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7f95ab">x+iy</text>
+<line x1="690" y1="124" x2="716" y2="124" stroke="#67aef9" stroke-width="1.2"/>
+<polygon points="716,124 710,121 710,127" fill="#67aef9"/>
+<rect x="718" y="112" width="74" height="18" rx="3" fill="none" stroke="#67aef9"/>
+<text x="724" y="123" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#e8edff">∫ f dμ_xy</text>
+<line x1="794" y1="124" x2="816" y2="124" stroke="#5ad6a0" stroke-width="1.2"/>
+<polygon points="816,124 810,121 810,127" fill="#5ad6a0"/>
+<rect x="818" y="111" width="34" height="20" rx="3" fill="#5ad6a0" opacity="0.15"/>
+<rect x="818" y="111" width="34" height="20" rx="3" fill="none" stroke="#5ad6a0"/>
+<text x="826" y="123" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#5ad6a0">T_f</text>
+<text x="600" y="176" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#cfe2f5">⟪x, T_f y⟫ = ∫ f dμ_xy</text>
+<text x="600" y="190" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#cfe2f5">T_1S = E(S) · ‖T_f‖ ≤ C · T_f† = T_conj f</text>
+
+<text x="36" y="220" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#f5c26b">one point per cell can be fooled by a point mass; weighing each cell against the state's own measure cannot; polarizing four weighings needs no cells at all</text>
+<line x1="0" y1="232" x2="900" y2="232" stroke="#1c2633"/>
+<text x="40" y="252" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#e8edff">offDiagOp_inner : ⟪x, T_f y⟫ = ∫ f dμ_xy — Reed–Simon VII.2 with no sampling rule</text>
+<text x="580" y="252" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#7f95ab">3 modules · 2,821 lines · 0 sorry · 133 pure-kernel guards</text>
+<text x="40" y="270" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean" data-lean-line="596">PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean:596 ↗</text>
+<text x="40" y="293" font-family="Helvetica,Arial,sans-serif" font-style="italic" font-size="9" fill="#5c6f84">session 905 · 2026-09-15/17 · road-001 U3a · DyadicFiltration · DyadicAveragedSampling · OffDiagOperator</text>
+</svg>
