@@ -171,8 +171,8 @@ noncomputable def pvmIntegralOp (E : ProjectionValuedMeasure H)
 which takes its convergence as an explicit hypothesis and is therefore
 **pure-kernel**.
 
-`norm_integralBounded_le` (`SpectralTheorem.lean`) is this same bound read at
-`integralBounded`, and so inherits that definition's refuted warrant: the
+`norm_integralBounded_le` (`SpectralTheorem.lean`; deleted s905, road-001 step B) was
+this same bound read at `integralBounded`, and so inherited that definition's refuted warrant: the
 convergence `integralBounded`'s body binds is false for general measurable `f`
 (`stepApprox_convergence_refuted`, s900). The *mathematical content* carries no
 such debt, and this is where it lives — any consumer able to supply `hconv` by
@@ -1903,8 +1903,8 @@ proof and hit the same plumbing gap.
 route was made genuinely axiom-free in s573 (ST-A6) — verified mechanically by
 `PVMIntegrationAxiomAudit.lean` via the new `assert_not_axiom` command. A
 `#print axioms` sweep over the measurable consumers confirms this axiom is
-still load-bearing for `cauchySeq_stepApprox_measurable`, `norm_integralBounded_le`,
-`borelFunctionalCalculus` (deleted s905), and `spectral_theorem` (deleted s797,
+still load-bearing for `cauchySeq_stepApprox_measurable`, `norm_integralBounded_le`
+(deleted s905), `borelFunctionalCalculus` (deleted s905), and `spectral_theorem` (deleted s797,
 prop-2026-08-02-004): the *measurable* functional
 calculus genuinely rests on it, so ST-A7 cannot be closed by a one-shot proof.
 
@@ -2277,7 +2277,7 @@ Stated in hypothesis form on purpose — this theorem never invokes the
 axiom, so the kernel checks the countermodel without a `False`-typed
 declaration entering the environment through the axiom. Consumers of the
 axiom (the measurable-grade chain: `cauchySeq_stepApprox_measurable`,
-`norm_integralBounded_le`, `borelFunctionalCalculus` [deleted s905]) are hereby proved
+`norm_integralBounded_le` [deleted s905], `borelFunctionalCalculus` [deleted s905]) are hereby proved
 to rest on a false premise; re-routing them is the repair the audit
 sanctioned, with this refutation as its mandatory first step. -/
 theorem weighted_stepFun_L2_convergence_refuted
@@ -4371,7 +4371,7 @@ theorem integralBoundedContinuous_re_inner_nonneg
 `‖∫ f dE‖ ≤ C` whenever `C` pointwise bounds the symbol.
 
 **Statement shape.** Continuous sibling of `norm_integralBounded_le`
-(SpectralTheorem.lean), landed here so SpectralTheorem needn't be touched,
+(SpectralTheorem.lean; deleted s905), landed here so SpectralTheorem needn't be touched,
 and stated at operator-norm level — stronger than the measurable sibling's
 applied form, which follows via `le_opNorm`
 (`norm_integralBoundedContinuous_apply_le` below). The explicit bound
@@ -4394,7 +4394,7 @@ theorem norm_integralBoundedContinuous_le (E : ProjectionValuedMeasure H)
 
 /-- Applied form of `norm_integralBoundedContinuous_le`:
 `‖(∫ f dE) x‖ ≤ C * ‖x‖`. Direct mirror of the measurable
-`norm_integralBounded_le` statement shape (SpectralTheorem.lean). -/
+`norm_integralBounded_le` statement shape (SpectralTheorem.lean; deleted s905). -/
 theorem norm_integralBoundedContinuous_apply_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C)
     (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f) (x : H) :
@@ -5627,7 +5627,7 @@ private theorem exists_stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasu
     adds the convergence certificate as a hypothesis. Until then: keep,
     consume nothing new from it, and treat its truth-value as
     representation-relative. Same class: `tendsto_product_tfc_axiom`
-    (SpectralTheorem.lean).
+    (SpectralTheorem.lean; orphaned s902, deleted s905).
 
     **References.**
     * Reed & Simon Vol. I, Thm VIII.4 (domain-density proof).

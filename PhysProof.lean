@@ -679,10 +679,10 @@ assert_axiom_carriers_confined
   -- the check, and it stayed green at 11642 declarations. The gate then fired
   -- STALE on exactly these six, which is the notification working in the
   -- direction it exists for.
-  -- NOTED, not acted on: `tendsto_product_tfc_axiom` (a Mathlib-debt axiom
-  -- registered in PhysProof/Axioms/MathLibDebt.lean) had exactly one consumer,
-  -- the deleted `tendsto_product_tfc`, and is now orphaned. Retiring it means
-  -- touching that registry, which is a separate decision.
+  -- NOTED s902, acted on s905 (road-001 step B): `tendsto_product_tfc_axiom` (a
+  -- Mathlib-debt axiom registered in PhysProof/Axioms/MathLibDebt.lean) had
+  -- exactly one consumer, the s902-deleted `tendsto_product_tfc`, and was
+  -- orphaned; DELETED together with its registry string.
   -- s888 (prop-2026-08-12-009, road-001 U2): the list SHRANK by eight — the
   -- DiagonalRepresents measurable bloc (diagPVM_represents_diagOpMax,
   -- diagGapOperator_represents, the truncation-evaluation lemmas, the domain
@@ -692,14 +692,13 @@ assert_axiom_carriers_confined
   -- successors had superseded every consumer, and the measurable statements
   -- carried this refuted axiom in their types. This is the intended
   -- notification firing in the intended direction.
-  PhysProof.cauchySeq_tfc
-  PhysProof.ib_fun_indep
-  PhysProof.ib_indep
-  PhysProof.inner_tfc_eq
-  PhysProof.integralUnbounded_eq_limUnder
-  PhysProof.norm_integralBounded_le
-  PhysProof.tendsto_product_tfc_axiom
-  PhysProof.tendsto_tfc
+  -- s905 (road-001 step B): the SpectralTheorem tfc chain (tendsto_tfc,
+  -- cauchySeq_tfc, inner_tfc_eq, ib_fun_indep, ib_indep,
+  -- integralUnbounded_eq_limUnder, norm_integralBounded_le) DELETED —
+  -- successors tendsto_pvmUnbOp / cauchySeq_pvmBorelOp_symTrunc /
+  -- pvmBorelOp_congr(') / norm_pvmBorelOp_apply_le_sharp (SpectralMeasure.lean,
+  -- s902) — and the orphaned private tendsto_product_tfc_axiom DELETED with
+  -- its MathLibDebt registry string.
 
 -- ============================================================
 -- Carrier confinement: the Clay-road axiom (session 801)

@@ -1475,7 +1475,11 @@ set, nothing pinned the partition):
   `SpectralMeasure.Represents` — §14e/§14f). Deleted s905, road-001 step A:
   the two predicates, `borelFunctionalCalculus` and `functionalCalculus_polynomial`
   (successors `PVMRepresentsBorel`, `SpectralMeasure.RepresentsBorel`,
-  `pvmUnbFunctionalCalculus`, `functionalCalculus_polynomial_borel`).
+  `pvmUnbFunctionalCalculus`, `functionalCalculus_polynomial_borel`). Deleted
+  s905, road-001 step B: the tfc chain (`cauchySeq_tfc`, `ib_indep`,
+  `integralUnbounded_eq_limUnder`, `norm_integralBounded_le`, `tendsto_tfc`;
+  successors `cauchySeq_pvmBorelOp_symTrunc`, `pvmBorelOp_congr'`,
+  `tendsto_pvmUnbOp`, `norm_pvmBorelOp_apply_le_sharp`).
 * **6** — the Stone's-theorem block (`stones_theorem_forward`,
   `spectralGenerator_extends` / `_restriction`, and their `_unconditional`
   companions). This is the headline-road group, the only one with no

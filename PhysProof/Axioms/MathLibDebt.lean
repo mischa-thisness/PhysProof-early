@@ -1056,7 +1056,10 @@ def mathlibDebtItems : List String :=
     -- ZFC-independence finding). spectralPVM_exists_axiom stays: its
     -- spectralPVM consumer chain is still live (fresh grep s797).
     "spectralPVM_exists_axiom",
-    "tendsto_product_tfc_axiom",
+    -- "tendsto_product_tfc_axiom" — entry REMOVED s905 (road-001 step B): the
+    -- private axiom (SpectralTheorem.lean, session 239) was DELETED. Its only
+    -- consumer, `tendsto_product_tfc`, had been deleted at s902 (successor
+    -- `pvmBorelOp_mul`, SpectralMeasure.lean), leaving the axiom orphaned.
     "integralBounded_indicatorBdd_tendsto_axiom",
       -- Charter Layer 1 (functional analysis). The retirement is SUPERSEDE,
       -- not prove: restate at Borel grade against `BorelPVM` alongside
@@ -1615,7 +1618,7 @@ moral content for continuous `f` lives in
 session 342). The measurable-f variant, when needed, must be stated in the
 averaged form. The downstream chain (`weighted_stepFun_L2_convergence`,
 `cauchySeq_stepApprox_measurable_fixed`, `stepApprox_convergence`,
-`norm_integralBounded_le`, `ib_resolvent_left_inverse`) does not call this
+`norm_integralBounded_le` [deleted s905], `ib_resolvent_left_inverse`) does not call this
 axiom; the s342 docstring named it as morally upstream of the closure plan,
 not as a mechanical dependency.
 

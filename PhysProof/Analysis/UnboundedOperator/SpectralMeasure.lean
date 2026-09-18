@@ -3086,8 +3086,8 @@ theorem pvmBorelOp_commutes_proj (E : ProjectionValuedMeasure H) (g : ℝ → �
 
 /-! ### The sharp constant, on the symbols that matter (road-001 U3a, s902)
 
-`norm_pvmBorelOp_le` gives `2C`, and the carrier it is meant to replace,
-`norm_integralBounded_le`, gives `C`. Those are different theorems, and a replacement
+`norm_pvmBorelOp_le` gives `2C`, and the carrier it was meant to replace,
+`norm_integralBounded_le` (deleted s905), gave `C`. Those are different theorems, and a replacement
 table that lists them as the same is prose with no forcing function behind it.
 
 For *real* symbols the gap closes completely: the operator is self-adjoint, a
@@ -3109,7 +3109,7 @@ whatever bounds `⟪T x, x⟫`, and that is `∫ f dμ_x` by `offDiagIntegral_se
 `C·μ_x(ℝ) = C‖x‖²`.
 
 Why this matters for road-001 rather than being a cosmetic improvement: the carrier this
-replaces, `norm_integralBounded_le`, states `‖(∫ f dE) x‖ ≤ C‖x‖`. A migration that
+replaced, `norm_integralBounded_le` (deleted s905), stated `‖(∫ f dE) x‖ ≤ C‖x‖`. A migration that
 quietly weakened it to `2C‖x‖` would be a migration that breaks a consumer somewhere and
 looks like a Lean problem when it does. On real symbols — which is what
 `stones_theorem_forward_borel`, `spectralGenerator_extends_borel` and the mass-gap chain integrate —
@@ -3147,7 +3147,7 @@ theorem norm_pvmBorelOp_le_of_real (E : ProjectionValuedMeasure H) (f : ℝ → 
 
 
 /-- `‖(∫ f dE) x‖ ≤ C‖x‖` for real `f` — the apply-level form, stated to match
-`norm_integralBounded_le` clause for clause. -/
+`norm_integralBounded_le` (deleted s905) clause for clause. -/
 theorem norm_pvmBorelOp_apply_le_of_real (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
     {C : ℝ} (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C)
     (hreal : ∀ t, (starRingEnd ℂ) (f t) = f t) (x : H) :
@@ -3624,7 +3624,8 @@ theorem norm_pvmBorelOp_apply_le_sharp (E : ProjectionValuedMeasure H) (f : ℝ 
   nlinarith [norm_nonneg (T x), norm_nonneg x, mul_nonneg hC (norm_nonneg x)]
 
 /-- The operator-norm form: `‖∫ f dE‖ ≤ C`, no hypothesis on the symbol beyond bounded
-and measurable. This is `norm_integralBounded_le` exactly, and the reconstruction now
+and measurable. This is `norm_integralBounded_le` (deleted s905, road-001 step B)
+exactly, and the reconstruction now
 meets it clause for clause on every symbol rather than only on real ones. -/
 theorem norm_pvmBorelOp_le_sharp (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
     {C : ℝ} (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C) :

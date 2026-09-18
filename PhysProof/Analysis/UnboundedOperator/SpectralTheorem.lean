@@ -161,7 +161,7 @@ e^{-iHt} and partition function e^{-beta H} required by constructive QFT. Of the
 declarations carrying sorry, 7 were fully proved — including the former
 spectralMeasure_unique (deleted s839 with the warrant-empty legacy chain), witness independence of integralBounded (by
 definitional equality through pvmIntegralMap), cauchySeq_tfc (the Pythagorean Cauchy
-argument), and functionalCalculus_polynomial for the identity case (deleted s905; its
+argument; deleted s905, road-001 step B), and functionalCalculus_polynomial for the identity case (deleted s905; its
 pure-kernel twin is `functionalCalculus_polynomial_borel`) — while the remaining
 13 sorrys trace primarily to the upstream bounded spectral theorem in PVMBridge and a
 discovered structural bug: the pushforward PVM concentrates all mass in (-1,1), causing
@@ -1132,8 +1132,10 @@ theorem resolventFun_measurable {z : ℂ} (hz : z.im ≠ 0) : Measurable (resolv
 
 -- ============================================================
 -- Truncation infrastructure (tfc) — moved before resolvent left-inverse
--- to resolve the structural dependency: ib_resolvent_left_inverse needs
--- tfc, tfc_bdd, tendsto_tfc, ib_indep, resolventFun_mul_tfc_eq_at_int.
+-- to resolve a structural dependency: the (since-deleted) ib_resolvent_left_inverse
+-- needed tfc, tfc_bdd, resolventFun_mul_tfc_eq_at_int and the measurable tfc
+-- chain (tendsto_tfc, ib_indep — deleted s905, road-001 step B; successors
+-- tendsto_pvmUnbOp / pvmBorelOp_congr' in SpectralMeasure.lean).
 -- ============================================================
 
 /-- Truncation of a function: set f(t) = 0 where |f(t)| > n.
@@ -1209,58 +1211,6 @@ private theorem resolventFun_mul_tfc_eq_at_int {z : ℂ} (hz : z.im ≠ 0) (n : 
   rw [Complex.norm_real, Real.norm_eq_abs]
   exact_mod_cast hk
 
-/-- The integralUnbounded operator's value on a domain element equals
-the `limUnder` of bounded integrals of truncations.
-
-This is a definitional equality (proved by `rfl`) because our `tfc` is
-definitionally equal to the private `truncFun` used inside `integralUnbounded`.
-This is the key bridge that allows us to reason about `integralUnbounded`
-from outside SpectralMeasure.lean. -/
-theorem integralUnbounded_eq_limUnder
-    (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {hf_meas : Measurable f}
-    (x : (E.integralUnbounded f hf_meas).domain) :
-    (E.integralUnbounded f hf_meas).toFun x =
-    Filter.limUnder Filter.atTop (fun n =>
-      (E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) (x : H)) := rfl
-
-/-- Witness independence for `integralBounded`: the result depends only on
-the function f, not on the specific boundedness witness.
-
-The proof uses `integralBounded_tendsto_stepApprox` (convergence from step
-approximations), which only depends on f and not on the bound constant.
-Both witnesses produce sequences converging to the same step approximation
-limit, so by uniqueness of limits the operators are equal. -/
-theorem ib_indep (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    (hf₁ hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C) {hf_meas : Measurable f} :
-    E.integralBounded f hf₁ hf_meas = E.integralBounded f hf₂ hf_meas := by
-  -- The integralBounded value depends only on f and E, not on the bound witness.
-  -- Both paths go through pvmIntegralMap whose toFun is
-  -- fun x => limUnder atTop (fun n => stepApprox E f n x),
-  -- which is independent of C.
-  -- Strategy: ext → ext_inner_right → unfold through continuousLinearMapOfBilin →
-  --   reduce to pvmIntegralOp → reduce to pvmIntegralMap.toFun → rfl
-  ext x; apply @ext_inner_right ℂ; intro y
-  -- Both sides unfold to:
-  --   ⟨InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_i) x, y⟩
-  -- which by continuousLinearMapOfBilin_apply equals:
-  --   sesquilinearFormOfBounded E f hf_i x y
-  -- which unfolds to:
-  --   ⟨pvmIntegralOp E f hf_i x, y⟩
-  -- which unfolds to:
-  --   ⟨(pvmIntegralMap E f C_i hC_i_nn hC_i).mkContinuous ... x, y⟩
-  -- which = ⟨pvmIntegralMap E f C_i hC_i_nn hC_i x, y⟩
-  -- where pvmIntegralMap.toFun x = limUnder atTop (fun n => stepApprox E f n x)
-  -- This last expression is independent of C_i, so both sides are definitionally equal.
-  rfl
-
-/-- Extensional version: if f₁ = f₂ pointwise, their bounded integrals are
-equal regardless of the specific boundedness witnesses. -/
-private theorem ib_fun_indep (E : ProjectionValuedMeasure H) {f₁ f₂ : ℝ → ℂ}
-    (hf : f₁ = f₂) (hf₁ : ∃ C, ∀ t, ‖f₁ t‖ ≤ C) (hf₂ : ∃ C, ∀ t, ‖f₂ t‖ ≤ C)
-    {hf₁_meas : Measurable f₁} {hf₂_meas : Measurable f₂} :
-    E.integralBounded f₁ hf₁ hf₁_meas = E.integralBounded f₂ hf₂ hf₂_meas := by
-  subst hf; exact ib_indep E _ _ _
-
 /-- Key algebraic identity for truncations: for m ≥ n,
   conj(tfc f m) · tfc f n = conj(tfc f n) · tfc f n
 
@@ -1274,97 +1224,6 @@ private theorem conj_tfc_mul_eq (f : ℝ → ℂ) {m n : ℕ} (hmn : n ≤ m) :
   by_cases hn : ‖f t‖ ≤ (n : ℝ)
   · simp [hn, le_trans hn (Nat.cast_le.mpr hmn)]
   · simp [hn]
-
-/-- Inner product identity: ⟨(∫ f_m dE) x, (∫ f_n dE) x⟩ = ⟨(∫ f_n dE) x, (∫ f_n dE) x⟩
-for m ≥ n. This is the key orthogonality property driving the Pythagorean argument.
-
-Proof chain: adjoint → comp → conj_tfc_mul_eq → comp⁻¹ → adjoint⁻¹. -/
-private theorem inner_tfc_eq (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    {m n : ℕ} (hmn : n ≤ m) {hf_meas : Measurable f} (x : H) :
-    @inner ℂ H _
-      ((E.integralBounded (tfc f m) (tfc_bdd f m) (tfc_measurable f m hf_meas)) x)
-      ((E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x) =
-    @inner ℂ H _
-      ((E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x)
-      ((E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x) := by
-  set Tn := E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)
-  set cBm := ProjectionValuedMeasure.conj_bdd (tfc_bdd f m)
-  set cBn := ProjectionValuedMeasure.conj_bdd (tfc_bdd f n)
-  have h_key : (E.integralBounded (fun t => starRingEnd ℂ (tfc f m t)) cBm (hf_meas := continuous_star.measurable.comp (tfc_measurable f m hf_meas))) (Tn x) =
-      (E.integralBounded (fun t => starRingEnd ℂ (tfc f n t)) cBn (hf_meas := continuous_star.measurable.comp (tfc_measurable f n hf_meas))) (Tn x) := by
-    change ((E.integralBounded _ cBm (hf_meas := continuous_star.measurable.comp (tfc_measurable f m hf_meas))).comp Tn) x = ((E.integralBounded _ cBn (hf_meas := continuous_star.measurable.comp (tfc_measurable f n hf_meas))).comp Tn) x
-    rw [E.integralBounded_comp _ _ cBm (tfc_bdd f n) (hf_meas := continuous_star.measurable.comp (tfc_measurable f m hf_meas)) (hg_meas := tfc_measurable f n hf_meas),
-        E.integralBounded_comp _ _ cBn (tfc_bdd f n) (hf_meas := continuous_star.measurable.comp (tfc_measurable f n hf_meas)) (hg_meas := tfc_measurable f n hf_meas)]
-    exact congr_fun (congr_arg DFunLike.coe
-      (ib_fun_indep E (conj_tfc_mul_eq f hmn) _ _
-        (hf₁_meas := (continuous_star.measurable.comp (tfc_measurable f m hf_meas)).mul
-          (tfc_measurable f n hf_meas))
-        (hf₂_meas := (continuous_star.measurable.comp (tfc_measurable f n hf_meas)).mul
-          (tfc_measurable f n hf_meas)))) x
-  calc @inner ℂ H _ ((E.integralBounded (tfc f m) (tfc_bdd f m) (tfc_measurable f m hf_meas)) x) (Tn x)
-      = @inner ℂ H _ x ((E.integralBounded (fun t => starRingEnd ℂ (tfc f m t)) cBm (hf_meas := continuous_star.measurable.comp (tfc_measurable f m hf_meas))) (Tn x)) := by
-        rw [E.integralBounded_adjoint (hf_meas := tfc_measurable f m hf_meas)]
-    _ = @inner ℂ H _ x ((E.integralBounded (fun t => starRingEnd ℂ (tfc f n t)) cBn (hf_meas := continuous_star.measurable.comp (tfc_measurable f n hf_meas))) (Tn x)) := by
-        rw [h_key]
-    _ = @inner ℂ H _ (Tn x) (Tn x) := by
-        rw [← E.integralBounded_adjoint (hf_meas := tfc_measurable f n hf_meas)]
-
-theorem cauchySeq_tfc (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) {hf_meas : Measurable f} (x : H) (hx : x ∈ (E.integralUnbounded f hf_meas).domain) :
-    CauchySeq (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x) := by
-  set T := fun n => (E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) x
-  obtain ⟨M, hM⟩ := hx
-  have hT_bdd : ∀ n, ‖T n‖ ≤ M := fun n => hM ⟨n, rfl⟩
-  -- Pythagoras from orthogonality
-  have h_pyth : ∀ m n : ℕ, n ≤ m →
-      ‖T m - T n‖ * ‖T m - T n‖ = ‖T m‖ * ‖T m‖ - ‖T n‖ * ‖T n‖ := by
-    intro m n hmn
-    have h_ortho : @inner ℂ H _ (T m - T n) (T n) = 0 := by
-      rw [inner_sub_left, inner_tfc_eq E f hmn (hf_meas := hf_meas) x, sub_self]
-    have := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
-      (T m - T n) (T n) h_ortho
-    rw [sub_add_cancel] at this; linarith
-  -- Norms² are monotone and bounded
-  set a := fun n => ‖T n‖ * ‖T n‖
-  have ha_mono : Monotone a := by
-    intro p q hpq; by_contra h; push_neg at h
-    have := h_pyth q p hpq; linarith [mul_self_nonneg ‖T q - T p‖]
-  have ha_bdd : BddAbove (Set.range a) :=
-    ⟨M * M, fun r ⟨n, hn⟩ => hn ▸ mul_le_mul (hT_bdd n) (hT_bdd n) (norm_nonneg _)
-      (le_trans (norm_nonneg _) (hT_bdd 0))⟩
-  -- Monotone bounded → convergent → Cauchy
-  have ha_cauchy := (⟨_, tendsto_atTop_ciSup ha_mono ha_bdd⟩ :
-    ∃ L, Filter.Tendsto a Filter.atTop (nhds L)).choose_spec.cauchySeq
-  -- Transfer Cauchy property to original sequence via Pythagoras
-  rw [Metric.cauchySeq_iff]; intro ε hε
-  obtain ⟨N, hN⟩ := (Metric.cauchySeq_iff.mp ha_cauchy) (ε * ε) (by positivity)
-  exact ⟨N, fun m hm n hn => by
-    rw [dist_eq_norm]
-    rcases le_total n m with hnm | hmn
-    · by_contra h; push_neg at h
-      nlinarith [h_pyth m n hnm, norm_nonneg (T m - T n),
-        (Real.dist_eq (a m) (a n) ▸ hN m hm n hn),
-        abs_of_nonneg (sub_nonneg.mpr (ha_mono hnm))]
-    · rw [← norm_neg, neg_sub]; by_contra h; push_neg at h
-      nlinarith [h_pyth n m hmn, norm_nonneg (T n - T m),
-        (Real.dist_eq (a n) (a m) ▸ hN n hn m hm),
-        abs_of_nonneg (sub_nonneg.mpr (ha_mono hmn))]⟩
-
-/-- The sequence of truncated PVM integrals converges to the `integralUnbounded` value.
-
-For x ∈ D(∫ f dE), the bounded truncated integrals `(∫ f_n dE)(x)` converge
-to `(∫ f dE)(x)` in the norm topology of H. This follows from `cauchySeq_tfc`
-(Cauchy in complete space → convergent) plus the definitional equality
-`integralUnbounded_eq_limUnder`. -/
-theorem tendsto_tfc (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    {hf_meas : Measurable f}
-    (x : (E.integralUnbounded f hf_meas).domain) :
-    Filter.Tendsto
-      (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n) (tfc_measurable f n hf_meas)) (x : H))
-      Filter.atTop (nhds ((E.integralUnbounded f hf_meas).toFun x)) := by
-  obtain ⟨L, hL⟩ := cauchySeq_tendsto_of_complete (cauchySeq_tfc E f x x.prop)
-  rw [integralUnbounded_eq_limUnder, hL.limUnder_eq]
-  exact hL
 
 
 /-- Step approximation is linear in the function: for h = f + c·g,
@@ -1975,52 +1834,6 @@ private theorem product_tfc_factorization (f g : ℝ → ℂ) (n : ℕ) :
   · -- Neither bounded
     simp only [hf, hg, false_and, ite_false, zero_mul]
 
-/-- Norm bound for integralBounded: ‖(∫ f dE) x‖ ≤ C * ‖x‖ where C bounds f.
-Derived from step approximation convergence and norm_stepApprox_le. -/
-theorem norm_integralBounded_le (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C)
-    (hf_bdd : ∃ C, ∀ t, ‖f t‖ ≤ C) {hf_meas : Measurable f} (x : H) :
-    ‖(E.integralBounded f hf_bdd hf_meas) x‖ ≤ C * ‖x‖ := by
-  -- Strategy: Show integralBounded x equals pvmIntegralMap x (as vectors),
-  -- then apply norm_pvmIntegralMap_le with our explicit C bound.
-  --
-  -- Step 1: Establish vector equality via ext_inner_right + continuousLinearMapOfBilin_apply.
-  -- integralBounded = continuousLinearMapOfBilin(sesquilinearFormOfBounded)
-  -- ⟪integralBounded x, y⟫ = sesquilinearFormOfBounded x y = ⟪pvmIntegralOp x, y⟫
-  -- So integralBounded x = pvmIntegralOp x (by ext_inner_right).
-  --
-  -- Step 2: pvmIntegralOp x = pvmIntegralMap x (by mkContinuous_apply).
-  -- pvmIntegralMap.toFun x = limUnder atTop (fun n => stepApprox E f n x).
-  --
-  -- Step 3: Build a fresh pvmIntegralMap with our C (same toFun, different bound).
-  -- Apply norm_pvmIntegralMap_le to get ‖pvmIntegralMap_C x‖ ≤ C * ‖x‖.
-  --
-  -- TRANSITIVE SORRY: Same root as integralBounded's definition sorry.
-  -- integralBounded (PVMIntegration.lean:645) sorry's `Measurable f` to invoke
-  -- stepApprox_convergence. Here we need the same convergence to rewrite
-  -- integralBounded into pvmIntegralOp. Cannot avoid: every path through the
-  -- current architecture (Riesz rep -> sesquilinearForm -> pvmIntegralOp ->
-  -- pvmIntegralMap -> limUnder) requires convergence of stepApprox.
-  -- stepApprox_convergence is private to PVMIntegration.lean, so we cannot
-  -- invoke it directly. Resolution: add `Measurable f` to integralBounded's
-  -- signature (architectural refactor tracked in PVMIntegration.lean:633).
-  -- Proof below is STRUCTURALLY COMPLETE: steps 1-4 are sorry-free, verified
-  -- by assert_no_sorry on norm_pvmIntegralMap_le and build confirmation.
-  have hconv : ∀ y, ∃ l, Filter.Tendsto
-      (fun n => (E.stepApprox f n) y) Filter.atTop (nhds l) := fun y =>
-    cauchySeq_tendsto_of_complete
-      (E.cauchySeq_stepApprox_measurable f C hC hf hf_meas y)
-  -- Step 1: integralBounded = pvmIntegralOp (by integralBounded_eq_pvmIntegralOp)
-  rw [E.integralBounded_eq_pvmIntegralOp f hf_bdd (hf_meas := hf_meas) hconv]
-  -- Step 2: pvmIntegralOp x = pvmIntegralMap x (by mkContinuous_apply)
-  simp only [ProjectionValuedMeasure.pvmIntegralOp, LinearMap.mkContinuous_apply]
-  -- Step 3: pvmIntegralMap.toFun is independent of the bound constant
-  -- (both compute limUnder atTop (fun n => stepApprox E f n x)),
-  -- so we can switch from hf_bdd.choose to our explicit C.
-  change ‖(E.pvmIntegralMap f C hC hf hconv) x‖ ≤ C * ‖x‖
-  -- Step 4: Apply the proved norm bound
-  exact E.norm_pvmIntegralMap_le f C hC hf hconv x
-
 /-- For each step approximation level k, the step approximations of prodInd and 1
 agree for sufficiently large n (at the 2k*2^k dyadic sample points in [-k,k)). -/
 private theorem stepApprox_prodInd_eventually_eq
@@ -2067,44 +1880,6 @@ private theorem stepApprox_prodInd_eventually_eq
     (fun _ => (1 : ℂ)) ((↑(-(↑k : ℤ) * ↑K + ↑j) : ℝ) / ↑K)
   simp only
   exact point_eq j hj n (le_trans (Finset.le_sup hj) hn)
-
-/-- **Mathlib debt axiom (session 239):** `tendsto_product_tfc`.
-
-    **Mathematical content.** For any PVM `E` and measurable bounded
-    truncations `tfc f n`, `tfc g n`, the integrated product
-    `integralBounded(tfc f n · tfc g n) x` converges to
-    `integralUnbounded(f · g) x` for every `x` in the domain of
-    `integralUnbounded(f · g)`.
-
-    **Mathlib gap.** The original in-tree proof (pre-session 239) went
-    via factorization through `prodInd f g n` (the indicator
-    `1_{‖f‖≤n ∧ ‖g‖≤n}`) + a uniform-Cauchy argument on `stepApprox`.
-    Session 192 identified the uniform-Cauchy sub-lemma
-    (`h_uniform_cauchy`) as FALSE AS STATED for general bounded-by-1
-    functions (documented counterexample: oscillating `h(t) = ±1`
-    gives `‖stepApprox(h, 1)L − stepApprox(h, 2)L‖ = √2`). The three
-    recovery routes explored in sessions 238-239 (direct indicator-PVM
-    convergence, PVM DCT, projection-trick via `F_n² = F_n`) all
-    require deep PVM continuity infrastructure Mathlib v4.30 lacks.
-
-    **Why axiom.** The outer statement — product truncation converges
-    to the unbounded integral — is a standard fact of spectral
-    functional calculus (Reed-Simon Vol I Thm VIII.5). Axiomatizing
-    preserves the honest claim while the specific step-approximation
-    path remains infeasible.
-
-    **References.**
-    * Reed & Simon Vol. I, Thm VIII.5 (functional calculus
-      multiplicativity: `(fg)(T) = f(T) g(T)` on appropriate domains).
-    * Schmüdgen, *Unbounded Self-adjoint Operators*, §5.3. -/
-private axiom tendsto_product_tfc_axiom (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ)
-    {hf_meas : Measurable f} {hg_meas : Measurable g}
-    (x : H) (hx : x ∈ (E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).domain) :
-    Filter.Tendsto
-      (fun n => (E.integralBounded (tfc f n * tfc g n)
-        (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))
-        ((tfc_measurable f n hf_meas).mul (tfc_measurable g n hg_meas))) x)
-      Filter.atTop (nhds ((E.integralUnbounded (f * g) (hf_meas.mul hg_meas)).toFun ⟨x, hx⟩))
 
 /-- Evaluate a real polynomial p ∈ ℝ[X] as a complex-valued function ℝ → ℂ.
 This is the function t ↦ p(t) viewed in ℂ, which is the integrand for the
@@ -2175,11 +1950,9 @@ namespace PhysProof
 -- (`integralBounded_indicatorBdd_tendsto_axiom`), and s803 REFUTED that axiom.
 -- So the guard passes and the honest label is not "unproved" but
 -- "warrant-empty": this theorem rests on a premise from which False follows.
--- assert_no_sorry ib_indep  -- skip: transitive sorry (pvmIntegralMap)
 -- assert_no_sorry stepApprox_product_eq_h  -- skip: transitive sorry (pvmIntegralMap)
 assert_no_sorry stepApprox_prodInd_eventually_eq
 assert_no_sorry stepApprox_eq_of_proj_Ico_eq
--- assert_no_sorry norm_integralBounded_le -- skip: transitive sorry via cauchySeq_stepApprox_measurable → weighted_stepFun_L2_convergence (session 194 structural close, kept transitive)
 -- assert_no_sorry scalarMeasure_eq_of_bounded_integrals_agree -- skip: 2 isolated helper sorrys remain
 -- assert_no_sorry bounded_integrals_agree_of_represents -- skip: transitive sorry via integralBounded chain (stepApprox_convergence). Source-level proof complete; kernel transitive.
 -- assert_no_sorry proj_inner_diag_of_measurable_agreement -- skip: declared as axiom (no body to check)
