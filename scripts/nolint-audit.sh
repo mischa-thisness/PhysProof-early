@@ -19,7 +19,10 @@ REGISTRY=".nolint-registry"
 
 # Scan all @[nolint] attributes
 scan_nolints() {
-    grep -rn '@\[nolint' PhysProof/ --include="*.lean" | grep -v "Linter.lean" | sort
+    # Anchor at line start: a real attribute opens its line; a prose mention of
+    # `@[nolint …]` inside a docstring does not (s905: ScalarField.lean:1193, a
+    # docstring recording a REMOVED suppression, was reported as a NEW one).
+    grep -rnE '^[[:space:]]*@\[[^]]*nolint' PhysProof/ --include="*.lean" | grep -v "Linter.lean" | sort
 }
 
 # Parse into structured format: file:line linter_name declaration_name
