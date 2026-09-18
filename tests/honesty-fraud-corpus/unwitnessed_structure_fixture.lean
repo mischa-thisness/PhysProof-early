@@ -88,3 +88,38 @@ theorem consumer_one (c : ConsumerGadget) : True := trivial
 theorem consumer_two (c : ConsumerGadget) : True := trivial
 
 theorem consumer_three (c : ConsumerGadget) : True := trivial
+
+-- s904: Prop-valued structures. A theorem whose conclusion IS the structure
+-- is its idiomatic producer and must count (PropGadget); a Prop-valued
+-- structure with only consumers must still be a finding
+-- (PropUnwitnessedGadget). The theorem-typed *consumers* of Type-valued
+-- gadgets above (`theorem witnessed_one (w : WitnessedGadget) : …`) must
+-- keep NOT counting — the theorem/lemma kinds are consulted only when the
+-- structure header reads `: Prop`.
+structure PropGadget (n : ℕ) : Prop where
+  pos : 0 < n
+
+theorem propGadget_one : PropGadget 1 := ⟨Nat.one_pos⟩
+
+theorem prop_one (h : PropGadget 2) : True := trivial
+theorem prop_two {h : PropGadget 3} : True := trivial
+theorem prop_three (n : ℕ) (h : PropGadget n) : True := trivial
+
+structure PropUnwitnessedGadget (n : ℕ) : Prop where
+  pos : 0 < n
+
+theorem propun_one (h : PropUnwitnessedGadget 2) : True := trivial
+theorem propun_two {h : PropUnwitnessedGadget 3} : True := trivial
+theorem propun_three (n : ℕ) (h : PropUnwitnessedGadget n) : True := trivial
+
+-- A Type-valued structure whose only "producer" is a theorem
+-- (`Nonempty …`) must remain a finding: theorem/lemma count only when the
+-- header reads `: Prop`. Pins the other side of the s904 rule.
+structure NonemptyOnlyGadget where
+  k : ℕ
+
+theorem nonemptyOnly_witness : Nonempty NonemptyOnlyGadget := ⟨⟨1⟩⟩
+
+theorem nonemptyonly_one (g : NonemptyOnlyGadget) : True := trivial
+theorem nonemptyonly_two {g : NonemptyOnlyGadget} : True := trivial
+theorem nonemptyonly_three (n : ℕ) (g : NonemptyOnlyGadget) : True := trivial

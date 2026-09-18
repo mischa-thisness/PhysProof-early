@@ -18,7 +18,13 @@ What it measures, per `structure`/`class` declared under PhysProof/:
 * witnesses — `def`/`instance`/`abbrev` declarations whose type
   ascription's FINAL arrow-segment mentions S: term-level producers of
   S values. `example : S` counts separately (anonymous-witness-only is
-  the s826 wall class — inhabitation shown, unnameable).
+  the s826 wall class — inhabitation shown, unnameable). For a
+  Prop-valued structure (`structure S … : Prop where`) the idiomatic
+  producer is a `theorem`/`lemma`, so those count too (s904: the
+  `IsCausalSymmetry` row was a detector blind spot — three named theorem
+  producers, zero `def`s — and the census fleet's first instinct was to
+  add a `def` wrapping a proof so the regex would see it; the instrument
+  is repaired instead).
 
 A FINDING is binder_sites ≥ threshold (default 3) with zero witnesses.
 
@@ -72,6 +78,13 @@ WITNESS_KIND_RE = re.compile(
     r"^[ \t]*(?:@\[[^\]]*\][ \t\n]*)*(?:private\s+|protected\s+)?"
     r"(?:noncomputable\s+)?"
     r"(def|instance|abbrev|example)\b([^\n]*)",
+    re.MULTILINE)
+# Prop-valued structures: a proof IS the witness, and proofs are stated as
+# theorems. Only consulted for structures whose declaration reads `: Prop`.
+PROP_WITNESS_KIND_RE = re.compile(
+    r"^[ \t]*(?:@\[[^\]]*\][ \t\n]*)*(?:private\s+|protected\s+)?"
+    r"(?:noncomputable\s+)?"
+    r"(def|instance|abbrev|example|theorem|lemma)\b([^\n]*)",
     re.MULTILINE)
 
 
@@ -144,9 +157,18 @@ def find_structures(raw, stripped):
             lo = max(0, ln - 5)
             context = "\n".join(raw_lines[lo:ln])
             suppressed = "unwitnessed-by-design" in context
+            # Prop-valued? The header runs from the keyword to `where` /
+            # `:=` / a blank line; a top-level `: Prop` there marks it.
+            head = text[m.start(1):m.start(1) + 400]
+            stop = len(head)
+            for tok in ("\nwhere", " where", ":=", "\n\n"):
+                k = head.find(tok)
+                if k != -1:
+                    stop = min(stop, k)
+            is_prop = re.search(r":\s*Prop\b", head[:stop]) is not None
             structures.setdefault(name, []).append(
                 {"file": path, "line": ln, "kind": kind,
-                 "suppressed": suppressed})
+                 "suppressed": suppressed, "prop": is_prop})
     return structures
 
 
@@ -210,6 +232,8 @@ def census(structures, stripped):
         binder_files = set()
         witnesses = []
         example_witnesses = 0
+        is_prop = any(d.get("prop") for d in decls)
+        kind_re = PROP_WITNESS_KIND_RE if is_prop else WITNESS_KIND_RE
         for path, text in stripped.items():
             if not name_re.search(text):
                 continue
@@ -218,8 +242,9 @@ def census(structures, stripped):
                 binder_sites += hits
                 binder_files.add(path)
             # Witness pass: def/instance/abbrev/example whose ascription's
-            # final arrow-segment mentions the name.
-            for m in WITNESS_KIND_RE.finditer(text):
+            # final arrow-segment mentions the name — plus theorem/lemma
+            # when the structure is Prop-valued (a proof is the witness).
+            for m in kind_re.finditer(text):
                 kind = m.group(1)
                 # Take the declaration head + a lookahead window; the
                 # ascription runs from the first top-level ':' to ':=' /
@@ -246,6 +271,7 @@ def census(structures, stripped):
             "name": name,
             "decls": decls,
             "kind": decls[0]["kind"],
+            "prop": is_prop,
             "ambiguous_name": len(decls) > 1,
             "suppressed": any(d["suppressed"] for d in decls),
             "binder_sites": binder_sites,
@@ -366,6 +392,30 @@ def self_test():
         check(by["ConsumerGadget"]["witness_count"] == 0,
               "ConsumerGadget: a consumer def (S → Nat) must NOT count "
               "as a witness")
+    # s904: Prop-valued structures — a theorem producer counts, and ONLY
+    # for Prop-valued structures (the theorem-typed consumer of a Type-valued
+    # structure in the fixture must still not count).
+    check("PropGadget" in by, "PropGadget not found")
+    if "PropGadget" in by:
+        r = by["PropGadget"]
+        check(r["prop"], "PropGadget: `: Prop` header not detected")
+        check(r["witness_count"] >= 1,
+              "PropGadget: theorem producer of a Prop-valued structure missed")
+    check("PropUnwitnessedGadget" in by, "PropUnwitnessedGadget not found")
+    if "PropUnwitnessedGadget" in by:
+        r = by["PropUnwitnessedGadget"]
+        check(r["prop"] and r["binder_sites"] >= 3 and r["witness_count"] == 0,
+              "PropUnwitnessedGadget: a Prop-valued structure with only "
+              f"consumers must stay a finding, got {r['witness_count']} witnesses")
+    if "WitnessedGadget" in by:
+        check(by["WitnessedGadget"]["prop"] is False,
+              "WitnessedGadget wrongly classified Prop-valued")
+    check("NonemptyOnlyGadget" in by, "NonemptyOnlyGadget not found")
+    if "NonemptyOnlyGadget" in by:
+        r = by["NonemptyOnlyGadget"]
+        check((not r["prop"]) and r["witness_count"] == 0,
+              "NonemptyOnlyGadget: a theorem must NOT witness a Type-valued "
+              f"structure, got {r['witness_count']} witnesses")
     if failures:
         for f in failures:
             print(f"  SELF-TEST FAIL: {f}", file=sys.stderr)
