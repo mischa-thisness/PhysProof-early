@@ -1,0 +1,25 @@
+-- PROBE: axiom closure of the target and the audit theorems; conclusion closedness.
+import PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit
+open PhysProof.Constructive
+
+#check @uv_stability
+#print axioms uv_stability
+#check @RenormalizationGroupStatementAudit.uv_stability_conclusion_is_gameable
+#print axioms RenormalizationGroupStatementAudit.uv_stability_conclusion_is_gameable
+#check @RenormalizationGroupStatementAudit.no_couplingRecursion_of_halving
+#print axioms RenormalizationGroupStatementAudit.no_couplingRecursion_of_halving
+#check @RenormalizationGroupStatementAudit.rate_bounded_conclusion_still_gameable
+#print axioms RenormalizationGroupStatementAudit.rate_bounded_conclusion_still_gameable
+#print axioms RenormalizationGroupStatementAudit.oneLoop_flow_admits_couplingRecursion
+
+-- The conclusion is a CLOSED statement: the audit theorem (no binders) discharges
+-- uv_stability's exact goal with N, _hN, _bsp all unused.
+example (N : ℕ) (_hN : 2 ≤ N)
+    (_bsp : BalabanStructuralPackage 4 N) :
+    ∃ (g₀ : ℝ), 0 < g₀ ∧
+      ∀ (g : ℝ), 0 < g → g < g₀ →
+        ∃ (rg_steps : ℕ → RGStep 4),
+          (rg_steps 0).coupling_in = g ∧
+          (∀ k, (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) ∧
+          ∀ k, (rg_steps k).coupling_out < (rg_steps k).coupling_in :=
+  RenormalizationGroupStatementAudit.uv_stability_conclusion_is_gameable

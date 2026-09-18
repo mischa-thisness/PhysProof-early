@@ -1,0 +1,21 @@
+-- Probe 2 (s904 re-derivation): neighbour Wightman_to_OS stub status, and whether the
+-- named honest referent (a WightmanTheory -> OSTheory Wick-rotation map) exists today.
+import PhysProof.Physics.QFT.Axioms.Reconstruction
+import PhysProof.Physics.QFT.Constructive.WickRotation
+
+open PhysProof
+
+-- neighbour: body should be the trivialOSTheory witness, sorry-free
+#print Wightman_to_OS
+#print axioms Wightman_to_OS
+
+-- named referent: any WightmanTheory -> OSTheory map in the tree?
+#check @osFromWightman
+
+-- what WickRotation.lean holds today around the target
+#check @WickTwoPointCompatible.placeholder
+#print axioms wick_rotation_wightman_to_schwinger
+#print axioms massGap_equivalence
+#check @schwingerTwoPointB_decay
+#print axioms schwingerTwoPointB_decay
+#print axioms schwinger_two_point_decay

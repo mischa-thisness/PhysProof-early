@@ -1,0 +1,27 @@
+-- PROBE (s904 re-derivation): axiom closure of the target and the named referents.
+import PhysProof.Physics.QFT.Constructive.LatticeLimit
+import PhysProof.Physics.QFT.Constructive.TransferMatrix
+import PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit
+
+open PhysProof PhysProof.Constructive
+
+#print axioms latticeGapSurvivesContinuumLimit_unconditional
+#print axioms latticeGapSurvivesContinuumLimit
+
+-- The 2-D export the s797 correction said had landed: defined, not existential.
+#check @transferEv0
+#check @transferEv1
+#print transferEv0
+#print transferEv1
+#check @latticeGapSurvives_2D_SUN_export
+#print axioms latticeGapSurvives_2D_SUN_export
+
+-- The Mathlib-debt axiom the 4-D route still hangs on.
+#print transferMatrix_spectral_square_root_exists
+#print axioms transferMatrix_positive_unconditional
+
+-- The s855 statement audit: rung 1 equivalence to `∃ x : ℝ, 0 < x`.
+#check @LatticeLimitStatementAudit.targetConclusion_iff_exists_pos
+#print axioms LatticeLimitStatementAudit.targetConclusion_iff_exists_pos
+#print axioms LatticeLimitStatementAudit.definedPair_can_fail
+#print axioms LatticeLimitStatementAudit.definedPair_can_hold

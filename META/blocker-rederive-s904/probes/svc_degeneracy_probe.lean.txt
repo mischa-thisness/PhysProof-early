@@ -1,0 +1,61 @@
+-- RE-DERIVATION PROBE (s904) — evidence, NOT a proof; never land.
+-- Sub-claims: (a) typeCheck is still the constant .outOfFuel stub;
+-- (b) the exact conclusion of self_verification_chain, WITH its three link
+--     binders present, closes by a constant-output BF program (stub route);
+-- (c) it also closes by the echo program (∃inp slack route), stub-independent.
+import PhysProof.Foundations.Metatheory.Soundness
+open PhysProof PhysProof.Metatheory
+
+-- (a) stub
+example (e : VEnv) (d : VConstant) (f : Nat) : typeCheck e d f = .outOfFuel := rfl
+example (e : VEnv) (d : VConstant) (f : Nat) : verdictByte (typeCheck e d f) = 2 := rfl
+
+-- constant-output program `++.` emits byte 2 on empty input
+def bfConst2 : List BFInstruction := [.increment, .increment, .output]
+example : bfRunOnInput bfConst2 [] 10 = some [2] := rfl
+
+-- (b) stub route: exact statement of self_verification_chain, binders retained
+example
+    (h_sound : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      typeCheck env decl fuel = .accepted →
+      ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
+    (h_bf : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      ∃ (prog : List BFInstruction) (inp : List UInt8)
+        (bfFuel : Nat) (output : List UInt8),
+        bfRunOnInput prog inp bfFuel = some output)
+    (h_itfrombit : ∀ (spec : FiniteSpectrum) (fuel : Nat)
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+      bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+        some [if hasGap spec then 1 else 0]) :
+    ∃ prog : List BFInstruction,
+      ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        ∃ (inp : List UInt8) (bfFuel : Nat),
+          bfRunOnInput prog inp bfFuel =
+            some [verdictByte (typeCheck env decl fuel)] :=
+  ⟨bfConst2, fun _ _ _ => ⟨[], 10, rfl⟩⟩
+
+-- (c) echo route: same statement, witness independent of the stub value
+example
+    (h_sound : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      typeCheck env decl fuel = .accepted →
+      ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
+    (h_bf : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      ∃ (prog : List BFInstruction) (inp : List UInt8)
+        (bfFuel : Nat) (output : List UInt8),
+        bfRunOnInput prog inp bfFuel = some output)
+    (h_itfrombit : ∀ (spec : FiniteSpectrum) (fuel : Nat)
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+      bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+        some [if hasGap spec then 1 else 0]) :
+    ∃ prog : List BFInstruction,
+      ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        ∃ (inp : List UInt8) (bfFuel : Nat),
+          bfRunOnInput prog inp bfFuel =
+            some [verdictByte (typeCheck env decl fuel)] :=
+  ⟨bfEcho, fun env decl fuel =>
+    ⟨[verdictByte (typeCheck env decl fuel)], 10, bf_echo_reproduces_byte _⟩⟩
+
+-- named referents of the "honest route"
+#check @godelEncode
+#check @brainfuck_simulates_register_machine_from_zero
+#check @no_injective_venv_byte_encoder

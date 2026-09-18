@@ -1,0 +1,15 @@
+-- PROBE (s904 re-derivation): are the general-G eigenvalue "defs" in
+-- Targets/MassGapFromLattice.lean a genuine DEFINED 4-D pair (which would
+-- falsify the record's "none exists"), or are they axiom/sorry-backed?
+import PhysProof.Targets.MassGapFromLattice
+
+open PhysProof
+
+#check @PhysProof.transferMatrix_largestEigenvalue
+#check @PhysProof.transferMatrix_secondEigenvalue
+#print PhysProof.transferMatrix_largestEigenvalue
+#print PhysProof.transferMatrix_secondEigenvalue
+#print PhysProof.transferMatrix_eigenvalues
+#print axioms PhysProof.transferMatrix_largestEigenvalue
+#print axioms PhysProof.transferMatrix_secondEigenvalue
+#print axioms PhysProof.transferMatrix_eigenvalues

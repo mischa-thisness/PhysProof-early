@@ -1,0 +1,20 @@
+-- PROBE (s904 re-derivation, NOT a proof): the s573 finding — pinning the
+-- existential to the LatticeMassGap formula with EXISTENTIAL eigenvalue
+-- functions is still gameable by ev0 a := exp(-a), ev1 a := exp(-2a).
+import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+open PhysProof PhysProof.Constructive
+
+#print LatticeMassGap
+
+example : ∃ (gapBound : ℝ), 0 < gapBound ∧
+    ∃ (ev₀ ev₁ : ℝ → ℝ), ∀ (a : ℝ), 0 < a →
+      (0 < ev₁ a) ∧ (ev₁ a < ev₀ a) ∧ gapBound ≤ LatticeMassGap (ev₀ a) (ev₁ a) a := by
+  refine ⟨1, one_pos, fun a => Real.exp (-a), fun a => Real.exp (-2*a), fun a ha => ?_⟩
+  refine ⟨Real.exp_pos _, Real.exp_lt_exp.mpr (by linarith), ?_⟩
+  have h1 : Real.exp (-2*a) / Real.exp (-a) = Real.exp (-a) := by
+    rw [← Real.exp_sub]; congr 1; ring
+  simp only [LatticeMassGap, h1, Real.log_exp]
+  rw [neg_neg, div_self ha.ne']

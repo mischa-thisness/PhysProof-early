@@ -1,0 +1,15 @@
+-- Probe 2: axiom closure of the target, the state of the layer it quantifies over
+import PhysProof.Physics.QFT.Axioms.CausalMixin
+open PhysProof.LCQFT
+
+#print axioms haagKastler_is_lcqft_on_minkowski_unconditional
+#print axioms haagKastler_is_lcqft_on_minkowski
+#print axioms haagKastler_is_lcqft_on_minkowski_causal
+#print GlobHypSpacetime
+#print IsGloballyHyperbolicP
+#print HasCauchySurfaceP
+#print IsGloballyHyperbolicP.placeholder
+#print HasCauchySurfaceP.placeholder
+#print CausalOrderOn
+#check @haagKastler_is_lcqft_on_minkowski_causal
+#check @LocCovQFTTheory.einsteinCausality

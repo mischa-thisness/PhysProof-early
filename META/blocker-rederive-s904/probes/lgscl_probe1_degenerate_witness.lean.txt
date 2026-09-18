@@ -1,0 +1,24 @@
+-- PROBE (s904 re-derivation, NOT a proof; never commit): does the exact live
+-- conclusion of latticeGapSurvivesContinuumLimit_unconditional still admit the
+-- constant witness gapBound := 1, latticeGap := fun _ => 1 ?
+import PhysProof.Physics.QFT.Constructive.LatticeLimit
+
+open PhysProof
+
+-- Exact live binders + conclusion (LatticeLimit.lean:198-203), closed by the refused escape.
+example (_G : Type*) [Group _G] [TopologicalSpace _G] [CompactSpace _G] :
+    ∃ (gapBound : ℝ), 0 < gapBound ∧
+      ∃ (latticeGap : ℝ → ℝ),
+        (∀ (a : ℝ), 0 < a → gapBound ≤ latticeGap a) ∧
+        (∀ (a : ℝ), 0 < a → 0 < latticeGap a) :=
+  ⟨1, one_pos, fun _ => 1, fun _ _ => le_refl 1, fun _ _ => one_pos⟩
+
+-- Same, checked against the declared type by name (defeq to the theorem's type).
+example (_G : Type*) [Group _G] [TopologicalSpace _G] [CompactSpace _G] :
+    ∃ (gapBound : ℝ), 0 < gapBound ∧
+      ∃ (latticeGap : ℝ → ℝ),
+        (∀ (a : ℝ), 0 < a → gapBound ≤ latticeGap a) ∧
+        (∀ (a : ℝ), 0 < a → 0 < latticeGap a) :=
+  latticeGapSurvivesContinuumLimit_unconditional _G
+
+#check @latticeGapSurvivesContinuumLimit_unconditional

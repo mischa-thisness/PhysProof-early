@@ -1,0 +1,11 @@
+-- PROBE (s904): axiom closure of the Targets/MassGapFromLattice 4-D transfer-matrix chain.
+import PhysProof.Targets.MassGapFromLattice
+open PhysProof
+#print axioms PhysProof.transferMatrix
+#print axioms PhysProof.transferMatrix_memLp
+#print axioms PhysProof.TimesliceHilbert
+#print axioms PhysProof.latticeMassGap
+#check @PhysProof.lattice_massGap_uniform
+#print axioms PhysProof.lattice_massGap_uniform
+#print axioms PhysProof.lattice_massGap_pos
+#print axioms PhysProof.lattice_to_wightman_unconditional_strong

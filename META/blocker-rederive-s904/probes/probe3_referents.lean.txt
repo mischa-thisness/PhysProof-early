@@ -1,0 +1,19 @@
+-- Probe 3: do the named referents exist? does A.algebra M carry a Mul?
+import PhysProof.Physics.QFT.Axioms.CausalMixin
+open PhysProof.LCQFT
+open PhysProof
+
+-- the recovery bridge named by the record (expected: unknown identifier)
+#check @lcqft_to_hkTheory_recovery
+#check @PhysProof.lcqft_to_hkTheory_recovery
+#check @PhysProof.LCQFT.lcqft_to_hkTheory_recovery
+
+-- A.algebra M carries no multiplication (expected: failed to synthesize Mul)
+example (A : LocCovQFTTheory) (M : GlobHypSpacetime) (a b : A.algebra M) : A.algebra M := a * b
+
+-- the causal layer: does a live GlobHypSpacetime carry a causal order?
+#check (inferInstance : CausalOrderOn minkowskiGlobHyp)
+#check @HasCausalOrder
+#check @SpacelikeSeparatedRegions
+-- an ARBITRARY GlobHypSpacetime (the target's binder) does NOT carry one
+example (M : GlobHypSpacetime) : CausalOrderOn M := inferInstance

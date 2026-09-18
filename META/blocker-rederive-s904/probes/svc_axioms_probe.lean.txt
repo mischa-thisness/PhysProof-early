@@ -1,0 +1,17 @@
+-- RE-DERIVATION PROBE (s904) — axiom closures of the target and its named deps.
+import PhysProof.Foundations.Metatheory.Soundness
+open PhysProof PhysProof.Metatheory
+
+#print axioms self_verification_chain
+#print axioms verdictByte
+#print verdictByte
+#print axioms typeCheck
+#print typeCheck
+#print axioms self_verification_chain_conclusion_degenerate
+#print axioms bf_echo_reproduces_byte
+#print axioms typeCheck_rm_simulable
+#print axioms verified_typeCheck_bf_simulable
+#print axioms no_injective_venv_byte_encoder
+#print axioms brainfuck_simulates_register_machine_from_zero
+#print axioms godelEncode
+#check @self_verification_chain

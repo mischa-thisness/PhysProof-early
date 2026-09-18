@@ -1,0 +1,32 @@
+-- PROBE (s904 re-derivation, NOT a proof to land): over the DEFINED 4-D pair
+-- in Targets/MassGapFromLattice.lean, the rung-3 uniform-gap statement
+--   ∃ Δ₀ > 0, ∀ a > 0, latticeMassGap β a trace n htrace ≥ Δ₀
+-- is FALSE for every fixed (β, trace, n): the eigenvalues do not depend on a,
+-- so latticeMassGap = C / a → 0 as a → ∞.
+import PhysProof.Targets.MassGapFromLattice
+open PhysProof
+
+example {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
+    [SecondCountableTopology G]
+    (N : ℕ) (β : ℝ) (trace : G → ℝ) (n : ℕ) (htrace : Continuous trace) :
+    ¬ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ a : ℝ, 0 < a →
+      latticeMassGap (G := G) (N := N) β a trace n htrace ≥ Δ₀ := by
+  rintro ⟨Δ₀, hΔ₀, hall⟩
+  -- the a-independent constant
+  set C : ℝ := -Real.log (transferMatrix_secondEigenvalue (G := G) (N := N) β trace n htrace /
+                           transferMatrix_largestEigenvalue (G := G) (N := N) β trace n htrace) with hC
+  have hgap : ∀ a : ℝ, 0 < a → latticeMassGap (G := G) (N := N) β a trace n htrace = C / a := by
+    intro a _; simp only [latticeMassGap, hC]; ring
+  -- choose a large enough that C / a < Δ₀
+  have ha : 0 < (|C| + 1) / Δ₀ := by positivity
+  have h := hall _ ha
+  rw [hgap _ ha] at h
+  have hCle : C ≤ |C| := le_abs_self C
+  have hpos : 0 < |C| + 1 := by positivity
+  -- C / ((|C|+1)/Δ₀) = C * Δ₀ / (|C|+1) ≤ |C| Δ₀ / (|C|+1) < Δ₀
+  have hlt : C / ((|C| + 1) / Δ₀) < Δ₀ := by
+    rw [div_div_eq_mul_div, div_lt_iff₀ hpos]
+    nlinarith [abs_nonneg C]
+  linarith

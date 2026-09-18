@@ -1,0 +1,18 @@
+-- PROBE: are the three Balaban package fields still opaque placeholder Props?
+import PhysProof.Physics.QFT.Constructive.RenormalizationGroup
+open PhysProof.Constructive
+
+#print BalabanPolymerRepresentation
+#print BalabanOscillationBound
+#print BalabanLargeFieldSuppression
+#print BalabanStructuralPackage
+#print axioms BalabanPolymerRepresentation
+#print axioms BalabanStructuralPackage
+
+-- Expect FAILURE: the package must NOT be inhabitable by trivial witnesses.
+example (N : ℕ) : BalabanStructuralPackage 4 N := ⟨trivial, trivial, trivial⟩
+
+-- Expect FAILURE: opaque cannot be unfolded.
+example (d N : ℕ) : BalabanPolymerRepresentation d N := by
+  unfold BalabanPolymerRepresentation
+  trivial

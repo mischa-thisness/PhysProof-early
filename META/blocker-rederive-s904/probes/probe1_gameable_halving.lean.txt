@@ -1,0 +1,32 @@
+-- PROBE (evidence only, never to be landed): is the exact live conclusion of
+-- uv_stability closable by the halving flow g/2^k, ignoring _bsp entirely?
+import PhysProof.Physics.QFT.Constructive.RenormalizationGroup
+open PhysProof.Constructive
+
+noncomputable def halvingBlock : BlockSpinTransformation 4 where
+  blockFactor := 2
+  blockFactor_pos := by norm_num
+  effectiveCoupling := fun h => h / 2
+  effectiveCoupling_pos := fun _ hg => half_pos hg
+
+noncomputable def halvingStep (g : ℝ) (k : ℕ) : RGStep 4 where
+  blocking := halvingBlock
+  coupling_in := g / 2 ^ k
+  coupling_out := g / 2 ^ (k + 1)
+  flow := by simp only [halvingBlock]; rw [pow_succ, div_div]
+
+example (N : ℕ) (_hN : 2 ≤ N)
+    (_bsp : BalabanStructuralPackage 4 N) :
+    ∃ (g₀ : ℝ), 0 < g₀ ∧
+      ∀ (g : ℝ), 0 < g → g < g₀ →
+        ∃ (rg_steps : ℕ → RGStep 4),
+          (rg_steps 0).coupling_in = g ∧
+          (∀ k, (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) ∧
+          ∀ k, (rg_steps k).coupling_out < (rg_steps k).coupling_in := by
+  refine ⟨1, one_pos, fun g hg _ => ⟨halvingStep g, ?_, ?_, ?_⟩⟩
+  · simp [halvingStep]
+  · intro k; rfl
+  · intro k
+    show g / 2 ^ (k + 1) < g / 2 ^ k
+    rw [pow_succ, ← div_div]
+    exact half_lt_self (by positivity)
