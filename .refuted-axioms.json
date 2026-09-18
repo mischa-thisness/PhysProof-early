@@ -95,6 +95,24 @@
             "reproducer": "META/audit-2026-09-03/bisect-axioms-refute.lean.txt",
             "resolution": "DELETED, with the public wrapper bisectNth_converges_to_ith restated exactly as its sibling: same name, same conclusion, same three original hypotheses, plus htri : IsUnreducedTridiagonal H.entries; honest sorry; assert_no_sorry guard removed. ROOT CAUSE, named so the restatement is not mistaken for a fix: signChanges counts a (0, nonzero) pair as one change and a (0, 0) pair as none, so at thresholds where leading minors vanish countEigsBelow is neither #{lambda < t} nor #{lambda <= t} — at t = -2 it returns 0 against a true 2, at t = -1 it returns 1 against a true 2 — and bisectNth consults nothing else at dyadic midpoints, which DO land on those thresholds from the Gershgorin bracket. Under htri the pathology cannot occur (the three-term recurrence makes consecutive zeros impossible and forces p(k-1), p(k+1) to opposite signs at a zero, which is exactly where signChanges' convention coincides with the classical one), and a compiler-eval smoke sweep confirms countEigsBelow is monotone and runs 0 -> n on four unreduced tridiagonal matrices while it is non-monotone on the countermodel. Proving the restated statements needs the in-house Sturm-count theorem (~600-900 LOC) plus the bisection invariant (~150-250 LOC); both were removed from mathlibDebtItems, since a refuted axiom is not build-queue debt.",
             "authorized_by": "prop-2026-09-08-001 (level 3), under Mischa's 2026-09-08 blanket integration directive recorded in META/audit-2026-09-03/INTEGRATION-PROMPT.md"
+        },
+        {
+            "name": "freeScalarField_fieldMap_map_add_axiom",
+            "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+            "refuted_session": 903,
+            "refuted_date": "2026-09-08",
+            "deleted_session": 904,
+            "deleted_date": "2026-09-17",
+            "refutation": "freeScalarField_fieldMap_map_add_yields_false (ScalarField.lean) takes the axiom's exact universally-quantified statement as a HYPOTHESIS and derives False for every m > 0. Closure [propext, Classical.choice, Quot.sound, bosonGramPerm_cons_laplace] -- no sorryAx; the axiom under test is ABSENT from the closure, so this is a single-hypothesis refutation with no joint-inconsistency ambiguity and it survives the deletion. bosonGramPerm_cons_laplace is FockSpace's permanent Laplace-expansion axiom inside the BosonNParticleSpace inner-product INSTANCE, unavoidable in any statement about this Fock space and not the axiom under test (hence assert_no_sorry, not assert_pure_kernel). MECHANISM: creation/annihilation end in `if hmem : Memlp component 2 then <component, hmem> else 0`, returning 0 off the summable class; the escaper Phi_n = (a+)^n Omega / ((n+1) ||(a+)^n Omega||) has ||Phi_n|| = 1/(n+1) (in l2) while ||a+(f) Phi_n|| = ||f||/sqrt(n+1) (not in l2), so a+(f)(Phi + Omega) = 0 while a+(f)Phi + a+(f)Omega = a+(f)Omega != 0. Ladder (BoseFockSpace.DomainEscaper): ann_y (CCR ladder via the public ccr), norm_y_rec (sqrt(n+1) growth via creation_adjoint), norm_esc, norm_cre_esc, esc_memlp, esc_creComp_not_memlp, exists_creation_domain_escaper, segalFn_not_additive. Third member of the s650/s651 false-axiom class (creation_adjoint_axiom, ccr_axiom).",
+            "refutation_decls": [
+                "freeScalarField_fieldMap_map_add_yields_false",
+                "BoseFockSpace.DomainEscaper.exists_creation_domain_escaper",
+                "BoseFockSpace.DomainEscaper.segalFn_not_additive",
+                "BoseFockSpace.DomainEscaper.esc_creComp_not_memℓp"
+            ],
+            "reproducer": "META/batch1-soundness-2026-09-08/findings/S8-fieldmap-REFUTATION-VERIFIED.lean.txt",
+            "resolution": "DELETED under option (a) of prop-2026-09-09-002 (Mischa, 2026-09-17): the free scalar field's commonDomain narrowed from top to the finite-particle submodule scalarFPDomain = BoseFockSpace.finiteParticle (dense: finiteParticle_dense, pure kernel; vacuum_mem_finiteParticle; creation/annihilation invariance and additivity on it proved), map_add' and map_smul' of fieldMap are THEOREMS (segalFieldFn_map_add on the domain, segalFieldFn_smul everywhere), and poincareRep_domain became the ONE new true axiom freeScalarField_poincareRep_domain_axiom (retires with the SecondQuantization build, like poincareRep_axiom). Net: 2 false-or-retired axioms out, 1 true axiom in; ScalarField private axioms 15; freeScalarField_isWightman closure 16 named axioms, no sorryAx. The sibling freeScalarField_fieldMap_map_smul_axiom was TRUE and was retired to a theorem of the same name earlier in s904 (7659e3c22).",
+            "authorized_by": "prop-2026-09-09-002 (level 3), approved by Mischa 2026-09-17 s904, option (a)"
         }
     ]
 }

@@ -891,17 +891,71 @@ private axiom freeScalarField_spectralCondition_axiom (m : ℝ) (hm : 0 < m) :
     ∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S), S ⊆ forwardLightConeᶜ →
       (freeScalarField_jointSpectralMeasure_axiom m hm).pvm.proj S hS = OrthogonalProjection.zero
 
-/-- **Mathlib debt axiom:** additive linearity of the Segal field operator on the
-    (top) common domain. Blocked in-tree by the `dite(Memℓp)` branching in
-    `BoseFockSpace.creation`/`annihilation`; holds on the natural finite-
-    particle-state domain. Reed-Simon Vol II §X.7. -/
-private axiom freeScalarField_fieldMap_map_add_axiom (m : ℝ) (hm : 0 < m)
-    (f : SchwartzSpace4) :
-    ∀ (x y : (⊤ : Submodule ℂ (ScalarFockSpace m hm))),
-      (⟨segalFieldFn m hm f ((x + y).val), Submodule.mem_top⟩ :
-        (⊤ : Submodule ℂ (ScalarFockSpace m hm))) =
-      ⟨segalFieldFn m hm f x.val, Submodule.mem_top⟩ +
-      ⟨segalFieldFn m hm f y.val, Submodule.mem_top⟩
+/-- **The common domain of the free scalar field (session 904):** the
+    finite-particle states, the natural dense domain on which the Segal field
+    is genuinely linear.
+
+    Until s904 the domain was `⊤`, carried by the private axiom
+    `freeScalarField_fieldMap_map_add_axiom` asserting additivity of
+    `segalFieldFn` on ALL of Fock space. That axiom was KERNEL-REFUTED
+    (`freeScalarField_fieldMap_map_add_yields_false` below; `prop-2026-09-09-002`,
+    Mischa's option (a)): additivity fails off the summable class because the
+    `dite (Memℓp …)` guard inside `creation`/`annihilation` is homogeneous but
+    not additive. The domain is now the one the old docstring itself named as
+    "the natural finite-particle-state domain", and additivity there is the
+    theorem `segalFieldFn_map_add`.
+
+    A `def` (not an `abbrev`) so that the `ScalarFockSpace`/`BoseFockSpace`
+    instance-path mismatch observed in s904 (`rw` fails across the two `SMul`
+    paths; `exact` at default transparency works) is confined to one place. -/
+noncomputable def scalarFPDomain (m : ℝ) (hm : 0 < m) : Submodule ℂ (ScalarFockSpace m hm) :=
+  BoseFockSpace.finiteParticle (OneParticleSpace m hm)
+
+/-- The Segal field preserves the finite-particle domain. -/
+theorem segalFieldFn_mem_fp (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4)
+    {Ψ : ScalarFockSpace m hm} (hΨ : Ψ ∈ scalarFPDomain m hm) :
+    segalFieldFn m hm f Ψ ∈ scalarFPDomain m hm :=
+  Submodule.add_mem _
+    (BoseFockSpace.annihilation_mem_finiteParticle _ _ hΨ)
+    (BoseFockSpace.creation_mem_finiteParticle _ _ hΨ)
+
+/-- **RETIRES `freeScalarField_fieldMap_map_add_axiom` (s904).** Additivity of
+    the Segal field on the finite-particle domain, where every
+    `dite (Memℓp …)` takes its good branch. On `⊤` the statement is FALSE —
+    `freeScalarField_fieldMap_map_add_yields_false`. -/
+theorem segalFieldFn_map_add (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4)
+    {x y : ScalarFockSpace m hm}
+    (hx : x ∈ scalarFPDomain m hm) (hy : y ∈ scalarFPDomain m hm) :
+    segalFieldFn m hm f (x + y) = segalFieldFn m hm f x + segalFieldFn m hm f y := by
+  unfold segalFieldFn
+  have h1 := BoseFockSpace.annihilation_add_of_finite (OneParticleSpace m hm)
+    (massShellRestriction m hm f) hx hy
+  have h2 := BoseFockSpace.creation_add_of_finite (OneParticleSpace m hm)
+    (massShellRestriction m hm f) hx hy
+  -- `rw` fails across the `ScalarFockSpace`/`BoseFockSpace` instance paths
+  -- (s904); unify at default transparency with `exact`.
+  exact (congrArg₂ (· + ·) h1 h2).trans (add_add_add_comm _ _ _ _)
+
+/-- **Mathlib debt axiom (s904):** the axiomatized Fock Poincaré representation
+    preserves the finite-particle domain. For the true second quantization
+    `Γ(U)` this is immediate — `Γ(U)` acts sectorwise as `U^{⊗n}`, hence maps
+    each n-particle sector to itself — but `freeScalarField_poincareRep_axiom`
+    supplies an OPAQUE continuous linear map with no sectorwise structure, so
+    the invariance is not derivable in-tree and must be asserted alongside it.
+    Introduced when `commonDomain` moved from `⊤` (where `poincareRep_domain`
+    was `Submodule.mem_top`) to the finite-particle domain, replacing the
+    REFUTED top-domain additivity axiom: net −1 false axiom, +1 true one.
+
+    Charter (in-house) retirement plan: the SAME
+    `PhysProof/Physics/QFT/FreeField/SecondQuantization.lean` build (charter
+    Layer 8) already named as `freeScalarField_poincareRep_axiom`'s plan —
+    once `Γ(U)` is a sectorwise construction rather than an axiom, this is
+    `rfl`-grade and discharges in the same commit; it cannot outlive
+    `poincareRep_axiom`. Reed-Simon Vol. II §X.7. -/
+private axiom freeScalarField_poincareRep_domain_axiom (m : ℝ) (hm : 0 < m) :
+    ∀ (g : PoincareCover) (x : ScalarFockSpace m hm),
+      x ∈ scalarFPDomain m hm →
+        freeScalarField_poincareRep_axiom m hm g x ∈ scalarFPDomain m hm
 
 /-- `Memℓp` at exponent 2 is invariant under a nonzero scalar (s904). The
     forward direction is Mathlib's `Memℓp.const_smul`; the converse rescales
@@ -1022,10 +1076,14 @@ private lemma segalFieldFn_smul (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) (c :
       `Φ ∉ D(a†)` plus the vacuum lands off the summable class while each
       summand's image does not.
 
-    The `_axiom` suffix is retained deliberately so that the constructor
-    site below, the census JSONs and `Axioms/MathLibDebt.lean`'s ledger
-    string keep resolving; the declaration is a `theorem`, and the guard
-    block at the end of the file asserts it sorry-free.
+    The `_axiom` suffix is retained deliberately so that the census JSONs
+    and `Axioms/MathLibDebt.lean`'s ledger string keep resolving; the
+    declaration is a `theorem`, and the guard block at the end of the file
+    asserts it sorry-free. Since the option-(a) narrowing landed (same
+    session) the constructor below no longer consumes this `⊤`-domain form:
+    its `map_smul'` is `segalFieldFn_smul` applied on the finite-particle
+    domain. This theorem stands as the record that homogeneity, unlike
+    additivity, never needed the narrowing.
     Reed-Simon Vol II §X.7. -/
 private theorem freeScalarField_fieldMap_map_smul_axiom (m : ℝ) (hm : 0 < m)
     (f : SchwartzSpace4) :
@@ -1053,15 +1111,14 @@ private theorem freeScalarField_fieldMap_map_smul_axiom (m : ℝ) (hm : 0 < m)
     its Streater-Wightman citation always claimed. -/
 private axiom freeScalarField_covariance_axiom (m : ℝ) (hm : 0 < m) :
     ∀ (g : PoincareCover) (_α : Unit) (f : SchwartzSpace4)
-      (x : (⊤ : Submodule ℂ (ScalarFockSpace m hm))),
-      freeScalarField_poincareRep_axiom m hm g
-          ((⟨segalFieldFn m hm f x.val, Submodule.mem_top⟩ :
-            (⊤ : Submodule ℂ (ScalarFockSpace m hm))).val) =
+      (x : ScalarFockSpace m hm), x ∈ scalarFPDomain m hm →
+      freeScalarField_poincareRep_axiom m hm g (segalFieldFn m hm f x) =
       ∑ _β : Unit, (1 : ℂ) •
-        (⟨segalFieldFn m hm (poincareActTestFn g f)
-            (freeScalarField_poincareRep_axiom m hm g x.val),
-          Submodule.mem_top⟩ :
-          (⊤ : Submodule ℂ (ScalarFockSpace m hm))).val
+        segalFieldFn m hm (poincareActTestFn g f)
+          (freeScalarField_poincareRep_axiom m hm g x)
+    -- s904: binder narrowed from `⊤` to the finite-particle domain together with
+    -- `commonDomain`; the statement is on the underlying Fock vectors and the
+    -- structure field wraps it (`covariance := fun g α f x => … x.val x.2`).
 
 /-- **Mathlib debt axiom (s799, 2026-08-06 audit P0 §3):** Stone tie for
     the free scalar field — the translation subgroup t ↦ U(t·e_μ, 1) of
@@ -1113,16 +1170,11 @@ private axiom freeScalarField_locality_axiom (m : ℝ) (hm : 0 < m) :
         f.toFun x ≠ 0 → g.toFun y ≠ 0 →
         lorentzInner (WithLp.equiv 2 (Fin 4 → ℝ) x - WithLp.equiv 2 (Fin 4 → ℝ) y)
                      (WithLp.equiv 2 (Fin 4 → ℝ) x - WithLp.equiv 2 (Fin 4 → ℝ) y) > 0) →
-      ∀ (x : (⊤ : Submodule ℂ (ScalarFockSpace m hm))),
-        (⟨segalFieldFn m hm f
-            (⟨segalFieldFn m hm g x.val, Submodule.mem_top⟩ :
-              (⊤ : Submodule ℂ (ScalarFockSpace m hm))).val,
-          Submodule.mem_top⟩ :
-          (⊤ : Submodule ℂ (ScalarFockSpace m hm))) =
-        ⟨segalFieldFn m hm g
-            (⟨segalFieldFn m hm f x.val, Submodule.mem_top⟩ :
-              (⊤ : Submodule ℂ (ScalarFockSpace m hm))).val,
-          Submodule.mem_top⟩
+      ∀ (x : ScalarFockSpace m hm), x ∈ scalarFPDomain m hm →
+        segalFieldFn m hm f (segalFieldFn m hm g x) =
+        segalFieldFn m hm g (segalFieldFn m hm f x)
+    -- s904: binder narrowed from `⊤` to the finite-particle domain together with
+    -- `commonDomain`; stated on the underlying Fock vectors, wrapped by the field.
 
 /-- The free scalar field operator φ(f) = a(f̃) + a†(f̃).
 
@@ -1131,15 +1183,21 @@ private axiom freeScalarField_locality_axiom (m : ℝ) (hm : 0 < m) :
 
     Session 239: 7 Poincare-related sorry'd sub-fields lifted into
     named `private axiom` declarations above. Concrete fields
-    (`.vacuum`, `.fieldMap`, etc.) retain their explicit values. -/
-@[nolint sorryInDef]
+    (`.vacuum`, `.fieldMap`, etc.) retain their explicit values.
+
+    **Session 904 (`prop-2026-09-09-002`, option (a)):** `commonDomain` is the
+    finite-particle submodule `scalarFPDomain m hm`, not `⊤`. Both linearity
+    fields of `fieldMap` are THEOREMS (`segalFieldFn_map_add` on the domain,
+    `segalFieldFn_smul` everywhere); `poincareRep_domain` is the one new
+    axiom `freeScalarField_poincareRep_domain_axiom`. The def carries no
+    `sorry` (the former `@[nolint sorryInDef]` was stale since s239). -/
 noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
     WightmanTheory Unit (ScalarFockSpace m hm) where
   separable := freeScalarField_separable_axiom m hm
-  commonDomain := ⊤
-  domain_dense := by rw [Submodule.top_coe]; exact dense_univ
+  commonDomain := scalarFPDomain m hm
+  domain_dense := BoseFockSpace.finiteParticle_dense (OneParticleSpace m hm)
   vacuum := BoseFockSpace.vacuum (OneParticleSpace m hm)
-  vacuum_in_domain := Submodule.mem_top
+  vacuum_in_domain := BoseFockSpace.vacuum_mem_finiteParticle (OneParticleSpace m hm)
   vacuum_norm := BoseFockSpace.vacuum_norm (OneParticleSpace m hm)
   poincareRep := freeScalarField_poincareRep_axiom m hm
   poincareRep_mul := freeScalarField_poincareRep_mul_axiom m hm
@@ -1154,16 +1212,17 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
   jointSpectralMeasure := freeScalarField_jointSpectralMeasure_axiom m hm
   spectralCondition := freeScalarField_spectralCondition_axiom m hm
   fieldMap := fun _ f =>
-    { toFun := fun ⟨Ψ, _⟩ => ⟨segalFieldFn m hm f Ψ, Submodule.mem_top⟩
-      map_add' := freeScalarField_fieldMap_map_add_axiom m hm f
-      map_smul' := freeScalarField_fieldMap_map_smul_axiom m hm f }
+    { toFun := fun x => ⟨segalFieldFn m hm f x.val, segalFieldFn_mem_fp m hm f x.2⟩
+      map_add' := fun x y => Subtype.ext (segalFieldFn_map_add m hm f x.2 y.2)
+      map_smul' := fun c x => Subtype.ext (segalFieldFn_smul m hm f c x.val) }
   spinRep := fun _ _ _ => 1
     -- Scalar field: trivial spin representation S(A) = 1 for all A in SL(2,C).
     -- FieldIndex = Unit, so the "matrix" is 1x1 with entry 1.
-  poincareRep_domain := fun _ _ => Submodule.mem_top
-    -- commonDomain = ⊤, so invariance under U(g) is immediate (s799).
-  covariance := freeScalarField_covariance_axiom m hm
-  locality := freeScalarField_locality_axiom m hm
+  poincareRep_domain := fun g x => freeScalarField_poincareRep_domain_axiom m hm g x.val x.2
+    -- s904: the one new (true) axiom of the option-(a) narrowing.
+  covariance := fun g α f x => freeScalarField_covariance_axiom m hm g α f x.val x.2
+  locality := fun α β f g hsep x =>
+    Subtype.ext (freeScalarField_locality_axiom m hm α β f g hsep x.val x.2)
   -- Session 239: all sorry'd sub-fields lifted into named `private axiom`
   -- declarations above. See ScalarField.lean lines 750-900 for the
   -- individual Mathlib-debt axioms with citations.
@@ -1244,6 +1303,47 @@ theorem massShellRestriction_nonzero (m : ℝ) (hm : 0 < m) :
     have him : (FourierTransform.fourier b) (massShellEmbed m hm 0) ≠ 0 := fun h0 =>
       hh (by rw [← heval, hre, h0, mul_zero, zero_add])
     exact ⟨g_im, massShellRestriction_ne_zero_of_fn_ne_zero m hm g_im 0 him⟩
+
+/-- **REFUTATION (s903 audit S8, landed s904).** Until s904 this file carried
+
+    ```
+    private axiom freeScalarField_fieldMap_map_add_axiom (m : ℝ) (hm : 0 < m)
+        (f : SchwartzSpace4) :
+        ∀ (x y : (⊤ : Submodule ℂ (ScalarFockSpace m hm))),
+          (⟨segalFieldFn m hm f ((x + y).val), Submodule.mem_top⟩ :
+            (⊤ : Submodule ℂ (ScalarFockSpace m hm))) =
+          ⟨segalFieldFn m hm f x.val, Submodule.mem_top⟩ +
+          ⟨segalFieldFn m hm f y.val, Submodule.mem_top⟩
+    ```
+
+    — additivity of the Segal field on ALL of Fock space, for every test
+    function. Taking that exact statement as a HYPOTHESIS derives `False`,
+    for every `m > 0`: `massShellRestriction_nonzero` supplies a test function
+    with nonzero one-particle image `f̃`, `DomainEscaper.exists_creation_domain_escaper`
+    constructs `Φ ∈ lp²` whose creation image escapes `lp²`, and
+    `DomainEscaper.segalFn_not_additive` shows `φ(f)(Φ + Ω) ≠ φ(f)Φ + φ(f)Ω`.
+
+    The axiom is ABSENT from this theorem's closure (its statement is a
+    hypothesis), so the refutation survives the axiom's deletion and is a
+    single-hypothesis refutation with no joint-inconsistency ambiguity.
+    Closure: `[propext, Classical.choice, Quot.sound, bosonGramPerm_cons_laplace]`
+    — the last is FockSpace's permanent inner-product-instance debt, present
+    in every statement about this Fock space and NOT the axiom under test,
+    which is why the guard is `assert_no_sorry` rather than `assert_pure_kernel`.
+    Registered in `.refuted-axioms.json`; `prop-2026-09-09-002`. -/
+theorem freeScalarField_fieldMap_map_add_yields_false (m : ℝ) (hm : 0 < m)
+    (hax : ∀ (f : SchwartzSpace4) (x y : (⊤ : Submodule ℂ (ScalarFockSpace m hm))),
+      (⟨segalFieldFn m hm f ((x + y).val), Submodule.mem_top⟩ :
+        (⊤ : Submodule ℂ (ScalarFockSpace m hm))) =
+      ⟨segalFieldFn m hm f x.val, Submodule.mem_top⟩ +
+      ⟨segalFieldFn m hm f y.val, Submodule.mem_top⟩) :
+    False := by
+  obtain ⟨f, hf⟩ := massShellRestriction_nonzero m hm
+  obtain ⟨Φ, hΦ⟩ := BoseFockSpace.DomainEscaper.exists_creation_domain_escaper
+    (massShellRestriction m hm f) hf
+  refine BoseFockSpace.DomainEscaper.segalFn_not_additive
+    (massShellRestriction m hm f) hf Φ hΦ (fun x y => ?_)
+  exact Subtype.ext_iff.mp (hax f ⟨x, Submodule.mem_top⟩ ⟨y, Submodule.mem_top⟩)
 
 /-- **The segalFieldFn applied to the vacuum equals creation of the
     mass shell restriction applied to the vacuum.**
@@ -1510,12 +1610,13 @@ theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
   rw [h_add, h_smul, hvac_sq, mul_one, hY_zero, add_zero]
   -- REFERENCE: Reed & Simon Vol. II, Prop X.44; Folland, QFT, §4.3
 
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice + 16 named project axioms, no sorryAx (s904)
 #print axioms freeScalarField_isWightman
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice + 16 named project axioms, no sorryAx (s904)
 #print axioms freeScalarField_massGap
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice + 16 named project axioms, no sorryAx (s904)
 #print axioms freeScalarField_twoPoint
+#print axioms freeScalarField_fieldMap_map_add_yields_false
 
 end PhysProof
 
@@ -1553,5 +1654,13 @@ assert_no_sorry freeScalarField_fieldMap_map_smul_axiom
 assert_no_sorry segalFieldFn_smul
 assert_no_sorry creation_smul_full
 assert_no_sorry annihilation_smul_full
+-- s904 (prop-2026-09-09-002, option (a)): the additive fieldMap axiom was
+-- kernel-refuted and retired; the domain narrowed to finite-particle states.
+-- The refutation must stay sorry-free (assert_pure_kernel is impossible here:
+-- bosonGramPerm_cons_laplace sits in the inner-product instance).
+assert_no_sorry freeScalarField_fieldMap_map_add_yields_false
+assert_no_sorry segalFieldFn_map_add
+assert_no_sorry segalFieldFn_mem_fp
+assert_no_sorry freeScalarField
 end PhysProof
 -- ============================================================

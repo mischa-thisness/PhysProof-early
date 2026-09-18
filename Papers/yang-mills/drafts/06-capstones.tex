@@ -469,7 +469,12 @@ content. PhysProof carries three structurally distinct
   \Lean{∃ qft : WightmanTheory Unit H, qft.isNontrivial}; proved by
   the free scalar field at unit mass (\Lean{freeScalarField 1 one\_pos}).
   Structurally: ``some'' nontrivial Wightman theory exists,
-  independent of the OS input.
+  independent of the OS input. \emph{Closure note (s904):} the witness
+  carries the free field's sixteen named axioms and no \Lean{sorryAx};
+  the kernel-refuted top-domain additivity axiom it carried until
+  session 904 was retired by narrowing the field's domain to
+  finite-particle states (\Lean{prop-2026-09-09-002}), so every axiom
+  in its closure is now believed true.
 \item \Lean{OS\_massGap\_implies\_Wightman\_massGap\_unconditional}
   (\Lean{Reconstruction.lean:1854}). Witnesses that the Euclidean
   mass gap survives the reconstruction: from

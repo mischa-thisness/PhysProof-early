@@ -858,7 +858,7 @@ theorem yang_mills_it_from_bit
 
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms yang_mills_existence_and_mass_gap
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice + 16 named project axioms, no sorryAx (s904)
 #print axioms free_scalar_has_mass_gap
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms yang_mills_it_from_bit

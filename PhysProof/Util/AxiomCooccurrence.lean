@@ -364,7 +364,10 @@ pairs — against `162 × 161 / 2 = 13,041` pairs that are combinatorially possi
 surface is under 2 % of the naive worry. Heaviest carriers are the free-scalar-field cluster
 (`freeScalarField`, `freeScalarField_isWightman`, `free_scalar_has_mass_gap`,
 `OS_reconstruction_unconditional`, `hydrogen_hamiltonian_selfadjoint_unconditional`) at 17
-declared axioms each, then the `Spin(10)` grand-unification pair at 10 and 9.
+declared axioms each (16 since s904: `freeScalarField_fieldMap_map_smul_axiom` retired to a
+theorem, and the refuted `freeScalarField_fieldMap_map_add_axiom` replaced by the true
+`freeScalarField_poincareRep_domain_axiom` under `prop-2026-09-09-002`), then the `Spin(10)`
+grand-unification pair at 10 and 9.
 
 Two independent cross-checks on that run, both from instruments this module did not write:
 `.axiom-dependency-matrix.json` reports **163** axioms in total against this census's 162

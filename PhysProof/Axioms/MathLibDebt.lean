@@ -860,27 +860,40 @@ def mathlibDebtItems : List String :=
       --     subgroup; P_0 spectrum from the one-particle dispersion
       --     ω(p) = √(p² + m²) ≥ m — this is where the mass gap m of
       --     the free theory is actually located.
-    "freeScalarField_fieldMap_map_add_axiom",
-    "freeScalarField_fieldMap_map_smul_axiom",
-      -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
-      -- Additive and scalar-multiplication linearity of the Segal field
-      -- operator φ(f) = a(f̃) + a†(f̃) on the (top) common domain.
-      -- Blocked in-tree by the `dite (Memℓp ...)` branching inside
-      -- `BoseFockSpace.creation`/`annihilation` — the operators are
-      -- linear on the natural finite-particle-state domain but the
-      -- dite-guarded total functions do not expose that algebra.
-      -- Reed-Simon Vol. II §X.7. `private axiom`s in
-      -- PhysProof/Physics/QFT/FreeField/ScalarField.lean (~lines
-      -- 862-877).
+      -- Session 904 (prop-2026-09-09-002, option (a)): the two Session-239
+      -- fieldMap linearity entries are GONE from this ledger.
+      --   * `freeScalarField_fieldMap_map_add_axiom` — additivity of the
+      --     Segal field φ(f) = a(f̃) + a†(f̃) on the ⊤ domain — was
+      --     KERNEL-REFUTED (`freeScalarField_fieldMap_map_add_yields_false`,
+      --     ScalarField.lean; registered in .refuted-axioms.json) and
+      --     DELETED. The s711 plan text here ("the ⊤-domain statement then
+      --     follows for the honest domain") was FALSE: the ⊤-domain
+      --     statement does not follow from anything — additivity fails off
+      --     the summable class because the `dite (Memℓp …)` guard is
+      --     homogeneous but not additive. A refuted axiom is not build-queue
+      --     debt, so it does not stay listed.
+      --   * `freeScalarField_fieldMap_map_smul_axiom` — homogeneity on ⊤ —
+      --     is TRUE and is now a THEOREM of the same name (s904); the
+      --     constructor uses `segalFieldFn_smul` on the narrowed domain.
+      -- The common domain of `freeScalarField` is now the finite-particle
+      -- submodule `scalarFPDomain` (`BoseFockSpace.finiteParticle`), where
+      -- additivity is the theorem `segalFieldFn_map_add`. What that
+      -- narrowing COSTS is the one new (true) axiom below.
+    "freeScalarField_poincareRep_domain_axiom",
+      -- Session 904 (prop-2026-09-09-002, option (a)). The axiomatized Fock
+      -- Poincaré representation `freeScalarField_poincareRep_axiom`
+      -- preserves the finite-particle submodule. TRUE for the genuine second
+      -- quantization Γ(U) (sectorwise action U^{⊗n}), not derivable from an
+      -- opaque CLM. Replaces the refuted top-domain additivity axiom: net
+      -- −1 false axiom, +1 true one; ScalarField private axioms stay at 15.
+      -- Reed-Simon Vol. II §X.7.
       -- Charter (in-house) retirement plan:
-      --   * PhysProof/Physics/QFT/FreeField/ScalarField.lean
-      --     (EXTEND, +~250 LOC, charter Layer 8): re-domain the field
-      --     map onto the finite-particle dense submodule (where Memℓp
-      --     holds definitionally, collapsing the dite) and prove
-      --     linearity there; the ⊤-domain statement then follows for
-      --     the honest domain. Cf. the s650-654 false-axiom-class
-      --     finding: dite-threaded universal identities are exactly
-      --     the shape to re-domain rather than assert.
+      --   * PhysProof/Physics/QFT/FreeField/SecondQuantization.lean (the
+      --     SAME new file as the poincareRep group above, charter Layer 8):
+      --     once `poincareRep g := Γ(U₁(g))` is built sectorwise, sector
+      --     preservation is `rfl`-grade and this discharges in the same
+      --     commit as `freeScalarField_poincareRep_axiom`; it cannot
+      --     outlive it.
     "freeScalarField_covariance_axiom",
       -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
       -- Full Poincare covariance of the free scalar field

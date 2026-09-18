@@ -5133,7 +5133,7 @@ branching in the `ccr` assembly. -/
 
 /-- For a finite-particle `Ψ`, the bosonic creation component function (used in
     the `dite` of `creation`) has finite support, hence is square-summable. -/
-private lemma creation_memℓp_of_finite (g : h) (Ψ : BoseFockSpace h) (N : ℕ)
+lemma creation_memℓp_of_finite (g : h) (Ψ : BoseFockSpace h) (N : ℕ)
     (hΨ : ∀ n, N ≤ n → Ψ.1 n = 0) :
     Memℓp (fun n => match n with
       | 0 => (0 : BosonNParticleSpace h 0)
@@ -5154,7 +5154,7 @@ private lemma creation_memℓp_of_finite (g : h) (Ψ : BoseFockSpace h) (N : ℕ
 
 /-- For a finite-particle `Ψ`, the bosonic annihilation component function (used
     in the `dite` of `annihilation`) has finite support, hence is square-summable. -/
-private lemma annihilation_memℓp_of_finite (f : h) (Ψ : BoseFockSpace h) (N : ℕ)
+lemma annihilation_memℓp_of_finite (f : h) (Ψ : BoseFockSpace h) (N : ℕ)
     (hΨ : ∀ n, N ≤ n → Ψ.1 n = 0) :
     Memℓp (fun n => annihilationH h f n (Ψ.1 (n + 1))) 2 := by
   apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
@@ -5265,6 +5265,553 @@ theorem ccr (f g : h) (Ψ : BoseFockSpace h)
         = (inner (𝕜 := ℂ) f g : ℂ) • Ψ.1 (k + 1)
     rw [hcre_valS (k + 1), hann_valS k]
     exact ccr_sectorH_succ h f g k (Ψ.1 (k + 1))
+
+
+/-! ### The finite-particle submodule (session 904, `prop-2026-09-09-002` option (a))
+
+The natural dense domain of the unbounded `creation`/`annihilation` operators:
+states with `Ψₙ = 0` for all large `n`. On it every `dite (Memℓp …)` inside
+`creation`/`annihilation` takes its good branch, so the operators are genuinely
+linear there. They are NOT additive on all of `lp²` — `DomainEscaper.segalFn_not_additive`
+below exhibits the failure, and `ScalarField.lean`'s
+`freeScalarField_fieldMap_map_add_yields_false` turns it into a refutation of
+the s239 axiom that asserted additivity on `⊤`. This submodule is what the free
+scalar field's `commonDomain` became in s904. -/
+
+/-- **The finite-particle submodule** `D_fin ⊆ F₊(h)`: states with `Ψₙ = 0` for
+    all large `n`. -/
+def finiteParticle : Submodule ℂ (BoseFockSpace h) where
+  carrier := { Ψ | ∃ N, ∀ n, N ≤ n → Ψ.1 n = 0 }
+  add_mem' := fun {a b} ⟨N₁, h₁⟩ ⟨N₂, h₂⟩ =>
+    ⟨max N₁ N₂, fun n hn => by
+      show a.1 n + b.1 n = 0
+      rw [h₁ n ((le_max_left _ _).trans hn), h₂ n ((le_max_right _ _).trans hn), add_zero]⟩
+  zero_mem' := ⟨0, fun _ _ => rfl⟩
+  smul_mem' := fun c Ψ ⟨N, hN⟩ =>
+    ⟨N, fun n hn => by show c • Ψ.1 n = 0; rw [hN n hn, smul_zero]⟩
+
+theorem mem_finiteParticle_iff {Ψ : BoseFockSpace h} :
+    Ψ ∈ finiteParticle h ↔ ∃ N, ∀ n, N ≤ n → Ψ.1 n = 0 := Iff.rfl
+
+theorem vacuum_mem_finiteParticle : vacuum h ∈ finiteParticle h :=
+  ⟨1, fun n hn => by
+    simp only [vacuum]
+    exact lp.single_apply_ne 2 0 _ (by omega)⟩
+
+theorem single_mem_finiteParticle (i : ℕ) (v : BosonNParticleSpace h i) :
+    lp.single 2 i v ∈ finiteParticle h :=
+  ⟨i + 1, fun n hn => lp.single_apply_ne 2 i v (by omega)⟩
+
+/-- Finite-particle states are dense in `F₊(h)`: the finitely supported
+    truncations of any `Ψ ∈ lp²` converge to `Ψ` (`lp.hasSum_single`). -/
+theorem finiteParticle_dense :
+    Dense ((finiteParticle h : Submodule ℂ (BoseFockSpace h)) : Set (BoseFockSpace h)) := by
+  intro Ψ
+  have hsum : HasSum (fun i : ℕ => lp.single 2 i (Ψ.1 i)) Ψ :=
+    lp.hasSum_single (by norm_num) Ψ
+  refine mem_closure_of_tendsto hsum (Filter.Eventually.of_forall fun s => ?_)
+  exact Submodule.sum_mem _ fun i _ => single_mem_finiteParticle h i (Ψ.1 i)
+
+/-- On a finite-particle state, `creation` takes its good `dite` branch. -/
+theorem creation_eq_of_finite (g : h) {Ψ : BoseFockSpace h} (N : ℕ)
+    (hΨ : ∀ n, N ≤ n → Ψ.1 n = 0) :
+    creation h g Ψ = ⟨fun n => match n with
+      | 0 => (0 : BosonNParticleSpace h 0)
+      | k + 1 => creationH h g k (Ψ.1 k), creation_memℓp_of_finite h g Ψ N hΨ⟩ := by
+  simp only [creation]
+  split
+  · rfl
+  · rename_i hneg; exact absurd (creation_memℓp_of_finite h g Ψ N hΨ) hneg
+
+theorem annihilation_eq_of_finite (f : h) {Ψ : BoseFockSpace h} (N : ℕ)
+    (hΨ : ∀ n, N ≤ n → Ψ.1 n = 0) :
+    annihilation h f Ψ
+      = ⟨fun n => annihilationH h f n (Ψ.1 (n + 1)), annihilation_memℓp_of_finite h f Ψ N hΨ⟩ := by
+  simp only [annihilation]
+  split
+  · rfl
+  · rename_i hneg; exact absurd (annihilation_memℓp_of_finite h f Ψ N hΨ) hneg
+
+theorem creation_mem_finiteParticle (g : h) {Ψ : BoseFockSpace h}
+    (hΨ : Ψ ∈ finiteParticle h) : creation h g Ψ ∈ finiteParticle h := by
+  obtain ⟨N, hN⟩ := hΨ
+  refine ⟨N + 1, fun n hn => ?_⟩
+  rw [creation_eq_of_finite h g N hN]
+  match n with
+  | 0 => rfl
+  | k + 1 =>
+    show creationH h g k (Ψ.1 k) = 0
+    rw [hN k (by omega), map_zero]
+
+theorem annihilation_mem_finiteParticle (f : h) {Ψ : BoseFockSpace h}
+    (hΨ : Ψ ∈ finiteParticle h) : annihilation h f Ψ ∈ finiteParticle h := by
+  obtain ⟨N, hN⟩ := hΨ
+  refine ⟨N, fun n hn => ?_⟩
+  rw [annihilation_eq_of_finite h f N hN]
+  show annihilationH h f n (Ψ.1 (n + 1)) = 0
+  rw [hN (n + 1) (by omega), map_zero]
+
+/-- `a†(g)` IS additive on its natural domain — the honest form of the statement
+    the s239 axiom asserted on all of `lp²` (and which is FALSE there:
+    `freeScalarField_fieldMap_map_add_yields_false`). -/
+theorem creation_add_of_finite (g : h) {x y : BoseFockSpace h}
+    (hx : x ∈ finiteParticle h) (hy : y ∈ finiteParticle h) :
+    creation h g (x + y) = creation h g x + creation h g y := by
+  obtain ⟨Nx, hNx⟩ := hx
+  obtain ⟨Ny, hNy⟩ := hy
+  have hxy : ∀ n, max Nx Ny ≤ n → (x + y).1 n = 0 := fun n hn => by
+    show x.1 n + y.1 n = 0
+    rw [hNx n ((le_max_left _ _).trans hn), hNy n ((le_max_right _ _).trans hn), add_zero]
+  rw [creation_eq_of_finite h g Nx hNx, creation_eq_of_finite h g Ny hNy,
+      creation_eq_of_finite h g (max Nx Ny) hxy]
+  apply Subtype.ext
+  funext n
+  match n with
+  | 0 => show (0 : BosonNParticleSpace h 0) = 0 + 0; rw [add_zero]
+  | k + 1 =>
+    show creationH h g k ((x + y).1 k) = creationH h g k (x.1 k) + creationH h g k (y.1 k)
+    have hc : (x + y).1 k = x.1 k + y.1 k := rfl
+    rw [hc, map_add]
+
+theorem annihilation_add_of_finite (f : h) {x y : BoseFockSpace h}
+    (hx : x ∈ finiteParticle h) (hy : y ∈ finiteParticle h) :
+    annihilation h f (x + y) = annihilation h f x + annihilation h f y := by
+  obtain ⟨Nx, hNx⟩ := hx
+  obtain ⟨Ny, hNy⟩ := hy
+  have hxy : ∀ n, max Nx Ny ≤ n → (x + y).1 n = 0 := fun n hn => by
+    show x.1 n + y.1 n = 0
+    rw [hNx n ((le_max_left _ _).trans hn), hNy n ((le_max_right _ _).trans hn), add_zero]
+  rw [annihilation_eq_of_finite h f Nx hNx, annihilation_eq_of_finite h f Ny hNy,
+      annihilation_eq_of_finite h f (max Nx Ny) hxy]
+  apply Subtype.ext
+  funext n
+  show annihilationH h f n ((x + y).1 (n + 1))
+      = annihilationH h f n (x.1 (n + 1)) + annihilationH h f n (y.1 (n + 1))
+  have hc : (x + y).1 (n + 1) = x.1 (n + 1) + y.1 (n + 1) := rfl
+  rw [hc, map_add]
+
+/-! ### The creation-domain escaper (session 903 audit S8, landed s904)
+
+`a†(f)` is unbounded, so its natural domain `D(a†(f)) = {Φ : a†(f)Φ ∈ lp²}` is
+proper: the vector `Φₙ = (a†(f))ⁿΩ / ((n+1)‖(a†(f))ⁿΩ‖)` has `‖Φₙ‖ = 1/(n+1)`
+(square-summable) while `‖a†(f)Φₙ‖ = ‖f‖/√(n+1)` (not square-summable). Off the
+summable class `creation` returns its `dite` default `0`, so
+`a†(f)(Φ + Ω) = 0 ≠ a†(f)Φ + a†(f)Ω` — additivity FAILS on all of `lp²`. This is
+the mechanism by which `creation_adjoint_axiom` (s650) and `ccr_axiom` (s651)
+were found false; `freeScalarField_fieldMap_map_add_axiom` was the third member
+of that class and the last survivor (`prop-2026-09-09-002`).
+
+Every declaration here is `sorryAx`-free; the closure carries only
+`bosonGramPerm_cons_laplace` (the inner-product instance's permanent debt,
+unavoidable in any statement about this Fock space). Kernel-checked in the
+s903 audit (`META/batch1-soundness-2026-09-08/findings/S8-fieldmap-REFUTATION-VERIFIED.lean.txt`). -/
+
+namespace DomainEscaper
+
+variable {h}
+
+
+
+
+/-- Off the summable class, `creation` returns the default `0`. -/
+theorem creation_eq_zero_of_not_memℓp (f : h) (Ψ : BoseFockSpace h)
+    (hnm : ¬ Memℓp (fun n => match n with
+        | 0 => (0 : BosonNParticleSpace h 0)
+        | k + 1 => creationH h f k (Ψ.1 k)) 2) : creation h f Ψ = 0 := by
+  simp only [creation]
+  split
+  · rename_i hmem; exact absurd hmem hnm
+  · rfl
+
+/-- `annihilation` is blind to adding the vacuum: the two component families are
+    literally the same function, so the `dite` takes the same branch. -/
+theorem annihilation_add_vacuum (f : h) (Φ : BoseFockSpace h) :
+    annihilation h f (Φ + vacuum h) = annihilation h f Φ := by
+  have hvac : ∀ n : ℕ, (vacuum h).1 (n + 1) = 0 := fun n => by
+    simp only [vacuum]
+    exact lp.single_apply_ne 2 0 _ (by omega : n + 1 ≠ 0)
+  have hfun : (fun n => annihilationH h f n ((Φ + vacuum h).1 (n + 1)))
+            = (fun n => annihilationH h f n (Φ.1 (n + 1))) := by
+    funext n
+    have hc : (Φ + vacuum h).1 (n + 1) = Φ.1 (n + 1) + (vacuum h).1 (n + 1) := rfl
+    rw [hc, hvac n, add_zero]
+  simp only [annihilation]
+  rw [hfun]
+
+/-- The creation component family of `Φ + Ω` differs from that of `Φ` only at
+    sector 1, so the two lie in `Memℓp` together. -/
+theorem creComp_add_vacuum_memℓp_iff (f : h) (Φ : BoseFockSpace h) :
+    Memℓp (fun n => match n with
+        | 0 => (0 : BosonNParticleSpace h 0)
+        | k + 1 => creationH h f k ((Φ + vacuum h).1 k)) 2
+    ↔ Memℓp (fun n => match n with
+        | 0 => (0 : BosonNParticleSpace h 0)
+        | k + 1 => creationH h f k (Φ.1 k)) 2 := by
+  classical
+  set A : (n : ℕ) → BosonNParticleSpace h n := fun n => match n with
+      | 0 => (0 : BosonNParticleSpace h 0)
+      | k + 1 => creationH h f k ((Φ + vacuum h).1 k) with hA
+  set B : (n : ℕ) → BosonNParticleSpace h n := fun n => match n with
+      | 0 => (0 : BosonNParticleSpace h 0)
+      | k + 1 => creationH h f k (Φ.1 k) with hB
+  set C : (n : ℕ) → BosonNParticleSpace h n := fun n => match n with
+      | 0 => (0 : BosonNParticleSpace h 0)
+      | k + 1 => creationH h f k ((vacuum h).1 k) with hC
+  have hvac : ∀ n : ℕ, (vacuum h).1 (n + 1) = 0 := fun n => by
+    simp only [vacuum]
+    exact lp.single_apply_ne 2 0 _ (by omega : n + 1 ≠ 0)
+  have hCmem : Memℓp C 2 := by
+    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+    apply Set.Finite.subset (Set.finite_Iic 1)
+    intro n hn
+    simp only [Set.mem_setOf_eq, ne_eq] at hn
+    rw [Set.mem_Iic]
+    by_contra hgt
+    rw [not_le] at hgt
+    apply hn
+    match n with
+    | 0 => rfl
+    | 1 => omega
+    | k + 2 =>
+      show creationH h f (k + 1) ((vacuum h).1 (k + 1)) = 0
+      rw [hvac k, map_zero]
+  have hAeq : A = fun n => B n + C n := by
+    funext n
+    match n with
+    | 0 => simp [hA, hB, hC]
+    | k + 1 =>
+      show creationH h f k ((Φ + vacuum h).1 k) = creationH h f k (Φ.1 k)
+              + creationH h f k ((vacuum h).1 k)
+      have hc : (Φ + vacuum h).1 k = Φ.1 k + (vacuum h).1 k := rfl
+      rw [hc, map_add]
+  constructor
+  · intro hAm
+    have : B = fun n => A n - C n := by
+      funext n; rw [hAeq]; ring_nf; simp
+    rw [this]
+    exact hAm.sub hCmem
+  · intro hBm
+    rw [hAeq]
+    exact hBm.add hCmem
+
+/-- `a†(f)|0⟩ ≠ 0` for `f ≠ 0`, from the vacuum CCR. -/
+theorem creation_vacuum_ne_zero (f : h) (hf : f ≠ 0) :
+    creation h f (vacuum h) ≠ 0 := by
+  intro hzero
+  have hccr := ccr_vacuum h f f
+  rw [vacuum_annihilation, creation_zero, sub_zero, hzero, annihilation_zero] at hccr
+  have hin : (inner (𝕜 := ℂ) f f : ℂ) ≠ 0 := by simpa using hf
+  have hvne : (vacuum h) ≠ 0 := by
+    intro hv
+    have hn := vacuum_norm h
+    rw [hv, norm_zero] at hn
+    exact zero_ne_one hn
+  exact hvne ((smul_eq_zero.mp hccr.symm).resolve_left hin)
+
+/-- **The skeleton refutation.** If the creation operator's natural domain is
+    PROPER (some `Φ` escapes `Memℓp`) and `f ≠ 0`, then the Segal field function
+    `Ψ ↦ a(f)Ψ + a†(f)Ψ` is NOT additive on all of Fock space. -/
+theorem segalFn_not_additive
+    (f : h) (hf : f ≠ 0) (Φ : BoseFockSpace h)
+    (hesc : ¬ Memℓp (fun n => match n with
+        | 0 => (0 : BosonNParticleSpace h 0)
+        | k + 1 => creationH h f k (Φ.1 k)) 2) :
+    ¬ (∀ x y : BoseFockSpace h,
+        annihilation h f (x + y) + creation h f (x + y)
+          = (annihilation h f x + creation h f x)
+            + (annihilation h f y + creation h f y)) := by
+  intro hadd
+  have hesc' : ¬ Memℓp (fun n => match n with
+      | 0 => (0 : BosonNParticleSpace h 0)
+      | k + 1 => creationH h f k ((Φ + vacuum h).1 k)) 2 :=
+    fun hm => hesc ((creComp_add_vacuum_memℓp_iff f Φ).mp hm)
+  have H := hadd Φ (vacuum h)
+  rw [creation_eq_zero_of_not_memℓp f _ hesc',
+      creation_eq_zero_of_not_memℓp f _ hesc,
+      annihilation_add_vacuum, vacuum_annihilation] at H
+  simp only [add_zero, zero_add] at H
+  apply creation_vacuum_ne_zero f hf
+  have hd := congrArg (fun z => z - annihilation h f Φ) H
+  simpa using hd.symm
+
+
+
+
+
+/-- finite-particle states -/
+def FP (Ψ : BoseFockSpace h) : Prop := ∃ N, ∀ n, N ≤ n → Ψ.1 n = 0
+
+lemma creMem (f : h) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) :
+    Memℓp (fun n => match n with
+      | 0 => (0 : BosonNParticleSpace h 0)
+      | k + 1 => creationH h f k (Ψ.1 k)) 2 := by
+  obtain ⟨N, hN⟩ := hΨ
+  apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+  apply Set.Finite.subset (Set.finite_Iic N)
+  intro n hn
+  simp only [Set.mem_setOf_eq, ne_eq] at hn
+  rw [Set.mem_Iic]
+  match n with
+  | 0 => exact Nat.zero_le N
+  | k + 1 =>
+    by_contra hgt
+    rw [not_le] at hgt
+    apply hn
+    show creationH h f k (Ψ.1 k) = 0
+    rw [hN k (by omega), map_zero]
+
+lemma annMem (f : h) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) :
+    Memℓp (fun n => annihilationH h f n (Ψ.1 (n + 1))) 2 := by
+  obtain ⟨N, hN⟩ := hΨ
+  apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+  apply Set.Finite.subset (Set.finite_Iic N)
+  intro n hn
+  simp only [Set.mem_setOf_eq, ne_eq] at hn
+  rw [Set.mem_Iic]
+  by_contra hgt
+  rw [not_le] at hgt
+  exact hn (by rw [hN (n + 1) (by omega), map_zero])
+
+lemma creation_coe_succ (f : h) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) (n : ℕ) :
+    (creation h f Ψ).1 (n + 1) = creationH h f n (Ψ.1 n) := by
+  simp only [creation]
+  split
+  · rfl
+  · rename_i hmem; exact absurd (creMem f Ψ hΨ) hmem
+
+lemma annihilation_coe (f : h) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) (n : ℕ) :
+    (annihilation h f Ψ).1 n = annihilationH h f n (Ψ.1 (n + 1)) := by
+  simp only [annihilation]
+  split
+  · rfl
+  · rename_i hmem; exact absurd (annMem f Ψ hΨ) hmem
+
+lemma FP_creation (f : h) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) : FP (creation h f Ψ) := by
+  obtain ⟨N, hN⟩ := hΨ
+  refine ⟨N + 1, ?_⟩
+  intro n hn
+  match n with
+  | 0 => exact creation_sector0 h f Ψ
+  | k + 1 =>
+    rw [creation_coe_succ f Ψ ⟨N, hN⟩ k, hN k (by omega), map_zero]
+
+lemma FP_smul (c : ℂ) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) : FP (c • Ψ) := by
+  obtain ⟨N, hN⟩ := hΨ
+  refine ⟨N, fun n hn => ?_⟩
+  show c • Ψ.1 n = 0
+  rw [hN n hn, smul_zero]
+
+lemma creation_smul_of_finite (f : h) (c : ℂ) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) :
+    creation h f (c • Ψ) = c • creation h f Ψ := by
+  apply Subtype.ext; funext n
+  match n with
+  | 0 =>
+    rw [creation_sector0 h f (c • Ψ)]
+    show (0 : BosonNParticleSpace h 0) = c • (creation h f Ψ).1 0
+    rw [creation_sector0 h f Ψ, smul_zero]
+  | k + 1 =>
+    rw [creation_coe_succ f (c • Ψ) (FP_smul c Ψ hΨ) k]
+    show creationH h f k (c • Ψ.1 k) = c • (creation h f Ψ).1 (k + 1)
+    rw [creation_coe_succ f Ψ hΨ k, map_smul]
+
+/-- The Fock ladder `y n = (a†(f))ⁿ Ω`. -/
+noncomputable def y (f : h) : ℕ → BoseFockSpace h
+  | 0 => vacuum h
+  | n + 1 => creation h f (y f n)
+
+lemma FP_y (f : h) : ∀ n, FP (y f n)
+  | 0 => ⟨1, fun n hn => by
+      show (vacuum h).1 n = 0
+      simp only [vacuum]
+      exact lp.single_apply_ne 2 0 _ (by omega)⟩
+  | n + 1 => FP_creation f _ (FP_y f n)
+
+/-- `a(f) (a†(f))ⁿ⁺¹ Ω = (n+1)‖f‖² (a†(f))ⁿ Ω`. -/
+lemma ann_y (f : h) : ∀ n : ℕ,
+    annihilation h f (y f (n + 1)) = (((n : ℂ) + 1) * (inner (𝕜 := ℂ) f f)) • y f n
+  | 0 => by
+      have hccr := ccr_vacuum h f f
+      rw [vacuum_annihilation, creation_zero, sub_zero] at hccr
+      show annihilation h f (creation h f (vacuum h)) = _
+      rw [hccr]
+      norm_num
+      rfl
+  | n + 1 => by
+      have hFP := FP_y f (n + 1)
+      have hccr := ccr h f f (y f (n + 1)) hFP
+      -- a(f)(a†(f) Ψ) = ⟨f,f⟩ • Ψ + a†(f)(a(f) Ψ)
+      have hstep : annihilation h f (creation h f (y f (n + 1)))
+          = (inner (𝕜 := ℂ) f f) • y f (n + 1)
+            + creation h f (annihilation h f (y f (n + 1))) := by
+        rw [← hccr]; abel
+      show annihilation h f (creation h f (y f (n + 1))) = _
+      rw [hstep, ann_y f n,
+          creation_smul_of_finite f _ (y f n) (FP_y f n)]
+      show (inner (𝕜 := ℂ) f f) • y f (n + 1)
+            + (((n : ℂ) + 1) * (inner (𝕜 := ℂ) f f)) • creation h f (y f n) = _
+      show (inner (𝕜 := ℂ) f f) • y f (n + 1)
+            + (((n : ℂ) + 1) * (inner (𝕜 := ℂ) f f)) • y f (n + 1) = _
+      rw [← add_smul]
+      congr 1
+      push_cast
+      ring
+
+/-- `y f n` is supported in sector `n`. -/
+lemma y_support (f : h) : ∀ n k, k ≠ n → (y f n).1 k = 0
+  | 0, k, hk => by
+      show (vacuum h).1 k = 0
+      simp only [vacuum]
+      exact lp.single_apply_ne 2 0 _ hk
+  | n + 1, 0, _ => creation_sector0 h f (y f n)
+  | n + 1, k + 1, hk => by
+      show (creation h f (y f n)).1 (k + 1) = 0
+      rw [creation_coe_succ f (y f n) (FP_y f n) k,
+          y_support f n k (by omega), map_zero]
+
+lemma y_eq_single (f : h) (n : ℕ) : y f n = lp.single 2 n ((y f n).1 n) := by
+  apply Subtype.ext; funext k
+  by_cases hk : k = n
+  · subst hk; exact (lp.single_apply_self 2 k _).symm
+  · rw [y_support f n k hk]
+    exact (lp.single_apply_ne 2 n _ hk).symm
+
+lemma norm_y_eq (f : h) (n : ℕ) : ‖y f n‖ = ‖(y f n).1 n‖ := by
+  conv_lhs => rw [y_eq_single f n]
+  exact lp.norm_single (by norm_num) n _
+
+/-- `‖(a†)ⁿ⁺¹Ω‖² = (n+1)‖f‖²‖(a†)ⁿΩ‖²` — the √(n+1) growth. -/
+lemma norm_y_rec (f : h) (n : ℕ) :
+    ‖y f (n + 1)‖ ^ 2 = ((n : ℝ) + 1) * ‖f‖ ^ 2 * ‖y f n‖ ^ 2 := by
+  have hadj := creation_adjoint h f (y f n) (y f (n + 1))
+      (creMem f (y f n) (FP_y f n)) (annMem f (y f (n + 1)) (FP_y f (n + 1)))
+  rw [show creation h f (y f n) = y f (n + 1) from rfl, ann_y f n,
+      inner_smul_right] at hadj
+  simp only [inner_self_eq_norm_sq_to_K] at hadj
+  have hc : ((‖y f (n+1)‖ ^ 2 : ℝ) : ℂ)
+      = ((((n : ℝ) + 1) * ‖f‖ ^ 2 * ‖y f n‖ ^ 2 : ℝ) : ℂ) := by
+    push_cast
+    exact hadj
+  exact_mod_cast hc
+
+lemma norm_y_pos (f : h) (hf : f ≠ 0) : ∀ n, 0 < ‖y f n‖
+  | 0 => by
+      show 0 < ‖vacuum h‖
+      rw [vacuum_norm]; norm_num
+  | n + 1 => by
+      have hrec := norm_y_rec f n
+      have hprev := norm_y_pos f hf n
+      have hfpos : (0:ℝ) < ‖f‖ := norm_pos_iff.mpr hf
+      have hsq : 0 < ‖y f (n+1)‖ ^ 2 := by rw [hrec]; positivity
+      nlinarith [norm_nonneg (y f (n+1))]
+
+/-! ### The escaper -/
+
+noncomputable def escCoef (f : h) (n : ℕ) : ℂ :=
+  ((1 / ((n + 1 : ℝ) * ‖y f n‖) : ℝ) : ℂ)
+
+noncomputable def esc (f : h) (n : ℕ) : BosonNParticleSpace h n :=
+  escCoef f n • (y f n).1 n
+
+lemma norm_esc (f : h) (hf : f ≠ 0) (n : ℕ) :
+    ‖esc f n‖ = 1 / ((n : ℝ) + 1) := by
+  have hy : (0:ℝ) < ‖y f n‖ := norm_y_pos f hf n
+  have hn : (0:ℝ) < (n : ℝ) + 1 := by positivity
+  have hsec : ‖(y f n).1 n‖ = ‖y f n‖ := (norm_y_eq f n).symm
+  show ‖escCoef f n • (y f n).1 n‖ = _
+  rw [norm_smul, hsec]
+  have : ‖escCoef f n‖ = 1 / (((n : ℝ) + 1) * ‖y f n‖) := by
+    show ‖((1 / (((n : ℝ) + 1) * ‖y f n‖) : ℝ) : ℂ)‖ = _
+    rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+  rw [this]
+  field_simp
+
+lemma cre_esc_eq (f : h) (n : ℕ) :
+    creationH h f n (esc f n) = escCoef f n • (y f (n + 1)).1 (n + 1) := by
+  show creationH h f n (escCoef f n • (y f n).1 n) = _
+  rw [map_smul, ← creation_coe_succ f (y f n) (FP_y f n) n]
+  rfl
+
+lemma norm_cre_esc (f : h) (hf : f ≠ 0) (n : ℕ) :
+    ‖creationH h f n (esc f n)‖ = ‖f‖ / Real.sqrt ((n : ℝ) + 1) := by
+  have hy : (0:ℝ) < ‖y f n‖ := norm_y_pos f hf n
+  have hn : (0:ℝ) < (n : ℝ) + 1 := by positivity
+  have hy1 : ‖(y f (n+1)).1 (n+1)‖ = ‖y f (n+1)‖ := (norm_y_eq f (n+1)).symm
+  have hrec := norm_y_rec f n
+  have hnext : ‖y f (n+1)‖ = Real.sqrt ((n : ℝ) + 1) * ‖f‖ * ‖y f n‖ := by
+    have hnn : (0:ℝ) ≤ Real.sqrt ((n : ℝ) + 1) * ‖f‖ * ‖y f n‖ := by positivity
+    have : (Real.sqrt ((n : ℝ) + 1) * ‖f‖ * ‖y f n‖) ^ 2
+        = ((n : ℝ) + 1) * ‖f‖ ^ 2 * ‖y f n‖ ^ 2 := by
+      have hs : Real.sqrt ((n:ℝ) + 1) ^ 2 = (n : ℝ) + 1 :=
+        Real.sq_sqrt (le_of_lt hn)
+      nlinarith [hs]
+    nlinarith [norm_nonneg (y f (n+1)), hrec, this]
+  rw [cre_esc_eq, norm_smul, hy1, hnext]
+  have hc : ‖escCoef f n‖ = 1 / (((n : ℝ) + 1) * ‖y f n‖) := by
+    show ‖((1 / (((n : ℝ) + 1) * ‖y f n‖) : ℝ) : ℂ)‖ = _
+    rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+  rw [hc]
+  have hsq : Real.sqrt ((n:ℝ) + 1) > 0 := Real.sqrt_pos.mpr hn
+  have hs2 : Real.sqrt ((n:ℝ)+1) * Real.sqrt ((n:ℝ)+1) = (n:ℝ)+1 :=
+    Real.mul_self_sqrt (le_of_lt hn)
+  field_simp
+  nlinarith [hs2, hy.le, norm_nonneg f]
+
+/-! ### Summability: Φ ∈ lp² but a†(f)Φ ∉ lp² -/
+
+lemma esc_memℓp (f : h) (hf : f ≠ 0) : Memℓp (esc f) 2 := by
+  apply memℓp_gen
+  have hfun : (fun n : ℕ => ‖esc f n‖ ^ (2 : ENNReal).toReal)
+      = fun n : ℕ => (1 / ((n : ℝ) + 1)) ^ (2 : ℕ) := by
+    funext n
+    rw [norm_esc f hf n]
+    rw [show (2 : ENNReal).toReal = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+  rw [hfun]
+  have hs : Summable (fun n : ℕ => 1 / ((n : ℝ) + 1) ^ (2 : ℕ)) := by
+    have := (summable_nat_add_iff (f := fun n : ℕ => 1 / ((n : ℝ)) ^ (2 : ℕ)) 1).mpr
+      (Real.summable_one_div_nat_pow.mpr one_lt_two)
+    simpa using this
+  refine hs.congr (fun n => ?_)
+  rw [div_pow, one_pow]
+
+/-- **The escaper.** `Φ = ⟨esc f, …⟩` lies in `lp²` but its creation image does not. -/
+lemma esc_creComp_not_memℓp (f : h) (hf : f ≠ 0) :
+    ¬ Memℓp (fun n => match n with
+      | 0 => (0 : BosonNParticleSpace h 0)
+      | k + 1 => creationH h f k
+          ((⟨esc f, esc_memℓp f hf⟩ : BoseFockSpace h).1 k)) 2 := by
+  intro hm
+  rw [memℓp_gen_iff (by norm_num : (0:ℝ) < (2 : ENNReal).toReal)] at hm
+  have hshift := (summable_nat_add_iff (k := 1)).mpr hm
+  have hfun : (fun n : ℕ => ‖(match n + 1 with
+      | 0 => (0 : BosonNParticleSpace h 0)
+      | k + 1 => creationH h f k
+          ((⟨esc f, esc_memℓp f hf⟩ : BoseFockSpace h).1 k) : BosonNParticleSpace h (n+1))‖
+        ^ (2 : ENNReal).toReal)
+      = fun n : ℕ => ‖f‖ ^ 2 / ((n : ℝ) + 1) := by
+    funext n
+    show ‖creationH h f n (esc f n)‖ ^ (2 : ENNReal).toReal = _
+    rw [norm_cre_esc f hf n,
+        show (2 : ENNReal).toReal = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+    have hn : (0:ℝ) < (n : ℝ) + 1 := by positivity
+    rw [div_pow, Real.sq_sqrt (le_of_lt hn)]
+  rw [hfun] at hshift
+  have hff : (0:ℝ) < ‖f‖ ^ 2 := by positivity
+  have hharm : ¬ Summable (fun n : ℕ => 1 / ((n : ℝ) + 1)) := by
+    intro hc
+    exact Real.not_summable_one_div_natCast
+      ((summable_nat_add_iff (f := fun n : ℕ => 1 / (n : ℝ)) 1).mp (by simpa using hc))
+  apply hharm
+  have := hshift.mul_left (‖f‖ ^ 2)⁻¹
+  refine this.congr (fun n => ?_)
+  field_simp
+
+theorem exists_creation_domain_escaper (f : h) (hf : f ≠ 0) :
+    ∃ Φ : BoseFockSpace h, ¬ Memℓp (fun n => match n with
+      | 0 => (0 : BosonNParticleSpace h 0)
+      | k + 1 => creationH h f k (Φ.1 k)) 2 :=
+  ⟨⟨esc f, esc_memℓp f hf⟩, esc_creComp_not_memℓp f hf⟩
+
+end DomainEscaper
 
 end BoseFockSpace
 
