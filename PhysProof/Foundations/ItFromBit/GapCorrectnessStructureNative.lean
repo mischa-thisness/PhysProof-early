@@ -438,7 +438,10 @@ theorem gapDetectorBitmapAST_decomp :
     gapDetectorBitmapAST = bitmapPhases14 ++ bitmapScanLoop ++ bitmapPhase6 := by
   -- NOTE: This is a definitional equality between two concrete lists.
   -- Both sides expand to the same list of BFInstruction constructors.
-  native_decide
+  -- s904: kernel `decide` (zero axioms); was `native_decide` — one of the five
+  -- load-bearing sites that never mention `bfRun` and close in the kernel
+  -- (prop-2026-09-09-003).
+  decide
 
 /-! ### BF Input-Insensitivity Infrastructure
 
@@ -765,7 +768,7 @@ def bitmapPhases24 : List BFInstruction :=
 /-- bitmapPhases14 = [.input] ++ bitmapPhases24 -/
 theorem bitmapPhases14_split :
     bitmapPhases14 = [.input] ++ bitmapPhases24 := by
-  native_decide
+  decide  -- s904: kernel `decide` (zero axioms); was `native_decide`
 
 /-- Boolean version of noInput for a single instruction, with well-founded
 recursion via sizeOf. -/
@@ -824,11 +827,11 @@ theorem BFProg.noInputBool_imp (prog : List BFInstruction) :
 
 /-- bitmapPhases24 has no input instructions (recursive). -/
 theorem bitmapPhases24_noInput : BFProg.noInput bitmapPhases24 := by
-  apply BFProg.noInputBool_imp; native_decide
+  apply BFProg.noInputBool_imp; decide  -- s904: was `native_decide`
 
 /-- bitmapPhase6 has no input instructions (recursive). -/
 theorem bitmapPhase6_noInput : BFProg.noInput bitmapPhase6 := by
-  apply BFProg.noInputBool_imp; native_decide
+  apply BFProg.noInputBool_imp; decide  -- s904: was `native_decide`
 
 /-! ### Phase 1 Input Step
 

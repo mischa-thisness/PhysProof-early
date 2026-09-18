@@ -85,6 +85,7 @@ breaks: the drawing shows one finite fixed run, whereas the theorem is a step-fo
 -/
 
 import PhysProof.Foundations.ItFromBit.Brainfuck
+import PhysProof.Util.AssertPureKernel
 
 /- REFERENCES
 TEXTBOOK: Winskel, The Formal Semantics of Programming Languages (1993)
@@ -331,40 +332,61 @@ theorem bfRun_agrees_with_step (prog : List BFInstruction) (s : BFState)
       exact ⟨m + 1, by omega,
              BFMultiStep.step m (prog, s) (prog'', s'') ([], finalState) hstep hmulti⟩
 
-/-! ## 6. Fast BF Interpreter for native_decide Compilation
+/-! ## 6. The ByteArray interpreter — retained as the subject of a refutation
 
-The spec-level BFState uses `tape : Int → UInt8`. Each `BFState.write` creates
-a new closure `fun i => if i == ptr then v else old_tape i`. After 600+ BF steps,
-the tape is a chain of hundreds of nested closures. Lean's native code generator
-compiles each closure as a separate C function, producing thousands of native
-declarations per `native_decide` proof — the root cause of ~45 min build times.
+**Status (session 904, `prop-2026-09-09-003`, option A).** From its
+introduction until s904 this section attached `@[implemented_by bfRunImplFast]`
+to `bfRun` and `@[implemented_by bfRunOnInputImplFast]` to `bfRunOnInput`, so
+that `native_decide` and `#eval` ran a 4096-cell `ByteArray` tape instead of the
+spec's `tape : Int → UInt8`. Both attributes were REMOVED in s904. The fast
+interpreter is kept only so that the kernel can state, in this file and against
+the real definitions rather than a copy, exactly what was wrong with the swap:
 
-This section defines a ByteArray-backed fast interpreter used via `@[implemented_by]`.
-The logical definitions (`bfRun`, `bfRunOnInput`) are unchanged. Only the native code
-generator uses the fast implementation.
+* `bfRunOnInputImplFast_ne_bfRunOnInput` — the fast interpreter is NOT
+  extensionally equal to `bfRunOnInput`. Witness: the three-instruction program
+  `bfNegCellWitness = [.moveLeft, .increment, .output]`. The spec writes cell
+  `-1` and reads back `1`; the fast tape has no cell `-1`, silently drops the
+  write, and outputs `0`. Both evaluations are `decide +kernel`, zero axioms.
+* `nonneg_window_impl_agreement_yields_false` — the same fact in hypothesis form
+  over an abstract `impl`, so the record survives any later deletion of the
+  fast interpreter.
 
-Trust level, restated precisely in s787. The sentence here used to read "proofs still
-see the original spec", full stop. That was FALSE for exactly the proofs this section
-exists to serve: `@[implemented_by]` swaps the COMPILED implementation, and
-`native_decide` evaluates through the compiled path, so every `native_decide` fact
-about `bfRun` was really a fact about `bfRunImplFast` — a hand-written ByteArray
-interpreter that carries no proof obligation to agree with `bfRun`, and which no
-theorem anywhere in this repository relates to it. That is a strictly deeper trust
-assumption than `native_decide` alone, and it went undisclosed.
+**Why this is a soundness repair, not an optimisation choice.** `@[implemented_by]`
+carries no proof obligation, and `native_decide` evaluates through the compiled
+path, so every `native_decide` fact about `bfRun*` was really a fact about
+`bfRunImplFast` — and the two disagree. From `decide +kernel` (`some [1]`) and
+`native_decide` (`some [0]`) on the witness program, `False` closed (s903 audit
+probe). A pointer-range trace over the spec shows every live BF program stays
+inside `[0, 4096)`, so no live theorem was actually false; but 8 of the 23
+load-bearing `native_decide` axioms in the closure of `gapDetectorBitmap_correct`
+assert that cells `-601..-2` are zero after a run, and under the swap those 600
+checks per run were true BY CONSTRUCTION of `BFStateFast.toBFState` (which
+returns `0` off its window). They are real checks now.
 
-It is now true again, for 81 of the 88 sites. Session 787 converted the ItFromBit
-subtree to kernel `decide` / `decide +kernel`, and the KERNEL never consults
-`@[implemented_by]` — it reduces the original definition. So for those proofs the
-attribute is a pure `#eval` convenience with no bearing on the trust base.
+**What the fast path was said to buy, and what it actually cost to drop.** The
+sentence this header used to carry — each tape closure "compiled as a separate C
+function … the root cause of ~45 min build times" — is refuted by measurement:
+the closure is a runtime value compiled once, and the compiled SPEC runs the
+heaviest bitmap check (256 programs × 22 000 fuel) in 1.1 s. What is slow is
+the spec tape's O(writes)-per-lookup closure chain against an O(1) array, on
+the one theorem family that performs ~1200 lookups on each of ~16 000 runs: the
+four `scanBody_wideTapeCheck_*` in `GapCorrectnessStructureScanChecks.lean`,
+≈3.6 min each, ≈15 min of build in total. Mischa priced and accepted that cost
+in s904.
 
-Seven sites still use `native_decide` and therefore still route through this swap:
-`bitmap_correct_{zero,nonzero}_tail` (GapCorrectnessComputation.lean) and the five
-`scan_iter_frame_*` (GapCorrectnessFrames.lean). Those are the goals in the 10^6-plus
-interpreter-step range, where kernel reduction dies at `whnf`; each is disclosed at
-its own site with the measurement. Nothing headline depends on them.
-
-The honest way to close the remaining gap is a proof that `bfRunFast` agrees with
-`bfRun`, which does not exist and would be a real piece of work.
+**Trust base after s904.** `native_decide` remains at 34 sites in this subtree
+(`GapCorrectnessComputation`, `GapCorrectnessFrames`,
+`GapCorrectnessStructureNative`, `GapCorrectnessStructureScanChecks`), every
+one a `bfRun*` evaluation in the 10⁵–10⁷ interpreter-step range where kernel
+reduction dies (the full 256-case `phases14` check did not finish in 28 min
+under `decide +kernel`, s903). Each generates a per-use axiom
+`<decl>._native.native_decide.ax_N_M` on this toolchain (v4.30.0-rc1) — NOT
+`Lean.ofReduceBool`, which appears in no declaration closure in this
+repository. Those sites now evaluate the SPEC through the compiler: compiler
+trust, and nothing deeper. Eight further sites that never mention `bfRun` were
+converted to kernel `decide` in s904 (five of them load-bearing on
+`gapDetectorBitmap_correct`). `it_from_bit` and `gapDetectorUnary_correct` were
+and remain the bare kernel trio (`propext`, `Classical.choice`, `Quot.sound`).
 See docs/AXIOM-LEDGER.md section 3. -/
 
 /-- Fast BF state using ByteArray instead of closure-chain tape.
@@ -445,19 +467,71 @@ private def bfRunFast (prog : List BFInstruction) (sf : BFStateFast) :
     | none => some sf
     | some (prog', sf') => bfRunFast prog' sf' fuel
 
-/-- Fast implementation of `bfRun` — converts BFState ↔ BFStateFast at boundaries.
-    Used via `@[implemented_by]` so native_decide sees array ops instead of closures. -/
+/-- The ByteArray-tape run, converting `BFState ↔ BFStateFast` at the
+    boundaries. Until s904 this was `@[implemented_by]`-swapped in for `bfRun`;
+    it is retained only as the subject of the refutation below. -/
 private def bfRunImplFast (prog : List BFInstruction) (s : BFState) (fuel : Nat) :
     Option BFState :=
   (bfRunFast prog (BFStateFast.ofBFState s) fuel).map BFStateFast.toBFState
 
-/-- Fast implementation of `bfRunOnInput` — avoids BFState conversion entirely. -/
+/-- The ByteArray-tape run on a fresh input state. Until s904 this was
+    `@[implemented_by]`-swapped in for `bfRunOnInput`; retained as the subject
+    of `bfRunOnInputImplFast_ne_bfRunOnInput`. -/
 private def bfRunOnInputImplFast (prog : List BFInstruction) (inp : List UInt8)
     (fuel : Nat) : Option (List UInt8) :=
   (bfRunFast prog (BFStateFast.initial inp) fuel).map BFStateFast.outputBuf
 
-attribute [implemented_by bfRunImplFast] bfRun
-attribute [implemented_by bfRunOnInputImplFast] bfRunOnInput
+-- s904: `attribute [implemented_by bfRunImplFast] bfRun` and
+-- `attribute [implemented_by bfRunOnInputImplFast] bfRunOnInput` were REMOVED here
+-- (prop-2026-09-09-003, option A). The theorems below are why.
+
+/-! ### 6a. Kernel refutation of the `@[implemented_by]` swap (session 904)
+
+Three instructions: step left off the origin, increment, output. The spec tape
+is `Int → UInt8`, so cell `-1` exists and is written; the fast tape's window is
+`[0, 4096)`, so the write is dropped. -/
+
+/-- The witness program for the spec/fast disagreement. -/
+def bfNegCellWitness : List BFInstruction :=
+  [BFInstruction.moveLeft, BFInstruction.increment, BFInstruction.output]
+
+/-- **Kernel fact.** The spec interpreter writes at cell `-1` and reads it back. -/
+theorem bfRunOnInput_bfNegCellWitness :
+    bfRunOnInput bfNegCellWitness [] 10 = some [1] := by
+  decide +kernel
+
+/-- **Kernel fact.** The ByteArray interpreter has no cell `-1` and outputs `0`
+    on the same program. The kernel CAN evaluate the `ByteArray` code — this is
+    `decide +kernel` against the real private definition, not a copy. -/
+private theorem bfRunOnInputImplFast_bfNegCellWitness :
+    bfRunOnInputImplFast bfNegCellWitness [] 10 = some [0] := by
+  decide +kernel
+
+/-- **Unconditional refutation of the s7xx `@[implemented_by]` swap.** The fast
+    interpreter is not extensionally equal to `bfRunOnInput`, so an attribute
+    that made `native_decide` evaluate the former in place of the latter was
+    unsound. Zero axioms: both sides are kernel evaluations. -/
+theorem bfRunOnInputImplFast_ne_bfRunOnInput :
+    bfRunOnInputImplFast ≠ bfRunOnInput := by
+  intro h
+  have hc := congrFun (congrFun (congrFun h bfNegCellWitness) []) 10
+  rw [bfRunOnInputImplFast_bfNegCellWitness, bfRunOnInput_bfNegCellWitness] at hc
+  exact absurd hc (by decide)
+
+/-- **Hypothesis-form refutation of what the attribute silently asserted.** Any
+    implementation that answers `some [0]` on `bfNegCellWitness` is not
+    extensionally equal to `bfRunOnInput`. Stated over an abstract `impl` so the
+    record survives deletion of the fast interpreter. -/
+theorem nonneg_window_impl_agreement_yields_false
+    (impl : List BFInstruction → List UInt8 → Nat → Option (List UInt8))
+    (hagree : ∀ prog inp fuel, impl prog inp fuel = bfRunOnInput prog inp fuel)
+    (hwindow : impl bfNegCellWitness [] 10 = some [0]) : False := by
+  rw [hagree, bfRunOnInput_bfNegCellWitness] at hwindow
+  exact absurd hwindow (by decide)
+
+assert_pure_kernel bfRunOnInput_bfNegCellWitness
+assert_pure_kernel bfRunOnInputImplFast_ne_bfRunOnInput
+assert_pure_kernel nonneg_window_impl_agreement_yields_false
 
 /-! ## 7. Demonstrations -/
 

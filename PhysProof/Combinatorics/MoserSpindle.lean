@@ -138,7 +138,8 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option linter.style.longLine false
 -- The three `decide` calls enumerate `Fin 7 → Fin n` (2187 and 16384 functions).
--- Kernel reduction, not `native_decide`: this project forbids `ofReduceBool`,
+-- Kernel reduction, not `native_decide`: this project keeps compiler-trust
+-- axioms (`<decl>._native.native_decide.ax_N_M`) out of its headline closures,
 -- so the cost is paid honestly in recursion depth and heartbeats.
 set_option maxRecDepth 40000
 set_option maxHeartbeats 2000000

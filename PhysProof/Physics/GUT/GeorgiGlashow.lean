@@ -552,7 +552,8 @@ def fiveBarRep : LieGroupRep SU5 (Fin 5 → ℂ) where
     Reference: Georgi & Glashow (1974), Baez & Huerta §3.3
 
     Trust base (s787): this was `native_decide` until session 787, which put
-    `Lean.ofReduceBool`-style compiler trust under a grand-unification result
+    a compiler-trust axiom (`<decl>._native.native_decide.ax_N_M` on this
+    toolchain) under a grand-unification result
     in order to compute a binomial coefficient. Plain `decide` reduces
     `Nat.choose 5 2 = 10` in the kernel, so the declaration is now pure —
     `assert_pure_kernel` below makes that a build invariant rather than a

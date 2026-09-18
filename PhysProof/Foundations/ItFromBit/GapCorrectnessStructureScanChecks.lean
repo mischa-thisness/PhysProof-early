@@ -438,7 +438,7 @@ The loop body [...] has no input, and .moveRight has no input. -/
 private theorem scanBody_suffix_noInput :
     BFProg.noInput [.loop [.loop [.decrement], .moveLeft, .moveLeft,
       .loop [.decrement], .increment, .moveRight, .moveRight], .moveRight] := by
-  apply BFProg.noInputBool_imp; native_decide
+  apply BFProg.noInputBool_imp; decide  -- s904: was `native_decide`
 
 -- For the bitmap scan loop, two runs from states that agree mod input
 -- produce agreeing results on the post-body instructions (after .input reads v).
@@ -501,7 +501,7 @@ def mkBitmapScanState (c8 c9 c10 : UInt8) (counter : UInt8)
 /-- bitmapScanLoop is exactly [.loop scanBody]. -/
 theorem bitmapScanLoop_eq_loop_scanBody :
     bitmapScanLoop = [.loop scanBody] := by
-  native_decide
+  decide  -- s904: kernel `decide` (zero axioms); was `native_decide`
 
 -- NOTE: scanBody_stateEq_check and scanBody_stateEq were removed.
 -- The BFState tape is Int -> UInt8 (function type), which doesn't have BEq/DecidableEq,
@@ -597,11 +597,11 @@ def scanBodySuffix : List BFInstruction :=
 
 theorem scanBody_eq_prefix_suffix :
     scanBody = scanBodyPrefix ++ scanBodySuffix := by
-  native_decide
+  decide  -- s904: kernel `decide` (zero axioms); was `native_decide`
 
 /-- The scan body suffix has no input instructions. -/
 theorem scanBodySuffix_noInput : BFProg.noInput scanBodySuffix := by
-  apply BFProg.noInputBool_imp; native_decide
+  apply BFProg.noInputBool_imp; decide  -- s904: was `native_decide`
 
 -- Running the scan body prefix on mkBitmapScanState with inputBuf = v :: rest
 -- produces a known intermediate state after 3 steps.

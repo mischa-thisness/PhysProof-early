@@ -339,9 +339,13 @@ theorem it_from_bit (spec : FiniteSpectrum) (fuel : Nat)
     simp
 
 -- Axiom audit: it_from_bit is sorry-free (gapDetectorUnary_correct is fully
--- proved; the assert_no_sorry guard below enforces this). It should depend
--- only on Lean's standard axioms (plus Lean.ofReduceBool where native_decide
--- lemmas sit in the cone). No physics axioms and no sorryAx should appear.
+-- proved; the assert_no_sorry guard below enforces this). Its closure is
+-- exactly Lean's three standard axioms (verified s903/s904: no native_decide
+-- axiom sits in this cone — the unary chain is kernel `decide`). Note for
+-- readers of older comments: on this toolchain a native_decide site surfaces
+-- as a per-use `<decl>._native.native_decide.ax_N_M` axiom, not as
+-- `Lean.ofReduceBool`, which appears in no closure in this repository.
+-- No physics axioms and no sorryAx should appear.
 #print axioms it_from_bit
 
 end PhysProof

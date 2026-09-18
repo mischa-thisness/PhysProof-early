@@ -162,12 +162,17 @@ only seven constants have been exact since the 2019 SI redefinition, and
 ### Not kernel-checked: the compiler-trust chain
 
 `native_decide` discharges a goal by running the **compiled** evaluator and
-adds `Lean.ofReduceBool` — a trust assumption on the Lean compiler and the CPU,
-strictly outside the kernel. 104 sites live under `PhysProof/`.
+adds a per-use axiom `<decl>._native.native_decide.ax_N_M` (on the current
+toolchain; older releases emitted the single `Lean.ofReduceBool`, which now
+appears in no closure in this repository) — a trust assumption on the Lean
+compiler and the CPU, strictly outside the kernel. Since s904 all remaining
+tactic sites are in `PhysProof/Foundations/ItFromBit/`; `it_from_bit` itself
+is the bare kernel trio.
 
-The project already discloses this for `it_from_bit` (`ItFromBit.lean:344`
-names `Lean.ofReduceBool` explicitly). What is **not** disclosed anywhere is
-the second link:
+The project discloses the compiler-trust link at each site. What was **not**
+disclosed until the s903 audit — and was repaired in s904 by dropping the
+attribute and landing `bfRunOnInputImplFast_ne_bfRunOnInput` — is the second
+link:
 
 ```lean
 attribute [implemented_by bfRunImplFast]        bfRun

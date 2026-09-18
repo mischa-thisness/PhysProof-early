@@ -233,9 +233,10 @@ theorem — Wheeler's "bits" are measurement outcomes, not pre-existing values. 
 now contains no open sorrys, and two honesty qualifications (s648 audit) govern how that
 should be read. First, kernel_simulable_by_bf is proved, but its two native_decide
 closures — like the It-from-Bit chain's imported BF-execution lemmas — place
-Lean.ofReduceBool (trust in the Lean compiler) in the axiom trace, a strictly larger
-trust base than Lean's three standard axioms; the axiom-trail comment in Part VI
-discloses this. Second, digital_physics_bootstrap was restated so its It-from-Bit
+native_decide's compiler-trust axioms in the axiom trace (on this toolchain a per-use
+`<decl>._native.native_decide.ax_N_M` for each site, not the single `Lean.ofReduceBool`
+of older releases), a strictly larger trust base than Lean's three standard axioms; the
+axiom-trail comment in Part VI discloses this. Second, digital_physics_bootstrap was restated so its It-from-Bit
 hypothesis is load-bearing: it now concludes a detector-output-iff-gap biconditional for
 every finite spectral approximation, instead of repackaging its own hypothesis as the
 old P -> Q -> Q form did. Instantiating the approximation at the kernel's own
@@ -412,9 +413,10 @@ can inherit.
 Reference: Church-Turing thesis; TuringComplete.lean; Carneiro,
 arXiv:2403.14064
 
-Trust base (s648 disclosure): the two `native_decide` closures below
-place `Lean.ofReduceBool` (compiler trust) in this theorem's axiom
-trace — see the axiom-trail comment in Part VI. -/
+Trust base (s648 disclosure, axiom names corrected s904): the two
+`native_decide` closures below place two per-use compiler-trust axioms
+(`<decl>._native.native_decide.ax_N_M`) in this theorem's axiom trace — see
+the axiom-trail comment in Part VI. -/
 theorem kernel_simulable_by_bf
     (decision : KernelDecision)
     (computation : KernelComputation) :
@@ -653,9 +655,9 @@ def reductionPhysicsCorrespondence : KernelReduction → String
 theorem all_reductions_are_physical (r : KernelReduction) :
     (reductionPhysicsCorrespondence r).length > 0 := by
   -- s648: `decide` (kernel-checked) replaces `native_decide` here so this
-  -- lemma does not pull `Lean.ofReduceBool` (compiler trust) into the
-  -- trace via THIS path; the goals are five string-length checks the
-  -- kernel evaluates directly.
+  -- lemma does not pull a compiler-trust axiom into the trace via THIS
+  -- path; the goals are five string-length checks the kernel evaluates
+  -- directly.
   cases r <;> decide
 
 /-- **Theorem: The Universe Is a Type Checker.**
@@ -751,11 +753,14 @@ theorem universe_is_typechecker :
 -- s648 DISCLOSURE: the closure of gapDetectorUnary_correct
 -- (GapCorrectness.lean) runs through the imported BF-execution lemmas of
 -- GapCorrectnessComputation.lean / GapCorrectnessStructureNative.lean,
--- whose ~50 `native_decide` closures evaluate the BF interpreter via its
--- compiled `implemented_by` fast path (Interpreter.lean). The live trace
--- of `universe_is_typechecker` therefore ALSO contains `Lean.ofReduceBool`
--- — trust in the Lean compiler, a strictly larger trust base than the
--- three standard axioms. The same applies to `kernel_simulable_by_bf`
+-- whose `native_decide` closures evaluate the BF interpreter through the
+-- compiler (until s904 via an `@[implemented_by]` ByteArray fast path that
+-- was kernel-refuted as NOT spec-equal — Interpreter.lean §6a; since s904
+-- the compiled spec itself). The live trace of `universe_is_typechecker`
+-- therefore ALSO contains those sites' per-use compiler-trust axioms
+-- (`<decl>._native.native_decide.ax_N_M`; not `Lean.ofReduceBool`) — trust
+-- in the Lean compiler, a strictly larger trust base than the three
+-- standard axioms. The same applies to `kernel_simulable_by_bf`
 -- above (two `native_decide` closures in its own proof). An earlier
 -- version of this comment omitted the compiler dependency;
 -- `assert_pure_kernel` (which allows only
