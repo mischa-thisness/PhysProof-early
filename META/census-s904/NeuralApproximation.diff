@@ -1,0 +1,58 @@
+diff --git a/PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean b/PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean
+index 0cf3b40d8..0597577db 100644
+--- a/PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean
++++ b/PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean
+@@ -94,6 +94,7 @@ import PhysProof.Targets.NeuralVerification
+ import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+ import Mathlib.Algebra.MvPolynomial.Eval
+ import Mathlib.Util.AssertNoSorry
++import PhysProof.Util.AssertPureKernel
+ 
+ namespace PhysProof
+ 
+@@ -130,6 +131,45 @@ structure CertifiedNeuralApprox (n k : ℕ)
+   approx_bound : ∀ x ∈ domain,
+     ∀ i : Fin k, |reluMLP W₁ b₁ W₂ b₂ x i - f x i| ≤ ε
+ 
++/-- **Inhabitation guard (session 904).** The constant ReLU network — one
++    hidden unit, zero weights, zero first-layer bias, output bias `c` —
++    certifies the CONSTANT target `fun _ => c` on ANY domain with ANY error
++    budget `ε > 0`, since its output is identically `c` and `|c i - c i| = 0`.
++
++    This witness is DEGENERATE: the network computes nothing (every weight
++    is zero), the target is constant, and the error is exactly zero, so it
++    carries none of the Universal Approximation content — it does NOT show
++    that a nonconstant `f` on a compact `K` is ReLU-approximable. It is the
++    anonymous `{ hiddenDim := 1, W₁ := 0, b₁ := 0, W₂ := 0, b₂ := …, … }`
++    witness family already used inside `universal_approximation_certified_unconditional`
++    (cases K = ∅, k = 0, n = 0, K = {x₀}) and `neural_extends_bf_gap_detector`
++    (`c = 0`), LIFTED to a named def so the witness census sees a producer.
++    Named `def` rather than `example` for that reason. -/
++noncomputable def trivialCertifiedNeuralApprox (n k : ℕ) (c : Fin k → ℝ)
++    (domain : Set (Fin n → ℝ)) (ε : ℝ) (hε : 0 < ε) :
++    CertifiedNeuralApprox n k (fun _ => c) domain where
++  hiddenDim := 1
++  W₁ := 0
++  b₁ := 0
++  W₂ := 0
++  b₂ := c
++  ε := ε
++  ε_pos := hε
++  approx_bound := by
++    intro x _ i
++    simp only [reluMLP, Finset.univ_unique, Fin.default_eq_zero, Fin.isValue,
++      Matrix.zero_apply, zero_mul, Finset.sum_const_zero, Pi.zero_apply, add_zero,
++      zero_add, sub_self, abs_zero]
++    exact hε.le
++
++theorem certifiedNeuralApprox_nonempty (n k : ℕ) (c : Fin k → ℝ)
++    (domain : Set (Fin n → ℝ)) :
++    Nonempty (CertifiedNeuralApprox n k (fun _ => c) domain) :=
++  ⟨trivialCertifiedNeuralApprox n k c domain 1 one_pos⟩
++
++assert_no_sorry certifiedNeuralApprox_nonempty
++assert_pure_kernel certifiedNeuralApprox_nonempty
++
+ /-! ### Universal approximation theorem (certified form) -/
+ 
+ /-- **Universal Approximation Theorem (certified form).**

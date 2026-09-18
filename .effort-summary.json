@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-09T02:54:43Z",
+  "generated_at": "2026-09-18T18:41:35Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,14 +8,14 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 12,
-    "total_attackable": 6,
+    "total_open": 10,
+    "total_attackable": 4,
     "total_fatigued_blocker": 0,
     "total_permanent": 29,
-    "red": 4,
+    "red": 2,
     "yellow": 2,
     "green": 0,
-    "zero_attempts": 4,
+    "zero_attempts": 0,
     "with_postmortem": 5
   },
   "strategy_families": [
@@ -40,119 +40,67 @@
   ],
   "targets": [
     {
-      "name": "def adjointFieldMap_vec",
-      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 346,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 0,
-      "real_attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem adjointFieldMap_vec_spec",
-      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 361,
-      "status": "open",
-      "difficulty": "trivial",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 0,
-      "real_attempts": 0,
-      "distinct_families": 0,
-      "probes": 0,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 0,
-      "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
-      "unmet": [
-        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
-        "attempts 0/5",
-        "strategy families 0/3",
-        "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
       "name": "theorem bisectLimit_is_eigenvalue",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1131,
+      "line": 1140,
       "status": "open",
       "difficulty": "hard",
       "tags": [],
       "class": "attackable",
       "verdict": "RED",
       "raw_verdict": "RED",
-      "attempts": 0,
-      "real_attempts": 0,
-      "distinct_families": 0,
+      "attempts": 2,
+      "real_attempts": 2,
+      "distinct_families": 1,
       "probes": 0,
       "mathlib_searches": 0,
-      "counterexample_attempts": 0,
+      "counterexample_attempts": 2,
       "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
+      "ladder_max_step": 3,
+      "family_counts": {
+        "decomposition": 2
+      },
+      "sessions_touched": [
+        903,
+        904
+      ],
       "unmet": [
-        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
-        "attempts 0/5",
-        "strategy families 0/3",
+        "attempts 2/5",
+        "strategy families 1/3",
         "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
+        "mathlib searches 0/1"
       ]
     },
     {
       "name": "theorem bisectNth_converges_to_ith",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1152,
+      "line": 1165,
       "status": "open",
       "difficulty": "hard",
       "tags": [],
       "class": "attackable",
       "verdict": "RED",
       "raw_verdict": "RED",
-      "attempts": 0,
-      "real_attempts": 0,
-      "distinct_families": 0,
+      "attempts": 2,
+      "real_attempts": 2,
+      "distinct_families": 1,
       "probes": 0,
       "mathlib_searches": 0,
-      "counterexample_attempts": 0,
+      "counterexample_attempts": 2,
       "postmortem_written": false,
-      "ladder_max_step": 0,
-      "family_counts": {},
-      "sessions_touched": [],
+      "ladder_max_step": 3,
+      "family_counts": {
+        "decomposition": 2
+      },
+      "sessions_touched": [
+        903,
+        904
+      ],
       "unmet": [
-        "0 genuine proof attempts (only verification/probe/postmortem logged \u2014 these don't count toward the floor)",
-        "attempts 0/5",
-        "strategy families 0/3",
+        "attempts 2/5",
+        "strategy families 1/3",
         "probes 0/3",
-        "mathlib searches 0/1",
-        "counterexample attempts 0/1"
+        "mathlib searches 0/1"
       ]
     },
     {
@@ -1102,7 +1050,7 @@
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 24,
+      "attempts": 25,
       "real_attempts": 23,
       "distinct_families": 4,
       "probes": 0,
@@ -1111,7 +1059,7 @@
       "postmortem_written": true,
       "ladder_max_step": 8,
       "family_counts": {
-        "verification": 1,
+        "verification": 2,
         "decomposition": 3,
         "brute": 19,
         "direct": 1
@@ -1121,7 +1069,8 @@
         674,
         711,
         790,
-        826
+        826,
+        904
       ],
       "unmet": []
     },
@@ -1135,7 +1084,7 @@
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 24,
+      "attempts": 25,
       "real_attempts": 22,
       "distinct_families": 4,
       "probes": 0,
@@ -1144,7 +1093,7 @@
       "postmortem_written": false,
       "ladder_max_step": 8,
       "family_counts": {
-        "verification": 2,
+        "verification": 3,
         "brute": 19,
         "decomposition": 2,
         "direct": 1
@@ -1153,7 +1102,8 @@
         649,
         676,
         711,
-        803
+        803,
+        904
       ],
       "unmet": []
     },
@@ -1169,7 +1119,7 @@
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 25,
+      "attempts": 26,
       "real_attempts": 23,
       "distinct_families": 4,
       "probes": 0,
@@ -1182,7 +1132,7 @@
         "decomposition": 2,
         "brute": 19,
         "direct": 2,
-        "verification": 1
+        "verification": 2
       },
       "sessions_touched": [
         648,
@@ -1190,7 +1140,8 @@
         711,
         795,
         852,
-        856
+        856,
+        904
       ],
       "unmet": []
     },
@@ -1207,7 +1158,7 @@
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 27,
+      "attempts": 28,
       "real_attempts": 23,
       "distinct_families": 4,
       "probes": 0,
@@ -1217,7 +1168,7 @@
       "ladder_max_step": 8,
       "family_counts": {
         "legacy": 2,
-        "verification": 2,
+        "verification": 3,
         "brute": 20,
         "decomposition": 1,
         "direct": 2
@@ -1230,21 +1181,22 @@
         711,
         797,
         855,
-        856
+        856,
+        904
       ],
       "unmet": []
     },
     {
       "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 460,
+      "line": 508,
       "status": "open",
       "difficulty": "unknown",
       "tags": [],
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 32,
+      "attempts": 33,
       "real_attempts": 27,
       "distinct_families": 4,
       "probes": 0,
@@ -1254,7 +1206,7 @@
       "ladder_max_step": 8,
       "family_counts": {
         "legacy": 2,
-        "verification": 3,
+        "verification": 4,
         "brute": 21,
         "decomposition": 3,
         "direct": 3
@@ -1272,7 +1224,8 @@
         792,
         793,
         794,
-        799
+        799,
+        904
       ],
       "unmet": []
     }

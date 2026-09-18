@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-09T03:05:06.148295+00:00",
+  "generated": "2026-09-18T18:42:00.387507+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -244,7 +244,7 @@
     {
       "name": "PhysProof.cameron_martin_withDensity_axiom",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 781,
+      "line": 823,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -272,7 +272,7 @@
     {
       "name": "PhysProof.ReflPos.OSHamiltonian_axiom",
       "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
-      "line": 459,
+      "line": 548,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -333,7 +333,27 @@
       "line": 2001,
       "level": 2,
       "level_label": "physics",
-      "experiments_depending": []
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
     },
     {
       "name": "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
@@ -341,12 +361,32 @@
       "line": 5636,
       "level": 2,
       "level_label": "physics",
-      "experiments_depending": []
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
     },
     {
       "name": "PhysProof.tendsto_product_tfc_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2095,
+      "line": 2143,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -354,7 +394,7 @@
     {
       "name": "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2966,
+      "line": 3209,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -382,7 +422,7 @@
     {
       "name": "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1699,
+      "line": 1712,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -390,7 +430,7 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1781,
+      "line": 1794,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -406,7 +446,7 @@
     {
       "name": "PhysProof.countEigsBelow_eq_spectrum_count",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 588,
+      "line": 591,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -630,7 +670,7 @@
     {
       "name": "PhysProof.Pregeometry.CheegerMullerSchraderHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 329,
+      "line": 411,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -638,7 +678,7 @@
     {
       "name": "PhysProof.Pregeometry.ReggeParallelsWilsonHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 348,
+      "line": 430,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1573,23 +1613,9 @@
       ]
     },
     {
-      "name": "PhysProof.freeScalarField_fieldMap_map_add_axiom",
+      "name": "PhysProof.freeScalarField_poincareRep_domain_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 898,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "hogan_holographic_noise_prediction",
-        "holometer_null_result",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "planck_length_codata"
-      ]
-    },
-    {
-      "name": "PhysProof.freeScalarField_fieldMap_map_smul_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 908,
+      "line": 955,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1603,7 +1629,7 @@
     {
       "name": "PhysProof.freeScalarField_covariance_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 925,
+      "line": 1112,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1617,7 +1643,7 @@
     {
       "name": "PhysProof.freeScalarField_translations_generated_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 966,
+      "line": 1152,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1631,7 +1657,7 @@
     {
       "name": "PhysProof.freeScalarField_locality_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 981,
+      "line": 1167,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1760,7 +1786,7 @@
     {
       "name": "PhysProof.transferMatrix_contraction_axiom",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1025,
+      "line": 1030,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1902,7 +1928,7 @@
     {
       "name": "PhysProof.constructive_yang_mills_existence_axiom",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 454,
+      "line": 476,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -2093,6 +2119,8 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
@@ -2114,12 +2142,11 @@
         "PhysProof.finite_lattice_gap_decidable_axiom",
         "PhysProof.freeScalarField_covariance_axiom",
         "PhysProof.freeScalarField_energyMomentumOp_axiom",
-        "PhysProof.freeScalarField_fieldMap_map_add_axiom",
-        "PhysProof.freeScalarField_fieldMap_map_smul_axiom",
         "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
         "PhysProof.freeScalarField_locality_axiom",
         "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
         "PhysProof.freeScalarField_poincareRep_axiom",
+        "PhysProof.freeScalarField_poincareRep_domain_axiom",
         "PhysProof.freeScalarField_poincareRep_mul_axiom",
         "PhysProof.freeScalarField_poincareRep_one_axiom",
         "PhysProof.freeScalarField_poincareRep_unitary_axiom",
@@ -2148,6 +2175,8 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
@@ -2169,12 +2198,11 @@
         "PhysProof.finite_lattice_gap_decidable_axiom",
         "PhysProof.freeScalarField_covariance_axiom",
         "PhysProof.freeScalarField_energyMomentumOp_axiom",
-        "PhysProof.freeScalarField_fieldMap_map_add_axiom",
-        "PhysProof.freeScalarField_fieldMap_map_smul_axiom",
         "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
         "PhysProof.freeScalarField_locality_axiom",
         "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
         "PhysProof.freeScalarField_poincareRep_axiom",
+        "PhysProof.freeScalarField_poincareRep_domain_axiom",
         "PhysProof.freeScalarField_poincareRep_mul_axiom",
         "PhysProof.freeScalarField_poincareRep_one_axiom",
         "PhysProof.freeScalarField_poincareRep_unitary_axiom",
@@ -2203,6 +2231,8 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
@@ -2224,12 +2254,11 @@
         "PhysProof.finite_lattice_gap_decidable_axiom",
         "PhysProof.freeScalarField_covariance_axiom",
         "PhysProof.freeScalarField_energyMomentumOp_axiom",
-        "PhysProof.freeScalarField_fieldMap_map_add_axiom",
-        "PhysProof.freeScalarField_fieldMap_map_smul_axiom",
         "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
         "PhysProof.freeScalarField_locality_axiom",
         "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
         "PhysProof.freeScalarField_poincareRep_axiom",
+        "PhysProof.freeScalarField_poincareRep_domain_axiom",
         "PhysProof.freeScalarField_poincareRep_mul_axiom",
         "PhysProof.freeScalarField_poincareRep_one_axiom",
         "PhysProof.freeScalarField_poincareRep_unitary_axiom",
@@ -2419,6 +2448,8 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
@@ -2438,12 +2469,11 @@
         "PhysProof.finite_lattice_gap_decidable_axiom",
         "PhysProof.freeScalarField_covariance_axiom",
         "PhysProof.freeScalarField_energyMomentumOp_axiom",
-        "PhysProof.freeScalarField_fieldMap_map_add_axiom",
-        "PhysProof.freeScalarField_fieldMap_map_smul_axiom",
         "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
         "PhysProof.freeScalarField_locality_axiom",
         "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
         "PhysProof.freeScalarField_poincareRep_axiom",
+        "PhysProof.freeScalarField_poincareRep_domain_axiom",
         "PhysProof.freeScalarField_poincareRep_mul_axiom",
         "PhysProof.freeScalarField_poincareRep_one_axiom",
         "PhysProof.freeScalarField_poincareRep_unitary_axiom",
@@ -2472,6 +2502,8 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
@@ -2491,12 +2523,11 @@
         "PhysProof.finite_lattice_gap_decidable_axiom",
         "PhysProof.freeScalarField_covariance_axiom",
         "PhysProof.freeScalarField_energyMomentumOp_axiom",
-        "PhysProof.freeScalarField_fieldMap_map_add_axiom",
-        "PhysProof.freeScalarField_fieldMap_map_smul_axiom",
         "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
         "PhysProof.freeScalarField_locality_axiom",
         "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
         "PhysProof.freeScalarField_poincareRep_axiom",
+        "PhysProof.freeScalarField_poincareRep_domain_axiom",
         "PhysProof.freeScalarField_poincareRep_mul_axiom",
         "PhysProof.freeScalarField_poincareRep_one_axiom",
         "PhysProof.freeScalarField_poincareRep_unitary_axiom",
@@ -2594,6 +2625,8 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.Spin10",
@@ -2630,6 +2663,8 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.Spin10",
@@ -2666,6 +2701,8 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.Spin10",
@@ -2702,6 +2739,8 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.Spin10",
@@ -2738,6 +2777,8 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.Spin10",
@@ -2774,6 +2815,8 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.Spin10",
@@ -2810,6 +2853,8 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.Spin10",
@@ -2846,6 +2891,8 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.Spin10",
@@ -2882,6 +2929,8 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.Spin10",
@@ -2918,6 +2967,8 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.Spin10",
@@ -2954,6 +3005,8 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.Spin10",
@@ -2990,6 +3043,8 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.Spin10",
@@ -3026,6 +3081,8 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.Spin10",
@@ -3062,6 +3119,8 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
+        "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
         "PhysProof.Spin10",
@@ -3674,8 +3733,48 @@
       "planck_length_codata"
     ],
     "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom": [],
-    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence": [],
-    "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom": [],
+    "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
     "PhysProof.tendsto_product_tfc_axiom": [],
     "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom": [
       "electron_mass",
@@ -4198,14 +4297,7 @@
       "landauer_erasure_jun",
       "planck_length_codata"
     ],
-    "PhysProof.freeScalarField_fieldMap_map_add_axiom": [
-      "hogan_holographic_noise_prediction",
-      "holometer_null_result",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "planck_length_codata"
-    ],
-    "PhysProof.freeScalarField_fieldMap_map_smul_axiom": [
+    "PhysProof.freeScalarField_poincareRep_domain_axiom": [
       "hogan_holographic_noise_prediction",
       "holometer_null_result",
       "landauer_erasure_berut",
@@ -4346,14 +4438,14 @@
     "was": []
   },
   "stats": {
-    "total_axioms": 156,
+    "total_axioms": 155,
     "total_experiments": 131,
-    "axioms_with_experiment_coverage": 61,
-    "coverage_pct": 39.1,
-    "axioms_with_any_usage": 94,
-    "reachable_coverage_pct": 60.3,
+    "axioms_with_experiment_coverage": 62,
+    "coverage_pct": 40.0,
+    "axioms_with_any_usage": 93,
+    "reachable_coverage_pct": 60.0,
     "dead_axioms": 62,
-    "reserved_axioms": 33,
+    "reserved_axioms": 31,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -4364,8 +4456,8 @@
         "covered": 0
       },
       "physics": {
-        "count": 153,
-        "covered": 61
+        "count": 152,
+        "covered": 62
       },
       "placeholder": {
         "count": 1,

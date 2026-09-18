@@ -1,0 +1,63 @@
+diff --git a/PhysProof/Physics/Quantum/BellTheorem.lean b/PhysProof/Physics/Quantum/BellTheorem.lean
+index 87fbc3de4..5d1d8b1b8 100644
+--- a/PhysProof/Physics/Quantum/BellTheorem.lean
++++ b/PhysProof/Physics/Quantum/BellTheorem.lean
+@@ -110,7 +110,10 @@ PAPER: Hensen et al., "Loophole-free Bell inequality violation using electron sp
+ 
+ import Mathlib.MeasureTheory.Integral.Bochner.Basic
+ import Mathlib.MeasureTheory.Measure.MeasureSpace
++import Mathlib.MeasureTheory.Measure.Dirac
+ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
++import Mathlib.Util.AssertNoSorry
++import PhysProof.Util.AssertPureKernel
+ 
+ set_option autoImplicit false
+ set_option relaxedAutoImplicit false
+@@ -155,6 +158,38 @@ structure LocalHiddenVariableModel where
+ attribute [instance] LocalHiddenVariableModel.inst_meas
+ attribute [instance] LocalHiddenVariableModel.prob
+ 
++/-- **Inhabitation guard (session 904).** The deterministic "always +1"
++    local hidden variable model: a one-point hidden-variable space `Unit`
++    carrying the Dirac probability measure, with both Alice's and Bob's
++    outcome functions constantly `+1` for every setting. It is a genuine
++    LHV model in the sense of the structure — measurable, dichotomic,
++    local — so `chsh_inequality`, `bells_theorem`, and the four
++    `*_long_chain` theorems in `Validation/ParticlePhysics/` quantify over
++    a NONEMPTY type. It is degenerate: the hidden variable carries no
++    information (one point), the outcomes ignore the settings, and the
++    model reproduces none of the singlet correlations (its CHSH value is
++    `1 + 1 + 1 - 1 = 2`, saturating the classical bound rather than
++    violating it). No `⟨…⟩`/`.mk` witness existed anywhere in the tree to
++    lift (grep-checked s904); this is the first named producer. Named
++    `def` rather than `example` so the witness census sees it. -/
++noncomputable def trivialLocalHiddenVariableModel : LocalHiddenVariableModel where
++  Lam := Unit
++  inst_meas := inferInstance
++  mu := Measure.dirac ()
++  prob := inferInstance
++  A := fun _ _ => 1
++  B := fun _ _ => 1
++  A_measurable := fun _ => measurable_const
++  B_measurable := fun _ => measurable_const
++  A_bound := fun _ _ => abs_one.le
++  B_bound := fun _ _ => abs_one.le
++
++theorem localHiddenVariableModel_nonempty : Nonempty LocalHiddenVariableModel :=
++  ⟨trivialLocalHiddenVariableModel⟩
++
++assert_no_sorry localHiddenVariableModel_nonempty
++assert_pure_kernel localHiddenVariableModel_nonempty
++
+ /-- The correlation function ⟨A(a)B(b)⟩ = ∫ A(a,l)B(b,l) dμ(l)
+ in a local hidden variable model. -/
+ noncomputable def LocalHiddenVariableModel.correlation
+@@ -380,6 +415,8 @@ theorem bells_theorem :
+ /-! ## Sanity checks -/
+ 
+ #check LocalHiddenVariableModel
++#check trivialLocalHiddenVariableModel
++#check localHiddenVariableModel_nonempty
+ #check LocalHiddenVariableModel.correlation
+ #check chsh_inequality
+ #check quantum_violates_chsh

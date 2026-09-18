@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-09T02:55:09.746942+00:00",
+  "generated": "2026-09-18T18:42:01.132493+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -8,6 +8,7 @@
     "PhysProof.Algebra.LieGroup.SOConnectivity",
     "PhysProof.Algebra.LieGroup.SU2Irreps",
     "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+    "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
     "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
     "PhysProof.Analysis.Distribution.SchwartzSpace",
     "PhysProof.Analysis.Distribution.TemperedDistribution",
@@ -498,6 +499,14 @@
       "to": "PhysProof.Algebra.LieGroup.MatrixLieGroup"
     },
     {
+      "from": "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
+      "to": "PhysProof.Analysis.Distribution.OperatorValuedDistribution"
+    },
+    {
+      "from": "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
       "to": "PhysProof.Analysis.Distribution.TemperedDistribution"
     },
@@ -507,7 +516,7 @@
     },
     {
       "from": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
-      "to": "PhysProof.Linter"
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Analysis.Distribution.TemperedDistribution",
@@ -518,8 +527,16 @@
       "to": "PhysProof.Linter"
     },
     {
+      "from": "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
       "to": "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure"
+    },
+    {
+      "from": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
@@ -860,6 +877,10 @@
     {
       "from": "PhysProof.Analysis.UnboundedOperator.Semigroup",
       "to": "PhysProof.Analysis.UnboundedOperator.Spectrum"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
@@ -1578,6 +1599,10 @@
       "to": "PhysProof.Foundations.ItFromBit.Brainfuck"
     },
     {
+      "from": "PhysProof.Foundations.ItFromBit.Interpreter",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Foundations.ItFromBit.ItFromBit",
       "to": "PhysProof.Foundations.ItFromBit.GapCorrectness"
     },
@@ -1882,6 +1907,10 @@
       "to": "PhysProof.Linter"
     },
     {
+      "from": "PhysProof.Foundations.Pregeometry.ReggeCalculus",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Foundations.Pregeometry.SpinNetwork",
       "to": "PhysProof.Linter"
     },
@@ -2052,6 +2081,10 @@
     {
       "from": "PhysProof.Foundations.QuantumDarwinism.Envariance",
       "to": "PhysProof.Foundations.QuantumDarwinism.Einselection"
+    },
+    {
+      "from": "PhysProof.Foundations.QuantumDarwinism.Envariance",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism",
@@ -2490,6 +2523,10 @@
       "to": "PhysProof.Physics.CondensedMatter.CrystalLattice"
     },
     {
+      "from": "PhysProof.Physics.CondensedMatter.CrystalLattice",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.CondensedMatter.TightBinding",
       "to": "PhysProof.Physics.CondensedMatter.CrystalLattice"
     },
@@ -2508,6 +2545,10 @@
     {
       "from": "PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy",
       "to": "PhysProof.Physics.Cosmology.CyclicUniverse.Periodicity"
+    },
+    {
+      "from": "PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Physics.Cosmology.CyclicUniverse.CommensurabilityOrigin",
@@ -2768,6 +2809,10 @@
     {
       "from": "PhysProof.Physics.QFT.Constructive.ClusterExpansion",
       "to": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.ClusterExpansion",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Physics.QFT.Constructive.ClusterExpansion",
@@ -3062,6 +3107,10 @@
       "to": "PhysProof.Targets.DigitalPhysicsBootstrap"
     },
     {
+      "from": "PhysProof.Physics.Quantum.BellTheorem",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.CloningOptimality",
       "to": "PhysProof.Physics.Quantum.BuzekHillery"
     },
@@ -3320,6 +3369,10 @@
     {
       "from": "PhysProof.Targets.MassGapFromLattice",
       "to": "PhysProof.Targets.MassGapFromOS"
+    },
+    {
+      "from": "PhysProof.Targets.MassGapFromLattice",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Targets.MassGapFromLattice",
@@ -4419,18 +4472,18 @@
     }
   ],
   "stats": {
-    "node_count": 429,
-    "edge_count": 996,
-    "external_count": 306,
-    "total_bytes": 15469351,
-    "avg_bytes_per_module": 36059.1,
-    "root_count": 135,
-    "leaf_count": 42,
-    "max_fan_in": 128,
+    "node_count": 430,
+    "edge_count": 1009,
+    "external_count": 310,
+    "total_bytes": 15629235,
+    "avg_bytes_per_module": 36347.1,
+    "root_count": 136,
+    "leaf_count": 40,
+    "max_fan_in": 141,
     "max_fan_out": 18,
     "subareas": {
       "Algebra": 6,
-      "Analysis": 62,
+      "Analysis": 63,
       "Axioms": 1,
       "Bridge": 1,
       "CategoryTheory": 1,
@@ -4450,7 +4503,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        260
+        262
       ],
       [
         "Mathlib",
@@ -4612,7 +4665,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        128
+        141
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -4620,7 +4673,7 @@
       ],
       [
         "PhysProof.Linter",
-        57
+        56
       ],
       [
         "PhysProof.Validation.Falsifiability",
@@ -4729,6 +4782,10 @@
         8
       ],
       [
+        "PhysProof.Targets.MassGapFromLattice",
+        8
+      ],
+      [
         "PhysProof.Targets.YangMillsMassGap",
         8
       ],
@@ -4753,10 +4810,6 @@
         7
       ],
       [
-        "PhysProof.Targets.MassGapFromLattice",
-        7
-      ],
-      [
         "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
         7
       ],
@@ -4775,6 +4828,7 @@
     ]
   },
   "roots": [
+    "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
     "PhysProof.Analysis.Matrix.KroneckerMulVec",
     "PhysProof.Analysis.Measure.Cylindrical",
     "PhysProof.Analysis.Measure.SignedRiesz",
@@ -4938,11 +4992,9 @@
     "PhysProof.Mathlib.SchurHadamard",
     "PhysProof.Mathlib.ULiftInnerProduct",
     "PhysProof.Physics.CondensedMatter.BCSGapRatio",
-    "PhysProof.Physics.CondensedMatter.CrystalLattice",
     "PhysProof.Physics.CondensedMatter.JosephsonRelation",
     "PhysProof.Physics.Cosmology.CyclicUniverse.Spectrum",
     "PhysProof.Physics.QFT.TwoDimensional.YangMills2D",
-    "PhysProof.Physics.Quantum.BellTheorem",
     "PhysProof.Physics.Quantum.BuzekHillery",
     "PhysProof.Physics.Quantum.HilbertSpaceQM",
     "PhysProof.Physics.Quantum.MandelstamTammConstant",

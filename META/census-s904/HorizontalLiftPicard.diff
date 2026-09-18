@@ -1,0 +1,59 @@
+diff --git a/PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean b/PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean
+index 1a225308f..a605a65b7 100644
+--- a/PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean
++++ b/PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean
+@@ -364,6 +364,54 @@ theorem connFormApply_eq_zero_iff (D : AbelianTrivConnectionData B E) (t : ℝ)
+ 
+ end AbelianTrivConnectionData
+ 
++/-- **Inhabitation guard (session 904).** The flat abelian chart at every parameter:
++    constant base path `0`, zero velocity, zero gauge potential. This is **degenerate** —
++    the pulled-back drift vanishes identically, the lift field is `0`, and every horizontal
++    lift is constant (`g ≡ g₀`) — so it carries no curvature, no holonomy, and none of the
++    non-affine content of the theorems below. What it does carry is that the structure is
++    inhabited for **every** Banach base/fibre pair `B E`, so no theorem quantifying over
++    `AbelianTrivConnectionData B E` is vacuous at any parameter. For the non-degenerate
++    witness over `ℝ` see `linearDriftAbelianTrivConnectionData` just below. Named `def`
++    rather than `example` so the witness census sees a producer. -/
++noncomputable def trivialAbelianTrivConnectionData (B E : Type*)
++    [NormedAddCommGroup B] [NormedSpace ℝ B]
++    [NormedAddCommGroup E] [NormedSpace ℝ E] : AbelianTrivConnectionData B E where
++  basePath := fun _ => 0
++  baseVel := fun _ => 0
++  gaugePotential := fun _ => 0
++
++theorem abelianTrivConnectionData_nonempty (B E : Type*)
++    [NormedAddCommGroup B] [NormedSpace ℝ B]
++    [NormedAddCommGroup E] [NormedSpace ℝ E] :
++    Nonempty (AbelianTrivConnectionData B E) :=
++  ⟨trivialAbelianTrivConnectionData B E⟩
++
++assert_no_sorry abelianTrivConnectionData_nonempty
++assert_pure_kernel abelianTrivConnectionData_nonempty
++
++/-- **Non-degenerate inhabitation witness (session 904), modelled on the inline tests.** It is
++    the literal `⟨id, fun t => t, fun _ => (1 : ℝ →L[ℝ] ℝ)⟩ : AbelianTrivConnectionData ℝ ℝ`
++    the inline tests at the end of this file use anonymously, with `basePath` corrected to
++    `γ(t) = t²/2` so that `baseVel` really is its derivative (the structure ties nothing).
++    Base path `γ(t) = t²/2` in `ℝ`, velocity `γ'(t) = t`, gauge potential the constant identity
++    `ℝ →L[ℝ] ℝ`; the pulled-back drift is `a(t) = t` (`linearDrift_drift`), so the lift ODE
++    `ġ = -t` has the genuinely **non-affine** solution `g(t) = g₀ - t²/2`. Honest scope: the
++    base and fibre are both one-dimensional, so there is still no curvature (no 2-forms on a
++    1-D base), no bundle, and no non-abelian content — it is a chart-level object, exactly
++    what the theorems quantify over. -/
++noncomputable def linearDriftAbelianTrivConnectionData : AbelianTrivConnectionData ℝ ℝ where
++  basePath := fun t => t ^ 2 / 2
++  baseVel := fun t => t
++  gaugePotential := fun _ => (1 : ℝ →L[ℝ] ℝ)
++
++/-- The lifted witness is non-degenerate: its pulled-back drift is `a(t) = t`, not `0`
++    (definitional — `(1 : ℝ →L[ℝ] ℝ) t` reduces to `t`). -/
++theorem linearDrift_drift :
++    linearDriftAbelianTrivConnectionData.drift = fun t => t := rfl
++
++assert_no_sorry linearDrift_drift
++assert_pure_kernel linearDrift_drift
++
+ /-- **Unconditional abelian horizontal-lift existence, via the fundamental theorem of
+     calculus.**
+ 

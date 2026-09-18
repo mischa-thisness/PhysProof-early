@@ -1,9 +1,9 @@
 {
-  "generated": "2026-09-09T02:31:18.200920+00:00",
+  "generated": "2026-09-18T18:17:23.838462+00:00",
   "root": "PhysProof",
   "threshold": 3,
-  "files_scanned": 429,
-  "structures_total": 234,
+  "files_scanned": 430,
+  "structures_total": 235,
   "findings": [
     {
       "name": "AbelianTrivConnectionData",
@@ -12,203 +12,15 @@
           "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
           "line": 319,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 24,
-      "binder_files": 1,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "LocalHiddenVariableModel",
-      "decls": [
-        {
-          "file": "PhysProof/Physics/Quantum/BellTheorem.lean",
-          "line": 131,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 20,
-      "binder_files": 5,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "RatHermitian",
-      "decls": [
-        {
-          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-          "line": 426,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 18,
-      "binder_files": 2,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "LocCovQFTTheory",
-      "decls": [
-        {
-          "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-          "line": 315,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 15,
-      "binder_files": 2,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "PolymerType",
-      "decls": [
-        {
-          "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-          "line": 199,
-          "kind": "class",
-          "suppressed": false
-        }
-      ],
-      "kind": "class",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 15,
-      "binder_files": 1,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "Coarsegraining",
-      "decls": [
-        {
-          "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
-          "line": 104,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 15,
-      "binder_files": 4,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "BravaisLattice",
-      "decls": [
-        {
-          "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
-          "line": 167,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 13,
-      "binder_files": 2,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "SimplicialMesh",
-      "decls": [
-        {
-          "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-          "line": 121,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 12,
-      "binder_files": 1,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "PolymerModel",
-      "decls": [
-        {
-          "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-          "line": 219,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 12,
-      "binder_files": 1,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "GaussianMeasure",
-      "decls": [
-        {
-          "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-          "line": 542,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 11,
-      "binder_files": 1,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "ReflectionPositive",
-      "decls": [
-        {
-          "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
-          "line": 217,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 10,
       "binder_files": 1,
       "witnesses": [],
       "witness_count": 0,
@@ -221,70 +33,15 @@
           "file": "PhysProof/Targets/RiemannHypothesis.lean",
           "line": 185,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 10,
-      "binder_files": 1,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "C0Semigroup",
-      "decls": [
-        {
-          "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-          "line": 200,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 9,
-      "binder_files": 3,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "SchmidtDecomposition",
-      "decls": [
-        {
-          "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-          "line": 209,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 9,
-      "binder_files": 1,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "IsCausalSymmetry",
-      "decls": [
-        {
-          "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
-          "line": 152,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 9,
       "binder_files": 1,
       "witnesses": [],
       "witness_count": 0,
@@ -297,10 +54,12 @@
           "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
           "line": 112,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 8,
@@ -314,12 +73,14 @@
       "decls": [
         {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 1721,
+          "line": 1748,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 7,
@@ -335,10 +96,12 @@
           "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
           "line": 327,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 6,
@@ -354,10 +117,12 @@
           "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
           "line": 116,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 6,
@@ -373,10 +138,12 @@
           "file": "PhysProof/Foundations/Awareness/Empirical.lean",
           "line": 116,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 6,
@@ -392,10 +159,12 @@
           "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
           "line": 480,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 6,
@@ -411,10 +180,12 @@
           "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
           "line": 124,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 6,
@@ -430,29 +201,12 @@
           "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
           "line": 143,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 5,
-      "binder_files": 1,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "Hinge",
-      "decls": [
-        {
-          "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-          "line": 150,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 5,
@@ -468,10 +222,12 @@
           "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
           "line": 6337,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 4,
@@ -487,10 +243,12 @@
           "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
           "line": 908,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 4,
@@ -506,10 +264,12 @@
           "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
           "line": 215,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 4,
@@ -525,10 +285,12 @@
           "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
           "line": 934,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 4,
@@ -544,10 +306,12 @@
           "file": "PhysProof/Targets/HolographicEntropy.lean",
           "line": 129,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 4,
@@ -563,10 +327,12 @@
           "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
           "line": 388,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 3,
@@ -582,10 +348,12 @@
           "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
           "line": 130,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 3,
@@ -601,10 +369,12 @@
           "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
           "line": 124,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 3,
@@ -620,10 +390,12 @@
           "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
           "line": 154,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 3,
@@ -639,10 +411,12 @@
           "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
           "line": 122,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 3,
@@ -658,10 +432,12 @@
           "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
           "line": 197,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 3,
@@ -677,10 +453,12 @@
           "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
           "line": 331,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 3,
@@ -696,33 +474,16 @@
           "file": "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
           "line": 227,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": true
         }
       ],
       "kind": "structure",
+      "prop": true,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 3,
       "binder_files": 2,
-      "witnesses": [],
-      "witness_count": 0,
-      "example_witnesses": 0
-    },
-    {
-      "name": "KoteckyPreissCondition",
-      "decls": [
-        {
-          "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-          "line": 251,
-          "kind": "structure",
-          "suppressed": false
-        }
-      ],
-      "kind": "structure",
-      "ambiguous_name": false,
-      "suppressed": false,
-      "binder_sites": 3,
-      "binder_files": 1,
       "witnesses": [],
       "witness_count": 0,
       "example_witnesses": 0
@@ -734,10 +495,12 @@
           "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
           "line": 175,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 3,
@@ -753,10 +516,12 @@
           "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
           "line": 255,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 3,
@@ -772,10 +537,12 @@
           "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
           "line": 281,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 3,
@@ -791,10 +558,12 @@
           "file": "PhysProof/Targets/ItFromBitUAT.lean",
           "line": 162,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 3,
@@ -810,10 +579,12 @@
           "file": "PhysProof/Targets/NeuralVerification.lean",
           "line": 834,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 3,
@@ -829,10 +600,12 @@
           "file": "PhysProof/Bridge/QuantumInfoBridge.lean",
           "line": 200,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 3,
@@ -850,10 +623,12 @@
           "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
           "line": 338,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 6,
@@ -869,10 +644,12 @@
           "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
           "line": 164,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 6,
@@ -888,10 +665,12 @@
           "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
           "line": 358,
           "kind": "structure",
-          "suppressed": false
+          "suppressed": false,
+          "prop": false
         }
       ],
       "kind": "structure",
+      "prop": false,
       "ambiguous_name": false,
       "suppressed": false,
       "binder_sites": 4,

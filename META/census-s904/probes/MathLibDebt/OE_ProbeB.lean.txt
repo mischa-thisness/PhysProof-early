@@ -1,0 +1,73 @@
+import PhysProof.Axioms.MathLibDebt
+
+/-! Probe B (s904 re-run): the two-model argument, kernel-checked.
+
+`OEModel A` is a field-for-field replica of `OrthogonalizingEvolution` with the
+uninterpreted predicate `ArisesFromOrthogonalizingEvolution` replaced by a
+parameter `A : ℝ → ℝ → Prop`. The ML axiom statement is replicated as
+`MLHolds A`. Two interpretations of `A` are exhibited:
+
+* Model I  `A := fun E τ => E * τ ≥ πℏ/2` — structure INHABITED, `MLHolds` TRUE.
+* Model II `A := fun _ _ => False`        — structure EMPTY,     `MLHolds` TRUE (vacuously).
+
+Both models satisfy every axiom in the block (the tripwire theorem never
+invokes the ML axiom and is model-independent). Consequently — relative to the
+consistency of the ambient theory — neither `Nonempty OrthogonalizingEvolution`
+nor `IsEmpty OrthogonalizingEvolution` is derivable: the inhabitation question
+is INDEPENDENT of the current axiom set, by the s801 design. -/
+
+open PhysProof.Axioms
+
+structure OEModel (A : ℝ → ℝ → Prop) where
+  meanEnergyJoules : ℝ
+  durationSeconds : ℝ
+  meanEnergyJoules_pos : 0 < meanEnergyJoules
+  durationSeconds_pos : 0 < durationSeconds
+  arises : A meanEnergyJoules durationSeconds
+
+/-- The ML axiom's statement, relativised to a model of the predicate. -/
+def MLHolds (A : ℝ → ℝ → Prop) : Prop :=
+  ∀ e : OEModel A, e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds
+
+/-! ### Model I: the predicate IS the bound. Inhabited, ML true. -/
+
+abbrev AI : ℝ → ℝ → Prop := fun E τ => E * τ ≥ piHbarHalfJouleSeconds
+
+noncomputable def modelI_witness : OEModel AI where
+  meanEnergyJoules := 1
+  durationSeconds := 1
+  meanEnergyJoules_pos := one_pos
+  durationSeconds_pos := one_pos
+  arises := by show (1:ℝ) * 1 ≥ piHbarHalfJouleSeconds; unfold piHbarHalfJouleSeconds; norm_num
+
+theorem modelI_nonempty : Nonempty (OEModel AI) := ⟨modelI_witness⟩
+
+theorem modelI_ML : MLHolds AI := fun e => e.arises
+
+/-! ### Model II: the predicate is False. Empty, ML vacuously true. -/
+
+abbrev AII : ℝ → ℝ → Prop := fun _ _ => False
+
+theorem modelII_isEmpty : IsEmpty (OEModel AII) := ⟨fun e => e.arises⟩
+
+theorem modelII_ML : MLHolds AII := fun e => e.arises.elim
+
+/-! ### Both models are honest: the tripwire still fires in each (it is A-independent). -/
+
+example (h : ∀ E τ : ℝ, 0 < E → 0 < τ → E * τ ≥ piHbarHalfJouleSeconds) : False :=
+  margolus_levitin_bare_positivity_yields_false h
+
+/-! ### Structural identity check: the replica has the same field signature. -/
+
+example : OEModel ArisesFromOrthogonalizingEvolution → OrthogonalizingEvolution :=
+  fun e => ⟨e.meanEnergyJoules, e.durationSeconds, e.meanEnergyJoules_pos,
+            e.durationSeconds_pos, e.arises⟩
+
+example : OrthogonalizingEvolution → OEModel ArisesFromOrthogonalizingEvolution :=
+  fun e => ⟨e.meanEnergyJoules, e.durationSeconds, e.meanEnergyJoules_pos,
+            e.durationSeconds_pos, e.arises⟩
+
+#print axioms modelI_nonempty
+#print axioms modelI_ML
+#print axioms modelII_isEmpty
+#print axioms modelII_ML

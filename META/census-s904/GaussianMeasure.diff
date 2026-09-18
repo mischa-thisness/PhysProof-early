@@ -1,0 +1,60 @@
+diff --git a/PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean b/PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
+index 9c93d2dc3..6165f9a06 100644
+--- a/PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
++++ b/PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
+@@ -89,6 +89,7 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
+ import Mathlib.Probability.Distributions.Gaussian.Multivariate
+ import PhysProof.Linter
+ import Mathlib.Util.AssertNoSorry
++import PhysProof.Util.AssertPureKernel
+ 
+ /- REFERENCES
+ TEXTBOOK: Bogachev, Gaussian Measures, AMS Mathematical Surveys and Monographs Vol. 62, 1998
+@@ -602,6 +603,47 @@ structure GaussianMeasure (H : Type*) [NormedAddCommGroup H]
+       Real.exp (@inner ℝ H _ k mean +
+         (1 / 2) * @inner ℝ H _ k (covariance k)))
+ 
++/-- **Inhabitation guard (session 904).** The degenerate Gaussian `δ_m`: mean
++    `m`, covariance operator `0`, underlying measure `Measure.dirac m`. This
++    is the point mass at `m` viewed as a Gaussian with zero variance, and it
++    IS degenerate: it carries none of the physical content the structure is
++    meant for (no fluctuations, no propagator, a Cameron-Martin space equal
++    to `{0}`, and the trace-class question is void because `C = 0`). What it
++    does establish is that the eight fields are jointly satisfiable — in
++    particular that the `charFunction` and `mgf` identities are consistent
++    with `isProbability` — so no theorem quantifying over
++    `μ : GaussianMeasure H` is vacuous. The `charFunction` field reuses the
++    existing Tier-1 discharge `GaussianCharFunctionHolds.dirac_zero_covariance`;
++    the `mgf` field is `integral_dirac` (`exp ⟪k, m⟫ = exp (⟪k, m⟫ + ½⟪k, 0⟫)`).
++    No anonymous `⟨…⟩` or `.mk` witness existed anywhere in the tree before
++    this def. Named `def` rather than `example` so the witness census sees a
++    producer. -/
++noncomputable def trivialGaussianMeasure {H : Type*} [NormedAddCommGroup H]
++    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
++    [OpensMeasurableSpace H] (m : H) : GaussianMeasure H where
++  mean := m
++  covariance := 0
++  covariance_pos := fun x => by simp
++  covariance_symm := fun x y => by simp
++  measure := Measure.dirac m
++  isProbability := inferInstance
++  charFunction := GaussianCharFunctionHolds.dirac_zero_covariance m
++  mgf := fun k => by
++    have hmeas : MeasureTheory.StronglyMeasurable
++        (fun x : H => Real.exp (@inner ℝ H _ k x)) :=
++      (Real.continuous_exp.comp (continuous_const.inner continuous_id)).stronglyMeasurable
++    refine ⟨integrable_dirac' hmeas (by simp), ?_⟩
++    rw [integral_dirac' _ _ hmeas]
++    simp
++
++theorem gaussianMeasure_nonempty {H : Type*} [NormedAddCommGroup H]
++    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
++    [OpensMeasurableSpace H] (m : H) : Nonempty (GaussianMeasure H) :=
++  ⟨trivialGaussianMeasure m⟩
++
++assert_no_sorry gaussianMeasure_nonempty
++assert_pure_kernel gaussianMeasure_nonempty
++
+ /-- The Cameron-Martin space of a Gaussian measure:
+     the set of translations that preserve absolute continuity.
+ 

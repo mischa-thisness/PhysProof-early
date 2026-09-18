@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-09T02:55:12.062175+00:00",
+  "generated": "2026-09-18T18:42:03.472501+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -72,7 +72,7 @@
     {
       "name": "bisectNth_converges_to_ith",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1152,
+      "line": 1165,
       "unused": [
         "htri",
         "hsorted"
@@ -85,7 +85,7 @@
     {
       "name": "bisectLimit_is_eigenvalue",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1131,
+      "line": 1140,
       "unused": [
         "htri"
       ],
@@ -133,7 +133,7 @@
     {
       "name": "envariance_equal_coefficients",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 906,
+      "line": 974,
       "unused": [
         "hd"
       ],
@@ -189,6 +189,18 @@
       "confidence": "high",
       "self_annotated": true,
       "proof_preview": "by         intro p hp   obtain \u27e8\u27e8x, hx\u27e9, hpx\u27e9 := hp      rw [\u2190 hpx]      have _hxE : x \u2208 (E.pvm.integralUnbounded id\u2102 id\u2102_measurable).domain := by     have h :="
+    },
+    {
+      "name": "spectralGenerator_extends_borel",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 2362,
+      "unused": [
+        "hG"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "high",
+      "self_annotated": true,
+      "proof_preview": "by   intro p hp   obtain \u27e8\u27e8x, hx\u27e9, hpx\u27e9 := hp   rw [\u2190 hpx]      have _hxE : x \u2208 (E.pvm.pvmUnbOperator id\u2102 id\u2102_measurable).domain := by     have h := hE.1     ch"
     },
     {
       "name": "workspace_monitoring_sufficiency_gap",
@@ -301,7 +313,7 @@
     {
       "name": "born_rule_from_envariance",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1022,
+      "line": 1090,
       "unused": [
         "hd",
         "hprob_nonneg",
@@ -943,7 +955,7 @@
     {
       "name": "bisectInterval_sub_interval",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 241,
+      "line": 244,
       "unused": [
         "hle"
       ],
@@ -955,7 +967,7 @@
     {
       "name": "bisectStepsNeeded_mono",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 379,
+      "line": 382,
       "unused": [
         "hw"
       ],
@@ -967,7 +979,7 @@
     {
       "name": "born_rule_equal_coefficients",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 942,
+      "line": 1010,
       "unused": [
         "hprob_nonneg"
       ],
@@ -1027,7 +1039,7 @@
     {
       "name": "cluster_expansion_exponentialDecay",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 414,
+      "line": 498,
       "unused": [
         "hm"
       ],
@@ -1445,6 +1457,18 @@
       "proof_preview": "by   rw [diagMeasure_gramSqrt_withDensity T hsa x,     integral_withDensity_eq_integral_smul       (f := fun t => Real.toNNReal (1 - t * t)) (by fun_prop) g]   "
     },
     {
+      "name": "key",
+      "file": "PhysProof/Analysis/Distribution/OVDAdjointCounterexample.lean",
+      "line": 219,
+      "unused": [
+        "h\u03ba"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hmem : Mem\u2113p (b.repr z) 2 := lp.mem\u2113p (b.repr z)   rw [mem\u2113p_gen_iff (by norm_num)] at hmem   simp only [ENNReal.toReal_ofNat, Real.rpow_two] at hmem "
+    },
+    {
       "name": "killingForm_negative_definite",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
       "line": 1330,
@@ -1459,7 +1483,7 @@
     {
       "name": "kpMargin_pos",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 761,
+      "line": 845,
       "unused": [
         "h"
       ],
@@ -1471,7 +1495,7 @@
     {
       "name": "kpMargin_resilient",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 779,
+      "line": 863,
       "unused": [
         "hbound"
       ],
@@ -1483,7 +1507,7 @@
     {
       "name": "landauerBound_pos",
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 468,
+      "line": 470,
       "unused": [
         "hn"
       ],
@@ -1515,6 +1539,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold LatticeMassGap   rw [neg_div, neg_pos]   apply div_neg_of_neg_of_pos   \u00b7 exact Real.log_neg (by positivity) ((div_lt_one hev\u2080).mpr hratio)   \u00b7 exact"
+    },
+    {
+      "name": "lattice_massGap_uniform_hbound_unsatisfiable",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1420,
+      "unused": [
+        "h\u0394\u2080"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "G) (N := _N) _\u03b2 a trace n htrace \u2265 \u0394\u2080) := by   intro hall      set C : \u211d := -Real.log (transferMatrix_secondEigenvalue (G := G) (N := _N) _\u03b2 trace n htrace /   "
     },
     {
       "name": "linear_interp_error_bound",
@@ -1723,7 +1759,7 @@
     {
       "name": "normalized_T_images_orthonormal",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 410,
+      "line": 478,
       "unused": [
         "hk"
       ],
@@ -1795,7 +1831,7 @@
     {
       "name": "preimage_band_empty",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 891,
+      "line": 926,
       "unused": [
         "hk'"
       ],
@@ -2202,10 +2238,10 @@
     }
   ],
   "stats": {
-    "total_findings": 177,
+    "total_findings": 180,
     "findings_with_3plus": 15,
-    "high_confidence": 16,
-    "low_confidence": 161,
+    "high_confidence": 17,
+    "low_confidence": 163,
     "high_confidence_3plus": 3
   }
 }

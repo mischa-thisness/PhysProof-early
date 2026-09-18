@@ -1,0 +1,59 @@
+diff --git a/PhysProof/Physics/QFT/Axioms/LCQFT.lean b/PhysProof/Physics/QFT/Axioms/LCQFT.lean
+index 5ab2a2843..3d09e4365 100644
+--- a/PhysProof/Physics/QFT/Axioms/LCQFT.lean
++++ b/PhysProof/Physics/QFT/Axioms/LCQFT.lean
+@@ -348,6 +348,54 @@ structure LocCovQFTTheory extends LocCovQFT where
+ -- algebra multiplication (real condition is commutativity: push f₁ a₁ * push f₂ a₂ = ...)
+ attribute [nolint synTaut] LocCovQFTTheory.einsteinCausality
+ 
++/-- **Inhabitation guard (session 904).** The constant functor: every
++    spacetime is assigned the one-point observable "algebra" `PUnit`, and
++    every embedding pushes forward by the identity. It is a
++    `LocCovQFTTheory` because functoriality is `rfl` on a constant functor,
++    `einsteinCausality` is the documented `synTaut` placeholder
++    (`push f₁ a₁ = push f₁ a₁`, satisfied by ANY functor), and `timeSlice`
++    asks for surjectivity onto a singleton, which every map has.
++
++    **Degenerate, and said so.** This witness carries none of the physics:
++    no localisation (the algebra does not depend on the spacetime), no
++    dynamics, no multiplication (the structure itself carries none — the
++    s791/s799 statement-blocker), and it satisfies `timeSlice` for the wrong
++    reason (the target is a singleton, not because Cauchy data determines
++    anything). What it establishes is only that the hypothesis set of the
++    structure is jointly satisfiable, so the binder sites over
++    `LocCovQFTTheory` (this file + `CausalMixin.lean`) quantify over an
++    inhabited type rather than being vacuously true. The structure is NOT
++    trivially satisfiable by everything: the carrier functor
++    `algebra := fun M => M.carrier`, `push := fun f => f.map` fails
++    `timeSlice`, since `IsCauchyMorphism` does not force `f.map` onto
++    (region inclusions are Cauchy-shaped but not surjective). Any constant
++    type `X` with identity pushforward would do; `PUnit` is the smallest.
++
++    No anonymous `⟨…⟩` / `.mk` witness existed anywhere in the tree to lift
++    (census-blind search was clean), so this is the first producer. Named
++    `def` rather than `example` so the witness census
++    (`scripts/detect-unwitnessed-structure.py`) sees a producer.
++
++    Axiom closure (checked s904): `propext`, `Classical.choice`, `Quot.sound`,
++    `CausallyConvexM.placeholder`, `PreservesOrientationM.placeholder`. The
++    two placeholders are NOT introduced by this witness — the structure type
++    `LocCovQFTTheory` itself depends on them, via `LocMorphism.id` /
++    `LocMorphism.comp` in the `push_id` / `push_comp` field types — so
++    `assert_pure_kernel` cannot pass for any inhabitant and only
++    `assert_no_sorry` is asserted below. -/
++def trivialLocCovQFTTheory : LocCovQFTTheory where
++  algebra := fun _ => PUnit
++  push := fun _ => id
++  push_id := fun _ _ => rfl
++  push_comp := fun _ _ _ => rfl
++  einsteinCausality := fun _ _ _ _ _ _ _ _ => rfl
++  timeSlice := fun _ _ _ _ => Function.surjective_id
++
++theorem locCovQFTTheory_nonempty : Nonempty LocCovQFTTheory :=
++  ⟨trivialLocCovQFTTheory⟩
++
++assert_no_sorry locCovQFTTheory_nonempty
++
+ -- ============================================================
+ -- KEY THEOREMS
+ -- ============================================================

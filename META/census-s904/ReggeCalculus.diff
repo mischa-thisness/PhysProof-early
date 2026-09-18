@@ -1,0 +1,121 @@
+diff --git a/PhysProof/Foundations/Pregeometry/ReggeCalculus.lean b/PhysProof/Foundations/Pregeometry/ReggeCalculus.lean
+index 4915ff9e6..796e96da5 100644
+--- a/PhysProof/Foundations/Pregeometry/ReggeCalculus.lean
++++ b/PhysProof/Foundations/Pregeometry/ReggeCalculus.lean
+@@ -71,6 +71,7 @@ import Mathlib.Data.Finset.Basic
+ import Mathlib.Data.Real.Sqrt
+ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+ import Mathlib.Util.AssertNoSorry
++import PhysProof.Util.AssertPureKernel
+ /-!
+ # Regge Calculus: Discrete General Relativity
+ 
+@@ -138,6 +139,44 @@ structure SimplicialMesh (d : ℕ) where
+ 
+ attribute [instance] SimplicialMesh.fintype_vert SimplicialMesh.deceq_vert
+ 
++/-- **Inhabitation guard (session 904).** The regular unit `d`-simplex as a
++    `SimplicialMesh d`: `d + 1` vertices (`ULift (Fin (d + 1))`, so the
++    witness exists in every universe the structure is quantified over),
++    squared edge length `1` between any two distinct vertices and `0` on
++    the diagonal. Before this def the tree held no producer of
++    `SimplicialMesh` at all — named or anonymous (no `⟨…⟩`/`.mk` in any
++    proof, grep s904) — so the twelve binder sites in this file and the
++    `mesh` field of `FoliatedMesh` quantified over an unwitnessed type.
++
++    Honesty. As a *metric* the witness is not degenerate: `positive` is
++    exercised on genuinely distinct vertices for every `d ≥ 1` (for `d = 0`
++    there is a single vertex and `positive` is vacuous). What it does NOT
++    carry: the structure records no simplex incidence — `numSimplices` is a
++    bare `ℕ` tied to nothing, so `numSimplices := 1` is a label, not a
++    checked fact — and a single simplex has no hinge shared by two simplices,
++    hence no curvature content. It shows the three edge-length axioms are
++    jointly satisfiable, nothing about Regge dynamics.
++
++    Deliberately a named `def` + theorem rather than an `example`, so the
++    witness census sees a producer. -/
++noncomputable def trivialSimplicialMesh (d : ℕ) : SimplicialMesh d where
++  vertices := ULift (Fin (d + 1))
++  numSimplices := 1
++  edgeLengthSq := fun v w => if v = w then 0 else 1
++  symmetric := by
++    intro v w
++    by_cases h : v = w
++    · subst h; rfl
++    · rw [if_neg h, if_neg (Ne.symm h)]
++  diagonal_zero := by intro v; simp
++  positive := by intro v w h; simp [h]
++
++theorem simplicialMesh_nonempty (d : ℕ) : Nonempty (SimplicialMesh d) :=
++  ⟨trivialSimplicialMesh d⟩
++
++assert_no_sorry simplicialMesh_nonempty
++assert_pure_kernel simplicialMesh_nonempty
++
+ /-- A hinge (codimension-2 face) in a simplicial mesh.
+ 
+ In d dimensions, a hinge is a (d-2)-simplex shared by multiple
+@@ -158,6 +197,41 @@ structure Hinge (d : ℕ) (mesh : SimplicialMesh d) where
+       determinant. Values are in (0, π) for non-degenerate simplices. -/
+   dihedralAngles : List ℝ
+ 
++/-- **Inhabitation guard (session 904).** A hinge of the regular unit
++    `d`-simplex `trivialSimplicialMesh d`: its first `d - 1` vertices — a
++    genuine `(d-2)`-face of that simplex — with an EMPTY dihedral-angle list.
++    Before this def the tree held no producer of `Hinge` at all, named or
++    anonymous (grep s904); the five binder sites in this file quantified
++    over an unwitnessed type.
++
++    Honesty. The witness is degenerate on the curvature side: nothing in
++    `Hinge` ties `dihedralAngles` to the edge lengths, so ANY list would
++    typecheck, and the empty list is chosen precisely so as not to pretend a
++    Cayley–Menger dihedral computation happened. Its `deficitAngle` is `2π`
++    (a hinge no simplex meets); it carries no Regge-equation content.
++
++    Note also what the census cannot say: `Hinge d mesh` is NOT inhabited
++    for every `(d, mesh)` — `card_eq` demands `d - 1` distinct vertices, so
++    any mesh with fewer than `d - 1` vertices has no hinges at all and every
++    theorem over its hinges is vacuous. This witness is for the mesh family
++    above, where `d + 1 ≥ d - 1` vertices are always available.
++
++    Deliberately a named `def` + theorem rather than an `example`, so the
++    witness census sees a producer. -/
++noncomputable def trivialHinge (d : ℕ) : Hinge d (trivialSimplicialMesh d) where
++  hingeVertices :=
++    (Finset.univ : Finset (Fin (d - 1))).map
++      ⟨fun i => ULift.up (Fin.castLE (by omega) i),
++       fun a b hab => Fin.castLE_injective _ (ULift.up.inj hab)⟩
++  card_eq := by simp
++  dihedralAngles := []
++
++theorem hinge_nonempty (d : ℕ) : Nonempty (Hinge d (trivialSimplicialMesh d)) :=
++  ⟨trivialHinge d⟩
++
++assert_no_sorry hinge_nonempty
++assert_pure_kernel hinge_nonempty
++
+ /-- The deficit angle at a hinge: `ε_h = 2π − Σ_i θ_i`.
+ 
+ The dihedral angles `θ_i` are stored in `Hinge.dihedralAngles`.
+@@ -168,6 +242,10 @@ noncomputable def deficitAngle {d : ℕ} {mesh : SimplicialMesh d}
+     (h : Hinge d mesh) : ℝ :=
+   2 * Real.pi - h.dihedralAngles.sum
+ 
++-- The s904 witness hinge meets no simplex, so its deficit angle is the full 2π.
++example (d : ℕ) : deficitAngle (trivialHinge d) = 2 * Real.pi := by
++  simp [deficitAngle, trivialHinge]
++
+ /-- The Cayley-Menger matrix for n vertices with squared pairwise distances.
+ 
+ This is an (n+1) × (n+1) matrix (bordered distance matrix):
+@@ -289,6 +367,10 @@ theorem hingeArea_vertex {mesh : SimplicialMesh 2}
+   unfold hingeArea simplexVolume
+   conv_lhs => rw [show h.hingeVertices.card = 1 from hc]
+ 
++-- `hingeArea_vertex` instantiated on the s904 witness: the theorem is not
++-- vacuous, a concrete `Hinge 2 _` exists and its area is the conventional 1.
++example : hingeArea (trivialHinge 2) = 1 := hingeArea_vertex (trivialHinge 2)
++
+ -- ============================================================
+ -- THE REGGE ACTION
+ -- ============================================================

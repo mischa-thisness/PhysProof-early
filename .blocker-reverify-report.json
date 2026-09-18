@@ -1,6 +1,48 @@
 {
-  "generated": "2026-09-09T02:54:25Z",
+  "generated": "2026-09-18T18:41:17Z",
   "pairs": [
+    {
+      "sorry": "bisectLimit_is_eigenvalue",
+      "tokens": [
+        "yields_false"
+      ],
+      "proposal": "prop-2026-09-05-001",
+      "title": "Delete the private KERNEL-REFUTED constructSpectralPVM_domain_scalarMeasure_axiom (refuted in-tree since s807, never deleted, never registered; 3 carriers, all in-module, zero external consumers)"
+    },
+    {
+      "sorry": "bisectLimit_is_eigenvalue",
+      "tokens": [
+        "bisectLimit_is_eigenvalue",
+        "bisectNth_converges_to_ith",
+        "countEigsBelow",
+        "no_eigenvalue_labelling_matches_countEigsBelow",
+        "sturmCounterexampleMatrix",
+        "toReal"
+      ],
+      "proposal": "prop-2026-09-08-001",
+      "title": "SOUNDNESS: bisectLimit_is_eigenvalue_axiom and bisectNth_converges_to_ith_axiom are each KERNEL-REFUTED (False from each alone, 3x3 countermodel) \u2014 the s802 docstrings' 'may still be true' is now settled false"
+    },
+    {
+      "sorry": "bisectLimit_is_eigenvalue",
+      "tokens": [
+        "yields_false"
+      ],
+      "proposal": "prop-2026-09-09-002",
+      "title": "SOUNDNESS: freeScalarField_fieldMap_map_add_axiom is KERNEL-REFUTED (single-hypothesis, no ambiguity) - 9 carriers incl. free_scalar_has_mass_gap, and a published paper states the refuted claim as true"
+    },
+    {
+      "sorry": "bisectNth_converges_to_ith",
+      "tokens": [
+        "bisectLimit_is_eigenvalue",
+        "bisectNth_converges_to_ith",
+        "countEigsBelow",
+        "no_eigenvalue_labelling_matches_countEigsBelow",
+        "sturmCounterexampleMatrix",
+        "toReal"
+      ],
+      "proposal": "prop-2026-09-08-001",
+      "title": "SOUNDNESS: bisectLimit_is_eigenvalue_axiom and bisectNth_converges_to_ith_axiom are each KERNEL-REFUTED (False from each alone, 3x3 countermodel) \u2014 the s802 docstrings' 'may still be true' is now settled false"
+    },
     {
       "sorry": "self_verification_chain",
       "tokens": [
@@ -12,10 +54,34 @@
     {
       "sorry": "self_verification_chain",
       "tokens": [
+        "sorryAx"
+      ],
+      "proposal": "prop-2026-08-05-002",
+      "title": "Honest-count taxonomy has no bucket for 'vacuous because the axiom set is contradictory' \u2014 two theorems sit inside the published genuine:591"
+    },
+    {
+      "sorry": "self_verification_chain",
+      "tokens": [
         "typeCheck_rm_simulable"
       ],
       "proposal": "prop-2026-08-20-002",
       "title": "Add an inhabitation-only proof-kind: 12 of 24 gate-held weak witnesses are classified genuine, four with docstrings saying they carry no content"
+    },
+    {
+      "sorry": "self_verification_chain",
+      "tokens": [
+        "sorryAx"
+      ],
+      "proposal": "prop-2026-09-09-002",
+      "title": "SOUNDNESS: freeScalarField_fieldMap_map_add_axiom is KERNEL-REFUTED (single-hypothesis, no ambiguity) - 9 carriers incl. free_scalar_has_mass_gap, and a published paper states the refuted claim as true"
+    },
+    {
+      "sorry": "self_verification_chain",
+      "tokens": [
+        "bfRunOnInput"
+      ],
+      "proposal": "prop-2026-09-09-003",
+      "title": "SOUNDNESS: @[implemented_by] on bfRun is not spec-equal, so native_decide on the bitmap chain is unsound - and 8 of 23 load-bearing axioms check cells the fast tape cannot falsify"
     },
     {
       "sorry": "horizontalLift_exists_unconditional",
@@ -48,6 +114,14 @@
       ],
       "proposal": "prop-2026-08-12-011",
       "title": "sorry-scan's vacuous census is blind to contradictory-axiom carriers, so the published done count is 2 too high"
+    },
+    {
+      "sorry": "horizontalLift_exists_unconditional",
+      "tokens": [
+        "sorryAx"
+      ],
+      "proposal": "prop-2026-09-09-002",
+      "title": "SOUNDNESS: freeScalarField_fieldMap_map_add_axiom is KERNEL-REFUTED (single-hypothesis, no ambiguity) - 9 carriers incl. free_scalar_has_mass_gap, and a published paper states the refuted claim as true"
     },
     {
       "sorry": "horizontalLift_unique",
@@ -159,19 +233,18 @@
     {
       "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "tokens": [
-        "WightmanTheory"
+        "HaagKastler"
       ],
-      "proposal": "prop-2026-07-24-001",
-      "title": "Wire detect-allsets-quantification.py into Makefile + INTEGRITY_CHECKS (after triaging its 11 NEW findings)"
+      "proposal": "prop-2026-07-27-001",
+      "title": "Add a `represents` field to SpectralMeasure / JointSpectralMeasure \u2014 the operator parameter is currently decorative (s739 triage finding)"
     },
     {
       "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "tokens": [
-        "HaagKastler",
-        "WightmanTheory"
+        "sorryAx"
       ],
-      "proposal": "prop-2026-07-27-001",
-      "title": "Add a `represents` field to SpectralMeasure / JointSpectralMeasure \u2014 the operator parameter is currently decorative (s739 triage finding)"
+      "proposal": "prop-2026-08-05-002",
+      "title": "Honest-count taxonomy has no bucket for 'vacuous because the axiom set is contradictory' \u2014 two theorems sit inside the published genuine:591"
     },
     {
       "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
@@ -188,7 +261,6 @@
         "PartialOrder",
         "SpacelikeSeparated",
         "SpacelikeSeparatedRegions",
-        "Wightman_massGap_implies_OS_massGap",
         "causalComplement",
         "causalFuture",
         "causalPast",
@@ -214,6 +286,22 @@
       ],
       "proposal": "prop-2026-08-12-013",
       "title": "Delete the s711 all-sets spectral-Laplace chain from WickRotation.lean (refuted-axiom carrier, zero code consumers)"
+    },
+    {
+      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "tokens": [
+        "WightmanAxioms"
+      ],
+      "proposal": "prop-2026-09-09-001",
+      "title": "schwingerDysonCondition demands the time-ordered identity of the Wightman function, and the conjunct sits inside the Clay axiom's conclusion"
+    },
+    {
+      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "tokens": [
+        "sorryAx"
+      ],
+      "proposal": "prop-2026-09-09-002",
+      "title": "SOUNDNESS: freeScalarField_fieldMap_map_add_axiom is KERNEL-REFUTED (single-hypothesis, no ambiguity) - 9 carriers incl. free_scalar_has_mass_gap, and a published paper states the refuted claim as true"
     },
     {
       "sorry": "Wightman_massGap_implies_OS_massGap",
@@ -242,6 +330,14 @@
       ],
       "proposal": "prop-2026-07-27-001",
       "title": "Add a `represents` field to SpectralMeasure / JointSpectralMeasure \u2014 the operator parameter is currently decorative (s739 triage finding)"
+    },
+    {
+      "sorry": "Wightman_massGap_implies_OS_massGap",
+      "tokens": [
+        "sorryAx"
+      ],
+      "proposal": "prop-2026-08-05-002",
+      "title": "Honest-count taxonomy has no bucket for 'vacuous because the axiom set is contradictory' \u2014 two theorems sit inside the published genuine:591"
     },
     {
       "sorry": "Wightman_massGap_implies_OS_massGap",
@@ -340,6 +436,25 @@
       "title": "SOUNDNESS: adjointFieldMap_exists_axiom is KERNEL-REFUTED (False derivable from it alone) -- restate OperatorValuedDistribution with the adjoint-existence field its own docstring names"
     },
     {
+      "sorry": "Wightman_massGap_implies_OS_massGap",
+      "tokens": [
+        "WightmanTheory",
+        "schwingerTwoPointB"
+      ],
+      "proposal": "prop-2026-09-09-001",
+      "title": "schwingerDysonCondition demands the time-ordered identity of the Wightman function, and the conjunct sits inside the Clay axiom's conclusion"
+    },
+    {
+      "sorry": "Wightman_massGap_implies_OS_massGap",
+      "tokens": [
+        "commonDomain",
+        "fieldMap",
+        "sorryAx"
+      ],
+      "proposal": "prop-2026-09-09-002",
+      "title": "SOUNDNESS: freeScalarField_fieldMap_map_add_axiom is KERNEL-REFUTED (single-hypothesis, no ambiguity) - 9 carriers incl. free_scalar_has_mass_gap, and a published paper states the refuted claim as true"
+    },
+    {
       "sorry": "latticeGapSurvivesContinuumLimit_unconditional",
       "tokens": [
         "LatticeLimit"
@@ -378,6 +493,14 @@
     {
       "sorry": "uv_stability",
       "tokens": [
+        "sorryAx"
+      ],
+      "proposal": "prop-2026-08-05-002",
+      "title": "Honest-count taxonomy has no bucket for 'vacuous because the axiom set is contradictory' \u2014 two theorems sit inside the published genuine:591"
+    },
+    {
+      "sorry": "uv_stability",
+      "tokens": [
         "CouplingRecursion",
         "LatticeLimit",
         "uv_stability"
@@ -400,54 +523,16 @@
       ],
       "proposal": "prop-2026-08-20-002",
       "title": "Add an inhabitation-only proof-kind: 12 of 24 gate-held weak witnesses are classified genuine, four with docstrings saying they carry no content"
-    }
-  ],
-  "age_threshold": 20,
-  "unverified": [
-    {
-      "sorry": "adjointFieldMap_vec",
-      "newest_entry_session": null,
-      "age_sessions": null
-    },
-    {
-      "sorry": "adjointFieldMap_vec_spec",
-      "newest_entry_session": null,
-      "age_sessions": null
-    },
-    {
-      "sorry": "bisectLimit_is_eigenvalue",
-      "newest_entry_session": null,
-      "age_sessions": null
-    },
-    {
-      "sorry": "bisectNth_converges_to_ith",
-      "newest_entry_session": null,
-      "age_sessions": null
-    },
-    {
-      "sorry": "self_verification_chain",
-      "newest_entry_session": 803,
-      "age_sessions": 100
-    },
-    {
-      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "newest_entry_session": 799,
-      "age_sessions": 104
-    },
-    {
-      "sorry": "Wightman_massGap_implies_OS_massGap",
-      "newest_entry_session": 826,
-      "age_sessions": 77
-    },
-    {
-      "sorry": "latticeGapSurvivesContinuumLimit_unconditional",
-      "newest_entry_session": 856,
-      "age_sessions": 47
     },
     {
       "sorry": "uv_stability",
-      "newest_entry_session": 856,
-      "age_sessions": 47
+      "tokens": [
+        "sorryAx"
+      ],
+      "proposal": "prop-2026-09-09-002",
+      "title": "SOUNDNESS: freeScalarField_fieldMap_map_add_axiom is KERNEL-REFUTED (single-hypothesis, no ambiguity) - 9 carriers incl. free_scalar_has_mass_gap, and a published paper states the refuted claim as true"
     }
-  ]
+  ],
+  "age_threshold": 20,
+  "unverified": []
 }

@@ -1,0 +1,45 @@
+import PhysProof
+
+/-! Probe C (s904 re-run): environment-wide producer scan.
+
+Over the FULL PhysProof import closure (root module `PhysProof`), list every
+constant whose type's final codomain is headed by
+`PhysProof.Axioms.ArisesFromOrthogonalizingEvolution` (a producer of the
+predicate) or by `PhysProof.Axioms.OrthogonalizingEvolution` (a producer of
+the structure), and count all constants that merely MENTION either name
+(consumers). Stronger than grep: sees compiled declarations, auto-generated
+projections/recursors, and anonymous-constructor uses hidden in proof terms. -/
+
+open Lean
+
+partial def codomainHead : Expr → Expr
+  | .forallE _ _ b _ => codomainHead b
+  | e => e.getAppFn
+
+def mentions (target : Name) (e : Expr) : Bool :=
+  Option.isSome <| e.find? fun
+    | .const n _ => n == target
+    | _ => false
+
+open Elab Command in
+#eval show CommandElabM Unit from do
+  let env ← getEnv
+  let predName := ``PhysProof.Axioms.ArisesFromOrthogonalizingEvolution
+  let strName  := ``PhysProof.Axioms.OrthogonalizingEvolution
+  let mut predProducers : Array Name := #[]
+  let mut strProducers  : Array Name := #[]
+  let mut predMentions : Nat := 0
+  let mut strMentions  : Nat := 0
+  for (n, ci) in env.constants.toList do
+    let ty := ci.type
+    match codomainHead ty with
+    | .const h _ =>
+      if h == predName && n != predName then predProducers := predProducers.push n
+      if h == strName  && n != strName  then strProducers  := strProducers.push n
+    | _ => pure ()
+    if mentions predName ty then predMentions := predMentions + 1
+    if mentions strName  ty then strMentions  := strMentions + 1
+  logInfo m!"Constants whose type CONCLUDES ArisesFromOrthogonalizingEvolution _ _: {predProducers}"
+  logInfo m!"Constants whose type CONCLUDES OrthogonalizingEvolution (structure producers): {strProducers}"
+  logInfo m!"Constants mentioning the predicate in their type: {predMentions}"
+  logInfo m!"Constants mentioning the structure in their type: {strMentions}"

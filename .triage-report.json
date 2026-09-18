@@ -1,32 +1,11 @@
 {
-  "generated": "2026-09-08T20:54:25.780370",
-  "total_triaged": 11,
+  "generated": "2026-09-18T12:41:18.396636",
+  "total_triaged": 9,
   "verdicts": {
-    "POISONED": 1,
     "FATIGUED": 7,
-    "UNKNOWN": 3
+    "UNKNOWN": 2
   },
   "results": [
-    {
-      "name": "adjointFieldMap_vec_spec",
-      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 361,
-      "status": "open",
-      "difficulty": "trivial",
-      "attempts": 0,
-      "verdict": "POISONED",
-      "findings": [
-        {
-          "check": "contagion",
-          "verdict": "POISONED",
-          "reason": "Transitively poisoned by sorry'd def 'adjointFieldMap_vec' (medium severity)"
-        }
-      ],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 2
-    },
     {
       "name": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -66,16 +45,16 @@
     {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 460,
+      "line": 508,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 33,
+      "attempts": 34,
       "verdict": "FATIGUED",
       "findings": [
         {
           "check": "fatigue",
           "verdict": "FATIGUED",
-          "reason": "27 failed attempts. Reasons: honest open gap \u2014 proper closure requires lcqft_to_hkTheory_recovery bridge and Lorentzian-metric layer on GlobHypSpacetime; The Sigma type admits a trivial closure with subalg := fun _ => Empty (the empty subalgebra), with isotony and embedding maps via Empty.elim. The closure typechecks and is not detected by any of the four honest-count detectors. HOWEVER per the Physical Realism Principle in CLAUDE.md, a definition that typechecks but does not match the physics is worse than a sorry with the right type signature \u2014 and the empty subalgebra is the canonical example of physically-meaningless content. The honest move is to leave the sorry. Right path: a proper `lcqft_to_hkTheory_recovery` bridge in PhysProof/Physics/QFT/Axioms/HaagKastler.lean that maps an LocCovQFTTheory on a Minkowski-typed GlobHypSpacetime to an HKTheory instance \u2014 the Lorentzian-metric layer on GlobHypSpacetime is a prerequisite. Named referent: HaagKastler.lean recovery bridge + metric layer.; s606: briefing ranked #1 COLD-START, but attempt-log --show shows 2 prior attempts (s468 companion-add, s469 physical-realism-blocked POSTMORTEM). The Nonempty(\u03a3 subalg : Set\u2192Type, isotony \u00d7 embed-into-A.algebra) type is BOTH witness-shallow AND trivially inhabitable (subalg:=fun _=>Empty closes it via Empty.elim, undetected by the 4 detectors). The type carries NO isotony-as-law / locality / covariance Prop, so any inhabitant fails the Haag-Kastler recovery. Build-queue item (NOT attackable): named referent = lcqft_to_hkTheory_recovery bridge in HaagKastler.lean + Lorentzian-metric layer on GlobHypSpacetime (currently opaque/axiom), multi-session charter build. Did NOT trivially close (=fraud per Physical Realism Principle). Redirecting to build-queue: abstract Hilbert-basis sigma-transport (s605 deferred)."
+          "reason": "28 failed attempts. Reasons: honest open gap \u2014 proper closure requires lcqft_to_hkTheory_recovery bridge and Lorentzian-metric layer on GlobHypSpacetime; The Sigma type admits a trivial closure with subalg := fun _ => Empty (the empty subalgebra), with isotony and embedding maps via Empty.elim. The closure typechecks and is not detected by any of the four honest-count detectors. HOWEVER per the Physical Realism Principle in CLAUDE.md, a definition that typechecks but does not match the physics is worse than a sorry with the right type signature \u2014 and the empty subalgebra is the canonical example of physically-meaningless content. The honest move is to leave the sorry. Right path: a proper `lcqft_to_hkTheory_recovery` bridge in PhysProof/Physics/QFT/Axioms/HaagKastler.lean that maps an LocCovQFTTheory on a Minkowski-typed GlobHypSpacetime to an HKTheory instance \u2014 the Lorentzian-metric layer on GlobHypSpacetime is a prerequisite. Named referent: HaagKastler.lean recovery bridge + metric layer.; s606: briefing ranked #1 COLD-START, but attempt-log --show shows 2 prior attempts (s468 companion-add, s469 physical-realism-blocked POSTMORTEM). The Nonempty(\u03a3 subalg : Set\u2192Type, isotony \u00d7 embed-into-A.algebra) type is BOTH witness-shallow AND trivially inhabitable (subalg:=fun _=>Empty closes it via Empty.elim, undetected by the 4 detectors). The type carries NO isotony-as-law / locality / covariance Prop, so any inhabitant fails the Haag-Kastler recovery. Build-queue item (NOT attackable): named referent = lcqft_to_hkTheory_recovery bridge in HaagKastler.lean + Lorentzian-metric layer on GlobHypSpacetime (currently opaque/axiom), multi-session charter build. Did NOT trivially close (=fraud per Physical Realism Principle). Redirecting to build-queue: abstract Hilbert-basis sigma-transport (s605 deferred)."
         }
       ],
       "good_patterns": [],
@@ -87,13 +66,13 @@
       "line": 2054,
       "status": "open",
       "difficulty": "very-hard",
-      "attempts": 25,
+      "attempts": 26,
       "verdict": "FATIGUED",
       "findings": [
         {
           "check": "fatigue",
           "verdict": "FATIGUED",
-          "reason": "22 failed attempts. Reasons: gameable bare existential: \u2203 os, os.hasMassGap \u0394 closable by trivialOSTheory (K=0) from 0<\u0394 alone, _qft/_hqft dead. File deliberately preserves sorry (s573/2026-06-11 audit). Genuine = Wick-rotation forward-tube analytic continuation, charter multi-session. Not a clean win \u2014 pivot.; Genuine decomposition: the only honest close is the Wick-rotation construction \u2014 build os from _qft by analytic continuation of the Wightman 2-pt function into the forward tube (Streater-Wightman \u00a72.4) + match continued decay rate to spectral gap \u0394. Confirmed against live source (Reconstruction.lean:1904 + neighbor Wightman_to_OS:1944 is a disclosed trivialOSTheory stub, so routing through it re-introduces vacuity). Named referent: in-house WickRotation module (distributional analytic continuation + tube theorem), charter Layer 9-adjacent, multi-session. trivialOSTheory close = fraud (Physical Realism Principle).; tactic sweep `rfl`: build not clean \u2014 error: build failed"
+          "reason": "23 failed attempts. Reasons: gameable bare existential: \u2203 os, os.hasMassGap \u0394 closable by trivialOSTheory (K=0) from 0<\u0394 alone, _qft/_hqft dead. File deliberately preserves sorry (s573/2026-06-11 audit). Genuine = Wick-rotation forward-tube analytic continuation, charter multi-session. Not a clean win \u2014 pivot.; Genuine decomposition: the only honest close is the Wick-rotation construction \u2014 build os from _qft by analytic continuation of the Wightman 2-pt function into the forward tube (Streater-Wightman \u00a72.4) + match continued decay rate to spectral gap \u0394. Confirmed against live source (Reconstruction.lean:1904 + neighbor Wightman_to_OS:1944 is a disclosed trivialOSTheory stub, so routing through it re-introduces vacuity). Named referent: in-house WickRotation module (distributional analytic continuation + tube theorem), charter Layer 9-adjacent, multi-session. trivialOSTheory close = fraud (Physical Realism Principle).; tactic sweep `rfl`: build not clean \u2014 error: build failed"
         }
       ],
       "good_patterns": [
@@ -107,13 +86,13 @@
       "line": 562,
       "status": "open",
       "difficulty": "very-hard",
-      "attempts": 24,
+      "attempts": 25,
       "verdict": "FATIGUED",
       "findings": [
         {
           "check": "fatigue",
           "verdict": "FATIGUED",
-          "reason": "21 failed attempts. Reasons: VERDICT: intentionally-open, do NOT attack. Statement is the s647 honest restatement (marquee self-reference capstone). The body is an honest sorry standing for the composite proof: Godel-encode inputs + RM-simulation-correctness (strong typeCheck_rm_simulable) + RM->BF compile + concrete inp pinning once finite-VEnv lands. The in-file 'Degeneracy boundary' note explicitly forbids cheap closure (a constant-output / input-echoing BF program satisfies the literal Prop but proves nothing). Transitively POISONED by sorry'd def verdictByte. Briefing 'trivial' rating is wrong; this is a charter-layer multi-session build. Preserve as honest sorry.; tactic sweep `rfl`: build not clean \u2014 error: build failed; tactic sweep `trivial`: build not clean \u2014 error: build failed"
+          "reason": "22 failed attempts. Reasons: VERDICT: intentionally-open, do NOT attack. Statement is the s647 honest restatement (marquee self-reference capstone). The body is an honest sorry standing for the composite proof: Godel-encode inputs + RM-simulation-correctness (strong typeCheck_rm_simulable) + RM->BF compile + concrete inp pinning once finite-VEnv lands. The in-file 'Degeneracy boundary' note explicitly forbids cheap closure (a constant-output / input-echoing BF program satisfies the literal Prop but proves nothing). Transitively POISONED by sorry'd def verdictByte. Briefing 'trivial' rating is wrong; this is a charter-layer multi-session build. Preserve as honest sorry.; tactic sweep `rfl`: build not clean \u2014 error: build failed; tactic sweep `trivial`: build not clean \u2014 error: build failed"
         }
       ],
       "good_patterns": [],
@@ -125,13 +104,13 @@
       "line": 198,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 27,
+      "attempts": 28,
       "verdict": "FATIGUED",
       "findings": [
         {
           "check": "fatigue",
           "verdict": "FATIGUED",
-          "reason": "23 failed attempts. Reasons: honest open gap \u2014 proper closure requires Balaban UV stability (~1500 pages) + Glimm-Jaffe-Spencer cluster expansion + Wilson-action transfer-matrix spectrum infrastructure; The existential admits gapBound := 1, latticeGap := fun _ => 1 trivially. The inline NOTE in the file explicitly REFUSES this constant-witness escape: 'the intent of the theorem is that the lattice gap derived from the physical Wilson action admits the bound, not that some arbitrary function does. Discharging with a constant function would re-introduce the same tautological character that the conditional-form variant exhibits.' Closure requires the genuine Wilson-action transfer-matrix construction (Balaban UV stability, ~1500 pages of analytical work; cluster expansion for infinite-volume gap control). Right path: in-house build queue. Named referent: Wilson-action transfer matrix module + Balaban UV stability + cluster expansion infrastructure (multi-session, charter Layer 11/14 per docs/YANG-MILLS-CONSTRUCTION.md).; Not worked this session (phantom touch from a session-start strategy activity event naming the briefing objective). No proof effort applied. Statement remains the verified Balaban-UV-stability / Wilson-action transfer-matrix statement-level blocker (s468/s469); honest closure is charter Layer 11/14, multi-session. This session advanced the adjacent uv_stability road instead (coupling_rate_explicit + coupling_isBigO_inv_sqrt, axiom-clean)."
+          "reason": "24 failed attempts. Reasons: honest open gap \u2014 proper closure requires Balaban UV stability (~1500 pages) + Glimm-Jaffe-Spencer cluster expansion + Wilson-action transfer-matrix spectrum infrastructure; The existential admits gapBound := 1, latticeGap := fun _ => 1 trivially. The inline NOTE in the file explicitly REFUSES this constant-witness escape: 'the intent of the theorem is that the lattice gap derived from the physical Wilson action admits the bound, not that some arbitrary function does. Discharging with a constant function would re-introduce the same tautological character that the conditional-form variant exhibits.' Closure requires the genuine Wilson-action transfer-matrix construction (Balaban UV stability, ~1500 pages of analytical work; cluster expansion for infinite-volume gap control). Right path: in-house build queue. Named referent: Wilson-action transfer matrix module + Balaban UV stability + cluster expansion infrastructure (multi-session, charter Layer 11/14 per docs/YANG-MILLS-CONSTRUCTION.md).; Not worked this session (phantom touch from a session-start strategy activity event naming the briefing objective). No proof effort applied. Statement remains the verified Balaban-UV-stability / Wilson-action transfer-matrix statement-level blocker (s468/s469); honest closure is charter Layer 11/14, multi-session. This session advanced the adjacent uv_stability road instead (coupling_rate_explicit + coupling_isBigO_inv_sqrt, axiom-clean)."
         }
       ],
       "good_patterns": [],
@@ -143,13 +122,13 @@
       "line": 403,
       "status": "open",
       "difficulty": "unknown",
-      "attempts": 26,
+      "attempts": 27,
       "verdict": "FATIGUED",
       "findings": [
         {
           "check": "fatigue",
           "verdict": "FATIGUED",
-          "reason": "21 failed attempts. Reasons: Genuine decomposition: honest uv_stability = BalabanStructuralPackage \u2192 CouplingRecursion \u2192 (via coupling_control) \u2192 defined rg_steps construction (NOT the gameable g/2^k existential). Blocker: the 3 package fields (BalabanPolymerRepresentation/OscillationBound/LargeFieldSuppression) are OPAQUE placeholder Props carrying no content to extract a CouplingRecursion from \u2014 same statement-blocker class as the file NOTE documents (the chained existential is gameable, so sorry preserved until rg_steps is a defined construction). LANDED a genuine axiom-clean brick on its road this session: coupling_tendsto_zero (g_k\u21920, limiting asymptotic freedom) from the already-proved coupling_control. Named referent: give BalabanPolymerRepresentation/OscillationBound/LargeFieldSuppression real content (Balaban polymer expansion + oscillation bounds), multi-session charter Layer 11-14.; tactic sweep `rfl`: build not clean \u2014 error: build failed; tactic sweep `trivial`: build not clean \u2014 error: build failed"
+          "reason": "22 failed attempts. Reasons: Genuine decomposition: honest uv_stability = BalabanStructuralPackage \u2192 CouplingRecursion \u2192 (via coupling_control) \u2192 defined rg_steps construction (NOT the gameable g/2^k existential). Blocker: the 3 package fields (BalabanPolymerRepresentation/OscillationBound/LargeFieldSuppression) are OPAQUE placeholder Props carrying no content to extract a CouplingRecursion from \u2014 same statement-blocker class as the file NOTE documents (the chained existential is gameable, so sorry preserved until rg_steps is a defined construction). LANDED a genuine axiom-clean brick on its road this session: coupling_tendsto_zero (g_k\u21920, limiting asymptotic freedom) from the already-proved coupling_control. Named referent: give BalabanPolymerRepresentation/OscillationBound/LargeFieldSuppression real content (Balaban polymer expansion + oscillation bounds), multi-session charter Layer 11-14.; tactic sweep `rfl`: build not clean \u2014 error: build failed; tactic sweep `trivial`: build not clean \u2014 error: build failed"
         }
       ],
       "good_patterns": [
@@ -158,26 +137,12 @@
       "blocks_count": 1
     },
     {
-      "name": "adjointFieldMap_vec",
-      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 346,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 2
-    },
-    {
       "name": "bisectLimit_is_eigenvalue",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1131,
+      "line": 1140,
       "status": "open",
       "difficulty": "hard",
-      "attempts": 0,
+      "attempts": 2,
       "verdict": "UNKNOWN",
       "findings": [],
       "good_patterns": [],
@@ -186,10 +151,10 @@
     {
       "name": "bisectNth_converges_to_ith",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1152,
+      "line": 1165,
       "status": "open",
       "difficulty": "hard",
-      "attempts": 0,
+      "attempts": 2,
       "verdict": "UNKNOWN",
       "findings": [],
       "good_patterns": [],

@@ -1,0 +1,108 @@
+diff --git a/PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean b/PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean
+index 193dbce18..6d5aeb846 100644
+--- a/PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean
++++ b/PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean
+@@ -83,7 +83,9 @@ Charter Layer: Physics/Cosmology. No axiom, no sorry.
+ import PhysProof.Physics.Cosmology.CyclicUniverse.Periodicity
+ import Mathlib.Data.Matrix.Basic
+ import Mathlib.Data.Matrix.Mul
++import Mathlib.Data.Matrix.Basis
+ import Mathlib.Analysis.SpecialFunctions.Log.Basic
++import PhysProof.Util.AssertPureKernel
+ 
+ -- The @dashboard block carries long prose (desc/relevance) by design.
+ set_option linter.style.longLine false
+@@ -111,6 +113,77 @@ structure Coarsegraining (D m : ℕ) where
+   /-- The projectors resolve the identity (completeness, paper eq. 10). -/
+   complete : ∑ a, M a = 1
+ 
++/-! ### Inhabitation guards (session 904)
++
++The s845 witness census listed `Coarsegraining` as quantified over by 15 binder sites
++across four files with no named term-level producer anywhere in the tree. The two
++witnesses below are the two *ends* of the coarse-graining lattice — the coarsest and the
++finest partition — and `coarsegraining_zero_isEmpty` marks the boundary where the structure
++is genuinely empty. All three are pure-kernel. -/
++
++/-- **Inhabitation guard (session 904).** The *maximally coarse* coarse-graining: a single
++    macrostate (`m = 1`) that is the whole `D`-dimensional space, with projector the identity
++    matrix and `dim = D`. **Degenerate**: there is no partition at all, so `S_QB = ‖α‖² log D`
++    is constant in time and carries none of the paper's excursion / Quantum-Past-Hypothesis
++    content; it records only that Hermiticity and completeness are jointly satisfiable, so
++    `Coarsegraining D 1` is inhabited for every `D` (including `D = 0`). No anonymous
++    `⟨…⟩` witness existed in the tree to lift. Named `def` rather than `example` so the
++    witness census sees a producer. -/
++noncomputable def trivialCoarsegraining (D : ℕ) : Coarsegraining D 1 where
++  M := fun _ => 1
++  dim := fun _ => D
++  herm := by
++    intro _ i j
++    by_cases h : i = j
++    · subst h; simp
++    · rw [Matrix.one_apply_ne h, Matrix.one_apply_ne (Ne.symm h), map_zero]
++  complete := by
++    rw [Fin.sum_univ_one]
++
++theorem coarsegraining_nonempty (D : ℕ) : Nonempty (Coarsegraining D 1) :=
++  ⟨trivialCoarsegraining D⟩
++
++assert_no_sorry coarsegraining_nonempty
++assert_pure_kernel coarsegraining_nonempty
++
++/-- **Inhabitation guard (session 904), fine end.** The *fully fine-grained* coarse-graining:
++    `m = D` macrostates, the `a`-th being the rank-one projector `|a⟩⟨a|` onto the `a`-th
++    energy eigenvector (`Matrix.single a a 1`), each of dimension `1`. Unlike
++    `trivialCoarsegraining` this is a genuine partition with `D` distinct projectors, and it
++    is exactly the hypothesis of `SQB_zero_of_minimal` (every `dim a = 1`) — so that theorem's
++    premise is concretely instantiable (see the `example` under *Type checks*). It is
++    **degenerate in the other direction**: the entropy functional vanishes identically, so
++    it too carries no excursion. The paper's interesting regime lies strictly between these
++    two ends. -/
++noncomputable def fineCoarsegraining (D : ℕ) : Coarsegraining D D where
++  M := fun a => Matrix.single a a (1 : ℂ)
++  dim := fun _ => 1
++  herm := by
++    intro a i j
++    simp [Matrix.single_apply, and_comm]
++  complete := Matrix.sum_single_one
++
++theorem fineCoarsegraining_nonempty (D : ℕ) : Nonempty (Coarsegraining D D) :=
++  ⟨fineCoarsegraining D⟩
++
++assert_no_sorry fineCoarsegraining_nonempty
++assert_pure_kernel fineCoarsegraining_nonempty
++
++/-- **The boundary of inhabitation.** With no macrostates at all (`m = 0`) and a nonzero
++    Hilbert space, completeness would force `0 = 1` in the matrix ring, so `Coarsegraining D 0`
++    is **empty** for `D ≥ 1`. Recorded as a kernel fact rather than a docstring remark so the
++    parameter dependence of inhabitation is checked, not asserted: every theorem in this file
++    is vacuous at `m = 0, D ≥ 1`, and no consumer fixes `m = 0`. -/
++theorem coarsegraining_zero_isEmpty (D : ℕ) (hD : 0 < D) : IsEmpty (Coarsegraining D 0) :=
++  ⟨fun C => by
++    have h := C.complete
++    rw [Fin.sum_univ_zero] at h
++    have h' := congrFun (congrFun h ⟨0, hD⟩) ⟨0, hD⟩
++    simp at h'⟩
++
++assert_no_sorry coarsegraining_zero_isEmpty
++assert_pure_kernel coarsegraining_zero_isEmpty
++
+ /-- The macrostate **quadratic form** `⟨v|Π_a|v⟩ = ∑_{i,j} conj(v_i) ⟨i|Π_a|j⟩ v_j`
+     (paper eqs. 21-22), as a complex number. -/
+ noncomputable def qform (M : Matrix (Fin D) (Fin D) ℂ) (v : Fin D → ℂ) : ℂ :=
+@@ -266,6 +339,15 @@ theorem SQB_zero_of_concentrated (C : Coarsegraining D m) (α : Fin D → ℂ) (
+ #check @qform_isReal
+ #check @SQB_nonneg
+ #check @SQB_zero_of_concentrated
++#check @coarsegraining_nonempty
++#check @fineCoarsegraining_nonempty
++#check @coarsegraining_zero_isEmpty
++
++/-- `SQB_zero_of_minimal`'s hypothesis is concretely instantiable (session 904): on the
++    fully fine-grained coarse-graining the entropy vanishes for every state and time. -/
++example (D : ℕ) (α : Fin D → ℂ) (E : Fin D → ℝ) (t : ℝ) :
++    SQB (fineCoarsegraining D) α E t = 0 :=
++  SQB_zero_of_minimal _ α E t (fun _ => rfl)
+ 
+ end CyclicUniverse
+ end PhysProof

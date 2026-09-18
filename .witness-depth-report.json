@@ -1,10 +1,10 @@
 {
-  "generated": "2026-09-09T02:55:21.013015+00:00",
+  "generated": "2026-09-18T18:42:12.202623+00:00",
   "stats": {
-    "companions_total": 70,
+    "companions_total": 73,
     "by_classification": {
       "axiom-shim": 28,
-      "smuggle-only": 10,
+      "smuggle-only": 13,
       "type-equivalent": 5,
       "specification": 12,
       "no-conditional": 15
@@ -17,7 +17,7 @@
       "conditional": {
         "name": "GaussianCharFunctionHolds.placeholder",
         "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-        "line": 518,
+        "line": 519,
         "kind": "?",
         "hypotheses": [
           "covariance",
@@ -30,7 +30,7 @@
       "unconditional": {
         "name": "GaussianCharFunctionHolds.placeholder_unconditional",
         "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-        "line": 431,
+        "line": 432,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -928,7 +928,7 @@
       "unconditional": {
         "name": "grand_unified_bootstrap_unconditional",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 793,
+        "line": 795,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1145,7 +1145,7 @@
       "conditional": {
         "name": "haagKastler_is_lcqft_on_minkowski",
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-        "line": 378,
+        "line": 426,
         "kind": "genuine",
         "hypotheses": [
           "A",
@@ -1159,7 +1159,7 @@
       "unconditional": {
         "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-        "line": 460,
+        "line": 508,
         "status": "open",
         "tags": [],
         "hypotheses": [
@@ -1335,7 +1335,7 @@
       "conditional": {
         "name": "it_from_bit_not_LHV",
         "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-        "line": 793,
+        "line": 798,
         "kind": "?",
         "hypotheses": [
           "h_bell",
@@ -1350,7 +1350,7 @@
       "unconditional": {
         "name": "it_from_bit_not_LHV_unconditional",
         "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-        "line": 855,
+        "line": 860,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -1436,7 +1436,7 @@
       "conditional": {
         "name": "lattice_to_wightman",
         "file": "PhysProof/Targets/MassGapFromLattice.lean",
-        "line": 1401,
+        "line": 1477,
         "kind": "specified",
         "hypotheses": [
           "H_space",
@@ -1451,7 +1451,7 @@
       "unconditional": {
         "name": "lattice_to_wightman_unconditional",
         "file": "PhysProof/Targets/MassGapFromLattice.lean",
-        "line": 1476,
+        "line": 1552,
         "status": "done",
         "tags": [
           "millennium-prize",
@@ -1495,7 +1495,7 @@
       "unconditional": {
         "name": "lattice_to_wightman_unconditional_strong",
         "file": "PhysProof/Targets/MassGapFromLattice.lean",
-        "line": 1564,
+        "line": 1640,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1574,7 +1574,7 @@
       "conditional": {
         "name": "minkowski_recovers_poincare",
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-        "line": 569,
+        "line": 617,
         "kind": "genuine",
         "hypotheses": [
           "A",
@@ -1588,7 +1588,7 @@
       "unconditional": {
         "name": "minkowski_recovers_poincare_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-        "line": 594,
+        "line": 642,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -1840,7 +1840,7 @@
       "conditional": {
         "name": "relative_cauchy_evolution",
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-        "line": 516,
+        "line": 564,
         "kind": "genuine",
         "hypotheses": [
           "A",
@@ -1853,7 +1853,7 @@
       "unconditional": {
         "name": "relative_cauchy_evolution_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-        "line": 540,
+        "line": 588,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -2060,6 +2060,52 @@
       "discovery_source": "source-only"
     },
     {
+      "pair_name": "spectralGenerator_extends_borel",
+      "conditional": {
+        "name": "spectralGenerator_extends_borel",
+        "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "line": 2362,
+        "kind": "?",
+        "hypotheses": [
+          "E",
+          "G",
+          "hE",
+          "hG",
+          "h_stone_quot_conv"
+        ],
+        "conclusion_preview": "G.generator.IsExtensionOf A"
+      },
+      "unconditional": {
+        "name": "spectralGenerator_extends_borel_unconditional",
+        "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "line": 2404,
+        "status": "source-only",
+        "tags": [],
+        "hypotheses": [
+          "E",
+          "G",
+          "hE",
+          "hG"
+        ],
+        "conclusion_preview": "G.generator.IsExtensionOf A"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "h_stone_quot_conv"
+        ],
+        "shared_hypotheses": [
+          "E",
+          "G",
+          "hE",
+          "hG"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "smuggle-only"
+      },
+      "discovery_source": "source-only"
+    },
+    {
       "pair_name": "spectralGenerator_restriction",
       "conditional": {
         "name": "spectralGenerator_restriction",
@@ -2079,6 +2125,52 @@
         "name": "spectralGenerator_restriction_unconditional",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
         "line": 2300,
+        "status": "source-only",
+        "tags": [],
+        "hypotheses": [
+          "E",
+          "G",
+          "hE",
+          "hG"
+        ],
+        "conclusion_preview": "A.IsExtensionOf G.generator"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "h_stone_quot_conv"
+        ],
+        "shared_hypotheses": [
+          "E",
+          "G",
+          "hE",
+          "hG"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "smuggle-only"
+      },
+      "discovery_source": "source-only"
+    },
+    {
+      "pair_name": "spectralGenerator_restriction_borel",
+      "conditional": {
+        "name": "spectralGenerator_restriction_borel",
+        "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "line": 2415,
+        "kind": "?",
+        "hypotheses": [
+          "E",
+          "G",
+          "hE",
+          "hG",
+          "h_stone_quot_conv"
+        ],
+        "conclusion_preview": "A.IsExtensionOf G.generator"
+      },
+      "unconditional": {
+        "name": "spectralGenerator_restriction_borel_unconditional",
+        "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "line": 2474,
         "status": "source-only",
         "tags": [],
         "hypotheses": [
@@ -2267,7 +2359,7 @@
       "conditional": {
         "name": "stones_theorem",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 2790,
+        "line": 3033,
         "kind": "specified",
         "hypotheses": [
           "A",
@@ -2283,7 +2375,7 @@
       "unconditional": {
         "name": "stones_theorem_unconditional",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 3359,
+        "line": 3602,
         "status": "done",
         "tags": [
           "capstone",
@@ -2338,6 +2430,55 @@
         "name": "stones_theorem_forward_unconditional",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
         "line": 2311,
+        "status": "source-only",
+        "tags": [],
+        "hypotheses": [
+          "A",
+          "E",
+          "G",
+          "hE",
+          "hsa"
+        ],
+        "conclusion_preview": "\u2203 (G : StronglyContUnitaryGroup H),\n      G.generator.IsExtensionOf A \u2227 A.IsExtensionOf G.generator"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [
+          "h_stone_quot_conv"
+        ],
+        "shared_hypotheses": [
+          "A",
+          "E",
+          "G",
+          "hE",
+          "hsa"
+        ],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "smuggle-only"
+      },
+      "discovery_source": "source-only"
+    },
+    {
+      "pair_name": "stones_theorem_forward_borel",
+      "conditional": {
+        "name": "stones_theorem_forward_borel",
+        "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "line": 2486,
+        "kind": "?",
+        "hypotheses": [
+          "A",
+          "E",
+          "G",
+          "hE",
+          "h_stone_quot_conv",
+          "hsa"
+        ],
+        "conclusion_preview": "\u2203 (G : StronglyContUnitaryGroup H),\n      G.generator.IsExtensionOf A \u2227 A.IsExtensionOf G.generator"
+      },
+      "unconditional": {
+        "name": "stones_theorem_forward_borel_unconditional",
+        "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "line": 2514,
         "status": "source-only",
         "tags": [],
         "hypotheses": [
@@ -2678,7 +2819,7 @@
       "conditional": {
         "name": "truncation_eigenvalue_upper_bound",
         "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-        "line": 1346,
+        "line": 1897,
         "kind": "genuine",
         "hypotheses": [
           "N",
@@ -2689,7 +2830,7 @@
       "unconditional": {
         "name": "truncation_eigenvalue_upper_bound_unconditional",
         "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-        "line": 1395,
+        "line": 1946,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -2899,7 +3040,7 @@
       "conditional": {
         "name": "yang_mills_3d_mass_gap",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 687,
+        "line": 736,
         "kind": "specified",
         "hypotheses": [
           "G",
@@ -2915,7 +3056,7 @@
       "unconditional": {
         "name": "yang_mills_3d_mass_gap_unconditional",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 717,
+        "line": 766,
         "status": "done",
         "tags": [
           "capstone",
@@ -3010,7 +3151,7 @@
       "unconditional": {
         "name": "yang_mills_existence_and_mass_gap_unconditional",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 509,
+        "line": 536,
         "status": "done",
         "tags": [
           "millennium-prize",
@@ -3021,18 +3162,19 @@
           "G",
           "H_space",
           "classicalAction",
+          "eulerLagrangeOp",
           "hBoundedBelow",
+          "hEL",
           "hMinimizer",
           "hNontrivial",
           "qft",
           "\u0394",
           "\u2203"
         ],
-        "conclusion_preview": "(MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d,\n        qft.hasClassicalLimit classicalAction eulerLagrangeOp"
+        "conclusion_preview": "\u2203 (H_space : Type)\n      (_ : NormedAddCommGroup H_space)\n      (_ : InnerProductSpace \u2102 H_space)\n      (_ : CompleteSpa"
       },
       "depth_gap": {
         "smuggled_hypotheses": [
-          "eulerLagrangeOp",
           "hcl",
           "hgap",
           "hnt",
@@ -3042,6 +3184,7 @@
           "G",
           "H_space",
           "classicalAction",
+          "eulerLagrangeOp",
           "qft",
           "\u0394",
           "\u2203"

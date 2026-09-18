@@ -1,9 +1,9 @@
 {
-  "generated": "2026-09-08T19:46:52.317389",
+  "generated": "2026-09-17T17:12:17.789598",
   "stats": {
     "active_gaps": 6,
     "total_file_mentions": 14,
-    "total_blocked_sorrys": 4
+    "total_blocked_sorrys": 5
   },
   "gaps": {
     "symmetric_power_inner_product": {
@@ -119,7 +119,7 @@
         },
         {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 1180,
+          "line": 1194,
           "comment": "-- LCQFT framework not yet in Mathlib)"
         },
         {
@@ -144,6 +144,11 @@
         }
       ],
       "blocked_sorrys": [
+        {
+          "name": "bisectLimit_is_eigenvalue",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 1131
+        },
         {
           "name": "horizontalLift_exists_unconditional",
           "file": "PhysProof/Geometry/FiberBundle/Connection.lean",

@@ -1,0 +1,49 @@
+import PhysProof.Axioms.MathLibDebt
+
+/-! Probe A (s904 re-run): direct attempts at inhabiting / emptying
+`OrthogonalizingEvolution`. Every attempt is expected to leave the goal
+`ArisesFromOrthogonalizingEvolution E τ` (or its negation) open. -/
+
+open PhysProof.Axioms
+
+-- Attempt 1: unit witness E = τ = 1 (ML-consistent: 1 ≥ 1.6566e-34).
+noncomputable def attempt1 : OrthogonalizingEvolution where
+  meanEnergyJoules := 1
+  durationSeconds := 1
+  meanEnergyJoules_pos := one_pos
+  durationSeconds_pos := one_pos
+  arises := by exact?
+
+-- Attempt 2: saturating witness E = 1 J, τ = πℏ/2 s (product exactly the threshold).
+noncomputable def attempt2 : OrthogonalizingEvolution where
+  meanEnergyJoules := 1
+  durationSeconds := piHbarHalfJouleSeconds
+  meanEnergyJoules_pos := one_pos
+  durationSeconds_pos := by unfold piHbarHalfJouleSeconds; positivity
+  arises := by first | trivial | decide | simp | assumption | exact?
+
+-- Attempt 3: physically-scaled witness (electron rest energy ~8.2e-14 J, τ = 1e-20 s).
+noncomputable def attempt3 : OrthogonalizingEvolution where
+  meanEnergyJoules := (82 / 1000) * (10 : ℝ) ^ (-12 : ℤ)
+  durationSeconds := (10 : ℝ) ^ (-20 : ℤ)
+  meanEnergyJoules_pos := by positivity
+  durationSeconds_pos := by positivity
+  arises := by
+    -- classical case split cannot help: the negative branch has no route either
+    by_cases h : ArisesFromOrthogonalizingEvolution ((82 / 1000) * (10 : ℝ) ^ (-12 : ℤ)) ((10 : ℝ) ^ (-20 : ℤ))
+    · exact h
+    · exact?
+
+-- Attempt 4: Nonempty by search / instance resolution (no explicit fields).
+example : Nonempty OrthogonalizingEvolution := by first | infer_instance | exact?
+
+-- Attempt 5: IsEmpty — try to refute from the ML axiom + positivity + the tripwire.
+example : IsEmpty OrthogonalizingEvolution := ⟨fun e => by
+  have hML := margolus_levitin_action_lower_bound_axiom e
+  have hA := e.arises
+  have hE := e.meanEnergyJoules_pos
+  have hT := e.durationSeconds_pos
+  first
+    | nlinarith [hML, hE, hT]
+    | exact margolus_levitin_bare_positivity_yields_false (fun E τ hE' hT' => by nlinarith)
+    | exact?⟩

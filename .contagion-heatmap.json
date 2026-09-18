@@ -1,25 +1,20 @@
 {
   "nodes": [
     {
-      "id": "adjointFieldMap_vec",
-      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "heat": 0.875,
-      "score": 125,
-      "is_frontier": true,
-      "cascade": 4,
+      "id": "horizontalLift_unique",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "heat": 0.42,
+      "score": 34,
+      "is_frontier": false,
+      "cascade": 0,
       "poisoned_by": [],
-      "poisons": [
-        "a",
-        "adjointFieldMap_vec_spec",
-        "adjointFieldMap",
-        "adjoint"
-      ]
+      "poisons": []
     },
     {
       "id": "bisectLimit_is_eigenvalue",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "heat": 0.655,
-      "score": 81,
+      "heat": 0.415,
+      "score": 33,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -28,80 +23,8 @@
     {
       "id": "bisectNth_converges_to_ith",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "heat": 0.655,
-      "score": 81,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "Wightman_massGap_implies_OS_massGap",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "heat": 0.52,
-      "score": 54,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "adjointFieldMap_vec_spec",
-      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "heat": 0.51,
-      "score": 52,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [
-        "adjointFieldMap_vec"
-      ],
-      "poisons": []
-    },
-    {
-      "id": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "heat": 0.5,
-      "score": 50,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "self_verification_chain",
-      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "heat": 0.47,
-      "score": 44,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "latticeGapSurvivesContinuumLimit_unconditional",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "heat": 0.45,
-      "score": 40,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "uv_stability",
-      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "heat": 0.45,
-      "score": 40,
-      "is_frontier": false,
-      "cascade": 0,
-      "poisoned_by": [],
-      "poisons": []
-    },
-    {
-      "id": "horizontalLift_unique",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "heat": 0.375,
-      "score": 25,
+      "heat": 0.415,
+      "score": 33,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -110,13 +33,63 @@
     {
       "id": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "heat": 0.37,
-      "score": 24,
+      "heat": 0.415,
+      "score": 33,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "heat": 0.34,
+      "score": 18,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "heat": 0.32,
+      "score": 14,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "heat": 0.29,
+      "score": 8,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "latticeGapSurvivesContinuumLimit_unconditional",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "heat": 0.27,
+      "score": 4,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "heat": 0.27,
+      "score": 4,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
       "poisons": []
     }
   ],
-  "generated": "2026-09-08T20:54:26.261844"
+  "generated": "2026-09-18T12:41:18.893326"
 }

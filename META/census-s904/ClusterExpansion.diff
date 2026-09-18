@@ -1,0 +1,116 @@
+diff --git a/PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean b/PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean
+index a8dd98663..448a88f8c 100644
+--- a/PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean
++++ b/PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean
+@@ -160,6 +160,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
+ import Mathlib.Data.Finset.Basic
+ import Mathlib.Order.Filter.Basic
+ import Mathlib.Util.AssertNoSorry
++import PhysProof.Util.AssertPureKernel
+ import PhysProof.Linter
+ 
+ set_option autoImplicit false
+@@ -203,6 +204,24 @@ class PolymerType (γ : Type*) where
+   /-- Size is always positive: every polymer occupies at least one cell. -/
+   size_pos : ∀ (p : γ), 0 < size p
+ 
++/-- **Inhabitation guard (session 904).** `Fin 2` as a polymer type: two
++    polymers, each of size 1. This is degenerate — there is no lattice and no
++    plaquette behind it; `size` is the constant 1, so the instance carries the
++    positivity `size_pos` and nothing else. It is the ground the two witnesses
++    below (`trivialPolymerModel`, `trivialKoteckyPreissCondition`) stand on.
++    The class had fifteen binder sites in this file and no named producer
++    anywhere in the tree; a named instance rather than an `example` so the
++    witness census sees a producer. -/
++instance trivialPolymerType : PolymerType (Fin 2) where
++  size := fun _ => 1
++  size_pos := fun _ => Nat.one_pos
++
++theorem polymerType_nonempty : Nonempty (PolymerType (Fin 2)) :=
++  ⟨trivialPolymerType⟩
++
++assert_no_sorry polymerType_nonempty
++assert_pure_kernel polymerType_nonempty
++
+ /-- A polymer model consists of:
+ 1. A type of polymers with sizes
+ 2. A symmetric incompatibility relation (two polymers that "interact")
+@@ -232,6 +251,26 @@ structure PolymerModel (γ : Type*) [PolymerType γ] where
+   The activity must decay exponentially in size for the expansion to converge. -/
+   activity : γ → ℝ
+ 
++/-- **Inhabitation guard (session 904).** The two-polymer hard-core model on
++    `Fin 2`: the two polymers are incompatible with each other (`p ≠ q`) and
++    compatible with themselves, and each carries activity `exp(-1)` — the
++    `z(γ) = exp(-β·|γ|)` form of the docstring at `β = 1`, `|γ| = 1`. The
++    symmetry and irreflexivity fields are discharged genuinely, not
++    vacuously. Degenerate all the same: two polymers, one constant activity,
++    no lattice geometry, no plaquettes — it carries no gauge-theory content.
++    Named `def` rather than `example` so the witness census sees a producer. -/
++noncomputable def trivialPolymerModel : PolymerModel (Fin 2) where
++  incompatible := fun p q => p ≠ q
++  incomp_symm := fun _ _ h => h.symm
++  incomp_irrefl := fun _ h => h rfl
++  activity := fun _ => Real.exp (-1)
++
++theorem polymerModel_nonempty : Nonempty (PolymerModel (Fin 2)) :=
++  ⟨trivialPolymerModel⟩
++
++assert_no_sorry polymerModel_nonempty
++assert_pure_kernel polymerModel_nonempty
++
+ /-- The Kotecký-Preiss condition for convergence of the cluster expansion.
+ 
+ For each polymer γ, the sum of |z(γ')| · exp(a(γ')) over all polymers γ'
+@@ -264,6 +303,51 @@ structure KoteckyPreissCondition {γ : Type*} [PolymerType γ] (model : PolymerM
+     (∀ q ∈ S, model.incompatible p q) →
+     ∑ q ∈ S, |model.activity q| * Real.exp (sizeFunction q) ≤ sizeFunction p
+ 
++/-- **Inhabitation guard (session 904).** The KP condition holds for the
++    two-polymer hard-core model `trivialPolymerModel` with size function
++    `a ≡ 1`. The only polymer incompatible with `p` is the other one, so any
++    admissible `S` has at most one element and the KP sum is at most
++    `|exp(-1)| · exp(1) = 1 = a(p)`. The bound is checked, not vacuous — and
++    it is tight: equality holds, and `exp(-1)` is the largest activity any
++    size function can accommodate for a single incompatible neighbour
++    (`a · exp(-a)` peaks at `a = 1`). Degenerate in that the incompatibility
++    graph is a single edge and nothing is summed over a lattice; it carries
++    no convergence content beyond that one inequality. Named `def` rather
++    than `example` so the witness census sees a producer. -/
++noncomputable def trivialKoteckyPreissCondition :
++    KoteckyPreissCondition trivialPolymerModel where
++  sizeFunction := fun _ => 1
++  sizeFunction_nonneg := fun _ => zero_le_one
++  kp_bound := by
++    intro p S hS
++    show ∑ q ∈ S, |trivialPolymerModel.activity q| * Real.exp 1 ≤ 1
++    -- every q ∈ S is incompatible with p, i.e. q ≠ p, so S ⊆ univ.erase p
++    have hsub : S ⊆ Finset.univ.erase p := fun q hq =>
++      Finset.mem_erase.mpr ⟨fun h => hS q hq h.symm, Finset.mem_univ q⟩
++    have hcard : S.card ≤ 1 := by
++      calc S.card ≤ (Finset.univ.erase p).card := Finset.card_le_card hsub
++        _ = 1 := by
++          rw [Finset.card_erase_of_mem (Finset.mem_univ p), Finset.card_univ,
++            Fintype.card_fin]
++    -- each summand is exp(-1) · exp(1) = 1
++    have hterm : ∀ q : Fin 2,
++        |trivialPolymerModel.activity q| * Real.exp 1 = 1 := by
++      intro q
++      change |Real.exp (-1)| * Real.exp 1 = 1
++      rw [abs_of_pos (Real.exp_pos _), ← Real.exp_add]
++      norm_num
++    calc ∑ q ∈ S, |trivialPolymerModel.activity q| * Real.exp 1
++        = ∑ _q ∈ S, (1 : ℝ) := Finset.sum_congr rfl (fun q _ => hterm q)
++      _ = S.card := by simp
++      _ ≤ 1 := by exact_mod_cast hcard
++
++theorem koteckyPreissCondition_nonempty :
++    Nonempty (KoteckyPreissCondition trivialPolymerModel) :=
++  ⟨trivialKoteckyPreissCondition⟩
++
++assert_no_sorry koteckyPreissCondition_nonempty
++assert_pure_kernel koteckyPreissCondition_nonempty
++
+ /-- The pressure (log of partition function density) of a polymer model.
+ 
+ The cluster expansion writes the pressure as

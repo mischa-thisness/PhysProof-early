@@ -1,21 +1,21 @@
 {
-  "generated": "2026-09-08T20:54:24.875954",
+  "generated": "2026-09-18T12:41:17.310274",
   "stats": {
-    "total": 12,
-    "open": 11,
+    "total": 10,
+    "open": 9,
     "orphaned": 1,
-    "total_sorry_tokens": 12,
+    "total_sorry_tokens": 10,
     "done": 645,
-    "done_historical": 817,
+    "done_historical": 819,
     "provenance_census": {
-      "present": 675,
+      "present": 677,
       "axiomatized": 4,
       "vanished": 118,
       "missing": 23,
       "unverifiable": 0
     },
     "vacuous": 3,
-    "ready": 11,
+    "ready": 9,
     "blocked": 0,
     "stuck": 0,
     "permanent": 29,
@@ -28,10 +28,10 @@
         "done_tokens": 58
       },
       "1": {
-        "open": 2,
-        "done": 171,
-        "open_tokens": 2,
-        "done_tokens": 171
+        "open": 0,
+        "done": 173,
+        "open_tokens": 0,
+        "done_tokens": 173
       },
       "2": {
         "open": 2,
@@ -94,7 +94,7 @@
         "done_tokens": 4
       }
     },
-    "done_scanner_raw": 672,
+    "done_scanner_raw": 674,
     "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
@@ -3116,43 +3116,6 @@
       "provenance": "present"
     },
     {
-      "attempts": 0,
-      "blocked_by": [
-        "stones_thm",
-        "tempered_dist"
-      ],
-      "blocks": [
-        "digital_physics",
-        "wightman"
-      ],
-      "decl_name": "wightmanFunction",
-      "description": "The n-point Wightman function: W_n(f\u2081,...,f\u2099) = \u27e8\u03a9, \u03c6(f\u2081)...\u03c6(f\u2099)\u03a9\u27e9. Requires the vacuum vector to be in the common domain.",
-      "difficulty": "very-hard",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "is_axiom_candidate": false,
-      "kind": "def",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-03-17T11:54:15.027962",
-      "last_attempt_notes": "OVD version proved; WightmanAxioms version stuck (needs nuclear theorem)",
-      "line": 240,
-      "missing_typeclasses": [],
-      "name": "def wightmanFunction",
-      "reference": "[Streater & Wightman, Ch. 3](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Induction on the list length, applying field operators",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine",
-      "provenance": "present"
-    },
-    {
       "attempts": 1,
       "blocked_by": [
         "stones_thm",
@@ -3190,18 +3153,7 @@
       "provenance": "vanished"
     },
     {
-      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 346,
-      "name": "def adjointFieldMap_vec",
-      "kind": "def",
-      "decl_name": "adjointFieldMap_vec",
-      "status": "open",
-      "difficulty": "unknown",
-      "sorry_count": 1,
-      "description": "",
-      "strategy": "",
-      "reference": "",
-      "estimated_lines": 0,
+      "attempts": 0,
       "blocked_by": [
         "stones_thm",
         "tempered_dist"
@@ -3210,30 +3162,42 @@
         "digital_physics",
         "wightman"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
+      "decl_name": "wightmanFunction",
+      "description": "The n-point Wightman function: W_n(f\u2081,...,f\u2099) = \u27e8\u03a9, \u03c6(f\u2081)...\u03c6(f\u2099)\u03a9\u27e9. Requires the vacuum vector to be in the common domain.",
+      "difficulty": "very-hard",
       "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
       "external_tracker_url": "",
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "is_axiom_candidate": false,
+      "kind": "def",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-03-17T11:54:15.027962",
+      "last_attempt_notes": "OVD version proved; WightmanAxioms version stuck (needs nuclear theorem)",
+      "line": 268,
+      "missing_typeclasses": [],
+      "name": "def wightmanFunction",
+      "reference": "[Streater & Wightman, Ch. 3](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "status": "done",
+      "strategy": "Induction on the list length, applying field operators",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine",
+      "provenance": "present"
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 361,
-      "name": "theorem adjointFieldMap_vec_spec",
-      "kind": "theorem",
-      "decl_name": "adjointFieldMap_vec_spec",
-      "status": "open",
-      "difficulty": "trivial",
-      "sorry_count": 1,
+      "line": 351,
+      "name": "def adjointFieldMap_vec",
+      "kind": "def",
+      "decl_name": "adjointFieldMap_vec",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -3246,9 +3210,9 @@
         "digital_physics",
         "wightman"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-09-18T12:02:10.806570",
+      "last_attempt_notes": "[success] decomposition:structure-field-restatement-under-prop-2026-09-04-001-step-3: CLOSED BY CONSTRUCTION, not by assumption. Triage first: the def was the honest hole left when the FALSE adjointFieldMap_exists_axiom was deleted (d00cc333b); its spec is unsatisfiable for ANY definition at the s903 counter-model (l2, functional b_m -> m unbounded, so no Riesz vector), so no proof effort could close it and the repair had to be structural. prop-2026-09-04-001 (APPROVED) step (3) names that repair and was unexecuted. Landed s904: adjoint_vector_exists (Riesz representability of x -> <phi(f)x,y> on D) is a FIELD of OperatorValuedDistribution; adjointFieldMap_vec := Classical.choose of it; the only in-tree constructor (adjoint) discharges it with z := phi(f) y via the spec with roles swapped + inner_conj_symm. Closure [propext, Classical.choice, Quot.sound]; assert_no_sorry + assert_pure_kernel. Full build 8741 jobs green. The counter-model is frozen in-tree (OVDAdjointCounterexample.lean) as OVDWithoutAdjointExistence with adjoint_vector_exists_not_derivable, pure kernel.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -3259,7 +3223,65 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "sorry_transitive",
+      "attempt_history": [
+        {
+          "session": 904,
+          "strategy": "decomposition:structure-field-restatement-under-prop-2026-09-04-001-step-3",
+          "result": "success",
+          "reason": "CLOSED BY CONSTRUCTION, not by assumption. Triage first: the def was the honest hole left when the FALSE adjointFieldMap_exists_axiom was deleted (d00cc333b); its spec is unsatisfiable for ANY definition at the s903 counter-model (l2, functional b_m -> m unbounded, so no Riesz vector), so no proof effort could close it and the repair had to be structural. prop-2026-09-04-001 (APPROVED) step (3) names that repair and was unexecuted. Landed s904: adjoint_vector_exists (Riesz representability of x -> <phi(f)x,y> on D) is a FIELD of OperatorValuedDistribution; adjointFieldMap_vec := Classical.choose of it; the only in-tree constructor (adjoint) discharges it with z := phi(f) y via the spec with roles swapped + inner_conj_symm. Closure [propext, Classical.choice, Quot.sound]; assert_no_sorry + assert_pure_kernel. Full build 8741 jobs green. The counter-model is frozen in-tree (OVDAdjointCounterexample.lean) as OVDWithoutAdjointExistence with adjoint_vector_exists_not_derivable, pure kernel.",
+          "timestamp": "2026-09-17T17:44:14.611521"
+        }
+      ],
+      "last_attempt_session": 904,
+      "provenance": "present"
+    },
+    {
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "line": 363,
+      "name": "theorem adjointFieldMap_vec_spec",
+      "kind": "theorem",
+      "decl_name": "adjointFieldMap_vec_spec",
+      "status": "done",
+      "difficulty": "trivial",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "stones_thm",
+        "tempered_dist"
+      ],
+      "blocks": [
+        "digital_physics",
+        "wightman"
+      ],
+      "attempts": 1,
+      "last_attempt": "2026-09-18T12:02:10.806583",
+      "last_attempt_notes": "[success] counterexample:spec-unsatisfiable-for-any-def-then-restated-via-structure-field: Statement verification (Stage 5, positive outcome): over the pre-s904 OVD field set the spec is FALSE for every possible value of adjointFieldMap_vec \u2014 adjoint_vector_exists_not_derivable exhibits phi, f, y with NO z satisfying it (pure kernel, in-tree). So the theorem could never have been proved as stated; the honest close is the structure field adjoint_vector_exists (prop-2026-09-04-001 step 3, approved), after which the spec is Classical.choose_spec. Landed s904, assert_pure_kernel.",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "sorry_transitive",
+      "attempt_history": [
+        {
+          "session": 904,
+          "strategy": "counterexample:spec-unsatisfiable-for-any-def-then-restated-via-structure-field",
+          "result": "success",
+          "reason": "Statement verification (Stage 5, positive outcome): over the pre-s904 OVD field set the spec is FALSE for every possible value of adjointFieldMap_vec \u2014 adjoint_vector_exists_not_derivable exhibits phi, f, y with NO z satisfying it (pure kernel, in-tree). So the theorem could never have been proved as stated; the honest close is the structure field adjoint_vector_exists (prop-2026-09-04-001 step 3, approved), after which the spec is Classical.choose_spec. Landed s904, assert_pure_kernel.",
+          "timestamp": "2026-09-17T17:44:14.708731"
+        }
+      ],
+      "last_attempt_session": 904,
+      "provenance": "present"
     },
     {
       "attempts": 0,
@@ -3284,7 +3306,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T10:40:09.154156",
       "last_attempt_notes": "",
-      "line": 407,
+      "line": 406,
       "missing_typeclasses": [],
       "name": "def adjoint",
       "reference": "[Streater & Wightman, Ch. 3](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -3534,7 +3556,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 431,
+      "line": 432,
       "name": "theorem GaussianCharFunctionHolds.placeholder_unconditional",
       "kind": "theorem",
       "decl_name": "GaussianCharFunctionHolds.placeholder_unconditional",
@@ -3644,7 +3666,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681165",
       "last_attempt_notes": "",
-      "line": 542,
+      "line": 543,
       "missing_typeclasses": [],
       "name": "structure GaussianMeasure",
       "reference": "[Bogachev, Gaussian Measures, Ch. 2](https://bookstore.ams.org/surv-62)",
@@ -3688,7 +3710,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 134] [success] (4 lines). ENNReal.ofReal composed with Real.exp composed with measurable inner product. Added SecondCountableTopology hypothesis.",
-      "line": 681,
+      "line": 723,
       "missing_typeclasses": [],
       "name": "theorem cameronMartinDensity_measurable",
       "reference": "Standard measurability argument",
@@ -3722,7 +3744,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T10:54:16.214565",
       "last_attempt_notes": "proved session 151: mgf field + mean correction + factored density (30 lines)",
-      "line": 700,
+      "line": 742,
       "missing_typeclasses": [],
       "name": "theorem cameronMartinDensity_integral_one",
       "reference": "Bogachev, Gaussian Measures, Thm 2.4.1",
@@ -3738,7 +3760,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 799,
+      "line": 841,
       "name": "theorem cameron_martin_withDensity",
       "kind": "theorem",
       "decl_name": "cameron_martin_withDensity",
@@ -3790,7 +3812,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.060529",
       "last_attempt_notes": "",
-      "line": 826,
+      "line": 868,
       "missing_typeclasses": [],
       "name": "theorem cameron_martin",
       "reference": "[Bogachev, Gaussian Measures, Thm 2.6.1](https://bookstore.ams.org/surv-62)",
@@ -3836,7 +3858,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T00:00:00",
       "last_attempt_notes": "[session 26] [success] (from journal)",
-      "line": 187,
+      "line": 188,
       "missing_typeclasses": [],
       "name": "theorem euclideanTimeReflection_involutive",
       "reference": "[Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View; Bogachev, Gaussian Measures](https://link.springer.com/book/10.1007/978-1-4612-4728-9)",
@@ -3872,7 +3894,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T18:51:38.169320",
       "last_attempt_notes": "",
-      "line": 386,
+      "line": 475,
       "missing_typeclasses": [],
       "name": "def OSHilbertSpace",
       "reference": "[Osterwalder & Schrader (1975), Thm 2.1](https://link.springer.com/article/10.1007/BF01645738)",
@@ -3908,7 +3930,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-14T17:03:24.155267",
       "last_attempt_notes": "",
-      "line": 466,
+      "line": 555,
       "missing_typeclasses": [],
       "name": "def OSHamiltonian",
       "reference": "[Glimm & Jaffe, Ch. 6.1](https://link.springer.com/book/10.1007/978-1-4612-4728-9)",
@@ -5977,7 +5999,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T22:13:09.612230",
       "last_attempt_notes": "domain_dense proved via Pazy 1.2.4 approximate identities. 3 sorrys remain in file.",
-      "line": 311,
+      "line": 347,
       "missing_typeclasses": [],
       "name": "def generator",
       "reference": "[Pazy, Theorem 1.2.4](https://scholar.google.com/scholar?q=Pazy%2C%20Theorem%201.2.4)",
@@ -6023,7 +6045,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 70] [success] FTC",
-      "line": 620,
+      "line": 656,
       "missing_typeclasses": [],
       "name": "theorem semigroup_integral_identity",
       "reference": "Pazy, Theorem 1.2.4 (https://doi.org/10.1007/978-1-4612-5561-1)",
@@ -6068,7 +6090,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 52] [success] (from journal)",
-      "line": 761,
+      "line": 797,
       "missing_typeclasses": [],
       "name": "theorem generator_isClosed",
       "reference": "[Pazy, Theorem 1.2.4](https://scholar.google.com/scholar?q=Pazy%2C%20Theorem%201.2.4)",
@@ -8286,7 +8308,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T00:00:00",
       "last_attempt_notes": "[session 157] [success] hypothesis generalization + Finset.sum_congr",
-      "line": 1092,
+      "line": 1127,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_eq_of_proj_Ico_eq",
       "reference": "",
@@ -8342,7 +8364,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] rfl",
-      "line": 1237,
+      "line": 1272,
       "missing_typeclasses": [],
       "name": "theorem ib_indep",
       "reference": "",
@@ -8390,7 +8412,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] dyadic sample points",
-      "line": 1397,
+      "line": 1432,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_product_eq_h",
       "reference": "",
@@ -8564,7 +8586,7 @@
       "known_elaborator_errors": "session 193: or (c) a norm bound `norm_integralBounded_le` (itself sorry'd). Circular dependency web.",
       "last_attempt": "2026-04-14T10:20:01.077866",
       "last_attempt_notes": "[success] cauchySeq_stepApprox_measurable + cauchySeq_tendsto_of_complete bridge: Existing public API already wraps the same root sorry; 4-line proof once discovered",
-      "line": 1975,
+      "line": 2023,
       "missing_typeclasses": [],
       "name": "theorem norm_integralBounded_le",
       "reference": "",
@@ -8578,54 +8600,6 @@
       ],
       "universe_polymorphism": [],
       "proof_kind": "warrant_empty",
-      "provenance": "present"
-    },
-    {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
-          "session": 131,
-          "source": "backfill",
-          "strategy": "(from journal)",
-          "timestamp": "2026-04-02T00:00:00"
-        }
-      ],
-      "attempts": 1,
-      "blocked_by": [
-        "spectral_measure"
-      ],
-      "blocks": [
-        "digital_physics",
-        "hilbert_schmidt",
-        "mass_gap_def",
-        "stones_thm"
-      ],
-      "decl_name": "stepApprox_prodInd_eventually_eq",
-      "description": "For each step approximation level k, the step approximations of prodInd and 1 agree for sufficiently large n (at the 2k integer sample points in [-k,k)).",
-      "difficulty": "unknown",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-04-02T00:00:00",
-      "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 2021,
-      "missing_typeclasses": [],
-      "name": "theorem stepApprox_prodInd_eventually_eq",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine",
       "provenance": "present"
     },
     {
@@ -8706,18 +8680,29 @@
       "provenance": "vanished"
     },
     {
-      "attempts": 0,
+      "attempt_history": [
+        {
+          "reason": "",
+          "result": "success",
+          "session": 131,
+          "source": "backfill",
+          "strategy": "(from journal)",
+          "timestamp": "2026-04-02T00:00:00"
+        }
+      ],
+      "attempts": 1,
       "blocked_by": [
         "spectral_measure"
       ],
       "blocks": [
         "digital_physics",
+        "hilbert_schmidt",
         "mass_gap_def",
         "stones_thm"
       ],
-      "decl_name": "functionalCalculus_polynomial",
-      "description": "",
-      "difficulty": "medium",
+      "decl_name": "stepApprox_prodInd_eventually_eq",
+      "description": "For each step approximation level k, the step approximations of prodInd and 1 agree for sufficiently large n (at the 2k integer sample points in [-k,k)).",
+      "difficulty": "unknown",
       "downgrade_strategy": "",
       "dummy_model_candidate": null,
       "estimated_lines": 0,
@@ -8726,20 +8711,20 @@
       "is_axiom_candidate": false,
       "kind": "theorem",
       "known_elaborator_errors": "",
-      "last_attempt": "2026-03-18T18:57:16.341420",
-      "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
-      "line": 2131,
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 131] [success] (from journal)",
+      "line": 2069,
       "missing_typeclasses": [],
-      "name": "theorem functionalCalculus_polynomial",
-      "reference": "Reed & Simon Vol I, Theorem VIII.5(d)",
+      "name": "theorem stepApprox_prodInd_eventually_eq",
+      "reference": "",
       "required_mathlib_imports": [],
       "sorry_count": 0,
       "statement_typechecks": true,
       "status": "done",
-      "strategy": "By induction on degree, using T = \u222b \u03bb dE(\u03bb) and multiplicativity.",
+      "strategy": "",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "warrant_empty",
+      "proof_kind": "genuine",
       "provenance": "present"
     },
     {
@@ -8780,6 +8765,43 @@
       "statement_typechecks": true,
       "proof_kind": "stale",
       "provenance": "vanished"
+    },
+    {
+      "attempts": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "decl_name": "functionalCalculus_polynomial",
+      "description": "",
+      "difficulty": "medium",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "is_axiom_candidate": false,
+      "kind": "theorem",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-03-18T18:57:16.341420",
+      "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
+      "line": 2179,
+      "missing_typeclasses": [],
+      "name": "theorem functionalCalculus_polynomial",
+      "reference": "Reed & Simon Vol I, Theorem VIII.5(d)",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "By induction on degree, using T = \u222b \u03bb dE(\u03bb) and multiplicativity.",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "warrant_empty",
+      "provenance": "present"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -9525,7 +9547,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T23:11:26.036160",
       "last_attempt_notes": "",
-      "line": 2345,
+      "line": 2588,
       "missing_typeclasses": [],
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9573,7 +9595,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 94] [success] 65 lines. Time-reversal G'(t)=G(-t), Stone quotient t\u207b\u00b9\u2192-(\u2212t)\u207b\u00b9, domain transfer G'.gen = -G.gen.",
-      "line": 2563,
+      "line": 2806,
       "missing_typeclasses": [],
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9589,7 +9611,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2790,
+      "line": 3033,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -9626,7 +9648,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3359,
+      "line": 3602,
       "name": "theorem stones_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "stones_theorem_unconditional",
@@ -10937,7 +10959,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 10 lines. ext + simp unfolds conjTranspose, then explicit `show` to align double coercion \u211a\u2192\u211d\u2192\u2102 with Complex.ofReal for conj_ofReal. H.sym gives entry symmetry.",
-      "line": 443,
+      "line": 446,
       "missing_typeclasses": [],
       "name": "theorem RatHermitian.isHermitian",
       "reference": "",
@@ -10973,7 +10995,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T19:29:11.656706",
       "last_attempt_notes": "",
-      "line": 505,
+      "line": 508,
       "missing_typeclasses": [],
       "name": "def RatHermitian.computableEigenvalues",
       "reference": "Yap, Fundamental Problems of Algorithmic Algebra (2000), Ch. 6",
@@ -11107,7 +11129,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1131,
+      "line": 1140,
       "name": "theorem bisectLimit_is_eigenvalue",
       "kind": "theorem",
       "decl_name": "bisectLimit_is_eigenvalue",
@@ -11125,9 +11147,9 @@
       "blocks": [
         "prediction_equiv"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-09-08T20:59:08.373686",
-      "last_attempt_notes": "[partial] decomposition:refute-then-restate: RESTATED s903. The pre-2026-09-08 statement was FALSE (bisectLimit_is_eigenvalue_hypothesis_yields_false, pure kernel, countermodel !![-1,0,-2; 0,-2,0; -2,0,1] where the bisection at index 1 converges to -1 and the spectrum is {-2, +-sqrt5}). Now carries IsUnreducedTridiagonal, which the countermodel provably fails and pathTridiag3 provably satisfies. NOT inherited debt: this record starts here. To prove: (i) the Sturm count for unreduced tridiagonal matrices, ~600-900 LOC in-house (Mathlib has no Sturm sequence and no Matrix.inertia); (ii) a Gershgorin bracket lemma, ~60 LOC over Mathlib's eigenvalue_mem_ball; (iii) the bisection invariant and its Archimedean limit, ~150-250 LOC, template already in the refutation lemmas above it.",
+      "attempts": 2,
+      "last_attempt": "2026-09-17T17:53:35.266919",
+      "last_attempt_notes": "[partial] decomposition:gershgorin-bracket+bisection-invariant+sturm-hypothesis-reduction: GENUINE decomposition landed pure-kernel (s904, 24 declarations, 586 lines, zero new sorrys; target body untouched). Bricks (ii) spectrum_mem_gershgorin_bracket (via Matrix.spectrum_toLin' + eigenvalue_mem_ball; the +-1 slack in eigLower/UpperBound gives strictness) and (iii) bisectInterval_count_invariant (preserved with NO monotonicity hypothesis; monotonicity is needed only to seed the invariant at the Gershgorin endpoints and holds only under the Sturm hypothesis), ComputableReal.toReal_eq_of_approx_near (Archimedean limit), eigApprox_near_of_sturm (|approx k - e i| <= (1/2)/(k+1)). The target now REDUCES sorry-free to one canonical hypothesis: IsSturmCount A e := forall t : Q, countEigsBelow A t = #{j | e j < t} (STRICT, forced by signChanges' tail-pair convention), instantiated at Mathlib's IsHermitian.eigenvalues \u2014 bisectLimit_is_eigenvalue_of_sturm / bisectNth_converges_to_ith_of_sturm, both assert_pure_kernel. htri is NOT a parameter of the reductions (hsturm subsumes it), so they are strictly stronger; tridiagonality enters only in discharging hsturm. Provably FALSE at sturmCounterexampleMatrix for every labelling (no_eigenvalue_labelling_matches_countEigsBelow), non-vacuous at pathTridiag3 (checked at t=-2,0,1,2). REMAINING = brick (i) only: sturm_count_of_unreducedTridiagonal : IsUnreducedTridiagonal H.entries -> IsSturmCount H.entries H.isHermitian.eigenvalues, ~500-800 LOC in-house (three-term minor recurrence via Laplace on leading submatrices ~120-180; no-consecutive-zeros + opposite neighbours ~40; Cauchy interlacing or Parlett sign-pattern induction ~200-300; count identity + charpoly-roots link ~150-250). No Mathlib blocker, no axiom. Once it lands each target closes in one line.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -11138,7 +11160,6 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open",
       "attempt_history": [
         {
           "session": 903,
@@ -11146,13 +11167,20 @@
           "result": "partial",
           "reason": "RESTATED s903. The pre-2026-09-08 statement was FALSE (bisectLimit_is_eigenvalue_hypothesis_yields_false, pure kernel, countermodel !![-1,0,-2; 0,-2,0; -2,0,1] where the bisection at index 1 converges to -1 and the spectrum is {-2, +-sqrt5}). Now carries IsUnreducedTridiagonal, which the countermodel provably fails and pathTridiag3 provably satisfies. NOT inherited debt: this record starts here. To prove: (i) the Sturm count for unreduced tridiagonal matrices, ~600-900 LOC in-house (Mathlib has no Sturm sequence and no Matrix.inertia); (ii) a Gershgorin bracket lemma, ~60 LOC over Mathlib's eigenvalue_mem_ball; (iii) the bisection invariant and its Archimedean limit, ~150-250 LOC, template already in the refutation lemmas above it.",
           "timestamp": "2026-09-08T20:59:08.373686"
+        },
+        {
+          "session": 904,
+          "strategy": "decomposition:gershgorin-bracket+bisection-invariant+sturm-hypothesis-reduction",
+          "result": "partial",
+          "reason": "GENUINE decomposition landed pure-kernel (s904, 24 declarations, 586 lines, zero new sorrys; target body untouched). Bricks (ii) spectrum_mem_gershgorin_bracket (via Matrix.spectrum_toLin' + eigenvalue_mem_ball; the +-1 slack in eigLower/UpperBound gives strictness) and (iii) bisectInterval_count_invariant (preserved with NO monotonicity hypothesis; monotonicity is needed only to seed the invariant at the Gershgorin endpoints and holds only under the Sturm hypothesis), ComputableReal.toReal_eq_of_approx_near (Archimedean limit), eigApprox_near_of_sturm (|approx k - e i| <= (1/2)/(k+1)). The target now REDUCES sorry-free to one canonical hypothesis: IsSturmCount A e := forall t : Q, countEigsBelow A t = #{j | e j < t} (STRICT, forced by signChanges' tail-pair convention), instantiated at Mathlib's IsHermitian.eigenvalues \u2014 bisectLimit_is_eigenvalue_of_sturm / bisectNth_converges_to_ith_of_sturm, both assert_pure_kernel. htri is NOT a parameter of the reductions (hsturm subsumes it), so they are strictly stronger; tridiagonality enters only in discharging hsturm. Provably FALSE at sturmCounterexampleMatrix for every labelling (no_eigenvalue_labelling_matches_countEigsBelow), non-vacuous at pathTridiag3 (checked at t=-2,0,1,2). REMAINING = brick (i) only: sturm_count_of_unreducedTridiagonal : IsUnreducedTridiagonal H.entries -> IsSturmCount H.entries H.isHermitian.eigenvalues, ~500-800 LOC in-house (three-term minor recurrence via Laplace on leading submatrices ~120-180; no-consecutive-zeros + opposite neighbours ~40; Cauchy interlacing or Parlett sign-pattern induction ~200-300; count identity + charpoly-roots link ~150-250). No Mathlib blocker, no axiom. Once it lands each target closes in one line.",
+          "timestamp": "2026-09-17T17:53:35.266919"
         }
       ],
-      "last_attempt_session": 903
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1152,
+      "line": 1165,
       "name": "theorem bisectNth_converges_to_ith",
       "kind": "theorem",
       "decl_name": "bisectNth_converges_to_ith",
@@ -11170,9 +11198,9 @@
       "blocks": [
         "prediction_equiv"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-09-08T20:59:08.467967",
-      "last_attempt_notes": "[partial] decomposition:refute-then-restate: RESTATED s903, same treatment as bisectLimit_is_eigenvalue and strictly stronger (implies it). The refutation here was sharper: the axiom's own three hypotheses hsorted/hspec/hcount are ALL satisfiable at the countermodel by the TRUE sorted spectrum ![-sqrt5,-2,sqrt5], and the axiom then forced -2 where the bisection converges to -1. Visible cost of that falsity: computableSpectralGap returned 1 on that matrix while the true gap is sqrt5-2. hcount forces the eigenvalues distinct, which is consistent with unreduced tridiagonality rather than in tension with it. NOT inherited debt: this record starts here. Same three prerequisites as its sibling.",
+      "attempts": 2,
+      "last_attempt": "2026-09-17T17:53:35.361461",
+      "last_attempt_notes": "[partial] decomposition:gershgorin-bracket+bisection-invariant+sturm-hypothesis-reduction: GENUINE decomposition landed pure-kernel (s904, 24 declarations, 586 lines, zero new sorrys; target body untouched). Bricks (ii) spectrum_mem_gershgorin_bracket (via Matrix.spectrum_toLin' + eigenvalue_mem_ball; the +-1 slack in eigLower/UpperBound gives strictness) and (iii) bisectInterval_count_invariant (preserved with NO monotonicity hypothesis; monotonicity is needed only to seed the invariant at the Gershgorin endpoints and holds only under the Sturm hypothesis), ComputableReal.toReal_eq_of_approx_near (Archimedean limit), eigApprox_near_of_sturm (|approx k - e i| <= (1/2)/(k+1)). The target now REDUCES sorry-free to one canonical hypothesis: IsSturmCount A e := forall t : Q, countEigsBelow A t = #{j | e j < t} (STRICT, forced by signChanges' tail-pair convention), instantiated at Mathlib's IsHermitian.eigenvalues \u2014 bisectLimit_is_eigenvalue_of_sturm / bisectNth_converges_to_ith_of_sturm, both assert_pure_kernel. htri is NOT a parameter of the reductions (hsturm subsumes it), so they are strictly stronger; tridiagonality enters only in discharging hsturm. Provably FALSE at sturmCounterexampleMatrix for every labelling (no_eigenvalue_labelling_matches_countEigsBelow), non-vacuous at pathTridiag3 (checked at t=-2,0,1,2). REMAINING = brick (i) only: sturm_count_of_unreducedTridiagonal : IsUnreducedTridiagonal H.entries -> IsSturmCount H.entries H.isHermitian.eigenvalues, ~500-800 LOC in-house (three-term minor recurrence via Laplace on leading submatrices ~120-180; no-consecutive-zeros + opposite neighbours ~40; Cauchy interlacing or Parlett sign-pattern induction ~200-300; count identity + charpoly-roots link ~150-250). No Mathlib blocker, no axiom. Once it lands each target closes in one line.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -11183,7 +11211,6 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open",
       "attempt_history": [
         {
           "session": 903,
@@ -11191,9 +11218,16 @@
           "result": "partial",
           "reason": "RESTATED s903, same treatment as bisectLimit_is_eigenvalue and strictly stronger (implies it). The refutation here was sharper: the axiom's own three hypotheses hsorted/hspec/hcount are ALL satisfiable at the countermodel by the TRUE sorted spectrum ![-sqrt5,-2,sqrt5], and the axiom then forced -2 where the bisection converges to -1. Visible cost of that falsity: computableSpectralGap returned 1 on that matrix while the true gap is sqrt5-2. hcount forces the eigenvalues distinct, which is consistent with unreduced tridiagonality rather than in tension with it. NOT inherited debt: this record starts here. Same three prerequisites as its sibling.",
           "timestamp": "2026-09-08T20:59:08.467967"
+        },
+        {
+          "session": 904,
+          "strategy": "decomposition:gershgorin-bracket+bisection-invariant+sturm-hypothesis-reduction",
+          "result": "partial",
+          "reason": "GENUINE decomposition landed pure-kernel (s904, 24 declarations, 586 lines, zero new sorrys; target body untouched). Bricks (ii) spectrum_mem_gershgorin_bracket (via Matrix.spectrum_toLin' + eigenvalue_mem_ball; the +-1 slack in eigLower/UpperBound gives strictness) and (iii) bisectInterval_count_invariant (preserved with NO monotonicity hypothesis; monotonicity is needed only to seed the invariant at the Gershgorin endpoints and holds only under the Sturm hypothesis), ComputableReal.toReal_eq_of_approx_near (Archimedean limit), eigApprox_near_of_sturm (|approx k - e i| <= (1/2)/(k+1)). The target now REDUCES sorry-free to one canonical hypothesis: IsSturmCount A e := forall t : Q, countEigsBelow A t = #{j | e j < t} (STRICT, forced by signChanges' tail-pair convention), instantiated at Mathlib's IsHermitian.eigenvalues \u2014 bisectLimit_is_eigenvalue_of_sturm / bisectNth_converges_to_ith_of_sturm, both assert_pure_kernel. htri is NOT a parameter of the reductions (hsturm subsumes it), so they are strictly stronger; tridiagonality enters only in discharging hsturm. Provably FALSE at sturmCounterexampleMatrix for every labelling (no_eigenvalue_labelling_matches_countEigsBelow), non-vacuous at pathTridiag3 (checked at t=-2,0,1,2). REMAINING = brick (i) only: sturm_count_of_unreducedTridiagonal : IsUnreducedTridiagonal H.entries -> IsSturmCount H.entries H.isHermitian.eigenvalues, ~500-800 LOC in-house (three-term minor recurrence via Laplace on leading submatrices ~120-180; no-consecutive-zeros + opposite neighbours ~40; Cauchy interlacing or Parlett sign-pattern induction ~200-300; count identity + charpoly-roots link ~150-250). No Mathlib blocker, no axiom. Once it lands each target closes in one line.",
+          "timestamp": "2026-09-17T17:53:35.361461"
         }
       ],
-      "last_attempt_session": 903
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -11227,7 +11261,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] definition filled as eigs[1] - eigs[0] via ComputableReal.sub. Structurally correct, inherits from computableEigenvalues.",
-      "line": 1222,
+      "line": 1773,
       "missing_typeclasses": [],
       "name": "def RatHermitian.computableSpectralGap",
       "reference": "",
@@ -11243,7 +11277,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1346,
+      "line": 1897,
       "name": "theorem truncation_eigenvalue_upper_bound",
       "kind": "theorem",
       "decl_name": "truncation_eigenvalue_upper_bound",
@@ -11282,7 +11316,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1395,
+      "line": 1946,
       "name": "theorem truncation_eigenvalue_upper_bound_unconditional",
       "kind": "theorem",
       "decl_name": "truncation_eigenvalue_upper_bound_unconditional",
@@ -15684,9 +15718,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 24,
-      "last_attempt": "2026-08-11T19:38:52.694977",
-      "last_attempt_notes": "[partial] direct:exhibit-the-conclusion-and-refute-the-statement: GENUINE ATTEMPT (first in 88 sessions; prior 3 were verification/postmortem bails). Attacked the conclusion directly and it FELL \u2014 in three lines, with ZERO axioms, and with all three link hypotheses absent. Kernel-checked: (1) verdictByte (typeCheck e d f) = 2 by rfl (typeCheck is the constant .outOfFuel stub, VExpr.lean:351); (2) bfRunOnInput [input,output] [b] 10 = some [b] by rfl UNIFORMLY IN b \u2014 so the echo route closes the statement even against a real typechecker, which the stub route does not. The s647 docstring named both routes and nothing in the build had ever checked either, for 156 sessions. LANDED (build clean, 947 jobs): bfEcho, bf_echo_reproduces_byte, self_verification_chain_conclusion_degenerate (tagged degenerate-by-design, a two-sided tripwire that stops compiling the day the \u2203inp slack is removed), venv_powerset_injects. The sorry STAYS \u2014 closing it would prove nothing about the chain. NEW SHARPER BLOCKER: the docstring's plan to pin inp to a concrete encoding is not blocked on effort but on the TYPE \u2014 VEnv.defeqs : VDefEq \u2192 Prop embeds the full powerset of VDefEq (injection now formalized), so VEnv is uncountable and no total faithful encoder VEnv \u2192 List UInt8 can exist. NEXT SESSION: formalize the two remaining halves (Infinite VDefEq; Countable (List UInt8) \u2014 the instance is not reachable from this module's imports, verified by synthInstanceFailed) to upgrade that blocker from prose to theorem. Do NOT re-swing at the proof; the target is a statement defect, not a difficulty.",
+      "attempts": 25,
+      "last_attempt": "2026-09-17T18:00:53.847898",
+      "last_attempt_notes": "[fail] verification:R4-rederive-by-execution: R4 re-derivation (s904): RECORD CORRECTED in two places. HOLDS: the conclusion is degenerate-closable with all three link binders present, by two kernel-checked routes (constant-output '++.' with inp := [] while typeCheck is the constant .outOfFuel stub at VExpr.lean:351; echo ',.' via the \u2203inp slack, independent of the stub); closing that way is fraud. WRONG: 'transitively POISONED by sorry'd def verdictByte' \u2014 verdictByte and typeCheck are total, sorry-free, zero-axiom defs; the target's sorryAx is its OWN body; closure [propext, sorryAx, IsDefEq] where IsDefEq is the Lean4Lean-adapter axiom (Soundness.lean:180) entering through HasType in h_sound's type. WRONG/SUPERSEDED: 'blocked on finite-VEnv' \u2014 no such layer exists, and s803's no_injective_venv_byte_encoder proves no injective VEnv -> List UInt8 encoder exists at the current type. Referents live: godelEncode : VExpr -> \u2115 (encodes VExpr only), brainfuck_simulates_register_machine_from_zero (TuringComplete.lean:4430, Classical.choice, 256-instruction + rmTraceSmall side conditions); MISSING: a STRONG typeCheck_rm_simulable (decodeResult finalState = typeCheck env decl fuel) \u2014 only the weak single-halt form exists. Real degeneracy source: the constant typeCheck stub. Not an attempt.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -15865,6 +15899,13 @@
           "result": "partial",
           "reason": "GENUINE ATTEMPT (first in 88 sessions; prior 3 were verification/postmortem bails). Attacked the conclusion directly and it FELL \u2014 in three lines, with ZERO axioms, and with all three link hypotheses absent. Kernel-checked: (1) verdictByte (typeCheck e d f) = 2 by rfl (typeCheck is the constant .outOfFuel stub, VExpr.lean:351); (2) bfRunOnInput [input,output] [b] 10 = some [b] by rfl UNIFORMLY IN b \u2014 so the echo route closes the statement even against a real typechecker, which the stub route does not. The s647 docstring named both routes and nothing in the build had ever checked either, for 156 sessions. LANDED (build clean, 947 jobs): bfEcho, bf_echo_reproduces_byte, self_verification_chain_conclusion_degenerate (tagged degenerate-by-design, a two-sided tripwire that stops compiling the day the \u2203inp slack is removed), venv_powerset_injects. The sorry STAYS \u2014 closing it would prove nothing about the chain. NEW SHARPER BLOCKER: the docstring's plan to pin inp to a concrete encoding is not blocked on effort but on the TYPE \u2014 VEnv.defeqs : VDefEq \u2192 Prop embeds the full powerset of VDefEq (injection now formalized), so VEnv is uncountable and no total faithful encoder VEnv \u2192 List UInt8 can exist. NEXT SESSION: formalize the two remaining halves (Infinite VDefEq; Countable (List UInt8) \u2014 the instance is not reachable from this module's imports, verified by synthInstanceFailed) to upgrade that blocker from prose to theorem. Do NOT re-swing at the proof; the target is a statement defect, not a difficulty.",
           "timestamp": "2026-08-11T19:38:52.694977"
+        },
+        {
+          "session": 904,
+          "strategy": "verification:R4-rederive-by-execution",
+          "result": "fail",
+          "reason": "R4 re-derivation (s904): RECORD CORRECTED in two places. HOLDS: the conclusion is degenerate-closable with all three link binders present, by two kernel-checked routes (constant-output '++.' with inp := [] while typeCheck is the constant .outOfFuel stub at VExpr.lean:351; echo ',.' via the \u2203inp slack, independent of the stub); closing that way is fraud. WRONG: 'transitively POISONED by sorry'd def verdictByte' \u2014 verdictByte and typeCheck are total, sorry-free, zero-axiom defs; the target's sorryAx is its OWN body; closure [propext, sorryAx, IsDefEq] where IsDefEq is the Lean4Lean-adapter axiom (Soundness.lean:180) entering through HasType in h_sound's type. WRONG/SUPERSEDED: 'blocked on finite-VEnv' \u2014 no such layer exists, and s803's no_injective_venv_byte_encoder proves no injective VEnv -> List UInt8 encoder exists at the current type. Referents live: godelEncode : VExpr -> \u2115 (encodes VExpr only), brainfuck_simulates_register_machine_from_zero (TuringComplete.lean:4430, Classical.choice, 256-instruction + rmTraceSmall side conditions); MISSING: a STRONG typeCheck_rm_simulable (decodeResult finalState = typeCheck env decl fuel) \u2014 only the weak single-halt form exists. Real degeneracy source: the constant typeCheck stub. Not an attempt.",
+          "timestamp": "2026-09-17T18:00:53.847898"
         }
       ],
       "proof_kind": "open"
@@ -16799,7 +16840,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 100] [success] Defined as 2\u03c0 - \u03a3(dihedral angles). Enriched Hinge structure with dihedralAngles field.",
-      "line": 167,
+      "line": 241,
       "missing_typeclasses": [],
       "name": "def deficitAngle",
       "reference": "Regge, Nuovo Cimento 19 (1961) 558-571",
@@ -16843,7 +16884,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 102] [success] Cayley-Menger determinant for general k-simplices. Built `cayleyMengerMatrix` + `cayleyMengerVolume`. **ReggeCalculus.lean is now SORRY-FREE.**",
-      "line": 217,
+      "line": 295,
       "missing_typeclasses": [],
       "name": "def simplexVolume",
       "reference": "Blumenthal, \"Theory and Applications of Distance Geometry\" (1953)",
@@ -16887,7 +16928,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 100] [success] Via simplexVolume helper (Heron's formula for d\u22644, sorry for d\u22655 Cayley-Menger).",
-      "line": 258,
+      "line": 336,
       "missing_typeclasses": [],
       "name": "def hingeArea",
       "reference": "Standard computational geometry",
@@ -16903,7 +16944,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 340,
+      "line": 422,
       "name": "theorem cheeger_muller_schrader",
       "kind": "theorem",
       "decl_name": "cheeger_muller_schrader",
@@ -16941,7 +16982,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 365,
+      "line": 447,
       "name": "theorem regge_parallels_wilson",
       "kind": "theorem",
       "decl_name": "regge_parallels_wilson",
@@ -18406,7 +18447,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 93] [success] (was sorry). Eigenvalue sum = \u2016\u03a8\u2016\u00b2 via trace chain.",
-      "line": 387,
+      "line": 455,
       "missing_typeclasses": [],
       "name": "theorem gram_eigenvalue_sum_eq_norm_sq",
       "reference": "Linear algebra standard result",
@@ -18487,7 +18528,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 108] [success] 166 lines, 3 sorrys eliminated. Key insight: use d = #{nonzero eigenvalues of \u03c1_E} instead of dim(H_E). Zero-eigenvalue terms vanish since T(vb k) = 0 when eigenvalue \u03bb_k = 0. Full bipartite quantum state decomposition.",
-      "line": 691,
+      "line": 759,
       "missing_typeclasses": [],
       "name": "theorem schmidt_decomposition_exists",
       "reference": "Nielsen & Chuang (2000), Theorem 2.7",
@@ -18532,7 +18573,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] (from journal)",
-      "line": 906,
+      "line": 974,
       "missing_typeclasses": [],
       "name": "theorem envariance_equal_coefficients",
       "reference": "Zurek (2005), Theorem 1",
@@ -18567,7 +18608,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-09T23:12:09.477967",
       "last_attempt_notes": "",
-      "line": 1022,
+      "line": 1090,
       "missing_typeclasses": [],
       "name": "theorem born_rule_from_envariance",
       "reference": "",
@@ -18612,7 +18653,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] (from journal)",
-      "line": 1065,
+      "line": 1133,
       "missing_typeclasses": [],
       "name": "theorem quantum_darwinism_implies_born_rule",
       "reference": "Zurek (2005, 2009)",
@@ -23272,7 +23313,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 28] [success] lattice site position as `\u2211 i, (n i : \u211d) \u2022 L.basis i`",
-      "line": 188,
+      "line": 219,
       "missing_typeclasses": [],
       "name": "def BravaisLattice.position",
       "reference": "[Asb\u00f3th et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)",
@@ -23317,7 +23358,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 45] [success] (from journal)",
-      "line": 235,
+      "line": 266,
       "missing_typeclasses": [],
       "name": "def BravaisLattice.reciprocalBasis",
       "reference": "[Asb\u00f3th et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)",
@@ -23333,7 +23374,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
-      "line": 247,
+      "line": 278,
       "name": "theorem BravaisLattice.reciprocalBasis_dual",
       "kind": "theorem",
       "decl_name": "BravaisLattice.reciprocalBasis_dual",
@@ -23406,7 +23447,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 45] [success] (from journal)",
-      "line": 333,
+      "line": 364,
       "missing_typeclasses": [],
       "name": "def BrillouinZone",
       "reference": "[Asb\u00f3th et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)",
@@ -25921,7 +25962,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.557118",
       "last_attempt_notes": "session 105: True\u2192real composition law A(f\u2218g)=A(f)\u2218A(g), proved via push_comp",
-      "line": 378,
+      "line": 426,
       "missing_typeclasses": [],
       "name": "theorem haagKastler_is_lcqft_on_minkowski",
       "reference": "Brunetti-Fredenhagen-Verch, \u00a75.1",
@@ -25937,7 +25978,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 460,
+      "line": 508,
       "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
       "kind": "theorem",
       "decl_name": "haagKastler_is_lcqft_on_minkowski_unconditional",
@@ -25955,9 +25996,9 @@
         "jacobson_derivation",
         "pregeometry_target"
       ],
-      "attempts": 33,
-      "last_attempt": "2026-08-07T19:42:26.536075",
-      "last_attempt_notes": "[partial] decomposition:hascausalorder-mixin-causal-companion-proved: prop-2026-08-05-005 executed (optional mixin CausalOrderOn, Minkowski wiring rfl-tight). Companion haagKastler_is_lcqft_on_minkowski_causal stated AND PROVED over the canonical net: isotony-as-law + locality-at-separation-grade + covariance over IsCausalSymmetry, all pure kernel. The s791 causal statement-blocker is CLOSED; the sole remaining blocker on the original sorry: A.algebra carries no multiplication (commuting-subalgebras conclusion unstateable).",
+      "attempts": 34,
+      "last_attempt": "2026-09-17T18:00:53.753927",
+      "last_attempt_notes": "[fail] verification:R4-rederive-by-execution: R4 re-derivation (s904): RECORD CORRECTED. HOLDS: the Nonempty-Sigma conclusion closes live by subalg := fun _ => Empty (and the in-file PEmpty form); its only Prop content is O\u2081 \u2286 O\u2082 \u2014 no isotony-as-law, locality or covariance. STALE: the referent clause 'lcqft_to_hkTheory_recovery bridge + Lorentzian-metric layer on GlobHypSpacetime (currently opaque/axiom)'. Live facts: (1) the causal prerequisite is CLOSED since s799 \u2014 CausalOrderOn minkowskiGlobHyp synthesizes, and the sorry-free companion haagKastler_is_lcqft_on_minkowski_causal (no sorryAx) already proves isotony-as-law, separation-grade locality and covariance over the canonical net; (2) the real obstruction is that A.algebra carries no Mul (HMul synth fails), so the Haag-Kastler commuting-subalgebras conclusion is UNSTATEABLE, and einsteinCausality is still a synTaut placeholder; (3) lcqft_to_hkTheory_recovery is still an unknown identifier in every namespace; (4) binder residue: an ARBITRARY M_Mink : GlobHypSpacetime has no CausalOrderOn instance, so the honest restatement must be typed over minkowskiGlobHyp as the companion is. Closure: [propext, sorryAx, Classical.choice, Quot.sound, CausallyConvexM.placeholder, PreservesOrientationM.placeholder]. Not an attempt.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -26199,6 +26240,13 @@
           "result": "partial",
           "reason": "prop-2026-08-05-005 executed (optional mixin CausalOrderOn, Minkowski wiring rfl-tight). Companion haagKastler_is_lcqft_on_minkowski_causal stated AND PROVED over the canonical net: isotony-as-law + locality-at-separation-grade + covariance over IsCausalSymmetry, all pure kernel. The s791 causal statement-blocker is CLOSED; the sole remaining blocker on the original sorry: A.algebra carries no multiplication (commuting-subalgebras conclusion unstateable).",
           "timestamp": "2026-08-07T19:42:26.536075"
+        },
+        {
+          "session": 904,
+          "strategy": "verification:R4-rederive-by-execution",
+          "result": "fail",
+          "reason": "R4 re-derivation (s904): RECORD CORRECTED. HOLDS: the Nonempty-Sigma conclusion closes live by subalg := fun _ => Empty (and the in-file PEmpty form); its only Prop content is O\u2081 \u2286 O\u2082 \u2014 no isotony-as-law, locality or covariance. STALE: the referent clause 'lcqft_to_hkTheory_recovery bridge + Lorentzian-metric layer on GlobHypSpacetime (currently opaque/axiom)'. Live facts: (1) the causal prerequisite is CLOSED since s799 \u2014 CausalOrderOn minkowskiGlobHyp synthesizes, and the sorry-free companion haagKastler_is_lcqft_on_minkowski_causal (no sorryAx) already proves isotony-as-law, separation-grade locality and covariance over the canonical net; (2) the real obstruction is that A.algebra carries no Mul (HMul synth fails), so the Haag-Kastler commuting-subalgebras conclusion is UNSTATEABLE, and einsteinCausality is still a synTaut placeholder; (3) lcqft_to_hkTheory_recovery is still an unknown identifier in every namespace; (4) binder residue: an ARBITRARY M_Mink : GlobHypSpacetime has no CausalOrderOn instance, so the honest restatement must be typed over minkowskiGlobHyp as the companion is. Closure: [propext, sorryAx, Classical.choice, Quot.sound, CausallyConvexM.placeholder, PreservesOrientationM.placeholder]. Not an attempt.",
+          "timestamp": "2026-09-17T18:00:53.753927"
         }
       ],
       "proof_kind": "open"
@@ -26225,7 +26273,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.662208",
       "last_attempt_notes": "session 105: push_id axiom, 2 lines",
-      "line": 516,
+      "line": 564,
       "missing_typeclasses": [],
       "name": "theorem relative_cauchy_evolution",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a76",
@@ -26241,7 +26289,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 540,
+      "line": 588,
       "name": "theorem relative_cauchy_evolution_unconditional",
       "kind": "theorem",
       "decl_name": "relative_cauchy_evolution_unconditional",
@@ -26306,7 +26354,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.611144",
       "last_attempt_notes": "session 105: functoriality, 2 lines",
-      "line": 569,
+      "line": 617,
       "missing_typeclasses": [],
       "name": "theorem minkowski_recovers_poincare",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a73",
@@ -26322,7 +26370,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 594,
+      "line": 642,
       "name": "theorem minkowski_recovers_poincare_unconditional",
       "kind": "theorem",
       "decl_name": "minkowski_recovers_poincare_unconditional",
@@ -27396,9 +27444,9 @@
         "continuum",
         "digital_physics"
       ],
-      "attempts": 25,
-      "last_attempt": "2026-08-12T10:23:06.924995",
-      "last_attempt_notes": "[partial] decomposition:hasMassGap-demands-a-kernel-not-a-form: GENUINE decomposition, first one since s674, and it splits the named referent into three pieces of which NONE is the tube theorem. Read OSTheory.hasMassGap against what s826 landed. hasMassGap demands (i) a POINTWISE kernel K : R^8 -> R with S2(f) = integral K*f, and (ii) |K(x,y)| <= C*exp(-Delta*|x0-y0|). s826 supplies FORM-level decay: schwingerTwoPointB_decay gives norm(<v, e^{-tau P0} v>) <= exp(-Delta*tau)*norm(v)^2, pure kernel, at exactly the gap rate, plus a warranted convergence for its Riemann sums. The three gaps, smallest first. (1) DIAGONAL -> OFF-DIAGONAL: schwingerTwoPointB is the diagonal form <v,.v>; S2(f tensor g) needs <phi(f)Omega, e^{-tau P0} phi(g)Omega>. Polarization reaches it and the machinery already exists (BorelPVM.offDiagComplexMeasureB, scalarPVMMeasureB_polarization). Small. (2) STATEMENT FINDING, previously unrecorded: the decay bound requires v fixed by E([Delta,inf)), but phi(f)Omega generically has a VACUUM component, which does not decay -- it is the constant term. So the full S2 does NOT decay for any Delta; only the CONNECTED (vacuum-subtracted) two-point function does. OSTheory.hasMassGap as written quantifies over the full S2, so 'match the continued decay rate to Delta' (the s674 postmortem's phrasing) is not achievable as stated -- the bridge must subtract the vacuum expectation. That is a defect in the target statement, not in the construction. (3) FORM -> KERNEL: hasMassGap wants a pointwise-bounded density; we have a bound on a bilinear form. That is a Schwartz-kernel / nuclear-theorem regularity step, strictly stronger, and a SEPARATE charter item from analytic continuation. Also confirmed: fieldMap : FieldIndex -> SchwartzSpace4 -> (commonDomain ->L commonDomain) exists and vacuum is in commonDomain, so phi(f)Omega is constructible today; what does not exist is any WightmanTheory -> OSTheory map (Wightman_to_OS is a disclosed trivialOSTheory stub). NEXT SESSION: (2) first -- it is a statement question answerable by reading, and if it holds the target needs restating before any construction is worth starting.",
+      "attempts": 26,
+      "last_attempt": "2026-09-17T18:00:53.659220",
+      "last_attempt_notes": "[fail] verification:R4-rederive-by-execution: R4 re-derivation (s904, read-only scratch probes, META/blocker-rederive-s904): RECORD HOLDS. Gameability re-demonstrated live \u2014 the exact conclusion closes by <trivialOSTheory, trivialOSTheory_hasMassGap _h\u0394> with _qft/_hqft unused, and the s790 tripwire OS_massGap_existential_is_hypothesis_free is still pure kernel, so OSTheory.hasMassGap has not been strengthened; Wightman_to_OS is still a _qft-independent trivialOSTheory stub; the honest referent osFromWightman (Wightman -> OSTheory Wick map) still does not exist anywhere; WickRotation.lean: brick 1 (schwinger_two_point_decay, schwingerTwoPointB_decay) is axiom-clean, bricks 2-3 (polarization to off-diagonal, form->kernel, vacuum subtraction) not landed; WickTwoPointCompatible.placeholder still an axiom. Closure of the target: [propext, sorryAx, Classical.choice, Quot.sound]. Not an attempt; record confirmed, clock not reset.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -27584,6 +27632,13 @@
           "result": "partial",
           "reason": "GENUINE decomposition, first one since s674, and it splits the named referent into three pieces of which NONE is the tube theorem. Read OSTheory.hasMassGap against what s826 landed. hasMassGap demands (i) a POINTWISE kernel K : R^8 -> R with S2(f) = integral K*f, and (ii) |K(x,y)| <= C*exp(-Delta*|x0-y0|). s826 supplies FORM-level decay: schwingerTwoPointB_decay gives norm(<v, e^{-tau P0} v>) <= exp(-Delta*tau)*norm(v)^2, pure kernel, at exactly the gap rate, plus a warranted convergence for its Riemann sums. The three gaps, smallest first. (1) DIAGONAL -> OFF-DIAGONAL: schwingerTwoPointB is the diagonal form <v,.v>; S2(f tensor g) needs <phi(f)Omega, e^{-tau P0} phi(g)Omega>. Polarization reaches it and the machinery already exists (BorelPVM.offDiagComplexMeasureB, scalarPVMMeasureB_polarization). Small. (2) STATEMENT FINDING, previously unrecorded: the decay bound requires v fixed by E([Delta,inf)), but phi(f)Omega generically has a VACUUM component, which does not decay -- it is the constant term. So the full S2 does NOT decay for any Delta; only the CONNECTED (vacuum-subtracted) two-point function does. OSTheory.hasMassGap as written quantifies over the full S2, so 'match the continued decay rate to Delta' (the s674 postmortem's phrasing) is not achievable as stated -- the bridge must subtract the vacuum expectation. That is a defect in the target statement, not in the construction. (3) FORM -> KERNEL: hasMassGap wants a pointwise-bounded density; we have a bound on a bilinear form. That is a Schwartz-kernel / nuclear-theorem regularity step, strictly stronger, and a SEPARATE charter item from analytic continuation. Also confirmed: fieldMap : FieldIndex -> SchwartzSpace4 -> (commonDomain ->L commonDomain) exists and vacuum is in commonDomain, so phi(f)Omega is constructible today; what does not exist is any WightmanTheory -> OSTheory map (Wightman_to_OS is a disclosed trivialOSTheory stub). NEXT SESSION: (2) first -- it is a statement question answerable by reading, and if it holds the target needs restating before any construction is worth starting.",
           "timestamp": "2026-08-12T10:23:06.924995"
+        },
+        {
+          "session": 904,
+          "strategy": "verification:R4-rederive-by-execution",
+          "result": "fail",
+          "reason": "R4 re-derivation (s904, read-only scratch probes, META/blocker-rederive-s904): RECORD HOLDS. Gameability re-demonstrated live \u2014 the exact conclusion closes by <trivialOSTheory, trivialOSTheory_hasMassGap _h\u0394> with _qft/_hqft unused, and the s790 tripwire OS_massGap_existential_is_hypothesis_free is still pure kernel, so OSTheory.hasMassGap has not been strengthened; Wightman_to_OS is still a _qft-independent trivialOSTheory stub; the honest referent osFromWightman (Wightman -> OSTheory Wick map) still does not exist anywhere; WickRotation.lean: brick 1 (schwinger_two_point_decay, schwingerTwoPointB_decay) is axiom-clean, bricks 2-3 (polarization to off-diagonal, form->kernel, vacuum subtraction) not landed; WickTwoPointCompatible.placeholder still an axiom. Closure of the target: [propext, sorryAx, Classical.choice, Quot.sound]. Not an attempt; record confirmed, clock not reset.",
+          "timestamp": "2026-09-17T18:00:53.659220"
         }
       ],
       "proof_kind": "open"
@@ -27909,123 +27964,6 @@
       "provenance": "vanished"
     },
     {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
-          "session": 110,
-          "source": "backfill",
-          "strategy": "sorry'd Prop \u2192 real Prop. Schwinger-Dyson equation formalized.",
-          "timestamp": "2026-03-26T00:00:00"
-        },
-        {
-          "reason": "",
-          "result": "success",
-          "session": 148,
-          "source": "backfill",
-          "strategy": "encoding fix \u2014 replaced sorry Prop",
-          "timestamp": "2026-04-03T00:00:00"
-        }
-      ],
-      "attempts": 2,
-      "blocked_by": [
-        "leandojo_audit",
-        "ovd",
-        "poincare",
-        "spectral_thm",
-        "wightman"
-      ],
-      "blocks": [
-        "digital_physics",
-        "free_field",
-        "mass_gap_def",
-        "mass_gap_impossible",
-        "os_recon",
-        "ym_mass_gap"
-      ],
-      "calibration_source": "auto-calibrate (de-escalation)",
-      "decl_name": "schwingerDysonCondition",
-      "description": "",
-      "difficulty": "medium",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "is_axiom_candidate": false,
-      "kind": "def",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-04-03T00:00:00",
-      "last_attempt_notes": "[session 148] [success] encoding fix \u2014 replaced sorry Prop",
-      "line": 847,
-      "missing_typeclasses": [],
-      "name": "def schwingerDysonCondition",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "The full statement is: for all f, g in S(R^4),",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine",
-      "provenance": "present"
-    },
-    {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
-          "session": 27,
-          "source": "backfill",
-          "strategy": "definition-sorry \u2192 real Prop",
-          "timestamp": "2026-03-15T00:00:00"
-        }
-      ],
-      "attempts": 1,
-      "blocked_by": [
-        "leandojo_audit",
-        "ovd",
-        "poincare",
-        "spectral_thm",
-        "wightman"
-      ],
-      "blocks": [
-        "digital_physics",
-        "free_field",
-        "mass_gap_def",
-        "mass_gap_impossible",
-        "os_recon",
-        "ym_mass_gap"
-      ],
-      "decl_name": "WightmanTheory.hasClassicalLimit",
-      "description": "A Wightman theory has a given classical action as its classical limit (placeholder).",
-      "difficulty": "easy",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "is_axiom_candidate": false,
-      "kind": "def",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-03-15T00:00:00",
-      "last_attempt_notes": "[session 27] [success] definition-sorry \u2192 real Prop",
-      "line": 898,
-      "missing_typeclasses": [],
-      "name": "def WightmanTheory.hasClassicalLimit",
-      "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS construction for state representations or OS reconstruction for Euclidean fields.",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine",
-      "provenance": "present"
-    },
-    {
       "attempts": 0,
       "blocked_by": [
         "leandojo_audit",
@@ -28080,6 +28018,123 @@
         {
           "reason": "",
           "result": "success",
+          "session": 110,
+          "source": "backfill",
+          "strategy": "sorry'd Prop \u2192 real Prop. Schwinger-Dyson equation formalized.",
+          "timestamp": "2026-03-26T00:00:00"
+        },
+        {
+          "reason": "",
+          "result": "success",
+          "session": 148,
+          "source": "backfill",
+          "strategy": "encoding fix \u2014 replaced sorry Prop",
+          "timestamp": "2026-04-03T00:00:00"
+        }
+      ],
+      "attempts": 2,
+      "blocked_by": [
+        "leandojo_audit",
+        "ovd",
+        "poincare",
+        "spectral_thm",
+        "wightman"
+      ],
+      "blocks": [
+        "digital_physics",
+        "free_field",
+        "mass_gap_def",
+        "mass_gap_impossible",
+        "os_recon",
+        "ym_mass_gap"
+      ],
+      "calibration_source": "auto-calibrate (de-escalation)",
+      "decl_name": "schwingerDysonCondition",
+      "description": "",
+      "difficulty": "medium",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "is_axiom_candidate": false,
+      "kind": "def",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-04-03T00:00:00",
+      "last_attempt_notes": "[session 148] [success] encoding fix \u2014 replaced sorry Prop",
+      "line": 948,
+      "missing_typeclasses": [],
+      "name": "def schwingerDysonCondition",
+      "reference": "",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "The full statement is: for all f, g in S(R^4),",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine",
+      "provenance": "present"
+    },
+    {
+      "attempt_history": [
+        {
+          "reason": "",
+          "result": "success",
+          "session": 27,
+          "source": "backfill",
+          "strategy": "definition-sorry \u2192 real Prop",
+          "timestamp": "2026-03-15T00:00:00"
+        }
+      ],
+      "attempts": 1,
+      "blocked_by": [
+        "leandojo_audit",
+        "ovd",
+        "poincare",
+        "spectral_thm",
+        "wightman"
+      ],
+      "blocks": [
+        "digital_physics",
+        "free_field",
+        "mass_gap_def",
+        "mass_gap_impossible",
+        "os_recon",
+        "ym_mass_gap"
+      ],
+      "decl_name": "WightmanTheory.hasClassicalLimit",
+      "description": "A Wightman theory has a given classical action as its classical limit (placeholder).",
+      "difficulty": "easy",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "is_axiom_candidate": false,
+      "kind": "def",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-03-15T00:00:00",
+      "last_attempt_notes": "[session 27] [success] definition-sorry \u2192 real Prop",
+      "line": 1041,
+      "missing_typeclasses": [],
+      "name": "def WightmanTheory.hasClassicalLimit",
+      "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS construction for state representations or OS reconstruction for Euclidean fields.",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine",
+      "provenance": "present"
+    },
+    {
+      "attempt_history": [
+        {
+          "reason": "",
+          "result": "success",
           "session": 87,
           "source": "backfill",
           "strategy": "KP condition + exp(a(\u03b3))\u22651",
@@ -28110,7 +28165,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] KP condition + exp(a(\u03b3))\u22651",
-      "line": 331,
+      "line": 415,
       "missing_typeclasses": [],
       "name": "theorem cluster_expansion_convergence",
       "reference": "Brydges, Les Houches (1984), Thm 2.1",
@@ -28159,7 +28214,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] Bridge polymer union bound",
-      "line": 414,
+      "line": 498,
       "missing_typeclasses": [],
       "name": "theorem cluster_expansion_exponentialDecay",
       "reference": "Glimm, Jaffe & Spencer (1975), Thm 4.1",
@@ -28208,7 +28263,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] \u03b2_c=1, \u0394=\u03b2/2",
-      "line": 521,
+      "line": 605,
       "missing_typeclasses": [],
       "name": "theorem weakCoupling_massGap",
       "reference": "Seiler (1982), Ch. 4; Osterwalder & Seiler (1978)",
@@ -28796,9 +28851,9 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "attempts": 27,
-      "last_attempt": "2026-08-19T22:27:37.731783",
-      "last_attempt_notes": "[partial] verification:prop-2026-08-20-001-resolved-tag-stands: Resolved the pending restatement decision (user-directed research-and-answer). REJECTED the rung-3 restatement in favour of the proposal's own stated alternative: statement-bug tag applied and the sorry stands as the honest holding pattern. Reason: rung 3 requires a DEFINED 4-D eigenvalue pair; none exists -- the 4-D construction needs spectral/Mercer machinery living only in the Mathlib-debt axiom transferMatrix_spectral_square_root_exists, and quantifying the statement over that axiom's output would inject the axiom into the statement TYPE (contagion), strictly worse than the sorry. 2-D already sits at rung 3 via latticeGapSurvives_2D_SUN_export. Named referent: in-house 4-D Wilson transfer operator + top-two eigenvalue defs (charter Layers 11/14 + Mercer debt item), then restate over those defs. No proof effort on the target itself; staleness clock NOT reset.",
+      "attempts": 28,
+      "last_attempt": "2026-09-17T18:00:53.943656",
+      "last_attempt_notes": "[fail] verification:R4-rederive-by-execution: R4 re-derivation (s904): RECORD CORRECTED. HOLDS: constant-witness gameability and the refused escape. STALE: 'rung 3 requires a DEFINED 4-D eigenvalue pair and none exists' \u2014 a defined, axiom-clean pair DOES exist: transferMatrix_largestEigenvalue / transferMatrix_secondEigenvalue (Targets/MassGapFromLattice.lean:872/905, sSup over the eigenvalue set of the Bochner-integral transferMatrix on TimesliceHilbert; #print axioms = kernel trio). BUT restating this target at rung 3 over that pair is REFUSED because it is kernel-REFUTABLE (probe lgscl_probe6, compiled): that transfer matrix takes no lattice spacing, a enters latticeMassGap only through the -(1/a) prefactor, so latticeMassGap = C/a and no uniform positive floor over all a > 0 exists for any fixed (\u03b2, trace, n). The honest rung-3 restatement needs a spacing-dependent transfer operator with renormalised coupling \u03b2(a) \u2014 Balaban UV stability (charter Layer 14, entry file still absent) + cluster expansion \u2014 plus the Mercer debt item to certify the sSup values ARE the top two eigenvalues. SIDE FINDING: the sibling lattice_massGap_uniform (status done, conditional-form) has hypothesis hbound that this same probe refutes \u2014 a VACUOUS reduction lemma; landing its unsatisfiability theorem this session. Not an attempt.",
       "tags": [
         "honest-unconditional",
         "statement-bug"
@@ -29001,6 +29056,13 @@
           "result": "partial",
           "reason": "Resolved the pending restatement decision (user-directed research-and-answer). REJECTED the rung-3 restatement in favour of the proposal's own stated alternative: statement-bug tag applied and the sorry stands as the honest holding pattern. Reason: rung 3 requires a DEFINED 4-D eigenvalue pair; none exists -- the 4-D construction needs spectral/Mercer machinery living only in the Mathlib-debt axiom transferMatrix_spectral_square_root_exists, and quantifying the statement over that axiom's output would inject the axiom into the statement TYPE (contagion), strictly worse than the sorry. 2-D already sits at rung 3 via latticeGapSurvives_2D_SUN_export. Named referent: in-house 4-D Wilson transfer operator + top-two eigenvalue defs (charter Layers 11/14 + Mercer debt item), then restate over those defs. No proof effort on the target itself; staleness clock NOT reset.",
           "timestamp": "2026-08-19T22:27:37.731783"
+        },
+        {
+          "session": 904,
+          "strategy": "verification:R4-rederive-by-execution",
+          "result": "fail",
+          "reason": "R4 re-derivation (s904): RECORD CORRECTED. HOLDS: constant-witness gameability and the refused escape. STALE: 'rung 3 requires a DEFINED 4-D eigenvalue pair and none exists' \u2014 a defined, axiom-clean pair DOES exist: transferMatrix_largestEigenvalue / transferMatrix_secondEigenvalue (Targets/MassGapFromLattice.lean:872/905, sSup over the eigenvalue set of the Bochner-integral transferMatrix on TimesliceHilbert; #print axioms = kernel trio). BUT restating this target at rung 3 over that pair is REFUSED because it is kernel-REFUTABLE (probe lgscl_probe6, compiled): that transfer matrix takes no lattice spacing, a enters latticeMassGap only through the -(1/a) prefactor, so latticeMassGap = C/a and no uniform positive floor over all a > 0 exists for any fixed (\u03b2, trace, n). The honest rung-3 restatement needs a spacing-dependent transfer operator with renormalised coupling \u03b2(a) \u2014 Balaban UV stability (charter Layer 14, entry file still absent) + cluster expansion \u2014 plus the Mercer debt item to certify the sSup values ARE the top two eigenvalues. SIDE FINDING: the sibling lattice_massGap_uniform (status done, conditional-form) has hypothesis hbound that this same probe refutes \u2014 a VACUOUS reduction lemma; landing its unsatisfiability theorem this session. Not an attempt.",
+          "timestamp": "2026-09-17T18:00:53.943656"
         }
       ],
       "proof_kind": "open"
@@ -29072,9 +29134,9 @@
       "blocks": [
         "continuum"
       ],
-      "attempts": 26,
-      "last_attempt": "2026-08-19T22:25:50.693833",
-      "last_attempt_notes": "[partial] verification:rate-clause-executed-against-itself: Researched prop-2026-08-19-003's proposed repair before answering it (user-directed). The rate-bound clause was EXECUTED against itself: rate_bounded_conclusion_still_gameable proves the exact proposed conclusion (original conjuncts + lower envelope at b0/2 + linear upper envelope) with no Balaban input, witnessed by the hand-written one-loop flow g_k = (g^-2 + k*b0)^(-1/2); oneLoop_flow_admits_couplingRecursion proves the same flow IS a CouplingRecursion with remainder identically 0, so the proposal's equivalent is-a-CouplingRecursion phrasing is also satisfied. Both pure kernel. VERDICT: the clause excludes the halving witness and admits the exhibit-the-answer flow -- any numeric condition on an existentially quantified flow is dischargeable by writing down the number the true theorem predicts (s855 rung ladder). Proposal REJECTED; statement-bug tag stands; named referent = a DEFINED Wilson-action block-spin map (BlockSpinTransformation.effectiveCoupling is a free function field today), then restate at rung 3.",
+      "attempts": 27,
+      "last_attempt": "2026-09-17T18:00:54.038639",
+      "last_attempt_notes": "[fail] verification:R4-rederive-by-execution: R4 re-derivation (s904): RECORD HOLDS. The chained existential is still gameable by g/2^k (probe compiled); BalabanPolymerRepresentation / BalabanOscillationBound / BalabanLargeFieldSuppression are still opaque placeholder Props with no content; no module defines an RG map (WilsonGibbsMeasure/LatticeGaugeTheory/LatticeLimit/SymmetryRecovery checked); CouplingRecursion, coupling_control, coupling_tendsto_zero present; .refused-escapes.json registers uv_stability since s852 (shape geometric-coupling-sequence). SIDE FINDING: .refused-escapes.json line 39's note still recommends the rate-bound clause repair (prop-2026-08-19-003) that s856 executed against itself and REJECTED \u2014 stale prose in the registry, the sorry-db record itself is current. Closure: [propext, sorryAx, Classical.choice, Quot.sound]. Not an attempt.",
       "tags": [
         "statement-bug"
       ],
@@ -29269,6 +29331,13 @@
           "result": "partial",
           "reason": "Researched prop-2026-08-19-003's proposed repair before answering it (user-directed). The rate-bound clause was EXECUTED against itself: rate_bounded_conclusion_still_gameable proves the exact proposed conclusion (original conjuncts + lower envelope at b0/2 + linear upper envelope) with no Balaban input, witnessed by the hand-written one-loop flow g_k = (g^-2 + k*b0)^(-1/2); oneLoop_flow_admits_couplingRecursion proves the same flow IS a CouplingRecursion with remainder identically 0, so the proposal's equivalent is-a-CouplingRecursion phrasing is also satisfied. Both pure kernel. VERDICT: the clause excludes the halving witness and admits the exhibit-the-answer flow -- any numeric condition on an existentially quantified flow is dischargeable by writing down the number the true theorem predicts (s855 rung ladder). Proposal REJECTED; statement-bug tag stands; named referent = a DEFINED Wilson-action block-spin map (BlockSpinTransformation.effectiveCoupling is a free function field today), then restate at rung 3.",
           "timestamp": "2026-08-19T22:25:50.693833"
+        },
+        {
+          "session": 904,
+          "strategy": "verification:R4-rederive-by-execution",
+          "result": "fail",
+          "reason": "R4 re-derivation (s904): RECORD HOLDS. The chained existential is still gameable by g/2^k (probe compiled); BalabanPolymerRepresentation / BalabanOscillationBound / BalabanLargeFieldSuppression are still opaque placeholder Props with no content; no module defines an RG map (WilsonGibbsMeasure/LatticeGaugeTheory/LatticeLimit/SymmetryRecovery checked); CouplingRecursion, coupling_control, coupling_tendsto_zero present; .refused-escapes.json registers uv_stability since s852 (shape geometric-coupling-sequence). SIDE FINDING: .refused-escapes.json line 39's note still recommends the rate-bound clause repair (prop-2026-08-19-003) that s856 executed against itself and REJECTED \u2014 stale prose in the registry, the sorry-db record itself is current. Closure: [propext, sorryAx, Classical.choice, Quot.sound]. Not an attempt.",
+          "timestamp": "2026-09-17T18:00:54.038639"
         }
       ],
       "proof_kind": "open"
@@ -31480,7 +31549,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 5338,
+      "line": 5885,
       "missing_typeclasses": [],
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "reference": "Mathlib.LinearAlgebra.ExteriorAlgebra.Grading",
@@ -31524,7 +31593,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [fail] (from journal)",
-      "line": 5360,
+      "line": 5907,
       "missing_typeclasses": [],
       "name": "def fermionicCreationComponent",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -31568,7 +31637,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 84] [success] 45 lines, induction + contractLeft_\u03b9_mul",
-      "line": 5384,
+      "line": 5931,
       "missing_typeclasses": [],
       "name": "lemma contractLeft_mem_exteriorPower",
       "reference": "Bourbaki, Algebra IX",
@@ -31584,7 +31653,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 7073,
+      "line": 7620,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -31658,7 +31727,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] (from journal)",
-      "line": 7152,
+      "line": 7699,
       "missing_typeclasses": [],
       "name": "theorem pauli_exclusion",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -32007,7 +32076,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1007,
+      "line": 1194,
       "name": "def freeScalarField",
       "kind": "def",
       "decl_name": "freeScalarField",
@@ -32073,7 +32142,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 108] [success] 96 lines. Bump function at (m,0,0,0) via `exists_contDiff_tsupport_subset` + Fourier CLE on Schwartz space. New infrastructure: `massShellMeasure_isOpenPosMeasure`, `exists_schwartz_ne_zero_at`. Unblocks free field nontriviality.",
-      "line": 1082,
+      "line": 1270,
       "missing_typeclasses": [],
       "name": "theorem massShellRestriction_nonzero",
       "reference": "Reed & Simon Vol. II, \u00a7X.7; Folland QFT \u00a74.3",
@@ -32109,7 +32178,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T15:04:06.138172",
       "last_attempt_notes": "Recalibrated: trivial \u2192 very-hard. Must verify all 7 Wightman axioms",
-      "line": 1149,
+      "line": 1378,
       "missing_typeclasses": [],
       "name": "theorem freeScalarField_isWightman",
       "reference": "Reed & Simon Vol. II, \u00a7X.7; Glimm & Jaffe Ch. 3",
@@ -32125,7 +32194,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1217,
+      "line": 1446,
       "name": "theorem freeScalarField_massGap",
       "kind": "theorem",
       "decl_name": "freeScalarField_massGap",
@@ -32193,7 +32262,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 109] [success] 124 lines. W\u2082(f,g) = \u27e8f\u0303,g\u0303\u27e9_{L\u00b2(d\u03a9_m)}. **CONVENTION FIX**: segalFieldFn had star bug (a(f\u0303)+a\u2020(\u22c6f\u0303) \u2192 a(f\u0303)+a\u2020(f\u0303)). Reed & Simon Vol II X.7 confirms.",
-      "line": 1272,
+      "line": 1501,
       "missing_typeclasses": [],
       "name": "theorem freeScalarField_twoPoint",
       "reference": "[Folland, QFT, \u00a74.3](https://bookstore.ams.org/surv-149)",
@@ -34276,7 +34345,7 @@
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 418,
+      "line": 420,
       "name": "theorem kernel_simulable_by_bf",
       "kind": "theorem",
       "decl_name": "kernel_simulable_by_bf",
@@ -34374,7 +34443,7 @@
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 855,
+      "line": 860,
       "name": "theorem it_from_bit_not_LHV_unconditional",
       "kind": "theorem",
       "decl_name": "it_from_bit_not_LHV_unconditional",
@@ -34813,7 +34882,7 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 793,
+      "line": 795,
       "name": "theorem grand_unified_bootstrap_unconditional",
       "kind": "theorem",
       "decl_name": "grand_unified_bootstrap_unconditional",
@@ -35482,7 +35551,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T15:34:46.773379",
       "last_attempt_notes": "",
-      "line": 243,
+      "line": 246,
       "missing_typeclasses": [],
       "name": "def plaquetteHolonomy",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -35526,7 +35595,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 48] [success] defined as plaquette sum with explicit \u03b2 parameter",
-      "line": 259,
+      "line": 262,
       "missing_typeclasses": [],
       "name": "def wilsonAction",
       "reference": "[Creutz, Quarks, Gluons and Lattices; Rothe, Lattice Gauge Theories](https://doi.org/10.1017/CBO9780511564048)",
@@ -35571,7 +35640,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] vacuous sig",
-      "line": 281,
+      "line": 284,
       "missing_typeclasses": [],
       "name": "theorem wilsonAction_continuum_limit",
       "reference": "Wilson, Phys. Rev. D 10 (1974);",
@@ -35618,7 +35687,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] (from journal)",
-      "line": 367,
+      "line": 370,
       "missing_typeclasses": [],
       "name": "def TimesliceHilbert",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -35662,7 +35731,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T00:00:00",
       "last_attempt_notes": "[session 178] [success] unfold + inferInstance",
-      "line": 390,
+      "line": 393,
       "missing_typeclasses": [],
       "name": "instance timesliceHilbert_normedAddCommGroup",
       "reference": "Reed & Simon Vol. I, Section II.2",
@@ -35706,7 +35775,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T00:00:00",
       "last_attempt_notes": "[session 178] [success] unfold + L2.innerProductSpace",
-      "line": 399,
+      "line": 402,
       "missing_typeclasses": [],
       "name": "instance timesliceHilbert_innerProductSpace",
       "reference": "Reed & Simon Vol. I, Thm II.3",
@@ -35750,7 +35819,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T00:00:00",
       "last_attempt_notes": "[session 178] [success] unfold + Lp.instCompleteSpace",
-      "line": 408,
+      "line": 411,
       "missing_typeclasses": [],
       "name": "instance timesliceHilbert_completeSpace",
       "reference": "Reed & Simon Vol. I, Thm II.6 (Riesz-Fischer)",
@@ -35794,7 +35863,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 99] [success] definition filled. Wilson temporal plaquette action: \u03b2\u00b7\u03a3_x \u03a3_i (1 - tr(U)/n). Key: `temporalPlaquetteHolonomy` already did the hard work.",
-      "line": 475,
+      "line": 478,
       "missing_typeclasses": [],
       "name": "def temporalPlaquetteAction",
       "reference": "",
@@ -35828,7 +35897,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-12T11:36:20.107441",
       "last_attempt_notes": "",
-      "line": 575,
+      "line": 578,
       "missing_typeclasses": [],
       "name": "theorem transferMatrix_memLp",
       "reference": "",
@@ -35862,7 +35931,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-10T13:57:47.589499",
       "last_attempt_notes": "",
-      "line": 756,
+      "line": 761,
       "missing_typeclasses": [],
       "name": "def transferMatrix",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -35878,7 +35947,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 787,
+      "line": 792,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -35940,7 +36009,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 69] [success] transfer matrix",
-      "line": 820,
+      "line": 825,
       "missing_typeclasses": [],
       "name": "def latticeHamiltonian",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -35993,7 +36062,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 872,
+      "line": 877,
       "missing_typeclasses": [],
       "name": "def transferMatrix_largestEigenvalue",
       "reference": "Reed & Simon, Vol. I, Thm VI.16",
@@ -36046,7 +36115,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 905,
+      "line": 910,
       "missing_typeclasses": [],
       "name": "def transferMatrix_secondEigenvalue",
       "reference": "Reed & Simon, Vol. I, Thm VI.15 (Courant-Fischer)",
@@ -36090,7 +36159,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 69] [success] spectral gap",
-      "line": 938,
+      "line": 943,
       "missing_typeclasses": [],
       "name": "def latticeMassGap",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -36106,7 +36175,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1036,
+      "line": 1041,
       "name": "theorem transferMatrix_contraction",
       "kind": "theorem",
       "decl_name": "transferMatrix_contraction",
@@ -36171,7 +36240,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 80] [success] vacuous sig",
-      "line": 1063,
+      "line": 1068,
       "missing_typeclasses": [],
       "name": "theorem transferMatrix_bounded",
       "reference": "Seiler (1982);",
@@ -36187,7 +36256,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1159,
+      "line": 1164,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -36223,7 +36292,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1192,
+      "line": 1197,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -36259,7 +36328,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1233,
+      "line": 1238,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -36293,7 +36362,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1351,
+      "line": 1379,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -36327,7 +36396,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1401,
+      "line": 1477,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -36361,7 +36430,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1476,
+      "line": 1552,
       "name": "theorem lattice_to_wightman_unconditional",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman_unconditional",
@@ -36399,7 +36468,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1564,
+      "line": 1640,
       "name": "theorem lattice_to_wightman_unconditional_strong",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman_unconditional_strong",
@@ -39014,7 +39083,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 509,
+      "line": 536,
       "name": "theorem yang_mills_existence_and_mass_gap_unconditional",
       "kind": "theorem",
       "decl_name": "yang_mills_existence_and_mass_gap_unconditional",
@@ -39059,7 +39128,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 649,
+      "line": 698,
       "name": "theorem yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_lattice_mass_gap",
@@ -39101,7 +39170,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 687,
+      "line": 736,
       "name": "theorem yang_mills_3d_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap",
@@ -39143,7 +39212,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 717,
+      "line": 766,
       "name": "theorem yang_mills_3d_mass_gap_unconditional",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap_unconditional",
@@ -39210,7 +39279,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T10:54:16.271025",
       "last_attempt_notes": "proved session 151: exact it_from_bit_bridge with explicit SpectralMeasureSupportsSpectrum hypothesis",
-      "line": 827,
+      "line": 876,
       "missing_typeclasses": [],
       "name": "theorem yang_mills_it_from_bit",
       "reference": "",
@@ -39696,6 +39765,31 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Analysis/Distribution/OVDAdjointCounterexample.lean",
+      "body": "# Adjoint existence is a field, not a theorem\n\nOn 2026-09-17 (s904) `OperatorValuedDistribution` gained the field\n`adjoint_vector_exists`: for each test function `f` and domain vector `y`\nthe functional `x \u21a6 \u27ea\u03c6(f)x, y\u27eb` on the common domain `D` has a Riesz\nrepresentative `z \u2208 H`. Before that date the same statement was an axiom,\n`adjointFieldMap_exists_axiom`, quantified over every OVD; on 2026-09-07 a\nprobe derived `False` from it and it was deleted.\n\nThis module is the kernel-checked record of why the field is genuinely new\ninformation. It freezes the pre-s904 field set as\n`OVDWithoutAdjointExistence`, builds an inhabitant on `\u2113\u00b2(\u2115, \u2102)` for which\nthe representative cannot exist, and proves two things:\n\n* `adjoint_vector_exists_not_derivable` \u2014 there is an old-style OVD, a test\n  function and a domain vector such that **no** `z` represents the adjoint\n  functional; and\n* `adjointFieldMap_exists_hypothesis_yields_false` \u2014 assuming the\n  representability for every old-style OVD (the deleted axiom, in\n  hypothesis form) proves `False`.\n\nBoth are pure-kernel: `#print axioms` shows only `propext`,\n`Classical.choice`, `Quot.sound`.\n\n## The counter-model\n\n`H\u2080 = \u2113\u00b2(\u2115, \u2102)` with its standard Hilbert basis `b`, `D = span (range b)`\n(dense), and\n\n    \u03c6(f) x = (\u03b4\u2080 f) \u00b7 \u2113(x) \u00b7 b 0,     \u2113(b m) = m.\n\nThe functional `\u2113` is linear on `D` and unbounded \u2014 it sends the unit vector\n`b m` to `m`. Every one of the old fields discharges: linearity in `f` is\nlinearity of the delta distribution, domain invariance is `b 0 \u2208 D`,\nweak continuity is `f \u21a6 (\u03b4\u2080 f) \u00b7 \u27eax, \u2113(y) b 0\u27eb`, and\n`domain_invariant_adjoint` holds because any `z` with\n`\u27eax, z\u27eb = \u27ea\u03c6(f)x, y\u27eb` on `D` is forced to be `0` (when the scalar\n`conj(\u03b4\u2080 f) \u27eab 0, y\u27eb` vanishes) or to satisfy `\u27eab m, z\u27eb = m \u00b7 \u03ba` with\n`\u03ba \u2260 0` (impossible in `\u2113\u00b2`, lemma `key`).\n\nAt `f = 1` (so `\u03b4\u2080 f = 1`) and `y = b 0`, the would-be representative `z` of\n`x \u21a6 \u27ea\u03c6(f)x, b 0\u27eb` must satisfy `\u27eab m, z\u27eb = m` for every `m`, so\n`\u2016b.repr z m\u2016\u00b2 = m\u00b2` and the coefficient sequence is not square-summable.",
+      "id": "ovd_adjoint_counterexample",
+      "label": "Adjoint existence is a field, not a theorem",
+      "phase": 1,
+      "difficulty": "hard",
+      "status": "done",
+      "blocks": [
+        "ovd"
+      ],
+      "blockedBy": [
+        "tempered_dist"
+      ],
+      "desc": "The pre-2026-09-17 field set of OperatorValuedDistribution, frozen verbatim as OVDWithoutAdjointExistence, and an inhabitant of it on l2(N,C) for which no adjoint field vector exists. The field map is (delta_0 f) times the unbounded functional b_m -> m tensored with b_0; a Riesz representative z of x -> <phi(f)x, b_0> would need <b_m, z> = m for every m, which no square-summable sequence satisfies. Two pure-kernel theorems: the existence is not derivable from the old fields, and assuming it for every old-style OVD yields False.",
+      "relevance": "This is the kernel-checked reason adjoint_vector_exists had to become a structure field (s904, prop-2026-09-04-001 step 3) rather than a theorem or an axiom. The deleted axiom adjointFieldMap_exists_axiom quantified over exactly the frozen field set; this module derives False from that quantification with no project axiom, so the refutation survives the restatement instead of living only in META/audit-2026-09-03/ovd-refute.lean.txt.",
+      "diffRationale": "Hard only in the analysis of the counter-model: the unboundedness argument needs the l2 membership of the coefficient sequence, the eventual-smallness of its squares, and a Hilbert-basis representation; the OVD fields themselves discharge routinely.",
+      "ref": "prop-2026-09-04-001; META/audit-2026-09-03/ovd-refute.lean.txt; Reed & Simon Vol. I Thm II.4 (Riesz needs boundedness)",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-09-17",
+      "axiom_count": 0,
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
       "body": "# Operator-Valued Tempered Distributions\n\nAn operator-valued tempered distribution on a Hilbert space H is a\nlinear map from the Schwartz space S(\u211d\u207f) to (unbounded) operators on H,\nsubject to continuity and domain conditions.\n\n## Main definitions\n\n* `PhysProof.OperatorValuedDistribution` -- maps from S(\u211d\u207f) to unbounded operators\n* `PhysProof.OperatorValuedDistribution.wightmanFunction` -- the n-point function\n* `PhysProof.OperatorValuedDistribution.adjoint` -- adjoint OVD\n* `PhysProof.OperatorValuedDistribution.IsHermitian` -- hermiticity condition\n\n## Connection to Yang-Mills\n\nOperator-valued distributions are the mathematical type of quantum fields.\nThe Yang-Mills millennium problem asks for the *existence* of an OVD\nphi : S(\u211d\u2074) --> operators on H satisfying the Wightman axioms, whose\nclassical limit is the Yang-Mills Lagrangian, and whose Hamiltonian\n(extracted from the OVD via the reconstruction theorem) has a mass gap.\n\n## Physics context\n\nIn the Wightman axioms, quantum fields are operator-valued tempered\ndistributions. For each test function f in S(\u211d\u2074), the field operator\nphi(f) is an unbounded operator on the Hilbert space of states.\n\nThe key subtlety is the common dense invariant domain D contained in H:\n- All operators phi(f) are defined on D\n- Products phi(f_1) phi(f_2) ... phi(f_n) are defined on D\n- D is dense in H\n- The vacuum vector Omega is in D\n\nThis domain requirement is essential for defining Wightman functions\n<Omega, phi(f_1) ... phi(f_n) Omega>.",
       "id": "ovd",
@@ -39711,7 +39805,7 @@
       ],
       "desc": "Maps from test functions to operators on Hilbert space; quantum fields are these",
       "relevance": "Quantum fields ARE operator-valued distributions: for each test function f in S(R^4), the quantum field phi(f) is an unbounded operator on Hilbert space. This is Wightman Axiom W3 and is the mathematical object the entire Yang-Mills problem is about.",
-      "diffRationale": "2 open sorrys (adjointFieldMap_vec and its spec); 0 axioms. The former axiom adjointFieldMap_exists_axiom \u2014 a s197 sorry promoted to an axiom for the Riesz-representation boundedness debt \u2014 was DELETED 2026-09-07 as kernel-refuted: it asserted Riesz representability with no boundedness hypothesis, which is false for unbounded field maps, and a single-axiom probe derives False from it. The debt is now visible as sorrys rather than assumed away. Requires combining three independently hard formalizations: tempered distributions, unbounded operators, and strong operator topology on unbounded operators. No proof assistant has formalized OVDs.",
+      "diffRationale": "0 open sorrys; 0 axioms (since 2026-09-17, s904). The former axiom adjointFieldMap_exists_axiom \u2014 a s197 sorry promoted to an axiom for the Riesz-representation boundedness debt \u2014 was DELETED 2026-09-07 as kernel-refuted: it asserted Riesz representability with no boundedness hypothesis, which is false for unbounded field maps, and a single-axiom probe derives False from it. s904 executed the repair the s197 note already named: Riesz representability of x -> <phi(f)x, y> on D is now a FIELD of the structure (adjoint_vector_exists), which every constructor must discharge; adjointFieldMap_vec is Classical.choose of it and the adjoint chain is pure-kernel. OVDAdjointCounterexample.lean proves the field is not derivable from the others. Requires combining three independently hard formalizations: tempered distributions, unbounded operators, and strong operator topology on unbounded operators. No proof assistant has formalized OVDs.",
       "ref": "Streater & Wightman, Ch. 3",
       "url": "https://en.wikipedia.org/wiki/Wightman_axioms",
       "integrity": "100",
@@ -39771,8 +39865,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/Distribution/SchwartzSpace.lean",
@@ -53766,7 +53860,7 @@
           "type": "mathlib"
         }
       ],
-      "axiom_count": 16,
+      "axiom_count": 15,
       "status": "done",
       "sorry_count": 0
     },

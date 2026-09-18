@@ -1,7 +1,21 @@
 {
-  "generated": "2026-09-08T20:54:18.107243",
-  "previous_snapshot": "2026-09-08T19:46:52.161168",
-  "total_findings": 0,
-  "by_severity": {},
-  "findings": []
+  "generated": "2026-09-18T12:41:10.437423",
+  "previous_snapshot": "2026-09-17T17:12:17.651276",
+  "total_findings": 1,
+  "by_severity": {
+    "medium": 1
+  },
+  "findings": [
+    {
+      "type": "signature_drift",
+      "pattern": "condition_removed",
+      "severity": "medium",
+      "description": "Signature got significantly shorter (conditions likely removed)",
+      "name": "bitmapPhase6_noInput",
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+      "line": 833,
+      "old_sig": "theorem bitmapPhase6_noInput : BFProg.noInput bitmapPhase6 := by apply BFProg.noInputBool_imp; native_decide /-! ### Phase 1 Input Step Phase 1 is a single `.input` instruction. After executing it, bo",
+      "new_sig": "theorem bitmapPhase6_noInput : BFProg.noInput bitmapPhase6 := by apply BFProg.noInputBool_imp; decide"
+    }
+  ]
 }

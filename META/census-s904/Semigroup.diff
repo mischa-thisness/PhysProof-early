@@ -1,0 +1,54 @@
+diff --git a/PhysProof/Analysis/UnboundedOperator/Semigroup.lean b/PhysProof/Analysis/UnboundedOperator/Semigroup.lean
+index ad186cc95..f34774bd2 100644
+--- a/PhysProof/Analysis/UnboundedOperator/Semigroup.lean
++++ b/PhysProof/Analysis/UnboundedOperator/Semigroup.lean
+@@ -104,6 +104,7 @@ import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+ import Mathlib.Analysis.Calculus.Deriv.Mul
+ import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+ import Mathlib.Util.AssertNoSorry
++import PhysProof.Util.AssertPureKernel
+ 
+ /- REFERENCES
+ TEXTBOOK: Engel & Nagel, One-Parameter Semigroups for Linear Evolution Equations, Springer 2000
+@@ -220,6 +221,41 @@ structure C0Semigroup (H : Type*) [NormedAddCommGroup H]
+   of the infinitesimal generator. -/
+   strong_continuity : ∀ (x : H), Continuous (fun t => T t x)
+ 
++/-- **Inhabitation guard (session 904).** The constant identity family
++    T(t) = I for every t ≥ 0 — the semigroup of *no* evolution. It is a
++    C₀-semigroup (T(0) = I, I ∘ I = I, constant orbits are continuous) and
++    the census had no named producer of `C0Semigroup` although nine binder
++    sites quantify over it. This witness is **degenerate**: its generator is
++    the zero operator on all of H, it is a contraction only in the trivial
++    sense ‖I‖ ≤ 1, and it carries none of the physical content the structure
++    exists for — no dissipation, no e^{-tH} decay, no mass-gap rate, no
++    Wick-rotated Hamiltonian. The physical producer is the Hille–Yosida
++    construction in `hille_yosida_reverse`, which builds its semigroup as an
++    anonymous `{ T := fun t => Tcl t.val t.property, … }` inside a proof
++    (hypothesis-dependent, not liftable to a standalone def).
++
++    This def LIFTS the anonymous witness that `OS_timeSemigroup_c0`
++    (`PhysProof/Physics/QFT/Axioms/Reconstruction.lean`) builds inline on
++    `H := ℂ`, generalised to any complex Hilbert space `H` — the same four
++    fields, verbatim. Named `def` + theorem rather than `example` so the
++    witness census sees a producer. -/
++noncomputable def trivialC0Semigroup (H : Type*) [NormedAddCommGroup H]
++    [InnerProductSpace ℂ H] [CompleteSpace H] : C0Semigroup H where
++  T := fun _ => ContinuousLinearMap.id ℂ H
++  map_zero := rfl
++  map_add := by
++    intro s t
++    ext x
++    simp
++  strong_continuity := fun _ => continuous_const
++
++theorem c0Semigroup_nonempty (H : Type*) [NormedAddCommGroup H]
++    [InnerProductSpace ℂ H] [CompleteSpace H] : Nonempty (C0Semigroup H) :=
++  ⟨trivialC0Semigroup H⟩
++
++assert_no_sorry c0Semigroup_nonempty
++assert_pure_kernel c0Semigroup_nonempty
++
+ namespace C0Semigroup
+ 
+ variable (S : C0Semigroup H)
