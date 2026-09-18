@@ -1744,7 +1744,18 @@ axiom ArisesFromOrthogonalizingEvolution : ℝ → ℝ → Prop
     physical premise, so the axiom quantifies over evolutions again instead of
     over arbitrary number pairs. It returns the axiom to honest recorded debt —
     neither provable nor refutable at this layer, which is the correct state
-    for a Mathlib-gap axiom. -/
+    for a Mathlib-gap axiom.
+
+    **Census verdict (s904).** `ArisesFromOrthogonalizingEvolution` is an
+    uninterpreted axiom predicate with no producer and no eliminator, so nothing
+    inhabits the `arises` field at this layer — by the s801 decision above, not
+    by oversight. The structure is neither provably empty nor provably inhabited
+    here (the s904 witness-census fleet, 43/43 rows compiler-settled, confirmed
+    no honest witness exists; `Validation/QuantumSpeedLimitDatumTest.lean`
+    already states that nothing inhabits it). Minting a witness would need an
+    axiom asserting the predicate at a point — the same debt in a worse place —
+    so the row is suppressed as a human verdict, not filled:
+    unwitnessed-by-design (retire this marker with the predicate itself). -/
 structure OrthogonalizingEvolution where
   /-- Mean energy above ground state, in joules. -/
   meanEnergyJoules : ℝ

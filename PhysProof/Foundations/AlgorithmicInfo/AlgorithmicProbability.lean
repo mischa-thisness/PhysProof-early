@@ -94,6 +94,7 @@ import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.InformationTheory.Coding.KraftMcMillan
 import PhysProof.Linter
+import PhysProof.Util.AssertPureKernel
 import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
@@ -328,6 +329,46 @@ structure PrefixFreeInterpreter extends PrefixFreeSet where
   /-- Evaluate a program to produce an output (or diverge). -/
   eval : ℕ → Option (List UInt8)
 
+/-- **Kraft inequality for the unary code (session 904).** Program `p ∈ ℕ`
+    is read as the codeword `1^p 0` of length `p + 1`; the set of all such
+    codewords is prefix-free and its Kraft sum is exactly
+    `∑ (1/2)^(p+1) = (1/2) · 2 = 1`. Helper for the inhabitation guard
+    below; pure-kernel (`tsum_univ` + `tsum_mul_right` +
+    `tsum_geometric_two`). -/
+theorem unaryKraft : KraftInequalityHolds Set.univ (fun p => p + 1) := by
+  unfold KraftInequalityHolds
+  rw [tsum_univ (fun p : ℕ => (1 / 2 : ℝ) ^ (p + 1))]
+  have h : ∀ p : ℕ, (1 / 2 : ℝ) ^ (p + 1) = (1 / 2 : ℝ) ^ p * (1 / 2) :=
+    fun p => pow_succ _ _
+  simp_rw [h]
+  rw [tsum_mul_right, tsum_geometric_two]
+  norm_num
+
+/-- **Inhabitation guard (session 904).** The unary-code interpreter: every
+    `p : ℕ` is a program, of length `p + 1` (the codeword `1^p 0`), decoding
+    to the string `0^p`. The Kraft sum is saturated at exactly `1`, so this is
+    a genuine prefix-free code, not a zero/empty placeholder — the fields are
+    NOT degenerate. What it does NOT carry: universality. There is no
+    invariance theorem here, `eval` is a fixed total decoder that never
+    diverges, and `solomonoffPrior` of this `U` is `2^{-(n+1)}` on `0^n` and
+    `0` on every other string. It shows the structure is inhabited by a
+    real prefix-free code; it does not show any *universal* machine is one.
+    No anonymous `⟨…⟩` witness existed anywhere in the tree to lift — the
+    s845 witness census listed this structure with 6 binder sites and no
+    producer. Named `def` + theorem rather than `example` so the census
+    sees a producer. -/
+noncomputable def unaryPrefixFreeInterpreter : PrefixFreeInterpreter where
+  programs := Set.univ
+  length := fun p => p + 1
+  kraft_inequality := unaryKraft
+  eval := fun p => some (List.replicate p 0)
+
+theorem prefixFreeInterpreter_nonempty : Nonempty PrefixFreeInterpreter :=
+  ⟨unaryPrefixFreeInterpreter⟩
+
+assert_no_sorry prefixFreeInterpreter_nonempty
+assert_pure_kernel prefixFreeInterpreter_nonempty
+
 /-! ## Part II: The Solomonoff Prior
 
 M(x) = Σ_{p : U(p) = x} 2^{-|p|}
@@ -408,6 +449,37 @@ structure ComputableMeasure (U : PrefixFreeInterpreter) where
   dominated_by_prior :
     ∀ x, prob x ≤ (2 : ℝ) ^ (descriptionLength : ℤ) * solomonoffPrior U x
 
+/-- **Inhabitation guard (session 904).** The prior `M_U` itself, viewed as a
+    measure over `U`, with `descriptionLength := 0`. It is parametric in
+    `U` because every consumer (`solomonoff_dominance`,
+    `born_rule_from_algorithmic_probability`,
+    `solomonoff_bounds_born_probability`) quantifies over an arbitrary
+    interpreter. HONESTLY: this witness is degenerate in the sense that
+    matters — `dominated_by_prior` is discharged by reflexivity
+    (`M ≤ 2^0 · M`), and `0` is not the Kolmogorov complexity of anything;
+    it is the smallest constant that makes reflexivity typecheck. `prob` is
+    not the zero function (for `unaryPrefixFreeInterpreter` it is
+    `2^{-(n+1)}` on `0^n`), but the witness exercises none of the
+    lower-semicomputability content the structure docstring describes,
+    and it is not normalised (the structure has no normalisation field).
+    No anonymous `⟨…⟩` witness existed anywhere in the tree to lift — the
+    s845 witness census listed this structure with 3 binder sites and no
+    producer. Named `def` + theorem rather than `example` so the census
+    sees a producer. -/
+noncomputable def priorComputableMeasure (U : PrefixFreeInterpreter) :
+    ComputableMeasure U where
+  prob := solomonoffPrior U
+  nonneg := solomonoffPrior_nonneg U
+  descriptionLength := 0
+  dominated_by_prior := fun _ => by simp
+
+theorem computableMeasure_nonempty (U : PrefixFreeInterpreter) :
+    Nonempty (ComputableMeasure U) :=
+  ⟨priorComputableMeasure U⟩
+
+assert_no_sorry computableMeasure_nonempty
+assert_pure_kernel computableMeasure_nonempty
+
 /-- **Theorem 11: Solomonoff dominance — the universal prior dominates
 all computable measures.**
 
@@ -478,6 +550,10 @@ theorem solomonoff_dominance :
 #check @KraftInequalityHolds.of_summable_le_one
 #check @KraftInequalityHolds.placeholder_unconditional
 #check @KraftInequalityHolds.placeholder
+#check @unaryPrefixFreeInterpreter
+#check @prefixFreeInterpreter_nonempty
+#check @priorComputableMeasure
+#check @computableMeasure_nonempty
 #print axioms KraftInequalityHolds.empty_programs
 #print axioms KraftInequalityHolds.of_summable_le_one
 

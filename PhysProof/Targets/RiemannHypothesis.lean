@@ -181,7 +181,21 @@ zeros have Re(s) = 1/2.
 
 We represent a nontrivial zero as a complex number in the critical
 strip, abstracting over the analytic definition of zeta (which is
-formalized in Mathlib by Loeffler and Stoll). -/
+formalized in Mathlib by Loeffler and Stoll).
+
+**Inhabitation (s904 witness census).** Mathematically inhabited — Hardy
+(1914) gives infinitely many zeros on the critical line, the first at
+`≈ 1/2 + 14.134725 i` — but no term is constructible on this toolchain:
+Mathlib proves closedness and discreteness of `riemannZetaZeros` and the
+trivial zeros only, and a literal `⟨1/2 + 14.134725 i, …⟩` cannot close
+`isZero` because no nontrivial zero has a closed form. The census row
+therefore stays and means "no named producer", NOT "empty": the s904
+fleet's seven compiler-run attempts over four witness shapes are recorded
+in `META/census-s904/RiemannHypothesis.jsonl`. Building the witness is an
+analytic-number-theory build-queue item — a port of Hardy's theorem, or a
+certified numeric zero via an argument-principle bound on the completed
+zeta function — thousands of LOC, not a stub. Every theorem below that
+quantifies over this structure is therefore conditional on that build. -/
 structure NontrivialZetaZero where
   /-- The zero in the critical strip -/
   val : ℂ
