@@ -114,6 +114,7 @@ import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.DensityOperator
 import PhysProof.Foundations.QuantumDarwinism.Einselection
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 /- REFERENCES
 PAPER: Zurek 2005
@@ -229,6 +230,73 @@ structure SchmidtDecomposition (d : ℕ) (H_S H_E : Type*)
 noncomputable def SchmidtDecomposition.toState {d : ℕ}
     (sd : SchmidtDecomposition d H_S H_E) : H_S ⊗[ℂ] H_E :=
   ∑ i, (sd.coefficients i : ℂ) • (sd.system_basis i ⊗ₜ[ℂ] sd.env_basis i)
+
+/-- **Inhabitation guard (session 904).** The Schmidt-rank-1 decomposition of
+    the product state `s ⊗ₜ e`: one unit system vector `s`, one unit
+    environment vector `e`, and the single coefficient `α₀ = 1`. It IS
+    degenerate — Schmidt rank 1 means NO entanglement — so it carries none of
+    the content the structure exists for: the only permutation of `Fin 1` is
+    the identity, `EnvarianceAxiom` and `FineGrainingAxiom` hold for every
+    `prob` with `prob 0 = 1`, and the Born rule it certifies is `p = 1 = 1²`.
+    What it establishes is that the seven fields are jointly satisfiable
+    whenever `H_S` and `H_E` each contain a unit vector — and that this input
+    is genuinely required: `hcoeff_norm` (`∑ αᵢ² = 1`) is false at `d = 0`,
+    and an `Orthonormal` family of length `d ≥ 1` cannot live in a zero
+    space, so the structure is uninhabited at `d = 0` and, for trivial `H_S`
+    or `H_E`, at every `d`. The unit-vector inputs are therefore the honest
+    minimum, not a convenience.
+
+    Not lifted from the anonymous `⟨sys, env, …⟩ : SchmidtDecomposition d H_S H_E`
+    inside `schmidt_decomposition_exists` (the spectral construction from a
+    unit `Ψ`): that term and its Schmidt rank `d` are bound to ~100 lines of
+    proof-local `set`s over `reducedDensityE_isSymmetric Ψ`; naming it would
+    mean duplicating that proof, and the one-line lift via `Classical.choose`
+    names no term at all. Named `def` rather than `example` so the witness
+    census sees a producer. -/
+noncomputable def trivialSchmidtDecomposition (s : H_S) (e : H_E)
+    (hs : ‖s‖ = 1) (he : ‖e‖ = 1) : SchmidtDecomposition 1 H_S H_E where
+  system_basis := fun _ => s
+  env_basis := fun _ => e
+  system_ortho := ⟨fun _ => hs, fun i j hij => (hij (Subsingleton.elim i j)).elim⟩
+  env_ortho := ⟨fun _ => he, fun i j hij => (hij (Subsingleton.elim i j)).elim⟩
+  coefficients := fun _ => 1
+  hcoeff_nonneg := fun _ => zero_le_one
+  hcoeff_norm := by simp
+
+theorem schmidtDecomposition_nonempty (s : H_S) (e : H_E)
+    (hs : ‖s‖ = 1) (he : ‖e‖ = 1) : Nonempty (SchmidtDecomposition 1 H_S H_E) :=
+  ⟨trivialSchmidtDecomposition s e hs he⟩
+
+assert_no_sorry schmidtDecomposition_nonempty
+assert_pure_kernel schmidtDecomposition_nonempty
+
+/-- **Non-degenerate companion (session 904).** The maximally entangled
+    Schmidt decomposition of rank `d ≥ 1` over any two orthonormal
+    `d`-families: `αᵢ = 1/√d` for every `i`. Unlike
+    `trivialSchmidtDecomposition` this is the equal-coefficient regime of
+    Zurek's Theorem 1 (`envariance_equal_coefficients`,
+    `born_rule_equal_coefficients`) at full Schmidt rank `d`, so the structure
+    is inhabited at every rank the ambient spaces can carry, not only at rank 1.
+    The orthonormal families are inputs (for instance `Fin d` restrictions of
+    `stdOrthonormalBasis` when `d ≤ finrank`); this def contributes the
+    coefficient data and discharges its two proof fields. -/
+noncomputable def uniformSchmidtDecomposition {d : ℕ} (hd : 0 < d)
+    (s : Fin d → H_S) (e : Fin d → H_E)
+    (hs : Orthonormal ℂ s) (he : Orthonormal ℂ e) : SchmidtDecomposition d H_S H_E where
+  system_basis := s
+  env_basis := e
+  system_ortho := hs
+  env_ortho := he
+  coefficients := fun _ => 1 / Real.sqrt d
+  hcoeff_nonneg := fun _ => div_nonneg zero_le_one (Real.sqrt_nonneg _)
+  hcoeff_norm := by
+    have hd' : (d : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hd.ne'
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+      div_pow, one_pow, Real.sq_sqrt (Nat.cast_nonneg d)]
+    exact mul_one_div_cancel hd'
+
+assert_no_sorry uniformSchmidtDecomposition
+assert_pure_kernel uniformSchmidtDecomposition
 
 /-! ### Infrastructure for Schmidt decomposition
 

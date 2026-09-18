@@ -81,6 +81,7 @@ import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 import PhysProof.Linter
 
 /- REFERENCES
@@ -250,6 +251,70 @@ structure ReflectionPositive where
     supportedInPositiveTime f →
     0 ≤ S₂ (f ∘ euclideanTimeReflection) f
 
+/-- The unit time-direction point `p = (1, 0, 0, 0)`. It lies in the
+    positive-time half-space and is moved by `θ` (to `(-1, 0, 0, 0)`), which
+    is exactly what the inhabitation witness below needs. -/
+def unitTimePoint : EuclideanSpace ℝ (Fin 4) :=
+  EuclideanSpace.single (0 : Fin 4) (1 : ℝ)
+
+/-- `p = (1, 0, 0, 0)` has positive Euclidean time. -/
+theorem unitTimePoint_mem : unitTimePoint ∈ positiveTimeHalfSpace := by
+  simp [positiveTimeHalfSpace, unitTimePoint]
+
+/-- `θ p ≠ p` for `p = (1, 0, 0, 0)`: the time coordinate flips sign. -/
+theorem reflect_unitTimePoint_ne :
+    euclideanTimeReflection unitTimePoint ≠ unitTimePoint := by
+  intro h
+  have := congrArg (fun x : EuclideanSpace ℝ (Fin 4) => EuclideanSpace.equiv (Fin 4) ℝ x 0) h
+  simp [euclideanTimeReflection, unitTimePoint] at this
+  norm_num at this
+
+/-- **Inhabitation guard (session 904).** The rank-one point-evaluation
+    Schwinger form `S₂ f g := (f p + f (θ p)) · (g p + g (θ p))` at
+    `p = (1, 0, 0, 0)`: the "two-point function" `(δ_p + δ_{θp}) ⊗ (δ_p + δ_{θp})`.
+    It is bilinear, and `θ`-symmetric / `θ`-positive because
+    `L f := f p + f (θ p)` is `θ`-invariant (`θ` is an involution), so
+    `S₂ (θf) g = L f · L g` and `S₂ (θf) f = (L f)²`.
+
+    Honesty. This is a NON-ZERO witness: on positive-time test functions the
+    OS form is `B(f, g) = f p · g p`, and `pointReflectionPositive_osForm_indicator`
+    below kernel-checks `B = 1` on the indicator of `{p}`, so the OS
+    construction over it is not the one-point space. It is nevertheless
+    degenerate as physics: it is NOT the Green's function of any field
+    (no translation invariance, no Euclidean covariance, no decay, and the
+    OS Hilbert space it generates is one-dimensional). The only other
+    in-tree producer is the downstream, conditional
+    `OSTheory.toReflectionPositive` (Reconstruction.lean; invisible to the
+    census because its ascription is `ReflPos.`-qualified), which yields the
+    zero form on `trivialOSTheory` — strictly less than this witness.
+    Named `def` rather than `example` so the witness census sees a producer. -/
+noncomputable def pointReflectionPositive : ReflectionPositive where
+  S₂ := fun f g =>
+    (f unitTimePoint + f (euclideanTimeReflection unitTimePoint)) *
+    (g unitTimePoint + g (euclideanTimeReflection unitTimePoint))
+  bilinear_left := by
+    intro a b f₁ f₂ g
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  bilinear_right := by
+    intro a b f g₁ g₂
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  symmetry := by
+    intro f g _ _
+    simp only [Function.comp, euclideanTimeReflection_involutive unitTimePoint]
+    ring
+  positivity := by
+    intro f _
+    simp only [Function.comp, euclideanTimeReflection_involutive unitTimePoint]
+    nlinarith [sq_nonneg (f unitTimePoint + f (euclideanTimeReflection unitTimePoint))]
+
+theorem reflectionPositive_nonempty : Nonempty ReflectionPositive :=
+  ⟨pointReflectionPositive⟩
+
+assert_no_sorry reflectionPositive_nonempty
+assert_pure_kernel reflectionPositive_nonempty
+
 /-- The submodule of test functions supported in the positive-time half-space.
 
 This is the starting space for the GNS-like construction of the OS
@@ -299,6 +364,30 @@ theorem osForm_symm (rp : ReflectionPositive) (f g : positiveTimeTestFunctions) 
 theorem osForm_nonneg (rp : ReflectionPositive) (f : positiveTimeTestFunctions) :
     0 ≤ osForm rp f f :=
   rp.positivity f f.prop
+
+/-- The indicator of the point `p = (1, 0, 0, 0)`, as a positive-time test
+    function. Used only to certify that the inhabitation witness
+    `pointReflectionPositive` is not the zero form on `positiveTimeTestFunctions`. -/
+def unitTimeIndicator : positiveTimeTestFunctions :=
+  ⟨fun x => if x = unitTimePoint then 1 else 0, by
+    intro x hx
+    by_cases h : x = unitTimePoint
+    · subst h; exact unitTimePoint_mem
+    · exact absurd (by simp [h]) hx⟩
+
+/-- **Non-degeneracy certificate for the session-904 witness.** The OS form
+    of `pointReflectionPositive` evaluates to `1` (not `0`) on the indicator
+    of `{p}`: `B(𝟙_p, 𝟙_p) = (𝟙_p (θ p) + 𝟙_p p) · (𝟙_p p + 𝟙_p (θ p)) = 1`,
+    using `θ p ≠ p`. So the theorems quantified over `ReflectionPositive`
+    in this file are instantiated, by this witness, on a form whose OS
+    Hilbert space is not the one-point space. -/
+theorem pointReflectionPositive_osForm_indicator :
+    osForm pointReflectionPositive unitTimeIndicator unitTimeIndicator = 1 := by
+  simp [osForm, pointReflectionPositive, unitTimeIndicator, Function.comp,
+    euclideanTimeReflection_involutive unitTimePoint, reflect_unitTimePoint_ne]
+
+assert_no_sorry pointReflectionPositive_osForm_indicator
+assert_pure_kernel pointReflectionPositive_osForm_indicator
 
 /-- Composition with θ distributes over addition of test functions. -/
 theorem comp_theta_add (f g : positiveTimeTestFunctions) :

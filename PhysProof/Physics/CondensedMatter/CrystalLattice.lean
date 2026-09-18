@@ -142,6 +142,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 
@@ -169,6 +170,36 @@ structure BravaisLattice (d : ℕ) where
   basis : Fin d → EuclideanSpace ℝ (Fin d)
   /-- The basis vectors are linearly independent -/
   linearIndependent : LinearIndependent ℝ basis
+
+/-- **Inhabitation guard (session 904).** The simple (hyper)cubic lattice
+    ℤ^d ⊂ ℝ^d with unit lattice constant: the basis is the standard
+    orthonormal basis e₁, …, e_d of `EuclideanSpace ℝ (Fin d)`, and linear
+    independence is inherited from orthonormality. This witness is NOT
+    degenerate — it is a genuine Bravais lattice for every `d` (the cubic P
+    lattice of Ashcroft & Mermin Ch. 4 in d = 3; for d = 0 it is the empty
+    lattice, where the linear-independence field holds vacuously). What it
+    does not carry: any lattice constant other than 1, any non-cubic type
+    (FCC / BCC / hexagonal …), or any statement about *other* inhabitants of
+    `BravaisLattice d`. Before this def the tree had no named producer of
+    `BravaisLattice` at all (s845 witness census: 13 binder sites, empty
+    witness list; no anonymous `⟨…⟩` witness exists to lift). Named `def`
+    rather than `example` so the census sees a producer. -/
+noncomputable def cubicBravaisLattice (d : ℕ) : BravaisLattice d where
+  basis := ⇑(EuclideanSpace.basisFun (Fin d) ℝ)
+  linearIndependent := (EuclideanSpace.basisFun (Fin d) ℝ).orthonormal.linearIndependent
+
+theorem bravaisLattice_nonempty (d : ℕ) : Nonempty (BravaisLattice d) :=
+  ⟨cubicBravaisLattice d⟩
+
+assert_no_sorry bravaisLattice_nonempty
+assert_pure_kernel bravaisLattice_nonempty
+
+/-- Use-check for the guard above: the i-th basis vector of the cubic
+    lattice is the i-th standard unit vector, so the witness is the lattice
+    it claims to be (and, for `d ≥ 1`, is visibly nonzero). -/
+theorem cubicBravaisLattice_basis (d : ℕ) (i : Fin d) :
+    (cubicBravaisLattice d).basis i = EuclideanSpace.single i 1 :=
+  EuclideanSpace.basisFun_apply (Fin d) ℝ i
 
 /-- A lattice site, identified by integer coordinates (n_1, ..., n_d)
 in the lattice basis.
@@ -348,6 +379,9 @@ structure PeriodicPotential (d : ℕ) (L : BravaisLattice d) where
     potential (r + L.position n) = potential r
 
 -- Type-check verification
+#check @cubicBravaisLattice
+#check @bravaisLattice_nonempty
+#check @cubicBravaisLattice_basis
 #check @BravaisLattice.position
 #check @BravaisLattice.basisMatrix
 #check @BravaisLattice.reciprocalBasis
