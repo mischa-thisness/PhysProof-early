@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-11T20:17:21.407472",
+  "generated": "2026-09-17T19:57:04.119007",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -13001,6 +13001,766 @@
       "signature": "theorem diagOnBasis_spectrum {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (b : HilbertBasis \u03b9 \u2102 H) (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) : spectrum \u2102 (diagOnBasis b c M hM) = closure (Set.range c)",
       "hash": "c7d5c4dc9315630a"
     },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::pointPVM": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 238,
+      "name": "pointPVM",
+      "kind": "def",
+      "signature": "def pointPVM (\u03b8 : \u211d) : ProjectionValuedMeasure \u2102 where proj S",
+      "hash": "13479ff3df68be50"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::pointPVM_proj_mem": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 293,
+      "name": "pointPVM_proj_mem",
+      "kind": "lemma",
+      "signature": "lemma pointPVM_proj_mem {\u03b8 : \u211d} {S : Set \u211d} (h : \u03b8 \u2208 S) (x : \u2102) : ((pointPVM \u03b8).proj S).toClm x = x",
+      "hash": "dbd9d2fb4894a151"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::pointPVM_proj_not_mem": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 300,
+      "name": "pointPVM_proj_not_mem",
+      "kind": "lemma",
+      "signature": "lemma pointPVM_proj_not_mem {\u03b8 : \u211d} {S : Set \u211d} (h : \u03b8 \u2209 S) (x : \u2102) : ((pointPVM \u03b8).proj S).toClm x = 0",
+      "hash": "202ff015b5b22495"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::pointPVM_zero_proj_singleton": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 317,
+      "name": "pointPVM_zero_proj_singleton",
+      "kind": "theorem",
+      "signature": "theorem pointPVM_zero_proj_singleton : ((pointPVM 0).proj ({0} : Set \u211d)).toClm 1 = 1",
+      "hash": "85328a935a0bd906"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::pointPVM_zero_cell_sum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 335,
+      "name": "pointPVM_zero_cell_sum",
+      "kind": "theorem",
+      "signature": "theorem pointPVM_zero_cell_sum (c : \u2115 \u2192 \u2102) (n : \u2115) (hn : 1 \u2264 n) : (Finset.range (2 * n * 2 ^ n)).sum (fun k => c k \u2022 ((pointPVM 0).proj (Ico (((-(n : \u2124) * (2 : \u2124) ^ n + (k : \u2124) : \u2124) : \u211d) / (2 : \u211d) ^ n) (((-(n : \u2124) * (2 : \u2124) ^ n + (k : \u2124) : \u2124) : \u211d) / (2 : \u211d) ^ n + 1 / (2 : \u211d) ^ n))).toClm 1) = c (n * 2 ^ n)",
+      "hash": "017c2c058b3a0dd9"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::offsetApprox": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 394,
+      "name": "offsetApprox",
+      "kind": "def",
+      "signature": "def offsetApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (\u03b1 : \u211d) (n : \u2115) : H \u2192L[\u2102] H := let N",
+      "hash": "7d3606a27f544192"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::offsetApprox_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 404,
+      "name": "offsetApprox_zero",
+      "kind": "theorem",
+      "signature": "theorem offsetApprox_zero (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) : offsetApprox E f 0 n = stepApprox E f n",
+      "hash": "c0ab43b8914ae71a"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::offsetApprox_pointPVM_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 413,
+      "name": "offsetApprox_pointPVM_zero",
+      "kind": "theorem",
+      "signature": "theorem offsetApprox_pointPVM_zero (f : \u211d \u2192 \u2102) (\u03b1 : \u211d) (n : \u2115) (hn : 1 \u2264 n) : (offsetApprox (pointPVM 0) f \u03b1 n) 1 = f (\u03b1 / (2 : \u211d) ^ n)",
+      "hash": "cc9fed4800b82149"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::offsetSymbol": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 435,
+      "name": "offsetSymbol",
+      "kind": "def",
+      "signature": "def offsetSymbol (\u03b1 : \u211d) : \u211d \u2192 \u2102 := (Set.range (fun i : \u2115 => \u03b1 / (2 : \u211d) ^ (2 * i))).indicator (fun _ => (1 : \u2102))",
+      "hash": "7f4a10c1ce594ba5"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::offsetSymbol_even": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 441,
+      "name": "offsetSymbol_even",
+      "kind": "theorem",
+      "signature": "theorem offsetSymbol_even (\u03b1 : \u211d) (i : \u2115) : offsetSymbol \u03b1 (\u03b1 / (2 : \u211d) ^ (2 * i)) = 1",
+      "hash": "6f4361d337b887cc"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::offsetSymbol_odd": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 448,
+      "name": "offsetSymbol_odd",
+      "kind": "theorem",
+      "signature": "theorem offsetSymbol_odd {\u03b1 : \u211d} (h\u03b1 : 0 < \u03b1) (i : \u2115) : offsetSymbol \u03b1 (\u03b1 / (2 : \u211d) ^ (2 * i + 1)) = 0",
+      "hash": "8409c7e64fb81e1e"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::offsetSymbol_norm_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 465,
+      "name": "offsetSymbol_norm_le",
+      "kind": "theorem",
+      "signature": "theorem offsetSymbol_norm_le (\u03b1 : \u211d) (t : \u211d) : \u2016offsetSymbol \u03b1 t\u2016 \u2264 1 := by unfold offsetSymbol by_cases ht : t \u2208 Set.range (fun i : \u2115 => \u03b1 / (2 : \u211d) ^ (2 * i)) \u00b7 rw [Set.indicator_of_mem ht]; simp \u00b7 rw [Set.indicator_of_notMem ht]; simp /",
+      "hash": "826c6e3a63291d08"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::offsetSymbol_measurable": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 472,
+      "name": "offsetSymbol_measurable",
+      "kind": "theorem",
+      "signature": "theorem offsetSymbol_measurable (\u03b1 : \u211d) : Measurable (offsetSymbol \u03b1) := measurable_const.indicator ((Set.countable_range _).measurableSet) /",
+      "hash": "187389ecdeead2a4"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::offsetApprox_convergence_refuted": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 485,
+      "name": "offsetApprox_convergence_refuted",
+      "kind": "theorem",
+      "signature": "theorem offsetApprox_convergence_refuted (\u03b1 : \u211d) (h\u03b10 : 0 < \u03b1) (h : \u2200 (E : ProjectionValuedMeasure \u2102) (f : \u211d \u2192 \u2102), (\u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) \u2192 Measurable f \u2192 \u2200 x : \u2102, \u2203 l : \u2102, Filter.Tendsto (fun n => (offsetApprox E f \u03b1 n) x) Filter.atTop (nhds l)) : False",
+      "hash": "e00deab73bb381ff"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::midpointApprox_convergence_refuted": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 520,
+      "name": "midpointApprox_convergence_refuted",
+      "kind": "theorem",
+      "signature": "theorem midpointApprox_convergence_refuted (h : \u2200 (E : ProjectionValuedMeasure \u2102) (f : \u211d \u2192 \u2102), (\u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) \u2192 Measurable f \u2192 \u2200 x : \u2102, \u2203 l : \u2102, Filter.Tendsto (fun n => (offsetApprox E f (1 / 2) n) x) Filter.atTop (nhds l)) : False",
+      "hash": "aef9e4327b9e23ed"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::onePointApprox": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 536,
+      "name": "onePointApprox",
+      "kind": "def",
+      "signature": "def onePointApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (samp : \u2115 \u2192 \u2124 \u2192 \u211d) (n : \u2115) : H \u2192L[\u2102] H",
+      "hash": "e1f8f4198f7c8bc2"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::offsetApprox_eq_onePointApprox": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 547,
+      "name": "offsetApprox_eq_onePointApprox",
+      "kind": "theorem",
+      "signature": "theorem offsetApprox_eq_onePointApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (\u03b1 : \u211d) (n : \u2115) : offsetApprox E f \u03b1 n = onePointApprox E f (fun m ik => (ik : \u211d) / (2 : \u211d) ^ m + \u03b1 / (2 : \u211d) ^ m) n",
+      "hash": "a752755bee9a07d4"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::onePointApprox_pointPVM_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 556,
+      "name": "onePointApprox_pointPVM_zero",
+      "kind": "theorem",
+      "signature": "theorem onePointApprox_pointPVM_zero (f : \u211d \u2192 \u2102) (samp : \u2115 \u2192 \u2124 \u2192 \u211d) (n : \u2115) (hn : 1 \u2264 n) : (onePointApprox (pointPVM 0) f samp n) 1 = f (samp n 0)",
+      "hash": "1af81bdd29cd6a7c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::evenSampleSymbol": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 569,
+      "name": "evenSampleSymbol",
+      "kind": "def",
+      "signature": "def evenSampleSymbol (samp : \u2115 \u2192 \u2124 \u2192 \u211d) : \u211d \u2192 \u2102 := (Set.range (fun i : \u2115 => samp (2 * i) 0)).indicator (fun _ => (1 : \u2102))",
+      "hash": "40a06c38643f8cba"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::evenSampleSymbol_even": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 575,
+      "name": "evenSampleSymbol_even",
+      "kind": "theorem",
+      "signature": "theorem evenSampleSymbol_even (samp : \u2115 \u2192 \u2124 \u2192 \u211d) (i : \u2115) : evenSampleSymbol samp (samp (2 * i) 0) = 1",
+      "hash": "dc51a0831ffe405f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::evenSampleSymbol_odd": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 581,
+      "name": "evenSampleSymbol_odd",
+      "kind": "theorem",
+      "signature": "theorem evenSampleSymbol_odd (samp : \u2115 \u2192 \u2124 \u2192 \u211d) (hinj : Function.Injective (fun n => samp n 0)) (i : \u2115) : evenSampleSymbol samp (samp (2 * i + 1) 0) = 0",
+      "hash": "7c80b6bfd92483a1"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::evenSampleSymbol_norm_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 590,
+      "name": "evenSampleSymbol_norm_le",
+      "kind": "theorem",
+      "signature": "theorem evenSampleSymbol_norm_le (samp : \u2115 \u2192 \u2124 \u2192 \u211d) (t : \u211d) : \u2016evenSampleSymbol samp t\u2016 \u2264 1",
+      "hash": "642eb9cd82145cd3"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::evenSampleSymbol_measurable": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 598,
+      "name": "evenSampleSymbol_measurable",
+      "kind": "theorem",
+      "signature": "theorem evenSampleSymbol_measurable (samp : \u2115 \u2192 \u2124 \u2192 \u211d) : Measurable (evenSampleSymbol samp)",
+      "hash": "1fd43eccbb8aedce"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::onePointApprox_convergence_refuted": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 614,
+      "name": "onePointApprox_convergence_refuted",
+      "kind": "theorem",
+      "signature": "theorem onePointApprox_convergence_refuted (samp : \u2115 \u2192 \u2124 \u2192 \u211d) (hinj : Function.Injective (fun n => samp n 0)) (h : \u2200 (E : ProjectionValuedMeasure \u2102) (f : \u211d \u2192 \u2102), (\u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) \u2192 Measurable f \u2192 \u2200 x : \u2102, \u2203 l : \u2102, Filter.Tendsto (fun n => (onePointApprox E f samp n) x) Filter.atTop (nhds l)) : False",
+      "hash": "1faa9c3472c762a9"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::offset_sample_injective": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 650,
+      "name": "offset_sample_injective",
+      "kind": "theorem",
+      "signature": "theorem offset_sample_injective {\u03b1 : \u211d} (h\u03b1 : 0 < \u03b1) : Function.Injective (fun n : \u2115 => ((0 : \u2124) : \u211d) / (2 : \u211d) ^ n + \u03b1 / (2 : \u211d) ^ n)",
+      "hash": "62b5982bec712ad5"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::lebesgueAvgApprox": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 671,
+      "name": "lebesgueAvgApprox",
+      "kind": "def",
+      "signature": "def lebesgueAvgApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) : H \u2192L[\u2102] H := let N",
+      "hash": "73d29cb221d4ced5"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::lebesgueAvgApprox_indicator_singleton": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 684,
+      "name": "lebesgueAvgApprox_indicator_singleton",
+      "kind": "theorem",
+      "signature": "theorem lebesgueAvgApprox_indicator_singleton (E : ProjectionValuedMeasure H) (\u03b8 : \u211d) (n : \u2115) : lebesgueAvgApprox E (({\u03b8} : Set \u211d).indicator (fun _ => (1 : \u2102))) n = 0",
+      "hash": "4a42fa0d1f83def6"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::lebesgueAvgApprox_pointPVM_zero_indicator": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 711,
+      "name": "lebesgueAvgApprox_pointPVM_zero_indicator",
+      "kind": "theorem",
+      "signature": "theorem lebesgueAvgApprox_pointPVM_zero_indicator (n : \u2115) : (lebesgueAvgApprox (pointPVM 0) (({0} : Set \u211d).indicator (fun _ => (1 : \u2102))) n) 1 = 0",
+      "hash": "5e101a70b82b3147"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::lebesgueAvgApprox_pointPVM_zero_indicator_tendsto": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 722,
+      "name": "lebesgueAvgApprox_pointPVM_zero_indicator_tendsto",
+      "kind": "theorem",
+      "signature": "theorem lebesgueAvgApprox_pointPVM_zero_indicator_tendsto : Filter.Tendsto (fun n => (lebesgueAvgApprox (pointPVM 0) (({0} : Set \u211d).indicator (fun _ => (1 : \u2102))) n) 1) Filter.atTop (nhds 0)",
+      "hash": "387b772c3f421b90"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::lebesgueAvgApprox_ne_proj_singleton": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 736,
+      "name": "lebesgueAvgApprox_ne_proj_singleton",
+      "kind": "theorem",
+      "signature": "theorem lebesgueAvgApprox_ne_proj_singleton (n : \u2115) : (lebesgueAvgApprox (pointPVM 0) (({0} : Set \u211d).indicator (fun _ => (1 : \u2102))) n) 1 \u2260 ((pointPVM 0).proj ({0} : Set \u211d)).toClm 1",
+      "hash": "521dfb40bb32621c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::lebesgueAvgApprox_pointPVM_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 748,
+      "name": "lebesgueAvgApprox_pointPVM_zero",
+      "kind": "theorem",
+      "signature": "theorem lebesgueAvgApprox_pointPVM_zero (f : \u211d \u2192 \u2102) (n : \u2115) (hn : 1 \u2264 n) : (lebesgueAvgApprox (pointPVM 0) f n) 1 = (2 : \u2102) ^ n * \u222b s in Ico 0 (1 / (2 : \u211d) ^ n), f s",
+      "hash": "73480af6636eaeb3"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::blockSet": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 771,
+      "name": "blockSet",
+      "kind": "def",
+      "signature": "def blockSet : Set \u211d := \u22c3 i : \u2115, Ico (1 / (2 : \u211d) ^ (2 * i + 1)) (1 / (2 : \u211d) ^ (2 * i)) /",
+      "hash": "10a7fef8f6e4a808"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::blockCell": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 775,
+      "name": "blockCell",
+      "kind": "def",
+      "signature": "def blockCell (m i : \u2115) : Set \u211d := Ico (1 / (2 : \u211d) ^ (2 * (i + m) + 1)) (1 / (2 : \u211d) ^ (2 * (i + m))) /",
+      "hash": "387a48db02593e5d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::blockTail": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 782,
+      "name": "blockTail",
+      "kind": "def",
+      "signature": "def blockTail (m : \u2115) : Set \u211d := \u22c3 i : \u2115, blockCell m i /",
+      "hash": "2505e536063234b6"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::blockSymbol": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 787,
+      "name": "blockSymbol",
+      "kind": "def",
+      "signature": "def blockSymbol : \u211d \u2192 \u2102 := blockSet.indicator (fun _ => (1 : \u2102))",
+      "hash": "d74f026ed26297fc"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::blockSet_measurableSet": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 792,
+      "name": "blockSet_measurableSet",
+      "kind": "theorem",
+      "signature": "theorem blockSet_measurableSet : MeasurableSet blockSet := MeasurableSet.iUnion (fun _ => measurableSet_Ico) /",
+      "hash": "eecc70784e6685fa"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::blockSymbol_norm_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 796,
+      "name": "blockSymbol_norm_le",
+      "kind": "theorem",
+      "signature": "theorem blockSymbol_norm_le (t : \u211d) : \u2016blockSymbol t\u2016 \u2264 1 := by unfold blockSymbol by_cases ht : t \u2208 blockSet \u00b7 rw [Set.indicator_of_mem ht]; simp \u00b7 rw [Set.indicator_of_notMem ht]; simp /",
+      "hash": "d13d53af499e2db1"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::blockSymbol_measurable": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 803,
+      "name": "blockSymbol_measurable",
+      "kind": "theorem",
+      "signature": "theorem blockSymbol_measurable : Measurable blockSymbol := measurable_const.indicator blockSet_measurableSet /",
+      "hash": "1debad1e1bf8ca41"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::blockCell_disjoint_of_lt": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 808,
+      "name": "blockCell_disjoint_of_lt",
+      "kind": "theorem",
+      "signature": "theorem blockCell_disjoint_of_lt (m i j : \u2115) (hij : i < j) : Disjoint (blockCell m i) (blockCell m j)",
+      "hash": "a05d444045e2a1c6"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::blockCell_pairwise_disjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 817,
+      "name": "blockCell_pairwise_disjoint",
+      "kind": "theorem",
+      "signature": "theorem blockCell_pairwise_disjoint (m : \u2115) : Pairwise (Function.onFun Disjoint (blockCell m))",
+      "hash": "fb9a320dfaf390fa"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::blockCell_measurableSet": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 825,
+      "name": "blockCell_measurableSet",
+      "kind": "theorem",
+      "signature": "theorem blockCell_measurableSet (m i : \u2115) : MeasurableSet (blockCell m i) := measurableSet_Ico /",
+      "hash": "30cb42cc9a700391"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::volume_blockTail": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 831,
+      "name": "volume_blockTail",
+      "kind": "theorem",
+      "signature": "theorem volume_blockTail (m : \u2115) : volume (blockTail m) = ENNReal.ofReal (2 / 3 / (2 : \u211d) ^ (2 * m))",
+      "hash": "fef02e5ce9a84785"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::blockSet_inter_even": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 860,
+      "name": "blockSet_inter_even",
+      "kind": "theorem",
+      "signature": "theorem blockSet_inter_even (m : \u2115) : blockSet \u2229 Ico 0 (1 / (2 : \u211d) ^ (2 * m)) = blockTail m",
+      "hash": "cdd324efc8d35b88"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::blockSet_inter_odd": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 882,
+      "name": "blockSet_inter_odd",
+      "kind": "theorem",
+      "signature": "theorem blockSet_inter_odd (m : \u2115) : blockSet \u2229 Ico 0 (1 / (2 : \u211d) ^ (2 * m + 1)) = blockTail (m + 1)",
+      "hash": "4b70393b545dfffb"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::integral_blockSymbol_Ico": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 903,
+      "name": "integral_blockSymbol_Ico",
+      "kind": "theorem",
+      "signature": "theorem integral_blockSymbol_Ico (a b : \u211d) : \u222b s in Ico a b, blockSymbol s = ((volume (blockSet \u2229 Ico a b)).toReal : \u2102)",
+      "hash": "80f08a95cceb4711"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::lebesgueAvgApprox_blockSymbol_even": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 913,
+      "name": "lebesgueAvgApprox_blockSymbol_even",
+      "kind": "theorem",
+      "signature": "theorem lebesgueAvgApprox_blockSymbol_even (m : \u2115) (hm : 1 \u2264 m) : (lebesgueAvgApprox (pointPVM 0) blockSymbol (2 * m)) 1 = 2 / 3",
+      "hash": "d24598531243ed57"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::lebesgueAvgApprox_blockSymbol_odd": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 922,
+      "name": "lebesgueAvgApprox_blockSymbol_odd",
+      "kind": "theorem",
+      "signature": "theorem lebesgueAvgApprox_blockSymbol_odd (m : \u2115) : (lebesgueAvgApprox (pointPVM 0) blockSymbol (2 * m + 1)) 1 = 1 / 3",
+      "hash": "c22644760ad0408b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean::lebesgueAvgApprox_convergence_refuted": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 950,
+      "name": "lebesgueAvgApprox_convergence_refuted",
+      "kind": "theorem",
+      "signature": "theorem lebesgueAvgApprox_convergence_refuted (h : \u2200 (E : ProjectionValuedMeasure \u2102) (f : \u211d \u2192 \u2102), (\u2203 C : \u211d, \u2200 t : \u211d, \u2016f t\u2016 \u2264 C) \u2192 Measurable f \u2192 \u2200 x : \u2102, \u2203 l : \u2102, Filter.Tendsto (fun n => (lebesgueAvgApprox E f n) x) Filter.atTop (nhds l)) : False",
+      "hash": "d170e4d6d69f85d0"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicLevel": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 261,
+      "name": "dyadicLevel",
+      "kind": "def",
+      "signature": "def dyadicLevel (n : \u2115) (t : \u211d) : \u2124 := \u230at * (2 : \u211d) ^ n\u230b",
+      "hash": "bc590c309d3e6a57"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::measurable_dyadicLevel": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 272,
+      "name": "measurable_dyadicLevel",
+      "kind": "lemma",
+      "signature": "lemma measurable_dyadicLevel (n : \u2115) : Measurable (dyadicLevel n) := Int.measurable_floor.comp (measurable_id.mul_const _) /",
+      "hash": "a481b481df9974e7"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicSigma": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 279,
+      "name": "dyadicSigma",
+      "kind": "def",
+      "signature": "@[reducible] def dyadicSigma (n : \u2115) : MeasurableSpace \u211d := MeasurableSpace.comap (dyadicLevel n) \u22a4",
+      "hash": "727a41bdfc11949b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicLevel_eq_div": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 286,
+      "name": "dyadicLevel_eq_div",
+      "kind": "lemma",
+      "signature": "lemma dyadicLevel_eq_div (n : \u2115) (t : \u211d) : dyadicLevel n t = dyadicLevel (n + 1) t / 2 := by unfold dyadicLevel have : t * (2 : \u211d) ^ n = (t * (2 : \u211d) ^ (n + 1)) / ((2 : \u2115) : \u211d)",
+      "hash": "851c1d0e7d245964"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicSigma_mono": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 295,
+      "name": "dyadicSigma_mono",
+      "kind": "lemma",
+      "signature": "lemma dyadicSigma_mono : Monotone dyadicSigma := by refine monotone_nat_of_le_succ fun n => ?_ unfold dyadicSigma have hfun : dyadicLevel n = (fun z : \u2124 => z / 2) \u2218 dyadicLevel (n + 1)",
+      "hash": "e155774a6726d6f2"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicSigma_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 304,
+      "name": "dyadicSigma_le",
+      "kind": "lemma",
+      "signature": "lemma dyadicSigma_le (n : \u2115) : dyadicSigma n \u2264 (inferInstance : MeasurableSpace \u211d) := (measurable_dyadicLevel n).comap_le /",
+      "hash": "0bc8a142aa897845"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicFiltration": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 310,
+      "name": "dyadicFiltration",
+      "kind": "def",
+      "signature": "def dyadicFiltration : Filtration \u2115 (inferInstance : MeasurableSpace \u211d) := \u27e8dyadicSigma, dyadicSigma_mono, dyadicSigma_le\u27e9",
+      "hash": "e9f0136eaa60f76e"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::measurableSet_dyadicLevel_lt": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 321,
+      "name": "measurableSet_dyadicLevel_lt",
+      "kind": "lemma",
+      "signature": "lemma measurableSet_dyadicLevel_lt (n : \u2115) (c : \u2124) : MeasurableSet[dyadicSigma n] {t | dyadicLevel n t < c}",
+      "hash": "16aaf90c028e698b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::Iio_eq_iUnion_dyadicLevel_lt": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 329,
+      "name": "Iio_eq_iUnion_dyadicLevel_lt",
+      "kind": "lemma",
+      "signature": "lemma Iio_eq_iUnion_dyadicLevel_lt (a : \u211d) : Set.Iio a = \u22c3 n, {t | dyadicLevel n t < dyadicLevel n a}",
+      "hash": "a02eaecbd3cefce3"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::iSup_dyadicSigma": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 361,
+      "name": "iSup_dyadicSigma",
+      "kind": "theorem",
+      "signature": "theorem iSup_dyadicSigma : (\u2a06 n, dyadicSigma n) = (inferInstance : MeasurableSpace \u211d) := by refine le_antisymm (iSup_le dyadicSigma_le) ?_ have hb : (inferInstance : MeasurableSpace \u211d) = borel \u211d",
+      "hash": "6efdbade9781f111"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::abs_condExp_dyadic_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 377,
+      "name": "abs_condExp_dyadic_le",
+      "kind": "lemma",
+      "signature": "lemma abs_condExp_dyadic_le (\u03bc : Measure \u211d) (g : \u211d \u2192 \u211d) (C : \u211d) (hC : \u2200 t, |g t| \u2264 C) (n : \u2115) : \u2200\u1d50 t \u2202\u03bc, |\u03bc[g | dyadicFiltration n] t| \u2264 C",
+      "hash": "d9f6976d5ee5cada"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::aestronglyMeasurable_condExp_dyadic_sub_sq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 385,
+      "name": "aestronglyMeasurable_condExp_dyadic_sub_sq",
+      "kind": "lemma",
+      "signature": "lemma aestronglyMeasurable_condExp_dyadic_sub_sq (\u03bc : Measure \u211d) (g : \u211d \u2192 \u211d) (hg : Measurable g) (n : \u2115) : AEStronglyMeasurable (fun t => (\u03bc[g | dyadicFiltration n] t - g t) ^ 2) \u03bc",
+      "hash": "8dfd7e39f7cb04c0"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::integrable_condExp_dyadic_sub_sq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 393,
+      "name": "integrable_condExp_dyadic_sub_sq",
+      "kind": "lemma",
+      "signature": "lemma integrable_condExp_dyadic_sub_sq (\u03bc : Measure \u211d) [IsFiniteMeasure \u03bc] (g : \u211d \u2192 \u211d) (hg : Measurable g) (C : \u211d) (hC : \u2200 t, |g t| \u2264 C) (n : \u2115) : Integrable (fun t => (\u03bc[g | dyadicFiltration n] t - g t) ^ 2) \u03bc",
+      "hash": "b11c6e54383a8f55"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::condExp_dyadic_tendsto_ae": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 414,
+      "name": "condExp_dyadic_tendsto_ae",
+      "kind": "lemma",
+      "signature": "lemma condExp_dyadic_tendsto_ae (\u03bc : Measure \u211d) [IsFiniteMeasure \u03bc] (g : \u211d \u2192 \u211d) (hg : Measurable g) (hgi : Integrable g \u03bc) : \u2200\u1d50 t \u2202\u03bc, Tendsto (fun n => \u03bc[g | dyadicFiltration n] t) atTop (\ud835\udcdd (g t))",
+      "hash": "3e1ec1f34993a997"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::condExp_dyadic_tendsto_sq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 443,
+      "name": "condExp_dyadic_tendsto_sq",
+      "kind": "theorem",
+      "signature": "theorem condExp_dyadic_tendsto_sq (\u03bc : Measure \u211d) [IsFiniteMeasure \u03bc] (g : \u211d \u2192 \u211d) (hg : Measurable g) (C : \u211d) (hC : \u2200 t, |g t| \u2264 C) : Tendsto (fun n => \u222b t, (\u03bc[g | dyadicFiltration n] t - g t) ^ 2 \u2202\u03bc) atTop (\ud835\udcdd 0)",
+      "hash": "71290aae84d06059"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicOffsetPoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 497,
+      "name": "dyadicOffsetPoint",
+      "kind": "def",
+      "signature": "def dyadicOffsetPoint (\u03b1 : \u211d) (n : \u2115) (t : \u211d) : \u211d := ((dyadicLevel n t : \u211d) + \u03b1) / (2 : \u211d) ^ n /",
+      "hash": "0a43e09c02ef0de1"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::offsetSample": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 502,
+      "name": "offsetSample",
+      "kind": "def",
+      "signature": "def offsetSample (\u03b1 : \u211d) (g : \u211d \u2192 \u211d) (n : \u2115) (t : \u211d) : \u211d := g (dyadicOffsetPoint \u03b1 n t)",
+      "hash": "8ce7476fa986ffee"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicLevel_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 508,
+      "name": "dyadicLevel_zero",
+      "kind": "lemma",
+      "signature": "lemma dyadicLevel_zero (n : \u2115) : dyadicLevel n 0 = 0 := by simp [dyadicLevel] /",
+      "hash": "9cef98836bc44f2c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicOffsetPoint_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 512,
+      "name": "dyadicOffsetPoint_zero",
+      "kind": "lemma",
+      "signature": "lemma dyadicOffsetPoint_zero (\u03b1 : \u211d) (n : \u2115) : dyadicOffsetPoint \u03b1 n 0 = \u03b1 / (2 : \u211d) ^ n := by simp [dyadicOffsetPoint, dyadicLevel_zero] /",
+      "hash": "57224632f929eda4"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicOffsetPoint_half": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 520,
+      "name": "dyadicOffsetPoint_half",
+      "kind": "lemma",
+      "signature": "lemma dyadicOffsetPoint_half (n : \u2115) (t : \u211d) : dyadicOffsetPoint (1 / 2) n t = ((2 * dyadicLevel n t + 1 : \u2124) : \u211d) / (2 : \u211d) ^ (n + 1)",
+      "hash": "ebfbf84772116a1e"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::offsetSample_dirac_zero_not_tendsto_sq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 540,
+      "name": "offsetSample_dirac_zero_not_tendsto_sq",
+      "kind": "theorem",
+      "signature": "theorem offsetSample_dirac_zero_not_tendsto_sq (\u03b1 : \u211d) (h\u03b1 : \u03b1 \u2260 0) : \u2203 g : \u211d \u2192 \u211d, Measurable g \u2227 (\u2200 t, |g t| \u2264 1) \u2227 \u00ac Tendsto (fun n => \u222b t, (offsetSample \u03b1 g n t - g t) ^ 2 \u2202(Measure.dirac (0 : \u211d))) atTop (\ud835\udcdd 0)",
+      "hash": "e172df7d99f7c1ab"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::midpointSample_dirac_zero_not_tendsto_sq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 565,
+      "name": "midpointSample_dirac_zero_not_tendsto_sq",
+      "kind": "theorem",
+      "signature": "theorem midpointSample_dirac_zero_not_tendsto_sq : \u2203 g : \u211d \u2192 \u211d, Measurable g \u2227 (\u2200 t, |g t| \u2264 1) \u2227 \u00ac Tendsto (fun n => \u222b t, (offsetSample (1 / 2) g n t - g t) ^ 2 \u2202(Measure.dirac (0 : \u211d))) atTop (\ud835\udcdd 0)",
+      "hash": "3994972b2fb7f529"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicCellOf": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 585,
+      "name": "dyadicCellOf",
+      "kind": "def",
+      "signature": "def dyadicCellOf (n : \u2115) (j : \u2124) : Set \u211d := Set.Ico ((j : \u211d) / (2 : \u211d) ^ n) ((j + 1 : \u211d) / (2 : \u211d) ^ n) /",
+      "hash": "3795dc4c22982679"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicCell": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 589,
+      "name": "dyadicCell",
+      "kind": "def",
+      "signature": "def dyadicCell (n : \u2115) (t : \u211d) : Set \u211d := dyadicCellOf n (dyadicLevel n t)",
+      "hash": "1c0d377265286939"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::mem_dyadicCellOf_iff": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 597,
+      "name": "mem_dyadicCellOf_iff",
+      "kind": "lemma",
+      "signature": "lemma mem_dyadicCellOf_iff (n : \u2115) (j : \u2124) (t : \u211d) : t \u2208 dyadicCellOf n j \u2194 dyadicLevel n t = j",
+      "hash": "94ad2ea658c79b10"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::mem_dyadicCell_iff": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 604,
+      "name": "mem_dyadicCell_iff",
+      "kind": "lemma",
+      "signature": "lemma mem_dyadicCell_iff (n : \u2115) (s t : \u211d) : t \u2208 dyadicCell n s \u2194 dyadicLevel n t = dyadicLevel n s",
+      "hash": "e5889275ada1cf20"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicCell_eq_of_level_eq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 609,
+      "name": "dyadicCell_eq_of_level_eq",
+      "kind": "lemma",
+      "signature": "lemma dyadicCell_eq_of_level_eq {n : \u2115} {s t : \u211d} (h : dyadicLevel n s = dyadicLevel n t) : dyadicCell n s = dyadicCell n t",
+      "hash": "588fa842db663e53"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::measurableSet_dyadicCellOf": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 614,
+      "name": "measurableSet_dyadicCellOf",
+      "kind": "lemma",
+      "signature": "lemma measurableSet_dyadicCellOf (n : \u2115) (j : \u2124) : MeasurableSet (dyadicCellOf n j) := measurableSet_Ico /",
+      "hash": "e975633a59930da7"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::measurableSet_dyadicCell": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 618,
+      "name": "measurableSet_dyadicCell",
+      "kind": "lemma",
+      "signature": "lemma measurableSet_dyadicCell (n : \u2115) (t : \u211d) : MeasurableSet (dyadicCell n t) := measurableSet_Ico /",
+      "hash": "0436c8a3d1bab1cd"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::preimage_singleton_eq_dyadicCellOf": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 622,
+      "name": "preimage_singleton_eq_dyadicCellOf",
+      "kind": "lemma",
+      "signature": "lemma preimage_singleton_eq_dyadicCellOf (n : \u2115) (j : \u2124) : dyadicLevel n \u207b\u00b9' {j} = dyadicCellOf n j",
+      "hash": "1e7a54c795ee59e4"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicCellOf_pairwise_disjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 627,
+      "name": "dyadicCellOf_pairwise_disjoint",
+      "kind": "lemma",
+      "signature": "lemma dyadicCellOf_pairwise_disjoint (n : \u2115) : Pairwise (Function.onFun Disjoint (dyadicCellOf n))",
+      "hash": "863cd9c907377dd8"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::cellAvgOf": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 638,
+      "name": "cellAvgOf",
+      "kind": "def",
+      "signature": "def cellAvgOf (\u03bc : Measure \u211d) (g : \u211d \u2192 \u211d) (n : \u2115) (j : \u2124) : \u211d := if \u03bc (dyadicCellOf n j) = 0 then 0 else (\u222b s in dyadicCellOf n j, g s \u2202\u03bc) / (\u03bc (dyadicCellOf n j)).toReal /",
+      "hash": "345fc44c8b52ce11"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::cellAvg": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 646,
+      "name": "cellAvg",
+      "kind": "def",
+      "signature": "def cellAvg (\u03bc : Measure \u211d) (g : \u211d \u2192 \u211d) (n : \u2115) (t : \u211d) : \u211d := cellAvgOf \u03bc g n (dyadicLevel n t)",
+      "hash": "a27038a90aa28a73"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::cellAvg_const_on_cell": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 656,
+      "name": "cellAvg_const_on_cell",
+      "kind": "lemma",
+      "signature": "lemma cellAvg_const_on_cell (\u03bc : Measure \u211d) (g : \u211d \u2192 \u211d) (n : \u2115) (j : \u2124) {t : \u211d} (ht : t \u2208 dyadicCellOf n j) : cellAvg \u03bc g n t = cellAvgOf \u03bc g n j",
+      "hash": "632b5d14dd8d763d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::abs_cellAvgOf_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 661,
+      "name": "abs_cellAvgOf_le",
+      "kind": "lemma",
+      "signature": "lemma abs_cellAvgOf_le (\u03bc : Measure \u211d) [IsFiniteMeasure \u03bc] (g : \u211d \u2192 \u211d) (C : \u211d) (hC : \u2200 t, |g t| \u2264 C) (n : \u2115) (j : \u2124) : |cellAvgOf \u03bc g n j| \u2264 C",
+      "hash": "bab2c3c4e86edde4"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::abs_cellAvg_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 674,
+      "name": "abs_cellAvg_le",
+      "kind": "lemma",
+      "signature": "lemma abs_cellAvg_le (\u03bc : Measure \u211d) [IsFiniteMeasure \u03bc] (g : \u211d \u2192 \u211d) (C : \u211d) (hC : \u2200 t, |g t| \u2264 C) (n : \u2115) (t : \u211d) : |cellAvg \u03bc g n t| \u2264 C",
+      "hash": "98744f242da18ab1"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::measurable_cellAvg": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 681,
+      "name": "measurable_cellAvg",
+      "kind": "lemma",
+      "signature": "lemma measurable_cellAvg (\u03bc : Measure \u211d) (g : \u211d \u2192 \u211d) (n : \u2115) : Measurable[dyadicSigma n] (cellAvg \u03bc g n)",
+      "hash": "52a6ed9be64c697b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::aestronglyMeasurable_cellAvg": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 686,
+      "name": "aestronglyMeasurable_cellAvg",
+      "kind": "lemma",
+      "signature": "lemma aestronglyMeasurable_cellAvg (\u03bc : Measure \u211d) (g : \u211d \u2192 \u211d) (n : \u2115) : AEStronglyMeasurable[dyadicSigma n] (cellAvg \u03bc g n) \u03bc",
+      "hash": "debfe23879e120b8"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::integrable_cellAvg": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 691,
+      "name": "integrable_cellAvg",
+      "kind": "lemma",
+      "signature": "lemma integrable_cellAvg (\u03bc : Measure \u211d) [IsFiniteMeasure \u03bc] (g : \u211d \u2192 \u211d) (C : \u211d) (hC : \u2200 t, |g t| \u2264 C) (n : \u2115) : Integrable (cellAvg \u03bc g n) \u03bc",
+      "hash": "b43b7d3e4d5adaa3"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::setIntegral_cellAvg_dyadicCellOf": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 700,
+      "name": "setIntegral_cellAvg_dyadicCellOf",
+      "kind": "lemma",
+      "signature": "lemma setIntegral_cellAvg_dyadicCellOf (\u03bc : Measure \u211d) [IsFiniteMeasure \u03bc] (g : \u211d \u2192 \u211d) (n : \u2115) (j : \u2124) : \u222b t in dyadicCellOf n j, cellAvg \u03bc g n t \u2202\u03bc = \u222b t in dyadicCellOf n j, g t \u2202\u03bc",
+      "hash": "a518630efadb8403"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::setIntegral_cellAvg_eq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 717,
+      "name": "setIntegral_cellAvg_eq",
+      "kind": "lemma",
+      "signature": "lemma setIntegral_cellAvg_eq (\u03bc : Measure \u211d) [IsFiniteMeasure \u03bc] (g : \u211d \u2192 \u211d) (hg : Measurable g) (C : \u211d) (hC : \u2200 t, |g t| \u2264 C) (n : \u2115) (s : Set \u211d) (hs : MeasurableSet[dyadicSigma n] s) : \u222b t in s, cellAvg \u03bc g n t \u2202\u03bc = \u222b t in s, g t \u2202\u03bc",
+      "hash": "af4c1188ac0d233c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::cellAvg_ae_eq_condExp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 753,
+      "name": "cellAvg_ae_eq_condExp",
+      "kind": "theorem",
+      "signature": "theorem cellAvg_ae_eq_condExp (\u03bc : Measure \u211d) [IsFiniteMeasure \u03bc] (g : \u211d \u2192 \u211d) (hg : Measurable g) (C : \u211d) (hC : \u2200 t, |g t| \u2264 C) (n : \u2115) : cellAvg \u03bc g n =\u1d50[\u03bc] \u03bc[g | dyadicFiltration n]",
+      "hash": "3f5e00b19a7695cc"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicCondExpC": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 773,
+      "name": "dyadicCondExpC",
+      "kind": "def",
+      "signature": "def dyadicCondExpC (\u03bc : Measure \u211d) (g : \u211d \u2192 \u2102) (n : \u2115) (t : \u211d) : \u2102 := ((\u03bc[fun s => (g s).re | dyadicFiltration n]) t : \u2102) + Complex.I * ((\u03bc[fun s => (g s).im | dyadicFiltration n]) t : \u2102) /",
+      "hash": "74129839e45a5951"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::cellAvgC": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 779,
+      "name": "cellAvgC",
+      "kind": "def",
+      "signature": "def cellAvgC (\u03bc : Measure \u211d) (g : \u211d \u2192 \u2102) (n : \u2115) (t : \u211d) : \u2102 := (cellAvg \u03bc (fun s => (g s).re) n t : \u2102) + Complex.I * (cellAvg \u03bc (fun s => (g s).im) n t : \u2102)",
+      "hash": "0d6f65891757a647"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::norm_sq_re_add_I_im_sub": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 786,
+      "name": "norm_sq_re_add_I_im_sub",
+      "kind": "lemma",
+      "signature": "lemma norm_sq_re_add_I_im_sub (a b : \u211d) (z : \u2102) : \u2016(a : \u2102) + Complex.I * (b : \u2102) - z\u2016 ^ 2 = (a - z.re) ^ 2 + (b - z.im) ^ 2",
+      "hash": "dec3a5daf64cad18"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::dyadicCondExpC_tendsto_sq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 796,
+      "name": "dyadicCondExpC_tendsto_sq",
+      "kind": "theorem",
+      "signature": "theorem dyadicCondExpC_tendsto_sq (\u03bc : Measure \u211d) [IsFiniteMeasure \u03bc] (g : \u211d \u2192 \u2102) (hg : Measurable g) (C : \u211d) (hC : \u2200 t, \u2016g t\u2016 \u2264 C) : Tendsto (fun n => \u222b t, \u2016dyadicCondExpC \u03bc g n t - g t\u2016 ^ 2 \u2202\u03bc) atTop (\ud835\udcdd 0)",
+      "hash": "5ef88829045e1513"
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean::cellAvgC_tendsto_sq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "line": 822,
+      "name": "cellAvgC_tendsto_sq",
+      "kind": "theorem",
+      "signature": "theorem cellAvgC_tendsto_sq (\u03bc : Measure \u211d) [IsFiniteMeasure \u03bc] (g : \u211d \u2192 \u2102) (hg : Measurable g) (C : \u211d) (hC : \u2200 t, \u2016g t\u2016 \u2264 C) : Tendsto (fun n => \u222b t, \u2016cellAvgC \u03bc g n t - g t\u2016 ^ 2 \u2202\u03bc) atTop (\ud835\udcdd 0)",
+      "hash": "f3362401ceedacb4"
+    },
     "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean::hille_yosida_forward": {
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
       "line": 136,
@@ -13424,6 +14184,310 @@
       "kind": "theorem",
       "signature": "theorem momentumOperator_spectrum_eq_positionOperator_spectrum : momentumOperator.spectrum = positionOperator.spectrum",
       "hash": "2a0fb6bfe03d078f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::integral_scalarPVMMeasure_simpleFunc": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 167,
+      "name": "integral_scalarPVMMeasure_simpleFunc",
+      "kind": "theorem",
+      "signature": "theorem integral_scalarPVMMeasure_simpleFunc (E : ProjectionValuedMeasure H) (v : H) (s : SimpleFunc \u211d \u2102) : \u222b t, s t \u2202(scalarPVMMeasure E v) = \u2211 c \u2208 s.range, ((scalarPVMMeasure E v (s \u207b\u00b9' {c})).toReal : \u2102) * c",
+      "hash": "963248686bd43932"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagIntegral_simpleFunc": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 183,
+      "name": "offDiagIntegral_simpleFunc",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegral_simpleFunc (E : ProjectionValuedMeasure H) (s : SimpleFunc \u211d \u2102) (x y : H) : offDiagIntegral E s x y = \u2211 c \u2208 s.range, c * @inner \u2102 H _ x ((E.proj (s \u207b\u00b9' {c})).toClm y)",
+      "hash": "3b36f5e4982ba457"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagIntegral_simpleFunc_add_right": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 202,
+      "name": "offDiagIntegral_simpleFunc_add_right",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegral_simpleFunc_add_right (E : ProjectionValuedMeasure H) (s : SimpleFunc \u211d \u2102) (x y\u2081 y\u2082 : H) : offDiagIntegral E s x (y\u2081 + y\u2082) = offDiagIntegral E s x y\u2081 + offDiagIntegral E s x y\u2082",
+      "hash": "09337882afbe7c6c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagIntegral_simpleFunc_smul_right": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 210,
+      "name": "offDiagIntegral_simpleFunc_smul_right",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegral_simpleFunc_smul_right (E : ProjectionValuedMeasure H) (c : \u2102) (s : SimpleFunc \u211d \u2102) (x y : H) : offDiagIntegral E s x (c \u2022 y) = c \u2022 offDiagIntegral E s x y",
+      "hash": "c0187c22598f4cc3"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagIntegral_simpleFunc_add_left": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 219,
+      "name": "offDiagIntegral_simpleFunc_add_left",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegral_simpleFunc_add_left (E : ProjectionValuedMeasure H) (s : SimpleFunc \u211d \u2102) (x\u2081 x\u2082 y : H) : offDiagIntegral E s (x\u2081 + x\u2082) y = offDiagIntegral E s x\u2081 y + offDiagIntegral E s x\u2082 y",
+      "hash": "e80e1eab0e709c00"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagIntegral_simpleFunc_smul_left": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 226,
+      "name": "offDiagIntegral_simpleFunc_smul_left",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegral_simpleFunc_smul_left (E : ProjectionValuedMeasure H) (c : \u2102) (s : SimpleFunc \u211d \u2102) (x y : H) : offDiagIntegral E s (c \u2022 x) y = (starRingEnd \u2102) c \u2022 offDiagIntegral E s x y",
+      "hash": "619c4f002079bd38"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::sum_norm_sq_proj_fiber_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 240,
+      "name": "sum_norm_sq_proj_fiber_le",
+      "kind": "theorem",
+      "signature": "theorem sum_norm_sq_proj_fiber_le (E : ProjectionValuedMeasure H) (s : SimpleFunc \u211d \u2102) (x : H) : \u2211 c \u2208 s.range, \u2016(E.proj (s \u207b\u00b9' {c})).toClm x\u2016 ^ 2 \u2264 \u2016x\u2016 ^ 2",
+      "hash": "9028a9a4ba167cf6"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::norm_offDiagIntegral_simpleFunc_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 271,
+      "name": "norm_offDiagIntegral_simpleFunc_le",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagIntegral_simpleFunc_le (E : ProjectionValuedMeasure H) (s : SimpleFunc \u211d \u2102) {C : \u211d} (hs : \u2200 t, \u2016s t\u2016 \u2264 C) (x y : H) : \u2016offDiagIntegral E s x y\u2016 \u2264 C * \u2016x\u2016 * \u2016y\u2016",
+      "hash": "a9984df2d80a99d6"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::tendsto_integral_approxBounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 317,
+      "name": "tendsto_integral_approxBounded",
+      "kind": "theorem",
+      "signature": "theorem tendsto_integral_approxBounded (E : ProjectionValuedMeasure H) (v : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : Tendsto (fun n => \u222b t, (hf_meas.stronglyMeasurable.approxBounded C n) t \u2202(scalarPVMMeasure E v)) atTop (nhds (\u222b t, f t \u2202(scalarPVMMeasure E v)))",
+      "hash": "ffdddf417f19a26f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::tendsto_offDiagIntegral_approxBounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 333,
+      "name": "tendsto_offDiagIntegral_approxBounded",
+      "kind": "theorem",
+      "signature": "theorem tendsto_offDiagIntegral_approxBounded (E : ProjectionValuedMeasure H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x y : H) : Tendsto (fun n => offDiagIntegral E (hf_meas.stronglyMeasurable.approxBounded C n) x y) atTop (nhds (offDiagIntegral E f x y))",
+      "hash": "98eff5bd093d2dd4"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagIntegral_add_right": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 352,
+      "name": "offDiagIntegral_add_right",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegral_add_right (E : ProjectionValuedMeasure H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x y\u2081 y\u2082 : H) : offDiagIntegral E f x (y\u2081 + y\u2082) = offDiagIntegral E f x y\u2081 + offDiagIntegral E f x y\u2082",
+      "hash": "899986e3461e878d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagIntegral_smul_right": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 363,
+      "name": "offDiagIntegral_smul_right",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegral_smul_right (E : ProjectionValuedMeasure H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (c : \u2102) (x y : H) : offDiagIntegral E f x (c \u2022 y) = c \u2022 offDiagIntegral E f x y",
+      "hash": "b3d4e2be7a0b709c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagIntegral_add_left": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 374,
+      "name": "offDiagIntegral_add_left",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegral_add_left (E : ProjectionValuedMeasure H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x\u2081 x\u2082 y : H) : offDiagIntegral E f (x\u2081 + x\u2082) y = offDiagIntegral E f x\u2081 y + offDiagIntegral E f x\u2082 y",
+      "hash": "e59f9082fcdd6ee5"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagIntegral_smul_left": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 387,
+      "name": "offDiagIntegral_smul_left",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegral_smul_left (E : ProjectionValuedMeasure H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (c : \u2102) (x y : H) : offDiagIntegral E f (c \u2022 x) y = (starRingEnd \u2102) c \u2022 offDiagIntegral E f x y",
+      "hash": "86d0ba6ee69fd854"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::scalarPVMMeasure_unit_smul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 400,
+      "name": "scalarPVMMeasure_unit_smul",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasure_unit_smul (E : ProjectionValuedMeasure H) {c : \u2102} (hc : \u2016c\u2016 = 1) (x : H) : scalarPVMMeasure E (c \u2022 x) = scalarPVMMeasure E x",
+      "hash": "72c8f9fb1b604f40"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagIntegral_conj_symm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 415,
+      "name": "offDiagIntegral_conj_symm",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegral_conj_symm (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegral E f y x = (starRingEnd \u2102) (offDiagIntegral E (fun t => (starRingEnd \u2102) (f t)) x y)",
+      "hash": "8801251a420879ff"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::norm_offDiagIntegral_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 447,
+      "name": "norm_offDiagIntegral_le",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagIntegral_le (E : ProjectionValuedMeasure H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x y : H) : \u2016offDiagIntegral E f x y\u2016 \u2264 C * \u2016x\u2016 * \u2016y\u2016",
+      "hash": "4e93d2c8b28cdea9"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::norm_offDiagIntegral_le_quadratic": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 464,
+      "name": "norm_offDiagIntegral_le_quadratic",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagIntegral_le_quadratic (E : ProjectionValuedMeasure H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x y : H) : \u2016offDiagIntegral E f x y\u2016 \u2264 C * (\u2016x\u2016 ^ 2 + \u2016y\u2016 ^ 2)",
+      "hash": "3deffa0367b936ee"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::bdd_conj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 502,
+      "name": "bdd_conj",
+      "kind": "theorem",
+      "signature": "theorem bdd_conj {f : \u211d \u2192 \u2102} (hf : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) : \u2203 C, \u2200 t, \u2016(starRingEnd \u2102) (f t)\u2016 \u2264 C",
+      "hash": "bc27e927f1d4a27d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::measurable_conj_comp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 507,
+      "name": "measurable_conj_comp",
+      "kind": "theorem",
+      "signature": "theorem measurable_conj_comp {f : \u211d \u2192 \u2102} (hf : Measurable f) : Measurable fun t => (starRingEnd \u2102) (f t)",
+      "hash": "6074685608509af7"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::indicator_one_bdd": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 512,
+      "name": "indicator_one_bdd",
+      "kind": "theorem",
+      "signature": "theorem indicator_one_bdd (S : Set \u211d) : \u2203 C, \u2200 t, \u2016S.indicator (fun _ => (1 : \u2102)) t\u2016 \u2264 C",
+      "hash": "85770a665886e04c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::indicator_one_measurable": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 520,
+      "name": "indicator_one_measurable",
+      "kind": "theorem",
+      "signature": "theorem indicator_one_measurable {S : Set \u211d} (hS : MeasurableSet S) : Measurable (S.indicator fun _ => (1 : \u2102))",
+      "hash": "a51773de748990d8"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::bdd_const_one": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 525,
+      "name": "bdd_const_one",
+      "kind": "theorem",
+      "signature": "theorem bdd_const_one : \u2203 C, \u2200 t : \u211d, \u2016(fun _ : \u211d => (1 : \u2102)) t\u2016 \u2264 C := \u27e81, fun _ => le_of_eq norm_one\u27e9 /",
+      "hash": "23ad8f491ef022a0"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagSesq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 533,
+      "name": "offDiagSesq",
+      "kind": "def",
+      "signature": "def offDiagSesq (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) : H \u2192\u2097\u22c6[\u2102] H \u2192\u2097[\u2102] \u2102",
+      "hash": "affbee7b21c2a574"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagForm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 546,
+      "name": "offDiagForm",
+      "kind": "def",
+      "signature": "def offDiagForm (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) : H \u2192L\u22c6[\u2102] H \u2192L[\u2102] \u2102",
+      "hash": "fc7cba814b481b16"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagForm_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 553,
+      "name": "offDiagForm_apply",
+      "kind": "theorem",
+      "signature": "@[simp] theorem offDiagForm_apply (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (x y : H) : offDiagForm E f hf_bdd hf_meas x y = offDiagIntegral E f x y",
+      "hash": "b7ff6b3d4309c272"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::norm_offDiagForm_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 559,
+      "name": "norm_offDiagForm_le",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagForm_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) {C : \u211d} (hC : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagForm E f hf_bdd hf_meas\u2016 \u2264 C",
+      "hash": "1ea735f982e0479a"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagOp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 579,
+      "name": "offDiagOp",
+      "kind": "def",
+      "signature": "def offDiagOp (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) : H \u2192L[\u2102] H",
+      "hash": "12d2ea9c7b2f4f49"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagOp_inner_left": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 586,
+      "name": "offDiagOp_inner_left",
+      "kind": "theorem",
+      "signature": "theorem offDiagOp_inner_left (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (x y : H) : @inner \u2102 H _ (offDiagOp E f hf_bdd hf_meas x) y = offDiagIntegral E (fun t => (starRingEnd \u2102) (f t)) x y",
+      "hash": "04efe512b740f0d5"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagOp_inner": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 596,
+      "name": "offDiagOp_inner",
+      "kind": "theorem",
+      "signature": "theorem offDiagOp_inner (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (x y : H) : @inner \u2102 H _ x (offDiagOp E f hf_bdd hf_meas y) = offDiagIntegral E f x y",
+      "hash": "6a7d77a4a19171b3"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::eq_offDiagOp_of_inner": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 606,
+      "name": "eq_offDiagOp_of_inner",
+      "kind": "theorem",
+      "signature": "theorem eq_offDiagOp_of_inner (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (T : H \u2192L[\u2102] H) (hT : \u2200 x y, @inner \u2102 H _ x (T y) = offDiagIntegral E f x y) : T = offDiagOp E f hf_bdd hf_meas",
+      "hash": "568356d51acf0f4b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::norm_offDiagOp_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 617,
+      "name": "norm_offDiagOp_le",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagOp_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) {C : \u211d} (hC : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagOp E f hf_bdd hf_meas\u2016 \u2264 C",
+      "hash": "3502056adb0268d1"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagOp_indicator": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 640,
+      "name": "offDiagOp_indicator",
+      "kind": "theorem",
+      "signature": "theorem offDiagOp_indicator (E : ProjectionValuedMeasure H) {S : Set \u211d} (hS : MeasurableSet S) (hb : \u2203 C, \u2200 t, \u2016S.indicator (fun _ => (1 : \u2102)) t\u2016 \u2264 C) (hm : Measurable (S.indicator fun _ => (1 : \u2102))) : offDiagOp E (S.indicator fun _ => (1 : \u2102)) hb hm = (E.proj S).toClm",
+      "hash": "353e24b7c2c1966c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagOp_one": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 651,
+      "name": "offDiagOp_one",
+      "kind": "theorem",
+      "signature": "theorem offDiagOp_one (E : ProjectionValuedMeasure H) (hb : \u2203 C, \u2200 t : \u211d, \u2016(fun _ : \u211d => (1 : \u2102)) t\u2016 \u2264 C) (hm : Measurable fun _ : \u211d => (1 : \u2102)) : offDiagOp E (fun _ => (1 : \u2102)) hb hm = 1",
+      "hash": "230575c6361af7a2"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagOp_add": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 664,
+      "name": "offDiagOp_add",
+      "kind": "theorem",
+      "signature": "theorem offDiagOp_add (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (hg_bdd : \u2203 C, \u2200 t, \u2016g t\u2016 \u2264 C) (hg_meas : Measurable g) (hfg_bdd : \u2203 C, \u2200 t, \u2016f t + g t\u2016 \u2264 C) (hfg_meas : Measurable fun t => f t + g t) : offDiagOp E (fun t => f t + g t) hfg_bdd hfg_meas = offDiagOp E f hf_bdd hf_meas + offDiagOp E g hg_bdd hg_meas",
+      "hash": "7a0077590b1d0be6"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagOp_smul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 679,
+      "name": "offDiagOp_smul",
+      "kind": "theorem",
+      "signature": "theorem offDiagOp_smul (E : ProjectionValuedMeasure H) (c : \u2102) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (hcf_bdd : \u2203 C, \u2200 t, \u2016c \u2022 f t\u2016 \u2264 C) (hcf_meas : Measurable fun t => c \u2022 f t) : offDiagOp E (fun t => c \u2022 f t) hcf_bdd hcf_meas = c \u2022 offDiagOp E f hf_bdd hf_meas",
+      "hash": "7f1dded9225d2223"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagOp_adjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 691,
+      "name": "offDiagOp_adjoint",
+      "kind": "theorem",
+      "signature": "theorem offDiagOp_adjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) : ContinuousLinearMap.adjoint (offDiagOp E f hf_bdd hf_meas) = offDiagOp E (fun t => (starRingEnd \u2102) (f t)) (bdd_conj hf_bdd) (measurable_conj_comp hf_meas)",
+      "hash": "839add789c60284a"
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean::offDiagOp_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "line": 705,
+      "name": "offDiagOp_isSelfAdjoint",
+      "kind": "theorem",
+      "signature": "theorem offDiagOp_isSelfAdjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (hf_real : \u2200 t, (starRingEnd \u2102) (f t) = f t) : IsSelfAdjoint (offDiagOp E f hf_bdd hf_meas)",
+      "hash": "a866f8e253b269d6"
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean::pvmIntegralMap": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
@@ -28243,7 +29307,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::BFFuelBoundedAgree": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 222,
+      "line": 250,
       "name": "BFFuelBoundedAgree",
       "kind": "def",
       "signature": "def BFFuelBoundedAgree (S : Finset (List UInt8)) (fuel : \u2115) (p p' : List BFInstruction) : Prop := \u2200 inp \u2208 S, bfRunOnInput p inp fuel = bfRunOnInput p' inp fuel /",
@@ -28251,7 +29315,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::instDecidableBFFuelBoundedAgree": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 228,
+      "line": 256,
       "name": "instDecidableBFFuelBoundedAgree",
       "kind": "instance",
       "signature": "instance instDecidableBFFuelBoundedAgree (S : Finset (List UInt8)) (fuel : \u2115) (p p' : List BFInstruction) : Decidable (BFFuelBoundedAgree S fuel p p')",
@@ -28259,7 +29323,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedAgree_refl": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 233,
+      "line": 261,
       "name": "bfFuelBoundedAgree_refl",
       "kind": "theorem",
       "signature": "theorem bfFuelBoundedAgree_refl (S : Finset (List UInt8)) (fuel : \u2115) (p : List BFInstruction) : BFFuelBoundedAgree S fuel p p",
@@ -28267,7 +29331,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedAgree_symm": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 238,
+      "line": 266,
       "name": "bfFuelBoundedAgree_symm",
       "kind": "theorem",
       "signature": "theorem bfFuelBoundedAgree_symm {S : Finset (List UInt8)} {fuel : \u2115} {p p' : List BFInstruction} (h : BFFuelBoundedAgree S fuel p p') : BFFuelBoundedAgree S fuel p' p",
@@ -28275,7 +29339,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedAgree_trans": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 243,
+      "line": 271,
       "name": "bfFuelBoundedAgree_trans",
       "kind": "theorem",
       "signature": "theorem bfFuelBoundedAgree_trans {S : Finset (List UInt8)} {fuel : \u2115} {p p' p'' : List BFInstruction} (h : BFFuelBoundedAgree S fuel p p') (h' : BFFuelBoundedAgree S fuel p' p'') : BFFuelBoundedAgree S fuel p p''",
@@ -28283,7 +29347,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedAgree_mono": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 251,
+      "line": 279,
       "name": "bfFuelBoundedAgree_mono",
       "kind": "theorem",
       "signature": "theorem bfFuelBoundedAgree_mono {S S' : Finset (List UInt8)} (hS : S \u2286 S') {fuel : \u2115} {p p' : List BFInstruction} (h : BFFuelBoundedAgree S' fuel p p') : BFFuelBoundedAgree S fuel p p'",
@@ -28291,7 +29355,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRun_zero_of_ne_nil": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 259,
+      "line": 287,
       "name": "bfRun_zero_of_ne_nil",
       "kind": "theorem",
       "signature": "theorem bfRun_zero_of_ne_nil (p : List BFInstruction) (hp : p \u2260 []) (s : BFState) : bfRun p s 0 = none",
@@ -28299,7 +29363,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRunOnInput_zero_of_ne_nil": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 264,
+      "line": 292,
       "name": "bfRunOnInput_zero_of_ne_nil",
       "kind": "theorem",
       "signature": "theorem bfRunOnInput_zero_of_ne_nil (p : List BFInstruction) (hp : p \u2260 []) (inp : List UInt8) : bfRunOnInput p inp 0 = none",
@@ -28307,7 +29371,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedAgree_zero_of_ne_nil": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 279,
+      "line": 307,
       "name": "bfFuelBoundedAgree_zero_of_ne_nil",
       "kind": "theorem",
       "signature": "theorem bfFuelBoundedAgree_zero_of_ne_nil (S : Finset (List UInt8)) {p p' : List BFInstruction} (hp : p \u2260 []) (hp' : p' \u2260 []) : BFFuelBoundedAgree S 0 p p'",
@@ -28315,7 +29379,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRunOnInput_nil_zero": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 287,
+      "line": 315,
       "name": "bfRunOnInput_nil_zero",
       "kind": "theorem",
       "signature": "theorem bfRunOnInput_nil_zero (inp : List UInt8) : bfRunOnInput [] inp 0 = some [] := by simp [bfRunOnInput, bfRun, BFState.initial] /-! ## A halted run is stable under more fuel -/ /",
@@ -28323,7 +29387,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRun_nil": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 293,
+      "line": 321,
       "name": "bfRun_nil",
       "kind": "theorem",
       "signature": "theorem bfRun_nil (s : BFState) : \u2200 n : \u2115, bfRun [] s n = some s | 0 => by simp [bfRun] | _ + 1 => by simp [bfRun, bfExecOne] /",
@@ -28331,7 +29395,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRun_add_of_eq_some": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 303,
+      "line": 331,
       "name": "bfRun_add_of_eq_some",
       "kind": "theorem",
       "signature": "theorem bfRun_add_of_eq_some : \u2200 (k : \u2115) (p : List BFInstruction) (s t : BFState), bfRun p s k = some t \u2192 \u2200 n : \u2115, bfRun p s (k + n) = some t | 0, p, s, t, h, n => by simp only [bfRun] at h split at h \u00b7 rename_i hp have hp' : p = []",
@@ -28339,7 +29403,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRun_of_eq_some_of_le": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 326,
+      "line": 354,
       "name": "bfRun_of_eq_some_of_le",
       "kind": "theorem",
       "signature": "theorem bfRun_of_eq_some_of_le {p : List BFInstruction} {s t : BFState} {k : \u2115} (h : bfRun p s k = some t) {k' : \u2115} (hk : k \u2264 k') : bfRun p s k' = some t",
@@ -28347,7 +29411,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRunOnInput_of_eq_some_of_le": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 333,
+      "line": 361,
       "name": "bfRunOnInput_of_eq_some_of_le",
       "kind": "theorem",
       "signature": "theorem bfRunOnInput_of_eq_some_of_le {p : List BFInstruction} {inp out : List UInt8} {k : \u2115} (h : bfRunOnInput p inp k = some out) {k' : \u2115} (hk : k \u2264 k') : bfRunOnInput p inp k' = some out",
@@ -28355,7 +29419,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedAgree_of_le": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 346,
+      "line": 374,
       "name": "bfFuelBoundedAgree_of_le",
       "kind": "theorem",
       "signature": "theorem bfFuelBoundedAgree_of_le {S : Finset (List UInt8)} {fuel : \u2115} {p p' : List BFInstruction} (h : BFFuelBoundedAgree S fuel p p') (hhalt : \u2200 inp \u2208 S, (bfRunOnInput p inp fuel).isSome) {fuel' : \u2115} (hk : fuel \u2264 fuel') : BFFuelBoundedAgree S fuel' p p'",
@@ -28363,7 +29427,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::BFFuelBoundedMeets": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 364,
+      "line": 392,
       "name": "BFFuelBoundedMeets",
       "kind": "def",
       "signature": "def BFFuelBoundedMeets {\u03b1 : Type} (S : Finset \u03b1) (enc : \u03b1 \u2192 List UInt8) (fuel : \u2115) (p : List BFInstruction) (oracle : \u03b1 \u2192 Option (List UInt8)) : Prop",
@@ -28371,7 +29435,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::instDecidableBFFuelBoundedMeets": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 370,
+      "line": 398,
       "name": "instDecidableBFFuelBoundedMeets",
       "kind": "instance",
       "signature": "instance instDecidableBFFuelBoundedMeets {\u03b1 : Type} (S : Finset \u03b1) (enc : \u03b1 \u2192 List UInt8) (fuel : \u2115) (p : List BFInstruction) (oracle : \u03b1 \u2192 Option (List UInt8)) : Decidable (BFFuelBoundedMeets S enc fuel p oracle)",
@@ -28379,7 +29443,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedAgree_of_meets": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 377,
+      "line": 405,
       "name": "bfFuelBoundedAgree_of_meets",
       "kind": "theorem",
       "signature": "theorem bfFuelBoundedAgree_of_meets {\u03b1 : Type} {S : Finset \u03b1} {enc : \u03b1 \u2192 List UInt8} {fuel : \u2115} {p p' : List BFInstruction} {oracle : \u03b1 \u2192 Option (List UInt8)} (h : BFFuelBoundedMeets S enc fuel p oracle) (h' : BFFuelBoundedMeets S enc fuel p' oracle) : BFFuelBoundedAgree (S.image enc) fuel p p'",
@@ -28387,7 +29451,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfFuelBoundedMeets_of_le": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 387,
+      "line": 415,
       "name": "bfFuelBoundedMeets_of_le",
       "kind": "theorem",
       "signature": "theorem bfFuelBoundedMeets_of_le {\u03b1 : Type} {S : Finset \u03b1} {enc : \u03b1 \u2192 List UInt8} {fuel : \u2115} {p : List BFInstruction} {oracle : \u03b1 \u2192 Option (List UInt8)} (h : BFFuelBoundedMeets S enc fuel p oracle) (hsome : \u2200 a \u2208 S, (oracle a).isSome) {fuel' : \u2115} (hk : fuel \u2264 fuel') : BFFuelBoundedMeets S enc fuel' p oracle",
@@ -28395,7 +29459,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::gapOracle": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 402,
+      "line": 430,
       "name": "gapOracle",
       "kind": "def",
       "signature": "def gapOracle (spec : FiniteSpectrum) : Option (List UInt8) := some [if hasGap spec then 1 else 0] /",
@@ -28403,7 +29467,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::gapOracle_isSome": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 406,
+      "line": 434,
       "name": "gapOracle_isSome",
       "kind": "theorem",
       "signature": "theorem gapOracle_isSome (spec : FiniteSpectrum) : (gapOracle spec).isSome := rfl /",
@@ -28411,15 +29475,23 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::gapDetector_meets_gapOracle": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 414,
+      "line": 442,
       "name": "gapDetector_meets_gapOracle",
       "kind": "theorem",
       "signature": "theorem gapDetector_meets_gapOracle (T : Finset FiniteSpectrum) (fuel : \u2115) (hfuel : \u2200 spec \u2208 T, (encodeUnary spec).length * 25 + 1200 \u2264 fuel) : BFFuelBoundedMeets T encodeUnary fuel gapDetectorUnaryAST gapOracle",
       "hash": "cd10ec388bcb30ba"
     },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::it_from_bit_of_meets'": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 457,
+      "name": "it_from_bit_of_meets'",
+      "kind": "theorem",
+      "signature": "theorem it_from_bit_of_meets' {T : Finset FiniteSpectrum} {enc : FiniteSpectrum \u2192 List UInt8} {fuel : \u2115} {p : List BFInstruction} (h : BFFuelBoundedMeets T enc fuel p gapOracle) : \u2200 spec \u2208 T, (\u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394) \u2194 bfRunOnInput p (enc spec) fuel = some [1]",
+      "hash": "5a34e23c364d7e45"
+    },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::it_from_bit_of_meets": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 425,
+      "line": 475,
       "name": "it_from_bit_of_meets",
       "kind": "theorem",
       "signature": "theorem it_from_bit_of_meets {T : Finset FiniteSpectrum} {fuel : \u2115} {p : List BFInstruction} (h : BFFuelBoundedMeets T encodeUnary fuel p gapOracle) : \u2200 spec \u2208 T, (\u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394) \u2194 bfRunOnInput p (encodeUnary spec) fuel = some [1]",
@@ -28427,7 +29499,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::it_from_bit_on_finset": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 436,
+      "line": 483,
       "name": "it_from_bit_on_finset",
       "kind": "theorem",
       "signature": "theorem it_from_bit_on_finset (T : Finset FiniteSpectrum) (fuel : \u2115) (hfuel : \u2200 spec \u2208 T, (encodeUnary spec).length * 25 + 1200 \u2264 fuel) : \u2200 spec \u2208 T, (\u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394) \u2194 bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1]",
@@ -28435,7 +29507,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::it_from_bit_via_meets": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 449,
+      "line": 496,
       "name": "it_from_bit_via_meets",
       "kind": "theorem",
       "signature": "theorem it_from_bit_via_meets (spec : FiniteSpectrum) (fuel : Nat) (hfuel : (encodeUnary spec).length * 25 + 1200 \u2264 fuel) : (\u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394) \u2194 bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1]",
@@ -28443,15 +29515,47 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::gapDetector_meets_gapOracle_of_le": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 459,
+      "line": 506,
       "name": "gapDetector_meets_gapOracle_of_le",
       "kind": "theorem",
       "signature": "theorem gapDetector_meets_gapOracle_of_le (T : Finset FiniteSpectrum) {fuel fuel' : \u2115} (h : BFFuelBoundedMeets T encodeUnary fuel gapDetectorUnaryAST gapOracle) (hk : fuel \u2264 fuel') : BFFuelBoundedMeets T encodeUnary fuel' gapDetectorUnaryAST gapOracle",
       "hash": "f96f0a80d44a2133"
     },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::gapDetectorBitmap_meets_gapOracle": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 529,
+      "name": "gapDetectorBitmap_meets_gapOracle",
+      "kind": "theorem",
+      "signature": "theorem gapDetectorBitmap_meets_gapOracle (T : Finset FiniteSpectrum) (hbound : \u2200 spec \u2208 T, \u2200 e \u2208 spec, e < 256) (fuel : \u2115) (hfuel : 40000 \u2264 fuel) : BFFuelBoundedMeets T encodeBitmap fuel gapDetectorBitmapAST gapOracle",
+      "hash": "24eb87a425147f29"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::it_from_bit_bitmap_on_finset": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 539,
+      "name": "it_from_bit_bitmap_on_finset",
+      "kind": "theorem",
+      "signature": "theorem it_from_bit_bitmap_on_finset (T : Finset FiniteSpectrum) (hbound : \u2200 spec \u2208 T, \u2200 e \u2208 spec, e < 256) (fuel : \u2115) (hfuel : 40000 \u2264 fuel) : \u2200 spec \u2208 T, (\u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394) \u2194 bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel = some [1]",
+      "hash": "46a57cc9c03b2204"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::it_from_bit_via_meets_bitmap": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 552,
+      "name": "it_from_bit_via_meets_bitmap",
+      "kind": "theorem",
+      "signature": "theorem it_from_bit_via_meets_bitmap (spec : FiniteSpectrum) (hbound : \u2200 e \u2208 spec, e < 256) (fuel : Nat) (hfuel : 40000 \u2264 fuel) : (\u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394) \u2194 bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel = some [1]",
+      "hash": "0849ccf83a9dfa3d"
+    },
+    "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::gapDetectorBitmap_meets_gapOracle_of_le": {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "line": 566,
+      "name": "gapDetectorBitmap_meets_gapOracle_of_le",
+      "kind": "theorem",
+      "signature": "theorem gapDetectorBitmap_meets_gapOracle_of_le (T : Finset FiniteSpectrum) {fuel fuel' : \u2115} (h : BFFuelBoundedMeets T encodeBitmap fuel gapDetectorBitmapAST gapOracle) (hk : fuel \u2264 fuel') : BFFuelBoundedMeets T encodeBitmap fuel' gapDetectorBitmapAST gapOracle",
+      "hash": "f8003abadb65bd3f"
+    },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::gapDetector_meets_gapOracle_three_spectra": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 474,
+      "line": 581,
       "name": "gapDetector_meets_gapOracle_three_spectra",
       "kind": "theorem",
       "signature": "theorem gapDetector_meets_gapOracle_three_spectra : BFFuelBoundedMeets ({[0, 2], [0, 1, 2], [0, 3, 5, 7]} : Finset FiniteSpectrum) encodeUnary 1400 gapDetectorUnaryAST gapOracle",
@@ -28459,7 +29563,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 486,
+      "line": 593,
       "name": "bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree",
       "kind": "theorem",
       "signature": "theorem bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree (p p' : List BFInstruction) : (\u2200 (S : Finset (List UInt8)) (fuel : \u2115), BFFuelBoundedAgree S fuel p p') \u2194 bfRunOnInput p = bfRunOnInput p'",
@@ -28467,7 +29571,7 @@
     },
     "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean::gapDetectorUnaryAST_ne_nil": {
       "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
-      "line": 506,
+      "line": 618,
       "name": "gapDetectorUnaryAST_ne_nil",
       "kind": "theorem",
       "signature": "private theorem gapDetectorUnaryAST_ne_nil : gapDetectorUnaryAST \u2260 [] := by decide /",

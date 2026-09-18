@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-11T20:17:20.983366",
+  "generated": "2026-09-17T19:57:03.779796",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -2240,6 +2240,112 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"10\" y1=\"46\" x2=\"72\" y2=\"46\" stroke=\"var(--text3)\"/>\n  <circle cx=\"18\" cy=\"46\" r=\"2\" fill=\"var(--text2)\" stroke=\"none\"/>\n  <circle cx=\"30\" cy=\"46\" r=\"2\" fill=\"var(--text2)\" stroke=\"none\"/>\n  <circle cx=\"39\" cy=\"46\" r=\"2\" fill=\"var(--text2)\" stroke=\"none\"/>\n  <circle cx=\"46\" cy=\"46\" r=\"2\" fill=\"var(--text2)\" stroke=\"none\"/>\n  <circle cx=\"51\" cy=\"46\" r=\"2\" fill=\"var(--text2)\" stroke=\"none\"/>\n  <circle cx=\"58\" cy=\"46\" r=\"3\" stroke=\"var(--amber)\"/>\n  <path d=\"M52 30 C 55 34, 57 38, 58 43\" stroke=\"var(--amber)\" stroke-dasharray=\"2 2\"/>\n  <text x=\"30\" y=\"26\" font-size=\"7\" fill=\"var(--amber)\" stroke=\"none\">the dots sneak up on it</text>\n  <text x=\"8\" y=\"64\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">spectrum keeps the sneaked-up point too</text></svg>"
       }
     },
+    "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "citation": "Reed & Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press (1980)",
+          "url": "https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics",
+          "doi": "10.1016/B978-0-12-585001-8.X5001-6",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Theorem VII.2: the functional calculus and spectral measure; the integral is against the spectral measure, whose atoms Lebesgue averages cannot see",
+          "urls": [
+            "https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Rudin, Real and Complex Analysis, 3rd ed., McGraw-Hill (1987)",
+          "url": "https://books.google.com/books?vid=ISBN9780070542341",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Chapter 6: Radon-Nikodym; a measure with atoms is singular to Lebesgue measure on those atoms",
+          "urls": [
+            "https://books.google.com/books?vid=ISBN9780070542341"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Colbrook, Horning, Townsend, Computing spectral measures of self-adjoint operators, SIAM Review 63 (2021)",
+          "url": "https://arxiv.org/abs/2006.01766",
+          "doi": "10.1137/20M1330944",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Numerical spectral measures: why pointwise sampling of the symbol fails at atoms and smoothing against the spectral measure is required",
+          "urls": [
+            "https://arxiv.org/abs/2006.01766"
+          ]
+        }
+      ],
+      "narrative": "When a self-adjoint operator is written as an integral against its spectral measure,\nthe integral has to be built as a limit of finite sums, and the question of WHICH\nfinite sums is not cosmetic. Session 900 showed that the most natural choice - cut\nthe real line into dyadic cells and read the symbol at the left endpoint of each -\nfails: a projection-valued measure concentrated at a single point that is never a\nleft endpoint, together with a symbol that flips between 0 and 1 along the endpoints\nthat approach it, produces readings that alternate forever. Session 903 asked\nwhether a smarter choice of point (the midpoint, or a fixed offset into the cell)\ncould repair this, and predicted that it could not: the failure is about reading one\npoint per cell at all. This file makes that prediction a theorem. For every offset,\nand indeed for every rule that reads one point per cell with distinct origin-cell\nsamples across levels, the same construction - a Dirac at the origin plus the\nindicator of every other sample point - defeats convergence. The proof factors\nthrough a single collapse lemma: at a Dirac at the origin, the level-n sum reads\nexactly the coefficient of the one cell that owns the origin.\n\nThe second result is a warning about what \"convergence\" certifies. Averaging the\nsymbol over each cell against Lebesgue measure reads zero on the indicator of the\norigin at every level - a sequence that converges, to zero - while the spectral\nprojection onto the origin is the identity. Lebesgue measure does not see points, so\nany rule that averages against it is blind to atoms of the spectral measure. And the\nLebesgue rule need not converge at all: on the symbol that is 1 on every other dyadic\nblock below 1 and 0 elsewhere, the Dirac at the origin reads the Lebesgue density of\nthat set at scale 2^-n, which is two thirds at even levels and one third at odd\nlevels, forever. The lesson for the integration primitive is that a convergence\nhypothesis alone is not a correctness criterion; the rule must reproduce the\nprojection on indicators. The rule\nthat does - the cell average against the spectral measure itself, a conditional\nexpectation on the dyadic filtration - is the subject of the companion\nDyadicFiltration unit (scalar grade, same session); the operator that needs no\nsampling rule at all is offDiagOp in OffDiagOperator.lean (same session), and the\noperator-level averaged approximant is the next unit of the road.",
+      "plain": {
+        "text": "Imagine checking whether a wall has any nails by poking one spot per tile: whatever spot you choose - the corner, the middle, a fixed fraction along - a single nail placed where you never poke, on a wall painted so that every other tile you WOULD poke is marked, makes your readings flip between \"marked\" and \"clear\" forever and never settle. Sanding each tile smooth and reading the average paint colour reads \"no nail\" at every scale, steadily, while the nail is right there, because sanding never feels a single point - and on a wall striped in ever-finer alternating bands the sanded reading never settles at all. The **only** honest check is to weigh each tile with the same scale that knows where the nails are.",
+        "confidence": 85,
+        "breaks": "the \"nail\" is a Dirac spectral measure on \u2102 and the \"readings\" are operator values applied to the vector 1; the alternation is between levels of a dyadic filtration, and \"weighing with the scale that knows the nails\" means averaging against the spectral measure rather than Lebesgue measure - a conditional expectation, not a physical weighing. The \"striped wall\" is the indicator of the union of every other dyadic block below 1, whose Lebesgue density at the origin along dyadic scales alternates between 2/3 and 1/3.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"8\" y1=\"40\" x2=\"72\" y2=\"40\" stroke=\"var(--text3)\"/>\n  <line x1=\"8\" y1=\"36\" x2=\"8\" y2=\"44\" stroke=\"var(--text2)\"/>\n  <line x1=\"24\" y1=\"36\" x2=\"24\" y2=\"44\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"36\" x2=\"40\" y2=\"44\" stroke=\"var(--text2)\"/>\n  <line x1=\"56\" y1=\"36\" x2=\"56\" y2=\"44\" stroke=\"var(--text2)\"/>\n  <line x1=\"72\" y1=\"36\" x2=\"72\" y2=\"44\" stroke=\"var(--text2)\"/>\n  <circle cx=\"8\" cy=\"40\" r=\"3\" fill=\"var(--red)\" stroke=\"var(--red)\"/>\n  <circle cx=\"14\" cy=\"40\" r=\"2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"30\" cy=\"40\" r=\"2\" stroke=\"var(--text2)\"/>\n  <circle cx=\"46\" cy=\"40\" r=\"2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"62\" cy=\"40\" r=\"2\" stroke=\"var(--text2)\"/>\n  <polyline points=\"8,64 20,52 32,64 44,52 56,64 68,52\" stroke=\"var(--amber)\"/>\n  <text x=\"10\" y=\"22\" font-size=\"7\" fill=\"var(--red)\" stroke=\"none\">nail at 0, never poked</text>\n  <text x=\"10\" y=\"76\" font-size=\"7\" fill=\"var(--amber)\" stroke=\"none\">readings alternate, no limit</text>\n</svg>"
+      }
+    },
+    "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Ying & Degenne, A Formalization of Doob's Martingale Convergence Theorems in mathlib (2022)",
+          "url": "https://arxiv.org/abs/2212.05578",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Levy's upward theorem: for an integrable g measurable with respect to the join of a filtration, E[g | F_n] converges to g almost everywhere (Mathlib: MeasureTheory.Integrable.tendsto_ae_condExp)",
+          "urls": [
+            "https://arxiv.org/abs/2212.05578"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Doob, Stochastic Processes, Wiley (1953)",
+          "url": "https://www.wiley.com/en-us/Stochastic+Processes-p-9780471523697",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Ch. VII: the martingale convergence theorem; Levy's upward theorem as the closed-martingale case",
+          "urls": [
+            "https://www.wiley.com/en-us/Stochastic+Processes-p-9780471523697"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Reed & Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press (1980)",
+          "url": "https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics",
+          "doi": "10.1016/C2013-0-10345-9",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Thm VII.2: the scalar spectral measure <x, E(.)x> against which the bounded Borel functional calculus integrates",
+          "urls": [
+            "https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics"
+          ]
+        }
+      ],
+      "narrative": "Sessions 800, 900 and 901 established, kernel-checked, that the dyadic sampling\nrule PhysProof had been using to integrate a bounded measurable symbol against\na projection-valued measure does not converge: read the symbol at the left\nendpoint of each dyadic cell, and a point mass sitting inside the cell (at 1/3,\nsay) together with a symbol that flips between the successive left endpoints\nmakes the readings alternate forever. Session 903's analysis argued the defect\nis not about left endpoints but about reading one point per cell at all, and\npredicted -- with no Lean behind it at the time -- that the midpoint rule and\nevery offset rule share the exposure. It predicted that the one rule which\nescapes is the cell average -- replace the reading at a point by the average\nof the symbol over the cell, weighted by the spectral measure -- and noted that\nthis average is precisely a conditional expectation on the dyadic\nsigma-algebra, so Mathlib's martingale convergence library might carry it.\n\nThis module makes both predictions theorems at the scalar grade. The kills are\nshort: against a point mass at zero, a rule that reads the symbol a fixed\nnonzero fraction of the way across each cell reads it at a point that is never\nzero, so the indicator of zero is read as zero at every level while its true\nvalue is one, and the error never shrinks. The survival takes the file. It\nbuilds the dyadic filtration on the real line, proves the fact Mathlib does not\nsupply\n(that the dyadic sigma-algebras exhaust the Borel sigma-algebra), and derives\nfrom Levy's upward theorem plus dominated convergence that the cell-averaged\napproximants of any bounded measurable symbol converge to the symbol in L^2 of\nany finite measure. A second theorem identifies the abstract conditional\nexpectation with the concrete cell average -- integral over the owning cell\ndivided by its measure, zero on a null cell -- almost everywhere, so that a\ndownstream consumer may compute with the explicit formula and reason with the\nabstract one. The complex-valued forms the operator-level unit will start from\nclose the file.\n\nWhat remains is the operator-level unit: lifting this L^2 statement, taken at\nevery scalar spectral measure <x, E(.)x>, to strong convergence of the\ncorresponding operators, and hence to a candidate replacement for the refuted\nconvergence hypothesis of the honest primitive pvmIntegralOp. That lift is not\na formality: the cell weights depend on the vector whose spectral measure is\nbeing averaged, so the approximants are not a fixed sequence of linear maps,\nand linearity has to come from polarization or from averaging against a single\ndominating scalar measure. The almost-everywhere statement is exported on its\nown for that purpose. The lift is deliberately not attempted here; the scalar\ntheorem is the load-bearing piece it will rest on.",
+      "plain": {
+        "text": "Imagine surveying a landscape for gold by laying down a grid and, in each square, recording the amount at one fixed corner. If a single nugget happens to sit anywhere but the corner, the survey misses it at every grid size, and a landscape arranged to be rich exactly at alternating corners makes the survey's answer swing back and forth forever. This file proves that recording instead the **average** amount over each square is a survey that always settles: as the squares shrink, the square-averages converge to the true distribution wherever there is gold to find, and a ceiling on how much any square can hold means the total surveying error shrinks to nothing. It also checks that \"the average over the square\" is exactly the textbook object (the conditional expectation) rather than a look-alike.",
+        "confidence": 82,
+        "breaks": "the \"amount at a point\" is a bounded measurable function integrated against a finite spectral measure, not a scalar density, and \"settles\" means L^2 convergence \u2014 the pointwise picture is only almost-everywhere, and the ceiling is what trades it for the total.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"8\" y1=\"66\" x2=\"74\" y2=\"66\" stroke=\"var(--text3)\"/>\n  <line x1=\"24\" y1=\"62\" x2=\"24\" y2=\"70\" stroke=\"var(--text3)\"/>\n  <line x1=\"40\" y1=\"62\" x2=\"40\" y2=\"70\" stroke=\"var(--text3)\"/>\n  <line x1=\"56\" y1=\"62\" x2=\"56\" y2=\"70\" stroke=\"var(--text3)\"/>\n  <circle cx=\"33\" cy=\"66\" r=\"3\" fill=\"var(--amber)\" stroke=\"var(--amber)\"/>\n  <circle cx=\"24\" cy=\"66\" r=\"2\" stroke=\"var(--red)\"/>\n  <line x1=\"21\" y1=\"63\" x2=\"27\" y2=\"69\" stroke=\"var(--red)\"/>\n  <rect x=\"24\" y=\"30\" width=\"16\" height=\"30\" fill=\"var(--green)\" fill-opacity=\"0.25\" stroke=\"var(--green)\"/>\n  <path d=\"M8 58 h16 M40 58 h16 M56 58 h18\" stroke=\"var(--text2)\"/>\n  <path d=\"M24 34 h16\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <text x=\"8\" y=\"22\" font-size=\"7\" fill=\"var(--text2)\" stroke=\"none\">corner reading misses the mass</text>\n  <text x=\"8\" y=\"78\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">cell average reads it where it sits</text>\n</svg>"
+      }
+    },
     "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean": {
       "references": [
         {
@@ -2307,6 +2413,59 @@
         "confidence": 85,
         "breaks": "ringing forever is a heuristic for the plane wave failing square-integrability, and the prism image does not show that the derivative formula for momentum is left open",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M8 30 q6 -12 12 0 t12 0 t12 0 t12 0 t12 0\" stroke=\"var(--text2)\"/>\n  <text x=\"10\" y=\"16\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">plane waves at every pitch</text>\n  <line x1=\"8\" y1=\"56\" x2=\"72\" y2=\"56\" stroke=\"var(--green)\" stroke-width=\"2.6\"/>\n  <path d=\"M12 53 L8 56 L12 59\" stroke=\"var(--green)\"/>\n  <path d=\"M68 53 L72 56 L68 59\" stroke=\"var(--green)\"/>\n  <text x=\"18\" y=\"68\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\">spectrum: the whole line</text>\n  <text x=\"8\" y=\"78\" font-size=\"6\" fill=\"var(--text3)\" stroke=\"none\">no pitch is forbidden - no gap here</text></svg>"
+      }
+    },
+    "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "citation": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "doi": "10.1016/b978-0-12-585001-8.50004-0",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 5,
+          "open_access": null,
+          "description": "Thm VII.2 / VII.3: the bounded Borel functional calculus from the spectral measures via bounded sesquilinear forms and Riesz representation",
+          "urls": [
+            "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Rudin, Functional Analysis, 2nd ed., McGraw-Hill 1991",
+          "url": "https://archive.org/details/functionalanalys00rudi",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Thm 12.21: integration of bounded Borel functions against a resolution of the identity; the bound \u2016\u222b f dE\u2016 \u2264 \u2016f\u2016\u221e",
+          "urls": [
+            "https://archive.org/details/functionalanalys00rudi"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Schmudgen, Unbounded Self-adjoint Operators on Hilbert Space, Springer 2012",
+          "url": "https://doi.org/10.1007/978-94-007-4753-1",
+          "doi": "10.1007/978-94-007-4753-1_4",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Ch. 4: spectral integrals of bounded measurable functions, sesquilinear-form construction",
+          "urls": [
+            "https://doi.org/10.1007/978-94-007-4753-1"
+          ]
+        }
+      ],
+      "narrative": "The off-diagonal spectral integral of SpectralMeasure.lean knows how to integrate a symbol f against the complex measure mu_{x,y} = <x, E(.) y>, but only proved the resulting form sesquilinear on indicator symbols. This module lifts that to every bounded measurable symbol and turns the form into an operator. The route is the one Reed and Simon use for Theorem VII.2, made kernel-checkable. For a simple function s the four diagonal Bochner integrals are finite sums over the fibres s^{-1}{c} (SimpleFunc.integral_eq_sum), and polarising fibre by fibre gives offDiagIntegral_simpleFunc: the off-diagonal integral of s is sum_c c <x, E(s^{-1}{c}) y>. Sesquilinearity in (x, y) is then a finite sum of sesquilinear terms, and the sharp bound follows from Cauchy-Schwarz over the fibres once one knows sum_c |E(A_c) x|^2 = mu_x(union A_c) <= |x|^2, which is measure additivity plus the total-mass identity mu_x(R) = |x|^2. For a general bounded measurable f, Mathlib's StronglyMeasurable.approxBounded provides simple functions bounded by the same constant and converging pointwise, dominated convergence carries each of the four integrals to the limit, and uniqueness of limits transfers every identity and every inequality. The form is packaged as a continuous sesquilinear map through LinearMap.mk\u2082'\u209b\u2097 and mkContinuous\u2082, the operator through Mathlib's Riesz representation continuousLinearMapOfBilin, applied to the conjugate symbol so that the characterisation reads exactly as the textbook states it: <x, T_f y> = int f dmu_{x,y}. Sanity theorems make the object load-bearing: T of an indicator is the spectral projection, the operator norm is bounded by the symbol's sup bound, the adjoint of T_f is T of the conjugate symbol, and real symbols give self-adjoint operators. Formalization status: zero sorry, zero axiom; every public declaration passes assert_pure_kernel. The migration of integralBounded's consumers onto this operator is deliberately left to later units.",
+      "plain": {
+        "text": "Suppose you want to build a machine that applies an arbitrary bounded rule f to a measurement apparatus E, but the only thing you can compute directly is how E responds to on-off switches (indicator functions of energy bands). The trick is to approximate f by a **staircase with finitely many steps**, each step being a switch times a constant, and note that on a staircase every property you want -- linearity in the two inputs, and a hard ceiling on the output -- is just bookkeeping over the steps. Then make the staircases finer while keeping every one of them **under the same ceiling as f**; a dominated-convergence theorem promises the outputs settle, and whatever holds on every staircase survives in the limit. The resulting machine is the operator T_f, and its output ceiling is exactly the height of f.",
+        "confidence": 74,
+        "breaks": "the \"ceiling\" is an operator-norm bound on a Hilbert space and the \"settling\" is dominated convergence of four Bochner integrals whose polarisation must be tracked term by term; the sharp constant comes from a Cauchy-Schwarz inequality over spectral fibres that has no staircase analogue.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"6\" y1=\"66\" x2=\"74\" y2=\"66\" stroke=\"var(--text3)\"/>\n  <line x1=\"6\" y1=\"14\" x2=\"74\" y2=\"14\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2\"/>\n  <path d=\"M8 48 C 18 30, 26 30, 34 44 S 50 60, 58 40 S 68 22, 72 30\" stroke=\"var(--text2)\"/>\n  <path d=\"M8 50 h10 v-14 h10 v8 h10 v12 h10 v-10 h10 v-18 h10 v6 h4\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <text x=\"8\" y=\"11\" font-size=\"7\" fill=\"var(--amber)\" stroke=\"none\">ceiling C = sup|f|</text>\n  <text x=\"8\" y=\"76\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">staircases under C, then take the limit</text>\n</svg>"
       }
     },
     "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean": {
@@ -6266,7 +6425,7 @@
           ]
         }
       ],
-      "narrative": "VerificationAsymmetry (session 902) proved both halves of Tegmark's needle/haystack\nasymmetry for Mathlib's partial-recursive codes, and its decidable half \u2014\nFuelBoundedAgree S k c c' := \u2200 n \u2208 S, evaln k c n = evaln k c' n \u2014 was the finite\nregime in which, the narrative said, PhysProof's own it_from_bit lives. That was an\nanalogy: evaln is Mathlib's step-bounded evaluator for Nat.Partrec.Code, and the\n102-instruction Brainfuck gap detector is run by a different machine, bfRun, whose\nfuel is a different fuel. TegmarkIPAM's bridge C25, a_self_exported_algorithm_exists,\ninherits the analogy. This module states fuel-bounded agreement on the Brainfuck\ninterpreter itself and shows that it_from_bit is an instance of it \u2014 literally, by\nre-deriving it through the new layer \u2014 without encoding Brainfuck programs as\npartial-recursive codes (the carry-forward named that encoding as the risk to avoid).\n\nAGREEMENT ON THE INTERPRETER (`BFFuelBoundedAgree`, `instDecidableBFFuelBoundedAgree`,\n`bfFuelBoundedAgree_refl`, `_symm`, `_trans`, `_mono`). Two programs p, p' agree on a\nfinite set S of input byte-lists within fuel budget `fuel` when bfRunOnInput p inp fuel\n= bfRunOnInput p' inp fuel for every inp \u2208 S. This is a Finset-bounded conjunction of\nequalities in Option (List UInt8), so its Decidable instance is inferred by unfolding.\nIt is an equivalence relation on programs for each (S, fuel), and antitone in S.\n\nTHE SPECIFICATION GAP, WITH ITS EXCEPTION (`bfRun_zero_of_ne_nil`,\n`bfRunOnInput_zero_of_ne_nil`, `bfFuelBoundedAgree_zero_of_ne_nil`,\n`bfRunOnInput_nil_zero`). Mathlib's evaln 0 c n is none for every code, so on that\nside every pair agrees at fuel 0. On the Brainfuck side the statement is true of every\nNONEMPTY program \u2014 bfRun p s 0 = none when p \u2260 [] \u2014 and false of exactly one program:\nthe empty one, which halts at fuel 0 with output []. The vacuity theorem carries both\nne_nil hypotheses and the exception is recorded as a theorem of its own rather than\nabsorbed into a weaker statement. Dalrymple et al.'s \"substantial gap between what was\nspecified and what was intended\" is the content of the first; the honesty of the\nsecond is that a zero-step budget does certify one thing.\n\nA HALTED RUN IS STABLE UNDER MORE FUEL (`bfRun_nil`, `bfRun_add_of_eq_some`,\n`bfRun_of_eq_some_of_le`, `bfRunOnInput_of_eq_some_of_le`, `bfFuelBoundedAgree_of_le`).\nThis was the carry-forward's named risk and it closed on the first probe: bfRun is\nstructural recursion on fuel, so induction on k generalising the program and the state\nworks, with the base case forced to p = [] by bfRun p s 0 = some t, and the step case\na single case split on bfExecOne p s. So a certificate at fuel k is a certificate at\nevery larger fuel, and two halted runs that agree keep agreeing. The inline test uses\nthis to lift a kernel-checked run at fuel 1400 to fuel 5000 without re-running the\ninterpreter.\n\nMEETING A SPECIFICATION THROUGH AN ENCODER (`BFFuelBoundedMeets`,\n`instDecidableBFFuelBoundedMeets`, `bfFuelBoundedAgree_of_meets`,\n`bfFuelBoundedMeets_of_le`). The specification is written on the physics side \u2014 an\noracle \u03b1 \u2192 Option (List UInt8) on a type \u03b1 of physical objects \u2014 and the program is\ngraded through an encoder \u03b1 \u2192 List UInt8. Decidable for the same reason as agreement;\ntwo programs meeting one oracle agree on the encoded set; and a met specification\nwhose values are all `some` stays met at every larger fuel. The generalisation over\nthe encoder is the whole trick: it is exactly the shape of gapDetectorUnary_correct,\nso no decode-of-unary lemma is needed.\n\nTHE INSTANCE (`gapOracle`, `gapOracle_isSome`, `gapDetector_meets_gapOracle`,\n`it_from_bit_of_meets`, `it_from_bit_on_finset`, `it_from_bit_via_meets`,\n`gapDetector_meets_gapOracle_of_le`). With gapOracle spec := some [if hasGap spec then 1\nelse 0], the gap detector meets gapOracle on every finite set of spectra at every fuel\nabove each member's bound \u2014 that is gapDetectorUnary_correct, member by member. Meeting\ngapOracle is exactly the it_from_bit equivalence, for ANY program: hasGap_iff_\nfiniteSpectrumHasGap turns the oracle's Boolean into the propositional gap. And\nit_from_bit itself is recovered statement-for-statement as the singleton instance.\nSo TegmarkIPAM's C25 no longer rests on an analogy between two fuels: the self-exported\nalgorithm meets a decidable, fuel-bounded specification on the very interpreter that\nruns it.\n\nTHE DECIDABLE HALF, LITERALLY (`gapDetector_meets_gapOracle_three_spectra`). Three\nspectra \u2014 [0, 2], [0, 1, 2], [0, 3, 5, 7] \u2014 at fuel 1400, closed by pure-kernel decide\nand locked by assert_pure_kernel. Measured: about 70 ms of kernel type-checking for the\nwhole statement, against the ~1 s per run recorded in session 787 \u2014 fuel is an upper\nbound and the detector halts after a few hundred steps. The same fact is proved a\nsecond time from the theorem, with the fuel hypothesis discharged by decide, so the\nexecuted run and the proved bound are seen to agree.\n\nTHE LIMIT (`bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree`). Agreement on every finite\nset at every budget is extensional equality of bfRunOnInput \u2014 the Brainfuck form of\neval_eq_of_forall_fuelBoundedAgree. The undecidable predicate is the limit of the\ndecidable ones here too; this module does not prove a Rice theorem for Brainfuck and\ndoes not claim one.\n\nHonest scope. (1) Nothing here encodes Brainfuck into Nat.Partrec.Code; the two\nFuelBoundedAgree predicates are siblings, not one predicate. (2) The oracle is on\nFiniteSpectrum, not on byte-lists; a program that meets gapOracle through encodeUnary\nis certified on encoded inputs only, and this module says nothing about its behaviour\non byte-lists that are not encodings. (3) The fuel-0 exception is real and is stated,\nnot smoothed over. (4) Nothing is claimed about the extractable fraction, intelligence,\nor the truth of Tegmark's conjecture; the module makes one bridge theorem literal.",
+      "narrative": "VerificationAsymmetry (session 902) proved both halves of Tegmark's needle/haystack\nasymmetry for Mathlib's partial-recursive codes, and its decidable half \u2014\nFuelBoundedAgree S k c c' := \u2200 n \u2208 S, evaln k c n = evaln k c' n \u2014 was the finite\nregime in which, the narrative said, PhysProof's own it_from_bit lives. That was an\nanalogy: evaln is Mathlib's step-bounded evaluator for Nat.Partrec.Code, and the\n102-instruction Brainfuck gap detector is run by a different machine, bfRun, whose\nfuel is a different fuel. TegmarkIPAM's bridge C25, a_self_exported_algorithm_exists,\ninherits the analogy. This module states fuel-bounded agreement on the Brainfuck\ninterpreter itself and shows that it_from_bit is an instance of it \u2014 literally, by\nre-deriving it through the new layer \u2014 without encoding Brainfuck programs as\npartial-recursive codes (the carry-forward named that encoding as the risk to avoid).\n\nAGREEMENT ON THE INTERPRETER (`BFFuelBoundedAgree`, `instDecidableBFFuelBoundedAgree`,\n`bfFuelBoundedAgree_refl`, `_symm`, `_trans`, `_mono`). Two programs p, p' agree on a\nfinite set S of input byte-lists within fuel budget `fuel` when bfRunOnInput p inp fuel\n= bfRunOnInput p' inp fuel for every inp \u2208 S. This is a Finset-bounded conjunction of\nequalities in Option (List UInt8), so its Decidable instance is inferred by unfolding.\nIt is an equivalence relation on programs for each (S, fuel), and antitone in S.\n\nTHE SPECIFICATION GAP, WITH ITS EXCEPTION (`bfRun_zero_of_ne_nil`,\n`bfRunOnInput_zero_of_ne_nil`, `bfFuelBoundedAgree_zero_of_ne_nil`,\n`bfRunOnInput_nil_zero`). Mathlib's evaln 0 c n is none for every code, so on that\nside every pair agrees at fuel 0. On the Brainfuck side the statement is true of every\nNONEMPTY program \u2014 bfRun p s 0 = none when p \u2260 [] \u2014 and false of exactly one program:\nthe empty one, which halts at fuel 0 with output []. The vacuity theorem carries both\nne_nil hypotheses and the exception is recorded as a theorem of its own rather than\nabsorbed into a weaker statement. Dalrymple et al.'s \"substantial gap between what was\nspecified and what was intended\" is the content of the first; the honesty of the\nsecond is that a zero-step budget does certify one thing.\n\nA HALTED RUN IS STABLE UNDER MORE FUEL (`bfRun_nil`, `bfRun_add_of_eq_some`,\n`bfRun_of_eq_some_of_le`, `bfRunOnInput_of_eq_some_of_le`, `bfFuelBoundedAgree_of_le`).\nThis was the carry-forward's named risk and it closed on the first probe: bfRun is\nstructural recursion on fuel, so induction on k generalising the program and the state\nworks, with the base case forced to p = [] by bfRun p s 0 = some t, and the step case\na single case split on bfExecOne p s. So a certificate at fuel k is a certificate at\nevery larger fuel, and two halted runs that agree keep agreeing. The inline test uses\nthis to lift a kernel-checked run at fuel 1400 to fuel 5000 without re-running the\ninterpreter.\n\nMEETING A SPECIFICATION THROUGH AN ENCODER (`BFFuelBoundedMeets`,\n`instDecidableBFFuelBoundedMeets`, `bfFuelBoundedAgree_of_meets`,\n`bfFuelBoundedMeets_of_le`). The specification is written on the physics side \u2014 an\noracle \u03b1 \u2192 Option (List UInt8) on a type \u03b1 of physical objects \u2014 and the program is\ngraded through an encoder \u03b1 \u2192 List UInt8. Decidable for the same reason as agreement;\ntwo programs meeting one oracle agree on the encoded set; and a met specification\nwhose values are all `some` stays met at every larger fuel. The generalisation over\nthe encoder is the whole trick: it is exactly the shape of gapDetectorUnary_correct,\nso no decode-of-unary lemma is needed.\n\nTHE INSTANCE (`gapOracle`, `gapOracle_isSome`, `gapDetector_meets_gapOracle`,\n`it_from_bit_of_meets`, `it_from_bit_on_finset`, `it_from_bit_via_meets`,\n`gapDetector_meets_gapOracle_of_le`). With gapOracle spec := some [if hasGap spec then 1\nelse 0], the gap detector meets gapOracle on every finite set of spectra at every fuel\nabove each member's bound \u2014 that is gapDetectorUnary_correct, member by member. Meeting\ngapOracle is exactly the it_from_bit equivalence, for ANY program: hasGap_iff_\nfiniteSpectrumHasGap turns the oracle's Boolean into the propositional gap. And\nit_from_bit itself is recovered statement-for-statement as the singleton instance.\nSo TegmarkIPAM's C25 no longer rests on an analogy between two fuels: the self-exported\nalgorithm meets a decidable, fuel-bounded specification on the very interpreter that\nruns it.\n\nTHE DECIDABLE HALF, LITERALLY (`gapDetector_meets_gapOracle_three_spectra`). Three\nspectra \u2014 [0, 2], [0, 1, 2], [0, 3, 5, 7] \u2014 at fuel 1400, closed by pure-kernel decide\nand locked by assert_pure_kernel. Measured: about 70 ms of kernel type-checking for the\nwhole statement, against the ~1 s per run recorded in session 787 \u2014 fuel is an upper\nbound and the detector halts after a few hundred steps. The same fact is proved a\nsecond time from the theorem, with the fuel hypothesis discharged by decide, so the\nexecuted run and the proved bound are seen to agree.\n\nTHE BITMAP INSTANCE, AND ITS TRUST GRADE (`it_from_bit_of_meets'`,\n`gapDetectorBitmap_meets_gapOracle`, `it_from_bit_bitmap_on_finset`,\n`it_from_bit_via_meets_bitmap`, `gapDetectorBitmap_meets_gapOracle_of_le`; session 905).\nThe proof of it_from_bit_of_meets never used anything about encodeUnary, so the\nequivalence is now stated for any encoder and the unary theorem is re-derived from it.\nThe 32-byte bitmap detector then meets gapOracle through encodeBitmap on every finite\nset of spectra whose levels are all below 256, at every fuel of at least 40000 \u2014 that is\ngapDetectorBitmap_correct member by member, with the side condition carried on the\nmembers of the Finset rather than folded into the encoder. The trust grade differs, and\nis stated rather than smoothed over: #print axioms on gapDetectorBitmap_correct lists 23\nnative_decide axioms beyond the standard three (2 in GapCorrectnessComputation, 4 in\nGapCorrectnessStructureNative, 17 in GapCorrectnessStructureScanChecks; the measurements\nbehind their retention are in docs/AXIOM-LEDGER.md \u00a73), so the three theorems that go\nthrough it are compiler-trusted and carry assert_no_sorry only, while the encoder-general\ntheorem and the fuel-monotonicity twin \u2014 which name the bitmap program but never its\ncorrectness proof \u2014 are pure kernel like the unary instance. The kernel-executed\ninstance on [0, 2] at fuel 40000 closes by decide +kernel in about a second: fuel is an\nupper bound, and the bitmap program halts after a few thousand steps.\n\nTHE LIMIT (`bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree`). Agreement on every finite\nset at every budget is extensional equality of bfRunOnInput \u2014 the Brainfuck form of\neval_eq_of_forall_fuelBoundedAgree. The undecidable predicate is the limit of the\ndecidable ones here too; this module does not prove a Rice theorem for Brainfuck and\ndoes not claim one.\n\nHonest scope. (1) Nothing here encodes Brainfuck into Nat.Partrec.Code; the two\nFuelBoundedAgree predicates are siblings, not one predicate. (2) The oracle is on\nFiniteSpectrum, not on byte-lists; a program that meets gapOracle through encodeUnary\nor encodeBitmap is certified on encoded inputs only, and this module says nothing about\nits behaviour on byte-lists that are not encodings. (3) The fuel-0 exception is real and\nis stated, not smoothed over. (4) Nothing is claimed about the extractable fraction,\nintelligence, or the truth of Tegmark's conjecture; the module makes one bridge theorem\nliteral. (5) The bitmap instance is compiler-trusted through gapDetectorBitmap_correct and\nis guarded as such; nothing here converts those native_decide sites to kernel decide.",
       "plain": {
         "text": "Last session proved that checking a program's answer is cheap and finding one is not, but it proved it about a textbook machine, and then said \"and our toy computer lives in the same cheap-to-check world\" \u2014 a comparison, not a theorem. This file makes the comparison a theorem by grading the toy computer in its own language. Pick a finite list of inputs and a step budget; two programs agree if they give the same answer on every listed input within the budget, and a program meets a specification if its answers match an answer key. Because the toy computer's step counter is a plain countdown, the proof checker itself can run the programs and grade them \u2014 three physics spectra, graded in about a fourteenth of a second. Three smaller facts sit alongside: a program that has already stopped does not change its mind when given more time; a zero-step budget certifies nothing about any real program, so all real programs \"agree\" \u2014 except the empty program, which is honestly finished before it starts; and agreeing on every finite list at every budget is the same as being the same function. The payoff is that the repository's flagship result \u2014 a physics question answered by a 102-instruction program \u2014 is now literally one line on this answer sheet, not a program that merely resembles one.",
         "confidence": 82,
@@ -22321,13 +22480,13 @@
     }
   },
   "stats": {
-    "files_with_references": 272,
-    "files_with_narratives": 354,
-    "files_with_plain": 404,
-    "total_entries": 1308,
+    "files_with_references": 275,
+    "files_with_narratives": 357,
+    "files_with_plain": 407,
+    "total_entries": 1317,
     "by_type": {
-      "PAPER": 1101,
-      "TEXTBOOK": 197,
+      "PAPER": 1103,
+      "TEXTBOOK": 204,
       "EXPERIMENT": 3,
       "OPEN": 7
     }

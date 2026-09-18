@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-11T20:17:25.320663",
+  "generated": "2026-09-17T19:57:07.979995",
   "stats": {
     "total": 8,
     "open": 7,
@@ -5575,9 +5575,9 @@
       "blocks": [
         "pvm_bridge"
       ],
-      "attempts": 5,
-      "last_attempt": "2026-08-12T10:23:07.022627",
-      "last_attempt_notes": "[partial] verification:carrier-surface-measured-not-attacked: NOT a proof attempt on the axiom (it is REFUTED -- s800/s801 derive False from it; there is nothing to prove). Touched via a stuck event measuring its carrier surface. What s826 established about it: for the ONE bounded-measurable symbol the OS road actually integrates (laplaceKernel tau = 1_[0,inf)*e^{-tau*lambda}), the convergence this axiom was hired to assert is now a THEOREM -- ProjectionValuedMeasure.tendsto_stepApprox_laplaceKernel and its Borel twin, both [propext, Classical.choice, Quot.sound]. Route: s820 clamp (continuous twin agreeing on [0,inf)) -> s826 grid dichotomy (0 is a dyadic grid point so no cell straddles it) -> Heine-Cantor. The axiom is NOT weakened or retired in general; it is simply not needed on this road. Its remaining carriers are elsewhere (84 via integralBounded at last count) and are a separate problem. Also re-measured the prose surface: 20 lines across 21 files still call it Mathlib-debt rather than refuted, four sessions after s822 measured 21 across 8 -- unrepaired, and now recorded as pexp-822-01.",
+      "attempts": 6,
+      "last_attempt": "2026-09-15T16:48:17.314754",
+      "last_attempt_notes": "[partial] probe:hconv-is-strong-convergence-not-a-measure-family: PROBE (not a genuine attempt on the axiom). Read pvmIntegralOp/pvmIntegralMap: hconv := forall x, exists l, Tendsto (stepApprox E f n x) -> l, i.e. strong convergence of the LEFT-ENDPOINT step operators per vector; no scalar measure appears. So the averaged-dyadic route cannot supply hconv for stepApprox (that is refuted, s900/s901) and cannot be a different x-independent CLM sequence either, because the cell average must be against mu_x (a Lebesgue average reads 0 on 1_{0} at the Dirac at 0 while E({0}) = 1). Plan for s905: land the scalar brick (dyadic filtration, sup = Borel, L2 convergence of E[f|D_n] -> f for bounded measurable f against any finite Borel measure via Levy upward + dominated convergence) in DyadicFiltration.lean, and the one-point-rule kill theorems (offset-alpha family incl. midpoint at the Dirac at 0; Lebesgue-average wrong-answer) in DyadicAveragedSampling.lean. The H-level x-dependent approximant and its polarization-linearity is the next unit.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5624,10 +5624,17 @@
           "result": "partial",
           "reason": "NOT a proof attempt on the axiom (it is REFUTED -- s800/s801 derive False from it; there is nothing to prove). Touched via a stuck event measuring its carrier surface. What s826 established about it: for the ONE bounded-measurable symbol the OS road actually integrates (laplaceKernel tau = 1_[0,inf)*e^{-tau*lambda}), the convergence this axiom was hired to assert is now a THEOREM -- ProjectionValuedMeasure.tendsto_stepApprox_laplaceKernel and its Borel twin, both [propext, Classical.choice, Quot.sound]. Route: s820 clamp (continuous twin agreeing on [0,inf)) -> s826 grid dichotomy (0 is a dyadic grid point so no cell straddles it) -> Heine-Cantor. The axiom is NOT weakened or retired in general; it is simply not needed on this road. Its remaining carriers are elsewhere (84 via integralBounded at last count) and are a separate problem. Also re-measured the prose surface: 20 lines across 21 files still call it Mathlib-debt rather than refuted, four sessions after s822 measured 21 across 8 -- unrepaired, and now recorded as pexp-822-01.",
           "timestamp": "2026-08-12T10:23:07.022627"
+        },
+        {
+          "session": 905,
+          "strategy": "probe:hconv-is-strong-convergence-not-a-measure-family",
+          "result": "partial",
+          "reason": "PROBE (not a genuine attempt on the axiom). Read pvmIntegralOp/pvmIntegralMap: hconv := forall x, exists l, Tendsto (stepApprox E f n x) -> l, i.e. strong convergence of the LEFT-ENDPOINT step operators per vector; no scalar measure appears. So the averaged-dyadic route cannot supply hconv for stepApprox (that is refuted, s900/s901) and cannot be a different x-independent CLM sequence either, because the cell average must be against mu_x (a Lebesgue average reads 0 on 1_{0} at the Dirac at 0 while E({0}) = 1). Plan for s905: land the scalar brick (dyadic filtration, sup = Borel, L2 convergence of E[f|D_n] -> f for bounded measurable f against any finite Borel measure via Levy upward + dominated convergence) in DyadicFiltration.lean, and the one-point-rule kill theorems (offset-alpha family incl. midpoint at the Dirac at 0; Lebesgue-average wrong-answer) in DyadicAveragedSampling.lean. The H-level x-dependent approximant and its polarization-linearity is the next unit.",
+          "timestamp": "2026-09-15T16:48:17.314754"
         }
       ],
       "provenance": "axiomatized",
-      "last_attempt_session": 826
+      "last_attempt_session": 905
     },
     {
       "attempts": 0,
@@ -41853,6 +41860,87 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "body": "# One-point dyadic sampling dies at a Dirac\n\nThe s900 countermodel killed left-endpoint dyadic sampling at a Dirac on `1 / 3`.\nThis file proves W2's reframing: the countermodel is about reading ONE POINT PER\nCELL, not about dyadic grids. The offset family (midpoint included) dies at a Dirac\non `0` for every `\u03b1 > 0`; an arbitrary one-point rule with an injective origin-cell\nsample sequence dies the same way; Lebesgue cell-averaging is blind to every\nsingleton at every PVM, so at the Dirac it reads `0` on `\ud835\udfd9_{0}` at every level\nwhile `E({0}) = 1` \u2014 convergence-where-it-happens is not a correctness criterion;\nand on the block symbol the Lebesgue readings alternate `2 / 3, 1 / 3, \u2026`, so the\nLebesgue rule has no limit either. Hypothesis form, `H = \u2102`, sorry-free, no axiom\ndeclared or consumed.",
+      "id": "dyadic_averaged_sampling",
+      "label": "One-point dyadic rules and Lebesgue averaging die at a Dirac (DyadicAveragedSampling)",
+      "phase": 1,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Kernel-checked kill theorems for the candidate replacements of the refuted left-endpoint step approximation (road-001 U3a). The offset-\u03b1 family (midpoint at \u03b1 = 1 over 2, left endpoint at \u03b1 = 0) has no limit at the Dirac PVM on 0 for every \u03b1 > 0 (offsetApprox_convergence_refuted, midpointApprox_convergence_refuted); any rule reading one point per dyadic cell with an injective origin-cell sample sequence dies the same way (onePointApprox_convergence_refuted); and Lebesgue cell-averaging is blind to every singleton at every PVM (lebesgueAvgApprox_indicator_singleton), so at the Dirac its readings on the indicator of {0} are constantly 0 - a convergent sequence (lebesgueAvgApprox_pointPVM_zero_indicator_tendsto) - while E({0}) = 1; and on the block symbol, the indicator of the union of every other dyadic block below 1, its readings at the Dirac alternate 2 over 3 and 1 over 3 along levels, so it has no limit at all (lebesgueAvgApprox_convergence_refuted). Hypothesis form, H = \u2102, no axiom consumed, every public declaration assert_pure_kernel.",
+      "relevance": "road-001 U3a is the open sampling-rule question left by the s900 refutation of weighted_stepFun_L2_convergence's consequence. W2 (s903) reframed the countermodel as an attack on reading one point per cell rather than on dyadic grids; this file proves that reframing and shows that convergence alone (the hconv argument of pvmIntegralOp) cannot certify a rule \u2014 only the identity of the integral of an indicator with the projection can. The averaging measure must be the spectral measure; that construction is the companion unit DyadicFiltration.lean (scalar grade, same session), and the operator that needs no sampling rule at all is offDiagOp in OffDiagOperator.lean (same session); the H-level averaged approximant is the unit after.",
+      "diffRationale": "Medium \u2014 the mechanism is the s900 single-surviving-cell argument at \u03b8 = 0, where the surviving index is n\u00b72\u207f and no floor computation is needed; the value is factoring it once (pointPVM_zero_cell_sum) so that three rules are refuted by one collapse, and noticing that the in-cell constraint \u03b1 < 1 is not needed.",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-09-15",
+      "ref": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean, JOURNAL/session-903.md",
+      "links": [
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.2",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
+        },
+        {
+          "title": "Rudin, Real and Complex Analysis, Ch. 6",
+          "url": "https://books.google.com/books?vid=ISBN9780070542341",
+          "type": "source"
+        },
+        {
+          "title": "Colbrook, Horning, Townsend 2020: Computing spectral measures of self-adjoint operators",
+          "url": "https://arxiv.org/abs/2006.01766",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "body": "# The dyadic filtration and the cell-averaged rule\n\nThe scalar half of road-001 U3a: the sigma-algebras generated by the dyadic\ncells form a filtration exhausting Borel(R); for any finite Borel measure and\nbounded measurable symbol the conditional expectation on the level-n dyadic\nsigma-algebra converges to the symbol in L^2 (Levy upward + dominated\nconvergence) and equals the explicit cell average a.e. Sorry-free; declares no\naxiom; every public declaration pinned pure-kernel.",
+      "id": "dyadic_filtration",
+      "label": "Dyadic filtration and the cell-averaged rule (DyadicFiltration)",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "The scalar half of road-001 U3a. Builds the dyadic filtration on the real line (sigma-algebras generated by the level-n dyadic cells), proves it exhausts the Borel sigma-algebra, and proves that for any finite Borel measure and any bounded measurable symbol the conditional expectation on the level-n dyadic sigma-algebra converges to the symbol in L^2 \u2014 via Mathlib's Levy upward theorem plus dominated convergence. Identifies that conditional expectation with the explicit cell average (integral over the owning cell divided by its measure) almost everywhere, and packages both statements in the complex-valued form the operator-level unit starts from. Exports the a.e. Levy statement on its own, and kernel-checks session 903's two kill-predictions at the scalar grade: for every offset alpha != 0 (midpoint included) a Dirac at 0 against the indicator of {0} defeats the offset-alpha one-point rule in L^2. The H-level operator, its linearity, and the strong convergence that would discharge pvmIntegralOp's hconv are the next unit and are not touched here.",
+      "relevance": "The left-endpoint dyadic sampling rule stepApprox is refuted at the operator level in PVMIntegration.lean (WeightedStepFunRefutation, s800/s900/s901) \u2014 the mass can sit where the rule never looks. Session 903 predicted that the midpoint and offset rules share the exposure; this module kernel-checks those two kills at the scalar grade (a Dirac at 0 against the indicator of {0}), and proves that the cell-averaged rule, which reads mass where it sits, converges at the scalar-measure grade mu = <x, E(.)x> for every finite measure \u2014 including a Dirac on a dyadic endpoint at every level, session 903's open question. It is the candidate rule for the operator-level unit; whether it can replace stepApprox inside the honest primitive is that unit's question, not settled here, and the cell weights' dependence on x is the obstacle it must clear.",
+      "diffRationale": "Three ingredients Mathlib lacks had to be built in-house: the exhaustion iSup_n dyadicSigma n = Borel(R) (a floor-function argument on Iio a), the identification of the comap conditional expectation with an explicit cell average (no partition-condExp lemma exists in Mathlib; proved from ae_eq_condExp_of_forall_setIntegral_eq via a countable disjoint-union split of every comap-measurable set), and the L^2 lift of the a.e. Levy statement under a uniform bound. The martingale convergence itself is Mathlib's.",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-09-15",
+      "ref": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean, JOURNAL/session-903.md",
+      "links": [
+        {
+          "title": "Ying & Degenne 2022, A Formalization of Doob's Martingale Convergence Theorems in mathlib",
+          "url": "https://arxiv.org/abs/2212.05578",
+          "type": "paper"
+        },
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.2",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
+        },
+        {
+          "title": "Doob, Stochastic Processes, Wiley (1953)",
+          "url": "https://www.wiley.com/en-us/Stochastic+Processes-p-9780471523697",
+          "type": "source"
+        },
+        {
+          "title": "Conditional expectation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Conditional_expectation",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
       "body": "# Hille-Yosida Theorem and Lumer-Phillips Theorem\n\nThis file proves the Hille-Yosida generation theorem and the Lumer-Phillips\ntheorem, characterizing generators of C\u2080-contraction semigroups.\n\n## Main definitions\n\n* `PhysProof.yosidaApprox` \u2014 the Yosida approximation A_r = -r\u00b2R(r,A) - rI.\n\n## Main results\n\n* `PhysProof.hille_yosida_forward` \u2014 if A generates a contraction semigroup,\n  then A is closed and (0,\u221e) \u2286 \u03c1(A).\n* `PhysProof.hille_yosida` \u2014 A generates a contraction semigroup iff A is closed\n  and (0, \u221e) \u2286 \u03c1(A) with \u2016R(r,A)\u2016 <= 1/r.\n* `PhysProof.lumer_phillips` \u2014 A generates a contraction semigroup iff A is closed,\n  dissipative (Re\u27e8Ax, x\u27e9 <= 0), and Ran(A - rI) = H for some r > 0.\n\n## Physics context\n\nThe Hille-Yosida theorem is the non-unitary analog of Stone's theorem.\nIt characterizes which operators generate C\u2080-contraction semigroups via\nresolvent conditions. The Lumer-Phillips theorem gives a more practical\ncharacterization via dissipativity.\n\n## References\n\n* Engel & Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Ch. II\n* Pazy, *Semigroups of Linear Operators and Applications to PDEs*, Ch. 1",
       "id": "hille_yosida",
@@ -41985,6 +42073,66 @@
           "title": "Self-adjoint operator (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Self-adjoint_operator",
           "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "body": "# The bounded spectral integral operator, off the diagonal (Reed\u2013Simon Thm VII.2, minus multiplicativity)\n\n`SpectralMeasure.lean` ends with the polarised off-diagonal spectral integral\n`offDiagIntegral E f x y = \u222b f d\u03bc_{x,y}` (four Bochner integrals against the\ndiagonal measures of `x \u00b1 y`, `x \u00b1 i y`), proved to integrate against the\ncomplex measure `\u03bc_{x,y}` on indicators and to be sesquilinear in `(x, y)` at\nthe indicator level. Its docstring names \"the general-f lift\" of that\nsesquilinearity as the next brick. This file is that brick, and the two that\nfollow it in Reed & Simon's proof of Theorem VII.2: the sharp bound\n`\u2016\u222b f d\u03bc_{x,y}\u2016 \u2264 \u2016f\u2016\u221e \u2016x\u2016 \u2016y\u2016`, and the Riesz representation of the resulting\nbounded sesquilinear form by a bounded operator `T_f` with\n`\u27eax, T_f y\u27eb = \u222b f d\u03bc_{x,y}`.\n\nThe construction is TOTAL on (bounded, measurable) symbols. There is no\nsampling rule, no dyadic grid, no convergence hypothesis. That is the point:\n`PVMIntegration.integralBounded` binds its body to the axiom\n`weighted_stepFun_L2_convergence`, whose left-endpoint sampling rule was\nrefuted at s900-s901 (section `WeightedStepFunRefutation`). The Reed-Simon\nroute never samples: a bounded measurable `f` is the pointwise limit of simple\nfunctions `s\u2099` under a uniform ceiling `\u2016s\u2099\u2016 \u2264 \u2016f\u2016\u221e` (Mathlib's\n`StronglyMeasurable.approxBounded`), every identity is bookkeeping on the\nsimple functions, and dominated convergence carries it to `f`.\n\n## What this file does NOT do\n\nIt does not yet replace `integralBounded`'s consumers. It is stated at the\nall-sets `ProjectionValuedMeasure` grade \u2014 the grade `integralBounded` lives\nat, and the one whose existence at continuous spectrum is CH-sensitive\n(`BorelPVM.lean` header) \u2014 so the `BorelPVM` companion is a later unit; every\nprojection this file evaluates is on a measurable set, so that transfer is\nexpected to be routine. It does not prove multiplicativity, so it is the\nbounded *spectral integral* of Rudin 12.21, not yet the *-homomorphism of\nReed & Simon VII.2(a). And it does not retire the sampling-rule framing of\nroad-001 U3a by itself: the scalar cell-average theorem\n(`DyadicFiltration.lean`) and the kill theorems (`DyadicAveragedSampling.lean`,\nboth same session) answer which sampling rule survives one-point sampling,\nwhile this file shows that *existence* needs no sampling at all; whether the\nroad records the sampling route as retired is a `.roads.json` decision. The\nbridge theorems `integralBounded = offDiagOp` for continuous symbols (through\n`integralBoundedContinuous`), the restatement of the downstream API on\n`offDiagOp`, and the multiplicativity `offDiagOp (f g) = offDiagOp f \u2218 offDiagOp g`\nare the next units. Charter Layer 1 (in-house spectral theory).",
+      "id": "off_diag_operator",
+      "label": "Spectral integral operator off the diagonal (OffDiagOperator)",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "spectral_measure"
+      ],
+      "desc": "The Reed-Simon construction of the bounded spectral integral operator (the bounded Borel calculus minus multiplicativity, which is a later unit) from the polarised off-diagonal spectral integral, total on bounded measurable symbols with no sampling rule and no convergence hypothesis. For every bounded measurable f the form B_f(x,y) = \u222b f d\u03bc_{x,y} is proved sesquilinear with Reed-Simon's constant, \u2016B_f(x,y)\u2016 \u2264 C \u2016x\u2016 \u2016y\u2016 for any pointwise bound C (simple-function fibre sums + Cauchy-Schwarz over the fibres + dominated convergence), packaged as a continuous sesquilinear map offDiagForm, and represented by Riesz as the bounded operator offDiagOp with \u27eax, offDiagOp f y\u27eb = \u222b f d\u03bc_{x,y}, unique with that property (eq_offDiagOp_of_inner), \u2016offDiagOp f\u2016 \u2264 C, offDiagOp 1_S = E(S), adjoint = offDiagOp (conj f). Stated at the all-sets ProjectionValuedMeasure grade, the grade integralBounded lives at; the BorelPVM companion is a later unit. Zero sorry, pure kernel.",
+      "relevance": "This is a candidate honest replacement, on the road-001 U3a charter road, for the sampling-rule framing of the bounded functional calculus; whether the road retires that framing is a road-record decision, not this module's claim. PVMIntegration's integralBounded binds its body to a step-function convergence axiom whose left-endpoint sampling rule was refuted in s900-s901 (WeightedStepFunRefutation). The Reed-Simon construction needs no sampling rule at all: bounded measurable symbols are uniform limits of simple functions under a fixed ceiling, and everything the operator needs is bookkeeping on the simple functions plus dominated convergence. This module does NOT yet migrate integralBounded's consumers; the bridge theorems and API restatements are the next units.",
+      "diffRationale": "The general-f lift of sesquilinearity was the named next brick of the offDiagIntegral docstring. The route that lands the SHARP constant (Reed-Simon's \u2016f\u2016\u221e rather than 2\u2016f\u2016\u221e from the scaling argument on the quadratic bound) goes through an explicit fibre-sum formula for simple functions, a finite Cauchy-Schwarz over the spectral fibres with the total-mass identity \u03a3 \u2016E(A_c)x\u2016\u00b2 = \u03bc_x(\u22c3 A_c) \u2264 \u2016x\u2016\u00b2, and Mathlib's StronglyMeasurable.approxBounded with dominated convergence; the instance diamond on the real scalar action of \u2102 (s665) had to be routed around at the measure level.",
+      "ref": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean, docs/YANG-MILLS-CONSTRUCTION.md",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-09-15",
+      "links": [
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.2 / VII.3",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
+        },
+        {
+          "title": "Rudin, Functional Analysis, Thm 12.21 (bounded Borel calculus from a resolution of the identity)",
+          "url": "https://archive.org/details/functionalanalys00rudi",
+          "type": "source"
+        },
+        {
+          "title": "Schm\u00fcdgen, Unbounded Self-adjoint Operators on Hilbert Space, Ch. 4",
+          "url": "https://doi.org/10.1007/978-94-007-4753-1",
+          "type": "source"
+        },
+        {
+          "title": "Borel functional calculus (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Borel_functional_calculus",
+          "type": "wiki"
+        },
+        {
+          "title": "Mathlib: InnerProductSpace.continuousLinearMapOfBilin (Riesz for sesquilinear forms)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Dual.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Mathlib: MeasureTheory.tendsto_integral_of_dominated_convergence",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Integral/DominatedConvergence.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Mathlib: MeasureTheory.StronglyMeasurable.approxBounded",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Function/StronglyMeasurable/Basic.html",
+          "type": "mathlib"
         }
       ],
       "axiom_count": 0,
@@ -45526,9 +45674,9 @@
       ],
       "witness_level": "intended",
       "domain": "metamathematics",
-      "desc": "The decidable half of the verification asymmetry stated DIRECTLY on PhysProof's fuel-bounded Brainfuck interpreter, so that it_from_bit is literally an instance of it rather than an analogue. (i) BFFuelBoundedAgree S fuel p p' \u2014 two BF programs agree on every input in a finite set S within a fuel budget \u2014 is a finite conjunction of Option (List UInt8) equalities and its Decidable instance is inferred; it is reflexive, symmetric, transitive and antitone in S. (ii) The specification gap in miniature, with its one exception named: at fuel 0 every pair of NONEMPTY programs agrees vacuously (bfFuelBoundedAgree_zero_of_ne_nil), because bfRun p s 0 = none for p \u2260 [] \u2014 but the empty program halts at fuel 0 with output [] (bfRunOnInput_nil_zero). (iii) A halted run is stable under more fuel: bfRun p s k = some t \u2192 bfRun p s (k + n) = some t (bfRun_add_of_eq_some, induction on fuel), with corollaries for bfRunOnInput and for agreement of halted runs (bfFuelBoundedAgree_of_le). (iv) BFFuelBoundedMeets S enc fuel p oracle \u2014 a program meets a specification, written on the physics side and reached through an encoder \u2014 is decidable for the same reason; two programs meeting one oracle agree on the encoded set. (v) THE INSTANCE: with gapOracle spec := some [if hasGap spec then 1 else 0], the 102-instruction gap detector meets gapOracle on every finite set of spectra at every fuel above each member's bound (gapDetector_meets_gapOracle, from gapDetectorUnary_correct); meeting gapOracle is exactly the it_from_bit equivalence for any program (it_from_bit_of_meets); and it_from_bit itself is recovered statement-for-statement through the layer (it_from_bit_via_meets). (vi) The decidable half made literal \u2014 gapDetector_meets_gapOracle_three_spectra closes by pure-kernel decide on three spectra at fuel 1400 in about 70 ms of kernel time. (vii) The limit: agreement on every finite set at every budget is extensional equality of bfRunOnInput (bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree). Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded, no native_decide.",
+      "desc": "The decidable half of the verification asymmetry stated DIRECTLY on PhysProof's fuel-bounded Brainfuck interpreter, so that it_from_bit is literally an instance of it rather than an analogue. (i) BFFuelBoundedAgree S fuel p p' \u2014 two BF programs agree on every input in a finite set S within a fuel budget \u2014 is a finite conjunction of Option (List UInt8) equalities and its Decidable instance is inferred; it is reflexive, symmetric, transitive and antitone in S. (ii) The specification gap in miniature, with its one exception named: at fuel 0 every pair of NONEMPTY programs agrees vacuously (bfFuelBoundedAgree_zero_of_ne_nil), because bfRun p s 0 = none for p \u2260 [] \u2014 but the empty program halts at fuel 0 with output [] (bfRunOnInput_nil_zero). (iii) A halted run is stable under more fuel: bfRun p s k = some t \u2192 bfRun p s (k + n) = some t (bfRun_add_of_eq_some, induction on fuel), with corollaries for bfRunOnInput and for agreement of halted runs (bfFuelBoundedAgree_of_le). (iv) BFFuelBoundedMeets S enc fuel p oracle \u2014 a program meets a specification, written on the physics side and reached through an encoder \u2014 is decidable for the same reason; two programs meeting one oracle agree on the encoded set. (v) THE INSTANCE: with gapOracle spec := some [if hasGap spec then 1 else 0], the 102-instruction gap detector meets gapOracle on every finite set of spectra at every fuel above each member's bound (gapDetector_meets_gapOracle, from gapDetectorUnary_correct); meeting gapOracle is exactly the it_from_bit equivalence for any program (it_from_bit_of_meets); and it_from_bit itself is recovered statement-for-statement through the layer (it_from_bit_via_meets). (vi) The decidable half made literal \u2014 gapDetector_meets_gapOracle_three_spectra closes by pure-kernel decide on three spectra at fuel 1400 in about 70 ms of kernel time. (vii) The limit: agreement on every finite set at every budget is extensional equality of bfRunOnInput (bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree). (viii) THE BITMAP INSTANCE (s905): the equivalence is encoder-general (it_from_bit_of_meets', pure kernel, from which the unary form is re-derived), and the 32-byte bitmap detector meets gapOracle on every finite set of spectra whose levels are below 256 at every fuel of at least 40000 (gapDetectorBitmap_meets_gapOracle, from gapDetectorBitmap_correct, with it_from_bit_bitmap_on_finset and it_from_bit_via_meets_bitmap as the twins of the unary chain and a kernel-executed instance on [0, 2] in about a second) \u2014 but those three theorems are COMPILER-TRUSTED, inheriting 23 native_decide sites through gapDetectorBitmap_correct, so they carry assert_no_sorry only, while the encoder-general theorem, the unary instance and the bitmap fuel-monotonicity twin are pure kernel. Zero sorrys; no axiom declared and no native_decide in this file; every theorem except the three that go through gapDetectorBitmap_correct is assert_pure_kernel-guarded.",
       "relevance": "VerificationAsymmetry (s902) proved the needle/haystack asymmetry for Mathlib's partial-recursive codes and said, in its narrative, that it_from_bit lives in the finite decidable regime \"by analogy\" \u2014 the Brainfuck interpreter was never the object of FuelBoundedAgree. TegmarkIPAM's bridge C25 (a_self_exported_algorithm_exists) rests on that analogy. This module removes it: the agreement predicate is stated on bfRunOnInput itself, the gap detector is shown to meet a specification written on FiniteSpectrum through the unary encoder, and it_from_bit is re-derived as the singleton instance. Because bfRun is structural recursion on fuel, the kernel executes the interpreter under decide \u2014 the path Mathlib's well-founded evaln cannot take \u2014 so the \"decidable half\" is not just decidable in principle but kernel-checked in practice, with the wall-time measured and recorded.",
-      "diffRationale": "Medium by the carry-forward's own estimate; in the event every statement closed on its first probe. The one named risk \u2014 fuel monotonicity of a halted run \u2014 is a two-case induction on fuel generalising program and state, because bfRun is structural on fuel and bfRun p s 0 = some t forces p = []. The it_from_bit instance is an eta-expansion of gapDetectorUnary_correct once the specification predicate is generalised over an encoder, which is what lets the oracle live on spectra (where hasGap is defined) while the program runs on bytes \u2014 no decode-of-unary lemma is needed. Zero sorrys, zero axioms.",
+      "diffRationale": "Medium by the carry-forward's own estimate; in the event every statement closed on its first probe. The one named risk \u2014 fuel monotonicity of a halted run \u2014 is a two-case induction on fuel generalising program and state, because bfRun is structural on fuel and bfRun p s 0 = some t forces p = []. The it_from_bit instance is an eta-expansion of gapDetectorUnary_correct once the specification predicate is generalised over an encoder, which is what lets the oracle live on spectra (where hasGap is defined) while the program runs on bytes \u2014 no decode-of-unary lemma is needed. Zero sorrys, zero axioms. The s905 bitmap instance is the same eta-expansion on gapDetectorBitmap_correct with the e < 256 side condition carried on the members of the Finset; its trust grade is that theorem's (23 native_decide sites), not this file's, and the guards say so.",
       "ref": "Tegmark, IPAM 2026 lecture (YouTube nRrt7AczYV4) 37:03\u201338:36 and 42:14\u201343:15; Tegmark & Omohundro, arXiv:2309.01933 (2023); Dalrymple et al., arXiv:2405.06624 (2024); Wheeler, Information, Physics, Quantum (1990); Winskel, The Formal Semantics of Programming Languages (1993) ch. 4; PhysProof docs/AXIOM-LEDGER.md \u00a73 (s787)",
       "url": "https://physproof.thisness.us/extractable-fraction",
       "links": [

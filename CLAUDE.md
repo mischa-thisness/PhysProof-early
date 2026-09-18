@@ -284,7 +284,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-11T20:19:02-06:00 -->
+<!-- Last updated: 2026-09-17T19:58:46-06:00 -->
 
 ## Current Project State
 
@@ -317,15 +317,15 @@ Build completed successfully.
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       904 sessions
+       905 sessions
 
 ### Next Priority
-1. **road-001 U3a, from s903 W2's plan**
-   (`PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean`, new):
-   the two kill-predictions as counterexample theorems first (midpoint at an
-   odd level = left endpoint at the next even level; the offset-α family
-   against a Dirac at 0), then the cell-averaged approximant `𝔼[f | 𝒟ₙ]` on
-   the dyadic filtration and its L² convergence for bounded measurable `f`
-   against a finite measure from `Mathlib/Probability/Martingale/Convergence.lean`.
-   HARD, ~250 lines; run it first and alone. Unchanged by this session, which
+1. **road-001 U3a-ii, the continuous bridge** (`OffDiagOperator.lean`, ~120
+   lines, EASY-MEDIUM): `integralBounded E f _ _ = offDiagOp E f _ _` for
+   continuous bounded `f` through `integralBoundedContinuous` — show
+   `⟪x, stepApprox E f n y⟫ → ∫ f dμ_{x,y}` (the Heine–Cantor leg is
+   `weighted_stepFun_L2_convergence_continuous`) and close with
+   `eq_offDiagOp_of_inner`. This is the theorem U3a's own verify line names.
+2. **U3a-iii, multiplicativity** (~200 lines, MEDIUM): `offDiagOp (f·g) =
+   offDiagOp f ∘ offDiagOp g` via `proj_inter` through the fibre-sum formula
 - …(truncated — see latest journal)

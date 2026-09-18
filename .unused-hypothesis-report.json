@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-12T02:18:41.879615+00:00",
+  "generated": "2026-09-18T01:58:26.234230+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -940,6 +940,18 @@
       "proof_preview": "by   intro a b hab   simp only [bisectStepsNeeded]   apply Nat.add_le_add_right   apply log2Ceil_mono   have : (0 : \u211a) \u2264 2 * (\u2191a + 1) := by positivity   have : "
     },
     {
+      "name": "blockCell_disjoint_of_lt",
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 808,
+      "unused": [
+        "hij"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [blockCell, blockCell, Set.disjoint_left]   rintro t \u27e8h1, _\u27e9 \u27e8_, h4\u27e9   have hle : (1 : \u211d) / (2 : \u211d) ^ (2 * (j + m)) \u2264 1 / (2 : \u211d) ^ (2 * (i + m) + 1) :="
+    },
+    {
       "name": "born_rule_equal_coefficients",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
       "line": 942,
@@ -1492,6 +1504,18 @@
       "proof_preview": "by   unfold LatticeMassGap   rw [neg_div, neg_pos]   apply div_neg_of_neg_of_pos   \u00b7 exact Real.log_neg (by positivity) ((div_lt_one hev\u2080).mpr hratio)   \u00b7 exact"
     },
     {
+      "name": "lebesgueAvgApprox_blockSymbol_even",
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 913,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [lebesgueAvgApprox_pointPVM_zero _ _ (by omega), integral_blockSymbol_Ico,     blockSet_inter_even, volume_blockTail, ENNReal.toReal_ofReal (by positivi"
+    },
+    {
       "name": "linear_interp_error_bound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
       "line": 484,
@@ -1730,6 +1754,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   intro r\u2081 r\u2082 hr   unfold petzRecoveryBound   apply mul_le_mul_of_nonneg_left _ hC.le   apply Real.exp_le_exp.mpr            nlinarith"
+    },
+    {
+      "name": "pointPVM_zero_cell_sum",
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 335,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h2n : (0 : \u211d) < (2 : \u211d) ^ n := pow_pos (by norm_num) n   have hk\u2080_range : n * 2 ^ n \u2208 Finset.range (2 * n * 2 ^ n) := by     rw [Finset.mem_range]    "
     },
     {
       "name": "positiveSelfAdjoint_sqrtExists",
@@ -2177,10 +2213,10 @@
     }
   ],
   "stats": {
-    "total_findings": 175,
+    "total_findings": 178,
     "findings_with_3plus": 15,
     "high_confidence": 14,
-    "low_confidence": 161,
+    "low_confidence": 164,
     "high_confidence_3plus": 3
   }
 }
