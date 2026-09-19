@@ -1791,6 +1791,11 @@
           "at": "2026-09-18",
           "session": 905,
           "note": "Merge 8b0a50c80 landed the Mac line: prop-2026-08-12-008 (10037ff24) and prop-2026-08-19-002 (a1ff01f69) are now implemented on main and carry the Mac line's approved status; prop-2026-08-12-010's deploy fixes (7d09e3b72, 2bfbb6d2b) are on main too, but that proposal remains expired in both queues. The HOLD is released."
+        },
+        {
+          "at": "2026-09-19",
+          "session": 905,
+          "note": "prop-2026-08-19-001 (papers masthead on a landscape phone): Mischa chose option (B) \u2014 compaction on short viewports plus dateline and disclaimer at 12px/1.4 (measured: /awareness first prose at 844x390 from 789px to about 534px, about 1.4 screens; four pillar papers reach the fold). The AWARENESS disclaimer stays visible; nothing is hidden. Files: dashboard/src/lib/satellite-chrome.js and tests/dashboard-mobile-audit.js (a report-only paperFold measurement, no gate)."
         }
       ]
     }
