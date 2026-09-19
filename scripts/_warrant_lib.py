@@ -103,3 +103,42 @@ def actionable_short_names(registry: Dict, census: Dict) -> Set[str]:
     return {decl.split(".")[-1]
             for decl, rec in carrier_map(registry, census).items()
             if not rec["is_refutation_artifact"]}
+
+
+def module_contamination(registry: Dict, census: Dict) -> List[Dict]:
+    """Per-module contamination (prop-2026-08-12-014, s905): for every module
+    holding at least one carrier, {module, actionable_carriers,
+    artifact_carriers, total_decls, fraction}.
+
+    The numerator is the module's NON-artifact carriers; a module whose only
+    carriers are refutation artifacts contributes 0. The denominator is
+    census `module_totals[m].pure + impure`, i.e. every scanned declaration of
+    the module. When the census predates module_totals, or lacks the module,
+    `total_decls` and `fraction` are None: an unavailable denominator is
+    reported as unavailable, never fabricated.
+
+    Sorted by fraction descending (None last), then actionable carriers
+    descending, then module name. A module where 1 of 2 declarations is
+    contaminated ranks above one where 2 of 8 are, although the second has
+    more carriers."""
+    totals = census.get("module_totals")
+    rows: Dict[str, Dict] = {}
+    for rec in carrier_map(registry, census).values():
+        mod = rec.get("module") or "?"
+        row = rows.setdefault(mod, {"module": mod, "actionable_carriers": 0,
+                                    "artifact_carriers": 0})
+        if rec["is_refutation_artifact"]:
+            row["artifact_carriers"] += 1
+        else:
+            row["actionable_carriers"] += 1
+    out: List[Dict] = []
+    for mod, row in rows.items():
+        entry = totals.get(mod) if isinstance(totals, dict) else None
+        total = None
+        if isinstance(entry, dict):
+            total = int(entry.get("pure", 0)) + int(entry.get("impure", 0))
+        fraction = row["actionable_carriers"] / total if total else None
+        out.append({**row, "total_decls": total or None, "fraction": fraction})
+    out.sort(key=lambda r: (r["fraction"] is None, -(r["fraction"] or 0.0),
+                            -r["actionable_carriers"], r["module"]))
+    return out

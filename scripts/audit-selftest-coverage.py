@@ -65,6 +65,7 @@ DETECTORS = [
     "detect-phantom-enforcement",
     "detect-unwitnessed-structure",
     "detect-unrealized-clause",
+    "detect-warrant-empty",  # s905, prop-2026-08-12-014
 ]
 
 PLUMBING = ("main", "self_test", "selftest", "write_report", "render",

@@ -322,7 +322,9 @@ declaration, recording a human verdict rather than silencing a class:
 
 Every detector ships a planted-fraud fixture in `tests/honesty-fraud-corpus/`
 carrying **both** positives and negative controls, and `make rigor-selftest`
-runs all eleven. An unvalidated detector is an unsupported claim.
+runs all twelve (the twelfth, `detect-warrant-empty`, keeps its fixtures inline
+in its `--self-test`; see the s905 section below). An unvalidated detector is
+an unsupported claim.
 
 **And a fixture that never reaches a branch does not validate it** (s859–s861,
 `pexp-859-01`). Four confirmed instances: `detect-unrealized-clause`'s index
@@ -495,3 +497,38 @@ the `assert_pure_kernel`-guarded `it_from_bit` must be pure, and
 (docs/AXIOM-LEDGER.md §1). **Report-form only — no gate**, per the
 never-gate-on-a-first-run rule; the hits above were read against source before
 this section was written.
+
+---
+
+## Session 905 addition — warrant-empty joins the roster (twelfth)
+
+`make warrant-empty` (now the LAST step of `make rigor`) ·
+`scripts/detect-warrant-empty.py` (+ `--self-test`, in `make rigor-selftest`) ·
+report: `.warrant-empty-report.json`
+
+The s887 detector joins `.refuted-axioms.json` against the census above: every
+declaration whose closure carries a kernel-refuted axiom is warrant-empty. s905
+(prop-2026-08-12-014) added three things.
+
+1. **Freshness by mtime.** The age rule (14 days) printed no banner over a 9-day-
+   old census that predated the s905 deletions, which listed ten deleted
+   declarations as live carriers. Fresh now means the census's `lean_max_mtime`
+   equals the tree's, which is the census's own cache key. Anything else prints
+   a STALE banner.
+2. **Contamination by module, as a fraction.** Actionable carriers / all declarations
+   of the module. The denominator is the census's new additive `module_totals`
+   key, built from the Lean query's per-row module. When the census predates
+   the key, the denominator is reported unavailable, not invented. A fixture
+   pins the order: 1/2 ranks above 2/8.
+3. **Registry consistency (advisory, read off the census).** A *stale member*
+   is a registered axiom that is no longer declared. An *unregistered
+   candidate* is a declared axiom with a refutation-shaped sibling
+   (`_yields_false` / `_refuted`, stems stripped of `_hypothesis`, `_general`,
+   `_axiom`). The check never edits the registry.
+
+It runs last in `make rigor` because it exits 2 on a missing census, which would
+abort the steps after it. It is not in `scripts/rigor-summary.py`: that
+script's severity walker would read a silent 0 from a report with no severity
+field. It is not in INTEGRITY_CHECKS, under the three-clean-runs rule. The
+first fresh run (s905): 11 carriers, 9 actionable, headline 4, one module
+(PVMIntegration, 9/221), 0 stale members, 0 unregistered candidates.

@@ -1268,6 +1268,10 @@ trust-factor: ; @python3 scripts/trust-factor.py --summary
 # never a gate until the D3 taxonomy decision lands (never-gate-on-first-run).
 warrant-empty: ; @python3 scripts/detect-warrant-empty.py
 warrant-empty-selftest: ; @python3 scripts/detect-warrant-empty.py --self-test
+# refuted-debt-prose (s905, prop-2026-08-12-012): prose that calls a KERNEL-REFUTED
+# axiom "debt". Report-form only, not in INTEGRITY_CHECKS (three-clean-runs rule).
+refuted-debt-prose: ; @python3 scripts/detect-refuted-called-debt.py
+refuted-debt-prose-selftest: ; @python3 scripts/detect-refuted-called-debt.py --self-test
 # statement-audit (s887, reform R2): scaffold the four s852/s855 obligations
 # for a hard target BEFORE attempts. Usage: make statement-audit TARGET=<name>
 statement-audit:
@@ -1276,7 +1280,7 @@ ifndef TARGET
 else
 	@python3 scripts/statement-audit-scaffold.py --target "$(TARGET)"
 endif
-.PHONY: warrant-empty warrant-empty-selftest statement-audit
+.PHONY: warrant-empty warrant-empty-selftest statement-audit refuted-debt-prose refuted-debt-prose-selftest
 # roads (s887, reform R1): construction-shaped work objects with salvage units.
 roads: ; @python3 scripts/road.py list
 road-next: ; @python3 scripts/road.py next
@@ -1488,6 +1492,7 @@ rigor:
 	@$(MAKE) --no-print-directory phantom-params
 	@$(MAKE) --no-print-directory witness-census
 	@$(MAKE) --no-print-directory unrealized-clause
+	@$(MAKE) --no-print-directory warrant-empty
 
 # Every new detector ships a planted-fraud fixture with BOTH positives and
 # negative controls. An unvalidated detector is an unsupported claim, so this
@@ -1537,7 +1542,7 @@ rigor-selftest:
 	    detect-construction-tautology detect-kernel-trust-extension \
 	    detect-conjunct-dependence detect-orphan-premise \
 	    detect-phantom-enforcement detect-unwitnessed-structure \
-	    detect-unrealized-clause; do \
+	    detect-unrealized-clause detect-warrant-empty; do \
 	  count=$$((count + 1)); \
 	  if python3 scripts/$$s.py --self-test >/dev/null 2>&1; then \
 	    printf "  PASS  %s\n" "$$s"; \

@@ -26,11 +26,23 @@ Python-side joins can disambiguate short names by file.
 Output: `.axiom-closure-census.json`
   { generated, lean_max_mtime, scanned, pure, impure_count,
     impure: { "<full.decl.name>": {"module": "...", "axioms": [...]}, ... },
-    carriers: { "<axiom full name>": [decl, ...], ... } }
+    carriers: { "<axiom full name>": [decl, ...], ... },
+    module_totals: { "<module>": {"pure": n, "impure": m}, ... } }
+
+`module_totals` (prop-2026-08-12-014, s905) is the per-module denominator for
+warrant-empty contamination fractions (`_warrant_lib.module_contamination`).
+The Lean query prints the declaring module on every PURE_NAME row, so the
+pure half is attributed by the kernel's own module index, not guessed from a
+name. A PURE_NAME row with no module column is NOT attributed to a placeholder
+module: it stays uncounted, and the self-test invariant sum(pure) == pure then
+fails. That is what makes a dropped module column visible.
 
 Sibling `.axiom-closure-pure.json` (gitignored): {lean_max_mtime, pure_names}.
+Its format is unchanged (names only); genuine-closure-check.py and
+build-proof-atlas.py read it.
 
 Cache: keyed on the max mtime of PhysProof/**/*.lean (like .kernel-sorry-db).
+A cached census without `module_totals` (written before s905) is a cache miss.
 `--force` re-runs. Requires a successful `lake build` (stale oleans → the
 `lake env lean` call fails; the script then exits 2 without touching the cache).
 
@@ -44,6 +56,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -77,13 +90,13 @@ open Lean in
     let axioms ← Lean.collectAxioms name
     let extra := axioms.filter fun a =>
       !(a == ``propext || a == ``Classical.choice || a == ``Quot.sound)
+    let modName := match env.getModuleIdxFor? name with
+      | some idx => toString (env.header.moduleNames[idx.toNat]!)
+      | none => "?"
     if extra.isEmpty then
       pure.modify (· + 1)
-      rows.modify (·.push s!"PURE_NAME\t{name}")
+      rows.modify (·.push s!"PURE_NAME\t{name}\t{modName}")
     else
-      let modName := match env.getModuleIdxFor? name with
-        | some idx => toString (env.header.moduleNames[idx.toNat]!)
-        | none => "?"
       let axs := ",".intercalate (extra.toList.map toString)
       rows.modify (·.push s!"{name}\t{modName}\t{axs}")
   IO.println "CENSUS_START"
@@ -141,11 +154,20 @@ def run_query(timeout: int):
                          "(stale build / missing .olean?)\n")
         sys.stderr.write((res.stderr or "")[:800] + "\n")
         return None
+    return {"generated": datetime.now(timezone.utc).isoformat(),
+            "lean_max_mtime": lean_max_mtime(),
+            **parse_query_output(res.stdout)}
+
+
+def parse_query_output(stdout: str) -> dict:
+    """The census body from the Lean query's stdout. It is a pure function, so
+    the self-test drives it with synthetic output."""
     scanned = pure = 0
     impure = {}
     pure_names = []
+    pure_by_module: dict[str, int] = {}
     inside = False
-    for line in res.stdout.splitlines():
+    for line in stdout.splitlines():
         if line.startswith("CENSUS_START"):
             inside = True
             continue
@@ -160,6 +182,9 @@ def run_query(timeout: int):
             pure = int(parts[1])
         elif parts[0] == "PURE_NAME":
             pure_names.append(parts[1])
+            # No module column → not attributed (see the module docstring).
+            if len(parts) >= 3 and parts[2]:
+                pure_by_module[parts[2]] = pure_by_module.get(parts[2], 0) + 1
         elif len(parts) == 3:
             name, mod, axs = parts
             impure[name] = {"module": mod,
@@ -170,9 +195,12 @@ def run_query(timeout: int):
             carriers.setdefault(a, []).append(name)
     for a in carriers:
         carriers[a].sort()
+    module_totals: dict[str, dict[str, int]] = {
+        m: {"pure": n, "impure": 0} for m, n in pure_by_module.items()}
+    for rec in impure.values():
+        module_totals.setdefault(rec["module"], {"pure": 0, "impure": 0})
+        module_totals[rec["module"]]["impure"] += 1
     return {
-        "generated": datetime.now(timezone.utc).isoformat(),
-        "lean_max_mtime": lean_max_mtime(),
         "scanned": scanned,
         "pure": pure,
         "impure_count": len(impure),
@@ -180,7 +208,87 @@ def run_query(timeout: int):
         "impure": dict(sorted(impure.items())),
         "carriers": dict(sorted(carriers.items(),
                                 key=lambda kv: (-len(kv[1]), kv[0]))),
+        "module_totals": dict(sorted(module_totals.items())),
     }
+
+
+def module_totals_violations(census: dict) -> list:
+    """Sum invariants tying module_totals to the census's own totals. Empty
+    means consistent. A dropped or misattributed module column breaks one."""
+    mt = census.get("module_totals")
+    if not isinstance(mt, dict):
+        return ["module_totals missing"]
+    fails = []
+    sum_pure = sum(int(v.get("pure", 0)) for v in mt.values())
+    sum_impure = sum(int(v.get("impure", 0)) for v in mt.values())
+    if sum_pure != census.get("pure"):
+        fails.append(f"sum(module pure) {sum_pure} != pure {census.get('pure')}")
+    if sum_pure + sum_impure != census.get("scanned"):
+        fails.append(f"sum(module pure+impure) {sum_pure + sum_impure} != "
+                     f"scanned {census.get('scanned')}")
+    records: dict[str, int] = {}
+    for rec in (census.get("impure") or {}).values():
+        records[rec.get("module")] = records.get(rec.get("module"), 0) + 1
+    bad = sorted(m for m in set(records) | set(mt)
+                 if records.get(m, 0) != int((mt.get(m) or {}).get("impure", 0)))
+    if bad:
+        fails.append(f"{len(bad)} module(s) whose impure count != their impure "
+                     f"records: {bad[:5]}")
+    return fails
+
+
+def cache_usable(census, cur_mtime: float) -> bool:
+    """A cached census is reused only when it measured THIS tree and carries
+    module_totals. One written before s905 lacks the key and is a cache miss."""
+    return (census is not None
+            and abs(census.get("lean_max_mtime", -1) - cur_mtime) < 1e-6
+            and "module_totals" in census)
+
+
+def _hermetic_checks() -> list:
+    """Synthetic-output fixtures for the parser, the invariants and the cache
+    rule. They need no Lean, so each branch is pinned even when the live
+    census happens to be consistent."""
+    fails = []
+    good = ("CENSUS_START\nSCANNED\t4\nPURE\t2\n"
+            "PURE_NAME\tPhysProof.a\tPhysProof.M\nPURE_NAME\tPhysProof.b\tPhysProof.N\n"
+            "PhysProof.c\tPhysProof.M\tsorryAx\nPhysProof.d\tPhysProof.N\tPhysProof.ax\n"
+            "CENSUS_END\n")
+    c = parse_query_output(good)
+    if c["module_totals"] != {"PhysProof.M": {"pure": 1, "impure": 1},
+                              "PhysProof.N": {"pure": 1, "impure": 1}}:
+        fails.append(f"(h1) module_totals mis-parsed: {c['module_totals']}")
+    if module_totals_violations(c):
+        fails.append(f"(h2) consistent fixture reported {module_totals_violations(c)}")
+    if c["_pure_names"] != ["PhysProof.a", "PhysProof.b"]:
+        fails.append(f"(h3) pure_names must stay names only: {c['_pure_names']}")
+    # The drop-module-column shape: PURE_NAME rows without their module.
+    dropped = re.sub(r"^(PURE_NAME\t[^\t\n]+)\t[^\n]*$", r"\1", good, flags=re.M)
+    if "PURE_NAME\tPhysProof.a\n" not in dropped:
+        fails.append("(h4) fixture construction failed to drop the module column")
+    elif not module_totals_violations(parse_query_output(dropped)):
+        fails.append("(h4) PURE_NAME rows without a module column passed the "
+                     "invariants")
+    # Sums agree but one impure decl is booked under the wrong module.
+    misbooked = dict(c, module_totals={"PhysProof.M": {"pure": 1, "impure": 2},
+                                       "PhysProof.N": {"pure": 1, "impure": 0}})
+    if not module_totals_violations(misbooked):
+        fails.append("(h5) a misattributed impure record passed the invariants")
+    stale = {"lean_max_mtime": 5.0, "impure": {}}
+    if cache_usable(stale, 5.0):
+        fails.append("(h6) a cached census without module_totals was reused")
+    if not cache_usable(dict(stale, module_totals={}), 5.0):
+        fails.append("(h7) a current census with module_totals was not reused")
+    if cache_usable(dict(stale, module_totals={}), 6.0):
+        fails.append("(h8) a census of a different tree was reused")
+    # Each invariant alone: a PURE total that disagrees with its PURE_NAME rows
+    # (only sum(pure) == pure sees it), and a SCANNED total that disagrees with
+    # the rows (only sum(pure+impure) == scanned sees it).
+    if not module_totals_violations(parse_query_output(good.replace("PURE\t2", "PURE\t3"))):
+        fails.append("(h9) a PURE total that disagrees with its rows passed")
+    if not module_totals_violations(parse_query_output(good.replace("SCANNED\t4", "SCANNED\t5"))):
+        fails.append("(h10) a SCANNED total that disagrees with the rows passed")
+    return fails
 
 
 def main() -> int:
@@ -197,12 +305,15 @@ def main() -> int:
                          "(PhysProof.it_from_bit) is pure; (c) a known-impure "
                          "anchor (yang_mills_existence_and_mass_gap carries "
                          "compact_simple_classification per docs/AXIOM-LEDGER.md) "
-                         "is impure with that axiom. Exit 1 on any failure.")
+                         "is impure with that axiom; (d) module_totals sum to "
+                         "pure and scanned, and each module's impure count "
+                         "matches its impure records; (h) hermetic parser / "
+                         "invariant / cache-rule fixtures. Exit 1 on any failure.")
     args = ap.parse_args()
 
     census = None if args.force else load_cache()
     cur = lean_max_mtime()
-    if census is not None and abs(census.get("lean_max_mtime", -1) - cur) < 1e-6:
+    if cache_usable(census, cur):
         src = "cached"
     else:
         census = run_query(args.timeout)
@@ -242,13 +353,21 @@ def main() -> int:
                               for a in rec["axioms"]):
             fails.append(f"(c) known-impure anchor {anchor_impure} does not "
                          f"carry compact_simple_classification here")
+        # (d) module_totals sum invariants on the LIVE census (s905).
+        fails.extend(f"(d) {v}" for v in module_totals_violations(census))
+        # (h) hermetic parser / invariant / cache-rule fixtures.
+        fails.extend(_hermetic_checks())
         if fails:
             for f in fails:
                 print(f"SELF-TEST FAIL {f}", file=sys.stderr)
             return 1
+        mt = census["module_totals"]
         print(f"axiom-closure-census self-test PASS: kernel-sorry-db ⊆ "
               f"sorryAx carriers ({len(sorry_carriers)}); {anchor_pure} pure; "
-              f"{anchor_impure} carries compact_simple_classification")
+              f"{anchor_impure} carries compact_simple_classification; "
+              f"module_totals over {len(mt)} modules sum to pure "
+              f"{census['pure']} and scanned {census['scanned']}; "
+              f"hermetic fixtures h1-h10 pass")
         return 0
 
     if args.summary or True:

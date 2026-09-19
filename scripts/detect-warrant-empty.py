@@ -22,11 +22,30 @@ Machine copy: `.warrant-empty-report.json`.
 
 REPORT-FORM ONLY — never a gate (the never-gate-on-first-run rule; wiring a
 gate is part of the D3 taxonomy decision, `prop-2026-08-20-002` + sibling).
-Exit 0 always except --self-test failures and a missing/stale census, which
-exit 2 (cannot-tell is never compliant — the verify-docs-read convention).
+Exit 0 always except --self-test failures and a missing or unreadable census
+or registry, which exit 2 (cannot-tell is never compliant — the
+verify-docs-read convention). A STALE census is still used, under a banner.
 
 DENOMINATORS (s788: report the denominator or the numerator is meaningless):
 census age, declarations scanned, registry size are all printed and recorded.
+
+s905 additions (prop-2026-08-12-014, the parts its closure half did not cover):
+  - FRESHNESS BY MTIME. The age rule alone missed the s905 instrument
+    finding: a 9-day-old census, predating that day's deletions, listed ten
+    deleted declarations as live carriers under no banner at all. The census
+    now counts as fresh only when its `lean_max_mtime` equals the tree's (the
+    census's own cache key, read via axiom-closure-census.lean_max_mtime).
+    Otherwise a STALE banner prints and `census_fresh` is recorded as false.
+  - BY MODULE (fraction). Actionable carriers / all declarations of the
+    module (census `module_totals`), ranked by fraction. The denominator is
+    reported unavailable, never fabricated, when the census predates it.
+  - REGISTRY CONSISTENCY (advisory; never edits the registry). It is read off
+    the CENSUS, not a grep, because a retired axiom's name can survive in a
+    docstring (ScalarField.lean). A STALE MEMBER is an active registry name
+    that is no census self-carrier. An UNREGISTERED CANDIDATE is a census
+    `*_yields_false` / `*_refuted` name whose stem (after stripping
+    `_hypothesis`, `_general`, `_axiom`), or the stem + `_axiom`, is a declared
+    axiom (a census self-carrier) that the registry does not list.
 
 Refutation theorems themselves legitimately carry the axiom (they refute it
 in hypothesis form and are `assert_not_axiom`-pinned, s800) — they are
@@ -44,18 +63,21 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import importlib.util
 import json
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Set
+from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _warrant_lib import carrier_map  # noqa: E402  (shared with classify-proof-kind.py, s888)
+from _warrant_lib import (  # noqa: E402  (shared with classify-proof-kind.py, s888)
+    axiom_matches, carrier_map, module_contamination, registry_axiom_names)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 REGISTRY_PATH = REPO_ROOT / ".refuted-axioms.json"
 CENSUS_PATH = REPO_ROOT / ".axiom-closure-census.json"
+PURE_PATH = REPO_ROOT / ".axiom-closure-pure.json"
 SORRY_DB_PATH = REPO_ROOT / ".sorry-db"
 REPORT_PATH = REPO_ROOT / ".warrant-empty-report.json"
 
@@ -63,13 +85,90 @@ REPORT_PATH = REPO_ROOT / ".warrant-empty-report.json"
 # still used — a stale measurement beats none — but the banner is mandatory).
 CENSUS_STALE_DAYS = 14
 
+REFUTATION_SUFFIXES = ("_yields_false", "_refuted")
+STEM_STRIP = ("_hypothesis", "_general", "_axiom")
+
 
 def _load_json(path: Path):
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)
 
 
-def analyze(registry: Dict, census: Dict, sorry_db: Optional[Dict]) -> Dict:
+def census_freshness(census: Dict, tree_mtime: Optional[float]) -> Optional[bool]:
+    """True iff the census measured THIS tree: its lean_max_mtime equals the
+    tree's, which is the census's own cache key. Either direction of mismatch
+    is stale (a newer file, or a deleted newest file). None = cannot tell."""
+    cm = census.get("lean_max_mtime")
+    if cm is None or not tree_mtime:
+        return None
+    try:
+        return abs(float(cm) - float(tree_mtime)) < 1e-6
+    except (TypeError, ValueError):
+        return None
+
+
+def refutation_stem(short: str) -> Optional[str]:
+    """`X_hypothesis_yields_false` → `X`; None when not refutation-shaped."""
+    for suf in REFUTATION_SUFFIXES:
+        if short.endswith(suf) and len(short) > len(suf):
+            stem = short[:-len(suf)]
+            break
+    else:
+        return None
+    changed = True
+    while changed:
+        changed = False
+        for s in STEM_STRIP:
+            if stem.endswith(s) and len(stem) > len(s):
+                stem = stem[:-len(s)]
+                changed = True
+    return stem
+
+
+def registry_consistency(registry: Dict, census: Dict,
+                         pure_names: Optional[Iterable[str]],
+                         pure_note: str = "") -> Dict:
+    """Advisory registry-vs-census check. `pure_names=None` means the pure
+    half cannot be read: impure names are still checked, and the result says
+    'cannot tell' for the rest instead of reporting a silent zero."""
+    impure = census.get("impure", {}) or {}
+    # An axiom carries itself; no theorem does. Self-carriers are the
+    # census's declared axioms.
+    self_carriers: Dict[str, List[str]] = {}
+    for decl, rec in impure.items():
+        if decl in (rec.get("axioms") or []):
+            self_carriers.setdefault(decl.split(".")[-1], []).append(decl)
+    all_self = [d for ds in self_carriers.values() for d in ds]
+    active = registry_axiom_names(registry)
+    stale = [n for n in active if not any(axiom_matches(d, n) for d in all_self)]
+    registered = {n.split(".")[-1] for n in active}
+
+    names = list(impure) + list(pure_names or [])
+    seen: Set[Tuple[str, str]] = set()
+    candidates: List[Dict] = []
+    for full in sorted(names):
+        stem = refutation_stem(full.split(".")[-1])
+        if stem is None:
+            continue
+        for cand in (stem, stem + "_axiom"):
+            if cand in self_carriers and cand not in registered \
+                    and (full, cand) not in seen:
+                seen.add((full, cand))
+                candidates.append({"refutation": full, "axiom": cand,
+                                   "axiom_decls": sorted(self_carriers[cand])})
+    return {
+        "stale_members": stale,
+        "unregistered_candidates": candidates,
+        "pure_names_available": pure_names is not None,
+        "pure_note": pure_note,
+        "names_checked": len(names),
+    }
+
+
+def analyze(registry: Dict, census: Dict, sorry_db: Optional[Dict],
+            tree_mtime: Optional[float] = None,
+            pure_names: Optional[Iterable[str]] = None,
+            pure_note: str = "") -> Dict:
     reg_names = [a["name"] for a in registry.get("axioms", []) if a.get("name")]
 
     # Carrier computation + artifact tagging live in scripts/_warrant_lib.py
@@ -121,10 +220,17 @@ def analyze(registry: Dict, census: Dict, sorry_db: Optional[Dict]) -> Dict:
         "registry_axioms": reg_names,
         "census_generated": census.get("generated"),
         "census_scanned": census.get("scanned"),
+        "census_lean_max_mtime": census.get("lean_max_mtime"),
+        "tree_lean_max_mtime": tree_mtime,
+        "census_fresh": census_freshness(census, tree_mtime),
         "carrier_count": len(carriers),
         "actionable_count": len(actionable),
         "headline_contamination_count": len(headline),
         "headline_contamination": headline,
+        "module_totals_available": isinstance(census.get("module_totals"), dict),
+        "by_module": module_contamination(registry, census),
+        "registry_consistency": registry_consistency(registry, census,
+                                                     pure_names, pure_note),
         "carriers": carriers,
     }
 
@@ -139,6 +245,38 @@ def _census_age_days(census: Dict) -> Optional[float]:
         return (now - ts).total_seconds() / 86400.0
     except ValueError:
         return None
+
+
+def _tree_lean_max_mtime() -> Optional[float]:
+    """The census's own cache key, computed by the census script itself
+    (imported, as build-proof-atlas.py does), so the two cannot drift."""
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "axiom_closure_census",
+            Path(__file__).resolve().parent / "axiom-closure-census.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.lean_max_mtime() or None
+    except Exception:  # noqa: BLE001 — cannot-tell, reported as such
+        return None
+
+
+def _load_pure_names(census: Dict) -> Tuple[Optional[List[str]], str]:
+    try:
+        pure = _load_json(PURE_PATH)
+    except (OSError, json.JSONDecodeError):
+        return None, f"{PURE_PATH.name} absent"
+    if abs((pure.get("lean_max_mtime") or -1.0)
+           - (census.get("lean_max_mtime") or -2.0)) > 1e-6:
+        return None, f"{PURE_PATH.name} out of step with the census"
+    return list(pure.get("pure_names") or []), f"{PURE_PATH.name} in step"
+
+
+def _utc(ts: Optional[float]) -> str:
+    if not ts:
+        return "unknown"
+    return datetime.datetime.fromtimestamp(float(ts), datetime.timezone.utc) \
+        .strftime("%Y-%m-%d %H:%M UTC")
 
 
 def run(json_out: bool) -> int:
@@ -158,7 +296,9 @@ def run(json_out: bool) -> int:
     except (OSError, json.JSONDecodeError):
         sorry_db = None  # degraded: raw carriers still reported
 
-    report = analyze(registry, census, sorry_db)
+    pure_names, pure_note = _load_pure_names(census)
+    report = analyze(registry, census, sorry_db, tree_mtime=_tree_lean_max_mtime(),
+                     pure_names=pure_names, pure_note=pure_note)
     try:
         with open(REPORT_PATH, "w", encoding="utf-8") as fh:
             json.dump(report, fh, indent=2)
@@ -176,6 +316,14 @@ def run(json_out: bool) -> int:
     print(f"warrant-empty: registry {report['registry_size']} axiom(s) × census "
           f"{report['census_scanned']} decls ({age_s}"
           f"{' — STALE, re-run make axiom-carriers' if stale else ''})")
+    if report["census_fresh"] is False:
+        print(f"  STALE CENSUS: it measured the Lean tree as of "
+              f"{_utc(report['census_lean_max_mtime'])}; the tree is now "
+              f"{_utc(report['tree_lean_max_mtime'])}. Every count below "
+              f"describes the older tree — re-run `make axiom-carriers`.")
+    elif report["census_fresh"] is None:
+        print("  census freshness: cannot tell (no lean_max_mtime in the census, "
+              "or the tree mtime is unreadable)")
     print(f"  carriers: {report['carrier_count']} "
           f"({report['actionable_count']} actionable + "
           f"{report['carrier_count'] - report['actionable_count']} refutation artifacts)")
@@ -187,6 +335,32 @@ def run(json_out: bool) -> int:
         print("  (no tracked done+genuine entry carries a refuted axiom; the "
               "actionable carriers are untracked declarations — the census "
               "list in .warrant-empty-report.json is the work queue)")
+
+    if report["by_module"]:
+        print("  by module (fraction = actionable carriers / module declarations):")
+        for r in report["by_module"]:
+            frac = "    n/a" if r["fraction"] is None else f"{r['fraction']:7.3f}"
+            den = "?" if r["total_decls"] is None else str(r["total_decls"])
+            art = (f"  (+{r['artifact_carriers']} refutation artifact"
+                   f"{'s' if r['artifact_carriers'] != 1 else ''})"
+                   if r["artifact_carriers"] else "")
+            print(f"    {frac}  {r['actionable_carriers']:>3}/{den:<5} {r['module']}{art}")
+        if not report["module_totals_available"]:
+            print("    (denominator unavailable: the census predates module_totals "
+                  "— re-run `make axiom-carriers`)")
+
+    rc = report["registry_consistency"]
+    print("  registry consistency (advisory; this detector never edits the registry):")
+    print(f"    stale members (registered, not a declared axiom in the census): "
+          f"{', '.join(rc['stale_members']) or 'none'}")
+    cands = rc["unregistered_candidates"]
+    scope = ("" if rc["pure_names_available"] else
+             f"  [pure-kernel names: CANNOT TELL — {rc['pure_note']}; "
+             f"impure names only]")
+    print(f"    unregistered refutation candidates: {len(cands) or 'none'}{scope}")
+    for c in cands:
+        print(f"      - {c['axiom']} is declared and unregistered; "
+              f"refutation-shaped: {c['refutation']}")
     return 0
 
 
@@ -280,6 +454,111 @@ def self_test() -> int:
     check("mutation-empty-reg", r0["carrier_count"] == 0
           and r0["headline_contamination_count"] == 0,
           "empty registry ⇒ zero findings (the registry is load-bearing)")
+
+    # ── s905: by-module fraction ranking (prop-2026-08-12-014) ──────────────
+    # A = 2/8 is listed FIRST, B = 1/2. Fraction order puts B first; the
+    # drop-sort (insertion order), count-sort and denominator=1 mutants all put
+    # A first. C holds only a refutation artifact, so it contributes 0.
+    reg3 = {"axioms": [{"name": "bad_axiom",
+                        "refutation_decls": ["bad_axiom_yields_false"]}]}
+    census3 = {
+        "impure": {
+            "A.x1": {"module": "A", "axioms": ["Z.bad_axiom"]},
+            "A.x2": {"module": "A", "axioms": ["Z.bad_axiom"]},
+            "B.y1": {"module": "B", "axioms": ["Z.bad_axiom"]},
+            "C.bad_axiom_yields_false": {"module": "C", "axioms": ["Z.bad_axiom"]},
+        },
+        "module_totals": {"A": {"pure": 6, "impure": 2},
+                          "B": {"pure": 1, "impure": 1},
+                          "C": {"pure": 3, "impure": 1}},
+    }
+    bm = analyze(reg3, census3, None)["by_module"]
+    check("rank-by-fraction",
+          [(r["module"], r["actionable_carriers"], r["total_decls"]) for r in bm]
+          == [("B", 1, 2), ("A", 2, 8), ("C", 0, 4)],
+          f"1/2 outranks 2/8 though it has fewer carriers: "
+          f"{[(r['module'], r['fraction']) for r in bm]}")
+    c_row = next((r for r in bm if r["module"] == "C"), {})
+    check("artifact-only-module",
+          c_row.get("actionable_carriers") == 0 and c_row.get("fraction") == 0.0
+          and c_row.get("artifact_carriers") == 1,
+          "a module holding only a refutation artifact contributes 0")
+    no_totals = {"impure": census3["impure"]}
+    r_nt = analyze(reg3, no_totals, None)
+    check("denominator-unavailable",
+          not r_nt["module_totals_available"]
+          and all(r["fraction"] is None and r["total_decls"] is None
+                  for r in r_nt["by_module"]) and len(r_nt["by_module"]) == 3,
+          "a census without module_totals gives fraction None, no crash, "
+          "no fabricated denominator")
+
+    # ── s905: mtime freshness (the tree mtime is a parameter) ───────────────
+    check("fresh-equal", census_freshness({"lean_max_mtime": 100.0}, 100.0) is True,
+          "census lean_max_mtime == tree ⇒ fresh")
+    check("stale-newer-tree", census_freshness({"lean_max_mtime": 100.0}, 200.0) is False,
+          "a Lean file changed after the census ⇒ stale")
+    check("stale-deleted-newest",
+          census_freshness({"lean_max_mtime": 100.0}, 50.0) is False,
+          "the census's newest file is gone ⇒ stale")
+    check("fresh-cannot-tell", census_freshness({}, 100.0) is None
+          and census_freshness({"lean_max_mtime": 100.0}, None) is None,
+          "no census mtime or no tree mtime ⇒ cannot tell, not fresh")
+    check("fresh-wired", analyze(reg3, dict(census3, lean_max_mtime=100.0), None,
+                                 tree_mtime=200.0)["census_fresh"] is False,
+          "analyze() records census_fresh from the tree mtime it is given")
+
+    # ── s905: registry-consistency advisory (census-based) ─────────────────
+    reg4 = {"axioms": [{"name": "bad_axiom"}, {"name": "ghost_axiom"}]}
+    census4 = {"impure": {
+        # registered, declared (an axiom carries itself)
+        "P.bad_axiom": {"module": "P", "axioms": ["P.bad_axiom"]},
+        # the registered axiom's own refutation: never a candidate
+        "P.bad_axiom_general_yields_false": {"module": "P", "axioms": ["P.bad_axiom"]},
+        # declared, UNREGISTERED
+        "P.X_axiom": {"module": "P", "axioms": ["P.X_axiom"]},
+        # a THEOREM whose name ends in _axiom: carries sorryAx, not itself
+        "P.Y_axiom": {"module": "P", "axioms": ["sorryAx"]},
+        # a private declared, unregistered axiom with an axiom-form refutation
+        "_private.P.0.P.Z_axiom": {"module": "P", "axioms": ["_private.P.0.P.Z_axiom"]},
+        "P.Z_axiom_yields_false": {"module": "P", "axioms": ["_private.P.0.P.Z_axiom"]},
+        # declared, unregistered: one per stem rule below
+        "P.W_axiom": {"module": "P", "axioms": ["P.W_axiom"]},
+        "P.V_axiom": {"module": "P", "axioms": ["P.V_axiom"]},
+        "P.U": {"module": "P", "axioms": ["P.U"]},  # an axiom named WITHOUT _axiom
+        "P.S_axiom": {"module": "P", "axioms": ["P.S_axiom"]},
+    }}
+    pure4 = [
+        "P.X_hypothesis_yields_false",                     # positive (_hypothesis idiom)
+        "P.W_refuted",                                     # positive (_refuted suffix)
+        "P.V_general_yields_false",                        # positive (_general strip)
+        "P.U_axiom_yields_false",                          # positive (_axiom strip → U)
+        "P.S_hypothesis_general_yields_false",             # positive (strip repeats)
+        "P.margolus_levitin_bare_positivity_yields_false",  # refutes a hypothesis, no axiom
+        # ScalarField.lean: the stem axiom was deleted s904 and survives only
+        # in a docstring, so it is no census self-carrier.
+        "P.freeScalarField_fieldMap_map_add_yields_false",
+        "P.Y_yields_false",                                 # stem names a non-axiom
+    ]
+    rc = analyze(reg4, census4, None, pure_names=pure4)["registry_consistency"]
+    got = sorted((c["refutation"], c["axiom"]) for c in rc["unregistered_candidates"])
+    check("advisory-positives",
+          got == [("P.S_hypothesis_general_yields_false", "S_axiom"),
+                  ("P.U_axiom_yields_false", "U"),
+                  ("P.V_general_yields_false", "V_axiom"),
+                  ("P.W_refuted", "W_axiom"),
+                  ("P.X_hypothesis_yields_false", "X_axiom"),
+                  ("P.Z_axiom_yields_false", "Z_axiom")],
+          f"declared+unregistered axioms with refutation-shaped names: {got}")
+    check("stale-member", rc["stale_members"] == ["ghost_axiom"],
+          "a registered name that is no census self-carrier is a stale member")
+    check("pure-available", rc["pure_names_available"] is True,
+          "pure names given ⇒ both halves checked")
+    rc_none = analyze(reg4, census4, None, pure_names=None,
+                      pure_note="absent")["registry_consistency"]
+    check("pure-cannot-tell",
+          rc_none["pure_names_available"] is False
+          and [c["axiom"] for c in rc_none["unregistered_candidates"]] == ["Z_axiom"],
+          "no pure names ⇒ 'cannot tell' flagged, impure half still checked")
 
     print(f"  {'all fixtures pass' if not failures else str(failures) + ' fixture(s) FAILED'}")
     return 1 if failures else 0
