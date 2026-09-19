@@ -24,7 +24,7 @@ opened and six of its seven units landed the same day, among them **weak Cauchy
 interlacing in count form** — 767 lines, pure kernel, a theorem neither Mathlib
 nor this project had. Five instrument failures found and fixed, four of them by
 running a control in its failing direction. The open-proposal queue went 9 → 5.
-Ten commits, all pushed to both remotes; full library build green at 8753 jobs.
+Twelve commits, all pushed to both remotes; full library build green at 8753 jobs.
 
 ## What we proved
 
