@@ -233,6 +233,25 @@ private def isReportableCarrier (env : Environment) (n : Name) : Bool :=
 /-- Sweep the whole environment for declarations whose transitive axiom closure
 contains `na`.
 
+**"The whole environment" means THIS FILE'S import closure, and that is the
+one thing that can make every sweep below report a clean result about almost
+nothing.** Measured, s906: the root module `PhysProof.lean` sees 24 377
+project declarations; `PVMIntegration.lean` sees 631, `SpectralGeneralCaseAudit`
+1 644, `WickRotation` 3 461. A confinement gate placed in one of those files
+would certify "no unlisted carriers" across 2.6 %, 6.7 % or 14 % of the library
+— and any carrier ABOVE the asserting file in the import order, in a module
+that imports it, is invisible to the sweep by construction.
+
+The `scanned` count exists so this is visible, but it is only printed on
+FAILURE and by `#axiom_carriers`; a passing `assert_axiom_carriers_confined`
+says nothing at all. So the convention has to carry it: **every invocation of
+these commands belongs in `PhysProof.lean`.** As of s906 all four in the tree
+do — checked, not assumed; the other files matching the name carry it only in
+prose. See the "WHERE IT MUST BE PLACED" note on `assert_axiom_retired` below,
+which has the same dependence with none of the built-in protection (an ident
+subject fails to resolve out of scope, and `_matching` fails its own positive
+control, but an ABSENCE check has no subject to fail on).
+
 Returns `(scanned, reportable, generated)`. `scanned` and `generated` are
 returned alongside the answer on purpose: a carrier list is only meaningful next
 to the size of the set it was drawn from and the size of what the filter threw
