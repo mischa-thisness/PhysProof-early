@@ -203,7 +203,8 @@ import json
 try:
     with open('.emission-compliance.json') as f: db = json.load(f)
     sessions = [s for s in db.get('sessions', []) if s.get('session')]
-    sessions.sort(key=lambda s: s['session'])
+    # ids are ints or 'NNNm' (Mac-line sessions re-keyed 2026-09-18)
+    sessions.sort(key=lambda s: (int(str(s['session']).rstrip('m')), str(s['session'])))
     print(sessions[-1].get('score', '?') if sessions else '?')
 except Exception:
     print('?')

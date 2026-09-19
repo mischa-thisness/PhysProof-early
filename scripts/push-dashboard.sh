@@ -1011,7 +1011,14 @@ try:
                     pass
     if _row.get('trust_ratio') is not None:
         _hist_by_sess[_sess] = _row
-    _hist = [_hist_by_sess[k] for k in sorted(_hist_by_sess.keys())]
+    # s905 merge: the Mac-seat line's sessions 902-905 are string keys "902m".."905m";
+    # a bare sorted() over int+str keys raises TypeError (swallowed below, so the
+    # history would silently stop shipping). Order N < "Nm" < N+1.
+    def _sess_order(k):
+        _s = str(k)
+        _n = _s.rstrip('m')
+        return (int(_n) if _n.isdigit() else 0, _s != _n)
+    _hist = [_hist_by_sess[k] for k in sorted(_hist_by_sess.keys(), key=_sess_order)]
     with open('.proof-kind-history.jsonl', 'w') as _hf:
         for _r in _hist:
             _hf.write(json.dumps(_r) + '\n')
@@ -1444,7 +1451,13 @@ PUSH_PY
 python3 "$PUSH_SCRIPT" || echo "  Session journal push failed"
 
 # Verify: check that the latest session journal made it to the dashboard
-LATEST_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sort -V | tail -1 | grep -oP 'session-\K\d+')
+# `grep -oP` is GNU-only: BSD grep rejects -P, so on macOS this returned
+# empty, the dashboard-presence verification below was SILENTLY SKIPPED on
+# every satellite run, and the failed grep made the script exit non-zero —
+# which `deploy-dashboard.sh` reported as "(push-dashboard failed)" after the
+# sync had in fact succeeded (s904; docs/GOTCHAS.md PhysProof-6 family).
+LATEST_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sort -V | tail -1 \
+    | sed -n 's/.*session-\([0-9][0-9]*\)\.md$/\1/p')
 if [ -n "$LATEST_SESSION" ]; then
     VERIFY=$(printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -w "\n%{http_code}" --connect-timeout 10 --max-time 20 "${DASH_URL}/api/session/${LATEST_SESSION}" \
         -H @- 2>/dev/null || echo -e "\n000")

@@ -73,7 +73,13 @@ KNOWN_PAPER_DIRS = {
     # einselection-coarse-grained (s859): glossary term
     # einselection-pointer-states (landed with the QD/CAS arc).
     "einselection-coarse-grained",
+    # extractable-fraction (s902): glossary terms extractable-fraction +
+    # vericoding (landed with the Tegmark IPAM arc).
+    "extractable-fraction",
     "gup", "in-verse-elephant",
+    # p-vs-np (s904): glossary terms p-vs-np + np-completeness +
+    # phase-transition (landed with the Polynomial Haystack arc).
+    "p-vs-np",
     "modules",
     "language-of-thought", "objectivity-geometry", "proof-indigestion",
     "quantum-cyclic-universe",
@@ -86,9 +92,10 @@ KNOWN_PAPER_ASSETS = {
     "compression-intelligence-paper",
     "cyclic-universe-paper",
     "einselection-coarse-grained-paper",
+    "extractable-fraction-paper",
     "field-essay", "gup-paper", "in-verse-paper",
     "language-of-thought-paper", "objectivity-geometry-paper",
-    "proof-indigestion-paper", "riemann-paper",
+    "p-vs-np-paper", "proof-indigestion-paper", "riemann-paper",
     "signed-riesz-paper",
     "validation-as-proof-paper",
     "wheeler-essay", "workspace-essay", "yang-mills-paper",

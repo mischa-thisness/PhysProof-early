@@ -1,0 +1,112 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 904: the polynomial haystack, compiled — P subset NP over Mathlib's TM2, exactly 2^k certificates, the random 3-SAT first-moment bound and its measured phase transition, brute force against the universe, and P not equal NP typed and left open">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 388, 15, "Session 904 - the polynomial haystack, compiled")
+  (40, 47, 666, 10, "P subset NP over Mathlib's TM2 · exactly 2^k certificates · Pr[sat] <= 2^n(7/8)^m · 2^399 > 10^120 · P != NP typed and left open")
+  (742, 22, 105, 10, "OPEN · p_ne_np_open")
+  (40, 76, 226, 10, "haystack: 2^k straws, one glance to check")
+  (215, 100, 25, 9, "k = 5")
+  (215, 114, 74, 9, "2^5 = 32 straws")
+  (215, 128, 54, 9, "search: all")
+  (215, 142, 50, 9, "check: one")
+  (40, 162, 168, 9, "certificate_space_card: card = 2^k")
+  (40, 178, 149, 9, "P subset NP: the empty certificate")
+  (40, 194, 153, 9, "finite data fixes no growth law")
+  (335, 76, 187, 10, "random 3-SAT, n = 60, 200 per cell")
+  (452, 92, 114, 8, "5.19 · proved: Pr[sat] to 0")
+  (342, 184, 13, 8, "3.0")
+  (406, 184, 18, 8, "4.26")
+  (512, 184, 13, 8, "6.0")
+  (568, 184, 13, 8, "7.0")
+  (494, 160, 101, 8, "0/200 <= 0.085 (theorem)")
+  (335, 196, 180, 8, "blue sat fraction · amber median decisions")
+  (615, 76, 209, 10, "brute force vs two budgets (log scale)")
+  (800, 124, 26, 8, "10^120")
+  (632, 139, 26, 8, "2.4e68")
+  (615, 174, 223, 9, "laptop lifetime: n >= 228 · universe: n >= 399")
+  (615, 190, 228, 9, "Grover-speed search still leaves it at n >= 798")
+  (40, 214, 847, 11, "finding a needle by brute force costs the haystack, checking one costs a glance; no finite table of timings says whether it must be searched")
+  (40, 258, 666, 11, "6 modules · 4087 lines · 3 sorrys, permanent by design · 24 claims · 20 Measurements · P4 refuted on the record")
+  (740, 258, 119, 9, "PvsNPCompiled.lean:708")
+  (40, 295, 475, 9, "PhysProof · session 904 · cut by a shutdown at 07:58, closed out the same evening · heartbeat 648")
+  (560, 295, 228, 9, "agents f5a8c2e3d 07df4ba64 84e3352e5 039472329")
+-->
+<rect x="0" y="0" width="900" height="300" fill="#0a0f16"/>
+
+<!-- title band -->
+<text x="40" y="30" font-family="Georgia,serif" font-style="italic" font-size="15" fill="#cfe2f5">Session 904 — the polynomial haystack, compiled</text>
+<text x="40" y="47" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#7f95ab">P ⊆ NP over Mathlib's TM2 · exactly 2^k certificates · Pr[sat] ≤ 2^n(7/8)^m · 2^399 &gt; 10^120 · P ≠ NP typed and left open</text>
+<rect x="730" y="9" width="136" height="19" rx="9" fill="none" stroke="#67aef9" stroke-width="1" stroke-dasharray="4 3">
+  <animate attributeName="opacity" values="0.55;1;0.55" dur="4s" repeatCount="indefinite"/>
+</rect>
+<text x="742" y="22" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#67aef9">OPEN · p_ne_np_open</text>
+
+<!-- left panel: the haystack of certificates -->
+<text x="40" y="76" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#e8edff">haystack: 2^k straws, one glance to check</text>
+<g fill="#1b2a3a" stroke="#67aef9" stroke-width="0.8">
+  <rect x="40" y="90" width="10" height="10"/><rect x="62" y="90" width="10" height="10"/><rect x="84" y="90" width="10" height="10"/><rect x="106" y="90" width="10" height="10"/><rect x="128" y="90" width="10" height="10"/><rect x="150" y="90" width="10" height="10"/><rect x="172" y="90" width="10" height="10"/><rect x="194" y="90" width="10" height="10"/>
+  <rect x="40" y="104" width="10" height="10"/><rect x="62" y="104" width="10" height="10"/><rect x="84" y="104" width="10" height="10"/><rect x="106" y="104" width="10" height="10"/><rect x="128" y="104" width="10" height="10"/><rect x="150" y="104" width="10" height="10"/><rect x="172" y="104" width="10" height="10"/><rect x="194" y="104" width="10" height="10"/>
+  <rect x="40" y="118" width="10" height="10"/><rect x="62" y="118" width="10" height="10"/><rect x="84" y="118" width="10" height="10"/><rect x="106" y="118" width="10" height="10"/><rect x="128" y="118" width="10" height="10"/><rect x="172" y="118" width="10" height="10"/><rect x="194" y="118" width="10" height="10"/>
+  <rect x="40" y="132" width="10" height="10"/><rect x="62" y="132" width="10" height="10"/><rect x="84" y="132" width="10" height="10"/><rect x="106" y="132" width="10" height="10"/><rect x="128" y="132" width="10" height="10"/><rect x="150" y="132" width="10" height="10"/><rect x="172" y="132" width="10" height="10"/><rect x="194" y="132" width="10" height="10"/>
+</g>
+<!-- the one certificate that checks: a genuine, decidable check (sat3_verify_n60_a426, decidableBoundedWitness) -->
+<rect x="150" y="118" width="10" height="10" fill="#1f4d3a" stroke="#5ad6a0" stroke-width="1.2"/>
+<circle r="2.4" fill="#5ad6a0"><animateMotion dur="1.8s" fill="freeze" path="M28 123 H153"/></circle>
+<g font-family="ui-monospace,Menlo,monospace" font-size="9">
+  <text x="215" y="100" fill="#cfe2f5">k = 5</text>
+  <text x="215" y="114" fill="#cfe2f5">2^5 = 32 straws</text>
+  <text x="215" y="128" fill="#f5c26b">search: all</text>
+  <text x="215" y="142" fill="#5ad6a0">check: one</text>
+  <text x="40" y="162" fill="#cfe2f5">certificate_space_card: card = 2^k</text>
+  <text x="40" y="178" fill="#5ad6a0">P ⊆ NP: the empty certificate</text>
+  <text x="40" y="194" fill="#67aef9">finite data fixes no growth law</text>
+</g>
+
+<!-- middle panel: the measured phase transition at n = 60 -->
+<line x1="318" y1="64" x2="318" y2="198" stroke="#1f2b3a"/>
+<text x="335" y="76" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#e8edff">random 3-SAT, n = 60, 200 per cell</text>
+<line x1="345" y1="170" x2="575" y2="170" stroke="#3a4757"/>
+<line x1="345" y1="100" x2="345" y2="170" stroke="#3a4757"/>
+<!-- satisfiable fraction (blue) and median DPLL decisions, scaled to the peak 69 (amber): measured, .sat-hardness.json seed 20260910 -->
+<polyline points="345,100 368,100 391,105 402.5,117 408,121 414,131.5 417.5,137 419.8,135 425.5,141 431,156 437,157 448.5,164 460,167 488.75,170 517.5,170 575,170" fill="none" stroke="#67aef9" stroke-width="1.6"/>
+<polyline points="345,159 368,157 391,153 402.5,136 408,126 414,117 417.5,114 419.8,114 425.5,112 431,100 437,101 448.5,111 460,117 488.75,130 517.5,140 575,150" fill="none" stroke="#f5c26b" stroke-width="1.4"/>
+<line x1="471" y1="96" x2="471" y2="172" stroke="#5ad6a0" stroke-dasharray="3 2"/>
+<text x="452" y="92" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#5ad6a0">5.19 · proved: Pr[sat] → 0</text>
+<circle cx="488.75" cy="170" r="3" fill="#5ad6a0"/>
+<text x="494" y="160" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#5ad6a0">0/200 ≤ 0.085 (theorem)</text>
+<g font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#7f95ab">
+  <text x="342" y="184">3.0</text>
+  <text x="406" y="184">4.26</text>
+  <text x="512" y="184">6.0</text>
+  <text x="568" y="184">7.0</text>
+  <text x="335" y="196">blue sat fraction · amber median decisions</text>
+</g>
+
+<!-- right panel: brute force against two operation budgets (kernel-checked crossovers) -->
+<line x1="600" y1="64" x2="600" y2="198" stroke="#1f2b3a"/>
+<text x="615" y="76" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#e8edff">brute force vs two budgets (log scale)</text>
+<line x1="630" y1="160" x2="850" y2="160" stroke="#3a4757"/>
+<line x1="630" y1="129.9" x2="850" y2="129.9" stroke="#f9676e" stroke-width="1" stroke-dasharray="4 2"/>
+<line x1="630" y1="142.8" x2="850" y2="142.8" stroke="#f5c26b" stroke-width="1" stroke-dasharray="4 2"/>
+<line x1="630" y1="160" x2="850" y2="92" stroke="#e8edff" stroke-width="1.6"/>
+<line x1="630" y1="160" x2="850" y2="126" stroke="#67aef9" stroke-width="1.2"/>
+<circle cx="685.7" cy="142.8" r="3" fill="#f5c26b"/>
+<circle cx="727.5" cy="129.9" r="3" fill="#f9676e"/>
+<circle cx="825" cy="129.9" r="3" fill="#67aef9"/>
+<text x="800" y="124" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#f9676e">10^120</text>
+<text x="632" y="139" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="#f5c26b">2.4e68</text>
+<g font-family="ui-monospace,Menlo,monospace" font-size="9">
+  <text x="615" y="174" fill="#cfe2f5">laptop lifetime: n ≥ 228 · universe: n ≥ 399</text>
+  <text x="615" y="190" fill="#67aef9">Grover-speed search still leaves it at n ≥ 798</text>
+</g>
+
+<!-- principle caption -->
+<text x="40" y="214" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#f5c26b">finding a needle by brute force costs the haystack, checking one costs a glance; no finite table of timings says whether it must be searched</text>
+
+<!-- metrics footer -->
+<text x="40" y="258" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#cfe2f5">6 modules · 4087 lines · 3 sorrys, permanent by design · 24 claims · 20 Measurements · P4 refuted on the record</text>
+<text x="740" y="258" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Foundations/Metatheory/PvsNPCompiled.lean" data-lean-line="708">PvsNPCompiled.lean:708 ↗</text>
+
+<!-- attribution -->
+<text x="40" y="295" font-family="Georgia,serif" font-style="italic" font-size="9" fill="#5b6a7c">PhysProof · session 904 · cut by a shutdown at 07:58, closed out the same evening · heartbeat 648</text>
+<text x="560" y="295" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#5b6a7c">agents f5a8c2e3d 07df4ba64 84e3352e5 039472329</text>
+</svg>

@@ -5,7 +5,11 @@
 # to find transitively redundant imports in PhysProof files.
 
 set -euo pipefail
-shopt -s globstar  # Required for PhysProof/**/*.lean to recurse
+# Portable recursion (s902): macOS ships bash 3.2, which has no `globstar`, so
+# `shopt -s globstar` aborted this script under `set -e` before it checked
+# anything and `make integrity` went red on the Mac satellite. `find` recurses
+# on every bash; Lean paths in this tree carry no whitespace.
+LEAN_FILES=$(find PhysProof -name '*.lean' | sort)
 
 SUMMARY_MODE=false
 [ "${1:-}" = "--summary" ] && SUMMARY_MODE=true
@@ -92,8 +96,13 @@ MODULES=$(find PhysProof -name '*.lean' -not -path '*/Test/*' | \
 MODULE_COUNT=$(echo "$MODULES" | wc -l)
 
 # Generate a temporary Lean file that checks redundant imports for each module
-TMPFILE=$(umask 077 && mktemp /tmp/physproof-imports-XXXXXX.lean)
-trap "rm -f $TMPFILE" EXIT
+# Portable temp file (s902): BSD mktemp does not randomise a template with a
+# suffix — `mktemp /tmp/physproof-imports-XXXXXX.lean` created that literal name, so an
+# interrupted run left a file that made the next run die with "File exists".
+# A random directory with the .lean inside works on GNU and BSD alike.
+TMPDIR_X=$(umask 077 && mktemp -d /tmp/physproof-imports-XXXXXX)
+TMPFILE="$TMPDIR_X/probe.lean"
+trap 'rm -rf "$TMPDIR_X"' EXIT
 
 cat > "$TMPFILE" << 'LEANEOF'
 import PhysProof
@@ -123,7 +132,7 @@ TOTAL_IMPORTS=0
 TOTAL_FILES=0
 HEAVY_FILES=""
 
-for f in PhysProof/**/*.lean; do
+for f in $LEAN_FILES; do
     [ -f "$f" ] || continue
     # grep -c prints 0 AND exits 1 on zero matches (see run-lint.sh, s854)
     IMPORT_COUNT=$(grep -c '^import ' "$f" 2>/dev/null || true)
@@ -144,7 +153,7 @@ NUCLEAR_COUNT=${NUCLEAR_COUNT:-0}
 
 # Check for duplicate imports within files
 DUPES=""
-for f in PhysProof/**/*.lean; do
+for f in $LEAN_FILES; do
     [ -f "$f" ] || continue
     DUP_LINES=$(grep '^import ' "$f" 2>/dev/null | sort | uniq -d)
     if [ -n "$DUP_LINES" ]; then

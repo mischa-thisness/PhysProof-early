@@ -118,6 +118,16 @@ if [ ! -f "$EXPECTED_JOURNAL" ]; then
 fi
 
 # Capture before-counts for diff summary
+# shellcheck source=scripts/proof-delta.sh
+. "$(dirname "${BASH_SOURCE[0]}")/proof-delta.sh"
+# The proof-delta baseline comes from `.proof-kind-summary.json` headline_done,
+# NOT from `.sorry-db` stats.done: that field is metric-ambiguous (the scanner
+# writes a raw census, classify-proof-kind.py repairs it to the honest headline,
+# and `_sorry_stats.recount_stats` — which `update-sorry.py` calls for every
+# marked-done sorry — replaces it with the raw census again and deletes the
+# provenance keys). Full rationale in scripts/proof-delta.sh.
+BEFORE_HEADLINE=$(proof_delta_headline)
+# Kept for the legacy vacuous/raw diff lines below; NOT used for the delta.
 BEFORE_DONE=$(python3 -c "
 import json
 try:
@@ -500,9 +510,32 @@ TAUTOLOGY_COUNT="${TAUTOLOGY_COUNT//[!0-9]/}"; TAUTOLOGY_COUNT="${TAUTOLOGY_COUN
 FALSE_DONE_COUNT="${FALSE_DONE_COUNT//[!0-9]/}"; FALSE_DONE_COUNT="${FALSE_DONE_COUNT:-0}"
 NOLINT_AUDIT_OUT=$(cat "$TMPDIR_END/nolint-audit" 2>/dev/null || echo "")
 
-NEW_PROOFS=$((DONE - BEFORE_DONE))
-echo "  Sorry: $TOTAL open, $DONE done (+$NEW_PROOFS this session), $READY ready"
-emit_pipeline "phase_a" "end: scan complete — $TOTAL open, $DONE done (+$NEW_PROOFS), $READY ready"
+# ── The proof delta: ONE field, ONE writer (prop-2026-09-12-002) ─────────────
+# Both operands are `.proof-kind-summary.json` headline_done — see
+# scripts/proof-delta.sh for why `.sorry-db` stats.done cannot serve, what the
+# old raw-minus-honest subtraction published (fifteen wrong session_end events,
+# s837/s838 at "2 proved" and s888-s904 at "20 proved"), and the one residual
+# imprecision this leaves. DONE keeps naming the honest headline because that is
+# the figure CLAUDE.md, the journals and the dashboard quote; the scanner census
+# stays available, labelled, as DONE_SCANNER_RAW.
+DONE_SCANNER_RAW="$DONE"
+AFTER_HEADLINE=$(proof_delta_headline)
+NEW_PROOFS=$(proof_delta_compute "$BEFORE_HEADLINE" "$AFTER_HEADLINE")
+if proof_delta_is_number "$NEW_PROOFS"; then
+    DONE="$AFTER_HEADLINE"
+    PROOF_DELTA_STR=$(proof_delta_format "$NEW_PROOFS")
+else
+    # The classifier did not run or its summary is unreadable. Say so instead of
+    # printing a raw census under the word "honest", and keep NEW_PROOFS
+    # arithmetic-safe for the `-gt 0` gates downstream.
+    NEW_PROOFS=0
+    PROOF_DELTA_STR="unavailable"
+    echo "  !! proof delta UNAVAILABLE — .proof-kind-summary.json headline_done"
+    echo "     unreadable (baseline '[$BEFORE_HEADLINE]', after '[$AFTER_HEADLINE]');"
+    echo "     reporting the scanner census only. Run: make honesty"
+fi
+echo "  Sorry: $TOTAL open, $DONE done honest ($PROOF_DELTA_STR this session), $DONE_SCANNER_RAW raw, $READY ready"
+emit_pipeline "phase_a" "end: scan complete — $TOTAL open, $DONE done honest ($PROOF_DELTA_STR), $DONE_SCANNER_RAW raw, $READY ready"
 echo "  References: $REF_STATS"
 
 # ── Truth audit (truth-critical checks not reached by the hand-picked subset) ──
@@ -1351,7 +1384,7 @@ if [ -n "$LATEST_JOURNAL" ]; then
     EXPECTED_PADDED=$(printf "%03d" "$EXPECTED_SID")
     EXPECTED_JOURNAL="JOURNAL/session-${EXPECTED_PADDED}.md"
 
-    JOURNAL_AGE=$(( $(date +%s) - $(stat -c%Y "$LATEST_JOURNAL" 2>/dev/null || echo 0) ))
+    JOURNAL_AGE=$(( $(date +%s) - $(proof_delta_mtime "$LATEST_JOURNAL") ))
     # Ghost-session gate (prop-2026-08-02-001, approved 2026-08-06): journal
     # age is a CLOCK inference and misfires exactly when the system is
     # recovering from a delayed close (s772 minted ghost s773 this way). The
@@ -1426,8 +1459,8 @@ fi
 PHANTOM_DETECTED=0
 if [ -n "$LATEST_JOURNAL" ] && grep -q 'Auto-generated: yes' "$LATEST_JOURNAL" 2>/dev/null; then
     if [ "${ALLOW_PHANTOM_COMMIT:-0}" != "1" ]; then
-        STUB_AGE=$(( $(date +%s) - $(stat -c%Y "$LATEST_JOURNAL" 2>/dev/null || echo 0) ))
-        STUB_SIZE=$(stat -c%s "$LATEST_JOURNAL" 2>/dev/null || echo 0)
+        STUB_AGE=$(( $(date +%s) - $(proof_delta_mtime "$LATEST_JOURNAL") ))
+        STUB_SIZE=$(proof_delta_size "$LATEST_JOURNAL")
         PROVED_THIS_SESSION="${NEW_PROOFS:-0}"
 
         # Signal (a): original NEW_PROOFS heuristic.
@@ -1705,6 +1738,10 @@ else
         fi
     fi
     COMMIT_OK=0
+    # s903: remember HEAD before committing so the deploy notice in Phase E
+    # can tell "this close-out committed" from "nothing to commit, HEAD is
+    # someone else's commit" (prop-2026-08-30-004).
+    PRE_COMMIT_HEAD=$(git rev-parse HEAD 2>/dev/null || true)
     COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && { echo "  Committed"; COMMIT_OK=1; } || {
         if grep -q "nothing to commit" <<< "$COMMIT_OUTPUT"; then
             echo "  (nothing to commit)"
@@ -1867,14 +1904,25 @@ echo "  Live feed: $SESSION_RECAP"
 #
 # The proposal's predicate was `git diff --cached`; that is empty here because
 # Phase D has already committed. The commit that just landed is the right
-# subject, so this reads HEAD instead.
+# subject, so this reads HEAD — but only when HEAD moved in Phase D
+# (PRE_COMMIT_HEAD != HEAD). "nothing to commit" also sets COMMIT_OK=1, and
+# then HEAD is an older commit, possibly another session's; s903 found the
+# s891 form re-warned about it on every idle close-out.
 #
 # Scope limit, stated rather than silently held: this fires only when the commit
 # SUCCEEDED (the whole block is inside the COMMIT_OK gate). A phantom/vacuous/
 # integrity skip leaves the same staleness on the page, but those paths already
 # print their own loud box and the skip is the bigger finding.
-DASH_SRC_CHANGED=$(git show --stat --name-only --format= HEAD -- dashboard/src 2>/dev/null | grep -c . || true)
-if [ "${DASH_SRC_CHANGED:-0}" -gt 0 ]; then
+#
+# Exercised by tests/end-session-deploy-notice.sh, which sed-extracts the
+# marked block below and runs it in a throwaway repo — keep the markers.
+# BEGIN deploy-notice block (s903)
+DASH_SRC_FILES=""
+if [ "${PRE_COMMIT_HEAD:-}" != "$(git rev-parse HEAD 2>/dev/null || true)" ]; then
+    DASH_SRC_FILES=$({ git diff-tree --no-commit-id --name-only -r HEAD -- dashboard/src 2>/dev/null || true; } | { grep . || true; })
+fi
+if [ -n "$DASH_SRC_FILES" ]; then
+    DASH_SRC_CHANGED=$(printf '%s\n' "$DASH_SRC_FILES" | { grep -c . || true; })
     if [ -f .session-loop-state.json ]; then
         # The autonomous loop masks this by design: the s615 directive has
         # loop_publish run `make deploy` immediately after end-session.sh
@@ -1885,7 +1933,7 @@ if [ "${DASH_SRC_CHANGED:-0}" -gt 0 ]; then
         echo "  ════════════════════════════════════════════════════════════"
         echo "  ⚠  DASHBOARD SOURCE COMMITTED BUT NOT DEPLOYED"
         echo "  ════════════════════════════════════════════════════════════"
-        git show --stat --name-only --format= HEAD -- dashboard/src 2>/dev/null | grep . | sed 's/^/       /'
+        printf '%s\n' "$DASH_SRC_FILES" | sed 's/^/       /'
         echo ""
         echo "     Phase E synced DATA only. The live page still serves the"
         echo "     previously built bundle. To publish these changes:"
@@ -1894,8 +1942,10 @@ if [ "${DASH_SRC_CHANGED:-0}" -gt 0 ]; then
         echo ""
         echo "  ════════════════════════════════════════════════════════════"
         echo ""
+        bash scripts/emit.sh pipeline_step "deploy_needed" "close-out committed $DASH_SRC_CHANGED dashboard/src file(s) ($(printf '%s' "$DASH_SRC_FILES" | tr '\n' ' ')) but Phase E syncs data only — run make deploy or the live page keeps serving the previous build" 2>/dev/null || true
     fi
 fi
+# END deploy-notice block (s903)
 
 sysmetrics_stop
 
@@ -1934,7 +1984,7 @@ fi
 # or phantom cycle). The session didn't really complete in any meaningful
 # sense; suppressing the emit keeps the audit log honest and the feed quiet.
 if [ "$SID" != "?" ]; then
-    emit_pipeline "complete" "session $SID complete: +$NEW_PROOFS proofs, $DONE done, ${ELAPSED}s"
+    emit_pipeline "complete" "session $SID complete: $PROOF_DELTA_STR proofs, $DONE done, ${ELAPSED}s"
 fi
 
 # s611: nudge the heartbeat→memory promotion (the reflection feedback loop).
@@ -1956,7 +2006,12 @@ fi
 echo "|   Done:   $(printf '%-30s' "$DONE (of $((TOTAL + DONE)))")|"
 echo "|   Open:   $(printf '%-30s' "$TOTAL remaining")|"
 echo "|   Ready:  $(printf '%-30s' "$READY for next session")|"
-WEAK_AXIOMS=$(grep -rc '@\[nolint.*barePropField' PhysProof/ --include="*.lean" --exclude=Linter.lean 2>/dev/null | grep -v ':0$' | cut -d: -f2 | paste -sd+ | bc 2>/dev/null || echo "0")
+# `paste -sd+` without a file operand is a GNU extension; BSD paste prints its
+# usage and exits non-zero, so this whole pipeline fell to the `|| echo 0`
+# fallback on macOS and the box has been showing "Weak: 0" unconditionally here
+# (s904; the seventh GNU-ism in the docs/GOTCHAS.md PhysProof-6 family). The
+# explicit `-` reads stdin on both.
+WEAK_AXIOMS=$(grep -rc '@\[nolint.*barePropField' PhysProof/ --include="*.lean" --exclude=Linter.lean 2>/dev/null | grep -v ':0$' | cut -d: -f2 | paste -sd+ - | bc 2>/dev/null || echo "0")
 echo "|   Weak:   $(printf '%-30s' "$WEAK_AXIOMS bare-Prop structures")|"
 if [ "$INTEGRITY_WARNINGS" -gt 0 ]; then
 echo "|                                          |"

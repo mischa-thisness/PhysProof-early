@@ -1,0 +1,25 @@
+{
+  "_comment": "Allowlist for scripts/lint-name-existence.py. Each entry: a substring `match` against the flagged name, a `reason`, and optionally the `file` the finding must come from. Added session 904.",
+  "entries": [
+    {
+      "match": "p_equals_np",
+      "reason": "Quoted verbatim from arXiv:2606.03194 (Arthanari, 'Lean-verified P = NP' preprint) as the specimen analysed in Papers/p-vs-np §10; not a PhysProof declaration and deliberately not one.",
+      "file": "Papers/p-vs-np/index.html"
+    },
+    {
+      "match": "P_equals_NP",
+      "reason": "Quoted verbatim from arXiv:2606.03194 §10.3 (the preprint's own theorem-statement type); specimen only, not a PhysProof declaration.",
+      "file": "Papers/p-vs-np/index.html"
+    },
+    {
+      "match": "P_class",
+      "reason": "Quoted verbatim from arXiv:2606.03194 (the preprint's class definitions, which its text does not show); specimen only, not a PhysProof declaration.",
+      "file": "Papers/p-vs-np/index.html"
+    },
+    {
+      "match": "NP_class",
+      "reason": "Quoted verbatim from arXiv:2606.03194 (the preprint's class definitions, which its text does not show); specimen only, not a PhysProof declaration.",
+      "file": "Papers/p-vs-np/index.html"
+    }
+  ]
+}

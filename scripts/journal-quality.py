@@ -502,16 +502,19 @@ def record_history(result: dict) -> None:
     with pre-s890 scores (specificity left the denominator) — a reader
     diffing across that boundary needs to know the ruler changed.
     """
-    m = re.search(r'session-(\d+)', Path(result['file']).name)
+    # 'NNNm' = a Mac-line session re-keyed at the 2026-09-18 merge; its
+    # journal is session-NNNm.md and must not land on OURS' key NNN.
+    m = re.search(r'session-(\d+m?)\b', Path(result['file']).name)
     if not m:
         return
-    session = int(m.group(1))
+    session = int(m.group(1)) if m.group(1).isdigit() else m.group(1)
     try:
         blob = json.loads(HISTORY_PATH.read_text()) if HISTORY_PATH.exists() else {}
     except (json.JSONDecodeError, OSError):
         blob = {}
-    entries = {int(k): v for k, v in (blob.get("entries") or {}).items()
-               if str(k).isdigit()}
+    entries = {(int(k) if str(k).isdigit() else str(k)): v
+               for k, v in (blob.get("entries") or {}).items()
+               if re.fullmatch(r'\d+m?', str(k))}
     dims = result.get("dimensions", {})
     entries[session] = {
         "score": result["total_score"],
@@ -531,7 +534,8 @@ def record_history(result: dict) -> None:
         "mean": round(sum(scores) / len(scores), 1) if scores else None,
         # The number A13 exists to surface: how many sit at the ceiling.
         "at_ceiling": sum(1 for s in scores if s >= 100),
-        "entries": {str(k): entries[k] for k in sorted(entries)},
+        "entries": {str(k): entries[k] for k in sorted(
+            entries, key=lambda k: (int(re.match(r'\d+', str(k)).group()), str(k)))},
     }
     try:
         HISTORY_PATH.write_text(json.dumps(out, indent=1) + "\n")

@@ -1,0 +1,98 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 905, portrait: one-point sampling dies at a point mass; the cell average against the state's own measure converges; polarizing four scalar integrals builds the spectral integral operator with no sampling rule.">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale=0.78 body>=14 fine>=11
+  (20, 34, 330, 18, "Session 905")
+  (20, 58, 400, 14, "the average reads the mass where it sits")
+  (20, 78, 380, 12, "road-001 U3a · 3 modules · 0 sorry · pure kernel")
+  (300, 34, 130, 12, "PROVED · pure kernel")
+  (20, 122, 260, 14, "1 · one point per cell: killed")
+  (24, 218, 8, 11, "0")
+  (150, 218, 40, 11, "alpha/2^n")
+  (330, 218, 30, 11, "1/2^n")
+  (20, 262, 300, 12, "readings 1,0,1,0,... no limit")
+  (20, 306, 300, 14, "2 · cell average against mu_x")
+  (110, 340, 200, 12, "int |E[g|D_n]-g|^2 dmu → 0")
+  (24, 408, 8, 11, "0")
+  (250, 408, 30, 11, "1/2^n")
+  (20, 452, 320, 12, "Lévy upward + dominated convergence")
+  (20, 496, 330, 14, "3 · no sampling at all: polarize, Riesz")
+  (60, 526, 30, 11, "x+y")
+  (60, 610, 30, 11, "x-y")
+  (30, 568, 30, 11, "x-iy")
+  (110, 568, 30, 11, "x+iy")
+  (240, 566, 100, 12, "int f dmu_xy")
+  (410, 566, 26, 13, "T_f")
+  (20, 640, 300, 12, "<x, T_f y> = int f dmu_xy")
+  (20, 660, 330, 12, "T_1S = E(S) · |T_f| <= C · T_f* = T_conj f")
+  (20, 704, 420, 12, "one point per cell can be fooled by a point mass;")
+  (20, 722, 420, 12, "weighing each cell against the state's own measure cannot;")
+  (20, 740, 420, 12, "polarizing four weighings needs no cells at all")
+  (20, 778, 420, 11, "offDiagOp_inner · OffDiagOperator.lean:596 ↗")
+  (20, 800, 420, 11, "session 905 · 2026-09-15/17 · 2,821 lines · 133 pure-kernel guards")
+-->
+<rect width="460" height="820" fill="#0a0f16"/>
+<text x="20" y="34" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#e8edff">Session 905</text>
+<rect x="292" y="20" width="148" height="20" rx="10" fill="none" stroke="#5ad6a0"/>
+<text x="300" y="34" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#5ad6a0">PROVED · pure kernel</text>
+<text x="20" y="58" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#e8edff">the average reads the mass where it sits</text>
+<text x="20" y="78" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#7f95ab">road-001 U3a · 3 modules · 0 sorry · pure kernel</text>
+<line x1="0" y1="92" x2="460" y2="92" stroke="#1c2633"/>
+
+<text x="20" y="122" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#f9676e">1 · one point per cell: killed</text>
+<line x1="30" y1="200" x2="430" y2="200" stroke="#3a4757"/>
+<line x1="30" y1="192" x2="30" y2="208" stroke="#7f95ab"/>
+<line x1="340" y1="192" x2="340" y2="208" stroke="#7f95ab"/>
+<line x1="30" y1="200" x2="30" y2="150" stroke="#f5c26b" stroke-width="4"/>
+<circle cx="30" cy="147" r="5" fill="#f5c26b"/>
+<circle cx="170" cy="200" r="4.5" fill="#f9676e"/>
+<circle cx="100" cy="200" r="3.5" fill="#f9676e" opacity="0.6"/>
+<circle cx="65" cy="200" r="3" fill="#f9676e" opacity="0.4"/>
+<text x="24" y="218" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#7f95ab">0</text>
+<text x="150" y="218" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#f9676e">α/2ⁿ</text>
+<text x="330" y="218" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#7f95ab">1/2ⁿ</text>
+<polyline points="30,236 70,248 110,236 150,248 190,236 230,248 270,236 310,248 350,236 390,248 430,236" fill="none" stroke="#f9676e" stroke-width="1.8"/>
+<text x="20" y="262" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#f9676e">readings 1,0,1,0,… no limit</text>
+<line x1="0" y1="278" x2="460" y2="278" stroke="#1c2633"/>
+
+<text x="20" y="306" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#5ad6a0">2 · cell average against μₓ</text>
+<rect x="30" y="378" width="240" height="22" fill="#5ad6a0" opacity="0.18"/>
+<rect x="30" y="378" width="240" height="22" fill="none" stroke="#5ad6a0"/>
+<line x1="30" y1="400" x2="430" y2="400" stroke="#3a4757"/>
+<line x1="30" y1="392" x2="30" y2="408" stroke="#7f95ab"/>
+<line x1="270" y1="392" x2="270" y2="408" stroke="#7f95ab"/>
+<line x1="30" y1="400" x2="30" y2="350" stroke="#f5c26b" stroke-width="4"/>
+<circle cx="30" cy="347" r="5" fill="#f5c26b"/>
+<path d="M50 352 C 120 356, 200 368, 270 378 S 400 388, 430 390" fill="none" stroke="#5ad6a0" stroke-width="2"/>
+<circle r="3.5" fill="#e8edff"><animateMotion dur="3s" repeatCount="indefinite" path="M50 352 C 120 356, 200 368, 270 378 S 400 388, 430 390"/></circle>
+<text x="110" y="340" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#5ad6a0">∫|𝔼[g|𝒟ₙ]−g|² dμ → 0</text>
+<text x="24" y="418" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#7f95ab">0</text>
+<text x="250" y="418" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#7f95ab">1/2ⁿ</text>
+<text x="20" y="452" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#5ad6a0">Lévy upward + dominated convergence</text>
+<line x1="0" y1="468" x2="460" y2="468" stroke="#1c2633"/>
+
+<text x="20" y="496" font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#67aef9">3 · no sampling at all: polarize, Riesz</text>
+<circle cx="80" cy="568" r="34" fill="none" stroke="#3a4757" stroke-dasharray="3 3"/>
+<circle cx="80" cy="534" r="4" fill="#67aef9"/><circle cx="80" cy="602" r="4" fill="#67aef9"/><circle cx="46" cy="568" r="4" fill="#67aef9"/><circle cx="114" cy="568" r="4" fill="#67aef9"/>
+<text x="60" y="526" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#7f95ab">x+y</text>
+<text x="60" y="618" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#7f95ab">x−y</text>
+<text x="10" y="572" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#7f95ab">x−iy</text>
+<text x="120" y="572" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#7f95ab">x+iy</text>
+<line x1="118" y1="568" x2="228" y2="568" stroke="#67aef9" stroke-width="1.6"/>
+<polygon points="228,568 220,563 220,573" fill="#67aef9"/>
+<rect x="232" y="552" width="120" height="26" rx="4" fill="none" stroke="#67aef9"/>
+<text x="240" y="570" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#e8edff">∫ f dμ_xy</text>
+<line x1="354" y1="568" x2="396" y2="568" stroke="#5ad6a0" stroke-width="1.6"/>
+<polygon points="396,568 388,563 388,573" fill="#5ad6a0"/>
+<rect x="400" y="551" width="46" height="28" rx="4" fill="#5ad6a0" opacity="0.15"/>
+<rect x="400" y="551" width="46" height="28" rx="4" fill="none" stroke="#5ad6a0"/>
+<text x="410" y="570" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="#5ad6a0">T_f</text>
+<text x="20" y="640" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#cfe2f5">⟪x, T_f y⟫ = ∫ f dμ_xy</text>
+<text x="20" y="660" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#cfe2f5">T_1S = E(S) · ‖T_f‖ ≤ C · T_f† = T_conj f</text>
+<line x1="0" y1="684" x2="460" y2="684" stroke="#1c2633"/>
+
+<text x="20" y="704" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#f5c26b">one point per cell can be fooled by a point mass;</text>
+<text x="20" y="722" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#f5c26b">weighing each cell against the state's own measure cannot;</text>
+<text x="20" y="740" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#f5c26b">polarizing four weighings needs no cells at all</text>
+<line x1="0" y1="760" x2="460" y2="760" stroke="#1c2633"/>
+<text x="20" y="778" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean" data-lean-line="596">offDiagOp_inner · OffDiagOperator.lean:596 ↗</text>
+<text x="20" y="800" font-family="Helvetica,Arial,sans-serif" font-style="italic" font-size="11" fill="#5c6f84">session 905 · 2026-09-15/17 · 2,821 lines · 133 pure-kernel guards</text>
+</svg>

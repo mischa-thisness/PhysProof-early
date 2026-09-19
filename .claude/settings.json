@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/auto-emit-build.sh\"",
+            "command": "h=\"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/auto-emit-build.sh\"; if [ -f \"$h\" ]; then bash \"$h\"; else cat >/dev/null; fi",
             "timeout": 8,
             "statusMessage": "Auto-emitting build status..."
           }

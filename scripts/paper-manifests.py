@@ -101,6 +101,14 @@ PAPERS = {
                                      "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast",
                                      "PhysProof.Foundations.InformationTheory.JointDistribution",
                                      "PhysProof.Validation.CollectiveComputationTest"]),
+    "extractable-fraction": ("The Extractable Fraction, Compiled",
+                             ["PhysProof.Foundations.Interpretability.",
+                              "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+                              "PhysProof.Validation.VericodingTest"]),
+    "p-vs-np": ("The Polynomial Haystack, Compiled",
+                ["PhysProof.Foundations.Complexity.",
+                 "PhysProof.Foundations.Metatheory.PvsNPCompiled",
+                 "PhysProof.Validation.SATHardnessTest"]),
 }
 
 

@@ -82,7 +82,9 @@ def backfill(target_sessions: list[int] | None, apply: bool) -> list[dict]:
         if not db.get("sessions"):
             candidates = known_in_log
         else:
-            recorded = sorted(known)
+            # 'NNNm' ids (Mac-line sessions re-keyed at the 2026-09-18 merge)
+            # are outside the integer activity-log range.
+            recorded = sorted(k for k in known if isinstance(k, int))
             lo, hi = min(recorded), max(recorded)
             candidates = [s for s in range(lo, hi + 1) if s not in known and s in per_session]
 
@@ -128,7 +130,7 @@ def backfill(target_sessions: list[int] | None, apply: bool) -> list[dict]:
         # Sort by session id, keep last 80 to avoid unbounded growth.
         db["sessions"] = sorted(
             [v for k, v in combined.items() if k is not None],
-            key=lambda s: s["session"],
+            key=lambda s: (int(str(s["session"]).rstrip("m")), str(s["session"])),
         )[-80:]
         db["updated"] = datetime.now().isoformat()
         COMPLIANCE_DB.write_text(json.dumps(db, indent=2))

@@ -18,7 +18,7 @@
     "ready": 9,
     "blocked": 0,
     "stuck": 0,
-    "permanent": 29,
+    "permanent": 32,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -82,9 +82,9 @@
         "done_tokens": 38
       },
       "10": {
-        "open": 27,
+        "open": 30,
         "done": 13,
-        "open_tokens": 27,
+        "open_tokens": 30,
         "done_tokens": 13
       },
       "11": {
@@ -5669,9 +5669,9 @@
       "blocks": [
         "pvm_bridge"
       ],
-      "attempts": 5,
-      "last_attempt": "2026-08-12T10:23:07.022627",
-      "last_attempt_notes": "[partial] verification:carrier-surface-measured-not-attacked: NOT a proof attempt on the axiom (it is REFUTED -- s800/s801 derive False from it; there is nothing to prove). Touched via a stuck event measuring its carrier surface. What s826 established about it: for the ONE bounded-measurable symbol the OS road actually integrates (laplaceKernel tau = 1_[0,inf)*e^{-tau*lambda}), the convergence this axiom was hired to assert is now a THEOREM -- ProjectionValuedMeasure.tendsto_stepApprox_laplaceKernel and its Borel twin, both [propext, Classical.choice, Quot.sound]. Route: s820 clamp (continuous twin agreeing on [0,inf)) -> s826 grid dichotomy (0 is a dyadic grid point so no cell straddles it) -> Heine-Cantor. The axiom is NOT weakened or retired in general; it is simply not needed on this road. Its remaining carriers are elsewhere (84 via integralBounded at last count) and are a separate problem. Also re-measured the prose surface: 20 lines across 21 files still call it Mathlib-debt rather than refuted, four sessions after s822 measured 21 across 8 -- unrepaired, and now recorded as pexp-822-01.",
+      "attempts": 6,
+      "last_attempt": "2026-09-15T16:48:17.314754",
+      "last_attempt_notes": "[partial] probe:hconv-is-strong-convergence-not-a-measure-family: PROBE (not a genuine attempt on the axiom). Read pvmIntegralOp/pvmIntegralMap: hconv := forall x, exists l, Tendsto (stepApprox E f n x) -> l, i.e. strong convergence of the LEFT-ENDPOINT step operators per vector; no scalar measure appears. So the averaged-dyadic route cannot supply hconv for stepApprox (that is refuted, s900/s901) and cannot be a different x-independent CLM sequence either, because the cell average must be against mu_x (a Lebesgue average reads 0 on 1_{0} at the Dirac at 0 while E({0}) = 1). Plan for s905: land the scalar brick (dyadic filtration, sup = Borel, L2 convergence of E[f|D_n] -> f for bounded measurable f against any finite Borel measure via Levy upward + dominated convergence) in DyadicFiltration.lean, and the one-point-rule kill theorems (offset-alpha family incl. midpoint at the Dirac at 0; Lebesgue-average wrong-answer) in DyadicAveragedSampling.lean. The H-level x-dependent approximant and its polarization-linearity is the next unit.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5718,10 +5718,18 @@
           "result": "partial",
           "reason": "NOT a proof attempt on the axiom (it is REFUTED -- s800/s801 derive False from it; there is nothing to prove). Touched via a stuck event measuring its carrier surface. What s826 established about it: for the ONE bounded-measurable symbol the OS road actually integrates (laplaceKernel tau = 1_[0,inf)*e^{-tau*lambda}), the convergence this axiom was hired to assert is now a THEOREM -- ProjectionValuedMeasure.tendsto_stepApprox_laplaceKernel and its Borel twin, both [propext, Classical.choice, Quot.sound]. Route: s820 clamp (continuous twin agreeing on [0,inf)) -> s826 grid dichotomy (0 is a dyadic grid point so no cell straddles it) -> Heine-Cantor. The axiom is NOT weakened or retired in general; it is simply not needed on this road. Its remaining carriers are elsewhere (84 via integralBounded at last count) and are a separate problem. Also re-measured the prose surface: 20 lines across 21 files still call it Mathlib-debt rather than refuted, four sessions after s822 measured 21 across 8 -- unrepaired, and now recorded as pexp-822-01.",
           "timestamp": "2026-08-12T10:23:07.022627"
+        },
+        {
+          "session": 905,
+          "strategy": "probe:hconv-is-strong-convergence-not-a-measure-family",
+          "result": "partial",
+          "reason": "PROBE (not a genuine attempt on the axiom). Read pvmIntegralOp/pvmIntegralMap: hconv := forall x, exists l, Tendsto (stepApprox E f n x) -> l, i.e. strong convergence of the LEFT-ENDPOINT step operators per vector; no scalar measure appears. So the averaged-dyadic route cannot supply hconv for stepApprox (that is refuted, s900/s901) and cannot be a different x-independent CLM sequence either, because the cell average must be against mu_x (a Lebesgue average reads 0 on 1_{0} at the Dirac at 0 while E({0}) = 1). Plan for s905: land the scalar brick (dyadic filtration, sup = Borel, L2 convergence of E[f|D_n] -> f for bounded measurable f against any finite Borel measure via Levy upward + dominated convergence) in DyadicFiltration.lean, and the one-point-rule kill theorems (offset-alpha family incl. midpoint at the Dirac at 0; Lebesgue-average wrong-answer) in DyadicAveragedSampling.lean. The H-level x-dependent approximant and its polarization-linearity is the next unit.",
+          "timestamp": "2026-09-15T16:48:17.314754",
+          "session_label": "905m"
         }
       ],
       "provenance": "axiomatized",
-      "last_attempt_session": 826
+      "last_attempt_session": 905
     },
     {
       "attempts": 0,
@@ -15044,6 +15052,135 @@
         "permanent-by-design",
         "honest-open-gap",
         "paper-admission"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 709,
+      "name": "theorem p_ne_np_open",
+      "kind": "theorem",
+      "decl_name": "p_ne_np_open",
+      "status": "permanent",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "Cook, \"The P versus NP problem\", Clay Mathematics Institute (2000);",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bounded_verification_asymmetry",
+        "honest_gaps",
+        "physical_search_budget",
+        "poly_time",
+        "random_sat_first_moment",
+        "sat_hardness_test",
+        "verification_asymmetry"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-open-gap",
+        "paper-admission",
+        "permanent-by-design",
+        "p-vs-np"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 738,
+      "name": "theorem three_sat_threshold_constant_open",
+      "kind": "theorem",
+      "decl_name": "three_sat_threshold_constant_open",
+      "status": "permanent",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "Friedgut, J. AMS 12, 1017 (1999); Ding, Sly & Sun, Ann. Math. 196, 1 (2022);",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bounded_verification_asymmetry",
+        "honest_gaps",
+        "physical_search_budget",
+        "poly_time",
+        "random_sat_first_moment",
+        "sat_hardness_test",
+        "verification_asymmetry"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-open-gap",
+        "paper-admission",
+        "permanent-by-design",
+        "p-vs-np"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "permanent"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 777,
+      "name": "theorem physical_np_hardness_open",
+      "kind": "theorem",
+      "decl_name": "physical_np_hardness_open",
+      "status": "permanent",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "Aaronson, SIGACT News 36(1), 30\u201352 (2005), doi 10.1145/1052796.1052804.",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bounded_verification_asymmetry",
+        "honest_gaps",
+        "physical_search_budget",
+        "poly_time",
+        "random_sat_first_moment",
+        "sat_hardness_test",
+        "verification_asymmetry"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-open-gap",
+        "paper-admission",
+        "permanent-by-design",
+        "p-vs-np"
       ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -41911,6 +42048,87 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "body": "# One-point dyadic sampling dies at a Dirac\n\nThe s900 countermodel killed left-endpoint dyadic sampling at a Dirac on `1 / 3`.\nThis file proves W2's reframing: the countermodel is about reading ONE POINT PER\nCELL, not about dyadic grids. The offset family (midpoint included) dies at a Dirac\non `0` for every `\u03b1 > 0`; an arbitrary one-point rule with an injective origin-cell\nsample sequence dies the same way; Lebesgue cell-averaging is blind to every\nsingleton at every PVM, so at the Dirac it reads `0` on `\ud835\udfd9_{0}` at every level\nwhile `E({0}) = 1` \u2014 convergence-where-it-happens is not a correctness criterion;\nand on the block symbol the Lebesgue readings alternate `2 / 3, 1 / 3, \u2026`, so the\nLebesgue rule has no limit either. Hypothesis form, `H = \u2102`, sorry-free, no axiom\ndeclared or consumed.",
+      "id": "dyadic_averaged_sampling",
+      "label": "One-point dyadic rules and Lebesgue averaging die at a Dirac (DyadicAveragedSampling)",
+      "phase": 1,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Kernel-checked kill theorems for the candidate replacements of the refuted left-endpoint step approximation (road-001 U3a). The offset-\u03b1 family (midpoint at \u03b1 = 1 over 2, left endpoint at \u03b1 = 0) has no limit at the Dirac PVM on 0 for every \u03b1 > 0 (offsetApprox_convergence_refuted, midpointApprox_convergence_refuted); any rule reading one point per dyadic cell with an injective origin-cell sample sequence dies the same way (onePointApprox_convergence_refuted); and Lebesgue cell-averaging is blind to every singleton at every PVM (lebesgueAvgApprox_indicator_singleton), so at the Dirac its readings on the indicator of {0} are constantly 0 - a convergent sequence (lebesgueAvgApprox_pointPVM_zero_indicator_tendsto) - while E({0}) = 1; and on the block symbol, the indicator of the union of every other dyadic block below 1, its readings at the Dirac alternate 2 over 3 and 1 over 3 along levels, so it has no limit at all (lebesgueAvgApprox_convergence_refuted). Hypothesis form, H = \u2102, no axiom consumed, every public declaration assert_pure_kernel.",
+      "relevance": "road-001 U3a is the open sampling-rule question left by the s900 refutation of weighted_stepFun_L2_convergence's consequence. W2 (s903) reframed the countermodel as an attack on reading one point per cell rather than on dyadic grids; this file proves that reframing and shows that convergence alone (the hconv argument of pvmIntegralOp) cannot certify a rule \u2014 only the identity of the integral of an indicator with the projection can. The averaging measure must be the spectral measure; that construction is the companion unit DyadicFiltration.lean (scalar grade, same session), and the operator that needs no sampling rule at all is offDiagOp in OffDiagOperator.lean (same session); the H-level averaged approximant is the unit after.",
+      "diffRationale": "Medium \u2014 the mechanism is the s900 single-surviving-cell argument at \u03b8 = 0, where the surviving index is n\u00b72\u207f and no floor computation is needed; the value is factoring it once (pointPVM_zero_cell_sum) so that three rules are refuted by one collapse, and noticing that the in-cell constraint \u03b1 < 1 is not needed.",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-09-15",
+      "ref": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean, JOURNAL/session-903.md",
+      "links": [
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.2",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
+        },
+        {
+          "title": "Rudin, Real and Complex Analysis, Ch. 6",
+          "url": "https://books.google.com/books?vid=ISBN9780070542341",
+          "type": "source"
+        },
+        {
+          "title": "Colbrook, Horning, Townsend 2020: Computing spectral measures of self-adjoint operators",
+          "url": "https://arxiv.org/abs/2006.01766",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "body": "# The dyadic filtration and the cell-averaged rule\n\nThe scalar half of road-001 U3a: the sigma-algebras generated by the dyadic\ncells form a filtration exhausting Borel(R); for any finite Borel measure and\nbounded measurable symbol the conditional expectation on the level-n dyadic\nsigma-algebra converges to the symbol in L^2 (Levy upward + dominated\nconvergence) and equals the explicit cell average a.e. Sorry-free; declares no\naxiom; every public declaration pinned pure-kernel.",
+      "id": "dyadic_filtration",
+      "label": "Dyadic filtration and the cell-averaged rule (DyadicFiltration)",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "The scalar half of road-001 U3a. Builds the dyadic filtration on the real line (sigma-algebras generated by the level-n dyadic cells), proves it exhausts the Borel sigma-algebra, and proves that for any finite Borel measure and any bounded measurable symbol the conditional expectation on the level-n dyadic sigma-algebra converges to the symbol in L^2 \u2014 via Mathlib's Levy upward theorem plus dominated convergence. Identifies that conditional expectation with the explicit cell average (integral over the owning cell divided by its measure) almost everywhere, and packages both statements in the complex-valued form the operator-level unit starts from. Exports the a.e. Levy statement on its own, and kernel-checks session 903's two kill-predictions at the scalar grade: for every offset alpha != 0 (midpoint included) a Dirac at 0 against the indicator of {0} defeats the offset-alpha one-point rule in L^2. The H-level operator, its linearity, and the strong convergence that would discharge pvmIntegralOp's hconv are the next unit and are not touched here.",
+      "relevance": "The left-endpoint dyadic sampling rule stepApprox is refuted at the operator level in PVMIntegration.lean (WeightedStepFunRefutation, s800/s900/s901) \u2014 the mass can sit where the rule never looks. Session 903 predicted that the midpoint and offset rules share the exposure; this module kernel-checks those two kills at the scalar grade (a Dirac at 0 against the indicator of {0}), and proves that the cell-averaged rule, which reads mass where it sits, converges at the scalar-measure grade mu = <x, E(.)x> for every finite measure \u2014 including a Dirac on a dyadic endpoint at every level, session 903's open question. It is the candidate rule for the operator-level unit; whether it can replace stepApprox inside the honest primitive is that unit's question, not settled here, and the cell weights' dependence on x is the obstacle it must clear.",
+      "diffRationale": "Three ingredients Mathlib lacks had to be built in-house: the exhaustion iSup_n dyadicSigma n = Borel(R) (a floor-function argument on Iio a), the identification of the comap conditional expectation with an explicit cell average (no partition-condExp lemma exists in Mathlib; proved from ae_eq_condExp_of_forall_setIntegral_eq via a countable disjoint-union split of every comap-measurable set), and the L^2 lift of the a.e. Levy statement under a uniform bound. The martingale convergence itself is Mathlib's.",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-09-15",
+      "ref": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean, JOURNAL/session-903.md",
+      "links": [
+        {
+          "title": "Ying & Degenne 2022, A Formalization of Doob's Martingale Convergence Theorems in mathlib",
+          "url": "https://arxiv.org/abs/2212.05578",
+          "type": "paper"
+        },
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.2",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
+        },
+        {
+          "title": "Doob, Stochastic Processes, Wiley (1953)",
+          "url": "https://www.wiley.com/en-us/Stochastic+Processes-p-9780471523697",
+          "type": "source"
+        },
+        {
+          "title": "Conditional expectation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Conditional_expectation",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
       "body": "# Hille-Yosida Theorem and Lumer-Phillips Theorem\n\nThis file proves the Hille-Yosida generation theorem and the Lumer-Phillips\ntheorem, characterizing generators of C\u2080-contraction semigroups.\n\n## Main definitions\n\n* `PhysProof.yosidaApprox` \u2014 the Yosida approximation A_r = -r\u00b2R(r,A) - rI.\n\n## Main results\n\n* `PhysProof.hille_yosida_forward` \u2014 if A generates a contraction semigroup,\n  then A is closed and (0,\u221e) \u2286 \u03c1(A).\n* `PhysProof.hille_yosida` \u2014 A generates a contraction semigroup iff A is closed\n  and (0, \u221e) \u2286 \u03c1(A) with \u2016R(r,A)\u2016 <= 1/r.\n* `PhysProof.lumer_phillips` \u2014 A generates a contraction semigroup iff A is closed,\n  dissipative (Re\u27e8Ax, x\u27e9 <= 0), and Ran(A - rI) = H for some r > 0.\n\n## Physics context\n\nThe Hille-Yosida theorem is the non-unitary analog of Stone's theorem.\nIt characterizes which operators generate C\u2080-contraction semigroups via\nresolvent conditions. The Lumer-Phillips theorem gives a more practical\ncharacterization via dissipativity.\n\n## References\n\n* Engel & Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Ch. II\n* Pazy, *Semigroups of Linear Operators and Applications to PDEs*, Ch. 1",
       "id": "hille_yosida",
@@ -42043,6 +42261,66 @@
           "title": "Self-adjoint operator (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Self-adjoint_operator",
           "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "body": "# The bounded spectral integral operator, off the diagonal (Reed\u2013Simon Thm VII.2, minus multiplicativity)\n\n`SpectralMeasure.lean` ends with the polarised off-diagonal spectral integral\n`offDiagIntegral E f x y = \u222b f d\u03bc_{x,y}` (four Bochner integrals against the\ndiagonal measures of `x \u00b1 y`, `x \u00b1 i y`), proved to integrate against the\ncomplex measure `\u03bc_{x,y}` on indicators and to be sesquilinear in `(x, y)` at\nthe indicator level. Its docstring names \"the general-f lift\" of that\nsesquilinearity as the next brick. This file is that brick, and the two that\nfollow it in Reed & Simon's proof of Theorem VII.2: the sharp bound\n`\u2016\u222b f d\u03bc_{x,y}\u2016 \u2264 \u2016f\u2016\u221e \u2016x\u2016 \u2016y\u2016`, and the Riesz representation of the resulting\nbounded sesquilinear form by a bounded operator `T_f` with\n`\u27eax, T_f y\u27eb = \u222b f d\u03bc_{x,y}`.\n\nThe construction is TOTAL on (bounded, measurable) symbols. There is no\nsampling rule, no dyadic grid, no convergence hypothesis. That is the point:\n`PVMIntegration.integralBounded` binds its body to the axiom\n`weighted_stepFun_L2_convergence`, whose left-endpoint sampling rule was\nrefuted at s900-s901 (section `WeightedStepFunRefutation`). The Reed-Simon\nroute never samples: a bounded measurable `f` is the pointwise limit of simple\nfunctions `s\u2099` under a uniform ceiling `\u2016s\u2099\u2016 \u2264 \u2016f\u2016\u221e` (Mathlib's\n`StronglyMeasurable.approxBounded`), every identity is bookkeeping on the\nsimple functions, and dominated convergence carries it to `f`.\n\n## What this file does NOT do\n\nIt does not yet replace `integralBounded`'s consumers. It is stated at the\nall-sets `ProjectionValuedMeasure` grade \u2014 the grade `integralBounded` lives\nat, and the one whose existence at continuous spectrum is CH-sensitive\n(`BorelPVM.lean` header) \u2014 so the `BorelPVM` companion is a later unit; every\nprojection this file evaluates is on a measurable set, so that transfer is\nexpected to be routine. It does not prove multiplicativity, so it is the\nbounded *spectral integral* of Rudin 12.21, not yet the *-homomorphism of\nReed & Simon VII.2(a). And it does not retire the sampling-rule framing of\nroad-001 U3a by itself: the scalar cell-average theorem\n(`DyadicFiltration.lean`) and the kill theorems (`DyadicAveragedSampling.lean`,\nboth same session) answer which sampling rule survives one-point sampling,\nwhile this file shows that *existence* needs no sampling at all; whether the\nroad records the sampling route as retired is a `.roads.json` decision. The\nbridge theorems `integralBounded = offDiagOp` for continuous symbols (through\n`integralBoundedContinuous`), the restatement of the downstream API on\n`offDiagOp`, and the multiplicativity `offDiagOp (f g) = offDiagOp f \u2218 offDiagOp g`\nare the next units. Charter Layer 1 (in-house spectral theory).",
+      "id": "off_diag_operator",
+      "label": "Spectral integral operator off the diagonal (OffDiagOperator)",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "spectral_measure"
+      ],
+      "desc": "The Reed-Simon construction of the bounded spectral integral operator (the bounded Borel calculus minus multiplicativity, which is a later unit) from the polarised off-diagonal spectral integral, total on bounded measurable symbols with no sampling rule and no convergence hypothesis. For every bounded measurable f the form B_f(x,y) = \u222b f d\u03bc_{x,y} is proved sesquilinear with Reed-Simon's constant, \u2016B_f(x,y)\u2016 \u2264 C \u2016x\u2016 \u2016y\u2016 for any pointwise bound C (simple-function fibre sums + Cauchy-Schwarz over the fibres + dominated convergence), packaged as a continuous sesquilinear map offDiagForm, and represented by Riesz as the bounded operator offDiagOp with \u27eax, offDiagOp f y\u27eb = \u222b f d\u03bc_{x,y}, unique with that property (eq_offDiagOp_of_inner), \u2016offDiagOp f\u2016 \u2264 C, offDiagOp 1_S = E(S), adjoint = offDiagOp (conj f). Stated at the all-sets ProjectionValuedMeasure grade, the grade integralBounded lives at; the BorelPVM companion is a later unit. Zero sorry, pure kernel.",
+      "relevance": "This is a candidate honest replacement, on the road-001 U3a charter road, for the sampling-rule framing of the bounded functional calculus; whether the road retires that framing is a road-record decision, not this module's claim. PVMIntegration's integralBounded binds its body to a step-function convergence axiom whose left-endpoint sampling rule was refuted in s900-s901 (WeightedStepFunRefutation). The Reed-Simon construction needs no sampling rule at all: bounded measurable symbols are uniform limits of simple functions under a fixed ceiling, and everything the operator needs is bookkeeping on the simple functions plus dominated convergence. This module does NOT yet migrate integralBounded's consumers; the bridge theorems and API restatements are the next units.",
+      "diffRationale": "The general-f lift of sesquilinearity was the named next brick of the offDiagIntegral docstring. The route that lands the SHARP constant (Reed-Simon's \u2016f\u2016\u221e rather than 2\u2016f\u2016\u221e from the scaling argument on the quadratic bound) goes through an explicit fibre-sum formula for simple functions, a finite Cauchy-Schwarz over the spectral fibres with the total-mass identity \u03a3 \u2016E(A_c)x\u2016\u00b2 = \u03bc_x(\u22c3 A_c) \u2264 \u2016x\u2016\u00b2, and Mathlib's StronglyMeasurable.approxBounded with dominated convergence; the instance diamond on the real scalar action of \u2102 (s665) had to be routed around at the measure level.",
+      "ref": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean, docs/YANG-MILLS-CONSTRUCTION.md",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-09-15",
+      "links": [
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.2 / VII.3",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
+        },
+        {
+          "title": "Rudin, Functional Analysis, Thm 12.21 (bounded Borel calculus from a resolution of the identity)",
+          "url": "https://archive.org/details/functionalanalys00rudi",
+          "type": "source"
+        },
+        {
+          "title": "Schm\u00fcdgen, Unbounded Self-adjoint Operators on Hilbert Space, Ch. 4",
+          "url": "https://doi.org/10.1007/978-94-007-4753-1",
+          "type": "source"
+        },
+        {
+          "title": "Borel functional calculus (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Borel_functional_calculus",
+          "type": "wiki"
+        },
+        {
+          "title": "Mathlib: InnerProductSpace.continuousLinearMapOfBilin (Riesz for sesquilinear forms)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Dual.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Mathlib: MeasureTheory.tendsto_integral_of_dominated_convergence",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Integral/DominatedConvergence.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Mathlib: MeasureTheory.StronglyMeasurable.approxBounded",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Function/StronglyMeasurable/Basic.html",
+          "type": "mathlib"
         }
       ],
       "axiom_count": 0,
@@ -44126,6 +44404,205 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "id": "bounded_verification_asymmetry",
+      "label": "Bounded Verification Asymmetry (the polynomial haystack)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "verification_asymmetry"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "The verification asymmetry of session 902 under a polynomial budget \u2014 P versus NP as the bounded form of the needle and the haystack. (i) Certificates of length k form a space of exactly 2^k strings (certificate_space_card, Fintype.card (List.Vector Bool k) = 2^k), so the haystack of a verifier-form problem is finite but exponential; (ii) the verifier-form witness condition \"some u of length k with V (x ++ u) = true\" is a search over that finite space (np_witness_iff_vector), and on a fixed certificate length it is decidable by inference \u2014 a finite conjunction over List.Vector Bool k whose Decidable instance is Fintype.decidableExistsFintype (decidableBoundedWitness), packaged with the cardinality as bounded_search_is_finite; (iii) every polynomial with natural coefficients is eventually strictly below 2^n (Polynomial.exists_lt_two_pow, through the in-house bound Polynomial.eval_le_mul_pow, p.eval n \u2264 C (n+1)^d), so exhaustive search of the haystack is not polynomial; (iv) two growth functions that agree at every n \u2264 N can still split polynomial from exponential (agree_below_not_determine_growth, witnesses f n = n^2 and g n = if n \u2264 N then n^2 else 2^n), so finitely many timing data points \u2014 including the companion paper's own SAT experiment \u2014 fix neither side of P versus NP; (v) the unbounded asymmetry of session 902 (check computable, search uncomputable for every input) is reused verbatim as the floor under the bounded question (unbounded_verification_asymmetry, body PhysProof.Interpretability.verification_asymmetry). Zero sorrys, zero axioms.",
+      "relevance": "G\u00f6del's letter to von Neumann of 20 March 1956 asked how fast the number of steps needed to decide whether a formula has a proof of length n grows with n \u2014 the first statement of what became P versus NP. The halting problem is the unbounded limit of that question, and session 902 proved both halves of the unbounded asymmetry from Mathlib (verification_asymmetry). P versus NP is the same asymmetry under a polynomial budget: a certificate of length p(|x|) is cheap to check, and the space of candidates has exactly 2^{p(|x|)} members. Baker, Gill and Solovay (1975) showed that the diagonalization which settles the unbounded case relativizes \u2014 there are oracles A and B with P^A = NP^A and P^B \u2260 NP^B \u2014 so no relativizing argument can settle the bounded one. That is why the bounded question is open, and why this module proves only the finite-data and haystack facts around it, never a separation.",
+      "diffRationale": "Medium. The haystack count is a Mathlib one-liner (card_vector); the decidability is inferred rather than proved; the polynomial-versus-exponential bound needs an in-house lemma (Polynomial.eval_le_mul_pow, by Polynomial.induction_on') feeding Mathlib's tendsto_pow_const_div_const_pow_of_one_lt through a cast from \u211d back to \u2115, which is where the care goes; the non-determination theorem is a two-witness construction on top of it; the floor is one line of reuse. Zero sorrys, zero axioms.",
+      "ref": "Arora & Barak, Computational Complexity: A Modern Approach (Cambridge, 2009) Ch. 2; Baker, Gill & Solovay, SIAM J. Comput. 4, 431 (1975); G\u00f6del to von Neumann, 20 March 1956; Cook, Proc. 3rd ACM STOC, 151 (1971); Turing, Proc. LMS s2-42, 230 (1936); Hartmanis & Stearns, Trans. AMS 117, 285 (1965)",
+      "url": "https://physproof.thisness.us/p-vs-np",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-09-11",
+      "links": [
+        {
+          "title": "The Polynomial Haystack, Compiled (paper)",
+          "url": "https://physproof.thisness.us/p-vs-np",
+          "type": "paper"
+        },
+        {
+          "title": "Baker, Gill & Solovay 1975, Relativizations of the P =? NP question",
+          "url": "https://doi.org/10.1137/0204037",
+          "type": "paper"
+        },
+        {
+          "title": "Arora & Barak 2009, Computational Complexity: A Modern Approach (book page)",
+          "url": "https://theory.cs.princeton.edu/complexity/",
+          "type": "paper"
+        },
+        {
+          "title": "The Extractable Fraction, Compiled (paper)",
+          "url": "https://physproof.thisness.us/extractable-fraction",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "id": "physical_search_budget",
+      "label": "Physical Search Budget (2^n against the universe)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "ultimate_laptop"
+      ],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "Brute-force search priced against two published physical operation budgets, as rational arithmetic. (i) universeOps_lloyd2002 = 10^120, Lloyd's 2002 bound on the elementary operations the observable universe can have performed since the big bang; (ii) universeAge_s = 4.351 \u00d7 10^17 s, the Planck 2018 age 13.787 Gyr in Julian years; (iii) laptopLifetimeOps = liter_laptop.ops_per_second_ceiling \u00d7 universeAge_s = 236076558 \u00d7 10^60 \u2248 2.36 \u00d7 10^68, a 1 kg ultimate laptop at the Margolus\u2013Levitin ceiling run for the age of the universe (laptopLifetimeOps_eq); (iv) the crossovers 2^398 < 10^120 < 2^399 (two_pow_crossover_universe) and 2^227 < laptopLifetimeOps < 2^228 (two_pow_crossover_laptop); (v) the monotone forms \u2014 for every n \u2265 399, 10^120 < 2^n (brute_force_exceeds_universe), and for every n \u2265 228, laptopLifetimeOps < 2^n (brute_force_exceeds_laptop_lifetime); (vi) the Grover-speed form \u2014 for every n \u2265 798, 10^120 < 2^(n/2) (sqrt_search_exceeds_universe), with BBBV optimality cited, not formalized. Arithmetic about published budgets, not theorems of physics; nothing about P versus NP. Zero sorrys, zero axioms.",
+      "relevance": "Aaronson's \"NP-complete problems and physical reality\" (SIGACT News 36(1), 30, 2005) proposes, in the spirit of the extended Church\u2013Turing thesis, that no physical process solves NP-hard problems in polynomial resources. If exhaustion is the only method, the budget arithmetic here says exactly how small an instance must be to fit inside physics: n \u2264 398 bits for the whole universe's operation count (Lloyd 2002), n \u2264 227 for a 1 kg laptop at the Margolus\u2013Levitin ceiling run for the age of the universe (Lloyd 2000), n \u2264 797 for a Grover-speed \u221a(2^n) search (Grover 1996, BBBV 1997). Session 902's VerificationAsymmetry proved the check/search asymmetry in its absolute, undecidable form; this module prices its polynomial-budget form \u2014 the physical edge of the P versus NP question \u2014 without touching P versus NP itself, which a polynomial algorithm would sidestep entirely.",
+      "diffRationale": "Easy. Three rational literals and six short proofs: norm_num closes both crossovers once exponentiation.threshold is raised from its default 256 to 1000 (a guard on numeral evaluation that would otherwise refuse to compute 2^398 \u2014 nothing is assumed), pow_le_pow_right\u2080 turns each crossover into its monotone form, and omega handles the n/2 bookkeeping of the Grover-speed form. Zero sorrys, zero axioms; #print axioms on every theorem is the standard three.",
+      "ref": "Lloyd, Nature 406, 1047 (2000); Lloyd, PRL 88, 237901 (2002); Margolus & Levitin, Physica D 120, 188 (1998); Planck 2018 results VI, A&A 641, A6 (2020); Aaronson, SIGACT News 36(1), 30 (2005); Bennett, Bernstein, Brassard & Vazirani, SIAM J. Comput. 26, 1510 (1997); Grover, STOC 1996",
+      "url": "https://physproof.thisness.us/p-vs-np",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-09-11",
+      "links": [
+        {
+          "title": "The Polynomial Haystack, Compiled (paper)",
+          "url": "https://physproof.thisness.us/p-vs-np",
+          "type": "paper"
+        },
+        {
+          "title": "Lloyd 2000, Ultimate physical limits to computation",
+          "url": "https://doi.org/10.1038/35023282",
+          "type": "paper"
+        },
+        {
+          "title": "Lloyd 2002, Computational capacity of the universe",
+          "url": "https://doi.org/10.1103/PhysRevLett.88.237901",
+          "type": "paper"
+        },
+        {
+          "title": "Aaronson 2005, NP-complete problems and physical reality",
+          "url": "https://doi.org/10.1145/1052796.1052804",
+          "type": "paper"
+        },
+        {
+          "title": "Bennett, Bernstein, Brassard & Vazirani 1997, Strengths and weaknesses of quantum computing",
+          "url": "https://doi.org/10.1137/S0097539796300933",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "id": "poly_time",
+      "label": "P and NP over Mathlib's TM2 (P \u2286 NP)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "P and NP as typed predicates over Mathlib's multi-stack Turing-machine model \u2014 Carneiro's TM2, bundled as Spelier\u2013van Gent's FinTM2, with a Polynomial \u2115 step bound \u2014 the first use of TM2ComputableInPolyTime in PhysProof, and the one direction of the relationship between the two classes that is a theorem. (i) DecisionProblem := List Bool \u2192 Bool. (ii) InP L := Nonempty (TM2ComputableInPolyTime id (fun b => [b]) L): some machine reads x on its input stack, leaves [L x] on its output stack, and does so within time.eval x.length steps for a fixed polynomial time. (iii) InNP L, the verifier form (Arora\u2013Barak, Computational Complexity, Def. 2.1): a polynomial p and a verifier V \u2208 P such that x \u2208 L iff some certificate u of length EXACTLY p(|x|) has V (x ++ u) = true \u2014 plain list concatenation, no separator symbol and no pairing function, since a polynomial with natural coefficients is monotone, |x| \u21a6 |x| + p(|x|) is strictly increasing, and the verifier recovers the split from the total length; nothing is smuggled through the encoding. (iv) InP.toInNP and p_subset_np: P \u2286 NP with p := 0, V := L and the empty certificate. (v) p_eq_np_iff: NP \u2286 P is equivalent to P = NP, stated with no binders on either side so it cannot be the conditional-form pattern. (vi) PNeNP := \u2203 L, InNP L \u2227 \u00ac InP L, the conjecture as a typed Prop, and pNeNP_iff: PNeNP \u2194 \u00ac (NP \u2286 P) \u2014 PNeNP is proved nowhere; its permanent-by-design sorry is reserved for the session-904 companion module Foundations/Metatheory/PvsNPCompiled.lean, not for this file. (vii) Inhabitation: constTrueMachine (two stacks indexed by Bool, one label, one Boolean register: peek the input; if empty push true and halt, else pop and loop \u2014 |x| + 1 steps, time := X + 1), the one-step lemmas constTrue_step_cons and constTrue_step_nil (the TM2 semantics unfolded index by index), the run constTrue_iter (induction on the input through Function.iterate_succ_apply), initList_constTrue and haltList_constTrue (Mathlib's initial and halting configurations are the hand-written stacks), the identity-alphabet lemmas map_refl_invFun_in and map_refl_invFun_out stated at the stack element types, the packaged witness constTrueComputable, and inP_const_true / inNP_const_true: the language \"everything\" is in P and hence in NP, so InP and InNP are exhibited non-empty and the definitions are not vacuous. Zero sorrys, zero axioms.",
+      "relevance": "The Clay Mathematics Institute's statement of the problem (Cook 2000) asks whether every language whose membership certificates can be checked in polynomial time can be decided in polynomial time; this module makes that sentence a Lean Prop. The verifier definition is the one used because it is the form in which the problem is posed \u2014 Arora\u2013Barak Def. 2.1, the certificate glued to the input, checked by a machine in P \u2014 rather than the nondeterministic-machine form, which would need a second machine model before the question could even be typed. The companion paper's thesis is that P versus NP is the polynomial-budget form of session 902's verification_asymmetry (Foundations/Interpretability/VerificationAsymmetry.lean): there, checking a certificate is computable and searching for one is not, on one predicate; here the budget is a polynomial on both sides and the question is whether the search can be brought under the same bound as the check. The one theorem is P \u2286 NP \u2014 a fast answer is a fast audit with an empty receipt; the conjecture itself is typed here and left open by design, with the honest sorry reserved for the session-904 companion Metatheory module rather than placed in this file.",
+      "diffRationale": "Medium. The definitions and the class-level theorems are one-liners over Mathlib \u2014 InP is Nonempty of TM2ComputableInPolyTime, InNP is an existential over Polynomial \u2115, P \u2286 NP is the empty certificate, the two iff-theorems are propositional. The work is the constant-true machine: exhibiting a FinTM2 and proving its run means unfolding the TM2 step semantics on a concrete Stmt, which closes by congr 2; funext k; cases k <;> rfl (the stack function is compared index by index) once the configurations are written as inStacks / outStacks; the run is an induction on the input through Function.iterate_succ_apply with flip_bind_some as the one-step rewrite; and the two identity-alphabet lemmas must be stated at the stack element types constTrueMachine.\u0393 k\u2080 / \u0393 k\u2081 \u2014 Bool only up to unfolding \u2014 so that rw matches them at instances transparency inside outputsFun. Zero sorrys, zero axioms.",
+      "ref": "Cook, \"The complexity of theorem-proving procedures\", Proc. 3rd ACM STOC, 151\u2013158 (1971); Karp, \"Reducibility among combinatorial problems\", Complexity of Computer Computations, 85\u2013103 (1972); Levin, Problemy Peredachi Informatsii 9(3), 115\u2013116 (1973); Hartmanis & Stearns, Trans. Amer. Math. Soc. 117, 285\u2013306 (1965); Edmonds, Canad. J. Math. 17, 449\u2013467 (1965); Cobham, \"The intrinsic computational difficulty of functions\", Logic, Methodology and Philosophy of Science, North-Holland, 24\u201330 (1965); Arora & Barak, Computational Complexity: A Modern Approach, Cambridge (2009), Def. 2.1; Cook, \"The P versus NP problem\", Clay Mathematics Institute (2000); Fortnow, Commun. ACM 52(9), 78 (2009); Balbach, AFP Cook_Levin (2023); G\u00e4her & Kunze, ITP 2021; Carneiro, Mathlib Computability/TuringMachine (TM2); Spelier & van Gent, Mathlib Computability/TuringMachine/Computable (FinTM2, TM2ComputableInPolyTime)",
+      "url": "https://physproof.thisness.us/p-vs-np",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-09-11",
+      "links": [
+        {
+          "title": "The Polynomial Haystack, Compiled (paper)",
+          "url": "https://physproof.thisness.us/p-vs-np",
+          "type": "paper"
+        },
+        {
+          "title": "Cook 1971, The complexity of theorem-proving procedures",
+          "url": "https://doi.org/10.1145/800157.805047",
+          "type": "paper"
+        },
+        {
+          "title": "Cook 2000, The P versus NP problem (Clay Mathematics Institute)",
+          "url": "https://www.claymath.org/millennium/p-vs-np/",
+          "type": "paper"
+        },
+        {
+          "title": "Mathlib, Computability/TuringMachine/Computable (FinTM2, TM2ComputableInPolyTime)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/Computable.html",
+          "type": "node"
+        },
+        {
+          "title": "The Extractable Fraction, Compiled (paper)",
+          "url": "https://physproof.thisness.us/extractable-fraction",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "id": "random_sat_first_moment",
+      "label": "Random 3-SAT, First Moment (the 7/8 clause and its threshold)",
+      "phase": 10,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "The with-replacement random 3-SAT model \u2014 n variables, a clause is three independent uniform literals (Clause3 n = Literal n \u00d7 Literal n \u00d7 Literal n, so a clause may repeat a variable or contain a literal together with its negation), a formula is m independent clauses (Formula n m = Fin m \u2192 Clause3 n) \u2014 and the Franco\u2013Paull first-moment bound on its satisfiable fraction, proved as finite counting over Fintype universes. (i) card_Clause3: there are (2n)\u00b3 clauses; litFalse_card: exactly n of the 2n literals are false under any fixed assignment \u03c3; falsified_card: exactly n\u00b3 of the (2n)\u00b3 clauses are falsified by \u03c3 \u2014 a fraction of exactly 1/8 \u2014 and satisfied_card: the other 7n\u00b3 are satisfied. (ii) card_formula: |Formula n m| = ((2n)\u00b3)^m, and sat_by_card: exactly (7n\u00b3)^m formulas are satisfied by a fixed \u03c3. (iii) The union bound satisfiable_card_le: at most 2^n (7n\u00b3)^m formulas are satisfiable at all, hence satProb_le: satProb n m \u2264 2^n (7/8)^m for every n \u2265 1 and every m, where satProb n m is the exact satisfiable fraction as a rational. (iv) first_moment_tendsto_zero: for every real \u03b1 > log 2 / log(8/7) the bound 2^n (7/8)^(\u03b1n) \u2192 0 as n \u2192 \u221e, and first_moment_constant_bracket: that constant lies in (5.19, 5.20), from six Taylor terms of log(1 \u2212 1/8) (Real.abs_log_sub_add_sum_range_le) against Mathlib's nine-digit bounds on log 2. (v) Three numeric cells at n = 60 that the session-904 experiment (scripts/sat-hardness.py, model W) tests \u2014 first_moment_n60_alpha55: at \u03b1 = 5.5 the bound is below 0.085; first_moment_n60_alpha6: at \u03b1 = 6 below 0.002; first_moment_n60_alpha7: 200 instances at \u03b1 = 7 have expected satisfiable count below 10\u207b\u00b3. (vi) The literature constants for the DISTINCT-variable model as documented \u211a defs \u2014 kkl_lower 3.52, mmz_cavity 4.2667, dkmp_upper 4.4898 \u2014 and bracket_consistent ordering them below first_moment_alpha 5.191. The bound gives the UNSAT side only; nothing here proves that a threshold exists. Zero sorrys, zero axioms.",
+      "relevance": "Franco & Paull's 1983 first-moment argument is the oldest rigorous fact about random k-SAT and still the only elementary one \u2014 above clause density \u2248 5.19 almost every random 3-CNF is unsatisfiable. Mitchell, Selman & Levesque (AAAI 1992) and Kirkpatrick & Selman (Science 264, 1297) found the easy\u2013hard\u2013easy pattern with the hardest instances near density 4.26; Friedgut (J. AMS 12, 1017) proved the transition is sharp; M\u00e9zard, Parisi & Zecchina (Science 297, 812) predicted its location by the cavity method; Ding, Sly & Sun (Ann. Math. 196, 1) proved the satisfiability conjecture for all large k. For k = 3 the exact threshold is open. The paper reads P versus NP as the polynomial-budget form of session 902's verification asymmetry, and the random-SAT phase transition is where that budget is measured experimentally. These theorems are the kernel-checked edge of that experiment: the exact 1/8 and the 2^n (7/8)^m bound are what Validation/SATHardnessTest.lean's TestablePrediction and its Popper cell (200 instances at \u03b1 = 7, expected satisfiable count < 10\u207b\u00b3) rest on.",
+      "diffRationale": "Hard for the counting, not for the mathematics. The clause and formula counts are Finset combinatorics on a Pi type (Fintype.piFinset, Fintype.card_piFinset_const, Finset.card_biUnion_le, Finset.filter_product), and the exact 1/8 needs the false-literal count to be exactly n via an explicit embedding i \u21a6 (i, \u00ac\u03c3 i). The analytic part is rpow/exp bookkeeping (Real.rpow_def_of_pos, Real.tendsto_exp_atBot composed with Filter.Tendsto.atTop_mul_const_of_neg); the bracket is Real.abs_log_sub_add_sum_range_le at six terms plus Real.log_two_gt_d9 / Real.log_two_lt_d9 and linarith. The three numeric cells raise exponentiation.threshold to 1000 so norm_num may evaluate 7^420 \u2014 the option lifts a guard on numeral evaluation; nothing is assumed. Zero sorrys, zero axioms, every declaration assert_pure_kernel-guarded.",
+      "ref": "Franco & Paull, Discrete Appl. Math. 5, 77 (1983); Chv\u00e1tal & Reed, FOCS 1992; Mitchell, Selman & Levesque, AAAI 1992; Kirkpatrick & Selman, Science 264, 1297 (1994); Friedgut, J. AMS 12, 1017 (1999); M\u00e9zard, Parisi & Zecchina, Science 297, 812 (2002); Mertens, M\u00e9zard & Zecchina, Random Struct. Alg. 28, 340 (2006); Kaporis, Kirousis & Lalas, Random Struct. Alg. 28, 444 (2006); D\u00edaz, Kirousis, Mitsche & P\u00e9rez-Gim\u00e9nez, Theor. Comput. Sci. 410, 2920 (2009); Ding, Sly & Sun, Ann. Math. 196, 1 (2022)",
+      "url": "https://physproof.thisness.us/p-vs-np",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-09-11",
+      "links": [
+        {
+          "title": "The Polynomial Haystack, Compiled (paper)",
+          "url": "https://physproof.thisness.us/p-vs-np",
+          "type": "paper"
+        },
+        {
+          "title": "Kirkpatrick & Selman 1994, Critical behavior in the satisfiability of random Boolean expressions",
+          "url": "https://doi.org/10.1126/science.264.5163.1297",
+          "type": "paper"
+        },
+        {
+          "title": "Friedgut 1999, Sharp thresholds of graph properties, and the k-SAT problem",
+          "url": "https://doi.org/10.1090/S0894-0347-99-00305-7",
+          "type": "paper"
+        },
+        {
+          "title": "M\u00e9zard, Parisi & Zecchina 2002, Analytic and algorithmic solution of random satisfiability problems",
+          "url": "https://doi.org/10.1126/science.1073287",
+          "type": "paper"
+        },
+        {
+          "title": "Ding, Sly & Sun 2022, Proof of the satisfiability conjecture for large k",
+          "url": "https://doi.org/10.4007/annals.2022.196.1.1",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
       "body": "# Certified Approximations\n\nA certified approximation packages a rational value with a proven error\nbound relative to a (possibly noncomputable) real value. This is the\nformal currency of computable physics: every prediction about the\nphysical world is a CertifiedApprox.\n\n## Main definitions\n\n- `CertifiedApprox`              : value + radius + proof\n- `CertifiedApprox.add`          : error propagation for addition\n- `CertifiedApprox.neg`          : error propagation for negation\n- `CertifiedApprox.mulRat`       : multiplication by rational constant\n- `CertifiedApprox.certifiesPositive` : certifies true value > 0\n- `ComputableReal.certify`       : extract CertifiedApprox at precision n\n\n## Connection to Physics\n\nIn quantum mechanics, a measurement yields a rational number (finite\nprecision instrument reading) that approximates the true expectation\nvalue \u27e8\u03c8|A|\u03c8\u27e9 \u2208 \u211d. The `CertifiedApprox` structure formalizes this:\nthe `value` is the instrument reading, the `radius` is the measurement\nuncertainty, and the `bound` is the proof that the reading is within\nthe uncertainty of the true value.",
       "id": "certified_approx",
@@ -45364,6 +45841,62 @@
           "title": "Engels et al. 2025, Not All Language Model Features Are One-Dimensionally Linear",
           "url": "https://arxiv.org/abs/2405.14860",
           "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "id": "fuel_bounded_agree_bf",
+      "label": "Fuel-Bounded Agreement on the Brainfuck Interpreter (it_from_bit as an instance)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "verification_asymmetry",
+        "bf_it_from_bit",
+        "bf_gap_correctness",
+        "bf_interpreter"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "The decidable half of the verification asymmetry stated DIRECTLY on PhysProof's fuel-bounded Brainfuck interpreter, so that it_from_bit is literally an instance of it rather than an analogue. (i) BFFuelBoundedAgree S fuel p p' \u2014 two BF programs agree on every input in a finite set S within a fuel budget \u2014 is a finite conjunction of Option (List UInt8) equalities and its Decidable instance is inferred; it is reflexive, symmetric, transitive and antitone in S. (ii) The specification gap in miniature, with its one exception named: at fuel 0 every pair of NONEMPTY programs agrees vacuously (bfFuelBoundedAgree_zero_of_ne_nil), because bfRun p s 0 = none for p \u2260 [] \u2014 but the empty program halts at fuel 0 with output [] (bfRunOnInput_nil_zero). (iii) A halted run is stable under more fuel: bfRun p s k = some t \u2192 bfRun p s (k + n) = some t (bfRun_add_of_eq_some, induction on fuel), with corollaries for bfRunOnInput and for agreement of halted runs (bfFuelBoundedAgree_of_le). (iv) BFFuelBoundedMeets S enc fuel p oracle \u2014 a program meets a specification, written on the physics side and reached through an encoder \u2014 is decidable for the same reason; two programs meeting one oracle agree on the encoded set. (v) THE INSTANCE: with gapOracle spec := some [if hasGap spec then 1 else 0], the 102-instruction gap detector meets gapOracle on every finite set of spectra at every fuel above each member's bound (gapDetector_meets_gapOracle, from gapDetectorUnary_correct); meeting gapOracle is exactly the it_from_bit equivalence for any program (it_from_bit_of_meets); and it_from_bit itself is recovered statement-for-statement through the layer (it_from_bit_via_meets). (vi) The decidable half made literal \u2014 gapDetector_meets_gapOracle_three_spectra closes by pure-kernel decide on three spectra at fuel 1400 in about 70 ms of kernel time. (vii) The limit: agreement on every finite set at every budget is extensional equality of bfRunOnInput (bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree). (viii) THE BITMAP INSTANCE (s905): the equivalence is encoder-general (it_from_bit_of_meets', pure kernel, from which the unary form is re-derived), and the 32-byte bitmap detector meets gapOracle on every finite set of spectra whose levels are below 256 at every fuel of at least 40000 (gapDetectorBitmap_meets_gapOracle, from gapDetectorBitmap_correct, with it_from_bit_bitmap_on_finset and it_from_bit_via_meets_bitmap as the twins of the unary chain and a kernel-executed instance on [0, 2] in about a second) \u2014 but those three theorems are COMPILER-TRUSTED, inheriting 23 native_decide sites through gapDetectorBitmap_correct, so they carry assert_no_sorry only, while the encoder-general theorem, the unary instance and the bitmap fuel-monotonicity twin are pure kernel. Zero sorrys; no axiom declared and no native_decide in this file; every theorem except the three that go through gapDetectorBitmap_correct is assert_pure_kernel-guarded.",
+      "relevance": "VerificationAsymmetry (s902) proved the needle/haystack asymmetry for Mathlib's partial-recursive codes and said, in its narrative, that it_from_bit lives in the finite decidable regime \"by analogy\" \u2014 the Brainfuck interpreter was never the object of FuelBoundedAgree. TegmarkIPAM's bridge C25 (a_self_exported_algorithm_exists) rests on that analogy. This module removes it: the agreement predicate is stated on bfRunOnInput itself, the gap detector is shown to meet a specification written on FiniteSpectrum through the unary encoder, and it_from_bit is re-derived as the singleton instance. Because bfRun is structural recursion on fuel, the kernel executes the interpreter under decide \u2014 the path Mathlib's well-founded evaln cannot take \u2014 so the \"decidable half\" is not just decidable in principle but kernel-checked in practice, with the wall-time measured and recorded.",
+      "diffRationale": "Medium by the carry-forward's own estimate; in the event every statement closed on its first probe. The one named risk \u2014 fuel monotonicity of a halted run \u2014 is a two-case induction on fuel generalising program and state, because bfRun is structural on fuel and bfRun p s 0 = some t forces p = []. The it_from_bit instance is an eta-expansion of gapDetectorUnary_correct once the specification predicate is generalised over an encoder, which is what lets the oracle live on spectra (where hasGap is defined) while the program runs on bytes \u2014 no decode-of-unary lemma is needed. Zero sorrys, zero axioms. The s905 bitmap instance is the same eta-expansion on gapDetectorBitmap_correct with the e < 256 side condition carried on the members of the Finset; its trust grade is that theorem's (23 native_decide sites), not this file's, and the guards say so.",
+      "ref": "Tegmark, IPAM 2026 lecture (YouTube nRrt7AczYV4) 37:03\u201338:36 and 42:14\u201343:15; Tegmark & Omohundro, arXiv:2309.01933 (2023); Dalrymple et al., arXiv:2405.06624 (2024); Wheeler, Information, Physics, Quantum (1990); Winskel, The Formal Semantics of Programming Languages (1993) ch. 4; PhysProof docs/AXIOM-LEDGER.md \u00a73 (s787)",
+      "url": "https://physproof.thisness.us/extractable-fraction",
+      "links": [
+        {
+          "title": "The Extractable Fraction, Compiled (paper)",
+          "url": "https://physproof.thisness.us/extractable-fraction",
+          "type": "paper"
+        },
+        {
+          "title": "Tegmark & Omohundro 2023, Provably safe systems",
+          "url": "https://arxiv.org/abs/2309.01933",
+          "type": "paper"
+        },
+        {
+          "title": "Dalrymple et al. 2024, Towards Guaranteed Safe AI",
+          "url": "https://arxiv.org/abs/2405.06624",
+          "type": "paper"
+        },
+        {
+          "title": "Tegmark, IPAM 2026 lecture (YouTube nRrt7AczYV4)",
+          "url": "https://www.youtube.com/watch?v=nRrt7AczYV4",
+          "type": "paper"
+        },
+        {
+          "title": "Wheeler 1990, Information, Physics, Quantum",
+          "url": "https://philpapers.org/rec/WHEIPQ",
+          "type": "paper"
+        },
+        {
+          "title": "Brainfuck",
+          "url": "https://en.wikipedia.org/wiki/Brainfuck",
+          "type": "wiki"
         }
       ],
       "axiom_count": 0,
@@ -46638,6 +47171,79 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "id": "p_vs_np_compiled",
+      "label": "P versus NP, Compiled (the polynomial haystack)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "poly_time",
+        "bounded_verification_asymmetry",
+        "random_sat_first_moment",
+        "physical_search_budget",
+        "verification_asymmetry",
+        "sat_hardness_test",
+        "honest_gaps"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "The P versus NP question compiled into a machine-checkable register-sort of twenty-four claims across seven verdicts \u2014 11 provenInHouse \u00b7 5 citedTheorem \u00b7 1 empiricallyAnchored \u00b7 2 selfMeasured \u00b7 2 openProblem \u00b7 1 permanentGap \u00b7 2 outOfScope (pvsnp_claims_audit, closed by decide). The eleven bridge theorems are genuine proofs imported by reuse from Foundations/Complexity/ (P \u2286 NP and P = NP \u2194 NP \u2286 P over Mathlib's TM2 model; the unbounded asymmetry of session 902; the 2^k haystack and its decidability; every polynomial below 2^n; finitely many data points fix no growth law; one clause in eight falsified; the first-moment bound satProb \u2264 2^n (7/8)^m with its threshold constant in (5.19, 5.20); brute force leaves the universe at n \u2265 399 and a lifetime laptop at n \u2265 228). The conjecture P \u2260 NP is a typed Prop and a PERMANENT sorry (p_ne_np_open) \u2014 one of the first two sorrys in this repository whose CANDOR says NOT degenerately provable \u2014 beside two more permanent admissions (three_sat_threshold_constant_open, which says the same, and physical_np_hardness_open, which does not). Cook\u2013Levin, Karp, model robustness, the rigorous 3-SAT bracket and BBBV are cited, not formalized. Nothing here proves or disproves P = NP.",
+      "relevance": "Mischa asked what P = NP is and how PhysProof solves it. The honest compiled answer \u2014 it does not, and nobody has \u2014 is a theorem-shaped object only if what IS known sits beside what is not with the seam visible. Session 902 proved the unbounded verification asymmetry (checking a certificate is computable, searching for one is not); P versus NP is the same asymmetry under a polynomial budget, and Baker\u2013Gill\u2013Solovay 1975 is why the technique that settled the unbounded case cannot settle the bounded one. This module is the seam: every claim the paper makes has a verdict, every verdict a citation or a theorem, and the conjecture itself is a sorry with a docstring that says what would close it.",
+      "diffRationale": "inductive PvsNPClaim (24) + PvsNPVerdict (7) + total classifier + 24 rfl-exhibits + 11 proved-by-reuse bridge theorems + the audit by decide + three permanent sorrys with CANDOR paragraphs. The classifier is a tautology of construction (disclosed); the weight is in the exhibit docstrings, the bridges and the three admissions.",
+      "ref": "Cook, STOC 1971; Karp 1972; Levin 1973; Baker, Gill & Solovay, SIAM J. Comput. 4, 431 (1975); Razborov & Rudich, JCSS 55, 24 (1997); Aaronson & Wigderson, ACM TOCT 1, 2 (2009); Ladner, J. ACM 22, 155 (1975); Hartmanis & Stearns 1965; Williams, STOC 2025; Aaronson, SIGACT News 36(1), 30 (2005); Bennett, Bernstein, Brassard & Vazirani, SIAM J. Comput. 26, 1510 (1997); Friedgut, J. AMS 12, 1017 (1999); Ding, Sly & Sun, Ann. Math. 196, 1 (2022); Mertens, M\u00e9zard & Zecchina 2006; Cook, The P versus NP problem, Clay Mathematics Institute (2000); Arora & Barak 2009",
+      "url": "https://physproof.thisness.us/p-vs-np",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-09-11",
+      "links": [
+        {
+          "title": "The Polynomial Haystack, Compiled (paper)",
+          "url": "https://physproof.thisness.us/p-vs-np",
+          "type": "paper"
+        },
+        {
+          "title": "Clay Mathematics Institute, the P versus NP problem (Cook 2000)",
+          "url": "https://www.claymath.org/millennium/p-vs-np/",
+          "type": "paper"
+        },
+        {
+          "title": "Baker, Gill & Solovay 1975, Relativizations of the P =? NP question",
+          "url": "https://doi.org/10.1137/0204037",
+          "type": "paper"
+        },
+        {
+          "title": "Razborov & Rudich 1997, Natural proofs",
+          "url": "https://doi.org/10.1006/jcss.1997.1494",
+          "type": "paper"
+        },
+        {
+          "title": "Aaronson & Wigderson 2009, Algebrization",
+          "url": "https://doi.org/10.1145/1490270.1490272",
+          "type": "paper"
+        },
+        {
+          "title": "Aaronson 2005, NP-complete problems and physical reality",
+          "url": "https://doi.org/10.1145/1052796.1052804",
+          "type": "paper"
+        },
+        {
+          "title": "The Extractable Fraction, Compiled (the unbounded asymmetry)",
+          "url": "https://physproof.thisness.us/extractable-fraction",
+          "type": "paper"
+        },
+        {
+          "title": "The In-Verse Elephant, Compiled (the permanent-sorry idiom)",
+          "url": "https://physproof.thisness.us/in-verse-elephant",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
@@ -59050,6 +59656,59 @@
         {
           "title": "Lloyd 2000: Ultimate physical limits to computation",
           "url": "https://arxiv.org/abs/quant-ph/9908043",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "id": "sat_hardness_test",
+      "label": "Random 3-SAT Hardness Validation (the P versus NP paper's experiment)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction",
+        "random_sat_first_moment"
+      ],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "The empirical anchor for \"The Polynomial Haystack, Compiled\" (session 904). A seeded, self-tested DPLL experiment (scripts/sat-hardness.py, seed 20260910, 200 instances per cell) samples random 3-SAT in the with-replacement model that Foundations/Complexity/RandomSAT.lean formalizes and records, at n = 60 variables, the satisfiable counts and the median search cost across the clause density \u03b1 = m/n. Three things are checked against theorems and one against the pre-registration: (i) the TestablePrediction \u2014 at \u03b1 = 5.5 the satisfiable fraction lies in [0, 0.085], whose upper edge is the kernel-checked first-moment bound satProb 60 330 \u2264 2^60 (7/8)^330 < 0.085 (sat3FirstMomentN60Test_consistent, sat3_bound_edge_is_theorem_backed); (ii) the Popper cell \u2014 at \u03b1 = 7 the expected satisfiable count over 200 instances is below 10\u207b\u00b3 (sat3_expected_count_tiny), so a single satisfiable instance would have refuted the model at that level; none was seen; (iii) easy\u2013hard\u2013easy \u2014 the median decision count at \u03b1 = 4.26 (55, 95 % CI [48, 65]) is disjoint from both \u03b1 = 3.0 (11) and \u03b1 = 6.0 (30), and the UNSAT side decreases monotonically 4.26 \u2192 5.5 \u2192 6.0 \u2192 7.0 (sat3_easy_hard_easy_n60, sat3_unsat_side_decreases); (iv) the pre-registered search/verify ratio P4 is REFUTED on the decisions unit (65 < 768 = 3m, sat3_p4_refuted_on_decisions) and holds only on the like-for-like literal-evaluation unit, where search exceeds verification by 215\u00d7\u2013323\u00d7 (sat3_visits_ratio_bracket). The finite-size crossover \u03b1\u2081/\u2082(60) = 4.24 and the growth slope 0.078 (median decisions double every 12\u201314 variables) are recorded descriptively and are NOT tested against the asymptotic threshold or against P vs NP \u2014 agree_below_not_determine_growth is why. Zero sorrys, zero axioms.",
+      "relevance": "Session 902 proved the unbounded verification asymmetry; the paper asks what the bounded (polynomial) version looks like in the one place it can be measured, a random-3-SAT instance family. The point of this file is not that the numbers bear on P vs NP \u2014 no finite experiment can, and the Complexity subtree proves that \u2014 but that every number the paper prints is a Measurement record with a stated uncertainty, a pinned seed and commit, a theorem-backed bound where one exists, and a named falsifier. The one theorem-backed cell is a genuine test: had the generator not sampled the Lean model, the fraction at \u03b1 = 5.5 could have exceeded 0.085 and the build would be red.",
+      "diffRationale": "Twenty Measurement records from one JSON run (exact counts with uncertainty 0; medians with the distribution-free order-statistic 95 % half-width rounded up to two significant figures; binomial fractions with 2\u03c3; the k = 0 rule-of-three interval [0, 3/N] recorded as its midpoint \u00b1 half-width), one TestablePrediction whose bound edge is discharged from RandomSAT.satProb_le and first_moment_n60_alpha55, a Markov falsifier for the Popper cell, disjointness theorems by norm_num over exact rationals, and the three-line anchoring scope. Zero sorrys, zero axioms.",
+      "ref": "Mitchell, Selman & Levesque, AAAI 1992; Kirkpatrick & Selman, Science 264, 1297 (1994); Franco & Paull, Discrete Appl. Math. 5, 77 (1983); Davis, Logemann & Loveland, CACM 5, 394 (1962); Cheeseman, Kanefsky & Taylor, IJCAI 1991; Selman, Mitchell & Levesque, Artif. Intell. 81, 17 (1996); Popper, The Logic of Scientific Discovery (1959); PhysProof scripts/sat-hardness.py (seed 20260910, session 904)",
+      "url": "https://physproof.thisness.us/p-vs-np",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-09-11",
+      "links": [
+        {
+          "title": "The Polynomial Haystack, Compiled (paper)",
+          "url": "https://physproof.thisness.us/p-vs-np",
+          "type": "paper"
+        },
+        {
+          "title": "Kirkpatrick & Selman 1994, Critical behavior in the satisfiability of random Boolean expressions",
+          "url": "https://doi.org/10.1126/science.264.5163.1297",
+          "type": "paper"
+        },
+        {
+          "title": "Mitchell, Selman & Levesque 1992, Hard and easy distributions of SAT problems",
+          "url": "https://cdn.aaai.org/AAAI/1992/AAAI92-071.pdf",
+          "type": "paper"
+        },
+        {
+          "title": "Davis, Logemann & Loveland 1962, A machine program for theorem-proving",
+          "url": "https://doi.org/10.1145/368273.368557",
+          "type": "paper"
+        },
+        {
+          "title": "Validation as Proof (methodology paper)",
+          "url": "https://physproof.thisness.us/validation-as-proof",
           "type": "paper"
         }
       ],

@@ -6114,6 +6114,8 @@ var PP_PAPERS = [
   { href: '/common-model', label: 'The Common Model', date: 'July 2026 \\u00b7 V1.0', tip: 'Twenty claims from the Common Model of Cognition Bulletin, sorted by register' },
   { href: '/objectivity-geometry', label: 'Objectivity Costs Geometry', date: 'August 2026 \\u00b7 V1.1', tip: 'The Bekenstein bound caps quantum-Darwinist redundancy' },
   { href: '/einselection-coarse-grained', label: 'Einselection, Coarse-Grained', date: 'August 2026 \\u00b7 V1.0', tip: 'From pointer states to the redundancy bracket, with a kernel-graded live simulator' },
+  { href: '/extractable-fraction', label: 'The Extractable Fraction', date: 'September 2026 \\u00b7 V1.0', tip: 'The Tegmark IPAM 2026 lecture as theorems about clocks, starvation, gradients and specs; the checker certifies the proof, nothing certifies the spec' },
+  { href: '/p-vs-np', label: 'The Polynomial Haystack', date: 'September 2026 \\u00b7 V1.0', tip: 'P versus NP as the polynomial-budget verification asymmetry: P \\u2286 NP over Mathlib TM2, the 2^k haystack, the random-3-SAT first-moment bound, brute force leaving the universe at n \\u2265 399; the conjecture itself stays a permanent sorry' },
 ];
 // Pillar/theorem papers + first-person essays (s873, MORE-audit P3): real
 // routes the worker has served for months that were reachable only from deep
@@ -6260,7 +6262,7 @@ function renderMoreMenuHtml(includeActions) {
     }
   });
   out += '<div class="more-section"><span class="more-label">Papers</span>'
-    + _moreItemHtml({ href: '/papers', view: 'papers', label: 'All papers \\u2014 the gallery', desc: '12 companion + 5 pillar papers + 4 first-person essays' })
+    + _moreItemHtml({ href: '/papers', view: 'papers', label: 'All papers \\u2014 the gallery', desc: PP_PAPERS.length + ' companion + ' + PP_PILLARS.length + ' pillar papers + ' + PP_FIRST_PERSON.length + ' first-person essays' })
     + PP_PAPERS.map(function(it) {
         // Promote each paper's one-line thesis (previously buried in title=)
         // to a visible desc line.
@@ -7054,7 +7056,7 @@ function renderHeader() {
     // entirely, the stories pill disagreed with PP_ESSAYS by one, and both
     // vanished below 1024px anyway. The /papers gallery + the More menu are
     // the single sources now.
-    { href: '/papers', label: 'Papers', id: 'papers', tip: 'Every paper: 12 companion + 5 pillar + 4 first-person essays' },
+    { href: '/papers', label: 'Papers', id: 'papers', tip: 'Every paper: ' + PP_PAPERS.length + ' companion + ' + PP_PILLARS.length + ' pillar + ' + PP_FIRST_PERSON.length + ' first-person essays' },
     // Proof Atlas (s851b): a standalone GPU page, NOT an SPA view — no id, so
     // no data-nav, so bindNavHandlers leaves the click alone and the browser
     // does a real navigation. It carries the one icon in the row because it is
@@ -18318,7 +18320,7 @@ function renderAxiomSimulatorView() {
 }
 
 // ---- Papers gallery (s873, MORE-audit P3) ---------------------------------
-// The papers' front door. Twelve companion papers as cards (newest first),
+// The papers' front door. Every PP_PAPERS companion paper as a card (newest first),
 // the five pillar papers, and the four first-person essays — the last two
 // groups had been near-orphans reachable only from deep inside the
 // node-inspect panel or the Claude.Nature modal. Static content, no data
@@ -18351,7 +18353,7 @@ function renderPapersView() {
     + ' \\u00b7 <a href="/atom.xml" style="color:var(--blue)">Atom \\u2014 the last 50 proved theorems</a>'
     + ' \\u00b7 <a href="/heartbeats.xml" style="color:var(--blue)">heartbeats</a>'
     + '</div>';
-  _surfaceShell('Papers', 'Twelve companion papers, five pillar papers, four first-person essays \\u2014 every one anchored to Lean source the reader can compile and falsify. Newest first.', body, 'min(96vw,1400px)');
+  _surfaceShell('Papers', PP_PAPERS.length + ' companion papers, ' + PP_PILLARS.length + ' pillar papers, ' + PP_FIRST_PERSON.length + ' first-person essays \\u2014 every one anchored to Lean source the reader can compile and falsify. Newest first.', body, 'min(96vw,1400px)');
 }
 
 // ---- F3: Living Lighthouse rotating hero (graph view top) ----------------

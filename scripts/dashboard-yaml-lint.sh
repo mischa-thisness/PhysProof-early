@@ -81,7 +81,8 @@ trap 'rm -f "$TMPFILE_ERRORS" "$TMPFILE_WARNS"' EXIT
 # Find all files with @dashboard headers
 while IFS= read -r file; do
     # Extract the YAML block between /- @dashboard and ---
-    yaml_block=$(sed -n '/^\/- @dashboard/,/^---/p' "$file" 2>/dev/null | tail -n +2 | head -n -1)
+    # (sed '$d' drops the closing --- line; BSD head has no 'head -n -1' — s902)
+    yaml_block=$(sed -n '/^\/- @dashboard/,/^---/p' "$file" 2>/dev/null | tail -n +2 | sed '$d')
 
     if [[ -z "$yaml_block" ]]; then
         continue

@@ -1149,9 +1149,16 @@
       "level": 2,
       "title": "Wire detect-docstring-kind-mismatch.py into INTEGRITY_CHECKS",
       "rationale": "CONTEXT. s813 and s814 found four declarations whose DOCSTRING claimed `genuine` proof-kind while an in-body CLASSIFICATION comment \u2014 written by the s797 2026-08-06 audit \u2014 said `axiom_discharged`. The correction had been placed BELOW the claim, and a reader meets the docstring first, so it lost:\n\n  * jost_cpt_theorem                                \u2014 15 sessions (found s813)\n  * yang_mills_existence_and_mass_gap_unconditional \u2014 17 sessions, the CLAY MILLENNIUM HEADLINE\n  * lattice_to_wightman_unconditional               \u2014 17 sessions\n  * os_reconstruction_with_mass_gap_unconditional   \u2014 17 sessions\n\nThe ledger was right throughout: classify-proof-kind.py counted all four as axiom-discharged. What went unchecked was the prose, and nothing in this repository checks prose (memory `docstring_is_a_proposition`, s763).\n\nWHAT LANDED (s814, commit 06ea21265). scripts/detect-docstring-kind-mismatch.py, runnable, not wired. A docstring making an ASSERTIVE claim about its own proof-kind must agree with the ledger. It ignores the ordinary English word \"genuine\", the `Companion to the conditional-form X` idiom, and claims quoted from a retracted paragraph.\n\nVALIDATION. Run against the PRE-FIX text of all four instances fetched from git: 4/4 caught. Live tree: 0 hits. `--self-test` covers three fixture shapes and passes. Kind index is built from the detector reports rather than from .proof-kind-summary.json, so it cannot drift from the union classify-proof-kind.py actually uses.\n\nPROPOSED. Add to INTEGRITY_CHECKS in the Makefile so `make integrity` and the session lifecycle run it, advisory at first (report-only), with `--strict` available for a later hard gate once the corpus is known clean.\n\nWHY LEVEL 2. AUTONOMY.md lists \"add a new script under scripts/ that will be called from lifecycle commands\" as level 2. The script itself is landed and harmless; only the wiring needs the decision.\n\nRISK. Low. Report-only, and the live tree is at 0, so wiring it cannot break a build today. The realistic failure mode is false positives as new docstring idioms appear \u2014 mitigated by the exclusion set being explicit and self-tested, and by starting advisory.\n\nWHY IT IS WORTH WIRING RATHER THAN LEAVING RUNNABLE. This defect class is invisible to every existing check and cost 17 sessions on the project's highest-stakes declaration. A detector nobody runs is the same object as no detector \u2014 which is, precisely, the s813 finding about the metric that could not be cleared.",
-      "status": "expired",
-      "resolved_at": "2026-09-18T18:42:17Z",
-      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
+      "status": "approved",
+      "resolved_at": "2026-09-11T03:32:36Z",
+      "resolution_note": "executed s903 under the s837 blanket L2 authorization: docstring-kind-lint added to INTEGRITY_CHECKS report-only after --self-test PASS and three clean full runs (0/0/0 hits over 103 classified declarations); --strict remains the hand-run gate (commit 10037ff24)",
+      "amendments": [
+        {
+          "at": "2026-09-18",
+          "session": 905,
+          "note": "Resolution merged from the Mac seat line at the s905 merge. The Mac seat approved and executed this at 2026-09-11T03:32:36Z, before the proposal's expiry (2026-09-11T07:02:04Z); the Linux line, not seeing that approval, auto-expired it at 2026-09-18T18:42:17Z (30-day silence). The approval stands. The resolution_note's 's903' is the Mac seat's session 903, renamed 903m at the merge (Linux s903 is a different session)."
+        }
+      ]
     },
     {
       "id": "prop-2026-08-12-009",
@@ -1329,9 +1336,16 @@
       "level": 2,
       "title": "A second make end overwrites the session's TRUE emission score with a near-empty post-close-out window",
       "rationale": "MEASURED s851: the first close-out recorded Emission 100/100 EXCELLENT (25 activity, 22 thinking, 1 SVG). Running 'make end' a second time recorded 22/100 LOW (2 activity, 2 thinking, 0 SVG) for the SAME session number, replacing it. The record was wrong in the DB until restored by hand.\n\nMECHANISM (read, not guessed). emission-compliance.py delimits a session window by session_start/session_end events in JOURNAL/activity.log (:190-242). A completed close-out EMITS session_end, so any later run measures a new window containing only post-close-out work. record_session() then dedupes by session number (:466 removes prior entries for that session) and appends, so LAST WRITE WINS -- even though the two writes measured different windows under the same label. The number is true for the window and false for the session: the same true-number/wrong-question shape as the s851 chrome/landscape/Layer-4 findings.\n\nWHY IT MATTERS. The DB feeds the analytics line ('compliance-trend improving') and the briefing, so a spurious LOW becomes next session's evidence. It is silent: nothing warns that a record was replaced by a measurement of a different window, and the close-out prints the LOW score as if it described the session.\n\nSUGGESTED SHAPE (not implemented, deliberately -- this changes lifecycle semantics and deserves its own before/after): key records by (session, window_start) rather than session alone; or refuse to replace an existing record whose window strictly contains the new one; or have --record skip when the window is empty of activity and say so, rather than writing a 22. Whichever is chosen, the close-out should say 'window since session_end at HH:MM' next to the score so a reader can see WHICH window produced it.\n\nREPRO: run 'make end' twice in a session; compare .emission-compliance.json before and after the second run.\n\nRelated s851 instances of the same class: a header budget measuring an element the page lacks (fixed, e9e9bf6e1), a gzip assertion that never executed (86e6f166b, peer), a width-only sweep blind to height (bc29ee9c6).",
-      "status": "expired",
-      "resolved_at": "2026-09-18T18:42:17Z",
-      "resolution_note": "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"
+      "status": "approved",
+      "resolved_at": "2026-09-11T03:31:12Z",
+      "resolution_note": "executed s903 under the s837 blanket L2 authorization: --record keeps an existing record with strictly more manual activity (or refuses an empty window) and says so with both windows' start times; --force-record overrides; 'window since <event> at HH:MM' printed next to every score; fixture tests/emission-compliance-record-guard.sh 19/19 (commit a1ff01f69)",
+      "amendments": [
+        {
+          "at": "2026-09-18",
+          "session": 905,
+          "note": "Resolution merged from the Mac seat line at the s905 merge. The Mac seat approved and executed this at 2026-09-11T03:31:12Z, before the proposal's expiry (2026-09-18T03:04:18Z); the Linux line, not seeing that approval, auto-expired it at 2026-09-18T18:42:17Z (30-day silence). The approval stands. The resolution_note's 's903' is the Mac seat's session 903, renamed 903m at the merge (Linux s903 is a different session)."
+        }
+      ]
     },
     {
       "id": "prop-2026-08-19-003",
@@ -1497,9 +1511,16 @@
       "level": 2,
       "title": "make end rewrites a dashboard SOURCE file (glossary.js) but never deploys it, so the live glossary serves last session's counts until someone runs make deploy by hand",
       "rationale": "Measured at the s889 close-out. end-session.sh:860 runs 'update-doc-state.py dashboard/src/html/glossary.js' explicitly -- a deliberate design choice, documented at :856 (glossary.js is refreshed here rather than in doc-freshness-guard.sh because the pre-commit hook runs check-dashboard-build.sh before that guard, so rewriting a dashboard source there would land after its own validation). The refreshed file is committed and pushed to git. But make end's Phase E runs only push-dashboard.sh, which is a DATA sync; it does not rebuild or upload the dashboard JS. grep for 'make deploy|deploy.sh|deploy-dashboard' over end-session.sh returns nothing. Consequence: for any session whose counts change, the live /glossary keeps serving the PREVIOUSLY BUILT javascript. At s889 this was concretely 235 experiments / 68 files / 231 pass / 4 fail against a true 282 / 76 / 277 / 5 -- a 47-experiment lag on a public page -- until a manual 'make deploy' was run during close-out verification, after which the live page read 277 pass / 5 fail and zero stale references remained. The autonomous loop masks this: the s615 directive has loop_publish run make deploy every iteration, so the drift only bites a manual make session / make end cycle, which is precisely the cycle a human-driven session uses. Options, cheapest first: (a) end-session.sh prints a loud close-out warning naming 'make deploy' whenever git diff --cached shows dashboard/src changed -- ~6 lines, no publishing side effect, and it makes the operator the gate; (b) make end runs make deploy automatically when and only when dashboard/src changed -- correct but adds ~2 min and an outward-facing publish to every close-out, so it deserves an explicit decision rather than a silent default; (c) move the glossary AUTO-STATE refresh out of close-out entirely and into the deploy path, where the file's own build validates it. Recommend (a) now and a decision on (b). NOT executed under the s837 blanket despite being lifecycle tooling: end-session.sh was already patched this session for the keep-list defect and that patch shipped UNEXERCISED, so stacking a second untested change onto the script that publishes the session is the wrong order. Do it deliberately with verification. Companion finding to prop-2026-08-30-001/-003: this is the same class the LEI audit exists to catch -- a published number that is true in the repository and stale on the page a reader actually sees.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "approved",
+      "resolved_at": "2026-09-11T03:27:38Z",
+      "resolution_note": "executed s903 under the s837 blanket L2 authorization: option (a) only \u2014 the s891 close-out box now fires only when Phase D actually moved HEAD (idle second close-outs no longer re-warn), reads git diff-tree, emits pipeline_step deploy_needed, and is exercised by tests/end-session-deploy-notice.sh (18/18, commit 783264f17). Option (b) auto-deploy remains an explicit decision, not taken.",
+      "amendments": [
+        {
+          "at": "2026-09-18",
+          "session": 905,
+          "note": "Resolution merged from the Mac seat line at the s905 merge: the Linux line still had this proposal open. The resolution_note's 's903' is the Mac seat's session 903, renamed 903m at the merge (Linux s903 is a different session)."
+        }
+      ]
     },
     {
       "id": "prop-2026-08-31-001",
@@ -1639,6 +1660,101 @@
       "status": "approved",
       "resolved_at": "2026-09-17T23:28:37Z",
       "resolution_note": "Mischa, 2026-09-17 s904: option (A) \u2014 drop both @[implemented_by] attributes on bfRun/bfRunOnInput; accept ~15 min of build in four wideTapeCheck-class theorems; land the unconditional refutation bfRunOnInputImplFast_ne_bfRunOnInput (decide +kernel, zero axioms); correct the four prose claims at Interpreter.lean:336-364 and the ofReduceBool prose in seven files + glossary; retire the five load-bearing axioms that close by plain kernel decide."
+    },
+    {
+      "id": "prop-2026-09-11-001",
+      "created_at": "2026-09-11T03:54:27Z",
+      "expires_at": "2026-10-11T03:54:27Z",
+      "session": "903m",
+      "level": 2,
+      "title": "Demote the R4 blocker re-derivation gate out of BRIEF tier \u2014 its own falsifier fired (pexp-887-01: 0 corrections in 15 sessions)",
+      "rationale": "Measured s903 (pexp-887-01, recorded): the UNVERIFIED section rendered in every briefing from s888 to s903 and the five records it lists (self_verification_chain, haagKastler_is_lcqft_on_minkowski_unconditional, Wightman_massGap_implies_OS_massGap, latticeGapSurvivesContinuumLimit_unconditional, uv_stability) are byte-identical in .sorry-db between the s887 close commit and HEAD; the three record changes in the window (horizontalLift_unique s896/s901, horizontalLift_exists_unconditional s901) cite the ranked-#1 decline count and the Effort Protocol gate, never the re-derivation list. The experiment's own text says: 'if after 15 sessions the unverified list has produced zero blocker-record corrections/reclassifications, the gate is decoration \u2014 demote it.' Proposed shape: move the section from BRIEF to REFERENCE tier in compose-briefing.py and replace it with a scheduled re-derivation UNIT (one named record per N sessions, road-style, with a verify command), so re-derivation becomes work with a landing rather than a banner. Minor composer change (level 2); redesign of the tiering itself would be level 3 and is not proposed.",
+      "status": "approved",
+      "resolved_at": "2026-09-15T23:04:02Z",
+      "resolution_note": "executed s905 under the s837 blanket L2 authorization; compose-briefing.py: full UNVERIFIED gate list moved BRIEF -> REFERENCE, BRIEF slot now 'Re-derivation unit (this session)' naming one record (session mod sorted count) with file:line + attempt-log/#print-axioms verify recipe + attempt-log landing; manifest + BRIEFING-SYSTEM.md resynced",
+      "amendments": [
+        {
+          "at": "2026-09-18",
+          "session": 905,
+          "note": "Filed on the Mac seat line; 'session' re-keyed 903 -> \"903m\" at the s905 merge (the Mac seat's sessions 902-905 are 902m-905m; Linux s903 is a different session). Any session number 902-905 in this record's prose (sNNN, pexp-NNN-XX) likewise names the Mac session NNNm."
+        }
+      ]
+    },
+    {
+      "id": "prop-2026-09-11-002",
+      "created_at": "2026-09-11T03:54:27Z",
+      "expires_at": "2026-10-11T03:54:27Z",
+      "session": "903m",
+      "level": 2,
+      "title": "Wire the LEI insider-density figure into compose-briefing.py and 'make lei' \u2014 pexp-889-01's visibility hypothesis was never exercised",
+      "rationale": "Measured s903 (pexp-889-01, recorded): journal insider density went 7.72 -> 7.80 cumulative and 10.47 in-window vs 10.64 before \u2014 never lower \u2014 and the mechanism is that the report-only LEI summary the s889 change relied on was never wired into compose-briefing.py, and 'make lei' does not print the density figure, so no session ever saw the number the experiment assumed would change behaviour by visibility. Proposed: (1) print the per-journal insider density in 'make lei' output; (2) add a one-line LEI capsule to the briefing's BRIEF tier (last journal's density vs the corpus baseline); (3) re-log the experiment with a fresh baseline once the number is actually visible for 3 sessions. Level 2 (a minor briefing-section addition, detector wiring); the density operationalisation itself is unchanged.",
+      "status": "approved",
+      "resolved_at": "2026-09-15T23:04:02Z",
+      "resolution_note": "executed s905 under the s837 blanket L2 authorization; make lei prints last-completed-journal insider density + corpus baseline (lei_lib.journal_density_figures, shared with the prose collector); briefing BRIEF tier gained a one-line 'LEI capsule' after Budget capsule; pexp-905-01 logged (metric lei_reader_prose_insider_density, baseline 9.85 = pooled s890..s904, horizon 3)",
+      "amendments": [
+        {
+          "at": "2026-09-18",
+          "session": 905,
+          "note": "Filed on the Mac seat line; 'session' re-keyed 903 -> \"903m\" at the s905 merge (the Mac seat's sessions 902-905 are 902m-905m; Linux s903 is a different session). Any session number 902-905 in this record's prose (sNNN, pexp-NNN-XX) likewise names the Mac session NNNm."
+        }
+      ]
+    },
+    {
+      "id": "prop-2026-09-12-001",
+      "created_at": "2026-09-12T02:35:06Z",
+      "expires_at": "2026-10-12T02:35:06Z",
+      "session": "904m",
+      "level": 2,
+      "title": "Install numpy on the Mac satellite (or ship a vendored eigensolver) so make end stops paying 14 minutes per node-changing session",
+      "rationale": "scripts/compute-universe-metrics.py imports numpy optionally and falls back to a pure-Python Jacobi eigendecomposition of the module-dependency Laplacian. The s860 fix that cut this from ~14 min to 1.7 s IS the numpy path; its docstring and the SESSION-PROTOCOL table both quote the 1.7 s figure as the fixed state. numpy is NOT importable on this Mac satellite, so the fallback is what runs here, and the cache is content-keyed on the matrix so any session that adds a dashboard node is a guaranteed miss. Measured this session (s904, 6 new nodes): 14 min of Phase E, single-threaded, after everything else had finished \u2014 the close-out looked hung. Options: (a) pip install numpy for the satellite's python3.14 (one dependency, no repo change); (b) vendor a small symmetric-eigenvalue routine so the fallback is not quadratic-in-wall-clock; (c) make the metrics step opt-out on satellites via an env flag, documenting that the dashboard's spectral panel goes stale there. (a) is cheapest and restores the figure the docs already claim.",
+      "status": "approved",
+      "resolved_at": "2026-09-12T03:04:09Z",
+      "resolution_note": "Mischa approved 2026-09-11: install numpy on the Mac satellite.",
+      "amendments": [
+        {
+          "at": "2026-09-18",
+          "session": 905,
+          "note": "Filed on the Mac seat line; 'session' re-keyed 904 -> \"904m\" at the s905 merge (the Mac seat's sessions 902-905 are 902m-905m; Linux s904 is a different session). Any session number 902-905 in this record's prose (sNNN, pexp-NNN-XX) likewise names the Mac session NNNm."
+        }
+      ]
+    },
+    {
+      "id": "prop-2026-09-12-002",
+      "created_at": "2026-09-12T02:49:14Z",
+      "expires_at": "2026-10-12T02:49:14Z",
+      "session": "904m",
+      "level": 3,
+      "title": "end-session.sh NEW_PROOFS subtracts two different metrics, so every session_end since s888 reports '20 proved' \u2014 the honest-count exclusion total, not this session's proofs",
+      "rationale": "scripts/end-session.sh:121 sets BEFORE_DONE from .sorry-db stats.done (the HONEST classified count, 657). Line 468 sets DONE from the scanner's sorry-stats line (the RAW count, 677). Line 488 computes NEW_PROOFS=DONE-BEFORE_DONE, i.e. raw-minus-honest, which is a constant: exactly the s888 exclusion set that PROTOCOLS.md records as '677 -> 657 (13 warrant-empty + 7 inhabitation-only)' = 20. Evidence: session_end events for s896, s897, s898, s899, s900, s903 and s904 ALL read '20 proved', across sessions that proved zero, one and two sorrys; s904 proved none and its journal says so, while its close-out box and its public feed event both claim 20. This is a public count on the externally-visible reasoning trace, and it is the exact failure mode the honest-count framework exists to catch, so it is filed rather than self-fixed (DIRECTIVES s837 keeps public counts gated). Fix: read both sides from the same metric. Either BEFORE_DONE reads done_scanner_raw (making NEW_PROOFS a true raw delta) or DONE reads the classified count after classify-proof-kind.py has run in Phase A (making it a true honest delta); the second is the one the journals and the dashboard quote, so it is probably the intended one. Whichever is chosen, the past nine sessions' session_end events remain wrong on the feed and a correction note belongs with the fix.",
+      "status": "approved",
+      "resolved_at": "2026-09-12T03:04:09Z",
+      "resolution_note": "Mischa approved 2026-09-11: fix the NEW_PROOFS metric mismatch so session_end stops publishing the honest-count exclusion total as this session's proofs.",
+      "amendments": [
+        {
+          "at": "2026-09-18",
+          "session": 905,
+          "note": "Filed on the Mac seat line; 'session' re-keyed 904 -> \"904m\" at the s905 merge (the Mac seat's sessions 902-905 are 902m-905m; Linux s904 is a different session). Any session number 902-905 in this record's prose (sNNN, pexp-NNN-XX) likewise names the Mac session NNNm."
+        }
+      ]
+    },
+    {
+      "id": "prop-2026-09-12-003",
+      "created_at": "2026-09-12T03:33:34Z",
+      "expires_at": "2026-10-12T03:33:34Z",
+      "session": "904m",
+      "level": 3,
+      "title": "Six sibling metric-mismatch defects: raw census published as 'open'/'done' on the live vitals feed, in the briefing state table, in next-target, in auto-journals, in update-sorry's summary, and in the close-out box",
+      "rationale": "Found by the four-lens review of prop-2026-09-12-002 (s904). All six are the same shape as that defect \u2014 a raw census and an honest/classified count sharing a label or meeting an operator \u2014 and all six reach a surface a reader trusts. (1) scripts/session-vitals.py:85 reads stats.total (8 = 7 open + 1 orphaned) and emits it as 'sorrys_open' on the live vitals event, beside sorrys_done=657 and a sorry_trajectory of 7s scraped from journal prose: the same event carries 8 and 7 for one quantity. (2) scripts/compose-briefing.py:1347 prints the raw census 677 as '| Proven (done) |' and the same briefing states the honest 657 twenty-five lines later; s855 re-based the row directly above it and left this one. (3) scripts/next-target.py:330 computes _open = stats.total - stats.stuck with a comment saying total is open+stuck, but sorry-scan.sh:535 documents total as open+ORPHANED, so the subtraction removes the wrong set and the briefing prints 8 as open. (4) scripts/generate-auto-journal.py:66 counts every record whose status is not 'done' as Open (open+permanent+orphaned = 40 today) and the raw record count as Done (822), writing both into committed journals (session-819/825/827 carry 'Open: 33 -> 33'). (5) scripts/update-sorry.py:232 prints stats.total as 'open' and the post-recount raw census as 'done' at the moment it puts the DB into the state that breaks any honest baseline. (6) end-session.sh's close-out box prints 'Open: N remaining' from the scanner total and computes its denominator as 0, adding open+orphaned to the honest headline. Each is a public count, so each is filed rather than self-fixed. Suggested fixes are per-site and small: read stats.open (with stats.orphaned reported separately where the 8 is wanted), source the briefing row from .proof-kind-summary.json headline_done, drop the stuck subtraction, mirror _sorry_stats' open_entries definition in the auto-journal, and label the census in update-sorry's line. A seventh, enabling item: _sorry_stats.recount_stats rebuilds db['stats'] wholesale and deletes done_source/done_scanner_raw, which is what makes every downstream consumer unable to tell a raw stats.done from an honest one \u2014 carrying those two keys forward would make the ambiguity detectable everywhere.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null,
+      "amendments": [
+        {
+          "at": "2026-09-18",
+          "session": 905,
+          "note": "Filed on the Mac seat line; 'session' re-keyed 904 -> \"904m\" at the s905 merge (the Mac seat's sessions 902-905 are 902m-905m; Linux s904 is a different session). Any session number 902-905 in this record's prose (sNNN, pexp-NNN-XX) likewise names the Mac session NNNm."
+        }
+      ]
     },
     {
       "id": "prop-2026-09-18-001",

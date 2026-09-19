@@ -400,9 +400,16 @@ print(f'{colony_ctx}/{colony_max}')
     D7_USED="${D7_USED:-0}"; D7_TOTAL="${D7_TOTAL:-0}"; D7_RESET="${D7_RESET:-0}"
     if [ "$H5_TOTAL" -eq 0 ] 2>/dev/null && [ "$D7_TOTAL" -eq 0 ] 2>/dev/null; then
         if [ -x "$DIR/usage-stats.sh" ]; then
-            API_FILE=$(umask 077 && mktemp /tmp/physproof-api-XXXXXX.json)
-            VARS_FILE=$(umask 077 && mktemp /tmp/physproof-vars-XXXXXX.sh)
-            trap "rm -f '$API_FILE' '$VARS_FILE'" EXIT
+            # BSD mktemp does not randomise a template with a suffix, so
+            # `mktemp /tmp/physproof-api-XXXXXX.json` creates that LITERAL name
+            # on macOS and the next run dies with "mkstemp failed … File exists"
+            # (docs/GOTCHAS.md PhysProof-6; s902 fixed four other scripts, this
+            # one was missed and took the s904 dashboard sync down). Make the
+            # directory, name the files inside it.
+            TMP_EMIT_DIR=$(umask 077 && mktemp -d "${TMPDIR:-/tmp}/physproof-emit.XXXXXX")
+            API_FILE="$TMP_EMIT_DIR/api.json"
+            VARS_FILE="$TMP_EMIT_DIR/vars.sh"
+            trap "rm -rf '$TMP_EMIT_DIR'" EXIT
             "$DIR/usage-stats.sh" --json > "$API_FILE" 2>/dev/null || echo '{}' > "$API_FILE"
             python3 -c "
 import json, sys, datetime, re
@@ -429,7 +436,7 @@ with open(sys.argv[2], 'w') as out:
         if re.match(r'^[A-Z0-9_]+=\d+$', l): out.write(l + '\n')
 " "$API_FILE" "$VARS_FILE" 2>/dev/null || true
             [ -f "$VARS_FILE" ] && . "$VARS_FILE"
-            rm -f "$API_FILE" "$VARS_FILE"
+            rm -rf "$TMP_EMIT_DIR"
         fi
     fi
     if [ "$H5_TOTAL" -gt 0 ] 2>/dev/null || [ "$D7_TOTAL" -gt 0 ] 2>/dev/null; then

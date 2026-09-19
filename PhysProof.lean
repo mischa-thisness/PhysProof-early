@@ -151,6 +151,9 @@ import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Analysis.UnboundedOperator.BorelPVM
 import PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
+import PhysProof.Analysis.UnboundedOperator.DyadicFiltration
+import PhysProof.Analysis.UnboundedOperator.DyadicAveragedSampling
+import PhysProof.Analysis.UnboundedOperator.OffDiagOperator
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
@@ -529,6 +532,35 @@ import PhysProof.Foundations.Cognition.AppraisalSurprisal
 import PhysProof.Validation.CognitiveArchitectureTest
 import PhysProof.Validation.CollectiveComputationTest
 import PhysProof.Foundations.Metatheory.CommonModelCompiled
+
+-- Foundations: Interpretability + Metatheory (Phase 10 — The Extractable
+-- Fraction, Compiled, Papers/extractable-fraction/; Max Tegmark's IPAM 2026
+-- lecture "Neural network interpretability: symmetry, geometry and formal
+-- verification" compiled into six theorem modules, a 25-claim register-sort
+-- and the self-measurement of PhysProof's own extractable fraction. s902.)
+import PhysProof.Foundations.Interpretability.ClockRepresentation
+import PhysProof.Foundations.Interpretability.StarvationBound
+import PhysProof.Foundations.Interpretability.ModularitySignature
+import PhysProof.Foundations.Interpretability.ParetoMDL
+import PhysProof.Foundations.Interpretability.HiddenSymmetry
+import PhysProof.Foundations.Interpretability.VerificationAsymmetry
+import PhysProof.Foundations.Interpretability.FuelBoundedAgreeBF
+import PhysProof.Validation.VericodingTest
+import PhysProof.Foundations.Metatheory.TegmarkIPAM
+
+-- Foundations: Complexity + Metatheory (Phase 10 — The Polynomial Haystack,
+-- Compiled, Papers/p-vs-np/; P versus NP as the polynomial-budget form of the
+-- session-902 verification asymmetry: P and NP over Mathlib's TM2 model with
+-- P ⊆ NP, the 2^k haystack, finite data cannot fix growth, the random-3-SAT
+-- first-moment bound and its threshold constant, the Lloyd operation budgets,
+-- a 24-claim register-sort with P ≠ NP as a permanent-by-design sorry, and the
+-- seeded DPLL experiment's Validation module. s904.)
+import PhysProof.Foundations.Complexity.PolyTime
+import PhysProof.Foundations.Complexity.BoundedVerificationAsymmetry
+import PhysProof.Foundations.Complexity.RandomSAT
+import PhysProof.Foundations.Complexity.PhysicalSearchBudget
+import PhysProof.Validation.SATHardnessTest
+import PhysProof.Foundations.Metatheory.PvsNPCompiled
 import PhysProof.Interactive.Explore
 
 -- ============================================================

@@ -30,6 +30,7 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from collections import defaultdict
 from datetime import datetime
@@ -43,6 +44,14 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 ANALYTICS_DB = PROJECT_ROOT / ".emission-analytics.json"
 COMPLIANCE_DB = PROJECT_ROOT / ".emission-compliance.json"
 RETRO_DB = PROJECT_ROOT / ".retrospective.json"
+
+
+def _session_sort_key(sid):
+    """Session ids are ints, or 'NNNm' strings for the Mac line's sessions
+    902-905 re-keyed at the 2026-09-18 merge. Sort numerically, the m
+    record right after its same-numbered int."""
+    m = re.match(r'\d+', str(sid))
+    return (int(m.group()) if m else -1, str(sid))
 
 MANUAL_TYPES = {
     'proved', 'strategy', 'pivot', 'stuck', 'insight', 'discovery',
@@ -232,7 +241,7 @@ def compliance_trend_summary() -> dict:
     """Summary of .emission-compliance.json history."""
     db = load_json(COMPLIANCE_DB)
     sessions = [s for s in db.get('sessions', []) if s.get('session') is not None]
-    sessions.sort(key=lambda s: s['session'])
+    sessions.sort(key=lambda s: _session_sort_key(s['session']))
     if not sessions:
         return {'sessions_recorded': 0}
     recent = sessions[-20:]
@@ -260,7 +269,8 @@ def _compliance_gaps(sessions: list[dict]) -> list[int]:
     """Find session numbers missing from the contiguous recorded range."""
     if not sessions:
         return []
-    sids = sorted(s['session'] for s in sessions)
+    # Gaps are an integer-range notion; 'NNNm' ids have no neighbours.
+    sids = sorted(s['session'] for s in sessions if isinstance(s['session'], int))
     gaps = []
     for i in range(len(sids) - 1):
         for missing in range(sids[i] + 1, sids[i + 1]):
@@ -276,8 +286,8 @@ def retrospective_summary() -> dict:
         return {'sessions_recorded': 0}
     return {
         'sessions_recorded': len(sessions),
-        'min_session': min(s['session'] for s in sessions),
-        'max_session': max(s['session'] for s in sessions),
+        'min_session': min((s['session'] for s in sessions), key=_session_sort_key),
+        'max_session': max((s['session'] for s in sessions), key=_session_sort_key),
     }
 
 

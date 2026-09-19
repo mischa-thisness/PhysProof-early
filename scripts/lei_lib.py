@@ -99,6 +99,98 @@ def strip_html(text: str) -> str:
     return HTML_TAG_RE.sub(" ", text or "")
 
 
+# ── Journal insider density (s905, prop-2026-09-11-002) ───────────────────
+# The one journal-density computation, shared by the `prose` collector in
+# lei-audit.py, by `make lei`, and by the briefing's LEI capsule. pexp-889-01
+# (s889→s903, verdict "regressed") found that the number the experiment
+# assumed would change behaviour by being visible was never printed anywhere a
+# session reads; these helpers are what `make lei` and the briefing now print.
+# `session-(\d+)` unanchored: sub-agent journals (`session-738-spectral-stage1a.md`)
+# are in the prose collector's `session-*.md` population, so they count here too;
+# they sort before the session's main journal (`-` < `.`), which stays "last".
+JOURNAL_RE = re.compile(r"session-(\d+)")
+
+
+def journal_insider_tokens(text: str) -> Dict:
+    """Insider-token stats for one journal: fenced + inline code stripped,
+    then `insider_tokens` over what remains. Same call sequence as the
+    prose collector, so the per-journal `insider_density` raw in
+    `.lei-audit.json` and the live figure agree by construction."""
+    return insider_tokens(strip_markdown_code(text or ""))
+
+
+def journal_paths(root: Path = ROOT) -> List[Tuple[int, Path]]:
+    """[(session, path)] for JOURNAL/session-N*.md, sorted numerically."""
+    out: List[Tuple[int, Path]] = []
+    for p in (root / "JOURNAL").glob("session-*.md"):
+        m = JOURNAL_RE.search(p.name)
+        if m:
+            out.append((int(m.group(1)), p))
+    return sorted(out)
+
+
+def journal_density_figures(root: Path = ROOT, out_json: Optional[Path] = None,
+                            current_session: Optional[int] = None) -> Dict:
+    """The last completed journal's insider density and the corpus baseline.
+
+    Returns {"last": {...} | None, "baseline": {...} | None}, tokens per
+    1000 prose words throughout.
+
+      last      the newest journal whose session number is below
+                `current_session` (the current session's stub is not a
+                finished journal; with no current session, the newest file),
+                computed live with `journal_insider_tokens`.
+      baseline  read from the LEI report at `out_json` (default
+                `.lei-audit.json`): `surfaces.prose.stats.journals
+                .insider_per_1000_words`, the figure pexp-889-01 was logged
+                against, labelled with the audit date, session and journal
+                count (`source: "lei-audit-json"`). When the report is absent
+                or unreadable the corpus is computed live over every completed
+                journal instead (`source: "computed-live"`).
+
+    Nothing is fabricated: a missing input yields None, never a number."""
+    paths = journal_paths(root)
+    if current_session is not None:
+        paths = [(s, p) for s, p in paths if s < current_session]
+    last: Optional[Dict] = None
+    if paths:
+        s, p = paths[-1]
+        try:
+            ins = journal_insider_tokens(p.read_text(encoding="utf-8", errors="replace"))
+            if ins["words"]:
+                last = {"path": str(p.relative_to(root)) if str(p).startswith(str(root)) else str(p),
+                        "session": s, "per_1000": ins["per_1000"],
+                        "total": ins["total"], "words": ins["words"],
+                        "by_kind": ins["by_kind"]}
+        except OSError:
+            last = None
+    baseline: Optional[Dict] = None
+    out_json = out_json if out_json is not None else root / ".lei-audit.json"
+    try:
+        doc = json.loads(Path(out_json).read_text(encoding="utf-8", errors="replace"))
+        js = ((doc.get("surfaces") or {}).get("prose") or {}).get("stats", {}).get("journals") or {}
+        v = js.get("insider_per_1000_words")
+        if isinstance(v, (int, float)):
+            baseline = {"per_1000": float(v), "n_journals": js.get("journals"),
+                        "source": "lei-audit-json", "audit_date": doc.get("audit_date"),
+                        "audit_session": doc.get("audit_session")}
+    except (OSError, ValueError, AttributeError):
+        baseline = None
+    if baseline is None and paths:
+        tok = words = 0
+        for _, p in paths:
+            try:
+                ins = journal_insider_tokens(p.read_text(encoding="utf-8", errors="replace"))
+            except OSError:
+                continue
+            tok += ins["total"]
+            words += ins["words"]
+        if words:
+            baseline = {"per_1000": round(1000.0 * tok / words, 3), "n_journals": len(paths),
+                        "source": "computed-live", "tokens": tok, "words": words}
+    return {"last": last, "baseline": baseline}
+
+
 def sentence_stats(text: str) -> Dict:
     """Mean sentence length and long-sentence share over prose `text`.
 

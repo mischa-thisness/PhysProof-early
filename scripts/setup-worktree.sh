@@ -27,8 +27,15 @@ echo "  Worktree:  $(pwd)"
 
 # Copy .lake using btrfs reflink (near-instant, copy-on-write)
 if [ -d "$MAIN_ROOT/.lake" ] && [ ! -d .lake ]; then
-    echo "  Copying .lake via reflink (btrfs CoW)..."
-    cp -a --reflink=auto "$MAIN_ROOT/.lake" .lake
+    if [ "$(uname -s)" = "Darwin" ]; then
+        # macOS: BSD cp has no --reflink; -c uses clonefile(2) (APFS CoW,
+        # near-instant, falls back to a real copy across volumes). s902.
+        echo "  Copying .lake via APFS clonefile (cp -c)..."
+        cp -c -a "$MAIN_ROOT/.lake" .lake
+    else
+        echo "  Copying .lake via reflink (btrfs CoW)..."
+        cp -a --reflink=auto "$MAIN_ROOT/.lake" .lake
+    fi
     echo "  ✅ .lake ready ($(du -sh .lake 2>/dev/null | cut -f1))"
 else
     if [ -d .lake ]; then
