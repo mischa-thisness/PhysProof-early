@@ -15,7 +15,7 @@ touched, redefined, or referenced by any statement in this file.
 `integralBoundedContinuous` applies — and exactly the identity on
 `[−N, N]`. Where the measurable calculus truncates (`truncFun idℂ n`,
 discontinuous at `±n`), the clamp calculus saturates; continuity is what
-buys freedom from BOTH projection-valued-measure Mathlib-debt axioms:
+buys freedom from BOTH projection-valued-measure axioms (both kernel-refuted; .refuted-axioms.json):
 
 * `weighted_stepFun_L2_convergence` (the measurable-symbol L² step-
   convergence axiom) — avoided because every bounded integral formed here
@@ -75,7 +75,7 @@ difficulty: hard
 blocks:
 blockedBy:
 desc: Builds an unbounded functional calculus for the identity symbol entirely on the axiom-free continuous route — clamp symbols clampId N (continuous saturation, not discontinuous truncation), clamped integrals, a monotone-inequality Cauchy leg (cauchySeq_clampIntegrals), a dense clamp domain via window projections, and the operator clampedIntegralUnbounded — plus the RepresentsC predicate. Since s771 (approved prop-2026-07-27-001) also the home of the repaired two-field SpectralMeasure and JointSpectralMeasure (represents : PVMRepresentsC ties pvm to the operator; per-component marginalPVM ties for the joint) plus HasMassGap, moved here from PVMIntegration because the tie needs clampedIntegralUnbounded in scope. s797 (2026-08-06 audit P0): SpectralMeasure/JointSpectralMeasure/HasMassGap are now the LEGACY all-sets grade — CH-unsatisfiable at continuous spectrum (s733 Banach-Kuratowski) — retained for the clamp-road witnesses; the flagship Clay predicate and WightmanTheory ride the Borel-grade successors SpectralMeasureB/JointSpectralMeasureB/HasMassGapB (BorelSpectralMeasure.lean).
-relevance: ST-A7 path-(b) Stage 2 (s731) + Stage 3 predicate (s732) of the general-case spectral program: because clampId N is globally continuous, every bounded approximant rides integralBoundedContinuous (Heine-Cantor), avoiding BOTH PVM Mathlib-debt axioms — weighted_stepFun_L2_convergence and the indicator σ-additivity axiom, whose density leg is replaced by window projections E([-N,N))x with a level-uniform bound. Exact Pythagoras fails for clamps and survives as an inequality, which is all the Cauchy argument needs. Every public declaration is pinned axiom-free in PVMIntegrationAxiomAudit.lean (the one private arithmetic helper is inaccessible cross-module and rides its pinned consumers).
+relevance: ST-A7 path-(b) Stage 2 (s731) + Stage 3 predicate (s732) of the general-case spectral program: because clampId N is globally continuous, every bounded approximant rides integralBoundedContinuous (Heine-Cantor), avoiding BOTH PVM axioms, both kernel-refuted (.refuted-axioms.json) — weighted_stepFun_L2_convergence (live; migration road-001) and the indicator σ-additivity axiom (deleted s905), whose density leg is replaced by window projections E([-N,N))x with a level-uniform bound. Exact Pythagoras fails for clamps and survives as an inequality, which is all the Cauchy argument needs. Every public declaration is pinned axiom-free in PVMIntegrationAxiomAudit.lean (the one private arithmetic helper is inaccessible cross-module and rides its pinned consumers).
 ref: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean, PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean, META/st-a7-path-b-program-2026-07-23.md
 integrity: 100
 findings: 0
@@ -94,7 +94,7 @@ Heine-Cantor convergent — no measurable-symbol axiom, no indicator σ-additivi
 Headline results: the surviving Pythagoras inequality, the axiom-free Cauchy leg, density
 of the clamp domain via window projections, and the `RepresentsC` spectral-representation
 predicate. Sorry-free; declares no axiom; every public declaration certified free of both PVM
-Mathlib-debt axioms in PVMIntegrationAxiomAudit.lean.
+axioms (kernel-refuted; .refuted-axioms.json) in PVMIntegrationAxiomAudit.lean.
 -/
 /- PLAIN
 To measure an unlimited quantity with a family of limited gauges, each gauge here **saturates** - pegs its needle at its maximum - rather than snapping to zero when overloaded, and that smooth pegging is what lets the whole construction run on machinery with nothing unproven inside. Readings from successively larger gauges only grow, and wherever they stay bounded they settle to a definite value: that limit is the unbounded measurement.
@@ -492,7 +492,7 @@ theorem cauchySeq_clampIntegrals (E : ProjectionValuedMeasure H) (x : H)
 The measurable route proves density of its domain through the indicator
 symbols `indicatorBdd f N` — discontinuous level-set indicators whose
 convergence to the identity is exactly the content of the σ-additivity
-Mathlib-debt axiom `integralBounded_indicatorBdd_tendsto_axiom` (deleted s905). The clamp
+axiom `integralBounded_indicatorBdd_tendsto_axiom` (kernel-refuted s803, deleted s905). The clamp
 route replaces the indicators with window PROJECTIONS `E([−N, N))`
 directly: `‖clampId n t‖ ≤ |t| ≤ N` on the window makes every clamp level
 uniformly bounded there (the s730 windowed bound, `Cw := N + 1`,
@@ -634,7 +634,7 @@ bounded, with value the limit of `∫ clampId N dE`. The additive parallel
 to the measurable `integralUnbounded E idℂ` (deleted s905) — same UnboundedOperator
 shape, but every ingredient (bounded approximants, Cauchy leg, dense
 domain) rides the axiom-free continuous route. Certified free of BOTH
-PVM Mathlib-debt axioms in `PVMIntegrationAxiomAudit.lean`. -/
+PVM axioms (both kernel-refuted) in `PVMIntegrationAxiomAudit.lean`. -/
 noncomputable def clampedIntegralUnbounded (E : ProjectionValuedMeasure H) :
     UnboundedOperator H where
   domain := clampDomain E
@@ -760,7 +760,7 @@ executes the fix recorded in that audit note: a `represents` field tying
 **Grade choice (load-bearing).** The field states the CLAMP-grade tie —
 the body of `SpectralMeasure.RepresentsC` below, inlined over `pvm` — not
 the measurable-grade `Represents` (`SpectralTheorem.lean`, deleted s905), whose statement
-names `integralUnbounded` and would therefore bake both PVM Mathlib-debt
+names `integralUnbounded` and would therefore bake both kernel-refuted PVM
 axioms into every construction site. The clamp route is axiom-free; the
 diagonal witness discharges it via `diagPVM_representsC_diagOpMax`
 (`DiagonalRepresents.lean`), closure = kernel set + Nelson only.
@@ -851,7 +851,7 @@ calculus (ST-A7 path-(b) Stage 3, s732)
 The sibling of `SpectralMeasure.Represents` (`SpectralTheorem.lean`; deleted
 s905, road-001 step A), restated over `clampedIntegralUnbounded`. The measurable
 predicate's statement named `integralUnbounded idℂ idℂ_measurable`, whose definition
-rides BOTH PVM Mathlib-debt axioms — so every `Represents` instance
+rides BOTH kernel-refuted PVM axioms — so every `Represents` instance
 statement-inherited them regardless of how it was proved. `RepresentsC`
 names only the clamp calculus, certified free of both axioms; an instance
 of `RepresentsC` carries exactly the axioms of its own proof.

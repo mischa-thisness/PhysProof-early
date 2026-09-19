@@ -255,7 +255,7 @@ structure BerryKeatingOperator (H : Type*) [NormedAddCommGroup H]
   CARRIES the representation tie: `SpectralMeasure` gained a clamp-grade
   `represents` field, so the separate measurable-grade `represents` field
   this structure used to declare is gone — that retarget removes both PVM
-  Mathlib-debt axioms (`weighted_stepFun_L2_convergence`,
+  kernel-refuted axioms (the second deleted s905; `weighted_stepFun_L2_convergence`,
   `integralBounded_indicatorBdd_tendsto_axiom`) from the witness shape's
   statement-inheritance. (The standalone measurable-grade tie
   `diagonalBKSpectralMeasure_represents` survived until s888, when the
@@ -762,7 +762,7 @@ noncomputable def diagonalBKSpectralMeasure :
     (`META/st-a7-path-b-program-2026-07-23.md`): its axiom closure is
     the KERNEL SET ONLY (`propext`, `Classical.choice`, `Quot.sound`) —
     it was kernel + `nelson_analytic_vector_ess_self_adjoint_axiom`
-    until s808, and carries NEITHER PVM Mathlib-debt axiom
+    until s808, and carries NEITHER kernel-refuted PVM axiom
     (`weighted_stepFun_L2_convergence`,
     `integralBounded_indicatorBdd_tendsto_axiom` — the latter deleted s905,
     road-001 step D). The measurable twin

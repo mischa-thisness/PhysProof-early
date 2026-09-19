@@ -101,9 +101,9 @@ private def axiomNameMatches (pat : String) (a : Name) : Bool :=
 /-- `assert_not_axiom_matching foo uses "Full.Logical.Name"` — the
 string-matching sibling of `assert_not_axiom`, for pinning against axioms
 that `realizeGlobalConst` cannot resolve because they are declared
-`private` in another module (s731: the second PVM Mathlib-debt axiom
-`integralBounded_indicatorBdd_tendsto_axiom` is private in
-PVMIntegration.lean, so the clamp-calculus double-axiom certificates need
+`private` in another module (s731 wrote it for the second PVM axiom
+`integralBounded_indicatorBdd_tendsto_axiom`, then private in
+PVMIntegration.lean -- kernel-refuted s803, deleted s905 -- so the clamp-calculus double-axiom certificates needed
 this form). Matches collected axioms by exact fully-qualified name or by
 private-mangled dot-suffix.
 

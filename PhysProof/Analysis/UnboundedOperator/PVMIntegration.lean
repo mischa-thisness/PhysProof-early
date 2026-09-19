@@ -3661,7 +3661,7 @@ pointwise on `H`. Same conclusion as `stepApprox_convergence` but with
 
 **Why this exists.** `stepApprox_convergence` (measurable-f) routes through
 `cauchySeq_stepApprox_measurable_fixed`, which depends on the
-`weighted_stepFun_L2_convergence` axiom (Mathlib-debt: Lebesgue
+`weighted_stepFun_L2_convergence` axiom (KERNEL-REFUTED s800/s801, once billed as Lebesgue
 differentiation for finite Borel measures on ℝ). This continuous-f variant
 routes through `cauchySeq_stepApprox` (line 2299), which is **axiom-free**
 — the Cauchy property follows from Heine-Cantor uniform continuity on each
@@ -5882,7 +5882,7 @@ assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq
 -- integralUnbounded bloc; successors pvmUnbOperator / cauchySeq_pvmBorelOp_symTrunc /
 -- norm_pvmBorelOp_apply_sq / mem_pvmUnbDomain (SpectralMeasure.lean).
 -- NOTE: `assert_no_sorry` checks only for `sorryAx`, NOT for regular axioms.
--- `weighted_stepFun_L2_convergence` is itself a (Mathlib-debt) axiom and
+-- `weighted_stepFun_L2_convergence` is itself a (kernel-refuted, s800/s801) axiom and
 -- `stepApprox_convergence` rests on it, so both pass this guard while still
 -- carrying that axiom. The AXIOM-free certification of the continuous-f route
 -- lives in `PVMIntegrationAxiomAudit.lean` via the stronger `assert_not_axiom`.

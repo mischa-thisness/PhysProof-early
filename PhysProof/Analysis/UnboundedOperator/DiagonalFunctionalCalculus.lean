@@ -28,7 +28,7 @@ pointwise-null uniformly-bounded symbol sequences). Limits are unique.
 **Honest scope — where the hypothesis genuinely lives.** The dyadic step
 approximation samples `f` only at dyadic gridpoints, so the tie needs
 `f` continuous *at each eigenvalue* `lam i` — hypothesis `ContinuousAt f (lam i)`
-(the measurable-`f` variant) or global `Continuous f` (the axiom-free main
+(the measurable-`f` variant, deleted s888) or global `Continuous f` (the axiom-free main
 theorem). For general bounded measurable `f` the tie is FALSE, not merely
 unproved: take `lam ≡ t` with `t` irrational and `f` the indicator of `{t}` —
 then `f` vanishes at every dyadic gridpoint, so `stepApprox (diagPVM b lam) f n = 0`
@@ -40,12 +40,13 @@ not a gap of this module. Named, not smuggled.
 
 **Axiom accounting.** The main theorem `integralBoundedContinuous_diagPVM`
 rides the axiom-free continuous chain (`cauchySeq_stepApprox`, Heine-Cantor)
-— standard logical axioms only. The `integralBounded_*` variants mention the
-measurable-`f` integral, whose *definition* routes through
-`stepApprox_convergence` and hence the `weighted_stepFun_L2_convergence`
-Mathlib-debt axiom; they inherit that axiom from the statement's subject
-exactly as `AntiunitaryFunctionalCalculus.lean` (s716) documents — nothing in
-THIS file adds an axiom.
+— standard logical axioms only. The measurable-grade variant
+`integralBounded_diagPVM_of_pointwise` (s726) was DELETED s888
+(prop-2026-08-12-009): its statement named `integralBounded`, whose definition
+routes through `stepApprox_convergence` and hence the kernel-refuted
+`weighted_stepFun_L2_convergence` axiom (s800/s801; .refuted-axioms.json).
+No declaration in this file carries that axiom now, and nothing in THIS file
+adds an axiom.
 
 Physics: this is the spectral theorem's working half for the diagonal model —
 "a function of an observable acts on eigenstates by the function of the
@@ -76,7 +77,7 @@ difficulty: hard
 blocks:
 blockedBy:
 desc: Proves the functional-calculus tie for the diagonal PVM — integrating f against diagPVM b lam IS the diagonal operator with symbol f ∘ lam (integralBoundedContinuous_diagPVM), via a scalar dyadic step function and an ε/Finset vanishing lemma on ℓ². Adds the mass-gap-shaped corollaries diagProj_gap_window_zero and diagProj_mass_present.
-relevance: The working half of the spectral theorem in the diagonal model — f(H) acts on eigenstates by f(eigenvalue), extended to the full bounded calculus. The main theorem rides the axiom-free Heine-Cantor continuous chain; the surviving measurable variant (_of_pointwise) state the honest maximal reach of the dyadic-sampling calculus — the general measurable tie is FALSE for it, with an explicit counterexample in the header. The s726 integer-sampling lemma tendsto_stepScalar_intCast is the escape hatch that later lets truncation symbols ride the tie in DiagonalRepresents.
+relevance: The working half of the spectral theorem in the diagonal model — f(H) acts on eigenstates by f(eigenvalue), extended to the full bounded calculus. The main theorem rides the axiom-free Heine-Cantor continuous chain; the measurable variant (_of_pointwise, deleted s888) stated the honest maximal reach of the dyadic-sampling calculus — the general measurable tie is FALSE for it, with an explicit counterexample in the header. The s726 integer-sampling lemma tendsto_stepScalar_intCast was the escape hatch that let truncation symbols ride the tie in DiagonalRepresents (those lemmas were deleted s888).
 ref: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean
 integrity: 100
 findings: 0
@@ -92,8 +93,8 @@ Proves `∫ f dE_diag = diag (f ∘ lam)` for the constructed diagonal PVM (s718
 the bounded functional calculus over the diagonal spectral measure evaluates in closed form,
 completing the diagonal spectral theorem's working half, plus gap-window and mass-presence
 corollaries read directly off the measure. Sorry-free; declares no axiom. The main continuous
-theorem is axiom-free end to end; the measurable-integral variants inherit the
-`weighted_stepFun_L2_convergence` Mathlib-debt axiom from their statement's subject only.
+theorem is axiom-free end to end. The measurable-integral variant, which carried the kernel-refuted
+`weighted_stepFun_L2_convergence` axiom through its statement's subject, was deleted s888.
 All results are over the diagonal (Hilbert-basis eigenvector) model, not the general case.
 -/
 /- PLAIN

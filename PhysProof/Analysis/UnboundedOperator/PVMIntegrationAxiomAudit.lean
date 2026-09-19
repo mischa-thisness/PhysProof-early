@@ -143,7 +143,7 @@ assert_not_axiom norm_integralBoundedContinuous_window_clamp_le uses weighted_st
 -- Stage 2 of ST-A7 path-b (s731, META/st-a7-path-b-program-2026-07-23.md):
 -- the clamp-based unbounded functional calculus (ClampedIntegral.lean) —
 -- an ADDITIVE parallel to the measurable integralUnbounded chain (deleted s905), with
--- every declaration certified free of BOTH PVM Mathlib-debt axioms:
+-- every declaration certified free of BOTH kernel-refuted PVM axioms (.refuted-axioms.json):
 --
 --   (1) `weighted_stepFun_L2_convergence` — pinned with the ident-resolving
 --       `assert_not_axiom` (the axiom is public);
@@ -242,7 +242,7 @@ assert_not_axiom_matching clampedIntegralUnbounded_apply_eq_of_tendsto uses
 -- sibling of `SpectralMeasure.Represents`, deleted s905), the diagonal domain-equality /
 -- value-agreement legs, the first `RepresentsC` instance, and the BK
 -- witness restatement — every link dual-pinned against BOTH PVM
--- Mathlib-debt axioms. The measurable `Represents` chain kept both axioms
+-- kernel-refuted axioms. The measurable `Represents` chain kept both axioms
 -- BY STATEMENT (its predicate named `integralUnbounded`; deleted s905); these pins
 -- certify the parallel chain never re-acquires them.
 

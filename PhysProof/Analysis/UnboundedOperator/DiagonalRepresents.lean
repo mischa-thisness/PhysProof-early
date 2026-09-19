@@ -57,7 +57,7 @@ diagonal Berry–Keating witness `diagonalBKSpectralMeasure` /
 `spectral_theorem_axiom` — the spectral measure is CONSTRUCTED, not chosen
 from the axiom's existential. Honest axiom accounting (as of s726; the instance
 was deleted s888, the predicate and the second axiom at s905): the two
-PVM-integration Mathlib-debt axioms (`weighted_stepFun_L2_convergence`,
+PVM-integration axioms (both since kernel-refuted: `weighted_stepFun_L2_convergence`,
 `integralBounded_indicatorBdd_tendsto_axiom`) remained in the closure — they
 rode the *statement* of `Represents` itself (the definition of
 `integralBounded` on measurable truncations, and of `integralUnbounded`'s

@@ -1233,7 +1233,7 @@ It says: on a measure supported in
 strongly, and their limit is the axiom-free clamped integral. Its closure is
 `[propext, Classical.choice, Quot.sound]`, pinned by `assert_pure_kernel`.
 
-**What that means for the debt axiom.** `weighted_stepFun_L2_convergence` was
+**What that means for the refuted axiom.** `weighted_stepFun_L2_convergence` was
 hired to assert exactly this — that the step approximations of a *bounded
 measurable* symbol converge — for symbols the Heine-Cantor route cannot reach.
 For the one measurable symbol the OS road actually integrates, the assertion is
@@ -1285,7 +1285,7 @@ this section is the port. Everything here is stated over `BorelPVM` directly —
 no all-sets extension, no `Eall`, no CH residue — and rides
 `BoundedBorelIntegration.integralBoundedB`, whose Cauchy leg
 (`cauchySeq_stepApprox`, uniform continuity + window exhaustion) is the honest
-in-house replacement for the debt axiom rather than an assertion of it.
+in-house replacement for the refuted axiom rather than an assertion of it.
 
 What transferred and what did not, measured rather than assumed: the dyadic grid
 is *identical* at both grades (`(-n·2ⁿ + k)/2ⁿ`, cells `[val, val + 2⁻ⁿ)`), so

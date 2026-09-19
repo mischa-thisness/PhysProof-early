@@ -6,7 +6,7 @@ difficulty: hard
 blocks: spectral_measure_uniqueness
 blockedBy: borel_pvm
 desc: The bounded-symbol integration layer at Borel grade — the missing pipe the s776 uniqueness recon identified (the first pre-registered bank risk to survive contact in three stages). Target shape R1-R5 per the program bank §12: port the norm_stepApprox_le family, build the Cauchy limit CLM integralBoundedB for bounded uniformly continuous symbols (the resolvent symbol (t-z)^{-1} is the consumer), matrix elements = offDiagIntegralB, then the resolvent left-inverse over RepresentsBW. Opened s777 with the projection-algebra twins; the Pythagoras/Bessel ports are the s778 brick.
-relevance: spectral_uniqueBW (route (ii)) consumes this layer at every step; the legacy all-sets integralBounded rides the weighted_stepFun_L2_convergence debt axiom precisely because this Cauchy leg was never completed — building it at Borel grade for the continuous-bounded class retires the REASON the debt existed, on the grade where the spectral theorem is true.
+relevance: spectral_uniqueBW (route (ii)) consumes this layer at every step; the legacy all-sets integralBounded rides the weighted_stepFun_L2_convergence axiom (once ledgered as Mathlib debt; kernel-refuted s800/s801 per .refuted-axioms.json, so its carriers are warrant-empty) precisely because this Cauchy leg was never completed — building it at Borel grade for the continuous-bounded class retires the REASON that axiom was introduced, on the grade where the spectral theorem is true.
 ref: META/spectral-general-case-program-2026-07-23.md §12, BorelPVM.lean
 integrity: 100
 findings: 0
@@ -612,7 +612,7 @@ limits assemble into a continuous linear map `integralBoundedB` with the
 contraction bound `‖(∫ f dE) x‖ ≤ C·‖x‖`. This leg is genuinely new at
 every grade of the repository — the legacy all-sets route *axiomatized*
 exactly this convergence for the measurable class
-(`weighted_stepFun_L2_convergence`, the debt axiom the program bank names).
+(`weighted_stepFun_L2_convergence`, once named as debt, kernel-refuted s800/s801).
 Building the limit honestly for the uniformly continuous bounded class —
 which contains the resolvent symbol `t ↦ (t − z)⁻¹` for `Im z ≠ 0`, with
 modulus bound `1/|Im z|`, the consumer of record for `spectral_uniqueBW`
@@ -1299,7 +1299,7 @@ private theorem exists_stepApprox_limit (E : BorelPVM H) (f : ℝ → ℂ)
 continuous symbol: the strong limit of the dyadic step approximations,
 packaged as a continuous linear map with operator bound `C`. This is the
 existence half of the bounded functional calculus at Borel grade — the
-Cauchy leg the legacy `weighted_stepFun_L2_convergence` debt axiom asserted
+Cauchy leg the legacy `weighted_stepFun_L2_convergence` axiom (kernel-refuted s800) asserted
 for the measurable class, built honestly here for the class the uniqueness
 argument needs (the resolvent symbol `(t − z)⁻¹`, `Im z ≠ 0`, is bounded by
 `1/|Im z|` and uniformly continuous). Linearity passes through the limit;
