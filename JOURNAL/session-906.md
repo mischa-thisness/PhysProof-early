@@ -361,6 +361,43 @@ building stood — and the count that says the replacement holds is
    "324 pass / 5 fail" when two of those five are negative controls working
    correctly.
 
+## What was NOT verified this session
+
+**A clean `make integrity` verdict was not obtained, and the reason is my own
+process error twice over.** I ran it mid-session to check my own work. Both runs
+came back:
+
+    !! ...but the artifacts changed while the replay was running, so
+       this is NOT a verdict on the tree currently on disk
+
+— because I was the one changing them, committing and building while it ran. The
+second time I already knew the first had failed that way. A third run was
+stopped after eleven minutes with no new report written for the last ten.
+
+This is documented behaviour and I did not read the documentation first.
+`docs/AUDIT-PROTOCOL.md` §"Environment replay": the replay loads Mathlib's ~7.9k
+oleans to verify PhysProof's, measured at **~360 s wall, 48 GB RSS + 10 GB
+swap**, and states in so many words *"Never let it overlap a `lake build` or a
+worktree agent."* It is wired `--async` at session start and **synchronously at
+close-out** precisely so it gets a quiet window. A mid-session run cannot have
+one in a session that is doing work.
+
+What the partial runs DID report before the replay, and what is therefore known:
+kernel-trust 0 critical; the conclusion-defeq gate consistent (no high finding
+classified genuine); name-existence 15 critical, all of them pre-existing paths
+in papers HTML and docs, none from this session's files; and — usefully — **149
+known axioms**, which is an independent second instrument agreeing with
+`axiom-stratification.py` on the retirement.
+
+The cheap detectors all ran clean and they are the ones that answer mid-session
+questions: `make warrant-empty` (0 carriers, twice, over a census regenerated
+after each change), `make axiom-carriers`, `axiom-stratification.py`,
+`detect-refuted-called-debt.py` (0 unsuppressed in both categories). The
+expensive thing is the kernel replay, not the scanners.
+
+Carried forward: the close-out replay is the verdict, and it should be read
+next session rather than assumed.
+
 ## Open questions
 
 - **Is `assert_axiom_retired` the only gate with a placement dependency?** The
