@@ -96,6 +96,20 @@ theorem minor_ne_zero_iff (A : Matrix (Fin n) (Fin n) ℚ) (t : ℚ) (k : Fin (n
   rw [← leadingMinorSeq_eq_leadPoly_eval A t k]
   exact ⟨fun h hc => h (by exact_mod_cast hc), fun h hc => h (by exact_mod_cast hc)⟩
 
+/-- **(6, bonus)** The sign law directly over ℚ, in the form the flag uses: a
+nonvanishing leading minor of `A - t·1` is POSITIVE exactly when the number of
+block eigenvalues below `t` is even. -/
+theorem minor_pos_iff_even (A : Matrix (Fin n) (Fin n) ℚ) (hA : ∀ i j, A i j = A j i)
+    (t : ℚ) (k : Fin (n + 1)) (hk : leadingMinorSeq (A - t • 1) k ≠ 0) :
+    0 < leadingMinorSeq (A - t • 1) k
+      ↔ Even (blockCount A hA k (by omega) ((t : ℝ))) := by
+  have hne : (leadPoly A k (by omega)).eval (t : ℝ) ≠ 0 := (minor_ne_zero_iff A t k).mp hk
+  have hcast : (0 : ℝ) < ((leadingMinorSeq (A - t • 1) k : ℚ) : ℝ)
+      ↔ 0 < leadingMinorSeq (A - t • 1) k := by exact_mod_cast Iff.rfl
+  rw [← hcast, leadingMinorSeq_eq_leadPoly_eval A t k]
+  exact leadPoly_eval_pos_iff_even A hA k (by omega) (t : ℝ) hne
+
+
 end T1
 
 end PhysProof
