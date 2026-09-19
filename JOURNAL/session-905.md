@@ -818,6 +818,15 @@ must live on the right one.
   - **Log relabel:** the 18 Mac-line `session_905` marker lines in
     `JOURNAL/activity.log` became `905m`, as its journals already are.
 
+  After the commit, the published `session_end` recap and CLAUDE.md's Next
+  Priority turned out to be `session-905m.md`'s, not this journal's. Six "latest
+  journal" readers sort filenames as strings, and `905m.md` sorts after
+  `905.md`. The fix is `journal_utils.journal_sort_key` (session number first,
+  then the plain `N.md` over any suffixed variant), used at all six sites in
+  `session_helpers.py`, `end-session.sh`, `superend-session.sh` and
+  `update-claude-context.sh`. CLAUDE.md was regenerated and a `wrong` event
+  corrects the feed. The same key also removes a latent bug at session 1000.
+
   Records added at close-out: `META/expired-l2-reverify-s905/`,
   `META/expired-l2-impl-s905/`, `META/refuted-debt-sweep-s905/`, and the census
   relaunch checkpoints under `META/census-s904/`.

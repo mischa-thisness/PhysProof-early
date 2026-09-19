@@ -1835,9 +1835,9 @@ if [ "$NEW_PROOFS" -gt 0 ]; then
     python3 -c "
 import sys, os, glob, subprocess
 sys.path.insert(0, os.path.join(os.getcwd(), 'scripts'))
-from journal_utils import extract_proved_names
+from journal_utils import extract_proved_names, journal_sort_key
 
-journals = sorted(glob.glob('JOURNAL/session-*.md'), reverse=True)
+journals = sorted(glob.glob('JOURNAL/session-*.md'), key=journal_sort_key, reverse=True)
 if not journals:
     exit()
 with open(journals[0]) as f:

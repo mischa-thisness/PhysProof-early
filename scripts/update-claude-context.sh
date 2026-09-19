@@ -95,10 +95,12 @@ except: print('(run make scan first)')
 
 # Recently proven — extract from journal sorry status sections
 RECENTLY_PROVEN=$(python3 << 'PYEOF'
-import glob, re
+import glob, re, sys
+sys.path.insert(0, 'scripts')
+from journal_utils import journal_sort_key
 proofs = []
 seen = set()
-for f in sorted(glob.glob('JOURNAL/session-*.md'), reverse=True):
+for f in sorted(glob.glob('JOURNAL/session-*.md'), key=journal_sort_key, reverse=True):
     sid = re.search(r'session-(\d+)', f).group(1) if re.search(r'session-(\d+)', f) else '?'
     with open(f) as fh:
         content = fh.read()
@@ -130,8 +132,10 @@ SESSION_COUNT="${SESSION_COUNT:-0}"
 
 # Next priority — from latest journal's next-session section (multiple header variants)
 NEXT_PRIORITY=$(python3 -c "
-import glob, re
-files = sorted(glob.glob('JOURNAL/session-*.md'), reverse=True)
+import glob, re, sys
+sys.path.insert(0, 'scripts')
+from journal_utils import journal_sort_key
+files = sorted(glob.glob('JOURNAL/session-*.md'), key=journal_sort_key, reverse=True)
 if files:
     with open(files[0]) as f:
         content = f.read()

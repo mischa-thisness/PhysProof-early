@@ -13,6 +13,25 @@ Used by: push-dashboard.sh, end-session.sh, generate-session-svg.py,
 import re
 
 
+_JOURNAL_NUM_RE = re.compile(r"session-(\d+)(.*)\.md$")
+
+
+def journal_sort_key(path: str) -> tuple[int, int]:
+    """Sort key for JOURNAL/session-*.md paths; the newest sorts last.
+
+    Order by session NUMBER, not by filename: a string sort puts
+    `session-905m.md` (a merged line's journal, s905) after `session-905.md`
+    and `session-999.md` after `session-1000.md`. At equal number the plain
+    `N.md` (this checkout's own session) outranks any suffixed variant
+    (`Nm.md`, `N-topic.md`). Use `sorted(..., key=journal_sort_key,
+    reverse=True)[0]` for "the latest journal".
+    """
+    m = _JOURNAL_NUM_RE.search(path)
+    if not m:
+        return (-1, 0)
+    return (int(m.group(1)), 1 if m.group(2) == "" else 0)
+
+
 def extract_section(content: str, heading: str) -> str:
     """Extract content under a ## heading, tolerating parenthetical suffixes.
 

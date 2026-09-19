@@ -278,12 +278,12 @@ def session_recap(new_proofs, done, total):
     """Generate rich session recap message for live feed emission."""
     sys.path.insert(0, os.path.join(os.getcwd(), 'scripts'))
     try:
-        from journal_utils import extract_proved_names, extract_goal
+        from journal_utils import extract_proved_names, extract_goal, journal_sort_key
     except ImportError:
         print(f'{new_proofs} proved. {total} open, {done} done')
         return
 
-    journals = sorted(glob.glob('JOURNAL/session-*.md'), reverse=True)
+    journals = sorted(glob.glob('JOURNAL/session-*.md'), key=journal_sort_key, reverse=True)
     proved_names = []
     goal = ''
     if journals:

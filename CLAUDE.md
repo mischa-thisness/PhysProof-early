@@ -284,7 +284,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-19T10:15:07-06:00 -->
+<!-- Last updated: 2026-09-19T10:19:49-06:00 -->
 
 ## Current Project State
 
@@ -320,12 +320,12 @@ Build completed successfully.
        905 sessions
 
 ### Next Priority
-1. **road-001 U3a-ii, the continuous bridge** (`OffDiagOperator.lean`, ~120
-   lines, EASY-MEDIUM): `integralBounded E f _ _ = offDiagOp E f _ _` for
-   continuous bounded `f` through `integralBoundedContinuous` — show
-   `⟪x, stepApprox E f n y⟫ → ∫ f dμ_{x,y}` (the Heine–Cantor leg is
-   `weighted_stepFun_L2_convergence_continuous`) and close with
-   `eq_offDiagOp_of_inner`. This is the theorem U3a's own verify line names.
-2. **U3a-iii, multiplicativity** (~200 lines, MEDIUM): `offDiagOp (f·g) =
-   offDiagOp f ∘ offDiagOp g` via `proj_inter` through the fibre-sum formula
+1. **Step E of road-001 (U6):** delete `integralBounded`, its `_adjoint`/
+   `_comp`/`_eq_pvmIntegralOp`, `stepApprox_convergence`, `_fixed`, and restate
+   the three refutation artifacts over their already-landed axiom-free cores;
+   delete `weighted_stepFun_L2_convergence`, the gate block, the 111 ident-form
+   pins; registry → `retired`; DIRECTIVES s826 → superseded (and note that its
+   own trigger was unobservable). Full build. Then `make warrant-empty` reads 0
+   and the trust floor moves.
+2. **Retire `countEigsBelow_eq_spectrum_count`** (the private `hminors`-form
 - …(truncated — see latest journal)

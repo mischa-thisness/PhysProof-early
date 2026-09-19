@@ -963,14 +963,16 @@ fi
 
 # Build session recap
 SESSION_RECAP=$(python3 -c "
-import re, glob
+import re, glob, sys
+sys.path.insert(0, 'scripts')
+from journal_utils import journal_sort_key
 
 new_proofs = $NEW_PROOFS
 total_done = $DONE
 total_open = $TOTAL
 
 proved_names = []
-journals = sorted(glob.glob('JOURNAL/session-*.md'), reverse=True)
+journals = sorted(glob.glob('JOURNAL/session-*.md'), key=journal_sort_key, reverse=True)
 if journals:
     with open(journals[0]) as f:
         content = f.read()
@@ -1020,9 +1022,11 @@ PID_EMIT_STATS=$!
 # Emit individual proved events
 if [ "$NEW_PROOFS" -gt 0 ]; then
     python3 -c "
-import json, re, glob, subprocess, os
+import json, re, glob, subprocess, os, sys
+sys.path.insert(0, 'scripts')
+from journal_utils import journal_sort_key
 
-journals = sorted(glob.glob('JOURNAL/session-*.md'), reverse=True)
+journals = sorted(glob.glob('JOURNAL/session-*.md'), key=journal_sort_key, reverse=True)
 if not journals:
     exit()
 with open(journals[0]) as f:

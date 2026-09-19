@@ -2998,3 +2998,23 @@
 [10:14:36] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 4,   "sorrys_open": 8,   "sorrys_done": 667,   "build_status": "clean",   "build_age_s": 5535,   "tokens_per_proof": 330589,   "proof_velocity_h": 0.1,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     7,     7,     41,     7,     7   ],   "session_elapsed_min": 2452,   "ts": "2026-09-19T10:14:36" }
 [10:15:01] pipeline_step | honesty | counts: 549g / 21s / 74a / 3v (+0 silent-axd, 0 stuck)
 [10:15:05] pipeline_step | phase_a | end: scan complete — 8 open, 644 done honest (+0), 667 raw, 7 ready
+[10:15:38] pipeline_step | phase_d | end: pushed f595c98b6 to Forgejo
+[10:15:38] session_end | 905 | road-001 U3a, first and alone, per s903 W2's plan and CLAUDE.md Next Priority. 8 open, 644 done
+[10:15:38] context |  | 204265/1000000
+[10:15:39] context |  | 204265/1000000
+[10:15:40] limits |  | 5h:10/100/11060,7d:58/100/366260,ts:1789834540
+[10:15:40] limits |  | 5h:10/100/11059,7d:58/100/366259,ts:1789834540
+[10:15:40] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 4,   "sorrys_open": 8,   "sorrys_done": 644,   "build_status": "clean",   "build_age_s": 5599,   "tokens_per_proof": 330589,   "proof_velocity_h": 0.1,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     7,     7,     41,     7,     7   ],   "session_elapsed_min": 2453,   "ts": "2026-09-19T10:15:40" }
+[10:15:40] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 4,   "sorrys_open": 8,   "sorrys_done": 644,   "build_status": "clean",   "build_age_s": 5599,   "tokens_per_proof": 330589,   "proof_velocity_h": 0.1,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     7,     7,     41,     7,     7   ],   "session_elapsed_min": 2453,   "ts": "2026-09-19T10:15:40" }
+[10:16:43] context |  | 204943/1000000
+[10:16:44] limits |  | 5h:10/100/10995,7d:58/100/366195,ts:1789834604
+[10:16:45] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 4,   "sorrys_open": 8,   "sorrys_done": 644,   "build_status": "clean",   "build_age_s": 5664,   "tokens_per_proof": 330609,   "proof_velocity_h": 0.1,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     7,     7,     41,     7,     7   ],   "session_elapsed_min": 2454,   "ts": "2026-09-19T10:16:45" }
+[10:17:42] pipeline_step | complete | session 905 complete: +0 proofs, 644 done, 225s
+[10:18:53] context |  | 218207/1000000
+[10:18:54] limits |  | 5h:10/100/10865,7d:58/100/366065,ts:1789834734
+[10:18:55] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 4,   "sorrys_open": 8,   "sorrys_done": 644,   "build_status": "clean",   "build_age_s": 5794,   "tokens_per_proof": 333870,   "proof_velocity_h": 0.1,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     7,     7,     41,     7,     7   ],   "session_elapsed_min": 2456,   "ts": "2026-09-19T10:18:55" }
+[10:19:48] lakebuild | full | PASS 2s · 39706 lines · 4490 warn · 0 sorry
+[10:19:58] context |  | 226793/1000000
+[10:19:59] limits |  | 5h:10/100/10800,7d:58/100/366000,ts:1789834799
+[10:20:00] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 4,   "sorrys_open": 8,   "sorrys_done": 644,   "build_status": "clean",   "build_age_s": 5859,   "tokens_per_proof": 337628,   "proof_velocity_h": 0.1,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     7,     7,     41,     7,     7   ],   "session_elapsed_min": 2458,   "ts": "2026-09-19T10:20:00" }
+[10:20:13] wrong | session_end_905 | Correction: the s905 session_end recap ('road-001 U3a, first and alone…') was the goal of the merged Mac line's session-905m journal, not this session's — six latest-journal readers sorted filenames as strings, so 905m.md outranked 905.md (fixed: journal_utils.journal_sort_key). Session 905 actually: bisectLimit_is_eigenvalue + bisectNth_converges_to_ith closed by the 879-line Sturm brick; road-001 steps A–D (carriers 45 → 11); witness census 43 → 1; the Mac line merged and deployed; 7 expired L2s executed. || The notice pinned on the door after the meeting was the minutes of a different meeting held in another town the same week — filed in the same drawer, and the clerk picked whichever folder sorted last alphabetically. (plg 85/100)
