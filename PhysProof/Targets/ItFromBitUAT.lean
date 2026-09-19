@@ -191,6 +191,29 @@ theorem DigitalEncoding.decode_continuous (e : DigitalEncoding) :
     continuous_apply 0
   exact heval.comp (hmlp.comp hx)
 
+/-- **Inhabitation guard (session 905).** The one-hidden-unit identity network:
+    `m = 1`, both weight matrices `1`, both biases `0`, so the decoded observable
+    is exactly `x ↦ relu x = max 0 x` (`reluDigitalEncoding_decode`). A genuine
+    ReLU network, not a zero placeholder — it decodes to a non-constant,
+    non-linear observable. What it does NOT carry: any approximation content;
+    `it_from_bit_uat` produces its encodings anonymously inside an existential
+    (the census cannot see those), and this named one approximates nothing in
+    particular. Named `def` rather than `example` so the witness census sees a
+    producer. -/
+noncomputable def reluDigitalEncoding : DigitalEncoding where
+  m := 1
+  W₁ := 1
+  b₁ := 0
+  W₂ := 1
+  b₂ := 0
+
+/-- The witness decodes to ReLU itself: non-constant and non-linear, so the
+    structure is inhabited by a real network, not only by the zero one. -/
+theorem reluDigitalEncoding_decode (x : ℝ) : reluDigitalEncoding.decode x = relu x := by
+  simp [reluDigitalEncoding, DigitalEncoding.decode, reluMLP, Matrix.one_apply]
+
+theorem digitalEncoding_nonempty : Nonempty DigitalEncoding := ⟨reluDigitalEncoding⟩
+
 /-- **The "It from Bit" Kernel Theorem.**
 
     Wheeler's thesis made precise for continuous physics:
@@ -280,5 +303,8 @@ assert_no_sorry it_from_bit_uat
 assert_no_sorry it_from_bit_uat_continuous
 assert_no_sorry digitalApproximants_dense
 assert_no_sorry every_continuous_observable_is_digital
+-- s905 witness census: named inhabitation guard.
+assert_no_sorry digitalEncoding_nonempty
+assert_no_sorry reluDigitalEncoding_decode
 end PhysProof
 -- ============================================================

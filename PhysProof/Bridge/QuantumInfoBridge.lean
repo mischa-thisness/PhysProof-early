@@ -230,6 +230,31 @@ theorem InformationMassGap.correlationBound_decreasing
   apply Real.exp_le_exp_of_le
   nlinarith [img.gap_pos]
 
+/-- **Inhabitation guard (session 905).** The bound for a given gap `Δ > 0` with
+    unit prefactor: `correlationBound r = e^{-Δ r}`. It is a legal inhabitant for
+    every positive gap, so no theorem quantifying over `InformationMassGap` is
+    vacuous. What it does NOT carry — and neither does the structure, which is
+    worth saying where a reader will see it: nothing ties these numbers to a
+    QFT. No field references a Hilbert space, a Hamiltonian or a pair of
+    regions, so an inhabitant is an exponential envelope, not an area law for
+    any theory; and the `decayRate` field (defaulting to `gap`) is consumed by
+    no declaration in the tree — `correlationBound` reads `gap`. The prefactor
+    `1` is a normalisation choice, not a boundary-area computation. Named `def`
+    rather than `example` so the witness census sees a producer. -/
+def InformationMassGap.ofGap (Δ : ℝ) (hΔ : 0 < Δ) : InformationMassGap where
+  gap := Δ
+  gap_pos := hΔ
+  prefactor := 1
+  prefactor_nn := zero_le_one
+
+theorem informationMassGap_nonempty : Nonempty InformationMassGap :=
+  ⟨InformationMassGap.ofGap 1 one_pos⟩
+
+/-- The witness's envelope is the bare exponential. -/
+theorem InformationMassGap.ofGap_correlationBound (Δ : ℝ) (hΔ : 0 < Δ) (r : ℝ) :
+    (InformationMassGap.ofGap Δ hΔ).correlationBound r = Real.exp (-Δ * r) := by
+  simp [InformationMassGap.ofGap, InformationMassGap.correlationBound]
+
 /-! ## Export: PhysProof's Unique Results
 
 These definitions and theorems are unique to PhysProof and not available
@@ -256,5 +281,9 @@ def uniqueExports : List String :=
 #check InformationMassGap
 #check InformationMassGap.correlationBound_pos
 #check InformationMassGap.correlationBound_decreasing
+#check @InformationMassGap.ofGap
+
+assert_no_sorry informationMassGap_nonempty
+assert_no_sorry InformationMassGap.ofGap_correlationBound
 
 end PhysProof.Bridge

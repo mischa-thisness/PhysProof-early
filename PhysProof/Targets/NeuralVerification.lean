@@ -836,9 +836,25 @@ structure Interval where
   hi : ℝ
   valid : lo ≤ hi
 
+/-- **Inhabitation guard (session 905).** The unit interval `[0, 1]` as an IBP
+    enclosure — non-degenerate (`lo < hi`), the input range TorchLean's
+    normalised-activation examples use. `ibp_relu_sound` below builds its output
+    enclosure anonymously (`⟨max 0 I.lo, …⟩`), which the witness census cannot
+    see; this is the named producer. It carries no propagation content of its
+    own. Named `def` rather than `example` so the census sees a producer. -/
+def Interval.unit : Interval := ⟨0, 1, zero_le_one⟩
+
+/-- The degenerate point enclosure `[x, x]`, exact for a known input. -/
+def Interval.point (x : ℝ) : Interval := ⟨x, x, le_rfl⟩
+
+theorem interval_nonempty : Nonempty Interval := ⟨Interval.unit⟩
+
 /-- A value x is contained in the interval [lo, hi]. -/
 def Interval.contains (I : Interval) (x : ℝ) : Prop :=
   I.lo ≤ x ∧ x ≤ I.hi
+
+/-- The unit enclosure really contains its left endpoint. -/
+theorem Interval.unit_contains_zero : Interval.unit.contains 0 := ⟨le_rfl, zero_le_one⟩
 
 /-- Interval Bound Propagation for ReLU: if x ∈ [l, u],
 then relu(x) ∈ [max(0,l), max(0,u)].
@@ -1298,5 +1314,8 @@ assert_no_sorry neural_extends_bf_gap_detection
 assert_no_sorry spectralGapMatrix_continuous
 assert_no_sorry spectralGapMatrix_continuous_split
 assert_no_sorry universal_approximation_scalar_unconditional
+-- s905 witness census: named inhabitation guard for `Interval`.
+assert_no_sorry interval_nonempty
+assert_no_sorry Interval.unit_contains_zero
 end PhysProof
 -- ============================================================
