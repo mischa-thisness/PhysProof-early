@@ -117,17 +117,17 @@
           "id": "U3a-ii-bridge-continuous",
           "what": "Bridge theorem integralBounded E f _ _ = offDiagOp E f _ _ for CONTINUOUS bounded f, through integralBoundedContinuous (axiom-free since s498): the step approximants' inner products <x, stepApprox E f n y> converge to int f dmu_{x,y} (Heine-Cantor leg exists), so both sides satisfy offDiagOp_inner's characterisation and eq_offDiagOp_of_inner closes it. This is the analogue of integralBoundedContinuous_eq_integralBounded the unit's verify line names.",
           "verify": "assert_pure_kernel on the bridge theorem; the continuous case of every integralBounded consumer restates through it",
-          "status": "open",
-          "landed_session": null,
-          "notes": "Split out at s905m from U3a-replace-def after OffDiagOperator landed. Charter Layer 1. EASY-MEDIUM, ~120 lines. || MERGE FLAG 2026-09-18: main's parallel unit U3a-2-continuous-bridge (landed s902) proved this bridge for main's own construction as pvmBorelOp_eq_integralBoundedContinuous. This unit names offDiagOp, a separate declaration, so it stays OPEN. Two things changed under it on main. First, integralBoundedContinuous_eq_integralBounded, the link this unit's route goes through, was deleted at s905 (commit 69c8b4db7). Second, U6-retire-axioms plans to delete integralBounded itself, so a bridge whose STATEMENT names integralBounded would become a new carrier that could never be migrated (U3a-2-continuous-bridge's note gives the reasoning). TRIAGE BEFORE WORKING: re-scope it to offDiagOp = integralBoundedContinuous, or mark it superseded once offDiagOp is identified with pvmBorelOp. Placed after main's units by the merge, so road.py next still yields U6-retire-axioms."
+          "status": "landed",
+          "landed_session": 906,
+          "notes": "Split out at s905m from U3a-replace-def after OffDiagOperator landed. Charter Layer 1. EASY-MEDIUM, ~120 lines. || MERGE FLAG 2026-09-18: main's parallel unit U3a-2-continuous-bridge (landed s902) proved this bridge for main's own construction as pvmBorelOp_eq_integralBoundedContinuous. This unit names offDiagOp, a separate declaration, so it stays OPEN. Two things changed under it on main. First, integralBoundedContinuous_eq_integralBounded, the link this unit's route goes through, was deleted at s905 (commit 69c8b4db7). Second, U6-retire-axioms plans to delete integralBounded itself, so a bridge whose STATEMENT names integralBounded would become a new carrier that could never be migrated (U3a-2-continuous-bridge's note gives the reasoning). TRIAGE BEFORE WORKING: re-scope it to offDiagOp = integralBoundedContinuous, or mark it superseded once offDiagOp is identified with pvmBorelOp. Placed after main's units by the merge, so road.py next still yields U6-retire-axioms. | LANDED s906 from the other side. The unit's own route is now unstateable: it went through integralBoundedContinuous_eq_integralBounded, deleted s905 (69c8b4db7), and its statement would have named integralBounded, deleted s906 (a44af0465) -- the merge flag of 2026-09-18 anticipated exactly this, warning that such a bridge 'would become a new carrier that could never be migrated'. The same theorem is reached without either deleted declaration: offDiagOp_eq_integralBoundedContinuous composes pvmBorelOp_eq_offDiagOp with main's landed pvmBorelOp_eq_integralBoundedContinuous (PVMIntegration.lean:3614, s902). Two lines instead of ~120, and it mentions neither deleted name. In CalculusIdentification.lean, pure kernel. The unit's verify line asked that 'the continuous case of every integralBounded consumer restates through it'; those consumers no longer exist, having gone with the deletion, so what remains of the requirement is the bridge itself, which is here."
         },
         {
           "id": "U3a-iii-multiplicativity",
           "what": "offDiagOp E (f*g) = offDiagOp E f ∘ offDiagOp E g for bounded measurable f, g -- Reed-Simon VII.2(a)'s *-homomorphism law, via proj_inter lifted through the fibre-sum formula (offDiagIntegral_simpleFunc) and dominated convergence. With this the operator is the bounded Borel functional calculus, not only the spectral integral.",
           "verify": "assert_pure_kernel; offDiagOp_indicator + multiplicativity recover E(S ∩ T) = E(S) E(T)",
-          "status": "open",
-          "landed_session": null,
-          "notes": "Split out at s905m. Charter Layer 1. MEDIUM, ~200 lines; the simple-function case is bookkeeping, the limit is one DCT per side. || MERGE FLAG 2026-09-18: main proved the same law for its own construction at s902 as U3a-3-multiplicativity: pvmBorelOp_mul, with norm_pvmBorelOp_le_sharp. pvmBorelOp (SpectralMeasure.lean) and offDiagOp (OffDiagOperator.lean) are both built with InnerProductSpace.continuousLinearMapOfBilin from a form over offDiagIntegral on ProjectionValuedMeasure H, and no theorem in either line relates them. This unit stays OPEN because its verify names offDiagOp. The cheapest discharge is probably offDiagOp = pvmBorelOp, via eq_offDiagOp_of_inner against inner_pvmBorelOp, followed by transferring pvmBorelOp_mul. That route has NOT been checked in Lean. Placed after main's units by the merge."
+          "status": "landed",
+          "landed_session": 906,
+          "notes": "Split out at s905m. Charter Layer 1. MEDIUM, ~200 lines; the simple-function case is bookkeeping, the limit is one DCT per side. || MERGE FLAG 2026-09-18: main proved the same law for its own construction at s902 as U3a-3-multiplicativity: pvmBorelOp_mul, with norm_pvmBorelOp_le_sharp. pvmBorelOp (SpectralMeasure.lean) and offDiagOp (OffDiagOperator.lean) are both built with InnerProductSpace.continuousLinearMapOfBilin from a form over offDiagIntegral on ProjectionValuedMeasure H, and no theorem in either line relates them. This unit stays OPEN because its verify names offDiagOp. The cheapest discharge is probably offDiagOp = pvmBorelOp, via eq_offDiagOp_of_inner against inner_pvmBorelOp, followed by transferring pvmBorelOp_mul. That route has NOT been checked in Lean. Placed after main's units by the merge. | LANDED s906, but NOT by the route this unit described. The unit planned ~200 lines: the simple-function case as bookkeeping plus one dominated-convergence argument per side. That argument had already been done once, on the other line, as pvmBorelOp_mul (SpectralMeasure.lean:3502, s902). What was missing was not the analysis but a sentence saying the two operators are the same object. offDiagOp and pvmBorelOp are each characterised by the identical identity <x, T y> = offDiagIntegral E f x y (offDiagOp_inner and inner_pvmBorelOp, stated in exactly those words), and eq_offDiagOp_of_inner already proved that identity determines the operator. So pvmBorelOp_eq_offDiagOp is one application of a uniqueness lemma, and offDiagOp_mul follows in six lines. New module PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean -- the two files are siblings under SpectralMeasure and neither imported the other, so nothing in the tree could see both calculi at once until now. Pure kernel, assert_no_sorry + assert_pure_kernel on all four theorems."
         },
         {
           "id": "U3a-iv-borel-grade",
@@ -135,7 +135,7 @@
           "verify": "assert_pure_kernel on offDiagOpB and its characterisation; SpectralMeasureB consumers can be restated over it",
           "status": "open",
           "landed_session": null,
-          "notes": "Split out at s905m (review finding on OffDiagOperator: the grade was undisclosed). Charter Layer 1. MEDIUM, ~300 lines of port. || MERGE FLAG 2026-09-18: main's pvmBorelOp is ALSO on ProjectionValuedMeasure H, the all-sets grade, and main has no BorelPVM-grade bounded-measurable calculus. The gap this unit names therefore applies to both constructions and is not covered by anything main landed. If the two operators are identified, one port serves both. Stays OPEN. Placed after main's units by the merge."
+          "notes": "Split out at s905m (review finding on OffDiagOperator: the grade was undisclosed). Charter Layer 1. MEDIUM, ~300 lines of port. || MERGE FLAG 2026-09-18: main's pvmBorelOp is ALSO on ProjectionValuedMeasure H, the all-sets grade, and main has no BorelPVM-grade bounded-measurable calculus. The gap this unit names therefore applies to both constructions and is not covered by anything main landed. If the two operators are identified, one port serves both. Stays OPEN. Placed after main's units by the merge. || s906 UPDATE: the two operators ARE now identified (pvmBorelOp_eq_offDiagOp, CalculusIdentification.lean), which settles this unit's own open question -- its merge flag said 'If the two operators are identified, one port serves both.' They are, so it does. The unit stays OPEN because the BorelPVM-grade port itself is unbuilt on both lines: neither offDiagOpB nor a BorelPVM-grade pvmBorelOp exists. What changed is the price: one port, not two, and whichever line it is built on, the other inherits it by the identification."
         }
       ],
       "reverified_at": "2026-09-19T01:20:55Z"
@@ -375,6 +375,75 @@
         }
       ],
       "reverified_at": "2026-08-31T03:08:19Z"
+    },
+    {
+      "id": "road-2026-09-19-001",
+      "title": "Retire countEigsBelow_eq_spectrum_count by constructing weak Cauchy interlacing in-house",
+      "target_claim": "`countEigsBelow_eq_spectrum_count` is a THEOREM, not a private axiom: for a rational Hermitian H and threshold t whose leading principal minors of H - t*1 are all nonzero, signChanges (leadingMinorSeq (H - t*1)) = #{i | eigenvalues i <= t}. The axiom declaration at FiniteDimSpectral.lean:591 is deleted and its MathLibDebt registry string removed.",
+      "rung": 1,
+      "consumer": "FiniteDimSpectral's bisection stack: countEigsBelow is what bisectNth counts with, so bisectLimit_is_eigenvalue and bisectNth_converges_to_ith (both closed s905) currently rest on a private axiom for GENERAL Hermitian input and on the s905 brick sturm_count_of_unreducedTridiagonal only for unreduced tridiagonal input. Retiring the axiom makes the computable-spectrum path axiom-free for every Hermitian matrix.",
+      "authority": "No approval needed: this is proof work, not a gated action (DIRECTIVES s837 gates statements, public counts and the honest-count taxonomy — none of which this touches). Scheduled from the s905 carry-forward item #2 and designed by the s905 judge panel (META/sturm-brick-s905/design-panel.json, plan 1, confidence 0.90).",
+      "status": "active",
+      "created_session": 906,
+      "reverified_session": 906,
+      "non_degeneracy": [
+        "The count-interlacing theorem must be stated for GENERAL Hermitian matrices with NO nondegeneracy hypothesis. The s905 brick already covers unreduced tridiagonal via strict interlacing (StrictMono eigenvalue sequences, IVT); a version that quietly re-assumes distinct eigenvalues or an unreduced/tridiagonal shape would add nothing and must be rejected at review.",
+        "The two halves (submatrix count <= parent count <= submatrix count + 1) must BOTH be proved. One half alone is satisfied by a trivial model.",
+        "The eventual assembly must not assume `t is not an eigenvalue` beyond what `hminors` already gives: hminors says every leading minor of H - t*1 is nonzero, which is exactly `t is not an eigenvalue of ANY leading block`. That is a genuine hypothesis of the classical Jacobi statement (Parlett 1998 Ch.3), not a smuggled one — but the interlacing INGREDIENT must hold with no hypothesis on t at all.",
+        "A non-vacuity witness is required: the tree has no kernel-checked witness that `hminors` is satisfiable (the only hminors witnesses in FiniteDimSpectral are the diag(0,1) FAILURE at :605-644 and the forall-t unsatisfiability theorem at :1089). Ship one, or the retired axiom's hypothesis stays unaudited."
+      ],
+      "ingredients": [
+        {
+          "id": "I1-eigenbasis-quadform",
+          "what": "S3 of the panel: the Hermitian quadratic form expanded in Mathlib's eigenvector basis — re(<x, toEuclideanLin M x>) = sum lambda_i |<b_i, x>|^2, Parseval for the norm, finrank of the span of an eigenvector subfamily = its card, and orthogonality off the subfamily.",
+          "verify": "lake env lean on META/sturm-interlace-s906/S3_eigenbasis.lean with empty output; no sorry token in the file",
+          "status": "open",
+          "notes": ""
+        },
+        {
+          "id": "I2-padding-plumbing",
+          "what": "S6: padLin (zero-pad Fin k -> Fin (k+1)) as a linear map with norm preservation, the key identity that the quadratic form of M on the padded copy IS the form of the leading (k x k) principal submatrix, the last-coordinate functional, and the three finrank facts (intersect-with-hyperplane drops <= 1; map and comap preserve finrank).",
+          "verify": "lake env lean on META/sturm-interlace-s906/S6_padding.lean with empty output; no sorry token",
+          "status": "open",
+          "notes": ""
+        },
+        {
+          "id": "I3-gap-and-zero-law",
+          "what": "S7: the gap lemma (a threshold bump small enough that `< t + delta` selects the same indices as `<= t`) for one and two finite real families, and the zero law countLt_eq_of_interlace_of_mem — when t IS a value of the bigger family and is NOT a value of the smaller, the strict counts agree. Pure combinatorics over Fin a -> R; no matrices.",
+          "verify": "lake env lean on META/sturm-interlace-s906/S7_gap.lean with empty output; no sorry token",
+          "status": "open",
+          "notes": ""
+        },
+        {
+          "id": "I4-inertia-characterisation",
+          "what": "S8: the inertia characterisation of the eigenvalue count. IsNegSubspace M t W (the Rayleigh quotient is < t on W minus 0); Lemma A, every t-negative subspace has finrank <= #{i | lambda_i < t}; Lemma B, the span of the eigenvectors below t attains it. Together: the count IS the maximal dimension of a t-negative subspace.",
+          "verify": "lake env lean on META/sturm-interlace-s906/S8_inertia.lean with empty output; no sorry token; Lemma B's inequality must be STRICT (the fiddly part — a <= version is a different, weaker lemma and must be reported as such)",
+          "status": "open",
+          "notes": ""
+        },
+        {
+          "id": "I5-countLt-interlace",
+          "what": "S9, THE THEOREM: countLt_interlace. For Hermitian M of size k+1 and any real t, the number of eigenvalues below t of the leading k x k principal submatrix and of M differ by 0 or 1. Proved by inertia in both directions — push a t-negative subspace forward through padLin for one half, cut one down by the last-coordinate hyperplane and pull it back for the other. No eigenvalue is ever compared to another. Neither Mathlib nor PhysProof has this theorem.",
+          "verify": "lake env lean with empty output; #print axioms shows exactly [propext, Classical.choice, Quot.sound]; a non-vacuity example instantiating it at a concrete Hermitian matrix compiles",
+          "status": "open",
+          "notes": ""
+        },
+        {
+          "id": "I6-sign-law-bridge",
+          "what": "Connect the count to the minor sign: det(A_k - t*1) = prod (lambda_j - t), so it vanishes iff t is an eigenvalue of the k-th block and otherwise is positive iff the count below t is even. Much of this already exists in FiniteDimSpectral from the s905 polynomial route (eval_mul_neg_one_pow_card_lt_pos :1928, roots_charpoly_real_of_isHermitian :2036, card_filter_map_eq :2094, card_filter_le_eq_of_ne :2153) — this unit is to measure what is reusable for GENERAL Hermitian rather than to rebuild it, and to build only the gap.",
+          "verify": "a named list of which existing FiniteDimSpectral lemmas apply unchanged to general Hermitian and which are tridiagonal-specific, each checked by elaborating the lemma at a general Hermitian instance",
+          "status": "open",
+          "notes": ""
+        },
+        {
+          "id": "I7-assembly",
+          "what": "The telescoping assembly: signChanges (leadingMinorSeq (H - t*1)) = #{i | eigenvalues i <= t} under hminors. Uses the existing prefixChanges machinery (prefixChanges_succ :2003, flagB_iff_cast :2014, countEigsBelow_eq_prefixChanges :2018), I5 for the step, I6 for the sign, and hminors to rule out zero minors (which is what makes `< t` and `<= t` agree). Delete the private axiom; remove its MathLibDebt registry string; ship the hminors non-vacuity witness.",
+          "verify": "full lake build green; #print axioms on countEigsBelow_eq_spectrum_count is exactly the kernel three; assert_axiom_retired on the old axiom name; make axiom-carriers shows 150 -> 149 axioms",
+          "status": "open",
+          "notes": ""
+        }
+      ],
+      "reverified_at": "2026-09-19T00:00:00Z"
     }
   ]
 }

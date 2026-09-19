@@ -154,6 +154,7 @@ import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Analysis.UnboundedOperator.DyadicFiltration
 import PhysProof.Analysis.UnboundedOperator.DyadicAveragedSampling
 import PhysProof.Analysis.UnboundedOperator.OffDiagOperator
+import PhysProof.Analysis.UnboundedOperator.CalculusIdentification
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
