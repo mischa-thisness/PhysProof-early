@@ -79,7 +79,7 @@ def main() -> int:
     print()
 
     print("#### PhysProof-specific gotchas (`docs/GOTCHAS.md`)\n")
-    ex2 = section(d / "GOTCHAS.md", "## PhysProof-Specific", max_items=6)
+    ex2 = section(d / "GOTCHAS.md", "## PhysProof-Specific", max_items=7)
     if ex2:
         print(ex2)
     print()

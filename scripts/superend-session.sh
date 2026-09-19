@@ -818,7 +818,10 @@ if bash scripts/sync-sourcehut.sh 2>&1 | tee "$TMPDIR_END/sourcehut-sync" | grep
     echo "  SourceHut: synced"
     PUSH_SRHT_OK=true
 else
-    SRHT_ERR=$(tail -1 "$TMPDIR_END/sourcehut-sync" 2>/dev/null || echo "unknown error")
+    # sync-sourcehut.sh ends every failure with `SRHT_FAIL: <cause>`; read
+    # that line, so a trailing line can never displace it (tail -1 is only
+    # the fallback for untagged output, e.g. a crash).
+    SRHT_ERR=$(grep -m1 '^SRHT_FAIL:' "$TMPDIR_END/sourcehut-sync" 2>/dev/null || tail -1 "$TMPDIR_END/sourcehut-sync" 2>/dev/null || echo "unknown error")
     echo "  SourceHut: failed ($SRHT_ERR) — non-blocking, continuing"
 fi
 
@@ -833,7 +836,10 @@ fi
 if [ "$PUSH_SRHT_OK" = true ]; then
     mark_phase "E_srht" "PASS" "synced"
 else
-    mark_phase "E_srht" "SKIP" "SSH auth failed — logged, non-blocking"
+    # The measured cause, not an assumed one (prop-2026-08-12-004): WARN
+    # keeps the mirror non-blocking (exit gates on FAIL_COUNT only), and the
+    # "SRHT_FAIL: " prefix is stripped so the cause key fits the ledger row.
+    mark_phase "E_srht" "WARN" "${SRHT_ERR#SRHT_FAIL: }"
 fi
 
 # ══════════════════════════════════════════════════════════════════════
