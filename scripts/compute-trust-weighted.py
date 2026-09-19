@@ -64,6 +64,12 @@ WEIGHTS = {
         3: 0.60,
         4: 0.40,
         5: 0.15,
+        # Level 7 (Kernel-Refuted, s906): `False` is derivable from the axiom,
+        # so a proof that discharges against it carries no warrant at all --
+        # the same 0.00 that `warrant_empty` gets, and for the same reason.
+        # Deliberately NOT the 0.40 `axiom_discharged_default`: a missing
+        # weight would have made a refuted axiom look like an ordinary one.
+        7: 0.00,
     },
 }
 
@@ -133,6 +139,7 @@ def main():
                 4: "Physics Extended",
                 5: "Placeholder",
                 6: "Open Sorry",
+                7: "Kernel-Refuted",
             }.get(level, f"Level {level}")
         info["contribution"] = round(info["count"] * info["weight"], 2)
 

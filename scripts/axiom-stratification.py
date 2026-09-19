@@ -11,6 +11,7 @@ Epistemic levels:
   4  Physics Extended Less established or construction axioms
   5  Placeholder      True-conclusion or zero-content axioms
   6  Open Sorry       Genuine proof gaps (sorryAx)
+  7  Kernel-Refuted   False is derivable from the axiom (.refuted-axioms.json)
 
 Outputs .axiom-stratification.json with per-axiom classification and per-node
 trust scores from .sorry-db dependency graph.
@@ -54,6 +55,7 @@ SORRY_DB = os.path.join(PROJECT_DIR, ".sorry-db")
 CONTAGION_DB = os.path.join(PROJECT_DIR, ".contagion-db")
 OUTPUT = os.path.join(PROJECT_DIR, ".axiom-stratification.json")
 MATHLIB_DEBT_LEAN = os.path.join(LEAN_DIR, "Axioms", "MathLibDebt.lean")
+REFUTED_REGISTRY = os.path.join(PROJECT_DIR, ".refuted-axioms.json")
 
 
 # Lean identifier shape — dotted namespaces, primes, and Unicode letterlikes
@@ -160,6 +162,33 @@ def load_frontier_research_items():
     block = m.group(1)
     return _extract_identifier_strings(block, "frontierResearchItems")
 
+
+def load_refuted_axioms():
+    """`.refuted-axioms.json` `axioms[]` as {short name -> entry}.
+
+    These are CURRENTLY-DECLARED axioms carrying a kernel-checked refutation
+    (False is derivable from the axiom as stated). `retired[]` is deliberately
+    NOT read: those axioms are deleted, so `find_all_axioms` never reaches
+    them, and a retired name kept here could only shadow a future re-use of
+    the same identifier.
+
+    Registry-driven on purpose: registering or deleting a refuted axiom must
+    not require an edit to this file. Replaces the hardcoded
+    `'weighted_stepFun' in name` match (s906), which stamped a kernel-refuted
+    axiom "Mathlib Debt" -- L2, trust weight 0.85 in compute-trust-weighted.py.
+    """
+    try:
+        with open(REFUTED_REGISTRY, encoding='utf-8') as f:
+            reg = json.load(f)
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if not isinstance(reg, dict):
+        return {}
+    return {str(a.get('name') or '').strip(): a
+            for a in (reg.get('axioms') or [])
+            if isinstance(a, dict) and str(a.get('name') or '').strip()}
+
+
 LEVEL_NAMES = {
     0: "Lean Kernel",
     1: "Mathlib",
@@ -168,6 +197,7 @@ LEVEL_NAMES = {
     4: "Physics Extended",
     5: "Placeholder",
     6: "Open Sorry",
+    7: "Kernel-Refuted",
 }
 
 # Lean kernel axioms (level 0)
@@ -200,6 +230,10 @@ MATHLIB_DEBT_NAMES = load_mathlib_debt_items()
 # Authoritative frontier-research axiom names. Loaded once at module import
 # time. See `load_frontier_research_items` for rationale (session 341).
 FRONTIER_RESEARCH_NAMES = load_frontier_research_items()
+
+# Authoritative kernel-refuted axiom set, loaded once at module import time
+# from `.refuted-axioms.json` (the s887 reform-R2 registry).
+REFUTED_AXIOMS = load_refuted_axioms()
 
 
 def find_all_axioms():
@@ -286,6 +320,19 @@ def classify_axiom(ax):
     if name in KERNEL_AXIOMS or name.startswith("Quot."):
         return 0, f"Lean kernel axiom: {name}"
 
+    # Level 7: KERNEL-REFUTED. Checked first after the kernel axioms, ahead of
+    # every other rule, because a refuted axiom may also be listed in
+    # mathlibDebtItems or carry textbook references in its docstring, and
+    # either would otherwise dress it as debt or as standard physics. `False`
+    # is derivable from it, so it carries no warrant at any level.
+    if name in REFUTED_AXIOMS:
+        rec = REFUTED_AXIOMS[name]
+        decls = ", ".join(str(d) for d in (rec.get('refutation_decls') or []))
+        return 7, (f"KERNEL-REFUTED in session {rec.get('refuted_session', '?')}: "
+                   "False is derivable from this axiom as stated. Not Mathlib "
+                   "debt, not a proof gap -- warrant-empty. Refutation: "
+                   f"{decls or '(see .refuted-axioms.json)'}")
+
     # Level 4 (Physics Extended): frontier-research axioms.
     # This MUST be checked BEFORE the L5 placeholder rule, because most
     # frontier-research items use the bare-Prop placeholder pattern
@@ -355,10 +402,6 @@ def classify_axiom(ax):
             matched_keywords.append(kw)
 
     # -- Specific name-based level 2 overrides (before generic reference checks) --
-
-    # weighted_stepFun_L2_convergence -- Lebesgue DCT application
-    if 'weighted_stepFun' in name or 'stepFun' in name:
-        return 2, "Lebesgue DCT application (Reed-Simon Vol I); in-house build target: PVMIntegration.lean (charter Layer 1)"
 
     # IsDefEq and related metatheory (catch any missed by file check)
     if 'IsDefEq' in name or 'typeCheck' in name:

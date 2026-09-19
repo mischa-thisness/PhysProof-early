@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-19T16:14:26.252811+00:00",
+  "generated": "2026-09-19T21:43:32.243662+00:00",
   "axioms": [
     {
       "name": "ArisesFromOrthogonalizingEvolution",
@@ -396,7 +396,7 @@
     {
       "name": "stones_theorem_bijection_nontrivial_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2962,
+      "line": 2950,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -424,14 +424,6 @@
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
-    },
-    {
-      "name": "weighted_stepFun_L2_convergence",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2003,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Lebesgue DCT application (Reed-Simon Vol I); in-house build target: PVMIntegration.lean (charter Layer 1)"
     },
     {
       "name": "wightman_forward_tube_analyticity_axiom",
@@ -3241,22 +3233,6 @@
       ]
     },
     {
-      "node_id": "pvm_continuous_axiom_audit",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "weighted_stepFun_L2_convergence"
-      ]
-    },
-    {
-      "node_id": "pvm_integration",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "weighted_stepFun_L2_convergence"
-      ]
-    },
-    {
       "node_id": "schrodinger",
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
@@ -4675,6 +4651,18 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "pvm_continuous_axiom_audit",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "pvm_integration",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "pvm_measure_integration",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -5120,18 +5108,18 @@
     }
   ],
   "stats": {
-    "total_axioms": 151,
+    "total_axioms": 150,
     "by_level": {
-      "2": 56,
+      "2": 55,
       "3": 22,
       "4": 72,
       "5": 1
     },
-    "avg_trust_level": 2.03,
-    "avg_node_trust_level": 2.03,
-    "avg_axiom_level": 3.12,
+    "avg_trust_level": 2.02,
+    "avg_node_trust_level": 2.02,
+    "avg_axiom_level": 3.13,
     "nodes_total": 450,
-    "nodes_at_level_0_1": 295,
+    "nodes_at_level_0_1": 297,
     "nodes_at_level_3_plus": 111
   }
 }
