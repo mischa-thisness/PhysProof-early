@@ -189,6 +189,7 @@ import PhysProof.Analysis.Measure.Cylindrical
 
 -- Analysis: Hermitian operators in-house build queue (charter Layer 1)
 import PhysProof.Analysis.Hermitian.CourantFischerMinMax
+import PhysProof.Analysis.Hermitian.CauchyInterlacing
 
 -- Analysis: Functional Integrals & Spectral Gap Structure
 import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure

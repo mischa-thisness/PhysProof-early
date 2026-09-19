@@ -397,36 +397,41 @@
           "id": "I1-eigenbasis-quadform",
           "what": "S3 of the panel: the Hermitian quadratic form expanded in Mathlib's eigenvector basis — re(<x, toEuclideanLin M x>) = sum lambda_i |<b_i, x>|^2, Parseval for the norm, finrank of the span of an eigenvector subfamily = its card, and orthogonality off the subfamily.",
           "verify": "lake env lean on META/sturm-interlace-s906/S3_eigenbasis.lean with empty output; no sorry token in the file",
-          "status": "open",
-          "notes": ""
+          "status": "landed",
+          "notes": "LANDED s906. All four asked-for lemmas plus two helpers, in PhysProof/Analysis/Hermitian/CauchyInterlacing.lean. Mathlib already had Parseval exactly (OrthonormalBasis.sum_sq_norm_inner_right). Note for anyone touching this: Matrix.toEuclideanLin is an abbrev for Matrix.toLpLin 2 2, so the NON-deprecated Matrix.toLpLin_apply is what fires on it; every *_toEuclideanLin_* rewrite lemma is deprecated and emits output.",
+          "landed_session": 906
         },
         {
           "id": "I2-padding-plumbing",
           "what": "S6: padLin (zero-pad Fin k -> Fin (k+1)) as a linear map with norm preservation, the key identity that the quadratic form of M on the padded copy IS the form of the leading (k x k) principal submatrix, the last-coordinate functional, and the three finrank facts (intersect-with-hyperplane drops <= 1; map and comap preserve finrank).",
           "verify": "lake env lean on META/sturm-interlace-s906/S6_padding.lean with empty output; no sorry token",
-          "status": "open",
-          "notes": ""
+          "status": "landed",
+          "notes": "LANDED s906. padLin and the three finrank facts, each mutation-tested by the building agent: weakening the hyperplane bound's '+1' to '+0' makes omega fail, and removing the use of the last-coordinate hypothesis breaks the comap lemma. The load-bearing lemma is inner_padLin_toEuclideanLin -- the quadratic form of M on the zero-padded copy IS the form of the leading principal submatrix, which is what lets a dimension argument cross between the two sizes.",
+          "landed_session": 906
         },
         {
           "id": "I3-gap-and-zero-law",
           "what": "S7: the gap lemma (a threshold bump small enough that `< t + delta` selects the same indices as `<= t`) for one and two finite real families, and the zero law countLt_eq_of_interlace_of_mem — when t IS a value of the bigger family and is NOT a value of the smaller, the strict counts agree. Pure combinatorics over Fin a -> R; no matrices.",
           "verify": "lake env lean on META/sturm-interlace-s906/S7_gap.lean with empty output; no sorry token",
-          "status": "open",
-          "notes": ""
+          "status": "landed",
+          "notes": "LANDED s906, folded into PhysProof/Analysis/Hermitian/CauchyInterlacing.lean section (6). exists_gap, exists_gap2, card_filter_lt_add_one_le_of_mem and the zero law countLt_eq_of_interlace_of_mem. Pure combinatorics over finite real families -- no matrix appears -- which is what turns the interlacing theorem, stated for counts strictly below a MOVING threshold, into a statement about a FIXED threshold that may itself be an eigenvalue. That is exactly the case the Sturm assembly meets when a leading minor vanishes. The building agent shipped a full instantiation of the zero law at a concrete pair rather than only the general statement.",
+          "landed_session": 906
         },
         {
           "id": "I4-inertia-characterisation",
           "what": "S8: the inertia characterisation of the eigenvalue count. IsNegSubspace M t W (the Rayleigh quotient is < t on W minus 0); Lemma A, every t-negative subspace has finrank <= #{i | lambda_i < t}; Lemma B, the span of the eigenvectors below t attains it. Together: the count IS the maximal dimension of a t-negative subspace.",
           "verify": "lake env lean on META/sturm-interlace-s906/S8_inertia.lean with empty output; no sorry token; Lemma B's inequality must be STRICT (the fiddly part — a <= version is a different, weaker lemma and must be reported as such)",
-          "status": "open",
-          "notes": ""
+          "status": "landed",
+          "notes": "LANDED s906, and stronger than asked. Lemma A and Lemma B both proved, with the STRICT inequality in B (the flagged fiddly part) intact. The use probe states the consequence as IsGreatest {n | exists a t-negative subspace of dimension n} = the count below t -- the characterisation itself, not two one-sided bounds -- and checks it is sharp at both ends: all eigenvalues below t yields a full-dimensional t-negative subspace, none below t forces W = bot. Two mutation tests, both failing correctly: filter direction flipped, and strictness witness dropped (sum_lt_sum -> sum_le_sum).",
+          "landed_session": 906
         },
         {
           "id": "I5-countLt-interlace",
           "what": "S9, THE THEOREM: countLt_interlace. For Hermitian M of size k+1 and any real t, the number of eigenvalues below t of the leading k x k principal submatrix and of M differ by 0 or 1. Proved by inertia in both directions — push a t-negative subspace forward through padLin for one half, cut one down by the last-coordinate hyperplane and pull it back for the other. No eigenvalue is ever compared to another. Neither Mathlib nor PhysProof has this theorem.",
           "verify": "lake env lean with empty output; #print axioms shows exactly [propext, Classical.choice, Quot.sound]; a non-vacuity example instantiating it at a concrete Hermitian matrix compiles",
-          "status": "open",
-          "notes": ""
+          "status": "landed",
+          "notes": "LANDED s906 — THE THEOREM. countLt_interlace, plus both halves as standalone theorems, in PhysProof/Analysis/Hermitian/CauchyInterlacing.lean. Statement exactly as specified: a Hermitian matrix and a real threshold, no other hypothesis, both inequalities, the two counts over genuinely different matrices (Fin k vs Fin (k+1)). VERIFIED INDEPENDENTLY OF THE BUILDING AGENT: recompiled from the orchestrator seat with empty output; zero sorry/admit/native_decide tokens; #print axioms on all three reads exactly [propext, Classical.choice, Quot.sound]; and a mutation replacing the '+ 1' with '+ 0' FAILS at omega, so the bound is not slack. Landed on minimal Mathlib imports (Analysis.Matrix.Spectrum, InnerProductSpace.PiL2, LinearAlgebra.FiniteDimensional.Defs) precisely so its intended consumer FiniteDimSpectral can import it rather than the other way round.",
+          "landed_session": 906
         },
         {
           "id": "I6-sign-law-bridge",
