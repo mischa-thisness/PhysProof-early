@@ -642,6 +642,17 @@ import PhysProof.Interactive.Explore
 -- recorded only in prose and a re-declaration would pass silently. This is also
 -- the observable form of road-001 U6's own verify clause, which asked for
 -- `#axiom_carriers` to read zero: that is unmeasurable for a deleted constant.
+--
+-- WHY THESE TWO LINES LIVE IN THIS FILE AND NOWHERE ELSE. `assert_axiom_retired`
+-- reads the environment of the file it sits in, so it is exactly as strong as
+-- that file's imports: in a leaf module it passes VACUOUSLY for any axiom the
+-- module does not transitively import, and a vacuous pass is indistinguishable
+-- from a real one. This file is the root — it imports the whole library — so it
+-- is the only position from which "absent" means absent across the tree. The
+-- s906 negated control demonstrates the failure mode rather than assuming it:
+-- run on a live axiom from a file that does not import its module, the command
+-- passed; run with the module imported, it failed correctly and resolved the
+-- mangled `_private.…` name (META/sturm-interlace-s906/probe_retired_negcontrol*.lean).
 assert_axiom_retired
   "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
 assert_axiom_retired

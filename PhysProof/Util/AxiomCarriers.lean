@@ -544,7 +544,25 @@ errors once it does not. This command is the observable form of that clause.
 **What it does not claim.** Passing says the name is absent. It says nothing
 about whether the mathematics the axiom asserted is true (here it is false and
 kernel-refuted), and nothing about the declarations that used to rest on it —
-those were deleted or migrated, and their own guards say so. -/
+those were deleted or migrated, and their own guards say so.
+
+**WHERE IT MUST BE PLACED — the one way this gate goes blind.** It reads the
+environment of the file it sits in, so it is exactly as strong as that file's
+imports. An `assert_axiom_retired` in a leaf module passes *vacuously* for any
+axiom that module does not transitively import, and a vacuous pass looks
+identical to a real one.
+
+This is not hypothetical either: the s906 negated control ran the command on
+`countEigsBelow_eq_spectrum_count` — an axiom that IS declared — from a file
+importing only `MathLibDebt`, and it passed. Re-run with
+`FiniteDimSpectral` imported, it failed correctly, resolving the mangled
+`_private.…` name. Both runs are recorded in
+`META/sturm-interlace-s906/probe_retired_negcontrol*.lean`.
+
+So: **put these assertions in `PhysProof.lean`**, the root module that imports
+the whole library. That is the only position from which absence means absence
+across the tree. A gate that cannot fail is worse than no gate, because it
+reports a green. -/
 elab "assert_axiom_retired " ax:str : command => do
   let pat := ax.getString
   let env ← getEnv
