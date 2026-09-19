@@ -155,6 +155,49 @@ const PAPER_TOC_CSS = `<style>
 @media print { .pp-sat-toc { display: none; } }
 </style>`;
 
+// Short-viewport title compaction (s905, prop-2026-08-19-001). On a landscape
+// phone (844x390, 740x360, 932x430) a paper's own title matter (eyebrow, 34-44px
+// title, subtitle, byline, affiliation, dateline, disclaimer) ran most of two
+// screens before the first line of the paper. Mischa chose option (B) on
+// 2026-09-19: compact the title block AND set the dateline and disclaimer at
+// 12px/1.4. Nothing is hidden or collapsed. The AWARENESS disclaimer is an
+// honesty statement and the datelines carry version corrections and errata, so
+// both stay fully visible and are only set tighter. Even so the paper does not
+// start on the first screen everywhere; tests/dashboard-mobile-audit.js reports
+// where it does (the report-only paper fold).
+//
+// Every selector is boosted to 'html body ...' for the same reason as
+// PAPER_DARK_CSS: withChrome injects this block right after <head>, BEFORE each
+// paper's own <style>, so a same-specificity rule here loses to the paper's
+// later sheet on every property the paper sets. Unboosted, only what a paper's
+// own sheet leaves undecided gets through: measured on /awareness at 844x390,
+// the first prose moved 789 -> 760px, against 541px with the boost.
+// Scoped three ways: screen only (print untouched); short viewports only
+// (max-width:1023px AND max-height:500px, so portrait phones, tablets and
+// desktops are untouched); and the 'paper' and 'pillar' sections only, because
+// the essays share class names (.eyebrow, h1.title, .byline, .disclaimer) but
+// not this layout. The 44px satellite bar is deliberately left alone: it is the
+// tap-target floor, and the s905 re-verification measured what shrinking it
+// would buy at 7px.
+// The byline/affiliation rule names div.byline/div.affil (the sixteen papers
+// with a title block) rather than .byline: on the two article.paper pages the
+// byline is a p.byline full of inline Lean paths, and at 13px their <code>
+// measured 10.7px, below the 11px compact-type floor the mobile audit gates
+// on, on two routes that had cleared it.
+const PAPER_SHORT_CSS = `<style>
+@media screen and (max-width: 1023px) and (max-height: 500px) {
+  html body { padding-top: 10px; }
+  html body .masthead { padding-bottom: 10px; margin-bottom: 14px; }
+  html body h1.title { font-size: 28px; margin: 0 0 4px; }
+  html body h1.subtitle { font-size: 17px; margin: 0 0 8px; }
+  html body .eyebrow { margin-bottom: 6px; }
+  html body div.byline, html body div.affil { font-size: 13px; }
+  html body .dateline { font-size: 12px; line-height: 1.4; }
+  html body .disclaimer { font-size: 12px; line-height: 1.4; margin: 8px 0 0; padding: 6px 10px; }
+}
+</style>`;
+const PAPER_SHORT_SECTIONS = { paper: 1, pillar: 1 };
+
 const PAPER_SECTIONS = { paper: 1, pillar: 1, essay: 1, story: 1 };
 
 function esc(s) {
@@ -200,12 +243,14 @@ export function withChrome(html, href) {
   const page = sitePage(href);
   if (!page || page.ownChrome) { CHROME_CACHE.set(key, html); return html; }
   const isPaper = !!PAPER_SECTIONS[page.section];
+  const isShortPaper = !!PAPER_SHORT_SECTIONS[page.section];
   const headBlock = THEME_BOOTSTRAP
     + (page.darkOnly ? DARK_PIN : '')
     + FONT_FACES
     + (isPaper ? PAPER_FONT_FACES + PAPER_DARK_CSS + PAPER_TOC_CSS : '')
     + '<style>' + THEME_CSS + '</style>'
     + CHROME_CSS
+    + (isShortPaper ? PAPER_SHORT_CSS : '')
     + (/property="og:title"/.test(html) ? '' : ogMetaHtml(page));
   out = html;
   // <head> anchor (fall back to prepending before <title> if a page ever
