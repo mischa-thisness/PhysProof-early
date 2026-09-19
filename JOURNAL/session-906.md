@@ -18,10 +18,13 @@ fine anyway.
 zero carriers, zero actionable, zero headline contamination, over a census
 regenerated after the deletion. `.refuted-axioms.json` `axioms[]` is now
 **empty**: no kernel-refuted axiom is declared anywhere in the library, closing
-a programme opened in s800. Two further road-001 units landed by a route
-nobody had noticed. The open-proposal queue went 9 → 5. A new road opened with
-five of its seven units under construction. Five commits, all pushed to both
-remotes.
+a programme opened in s800. Two further road-001 units landed by a route nobody
+had noticed, leaving that road with one open unit out of fifteen. A new road
+opened and six of its seven units landed the same day, among them **weak Cauchy
+interlacing in count form** — 767 lines, pure kernel, a theorem neither Mathlib
+nor this project had. Five instrument failures found and fixed, four of them by
+running a control in its failing direction. The open-proposal queue went 9 → 5.
+Ten commits, all pushed to both remotes; full library build green at 8753 jobs.
 
 ## What we proved
 
@@ -130,23 +133,68 @@ nor"`, which reads as the opposite of what the paragraph proves.
 `detect-refuted-called-debt` now reads **0 unsuppressed in both categories** over
 441 files.
 
+### 4. Weak Cauchy interlacing, in count form — a theorem the library did not have
+
+    theorem countLt_interlace {k} {M : Matrix (Fin (k+1)) (Fin (k+1)) ℂ}
+        (hM : M.IsHermitian) (t : ℝ) :
+        #{i | (hM.submatrix Fin.castSucc).eigenvalues i < t} ≤ #{i | hM.eigenvalues i < t}
+      ∧ #{i | hM.eigenvalues i < t} ≤ #{i | (hM.submatrix Fin.castSucc).eigenvalues i < t} + 1
+
+A Hermitian matrix and a real threshold, no other hypothesis. Mathlib has no
+Cauchy interlacing theorem at all; PhysProof's own Courant–Fischer file states
+its results for an abstract Hilbert space with an opaque index equivalence,
+which the s905 design panel priced above a direct proof.
+
+**Why a count and not the textbook statement.** Books state interlacing as a
+claim about sorted lists. That needs the eigenvalues sorted and needs them
+distinguishable — and real symmetric matrices repeat eigenvalues while Mathlib's
+`eigenvalues` carries no order, so the sorted form is not expressible without
+first building a sorting apparatus nobody needs. The count form says the same
+thing, needs no order, survives repetition, and is the shape the Sturm/Jacobi
+minor count consumes.
+
+**The proof never compares two eigenvalues.** Call `W` *t-negative* when the
+Rayleigh quotient stays strictly below `t` on it. Lemma A: every t-negative
+subspace has `finrank ≤` the count below `t`. Lemma B: the span of the
+eigenvectors below `t` attains it. So the count IS the largest dimension of a
+t-negative subspace — and then one half zero-pads such a subspace up to the
+bigger matrix, and the other cuts one down by the last-coordinate hyperplane,
+which costs at most one dimension.
+
+`PhysProof/Analysis/Hermitian/CauchyInterlacing.lean`, 40 declarations, minimal
+Mathlib imports — deliberately not importing `FiniteDimSpectral`, so its
+intended consumer can import *this* rather than the reverse. Built by five
+agents in parallel using `lake env lean` probes, which take no build lock.
+
+**Verified three ways, none of them the building agent's word.** I recompiled
+from the orchestrator seat, printed the axiom closure (exactly the kernel
+three), and mutated the `+ 1` to `+ 0` — it fails at `omega`, so the bound is
+not slack. Then an adversarial verifier was told to assume it was wrong: it
+recompiled all five probes, scanned the directory for `sorry`/`admit`/
+`native_decide`/`decide`/`axiom` (0 of each), checked every named statement
+trap, and built the decisive test — the `2 × 2` identity at `t = 2`, with both
+counts pinned to `2` and `1` through `spectrum.one_eq`, a route touching none
+of this development. That test does something the abstract sharpness theorems
+cannot: it shows `Matrix.IsHermitian.eigenvalues` is the genuine spectral
+function here and not a stub that would make everything vacuous.
+
+**And a statement bug avoided.** It looked as though the road should target the
+stronger `IsSturmCount` — every threshold, strict `<`, no minor hypothesis —
+because both bisection consumers already factor through `*_of_sturm` and would
+shed their tridiagonality hypothesis, making this project's computable
+eigenvalue algorithm correct for every rational Hermitian matrix. Four things at
+once. It is false, and breaking it took four minutes: `(0) ⊕ [[0,1],[1,0]]` at
+`t = 0` has minor sequence `(1,0,0,0)` — three consecutive zeros — so the
+sign-change count reads 0 while `−1` is a genuine eigenvalue.
+`sturm_count_general_refuted` proves it. A sign-change count cannot see an
+eigenvalue across a run of vanishing minors, which is exactly why `hminors` is
+in the axiom and why the s905 brick generalises no further.
+
 ## What we advanced but didn't complete
 
 **road-2026-09-19-001 — weak Cauchy interlacing, in count form.** Opened this
-session to retire the private axiom `countEigsBelow_eq_spectrum_count` by
-building the mathematics it stands in for. The s905 brick covers unreduced
-tridiagonal matrices via a polynomial route that cannot reach general Hermitian:
-its interlacing comes from the three-term recurrence, and general Hermitian
-eigenvalues interlace only WEAKLY and may repeat. The missing theorem —
-*the number of eigenvalues below any threshold changes by 0 or 1 when you pass to
-the leading principal submatrix* — is in neither Mathlib nor PhysProof.
-
-Seven salvage units; the construction is under way in
-`META/sturm-interlace-s906/`, following the s905 design panel's inertia route
-(plan 1, confidence 0.90) rather than the in-house Courant–Fischer file, which
-the panel priced out: its helpers are stated for an abstract Hilbert space and
-`LinearMap.IsSymmetric`, while `Matrix.IsHermitian.eigenvalues` goes through an
-opaque `Fintype.equivOfCardEq`.
+session, and six of its seven units landed the same day (see §4 below). What
+remains is I7, the telescoping assembly that retires the private axiom.
 
 **Queue hygiene.** Open proposals 9 → 5. Four withdrawn with the measurement
 pasted into the resolution note — three overtaken by landed work (verified
@@ -259,6 +307,13 @@ building stood — and the count that says the replacement holds is
 
 ## Sorry status changes
 
-None. No sorry was opened or closed. The work was deletion, identification, and
-instrument repair — three of the four honest-count buckets move without a sorry
-changing state, which is itself worth noting about the metric.
+None. No sorry was opened or closed — and the session's largest single result,
+a 767-line theorem the library did not have, did not move that number either,
+because it closed no `sorry`: it was new construction, not gap-filling.
+
+Three of the four honest-count buckets moved without a sorry changing state
+(deletion, identification, instrument repair), and the fourth moved the same
+way. That is worth noting about the metric rather than about the session: the
+sorry count measures declared gaps, and a library grows in at least two other
+directions — by deleting what was never true, and by building what was never
+stated.
