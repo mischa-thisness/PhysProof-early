@@ -1403,9 +1403,9 @@
       "level": 2,
       "title": "LocMorphism is named an isometric embedding and carries no isometry field",
       "rationale": "Found by the s859 unrealized-clause detector and read against source. PhysProof/Physics/QFT/Axioms/LCQFT.lean:189 declares 'A morphism in Loc: a causally convex isometric embedding' and enumerates three things morphisms must preserve: (1) causal structure, (2) the metric (isometric), (3) causal convexity. The structure carries map, injective, causallyConvex, preservesOrientation. There is no isometry field, so a LocMorphism need not be an isometry -- and isometry is what makes locally covariant QFT covariant. Compounding: causallyConvex and preservesOrientation both DEFAULT to their .placeholder axioms, so a caller supplying neither still gets a LocMorphism. Same shape as FaithfulEmbedding (fixed additively in s859 via VolumeFaithfulEmbedding). Adding a field to LocMorphism changes a public type and breaks every construction site, so this is gated per the s837 carve-out (statement changes file and wait). Two routes: (a) add an isometry field and repair the construction sites, or (b) the additive route used for FaithfulEmbedding -- an IsometricLocMorphism extension plus a separation theorem showing the current identity/inclusion witnesses satisfy the weak form. Route (b) is level 1 and could land without this proposal; filing because route (a) is the one that makes the Loc category correct.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "approved",
+      "resolved_at": "2026-09-19T02:00:14Z",
+      "resolution_note": "Mischa, 2026-09-18 s905: ADDITIVE COMPANION (s859 FaithfulEmbedding pattern) \u2014 leave LocMorphism's public type unchanged; add a companion structure carrying the isometry field; correct the LocMorphism docstring to say what the base type actually guarantees."
     },
     {
       "id": "prop-2026-08-20-004",
@@ -1415,9 +1415,9 @@
       "level": 2,
       "title": "QuantumToClassicalChain advertises four stages and carries fields for two",
       "rationale": "Found by detect-unrealized-clause (s859) and read against source. PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean:180 documents 'The chain from quantum to classical goes through four stages': 1 Einselection, 2 Decoherence, 3 Redundancy, 4 Objectivity. Fields: decoherence_model, has_decoherence, schmidt, probabilities, born_rule_axiom, no_hidden_variables. Stages 1-2 are carried (via PureDecoherenceModel and HasDecoherence) and stage 3 resolves through PureDecoherenceModel's own fields; stage 4 -- Objectivity, 'multiple observers agree' -- has NO field. The structure's docstring also claims 'each field now carries mathematical content that cannot be satisfied by True', which is true and orthogonal: the fields are contentful, two of the four advertised stages simply have none. Same shape as FaithfulEmbedding (s859) and LocMorphism (prop-2026-08-20-003). NOT touched, deliberately: this is the QD seat's live arc (quantum-darwinism-coarse-graining-cas), and adding a field changes a public type. Concrete repair, both halves already landed by that seat: add a redundancy/objectivity field pinned to R_delta, and prove the separation with synergy_redundancy = 1 (s859) against casBroadcast_redundancy = N (s856) -- the two bracket witnesses that make 'decoherence does not imply objectivity' a theorem rather than a docstring stage. Suppression alternative if the four-stage framing is meant as narrative rather than as the type's contract: an unrealized-clause-by-design comment naming that.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "approved",
+      "resolved_at": "2026-09-19T02:00:14Z",
+      "resolution_note": "Mischa, 2026-09-18 s905: ADDITIVE COMPANION \u2014 leave QuantumToClassicalChain unchanged; add a companion carrying the Objectivity stage; correct the four-stages docstring to say which stages the base type carries."
     },
     {
       "id": "prop-2026-08-21-001",
@@ -1451,9 +1451,9 @@
       "level": 3,
       "title": "emit.sh's queue flush has no per-invocation ceiling: a 5037-line backlog x 5s each wedges every close-out for hours",
       "rationale": "OBSERVED s883 (2026-08-24): a close-out sat in Phase D for 44 minutes with no git process running; three emit.sh children had to be killed by hand to complete it. CORRECTED DIAGNOSIS (my first, prop-2026-08-24-001, was wrong -- see its withdrawal note): the POST already has --max-time 5. The real mechanism is flush_queue. It snapshots the queue and loops over EVERY line calling push_event; with the dashboard unreachable every event fails, each burning the full 5s timeout, and each failure re-appends to the LIVE queue so the backlog never drains. There is no per-invocation ceiling and no time budget. The queue files currently hold 5037 lines: one full drain attempt is ~7 hours of wall-clock, and EVERY emit.sh invocation triggers a flush. Corroborating debris: dozens of orphaned snapshots with chained retry suffixes, e.g. '.emit-queue.flushing.290242.r301332.r301516....r414875' with 29 '.r<pid>' segments -- the retries stacking up, which is the same loop rather than the separate cosmetic issue I originally filed it as. IMPACT: loop-stop-class for every seat. An unattended loop wedges silently for hours after any dashboard outage long enough to build a backlog, and the wedge OUTLIVES the outage because the backlog persists. WHY LEVEL 3 (propose-wait) RATHER THAN A FIX: the remedy is a behaviour change with a real design question -- bail after N consecutive failures? a wall-clock budget? drop-oldest above a cap? archive to .emit-queue-archive and start clean? Each trades a different thing (event loss vs latency vs unbounded growth), and emit.sh is used by all seats and every lifecycle script. This is exactly what a proposal is for; I am not choosing that trade-off unilaterally. IMMEDIATE WORKAROUND, no code change: stuck Phase D with no git child -> 'ps --ppid $(pgrep -f \"end-session.sh --warm\")' and kill the emit.sh child. Commit and push happen BEFORE the notification emits, so work is never at risk. PROCESS NOTE: I asserted the wrong cause to a peer seat confidently enough that they confirmed it and agreed to the fix; the correction reached them before either of us edited the file, only because they said 'I verified independently' and that made me read the actual lines instead of my grep output. ADDENDUM (peer datum, MORE-audit seat): whatever ceiling is chosen, the flush should probably also drop or dedupe queue lines older than some horizon -- a 5000-line backlog of hours-old events has negative information value by the time it drains, so a pure ceiling trades a wedge for a slow dribble of stale data. ADDENDUM 2 (post-incident state, same session): the dashboard recovered and the LIVE queue drained to 16 lines, so the immediate wedge risk has passed -- but 34 orphaned '.emit-queue.flushing.*' snapshots remain, each holding real unsent events (killed mid-loop, so their remaining lines were never re-queued). They are data, not debris; deleting them loses events, and nothing currently re-drains them. That is a third question for the same fix: what owns orphaned snapshots? ADDENDUM 3 (process): the peer's 'independent verification' of my false first diagnosis was a sed window ending two lines before the evidence. Two seats confirmed the same claim with the same truncated-read defect. The lesson is not about emit.sh.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "approved",
+      "resolved_at": "2026-09-19T02:00:14Z",
+      "resolution_note": "Mischa, 2026-09-18 s905: approved \u2014 per-invocation flush ceiling (event count + wall-time budget) in emit.sh, backlog drains across invocations; clean up orphaned .flushing.*.r* retry snapshots."
     },
     {
       "id": "prop-2026-08-26-001",
@@ -1764,9 +1764,35 @@
       "level": 3,
       "title": "Live dashboard re-diverged: 7 modules (P vs NP compiled arc) are served from git head 7cb872ea8, absent from this repo and origin; deploy from main is blocked until reconciled",
       "rationale": "The s902 guardrail check (/api/atlas/manifest sources.gitHead resolves locally) FAILS again on 2026-09-18: the live manifest was generated 2026-09-12T02:56Z from 7cb872ea8 with sessionNumber 904, and that object exists in no branch, worktree or reflog here. The live decl-index serves 437 files; 7 are absent from main: Foundations/Complexity/{BoundedVerificationAsymmetry,PhysicalSearchBudget,PolyTime,RandomSAT}.lean, Foundations/Interpretability/FuelBoundedAgreeBF.lean, Foundations/Metatheory/PvsNPCompiled.lean, Validation/SATHardnessTest.lean. A make deploy from main would delete them from the only place they are visible, so s904 did NOT deploy; the seven files are preserved verbatim at META/orphaned-dashboard-tree-2026-09-18/ (fallback, no history). Note the session-number collision: that clone ran as session 904 on 2026-09-12; this seat is also session 904 (2026-09-17/18). Options: (A) as in s902 (1f2385d82): copy the seven modules into the tree + root import, build, land, then deploy from main \u2014 the union, no history; (B) locate the clone (a Remote Control / laptop session between 09-08 and 09-12), push it to origin, merge there, then deploy \u2014 the better record; (C) deploy from main anyway \u2014 destructive, not recommended. Also decide the journal numbering: keep this seat as 904 and renumber the other clone's session, or the reverse.",
-      "status": "open",
-      "resolved_at": null,
-      "resolution_note": null
+      "status": "approved",
+      "resolved_at": "2026-09-19T02:00:14Z",
+      "resolution_note": "Mischa, 2026-09-18 s905: option (B) \u2014 locate the clone that ran as 'session 904' on 2026-09-12 (gitHead 7cb872ea8), push it to origin, merge with history; make deploy stays BLOCKED from every seat until that merge lands. Mischa to locate the clone. Journal-numbering question left open pending the merge.",
+      "amendments": [
+        {
+          "at": "2026-09-18",
+          "session": 905,
+          "note": "EXECUTED. The \"absent clone\" was not lost: it was the Mac seat line, pushed only to sourcehut (it cannot reach the local Forgejo origin) \u2014 43 commits 2026-09-03..17 including 7cb872ea8, found by the prop-2026-08-12-010 re-verifier. Merged with history as 8b0a50c80 (Mischa, option B; numbering: Mac sessions 902-905 -> 902m-905m, heartbeats 646-650 -> 661-665). The seven live-only modules are now on main; the merged tree builds (8751 jobs, 0 errors). Deploy from main no longer deletes anything the live site serves."
+        }
+      ]
+    },
+    {
+      "id": "prop-2026-09-19-001",
+      "created_at": "2026-09-19T02:33:13Z",
+      "expires_at": "2026-10-19T02:33:13Z",
+      "session": 905,
+      "level": 2,
+      "title": "Execute the 11 L2 proposals that auto-expired at the s904 close-out (re-verified against HEAD first)",
+      "rationale": "Mischa approved on 2026-09-18 (s905, via AskUserQuestion: 'Yes, execute them'): execute the 11 infra/tooling L2 proposals that auto-expired at the s904 close-out \u2014 prop-2026-08-12-004, -005, -006, -008, -010, -012, -014, -016, prop-2026-08-18-001, prop-2026-08-19-001, -002 \u2014 under the s837 blanket, after re-verifying each against HEAD. This record exists because several re-verifiers correctly noted that an expired proposal counts as rejected (AUTONOMY.md:141) until re-approved; this is that re-approval, with its provenance. Re-verification (META/expired-l2-reverify-s905/, 21 agents): 1 already fixed (prop-2026-08-18-001), 2 partially fixed, 8 live; every live plan was corrected by an adversarial checker before landing. Gated sub-steps stay gated: prop-2026-08-12-014's data refresh moves a public count (left to make end's own re-measure), and prop-2026-08-19-001 carries a design choice for Mischa. Sequencing: three items (-008, -010, -08-19-002) were already implemented on the diverged sourcehut/main line (10037ff24, 7d09e3b72+2bfbb6d2b, a1ff01f69) and are HELD until that line is merged, so no competing implementations land.",
+      "status": "approved",
+      "resolved_at": "2026-09-19T02:33:13Z",
+      "resolution_note": "Mischa, 2026-09-18 s905: approved in-conversation ('Yes, execute them'); recorded for the audit trail.",
+      "amendments": [
+        {
+          "at": "2026-09-18",
+          "session": 905,
+          "note": "Merge 8b0a50c80 landed the Mac line: prop-2026-08-12-008 (10037ff24) and prop-2026-08-19-002 (a1ff01f69) are now implemented on main and carry the Mac line's approved status; prop-2026-08-12-010's deploy fixes (7d09e3b72, 2bfbb6d2b) are on main too, but that proposal remains expired in both queues. The HOLD is released."
+        }
+      ]
     }
   ]
 }
