@@ -82,9 +82,13 @@ The module exists as a separate file because `PVMIntegration` and
 `OffDiagOperator` are siblings under `SpectralMeasure` and neither imports the
 other — nothing in the tree could see both calculi at once until now.
 
-### 3. Four instrument failures, found and fixed
+### 3. Five instruments that reported green while looking at nothing
 
-This is the session's actual subject.
+This is the session's actual subject. Five of the six items below were genuine
+failures and are fixed; the sixth — the stop-reason logger, item (d) — was
+investigated on the same suspicion and came back **working**. An instrument
+checked and found sound is the same act as one checked and found broken, and the
+count is only honest if both are reported.
 
 **(a) The retirement trigger that could never fire.** The s826 directive said to
 retire itself once `#axiom_carriers weighted_stepFun_L2_convergence` reads zero.
@@ -117,13 +121,36 @@ weighted 0.00. Validated by both controls: with the live (now empty) registry a
 real axiom classifies at 5, not 7; registered as refuted, the same axiom
 classifies at 7 with its refutation decls quoted.
 
-**(d) A logger that might have been silent for 19 days** (no commit — a
-measurement). `META/review-2026-08-31.md` said of the stop-reason log: "cannot
+**(d) A logger that might have been silent for 19 days — and was not** (no
+commit; a measurement, and the one item here that came back clean). `META/review-2026-08-31.md` said of the stop-reason log: "cannot
 distinguish a clean loop from a silent logger." Distinguished by mutation: lifted
 `log_stop_reason` out of `session-loop.sh` into a scratch harness with a scratch
 log and called it three times. It appended, and collapsed the same-kind repeat
 into `(xrepeat 2)` exactly as designed. The instrument is live, so the silence is
 the good reading.
+
+**(e) A publish path that never checked whether today's edition was printed**
+(commit `fa0e3d45d`). `sync-heartbeats.sh` regenerated `heartbeats.json` only
+when the file was MISSING, never when it was stale — while its own header three
+lines above promised "Regenerate heartbeats.json first ... if stale". So the
+script whose docstring calls it "their dedicated fast path so the live
+dashboard's HEARTBEATS frame updates on every heartbeat" published whatever was
+on disk. Found by using it: wrote heartbeat 667, published, read `latest_label`
+back — 666. The extractor costs 0.1s over all 666 entries, so the staleness test
+was the only thing standing between correct and cheap. Fixed and validated in
+both directions.
+
+**(f) A plan note that said work remained, in a file where it was done** (commit
+`af49c1ea4`). `CourantFischerMinMax.lean` carried, right after the proof it
+describes, "what's left is the recursion plumbing + the Cauchy-interlacing
+inf-equality" and "the Cauchy-interlacing piece is the remaining substantive
+math". Both theorems are proved, both carry `assert_no_sorry` at the foot of the
+file, and all five `sorry` tokens in the module are inside comments. The note was
+written before the work and never touched after — the proof took Path C, one of
+the three options the note itself lists. **I read it that morning while scoping
+this session and took it at face value.** A planning comment does not merely go
+stale; it decays into a false claim that work is *open*, and open-work claims are
+exactly what the next session's scoping reads.
 
 ### 4. The prose caught up with the mathematics (commit `5e34c31c2`)
 
