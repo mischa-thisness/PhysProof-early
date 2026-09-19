@@ -1089,13 +1089,17 @@ def mathlibDebtItems : List String :=
       -- psu(n) as Lie algebras. ~1.2-1.8 k and ~600-900 LOC respectively.
       -- Sibling `su_n_simply_connected_axiom` is level 3 (established
       -- literature, ~2-3 k LOC) and stays out of this list.
-    "countEigsBelow_eq_spectrum_count",
-      -- Foundations/ComputableAnalysis/FiniteDimSpectral.lean. Outside
-      -- Layers 1-15 (computable spectral bisection is not on the YM road)
-      -- but squarely provable in-house under its 2026-08-06 `hminors` guard
-      -- (Jacobi's theorem): ~400-600 LOC. NOTE (audit S3, 2026-09-08): it has
-      -- ZERO carriers today -- the two axioms that used to "follow from" it
-      -- were independent axioms, and they are now gone.
+      -- REMOVED 2026-09-19 (s906): "countEigsBelow_eq_spectrum_count". This
+      -- entry priced the in-house build at ~400-600 LOC under its 2026-08-06
+      -- `hminors` guard, and that build is DONE: the axiom is now the theorem
+      -- `countEigsBelow_eq_spectrum_count_proved` in
+      -- Foundations/ComputableAnalysis/SturmCount.lean, with exactly the same
+      -- hypotheses and a pure-kernel closure, and the axiom declaration is
+      -- deleted. What made it reachable for GENERAL Hermitian matrices was
+      -- weak Cauchy interlacing in count form, built in-house at
+      -- Analysis/Hermitian/CauchyInterlacing.lean -- a theorem Mathlib does
+      -- not have either. The estimate was accurate; the module is ~860 lines
+      -- with its interlacing dependency, ~500 without.
       --
       -- REMOVED 2026-09-08: "bisectLimit_is_eigenvalue_axiom" and
       -- "bisectNth_converges_to_ith_axiom". They were never build-queue debt:

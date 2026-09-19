@@ -147,6 +147,17 @@ theorem flagB_eq_true_iff_of_ne_zero {a b : ℚ} (ha : a ≠ 0) (hb : b ≠ 0) :
       · exact absurd (iff_of_true hpa hpb) h
 
 
+/-- `blockCount` is monotone in the threshold (a wider window cannot hold fewer
+eigenvalues).  Not needed for the step itself; used by the statement audit below and
+likely by the final `≤`-to-`<` conversion. -/
+theorem blockCount_mono (A : Matrix (Fin n) (Fin n) ℚ) (hA : ∀ i j, A i j = A j i)
+    (k : ℕ) (hk : k ≤ n) {s t : ℝ} (hst : s ≤ t) :
+    blockCount A hA k hk s ≤ blockCount A hA k hk t := by
+  apply Finset.card_le_card
+  intro i hi
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi ⊢
+  linarith
+
 /-- **THE PER-LEVEL STEP.**  One sign-change flag is exactly one count increment.
 
 Under nonvanishing of the `k`-th and `(k+1)`-st leading minors of `A - t·1`, the number
@@ -209,6 +220,7 @@ theorem flagB_eq_count_step_of_hminors (A : Matrix (Fin n) (Fin n) ℚ)
 
 #print axioms eq_iff_even_iff_even
 #print axioms flagB_eq_true_iff_of_ne_zero
+#print axioms blockCount_mono
 #print axioms flagB_eq_count_step
 #print axioms leadingMinorSeq_zero
 #print axioms flagB_eq_count_step_of_hminors

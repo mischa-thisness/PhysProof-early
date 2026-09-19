@@ -1,10 +1,10 @@
 {
-  "generated": "2026-09-19T21:43:32.243662+00:00",
+  "generated": "2026-09-19T22:49:48.662904+00:00",
   "axioms": [
     {
       "name": "ArisesFromOrthogonalizingEvolution",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1722,
+      "line": 1726,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Axiom in MathLibDebt infrastructure"
@@ -133,14 +133,6 @@
       "name": "constructive_yang_mills_existence_axiom",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
       "line": 476,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
-    },
-    {
-      "name": "countEigsBelow_eq_spectrum_count",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 591,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -332,7 +324,7 @@
     {
       "name": "margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1815,
+      "line": 1819,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -724,7 +716,7 @@
     {
       "name": "ConnesTraceFormulaHolds.placeholder",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 964,
+      "line": 965,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
@@ -884,7 +876,7 @@
     {
       "name": "MontgomeryPairCorrelationHolds.placeholder",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 936,
+      "line": 937,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
@@ -1921,7 +1913,6 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "countEigsBelow_eq_spectrum_count",
         "multivariate_continuous_to_shallow_relu_uat_axiom",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "KillingFormNegativeDefinite.placeholder",
@@ -2990,7 +2981,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
       ]
     },
@@ -3000,7 +2990,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
       ]
     },
@@ -3010,7 +2999,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
       ]
     },
@@ -3020,7 +3008,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
       ]
     },
@@ -3030,7 +3017,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
       ]
     },
@@ -3040,7 +3026,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
       ]
     },
@@ -3050,7 +3035,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
       ]
     },
@@ -3060,7 +3044,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
       ]
     },
@@ -3070,7 +3053,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "stones_theorem_bijection_nontrivial_axiom",
-        "countEigsBelow_eq_spectrum_count",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
       ]
     },
@@ -3111,7 +3093,6 @@
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
-        "countEigsBelow_eq_spectrum_count",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
       ]
     },
@@ -5108,9 +5089,9 @@
     }
   ],
   "stats": {
-    "total_axioms": 150,
+    "total_axioms": 149,
     "by_level": {
-      "2": 55,
+      "2": 54,
       "3": 22,
       "4": 72,
       "5": 1

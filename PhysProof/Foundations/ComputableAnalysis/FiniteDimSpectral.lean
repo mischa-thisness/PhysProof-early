@@ -553,49 +553,29 @@ def RatHermitian.computableEigenvalues {n : ℕ} (H : RatHermitian n)
 
 /-! ### Eigenvalue agreement lemmas -/
 
-/-- **Mathlib debt axiom (session 236, Gap 5 per MATHLIB-BLOCKERS-REPORT):**
-    Sylvester's law of inertia for real symmetric matrices, specialized
-    to the `countEigsBelow` counting function.
+/-! ### `countEigsBelow_eq_spectrum_count` — RETIRED (session 906)
 
-    For a rational Hermitian matrix `H` and a threshold `t : ℚ`, the
-    count `countEigsBelow H.entries t` (sign changes in leading principal
-    minors of `H - tI`) equals the number of real eigenvalues of
-    `H.toRealMatrix` that are `≤ t`.
+It was a private axiom here from session 236 — Jacobi's theorem, that the number of sign
+changes in the leading-minor sequence of `A - t·1` counts the eigenvalues at or below `t`.
+The 2026-08-06 full-tree audit refuted the unguarded s236 form at `diag(0, 1)`, `t = 0`
+(the minor sequence is `(1, 0, 0)`, zero sign changes, while `0` IS an eigenvalue) and
+repaired it with `hminors`: every leading principal minor of `A - t·1` nonzero, which is
+exactly the classical hypothesis and subsumes "`t` is not an eigenvalue".
 
-    **Mathematical content.** This is Sylvester's law of inertia
-    (Horn & Johnson, Matrix Analysis, Thm 4.5.7; Parlett, The Symmetric
-    Eigenvalue Problem (1998), Ch. 3). The congruence transformation
-    `A ↦ LALᵀ` for triangular L does not change the signature (number
-    of positive/negative/zero eigenvalues), and leading-principal-minor
-    sign changes count eigenvalues below a threshold.
+**It is now a THEOREM**, with those same hypotheses and no others:
+`PhysProof.countEigsBelow_eq_spectrum_count_proved`, in
+`Foundations/ComputableAnalysis/SturmCount.lean`. Pure kernel. The ingredient that made it
+reachable for GENERAL Hermitian matrices — as opposed to the unreduced tridiagonal case
+that `sturm_count_of_unreducedTridiagonal` (s905) covers by a polynomial route — is weak
+Cauchy interlacing in count form, built in-house at
+`Analysis/Hermitian/CauchyInterlacing.lean` (s906).
 
-    **Mathlib gap.** Mathlib v4.30 has `IsHermitian.eigenvalues` and
-    `Matrix.posDef`/`posSemidef`, but no `Matrix.inertia` and no
-    Sylvester's law bridging leading minors to eigenvalue counts.
-    See Gap 5 in `docs/MATHLIB-BLOCKERS-REPORT.md`.
+The `diag(0, 1)` countermodel and its positive controls stay below: they are what made the
+repair necessary, and they remain the regression check on the hypothesis. What is new
+beside them is a witness that the hypothesis is SATISFIABLE — `hminors_diag12` in
+`SturmCount.lean`, at `diag(1, 2)`, `t = 0` — which this file never had.
 
-    **Statement repair (2026-08-06 full-tree audit).** The s236 statement
-    carried no hypothesis and was refuted at `H = diag(0, 1)`, `t = 0`:
-    the minor sequence of `H - 0•1` is `(1, 0, 0)` with zero sign changes,
-    so the left side is `0`, while `0` is an eigenvalue and the right side
-    counts it (`= 1`) — a boundary/strictness defect (minor sign changes
-    count eigenvalues `< t`; the right side counts `≤ t`; they disagree
-    exactly when `t` is an eigenvalue, and vanishing intermediate minors
-    additionally break the naive count). The classical statement (Jacobi's
-    theorem; Parlett, The Symmetric Eigenvalue Problem (1998), Ch. 3)
-    requires all leading principal minors of `H - t•1` to be nonzero;
-    `hminors` adds exactly that. It subsumes "`t` is not an eigenvalue"
-    (the `k = n` minor is `det(H - t•1)`), so under it `< t` and `≤ t`
-    agree and the stated equality is the true Sylvester/Jacobi count.
-    Positive-control `example`s below kernel-check the countermodel. -/
-private axiom countEigsBelow_eq_spectrum_count
-    {n : ℕ} [Fintype (Fin n)] [DecidableEq (Fin n)]
-    (H : RatHermitian n) (t : ℚ)
-    (hminors : ∀ k : Fin (n + 1), k.val ≠ 0 →
-      leadingMinorSeq (H.entries - t • 1) k ≠ 0) :
-    countEigsBelow H.entries t =
-      (Finset.univ.filter
-        (fun i : Fin n => H.isHermitian.eigenvalues i ≤ (t : ℝ))).card
+road-2026-09-19-001, unit I7. -/
 
 /-- Helper for the positive control below: at `H = diag(0, 1)`, `t = 0`
     the leading-minor sequence of `H - 0•1 = diag(0, 1)` is exactly

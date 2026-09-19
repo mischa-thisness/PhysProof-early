@@ -572,11 +572,22 @@ axiom that module does not transitively import, and a vacuous pass looks
 identical to a real one.
 
 This is not hypothetical either: the s906 negated control ran the command on
-`countEigsBelow_eq_spectrum_count` — an axiom that IS declared — from a file
-importing only `MathLibDebt`, and it passed. Re-run with
-`FiniteDimSpectral` imported, it failed correctly, resolving the mangled
-`_private.…` name. Both runs are recorded in
-`META/sturm-interlace-s906/probe_retired_negcontrol*.lean`.
+`countEigsBelow_eq_spectrum_count` — at that moment a declared axiom — from a
+file importing only `MathLibDebt`, and it passed. Re-run with
+`FiniteDimSpectral` imported, it failed correctly, resolving even the mangled
+`_private.…` name.
+
+**And then that control decayed, in the same session, which is worth more than
+the original demonstration.** Unit I7 of road-2026-09-19-001 proved that axiom
+and deleted it a few hours later, so
+`META/sturm-interlace-s906/probe_retired_negcontrol2.lean` now compiles CLEAN —
+it passes vacuously, for exactly the reason this note warns about, because its
+subject no longer exists. It is deliberately left in place as the record of a
+control that stopped controlling when the tree moved under it.
+`probe_retired_negcontrol3.lean` is the live replacement, pinned to
+`hermitian_eigenvalues₀_continuous`, which is still declared; if THAT file ever
+compiles clean, either its subject was retired — re-point it at another live
+axiom — or the gate has gone blind.
 
 So: **put these assertions in `PhysProof.lean`**, the root module that imports
 the whole library. That is the only position from which absence means absence
