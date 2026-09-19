@@ -78,6 +78,7 @@ import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.SpinNetwork
 import PhysProof.Foundations.Pregeometry.ReggeCalculus
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 /-!
 # Spinfoam Models: Path Integral for Loop Quantum Gravity
@@ -183,6 +184,42 @@ def TwoComplex.numEdges (K : TwoComplex) : ℕ := Fintype.card K.Edges
 
 /-- The number of faces in a 2-complex. -/
 def TwoComplex.numFaces (K : TwoComplex) : ℕ := Fintype.card K.Faces
+
+/-- **Inhabitation guard (session 905).** The smallest 2-complex with every
+    cell type occupied: one vertex, one edge (a loop from that vertex to
+    itself), one face whose boundary cycle is that single loop — the cell
+    structure of a closed disc. Every field is provable because `TwoComplex`
+    imposes no coherence axiom on its maps (`faceBoundary` is an arbitrary
+    list, not required to be a closed cycle), so this witness demonstrates
+    exactly one thing: the structure has no unsatisfiable field, at every
+    universe level (`PUnit`, not `Unit`). It is **degenerate** — all three
+    maps are constant — and carries none of the spinfoam content: no
+    4-simplex / tetrahedron / triangle interpretation of its cells, no
+    gluing data, no orientation, no spin labels. No anonymous `⟨…⟩` or
+    `.mk` witness existed anywhere in the tree to lift; this is the first
+    producer. Named `def` + theorem rather than an `example`, so the witness
+    census (`scripts/detect-unwitnessed-structure.py`) sees a producer. -/
+def trivialTwoComplex : TwoComplex where
+  Vertices := PUnit
+  Edges := PUnit
+  Faces := PUnit
+  edgeSource := fun _ => PUnit.unit
+  edgeTarget := fun _ => PUnit.unit
+  faceBoundary := fun _ => [PUnit.unit]
+
+theorem twoComplex_nonempty : Nonempty TwoComplex := ⟨trivialTwoComplex⟩
+
+assert_no_sorry twoComplex_nonempty
+assert_pure_kernel twoComplex_nonempty
+
+/-- The guard witness is the non-empty degenerate complex, not the empty one:
+    one cell of each dimension. -/
+theorem trivialTwoComplex_card :
+    trivialTwoComplex.numVertices = 1 ∧ trivialTwoComplex.numEdges = 1 ∧
+      trivialTwoComplex.numFaces = 1 :=
+  ⟨Fintype.card_punit, Fintype.card_punit, Fintype.card_punit⟩
+
+assert_no_sorry trivialTwoComplex_card
 
 -- ============================================================
 -- SPINFOAM

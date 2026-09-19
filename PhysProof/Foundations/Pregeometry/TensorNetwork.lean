@@ -77,6 +77,7 @@ import Mathlib.Combinatorics.SimpleGraph.Finite
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 /-!
 # Tensor Networks and Holographic Geometry
 
@@ -135,6 +136,28 @@ noncomputable def TensorNetwork.totalBondDim {V : Type*} [Fintype V] [DecidableE
     (tn : TensorNetwork V) : ℕ :=
   haveI : DecidableRel tn.graph.Adj := Classical.decRel _
   tn.graph.edgeFinset.prod (Sym2.lift ⟨tn.bondDim, tn.bondDim_symm⟩)
+
+/-- **Inhabitation guard (session 905).** The edgeless tensor network on `V`:
+    graph `⊥` (no edges) and bond dimension `0` on every pair. Both
+    coherence fields close by `rfl`. This witness is **degenerate** — it
+    carries no tensor, no contraction, no entanglement, and its
+    `totalBondDim` is the empty product `1`; it establishes only that the
+    field set `bondDim_symm ∧ bondDim_zero` is jointly satisfiable for
+    every finite `V`, so the three theorems quantifying over
+    `TensorNetwork V` are not vacuous. Named `def` rather than `example`
+    so the witness census sees a producer. -/
+def trivialTensorNetwork (V : Type*) [Fintype V] [DecidableEq V] : TensorNetwork V where
+  graph := ⊥
+  bondDim := fun _ _ => 0
+  bondDim_symm := fun _ _ => rfl
+  bondDim_zero := fun _ _ _ => rfl
+
+theorem tensorNetwork_nonempty (V : Type*) [Fintype V] [DecidableEq V] :
+    Nonempty (TensorNetwork V) :=
+  ⟨trivialTensorNetwork V⟩
+
+assert_no_sorry tensorNetwork_nonempty
+assert_pure_kernel tensorNetwork_nonempty
 
 -- ============================================================
 -- MERA (MULTISCALE ENTANGLEMENT RENORMALIZATION ANSATZ)
@@ -219,6 +242,31 @@ the boundary region A from its complement. -/
 noncomputable def HaPPYCode.holographicEntropy (code : HaPPYCode)
     (_minimalCutSize : ℕ) : ℝ :=
   _minimalCutSize * Real.log code.bondDim
+
+/-- **Inhabitation guard (session 905).** The empty HaPPY code: no bulk
+    vertex, no boundary vertex, bond dimension `2` (the least value the
+    `bondDim_ge` field allows). This witness is **degenerate** — the
+    structure records only three naturals and a perfection certificate, so
+    no tensor, tiling, or code subspace is carried, and `numBulk = numBoundary
+    = 0` is not any tiling at all. The `isPerfect` field is discharged
+    explicitly by the named axiom `IsPerfectHaPPY.placeholder`; because
+    `IsPerfectHaPPY` is `opaque`, **every** inhabitant of `HaPPYCode` must
+    carry that axiom, so this witness is honest about the structure's
+    standing: inhabited in the current theory, and inhabited *only* modulo
+    that axiom (retiring it without a genuine proof would leave the type
+    empty). Named `def` rather than `example` so the witness census sees a
+    producer. -/
+def trivialHaPPYCode : HaPPYCode where
+  numBulk := 0
+  numBoundary := 0
+  bondDim := 2
+  bondDim_ge := le_refl 2
+  isPerfect := IsPerfectHaPPY.placeholder 0 0 2
+
+theorem haPPYCode_nonempty : Nonempty HaPPYCode :=
+  ⟨trivialHaPPYCode⟩
+
+assert_no_sorry haPPYCode_nonempty
 
 -- ============================================================
 -- KEY THEOREMS

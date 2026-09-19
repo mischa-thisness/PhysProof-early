@@ -65,6 +65,7 @@ import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.CausalSet
 import Mathlib.Data.Finset.Basic
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 /-!
 # Classical Sequential Growth Dynamics for Causal Sets
@@ -143,6 +144,50 @@ noncomputable def LabeledCauset.pastOfLast (C : LabeledCauset) (hpos : 0 < C.siz
     Finset (Fin C.size) :=
   Finset.univ.filter fun i =>
     i.val < C.size - 1 ∧ C.order i ⟨C.size - 1, by omega⟩
+
+/-- **Inhabitation guard (session 905).** The `n`-chain: the labeled causet
+    on `Fin n` whose causal order is the natural order `i ≤ j`, so every
+    element lies in the past of every later-born element. This is a genuine
+    partial order, not a degenerate one — for `n ≥ 2` it carries a real
+    non-reflexive causal link `0 ≺ 1`, and it is exactly the growth history
+    in which each new element is born above *all* existing ones. What it does
+    NOT carry: any spacelike-separated pair (the chain is the maximally
+    ordered causet, so it never exercises the antichain side of Bell
+    causality), and no transition probabilities (those live in
+    `TransitionRule`, not here). For `n = 0` it degenerates to the empty
+    causet and for `n = 1` to a single point.
+
+    The anonymous constructor inside `csg_preserves_causet` builds a causet
+    *from* a given one (an endo-map, `C ↦ C + top`), so it is not a ground
+    producer; this family is. A named `def` rather than an `example` so the
+    witness census sees a producer; not named `trivial…` because a chain is
+    not trivial. -/
+def chainLabeledCauset (n : ℕ) : LabeledCauset where
+  size := n
+  order := fun i j => i ≤ j
+  order_refl := fun i => le_refl i
+  order_antisymm := fun _ _ h₁ h₂ => le_antisymm h₁ h₂
+  order_trans := fun _ _ _ h₁ h₂ => le_trans h₁ h₂
+
+/-- `LabeledCauset` is inhabited — by the 2-chain, the smallest chain with a
+    non-reflexive causal relation (`0 ≺ 1`). -/
+theorem labeledCauset_nonempty : Nonempty LabeledCauset :=
+  ⟨chainLabeledCauset 2⟩
+
+assert_no_sorry labeledCauset_nonempty
+assert_pure_kernel labeledCauset_nonempty
+
+/-- The chain order is decidable (it is `Fin.decLe`), so `pastOfLast` can be
+    evaluated on it. -/
+instance (n : ℕ) : DecidableRel (chainLabeledCauset n).order :=
+  fun i j => inferInstanceAs (Decidable (i ≤ j))
+
+-- Smoke tests (CLAUDE.md principle 6): on the 3-chain the past of the last
+-- element is exactly the two earlier elements — `0` is in it, `2` is not.
+example : (0 : Fin 3) ∈ (chainLabeledCauset 3).pastOfLast (by decide) :=
+  Finset.mem_filter.2 ⟨Finset.mem_univ _, by decide⟩
+example : (2 : Fin 3) ∉ (chainLabeledCauset 3).pastOfLast (by decide) :=
+  fun h => absurd (Finset.mem_filter.1 h).2 (by decide)
 
 -- ============================================================
 -- TRANSITION RULES

@@ -115,6 +115,7 @@ import PhysProof.Foundations.ComputableAnalysis.NeuralApproximation
 import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Targets.ItFromBitBridge
 import PhysProof.Physics.Quantum.BekensteinBound
+import PhysProof.Util.AssertPureKernel
 import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
@@ -138,6 +139,31 @@ structure PhysicalPrediction where
   precision : ℚ
   /-- Precision is positive. -/
   precision_pos : 0 < precision
+
+/-- **Inhabitation guard (session 905).** The 2-dimensional zero Hamiltonian
+    at precision 1: `dim = 2`, `hamiltonian = 0` (symmetric by `rfl`),
+    `precision = 1`. This is DEGENERATE — the zero matrix has spectral gap 0,
+    so it carries no nontrivial spectral content and does not exercise
+    `computableSpectralGap` beyond its type; it only shows the structure is
+    inhabited so the three theorems quantifying over `PhysicalPrediction`
+    are not vacuous. This is the anonymous `⟨2, le_refl 2, ⟨fun _ _ => 0,
+    fun _ _ => rfl⟩, 1, one_pos⟩` already used inside
+    `it_from_bit_for_predictions` (session 207), LIFTED into a named def so
+    the witness census (`detect-unwitnessed-structure.py`) sees a producer;
+    the s207 proof is left untouched. Computable: every field is rational
+    or decidable, so no `noncomputable` marker is needed. -/
+def trivialPhysicalPrediction : PhysicalPrediction where
+  dim := 2
+  dim_ge := le_refl 2
+  hamiltonian := ⟨fun _ _ => 0, fun _ _ => rfl⟩
+  precision := 1
+  precision_pos := one_pos
+
+theorem physicalPrediction_nonempty : Nonempty PhysicalPrediction :=
+  ⟨trivialPhysicalPrediction⟩
+
+assert_no_sorry physicalPrediction_nonempty
+assert_pure_kernel physicalPrediction_nonempty
 
 /-! ### The main theorem -/
 

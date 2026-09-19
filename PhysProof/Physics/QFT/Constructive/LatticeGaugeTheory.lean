@@ -225,6 +225,7 @@ import Mathlib.Topology.Algebra.Group.Compact
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 import PhysProof.Linter
 
 namespace PhysProof.Constructive
@@ -256,6 +257,36 @@ structure LatticeLinkVar (d : ℕ) (L : ℕ) where
   site : Fin L → Fin d → ℤ
   direction : Fin d
 
+/-- **Inhabitation guard (session 905).** The link at the origin pointing in
+    direction `0` — a genuine lattice link, not a degenerate one: the structure
+    carries only the combinatorial label (site, direction), so there is no
+    field content here to be zero or constant; the gauge field lives in
+    `GaugeConfig`, not in the link. What the witness does NOT carry: any
+    statement about the link's group element, and any inhabitation at `d = 0`
+    (the hypothesis `0 < d` is necessary — see `latticeLinkVar_isEmpty_zero`).
+    This lifts the anonymous `{ site := …, direction := temporalDir }`
+    constructor that `polyakovLoop` builds under a `temporalDir : Fin d`
+    binder into a named producer the witness census can see; `plaquetteVariable`
+    also builds anonymous links `⟨p.site, p.dir1⟩`, but only from a `Plaquette`. -/
+def trivialLatticeLinkVar (d L : ℕ) (hd : 0 < d) : LatticeLinkVar d L where
+  site := fun _ _ => 0
+  direction := ⟨0, hd⟩
+
+theorem latticeLinkVar_nonempty (d L : ℕ) (hd : 0 < d) :
+    Nonempty (LatticeLinkVar d L) :=
+  ⟨trivialLatticeLinkVar d L hd⟩
+
+assert_no_sorry latticeLinkVar_nonempty
+assert_pure_kernel latticeLinkVar_nonempty
+
+/-- The boundary of the witness: in zero dimensions there are no directions,
+    so there are no links. Every theorem quantifying over `LatticeLinkVar 0 L`
+    is vacuous — the witness above needs `0 < d` and this lemma says why. -/
+theorem latticeLinkVar_isEmpty_zero (L : ℕ) : IsEmpty (LatticeLinkVar 0 L) :=
+  ⟨fun ℓ => ℓ.direction.elim0⟩
+
+assert_no_sorry latticeLinkVar_isEmpty_zero
+
 /-- A lattice gauge configuration: an assignment of group elements to links.
 
 A gauge configuration is a function that assigns to each oriented link
@@ -283,6 +314,39 @@ structure Plaquette (d : ℕ) (L : ℕ) where
   dir1 : Fin d
   dir2 : Fin d
   distinct : dir1 ≠ dir2
+
+/-- **Inhabitation guard (session 905).** The plaquette at the origin in the
+    `0`–`1` plane — a genuine elementary face, not a degenerate one: the only
+    Prop field is `distinct`, and `0 ≠ 1` in `Fin d` is discharged by an honest
+    value comparison, not vacuously. The structure carries only the
+    combinatorial label (base site, two directions); the field strength
+    `U_p` is `plaquetteVariable` of a `GaugeConfig`, which this witness says
+    nothing about. The hypothesis `2 ≤ d` is necessary — a plaquette needs two
+    distinct directions, and `plaquette_isEmpty_of_le_one` records that the
+    structure is empty below that. No anonymous `Plaquette` constructor existed
+    anywhere in the tree before this def; every consumer took `p : Plaquette`
+    or `Finset (Plaquette d L)` as a binder. -/
+def trivialPlaquette (d L : ℕ) (hd : 2 ≤ d) : Plaquette d L where
+  site := fun _ _ => 0
+  dir1 := ⟨0, Nat.lt_of_lt_of_le Nat.zero_lt_two hd⟩
+  dir2 := ⟨1, hd⟩
+  distinct := fun h => Nat.zero_ne_one (congrArg Fin.val h)
+
+theorem plaquette_nonempty (d L : ℕ) (hd : 2 ≤ d) : Nonempty (Plaquette d L) :=
+  ⟨trivialPlaquette d L hd⟩
+
+assert_no_sorry plaquette_nonempty
+assert_pure_kernel plaquette_nonempty
+
+/-- The boundary of the witness: with at most one direction, `Fin d` is a
+    subsingleton and `distinct` cannot be satisfied, so there are no
+    plaquettes. Every theorem quantifying over `Plaquette d L` with `d ≤ 1`
+    is vacuous — in particular every `Finset (Plaquette d L)` there is empty
+    and the Wilson action is identically zero. -/
+theorem plaquette_isEmpty_of_le_one (d L : ℕ) (hd : d ≤ 1) : IsEmpty (Plaquette d L) :=
+  ⟨fun p => p.distinct (Fin.ext (by have := p.dir1.isLt; have := p.dir2.isLt; omega))⟩
+
+assert_no_sorry plaquette_isEmpty_of_le_one
 
 /-- The plaquette variable: the ordered product of link variables around
 a plaquette.

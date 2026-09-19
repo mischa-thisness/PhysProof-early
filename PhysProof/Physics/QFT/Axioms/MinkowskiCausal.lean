@@ -230,6 +230,51 @@ structure IsLorentzMap (L : (Fin 4 → ℝ) → (Fin 4 → ℝ)) : Prop where
   /-- `L` preserves the Lorentz form — the defining property. -/
   map_inner : ∀ x y, lorentzInner (L x) (L y) = lorentzInner x y
 
+/-- **Inhabitation guard (session 905).** The identity is a Lorentz map — the unit of the
+Lorentz group, and the degenerate witness: both fields close by `rfl`, so this carries no
+boost, rotation, or reflection content whatever. It is here so the witness census sees a
+named producer of `IsLorentzMap` (until this session the structure had no witness anywhere
+in the tree, named or anonymous). A `theorem` rather than a `def`, since the structure is
+`Prop`-valued and a proof is the witness. The non-degenerate witnesses are `isLorentzMap_neg`
+and `isLorentzMap_boostX` below. -/
+theorem isLorentzMap_id : IsLorentzMap (id : (Fin 4 → ℝ) → (Fin 4 → ℝ)) where
+  map_sub _ _ := rfl
+  map_inner _ _ := rfl
+
+/-- **Total inversion is a Lorentz map.** Lifted (session 905) from the first clause of
+`timeReversal_preserves_form_but_reverses_order` below, which already proved `map_inner` for
+negation without packaging it as an `IsLorentzMap`. This is the first non-identity witness,
+and it is exactly the one that shows `IsLorentzMap` alone does not entail `IsOrthochronous`:
+`x ↦ -x` preserves the form and reverses every causal relation. Still a discrete element of
+the Lorentz group — no continuous (boost) content; see `isLorentzMap_boostX` for that. -/
+theorem isLorentzMap_neg : IsLorentzMap (fun x : Fin 4 → ℝ => -x) where
+  map_sub x y := by
+    funext i; simp only [Pi.neg_apply, Pi.sub_apply]; ring
+  map_inner x y := by
+    simp only [lorentzInner_apply, Pi.neg_apply]; ring
+
+/-- **A pure boost along the `x¹` axis with rapidity `η`**, written in the `(-,+,+,+)`
+coordinates of `lorentzInner`: `(t, x) ↦ (cosh η · t + sinh η · x, sinh η · t + cosh η · x)`,
+transverse coordinates untouched. Session 905, as the non-degenerate `IsLorentzMap` witness. -/
+noncomputable def boostX (η : ℝ) (x : Fin 4 → ℝ) : Fin 4 → ℝ :=
+  ![Real.cosh η * x 0 + Real.sinh η * x 1, Real.sinh η * x 0 + Real.cosh η * x 1, x 2, x 3]
+
+/-- **Every `x¹`-boost is a Lorentz map** — the witness with physical content: a
+one-parameter family of continuous, non-identity elements of the Lorentz group, so the
+consumers `minkowskiPrecedes_lorentz_invariant` and `IsLorentzMap.isCausalSymmetry` are
+quantifying over the frame changes they were written about. `map_sub` is linearity of the
+matrix; `map_inner` is `cosh² η − sinh² η = 1`, applied through the `linear_combination`
+coefficient `x¹y¹ − x⁰y⁰` — the boost rotates the `(t, x¹)` plane hyperbolically and the
+form's `(−, +)` block is exactly what that rotation preserves. -/
+theorem isLorentzMap_boostX (η : ℝ) : IsLorentzMap (boostX η) where
+  map_sub x y := by
+    funext i
+    fin_cases i <;> simp [boostX] <;> ring
+  map_inner x y := by
+    simp only [lorentzInner_apply, boostX, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.head_cons, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.tail_cons]
+    linear_combination (x 1 * y 1 - x 0 * y 0) * Real.cosh_sq_sub_sinh_sq η
+
 /-- **Orthochronous**: `L` preserves the future direction on causal vectors.
 
 This is the clause that rules out time reversal. Preserving the Lorentz form alone is not
@@ -237,6 +282,32 @@ enough — `x ↦ -x` preserves it and reverses every causal relation — so cov
 *order* needs strictly more than invariance of the form. -/
 def IsOrthochronous (L : (Fin 4 → ℝ) → (Fin 4 → ℝ)) : Prop :=
   ∀ u, FuturePointingCausal u → 0 ≤ (L u) 0
+
+/-- The identity is orthochronous — with `isLorentzMap_id`, the pair of hypotheses
+`(hL, hO)` that `minkowskiPrecedes_lorentz_invariant` takes is jointly instantiable, so that
+theorem is not vacuous. Degenerate in the same sense as `isLorentzMap_id`. -/
+theorem isOrthochronous_id : IsOrthochronous (id : (Fin 4 → ℝ) → (Fin 4 → ℝ)) :=
+  fun _ hu => hu.1
+
+/-- **Every `x¹`-boost is orthochronous** — the non-degenerate joint instantiation of
+`(hL, hO)`. A future-pointing causal `u` has `|u¹| ≤ u⁰`, and `cosh η ≥ |sinh η|`, so
+`cosh η · u⁰ + sinh η · u¹ ≥ 0`. The proof squares rather than takes absolute values, in the
+spirit of `lorentzInner_nonpos_of_futureCausal`: if the image time component were negative,
+its square would be bounded by `sinh² η · (u¹)² ≤ sinh² η · (u⁰)²`, forcing
+`(cosh² η − sinh² η) · (u⁰)² < 0`, which `cosh² − sinh² = 1` forbids. -/
+theorem isOrthochronous_boostX (η : ℝ) : IsOrthochronous (boostX η) := by
+  intro u hu
+  obtain ⟨hu0, huc⟩ := hu
+  rw [lorentzInner_apply] at huc
+  simp only [boostX, Matrix.cons_val_zero]
+  have hcs := Real.cosh_sq_sub_sinh_sq η
+  have hc := Real.cosh_pos η
+  by_contra hneg
+  push_neg at hneg
+  nlinarith [sq_nonneg (u 1), sq_nonneg (u 2), sq_nonneg (u 3), sq_nonneg (Real.sinh η),
+    mul_pos hc hc, sq_nonneg (Real.cosh η * u 0 + Real.sinh η * u 1),
+    sq_nonneg (Real.sinh η * u 0 + Real.cosh η * u 1),
+    mul_nonneg hc.le hu0, sq_nonneg (Real.cosh η * u 1 + Real.sinh η * u 0)]
 
 /-- **The causal order is Lorentz covariant.** An orthochronous Lorentz map carries causal
 pairs to causal pairs — observers related by a boost agree about what can influence what,
@@ -305,6 +376,19 @@ assert_pure_kernel spacelikeSeparated_spatial_displacement
 assert_pure_kernel minkowskiPrecedes_lorentz_invariant
 assert_pure_kernel minkowskiPrecedes_translation_invariant
 assert_pure_kernel timeReversal_preserves_form_but_reverses_order
+-- s905: inhabitation guards for IsLorentzMap (witness census) — the identity, total
+-- inversion, and the x¹-boost family, plus the orthochronous companions that make the
+-- (hL, hO) hypothesis pair of the covariance theorem jointly instantiable.
+assert_no_sorry isLorentzMap_id
+assert_pure_kernel isLorentzMap_id
+assert_no_sorry isLorentzMap_neg
+assert_pure_kernel isLorentzMap_neg
+assert_no_sorry isLorentzMap_boostX
+assert_pure_kernel isLorentzMap_boostX
+assert_no_sorry isOrthochronous_id
+assert_pure_kernel isOrthochronous_id
+assert_no_sorry isOrthochronous_boostX
+assert_pure_kernel isOrthochronous_boostX
 -- ============================================================
 
 end PhysProof
