@@ -302,7 +302,46 @@ has largely landed in the last 2-3 releases.
    months given the current trajectory.
 
 ### Gap 5 — Sylvester's law of inertia (computable eigenvalues)
-**Affected open sorrys:** 4
+
+> **STATUS 2026-09-19 (s906): largely BUILT IN-HOUSE. Option 2 was taken and
+> its estimate was right.** All four "affected open sorrys" below are `done`
+> (s905) — the list is kept for the record, not as a live queue. What this gap
+> actually named is now three quarters constructed:
+>
+> * **The inertia characterisation** — `IsNegSubspace`, and the theorem that
+>   the number of eigenvalues below `t` IS the largest dimension of a subspace
+>   on which the Rayleigh quotient stays below `t`
+>   (`finrank_le_countLt_of_isNegSubspace` + `exists_isNegSubspace_finrank_eq_countLt`).
+>   That is `Matrix.inertia` in the form the count needs, without a
+>   congruence-invariant signature.
+> * **Weak Cauchy interlacing in count form** (`countLt_interlace`) — the
+>   leading-principal-submatrix step, for GENERAL Hermitian matrices with no
+>   nondegeneracy hypothesis. Neither Mathlib nor this project had it.
+>
+> Both in `PhysProof/Analysis/Hermitian/CauchyInterlacing.lean`, 767 lines, 40
+> declarations, every one pure kernel. Option 2 below priced a direct in-tree
+> proof at "~500-800 lines, maybe a full session" — that was accurate.
+>
+> Two things this changed about the gap as written. First, the s905 brick
+> `sturm_count_of_unreducedTridiagonal` had already closed the four sorrys for
+> UNREDUCED TRIDIAGONAL input by a polynomial route; the remaining work is the
+> general-Hermitian case, which that route cannot reach because its interlacing
+> is strict and comes from the three-term recurrence. Second, a tempting
+> strengthening is FALSE and is now kernel-refuted: the unguarded,
+> every-threshold, strict-`<` form (`IsSturmCount`) fails on
+> `(0) ⊕ [[0,1],[1,0]]` at `t = 0`, where three consecutive leading minors
+> vanish and the sign-change count cannot see the eigenvalue `-1`
+> (`META/sturm-interlace-s906/probe_sturm_general_false.lean`). The guarded
+> statement — all leading minors of `A - t·1` nonzero — is the true Jacobi
+> theorem and stays the target.
+>
+> What remains: the telescoping assembly (road-2026-09-19-001, unit I7) that
+> turns the step into `signChanges = #{eigenvalues ≤ t}` and retires the
+> private axiom `countEigsBelow_eq_spectrum_count`. Option 1 below — "state
+> Sylvester's law as a principled axiom" — is what the tree did historically,
+> and is what that unit exists to undo.
+
+**Affected open sorrys (all `done` as of s905 — historical):** 4
 - `bisectLimit_is_eigenvalue` (`FiniteDimSpectral.lean:533`, hard)
 - `bisectNth_converges_to_ith` (`FiniteDimSpectral.lean:549`, hard)
 - `RatHermitian.computableEigenvalues_agree` (`FiniteDimSpectral.lean:589`,

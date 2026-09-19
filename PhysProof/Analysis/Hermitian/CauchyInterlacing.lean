@@ -558,6 +558,94 @@ theorem countLt_interlace_le_one (t : ℝ) :
           i < t)).card :=
   countLt_interlace_le _ t
 
+
+/-! ## (5c) The decisive non-vacuity test: a concrete matrix, both counts computed
+
+The abstract sharpness theorems above exhibit the two gap regimes but never name a
+number. This does. Take `M = 1` of size `2 x 2`. Every eigenvalue of the identity equals
+`1` — established through `spectrum.one_eq` and `spectrum_real_eq_range_eigenvalues`, an
+INDEPENDENT route that touches none of the machinery in this file, which is what makes
+the test decisive rather than circular. Its leading principal `1 x 1` block is again the
+identity. At `t = 2` the two counts are therefore `2` and `1`.
+
+Feeding that into `countLt_interlace` and rewriting both sides by their independently
+computed values yields exactly `1 ≤ 2 ∧ 2 ≤ 1 + 1`. Three things follow, and the third is
+the one worth having: the counts are genuinely DIFFERENT numbers, so the theorem is not
+secretly comparing a matrix with itself; the right inequality is attained with EQUALITY,
+so the `+ 1` cannot be reduced; and `Matrix.IsHermitian.eigenvalues` is pinned to a real
+value by a route outside this file, so it is the genuine spectral function here and not
+an opaque stub that could make the whole development vacuous.
+
+Written by the s906 adversarial verification agent, which was asked to assume the theorem
+was wrong and to find the defect. It found none in the mathematics; this block is what it
+built while looking. -/
+
+/-- Any Hermitian matrix equal to `1` has all eigenvalues equal to `1`. -/
+theorem eigenvalues_of_eq_one {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
+    {A : Matrix n n ℂ} (hA : A.IsHermitian) (h : A = 1) (i : n) : hA.eigenvalues i = 1 := by
+  subst h
+  have hs := hA.spectrum_real_eq_range_eigenvalues
+  rw [spectrum.one_eq] at hs
+  have hmem : hA.eigenvalues i ∈ Set.range hA.eigenvalues := ⟨i, rfl⟩
+  rw [← hs] at hmem
+  simpa using hmem
+
+/-- The leading principal `k × k` submatrix of the `(k+1) × (k+1)` identity is the identity. -/
+theorem submatrix_one_castSucc (k : ℕ) :
+    (1 : Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ).submatrix Fin.castSucc Fin.castSucc
+      = (1 : Matrix (Fin k) (Fin k) ℂ) :=
+  Matrix.submatrix_one Fin.castSucc (Fin.castSucc_injective k)
+
+/-- The parent count: the `2 × 2` identity has `2` eigenvalues below `2`. -/
+theorem parent_count_two :
+    ((Finset.univ : Finset (Fin (1 + 1))).filter
+      (fun i => (Matrix.isHermitian_one (α := ℂ) (n := Fin (1 + 1))).eigenvalues i < (2 : ℝ))).card
+      = 2 := by
+  rw [Finset.filter_true_of_mem (fun i _ => by
+    rw [eigenvalues_of_eq_one _ rfl i]; norm_num)]
+  simp
+
+/-- The submatrix count: the `1 × 1` leading block has `1` eigenvalue below `2`. -/
+theorem sub_count_one :
+    ((Finset.univ : Finset (Fin 1)).filter
+      (fun i => ((Matrix.isHermitian_one (α := ℂ) (n := Fin (1 + 1))).submatrix
+        Fin.castSucc).eigenvalues i < (2 : ℝ))).card = 1 := by
+  rw [Finset.filter_true_of_mem (fun i _ => by
+    rw [eigenvalues_of_eq_one _ (submatrix_one_castSucc 1) i]; norm_num)]
+  simp
+
+/-- **The decisive instantiation.**  Feeding the concrete `2 × 2` identity and `t = 2` into
+`countLt_interlace`, and rewriting BOTH counts by their independently computed values,
+yields exactly `1 ≤ 2 ∧ 2 ≤ 1 + 1`.
+
+Two things follow.  First, the two counts are different numbers (`1` and `2`), so the theorem
+is not comparing a matrix with itself.  Second, the right-hand inequality is attained with
+EQUALITY here, so the `+ 1` cannot be reduced: the statement is sharp, not padded. -/
+theorem decisive_instantiation : (1 : ℕ) ≤ 2 ∧ (2 : ℕ) ≤ 1 + 1 := by
+  have h := countLt_interlace
+    (M := (1 : Matrix (Fin (1 + 1)) (Fin (1 + 1)) ℂ)) Matrix.isHermitian_one 2
+  rwa [parent_count_two, sub_count_one] at h
+
+/-- The other sharpness regime, same concrete matrix: at `t = 0` both counts are `0`, so the
+left inequality is attained with equality and the gap is `0`.  Both regimes occur, so neither
+inequality is a tautology of the shape of the statement. -/
+theorem decisive_instantiation_gap_zero : (0 : ℕ) ≤ 0 ∧ (0 : ℕ) ≤ 0 + 1 := by
+  have h := countLt_interlace
+    (M := (1 : Matrix (Fin (1 + 1)) (Fin (1 + 1)) ℂ)) Matrix.isHermitian_one 0
+  have hp : ((Finset.univ : Finset (Fin (1 + 1))).filter
+      (fun i => (Matrix.isHermitian_one (α := ℂ) (n := Fin (1 + 1))).eigenvalues i < (0 : ℝ))).card
+      = 0 := by
+    rw [Finset.filter_false_of_mem (fun i _ => by
+      rw [eigenvalues_of_eq_one _ rfl i]; norm_num)]
+    simp
+  have hs : ((Finset.univ : Finset (Fin 1)).filter
+      (fun i => ((Matrix.isHermitian_one (α := ℂ) (n := Fin (1 + 1))).submatrix
+        Fin.castSucc).eigenvalues i < (0 : ℝ))).card = 0 := by
+    rw [Finset.filter_false_of_mem (fun i _ => by
+      rw [eigenvalues_of_eq_one _ (submatrix_one_castSucc 1) i]; norm_num)]
+    simp
+  rwa [hp, hs] at h
+
 /-! ## (6) Threshold counting: the gap lemma and the zero law
 
 Pure combinatorics over finite families of reals — no matrix appears. These are the
@@ -764,4 +852,10 @@ assert_no_sorry PhysProof.Hermitian.countLt_interlace_gap_one_attained
 assert_no_sorry PhysProof.Hermitian.countLt_interlace_gap_zero_attained
 assert_pure_kernel PhysProof.Hermitian.countLt_interlace_gap_one_attained
 assert_pure_kernel PhysProof.Hermitian.countLt_interlace_gap_zero_attained
+
+-- The decisive instantiation: concrete numbers, via an independent spectral route.
+assert_no_sorry PhysProof.Hermitian.decisive_instantiation
+assert_no_sorry PhysProof.Hermitian.decisive_instantiation_gap_zero
+assert_pure_kernel PhysProof.Hermitian.decisive_instantiation
+assert_pure_kernel PhysProof.Hermitian.decisive_instantiation_gap_zero
 -- ============================================================
