@@ -1098,8 +1098,12 @@ def mathlibDebtItems : List String :=
       -- deleted. What made it reachable for GENERAL Hermitian matrices was
       -- weak Cauchy interlacing in count form, built in-house at
       -- Analysis/Hermitian/CauchyInterlacing.lean -- a theorem Mathlib does
-      -- not have either. The estimate was accurate; the module is ~860 lines
-      -- with its interlacing dependency, ~500 without.
+      -- not have either. The estimate was accurate at the scale it measured:
+      -- SturmCount.lean is 572 lines on its own, against the ~400-600 this entry
+      -- predicted. The interlacing dependency it rests on is a further 861
+      -- lines (CauchyInterlacing.lean), which this entry never priced because
+      -- nobody had noticed the general case needed a theorem Mathlib does not
+      -- have; 1433 lines all told.
       --
       -- REMOVED 2026-09-08: "bisectLimit_is_eigenvalue_axiom" and
       -- "bisectNth_converges_to_ith_axiom". They were never build-queue debt:
