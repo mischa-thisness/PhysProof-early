@@ -27,7 +27,7 @@ the private axiom `countEigsBelow_eq_spectrum_count` is now proved with exactly
 its own hypotheses and its declaration deleted, taking the library from 150
 axioms to 149. Five instrument failures found and fixed, four of them by
 running a control in its failing direction. The open-proposal queue went 9 → 5.
-Twelve commits, all pushed to both remotes; full library build green at 8753 jobs.
+26 commits, all pushed to both remotes; full library build green at 8754 jobs.
 
 ## What we proved
 
@@ -293,6 +293,132 @@ for one recorded run" was already impossible when it arrived — the working tre
 had deleted the axiom an hour earlier, which the fleet's own verifier caught and
 reported as a refuted claim. The patch was still right; its stated sequencing was
 not.
+
+## Proof patterns discovered
+
+**Definitional-equality bridges do the work that rewriting cannot.** Three
+separate times today a step that looked like it needed `convert`, `congr` or
+cast-juggling closed by `rfl` instead, because the two sides were definitionally
+equal and only syntactically different.
+
+- `stepApproxLimit_not_indicatorCalculus` needed a `show` before its `rw`:
+  `atomWitness` IS the indicator definitionally, and `rw` is syntactic
+  (PROOF-PATTERNS H2).
+- The whole ℚ/ℝ/ℂ alignment that the interlacing assembly was briefed as "the
+  main engineering risk" evaporated. `((leadR A (k+1) hk).map ↑).submatrix
+  castSucc castSucc` and `(leadR A k _).map ↑` are defeq (both are
+  `Matrix.of fun i j => …`), and `IsHermitian` is a `Prop`, so **definitional
+  proof irrelevance** makes the two Hermitian proof terms defeq once the
+  matrices are. The transport closed by bare `rfl`.
+- Same mechanism made `blockCount_n` — "the n-th leading block IS the matrix" —
+  a `rfl`: `Fin.castLE le_rfl` is defeq to the identity.
+
+The generalisable move: **when a lemma must cross between two indexings, choose
+the definition so the crossing is `rfl`.** The agent that picked `blockHerm`'s
+exact form got a three-line transport; a different but equally correct spelling
+would have cost a page of `Matrix.submatrix_map` rewriting.
+
+**Proof irrelevance also absorbs hypothesis mismatch.** `offDiagOp_mul` rewrites
+through `pvmBorelOp_eq_offDiagOp` even though the goal carries a bundled
+`∃ C, ∀ t, ‖f t‖ ≤ C` and the lemma produces `⟨C, hC⟩` — `rw`'s unifier accepts
+them because both are proofs of the same `Prop`.
+
+**Parity is the whole of Sturm's theorem.** Once weak interlacing is in hand, the
+per-level step is: two naturals differing by 0 or 1 have equal parity iff they
+are equal. `rw [Nat.even_iff, Nat.even_iff]; omega` closes it — `omega` handles
+an `↔` of two `% 2` facts directly, with no `Nat.even_add_one` case-bash.
+
+## Difficulty calibration
+
+| target | estimate | actual | who estimated |
+|---|---|---|---|
+| Cauchy interlacing (S3+S6+S8+S9) | 355 LOC | 861 LOC in the landed module | s905 design panel |
+| `countEigsBelow_eq_spectrum_count` in-house | 400–600 LOC | 572 LOC (SturmCount alone) | the build-queue registry |
+| road-001 U3a-iii multiplicativity | ~200 lines | **6 lines** | s905m merge |
+| road-001 U3a-ii continuous bridge | ~120 lines | **2 lines** | s905m merge |
+| road-001 U3a-iv BorelPVM port | ~300 lines | still open, now half-priced | s905m merge |
+
+Two lessons. The **mathematics** estimates were good: the registry's 400–600 for
+Jacobi landed at 572, and the panel's per-sublemma figures were the right order.
+The **integration** estimates were wrong by a factor of thirty, in the same
+direction both times, and for one reason: they priced re-proving a result on one
+construction when the two constructions were the same object. An estimate that
+assumes two things are different when they are not is not off by a percentage.
+
+Also recalibrated: the registry's 400–600 never priced the interlacing theorem
+beneath it, because nobody had noticed the general case needed a theorem Mathlib
+does not have. 1433 lines all told. The estimate was accurate about the work it
+could see.
+
+## Literature
+
+- **Parlett, B. N., *The Symmetric Eigenvalue Problem*, SIAM Classics in Applied
+  Mathematics 20 (1998), Ch. 3.** The source of the statement retired today:
+  sign changes in the leading-minor sequence of `A − t·1` count eigenvalues below
+  `t`, *provided no leading minor vanishes*. The hypothesis is Parlett's, not a
+  convenience — the 2026-08-06 audit rediscovered it the hard way by refuting the
+  unguarded form at `diag(0,1)`.
+- **Horn, R. A. & Johnson, C. R., *Matrix Analysis*, Thm 4.5.7** — cited by
+  `docs/MATHLIB-BLOCKERS-REPORT.md` Gap 5 as the reference for Sylvester's law of
+  inertia, which is the characterisation proved in-house today as Lemmas A and B
+  (`finrank_le_countLt_of_isNegSubspace` / `exists_isNegSubspace_finrank_eq_countLt`).
+- **Cauchy interlacing** — the classical statement compares SORTED eigenvalues:
+  `λ_i(M) ≤ λ_i(A_k) ≤ λ_{i+1}(M)`. Today's `countLt_interlace` is the count form
+  of the same theorem, chosen because Mathlib's `IsHermitian.eigenvalues` carries
+  no order and general Hermitian matrices repeat eigenvalues. Verified this
+  session: the string `interlac` does not occur anywhere in Mathlib's source, and
+  there is no `Matrix.inertia`.
+- **Reed & Simon, *Methods of Modern Mathematical Physics I*, Thm VII.2** — the
+  `*`-homomorphism law of the bounded Borel calculus, which `offDiagOp_mul`
+  inherits through the identification rather than re-proving.
+
+## Formalization insights
+
+**A gate's blind spot is its import closure.** `assert_axiom_retired` folds over
+`env.constants`, which holds only what the asserting file transitively imports.
+In a leaf module it passes vacuously, and a vacuous pass is byte-identical to a
+real one. Measured: the root sees 24 377 project declarations; `PVMIntegration`
+sees 631. The s852 "gates that cannot fail" audit looked for assertions whose
+SUBJECT cannot exist; this is a second mode where the subject exists and the
+observer is in the wrong room, and nothing had swept for it.
+
+**An axiom's instance binders are part of its statement.** The retired axiom
+carried `[Fintype (Fin n)] [DecidableEq (Fin n)]`, which shadow the canonical
+instances — and `Matrix.one` takes a `DecidableEq` argument, so `t • (1 : Matrix
+…)` under a shadowing binder is a syntactically different term. A replacement
+without them narrows generality while every count and gate still reads clean.
+`Subsingleton.elim` discharges it at no cost; both forms are gated.
+
+**A control can decay into its own failure mode.** The negated control for
+`assert_axiom_retired` used an axiom that this same session then proved and
+deleted, so the probe now passes — vacuously, for exactly the reason the gate's
+docstring warns about. It is kept in place as the record, with a live replacement
+beside it.
+
+**Mutation red is not one thing.** A mutant that fails to ELABORATE shows the
+proof script is load-bearing; a mutant that elaborates and then fails to prove
+shows the STATEMENT is false. Only the second is a mathematical negative control.
+Of six mutation tests on the interlacing build, two were the first kind.
+
+## Session audit
+
+- **Commits:** 26, all pushed to both remotes (forgejo + sourcehut), all signed
+  and hook-checked; no `--no-verify`.
+- **Full builds:** 4, all green — 8751 jobs (pre-U6), 8753 (×2), 8754 (with the
+  axiom deleted). 0 errors throughout.
+- **Measured twice or more, never carried:** `make warrant-empty` (0 carriers,
+  over censuses of 20 152 and 20 206 declarations); the axiom count (149, by
+  `axiom-stratification.py`, by the conclusion-defeq scanner, and by the
+  close-out's axiom-debt pass).
+- **Corrected mid-session, after writing them wrong:** three carried tallies (the
+  module's line count, the journal's commit count, the registry's LOC note), the
+  road's consumer claim, and this journal's own instrument-failure count. Each
+  was correct when written and stale by the time it was read.
+- **Not obtained:** a clean `make integrity` verdict — see "What was NOT verified
+  this session".
+- **Agents:** 9 across two workflows plus a recon fleet, 0 errors, 0 empty
+  results. Every Lean claim they returned was recompiled and `#print axioms`-ed
+  from this seat before being believed.
 
 ## In plain language
 
