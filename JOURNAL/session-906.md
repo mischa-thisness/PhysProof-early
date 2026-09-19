@@ -21,7 +21,7 @@ regenerated after the deletion. `.refuted-axioms.json` `axioms[]` is now
 a programme opened in s800. Two further road-001 units landed by a route nobody
 had noticed, leaving that road with one open unit out of fifteen. A new road
 opened and six of its seven units landed the same day, among them **weak Cauchy
-interlacing in count form** — 767 lines, pure kernel, a theorem neither Mathlib
+interlacing in count form** — 861 lines, pure kernel, a theorem neither Mathlib
 nor this project had. Five instrument failures found and fixed, four of them by
 running a control in its failing direction. The open-proposal queue went 9 → 5.
 Twelve commits, all pushed to both remotes; full library build green at 8753 jobs.
@@ -161,7 +161,7 @@ t-negative subspace — and then one half zero-pads such a subspace up to the
 bigger matrix, and the other cuts one down by the last-coordinate hyperplane,
 which costs at most one dimension.
 
-`PhysProof/Analysis/Hermitian/CauchyInterlacing.lean`, 40 declarations, minimal
+`PhysProof/Analysis/Hermitian/CauchyInterlacing.lean`, 46 declarations, minimal
 Mathlib imports — deliberately not importing `FiniteDimSpectral`, so its
 intended consumer can import *this* rather than the reverse. Built by five
 agents in parallel using `lake env lean` probes, which take no build lock.

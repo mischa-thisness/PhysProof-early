@@ -318,7 +318,7 @@ has largely landed in the last 2-3 releases.
 >   leading-principal-submatrix step, for GENERAL Hermitian matrices with no
 >   nondegeneracy hypothesis. Neither Mathlib nor this project had it.
 >
-> Both in `PhysProof/Analysis/Hermitian/CauchyInterlacing.lean`, 767 lines, 40
+> Both in `PhysProof/Analysis/Hermitian/CauchyInterlacing.lean`, 861 lines, 46
 > declarations, every one pure kernel. Option 2 below priced a direct in-tree
 > proof at "~500-800 lines, maybe a full session" — that was accurate.
 >
