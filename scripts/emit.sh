@@ -159,20 +159,43 @@ queue_event() {
     fi
 }
 
+# Flush ceiling (prop-2026-08-24-002, approved by Mischa 2026-09-18 s905).
+# Until s905 a flush pushed EVERY queued line, each with a 5 s curl timeout,
+# and re-queued every failure — so with the dashboard unreachable a 5037-line
+# backlog was ~7 h of wall-clock inside one emit.sh call, and every lifecycle
+# emit re-entered it (s883: a close-out stalled 44 min in Phase D). Now each
+# invocation is bounded three ways, and what it does not send stays queued
+# for the next one — the backlog drains across calls instead of wedging one:
+#   * FAIL_STREAK consecutive failed pushes stop the flush (dashboard down:
+#     three 5 s timeouts, not five thousand);
+#   * MAX_EVENTS pushes per invocation;
+#   * BUDGET_S seconds of wall-clock per invocation.
+# And one horizon: an event older than STALE_H hours is moved to
+# .emit-queue-archive rather than replayed — a live feed of day-old
+# telemetry has negative information value (s883 peer addendum), and the
+# archive is where queue rotation already keeps old events, so nothing is
+# deleted. All four are env-overridable (EMIT_FLUSH_*) for the self-test.
+FLUSH_FAIL_STREAK="${EMIT_FLUSH_FAIL_STREAK:-3}"
+FLUSH_MAX_EVENTS="${EMIT_FLUSH_MAX_EVENTS:-100}"
+FLUSH_BUDGET_S="${EMIT_FLUSH_BUDGET_S:-20}"
+FLUSH_STALE_H="${EMIT_FLUSH_STALE_H:-24}"
+
 flush_queue() {
     local snapshots=() leftover
 
-    # Reclaim snapshots left behind by crashed flushes. A live flush
-    # deletes its snapshot within seconds of finishing, so one older
-    # than 10 minutes is abandoned — process its events ahead of the
-    # current batch. A PID-private rename keeps a concurrent flush from
-    # double-processing the same reclaim. (Unmatched globs stay literal;
-    # the -f test skips them.)
+    # Reclaim snapshots left behind by crashed or killed flushes. A live
+    # flush deletes its snapshot within seconds of finishing, so one older
+    # than 10 minutes is abandoned — process its events ahead of the current
+    # batch. The reclaim takes a FIXED-FORM PID-private name: until s905 it
+    # appended ".r$$" to whatever name it found, so a snapshot reclaimed and
+    # killed repeatedly grew a chain of suffixes (one s883 orphan carried 29).
+    # (Unmatched globs stay literal; the -f test skips them.)
     for leftover in "$QUEUE_FILE".flushing "$QUEUE_FILE".flushing.*; do
         [ -f "$leftover" ] || continue
         local fl_age=$(( $(date +%s) - $(stat -c %Y "$leftover" 2>/dev/null || echo 0) ))
-        if [ "$fl_age" -ge 600 ] && mv "$leftover" "$leftover.r$$" 2>/dev/null; then
-            snapshots+=("$leftover.r$$")
+        if [ "$fl_age" -ge 600 ]; then
+            local reclaimed="$QUEUE_FILE.flushing.reclaim.$$.${#snapshots[@]}"
+            mv "$leftover" "$reclaimed" 2>/dev/null && snapshots+=("$reclaimed")
         fi
     done
 
@@ -193,21 +216,59 @@ flush_queue() {
 
     [ "${#snapshots[@]}" -gt 0 ] || return 0
 
-    local flushed=0 failed=0 snap line
+    # Timestamps are local naive ISO-8601 ("2026-08-23T08:44:31.955587"),
+    # which order lexicographically, so the horizon is a string compare.
+    local cutoff
+    cutoff=$(date -d "$FLUSH_STALE_H hours ago" '+%Y-%m-%dT%H:%M:%S' 2>/dev/null || echo "")
+    local t0 now
+    t0=$(date +%s)
+
+    local flushed=0 failed=0 deferred=0 archived=0 streak=0 attempts=0
+    local stop="" snap line ts
     for snap in "${snapshots[@]}"; do
         while IFS= read -r line; do
-            if [ -n "$line" ] && push_event "$line"; then
+            [ -n "$line" ] || continue
+            # Horizon: archive, never replay, day-old events.
+            ts=""
+            if [[ "$line" =~ \"timestamp\":\ *\"([^\"]+)\" ]]; then ts="${BASH_REMATCH[1]}"; fi
+            if [ -n "$cutoff" ] && [ -n "$ts" ] && [[ "$ts" < "$cutoff" ]]; then
+                echo "$line" >> "$QUEUE_ARCHIVE"
+                archived=$((archived + 1))
+                continue
+            fi
+            # Ceiling: once stopped, everything left goes back to the queue
+            # untried (cheap — no network).
+            if [ -z "$stop" ]; then
+                now=$(date +%s)
+                if [ "$streak" -ge "$FLUSH_FAIL_STREAK" ]; then stop="fail_streak"
+                elif [ "$attempts" -ge "$FLUSH_MAX_EVENTS" ]; then stop="max_events"
+                elif [ $((now - t0)) -ge "$FLUSH_BUDGET_S" ]; then stop="budget"
+                fi
+            fi
+            if [ -n "$stop" ]; then
+                echo "$line" >> "$QUEUE_FILE"
+                deferred=$((deferred + 1))
+                continue
+            fi
+            attempts=$((attempts + 1))
+            if push_event "$line"; then
                 flushed=$((flushed + 1))
-            elif [ -n "$line" ]; then
+                streak=0
+            else
                 # Failed push — requeue into the LIVE queue, which may
                 # already hold events that arrived during this flush.
                 echo "$line" >> "$QUEUE_FILE"
                 failed=$((failed + 1))
+                streak=$((streak + 1))
             fi
         done < "$snap"
         rm -f "$snap"
     done
-    [ $flushed -gt 0 ] && log_activity "$(printf '[%s] queue_flush | %d sent, %d remain' "$(date '+%H:%M:%S')" "$flushed" "$failed")"
+    if [ $((flushed + failed + archived + deferred)) -gt 0 ]; then
+        log_activity "$(printf '[%s] queue_flush | %d sent, %d failed, %d deferred, %d archived (>%sh old)%s' \
+            "$(date '+%H:%M:%S')" "$flushed" "$failed" "$deferred" "$archived" "$FLUSH_STALE_H" \
+            "${stop:+ | stopped: $stop}")"
+    fi
     return 0
 }
 
