@@ -48,6 +48,17 @@ in `META/sturm-interlace-s906/probe_sturm_general_false.lean` by `(0) ⊕ [[0,1]
 `-1`. `bisectLimit_is_eigenvalue` and `bisectNth_converges_to_ith` keep their
 tridiagonality hypothesis for that reason, not for want of this theorem.
 
+**Two forms of the theorem, and the primed one is the faithful replacement.** The axiom
+carried instance binders `[Fintype (Fin n)] [DecidableEq (Fin n)]` which SHADOW the
+canonical instances — and that is not cosmetic, because `Matrix.one` takes a `DecidableEq`
+argument, so `t • (1 : Matrix (Fin n) (Fin n) ℚ)` under a shadowing binder is a
+syntactically different term from the same expression under `instDecidableEqFin n`. A
+drop-in against the unprimed theorem fails with an application type mismatch for exactly
+that reason. `countEigsBelow_eq_spectrum_count_proved'` carries the axiom's binders
+verbatim and discharges the difference through `Subsingleton.elim` on both classes, so it
+holds at the axiom's exact generality. The unprimed form is the one to read; the primed
+form is the one any caller binding its own `DecidableEq` needs. Both are gated.
+
 road-2026-09-19-001, units I1–I7. Zero sorrys; every declaration's closure is exactly
 `propext`, `Classical.choice`, `Quot.sound`.
 -/
@@ -538,6 +549,7 @@ end PhysProof
 -- and the non-degeneracy results. All sorry-free and pure kernel — closure
 -- exactly propext / Classical.choice / Quot.sound.
 assert_no_sorry PhysProof.countEigsBelow_eq_spectrum_count_proved
+assert_no_sorry PhysProof.countEigsBelow_eq_spectrum_count_proved'
 assert_no_sorry PhysProof.prefixChanges_eq_blockCount
 assert_no_sorry PhysProof.flagB_eq_count_step
 assert_no_sorry PhysProof.flagB_eq_count_step_of_hminors
@@ -548,6 +560,7 @@ assert_no_sorry PhysProof.hminors_diag12
 assert_no_sorry PhysProof.diag12_jacobi
 
 assert_pure_kernel PhysProof.countEigsBelow_eq_spectrum_count_proved
+assert_pure_kernel PhysProof.countEigsBelow_eq_spectrum_count_proved'
 assert_pure_kernel PhysProof.prefixChanges_eq_blockCount
 assert_pure_kernel PhysProof.flagB_eq_count_step
 assert_pure_kernel PhysProof.flagB_eq_count_step_of_hminors
