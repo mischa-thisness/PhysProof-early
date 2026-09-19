@@ -1455,6 +1455,18 @@ theorem courant_fischer_min_max_step
   rw [show ((courantFischerValue T (k + 1) : ℝ) : ℂ) =
          ((hT.eigenvalues hn_def i : ℝ) : ℂ) from by rw [hCF]]
   exact heigen
+  -- HISTORICAL DESIGN NOTE — the work below was DONE, and this block is kept
+  -- for the reasoning, not as a queue. (Corrected s906: as written it said
+  -- "what's left is the recursion plumbing + the Cauchy-interlacing
+  -- inf-equality", and it sat unchanged after that work landed. Both
+  -- `courant_fischer_min_max_base` and `_step` are proved and carry
+  -- `assert_no_sorry` at the foot of this file; every `sorry` token in this
+  -- module is inside a comment. The proof above took **Path C** — the
+  -- eigenvectorBasis bypass — and closed the inf-equality by `le_antisymm` of
+  -- `courantFischerValue_le_top` and `courantFischerValue_ge_top`, both landed
+  -- s476. A reader arriving at this note would have concluded there was an
+  -- open item here; there is not.)
+  --
   -- NOTE: ST-A8 inductive step. The 5 sub-helpers above provide all
   -- mathematical content needed; what's left is the recursion plumbing
   -- + the Cauchy-interlacing inf-equality.
@@ -1500,6 +1512,18 @@ theorem courant_fischer_min_max_step
   --
   -- The Cauchy-interlacing piece is the remaining substantive math;
   -- the other five pieces are sorry-free above.
+  --
+  -- s906: that sentence is no longer true of this file (see the historical
+  -- note above), and a related but DIFFERENT theorem now exists elsewhere in
+  -- the tree. `PhysProof/Analysis/Hermitian/CauchyInterlacing.lean` proves
+  -- weak Cauchy interlacing in COUNT form for Hermitian MATRICES and their
+  -- leading principal submatrices, by an inertia argument. It does NOT close
+  -- the inf-equality this note describes, which is about the min-max VALUE of
+  -- an operator restricted to an orthogonal complement in an abstract Hilbert
+  -- space — a different statement, and one this file already closed by Path C.
+  -- The two are cross-referenced so that neither is mistaken for the other:
+  -- the matrix result is not a replacement for anything here, and nothing here
+  -- subsumes it.
 
 /-- **Courant-Fischer min-max (intermediate k).** For a self-adjoint
 operator `T` on a finite-dimensional complex Hilbert space `H`, the
