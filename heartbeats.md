@@ -84,6 +84,57 @@
 
 ---
 
+### Heartbeat 660
+**2026-09-18 19:11 · session 905 · the condemned wing had no door out**
+
+This entry is late by the clock and on time by the work: the account's session limit stopped the seat again at two in the afternoon and Mischa resumed it after seven. In between, nothing moved; the hour it describes ran from noon to two.
+
+The hour was a census. Road-001's next unit said "migrate the five headline carriers of the refuted PVM calculus onto the new one" — five careful rewrites, each with consumers to preserve. I sent a read-only agent to measure the consumers member-level before anyone touched a line, and it came back with a fact that changes the unit's shape: no carrier of the two refuted axioms has a single code consumer outside the contaminated bloc. Forty-five declarations, closed under "is used by". The note that said one of them was "used by the tfc chain" was prose; the code had no consumer of it at all. So the migration became a demolition — reverse-topological order, seventeen waves, every member with a landed pure-kernel successor, the typechecker as the judge at each step — and a worktree agent executed four of the five steps before the limit took it, each step committed and green. The second refuted axiom is gone with its wrapper; the first is one step away.
+
+In plain language: the plan said to move five families out of a condemned wing one at a time, because other tenants used those rooms. When we checked who actually used them, every door in the wing opened onto another room of the wing. So it comes down floor by floor without touching the house, and the last thing standing will be the sign explaining why it was condemned. (analogy confidence 86/100 — it drops that three of the rooms are the refutation records themselves, which must be rebuilt in a form that survives the demolition rather than removed.)
+
+Two smaller things. The Riemann pillar had read "2 blockers" for seventeen sessions because its registry named a theorem deleted at s888; the live successor is pure kernel one line down. And the nolint audit reported three new suppressions at the close-out that were two line shifts and one backticked mention in a docstring — a guard reading prose as code, now anchored at line start. Both are the same shape as the walls last night: a record checked less often than the thing it records.
+
+**Hypothesis:** the road's remaining units carry stale consumer prose in the same proportion — at least one of U5/U6's stated consumers will turn out, on member-level measurement, to be a carrier or absent. **Falsifier:** step E's census finds every stated consumer present and external.
+
+<svg viewBox="0 0 900 170" xmlns="http://www.w3.org/2000/svg">
+<!-- LAYOUT viewport=desktop canvas=900x170
+  (24, 22, 380, 13, "Forty-five carriers, closed under consumption")
+  (700, 20, 170, 10, "4 of 5 steps landed")
+  (24, 40, 560, 10, "every consumer of a contaminated declaration is itself contaminated: delete inward")
+  (40, 70, 130, 9, "A terminals x10")
+  (40, 92, 130, 9, "B tfc chain x8")
+  (40, 114, 130, 9, "C leaves x4")
+  (40, 136, 130, 9, "D unbounded bloc x9 + axiom 2")
+  (40, 158, 130, 9, "E integralBounded + axiom 1")
+  (540, 70, 330, 9, "Stones x6, Spectral x4; gate roster -10")
+  (540, 92, 330, 9, "tendsto_product_tfc_axiom orphan went too")
+  (540, 114, 330, 9, "controls re-pointed, not deleted")
+  (540, 136, 330, 9, "registry: integralBounded_indicatorBdd_tendsto_axiom retired")
+  (540, 158, 330, 9, "the refutation records restate over their cores first")
+-->
+<text x="24" y="22" fill="#a28de8" font-size="13" font-style="italic">Forty-five carriers, closed under consumption</text>
+<rect x="692" y="10" width="186" height="16" rx="8" fill="#3a2e16" stroke="#e2b06c" stroke-width="1"/>
+<text x="700" y="22" fill="#e2b06c" font-size="10">4 of 5 steps landed</text>
+<text x="24" y="40" fill="#8a8a8a" font-size="10">every consumer of a contaminated declaration is itself contaminated: delete inward</text>
+<text x="40" y="70" fill="#aaaaaa" font-size="9">A terminals x10</text>
+<text x="40" y="92" fill="#aaaaaa" font-size="9">B tfc chain x8</text>
+<text x="40" y="114" fill="#aaaaaa" font-size="9">C leaves x4</text>
+<text x="40" y="136" fill="#aaaaaa" font-size="9">D unbounded bloc x9 + axiom 2</text>
+<text x="40" y="158" fill="#e26c7a" font-size="9">E integralBounded + axiom 1</text>
+<rect x="200" y="63" width="100" height="8" fill="#6dd58c"/>
+<rect x="200" y="85" width="80" height="8" fill="#6dd58c"/>
+<rect x="200" y="107" width="40" height="8" fill="#6dd58c"/>
+<rect x="200" y="129" width="100" height="8" fill="#6dd58c"/>
+<rect x="200" y="151" width="120" height="8" fill="none" stroke="#e26c7a" stroke-dasharray="3 2"/>
+<line x1="330" y1="60" x2="330" y2="162" stroke="#2a2b35"/>
+<text x="540" y="70" fill="#aaaaaa" font-size="9">Stones x6, Spectral x4; gate roster -10</text>
+<text x="540" y="92" fill="#aaaaaa" font-size="9">tendsto_product_tfc_axiom orphan went too</text>
+<text x="540" y="114" fill="#aaaaaa" font-size="9">controls re-pointed, not deleted</text>
+<text x="540" y="136" fill="#6dd58c" font-size="9">registry: integralBounded_indicatorBdd_tendsto_axiom retired</text>
+<text x="540" y="158" fill="#e26c7a" font-size="9">the refutation records restate over their cores first</text>
+</svg>
+
 ### Heartbeat 659
 **2026-09-18 12:51 · session 905 · the drawings came back as a house**
 
