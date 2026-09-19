@@ -626,29 +626,32 @@ import PhysProof.Interactive.Explore
 -- what makes path (b) above the surviving route rather than a preference.
 assert_axiom_carriers_confined
   PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence to
-  PhysProof.PVMRepresents
+  -- s905 (road-001 step A, road-2026-08-26-001): the seven `Represents`-quantified
+  -- terminal sites (StonesTheorem ×6, functionalCalculus_polynomial),
+  -- `PVMRepresents`, `SpectralMeasure.Represents` and `borelFunctionalCalculus`
+  -- DELETED; their s904 `_borel` / `pvmUnb*` twins are pure kernel and the
+  -- deletions broke nothing outside the contaminated bloc (census u3b, s905).
   PhysProof.ProjectionValuedMeasure.IndicatorBddRefutation.integralBounded_bad_eq_zero
-  PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
+  -- s905 (road-001 step C): cauchySeq_stepApprox_measurable,
+  -- integralBoundedContinuous_eq_integralBounded, integralBounded_one and
+  -- integralBounded_tendsto_stepApprox DELETED (successors
+  -- cauchySeq_pvmBorelOp_symTrunc, pvmBorelOp_eq_integralBoundedContinuous,
+  -- pvmBorelOp_one, integralBoundedContinuous_tendsto_stepApprox).
+  -- s905 (road-001 step D): the integralUnbounded bloc (integralUnbounded,
+  -- integralDomain, integralDomain_dense, integralLinearMap,
+  -- cauchySeq_truncIntegrals, norm_sq_truncIntegral_diff, inner_truncIntegrals_eq,
+  -- integralBounded_indicatorBdd_in_domain, integralBounded_indicatorBdd_tendsto)
+  -- DELETED — successor pvmUnbOperator + its lemmas (SpectralMeasure.lean, s902) —
+  -- and the SECOND refuted axiom, integralBounded_indicatorBdd_tendsto_axiom,
+  -- DELETED with it (its last consumer was that wrapper); .refuted-axioms.json
+  -- moved it to `retired`.
   PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_fixed
-  PhysProof.ProjectionValuedMeasure.cauchySeq_truncIntegrals
-  PhysProof.ProjectionValuedMeasure.inner_truncIntegrals_eq
   PhysProof.ProjectionValuedMeasure.integralBounded
-  PhysProof.ProjectionValuedMeasure.integralBoundedContinuous_eq_integralBounded
   PhysProof.ProjectionValuedMeasure.integralBounded_adjoint
   PhysProof.ProjectionValuedMeasure.integralBounded_comp
   PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp
-  PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain
-  PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto
-  PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom
   PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false
   PhysProof.ProjectionValuedMeasure.integralBounded_not_indicatorCalculus
-  PhysProof.ProjectionValuedMeasure.integralBounded_one
-  PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox
-  PhysProof.ProjectionValuedMeasure.integralDomain
-  PhysProof.ProjectionValuedMeasure.integralDomain_dense
-  PhysProof.ProjectionValuedMeasure.integralLinearMap
-  PhysProof.ProjectionValuedMeasure.integralUnbounded
-  PhysProof.ProjectionValuedMeasure.norm_sq_truncIntegral_diff
   PhysProof.ProjectionValuedMeasure.stepApprox_convergence
   PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence
   -- s902, second sweep: three MORE, after the sweep's instrument was fixed for
@@ -675,10 +678,10 @@ assert_axiom_carriers_confined
   -- the check, and it stayed green at 11642 declarations. The gate then fired
   -- STALE on exactly these six, which is the notification working in the
   -- direction it exists for.
-  -- NOTED, not acted on: `tendsto_product_tfc_axiom` (a Mathlib-debt axiom
-  -- registered in PhysProof/Axioms/MathLibDebt.lean) had exactly one consumer,
-  -- the deleted `tendsto_product_tfc`, and is now orphaned. Retiring it means
-  -- touching that registry, which is a separate decision.
+  -- NOTED s902, acted on s905 (road-001 step B): `tendsto_product_tfc_axiom` (a
+  -- Mathlib-debt axiom registered in PhysProof/Axioms/MathLibDebt.lean) had
+  -- exactly one consumer, the s902-deleted `tendsto_product_tfc`, and was
+  -- orphaned; DELETED together with its registry string.
   -- s888 (prop-2026-08-12-009, road-001 U2): the list SHRANK by eight — the
   -- DiagonalRepresents measurable bloc (diagPVM_represents_diagOpMax,
   -- diagGapOperator_represents, the truncation-evaluation lemmas, the domain
@@ -688,23 +691,13 @@ assert_axiom_carriers_confined
   -- successors had superseded every consumer, and the measurable statements
   -- carried this refuted axiom in their types. This is the intended
   -- notification firing in the intended direction.
-  PhysProof.SpectralMeasure.Represents
-  PhysProof.borelFunctionalCalculus
-  PhysProof.cauchySeq_tfc
-  PhysProof.functionalCalculus_polynomial
-  PhysProof.ib_fun_indep
-  PhysProof.ib_indep
-  PhysProof.inner_tfc_eq
-  PhysProof.integralUnbounded_eq_limUnder
-  PhysProof.norm_integralBounded_le
-  PhysProof.spectralGenerator_extends
-  PhysProof.spectralGenerator_extends_unconditional
-  PhysProof.spectralGenerator_restriction
-  PhysProof.spectralGenerator_restriction_unconditional
-  PhysProof.stones_theorem_forward
-  PhysProof.stones_theorem_forward_unconditional
-  PhysProof.tendsto_product_tfc_axiom
-  PhysProof.tendsto_tfc
+  -- s905 (road-001 step B): the SpectralTheorem tfc chain (tendsto_tfc,
+  -- cauchySeq_tfc, inner_tfc_eq, ib_fun_indep, ib_indep,
+  -- integralUnbounded_eq_limUnder, norm_integralBounded_le) DELETED —
+  -- successors tendsto_pvmUnbOp / cauchySeq_pvmBorelOp_symTrunc /
+  -- pvmBorelOp_congr(') / norm_pvmBorelOp_apply_le_sharp (SpectralMeasure.lean,
+  -- s902) — and the orphaned private tendsto_product_tfc_axiom DELETED with
+  -- its MathLibDebt registry string.
 
 -- ============================================================
 -- Carrier confinement: the Clay-road axiom (session 801)
@@ -801,8 +794,8 @@ assert_axiom_carriers_confined_matching
 -- (REFUTED s803) has 34, the 34 strictly inside the 70; every one of the 70
 -- lives under `Analysis/`; the six code uses of the measurable-grade integral
 -- API above that layer all name the Borel-grade successor `integralBoundedB`;
--- and the single contaminated hypothesis-predicate, `PVMRepresents`, is not
--- in the spine (`SpectralGeneralCaseAudit.lean` §14e–§14h).
+-- and the single contaminated hypothesis-predicate, `PVMRepresents` (deleted
+-- s905), was not in the spine (`SpectralGeneralCaseAudit.lean` §14e–§14h).
 --
 -- What none of that says out loud is the claim a reader actually wants: that
 -- the declarations the Clay statement is *made of* carry neither refuted
@@ -812,11 +805,18 @@ assert_axiom_carriers_confined_matching
 --
 -- Hazard, disclosed (per `AssertNotAxiom.lean`): a *_matching negative pin
 -- goes silently vacuous if the axiom is renamed, since no resolution error
--- fires. The positive controls that prevent that are already in this file —
--- the `assert_axiom_carriers_confined_matching` blocks above name both
--- axioms and fail if either stops existing — plus the two
--- `assert_uses_axiom_matching PVMRepresents uses …` lines in
--- `SpectralGeneralCaseAudit.lean` §14e.
+-- fires. The positive controls that prevent that: the ident-form
+-- `assert_axiom_carriers_confined` block above resolves
+-- `weighted_stepFun_L2_convergence` as a constant and fails if it stops
+-- existing; for the first string the `assert_uses_axiom_matching integralBounded
+-- uses …` lines in `SpectralGeneralCaseAudit.lean` / `PVMIntegrationAxiomAudit.lean`
+-- are the live positive controls (the `PVMRepresents` and `integralUnbounded`
+-- controls that preceded them were deleted with their subjects at s905, road-001
+-- steps A and D). The second string,
+-- `integralBounded_indicatorBdd_tendsto_axiom`, names an axiom DELETED at s905
+-- (road-001 step D): the `_matching` pins on it below are vacuously green BY
+-- DESIGN — deletion, not rename — exactly as the s797 `spectral_theorem_axiom`
+-- pins in `SpectralGeneralCaseAudit.lean`.
 assert_not_axiom_matching PhysProof.WightmanTheory uses
   "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
 assert_not_axiom_matching PhysProof.WightmanTheory uses

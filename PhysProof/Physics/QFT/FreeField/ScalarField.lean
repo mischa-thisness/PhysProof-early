@@ -1141,9 +1141,10 @@ private axiom freeScalarField_covariance_axiom (m : ℝ) (hm : 0 < m) :
     Layer 8) so that the translation subgroup is BY CONSTRUCTION the
     spectral unitary group of a represented spectral measure of P_μ;
     then this axiom discharges from the s797/s798 unconditional Stone
-    layer — `stones_theorem_forward_unconditional` /
-    `spectralGenerator_extends_unconditional` /
-    `spectralGenerator_restriction_unconditional` +
+    layer — `stones_theorem_forward_borel_unconditional` /
+    `spectralGenerator_extends_borel_unconditional` /
+    `spectralGenerator_restriction_borel_unconditional` (Borel grade since
+    s904; the measurable-grade originals deleted s905) +
     `spectralUnitaryGroup_strong_continuity` (StonesTheorem.lean) —
     with no remaining hypothesis (the Stone-quotient hypothesis was
     discharged at the spectral group, s797/s798).

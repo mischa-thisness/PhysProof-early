@@ -927,10 +927,11 @@ def mathlibDebtItems : List String :=
       --     (same NEW file, +~250 LOC, charter Layer 8): realize the
       --     translation subgroup as the spectral unitary group of a
       --     represented spectral measure of dΓ(P_μ); then the tie
-      --     discharges from the s797/s798 unconditional Stone layer
-      --     (stones_theorem_forward_unconditional,
-      --     spectralGenerator_extends_unconditional /
-      --     spectralGenerator_restriction_unconditional,
+      --     discharges from the s797/s798 unconditional Stone layer, Borel
+      --     grade since s904 (the measurable-grade originals deleted s905)
+      --     (stones_theorem_forward_borel_unconditional,
+      --     spectralGenerator_extends_borel_unconditional /
+      --     spectralGenerator_restriction_borel_unconditional,
       --     spectralUnitaryGroup_strong_continuity — StonesTheorem.lean)
       --     with no remaining hypothesis.
     "freeScalarField_locality_axiom",
@@ -1055,8 +1056,17 @@ def mathlibDebtItems : List String :=
     -- ZFC-independence finding). spectralPVM_exists_axiom stays: its
     -- spectralPVM consumer chain is still live (fresh grep s797).
     "spectralPVM_exists_axiom",
-    "tendsto_product_tfc_axiom",
-    "integralBounded_indicatorBdd_tendsto_axiom",
+    -- "tendsto_product_tfc_axiom" — entry REMOVED s905 (road-001 step B): the
+    -- private axiom (SpectralTheorem.lean, session 239) was DELETED. Its only
+    -- consumer, `tendsto_product_tfc`, had been deleted at s902 (successor
+    -- `pvmBorelOp_mul`, SpectralMeasure.lean), leaving the axiom orphaned.
+    -- "integralBounded_indicatorBdd_tendsto_axiom" — entry REMOVED s905 (road-001
+    -- step D): the private axiom (PVMIntegration.lean, session 239; kernel-REFUTED
+    -- s803 by `integralBounded_indicatorBdd_tendsto_axiom_yields_false`) was
+    -- DELETED once its last consumer, the wrapper
+    -- `integralBounded_indicatorBdd_tendsto`, went with the `integralUnbounded`
+    -- bloc. Successor statement: `pvmBorelOp_indicatorBdd_tendsto_axiom_form`
+    -- (pure kernel). `.refuted-axioms.json` carries it under `retired`.
       -- Charter Layer 1 (functional analysis). The retirement is SUPERSEDE,
       -- not prove: restate at Borel grade against `BorelPVM` alongside
       -- `spectral_theoremB` (Stage 5 of
@@ -1614,7 +1624,7 @@ moral content for continuous `f` lives in
 session 342). The measurable-f variant, when needed, must be stated in the
 averaged form. The downstream chain (`weighted_stepFun_L2_convergence`,
 `cauchySeq_stepApprox_measurable_fixed`, `stepApprox_convergence`,
-`norm_integralBounded_le`, `ib_resolvent_left_inverse`) does not call this
+`norm_integralBounded_le` [deleted s905], `ib_resolvent_left_inverse`) does not call this
 axiom; the s342 docstring named it as morally upstream of the closure plan,
 not as a mechanical dependency.
 

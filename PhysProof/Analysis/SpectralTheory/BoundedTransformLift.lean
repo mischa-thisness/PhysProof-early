@@ -1455,10 +1455,10 @@ diagonal scalar measures characterize the domain and carry the energy:
 
 The `hsa` parameter does not occur in the body; it is carried for signature
 uniformity with the rest of the representation-predicate family
-(`PVMRepresents`, `PVMRepresentsC`, `SpectralMeasure.RepresentsC`), all of
+(`PVMRepresents` — deleted s905 — `PVMRepresentsC`, `SpectralMeasure.RepresentsC`), all of
 which take the self-adjointness witness so that consumers quantifying over
 the family do not special-case this one. Same convention, same reason, as
-`PVMRepresents` (s771). -/
+`PVMRepresents` (s771; deleted s905). -/
 def RepresentsB (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : BorelPVM H) : Prop :=
   (∀ x : H, x ∈ (T.domain : Set H)

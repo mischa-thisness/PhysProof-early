@@ -30,7 +30,7 @@ ST-A6 retires `weighted_stepFun_L2_convergence` along the *continuous-f route*:
 for continuous `f`, the dyadic step approximations converge by Heine-Cantor
 uniform continuity alone, with no Lebesgue-differentiation input. Session 498
 built nine continuous-f "artifacts" but proved seven of them by *bridging*
-through `integralBoundedContinuous_eq_integralBounded` — an agreement theorem
+through `integralBoundedContinuous_eq_integralBounded` (deleted s905) — an agreement theorem
 whose statement names the measurable `integralBounded`, which is the
 axiom-backed object. `Lean.collectAxioms` follows that reference, so those
 seven theorems silently re-acquired the very axiom the route was meant to
@@ -45,10 +45,11 @@ Cauchy lemma instead of the axiom. This file is the resulting fail-closed
 certificate. Every assertion below is a compile error if the named
 declaration ever transitively re-acquires `weighted_stepFun_L2_convergence`.
 
-`integralBoundedContinuous_eq_integralBounded` is deliberately NOT asserted:
-its conclusion equates the continuous CLM to the measurable `integralBounded`,
-so it MUST carry the axiom. It is a bridge for callers who already hold the
-measurable object, not a continuous-route result.
+`integralBoundedContinuous_eq_integralBounded` was deliberately NOT asserted:
+its conclusion equated the continuous CLM to the measurable `integralBounded`,
+so it HAD to carry the axiom. It was a bridge for callers who already held the
+measurable object, not a continuous-route result. Deleted s905 (road-001
+step C) with zero code consumers.
 -/
 
 /- PLAIN
@@ -96,11 +97,9 @@ assert_not_axiom integralBoundedContinuous_comp uses weighted_stepFun_L2_converg
 assert_not_axiom integralBoundedContinuous_adjoint uses weighted_stepFun_L2_convergence
 assert_not_axiom integralBoundedContinuous_zero uses weighted_stepFun_L2_convergence
 
--- Sanity: the command actually fires. The agreement theorem genuinely DOES
--- depend on the axiom (its type names the measurable `integralBounded`), so
--- asserting the negation here would (correctly) fail the build. We instead
--- record its true status with `#print axioms` for the audit trail.
-#print axioms integralBoundedContinuous_eq_integralBounded
+-- (The `#print axioms integralBoundedContinuous_eq_integralBounded` sanity probe
+-- that sat here was removed with its subject at s905, road-001 step C. The
+-- positive controls below still show the command fires.)
 
 -- ============================================================
 -- Stage 1 of ST-A7 path-b (s729, META/st-a7-path-b-program-2026-07-23.md):
@@ -109,8 +108,8 @@ assert_not_axiom integralBoundedContinuous_zero uses weighted_stepFun_L2_converg
 -- and the five unitary-group algebra proofs were re-pointed onto the
 -- continuous twins above. These pins certify that U(t)'s calculus no longer
 -- rides `weighted_stepFun_L2_convergence`. The generator half of Stone's
--- theorem still statement-inherits the axiom via `Represents` — untouched,
--- and deliberately NOT asserted here (same policy as the agreement theorem).
+-- theorem statement-inherited the axiom via `Represents` until s905, when the
+-- `Represents`-quantified sites were deleted (road-001 step A).
 assert_not_axiom expFun_continuous uses weighted_stepFun_L2_convergence
 assert_not_axiom spectralUnitaryOp uses weighted_stepFun_L2_convergence
 assert_not_axiom spectralUnitaryOp_inner_preserving uses weighted_stepFun_L2_convergence
@@ -143,7 +142,7 @@ assert_not_axiom norm_integralBoundedContinuous_window_clamp_le uses weighted_st
 -- ============================================================
 -- Stage 2 of ST-A7 path-b (s731, META/st-a7-path-b-program-2026-07-23.md):
 -- the clamp-based unbounded functional calculus (ClampedIntegral.lean) —
--- an ADDITIVE parallel to the measurable integralUnbounded chain, with
+-- an ADDITIVE parallel to the measurable integralUnbounded chain (deleted s905), with
 -- every declaration certified free of BOTH PVM Mathlib-debt axioms:
 --
 --   (1) `weighted_stepFun_L2_convergence` — pinned with the ident-resolving
@@ -152,17 +151,19 @@ assert_not_axiom norm_integralBoundedContinuous_window_clamp_le uses weighted_st
 --       PVMIntegration.lean, invisible to cross-module name resolution, so
 --       it is pinned with the string-matching `assert_not_axiom_matching`
 --       (exact-or-private-suffix match on the fully-qualified logical name).
+--       DELETED s905 (road-001 step D) once its last consumer went with the
+--       `integralUnbounded` bloc, so every (2)-pin below is now vacuously green
+--       BY DESIGN — deletion, not rename (the s797 `spectral_theorem_axiom`
+--       precedent). No positive control for (2) can exist any more.
 --
--- POSITIVE CONTROLS first: the measurable `integralUnbounded` is known to
--- carry both axioms (definition → stepApprox_convergence → (1); dense
--- domain → integralBounded_indicatorBdd_tendsto → (2)). If either control
--- line ever fails, the axiom was renamed/retired and every matching pin
--- below must be re-audited — this is what keeps string pins from rotting
--- into vacuous truths.
-assert_uses_axiom_matching integralUnbounded uses
+-- POSITIVE CONTROL first, for (1): the measurable `integralBounded` is known to
+-- carry it (definition → stepApprox_convergence → (1)). Until s905 the control
+-- sat on `integralUnbounded` and covered (2) as well; that bloc was deleted at
+-- road-001 step D. If this line ever fails, the axiom was renamed/retired and
+-- every matching pin below must be re-audited — this is what keeps string pins
+-- from rotting into vacuous truths.
+assert_uses_axiom_matching integralBounded uses
   "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
-assert_uses_axiom_matching integralUnbounded uses
-  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 
 -- Leg 1-2: the clamp symbol, its pointwise facts, the clamped integrals.
 assert_not_axiom clampId uses weighted_stepFun_L2_convergence
@@ -238,11 +239,11 @@ assert_not_axiom_matching clampedIntegralUnbounded_apply_eq_of_tendsto uses
 -- Stage 3 of ST-A7 path-b (s732, META/st-a7-path-b-program-2026-07-23.md):
 -- the Berry-Keating endgame — Nelson-only at s732, PURE KERNEL since s808
 -- (see the positive-control note below). `RepresentsC` (the clamp-calculus
--- sibling of `SpectralMeasure.Represents`), the diagonal domain-equality /
+-- sibling of `SpectralMeasure.Represents`, deleted s905), the diagonal domain-equality /
 -- value-agreement legs, the first `RepresentsC` instance, and the BK
 -- witness restatement — every link dual-pinned against BOTH PVM
--- Mathlib-debt axioms. The measurable `Represents` chain keeps both axioms
--- BY STATEMENT (its predicate names `integralUnbounded`); these pins
+-- Mathlib-debt axioms. The measurable `Represents` chain kept both axioms
+-- BY STATEMENT (its predicate named `integralUnbounded`; deleted s905); these pins
 -- certify the parallel chain never re-acquires them.
 
 -- The clamp-deficit pointwise bound (Stage-3 division-form deficit engine).
@@ -251,7 +252,7 @@ assert_not_axiom_matching norm_sub_clampId_le_abs uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 
 -- The predicate itself: statement-clean of both axioms (the design goal —
--- `Represents` cannot be pinned this way, its statement carries them).
+-- `Represents` could not be pinned this way, its statement carried them; deleted s905).
 assert_not_axiom SpectralMeasure.RepresentsC uses weighted_stepFun_L2_convergence
 assert_not_axiom_matching SpectralMeasure.RepresentsC uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"

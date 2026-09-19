@@ -7,7 +7,7 @@ The big prize of the ST-A7 path-(b) program
 (`META/st-a7-path-b-program-2026-07-23.md`): an unbounded functional
 calculus for the identity symbol built ENTIRELY on the axiom-free
 continuous route, as an ADDITIVE parallel construction — the measurable
-`integralBounded` / `integralUnbounded` / `Represents` chain is never
+`integralBounded` / `integralUnbounded` / `Represents` (the last deleted s905) chain is never
 touched, redefined, or referenced by any statement in this file.
 
 **The clamp symbol.** `clampId N : t ↦ max (−N) (min N t)` (real-cast to
@@ -21,7 +21,7 @@ buys freedom from BOTH projection-valued-measure Mathlib-debt axioms:
   convergence axiom) — avoided because every bounded integral formed here
   is `integralBoundedContinuous`, whose convergence is Heine–Cantor.
 * `integralBounded_indicatorBdd_tendsto_axiom` (PVM σ-additivity for the
-  indicator density leg) — avoided because the dense-domain argument is
+  indicator density leg; deleted s905) — avoided because the dense-domain argument is
   replaced by window projections: `tendsto_proj_Ico_to_id` (σ-additivity,
   proved in-house) + the s730 windowed uniform bound.
 
@@ -88,7 +88,7 @@ links:
 ---
 # The clamp-based unbounded functional calculus
 
-An additive parallel to the measurable `integralUnbounded` chain: `∫ t dE` built from the
+An additive parallel to the measurable `integralUnbounded` chain (deleted s905): `∫ t dE` built from the
 continuous clamp symbols `clampId N = max(-N, min(N, t))`, whose bounded integrals are
 Heine-Cantor convergent — no measurable-symbol axiom, no indicator σ-additivity axiom.
 Headline results: the surviving Pythagoras inequality, the axiom-free Cauchy leg, density
@@ -427,8 +427,8 @@ theorem norm_clampIntegral_mono (E : ProjectionValuedMeasure H)
 /-- **The Cauchy leg** (the session's core): at any `x` where the clamped
 integrals stay norm-bounded, they form a Cauchy sequence.
 
-Mirrors the shape of the measurable route's `cauchySeq_truncIntegrals`
-with the exact-Pythagoras step replaced by its surviving inequality:
+Mirrors the shape of the measurable route's `cauchySeq_truncIntegrals` (deleted
+s905) with the exact-Pythagoras step replaced by its surviving inequality:
 `a_N := ‖T_N x‖²` is monotone (`norm_clampIntegral_mono`) and bounded
 (hypothesis), hence Cauchy in ℝ; and
 `‖T_m x − T_n x‖² = a_m − 2 Re⟪T_m x, T_n x⟫ + a_n ≤ a_m − a_n`
@@ -492,7 +492,7 @@ theorem cauchySeq_clampIntegrals (E : ProjectionValuedMeasure H) (x : H)
 The measurable route proves density of its domain through the indicator
 symbols `indicatorBdd f N` — discontinuous level-set indicators whose
 convergence to the identity is exactly the content of the σ-additivity
-Mathlib-debt axiom `integralBounded_indicatorBdd_tendsto_axiom`. The clamp
+Mathlib-debt axiom `integralBounded_indicatorBdd_tendsto_axiom` (deleted s905). The clamp
 route replaces the indicators with window PROJECTIONS `E([−N, N))`
 directly: `‖clampId n t‖ ≤ |t| ≤ N` on the window makes every clamp level
 uniformly bounded there (the s730 windowed bound, `Cw := N + 1`,
@@ -501,10 +501,10 @@ independent of `n`), and `E([−N,N)) x → x` is `tendsto_proj_Ico_to_id` —
 the SECOND axiom. -/
 
 /-- **The clamp domain**: vectors where the clamped integrals stay
-norm-bounded. Mirrors the measurable route's `integralDomain` submodule
-proofs verbatim (triangle inequality / zero / scalar homogeneity carry
+norm-bounded. Mirrors the measurable route's `integralDomain` submodule (deleted
+s905) proofs verbatim (triangle inequality / zero / scalar homogeneity carry
 over with `clampIntegral` in place of the truncated `integralBounded`) —
-but is PUBLIC where `integralDomain` is private, so downstream files can
+but is PUBLIC where `integralDomain` was private, so downstream files can
 reason about membership directly (`mem_clampDomain_iff`). -/
 noncomputable def clampDomain (E : ProjectionValuedMeasure H) : Submodule ℂ H where
   carrier := {x : H | BddAbove (Set.range (fun N : ℕ => ‖clampIntegral E N x‖))}
@@ -559,8 +559,8 @@ theorem proj_window_mem_clampDomain (E : ProjectionValuedMeasure H)
 axiom: the window projections `E([−N,N)) x` lie in the domain
 (`proj_window_mem_clampDomain`) and converge to `x`
 (`tendsto_proj_Ico_to_id`, proved in-house from PVM σ-additivity). This
-is the leg where the measurable route pays
-`integralBounded_indicatorBdd_tendsto_axiom` and the clamp route pays
+is the leg where the measurable route paid
+`integralBounded_indicatorBdd_tendsto_axiom` (deleted s905) and the clamp route pays
 nothing. -/
 theorem clampDomain_dense (E : ProjectionValuedMeasure H) :
     Dense ((clampDomain E : Submodule ℂ H) : Set H) := by
@@ -578,15 +578,15 @@ theorem clampDomain_dense (E : ProjectionValuedMeasure H) :
 
 /-! ### Leg 5: the unbounded operator and its public characterizations
 
-The `integralLinearMap` limit algebra survives verbatim (bank's
+The `integralLinearMap` limit algebra (deleted s905) survives verbatim (bank's
 break/survive table): `map_add'` / `map_smul'` are limit-uniqueness
 arguments over the Cauchy sequences, with `cauchySeq_clampIntegrals`
 supplying the convergence where the measurable route used
-`cauchySeq_truncIntegrals`. -/
+`cauchySeq_truncIntegrals` (deleted s905). -/
 
 /-- The clamp calculus as a linear map on its domain: the value at `x`
 is the limit of the clamped integrals `clampIntegral E N x`. Mirrors
-`integralLinearMap` verbatim. -/
+`integralLinearMap` (deleted s905) verbatim. -/
 noncomputable def clampLinearMap (E : ProjectionValuedMeasure H) :
     (clampDomain E) →ₗ[ℂ] H where
   toFun x := limUnder Filter.atTop (fun N : ℕ => clampIntegral E N (x : H))
@@ -631,7 +631,7 @@ noncomputable def clampLinearMap (E : ProjectionValuedMeasure H) :
 /-- **The clamp-based unbounded functional calculus** for the identity
 symbol: `∫ t dE` on the dense domain where the clamped integrals stay
 bounded, with value the limit of `∫ clampId N dE`. The additive parallel
-to the measurable `integralUnbounded E idℂ` — same UnboundedOperator
+to the measurable `integralUnbounded E idℂ` (deleted s905) — same UnboundedOperator
 shape, but every ingredient (bounded approximants, Cauchy leg, dense
 domain) rides the axiom-free continuous route. Certified free of BOTH
 PVM Mathlib-debt axioms in `PVMIntegrationAxiomAudit.lean`. -/
@@ -729,8 +729,8 @@ when `T`'s domain is exactly the clamp domain of `pvm` and the two
 operators agree there in weak (inner-product) form. This is the predicate
 the `SpectralMeasure.represents` field carries (s771); the wrapper
 `SpectralMeasure.RepresentsC` below restates it over a packaged
-`SpectralMeasure`. The measurable-grade sibling is `PVMRepresents`
-(`SpectralTheorem.lean`); that one keeps an `hsa` argument for
+`SpectralMeasure`. The measurable-grade sibling was `PVMRepresents`
+(`SpectralTheorem.lean`, deleted s905); that one kept an `hsa` argument for
 statement-compatibility with its s726 mk-form ancestors, while this
 predicate omits it — the tie itself never consumes self-adjointness. -/
 def PVMRepresentsC (T : UnboundedOperator H)
@@ -759,7 +759,7 @@ executes the fix recorded in that audit note: a `represents` field tying
 
 **Grade choice (load-bearing).** The field states the CLAMP-grade tie —
 the body of `SpectralMeasure.RepresentsC` below, inlined over `pvm` — not
-the measurable-grade `Represents` (`SpectralTheorem.lean`), whose statement
+the measurable-grade `Represents` (`SpectralTheorem.lean`, deleted s905), whose statement
 names `integralUnbounded` and would therefore bake both PVM Mathlib-debt
 axioms into every construction site. The clamp route is axiom-free; the
 diagonal witness discharges it via `diagPVM_representsC_diagOpMax`
@@ -848,15 +848,15 @@ structure JointSpectralMeasure (P : Fin 4 → UnboundedOperator H)
 /-! ### `RepresentsC`: the spectral-representation predicate over the clamp
 calculus (ST-A7 path-(b) Stage 3, s732)
 
-The sibling of `SpectralMeasure.Represents` (`SpectralTheorem.lean`),
-restated over `clampedIntegralUnbounded`. The measurable predicate's
-statement names `integralUnbounded idℂ idℂ_measurable`, whose definition
+The sibling of `SpectralMeasure.Represents` (`SpectralTheorem.lean`; deleted
+s905, road-001 step A), restated over `clampedIntegralUnbounded`. The measurable
+predicate's statement named `integralUnbounded idℂ idℂ_measurable`, whose definition
 rides BOTH PVM Mathlib-debt axioms — so every `Represents` instance
-statement-inherits them regardless of how it is proved. `RepresentsC`
+statement-inherited them regardless of how it was proved. `RepresentsC`
 names only the clamp calculus, certified free of both axioms; an instance
 of `RepresentsC` carries exactly the axioms of its own proof.
 
-**No symbol argument.** Where `Represents` passes the identity symbol
+**No symbol argument.** Where `Represents` passed the identity symbol
 explicitly (`integralUnbounded idℂ idℂ_measurable` — the measurable
 calculus is generic in `f`), the clamp calculus is monolithically ABOUT
 the identity: `clampId N` IS the clamped identity symbol, and
@@ -868,7 +868,7 @@ open ProjectionValuedMeasure in
 /-- **The clamp-calculus spectral-representation predicate**: `E` represents
 `T` when the domain of `T` is exactly the clamp domain of `E.pvm` and the
 two operators agree there in weak (inner-product) form. Mirrors
-`SpectralMeasure.Represents` binder-for-binder — domain-set equality plus
+`SpectralMeasure.Represents` (deleted s905) binder-for-binder — domain-set equality plus
 weak-form agreement with explicit membership binders on both sides
 (avoiding dependent-type coercion between the two domain submodules) —
 with `clampedIntegralUnbounded E.pvm` in place of
@@ -902,8 +902,8 @@ theorem SpectralMeasure.representsC_of_mk {T : UnboundedOperator H}
 
 `prop-2026-08-12-009` names the `weighted_stepFun_L2_convergence` migration
 for what it is: a **predicate swap**, not a proof reroute. `PVMRepresents`
-(`SpectralTheorem.lean`) is a *definition used as a hypothesis*, and its body
-names `integralUnbounded`; so every theorem quantifying over it carries both
+(`SpectralTheorem.lean`; deleted s905) was a *definition used as a hypothesis*, and its body
+named `integralUnbounded` (deleted s905); so every theorem quantifying over it carried both
 refuted axioms **through its type**, no matter how its proof is written.
 s815 set out to re-route those proofs onto the axiom-free bounded integral
 and measured that it would have moved nothing.

@@ -13,19 +13,6 @@
                 "integralBounded_not_indicatorCalculus"
             ],
             "retirement_road": "prop-2026-08-08-005 (approved s801, unexecuted since; road #1 of the s887 process reform). The one symbol the OS road integrates already has the convergence as a THEOREM (s826)."
-        },
-        {
-            "name": "integralBounded_indicatorBdd_tendsto_axiom",
-            "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-            "refuted_session": 803,
-            "refutation": "s803 — the symbol blows up off the dyadic grid; carriers nest strictly inside weighted_stepFun_L2_convergence's because this axiom's own STATEMENT names integralBounded (s833: 'an axiom with no proof can still be contaminated')",
-            "refutation_decls": [
-                "integralBounded_indicatorBdd_tendsto_axiom_yields_false"
-            ],
-            "refutation_namespaces": [
-                "IndicatorBddRefutation"
-            ],
-            "retirement_road": "same road as weighted_stepFun_L2_convergence (prop-2026-08-08-005)"
         }
     ],
     "retired": [
@@ -113,6 +100,22 @@
             "reproducer": "META/batch1-soundness-2026-09-08/findings/S8-fieldmap-REFUTATION-VERIFIED.lean.txt",
             "resolution": "DELETED under option (a) of prop-2026-09-09-002 (Mischa, 2026-09-17): the free scalar field's commonDomain narrowed from top to the finite-particle submodule scalarFPDomain = BoseFockSpace.finiteParticle (dense: finiteParticle_dense, pure kernel; vacuum_mem_finiteParticle; creation/annihilation invariance and additivity on it proved), map_add' and map_smul' of fieldMap are THEOREMS (segalFieldFn_map_add on the domain, segalFieldFn_smul everywhere), and poincareRep_domain became the ONE new true axiom freeScalarField_poincareRep_domain_axiom (retires with the SecondQuantization build, like poincareRep_axiom). Net: 2 false-or-retired axioms out, 1 true axiom in; ScalarField private axioms 15; freeScalarField_isWightman closure 16 named axioms, no sorryAx. The sibling freeScalarField_fieldMap_map_smul_axiom was TRUE and was retired to a theorem of the same name earlier in s904 (7659e3c22).",
             "authorized_by": "prop-2026-09-09-002 (level 3), approved by Mischa 2026-09-17 s904, option (a)"
+        },
+        {
+            "name": "integralBounded_indicatorBdd_tendsto_axiom",
+            "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+            "refuted_session": 803,
+            "refutation": "s803 — the symbol blows up off the dyadic grid; carriers nest strictly inside weighted_stepFun_L2_convergence's because this axiom's own STATEMENT names integralBounded (s833: 'an axiom with no proof can still be contaminated')",
+            "refutation_decls": [
+                "integralBounded_indicatorBdd_tendsto_axiom_yields_false"
+            ],
+            "refutation_namespaces": [
+                "IndicatorBddRefutation"
+            ],
+            "retirement_road": "same road as weighted_stepFun_L2_convergence (prop-2026-08-08-005)",
+            "deleted_session": 905,
+            "deleted_date": "2026-09-18",
+            "resolution": "DELETED (road-001 step D, road-2026-08-26-001, under the s826 standing authorization). Its last consumer was the wrapper integralBounded_indicatorBdd_tendsto, which went with the integralUnbounded bloc (integralUnbounded, integralDomain, integralDomain_dense, integralLinearMap, cauchySeq_truncIntegrals, norm_sq_truncIntegral_diff, inner_truncIntegrals_eq, integralBounded_indicatorBdd_in_domain) once every carrier of that bloc had a landed pure-kernel successor (pvmUnbOperator / pvmUnbDomain / pvmUnbOp and their lemmas, SpectralMeasure.lean, s902; pvmBorelOp_indicatorBdd_tendsto_axiom_form is the successor statement of the wrapper). The refutation record integralBounded_indicatorBdd_tendsto_axiom_yields_false and the IndicatorBddRefutation namespace stay in PVMIntegration.lean, stated in hypothesis form. Registry string removed from MathLibDebt.mathlibDebtItems; the ident-form assert_not_axiom pins on the axiom (PVMIntegration.lean x7) were removed with it; the string-form _matching pins elsewhere are vacuously green by design (deletion, not rename - the s797 spectral_theorem_axiom precedent)."
         }
     ]
 }
