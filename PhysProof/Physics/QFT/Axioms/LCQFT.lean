@@ -180,12 +180,25 @@ axiom PreservesOrientationM.placeholder
     {M N : GlobHypSpacetime} (map : M.carrier → N.carrier) :
     PreservesOrientationM map
 
-/-- A morphism in Loc: a causally convex isometric embedding.
+/-- A morphism in Loc — **as carried by this type**: an injective map of
+carriers, with causal convexity and orientation preservation as Props that
+default to their named placeholder axioms.
 
-For LCQFT to work, morphisms must preserve:
+For LCQFT to work, morphisms in the category Loc must preserve:
 1. The causal structure (order-preserving)
 2. The metric (isometric)
-3. Causal convexity (no "shortcuts" through the complement) -/
+3. Causal convexity (no "shortcuts" through the complement)
+
+**What this type does NOT carry (corrected s905, `prop-2026-08-20-003`).**
+Until s905 this docstring called a `LocMorphism` "a causally convex
+isometric embedding". It is not one: `GlobHypSpacetime` has no metric at
+all (its carrier is a bare type), so isometry is not even expressible here,
+and `locMorphism_need_not_be_isometric` below exhibits a `LocMorphism`
+between the underlying spacetimes of two Lorentzian ones whose map does not
+preserve the interval. The isometric notion is the additive companion
+`IsometricLocMorphism` (over `LorentzianGlobHypSpacetime`), which leaves this
+type and its every construction site unchanged — the s859
+`FaithfulEmbedding` / `VolumeFaithfulEmbedding` pattern. -/
 structure LocMorphism (M N : GlobHypSpacetime) where
   /-- The embedding map -/
   map : M.carrier → N.carrier
@@ -212,6 +225,72 @@ def LocMorphism.comp {M N P : GlobHypSpacetime}
   injective := Function.Injective.comp f.injective g.injective
   causallyConvex := CausallyConvexM.placeholder _
   preservesOrientation := PreservesOrientationM.placeholder _
+
+/-! ### The isometric companion (s905, `prop-2026-08-20-003`)
+
+`LocMorphism`'s docstring names isometry and its type cannot state it,
+because `GlobHypSpacetime` carries no metric. The companion adds the missing
+data at the resolution this layer can express — a squared-interval function
+on the carrier (the Synge world function up to a factor, signature
+`(-,+,+,+)`: negative timelike) — and an isometry field preserving it. Not
+a smooth Lorentzian metric (charter Layer 7); the strongest isometry
+statement a bare-carrier spacetime can carry. Additive: no existing type
+or construction site changes. Approved by Mischa 2026-09-18. -/
+
+/-- A globally hyperbolic spacetime together with its squared interval. -/
+structure LorentzianGlobHypSpacetime extends GlobHypSpacetime where
+  /-- The squared Lorentzian interval `σ(x, y)` between two points. -/
+  interval : carrier → carrier → ℝ
+  /-- The interval is symmetric. -/
+  interval_symm : ∀ x y, interval x y = interval y x
+  /-- A point is at zero interval from itself. -/
+  interval_self : ∀ x, interval x x = 0
+
+/-- **An isometric Loc morphism**: a `LocMorphism` of the underlying
+spacetimes that preserves the squared interval — the condition
+`LocMorphism`'s docstring names and its type omits. -/
+structure IsometricLocMorphism (M N : LorentzianGlobHypSpacetime)
+    extends LocMorphism M.toGlobHypSpacetime N.toGlobHypSpacetime where
+  /-- Isometry: the interval between image points equals the interval
+  between the points. -/
+  isometric : ∀ x y, N.interval (map x) (map y) = M.interval x y
+
+/-- The identity is isometric. -/
+def IsometricLocMorphism.id (M : LorentzianGlobHypSpacetime) : IsometricLocMorphism M M where
+  toLocMorphism := LocMorphism.id M.toGlobHypSpacetime
+  isometric := fun _ _ => rfl
+
+/-- Isometric Loc morphisms compose. -/
+def IsometricLocMorphism.comp {M N P : LorentzianGlobHypSpacetime}
+    (f : IsometricLocMorphism N P) (g : IsometricLocMorphism M N) :
+    IsometricLocMorphism M P where
+  toLocMorphism := LocMorphism.comp f.toLocMorphism g.toLocMorphism
+  isometric := fun x y => by
+    change P.interval (f.map (g.map x)) (f.map (g.map y)) = M.interval x y
+    rw [f.isometric, g.isometric]
+
+/-- The timelike line: carrier `ℝ`, squared interval `-(x - y)²`. -/
+noncomputable def timelikeLine : LorentzianGlobHypSpacetime where
+  carrier := ℝ
+  dim := 1
+  interval := fun x y => -(x - y) ^ 2
+  interval_symm := fun x y => by ring
+  interval_self := fun x => by ring
+
+/-- **The base type does not carry isometry — a guard, not a sentence.**
+The dilation `t ↦ 2t` of the timelike line is an injective map, hence a
+`LocMorphism` of the underlying spacetimes (convexity and orientation are
+placeholder-discharged), and it scales the interval by 4. So a
+`LocMorphism` need not be an isometry; `IsometricLocMorphism` is the type
+that says it is. -/
+theorem locMorphism_need_not_be_isometric :
+    ∃ f : LocMorphism timelikeLine.toGlobHypSpacetime timelikeLine.toGlobHypSpacetime,
+      ∃ x y, timelikeLine.interval (f.map x) (f.map y) ≠ timelikeLine.interval x y := by
+  refine ⟨{ map := fun t : ℝ => 2 * t
+            injective := fun (a b : ℝ) (h : (2 : ℝ) * a = 2 * b) =>
+              (mul_left_cancel₀ two_ne_zero h : a = b) }, (0 : ℝ), (1 : ℝ), ?_⟩
+  show -((2 : ℝ) * 0 - 2 * 1) ^ 2 ≠ -((0 : ℝ) - 1) ^ 2
+  norm_num
 
 -- ============================================================
 -- THE LCQFT FUNCTOR
@@ -690,5 +769,8 @@ assert_no_sorry minkowski_recovers_poincare
 assert_no_sorry relative_cauchy_evolution
 assert_no_sorry minkowski_recovers_poincare_unconditional
 assert_no_sorry relative_cauchy_evolution_unconditional
+-- s905 (prop-2026-08-20-003): the isometric companion and its guard.
+assert_no_sorry locMorphism_need_not_be_isometric
+assert_no_sorry IsometricLocMorphism.comp
 end PhysProof.LCQFT
 -- ============================================================

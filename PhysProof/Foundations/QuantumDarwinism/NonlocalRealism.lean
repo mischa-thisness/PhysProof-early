@@ -1,6 +1,7 @@
 import PhysProof.Physics.Quantum.BellTheorem
 import PhysProof.Foundations.QuantumDarwinism.Einselection
 import PhysProof.Foundations.QuantumDarwinism.Envariance
+import PhysProof.Foundations.QuantumDarwinism.Redundancy
 
 /- @dashboard
 id: nonlocal_realism
@@ -173,10 +174,21 @@ none of which involve hidden variables:
 3. **Redundancy**: pointer state info copied to many environment fragments
 4. **Objectivity**: multiple observers agree (consensus, not pre-existence)
 
-This structure formalizes the complete chain, parameterized by
-the system/environment Hilbert spaces and pointer state dimension.
-Unlike the previous bare-Prop version, each field now carries
-mathematical content that cannot be satisfied by `True`. -/
+This structure formalizes the chain, parameterized by the
+system/environment Hilbert spaces and pointer state dimension. Unlike the
+previous bare-Prop version, each field now carries mathematical content that
+cannot be satisfied by `True`.
+
+**Which stages this type carries (corrected s905, `prop-2026-08-20-004`).**
+Until s905 the sentence above read "formalizes the complete chain". It
+carries stages 1–2 (`decoherence_model`, `has_decoherence`), stage 3 only
+through `PureDecoherenceModel`'s own fields, the Born rule from envariance,
+and the Bell obstruction — and NO field for stage 4, Objectivity: nothing
+here says that multiple observers can learn the pointer state. The
+companion `ObjectiveQuantumToClassicalChain` below adds it, using the
+tree's own formal definition of objectivity (`HasQuantumDarwinism`,
+Redundancy.lean) with redundancy at least two; this type and its uses are
+unchanged. -/
 structure QuantumToClassicalChain (d : ℕ) (H_S H_E : Type*)
     [NormedAddCommGroup H_S] [InnerProductSpace ℂ H_S] [FiniteDimensional ℂ H_S]
     [NormedAddCommGroup H_E] [InnerProductSpace ℂ H_E] [FiniteDimensional ℂ H_E] where
@@ -235,6 +247,50 @@ theorem quantum_classical_without_LHV
       model.correlation 1 1 = quantumCorrelation_singlet (π / 2) (-(π / 4)) :=
   ⟨chain.has_decoherence, chain.no_hidden_variables⟩
 
+/-- **The quantum-to-classical chain with stage 4 (Objectivity) carried.**
+(s905, `prop-2026-08-20-004`, approved by Mischa 2026-09-18 as an additive
+companion.) Extends `QuantumToClassicalChain` with a quantum-Darwinism setup
+of `N` environment fragments whose redundancy `R_δ` is at least `R₀ ≥ 2`:
+the system's classical information is available, to accuracy `1 - δ`, to at
+least two observers each reading a disjoint fragment — "multiple observers
+agree", in the form `HasQuantumDarwinism` defines it.
+
+**Honest scope.** The Darwinism setup is a separate object: nothing here pins
+its system to the chain's `H_S` or its fragment entropies to partial traces
+of the decoherence model's global state. That pinning needs the partial-trace
+map from a `PureDecoherenceModel` to fragment von Neumann entropies, which
+is not built; until it is, this companion asserts that an objective
+Darwinism structure accompanies the chain, not that the chain produces it.
+And like its base type, it has no exhibited instance yet. -/
+structure ObjectiveQuantumToClassicalChain (d : ℕ) (H_S H_E : Type*)
+    [NormedAddCommGroup H_S] [InnerProductSpace ℂ H_S] [FiniteDimensional ℂ H_S]
+    [NormedAddCommGroup H_E] [InnerProductSpace ℂ H_E] [FiniteDimensional ℂ H_E]
+    (N : ℕ) extends QuantumToClassicalChain d H_S H_E where
+  /-- Stage 3 made explicit: the environment as `N` fragments (system and
+  fragment spaces in `Type`, like the chain's own). -/
+  darwinism : QuantumDarwinism.QDarwinismSetup.{0, 0} N
+  /-- Information deficit tolerated by each observer. -/
+  δ : ℝ
+  δ_nonneg : 0 ≤ δ
+  δ_lt_one : δ < 1
+  /-- The redundancy floor. -/
+  R₀ : ℝ
+  /-- "Multiple observers": at least two independent fragments suffice. -/
+  two_le_R₀ : 2 ≤ R₀
+  /-- Stage 4, Objectivity: the redundancy is at least `R₀`. -/
+  objectivity : QuantumDarwinism.HasQuantumDarwinism darwinism δ R₀
+
+/-- Objectivity, projected: in an `ObjectiveQuantumToClassicalChain` the
+system's information is redundantly recorded at least twice. An accessor on
+the structure, not an independent result. -/
+theorem ObjectiveQuantumToClassicalChain.redundancy_ge_two
+    {d : ℕ} {H_S H_E : Type*}
+    [NormedAddCommGroup H_S] [InnerProductSpace ℂ H_S] [FiniteDimensional ℂ H_S]
+    [NormedAddCommGroup H_E] [InnerProductSpace ℂ H_E] [FiniteDimensional ℂ H_E]
+    {N : ℕ} (c : ObjectiveQuantumToClassicalChain d H_S H_E N) :
+    2 ≤ QuantumDarwinism.redundancy c.darwinism c.δ :=
+  le_trans c.two_le_R₀ c.objectivity
+
 /-! ## Part III: The categorical distinction -/
 
 /-- **The categorical distinction between Wheeler and Zuse.**
@@ -267,5 +323,7 @@ theorem wheeler_survives_bell :
 assert_no_sorry wheeler_bit_not_hidden_variable
 assert_no_sorry quantum_classical_without_LHV
 assert_no_sorry wheeler_survives_bell
+-- s905 (prop-2026-08-20-004): the stage-4 companion's projection.
+assert_no_sorry ObjectiveQuantumToClassicalChain.redundancy_ge_two
 
 end PhysProof
