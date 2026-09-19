@@ -42,9 +42,35 @@ if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then
 fi
 
 HB_FILE="$PROJECT_DIR/heartbeats.json"
-# Regenerate if missing so callers don't have to.
-if [ ! -f "$HB_FILE" ] && [ -f "$DIR/extract-heartbeats.py" ]; then
-    python3 "$DIR/extract-heartbeats.py" >/dev/null 2>&1 || true
+# Regenerate if missing OR STALE so callers don't have to.
+#
+# s906 fix: this block used to read `[ ! -f "$HB_FILE" ]` alone, so it
+# regenerated only when heartbeats.json did not exist — never when it was
+# merely out of date — while the header three lines above promised
+# "Regenerate heartbeats.json first (extract-heartbeats.py) if stale."
+# The effect was that this "dedicated fast path so the live dashboard's
+# HEARTBEATS frame updates on every heartbeat" published whatever the file
+# happened to contain, and a freshly written heartbeat reached the dashboard
+# only if some OTHER caller had regenerated first. Caught by publishing
+# heartbeat 667 and reading `latest_label` back as 666.
+#
+# The extractor costs about 0.1s on the full 666-entry file, so the staleness
+# test is the only thing standing between correct and cheap: regenerate when
+# the source is newer than the artifact, and unconditionally when `stat`
+# cannot answer.
+if [ -f "$DIR/extract-heartbeats.py" ]; then
+    _hb_src="$PROJECT_DIR/heartbeats.md"
+    _hb_regen=0
+    if [ ! -f "$HB_FILE" ]; then
+        _hb_regen=1
+    elif [ -f "$_hb_src" ]; then
+        if [ "$_hb_src" -nt "$HB_FILE" ]; then
+            _hb_regen=1
+        fi
+    fi
+    if [ "$_hb_regen" = "1" ]; then
+        python3 "$DIR/extract-heartbeats.py" >/dev/null 2>&1 || true
+    fi
 fi
 if [ ! -f "$HB_FILE" ]; then
     log_result "SKIP no-heartbeats-json"
