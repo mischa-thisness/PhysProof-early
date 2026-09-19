@@ -94,3 +94,43 @@ registry entry → `retired`, DIRECTIVES s826 → superseded.
    deletion.
 7. `symTrunc` (SpectralMeasure) and `tfc` (SpectralTheorem) have identical
    bodies in two modules.
+
+---
+
+## Execution (session 905, steps A–D; merge 1627015f9)
+
+`u3b-deleted-names.txt` pairs every deleted declaration with its successor;
+`u3b-exec.progress.md` is the per-step checkpoint file.
+
+| Step | Commit | What came out | Build |
+|---|---|---|---|
+| A | `41dda119a` | the 7 `Represents`-quantified terminal sites, `SpectralMeasure.Represents`, `PVMRepresents`, `borelFunctionalCalculus`; `RiemannHypothesis` `#check` retargeted; gate roster −10 | 8298 + 2961 jobs, 0 errors |
+| B | `0167f0b36` | the tfc chain (7) + the orphaned private axiom `tendsto_product_tfc_axiom` and its Mathlib-debt registry string | 2998 jobs, 0 errors |
+| C | `69c8b4db7` | the 4 PVMIntegration leaves; the `SpectralGeneralCaseAudit` nesting controls **re-pointed**, not deleted | 8298 jobs, 0 errors |
+| D | `08c4377f5` | `integralUnbounded` + its 9-member private tail + the wrapper, and — its sole consumer gone — the kernel-refuted axiom `integralBounded_indicatorBdd_tendsto_axiom`; registry entry → `retired` | 8298 jobs, 0 errors |
+
+Full build in the worktree at step D: **8741 jobs, 0 errors**, confinement gate
+green. Fresh census (`make axiom-carriers` then `make warrant-empty`):
+
+| | before | after A–D |
+|---|---|---|
+| carriers | 45 | **11** (9 actionable + 2 refutation artifacts) |
+| actionable | 40 | **9** |
+| headline contamination | 12 | **4** |
+
+The four remaining headline carriers are `integralBounded`, its `_adjoint` and
+`_comp`, and `stepApprox_convergence` — step E, whose only obstacle is that the
+three refutation artifacts still consume them and must be restated over their
+already-landed axiom-free cores first.
+
+**Instrument finding.** `make warrant-empty` reads a *cached* census: run against
+the stale `.axiom-closure-census.json` it listed ten already-deleted
+declarations as live carriers. `make axiom-carriers` first, always — the road's
+U1 note says so and the freshness line in the output (`census … (0.0d old)`) is
+the check.
+
+**Process finding.** The agent executing this died at the session limit after
+step D's build passed and before its commit. Because every step was committed as
+it landed and the checkpoint file recorded the build verdicts, finishing by hand
+cost one commit and one build, not a re-run. Commit-early is what made the death
+cheap (memory `agent_death_is_cheap_when_committed`).

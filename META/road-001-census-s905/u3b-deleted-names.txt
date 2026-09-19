@@ -1,0 +1,41 @@
+# deleted_name -> successor_name (road-001 steps A-D, s905)
+# --- step A (terminals) ---
+spectralGenerator_extends -> spectralGenerator_extends_borel
+spectralGenerator_restriction -> spectralGenerator_restriction_borel
+stones_theorem_forward -> stones_theorem_forward_borel
+spectralGenerator_extends_unconditional -> spectralGenerator_extends_borel_unconditional
+spectralGenerator_restriction_unconditional -> spectralGenerator_restriction_borel_unconditional
+stones_theorem_forward_unconditional -> stones_theorem_forward_borel_unconditional
+functionalCalculus_polynomial -> functionalCalculus_polynomial_borel
+SpectralMeasure.Represents -> SpectralMeasure.RepresentsBorel
+PVMRepresents -> PVMRepresentsBorel
+borelFunctionalCalculus -> pvmUnbFunctionalCalculus
+# guards/probes removed with their subjects (step A): StonesTheorem #check @stones_theorem_forward_unconditional, assert_no_sorry x3 (_unconditional trio), assert_uses_axiom_matching spectralGenerator_extends; SpectralTheorem #print axioms functionalCalculus_polynomial, assert_uses_axiom_matching functionalCalculus_polynomial; SpectralGeneralCaseAudit assert_uses_axiom_matching PVMRepresents x2; Targets/RiemannHypothesis #check retargeted to @SpectralMeasure.RepresentsBorel
+# --- step B (tfc chain, SpectralTheorem) ---
+tendsto_tfc -> tendsto_pvmUnbOp (SpectralMeasure.lean, s902)
+cauchySeq_tfc -> cauchySeq_pvmBorelOp_symTrunc (symTrunc has the identical body to tfc)
+inner_tfc_eq -> norm_pvmBorelOp_apply_sq (the Pythagorean step inside cauchySeq_pvmBorelOp_symTrunc)
+ib_fun_indep -> pvmBorelOp_congr (f1 = f2, same bound)
+ib_indep -> pvmBorelOp_congr' (witness/proof irrelevance, any bounds)
+integralUnbounded_eq_limUnder -> tendsto_pvmUnbOp (the limit statement directly; no limUnder unfolding needed)
+norm_integralBounded_le -> norm_pvmBorelOp_apply_le_sharp (same C, every symbol; census correction s905)
+tendsto_product_tfc_axiom -> (orphaned private axiom, zero consumers since s902; its former consumer tendsto_product_tfc has successor pvmBorelOp_mul); registry string removed from MathLibDebt.mathlibDebtItems (mathlibDebtCount is .length, no literal to adjust)
+# guards removed with their subjects (step B): SpectralTheorem commented-out assert_no_sorry ib_indep / norm_integralBounded_le lines; gate roster -8
+# --- step C (PVMIntegration leaves) ---
+cauchySeq_stepApprox_measurable -> pvmBorelOp (the bounded Borel calculus, s902, needs no step-approximation Cauchy lemma; the measurable-f Cauchy claim IS the refuted content — its _fixed form stays for step E)
+integralBoundedContinuous_eq_integralBounded -> pvmBorelOp_eq_integralBoundedContinuous (the clean-side agreement)
+integralBounded_one -> pvmBorelOp_one
+integralBounded_tendsto_stepApprox -> integralBoundedContinuous_tendsto_stepApprox (continuous f; pure) / pvmBorelOp has no step approximations
+# guards (step C): PVMIntegration assert_no_sorry cauchySeq_stepApprox_measurable removed; PVMIntegrationAxiomAudit #print axioms integralBoundedContinuous_eq_integralBounded removed; SpectralGeneralCaseAudit nesting-claim controls (assert_uses_axiom_matching + assert_not_axiom_matching on integralBounded_one) RE-POINTED to integralBounded, which carries exactly the first axiom, so the 34 ⊊ 70 witness survives; gate roster -4
+# --- step D (integralUnbounded bloc + the second refuted axiom, PVMIntegration) ---
+integralUnbounded -> pvmUnbOperator (SpectralMeasure.lean, s902)
+integralDomain (private) -> pvmUnbDomain
+integralDomain_dense (private) -> pvmUnbDomain_dense
+integralLinearMap (private) -> pvmUnbOp
+cauchySeq_truncIntegrals (private) -> cauchySeq_pvmBorelOp_symTrunc
+norm_sq_truncIntegral_diff (private) -> norm_pvmBorelOp_apply_sq
+inner_truncIntegrals_eq (private) -> norm_pvmBorelOp_apply_sq
+integralBounded_indicatorBdd_in_domain (private) -> mem_pvmUnbDomain
+integralBounded_indicatorBdd_tendsto -> pvmBorelOp_indicatorBdd_tendsto_axiom_form
+integralBounded_indicatorBdd_tendsto_axiom -> DELETED (refuted s803; sole code consumer was the wrapper above, re-grepped after the bloc came out: only its own decl, prose, and string-literal _matching pins remained); refutation record integralBounded_indicatorBdd_tendsto_axiom_yields_false + IndicatorBddRefutation stay; .refuted-axioms.json entry moved axioms -> retired (deleted_session 905); MathLibDebt registry string -> tombstone comment
+# guards (step D): PVMIntegration 7 ident-form assert_not_axiom pins on the deleted axiom removed (pvmBorelOp_indicatorBdd_tendsto_axiom_form x1, offDiagIntegral_* x6), assert_no_sorry integralBounded_indicatorBdd_tendsto removed, commented-out guards on the private tail removed; PVMIntegrationAxiomAudit + SpectralGeneralCaseAudit positive controls on integralUnbounded RE-POINTED to integralBounded for the first axiom, second-axiom controls removed (string _matching pins on that axiom now vacuous by design, s797 precedent, said in the adjacent comments); gate roster -10
