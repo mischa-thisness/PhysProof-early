@@ -785,7 +785,8 @@ noncomputable def diagonalBKSpectralMeasure :
     field's own type now carries the clamp-grade tie (prop-2026-07-27-001)
     and a parallel `RepresentsC` field would be vacuous
     (`SpectralMeasure.representsC_of_mk` discharges it for every value).
-    The witness shape no longer statement-inherits either PVM debt axiom. -/
+    The witness shape no longer statement-inherits either kernel-refuted
+    PVM axiom. -/
 theorem diagonalBKSpectralMeasure_representsC :
     diagonalBKSpectralMeasure.RepresentsC
       UnboundedOperator.zetaDiagonalOperator
@@ -806,8 +807,8 @@ theorem diagonalBKSpectralMeasure_representsC :
       `DiagonalRepresents` bridge, no `spectral_theorem_axiom`); since
       s771 it carries the clamp-grade tie INSIDE the field
       (`diagOpMaxSpectralMeasure`), and the former standalone measurable
-      `represents` field is retired with its two PVM-integration debt
-      axioms (approved prop-2026-07-23-002; the standalone measurable
+      `represents` field is retired with its two kernel-refuted
+      PVM-integration axioms (approved prop-2026-07-23-002; the standalone measurable
       theorem was itself deleted s888, prop-2026-08-12-009);
     * `zerosAreEigenvalues` — genuine: each nontrivial zero's `isZero`
       field feeds `zetaZero_im_mem_pointSpectrum`, whose eigenvector is
@@ -833,8 +834,8 @@ noncomputable def diagonalBerryKeatingOperator :
     Significance (statement-verification, not number theory): this shows
     the conclusion of `berryKeatingConjecture_unconditional` does NOT
     capture the Berry-Keating conjecture. Axiom trail printed in the
-    inline-validation block: PURE KERNEL since s808 — the two
-    PVM-integration Mathlib-debt axioms left with the s771 retirement of
+    inline-validation block: PURE KERNEL since s808 — the two kernel-refuted
+    PVM-integration axioms left with the s771 retirement of
     the standalone `represents` field, and Nelson left when
     `diagOpMax_isSelfAdjoint` was re-proved directly;
     `spectral_theorem_axiom` retired via the constructive
@@ -1034,9 +1035,10 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 -- Session 711 axiom hygiene, tightened s726: the diagonal witness must NOT
 -- depend on berry_keating_operator_existence_axiom NOR (since the s726
 -- re-founding on the constructive diagPVM + Represents bridge) on
--- spectral_theorem_axiom — only on the two PVM-integration Mathlib-debt
--- axioms (statement-level dependencies of Represents itself, deleted s905) nor the
--- Nelson axiom — since s808 the closure is the kernel set alone. This is
+-- spectral_theorem_axiom — nor on the two kernel-refuted PVM-integration
+-- axioms (statement-level dependencies of Represents itself; deleted s905
+-- and s906 respectively) nor on the Nelson axiom — since s808 the closure is
+-- the kernel set alone. This is
 -- the machine-checked content of the
 -- statement-verification catch: bare BerryKeatingOperator existence
 -- carries no Berry-Keating debt, and now no spectral-theorem debt either.

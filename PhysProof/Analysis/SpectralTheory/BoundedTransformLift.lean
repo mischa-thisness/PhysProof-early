@@ -1383,8 +1383,8 @@ s771, so this theorem now formally supersedes
 `constructSpectralPVM_domain_scalarMeasure_axiom`
 (`SpectralTheorem.lean`, which carries the SUPERSEDED banner). Control
 pair: `SpectralGeneralCaseAudit.lean` §12 — this theorem's closure is
-machine-checked free of the superseded axiom, both PVM-integration debt
-axioms, and `spectral_theorem_axiom`; the legacy private wrapper still
+machine-checked free of the superseded axiom, both kernel-refuted
+PVM-integration axioms (deleted s905 and s906), and `spectral_theorem_axiom`; the legacy private wrapper still
 rides its axiom (presence pin, same file as the axiom). -/
 theorem mem_domain_iff_integrable_sq (x : H) :
     x ∈ (T.domain : Set H)
@@ -1436,8 +1436,8 @@ operator-grade tie is Stage 3's question (`RepresentsCB`, descope valve open,
 landscape changed by s771 — see the program doc's close-out).
 
 **Statement hygiene.** `RepresentsB` names only `BorelPVM.scalarPVMMeasureB`
-and Bochner integration — neither PVM-integration debt axiom, and not
-`spectral_theorem_axiom`, can enter through the statement. The witness's
+and Bochner integration — neither kernel-refuted PVM-integration axiom, and
+not `spectral_theorem_axiom`, can enter through the statement. The witness's
 closure is machine-checked against all three in `SpectralGeneralCaseAudit.lean`
 §12 alongside the construction's own pins. -/
 

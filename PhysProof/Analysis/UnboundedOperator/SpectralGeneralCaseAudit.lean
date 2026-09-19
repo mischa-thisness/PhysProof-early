@@ -378,8 +378,8 @@ assert_not_axiom_matching
 
 /-! **Stage-2b pins (s772).** The packaged scalar-grade tie and its existence
 theorem carry exactly the construction's closure: free of the axiom the §14
-iff superseded, of both PVM-integration debt axioms, and of
-`spectral_theorem_axiom`. The statement of `RepresentsB` names only
+iff superseded, of both kernel-refuted PVM-integration axioms (deleted s905
+and s906), and of `spectral_theorem_axiom`. The statement of `RepresentsB` names only
 `scalarPVMMeasureB` and Bochner integration, so nothing can re-enter through
 the statement side either. -/
 
