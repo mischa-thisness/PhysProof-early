@@ -1,0 +1,264 @@
+# Session 906 — 2026-09-19 — the instrument was in the wrong room
+
+## Goal
+
+The briefing carried no proof primary. All seven ranked targets were fatigued
+walls and `.session-execution-plan.json` read `primary: null`, so the session
+took the carry-forward instead: **step E of road-001**, the last unit of the
+programme Mischa authorized in s826 — delete the kernel-refuted axiom
+`weighted_stepFun_L2_convergence` and the construction built on it, and move
+`make warrant-empty` to zero.
+
+That is what the session did first. What it turned into was a session about
+**instruments**: four separate cases where the thing doing the measuring was
+wrong, or was pointed somewhere it could not see, and the measurement looked
+fine anyway.
+
+**Outcome:** road-001 unit U6 landed and `make warrant-empty` reads **0** —
+zero carriers, zero actionable, zero headline contamination, over a census
+regenerated after the deletion. `.refuted-axioms.json` `axioms[]` is now
+**empty**: no kernel-refuted axiom is declared anywhere in the library, closing
+a programme opened in s800. Two further road-001 units landed by a route
+nobody had noticed. The open-proposal queue went 9 → 5. A new road opened with
+five of its seven units under construction. Five commits, all pushed to both
+remotes.
+
+## What we proved
+
+### 1. road-001 U6 — the last refuted axiom is gone (commit `a44af0465`)
+
+765 lines deleted from `PVMIntegration.lean`: the axiom itself, `integralBounded`
+and its `_adjoint` / `_comp` / `_eq_pvmIntegralOp`, `stepApprox_convergence`, and
+`cauchySeq_stepApprox_measurable_fixed`. Full build green at 8751 jobs.
+
+The landed successor was already in the tree: the pure-kernel `pvmBorelOp` /
+`pvmBorelOpB` calculus (s902), whose `pvmBorelOpB_isIndicatorCalculus` proves the
+very predicate the refutation shows `integralBounded` fails.
+
+**The refutation got stronger, not weaker.** `integralBounded_not_indicatorCalculus`
+named the deleted definition and could not survive it. Restated as
+`stepApproxLimit_not_indicatorCalculus`, it is now quantified over ANY
+construction `I` that reads the `stepApprox` limit, rather than over the one
+definition that happened to do so — with `stepApproxLimitCandidate` / `_spec` as
+a non-vacuity witness, so the refuted premise is inhabited rather than empty.
+Both `assert_pure_kernel`. A `show` before the `rw` is load-bearing: `atomWitness`
+IS the indicator definitionally, and `rw` will not cross that bridge
+(PROOF-PATTERNS H2).
+
+### 2. The two bounded Borel calculi are one operator (commit `054b59ccf`)
+
+PhysProof built the bounded Borel functional calculus **twice**, on two lines
+that ran in parallel and never met: `pvmBorelOp` (SpectralMeasure.lean, s902) and
+`offDiagOp` (OffDiagOperator.lean). The s905 merge recorded in road-001's ledger
+that "no theorem in either line relates them", and left three units open to
+re-prove each line's results on the other — priced at ~120, ~200 and ~300 lines.
+
+They did not need re-proving. Each is characterised by the SAME identity,
+`⟪x, T y⟫ = offDiagIntegral E f x y`, stated in exactly those words on both sides,
+and `offDiagOp` already carried `eq_offDiagOp_of_inner`: that identity determines
+the operator. New module `CalculusIdentification.lean`, four theorems, all pure
+kernel:
+
+| | theorem | priced at | actual |
+|---|---|---|---|
+| — | `pvmBorelOp_eq_offDiagOp` | — | 1 line |
+| main → other | `offDiagOp_mul` | ~200 lines (U3a-iii) | 6 lines |
+| main → other | `offDiagOp_eq_integralBoundedContinuous` | ~120 lines (U3a-ii) | 2 lines |
+| other → main | `pvmBorelOp_adjoint` | not previously stated | 2 lines |
+
+The last row is the one worth noticing. The transfer is not a courtesy the older
+line extends to the newer one: `pvmBorelOp` had self-adjointness only for real
+symbols, and the general `(T_f)* = T_{conj f}` was proved on the other line with
+no counterpart here. Two constructions of the same object prove different
+theorems about it, and identifying them is what lets each keep the other's.
+
+The module exists as a separate file because `PVMIntegration` and
+`OffDiagOperator` are siblings under `SpectralMeasure` and neither imports the
+other — nothing in the tree could see both calculi at once until now.
+
+### 3. Four instrument failures, found and fixed
+
+This is the session's actual subject.
+
+**(a) The retirement trigger that could never fire.** The s826 directive said to
+retire itself once `#axiom_carriers weighted_stepFun_L2_convergence` reads zero.
+It cannot: while the axiom exists the sweep counts it as its own carrier, and
+once deleted the name no longer resolves, so the command errors instead of
+printing 0. Unsatisfiable before the work, unaskable after it. The same shape one
+level down killed the 127-line `assert_axiom_carriers_confined` block — a
+confinement gate needs its axiom to exist, and the string form reports STALE
+PATTERN once it does not. New command `assert_axiom_retired`: fails the build if
+any axiom matching the name is declared anywhere in the environment. **Absence
+becomes the checked thing.**
+
+**(b) The gate I wrote at 11am, blind by 4pm** (commit `0fc8536f0`).
+I ran the negated control on `assert_axiom_retired` — on an axiom that IS
+declared — from a file that did not import the declaring module. **It passed.**
+The command reads the environment of the file it sits in, so it is exactly as
+strong as that file's imports; in a leaf module it passes vacuously, and a
+vacuous pass is indistinguishable from a real one. Re-run with the module
+imported it failed correctly, resolving even the mangled `_private.…` name. The
+gate is sound; its PLACEMENT is load-bearing, and nothing said so. Both runs are
+committed as probes rather than described.
+
+**(c) A kernel-refuted axiom labelled "Mathlib Debt"** (commit `b9c4699bb`).
+`axiom-stratification.py` hardcoded `if 'weighted_stepFun' in name or 'stepFun' in
+name: return 2` — level 2, published as "Mathlib Debt", trust weight 0.85 — for
+an axiom that had been kernel-refuted since s800. Debt is mathematics we have not
+built yet; this was mathematics that is not true. Now registry-driven, with a new
+level 7 "Kernel-Refuted" checked immediately after the Lean kernel axioms and
+weighted 0.00. Validated by both controls: with the live (now empty) registry a
+real axiom classifies at 5, not 7; registered as refuted, the same axiom
+classifies at 7 with its refutation decls quoted.
+
+**(d) A logger that might have been silent for 19 days** (no commit — a
+measurement). `META/review-2026-08-31.md` said of the stop-reason log: "cannot
+distinguish a clean loop from a silent logger." Distinguished by mutation: lifted
+`log_stop_reason` out of `session-loop.sh` into a scratch harness with a scratch
+log and called it three times. It appended, and collapsed the same-kind repeat
+into `(xrepeat 2)` exactly as designed. The instrument is live, so the silence is
+the good reading.
+
+### 4. The prose caught up with the mathematics (commit `5e34c31c2`)
+
+The last 8 lines calling the two refuted PVM axioms "Mathlib debt" — in three
+spectral modules and four places in the Riemann target. Every one was making a
+TRUE negative claim (this closure is free of them), so no certification changed;
+what changed is that a reader is no longer told the excluded thing was a missing
+lemma. One had decayed across an earlier partial edit into `"nor … only on …
+nor"`, which reads as the opposite of what the paragraph proves.
+`detect-refuted-called-debt` now reads **0 unsuppressed in both categories** over
+441 files.
+
+## What we advanced but didn't complete
+
+**road-2026-09-19-001 — weak Cauchy interlacing, in count form.** Opened this
+session to retire the private axiom `countEigsBelow_eq_spectrum_count` by
+building the mathematics it stands in for. The s905 brick covers unreduced
+tridiagonal matrices via a polynomial route that cannot reach general Hermitian:
+its interlacing comes from the three-term recurrence, and general Hermitian
+eigenvalues interlace only WEAKLY and may repeat. The missing theorem —
+*the number of eigenvalues below any threshold changes by 0 or 1 when you pass to
+the leading principal submatrix* — is in neither Mathlib nor PhysProof.
+
+Seven salvage units; the construction is under way in
+`META/sturm-interlace-s906/`, following the s905 design panel's inertia route
+(plan 1, confidence 0.90) rather than the in-house Courant–Fischer file, which
+the panel priced out: its helpers are stated for an abstract Hilbert space and
+`LinearMap.IsSymmetric`, while `Matrix.IsHermitian.eigenvalues` goes through an
+opaque `Fintype.equivOfCardEq`.
+
+**Queue hygiene.** Open proposals 9 → 5. Four withdrawn with the measurement
+pasted into the resolution note — three overtaken by landed work (verified
+against the tree, not the journals), one re-measured clean one day before it
+would have expired into a silent rejection. A fifth was split: its landed third
+stopped riding with its two gated ones, which refile unchanged in scope as
+`prop-2026-09-19-002` (a public count — gated by s837, so it asks rather than
+acts).
+
+## What worked / what didn't
+
+**Worked: improving on the inherited plan rather than executing it.** s905's
+carry-forward said to delete the 111 ident-form pins along with the axiom. I
+measured first: every one of the 111 subjects is pure-kernel TODAY, so each pin
+converts to `assert_pure_kernel` — "exactly the kernel three" instead of "not
+this one axiom" — and the two audit files keep their certificates with a stronger
+claim. 19 were dropped only because the subject already carried the stronger
+guard, verified line by line.
+
+**Worked: running the control the other way.** Three of this session's four
+instrument findings came from negated controls, not from reading code. The
+stratification fix, the logger, and the gate-placement finding were all invisible
+to inspection and obvious to a test.
+
+**Didn't work: trusting a report's prescribed action.** The recon fleet's
+"apply the patch BEFORE deleting the axiom, so the surface reads Kernel-Refuted
+for one recorded run" was already impossible when it arrived — the working tree
+had deleted the axiom an hour earlier, which the fleet's own verifier caught and
+reported as a refuted claim. The patch was still right; its stated sequencing was
+not.
+
+## In plain language
+
+**The session's subject was instruments that report green while looking at
+nothing.** A smoke alarm that has not sounded in three weeks tells you nothing
+until you press the test button. A metal detector mounted at a door nobody walks
+through sweeps clean every time. A safety inspection that lists one banned
+ingredient passes a dish full of every other one.
+
+Four of those turned up today, and in each case the fix was the same move: make
+the instrument fail on purpose and watch. The alarm rang, the detector turned out
+to be at the wrong door, and the inspection form was rewritten to list every
+ingredient rather than one.
+
+The mathematics underneath: PhysProof had an assumption it had already PROVED
+false — not merely unproven, but refuted, with a counterexample checked by the
+kernel. Anything built on a false assumption can be made to prove anything at
+all, so those proofs were worthless in a specific and measurable way. Today the
+assumption and everything resting on it were deleted, and a replacement built on
+solid ground took over the work. The register of such assumptions is now empty.
+
+Analogy confidence: 88/100
+
+*Where it breaks:* "worthless" is too strong for how the project actually
+counts. A proof resting on a refuted axiom is *warrant-empty* — it carries no
+evidence — but its statement may well be true, and several of them were
+re-proved rather than discarded. The alarm metaphor also suggests these
+instruments were protecting against an intruder, when three of the four were
+guarding against the project's own future mistakes.
+
+## How this connects to the mass gap
+
+`integralBounded` was the spectral integral the Yang-Mills road was meant to
+integrate against: the Clay-road spine's pins named it, and the s498 consumers
+were pointed at it. It was unsound, and had been known unsound since s800. Every
+theorem downstream that said "the spectral calculus gives us X" was, until s902
+built the replacement and today deleted the original, resting on an object that
+fails the defining law of a PVM integral at a Dirac measure on 1/3.
+
+The road to a mass gap runs through a functional calculus for unbounded
+self-adjoint operators. You cannot build that on a bounded calculus that is
+false. What the last three sessions did is replace the foundation stone while the
+building stood — and the count that says the replacement holds is
+`make warrant-empty` reading 0.
+
+## What should happen next
+
+1. **Finish road-2026-09-19-001.** The inertia core (I4) and the interlacing
+   theorem (I5) are the mathematics; I6 and I7 are assembly against machinery
+   FiniteDimSpectral already has from the s905 polynomial route. I6 is worth
+   doing carefully: it is a *measurement* unit, not a construction one — which of
+   the existing lemmas apply unchanged to general Hermitian, and which are
+   tridiagonal-specific.
+
+2. **The `hminors` non-vacuity witness.** The tree has NO kernel-checked witness
+   that the retired axiom's hypothesis is satisfiable. The only `hminors`
+   witnesses in FiniteDimSpectral are the `diag(0,1)` FAILURE and the ∀-t
+   unsatisfiability theorem. The tridiagonal predicate has one
+   (`pathTridiag3_isUnreducedTridiagonal`, by `decide`); this one does not. Ship
+   it, or the hypothesis stays unaudited whether or not the axiom is retired.
+
+3. **road-001's last unit** (`U3a-iv-borel-grade`) is now half-priced: the
+   identification means one BorelPVM-grade port serves both calculi.
+
+4. **`prop-2026-09-19-002`** wants a yes or no. The published benchmark line says
+   "324 pass / 5 fail" when two of those five are negative controls working
+   correctly.
+
+## Open questions
+
+- **Is `assert_axiom_retired` the only gate with a placement dependency?** The
+  s852 "gates that cannot fail" audit looked for assertions whose SUBJECT could
+  not exist. This one's subject exists — the observer is in the wrong room. That
+  is a second failure mode, and nothing has swept for it.
+
+- **How many other pairs of parallel constructions are unidentified?** Two
+  bounded Borel calculi sat in sibling modules for sessions, each proving
+  theorems the other lacked, because no file imported both. The import graph
+  makes that invisible by construction.
+
+## Sorry status changes
+
+None. No sorry was opened or closed. The work was deletion, identification, and
+instrument repair — three of the four honest-count buckets move without a sorry
+changing state, which is itself worth noting about the metric.
