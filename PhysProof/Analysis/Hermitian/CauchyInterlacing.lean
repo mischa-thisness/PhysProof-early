@@ -495,6 +495,69 @@ theorem countLt_interlace {k : ℕ} {M : Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ}
         ≤ (Finset.univ.filter (fun i => (hM.submatrix Fin.castSucc).eigenvalues i < t)).card + 1 :=
   ⟨countLt_interlace_le hM t, countLt_interlace_le_succ hM t⟩
 
+
+/-! ## (5b) Non-degeneracy: both regimes of the interlacing actually occur
+
+The road's non-degeneracy obligation for this unit. `countLt_interlace` would be much
+weaker than it looks if one of its two halves were secretly an equality — so both gaps
+are exhibited. At `k = 0` the submatrix is `0 x 0`: a threshold just above the single
+eigenvalue attains the gap `1`, and the eigenvalue itself attains the gap `0`. No
+eigenvalue is ever computed; `lt_add_one` and `lt_irrefl` do the work. -/
+
+/-- USE (1): the two halves compose into the "changes by 0 or 1" reading, with no destructuring
+at the call site. -/
+theorem countLt_interlace_eq_or_eq_succ {k : ℕ} {M : Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ}
+    (hM : M.IsHermitian) (t : ℝ) :
+    (Finset.univ.filter (fun i => hM.eigenvalues i < t)).card
+        = (Finset.univ.filter (fun i => (hM.submatrix Fin.castSucc).eigenvalues i < t)).card
+    ∨ (Finset.univ.filter (fun i => hM.eigenvalues i < t)).card
+        = (Finset.univ.filter (fun i => (hM.submatrix Fin.castSucc).eigenvalues i < t)).card + 1 := by
+  have h := countLt_interlace hM t
+  omega
+
+/-- USE (2): the count function of the leading principal minors is 1-Lipschitz in this sense. -/
+theorem countLt_interlace_sub_le_one {k : ℕ} {M : Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ}
+    (hM : M.IsHermitian) (t : ℝ) :
+    (Finset.univ.filter (fun i => hM.eigenvalues i < t)).card
+      - (Finset.univ.filter (fun i => (hM.submatrix Fin.castSucc).eigenvalues i < t)).card ≤ 1 := by
+  have h := countLt_interlace hM t
+  omega
+
+/-- SHARPNESS (a): the `+ 1` on the right half is ATTAINED, so the slack is not gratuitous.
+At `k = 0` the submatrix is `0 × 0` (count `0`) while the threshold `λ₀ + 1` puts the single
+eigenvalue of the parent strictly below it (count `1`).  No eigenvalue is ever computed:
+`lt_add_one` supplies the strict inequality. -/
+theorem countLt_interlace_gap_one_attained (A : Matrix (Fin 1) (Fin 1) ℂ) (hA : A.IsHermitian) :
+    (Finset.univ.filter (fun i => hA.eigenvalues i < hA.eigenvalues 0 + 1)).card = 1
+    ∧ (Finset.univ.filter
+        (fun i => (hA.submatrix Fin.castSucc).eigenvalues i < hA.eigenvalues 0 + 1)).card = 0 := by
+  constructor
+  · rw [Finset.filter_true_of_mem (fun i _ => by fin_cases i; exact lt_add_one _)]
+    simp
+  · simp
+
+/-- SHARPNESS (b): the gap `0` is ALSO attained, so the left half is not secretly an equality
+proved the easy way — both regimes of `countLt_interlace` genuinely occur. -/
+theorem countLt_interlace_gap_zero_attained (A : Matrix (Fin 1) (Fin 1) ℂ) (hA : A.IsHermitian) :
+    (Finset.univ.filter (fun i => hA.eigenvalues i < hA.eigenvalues 0)).card = 0
+    ∧ (Finset.univ.filter
+        (fun i => (hA.submatrix Fin.castSucc).eigenvalues i < hA.eigenvalues 0)).card = 0 := by
+  constructor
+  · rw [Finset.filter_false_of_mem (fun i _ => by fin_cases i; exact lt_irrefl _)]
+    simp
+  · simp
+
+/-- INSTANTIATION: the theorem fires on a concrete Hermitian matrix (the `3 x 3` identity),
+with no hypothesis supplied by the ambient context. -/
+theorem countLt_interlace_le_one (t : ℝ) :
+    (Finset.univ.filter (fun i =>
+        ((Matrix.isHermitian_one : (1 : Matrix (Fin (2 + 1)) (Fin (2 + 1)) ℂ).IsHermitian).submatrix
+          Fin.castSucc).eigenvalues i < t)).card
+      ≤ (Finset.univ.filter (fun i =>
+        (Matrix.isHermitian_one : (1 : Matrix (Fin (2 + 1)) (Fin (2 + 1)) ℂ).IsHermitian).eigenvalues
+          i < t)).card :=
+  countLt_interlace_le _ t
+
 /-! ## (6) Threshold counting: the gap lemma and the zero law
 
 Pure combinatorics over finite families of reals — no matrix appears. These are the
@@ -694,4 +757,11 @@ assert_no_sorry PhysProof.Hermitian.exists_gap
 assert_no_sorry PhysProof.Hermitian.countLt_eq_of_interlace_of_mem
 assert_pure_kernel PhysProof.Hermitian.exists_gap
 assert_pure_kernel PhysProof.Hermitian.countLt_eq_of_interlace_of_mem
+
+-- Non-degeneracy: both gap regimes are exhibited, so neither half of
+-- `countLt_interlace` is a disguised equality.
+assert_no_sorry PhysProof.Hermitian.countLt_interlace_gap_one_attained
+assert_no_sorry PhysProof.Hermitian.countLt_interlace_gap_zero_attained
+assert_pure_kernel PhysProof.Hermitian.countLt_interlace_gap_one_attained
+assert_pure_kernel PhysProof.Hermitian.countLt_interlace_gap_zero_attained
 -- ============================================================
