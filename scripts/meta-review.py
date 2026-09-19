@@ -26,6 +26,7 @@ Usage:
   python3 scripts/meta-review.py --force         # run regardless of schedule
   python3 scripts/meta-review.py --dry-run       # compute but don't write META/
   python3 scripts/meta-review.py --sessions 20   # look back N (default 20)
+  python3 scripts/meta-review.py --self-test     # vocabulary-ban fixtures; writes nothing
 """
 from __future__ import annotations
 
@@ -370,8 +371,72 @@ def check_emission_compliance(sessions: int) -> Dict[str, Any]:
     }
 
 
-def check_vocabulary_ban(sessions: int) -> Dict[str, Any]:
-    """Grep recent journals + commits for banned phrases without concrete referent."""
+# s905 (prop-2026-08-12-006 + -016, re-approved as prop-2026-09-19-001) —
+# the `stuck` rule matched two forms that cannot carry the claim it bans
+# ("a proof is stuck", with no error message or line number):
+#
+#   * Hyphenated compounds. `\b` treats a hyphen as a word boundary, so
+#     "the stuck-log hour" matched `\bstuck\b`. 10 of the 12 hits in the
+#     2026-09-18 dry run were this compound noun.
+#   * The sorry-db status bucket. `stuck` is also the name of a bucket the
+#     project's own tooling prints (classify-proof-kind.py,
+#     update-claude-context.sh): "stuck 0", "Stuck: 0 → 0", "| 0 stuck".
+#     The other 2 hits were count labels like these.
+#
+# s891 saw the same false positives and left the detector alone
+# (JOURNAL/session-891.md, "What I deliberately did not fix"), citing s864:
+# quietening a detector about words you chose yourself turns a reading list
+# into a list of things you already agreed with. Here the defect is in the
+# instrument, not the subject, so the fix goes in the rule. Every exclusion
+# below is keyed on SYNTACTIC FORM only, never on who wrote a line or on a
+# list of allowed lines. Each is applied PER MATCH, so a genuine "stuck" later
+# on the same line still fires. Each uses `[ \t]`, never `\s`, so no check
+# crosses a newline in the concatenated corpus. A bare "stuck 3 hours" is
+# NOT exempt: the number must carry `:`/`=`, or be followed by a list
+# separator or end of line, or be a count that opens the line or follows a
+# separator ("| 0 stuck"). The other four phrases are unchanged.
+# Fixtures pinning each branch: `python3 scripts/meta-review.py --self-test`.
+_VOCAB_PATTERN_OVERRIDE = {
+    "stuck": r"(?i)\bstuck\b(?!-)",
+}
+_STUCK_COUNT_AFTER = re.compile(r"[ \t]*[:=][ \t]*\d|[ \t]+\d+[ \t]*(?:[,|·;)→]|$)")
+_STUCK_COUNT_BEFORE = re.compile(r"(?:^|[,|·;(:])[ \t]*\d+[ \t]+$")
+
+
+def scan_vocabulary(all_text: str) -> List[Dict[str, Any]]:
+    """One violation per banned-phrase match in *all_text* with no concrete
+    referent on its line. Pure: reads nothing, writes nothing. Shared by
+    check_vocabulary_ban and --self-test, so the fixtures exercise the
+    production scan rather than a copy of it."""
+    violations = []
+    for phrase, requirement in BANNED_PHRASES:
+        # Case-insensitive match; skip when concrete referent appears on same line
+        pattern = _VOCAB_PATTERN_OVERRIDE.get(phrase, rf"(?i)\b{re.escape(phrase)}\b")
+        for m in re.finditer(pattern, all_text):
+            # Get the containing line
+            start = all_text.rfind("\n", 0, m.start()) + 1
+            end = all_text.find("\n", m.end())
+            if end == -1:
+                end = len(all_text)
+            # s905: a sorry-db status count is not a claim (see above).
+            if phrase == "stuck" and (
+                    _STUCK_COUNT_AFTER.match(all_text[m.end():end])
+                    or _STUCK_COUNT_BEFORE.search(all_text[start:m.start()])):
+                continue
+            line = all_text[start:end].strip()
+            # Heuristic: if line mentions a specific file or lemma name, it's
+            # concrete. Skip.
+            if re.search(r"`[\w./-]+`|\.lean|\.py|\.md|:\d+|Mathlib\.\w+", line):
+                continue
+            # Also skip if clearly discussing the rule itself (meta).
+            if "vocabulary ban" in line.lower() or "banned phrase" in line.lower():
+                continue
+            violations.append({"phrase": phrase, "requirement": requirement, "line": line[:200]})
+    return violations
+
+
+def _vocabulary_corpus(sessions: int) -> str:
+    """Recent commit messages + journals: the text the vocabulary ban scans."""
     try:
         out = subprocess.run(
             ["git", "log", f"-{sessions * 4}", "--pretty=format:%H%n%s%n%b%n---END---"],
@@ -389,25 +454,17 @@ def check_vocabulary_ban(sessions: int) -> Dict[str, Any]:
         except Exception:
             pass
 
-    all_text = commit_text + "\n" + journal_text
-    violations = []
-    for phrase, requirement in BANNED_PHRASES:
-        # Case-insensitive match; skip when concrete referent appears on same line
-        for m in re.finditer(rf"(?i)\b{re.escape(phrase)}\b", all_text):
-            # Get the containing line
-            start = all_text.rfind("\n", 0, m.start()) + 1
-            end = all_text.find("\n", m.end())
-            if end == -1:
-                end = len(all_text)
-            line = all_text[start:end].strip()
-            # Heuristic: if line mentions a specific file or lemma name, it's
-            # concrete. Skip.
-            if re.search(r"`[\w./-]+`|\.lean|\.py|\.md|:\d+|Mathlib\.\w+", line):
-                continue
-            # Also skip if clearly discussing the rule itself (meta).
-            if "vocabulary ban" in line.lower() or "banned phrase" in line.lower():
-                continue
-            violations.append({"phrase": phrase, "requirement": requirement, "line": line[:200]})
+    return commit_text + "\n" + journal_text
+
+
+def check_vocabulary_ban(sessions: int, all_text: Optional[str] = None) -> Dict[str, Any]:
+    """Grep recent journals + commits for banned phrases without concrete referent.
+
+    *all_text* overrides the collected corpus; only --self-test passes it, to
+    check that this function's verdict really comes from scan_vocabulary."""
+    if all_text is None:
+        all_text = _vocabulary_corpus(sessions)
+    violations = scan_vocabulary(all_text)
 
     if not violations:
         status = "pass"
@@ -426,6 +483,100 @@ def check_vocabulary_ban(sessions: int) -> Dict[str, Any]:
         "violations": violations[:20],
         "violation_count": len(violations),
     }
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# --self-test: vocabulary-ban fixtures (s905)
+# ─────────────────────────────────────────────────────────────────────────────
+
+# (text, exact number of violations scan_vocabulary must report)
+_VOCAB_MUST_FIRE = [
+    ("the proof is stuck here", 1),
+    ("I am stuck on the bound", 1),
+    ("I am stuck on the Fubini step", 1),
+    ("this is Mathlib-blocked", 1),
+    ("too hard for now", 1),
+    # The hyphen exclusion and the count-label skip are for `stuck` only.
+    ("needs infrastructure-level support", 1),
+    ("Mathlib-blocked: 2 lemmas missing", 1),
+    # A number with no `:`/`=` and no separator after it is prose, not a count.
+    ("I was stuck 3 hours on the bound", 1),
+    # A number before `stuck` is a count only at line start or after a
+    # separator; here it belongs to "attempt 4".
+    ("attempt 4 stuck on the same Fubini step", 1),
+    ("stuck: no progress on the bound", 1),
+    # No check may cross a newline into the next line's "3.".
+    ("we got stuck\n3. next item", 1),
+    # The count-label skip is per match: the second `stuck` still fires.
+    ("stuck 0, but the proof is stuck here", 1),
+    # "stuck N <word>" has the same form as "stuck 3 hours on the bound", so
+    # the rule fires on it rather than risk hiding a claim. Both matches count.
+    ("stuck 0 in the db, but the proof is stuck here", 2),
+]
+
+_VOCAB_MUST_NOT_FIRE = [
+    # The 12 hits of the 2026-09-18 dry run (commit 3daefe2c5, JOURNAL/
+    # session-891..894.md), verbatim. Every one is a false positive.
+    "ready 11, blocked 0, stuck 0, vacuous 3, permanent 29, 12 sorry tokens, 439",
+    "hand, and give the automatic stuck-log the hour the s890 narrative asked for.",
+    'message, and the compound noun "stuck-log". The check says *verify evidence*;',
+    "The papers render-audit (A9) and the stuck-log hour are still owed; both of",
+    "4. **The stuck-log hour**, still owed since s890.",
+    "stuck-log hour that has been owed since s890 (its s891 scout failed). Declined",
+    "stuck-log item closed with a verdict, and a pattern named that now covers four",
+    "- **The stuck-log hour**, closed with evidence rather than a fix.",
+    "**The stuck-log verdict: neither a broken gate nor an ignored true finding.**",
+    "No sorrys attempted. Session-level: I expected the stuck-log item to find a",
+    "- `discovery | stuck-log-audit` — the owed hour, closed: a correct alarm with an",
+    "- Stuck: 0 → 0",
+    # Other count-label forms: after the match, then before it.
+    "Stuck: 0 → 0",
+    "stuck=5, silent=0",
+    "blocked 0 · stuck 0 · silent 0",
+    "stuck 0 | open 9",
+    "(stuck 2)",
+    "Total: 7 open | 684 done | 0 stuck",
+    "3 stuck (permanent admissions)",
+    "open 9; 2 stuck",
+    "give the automatic stuck-log the hour",
+    # The existing referent and meta skips are unchanged.
+    "stuck on the bound at PhysProof/Foo.lean:42",
+    "the vocabulary ban lists stuck as a banned word",
+]
+
+
+def self_test() -> int:
+    """Run the fixtures through scan_vocabulary and check_vocabulary_ban.
+    Reads no repo state, writes nothing. Returns 1 on any failure."""
+    fails: List[str] = []
+    for text, want in _VOCAB_MUST_FIRE:
+        got = len(scan_vocabulary(text))
+        if got != want:
+            fails.append(f"must fire {want}, got {got}: {text!r}")
+    for text in _VOCAB_MUST_NOT_FIRE:
+        got = scan_vocabulary(text)
+        if got:
+            fails.append(f"must not fire, got {len(got)}: {text!r}")
+
+    # The check itself must take its verdict from scan_vocabulary.
+    quiet = check_vocabulary_ban(0, all_text="\n".join(_VOCAB_MUST_NOT_FIRE))
+    if (quiet["status"], quiet["violation_count"]) != ("pass", 0):
+        fails.append(f"check_vocabulary_ban on the must-not-fire corpus: "
+                     f"{quiet['status']} / {quiet['violation_count']}, want pass / 0")
+    want_total = sum(n for _, n in _VOCAB_MUST_FIRE)
+    loud = check_vocabulary_ban(0, all_text="\n".join(t for t, _ in _VOCAB_MUST_FIRE))
+    if (loud["status"], loud["violation_count"]) != ("fail", want_total):
+        fails.append(f"check_vocabulary_ban on the must-fire corpus: "
+                     f"{loud['status']} / {loud['violation_count']}, want fail / {want_total}")
+
+    if fails:
+        print(f"meta-review self-test FAILED ({len(fails)}):")
+        for f in fails:
+            print(f"  ✗ {f}")
+        return 1
+    print(f"meta-review self-test: OK ({len(_VOCAB_MUST_FIRE)} must-fire, "
+          f"{len(_VOCAB_MUST_NOT_FIRE)} must-not-fire, 2 check-level)")
+    return 0
 
 
 def check_contract_adherence(sessions: int) -> Dict[str, Any]:
@@ -797,7 +948,12 @@ def main() -> int:
     p.add_argument("--dry-run", action="store_true", help="compute but don't write META/ or proposal")
     p.add_argument("--sessions", type=int, default=DUE_SESSIONS, help=f"look back N sessions (default {DUE_SESSIONS})")
     p.add_argument("--json", action="store_true", help="print full JSON")
+    p.add_argument("--self-test", action="store_true",
+                   help="run the vocabulary-ban fixtures and exit (writes nothing)")
     args = p.parse_args()
+
+    if args.self_test:
+        return self_test()
 
     due = is_due()
     if not due["due"] and not args.force:
