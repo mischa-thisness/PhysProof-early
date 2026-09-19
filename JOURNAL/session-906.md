@@ -22,7 +22,10 @@ a programme opened in s800. Two further road-001 units landed by a route nobody
 had noticed, leaving that road with one open unit out of fifteen. A new road
 opened and six of its seven units landed the same day, among them **weak Cauchy
 interlacing in count form** — 861 lines, pure kernel, a theorem neither Mathlib
-nor this project had. Five instrument failures found and fixed, four of them by
+nor this project had — and then, on the strength of it, **Jacobi's theorem**:
+the private axiom `countEigsBelow_eq_spectrum_count` is now proved with exactly
+its own hypotheses and its declaration deleted, taking the library from 150
+axioms to 149. Five instrument failures found and fixed, four of them by
 running a control in its failing direction. The open-proposal queue went 9 → 5.
 Twelve commits, all pushed to both remotes; full library build green at 8753 jobs.
 
@@ -190,11 +193,49 @@ sign-change count reads 0 while `−1` is a genuine eigenvalue.
 eigenvalue across a run of vanishing minors, which is exactly why `hminors` is
 in the axiom and why the s905 brick generalises no further.
 
+### 5. Jacobi's theorem — the private axiom is deleted
+
+    theorem countEigsBelow_eq_spectrum_count_proved
+        {n : ℕ} (H : RatHermitian n) (t : ℚ)
+        (hminors : ∀ k : Fin (n + 1), k.val ≠ 0 →
+          leadingMinorSeq (H.entries - t • 1) k ≠ 0) :
+        countEigsBelow H.entries t =
+          (Finset.univ.filter (fun i => H.isHermitian.eigenvalues i ≤ (t : ℝ))).card
+
+Exactly the axiom's statement, exactly its hypotheses, pure kernel. The axiom
+had been in `FiniteDimSpectral.lean` since session 236, refuted at `diag(0,1)`
+by the 2026-08-06 audit and repaired with the `hminors` guard that is the
+classical hypothesis, and priced in the build-queue registry at ~400–600 LOC.
+The estimate was accurate.
+
+`Foundations/ComputableAnalysis/SturmCount.lean`: the bridges (interlacing
+transported to leading blocks — the transport is `rfl`, because the block form
+was chosen so it would be — plus the sign law in count form), then the
+per-level step, then a telescoping induction. **The whole argument, once the
+interlacing is in hand, is parity:** two counts differing by 0 or 1 have equal
+parity iff they are equal, so a sign change between adjacent minors happens
+exactly when the count goes up by one.
+
+**Measured after the deletion:** full library build green at 8754 jobs, 0
+errors; the axiom census reads **149** where it read 150, with level 2
+"Mathlib Debt" going 55 → 54; no `countEigs` entry remains in the
+classification.
+
+**Two non-degeneracy results, proved rather than asserted.**
+`flagB_eq_count_step_needs_nonvanishing` shows that dropping BOTH minor
+hypotheses makes the step FALSE — `diag(1,0)` at `t = 1`, where both minors
+vanish, both flags read false, and the hypothesis-free claim telescopes to "no
+eigenvalue of `diag(1,0)` is below 1". And `hminors_diag12` is **the first
+kernel-checked witness in this tree that the axiom's own premise is
+satisfiable**. The only `hminors` material that existed before was its FAILURE
+at `diag(0,1)` and a theorem that the ∀-`t` lift is unsatisfiable — so from the
+2026-08-06 repair until today, the guard that made the axiom true had never
+been shown to be inhabitable. It is now, at `diag(1,2)`, `t = 0`.
+
 ## What we advanced but didn't complete
 
-**road-2026-09-19-001 — weak Cauchy interlacing, in count form.** Opened this
-session, and six of its seven units landed the same day (see §4 below). What
-remains is I7, the telescoping assembly that retires the private axiom.
+**Nothing, in the end.** road-2026-09-19-001 was opened this session and all
+seven of its units landed the same day — see §4 and §5 below.
 
 **Queue hygiene.** Open proposals 9 → 5. Four withdrawn with the measurement
 pasted into the resolution note — three overtaken by landed work (verified
@@ -272,19 +313,19 @@ building stood — and the count that says the replacement holds is
 
 ## What should happen next
 
-1. **Finish road-2026-09-19-001.** The inertia core (I4) and the interlacing
-   theorem (I5) are the mathematics; I6 and I7 are assembly against machinery
-   FiniteDimSpectral already has from the s905 polynomial route. I6 is worth
-   doing carefully: it is a *measurement* unit, not a construction one — which of
-   the existing lemmas apply unchanged to general Hermitian, and which are
-   tridiagonal-specific.
+1. **The `IsSturmCount` question is now answered, and the answer closes a door.**
+   The bisection theorems keep their tridiagonality hypothesis permanently, not
+   provisionally: the statement that would remove it is false. If a general
+   computable-spectrum path is wanted, it needs a different route — a
+   no-two-consecutive-vanishing-minors guard, or a perturbation argument that
+   moves the threshold off the bad set. Worth a road of its own, and worth
+   scoping with a counterexample search first.
 
-2. **The `hminors` non-vacuity witness.** The tree has NO kernel-checked witness
-   that the retired axiom's hypothesis is satisfiable. The only `hminors`
-   witnesses in FiniteDimSpectral are the `diag(0,1)` FAILURE and the ∀-t
-   unsatisfiability theorem. The tridiagonal predicate has one
-   (`pathTridiag3_isUnreducedTridiagonal`, by `decide`); this one does not. Ship
-   it, or the hypothesis stays unaudited whether or not the axiom is retired.
+2. **`CauchyInterlacing.lean` has exactly one consumer.** `SturmCount` imports
+   it, which closes the island risk this road named — but a general theorem
+   about Hermitian matrices deserves more than one caller. The obvious next
+   ones: extreme-eigenvalue interlacing (λ_min(M) ≤ λ_min(A_k),
+   λ_max(A_k) ≤ λ_max(M)) as corollaries, which several files could use.
 
 3. **road-001's last unit** (`U3a-iv-borel-grade`) is now half-priced: the
    identification means one BorelPVM-grade port serves both calculi.
