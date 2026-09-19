@@ -2091,7 +2091,7 @@ companions — deleted s905, road-001 step A) quantified over `hE : E.Represents
 and that predicate's TYPE carried both kernel-refuted PVM axioms
 (`weighted_stepFun_L2_convergence`,
 `integralBounded_indicatorBdd_tendsto_axiom`): a Prop-valued definition that
-mentions `integralUnbounded` injects its closure into every theorem quantifying
+mentioned `integralUnbounded` (deleted s905) injected its closure into every theorem quantifying
 over it (the s901 finding). Their PROOFS consume `hE` only through `hE.1`, the
 domain equality, and even that value is unused — every other ingredient
 (`spectralUnitaryGroup`, `stone_quotient_tendsto`, `generator_isSymmetric`,

@@ -50,7 +50,8 @@ design — and the `spectralPVM_exists_axiom` control re-homed to
 `spectralPVM`, which still rides it.)
 
 The private axioms (`spectralPVM_exists_axiom`, `spectral_theorem_axiom`,
-`integralBounded_indicatorBdd_tendsto_axiom`) are invisible to cross-module
+`integralBounded_indicatorBdd_tendsto_axiom` — the last two since DELETED, s797
+and s905) are invisible to cross-module
 ident resolution, so their pins use the string-matching command
 (`assert_not_axiom_matching`); the public `weighted_stepFun_L2_convergence`
 is pinned by ident.
@@ -125,12 +126,14 @@ assert_uses_axiom_matching spectralPVM uses
 -- green BY DESIGN (deletion, not rename — the anti-rot re-audit happened
 -- here, s797).
 
--- The measurable calculus carries both PVM-integration axioms (the ST-A7
--- controls, re-asserted here so this file is self-guarding).
-assert_uses_axiom_matching integralUnbounded uses
+-- The measurable bounded calculus carries the first PVM-integration axiom (the
+-- ST-A7 control, re-asserted here so this file is self-guarding). Until s905 the
+-- control sat on `integralUnbounded` and covered the second axiom as well; the
+-- `integralUnbounded` bloc AND `integralBounded_indicatorBdd_tendsto_axiom` were
+-- DELETED at road-001 step D, so the string pins naming that second axiom below
+-- are vacuously green BY DESIGN (deletion, not rename — the s797 precedent above).
+assert_uses_axiom_matching integralBounded uses
   "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
-assert_uses_axiom_matching integralUnbounded uses
-  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 
 /-! ## Group 1 — the PVMBridge bounded-transform pipeline (D7)
 
@@ -1259,7 +1262,8 @@ replacement.
 
 **These pins were two-sided by design.** The positive control asserted the
 incumbent still carried the axiom; it went with the incumbent at s905 (the
-`integralUnbounded` controls at the top of this file play that role now).
+`integralBounded` control at the top of this file plays that role now, for the
+first axiom; the second was deleted at step D).
 The negative pins assert the replacement is clean; if
 `PVMRepresentsC` ever acquires an axiom, the migration target has moved and
 the build says so instead of the plan silently becoming wrong. -/
@@ -1270,8 +1274,8 @@ assert_pure_kernel PhysProof.ProjectionValuedMeasure.clampedIntegralUnbounded
 
 -- The incumbent `PVMRepresents` was DELETED s905 (road-001 step A; successor
 -- `PVMRepresentsBorel`, pure kernel). Its two positive controls went with it; the
--- surviving positive controls on `integralUnbounded` sit at the top of this file
--- and in `PVMIntegrationAxiomAudit.lean`.
+-- surviving positive control (on `integralBounded`, first axiom) sits at the top
+-- of this file and in `PVMIntegrationAxiomAudit.lean`.
 
 /-! ### §14f — the contamination class is small, and pinned (s816)
 
@@ -1458,6 +1462,12 @@ set, nothing pinned the partition):
   (`stepApprox_convergence`, `integralDomain`, `integralLinearMap`,
   `cauchySeq_*`, …) and 15 public (`integralBounded`, `integralUnbounded`,
   the `integralBounded_*` algebra, `weighted_stepFun_L2_convergence` itself).
+  Deleted s905, road-001 step D: the `integralUnbounded` bloc (`integralUnbounded`,
+  `integralDomain`, `integralDomain_dense`, `integralLinearMap`,
+  `cauchySeq_truncIntegrals`, `norm_sq_truncIntegral_diff`,
+  `inner_truncIntegrals_eq`, `integralBounded_indicatorBdd_in_domain`,
+  `integralBounded_indicatorBdd_tendsto`; successor `pvmUnbOperator` and its
+  lemmas) together with `integralBounded_indicatorBdd_tendsto_axiom` itself.
   *Replaceable, not deletable*: each has an axiom-free
   `integralBoundedContinuous_*` twin at the continuous grade, and it is the
   measurable grade that has no honest construction.
@@ -1526,7 +1536,12 @@ carries the first axiom and NOT the second, so it witnesses that the two sets
 are genuinely different (34 ⊊ 70) rather than equal; §14e pinned (until s905,
 when `PVMRepresents` was deleted) that it carried both, witnessing that they do meet. If a future repair
 makes `integralBounded` clean, or makes it acquire the second axiom, this
-section's partition is wrong and the build says so. -/
+section's partition is wrong and the build says so.
+
+**s905 (road-001 step D):** the second axiom was DELETED, so the negative half
+of the pin below is vacuously green by design (deletion, not rename — the s797
+precedent) and the 34 ⊊ 70 nesting is now a historical measurement; the positive
+half still bites. -/
 
 assert_uses_axiom_matching PhysProof.ProjectionValuedMeasure.integralBounded uses
   "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"

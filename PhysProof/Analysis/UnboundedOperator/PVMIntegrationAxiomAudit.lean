@@ -142,7 +142,7 @@ assert_not_axiom norm_integralBoundedContinuous_window_clamp_le uses weighted_st
 -- ============================================================
 -- Stage 2 of ST-A7 path-b (s731, META/st-a7-path-b-program-2026-07-23.md):
 -- the clamp-based unbounded functional calculus (ClampedIntegral.lean) —
--- an ADDITIVE parallel to the measurable integralUnbounded chain, with
+-- an ADDITIVE parallel to the measurable integralUnbounded chain (deleted s905), with
 -- every declaration certified free of BOTH PVM Mathlib-debt axioms:
 --
 --   (1) `weighted_stepFun_L2_convergence` — pinned with the ident-resolving
@@ -151,17 +151,19 @@ assert_not_axiom norm_integralBoundedContinuous_window_clamp_le uses weighted_st
 --       PVMIntegration.lean, invisible to cross-module name resolution, so
 --       it is pinned with the string-matching `assert_not_axiom_matching`
 --       (exact-or-private-suffix match on the fully-qualified logical name).
+--       DELETED s905 (road-001 step D) once its last consumer went with the
+--       `integralUnbounded` bloc, so every (2)-pin below is now vacuously green
+--       BY DESIGN — deletion, not rename (the s797 `spectral_theorem_axiom`
+--       precedent). No positive control for (2) can exist any more.
 --
--- POSITIVE CONTROLS first: the measurable `integralUnbounded` is known to
--- carry both axioms (definition → stepApprox_convergence → (1); dense
--- domain → integralBounded_indicatorBdd_tendsto → (2)). If either control
--- line ever fails, the axiom was renamed/retired and every matching pin
--- below must be re-audited — this is what keeps string pins from rotting
--- into vacuous truths.
-assert_uses_axiom_matching integralUnbounded uses
+-- POSITIVE CONTROL first, for (1): the measurable `integralBounded` is known to
+-- carry it (definition → stepApprox_convergence → (1)). Until s905 the control
+-- sat on `integralUnbounded` and covered (2) as well; that bloc was deleted at
+-- road-001 step D. If this line ever fails, the axiom was renamed/retired and
+-- every matching pin below must be re-audited — this is what keeps string pins
+-- from rotting into vacuous truths.
+assert_uses_axiom_matching integralBounded uses
   "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
-assert_uses_axiom_matching integralUnbounded uses
-  "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 
 -- Leg 1-2: the clamp symbol, its pointwise facts, the clamped integrals.
 assert_not_axiom clampId uses weighted_stepFun_L2_convergence

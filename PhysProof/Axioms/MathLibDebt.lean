@@ -1060,7 +1060,13 @@ def mathlibDebtItems : List String :=
     -- private axiom (SpectralTheorem.lean, session 239) was DELETED. Its only
     -- consumer, `tendsto_product_tfc`, had been deleted at s902 (successor
     -- `pvmBorelOp_mul`, SpectralMeasure.lean), leaving the axiom orphaned.
-    "integralBounded_indicatorBdd_tendsto_axiom",
+    -- "integralBounded_indicatorBdd_tendsto_axiom" — entry REMOVED s905 (road-001
+    -- step D): the private axiom (PVMIntegration.lean, session 239; kernel-REFUTED
+    -- s803 by `integralBounded_indicatorBdd_tendsto_axiom_yields_false`) was
+    -- DELETED once its last consumer, the wrapper
+    -- `integralBounded_indicatorBdd_tendsto`, went with the `integralUnbounded`
+    -- bloc. Successor statement: `pvmBorelOp_indicatorBdd_tendsto_axiom_form`
+    -- (pure kernel). `.refuted-axioms.json` carries it under `retired`.
       -- Charter Layer 1 (functional analysis). The retirement is SUPERSEDE,
       -- not prove: restate at Borel grade against `BorelPVM` alongside
       -- `spectral_theoremB` (Stage 5 of

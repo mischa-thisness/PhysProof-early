@@ -637,23 +637,21 @@ assert_axiom_carriers_confined
   -- integralBounded_tendsto_stepApprox DELETED (successors
   -- cauchySeq_pvmBorelOp_symTrunc, pvmBorelOp_eq_integralBoundedContinuous,
   -- pvmBorelOp_one, integralBoundedContinuous_tendsto_stepApprox).
+  -- s905 (road-001 step D): the integralUnbounded bloc (integralUnbounded,
+  -- integralDomain, integralDomain_dense, integralLinearMap,
+  -- cauchySeq_truncIntegrals, norm_sq_truncIntegral_diff, inner_truncIntegrals_eq,
+  -- integralBounded_indicatorBdd_in_domain, integralBounded_indicatorBdd_tendsto)
+  -- DELETED — successor pvmUnbOperator + its lemmas (SpectralMeasure.lean, s902) —
+  -- and the SECOND refuted axiom, integralBounded_indicatorBdd_tendsto_axiom,
+  -- DELETED with it (its last consumer was that wrapper); .refuted-axioms.json
+  -- moved it to `retired`.
   PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox_measurable_fixed
-  PhysProof.ProjectionValuedMeasure.cauchySeq_truncIntegrals
-  PhysProof.ProjectionValuedMeasure.inner_truncIntegrals_eq
   PhysProof.ProjectionValuedMeasure.integralBounded
   PhysProof.ProjectionValuedMeasure.integralBounded_adjoint
   PhysProof.ProjectionValuedMeasure.integralBounded_comp
   PhysProof.ProjectionValuedMeasure.integralBounded_eq_pvmIntegralOp
-  PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain
-  PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto
-  PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom
   PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom_yields_false
   PhysProof.ProjectionValuedMeasure.integralBounded_not_indicatorCalculus
-  PhysProof.ProjectionValuedMeasure.integralDomain
-  PhysProof.ProjectionValuedMeasure.integralDomain_dense
-  PhysProof.ProjectionValuedMeasure.integralLinearMap
-  PhysProof.ProjectionValuedMeasure.integralUnbounded
-  PhysProof.ProjectionValuedMeasure.norm_sq_truncIntegral_diff
   PhysProof.ProjectionValuedMeasure.stepApprox_convergence
   PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence
   -- s902, second sweep: three MORE, after the sweep's instrument was fixed for
@@ -810,11 +808,15 @@ assert_axiom_carriers_confined_matching
 -- fires. The positive controls that prevent that: the ident-form
 -- `assert_axiom_carriers_confined` block above resolves
 -- `weighted_stepFun_L2_convergence` as a constant and fails if it stops
--- existing; for BOTH strings the `assert_uses_axiom_matching integralUnbounded
+-- existing; for the first string the `assert_uses_axiom_matching integralBounded
 -- uses …` lines in `SpectralGeneralCaseAudit.lean` / `PVMIntegrationAxiomAudit.lean`
--- are the live positive controls (the `PVMRepresents` controls that used to sit
--- in §14e were deleted with the predicate at s905, road-001 step A; nothing in
--- this file positively controls the private second axiom's string).
+-- are the live positive controls (the `PVMRepresents` and `integralUnbounded`
+-- controls that preceded them were deleted with their subjects at s905, road-001
+-- steps A and D). The second string,
+-- `integralBounded_indicatorBdd_tendsto_axiom`, names an axiom DELETED at s905
+-- (road-001 step D): the `_matching` pins on it below are vacuously green BY
+-- DESIGN — deletion, not rename — exactly as the s797 `spectral_theorem_axiom`
+-- pins in `SpectralGeneralCaseAudit.lean`.
 assert_not_axiom_matching PhysProof.WightmanTheory uses
   "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
 assert_not_axiom_matching PhysProof.WightmanTheory uses

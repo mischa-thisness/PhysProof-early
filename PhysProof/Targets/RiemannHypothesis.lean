@@ -764,7 +764,8 @@ noncomputable def diagonalBKSpectralMeasure :
     it was kernel + `nelson_analytic_vector_ess_self_adjoint_axiom`
     until s808, and carries NEITHER PVM Mathlib-debt axiom
     (`weighted_stepFun_L2_convergence`,
-    `integralBounded_indicatorBdd_tendsto_axiom`). The measurable twin
+    `integralBounded_indicatorBdd_tendsto_axiom` — the latter deleted s905,
+    road-001 step D). The measurable twin
     (deleted s888, prop-2026-08-12-009) carried both axioms *through its
     statement* (the `Represents` predicate, deleted s905, named `integralUnbounded`,
     whose definition rides them);

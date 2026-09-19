@@ -205,9 +205,10 @@ original deleted s905, road-001 step A).
 Identical in shape to `PVMRepresents` — domain equality plus agreement of the
 inner products on the domain — but stated over `pvmUnbOperator`, the unbounded
 calculus built in `SpectralMeasure.lean` from `pvmBorelOp`, rather than over
-`integralUnbounded`, which is built from `integralBounded`.
+`integralUnbounded`, which was built from `integralBounded` (deleted s905, road-001
+step D).
 
-That substitution is the whole point of the unit. `integralUnbounded` carries
+That substitution is the whole point of the unit. `integralUnbounded` carried
 `weighted_stepFun_L2_convergence` in its own definition, so `PVMRepresents`
 carried it in its **type**, and every theorem quantifying over `PVMRepresents`
 inherited the refuted axiom through a binder — which is why the `_unconditional`
@@ -361,6 +362,8 @@ private def constructSpectralPVM (T : UnboundedOperator H)
 -- just two bands. Consequences:
 -- (1) `pushforward_integralBounded_eq` is FALSE: the change-of-variables
 --     ∫fd(E∘ψ⁻¹) = ∫(f∘ψ)dE does not hold for integer-grid integrals.
+-- (s905: `integralUnbounded` itself was deleted, road-001 step D; the
+--  analysis below is preserved as history.)
 -- (2) `integralUnbounded (pushforwardPVM E_B) id` has domain = H (all
 --     truncated integrals stabilize), contradicting D(T) ≠ H for
 --     unbounded T.
@@ -1147,9 +1150,9 @@ functional calculus. The truncated function `tfc f n` agrees with f where
 - `tfc f n → f` pointwise as n → ∞
 - |tfc f n| ≤ |f| pointwise (monotone truncation)
 
-This definition is definitionally equal to the private `truncFun` used
-internally by `integralUnbounded` in SpectralMeasure.lean, which allows
-us to expose the limit structure of `integralUnbounded` via `rfl`. -/
+This definition is definitionally equal to `truncFun`, which the since-deleted
+`integralUnbounded` (s905, road-001 step D) used internally, and to `symTrunc`
+(SpectralMeasure.lean), the truncation the live `pvmUnbOperator` is built on. -/
 def tfc (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
   fun t => if ‖f t‖ ≤ (n : ℝ) then f t else 0
 
@@ -1783,8 +1786,8 @@ private lemma integral_bochnerStepFun_tendsto
 /-- **The pure-kernel twin of `borelFunctionalCalculus`** (road-001 U4c, s904; the
 original deleted s905, road-001 step A): the same packaging of `∫ f dE` as an `UnboundedOperator`, but backed by
 `pvmUnbOperator` (built from `pvmBorelOp`, `SpectralMeasure.lean`) instead of
-`integralUnbounded` (built from `integralBounded`, which carries both refuted
-PVM axioms into the TYPE of everything mentioning it). `functionalCalculus_polynomial`
+`integralUnbounded` (deleted s905; built from `integralBounded`, which carries both
+refuted PVM axioms into the TYPE of everything mentioning it). `functionalCalculus_polynomial`
 named `borelFunctionalCalculus` in its conclusion, so a predicate swap alone
 could not clean it — the calculus in the statement had to move too. -/
 def pvmUnbFunctionalCalculus (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
@@ -1939,7 +1942,7 @@ namespace PhysProof
 -- on every one of them, correctly; the axiom story is §14g in
 -- `SpectralGeneralCaseAudit.lean`.
 -- assert_no_sorry spectral_theorem  -- skip: transitive sorry through the TYPE
--- (SpectralMeasure.Represents [deleted s905] → integralUnbounded → stepApprox_convergence), not
+-- (SpectralMeasure.Represents [deleted s905] → integralUnbounded [deleted s905] → stepApprox_convergence), not
 -- via PVMBridge — bounded_spectral_theorem is axiom-backed, and its statement
 -- was corrected in s647 (the pre-647 form was inconsistent; see PVMBridge.lean)
 -- assert_no_sorry constructSpectralPVM_represents  -- skip: transitive sorry
@@ -1947,7 +1950,8 @@ namespace PhysProof
 -- route through `integralBounded_indicatorBdd_tendsto`, and the note here said
 -- that route "triggers assert_no_sorry" via a transitive sorry. Measured s832:
 -- it does not — `integralBounded_indicatorBdd_tendsto` became an AXIOM
--- (`integralBounded_indicatorBdd_tendsto_axiom`), and s803 REFUTED that axiom.
+-- (`integralBounded_indicatorBdd_tendsto_axiom`), and s803 REFUTED that axiom
+-- (wrapper and axiom both DELETED s905, road-001 step D).
 -- So the guard passes and the honest label is not "unproved" but
 -- "warrant-empty": this theorem rests on a premise from which False follows.
 -- assert_no_sorry stepApprox_product_eq_h  -- skip: transitive sorry (pvmIntegralMap)

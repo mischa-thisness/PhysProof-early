@@ -20,7 +20,7 @@ half of this file — the s726 `PVMRepresents` instance (the predicate itself de
 (`diagGapOperator_represents`), and their truncation-symbol support bloc —
 was DELETED. The measurable statements carried the two kernel-refuted PVM
 axioms (`weighted_stepFun_L2_convergence`,
-`integralBounded_indicatorBdd_tendsto_axiom`) in their TYPES, their
+`integralBounded_indicatorBdd_tendsto_axiom` — the latter deleted s905) in their TYPES, their
 clamp-grade successors had superseded every consumer, and a finished
 template is not a dependency (s828). The historical narrative below the
 fold describes the s726 construction; the code that remains is the
@@ -30,7 +30,7 @@ The interface gap the s725 prediction expected is real but closable in one
 pass, because each of its three legs reduces to machinery the s717/s718 arc
 already built:
 
-* **Truncated-integral evaluation.** `integralUnbounded` is defined through
+* **Truncated-integral evaluation.** `integralUnbounded` (deleted s905) was defined through
   the truncations `truncFun idℂ n` (cut `|t| ≤ n`, publicized s726). The
   truncation symbol is discontinuous exactly at the *integers* `±n`, and the
   dyadic left-endpoint sampling is EXACT at integers
@@ -55,10 +55,11 @@ already built:
 diagonal Berry–Keating witness `diagonalBKSpectralMeasure` /
 `berryKeatingOperator_exists_diagonal` no longer needs
 `spectral_theorem_axiom` — the spectral measure is CONSTRUCTED, not chosen
-from the axiom's existential. Honest axiom accounting: the two
+from the axiom's existential. Honest axiom accounting (as of s726; the instance
+was deleted s888, the predicate and the second axiom at s905): the two
 PVM-integration Mathlib-debt axioms (`weighted_stepFun_L2_convergence`,
-`integralBounded_indicatorBdd_tendsto_axiom`) remain in the closure — they
-ride the *statement* of `Represents` itself (the definition of
+`integralBounded_indicatorBdd_tendsto_axiom`) remained in the closure — they
+rode the *statement* of `Represents` itself (the definition of
 `integralBounded` on measurable truncations, and of `integralUnbounded`'s
 dense domain), not the retired axiom. The Nelson analytic-vector axiom used
 to remain through `diagOpMax_isSelfAdjoint`; since s808 that route is pure
@@ -223,7 +224,7 @@ The three s726 legs, founded on the AXIOM-FREE clamp calculus
 `clampedIntegralUnbounded` (s731) in place of the measurable
 `integralUnbounded`. The measurable `Represents` instance
 (`diagPVM_represents_diagOpMax`, s726) statement-inherited both
-kernel-refuted PVM axioms because `Represents` names `integralUnbounded`;
+kernel-refuted PVM axioms because `Represents` named `integralUnbounded` (both deleted s905);
 it was DELETED in s888 (prop-2026-08-12-009, the predicate swap) once
 nothing consumed it. `RepresentsC` (s732, `ClampedIntegral.lean`) names
 only the clamp calculus, so the instance below carries exactly what its

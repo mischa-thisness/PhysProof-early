@@ -3701,7 +3701,7 @@ theorem norm_pvmBorelOp_apply_sq (E : ProjectionValuedMeasure H) (f : ℝ → �
 /-! ### Toward the unbounded calculus: the truncations are Cauchy (road-001 U4, s902)
 
 `U4`, the predicate migration, needs an *unbounded* calculus built on `pvmBorelOp` —
-`PVMRepresents` (deleted s905) quantified over `integralUnbounded`, which is built from
+`PVMRepresents` (deleted s905) quantified over `integralUnbounded` (also deleted s905), which was built from
 `integralBounded`, so the contamination sits in the **type** and no proof-level repair
 reaches it. The standard construction defines the unbounded calculus as the limit of the
 truncations `∫ (symTrunc f n) dE`, and this section proves that limit exists.
@@ -4152,8 +4152,8 @@ elements.
 
 The result, `pvmUnbOperator`, is the object `PVMRepresents` was restated over
 (`PVMRepresentsBorel`, s902; the original deleted s905).
-`integralUnbounded` is built from `integralBounded` and therefore carries the refuted
-axiom into the **type** of every predicate quantifying over it — which is why no
+`integralUnbounded` (deleted s905) was built from `integralBounded` and therefore carried
+the refuted axiom into the **type** of every predicate quantifying over it — which is why no
 proof-level repair ever reached the three `_unconditional` companions (s901). This one
 is built from `pvmBorelOp` and is pure kernel.
 
@@ -4214,9 +4214,9 @@ theorem pvmUnbDomain_dense (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
 
 `∫ f dE` packaged with its dense domain and its linear action, in the project's own
 type. This is the object `PVMRepresents` was restated over (`PVMRepresentsBorel`): it is built from
-`pvmBorelOp` and is pure kernel, where `integralUnbounded` is built from
-`integralBounded` and carries the refuted axiom into the *type* of every predicate that
-quantifies over it. -/
+`pvmBorelOp` and is pure kernel, where `integralUnbounded` (deleted s905) was built from
+`integralBounded` and carried the refuted axiom into the *type* of every predicate that
+quantified over it. -/
 noncomputable def pvmUnbOperator (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
     (hf : Measurable f) : UnboundedOperator H where
   domain := pvmUnbDomain E f
