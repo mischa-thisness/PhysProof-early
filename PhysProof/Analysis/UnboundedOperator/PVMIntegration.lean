@@ -2428,7 +2428,7 @@ theorem weighted_stepFun_L2_convergence_refuted
 -- Guards: the refutation is sorry-free and — the load-bearing property of
 -- its hypothesis form — does NOT consume the axiom it refutes.
 assert_no_sorry weighted_stepFun_L2_convergence_refuted
-assert_not_axiom weighted_stepFun_L2_convergence_refuted uses weighted_stepFun_L2_convergence
+assert_pure_kernel weighted_stepFun_L2_convergence_refuted
 
 -- s902 (road-001 U3a, the non-degeneracy clause): the general-symbol additive
 -- skeleton of the off-diagonal functional calculus lives one module UP, in
@@ -2437,17 +2437,17 @@ assert_not_axiom weighted_stepFun_L2_convergence_refuted uses weighted_stepFun_L
 -- axiom, so the pins live here, at the first point where both objects are in scope.
 -- They are what makes "the calculus does not need the refuted convergence" a build
 -- invariant rather than a claim about where the proof happens to be written.
-assert_not_axiom offDiagIntegral_add_right_of_bounded uses weighted_stepFun_L2_convergence
-assert_not_axiom offDiagIntegral_add_left_of_bounded uses weighted_stepFun_L2_convergence
-assert_not_axiom norm_offDiagIntegral_le uses weighted_stepFun_L2_convergence
-assert_not_axiom offDiagIntegral_I_smul_right uses weighted_stepFun_L2_convergence
-assert_not_axiom scalarPVMMeasure_hexagon uses weighted_stepFun_L2_convergence
+assert_pure_kernel offDiagIntegral_add_right_of_bounded
+assert_pure_kernel offDiagIntegral_add_left_of_bounded
+assert_pure_kernel norm_offDiagIntegral_le
+assert_pure_kernel offDiagIntegral_I_smul_right
+assert_pure_kernel scalarPVMMeasure_hexagon
 -- s902, second landing: the form is now fully sesquilinear and bounded, and the
 -- homogeneity half is pinned too. If any of these ever acquires the refuted
 -- convergence, the calculus stops being an honest replacement and the build says so.
-assert_not_axiom offDiagIntegral_smul_right_of_bounded uses weighted_stepFun_L2_convergence
-assert_not_axiom offDiagIntegral_conj_smul_left uses weighted_stepFun_L2_convergence
-assert_not_axiom norm_offDiagIntegral_le_mul uses weighted_stepFun_L2_convergence
+assert_pure_kernel offDiagIntegral_smul_right_of_bounded
+assert_pure_kernel offDiagIntegral_conj_smul_left
+assert_pure_kernel norm_offDiagIntegral_le_mul
 -- (the pins against the SECOND refuted axiom sit further down, after its own
 -- `private axiom` declaration, for the same scope reason)
 
@@ -2507,8 +2507,7 @@ theorem weighted_stepFun_L2_convergence_general_yields_false
     (fun E f C hC hf hf_meas N y hy => h ℂ E f C hC hf hf_meas N y hy)
 
 assert_no_sorry weighted_stepFun_L2_convergence_general_yields_false
-assert_not_axiom weighted_stepFun_L2_convergence_general_yields_false uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel weighted_stepFun_L2_convergence_general_yields_false
 
 /-! ### The convergence the DEFINITION binds is false too (session 900)
 
@@ -2754,10 +2753,9 @@ theorem stepApprox_convergence_at_truncations_refuted
 -- Guards: the refutation is sorry-free and does NOT consume the axiom whose
 -- consequence it refutes — the s800 hypothesis-form discipline.
 assert_no_sorry stepApprox_convergence_refuted
-assert_not_axiom stepApprox_convergence_refuted uses weighted_stepFun_L2_convergence
+assert_pure_kernel stepApprox_convergence_refuted
 assert_no_sorry stepApprox_convergence_at_truncations_refuted
-assert_not_axiom stepApprox_convergence_at_truncations_refuted uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel stepApprox_convergence_at_truncations_refuted
 
 /-! #### The sampling rule computes the WRONG operator on an atom (s902)
 
@@ -3004,11 +3002,10 @@ theorem stepApprox_tendsto_atom_of_continuous {f : ℝ → ℂ} (hf : Continuous
   exact (stepApprox_diracPVM_cell f n hn).symm
 
 assert_no_sorry stepApprox_tendsto_atom_of_continuous
-assert_not_axiom stepApprox_tendsto_atom_of_continuous uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel stepApprox_tendsto_atom_of_continuous
 
 assert_no_sorry stepApprox_limit_ne_pvm_on_atom
-assert_not_axiom stepApprox_limit_ne_pvm_on_atom uses weighted_stepFun_L2_convergence
+assert_pure_kernel stepApprox_limit_ne_pvm_on_atom
 
 end WeightedStepFunRefutation
 
@@ -3878,7 +3875,6 @@ theorem pvmBorelOpB_isIndicatorCalculus (E : ProjectionValuedMeasure H) :
 
 assert_no_sorry pvmBorelOpB_isIndicatorCalculus
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOpB_isIndicatorCalculus
-assert_not_axiom pvmBorelOpB_isIndicatorCalculus uses weighted_stepFun_L2_convergence
 
 /-- **The contrast, at the one point that decided it.**
 
@@ -3973,7 +3969,6 @@ theorem pvmBorelOp_diracPVM (θ : ℝ) (f : ℝ → ℂ) {C : ℝ}
 
 assert_no_sorry pvmBorelOp_diracPVM
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_diracPVM
-assert_not_axiom pvmBorelOp_diracPVM uses weighted_stepFun_L2_convergence
 
 /-- **Continuous-f variant of `integralBounded_eq_pvmIntegralOp`**
     (s498, ST-A6 Artifact 8). The axiom-free `integralBoundedContinuous`
@@ -4104,7 +4099,6 @@ theorem pvmBorelOp_eq_integralBoundedContinuous (E : ProjectionValuedMeasure H)
 
 assert_no_sorry pvmBorelOp_eq_integralBoundedContinuous
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_eq_integralBoundedContinuous
-assert_not_axiom pvmBorelOp_eq_integralBoundedContinuous uses weighted_stepFun_L2_convergence
 
 /-- **Continuous-f variant of `integralBounded_one`** (the measurable original
     deleted s905, road-001 step C; s498, ST-A6 Artifact 4). `integralBoundedContinuous` of the constant
@@ -5600,12 +5594,9 @@ assert_no_sorry integralBounded_indicatorBdd_tendsto_axiom_yields_false
 -- `integralBounded`'s definition. If a future edit routes it through either,
 -- this line fails the build and the refutation stops silently meaning less
 -- than it says.
-assert_not_axiom IndicatorBddRefutation.dyadic_reading_refuted uses
-  weighted_stepFun_L2_convergence
-assert_not_axiom IndicatorBddRefutation.IbW_spec uses
-  weighted_stepFun_L2_convergence
-assert_not_axiom IndicatorBddRefutation.step_tendsto uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel IndicatorBddRefutation.dyadic_reading_refuted
+assert_pure_kernel IndicatorBddRefutation.IbW_spec
+assert_pure_kernel IndicatorBddRefutation.step_tendsto
 
 /-! ### The SECOND refuted axiom, settled the same way (s902)
 
@@ -5715,8 +5706,6 @@ theorem pvmBorelOp_indicatorBdd_tendsto_axiom_form (E : ProjectionValuedMeasure 
 
 assert_no_sorry pvmBorelOp_indicatorBdd_tendsto_axiom_form
 assert_pure_kernel ProjectionValuedMeasure.pvmBorelOp_indicatorBdd_tendsto_axiom_form
-assert_not_axiom pvmBorelOp_indicatorBdd_tendsto_axiom_form uses
-  weighted_stepFun_L2_convergence
 
 /-- For n ≤ m, conj(truncFun f n) * truncFun f m = |truncFun f n|² pointwise.
 This is because on {‖f‖ ≤ n}, both truncFun f n and truncFun f m equal f,

@@ -2286,18 +2286,6 @@ assert_no_sorry stones_theorem_forward_borel
 assert_no_sorry stones_theorem_forward_borel_unconditional
 
 -- Pins against the FIRST refuted axiom (public: ident form).
-assert_not_axiom spectralGenerator_extends_borel uses
-  ProjectionValuedMeasure.weighted_stepFun_L2_convergence
-assert_not_axiom spectralGenerator_extends_borel_unconditional uses
-  ProjectionValuedMeasure.weighted_stepFun_L2_convergence
-assert_not_axiom spectralGenerator_restriction_borel uses
-  ProjectionValuedMeasure.weighted_stepFun_L2_convergence
-assert_not_axiom spectralGenerator_restriction_borel_unconditional uses
-  ProjectionValuedMeasure.weighted_stepFun_L2_convergence
-assert_not_axiom stones_theorem_forward_borel uses
-  ProjectionValuedMeasure.weighted_stepFun_L2_convergence
-assert_not_axiom stones_theorem_forward_borel_unconditional uses
-  ProjectionValuedMeasure.weighted_stepFun_L2_convergence
 
 -- Pins against the SECOND refuted axiom (private in PVMIntegration: string form).
 -- The positive control that sat here (`spectralGenerator_extends`) was deleted

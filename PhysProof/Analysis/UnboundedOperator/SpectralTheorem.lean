@@ -1916,8 +1916,6 @@ theorem functionalCalculus_polynomial_borel (T : UnboundedOperator H)
   exact (hE.2 x hx_T hx_FC y).symm
 
 assert_no_sorry functionalCalculus_polynomial_borel
-assert_not_axiom functionalCalculus_polynomial_borel uses
-  ProjectionValuedMeasure.weighted_stepFun_L2_convergence
 -- Positive controls for the string-matching pin below (rot guard) live in
 -- `SpectralGeneralCaseAudit.lean` / `PVMIntegrationAxiomAudit.lean`; the one that
 -- sat here (`functionalCalculus_polynomial`) was deleted with its subject at s905

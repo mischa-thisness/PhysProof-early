@@ -142,61 +142,60 @@ PVM-integration axioms and of the bounded spectral existence axiom it is
 about to supersede. -/
 
 -- The resolvent layer.
-assert_not_axiom resolventAtI uses weighted_stepFun_L2_convergence
+assert_pure_kernel resolventAtI
 assert_not_axiom_matching resolventAtI uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching resolventAtI uses
   "PhysProof.spectralPVM_exists_axiom"
 
 -- The gram operator S = (I + T²)⁻¹.
-assert_not_axiom gramResolvent uses weighted_stepFun_L2_convergence
+assert_pure_kernel gramResolvent
 assert_not_axiom_matching gramResolvent uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching gramResolvent uses
   "PhysProof.spectralPVM_exists_axiom"
 
 -- √S via the continuous functional calculus.
-assert_not_axiom gramSqrt uses weighted_stepFun_L2_convergence
+assert_pure_kernel gramSqrt
 assert_not_axiom_matching gramSqrt uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching gramSqrt uses
   "PhysProof.spectralPVM_exists_axiom"
 
 -- The closed-graph domain lemma (√S maps H into D(T)).
-assert_not_axiom gramSqrt_maps_to_domain uses weighted_stepFun_L2_convergence
+assert_pure_kernel gramSqrt_maps_to_domain
 assert_not_axiom_matching gramSqrt_maps_to_domain uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching gramSqrt_maps_to_domain uses
   "PhysProof.spectralPVM_exists_axiom"
 
 -- The energy identities feeding the transform bound.
-assert_not_axiom energy_identity uses weighted_stepFun_L2_convergence
+assert_pure_kernel energy_identity
 assert_not_axiom_matching energy_identity uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching energy_identity uses
   "PhysProof.spectralPVM_exists_axiom"
 
-assert_not_axiom norm_sq_energy_on_domain uses weighted_stepFun_L2_convergence
+assert_pure_kernel norm_sq_energy_on_domain
 assert_not_axiom_matching norm_sq_energy_on_domain uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching norm_sq_energy_on_domain uses
   "PhysProof.spectralPVM_exists_axiom"
 
 -- The bounded transform B = T·√S as a CLM, with ‖B‖ ≤ 1 built in.
-assert_not_axiom boundedTransformClm uses weighted_stepFun_L2_convergence
+assert_pure_kernel boundedTransformClm
 assert_not_axiom_matching boundedTransformClm uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching boundedTransformClm uses
   "PhysProof.spectralPVM_exists_axiom"
 
-assert_not_axiom boundedTransformClm_isSelfAdjoint uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel boundedTransformClm_isSelfAdjoint
 assert_not_axiom_matching boundedTransformClm_isSelfAdjoint uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching boundedTransformClm_isSelfAdjoint uses
   "PhysProof.spectralPVM_exists_axiom"
 
-assert_not_axiom boundedTransform uses weighted_stepFun_L2_convergence
+assert_pure_kernel boundedTransform
 assert_not_axiom_matching boundedTransform uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching boundedTransform uses
@@ -208,28 +207,23 @@ The drawer the Stage-0 port transferred. Pinned clean of the PVM-integration
 axiom (by ident) and of the unbounded spectral axiom (by string) — these
 live UPSTREAM of both, and the pins keep it that way. -/
 
-assert_not_axiom ProjectionValuedMeasure.scalarPVMMeasure uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel ProjectionValuedMeasure.scalarPVMMeasure
 assert_not_axiom_matching ProjectionValuedMeasure.scalarPVMMeasure uses
   "PhysProof.spectral_theorem_axiom"
 
-assert_not_axiom ProjectionValuedMeasure.scalarPVMMeasure_polarization uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel ProjectionValuedMeasure.scalarPVMMeasure_polarization
 assert_not_axiom_matching ProjectionValuedMeasure.scalarPVMMeasure_polarization
   uses "PhysProof.spectral_theorem_axiom"
 
-assert_not_axiom ProjectionValuedMeasure.offDiagComplexMeasure uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel ProjectionValuedMeasure.offDiagComplexMeasure
 assert_not_axiom_matching ProjectionValuedMeasure.offDiagComplexMeasure uses
   "PhysProof.spectral_theorem_axiom"
 
-assert_not_axiom ProjectionValuedMeasure.offDiagIntegral uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral
 assert_not_axiom_matching ProjectionValuedMeasure.offDiagIntegral uses
   "PhysProof.spectral_theorem_axiom"
 
-assert_not_axiom ProjectionValuedMeasure.offDiagIntegral_indicator uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel ProjectionValuedMeasure.offDiagIntegral_indicator
 assert_not_axiom_matching ProjectionValuedMeasure.offDiagIntegral_indicator
   uses "PhysProof.spectral_theorem_axiom"
 
@@ -240,7 +234,7 @@ PVM-integration axioms and the two all-sets spectral axioms. The program's
 statements are shaped to dodge the first pair and supersede the second; these
 pins are that design goal as a build gate. -/
 
-assert_not_axiom BorelPVM.scalarPVMMeasureB uses weighted_stepFun_L2_convergence
+assert_pure_kernel BorelPVM.scalarPVMMeasureB
 assert_not_axiom_matching BorelPVM.scalarPVMMeasureB uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching BorelPVM.scalarPVMMeasureB uses
@@ -248,8 +242,7 @@ assert_not_axiom_matching BorelPVM.scalarPVMMeasureB uses
 assert_not_axiom_matching BorelPVM.scalarPVMMeasureB uses
   "PhysProof.spectral_theorem_axiom"
 
-assert_not_axiom BorelPVM.scalarPVMMeasureB_polarization uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel BorelPVM.scalarPVMMeasureB_polarization
 assert_not_axiom_matching BorelPVM.scalarPVMMeasureB_polarization uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching BorelPVM.scalarPVMMeasureB_polarization uses
@@ -257,8 +250,7 @@ assert_not_axiom_matching BorelPVM.scalarPVMMeasureB_polarization uses
 assert_not_axiom_matching BorelPVM.scalarPVMMeasureB_polarization uses
   "PhysProof.spectral_theorem_axiom"
 
-assert_not_axiom BorelPVM.offDiagComplexMeasureB uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel BorelPVM.offDiagComplexMeasureB
 assert_not_axiom_matching BorelPVM.offDiagComplexMeasureB uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching BorelPVM.offDiagComplexMeasureB uses
@@ -266,7 +258,7 @@ assert_not_axiom_matching BorelPVM.offDiagComplexMeasureB uses
 assert_not_axiom_matching BorelPVM.offDiagComplexMeasureB uses
   "PhysProof.spectral_theorem_axiom"
 
-assert_not_axiom BorelPVM.offDiagIntegralB uses weighted_stepFun_L2_convergence
+assert_pure_kernel BorelPVM.offDiagIntegralB
 assert_not_axiom_matching BorelPVM.offDiagIntegralB uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching BorelPVM.offDiagIntegralB uses
@@ -274,8 +266,7 @@ assert_not_axiom_matching BorelPVM.offDiagIntegralB uses
 assert_not_axiom_matching BorelPVM.offDiagIntegralB uses
   "PhysProof.spectral_theorem_axiom"
 
-assert_not_axiom BorelPVM.offDiagIntegralB_indicator uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel BorelPVM.offDiagIntegralB_indicator
 assert_not_axiom_matching BorelPVM.offDiagIntegralB_indicator uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching BorelPVM.offDiagIntegralB_indicator uses
@@ -283,7 +274,7 @@ assert_not_axiom_matching BorelPVM.offDiagIntegralB_indicator uses
 assert_not_axiom_matching BorelPVM.offDiagIntegralB_indicator uses
   "PhysProof.spectral_theorem_axiom"
 
-assert_not_axiom BorelPVM.stepApprox uses weighted_stepFun_L2_convergence
+assert_pure_kernel BorelPVM.stepApprox
 assert_not_axiom_matching BorelPVM.stepApprox uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching BorelPVM.stepApprox uses
@@ -291,8 +282,7 @@ assert_not_axiom_matching BorelPVM.stepApprox uses
 assert_not_axiom_matching BorelPVM.stepApprox uses
   "PhysProof.spectral_theorem_axiom"
 
-assert_not_axiom PhysProof.ProjectionValuedMeasure.toBorelPVM uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.toBorelPVM
 assert_not_axiom_matching PhysProof.ProjectionValuedMeasure.toBorelPVM uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching PhysProof.ProjectionValuedMeasure.toBorelPVM uses
@@ -334,8 +324,7 @@ assert_not_axiom_matching PhysProof.RMKSpectral.boundedBorelPVM_tie uses
   "PhysProof.spectralPVM_exists_axiom"
 assert_not_axiom_matching PhysProof.RMKSpectral.boundedBorelPVM_tie uses
   "PhysProof.spectral_theorem_axiom"
-assert_not_axiom PhysProof.RMKSpectral.boundedBorelPVM_tie uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel PhysProof.RMKSpectral.boundedBorelPVM_tie
 assert_not_axiom_matching PhysProof.RMKSpectral.boundedBorelPVM_tie uses
   "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 
@@ -343,20 +332,17 @@ assert_not_axiom_matching PhysProof.RMKSpectral.stepApprox_tendsto uses
   "PhysProof.spectralPVM_exists_axiom"
 assert_not_axiom_matching PhysProof.RMKSpectral.stepApprox_tendsto uses
   "PhysProof.spectral_theorem_axiom"
-assert_not_axiom PhysProof.RMKSpectral.stepApprox_tendsto uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel PhysProof.RMKSpectral.stepApprox_tendsto
 
 assert_not_axiom_matching PhysProof.RMKSpectral.norm_stepApprox_sub_sq uses
   "PhysProof.spectralPVM_exists_axiom"
-assert_not_axiom PhysProof.RMKSpectral.norm_stepApprox_sub_sq uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel PhysProof.RMKSpectral.norm_stepApprox_sub_sq
 
 assert_not_axiom_matching PhysProof.RMKSpectral.spectralBorelPVM uses
   "PhysProof.spectralPVM_exists_axiom"
 assert_not_axiom_matching PhysProof.RMKSpectral.spectralBorelPVM uses
   "PhysProof.spectral_theorem_axiom"
-assert_not_axiom PhysProof.RMKSpectral.spectralBorelPVM uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel PhysProof.RMKSpectral.spectralBorelPVM
 
 -- Audit trail: the replacement's actual footprint, next to the axiom-backed
 -- original's above.
@@ -377,8 +363,7 @@ assert_not_axiom_matching PhysProof.BoundedTransformLift.spectralBorelPVMUnbound
   uses "PhysProof.spectralPVM_exists_axiom"
 assert_not_axiom_matching PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded
   uses "PhysProof.spectral_theorem_axiom"
-assert_not_axiom PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded
 assert_not_axiom_matching PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded
   uses "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 
@@ -404,8 +389,7 @@ assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_existsB
   uses "PhysProof.spectralPVM_exists_axiom"
 assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_existsB
   uses "PhysProof.spectral_theorem_axiom"
-assert_not_axiom PhysProof.BoundedTransformLift.spectral_existsB uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel PhysProof.BoundedTransformLift.spectral_existsB
 assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_existsB
   uses "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 
@@ -546,8 +530,7 @@ assert_not_axiom_matching PhysProof.BoundedTransformLift.mem_domain_iff_integrab
   uses "constructSpectralPVM_domain_scalarMeasure_axiom"
 assert_not_axiom_matching PhysProof.BoundedTransformLift.mem_domain_iff_integrable_sq
   uses "PhysProof.spectral_theorem_axiom"
-assert_not_axiom PhysProof.BoundedTransformLift.mem_domain_iff_integrable_sq uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel PhysProof.BoundedTransformLift.mem_domain_iff_integrable_sq
 assert_not_axiom_matching PhysProof.BoundedTransformLift.mem_domain_iff_integrable_sq
   uses "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 
@@ -585,8 +568,7 @@ assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_existsBW
   uses "spectralPVM_exists_axiom"
 assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_existsBW
   uses "PhysProof.spectral_theorem_axiom"
-assert_not_axiom PhysProof.BoundedTransformLift.spectral_existsBW uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel PhysProof.BoundedTransformLift.spectral_existsBW
 assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_existsBW
   uses "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 
@@ -606,8 +588,6 @@ assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_theoremB
   uses "spectralPVM_exists_axiom"
 assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_theoremB
   uses "PhysProof.spectral_theorem_axiom"
-assert_not_axiom PhysProof.BoundedTransformLift.spectral_theoremB uses
-  weighted_stepFun_L2_convergence
 assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_theoremB
   uses "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching PhysProof.BoundedTransformLift.spectral_uniqueBW
@@ -625,8 +605,7 @@ assert_not_axiom_matching PhysProof.BoundedTransformLift.representsB_not_unique
   uses "spectralPVM_exists_axiom"
 assert_not_axiom_matching PhysProof.BoundedTransformLift.representsB_not_unique
   uses "PhysProof.spectral_theorem_axiom"
-assert_not_axiom PhysProof.BoundedTransformLift.representsB_not_unique uses
-  weighted_stepFun_L2_convergence
+assert_pure_kernel PhysProof.BoundedTransformLift.representsB_not_unique
 assert_not_axiom_matching PhysProof.BoundedTransformLift.representsB_not_unique
   uses "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom"
 assert_not_axiom_matching PhysProof.BoundedTransformLift.not_representsBW_dirac_neg_idOp
