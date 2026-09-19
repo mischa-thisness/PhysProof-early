@@ -1,0 +1,315 @@
+diff --git a/dashboard/src/lib/satellite-chrome.js b/dashboard/src/lib/satellite-chrome.js
+index 2de1c75ad..150fc2700 100644
+--- a/dashboard/src/lib/satellite-chrome.js
++++ b/dashboard/src/lib/satellite-chrome.js
+@@ -155,6 +155,49 @@ const PAPER_TOC_CSS = `<style>
+ @media print { .pp-sat-toc { display: none; } }
+ </style>`;
+ 
++// Short-viewport title compaction (s905, prop-2026-08-19-001). On a landscape
++// phone (844x390, 740x360, 932x430) a paper's own title matter (eyebrow, 34-44px
++// title, subtitle, byline, affiliation, dateline, disclaimer) ran most of two
++// screens before the first line of the paper. Mischa chose option (B) on
++// 2026-09-19: compact the title block AND set the dateline and disclaimer at
++// 12px/1.4. Nothing is hidden or collapsed. The AWARENESS disclaimer is an
++// honesty statement and the datelines carry version corrections and errata, so
++// both stay fully visible and are only set tighter. Even so the paper does not
++// start on the first screen everywhere; tests/dashboard-mobile-audit.js reports
++// where it does (the report-only paper fold).
++//
++// Every selector is boosted to 'html body ...' for the same reason as
++// PAPER_DARK_CSS: withChrome injects this block right after <head>, BEFORE each
++// paper's own <style>, so a same-specificity rule here loses to the paper's
++// later sheet on every property the paper sets. Unboosted, only what a paper's
++// own sheet leaves undecided gets through: measured on /awareness at 844x390,
++// the first prose moved 789 -> 760px, against 541px with the boost.
++// Scoped three ways: screen only (print untouched); short viewports only
++// (max-width:1023px AND max-height:500px, so portrait phones, tablets and
++// desktops are untouched); and the 'paper' and 'pillar' sections only, because
++// the essays share class names (.eyebrow, h1.title, .byline, .disclaimer) but
++// not this layout. The 44px satellite bar is deliberately left alone: it is the
++// tap-target floor, and the s905 re-verification measured what shrinking it
++// would buy at 7px.
++// The byline/affiliation rule names div.byline/div.affil (the sixteen papers
++// with a title block) rather than .byline: on the two article.paper pages the
++// byline is a p.byline full of inline Lean paths, and at 13px their <code>
++// measured 10.7px, below the 11px compact-type floor the mobile audit gates
++// on, on two routes that had cleared it.
++const PAPER_SHORT_CSS = `<style>
++@media screen and (max-width: 1023px) and (max-height: 500px) {
++  html body { padding-top: 10px; }
++  html body .masthead { padding-bottom: 10px; margin-bottom: 14px; }
++  html body h1.title { font-size: 28px; margin: 0 0 4px; }
++  html body h1.subtitle { font-size: 17px; margin: 0 0 8px; }
++  html body .eyebrow { margin-bottom: 6px; }
++  html body div.byline, html body div.affil { font-size: 13px; }
++  html body .dateline { font-size: 12px; line-height: 1.4; }
++  html body .disclaimer { font-size: 12px; line-height: 1.4; margin: 8px 0 0; padding: 6px 10px; }
++}
++</style>`;
++const PAPER_SHORT_SECTIONS = { paper: 1, pillar: 1 };
++
+ const PAPER_SECTIONS = { paper: 1, pillar: 1, essay: 1, story: 1 };
+ 
+ function esc(s) {
+@@ -200,12 +243,14 @@ export function withChrome(html, href) {
+   const page = sitePage(href);
+   if (!page || page.ownChrome) { CHROME_CACHE.set(key, html); return html; }
+   const isPaper = !!PAPER_SECTIONS[page.section];
++  const isShortPaper = !!PAPER_SHORT_SECTIONS[page.section];
+   const headBlock = THEME_BOOTSTRAP
+     + (page.darkOnly ? DARK_PIN : '')
+     + FONT_FACES
+     + (isPaper ? PAPER_FONT_FACES + PAPER_DARK_CSS + PAPER_TOC_CSS : '')
+     + '<style>' + THEME_CSS + '</style>'
+     + CHROME_CSS
++    + (isShortPaper ? PAPER_SHORT_CSS : '')
+     + (/property="og:title"/.test(html) ? '' : ogMetaHtml(page));
+   out = html;
+   // <head> anchor (fall back to prepending before <title> if a page ever
+diff --git a/tests/dashboard-mobile-audit.js b/tests/dashboard-mobile-audit.js
+index 349a9d68c..c1d32e75e 100644
+--- a/tests/dashboard-mobile-audit.js
++++ b/tests/dashboard-mobile-audit.js
+@@ -16,6 +16,10 @@
+ //   - Vertical budget on SHORT viewports: --widths accepts WxH pairs, and the
+ //     default set includes three landscape phones. A width-only sweep cannot
+ //     see a header that is fine at 844x1112 and 65% of the screen at 844x390.
++//   - Paper fold (REPORT-ONLY, never gated): on the companion-paper and pillar
++//     routes, where the title block ends and the first prose block starts, as
++//     px and as a fraction of the viewport height, plus whether that prose
++//     starts on the first screen. See PAPER_FOLD below.
+ //
+ // It writes a JSON report + full-page PNG screenshots, one per (route,viewport).
+ //
+@@ -215,11 +219,80 @@ const CHROME = {
+   // 390px-tall screen means ~2 screens of scrolling before the paper starts.
+   // That is a content-layout finding for the papers bundle, not a chrome one.)
+   '/awareness': 'none',
++  // The other paper and pillar routes (s905, prop-2026-08-19-001), 'none' for
++  // the reason /awareness is: the only chrome is the same withChrome satellite
++  // bar, which is position:static and scrolls away, above a title block that is
++  // content. Declared so a --routes run over the papers measures them instead
++  // of reporting "route not declared"; the pinnedOffenders falsifier still
++  // applies to every one of them. (/extractable-fraction and /p-vs-np above
++  // were declared earlier against '#pp-sat-mast' and keep that declaration.)
++  '/in-verse': 'none',
++  '/validation-as-proof': 'none',
++  '/chiang-reply': 'none',
++  '/cyclic-universe': 'none',
++  '/compression-intelligence': 'none',
++  '/aware-sun': 'none',
++  '/proof-indigestion': 'none',
++  '/language-of-thought': 'none',
++  '/common-model': 'none',
++  '/objectivity-geometry': 'none',
++  '/einselection-coarse-grained': 'none',
++  '/yang-mills': 'none',
++  '/bootstrap': 'none',
++  '/gup': 'none',
++  '/riemann': 'none',
++  '/signed-riesz': 'none',
+ };
+ function chromeFor(route) {
+   return Object.prototype.hasOwnProperty.call(CHROME, route) ? CHROME[route] : null;
+ }
+ 
++// Paper fold -- REPORT-ONLY (s905, prop-2026-08-19-001). Nothing measured here
++// feeds the gate verdict; a gate on it is a separate, later decision, made
++// only after the report has been read.
++//
++// The question: on a short landscape phone, how far down does a companion
++// paper actually start? Measured at 844x390 before the s905 compaction
++// (lib/satellite-chrome.js PAPER_SHORT_CSS), the first prose began 497-789px
++// down a 390px screen on 18 of these 19 routes -- up to two screens of title
++// matter: eyebrow, title, subtitle, byline, affiliation, dateline, disclaimer.
++// (The 19th, /objectivity-geometry, renders zoomed out: innerWidth 1055 on an
++// 844px device, so its fraction is against its own 488px innerHeight.)
++// The CHROME budget above cannot see that, correctly --
++// the title block scrolls away, so it is content, not chrome -- which is why
++// this is a separate measurement and not a chrome declaration.
++//
++// Value = the selector of the route's FIRST PROSE block, declared per route
++// instead of guessed. The obvious guess ("the first <p> after the header") is
++// wrong on /awareness, whose abstract is a div with no <p> in it, so the guess
++// latches onto a paragraph deep in section 1. A declared selector that matches
++// nothing visible is reported as a finding with a null top, never as a 0: a 0
++// would read as "the paper starts at the top of the screen".
++const PAPER_FOLD = {
++  '/awareness': '.abstract',
++  '/in-verse': '.abstract',
++  '/validation-as-proof': 'h2',
++  '/chiang-reply': '.abstract',
++  '/cyclic-universe': '.abstract',
++  '/compression-intelligence': '.abstract',
++  '/aware-sun': '.abstract',
++  '/proof-indigestion': '.abstract',
++  '/language-of-thought': '.abstract',
++  '/common-model': '.abstract',
++  '/objectivity-geometry': 'h2#sec-abstract',
++  '/einselection-coarse-grained': 'h2#sec-abstract',
++  '/extractable-fraction': '.abstract',
++  '/p-vs-np': '.abstract',
++  '/yang-mills': '.abstract',
++  '/bootstrap': '.abstract',
++  '/gup': '.abstract',
++  '/riemann': '.abstract',
++  '/signed-riesz': '.abstract',
++};
++function paperFoldFor(route) {
++  return Object.prototype.hasOwnProperty.call(PAPER_FOLD, route) ? PAPER_FOLD[route] : null;
++}
++
+ // ---------------------------------------------------------------------------
+ // Helpers
+ // ---------------------------------------------------------------------------
+@@ -622,6 +695,61 @@ const OVERLAP_FN = () => {
+   return { overlaps };
+ };
+ 
++// Paper-fold probe (report-only; see PAPER_FOLD). Runs in the browser context
++// on a fresh load, and reports document coordinates (rect + scrollY) so a
++// restored scroll position cannot shift the numbers.
++//   title block = header.masthead | header.titleblock | else the LAST of
++//                 h1.subtitle / .byline / .affil / .dateline / .disclaimer that
++//                 precedes the first prose block (the eight papers without a
++//                 <header> carry the same title matter, disclaimer included, as
++//                 the eight with one -- so the disclaimer counts on both)
++//   first prose = the route's declared selector; missing -> null + finding
++const PAPER_FOLD_FN = (proseSel) => {
++  const innerH = window.innerHeight;
++  const sy = window.scrollY || 0;
++  const vis = (el) => {
++    if (!el) return false;
++    const s = getComputedStyle(el);
++    if (s.display === 'none' || s.visibility === 'hidden') return false;
++    const r = el.getBoundingClientRect();
++    return r.width > 0 && r.height > 0;
++  };
++  const frac = (px) => (px == null ? null : Math.round((px / innerH) * 100) / 100);
++  const describe = (el) => {
++    if (!el) return null;
++    const cls = (typeof el.className === 'string' && el.className.trim())
++      ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '';
++    return el.tagName.toLowerCase() + cls;
++  };
++  const prose = document.querySelector(proseSel);
++  const proseFound = vis(prose);
++  const proseTopPx = proseFound ? Math.round(prose.getBoundingClientRect().top + sy) : null;
++  let titleEl = document.querySelector('header.masthead, header.titleblock');
++  if (!vis(titleEl)) {
++    titleEl = null;
++    if (proseFound) {
++      const before = Array.from(document.querySelectorAll('h1.subtitle, .byline, .affil, .dateline, .disclaimer'))
++        .filter((el) => vis(el) && (el.compareDocumentPosition(prose) & Node.DOCUMENT_POSITION_FOLLOWING));
++      if (before.length) titleEl = before[before.length - 1];
++    }
++  }
++  const titleBottomPx = titleEl ? Math.round(titleEl.getBoundingClientRect().bottom + sy) : null;
++  return {
++    proseSel,
++    proseFound,
++    proseTopPx,
++    proseTopFrac: frac(proseTopPx),
++    titleSel: describe(titleEl),
++    titleFound: !!titleEl,
++    titleBottomPx,
++    titleBottomFrac: frac(titleBottomPx),
++    // Does the first prose block start on the first screen? null (not false)
++    // when it was not found: an unmeasured fold is not a failed one.
++    aboveFold: proseFound ? proseTopPx < innerH : null,
++    innerH,
++  };
++};
++
+ // ---------------------------------------------------------------------------
+ // Main
+ // ---------------------------------------------------------------------------
+@@ -728,7 +856,7 @@ const OVERLAP_FN = () => {
+         page.on('pageerror', e => pageErrors.push(e.message.slice(0, 120)));
+ 
+         const url = `${baseUrl}${route}`;
+-        let measure = null, shot = null, err = null, scroll = null, subviews = [], menus = null, vitality = null;
++        let measure = null, shot = null, err = null, scroll = null, subviews = [], menus = null, vitality = null, fold = null;
+         try {
+           await page.goto(url, { waitUntil: 'networkidle2', timeout: 45000 }).catch(async () => {
+             // networkidle2 can hang on long-poll feeds; fall back to domcontentloaded
+@@ -737,6 +865,13 @@ const OVERLAP_FN = () => {
+           await new Promise(r => setTimeout(r, 4500)); // client-side render + data fetch
+           measure = await page.evaluate(MEASURE_FN, width, TAP_MIN, FONT_MIN, chromeDecl);
+           scroll = await page.evaluate(SCROLL_FN);
++          // Paper fold, on the fresh load before anything below clicks or
++          // scrolls. Report-only; a probe error is recorded, never thrown.
++          const foldSel = paperFoldFor(route);
++          if (foldSel) {
++            fold = await page.evaluate(PAPER_FOLD_FN, foldSel)
++              .catch((e) => ({ proseSel: foldSel, error: String(e.message || e).slice(0, 120) }));
++          }
+           // Ghost probe ONLY where a real data source exists: --local-shell
+           // (live production data) or an explicit --url. The default mode
+           // spins up wrangler dev with EMPTY KV, where every data-driven view
+@@ -856,6 +991,7 @@ const OVERLAP_FN = () => {
+           subviews,
+           menus,
+           vitality,
++          paperFold: fold,
+         };
+         report.results.push(entry);
+         const trapNote = scroll && scroll.trapped
+@@ -869,13 +1005,37 @@ const OVERLAP_FN = () => {
+         const hdrNote = measure ? (measure.chromeDeclared === 'none' ? 'chrome=none(declared)' : `chrome=${measure.chromeSel || '?'} ${measure.chromeFound ? measure.chromePx + 'px(' + Math.round(measure.chromePct * 100) + '%)' : 'NOT-FOUND'}`) : '';
+         const menuNote = menus && !menus.error
+           ? `more=${menus.moreItems}(papers ${menus.paperItems}${menus.searchOpens ? ',search ok' : ''})` : '';
++        const foldNote = !fold ? ''
++          : (fold.error ? 'fold=ERROR'
++            : (fold.proseFound ? `fold=${fold.proseTopPx}px(${Math.round(fold.proseTopFrac * 100)}%${fold.aboveFold ? ',above' : ''})`
++              : `fold=NOT-FOUND(${fold.proseSel})`));
+         const tag = err ? `ERROR ${err}` :
+-          `overflow=${measure.overflowPx}px ${hdrNote} tap<44=${measure.tapTooSmallCount} tinyFont=${measure.tinyFontsCount}(min ${measure.minFontPx}) ${trapNote} ${ovNote} ${subNote} ${menuNote} ${measure.blank ? 'BLANK' : ''}`;
++          `overflow=${measure.overflowPx}px ${hdrNote} tap<44=${measure.tapTooSmallCount} tinyFont=${measure.tinyFontsCount}(min ${measure.minFontPx}) ${trapNote} ${ovNote} ${subNote} ${menuNote} ${foldNote} ${measure.blank ? 'BLANK' : ''}`;
+         console.log(`  ${route} @${vpLabel}  ${tag}`);
+         await page.close();
+       }
+     }
+ 
++    // Paper-fold roll-up (REPORT-ONLY): recorded under report.paperFold and
++    // printed below, and deliberately absent from the gate verdict further
++    // down. A declared first-prose selector that matched nothing, or a page
++    // with no findable title block, is listed here as a finding.
++    const foldRows = report.results.filter((r) => r.paperFold);
++    const foldFindings = [];
++    for (const r of foldRows) {
++      const where = `${r.route}@${r.viewport || r.width}`;
++      const f = r.paperFold;
++      if (f.error) { foldFindings.push(`${where}: paper-fold probe error -- ${f.error}`); continue; }
++      if (!f.proseFound) foldFindings.push(`${where}: first-prose selector ${f.proseSel} matched nothing visible -- the fold was NOT measured (a finding, not a 0)`);
++      if (!f.titleFound) foldFindings.push(`${where}: no title block found (header.masthead, header.titleblock, or title matter before the first prose)`);
++    }
++    report.paperFold = {
++      gated: false,
++      measured: foldRows.length,
++      aboveFold: foldRows.filter((r) => r.paperFold.aboveFold === true).length,
++      findings: foldFindings,
++    };
++
+     const reportPath = path.join(outDir, 'report.json');
+     fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
+     console.log(`\nReport written: ${reportPath}`);
+@@ -905,6 +1065,17 @@ const OVERLAP_FN = () => {
+       if (s.blankW.length) flags.push(`BLANK@${s.blankW.join(',')}`);
+       console.log(`  ${route.padEnd(20)} ${flags.length ? flags.join('  ') : 'clean'}`);
+     }
++    if (foldRows.length) {
++      console.log('\n=== Paper fold (report-only, not gated) ===');
++      for (const r of foldRows) {
++        const f = r.paperFold;
++        const where = `${r.route}@${r.viewport || r.width}`;
++        if (f.error || !f.proseFound) { console.log(`  ${where.padEnd(40)} not measured`); continue; }
++        console.log(`  ${where.padEnd(40)} title ends ${String(f.titleBottomPx).padStart(5)}px   prose starts ${String(f.proseTopPx).padStart(5)}px = ${Math.round(f.proseTopFrac * 100)}% of ${f.innerH}px   ${f.aboveFold ? 'ABOVE the fold' : 'below the fold'}`);
++      }
++      foldFindings.forEach((f) => console.log('  ? ' + f));
++      console.log(`  ${report.paperFold.aboveFold} of ${report.paperFold.measured} measured rows start the paper on the first screen.`);
++    }
+     // ---- gate verdict (opt-in via --gate) ----
+     // Thresholds are the acceptance numbers from the responsive-tier plan.
+     const failures = [];

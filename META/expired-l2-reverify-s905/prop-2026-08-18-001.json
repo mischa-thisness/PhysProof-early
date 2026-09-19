@@ -1,0 +1,15 @@
+{
+  "id": "prop-2026-08-18-001",
+  "status": "already_fixed",
+  "evidence": "Every drift item named in the rationale is gone at HEAD. (1) FAIL, undisclosed vacuous quantumDiscord_nonneg + wilsonAction_continuum_limit: the vacuity is now disclosed (commit 2a36cb2d5, s891; PhysProof/Validation/VericodingTest.lean:1392-1393), and a read-only `python3 scripts/meta-review.py --force --dry-run` run at HEAD (git status hash unchanged before and after) reports honest_count_health PASS: 'vacuous=3, all disclosed (gluonRep_dim, quantumDiscord_nonneg, wilsonAction_continuum_limit)', vacuous_undisclosed=[]. (2) WARN emission manual=5.0/15, svg=1.2/1: PASS now (manual=25.0/15, svg=2.3/1; thinking is n/a because no emitter produces it; the averaging was fixed in d402fbfc9, s891). (3) WARN level-3 'Mathlib version change' marker: contract_adherence PASS, no level-3/4 markers in the last 20 sessions. (4) WARN 1130 non-standard stop reasons (1094 svg_overlap): loop_health is windowed now (8d1bca25d, s891); the svg_overlap count only appears in the lifetime tally. The 2026-08-31 review (META/review-2026-08-31.md, s891) already rated the drift 'minor'. Today's dry run rates it 'moderate' again, but for NEW items outside this proposal: vocabulary_ban FAIL with 12 hits. All 12 are the word 'stuck' used in the compound noun 'stuck-log' or in count lines such as 'Stuck: 0 -> 0' and 'blocked 0, stuck 0'. They look like false positives, but I have not verified that. loop_health also WARNs on 1 end_session_failed since 2026-08-31.",
+  "files": [
+    "/home/mischa/projects/PhysProof/scripts/meta-review.py",
+    "/home/mischa/projects/PhysProof/META/review-2026-08-18.md",
+    "/home/mischa/projects/PhysProof/META/review-2026-08-31.md",
+    "/home/mischa/projects/PhysProof/PhysProof/Validation/VericodingTest.lean"
+  ],
+  "plan": "No action on this proposal: close it as already_fixed. Optional follow-up as a separate proposal, not part of this one: the vocabulary_ban check in scripts/meta-review.py flags 'stuck' inside the compound 'stuck-log' and inside tally lines ('Stuck: 0', 'stuck 0'). A narrow exemption would fix that: a word-boundary pattern that excludes a following '-log' and a following count digit. Verify it with a fixture that has one true violation (e.g. 'I am stuck on X') and one exempt line, confirm the true one still fires, and run the check in report form first. Also investigate the single end_session_failed stop since 2026-08-31.",
+  "risk": "None for closing. The optional vocab-ban exemption could hide real unevidenced 'stuck' claims if it is written too broadly. A mutant fixture guards against that. None of this touches a Lean statement, a public count or the taxonomy.",
+  "touches_lean_statement_or_public_count": false,
+  "est_lines": 0
+}

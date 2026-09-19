@@ -1,0 +1,1321 @@
+diff --git a/docs/RIGOR-DETECTORS.md b/docs/RIGOR-DETECTORS.md
+index ca1693086..525785029 100644
+--- a/docs/RIGOR-DETECTORS.md
++++ b/docs/RIGOR-DETECTORS.md
+@@ -322,7 +322,9 @@ declaration, recording a human verdict rather than silencing a class:
+ 
+ Every detector ships a planted-fraud fixture in `tests/honesty-fraud-corpus/`
+ carrying **both** positives and negative controls, and `make rigor-selftest`
+-runs all eleven. An unvalidated detector is an unsupported claim.
++runs all twelve (the twelfth, `detect-warrant-empty`, keeps its fixtures inline
++in its `--self-test`; see the s905 section below). An unvalidated detector is
++an unsupported claim.
+ 
+ **And a fixture that never reaches a branch does not validate it** (s859–s861,
+ `pexp-859-01`). Four confirmed instances: `detect-unrealized-clause`'s index
+@@ -495,3 +497,38 @@ the `assert_pure_kernel`-guarded `it_from_bit` must be pure, and
+ (docs/AXIOM-LEDGER.md §1). **Report-form only — no gate**, per the
+ never-gate-on-a-first-run rule; the hits above were read against source before
+ this section was written.
++
++---
++
++## Session 905 addition — warrant-empty joins the roster (twelfth)
++
++`make warrant-empty` (now the LAST step of `make rigor`) ·
++`scripts/detect-warrant-empty.py` (+ `--self-test`, in `make rigor-selftest`) ·
++report: `.warrant-empty-report.json`
++
++The s887 detector joins `.refuted-axioms.json` against the census above: every
++declaration whose closure carries a kernel-refuted axiom is warrant-empty. s905
++(prop-2026-08-12-014) added three things.
++
++1. **Freshness by mtime.** The age rule (14 days) printed no banner over a 9-day-
++   old census that predated the s905 deletions, which listed ten deleted
++   declarations as live carriers. Fresh now means the census's `lean_max_mtime`
++   equals the tree's, which is the census's own cache key. Anything else prints
++   a STALE banner.
++2. **Contamination by module, as a fraction.** Actionable carriers / all declarations
++   of the module. The denominator is the census's new additive `module_totals`
++   key, built from the Lean query's per-row module. When the census predates
++   the key, the denominator is reported unavailable, not invented. A fixture
++   pins the order: 1/2 ranks above 2/8.
++3. **Registry consistency (advisory, read off the census).** A *stale member*
++   is a registered axiom that is no longer declared. An *unregistered
++   candidate* is a declared axiom with a refutation-shaped sibling
++   (`_yields_false` / `_refuted`, stems stripped of `_hypothesis`, `_general`,
++   `_axiom`). The check never edits the registry.
++
++It runs last in `make rigor` because it exits 2 on a missing census, which would
++abort the steps after it. It is not in `scripts/rigor-summary.py`: that
++script's severity walker would read a silent 0 from a report with no severity
++field. It is not in INTEGRITY_CHECKS, under the three-clean-runs rule. The
++first fresh run (s905): 11 carriers, 9 actionable, headline 4, one module
++(PVMIntegration, 9/221), 0 stale members, 0 unregistered candidates.
+diff --git a/scripts/_warrant_lib.py b/scripts/_warrant_lib.py
+index f5b53d903..4e38a11df 100644
+--- a/scripts/_warrant_lib.py
++++ b/scripts/_warrant_lib.py
+@@ -103,3 +103,42 @@ def actionable_short_names(registry: Dict, census: Dict) -> Set[str]:
+     return {decl.split(".")[-1]
+             for decl, rec in carrier_map(registry, census).items()
+             if not rec["is_refutation_artifact"]}
++
++
++def module_contamination(registry: Dict, census: Dict) -> List[Dict]:
++    """Per-module contamination (prop-2026-08-12-014, s905): for every module
++    holding at least one carrier, {module, actionable_carriers,
++    artifact_carriers, total_decls, fraction}.
++
++    The numerator is the module's NON-artifact carriers; a module whose only
++    carriers are refutation artifacts contributes 0. The denominator is
++    census `module_totals[m].pure + impure`, i.e. every scanned declaration of
++    the module. When the census predates module_totals, or lacks the module,
++    `total_decls` and `fraction` are None: an unavailable denominator is
++    reported as unavailable, never fabricated.
++
++    Sorted by fraction descending (None last), then actionable carriers
++    descending, then module name. A module where 1 of 2 declarations is
++    contaminated ranks above one where 2 of 8 are, although the second has
++    more carriers."""
++    totals = census.get("module_totals")
++    rows: Dict[str, Dict] = {}
++    for rec in carrier_map(registry, census).values():
++        mod = rec.get("module") or "?"
++        row = rows.setdefault(mod, {"module": mod, "actionable_carriers": 0,
++                                    "artifact_carriers": 0})
++        if rec["is_refutation_artifact"]:
++            row["artifact_carriers"] += 1
++        else:
++            row["actionable_carriers"] += 1
++    out: List[Dict] = []
++    for mod, row in rows.items():
++        entry = totals.get(mod) if isinstance(totals, dict) else None
++        total = None
++        if isinstance(entry, dict):
++            total = int(entry.get("pure", 0)) + int(entry.get("impure", 0))
++        fraction = row["actionable_carriers"] / total if total else None
++        out.append({**row, "total_decls": total or None, "fraction": fraction})
++    out.sort(key=lambda r: (r["fraction"] is None, -(r["fraction"] or 0.0),
++                            -r["actionable_carriers"], r["module"]))
++    return out
+diff --git a/scripts/audit-selftest-coverage.py b/scripts/audit-selftest-coverage.py
+index 1c234db9f..e2b84a565 100644
+--- a/scripts/audit-selftest-coverage.py
++++ b/scripts/audit-selftest-coverage.py
+@@ -65,6 +65,7 @@ DETECTORS = [
+     "detect-phantom-enforcement",
+     "detect-unwitnessed-structure",
+     "detect-unrealized-clause",
++    "detect-warrant-empty",  # s905, prop-2026-08-12-014
+ ]
+ 
+ PLUMBING = ("main", "self_test", "selftest", "write_report", "render",
+diff --git a/scripts/axiom-closure-census.py b/scripts/axiom-closure-census.py
+index 3e750f096..06a6afcde 100755
+--- a/scripts/axiom-closure-census.py
++++ b/scripts/axiom-closure-census.py
+@@ -26,11 +26,23 @@ Python-side joins can disambiguate short names by file.
+ Output: `.axiom-closure-census.json`
+   { generated, lean_max_mtime, scanned, pure, impure_count,
+     impure: { "<full.decl.name>": {"module": "...", "axioms": [...]}, ... },
+-    carriers: { "<axiom full name>": [decl, ...], ... } }
++    carriers: { "<axiom full name>": [decl, ...], ... },
++    module_totals: { "<module>": {"pure": n, "impure": m}, ... } }
++
++`module_totals` (prop-2026-08-12-014, s905) is the per-module denominator for
++warrant-empty contamination fractions (`_warrant_lib.module_contamination`).
++The Lean query prints the declaring module on every PURE_NAME row, so the
++pure half is attributed by the kernel's own module index, not guessed from a
++name. A PURE_NAME row with no module column is NOT attributed to a placeholder
++module: it stays uncounted, and the self-test invariant sum(pure) == pure then
++fails. That is what makes a dropped module column visible.
+ 
+ Sibling `.axiom-closure-pure.json` (gitignored): {lean_max_mtime, pure_names}.
++Its format is unchanged (names only); genuine-closure-check.py and
++build-proof-atlas.py read it.
+ 
+ Cache: keyed on the max mtime of PhysProof/**/*.lean (like .kernel-sorry-db).
++A cached census without `module_totals` (written before s905) is a cache miss.
+ `--force` re-runs. Requires a successful `lake build` (stale oleans → the
+ `lake env lean` call fails; the script then exits 2 without touching the cache).
+ 
+@@ -44,6 +56,7 @@ from __future__ import annotations
+ import argparse
+ import json
+ import os
++import re
+ import subprocess
+ import sys
+ import tempfile
+@@ -77,13 +90,13 @@ open Lean in
+     let axioms ← Lean.collectAxioms name
+     let extra := axioms.filter fun a =>
+       !(a == ``propext || a == ``Classical.choice || a == ``Quot.sound)
++    let modName := match env.getModuleIdxFor? name with
++      | some idx => toString (env.header.moduleNames[idx.toNat]!)
++      | none => "?"
+     if extra.isEmpty then
+       pure.modify (· + 1)
+-      rows.modify (·.push s!"PURE_NAME\t{name}")
++      rows.modify (·.push s!"PURE_NAME\t{name}\t{modName}")
+     else
+-      let modName := match env.getModuleIdxFor? name with
+-        | some idx => toString (env.header.moduleNames[idx.toNat]!)
+-        | none => "?"
+       let axs := ",".intercalate (extra.toList.map toString)
+       rows.modify (·.push s!"{name}\t{modName}\t{axs}")
+   IO.println "CENSUS_START"
+@@ -141,11 +154,20 @@ def run_query(timeout: int):
+                          "(stale build / missing .olean?)\n")
+         sys.stderr.write((res.stderr or "")[:800] + "\n")
+         return None
++    return {"generated": datetime.now(timezone.utc).isoformat(),
++            "lean_max_mtime": lean_max_mtime(),
++            **parse_query_output(res.stdout)}
++
++
++def parse_query_output(stdout: str) -> dict:
++    """The census body from the Lean query's stdout. It is a pure function, so
++    the self-test drives it with synthetic output."""
+     scanned = pure = 0
+     impure = {}
+     pure_names = []
++    pure_by_module: dict[str, int] = {}
+     inside = False
+-    for line in res.stdout.splitlines():
++    for line in stdout.splitlines():
+         if line.startswith("CENSUS_START"):
+             inside = True
+             continue
+@@ -160,6 +182,9 @@ def run_query(timeout: int):
+             pure = int(parts[1])
+         elif parts[0] == "PURE_NAME":
+             pure_names.append(parts[1])
++            # No module column → not attributed (see the module docstring).
++            if len(parts) >= 3 and parts[2]:
++                pure_by_module[parts[2]] = pure_by_module.get(parts[2], 0) + 1
+         elif len(parts) == 3:
+             name, mod, axs = parts
+             impure[name] = {"module": mod,
+@@ -170,9 +195,12 @@ def run_query(timeout: int):
+             carriers.setdefault(a, []).append(name)
+     for a in carriers:
+         carriers[a].sort()
++    module_totals: dict[str, dict[str, int]] = {
++        m: {"pure": n, "impure": 0} for m, n in pure_by_module.items()}
++    for rec in impure.values():
++        module_totals.setdefault(rec["module"], {"pure": 0, "impure": 0})
++        module_totals[rec["module"]]["impure"] += 1
+     return {
+-        "generated": datetime.now(timezone.utc).isoformat(),
+-        "lean_max_mtime": lean_max_mtime(),
+         "scanned": scanned,
+         "pure": pure,
+         "impure_count": len(impure),
+@@ -180,9 +208,89 @@ def run_query(timeout: int):
+         "impure": dict(sorted(impure.items())),
+         "carriers": dict(sorted(carriers.items(),
+                                 key=lambda kv: (-len(kv[1]), kv[0]))),
++        "module_totals": dict(sorted(module_totals.items())),
+     }
+ 
+ 
++def module_totals_violations(census: dict) -> list:
++    """Sum invariants tying module_totals to the census's own totals. Empty
++    means consistent. A dropped or misattributed module column breaks one."""
++    mt = census.get("module_totals")
++    if not isinstance(mt, dict):
++        return ["module_totals missing"]
++    fails = []
++    sum_pure = sum(int(v.get("pure", 0)) for v in mt.values())
++    sum_impure = sum(int(v.get("impure", 0)) for v in mt.values())
++    if sum_pure != census.get("pure"):
++        fails.append(f"sum(module pure) {sum_pure} != pure {census.get('pure')}")
++    if sum_pure + sum_impure != census.get("scanned"):
++        fails.append(f"sum(module pure+impure) {sum_pure + sum_impure} != "
++                     f"scanned {census.get('scanned')}")
++    records: dict[str, int] = {}
++    for rec in (census.get("impure") or {}).values():
++        records[rec.get("module")] = records.get(rec.get("module"), 0) + 1
++    bad = sorted(m for m in set(records) | set(mt)
++                 if records.get(m, 0) != int((mt.get(m) or {}).get("impure", 0)))
++    if bad:
++        fails.append(f"{len(bad)} module(s) whose impure count != their impure "
++                     f"records: {bad[:5]}")
++    return fails
++
++
++def cache_usable(census, cur_mtime: float) -> bool:
++    """A cached census is reused only when it measured THIS tree and carries
++    module_totals. One written before s905 lacks the key and is a cache miss."""
++    return (census is not None
++            and abs(census.get("lean_max_mtime", -1) - cur_mtime) < 1e-6
++            and "module_totals" in census)
++
++
++def _hermetic_checks() -> list:
++    """Synthetic-output fixtures for the parser, the invariants and the cache
++    rule. They need no Lean, so each branch is pinned even when the live
++    census happens to be consistent."""
++    fails = []
++    good = ("CENSUS_START\nSCANNED\t4\nPURE\t2\n"
++            "PURE_NAME\tPhysProof.a\tPhysProof.M\nPURE_NAME\tPhysProof.b\tPhysProof.N\n"
++            "PhysProof.c\tPhysProof.M\tsorryAx\nPhysProof.d\tPhysProof.N\tPhysProof.ax\n"
++            "CENSUS_END\n")
++    c = parse_query_output(good)
++    if c["module_totals"] != {"PhysProof.M": {"pure": 1, "impure": 1},
++                              "PhysProof.N": {"pure": 1, "impure": 1}}:
++        fails.append(f"(h1) module_totals mis-parsed: {c['module_totals']}")
++    if module_totals_violations(c):
++        fails.append(f"(h2) consistent fixture reported {module_totals_violations(c)}")
++    if c["_pure_names"] != ["PhysProof.a", "PhysProof.b"]:
++        fails.append(f"(h3) pure_names must stay names only: {c['_pure_names']}")
++    # The drop-module-column shape: PURE_NAME rows without their module.
++    dropped = re.sub(r"^(PURE_NAME\t[^\t\n]+)\t[^\n]*$", r"\1", good, flags=re.M)
++    if "PURE_NAME\tPhysProof.a\n" not in dropped:
++        fails.append("(h4) fixture construction failed to drop the module column")
++    elif not module_totals_violations(parse_query_output(dropped)):
++        fails.append("(h4) PURE_NAME rows without a module column passed the "
++                     "invariants")
++    # Sums agree but one impure decl is booked under the wrong module.
++    misbooked = dict(c, module_totals={"PhysProof.M": {"pure": 1, "impure": 2},
++                                       "PhysProof.N": {"pure": 1, "impure": 0}})
++    if not module_totals_violations(misbooked):
++        fails.append("(h5) a misattributed impure record passed the invariants")
++    stale = {"lean_max_mtime": 5.0, "impure": {}}
++    if cache_usable(stale, 5.0):
++        fails.append("(h6) a cached census without module_totals was reused")
++    if not cache_usable(dict(stale, module_totals={}), 5.0):
++        fails.append("(h7) a current census with module_totals was not reused")
++    if cache_usable(dict(stale, module_totals={}), 6.0):
++        fails.append("(h8) a census of a different tree was reused")
++    # Each invariant alone: a PURE total that disagrees with its PURE_NAME rows
++    # (only sum(pure) == pure sees it), and a SCANNED total that disagrees with
++    # the rows (only sum(pure+impure) == scanned sees it).
++    if not module_totals_violations(parse_query_output(good.replace("PURE\t2", "PURE\t3"))):
++        fails.append("(h9) a PURE total that disagrees with its rows passed")
++    if not module_totals_violations(parse_query_output(good.replace("SCANNED\t4", "SCANNED\t5"))):
++        fails.append("(h10) a SCANNED total that disagrees with the rows passed")
++    return fails
++
++
+ def main() -> int:
+     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+     ap.add_argument("--force", action="store_true", help="ignore the cache")
+@@ -197,12 +305,15 @@ def main() -> int:
+                          "(PhysProof.it_from_bit) is pure; (c) a known-impure "
+                          "anchor (yang_mills_existence_and_mass_gap carries "
+                          "compact_simple_classification per docs/AXIOM-LEDGER.md) "
+-                         "is impure with that axiom. Exit 1 on any failure.")
++                         "is impure with that axiom; (d) module_totals sum to "
++                         "pure and scanned, and each module's impure count "
++                         "matches its impure records; (h) hermetic parser / "
++                         "invariant / cache-rule fixtures. Exit 1 on any failure.")
+     args = ap.parse_args()
+ 
+     census = None if args.force else load_cache()
+     cur = lean_max_mtime()
+-    if census is not None and abs(census.get("lean_max_mtime", -1) - cur) < 1e-6:
++    if cache_usable(census, cur):
+         src = "cached"
+     else:
+         census = run_query(args.timeout)
+@@ -242,13 +353,21 @@ def main() -> int:
+                               for a in rec["axioms"]):
+             fails.append(f"(c) known-impure anchor {anchor_impure} does not "
+                          f"carry compact_simple_classification here")
++        # (d) module_totals sum invariants on the LIVE census (s905).
++        fails.extend(f"(d) {v}" for v in module_totals_violations(census))
++        # (h) hermetic parser / invariant / cache-rule fixtures.
++        fails.extend(_hermetic_checks())
+         if fails:
+             for f in fails:
+                 print(f"SELF-TEST FAIL {f}", file=sys.stderr)
+             return 1
++        mt = census["module_totals"]
+         print(f"axiom-closure-census self-test PASS: kernel-sorry-db ⊆ "
+               f"sorryAx carriers ({len(sorry_carriers)}); {anchor_pure} pure; "
+-              f"{anchor_impure} carries compact_simple_classification")
++              f"{anchor_impure} carries compact_simple_classification; "
++              f"module_totals over {len(mt)} modules sum to pure "
++              f"{census['pure']} and scanned {census['scanned']}; "
++              f"hermetic fixtures h1-h10 pass")
+         return 0
+ 
+     if args.summary or True:
+diff --git a/scripts/detect-refuted-called-debt.py b/scripts/detect-refuted-called-debt.py
+new file mode 100644
+index 000000000..8428975fd
+--- /dev/null
++++ b/scripts/detect-refuted-called-debt.py
+@@ -0,0 +1,587 @@
++#!/usr/bin/env python3
++"""detect-refuted-called-debt.py — kernel-refuted axioms still described as debt
++(prop-2026-08-12-012, landed s905).
++
++THE DEFECT. "Mathlib debt" and "kernel-refuted" are different states, and the
++difference is the honest count. A theorem resting on DEBT is unproved: the
++axiom is believed true and awaits construction. A theorem resting on a
++REFUTED axiom is warrant-empty: `False` is derivable from its premise, so it
++establishes nothing. `weighted_stepFun_L2_convergence` was refuted in s800 and
++s801, but docstrings written before then still call it a "Mathlib-debt axiom".
++Nothing in a build checks a docstring (feedback_docstring_is_a_proposition).
++Deleting the axiom does not make the prose moot, either. Road-001 step D (s905)
++rewrote ClampedIntegral.lean to say "Mathlib-debt axiom
++`integralBounded_indicatorBdd_tendsto_axiom` (deleted s905)", which recreated
++the defect for a RETIRED member. That is why the retired class is scanned too.
++
++WHAT IT DOES. It loads the refuted set from `.refuted-axioms.json` directly:
++`axioms[]` as live-refuted and `retired[]` as retired-refuted. It
++deliberately does NOT use `_warrant_lib.registry_axiom_names`, which reads
++`axioms[]` only and feeds the honest-count classifier; the registry itself
++says `retired[]` must not feed the warrant-empty join. It then scans the raw
++lines of PhysProof/**/*.lean for two classes of hit:
++
++  NAMED    a line matching  (?i)mathlib[- ]debt|debt axiom|documented debt
++           with a registry name, on an identifier boundary, within +-2 lines.
++  UNNAMED  (advisory) (?i)PVM(-integration)?\\s+(mathlib[- ])?debt\\b, matched
++           over each line joined to the next, so a phrase broken across the
++           line break is caught. It runs on every file, whether or not the file
++           names a refuted axiom. A phrase that is already on a NAMED hit line
++           is not repeated here.
++
++SUPPRESSION IS SAME-LINE ONLY. A hit is suppressed when every debt phrase on the
++line is inside quotes (a correction note quoting the old wording), or when the
++SAME line carries (?i)refut|yields_false|warrant-empty|corrected|not
++(mathlib[- ])?debt. A window rule would mask mixed-vocabulary passages like
++RiemannHypothesis.lean, where "kernel-refuted" sits a few lines below a live
++"Mathlib-debt axioms" line. The +-2 window is used for NAME proximity only.
++
++The debt regex needs a separator before "debt", so code identifiers such as
++`mathlibDebtItems` and `MathLibDebt` never match it.
++
++--mirrors adds a read-only advisory pass over the non-Lean copies of the same
++defect: docs/*.md and root *.md under the NAMED rule; `.axiom-stratification.json`
++entries that name a registry member at level_name 'Mathlib Debt'; and
++`.mathlib-contributions.json` entries that link a registry member. JOURNAL/,
++heartbeats.md (historical records) and Papers/ (published; they have their own
++revision process) are excluded.
++
++REPORT-FORM. Exits 0 in report mode, and 2 when the registry is missing,
++unparseable or yields zero names (cannot-tell is never compliant: a missing
++registry must not print "0 hits"). --gate exits 1 on any unsuppressed NAMED
++hit. Nothing wires --gate yet; it waits for three clean runs
++(project_gates_that_cannot_fail).
++
++This is the prose half of prop-2026-08-12-014. Its closure half was superseded
++by `.refuted-axioms.json` + `detect-warrant-empty.py` (s887/s888).
++
++Usage:
++  python3 scripts/detect-refuted-called-debt.py              # report table
++  python3 scripts/detect-refuted-called-debt.py --mirrors    # + non-Lean mirrors
++  python3 scripts/detect-refuted-called-debt.py --json       # JSON to stdout
++  python3 scripts/detect-refuted-called-debt.py --out PATH   # JSON to PATH too
++  python3 scripts/detect-refuted-called-debt.py --gate       # exit 1 on named hits
++  python3 scripts/detect-refuted-called-debt.py --self-test
++"""
++
++from __future__ import annotations
++
++import argparse
++import datetime
++import json
++import os
++import re
++import sys
++import tempfile
++from pathlib import Path
++from typing import Dict, Iterable, List, Optional, Sequence, Tuple
++
++REPO_ROOT = Path(__file__).resolve().parent.parent
++REGISTRY_PATH = REPO_ROOT / ".refuted-axioms.json"
++LEAN_ROOT = REPO_ROOT / "PhysProof"
++STRAT_PATH = REPO_ROOT / ".axiom-stratification.json"
++CONTRIB_PATH = REPO_ROOT / ".mathlib-contributions.json"
++
++# Historical records: rewriting them would falsify the record.
++MIRROR_EXCLUDED_ROOT_MD = {"heartbeats.md"}
++
++DEBT_RE = re.compile(r"mathlib[- ]debt|debt axiom|documented debt", re.I)
++UNNAMED_RE = re.compile(r"PVM(-integration)?\s+(mathlib[- ])?debt\b", re.I)
++CORRECTION_RE = re.compile(
++    r"refut|yields_false|warrant-empty|corrected|not (mathlib[- ])?debt", re.I)
++# Quoted spans on one line. An ASCII single quote counts only when it is not
++# glued to a word character, so Lean primes (`f'`, `x'`) are not quotes.
++QUOTED_RE = re.compile(r"\"[^\"\n]*\"|“[^”\n]*”|‘[^’\n]*’|(?<![\w'])'[^'\n]*'(?![\w'])")
++# The leader stripped from the NEXT line before joining (UNNAMED class): a
++# `--` line comment, a docstring or comment opener or closer, or a bullet.
++LEADER_RE = re.compile(r"^\s*(?:/--|/-!|/-|-/|--+|\*+)?\s*")
++
++NAME_WINDOW = 2
++
++
++class RegistryError(Exception):
++    """The registry cannot be read or names nothing. It is fatal: exit 2."""
++
++
++# ── registry ────────────────────────────────────────────────────────────────
++def load_registry(path: Path) -> List[Dict]:
++    """[{name, status, refuted_session}] from axioms[] (live-refuted) and
++    retired[] (retired-refuted). Raises RegistryError when the file is missing,
++    is unparseable, or yields zero names."""
++    try:
++        with open(path, encoding="utf-8") as fh:
++            data = json.load(fh)
++    except OSError as e:
++        raise RegistryError(f"cannot read {path}: {e}") from e
++    except json.JSONDecodeError as e:
++        raise RegistryError(f"cannot parse {path}: {e}") from e
++    if not isinstance(data, dict):
++        raise RegistryError(f"{path}: top level is not an object")
++    out: List[Dict] = []
++    seen = set()
++    for key, status in (("axioms", "live-refuted"), ("retired", "retired-refuted")):
++        for entry in data.get(key) or []:
++            if not isinstance(entry, dict):
++                continue
++            name = str(entry.get("name") or "").strip()
++            if not name or name in seen:
++                continue
++            seen.add(name)
++            out.append({"name": name, "status": status,
++                        "refuted_session": entry.get("refuted_session")})
++    if not out:
++        raise RegistryError(f"{path}: registry yields zero names")
++    return out
++
++
++def _name_patterns(entries: Sequence[Dict]) -> List[Tuple[Dict, re.Pattern]]:
++    # Identifier boundary: not glued to a word character or a prime on either
++    # side. A leading `.` is allowed (a qualified mention names the same axiom),
++    # so `X_refuted` and `notX` never count as naming X.
++    return [(e, re.compile(r"(?<![\w'])" + re.escape(e["name"]) + r"(?![\w'])"))
++            for e in entries]
++
++
++# ── suppression (same line only) ───────────────────────────────────────────
++def _quoted_spans(text: str) -> List[Tuple[int, int]]:
++    return [(m.start(), m.end()) for m in QUOTED_RE.finditer(text)]
++
++
++def _inside(span: Tuple[int, int], spans: Iterable[Tuple[int, int]]) -> bool:
++    return any(a <= span[0] and span[1] <= b for a, b in spans)
++
++
++def suppression_reason(line: str, phrase_spans: Sequence[Tuple[int, int]],
++                       quote_text: Optional[str] = None) -> Optional[str]:
++    """'correction-marker' or 'quoted' or None. `phrase_spans` index into
++    `quote_text` (defaults to `line`); the correction marker is read off `line`."""
++    if CORRECTION_RE.search(line):
++        return "correction-marker"
++    qspans = _quoted_spans(quote_text if quote_text is not None else line)
++    if phrase_spans and all(_inside(s, qspans) for s in phrase_spans):
++        return "quoted"
++    return None
++
++
++# ── the production scan ────────────────────────────────────────────────────
++def scan_text(relpath: str, text: str, entries: Sequence[Dict],
++              suppress: bool = True) -> List[Dict]:
++    """Every NAMED and UNNAMED hit in one file. `suppress=False` is the
++    self-test's runtime mutant: it disables suppression without editing code."""
++    lines = text.splitlines()
++    pats = _name_patterns(entries)
++    hits: List[Dict] = []
++    named_lines = set()
++
++    for i, line in enumerate(lines):
++        spans = [(m.start(), m.end()) for m in DEBT_RE.finditer(line)]
++        if not spans:
++            continue
++        lo, hi = max(0, i - NAME_WINDOW), min(len(lines), i + NAME_WINDOW + 1)
++        found: List[Dict] = []
++        for entry, pat in pats:
++            if any(pat.search(lines[j]) for j in range(lo, hi)):
++                found.append(entry)
++        if not found:
++            continue
++        named_lines.add(i)
++        reason = suppression_reason(line, spans) if suppress else None
++        hits.append({
++            "file": relpath, "line": i + 1, "end_line": i + 1, "class": "named",
++            "names": [e["name"] for e in found],
++            "status": {e["name"]: e["status"] for e in found},
++            "suppressed": reason is not None, "suppress_reason": reason,
++            "text": line.strip()[:240],
++        })
++
++    for i, line in enumerate(lines):
++        nxt = LEADER_RE.sub("", lines[i + 1], count=1) if i + 1 < len(lines) else ""
++        joined = line + " " + nxt
++        matches = [m for m in UNNAMED_RE.finditer(joined) if m.start() < len(line)]
++        if not matches:
++            continue
++        spans_break = any(m.end() > len(line) for m in matches)
++        end = i + 1 if spans_break else i
++        if any(k in named_lines for k in range(i, end + 1)):
++            continue  # the same phrase is already a NAMED hit
++        reason = None
++        if suppress:
++            marker_text = line + (" " + nxt if spans_break else "")
++            reason = suppression_reason(marker_text,
++                                        [(m.start(), m.end()) for m in matches],
++                                        quote_text=joined)
++        hits.append({
++            "file": relpath, "line": i + 1, "end_line": end + 1, "class": "unnamed",
++            "names": [], "status": {},
++            "suppressed": reason is not None, "suppress_reason": reason,
++            "text": (line.strip() + (" / " + nxt.strip() if spans_break else ""))[:240],
++        })
++
++    hits.sort(key=lambda h: (h["line"], h["class"]))
++    return hits
++
++
++def scan_files(files: Iterable[Tuple[str, str]], entries: Sequence[Dict],
++               suppress: bool = True) -> List[Dict]:
++    out: List[Dict] = []
++    for rel, text in files:
++        out.extend(scan_text(rel, text, entries, suppress=suppress))
++    return out
++
++
++def lean_files(root: Path = LEAN_ROOT) -> List[Tuple[str, str]]:
++    out = []
++    for p in sorted(root.rglob("*.lean")):
++        try:
++            out.append((str(p.relative_to(REPO_ROOT)), p.read_text(encoding="utf-8")))
++        except (OSError, UnicodeDecodeError):
++            continue
++    return out
++
++
++# ── mirrors (advisory, read-only) ─────────────────────────────────────────
++def mirror_markdown_files(root: Path = REPO_ROOT) -> List[Tuple[str, str]]:
++    paths = sorted((root / "docs").glob("*.md")) + sorted(
++        p for p in root.glob("*.md") if p.name not in MIRROR_EXCLUDED_ROOT_MD)
++    out = []
++    for p in paths:
++        try:
++            out.append((str(p.relative_to(root)), p.read_text(encoding="utf-8")))
++        except (OSError, UnicodeDecodeError):
++            continue
++    return out
++
++
++def stratification_mirrors(strat: Optional[Dict], entries: Sequence[Dict]) -> List[Dict]:
++    status = {e["name"]: e["status"] for e in entries}
++    out = []
++    for a in (strat or {}).get("axioms") or []:
++        name = str(a.get("name") or "")
++        if name in status and a.get("level_name") == "Mathlib Debt":
++            out.append({"surface": ".axiom-stratification.json", "name": name,
++                        "registry_status": status[name], "level": a.get("level"),
++                        "level_name": a.get("level_name"), "reason": a.get("reason")})
++    return out
++
++
++def contribution_mirrors(contrib: Optional[Dict], entries: Sequence[Dict]) -> List[Dict]:
++    status = {e["name"]: e["status"] for e in entries}
++    out = []
++    for c in (contrib or {}).get("entries") or []:
++        linked = [str(x) for x in (c.get("linked_axioms") or [])]
++        members = sorted({n for n in [str(c.get("name") or "")] + linked if n in status})
++        if members:
++            out.append({"surface": ".mathlib-contributions.json",
++                        "entry": c.get("name"), "members": members,
++                        "registry_status": {n: status[n] for n in members},
++                        "status": c.get("status"), "pr": c.get("pr")})
++    return out
++
++
++def _load_optional_json(path: Path) -> Optional[Dict]:
++    try:
++        with open(path, encoding="utf-8") as fh:
++            return json.load(fh)
++    except (OSError, json.JSONDecodeError):
++        return None
++
++
++# ── report ─────────────────────────────────────────────────────────────────
++def summarize(hits: Sequence[Dict]) -> Dict:
++    named = [h for h in hits if h["class"] == "named"]
++    unnamed = [h for h in hits if h["class"] == "unnamed"]
++    return {
++        "named_line_hits": len(named),
++        "named_name_hits": sum(len(h["names"]) for h in named),
++        "named_unsuppressed": sum(1 for h in named if not h["suppressed"]),
++        "named_suppressed": sum(1 for h in named if h["suppressed"]),
++        "named_files": len({h["file"] for h in named}),
++        "unnamed_hits": len(unnamed),
++        "unnamed_unsuppressed": sum(1 for h in unnamed if not h["suppressed"]),
++        "unnamed_files": len({h["file"] for h in unnamed if not h["suppressed"]}),
++    }
++
++
++def gate_code(hits: Sequence[Dict]) -> int:
++    """1 when any NAMED hit is unsuppressed. UNNAMED hits are advisory."""
++    return 1 if any(h["class"] == "named" and not h["suppressed"] for h in hits) else 0
++
++
++def _print_table(report: Dict) -> None:
++    s = report["summary"]
++    reg = report["registry"]
++    live = sum(1 for e in reg if e["status"] == "live-refuted")
++    print(f"refuted-called-debt: registry {live} live + {len(reg) - live} retired "
++          f"= {len(reg)} name(s) · {report['lean_files_scanned']} .lean files scanned")
++    print(f"NAMED (debt phrase + registry name within ±{NAME_WINDOW} lines): "
++          f"{s['named_line_hits']} line-hits ({s['named_name_hits']} name-hits) in "
++          f"{s['named_files']} files — {s['named_unsuppressed']} unsuppressed, "
++          f"{s['named_suppressed']} suppressed")
++    for h in report["hits"]:
++        if h["class"] != "named":
++            continue
++        tag = "FLAG" if not h["suppressed"] else "ok  "
++        names = ", ".join(f"{n} [{h['status'][n].split('-')[0]}]" for n in h["names"])
++        why = f"  (suppressed: {h['suppress_reason']})" if h["suppressed"] else ""
++        print(f"  {tag}  {h['file']}:{h['line']}  {names}{why}")
++    print(f"UNNAMED advisory (PVM(-integration) (Mathlib-)debt, no registry name "
++          f"in window): {s['unnamed_unsuppressed']} unsuppressed in "
++          f"{s['unnamed_files']} files ({s['unnamed_hits'] - s['unnamed_unsuppressed']} "
++          f"suppressed)")
++    for h in report["hits"]:
++        if h["class"] != "unnamed":
++            continue
++        tag = "FLAG" if not h["suppressed"] else "ok  "
++        ln = f"{h['line']}" + (f"-{h['end_line']}" if h["end_line"] != h["line"] else "")
++        why = f"  (suppressed: {h['suppress_reason']})" if h["suppressed"] else ""
++        print(f"  {tag}  {h['file']}:{ln}{why}")
++    if "mirrors" in report:
++        m = report["mirrors"]
++        print("MIRRORS (advisory; JOURNAL/, heartbeats.md, Papers/ excluded):")
++        for h in m["markdown"]:
++            tag = "FLAG" if not h["suppressed"] else "ok  "
++            print(f"  {tag}  {h['file']}:{h['line']}  {', '.join(h['names'])}")
++        for r in m["stratification"]:
++            print(f"  FLAG  {r['surface']}  {r['name']} [{r['registry_status']}] "
++                  f"at level {r['level']} '{r['level_name']}'")
++        for r in m["contributions"]:
++            print(f"  FLAG  {r['surface']}  entry {r['entry']} links "
++                  f"{', '.join(r['members'])} (status {r['status']})")
++        for note in m["absent"]:
++            print(f"  (absent: {note})")
++
++
++def build_report(entries: List[Dict], files: List[Tuple[str, str]],
++                 mirrors: bool) -> Dict:
++    hits = scan_files(files, entries)
++    report = {
++        "generated": datetime.datetime.now(datetime.timezone.utc)
++                     .strftime("%Y-%m-%dT%H:%M:%SZ"),
++        "registry": entries,
++        "lean_files_scanned": len(files),
++        "summary": summarize(hits),
++        "hits": hits,
++    }
++    if mirrors:
++        strat = _load_optional_json(STRAT_PATH)
++        contrib = _load_optional_json(CONTRIB_PATH)
++        md_hits = [h for h in scan_files(mirror_markdown_files(), entries)
++                   if h["class"] == "named"]
++        report["mirrors"] = {
++            "markdown": md_hits,
++            "stratification": stratification_mirrors(strat, entries),
++            "contributions": contribution_mirrors(contrib, entries),
++            "absent": [p.name for p, d in ((STRAT_PATH, strat), (CONTRIB_PATH, contrib))
++                       if d is None],
++        }
++    return report
++
++
++def run(registry_path: Path, json_out: bool, out_path: Optional[str],
++        gate: bool, mirrors: bool, files: Optional[List[Tuple[str, str]]] = None) -> int:
++    try:
++        entries = load_registry(registry_path)
++    except RegistryError as e:
++        print(f"refuted-called-debt: {e} — cannot-tell is not compliant", file=sys.stderr)
++        return 2
++    if files is None:
++        files = lean_files()
++    if not files:
++        print(f"refuted-called-debt: no .lean files under {LEAN_ROOT} — the "
++              "instrument has no subject", file=sys.stderr)
++        return 2
++    report = build_report(entries, files, mirrors)
++    if out_path:
++        with open(out_path, "w", encoding="utf-8") as fh:
++            json.dump(report, fh, indent=2)
++            fh.write("\n")
++    if json_out:
++        print(json.dumps(report, indent=2))
++    else:
++        _print_table(report)
++    return gate_code(report["hits"]) if gate else 0
++
++
++# ── self-test: fixture registry + in-memory files, production scan ─────────
++FIXTURE_REGISTRY = {
++    "axioms": [{"name": "live_bad_axiom", "refuted_session": 800}],
++    "retired": [{"name": "gone_axiom", "refuted_session": 803, "deleted_session": 905}],
++}
++
++# (label, file text, expected (class, line, suppressed) tuples). Every fixture is
++# its own file, so windows never interact across fixtures.
++FIXTURES = [
++    ("same-line", "-- `live_bad_axiom` is a Mathlib-debt axiom.\n",
++     [("named", 1, False)]),
++    ("name-next-line", "/-- the documented debt of this chain\nis `live_bad_axiom`. -/\n",
++     [("named", 1, False)]),
++    ("retired-name", "-- Mathlib-debt axiom `gone_axiom` (deleted s905)\n",
++     [("named", 1, False)]),
++    ("refuted-4-lines-away",
++     "both Mathlib-debt axioms (`live_bad_axiom`) in the\nstatement.\nfiller\nfiller\n"
++     "its statement carried both kernel-refuted PVM axioms\n",
++     [("named", 1, False)]),
++    ("refuted-next-line",
++     "the Mathlib-debt axiom `live_bad_axiom` stays in the closure\n"
++     "and was kernel-refuted in s800\n",
++     [("named", 1, False)]),
++    ("unnamed-split",
++     "-- every link pinned against BOTH PVM\n-- Mathlib-debt axioms. The chain\n",
++     [("unnamed", 1, False)]),
++    ("unnamed-inline", "the PVM debt axiom is retired here\n",
++     [("unnamed", 1, False)]),
++    ("unnamed-second-line", "an unrelated first line\nthe PVM debt axiom is retired here\n",
++     [("unnamed", 2, False)]),
++    ("suppress-quoted-refuted",
++     "This note called `live_bad_axiom` a\n\"Mathlib-debt axiom\"; sessions 800-801 REFUTED it\n",
++     [("named", 2, True)]),
++    ("suppress-not-debt",
++     "through the `live_bad_axiom` axiom, and that axiom is\n"
++     "KERNEL-REFUTED, not Mathlib debt: see the countermodel\n",
++     [("named", 2, True)]),
++    ("suppress-quoted-only",
++     "`live_bad_axiom` was once filed as a \"documented debt\" item\n",
++     [("named", 1, True)]),
++    ("partly-quoted",
++     "`live_bad_axiom`: once a \"documented debt\" item, still a Mathlib-debt axiom\n",
++     [("named", 1, False)]),
++    ("name-3-lines-away",
++     "a Mathlib-debt axiom\nfiller\nfiller\n`live_bad_axiom`\n",
++     []),
++    ("identifier-boundary",
++     "-- Mathlib-debt: `notlive_bad_axiom` and `live_bad_axiomX` and live_bad_axiom'\n",
++     []),
++    ("code-identifier",
++     "def mathlibDebtItems : List String := [\"live_bad_axiom\"]  -- MathLibDebt\n",
++     []),
++    ("unnamed-suppressed", "the \"PVM Mathlib-debt axioms\" (CORRECTED s830)\n",
++     [("unnamed", 1, True)]),
++    ("unnamed-dedup-named",
++     "the two PVM-integration Mathlib-debt axioms (`live_bad_axiom`)\n",
++     [("named", 1, False)]),
++]
++MUTANT_FLIPS = ("suppress-quoted-refuted", "suppress-not-debt",
++                "suppress-quoted-only", "unnamed-suppressed")
++
++
++def self_test() -> int:
++    failures = 0
++
++    def check(label: str, cond: bool, why: str) -> None:
++        nonlocal failures
++        failures += 0 if cond else 1
++        print(f"  {'PASS' if cond else 'FAIL'}  {label:26s} ({why})")
++
++    with tempfile.TemporaryDirectory() as td:
++        reg_path = Path(td) / "registry.json"
++        reg_path.write_text(json.dumps(FIXTURE_REGISTRY), encoding="utf-8")
++        entries = load_registry(reg_path)
++        check("fixture-registry", [e["status"] for e in entries]
++              == ["live-refuted", "retired-refuted"],
++              "axioms[] loads live, retired[] loads retired")
++
++        by_label: Dict[str, List[Dict]] = {}
++        for label, text, expected in FIXTURES:
++            got = scan_text(label, text, entries)
++            by_label[label] = got
++            shape = [(h["class"], h["line"], h["suppressed"]) for h in got]
++            check(label, shape == expected, f"expected {expected}, got {shape}")
++
++        def first(label: str) -> Dict:
++            return (by_label.get(label) or [{}])[0]
++
++        check("retired-status", first("retired-name").get("status")
++              == {"gone_axiom": "retired-refuted"},
++              "a retired member is reported as retired-refuted")
++        check("split-span", first("unnamed-split").get("end_line") == 2,
++              "a phrase broken across the line break reports both lines")
++        check("reason-quoted",
++              first("suppress-quoted-only").get("suppress_reason") == "quoted",
++              "a quote alone suppresses, and says so")
++        check("reason-marker",
++              first("suppress-not-debt").get("suppress_reason") == "correction-marker",
++              "'not Mathlib debt' is a same-line correction marker")
++
++        # --gate: 1 on an unsuppressed NAMED hit; 0 when only suppressed NAMED
++        # and UNNAMED hits remain (UNNAMED is advisory).
++        check("gate-fires", gate_code(by_label["same-line"]) == 1,
++              "an unsuppressed named hit fails the gate")
++        check("gate-quiet", gate_code(by_label["suppress-not-debt"]
++                                      + by_label["unnamed-inline"]) == 0,
++              "suppressed named + unnamed advisory do not fail the gate")
++
++        # Mutant: suppression OFF at runtime. The suppress fixtures must flip.
++        flipped = all(
++            any(not h["suppressed"] for h in scan_text(label, text, entries, suppress=False))
++            for label, text, _ in FIXTURES if label in MUTANT_FLIPS)
++        check("mutant-no-suppression", flipped,
++              "with suppression disabled every suppress fixture flips to FLAG")
++
++        # Must-error: missing, unparseable, empty, and nameless registries.
++        empty = Path(td) / "empty.json"
++        empty.write_text(json.dumps({"axioms": [], "retired": []}), encoding="utf-8")
++        nameless = Path(td) / "nameless.json"
++        nameless.write_text(json.dumps({"axioms": [{"file": "x"}]}), encoding="utf-8")
++        broken = Path(td) / "broken.json"
++        broken.write_text("{not json", encoding="utf-8")
++        missing = Path(td) / "absent.json"
++        sink = open(os.devnull, "w")
++        old_err, sys.stderr = sys.stderr, sink
++        try:
++            codes = {p.name: run(p, json_out=False, out_path=None, gate=False,
++                                 mirrors=False, files=[("f.lean", "")])
++                     for p in (empty, nameless, broken, missing)}
++        finally:
++            sys.stderr = old_err
++            sink.close()
++        check("must-error", all(c == 2 for c in codes.values()),
++              f"empty/nameless/unparseable/missing registry exits 2: {codes}")
++
++        # Mirrors: registry members at 'Mathlib Debt' and linked PR entries only.
++        strat = {"axioms": [
++            {"name": "live_bad_axiom", "level": 2, "level_name": "Mathlib Debt"},
++            {"name": "gone_axiom", "level": 3, "level_name": "Physics Standard"},
++            {"name": "honest_axiom", "level": 2, "level_name": "Mathlib Debt"}]}
++        contrib = {"entries": [
++            {"name": "some_pr", "linked_axioms": ["gone_axiom", "other"], "status": "drafted"},
++            {"name": "unrelated_pr", "linked_axioms": ["honest_axiom"], "status": "drafted"}]}
++        sm = stratification_mirrors(strat, entries)
++        cm = contribution_mirrors(contrib, entries)
++        check("mirror-stratification", [r["name"] for r in sm] == ["live_bad_axiom"],
++              "only a registry member at level_name 'Mathlib Debt' is a mirror hit")
++        check("mirror-contributions", [r["entry"] for r in cm] == ["some_pr"]
++              and cm[0]["members"] == ["gone_axiom"],
++              "an entry linking a registry member is a mirror hit; others are not")
++
++    # Real-subject guard: the instrument must see its real inputs.
++    try:
++        real = load_registry(REGISTRY_PATH)
++        check("real-registry", len(real) >= 1, f"{len(real)} name(s) in the live registry")
++    except RegistryError as e:
++        check("real-registry", False, str(e))
++    check("real-tree", any(LEAN_ROOT.rglob("*.lean")),
++          f"at least one .lean file under {LEAN_ROOT.name}/")
++
++    print(f"  {'all fixtures pass' if not failures else str(failures) + ' fixture(s) FAILED'}")
++    return 1 if failures else 0
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
++    ap.add_argument("--json", action="store_true", help="JSON report to stdout")
++    ap.add_argument("--out", help="also write the JSON report to this path")
++    ap.add_argument("--gate", action="store_true",
++                    help="exit 1 on any unsuppressed NAMED hit")
++    ap.add_argument("--mirrors", action="store_true",
++                    help="advisory pass over docs/*.md, root *.md, "
++                         ".axiom-stratification.json, .mathlib-contributions.json")
++    ap.add_argument("--registry", default=str(REGISTRY_PATH), help=argparse.SUPPRESS)
++    ap.add_argument("--self-test", action="store_true")
++    args = ap.parse_args()
++    if args.self_test:
++        return self_test()
++    return run(Path(args.registry), args.json, args.out, args.gate, args.mirrors)
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/scripts/detect-warrant-empty.py b/scripts/detect-warrant-empty.py
+index 6ae490a92..31abd1722 100644
+--- a/scripts/detect-warrant-empty.py
++++ b/scripts/detect-warrant-empty.py
+@@ -22,12 +22,31 @@ Machine copy: `.warrant-empty-report.json`.
+ 
+ REPORT-FORM ONLY — never a gate (the never-gate-on-first-run rule; wiring a
+ gate is part of the D3 taxonomy decision, `prop-2026-08-20-002` + sibling).
+-Exit 0 always except --self-test failures and a missing/stale census, which
+-exit 2 (cannot-tell is never compliant — the verify-docs-read convention).
++Exit 0 always except --self-test failures and a missing or unreadable census
++or registry, which exit 2 (cannot-tell is never compliant — the
++verify-docs-read convention). A STALE census is still used, under a banner.
+ 
+ DENOMINATORS (s788: report the denominator or the numerator is meaningless):
+ census age, declarations scanned, registry size are all printed and recorded.
+ 
++s905 additions (prop-2026-08-12-014, the parts its closure half did not cover):
++  - FRESHNESS BY MTIME. The age rule alone missed the s905 instrument
++    finding: a 9-day-old census, predating that day's deletions, listed ten
++    deleted declarations as live carriers under no banner at all. The census
++    now counts as fresh only when its `lean_max_mtime` equals the tree's (the
++    census's own cache key, read via axiom-closure-census.lean_max_mtime).
++    Otherwise a STALE banner prints and `census_fresh` is recorded as false.
++  - BY MODULE (fraction). Actionable carriers / all declarations of the
++    module (census `module_totals`), ranked by fraction. The denominator is
++    reported unavailable, never fabricated, when the census predates it.
++  - REGISTRY CONSISTENCY (advisory; never edits the registry). It is read off
++    the CENSUS, not a grep, because a retired axiom's name can survive in a
++    docstring (ScalarField.lean). A STALE MEMBER is an active registry name
++    that is no census self-carrier. An UNREGISTERED CANDIDATE is a census
++    `*_yields_false` / `*_refuted` name whose stem (after stripping
++    `_hypothesis`, `_general`, `_axiom`), or the stem + `_axiom`, is a declared
++    axiom (a census self-carrier) that the registry does not list.
++
+ Refutation theorems themselves legitimately carry the axiom (they refute it
+ in hypothesis form and are `assert_not_axiom`-pinned, s800) — they are
+ listed under `carriers` but tagged `is_refutation_artifact` by name match
+@@ -44,18 +63,21 @@ from __future__ import annotations
+ 
+ import argparse
+ import datetime
++import importlib.util
+ import json
+ import sys
+ from pathlib import Path
+-from typing import Dict, List, Optional, Set
++from typing import Dict, Iterable, List, Optional, Set, Tuple
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+-from _warrant_lib import carrier_map  # noqa: E402  (shared with classify-proof-kind.py, s888)
++from _warrant_lib import (  # noqa: E402  (shared with classify-proof-kind.py, s888)
++    axiom_matches, carrier_map, module_contamination, registry_axiom_names)
+ 
+ REPO_ROOT = Path(__file__).resolve().parent.parent
+ 
+ REGISTRY_PATH = REPO_ROOT / ".refuted-axioms.json"
+ CENSUS_PATH = REPO_ROOT / ".axiom-closure-census.json"
++PURE_PATH = REPO_ROOT / ".axiom-closure-pure.json"
+ SORRY_DB_PATH = REPO_ROOT / ".sorry-db"
+ REPORT_PATH = REPO_ROOT / ".warrant-empty-report.json"
+ 
+@@ -63,13 +85,90 @@ REPORT_PATH = REPO_ROOT / ".warrant-empty-report.json"
+ # still used — a stale measurement beats none — but the banner is mandatory).
+ CENSUS_STALE_DAYS = 14
+ 
++REFUTATION_SUFFIXES = ("_yields_false", "_refuted")
++STEM_STRIP = ("_hypothesis", "_general", "_axiom")
++
+ 
+ def _load_json(path: Path):
+     with open(path, encoding="utf-8") as fh:
+         return json.load(fh)
+ 
+ 
+-def analyze(registry: Dict, census: Dict, sorry_db: Optional[Dict]) -> Dict:
++def census_freshness(census: Dict, tree_mtime: Optional[float]) -> Optional[bool]:
++    """True iff the census measured THIS tree: its lean_max_mtime equals the
++    tree's, which is the census's own cache key. Either direction of mismatch
++    is stale (a newer file, or a deleted newest file). None = cannot tell."""
++    cm = census.get("lean_max_mtime")
++    if cm is None or not tree_mtime:
++        return None
++    try:
++        return abs(float(cm) - float(tree_mtime)) < 1e-6
++    except (TypeError, ValueError):
++        return None
++
++
++def refutation_stem(short: str) -> Optional[str]:
++    """`X_hypothesis_yields_false` → `X`; None when not refutation-shaped."""
++    for suf in REFUTATION_SUFFIXES:
++        if short.endswith(suf) and len(short) > len(suf):
++            stem = short[:-len(suf)]
++            break
++    else:
++        return None
++    changed = True
++    while changed:
++        changed = False
++        for s in STEM_STRIP:
++            if stem.endswith(s) and len(stem) > len(s):
++                stem = stem[:-len(s)]
++                changed = True
++    return stem
++
++
++def registry_consistency(registry: Dict, census: Dict,
++                         pure_names: Optional[Iterable[str]],
++                         pure_note: str = "") -> Dict:
++    """Advisory registry-vs-census check. `pure_names=None` means the pure
++    half cannot be read: impure names are still checked, and the result says
++    'cannot tell' for the rest instead of reporting a silent zero."""
++    impure = census.get("impure", {}) or {}
++    # An axiom carries itself; no theorem does. Self-carriers are the
++    # census's declared axioms.
++    self_carriers: Dict[str, List[str]] = {}
++    for decl, rec in impure.items():
++        if decl in (rec.get("axioms") or []):
++            self_carriers.setdefault(decl.split(".")[-1], []).append(decl)
++    all_self = [d for ds in self_carriers.values() for d in ds]
++    active = registry_axiom_names(registry)
++    stale = [n for n in active if not any(axiom_matches(d, n) for d in all_self)]
++    registered = {n.split(".")[-1] for n in active}
++
++    names = list(impure) + list(pure_names or [])
++    seen: Set[Tuple[str, str]] = set()
++    candidates: List[Dict] = []
++    for full in sorted(names):
++        stem = refutation_stem(full.split(".")[-1])
++        if stem is None:
++            continue
++        for cand in (stem, stem + "_axiom"):
++            if cand in self_carriers and cand not in registered \
++                    and (full, cand) not in seen:
++                seen.add((full, cand))
++                candidates.append({"refutation": full, "axiom": cand,
++                                   "axiom_decls": sorted(self_carriers[cand])})
++    return {
++        "stale_members": stale,
++        "unregistered_candidates": candidates,
++        "pure_names_available": pure_names is not None,
++        "pure_note": pure_note,
++        "names_checked": len(names),
++    }
++
++
++def analyze(registry: Dict, census: Dict, sorry_db: Optional[Dict],
++            tree_mtime: Optional[float] = None,
++            pure_names: Optional[Iterable[str]] = None,
++            pure_note: str = "") -> Dict:
+     reg_names = [a["name"] for a in registry.get("axioms", []) if a.get("name")]
+ 
+     # Carrier computation + artifact tagging live in scripts/_warrant_lib.py
+@@ -121,10 +220,17 @@ def analyze(registry: Dict, census: Dict, sorry_db: Optional[Dict]) -> Dict:
+         "registry_axioms": reg_names,
+         "census_generated": census.get("generated"),
+         "census_scanned": census.get("scanned"),
++        "census_lean_max_mtime": census.get("lean_max_mtime"),
++        "tree_lean_max_mtime": tree_mtime,
++        "census_fresh": census_freshness(census, tree_mtime),
+         "carrier_count": len(carriers),
+         "actionable_count": len(actionable),
+         "headline_contamination_count": len(headline),
+         "headline_contamination": headline,
++        "module_totals_available": isinstance(census.get("module_totals"), dict),
++        "by_module": module_contamination(registry, census),
++        "registry_consistency": registry_consistency(registry, census,
++                                                     pure_names, pure_note),
+         "carriers": carriers,
+     }
+ 
+@@ -141,6 +247,38 @@ def _census_age_days(census: Dict) -> Optional[float]:
+         return None
+ 
+ 
++def _tree_lean_max_mtime() -> Optional[float]:
++    """The census's own cache key, computed by the census script itself
++    (imported, as build-proof-atlas.py does), so the two cannot drift."""
++    try:
++        spec = importlib.util.spec_from_file_location(
++            "axiom_closure_census",
++            Path(__file__).resolve().parent / "axiom-closure-census.py")
++        mod = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(mod)
++        return mod.lean_max_mtime() or None
++    except Exception:  # noqa: BLE001 — cannot-tell, reported as such
++        return None
++
++
++def _load_pure_names(census: Dict) -> Tuple[Optional[List[str]], str]:
++    try:
++        pure = _load_json(PURE_PATH)
++    except (OSError, json.JSONDecodeError):
++        return None, f"{PURE_PATH.name} absent"
++    if abs((pure.get("lean_max_mtime") or -1.0)
++           - (census.get("lean_max_mtime") or -2.0)) > 1e-6:
++        return None, f"{PURE_PATH.name} out of step with the census"
++    return list(pure.get("pure_names") or []), f"{PURE_PATH.name} in step"
++
++
++def _utc(ts: Optional[float]) -> str:
++    if not ts:
++        return "unknown"
++    return datetime.datetime.fromtimestamp(float(ts), datetime.timezone.utc) \
++        .strftime("%Y-%m-%d %H:%M UTC")
++
++
+ def run(json_out: bool) -> int:
+     try:
+         registry = _load_json(REGISTRY_PATH)
+@@ -158,7 +296,9 @@ def run(json_out: bool) -> int:
+     except (OSError, json.JSONDecodeError):
+         sorry_db = None  # degraded: raw carriers still reported
+ 
+-    report = analyze(registry, census, sorry_db)
++    pure_names, pure_note = _load_pure_names(census)
++    report = analyze(registry, census, sorry_db, tree_mtime=_tree_lean_max_mtime(),
++                     pure_names=pure_names, pure_note=pure_note)
+     try:
+         with open(REPORT_PATH, "w", encoding="utf-8") as fh:
+             json.dump(report, fh, indent=2)
+@@ -176,6 +316,14 @@ def run(json_out: bool) -> int:
+     print(f"warrant-empty: registry {report['registry_size']} axiom(s) × census "
+           f"{report['census_scanned']} decls ({age_s}"
+           f"{' — STALE, re-run make axiom-carriers' if stale else ''})")
++    if report["census_fresh"] is False:
++        print(f"  STALE CENSUS: it measured the Lean tree as of "
++              f"{_utc(report['census_lean_max_mtime'])}; the tree is now "
++              f"{_utc(report['tree_lean_max_mtime'])}. Every count below "
++              f"describes the older tree — re-run `make axiom-carriers`.")
++    elif report["census_fresh"] is None:
++        print("  census freshness: cannot tell (no lean_max_mtime in the census, "
++              "or the tree mtime is unreadable)")
+     print(f"  carriers: {report['carrier_count']} "
+           f"({report['actionable_count']} actionable + "
+           f"{report['carrier_count'] - report['actionable_count']} refutation artifacts)")
+@@ -187,6 +335,32 @@ def run(json_out: bool) -> int:
+         print("  (no tracked done+genuine entry carries a refuted axiom; the "
+               "actionable carriers are untracked declarations — the census "
+               "list in .warrant-empty-report.json is the work queue)")
++
++    if report["by_module"]:
++        print("  by module (fraction = actionable carriers / module declarations):")
++        for r in report["by_module"]:
++            frac = "    n/a" if r["fraction"] is None else f"{r['fraction']:7.3f}"
++            den = "?" if r["total_decls"] is None else str(r["total_decls"])
++            art = (f"  (+{r['artifact_carriers']} refutation artifact"
++                   f"{'s' if r['artifact_carriers'] != 1 else ''})"
++                   if r["artifact_carriers"] else "")
++            print(f"    {frac}  {r['actionable_carriers']:>3}/{den:<5} {r['module']}{art}")
++        if not report["module_totals_available"]:
++            print("    (denominator unavailable: the census predates module_totals "
++                  "— re-run `make axiom-carriers`)")
++
++    rc = report["registry_consistency"]
++    print("  registry consistency (advisory; this detector never edits the registry):")
++    print(f"    stale members (registered, not a declared axiom in the census): "
++          f"{', '.join(rc['stale_members']) or 'none'}")
++    cands = rc["unregistered_candidates"]
++    scope = ("" if rc["pure_names_available"] else
++             f"  [pure-kernel names: CANNOT TELL — {rc['pure_note']}; "
++             f"impure names only]")
++    print(f"    unregistered refutation candidates: {len(cands) or 'none'}{scope}")
++    for c in cands:
++        print(f"      - {c['axiom']} is declared and unregistered; "
++              f"refutation-shaped: {c['refutation']}")
+     return 0
+ 
+ 
+@@ -281,6 +455,111 @@ def self_test() -> int:
+           and r0["headline_contamination_count"] == 0,
+           "empty registry ⇒ zero findings (the registry is load-bearing)")
+ 
++    # ── s905: by-module fraction ranking (prop-2026-08-12-014) ──────────────
++    # A = 2/8 is listed FIRST, B = 1/2. Fraction order puts B first; the
++    # drop-sort (insertion order), count-sort and denominator=1 mutants all put
++    # A first. C holds only a refutation artifact, so it contributes 0.
++    reg3 = {"axioms": [{"name": "bad_axiom",
++                        "refutation_decls": ["bad_axiom_yields_false"]}]}
++    census3 = {
++        "impure": {
++            "A.x1": {"module": "A", "axioms": ["Z.bad_axiom"]},
++            "A.x2": {"module": "A", "axioms": ["Z.bad_axiom"]},
++            "B.y1": {"module": "B", "axioms": ["Z.bad_axiom"]},
++            "C.bad_axiom_yields_false": {"module": "C", "axioms": ["Z.bad_axiom"]},
++        },
++        "module_totals": {"A": {"pure": 6, "impure": 2},
++                          "B": {"pure": 1, "impure": 1},
++                          "C": {"pure": 3, "impure": 1}},
++    }
++    bm = analyze(reg3, census3, None)["by_module"]
++    check("rank-by-fraction",
++          [(r["module"], r["actionable_carriers"], r["total_decls"]) for r in bm]
++          == [("B", 1, 2), ("A", 2, 8), ("C", 0, 4)],
++          f"1/2 outranks 2/8 though it has fewer carriers: "
++          f"{[(r['module'], r['fraction']) for r in bm]}")
++    c_row = next((r for r in bm if r["module"] == "C"), {})
++    check("artifact-only-module",
++          c_row.get("actionable_carriers") == 0 and c_row.get("fraction") == 0.0
++          and c_row.get("artifact_carriers") == 1,
++          "a module holding only a refutation artifact contributes 0")
++    no_totals = {"impure": census3["impure"]}
++    r_nt = analyze(reg3, no_totals, None)
++    check("denominator-unavailable",
++          not r_nt["module_totals_available"]
++          and all(r["fraction"] is None and r["total_decls"] is None
++                  for r in r_nt["by_module"]) and len(r_nt["by_module"]) == 3,
++          "a census without module_totals gives fraction None, no crash, "
++          "no fabricated denominator")
++
++    # ── s905: mtime freshness (the tree mtime is a parameter) ───────────────
++    check("fresh-equal", census_freshness({"lean_max_mtime": 100.0}, 100.0) is True,
++          "census lean_max_mtime == tree ⇒ fresh")
++    check("stale-newer-tree", census_freshness({"lean_max_mtime": 100.0}, 200.0) is False,
++          "a Lean file changed after the census ⇒ stale")
++    check("stale-deleted-newest",
++          census_freshness({"lean_max_mtime": 100.0}, 50.0) is False,
++          "the census's newest file is gone ⇒ stale")
++    check("fresh-cannot-tell", census_freshness({}, 100.0) is None
++          and census_freshness({"lean_max_mtime": 100.0}, None) is None,
++          "no census mtime or no tree mtime ⇒ cannot tell, not fresh")
++    check("fresh-wired", analyze(reg3, dict(census3, lean_max_mtime=100.0), None,
++                                 tree_mtime=200.0)["census_fresh"] is False,
++          "analyze() records census_fresh from the tree mtime it is given")
++
++    # ── s905: registry-consistency advisory (census-based) ─────────────────
++    reg4 = {"axioms": [{"name": "bad_axiom"}, {"name": "ghost_axiom"}]}
++    census4 = {"impure": {
++        # registered, declared (an axiom carries itself)
++        "P.bad_axiom": {"module": "P", "axioms": ["P.bad_axiom"]},
++        # the registered axiom's own refutation: never a candidate
++        "P.bad_axiom_general_yields_false": {"module": "P", "axioms": ["P.bad_axiom"]},
++        # declared, UNREGISTERED
++        "P.X_axiom": {"module": "P", "axioms": ["P.X_axiom"]},
++        # a THEOREM whose name ends in _axiom: carries sorryAx, not itself
++        "P.Y_axiom": {"module": "P", "axioms": ["sorryAx"]},
++        # a private declared, unregistered axiom with an axiom-form refutation
++        "_private.P.0.P.Z_axiom": {"module": "P", "axioms": ["_private.P.0.P.Z_axiom"]},
++        "P.Z_axiom_yields_false": {"module": "P", "axioms": ["_private.P.0.P.Z_axiom"]},
++        # declared, unregistered: one per stem rule below
++        "P.W_axiom": {"module": "P", "axioms": ["P.W_axiom"]},
++        "P.V_axiom": {"module": "P", "axioms": ["P.V_axiom"]},
++        "P.U": {"module": "P", "axioms": ["P.U"]},  # an axiom named WITHOUT _axiom
++        "P.S_axiom": {"module": "P", "axioms": ["P.S_axiom"]},
++    }}
++    pure4 = [
++        "P.X_hypothesis_yields_false",                     # positive (_hypothesis idiom)
++        "P.W_refuted",                                     # positive (_refuted suffix)
++        "P.V_general_yields_false",                        # positive (_general strip)
++        "P.U_axiom_yields_false",                          # positive (_axiom strip → U)
++        "P.S_hypothesis_general_yields_false",             # positive (strip repeats)
++        "P.margolus_levitin_bare_positivity_yields_false",  # refutes a hypothesis, no axiom
++        # ScalarField.lean: the stem axiom was deleted s904 and survives only
++        # in a docstring, so it is no census self-carrier.
++        "P.freeScalarField_fieldMap_map_add_yields_false",
++        "P.Y_yields_false",                                 # stem names a non-axiom
++    ]
++    rc = analyze(reg4, census4, None, pure_names=pure4)["registry_consistency"]
++    got = sorted((c["refutation"], c["axiom"]) for c in rc["unregistered_candidates"])
++    check("advisory-positives",
++          got == [("P.S_hypothesis_general_yields_false", "S_axiom"),
++                  ("P.U_axiom_yields_false", "U"),
++                  ("P.V_general_yields_false", "V_axiom"),
++                  ("P.W_refuted", "W_axiom"),
++                  ("P.X_hypothesis_yields_false", "X_axiom"),
++                  ("P.Z_axiom_yields_false", "Z_axiom")],
++          f"declared+unregistered axioms with refutation-shaped names: {got}")
++    check("stale-member", rc["stale_members"] == ["ghost_axiom"],
++          "a registered name that is no census self-carrier is a stale member")
++    check("pure-available", rc["pure_names_available"] is True,
++          "pure names given ⇒ both halves checked")
++    rc_none = analyze(reg4, census4, None, pure_names=None,
++                      pure_note="absent")["registry_consistency"]
++    check("pure-cannot-tell",
++          rc_none["pure_names_available"] is False
++          and [c["axiom"] for c in rc_none["unregistered_candidates"]] == ["Z_axiom"],
++          "no pure names ⇒ 'cannot tell' flagged, impure half still checked")
++
+     print(f"  {'all fixtures pass' if not failures else str(failures) + ' fixture(s) FAILED'}")
+     return 1 if failures else 0
+ 

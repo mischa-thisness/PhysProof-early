@@ -1,33 +1,13 @@
 {
-  "generated": "2026-09-18T12:42:16.493967",
+  "generated": "2026-09-19T10:15:05.986873",
   "stats": {
-    "total": 9,
+    "total": 7,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 9,
+    "valid": 7,
     "duplicate_sets": 0
   },
   "results": [
-    {
-      "name": "bisectLimit_is_eigenvalue",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1140,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem bisectLimit_is_eigenvalue {n : \u2115} (H : RatHermitian n) (hn : 0 < n) (htri : IsUnreducedTridiagonal H.entries) (i : Fin n) : (H.computableEigenvalues hn i).toReal \u2208 spectrum \u211d (H.toRealMatrix) := by",
-      "goal_state": null
-    },
-    {
-      "name": "bisectNth_converges_to_ith",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1165,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem bisectNth_converges_to_ith {n : \u2115} (H : RatHermitian n) (hn : 0 < n) (htri : IsUnreducedTridiagonal H.entries) (i : Fin n) (eigenvalues_sorted : Fin n \u2192 \u211d) (hsorted : Monotone eigenvalues_sorted) (hspec : \u2200 j, eigenvalues_sorted j \u2208 spectrum \u211d (H.toRealMatrix)) (hcount : \u2200 j, Finset.card (Finset.univ.filter (fun k => eigenvalues_sorted k \u2264 eigenvalues_sorted j)) = j.val + 1) : (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i := by",
-      "goal_state": null
-    },
     {
       "name": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
@@ -61,7 +41,7 @@
     {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 508,
+      "line": 587,
       "status": "open",
       "verdict": "VALID",
       "findings": [],

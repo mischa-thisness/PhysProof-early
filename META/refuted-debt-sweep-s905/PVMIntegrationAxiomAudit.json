@@ -1,0 +1,18 @@
+{
+  "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+  "edits": [
+    {
+      "line": 146,
+      "old": "-- every declaration certified free of BOTH PVM Mathlib-debt axioms:",
+      "new": "-- every declaration certified free of BOTH kernel-refuted PVM axioms (.refuted-axioms.json):",
+      "why": "Present-tense label calls the two axioms 'Mathlib-debt'. Both are kernel-refuted: weighted_stepFun_L2_convergence LIVE-refuted (s800/s801/s902), integralBounded_indicatorBdd_tendsto_axiom refuted s803 and deleted s905 (the deletion is already stated at lines 154-157). Carriers are warrant-empty, not unproved."
+    },
+    {
+      "line": 245,
+      "old": "-- Mathlib-debt axioms. The measurable `Represents` chain kept both axioms",
+      "new": "-- kernel-refuted axioms. The measurable `Represents` chain kept both axioms",
+      "why": "Detector also flags 244-245 (not in the assigned list, but same defect in the same file): 'BOTH PVM Mathlib-debt axioms' is a present-tense debt label on the two refuted axioms. One-line swap keeps line count; the sentence continues 'dual-pinned against BOTH PVM kernel-refuted axioms'."
+    }
+  ],
+  "left_as_is": "Line 244 ('-- witness restatement — every link dual-pinned against BOTH PVM') needs no change; only its continuation on 245 carried the debt label. The historical statements nearby (lines 154-157 on the s905 deletion of integralBounded_indicatorBdd_tendsto_axiom; the s905 deletions of integralUnbounded/Represents) are already accurate. No Lean code touched."
+}

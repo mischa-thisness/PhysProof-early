@@ -1,0 +1,12 @@
+PASS T1a  -- /awareness@844x390 after prose top 541px (band 450-600)
+PASS T1b  -- 57 rows; worse: none
+PASS T1c  -- 48 rows; min drop 147px; short of 40: none
+PASS T2  -- 10 rows; moved: none
+PASS T3  -- 5 rows; moved: none
+PASS T4  -- 57 rows; all consistent
+PASS T5  -- covered=true undeclared=0 foldInGate=0 paperFold.gated=false on 6/6 reports
+PASS T6  -- 3 rows; null + finding on every row
+PASS T7  -- 6 rows; bar 44px before and after
+PASS T8  -- 57 rows; newly under 11px: none
+
+ALL SELECTED TESTS PASSED

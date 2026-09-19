@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-18T18:42:03.472501+00:00",
+  "generated": "2026-09-19T16:14:52.665858+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -70,31 +70,6 @@
       "proof_preview": "by   exact hn"
     },
     {
-      "name": "bisectNth_converges_to_ith",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1165,
-      "unused": [
-        "htri",
-        "hsorted"
-      ],
-      "total_hypotheses": 6,
-      "confidence": "high",
-      "self_annotated": false,
-      "proof_preview": "by   sorry"
-    },
-    {
-      "name": "bisectLimit_is_eigenvalue",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1140,
-      "unused": [
-        "htri"
-      ],
-      "total_hypotheses": 4,
-      "confidence": "high",
-      "self_annotated": false,
-      "proof_preview": "by   sorry"
-    },
-    {
       "name": "born_probability_consistent_with_QM",
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
       "line": 385,
@@ -145,7 +120,7 @@
     {
       "name": "neural_yangmills_gap_bound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1254,
+      "line": 1270,
       "unused": [
         "h\u03b4"
       ],
@@ -169,7 +144,7 @@
     {
       "name": "polyEvalBound_pointwise",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5161,
+      "line": 5201,
       "unused": [
         "hM"
       ],
@@ -179,21 +154,9 @@
       "proof_preview": "by   unfold polyEvalBound   rw [MvPolynomial.eval_eq]   calc |\u2211 s \u2208 p.support, MvPolynomial.coeff s p *           \u220f i \u2208 s.support, x i ^ s i|       \u2264 \u2211 s \u2208 p.su"
     },
     {
-      "name": "spectralGenerator_extends",
-      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2031,
-      "unused": [
-        "hG"
-      ],
-      "total_hypotheses": 4,
-      "confidence": "high",
-      "self_annotated": true,
-      "proof_preview": "by         intro p hp   obtain \u27e8\u27e8x, hx\u27e9, hpx\u27e9 := hp      rw [\u2190 hpx]      have _hxE : x \u2208 (E.pvm.integralUnbounded id\u2102 id\u2102_measurable).domain := by     have h :="
-    },
-    {
       "name": "spectralGenerator_extends_borel",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2362,
+      "line": 2114,
       "unused": [
         "hG"
       ],
@@ -475,7 +438,7 @@
     {
       "name": "cauchySeq_stepApprox_fixed",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1260,
+      "line": 1262,
       "unused": [
         "hC",
         "hf"
@@ -592,7 +555,7 @@
     {
       "name": "neural_certified_gap_detection",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5905,
+      "line": 5945,
       "unused": [
         "hn",
         "h\u03b5"
@@ -722,7 +685,7 @@
     {
       "name": "rt_subadditivity",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 271,
+      "line": 300,
       "unused": [
         "haA",
         "haB"
@@ -761,7 +724,7 @@
     {
       "name": "tooth_eq_right",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1120,
+      "line": 1160,
       "unused": [
         "hx0",
         "hx1"
@@ -977,6 +940,18 @@
       "proof_preview": "by   intro a b hab   simp only [bisectStepsNeeded]   apply Nat.add_le_add_right   apply log2Ceil_mono   have : (0 : \u211a) \u2264 2 * (\u2191a + 1) := by positivity   have : "
     },
     {
+      "name": "blockCell_disjoint_of_lt",
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 808,
+      "unused": [
+        "hij"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [blockCell, blockCell, Set.disjoint_left]   rintro t \u27e8h1, _\u27e9 \u27e8_, h4\u27e9   have hle : (1 : \u211d) / (2 : \u211d) ^ (2 * (j + m)) \u2264 1 / (2 : \u211d) ^ (2 * (i + m) + 1) :="
+    },
+    {
       "name": "born_rule_equal_coefficients",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
       "line": 1010,
@@ -1063,7 +1038,7 @@
     {
       "name": "computable_physics_complete_bridge",
       "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
-      "line": 327,
+      "line": 354,
       "unused": [
         "hn"
       ],
@@ -1087,7 +1062,7 @@
     {
       "name": "coordPolynomialFunction_uniform_relu_approximable_affine",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1002,
+      "line": 1042,
       "unused": [
         "h\u03b5"
       ],
@@ -1099,7 +1074,7 @@
     {
       "name": "coordPolynomialFunction_uniform_relu_approximable_zero",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 801,
+      "line": 841,
       "unused": [
         "h\u03b5"
       ],
@@ -1135,7 +1110,7 @@
     {
       "name": "couplingRecursion_increment_uniform_bound",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 558,
+      "line": 625,
       "unused": [
         "h\u03b3\u2080"
       ],
@@ -1255,7 +1230,7 @@
     {
       "name": "exists_yarotsky_precision",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5103,
+      "line": 5143,
       "unused": [
         "hC"
       ],
@@ -1457,6 +1432,18 @@
       "proof_preview": "by   rw [diagMeasure_gramSqrt_withDensity T hsa x,     integral_withDensity_eq_integral_smul       (f := fun t => Real.toNNReal (1 - t * t)) (by fun_prop) g]   "
     },
     {
+      "name": "interlace_step_core",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 2251,
+      "unused": [
+        "hb0"
+      ],
+      "total_hypotheses": 12,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hp_ne : p \u2260 0 := by     intro h; rw [h, leadingCoeff_zero] at hp_lc     have : ((-1 : \u211d) ^ k) \u2260 0 := by simp     exact this hp_lc.symm   have hq_ne : "
+    },
+    {
       "name": "key",
       "file": "PhysProof/Analysis/Distribution/OVDAdjointCounterexample.lean",
       "line": 219,
@@ -1531,7 +1518,7 @@
     {
       "name": "latticeMassGap_pos",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 494,
+      "line": 558,
       "unused": [
         "hev\u2081"
       ],
@@ -1551,6 +1538,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "G) (N := _N) _\u03b2 a trace n htrace \u2265 \u0394\u2080) := by   intro hall      set C : \u211d := -Real.log (transferMatrix_secondEigenvalue (G := G) (N := _N) _\u03b2 trace n htrace /   "
+    },
+    {
+      "name": "lebesgueAvgApprox_blockSymbol_even",
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 913,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [lebesgueAvgApprox_pointPVM_zero _ _ (by omega), integral_blockSymbol_Ico,     blockSet_inter_even, volume_blockTail, ENNReal.toReal_ofReal (by positivi"
     },
     {
       "name": "linear_interp_error_bound",
@@ -1663,7 +1662,7 @@
     {
       "name": "multivariate_UAT_relu_mlp_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5625,
+      "line": 5665,
       "unused": [
         "hn"
       ],
@@ -1675,7 +1674,7 @@
     {
       "name": "no_broadcast_superposition",
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
-      "line": 310,
+      "line": 346,
       "unused": [
         "h\u03b1\u03b2"
       ],
@@ -1817,6 +1816,30 @@
       "proof_preview": "by   intro r\u2081 r\u2082 hr   unfold petzRecoveryBound   apply mul_le_mul_of_nonneg_left _ hC.le   apply Real.exp_le_exp.mpr            nlinarith"
     },
     {
+      "name": "plaquette_isEmpty_of_le_one",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 346,
+      "unused": [
+        "hd"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "\u27e8fun p => p.distinct (Fin.ext (by have := p.dir1.isLt; have := p.dir2.isLt; omega))\u27e9"
+    },
+    {
+      "name": "pointPVM_zero_cell_sum",
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "line": 335,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h2n : (0 : \u211d) < (2 : \u211d) ^ n := pow_pos (by norm_num) n   have hk\u2080_range : n * 2 ^ n \u2208 Finset.range (2 * n * 2 ^ n) := by     rw [Finset.mem_range]    "
+    },
+    {
       "name": "positiveSelfAdjoint_sqrtExists",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
       "line": 462,
@@ -1831,7 +1854,7 @@
     {
       "name": "preimage_band_empty",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 926,
+      "line": 890,
       "unused": [
         "hk'"
       ],
@@ -1843,7 +1866,7 @@
     {
       "name": "quantumMutualInfo_nonneg",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 812,
+      "line": 813,
       "unused": [
         "h_subadditive"
       ],
@@ -1879,7 +1902,7 @@
     {
       "name": "relu_multiplication_of_yarotsky",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4968,
+      "line": 5008,
       "unused": [
         "hM"
       ],
@@ -1891,7 +1914,7 @@
     {
       "name": "relu_pos_neg_offset",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2934,
+      "line": 2974,
       "unused": [
         "hc"
       ],
@@ -1903,7 +1926,7 @@
     {
       "name": "relu_squaring_of_yarotsky_k1",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4396,
+      "line": 4436,
       "unused": [
         "hM"
       ],
@@ -1947,6 +1970,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   obtain \u27e8hlo, hhi\u27e9 := h   intro t ht   by_cases hcase : t < \u03b5   \u00b7 exact hlo t ht.1 hcase   \u00b7 exact hhi t (by linarith [not_lt.mp hcase]) ht.2"
+    },
+    {
+      "name": "satProb_le",
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 473,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold satProb   rw [card_formula, div_le_iff\u2080 (by positivity)]   have hcast : ((satisfiable n m).card : \u211a) \u2264 2 ^ n * (7 * (n : \u211a) ^ 3) ^ m := by     exact"
     },
     {
       "name": "scanBodyPrefix_run",
@@ -2045,6 +2080,18 @@
       "proof_preview": "by   unfold truncGram   have hpos : 0 < Real.sqrt (max (1 - t ^ 2) (1 / ((n : \u211d) + 1) ^ 2)) :=     Real.sqrt_pos.mpr (lt_of_lt_of_le (by positivity) (le_max_rig"
     },
     {
+      "name": "sqrt_search_exceeds_universe",
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 325,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "brute_force_exceeds_universe (n / 2) (by omega)"
+    },
+    {
       "name": "squareBound_le",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
       "line": 3210,
@@ -2059,7 +2106,7 @@
     {
       "name": "subadditivity_from_strongSubadditivity",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 992,
+      "line": 1076,
       "unused": [
         "hSSA"
       ],
@@ -2119,7 +2166,7 @@
     {
       "name": "tooth_eq_left",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1109,
+      "line": 1149,
       "unused": [
         "hx1"
       ],
@@ -2131,7 +2178,7 @@
     {
       "name": "tooth_on_right_dyadic_subinterval",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1165,
+      "line": 1205,
       "unused": [
         "hj_hi"
       ],
@@ -2155,7 +2202,7 @@
     {
       "name": "uniformPLApprox_eq_active_sum_on_subinterval",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3334,
+      "line": 3374,
       "unused": [
         "hj"
       ],
@@ -2167,7 +2214,7 @@
     {
       "name": "uniformPLApprox_one_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2655,
+      "line": 2695,
       "unused": [
         "hxM"
       ],
@@ -2179,7 +2226,7 @@
     {
       "name": "uniformPLApprox_two_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2725,
+      "line": 2765,
       "unused": [
         "hxM"
       ],
@@ -2191,7 +2238,7 @@
     {
       "name": "uniformPLApprox_zero_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2606,
+      "line": 2646,
       "unused": [
         "hxM"
       ],
@@ -2215,7 +2262,7 @@
     {
       "name": "wilsonAction_trivialConfig",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 459,
+      "line": 523,
       "unused": [
         "hdim"
       ],
@@ -2227,7 +2274,7 @@
     {
       "name": "yarotskyMLP_apply_eq_finSum",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4112,
+      "line": 4152,
       "unused": [
         "fun"
       ],
@@ -2238,10 +2285,10 @@
     }
   ],
   "stats": {
-    "total_findings": 180,
+    "total_findings": 184,
     "findings_with_3plus": 15,
-    "high_confidence": 17,
-    "low_confidence": 163,
+    "high_confidence": 14,
+    "low_confidence": 170,
     "high_confidence_3plus": 3
   }
 }

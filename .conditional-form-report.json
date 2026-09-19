@@ -1,10 +1,10 @@
 {
-  "generated": "2026-09-18T18:41:39.326198+00:00",
+  "generated": "2026-09-19T16:14:27.906542+00:00",
   "conditional_form": [
     {
       "name": "pvmRepresentsC_not_unique_of_dyadic_twin",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
-      "line": 840,
+      "line": 843,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/3 elements from hypotheses: F, pvmRepresentsC_congr_pvm h hrep, hne",
       "self_annotated": false,
@@ -13,7 +13,7 @@
     {
       "name": "stones_theorem",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3033,
+      "line": 2786,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 3/3 elements from hypotheses: \u03a6, h_reverse_sa, h_forward_gen",
       "self_annotated": true,
@@ -22,7 +22,7 @@
     {
       "name": "universal_approximation_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 146,
+      "line": 186,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: approx, h\u03b5_bound",
       "self_annotated": true,
@@ -112,7 +112,7 @@
     {
       "name": "yang_mills_continuum_limit",
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 276,
+      "line": 319,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 5/5 elements from hypotheses: \u0394, h\u0394, gap, hgap_pos, hgap_tendsto",
       "self_annotated": true,
@@ -121,7 +121,7 @@
     {
       "name": "transferMatrix_positive",
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 353,
+      "line": 354,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: A, h_factor",
       "self_annotated": true,
@@ -157,7 +157,7 @@
     {
       "name": "neural_extends_bf_gap_detection",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1087,
+      "line": 1103,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 6/6 elements from hypotheses: m, W\u2081, b\u2081, W\u2082, b\u2082, h_approx",
       "self_annotated": true,
@@ -166,7 +166,7 @@
     {
       "name": "berryKeatingConjecture",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 293,
+      "line": 307,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 5/5 elements from hypotheses: H, hnag, hips, hcs, \u27e8bk\u27e9",
       "self_annotated": true,
@@ -220,6 +220,15 @@
   ],
   "tautological": [
     {
+      "name": "polynomial_haystack_is_finite",
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 426,
+      "classification": "TAUTOLOGICAL",
+      "reason": "Forwards 3 hypotheses to `bounded_search_is_finite` with existential conclusion",
+      "self_annotated": false,
+      "counted_as_done": false
+    },
+    {
       "name": "gribov_no_global_gauge",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
       "line": 758,
@@ -231,9 +240,9 @@
     }
   ],
   "stats": {
-    "total_theorems": 7258,
+    "total_theorems": 7574,
     "conditional_count": 24,
-    "tautological_count": 1,
+    "tautological_count": 2,
     "done_counted": 21,
     "done_counted_undisclosed": 0,
     "done_counted_allowlisted": 1

@@ -1,48 +1,6 @@
 {
-  "generated": "2026-09-18T18:41:17Z",
+  "generated": "2026-09-19T16:14:05Z",
   "pairs": [
-    {
-      "sorry": "bisectLimit_is_eigenvalue",
-      "tokens": [
-        "yields_false"
-      ],
-      "proposal": "prop-2026-09-05-001",
-      "title": "Delete the private KERNEL-REFUTED constructSpectralPVM_domain_scalarMeasure_axiom (refuted in-tree since s807, never deleted, never registered; 3 carriers, all in-module, zero external consumers)"
-    },
-    {
-      "sorry": "bisectLimit_is_eigenvalue",
-      "tokens": [
-        "bisectLimit_is_eigenvalue",
-        "bisectNth_converges_to_ith",
-        "countEigsBelow",
-        "no_eigenvalue_labelling_matches_countEigsBelow",
-        "sturmCounterexampleMatrix",
-        "toReal"
-      ],
-      "proposal": "prop-2026-09-08-001",
-      "title": "SOUNDNESS: bisectLimit_is_eigenvalue_axiom and bisectNth_converges_to_ith_axiom are each KERNEL-REFUTED (False from each alone, 3x3 countermodel) \u2014 the s802 docstrings' 'may still be true' is now settled false"
-    },
-    {
-      "sorry": "bisectLimit_is_eigenvalue",
-      "tokens": [
-        "yields_false"
-      ],
-      "proposal": "prop-2026-09-09-002",
-      "title": "SOUNDNESS: freeScalarField_fieldMap_map_add_axiom is KERNEL-REFUTED (single-hypothesis, no ambiguity) - 9 carriers incl. free_scalar_has_mass_gap, and a published paper states the refuted claim as true"
-    },
-    {
-      "sorry": "bisectNth_converges_to_ith",
-      "tokens": [
-        "bisectLimit_is_eigenvalue",
-        "bisectNth_converges_to_ith",
-        "countEigsBelow",
-        "no_eigenvalue_labelling_matches_countEigsBelow",
-        "sturmCounterexampleMatrix",
-        "toReal"
-      ],
-      "proposal": "prop-2026-09-08-001",
-      "title": "SOUNDNESS: bisectLimit_is_eigenvalue_axiom and bisectNth_converges_to_ith_axiom are each KERNEL-REFUTED (False from each alone, 3x3 countermodel) \u2014 the s802 docstrings' 'may still be true' is now settled false"
-    },
     {
       "sorry": "self_verification_chain",
       "tokens": [
@@ -82,6 +40,14 @@
       ],
       "proposal": "prop-2026-09-09-003",
       "title": "SOUNDNESS: @[implemented_by] on bfRun is not spec-equal, so native_decide on the bitmap chain is unsound - and 8 of 23 load-bearing axioms check cells the fast tape cannot falsify"
+    },
+    {
+      "sorry": "self_verification_chain",
+      "tokens": [
+        "self_verification_chain"
+      ],
+      "proposal": "prop-2026-09-11-001",
+      "title": "Demote the R4 blocker re-derivation gate out of BRIEF tier \u2014 its own falsifier fired (pexp-887-01: 0 corrections in 15 sessions)"
     },
     {
       "sorry": "horizontalLift_exists_unconditional",
@@ -229,6 +195,15 @@
       ],
       "proposal": "prop-2026-08-26-001",
       "title": "s887 process reform \u2014 consolidated D1-D6 package (one approval session): summit reframe, roads-as-scheduler, two honest-count buckets, external solvers, OSforGFF posture, housekeeping batch"
+    },
+    {
+      "sorry": "horizontalLift_unique",
+      "tokens": [
+        "horizontalLift_exists_unconditional",
+        "horizontalLift_unique"
+      ],
+      "proposal": "prop-2026-09-11-001",
+      "title": "Demote the R4 blocker re-derivation gate out of BRIEF tier \u2014 its own falsifier fired (pexp-887-01: 0 corrections in 15 sessions)"
     },
     {
       "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
@@ -483,6 +458,14 @@
       "title": "Add an inhabitation-only proof-kind: 12 of 24 gate-held weak witnesses are classified genuine, four with docstrings saying they carry no content"
     },
     {
+      "sorry": "latticeGapSurvivesContinuumLimit_unconditional",
+      "tokens": [
+        "uv_stability"
+      ],
+      "proposal": "prop-2026-09-11-001",
+      "title": "Demote the R4 blocker re-derivation gate out of BRIEF tier \u2014 its own falsifier fired (pexp-887-01: 0 corrections in 15 sessions)"
+    },
+    {
       "sorry": "uv_stability",
       "tokens": [
         "LatticeLimit"
@@ -531,6 +514,14 @@
       ],
       "proposal": "prop-2026-09-09-002",
       "title": "SOUNDNESS: freeScalarField_fieldMap_map_add_axiom is KERNEL-REFUTED (single-hypothesis, no ambiguity) - 9 carriers incl. free_scalar_has_mass_gap, and a published paper states the refuted claim as true"
+    },
+    {
+      "sorry": "uv_stability",
+      "tokens": [
+        "uv_stability"
+      ],
+      "proposal": "prop-2026-09-11-001",
+      "title": "Demote the R4 blocker re-derivation gate out of BRIEF tier \u2014 its own falsifier fired (pexp-887-01: 0 corrections in 15 sessions)"
     }
   ],
   "age_threshold": 20,

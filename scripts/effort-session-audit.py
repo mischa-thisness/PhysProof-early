@@ -120,14 +120,20 @@ def find_session_boundary(events: list[dict], session_num: int) -> tuple[int, st
     far more or far less than the actual session.
     """
     sid = f"{session_num:03d}"
+    # Match the session number as a whole token, never as a substring
+    # (s905): the merged Mac line's log carries its own "session 905m" start
+    # a day earlier, and "905" in "905m" scoped this seat's s905 window back
+    # into s904. Digits on either side, or a letter suffix, is a different key.
+    num = re.compile(rf"(?<![0-9]){re.escape(sid)}(?![0-9A-Za-z])")
+    sess = re.compile(rf"session {re.escape(sid)}(?![0-9A-Za-z])")
     # Look for session_start event with matching session id in target or message
     for i, ev in enumerate(events):
         if ev["event"] == "session_start" and (
-            sid in ev["target"] or sid in ev["msg"]
+            num.search(ev["target"]) or num.search(ev["msg"])
             or str(session_num) == ev["target"]
         ):
             return i, "matched"
-        if ev["event"] == "pipeline_step" and "session " + sid in ev["msg"].lower():
+        if ev["event"] == "pipeline_step" and sess.search(ev["msg"].lower()):
             return i, "matched"
     # Prefer the most recent session boundary of any session number over a
     # fixed count — emit-format drift on the number shouldn't pull in

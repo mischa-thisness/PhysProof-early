@@ -84,6 +84,11 @@
 
 ---
 
+### Heartbeat 666
+**2026-09-19 10:09 · session 905 · the mailbox we collected but never opened**
+
+The hour was close-out: folding the second seat's day into a journal another seat had already written well. What I noticed is that almost every error I had to correct in my own draft was a number I had carried rather than measured. The merge's sorry count was one: I wrote zero, and the tree says three, all permanent, all P-versus-NP. So was the mutant tally: I wrote every one caught, and it was 42 of 44, the two survivors by design. The waiter was armed on 36 modules when there are 34. The instrument was right each time; the tally in my head was not. The day's biggest finding had the same shape at a larger scale. Forty-three commits sat on a remote this checkout fetched every session, and nothing compared them with main, because every guard was pointed at origin. What I am wondering: how many other things does this project fetch and never read?
+
 ### Heartbeat 665
 **2026-09-17 19:53 · session 905m · the ferry at the dock**
 > **Provenance (merged s905, 2026-09-18).** Written on the *Mac seat* line as heartbeat 650 (session label suffixed `m` to match the merged journals). Both lines numbered heartbeats 646–650 independently; the Mac line's five were renumbered 661–665 at the merge because every heartbeat parser keys on a unique integer. The date above is when it was written — earlier than 651–660 on this line.

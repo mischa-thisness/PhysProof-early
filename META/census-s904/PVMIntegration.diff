@@ -1,0 +1,71 @@
+diff --git a/PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean b/PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean
+index 87e520048..990b20a6a 100644
+--- a/PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean
++++ b/PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean
+@@ -6369,6 +6369,66 @@ noncomputable def ProjectionValuedMeasure4.marginalPVM
+     have h := E4.proj_iUnion_disjoint _ hdisj x
+     rwa [← Set.preimage_iUnion] at h
+ 
++open Classical in
++/-- **Inhabitation guard (session 905).** The Dirac (point-mass) 4-component
++PVM at `p₀ : Fin 4 → ℝ`: `E(S) = 1` if `p₀ ∈ S`, else `0`. It is the joint
++spectral measure of the four commuting scalar operators `P μ = (p₀ μ) • 1`,
++on ANY Hilbert space `H`, and it is a genuine all-sets PVM — a purely atomic
++measure with one atom is σ-additive on the full power set, so it lives at
++this legacy (all-sets) grade without any CH obstruction. It is the
++4-component, arbitrary-`H` analogue of the two 1-D point-mass PVMs on `ℂ`
++already in this file (`diracPVM`, private to `WeightedStepFunRefutation`,
++and `IndicatorBddRefutation.dpvm`), neither of which produces a
++`ProjectionValuedMeasure4`.
++
++HONEST SCOPE — this witness is degenerate as a spectral measure: one-point
++support, so no continuous spectrum, no spectral multiplicity, and no
++non-trivial joint-support geometry (for `p₀ = 0` every vector is a
++"vacuum"). It carries none of the content of a free- or interacting-field
++joint spectral measure; it shows only that `ProjectionValuedMeasure4 H` is
++inhabited (so theorems quantifying over it are not vacuous), and that the
++four laws are jointly satisfiable. Until s905 the tree held NO named
++producer of this structure (s845 witness census); no anonymous `⟨…⟩`
++witness existed to lift either. Named `def` rather than `example` so the
++census sees a producer. -/
++noncomputable def diracPVM4 (p₀ : Fin 4 → ℝ) : ProjectionValuedMeasure4 H where
++  proj S := if p₀ ∈ S then OrthogonalProjection.id else OrthogonalProjection.zero
++  proj_empty := by simp
++  proj_univ := by simp
++  proj_inter S T := by
++    have hz : (OrthogonalProjection.zero (H := H)).toClm = 0 := rfl
++    have hi : (OrthogonalProjection.id (H := H)).toClm = ContinuousLinearMap.id ℂ H := rfl
++    by_cases hS : p₀ ∈ S <;> by_cases hT : p₀ ∈ T <;>
++      simp [hS, hT, hz, hi]
++  proj_iUnion_disjoint f hf x := by
++    have hz : (OrthogonalProjection.zero (H := H)).toClm = 0 := rfl
++    have hi : (OrthogonalProjection.id (H := H)).toClm = ContinuousLinearMap.id ℂ H := rfl
++    by_cases h : p₀ ∈ ⋃ i, f i
++    · -- `p₀` sits in exactly one member of the disjoint family: the partial
++      -- sums are eventually the single term `x`.
++      obtain ⟨i₀, hi₀⟩ := Set.mem_iUnion.mp h
++      have hnot : ∀ j, j ≠ i₀ → p₀ ∉ f j := fun j hj hmem =>
++        Set.disjoint_left.mp (hf hj) hmem hi₀
++      simp only [h, if_true, hi, ContinuousLinearMap.id_apply]
++      refine tendsto_atTop_of_eventually_const (i₀ := i₀ + 1) (fun n hn => ?_)
++      rw [Finset.sum_eq_single i₀]
++      · simp [hi₀, hi]
++      · intro j _ hj
++        simp [hnot j hj, hz]
++      · intro hi₀n
++        exact absurd (Finset.mem_range.mpr (by omega)) hi₀n
++    · -- `p₀` misses every member: every term is `0`, and so is the limit.
++      have hnot : ∀ j, p₀ ∉ f j := fun j hmem => h (Set.mem_iUnion.mpr ⟨j, hmem⟩)
++      simp only [h, if_false, hz, ContinuousLinearMap.zero_apply, hnot,
++        Finset.sum_const_zero]
++      exact tendsto_const_nhds
++
++theorem projectionValuedMeasure4_nonempty : Nonempty (ProjectionValuedMeasure4 H) :=
++  ⟨diracPVM4 (fun _ => 0)⟩
++
++assert_no_sorry projectionValuedMeasure4_nonempty
++assert_pure_kernel projectionValuedMeasure4_nonempty
++
+ /- MOVED (session 771, executing approved prop-2026-07-27-001):
+ `structure JointSpectralMeasure` now lives in
+ `PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean`, next to

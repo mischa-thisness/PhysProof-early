@@ -1,0 +1,43 @@
+== control after-bundle T1a: CONTROL-OK
+     PASS T1a  -- /awareness@844x390 after prose top 541px (band 450-600)
+== M1 block deleted: CAUGHT
+     FAIL T1a  -- /awareness@844x390 after prose top 789px (band 450-600)
+== M2 unboosted at old line 206: CAUGHT
+     FAIL T1a  -- /awareness@844x390 after prose top 760px (band 450-600)
+== M3 option A only (no B rules): CAUGHT
+     FAIL T1a  -- /awareness@844x390 after prose top 671px (band 450-600)
+== M7 disclaimer hidden: CAUGHT
+     FAIL T1a  -- /awareness@844x390 after prose top 370px (band 450-600)
+== M8 dateline hidden: CAUGHT
+     FAIL T1a  -- /awareness@844x390 after prose top 417px (band 450-600)
+== control after-bundle T2: CONTROL-OK
+     PASS T2  -- 10 rows; moved: none
+== M4 no viewport query: CAUGHT
+     FAIL T2  -- 10 rows; moved: /awareness@390 prose 1407->993 scrollH 97484->97070, /awareness@1280 prose 811->541 scrollH 60523->60253, /in-verse@390 prose 1307->833 scrollH 53473->52999, /in-verse@1280 prose 730->509 scrollH 27168->26947, /einselection-coa
+== M5 width-only query: CAUGHT
+     FAIL T2  -- 10 rows; moved: /awareness@390 prose 1407->993 scrollH 97484->97070, /in-verse@390 prose 1307->833 scrollH 53473->52999, /einselection-coarse-grained@390 prose 700->658 scrollH 23037->22995, /yang-mills@390 prose 841->582 scrollH 140888->14062
+== control after-bundle T3: CONTROL-OK
+     PASS T3  -- 5 rows; moved: none
+== M6 essays included: CAUGHT
+     FAIL T3  -- 5 rows; moved: /wheeler-universe@844x390 scrollH 17505->17169, /wheeler-universe@740x360 scrollH 18333->17968, /wheeler-universe@932x430 scrollH 17505->17169
+== control after-bundle T8: CONTROL-OK
+     PASS T8  -- 9 rows; newly under 11px: none
+== M9 plan-literal .byline: CAUGHT
+     FAIL T8  -- 9 rows; newly under 11px: /objectivity-geometry@844x390 min font 11->10.7, /objectivity-geometry@740x360 min font 11->10.7, /objectivity-geometry@932x430 min font 11->10.7, /einselection-coarse-grained@844x390 min font 11->10.7, /einselection-
+== control fixture T6: CONTROL-OK
+     PASS T6  -- 3 rows; null + finding on every row
+== H1 missing reads as 0: CAUGHT
+     FAIL T6  -- 3 rows; /awareness@844x390 found=false top=0 above=true; /awareness@740x360 found=false top=0 above=true; /awareness@932x430 found=false top=0 above=true
+== H1b missing finding dropped: CAUGHT
+     FAIL T6  -- 3 rows; /awareness@844x390 no finding; /awareness@740x360 no finding; /awareness@932x430 no finding
+== control subset T4,T5: CONTROL-OK
+     PASS T4  -- 9 rows; all consistent
+     PASS T5  -- covered=true undeclared=0 foldInGate=0 paperFold.gated=false on 1/1 reports
+== H2 no title fallback: CAUGHT
+     FAIL T4  -- 9 rows; /in-verse@844x390 title not found; /in-verse@740x360 title not found; /in-verse@932x430 title not found
+== H3 fold vs width: CAUGHT
+     FAIL T4  -- 9 rows; /awareness@844x390 aboveFold true vs 541<390; /awareness@740x360 aboveFold true vs 558<360; /awareness@932x430 aboveFold true vs 541<430; /in-verse@844x390 aboveFold true vs 509<390; /in-verse@740x360 aboveFold true vs 509<360; /in-ver
+== H4 declaration removed: CAUGHT
+     FAIL T5  -- covered=true undeclared=3 foldInGate=0 paperFold.gated=false on 1/1 reports
+== H5 fold leaks into gate: CAUGHT
+     FAIL T5  -- covered=true undeclared=0 foldInGate=7 paperFold.gated=false on 1/1 reports

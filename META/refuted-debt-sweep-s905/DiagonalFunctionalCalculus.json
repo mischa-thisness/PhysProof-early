@@ -1,0 +1,18 @@
+{
+  "file": "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean",
+  "edits": [
+    {
+      "line": 46,
+      "old": "Mathlib-debt axiom; they inherit that axiom from the statement's subject",
+      "new": "axiom (kernel-refuted s800/s801/s902, .refuted-axioms.json: the variants are warrant-empty); they inherit it from the statement's subject",
+      "why": "Present-tense claim that the axiom is Mathlib debt; it is kernel-refuted (weighted_stepFun_L2_convergence_refuted s800, _general_yields_false s801, integralBounded_not_indicatorCalculus s902), so the integralBounded_* variants carrying it are warrant-empty, not unproved."
+    },
+    {
+      "line": 96,
+      "old": "`weighted_stepFun_L2_convergence` Mathlib-debt axiom from their statement's subject only.",
+      "new": "kernel-refuted `weighted_stepFun_L2_convergence` axiom (warrant-empty; .refuted-axioms.json) from their statement's subject only.",
+      "why": "Same present-tense debt claim in the @dashboard desc; the axiom is live-refuted per the registry, so the measurable variants are warrant-empty."
+    }
+  ],
+  "left_as_is": "No other flagged lines. The surrounding claims ('nothing in THIS file adds an axiom', 'declares no axiom', main continuous theorem axiom-free) remain true and were not touched. Line 45 ('`stepApprox_convergence` and hence the `weighted_stepFun_L2_convergence`') flows into the edited line 46 unchanged. Line 69 ('No axiom introduced, no sorry') left as is: true of this file."
+}

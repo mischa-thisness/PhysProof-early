@@ -1,0 +1,18 @@
+{
+  "file": "PhysProof/Util/AssertNotAxiom.lean",
+  "edits": [
+    {"line": 104,
+     "old": "`private` in another module (s731: the second PVM Mathlib-debt axiom",
+     "new": "`private` in another module (s731 wrote it for the second PVM axiom",
+     "why": "Present-tense 'Mathlib-debt axiom' is false: integralBounded_indicatorBdd_tendsto_axiom was kernel-refuted s803 (.refuted-axioms.json retired[]) and deleted s905 (1627015f9). Drop the debt label; the refutation fact goes on line 106."},
+    {"line": 105,
+     "old": "`integralBounded_indicatorBdd_tendsto_axiom` is private in",
+     "new": "`integralBounded_indicatorBdd_tendsto_axiom`, then private in",
+     "why": "'is private in' implies the axiom still exists; it was deleted in s905. Make it historical."},
+    {"line": 106,
+     "old": "PVMIntegration.lean, so the clamp-calculus double-axiom certificates need",
+     "new": "PVMIntegration.lean -- kernel-refuted s803, deleted s905 -- so the clamp-calculus certificates needed",
+     "why": "Adds the refutation/deletion fact and puts the certificate need in past tense, since the target axiom no longer exists. Line count unchanged (3 lines -> 3 lines); no Lean code touched."}
+  ],
+  "left_as_is": "Line 97 (docstring example of a private-mangled name `_private.….0.PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom`) is not flagged: it only illustrates Lean's name-mangling format and makes no debt claim. It names a now-deleted axiom as an example; left alone as a format illustration (an optional follow-up could swap in a generic name). Line 107 'this form). Matches collected axioms...' unchanged. The general macro description and Rot-guard paragraph make no claim about the axiom's status."
+}

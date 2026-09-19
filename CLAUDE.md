@@ -169,7 +169,7 @@ here as the load-bearing minimum.
 - **[docs/LAND-CRITERIA.md](docs/LAND-CRITERIA.md)** — Three session regimes (PROOF / HOUSEKEEPING / LAND) and the size-floor rule. Answers session 307's under-scoping failure. Consumed by the autonomous loop's `check_regime` gate in `scripts/session-loop.sh`.
 - **[docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md)** — Per-target effort minimums, pre-attempt checklist, attempt ladder, vocabulary ban, post-mortem format. Enforced via `make effort TARGET=X`.
 - **[docs/PARALLEL-SESSIONS.md](docs/PARALLEL-SESSIONS.md)** — Architecture, sub-agent template, journal format, post-parallel checklist, constraints
-- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — integrity system (22 documented dimensions; `make integrity` runs <!-- AUTO-STATE:integrity-checks -->47<!-- /AUTO-STATE:integrity-checks --> standalone checks — the live count is the Makefile's own `$(words $(INTEGRITY_CHECKS))` closing line, and this figure is now an AUTO-STATE marker rather than a hand-written literal, per OPERATIONS.md's rule that live counts never be hardcoded into an always-loaded doc; s853 added `contagion-gate` and `csimp-gate`), audit script details, build-gated linters, known findings, resolved issues
+- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — integrity system (22 documented dimensions; `make integrity` runs <!-- AUTO-STATE:integrity-checks -->48<!-- /AUTO-STATE:integrity-checks --> standalone checks — the live count is the Makefile's own `$(words $(INTEGRITY_CHECKS))` closing line, and this figure is now an AUTO-STATE marker rather than a hand-written literal, per OPERATIONS.md's rule that live counts never be hardcoded into an always-loaded doc; s853 added `contagion-gate` and `csimp-gate`), audit script details, build-gated linters, known findings, resolved issues
 - **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol (event types + examples)
 - **[docs/GOTCHAS.md](docs/GOTCHAS.md)** — Lean4/Mathlib pitfalls, PhysProof-specific traps, physics formalization gotchas
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 5-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann, AWARENESS), ecosystem positioning, attack order, self-referential metrics
@@ -284,7 +284,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-18T12:42:18-06:00 -->
+<!-- Last updated: 2026-09-19T10:15:07-06:00 -->
 
 ## Current Project State
 
@@ -292,17 +292,19 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 9 (+1 orphaned DB record(s) with no live declaration)
-- Permanent (by design): 29 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 38 (= open + permanent)
-- Done: 645 — 549 genuine · 75 axiom-discharged · 21 specified (conditional-form)
-- Done (historical): 819 — 145 excluded as stale: 118 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-06-16)
+- Open: 7 (+1 orphaned DB record(s) with no live declaration)
+- Permanent (by design): 32 — documented admissions; DO NOT DISCHARGE
+- Sorry tokens in source: 39 (= open + permanent)
+- Done: 644 — 549 genuine · 74 axiom-discharged · 21 specified (conditional-form)
+- Done (historical): 821 — 154 excluded as stale: 127 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 9
+- Ready: 7
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `bisectLimit_is_eigenvalue` — session 905
+- `bisectNth_converges_to_ith` — session 905
 - `def adjointFieldMap_vec` — session 904
 - `theorem adjointFieldMap_vec_spec` — session 904
 - `hilbertSchmidt_isCompact` — session 649
@@ -313,18 +315,17 @@ Build completed successfully.
 - `truncation_eigenvalue_upper_bound_unconditional` — session 396
 - `KraftInequalityHolds.placeholder_unconditional` — session 394
 - `clebschGordanDecomp_unconditional` — session 394
-- `GaussianCharFunctionHolds.placeholder_unconditional` — session 356
-- `physproof_isAware_unconditional` — session 258
 
 ### Sessions Completed
-       904 sessions
+       905 sessions
 
 ### Next Priority
-1. **Brick (i), the Sturm count** — `sturm_count_of_unreducedTridiagonal`,
-   ~500–800 LOC, no Mathlib blocker; closes both bisection sorrys in one line
-   each. Start from the three-term minor recurrence via Laplace on leading
-   submatrices; `CourantFischerMinMax.lean` has the interlacing pigeonhole.
-2. **Road-001 U6** after U3b/U5: delete the seven originals, `Represents`,
-   `PVMRepresents`, `borelFunctionalCalculus` and the two axiom declarations;
-   land the hE-free twins at the same time. Then `make warrant-empty` moves.
+1. **road-001 U3a-ii, the continuous bridge** (`OffDiagOperator.lean`, ~120
+   lines, EASY-MEDIUM): `integralBounded E f _ _ = offDiagOp E f _ _` for
+   continuous bounded `f` through `integralBoundedContinuous` — show
+   `⟪x, stepApprox E f n y⟫ → ∫ f dμ_{x,y}` (the Heine–Cantor leg is
+   `weighted_stepFun_L2_convergence_continuous`) and close with
+   `eq_offDiagOp_of_inner`. This is the theorem U3a's own verify line names.
+2. **U3a-iii, multiplicativity** (~200 lines, MEDIUM): `offDiagOp (f·g) =
+   offDiagOp f ∘ offDiagOp g` via `proj_inter` through the fibre-sum formula
 - …(truncated — see latest journal)

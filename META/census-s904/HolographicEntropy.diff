@@ -1,0 +1,47 @@
+diff --git a/PhysProof/Targets/HolographicEntropy.lean b/PhysProof/Targets/HolographicEntropy.lean
+index 4858ada84..73e242c14 100644
+--- a/PhysProof/Targets/HolographicEntropy.lean
++++ b/PhysProof/Targets/HolographicEntropy.lean
+@@ -78,6 +78,7 @@ import PhysProof.Linter
+ import PhysProof.Foundations.Pregeometry.TensorNetwork
+ import PhysProof.Physics.Quantum.BekensteinBound
+ import Mathlib.Util.AssertNoSorry
++import PhysProof.Util.AssertPureKernel
+ /-!
+ # Holographic Entropy: Information Scales with Area
+ 
+@@ -134,6 +135,34 @@ structure RTSetup where
+   /-- G is positive -/
+   G_pos : 0 < G_newton
+ 
++/-- **Inhabitation guard (session 905).** The witness census
++    (`scripts/detect-unwitnessed-structure.py`) listed `RTSetup` as quantified
++    over by four theorems in this file with no named term-level producer
++    anywhere in the tree (no anonymous `⟨…⟩` / `.mk` witness exists either —
++    this is a fresh witness, not a lift). This guard closes that row.
++
++    The witness is DEGENERATE: an empty boundary region (`boundarySize = 0`)
++    and a unit Newton constant (`G_newton = 1`, not the SI value). It carries
++    none of the AdS/CFT content — no bulk geometry, no minimal surface, no
++    boundary CFT — but neither does the structure itself, which records only a
++    site count and a positive constant. What the guard proves is exactly that
++    the consumers `ryuTakayanagi_nonneg`, `rt_subadditivity` and
++    `bousso_covariant_entropy_bound_unconditional` are not vacuous over an
++    empty binder type, and that any future field unsatisfiable by this constant
++    choice breaks the build here rather than silently emptying them.
++
++    Named `def` + theorem rather than an `example`, so the census sees a
++    producer. -/
++noncomputable def trivialRTSetup : RTSetup where
++  boundarySize := 0
++  G_newton := 1
++  G_pos := one_pos
++
++theorem rtSetup_nonempty : Nonempty RTSetup := ⟨trivialRTSetup⟩
++
++assert_no_sorry rtSetup_nonempty
++assert_pure_kernel rtSetup_nonempty
++
+ /-- The Ryu-Takayanagi entanglement entropy.
+ 
+ S(A) = Area(γ_A) / (4G) where γ_A is the minimal surface in the

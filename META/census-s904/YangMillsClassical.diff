@@ -1,0 +1,73 @@
+diff --git a/PhysProof/Physics/Classical/YangMillsClassical.lean b/PhysProof/Physics/Classical/YangMillsClassical.lean
+index 66eb9cb3f..a6bf19213 100644
+--- a/PhysProof/Physics/Classical/YangMillsClassical.lean
++++ b/PhysProof/Physics/Classical/YangMillsClassical.lean
+@@ -203,6 +203,7 @@ foundation required before quantization toward the Jaffe-Witten millennium prize
+ import Mathlib
+ import PhysProof.Foundations.Convention
+ import Mathlib.Util.AssertNoSorry
++import PhysProof.Util.AssertPureKernel
+ 
+ namespace PhysProof
+ 
+@@ -340,6 +341,60 @@ structure AdjointRep (G : Type*) [Group G] (gAlg : Type*) [NormedAddCommGroup gA
+   bracket_equivariant : ∀ (g : G) (bracket : gAlg → gAlg → gAlg)
+     (X Y : gAlg), toFun g (bracket X Y) = bracket (toFun g X) (toFun g Y)
+ 
++/-- **Inhabitation guard (session 905).** The trivial representation
++    `Ad(g) = id` for every `g`. It is DEGENERATE: it carries none of the
++    conjugation content `Ad(g)X = gXg⁻¹` of a genuine adjoint action (no
++    dependence on `g` at all), and under it `gaugeTransform` collapses to the
++    pure shift `A ↦ A + ω`.
++
++    It is also the ONLY inhabitant — see `AdjointRep.eq_trivial` below, which
++    is kernel-checked rather than asserted here. `bracket_equivariant`
++    quantifies over EVERY function `bracket : gAlg → gAlg → gAlg`, so the
++    constant bracket `fun _ _ => X` forces `toFun g X = X` for all `X`. Every
++    theorem in this file binding `(Ad : AdjointRep G gAlg)` is therefore a
++    theorem about the trivial representation alone. Named def rather than
++    example so the witness census sees a producer. -/
++noncomputable def trivialAdjointRep (G : Type*) [Group G] (gAlg : Type*)
++    [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg] : AdjointRep G gAlg where
++  toFun := fun _ => ContinuousLinearMap.id ℝ gAlg
++  map_mul := fun _ _ => (ContinuousLinearMap.id_comp _).symm
++  map_one := rfl
++  bracket_equivariant := fun _ _ _ _ => rfl
++
++theorem adjointRep_nonempty (G : Type*) [Group G] (gAlg : Type*)
++    [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg] :
++    Nonempty (AdjointRep G gAlg) :=
++  ⟨trivialAdjointRep G gAlg⟩
++
++assert_no_sorry adjointRep_nonempty
++assert_pure_kernel adjointRep_nonempty
++
++/-- **Collapse (session 905).** Every `AdjointRep G gAlg` acts as the identity:
++    `bracket_equivariant` instantiated at the constant bracket `fun _ _ => X`
++    reads `toFun g X = X`. This is the statement-level defect behind the
++    census row — the structure is inhabited, but only by `trivialAdjointRep`. -/
++theorem AdjointRep.toFun_eq_id {G : Type*} [Group G] {gAlg : Type*}
++    [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg]
++    (Ad : AdjointRep G gAlg) (g : G) :
++    Ad.toFun g = ContinuousLinearMap.id ℝ gAlg := by
++  ext X
++  exact Ad.bracket_equivariant g (fun _ _ => X) 0 0
++
++/-- **Collapse, sharpened (session 905).** `AdjointRep G gAlg` is a singleton:
++    every inhabitant equals the trivial witness. -/
++theorem AdjointRep.eq_trivial {G : Type*} [Group G] {gAlg : Type*}
++    [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg]
++    (Ad : AdjointRep G gAlg) : Ad = trivialAdjointRep G gAlg := by
++  have h : Ad.toFun = fun _ => ContinuousLinearMap.id ℝ gAlg :=
++    funext fun g => Ad.toFun_eq_id g
++  obtain ⟨f, _, _, _⟩ := Ad
++  simp only at h
++  subst h
++  rfl
++
++assert_no_sorry AdjointRep.eq_trivial
++assert_pure_kernel AdjointRep.eq_trivial
++
+ /-- A gauge transformation applied to a connection.
+ 
+     Under a gauge transformation g : ℝ⁴ → G, the connection transforms as:

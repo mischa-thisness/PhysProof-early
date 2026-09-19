@@ -1,0 +1,18 @@
+{
+  "file": "PhysProof/Targets/RiemannHypothesis.lean",
+  "edits": [
+    {
+      "line": 258,
+      "old": "  Mathlib-debt axioms (`weighted_stepFun_L2_convergence`,",
+      "new": "  kernel-refuted axioms (the second deleted s905; `weighted_stepFun_L2_convergence`,",
+      "why": "Present-tense label 'Mathlib-debt' on two axioms the registry records as kernel-refuted (weighted_stepFun_L2_convergence live-refuted s800/s801/s902; integralBounded_indicatorBdd_tendsto_axiom refuted s803, deleted s905). The same docstring already calls them kernel-refuted four lines later; this makes the line consistent and records the deletion. Next line closes the parenthesis unchanged."
+    },
+    {
+      "line": 765,
+      "old": "    until s808, and carries NEITHER PVM Mathlib-debt axiom",
+      "new": "    until s808, and carries NEITHER kernel-refuted PVM axiom",
+      "why": "Present-tense 'Mathlib-debt' for kernel-refuted axioms; the following lines already note the second was deleted s905. Same line count, comment text only."
+    }
+  ],
+  "left_as_is": "Only lines 258 and 765 were assigned. The detector also flags 788, 809, 837 and 1037 in this file; those were outside this task and were not reviewed."
+}

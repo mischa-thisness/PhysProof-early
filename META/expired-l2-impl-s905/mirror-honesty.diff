@@ -1,0 +1,361 @@
+diff --git a/docs/GOTCHAS.md b/docs/GOTCHAS.md
+index 1b5fdc57e..59f114f11 100644
+--- a/docs/GOTCHAS.md
++++ b/docs/GOTCHAS.md
+@@ -43,6 +43,8 @@ Read when stuck on errors or starting work in an unfamiliar module.
+ 
+ 5. **Permanent-by-design sorrys are content, not targets.** Three sorrys in `PhysProof/Foundations/Metatheory/HonestGaps.lean` (paper-§8 admissions: `is_implies_ought_gap`, `predicate_extension_gap`, `vagueness_ontological_gap`) are intentional open gaps. Project policy preserves these as permanent admissions — the sorry IS the content. Closing one without corresponding paper revision falsifies the framework. Since session 308, `scripts/_sorry_classify.py` routes them to the briefing's `Permanent admissions` section and `effort-check.py` keeps them clear of RED/KEEP-TRYING lists. If you see a permanent-by-design sorry in the briefing's ATTACKABLE list, that's a regression — check the classifier.
+ 
++6. **`git ls-remote <remote> main` is a suffix pattern, not a branch name (session 808).** It lists every ref ending in `/main`, `--heads` included. On sourcehut, `refs/heads/lean-quantuminfo/main` (c5b75059, the vendored quantumInfo branch) comes before `refs/heads/main`, so `head -1` or `awk '{print $1}'` reads a foreign branch; that reading produced the false "mirror stuck at April-10" belief. Even `refs/heads/main` matches `refs/heads/x/refs/heads/main`, so filter the exact name: `git ls-remote <remote> refs/heads/main | awk '$2=="refs/heads/main"{print $1}'` vs `git rev-parse --verify refs/heads/main`, and treat an empty or multi-line result as failure. `git fetch <remote> main` resolves by ref rules and is not affected (the rewind guard in `scripts/sync-sourcehut.sh` is sound).
++
+ ## Dashboard / JavaScript
+ 
+ The full dashboard-JS gotcha list (deploy method, `minify: true`, array-bracket balance, `new Function` vs `vm.Script`, apostrophe escaping, comment separators, incremental deploy) lives in **[DASHBOARD-GUIDE.md](DASHBOARD-GUIDE.md)** — the canonical home per `../OPERATIONS.md` — and is enforced by `scripts/validate-dashboard-js.js`. Read it before editing `shell.js` / `esbuild.config.mjs`.
+diff --git a/scripts/superend-session.sh b/scripts/superend-session.sh
+index d69084ef1..e0468e502 100755
+--- a/scripts/superend-session.sh
++++ b/scripts/superend-session.sh
+@@ -778,7 +778,10 @@ if bash scripts/sync-sourcehut.sh 2>&1 | tee "$TMPDIR_END/sourcehut-sync" | grep
+     echo "  SourceHut: synced"
+     PUSH_SRHT_OK=true
+ else
+-    SRHT_ERR=$(tail -1 "$TMPDIR_END/sourcehut-sync" 2>/dev/null || echo "unknown error")
++    # sync-sourcehut.sh ends every failure with `SRHT_FAIL: <cause>`; read
++    # that line, so a trailing line can never displace it (tail -1 is only
++    # the fallback for untagged output, e.g. a crash).
++    SRHT_ERR=$(grep -m1 '^SRHT_FAIL:' "$TMPDIR_END/sourcehut-sync" 2>/dev/null || tail -1 "$TMPDIR_END/sourcehut-sync" 2>/dev/null || echo "unknown error")
+     echo "  SourceHut: failed ($SRHT_ERR) — non-blocking, continuing"
+ fi
+ 
+@@ -793,7 +796,10 @@ fi
+ if [ "$PUSH_SRHT_OK" = true ]; then
+     mark_phase "E_srht" "PASS" "synced"
+ else
+-    mark_phase "E_srht" "SKIP" "SSH auth failed — logged, non-blocking"
++    # The measured cause, not an assumed one (prop-2026-08-12-004): WARN
++    # keeps the mirror non-blocking (exit gates on FAIL_COUNT only), and the
++    # "SRHT_FAIL: " prefix is stripped so the cause key fits the ledger row.
++    mark_phase "E_srht" "WARN" "${SRHT_ERR#SRHT_FAIL: }"
+ fi
+ 
+ # ══════════════════════════════════════════════════════════════════════
+diff --git a/scripts/sync-sourcehut.sh b/scripts/sync-sourcehut.sh
+index 3c8a85803..57d9c3b1e 100755
+--- a/scripts/sync-sourcehut.sh
++++ b/scripts/sync-sourcehut.sh
+@@ -1,6 +1,19 @@
+ #!/bin/bash
+ # Sync PhysProof repo to SourceHut mirror (full repo)
+ # Secrets (.env) and private chats (.claude/) are gitignored — never committed.
++#
++# Output contract (prop-2026-08-12-004/-005, s905). Every failure the script
++# detects exits 1 and its LAST line is `SRHT_FAIL: <cause>`:
++# remote-not-configured, rewind-guard-refused, push rc=N: <first diagnostic
++# line>, verify-unreachable, mirror-mismatch. (An unexpected `set -e` crash
++# exits untagged; readers fall back to the last line.) Success exits 0 and
++# prints exactly one final line,
++# `SourceHut synced (verified <sha9>)` or `SourceHut already up to date
++# (verified <sha9>)`, only after `git ls-remote` shows the mirror's
++# refs/heads/main equal to the commit pushed. Print nothing after that line:
++# superend-session.sh reads it through `tee | grep -q` under pipefail, and a
++# later line would SIGPIPE tee and turn a real success into a failure.
++# Tested by tests/sourcehut-sync-selftest.sh.
+ set -euo pipefail
+ 
+ REMOTE="sourcehut"
+@@ -8,6 +21,7 @@ REMOTE="sourcehut"
+ if ! git remote get-url "$REMOTE" >/dev/null 2>&1; then
+   echo "Remote '$REMOTE' not configured. Add it with:"
+   echo "  git remote add sourcehut git@git.sr.ht:~thisness-us/PhysProof-alpha"
++  echo "SRHT_FAIL: remote-not-configured"
+   exit 1
+ fi
+ 
+@@ -22,28 +36,54 @@ done
+ # Rewind guard (audit 2026-06-10): an unconditional --force from a stale
+ # clone silently rewinds the public mirror. Refuse any push that would
+ # move sourcehut/main to a non-descendant, unless FORCE_MIRROR=1.
+-git fetch "$REMOTE" main >/dev/null 2>&1 || true
++if ! git fetch "$REMOTE" main >/dev/null 2>&1; then
++  echo "  note: fetch from $REMOTE failed; the rewind guard uses the cached $REMOTE/main, if any"
++fi
+ if git rev-parse --verify "refs/remotes/$REMOTE/main" >/dev/null 2>&1; then
+   if ! git merge-base --is-ancestor "refs/remotes/$REMOTE/main" main; then
+     echo "REFUSING sync: $REMOTE/main is not an ancestor of local main — push would rewind the mirror."
+     echo "If the rewind is intentional, re-run with FORCE_MIRROR=1."
+     if [ "${FORCE_MIRROR:-0}" != "1" ]; then
++      echo "SRHT_FAIL: rewind-guard-refused ($REMOTE/main not ancestor of main)"
+       exit 1
+     fi
+   fi
+ fi
+ 
++# Pin the commit once, before the push, and push and verify that same sha: a
++# commit landing on main mid-sync must not read as a mirror mismatch.
++LOCAL_SHA=$(git rev-parse --verify main)
+ echo "Pushing to SourceHut..."
+-OUTPUT=$(git push --force-with-lease "$REMOTE" main:main 2>&1) && RC=0 || RC=$?
++OUTPUT=$(git push --force-with-lease "$REMOTE" "$LOCAL_SHA:refs/heads/main" 2>&1) && RC=0 || RC=$?
+ 
+-if [ $RC -eq 0 ]; then
+-  if grep -q "Everything up-to-date" <<< "$OUTPUT"; then
+-    echo "SourceHut already up to date"
+-  else
+-    echo "SourceHut synced"
+-  fi
+-else
++if [ $RC -ne 0 ]; then
+   echo "$OUTPUT"
+-  echo "Push failed — check SSH key at https://meta.sr.ht/keys"
++  # First diagnostic line. `! [` covers a rejected push (e.g. a stale-info
++  # lease), which git prints before its generic "error: failed to push".
++  CAUSE=$(grep -m1 -E '! \[|fatal:|error:|Permission denied|Could not resolve' <<< "$OUTPUT" || true)
++  CAUSE=$(sed -E 's/^[[:space:]]+//; s/[[:space:]]+/ /g' <<< "$CAUSE")
++  echo "  hint: SSH keys at https://meta.sr.ht/keys"
++  echo "SRHT_FAIL: push rc=$RC: ${CAUSE:-no diagnostic line}"
++  exit 1
++fi
++
++# Verify on BOTH success branches (pushed and up-to-date); the push's own
++# report is not evidence about the mirror. ls-remote patterns are SUFFIX
++# matches, even `refs/heads/main` (docs/GOTCHAS.md, PhysProof-Specific 6), so
++# the exact refname is filtered here. An empty or multi-line result mismatches.
++if ! LS=$(git ls-remote "$REMOTE" refs/heads/main 2>&1); then
++  echo "$LS"
++  echo "SRHT_FAIL: verify-unreachable"
+   exit 1
+ fi
++REMOTE_SHA=$(awk '$2=="refs/heads/main"{print $1}' <<< "$LS")
++if [ "$REMOTE_SHA" != "$LOCAL_SHA" ]; then
++  echo "SRHT_FAIL: mirror-mismatch remote=${REMOTE_SHA:-none} local=${LOCAL_SHA:0:9}"
++  exit 1
++fi
++
++if grep -q "Everything up-to-date" <<< "$OUTPUT"; then
++  echo "SourceHut already up to date (verified ${LOCAL_SHA:0:9})"
++else
++  echo "SourceHut synced (verified ${LOCAL_SHA:0:9})"
++fi
+diff --git a/tests/sourcehut-sync-selftest.sh b/tests/sourcehut-sync-selftest.sh
+new file mode 100644
+index 000000000..2eee6e50d
+--- /dev/null
++++ b/tests/sourcehut-sync-selftest.sh
+@@ -0,0 +1,217 @@
++#!/bin/bash
++# sourcehut-sync-selftest.sh — exercises every branch of scripts/sync-sourcehut.sh
++# and both close-out readers of its output (prop-2026-08-12-004 / -005, s905):
++#   - superend-session.sh Phase E: the sync pipeline, SRHT_ERR, the E_srht
++#     mark_phase and the rendered ledger row (`printf ... | head -c 62`);
++#   - end-session.sh: the "SourceHut: ..." report line.
++# The superend/end-session code is sed-extracted from the files under test,
++# never retyped. The sync script is the shipped one, run by path inside a
++# throwaway repo whose `sourcehut` remote points at local bare repos. Never
++# touches the real repo's refs or any network remote.
++#
++#   bash tests/sourcehut-sync-selftest.sh      # exit 0 = all cases pass
++#
++# Fixture: work repo main = c1 <- c2 <- c3; S = side commit on c2 (not in
++# main). Bare A carries decoy branches that the ls-remote pattern `main`
++# (and even `refs/heads/main`) suffix-matches: refs/heads/lean-quantuminfo/main
++# and refs/heads/a/refs/heads/main, both sorting BEFORE refs/heads/main, so a
++# `head -1` / `awk '{print $1}'` / `cut -f1` reading of ls-remote turns the
++# success cases red, and case 10 (decoys AT the local sha, no main) turns
++# such a reading into a silent false "verified".
++set -uo pipefail
++
++REPO="$(cd "$(dirname "$0")/.." && pwd)"
++SYNC="$REPO/scripts/sync-sourcehut.sh"
++SUPEREND="$REPO/scripts/superend-session.sh"
++ENDSESS="$REPO/scripts/end-session.sh"
++T="$(mktemp -d)"
++trap 'rm -rf "$T"' EXIT
++
++# Isolate from the invoking user's git config (a global core.hooksPath,
++# commit.gpgsign or url.insteadOf would change what the fixture measures).
++unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY FORCE_MIRROR
++export GIT_CONFIG_GLOBAL="$T/gitconfig" GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0
++git config --file "$GIT_CONFIG_GLOBAL" user.name selftest
++git config --file "$GIT_CONFIG_GLOBAL" user.email selftest@invalid
++git config --file "$GIT_CONFIG_GLOBAL" advice.detachedHead false
++export GIT_AUTHOR_DATE="2026-01-01T00:00:00Z" GIT_COMMITTER_DATE="2026-01-01T00:00:00Z"
++
++FAILS=0
++check() { if eval "$1"; then echo "  ok   $2"; else echo "  FAIL $2  ($1)"; FAILS=$((FAILS+1)); fi; }
++
++# ── Extract the readers from the files under test ────────────────────────────
++SE_MARKFN=$(sed -n '/^mark_phase() {$/,/^}$/p' "$SUPEREND")
++SE_SYNC=$(sed -n '/^PUSH_SRHT_OK=false$/,/^fi$/p' "$SUPEREND")
++SE_MARK=$(sed -n '/^if \[ "\$PUSH_SRHT_OK" = true \]; then$/,/^fi$/p' "$SUPEREND")
++SE_ROW=$(grep -m1 -F '| head -c 62' "$SUPEREND")
++SE_LABEL=$(grep -m1 -o '"E_srht:[^"]*"' "$SUPEREND" | sed 's/^"E_srht://; s/"$//')
++ES_REPORT=$(sed -n '/^SRHT_OUTPUT=\$(cat "\$TMPDIR_END\/sourcehut-sync"/,/^fi$/p' "$ENDSESS")
++export SE_MARKFN SE_SYNC SE_MARK SE_ROW SE_LABEL ES_REPORT
++
++echo "instrument: extracted readers"
++check '[[ "$SE_MARKFN" == *CHECKLIST_DETAIL* ]]' "superend mark_phase() extracted"
++check '[[ "$SE_SYNC" == *"bash scripts/sync-sourcehut.sh"* && "$SE_SYNC" == *SRHT_ERR* ]]' "superend sync block extracted"
++check '[[ "$SE_MARK" == *E_srht* ]]' "superend E_srht marking extracted"
++check '[[ "$SE_ROW" == *printf* && -n "$SE_LABEL" ]]' "superend ledger row + E_srht label extracted"
++check '[[ "$ES_REPORT" == *"SourceHut:"* ]]' "end-session report block extracted"
++if [ "$FAILS" -gt 0 ]; then echo "extraction failed; cannot measure"; exit 1; fi
++
++# ── Fixture ──────────────────────────────────────────────────────────────────
++FX="$T/fx"
++fresh() {  # new work repo W (main = c1<-c2<-c3) + empty bare A, B; NX never exists
++    rm -rf "$FX"; mkdir -p "$FX"
++    W="$FX/work"; A="$FX/A.git"; B="$FX/B.git"; NX="$FX/nonexistent.git"
++    git init -q -b main "$W"
++    local i; for i in 1 2 3; do
++        echo "$i" > "$W/f"; git -C "$W" add f; git -C "$W" commit -q -m "c$i"
++    done
++    C1=$(git -C "$W" rev-parse HEAD~2); C2=$(git -C "$W" rev-parse HEAD~1); C3=$(git -C "$W" rev-parse HEAD)
++    S=$(git -C "$W" commit-tree -p "$C2" -m side "$C3^{tree}")
++    git init -q --bare -b main "$A"; git init -q --bare -b main "$B"
++    mkdir -p "$W/scripts"; ln -s "$SYNC" "$W/scripts/sync-sourcehut.sh"  # superend runs it by relative path
++    echo scripts/ >> "$W/.git/info/exclude"
++}
++put() { git -C "$W" push -q -f "$1" "$2:refs/heads/$3"; }            # put <bare> <sha> <branch>
++decoys() { put "$1" "$2" lean-quantuminfo/main; put "$1" "$2" a/refs/heads/main; }
++remote() { git -C "$W" remote add sourcehut "$1"; if [ -n "${2:-}" ]; then git -C "$W" remote set-url --push sourcehut "$2"; fi; }
++track() { git -C "$W" update-ref refs/remotes/sourcehut/main "$1"; }  # a cached remote-tracking ref
++head_of() { git -C "$1" rev-parse --verify -q refs/heads/main || echo none; }
++
++# setup_<case> builds the pre-state; each case builds it twice (direct run,
++# then the superend run) so both readers see the same deterministic state.
++setup_no_remote()     { fresh; }
++setup_synced()        { fresh; put "$A" "$C2" main; decoys "$A" "$C1"; remote "$A"; }
++setup_uptodate()      { fresh; put "$A" "$C3" main; decoys "$A" "$C1"; remote "$A"; }
++setup_rewind()        { fresh; put "$A" "$S" main; decoys "$A" "$C1"; remote "$A"; }
++setup_push_fail()     { fresh; remote "$NX"; }
++setup_lease()         { fresh; put "$A" "$S" main; remote "$NX" "$A"; track "$C1"; }
++setup_mismatch()      { fresh; put "$A" "$C2" main; put "$B" "$C2" main; remote "$B" "$A"; }
++setup_mismatch_noop() { fresh; put "$A" "$C3" main; put "$B" "$C2" main; remote "$B" "$A"; }
++setup_mismatch_none() { fresh; decoys "$B" "$C3"; remote "$B" "$A"; }
++setup_unreachable()   { fresh; put "$A" "$C2" main; remote "$NX" "$A"; track "$C2"; }
++setup_concurrent()    { fresh; put "$A" "$C2" main; decoys "$A" "$C1"; remote "$A"
++    # A commit lands on main while the push is in flight (pre-push fires after
++    # the pushed sha is resolved, before the remote is updated).
++    cat > "$W/.git/hooks/pre-push" <<'EOF'
++#!/bin/sh
++c=$(git commit-tree -p refs/heads/main -m concurrent "$(git rev-parse 'refs/heads/main^{tree}')")
++git update-ref refs/heads/main "$c"
++EOF
++    chmod +x "$W/.git/hooks/pre-push"; }
++
++XENV=()
++run_direct() {  # the shipped script, run in W; sets OUT RC LAST
++    OUT=$(cd "$W" && env "${XENV[@]}" bash "$SYNC" 2>&1) && RC=0 || RC=$?
++    LAST=$(tail -n 1 <<< "$OUT")
++}
++run_superend() {  # superend's Phase-E sr.ht block + E_srht row; sets SE_* from files
++    local d="$FX/se"; mkdir -p "$d"
++    (cd "$W" && env "${XENV[@]}" TMPDIR_END="$d" bash -c '
++        set -uo pipefail
++        declare -A CHECKLIST_STATUS CHECKLIST_DETAIL
++        eval "$SE_MARKFN"
++        eval "$SE_SYNC" > "$TMPDIR_END/console" 2>&1
++        eval "$SE_MARK"
++        printf "%s" "${CHECKLIST_STATUS[E_srht]:-}" > "$TMPDIR_END/status"
++        printf "%s" "${CHECKLIST_DETAIL[E_srht]:-}" > "$TMPDIR_END/detail"
++        icon="[${CHECKLIST_STATUS[E_srht]:-}]"; label="$SE_LABEL"; detail="${CHECKLIST_DETAIL[E_srht]:-}"
++        eval "$SE_ROW" > "$TMPDIR_END/row"
++    ')
++    SE_STATUS=$(cat "$d/status"); SE_DETAIL=$(cat "$d/detail"); SE_ROWTXT=$(cat "$d/row")
++    SE_CONSOLE=$(cat "$d/console"); SE_TEE=$(cat "$d/sourcehut-sync" 2>/dev/null)
++}
++run_endsession() {  # end-session's report line, over the direct run's output
++    local d="$FX/es"; mkdir -p "$d"; printf '%s\n' "$OUT" > "$d/sourcehut-sync"
++    ES_LINE=$(TMPDIR_END="$d" bash -c 'set -uo pipefail; eval "$ES_REPORT"')
++}
++
++# run_case <setup> <expected-last-line (glob)> <ok|fail>
++run_case() {
++    local setup="$1" want="$2" kind="$3"
++    "$setup"; run_direct; run_endsession
++    check '[[ "$LAST" == $want ]]' "last line is '$want'  (got: $LAST)"
++    if [ "$kind" = ok ]; then
++        check '[ "$RC" -eq 0 ]' "exit 0"
++        check '! grep -q "^SRHT_FAIL" <<< "$OUT"' "no SRHT_FAIL line on success"
++        check '[ "$ES_LINE" = "  SourceHut: synced" ]' "end-session reports synced"
++    else
++        check '[ "$RC" -eq 1 ]' "exit 1 (got $RC)"
++        check '[ "$(grep -c "^SRHT_FAIL: " <<< "$OUT")" -eq 1 ]' "exactly one SRHT_FAIL line"
++        check '! grep -qi "synced\|up to date" <<< "$OUT"' "failure output never says synced / up to date"
++        check '[ "$ES_LINE" = "  SourceHut: $LAST" ]' "end-session prints the cause tag  (got: $ES_LINE)"
++    fi
++    local direct_out="$OUT"
++    "$setup"; run_superend
++    if [ "$kind" = ok ]; then
++        check '[ "$SE_STATUS" = PASS ] && [ "$SE_DETAIL" = synced ]' "E_srht PASS / synced  (got: $SE_STATUS / $SE_DETAIL)"
++        check '[ "$SE_TEE" = "$direct_out" ]' "superend tee log is complete (nothing after the success line)"
++    else
++        check '[ "$SE_STATUS" = WARN ]' "E_srht WARN  (got: $SE_STATUS)"
++        check '[ "$SE_DETAIL" = "${LAST#SRHT_FAIL: }" ]' "E_srht detail is the cause key  (got: $SE_DETAIL)"
++        # First 15 bytes of the cause (prefix stripped) must be visible in the
++        # 62-byte row; an unstripped "SRHT_FAIL: " leaves only 14 of them.
++        local key="${LAST#SRHT_FAIL: }"
++        check '[[ "$SE_ROWTXT" == *"${key:0:15}"* ]]' "ledger row shows the cause key '${key:0:15}'  (row: $SE_ROWTXT)"
++        check '[[ "$SE_ROWTXT" != *SSH* ]]' "ledger row asserts no SSH cause"
++        check '[[ "$SE_CONSOLE" == *"SourceHut: failed ($LAST)"* ]]' "superend console names the tag"
++    fi
++}
++
++echo "case 1: remote not configured"
++run_case setup_no_remote "SRHT_FAIL: remote-not-configured" fail
++
++echo "case 2: push lands, mirror verified (decoys present)"
++run_case setup_synced "SourceHut synced (verified ${C3:0:9})" ok
++check '[ "$(head_of "$A")" = "$C3" ]' "A main == c3"
++
++echo "case 3: already up to date, still verified"
++run_case setup_uptodate "SourceHut already up to date (verified ${C3:0:9})" ok
++
++echo "case 4: rewind guard refuses a diverged mirror"
++run_case setup_rewind "SRHT_FAIL: rewind-guard-refused (sourcehut/main not ancestor of main)" fail
++check '[ "$(head_of "$A")" = "$S" ]' "A main untouched (still the side commit)"
++check '[[ "$SE_ROWTXT" == *rewind-guard-refused* ]]' "ledger row says rewind-guard-refused"
++
++echo "case 5: FORCE_MIRROR=1 overrides the guard"
++XENV=(FORCE_MIRROR=1)
++run_case setup_rewind "SourceHut synced (verified ${C3:0:9})" ok
++check '[ "$(head_of "$A")" = "$C3" ]' "A main rewound to c3"
++XENV=()
++
++echo "case 6: push fails (unreachable remote)"
++run_case setup_push_fail "SRHT_FAIL: push rc=128: fatal: *" fail
++check 'grep -q "hint: SSH keys" <<< "$OUT"' "SSH-key hint kept as a hint line"
++check 'grep -q "fetch from sourcehut failed" <<< "$OUT"' "fetch failure is reported, not swallowed"
++
++echo "case 7: lease rejected (guard used a stale cached ref)"
++run_case setup_lease "SRHT_FAIL: push rc=1: ! \[rejected\]* \(stale info\)" fail
++check '[ "$(head_of "$A")" = "$S" ]' "A main untouched"
++
++echo "case 8: push reports success but the mirror does not match"
++run_case setup_mismatch "SRHT_FAIL: mirror-mismatch remote=$C2 local=${C3:0:9}" fail
++check '[ "$(head_of "$A")" = "$C3" ]' "the push itself landed (A main == c3)"
++
++echo "case 9: no-op push is verified too"
++run_case setup_mismatch_noop "SRHT_FAIL: mirror-mismatch remote=$C2 local=${C3:0:9}" fail
++
++echo "case 10: no refs/heads/main on the mirror, decoys AT the local sha"
++run_case setup_mismatch_none "SRHT_FAIL: mirror-mismatch remote=none local=${C3:0:9}" fail
++
++echo "case 11: verification unreachable"
++run_case setup_unreachable "SRHT_FAIL: verify-unreachable" fail
++check '[ "$(head_of "$A")" = "$C3" ]' "the push itself landed"
++
++echo "case 12: a commit lands on main during the push"
++run_case setup_concurrent "SourceHut synced (verified ${C3:0:9})" ok
++check '[ "$(head_of "$W")" != "$C3" ]' "instrument: the concurrent commit really moved local main"
++check '[ "$(head_of "$A")" = "$C3" ]' "A main == the sha that was pushed and verified"
++
++echo "case 13: superend reads the tag even if a line follows it"
++fresh; rm "$W/scripts/sync-sourcehut.sh"
++printf '#!/bin/bash\necho "SRHT_FAIL: stub-cause"\necho "trailing noise"\nexit 1\n' > "$W/scripts/sync-sourcehut.sh"
++run_superend
++check '[ "$SE_STATUS" = WARN ] && [ "$SE_DETAIL" = stub-cause ]' "E_srht WARN / stub-cause  (got: $SE_STATUS / $SE_DETAIL)"
++
++echo
++if [ "$FAILS" -eq 0 ]; then echo "sourcehut-sync-selftest: all checks pass"; exit 0; fi
++echo "sourcehut-sync-selftest: $FAILS check(s) FAILED"; exit 1

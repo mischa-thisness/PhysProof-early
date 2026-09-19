@@ -1,0 +1,62 @@
+diff --git a/PhysProof/Targets/ItFromBitUAT.lean b/PhysProof/Targets/ItFromBitUAT.lean
+index 46e94b259..c091b7d52 100644
+--- a/PhysProof/Targets/ItFromBitUAT.lean
++++ b/PhysProof/Targets/ItFromBitUAT.lean
+@@ -145,6 +145,7 @@ PAPER: Hornik 1991
+ import PhysProof.Targets.NeuralVerification
+ import Mathlib.Topology.ContinuousOn
+ import Mathlib.Util.AssertNoSorry
++import PhysProof.Util.AssertPureKernel
+ 
+ namespace PhysProof
+ 
+@@ -191,6 +192,39 @@ theorem DigitalEncoding.decode_continuous (e : DigitalEncoding) :
+     continuous_apply 0
+   exact heval.comp (hmlp.comp hx)
+ 
++/-- **Inhabitation guard (session 905).** The empty program: hidden width
++    `m = 0`, so every weight table is the empty matrix and the only field
++    with any content, the output bias `b₂`, is set to zero. It is
++    **degenerate** — it decodes to the constant-zero observable
++    (`trivialDigitalEncoding_decode`) and carries none of the
++    approximation content of `it_from_bit_uat`; it only witnesses that
++    the bit package is a non-empty type, so the `∃ e : DigitalEncoding`
++    conclusions in this file are not vacuous for want of a term. The
++    anonymous `⟨m, W₁, b₁, W₂, b₂⟩` inside `it_from_bit_uat` is bound from
++    the UAT existential and cannot be lifted to a closed term, so this is
++    a separate, explicit witness. Named `def` rather than `example` so the
++    witness census sees a producer. -/
++def trivialDigitalEncoding : DigitalEncoding where
++  m := 0
++  W₁ := 0
++  b₁ := fun _ => 0
++  W₂ := 0
++  b₂ := fun _ => 0
++
++theorem digitalEncoding_nonempty : Nonempty DigitalEncoding :=
++  ⟨trivialDigitalEncoding⟩
++
++assert_no_sorry digitalEncoding_nonempty
++assert_pure_kernel digitalEncoding_nonempty
++
++/-- The empty program decodes to the zero observable — the degeneracy of
++    `trivialDigitalEncoding`, stated in kernel-checked form. -/
++theorem trivialDigitalEncoding_decode (x : ℝ) :
++    trivialDigitalEncoding.decode x = 0 := by
++  simp [trivialDigitalEncoding, DigitalEncoding.decode, reluMLP]
++
++assert_no_sorry trivialDigitalEncoding_decode
++
+ /-- **The "It from Bit" Kernel Theorem.**
+ 
+     Wheeler's thesis made precise for continuous physics:
+@@ -269,6 +303,9 @@ theorem every_continuous_observable_is_digital {a b : ℝ} (hab : a < b)
+ #check @every_continuous_observable_is_digital
+ #check @DigitalEncoding.decode
+ #check @DigitalEncoding.decode_continuous
++#check @trivialDigitalEncoding
++#check @digitalEncoding_nonempty
++#check @trivialDigitalEncoding_decode
+ 
+ end PhysProof
+ 

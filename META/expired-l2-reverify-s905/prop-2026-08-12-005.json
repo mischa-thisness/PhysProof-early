@@ -1,0 +1,13 @@
+{
+  "id": "prop-2026-08-12-005",
+  "status": "live",
+  "evidence": "Trap re-measured s905 (read-only network): `git ls-remote sourcehut main` still returns TWO refs with the foreign one first: c5b75059d refs/heads/lean-quantuminfo/main, then 392f8df2f refs/heads/main; `git ls-remote sourcehut refs/heads/main` returns only the true main. `git log --since=2026-08-11 -S ls-remote` shows only the two s808 filing commits plus unrelated s809/s889 text; `git grep ls-remote` finds no call in scripts/ or Makefile (still zero exposure in code) and docs/GOTCHAS.md has no entry (sections at GOTCHAS.md:6,34,46,52; PhysProof-Specific ends at item 5). Asks 1 (mandate) and 2 (GOTCHAS entry) are therefore unlanded. The mandate's only consumer, the ls-remote verification step of sibling prop-2026-08-12-004 (also expired, also in this batch), was never added: scripts/sync-sourcehut.sh:22-34 still uses only `git fetch sourcehut main` (which resolves correctly, per the proposal) and reports success from the push's self-report (:37-44). Side observation: sourcehut refs/heads/main = 392f8df2f != local main a6286bf96 (mirror behind by this session's unsynced commits; not itself a defect).",
+  "files": [
+    "/home/mischa/projects/PhysProof/docs/GOTCHAS.md",
+    "/home/mischa/projects/PhysProof/scripts/sync-sourcehut.sh"
+  ],
+  "plan": "(1) docs/GOTCHAS.md, PhysProof-Specific section: add item 6 'ls-remote <remote> main is a suffix pattern, not a branch name' - quote the two-line s905 output, mandate `git ls-remote <remote> refs/heads/main` compared to `git rev-parse main`, never `head -1`/`awk` over the bare form; note `git fetch <remote> main` is NOT affected. (2) Only if prop-2026-08-12-004's post-push mirror verification is landed in the same batch: write it in scripts/sync-sourcehut.sh after the successful push as `REMOTE_SHA=$(git ls-remote \"$REMOTE\" refs/heads/main | awk '{print $1}')` vs `git rev-parse main`, failing loudly on mismatch; verify with `bash -n` plus a dry comparison against the live remote (and a mutant: swap in the bare `main` form and confirm the check reports the c5b75059 mismatch). (3) Skip the optional grep guard for now (zero call sites; if wanted later, standalone report-form script, NOT in INTEGRITY_CHECKS, per the proposal's own caveat and the first-run rule).",
+  "risk": "Very low. Docs-only for step 1; step 2 is a few lines in a non-blocking close-out sync and its failure mode is a loud false mismatch, not a silent pass. No Lean statement, public count, or honest-count taxonomy touched. Only coupling: step 2 depends on prop-004's decision; if prop-004 is not executed, land step 1 alone.",
+  "touches_lean_statement_or_public_count": false,
+  "est_lines": 15
+}

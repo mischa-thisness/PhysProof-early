@@ -1,0 +1,54 @@
+diff --git a/PhysProof/Physics/QFT/Constructive/TransferMatrix.lean b/PhysProof/Physics/QFT/Constructive/TransferMatrix.lean
+index 54db8b1b2..56b371cd6 100644
+--- a/PhysProof/Physics/QFT/Constructive/TransferMatrix.lean
++++ b/PhysProof/Physics/QFT/Constructive/TransferMatrix.lean
+@@ -109,6 +109,7 @@ import Mathlib.MeasureTheory.Measure.Haar.Basic
+ import Mathlib.Analysis.SpecialFunctions.Exp
+ import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+ import Mathlib.Util.AssertNoSorry
++import PhysProof.Util.AssertPureKernel
+ 
+ namespace PhysProof.Constructive
+ 
+@@ -951,6 +952,41 @@ structure OSKernelDecomposition (N : ℕ) where
+       of the temporal link variables. -/
+   kineticAction_symm : ∀ U V, kineticAction U V = kineticAction V U
+ 
++/-- **Inhabitation guard (session 905).** The s845 witness census listed
++    `OSKernelDecomposition` as quantified over by four theorems below with
++    no named term-level producer anywhere in the tree (and no anonymous
++    `⟨…⟩` one either). This is that producer.
++
++    It is DEGENERATE, and honestly so: every action is identically zero, so
++    the kernel `exp (-β · S)` it induces is the constant `1`. It carries no
++    Wilson-action content — no spatial-plaquette term, no Haar-integrated
++    temporal-plaquette term, no dependence on `G`, `N`, or `β`. What it
++    establishes is only that the four field CONSTRAINTS are jointly
++    satisfiable (so the theorems over `os` are not vacuous), not that the
++    lattice Yang–Mills action decomposes this way. Note also what the
++    structure itself says: by `decomposition`, `temporalAction` is
++    determined by `spatialAction` and `kineticAction`, so the structure is
++    inhabited by exactly the pairs (non-negative `S_sp`, symmetric `S_kin`);
++    this witness picks the pair `(0, 0)`.
++
++    Named `def` rather than `example` so the witness census sees a producer. -/
++noncomputable def trivialOSKernelDecomposition (N : ℕ) : OSKernelDecomposition G N where
++  temporalAction := fun _ _ => 0
++  spatialAction := fun _ => 0
++  kineticAction := fun _ _ => 0
++  decomposition := fun _ _ => by norm_num
++  spatialAction_nonneg := fun _ => le_refl 0
++  kineticAction_symm := fun _ _ => rfl
++
++omit [Group G] [TopologicalSpace G] [CompactSpace G] [IsTopologicalGroup G]
++  [MeasurableSpace G] in
++theorem osKernelDecomposition_nonempty (N : ℕ) :
++    Nonempty (OSKernelDecomposition G N) :=
++  ⟨trivialOSKernelDecomposition G N⟩
++
++assert_no_sorry osKernelDecomposition_nonempty
++assert_pure_kernel osKernelDecomposition_nonempty
++
+ /-- The OS kernel factorization: the transfer matrix kernel decomposes as
+     a product of three factors.
+ 

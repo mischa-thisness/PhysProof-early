@@ -1,0 +1,35 @@
+diff --git a/PhysProof/Targets/NeuralVerification.lean b/PhysProof/Targets/NeuralVerification.lean
+index 9694cda7a..538a916b6 100644
+--- a/PhysProof/Targets/NeuralVerification.lean
++++ b/PhysProof/Targets/NeuralVerification.lean
+@@ -840,6 +840,30 @@ structure Interval where
+ def Interval.contains (I : Interval) (x : ℝ) : Prop :=
+   I.lo ≤ x ∧ x ≤ I.hi
+ 
++/-- **Inhabitation guard (session 905).** The unit interval `[0, 1]` as a
++    closed term of `Interval`. Its fields are constants, so it is a fixed
++    enclosure rather than anything propagated: it carries no IBP content
++    (it is not the image of any transfer rule and encloses no network
++    output). It is NOT the degenerate point interval — `lo < hi` strictly
++    — so `Interval.contains` is a non-trivial predicate on it (it contains
++    `1/2` and excludes `2`). The only witness previously in the tree is the
++    anonymous `⟨max 0 I.lo, max 0 I.hi, _⟩` inside `ibp_relu_sound`, which
++    is a function of an input `I` and so not a closed producer; this is a
++    fresh constant, not a lift of that one. Named `def` rather than
++    `example` so the witness census sees a producer. -/
++noncomputable def trivialInterval : Interval where
++  lo := 0
++  hi := 1
++  valid := zero_le_one
++
++theorem interval_nonempty : Nonempty Interval := ⟨trivialInterval⟩
++
++assert_no_sorry interval_nonempty
++assert_pure_kernel interval_nonempty
++
++example : trivialInterval.contains (1/2) := by
++  unfold Interval.contains trivialInterval; norm_num
++
+ /-- Interval Bound Propagation for ReLU: if x ∈ [l, u],
+ then relu(x) ∈ [max(0,l), max(0,u)].
+ 

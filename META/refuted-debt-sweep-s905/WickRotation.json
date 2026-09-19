@@ -1,0 +1,12 @@
+{
+  "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+  "edits": [
+    {
+      "line": 1236,
+      "old": "**What that means for the debt axiom.** `weighted_stepFun_L2_convergence` was",
+      "new": "**What that means for the refuted axiom.** `weighted_stepFun_L2_convergence` was",
+      "why": "Present-tense label 'the debt axiom' contradicts the same docstring (lines 1223-1224), which states s800/s801 refuted it (False derivable). The axiom is live-refuted per .refuted-axioms.json, so its carriers are warrant-empty, not unproved; 'refuted' is the true label. One line to one line, comment syntax untouched."
+    }
+  ],
+  "left_as_is": "Line 1734 (weighted_stepFun_L2_convergence) is already suppressed by the detector as a quotation. The rest of the 1236 docstring (lines 1223-1242) already states the s800/s801 refutation and the warrant-empty consequence, and does not call the axiom debt, so it needs no change."
+}

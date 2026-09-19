@@ -1,0 +1,24 @@
+{
+ "file": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean",
+ "edits": [
+  {
+   "line": 18,
+   "old": "buys freedom from BOTH projection-valued-measure Mathlib-debt axioms:",
+   "new": "buys freedom from BOTH projection-valued-measure axioms (both kernel-refuted; .refuted-axioms.json):",
+   "why": "Present-tense 'Mathlib-debt' is false: both axioms are kernel-refuted (weighted_stepFun_L2_convergence s800/s801/s902, live; integralBounded_indicatorBdd_tendsto_axiom s803, deleted s905). Carriers are warrant-empty, not unproved."
+  },
+  {
+   "line": 78,
+   "old": "relevance: ST-A7 path-(b) Stage 2 (s731) + Stage 3 predicate (s732) of the general-case spectral program: because clampId N is globally continuous, every bounded approximant rides integralBoundedContinuous (Heine-Cantor), avoiding BOTH PVM Mathlib-debt axioms — weighted_stepFun_L2_convergence and the indicator σ-additivity axiom, whose density leg is replaced by window projections E([-N,N))x with a level-uniform bound. Exact Pythagoras fails for clamps and survives as an inequality, which is all the Cauchy argument needs. Every public declaration is pinned axiom-free in PVMIntegrationAxiomAudit.lean (the one private arithmetic helper is inaccessible cross-module and rides its pinned consumers).",
+   "new": "relevance: ST-A7 path-(b) Stage 2 (s731) + Stage 3 predicate (s732) of the general-case spectral program: because clampId N is globally continuous, every bounded approximant rides integralBoundedContinuous (Heine-Cantor), avoiding BOTH PVM axioms, both kernel-refuted (.refuted-axioms.json) — weighted_stepFun_L2_convergence (live; migration road-001) and the indicator σ-additivity axiom (deleted s905), whose density leg is replaced by window projections E([-N,N))x with a level-uniform bound. Exact Pythagoras fails for clamps and survives as an inequality, which is all the Cauchy argument needs. Every public declaration is pinned axiom-free in PVMIntegrationAxiomAudit.lean (the one private arithmetic helper is inaccessible cross-module and rides its pinned consumers).",
+   "why": "Dashboard relevance line called both PVM axioms 'Mathlib-debt'; they are kernel-refuted. Names the live/deleted status of each."
+  },
+  {
+   "line": 495,
+   "old": "Mathlib-debt axiom `integralBounded_indicatorBdd_tendsto_axiom` (deleted s905). The clamp",
+   "new": "axiom `integralBounded_indicatorBdd_tendsto_axiom` (kernel-refuted s803, deleted s905). The clamp",
+   "why": "Retired axiom was refuted s803 before deletion s905; 'Mathlib-debt' misclassifies it."
+  }
+ ],
+ "left_as_is": "All three flagged lines edited. Lines 20-24 and 91-93 not flagged (they name the axioms without calling them debt; 24/91 already note deletion s905). Line 492 'The measurable route proves density' is present tense about a deleted route but not in the defect class; left unchanged."
+}

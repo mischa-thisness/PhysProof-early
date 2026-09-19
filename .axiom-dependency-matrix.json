@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-18T18:42:00.387507+00:00",
+  "generated": "2026-09-19T16:14:49.491762+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -330,7 +330,7 @@
     {
       "name": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2001,
+      "line": 2003,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -354,47 +354,11 @@
         "z_boson_mass",
         "z_boson_width"
       ]
-    },
-    {
-      "name": "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5636,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "electron_mass",
-        "hogan_holographic_noise_prediction",
-        "holometer_null_result",
-        "jpsi_mass",
-        "kaon_charged_mass",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "muon_lifetime",
-        "muon_mass",
-        "neutron_lifetime",
-        "neutron_mass",
-        "pion_charged_mass",
-        "pion_neutral_mass",
-        "planck_length_codata",
-        "proton_mass",
-        "tau_lepton_mass",
-        "upsilon_mass",
-        "z_boson_mass",
-        "z_boson_width"
-      ]
-    },
-    {
-      "name": "PhysProof.tendsto_product_tfc_axiom",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2143,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
     },
     {
       "name": "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3209,
+      "line": 2962,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -422,7 +386,7 @@
     {
       "name": "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1712,
+      "line": 1722,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -430,7 +394,7 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1794,
+      "line": 1815,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -454,7 +418,7 @@
     {
       "name": "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 654,
+      "line": 694,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -582,7 +546,7 @@
     {
       "name": "PhysProof.Pregeometry.CdtPhaseStructureHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
-      "line": 253,
+      "line": 298,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -590,7 +554,7 @@
     {
       "name": "PhysProof.Pregeometry.CdtSpectralDimensionReductionHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
-      "line": 276,
+      "line": 321,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -614,7 +578,7 @@
     {
       "name": "PhysProof.Pregeometry.RideoutSorkinClassificationHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
-      "line": 258,
+      "line": 303,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -710,7 +674,7 @@
     {
       "name": "PhysProof.Pregeometry.SpinfoamBoundaryHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 214,
+      "line": 251,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -718,7 +682,7 @@
     {
       "name": "PhysProof.Pregeometry.BarrettCraneAmplitudeHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 241,
+      "line": 278,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -726,7 +690,7 @@
     {
       "name": "PhysProof.Pregeometry.EPRLAmplitudeHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 266,
+      "line": 303,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -734,7 +698,7 @@
     {
       "name": "PhysProof.Pregeometry.SpinfoamReggeLimitHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 297,
+      "line": 334,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -742,7 +706,7 @@
     {
       "name": "PhysProof.Pregeometry.SpinfoamPartitionFunctionHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 328,
+      "line": 365,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -750,7 +714,7 @@
     {
       "name": "PhysProof.Pregeometry.SpinfoamCosmologicalConstantHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 355,
+      "line": 392,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -758,7 +722,7 @@
     {
       "name": "PhysProof.Pregeometry.SpinfoamCompositionHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 379,
+      "line": 416,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -766,7 +730,7 @@
     {
       "name": "PhysProof.Pregeometry.SprinklingExpectedCountHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 199,
+      "line": 236,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -774,7 +738,7 @@
     {
       "name": "PhysProof.Pregeometry.MyrheimMeyerDimensionHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 259,
+      "line": 296,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -782,7 +746,7 @@
     {
       "name": "PhysProof.Pregeometry.MyrheimMeyer2dHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 269,
+      "line": 306,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -790,7 +754,7 @@
     {
       "name": "PhysProof.Pregeometry.IsPerfectHaPPY.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 185,
+      "line": 208,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -798,7 +762,7 @@
     {
       "name": "PhysProof.Pregeometry.MeraEntanglementAreaLawHolds.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 229,
+      "line": 277,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -806,7 +770,7 @@
     {
       "name": "PhysProof.Pregeometry.BondIsBekenstein.placeholder",
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 277,
+      "line": 325,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -814,7 +778,7 @@
     {
       "name": "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 1090,
+      "line": 1174,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1355,7 +1319,7 @@
     {
       "name": "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 548,
+      "line": 549,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1643,7 +1607,7 @@
     {
       "name": "PhysProof.freeScalarField_translations_generated_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1152,
+      "line": 1153,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1657,7 +1621,7 @@
     {
       "name": "PhysProof.freeScalarField_locality_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1167,
+      "line": 1168,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1679,7 +1643,7 @@
     {
       "name": "PhysProof.WheelerDeWitt.WdwVsStoneHolds.placeholder",
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 198,
+      "line": 229,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1687,7 +1651,7 @@
     {
       "name": "PhysProof.WheelerDeWitt.PageWoottersMechanismHolds.placeholder",
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 208,
+      "line": 239,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1695,7 +1659,7 @@
     {
       "name": "PhysProof.WheelerDeWitt.HartleHawkingNoBoundaryHolds.placeholder",
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 241,
+      "line": 272,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1726,7 +1690,7 @@
     {
       "name": "PhysProof.HolographicEntropy.BoussoBoundHolds.placeholder",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 165,
+      "line": 194,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1734,7 +1698,7 @@
     {
       "name": "PhysProof.HolographicEntropy.CasiniBoundHolds.placeholder",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 195,
+      "line": 224,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1742,7 +1706,7 @@
     {
       "name": "PhysProof.HolographicEntropy.HolographicPrincipleHolds.placeholder",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 225,
+      "line": 254,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1750,7 +1714,7 @@
     {
       "name": "PhysProof.HolographicEntropy.EntanglementIsGeometryHolds.placeholder",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 248,
+      "line": 277,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1848,7 +1812,7 @@
     {
       "name": "PhysProof.RiemannHypothesis.berry_keating_operator_existence_axiom",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 449,
+      "line": 463,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1856,7 +1820,7 @@
     {
       "name": "PhysProof.RiemannHypothesis.MontgomeryPairCorrelationHolds.placeholder",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 920,
+      "line": 936,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1864,7 +1828,7 @@
     {
       "name": "PhysProof.RiemannHypothesis.ConnesTraceFormulaHolds.placeholder",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 948,
+      "line": 964,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -1959,7 +1923,16 @@
       "line": 476,
       "level": 2,
       "level_label": "physics",
-      "experiments_depending": []
+      "experiments_depending": [
+        "sat3_median_decisions_n60_a30",
+        "sat3_median_decisions_n60_a426",
+        "sat3_median_decisions_n60_a60",
+        "sat3_median_visits_n60_a426",
+        "sat3_sat_count_n60_a55",
+        "sat3_sat_count_n60_a70",
+        "sat3_sat_fraction_n60_a55",
+        "sat3_scaling_slope_w"
+      ]
     }
   ],
   "experiments": [
@@ -2119,7 +2092,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
@@ -2175,7 +2147,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
@@ -2231,7 +2202,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
@@ -2448,7 +2418,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2502,7 +2471,6 @@
         "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2625,7 +2593,6 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2663,7 +2630,6 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2701,7 +2667,6 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2739,7 +2704,6 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2777,7 +2741,6 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2815,7 +2778,6 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2853,7 +2815,6 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2891,7 +2852,6 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2929,7 +2889,6 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -2967,7 +2926,6 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -3005,7 +2963,6 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -3043,7 +3000,6 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -3081,7 +3037,6 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -3119,7 +3074,6 @@
         "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
-        "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom",
         "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
@@ -3236,6 +3190,78 @@
       "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
       "pass": true,
       "axioms_required": []
+    },
+    {
+      "name": "sat3_sat_fraction_n60_a55",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 5.5 \u2014 satisfiable fraction",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_sat_count_n60_a55",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 5.5 \u2014 satisfiable instances of 200",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_sat_count_n60_a70",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 7 \u2014 satisfiable instances of 200 (the Popper cell)",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_median_decisions_n60_a30",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 3.0 \u2014 median DPLL decisions",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_median_decisions_n60_a426",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 4.26 \u2014 median DPLL decisions (the hard band)",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_median_decisions_n60_a60",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 6.0 \u2014 median DPLL decisions",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_median_visits_n60_a426",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 4.26 \u2014 median literal evaluations during search",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_scaling_slope_w",
+      "display_name": "Random 3-SAT (model W), \u03b1 = 4.26, n = 20\u2026100 \u2014 slope of log\u2082(median decisions) per variable",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
     },
     {
       "name": "sun_landauer_rate_ops_per_second",
@@ -3754,28 +3780,6 @@
       "z_boson_mass",
       "z_boson_width"
     ],
-    "PhysProof.ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto_axiom": [
-      "electron_mass",
-      "hogan_holographic_noise_prediction",
-      "holometer_null_result",
-      "jpsi_mass",
-      "kaon_charged_mass",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "muon_lifetime",
-      "muon_mass",
-      "neutron_lifetime",
-      "neutron_mass",
-      "pion_charged_mass",
-      "pion_neutral_mass",
-      "planck_length_codata",
-      "proton_mass",
-      "tau_lepton_mass",
-      "upsilon_mass",
-      "z_boson_mass",
-      "z_boson_width"
-    ],
-    "PhysProof.tendsto_product_tfc_axiom": [],
     "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom": [
       "electron_mass",
       "hogan_holographic_noise_prediction",
@@ -4435,17 +4439,26 @@
       "z_boson_mass",
       "z_boson_width"
     ],
-    "was": []
+    "was": [
+      "sat3_median_decisions_n60_a30",
+      "sat3_median_decisions_n60_a426",
+      "sat3_median_decisions_n60_a60",
+      "sat3_median_visits_n60_a426",
+      "sat3_sat_count_n60_a55",
+      "sat3_sat_count_n60_a70",
+      "sat3_sat_fraction_n60_a55",
+      "sat3_scaling_slope_w"
+    ]
   },
   "stats": {
-    "total_axioms": 155,
-    "total_experiments": 131,
+    "total_axioms": 153,
+    "total_experiments": 139,
     "axioms_with_experiment_coverage": 62,
-    "coverage_pct": 40.0,
-    "axioms_with_any_usage": 93,
-    "reachable_coverage_pct": 60.0,
+    "coverage_pct": 40.5,
+    "axioms_with_any_usage": 91,
+    "reachable_coverage_pct": 59.5,
     "dead_axioms": 62,
-    "reserved_axioms": 31,
+    "reserved_axioms": 29,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -4456,7 +4469,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 152,
+        "count": 150,
         "covered": 62
       },
       "placeholder": {

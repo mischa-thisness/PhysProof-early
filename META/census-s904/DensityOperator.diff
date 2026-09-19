@@ -1,0 +1,111 @@
+diff --git a/PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean b/PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean
+index 197f58bde..74650bd13 100644
+--- a/PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean
++++ b/PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean
+@@ -96,6 +96,7 @@ breaks: The odds-summary-sheet picture is classical probability — it loses qua
+ import Mathlib
+ import PhysProof.Physics.Quantum.HilbertSpaceQM
+ import Mathlib.Util.AssertNoSorry
++import PhysProof.Util.AssertPureKernel
+ import QuantumInfo.Finite.MState
+ import QuantumInfo.Finite.Entropy.VonNeumann
+ import QuantumInfo.Finite.Entropy.SSA
+@@ -948,6 +949,89 @@ structure TripartiteEntropy (H_A H_B H_C : Type*)
+         ((stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] b) ⊗ₜ[ℂ] c)
+         (ρ_ABC.op ((stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] b') ⊗ₜ[ℂ] c'))
+ 
++/-- Matrix element of a pure-state density operator:
++`⟨φ, |ψ⟩⟨ψ| χ⟩ = ⟨ψ, χ⟩ ⟨φ, ψ⟩`.
++
++Stated over an abstract `H` on purpose. On the nested tensor product
++`(H_A ⊗ H_B) ⊗ H_C` the inner factor carries `TensorProduct.addCommMonoid`
++as its `AddCommMonoid` while `inner_smul_right`'s pattern reaches that
++instance through `NormedAddCommGroup`; the two are defeq only at default
++transparency, so `rw`/`simp [inner_smul_right]` fail to unify there. Proving
++the identity once with `H` abstract and then rewriting with the closed
++lemma sidesteps the instance-path mismatch (s905). -/
++theorem inner_pureStateDensity_op {H : Type*}
++    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
++    (ψ : H) (hψ : ‖ψ‖ = 1) (φ χ : H) :
++    @inner ℂ H _ φ ((pureStateDensity ψ hψ).op χ) =
++      @inner ℂ H _ ψ χ * @inner ℂ H _ φ ψ := by
++  simp [pureStateDensity]
++
++/-- **Inhabitation guard (session 905).** The product pure state
++`|a⟩|b⟩|c⟩` for unit vectors `a`, `b`, `c`, packaged as a `TripartiteEntropy`:
++`ρ_ABC = |(a⊗b)⊗c⟩⟨(a⊗b)⊗c|`, `ρ_AB` and `ρ_B` are *defined* as the partial
++traces (so the two `traceRight`/`traceLeft` consistency fields close by
++`rfl`), and `ρ_BC = |b⊗c⟩⟨b⊗c|`, whose associator-free marginal equation
++`ρ_BC_eq` is proved from `inner_tmul`, the matrix-element lemma above, and
++`Σₐ ⟨a, eₐ⟩⟨eₐ, a⟩ = ‖a‖² = 1`.
++
++This witness is **degenerate**: it is a product state, so it carries no
++entanglement and no correlations between A, B, C. Mathematically all four
++density operators are rank-one projectors and every entropy in the
++strong-subadditivity inequality is `0` (`0 + 0 ≤ 0 + 0`) — that entropic
++fact is *not* proved here; the Lean fields only pin the marginals. What the
++witness does establish is that the three consistency fields of the
++2026-08-06 repair are jointly satisfiable, so the four theorems quantifying
++over `TripartiteEntropy` (`strongSubadditivity` among them) are not vacuous.
++The `Nontrivial` hypotheses on `tripartiteEntropy_nonempty` are necessary,
++not cosmetic: if any factor is the zero space there is no trace-one operator
++and the structure is genuinely empty. No anonymous `⟨…⟩` witness existed
++anywhere in the tree before this one. Named `def` rather than `example` so
++the witness census sees a producer. -/
++noncomputable def trivialTripartiteEntropy
++    (a : H_A) (b : H_B) (c : H_C) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hc : ‖c‖ = 1) :
++    TripartiteEntropy H_A H_B H_C where
++  ρ_ABC := pureStateDensity ((a ⊗ₜ[ℂ] b) ⊗ₜ[ℂ] c) (by simp [ha, hb, hc])
++  ρ_AB := (pureStateDensity ((a ⊗ₜ[ℂ] b) ⊗ₜ[ℂ] c) (by simp [ha, hb, hc])).traceRight
++  ρ_BC := pureStateDensity (b ⊗ₜ[ℂ] c) (by simp [hb, hc])
++  ρ_B := (pureStateDensity ((a ⊗ₜ[ℂ] b) ⊗ₜ[ℂ] c) (by simp [ha, hb, hc])).traceRight.traceLeft
++  ρ_AB_eq := rfl
++  ρ_B_from_AB_eq := rfl
++  ρ_BC_eq := by
++    intro b' b'' c' c''
++    simp only [inner_pureStateDensity_op, TensorProduct.inner_tmul]
++    have hsum : ∑ i : Fin (Module.finrank ℂ H_A),
++        @inner ℂ H_A _ a (stdOrthonormalBasis ℂ H_A i) *
++          @inner ℂ H_A _ (stdOrthonormalBasis ℂ H_A i) a = 1 := by
++      rw [(stdOrthonormalBasis ℂ H_A).sum_inner_mul_inner a a,
++        inner_self_eq_norm_sq_to_K, ha]
++      simp
++    calc _ = (∑ i : Fin (Module.finrank ℂ H_A),
++          @inner ℂ H_A _ a (stdOrthonormalBasis ℂ H_A i) *
++            @inner ℂ H_A _ (stdOrthonormalBasis ℂ H_A i) a) *
++          (@inner ℂ H_B _ b b'' * @inner ℂ H_C _ c c'' *
++            (@inner ℂ H_B _ b' b * @inner ℂ H_C _ c' c)) := by
++          rw [hsum]; ring
++      _ = _ := by
++          rw [Finset.sum_mul]
++          exact Finset.sum_congr rfl (fun i _ => by ring)
++
++/-- `TripartiteEntropy H_A H_B H_C` is inhabited whenever all three factors
++are nonzero, via the first standard orthonormal basis vector of each. -/
++theorem tripartiteEntropy_nonempty
++    [Nontrivial H_A] [Nontrivial H_B] [Nontrivial H_C] :
++    Nonempty (TripartiteEntropy H_A H_B H_C) :=
++  ⟨trivialTripartiteEntropy
++    (stdOrthonormalBasis ℂ H_A ⟨0, Module.finrank_pos⟩)
++    (stdOrthonormalBasis ℂ H_B ⟨0, Module.finrank_pos⟩)
++    (stdOrthonormalBasis ℂ H_C ⟨0, Module.finrank_pos⟩)
++    ((stdOrthonormalBasis ℂ H_A).orthonormal.1 _)
++    ((stdOrthonormalBasis ℂ H_B).orthonormal.1 _)
++    ((stdOrthonormalBasis ℂ H_C).orthonormal.1 _)⟩
++
++assert_no_sorry tripartiteEntropy_nonempty
++assert_pure_kernel tripartiteEntropy_nonempty
++assert_pure_kernel trivialTripartiteEntropy
++
+ /-- Quantum conditional entropy: S(A|B) = S(AB) - S(B).
+ 
+ The conditional von Neumann entropy measures the remaining uncertainty
+@@ -1146,6 +1230,8 @@ theorem strongSubadditivity
+ #check @strongSubadditivity_iff_conditionalEntropy_mono
+ #check @subadditivity_from_strongSubadditivity
+ #check @TripartiteEntropy
++#check @trivialTripartiteEntropy
++#check @tripartiteEntropy_nonempty
+ #check @strongSubadditivity_MState
+ #check @strongSubadditivity
+ 

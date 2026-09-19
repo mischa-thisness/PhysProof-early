@@ -1,0 +1,12 @@
+{
+  "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+  "edits": [
+    {
+      "line": 60,
+      "old": "PVM-integration Mathlib-debt axioms (`weighted_stepFun_L2_convergence`,",
+      "new": "PVM-integration axioms, both since kernel-refuted (`weighted_stepFun_L2_convergence`,",
+      "why": "Present-tense label 'Mathlib-debt' is false: weighted_stepFun_L2_convergence is kernel-refuted (s800/s801/s902, still declared, road-001) and integralBounded_indicatorBdd_tendsto_axiom was refuted s803 and deleted s905 (line 59 already records the s905 deletion). Carriers are warrant-empty, not unproved. The as-of-s726 historical framing of the surrounding sentence is kept; one line stays one line."
+    }
+  ],
+  "left_as_is": "Only line 60 was assigned. The detector also flags line 91 (a dashboard metadata 'relevance:' field: 'The clamp instance carries NO PVM Mathlib-debt axiom at all'), which is outside this assignment and was not edited. The claim is true (the clamp instance carries neither PVM axiom), but calling the axioms 'Mathlib-debt' is the same mislabel. A fix would be to say 'carries NO PVM-integration axiom (both kernel-refuted) at all'. Worth reviewing separately."
+}

@@ -1,0 +1,24 @@
+{
+  "file": "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
+  "edits": [
+    {
+      "line": 9,
+      "old": "relevance: spectral_uniqueBW (route (ii)) consumes this layer at every step; the legacy all-sets integralBounded rides the weighted_stepFun_L2_convergence debt axiom precisely because this Cauchy leg was never completed — building it at Borel grade for the continuous-bounded class retires the REASON the debt existed, on the grade where the spectral theorem is true.",
+      "new": "relevance: spectral_uniqueBW (route (ii)) consumes this layer at every step; the legacy all-sets integralBounded rides the weighted_stepFun_L2_convergence axiom (once ledgered as Mathlib debt; kernel-refuted s800/s801/s902 per .refuted-axioms.json, so its carriers are warrant-empty) precisely because this Cauchy leg was never completed — building it at Borel grade for the continuous-bounded class retires the REASON that axiom was introduced, on the grade where the spectral theorem is true.",
+      "why": "Present-tense 'debt axiom' is false: weighted_stepFun_L2_convergence is LIVE kernel-refuted (s800/s801/s902, .refuted-axioms.json); integralBounded's carriers are warrant-empty, not unproved. Kept the history (it was ledgered as debt) and replaced 'the REASON the debt existed' with 'the REASON that axiom was introduced'."
+    },
+    {
+      "line": 615,
+      "old": "(`weighted_stepFun_L2_convergence`, the debt axiom the program bank names).",
+      "new": "(`weighted_stepFun_L2_convergence`, once named as debt, kernel-refuted s800/s801).",
+      "why": "Line called the axiom 'the debt axiom the program bank names' in present tense; now records the bank's (historical) debt label plus the s800/s801 kernel refutation."
+    },
+    {
+      "line": 1302,
+      "old": "Cauchy leg the legacy `weighted_stepFun_L2_convergence` debt axiom asserted",
+      "new": "Cauchy leg the legacy `weighted_stepFun_L2_convergence` axiom (kernel-refuted s800) asserted",
+      "why": "Docstring called it a 'debt axiom'; it is kernel-refuted (s800, weighted_stepFun_L2_convergence_refuted). 'asserted' remains true: the axiom did assert (a false form of) the convergence for the measurable class."
+    }
+  ],
+  "left_as_is": "Line 619 ('retires the reason that debt existed', not flagged) is left: after the line-615 edit its antecedent is the historical 'once named as debt' label, so it reads as history; a follow-up could say 'the reason that axiom was introduced'. No Lean code touched; each edit is one line to one line; no comment delimiters introduced. integralBounded_indicatorBdd_tendsto_axiom (retired/deleted s905) is not mentioned on any flagged line."
+}

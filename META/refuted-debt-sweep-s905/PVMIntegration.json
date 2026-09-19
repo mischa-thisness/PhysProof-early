@@ -1,0 +1,18 @@
+{
+ "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+ "edits": [
+  {
+   "line": 3664,
+   "old": "`weighted_stepFun_L2_convergence` axiom (Mathlib-debt: Lebesgue",
+   "new": "`weighted_stepFun_L2_convergence` axiom (KERNEL-REFUTED s800/s801, once billed as Lebesgue",
+   "why": "Present-tense 'Mathlib-debt' label on a live kernel-refuted axiom (weighted_stepFun_L2_convergence_refuted s800, _general_yields_false s801). Replaced with the refutation fact; the parenthesis still closes on line 3665 ('...differentiation for finite Borel measures on R)'), now reading as what the axiom was billed as. One line to one line; comment text only."
+  },
+  {
+   "line": 5885,
+   "old": "-- `weighted_stepFun_L2_convergence` is itself a (Mathlib-debt) axiom and",
+   "new": "-- `weighted_stepFun_L2_convergence` is itself a (kernel-refuted, s800/s801) axiom and",
+   "why": "Present-tense '(Mathlib-debt) axiom' in the assert_no_sorry NOTE; the axiom is kernel-refuted (s800/s801), so its carriers are warrant-empty, not unproved. Swap the parenthetical only; one line to one line; comment text only."
+  }
+ ],
+ "left_as_is": "Line 3701 ('KERNEL-REFUTED, not Mathlib debt: ...') is already correct; the detector suppresses it as correction-marker. Line 3665 continuation and the rest of the 5885 NOTE need no change. Re-running the detector's scan_text on the file with both replacements applied reports no unsuppressed hits for PVMIntegration.lean. The retired axiom integralBounded_indicatorBdd_tendsto_axiom is not named at either flagged line."
+}

@@ -1,0 +1,63 @@
+diff --git a/PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean b/PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean
+index 4707b0dbc..1663d7d5c 100644
+--- a/PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean
++++ b/PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean
+@@ -75,6 +75,7 @@ import PhysProof.Foundations.Pregeometry.ReggeCalculus
+ import Mathlib.Data.Finset.Basic
+ import Mathlib.Data.Int.Basic
+ import Mathlib.Util.AssertNoSorry
++import PhysProof.Util.AssertPureKernel
+ 
+ /-!
+ # Causal Dynamical Triangulations (CDT)
+@@ -161,6 +162,50 @@ structure FoliatedMesh (d : ℕ) where
+       the (- + + +) signature of Lorentzian spacetime. -/
+   timelike_neg : timelikeEdgeSq < 0
+ 
++/-- **Inhabitation guard (session 905).** A single CDT `(d,1)`-simplex: the
++    regular unit `d`-simplex `trivialSimplicialMesh d` (s904) with its vertex
++    `0` placed on time slice `1` and the remaining `d` vertices on slice `0`,
++    `spacelikeEdgeSq := 1` (matching the mesh's unit edges) and
++    `timelikeEdgeSq := -1`. Every pair of vertices sits on slices `0`/`1`, so
++    `causalEdge` holds with differences in `{-1, 0, 1}` — the causality axiom
++    is exercised on genuinely distinct slices for every `d ≥ 1`, and for
++    `d ≥ 2` the witness also has edges within a slice. Before this def the
++    tree held no producer of `FoliatedMesh` at all, named or anonymous (no
++    `⟨…⟩`/`.mk` in any proof, grep s905); the five binder sites in this file
++    quantified over an unwitnessed type.
++
++    Honesty. The witness is degenerate as a *triangulation*: one simplex,
++    two slices, no time evolution, no path-integral content, and
++    `numSimplices` is the inherited label `1`, tied to nothing. More
++    importantly, the structure cannot carry the Lorentzian signature in its
++    geometry at all: `mesh.positive` forces every mesh edge to have positive
++    squared length, so `timelikeEdgeSq` is a bare constant connected to
++    nothing in `mesh.edgeLengthSq` — the `-1` here satisfies `timelike_neg`
++    as a label, not as the metric of any edge; likewise `spacelikeEdgeSq := 1`
++    agrees with the mesh's unit edges by choice, not because any field demands
++    it. The witness shows the causal and signature axioms are jointly
++    satisfiable, nothing about CDT dynamics or phase structure.
++
++    Deliberately a named `def` + theorem rather than an `example`, so the
++    witness census sees a producer. -/
++noncomputable def trivialFoliatedMesh (d : ℕ) : FoliatedMesh d where
++  mesh := trivialSimplicialMesh d
++  timeSlice := fun v : ULift (Fin (d + 1)) => if v.down = 0 then 1 else 0
++  causalEdge := by
++    intro v w _
++    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
++    split_ifs <;> omega
++  spacelikeEdgeSq := 1
++  timelikeEdgeSq := -1
++  spacelike_pos := one_pos
++  timelike_neg := by norm_num
++
++theorem foliatedMesh_nonempty (d : ℕ) : Nonempty (FoliatedMesh d) :=
++  ⟨trivialFoliatedMesh d⟩
++
++assert_no_sorry foliatedMesh_nonempty
++assert_pure_kernel foliatedMesh_nonempty
++
+ -- ============================================================
+ -- SIMPLEX CLASSIFICATION
+ -- ============================================================

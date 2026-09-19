@@ -1,9 +1,8 @@
 {
-  "generated": "2026-09-18T12:41:18.396636",
-  "total_triaged": 9,
+  "generated": "2026-09-19T10:14:06.418535",
+  "total_triaged": 7,
   "verdicts": {
-    "FATIGUED": 7,
-    "UNKNOWN": 2
+    "FATIGUED": 7
   },
   "results": [
     {
@@ -45,7 +44,7 @@
     {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 508,
+      "line": 587,
       "status": "open",
       "difficulty": "unknown",
       "attempts": 34,
@@ -134,30 +133,6 @@
       "good_patterns": [
         "has boundedness condition"
       ],
-      "blocks_count": 1
-    },
-    {
-      "name": "bisectLimit_is_eigenvalue",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1140,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 2,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
-      "blocks_count": 1
-    },
-    {
-      "name": "bisectNth_converges_to_ith",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1165,
-      "status": "open",
-      "difficulty": "hard",
-      "attempts": 2,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [],
       "blocks_count": 1
     }
   ]

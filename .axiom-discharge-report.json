@@ -1,7 +1,7 @@
 {
-  "generated": "2026-09-18T18:42:05.057267+00:00",
-  "total_axioms": 155,
-  "total_findings": 66,
+  "generated": "2026-09-19T16:14:54.383449+00:00",
+  "total_axioms": 153,
+  "total_findings": 65,
   "findings": [
     {
       "theorem": "killingForm_negative_definite",
@@ -68,19 +68,11 @@
       "proof_preview": "nelson_analytic_vector_ess_self_adjoint_axiom (diagOp lam)     (diagOp_isSymmetric lam) (diagOp_hasDenseAnalyticVectors lam)"
     },
     {
-      "theorem": "integralBounded_indicatorBdd_tendsto",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 5651,
-      "axiom": "integralBounded_indicatorBdd_tendsto_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:5636",
-      "proof_preview": "integralBounded_indicatorBdd_tendsto_axiom E f hf_meas x"
-    },
-    {
       "theorem": "margolus_levitin_action_lower_bound",
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "line": 208,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1794",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1815",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {
@@ -94,25 +86,25 @@
     {
       "theorem": "cdtPhaseStructure",
       "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
-      "line": 255,
+      "line": 300,
       "axiom": "CdtPhaseStructureHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:253",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:298",
       "proof_preview": "CdtPhaseStructureHolds.placeholder                                                                                                          "
     },
     {
       "theorem": "cdtSpectralDimensionReduction",
       "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
-      "line": 278,
+      "line": 323,
       "axiom": "CdtSpectralDimensionReductionHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:276",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:321",
       "proof_preview": "CdtSpectralDimensionReductionHolds.placeholder"
     },
     {
       "theorem": "rideoutSorkinClassification",
       "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
-      "line": 260,
+      "line": 305,
       "axiom": "RideoutSorkinClassificationHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean:258",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean:303",
       "proof_preview": "RideoutSorkinClassificationHolds.placeholder"
     },
     {
@@ -206,105 +198,105 @@
     {
       "theorem": "spinfoamBoundary",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 228,
+      "line": 265,
       "axiom": "SpinfoamBoundaryHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:214",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:251",
       "proof_preview": "SpinfoamBoundaryHolds.placeholder                                                                                               opaque Barre"
     },
     {
       "theorem": "barrettCraneAmplitude",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 258,
+      "line": 295,
       "axiom": "BarrettCraneAmplitudeHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:241",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:278",
       "proof_preview": "BarrettCraneAmplitudeHolds.placeholder                                                                             opaque EPRLAmplitudeHolds"
     },
     {
       "theorem": "EPRLAmplitude",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 285,
+      "line": 322,
       "axiom": "EPRLAmplitudeHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:266",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:303",
       "proof_preview": "EPRLAmplitudeHolds.placeholder                                                               opaque SpinfoamReggeLimitHolds : Prop"
     },
     {
       "theorem": "spinfoamReggeLimit",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 316,
+      "line": 353,
       "axiom": "SpinfoamReggeLimitHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:297",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:334",
       "proof_preview": "SpinfoamReggeLimitHolds.placeholder                                                                                opaque SpinfoamPartitionF"
     },
     {
       "theorem": "spinfoamPartitionFunction_exists",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 346,
+      "line": 383,
       "axiom": "SpinfoamPartitionFunctionHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:328",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:365",
       "proof_preview": "SpinfoamPartitionFunctionHolds.placeholder                                                                                                  "
     },
     {
       "theorem": "spinfoam_cosmological_constant",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 367,
+      "line": 404,
       "axiom": "SpinfoamCosmologicalConstantHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:355",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:392",
       "proof_preview": "SpinfoamCosmologicalConstantHolds.placeholder                                                                                   opaque Spinf"
     },
     {
       "theorem": "spinfoamComposition",
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 391,
+      "line": 428,
       "axiom": "SpinfoamCompositionHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:379",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean:416",
       "proof_preview": "SpinfoamCompositionHolds.placeholder"
     },
     {
       "theorem": "sprinklingExpectedCount",
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 205,
+      "line": 242,
       "axiom": "SprinklingExpectedCountHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:199",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:236",
       "proof_preview": "SprinklingExpectedCountHolds.placeholder"
     },
     {
       "theorem": "myrheimMeyerDimension",
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 261,
+      "line": 298,
       "axiom": "MyrheimMeyerDimensionHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:259",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:296",
       "proof_preview": "MyrheimMeyerDimensionHolds.placeholder                                                               opaque MyrheimMeyer2dHolds : Prop"
     },
     {
       "theorem": "myrheimMeyer_2d",
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 279,
+      "line": 316,
       "axiom": "MyrheimMeyer2dHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:269",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/Sprinkling.lean:306",
       "proof_preview": "MyrheimMeyer2dHolds.placeholder"
     },
     {
       "theorem": "mera_entanglement_area_law",
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 240,
+      "line": 288,
       "axiom": "MeraEntanglementAreaLawHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean:229",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean:277",
       "proof_preview": "MeraEntanglementAreaLawHolds.placeholder"
     },
     {
       "theorem": "bond_dimension_is_bekenstein",
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 286,
+      "line": 334,
       "axiom": "BondIsBekenstein.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean:277",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean:325",
       "proof_preview": "BondIsBekenstein.placeholder _"
     },
     {
       "theorem": "strongSubadditivity",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 1121,
+      "line": 1205,
       "axiom": "strongSubadditivity_axiom",
-      "axiom_location": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean:1090",
+      "axiom_location": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean:1174",
       "proof_preview": "strongSubadditivity_axiom t"
     },
     {
@@ -398,57 +390,57 @@
     {
       "theorem": "wdw_vs_stone",
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 200,
+      "line": 231,
       "axiom": "WdwVsStoneHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:198",
+      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:229",
       "proof_preview": "WdwVsStoneHolds.placeholder                                                                           opaque PageWoottersMechanismHolds : Pr"
     },
     {
       "theorem": "page_wootters_mechanism",
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 220,
+      "line": 251,
       "axiom": "PageWoottersMechanismHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:208",
+      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:239",
       "proof_preview": "PageWoottersMechanismHolds.placeholder                                                                                                      "
     },
     {
       "theorem": "hartle_hawking_no_boundary",
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 243,
+      "line": 274,
       "axiom": "HartleHawkingNoBoundaryHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:241",
+      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:272",
       "proof_preview": "HartleHawkingNoBoundaryHolds.placeholder"
     },
     {
       "theorem": "bousso_covariant_entropy_bound",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 181,
+      "line": 210,
       "axiom": "BoussoBoundHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:165",
+      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:194",
       "proof_preview": "BoussoBoundHolds.placeholder                                                                                                                "
     },
     {
       "theorem": "casini_bekenstein_from_relative_entropy",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 212,
+      "line": 241,
       "axiom": "CasiniBoundHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:195",
+      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:224",
       "proof_preview": "CasiniBoundHolds.placeholder                                                                                                                "
     },
     {
       "theorem": "holographic_principle",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 239,
+      "line": 268,
       "axiom": "HolographicPrincipleHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:225",
+      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:254",
       "proof_preview": "HolographicPrincipleHolds.placeholder                                                                                              opaque En"
     },
     {
       "theorem": "entanglement_is_geometry",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 258,
+      "line": 287,
       "axiom": "EntanglementIsGeometryHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:248",
+      "axiom_location": "PhysProof/Targets/HolographicEntropy.lean:277",
       "proof_preview": "EntanglementIsGeometryHolds.placeholder"
     },
     {
@@ -502,25 +494,25 @@
     {
       "theorem": "berryKeatingOperatorExistenceProperty",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 471,
+      "line": 485,
       "axiom": "berry_keating_operator_existence_axiom",
-      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:449",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:463",
       "proof_preview": "berry_keating_operator_existence_axiom"
     },
     {
       "theorem": "montgomeryPairCorrelation",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 922,
+      "line": 938,
       "axiom": "MontgomeryPairCorrelationHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:920",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:936",
       "proof_preview": "MontgomeryPairCorrelationHolds.placeholder                                                                                                  "
     },
     {
       "theorem": "connesTraceFormula",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 950,
+      "line": 966,
       "axiom": "ConnesTraceFormulaHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:948",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:964",
       "proof_preview": "ConnesTraceFormulaHolds.placeholder"
     },
     {

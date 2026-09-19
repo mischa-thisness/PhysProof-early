@@ -1,21 +1,21 @@
 {
-  "generated": "2026-09-18T12:41:17.310274",
+  "generated": "2026-09-19T10:14:05.476976",
   "stats": {
-    "total": 10,
-    "open": 9,
+    "total": 8,
+    "open": 7,
     "orphaned": 1,
-    "total_sorry_tokens": 10,
-    "done": 645,
-    "done_historical": 819,
+    "total_sorry_tokens": 8,
+    "done": 644,
+    "done_historical": 821,
     "provenance_census": {
-      "present": 677,
+      "present": 670,
       "axiomatized": 4,
-      "vanished": 118,
+      "vanished": 127,
       "missing": 23,
       "unverifiable": 0
     },
     "vacuous": 3,
-    "ready": 9,
+    "ready": 7,
     "blocked": 0,
     "stuck": 0,
     "permanent": 32,
@@ -64,10 +64,10 @@
         "done_tokens": 77
       },
       "7": {
-        "open": 2,
-        "done": 33,
-        "open_tokens": 2,
-        "done_tokens": 33
+        "open": 0,
+        "done": 35,
+        "open_tokens": 0,
+        "done_tokens": 35
       },
       "8": {
         "open": 0,
@@ -94,7 +94,7 @@
         "done_tokens": 4
       }
     },
-    "done_scanner_raw": 674,
+    "done_scanner_raw": 667,
     "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
@@ -5763,12 +5763,12 @@
       "strategy": "",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3658,
+      "line": 3552,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -5822,7 +5822,7 @@
       "known_elaborator_errors": "session 98: false statement detected",
       "last_attempt": "2026-04-13T11:44:38.413360",
       "last_attempt_notes": "",
-      "line": 3827,
+      "line": 3722,
       "missing_typeclasses": [],
       "name": "def integralBounded",
       "reference": "",
@@ -5857,7 +5857,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413381",
       "last_attempt_notes": "",
-      "line": 4782,
+      "line": 4615,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_comp",
       "reference": "",
@@ -5892,7 +5892,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413388",
       "last_attempt_notes": "",
-      "line": 5205,
+      "line": 5038,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_adjoint",
       "reference": "",
@@ -5938,8 +5938,8 @@
       "strategy": "",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
@@ -5973,8 +5973,8 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "axiom_discharged",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "attempt_history": [
@@ -8033,7 +8033,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 118] [success] THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-      "line": 4514,
+      "line": 4519,
       "missing_typeclasses": [],
       "name": "theorem sum_norm_sq_proj_mono",
       "reference": "",
@@ -8316,7 +8316,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T00:00:00",
       "last_attempt_notes": "[session 157] [success] hypothesis generalization + Finset.sum_congr",
-      "line": 1127,
+      "line": 1091,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_eq_of_proj_Ico_eq",
       "reference": "",
@@ -8325,6 +8325,54 @@
       "statement_typechecks": true,
       "status": "done",
       "strategy": "stepApprox now uses 2*n*2^n dyadic intervals. Need to show integer Ico",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine",
+      "provenance": "present"
+    },
+    {
+      "attempt_history": [
+        {
+          "reason": "",
+          "result": "success",
+          "session": 129,
+          "source": "backfill",
+          "strategy": "dyadic sample points",
+          "timestamp": "2026-04-02T00:00:00"
+        }
+      ],
+      "attempts": 1,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "decl_name": "stepApprox_product_eq_h",
+      "description": "For N \u2264 n, the step approximations of (rz * tfc id\u2102 n) and h = 1 + z*rz agree: stepApprox(rz * tfc id\u2102 n, N) = stepApprox(h, N)  because all sample points j \u2208 {-N, ..., N-1} satisfy |j| \u2264 N \u2264 n, and r",
+      "difficulty": "unknown",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "is_axiom_candidate": false,
+      "kind": "theorem",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 129] [success] dyadic sample points",
+      "line": 1255,
+      "missing_typeclasses": [],
+      "name": "theorem stepApprox_product_eq_h",
+      "reference": "",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "dyadic sample points",
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine",
@@ -8383,56 +8431,8 @@
       "strategy": "Show pvmIntegralMap.toFun is independent of C by unfolding",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
-    },
-    {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
-          "session": 129,
-          "source": "backfill",
-          "strategy": "dyadic sample points",
-          "timestamp": "2026-04-02T00:00:00"
-        }
-      ],
-      "attempts": 1,
-      "blocked_by": [
-        "spectral_measure"
-      ],
-      "blocks": [
-        "digital_physics",
-        "hilbert_schmidt",
-        "mass_gap_def",
-        "stones_thm"
-      ],
-      "decl_name": "stepApprox_product_eq_h",
-      "description": "For N \u2264 n, the step approximations of (rz * tfc id\u2102 n) and h = 1 + z*rz agree: stepApprox(rz * tfc id\u2102 n, N) = stepApprox(h, N)  because all sample points j \u2208 {-N, ..., N-1} satisfy |j| \u2264 N \u2264 n, and r",
-      "difficulty": "unknown",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-04-02T00:00:00",
-      "last_attempt_notes": "[session 129] [success] dyadic sample points",
-      "line": 1432,
-      "missing_typeclasses": [],
-      "name": "theorem stepApprox_product_eq_h",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "dyadic sample points",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "attempts": 0,
@@ -8564,6 +8564,54 @@
     {
       "attempt_history": [
         {
+          "reason": "",
+          "result": "success",
+          "session": 131,
+          "source": "backfill",
+          "strategy": "(from journal)",
+          "timestamp": "2026-04-02T00:00:00"
+        }
+      ],
+      "attempts": 1,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "decl_name": "stepApprox_prodInd_eventually_eq",
+      "description": "For each step approximation level k, the step approximations of prodInd and 1 agree for sufficiently large n (at the 2k integer sample points in [-k,k)).",
+      "difficulty": "unknown",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "is_axiom_candidate": false,
+      "kind": "theorem",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 131] [success] (from journal)",
+      "line": 1842,
+      "missing_typeclasses": [],
+      "name": "theorem stepApprox_prodInd_eventually_eq",
+      "reference": "",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine",
+      "provenance": "present"
+    },
+    {
+      "attempt_history": [
+        {
           "reason": "Existing public API already wraps the same root sorry; 4-line proof once discovered",
           "result": "success",
           "session": 194,
@@ -8607,8 +8655,8 @@
         "transitive-sorry"
       ],
       "universe_polymorphism": [],
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -8688,54 +8736,6 @@
       "provenance": "vanished"
     },
     {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
-          "session": 131,
-          "source": "backfill",
-          "strategy": "(from journal)",
-          "timestamp": "2026-04-02T00:00:00"
-        }
-      ],
-      "attempts": 1,
-      "blocked_by": [
-        "spectral_measure"
-      ],
-      "blocks": [
-        "digital_physics",
-        "hilbert_schmidt",
-        "mass_gap_def",
-        "stones_thm"
-      ],
-      "decl_name": "stepApprox_prodInd_eventually_eq",
-      "description": "For each step approximation level k, the step approximations of prodInd and 1 agree for sufficiently large n (at the 2k integer sample points in [-k,k)).",
-      "difficulty": "unknown",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-04-02T00:00:00",
-      "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 2069,
-      "missing_typeclasses": [],
-      "name": "theorem stepApprox_prodInd_eventually_eq",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine",
-      "provenance": "present"
-    },
-    {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "line": 2153,
       "name": "theorem proj_inner_diag_of_measurable_agreement",
@@ -8808,8 +8808,8 @@
       "strategy": "By induction on degree, using T = \u222b \u03bb dE(\u03bb) and multiplicativity.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -9121,7 +9121,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T16:55:12.772135",
       "last_attempt_notes": "",
-      "line": 273,
+      "line": 274,
       "missing_typeclasses": [],
       "name": "def generator",
       "reference": "[Reed & Simon Vol I, Theorem VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -9169,7 +9169,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(t) preserves inner products",
-      "line": 782,
+      "line": 784,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryOp_inner_preserving",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9217,7 +9217,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(-t) is right inverse",
-      "line": 821,
+      "line": 823,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryOp_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9265,7 +9265,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] group law U(s+t) = U(s)U(t)",
-      "line": 862,
+      "line": 864,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_map_add",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9312,7 +9312,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(0) = I",
-      "line": 886,
+      "line": 888,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_map_zero",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9360,7 +9360,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-01T00:00:00",
       "last_attempt_notes": "[session 121] [success] weak\u2192strong: \u2016U(h)x-x\u2016\u00b2 = 2\u2016x\u2016\u00b2 - 2Re\u27e8x,U(h)x\u27e9 \u2192 0. **PROVED.**",
-      "line": 948,
+      "line": 950,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9407,7 +9407,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T15:54:17.866058",
       "last_attempt_notes": "[session 75] [success] (from journal)",
-      "line": 1207,
+      "line": 1209,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_inner_continuous",
       "reference": "Reed & Simon Vol. I, Thm VII.2 + VIII.8",
@@ -9455,8 +9455,8 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "attempts": 0,
@@ -9492,8 +9492,8 @@
       "strategy": "If x \u2208 D(generator), the limit lim_{t\u21920} (U(t)x-x)/(it) = y exists.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "attempts": 0,
@@ -9529,8 +9529,8 @@
       "strategy": "--   1. Define U(t) = \u222b e^{it\u03bb} dE(\u03bb) using the PVM functional calculus",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "attempts": 0,
@@ -9555,7 +9555,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T23:11:26.036160",
       "last_attempt_notes": "",
-      "line": 2588,
+      "line": 2341,
       "missing_typeclasses": [],
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9603,7 +9603,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 94] [success] 65 lines. Time-reversal G'(t)=G(-t), Stone quotient t\u207b\u00b9\u2192-(\u2212t)\u207b\u00b9, domain transfer G'.gen = -G.gen.",
-      "line": 2806,
+      "line": 2559,
       "missing_typeclasses": [],
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9619,7 +9619,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3033,
+      "line": 2786,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -9656,7 +9656,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3602,
+      "line": 3355,
       "name": "theorem stones_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "stones_theorem_unconditional",
@@ -9767,7 +9767,7 @@
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
-      "line": 247,
+      "line": 248,
       "name": "theorem KraftInequalityHolds.placeholder_unconditional",
       "kind": "theorem",
       "decl_name": "KraftInequalityHolds.placeholder_unconditional",
@@ -9848,7 +9848,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 93] [success] statement fix + proof",
-      "line": 450,
+      "line": 522,
       "missing_typeclasses": [],
       "name": "theorem solomonoff_dominance",
       "reference": "Li & Vitanyi (2019), Theorem 4.3.3",
@@ -11137,13 +11137,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1140,
+      "line": 2554,
       "name": "theorem bisectLimit_is_eigenvalue",
       "kind": "theorem",
       "decl_name": "bisectLimit_is_eigenvalue",
-      "status": "open",
-      "difficulty": "hard",
-      "sorry_count": 1,
+      "status": "done",
+      "difficulty": "medium",
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -11155,9 +11155,9 @@
       "blocks": [
         "prediction_equiv"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-09-17T17:53:35.266919",
-      "last_attempt_notes": "[partial] decomposition:gershgorin-bracket+bisection-invariant+sturm-hypothesis-reduction: GENUINE decomposition landed pure-kernel (s904, 24 declarations, 586 lines, zero new sorrys; target body untouched). Bricks (ii) spectrum_mem_gershgorin_bracket (via Matrix.spectrum_toLin' + eigenvalue_mem_ball; the +-1 slack in eigLower/UpperBound gives strictness) and (iii) bisectInterval_count_invariant (preserved with NO monotonicity hypothesis; monotonicity is needed only to seed the invariant at the Gershgorin endpoints and holds only under the Sturm hypothesis), ComputableReal.toReal_eq_of_approx_near (Archimedean limit), eigApprox_near_of_sturm (|approx k - e i| <= (1/2)/(k+1)). The target now REDUCES sorry-free to one canonical hypothesis: IsSturmCount A e := forall t : Q, countEigsBelow A t = #{j | e j < t} (STRICT, forced by signChanges' tail-pair convention), instantiated at Mathlib's IsHermitian.eigenvalues \u2014 bisectLimit_is_eigenvalue_of_sturm / bisectNth_converges_to_ith_of_sturm, both assert_pure_kernel. htri is NOT a parameter of the reductions (hsturm subsumes it), so they are strictly stronger; tridiagonality enters only in discharging hsturm. Provably FALSE at sturmCounterexampleMatrix for every labelling (no_eigenvalue_labelling_matches_countEigsBelow), non-vacuous at pathTridiag3 (checked at t=-2,0,1,2). REMAINING = brick (i) only: sturm_count_of_unreducedTridiagonal : IsUnreducedTridiagonal H.entries -> IsSturmCount H.entries H.isHermitian.eigenvalues, ~500-800 LOC in-house (three-term minor recurrence via Laplace on leading submatrices ~120-180; no-consecutive-zeros + opposite neighbours ~40; Cauchy interlacing or Parlett sign-pattern induction ~200-300; count identity + charpoly-roots link ~150-250). No Mathlib blocker, no axiom. Once it lands each target closes in one line.",
+      "attempts": 3,
+      "last_attempt": "2026-09-19T10:13:16.477006",
+      "last_attempt_notes": "[success] decomposition:sturm-brick-polynomial-route: CLOSED s905 (fae2de31a). Brick (i) sturm_count_of_unreducedTridiagonal landed pure-kernel (879 lines, polynomial route: p_k = (-1)^k charpoly of the leading k-minor, three-term Laplace recurrence with b_k != 0, real-rootedness via IsHermitian.charpoly_eq descended from C, strict-interlacing induction, sturm_step for signChanges' own zero convention, prefixChanges bridge). The body is the s904 reduction bisectLimit_is_eigenvalue_of_sturm applied to the brick: one line. Closure [propext, Classical.choice, Quot.sound]; assert_no_sorry + assert_pure_kernel. Logged at close-out by the second seat: the s905 journal said this entry was written, but no s905 record existed in .sorry-db or its git history.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -11182,19 +11182,30 @@
           "result": "partial",
           "reason": "GENUINE decomposition landed pure-kernel (s904, 24 declarations, 586 lines, zero new sorrys; target body untouched). Bricks (ii) spectrum_mem_gershgorin_bracket (via Matrix.spectrum_toLin' + eigenvalue_mem_ball; the +-1 slack in eigLower/UpperBound gives strictness) and (iii) bisectInterval_count_invariant (preserved with NO monotonicity hypothesis; monotonicity is needed only to seed the invariant at the Gershgorin endpoints and holds only under the Sturm hypothesis), ComputableReal.toReal_eq_of_approx_near (Archimedean limit), eigApprox_near_of_sturm (|approx k - e i| <= (1/2)/(k+1)). The target now REDUCES sorry-free to one canonical hypothesis: IsSturmCount A e := forall t : Q, countEigsBelow A t = #{j | e j < t} (STRICT, forced by signChanges' tail-pair convention), instantiated at Mathlib's IsHermitian.eigenvalues \u2014 bisectLimit_is_eigenvalue_of_sturm / bisectNth_converges_to_ith_of_sturm, both assert_pure_kernel. htri is NOT a parameter of the reductions (hsturm subsumes it), so they are strictly stronger; tridiagonality enters only in discharging hsturm. Provably FALSE at sturmCounterexampleMatrix for every labelling (no_eigenvalue_labelling_matches_countEigsBelow), non-vacuous at pathTridiag3 (checked at t=-2,0,1,2). REMAINING = brick (i) only: sturm_count_of_unreducedTridiagonal : IsUnreducedTridiagonal H.entries -> IsSturmCount H.entries H.isHermitian.eigenvalues, ~500-800 LOC in-house (three-term minor recurrence via Laplace on leading submatrices ~120-180; no-consecutive-zeros + opposite neighbours ~40; Cauchy interlacing or Parlett sign-pattern induction ~200-300; count identity + charpoly-roots link ~150-250). No Mathlib blocker, no axiom. Once it lands each target closes in one line.",
           "timestamp": "2026-09-17T17:53:35.266919"
+        },
+        {
+          "session": 905,
+          "strategy": "decomposition:sturm-brick-polynomial-route",
+          "result": "success",
+          "reason": "CLOSED s905 (fae2de31a). Brick (i) sturm_count_of_unreducedTridiagonal landed pure-kernel (879 lines, polynomial route: p_k = (-1)^k charpoly of the leading k-minor, three-term Laplace recurrence with b_k != 0, real-rootedness via IsHermitian.charpoly_eq descended from C, strict-interlacing induction, sturm_step for signChanges' own zero convention, prefixChanges bridge). The body is the s904 reduction bisectLimit_is_eigenvalue_of_sturm applied to the brick: one line. Closure [propext, Classical.choice, Quot.sound]; assert_no_sorry + assert_pure_kernel. Logged at close-out by the second seat: the s905 journal said this entry was written, but no s905 record existed in .sorry-db or its git history.",
+          "timestamp": "2026-09-19T10:13:16.477006"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "sorry_transitive",
+      "provenance": "present",
+      "calibration_source": "auto-calibrate (de-escalation)",
+      "last_attempt_session": 905,
+      "last_real_attempt_session": 905
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1165,
+      "line": 2577,
       "name": "theorem bisectNth_converges_to_ith",
       "kind": "theorem",
       "decl_name": "bisectNth_converges_to_ith",
-      "status": "open",
-      "difficulty": "hard",
-      "sorry_count": 1,
+      "status": "done",
+      "difficulty": "medium",
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -11206,9 +11217,9 @@
       "blocks": [
         "prediction_equiv"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-09-17T17:53:35.361461",
-      "last_attempt_notes": "[partial] decomposition:gershgorin-bracket+bisection-invariant+sturm-hypothesis-reduction: GENUINE decomposition landed pure-kernel (s904, 24 declarations, 586 lines, zero new sorrys; target body untouched). Bricks (ii) spectrum_mem_gershgorin_bracket (via Matrix.spectrum_toLin' + eigenvalue_mem_ball; the +-1 slack in eigLower/UpperBound gives strictness) and (iii) bisectInterval_count_invariant (preserved with NO monotonicity hypothesis; monotonicity is needed only to seed the invariant at the Gershgorin endpoints and holds only under the Sturm hypothesis), ComputableReal.toReal_eq_of_approx_near (Archimedean limit), eigApprox_near_of_sturm (|approx k - e i| <= (1/2)/(k+1)). The target now REDUCES sorry-free to one canonical hypothesis: IsSturmCount A e := forall t : Q, countEigsBelow A t = #{j | e j < t} (STRICT, forced by signChanges' tail-pair convention), instantiated at Mathlib's IsHermitian.eigenvalues \u2014 bisectLimit_is_eigenvalue_of_sturm / bisectNth_converges_to_ith_of_sturm, both assert_pure_kernel. htri is NOT a parameter of the reductions (hsturm subsumes it), so they are strictly stronger; tridiagonality enters only in discharging hsturm. Provably FALSE at sturmCounterexampleMatrix for every labelling (no_eigenvalue_labelling_matches_countEigsBelow), non-vacuous at pathTridiag3 (checked at t=-2,0,1,2). REMAINING = brick (i) only: sturm_count_of_unreducedTridiagonal : IsUnreducedTridiagonal H.entries -> IsSturmCount H.entries H.isHermitian.eigenvalues, ~500-800 LOC in-house (three-term minor recurrence via Laplace on leading submatrices ~120-180; no-consecutive-zeros + opposite neighbours ~40; Cauchy interlacing or Parlett sign-pattern induction ~200-300; count identity + charpoly-roots link ~150-250). No Mathlib blocker, no axiom. Once it lands each target closes in one line.",
+      "attempts": 3,
+      "last_attempt": "2026-09-19T10:13:16.571620",
+      "last_attempt_notes": "[success] decomposition:sturm-brick-polynomial-route: CLOSED s905 (fae2de31a). Brick (i) sturm_count_of_unreducedTridiagonal landed pure-kernel (879 lines, polynomial route: p_k = (-1)^k charpoly of the leading k-minor, three-term Laplace recurrence with b_k != 0, real-rootedness via IsHermitian.charpoly_eq descended from C, strict-interlacing induction, sturm_step for signChanges' own zero convention, prefixChanges bridge). The body is the s904 reduction bisectNth_converges_to_ith_of_sturm applied to the brick: one line. Closure [propext, Classical.choice, Quot.sound]; assert_no_sorry + assert_pure_kernel. Logged at close-out by the second seat: the s905 journal said this entry was written, but no s905 record existed in .sorry-db or its git history.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -11233,9 +11244,20 @@
           "result": "partial",
           "reason": "GENUINE decomposition landed pure-kernel (s904, 24 declarations, 586 lines, zero new sorrys; target body untouched). Bricks (ii) spectrum_mem_gershgorin_bracket (via Matrix.spectrum_toLin' + eigenvalue_mem_ball; the +-1 slack in eigLower/UpperBound gives strictness) and (iii) bisectInterval_count_invariant (preserved with NO monotonicity hypothesis; monotonicity is needed only to seed the invariant at the Gershgorin endpoints and holds only under the Sturm hypothesis), ComputableReal.toReal_eq_of_approx_near (Archimedean limit), eigApprox_near_of_sturm (|approx k - e i| <= (1/2)/(k+1)). The target now REDUCES sorry-free to one canonical hypothesis: IsSturmCount A e := forall t : Q, countEigsBelow A t = #{j | e j < t} (STRICT, forced by signChanges' tail-pair convention), instantiated at Mathlib's IsHermitian.eigenvalues \u2014 bisectLimit_is_eigenvalue_of_sturm / bisectNth_converges_to_ith_of_sturm, both assert_pure_kernel. htri is NOT a parameter of the reductions (hsturm subsumes it), so they are strictly stronger; tridiagonality enters only in discharging hsturm. Provably FALSE at sturmCounterexampleMatrix for every labelling (no_eigenvalue_labelling_matches_countEigsBelow), non-vacuous at pathTridiag3 (checked at t=-2,0,1,2). REMAINING = brick (i) only: sturm_count_of_unreducedTridiagonal : IsUnreducedTridiagonal H.entries -> IsSturmCount H.entries H.isHermitian.eigenvalues, ~500-800 LOC in-house (three-term minor recurrence via Laplace on leading submatrices ~120-180; no-consecutive-zeros + opposite neighbours ~40; Cauchy interlacing or Parlett sign-pattern induction ~200-300; count identity + charpoly-roots link ~150-250). No Mathlib blocker, no axiom. Once it lands each target closes in one line.",
           "timestamp": "2026-09-17T17:53:35.361461"
+        },
+        {
+          "session": 905,
+          "strategy": "decomposition:sturm-brick-polynomial-route",
+          "result": "success",
+          "reason": "CLOSED s905 (fae2de31a). Brick (i) sturm_count_of_unreducedTridiagonal landed pure-kernel (879 lines, polynomial route: p_k = (-1)^k charpoly of the leading k-minor, three-term Laplace recurrence with b_k != 0, real-rootedness via IsHermitian.charpoly_eq descended from C, strict-interlacing induction, sturm_step for signChanges' own zero convention, prefixChanges bridge). The body is the s904 reduction bisectNth_converges_to_ith_of_sturm applied to the brick: one line. Closure [propext, Classical.choice, Quot.sound]; assert_no_sorry + assert_pure_kernel. Logged at close-out by the second seat: the s905 journal said this entry was written, but no s905 record existed in .sorry-db or its git history.",
+          "timestamp": "2026-09-19T10:13:16.571620"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "sorry_transitive",
+      "provenance": "present",
+      "calibration_source": "auto-calibrate (de-escalation)",
+      "last_attempt_session": 905,
+      "last_real_attempt_session": 905
     },
     {
       "attempt_history": [
@@ -11269,7 +11291,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] definition filled as eigs[1] - eigs[0] via ComputableReal.sub. Structurally correct, inherits from computableEigenvalues.",
-      "line": 1773,
+      "line": 2661,
       "missing_typeclasses": [],
       "name": "def RatHermitian.computableSpectralGap",
       "reference": "",
@@ -11285,7 +11307,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1897,
+      "line": 2785,
       "name": "theorem truncation_eigenvalue_upper_bound",
       "kind": "theorem",
       "decl_name": "truncation_eigenvalue_upper_bound",
@@ -11324,7 +11346,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 1946,
+      "line": 2834,
       "name": "theorem truncation_eigenvalue_upper_bound_unconditional",
       "kind": "theorem",
       "decl_name": "truncation_eigenvalue_upper_bound_unconditional",
@@ -11383,7 +11405,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 146,
+      "line": 186,
       "name": "theorem universal_approximation_certified",
       "kind": "theorem",
       "decl_name": "universal_approximation_certified",
@@ -11419,7 +11441,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4349,
+      "line": 4389,
       "name": "theorem relu_squaring_of_yarotsky",
       "kind": "theorem",
       "decl_name": "relu_squaring_of_yarotsky",
@@ -11507,7 +11529,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5693,
+      "line": 5733,
       "name": "theorem universal_approximation_certified_unconditional",
       "kind": "theorem",
       "decl_name": "universal_approximation_certified_unconditional",
@@ -11599,7 +11621,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 8 lines. approx_bound is component-wise, abs_le.mp extracts gap_fn \u2265 network - \u03b5 > 2\u03b5 - \u03b5 > 0.",
-      "line": 5905,
+      "line": 5945,
       "missing_typeclasses": [],
       "name": "theorem neural_certified_gap_detection",
       "reference": "",
@@ -11646,7 +11668,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] 5 lines. Zero network trivially approximates zero placeholder target function.",
-      "line": 5941,
+      "line": 5981,
       "missing_typeclasses": [],
       "name": "theorem neural_extends_bf_gap_detector",
       "reference": "Hornik, Neural Networks 4 (1991) 251-257",
@@ -11662,7 +11684,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
-      "line": 187,
+      "line": 213,
       "name": "theorem physical_predictions_are_computable",
       "kind": "theorem",
       "decl_name": "physical_predictions_are_computable",
@@ -16558,7 +16580,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
-      "line": 255,
+      "line": 300,
       "name": "theorem cdtPhaseStructure",
       "kind": "theorem",
       "decl_name": "cdtPhaseStructure",
@@ -16596,7 +16618,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
-      "line": 278,
+      "line": 323,
       "name": "theorem cdtSpectralDimensionReduction",
       "kind": "theorem",
       "decl_name": "cdtSpectralDimensionReduction",
@@ -16634,7 +16656,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
-      "line": 260,
+      "line": 305,
       "name": "theorem rideoutSorkinClassification",
       "kind": "theorem",
       "decl_name": "rideoutSorkinClassification",
@@ -17322,7 +17344,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 228,
+      "line": 265,
       "name": "theorem spinfoamBoundary",
       "kind": "theorem",
       "decl_name": "spinfoamBoundary",
@@ -17361,7 +17383,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 258,
+      "line": 295,
       "name": "theorem barrettCraneAmplitude",
       "kind": "theorem",
       "decl_name": "barrettCraneAmplitude",
@@ -17400,7 +17422,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 285,
+      "line": 322,
       "name": "theorem EPRLAmplitude",
       "kind": "theorem",
       "decl_name": "EPRLAmplitude",
@@ -17439,7 +17461,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 316,
+      "line": 353,
       "name": "theorem spinfoamReggeLimit",
       "kind": "theorem",
       "decl_name": "spinfoamReggeLimit",
@@ -17478,7 +17500,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 346,
+      "line": 383,
       "name": "theorem spinfoamPartitionFunction_exists",
       "kind": "theorem",
       "decl_name": "spinfoamPartitionFunction_exists",
@@ -17517,7 +17539,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 367,
+      "line": 404,
       "name": "theorem spinfoam_cosmological_constant",
       "kind": "theorem",
       "decl_name": "spinfoam_cosmological_constant",
@@ -17556,7 +17578,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
-      "line": 391,
+      "line": 428,
       "name": "theorem spinfoamComposition",
       "kind": "theorem",
       "decl_name": "spinfoamComposition",
@@ -17595,7 +17617,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 205,
+      "line": 242,
       "name": "theorem sprinklingExpectedCount",
       "kind": "theorem",
       "decl_name": "sprinklingExpectedCount",
@@ -17634,7 +17656,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 261,
+      "line": 298,
       "name": "theorem myrheimMeyerDimension",
       "kind": "theorem",
       "decl_name": "myrheimMeyerDimension",
@@ -17673,7 +17695,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
-      "line": 279,
+      "line": 316,
       "name": "theorem myrheimMeyer_2d",
       "kind": "theorem",
       "decl_name": "myrheimMeyer_2d",
@@ -17742,7 +17764,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 98] [success] definition filled. `edgeFinset.prod` of `Sym2.lift`'d bondDim. Key: `Classical.decRel` for DecidableRel instance needed by edgeFinset.",
-      "line": 134,
+      "line": 135,
       "missing_typeclasses": [],
       "name": "def TensorNetwork.totalBondDim",
       "reference": "",
@@ -17758,7 +17780,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 240,
+      "line": 288,
       "name": "theorem mera_entanglement_area_law",
       "kind": "theorem",
       "decl_name": "mera_entanglement_area_law",
@@ -17797,7 +17819,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 286,
+      "line": 334,
       "name": "theorem bond_dimension_is_bekenstein",
       "kind": "theorem",
       "decl_name": "bond_dimension_is_bekenstein",
@@ -18030,7 +18052,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] (from journal)",
-      "line": 217,
+      "line": 218,
       "missing_typeclasses": [],
       "name": "def pureStateDensity",
       "reference": "Nielsen & Chuang (2000), \u00a72.4",
@@ -18077,7 +18099,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] (from journal)",
-      "line": 248,
+      "line": 249,
       "missing_typeclasses": [],
       "name": "theorem pureStateDensity_isPure",
       "reference": "Nielsen & Chuang (2000), \u00a72.4.1",
@@ -18125,7 +18147,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] def implemented",
-      "line": 283,
+      "line": 284,
       "missing_typeclasses": [],
       "name": "def vonNeumannEntropy",
       "reference": "Nielsen & Chuang (2000), \u00a711.3",
@@ -18172,7 +18194,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] (from journal)",
-      "line": 292,
+      "line": 293,
       "missing_typeclasses": [],
       "name": "theorem vonNeumannEntropy_nonneg",
       "reference": "Nielsen & Chuang (2000), Theorem 11.1",
@@ -18219,7 +18241,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 83] [success] #1 target",
-      "line": 315,
+      "line": 316,
       "missing_typeclasses": [],
       "name": "theorem vonNeumannEntropy_zero_iff_pure",
       "reference": "Nielsen & Chuang (2000), Theorem 11.1",
@@ -18268,7 +18290,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 103] [success] off-diagonal identity + product ONB",
-      "line": 572,
+      "line": 573,
       "missing_typeclasses": [],
       "name": "def DensityOperator.traceRight",
       "reference": "Nielsen & Chuang (2000), \u00a72.4.3",
@@ -18317,7 +18339,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 103] [success] analogous with tmul_sum",
-      "line": 752,
+      "line": 753,
       "missing_typeclasses": [],
       "name": "def DensityOperator.traceLeft",
       "reference": "Nielsen & Chuang (2000), \u00a72.4.3",
@@ -18333,7 +18355,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 1121,
+      "line": 1205,
       "name": "theorem strongSubadditivity",
       "kind": "theorem",
       "decl_name": "strongSubadditivity",
@@ -18400,7 +18422,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] (from journal)",
-      "line": 264,
+      "line": 300,
       "missing_typeclasses": [],
       "name": "theorem einselection",
       "reference": "Zurek (2003), \u00a7III.A, Eq. (3.5)",
@@ -18446,7 +18468,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] (from journal)",
-      "line": 310,
+      "line": 346,
       "missing_typeclasses": [],
       "name": "theorem no_broadcast_superposition",
       "reference": "Wootters & Zurek (1982); Zurek (2009), \u00a72",
@@ -18493,7 +18515,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 88] [success] FILE SORRY-FREE",
-      "line": 576,
+      "line": 612,
       "missing_typeclasses": [],
       "name": "def predictabilitySieveEntropy",
       "reference": "Zurek (2003), \u00a7II.C, Eq. (2.26)",
@@ -18539,7 +18561,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 88] [success] FILE SORRY-FREE",
-      "line": 679,
+      "line": 715,
       "missing_typeclasses": [],
       "name": "theorem pointer_states_minimize_entropy",
       "reference": "Zurek (2003), \u00a7II.C",
@@ -22920,7 +22942,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 236,
+      "line": 237,
       "missing_typeclasses": [],
       "name": "def ymLieAlgebra",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -22961,7 +22983,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T18:33:37.716810",
       "last_attempt_notes": "",
-      "line": 308,
+      "line": 309,
       "missing_typeclasses": [],
       "name": "def yangMillsAction",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -23013,7 +23035,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 102] [success] 2 definition sorrys ELIMINATED. Now has actual formula A'_\u03bc = Ad(g)A_\u03bc + \u03c9_\u03bc.",
-      "line": 364,
+      "line": 419,
       "missing_typeclasses": [],
       "name": "def gaugeTransform",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -23054,7 +23076,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-08T22:00:40.894230",
       "last_attempt_notes": "",
-      "line": 383,
+      "line": 438,
       "missing_typeclasses": [],
       "name": "theorem fieldStrength_gauge_covariant",
       "reference": "Bleecker, Ch. 3 Thm 3.3.1; Nakahara, Eq. (11.21)",
@@ -23106,7 +23128,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 102] [success] via pointwise integrand equality + Ad-invariance.",
-      "line": 492,
+      "line": 547,
       "missing_typeclasses": [],
       "name": "theorem yangMillsAction_gauge_invariant",
       "reference": "[Bleecker, Ch. 3 Thm 3.3.1](https://store.doverpublications.com/products/9780486445464)",
@@ -23147,7 +23169,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T20:31:14.746491",
       "last_attempt_notes": "",
-      "line": 660,
+      "line": 715,
       "missing_typeclasses": [],
       "name": "theorem bianchi_identity",
       "reference": "[Bleecker, Ch. 3 \u00a73.3](https://store.doverpublications.com/products/9780486445464)",
@@ -25991,7 +26013,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 98] [success] 2 sorrys eliminated. `causallyConvex` and `preservesOrientation` fields: conjunction of both factors' properties.",
-      "line": 209,
+      "line": 222,
       "missing_typeclasses": [],
       "name": "def LocMorphism.comp",
       "reference": "",
@@ -26007,7 +26029,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 270,
+      "line": 349,
       "name": "def SpacelikeSeparated",
       "kind": "def",
       "decl_name": "SpacelikeSeparated",
@@ -26043,7 +26065,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 304,
+      "line": 383,
       "name": "def IsCauchyMorphism",
       "kind": "def",
       "decl_name": "IsCauchyMorphism",
@@ -26099,7 +26121,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.557118",
       "last_attempt_notes": "session 105: True\u2192real composition law A(f\u2218g)=A(f)\u2218A(g), proved via push_comp",
-      "line": 426,
+      "line": 505,
       "missing_typeclasses": [],
       "name": "theorem haagKastler_is_lcqft_on_minkowski",
       "reference": "Brunetti-Fredenhagen-Verch, \u00a75.1",
@@ -26115,7 +26137,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 508,
+      "line": 587,
       "name": "theorem haagKastler_is_lcqft_on_minkowski_unconditional",
       "kind": "theorem",
       "decl_name": "haagKastler_is_lcqft_on_minkowski_unconditional",
@@ -26410,7 +26432,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.662208",
       "last_attempt_notes": "session 105: push_id axiom, 2 lines",
-      "line": 564,
+      "line": 643,
       "missing_typeclasses": [],
       "name": "theorem relative_cauchy_evolution",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a76",
@@ -26426,7 +26448,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 588,
+      "line": 667,
       "name": "theorem relative_cauchy_evolution_unconditional",
       "kind": "theorem",
       "decl_name": "relative_cauchy_evolution_unconditional",
@@ -26491,7 +26513,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.611144",
       "last_attempt_notes": "session 105: functoriality, 2 lines",
-      "line": 617,
+      "line": 696,
       "missing_typeclasses": [],
       "name": "theorem minkowski_recovers_poincare",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a73",
@@ -26507,7 +26529,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 642,
+      "line": 721,
       "name": "theorem minkowski_recovers_poincare_unconditional",
       "kind": "theorem",
       "decl_name": "minkowski_recovers_poincare_unconditional",
@@ -28199,7 +28221,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 148] [success] encoding fix \u2014 replaced sorry Prop",
-      "line": 948,
+      "line": 949,
       "missing_typeclasses": [],
       "name": "def schwingerDysonCondition",
       "reference": "",
@@ -28253,7 +28275,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T00:00:00",
       "last_attempt_notes": "[session 27] [success] definition-sorry \u2192 real Prop",
-      "line": 1041,
+      "line": 1042,
       "missing_typeclasses": [],
       "name": "def WightmanTheory.hasClassicalLimit",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -28484,7 +28506,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 53] [success] asymptotic freedom + Schwinger convergence",
-      "line": 225,
+      "line": 268,
       "missing_typeclasses": [],
       "name": "def ContinuumLimitExists",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -28531,7 +28553,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 53] [success] gap function convergent as a \u2192 0\u207a",
-      "line": 244,
+      "line": 287,
       "missing_typeclasses": [],
       "name": "def ContinuumMassGap",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -28547,7 +28569,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 328,
+      "line": 371,
       "name": "theorem yang_mills_continuum_limit_unconditional",
       "kind": "theorem",
       "decl_name": "yang_mills_continuum_limit_unconditional",
@@ -28658,7 +28680,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 28] [success] product of 4 link variables U_{x,\u03bc} \u00b7 U_{x+\u03bc\u0302,\u03bd} \u00b7 U_{x+\u03bd\u0302,\u03bc}\u207b\u00b9 \u00b7 U_{x,\u03bd}\u207b\u00b9 with lattice shift helper",
-      "line": 303,
+      "line": 367,
       "missing_typeclasses": [],
       "name": "def plaquetteVariable",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -28698,7 +28720,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T14:29:10.531485",
       "last_attempt_notes": "",
-      "line": 322,
+      "line": 386,
       "missing_typeclasses": [],
       "name": "def wilsonAction",
       "reference": "[Wilson (1974), Eq. (2)](https://scholar.google.com/scholar?q=Wilson%20%281974%29%2C%20Eq.%20%282%29)",
@@ -28748,7 +28770,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 49] [success] **PROVED!** ~20 lines, telescoping cancellation via `group` tactic. The plaquette variable transforms as g\u00b7U_p\u00b7g\u207b\u00b9 under gauge transformations.",
-      "line": 355,
+      "line": 419,
       "missing_typeclasses": [],
       "name": "theorem plaquetteVariable_gauge_transform",
       "reference": "Wilson (1974), standard lattice gauge theory textbooks",
@@ -28798,7 +28820,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 48] [success] via trace conjugation invariance",
-      "line": 390,
+      "line": 454,
       "missing_typeclasses": [],
       "name": "theorem wilsonAction_gauge_invariant",
       "reference": "[Creutz, Quarks Gluons and Lattices, Ch. 6](https://doi.org/10.1017/CBO9780511564048)",
@@ -28848,7 +28870,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 28] [success] `tr (loop.foldl (\u00b7 * config \u00b7) 1)`",
-      "line": 415,
+      "line": 479,
       "missing_typeclasses": [],
       "name": "def wilsonLoop",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -28899,7 +28921,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 48] [success] defined as -log(\u03bb\u2081/\u03bb\u2080)/a from transfer matrix eigenvalues",
-      "line": 436,
+      "line": 500,
       "missing_typeclasses": [],
       "name": "def LatticeMassGap",
       "reference": "[Kogut, Rev. Mod. Phys. 51, 659 (1979)](https://scholar.google.com/scholar?q=Kogut%2C%20Rev.%20Mod.%20Phys.%2051%2C%20659%20%281979%29)",
@@ -28953,7 +28975,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] limit of Creutz ratio along diagonal. Eliminated def-sorry contagion, unblocks 8 downstream theorems. Removed `@[nolint sorryInDef]`.",
-      "line": 637,
+      "line": 701,
       "missing_typeclasses": [],
       "name": "def stringTension",
       "reference": "Creutz, Quarks, Gluons and Lattices (1983), Ch. 5",
@@ -30098,7 +30120,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 53] [success] type-level sorry eliminated",
-      "line": 135,
+      "line": 136,
       "missing_typeclasses": [],
       "name": "def SpatialLatticeHilbert",
       "reference": "[Kogut, Rev. Mod. Phys. 51, Section IV.A](https://scholar.google.com/scholar?q=Kogut%2C%20Rev.%20Mod.%20Phys.%2051%2C%20Section%20IV.A)",
@@ -30134,7 +30156,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.342081",
       "last_attempt_notes": "",
-      "line": 173,
+      "line": 174,
       "missing_typeclasses": [],
       "name": "def transferMatrix",
       "reference": "[Creutz, Ch. 8](https://doi.org/10.1017/CBO9780511564048)",
@@ -30150,7 +30172,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 353,
+      "line": 354,
       "name": "theorem transferMatrix_positive",
       "kind": "theorem",
       "decl_name": "transferMatrix_positive",
@@ -30188,7 +30210,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 748,
+      "line": 749,
       "name": "theorem transferMatrix_positive_unconditional",
       "kind": "theorem",
       "decl_name": "transferMatrix_positive_unconditional",
@@ -30248,7 +30270,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.342090",
       "last_attempt_notes": "",
-      "line": 866,
+      "line": 867,
       "missing_typeclasses": [],
       "name": "def partitionFunction",
       "reference": "[Creutz, Quarks, Gluons and Lattices; Rothe, Lattice Gauge Theories](https://doi.org/10.1017/CBO9780511564048)",
@@ -32213,7 +32235,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1194,
+      "line": 1195,
       "name": "def freeScalarField",
       "kind": "def",
       "decl_name": "freeScalarField",
@@ -32279,7 +32301,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 108] [success] 96 lines. Bump function at (m,0,0,0) via `exists_contDiff_tsupport_subset` + Fourier CLE on Schwartz space. New infrastructure: `massShellMeasure_isOpenPosMeasure`, `exists_schwartz_ne_zero_at`. Unblocks free field nontriviality.",
-      "line": 1270,
+      "line": 1271,
       "missing_typeclasses": [],
       "name": "theorem massShellRestriction_nonzero",
       "reference": "Reed & Simon Vol. II, \u00a7X.7; Folland QFT \u00a74.3",
@@ -32315,7 +32337,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T15:04:06.138172",
       "last_attempt_notes": "Recalibrated: trivial \u2192 very-hard. Must verify all 7 Wightman axioms",
-      "line": 1378,
+      "line": 1379,
       "missing_typeclasses": [],
       "name": "theorem freeScalarField_isWightman",
       "reference": "Reed & Simon Vol. II, \u00a7X.7; Glimm & Jaffe Ch. 3",
@@ -32331,7 +32353,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1446,
+      "line": 1447,
       "name": "theorem freeScalarField_massGap",
       "kind": "theorem",
       "decl_name": "freeScalarField_massGap",
@@ -32399,7 +32421,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 109] [success] 124 lines. W\u2082(f,g) = \u27e8f\u0303,g\u0303\u27e9_{L\u00b2(d\u03a9_m)}. **CONVENTION FIX**: segalFieldFn had star bug (a(f\u0303)+a\u2020(\u22c6f\u0303) \u2192 a(f\u0303)+a\u2020(f\u0303)). Reed & Simon Vol II X.7 confirms.",
-      "line": 1501,
+      "line": 1502,
       "missing_typeclasses": [],
       "name": "theorem freeScalarField_twoPoint",
       "reference": "[Folland, QFT, \u00a74.3](https://bookstore.ams.org/surv-149)",
@@ -34292,7 +34314,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 200,
+      "line": 231,
       "name": "theorem wdw_vs_stone",
       "kind": "theorem",
       "decl_name": "wdw_vs_stone",
@@ -34330,7 +34352,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 220,
+      "line": 251,
       "name": "theorem page_wootters_mechanism",
       "kind": "theorem",
       "decl_name": "page_wootters_mechanism",
@@ -34368,7 +34390,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 243,
+      "line": 274,
       "name": "theorem hartle_hawking_no_boundary",
       "kind": "theorem",
       "decl_name": "hartle_hawking_no_boundary",
@@ -34435,7 +34457,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 108] [success] 8 lines. Algebraic: V(a) = a\u00b2 - (\u039b/3)a\u2074 vanishes at a = \u221a(3/\u039b). Used `Real.sq_sqrt` + `field_simp` + `ring`.",
-      "line": 264,
+      "line": 295,
       "missing_typeclasses": [],
       "name": "theorem deSitter_turning_point",
       "reference": "",
@@ -35060,7 +35082,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 181,
+      "line": 210,
       "name": "theorem bousso_covariant_entropy_bound",
       "kind": "theorem",
       "decl_name": "bousso_covariant_entropy_bound",
@@ -35100,7 +35122,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 212,
+      "line": 241,
       "name": "theorem casini_bekenstein_from_relative_entropy",
       "kind": "theorem",
       "decl_name": "casini_bekenstein_from_relative_entropy",
@@ -35140,7 +35162,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 239,
+      "line": 268,
       "name": "theorem holographic_principle",
       "kind": "theorem",
       "decl_name": "holographic_principle",
@@ -35180,7 +35202,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 258,
+      "line": 287,
       "name": "theorem entanglement_is_geometry",
       "kind": "theorem",
       "decl_name": "entanglement_is_geometry",
@@ -35220,7 +35242,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 312,
+      "line": 341,
       "name": "theorem bousso_covariant_entropy_bound_unconditional",
       "kind": "theorem",
       "decl_name": "bousso_covariant_entropy_bound_unconditional",
@@ -35259,7 +35281,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 344,
+      "line": 373,
       "name": "theorem casini_bekenstein_from_relative_entropy_unconditional",
       "kind": "theorem",
       "decl_name": "casini_bekenstein_from_relative_entropy_unconditional",
@@ -35298,7 +35320,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 369,
+      "line": 398,
       "name": "theorem holographic_principle_unconditional",
       "kind": "theorem",
       "decl_name": "holographic_principle_unconditional",
@@ -35337,7 +35359,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 395,
+      "line": 424,
       "name": "theorem entanglement_is_geometry_unconditional",
       "kind": "theorem",
       "decl_name": "entanglement_is_geometry_unconditional",
@@ -37342,7 +37364,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] definition filled",
-      "line": 930,
+      "line": 946,
       "missing_typeclasses": [],
       "name": "def spectralGapMatrix",
       "reference": "Reed & Simon Vol. IV, perturbation theory for eigenvalues",
@@ -37358,7 +37380,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 978,
+      "line": 994,
       "name": "theorem spectralGapMatrix_continuous",
       "kind": "theorem",
       "decl_name": "spectralGapMatrix_continuous",
@@ -37403,43 +37425,6 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1087,
-      "name": "theorem neural_extends_bf_gap_detection",
-      "kind": "theorem",
-      "decl_name": "neural_extends_bf_gap_detection",
-      "status": "done",
-      "difficulty": "hard",
-      "sorry_count": 0,
-      "description": "",
-      "strategy": "--   1. The spectral gap function is continuous (spectralGapMatrix_continuous)",
-      "reference": "George et al. (2026), Appendix E",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "bf_it_from_bit",
-        "digital_physics",
-        "spectral_measure"
-      ],
-      "blocks": [
-        "neural_approx"
-      ],
-      "attempts": 1,
-      "last_attempt": "2026-04-15T09:47:59.685959",
-      "last_attempt_notes": "[fail] Depends on both spectralGapMatrix_continuous (Mathlib-blocked) and universal_approximation_scalar (hard).: Blocked by upstream sorrys: spectralGapMatrix_continuous + universal_approximation_scalar",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "specified",
-      "provenance": "present"
-    },
-    {
-      "file": "PhysProof/Targets/NeuralVerification.lean",
       "line": 1096,
       "name": "theorem neural_extends_bf_gap_detection_unconditional",
       "kind": "theorem",
@@ -37476,6 +37461,43 @@
       "statement_typechecks": true,
       "proof_kind": "stale",
       "provenance": "vanished"
+    },
+    {
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 1103,
+      "name": "theorem neural_extends_bf_gap_detection",
+      "kind": "theorem",
+      "decl_name": "neural_extends_bf_gap_detection",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "--   1. The spectral gap function is continuous (spectralGapMatrix_continuous)",
+      "reference": "George et al. (2026), Appendix E",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_it_from_bit",
+        "digital_physics",
+        "spectral_measure"
+      ],
+      "blocks": [
+        "neural_approx"
+      ],
+      "attempts": 1,
+      "last_attempt": "2026-04-15T09:47:59.685959",
+      "last_attempt_notes": "[fail] Depends on both spectralGapMatrix_continuous (Mathlib-blocked) and universal_approximation_scalar (hard).: Blocked by upstream sorrys: spectralGapMatrix_continuous + universal_approximation_scalar",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "specified",
+      "provenance": "present"
     },
     {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
@@ -38107,7 +38129,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 293,
+      "line": 307,
       "name": "theorem berryKeatingConjecture",
       "kind": "theorem",
       "decl_name": "berryKeatingConjecture",
@@ -38142,7 +38164,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 471,
+      "line": 485,
       "name": "theorem berryKeatingOperatorExistenceProperty",
       "kind": "theorem",
       "decl_name": "berryKeatingOperatorExistenceProperty",
@@ -38180,7 +38202,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 524,
+      "line": 538,
       "name": "theorem berryKeatingConjecture_unconditional",
       "kind": "theorem",
       "decl_name": "berryKeatingConjecture_unconditional",
@@ -38217,7 +38239,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 861,
+      "line": 877,
       "name": "theorem spectralBridge",
       "kind": "theorem",
       "decl_name": "spectralBridge",
@@ -38252,7 +38274,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 922,
+      "line": 938,
       "name": "theorem montgomeryPairCorrelation",
       "kind": "theorem",
       "decl_name": "montgomeryPairCorrelation",
@@ -38290,7 +38312,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 950,
+      "line": 966,
       "name": "theorem connesTraceFormula",
       "kind": "theorem",
       "decl_name": "connesTraceFormula",
@@ -40792,7 +40814,7 @@
         "borel_pvm"
       ],
       "desc": "The bounded-symbol integration layer at Borel grade \u2014 the missing pipe the s776 uniqueness recon identified (the first pre-registered bank risk to survive contact in three stages). Target shape R1-R5 per the program bank \u00a712: port the norm_stepApprox_le family, build the Cauchy limit CLM integralBoundedB for bounded uniformly continuous symbols (the resolvent symbol (t-z)^{-1} is the consumer), matrix elements = offDiagIntegralB, then the resolvent left-inverse over RepresentsBW. Opened s777 with the projection-algebra twins; the Pythagoras/Bessel ports are the s778 brick.",
-      "relevance": "spectral_uniqueBW (route (ii)) consumes this layer at every step; the legacy all-sets integralBounded rides the weighted_stepFun_L2_convergence debt axiom precisely because this Cauchy leg was never completed \u2014 building it at Borel grade for the continuous-bounded class retires the REASON the debt existed, on the grade where the spectral theorem is true.",
+      "relevance": "spectral_uniqueBW (route (ii)) consumes this layer at every step; the legacy all-sets integralBounded rides the weighted_stepFun_L2_convergence axiom (once ledgered as Mathlib debt; kernel-refuted s800/s801 per .refuted-axioms.json, so its carriers are warrant-empty) precisely because this Cauchy leg was never completed \u2014 building it at Borel grade for the continuous-bounded class retires the REASON that axiom was introduced, on the grade where the spectral theorem is true.",
       "ref": "META/spectral-general-case-program-2026-07-23.md \u00a712, BorelPVM.lean",
       "integrity": "100",
       "findings": "0",
@@ -41412,7 +41434,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean",
-      "body": "# The clamp-based unbounded functional calculus\n\nAn additive parallel to the measurable `integralUnbounded` chain: `\u222b t dE` built from the\ncontinuous clamp symbols `clampId N = max(-N, min(N, t))`, whose bounded integrals are\nHeine-Cantor convergent \u2014 no measurable-symbol axiom, no indicator \u03c3-additivity axiom.\nHeadline results: the surviving Pythagoras inequality, the axiom-free Cauchy leg, density\nof the clamp domain via window projections, and the `RepresentsC` spectral-representation\npredicate. Sorry-free; declares no axiom; every public declaration certified free of both PVM\nMathlib-debt axioms in PVMIntegrationAxiomAudit.lean.",
+      "body": "# The clamp-based unbounded functional calculus\n\nAn additive parallel to the measurable `integralUnbounded` chain (deleted s905): `\u222b t dE` built from the\ncontinuous clamp symbols `clampId N = max(-N, min(N, t))`, whose bounded integrals are\nHeine-Cantor convergent \u2014 no measurable-symbol axiom, no indicator \u03c3-additivity axiom.\nHeadline results: the surviving Pythagoras inequality, the axiom-free Cauchy leg, density\nof the clamp domain via window projections, and the `RepresentsC` spectral-representation\npredicate. Sorry-free; declares no axiom; every public declaration certified free of both PVM\naxioms (kernel-refuted; .refuted-axioms.json) in PVMIntegrationAxiomAudit.lean.",
       "id": "clamped_integral",
       "label": "Clamp-based unbounded calculus (ClampedIntegral)",
       "phase": 1,
@@ -41420,7 +41442,7 @@
       "blocks": [],
       "blockedBy": [],
       "desc": "Builds an unbounded functional calculus for the identity symbol entirely on the axiom-free continuous route \u2014 clamp symbols clampId N (continuous saturation, not discontinuous truncation), clamped integrals, a monotone-inequality Cauchy leg (cauchySeq_clampIntegrals), a dense clamp domain via window projections, and the operator clampedIntegralUnbounded \u2014 plus the RepresentsC predicate. Since s771 (approved prop-2026-07-27-001) also the home of the repaired two-field SpectralMeasure and JointSpectralMeasure (represents : PVMRepresentsC ties pvm to the operator; per-component marginalPVM ties for the joint) plus HasMassGap, moved here from PVMIntegration because the tie needs clampedIntegralUnbounded in scope. s797 (2026-08-06 audit P0): SpectralMeasure/JointSpectralMeasure/HasMassGap are now the LEGACY all-sets grade \u2014 CH-unsatisfiable at continuous spectrum (s733 Banach-Kuratowski) \u2014 retained for the clamp-road witnesses; the flagship Clay predicate and WightmanTheory ride the Borel-grade successors SpectralMeasureB/JointSpectralMeasureB/HasMassGapB (BorelSpectralMeasure.lean).",
-      "relevance": "ST-A7 path-(b) Stage 2 (s731) + Stage 3 predicate (s732) of the general-case spectral program: because clampId N is globally continuous, every bounded approximant rides integralBoundedContinuous (Heine-Cantor), avoiding BOTH PVM Mathlib-debt axioms \u2014 weighted_stepFun_L2_convergence and the indicator \u03c3-additivity axiom, whose density leg is replaced by window projections E([-N,N))x with a level-uniform bound. Exact Pythagoras fails for clamps and survives as an inequality, which is all the Cauchy argument needs. Every public declaration is pinned axiom-free in PVMIntegrationAxiomAudit.lean (the one private arithmetic helper is inaccessible cross-module and rides its pinned consumers).",
+      "relevance": "ST-A7 path-(b) Stage 2 (s731) + Stage 3 predicate (s732) of the general-case spectral program: because clampId N is globally continuous, every bounded approximant rides integralBoundedContinuous (Heine-Cantor), avoiding BOTH PVM axioms, both kernel-refuted (.refuted-axioms.json) \u2014 weighted_stepFun_L2_convergence (live; migration road-001) and the indicator \u03c3-additivity axiom (deleted s905), whose density leg is replaced by window projections E([-N,N))x with a level-uniform bound. Exact Pythagoras fails for clamps and survives as an inequality, which is all the Cauchy argument needs. Every public declaration is pinned axiom-free in PVMIntegrationAxiomAudit.lean (the one private arithmetic helper is inaccessible cross-module and rides its pinned consumers).",
       "ref": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean, PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean, META/st-a7-path-b-program-2026-07-23.md",
       "integrity": "100",
       "findings": "0",
@@ -41632,7 +41654,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean",
-      "body": "# Diagonal functional calculus\n\nProves `\u222b f dE_diag = diag (f \u2218 lam)` for the constructed diagonal PVM (s718, extended s726):\nthe bounded functional calculus over the diagonal spectral measure evaluates in closed form,\ncompleting the diagonal spectral theorem's working half, plus gap-window and mass-presence\ncorollaries read directly off the measure. Sorry-free; declares no axiom. The main continuous\ntheorem is axiom-free end to end; the measurable-integral variants inherit the\n`weighted_stepFun_L2_convergence` Mathlib-debt axiom from their statement's subject only.\nAll results are over the diagonal (Hilbert-basis eigenvector) model, not the general case.",
+      "body": "# Diagonal functional calculus\n\nProves `\u222b f dE_diag = diag (f \u2218 lam)` for the constructed diagonal PVM (s718, extended s726):\nthe bounded functional calculus over the diagonal spectral measure evaluates in closed form,\ncompleting the diagonal spectral theorem's working half, plus gap-window and mass-presence\ncorollaries read directly off the measure. Sorry-free; declares no axiom. The main continuous\ntheorem is axiom-free end to end. The measurable-integral variant, which carried the kernel-refuted\n`weighted_stepFun_L2_convergence` axiom through its statement's subject, was deleted s888.\nAll results are over the diagonal (Hilbert-basis eigenvector) model, not the general case.",
       "id": "diagonal_functional_calculus",
       "label": "Diagonal functional calculus (DiagonalFunctionalCalculus)",
       "phase": 1,
@@ -41640,7 +41662,7 @@
       "blocks": [],
       "blockedBy": [],
       "desc": "Proves the functional-calculus tie for the diagonal PVM \u2014 integrating f against diagPVM b lam IS the diagonal operator with symbol f \u2218 lam (integralBoundedContinuous_diagPVM), via a scalar dyadic step function and an \u03b5/Finset vanishing lemma on \u2113\u00b2. Adds the mass-gap-shaped corollaries diagProj_gap_window_zero and diagProj_mass_present.",
-      "relevance": "The working half of the spectral theorem in the diagonal model \u2014 f(H) acts on eigenstates by f(eigenvalue), extended to the full bounded calculus. The main theorem rides the axiom-free Heine-Cantor continuous chain; the surviving measurable variant (_of_pointwise) state the honest maximal reach of the dyadic-sampling calculus \u2014 the general measurable tie is FALSE for it, with an explicit counterexample in the header. The s726 integer-sampling lemma tendsto_stepScalar_intCast is the escape hatch that later lets truncation symbols ride the tie in DiagonalRepresents.",
+      "relevance": "The working half of the spectral theorem in the diagonal model \u2014 f(H) acts on eigenstates by f(eigenvalue), extended to the full bounded calculus. The main theorem rides the axiom-free Heine-Cantor continuous chain; the measurable variant (_of_pointwise, deleted s888) stated the honest maximal reach of the dyadic-sampling calculus \u2014 the general measurable tie is FALSE for it, with an explicit counterexample in the header. The s726 integer-sampling lemma tendsto_stepScalar_intCast was the escape hatch that let truncation symbols ride the tie in DiagonalRepresents (those lemmas were deleted s888).",
       "ref": "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
       "integrity": "100",
       "findings": "0",
@@ -42329,7 +42351,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "body": "# PVM Integration Infrastructure\n\nThis file defines integration with respect to projection-valued measures (PVMs).\nGiven a PVM E on a Hilbert space H:\n- `integralBounded E f` computes integral f dE for bounded f : R -> C\n- `integralUnbounded E f` extends to general f via domain truncation\n- `SpectralMeasure`, `HasMassGap`, and multi-dimensional PVM structures\n\nThe bounded integral is constructed as the norm limit of step approximations\n(dyadic Riemann sums weighted by PVM projections). The unbounded integral\nuses truncation to compacts and Cauchy sequence arguments.",
+      "body": "# PVM Integration Infrastructure\n\nThis file defines integration with respect to projection-valued measures (PVMs).\nGiven a PVM E on a Hilbert space H:\n- `integralBounded E f` computes integral f dE for bounded f : R -> C\n- `integralUnbounded E f` \u2014 DELETED s905 (road-001 step D); the unbounded\n  calculus is `pvmUnbOperator` (SpectralMeasure.lean, pure kernel)\n- `SpectralMeasure`, `HasMassGap`, and multi-dimensional PVM structures\n\nThe bounded integral is constructed as the norm limit of step approximations\n(dyadic Riemann sums weighted by PVM projections). The unbounded integral\nuses truncation to compacts and Cauchy sequence arguments.",
       "id": "pvm_integration",
       "label": "PVM Integration",
       "phase": 1,
@@ -42376,7 +42398,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 2,
+      "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
     },
@@ -42672,7 +42694,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "body": "# The Spectral Theorem for Unbounded Self-Adjoint Operators\n\n## Research by Gemini\n\n**What it is:** In finite-dimensional linear algebra, symmetric matrices can be diagonalized. The Spectral Theorem extends this to infinite-dimensional Hilbert spaces for *unbounded* self-adjoint operators (like position and momentum). It rigorously defines how to apply functions to these operators (e.g., fractional powers via `CFC.rpow` in your `PVMBridge.lean`).\n\n**Role in PhysProof:** This is the bedrock for defining the spectrum (energy levels) of the Hamiltonian in Quantum Mechanics and Field Theory. Without it, you cannot formally define what a \"mass gap\" is.\n\nThis file states the spectral theorem for unbounded self-adjoint operators\non a Hilbert space: every self-adjoint operator is unitarily equivalent\nto a multiplication operator, or equivalently, admits a unique\nprojection-valued measure giving its spectral decomposition T = \u222b \u03bb dE(\u03bb).\n\n## Main results\n\n* `spectral_theorem` \u2014 DELETED s797 (prop-2026-08-02-004); superseded by\n  the proved `spectral_theoremB` (SpectralUniqueness.lean, s781). See the\n  tombstone comment at the former site below.\n* `borelFunctionalCalculus` \u2014 the Borel functional calculus\n  f(T) = \u222b f(\u03bb) dE(\u03bb) for measurable functions f.\n* `functionalCalculus_comp` \u2014 the functional calculus preserves\n  multiplication: (fg)(T) = f(T)g(T) on appropriate domains.\n* `functionalCalculus_polynomial` \u2014 polynomial functional calculus\n  agrees with algebraic composition (placeholder).\n\n## Strategy\n\nThe proof strategy is via the **bounded transform**: given an unbounded\nself-adjoint operator T, the operator B = T(I + T^2)^{-1/2} is a bounded\nself-adjoint operator with \u2016B\u2016 \u2264 1. One applies Mathlib's existing\nspectral theory for bounded self-adjoint operators to B, then lifts\nthe spectral measure back to T via the inverse of the bounded transform.\n\n1. Define B = T(I + T^2)^{-1/2}, show B is bounded self-adjoint with \u2016B\u2016 \u2264 1\n2. Apply Mathlib's spectral theory for bounded self-adjoint operators to B\n3. The spectral measure of B is supported on [-1, 1]\n4. The map t \u21a6 t/sqrt(1-t^2) maps [-1,1]\\{\u00b11} -> \u211d bijectively\n5. Push forward E_B through this map to get E_T\n6. Verify T = \u222b \u03bb dE_T(\u03bb)\n7. Prove uniqueness via Stone-Weierstrass\n\n## Connection to Yang-Mills\n\nThe spectral theorem is the mathematical foundation for defining the mass gap.\nIt lets us decompose the Hamiltonian's spectrum and ask whether\n\u03c3(H) = {0} \u222a [\u0394, \u221e) for some \u0394 > 0. Without it, the Yang-Mills mass gap\nproblem statement is not even well-defined. The Borel functional calculus\nfurther enables defining e^{-iHt} (time evolution) and e^{-\u03b2H} (partition\nfunction), both essential for constructive QFT approaches.",
+      "body": "# The Spectral Theorem for Unbounded Self-Adjoint Operators\n\n## Research by Gemini\n\n**What it is:** In finite-dimensional linear algebra, symmetric matrices can be diagonalized. The Spectral Theorem extends this to infinite-dimensional Hilbert spaces for *unbounded* self-adjoint operators (like position and momentum). It rigorously defines how to apply functions to these operators (e.g., fractional powers via `CFC.rpow` in your `PVMBridge.lean`).\n\n**Role in PhysProof:** This is the bedrock for defining the spectrum (energy levels) of the Hamiltonian in Quantum Mechanics and Field Theory. Without it, you cannot formally define what a \"mass gap\" is.\n\nThis file states the spectral theorem for unbounded self-adjoint operators\non a Hilbert space: every self-adjoint operator is unitarily equivalent\nto a multiplication operator, or equivalently, admits a unique\nprojection-valued measure giving its spectral decomposition T = \u222b \u03bb dE(\u03bb).\n\n## Main results\n\n* `spectral_theorem` \u2014 DELETED s797 (prop-2026-08-02-004); superseded by\n  the proved `spectral_theoremB` (SpectralUniqueness.lean, s781). See the\n  tombstone comment at the former site below.\n* `pvmUnbFunctionalCalculus` \u2014 the Borel functional calculus\n  f(T) = \u222b f(\u03bb) dE(\u03bb) for measurable functions f, pure kernel (the\n  measurable-grade `borelFunctionalCalculus` was deleted s905, road-001 step A).\n* `functionalCalculus_comp` \u2014 the functional calculus preserves\n  multiplication: (fg)(T) = f(T)g(T) on appropriate domains.\n* `functionalCalculus_polynomial_borel` \u2014 polynomial functional calculus\n  agrees with algebraic composition, identity case (the measurable-grade\n  `functionalCalculus_polynomial` was deleted s905, road-001 step A).\n\n## Strategy\n\nThe proof strategy is via the **bounded transform**: given an unbounded\nself-adjoint operator T, the operator B = T(I + T^2)^{-1/2} is a bounded\nself-adjoint operator with \u2016B\u2016 \u2264 1. One applies Mathlib's existing\nspectral theory for bounded self-adjoint operators to B, then lifts\nthe spectral measure back to T via the inverse of the bounded transform.\n\n1. Define B = T(I + T^2)^{-1/2}, show B is bounded self-adjoint with \u2016B\u2016 \u2264 1\n2. Apply Mathlib's spectral theory for bounded self-adjoint operators to B\n3. The spectral measure of B is supported on [-1, 1]\n4. The map t \u21a6 t/sqrt(1-t^2) maps [-1,1]\\{\u00b11} -> \u211d bijectively\n5. Push forward E_B through this map to get E_T\n6. Verify T = \u222b \u03bb dE_T(\u03bb)\n7. Prove uniqueness via Stone-Weierstrass\n\n## Connection to Yang-Mills\n\nThe spectral theorem is the mathematical foundation for defining the mass gap.\nIt lets us decompose the Hamiltonian's spectrum and ask whether\n\u03c3(H) = {0} \u222a [\u0394, \u221e) for some \u0394 > 0. Without it, the Yang-Mills mass gap\nproblem statement is not even well-defined. The Borel functional calculus\nfurther enables defining e^{-iHt} (time evolution) and e^{-\u03b2H} (partition\nfunction), both essential for constructive QFT approaches.",
       "id": "spectral_thm",
       "label": "Spectral Theorem",
       "phase": 1,
@@ -42756,7 +42778,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -42845,7 +42867,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "body": "# Stone's Theorem: Self-Adjoint Operators and Unitary Groups\n\n## Research by Gemini\n\n**What it is:** It states that there is a strict 1-to-1 correspondence between strongly continuous one-parameter unitary groups $U(t)$ and self-adjoint operators $H$, specifically $U(t) = e^{-itH}$.\n\n**Role in PhysProof:** This formally bridges continuous time evolution in quantum systems with the Hamiltonian (energy) operator. It guarantees that if you have a valid time evolution, you have an observable energy.\n\nThis file states Stone's theorem, which establishes a bijective\ncorrespondence between self-adjoint operators on a Hilbert space and\nstrongly continuous one-parameter unitary groups.\n\n## Main definitions\n\n* `PhysProof.UnitaryOp` \u2014 a unitary operator preserving inner products.\n* `PhysProof.StronglyContUnitaryGroup` \u2014 a strongly continuous\n  one-parameter unitary group U(t) with U(0) = I, U(s+t) = U(s)U(t).\n* `PhysProof.StronglyContUnitaryGroup.generator` \u2014 the infinitesimal\n  generator A where Ax = lim_{t->0} (U(t)x - x)/(it).\n\n## Main results\n\n* `PhysProof.stones_theorem_forward` \u2014 every self-adjoint A generates\n  a unitary group U(t) = e^{itA}.\n* `PhysProof.stones_theorem_reverse` \u2014 every strongly continuous unitary\n  group has a self-adjoint generator.\n* `PhysProof.stones_theorem` \u2014 the full bijective correspondence.\n\n## Physics context\n\nStone's theorem is the mathematical foundation of quantum dynamics:\n- The Hamiltonian H (energy observable) is a self-adjoint operator\n- Time evolution is given by U(t) = e^{-iHt} (Schrodinger picture)\n- Stone's theorem guarantees this is a valid unitary evolution\n- Conversely, any unitary evolution comes from a Hamiltonian\n\nThe theorem also underlies:\n- Symmetries in QM (e.g., translations <-> momentum, rotations <-> angular momentum)\n- Noether's theorem in the quantum setting\n- The relationship between observables and symmetry generators\n\n-- gemini-suggest: use the uniqueness part of the `spectral_theorem` to prove that the generator of a unitary group is uniquely determined, which is essential for the bijective correspondence in Stone's theorem.\n-- STATUS: ACCEPTED \u2014 correct strategy pointer.\n\n## Connection to Yang-Mills\n\nStone's theorem connects the Yang-Mills Hamiltonian (a self-adjoint operator\nwhose spectrum encodes the mass gap) to unitary time evolution of the quantum\nfield theory. The mass gap \u0394 > 0 directly controls the decay rate of\ncorrelations: \u2016U(t)\u03c8 - \u03c8_vac\u27e8\u03c8_vac, \u03c8\u27e9\u2016 decays like e^{-\u0394|t|}, which is\nthe physical manifestation of massive particles.",
+      "body": "# Stone's Theorem: Self-Adjoint Operators and Unitary Groups\n\n## Research by Gemini\n\n**What it is:** It states that there is a strict 1-to-1 correspondence between strongly continuous one-parameter unitary groups $U(t)$ and self-adjoint operators $H$, specifically $U(t) = e^{-itH}$.\n\n**Role in PhysProof:** This formally bridges continuous time evolution in quantum systems with the Hamiltonian (energy) operator. It guarantees that if you have a valid time evolution, you have an observable energy.\n\nThis file states Stone's theorem, which establishes a bijective\ncorrespondence between self-adjoint operators on a Hilbert space and\nstrongly continuous one-parameter unitary groups.\n\n## Main definitions\n\n* `PhysProof.UnitaryOp` \u2014 a unitary operator preserving inner products.\n* `PhysProof.StronglyContUnitaryGroup` \u2014 a strongly continuous\n  one-parameter unitary group U(t) with U(0) = I, U(s+t) = U(s)U(t).\n* `PhysProof.StronglyContUnitaryGroup.generator` \u2014 the infinitesimal\n  generator A where Ax = lim_{t->0} (U(t)x - x)/(it).\n\n## Main results\n\n* `PhysProof.stones_theorem_forward_borel` \u2014 every self-adjoint A generates\n  a unitary group U(t) = e^{itA} (the measurable-grade `stones_theorem_forward`\n  was deleted s905, road-001 step A).\n* `PhysProof.stones_theorem_reverse` \u2014 every strongly continuous unitary\n  group has a self-adjoint generator.\n* `PhysProof.stones_theorem` \u2014 the full bijective correspondence.\n\n## Physics context\n\nStone's theorem is the mathematical foundation of quantum dynamics:\n- The Hamiltonian H (energy observable) is a self-adjoint operator\n- Time evolution is given by U(t) = e^{-iHt} (Schrodinger picture)\n- Stone's theorem guarantees this is a valid unitary evolution\n- Conversely, any unitary evolution comes from a Hamiltonian\n\nThe theorem also underlies:\n- Symmetries in QM (e.g., translations <-> momentum, rotations <-> angular momentum)\n- Noether's theorem in the quantum setting\n- The relationship between observables and symmetry generators\n\n-- gemini-suggest: use the uniqueness part of the `spectral_theorem` to prove that the generator of a unitary group is uniquely determined, which is essential for the bijective correspondence in Stone's theorem.\n-- STATUS: ACCEPTED \u2014 correct strategy pointer.\n\n## Connection to Yang-Mills\n\nStone's theorem connects the Yang-Mills Hamiltonian (a self-adjoint operator\nwhose spectrum encodes the mass gap) to unitary time evolution of the quantum\nfield theory. The mass gap \u0394 > 0 directly controls the decay rate of\ncorrelations: \u2016U(t)\u03c8 - \u03c8_vac\u27e8\u03c8_vac, \u03c8\u27e9\u2016 decays like e^{-\u0394|t|}, which is\nthe physical manifestation of massive particles.",
       "id": "stones_thm",
       "label": "Stone's Theorem",
       "phase": 1,
@@ -44750,8 +44772,8 @@
         }
       ],
       "axiom_count": 1,
-      "status": "ready",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",

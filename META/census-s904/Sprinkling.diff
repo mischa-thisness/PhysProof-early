@@ -1,0 +1,55 @@
+diff --git a/PhysProof/Foundations/Pregeometry/Sprinkling.lean b/PhysProof/Foundations/Pregeometry/Sprinkling.lean
+index b43ddd686..77ebc364a 100644
+--- a/PhysProof/Foundations/Pregeometry/Sprinkling.lean
++++ b/PhysProof/Foundations/Pregeometry/Sprinkling.lean
+@@ -63,6 +63,7 @@ import PhysProof.Foundations.Pregeometry.CausalSet
+ import PhysProof.Foundations.Pregeometry.FaithfulEmbedding
+ import Mathlib.Data.Finset.Basic
+ import Mathlib.Util.AssertNoSorry
++import PhysProof.Util.AssertPureKernel
+ 
+ /-!
+ # Sprinkling: Poisson Process on Lorentzian Manifolds
+@@ -129,6 +130,42 @@ structure Sprinkling (M : LorentzianManifold) (density : ℝ) where
+ 
+ attribute [instance] Sprinkling.fintype Sprinkling.deceq
+ 
++universe u
++
++/-- **Inhabitation guard (session 905).** The one-point sprinkling: a single
++sprinkled event placed at a chosen point `x` of the manifold, at any positive
++density. It inhabits `Sprinkling M density` for every Lorentzian manifold `M`
++that has a point and every `density > 0`, so the six theorems in this file that
++quantify over `Sprinkling` are not vacuous — and the injectivity, reflexivity,
++transitivity and antisymmetry they prove are exercised on a real (if tiny)
++point set rather than on `PEmpty`.
++
++HONESTLY degenerate: one point carries no Poisson statistics. It has no
++expected count `density * volume`, no causal-fraction data, nothing the
++Myrheim–Meyer estimator could read, and its injectivity is the subsingleton
++case. It carries exactly the deterministic skeleton the structure actually
++records (a finite, decidable point type with an injective embedding and a
++positive density) and nothing the two opaque-Prop placeholders below promise.
++The structure is EMPTY for `density ≤ 0` (field `density_pos`); the `hρ`
++hypothesis is what makes the nonemptiness statement true rather than false.
++
++No anonymous `⟨…⟩` / `.mk` witness of `Sprinkling` exists anywhere in the tree
++(checked s905), so this is a fresh construction, not a lift. Named `def` rather
++than `example` so the witness census sees a producer. -/
++def trivialSprinkling (M : LorentzianManifold) (x : M.carrier)
++    {density : ℝ} (hρ : 0 < density) : Sprinkling.{u} M density where
++  Points := PUnit.{u + 1}
++  embed := fun _ => x
++  embed_injective := fun _ _ _ => Subsingleton.elim _ _
++  density_pos := hρ
++
++theorem sprinkling_nonempty (M : LorentzianManifold) (x : M.carrier)
++    {density : ℝ} (hρ : 0 < density) : Nonempty (Sprinkling.{u} M density) :=
++  ⟨trivialSprinkling M x hρ⟩
++
++assert_no_sorry sprinkling_nonempty
++assert_pure_kernel sprinkling_nonempty
++
+ -- ============================================================
+ -- INDUCED CAUSAL ORDER
+ -- ============================================================

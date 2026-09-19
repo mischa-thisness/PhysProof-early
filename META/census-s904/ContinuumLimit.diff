@@ -1,0 +1,54 @@
+diff --git a/PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean b/PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean
+index 8af5369d5..f8b474be0 100644
+--- a/PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean
++++ b/PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean
+@@ -177,6 +177,49 @@ structure RGFlow where
+   coupling_pos : ∀ a, 0 < a → 0 < coupling a
+   betaFunction : ℝ → ℝ
+ 
++/-- **Inhabitation guard (session 905).** The one-loop renormalization-group
++    flow with coefficient `β₀ > 0`: running coupling
++    `g(a) = 1 / √(2 β₀ log(1/a))` for `a ∈ (0, 1)` (the constant `1` outside
++    that interval is a dummy value, irrelevant to the `a → 0⁺` regime) and
++    beta function `β(g) = -β₀ g³`. This is the anonymous witness that the
++    proof of `asymptotic_freedom_SUN` (`RenormalizationGroup.lean`) has
++    always built inline as `⟨coupling, coupling_pos, fun g => -β₀ * g ^ 3⟩`,
++    LIFTED here into a named producer so the witness census sees it; it is
++    generalized over `β₀` because `betaCoefficient_SUN` lives downstream
++    (that module imports this one). The inline copy in
++    `asymptotic_freedom_SUN` is left untouched.
++
++    Not degenerate: the coupling is non-constant on `(0, 1)` and the beta
++    function is the genuine one-loop form. What it does NOT carry, honestly:
++    `RGFlow` has no field relating `coupling` to `betaFunction`, so nothing
++    here checks that `g(a)` solves `dg/d(log a) = β(g)` for this `β`;
++    asymptotic freedom (`Filter.Tendsto` of the coupling to `0`) is not a
++    field of `RGFlow` and is not proved by this def — it is proved for the
++    `SU(N)` instance in `asymptotic_freedom_SUN`; and there is nothing
++    non-perturbative (no Balaban content). Deliberately a named `def` +
++    theorem rather than an `example`, so the census counts a producer. -/
++noncomputable def oneLoopRGFlow (β₀ : ℝ) (hβ₀ : 0 < β₀) : RGFlow where
++  coupling := fun a =>
++    if 0 < a ∧ a < 1 then 1 / Real.sqrt (2 * β₀ * Real.log (a⁻¹)) else 1
++  coupling_pos := by
++    intro a ha
++    split_ifs with h
++    · -- Case a ∈ (0,1): need 0 < 1 / √(2β₀ · log(1/a))
++      apply div_pos one_pos
++      apply Real.sqrt_pos_of_pos
++      apply mul_pos (mul_pos (by positivity) hβ₀)
++      rw [Real.log_pos_iff (by positivity)]
++      exact one_lt_inv_iff₀.mpr ⟨ha, h.2⟩
++    · -- Case a ≥ 1 (a ≤ 0 is ruled out by ha): coupling = 1 > 0
++      exact one_pos
++  betaFunction := fun g => -β₀ * g ^ 3
++
++theorem rgFlow_nonempty : Nonempty RGFlow :=
++  ⟨oneLoopRGFlow 1 one_pos⟩
++
++assert_no_sorry rgFlow_nonempty
++assert_pure_kernel rgFlow_nonempty
++
+ /-- Asymptotic freedom: the gauge coupling g(a) tends to zero as the
+ lattice spacing a tends to zero from above.
+ 

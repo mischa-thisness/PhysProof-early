@@ -1,0 +1,3 @@
+# PVMIntegration census unit — progress (s905 relaunch)
+DONE: ProjectionValuedMeasure4 — WITNESSED. `diracPVM4 (p₀ : Fin 4 → ℝ) : ProjectionValuedMeasure4 H` + `projectionValuedMeasure4_nonempty` + assert_no_sorry + assert_pure_kernel, spliced after `marginalPVM` in PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean (lines ~6372-6440). Build `PhysProof.Analysis.UnboundedOperator.PVMIntegration` green (2718 jobs, 0 error lines). Census re-run: row gone from findings/anonymous/suppressed; census sees 1 def witness at :6394. Axiom closure [propext, Classical.choice, Quot.sound]. Diff written to PVMIntegration.diff (uncommitted, against base 29fca7d9e).
+NEXT: (unit complete) — nothing remaining.
