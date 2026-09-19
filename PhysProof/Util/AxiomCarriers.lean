@@ -517,3 +517,45 @@ elab "assert_axiom_carriers_confined_matching " ax:str " to " ds:ident* : comman
        '{pat}'.\n\
        If that is a genuine repair, remove them so the remaining names keep \
        meaning what they say.{renderNames stale}"
+
+open PhysProof.Util in
+/-- `assert_axiom_retired "Full.Logical.Name"` — the build gate on a **deleted**
+axiom.
+
+Fails the build if any axiom matching the pattern is declared in the
+environment, exactly or under Lean's private-name mangling. It is the successor
+guard to `assert_axiom_carriers_confined` once a refuted axiom is finally gone:
+confinement pins the reach of an axiom that still exists, this pins that it does
+not exist at all.
+
+**Why the carrier gates cannot say this.** Both confinement forms are about
+*who rests on* an axiom, so both need the axiom to be there: the `ident` form
+stops resolving and the `_matching` form reports STALE PATTERN. The moment the
+retirement actually lands, the instrument that watched the axiom has to be
+replaced by one that watches its absence — otherwise the deletion is recorded
+only in prose, and a future edit could re-declare the same axiom with nothing in
+the build objecting.
+
+That gap was concrete, not hypothetical: road-001 U6's own verify clause asked
+for `#axiom_carriers weighted_stepFun_L2_convergence` to read zero, which is
+unobservable — the sweep counts the axiom as its own carrier while it exists and
+errors once it does not. This command is the observable form of that clause.
+
+**What it does not claim.** Passing says the name is absent. It says nothing
+about whether the mathematics the axiom asserted is true (here it is false and
+kernel-refuted), and nothing about the declarations that used to rest on it —
+those were deleted or migrated, and their own guards say so. -/
+elab "assert_axiom_retired " ax:str : command => do
+  let pat := ax.getString
+  let env ← getEnv
+  let found : Array Name := env.constants.fold (fun acc n ci =>
+    match ci with
+    | .axiomInfo _ => if carrierAxiomMatches pat n then acc.push n else acc
+    | _ => acc) #[]
+  if !found.isEmpty then
+    throwError
+      "assert_axiom_retired failed: an axiom matching '{pat}' IS declared in \
+       this environment.\n\
+       The registry (.refuted-axioms.json) records this name as retired, so \
+       either the deletion was reverted or a new axiom has taken the retired \
+       name. Neither may pass silently.{renderNames found}"

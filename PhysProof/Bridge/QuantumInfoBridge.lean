@@ -265,14 +265,14 @@ in any other Lean4 library. They are exported here for potential downstream use.
     in any proof assistant. Key exports:
     - `ProjectionValuedMeasure` — PVM on a Hilbert space
     - `SpectralMeasure` — spectral measure from self-adjoint operator
-    - `integralBounded` — PVM integral for bounded functions
+    - `pvmBorelOp` — bounded Borel functional calculus against a PVM
     - `HasMassGap` — spectral gap condition
 
     See `PhysProof.Analysis.UnboundedOperator.SpectralMeasure` for details. -/
 def uniqueExports : List String :=
   [ "ProjectionValuedMeasure — PVM on Hilbert spaces",
     "SpectralMeasure — spectral decomposition of self-adjoint operators",
-    "integralBounded — PVM-based functional calculus",
+    "pvmBorelOp — bounded Borel functional calculus against a PVM",
     "HasMassGap — spectral gap condition E((0,Δ))=0",
     "WightmanTheory — axiomatic quantum field theory (7 Wightman axioms)",
     "constructiveProofChain — 10-step Yang-Mills proof DAG" ]

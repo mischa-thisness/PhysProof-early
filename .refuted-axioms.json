@@ -1,121 +1,130 @@
 {
-    "version": 1,
-    "description": "Registry of project axioms that are KERNEL-REFUTED (False is derivable from the axiom as stated) yet still declared in the tree. Consumed by scripts/detect-warrant-empty.py (s887, process-reform R2): any declaration whose axiom closure contains a member is warrant-empty — its proof may do real work, but its warrant is void. Members are CURRENTLY-DECLARED axioms only; a refuted axiom that gets deleted leaves the registry (the s840 horizontalLift_ode_* pair predates it for exactly that reason). Adding a member requires a kernel-checked refutation theorem, named here. Removing a member requires the axiom's deletion or restatement, named here in `retired` with the session. `retired` holds axioms that were refuted AND then deleted: they are no longer declared, so they can carry no consumers and must not feed the warrant-empty join, but the refutation and the reason for deletion are kept here rather than lost to a commit message.",
-    "axioms": [
-        {
-            "name": "weighted_stepFun_L2_convergence",
-            "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-            "refuted_session": 800,
-            "refutation": "weighted_stepFun_L2_convergence_refuted (s800, Dirac PVM at theta=1/3 + indicator on its own dyadic approach path; left-endpoint dyadic Riemann sampling != Borel integration) + weighted_stepFun_L2_convergence_general_yields_false (s801: instantiating the general axiom at C and feeding it the s800 countermodel derives False in the live environment) + integralBounded_not_indicatorCalculus (s902: the axiom's falsity has a CONCRETE consequence for the object built on it -- integralBounded fails the defining law of a PVM integral, int 1_S dE = E S, at the Dirac PVM on 1/3 with S = {1/3}, where the approximations converge, so it is DEFINED, and equal to 0 while E{1/3} is the identity). WHY IT IS AN ARTIFACT AND NOT A MIGRATION DEBT: its statement names integralBounded, so it carries the axiom irreducibly -- there is no version of it that does not. It ships the axiom-free core the s804 discipline requires (stepApprox_limit_ne_pvm_on_atom, pure kernel, plus the positive control stepApprox_tendsto_atom_of_continuous), and it is answered from the other side by pvmBorelOpB_isIndicatorCalculus, which proves the same predicate in the same signature for the s902 reconstruction. Registered s902 so that the road's 'actionable_count reads 0' target is not polluted by a declaration that can never be migrated; the count moved 50 -> 49 on registration, which is the number that was there before this theorem was written.",
-            "refutation_decls": [
-                "weighted_stepFun_L2_convergence_refuted",
-                "weighted_stepFun_L2_convergence_general_yields_false",
-                "integralBounded_not_indicatorCalculus"
-            ],
-            "retirement_road": "prop-2026-08-08-005 (approved s801, unexecuted since; road #1 of the s887 process reform). The one symbol the OS road integrates already has the convergence as a THEOREM (s826)."
-        }
-    ],
-    "retired": [
-        {
-            "name": "adjointFieldMap_exists_axiom",
-            "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-            "refuted_session": 902,
-            "refuted_date": "2026-09-07",
-            "deleted_session": 902,
-            "deleted_date": "2026-09-07",
-            "refutation": "Probe.axiom_refuted : False, with #print axioms returning exactly [propext, Classical.choice, Quot.sound, adjointFieldMap_exists_axiom] -- a SINGLE-axiom refutation, no joint-inconsistency ambiguity. The axiom asserted Riesz representability of x |-> <phi(f)x, y> for EVERY operator-valued distribution with no boundedness hypothesis; Riesz needs the functional bounded and an OVD field map is in general unbounded. The declaration one screen below it (adjointFieldMap) already stated the correct condition in prose and the axiom dropped the clause.",
-            "refutation_decls": [
-                "axiom_refuted"
-            ],
-            "reproducer": "META/audit-2026-09-03/ovd-refute.lean.txt",
-            "resolution": "DELETED. adjointFieldMap_vec and adjointFieldMap_vec_spec now carry honest sorrys (the def tagged @[nolint sorryInDef] deliberately, so the hole shows in #print axioms rather than being hidden behind an opaque constant); OperatorValuedDistribution.adjoint inherits sorryAx and moved from genuine to the sorry_transitive bucket. The real repair is a boundedness field on the OperatorValuedDistribution structure -- a breaking change to every constructor, identified and deferred in s197 and still deferred.",
-            "authorized_by": "Mischa, 2026-09-07 (s840 pattern: delete now, accept the holes)"
-        },
-        {
-            "name": "constructSpectralPVM_domain_scalarMeasure_axiom",
-            "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-            "refuted_session": 807,
-            "refuted_date": "2026-09-07",
-            "deleted_session": 902,
-            "deleted_date": "2026-09-07",
-            "refutation": "domain_secondMoment_characterisation_yields_false (SpectralTheorem.lean, pure kernel: propext, Classical.choice, Quot.sound). It quantifies UNIVERSALLY over the PVM assignment (E : forall T, T.IsSelfAdjoint -> ProjectionValuedMeasure H) and derives False from the second-moment domain characterisation given one self-adjoint operator with proper domain, so the characterisation fails for EVERY assignment and the axiom was an instance of a refuted schema. NOTE on attribution: the earlier probe exists_selfAdjoint_proper_domain_yields_false carries BOTH this axiom and spectralPVM_exists_axiom, so on its own it shows only that the pair is jointly inconsistent. The universal theorem is what isolates the culprit; spectralPVM_exists_axiom merely supplies the subject term and, being independent of ZFC (s805), could not have been refuted.",
-            "refutation_decls": [
-                "domain_secondMoment_characterisation_yields_false",
-                "constructSpectralPVM_domain_scalarMeasure_axiom_yields_false"
-            ],
-            "reproducer": "META/audit-2026-09-03/spectral-domain-axiom-refute.lean.txt",
-            "resolution": "DELETED, together with its private wrapper constructSpectralPVM_domain_scalarMeasure, the s771 SUPERSESSION PRESENCE PIN that rode the wrapper (whose own comment named this as its trigger), and the public corollary exists_selfAdjoint_proper_domain_yields_false that exported the inconsistency. Cost zero headline: all three carriers were in-module and two were refutation artifacts. The true statement lives at its honest home, BoundedTransformLift.mem_domain_iff_integrable_sq.",
-            "authorized_by": "Mischa, 2026-09-07"
-        },
-        {
-            "name": "bisectLimit_is_eigenvalue_axiom",
-            "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-            "refuted_session": 903,
-            "refuted_date": "2026-09-08",
-            "deleted_session": 903,
-            "deleted_date": "2026-09-08",
-            "refutation": "bisectLimit_is_eigenvalue_hypothesis_yields_false (FiniteDimSpectral.lean, pure kernel: propext, Classical.choice, Quot.sound). It takes the axiom's statement as an explicit hypothesis, so it survives the axiom's deletion. Countermodel: the file's own s802 witness sturmCounterexampleMatrix = !![-1,0,-2; 0,-2,0; -2,0,1] (real spectrum {-2, -sqrt 5, +sqrt 5}). computableEigenvalues at index 1 is EVALUATED TO ITS LIMIT there and equals exactly -1 (computableEigenvalues_sturm_one: symbolic leading minors of A - t*1 = ![1, -1-t, (1+t)(2+t), -(2+t)(t^2-5)] via det_fin_one/two/three; countEigsBelow = 2 on all of (-1,0); induction bisectInterval A 1 (-1) hi s = (-1, -1 + (hi+1)/2^s); Gershgorin endpoints -4 and 4 by decide +kernel; Archimedean limit off ComputableReal.error_bound), while -1 is NOT in the spectrum (neg_one_notMem_spectrum_sturm: det(l*1 - A) = (l+2)(l^2-5), nonzero at l = -1). No native_decide anywhere: a compiler-trusted countermodel against a Sturm-sequence claim would be the wrong instrument, and this module forbids it on purpose. WHAT THE TREE ALREADY KNEW AND WHAT IT DID NOT: s802 corrected the docstring to say the STATED REASON was gone (the parent countEigsBelow_eq_spectrum_count was hypothesis-guarded with hminors on 2026-08-06 and this axiom carries no such hypothesis), but it then said 'what this axiom asserts may still be true ... kernel-refuting it needs computableEigenvalues evaluated to its limit'. That evaluation is what this refutation performs, and the answer is false.",
-            "refutation_decls": [
-                "bisectLimit_is_eigenvalue_hypothesis_yields_false",
-                "computableEigenvalues_sturm_one",
-                "neg_one_notMem_spectrum_sturm"
-            ],
-            "reproducer": "META/audit-2026-09-03/bisect-axioms-refute.lean.txt",
-            "resolution": "DELETED. Its only other carrier, the public wrapper bisectLimit_is_eigenvalue, kept its name and its conclusion and gained the hypothesis that rules out the countermodel (htri : IsUnreducedTridiagonal H.entries — the classical Sturm hypothesis; the countermodel fails it because A 0 2 = -2 with |0-2| > 1, kernel-decided by sturmCounterexample_not_unreducedTridiagonal, and it is not vacuous, kernel-decided by pathTridiag3_isUnreducedTridiagonal). The restated theorem carries an honest sorry: its two assert_no_sorry guards were removed and the .sorry-db record moved from done/axiom_discharged to open. The all-thresholds lift of the parent's hminors was considered FIRST and rejected as VACUOUS — hminors_forall_threshold_unsatisfiable proves it unsatisfiable for every RatHermitian of positive dimension, since the k=1 leading minor is H00 - t and vanishes at the rational t = H00.",
-            "authorized_by": "prop-2026-09-08-001 (level 3), under Mischa's 2026-09-08 blanket integration directive recorded in META/audit-2026-09-03/INTEGRATION-PROMPT.md"
-        },
-        {
-            "name": "bisectNth_converges_to_ith_axiom",
-            "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-            "refuted_session": 903,
-            "refuted_date": "2026-09-08",
-            "deleted_session": 903,
-            "deleted_date": "2026-09-08",
-            "refutation": "bisectNth_converges_to_ith_hypothesis_yields_false (FiniteDimSpectral.lean, pure kernel: propext, Classical.choice, Quot.sound), in hypothesis form so it survives the axiom's deletion. Same countermodel matrix, and here all three of the axiom's own hypotheses are DISCHARGED rather than dodged: the true sorted spectrum sturmSpectrumSorted = ![-sqrt 5, -2, sqrt 5] is Monotone (Fin.monotone_iff_le_succ + 2 < sqrt 5), every value is in spectrum R (H.toRealMatrix) (det(l*1 - A) = (l+2)(l^2-5)), and the counting condition holds (1, 2, 3). The axiom then forces (computableEigenvalues _ 1).toReal = -2, while computableEigenvalues_sturm_one proves it is -1. A separate, sharper consequence recorded by the audit: RatHermitian.computableSpectralGap returns 1 on this matrix while the true gap is sqrt 5 - 2. This is a SINGLE-axiom refutation — no other project axiom appears in the closure — so there is no joint-inconsistency ambiguity about which declaration to retire.",
-            "refutation_decls": [
-                "bisectNth_converges_to_ith_hypothesis_yields_false",
-                "computableEigenvalues_sturm_one",
-                "sturmSpectrumSorted_mem",
-                "sturmSpectrumSorted_monotone",
-                "sturmSpectrumSorted_count"
-            ],
-            "reproducer": "META/audit-2026-09-03/bisect-axioms-refute.lean.txt",
-            "resolution": "DELETED, with the public wrapper bisectNth_converges_to_ith restated exactly as its sibling: same name, same conclusion, same three original hypotheses, plus htri : IsUnreducedTridiagonal H.entries; honest sorry; assert_no_sorry guard removed. ROOT CAUSE, named so the restatement is not mistaken for a fix: signChanges counts a (0, nonzero) pair as one change and a (0, 0) pair as none, so at thresholds where leading minors vanish countEigsBelow is neither #{lambda < t} nor #{lambda <= t} — at t = -2 it returns 0 against a true 2, at t = -1 it returns 1 against a true 2 — and bisectNth consults nothing else at dyadic midpoints, which DO land on those thresholds from the Gershgorin bracket. Under htri the pathology cannot occur (the three-term recurrence makes consecutive zeros impossible and forces p(k-1), p(k+1) to opposite signs at a zero, which is exactly where signChanges' convention coincides with the classical one), and a compiler-eval smoke sweep confirms countEigsBelow is monotone and runs 0 -> n on four unreduced tridiagonal matrices while it is non-monotone on the countermodel. Proving the restated statements needs the in-house Sturm-count theorem (~600-900 LOC) plus the bisection invariant (~150-250 LOC); both were removed from mathlibDebtItems, since a refuted axiom is not build-queue debt.",
-            "authorized_by": "prop-2026-09-08-001 (level 3), under Mischa's 2026-09-08 blanket integration directive recorded in META/audit-2026-09-03/INTEGRATION-PROMPT.md"
-        },
-        {
-            "name": "freeScalarField_fieldMap_map_add_axiom",
-            "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-            "refuted_session": 903,
-            "refuted_date": "2026-09-08",
-            "deleted_session": 904,
-            "deleted_date": "2026-09-17",
-            "refutation": "freeScalarField_fieldMap_map_add_yields_false (ScalarField.lean) takes the axiom's exact universally-quantified statement as a HYPOTHESIS and derives False for every m > 0. Closure [propext, Classical.choice, Quot.sound, bosonGramPerm_cons_laplace] -- no sorryAx; the axiom under test is ABSENT from the closure, so this is a single-hypothesis refutation with no joint-inconsistency ambiguity and it survives the deletion. bosonGramPerm_cons_laplace is FockSpace's permanent Laplace-expansion axiom inside the BosonNParticleSpace inner-product INSTANCE, unavoidable in any statement about this Fock space and not the axiom under test (hence assert_no_sorry, not assert_pure_kernel). MECHANISM: creation/annihilation end in `if hmem : Memlp component 2 then <component, hmem> else 0`, returning 0 off the summable class; the escaper Phi_n = (a+)^n Omega / ((n+1) ||(a+)^n Omega||) has ||Phi_n|| = 1/(n+1) (in l2) while ||a+(f) Phi_n|| = ||f||/sqrt(n+1) (not in l2), so a+(f)(Phi + Omega) = 0 while a+(f)Phi + a+(f)Omega = a+(f)Omega != 0. Ladder (BoseFockSpace.DomainEscaper): ann_y (CCR ladder via the public ccr), norm_y_rec (sqrt(n+1) growth via creation_adjoint), norm_esc, norm_cre_esc, esc_memlp, esc_creComp_not_memlp, exists_creation_domain_escaper, segalFn_not_additive. Third member of the s650/s651 false-axiom class (creation_adjoint_axiom, ccr_axiom).",
-            "refutation_decls": [
-                "freeScalarField_fieldMap_map_add_yields_false",
-                "BoseFockSpace.DomainEscaper.exists_creation_domain_escaper",
-                "BoseFockSpace.DomainEscaper.segalFn_not_additive",
-                "BoseFockSpace.DomainEscaper.esc_creComp_not_memℓp"
-            ],
-            "reproducer": "META/batch1-soundness-2026-09-08/findings/S8-fieldmap-REFUTATION-VERIFIED.lean.txt",
-            "resolution": "DELETED under option (a) of prop-2026-09-09-002 (Mischa, 2026-09-17): the free scalar field's commonDomain narrowed from top to the finite-particle submodule scalarFPDomain = BoseFockSpace.finiteParticle (dense: finiteParticle_dense, pure kernel; vacuum_mem_finiteParticle; creation/annihilation invariance and additivity on it proved), map_add' and map_smul' of fieldMap are THEOREMS (segalFieldFn_map_add on the domain, segalFieldFn_smul everywhere), and poincareRep_domain became the ONE new true axiom freeScalarField_poincareRep_domain_axiom (retires with the SecondQuantization build, like poincareRep_axiom). Net: 2 false-or-retired axioms out, 1 true axiom in; ScalarField private axioms 15; freeScalarField_isWightman closure 16 named axioms, no sorryAx. The sibling freeScalarField_fieldMap_map_smul_axiom was TRUE and was retired to a theorem of the same name earlier in s904 (7659e3c22).",
-            "authorized_by": "prop-2026-09-09-002 (level 3), approved by Mischa 2026-09-17 s904, option (a)"
-        },
-        {
-            "name": "integralBounded_indicatorBdd_tendsto_axiom",
-            "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-            "refuted_session": 803,
-            "refutation": "s803 — the symbol blows up off the dyadic grid; carriers nest strictly inside weighted_stepFun_L2_convergence's because this axiom's own STATEMENT names integralBounded (s833: 'an axiom with no proof can still be contaminated')",
-            "refutation_decls": [
-                "integralBounded_indicatorBdd_tendsto_axiom_yields_false"
-            ],
-            "refutation_namespaces": [
-                "IndicatorBddRefutation"
-            ],
-            "retirement_road": "same road as weighted_stepFun_L2_convergence (prop-2026-08-08-005)",
-            "deleted_session": 905,
-            "deleted_date": "2026-09-18",
-            "resolution": "DELETED (road-001 step D, road-2026-08-26-001, under the s826 standing authorization). Its last consumer was the wrapper integralBounded_indicatorBdd_tendsto, which went with the integralUnbounded bloc (integralUnbounded, integralDomain, integralDomain_dense, integralLinearMap, cauchySeq_truncIntegrals, norm_sq_truncIntegral_diff, inner_truncIntegrals_eq, integralBounded_indicatorBdd_in_domain) once every carrier of that bloc had a landed pure-kernel successor (pvmUnbOperator / pvmUnbDomain / pvmUnbOp and their lemmas, SpectralMeasure.lean, s902; pvmBorelOp_indicatorBdd_tendsto_axiom_form is the successor statement of the wrapper). The refutation record integralBounded_indicatorBdd_tendsto_axiom_yields_false and the IndicatorBddRefutation namespace stay in PVMIntegration.lean, stated in hypothesis form. Registry string removed from MathLibDebt.mathlibDebtItems; the ident-form assert_not_axiom pins on the axiom (PVMIntegration.lean x7) were removed with it; the string-form _matching pins elsewhere are vacuously green by design (deletion, not rename - the s797 spectral_theorem_axiom precedent)."
-        }
-    ]
+  "version": 1,
+  "description": "Registry of project axioms that are KERNEL-REFUTED (False is derivable from the axiom as stated) yet still declared in the tree. Consumed by scripts/detect-warrant-empty.py (s887, process-reform R2): any declaration whose axiom closure contains a member is warrant-empty — its proof may do real work, but its warrant is void. Members are CURRENTLY-DECLARED axioms only; a refuted axiom that gets deleted leaves the registry (the s840 horizontalLift_ode_* pair predates it for exactly that reason). Adding a member requires a kernel-checked refutation theorem, named here. Removing a member requires the axiom's deletion or restatement, named here in `retired` with the session. `retired` holds axioms that were refuted AND then deleted: they are no longer declared, so they can carry no consumers and must not feed the warrant-empty join, but the refutation and the reason for deletion are kept here rather than lost to a commit message.",
+  "axioms": [],
+  "retired": [
+    {
+      "name": "adjointFieldMap_exists_axiom",
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "refuted_session": 902,
+      "refuted_date": "2026-09-07",
+      "deleted_session": 902,
+      "deleted_date": "2026-09-07",
+      "refutation": "Probe.axiom_refuted : False, with #print axioms returning exactly [propext, Classical.choice, Quot.sound, adjointFieldMap_exists_axiom] -- a SINGLE-axiom refutation, no joint-inconsistency ambiguity. The axiom asserted Riesz representability of x |-> <phi(f)x, y> for EVERY operator-valued distribution with no boundedness hypothesis; Riesz needs the functional bounded and an OVD field map is in general unbounded. The declaration one screen below it (adjointFieldMap) already stated the correct condition in prose and the axiom dropped the clause.",
+      "refutation_decls": [
+        "axiom_refuted"
+      ],
+      "reproducer": "META/audit-2026-09-03/ovd-refute.lean.txt",
+      "resolution": "DELETED. adjointFieldMap_vec and adjointFieldMap_vec_spec now carry honest sorrys (the def tagged @[nolint sorryInDef] deliberately, so the hole shows in #print axioms rather than being hidden behind an opaque constant); OperatorValuedDistribution.adjoint inherits sorryAx and moved from genuine to the sorry_transitive bucket. The real repair is a boundedness field on the OperatorValuedDistribution structure -- a breaking change to every constructor, identified and deferred in s197 and still deferred.",
+      "authorized_by": "Mischa, 2026-09-07 (s840 pattern: delete now, accept the holes)"
+    },
+    {
+      "name": "constructSpectralPVM_domain_scalarMeasure_axiom",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "refuted_session": 807,
+      "refuted_date": "2026-09-07",
+      "deleted_session": 902,
+      "deleted_date": "2026-09-07",
+      "refutation": "domain_secondMoment_characterisation_yields_false (SpectralTheorem.lean, pure kernel: propext, Classical.choice, Quot.sound). It quantifies UNIVERSALLY over the PVM assignment (E : forall T, T.IsSelfAdjoint -> ProjectionValuedMeasure H) and derives False from the second-moment domain characterisation given one self-adjoint operator with proper domain, so the characterisation fails for EVERY assignment and the axiom was an instance of a refuted schema. NOTE on attribution: the earlier probe exists_selfAdjoint_proper_domain_yields_false carries BOTH this axiom and spectralPVM_exists_axiom, so on its own it shows only that the pair is jointly inconsistent. The universal theorem is what isolates the culprit; spectralPVM_exists_axiom merely supplies the subject term and, being independent of ZFC (s805), could not have been refuted.",
+      "refutation_decls": [
+        "domain_secondMoment_characterisation_yields_false",
+        "constructSpectralPVM_domain_scalarMeasure_axiom_yields_false"
+      ],
+      "reproducer": "META/audit-2026-09-03/spectral-domain-axiom-refute.lean.txt",
+      "resolution": "DELETED, together with its private wrapper constructSpectralPVM_domain_scalarMeasure, the s771 SUPERSESSION PRESENCE PIN that rode the wrapper (whose own comment named this as its trigger), and the public corollary exists_selfAdjoint_proper_domain_yields_false that exported the inconsistency. Cost zero headline: all three carriers were in-module and two were refutation artifacts. The true statement lives at its honest home, BoundedTransformLift.mem_domain_iff_integrable_sq.",
+      "authorized_by": "Mischa, 2026-09-07"
+    },
+    {
+      "name": "bisectLimit_is_eigenvalue_axiom",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "refuted_session": 903,
+      "refuted_date": "2026-09-08",
+      "deleted_session": 903,
+      "deleted_date": "2026-09-08",
+      "refutation": "bisectLimit_is_eigenvalue_hypothesis_yields_false (FiniteDimSpectral.lean, pure kernel: propext, Classical.choice, Quot.sound). It takes the axiom's statement as an explicit hypothesis, so it survives the axiom's deletion. Countermodel: the file's own s802 witness sturmCounterexampleMatrix = !![-1,0,-2; 0,-2,0; -2,0,1] (real spectrum {-2, -sqrt 5, +sqrt 5}). computableEigenvalues at index 1 is EVALUATED TO ITS LIMIT there and equals exactly -1 (computableEigenvalues_sturm_one: symbolic leading minors of A - t*1 = ![1, -1-t, (1+t)(2+t), -(2+t)(t^2-5)] via det_fin_one/two/three; countEigsBelow = 2 on all of (-1,0); induction bisectInterval A 1 (-1) hi s = (-1, -1 + (hi+1)/2^s); Gershgorin endpoints -4 and 4 by decide +kernel; Archimedean limit off ComputableReal.error_bound), while -1 is NOT in the spectrum (neg_one_notMem_spectrum_sturm: det(l*1 - A) = (l+2)(l^2-5), nonzero at l = -1). No native_decide anywhere: a compiler-trusted countermodel against a Sturm-sequence claim would be the wrong instrument, and this module forbids it on purpose. WHAT THE TREE ALREADY KNEW AND WHAT IT DID NOT: s802 corrected the docstring to say the STATED REASON was gone (the parent countEigsBelow_eq_spectrum_count was hypothesis-guarded with hminors on 2026-08-06 and this axiom carries no such hypothesis), but it then said 'what this axiom asserts may still be true ... kernel-refuting it needs computableEigenvalues evaluated to its limit'. That evaluation is what this refutation performs, and the answer is false.",
+      "refutation_decls": [
+        "bisectLimit_is_eigenvalue_hypothesis_yields_false",
+        "computableEigenvalues_sturm_one",
+        "neg_one_notMem_spectrum_sturm"
+      ],
+      "reproducer": "META/audit-2026-09-03/bisect-axioms-refute.lean.txt",
+      "resolution": "DELETED. Its only other carrier, the public wrapper bisectLimit_is_eigenvalue, kept its name and its conclusion and gained the hypothesis that rules out the countermodel (htri : IsUnreducedTridiagonal H.entries — the classical Sturm hypothesis; the countermodel fails it because A 0 2 = -2 with |0-2| > 1, kernel-decided by sturmCounterexample_not_unreducedTridiagonal, and it is not vacuous, kernel-decided by pathTridiag3_isUnreducedTridiagonal). The restated theorem carries an honest sorry: its two assert_no_sorry guards were removed and the .sorry-db record moved from done/axiom_discharged to open. The all-thresholds lift of the parent's hminors was considered FIRST and rejected as VACUOUS — hminors_forall_threshold_unsatisfiable proves it unsatisfiable for every RatHermitian of positive dimension, since the k=1 leading minor is H00 - t and vanishes at the rational t = H00.",
+      "authorized_by": "prop-2026-09-08-001 (level 3), under Mischa's 2026-09-08 blanket integration directive recorded in META/audit-2026-09-03/INTEGRATION-PROMPT.md"
+    },
+    {
+      "name": "bisectNth_converges_to_ith_axiom",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "refuted_session": 903,
+      "refuted_date": "2026-09-08",
+      "deleted_session": 903,
+      "deleted_date": "2026-09-08",
+      "refutation": "bisectNth_converges_to_ith_hypothesis_yields_false (FiniteDimSpectral.lean, pure kernel: propext, Classical.choice, Quot.sound), in hypothesis form so it survives the axiom's deletion. Same countermodel matrix, and here all three of the axiom's own hypotheses are DISCHARGED rather than dodged: the true sorted spectrum sturmSpectrumSorted = ![-sqrt 5, -2, sqrt 5] is Monotone (Fin.monotone_iff_le_succ + 2 < sqrt 5), every value is in spectrum R (H.toRealMatrix) (det(l*1 - A) = (l+2)(l^2-5)), and the counting condition holds (1, 2, 3). The axiom then forces (computableEigenvalues _ 1).toReal = -2, while computableEigenvalues_sturm_one proves it is -1. A separate, sharper consequence recorded by the audit: RatHermitian.computableSpectralGap returns 1 on this matrix while the true gap is sqrt 5 - 2. This is a SINGLE-axiom refutation — no other project axiom appears in the closure — so there is no joint-inconsistency ambiguity about which declaration to retire.",
+      "refutation_decls": [
+        "bisectNth_converges_to_ith_hypothesis_yields_false",
+        "computableEigenvalues_sturm_one",
+        "sturmSpectrumSorted_mem",
+        "sturmSpectrumSorted_monotone",
+        "sturmSpectrumSorted_count"
+      ],
+      "reproducer": "META/audit-2026-09-03/bisect-axioms-refute.lean.txt",
+      "resolution": "DELETED, with the public wrapper bisectNth_converges_to_ith restated exactly as its sibling: same name, same conclusion, same three original hypotheses, plus htri : IsUnreducedTridiagonal H.entries; honest sorry; assert_no_sorry guard removed. ROOT CAUSE, named so the restatement is not mistaken for a fix: signChanges counts a (0, nonzero) pair as one change and a (0, 0) pair as none, so at thresholds where leading minors vanish countEigsBelow is neither #{lambda < t} nor #{lambda <= t} — at t = -2 it returns 0 against a true 2, at t = -1 it returns 1 against a true 2 — and bisectNth consults nothing else at dyadic midpoints, which DO land on those thresholds from the Gershgorin bracket. Under htri the pathology cannot occur (the three-term recurrence makes consecutive zeros impossible and forces p(k-1), p(k+1) to opposite signs at a zero, which is exactly where signChanges' convention coincides with the classical one), and a compiler-eval smoke sweep confirms countEigsBelow is monotone and runs 0 -> n on four unreduced tridiagonal matrices while it is non-monotone on the countermodel. Proving the restated statements needs the in-house Sturm-count theorem (~600-900 LOC) plus the bisection invariant (~150-250 LOC); both were removed from mathlibDebtItems, since a refuted axiom is not build-queue debt.",
+      "authorized_by": "prop-2026-09-08-001 (level 3), under Mischa's 2026-09-08 blanket integration directive recorded in META/audit-2026-09-03/INTEGRATION-PROMPT.md"
+    },
+    {
+      "name": "freeScalarField_fieldMap_map_add_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "refuted_session": 903,
+      "refuted_date": "2026-09-08",
+      "deleted_session": 904,
+      "deleted_date": "2026-09-17",
+      "refutation": "freeScalarField_fieldMap_map_add_yields_false (ScalarField.lean) takes the axiom's exact universally-quantified statement as a HYPOTHESIS and derives False for every m > 0. Closure [propext, Classical.choice, Quot.sound, bosonGramPerm_cons_laplace] -- no sorryAx; the axiom under test is ABSENT from the closure, so this is a single-hypothesis refutation with no joint-inconsistency ambiguity and it survives the deletion. bosonGramPerm_cons_laplace is FockSpace's permanent Laplace-expansion axiom inside the BosonNParticleSpace inner-product INSTANCE, unavoidable in any statement about this Fock space and not the axiom under test (hence assert_no_sorry, not assert_pure_kernel). MECHANISM: creation/annihilation end in `if hmem : Memlp component 2 then <component, hmem> else 0`, returning 0 off the summable class; the escaper Phi_n = (a+)^n Omega / ((n+1) ||(a+)^n Omega||) has ||Phi_n|| = 1/(n+1) (in l2) while ||a+(f) Phi_n|| = ||f||/sqrt(n+1) (not in l2), so a+(f)(Phi + Omega) = 0 while a+(f)Phi + a+(f)Omega = a+(f)Omega != 0. Ladder (BoseFockSpace.DomainEscaper): ann_y (CCR ladder via the public ccr), norm_y_rec (sqrt(n+1) growth via creation_adjoint), norm_esc, norm_cre_esc, esc_memlp, esc_creComp_not_memlp, exists_creation_domain_escaper, segalFn_not_additive. Third member of the s650/s651 false-axiom class (creation_adjoint_axiom, ccr_axiom).",
+      "refutation_decls": [
+        "freeScalarField_fieldMap_map_add_yields_false",
+        "BoseFockSpace.DomainEscaper.exists_creation_domain_escaper",
+        "BoseFockSpace.DomainEscaper.segalFn_not_additive",
+        "BoseFockSpace.DomainEscaper.esc_creComp_not_memℓp"
+      ],
+      "reproducer": "META/batch1-soundness-2026-09-08/findings/S8-fieldmap-REFUTATION-VERIFIED.lean.txt",
+      "resolution": "DELETED under option (a) of prop-2026-09-09-002 (Mischa, 2026-09-17): the free scalar field's commonDomain narrowed from top to the finite-particle submodule scalarFPDomain = BoseFockSpace.finiteParticle (dense: finiteParticle_dense, pure kernel; vacuum_mem_finiteParticle; creation/annihilation invariance and additivity on it proved), map_add' and map_smul' of fieldMap are THEOREMS (segalFieldFn_map_add on the domain, segalFieldFn_smul everywhere), and poincareRep_domain became the ONE new true axiom freeScalarField_poincareRep_domain_axiom (retires with the SecondQuantization build, like poincareRep_axiom). Net: 2 false-or-retired axioms out, 1 true axiom in; ScalarField private axioms 15; freeScalarField_isWightman closure 16 named axioms, no sorryAx. The sibling freeScalarField_fieldMap_map_smul_axiom was TRUE and was retired to a theorem of the same name earlier in s904 (7659e3c22).",
+      "authorized_by": "prop-2026-09-09-002 (level 3), approved by Mischa 2026-09-17 s904, option (a)"
+    },
+    {
+      "name": "integralBounded_indicatorBdd_tendsto_axiom",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "refuted_session": 803,
+      "refutation": "s803 — the symbol blows up off the dyadic grid; carriers nest strictly inside weighted_stepFun_L2_convergence's because this axiom's own STATEMENT names integralBounded (s833: 'an axiom with no proof can still be contaminated')",
+      "refutation_decls": [
+        "integralBounded_indicatorBdd_tendsto_axiom_yields_false"
+      ],
+      "refutation_namespaces": [
+        "IndicatorBddRefutation"
+      ],
+      "retirement_road": "same road as weighted_stepFun_L2_convergence (prop-2026-08-08-005)",
+      "deleted_session": 905,
+      "deleted_date": "2026-09-18",
+      "resolution": "DELETED (road-001 step D, road-2026-08-26-001, under the s826 standing authorization). Its last consumer was the wrapper integralBounded_indicatorBdd_tendsto, which went with the integralUnbounded bloc (integralUnbounded, integralDomain, integralDomain_dense, integralLinearMap, cauchySeq_truncIntegrals, norm_sq_truncIntegral_diff, inner_truncIntegrals_eq, integralBounded_indicatorBdd_in_domain) once every carrier of that bloc had a landed pure-kernel successor (pvmUnbOperator / pvmUnbDomain / pvmUnbOp and their lemmas, SpectralMeasure.lean, s902; pvmBorelOp_indicatorBdd_tendsto_axiom_form is the successor statement of the wrapper). The refutation record integralBounded_indicatorBdd_tendsto_axiom_yields_false and the IndicatorBddRefutation namespace stay in PVMIntegration.lean, stated in hypothesis form. Registry string removed from MathLibDebt.mathlibDebtItems; the ident-form assert_not_axiom pins on the axiom (PVMIntegration.lean x7) were removed with it; the string-form _matching pins elsewhere are vacuously green by design (deletion, not rename - the s797 spectral_theorem_axiom precedent)."
+    },
+    {
+      "name": "weighted_stepFun_L2_convergence",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "refuted_session": 800,
+      "refutation": "weighted_stepFun_L2_convergence_refuted (s800, Dirac PVM at theta=1/3 + indicator on its own dyadic approach path; left-endpoint dyadic Riemann sampling != Borel integration) + weighted_stepFun_L2_convergence_general_yields_false (s801: instantiating the general axiom at C and feeding it the s800 countermodel derives False in the live environment) + integralBounded_not_indicatorCalculus (s902: the axiom's falsity has a CONCRETE consequence for the object built on it -- integralBounded fails the defining law of a PVM integral, int 1_S dE = E S, at the Dirac PVM on 1/3 with S = {1/3}, where the approximations converge, so it is DEFINED, and equal to 0 while E{1/3} is the identity). WHY IT IS AN ARTIFACT AND NOT A MIGRATION DEBT: its statement names integralBounded, so it carries the axiom irreducibly -- there is no version of it that does not. It ships the axiom-free core the s804 discipline requires (stepApprox_limit_ne_pvm_on_atom, pure kernel, plus the positive control stepApprox_tendsto_atom_of_continuous), and it is answered from the other side by pvmBorelOpB_isIndicatorCalculus, which proves the same predicate in the same signature for the s902 reconstruction. Registered s902 so that the road's 'actionable_count reads 0' target is not polluted by a declaration that can never be migrated; the count moved 50 -> 49 on registration, which is the number that was there before this theorem was written.",
+      "refutation_decls": [
+        "weighted_stepFun_L2_convergence_refuted",
+        "weighted_stepFun_L2_convergence_general_yields_false",
+        "stepApproxLimit_not_indicatorCalculus"
+      ],
+      "retirement_road": "prop-2026-08-08-005 (approved s801, unexecuted since; road #1 of the s887 process reform). The one symbol the OS road integrates already has the convergence as a THEOREM (s826).",
+      "axiom_free_cores": [
+        "stepApprox_limit_ne_pvm_on_atom",
+        "stepApprox_convergence_refuted",
+        "IndicatorBddRefutation.dyadic_reading_refuted",
+        "stepApproxLimitCandidate_spec"
+      ],
+      "deleted_session": 906,
+      "deleted_date": "2026-09-19",
+      "resolution": "DELETED (road-001 step E, road-2026-08-26-001, under the s826 standing authorization). Full build green at 8751 jobs. What went with it: the axiom itself and the whole construction that consumed it -- integralBounded, integralBounded_eq_pvmIntegralOp, integralBounded_comp, integralBounded_adjoint, stepApprox_convergence, cauchySeq_stepApprox_measurable_fixed (765 lines). The landed successor is the pure-kernel bounded Borel functional calculus pvmBorelOp / pvmBorelOpB (SpectralMeasure.lean, s902), whose pvmBorelOpB_isIndicatorCalculus proves the SAME predicate the refutation shows integralBounded fails. REFUTATION PRESERVED AND STRENGTHENED: integralBounded_not_indicatorCalculus named the deleted definition and could not survive it, so it was restated as stepApproxLimit_not_indicatorCalculus -- quantified over ANY construction I that reads the stepApprox limit, hypothesis-form, axiom-free (assert_pure_kernel), with the non-vacuity witness stepApproxLimitCandidate / stepApproxLimitCandidate_spec so the refuted premise is inhabited. That is strictly stronger than what it replaced: the old theorem refuted one definition, the new one refutes the whole dyadic-limit reading. PINS: the 127-line assert_axiom_carriers_confined block in PhysProof.lean could not survive the deletion either (a confinement gate needs its axiom to exist), so it was replaced by assert_axiom_retired -- a new command in Util/AxiomCarriers.lean that fails the build if any axiom matching the name is declared ANYWHERE in the environment. That is the observable form of this unit's own verify clause, which asked for '#axiom_carriers reads zero' and was unobservable (the sweep counts a refuted axiom as its own carrier and errors once the name is gone). The 111 ident-form assert_not_axiom pins across 5 files were NOT deleted as the s905 plan assumed: every subject measured pure-kernel, so each became an assert_pure_kernel -- a strictly stronger guard (commit dc5e88c05). 14 string-form _matching pins in PhysProof.lean were dropped as checks that cannot fail, superseded by the two absence gates.",
+      "authorized_by": "DIRECTIVES s826 standing authorization (delete refuted axioms and their constructions once a landed successor carries every consumer); road-2026-08-26-001 unit U6-retire-axioms"
+    }
+  ]
 }

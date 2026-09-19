@@ -16,7 +16,7 @@
 > across `memory/feedback_*.md` files; this is the consolidated,
 > user-facing view. The memory files remain as Claude's private rationale.
 
-Last updated: 2026-08-13 s837 (four autonomy widenings from Mischa: standing authorization reads as the ROAD not the list; horizontalLift ODE pair is the next proof target; correct the published done count now; blanket L2 for infra/tooling); prior: 2026-08-12 s826 (refuted-axiom retirement standing authorization + the horizontalLift-before-Clay ordering, both from Mischa in s826); prior: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
+Last updated: 2026-09-19 s906 (the s826 refuted-axiom-retirement standing authorization marked SUPERSEDED — programme complete, `.refuted-axioms.json` `axioms[]` now empty; its unobservable retirement trigger replaced by the build-gated `assert_axiom_retired`); prior: 2026-08-13 s837 (four autonomy widenings from Mischa: standing authorization reads as the ROAD not the list; horizontalLift ODE pair is the next proof target; correct the published done count now; blanket L2 for infra/tooling); prior: 2026-08-12 s826 (refuted-axiom retirement standing authorization + the horizontalLift-before-Clay ordering, both from Mischa in s826); prior: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
 
 ## Active
 
@@ -124,9 +124,9 @@ prioritised (`prop-2026-08-08-003`) approved and unexecuted for ten sessions.
   `parallelTransportAlong` (s838) stands as a separately-scoped result and does
   **not** claim to cover `SU(N)`.
 
-### Refuted-axiom retirement — standing authorization (session 826)
+### Refuted-axiom retirement — standing authorization (session 826) — SUPERSEDED s906
 
-- [2026-08-12 s826] **Execute the whole `weighted_stepFun_L2_convergence`
+- [2026-08-12 s826 · **SUPERSEDED 2026-09-19 s906**] **Execute the whole `weighted_stepFun_L2_convergence`
   retirement road without re-asking.** Standing authorization, granted by
   Mischa in s826, covering four previously-blocked proposals as one programme:
   `prop-2026-08-12-013` (delete the s711 all-sets spectral-Laplace chain),
@@ -147,6 +147,25 @@ prioritised (`prop-2026-08-08-003`) approved and unexecuted for ten sessions.
   deletion with `assert_pure_kernel` on what remains. **Retire this directive**
   (mark superseded, do not delete) once `#axiom_carriers
   weighted_stepFun_L2_convergence` reads zero.
+  **SUPERSEDED 2026-09-19 (s906).** The programme is complete: the axiom was
+  deleted in s906 (road-001 step E, full build green at 8751 jobs) together
+  with the construction that consumed it — `integralBounded` and its
+  `_adjoint` / `_comp` / `_eq_pvmIntegralOp`, `stepApprox_convergence`,
+  `cauchySeq_stepApprox_measurable_fixed` — 765 lines, with the pure-kernel
+  `pvmBorelOp` calculus (s902) as the landed successor. The registry entry
+  moved to `.refuted-axioms.json` `retired[]`, which now leaves `axioms[]`
+  **empty**: no kernel-refuted axiom is declared anywhere in the library.
+  **Its own retirement trigger was unobservable and is the lesson worth
+  keeping.** `#axiom_carriers weighted_stepFun_L2_convergence` can never read
+  zero: while the axiom exists the sweep counts it as its own carrier, and
+  once it is deleted the name no longer resolves, so the command errors
+  instead of printing 0. A condition that is unsatisfiable before the work and
+  unaskable after it cannot discharge anything. s906 replaced it with the
+  observable form — `assert_axiom_retired` (`Util/AxiomCarriers.lean`), a
+  build-gated *absence* check that fails if any axiom matching the name is
+  declared in the environment, pinned in `PhysProof.lean` for this axiom and
+  for `integralBounded_indicatorBdd_tendsto_axiom`. **Write retirement
+  triggers as conditions a command can actually print.**
 
 - [2026-08-12 s826] **`prop-2026-08-08-003` (the jointly-inconsistent
   `horizontalLift` ODE axiom pair) outranks `prop-2026-08-08-006` (the Clay

@@ -1849,171 +1849,37 @@ private theorem weighted_stepFun_sum_eq_norm_sq_diff
   simp_rw [hbridge]
   exact (weighted_sum_eq_norm_sq E (f - stepFun f n) m y).symm
 
-/-- **SESSION 211 iter7 REFACTOR: sorry → axiom. SESSION 253 factoring in progress.**
-The key convergence estimate for bounded measurable functions against a
-projection-valued measure — the Riemann-sum form of Lebesgue dominated
-convergence for the scalar PVM measure `μ_y(S) := ‖E(S) y‖²`.
+/-! ### `weighted_stepFun_L2_convergence` — RETIRED (session 906, road-001 U6)
 
-For bounded measurable `f`, spectral window `[-N, N)`, and `y = E([-N,N)) y`,
-the weighted Pythagorean sum of `‖f - stepFun(f,n)‖²` against the PVM
-weights converges to 0 as `n, m → ∞`.
+The axiom that stood here from s211 to s906 asserted that left-endpoint dyadic
+Riemann sampling of a bounded MEASURABLE symbol converges in the weighted
+`L²(μ_y)` sense. It was **kernel-refuted**, not merely unproved:
+`weighted_stepFun_L2_convergence_refuted` (s800) exhibits the countermodel at
+the Dirac PVM on `1/3`, and `weighted_stepFun_L2_convergence_general_yields_false`
+(s801) derives `False` from the general form in the live environment. Both
+theorems survive this deletion because both are stated in **hypothesis form** —
+they consume the statement, never the axiom — and both are now pinned
+`assert_pure_kernel` rather than pinned off a constant that no longer exists.
 
-**Session 253 / 402 factoring status.** Session 253 added an upstream
-Mathlib-debt axiom `stepFun_tendsto_ae_of_finite_borel_measure` intended to
-isolate the only non-Mathlib ingredient: μ-a.e. pointwise convergence of
-left-endpoint dyadic approximants for bounded measurable `f`. Session 342's
-Statement Verification Protocol flagged that axiom FALSE (counterexample:
-indicator of dyadic rationals — pointwise convergence fails on a set of full
-Lebesgue measure). Session 402 retired the false axiom: it had no live
-consumers, only a docstring-level discharge plan that was never
-mechanically realised. The downstream plumbing chain — (a) DCT on
-`|f - stepFun f n|²` bounded by `(2C)²`, (b) the identity
-  `Σ_k |g(val_k)|² · ‖E(I_k)y‖² = ∫ stepFunTrunc(|g|²,m) dμ_y`
-(from `lintegral_stepFun_eq_sum_scalarPVM` in `PVMMeasureIntegration.lean`
-bridging PhysProof-side Pythagorean sums to Mathlib-side lintegrals via
-`scalarPVMMeasure`), and (c) another DCT on the level-m Riemann
-approximation — still applies, but the pointwise μ-a.e. step must be
-formulated honestly. For continuous `f` the step is automatic
-(`stepFun_tendsto_continuous_of_finite_borel_measure`); for general
-measurable `f` the averaged form (Lebesgue differentiation, dyadic Vitali
-family) is the true substitute. The composition still requires importing
-`PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration` into this file
-(currently an unbuilt edge in the dependency graph) plus ~200–400 lines of
-Real↔ENNReal bridging.
+Deleted with it in this unit: `stepApprox_convergence` and
+`cauchySeq_stepApprox_measurable_fixed` (the convergence the definition bound,
+itself refuted by `stepApprox_convergence_refuted`, s900), `integralBounded`
+with `_eq_pvmIntegralOp` / `_comp` / `_adjoint`, and the two
+`integralBounded`-shaped refutation records whose axiom-free cores remain
+(`IndicatorBddRefutation.dyadic_reading_refuted` and, replacing the third,
+`stepApproxLimit_not_indicatorCalculus`).
 
-**Mathematical content (Reed & Simon Vol. I, Thm VII.2 + §II.2 DCT).** The
-weighted sum equals `‖stepApprox(E, f - stepFun(f,n), m) y‖²`, which is
-the dyadic Riemann sum for `∫|f - stepFun(f,n)|² dμ_y`. Since
-`|f - stepFun(f,n)| ≤ 2C` uniformly and `stepFun(f,n) → f` μ_y-a.e.
-(true for continuous f; for general measurable f the honest form is the
-averaged Lebesgue-differentiation statement, see s402 retirement note in
-`Axioms/MathLibDebt.lean`), Lebesgue's dominated convergence theorem gives
-`∫|f - stepFun(f,n)|² dμ_y → 0`, hence the Riemann sum → 0.
+The successor is the bounded Borel functional calculus `pvmBorelOp` /
+`pvmBorelOpB` (`SpectralMeasure.lean`, s902), which SATISFIES the indicator law
+(`pvmBorelOpB_isIndicatorCalculus`) that the deleted construction provably
+failed. The continuous-`f` route `integralBoundedContinuous` was axiom-free
+throughout and is untouched.
 
-**Why this is still an axiom, post-session-402 retirement.** The s253
-factoring split the monolithic problem into (1) an upstream pointwise-
-convergence axiom and (2) routine plumbing. After s402 the upstream piece
-(1) is no longer present in the codebase: the false axiom is gone, and the
-honest replacement either restricts to continuous f or moves to the
-averaged form. Piece (2) remains tractable but cross-file, requires
-breaking the current acyclic import structure between `PVMIntegration.lean`
-and `PVMMeasureIntegration.lean`, and involves ~200+ lines of ENNReal-Real
-bridging. Sessions 161, 164, 194, 200, 201, and 252 attempted the monolithic
-proof and hit the same plumbing gap.
-
-**Blast radius + retirement lever (s573, ST-A7 scoping).** The continuous-f
-route was made genuinely axiom-free in s573 (ST-A6) — verified mechanically by
-`PVMIntegrationAxiomAudit.lean` via the new `assert_not_axiom` command. A
-`#print axioms` sweep over the measurable consumers confirms this axiom is
-still load-bearing for `cauchySeq_stepApprox_measurable`, `norm_integralBounded_le`,
-`borelFunctionalCalculus` (all three deleted s905), and `spectral_theorem` (deleted s797,
-prop-2026-08-02-004): the *measurable* functional
-calculus genuinely rests on it, so ST-A7 cannot be closed by a one-shot proof.
-
-**MEASURED s801 — the four names above are a floor, not the blast radius.**
-The list in the previous paragraph was assembled by hand in s573 and carried
-unchanged for 228 sessions. `#axiom_carriers` (`PhysProof/Util/AxiomCarriers.lean`)
-sweeps all 774k declarations and reports **54** reportable project carriers
-(+37 compiler-generated) at the time of that sweep. The four named above are in
-it; so were `SpectralMeasure.Represents` (deleted s905) — a *definition*, which is why the axiom
-sat in statements and not only in proofs — `stones_theorem_forward` and its
-`_unconditional` companion (both deleted s905), and
-`RiemannHypothesis.diagonalBKSpectralMeasure_represents`. Three pillars, not one
-chain. The set is pinned two-sided in `PhysProof.lean`, so it can neither grow
-nor rot unnoticed.
-
-**s828 — the OS-road carriers are gone.** The s801 census also listed
-`schwingerTwoPoint_decay` and `exists_gapped_vector_schwingerTwoPoint_decay`
-here. Session 828 executed `prop-2026-08-12-013` and deleted them along with
-five siblings (`spectralLaplace` + `_of_neg` + `_zero_vector`,
-`norm_spectralLaplace_le_of_gapped`, `schwingerTwoPoint`); their pure-kernel
-replacements were already built in s820/s821/s826. The Osterwalder–Schrader
-road no longer carries this axiom anywhere.
-Two honest closure paths remain, both multi-session: (a) build the averaged
-dyadic form (conditional expectation against the dyadic filtration + Mathlib
-martingale L² convergence, `MeasureTheory.Submartingale.ae_tendsto_limitProcess`),
-replacing the left-endpoint `stepFun` whose pointwise convergence s402 already
-showed fails for general measurable f; or (b) reformulate the consumers that
-only ever feed *continuous* symbols to route through the now-axiom-free
-`integralBoundedContinuous`. Path (b) has a concrete lever: `resolventFun z`
-(the resolvent symbol `λ ↦ 1/(λ-z)`, `z.im ≠ 0`) is `Continuous`
-(`resolventFun_continuous`), so a resolvent-first reconstruction of the
-spectral calculus could discharge this axiom for the Stone/mass-gap road
-without the averaged-form machinery. Recorded as the ST-A7 starting point.
-
-**⚠ FALSE-AS-STATED — KERNEL-CHECKED (2026-08-06 audit record →
-`weighted_stepFun_L2_convergence_refuted`, s800, below).** The audit
-argued a Dirac-at-Liouville countermodel; the kernel-checked refutation
-sharpened it — no Liouville number is needed. The Dirac PVM at `θ = 1/3`
-with `f` the indicator of every other dyadic truncation change-point of
-`1/3` already defeats every `K`: the weighted sum's single surviving term
-oscillates between `0` and `1` forever. Left-endpoint Riemann sampling ≠
-Borel integration at exactly the measurable-`f` grade this axiom exists
-to serve (the counterexample germ has been in-tree since s718,
-`DiagonalFunctionalCalculus.lean:28-39`). The refutation is stated in
-hypothesis form (statement → `False`), so it never consumes this axiom.
-
-**⚠⚠ CORRECTION (s801): "quarantined" was the wrong word, and the blast
-radius was wrong by an order of magnitude.** Two claims written here in
-s800 do not survive execution:
-
-* *"the axiom is retained, quarantined by this record."* A record is not a
-  quarantine. Nothing in the build stopped a new declaration from resting on
-  the axiom, and — sharper — the refutation consumes the statement only at
-  `H = ℂ`, while the axiom asserts it for general `H`. Instantiating the
-  axiom at `ℂ` and feeding it to the refutation typechecks:
-  `#print axioms` on the result reports exactly `propext`,
-  `Classical.choice`, `Quot.sound` and this axiom. `False` is derivable in
-  the live environment. That entailment is now kernel-checked in hypothesis
-  form as `weighted_stepFun_L2_convergence_general_yields_false` below, and
-  the reach is pinned two-sided in `PhysProof.lean` — containment where s800
-  wrote quarantine.
-* *"Blast radius: the measurable-grade chain only."* Measured at 54 project
-  declarations across three pillars (see the s801 paragraph above);
-  **re-measured at 82 in s803** after a filter defect in
-  `PhysProof/Util/AxiomCarriers.lean` was found to bucket every `private`
-  declaration as compiler-generated (`Name.isInternalDetail` answers `true`
-  for `_private.…`). The 54 was understated by 28 private carriers; the
-  s801 conclusion is unchanged and the reach is larger than recorded. The
-  clamp/Borel chain is indeed unaffected — that part holds — but
-  `SpectralMeasure.Represents` (deleted s905), Stone's theorem forward direction, the
-  Schwinger two-point decay on the OS road and the Riemann pillar's spectral
-  measure are all carriers.
-
-The s800 journal's companion claim — that the environment-level tension is
-"tracked exactly like the ODE pair (`assert_axiom_cooccurrence_confined`
-idiom, s788)" — was likewise untrue when written: no such guard existed for
-this axiom, and the ODE analogy is in any case too kind. That pair needs
-*two* axioms to meet before `False` appears, and no live declaration reached
-both; this is one axiom, and 54 declarations already reach it.
-
-The fix is still re-routing, not loss: closure paths (a)/(b) above both
-bypass the false form, and the audit sanctioned the s800 refutation as the
-mandatory first step of either. The migration is `prop-2026-08-08-005`.
-
-**Reference.**
-* Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
-  Thm VII.2 (spectral integral convergence),
-  [doi:10.1016/B978-0-12-585001-8.X5001-6](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6).
-* Rudin, *Real & Complex Analysis*, 3rd ed., §6 (dominated convergence).
-* Mathlib analogues:
-  `MeasureTheory.tendsto_integral_of_dominated_convergence`,
-  `MeasureTheory.Besicovitch.vitaliFamily`,
-  `MeasureTheory.Submartingale.ae_tendsto_limitProcess`. -/
-axiom weighted_stepFun_L2_convergence
-    (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
-    (hf : ∀ t, ‖f t‖ ≤ C) (hf_meas : Measurable f)
-    (N : ℕ) (y : H)
-    (hy : y = (E.proj (Ico (-(N : ℝ)) N)).toClm y) :
-    ∀ ε > 0, ∃ K : ℕ, ∀ n ≥ K, ∀ m ≥ n, N ≤ n →
-    Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
-      let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
-      let val := (ik : ℝ) / (2 : ℝ)^m
-      ‖f val - stepFun f n val‖^2 *
-       (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
-        ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖))
-      < ε
+Registry: `.refuted-axioms.json` → `retired`. That the axiom is *absent from the
+environment* is itself build-checked, in `PhysProof.lean`
+(`assert_axiom_retired`) — the two-sided gate this unit's verify clause asks
+for, and the observable replacement for its own unobservable trigger (a carrier
+sweep cannot report zero for a constant that no longer resolves). -/
 
 -- ============================================================
 -- ⚠ Kernel-checked refutation of the statement above (s800)
@@ -3255,183 +3121,6 @@ theorem weighted_stepFun_L2_convergence_continuous
     nlinarith [hy_sq_lt, le_of_lt hε, norm_nonneg y]
   linarith [hbound, hfinal]
 
-/-- Inner CauchySeq for bounded measurable f on a fixed spectral window.
-
-For y = E([-N,N))y and bounded measurable f, the step approximations
-`(stepApprox E f k) y` form a Cauchy sequence. This is the measurable
-generalization of `cauchySeq_stepApprox_fixed` (which requires
-Continuous f).
-
-The proof uses the same Pythagorean framework as the continuous case:
-for m ≥ n ≥ N, use `stepApprox_stepFun_eq` to write the difference
-`stepApprox(f,m)y - stepApprox(f,n)y = stepApprox(f - stepFun(f,n), m)y`,
-then bound using orthogonality and Bessel's inequality.
-
-The key difference from the continuous case: instead of bounding each
-coefficient individually via uniform continuity (Heine-Cantor), we
-bound the weighted sum directly via L²(μ_y) convergence
-(`weighted_stepFun_L2_convergence`). -/
-private theorem cauchySeq_stepApprox_measurable_fixed
-    (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
-    (hf : ∀ t, ‖f t‖ ≤ C) (hf_meas : Measurable f)
-    (N : ℕ) (y : H)
-    (hy : y = (E.proj (Ico (-(N : ℝ)) N)).toClm y) :
-    CauchySeq (fun k => (stepApprox E f k) y) := by
-  -- Trivial case: y = 0
-  by_cases hy0 : y = 0
-  · simp [hy0]; exact cauchySeq_const 0
-  rw [Metric.cauchySeq_iff]
-  intro ε hε
-  -- Get the L² convergence bound
-  obtain ⟨K₀, hK₀⟩ :=
-    weighted_stepFun_L2_convergence E f C hC hf hf_meas N y hy
-      (ε * ε) (by positivity)
-  set K := max K₀ N
-  refine ⟨K, fun m hm n hn => ?_⟩
-  rw [dist_eq_norm]
-  have hmN : N ≤ m := le_trans (le_max_right K₀ N) hm
-  have hnN : N ≤ n := le_trans (le_max_right K₀ N) hn
-  have hnK₀ : K₀ ≤ n := le_trans (le_max_left K₀ N) hn
-  have hmK₀ : K₀ ≤ m := le_trans (le_max_left K₀ N) hm
-  -- Handle both m ≥ n and n > m by taking the larger as "fine"
-  rcases le_total n m with hmn | hmn
-  swap
-  · -- n ≥ m case: swap and use norm_sub_rev
-    rw [norm_sub_rev]
-    have hrefine' :=
-      stepApprox_stepFun_eq E f m n N hmN hmn y hy
-    rw [show (stepApprox E f n) y - (stepApprox E f m) y =
-        (stepApprox E (f - stepFun f m) n) y from by
-      rw [← hrefine',
-          ← ContinuousLinearMap.sub_apply, stepApprox_sub]]
-    set g' := f - stepFun f m
-    have happly' : (stepApprox E g' n) y =
-        Finset.sum (Finset.range (2 * n * 2^n)) (fun k =>
-          let ik := (-(n : ℤ) * (2 : ℤ)^n + k : ℤ)
-          let val := (ik : ℝ) / (2 : ℝ)^n
-          g' val •
-            (E.proj (Ico val (val + 1/(2 : ℝ)^n))).toClm y)
-        := by
-      simp only [stepApprox, ContinuousLinearMap.sum_apply,
-        ContinuousLinearMap.smul_apply]
-      congr 1; ext k; push_cast; ring_nf
-    rw [happly']
-    set S' := Finset.range (2 * n * 2^n)
-    set pv' : ℕ → H := fun k =>
-      let ik := (-(n : ℤ) * (2 : ℤ)^n + k : ℤ)
-      let val := (ik : ℝ) / (2 : ℝ)^n
-      (E.proj (Ico val (val + 1/(2 : ℝ)^n))).toClm y
-    set coeff' : ℕ → ℂ := fun k =>
-      let ik := (-(n : ℤ) * (2 : ℤ)^n + k : ℤ)
-      let val := (ik : ℝ) / (2 : ℝ)^n
-      g' val
-    have hsum_eq' : Finset.sum S' (fun k =>
-        let ik := (-(n : ℤ) * (2 : ℤ)^n + k : ℤ)
-        let val := (ik : ℝ) / (2 : ℝ)^n
-        g' val •
-          (E.proj (Ico val (val + 1/(2 : ℝ)^n))).toClm y)
-        = Finset.sum S' (fun k => coeff' k • pv' k) := rfl
-    rw [hsum_eq']
-    have hortho' : ∀ i ∈ S', ∀ j ∈ S', i ≠ j →
-        @inner ℂ H _ (pv' i) (pv' j) = 0 := by
-      intro i _ j _ hij; simp only [pv']
-      rw [ico_interval_eq, ico_interval_eq]
-      exact E.inner_proj_disjoint _ _
-        (ico_dyadic_disjoint n _ _ (by omega)) y y
-    have hortho_scaled' :
-        ∀ i ∈ S', ∀ j ∈ S', i ≠ j →
-        @inner ℂ H _
-          (coeff' i • pv' i) (coeff' j • pv' j) = 0 := by
-      intro i hi j hj hij
-      simp only [inner_smul_left, inner_smul_right,
-        hortho' i hi j hj hij, mul_zero]
-    have hpyth' := norm_sq_sum_orthogonal S'
-      (fun k => coeff' k • pv' k) hortho_scaled'
-    have hpyth2' :
-        ‖Finset.sum S' (fun k => coeff' k • pv' k)‖ *
-        ‖Finset.sum S' (fun k => coeff' k • pv' k)‖ =
-        Finset.sum S'
-          (fun k => ‖coeff' k‖^2 *
-            (‖pv' k‖ * ‖pv' k‖)) := by
-      rw [hpyth']; apply Finset.sum_congr rfl; intro k _
-      rw [norm_smul, sq]; ring
-    -- Use weighted_stepFun_L2_convergence (m as step level)
-    have hL2_bound :
-        Finset.sum S'
-          (fun k => ‖coeff' k‖^2 *
-            (‖pv' k‖ * ‖pv' k‖)) < ε * ε := by
-      exact hK₀ m hmK₀ n hmn hmN
-    by_contra hge; push_neg at hge
-    nlinarith [norm_nonneg
-      (Finset.sum S' (fun k => coeff' k • pv' k))]
-  -- Now m ≥ n, both ≥ K ≥ max(K₀, N)
-  have hrefine := stepApprox_stepFun_eq E f n m N hnN hmn y hy
-  have hdiff : (stepApprox E f m) y - (stepApprox E f n) y =
-      (stepApprox E (f - stepFun f n) m) y := by
-    rw [← hrefine,
-        ← ContinuousLinearMap.sub_apply, stepApprox_sub]
-  rw [hdiff]
-  set g := f - stepFun f n
-  have happly : (stepApprox E g m) y =
-      Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
-        let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
-        let val := (ik : ℝ) / (2 : ℝ)^m
-        g val •
-          (E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y)
-      := by
-    simp only [stepApprox, ContinuousLinearMap.sum_apply,
-      ContinuousLinearMap.smul_apply]
-    congr 1; ext k; push_cast; ring_nf
-  rw [happly]
-  set S := Finset.range (2 * m * 2^m)
-  set pv : ℕ → H := fun k =>
-    let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
-    let val := (ik : ℝ) / (2 : ℝ)^m
-    (E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y
-  set coeff : ℕ → ℂ := fun k =>
-    let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
-    let val := (ik : ℝ) / (2 : ℝ)^m
-    g val
-  have hsum_eq : Finset.sum S (fun k =>
-      let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
-      let val := (ik : ℝ) / (2 : ℝ)^m
-      g val •
-        (E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y)
-      = Finset.sum S (fun k => coeff k • pv k) := rfl
-  rw [hsum_eq]
-  have hortho : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
-      @inner ℂ H _ (pv i) (pv j) = 0 := by
-    intro i _ j _ hij
-    simp only [pv]
-    rw [ico_interval_eq, ico_interval_eq]
-    exact E.inner_proj_disjoint _ _
-      (ico_dyadic_disjoint m _ _ (by omega)) y y
-  have hortho_scaled :
-      ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
-      @inner ℂ H _
-        (coeff i • pv i) (coeff j • pv j) = 0 := by
-    intro i hi j hj hij
-    simp only [inner_smul_left, inner_smul_right,
-      hortho i hi j hj hij, mul_zero]
-  have hpyth := norm_sq_sum_orthogonal S
-    (fun k => coeff k • pv k) hortho_scaled
-  have hpyth2 :
-      ‖Finset.sum S (fun k => coeff k • pv k)‖ *
-      ‖Finset.sum S (fun k => coeff k • pv k)‖ =
-      Finset.sum S
-        (fun k => ‖coeff k‖^2 *
-          (‖pv k‖ * ‖pv k‖)) := by
-    rw [hpyth]; apply Finset.sum_congr rfl; intro k _
-    rw [norm_smul, sq]; ring
-  have hL2_bound :
-      Finset.sum S
-        (fun k => ‖coeff k‖^2 *
-          (‖pv k‖ * ‖pv k‖)) < ε * ε := by
-    exact hK₀ n hnK₀ m hmn hnN
-  by_contra hge; push_neg at hge
-  nlinarith [norm_nonneg
-    (Finset.sum S (fun k => coeff k • pv k))]
 
 theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
@@ -3525,130 +3214,6 @@ theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H)
         rw [div_le_div_iff₀ h2C1 two_pos]
         nlinarith
 
-/-- Convergence of PVM step approximations for bounded measurable f.
-
-**Proof structure (session 158):** Outer/inner decomposition + CompleteSpace.
-  1. Reduce to CauchySeq via `cauchySeq_tendsto_of_complete` (H is complete).
-  2. **Outer:** Choose N₁ via `tendsto_proj_Ico_to_id` so ‖x - E([-N₁,N₁))x‖ < ε/(4(C+1)).
-  3. **Inner:** CauchySeq on y = E([-N₁,N₁))x via `cauchySeq_stepApprox_measurable_fixed`.
-  4. **Triangle inequality:** ‖T_m x - T_n x‖ ≤ 2C*‖x-y‖ + ‖T_m y - T_n y‖ < ε.
-
-Session 252: the `cauchySeq_stepApprox_measurable_inner` forward-declaration
-axiom has been eliminated — the proof now calls `cauchySeq_stepApprox_measurable_fixed`
-directly because the file has been reordered so that helper is defined first.
-
-**Session 900: this statement is FALSE.** `stepApprox_convergence_refuted`
-above proves it, from the s800 countermodel one level up — the Dirac PVM on
-`1/3` with the oscillating indicator makes the approximations alternate
-`0, 1, 0, 1, …`. The theorem below is derivable only because the environment
-already contains the refuted `weighted_stepFun_L2_convergence`. It is kept,
-rather than deleted, because every consumer of `integralBounded` currently
-routes through it and deleting it now would break the tree without repairing
-anything; the repair is the road-001 U3a hypothesis change. Do not add new
-consumers. -/
-private theorem stepApprox_convergence (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
-    (hf_meas : Measurable f) :
-    ∀ x, ∃ l, Filter.Tendsto
-      (fun n => (stepApprox E f n) x) Filter.atTop (nhds l) := by
-  -- Reduce to CauchySeq via CompleteSpace (H is complete).
-  intro x
-  apply cauchySeq_tendsto_of_complete
-  -- Extract C and its properties
-  obtain ⟨C, hC_bound⟩ := hf_bdd
-  have hC_nn : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hC_bound 0)
-  -- Outer/inner decomposition (same structure as cauchySeq_stepApprox).
-  rw [Metric.cauchySeq_iff]
-  intro ε hε
-  -- Step 1: E([-n,n))x → x as n → ∞ (from PVM σ-additivity + E(ℝ) = id).
-  have h_proj_tend := tendsto_proj_Ico_to_id E x
-  have h_outer : Filter.Tendsto
-      (fun n : ℕ => ‖x - (E.proj (Ico (-(n : ℝ)) n)).toClm x‖)
-      Filter.atTop (nhds 0) := by
-    have h0 : Filter.Tendsto
-        (fun n : ℕ => x - (E.proj (Ico (-(n : ℝ)) n)).toClm x)
-        Filter.atTop (nhds 0) := by
-      rw [show (0 : H) = x - x from (sub_self x).symm]
-      exact Filter.Tendsto.sub tendsto_const_nhds h_proj_tend
-    rw [show (0 : ℝ) = ‖(0 : H)‖ from by simp]
-    exact h0.norm
-  obtain ⟨N₁, hN₁⟩ := (Filter.Tendsto.eventually h_outer
-    (Metric.ball_mem_nhds 0 (div_pos hε (mul_pos (by norm_num : (0:ℝ) < 4)
-      (show (0:ℝ) < C + 1 from by linarith))))).exists_forall_of_atTop
-  -- Step 2: For fixed N₁, inner CauchySeq on y = E([-N₁,N₁))x
-  set y := (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x
-  have hy_proj : y = (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm y := by
-    show (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x =
-      (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm
-        ((E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x)
-    rw [(E.proj (Ico (-(N₁ : ℝ)) N₁)).apply_apply]
-  -- Inner CauchySeq for bounded measurable f on fixed window.
-  -- Session 252: call `cauchySeq_stepApprox_measurable_fixed` directly (no more axiom).
-  have hcauchy_y : CauchySeq (fun k => (stepApprox E f k) y) :=
-    cauchySeq_stepApprox_measurable_fixed E f C hC_nn hC_bound hf_meas N₁ y hy_proj
-  rw [Metric.cauchySeq_iff] at hcauchy_y
-  obtain ⟨N₂, hN₂⟩ := hcauchy_y (ε / 2) (half_pos hε)
-  -- Step 3: M = max(N₁, N₂) works for the full sequence
-  refine ⟨max N₁ N₂, fun m hm n hn => ?_⟩
-  have hm_N₂ : N₂ ≤ m := le_trans (le_max_right _ _) hm
-  have hn_N₂ : N₂ ≤ n := le_trans (le_max_right _ _) hn
-  rw [dist_eq_norm]
-  -- Decompose: T_m x - T_n x = T_m(x-y) + (T_m y - T_n y) + T_n(y-x)
-  have h1 : (stepApprox E f m) x - (stepApprox E f n) x =
-      (stepApprox E f m) (x - y) +
-      ((stepApprox E f m) y - (stepApprox E f n) y) +
-      (stepApprox E f n) (y - x) := by simp [map_sub]
-  have hxy_small : ‖x - y‖ < ε / (4 * (C + 1)) := by
-    have := hN₁ N₁ (le_refl N₁)
-    rwa [Real.dist_0_eq_abs, abs_of_nonneg (norm_nonneg _)] at this
-  have hinner : ‖(stepApprox E f m) y -
-      (stepApprox E f n) y‖ < ε / 2 := by
-    rw [← dist_eq_norm]; exact hN₂ m hm_N₂ n hn_N₂
-  have htri : ‖(stepApprox E f m) x -
-      (stepApprox E f n) x‖ ≤
-      ‖(stepApprox E f m) (x - y)‖ +
-      ‖(stepApprox E f m) y - (stepApprox E f n) y‖ +
-      ‖(stepApprox E f n) (y - x)‖ := by
-    rw [h1]
-    calc ‖_ + _ + _‖
-        ≤ ‖_ + _‖ + ‖(stepApprox E f n) (y - x)‖ :=
-          norm_add_le _ _
-      _ ≤ (‖(stepApprox E f m) (x - y)‖ +
-           ‖(stepApprox E f m) y -
-            (stepApprox E f n) y‖) +
-          ‖(stepApprox E f n) (y - x)‖ := by
-        gcongr; exact norm_add_le _ _
-      _ = _ := by ring
-  calc ‖(stepApprox E f m) x - (stepApprox E f n) x‖
-      ≤ ‖(stepApprox E f m) (x - y)‖ +
-        ‖(stepApprox E f m) y -
-         (stepApprox E f n) y‖ +
-        ‖(stepApprox E f n) (y - x)‖ := htri
-    _ ≤ C * ‖x - y‖ +
-        ‖(stepApprox E f m) y -
-         (stepApprox E f n) y‖ +
-        C * ‖x - y‖ := by
-        gcongr
-        · exact norm_stepApprox_le E f C hC_nn hC_bound m _
-        · rw [norm_sub_rev]
-          exact norm_stepApprox_le E f C hC_nn hC_bound n _
-    _ = 2 * C * ‖x - y‖ +
-        ‖(stepApprox E f m) y -
-         (stepApprox E f n) y‖ := by ring
-    _ < 2 * C * (ε / (4 * (C + 1))) + ε / 2 := by
-        have hCn : 0 ≤ 2 * C := by linarith
-        have := mul_le_mul_of_nonneg_left
-          (le_of_lt hxy_small) hCn
-        linarith
-    _ ≤ ε := by
-        suffices h : 2 * C * (ε / (4 * (C + 1))) ≤ ε / 2
-          by linarith
-        have h2C1 : (0 : ℝ) < 2 * (C + 1) := by positivity
-        have key : 2 * C * (ε / (4 * (C + 1))) =
-            ε * C / (2 * (C + 1)) := by
-          field_simp; ring
-        rw [key, div_le_div_iff₀ h2C1 two_pos]
-        nlinarith
 
 /-- **Continuous-f variant of `stepApprox_convergence` (session 498, ST-A6).**
 
@@ -3685,43 +3250,6 @@ theorem stepApprox_convergence_continuous (E : ProjectionValuedMeasure H)
   have hC_nn : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hC_bound 0)
   exact cauchySeq_stepApprox E f C hC_nn hC_bound hfc x
 
-/-- **Bounded functional calculus integral** `∫ f dE` for bounded measurable `f : ℝ → ℂ`.
-
-The norm limit of dyadic step approximations `stepApprox E f n`, packaged as a
-continuous linear map `H →L[ℂ] H` via `InnerProductSpace.continuousLinearMapOfBilin`
-on `sesquilinearFormOfBounded`. This is the computational engine behind the spectral
-theorem and the mass-gap definition.
-
-**WARNING — this definition rests on a refuted premise (s800/s801/s900).**
-The measurable-`f` convergence it binds, `stepApprox_convergence`, routes
-through the `weighted_stepFun_L2_convergence` axiom, and that axiom is
-KERNEL-REFUTED, not Mathlib debt: `weighted_stepFun_L2_convergence_refuted`
-(s800) exhibits the countermodel and
-`weighted_stepFun_L2_convergence_general_yields_false` (s801) derives `False`
-from it in the live environment.
-
-Session 900 closed the remaining gap in that story. It is not only the axiom
-that is false — the *convergence statement this body binds* is false too:
-`stepApprox_convergence_refuted` shows the step approximations genuinely fail
-to converge at the Dirac PVM on `1/3` with the s800 oscillating symbol. So
-this definition cannot be repaired by a better proof of the same signature:
-**no construction total on `(bounded, measurable)` exists.** The repair is a
-hypothesis change — uniform continuity, an explicit convergence argument, or
-the Borel grade of `BorelPVM.integralBoundedB`. That is road-001 U3a; the
-carriers are listed by `make warrant-empty`.
-
-Callers whose `f` is in fact continuous should prefer
-`integralBoundedContinuous` (axiom-free, via Heine-Cantor); the two agreed on
-continuous `f` by `integralBoundedContinuous_eq_integralBounded` (deleted s905,
-road-001 step C; the clean-side bridge is `pvmBorelOp_eq_integralBoundedContinuous`).
-
-Charter Layer 1, in-house QFT construction (Yang-Mills charter §1). -/
-noncomputable def integralBounded (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
-    (hf_meas : Measurable f) :
-    H →L[ℂ] H :=
-  have hconv := stepApprox_convergence E f hf_bdd hf_meas
-  InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd hconv)
 
 /-- **Continuous-f variant of `integralBounded` (session 498, ST-A6 Artifact 2).**
 
@@ -3754,22 +3282,6 @@ noncomputable def integralBoundedContinuous (E : ProjectionValuedMeasure H)
   have hconv := stepApprox_convergence_continuous E f hf_bdd hfc
   InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd hconv)
 
-theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
-    {hf_meas : Measurable f}
-    (hconv : ∀ x, ∃ l, Filter.Tendsto
-        (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) :
-    integralBounded E f hf_bdd hf_meas = pvmIntegralOp E f hf_bdd hconv := by
-  ext x
-  apply @ext_inner_right ℂ
-  intro y
-  -- integralBounded unfolds to continuousLinearMapOfBilin(sesquilinearFormOfBounded E f hf_bdd hconv')
-  -- where hconv' is the internal proof derived from stepApprox_convergence.
-  -- By proof irrelevance, hconv' = hconv.
-  change @inner ℂ H _ (InnerProductSpace.continuousLinearMapOfBilin
-    (sesquilinearFormOfBounded E f hf_bdd _) x) y = _
-  rw [InnerProductSpace.continuousLinearMapOfBilin_apply]
-  rfl
 
 /-! ### The property a PVM integral must have, named (s902)
 
@@ -3800,23 +3312,33 @@ private lemma stepApprox_atomWitness_apply (x : ℂ) (n : ℕ) :
   have hx : x = x • (1 : ℂ) := by rw [smul_eq_mul, mul_one]
   rw [hx, map_smul, stepApprox_atomWitness_eq_zero n, smul_zero]
 
-/-- **`integralBounded` is provably NOT a functional calculus.**
+/-- **No step-approximation limit is a functional calculus.**
 
-Not "unproved", not "undetermined": it *fails* the indicator law, at the Dirac
-PVM on `1/3` and `S = {1/3}`. There the step approximations converge — they are
-identically zero, because no dyadic grid point is ever `1/3` — so
-`integralBounded` is genuinely defined and genuinely equal to `0`, while
-`E {1/3}` is the identity.
+Hypothesis form, and strictly stronger than the `integralBounded`-shaped record
+it replaces (s906, road-001 U6): *any* candidate `I` pinned to the limit of the
+dyadic step approximations fails the indicator law, at the Dirac PVM on `1/3`
+with `S = {1/3}`. There the approximations converge — they are identically zero,
+because no dyadic grid point is ever `1/3` (`stepApprox_atomWitness_apply`) — so
+`I` is pinned to `0`, while `E {1/3}` is the identity.
 
-This is the statement road-001's U3a target needs, and it is the reason that
-target is a reconstruction rather than a proof: one cannot prove a property the
-construction does not have. The companion
-`stepApprox_tendsto_atom_of_continuous` shows the same sampler *does* satisfy
-the law's spirit on continuous symbols, which is what makes the resolvent-first
-route the surviving one. -/
-theorem integralBounded_not_indicatorCalculus :
-    ¬ IndicatorCalculusProperty (diracPVM (1 / 3))
-        (fun f hb hm => integralBounded (diracPVM (1 / 3)) f hb hm) := by
+The hypothesis is taken only at the vector `1`, which is all the argument uses,
+so the theorem is stronger than the sampled-everywhere form. It names no deleted
+declaration and no axiom: it stands on the pure kernel set, which is what makes
+it a record of the old construction's defect rather than an artefact of it.
+
+This is the statement road-001 U3a's reconstruction exists to establish, and the
+reason that target is a reconstruction rather than a proof: one cannot prove a
+property the construction does not have. `stepApprox_tendsto_atom_of_continuous`
+shows the same sampler *does* satisfy the law's spirit on continuous symbols —
+which is what makes the resolvent-first route the surviving one — and
+`pvmBorelOpB_isIndicatorCalculus` shows the successor satisfies the law
+outright. -/
+theorem stepApproxLimit_not_indicatorCalculus
+    (I : ∀ f : ℝ → ℂ, (∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) → Measurable f → (ℂ →L[ℂ] ℂ))
+    (hI : ∀ (f : ℝ → ℂ) (hb : ∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) (hm : Measurable f)
+        (l : ℂ), Filter.Tendsto (fun n => (stepApprox (diracPVM (1 / 3)) f n) (1 : ℂ))
+          Filter.atTop (nhds l) → (I f hb hm) (1 : ℂ) = l) :
+    ¬ IndicatorCalculusProperty (diracPVM (1 / 3)) I := by
   intro hcalc
   have hb : ∃ C : ℝ, ∀ t : ℝ,
       ‖(({(1 : ℝ) / 3} : Set ℝ).indicator (fun _ => (1 : ℂ))) t‖ ≤ C :=
@@ -3824,26 +3346,18 @@ theorem integralBounded_not_indicatorCalculus :
   have hm : Measurable (({(1 : ℝ) / 3} : Set ℝ).indicator (fun _ => (1 : ℂ))) :=
     atomWitness_measurable
   have hkey := hcalc {(1 : ℝ) / 3} (measurableSet_singleton _) hb hm
-  -- the left side is 0: the approximations are identically zero, hence converge
-  have hconv : ∀ x : ℂ, ∃ l : ℂ, Filter.Tendsto
-      (fun n => (stepApprox (diracPVM (1 / 3)) atomWitness n) x)
-      Filter.atTop (nhds l) := by
-    intro x
-    refine ⟨0, ?_⟩
-    have : (fun n => (stepApprox (diracPVM (1 / 3)) atomWitness n) x)
-        = fun _ : ℕ => (0 : ℂ) := funext (stepApprox_atomWitness_apply x)
-    rw [this]
+  have hzero : (I (({(1 : ℝ) / 3} : Set ℝ).indicator (fun _ => (1 : ℂ))) hb hm)
+      (1 : ℂ) = 0 := by
+    refine hI _ hb hm 0 ?_
+    -- `atomWitness` IS this indicator, definitionally; `show` crosses that
+    -- bridge, which `rw` will not (PROOF-PATTERNS H2).
+    show Filter.Tendsto
+      (fun n => (stepApprox (diracPVM (1 / 3)) atomWitness n) (1 : ℂ))
+      Filter.atTop (nhds 0)
+    have hconst : (fun n => (stepApprox (diracPVM (1 / 3)) atomWitness n) (1 : ℂ))
+        = fun _ : ℕ => (0 : ℂ) := funext stepApprox_atomWitness_eq_zero
+    rw [hconst]
     exact tendsto_const_nhds
-  have hzero : (integralBounded (diracPVM (1 / 3))
-      (({(1 : ℝ) / 3} : Set ℝ).indicator (fun _ => (1 : ℂ))) hb hm) (1 : ℂ) = 0 := by
-    rw [integralBounded_eq_pvmIntegralOp (diracPVM (1 / 3))
-      (({(1 : ℝ) / 3} : Set ℝ).indicator (fun _ => (1 : ℂ))) hb
-      (hf_meas := hm) hconv]
-    simp only [pvmIntegralOp, LinearMap.mkContinuous_apply]
-    show limUnder Filter.atTop
-      (fun n => (stepApprox (diracPVM (1 / 3)) atomWitness n) (1 : ℂ)) = 0
-    exact (stepApprox_limit_ne_pvm_on_atom.1).limUnder_eq
-  -- the right side is 1
   have hone : ((diracPVM (1 / 3)).proj {(1 : ℝ) / 3}).toClm (1 : ℂ) = 1 :=
     diracPVM_proj_mem (Set.mem_singleton _) 1
   have := congrArg (fun T : ℂ →L[ℂ] ℂ => T (1 : ℂ)) hkey
@@ -3851,7 +3365,32 @@ theorem integralBounded_not_indicatorCalculus :
   rw [hzero, hone] at this
   exact zero_ne_one this
 
-assert_no_sorry integralBounded_not_indicatorCalculus
+/-- Non-vacuity of the premise above: an `I` satisfying `hI` exists, so
+`stepApproxLimit_not_indicatorCalculus` is not refuting an empty hypothesis.
+Same discipline as `IndicatorBddRefutation.IbW` / `IbW_spec` for the other
+refutation core. -/
+noncomputable def stepApproxLimitCandidate (f : ℝ → ℂ)
+    (_hb : ∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) (_hm : Measurable f) : ℂ →L[ℂ] ℂ :=
+  (limUnder Filter.atTop
+      (fun n => (stepApprox (diracPVM (1 / 3)) f n) (1 : ℂ))) •
+    ContinuousLinearMap.id ℂ ℂ
+
+theorem stepApproxLimitCandidate_spec (f : ℝ → ℂ)
+    (hb : ∃ C : ℝ, ∀ t : ℝ, ‖f t‖ ≤ C) (hm : Measurable f) (l : ℂ)
+    (hl : Filter.Tendsto (fun n => (stepApprox (diracPVM (1 / 3)) f n) (1 : ℂ))
+      Filter.atTop (nhds l)) :
+    (stepApproxLimitCandidate f hb hm) (1 : ℂ) = l := by
+  unfold stepApproxLimitCandidate
+  -- `simp` alone normalises `1 / 3` to `3⁻¹` and then `hl` no longer matches;
+  -- `simp only` on the application lemmas keeps the shape `hl` is stated in.
+  simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply,
+    smul_eq_mul, mul_one]
+  exact hl.limUnder_eq
+
+assert_no_sorry stepApproxLimit_not_indicatorCalculus
+assert_no_sorry stepApproxLimitCandidate_spec
+assert_pure_kernel ProjectionValuedMeasure.stepApproxLimit_not_indicatorCalculus
+assert_pure_kernel ProjectionValuedMeasure.stepApproxLimitCandidate_spec
 
 /-- **The other side: the reconstruction SATISFIES the law, for every PVM.**
 
@@ -4598,115 +4137,6 @@ private theorem inner_stepApprox_comp_eq (E : ProjectionValuedMeasure H)
     @inner ℂ H _ ((stepApprox E (f * g) n) x) y := by
   rw [← ContinuousLinearMap.comp_apply, stepApprox_comp]
 
-/-- PVM integral multiplicativity for continuous bounded functions.
-For continuous f, g: (∫f dE) ∘ (∫g dE) = ∫(f·g) dE.
-
-The proof uses:
-1. stepApprox_comp: step functions compose exactly (proved above)
-2. step functions converge to the integral (`stepApprox_convergence`, used
-   directly below; the wrapper `integralBounded_tendsto_stepApprox` was deleted s905)
-3. Continuity of composition and inner product to pass to limits -/
-theorem integralBounded_comp (E : ProjectionValuedMeasure H)
-    (f g : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
-    (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C)
-    {hf_meas : Measurable f} {hg_meas : Measurable g} :
-    (integralBounded E f hf hf_meas).comp (integralBounded E g hg hg_meas) =
-    integralBounded E (f * g) (mul_bdd hf hg) (hf_meas.mul hg_meas) := by
-  -- Strategy: Use ext_inner_right to reduce to inner product equality.
-  -- Then relate integralBounded to pvmIntegralOp (proof irrelevance),
-  -- express as limits of stepApprox sequences, and use stepApprox_comp (proved)
-  -- + limit uniqueness.
-  ext x
-  apply @ext_inner_right ℂ
-  intro y
-  -- Extract convergence proofs from stepApprox_convergence
-  have hconv_f := stepApprox_convergence E f hf hf_meas
-  have hconv_g := stepApprox_convergence E g hg hg_meas
-  have hconv_fg := stepApprox_convergence E (f * g) (mul_bdd hf hg) (hf_meas.mul hg_meas)
-  -- Relate integralBounded to pvmIntegralOp
-  rw [integralBounded_eq_pvmIntegralOp E f hf hconv_f,
-      integralBounded_eq_pvmIntegralOp E g hg hconv_g,
-      integralBounded_eq_pvmIntegralOp E (f * g) (mul_bdd hf hg) hconv_fg]
-  -- Extract specific limits
-  obtain ⟨lg, hlg⟩ := hconv_g x
-  have hg_val : (pvmIntegralOp E g hg hconv_g) x = lg := by
-    simp only [pvmIntegralOp, LinearMap.mkContinuous_apply, pvmIntegralMap]
-    exact hlg.limUnder_eq
-  obtain ⟨lfg, hlfg⟩ := hconv_fg x
-  have hfg_val : (pvmIntegralOp E (f * g) (mul_bdd hf hg) hconv_fg) x = lfg := by
-    simp only [pvmIntegralOp, LinearMap.mkContinuous_apply, pvmIntegralMap]
-    exact hlfg.limUnder_eq
-  -- Obtain convergence of f at lg (the limit of g-approximations at x)
-  obtain ⟨lf_at_lg, hlf_at_lg⟩ := hconv_f lg
-  have hf_at_lg_val : (pvmIntegralOp E f hf hconv_f) lg = lf_at_lg := by
-    simp only [pvmIntegralOp, LinearMap.mkContinuous_apply, pvmIntegralMap]
-    exact hlf_at_lg.limUnder_eq
-  -- LHS = ⟨(∫f dE)((∫g dE)(x)), y⟩ = ⟨(∫f dE)(lg), y⟩ = ⟨lf_at_lg, y⟩
-  -- RHS = ⟨(∫(f*g) dE)(x), y⟩ = ⟨lfg, y⟩
-  simp only [ContinuousLinearMap.comp_apply]
-  rw [hg_val, hf_at_lg_val, hfg_val]
-  -- Show ⟨lf_at_lg, y⟩ = ⟨lfg, y⟩ by showing both are limits of the same sequence
-  -- Define: a_n = stepApprox(f,n)(stepApprox(g,n)(x))
-  set a_n : ℕ → H := fun n => (stepApprox E f n) ((stepApprox E g n) x)
-  -- a_n = stepApprox(f*g,n)(x) by stepApprox_comp
-  have ha_eq : ∀ n, a_n n = (stepApprox E (f * g) n) x := by
-    intro n; exact ContinuousLinearMap.ext_iff.mp (stepApprox_comp E f g n) x
-  -- ⟨a_n, y⟩ → ⟨lfg, y⟩ (since a_n = stepApprox(f*g,n)(x) → lfg)
-  have ha_tends_fg : Filter.Tendsto
-      (fun n => @inner ℂ H _ (a_n n) y) Filter.atTop
-      (nhds (@inner ℂ H _ lfg y)) := by
-    have : Filter.Tendsto a_n Filter.atTop (nhds lfg) := by
-      rw [show a_n = fun n => (stepApprox E (f * g) n) x from funext ha_eq]
-      exact hlfg
-    exact this.inner tendsto_const_nhds
-  -- ⟨a_n, y⟩ = ⟨stepApprox(f,n)(stepApprox(g,n)(x)), y⟩
-  -- → ⟨stepApprox(f,n)(lg), y⟩ + small error
-  -- → ⟨lf_at_lg, y⟩
-  -- We show a_n → lf_at_lg via the diagonal limit argument:
-  -- a_n = T_n(b_n) where T_n = stepApprox(f,n), b_n = stepApprox(g,n)(x) → lg
-  -- T_n(lg) → lf_at_lg, and ‖T_n(b_n) - T_n(lg)‖ ≤ Cf ‖b_n - lg‖ → 0
-  -- So a_n → lf_at_lg
-  obtain ⟨Cf, hCf⟩ := hf
-  have hCf_nn : 0 ≤ Cf := le_trans (norm_nonneg (f 0)) (hCf 0)
-  have ha_tends_lf : Filter.Tendsto a_n Filter.atTop (nhds lf_at_lg) := by
-    rw [Metric.tendsto_atTop]
-    intro ε hε
-    rw [Metric.tendsto_atTop] at hlf_at_lg
-    obtain ⟨N₁, hN₁⟩ := hlf_at_lg (ε / 2) (half_pos hε)
-    rw [Metric.tendsto_atTop] at hlg
-    obtain ⟨N₂, hN₂⟩ := hlg (ε / (2 * (Cf + 1)))
-      (div_pos hε (by positivity))
-    refine ⟨max N₁ N₂, fun n hn => ?_⟩
-    have h1 : ‖(stepApprox E g n) x - lg‖ < ε / (2 * (Cf + 1)) := by
-      rw [← dist_eq_norm]; exact hN₂ n (le_trans (le_max_right _ _) hn)
-    have h2 : ‖(stepApprox E f n) lg - lf_at_lg‖ < ε / 2 := by
-      rw [← dist_eq_norm]; exact hN₁ n (le_trans (le_max_left _ _) hn)
-    calc dist (a_n n) lf_at_lg
-        = ‖a_n n - lf_at_lg‖ := dist_eq_norm _ _
-      _ = ‖((stepApprox E f n) ((stepApprox E g n) x) -
-             (stepApprox E f n) lg) +
-           ((stepApprox E f n) lg - lf_at_lg)‖ := by congr 1; abel
-      _ ≤ ‖(stepApprox E f n) ((stepApprox E g n) x - lg)‖ +
-          ‖(stepApprox E f n) lg - lf_at_lg‖ := by
-          rw [map_sub]; exact norm_add_le _ _
-      _ ≤ Cf * ‖(stepApprox E g n) x - lg‖ +
-          ‖(stepApprox E f n) lg - lf_at_lg‖ :=
-          add_le_add (norm_stepApprox_le E f Cf hCf_nn hCf n _) le_rfl
-      _ < ε := by
-          have hCf_bound : Cf * ‖(stepApprox E g n) x - lg‖ ≤ ε / 2 := by
-            calc Cf * ‖(stepApprox E g n) x - lg‖
-                ≤ Cf * (ε / (2 * (Cf + 1))) :=
-                  mul_le_mul_of_nonneg_left (le_of_lt h1) hCf_nn
-              _ = ε * Cf / (2 * (Cf + 1)) := by ring
-              _ ≤ ε * (Cf + 1) / (2 * (Cf + 1)) := by gcongr; linarith
-              _ = ε / 2 := by field_simp
-          linarith
-  -- Both inner product sequences converge to the same thing by uniqueness
-  have ha_inner_lf : Filter.Tendsto
-      (fun n => @inner ℂ H _ (a_n n) y) Filter.atTop
-      (nhds (@inner ℂ H _ lf_at_lg y)) :=
-    ha_tends_lf.inner tendsto_const_nhds
-  exact tendsto_nhds_unique ha_inner_lf ha_tends_fg
 
 /-! **`integralBounded_comp_continuous` — DELETED session 828**
 (`prop-2026-08-12-007`, executed under Mischa's s826 standing authorization).
@@ -5029,67 +4459,6 @@ private theorem inner_stepApprox_adjoint (E : ProjectionValuedMeasure H)
   -- ⟨E(I_k) x, y⟩ = ⟨x, E(I_k) y⟩
   exact (E.proj _).self_adjoint x y
 
-theorem integralBounded_adjoint (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
-    {hf_meas : Measurable f}
-    (x y : H) :
-    @inner ℂ H _ (integralBounded E f hf hf_meas x) y =
-    @inner ℂ H _ x (integralBounded E (fun t => starRingEnd ℂ (f t)) (conj_bdd hf)
-      (continuous_star.measurable.comp hf_meas) y) := by
-  -- Strategy: Relate integralBounded to pvmIntegralOp (via proof irrelevance),
-  -- then pass inner product through the limit using convergence from stepApprox_convergence.
-  -- The key identity inner_stepApprox_adjoint (proved) gives the step-level equality.
-  set fbar := fun t => starRingEnd ℂ (f t)
-  -- Extract convergence proofs
-  have hfbar_meas : Measurable fbar := continuous_star.measurable.comp hf_meas
-  have hconv_f := stepApprox_convergence E f hf hf_meas
-  have hconv_fbar := stepApprox_convergence E fbar (conj_bdd hf) hfbar_meas
-  -- Relate integralBounded to pvmIntegralOp
-  have hf_eq := integralBounded_eq_pvmIntegralOp (hf_meas := hf_meas) (E := E) (f := f) (hf_bdd := hf) (hconv := hconv_f)
-  have hfbar_eq := integralBounded_eq_pvmIntegralOp (hf_meas := hfbar_meas) (E := E) (f := fbar) (hf_bdd := conj_bdd hf) (hconv := hconv_fbar)
-  rw [hf_eq, hfbar_eq]
-  -- Now pvmIntegralOp x = limUnder(stepApprox f n x), similarly for fbar
-  -- Extract specific limits
-  obtain ⟨lf, hlf⟩ := hconv_f x
-  obtain ⟨lfbar, hlfbar⟩ := hconv_fbar y
-  -- pvmIntegralOp computes as limUnder, which equals the actual limit
-  -- Use uniqueness of limits: the output of pvmIntegralOp converges to
-  -- the same thing as our extracted limit.
-  -- Since integralBounded = pvmIntegralOp (by eq), and stepApprox → the pvmIntegralOp value,
-  -- and stepApprox → lf (by hlf), we get pvmIntegralOp x = lf by limit uniqueness.
-  have hf_val : (pvmIntegralOp E f hf hconv_f) x = lf := by
-    -- pvmIntegralOp x = lim(stepApprox f n x) (definition unfolding)
-    -- The sequence also converges to lf (by hlf)
-    -- By uniqueness: pvmIntegralOp x = lf
-    simp only [pvmIntegralOp, LinearMap.mkContinuous_apply, pvmIntegralMap]
-    exact hlf.limUnder_eq
-  have hfbar_val : (pvmIntegralOp E fbar (conj_bdd hf) hconv_fbar) y = lfbar := by
-    simp only [pvmIntegralOp, LinearMap.mkContinuous_apply, pvmIntegralMap]
-    exact hlfbar.limUnder_eq
-  rw [hf_val, hfbar_val]
-  -- Now show ⟨lf, y⟩ = ⟨x, lfbar⟩
-  -- LHS: ⟨lf, y⟩ = lim_n ⟨stepApprox(f,n)(x), y⟩ by continuity of inner product
-  have hLHS : Filter.Tendsto
-      (fun n => @inner ℂ H _ ((stepApprox E f n) x) y)
-      Filter.atTop (nhds (@inner ℂ H _ lf y)) :=
-    Filter.Tendsto.inner hlf tendsto_const_nhds
-  -- RHS: ⟨x, lfbar⟩ = lim_n ⟨x, stepApprox(fbar,n)(y)⟩ by continuity of inner product
-  have hRHS : Filter.Tendsto
-      (fun n => @inner ℂ H _ x ((stepApprox E fbar n) y))
-      Filter.atTop (nhds (@inner ℂ H _ x lfbar)) :=
-    tendsto_const_nhds.inner hlfbar
-  -- The sequences are equal by inner_stepApprox_adjoint
-  have hstep_eq : ∀ n,
-      @inner ℂ H _ ((stepApprox E f n) x) y =
-      @inner ℂ H _ x ((stepApprox E fbar n) y) :=
-    fun n => inner_stepApprox_adjoint E f n x y
-  -- The RHS sequence, viewed with the LHS values, also converges to ⟨x, lfbar⟩
-  have hRHS' : Filter.Tendsto
-      (fun n => @inner ℂ H _ ((stepApprox E f n) x) y)
-      Filter.atTop (nhds (@inner ℂ H _ x lfbar)) :=
-    hRHS.congr (fun n => (hstep_eq n).symm)
-  -- By uniqueness of limits: ⟨lf, y⟩ = ⟨x, lfbar⟩
-  exact tendsto_nhds_unique hLHS hRHS'
 
 /-! **`integralBounded_adjoint_continuous` — DELETED session 828**
 (`prop-2026-08-12-007`, executed under Mischa's s826 standing authorization).
@@ -5541,52 +4910,27 @@ lemma IbW_spec (E : ProjectionValuedMeasure ℂ) (f : ℝ → ℂ) (l : ℂ)
     (IbW E f) 1 = l := by
   unfold IbW; simp [hl.limUnder_eq]
 
-/-- `integralBounded` at the countermodel is the zero operator for every `N`.
-    This is where the ambient `weighted_stepFun_L2_convergence` enters — through
-    `integralBounded`'s DEFINITION, not as a premise of the argument. -/
-lemma integralBounded_bad_eq_zero (N : ℕ) :
-    (integralBounded (dpvm (1 / 3)) (indicatorBdd bad N)
-      (indicatorBdd_bdd bad N) (indicatorBdd_measurable bad N bad_meas))
-      (1 : ℂ) = 0 := by
-  have hconv : ∀ y : ℂ, ∃ l,
-      Tendsto (fun n => (stepApprox (dpvm (1 / 3)) (indicatorBdd bad N) n) y)
-        atTop (nhds l) := fun y => ⟨0, step_tendsto N y⟩
-  rw [integralBounded_eq_pvmIntegralOp (dpvm (1 / 3)) (indicatorBdd bad N)
-    (indicatorBdd_bdd bad N) hconv]
-  unfold pvmIntegralOp
-  simp only [LinearMap.mkContinuous_apply]
-  exact (step_tendsto N 1).limUnder_eq
 
 end IndicatorBddRefutation
 
-/-- **`integralBounded_indicatorBdd_tendsto_axiom` is FALSE (session 803).**
+/-! ### `integralBounded_indicatorBdd_tendsto_axiom` — the record, after s906
 
-    Hypothesis form, matching `weighted_stepFun_L2_convergence_general_yields_false`
-    above: the axiom's own statement, taken as a premise at `H = ℂ`, yields
-    `False`. The axiom is retained and contained rather than deleted, because
-    its repair is one migration with `weighted_stepFun_L2_convergence`
-    (`prop-2026-08-08-005`), and deleting it unilaterally would break the
-    twenty-one carriers before the destination exists.
-
-    See `IndicatorBddRefutation.dyadic_reading_refuted` for the same fact free
-    of `integralBounded`, hence free of the ambient refuted axiom. -/
-theorem integralBounded_indicatorBdd_tendsto_axiom_yields_false
-    (h : ∀ (E : ProjectionValuedMeasure ℂ) (f : ℝ → ℂ) (hf_meas : Measurable f)
-      (x : ℂ), Filter.Tendsto (fun N : ℕ =>
-        (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)
-          (indicatorBdd_measurable f N hf_meas)) x)
-        Filter.atTop (nhds x)) : False := by
-  have hax := h (IndicatorBddRefutation.dpvm (1 / 3)) IndicatorBddRefutation.bad
-    IndicatorBddRefutation.bad_meas 1
-  simp only [IndicatorBddRefutation.integralBounded_bad_eq_zero] at hax
-  exact one_ne_zero (tendsto_nhds_unique hax tendsto_const_nhds)
+The `integralBounded`-shaped refutation record that stood here (s803–s906) was
+deleted with its subject in road-001 U6: its statement named `integralBounded`,
+which no longer exists, so it could not survive the deletion in any form that
+still said what it said. Nothing is lost. The fact it recorded is
+`IndicatorBddRefutation.dyadic_reading_refuted` above, which states it for EVERY
+construction that reads the dyadic limit (hypothesis form, `assert_pure_kernel`,
+with `IbW` / `IbW_spec` as the non-vacuity witness), and the positive form for
+the successor is `pvmBorelOp_indicatorBdd_tendsto_axiom_form` below. The axiom
+itself was deleted at s905 (road-001 step D); `.refuted-axioms.json` carries
+both refuted PVM axioms as `retired`. -/
 
 assert_no_sorry IndicatorBddRefutation.dyadic_reading_refuted
 assert_no_sorry IndicatorBddRefutation.IbW_spec
 assert_no_sorry IndicatorBddRefutation.control_const_one
 assert_no_sorry IndicatorBddRefutation.control_bad_nonzero
 assert_no_sorry IndicatorBddRefutation.borel_reading_gives_id
-assert_no_sorry integralBounded_indicatorBdd_tendsto_axiom_yields_false
 
 -- The tripwire that makes the refutation load-bearing rather than narrated:
 -- the clean core must not rest on the axiom whose own falsity it is being used
@@ -5875,8 +5219,6 @@ assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq
 -- `stepApprox_convergence` rests on it, so both pass this guard while still
 -- carrying that axiom. The AXIOM-free certification of the continuous-f route
 -- lives in `PVMIntegrationAxiomAudit.lean` via the stronger `assert_not_axiom`.
-assert_no_sorry ProjectionValuedMeasure.weighted_stepFun_L2_convergence
-assert_no_sorry ProjectionValuedMeasure.stepApprox_convergence
 -- s660: ℂ-linearity of the axiom-free continuous functional calculus
 -- (genuinely axiom-clean — verified `#print axioms` shows only propext/Classical/Quot,
 --  no `weighted_stepFun_L2_convergence`).

@@ -156,14 +156,16 @@ assert_pure_kernel norm_integralBoundedContinuous_window_clamp_le
 --       BY DESIGN — deletion, not rename (the s797 `spectral_theorem_axiom`
 --       precedent). No positive control for (2) can exist any more.
 --
--- POSITIVE CONTROL first, for (1): the measurable `integralBounded` is known to
--- carry it (definition → stepApprox_convergence → (1)). Until s905 the control
--- sat on `integralUnbounded` and covered (2) as well; that bloc was deleted at
--- road-001 step D. If this line ever fails, the axiom was renamed/retired and
--- every matching pin below must be re-audited — this is what keeps string pins
--- from rotting into vacuous truths.
-assert_uses_axiom_matching integralBounded uses
-  "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence"
+-- POSITIVE CONTROL for (1) — REMOVED s906 (road-001 U6), because its subject is
+-- gone. The control sat on the measurable `integralBounded`, which carried (1)
+-- through its definition; U6 deleted the axiom and the construction together, so
+-- the line could no longer resolve. There is no replacement positive control for
+-- (1) for the same reason there is none for (2): a control needs a live carrier,
+-- and a retired axiom has none. What replaces both is an absence check one level
+-- up — `assert_axiom_retired` on each of the two names in `PhysProof.lean` —
+-- which fails the build if either axiom is ever re-declared, and so keeps every
+-- pin below honestly vacuous rather than unwatched. The pins themselves are kept
+-- as the record of what was certified clean while the axioms were live.
 
 -- Leg 1-2: the clamp symbol, its pointwise facts, the clamped integrals.
 assert_pure_kernel clampId
