@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generated_at": "2026-09-19T16:15:07Z",
+  "generated_at": "2026-09-19T23:04:52Z",
   "sessions_audited": 10,
-  "directives_total": 49,
+  "directives_total": 48,
   "counts_by_status": {
-    "unaudited": 43,
-    "warn": 1,
-    "pass": 5
+    "unaudited": 42,
+    "warn": 2,
+    "pass": 4
   },
   "results": [
     {
@@ -59,13 +59,6 @@
       "rule": null
     },
     {
-      "directive": "[2026-08-12 s826] **Execute the whole `weighted_stepFun_L2_convergence`",
-      "status": "unaudited",
-      "evidence": "no rule registered",
-      "count": 0,
-      "rule": null
-    },
-    {
       "directive": "[2026-08-12 s826] **`prop-2026-08-08-003` (the jointly-inconsistent",
       "status": "unaudited",
       "evidence": "no rule registered",
@@ -89,15 +82,15 @@
     {
       "directive": "[pre-s310] Let `make end` emit `session_end` automatically \u2014 it handles the lifecycle.",
       "status": "warn",
-      "evidence": "4 session_end events \u2014 verify not manual",
-      "count": 4,
+      "evidence": "2 session_end events \u2014 verify not manual",
+      "count": 2,
       "rule": "audit_no_manual_session_end"
     },
     {
       "directive": "[pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.",
       "status": "pass",
-      "evidence": "~3.9 SVG/session (29 feed + 10 session artworks over 10 sessions; target 1)",
-      "count": 3,
+      "evidence": "~2.4 SVG/session (14 feed + 10 session artworks over 10 sessions; target 1)",
+      "count": 2,
       "rule": "audit_svg_emissions"
     },
     {
@@ -144,8 +137,8 @@
     },
     {
       "directive": "[pre-s310] Auto-deploy on smoke pass: commit + push + `make deploy` to the live dashboard.",
-      "status": "pass",
-      "evidence": "4 dashboard commits, 2 deploys",
+      "status": "warn",
+      "evidence": "2 dashboard commits, 0 deploys detected",
       "count": 2,
       "rule": "audit_auto_deploy"
     },

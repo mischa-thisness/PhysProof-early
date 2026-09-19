@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-01T05:51:24.850613+00:00",
+  "generated": "2026-09-19T22:51:44.949827+00:00",
   "positive_controls_present": true,
   "known_structures": {
     "ProjectionValuedMeasure": {
@@ -24,21 +24,6 @@
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
       "reason": "statement names flagged structure ProjectionValuedMeasure",
       "note": "existence over the all-sets structure \u2014 not provable in ZFC as quantified, false under CH at continuous-spectrum instances (s733 \u00a70; docstring carries the finding since s736)"
-    },
-    "weighted_stepFun_L2_convergence": {
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "reason": "statement names flagged structure ProjectionValuedMeasure",
-      "note": "PVM-integration axiom over the all-sets structure (ST-A7 program territory; kept by design)"
-    },
-    "integralBounded_indicatorBdd_tendsto_axiom": {
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "reason": "statement names flagged structure ProjectionValuedMeasure",
-      "note": "PVM-integration axiom over the all-sets structure (ditto)"
-    },
-    "tendsto_product_tfc_axiom": {
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "reason": "statement names flagged structure ProjectionValuedMeasure",
-      "note": "same drawer (program non-goal, path (a) territory)"
     },
     "freeScalarField_jointSpectralMeasure_axiom": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -107,7 +92,7 @@
     }
   },
   "summary": {
-    "known": 7,
+    "known": 4,
     "triaged": 11,
     "new": 1
   }

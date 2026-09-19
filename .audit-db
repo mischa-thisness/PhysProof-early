@@ -1,15 +1,15 @@
 {
-  "generated": "2026-09-17T17:12:19.217090",
+  "generated": "2026-09-19T15:16:50.245169",
   "stats": {
-    "total_findings": 18,
+    "total_findings": 36,
     "critical": 0,
     "high": 0,
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 429,
-    "files_with_findings": 8,
-    "files_clean": 421,
+    "files_audited": 440,
+    "files_with_findings": 13,
+    "files_clean": 427,
     "integrity_avg": 97
   },
   "findings": [
@@ -17,8 +17,133 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2147,
-      "declaration": "functionalCalculus_polynomial"
+      "line": 1893,
+      "declaration": "polyFun"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 386,
+      "declaration": "unbounded_verification_asymmetry"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 388,
+      "declaration": "unbounded_verification_asymmetry"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 390,
+      "declaration": "unbounded_verification_asymmetry"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 392,
+      "declaration": "unbounded_verification_asymmetry"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "line": 394,
+      "declaration": "unbounded_verification_asymmetry"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 331,
+      "declaration": "sqrt_search_exceeds_universe"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 333,
+      "declaration": "sqrt_search_exceeds_universe"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "line": 335,
+      "declaration": "sqrt_search_exceeds_universe"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 509,
+      "declaration": "inNP_const_true"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 511,
+      "declaration": "inNP_const_true"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 513,
+      "declaration": "inNP_const_true"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 515,
+      "declaration": "inNP_const_true"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "line": 517,
+      "declaration": "inNP_const_true"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 614,
+      "declaration": "first_moment_constant_bracket"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 616,
+      "declaration": "first_moment_constant_bracket"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 618,
+      "declaration": "first_moment_constant_bracket"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 620,
+      "declaration": "first_moment_constant_bracket"
+    },
+    {
+      "type": "axiom-trace",
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 848,
+      "declaration": "pvsnpPermanentGaps"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
@@ -37,23 +162,23 @@
     },
     {
       "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1384,
+      "line": 1614,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1386,
+      "line": 1616,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1388,
+      "line": 1618,
       "declaration": "freeScalarField_twoPoint"
     },
     {
@@ -94,7 +219,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1533,
+      "line": 1609,
       "declaration": "lattice_to_wightman_unconditional"
     },
     {
@@ -108,28 +233,28 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 859,
+      "line": 908,
+      "declaration": "yang_mills_it_from_bit"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 910,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 861,
+      "line": 913,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 863,
-      "declaration": "yang_mills_it_from_bit"
-    },
-    {
-      "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
-      "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 865,
+      "line": 915,
       "declaration": "yang_mills_it_from_bit"
     }
   ],
@@ -191,6 +316,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/Distribution/OVDAdjointCounterexample.lean",
+      "id": "ovd_adjoint_counterexample",
+      "label": "Adjoint existence is a field, not a theorem",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-17"
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
@@ -613,6 +748,26 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+      "id": "dyadic_averaged_sampling",
+      "label": "One-point dyadic rules and Lebesgue averaging die at a Dirac (DyadicAveragedSampling)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-15"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+      "id": "dyadic_filtration",
+      "label": "Dyadic filtration and the cell-averaged rule (DyadicFiltration)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-15"
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
       "id": "hille_yosida",
       "label": "Hille-Yosida Theorem",
@@ -639,6 +794,16 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+      "id": "off_diag_operator",
+      "label": "Spectral integral operator off the diagonal (OffDiagOperator)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-15"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
@@ -1047,6 +1212,46 @@
       "auditDate": "2026-07-29"
     },
     {
+      "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+      "id": "bounded_verification_asymmetry",
+      "label": "Bounded Verification Asymmetry (the polynomial haystack)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-11"
+    },
+    {
+      "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+      "id": "physical_search_budget",
+      "label": "Physical Search Budget (2^n against the universe)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-11"
+    },
+    {
+      "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "id": "poly_time",
+      "label": "P and NP over Mathlib's TM2 (P \u2286 NP)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-11"
+    },
+    {
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "id": "random_sat_first_moment",
+      "label": "Random 3-SAT, First Moment (the 7/8 clause and its threshold)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-11"
+    },
+    {
       "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
       "id": "certified_approx",
       "label": "Certified Approximation",
@@ -1313,6 +1518,14 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+      "id": "fuel_bounded_agree_bf",
+      "label": "Fuel-Bounded Agreement on the Brainfuck Interpreter (it_from_bit as an instance)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
       "id": "hidden_symmetry",
       "label": "Hidden Symmetry (Gullstrand\u2013Painlev\u00e9 pullback)",
@@ -1572,6 +1785,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-08-22"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "id": "p_vs_np_compiled",
+      "label": "P versus NP, Compiled (the polynomial haystack)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-11"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
@@ -3196,7 +3419,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-09-17"
+      "auditDate": "2026-09-19"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -3309,7 +3532,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-09-17"
+      "auditDate": "2026-09-19"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -4083,6 +4306,16 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "id": "sat_hardness_test",
+      "label": "Random 3-SAT Hardness Validation (the P versus NP paper's experiment)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-09-11"
     },
     {
       "file": "PhysProof/Validation/SolarComputeTest.lean",

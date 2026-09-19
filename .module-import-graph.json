@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-19T16:14:50.259244+00:00",
+  "generated": "2026-09-19T23:04:35.148269+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -14,6 +14,7 @@
     "PhysProof.Analysis.Distribution.TemperedDistribution",
     "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
     "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+    "PhysProof.Analysis.Hermitian.CauchyInterlacing",
     "PhysProof.Analysis.Hermitian.CourantFischerMinMax",
     "PhysProof.Analysis.HilbertSchmidt",
     "PhysProof.Analysis.Matrix.DeterminantDerivative",
@@ -37,6 +38,7 @@
     "PhysProof.Analysis.UnboundedOperator.Basic",
     "PhysProof.Analysis.UnboundedOperator.BorelPVM",
     "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication",
+    "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
     "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
     "PhysProof.Analysis.UnboundedOperator.Closure",
     "PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2",
@@ -117,6 +119,7 @@
     "PhysProof.Foundations.ComputableAnalysis.NeuralGapAxiomAudit",
     "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection",
     "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+    "PhysProof.Foundations.ComputableAnalysis.SturmCount",
     "PhysProof.Foundations.ConstructorTheory.ImpossibilityTriangle",
     "PhysProof.Foundations.ConstructorTheory.InformationMedium",
     "PhysProof.Foundations.ConstructorTheory.MassGapAsImpossibility",
@@ -553,6 +556,10 @@
       "to": "PhysProof.Linter"
     },
     {
+      "from": "PhysProof.Analysis.Hermitian.CauchyInterlacing",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Analysis.Matrix.DeterminantDerivative",
       "to": "PhysProof.Util.AssertPureKernel"
     },
@@ -667,6 +674,18 @@
     {
       "from": "PhysProof.Analysis.UnboundedOperator.BorelPVM",
       "to": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
+      "to": "PhysProof.Analysis.UnboundedOperator.PVMIntegration"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
+      "to": "PhysProof.Analysis.UnboundedOperator.OffDiagOperator"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
@@ -1426,6 +1445,18 @@
     },
     {
       "from": "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.ComputableAnalysis.SturmCount",
+      "to": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral"
+    },
+    {
+      "from": "PhysProof.Foundations.ComputableAnalysis.SturmCount",
+      "to": "PhysProof.Analysis.Hermitian.CauchyInterlacing"
+    },
+    {
+      "from": "PhysProof.Foundations.ComputableAnalysis.SturmCount",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -4638,24 +4669,24 @@
     }
   ],
   "stats": {
-    "node_count": 440,
-    "edge_count": 1048,
-    "external_count": 313,
-    "total_bytes": 16153243,
-    "avg_bytes_per_module": 36711.9,
-    "root_count": 142,
+    "node_count": 443,
+    "edge_count": 1055,
+    "external_count": 314,
+    "total_bytes": 16203656,
+    "avg_bytes_per_module": 36577.1,
+    "root_count": 143,
     "leaf_count": 40,
-    "max_fan_in": 166,
+    "max_fan_in": 169,
     "max_fan_out": 18,
     "subareas": {
       "Algebra": 6,
-      "Analysis": 66,
+      "Analysis": 68,
       "Axioms": 1,
       "Bridge": 1,
       "CategoryTheory": 1,
       "Combinatorics": 1,
       "Computable": 1,
-      "Foundations": 131,
+      "Foundations": 132,
       "Geometry": 31,
       "Interactive": 1,
       "root": 1,
@@ -4669,7 +4700,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        272
+        275
       ],
       [
         "Mathlib",
@@ -4708,16 +4739,16 @@
         7
       ],
       [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        7
+      ],
+      [
         "Mathlib.MeasureTheory.Integral.DominatedConvergence",
         7
       ],
       [
         "Mathlib.Analysis.Real.Pi.Bounds",
         7
-      ],
-      [
-        "Mathlib.Analysis.InnerProductSpace.PiL2",
-        6
       ],
       [
         "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
@@ -4749,6 +4780,10 @@
       ],
       [
         "Mathlib.MeasureTheory.Measure.MeasureSpace",
+        5
+      ],
+      [
+        "Mathlib.Analysis.Matrix.Spectrum",
         5
       ],
       [
@@ -4822,16 +4857,12 @@
       [
         "Mathlib.Data.Fintype.BigOperators",
         4
-      ],
-      [
-        "Mathlib.Analysis.Matrix.Spectrum",
-        4
       ]
     ],
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        166
+        169
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -4855,7 +4886,7 @@
       ],
       [
         "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
-        12
+        13
       ],
       [
         "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
@@ -5000,6 +5031,7 @@
     "PhysProof.Analysis.Measure.SignedRiesz",
     "PhysProof.Analysis.PerronFrobenius",
     "PhysProof.Analysis.SpectralGap.CorrelationDecay",
+    "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
     "PhysProof.Analysis.UnboundedOperator.DiagonalCPTInstance",
     "PhysProof.Analysis.UnboundedOperator.DiagonalGapOnHilbertBasis",
     "PhysProof.Analysis.UnboundedOperator.DyadicAveragedSampling",
@@ -5007,7 +5039,6 @@
     "PhysProof.Analysis.UnboundedOperator.HilleYosida",
     "PhysProof.Analysis.UnboundedOperator.MassGapToyModel",
     "PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum",
-    "PhysProof.Analysis.UnboundedOperator.OffDiagOperator",
     "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
     "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
     "PhysProof.Bridge.QuantumInfoBridge",
@@ -5021,6 +5052,7 @@
     "PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1",
     "PhysProof.Foundations.ComputableAnalysis.NeuralGapAxiomAudit",
     "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+    "PhysProof.Foundations.ComputableAnalysis.SturmCount",
     "PhysProof.Foundations.ConstructorTheory.ImpossibilityTriangle",
     "PhysProof.Foundations.Holography.AreaTheorem",
     "PhysProof.Foundations.Holography.AreaTheoremGW250114",

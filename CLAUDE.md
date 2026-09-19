@@ -284,19 +284,19 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-19T10:19:49-06:00 -->
+<!-- Last updated: 2026-09-19T17:04:52-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 32 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 39 (= open + permanent)
-- Done: 644 — 549 genuine · 74 axiom-discharged · 21 specified (conditional-form)
-- Done (historical): 821 — 154 excluded as stale: 127 vanished, 23 missing-file, 4 now-axiom (provenance recount 2026-06-16)
+- Done: 649 — 554 genuine · 74 axiom-discharged · 21 specified (conditional-form)
+- Done (historical): 821 — 158 excluded as stale: 132 vanished, 23 missing-file, 3 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 7
 - Blocked: 0
@@ -317,15 +317,16 @@ Build completed successfully.
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       905 sessions
+       906 sessions
 
 ### Next Priority
-1. **Step E of road-001 (U6):** delete `integralBounded`, its `_adjoint`/
-   `_comp`/`_eq_pvmIntegralOp`, `stepApprox_convergence`, `_fixed`, and restate
-   the three refutation artifacts over their already-landed axiom-free cores;
-   delete `weighted_stepFun_L2_convergence`, the gate block, the 111 ident-form
-   pins; registry → `retired`; DIRECTIVES s826 → superseded (and note that its
-   own trigger was unobservable). Full build. Then `make warrant-empty` reads 0
-   and the trust floor moves.
-2. **Retire `countEigsBelow_eq_spectrum_count`** (the private `hminors`-form
+1. **The `IsSturmCount` question is now answered, and the answer closes a door.**
+   The bisection theorems keep their tridiagonality hypothesis permanently, not
+   provisionally: the statement that would remove it is false. If a general
+   computable-spectrum path is wanted, it needs a different route — a
+   no-two-consecutive-vanishing-minors guard, or a perturbation argument that
+   moves the threshold off the bad set. Worth a road of its own, and worth
+   scoping with a counterexample search first.
+
+2. **`CauchyInterlacing.lean` has exactly one consumer.** `SturmCount` imports
 - …(truncated — see latest journal)

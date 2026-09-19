@@ -1,9 +1,9 @@
 {
-  "generated": "2026-09-17T17:12:17.789598",
+  "generated": "2026-09-19T15:16:48.655563",
   "stats": {
     "active_gaps": 6,
-    "total_file_mentions": 14,
-    "total_blocked_sorrys": 5
+    "total_file_mentions": 15,
+    "total_blocked_sorrys": 4
   },
   "gaps": {
     "symmetric_power_inner_product": {
@@ -76,7 +76,7 @@
         {
           "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
           "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-          "line": 460
+          "line": 587
         }
       ],
       "pr_references": [],
@@ -103,6 +103,11 @@
       "mathlib_area": "(various)",
       "file_mentions": [
         {
+          "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+          "line": 141,
+          "comment": "diffRationale: Three ingredients Mathlib lacks had to be built in-house: the exhaustion iSup_n dyadicSigma n = Borel(R) (a floor-function argument on Iio a), the identification of the comap conditiona"
+        },
+        {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
           "line": 310,
           "comment": "-- Ingredient D's Mathlib gap; iter-7's def captures the"
@@ -119,12 +124,12 @@
         },
         {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 1194,
+          "line": 1217,
           "comment": "-- LCQFT framework not yet in Mathlib)"
         },
         {
           "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-          "line": 5808,
+          "line": 5848,
           "comment": "--   Not in Mathlib v4.30 as of this session. Full proof:"
         },
         {
@@ -144,11 +149,6 @@
         }
       ],
       "blocked_sorrys": [
-        {
-          "name": "bisectLimit_is_eigenvalue",
-          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-          "line": 1131
-        },
         {
           "name": "horizontalLift_exists_unconditional",
           "file": "PhysProof/Geometry/FiberBundle/Connection.lean",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-19T10:14:06.349127",
+  "generated": "2026-09-19T17:03:51.844812",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -39638,6 +39638,24 @@
       "session": 905,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked: improving on the inherited plan rather than executing it.** s905's",
+      "session": 906,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: running the control the other way.** Three of this session's four",
+      "session": 906,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't work: trusting a report's prescribed action.** The recon fleet's",
+      "session": 906,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -43742,301 +43760,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "Resuming the battery-interrupted session at Batch 1 of the audit integration. Two of the four axiom retirements landed o",
-      "description": "--target"
-    },
-    {
-      "type": "strategy",
-      "context": "batch-1-soundness",
-      "description": "Resuming the battery-interrupted run at Batch 1 of the audit integration. Two of four axiom retirements landed 2026-09-07; the bisection pair and S4-S8 did not. Six agents re-verify each finding against HEAD before any line is edited, because the tree moved after the audit and a defect already gone "
-    },
-    {
-      "type": "discovery",
-      "context": "hWfPC",
-      "description": "S5 confirmed hWfPC unsatisfiable on [propext] alone, and then refuted the AUDIT'S OWN proposed fix. Setting pc = length at the halting state breaks haltSimulation_of_halt, which needs pc < length. The minimal repair is hHaltPC : s_n.pc < length, and a probe re-proves both multiStepSimulation and the"
-    },
-    {
-      "type": "discovery",
-      "context": "bisect-hypothesis-form",
-      "description": "S3 converted both bisection refutations to HYPOTHESIS form and they compile pure kernel: [propext, Classical.choice, Quot.sound] with assert_pure_kernel passing. That is the shape that matters, because it survives the axioms' deletion. The consumer sweep found no Lean proof anywhere outside the two "
-    },
-    {
-      "type": "pattern",
-      "context": "freeScalarField_fieldMap_map_add",
-      "description": "S8 found the strongest argument is not a new probe but a precedent already in the tree. creation_adjoint_axiom was deleted as FALSE at s650 and ccr_axiom at s651, both by the same dite(Memlp) escape mechanism, both with an in-file NOTE naming the same escaper. This axiom is the third member of that "
-    },
-    {
-      "type": "discovery",
-      "context": "kernel-trust-gate",
-      "description": "S4 found the gate that was supposed to catch this, and why it could not. kernel-trust-gate IS in INTEGRITY_CHECKS. It fires only on critical findings, and it explicitly SOFTENS the two implemented_by findings from medium to low with the rationale 'file discloses compiler trust elsewhere'. Its own de"
-    },
-    {
-      "type": "discovery",
-      "context": "dashboard-divergence",
-      "description": "Checked the deploy guardrail before honouring it, and the ground has moved. The integration prompt forbids make deploy because the live dashboard was published from a git head present in neither this repo nor origin. Today /api/atlas/manifest reports sources.gitHead = a1d69174e, and git cat-file res"
-    },
-    {
-      "type": "strategy",
-      "context": "session_903",
-      "description": "session 903: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_903",
-      "description": "Session 903 plan under an art-per-activity mandate: (W1) state fuel-bounded agreement DIRECTLY on the BF interpreter so a_self_exported_algorithm_exists stops being an analogy and it_from_bit becomes its instance; (W2) road-001 U3a \u2014 test midpoint vs cell-averaged dyadic sampling against no_limit_at"
-    },
-    {
-      "type": "strategy",
-      "context": "end-session.sh",
-      "description": "W3 item 1 (prop-2026-08-30-004 a): the s891 box already names make deploy, but it reads HEAD even when Phase D had nothing to commit, so a second make end re-warns about a commit that may be another session's; and it never emits the pipeline_step the proposal asked for. Plan: gate on a fresh commit,"
-    },
-    {
-      "type": "strategy",
-      "context": "FuelBoundedAgreeBF",
-      "description": "Stating fuel-bounded agreement directly on the BF interpreter (bfRunOnInput), not via Partrec codes: BFFuelBoundedAgree S fuel p p' as a Finset-bounded forall over Option (List UInt8) equalities, so Decidable is inferred; BFFuelBoundedMeets generalised over an encoder alpha -> List UInt8 so the gap "
-    },
-    {
-      "type": "strategy",
-      "context": "emission-compliance.py",
-      "description": "W3 item 2 (prop-2026-08-19-002): record_session dedupes by session number and appends, so whichever make end runs LAST owns the row \u2014 s851 saw 100/100 (25 activity) replaced by 22/100 (2 activity) from the post-close-out window. Plan: at --record time, compare the incoming window's manual_activity w"
-    },
-    {
-      "type": "discovery",
-      "context": "bfRun_add_of_eq_some",
-      "description": "The carry-forward's named risk \u2014 fuel monotonicity of a halted BF run \u2014 closed on the first probe: bfRun is structural recursion on fuel, so induction on k generalising p and s works with the base case forced to p = [] by bfRun p s 0 = some t (List.isEmpty_iff) and bfRun [] s n = some s, and the ste"
-    },
-    {
-      "type": "pattern",
-      "context": "FuelBoundedAgreeBF",
-      "description": "Pattern worth keeping: state a fuel-bounded specification predicate generalised over an encoder (alpha -> List UInt8) rather than on raw inputs, so the oracle lives on the physics type and correctness theorems of the form 'bfRunOnInput p (enc a) fuel = spec a' become instances by eta-expansion. The "
-    },
-    {
-      "type": "strategy",
-      "context": "road-001-U3a",
-      "description": "s903 plan: the s900 countermodel kills LEFT-ENDPOINT sampling because a Dirac mass at 1/3 sits inside a cell whose left endpoint hops along the truncations of 1/3, and an indicator that is hot on every other hop makes the readings alternate. Any rule that samples ONE point per cell has the same expo"
-    },
-    {
-      "type": "strategy",
-      "context": "session_904",
-      "description": "session 904: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "p_vs_np_compiled",
-      "description": "Session 904 plan: The Polynomial Haystack, Compiled (paper 14, slug /p-vs-np). Mischa asked what P = NP is and how PhysProof solves it. Honest answer: it does not, nobody has. Deliverables: Foundations/Complexity/{PolyTime, BoundedVerificationAsymmetry, RandomSAT, PhysicalSearchBudget}.lean (P and N"
-    },
-    {
-      "type": "discovery",
-      "context": "exponentiation_threshold",
-      "description": "Lean 4.30's exponentiation.threshold (256) silently stops norm_num from evaluating 7^330 and 2^398: the goal survives unsolved with the power intact and no error names the cause. set_option exponentiation.threshold 1000 in lifts the guard; it assumes nothing. Three RandomSAT cells and the two Lloyd "
-    },
-    {
-      "type": "discovery",
-      "context": "p4_refuted",
-      "description": "Pre-registered P4 (search >= 100x verification at n = 60 on decisions and propagations) is REFUTED by the run: median decisions 55 [48, 65] sit below the 768 literal evaluations of one verification. The registration compared branch nodes with literal evaluations. Like-for-like (literal evaluations b"
-    },
-    {
-      "type": "pattern",
-      "context": "probe_then_promote_headers",
-      "description": "Probe-then-promote at scale: every headline statement of four modules was elaborated in scratch under lake env lean first (three compile rounds, the only real failures being show-vs-instances transparency in rw and Lean's exponentiation.threshold), so the four worktree agents spent their tokens on t"
-    },
-    {
-      "type": "strategy",
-      "context": "session_904_closeout",
-      "description": "Session 904 resumed by a recovery session after the 07:58 shutdown. What survived: the tree (full build clean at 07:55 and again at 19:12, 8747 jobs), the six modules identical to the four agent branches, the paper (render 0 errors, 9/9 canvases, self-check 14/14), the experiment (self-test 0 failur"
-    },
-    {
-      "type": "discovery",
-      "context": "grep_dash_P_portability",
-      "description": "Sixth macOS portability bug, found by reading a SUCCESS message: the deploy printed '(push-dashboard failed)' right after printing that the dashboard synced and 831 journals pushed. push-dashboard.sh ended with grep -oP 'session-\\K\\d+'; BSD grep rejects -P, so LATEST_SESSION was empty, the script's "
-    },
-    {
-      "type": "pattern",
-      "context": "one_metric_per_subtraction",
-      "description": "Pattern from the s904 close-out, and the shape of three of its four bugs: a defect hides wherever two names for nearly-the-same quantity meet an operator. NEW_PROOFS subtracted the honest count from the raw count; P4 compared branch decisions with literal evaluations; the paper prose compared one pe"
-    },
-    {
-      "type": "strategy",
-      "context": "session_905m",
-      "description": "session 905m: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "road-001-U3a",
-      "description": "Session 905 play: road-001 U3a, first and alone, per s903 W2's plan. New file DyadicAveragedSampling.lean: (1) the two kill-predictions as kernel-checked counterexample theorems \u2014 a midpoint rule at an odd dyadic level is the left-endpoint rule at the next even level, so it inherits the 0,1,0,1 osci"
-    },
-    {
-      "type": "discovery",
-      "context": "road-001-U3a",
-      "description": "The named risk of s903 W2 is answered, and the answer reshapes U3a. pvmIntegralOp's hconv is not stated over any measure family: it is strong convergence of the left-endpoint operators, per vector \u2014 forall x, exists l, stepApprox E f n x -> l \u2014 so the primitive is hard-wired to one sampling rule. Co"
-    },
-    {
-      "type": "strategy",
-      "context": "road-001-U3a",
-      "description": "Factor the Dirac-at-0 collapse into one lemma over an arbitrary coefficient sequence (pointPVM_zero_cell_sum: the level-n dyadic sum at delta_0 applied to 1 is the coefficient of cell index n*2^n). Every one-point rule \u2014 offset-alpha, midpoint, an arbitrary per-cell sample map samp : level -> cell -"
-    },
-    {
-      "type": "discovery",
-      "context": "offsetApprox_convergence_refuted",
-      "description": "The in-cell constraints 0 <= alpha and alpha < 1 in the promoted skeleton are unused: at delta_0 the offset rule reads f(alpha/2^n) for every real alpha, and the refutation needs only alpha > 0 (injectivity of n -> alpha/2^n via pow_right_injective). Dropped both from offsetApprox_pointPVM_zero and "
-    },
-    {
-      "type": "pattern",
-      "context": "onePointApprox",
-      "description": "W2's one-point-per-cell reframing is now a definition: onePointApprox E f samp n with samp : level -> cell index -> sample point, and offsetApprox E f alpha n = onePointApprox E f (fun m ik => ik/2^m + alpha/2^m) n by push_cast; rfl. The general refutation onePointApprox_convergence_refuted needs on"
-    },
-    {
-      "type": "strategy",
-      "context": "DyadicFiltration",
-      "description": "road-001 U3a scalar half: route the cell-averaged rule through Mathlib's Levy upward theorem (Integrable.tendsto_ae_condExp) rather than a hand-built martingale argument. The one fact Mathlib does not supply is that the dyadic comap sigma-algebras exhaust Borel(R); proving iSup = Borel via Iio a = u"
-    },
-    {
-      "type": "discovery",
-      "context": "cellAvg_ae_eq_condExp",
-      "description": "Mathlib has no conditional-expectation lemma for a sigma-algebra generated by a countable partition (grep of ConditionalExpectation/ and Probability/ finds only comap uses in RadonNikodym and BorelCantelli), so the cell-average identification goes through ae_eq_condExp_of_forall_setIntegral_eq. The "
-    },
-    {
-      "type": "pattern",
-      "context": "cellAvg",
-      "description": "Reusable idiom for any sigma-algebra generated by a countable partition: define the level map into a countable type (here dyadicLevel : R -> Z), take the sigma-algebra as comap of top along it, and define every partition-constant function as (phi \u2218 level) with phi out of the countable type. Then Mea"
-    },
-    {
-      "type": "strategy",
-      "context": "offDiagOp",
-      "description": "U3a: bypassing the sampling rule entirely. For simple s the off-diagonal integral is a finite fibre sum sum_c c*<x,E(s^-1{c})y> (SimpleFunc.integral_eq_sum + polarization per fibre); sesquilinearity and the SHARP bound |B_s| <= C|x||y| (Cauchy-Schwarz over fibres, sum |E(A_c)x|^2 = mu_x(union) <= |x"
-    },
-    {
-      "type": "discovery",
-      "context": "norm_offDiagIntegral_le",
-      "description": "The sharp Reed-Simon constant is reachable without any operator algebra. Scaling the quadratic polarisation bound C(|x|^2+|y|^2) at t^2=|y|/|x| gives only 2C|x||y|; the sharp C|x||y| comes from the fibre-sum formula for simple symbols plus a finite Cauchy-Schwarz over the spectral fibres, where sum_"
-    },
-    {
-      "type": "strategy",
-      "context": "session_904",
-      "description": "session 904: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session-904",
-      "description": "PLAY: the ranked #1 adjointFieldMap_vec is the honest hole left by the FALSE adjointFieldMap_exists_axiom (deleted 2026-09-07). Its spec is refutable for ANY definition at the s903 counter-model (\u2113\u00b2, functional x\u21a6m on the basis is unbounded, so no Riesz vector exists) \u2014 so the deliverable is a pure-"
-    },
-    {
-      "type": "discovery",
-      "context": "adjointFieldMap_vec",
-      "description": "TRIAGE of the ranked #1 changes its class: it is not a fresh swing and not blocked on prop-2026-09-09-002 (freeScalarField is a WightmanTheory, not an OVD \u2014 the blast radius is ONE file). prop-2026-09-04-001 is APPROVED and its step (3) \u2014 add the adjoint_vector_exists field that the deleted FALSE ax"
-    },
-    {
-      "type": "strategy",
-      "context": "road001-u4c-stones",
-      "description": "Control verified: SpectralMeasure.Represents fails assert_pure_kernel naming both refuted axioms; PVMRepresentsBorel passes. Measured the six StonesTheorem sites: every proof ingredient other than hE (spectralUnitaryGroup, stone_quotient_tendsto, generator_isSymmetric, adjointDomain_antitone) is pur"
-    },
-    {
-      "type": "strategy",
-      "context": "adjoint_vector_exists",
-      "description": "s904 executes prop-2026-09-04-001 step (3): Riesz representability of x -> <phi(f)x,y> on D becomes a structure field of OperatorValuedDistribution; adjointFieldMap_vec := Classical.choose of it, spec := choose_spec. The one in-tree constructor (adjoint) discharges it with z := phi(f)y via the spec "
-    },
-    {
-      "type": "strategy",
-      "context": "freeScalarField_fieldMap_map_smul_axiom",
-      "description": "Retiring the smul fieldMap axiom to a theorem on the FULL Fock space: the dite in creation/annihilation is keyed on Memlp of the component family, and for c != 0 that predicate is invariant under c (Memlp.const_smul both ways via c^-1), so both dites take the same branch; c = 0 collapses by creation"
-    },
-    {
-      "type": "discovery",
-      "context": "road001-u4c-stones",
-      "description": "SpectralMeasure structure itself is pure kernel (clamp-grade represents field); only the hE : E.Represents binder carries the two refuted axioms. Twin SpectralMeasure.RepresentsBorel landed pure-kernel; a SpectralMeasure-level _self model is blocked on self-adjointness of pvmUnbOperator (s902 open i"
-    },
-    {
-      "type": "strategy",
-      "context": "road001-u4c-stones",
-      "description": "Control verified: SpectralMeasure.Represents fails assert_pure_kernel naming both refuted axioms; PVMRepresentsBorel passes. Measured the six StonesTheorem sites: every proof ingredient other than hE is pure kernel, and hE is consumed only via hE.1 for an unused domain step. Migration = binder swap "
-    },
-    {
-      "type": "discovery",
-      "context": "road001-u4c-stones",
-      "description": "SpectralMeasure structure itself is pure kernel; only the hE : E.Represents binder carries the two refuted axioms. Twin SpectralMeasure.RepresentsBorel landed pure-kernel; a SpectralMeasure-level _self model is blocked on self-adjointness of pvmUnbOperator (s902 open item a), named not faked. || The"
-    },
-    {
-      "type": "discovery",
-      "context": "adjoint_vector_exists_not_derivable",
-      "description": "The ovd-refute probe ports cleanly to a frozen copy of the old field set: OVDWithoutAdjointExistence is inhabited on l2(N,C) by phi(f) = (delta_0 f) * (b_m -> m) (x) b_0, every pre-s904 field discharges, and #print axioms on both refutation theorems is exactly [propext, Classical.choice, Quot.sound]"
-    },
-    {
-      "type": "pattern",
-      "context": "OVDWithoutAdjointExistence",
-      "description": "Frozen-record pattern for a restated field: when a refuted axiom quantified over a structure and the repair adds a field, the counter-model stops inhabiting the new structure. Copy the OLD field set verbatim as a named structure so the refutation stays kernel-checkable against exactly what the axiom"
-    },
-    {
-      "type": "discovery",
-      "context": "adjoint_vector_exists_not_derivable",
-      "description": "The ovd-refute probe ports cleanly to a frozen copy of the old field set: OVDWithoutAdjointExistence is inhabited on l2(N,C) by phi(f) = (delta_0 f) * (b_m -> m) (x) b_0, every pre-s904 field discharges, and #print axioms on both refutation theorems is exactly [propext, Classical.choice, Quot.sound]"
-    },
-    {
-      "type": "pattern",
-      "context": "OVDWithoutAdjointExistence",
-      "description": "Frozen-record pattern for a restated field: when a refuted axiom quantified over a structure and the repair adds a field, the counter-model stops inhabiting the new structure. Copy the OLD field set verbatim as a named structure so the refutation stays kernel-checkable against exactly what the axiom"
-    },
-    {
-      "type": "discovery",
-      "context": "freeScalarField_fieldMap_map_smul_axiom",
-      "description": "Retired: private axiom -> private theorem, same statement, same name. Closure [propext, Classical.choice, Quot.sound, bosonGramPerm_cons_laplace], no sorryAx. ScalarField.lean private axioms 16 -> 15. The mechanism is the asymmetry the proposal named: the Memlp guard in creation/annihilation is homo"
-    },
-    {
-      "type": "discovery",
-      "context": "freeScalarField_fieldMap_map_smul_axiom",
-      "description": "Retired: private axiom -> private theorem, same statement, same name. Closure [propext, Classical.choice, Quot.sound, bosonGramPerm_cons_laplace], no sorryAx. ScalarField.lean private axioms 16 -> 15. The mechanism is the asymmetry the proposal named: the Memlp guard in creation/annihilation is homo"
-    },
-    {
-      "type": "strategy",
-      "context": "adjoint_vector_exists",
-      "description": "s904 executes prop-2026-09-04-001 step (3): Riesz representability of x -> <phi(f)x,y> on D becomes a structure field of OperatorValuedDistribution; adjointFieldMap_vec := Classical.choose of it, spec := choose_spec. The one in-tree constructor (adjoint) discharges it with z := phi(f)y via the spec "
-    },
-    {
-      "type": "strategy",
-      "context": "bisectLimit_is_eigenvalue",
-      "description": "s904 bisect-decomposition: three bricks planned. (ii) Gershgorin bracket via Mathlib eigenvalue_mem_ball + hasEigenvalue_iff_mem_spectrum + spectrum_toLin'; the +-1 slack in eigLowerBound/eigUpperBound turns the closed ball into strict inequalities. (iii) The bisection invariant count(lo_s) <= i < c"
-    },
-    {
-      "type": "pattern",
-      "context": "road001-u4c-stones",
-      "description": "All six StonesTheorem sites landed as _borel twins, pure kernel, pinned against both refuted axioms; mutation control confirms the pins bite (the same pins FAIL on the originals). Next-smallest remaining U4 site is functionalCalculus_polynomial in SpectralTheorem: its proof is one line (hE.2) but it"
-    },
-    {
-      "type": "discovery",
-      "context": "bisectLimit_is_eigenvalue",
-      "description": "Scratch compile: all three bricks close pure-kernel. Two structural facts fell out. (1) The bisection invariant countEigsBelow(lo_s) <= i < countEigsBelow(hi_s) is preserved by bisectInterval with NO hypothesis on countEigsBelow at all: the if-branch condition is exactly the new lo's half and the el"
-    },
-    {
-      "type": "pattern",
-      "context": "prop-2026-09-09-002",
-      "description": "Option (a) plan measured member-level: no finite-particle Submodule exists in FockSpace.lean (the predicate lives only as inline hypotheses on ccr :5210 and creation_adjoint :4734 plus two private Memlp lemmas at :5136/:5157), 11 top-domain sites in ScalarField.lean, exactly ONE new axiom (poincareR"
-    },
-    {
-      "type": "discovery",
-      "context": "road001-u4c-stones",
-      "description": "Seventh U4 site functionalCalculus_polynomial migrated: needed pvmUnbFunctionalCalculus (= E.pvm.pvmUnbOperator) as a statement-level calculus twin because the contamination sat in the CONCLUSION's type, not only the binder. All 7 hE : E.Represents sites in the tree now have pure-kernel _borel twins"
-    },
-    {
-      "type": "discovery",
-      "context": "bisectNth_converges_to_ith",
-      "description": "Unification closed pure-kernel: hcount (card {k | e k <= e j} = j+1) makes the sorted enumeration injective; n distinct spectrum values sit inside range(IsHermitian.eigenvalues), which has at most n points, so the two image-Finsets coincide (Finset.eq_of_subset_of_card_le) and Mathlib's eigenvalues "
-    },
-    {
-      "type": "pattern",
-      "context": "bisectLimit_is_eigenvalue",
-      "description": "Decomposition pattern for a refuted-then-restated algorithm theorem: (1) state the classical correctness hypothesis as a Prop on the SAME counting function the code runs (IsSturmCount, strict, matching the code's zero convention, not the textbook's); (2) prove the algorithm's invariant with no hypot"
-    },
-    {
-      "type": "strategy",
-      "context": "bisectLimit_is_eigenvalue",
-      "description": "Remaining obstruction is brick (i) alone: IsSturmCount H.entries H.isHermitian.eigenvalues for IsUnreducedTridiagonal H.entries. Plan of record, in-house per the charter: (a) the three-term recurrence for leadingMinorSeq of a tridiagonal matrix (Laplace expansion along the last row of a submatrix; ~"
-    },
-    {
-      "type": "discovery",
-      "context": "bisectLimit_is_eigenvalue",
-      "description": "DECOMPOSITION LANDED pure-kernel (24 declarations, 0 new sorrys): both restated bisection targets now reduce, sorry-free, to ONE canonical hypothesis \u2014 IsSturmCount A e := \u2200 t : \u211a, countEigsBelow A t = #{j | e j < t}, with STRICT '<' forced by how signChanges treats the tail pair (p_{n-1}, 0). What "
-    },
-    {
-      "type": "strategy",
       "context": "session_905",
       "description": "session 905: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -44059,6 +43782,81 @@
       "type": "discovery",
       "context": "prop-2026-09-18-001",
       "description": "The 'absent clone' behind the live dashboard was the Mac seat: 43 commits pushed only to sourcehut/main since 2026-08-31; merged with history (8b0a50c80), deployed, main...sourcehut/main 0/0 || The shop window showed furniture nobody in the house owned because a second carpenter in another town dres"
+    },
+    {
+      "type": "strategy",
+      "context": "session_906",
+      "description": "session 906: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "906",
+      "description": "Objective: road-001 U6 (regime PROOF, pillar riemann; all 7 ranked sorrys are FATIGUED walls so no fresh primary). Why this: it is the last unit of a standing-authorized road (s826), it removes the only remaining kernel-refuted axiom from the environment, and warrant-empty should read 0 after. Order"
+    },
+    {
+      "type": "discovery",
+      "context": "road-001-U6",
+      "description": "The 111 ident-form pins against the refuted PVM axiom did not have to be deleted, as the s905 plan assumed. Measured: every one of the 111 subjects is pure-kernel TODAY (.axiom-closure-pure.json), so each pin converts to assert_pure_kernel \u2014 'exactly the kernel three' instead of 'not this one axiom'"
+    },
+    {
+      "type": "discovery",
+      "context": "road-001-U6",
+      "description": "The 111 ident-form pins against the refuted PVM axiom did not have to be deleted, as the s905 plan assumed. Measured: every one of the 111 subjects is pure-kernel TODAY, so each pin converts to assert_pure_kernel -- 'exactly propext/Classical.choice/Quot.sound' instead of 'not this one axiom'. The a"
+    },
+    {
+      "type": "discovery",
+      "context": "session-loop-stops",
+      "description": "META/review-2026-08-31 said of the stop-reason log: 'cannot distinguish a clean loop from a silent logger' -- 19 days of silence with no way to read it. Distinguished by mutation: lifted log_stop_reason out of session-loop.sh into a scratch harness with a scratch log, called it three times. It appen"
+    },
+    {
+      "type": "strategy",
+      "context": "road-2026-09-19-001",
+      "description": "New road opened: retire the private axiom countEigsBelow_eq_spectrum_count by BUILDING the mathematics it stands in for. The axiom says Sturm's theorem -- that sign changes in the leading-minor sequence count eigenvalues below a threshold. PhysProof proved that for unreduced tridiagonal matrices in "
+    },
+    {
+      "type": "discovery",
+      "context": "road-2026-08-26-001",
+      "description": "road-001 is down to ONE open unit from four. Two of the three Mac-line units were discharged not by doing their work but by noticing their work had already been done on the other side of an unstated identity. The third, the BorelPVM-grade port, stays open -- but its own merge flag had said 'if the t"
+    },
+    {
+      "type": "discovery",
+      "context": "assert_axiom_retired",
+      "description": "Ran the negated control on the gate I added this morning, and it PASSED when it should have failed. assert_axiom_retired on a live axiom, from a file that did not import the module declaring it: green. The command reads the environment of the file it sits in, so it is exactly as strong as that file'"
+    },
+    {
+      "type": "discovery",
+      "context": "sync-heartbeats",
+      "description": "A FIFTH one, found by using the thing rather than reading it. Published heartbeat 667, then read latest_label back off the artifact: 666. sync-heartbeats.sh regenerated heartbeats.json only when the file was MISSING -- never when it was merely stale -- while its own header three lines above promised"
+    },
+    {
+      "type": "discovery",
+      "context": "sturm-general",
+      "description": "A statement bug caught before a session was spent on it. It looked as though the road should target the STRONGER form -- the for-every-threshold, strict-inequality Sturm count -- because both bisection consumers already factor through it and would shed their tridiagonality hypothesis, making PhysPro"
+    },
+    {
+      "type": "discovery",
+      "context": "assert-placement-sweep",
+      "description": "Ran the falsifier I stated an hour ago, and it fired. The hypothesis was that guards written without a failing-direction run are about as likely as not to be standing somewhere they cannot see. Swept every environment-scanning assertion in the tree: all FOUR actual invocations are in PhysProof.lean,"
+    },
+    {
+      "type": "discovery",
+      "context": "road-2026-09-19-001",
+      "description": "Correcting a claim I wrote this morning. The road's consumer line said retiring the private Sturm axiom would make the computable-spectrum path axiom-free for every Hermitian matrix. It will not, for two independently sufficient reasons I measured later the same day. The axiom has ZERO code consumer"
+    },
+    {
+      "type": "discovery",
+      "context": "CourantFischerMinMax",
+      "description": "A comment that said work remained, in a file where the work was done. CourantFischerMinMax.lean carried a design note reading 'what is left is the recursion plumbing plus the Cauchy-interlacing inf-equality' and closing with 'the Cauchy-interlacing piece is the remaining substantive math'. Both theo"
+    },
+    {
+      "type": "pattern",
+      "context": "negative-controls",
+      "description": "The methodology fix propagated inside one session. This morning's adversarial verifier pointed out that two of six mutation tests failed for ELABORATION reasons -- a type mismatch, a stuck instance -- which shows the proof script is load-bearing but says nothing about whether the mutated STATEMENT i"
+    },
+    {
+      "type": "discovery",
+      "context": "hminors-inhabitation",
+      "description": "The finding I would keep if I could keep only one from today. The axiom that was retired carried a hypothesis added by the 2026-08-06 audit -- every leading principal minor of A minus t nonzero -- which is what makes the classical statement true. From that repair until today, the only material in th"
     }
   ],
   "effectiveness": [
@@ -49591,10 +49389,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5431,
+    "journal_insights": 5434,
     "successful_attempts": 331,
     "failed_attempts": 254,
-    "activity_events": 64,
+    "activity_events": 20,
     "effectiveness_scored": 360
   },
   "by_module": {

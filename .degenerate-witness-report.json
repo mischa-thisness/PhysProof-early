@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-01T18:24:40.135342+00:00",
+  "generated": "2026-09-19T22:51:43.429002+00:00",
   "root": "PhysProof",
   "registry": ".refused-escapes.json",
   "mode_a_findings": [
@@ -16,7 +16,7 @@
     {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 460,
+      "line": 587,
       "realism_risk": "high",
       "reasons": [
         "Nonempty of a Sigma type \u2014 degenerately inhabitable (PEmpty-style witness)",
@@ -96,7 +96,7 @@
     {
       "name": "polynomial_uniform_relu_approximable_via_yarotsky",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5222,
+      "line": 5262,
       "check": "constant-identifier-witness",
       "severity": "medium",
       "detail": "witness component `fun _ => r` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
@@ -105,7 +105,7 @@
     {
       "name": "it_from_bit_for_predictions",
       "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
-      "line": 386,
+      "line": 420,
       "check": "constant-lambda-witness",
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ _ => 0` closing an \u2203/Nonempty conclusion",
@@ -177,7 +177,7 @@
     {
       "name": "yang_mills_continuum_limit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 328,
+      "line": 371,
       "check": "constant-lambda-witness",
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ => 1` closing an \u2203/Nonempty conclusion",
@@ -213,7 +213,7 @@
     {
       "name": "verified_digital_physics_bootstrap",
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 1000,
+      "line": 1005,
       "check": "constant-identifier-witness",
       "severity": "medium",
       "detail": "witness component `fun _ => none` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
@@ -244,12 +244,12 @@
       "check": "constant-lambda-witness",
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
-      "proof_preview": "by               refine \u27e8?_, ?_, ?_\u27e9   \u00b7      have \u27e8H, hnag, hips, hcs, qft, hnt, \u27e8\u0394, h\u0394, hgap\u27e9, _\u27e9 :=       yang_mills_existence_and_mass_g"
+      "proof_preview": "by                  refine \u27e8?_, ?_, ?_\u27e9   \u00b7      have \u27e8H, hnag, hips, hcs, qft, hnt, \u27e8\u0394, h\u0394, hgap\u27e9, _\u27e9 :=       yang_mills_existence_and_mas"
     },
     {
       "name": "grand_unified_bootstrap_unconditional",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 793,
+      "line": 795,
       "check": "constant-lambda-witness",
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
@@ -285,8 +285,8 @@
   ],
   "registry_violations": [],
   "stats": {
-    "files_scanned": 421,
-    "done_theorems_scanned": 6921,
+    "files_scanned": 443,
+    "done_theorems_scanned": 7602,
     "open_sorries_checked": 7,
     "registry_entries": 5,
     "registry_missing": false,

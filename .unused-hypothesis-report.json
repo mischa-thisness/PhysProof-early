@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-19T16:14:52.665858+00:00",
+  "generated": "2026-09-19T23:04:37.594716+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -488,6 +488,19 @@
       "proof_preview": "by         refine hsa.isSymmetric.eigenvalues_antitone     (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) ?_   show (j : \u2115) \u2264 m - 1   have : (j : \u2115) < m := j.i"
     },
     {
+      "name": "eq_iff_even_iff_even",
+      "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
+      "line": 187,
+      "unused": [
+        "h1",
+        "h2"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [Nat.even_iff, Nat.even_iff]   omega"
+    },
+    {
       "name": "flux_quantum_cooper_pair",
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
       "line": 145,
@@ -952,6 +965,18 @@
       "proof_preview": "by   rw [blockCell, blockCell, Set.disjoint_left]   rintro t \u27e8h1, _\u27e9 \u27e8_, h4\u27e9   have hle : (1 : \u211d) / (2 : \u211d) ^ (2 * (j + m)) \u2264 1 / (2 : \u211d) ^ (2 * (i + m) + 1) :="
     },
     {
+      "name": "blockCount_mono",
+      "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
+      "line": 218,
+      "unused": [
+        "hst"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply Finset.card_le_card   intro i hi   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi \u22a2   linarith"
+    },
+    {
       "name": "born_rule_equal_coefficients",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
       "line": 1010,
@@ -998,6 +1023,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hH : 0 < vonNeumannEntropy mixedTwoQubit := mixedTwoQubit_entropy_pos   rw [bellPair_saturates_capacity]   intro h   nlinarith"
+    },
+    {
+      "name": "card_filter_lt_add_one_le_of_mem",
+      "file": "PhysProof/Analysis/Hermitian/CauchyInterlacing.lean",
+      "line": 724,
+      "unused": [
+        "h\u03b4"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   classical   have hnotmem : j \u2209 (Finset.univ.filter (fun k => e\u2082 k < t) : Finset (Fin b)) := by     simp [hj]   have hsub : insert j (Finset.univ.filter (fu"
     },
     {
       "name": "casBroadcast_minSufficientFraction",
@@ -1434,7 +1471,7 @@
     {
       "name": "interlace_step_core",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 2251,
+      "line": 2231,
       "unused": [
         "hb0"
       ],
@@ -2285,10 +2322,10 @@
     }
   ],
   "stats": {
-    "total_findings": 184,
+    "total_findings": 187,
     "findings_with_3plus": 15,
     "high_confidence": 14,
-    "low_confidence": 170,
+    "low_confidence": 173,
     "high_confidence_3plus": 3
   }
 }

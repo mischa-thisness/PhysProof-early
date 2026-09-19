@@ -13,13 +13,23 @@
 # docs/DISASTER-RECOVERY.md).
 #
 # Usage:
-#   bash scripts/backup-offsite.sh --light   # memory + plans only (~1 MB, seconds)
+#   bash scripts/backup-offsite.sh --light   # memory + plans + project docs (~2 MB, seconds)
 #   bash scripts/backup-offsite.sh --full    # light + full git bundle of the repo (~300 MB)
+#   bash scripts/backup-offsite.sh --docs    # project docs only (see docs_sync below)
 #   bash scripts/backup-offsite.sh           # light always; full when the last
 #                                            # full bundle is older than 7 days
 #
 # What is deliberately NOT backed up: .env (secrets are recoverable by
 # rotation; copying them to cloud storage widens the blast radius).
+#
+# 2026-09-18 (Cowork session, at Mischa's request): `docs_sync` added to the
+# light path. It mirrors the session-contract docs (CLAUDE.md, AUTONOMY.md,
+# DIRECTIVES.md, PROTOCOLS.md, OPERATIONS.md, ROADMAP.md, README.md,
+# CONTRIBUTING.md, docs/*.md) plus META/claude-project/ to
+# gdrive:PhysProof-Backup/project-docs. That Drive folder is the live source
+# the claude.ai "PhysProof" Project syncs its knowledge from, so every chat
+# in that Project (desktop, MacBook, phone, Cowork) reads the same docs the
+# repo carries. See META/claude-project/README.md for the sync contract.
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -29,6 +39,10 @@ PLANS_DIR="$HOME/.claude/plans"
 STAMP="$HOME/.cache/physproof-backup-full.stamp"
 KEEP_BUNDLES=4
 MODE="${1:---auto}"
+
+# Top-level files mirrored by docs_sync (docs/*.md and META/claude-project/*.md
+# are added by glob). Keep this list in step with CLAUDE.md § Reference Documents.
+DOCS_TOPLEVEL=(CLAUDE.md AUTONOMY.md DIRECTIVES.md PROTOCOLS.md OPERATIONS.md ROADMAP.md README.md CONTRIBUTING.md)
 
 command -v rclone >/dev/null || { echo "backup-offsite: rclone not installed" >&2; exit 1; }
 rclone listremotes 2>/dev/null | grep -q '^gdrive:$' || { echo "backup-offsite: gdrive remote not configured" >&2; exit 1; }
@@ -47,6 +61,26 @@ light_backup() {
   rclone sync "$MEM_DIR"   "$REMOTE/memory" --exclude '.git/objects/tmp_*' -q
   rclone sync "$PLANS_DIR" "$REMOTE/plans"  --exclude '.git/objects/tmp_*' -q
   echo "backup-offsite: light backup done (memory + plans → $REMOTE)"
+  docs_sync
+}
+
+docs_sync() {
+  # Mirror the always-load docs to a flat, small Drive folder that the claude.ai
+  # Project syncs from. Staged through a temp dir so rclone never has to walk
+  # the working tree (.lake alone is hundreds of thousands of files). `sync`
+  # (not `copy`) so renamed/deleted docs disappear from the mirror too.
+  local stage n
+  stage=$(mktemp -d)
+  mkdir -p "$stage/docs" "$stage/META/claude-project"
+  for f in "${DOCS_TOPLEVEL[@]}"; do
+    [ -f "$PROJECT_DIR/$f" ] && cp "$PROJECT_DIR/$f" "$stage/$f"
+  done
+  cp "$PROJECT_DIR"/docs/*.md "$stage/docs/" 2>/dev/null || true
+  cp "$PROJECT_DIR"/META/claude-project/*.md "$stage/META/claude-project/" 2>/dev/null || true
+  n=$(find "$stage" -type f | wc -l)
+  rclone sync "$stage" "$REMOTE/project-docs" -q
+  rm -rf "$stage"
+  echo "backup-offsite: docs sync done ($n files → $REMOTE/project-docs)"
 }
 
 full_backup() {
@@ -67,6 +101,7 @@ full_backup() {
 
 case "$MODE" in
   --light) light_backup ;;
+  --docs)  docs_sync ;;
   --full)  light_backup; full_backup ;;
   --auto)
     light_backup
@@ -77,5 +112,5 @@ case "$MODE" in
       echo "backup-offsite: full bundle fresh (<7d), skipping"
     fi
     ;;
-  *) echo "usage: backup-offsite.sh [--light|--full|--auto]" >&2; exit 2 ;;
+  *) echo "usage: backup-offsite.sh [--light|--docs|--full|--auto]" >&2; exit 2 ;;
 esac

@@ -20,10 +20,12 @@ how to rebuild a working setup from each surviving piece.*
 | Secrets (.env) | this disk, 0600 | **none, deliberately** | recover by rotation (below) |
 | Git hooks | `.githooks/` (tracked) | in git | `make install-hooks` after clone |
 | Session transcripts (~/.claude/projects/...) | this disk | none (457 MB; accepted risk, see audit) | — |
+| Always-load docs + `META/claude-project/` | working tree (in git) | `gdrive:PhysProof-Backup/project-docs` (flat mirror, ~1 MB) → synced into the claude.ai "PhysProof" Project's knowledge | `backup-offsite.sh --docs` (also runs inside `--light`); see `META/claude-project/README.md` |
 
 ## Backup operations
 
-- `bash scripts/backup-offsite.sh --light` — memory + plans → `gdrive:PhysProof-Backup` (~1 MB, seconds). Wired into the session lifecycle.
+- `bash scripts/backup-offsite.sh --light` — memory + plans + project docs → `gdrive:PhysProof-Backup` (~2 MB, seconds). Wired into the session lifecycle.
+- `bash scripts/backup-offsite.sh --docs` — project docs only (CLAUDE/AUTONOMY/DIRECTIVES/PROTOCOLS/OPERATIONS/ROADMAP/README/CONTRIBUTING + `docs/*.md` + `META/claude-project/*.md`) → `gdrive:PhysProof-Backup/project-docs`. Added 2026-09-18; the claude.ai Project reads its knowledge from that folder.
 - `bash scripts/backup-offsite.sh --full` — light + `git bundle --all` of the repo → `gdrive:PhysProof-Backup/repo` (keeps last 4).
 - `systemctl --user list-timers physproof-backup.timer` — daily timer, full bundle auto-throttled to weekly. `Persistent=true`, so missed runs fire at next boot.
 - The zimaboard Forgejo (`forgejo-zima`, 192.168.8.126) was **unreachable** on 2026-06-10. If it returns: `git remote add zima git@forgejo-zima:mischa/PhysProof.git` and add it to the publish path for a second live git remote.
