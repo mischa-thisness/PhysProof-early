@@ -149,6 +149,7 @@ import PhysProof.Analysis.UnboundedOperator.Adjoint
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Analysis.UnboundedOperator.BorelPVM
+import PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus
 import PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Analysis.UnboundedOperator.DyadicFiltration

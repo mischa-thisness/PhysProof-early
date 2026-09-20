@@ -1,0 +1,67 @@
+B2 — the operator at BorelPVM grade. COMPLETE.
+
+19 new declarations (16 theorems + 3 defs) + 3 anonymous non-vacuity examples,
+on top of the 28 B1 declarations pasted verbatim and re-verified.
+
+BUILD  : timeout 300 lake env lean -DmaxHeartbeats=500000 META/borel-grade-s907/B2_operator.lean
+         -> EMPTY OUTPUT except the 7 #check lines, EXIT=0.  Zero sorry, zero warning.
+AXIOMS : META/borel-grade-s907/B2_axcheck.lean — all 23 new named declarations read
+         [propext, Classical.choice, Quot.sound].  No sorryAx, no PhysProof axiom,
+         no native_decide.
+IMPORTS: META/borel-grade-s907/B2_minimal_imports.lean compiles under
+         `import PhysProof.Analysis.UnboundedOperator.BorelPVM` ALONE (EXIT=0).
+         So B1+B2 together land in BorelPVM.lean before `end BorelPVM` with ZERO
+         new imports — Mathlib's Riesz representation and adjoint are already in
+         BorelPVM.lean's transitive closure.
+CONTROLS: META/borel-grade-s907/B2_controls.lean (EXIT=0, needs the extra import
+         PhysProof.Analysis.SpectralTheory.SpectralUniqueness for BorelPVM.dirac).
+
+ASKED FOR AND DELIVERED
+ (1) offDiagRightCLMB (+ _apply by rfl, + norm_offDiagRightCLMB_le)
+ (2) offDiagSesqB : H →L⋆[ℂ] H →L[ℂ] ℂ  (+ _apply by rfl, + norm_offDiagSesqB_le ≤ 2C)
+ (3) offDiagOpB — pvmBorelOp route (adjoint of the Riesz rep of the form ITSELF)
+ (4) offDiagOpB_inner   (THE CHARACTERISATION, 3 rewrites, no symmetry lemma)
+     eq_offDiagOpB_of_inner (UNIQUENESS)
+     + offDiagOpB_bound_irrel, a corollary only uniqueness can supply
+ (5) norm_offDiagOpB_apply_le, norm_offDiagOpB_le (2C, NOT sharp C — see below),
+     offDiagOpB_indicator (= E(S)), offDiagOpB_one (= 1)
+ EXTRA (needed by the adjoint, and a real B-grade gap closed):
+     scalarPVMMeasureB_unit_smul, offDiagIntegralB_conj_symm (GENERAL symbol —
+     B grade previously had only offDiagIntegralB_indicator_conj_symm),
+     offDiagOpB_inner_left, bddB_conj, measurableB_conj_comp,
+     offDiagOpB_adjoint, offDiagOpB_isSelfAdjoint,
+     indicatorB_one_measurable, indicatorB_one_bdd
+
+NOT PROVED
+ * The SHARP operator-norm bound ‖∫ f dE‖ ≤ C.  Only ≤ 2C.  The all-sets
+   norm_offDiagOp_le gets C because OffDiagOperator.lean proves the sharp FORM
+   bound norm_offDiagIntegral_le_sharp via simple-function fibre sums + Bessel +
+   dominated convergence (OffDiagOperator.lean:161-500).  That ~340-line chain has
+   NOT been ported to Borel grade.  The sharp statement is NOT false — CONTROL E
+   (dirac_sharp_op_bound) proves ‖offDiagOpB (dirac a) f‖ ≤ C outright.  Route limit.
+ * offDiagOpB_add / offDiagOpB_smul in the SYMBOL.  Blocked, not skipped: the
+   B-grade offDiagIntegralB_add takes EIGHT explicit Integrable hypotheses and
+   offDiagIntegralB_add_of_bounded exists, but pairing the C's of f, g and f+g
+   through the implicit-{C} signature is signature plumbing that belongs in the
+   same pass as the existential repackaging.  Nothing mathematical is missing.
+
+MUTATIONS RUN (both kinds, labelled)
+ M1 (route-calibration only): 2*C -> C in norm_offDiagOpB_le, one-line diff at
+    line 677.  ELABORATES, then fails at the proof term (Type mismatch, 680:14).
+    Shows only that the script is calibrated to 2C.  CONTROL E shows the mutant
+    statement is TRUE at the Dirac instance, so it is NOT a refutation.
+ M2 (STATEMENT-FALSE — the preferred kind): offDiagOpB_inner's RHS
+    offDiagIntegralB E f x y -> offDiagIntegralB E f y x, one-line diff at line
+    616.  ELABORATES, then `rfl` fails (619:2) and five downstream consumers
+    break.  And the mutant is genuinely FALSE: CONTROL C
+    (inner_with_swapped_states_is_false) refutes the ∀-statement at
+    dirac 0 / H = ℂ / x = 1 / y = i, forcing i = -i.
+ CONTROL B (STATEMENT-FALSE): the operator may not be moved to the LEFT slot of
+    the characterisation without conjugating the symbol — refuted, forces -i = i.
+ CONTROL D (STATEMENT-FALSE): uniqueness without its hypothesis — refuted, forces 0 = 1.
+
+ALL-SETS DEPENDENCIES INTRODUCED BY B2: NONE.  Every `ProjectionValuedMeasure`
+occurrence in the B2 additions is inside a docstring ("Port of ...").  The only
+code-level cross-grade reuse in the whole file remains B1's
+ProjectionValuedMeasure.norm_sq_polarization_add, which takes no PVM argument.
+Every E.proj in the B2 additions carries its hS.

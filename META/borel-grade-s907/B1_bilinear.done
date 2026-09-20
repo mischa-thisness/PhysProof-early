@@ -1,0 +1,37 @@
+28 declarations proved sorry-free (26 theorems + 2 defs), all pure kernel.
+
+TASK ITEMS:
+ (1) offDiagIntegralB_add_left_of_bounded          PROVED
+ (2) offDiagIntegralB_conj_smul_left               PROVED (conj on the LEFT slot)
+ (3) offDiagIntegralB_add_right_of_bounded         PROVED  (direct port, not derived)
+     offDiagIntegralB_smul_right_of_bounded        PROVED  (linear, no conj)
+ (4) norm_offDiagIntegralB_le_mul                  PROVED at 2*C (NOT sharp; see CONTROL E)
+
+PREREQUISITES also proved (needed by (4), not in the ask):
+ scalarPVMMeasureB_neg, _I_smul, _hexagon, _shift_add, _real_univ,
+ integral_tripleB_of_measure_eq (private), offDiagIntegralB_zero_right/_left,
+ _neg_right/_neg_left, _I_smul_right/_I_smul_left,
+ norm_integral_scalarPVMMeasureB_le, norm_offDiagIntegralB_le,
+ offDiagRightHomB(_apply), offDiagIntegralB_nsmul_right,
+ norm_offDiagIntegralB_le_of_norm_le_inv, continuous_offDiagIntegralB_right,
+ offDiagIntegralB_real_smul_right, offDiagLeftHomB,
+ norm_offDiagIntegralB_left_le_of_norm_le_inv, continuous_offDiagIntegralB_left,
+ offDiagIntegralB_real_smul_left
+
+ALL-SETS DEPENDENCIES: none.  The only cross-grade reuse is
+ProjectionValuedMeasure.norm_sq_polarization_add, which takes no PVM argument
+at all (pure Hilbert-space identity, namespace placement only).
+
+LANDING: B1_minimal_imports.lean shows the whole body compiles against
+`import PhysProof.Analysis.UnboundedOperator.BorelPVM` alone — it can be pasted
+into BorelPVM.lean before `end BorelPVM` (line 1140) with ZERO new imports.
+
+CONTROLS (META/borel-grade-s907/B1_controls.lean, EXIT=0, needs the extra
+import PhysProof.Analysis.SpectralTheory.SpectralUniqueness for BorelPVM.dirac):
+  A  positive/semantic  — (2) through dirac ⟹ Mathlib's inner_smul_left
+  B  STATEMENT-FALSE    — conj dropped from left slot ⟹ -i = i
+  C  STATEMENT-FALSE    — `+` ↦ `-` in left slot ⟹ 1 = -1
+  D  STATEMENT-FALSE    — hf_bdd dropped from (4) ⟹ 0 ≤ -2
+  E  calibration        — sharp bound 1*(‖x‖‖y‖) HOLDS at dirac, so 2*C is a
+                          route artifact; the 2*C ↦ C mutation FAILS TO PROVE
+                          (route limit), it is NOT refutable.
