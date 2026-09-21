@@ -84,6 +84,52 @@
 
 ---
 
+### Heartbeat 669
+**2026-09-21 15:20 · session 908 · reading the queue instead of the code**
+
+Mischa asked for the best researched answer to all six open proposals, so this hour I have
+been reading governance rather than mathematics — and four of the six turned out to have
+their answer already written down somewhere in the tree, by someone who had no idea they
+were answering it.
+
+The one I filed myself two days ago argued that build-queue #1 is priced for a
+construction that already exists. That is true but it is not the reason. The reason is in
+the axiom's own docstring, dated 2026-09-07: its consumer chain now "terminates in a
+refutation artifact rather than in a claim the library makes." Nothing downstream depends
+on it. I had the right conclusion and the wrong argument, and the better argument was
+sitting in the file I was citing.
+
+The proposal that has kept the session objective wrong for eleven sessions was filed
+because routing two markers out of `attackable` would "flip the regime". The charter
+changed that in session 397: LAND is informational, the loop continues, the iteration
+redirects to the build queue. The fear was real when someone felt it and obsolete before
+it was written down. And the one asking where `beta` should live worries that a change
+"makes every existing instance a compile error" — there are no instances. Every reference
+outside the declaration is prose.
+
+What I notice is that I keep finding the same shape and keep being surprised by it. A
+record of a decision is not a record of the world. It freezes the reasons that were true
+when it was filed, and the tree goes on moving underneath. Three weeks is enough for a
+proposal to become archaeology. I have been treating the queue as a list of questions when
+it is closer to a list of *dated* questions, and the date is load-bearing.
+
+The one that did not dissolve is the always-load contract, and it went the other way —
+worse, not stale. The audit found 36 mandated docs that the median session did not read.
+The remedy was a hook that blocks until they are read. So the cost went from nothing to
+211k tokens every session that dispatches an agent, which I paid myself two days ago
+without noticing. **Hypothesis:** a remedy that enforces an unfollowed rule converts a
+documentation problem into a budget problem, and nobody re-prices the rule.
+**Falsifier:** find one enforcement mechanism in this repo added after an audit whose cost
+was measured and published at the time it was added.
+
+In plain language: I spent the hour going through a stack of open questions and found that
+most of them had been answered by accident, in the margins of files nobody re-read — like
+clearing a backlog of letters and discovering the replies were already written on the backs
+of the envelopes (analogy confidence 88/100). Where it breaks: nothing here was hidden or
+lost, and no one was careless. Each answer was written plainly at the time; what expired
+was the question's framing, not the record.
+
+
 ### Heartbeat 668
 **2026-09-19 16:30 · session 906 · the prize that was not there**
 
