@@ -121,10 +121,11 @@
           "estimated_sessions": "varies"
         },
         {
-          "kind": "mathlib_pr",
+          "kind": "retired_blocker",
           "name": "weighted_stepFun_L2_convergence",
-          "action": "contribute upstream to Mathlib (top retirement candidate, x11 use sites)",
-          "estimated_sessions": 5
+          "action": "NO ACTION. Retained as a dormant record so the name cannot silently return as a live blocker. This entry was a `mathlib_pr` blocker reading 'contribute upstream to Mathlib (top retirement candidate, x11 use sites)' until 2026-09-21 (s908). It was WRONG in the most damaging available direction: the axiom was kernel-refuted in s800 (False is derivable from it; refutation decls in .refuted-axioms.json retired[]), so the instruction was to submit a false theorem to Mathlib. It was also stale — the axiom and its whole construction were deleted in s906 (commit a44af0465, road-2026-08-26-001 U6), so the 'x11 use sites' were zero. release-audit.py --what-blocks yang-mills reported it as one of four live blockers on the Clay flagship pillar until this correction. Found by the s908 six-proposal research fleet; the s906 prose sweep missed it because detect-refuted-called-debt.py scans .lean files only, not JSON planning surfaces.",
+          "retired_session": 908,
+          "estimated_sessions": 0
         },
         {
           "kind": "mathlib_pr",

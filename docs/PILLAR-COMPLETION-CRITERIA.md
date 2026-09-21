@@ -73,7 +73,7 @@ are status=done.
 **Headline theorems**: `yang_mills_existence_and_mass_gap`, plus 8 unconditional companions covering OS reconstruction, Wightman / Haag-Kastler, Stone's theorem, transfer matrix, CPT.
 
 **Critical-path Mathlib gaps** (named, tracked):
-- `weighted_stepFun_L2_convergence` — ×11 use sites — **top retirement candidate** (upstream PR).
+- ~~`weighted_stepFun_L2_convergence` — ×11 use sites — top retirement candidate (upstream PR).~~ **RETIRED 2026-09-21 (s908). Do not file.** The axiom was KERNEL-REFUTED in s800 — `False` is derivable from it — so this line asked for a false theorem to be contributed to Mathlib. The axiom and its whole construction were deleted in s906 (road-001 U6); the ×11 use sites are zero. See `.refuted-axioms.json` `retired[]`.
 - Spectral theorem for bounded self-adjoint operators — wait + monitor.
 - Gaussian measures on Hilbert/Banach — track arXiv 2511.20118.
 - Hilbert tensor-product completion — upstream candidate.
@@ -157,7 +157,7 @@ are status=done.
 ### Mathlib upstream campaign (sessions 350+)
 
 Strategic candidates for upstream contribution:
-- `weighted_stepFun_L2_convergence` (×11) — Medium difficulty PR.
+- ~~`weighted_stepFun_L2_convergence` (×11) — Medium difficulty PR.~~ **RETIRED s908 — kernel-refuted (s800), deleted (s906). Never a candidate; it is false.**
 - `elemMap_injective` (PhysProof-proved s333) — Medium, needs polish.
 - Symmetric power InnerProductSpace — Hard, 1–3 month review cycle.
 - Exterior power InnerProductSpace — Hard.
