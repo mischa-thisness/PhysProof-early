@@ -18,20 +18,19 @@ restrict along `toBorelPVM`; no map goes back. The calculus existed only at the
 over-quantified grade until now — road-2026-08-26-001 unit `U3a-iv-borel-grade`.
 
 **The finding worth keeping.** *The bounded Borel calculus was never using the
-over-quantification it was stated over.* Checked rather than assumed: across the whole
-chain, `E.proj` is evaluated in exactly six places, and in every one the set arrives
-together with its measurability witness — from `Measure.ext`'s binder, or from the
-caller's `hS`. No band is ever formed and then asked to be measurable afterwards. The
-other ~44 declarations never mention `proj` at all: they are Bochner integration against
-the positive measures `scalarPVMMeasureB E v`, plus Hilbert-space norm algebra, and the
-grade of the PVM is invisible to them. The Riesz layer is grade-blind by construction.
+over-quantification it was stated over.* The sesquilinear construction evaluates
+`E.proj` only when a measurability witness arrives from `Measure.ext` or the caller's
+`hS`. The sharp-bound extension below uses the measurable fibres of simple functions.
+The remaining steps are Bochner integration against the positive measures
+`scalarPVMMeasureB E v`, plus Hilbert-space norm algebra; the Riesz layer is
+grade-blind by construction.
 
 The Banach–Kuratowski obstruction lives in the EXISTENCE of a representing all-sets PVM,
 not in any step of this argument.
 
 **What is here.** The sesquilinear layer (additivity and homogeneity in BOTH state slots
 for a GENERAL bounded measurable symbol — the pre-existing B-grade lemmas covered only
-indicator symbols), the polarisation bound `‖∫ f dμ_{x,y}‖ ≤ 2C‖x‖‖y‖`, Hermitian symmetry
+indicator symbols), the sharp bound `‖∫ f dμ_{x,y}‖ ≤ C‖x‖‖y‖`, Hermitian symmetry
 for a general symbol (`offDiagIntegralB_conj_symm`, which the B grade lacked), the form,
 the operator, its characterisation and uniqueness, the indicator value `∫ 1_S dE = E(S)`,
 the adjoint law `(T_f)* = T_{conj f}`, and self-adjointness for real symbols.
@@ -40,17 +39,12 @@ the adjoint law `(T_f)* = T_{conj f}`, and self-adjointness for real symbols.
 the bound `C` nor on the proof terms. It is proved THROUGH uniqueness, and it is the kind
 of corollary only a uniqueness statement can supply.
 
-**What is NOT here, and why it is a route limit rather than an obstruction.** The SHARP
-bounds — `‖∫ f dμ_{x,y}‖ ≤ C‖x‖‖y‖` and `‖∫ f dE‖ ≤ C` — are not proved; only `2C` is.
-The factor 2 is an artifact of the polarisation route, which optimises to `2C`. At
-all-sets grade the sharp constant comes from a ~340-line chain (simple-function fibre sums
-→ Bessel over the fibres → dominated convergence) that has not been ported. **That chain
-does evaluate `E` on the fibres `s ⁻¹' {c}` of a simple function — and those fibres are
-measurable, being preimages of singletons under a `SimpleFunc`, so the route ports.** It is
-unported work, not a grade obstruction, and the sharp bound is not false: it is proved
-outright at the Dirac instance in the session's control file. Stating this explicitly
-because "the sharp bound is missing at B grade" is easy to misread as "the sharp bound
-needs all-sets structure."
+**Sharp constants at Borel grade.** `norm_offDiagIntegralB_le_sharp` proves
+`‖∫ f dμ_{x,y}‖ ≤ C‖x‖‖y‖`, and `norm_offDiagOpB_le_sharp` proves `‖∫ f dE‖ ≤ C`.
+The simple-function fibre sums → Bessel → dominated-convergence chain evaluates
+`E` only on measurable fibres `s ⁻¹' {c}`, with `s.measurableSet_fiber c` carried
+explicitly into every projection. The earlier factor-`2C` bounds remain as
+compatible APIs; the new sharp bounds apply to the same existing operator.
 
 Also absent: additivity and homogeneity in the SYMBOL, blocked on signature plumbing
 rather than mathematics (with `C` implicit the statement must carry three bounds and
@@ -565,9 +559,8 @@ theorem offDiagIntegralB_conj_smul_left (E : BorelPVM H) (c : ℂ) (x y : H)
 
 Port of the all-sets chain (`SpectralMeasure.lean` 2500-2620, `OffDiagOperator.lean`
 396-730) to `BorelPVM`.  Nothing below forms a projection on a non-measurable set:
-the only `E.proj` in the whole file is the one inside `scalarPVMMeasureB_hexagon`
-above, where the set and its measurability witness arrive together from
-`Measure.ext`. -/
+each projection carries a measurability witness, supplied either by
+`Measure.ext`, the indicator's hypothesis, or `SimpleFunc.measurableSet_fiber`. -/
 
 /-! ## (1) The right slot as a continuous linear functional -/
 
@@ -732,10 +725,9 @@ theorem norm_offDiagOpB_apply_le (E : BorelPVM H) (f : ℝ → ℂ)
 
 /-- **Operator-norm bound:** `‖∫ f dE‖ ≤ 2C`.
 
-NOT sharp.  The all-sets `norm_offDiagOp_le` gets the sharp `C` because
-`OffDiagOperator.lean` proves the sharp form bound `norm_offDiagIntegral_le_sharp`
-through simple-function fibre sums.  That route has *not* been ported to Borel
-grade, so `2C` is what the polarisation route yields here.  See the report. -/
+The polarisation estimate is preserved for compatibility. The stronger
+`norm_offDiagOpB_le_sharp` below gives the constant `C` by simple-function
+fibre sums and dominated convergence. -/
 theorem norm_offDiagOpB_le (E : BorelPVM H) (f : ℝ → ℂ)
     {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
     ‖offDiagOpB E f hf_meas hf_bdd‖ ≤ 2 * C := by
@@ -866,6 +858,256 @@ theorem offDiagOpB_isSelfAdjoint (E : BorelPVM H) (f : ℝ → ℂ)
   rw [offDiagOpB_inner, offDiagOpB_inner]
   simp only [hf_real]
 
+/-! ## Sharp bounds from measurable simple-function fibres -/
+
+open Set Filter
+
+/-- **Diagonal integral of a simple symbol as a fibre sum.**
+`∫ s dμ_v = ∑_{c ∈ range s} μ_v(s⁻¹{c}) · c`. Each `scalarPVMMeasureB E v` is finite, so
+every simple function is integrable against it (`SimpleFunc.integrable_of_isFiniteMeasure`),
+and `SimpleFunc.integral_eq_sum` gives the sum; the real scalar action on `ℂ` is
+unfolded by `Complex.real_smul` (up to the s665 instance diamond, which `exact` sees
+through and `rw` does not). Charter Layer 1 (in-house spectral theory). -/
+theorem integral_scalarPVMMeasureB_simpleFunc (E : BorelPVM H) (v : H)
+    (s : SimpleFunc ℝ ℂ) :
+    ∫ t, s t ∂(scalarPVMMeasureB E v) =
+      ∑ c ∈ s.range, ((scalarPVMMeasureB E v (s ⁻¹' {c})).toReal : ℂ) * c := by
+  rw [SimpleFunc.integral_eq_sum s (SimpleFunc.integrable_of_isFiniteMeasure s)]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [MeasureTheory.measureReal_def]
+  exact Complex.real_smul
+
+/-- **Fibre-sum formula for the off-diagonal integral of a simple symbol.**
+  `∫ s dμ_{x,y} = ∑_{c ∈ range s} c · ⟪x, E(s⁻¹{c}) y⟫`.
+The four diagonal integrals are fibre sums (`integral_scalarPVMMeasureB_simpleFunc`), and
+on each fibre the polarised combination of the four diagonal measures is exactly the
+off-diagonal projection form (`scalarPVMMeasureB_polarization`). This is the identity
+that makes sesquilinearity and the sharp bound finite-dimensional bookkeeping.
+Charter Layer 1 (in-house spectral theory). -/
+theorem offDiagIntegralB_simpleFunc (E : BorelPVM H) (s : SimpleFunc ℝ ℂ)
+    (x y : H) :
+    offDiagIntegralB E s x y =
+      ∑ c ∈ s.range,
+        c * @inner ℂ H _ x ((E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm y) := by
+  simp only [offDiagIntegralB, integral_scalarPVMMeasureB_simpleFunc]
+  have h : ∀ c ∈ s.range,
+      c * @inner ℂ H _ x ((E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm y) =
+      c * ((((scalarPVMMeasureB E (x + y) (s ⁻¹' {c})).toReal : ℂ) -
+        ((scalarPVMMeasureB E (x - y) (s ⁻¹' {c})).toReal : ℂ) +
+      (((scalarPVMMeasureB E (x - Complex.I • y) (s ⁻¹' {c})).toReal : ℂ) -
+        ((scalarPVMMeasureB E (x + Complex.I • y) (s ⁻¹' {c})).toReal : ℂ)) * Complex.I) / 4) := by
+    intro c _
+    rw [scalarPVMMeasureB_polarization E x y (s.measurableSet_fiber c)]
+  rw [Finset.sum_congr rfl h]
+  rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, Finset.sum_mul,
+    ← Finset.sum_add_distrib, Finset.sum_div]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  ring
+
+/-- **Bessel-type inequality over the fibres of a simple symbol.**
+  `∑_{c ∈ range s} ‖E(s⁻¹{c}) x‖² ≤ ‖x‖²`.
+The fibres are pairwise disjoint measurable sets, so the left side is
+`μ_x(⋃_c s⁻¹{c})` by finite additivity of the scalar spectral measure
+(`measure_biUnion_finset`), which is at most `μ_x(ℝ) = ‖x‖²` (`scalarPVMMeasureB_univ`).
+No projection algebra is needed: the diagonal measure carries it. This is the input the
+Cauchy-Schwarz step of the sharp bound consumes. Charter Layer 1. -/
+theorem sum_norm_sq_proj_fiber_le (E : BorelPVM H) (s : SimpleFunc ℝ ℂ)
+    (x : H) :
+    ∑ c ∈ s.range, ‖(E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm x‖ ^ 2 ≤ ‖x‖ ^ 2 := by
+  have hμ : ∀ c, ‖(E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm x‖ ^ 2 =
+      (scalarPVMMeasureB E x (s ⁻¹' {c})).toReal := by
+    intro c
+    rw [scalarPVMMeasureB_apply E x _ (s.measurableSet_fiber c),
+      ENNReal.toReal_ofReal (mul_self_nonneg _), sq]
+  simp_rw [hμ]
+  rw [← ENNReal.toReal_sum (fun c _ => measure_ne_top _ _)]
+  have hdisj : PairwiseDisjoint (↑s.range : Set ℂ) (fun c => s ⁻¹' {c}) := by
+    intro c _ d _ hcd
+    refine Set.disjoint_left.2 fun t ht ht' => hcd ?_
+    have h1 : s t = c := ht
+    have h2 : s t = d := ht'
+    exact h1.symm.trans h2
+  rw [← measure_biUnion_finset hdisj (fun c _ => s.measurableSet_fiber c)]
+  calc (scalarPVMMeasureB E x (⋃ c ∈ s.range, s ⁻¹' {c})).toReal
+      ≤ (scalarPVMMeasureB E x univ).toReal :=
+        ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono (subset_univ _))
+    _ = ‖x‖ ^ 2 := by
+        rw [scalarPVMMeasureB_univ, ENNReal.toReal_ofReal (mul_self_nonneg _), sq]
+
+/-- **Sharp bound for a simple symbol.** If `‖s t‖ ≤ C` for all `t` then
+  `‖∫ s dμ_{x,y}‖ ≤ C ‖x‖ ‖y‖`.
+From the fibre-sum formula: each term is bounded by `C ‖E(A_c) x‖ ‖E(A_c) y‖`
+(`inner_proj_collapse` moves the projection to both slots, then Cauchy-Schwarz in `H`),
+the finite Cauchy-Schwarz `Real.sum_mul_le_sqrt_mul_sqrt` bounds the sum by
+`C √(∑ ‖E(A_c) x‖²) √(∑ ‖E(A_c) y‖²)`, and `sum_norm_sq_proj_fiber_le` finishes. This
+is the step that lands Reed-Simon's constant `‖f‖∞` rather than the `2 ‖f‖∞` the scaling
+argument extracts from the quadratic bound. Charter Layer 1. -/
+theorem norm_offDiagIntegralB_simpleFunc_le (E : BorelPVM H)
+    (s : SimpleFunc ℝ ℂ) {C : ℝ} (hs : ∀ t, ‖s t‖ ≤ C) (x y : H) :
+    ‖offDiagIntegralB E s x y‖ ≤ C * ‖x‖ * ‖y‖ := by
+  have hC : 0 ≤ C := (norm_nonneg _).trans (hs 0)
+  rw [offDiagIntegralB_simpleFunc]
+  calc ‖∑ c ∈ s.range, c * @inner ℂ H _ x ((E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm y)‖
+      ≤ ∑ c ∈ s.range,
+          ‖c * @inner ℂ H _ x ((E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm y)‖ :=
+        norm_sum_le _ _
+    _ ≤ ∑ c ∈ s.range,
+          C * (‖(E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm x‖ *
+            ‖(E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm y‖) := by
+        refine Finset.sum_le_sum fun c hc => ?_
+        rw [norm_mul, inner_proj_collapse]
+        obtain ⟨t, ht⟩ := Set.mem_range.mp (SimpleFunc.mem_range.mp hc)
+        have hc' : ‖c‖ ≤ C := by rw [← ht]; exact hs t
+        exact mul_le_mul hc' (norm_inner_le_norm _ _) (norm_nonneg _) hC
+    _ = C * ∑ c ∈ s.range,
+          ‖(E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm x‖ *
+            ‖(E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm y‖ := by
+        rw [Finset.mul_sum]
+    _ ≤ C * (Real.sqrt (∑ c ∈ s.range,
+          ‖(E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm x‖ ^ 2) *
+        Real.sqrt (∑ c ∈ s.range,
+          ‖(E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm y‖ ^ 2)) := by
+        refine mul_le_mul_of_nonneg_left ?_ hC
+        exact Real.sum_mul_le_sqrt_mul_sqrt _ _ _
+    _ ≤ C * (‖x‖ * ‖y‖) := by
+        refine mul_le_mul_of_nonneg_left ?_ hC
+        have hx : Real.sqrt (∑ c ∈ s.range,
+            ‖(E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm x‖ ^ 2) ≤ ‖x‖ := by
+          calc Real.sqrt (∑ c ∈ s.range,
+                ‖(E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm x‖ ^ 2)
+              ≤ Real.sqrt (‖x‖ ^ 2) := Real.sqrt_le_sqrt (sum_norm_sq_proj_fiber_le E s x)
+            _ = ‖x‖ := Real.sqrt_sq (norm_nonneg _)
+        have hy : Real.sqrt (∑ c ∈ s.range,
+            ‖(E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm y‖ ^ 2) ≤ ‖y‖ := by
+          calc Real.sqrt (∑ c ∈ s.range,
+                ‖(E.proj (s ⁻¹' {c}) (s.measurableSet_fiber c)).toClm y‖ ^ 2)
+              ≤ Real.sqrt (‖y‖ ^ 2) := Real.sqrt_le_sqrt (sum_norm_sq_proj_fiber_le E s y)
+            _ = ‖y‖ := Real.sqrt_sq (norm_nonneg _)
+        exact mul_le_mul hx hy (Real.sqrt_nonneg _) (norm_nonneg _)
+    _ = C * ‖x‖ * ‖y‖ := by ring
+
+/-! ### Bounded measurable symbols: the dominated-convergence transfer
+
+A bounded measurable `f` with `‖f‖ ≤ C` is the pointwise limit of the simple functions
+`hf.approxBounded C n`, each bounded by the same `C` (`norm_approxBounded_le`,
+`tendsto_approxBounded_of_norm_le`). Against a finite measure the constant `C` is an
+integrable dominant, so each of the four diagonal integrals converges, hence so does
+the off-diagonal integral; uniqueness of limits then transfers every identity and every
+inequality from the simple functions to `f`. -/
+
+/-- **Dominated convergence for the diagonal integrals of the bounded approximants.**
+`∫ (approxBounded C n) dμ_v → ∫ f dμ_v`. Charter Layer 1. -/
+theorem tendsto_integral_scalarPVMMeasureB_approxBounded (E : BorelPVM H) (v : H)
+    {f : ℝ → ℂ} {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    Tendsto (fun n => ∫ t, (hf_meas.stronglyMeasurable.approxBounded C n) t
+        ∂(scalarPVMMeasureB E v)) atTop
+      (nhds (∫ t, f t ∂(scalarPVMMeasureB E v))) := by
+  have hC : 0 ≤ C := (norm_nonneg _).trans (hf_bdd 0)
+  refine tendsto_integral_of_dominated_convergence (fun _ => C)
+    (fun n => (SimpleFunc.stronglyMeasurable _).aestronglyMeasurable) (integrable_const C)
+    (fun n => Filter.Eventually.of_forall fun t =>
+      hf_meas.stronglyMeasurable.norm_approxBounded_le hC n t)
+    (Filter.Eventually.of_forall fun t =>
+      hf_meas.stronglyMeasurable.tendsto_approxBounded_of_norm_le (hf_bdd t))
+
+/-- **The off-diagonal integrals of the bounded approximants converge.**
+`∫ (approxBounded C n) dμ_{x,y} → ∫ f dμ_{x,y}`: the polarised combination of the four
+diagonal limits (`Tendsto.sub/.add/.mul_const/.div_const`). Charter Layer 1. -/
+theorem tendsto_offDiagIntegralB_approxBounded (E : BorelPVM H)
+    {f : ℝ → ℂ} {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) (x y : H) :
+    Tendsto (fun n => offDiagIntegralB E (hf_meas.stronglyMeasurable.approxBounded C n) x y)
+      atTop (nhds (offDiagIntegralB E f x y)) := by
+  unfold offDiagIntegralB
+  exact ((((tendsto_integral_scalarPVMMeasureB_approxBounded E (x + y) hf_meas hf_bdd).sub
+    (tendsto_integral_scalarPVMMeasureB_approxBounded E (x - y) hf_meas hf_bdd)).add
+    (((tendsto_integral_scalarPVMMeasureB_approxBounded E (x - Complex.I • y) hf_meas hf_bdd).sub
+      (tendsto_integral_scalarPVMMeasureB_approxBounded E (x + Complex.I • y)
+        hf_meas hf_bdd)).mul_const
+        Complex.I)).div_const 4)
+
+/-- **Sharp form bound at Borel grade:** `‖∫ f dμ_{x,y}‖ ≤ C ‖x‖ ‖y‖`.
+Each bounded simple approximant obeys the same bound by finite Cauchy–Schwarz
+over its measurable fibres; dominated convergence passes it to every bounded
+measurable symbol. No all-sets extension of the PVM is used. -/
+theorem norm_offDiagIntegralB_le_sharp (E : BorelPVM H) {f : ℝ → ℂ} {C : ℝ}
+    (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) (x y : H) :
+    ‖offDiagIntegralB E f x y‖ ≤ C * ‖x‖ * ‖y‖ := by
+  have hC : 0 ≤ C := (norm_nonneg _).trans (hf_bdd 0)
+  refine le_of_tendsto' (tendsto_offDiagIntegralB_approxBounded E hf_meas hf_bdd x y).norm
+    fun n => ?_
+  exact norm_offDiagIntegralB_simpleFunc_le E _
+    (fun t => hf_meas.stronglyMeasurable.norm_approxBounded_le hC n t) x y
+
+/-- The right-slot functional has the sharp norm bound `C ‖x‖`.
+The existing functional is unchanged; only its norm estimate is sharpened. -/
+theorem norm_offDiagRightCLMB_le_sharp (E : BorelPVM H) (x : H) (f : ℝ → ℂ)
+    {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    ‖offDiagRightCLMB E x f hf_meas hf_bdd‖ ≤ C * ‖x‖ := by
+  have hC : 0 ≤ C := (norm_nonneg _).trans (hf_bdd 0)
+  exact ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    (fun y => norm_offDiagIntegralB_le_sharp E hf_meas hf_bdd x y)
+
+/-- The existing Borel sesquilinear form has norm at most the symbol bound `C`. -/
+theorem norm_offDiagSesqB_le_sharp (E : BorelPVM H) (f : ℝ → ℂ)
+    {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    ‖offDiagSesqB E f hf_meas hf_bdd‖ ≤ C := by
+  have hC : 0 ≤ C := (norm_nonneg _).trans (hf_bdd 0)
+  exact ContinuousLinearMap.opNorm_le_bound _ hC
+    (fun x => norm_offDiagRightCLMB_le_sharp E x f hf_meas hf_bdd)
+
+/-- **Sharp vector bound:** `‖(∫ f dE)y‖ ≤ C ‖y‖`.
+Test the defining inner-product identity at `x = (∫ f dE)y` and use the sharp
+form bound, cancelling `‖(∫ f dE)y‖` when it is positive. -/
+theorem norm_offDiagOpB_apply_le_sharp (E : BorelPVM H) (f : ℝ → ℂ)
+    {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) (y : H) :
+    ‖offDiagOpB E f hf_meas hf_bdd y‖ ≤ C * ‖y‖ := by
+  have hC : 0 ≤ C := (norm_nonneg _).trans (hf_bdd 0)
+  set T := offDiagOpB E f hf_meas hf_bdd
+  rcases eq_or_ne (T y) 0 with h | h
+  · rw [h, norm_zero]; positivity
+  · have hnz : 0 < ‖T y‖ := norm_pos_iff.mpr h
+    have h1 : @inner ℂ H _ (T y) (T y) = offDiagIntegralB E f (T y) y :=
+      offDiagOpB_inner E f hf_meas hf_bdd (T y) y
+    have h2 : ‖offDiagIntegralB E f (T y) y‖ ≤ C * ‖T y‖ * ‖y‖ :=
+      norm_offDiagIntegralB_le_sharp E hf_meas hf_bdd (T y) y
+    have h3 : ‖(@inner ℂ H _ (T y) (T y))‖ = ‖T y‖ ^ 2 := by
+      rw [inner_self_eq_norm_sq_to_K]
+      simp
+    rw [h1] at h3
+    nlinarith
+
+/-- **Sharp operator bound at Borel grade:** `‖∫ f dE‖ ≤ C` whenever `‖f t‖ ≤ C`.
+This strengthens `norm_offDiagOpB_le` while preserving the existing operator
+and every earlier API. The constant is attained by the unit symbol on any
+nontrivial Hilbert space. -/
+theorem norm_offDiagOpB_le_sharp (E : BorelPVM H) (f : ℝ → ℂ)
+    {C : ℝ} (hf_meas : Measurable f) (hf_bdd : ∀ t, ‖f t‖ ≤ C) :
+    ‖offDiagOpB E f hf_meas hf_bdd‖ ≤ C := by
+  have hC : 0 ≤ C := (norm_nonneg _).trans (hf_bdd 0)
+  exact ContinuousLinearMap.opNorm_le_bound _ hC
+    (fun y => norm_offDiagOpB_apply_le_sharp E f hf_meas hf_bdd y)
+
+/-- The sharp estimate certifies contraction of every measurable spectral band. -/
+example (E : BorelPVM H) {S : Set ℝ} (hS : MeasurableSet S) :
+    ‖offDiagOpB E (fun t => S.indicator (fun _ => (1 : ℂ)) t)
+      (indicatorB_one_measurable hS) (indicatorB_one_bdd S)‖ ≤ 1 :=
+  norm_offDiagOpB_le_sharp E _ _ _
+
+/-- The zero bound is admitted and forces the zero-symbol operator to vanish. -/
+example (E : BorelPVM H) :
+    offDiagOpB E (fun _ : ℝ => (0 : ℂ)) measurable_const
+      (fun _ => by simp : ∀ _ : ℝ, ‖(0 : ℂ)‖ ≤ (0 : ℝ)) = 0 := by
+  apply norm_eq_zero.mp
+  apply le_antisymm _ (norm_nonneg _)
+  exact norm_offDiagOpB_le_sharp E _ _ _
+
+/-- The coefficient `1` is attained by the unit symbol on the concrete space `ℂ`. -/
+example (E : BorelPVM ℂ) :
+    ‖offDiagOpB E (fun _ : ℝ => (1 : ℂ)) measurable_const
+      (fun _ => by simp : ∀ _ : ℝ, ‖(1 : ℂ)‖ ≤ (1 : ℝ))‖ = 1 := by
+  rw [offDiagOpB_one]
+  exact norm_one
+
 /-! ## NON-VACUITY -/
 
 /-- **Non-vacuity, arbitrary `E`, concrete symbol.**  The characterisation's
@@ -897,6 +1139,18 @@ example (E : BorelPVM H) {S : Set ℝ} (hS : MeasurableSet S) :
   eq_offDiagOpB_of_inner E _ _ _ _ (fun x y => (offDiagIntegralB_indicator E x y hS).symm)
 
 /-! ## Inline probes -/
+
+#check @integral_scalarPVMMeasureB_simpleFunc
+#check @offDiagIntegralB_simpleFunc
+#check @sum_norm_sq_proj_fiber_le
+#check @norm_offDiagIntegralB_simpleFunc_le
+#check @tendsto_integral_scalarPVMMeasureB_approxBounded
+#check @tendsto_offDiagIntegralB_approxBounded
+#check @norm_offDiagIntegralB_le_sharp
+#check @norm_offDiagRightCLMB_le_sharp
+#check @norm_offDiagSesqB_le_sharp
+#check @norm_offDiagOpB_apply_le_sharp
+#check @norm_offDiagOpB_le_sharp
 
 #check @offDiagRightCLMB
 #check @offDiagSesqB
@@ -936,3 +1190,16 @@ assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_bound_irrel
 assert_pure_kernel PhysProof.BorelPVM.norm_offDiagIntegralB_le_mul
 assert_pure_kernel PhysProof.BorelPVM.offDiagIntegralB_conj_symm
 -- ============================================================
+
+-- Sharp-bound chain: every helper and headline theorem is kernel-only.
+assert_pure_kernel PhysProof.BorelPVM.integral_scalarPVMMeasureB_simpleFunc
+assert_pure_kernel PhysProof.BorelPVM.offDiagIntegralB_simpleFunc
+assert_pure_kernel PhysProof.BorelPVM.sum_norm_sq_proj_fiber_le
+assert_pure_kernel PhysProof.BorelPVM.norm_offDiagIntegralB_simpleFunc_le
+assert_pure_kernel PhysProof.BorelPVM.tendsto_integral_scalarPVMMeasureB_approxBounded
+assert_pure_kernel PhysProof.BorelPVM.tendsto_offDiagIntegralB_approxBounded
+assert_pure_kernel PhysProof.BorelPVM.norm_offDiagIntegralB_le_sharp
+assert_pure_kernel PhysProof.BorelPVM.norm_offDiagRightCLMB_le_sharp
+assert_pure_kernel PhysProof.BorelPVM.norm_offDiagSesqB_le_sharp
+assert_pure_kernel PhysProof.BorelPVM.norm_offDiagOpB_apply_le_sharp
+assert_pure_kernel PhysProof.BorelPVM.norm_offDiagOpB_le_sharp

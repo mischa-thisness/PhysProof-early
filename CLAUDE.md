@@ -284,12 +284,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-19T17:04:52-06:00 -->
+<!-- Last updated: 2026-09-21T20:40:31-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -317,16 +317,9 @@ Build not verified at session end (.lean files changed after the last verified c
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       906 sessions
+       909 sessions
 
 ### Next Priority
-1. **The `IsSturmCount` question is now answered, and the answer closes a door.**
-   The bisection theorems keep their tridiagonality hypothesis permanently, not
-   provisionally: the statement that would remove it is false. If a general
-   computable-spectrum path is wanted, it needs a different route — a
-   no-two-consecutive-vanishing-minors guard, or a perturbation argument that
-   moves the threshold off the bad set. Worth a road of its own, and worth
-   scoping with a counterexample search first.
-
-2. **`CauchyInterlacing.lean` has exactly one consumer.** `SturmCount` imports
+1. Add symbol additivity and homogeneity to `BorelGradeCalculus.lean`. Use the existing operator uniqueness theorem, linearity of each diagonal integral, and separate boundedness witnesses for the two symbols and their sum. This finishes more of the usable calculus API without changing its grade.
+2. Present important claims alongside their exact premises, axiom closure, concrete witnesses, and known counterexamples. In particular, physical interpretations need more than the scanner's default genuine classification.
 - …(truncated — see latest journal)

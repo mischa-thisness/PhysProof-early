@@ -515,8 +515,9 @@ test: test-bound-widening honesty-self-test
 	@bash tests/end-session-proof-delta.sh
 	@bash tests/end-session-deploy-notice.sh
 	@bash tests/emission-compliance-record-guard.sh
+	@python3 tests/test-release-audit.py
 	@echo ""
-	@echo "Test umbrella green (12 harnesses: 9 gate self-tests + 3 lifecycle fixtures — proof-delta, deploy-notice, compliance-record-guard)"
+	@echo "Test umbrella green (gate, lifecycle and release-planning checks)"
 
 vacuous:
 ifdef UPDATE
