@@ -4,7 +4,7 @@ label: QD Causal Records
 phase: 9
 difficulty: easy
 blocks: digital_physics
-blockedBy: qd_objectivity_bound, causal_sets
+blockedBy: qd_objectivity_bound, causal_set
 desc: Records respect causal structure — the discrete twin of the objectivity bound. A record of an event can exist only in its causal future, so any set of record-holding sites is bounded by the future's cardinality, and two spacelike (incomparable) record-holders of the same event force a strict common cause in their joint past.
 relevance: Completes the relativity thread of the s841 arc over the Pregeometry causal-set stack. Where ObjectivityBound.lean caps observer count by the continuum Bekenstein budget 2πRE, this module caps it by the order-theoretic budget |causalFuture e| — the same objectivity-is-bounded shape in discrete currency. The strict-common-cause theorem is the no-conspiracy statement: causally disconnected witnesses agree only because a genuine common cause precedes both.
 diffRationale: Easy. Pure Finset/order reasoning over the existing CausalSet API; the only care is keeping every hypothesis load-bearing (the antichain condition earns its place in the strict-common-cause theorem, not in the counting bound).

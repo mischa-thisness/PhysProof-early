@@ -41,7 +41,7 @@ and the script prints which one ran.
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 import argparse
 import bisect
@@ -405,6 +405,27 @@ def stage1_freshness(A):
             log("build-decl-index.py failed (%d): %s" % (r.returncode, (r.stderr or r.stdout)[-400:]))
             sys.exit(1)
         A.report["stage1"]["declIndexRebuilt"] = True
+    # The tracked census and gitignored pure-name list are one measurement.
+    # A checkout may have the former without the latter. Refresh before the
+    # atlas cache check: otherwise an old payload can hide missing evidence.
+    if not census_mod.cache_pair_usable(census_mod.load_cache(), census_mod.load_pure(), lean_max):
+        if stale or missing:
+            log("census is incomplete or stale and compiler metadata is not current — run scripts/lake-build.sh")
+            sys.exit(3)
+        log("refreshing incomplete or stale axiom census and pure-name list")
+        try:
+            result = subprocess.run(
+                [sys.executable, os.path.join(SCRIPTS_DIR, "axiom-closure-census.py"), "--summary"],
+                cwd=ROOT, capture_output=True, text=True, timeout=960)
+        except (OSError, subprocess.SubprocessError) as exc:
+            log("axiom census refresh failed: %s" % exc)
+            sys.exit(1)
+        if result.returncode != 0 or not census_mod.cache_pair_usable(
+                census_mod.load_cache(), census_mod.load_pure(), lean_max):
+            log("axiom census refresh did not produce a current complete pair: %s" %
+                (result.stderr or result.stdout)[-400:])
+            sys.exit(1)
+        A.report["stage1"]["censusRebuilt"] = True
     # git HEAD is part of the time stage's inputs
     try:
         head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=30).stdout.strip()
@@ -1077,10 +1098,10 @@ def stage6_semantics(A):
     st["genuineByKernelPurity"] = {"%s x %s" % k: v for k, v in sorted(confusion.items())}
     unc = [dc for dc in A.decls if dc.status == STATUS["UNCENSUSED"]]
     st["uncensusedTheoremExamples"] = [dc.name for dc in unc][:15]
-    # the census scans only `PhysProof.*`-rooted names: theorem-like decls outside that root are never
-    # censused (its structural blind spot), the rest are simply newer than the census
-    st["uncensusedOutsideCensusRoot"] = sum(1 for dc in unc if not dc.name.startswith("PhysProof."))
-    st["uncensusedNewerThanCensus"] = sum(1 for dc in unc if dc.name.startswith("PhysProof."))
+    # The census is scoped by declaring module, including global and Mathlib
+    # namespaces. An unmatched name is a join diagnostic, not evidence of age.
+    st["uncensusedOutsidePhysProofNamespace"] = sum(1 for dc in unc if not dc.name.startswith("PhysProof."))
+    st["uncensusedWithinPhysProofNamespace"] = sum(1 for dc in unc if dc.name.startswith("PhysProof."))
     st["uncensusedFiles"] = sorted({dc.file for dc in unc})
     st["unstratifiedAxioms"] = sorted({a for dc in A.decls for a in dc.closure if axiom_trust(a) == TRUST["UNSTRATIFIED"]})[:40]
     A.axiom_trust = axiom_trust
@@ -3073,8 +3094,8 @@ def print_summary(A):
     else:
         print("  empirical: layer off (no data/experiment-benchmark.json)")
     print("  stale ileans:", s["staleIleans"], "missing:", s["missingIleans"])
-    print("  uncensused theorem-like: %d newer than census + %d outside the census root namespace" %
-          (r["stage6"].get("uncensusedNewerThanCensus", 0), r["stage6"].get("uncensusedOutsideCensusRoot", 0)))
+    print("  uncensused theorem-like: %d within PhysProof namespace + %d outside it (unmatched census names)" %
+          (r["stage6"].get("uncensusedWithinPhysProofNamespace", 0), r["stage6"].get("uncensusedOutsidePhysProofNamespace", 0)))
     print("  layout: %d cells (largest %d), residual pairs < %.0f wu: %d (hard < %.0f wu: %d), star r range %s" %
           (r["stage9"]["cells"], r["stage9"]["largestCell"], 1.5 * S_MIN, r["stage9"].get("residualPairsUnderSoftSpacing", -1),
            S_MIN, r["stage9"].get("residualPairsUnderHardSpacing", -1), r["stage9"]["starRadiusRange"]))

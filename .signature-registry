@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-19T16:51:36.224420",
+  "generated": "2026-09-22T09:49:57.296799",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -10793,6 +10793,558 @@
       "signature": "def ofContinuousLinearMap (f : H \u2192L[\u2102] H) : UnboundedOperator H where domain",
       "hash": "35c567a9042b3498"
     },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB_neg": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 83,
+      "name": "scalarPVMMeasureB_neg",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_neg (E : BorelPVM H) (v : H) : scalarPVMMeasureB E (-v) = scalarPVMMeasureB E v",
+      "hash": "129dbf51d47380ff"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB_I_smul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 89,
+      "name": "scalarPVMMeasureB_I_smul",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_I_smul (E : BorelPVM H) (v : H) : scalarPVMMeasureB E (Complex.I \u2022 v) = scalarPVMMeasureB E v",
+      "hash": "09f10c276c0d6783"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB_hexagon": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 104,
+      "name": "scalarPVMMeasureB_hexagon",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_hexagon (E : BorelPVM H) (a b c : H) : scalarPVMMeasureB E (a + b + c) + scalarPVMMeasureB E (a - c) + scalarPVMMeasureB E (b - c) = scalarPVMMeasureB E (a + b - c) + scalarPVMMeasureB E (a + c) + scalarPVMMeasureB E (b + c)",
+      "hash": "f762ce8fca7fd104"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB_shift_add": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 126,
+      "name": "scalarPVMMeasureB_shift_add",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_shift_add (E : BorelPVM H) (x u v : H) : scalarPVMMeasureB E (x + u + v) + scalarPVMMeasureB E (x - u) + scalarPVMMeasureB E (x - v) = scalarPVMMeasureB E (x - u - v) + scalarPVMMeasureB E (x + u) + scalarPVMMeasureB E (x + v)",
+      "hash": "cc0ac06b3976390f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::integral_tripleB_of_measure_eq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 143,
+      "name": "integral_tripleB_of_measure_eq",
+      "kind": "theorem",
+      "signature": "private theorem integral_tripleB_of_measure_eq {f : \u211d \u2192 \u2102} {C : \u211d} (E : BorelPVM H) (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) {p q r p' q' r' : H} (hm : scalarPVMMeasureB E p + scalarPVMMeasureB E q + scalarPVMMeasureB E r = scalarPVMMeasureB E p' + scalarPVMMeasureB E q' + scalarPVMMeasureB E r') : (\u222b t, f t \u2202(scalarPVMMeasureB E p)) + (\u222b t, f t \u2202(scalarPVMMeasureB E q)) + (\u222b t, f t \u2202(scalarPVMMeasureB E r)) = (\u222b t, f t \u2202(scalarPVMMeasureB E p')) + (\u222b t, f t \u2202(scalarPVMMeasureB E q')) ",
+      "hash": "d896f4268dfe3a3a"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_add_right_of_bounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 167,
+      "name": "offDiagIntegralB_add_right_of_bounded",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_add_right_of_bounded (E : BorelPVM H) (x y\u2081 y\u2082 : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagIntegralB E f x (y\u2081 + y\u2082) = offDiagIntegralB E f x y\u2081 + offDiagIntegralB E f x y\u2082",
+      "hash": "39b1f94555fe418d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_add_left_of_bounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 193,
+      "name": "offDiagIntegralB_add_left_of_bounded",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_add_left_of_bounded (E : BorelPVM H) (x\u2081 x\u2082 y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagIntegralB E f (x\u2081 + x\u2082) y = offDiagIntegralB E f x\u2081 y + offDiagIntegralB E f x\u2082 y",
+      "hash": "b955d90c4213c2ea"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_zero_right": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 215,
+      "name": "offDiagIntegralB_zero_right",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_zero_right (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x : H) : offDiagIntegralB E f x 0 = 0",
+      "hash": "5b5aac413ffa839f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_zero_left": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 221,
+      "name": "offDiagIntegralB_zero_left",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_zero_left (E : BorelPVM H) (f : \u211d \u2192 \u2102) (y : H) : offDiagIntegralB E f 0 y = 0",
+      "hash": "f28fd2eaf4832907"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_neg_right": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 227,
+      "name": "offDiagIntegralB_neg_right",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_neg_right (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB E f x (-y) = -offDiagIntegralB E f x y",
+      "hash": "fa16745e3717e047"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_neg_left": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 237,
+      "name": "offDiagIntegralB_neg_left",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_neg_left (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB E f (-x) y = -offDiagIntegralB E f x y",
+      "hash": "74c074dddc4dfcdd"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_I_smul_right": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 247,
+      "name": "offDiagIntegralB_I_smul_right",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_I_smul_right (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB E f x (Complex.I \u2022 y) = Complex.I * offDiagIntegralB E f x y",
+      "hash": "153ea0245faf1c60"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_I_smul_left": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 260,
+      "name": "offDiagIntegralB_I_smul_left",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_I_smul_left (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB E f (Complex.I \u2022 x) y = -Complex.I * offDiagIntegralB E f x y",
+      "hash": "907d2896af83591b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB_real_univ": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 279,
+      "name": "scalarPVMMeasureB_real_univ",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_real_univ (E : BorelPVM H) (v : H) : (scalarPVMMeasureB E v).real Set.univ = \u2016v\u2016 ^ 2",
+      "hash": "492e8735ce77e794"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_integral_scalarPVMMeasureB_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 286,
+      "name": "norm_integral_scalarPVMMeasureB_le",
+      "kind": "theorem",
+      "signature": "theorem norm_integral_scalarPVMMeasureB_le (E : BorelPVM H) (v : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016\u222b t, f t \u2202(scalarPVMMeasureB E v)\u2016 \u2264 C * \u2016v\u2016 ^ 2",
+      "hash": "8a7617928fe37827"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagIntegralB_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 296,
+      "name": "norm_offDiagIntegralB_le",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagIntegralB_le (E : BorelPVM H) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagIntegralB E f x y\u2016 \u2264 C * (\u2016x\u2016 ^ 2 + \u2016y\u2016 ^ 2)",
+      "hash": "2def845b38bfcf32"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagRightHomB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 334,
+      "name": "offDiagRightHomB",
+      "kind": "def",
+      "signature": "noncomputable def offDiagRightHomB (E : BorelPVM H) (x : H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : H \u2192+ \u2102",
+      "hash": "82499cf1001630c4"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagRightHomB_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 340,
+      "name": "offDiagRightHomB_apply",
+      "kind": "theorem",
+      "signature": "theorem offDiagRightHomB_apply (E : BorelPVM H) (x y : H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagRightHomB E x f hf_meas hf_bdd y = offDiagIntegralB E f x y",
+      "hash": "317a69531e1a1b61"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_nsmul_right": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 345,
+      "name": "offDiagIntegralB_nsmul_right",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_nsmul_right (E : BorelPVM H) (x y : H) (n : \u2115) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagIntegralB E f x (n \u2022 y) = n \u2022 offDiagIntegralB E f x y",
+      "hash": "e48838b50e7581f0"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagIntegralB_le_of_norm_le_inv": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 351,
+      "name": "norm_offDiagIntegralB_le_of_norm_le_inv",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagIntegralB_le_of_norm_le_inv (E : BorelPVM H) (x : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (n : \u2115) (hn : 0 < n) (w : H) (hw : \u2016w\u2016 \u2264 1 / n) : \u2016offDiagIntegralB E f x w\u2016 \u2264 C * (\u2016x\u2016 ^ 2 + 1) / n",
+      "hash": "ee8adb87406b7f53"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::continuous_offDiagIntegralB_right": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 377,
+      "name": "continuous_offDiagIntegralB_right",
+      "kind": "theorem",
+      "signature": "theorem continuous_offDiagIntegralB_right (E : BorelPVM H) (x : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : Continuous (fun y => offDiagIntegralB E f x y)",
+      "hash": "43d8a33f6a52f084"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_real_smul_right": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 404,
+      "name": "offDiagIntegralB_real_smul_right",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_real_smul_right (E : BorelPVM H) (r : \u211d) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagIntegralB E f x (r \u2022 y) = (r : \u2102) * offDiagIntegralB E f x y",
+      "hash": "be9a7773a2fe5130"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_smul_right_of_bounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 419,
+      "name": "offDiagIntegralB_smul_right_of_bounded",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_smul_right_of_bounded (E : BorelPVM H) (c : \u2102) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagIntegralB E f x (c \u2022 y) = c * offDiagIntegralB E f x y",
+      "hash": "a42b66f59299553e"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagIntegralB_le_mul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 441,
+      "name": "norm_offDiagIntegralB_le_mul",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagIntegralB_le_mul (E : BorelPVM H) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagIntegralB E f x y\u2016 \u2264 2 * C * (\u2016x\u2016 * \u2016y\u2016)",
+      "hash": "c82d4af9f47eca41"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagLeftHomB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 468,
+      "name": "offDiagLeftHomB",
+      "kind": "def",
+      "signature": "noncomputable def offDiagLeftHomB (E : BorelPVM H) (y : H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : H \u2192+ \u2102",
+      "hash": "02192a97ca764f4e"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagIntegralB_left_le_of_norm_le_inv": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 474,
+      "name": "norm_offDiagIntegralB_left_le_of_norm_le_inv",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagIntegralB_left_le_of_norm_le_inv (E : BorelPVM H) (y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (n : \u2115) (hn : 0 < n) (w : H) (hw : \u2016w\u2016 \u2264 1 / n) : \u2016offDiagIntegralB E f w y\u2016 \u2264 C * (\u2016y\u2016 ^ 2 + 1) / n",
+      "hash": "cdc6f95e345d2f9f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::continuous_offDiagIntegralB_left": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 503,
+      "name": "continuous_offDiagIntegralB_left",
+      "kind": "theorem",
+      "signature": "theorem continuous_offDiagIntegralB_left (E : BorelPVM H) (y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : Continuous (fun x => offDiagIntegralB E f x y)",
+      "hash": "f283711bef700a40"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_real_smul_left": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 531,
+      "name": "offDiagIntegralB_real_smul_left",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_real_smul_left (E : BorelPVM H) (r : \u211d) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagIntegralB E f (r \u2022 x) y = (r : \u2102) * offDiagIntegralB E f x y",
+      "hash": "f86c2da93814e250"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_conj_smul_left": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 546,
+      "name": "offDiagIntegralB_conj_smul_left",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_conj_smul_left (E : BorelPVM H) (c : \u2102) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagIntegralB E f (c \u2022 x) y = (starRingEnd \u2102) c * offDiagIntegralB E f x y",
+      "hash": "e70982135f24d26d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagRightCLMB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 576,
+      "name": "offDiagRightCLMB",
+      "kind": "def",
+      "signature": "noncomputable def offDiagRightCLMB (E : BorelPVM H) (x : H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : H \u2192L[\u2102] \u2102",
+      "hash": "88d0fc3e61d2f92d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagRightCLMB_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 592,
+      "name": "offDiagRightCLMB_apply",
+      "kind": "theorem",
+      "signature": "@[simp] theorem offDiagRightCLMB_apply (E : BorelPVM H) (x y : H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagRightCLMB E x f hf_meas hf_bdd y = offDiagIntegralB E f x y",
+      "hash": "c76dfc3eb821cbc6"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagRightCLMB_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 597,
+      "name": "norm_offDiagRightCLMB_le",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagRightCLMB_le (E : BorelPVM H) (x : H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagRightCLMB E x f hf_meas hf_bdd\u2016 \u2264 2 * C * \u2016x\u2016",
+      "hash": "cde799158264f8c3"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagSesqB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 611,
+      "name": "offDiagSesqB",
+      "kind": "def",
+      "signature": "noncomputable def offDiagSesqB (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : H \u2192L\u22c6[\u2102] H \u2192L[\u2102] \u2102",
+      "hash": "638b906ccab49cdd"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagSesqB_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 633,
+      "name": "offDiagSesqB_apply",
+      "kind": "theorem",
+      "signature": "@[simp] theorem offDiagSesqB_apply (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x y : H) : offDiagSesqB E f hf_meas hf_bdd x y = offDiagIntegralB E f x y",
+      "hash": "a3367776146a7a86"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagSesqB_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 638,
+      "name": "norm_offDiagSesqB_le",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagSesqB_le (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagSesqB E f hf_meas hf_bdd\u2016 \u2264 2 * C",
+      "hash": "c1084992a899dc0b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 665,
+      "name": "offDiagOpB",
+      "kind": "def",
+      "signature": "noncomputable def offDiagOpB (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : H \u2192L[\u2102] H",
+      "hash": "6d356bd3fd90118a"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_inner": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 675,
+      "name": "offDiagOpB_inner",
+      "kind": "theorem",
+      "signature": "theorem offDiagOpB_inner (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x y : H) : @inner \u2102 H _ x (offDiagOpB E f hf_meas hf_bdd y) = offDiagIntegralB E f x y",
+      "hash": "4ba62a8e9169631f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::eq_offDiagOpB_of_inner": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 687,
+      "name": "eq_offDiagOpB_of_inner",
+      "kind": "theorem",
+      "signature": "theorem eq_offDiagOpB_of_inner (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (T : H \u2192L[\u2102] H) (hT : \u2200 x y, @inner \u2102 H _ x (T y) = offDiagIntegralB E f x y) : T = offDiagOpB E f hf_meas hf_bdd",
+      "hash": "05df9baf3b2b4963"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_bound_irrel": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 700,
+      "name": "offDiagOpB_bound_irrel",
+      "kind": "theorem",
+      "signature": "theorem offDiagOpB_bound_irrel (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C C' : \u211d} (hf_meas hf_meas' : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_bdd' : \u2200 t, \u2016f t\u2016 \u2264 C') : offDiagOpB E f hf_meas hf_bdd = offDiagOpB E f hf_meas' hf_bdd'",
+      "hash": "a82b77353fb63a7c"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_neg": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 718,
+      "name": "offDiagIntegralB_neg",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_neg (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB E (fun t => -f t) x y = -offDiagIntegralB E f x y",
+      "hash": "e28c85f427248812"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 723,
+      "name": "offDiagOpB_zero",
+      "kind": "theorem",
+      "signature": "theorem offDiagOpB_zero (E : BorelPVM H) {C : \u211d} (hm : Measurable fun _ : \u211d => (0 : \u2102)) (hb : \u2200 _t : \u211d, \u2016(0 : \u2102)\u2016 \u2264 C) : offDiagOpB E (fun _ : \u211d => (0 : \u2102)) hm hb = 0",
+      "hash": "2aab1aa6604df30d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_add": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 734,
+      "name": "offDiagOpB_add",
+      "kind": "theorem",
+      "signature": "theorem offDiagOpB_add (E : BorelPVM H) (f g : \u211d \u2192 \u2102) {Cf Cg Cs : \u211d} (hmf : Measurable f) (hbf : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hmg : Measurable g) (hbg : \u2200 t, \u2016g t\u2016 \u2264 Cg) (hms : Measurable fun t => f t + g t) (hbs : \u2200 t, \u2016f t + g t\u2016 \u2264 Cs) : offDiagOpB E (fun t => f t + g t) hms hbs = offDiagOpB E f hmf hbf + offDiagOpB E g hmg hbg",
+      "hash": "68f376d8a30690ce"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_const_smul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 749,
+      "name": "offDiagOpB_const_smul",
+      "kind": "theorem",
+      "signature": "theorem offDiagOpB_const_smul (E : BorelPVM H) (c : \u2102) (f : \u211d \u2192 \u2102) {C Cs : \u211d} (hm : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (hms : Measurable fun t => c \u2022 f t) (hbs : \u2200 t, \u2016c \u2022 f t\u2016 \u2264 Cs) : offDiagOpB E (fun t => c \u2022 f t) hms hbs = c \u2022 offDiagOpB E f hm hb",
+      "hash": "c8b1208c9cfdd767"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_neg": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 760,
+      "name": "offDiagOpB_neg",
+      "kind": "theorem",
+      "signature": "theorem offDiagOpB_neg (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C Cn : \u211d} (hm : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (hmn : Measurable fun t => -f t) (hbn : \u2200 t, \u2016-f t\u2016 \u2264 Cn) : offDiagOpB E (fun t => -f t) hmn hbn = -offDiagOpB E f hm hb",
+      "hash": "44d5ca47560245e3"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_sub": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 772,
+      "name": "offDiagOpB_sub",
+      "kind": "theorem",
+      "signature": "theorem offDiagOpB_sub (E : BorelPVM H) (f g : \u211d \u2192 \u2102) {Cf Cg Cs : \u211d} (hmf : Measurable f) (hbf : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hmg : Measurable g) (hbg : \u2200 t, \u2016g t\u2016 \u2264 Cg) (hms : Measurable fun t => f t - g t) (hbs : \u2200 t, \u2016f t - g t\u2016 \u2264 Cs) : offDiagOpB E (fun t => f t - g t) hms hbs = offDiagOpB E f hmf hbf - offDiagOpB E g hmg hbg",
+      "hash": "c30fd406b8770d54"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagOpB_apply_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 789,
+      "name": "norm_offDiagOpB_apply_le",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagOpB_apply_le (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (y : H) : \u2016offDiagOpB E f hf_meas hf_bdd y\u2016 \u2264 2 * C * \u2016y\u2016",
+      "hash": "b19f224337fca3cd"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagOpB_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 812,
+      "name": "norm_offDiagOpB_le",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagOpB_le (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagOpB E f hf_meas hf_bdd\u2016 \u2264 2 * C",
+      "hash": "af92758025c5bb4d"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_indicator": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 824,
+      "name": "offDiagOpB_indicator",
+      "kind": "theorem",
+      "signature": "theorem offDiagOpB_indicator (E : BorelPVM H) {S : Set \u211d} (hS : MeasurableSet S) {C : \u211d} (hm : Measurable fun t => S.indicator (fun _ => (1 : \u2102)) t) (hb : \u2200 t, \u2016S.indicator (fun _ => (1 : \u2102)) t\u2016 \u2264 C) : offDiagOpB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) hm hb = (E.proj S hS).toClm",
+      "hash": "b330ca0fdead5a22"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::indicatorB_one_measurable": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 835,
+      "name": "indicatorB_one_measurable",
+      "kind": "theorem",
+      "signature": "theorem indicatorB_one_measurable {S : Set \u211d} (hS : MeasurableSet S) : Measurable fun t => S.indicator (fun _ => (1 : \u2102)) t",
+      "hash": "da938ab5882044fb"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::indicatorB_one_bdd": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 840,
+      "name": "indicatorB_one_bdd",
+      "kind": "theorem",
+      "signature": "theorem indicatorB_one_bdd (S : Set \u211d) : \u2200 t, \u2016S.indicator (fun _ => (1 : \u2102)) t\u2016 \u2264 1",
+      "hash": "6ae8ff7e4c9c61f7"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_one": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 848,
+      "name": "offDiagOpB_one",
+      "kind": "theorem",
+      "signature": "theorem offDiagOpB_one (E : BorelPVM H) {C : \u211d} (hm : Measurable fun _ : \u211d => (1 : \u2102)) (hb : \u2200 _t : \u211d, \u2016(1 : \u2102)\u2016 \u2264 C) : offDiagOpB E (fun _ : \u211d => (1 : \u2102)) hm hb = 1",
+      "hash": "7350c384492cf2fe"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB_unit_smul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 865,
+      "name": "scalarPVMMeasureB_unit_smul",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_unit_smul (E : BorelPVM H) {c : \u2102} (hc : \u2016c\u2016 = 1) (x : H) : scalarPVMMeasureB E (c \u2022 x) = scalarPVMMeasureB E x",
+      "hash": "bb670f45e78928dc"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_conj_symm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 874,
+      "name": "offDiagIntegralB_conj_symm",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_conj_symm (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB E f y x = (starRingEnd \u2102) (offDiagIntegralB E (fun t => (starRingEnd \u2102) (f t)) x y)",
+      "hash": "56ab6e91ebd373b5"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_inner_left": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 900,
+      "name": "offDiagOpB_inner_left",
+      "kind": "theorem",
+      "signature": "theorem offDiagOpB_inner_left (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x y : H) : @inner \u2102 H _ (offDiagOpB E f hf_meas hf_bdd x) y = offDiagIntegralB E (fun t => (starRingEnd \u2102) (f t)) x y",
+      "hash": "edfd98281237591f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::bddB_conj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 908,
+      "name": "bddB_conj",
+      "kind": "theorem",
+      "signature": "theorem bddB_conj {f : \u211d \u2192 \u2102} {C : \u211d} (hf : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2200 t, \u2016(starRingEnd \u2102) (f t)\u2016 \u2264 C",
+      "hash": "06d821e4a788f0fe"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::measurableB_conj_comp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 913,
+      "name": "measurableB_conj_comp",
+      "kind": "theorem",
+      "signature": "theorem measurableB_conj_comp {f : \u211d \u2192 \u2102} (hf : Measurable f) : Measurable fun t => (starRingEnd \u2102) (f t)",
+      "hash": "fe0e34a1bfa766ca"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_adjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 920,
+      "name": "offDiagOpB_adjoint",
+      "kind": "theorem",
+      "signature": "theorem offDiagOpB_adjoint (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : ContinuousLinearMap.adjoint (offDiagOpB E f hf_meas hf_bdd) = offDiagOpB E (fun t => (starRingEnd \u2102) (f t)) (measurableB_conj_comp hf_meas) (bddB_conj hf_bdd)",
+      "hash": "d83de4e20fbc7a9e"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 932,
+      "name": "offDiagOpB_isSelfAdjoint",
+      "kind": "theorem",
+      "signature": "theorem offDiagOpB_isSelfAdjoint (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_real : \u2200 t, (starRingEnd \u2102) (f t) = f t) : IsSelfAdjoint (offDiagOpB E f hf_meas hf_bdd)",
+      "hash": "477188dea7e538bb"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::integral_scalarPVMMeasureB_simpleFunc": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 952,
+      "name": "integral_scalarPVMMeasureB_simpleFunc",
+      "kind": "theorem",
+      "signature": "theorem integral_scalarPVMMeasureB_simpleFunc (E : BorelPVM H) (v : H) (s : SimpleFunc \u211d \u2102) : \u222b t, s t \u2202(scalarPVMMeasureB E v) = \u2211 c \u2208 s.range, ((scalarPVMMeasureB E v (s \u207b\u00b9' {c})).toReal : \u2102) * c",
+      "hash": "40e3ba54f0c12294"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_simpleFunc": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 968,
+      "name": "offDiagIntegralB_simpleFunc",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegralB_simpleFunc (E : BorelPVM H) (s : SimpleFunc \u211d \u2102) (x y : H) : offDiagIntegralB E s x y = \u2211 c \u2208 s.range, c * @inner \u2102 H _ x ((E.proj (s \u207b\u00b9' {c}) (s.measurableSet_fiber c)).toClm y)",
+      "hash": "9c595642e71e707b"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::sum_norm_sq_proj_fiber_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 995,
+      "name": "sum_norm_sq_proj_fiber_le",
+      "kind": "theorem",
+      "signature": "theorem sum_norm_sq_proj_fiber_le (E : BorelPVM H) (s : SimpleFunc \u211d \u2102) (x : H) : \u2211 c \u2208 s.range, \u2016(E.proj (s \u207b\u00b9' {c}) (s.measurableSet_fiber c)).toClm x\u2016 ^ 2 \u2264 \u2016x\u2016 ^ 2",
+      "hash": "692fcf9b70523ab3"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagIntegralB_simpleFunc_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 1026,
+      "name": "norm_offDiagIntegralB_simpleFunc_le",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagIntegralB_simpleFunc_le (E : BorelPVM H) (s : SimpleFunc \u211d \u2102) {C : \u211d} (hs : \u2200 t, \u2016s t\u2016 \u2264 C) (x y : H) : \u2016offDiagIntegralB E s x y\u2016 \u2264 C * \u2016x\u2016 * \u2016y\u2016",
+      "hash": "15e1d625321f36c2"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::tendsto_integral_scalarPVMMeasureB_approxBounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 1081,
+      "name": "tendsto_integral_scalarPVMMeasureB_approxBounded",
+      "kind": "theorem",
+      "signature": "theorem tendsto_integral_scalarPVMMeasureB_approxBounded (E : BorelPVM H) (v : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : Tendsto (fun n => \u222b t, (hf_meas.stronglyMeasurable.approxBounded C n) t \u2202(scalarPVMMeasureB E v)) atTop (nhds (\u222b t, f t \u2202(scalarPVMMeasureB E v)))",
+      "hash": "d0819854aeeb6247"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::tendsto_offDiagIntegralB_approxBounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 1097,
+      "name": "tendsto_offDiagIntegralB_approxBounded",
+      "kind": "theorem",
+      "signature": "theorem tendsto_offDiagIntegralB_approxBounded (E : BorelPVM H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x y : H) : Tendsto (fun n => offDiagIntegralB E (hf_meas.stronglyMeasurable.approxBounded C n) x y) atTop (nhds (offDiagIntegralB E f x y))",
+      "hash": "a78a0ded00afa344"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagIntegralB_le_sharp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 1113,
+      "name": "norm_offDiagIntegralB_le_sharp",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagIntegralB_le_sharp (E : BorelPVM H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x y : H) : \u2016offDiagIntegralB E f x y\u2016 \u2264 C * \u2016x\u2016 * \u2016y\u2016",
+      "hash": "59cffa39015f78b4"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagRightCLMB_le_sharp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 1124,
+      "name": "norm_offDiagRightCLMB_le_sharp",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagRightCLMB_le_sharp (E : BorelPVM H) (x : H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagRightCLMB E x f hf_meas hf_bdd\u2016 \u2264 C * \u2016x\u2016",
+      "hash": "2a7e72a7adb06420"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagSesqB_le_sharp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 1132,
+      "name": "norm_offDiagSesqB_le_sharp",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagSesqB_le_sharp (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagSesqB E f hf_meas hf_bdd\u2016 \u2264 C",
+      "hash": "68d3033249272eb7"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagOpB_apply_le_sharp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 1142,
+      "name": "norm_offDiagOpB_apply_le_sharp",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagOpB_apply_le_sharp (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (y : H) : \u2016offDiagOpB E f hf_meas hf_bdd y\u2016 \u2264 C * \u2016y\u2016",
+      "hash": "b16152cfcebf1f7f"
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagOpB_le_sharp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 1164,
+      "name": "norm_offDiagOpB_le_sharp",
+      "kind": "theorem",
+      "signature": "theorem norm_offDiagOpB_le_sharp (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagOpB E f hf_meas hf_bdd\u2016 \u2264 C",
+      "hash": "44621ea9e759778f"
+    },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean::BorelPVM": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
       "line": 120,
@@ -20539,7 +21091,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::mathlibDebtCount": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1143,
+      "line": 1147,
       "name": "mathlibDebtCount",
       "kind": "def",
       "signature": "def mathlibDebtCount : \u2115 := mathlibDebtItems.length /-! ## Frontier-Research Axiom Classification (session 341) Distinct from `mathlibDebtItems` (which retire when upstream Mathlib gains the corresponding lemma), the `frontierResearchItems` list captures axioms that encode *deliberately deferred research-frontier physics statements* \u2014 claims that are not blocked on a Mathlib upstream lemma but on the underlying physics not yet having a unique formal-mathematical encoding. These axioms are honest",
@@ -20547,7 +21099,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::frontierResearchItems": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1172,
+      "line": 1176,
       "name": "frontierResearchItems",
       "kind": "def",
       "signature": "def frontierResearchItems : List String := [",
@@ -20555,7 +21107,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::frontierResearchCount": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1414,
+      "line": 1418,
       "name": "frontierResearchCount",
       "kind": "def",
       "signature": "def frontierResearchCount : \u2115 := frontierResearchItems.length /-! ## Principled Mathlib Debt Axioms Standard algebraic facts in characteristic 0 that Mathlib has not yet formalized. Each axiom below should be replaced with a proof (or a Mathlib import) when the corresponding upstream infrastructure arrives. -/ universe u /",
@@ -20563,7 +21115,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::symMap_descent_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1443,
+      "line": 1447,
       "name": "symMap_descent_injective",
       "kind": "theorem",
       "signature": "theorem symMap_descent_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) (a : \u2a02[\u2102] (_ : Fin n), h) : PhysProof.symMap \u2102 h n a = 0 \u2192 ((addConGen (SymmetricPower.Rel \u2102 (Fin n) h)).mk' a : Sym[\u2102] (Fin n) h) = 0",
@@ -20571,7 +21123,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::elemMap_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1503,
+      "line": 1507,
       "name": "elemMap_injective",
       "kind": "theorem",
       "signature": "theorem elemMap_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (a : \u2a02[\u2102] (_ : Fin n), h) : PhysProof.elemMap \u2102 h n a = 0 \u2192 a = 0",
@@ -20579,7 +21131,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::antiExtLift_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1532,
+      "line": 1536,
       "name": "antiExtLift_injective",
       "kind": "theorem",
       "signature": "theorem antiExtLift_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (x : \u22c0[\u2102]^n h) : PhysProof.antiExtLift \u2102 h n x = 0 \u2192 x = 0",
@@ -20587,7 +21139,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::exterior_gramDet_quadForm_definite": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1567,
+      "line": 1571,
       "name": "exterior_gramDet_quadForm_definite",
       "kind": "theorem",
       "signature": "theorem exterior_gramDet_quadForm_definite (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} {\u03b1 : Type*} [Fintype \u03b1] (f : \u03b1 \u2192 Fin n \u2192 h) (c : \u03b1 \u2192 \u2102) (hQ : (\u2211 i : \u03b1, \u2211 j : \u03b1, starRingEnd \u2102 (c i) * c j * Matrix.det (Matrix.of (fun p q : Fin n => @inner \u2102 h _ (f i p) (f j q)))) = 0) : \u2211 i : \u03b1, c i \u2022 exteriorPower.\u03b9Multi \u2102 n (f i) = 0",
@@ -20595,7 +21147,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::stepFun_tendsto_continuous_of_finite_borel_measure": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1657,
+      "line": 1661,
       "name": "stepFun_tendsto_continuous_of_finite_borel_measure",
       "kind": "theorem",
       "signature": "theorem stepFun_tendsto_continuous_of_finite_borel_measure (\u03bc : MeasureTheory.Measure \u211d) [MeasureTheory.IsFiniteMeasure \u03bc] (f : \u211d \u2192 \u2102) (hf_cont : Continuous f) (_hf_bdd : \u2203 C : \u211d, \u2200 t, \u2016f t\u2016 \u2264 C) : \u2200\u1d50 t \u2202\u03bc, Filter.Tendsto (fun n : \u2115 => f ((\u230at * (2 : \u211d)^n\u230b : \u211d) / (2 : \u211d)^n)) Filter.atTop (nhds (f t))",
@@ -20603,7 +21155,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::OrthogonalizingEvolution": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1773,
+      "line": 1777,
       "name": "OrthogonalizingEvolution",
       "kind": "structure",
       "signature": "structure OrthogonalizingEvolution where /",
@@ -20611,7 +21163,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::piHbarHalfJouleSeconds": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1796,
+      "line": 1800,
       "name": "piHbarHalfJouleSeconds",
       "kind": "def",
       "signature": "noncomputable def piHbarHalfJouleSeconds : \u211d := (16566 / 10000) * (10 : \u211d) ^ (-34 : \u2124) /",
@@ -20619,7 +21171,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::margolus_levitin_bare_positivity_yields_false": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1849,
+      "line": 1853,
       "name": "margolus_levitin_bare_positivity_yields_false",
       "kind": "theorem",
       "signature": "theorem margolus_levitin_bare_positivity_yields_false (h : \u2200 E \u03c4 : \u211d, 0 < E \u2192 0 < \u03c4 \u2192 E * \u03c4 \u2265 piHbarHalfJouleSeconds) : False",
@@ -28699,7 +29251,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::lead_symm": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 70,
+      "line": 81,
       "name": "lead_symm",
       "kind": "theorem",
       "signature": "theorem lead_symm (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) (k : \u2115) (hk : k \u2264 n) : \u2200 i j, lead A k hk i j = lead A k hk j i",
@@ -28707,7 +29259,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::blockHerm": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 75,
+      "line": 86,
       "name": "blockHerm",
       "kind": "theorem",
       "signature": "theorem blockHerm (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) (k : \u2115) (hk : k \u2264 n) : ((leadR A k hk).map (fun r : \u211d => (r : \u2102))).IsHermitian",
@@ -28715,7 +29267,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::blockCount": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 82,
+      "line": 93,
       "name": "blockCount",
       "kind": "def",
       "signature": "noncomputable def blockCount (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) (k : \u2115) (hk : k \u2264 n) (t : \u211d) : \u2115",
@@ -28723,7 +29275,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::blockHerm_submatrix_eigenvalues": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 87,
+      "line": 98,
       "name": "blockHerm_submatrix_eigenvalues",
       "kind": "theorem",
       "signature": "theorem blockHerm_submatrix_eigenvalues (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) {k : \u2115} (hk : k + 1 \u2264 n) : ((blockHerm A hA (k + 1) hk).submatrix Fin.castSucc).eigenvalues = (blockHerm A hA k (by omega)).eigenvalues",
@@ -28731,7 +29283,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::blockCount_interlace": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 93,
+      "line": 104,
       "name": "blockCount_interlace",
       "kind": "theorem",
       "signature": "theorem blockCount_interlace (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) {k : \u2115} (hk : k + 1 \u2264 n) (t : \u211d) : blockCount A hA k (by omega) t \u2264 blockCount A hA (k + 1) hk t \u2227 blockCount A hA (k + 1) hk t \u2264 blockCount A hA k (by omega) t + 1",
@@ -28739,7 +29291,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::blockCount_zero": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 102,
+      "line": 113,
       "name": "blockCount_zero",
       "kind": "theorem",
       "signature": "theorem blockCount_zero (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) (t : \u211d) : blockCount A hA 0 (Nat.zero_le n) t = 0",
@@ -28747,7 +29299,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::blockCount_n": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 107,
+      "line": 118,
       "name": "blockCount_n",
       "kind": "theorem",
       "signature": "theorem blockCount_n (H : RatHermitian n) (t : \u211d) : blockCount H.entries H.sym n le_rfl t = (Finset.univ.filter (fun i : Fin n => H.isHermitian.eigenvalues i < t)).card",
@@ -28755,7 +29307,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::leadPoly_roots": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 112,
+      "line": 123,
       "name": "leadPoly_roots",
       "kind": "theorem",
       "signature": "theorem leadPoly_roots (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) (k : \u2115) (hk : k \u2264 n) : (leadPoly A k hk).roots = Multiset.map (blockHerm A hA k hk).eigenvalues Finset.univ.val",
@@ -28763,7 +29315,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::card_leadPoly_roots_lt": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 119,
+      "line": 130,
       "name": "card_leadPoly_roots_lt",
       "kind": "theorem",
       "signature": "theorem card_leadPoly_roots_lt (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) (k : \u2115) (hk : k \u2264 n) (t : \u211d) : Multiset.card ((leadPoly A k hk).roots.filter (fun r => r < t)) = blockCount A hA k hk t",
@@ -28771,7 +29323,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::leadPoly_roots_card": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 126,
+      "line": 137,
       "name": "leadPoly_roots_card",
       "kind": "theorem",
       "signature": "theorem leadPoly_roots_card (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) (k : \u2115) (hk : k \u2264 n) : Multiset.card (leadPoly A k hk).roots = (leadPoly A k hk).natDegree",
@@ -28779,7 +29331,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::leadPoly_eval_pos_iff_even": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 133,
+      "line": 144,
       "name": "leadPoly_eval_pos_iff_even",
       "kind": "theorem",
       "signature": "theorem leadPoly_eval_pos_iff_even (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) (k : \u2115) (hk : k \u2264 n) (t : \u211d) (ht : (leadPoly A k hk).eval t \u2260 0) : 0 < (leadPoly A k hk).eval t \u2194 Even (blockCount A hA k hk t)",
@@ -28787,7 +29339,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::minor_ne_zero_iff": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 148,
+      "line": 159,
       "name": "minor_ne_zero_iff",
       "kind": "theorem",
       "signature": "theorem minor_ne_zero_iff (A : Matrix (Fin n) (Fin n) \u211a) (t : \u211a) (k : Fin (n + 1)) : leadingMinorSeq (A - t \u2022 1) k \u2260 0 \u2194 (leadPoly A k (by omega)).eval (t : \u211d) \u2260 0",
@@ -28795,7 +29347,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::minor_pos_iff_even": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 157,
+      "line": 168,
       "name": "minor_pos_iff_even",
       "kind": "theorem",
       "signature": "theorem minor_pos_iff_even (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) (t : \u211a) (k : Fin (n + 1)) (hk : leadingMinorSeq (A - t \u2022 1) k \u2260 0) : 0 < leadingMinorSeq (A - t \u2022 1) k \u2194 Even (blockCount A hA k (by omega) ((t : \u211d)))",
@@ -28803,7 +29355,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::eq_iff_even_iff_even": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 176,
+      "line": 187,
       "name": "eq_iff_even_iff_even",
       "kind": "theorem",
       "signature": "theorem eq_iff_even_iff_even {m p : \u2115} (h1 : m \u2264 p) (h2 : p \u2264 m + 1) : m = p \u2194 (Even m \u2194 Even p)",
@@ -28811,7 +29363,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::flagB_eq_true_iff_of_ne_zero": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 183,
+      "line": 194,
       "name": "flagB_eq_true_iff_of_ne_zero",
       "kind": "theorem",
       "signature": "theorem flagB_eq_true_iff_of_ne_zero {a b : \u211a} (ha : a \u2260 0) (hb : b \u2260 0) : flagB a b = true \u2194 \u00ac ((0 < a) \u2194 (0 < b))",
@@ -28819,7 +29371,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::blockCount_mono": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 207,
+      "line": 218,
       "name": "blockCount_mono",
       "kind": "theorem",
       "signature": "theorem blockCount_mono (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) (k : \u2115) (hk : k \u2264 n) {s t : \u211d} (hst : s \u2264 t) : blockCount A hA k hk s \u2264 blockCount A hA k hk t",
@@ -28827,7 +29379,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::flagB_eq_count_step": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 220,
+      "line": 231,
       "name": "flagB_eq_count_step",
       "kind": "theorem",
       "signature": "theorem flagB_eq_count_step (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) (t : \u211a) {k : \u2115} (hk : k + 1 \u2264 n) (h0 : leadingMinorSeq (A - t \u2022 1) \u27e8k, by omega\u27e9 \u2260 0) (h1 : leadingMinorSeq (A - t \u2022 1) \u27e8k + 1, by omega\u27e9 \u2260 0) : blockCount A hA (k + 1) hk (t : \u211d) = blockCount A hA k (by omega) (t : \u211d) + (if flagB (leadingMinorSeq (A - t \u2022 1) \u27e8k, by omega\u27e9) (leadingMinorSeq (A - t \u2022 1) \u27e8k + 1, by omega\u27e9) then 1 else 0)",
@@ -28835,7 +29387,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::leadingMinorSeq_zero": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 255,
+      "line": 266,
       "name": "leadingMinorSeq_zero",
       "kind": "theorem",
       "signature": "theorem leadingMinorSeq_zero (A : Matrix (Fin n) (Fin n) \u211a) (j : Fin (n + 1)) (hj : j.val = 0) : leadingMinorSeq A j = 1",
@@ -28843,7 +29395,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::flagB_eq_count_step_of_hminors": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 261,
+      "line": 272,
       "name": "flagB_eq_count_step_of_hminors",
       "kind": "theorem",
       "signature": "theorem flagB_eq_count_step_of_hminors (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) (t : \u211a) (hminors : \u2200 j : Fin (n + 1), j.val \u2260 0 \u2192 leadingMinorSeq (A - t \u2022 1) j \u2260 0) {k : \u2115} (hk : k + 1 \u2264 n) : blockCount A hA (k + 1) hk (t : \u211d) = blockCount A hA k (by omega) (t : \u211d) + (if flagB (leadingMinorSeq (A - t \u2022 1) \u27e8k, by omega\u27e9) (leadingMinorSeq (A - t \u2022 1) \u27e8k + 1, by omega\u27e9) then 1 else 0)",
@@ -28851,7 +29403,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::prefixChanges_eq_blockCount": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 284,
+      "line": 295,
       "name": "prefixChanges_eq_blockCount",
       "kind": "theorem",
       "signature": "theorem prefixChanges_eq_blockCount (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) (t : \u211a) (hminors : \u2200 j : Fin (n + 1), j.val \u2260 0 \u2192 leadingMinorSeq (A - t \u2022 1) j \u2260 0) : \u2200 (k : \u2115) (hk : k \u2264 n), prefixChanges (leadingMinorSeq (A - t \u2022 1)) k hk = blockCount A hA k hk (t : \u211d)",
@@ -28859,7 +29411,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::blockEigenvalue_ne_of_leadPoly_ne_zero": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 300,
+      "line": 311,
       "name": "blockEigenvalue_ne_of_leadPoly_ne_zero",
       "kind": "theorem",
       "signature": "theorem blockEigenvalue_ne_of_leadPoly_ne_zero (A : Matrix (Fin n) (Fin n) \u211a) (hA : \u2200 i j, A i j = A j i) (k : \u2115) (hk : k \u2264 n) (t : \u211d) (hne : (leadPoly A k hk).eval t \u2260 0) : \u2200 j : Fin k, (blockHerm A hA k hk).eigenvalues j \u2260 t",
@@ -28867,7 +29419,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::countEigsBelow_eq_spectrum_count_proved": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 317,
+      "line": 328,
       "name": "countEigsBelow_eq_spectrum_count_proved",
       "kind": "theorem",
       "signature": "theorem countEigsBelow_eq_spectrum_count_proved {n : \u2115} (H : RatHermitian n) (t : \u211a) (hminors : \u2200 k : Fin (n + 1), k.val \u2260 0 \u2192 leadingMinorSeq (H.entries - t \u2022 1) k \u2260 0) : countEigsBelow H.entries t = (Finset.univ.filter (fun i => H.isHermitian.eigenvalues i \u2264 (t : \u211d))).card",
@@ -28875,7 +29427,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::diag12": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 352,
+      "line": 363,
       "name": "diag12",
       "kind": "def",
       "signature": "def diag12 : RatHermitian 2 where entries",
@@ -28883,7 +29435,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::hminors_diag12": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 363,
+      "line": 374,
       "name": "hminors_diag12",
       "kind": "theorem",
       "signature": "theorem hminors_diag12 : \u2200 k : Fin (2 + 1), k.val \u2260 0 \u2192 leadingMinorSeq ((Matrix.diagonal (fun i : Fin 2 => (i.val : \u211a) + 1)) - (0 : \u211a) \u2022 1) k \u2260 0",
@@ -28891,7 +29443,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::hminors_diag12'": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 377,
+      "line": 388,
       "name": "hminors_diag12'",
       "kind": "theorem",
       "signature": "theorem hminors_diag12' : \u2200 k : Fin (2 + 1), k.val \u2260 0 \u2192 leadingMinorSeq (diag12.entries - (0 : \u211a) \u2022 1) k \u2260 0",
@@ -28899,7 +29451,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::diag12_jacobi": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 382,
+      "line": 393,
       "name": "diag12_jacobi",
       "kind": "theorem",
       "signature": "theorem diag12_jacobi : countEigsBelow diag12.entries 0 = (Finset.univ.filter (fun i => diag12.isHermitian.eigenvalues i \u2264 ((0 : \u211a) : \u211d))).card",
@@ -28907,7 +29459,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::leadingMinorSeq_diag12_eq": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 388,
+      "line": 399,
       "name": "leadingMinorSeq_diag12_eq",
       "kind": "theorem",
       "signature": "theorem leadingMinorSeq_diag12_eq : leadingMinorSeq (diag12.entries - (0 : \u211a) \u2022 1) = fun k => if k.val = 0 then (1 : \u211a) else if k.val = 1 then 1 else 2",
@@ -28915,7 +29467,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::diag12_countEigsBelow_zero": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 403,
+      "line": 414,
       "name": "diag12_countEigsBelow_zero",
       "kind": "theorem",
       "signature": "theorem diag12_countEigsBelow_zero : countEigsBelow diag12.entries 0 = 0 := by rw [countEigsBelow_eq_prefixChanges, leadingMinorSeq_diag12_eq] rw [prefixChanges_succ, prefixChanges_succ, prefixChanges_zero] norm_num [flagB] /",
@@ -28923,7 +29475,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::diag12_no_eigenvalue_le_zero": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 411,
+      "line": 422,
       "name": "diag12_no_eigenvalue_le_zero",
       "kind": "theorem",
       "signature": "theorem diag12_no_eigenvalue_le_zero : \u2200 i : Fin 2, ((0 : \u211a) : \u211d) < diag12.isHermitian.eigenvalues i",
@@ -28931,7 +29483,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::countEigsBelow_eq_spectrum_count_proved'": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 428,
+      "line": 439,
       "name": "countEigsBelow_eq_spectrum_count_proved'",
       "kind": "theorem",
       "signature": "theorem countEigsBelow_eq_spectrum_count_proved' {n : \u2115} [Fintype (Fin n)] [DecidableEq (Fin n)] (H : RatHermitian n) (t : \u211a) (hminors : \u2200 k : Fin (n + 1), k.val \u2260 0 \u2192 leadingMinorSeq (H.entries - t \u2022 1) k \u2260 0) : countEigsBelow H.entries t = (Finset.univ.filter (fun i : Fin n => H.isHermitian.eigenvalues i \u2264 (t : \u211d))).card",
@@ -28939,7 +29491,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::sturmH3": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 450,
+      "line": 461,
       "name": "sturmH3",
       "kind": "def",
       "signature": "def sturmH3 : RatHermitian 3 := \u27e8!![-1, 0, -2; 0, -2, 0; -2, 0, 1], by decide\u27e9 /",
@@ -28947,7 +29499,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::jacobi_needs_hminors": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 453,
+      "line": 464,
       "name": "jacobi_needs_hminors",
       "kind": "theorem",
       "signature": "theorem jacobi_needs_hminors : \u00ac (\u2200 {n : \u2115} (H : RatHermitian n) (t : \u211a), countEigsBelow H.entries t = (Finset.univ.filter (fun i => H.isHermitian.eigenvalues i \u2264 (t : \u211d))).card)",
@@ -28955,7 +29507,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::Abad": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 471,
+      "line": 482,
       "name": "Abad",
       "kind": "def",
       "signature": "private def Abad : Matrix (Fin 2) (Fin 2) \u211a := Matrix.diagonal ![1, 0] private theorem Abad_symm : \u2200 i j, Abad i j = Abad j i",
@@ -28963,7 +29515,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::Abad_symm": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 473,
+      "line": 484,
       "name": "Abad_symm",
       "kind": "theorem",
       "signature": "private theorem Abad_symm : \u2200 i j, Abad i j = Abad j i := by decide private theorem bad_m0 : leadingMinorSeq (Abad - (1 : \u211a) \u2022 1) \u27e80, by omega\u27e9 = 1",
@@ -28971,7 +29523,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::bad_m0": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 475,
+      "line": 486,
       "name": "bad_m0",
       "kind": "theorem",
       "signature": "private theorem bad_m0 : leadingMinorSeq (Abad - (1 : \u211a) \u2022 1) \u27e80, by omega\u27e9 = 1 := by rw [leadingMinorSeq, dif_pos rfl] private theorem bad_m1 : leadingMinorSeq (Abad - (1 : \u211a) \u2022 1) \u27e81, by omega\u27e9 = 0",
@@ -28979,7 +29531,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::bad_m1": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 478,
+      "line": 489,
       "name": "bad_m1",
       "kind": "theorem",
       "signature": "private theorem bad_m1 : leadingMinorSeq (Abad - (1 : \u211a) \u2022 1) \u27e81, by omega\u27e9 = 0 := by rw [leadingMinorSeq, dif_neg (by norm_num), Matrix.det_fin_one] norm_num [Abad, Matrix.diagonal, Fin.castLE, Matrix.one_apply] private theorem bad_m2 : leadingMinorSeq (Abad - (1 : \u211a) \u2022 1) \u27e82, by omega\u27e9 = 0",
@@ -28987,7 +29539,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::bad_m2": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 482,
+      "line": 493,
       "name": "bad_m2",
       "kind": "theorem",
       "signature": "private theorem bad_m2 : leadingMinorSeq (Abad - (1 : \u211a) \u2022 1) \u27e82, by omega\u27e9 = 0 := by rw [leadingMinorSeq, dif_neg (by norm_num), Matrix.det_fin_two] norm_num [Abad, Matrix.diagonal, Fin.castLE, Matrix.one_apply] private theorem half_m2 : leadingMinorSeq (Abad - (1/2 : \u211a) \u2022 1) \u27e82, by omega\u27e9 = -1/4",
@@ -28995,7 +29547,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::half_m2": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 486,
+      "line": 497,
       "name": "half_m2",
       "kind": "theorem",
       "signature": "private theorem half_m2 : leadingMinorSeq (Abad - (1/2 : \u211a) \u2022 1) \u27e82, by omega\u27e9 = -1/4 := by rw [leadingMinorSeq, dif_neg (by norm_num), Matrix.det_fin_two] norm_num [Abad, Matrix.diagonal, Fin.castLE, Matrix.one_apply]",
@@ -29003,7 +29555,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::half_nu2": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 493,
+      "line": 504,
       "name": "half_nu2",
       "kind": "theorem",
       "signature": "private theorem half_nu2 : blockCount Abad Abad_symm 2 le_rfl (((1/2 : \u211a) : \u211d)) = 1",
@@ -29011,7 +29563,7 @@
     },
     "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean::flagB_eq_count_step_needs_nonvanishing": {
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 514,
+      "line": 525,
       "name": "flagB_eq_count_step_needs_nonvanishing",
       "kind": "theorem",
       "signature": "theorem flagB_eq_count_step_needs_nonvanishing : \u00ac (\u2200 (m : \u2115) (A : Matrix (Fin m) (Fin m) \u211a) (hA : \u2200 i j, A i j = A j i) (t : \u211a) (k : \u2115) (hk : k + 1 \u2264 m), blockCount A hA (k + 1) hk (t : \u211d) = blockCount A hA k (by omega) (t : \u211d) + (if flagB (leadingMinorSeq (A - t \u2022 1) \u27e8k, by omega\u27e9) (leadingMinorSeq (A - t \u2022 1) \u27e8k + 1, by omega\u27e9) then 1 else 0))",

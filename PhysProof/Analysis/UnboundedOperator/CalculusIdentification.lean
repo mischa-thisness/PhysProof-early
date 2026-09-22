@@ -160,3 +160,21 @@ assert_pure_kernel PhysProof.ProjectionValuedMeasure.offDiagOp_mul
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.offDiagOp_eq_integralBoundedContinuous
 assert_pure_kernel PhysProof.ProjectionValuedMeasure.pvmBorelOp_adjoint
 -- ============================================================
+
+/- @dashboard
+id: calculus_identification
+label: Identification of two spectral calculi
+phase: 1
+difficulty: medium
+blocks:
+blockedBy: pvm_integration, off_diag_operator
+desc: Two bounded measurable operator constructions for the same all-sets PVM agree through their common inner-product characterisation.
+relevance: Transfers multiplication, the continuous-symbol bridge and the adjoint law between the existing constructions. The theorem retains the supplied ProjectionValuedMeasure and symbol hypotheses.
+-/
+
+/- PLAIN
+Two machines are the same linear operator when every input produces the same
+inner-product reading against every test state. That identity lets each
+construction reuse the other construction's established rules.
+confidence: 93
+-/

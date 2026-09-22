@@ -608,7 +608,8 @@ def cmd_write_json(args: argparse.Namespace, db: dict) -> int:
             # total_open counts only NON-permanent entries — permanent-by-design
             # admissions are intentional open gaps, not open work to be closed
             # (audit 2026-06-18). total_attackable is the real persistence metric.
-            "total_open": sum(1 for t in per_target if t["class"] != "permanent"),
+            "total_open": sum(1 for t in per_target if t["class"] not in ("permanent", "orphaned")),
+            "total_orphaned": by_class.get("orphaned", 0),
             "total_attackable": by_class.get("attackable", 0),
             "total_fatigued_blocker": by_class.get("fatigued_blocker", 0),
             "total_permanent": by_class.get("permanent", 0),

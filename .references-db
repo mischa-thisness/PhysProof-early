@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-19T17:03:43.586760",
+  "generated": "2026-09-22T09:47:59.181100",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -1333,6 +1333,14 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"40\" y1=\"8\" x2=\"40\" y2=\"72\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <polyline points=\"40,12 54,24 47,40 55,56 40,68\" stroke=\"var(--green)\"/>\n  <polyline points=\"40,12 26,24 33,40 25,56 40,68\" stroke=\"var(--text2)\"/>\n  <line x1=\"26\" y1=\"24\" x2=\"54\" y2=\"24\" stroke=\"var(--text2)\"/>\n  <line x1=\"25\" y1=\"56\" x2=\"55\" y2=\"56\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"40\" r=\"3.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"50\" cy=\"47\" r=\"2.4\" stroke=\"var(--amber)\"/>\n</svg>"
       }
     },
+    "PhysProof/Analysis/Hermitian/CauchyInterlacing.lean": {
+      "plain": {
+        "text": "Cut one coordinate from a Hermitian system, and the number of energy levels\nbelow a chosen line can change by at most one. The proof measures dimensions\nof subspaces whose quadratic form lies below that line.",
+        "confidence": 94,
+        "breaks": null,
+        "svg": null
+      }
+    },
     "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean": {
       "narrative": "This file formalizes the Courant-Fischer min-max theorem, the classical result that the eigenvalues of a self-adjoint operator on a finite-dimensional Hilbert space are exactly the infima, over subspaces of a given dimension, of the maximum Rayleigh quotient inside that subspace. This is the variational characterization of spectra that underlies how physicists actually compute energy levels: every excited state is a constrained minimization, and the eigenvalue is the best achievable energy on a subspace orthogonal to the lower states. The formalization follows Reed and Simon Volume IV (Theorem XIII.1) and Bhatia's Matrix Analysis (Theorem III.1.2). It defines courantFischerValue as the iInf-over-(k+1)-dimensional-subspaces of the iSup of Rayleigh quotient, then proves the intermediate-k case Mathlib lacks (Mathlib only supplies the k=0 and k=finrank-1 boundaries). The base case courant_fischer_min_max_base collapses one-dimensional subspaces via Rayleigh scale-invariance; the step courant_fischer_min_max_step uses a Path-C eigenvectorBasis bypass, proving the two-sided inequality through courantFischerValue_le_top and courantFischerValue_ge_top, built from orthonormal eigenbasis diagonalization sub-helpers. The empirical link is indirect but real: this discharges the spectral-truncation eigenvalue bounds feeding the Yang-Mills mass-gap road, charter Layer 1. Status: fully proved, zero sorrys and zero axioms, verified by build and by the assert_no_sorry guards on both base and step. The trailing comment block merely records abandoned induction strategies; the proof itself is complete.",
       "plain": {
@@ -2126,6 +2134,14 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"14\" y1=\"14\" x2=\"14\" y2=\"60\" stroke=\"var(--text2)\"/>\n  <line x1=\"14\" y1=\"60\" x2=\"70\" y2=\"60\" stroke=\"var(--text2)\"/>\n  <line x1=\"14\" y1=\"60\" x2=\"66\" y2=\"18\" stroke=\"var(--text2)\"/>\n  <line x1=\"14\" y1=\"60\" x2=\"40\" y2=\"39\" stroke=\"var(--green)\" stroke-width=\"2.6\"/>\n  <circle cx=\"14\" cy=\"60\" r=\"2.4\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"39\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"66\" cy=\"18\" r=\"2.4\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"39\" x2=\"40\" y2=\"60\" stroke=\"var(--text2)\" stroke-width=\"1\"/>\n  <line x1=\"14\" y1=\"66\" x2=\"40\" y2=\"66\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"40\" y1=\"66\" x2=\"66\" y2=\"66\" stroke=\"var(--text2)\"/>\n</svg>"
       }
     },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean": {
+      "plain": {
+        "text": "A spectral filter assigns a gain to each energy channel. A uniform gain limit\nbounds the whole operator, and combining gains before applying the filter\nagrees with combining the resulting outputs for the same spectral measure.",
+        "confidence": 93,
+        "breaks": null,
+        "svg": null
+      }
+    },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean": {
       "narrative": "The all-sets `ProjectionValuedMeasure` structure demands `proj : Set \u211d \u2192\nOrthogonalProjection H` with multiplicativity and \u03c3-additivity quantified over\nARBITRARY sets. Session 733's recon found this is not an innocent generality:\nfor multiplication by the coordinate on L\u00b2[0,1], an all-sets representing PVM\nwould induce a \u03c3-additive total-mass-1 extension of Lebesgue measure to every\nsubset of [0,1] vanishing on singletons \u2014 impossible under CH\n(Banach\u2013Kuratowski 1929), and of real-valued-measurable-cardinal strength in\nZFC (Ulam 1930). The two spectral axioms stated over that structure\n(`spectralPVM_exists_axiom`, `spectral_theorem_axiom`) are therefore not the\ntextbook theorem: they are unprovable-in-ZFC statements wearing its coat.\n\nThis file is Stage 0 of the supersession program\n(`META/spectral-general-case-program-2026-07-23.md`): the ADDITIVE parallel\nstructure `BorelPVM` whose `proj` takes a `MeasurableSet` witness, plus the\nport of the D5 scalar/polarization/complex-measure layer (the ~730-LOC public\ndrawer of `SpectralMeasure.lean`, whose proofs only ever sample measurable\nsets \u2014 which is why they transfer) and the dyadic `stepApprox` (whose `Ico`\ncells carry `measurableSet_Ico` for free). Every all-sets PVM restricts to a\n`BorelPVM` (`ProjectionValuedMeasure.toBorelPVM`), so the diagonal program's\ninstances flow through untouched; by \u00a70 of the program bank NO map goes the\nother way \u2014 an all-sets extension of a Borel PVM cannot exist in general, and\nnone is attempted here.\n\nThe old structure, its axioms, and its consumers are untouched (additive-only\nmandate). Stage 1 constructs the bounded spectral PVM at this grade via\nRiesz\u2013Markov, superseding the existence axiom with a theorem.",
       "plain": {
@@ -2141,6 +2157,14 @@
         "confidence": 85,
         "breaks": "the sliders are complex numbers that rotate phase as well as scale, and loudness is the square-summed l2 norm rather than perceived volume",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"10\" y1=\"60\" x2=\"72\" y2=\"60\" stroke=\"var(--text3)\"/>\n  <rect x=\"14\" y=\"40\" width=\"5\" height=\"20\" fill=\"var(--text2)\" stroke=\"none\" opacity=\"0.7\"/>\n  <rect x=\"24\" y=\"32\" width=\"5\" height=\"28\" fill=\"var(--text2)\" stroke=\"none\" opacity=\"0.7\"/>\n  <rect x=\"34\" y=\"46\" width=\"5\" height=\"14\" fill=\"var(--text2)\" stroke=\"none\" opacity=\"0.7\"/>\n  <rect x=\"44\" y=\"36\" width=\"5\" height=\"24\" fill=\"var(--text2)\" stroke=\"none\" opacity=\"0.7\"/>\n  <rect x=\"54\" y=\"50\" width=\"5\" height=\"10\" fill=\"var(--text2)\" stroke=\"none\" opacity=\"0.7\"/>\n  <rect x=\"64\" y=\"42\" width=\"5\" height=\"18\" fill=\"var(--text2)\" stroke=\"none\" opacity=\"0.7\"/>\n  <circle cx=\"16\" cy=\"30\" r=\"2\" fill=\"var(--green)\" stroke=\"none\"/><circle cx=\"26\" cy=\"24\" r=\"2\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"36\" cy=\"34\" r=\"2\" fill=\"var(--green)\" stroke=\"none\"/><circle cx=\"46\" cy=\"28\" r=\"2\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"56\" cy=\"36\" r=\"2\" fill=\"var(--green)\" stroke=\"none\"/><circle cx=\"66\" cy=\"32\" r=\"2\" fill=\"var(--green)\" stroke=\"none\"/>\n  <line x1=\"10\" y1=\"20\" x2=\"72\" y2=\"20\" stroke=\"var(--amber)\" stroke-dasharray=\"4 3\"/>\n  <text x=\"12\" y=\"14\" font-size=\"7\" fill=\"var(--amber)\" stroke=\"none\">weights stay under one roof</text>\n  <text x=\"12\" y=\"74\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">each term scaled in place</text></svg>"
+      }
+    },
+    "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean": {
+      "plain": {
+        "text": "Two machines are the same linear operator when every input produces the same\ninner-product reading against every test state. That identity lets each\nconstruction reuse the other construction's established rules.",
+        "confidence": 93,
+        "breaks": null,
+        "svg": null
       }
     },
     "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean": {
@@ -5467,6 +5491,14 @@
         "confidence": 78,
         "breaks": "The tuner hides that only the structural pipeline and the error bound are proved (true eigenvalue convergence is still deferred), and \"any precision\" holds only for finite-dimensional rational-entry Hamiltonians, not literally every physical system.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"10\" cy=\"24\" r=\"2\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"9\" y1=\"24\" x2=\"29\" y2=\"24\" stroke=\"var(--text2)\"/>\n  <circle cx=\"10\" cy=\"56\" r=\"2\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"9\" y1=\"56\" x2=\"29\" y2=\"56\" stroke=\"var(--text2)\"/>\n  <line x1=\"19\" y1=\"27\" x2=\"19\" y2=\"53\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <polyline points=\"16,30 19,26 22,30\" stroke=\"var(--green)\"/>\n  <polyline points=\"16,50 19,54 22,50\" stroke=\"var(--green)\"/>\n  <path d=\"M 40 58 A 16 16 0 0 1 72 58\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"58\" x2=\"72\" y2=\"58\" stroke=\"var(--text2)\"/>\n  <line x1=\"56\" y1=\"58\" x2=\"64\" y2=\"47\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <circle cx=\"56\" cy=\"58\" r=\"2.2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"62\" y1=\"45\" x2=\"65\" y2=\"41\" stroke=\"var(--amber)\"/>\n  <line x1=\"68\" y1=\"49\" x2=\"71\" y2=\"45\" stroke=\"var(--amber)\"/>\n  <polyline points=\"57,61 52,70 56,70 51,77\" stroke=\"var(--green)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean": {
+      "plain": {
+        "text": "The signs of successive determinants act like a tally of energy levels below\na threshold. The tally is reliable under the stated nonzero-minor condition;\na counterexample shows why a run of zero readings cannot simply be ignored.",
+        "confidence": 94,
+        "breaks": null,
+        "svg": null
       }
     },
     "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean": {
@@ -22521,7 +22553,7 @@
   "stats": {
     "files_with_references": 276,
     "files_with_narratives": 358,
-    "files_with_plain": 408,
+    "files_with_plain": 412,
     "total_entries": 1319,
     "by_type": {
       "PAPER": 1103,

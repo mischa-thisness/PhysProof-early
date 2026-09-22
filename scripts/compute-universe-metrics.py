@@ -262,38 +262,38 @@ def _read_session_count():
         return 0
 
 
-def compute_energy_estimate(entries):
-    """Estimate the electrical energy spent per proved sorry.
+def compute_energy_estimate(stats):
+    """Model energy per published tracked-sorry closure, using the header cohort.
 
-    Previously this was a frozen constant (486 kJ / a hardcoded 3.7 proofs per
-    session). It now divides the cumulative session energy budget by the LIVE
-    proofs-per-session rate (proven / sessions) — the same velocity the
-    dashboard's own "/session" pill reports — so the figure moves every session
-    and the two surfaces agree. The dashboard still overlays live RAPL wattage
-    from sysmetrics samples when present.
+    The session identifier is a workload proxy: its gaps are not measured run
+    time. Power and duration are assumptions, not an electrical measurement.
     """
-    possible = sum(1 for e in entries if e.get("status") == "done")
+    possible = stats.get("done")
+    if not isinstance(possible, int) or isinstance(possible, bool) or possible < 0:
+        raise ValueError("Energy estimate requires canonical sorry_db.stats.done")
     session_count = _read_session_count()
     # Cumulative model: total session energy / total proofs == per-session
     # energy / (proofs per session). Both axes are live, so the number tracks
     # throughput as sessions and proofs accrue.
     #   Average watts during a session ≈ 45W, average session ≈ 3 hours.
     est_session_joules = 45 * 3 * 3600  # 486 kJ per session estimate
-    proofs_per_session = (possible / session_count) if session_count > 0 else 1.0
-    proofs_per_session = max(proofs_per_session, 0.1)  # guard tiny denominators
+    proofs_per_session = (possible / session_count) if session_count > 0 else 0.0
     # Landauer minimum: kT ln(2) per bit. At 300K: 2.87e-21 J/bit.
     # Average proof term ≈ 50KB compressed = 400K bits.
     landauer_per_proof = 2.87e-21 * 400000
-    est_joules_per_proof = (est_session_joules / proofs_per_session) if possible > 0 else 0
+    est_joules_per_proof = (est_session_joules / proofs_per_session) if proofs_per_session > 0 else 0
     return {
         "est_joules_per_proof": round(est_joules_per_proof),
-        "proofs_per_session": round(proofs_per_session, 2),  # the live divisor (matches /session pill)
+        "proofs_per_session": round(proofs_per_session, 2),
         "session_count": session_count,                      # provenance for the per-proof figure
         "est_session_joules": est_session_joules,            # 45W * 3h, the per-session budget
         "landauer_per_proof": landauer_per_proof,
         "landauer_ratio": round(est_joules_per_proof / landauer_per_proof, 1) if landauer_per_proof > 0 else 0,
         "landauer_per_proof_sci": f"{landauer_per_proof:.2e}",
         "total_proofs": possible,
+        "proof_count_source": "sorry_db.stats.done (published tracked-sorry closures)",
+        "session_basis": ".session-number (identifier used as a workload proxy, not journal count)",
+        "estimated": True,
     }
 
 
@@ -885,7 +885,8 @@ def main():
     kolmogorov = compute_kolmogorov()
     constructor = compute_constructor(entries)
     critical = compute_critical_path(entries)
-    energy = compute_energy_estimate(entries)
+    with open(SORRY_DB) as fh:
+        energy = compute_energy_estimate(json.load(fh).get("stats", {}))
     entropy = compute_entropy()
     spectral = compute_spectral(SORRY_DB)
     darwinism = compute_darwinism(SORRY_DB)

@@ -4,7 +4,7 @@ label: Operator Product Expansion
 phase: 5
 difficulty: medium
 blocks: ym_mass_gap
-blockedBy: leandojo_audit
+blockedBy:
 desc: OPE with finite coefficients
 ref: Wilson (1969)
 url: https://en.wikipedia.org/wiki/Operator_product_expansion
@@ -54,7 +54,7 @@ label: Short-Distance Agreement
 phase: 5
 difficulty: medium
 blocks: ym_mass_gap
-blockedBy: leandojo_audit
+blockedBy:
 desc: Match perturbative predictions
 ref: Jaffe & Witten
 url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
@@ -67,7 +67,7 @@ label: Local Operator Map
 phase: 5
 difficulty: hard
 blocks: ym_mass_gap
-blockedBy: leandojo_audit
+blockedBy:
 desc: Gauge-invariant polynomials to operators
 ref: Jaffe & Witten
 url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
@@ -80,7 +80,7 @@ label: Stress-Energy Tensor
 phase: 5
 difficulty: medium
 blocks: ym_mass_gap
-blockedBy: leandojo_audit
+blockedBy:
 desc: Conserved T_uv
 ref: Jaffe & Witten
 url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
@@ -93,7 +93,7 @@ label: Clustering Property
 phase: 5
 difficulty: medium
 blocks: ym_mass_gap
-blockedBy: leandojo_audit
+blockedBy:
 desc: Correlation decay from mass gap
 ref: Jaffe & Witten
 url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf

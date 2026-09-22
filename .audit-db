@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-21T21:19:15.749177",
+  "generated": "2026-09-22T09:48:45.146762",
   "stats": {
     "total_findings": 36,
     "critical": 0,
@@ -378,6 +378,14 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Analysis/Hermitian/CauchyInterlacing.lean",
+      "id": "cauchy_interlacing",
+      "label": "Cauchy interlacing by eigenvalue counts",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
       "id": "courant_fischer_min_max",
       "label": "Courant-Fischer min-max",
@@ -577,6 +585,14 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "id": "borel_grade_calculus",
+      "label": "Bounded Borel spectral calculus",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
       "id": "borel_pvm",
       "label": "Borel-grade PVM (BorelPVM)",
@@ -593,6 +609,14 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+      "id": "calculus_identification",
+      "label": "Identification of two spectral calculi",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean",
@@ -1328,6 +1352,14 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-24"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
+      "id": "sturm_count",
+      "label": "Jacobi eigenvalue count with a minor guard",
+      "phase": 7,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean",
@@ -3419,7 +3451,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-09-21"
+      "auditDate": "2026-09-22"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -3532,7 +3564,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-09-21"
+      "auditDate": "2026-09-22"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

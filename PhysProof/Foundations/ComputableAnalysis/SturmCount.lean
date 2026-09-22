@@ -570,3 +570,21 @@ assert_pure_kernel PhysProof.flagB_eq_count_step_needs_nonvanishing
 assert_pure_kernel PhysProof.hminors_diag12
 assert_pure_kernel PhysProof.diag12_jacobi
 -- ============================================================
+
+/- @dashboard
+id: sturm_count
+label: Jacobi eigenvalue count with a minor guard
+phase: 7
+difficulty: hard
+blocks:
+blockedBy: finite_dim_spectral, cauchy_interlacing
+desc: Sign changes in leading principal minors count eigenvalues for a rational Hermitian matrix when the shifted leading minors are nonzero.
+relevance: Proves the guarded count theorem and exhibits why dropping the minor hypotheses fails. It does not provide an unrestricted Sturm count for general Hermitian matrices or remove the bisection theorems' tridiagonality condition.
+-/
+
+/- PLAIN
+The signs of successive determinants act like a tally of energy levels below
+a threshold. The tally is reliable under the stated nonzero-minor condition;
+a counterexample shows why a run of zero readings cannot simply be ignored.
+confidence: 94
+-/

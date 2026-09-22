@@ -859,3 +859,21 @@ assert_no_sorry PhysProof.Hermitian.decisive_instantiation_gap_zero
 assert_pure_kernel PhysProof.Hermitian.decisive_instantiation
 assert_pure_kernel PhysProof.Hermitian.decisive_instantiation_gap_zero
 -- ============================================================
+
+/- @dashboard
+id: cauchy_interlacing
+label: Cauchy interlacing by eigenvalue counts
+phase: 1
+difficulty: hard
+blocks: sturm_count
+blockedBy:
+desc: For a Hermitian matrix, deleting its last row and column changes the number of eigenvalues below any real threshold by at most one.
+relevance: The count-form theorem supplies weak interlacing to the guarded Jacobi minor-count proof. It does not remove the nonvanishing-minor or tridiagonality conditions from other spectral algorithms.
+-/
+
+/- PLAIN
+Cut one coordinate from a Hermitian system, and the number of energy levels
+below a chosen line can change by at most one. The proof measures dimensions
+of subspaces whose quadratic form lies below that line.
+confidence: 94
+-/

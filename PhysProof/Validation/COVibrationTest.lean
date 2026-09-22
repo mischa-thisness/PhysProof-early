@@ -5,7 +5,7 @@ domain: other
 phase: 10
 difficulty: easy
 blocks:
-blockedBy: measurement, consistency, testable_prediction, harmonic_oscillator
+blockedBy: measurement, consistency, testable_prediction, harmonic_osc
 desc: The harmonic oscillator predicts exactly equal vibrational level spacing, so the ratio of successive intervals is exactly 1. Carbon monoxide says 0.98760. This benchmark records that miss as a kernel-checked negation rather than hiding it — the model is right to one percent and wrong at one part in a thousand, and the residual is the anharmonicity that the ideal oscillator omits by construction.
 relevance: Almost every benchmark in this corpus passes. This one fails on purpose, and the failure is the point — a theory that cannot be caught missing is not being tested. The harmonic oscillator's equal-spacing prediction is DERIVED here, not asserted (HO_energy_eigenstate gives E_n = omega*(n+1/2) for every n, from the proved eigenstate ladder), so the comparison is between a theorem and a catalogued measurement, and the 1.24 percent deficit is bracketed rather than waved at. It is also the first downstream consumer of HarmonicOscillator.lean, whose s797 note recorded that wiring as a deliberately open architecture decision.
 diffRationale: One Measurement (the exact rational ratio of two catalogued NIST WebBook vibrational intervals) + a derived equal-spacing ratio from the harmonic ladder + the kernel-backed negation the pass-false flag asserts + a formula lock pinning the ratio to its two source literals + a companion consistency proof at an anharmonicity-sized band, so the miss is bracketed on both sides. No sorrys, no axioms beyond the kernel.

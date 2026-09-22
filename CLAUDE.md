@@ -284,7 +284,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-21T21:20:43-06:00 -->
+<!-- Last updated: 2026-09-22T09:49:57-06:00 -->
 
 ## Current Project State
 
@@ -317,13 +317,15 @@ Build completed successfully.
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       910 sessions
+       911 sessions
 
 ### Next Priority
-1. Export elaborated declaration types, or improve the source registry with explicit completeness metadata, before promising an exact premises view. Use the objectivity-bound omission as a regression case.
-2. Scope multiplicativity at Borel grade against the existing projection identities, preserving measurability and the current operator.
-3. Develop a concrete physical witness for the objectivity theorem's region-capacity premise. The improved inspector exposes context; it does not derive that premise.
+Retain the negative-path tests in the ordinary test umbrella. When new modules arrive, source completeness should catch missing dashboard metadata before publication. Full elaborated premise display and Borel multiplicativity remain separate mathematical/UI work from this audit.
 
 ### Previous predictions
+
+The request redirected the next session from mathematical extension to correspondence auditing. Source verification revealed more value in fixing data lineage before adding more dashboard surface.
+
+### Predictions for next session
 
 - …(truncated — see latest journal)
