@@ -2,6 +2,7 @@
 """Atlas publication must refresh the complete census before using its cache."""
 import importlib.util
 from pathlib import Path
+import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -89,6 +90,23 @@ class CensusFreshness(unittest.TestCase):
         state, code, _ = self.run_stage(stale=True)
         self.assertEqual(state['queries'], 0)
         self.assertNotEqual(code, 0)
+
+
+class FileProvenance(unittest.TestCase):
+    def test_commit_display_uses_timestamp_and_only_explicit_session(self):
+        script = """
+import assert from 'node:assert/strict';
+import * as inspect from './dashboard/src/atlas/ui/inspect.js';
+assert.equal(typeof inspect.formatFileCommit, 'function', 'commit formatter is required');
+const format = inspect.formatFileCommit;
+assert.equal(format([1700000000, 0, 'Prove helper']), '2023-11-14 22:13:20 UTC · Prove helper');
+assert.equal(format([1700000000, 911, 's911: Prove helper']), '2023-11-14 22:13:20 UTC · session 911 · s911: Prove helper');
+assert.equal(format(null), 'commit provenance not recorded');
+assert.equal(format([0, 0, 'Imported history']), 'date not recorded · Imported history');
+"""
+        result = subprocess.run(['node', '--input-type=module', '--no-warnings', '-e', script],
+                                cwd=ROOT, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
 
 if __name__ == '__main__':

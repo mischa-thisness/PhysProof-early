@@ -17,7 +17,7 @@
 // ring drawn around it answers the orthogonal question "is the record of it
 // complete and well-formed" — leanblueprint's border/fill idiom, in our
 // vocabulary. Channel per node (v_chan): 0 none (definitions), 1 faint
-// (censused and well-formed), 2 dashed (UNCENSUSED — newer than the axiom
+// (censused and well-formed), 2 dashed (UNCENSUSED — not matched to the axiom
 // census), 3 broken/3-gap (CONDITIONAL_FORM or VACUOUS — the statement itself
 // is malformed), 4 heavy pale (bedrock). ~1.2 px screen-space, DPR-aware, faded
 // out below a ~3 px glyph radius where a ring would only be noise.

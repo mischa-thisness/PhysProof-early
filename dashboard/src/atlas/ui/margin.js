@@ -41,7 +41,7 @@ export const GENERAL_NOTES = [
   'Colour is how honestly a statement was earned — see the legend.',
   'Size is how many other statements lean on it, never importance.',
   'Rings are measured depth: the figures are dimensions, not decoration.',
-  'Unless otherwise noted, counts exclude declarations newer than the axiom census.',
+  'Uncensused declarations are not matched to the axiom census; their proof dependencies lack census evidence.',
 ];
 export const NOTE_EMPIRICAL = 'Interior marks are how a statement touches the world — a reticle is a cited datum, a band-dot a prediction proved inside its band, a bead beyond the band a proved miss, two slits a derived cross-reference.';
 export const DO_NOT_SCALE = 'DO NOT SCALE AREA — DENSITY IS LAYOUT, NOT EVIDENCE';
