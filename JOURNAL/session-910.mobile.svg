@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=mobile canvas=460x820
+Mobile arithmetic: 360/460 = 0.78; body >=14 gives >=10.9px, fine >=11 gives >=8.6px.
+(26,39,390,24,"Two filters, one spectrum")
+(26,69,380,16,"Combine first or combine afterwards.")
+(40,110,180,13,"KERNEL CHECKED")
+(49,162,335,16,"The same input state ψ")
+(47,222,360,18,"Route A · add the gains first")
+(47,260,350,16,"f + g")
+(47,298,345,16,"Apply the combined filter once.")
+(47,364,365,18,"Route B · add the outputs")
+(47,402,360,18,"T(f)ψ + T(g)ψ")
+(47,440,360,16,"Apply each filter, then add.")
+(64,511,340,20,"Exactly the same result")
+(26,569,400,16,"One shared spectral measure makes")
+(26,595,400,16,"the two routes agree for every input.")
+(26,646,390,19,"T(f + g) = T(f) + T(g)")
+(26,677,360,19,"T(cf) = cT(f)")
+(26,718,400,14,"For bounded measurable f and g.")
+(26,742,400,14,"Each construction may use a different bound.")
+(26,784,400,12,"BorelGradeCalculus.lean:734 ↗")
+(26,807,360,11,"PhysProof · Session 910 · symbol linearity")
+-->
+<title id="title">Two filters, one spectrum</title>
+<desc id="desc">Two routes combine bounded measurable spectral filters on a shared spectral measure. Adding their gains before application gives the same output as adding their separate outputs.</desc>
+<rect width="460" height="820" rx="18" fill="#101c2d"/>
+<g font-family="system-ui, sans-serif" fill="#eaf1fa">
+<text x="26" y="39" font-size="24">Two filters, one spectrum</text>
+<text x="26" y="69" font-size="16" fill="#b9cbe2">Combine first or combine afterwards.</text>
+<rect x="26" y="87" width="180" height="34" rx="17" fill="#184936" stroke="#79dca7"/>
+<text x="40" y="110" font-size="13" fill="#d5ffe8">KERNEL CHECKED</text>
+<rect x="26" y="135" width="408" height="48" rx="24" fill="#20364f" stroke="#8fb4ff"/>
+<text x="49" y="162" font-size="16">The same input state ψ</text>
+<path d="M28 192V469M431 192V469" stroke="#6b91b8" stroke-width="2" fill="none"/>
+<rect x="35" y="196" width="390" height="120" rx="15" fill="#183e43" stroke="#76d8c5"/>
+<text x="47" y="222" font-size="18" fill="#b9f2e8">Route A · add the gains first</text>
+<text x="47" y="260" font-size="16">f + g</text>
+<text x="47" y="298" font-size="16">Apply the combined filter once.</text>
+<rect x="35" y="338" width="390" height="120" rx="15" fill="#302f52" stroke="#b8a3ff"/>
+<text x="47" y="364" font-size="18" fill="#e0d6ff">Route B · add the outputs</text>
+<text x="47" y="402" font-size="18">T(f)ψ + T(g)ψ</text>
+<text x="47" y="440" font-size="16">Apply each filter, then add.</text>
+<path d="M28 469Q28 494 50 496M431 469Q431 494 412 496" fill="none" stroke="#79dca7" stroke-width="2"/>
+<rect x="48" y="478" width="364" height="53" rx="26" fill="#234033" stroke="#79dca7"/>
+<text x="64" y="511" font-size="20">Exactly the same result</text>
+<text x="26" y="569" font-size="16">One shared spectral measure makes</text>
+<text x="26" y="595" font-size="16">the two routes agree for every input.</text>
+<path d="M26 618H434" stroke="#45617c"/>
+<text x="26" y="646" font-size="19" fill="#a6eedc">T(f + g) = T(f) + T(g)</text>
+<text x="26" y="677" font-size="19" fill="#a6eedc">T(cf) = cT(f)</text>
+<text x="26" y="718" font-size="14" fill="#b9cbe2">For bounded measurable f and g.</text>
+<text x="26" y="742" font-size="14" fill="#b9cbe2">Each construction may use a different bound.</text>
+<text x="26" y="784" font-size="12" data-lean-file="PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean" data-lean-line="734" style="cursor:pointer" text-decoration="underline" fill="#8fb4ff">BorelGradeCalculus.lean:734 ↗</text>
+<text x="26" y="807" font-size="11" fill="#b9cbe2">PhysProof · Session 910 · symbol linearity</text>
+</g>
+</svg>

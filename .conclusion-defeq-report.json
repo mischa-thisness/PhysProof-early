@@ -11,38 +11,6 @@
       "theorem": "stones_theorem_unconditional"
     },
     {
-      "axiom": "wightman_forward_tube_analyticity_axiom+wightman_reconstruction_antiunitary_axiom",
-      "decorative_haves": [],
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1525,
-      "mode": "axiom_chain",
-      "rebuilt_from": [
-        "hA",
-        "hB",
-        "hC",
-        "hD"
-      ],
-      "severity": "high",
-      "theorem": "jost_cpt_theorem"
-    },
-    {
-      "axiom": "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-      "decorative_haves": [],
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2005,
-      "mode": "obtain_rebuild",
-      "rebuilt_from": [
-        "H",
-        "hcs",
-        "hgap",
-        "hips",
-        "hnag",
-        "qft"
-      ],
-      "severity": "high",
-      "theorem": "OS_massGap_implies_Wightman_massGap_unconditional"
-    },
-    {
       "axiom": "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
       "decorative_haves": [],
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
@@ -116,6 +84,54 @@
       "theorem": "yang_mills_3d_mass_gap_unconditional"
     },
     {
+      "axiom": "wightman_forward_tube_analyticity_axiom+wightman_reconstruction_antiunitary_axiom",
+      "decorative_haves": [],
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1525,
+      "mode": "axiom_chain",
+      "rebuilt_from": [
+        "hA",
+        "hB",
+        "hC",
+        "hD"
+      ],
+      "severity": "high",
+      "theorem": "jost_cpt_theorem"
+    },
+    {
+      "axiom": "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+      "decorative_haves": [],
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 2005,
+      "mode": "obtain_rebuild",
+      "rebuilt_from": [
+        "H",
+        "hcs",
+        "hgap",
+        "hips",
+        "hnag",
+        "qft"
+      ],
+      "severity": "high",
+      "theorem": "OS_massGap_implies_Wightman_massGap_unconditional"
+    },
+    {
+      "axiom": "berryKeatingOperatorExistenceProperty",
+      "decorative_haves": [],
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 538,
+      "mode": "obtain_rebuild_transitive",
+      "rebuilt_from": [
+        "H",
+        "bk",
+        "hcs",
+        "hips",
+        "hnag"
+      ],
+      "severity": "high",
+      "theorem": "berryKeatingConjecture_unconditional"
+    },
+    {
       "axiom": "jost_cpt_theorem",
       "decorative_haves": [
         "hnorm"
@@ -144,29 +160,13 @@
       ],
       "severity": "high",
       "theorem": "cpt_implies_equal_masses_unconditional"
-    },
-    {
-      "axiom": "berryKeatingOperatorExistenceProperty",
-      "decorative_haves": [],
-      "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 538,
-      "mode": "obtain_rebuild_transitive",
-      "rebuilt_from": [
-        "H",
-        "bk",
-        "hcs",
-        "hips",
-        "hnag"
-      ],
-      "severity": "high",
-      "theorem": "berryKeatingConjecture_unconditional"
     }
   ],
-  "generated": "2026-09-19T23:04:44.666156+00:00",
+  "generated": "2026-09-22T03:20:34.162243+00:00",
   "stats": {
     "axioms_known": 149,
     "high": 9,
     "medium": 1,
-    "scanned_theorems": 7648
+    "scanned_theorems": 7712
   }
 }

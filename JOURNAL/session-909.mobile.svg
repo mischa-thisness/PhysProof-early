@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-labelledby="title909m desc909m">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale=360/460 body>=14 fine>=11
+ (26,42,405,23,"Independent channels,")
+ (26,71,405,23,"one exact bound")
+ (26,100,400,14,"Bounded Borel spectral calculus")
+ (26,132,200,13,"KERNEL CHECKED")
+ (26,181,380,16,"INPUT: unit circle")
+ (26,329,405,16,"Each independent direction has a gain.")
+ (26,354,405,16,"Here those gains are C and C/2.")
+ (26,409,405,16,"OUTPUT: the ellipse stays inside")
+ (26,434,405,16,"the circle of radius C.")
+ (326,529,105,14,"touches C")
+ (26,630,405,17,"No channel exceeds C, so the whole")
+ (26,657,405,17,"signal cannot grow by more than C.")
+ (26,706,405,30,"‖∫ f dE‖ ≤ C")
+ (26,742,405,14,"Measurable f, |f(t)| ≤ C; equality is possible.")
+ (26,772,405,12,"BorelGradeCalculus.lean:1083 ↗")
+ (26,802,405,12,"PhysProof · session 909 · two-dimensional illustration")
+-->
+<title id="title909m">The sharp spectral operator bound</title>
+<desc id="desc909m">A unit circle becomes an ellipse contained in a radius-C circle. Orthogonal channels make the norm bound exact. The picture is a two-dimensional illustration of a theorem valid for general Borel spectral measures.</desc>
+<rect width="460" height="820" rx="16" fill="#0c182b"/>
+<g font-family="Arial, sans-serif" fill="#f0f5ff">
+<text x="26" y="42" font-size="23" font-weight="700">Independent channels,</text>
+<text x="26" y="71" font-size="23" font-weight="700">one exact bound</text>
+<text x="26" y="100" font-size="14" fill="#b2c3dd">Bounded Borel spectral calculus</text>
+<rect x="18" y="112" width="166" height="30" rx="15" fill="#174b45"/>
+<text x="26" y="132" font-size="13" fill="#baffdf">KERNEL CHECKED</text>
+<text x="26" y="181" font-size="16">INPUT: unit circle</text>
+<line x1="159" y1="248" x2="301" y2="248" stroke="#6c89ae"/>
+<line x1="230" y1="184" x2="230" y2="312" stroke="#6c89ae"/>
+<circle cx="230" cy="248" r="55" fill="#83c3ff" fill-opacity="0.12" stroke="#83c3ff" stroke-width="2"/>
+<path d="M230 248 L274 215 M274 215 H230 V248" fill="none" stroke="#f6ca7e" stroke-width="2"/>
+<text x="26" y="329" font-size="16" fill="#f6ca7e">Each independent direction has a gain.</text>
+<text x="26" y="354" font-size="16" fill="#f6ca7e">Here those gains are C and C/2.</text>
+<path d="M230 369 V389 L224 382 M230 389 L236 382" fill="none" stroke="#f6ca7e" stroke-width="2"/>
+<text x="26" y="409" font-size="16">OUTPUT: the ellipse stays inside</text>
+<text x="26" y="434" font-size="16">the circle of radius C.</text>
+<line x1="137" y1="523" x2="319" y2="523" stroke="#6c89ae"/>
+<line x1="230" y1="443" x2="230" y2="603" stroke="#6c89ae"/>
+<circle cx="230" cy="523" r="72" fill="none" stroke="#a5bbda" stroke-dasharray="5 5"/>
+<ellipse cx="230" cy="523" rx="72" ry="36" fill="#67e0b4" fill-opacity="0.22" stroke="#67e0b4" stroke-width="3"/>
+<path d="M230 523 L287.6 501.4 M287.6 501.4 H230 V523" fill="none" stroke="#f6ca7e" stroke-width="2"/>
+<circle cx="302" cy="523" r="4" fill="#f6ca7e"/>
+<text x="326" y="529" font-size="14" fill="#f6ca7e">touches C</text>
+<text x="26" y="630" font-size="17" fill="#bcfbe1">No channel exceeds C, so the whole</text>
+<text x="26" y="657" font-size="17" fill="#bcfbe1">signal cannot grow by more than C.</text>
+<text x="26" y="706" font-size="30" font-weight="700">‖∫ f dE‖ ≤ C</text>
+<text x="26" y="742" font-size="14" fill="#b2c3dd">Measurable f, |f(t)| ≤ C; equality is possible.</text>
+<text x="26" y="772" font-size="12" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean" data-lean-line="1083">BorelGradeCalculus.lean:1083 ↗</text>
+<text x="26" y="802" font-size="12" fill="#b2c3dd">PhysProof · session 909 · two-dimensional illustration</text>
+</g>
+</svg>

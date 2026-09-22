@@ -284,12 +284,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-19T17:04:52-06:00 -->
+<!-- Last updated: 2026-09-21T21:20:43-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -317,16 +317,13 @@ Build not verified at session end (.lean files changed after the last verified c
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       906 sessions
+       910 sessions
 
 ### Next Priority
-1. **The `IsSturmCount` question is now answered, and the answer closes a door.**
-   The bisection theorems keep their tridiagonality hypothesis permanently, not
-   provisionally: the statement that would remove it is false. If a general
-   computable-spectrum path is wanted, it needs a different route — a
-   no-two-consecutive-vanishing-minors guard, or a perturbation argument that
-   moves the threshold off the bad set. Worth a road of its own, and worth
-   scoping with a counterexample search first.
+1. Export elaborated declaration types, or improve the source registry with explicit completeness metadata, before promising an exact premises view. Use the objectivity-bound omission as a regression case.
+2. Scope multiplicativity at Borel grade against the existing projection identities, preserving measurability and the current operator.
+3. Develop a concrete physical witness for the objectivity theorem's region-capacity premise. The improved inspector exposes context; it does not derive that premise.
 
-2. **`CauchyInterlacing.lean` has exactly one consumer.** `SturmCount` imports
+### Previous predictions
+
 - …(truncated — see latest journal)

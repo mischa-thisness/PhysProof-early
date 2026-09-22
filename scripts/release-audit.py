@@ -5,7 +5,9 @@ release-audit.py — Per-pillar and full-release completion verifier.
 Reads `docs/pillar-criteria.json` (the source of truth) and evaluates each
 pillar's exit criterion against live state (`.sorry-db`,
 `.axiom-stratification.json`, `.proof-kind-summary.json`,
-`.mathlib-contributions.json`).
+`.mathlib-contributions.json`, `.refuted-axioms.json`). Construction and
+upstream tasks naming a live or retired kernel-refuted axiom are invalid
+criteria, not mathematical work; unavailable refutation data blocks planning.
 
 Modes:
   --pillar <name>            Single pillar verdict. Exits 0 iff criterion met.
@@ -30,12 +32,15 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from _warrant_lib import axiom_matches
+
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 CRITERIA_PATH = PROJECT_DIR / "docs" / "pillar-criteria.json"
 SORRY_DB_PATH = PROJECT_DIR / ".sorry-db"
 AXIOM_STRAT_PATH = PROJECT_DIR / ".axiom-stratification.json"
 PROOF_KIND_PATH = PROJECT_DIR / ".proof-kind-summary.json"
 MATHLIB_CONTRIB_PATH = PROJECT_DIR / ".mathlib-contributions.json"
+REFUTED_AXIOMS_PATH = PROJECT_DIR / ".refuted-axioms.json"
 
 
 def _load_json(p: Path) -> Optional[dict]:
@@ -53,6 +58,31 @@ def _load_criteria() -> dict:
         sys.stderr.write(f"FATAL: cannot read {CRITERIA_PATH}\n")
         sys.exit(2)
     return data
+
+
+def _refuted_planning_names() -> Optional[Dict[str, str]]:
+    """Read both live and retired refutations; None means we cannot check.
+
+    Retired members must not enter the warrant-empty proof census, but they
+    still invalidate a task to prove or submit their old statements. Keep
+    that distinction local to planning, without changing the proof taxonomy.
+    """
+    registry = _load_json(REFUTED_AXIOMS_PATH)
+    if not isinstance(registry, dict):
+        return None
+    names: Dict[str, str] = {}
+    for key in ("axioms", "retired"):
+        entries = registry.get(key)
+        if not isinstance(entries, list):
+            return None
+        for entry in entries:
+            if not isinstance(entry, dict):
+                return None
+            name = entry.get("name")
+            if not isinstance(name, str) or not name.strip():
+                return None
+            names[name.strip()] = "live" if key == "axioms" else "retired"
+    return names
 
 
 def _sorry_by_name(db: dict, name: str) -> Optional[dict]:
@@ -205,6 +235,7 @@ def _eval_pillar(pillar_key: str, criteria: dict) -> Dict[str, Any]:
     p = pillars[pillar_key]
     db = _load_json(SORRY_DB_PATH)
     strat = _load_json(AXIOM_STRAT_PATH)
+    refuted_names = _refuted_planning_names()
 
     blockers: List[Dict[str, Any]] = []
 
@@ -260,6 +291,29 @@ def _eval_pillar(pillar_key: str, criteria: dict) -> Dict[str, Any]:
             for thm in p.get("headline_theorems", []):
                 pass  # already handled above
         elif kind in ("mathlib_pr", "mathlib_pr_series", "infrastructure"):
+            # s908: a deleted, kernel-refuted axiom survived as an upstream
+            # instruction. Check BEFORE ledger/referent clearing, otherwise
+            # filing a PR can turn a refuted task into a passing criterion.
+            # `retired_blocker` records never enter this branch: history stays
+            # passive even when its action quotes the former instruction.
+            if refuted_names is None:
+                blockers.append({
+                    "kind": "audit_input",
+                    "name": ".refuted-axioms.json",
+                    "reason": "refutation registry missing, unreadable or malformed; cannot validate construction tasks",
+                    "action": "restore a valid refutation registry before planning construction or upstream work",
+                })
+                continue
+            matched = next((n for n in refuted_names if axiom_matches(name or "", n)), None)
+            if matched is not None:
+                blockers.append({
+                    "kind": "invalid_criterion",
+                    "name": name,
+                    "original_kind": kind,
+                    "reason": f"{refuted_names[matched]} kernel-refuted axiom in .refuted-axioms.json: {matched}",
+                    "action": "repair this criterion: retain the old statement as a retired_blocker or name its valid replacement; do not prove or submit the refuted statement",
+                })
+                continue
             # In-house-referent clearing path (prop-2026-07-11-001): a criteria
             # entry carrying `referent_theorems` opts OUT of the ledger path —
             # per the s397 charter, infrastructure retires against kernel-

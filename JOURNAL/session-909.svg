@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title909 desc909">
+<!-- LAYOUT viewport=desktop canvas=900x300
+ (28,30,590,22,"Independent channels, one exact bound")
+ (28,46,600,10,"Bounded Borel spectral calculus · a two-dimensional illustration")
+ (755,28,120,11,"KERNEL CHECKED")
+ (42,82,160,13,"INPUT: unit circle")
+ (290,121,200,14,"channel gains: C and C/2")
+ (294,149,175,12,"independent directions")
+ (548,82,260,13,"OUTPUT: inside the radius-C circle")
+ (734,146,100,12,"touches at C")
+ (42,218,820,15,"No channel exceeds C, so their orthogonal combination cannot exceed C.")
+ (28,255,340,23,"‖∫ f dE‖ ≤ C")
+ (360,252,485,13,"Measurable f · |f(t)| ≤ C · Borel projection measure E")
+ (360,273,485,12,"Equality is possible: the coefficient 1 is optimal.")
+ (28,295,530,10,"BorelGradeCalculus.lean:1083 ↗")
+ (660,295,210,10,"PhysProof · session 909 · Astra")
+-->
+<title id="title909">The sharp spectral operator bound</title>
+<desc id="desc909">An illustrative diagonal map takes a unit circle to an ellipse inside a circle of radius C. The ellipse touches the bound. Independent spectral channels cannot combine to exceed the largest channel gain.</desc>
+<rect width="900" height="300" rx="14" fill="#0c182b"/>
+<g font-family="Arial, sans-serif" fill="#f0f5ff">
+<text x="28" y="30" font-size="22" font-weight="700">Independent channels, one exact bound</text>
+<text x="28" y="46" font-size="10" fill="#b2c3dd">Bounded Borel spectral calculus · a two-dimensional illustration</text>
+<rect x="742" y="10" width="139" height="28" rx="14" fill="#174b45"/>
+<text x="755" y="28" font-size="11" fill="#baffdf">KERNEL CHECKED</text>
+<text x="42" y="82" font-size="13">INPUT: unit circle</text>
+<line x1="82" y1="142" x2="218" y2="142" stroke="#6c89ae"/>
+<line x1="150" y1="91" x2="150" y2="195" stroke="#6c89ae"/>
+<circle cx="150" cy="142" r="46" fill="#83c3ff" fill-opacity="0.12" stroke="#83c3ff" stroke-width="2"/>
+<path d="M150 142 L190 119 M190 119 L150 119 L150 142" fill="none" stroke="#f6ca7e" stroke-width="2"/>
+<text x="290" y="121" font-size="14" fill="#f6ca7e">channel gains: C and C/2</text>
+<path d="M271 132 H475 L466 126 M475 132 L466 138" fill="none" stroke="#f6ca7e" stroke-width="2"/>
+<text x="294" y="149" font-size="12" fill="#b2c3dd">independent directions</text>
+<text x="548" y="82" font-size="13">OUTPUT: inside the radius-C circle</text>
+<line x1="559" y1="142" x2="721" y2="142" stroke="#6c89ae"/>
+<line x1="640" y1="88" x2="640" y2="196" stroke="#6c89ae"/>
+<circle cx="640" cy="142" r="49" fill="none" stroke="#a5bbda" stroke-dasharray="4 4"/>
+<ellipse cx="640" cy="142" rx="49" ry="24.5" fill="#67e0b4" fill-opacity="0.22" stroke="#67e0b4" stroke-width="2.5"/>
+<path d="M640 142 L682.6 129.8 M682.6 129.8 H640 V142" fill="none" stroke="#f6ca7e" stroke-width="2"/>
+<circle cx="689" cy="142" r="3.5" fill="#f6ca7e"/>
+<text x="734" y="146" font-size="12" fill="#f6ca7e">touches at C</text>
+<text x="42" y="218" font-size="15" fill="#bcfbe1">No channel exceeds C, so their orthogonal combination cannot exceed C.</text>
+<path d="M28 235 H872" stroke="#314761"/>
+<text x="28" y="255" font-size="23" font-weight="700">‖∫ f dE‖ ≤ C</text>
+<text x="360" y="252" font-size="13">Measurable f · |f(t)| ≤ C · Borel projection measure E</text>
+<text x="360" y="273" font-size="12" fill="#b2c3dd">Equality is possible: the coefficient 1 is optimal.</text>
+<text x="28" y="295" font-size="10" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean" data-lean-line="1083">BorelGradeCalculus.lean:1083 ↗</text>
+<text x="660" y="295" font-size="10" fill="#b2c3dd">PhysProof · session 909 · Astra</text>
+</g>
+</svg>

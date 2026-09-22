@@ -108,7 +108,9 @@ fi
 
 echo "-> Pre-deploy Worker startup test..."
 
-SMOKE_PORT=8788
+# Allow concurrent local projects to keep their dev servers; the smoke test
+# must reach the Worker launched here, not an unrelated service on port 8788.
+SMOKE_PORT="${PHYSPROOF_SMOKE_PORT:-8788}"
 cd "$PROJECT_DIR/dashboard"
 # --config is mandatory: wrangler 4.x walks up the tree and would otherwise
 # pick up /home/mischa/projects/PhysProof/wrangler.papers.jsonc (the Papers/
