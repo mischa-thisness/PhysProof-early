@@ -518,6 +518,7 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/test-release-audit.py
 	@python3 tests/test-axiom-census-cache.py
 	@python3 tests/test-atlas-freshness.py
+	@python3 tests/test-atlas-bundle-identity.py
 	@bash tests/deploy-atlas-freshness.sh
 	@python3 tests/header-producers-regression.py
 	@python3 tests/push-dashboard-prerequisites.py
