@@ -30,6 +30,8 @@ The release tests failed before implementation, then passed against the public c
 
 The system `make` launcher refused to run because Xcode's license had not been accepted. The already-installed Command Line Tools launcher ran the full test umbrella successfully; no license was accepted or machine setting changed. Use `/Library/Developer/CommandLineTools/usr/bin/make` on this checkout while that environment issue persists.
 
+The first dashboard deployment stopped at its startup gate because another local project, KT Kitchen, occupied the fixed port 8788. Its `/atlas` response was HTTP 200 but had the wrong title and content: status alone did not establish success. `deploy-dashboard.sh` now accepts `PHYSPROOF_SMOKE_PORT`, preserving 8788 as the default. The real deployment was rerun on 18788; the correct Worker answered both `/` and `/atlas`, and the full pre-deploy checks passed. The unrelated server was left running. Shell syntax validation also passed.
+
 ## Proof patterns discovered
 
 - Carry measurability in the projection argument itself: the correct PVM interface makes an inadmissible set impossible to pass by accident.
@@ -101,6 +103,7 @@ Baseline and final integration builds: `Build completed successfully (8755 jobs)
 
 - `PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean`: sharp estimates, helpers, inline controls and kernel guards; header brought up to date.
 - `scripts/release-audit.py`, `tests/test-release-audit.py`, `Makefile`: guarded release planning and regression coverage in the existing test umbrella.
+- `scripts/deploy-dashboard.sh`: configurable local smoke-test port, verified by the actual startup checks on 18788 after reproducing the collision on 8788.
 - `.session-number`, this journal and its desktop/mobile SVGs: continuation record.
 - Normal generated audit/state files may be refreshed by close-out; inspect them separately from the source changes.
 
@@ -117,3 +120,4 @@ Recovered the s907 proof route and s908 retirement repair from source and histor
 - Desktop/mobile SVGs: strict twin, sketch, contrast and layout checks passed; both rendered and visually inspected. Journal quality: **99/100**, without inventing an extra calibration entry to reach 100.
 - No scratch modules or source-less build artifacts; whitespace validation passed.
 - Scoped close-out retains the normal secret, bound-widening, documentation and build hooks. The broad `make end` staging sweep would absorb pre-existing non-Lean files; these remain outside this session's commit. No hooks are bypassed. Remote preflight matched the starting commit; publication is verified separately after the commit.
+- Source continuation committed as `7d52ca2b1` and pushed; `git ls-remote` confirmed the exact SHA on SourceHut. The deployment port correction is a follow-up to that commit. Regenerated paper bundles differed only in source-mtime comments; that generated timestamp churn was discarded after checking their content was unchanged.
