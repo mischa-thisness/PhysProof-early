@@ -33,7 +33,8 @@ for a GENERAL bounded measurable symbol — the pre-existing B-grade lemmas cove
 indicator symbols), the sharp bound `‖∫ f dμ_{x,y}‖ ≤ C‖x‖‖y‖`, Hermitian symmetry
 for a general symbol (`offDiagIntegralB_conj_symm`, which the B grade lacked), the form,
 the operator, its characterisation and uniqueness, the indicator value `∫ 1_S dE = E(S)`,
-the adjoint law `(T_f)* = T_{conj f}`, and self-adjointness for real symbols.
+the adjoint law `(T_f)* = T_{conj f}`, self-adjointness for real symbols, and
+complex linearity in the symbol, for both the integral and the existing operator.
 
 `offDiagOpB_bound_irrel` is worth singling out: the operator depends on `f` alone, not on
 the bound `C` nor on the proof terms. It is proved THROUGH uniqueness, and it is the kind
@@ -46,11 +47,14 @@ The simple-function fibre sums → Bessel → dominated-convergence chain evalua
 explicitly into every projection. The earlier factor-`2C` bounds remain as
 compatible APIs; the new sharp bounds apply to the same existing operator.
 
-Also absent: additivity and homogeneity in the SYMBOL, blocked on signature plumbing
-rather than mathematics (with `C` implicit the statement must carry three bounds and
-relate them); and multiplicativity, which is a later unit at all-sets grade too.
+**Symbol linearity.** `offDiagOpB_add` and `offDiagOpB_const_smul` carry independent
+bounds and proof terms for every symbol involved. The bounds need not be related:
+linearity of the diagonal integrals, followed by operator uniqueness, identifies
+the resulting operators. Zero, negation, and subtraction are included. No division
+by a bound or scalar is used, so zero bounds, zero scalars, and the trivial Hilbert
+space are all admitted. Multiplicativity remains a later unit.
 
-Charter Layer 1. Zero sorrys; every declaration's closure is exactly `propext`,
+Charter Layer 1. Zero sorrys; every declaration's closure uses only `propext`,
 `Classical.choice`, `Quot.sound`.
 -/
 import PhysProof.Analysis.UnboundedOperator.BorelPVM
@@ -700,6 +704,83 @@ theorem offDiagOpB_bound_irrel (E : BorelPVM H) (f : ℝ → ℂ)
   eq_offDiagOpB_of_inner E f hf_meas' hf_bdd' _
     (fun x y => offDiagOpB_inner E f hf_meas hf_bdd x y)
 
+/-! ## Complex linearity in the symbol
+
+The imported `BorelPVM.lean` already proves symbol additivity, subtraction, scalar
+multiplication, and zero for `offDiagIntegralB`. Addition and subtraction use
+bounded measurability to supply integrability against the four positive finite
+diagonal measures. Scalar multiplication and negation commute with the totalised
+Bochner integral even without those hypotheses. Operator uniqueness lifts these
+existing scalar identities to `offDiagOpB`, with independent bounds on every
+symbol. No new integral construction is needed. -/
+
+/-- Negating any symbol negates its off-diagonal integral. -/
+theorem offDiagIntegralB_neg (E : BorelPVM H) (f : ℝ → ℂ) (x y : H) :
+    offDiagIntegralB E (fun t => -f t) x y = -offDiagIntegralB E f x y := by
+  simpa only [neg_one_smul] using offDiagIntegralB_smul E (-1) f x y
+
+/-- **The zero-symbol operator is zero**, for any valid bound and proof terms. -/
+theorem offDiagOpB_zero (E : BorelPVM H) {C : ℝ}
+    (hm : Measurable fun _ : ℝ => (0 : ℂ)) (hb : ∀ _t : ℝ, ‖(0 : ℂ)‖ ≤ C) :
+    offDiagOpB E (fun _ : ℝ => (0 : ℂ)) hm hb = 0 := by
+  symm
+  apply eq_offDiagOpB_of_inner
+  intro x y
+  simp only [ContinuousLinearMap.zero_apply, inner_zero_right, offDiagIntegralB_zero]
+
+/-- **Additivity of the existing Borel calculus:** `T_(f+g) = T_f + T_g`.
+`Cf`, `Cg`, and `Cs` are independent valid bounds. In particular, `Cs` need not
+equal `Cf + Cg`; uniqueness removes dependence on this construction data. -/
+theorem offDiagOpB_add (E : BorelPVM H) (f g : ℝ → ℂ) {Cf Cg Cs : ℝ}
+    (hmf : Measurable f) (hbf : ∀ t, ‖f t‖ ≤ Cf)
+    (hmg : Measurable g) (hbg : ∀ t, ‖g t‖ ≤ Cg)
+    (hms : Measurable fun t => f t + g t) (hbs : ∀ t, ‖f t + g t‖ ≤ Cs) :
+    offDiagOpB E (fun t => f t + g t) hms hbs =
+      offDiagOpB E f hmf hbf + offDiagOpB E g hmg hbg := by
+  symm
+  apply eq_offDiagOpB_of_inner
+  intro x y
+  rw [ContinuousLinearMap.add_apply, inner_add_right, offDiagOpB_inner,
+    offDiagOpB_inner, offDiagIntegralB_add_of_bounded E f g x y hmf hmg hbf hbg]
+
+/-- **Complex homogeneity of the existing Borel calculus:** `T_(c f) = c T_f`.
+The input and output bounds are independent, and no nonzero-scalar hypothesis
+is needed. The inner product is linear in its right slot. -/
+theorem offDiagOpB_const_smul (E : BorelPVM H) (c : ℂ) (f : ℝ → ℂ) {C Cs : ℝ}
+    (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C)
+    (hms : Measurable fun t => c • f t) (hbs : ∀ t, ‖c • f t‖ ≤ Cs) :
+    offDiagOpB E (fun t => c • f t) hms hbs = c • offDiagOpB E f hm hb := by
+  symm
+  apply eq_offDiagOpB_of_inner
+  intro x y
+  rw [ContinuousLinearMap.smul_apply, inner_smul_right, offDiagOpB_inner,
+    offDiagIntegralB_smul, smul_eq_mul]
+
+/-- Negation in the symbol, with independent bounds and proof terms. -/
+theorem offDiagOpB_neg (E : BorelPVM H) (f : ℝ → ℂ) {C Cn : ℝ}
+    (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C)
+    (hmn : Measurable fun t => -f t) (hbn : ∀ t, ‖-f t‖ ≤ Cn) :
+    offDiagOpB E (fun t => -f t) hmn hbn = -offDiagOpB E f hm hb := by
+  symm
+  apply eq_offDiagOpB_of_inner
+  intro x y
+  rw [ContinuousLinearMap.neg_apply, inner_neg_right, offDiagOpB_inner,
+    offDiagIntegralB_neg]
+
+/-- Subtraction in the symbol, with independent bounds on both inputs and
+their difference. Cancellation may give the difference a much smaller bound. -/
+theorem offDiagOpB_sub (E : BorelPVM H) (f g : ℝ → ℂ) {Cf Cg Cs : ℝ}
+    (hmf : Measurable f) (hbf : ∀ t, ‖f t‖ ≤ Cf)
+    (hmg : Measurable g) (hbg : ∀ t, ‖g t‖ ≤ Cg)
+    (hms : Measurable fun t => f t - g t) (hbs : ∀ t, ‖f t - g t‖ ≤ Cs) :
+    offDiagOpB E (fun t => f t - g t) hms hbs =
+      offDiagOpB E f hmf hbf - offDiagOpB E g hmg hbg := by
+  symm
+  apply eq_offDiagOpB_of_inner
+  intro x y
+  rw [ContinuousLinearMap.sub_apply, inner_sub_right, offDiagOpB_inner,
+    offDiagOpB_inner, offDiagIntegralB_sub_of_bounded E f g x y hmf hmg hbf hbg]
+
 /-! ## (5) Norm bound, and the value on an indicator -/
 
 /-- `‖(∫ f dE) y‖ ≤ 2C‖y‖`, by testing the defining identity at `x = (∫ f dE) y`:
@@ -1108,6 +1189,50 @@ example (E : BorelPVM ℂ) :
   rw [offDiagOpB_one]
   exact norm_one
 
+/-! ## Symbol-linearity controls -/
+
+/-- The two unit symbols may use different bounds (`1` and `3`), while their
+sum uses the sharp bound `2`. The operator is the sum of two identities. -/
+example (E : BorelPVM H) :
+    offDiagOpB E (fun _ : ℝ => (1 : ℂ) + 1) measurable_const
+      (C := 2) (fun _ => by norm_num) = (1 : H →L[ℂ] H) + 1 := by
+  rw [offDiagOpB_add E (fun _ => (1 : ℂ)) (fun _ => (1 : ℂ))
+    (Cf := 1) (Cg := 3) measurable_const (fun _ => by norm_num)
+    measurable_const (fun _ => by norm_num), offDiagOpB_one, offDiagOpB_one]
+
+/-- A genuinely complex scalar is preserved rather than conjugated: the symbol
+`i · 1` gives `i` times the identity. The input bound may be larger than needed. -/
+example (E : BorelPVM ℂ) :
+    offDiagOpB E (fun _ : ℝ => Complex.I • (1 : ℂ)) measurable_const
+      (C := 1) (fun _ => by simp) = Complex.I • (1 : ℂ →L[ℂ] ℂ) := by
+  rw [offDiagOpB_const_smul E Complex.I (fun _ => (1 : ℂ))
+    (C := 4) measurable_const (fun _ => by norm_num), offDiagOpB_one]
+
+/-- Zero scalar and zero output bound are both legal, even when the original
+symbol is nonzero and uses an arbitrary valid bound. -/
+example (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ}
+    (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C) :
+    offDiagOpB E (fun t => (0 : ℂ) • f t) (measurable_const.smul hm)
+      (C := 0) (fun _ => by simp) = 0 := by
+  rw [offDiagOpB_const_smul E 0 f hm hb, zero_smul]
+
+/-- Cancellation needs no bound-addition rule: two independently bounded copies
+of one symbol have a difference bounded by zero. -/
+example (E : BorelPVM H) (f : ℝ → ℂ) {C C' : ℝ} (hm : Measurable f)
+    (hb : ∀ t, ‖f t‖ ≤ C) (hb' : ∀ t, ‖f t‖ ≤ C') :
+    offDiagOpB E (fun t => f t - f t) (hm.sub hm)
+      (C := 0) (fun _ => by simp) = 0 := by
+  rw [offDiagOpB_sub E f f hm hb hm hb', offDiagOpB_bound_irrel E f hm hm hb hb',
+    sub_self]
+
+/-- The zero-dimensional Hilbert space is admitted. Its unit-symbol operator
+vanishes, so this edge case does not assume `Nontrivial H`. -/
+example (E : BorelPVM (⊥ : Submodule ℂ ℂ)) :
+    offDiagOpB E (fun _ : ℝ => (1 : ℂ)) measurable_const
+      (C := 1) (fun _ => by simp) = 0 := by
+  rw [offDiagOpB_one]
+  ext x
+
 /-! ## NON-VACUITY -/
 
 /-- **Non-vacuity, arbitrary `E`, concrete symbol.**  The characterisation's
@@ -1139,6 +1264,17 @@ example (E : BorelPVM H) {S : Set ℝ} (hS : MeasurableSet S) :
   eq_offDiagOpB_of_inner E _ _ _ _ (fun x y => (offDiagIntegralB_indicator E x y hS).symm)
 
 /-! ## Inline probes -/
+
+#check @offDiagIntegralB_zero
+#check @offDiagIntegralB_smul
+#check @offDiagIntegralB_neg
+#check @offDiagIntegralB_add_of_bounded
+#check @offDiagIntegralB_sub_of_bounded
+#check @offDiagOpB_zero
+#check @offDiagOpB_add
+#check @offDiagOpB_const_smul
+#check @offDiagOpB_neg
+#check @offDiagOpB_sub
 
 #check @integral_scalarPVMMeasureB_simpleFunc
 #check @offDiagIntegralB_simpleFunc
@@ -1203,3 +1339,15 @@ assert_pure_kernel PhysProof.BorelPVM.norm_offDiagRightCLMB_le_sharp
 assert_pure_kernel PhysProof.BorelPVM.norm_offDiagSesqB_le_sharp
 assert_pure_kernel PhysProof.BorelPVM.norm_offDiagOpB_apply_le_sharp
 assert_pure_kernel PhysProof.BorelPVM.norm_offDiagOpB_le_sharp
+
+-- Symbol linearity: gate both the reused integral laws and the new operator API.
+assert_pure_kernel PhysProof.BorelPVM.offDiagIntegralB_zero
+assert_pure_kernel PhysProof.BorelPVM.offDiagIntegralB_smul
+assert_pure_kernel PhysProof.BorelPVM.offDiagIntegralB_neg
+assert_pure_kernel PhysProof.BorelPVM.offDiagIntegralB_add_of_bounded
+assert_pure_kernel PhysProof.BorelPVM.offDiagIntegralB_sub_of_bounded
+assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_zero
+assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_add
+assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_const_smul
+assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_neg
+assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_sub

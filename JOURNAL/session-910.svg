@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=desktop canvas=900x300
+(28,28,440,16,"Two filters, one spectrum")
+(28,45,620,11,"Combine the gains first, or combine the outputs afterwards.")
+(749,27,105,10,"KERNEL CHECKED")
+(42,124,70,14,"input ψ")
+(260,87,150,12,"add the gains")
+(263,115,120,16,"f + g")
+(512,83,165,12,"apply once")
+(251,171,170,14,"T(f)ψ + T(g)ψ")
+(504,170,145,12,"add outputs")
+(748,128,110,14,"same result")
+(28,216,790,12,"One shared spectral measure makes both routes give exactly the same output.")
+(28,255,410,15,"T(f + g) = T(f) + T(g)    ·    T(cf) = cT(f)")
+(28,273,730,10,"For bounded measurable f and g; valid bounds may differ between constructions.")
+(28,296,650,9,"Session 910 · BorelGradeCalculus.lean:734 · operator addition ↗")
+-->
+<title id="title">Two filters, one spectrum</title>
+<desc id="desc">A split path shows that adding two bounded measurable spectral gains then applying their operator equals applying their two operators and adding the outputs. Both use the same spectral measure.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a9bbd4"/></marker></defs>
+<rect width="900" height="300" rx="16" fill="#101c2d"/>
+<g font-family="system-ui, sans-serif" fill="#eaf1fa">
+<text x="28" y="28" font-size="16" font-style="italic">Two filters, one spectrum</text>
+<text x="28" y="45" font-size="11" fill="#b9cbe2">Combine the gains first, or combine the outputs afterwards.</text>
+<rect x="732" y="11" width="140" height="24" rx="12" fill="#184936" stroke="#79dca7"/>
+<text x="749" y="27" font-size="10" fill="#d5ffe8">KERNEL CHECKED</text>
+<circle cx="80" cy="120" r="40" fill="#20364f" stroke="#8fb4ff"/>
+<text x="42" y="124" font-size="14">input ψ</text>
+<g fill="none" stroke="#a9bbd4" stroke-width="2" marker-end="url(#arrow)">
+<path d="M120 108 Q170 90 228 97"/>
+<path d="M120 133 Q175 165 228 165"/>
+<path d="M429 99 H717 Q735 99 743 110"/>
+<path d="M441 176 H715 Q735 176 744 140"/>
+</g>
+<rect x="232" y="66" width="200" height="64" rx="12" fill="#183e43" stroke="#76d8c5"/>
+<text x="260" y="87" font-size="12" fill="#b9f2e8">add the gains</text>
+<text x="263" y="115" font-size="16">f + g</text>
+<text x="512" y="83" font-size="12" fill="#d2e1f4">apply once</text>
+<rect x="232" y="145" width="210" height="46" rx="12" fill="#302f52" stroke="#b8a3ff"/>
+<text x="251" y="171" font-size="14">T(f)ψ + T(g)ψ</text>
+<text x="504" y="170" font-size="12" fill="#d2e1f4">add outputs</text>
+<rect x="738" y="101" width="140" height="46" rx="23" fill="#234033" stroke="#79dca7"/>
+<text x="748" y="128" font-size="14">same result</text>
+<text x="28" y="216" font-size="12">One shared spectral measure makes both routes give exactly the same output.</text>
+<path d="M28 236H872" stroke="#45617c"/>
+<text x="28" y="255" font-size="15" fill="#a6eedc">T(f + g) = T(f) + T(g)    ·    T(cf) = cT(f)</text>
+<text x="28" y="273" font-size="10" fill="#b9cbe2">For bounded measurable f and g; valid bounds may differ between constructions.</text>
+<text x="28" y="296" font-size="9" font-style="italic" data-lean-file="PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean" data-lean-line="734" style="cursor:pointer" text-decoration="underline" fill="#8fb4ff">Session 910 · BorelGradeCalculus.lean:734 · operator addition ↗</text>
+</g>
+</svg>

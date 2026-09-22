@@ -284,7 +284,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-21T20:40:31-06:00 -->
+<!-- Last updated: 2026-09-21T21:20:43-06:00 -->
 
 ## Current Project State
 
@@ -317,9 +317,13 @@ Build completed successfully.
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       909 sessions
+       910 sessions
 
 ### Next Priority
-1. Add symbol additivity and homogeneity to `BorelGradeCalculus.lean`. Use the existing operator uniqueness theorem, linearity of each diagonal integral, and separate boundedness witnesses for the two symbols and their sum. This finishes more of the usable calculus API without changing its grade.
-2. Present important claims alongside their exact premises, axiom closure, concrete witnesses, and known counterexamples. In particular, physical interpretations need more than the scanner's default genuine classification.
+1. Export elaborated declaration types, or improve the source registry with explicit completeness metadata, before promising an exact premises view. Use the objectivity-bound omission as a regression case.
+2. Scope multiplicativity at Borel grade against the existing projection identities, preserving measurability and the current operator.
+3. Develop a concrete physical witness for the objectivity theorem's region-capacity premise. The improved inspector exposes context; it does not derive that premise.
+
+### Previous predictions
+
 - …(truncated — see latest journal)

@@ -1,15 +1,15 @@
 // Proof Atlas — the inspect panel (aside; bottom sheet ≤ 599 px).
 //
 // Declaration sections, in order: header (name, kind badge, status pill +
-// plain word) · breadcrumb Atlas › Continent › Module › Decl · Statement
-// (shard; "truncated — open source" when flagged) · Docstring (shard) · In
+// plain word) · breadcrumb Atlas › Continent › Module › Decl · Source statement
+// excerpt (shard; scope note + Open source; truncation when flagged) · Docstring (shard) · In
 // plain language (module PLAIN + PLG confidence) · Honesty (proof kind, axiom
 // closure with level + reason, marks cf/ad/ev/uh; click an axiom = static
 // downstream fill + "reaches N statements in K modules") · Position (depth
 // "N steps above bedrock", continent, fan-in/out) · Rests on / Rested on by
 // (clickable, sorted by fan-in) · Provenance (born session, last commit
-// subject, sorry attempt sessions) · Actions: Light ancestry (pulse), Open
-// source (PPLeanRefs.open + full-viewer link), Open in Graph view, Copy link.
+// subject, sorry attempt sessions) · Actions: Light ancestry (pulse), full
+// source viewer, Open in Graph view, Copy link.
 // Module / continent / bedrock focus render their own summaries.
 import { STATUS, KIND, KIND_NAMES, STATUS_NAMES, FLAG, TRUST, NONE_U8, NONE_U16, EMP_ROLE, EMP_ROLE_NAMES, EMP_KLASS_NAMES, EMPQ, EMPX } from '../data/format.js';
 import { STATUS_PLAIN, statusCss } from '../palette.js';
@@ -169,6 +169,8 @@ export function createInspect(root, atlas, opts) {
   function renderDecl(i, shard) {
     const body = el('div', 'a-panel-body');
     const m = S.MODL[i], r = S.REGN[i];
+    const file = m !== NONE_U16 ? atlas.moduleFile(m) : '';
+    const line = S.LINE[i] || 1;
     const full = atlas.name(i);
     const st = statusOf(i), trust = S.TRST[i], flags = S.FLAG[i];
     const kindLbl = word(kindName(i), names);
@@ -184,9 +186,14 @@ export function createInspect(root, atlas, opts) {
     if (names === 'lean') { const fn = el('div', 'a-muted', full); fn.style.cssText = 'font-size:12px;word-break:break-all;margin-top:2px'; body.appendChild(fn); }
     const nd = shard && shard.nodes ? shard.nodes[String(i)] : null;
     // statement
-    const s1 = sec('Statement');
+    const s1 = sec('Source statement excerpt');
+    if (S.KIND[i] === KIND.theorem || S.KIND[i] === KIND.lemma) s1.appendChild(el('div', 'a-plain', 'Kernel-pure means no extra axioms were recorded; the theorem’s hypotheses still apply.'));
     if (nd && nd.sig) { const pre = el('pre', null, nd.sig); s1.appendChild(pre); if (nd.trunc) s1.appendChild(el('div', 'a-muted', 'truncated — open source for the full statement')); }
     else s1.appendChild(el('div', 'a-muted', shard ? 'no statement recorded' : 'loading…'));
+    s1.appendChild(el('div', 'a-muted', 'This source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.'));
+    s1.appendChild(actions([
+      { label: 'Open source', title: 'Open ' + file + ' at line ' + line, fn: () => { if (window.PPLeanRefs && window.PPLeanRefs.open) window.PPLeanRefs.open(file, line); else window.open('/?file=' + encodeURIComponent(file) + '#L' + line, '_blank'); } },
+    ]));
     body.appendChild(s1);
     // docstring
     const s2 = sec('Docstring');
@@ -234,7 +241,7 @@ export function createInspect(root, atlas, opts) {
         box.appendChild(li);
       }
       kv('axiom closure', box);
-    } else if (nd && Array.isArray(nd.closure)) kv('axiom closure', st === STATUS.KERNEL_PURE ? 'empty — proved from the bedrock alone' : 'none recorded');
+    } else if (nd && Array.isArray(nd.closure)) kv('axiom closure', st === STATUS.KERNEL_PURE ? 'no extra axioms recorded' : 'none recorded');
     if (nd && nd.carriers) kv('carriers', String(nd.carriers) + ' statements rest on this axiom');
     if (S.KIND[i] === KIND.axiom) { const b = el('button', 'a-more', 'light everything resting on this assumption'); b.type = 'button'; b.addEventListener('click', () => app.flood && app.flood(i)); kv('reach', b); }
     s4.appendChild(dl);
@@ -277,11 +284,8 @@ export function createInspect(root, atlas, opts) {
     s8.appendChild(vdl);
     body.appendChild(s8);
     // actions
-    const file = m !== NONE_U16 ? atlas.moduleFile(m) : '';
-    const line = S.LINE[i] || 1;
     body.appendChild(actions([
       { label: 'Light ancestry', title: 'Pulse the chain this statement rests on, down to the bedrock (P)', fn: () => app.pulse && app.pulse(i) },
-      { label: 'Open source', title: 'Open ' + file + ' at line ' + line, fn: () => { if (window.PPLeanRefs && window.PPLeanRefs.open) window.PPLeanRefs.open(file, line); else window.open('/?file=' + encodeURIComponent(file) + '#L' + line, '_blank'); } },
       { label: 'full viewer ↗', href: '/?file=' + encodeURIComponent(file) + '#L' + line, blank: true, title: 'Open in the dashboard source viewer' },
       { label: 'Graph view ↗', href: '/#node:' + fileBase(file), blank: true, title: 'Open this file’s node in the dashboard Graph view' },
       { label: 'Copy link', fn: (ev) => copyLink(ev.currentTarget) },
