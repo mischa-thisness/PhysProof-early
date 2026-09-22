@@ -219,3 +219,70 @@ None. 7 open, unchanged. Both of the "attackable" ones are the horizontalLift
 pair, which `lift_uniqueness_underdetermined` shows are underdetermined by the
 exposed interface rather than unproved — a state the classifier has no vocabulary
 for, which is `prop-2026-09-01-001`.
+
+---
+
+## POST-CLOSE-OUT ADDENDUM (2026-09-21) — the six-proposal research, and what to do first
+
+Written after `make loop-end`, at Mischa's request for "the best, most informed, most
+researched solutions for the 6 open proposals". Twelve agents, 2.0M tokens, 0 errors: six
+deep dives, each adversarially verified. **Full results: `META/six-proposals-2026-09-21/`
+— read that instead of re-running the work.**
+
+### Do these two FIRST — they need no decision (s837 blanket L2)
+
+1. **Three live dashboard falsehoods.** `dashboard/src/html/client-app.js:8090` publishes
+   against live data: *"5 honestly flagged (1 open lithium-7 tension + 2 planted mutants
+   ...)"*. 1 + 2 = 3, not 5 — verified at source. Two sibling strings share the shape
+   (~:2559 story ternary, ~:2574 footer). Fix by deriving the split from
+   `source_path == "PhysProof/Validation/MutationTest.lean"`, the discriminator already used
+   at `build-proof-atlas.py:1280`, rather than hardcoding counts. ~20 lines, one file,
+   needs `make deploy`.
+
+2. **Extend `detect-refuted-called-debt.py` to non-Lean surfaces** (`docs/*.json` and the
+   planning `.md` files) with upstream-PR / retirement-candidate vocabulary. This is the
+   gap that let a live falsehood survive the s906 sweep — see below.
+
+### What was already fixed (commit `9749b2d2c`)
+
+`release-audit.py --what-blocks yang-mills` reported **4 blockers**; one instructed every
+session to file a Mathlib PR for `weighted_stepFun_L2_convergence` — an axiom that is
+KERNEL-REFUTED (s800) and was deleted in s906. The pillar criteria asked for a false
+theorem to be contributed upstream, and claimed ×11 use sites for a declaration that does
+not exist. Retired at both surfaces; **Yang-Mills now reports 3.**
+
+It survived my own s906 sweep because `detect-refuted-called-debt.py` scans `.lean` files
+only — 441 of them, 0 unsuppressed — and every JSON or Markdown planning surface was
+outside its field of view. One of those is machine-readable and feeds the pillar audit.
+
+### Decision order for the five that remain (by leverage, not age)
+
+1. `prop-2026-09-20-001` — **SOUND (90%)**, a soundness repair, fully specified. Two traps
+   already found: a build-breaking ident pin at `PVMBridge.lean:2503`, and
+   `detect-allsets-quantification.py` — an `INTEGRITY_CHECKS` member whose self-validation
+   requires the very axiom being deleted, so deleting it makes `make integrity` report
+   **green on a blind check**.
+2. `prop-2026-08-30-001` — **expires 2026-09-29**. Needs only a narrow answer: Mischa
+   already decided the shrink question in August (`prop-2026-08-12-001`, *"in preference to
+   shrinking the contract: keep the full mandate, add a real tripwire"*). The live question
+   is whether that tripwire works — and it currently counts `Read` calls, which cannot
+   distinguish reading from having-read.
+3. `prop-2026-09-12-003` — mostly not a decision; only re-basing the public vitals series
+   (8 → 7) wants a yes. Fix at the two WRITERS, not ~17 readers.
+4. `prop-2026-09-19-002` — after item 1 above, a wording yes/no.
+5. `prop-2026-09-01-001` — its stated blocker is VOID (s397 made LAND informational; all
+   regimes exit 0). Better route: register both markers in `.refused-escapes.json` rather
+   than adding a fifth evidence tag — the tag route is used by zero records and is inert on
+   `_exists_unconditional` behind the prefix gate.
+6. `prop-2026-08-31-001` — the only **REFUTED** research. Do not decide on this evidence.
+   Zero instances exist, so any option is cheap; the verifier's option (b) (a new
+   differently-named interface) avoids redefining a published name.
+
+### The lesson this round is actually about
+
+Four of six proposals dissolved or changed shape on contact with the tree. A proposal
+freezes the reasons that were true when it was filed, and three weeks is enough for it to
+become archaeology. **The queue is a list of DATED questions, and the date is
+load-bearing.** Before acting on any queued item, re-measure its evidence first — the
+`stale_claims` field in each research file is that measurement, already done.
+
