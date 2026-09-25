@@ -98,7 +98,7 @@ inherited by the two remaining `SpectralTheorem.lean` axioms):
 | Axiom | Nodes | Charter layer |
 |---|---|---|
 | `su_n_simply_connected_axiom` | 49 | Layer 6 |
-| `constructSpectralPVM_domain_scalarMeasure_axiom` | 46 | Layer 1 |
+| `constructSpectralPVM_domain_scalarMeasure_axiom` — **deleted 2026-09-07 (s902) as kernel-refuted (s807: `domain_secondMoment_characterisation_yields_false` derives `False` from it for every PVM assignment); registry `.refuted-axioms.json` `retired[]`. Not a build target** | 46 (at s887) | Layer 1 |
 | `tendsto_product_tfc_axiom` | 46 | Layer 1 |
 | `stones_theorem_bijection_nontrivial_axiom` | 43 | Layer 1 |
 | `KillingFormNegativeDefinite.placeholder` — **the tree's only L5** | 40 | Layer 6 |

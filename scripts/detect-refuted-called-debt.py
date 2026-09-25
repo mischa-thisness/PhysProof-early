@@ -42,14 +42,35 @@ The debt regex needs a separator before "debt", so code identifiers such as
 --mirrors adds a read-only advisory pass over the non-Lean copies of the same
 defect: docs/*.md and root *.md under the NAMED rule; `.axiom-stratification.json`
 entries that name a registry member at level_name 'Mathlib Debt'; and
-`.mathlib-contributions.json` entries that link a registry member. JOURNAL/,
-heartbeats.md (historical records) and Papers/ (published; they have their own
-revision process) are excluded.
+`.mathlib-contributions.json` entries that link a registry member, unless the
+entry is closed or rejected. JOURNAL/, heartbeats.md (historical records),
+Papers/ (published; they have their own revision process) and root dotfiles
+(`.session-briefing*.md` — generated each session, quoting the tree) are excluded.
+
+MENTION (s911, mirrors only, advisory). The NAMED rule needs a DEBT phrase, and
+s908 found the defect it cannot see: `docs/pillar-criteria.json` told every
+session to "contribute upstream to Mathlib" a kernel-refuted axiom — a JSON
+planning surface, with no debt phrase in it. The s911 sweep then found the
+same shape in three always-loaded docs (the construction charter listed a
+refuted axiom under "What we will build" and called its proof short). So on
+planning surfaces every mention of a registry name must carry a retirement or
+refutation marker (`MENTION_MARKER_RE`) somewhere in its SCOPE, or it is
+flagged. In markdown the marker must sit in the SENTENCE that names the axiom
+(semicolons do not end a sentence), or the OPENING line of the mention's entry
+must mark the whole entry superseded, retired or struck through (`~~`). An
+entry is a table row (one row never excuses its neighbour), a list item (bullet
+to next bullet or blank line), or a prose paragraph. A marker anywhere else in
+the entry does not count: s911's first, paragraph-wide version passed a Tier-0
+build instruction for a refuted axiom because a later sentence of the same
+bullet mentioned an older, different retirement. In docs/*.json the scope is
+the innermost object whose own string values name the axiom.
 
 REPORT-FORM. Exits 0 in report mode, and 2 when the registry is missing,
 unparseable or yields zero names (cannot-tell is never compliant: a missing
 registry must not print "0 hits"). --gate exits 1 on any unsuppressed NAMED
-hit. Nothing wires --gate yet; it waits for three clean runs
+hit. --mirrors-gate (s911) runs the mirror pass and exits 1 on any flagged
+mirror (MENTION, NAMED-in-markdown, stratification or contribution). Nothing
+wires either gate yet; they wait for three clean runs
 (project_gates_that_cannot_fail).
 
 This is the prose half of prop-2026-08-12-014. Its closure half was superseded
@@ -61,6 +82,7 @@ Usage:
   python3 scripts/detect-refuted-called-debt.py --json       # JSON to stdout
   python3 scripts/detect-refuted-called-debt.py --out PATH   # JSON to PATH too
   python3 scripts/detect-refuted-called-debt.py --gate       # exit 1 on named hits
+  python3 scripts/detect-refuted-called-debt.py --mirrors-gate  # exit 1 on flagged mirrors
   python3 scripts/detect-refuted-called-debt.py --self-test
 """
 
@@ -97,6 +119,27 @@ QUOTED_RE = re.compile(r"\"[^\"\n]*\"|“[^”\n]*”|‘[^’\n]*’|(?<![\w'])
 LEADER_RE = re.compile(r"^\s*(?:/--|/-!|/-|-/|--+|\*+)?\s*")
 
 NAME_WINDOW = 2
+
+# MENTION class (mirrors only): a retirement or refutation marker anywhere in
+# the mention's scope excuses it. `retired` also matches the `retired_blocker`
+# kind in docs/pillar-criteria.json and the registry's own `retired[]` key.
+MENTION_MARKER_RE = re.compile(
+    r"refut|retired|deleted|yields_false|warrant-empty|withdrawn|superseded"
+    r"|no action|do not file|never a candidate|countermodel"
+    r"|\bFalse is derivable|derives? `?False|entails? `?False", re.I)
+BULLET_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s")
+# Sentence ends: . ! ? followed by whitespace or end of text. Semicolons do NOT
+# end a sentence, so "X was named as a target; it was refuted" is one sentence.
+SENTENCE_END_RE = re.compile(r"[.!?](?=\s|$)")
+# An entry whose OPENING line is marked superseded, retired or struck through
+# (~~...~~) is retired as a whole: every mention inside it is historical.
+HEADER_MARKER_RE = re.compile(r"superseded|retired|~~", re.I)
+# ...and only near the START of that line, where such marks are written
+# ("- ~~X~~ **RETIRED**", "- [date · **SUPERSEDED** ..."). A one-line paragraph
+# with a stray "retired" 900 characters in must not excuse every name in it.
+HEADER_WINDOW = 200
+# Contribution-ledger statuses that retire an entry rather than advance it.
+CONTRIB_RETIRED_STATUSES = {"closed", "rejected"}
 
 
 class RegistryError(Exception):
@@ -241,8 +284,12 @@ def lean_files(root: Path = LEAN_ROOT) -> List[Tuple[str, str]]:
 
 # ── mirrors (advisory, read-only) ─────────────────────────────────────────
 def mirror_markdown_files(root: Path = REPO_ROOT) -> List[Tuple[str, str]]:
+    # Root dotfiles (.session-briefing.md, .session-briefing.prev.md, ...) are
+    # generated each session and quote the tree; they are not a surface anyone
+    # edits, so a hit there is an echo of a hit elsewhere.
     paths = sorted((root / "docs").glob("*.md")) + sorted(
-        p for p in root.glob("*.md") if p.name not in MIRROR_EXCLUDED_ROOT_MD)
+        p for p in root.glob("*.md")
+        if p.name not in MIRROR_EXCLUDED_ROOT_MD and not p.name.startswith("."))
     out = []
     for p in paths:
         try:
@@ -250,6 +297,139 @@ def mirror_markdown_files(root: Path = REPO_ROOT) -> List[Tuple[str, str]]:
         except (OSError, UnicodeDecodeError):
             continue
     return out
+
+
+def mirror_json_files(root: Path = REPO_ROOT) -> List[Tuple[str, str]]:
+    out = []
+    for p in sorted((root / "docs").glob("*.json")):
+        try:
+            out.append((str(p.relative_to(root)), p.read_text(encoding="utf-8")))
+        except (OSError, UnicodeDecodeError):
+            continue
+    return out
+
+
+def _is_table_row(line: str) -> bool:
+    return line.lstrip().startswith("|")
+
+
+def markdown_scope(lines: Sequence[str], i: int) -> Tuple[int, int]:
+    """[start, end] line indices of the unit a marker must appear in for the
+    mention on line i: a table row is its own unit; a list item runs from its
+    bullet line to the line before the next bullet, table row or blank line;
+    other prose is its paragraph."""
+    if _is_table_row(lines[i]):
+        return i, i
+    start = i
+    while (start > 0 and not BULLET_RE.match(lines[start])
+           and lines[start - 1].strip() and not _is_table_row(lines[start - 1])):
+        start -= 1
+    end = i
+    while (end + 1 < len(lines) and lines[end + 1].strip()
+           and not BULLET_RE.match(lines[end + 1]) and not _is_table_row(lines[end + 1])):
+        end += 1
+    return start, end
+
+
+def _sentence_at(text: str, pos: int) -> str:
+    """The sentence of `text` containing offset `pos`."""
+    prev = 0
+    for m in SENTENCE_END_RE.finditer(text):
+        if m.start() >= pos:
+            return text[prev:m.end()]
+        prev = m.end()
+    return text[prev:]
+
+
+def scan_markdown_mentions(relpath: str, text: str, entries: Sequence[Dict],
+                           marker: re.Pattern = MENTION_MARKER_RE,
+                           header: re.Pattern = HEADER_MARKER_RE,
+                           sentence_scope: bool = True) -> List[Dict]:
+    """Every mention of a registry name, flagged unless (a) the SENTENCE naming
+    it carries a marker, or (b) the opening line of its scope (a list item's
+    bullet line, a table row, a paragraph's first line) marks the whole entry
+    superseded, retired or struck through. A marker elsewhere in the scope does
+    NOT count: s911 found a Tier-0 build instruction for a refuted axiom whose
+    bullet escaped a scope-wide rule because a later sentence mentioned a
+    DIFFERENT, older retirement. `marker`, `header` and `sentence_scope` are
+    parameters so the self-test can run mutants (sentence_scope=False is the
+    s911 paragraph-wide rule this replaced)."""
+    lines = text.splitlines()
+    pats = _name_patterns(entries)
+    hits: List[Dict] = []
+    for i, line in enumerate(lines):
+        found = [(e, pat) for e, pat in pats if pat.search(line)]
+        if not found:
+            continue
+        a, b = markdown_scope(lines, i)
+        scope_text = "\n".join(lines[a:b + 1])
+        offset = sum(len(l) + 1 for l in lines[a:i])
+        reason = None
+        if header.search(lines[a][:HEADER_WINDOW]):
+            reason = "entry-header-marked"
+        else:
+            sentences = [_sentence_at(scope_text, offset + pat.search(line).start())
+                         if sentence_scope else scope_text
+                         for _, pat in found]
+            if all(marker.search(sn) for sn in sentences):
+                reason = "marker-in-sentence"
+        hits.append({
+            "file": relpath, "line": i + 1, "class": "mention",
+            "names": [e["name"] for e, _ in found],
+            "scope": [a + 1, b + 1],
+            "suppressed": reason is not None,
+            "suppress_reason": reason,
+            "text": line.strip()[:240],
+        })
+    return hits
+
+
+def _json_objects_naming(node, pats) -> Iterable[Tuple[Dict, List[Dict]]]:
+    """(object, names) for every JSON object whose OWN string values (not those
+    of nested objects) name a registry member — the innermost such scope."""
+    if isinstance(node, dict):
+        own = [v for v in node.values() if isinstance(v, str)]
+        own += [s for v in node.values() if isinstance(v, list)
+                for s in v if isinstance(s, str)]
+        found = [e for e, pat in pats if any(pat.search(s) for s in own)]
+        if found:
+            yield node, found
+        for v in node.values():
+            yield from _json_objects_naming(v, pats)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _json_objects_naming(v, pats)
+
+
+def scan_json_mentions(relpath: str, text: str, entries: Sequence[Dict],
+                       marker: re.Pattern = MENTION_MARKER_RE) -> List[Dict]:
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as e:
+        return [{"file": relpath, "line": e.lineno, "class": "mention",
+                 "names": [], "scope": None, "suppressed": False,
+                 "suppress_reason": None,
+                 "text": f"UNPARSEABLE JSON ({e.msg}) — cannot tell, so flagged"}]
+    pats = _name_patterns(entries)
+    lines = text.splitlines()
+    hits: List[Dict] = []
+    for obj, found in _json_objects_naming(data, pats):
+        own_text = " ".join([str(k) for k in obj.keys()] + [
+            v for v in obj.values() if isinstance(v, str)] + [
+            s for v in obj.values() if isinstance(v, list) for s in v if isinstance(s, str)])
+        marked = bool(marker.search(own_text))
+        # Report the first line naming the axiom; JSON has no scope lines of its own.
+        line_no = next((k + 1 for k, l in enumerate(lines)
+                        if any(pat.search(l) for e, pat in pats if e in found)), 1)
+        label = obj.get("kind") or obj.get("name") or ""
+        hits.append({
+            "file": relpath, "line": line_no, "class": "mention",
+            "names": [e["name"] for e in found], "scope": None,
+            "suppressed": marked,
+            "suppress_reason": "marker-in-object" if marked else None,
+            "text": f"object {label!s}: " + own_text[:200],
+        })
+    return hits
 
 
 def stratification_mirrors(strat: Optional[Dict], entries: Sequence[Dict]) -> List[Dict]:
@@ -271,10 +451,13 @@ def contribution_mirrors(contrib: Optional[Dict], entries: Sequence[Dict]) -> Li
         linked = [str(x) for x in (c.get("linked_axioms") or [])]
         members = sorted({n for n in [str(c.get("name") or "")] + linked if n in status})
         if members:
+            retired = str(c.get("status") or "") in CONTRIB_RETIRED_STATUSES
             out.append({"surface": ".mathlib-contributions.json",
                         "entry": c.get("name"), "members": members,
                         "registry_status": {n: status[n] for n in members},
-                        "status": c.get("status"), "pr": c.get("pr")})
+                        "status": c.get("status"), "pr": c.get("pr"),
+                        "suppressed": retired,
+                        "suppress_reason": "entry-closed" if retired else None})
     return out
 
 
@@ -337,18 +520,24 @@ def _print_table(report: Dict) -> None:
         print(f"  {tag}  {h['file']}:{ln}{why}")
     if "mirrors" in report:
         m = report["mirrors"]
-        print("MIRRORS (advisory; JOURNAL/, heartbeats.md, Papers/ excluded):")
+        print("MIRRORS (advisory; JOURNAL/, heartbeats.md, Papers/, root dotfiles excluded):")
         for h in m["markdown"]:
             tag = "FLAG" if not h["suppressed"] else "ok  "
-            print(f"  {tag}  {h['file']}:{h['line']}  {', '.join(h['names'])}")
+            print(f"  {tag}  {h['file']}:{h['line']}  {', '.join(h['names'])}  [named debt phrase]")
+        for h in m["mentions"]:
+            tag = "FLAG" if not h["suppressed"] else "ok  "
+            why = f"  ({h['suppress_reason']})" if h["suppressed"] else "  (no retirement marker in scope)"
+            print(f"  {tag}  {h['file']}:{h['line']}  {', '.join(h['names'])}  [mention]{why}")
         for r in m["stratification"]:
             print(f"  FLAG  {r['surface']}  {r['name']} [{r['registry_status']}] "
                   f"at level {r['level']} '{r['level_name']}'")
         for r in m["contributions"]:
-            print(f"  FLAG  {r['surface']}  entry {r['entry']} links "
+            tag = "FLAG" if not r["suppressed"] else "ok  "
+            print(f"  {tag}  {r['surface']}  entry {r['entry']} links "
                   f"{', '.join(r['members'])} (status {r['status']})")
         for note in m["absent"]:
             print(f"  (absent: {note})")
+        print(f"MIRRORS flagged: {mirrors_flag_count(m)}")
 
 
 def build_report(entries: List[Dict], files: List[Tuple[str, str]],
@@ -365,20 +554,39 @@ def build_report(entries: List[Dict], files: List[Tuple[str, str]],
     if mirrors:
         strat = _load_optional_json(STRAT_PATH)
         contrib = _load_optional_json(CONTRIB_PATH)
-        md_hits = [h for h in scan_files(mirror_markdown_files(), entries)
+        md_files = mirror_markdown_files()
+        md_hits = [h for h in scan_files(md_files, entries)
                    if h["class"] == "named"]
+        mentions: List[Dict] = []
+        for rel, text in md_files:
+            mentions.extend(scan_markdown_mentions(rel, text, entries))
+        for rel, text in mirror_json_files():
+            mentions.extend(scan_json_mentions(rel, text, entries))
         report["mirrors"] = {
             "markdown": md_hits,
+            "mentions": mentions,
             "stratification": stratification_mirrors(strat, entries),
             "contributions": contribution_mirrors(contrib, entries),
             "absent": [p.name for p, d in ((STRAT_PATH, strat), (CONTRIB_PATH, contrib))
                        if d is None],
         }
+        report["mirrors"]["flagged"] = mirrors_flag_count(report["mirrors"])
     return report
 
 
+def mirrors_flag_count(m: Dict) -> int:
+    """Flagged mirror findings: unsuppressed named-in-markdown and mention hits,
+    every stratification hit (a refuted name at 'Mathlib Debt' has no benign
+    reading), and contribution entries that are not closed or rejected."""
+    return (sum(1 for h in m.get("markdown", []) if not h["suppressed"])
+            + sum(1 for h in m.get("mentions", []) if not h["suppressed"])
+            + len(m.get("stratification", []))
+            + sum(1 for r in m.get("contributions", []) if not r.get("suppressed")))
+
+
 def run(registry_path: Path, json_out: bool, out_path: Optional[str],
-        gate: bool, mirrors: bool, files: Optional[List[Tuple[str, str]]] = None) -> int:
+        gate: bool, mirrors: bool, files: Optional[List[Tuple[str, str]]] = None,
+        mirrors_gate: bool = False) -> int:
     try:
         entries = load_registry(registry_path)
     except RegistryError as e:
@@ -390,7 +598,7 @@ def run(registry_path: Path, json_out: bool, out_path: Optional[str],
         print(f"refuted-called-debt: no .lean files under {LEAN_ROOT} — the "
               "instrument has no subject", file=sys.stderr)
         return 2
-    report = build_report(entries, files, mirrors)
+    report = build_report(entries, files, mirrors or mirrors_gate)
     if out_path:
         with open(out_path, "w", encoding="utf-8") as fh:
             json.dump(report, fh, indent=2)
@@ -399,7 +607,10 @@ def run(registry_path: Path, json_out: bool, out_path: Optional[str],
         print(json.dumps(report, indent=2))
     else:
         _print_table(report)
-    return gate_code(report["hits"]) if gate else 0
+    code = gate_code(report["hits"]) if gate else 0
+    if mirrors_gate and report.get("mirrors", {}).get("flagged", 0):
+        code = 1
+    return code
 
 
 # ── self-test: fixture registry + in-memory files, production scan ─────────
@@ -553,6 +764,95 @@ def self_test() -> int:
               and cm[0]["members"] == ["gone_axiom"],
               "an entry linking a registry member is a mirror hit; others are not")
 
+        # ── s911: MENTION class on planning surfaces ────────────────────────────
+        md_fixtures = [
+            # (label, text, expected [(line, suppressed)])
+            ("mention-tier0-regression",
+             "- `live_bad_axiom` (PVMIntegration.lean) — a Tier-0 build target.\n"
+             "  The s253 step was proved FALSE (false axiom retired s402).\n",
+             [(1, False)]),
+            ("mention-same-sentence",
+             "- `live_bad_axiom` was kernel-refuted in s800 and deleted.\n",
+             [(1, True)]),
+            ("mention-semicolon-one-sentence",
+             "- the list named `live_bad_axiom` as a proof to write; the axiom was kernel-refuted.\n",
+             [(1, True)]),
+            ("mention-superseded-entry",
+             "- [2026-08-13 s837 · **SUPERSEDED**] the authorization\n"
+             "  covers the `live_bad_axiom` road.\n",
+             [(2, True)]),
+            ("mention-strikethrough-entry",
+             "- ~~`gone_axiom` — top retirement candidate (upstream PR).~~ **RETIRED.**\n",
+             [(1, True)]),
+            ("mention-table-isolation",
+             "| `live_bad_axiom` | 46 | Layer 1 |\n| `gone_axiom` — deleted s905 | 30 | Layer 2 |\n",
+             [(1, False), (2, True)]),
+            ("mention-header-window",
+             "`live_bad_axiom` is the next target. " + "x" * 300 + " retired elsewhere.\n",
+             [(1, False)]),
+        ]
+        md_got: Dict[str, List[Dict]] = {}
+        for label, text, expected in md_fixtures:
+            got = scan_markdown_mentions(label, text, entries)
+            md_got[label] = got
+            shape = [(h["line"], h["suppressed"]) for h in got]
+            check(label, shape == expected, f"expected {expected}, got {shape}")
+
+        never = re.compile(r"(?!)")
+        flipped_md = all(
+            all(not h["suppressed"] for h in scan_markdown_mentions(
+                label, text, entries, marker=never, header=never))
+            for label, text, _ in md_fixtures)
+        check("mutant-no-markers", flipped_md,
+              "with both marker regexes disabled every mention flags")
+        para = scan_markdown_mentions("p", md_fixtures[0][1], entries, sentence_scope=False)
+        check("mutant-paragraph-scope", bool(para) and para[0]["suppressed"],
+              "the paragraph-wide rule passes the Tier-0 regression, so that fixture is load-bearing")
+
+        json_fixtures = [
+            ("json-pre-s908-mathlib-pr",
+             json.dumps({"blockers": [{"kind": "mathlib_pr", "name": "live_bad_axiom",
+                                       "action": "contribute upstream to Mathlib (top retirement candidate)"}]},
+                        indent=2),
+             [False]),
+            ("json-retired-blocker",
+             json.dumps({"blockers": [{"kind": "retired_blocker", "name": "live_bad_axiom",
+                                       "action": "keep as a dormant record"}]}, indent=2),
+             [True]),
+            ("json-unparseable", "{not json", [False]),
+        ]
+        for label, text, expected in json_fixtures:
+            got = scan_json_mentions(label, text, entries)
+            shape = [h["suppressed"] for h in got]
+            check(label, shape == expected, f"expected {expected}, got {shape}")
+        check("mutant-json-no-marker",
+              not scan_json_mentions("j", json_fixtures[1][1], entries, marker=never)[0]["suppressed"],
+              "with the marker disabled the retired_blocker object flags")
+
+        root = Path(td) / "tree"
+        (root / "docs").mkdir(parents=True)
+        (root / "README.md").write_text("x", encoding="utf-8")
+        (root / ".session-briefing.md").write_text("x", encoding="utf-8")
+        (root / "heartbeats.md").write_text("x", encoding="utf-8")
+        (root / "docs" / "A.md").write_text("x", encoding="utf-8")
+        names = sorted(r for r, _ in mirror_markdown_files(root))
+        check("mirror-dotfile-excluded", names == ["README.md", "docs/A.md"],
+              f"generated dotfiles and heartbeats.md are not mirrors: {names}")
+
+        contrib2 = {"entries": [
+            {"name": "closed_pr", "linked_axioms": ["live_bad_axiom"], "status": "closed"},
+            {"name": "open_pr", "linked_axioms": ["live_bad_axiom"], "status": "drafted"}]}
+        cm2 = contribution_mirrors(contrib2, entries)
+        check("mirror-contribution-closed",
+              [(r["entry"], r["suppressed"]) for r in cm2]
+              == [("closed_pr", True), ("open_pr", False)],
+              "a closed entry is recorded but not flagged; a drafted one flags")
+        check("mirrors-flag-count",
+              mirrors_flag_count({"markdown": [], "stratification": [],
+                                  "mentions": md_got["mention-table-isolation"],
+                                  "contributions": cm2}) == 2,
+              "one unmarked table row + one drafted entry = 2 flags")
+
     # Real-subject guard: the instrument must see its real inputs.
     try:
         real = load_registry(REGISTRY_PATH)
@@ -572,6 +872,8 @@ def main() -> int:
     ap.add_argument("--out", help="also write the JSON report to this path")
     ap.add_argument("--gate", action="store_true",
                     help="exit 1 on any unsuppressed NAMED hit")
+    ap.add_argument("--mirrors-gate", action="store_true",
+                    help="run the mirror pass and exit 1 on any flagged mirror")
     ap.add_argument("--mirrors", action="store_true",
                     help="advisory pass over docs/*.md, root *.md, "
                          ".axiom-stratification.json, .mathlib-contributions.json")
@@ -580,7 +882,8 @@ def main() -> int:
     args = ap.parse_args()
     if args.self_test:
         return self_test()
-    return run(Path(args.registry), args.json, args.out, args.gate, args.mirrors)
+    return run(Path(args.registry), args.json, args.out, args.gate, args.mirrors,
+               mirrors_gate=args.mirrors_gate)
 
 
 if __name__ == "__main__":

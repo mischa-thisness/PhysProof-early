@@ -120,8 +120,10 @@ theorem quantifying over it, so **no proof-level repair can remove it**
 (the s815–s817 hypothesis-type finding, `docs/AUDIT-PROTOCOL.md` § Manual
 audit dimensions).
 
-Measured instance. `SpectralMeasure.Represents` and `PVMRepresents` are
-predicates whose own `#print axioms` lists *both* kernel-refuted PVM axioms
+Measured instance (s901; historical since both axioms were deleted, in s905
+and s906, and `make warrant-empty` now reads 0). `SpectralMeasure.Represents`
+and `PVMRepresents` were predicates whose own `#print axioms` listed *both*
+kernel-refuted PVM axioms
 (`weighted_stepFun_L2_convergence`, `integralBounded_indicatorBdd_tendsto_axiom`).
 Three `_unconditional` companions quantify over them:
 

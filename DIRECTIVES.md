@@ -16,7 +16,7 @@
 > across `memory/feedback_*.md` files; this is the consolidated,
 > user-facing view. The memory files remain as Claude's private rationale.
 
-Last updated: 2026-09-19 s906 (the s826 refuted-axiom-retirement standing authorization marked SUPERSEDED — programme complete, `.refuted-axioms.json` `axioms[]` now empty; its unobservable retirement trigger replaced by the build-gated `assert_axiom_retired`); prior: 2026-08-13 s837 (four autonomy widenings from Mischa: standing authorization reads as the ROAD not the list; horizontalLift ODE pair is the next proof target; correct the published done count now; blanket L2 for infra/tooling); prior: 2026-08-12 s826 (refuted-axiom retirement standing authorization + the horizontalLift-before-Clay ordering, both from Mischa in s826); prior: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
+Last updated: 2026-09-25 s911 (the s837 "authorization covers the ROAD" entry marked SUPERSEDED — the road it extended is complete and the s826 authorization it interprets was superseded at s906; no directive text changed); prior: 2026-09-19 s906 (the s826 refuted-axiom-retirement standing authorization marked SUPERSEDED — programme complete, `.refuted-axioms.json` `axioms[]` now empty; its unobservable retirement trigger replaced by the build-gated `assert_axiom_retired`); prior: 2026-08-13 s837 (four autonomy widenings from Mischa: standing authorization reads as the ROAD not the list; horizontalLift ODE pair is the next proof target; correct the published done count now; blanket L2 for infra/tooling); prior: 2026-08-12 s826 (refuted-axiom retirement standing authorization + the horizontalLift-before-Clay ordering, both from Mischa in s826); prior: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
 
 ## Active
 
@@ -60,7 +60,11 @@ you?" audit that found the queue much less blocked than it looked — 17 open
 proposals, only 2 of them level 3, and the single item Mischa had personally
 prioritised (`prop-2026-08-08-003`) approved and unexecuted for ten sessions.
 
-- [2026-08-13 s837] **The s826 standing authorization covers the ROAD, not the
+- [2026-08-13 s837 · **SUPERSEDED 2026-09-25 s911**, with the s826 authorization
+  it interprets (superseded s906): the road is complete — the axiom was
+  kernel-refuted in s800 and deleted with its construction in s906 — so there
+  is no carrier set left for this entry to authorize. Kept verbatim below as
+  the record.] **The s826 standing authorization covers the ROAD, not the
   list.** It extends to carrier sets discovered *after* it was granted, not
   only the four proposals it named. **Why:** the authorization's own words are
   "execute the whole `weighted_stepFun_L2_convergence` retirement road"; s832

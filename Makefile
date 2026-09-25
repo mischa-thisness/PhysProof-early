@@ -510,6 +510,7 @@ test: test-bound-widening honesty-self-test
 	@python3 scripts/detect-phantom-params.py --self-test
 	@python3 scripts/verify-docs-read.py --self-test
 	@python3 scripts/brute-prove.py --self-test
+	@python3 scripts/detect-refuted-called-debt.py --self-test > /dev/null && echo "refuted-debt-prose self-test: all fixtures pass" || { python3 scripts/detect-refuted-called-debt.py --self-test | grep FAIL; exit 1; }
 	@$(MAKE) docs-gate-selftest --no-print-directory
 	@$(MAKE) rigor-selftest --no-print-directory
 	@bash tests/end-session-proof-delta.sh
@@ -1271,7 +1272,10 @@ warrant-empty: ; @python3 scripts/detect-warrant-empty.py
 warrant-empty-selftest: ; @python3 scripts/detect-warrant-empty.py --self-test
 # refuted-debt-prose (s905, prop-2026-08-12-012): prose that calls a KERNEL-REFUTED
 # axiom "debt". Report-form only, not in INTEGRITY_CHECKS (three-clean-runs rule).
-refuted-debt-prose: ; @python3 scripts/detect-refuted-called-debt.py
+# s911: runs the mirror pass too — docs/*.md, root *.md and docs/*.json planning
+# surfaces, where a refuted axiom was once listed as a Mathlib-PR candidate and
+# as a charter build target without any debt phrase for the .lean rule to see.
+refuted-debt-prose: ; @python3 scripts/detect-refuted-called-debt.py --mirrors
 refuted-debt-prose-selftest: ; @python3 scripts/detect-refuted-called-debt.py --self-test
 # statement-audit (s887, reform R2): scaffold the four s852/s855 obligations
 # for a hard target BEFORE attempts. Usage: make statement-audit TARGET=<name>

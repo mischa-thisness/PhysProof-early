@@ -51,25 +51,17 @@ ourselves in-house. Mathlib lookup remains step 1 of the attempt ladder
   in-house target: port from Lean4Lean repo (Carneiro arXiv:2403.14064)
   into PhysProof's `Foundations/Metatheory/`. Charter-adjacent (not
   YM-specific but blocks the soundness story). ~2 k LOC.
-- `weighted_stepFun_L2_convergence`
-  (`Analysis/UnboundedOperator/PVMIntegration.lean`) — **NOT the ~50 LOC
-  DCT application this entry once claimed** (stale-plan correction, s727;
-  the in-file ST-A7 scoping at the axiom's docstring is authoritative).
-  The s253 factored pointwise step was proved FALSE for general
-  measurable `f` (s342 counterexample: indicator of dyadic rationals;
-  false axiom retired s402), and six sessions (161–252) hit the same
-  plumbing gap. Two honest paths, both multi-session (charter Layer 1):
-  (a) the averaged dyadic form via conditional expectation + Mathlib
-  martingale L² convergence, or (b) resolvent-first reconstruction of
-  the measurable calculus through the axiom-free continuous route
-  (`resolventFun_continuous` is the lever). The continuous-`f` route is
-  already axiom-free (ST-A6, s573, mechanically pinned by
-  `PVMIntegrationAxiomAudit.lean`). Treat as a wall with a named
-  referent, not a Tier-0 quick win.
 - `typeCheck_sound` — discharges from `IsDefEq.*` after those land.
   Composition lemma; ~50 LOC.
 
 Retired (no longer Tier-0 targets — kept as discharge precedents):
+`weighted_stepFun_L2_convergence` is **not a target of any kind**: it was
+kernel-refuted in s800 (`False` is derivable from it; refutation
+declarations in `.refuted-axioms.json` `retired[]`) and deleted with its
+whole construction in s906 (road-001 U6). Its job, the bounded Borel
+calculus, is done axiom-free by `pvmBorelOp` (s902) and at `BorelPVM` grade
+by `offDiagOpB` (`BorelGradeCalculus.lean`). This entry listed it as a
+Tier-0 build target until s911.
 `symMap_descent_injective`, `antiExtLift_injective` (s333) and
 `exterior_gramDet_quadForm_definite` are all theorems now in
 `Axioms/MathLibDebt.lean` (the symmetric / exterior power algebra

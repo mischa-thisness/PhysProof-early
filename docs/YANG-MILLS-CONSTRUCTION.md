@@ -97,11 +97,15 @@ theory" claim is true and remains an asset.
   Currently we have the PVM and the integral; the statement that `T`
   reconstructs from its spectral measure has scaffolding but the full
   closure is part of the YM build queue.
-- `weighted_stepFun_L2_convergence` (`PVMIntegration.lean:1927`) —
-  Lebesgue dominated convergence applied to the spectral approximation
-  sequence. The proof is short once the dominating function is named;
-  the open question is which dominating function the surrounding code
-  invariably hands us.
+- The bounded Borel functional calculus `f ↦ ∫ f dE` for bounded
+  measurable `f`. **Built, axiom-free:** `pvmBorelOp` at the all-sets
+  grade (s902, including multiplicativity) and `offDiagOpB` at `BorelPVM`
+  grade (`BorelGradeCalculus.lean`, s907–s910). *(Correction, s911: until
+  now this bullet named the kernel-refuted axiom
+  `weighted_stepFun_L2_convergence` as the thing to build and called its
+  proof "short"; `False` is derivable from it (s800), it was deleted in
+  s906, and it must not be rebuilt — see `.refuted-axioms.json`
+  `retired[]`.)*
 - A clean theory of one-parameter unitary groups + their generators
   (the unbounded analogue of the matrix exponential).
 - Analytic vectors, Nelson's theorem (essential self-adjointness from a
@@ -746,3 +750,8 @@ follow; this is the contract under which they will be written.
 - **v1.0** (2026-05-03, session 397) — initial charter. 15-layer
   construction stack, ~100 k LOC aggregate sizing, build queue priority
   order, vocabulary update, honesty rules during construction.
+- **v1.0.1** (2026-09-25, session 911) — factual correction, no change to
+  the commitment, layers, or priority order. Layer 1's "What we will build"
+  list named `weighted_stepFun_L2_convergence` as a short proof to write; the
+  axiom was kernel-refuted (s800) and deleted (s906), so the bullet now names
+  the bounded Borel calculus that replaced it and records the correction.
