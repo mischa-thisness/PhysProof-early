@@ -2418,11 +2418,63 @@ function vzExperimentRowHtml(e) {
   return h;
 }
 
+// ── Failing benchmark rows: one classifier for every surface (s911) ──
+// Three surfaces used to carry their own hand-typed account of the failing
+// rows, and all three had drifted: the stat-pill tooltip said "5 honestly
+// flagged (1 open lithium-7 tension + 2 planted mutants ...)", which adds up
+// to 3; the instrument panel captioned every non-mutant row as the lithium
+// problem, so the CO-anharmonicity row and the Holometer row were published
+// as primordial lithium; and the falsifiers strip filed the CO row under
+// open physical tension. The kind now comes from the row. A mutant is a row
+// whose source is MutationTest.lean, the same discriminator the Proof Atlas
+// uses (MUTATION_FILE in scripts/build-proof-atlas.py). The three curated
+// rows carry a hand-written note keyed by row name. Any other failing row
+// falls back to its own theory_bound_name, so a new failing row can never
+// inherit another row's story.
+var EB_MUTATION_FILE = 'PhysProof/Validation/MutationTest.lean';
+var EB_FAIL_KINDS = {
+  mutant: { label: 'deliberate mutant &mdash; error-detector control', plural: 'planted mutants the falsifier correctly rejects', singular: 'planted mutant the falsifier correctly rejects', badge: 'falsifier fired &mdash; by design', strip: 'var(--text3)' },
+  tension: { label: 'open physical tension', plural: 'open physical tensions', singular: 'open physical tension', badge: 'open tension &mdash; kept red', strip: 'var(--amber)' },
+  refuted: { label: 'refuted prediction, kept on the books', plural: 'refuted predictions kept on the books', singular: 'refuted prediction kept on the books', badge: 'refuted prediction &mdash; kept red', strip: 'var(--purple)' },
+  model: { label: 'idealised model misses the measurement', plural: 'idealised-model misses', singular: 'idealised-model miss', badge: 'model misses &mdash; kept red', strip: 'var(--cyan)' },
+  outside: { label: 'measured outside the predicted band', plural: 'rows outside their predicted band', singular: 'row outside its predicted band', badge: 'outside the band &mdash; kept red', strip: 'var(--amber)' }
+};
+var EB_FAIL_ORDER = ['mutant', 'tension', 'refuted', 'model', 'outside'];
+var EB_FAIL_NOTES = {
+  bbn_lithium7_observed: { kind: 'tension', story: 'The primordial lithium problem: standard BBN predicts 3&ndash;4&times; more &#8311;Li than metal-poor halo stars show. A genuine open tension in cosmology &mdash; formalized, shown red, not smoothed over.' },
+  hogan_holographic_noise_prediction: { kind: 'refuted', story: 'Hogan&rsquo;s holographic shear-noise model predicts correlated noise at the Planck information bound. The Fermilab Holometer saw none and excludes the model at 4.6&sigma; (Chou et al., PRL 2016). A speculative prediction refuted by experiment, kept on the books rather than deleted. The 4.6 is cited from the paper, not derived here.' },
+  co_vibrational_spacing_ratio: { kind: 'model', story: 'The ideal harmonic oscillator predicts equally spaced vibrational levels, so successive intervals have ratio exactly 1 &mdash; derived here from the oscillator&rsquo;s own eigenstate ladder, not asserted. Carbon monoxide gives 0.9876: the anharmonicity the ideal model omits by construction. The miss is proved in the kernel.' }
+};
+function ebIsMutantRow(e) {
+  if (!e) return false;
+  if (e.source_path) return e.source_path === EB_MUTATION_FILE;
+  return (e.source_file || '') === 'MutationTest.lean';
+}
+function ebFailKind(e) {
+  if (ebIsMutantRow(e)) return 'mutant';
+  var note = e ? EB_FAIL_NOTES[e.name || ''] : null;
+  return note ? note.kind : 'outside';
+}
+function ebFailStory(e) {
+  if (ebIsMutantRow(e)) return 'A deliberately wrong value planted in <a href="/glossary#mutation-testing" target="_blank" style="color:var(--green)">MutationTest.lean</a>. The machinery <em>must</em> reject it &mdash; if this card ever turned green, the falsifier itself would be broken.';
+  var note = e ? EB_FAIL_NOTES[e.name || ''] : null;
+  if (note) return note.story;
+  return 'The measured value lies outside the band predicted by ' + esc((e && e.theory_bound_name) || 'its theory') + '.';
+}
+// Plain text (no entities): the stat-pill tooltip puts this in a title attribute.
+function ebFailSummary(rows) {
+  var counts = {};
+  (rows || []).forEach(function(e) { var k = ebFailKind(e); counts[k] = (counts[k] || 0) + 1; });
+  return EB_FAIL_ORDER.filter(function(k) { return counts[k]; }).map(function(k) {
+    return counts[k] + ' ' + (counts[k] === 1 ? EB_FAIL_KINDS[k].singular : EB_FAIL_KINDS[k].plural);
+  }).join(', ');
+}
+
 // ── Empirical Validation report (rebuilt from scratch, s724) ──
 // The empirical anchor rendered as an instrument panel: verdict facts, the
-// precision ladder, the three flagged rows told honestly (one genuine open
-// tension + two deliberate mutants), per-domain drill-down with band-dot
-// verdict charts, a century timeline, and the strict 1σ bounds cross-check.
+// precision ladder, the failing rows told apart by kind (ebFailKind above),
+// per-domain drill-down with band-dot verdict charts, a century timeline,
+// and the strict 1σ bounds cross-check.
 function renderValidationModal() {
   var vModal = document.getElementById('validation-modal');
   if (!vModal) {
@@ -2552,13 +2604,12 @@ function renderValidationModal() {
     html += '<div class="vz-sec"><div class="mreport-section-title" style="color:var(--amber)">What failure looks like &mdash; ' + flagged.length + ' flagged rows, each on purpose</div>';
     html += '<div class="vz-flagrow">';
     flagged.forEach(function(e) {
-      var isMutant = ((e.source_file || '').indexOf('MutationTest') >= 0) || ((e.lab || '').toLowerCase().indexOf('mutation') >= 0);
+      var isMutant = ebIsMutantRow(e);
+      var fk = EB_FAIL_KINDS[ebFailKind(e)];
       var badge = isMutant
-        ? '<span class="vz-badge" style="color:var(--green);border-color:var(--green)">&#10003; falsifier fired &mdash; by design</span>'
-        : '<span class="vz-badge" style="color:var(--red);border-color:var(--red)">&#10005; open tension &mdash; kept red</span>';
-      var story = isMutant
-        ? 'A deliberately wrong value planted in <a href="/glossary#mutation-testing" target="_blank" style="color:var(--green)">MutationTest.lean</a>. The machinery <em>must</em> reject it &mdash; if this card ever turned green, the falsifier itself would be broken.'
-        : 'The primordial lithium problem: standard BBN predicts 3&ndash;4&times; more &#8311;Li than metal-poor halo stars show. A genuine open tension in cosmology &mdash; formalized, shown red, not smoothed over.';
+        ? '<span class="vz-badge" style="color:var(--green);border-color:var(--green)">&#10003; ' + fk.badge + '</span>'
+        : '<span class="vz-badge" style="color:var(--red);border-color:var(--red)">&#10005; ' + fk.badge + '</span>';
+      var story = ebFailStory(e);
       var nm = e.display_name || e.name || 'experiment';
       html += '<div class="vz-flag-card">';
       html += '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><b style="font-size:10.5px;color:var(--text)">' + esc(nm) + '</b>' + badge + '</div>';
@@ -2571,7 +2622,12 @@ function renderValidationModal() {
       html += '</div>';
     });
     html += '</div>';
-    html += '<div class="vz-foot">A validation suite in which nothing <em>can</em> fail proves nothing. The two mutants prove the gate rejects wrong numbers; the lithium row proves the project publishes the tension instead of tuning the band. Widening a band to turn a row green is structurally forbidden (<a href="/glossary#falsifiability" target="_blank" style="color:var(--cyan)">falsifiability</a> is the feature).</div>';
+    var nMut = flagged.filter(ebIsMutantRow).length;
+    var nMiss = flagged.length - nMut;
+    html += '<div class="vz-foot">A validation suite in which nothing <em>can</em> fail proves nothing.'
+      + (nMut ? ' The ' + (nMut === 1 ? 'planted mutant proves' : nMut + ' planted mutants prove') + ' the gate rejects wrong numbers.' : '')
+      + (nMiss ? ' The other ' + (nMiss === 1 ? 'row proves' : nMiss + ' rows prove') + ' the project publishes a miss instead of tuning the band.' : '')
+      + ' Widening a band to turn a row green is structurally forbidden (<a href="/glossary#falsifiability" target="_blank" style="color:var(--cyan)">falsifiability</a> is the feature).</div>';
     html += '</div>';
   }
 
@@ -8086,8 +8142,12 @@ function renderStats() {
     var ebDomains = hasExp ? Object.keys(ebStats.domains || {}).length : 0;
     var ebPass = hasExp ? (ebStats.pass_count || 0) : 0;
     var ebFailN = hasExp ? Math.max(0, ebTotal - ebPass) : 0;
+    var ebFailRows = ((intelData && intelData.experiment_benchmark && intelData.experiment_benchmark.experiments) || []).filter(function(e) { return e.pass === false; });
+    // Name the kinds only when the shipped rows account for every failing row;
+    // otherwise say how many without a breakdown rather than guess one.
+    var ebFailWhy = (ebFailRows.length === ebFailN && ebFailN > 0) ? ' (' + ebFailSummary(ebFailRows) + ')' : '';
     var ttl = [];
-    if (hasExp) ttl.push(ebTotal + ' Lean-theorem experiments across ' + ebDomains + ' domains — ' + ebPass + ' pass' + (ebFailN > 0 ? ', ' + ebFailN + ' honestly flagged (1 open lithium-7 tension + 2 planted mutants the falsifier correctly rejects)' : ''));
+    if (hasExp) ttl.push(ebTotal + ' Lean-theorem experiments across ' + ebDomains + ' domains — ' + ebPass + ' pass' + (ebFailN > 0 ? ', ' + ebFailN + ' honestly flagged' + ebFailWhy : ''));
     if (hasBounds) ttl.push(valPassCount + '/' + valTotalCount + ' strict bounds cleared by measurement at 1σ');
     ttl.push('Spans 15 orders of magnitude in precision. Click for the instrument panel.');
     var vPillVal = '';
@@ -17633,23 +17693,24 @@ function renderFalsifiersView() {
       : total + ' experiments (domain breakdown loading\\u2026)')
     + (typeof passCount === 'number' && typeof failCount === 'number'
         ? ' \\u00b7 <strong style="color:var(--green)">' + passCount + ' pass</strong> / <strong style="color:' + (failCount > 0 ? 'var(--amber)' : 'var(--text3)') + '">' + failCount + ' fail</strong>'
-          + (failCount > 0 ? ' <span style="color:var(--text3)">(open tensions, told honestly)</span>' : '')
+          + (failCount > 0 && bench && bench.experiments && bench.experiments.filter(function(e) { return e.pass === false; }).length === failCount
+              ? ' <span style="color:var(--text3)">(' + ebFailSummary(bench.experiments.filter(function(e) { return e.pass === false; })) + ' &mdash; told apart below)</span>'
+              : '')
         : '')
     + '<div style="font-size:10px;color:var(--text3);margin-top:6px">Each <code>Validation/*.lean</code> file follows the <code>TestablePrediction</code> scaffold: measurement + theoretical bound + consistency proof + Popper falsifier + cross-reference.</div>'
     + '</div>';
   // ---- s873 (MORE-audit P5.4): currently-in-tension strip -------------------
-  // The four failing rows are three different kinds of honesty, told apart:
-  // an open physical tension, a refuted prediction kept on the books, and the
-  // deliberate mutants the error detectors exist to catch.
+  // The failing rows are different kinds of honesty, told apart by
+  // ebFailKind (defined once, above renderValidationModal): the deliberate
+  // mutants the error detectors exist to catch, an open physical tension, a
+  // refuted prediction kept on the books, and an idealised model's miss.
   var tensionHtml = '';
   if (bench && bench.experiments) {
     var fails = bench.experiments.filter(function(e) { return e.pass === false; });
     if (fails.length) {
       function tensionKind(e) {
-        var n = (e.name || '');
-        if (/mutant/i.test(n)) return ['deliberate mutant \\u2014 error-detector control', 'var(--text3)'];
-        if (/hogan/i.test(n)) return ['refuted prediction, kept on the books', 'var(--purple)'];
-        return ['open physical tension', 'var(--amber)'];
+        var fk = EB_FAIL_KINDS[ebFailKind(e)];
+        return [fk.label, fk.strip];
       }
       tensionHtml = '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 8px">Currently in tension \\u00b7 ' + fails.length + '</h2>'
         + '<div style="display:flex;flex-direction:column;gap:6px">'
