@@ -631,8 +631,17 @@ PID_AXIOM_DISCHARGE=$!
 PID_EXFALSO=$!
 
 # 5n. Proof-kind classifier (session 247 — honest vs decorative done-count breakdown)
+# s911: the classifier's sorry_transitive and warrant_empty buckets read the
+# kernel census and FAIL OPEN on a stale one, and the briefing + LLM narrative
+# read .trust-factors.json — yet nothing in the lifecycle refreshed either (both
+# were 6 days old at s911, and the narrative reported four proved, guarded
+# theorems as sorry-carrying at trust 0.0 off that file). Census first (cached
+# on .lean mtimes, ~11 s cold), then the classifier, then the scorer that
+# consumes both. Report files only; fail-soft.
 (
+    python3 scripts/axiom-closure-census.py > /dev/null 2>&1 || echo "(axiom-closure census unavailable — sorry_transitive/warrant_empty read a stale census)"
     python3 scripts/classify-proof-kind.py --markdown 2>&1 || echo "(proof-kind classifier unavailable)"
+    python3 scripts/trust-factor.py > /dev/null 2>&1 || echo "(trust-factor unavailable — .trust-factors.json not refreshed)"
 ) > "$TMPDIR_SESSION/proof-kind.md" &
 PID_PROOF_KIND=$!
 

@@ -157,6 +157,13 @@ BASE_BY_KIND = {
     # fallback, so the reason string names the verdict.
     "warrant_empty": 0.0,
     "inhabitation_only": 0.0,
+    # 2026-09-07 bucket (classify-proof-kind.py, read off the kernel census):
+    # `sorryAx` in the transitive closure, so the declaration is unfinished
+    # however clean its own body. Scored 0 like the others, but named: until
+    # s911 it fell through to the unrecognized→0 fallback, and the s911
+    # briefing narrative read that label as the scorer not knowing what the
+    # declarations were.
+    "sorry_transitive": 0.0,
     # axiom_discharged handled dynamically: 100 × level-weight
 }
 

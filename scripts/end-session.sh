@@ -439,8 +439,16 @@ PID_HON_UH=$!
 wait $PID_HON_AXD $PID_HON_EXF $PID_HON_UH 2>/dev/null || true
 cat "$TMPDIR_END/honesty-axd" "$TMPDIR_END/honesty-exf" "$TMPDIR_END/honesty-uh" 2>/dev/null || true
 # Classifier runs LAST — consumes the 3 reports above to produce .proof-kind-summary.json
+# s911: refresh the kernel census first (the classifier's sorry_transitive and
+# warrant_empty buckets fail open on a stale one; cached on .lean mtimes), and
+# the trust scorer after (the next briefing and its narrative read its file).
+python3 scripts/axiom-closure-census.py > /dev/null 2>&1 \
+    || echo "    (axiom-closure census unavailable — classifier reads a stale census)"
 PKIND_OUT=$(python3 scripts/classify-proof-kind.py --summary 2>/dev/null || echo "(proof-kind classifier unavailable)")
 echo "    Proof-kind: $PKIND_OUT"
+python3 scripts/trust-factor.py > /dev/null 2>&1 \
+    && echo "    Trust-factor: refreshed .trust-factors.json" \
+    || echo "    (trust-factor unavailable — .trust-factors.json not refreshed)"
 
 # ── Honesty machinery self-test (session 319) ──
 # The five detectors above + classify-proof-kind are unverified — if any
