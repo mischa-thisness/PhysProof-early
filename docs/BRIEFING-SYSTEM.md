@@ -262,7 +262,7 @@ Read this before anything else.
 36. **Calibration delta (sorry-db changes since last briefing)** *(s310)* — diff of difficulty/status across `.sorry-db` and `.sorry-db.prev-briefing`
 37. **Axiom-experiment dependency matrix** — coverage headline
 38. **Experiment benchmark (empirical grounding)** — count + per-domain breakdown of `Validation/*.lean` benchmarks
-39. **Cross-session digest (last 80 sessions)** — patterns, discoveries, pivots, stucks, difficulty-revisions, struggles, explanations
+39. **Cross-session digest (last 80 sessions)** — last 80 sessions, top 20 (`cross-session-digest.py --last-sessions 80 --top 20`): patterns, discoveries, pivots, stucks, difficulty-revisions, struggles, explanations
 40. **Difficulty calibration errors (last 160 events)** — over-rated / under-rated split from activity.log
 41. **Target knowledge (accumulated, per target)** — from per-target knowledge bundles
 42. **Batch targets (easy/trivial grouped by file)** — for parallel-prove orchestration
