@@ -167,6 +167,7 @@ import PhysProof.Analysis.SpectralTheory.PVMBridge
 import PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction
 import PhysProof.Analysis.SpectralTheory.BoundedTransformLift
 import PhysProof.Analysis.SpectralTheory.SpectralUniqueness
+import PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
 import PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration
 import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
 
@@ -838,6 +839,46 @@ assert_pure_kernel PhysProof.QuantumDarwinism.singleRail_leak_breaks
 assert_pure_kernel PhysProof.QuantumDarwinism.dualRail_geometry_not_binding
 assert_pure_kernel PhysProof.QuantumDarwinism.singleRail_uniform_geometry_not_binding
 assert_pure_kernel PhysProof.QuantumDarwinism.singleRail_hBek_all_iff_regime
+
+-- ============================================================
+-- The unbounded Borel spectral calculus is pure kernel, born identified (s913)
+-- ============================================================
+-- BorelGradeUnbounded.lean lands `∫ f dE` for unbounded measurable f at BorelPVM
+-- grade, and in the same module proves it equal to the three other spellings of
+-- `∫ λ dE` in the tree (the all-sets truncation calculus pvmUnbOperator, the clamp
+-- calculus clampedIntegralUnbounded, the diagonal model diagOpMax). The bounded
+-- pair integralBoundedB / offDiagOpB is identified in BorelGradeCalculus.lean.
+-- Pinned here as well as in the leaves for the reason given above the s912 block:
+-- only the root sees the whole library.
+assert_no_sorry PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB
+assert_no_sorry PhysProof.BorelPVM.unbOperatorB
+assert_no_sorry PhysProof.BorelPVM.inner_unbOpB
+assert_no_sorry PhysProof.BorelPVM.spectral_theoremB_operator
+assert_no_sorry PhysProof.BorelPVM.unbOperatorB_isSelfAdjoint
+assert_no_sorry PhysProof.BorelPVM.spectral_correspondenceB
+assert_no_sorry PhysProof.ProjectionValuedMeasure.pvmUnbOperator_eq_unbOperatorB
+assert_no_sorry PhysProof.ProjectionValuedMeasure.pvmUnbOperator_isSelfAdjoint
+assert_no_sorry PhysProof.ProjectionValuedMeasure.clampedIntegralUnbounded_eq_pvmUnbOperator
+assert_no_sorry PhysProof.pvmRepresentsC_iff_pvmRepresentsBorel
+assert_no_sorry PhysProof.SpectralMeasure.toBorelPVM_eq_lift
+assert_no_sorry PhysProof.SpectralMeasure.ofBorelCalculus
+assert_no_sorry PhysProof.pvmUnbFunctionalCalculus_eq_lift
+assert_no_sorry PhysProof.diagOpMax_eq_unbOperatorB
+
+assert_pure_kernel PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB
+assert_pure_kernel PhysProof.BorelPVM.unbOperatorB
+assert_pure_kernel PhysProof.BorelPVM.inner_unbOpB
+assert_pure_kernel PhysProof.BorelPVM.spectral_theoremB_operator
+assert_pure_kernel PhysProof.BorelPVM.unbOperatorB_isSelfAdjoint
+assert_pure_kernel PhysProof.BorelPVM.spectral_correspondenceB
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.pvmUnbOperator_eq_unbOperatorB
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.pvmUnbOperator_isSelfAdjoint
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.clampedIntegralUnbounded_eq_pvmUnbOperator
+assert_pure_kernel PhysProof.pvmRepresentsC_iff_pvmRepresentsBorel
+assert_pure_kernel PhysProof.SpectralMeasure.toBorelPVM_eq_lift
+assert_pure_kernel PhysProof.SpectralMeasure.ofBorelCalculus
+assert_pure_kernel PhysProof.pvmUnbFunctionalCalculus_eq_lift
+assert_pure_kernel PhysProof.diagOpMax_eq_unbOperatorB
 
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):

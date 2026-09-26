@@ -2111,9 +2111,60 @@ example (E : BorelPVM H) {S : Set ℝ} (hS : MeasurableSet S) :
 #check @norm_offDiagOpB_apply_sq
 #check @offDiagOpB_indicator_mul
 
+/-! # The two bounded Borel-grade calculi are one operator (s913)
+
+This file's `offDiagOpB` (Riesz, measurable bounded symbols) and
+`BoundedBorelIntegration.lean`'s `integralBoundedB` (strong limit of `stepApprox`
+sampling sums, uniformly continuous bounded symbols) were two spellings of the bounded
+`∫ f dE` at the same grade, never identified. `integralBoundedB` is the one
+`SpectralUniqueness` and `WickRotation` consume. On their common class they agree: the
+diagonal reads of `integralBoundedB` are the Borel diagonal integrals, and polarisation
+plus the uniqueness theorem `eq_offDiagOpB_of_inner` does the rest. So the
+multiplicativity, adjoint law, sharp bound and isometry proved above transfer to the
+operator those consumers use. The route uses the live `stepApprox` only through
+`inner_integralBoundedB_eq_lim`, never the retired `weighted_stepFun_L2_convergence` or
+`integralBounded_indicatorBdd_tendsto` routes. -/
+
+/-- Polarisation: a bounded operator whose diagonal reads are the Borel diagonal
+integrals of `f` has the Borel off-diagonal integrals of `f` as its matrix elements. -/
+theorem inner_eq_offDiagIntegralB_of_diag (E : BorelPVM H) (f : ℝ → ℂ) (A : H →L[ℂ] H)
+    (hdiag : ∀ v, @inner ℂ H _ v (A v) = ∫ t, f t ∂(scalarPVMMeasureB E v)) (x y : H) :
+    @inner ℂ H _ x (A y) = offDiagIntegralB E f x y := by
+  simp only [offDiagIntegralB, ← hdiag, map_add, map_sub, map_smul, inner_add_left,
+    inner_add_right, inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right,
+    Complex.conj_I]
+  ring_nf
+  rw [Complex.I_sq]
+  ring
+
+/-- The diagonal read of the `stepApprox` calculus is the Borel diagonal integral. -/
+theorem inner_integralBoundedB_self (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ)
+    (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f) (x : H) :
+    @inner ℂ H _ x (integralBoundedB E f C hC hf huc x)
+      = ∫ t, f t ∂(scalarPVMMeasureB E x) :=
+  tendsto_nhds_unique (inner_integralBoundedB_eq_lim E f C hC hf huc x x)
+    (tendsto_pvmSumB_self_integral E f C hC hf huc x)
+
+/-- **The two Borel-grade bounded calculi are one operator** on their common class
+(uniformly continuous bounded symbols). -/
+theorem integralBoundedB_eq_offDiagOpB (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ)
+    (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f) :
+    integralBoundedB E f C hC hf huc = offDiagOpB E f huc.continuous.measurable hf :=
+  eq_offDiagOpB_of_inner E f _ hf _
+    (inner_eq_offDiagIntegralB_of_diag E f _ (inner_integralBoundedB_self E f C hC hf huc))
+
+#check @integralBoundedB_eq_offDiagOpB
+
 end BorelPVM
 
 end PhysProof
+
+assert_no_sorry PhysProof.BorelPVM.inner_eq_offDiagIntegralB_of_diag
+assert_no_sorry PhysProof.BorelPVM.inner_integralBoundedB_self
+assert_no_sorry PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB
+assert_pure_kernel PhysProof.BorelPVM.inner_eq_offDiagIntegralB_of_diag
+assert_pure_kernel PhysProof.BorelPVM.inner_integralBoundedB_self
+assert_pure_kernel PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB
 
 -- ============================================================
 -- Honesty gates. The operator, its characterisation, the uniqueness that makes
