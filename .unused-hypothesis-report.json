@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-26T00:19:34.484503+00:00",
+  "generated": "2026-09-26T01:22:19.361962+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -46,7 +46,7 @@
     {
       "name": "bekenstein_bounds_finiteSpectrum",
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
-      "line": 324,
+      "line": 333,
       "unused": [
         "hR",
         "hE"
@@ -59,7 +59,7 @@
     {
       "name": "bekenstein_constrains_spectrum",
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
-      "line": 278,
+      "line": 287,
       "unused": [
         "hR",
         "hE"
@@ -425,7 +425,7 @@
     {
       "name": "bekensteinBound_pos",
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
-      "line": 207,
+      "line": 216,
       "unused": [
         "hR",
         "hE"
@@ -434,6 +434,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold bekensteinBound   have hpi : (0 : \u211d) < Real.pi := Real.pi_pos   positivity"
+    },
+    {
+      "name": "casBroadcastH_minSufficientFraction",
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 322,
+      "unused": [
+        "h\u03b40",
+        "h\u03b41"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hN0 : 0 < N := hN   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN0   have hI_empty : fragmentMutualInfo (casBroadcastSetupH N p) \u2205 = 0 := by "
     },
     {
       "name": "cauchySeq_stepApprox_fixed",
@@ -707,6 +720,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold ryuTakayanagiEntropy   rw [\u2190 add_div]   apply div_le_div_of_nonneg_right hmin   linarith [setup.G_pos]"
+    },
+    {
+      "name": "singleRail_uniform_geometry_not_binding",
+      "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
+      "line": 873,
+      "unused": [
+        "h\u03b40",
+        "hR"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [singleRailEnergy_eq, H_uniformTwo, uniformTwo_prob]   have hsum := sum_floor R _ (fun k => (c k).\u03c9_ge)   have hNpos : (0 : \u211d) < N := by exact_mod_cast "
     },
     {
       "name": "sub_sq_le_sq_sub_sq",
@@ -1037,6 +1063,18 @@
       "proof_preview": "by   classical   have hnotmem : j \u2209 (Finset.univ.filter (fun k => e\u2082 k < t) : Finset (Fin b)) := by     simp [hj]   have hsub : insert j (Finset.univ.filter (fu"
     },
     {
+      "name": "casBroadcastH_ne",
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+      "line": 309,
+      "unused": [
+        "h\u03b40"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   refine \u27e8{(\u27e80, hN\u27e9 : Fin N)}, ?_\u27e9   rw [casBroadcastH_plateau N p _ (Finset.singleton_ne_empty _)]   have := H_nonneg p   change H p \u2265 (1 - \u03b4) * H p   nlina"
+    },
+    {
       "name": "casBroadcast_minSufficientFraction",
       "file": "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
       "line": 322,
@@ -1229,6 +1267,30 @@
       "proof_preview": "by   intro z hz   have hz_conj : z * starRingEnd \u2102 z = 1 := by     have h := RCLike.mul_conj (K := \u2102) z     simp only [hz, one_pow, RCLike.ofReal_one] at h; exa"
     },
     {
+      "name": "dualRail_geometry_not_binding",
+      "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
+      "line": 857,
+      "unused": [
+        "h\u03b40"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h1 := hBek_dualRail R hR c \u03c1   have hNpos : (0 : \u211d) < N := by exact_mod_cast hN   have hl0 : 0 < Real.log 2 := Real.log_pos (by norm_num)   have hHle "
+    },
+    {
+      "name": "dualRail_leak_breaks",
+      "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
+      "line": 796,
+      "unused": [
+        "hR"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hH : 0 < H uniformTwo := by rw [H_uniformTwo]; exact Real.log_pos (by norm_num)   rw [casBroadcastH_redundancy N hN _ hH 0 le_rfl (by norm_num)]   sim"
+    },
+    {
       "name": "dynkinType_dimCollision_sound",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
       "line": 738,
@@ -1419,6 +1481,66 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold gravitonDispersion   have hden : 0 < 2 * E ^ 2 := by positivity   have hnum : 0 < m_g ^ 2 :=     lt_of_le_of_ne (sq_nonneg m_g) (Ne.symm (pow_ne_zer"
+    },
+    {
+      "name": "hBek_dualRail",
+      "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
+      "line": 325,
+      "unused": [
+        "hR"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hsum := sum_floor R _ (fun k => (c k).energy_ge (\u03c1 k))   have hkey : 2 * Real.pi * R * ((N : \u211d) * (Real.pi / (2 * R))) = Real.pi ^ 2 * N := by     fie"
+    },
+    {
+      "name": "hBek_dualRail_casimir",
+      "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
+      "line": 343,
+      "unused": [
+        "hR"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hk : \u2200 k, (23 / 24 : \u211d) * (Real.pi / (2 * R)) \u2264       energyExp (\u03c1 k) (c k).ham - Real.pi / (24 * (c k).\u2113) := by     intro k     have h1 := (c k).ener"
+    },
+    {
+      "name": "hBek_singleRail",
+      "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
+      "line": 384,
+      "unused": [
+        "hR"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [singleRailEnergy_eq]   have hsum := sum_floor R _ (fun k => (c k).\u03c9_ge)   have hq : 0 \u2264 p.prob 1 := p.nonneg 1   have hkey : 2 * Real.pi * R * (p.prob "
+    },
+    {
+      "name": "hBek_singleRail_gibbs",
+      "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
+      "line": 583,
+      "unused": [
+        "hR"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [singleRailEnergy_eq]   have hk : \u2200 k, H p \u2264 p.prob 1 * (2 * Real.pi * R * (c k).\u03c9) +       Real.log (1 + Real.exp (-(Real.pi ^ 2))) := by     intro k  "
+    },
+    {
+      "name": "hBek_singleRail_uniform_casimir",
+      "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
+      "line": 408,
+      "unused": [
+        "hR"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [singleRailEnergy_eq, H_uniformTwo, uniformTwo_prob, Finset.mul_sum,     \u2190 Finset.sum_sub_distrib]   have hk : \u2200 k, (11 / 24 : \u211d) * (Real.pi / (2 * R)) "
     },
     {
       "name": "halvingSteps_invSq",
@@ -2093,6 +2215,18 @@
       "proof_preview": "by   refine \u27e8Real.pi / (2 * \u03b5), ?_\u27e9   have h : \u03b5 * (Real.pi / (2 * \u03b5)) = Real.pi / 2 := by     field_simp   rw [sinShift, sinShift, h, zero_mul, Real.sin_zero, "
     },
     {
+      "name": "singleRail_leak_breaks",
+      "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
+      "line": 826,
+      "unused": [
+        "hR"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hH : 0 < H uniformTwo := by rw [H_uniformTwo]; exact Real.log_pos (by norm_num)   rw [casBroadcastH_redundancy N hN _ hH 0 le_rfl (by norm_num), singl"
+    },
+    {
       "name": "spectrum_avoids_gap",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
       "line": 200,
@@ -2346,10 +2480,10 @@
     }
   ],
   "stats": {
-    "total_findings": 189,
+    "total_findings": 200,
     "findings_with_3plus": 15,
     "high_confidence": 14,
-    "low_confidence": 175,
+    "low_confidence": 186,
     "high_confidence_3plus": 3
   }
 }

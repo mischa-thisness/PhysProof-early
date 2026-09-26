@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-26T00:19:29.686829+00:00",
+  "generated": "2026-09-26T01:22:16.397067+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -200,6 +200,7 @@
     "PhysProof.Foundations.QuantumDarwinism.CausalRecords",
     "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast",
     "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+    "PhysProof.Foundations.QuantumDarwinism.DiagonalEnergy",
     "PhysProof.Foundations.QuantumDarwinism.DiagonalEntropy",
     "PhysProof.Foundations.QuantumDarwinism.Einselection",
     "PhysProof.Foundations.QuantumDarwinism.EmergenceChain",
@@ -209,6 +210,7 @@
     "PhysProof.Foundations.QuantumDarwinism.ObjectivitySharpness",
     "PhysProof.Foundations.QuantumDarwinism.QuantumInfoBridge",
     "PhysProof.Foundations.QuantumDarwinism.Redundancy",
+    "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast",
     "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast",
     "PhysProof.Foundations.ReversibleComputation",
@@ -322,6 +324,7 @@
     "PhysProof.Physics.Quantum.BellTheorem",
     "PhysProof.Physics.Quantum.BuzekHillery",
     "PhysProof.Physics.Quantum.CloningOptimality",
+    "PhysProof.Physics.Quantum.DirichletBox",
     "PhysProof.Physics.Quantum.HarmonicOscillator",
     "PhysProof.Physics.Quantum.HilbertSpaceQM",
     "PhysProof.Physics.Quantum.JacobsonDerivation",
@@ -2209,6 +2212,14 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Foundations.QuantumDarwinism.DiagonalEnergy",
+      "to": "PhysProof.Foundations.QuantumDarwinism.DiagonalEntropy"
+    },
+    {
+      "from": "PhysProof.Foundations.QuantumDarwinism.DiagonalEnergy",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Foundations.QuantumDarwinism.DiagonalEntropy",
       "to": "PhysProof.Foundations.QuantumDarwinism.DensityOperator"
     },
@@ -2311,6 +2322,30 @@
     {
       "from": "PhysProof.Foundations.QuantumDarwinism.Redundancy",
       "to": "PhysProof.Foundations.QuantumDarwinism.Einselection"
+    },
+    {
+      "from": "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
+      "to": "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound"
+    },
+    {
+      "from": "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
+      "to": "PhysProof.Foundations.QuantumDarwinism.DiagonalEntropy"
+    },
+    {
+      "from": "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
+      "to": "PhysProof.Foundations.QuantumDarwinism.DiagonalEnergy"
+    },
+    {
+      "from": "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
+      "to": "PhysProof.Foundations.InformationTheory.CrossEntropyKL"
+    },
+    {
+      "from": "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
+      "to": "PhysProof.Physics.Quantum.DirichletBox"
+    },
+    {
+      "from": "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast",
@@ -3299,6 +3334,10 @@
     {
       "from": "PhysProof.Physics.Quantum.CloningOptimality",
       "to": "PhysProof.Physics.Quantum.BuzekHillery"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.DirichletBox",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Physics.Quantum.HarmonicOscillator",
@@ -4682,14 +4721,14 @@
     }
   ],
   "stats": {
-    "node_count": 444,
-    "edge_count": 1058,
-    "external_count": 314,
-    "total_bytes": 16326904,
-    "avg_bytes_per_module": 36772.3,
+    "node_count": 447,
+    "edge_count": 1067,
+    "external_count": 315,
+    "total_bytes": 16417432,
+    "avg_bytes_per_module": 36728.0,
     "root_count": 144,
     "leaf_count": 40,
-    "max_fan_in": 170,
+    "max_fan_in": 173,
     "max_fan_out": 18,
     "subareas": {
       "Algebra": 6,
@@ -4699,12 +4738,12 @@
       "CategoryTheory": 1,
       "Combinatorics": 1,
       "Computable": 1,
-      "Foundations": 132,
+      "Foundations": 134,
       "Geometry": 31,
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 78,
+      "Physics": 79,
       "Targets": 16,
       "Util": 5,
       "Validation": 85,
@@ -4713,7 +4752,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        276
+        279
       ],
       [
         "Mathlib",
@@ -4760,6 +4799,10 @@
         7
       ],
       [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        7
+      ],
+      [
         "Mathlib.Analysis.Real.Pi.Bounds",
         7
       ],
@@ -4788,10 +4831,6 @@
         6
       ],
       [
-        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
-        6
-      ],
-      [
         "Mathlib.MeasureTheory.Measure.MeasureSpace",
         5
       ],
@@ -4805,6 +4844,10 @@
       ],
       [
         "Mathlib.Tactic.Linarith",
+        5
+      ],
+      [
+        "Mathlib.Analysis.Calculus.MeanValue",
         5
       ],
       [
@@ -4866,16 +4909,12 @@
       [
         "Mathlib.Data.Fintype.Basic",
         4
-      ],
-      [
-        "Mathlib.Data.Fintype.BigOperators",
-        4
       ]
     ],
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        170
+        173
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -4946,11 +4985,11 @@
         7
       ],
       [
-        "PhysProof.Foundations.Pregeometry.CausalSet",
+        "PhysProof.Foundations.InformationTheory.CrossEntropyKL",
         7
       ],
       [
-        "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+        "PhysProof.Foundations.Pregeometry.CausalSet",
         7
       ]
     ],
@@ -5089,10 +5128,10 @@
     "PhysProof.Foundations.ProofEconomy.LiveRoad",
     "PhysProof.Foundations.QuantumDarwinism.BroadcastCircuit",
     "PhysProof.Foundations.QuantumDarwinism.CausalRecords",
-    "PhysProof.Foundations.QuantumDarwinism.DiagonalEntropy",
     "PhysProof.Foundations.QuantumDarwinism.EmergenceChain",
     "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism",
     "PhysProof.Foundations.QuantumDarwinism.QuantumInfoBridge",
+    "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
     "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast",
     "PhysProof.Foundations.TrianglePattern",
     "PhysProof.Geometry.FiberBundle.AssociatedBundle",

@@ -284,7 +284,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-25T18:21:28-06:00 -->
+<!-- Last updated: 2026-09-25T19:24:05-06:00 -->
 
 ## Current Project State
 
@@ -317,15 +317,14 @@ Build completed successfully.
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       911 sessions
+       912 sessions
 
 ### Next Priority
-1. **Land the region-capacity witness** (`META/s911-region-capacity/PLAN.md`
-   once the synthesis is written): the cavity route, with its failure theorems
-   as controls, in a new `Validation/` or `QuantumDarwinism/` module. Keep the
-   confinement inequality a named premise unless a Dirichlet-spectrum theorem
-   can supply it; say which in the docstring.
-2. **The unbounded calculus at Borel grade** — truncations `f·1_{[−n,n]}` of an
-   unbounded symbol, Cauchy on the domain `{x | ∫ ‖f‖² dμ_x < ∞}` by
-   `norm_offDiagOpB_apply_sq`. Scope it against `SpectralTheorem.lean`'s
+1. **Land the Borel-grade unbounded calculus, Units 0–3 of `META/s912-unbounded-scope/PLAN.md`.**
+   New leaf `BorelGradeUnbounded.lean`, importing BorelGradeCalculus + SpectralUniqueness.
+   Place it below StonesTheorem, and move the Fatou half of the clamp domain down from
+   StonesTheorem. Units 1–3 go in one commit so `unbOperatorB` is born identified with
+   `pvmUnbOperator` and the clamp calculus. Re-run the probes after a full build first;
+   use `lake build` in a worktree for the two-file change.
+2. **Probe the Borel-grade support lemma** (resolvent point ⇒ E(band) = 0) before claiming
 - …(truncated — see latest journal)

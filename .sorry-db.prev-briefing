@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-25T17:36:25.558321",
+  "generated": "2026-09-25T18:30:30.864762",
   "stats": {
     "total": 8,
     "open": 7,
@@ -40341,6 +40341,22 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Analysis/Hermitian/CauchyInterlacing.lean",
+      "id": "cauchy_interlacing",
+      "label": "Cauchy interlacing by eigenvalue counts",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [
+        "sturm_count"
+      ],
+      "blockedBy": [],
+      "desc": "For a Hermitian matrix, deleting its last row and column changes the number of eigenvalues below any real threshold by at most one.",
+      "relevance": "The count-form theorem supplies weak interlacing to the guarded Jacobi minor-count proof. It does not remove the nonvanishing-minor or tridiagonality conditions from other spectral algorithms.",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
       "id": "courant_fischer_min_max",
       "label": "Courant-Fischer min-max",
@@ -41364,6 +41380,22 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "id": "borel_grade_calculus",
+      "label": "Bounded Borel spectral calculus",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "borel_pvm"
+      ],
+      "desc": "Constructs the bounded operator for a measurable symbol on a Borel PVM, with the sharp norm bound, adjoint law, complex symbol linearity and multiplicativity, so the bounded Borel calculus is a unital *-homomorphism at this grade.",
+      "relevance": "The operator norm is at most any uniform symbol bound. Addition, scaling, subtraction and products of symbols (offDiagOpB_mul, s911) are all respected by the existing operator construction with independent valid bounds, at the grade where spectral_theoremB is proved. Only weak bounded convergence is proved, not strong.",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
       "body": "# Borel-grade projection-valued measures\n\n`BorelPVM H` restricts the `proj` field to measurable sets \u2014 the honest home\nof the spectral theorem. Stage 0 of the spectral general-case program.",
       "id": "borel_pvm",
@@ -41428,6 +41460,23 @@
           "type": "source"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+      "id": "calculus_identification",
+      "label": "Identification of two spectral calculi",
+      "phase": 1,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "pvm_integration",
+        "off_diag_operator"
+      ],
+      "desc": "Two bounded measurable operator constructions for the same all-sets PVM agree through their common inner-product characterisation.",
+      "relevance": "Transfers multiplication, the continuous-symbol bridge and the adjoint law between the existing constructions. The theorem retains the supplied ProjectionValuedMeasure and symbol hypotheses.",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -42300,7 +42349,7 @@
       "blockedBy": [
         "spectral_measure"
       ],
-      "desc": "The Reed-Simon construction of the bounded spectral integral operator (the bounded Borel calculus minus multiplicativity, which is a later unit) from the polarised off-diagonal spectral integral, total on bounded measurable symbols with no sampling rule and no convergence hypothesis. For every bounded measurable f the form B_f(x,y) = \u222b f d\u03bc_{x,y} is proved sesquilinear with Reed-Simon's constant, \u2016B_f(x,y)\u2016 \u2264 C \u2016x\u2016 \u2016y\u2016 for any pointwise bound C (simple-function fibre sums + Cauchy-Schwarz over the fibres + dominated convergence), packaged as a continuous sesquilinear map offDiagForm, and represented by Riesz as the bounded operator offDiagOp with \u27eax, offDiagOp f y\u27eb = \u222b f d\u03bc_{x,y}, unique with that property (eq_offDiagOp_of_inner), \u2016offDiagOp f\u2016 \u2264 C, offDiagOp 1_S = E(S), adjoint = offDiagOp (conj f). Stated at the all-sets ProjectionValuedMeasure grade, the grade integralBounded lives at; the BorelPVM companion is a later unit. Zero sorry, pure kernel.",
+      "desc": "The Reed-Simon construction of the bounded spectral integral operator (the bounded Borel calculus; its multiplicativity landed later, as offDiagOp_mul in CalculusIdentification.lean, s906, and at BorelPVM grade as offDiagOpB_mul, s911) from the polarised off-diagonal spectral integral, total on bounded measurable symbols with no sampling rule and no convergence hypothesis. For every bounded measurable f the form B_f(x,y) = \u222b f d\u03bc_{x,y} is proved sesquilinear with Reed-Simon's constant, \u2016B_f(x,y)\u2016 \u2264 C \u2016x\u2016 \u2016y\u2016 for any pointwise bound C (simple-function fibre sums + Cauchy-Schwarz over the fibres + dominated convergence), packaged as a continuous sesquilinear map offDiagForm, and represented by Riesz as the bounded operator offDiagOp with \u27eax, offDiagOp f y\u27eb = \u222b f d\u03bc_{x,y}, unique with that property (eq_offDiagOp_of_inner), \u2016offDiagOp f\u2016 \u2264 C, offDiagOp 1_S = E(S), adjoint = offDiagOp (conj f). Stated at the all-sets ProjectionValuedMeasure grade, the grade integralBounded lives at; the BorelPVM companion is a later unit. Zero sorry, pure kernel.",
       "relevance": "This is a candidate honest replacement, on the road-001 U3a charter road, for the sampling-rule framing of the bounded functional calculus; whether the road retires that framing is a road-record decision, not this module's claim. PVMIntegration's integralBounded binds its body to a step-function convergence axiom whose left-endpoint sampling rule was refuted in s900-s901 (WeightedStepFunRefutation). The Reed-Simon construction needs no sampling rule at all: bounded measurable symbols are uniform limits of simple functions under a fixed ceiling, and everything the operator needs is bookkeeping on the simple functions plus dominated convergence. This module does NOT yet migrate integralBounded's consumers; the bridge theorems and API restatements are the next units.",
       "diffRationale": "The general-f lift of sesquilinearity was the named next brick of the offDiagIntegral docstring. The route that lands the SHARP constant (Reed-Simon's \u2016f\u2016\u221e rather than 2\u2016f\u2016\u221e from the scaling argument on the quadratic bound) goes through an explicit fibre-sum formula for simple functions, a finite Cauchy-Schwarz over the spectral fibres with the total-mass identity \u03a3 \u2016E(A_c)x\u2016\u00b2 = \u03bc_x(\u22c3 A_c) \u2264 \u2016x\u2016\u00b2, and Mathlib's StronglyMeasurable.approxBounded with dominated convergence; the instance diamond on the real scalar action of \u2102 (s665) had to be routed around at the measure level.",
       "ref": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean, docs/YANG-MILLS-CONSTRUCTION.md",
@@ -44910,6 +44959,23 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
+      "id": "sturm_count",
+      "label": "Jacobi eigenvalue count with a minor guard",
+      "phase": 7,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "finite_dim_spectral",
+        "cauchy_interlacing"
+      ],
+      "desc": "Sign changes in leading principal minors count eigenvalues for a rational Hermitian matrix when the shifted leading minors are nonzero.",
+      "relevance": "Proves the guarded count theorem and exhibits why dropping the minor hypotheses fails. It does not provide an unrestricted Sturm count for general Hermitian matrices or remove the bisection theorems' tridiagonality condition.",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -48557,7 +48623,7 @@
       ],
       "blockedBy": [
         "qd_objectivity_bound",
-        "causal_sets"
+        "causal_set"
       ],
       "desc": "Records respect causal structure \u2014 the discrete twin of the objectivity bound. A record of an event can exist only in its causal future, so any set of record-holding sites is bounded by the future's cardinality, and two spacelike (incomparable) record-holders of the same event force a strict common cause in their joint past.",
       "relevance": "Completes the relativity thread of the s841 arc over the Pregeometry causal-set stack. Where ObjectivityBound.lean caps observer count by the continuum Bekenstein budget 2\u03c0RE, this module caps it by the order-theoretic budget |causalFuture e| \u2014 the same objectivity-is-bounded shape in discrete currency. The strict-common-cause theorem is the no-conspiracy statement: causally disconnected witnesses agree only because a genuine common cause precedes both.",
@@ -50076,7 +50142,7 @@
       "difficulty": "hard",
       "blocks": [],
       "blockedBy": [
-        "unitary_bundle_lift_statement_audit",
+        "unitarybundlelift_statement_audit_unitarybundlelift",
         "planar_connection_c1"
       ],
       "desc": "road-002 U6a \u2014 the identification theorem, proved. For a constant planar connection the rectangle holonomy satisfies \u2016rectHolonomy a b \u03b5 \u03b5 \u2212 (1 \u2212 \u03b5\u00b2\u2022(a*b \u2212 b*a))\u2016 \u2264 K\u00b7\u03b5\u00b3 on \u03b5 \u2208 [0,1] with K an EXPLICIT function of \u20161\u2016 and the component bound, so ThirdOrderDemand \u2014 the def : Prop the s888 statement audit deliberately left unproved \u2014 is now a theorem. Because constIdentification_F_unique makes the coefficient unique, this also DECIDES the open half of sign_dichotomy: the ordering a*b \u2212 b*a is the true one and its negation is refuted. The route is the exact commutator identity H \u2212 1 = (e^X e^Y \u2212 e^Y e^X)\u00b7e^(\u2212X)\u00b7e^(\u2212Y), which needs only the FIRST-order exponential remainder \u2014 no BCH, no second-order Taylor bound \u2014 and that remainder is itself derived in-house from the road's own transport tower (norm_transport_sub_first_order_le at window 1) rather than from Mathlib, which has no such bound for NormedSpace.exp. s899 CORRECTION to the module's \u00a77: the general-C1 def stated here in s896 was FALSE -- its four edge maps carried only a norm bound and no relation to the connection, so nothing forced them to be the parallel transports; at eps=0 with all four maps zero it reads ||1|| <= 0. unconstrained_square_refuted now PROVES that form false; IsEdgeTransport names the missing hypothesis (the shape s868's exists_rectangleHolonomy already produced 700 lines up the same tower); edgeTransports_exist gives non-vacuity; constPlanarC1_generalC1Identification exhibits the constant family satisfying the corrected form. The rate was wrong too: C1 buys o(eps^2), not K*eps^3.",
@@ -50425,7 +50491,7 @@
       "phase": 2,
       "difficulty": "hard",
       "blocks": [
-        "general_c1_identification"
+        "general_c1_assembly"
       ],
       "blockedBy": [
         "second_order_product",
@@ -50538,7 +50604,7 @@
       "difficulty": "medium",
       "blocks": [],
       "blockedBy": [
-        "unitary_bundle_lift_statement_audit"
+        "unitarybundlelift_statement_audit_unitarybundlelift"
       ],
       "desc": "road-002 U3 \u2014 the exact algebraic expansion of (1+X\u2080)(1+X\u2081)(1+X\u2082)(1+X\u2083) with the commutator sum EXPLICIT, at the identification grade where norm-only prodErr bookkeeping is structurally blind. Statement CORRECTED before execution (s888 audit): the s887 draft omitted the \u2212\u00bd\u03a3X\u1d62\u00b2 diagonal term \u2014 O(\u03b5\u00b2), not absorbable; the true identity is 1 + \u03a3X + \u00bd(\u03a3X)\u00b2 \u2212 \u00bd\u03a3X\u1d62\u00b2 + \u00bd\u03a3\u1d62<\u2c7c\u2045X\u1d62,X\u2c7c\u2046 + R\u2083, proved here EXACTLY (ring-level, then the \u00bd-form over the \u211d-algebra) with \u2016R\u2083\u2016 \u2264 4M\u00b3+M\u2074 and the quaternion witness \u2045quatI,quatJ\u2046 \u2260 0 riding quat_curvature_ne_zero \u2014 the commutator term the \u2212\u03b5\u00b2\u00b7F identification needs is genuinely nonzero.",
       "relevance": "The bridge between the road-002 tower's norm bookkeeping and the \u2212\u03b5\u00b2\u00b7F identification: rectHolonomy's four factors are 1+X\u1d62 to first order, and F = \u2202\u2081A\u2082 \u2212 \u2202\u2082A\u2081 + [A\u2081,A\u2082] needs the [A\u2081,A\u2082] that only an EXACT second-order expansion exposes. Also serves the subdivision-multiplicativity arc (same brick, coarser grade).",
@@ -52944,9 +53010,7 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "blockedBy": [
-        "leandojo_audit"
-      ],
+      "blockedBy": [],
       "desc": "OPE with finite coefficients",
       "ref": "Wilson (1969)",
       "url": "https://en.wikipedia.org/wiki/Operator_product_expansion",
@@ -53026,9 +53090,7 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "blockedBy": [
-        "leandojo_audit"
-      ],
+      "blockedBy": [],
       "desc": "Match perturbative predictions",
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
@@ -53046,9 +53108,7 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "blockedBy": [
-        "leandojo_audit"
-      ],
+      "blockedBy": [],
       "desc": "Gauge-invariant polynomials to operators",
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
@@ -53066,9 +53126,7 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "blockedBy": [
-        "leandojo_audit"
-      ],
+      "blockedBy": [],
       "desc": "Conserved T_uv",
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
@@ -53086,9 +53144,7 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "blockedBy": [
-        "leandojo_audit"
-      ],
+      "blockedBy": [],
       "desc": "Correlation decay from mass gap",
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
@@ -56272,9 +56328,7 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "blockedBy": [
-        "leandojo_audit"
-      ],
+      "blockedBy": [],
       "desc": "Mass gap is finite",
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
@@ -56566,7 +56620,7 @@
         "measurement",
         "consistency",
         "testable_prediction",
-        "harmonic_oscillator"
+        "harmonic_osc"
       ],
       "desc": "The harmonic oscillator predicts exactly equal vibrational level spacing, so the ratio of successive intervals is exactly 1. Carbon monoxide says 0.98760. This benchmark records that miss as a kernel-checked negation rather than hiding it \u2014 the model is right to one percent and wrong at one part in a thousand, and the residual is the anharmonicity that the ideal oscillator omits by construction.",
       "relevance": "Almost every benchmark in this corpus passes. This one fails on purpose, and the failure is the point \u2014 a theory that cannot be caught missing is not being tested. The harmonic oscillator's equal-spacing prediction is DERIVED here, not asserted (HO_energy_eigenstate gives E_n = omega*(n+1/2) for every n, from the proved eigenstate ladder), so the comparison is between a theorem and a catalogued measurement, and the 1.24 percent deficit is bracketed rather than waved at. It is also the first downstream consumer of HarmonicOscillator.lean, whose s797 note recorded that wiring as a deliberately open architecture decision.",
@@ -59624,7 +59678,7 @@
         "measurement",
         "consistency",
         "falsifiability",
-        "margolus_levitin"
+        "margolus_levitin_foundations"
       ],
       "desc": "The empirical falsifier chain for the Margolus-Levitin action bound. Given any measurement whose interval is realized by actual orthogonalizing evolutions, the ML axiom predicts every value in it lies at or above pi*hbar/2; contrapositively, a measurement violating that floor refutes the realization premise. The datum stays universally quantified \u2014 no concrete action measurement in joule-seconds has been located, so the chain is stated in the one form that is falsifiable without being vacuous.",
       "relevance": "The s888 atlas seat found zero axioms in the kernel closure of any datum-bearing validation theorem, and docs/AXIOM-LEDGER.md section 4 asked whether that is structural. This file answers the question for the one zero-coverage axiom that is a real inequality. It is load-bearing in exactly one place \u2014 the physical-premise predicate, the hypothesis that measured values arise from genuine orthogonalizing evolutions \u2014 because every statement about rational literals is provable by arithmetic alone. The chain therefore shows both what empirical grounding of an axiom would look like and why it is so rare. Domain information_theory gains a falsifier chain but no experiment row.",

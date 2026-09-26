@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-26T00:19:01.521507+00:00",
+  "generated": "2026-09-26T01:21:51.093233+00:00",
   "axioms": [
     {
       "name": "ArisesFromOrthogonalizingEvolution",
@@ -2858,6 +2858,14 @@
       ]
     },
     {
+      "node_id": "qd_diagonal_energy",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "strongSubadditivity_axiom"
+      ]
+    },
+    {
       "node_id": "qd_diagonal_entropy",
       "trust_level": 3,
       "trust_name": "Physics Standard",
@@ -2899,6 +2907,14 @@
     },
     {
       "node_id": "qd_redundancy",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "strongSubadditivity_axiom"
+      ]
+    },
+    {
+      "node_id": "qd_region_capacity",
       "trust_level": 3,
       "trust_name": "Physics Standard",
       "axioms_in_closure": [
@@ -3974,6 +3990,12 @@
     },
     {
       "node_id": "digital_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "dirichlet_box",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -5130,8 +5152,8 @@
     "avg_trust_level": 2.02,
     "avg_node_trust_level": 2.02,
     "avg_axiom_level": 3.13,
-    "nodes_total": 454,
-    "nodes_at_level_0_1": 299,
-    "nodes_at_level_3_plus": 111
+    "nodes_total": 457,
+    "nodes_at_level_0_1": 300,
+    "nodes_at_level_3_plus": 113
   }
 }

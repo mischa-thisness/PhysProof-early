@@ -1,0 +1,348 @@
+# Session 912 — 2026-09-25 — where a copy of the world can be written
+
+## Goal
+
+Loop iteration 2. The execution plan came back `primary: null` a fourth time:
+every ranked target is a charter wall. The briefing narrative's first steer, and
+the s909→s911 three-source convergence, pointed at one brick: a concrete physical
+model in which the objectivity theorem's confinement premise
+`hBek : N·L ≤ bekensteinBound R E` is *derived* rather than assumed. Session 911's
+design panel had left a plan (`META/s911-region-capacity/PLAN.md`) with ~730 of
+~950 lines already green in probes. This session landed it, repaired two things the
+s911 merge had left behind, and took the narrative's other steers: a use-time guard
+for the plain-language rule, the koan backlog, and scoping the next Layer 1 unit.
+
+**Outcome:** The objectivity theorem has its first instantiation. RegionCapacity.lean derives the
+premise `hBek` for dual-rail resonator carriers, with the energy computed from the model.
+All of it is pure kernel: 3 new modules (DirichletBox, DiagonalEnergy, RegionCapacity),
+a DiagonalEntropy append, 77 new public declarations (the builder's 72 plus 5 from the
+fixes), and 21 root guards of each kind. The full build is green at 8,758 jobs. Three adversarial verifiers read the landing before merge:
+- kernel lens: SOUND;
+- integration lens: one gate break;
+- physics lens: SOUND_WITH_FIXES.
+
+Every fix was applied before merge. One fix became a theorem: the single-rail regime is
+EXACTLY `hBek` with R cancelled, so only the dual-rail half is a derivation. The
+Borel-grade unbounded calculus was scoped as a port plus four identifications. About
+1,000 lines of it are already green in probes.
+
+## What we proved
+
+### The region-capacity witness (`RegionCapacity.lean` and three supporting modules)
+
+`objectivity_geometrically_bounded` had **no instantiation** anywhere in the tree:
+its only use was the generic `objectivity_finite_in_bounded_region`, which passes
+the premise through. It now has one, with the premise proved from a model.
+
+**The model.** The environment of a qubit record is N resonators inside a region of
+circumscribing radius R: segments of length ℓ ≤ 2R with Dirichlet walls holding a
+massless field (ħ = c = k_B = 1). Two standard photonic encodings of each fragment:
+
+- **Dual-rail** (`DualRail R`): one quantum in one of two *distinct* eigenmodes of
+  the resonator. Every state of that one-quantum code space costs at least π/(2R) of excitation energy
+  (`DualRail.energy_ge`), so for EVERY family of carrier states
+  `hBek_dualRail : N·ln 2 ≤ bekensteinBound R (dualRailEnergy ρ c)` — R cancels:
+  2πR·E ≥ 2πR·N·π/(2R) = π²N ≥ N ln 2.
+- **Single-rail** (`SingleRail R`): the 0/1 occupation of one mode. The record can
+  sit in the vacuum, so the premise holds only above an occupation threshold,
+  `hBek_singleRail` under the named regime `H p ≤ π²·p₁`. That condition mentions only
+  the record, but it is NOT independent physics: `singleRail_hBek_all_iff_regime` proves
+  it is exactly hBek for every single-rail array in the region, with R cancelled. So
+  the single-rail half restates the premise, and only the dual-rail half derives it.
+
+**The frequency floor is a theorem, not a defined spectrum.**
+`dirichlet_mode_wavenumber_ge` (`DirichletBox.lean`): any nontrivial C² solution of
+f'' = −k²f with f(0) = f(L) = 0 has π/L ≤ |k|, by Wronskian invariants — no
+Wirtinger inequality needed for eigenmodes. `sinMode` witnesses the structure.
+
+**Energy is computed, not chosen.** `energyExp ρ H = Re Tr(ρ H)` on one real-diagonal
+operator (`DiagonalEnergy.lean`), with `energyExp_diagonal` and the floor lemma
+`energy_floor_diag`. For single-rail, `singleRailEnergy_eq` evaluates E = p₁·Σω in
+the setup's own state (`casBroadcastSetupH_ρ_S : ρ_S = diagonalDensityOperator p`,
+by `rfl`).
+
+**Headlines.** `dualRail_objectivity` (every p, every code-space state, no hypothesis
+beyond the model data) and `singleRail_objectivity` (regime theorem), plus
+`singleRail_objectivity_uniform` (regime discharged at the uniform record) and the
+Gibbs-corrected all-regime single-rail bound. On the general-N Shannon-pinned
+broadcast setup, all of `hsys`, `hAL`, `hcap`, `hne` are discharged
+(`casBroadcastH_arakiLieb` / `_cap` / `_ne` / `_redundancy`, appended to
+`DiagonalEntropy.lean`).
+
+**It can fail, inside the model.** `singleRail_dilute_breaks`: N single-rail carriers
+on the fundamental of a length-R chord, record occupation q = e⁻⁴⁰, every field of
+the model satisfied — and the objectivity conclusion is FALSE
+(N·H(p) ≥ 40q·N > 4π²q·N = 2·2πR·E). `dualRail_dilute_holds`: the same geometry and
+the same record, dual-rail, holds. `dualRail_leak_breaks`: resonators of length 100R
+(not inside the region) break it. The load-bearing physics is the every-state
+1/ℓ energy floor, not a choice of R or E.
+
+**What it does not show, stated as theorems.** `dualRail_geometry_not_binding`:
+on this instance the trivial count R_δ ≤ N already implies the conclusion, so the
+witness proves the six premises JOINTLY SATISFIABLE in a physical model, not that
+the geometric bound is sharp. The accounting is vacuum-subtracted excitation energy
+(no rest mass — that would be the vacuous escape); the 1-D Dirichlet Casimir energy
+−π/(24ℓ) is absorbed by the margin, and the build agent turned that sentence into
+theorems (`hBek_dualRail_casimir`, `hBek_singleRail_uniform_casimir`). Fragment k of
+the setup is resonator k by the shared index `Fin N` only: the setup carries no
+Hamiltonian and no fragment marginals (oracle-level witness depth, as every
+existing instance). 1-D reduction.
+
+**Verification before merge (three lenses, all findings in `META/s912-region-capacity-landing/`).**
+
+- **Kernel (SOUND).** 72/72 new names print `[propext, Classical.choice, Quot.sound]` in
+  the root environment. An environment walk of 230 constants found no axiom, opaque,
+  `implemented_by` or `extern`.
+- **Mutation (kernel).** The headline proof fails on every mutant.
+  - At radius R/100 the conclusion is kernel-proved FALSE.
+  - Two suggested "mutants" were TRUE strengthenings: dropping the factor 2, and R → R/10.
+    The headline has a ≈ 28× margin, which is what the not-binding disclosure says, so
+    those two are not falsity controls.
+  - `hreg` and `ℓ ≤ 2R` are kernel-proved load-bearing: a leak control on the same
+    carriers holds at radius 50R and fails at R.
+- **Integration: one real break.** DirichletBox's whole-library `import Mathlib` would
+  have been the 51st nuclear import against the ratcheted baseline of 50, turning
+  `make imports` red. It was narrowed to three modules.
+- **Physics honesty.** Three items needed fixing:
+  1. The plan's "documented only" escape routes were missing from every file. Now
+     documented: slow light, Neumann/periodic zero modes, meandered and lumped lines, and
+     species at d ≈ 1.9·10⁴.
+  2. `hreg` was described as "not hBek in disguise". The verifier kernel-proved it is hBek
+     on the worst-case (diameter) array. This is now the theorem
+     `singleRail_hBek_all_iff_regime`: for N ≥ 1, hBek holds for every single-rail array
+     in the region iff `H p ≤ π²·p₁`.
+  3. The target theorem's comment said "DERIVED" and did not mention the regime or that
+     confinement alone does not imply the premise. Both the comment and the
+     BekensteinBound narrative now name `singleRail_dilute_breaks`.
+
+  Nits fixed:
+  - "every state" now reads "every state of the one-quantum code space";
+  - "no physics hypothesis" now reads "no hypothesis beyond the model data";
+  - "straight segment" in place of "segment";
+  - the system state and the fragment marginal are now distinguished;
+  - the leak control now claims only that SOME length bound is load-bearing (≈ 42× slack);
+  - the Gibbs correction is now called a constant entropy allowance in the dilute regime;
+  - guards were added for `diluteDist_not_regime`, `gibbs_correction_small` and
+    `casBroadcastH_minSufficientFraction`.
+
+### Infrastructure
+
+- **Activity-log chronology restored** (`f6011834f`). The s911 merge union-merged
+  the date-less activity log with this line's lines before the Mac seat's, and the
+  s911 close-out read the Mac seat's 09:27 `session_start` as its own window. After
+  rotation the region spanned the archive and the live file; reordered across both
+  and split back at the same boundary, same multiset of lines.
+- **Meta-review contract check** (`cbc2d3771`). `prop-2026-09-26-001` FAILED contract
+  adherence on a level-4 "force push" marker with no evidence attached. No force push
+  happened: the matches were commit prose ("syncs again *without* a force-push"; a
+  description of `sync-sourcehut.sh`'s lease-protected push). Negated mentions are
+  now skipped and every hit names its commit and line. The proposal stays open for
+  Mischa with that evidence.
+- **Plain-language guard at use time** (`a90278ccb`). The gloss rule for live-feed
+  events had been broken in s848, s849, s904 and s911 by sessions holding a memory
+  note that said not to. A PreToolUse hook now blocks a typed `emit.sh` of a
+  gloss-required type without `--plg-conf`; it blocked its first live test.
+- **Koans** (`4e6acc2be`). Seven koans distilled from heartbeats 332–670 (339
+  undistilled hours) into `Claude.Nature.md`, with all 85 cited heartbeats reopened,
+  36 quotes checked verbatim and seven overstatements corrected.
+
+## What we advanced but didn't complete
+
+**Unbounded calculus at Borel grade: scoped, not landed** (`META/s912-unbounded-scope/PLAN.md`,
+five agents, all probes green and pure kernel, with mutants that fail).
+
+The s911 journal called this a construction. It is mostly a **port plus four
+identifications**. The truncation argument already exists in full at the all-sets grade
+(s902, SpectralMeasure.lean ~3700–4235). Its symbol helpers never mention E, so they are
+reused unchanged. Probes kernel-checked:
+- the operator-form spectral theorem `T = unbOperatorB E idℂ` under RepresentsBW;
+- self-adjointness of the calculus for every BorelPVM and real f (the item s902 left
+  open), which also transfers to all-sets grade;
+- the bijection BorelPVM ≃ self-adjoint operators;
+- the clamp bridge `clampedIntegralUnbounded = pvmUnbOperator`, which identifies the two
+  all-sets unbounded calculi that nothing had related.
+
+The scouts also found a second bounded Borel-grade spelling, `integralBoundedB`, never
+identified with `offDiagOpB`. The identification closes in ~20 lines.
+
+The acceptance gate for landing: the new spelling is born identified. `unbOperatorB`,
+`pvmUnbOperator_eq_unbOperatorB` and `clampedIntegralUnbounded_eq_pvmUnbOperator` land
+in ONE commit.
+
+It retires no axiom. The skeptic's grade rule: an ∃-all-sets conclusion blocks (e.g.
+`spectralPVM_exists_axiom`); a ∀-all-sets hypothesis transfers down. That makes
+`mathlib_debt_spectralMeasure_vanishes_off_spectrum` dischargeable at its own statement
+after one more brick, a Borel-grade support lemma. That brick is reasoned, not probed.
+
+The skeptic also found a stated reason weaker than its conclusion. The s336 postmortem
+says group-from-generator uniqueness "is itself essentially Stone's theorem". It is
+elementary: d/dt‖U(t)x − V(t)x‖² = 0 on D(A).
+
+## What worked / what didn't
+
+- **A plan with its skeleton already compiled** turned a ~1,700-line landing into one
+  build agent's afternoon: the design panel's `plan_skeleton.lean` was green before
+  the landing began.
+- **The build agent found a false sentence by using the code.** The judges' "the only
+  X ≤ bekensteinBound instance in the tree is ObjectivityBound:652" is false
+  tree-wide — `BekensteinTest.lean` proves `bekensteinHawkingEntropy M ≤
+  bekensteinBound (2M) M`. The claim that survives is narrower: no instance of the
+  *objectivity* theorem existed.
+- **The session SVG first rendered wrong.** It placed "objectivity bound fires" next to
+  the failing dilute branch. Rendering caught it; the fixed picture attaches the
+  success to the dual-rail branch and prints the failing inequality beside the
+  dilute one.
+- **Didn't:** my divergence check at the start of s911 read an unfetched ref; fixed in
+  memory with the fetch inside the check.
+
+## Proof patterns discovered
+
+- **Derive a premise by an every-state floor, then show the floor is load-bearing
+  with a contrast pair.** Put the same geometry and the same record into two
+  encodings, one with a per-state energy floor (dual-rail) and one without
+  (single-rail); prove the conclusion for the first and its negation for the second.
+  The pair shows what the derivation rests on better than either theorem alone.
+- **State the non-binding disclosure as a theorem.** When a witness only shows
+  premises are jointly satisfiable, prove the inequality that makes the geometric
+  bound redundant on that instance (`dualRail_geometry_not_binding`), so the claim
+  cannot be read as sharpness.
+- **Test "not X in disguise" at the worst case.** A hypothesis that shares no
+  variable with a premise can still be that premise with a quantifier taken at its
+  extreme. Instantiate the premise on the weakest admissible object (here, diameter
+  carriers at ω = π/(2R)) and try to prove the hypothesis from it. If that works, state
+  the equivalence as a theorem (`singleRail_hBek_all_iff_regime`) and call the result a
+  restatement.
+- **Wronskian invariants instead of a variational inequality** for an eigenmode
+  frequency floor: `f'(x)² + k² f(x)²` is constant, so f vanishing at both ends of
+  [0, L] forces sin(kL) = 0 and |k| ≥ π/L.
+
+## Difficulty calibration
+
+- Region-capacity witness: rated HARD (s909), MEDIUM after the s911 design panel
+  (cavity route with a stated premise); actually MEDIUM-EASY to land, because the
+  premise became a theorem (Wronskian) and ~730 lines were green in advance. About
+  1,700 lines including module headers, NARRATIVE and guards.
+- `dirichlet_mode_wavenumber_ge`: expected to need Wirtinger (200–350 lines);
+  actually ~110 lines by Wronskian invariants.
+- `singleRail_uniform_geometry_not_binding`: two kernel refusals on my own first
+  arithmetic (a dropped factor of 2), both caught by `field_simp` leaving `2 = 1`.
+
+## Literature
+
+**Bekenstein bound.** J. D. Bekenstein, "Universal upper bound on the entropy-to-energy
+ratio for bounded systems," *Phys. Rev. D* 23, 287 (1981). Bekenstein's E includes rest
+mass; we deliberately use only vacuum-subtracted excitation energy, so the derived
+inequality is stronger than the one his bound needs. The low-occupation and species
+failures of the naive form are the standard objections; H. Casini, "Relative entropy and
+the Bekenstein bound," *Class. Quantum Grav.* 25, 205021 (2008), resolves them with
+vacuum-subtracted entropy and energy. Our Gibbs-corrected bound uses β = 2πR as a
+variational input by analogy with the Bisognano–Wichmann modular temperature
+(J. J. Bisognano and E. H. Wichmann, *J. Math. Phys.* 16, 985 (1975)); it does not
+derive Casini's modular Hamiltonian.
+
+**Dual-rail encoding.** I. L. Chuang and Y. Yamamoto, "Simple quantum computer,"
+*Phys. Rev. A* 52, 3489 (1995); E. Knill, R. Laflamme and G. J. Milburn, "A scheme for
+efficient quantum computation with linear optics," *Nature* 409, 46 (2001).
+
+**Quantum Darwinism.** W. H. Zurek, "Quantum Darwinism," *Nature Physics* 5, 181 (2009).
+
+## Formalization insights
+
+**(a) What Lean forced.** The setup has no energy, no Hamiltonian and no fragment
+marginals, so "the environment's energy" had to become a separate, computed object tied
+to the setup only through its index type and the one field it does expose
+(`ρ_S = diag p`, by `rfl`). Any statement of the form "the environment fits the region"
+is a statement about a *pair* (setup, embedding), and the pair's link is exactly as
+strong as what the setup exposes. The type system made the witness-depth caveat
+unavoidable rather than a footnote.
+
+**(b) What was surprising.** The most informative theorem is a negative one. The
+single-rail dilute counterexample says the naive geometric form is not a law for weakly
+excited gapped modes — entropy per unit energy grows like ln(1/q)/ω — while the
+dual-rail encoding of the same bit never has that problem. Whether a copy of a fact can
+be written into a region depends on how the copy is encoded, not only on how much it
+says.
+
+## In plain language
+
+Imagine trying to write the same one-bit fact onto many little strings stretched inside
+a ball. Each string can only vibrate at notes whose wavelength fits inside the ball, so
+the lowest note has a minimum pitch, and a minimum energy. If every copy is written as
+"which of two notes is ringing," some note is always ringing, so every copy costs at
+least that minimum energy — and the total energy is then always enough to pay the
+region's information bill, however big the ball. If instead a copy is written as
+"ringing or silent" and the fact is almost always "silent," the copies cost almost
+nothing, and the bill cannot be paid. The theorem proves both halves.
+
+Analogy confidence: 84/100
+
+## How this connects to the mass gap
+
+The mass gap is the statement that the lowest excitation above the vacuum costs a
+positive amount of energy. This session's load-bearing inequality is a finite,
+one-dimensional instance of exactly that kind of fact: a Dirichlet resonator of length ℓ
+has a spectral gap π/ℓ above its vacuum, proved from the field equation. The objectivity
+witness shows how such a gap turns into an information statement — a gapped carrier
+cannot store a bit for free. For Yang–Mills the analogous gap is the open problem; here
+it is a Wronskian identity. The construction also exercises the path the charter needs:
+spectral data proved from an equation of motion, an energy computed as a trace, and a
+bound whose premise is derived rather than assumed.
+
+## What should happen next
+
+1. **Land the Borel-grade unbounded calculus, Units 0–3 of `META/s912-unbounded-scope/PLAN.md`.**
+   New leaf `BorelGradeUnbounded.lean`, importing BorelGradeCalculus + SpectralUniqueness.
+   Place it below StonesTheorem, and move the Fatou half of the clamp domain down from
+   StonesTheorem. Units 1–3 go in one commit so `unbOperatorB` is born identified with
+   `pvmUnbOperator` and the clamp calculus. Re-run the probes after a full build first;
+   use `lake build` in a worktree for the two-file change.
+2. **Probe the Borel-grade support lemma** (resolvent point ⇒ E(band) = 0) before claiming
+   that `mathlib_debt_spectralMeasure_vanishes_off_spectrum` can be discharged.
+3. **Revise the objectivity-geometry paper's non-claim 3** (Papers/objectivity-geometry/index.html
+   383–388 and its dashboard mirror). It must carry the new witness AND the counter-model:
+   confinement alone does not imply hBek (`singleRail_dilute_breaks`).
+
+### Previous predictions
+
+- s911: "Region-capacity witness, cavity route: MEDIUM, 250–400 lines, key risk that the
+  judges rule the confinement premise too close to hBek itself." Actual: the judges
+  replaced the stated premise by a theorem (Wronskian) and a named regime condition on
+  the record alone; landed at ~1,700 lines including headers, verified.
+- s911: "Unbounded Borel-grade calculus: HARD, multi-session." Scoped this session; see
+  above.
+
+### Predictions for next session
+
+- Borel-grade unbounded calculus, Units 0–3: MEDIUM. Lines: ~1,000–1,100 in one leaf
+  plus a 30-line move. The key risk is not proof search but elaboration drift on renaming,
+  and import placement (the leaf must stay below StonesTheorem).
+- vanishes_off_spectrum support lemma: MEDIUM-HARD, 150–300 lines. It is unprobed, and the
+  Lindelöf cover step is the unknown.
+
+## Open questions
+
+- Is there an instance in which the geometric bound actually *binds* — a multi-bit
+  system with S(ρ_S) > 2L/(1−δ) — and can it be built at the same oracle depth?
+- Faber–Krahn / Dirichlet domain monotonicity would give the 3-D floor π²/R² and double
+  the margin. Is that the next honest step, or does the 1-D reduction already carry the
+  whole content of the witness?
+
+---
+
+## Sorry status changes
+
+No sorry opened or closed. New declarations are sorry-free and pure kernel, guarded in
+the root.
+
+## Session audit (22 dimensions)
+
+From the session-start briefing: see `.session-briefing.md`. Manual observations: the
+activity-log chronology and the meta-review contract check were repaired this session.
+
+## Files modified
+
+(Auto-generated by stub script — git diff stat for .lean files)
+
+## Activity log highlights
+
+(Auto-generated by stub script — highlight events from activity log)

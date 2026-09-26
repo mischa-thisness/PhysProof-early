@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-25T18:18:39.690907",
+  "generated": "2026-09-25T19:21:29.156698",
   "stats": {
     "total": 8,
     "open": 7,
@@ -48767,6 +48767,50 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEnergy.lean",
+      "id": "qd_diagonal_energy",
+      "label": "Diagonal Energy (Expectation of a Real-Diagonal Hamiltonian)",
+      "phase": 9,
+      "difficulty": "easy",
+      "blocks": [
+        "qd_region_capacity"
+      ],
+      "blockedBy": [
+        "qd_diagonal_entropy",
+        "qd_density_operator"
+      ],
+      "domain": "quantum_darwinism",
+      "witness_level": "intended",
+      "desc": "The energy expectation \u27e8H\u27e9_\u03c1 = Re Tr(\u03c1\u2218H) of a density operator against a real-diagonal Hamiltonian diag(h\u2081,\u2026,h\u2099) on \u2102\u207f. Two theorems carry the content. energy_floor_diag: if every level h\u1d62 is at least \u03bb then \u27e8H\u27e9_\u03c1 \u2265 \u03bb in EVERY state \u03c1 (the diagonal weights \u27e8e\u1d62, \u03c1 e\u1d62\u27e9 are nonnegative and sum to 1). energyExp_diagonal: in the classical state diag(p) the expectation is \u03a3 p\u1d62h\u1d62 exactly. The in-tree diagonalOp p is this operator at h = p.prob, by rfl, so there is one real-diagonal operator in the tree, not two.",
+      "relevance": "Supplies the COMPUTED energy of the region-capacity witness (RegionCapacity.lean). A floor that holds in every state means no energy can be chosen by hand for a dual-rail record, and the trace identity ties a single-rail record's energy to the same distribution p that fixes the setup's entropy. The tree had no density-operator energy expectation before this module (HilbertSpaceQM.expectationValue is for pure states and bounded observables).",
+      "diffRationale": "Easy. Trace in the coordinate orthonormal basis (LinearMap.trace_eq_sum_inner), a basis-vector eigen-identity for the diagonal operator, and positivity of \u03c1 on basis vectors. Zero axioms, zero sorry.",
+      "ref": "Nielsen & Chuang (2000), \u00a72.4 (density operators, \u27e8M\u27e9 = Tr(\u03c1M)); von Neumann (1932), Ch. IV",
+      "url": "https://en.wikipedia.org/wiki/Density_matrix",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Density matrix (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Density_matrix",
+          "type": "wiki"
+        },
+        {
+          "title": "Expectation value (quantum mechanics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Expectation_value_(quantum_mechanics)",
+          "type": "wiki"
+        },
+        {
+          "title": "Nielsen & Chuang, Quantum Computation (2000)",
+          "url": "https://doi.org/10.1017/CBO9780511976667",
+          "type": "textbook"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
       "id": "qd_diagonal_entropy",
       "label": "Diagonal Entropy (Shannon Bridge)",
@@ -49247,6 +49291,62 @@
         {
           "title": "Observation of QD with superconducting circuits (2025)",
           "url": "https://doi.org/10.1126/sciadv.adx6857",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
+      "id": "qd_region_capacity",
+      "label": "Region Capacity (Confinement Premise Derived)",
+      "phase": 9,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "qd_objectivity_bound",
+        "qd_diagonal_entropy",
+        "qd_diagonal_energy",
+        "dirichlet_box",
+        "bekenstein_bound",
+        "cross_entropy_kl"
+      ],
+      "domain": "quantum_darwinism",
+      "witness_level": "intended",
+      "desc": "The first use of the objectivity theorem with its confinement premise hBek (N\u00b7L \u2264 bekensteinBound R E) DERIVED from a physical model instead of assumed or satisfied by a chosen E. Each environment fragment is carried by its own resonator, a segment of length \u2113 \u2264 2R inside a region of circumscribing radius R, holding a massless field with ideal Dirichlet walls. The frequency floor |k| \u2265 \u03c0/\u2113 \u2265 \u03c0/(2R) is the Wronskian theorem of DirichletBox.lean, and E is the COMPUTED vacuum-subtracted excitation energy \u03a3 Re Tr(\u03c1_k H_k). Two standard photonic encodings of the same resonators give opposite outcomes, kernel-checked. Dual-rail (one quantum in mode a or b): hBek holds for EVERY record distribution and EVERY state of the one-quantum code space, so the objectivity bound fires with no hypothesis beyond the model data. Single-rail (0/1 occupation of one mode): hBek holds exactly in the regime H(p) \u2264 \u03c0\u00b2\u00b7p\u2081 (the geometry-free form of hBek itself, singleRail_hBek_all_iff_regime, so this half is a regime restatement, not a derivation), and a dilute record makes the objectivity CONCLUSION false inside the model; a Gibbs-corrected form holds for every p.",
+      "relevance": "Answers the s911 priority \"develop a concrete physical witness for the objectivity theorem's region-capacity premise\". Before this module objectivity_geometrically_bounded had zero instantiations, and the only concrete Bekenstein comparison in the quantum-Darwinism stack chose R = E = 1 (the vacuous-escape shape). Scope, stated as theorems where possible: the witness is at oracle level (fragments identified with resonators by the shared index Fin N); the geometry is a 1-D reduction (\u2113 \u2264 2R is a necessary condition of containment); on this instance the geometric bound is NOT binding (dualRail_geometry_not_binding, singleRail_uniform_geometry_not_binding); and it is a regime theorem, not a derivation of the Bekenstein bound.",
+      "diffRationale": "Medium. A port of green probes (s911 plan_skeleton + a4 Gibbs): the arithmetic is \u03c0\u00b2 \u2265 log 2 with R cancelling, the setup side is casBroadcastSetupH's computed oracles, and the counter-model needs H(p) \u2265 40\u00b7e^{-40} > 4\u03c0\u00b2\u00b7e^{-40}. Zero axioms, zero sorry.",
+      "ref": "Bekenstein (1981) PRD 23, 287; Casini (2008) CQG 25, 205021; Chuang & Yamamoto (1995) PRA 52, 3489; Knill, Laflamme & Milburn (2001) Nature 409, 46; Zurek (2009) Nat. Phys. 5, 181",
+      "url": "https://en.wikipedia.org/wiki/Bekenstein_bound",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Bekenstein, Universal upper bound (1981)",
+          "url": "https://doi.org/10.1103/PhysRevD.23.287",
+          "type": "paper"
+        },
+        {
+          "title": "Casini, Relative entropy and the Bekenstein bound (2008)",
+          "url": "https://doi.org/10.1088/0264-9381/25/20/205021",
+          "type": "paper"
+        },
+        {
+          "title": "Chuang & Yamamoto, Simple quantum computer (1995)",
+          "url": "https://doi.org/10.1103/PhysRevA.52.3489",
+          "type": "paper"
+        },
+        {
+          "title": "Knill, Laflamme & Milburn, Efficient linear-optics QC (2001)",
+          "url": "https://doi.org/10.1038/35051009",
+          "type": "paper"
+        },
+        {
+          "title": "Zurek, Quantum Darwinism (2009)",
+          "url": "https://doi.org/10.1038/nphys1202",
           "type": "paper"
         }
       ],
@@ -54856,6 +54956,47 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/DirichletBox.lean",
+      "id": "dirichlet_box",
+      "label": "Dirichlet Box (Frequency Floor from the Eigen-ODE)",
+      "phase": 9,
+      "difficulty": "medium",
+      "blocks": [
+        "qd_region_capacity"
+      ],
+      "blockedBy": [],
+      "domain": "quantum",
+      "witness_level": "intended",
+      "desc": "The frequency floor of a field confined between ideal walls, derived rather than defined. Every nontrivial C\u00b2 solution of f'' = \u2212k\u00b2f with f(0) = f(L) = 0 has k\u00b7L = n\u03c0 for a nonzero integer n (dirichlet_mode_quantized), hence |k| \u2265 \u03c0/L (dirichlet_mode_wavenumber_ge). The proof uses two Wronskian-style invariants, A = f'cos(kx) + k f sin(kx) and B = k f cos(kx) \u2212 f' sin(kx), whose derivatives vanish on solutions; together they give the closed form k\u00b7f(x) = f'(0)\u00b7sin(kx) with no ODE-uniqueness theorem. DirichletEigenmode packages the eigen-ODE data (no closed-form spectrum is assumed), and sinMode inhabits it at every length and every mode index.",
+      "relevance": "The load-bearing physics of the region-capacity witness (QuantumDarwinism/RegionCapacity.lean). A massless quantum confined to a segment of length \u2113 \u2264 2R carries frequency at least \u03c0/(2R), so R\u00b7E per carrier is bounded below and R cancels from the Bekenstein comparison. Because the floor is a theorem about every eigenmode, the spectrum (n+1)\u03c0/L is never taken as a definition; the sine family appears only as an existence witness. The quantization lemma (kL = n\u03c0) is also the ODE-level fact behind the n\u00b2 shape of Computable/HydrogenSpectrum.boxEnergy for a massive particle (E \u221d k\u00b2); it is not wired there.",
+      "diffRationale": "Medium. The invariants A and B turn the second-order ODE into two first-order conservation laws; the rest is sin_eq_zero_iff and an integer-absolute-value floor. The k = 0 branch is a genuine contradiction with the nontriviality hypothesis (f is linear, vanishes at both ends, so vanishes everywhere). Zero axioms, zero sorry.",
+      "ref": "Courant & Hilbert, Methods of Mathematical Physics I (1953), Ch. V \u00a73; Griffiths, Introduction to Quantum Mechanics (2nd ed., 2005), \u00a72.2 (infinite square well)",
+      "url": "https://en.wikipedia.org/wiki/Particle_in_a_box",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Particle in a box (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Particle_in_a_box",
+          "type": "wiki"
+        },
+        {
+          "title": "Dirichlet boundary condition (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Dirichlet_boundary_condition",
+          "type": "wiki"
+        },
+        {
+          "title": "Wronskian (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Wronskian",
+          "type": "wiki"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

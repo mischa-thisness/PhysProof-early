@@ -39,7 +39,7 @@ Four additional analysis tools run during session lifecycle (steps 5g-5j in `mak
 | Check | Script | What it provides | Standalone |
 |-------|--------|-----------------|------------|
 | **Axiom dependency matrix** | `axiom-dependency-matrix.py` | Maps which experiments validate which axioms. Answers: "if axiom X is wrong, which experiments break?" Live coverage: <!-- AUTO-STATE:axioms:coverage-pct -->40.4%<!-- /AUTO-STATE:axioms:coverage-pct -->. | `make axiom-matrix` |
-| **Axiom stratification** | `axiom-stratification.py` | Classifies <!-- AUTO-STATE:axioms -->149 axioms<!-- /AUTO-STATE:axioms --> into epistemic levels (kernel/mathlib-debt/physics-standard/physics-extended/placeholder), currently <!-- AUTO-STATE:axioms:levels -->L2 54 · L3 22 · L4 72 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Computes per-node trust scores across <!-- AUTO-STATE:dashboard-nodes -->454<!-- /AUTO-STATE:dashboard-nodes --> nodes. | `make stratification` |
+| **Axiom stratification** | `axiom-stratification.py` | Classifies <!-- AUTO-STATE:axioms -->149 axioms<!-- /AUTO-STATE:axioms --> into epistemic levels (kernel/mathlib-debt/physics-standard/physics-extended/placeholder), currently <!-- AUTO-STATE:axioms:levels -->L2 54 · L3 22 · L4 72 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Computes per-node trust scores across <!-- AUTO-STATE:dashboard-nodes -->457<!-- /AUTO-STATE:dashboard-nodes --> nodes. | `make stratification` |
 | **Conditional-form detection** | `detect-conditional-form.py` | Finds tautological theorems (P->P with existential wrapping) that pass `assert_no_sorry` while proving nothing. The s247 run found 22, all of which had been counted as "done" — the finding that split *genuine* from *specified*. Live split: <!-- AUTO-STATE:counts:headline -->649 = 554 genuine + 21 specified + 74 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->. | `make conditional-form` |
 | **Experiment benchmark** | `extract-experiment-benchmark.py` | Extracts <!-- AUTO-STATE:experiments -->329<!-- /AUTO-STATE:experiments --> formalized experiments to `data/experiment-benchmark.json` across <!-- AUTO-STATE:validation-files -->78<!-- /AUTO-STATE:validation-files --> files in 7 domains. First standalone experiment dataset for proof assistants. | `make benchmark` |
 
@@ -381,7 +381,7 @@ ground-truth validation rather than from theory:
 Audit-relevant metadata lives directly in Lean source files:
 
 - **`/- REFERENCES -/` blocks** — Academic citations enriched with DOIs, abstracts, citation counts (<!-- AUTO-STATE:reference-files -->277<!-- /AUTO-STATE:reference-files --> files). Enriched by `scripts/enrich-references.py` via scholarly APIs.
-- **`/- NARRATIVE -/` blocks** — AI-generated module descriptions (<!-- AUTO-STATE:narrative-files -->358<!-- /AUTO-STATE:narrative-files --> files).
+- **`/- NARRATIVE -/` blocks** — AI-generated module descriptions (<!-- AUTO-STATE:narrative-files -->361<!-- /AUTO-STATE:narrative-files --> files).
 - **`/- @dashboard -/` blocks** — Node metadata (id, label, phase, difficulty, ref, url).
 
 ## Known Audit Findings
