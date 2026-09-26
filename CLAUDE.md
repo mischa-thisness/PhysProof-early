@@ -284,7 +284,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-22T09:49:57-06:00 -->
+<!-- Last updated: 2026-09-25T18:21:28-06:00 -->
 
 ## Current Project State
 
@@ -320,12 +320,12 @@ Build completed successfully.
        911 sessions
 
 ### Next Priority
-Retain the negative-path tests in the ordinary test umbrella. When new modules arrive, source completeness should catch missing dashboard metadata before publication. Full elaborated premise display and Borel multiplicativity remain separate mathematical/UI work from this audit.
-
-### Previous predictions
-
-The request redirected the next session from mathematical extension to correspondence auditing. Source verification revealed more value in fixing data lineage before adding more dashboard surface.
-
-### Predictions for next session
-
+1. **Land the region-capacity witness** (`META/s911-region-capacity/PLAN.md`
+   once the synthesis is written): the cavity route, with its failure theorems
+   as controls, in a new `Validation/` or `QuantumDarwinism/` module. Keep the
+   confinement inequality a named premise unless a Dirichlet-spectrum theorem
+   can supply it; say which in the docstring.
+2. **The unbounded calculus at Borel grade** — truncations `f·1_{[−n,n]}` of an
+   unbounded symbol, Cauchy on the domain `{x | ∫ ‖f‖² dμ_x < ∞}` by
+   `norm_offDiagOpB_apply_sq`. Scope it against `SpectralTheorem.lean`'s
 - …(truncated — see latest journal)

@@ -1,0 +1,29 @@
+META/s911-region-capacity/probes/a4_gibbs.lean:33:29: warning: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [one_div, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero, inv_nonneg]
+'positivity' uses '⊢'!
+META/s911-region-capacity/probes/a4_gibbs.lean:33:29: warning: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [one_div, Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+'positivity' uses '⊢'!
+META/s911-region-capacity/probes/a4_gibbs.lean:58:27: warning: 'simp [gibbsTwo]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue]
+'positivity' uses '⊢'!
+META/s911-region-capacity/probes/a4_gibbs.lean:58:27: warning: 'simp [gibbsTwo]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [Fin.mk_one, Fin.isValue]
+'positivity' uses '⊢'!
+'PhysProof.QuantumDarwinism.hBek_gibbs_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.QuantumDarwinism.casBroadcastH_objectivity_corrected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.gibbs_correction_small' depends on axioms: [propext, Classical.choice, Quot.sound]

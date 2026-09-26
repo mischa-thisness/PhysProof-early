@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-22T16:14:10.964518+00:00",
+  "generated": "2026-09-26T00:19:29.686829+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -675,6 +675,10 @@
     {
       "from": "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
       "to": "PhysProof.Analysis.UnboundedOperator.BorelPVM"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
+      "to": "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration"
     },
     {
       "from": "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
@@ -4679,10 +4683,10 @@
   ],
   "stats": {
     "node_count": 444,
-    "edge_count": 1057,
+    "edge_count": 1058,
     "external_count": 314,
-    "total_bytes": 16278031,
-    "avg_bytes_per_module": 36662.2,
+    "total_bytes": 16326904,
+    "avg_bytes_per_module": 36772.3,
     "root_count": 144,
     "leaf_count": 40,
     "max_fan_in": 170,

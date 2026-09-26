@@ -1,0 +1,22 @@
+@confined_capacity_le_bekenstein : ∀ {N : ℕ} (env : ConfinedQubitEnv N),
+  ↑N * Real.log 2 ≤ bekensteinBound env.R env.branchEnergy
+@casBroadcast_objectivity_confined : ∀ {N : ℕ},
+  0 < N →
+    ∀ (env : ConfinedQubitEnv N) (δ : ℝ),
+      0 ≤ δ →
+        δ < 1 →
+          redundancy (casBroadcastSetup N) δ * ((1 - δ) * (casBroadcastSetup N).system_entropy) ≤
+            2 * bekensteinBound env.R env.branchEnergy
+@casBroadcast_observers_le_energy_size : ∀ {N : ℕ},
+  0 < N →
+    ∀ (env : ConfinedQubitEnv N) (δ : ℝ),
+      0 ≤ δ → δ < 1 → ↑N * ((1 - δ) * Real.log 2) ≤ 4 * Real.pi * env.R * env.branchEnergy
+@hBek_fails_subwavelength : ∀ {N : ℕ},
+  0 < N → ∀ (R ω : ℝ), Real.pi * R * ω < Real.log 2 → bekensteinBound R (↑N * ω / 2) < ↑N * Real.log 2
+species_violation : bekensteinBound 1 ((↑(10 ^ 9) - 1) / ↑(10 ^ 9) * (Real.pi / 1)) < Real.log ↑(10 ^ 9)
+'PhysProof.QuantumDarwinism.RegionCapacityProbe.casBroadcast_objectivity_confined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.RegionCapacityProbe.species_violation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

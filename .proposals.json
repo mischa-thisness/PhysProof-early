@@ -1822,6 +1822,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-09-26-001",
+      "created_at": "2026-09-26T00:21:27Z",
+      "expires_at": "2026-10-26T00:21:27Z",
+      "session": 911,
+      "level": 2,
+      "title": "Address moderate drift detected by meta-review 2026-09-26",
+      "rationale": "Meta-review flagged moderate drift. FAIL: level-4 action markers: force push \u2014 level 4 is user-only; needs Mischa's disposition. WARN: per-session avg over 3 session(s) in the log window: manual=30.7/15 \u00b7 thinking=0.3/3 \u00b7 svg=6.0/1  [log rotates at 5000 lines; 20 requested, 3 available]; 4 vocabulary-ban violation(s) \u2014 verify evidence; 1 unexpected stop reason(s) since 2026-08-31: {'end_session_failed': 1} (lifetime 1172: {'budget_pct': 8, 'budget_exhausted': 1, 'regime_error': 4, 'regime_land': 9, 'svg_overlap': 1094, 'regime_land_informational': 24, 'svg_missing': 2, 'end_session_failed': 13, 'user_loop_end': 3, 'svg_twin_missing': 3, 'lifecycle_step_killed': 4, 'warm_start_died': 1, 'my_own_process_group': 1, 'loop_lock_contended': 5}). See META/review-2026-09-26.md for full detail. Auto-drafted by meta-review.py.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

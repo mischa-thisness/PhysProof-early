@@ -1,0 +1,56 @@
+META/s911-region-capacity/probes/RegionCapacityClosed.lean:72:48: warning: unused variable `j`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s911-region-capacity/probes/RegionCapacityClosed.lean:291:40: warning: unused variable `hδ0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'PhysProof.QuantumDarwinism.RegionCapacityProbe4.fundamentalModeEnv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.RegionCapacityProbe4.fundamentalModeEnv_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.RegionCapacityProbe4.casBroadcast_objectivity_dirichlet_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+horizon_hBek_iff : ∀ (M L : ℝ) (N : ℕ),
+  ↑N * L ≤ bekensteinBound (schwarzschildRadius M) M ↔ ↑N * L ≤ bekensteinHawkingEntropy M
+horizonBits_fit : ∀ (M : ℝ), ↑(horizonBits M) * Real.log 2 ≤ bekensteinBound (schwarzschildRadius M) M
+planck_pixel_violates : bekensteinBound (schwarzschildRadius 1) 1 < ↑⌊schwarzschildHorizonArea 1⌋₊ * Real.log 2
+@finite_casini_bound : ∀ {α : Type u_1} [inst : Fintype α] [Nonempty α] (R : ℝ) (ε : α → ℝ) (p : FinDist α),
+  H p ≤ bekensteinBound R (∑ i, p.prob i * ε i) + Real.log (∑ j, Real.exp (-(2 * Real.pi * R * ε j)))
+dirichlet_mode_wavenumber_ge : ∀ (L k : ℝ),
+  0 < L →
+    ∀ (f : ℝ → ℝ),
+      ContDiff ℝ 2 f →
+        (∀ (x : ℝ), deriv (deriv f) x = -k ^ 2 * f x) →
+          f 0 = 0 → f L = 0 → (∃ x ∈ Set.Icc 0 L, f x ≠ 0) → Real.pi / L ≤ |k|
+@dirichlet_capacity_le_bekenstein : ∀ {N : ℕ} (env : DirichletModeEnv N),
+  ↑N * Real.log 2 ≤ bekensteinBound env.R env.branchEnergy
+@casBroadcast_objectivity_dirichlet : ∀ {N : ℕ},
+  0 < N →
+    ∀ (env : DirichletModeEnv N) (δ : ℝ),
+      0 ≤ δ →
+        δ < 1 →
+          (∀ (F : Finset (Fin N)), (casBroadcastSetup N).S_fragment F ≤ ↑F.card * Real.log 2) →
+            (∃ F, fragmentMutualInfo (casBroadcastSetup N) F ≥ (1 - δ) * (casBroadcastSetup N).system_entropy) →
+              redundancy (casBroadcastSetup N) δ * ((1 - δ) * (casBroadcastSetup N).system_entropy) ≤
+                2 * bekensteinBound env.R env.branchEnergy
+'PhysProof.QuantumDarwinism.RegionCapacityProbe4.horizonBits_fit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.RegionCapacityProbe4.planck_pixel_violates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.RegionCapacityProbe4.finite_casini_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.RegionCapacityProbe4.dirichlet_capacity_le_bekenstein' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.RegionCapacityProbe4.casBroadcast_objectivity_dirichlet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.RegionCapacityProbe4.dirichlet_mode_wavenumber_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

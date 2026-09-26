@@ -1,8 +1,9 @@
 {
- "generated": "2026-09-25T23:54:00.099459+00:00",
- "lean_max_mtime": 1790047431.3432586,
- "scanned": 20321,
- "pure": 19582,
+ "query_scope": "declaring-module-v1",
+ "generated": "2026-09-26T00:21:13.193943+00:00",
+ "lean_max_mtime": 1790381631.940076,
+ "scanned": 20494,
+ "pure": 19755,
  "impure_count": 739,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
@@ -7173,7 +7174,7 @@
    "impure": 5
   },
   "PhysProof.Algebra.LieGroup.MatrixLieGroup": {
-   "pure": 65,
+   "pure": 66,
    "impure": 2
   },
   "PhysProof.Algebra.LieGroup.Representations": {
@@ -7193,7 +7194,7 @@
    "impure": 0
   },
   "PhysProof.Analysis.Distribution.OVDAdjointCounterexample": {
-   "pure": 42,
+   "pure": 43,
    "impure": 0
   },
   "PhysProof.Analysis.Distribution.OperatorValuedDistribution": {
@@ -7241,7 +7242,7 @@
    "impure": 0
   },
   "PhysProof.Analysis.Measure.Cylindrical": {
-   "pure": 43,
+   "pure": 47,
    "impure": 1
   },
   "PhysProof.Analysis.Measure.SignedRiesz": {
@@ -7281,7 +7282,7 @@
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.Adjoint": {
-   "pure": 14,
+   "pure": 15,
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.AnalyticVector": {
@@ -7305,7 +7306,7 @@
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus": {
-   "pure": 71,
+   "pure": 100,
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.BorelPVM": {
@@ -7429,7 +7430,7 @@
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit": {
-   "pure": 37,
+   "pure": 41,
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.SpectralMeasure": {
@@ -7621,7 +7622,7 @@
    "impure": 0
   },
   "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation": {
-   "pure": 244,
+   "pure": 245,
    "impure": 5
   },
   "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection": {
@@ -7741,7 +7742,7 @@
    "impure": 0
   },
   "PhysProof.Foundations.ItFromBit.Brainfuck": {
-   "pure": 213,
+   "pure": 222,
    "impure": 0
   },
   "PhysProof.Foundations.ItFromBit.Compiler": {
@@ -7753,7 +7754,7 @@
    "impure": 2
   },
   "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation": {
-   "pure": 110,
+   "pure": 111,
    "impure": 6
   },
   "PhysProof.Foundations.ItFromBit.GapCorrectnessFrames": {
@@ -8000,6 +8001,10 @@
    "pure": 34,
    "impure": 0
   },
+  "PhysProof.Foundations.TrianglePattern": {
+   "pure": 38,
+   "impure": 0
+  },
   "PhysProof.Foundations.Units": {
    "pure": 165,
    "impure": 0
@@ -8113,7 +8118,7 @@
    "impure": 0
   },
   "PhysProof.Geometry.FiberBundle.UnitaryBundleLift": {
-   "pure": 176,
+   "pure": 177,
    "impure": 0
   },
   "PhysProof.Geometry.FiberBundle.UnitaryBundleLiftStatementAudit": {
@@ -8142,6 +8147,14 @@
   },
   "PhysProof.Mathlib.MatrixMeasurableSpace": {
    "pure": 3,
+   "impure": 0
+  },
+  "PhysProof.Mathlib.PermanentPosSemidef": {
+   "pure": 5,
+   "impure": 0
+  },
+  "PhysProof.Mathlib.SchurHadamard": {
+   "pure": 7,
    "impure": 0
   },
   "PhysProof.Mathlib.SymMapDescent": {
@@ -8253,7 +8266,7 @@
    "impure": 0
   },
   "PhysProof.Physics.GUT.SymmetryBreaking": {
-   "pure": 45,
+   "pure": 46,
    "impure": 4
   },
   "PhysProof.Physics.QFT.Axioms.CPTTheorem": {
@@ -8385,11 +8398,11 @@
    "impure": 0
   },
   "PhysProof.Physics.QFT.FreeField.FockSpace": {
-   "pure": 207,
+   "pure": 208,
    "impure": 161
   },
   "PhysProof.Physics.QFT.FreeField.ScalarField": {
-   "pure": 68,
+   "pure": 70,
    "impure": 30
   },
   "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser": {
@@ -8402,6 +8415,10 @@
   },
   "PhysProof.Physics.Quantum.BekensteinBound": {
    "pure": 9,
+   "impure": 0
+  },
+  "PhysProof.Physics.Quantum.BellTheorem": {
+   "pure": 37,
    "impure": 0
   },
   "PhysProof.Physics.Quantum.BuzekHillery": {
@@ -8512,16 +8529,24 @@
    "pure": 1,
    "impure": 11
   },
+  "PhysProof.Util.AssertNotAxiom": {
+   "pure": 4,
+   "impure": 0
+  },
   "PhysProof.Util.AssertNotVacuous": {
-   "pure": 6,
+   "pure": 7,
+   "impure": 0
+  },
+  "PhysProof.Util.AssertPureKernel": {
+   "pure": 1,
    "impure": 0
   },
   "PhysProof.Util.AxiomCarriers": {
-   "pure": 13,
+   "pure": 20,
    "impure": 0
   },
   "PhysProof.Util.AxiomCooccurrence": {
-   "pure": 8,
+   "pure": 12,
    "impure": 0
   },
   "PhysProof.Validation.AwarenessTest": {
@@ -8686,6 +8711,10 @@
   },
   "PhysProof.Validation.ParticlePhysics.CPViolationTest": {
    "pure": 41,
+   "impure": 0
+  },
+  "PhysProof.Validation.ParticlePhysics.ConstructiveQFTTest": {
+   "pure": 13,
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.ElectronGMinus2Test": {
