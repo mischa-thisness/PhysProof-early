@@ -1,9 +1,9 @@
 {
- "generated": "2026-09-19T22:38:28.891694+00:00",
- "lean_max_mtime": 1789857444.3108144,
- "scanned": 20206,
- "pure": 19466,
- "impure_count": 740,
+ "generated": "2026-09-25T23:54:00.099459+00:00",
+ "lean_max_mtime": 1790047431.3432586,
+ "scanned": 20321,
+ "pure": 19582,
+ "impure_count": 739,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -4396,12 +4396,6 @@
     "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom"
    ]
   },
-  "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.countEigsBelow_eq_spectrum_count": {
-   "module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
-   "axioms": [
-    "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.countEigsBelow_eq_spectrum_count"
-   ]
-  },
   "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_nonzero_tail": {
    "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
    "axioms": [
@@ -7160,9 +7154,6 @@
   "PhysProof.scan_iter_frame_255._native.native_decide.ax_1_1": [
    "PhysProof.scan_iter_frame_255"
   ],
-  "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.countEigsBelow_eq_spectrum_count": [
-   "_private.PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral.0.PhysProof.countEigsBelow_eq_spectrum_count"
-  ],
   "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative.0.PhysProof.add_nonzero_monotone_check._native.native_decide.ax_1_1": [
    "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative.0.PhysProof.add_nonzero_monotone_check"
   ],
@@ -7311,6 +7302,10 @@
   },
   "PhysProof.Analysis.UnboundedOperator.Basic": {
    "pure": 26,
+   "impure": 0
+  },
+  "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus": {
+   "pure": 71,
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.BorelPVM": {
@@ -7623,7 +7618,7 @@
   },
   "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral": {
    "pure": 201,
-   "impure": 1
+   "impure": 0
   },
   "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation": {
    "pure": 244,
@@ -7635,6 +7630,10 @@
   },
   "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence": {
    "pure": 25,
+   "impure": 0
+  },
+  "PhysProof.Foundations.ComputableAnalysis.SturmCount": {
+   "pure": 45,
    "impure": 0
   },
   "PhysProof.Foundations.ConstructorTheory.ImpossibilityTriangle": {

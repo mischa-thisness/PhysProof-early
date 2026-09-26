@@ -1,16 +1,16 @@
 {
-  "generated": "2026-09-19T15:16:48.003491",
+  "generated": "2026-09-25T17:36:25.558321",
   "stats": {
     "total": 8,
     "open": 7,
     "orphaned": 1,
     "total_sorry_tokens": 8,
-    "done": 644,
+    "done": 649,
     "done_historical": 821,
     "provenance_census": {
-      "present": 670,
-      "axiomatized": 4,
-      "vanished": 127,
+      "present": 666,
+      "axiomatized": 3,
+      "vanished": 132,
       "missing": 23,
       "unverifiable": 0
     },
@@ -94,7 +94,7 @@
         "done_tokens": 4
       }
     },
-    "done_scanner_raw": 667,
+    "done_scanner_raw": 663,
     "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
@@ -3223,7 +3223,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "sorry_transitive",
+      "proof_kind": "genuine",
       "attempt_history": [
         {
           "session": 904,
@@ -3270,7 +3270,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "sorry_transitive",
+      "proof_kind": "genuine",
       "attempt_history": [
         {
           "session": 904,
@@ -3317,7 +3317,7 @@
       "strategy": "Define \u03c6*(f) on D using the inner product identity.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "sorry_transitive",
+      "proof_kind": "genuine",
       "provenance": "present"
     },
     {
@@ -5728,7 +5728,7 @@
           "session_label": "905m"
         }
       ],
-      "provenance": "axiomatized",
+      "provenance": "vanished",
       "last_attempt_session": 905
     },
     {
@@ -5798,8 +5798,8 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "attempts": 0,
@@ -5833,8 +5833,8 @@
       "strategy": "",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "attempts": 0,
@@ -5868,8 +5868,8 @@
       "strategy": "",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "attempts": 0,
@@ -5903,8 +5903,8 @@
       "strategy": "",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "warrant_empty",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "attempts": 1,
@@ -9555,7 +9555,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T23:11:26.036160",
       "last_attempt_notes": "",
-      "line": 2341,
+      "line": 2329,
       "missing_typeclasses": [],
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9603,7 +9603,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 94] [success] 65 lines. Time-reversal G'(t)=G(-t), Stone quotient t\u207b\u00b9\u2192-(\u2212t)\u207b\u00b9, domain transfer G'.gen = -G.gen.",
-      "line": 2559,
+      "line": 2547,
       "missing_typeclasses": [],
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9619,7 +9619,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2786,
+      "line": 2774,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -9656,7 +9656,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3355,
+      "line": 3343,
       "name": "theorem stones_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "stones_theorem_unconditional",
@@ -11137,7 +11137,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 2554,
+      "line": 2534,
       "name": "theorem bisectLimit_is_eigenvalue",
       "kind": "theorem",
       "decl_name": "bisectLimit_is_eigenvalue",
@@ -11191,7 +11191,7 @@
           "timestamp": "2026-09-19T10:13:16.477006"
         }
       ],
-      "proof_kind": "sorry_transitive",
+      "proof_kind": "genuine",
       "provenance": "present",
       "calibration_source": "auto-calibrate (de-escalation)",
       "last_attempt_session": 905,
@@ -11199,7 +11199,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 2577,
+      "line": 2557,
       "name": "theorem bisectNth_converges_to_ith",
       "kind": "theorem",
       "decl_name": "bisectNth_converges_to_ith",
@@ -11253,7 +11253,7 @@
           "timestamp": "2026-09-19T10:13:16.571620"
         }
       ],
-      "proof_kind": "sorry_transitive",
+      "proof_kind": "genuine",
       "provenance": "present",
       "calibration_source": "auto-calibrate (de-escalation)",
       "last_attempt_session": 905,
@@ -11291,7 +11291,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 92] [success] definition filled as eigs[1] - eigs[0] via ComputableReal.sub. Structurally correct, inherits from computableEigenvalues.",
-      "line": 2661,
+      "line": 2641,
       "missing_typeclasses": [],
       "name": "def RatHermitian.computableSpectralGap",
       "reference": "",
@@ -11307,7 +11307,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 2785,
+      "line": 2765,
       "name": "theorem truncation_eigenvalue_upper_bound",
       "kind": "theorem",
       "decl_name": "truncation_eigenvalue_upper_bound",
@@ -11346,7 +11346,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 2834,
+      "line": 2814,
       "name": "theorem truncation_eigenvalue_upper_bound_unconditional",
       "kind": "theorem",
       "decl_name": "truncation_eigenvalue_upper_bound_unconditional",
@@ -38239,7 +38239,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 877,
+      "line": 878,
       "name": "theorem spectralBridge",
       "kind": "theorem",
       "decl_name": "spectralBridge",
@@ -38274,7 +38274,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 938,
+      "line": 939,
       "name": "theorem montgomeryPairCorrelation",
       "kind": "theorem",
       "decl_name": "montgomeryPairCorrelation",
@@ -38312,7 +38312,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 966,
+      "line": 967,
       "name": "theorem connesTraceFormula",
       "kind": "theorem",
       "decl_name": "connesTraceFormula",
@@ -42005,7 +42005,7 @@
       "blocks": [],
       "blockedBy": [],
       "desc": "Proves the constructive diagonal PVM satisfies the clamp-grade representation predicate PVMRepresentsC for the maximal diagonal operator diagOpMax (diagPVM_representsC_diagOpMax, s732) \u2014 domain equality plus strong-form value agreement over the axiom-free clampedIntegralUnbounded \u2014 and packages it as the certified SpectralMeasure diagOpMaxSpectralMeasure. The measurable-grade instances were deleted s888 (prop-2026-08-12-009): their statements carried the two kernel-refuted PVM axioms and their clamp successors had superseded every consumer.",
-      "relevance": "The first representation instance in the repository produced by construction rather than by spectral_theorem_axiom \u2014 it removed that axiom from the Berry-Keating closure in Targets/RiemannHypothesis.lean. Domain equality is a Parseval argument (clamped integrals norm-bounded iff lam\u00b7x \u2208 \u2113\u00b2); value agreement kills the clamp deficit with the s717 vanishing-tail lemma. The clamp instance carries NO PVM Mathlib-debt axiom at all (certified in PVMIntegrationAxiomAudit.lean).",
+      "relevance": "The first representation instance in the repository produced by construction rather than by spectral_theorem_axiom \u2014 it removed that axiom from the Berry-Keating closure in Targets/RiemannHypothesis.lean. Domain equality is a Parseval argument (clamped integrals norm-bounded iff lam\u00b7x \u2208 \u2113\u00b2); value agreement kills the clamp deficit with the s717 vanishing-tail lemma. The clamp instance carries NO PVM-integration axiom at all (certified in PVMIntegrationAxiomAudit.lean; the two it was checked against were kernel-refuted, not debt, and are deleted as of s906).",
       "ref": "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean, PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean, PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean, PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
       "integrity": "100",
       "findings": "0",
@@ -42398,7 +42398,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -44771,7 +44771,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },

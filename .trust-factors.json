@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-19T22:51:43.095265+00:00",
+  "generated": "2026-09-25T23:54:53.716030+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -7,7 +7,8 @@
       "specified": 30.0,
       "vacuous": 0.0,
       "warrant_empty": 0.0,
-      "inhabitation_only": 0.0
+      "inhabitation_only": 0.0,
+      "sorry_transitive": 0.0
     },
     "axiom_level_weights": {
       "0": 1.0,
@@ -1058,9 +1059,9 @@
       "name": "adjointFieldMap_vec",
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
       "status": "done",
-      "proof_kind": "sorry_transitive",
-      "base": 0.0,
-      "base_reason": "proof_kind=sorry_transitive (unrecognized\u21920)",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -1069,17 +1070,17 @@
         }
       ],
       "bonus": [],
-      "score": 0.0,
-      "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))",
+      "score": 85.0,
+      "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
     {
       "name": "adjointFieldMap_vec_spec",
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
       "status": "done",
-      "proof_kind": "sorry_transitive",
-      "base": 0.0,
-      "base_reason": "proof_kind=sorry_transitive (unrecognized\u21920)",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -1088,17 +1089,17 @@
         }
       ],
       "bonus": [],
-      "score": 0.0,
-      "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))",
+      "score": 85.0,
+      "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
     {
       "name": "adjoint",
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
       "status": "done",
-      "proof_kind": "sorry_transitive",
-      "base": 0.0,
-      "base_reason": "proof_kind=sorry_transitive (unrecognized\u21920)",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -1107,8 +1108,8 @@
         }
       ],
       "bonus": [],
-      "score": 0.0,
-      "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))",
+      "score": 85.0,
+      "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
     {
@@ -2189,82 +2190,6 @@
       "bonus": [],
       "score": 72.2,
       "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
-      "name": "stepApprox_convergence",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "status": "done",
-      "proof_kind": "warrant_empty",
-      "base": 0.0,
-      "base_reason": "proof_kind=warrant_empty",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 1.0,
-          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
-        }
-      ],
-      "bonus": [],
-      "score": 0.0,
-      "dominant_factor": "base(proof_kind=warrant_empty)",
-      "cross_reports": []
-    },
-    {
-      "name": "integralBounded",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "status": "done",
-      "proof_kind": "warrant_empty",
-      "base": 0.0,
-      "base_reason": "proof_kind=warrant_empty",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 1.0,
-          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
-        }
-      ],
-      "bonus": [],
-      "score": 0.0,
-      "dominant_factor": "base(proof_kind=warrant_empty)",
-      "cross_reports": []
-    },
-    {
-      "name": "integralBounded_comp",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "status": "done",
-      "proof_kind": "warrant_empty",
-      "base": 0.0,
-      "base_reason": "proof_kind=warrant_empty",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 1.0,
-          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
-        }
-      ],
-      "bonus": [],
-      "score": 0.0,
-      "dominant_factor": "base(proof_kind=warrant_empty)",
-      "cross_reports": []
-    },
-    {
-      "name": "integralBounded_adjoint",
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "status": "done",
-      "proof_kind": "warrant_empty",
-      "base": 0.0,
-      "base_reason": "proof_kind=warrant_empty",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 1.0,
-          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
-        }
-      ],
-      "bonus": [],
-      "score": 0.0,
-      "dominant_factor": "base(proof_kind=warrant_empty)",
       "cross_reports": []
     },
     {
@@ -3484,9 +3409,9 @@
       "name": "bisectLimit_is_eigenvalue",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
       "status": "done",
-      "proof_kind": "sorry_transitive",
-      "base": 0.0,
-      "base_reason": "proof_kind=sorry_transitive (unrecognized\u21920)",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -3495,17 +3420,17 @@
         }
       ],
       "bonus": [],
-      "score": 0.0,
-      "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))",
+      "score": 85.0,
+      "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
     {
       "name": "bisectNth_converges_to_ith",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
       "status": "done",
-      "proof_kind": "sorry_transitive",
-      "base": 0.0,
-      "base_reason": "proof_kind=sorry_transitive (unrecognized\u21920)",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -3514,8 +3439,8 @@
         }
       ],
       "bonus": [],
-      "score": 0.0,
-      "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))",
+      "score": 85.0,
+      "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
     {
@@ -7220,7 +7145,7 @@
       "status": "done",
       "proof_kind": "sorry_transitive",
       "base": 0.0,
-      "base_reason": "proof_kind=sorry_transitive (unrecognized\u21920)",
+      "base_reason": "proof_kind=sorry_transitive",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -7235,7 +7160,7 @@
         }
       ],
       "score": 5.0,
-      "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))",
+      "dominant_factor": "base(proof_kind=sorry_transitive)",
       "cross_reports": []
     },
     {
@@ -7244,7 +7169,7 @@
       "status": "done",
       "proof_kind": "sorry_transitive",
       "base": 0.0,
-      "base_reason": "proof_kind=sorry_transitive (unrecognized\u21920)",
+      "base_reason": "proof_kind=sorry_transitive",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -7259,7 +7184,7 @@
         }
       ],
       "score": 5.0,
-      "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))",
+      "dominant_factor": "base(proof_kind=sorry_transitive)",
       "cross_reports": []
     },
     {
@@ -7268,7 +7193,7 @@
       "status": "done",
       "proof_kind": "sorry_transitive",
       "base": 0.0,
-      "base_reason": "proof_kind=sorry_transitive (unrecognized\u21920)",
+      "base_reason": "proof_kind=sorry_transitive",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -7283,7 +7208,7 @@
         }
       ],
       "score": 5.0,
-      "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))",
+      "dominant_factor": "base(proof_kind=sorry_transitive)",
       "cross_reports": []
     },
     {
@@ -7292,7 +7217,7 @@
       "status": "done",
       "proof_kind": "sorry_transitive",
       "base": 0.0,
-      "base_reason": "proof_kind=sorry_transitive (unrecognized\u21920)",
+      "base_reason": "proof_kind=sorry_transitive",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -7307,7 +7232,7 @@
         }
       ],
       "score": 5.0,
-      "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))",
+      "dominant_factor": "base(proof_kind=sorry_transitive)",
       "cross_reports": []
     },
     {
@@ -7316,7 +7241,7 @@
       "status": "done",
       "proof_kind": "sorry_transitive",
       "base": 0.0,
-      "base_reason": "proof_kind=sorry_transitive (unrecognized\u21920)",
+      "base_reason": "proof_kind=sorry_transitive",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -7331,7 +7256,7 @@
         }
       ],
       "score": 5.0,
-      "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))",
+      "dominant_factor": "base(proof_kind=sorry_transitive)",
       "cross_reports": []
     },
     {
@@ -11499,7 +11424,7 @@
       "status": "done",
       "proof_kind": "sorry_transitive",
       "base": 0.0,
-      "base_reason": "proof_kind=sorry_transitive (unrecognized\u21920)",
+      "base_reason": "proof_kind=sorry_transitive",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -11514,7 +11439,7 @@
         }
       ],
       "score": 5.0,
-      "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))",
+      "dominant_factor": "base(proof_kind=sorry_transitive)",
       "cross_reports": []
     },
     {
@@ -11552,7 +11477,7 @@
       "status": "done",
       "proof_kind": "sorry_transitive",
       "base": 0.0,
-      "base_reason": "proof_kind=sorry_transitive (unrecognized\u21920)",
+      "base_reason": "proof_kind=sorry_transitive",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -11567,7 +11492,7 @@
         }
       ],
       "score": 5.0,
-      "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))",
+      "dominant_factor": "base(proof_kind=sorry_transitive)",
       "cross_reports": []
     },
     {
@@ -15668,10 +15593,10 @@
     }
   ],
   "stats": {
-    "count": 710,
-    "excluded_stale": 154,
+    "count": 706,
+    "excluded_stale": 158,
     "decile_histogram": [
-      90,
+      81,
       114,
       71,
       11,
@@ -15679,44 +15604,19 @@
       1,
       30,
       12,
-      44,
+      49,
       239
     ],
-    "decile_sparkline": "\u2583\u2584\u2582 \u2583 \u2581 \u2581\u2588",
-    "mean": 53.29,
+    "decile_sparkline": "\u2583\u2584\u2582 \u2583 \u2581 \u2582\u2588",
+    "mean": 54.2,
     "median": 45.0,
-    "count_below_50": 384,
-    "done_count_below_50": 344,
+    "count_below_50": 375,
+    "done_count_below_50": 335,
     "ten_lowest": [
       {
         "name": "Wightman_to_OS",
         "score": 0.0,
         "dominant_factor": "base(proof_kind=inhabitation_only)"
-      },
-      {
-        "name": "adjoint",
-        "score": 0.0,
-        "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))"
-      },
-      {
-        "name": "adjointFieldMap_vec",
-        "score": 0.0,
-        "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))"
-      },
-      {
-        "name": "adjointFieldMap_vec_spec",
-        "score": 0.0,
-        "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))"
-      },
-      {
-        "name": "bisectLimit_is_eigenvalue",
-        "score": 0.0,
-        "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))"
-      },
-      {
-        "name": "bisectNth_converges_to_ith",
-        "score": 0.0,
-        "dominant_factor": "base(proof_kind=sorry_transitive (unrecognized\u21920))"
       },
       {
         "name": "geometry_to_gravity_unconditional",
@@ -15734,15 +15634,40 @@
         "dominant_factor": "base(proof_kind=inhabitation_only)"
       },
       {
-        "name": "integralBounded",
+        "name": "quantumDiscord_nonneg",
         "score": 0.0,
-        "dominant_factor": "base(proof_kind=warrant_empty)"
+        "dominant_factor": "base(proof_kind=vacuous)"
+      },
+      {
+        "name": "killingForm_negative_definite",
+        "score": 1.6,
+        "dominant_factor": "axiom_closure_min_level"
+      },
+      {
+        "name": "OS_massGap_implies_Wightman_massGap",
+        "score": 4.1,
+        "dominant_factor": "axiom_closure_min_level"
+      },
+      {
+        "name": "OS_reconstruction",
+        "score": 4.1,
+        "dominant_factor": "axiom_closure_min_level"
+      },
+      {
+        "name": "gribov_no_global_gauge",
+        "score": 4.1,
+        "dominant_factor": "axiom_closure_min_level"
+      },
+      {
+        "name": "neural_extends_bf_gap_detection",
+        "score": 4.1,
+        "dominant_factor": "axiom_closure_min_level"
       }
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-09-19T22:28:42.549054+00:00",
-    "prev_mean": 53.29,
+    "prev_generated": "2026-09-25T23:54:46.265309+00:00",
+    "prev_mean": 54.2,
     "mean_delta": 0.0,
     "changed": 0,
     "new_declarations": [],
