@@ -79,6 +79,8 @@ polynomial exactly (it is a lossless fingerprint, not a checksum).
 * `vonNeumannEntropy_diagonal` — **the bridge**: `S(diag p) = H(p)`.
 * `casBroadcastSetupH` — the Shannon-pinned classical-broadcast setup
   (mirrors `casBroadcastSetup` with computed oracles).
+* `casBroadcastH_arakiLieb` / `_cap` / `_ne` / `_redundancy` (s912) — the
+  objectivity-bound premises at `L = H p` and `R_δ = N`, for every `p`.
 
 Proof route for the bridge (multiset-of-roots):
 `charpoly (diag p) = ∏(X - C pᵢ)` (coordinate basis + `Matrix.charpoly_diagonal`)
@@ -274,6 +276,94 @@ theorem casBroadcastH_plateau (N : ℕ) (p : FinDist (Fin 2))
   rw [if_neg hFe]
   ring
 
+/-! ### The objectivity-bound premises on the Shannon-pinned broadcast (s912)
+
+The three oracle-level premises of `objectivity_geometrically_bounded`
+(`hAL`, `hcap` at `L = H p`, `hne`) and the redundancy `R_δ = N`, each proved
+ONCE here for every distribution `p`, so downstream witnesses
+(`RegionCapacity.lean`) cite them instead of re-deriving them. -/
+
+/-- Araki–Lieb direction at the oracle level on the Shannon-pinned broadcast:
+    `S(ρ_S) − S(ρ_F) ≤ S(ρ_SF)` for every fragment. -/
+theorem casBroadcastH_arakiLieb (N : ℕ) (p : FinDist (Fin 2)) (F : Finset (Fin N)) :
+    (casBroadcastSetupH N p).system_entropy - (casBroadcastSetupH N p).S_fragment F ≤
+      (casBroadcastSetupH N p).S_system_fragment F := by
+  change H p - (if F = ∅ then (0 : ℝ) else H p) ≤ H p
+  have := H_nonneg p
+  split <;> linarith
+
+/-- Capacity coupling at `L = H p`: a fragment's entropy is at most
+    `|F| · H p`. -/
+theorem casBroadcastH_cap (N : ℕ) (p : FinDist (Fin 2)) (F : Finset (Fin N)) :
+    (casBroadcastSetupH N p).S_fragment F ≤ (F.card : ℝ) * H p := by
+  change (if F = ∅ then (0 : ℝ) else H p) ≤ (F.card : ℝ) * H p
+  have hH := H_nonneg p
+  by_cases hFe : F = ∅
+  · subst hFe; rw [if_pos rfl]; simp
+  · have hcard : (1 : ℝ) ≤ (F.card : ℝ) := by
+      exact_mod_cast Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hFe)
+    rw [if_neg hFe]; nlinarith
+
+/-- Non-vacuity: a single fragment already meets the `(1-δ)` threshold (it sits
+    on the classical plateau). -/
+theorem casBroadcastH_ne (N : ℕ) (hN : 1 ≤ N) (p : FinDist (Fin 2)) (δ : ℝ) (hδ0 : 0 ≤ δ) :
+    ∃ F : Finset (Fin N),
+      fragmentMutualInfo (casBroadcastSetupH N p) F ≥
+        (1 - δ) * (casBroadcastSetupH N p).system_entropy := by
+  refine ⟨{(⟨0, hN⟩ : Fin N)}, ?_⟩
+  rw [casBroadcastH_plateau N p _ (Finset.singleton_ne_empty _)]
+  have := H_nonneg p
+  change H p ≥ (1 - δ) * H p
+  nlinarith
+
+/-- The Shannon-pinned broadcast at any nondegenerate `p` has minimal
+    sufficient fraction `1/N` (mirror of `casBroadcast_minSufficientFraction`,
+    with `0 < H p` in place of `mixedQubit` positivity). -/
+theorem casBroadcastH_minSufficientFraction (N : ℕ) (hN : 1 ≤ N) (p : FinDist (Fin 2))
+    (hH : 0 < H p) (δ : ℝ) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) :
+    minSufficientFraction (casBroadcastSetupH N p) δ = 1 / N := by
+  have hN0 : 0 < N := hN
+  have hN_pos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr hN0
+  have hI_empty : fragmentMutualInfo (casBroadcastSetupH N p) ∅ = 0 := by
+    change H p + (if (∅ : Finset (Fin N)) = ∅ then (0 : ℝ) else H p) - H p = 0
+    rw [if_pos rfl]; ring
+  have hmem : fragmentMutualInfo (casBroadcastSetupH N p) {(⟨0, hN0⟩ : Fin N)} ≥
+      (1 - δ) * (casBroadcastSetupH N p).system_entropy := by
+    rw [casBroadcastH_plateau N p _ (Finset.singleton_ne_empty _)]
+    change H p ≥ (1 - δ) * H p
+    nlinarith
+  unfold minSufficientFraction
+  apply le_antisymm
+  · apply csInf_le
+    · refine ⟨0, ?_⟩
+      rintro y ⟨F, hF, rfl⟩
+      positivity
+    · refine ⟨{(⟨0, hN0⟩ : Fin N)}, hmem, ?_⟩
+      rw [Finset.card_singleton]
+      norm_num
+  · apply le_csInf
+    · exact ⟨_, {(⟨0, hN0⟩ : Fin N)}, hmem, rfl⟩
+    · rintro y ⟨F, hF, rfl⟩
+      have hFe : F ≠ ∅ := by
+        intro hFempty
+        subst hFempty
+        rw [hI_empty] at hF
+        have hF' : (0 : ℝ) ≥ (1 - δ) * H p := hF
+        have hpos := mul_pos (by linarith : (0:ℝ) < 1 - δ) hH
+        linarith
+      have hcard : (1 : ℝ) ≤ (F.card : ℝ) := by
+        exact_mod_cast Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hFe)
+      rw [div_le_div_iff₀ hN_pos hN_pos]
+      exact mul_le_mul_of_nonneg_right hcard hN_pos.le
+
+/-- **Redundancy of the Shannon-pinned broadcast**: `R_δ = N` for every
+    nondegenerate `p` (mirror of `casBroadcast_redundancy`). -/
+theorem casBroadcastH_redundancy (N : ℕ) (hN : 1 ≤ N) (p : FinDist (Fin 2))
+    (hH : 0 < H p) (δ : ℝ) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) :
+    redundancy (casBroadcastSetupH N p) δ = N := by
+  unfold redundancy
+  rw [casBroadcastH_minSufficientFraction N hN p hH δ hδ0 hδ1, one_div_one_div]
+
 /-! ## Part V: The first computed von Neumann entropy of a named state
 
 `mixedQubit` (ObjectivityBound.lean) has carried only POSITIVITY since
@@ -373,6 +463,11 @@ example (p : FinDist (Fin 2)) :
 #check @vonNeumannEntropy_diagonal
 #check @casBroadcastSetupH
 #check @casBroadcastH_plateau
+#check @casBroadcastH_arakiLieb
+#check @casBroadcastH_cap
+#check @casBroadcastH_ne
+#check @casBroadcastH_minSufficientFraction
+#check @casBroadcastH_redundancy
 #check @uniformTwo
 #check @H_uniformTwo
 #check @mixedQubit_eq_diagonal
@@ -390,6 +485,11 @@ assert_no_sorry QuantumDarwinism.toMatrix_diagonalOp
 assert_no_sorry QuantumDarwinism.charpoly_diagonalOp
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_diagonal
 assert_no_sorry QuantumDarwinism.casBroadcastH_plateau
+assert_no_sorry QuantumDarwinism.casBroadcastH_arakiLieb
+assert_no_sorry QuantumDarwinism.casBroadcastH_cap
+assert_no_sorry QuantumDarwinism.casBroadcastH_ne
+assert_no_sorry QuantumDarwinism.casBroadcastH_minSufficientFraction
+assert_no_sorry QuantumDarwinism.casBroadcastH_redundancy
 assert_no_sorry QuantumDarwinism.H_uniformTwo
 assert_no_sorry QuantumDarwinism.mixedQubit_eq_diagonal
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_mixedQubit
@@ -406,6 +506,10 @@ end PhysProof
 namespace PhysProof.QuantumDarwinism
 assert_pure_kernel vonNeumannEntropy_diagonal
 assert_pure_kernel casBroadcastH_plateau
+assert_pure_kernel casBroadcastH_arakiLieb
+assert_pure_kernel casBroadcastH_cap
+assert_pure_kernel casBroadcastH_ne
+assert_pure_kernel casBroadcastH_redundancy
 assert_pure_kernel H_uniformTwo
 assert_pure_kernel mixedQubit_eq_diagonal
 assert_pure_kernel vonNeumannEntropy_mixedQubit

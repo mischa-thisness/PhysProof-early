@@ -216,6 +216,7 @@ import PhysProof.Physics.Quantum.MerminGHZ
 import PhysProof.Physics.Quantum.BuzekHillery
 import PhysProof.Physics.Quantum.CloningOptimality
 import PhysProof.Physics.Quantum.MandelstamTammConstant
+import PhysProof.Physics.Quantum.DirichletBox
 
 -- Physics: Cosmology — Quantum Cyclic Universe (Carroll-Diachenko-Dulani 2026, arXiv:2605.30405)
 import PhysProof.Physics.Cosmology.CyclicUniverse.Spectrum
@@ -339,6 +340,8 @@ import PhysProof.Foundations.QuantumDarwinism.DiagonalEntropy
 import PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast
 import PhysProof.Foundations.QuantumDarwinism.CausalRecords
 import PhysProof.Foundations.QuantumDarwinism.EmergenceChain
+import PhysProof.Foundations.QuantumDarwinism.DiagonalEnergy
+import PhysProof.Foundations.QuantumDarwinism.RegionCapacity
 
 -- Foundations: Awareness (Phase 10 — The Participatory Proof, Papers/awareness/)
 import PhysProof.Foundations.Awareness.Core
@@ -775,6 +778,64 @@ assert_axiom_carriers_confined_matching
 -- SpectralGeneralCaseAudit.lean), and the two Yang-Mills headlines keep their
 -- honest, named axiom dependencies (`compact_simple_classification`, the Clay
 -- axiom), which the confinement gate above still pins two-sided.
+
+-- ============================================================
+-- The region-capacity witness is pure kernel (s912)
+-- ============================================================
+-- `objectivity_geometrically_bounded` (ObjectivityBound.lean) had ZERO
+-- instantiations until s912; RegionCapacity.lean is its first use, with the
+-- confinement premise hBek DERIVED from a resonator model (Wronskian frequency
+-- floor + computed excitation energy) rather than assumed. The whole chain —
+-- the floor lemma, the energy expectation, both hBek derivations, the
+-- headlines, the Gibbs-corrected form, the three can-fail controls and the
+-- two regime disclosures — rests on propext, Classical.choice and Quot.sound
+-- alone.
+--
+-- WHY HERE AND NOT ONLY IN THE LEAF MODULES. A guard reads the environment of
+-- the file it sits in (the s906 gate-blind-spot finding). The leaf modules
+-- carry their own guards, which pin the declarations as compiled there; this
+-- block pins the same names from the root, which imports the whole library, so
+-- the invariant is checked in the one environment every consumer shares.
+assert_no_sorry PhysProof.dirichlet_mode_quantized
+assert_no_sorry PhysProof.dirichlet_mode_wavenumber_ge
+assert_no_sorry PhysProof.QuantumDarwinism.energy_floor_diag
+assert_no_sorry PhysProof.QuantumDarwinism.energyExp_diagonal
+assert_no_sorry PhysProof.QuantumDarwinism.hBek_dualRail
+assert_no_sorry PhysProof.QuantumDarwinism.hBek_dualRail_casimir
+assert_no_sorry PhysProof.QuantumDarwinism.hBek_singleRail_uniform_casimir
+assert_no_sorry PhysProof.QuantumDarwinism.hBek_singleRail
+assert_no_sorry PhysProof.QuantumDarwinism.hBek_singleRail_gibbs
+assert_no_sorry PhysProof.QuantumDarwinism.dualRail_objectivity
+assert_no_sorry PhysProof.QuantumDarwinism.dualRail_objectivity_record
+assert_no_sorry PhysProof.QuantumDarwinism.singleRail_objectivity
+assert_no_sorry PhysProof.QuantumDarwinism.singleRail_objectivity_uniform
+assert_no_sorry PhysProof.QuantumDarwinism.singleRail_objectivity_corrected
+assert_no_sorry PhysProof.QuantumDarwinism.singleRail_dilute_breaks
+assert_no_sorry PhysProof.QuantumDarwinism.dualRail_dilute_holds
+assert_no_sorry PhysProof.QuantumDarwinism.dualRail_leak_breaks
+assert_no_sorry PhysProof.QuantumDarwinism.singleRail_leak_breaks
+assert_no_sorry PhysProof.QuantumDarwinism.dualRail_geometry_not_binding
+assert_no_sorry PhysProof.QuantumDarwinism.singleRail_uniform_geometry_not_binding
+assert_pure_kernel PhysProof.dirichlet_mode_quantized
+assert_pure_kernel PhysProof.dirichlet_mode_wavenumber_ge
+assert_pure_kernel PhysProof.QuantumDarwinism.energy_floor_diag
+assert_pure_kernel PhysProof.QuantumDarwinism.energyExp_diagonal
+assert_pure_kernel PhysProof.QuantumDarwinism.hBek_dualRail
+assert_pure_kernel PhysProof.QuantumDarwinism.hBek_dualRail_casimir
+assert_pure_kernel PhysProof.QuantumDarwinism.hBek_singleRail_uniform_casimir
+assert_pure_kernel PhysProof.QuantumDarwinism.hBek_singleRail
+assert_pure_kernel PhysProof.QuantumDarwinism.hBek_singleRail_gibbs
+assert_pure_kernel PhysProof.QuantumDarwinism.dualRail_objectivity
+assert_pure_kernel PhysProof.QuantumDarwinism.dualRail_objectivity_record
+assert_pure_kernel PhysProof.QuantumDarwinism.singleRail_objectivity
+assert_pure_kernel PhysProof.QuantumDarwinism.singleRail_objectivity_uniform
+assert_pure_kernel PhysProof.QuantumDarwinism.singleRail_objectivity_corrected
+assert_pure_kernel PhysProof.QuantumDarwinism.singleRail_dilute_breaks
+assert_pure_kernel PhysProof.QuantumDarwinism.dualRail_dilute_holds
+assert_pure_kernel PhysProof.QuantumDarwinism.dualRail_leak_breaks
+assert_pure_kernel PhysProof.QuantumDarwinism.singleRail_leak_breaks
+assert_pure_kernel PhysProof.QuantumDarwinism.dualRail_geometry_not_binding
+assert_pure_kernel PhysProof.QuantumDarwinism.singleRail_uniform_geometry_not_binding
 
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):

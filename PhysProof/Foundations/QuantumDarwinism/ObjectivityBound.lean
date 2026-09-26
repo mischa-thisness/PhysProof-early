@@ -349,10 +349,15 @@ theorem objectivity_geometrically_bounded
       fragmentMutualInfo setup F ≥ (1 - δ) * setup.system_entropy)
     (R E : ℝ)
     -- Confinement: the environment's capacity fits the region's
-    -- Bekenstein budget. Explicit premise — the region-embedding glue
-    -- the tree does not yet build (cf. the opaque axiom
-    -- `bekenstein_constrains_causet_size` in Pregeometry/CausalSet.lean,
-    -- which names the same missing infrastructure).
+    -- Bekenstein budget. Explicit premise. For a 1-D resonator model
+    -- (each fragment on its own Dirichlet segment ℓ ≤ 2R, E the computed
+    -- excitation energy) it is DERIVED in RegionCapacity.lean
+    -- (`hBek_dualRail`, `hBek_singleRail`, s912), whose
+    -- `dualRail_objectivity` / `singleRail_objectivity` are this
+    -- theorem's first instantiations. General region-embedding glue is
+    -- still not built; the opaque axiom `bekenstein_constrains_causet_size`
+    -- (Pregeometry/CausalSet.lean, a causal-set cardinality bound) is a
+    -- different claim and is untouched by that witness.
     (hBek : (N : ℝ) * L ≤ bekensteinBound R E) :
     redundancy setup δ * ((1 - δ) * setup.system_entropy) ≤
       2 * bekensteinBound R E := by
