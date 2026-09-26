@@ -37,7 +37,7 @@ import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 META_DIR = ROOT / "META"
@@ -579,6 +579,26 @@ def self_test() -> int:
     return 0
 
 
+def _commit_lines(sessions: int) -> List[Tuple[str, str]]:
+    """(sha, line) for every subject/body line of the commits the contract
+    check reads, so a marker hit can name the commit it came from."""
+    try:
+        out = subprocess.run(
+            ["git", "log", f"-{sessions * 4}", "--pretty=format:%H%x00%s%n%b%x01"],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=30, check=False,
+        ).stdout
+    except Exception:
+        return []
+    rows: List[Tuple[str, str]] = []
+    for rec in out.split("\x01"):
+        if "\x00" not in rec:
+            continue
+        sha, text = rec.split("\x00", 1)
+        sha = sha.strip()
+        rows.extend((sha, ln) for ln in text.splitlines() if ln.strip())
+    return rows
+
+
 def check_contract_adherence(sessions: int) -> Dict[str, Any]:
     """Cross-reference git log for level-3/4 actions vs approved proposals."""
     data = _load_json(PROPOSALS, {}) or {}
@@ -618,8 +638,23 @@ def check_contract_adherence(sessions: int) -> Dict[str, Any]:
         (r"(?i)mass[- ]delete|rm\s+-rf\s+PhysProof/", "mass delete"),
     ]
     level4_hits = []
+    level4_evidence = []
     for pattern, label in level4_markers:
-        if re.search(pattern, commit_text):
+        found = False
+        for sha, line in _commit_lines(sessions):
+            for m in re.finditer(pattern, line):
+                # s911: a mention is not an action. "After this merge the mirror
+                # syncs again without a force-push" matched this pattern and the
+                # review FAILED contract adherence with no evidence attached, so
+                # nobody could dispose of it. Negated mentions are skipped, and
+                # every remaining hit carries its commit and line.
+                before = line[max(0, m.start() - 40):m.start()]
+                if re.search(r"(?i)\b(without|no|not|never|avoid(?:ing)?|instead of|refus\w*)\b[^.;]*$", before):
+                    continue
+                found = True
+                level4_evidence.append({"marker": label, "commit": sha[:10],
+                                        "line": line.strip()[:200]})
+        if found:
             level4_hits.append(label)
 
     # s751 — self-reported violations. The project writes contract breaches
@@ -666,6 +701,7 @@ def check_contract_adherence(sessions: int) -> Dict[str, Any]:
         "summary": summary,
         "level3_hits": hits,
         "level4_hits": level4_hits,
+        "level4_evidence": level4_evidence,
         "self_reported_violations": self_reported,
         "approved_count": len(approved_ids),
     }
