@@ -1,0 +1,31 @@
+META/s911-region-capacity/probes/plan_skeleton.lean:621:73: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [uniformTwo_prob, Matrix.cons_val_zero, Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵
+  ̵ ̵ ̵ ̵ ̵Finset.sum_const,
+  ̲  ̲ ̲ ̲Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PhysProof.QuantumDarwinism.PlanSkeleton.dualRail_objectivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.PlanSkeleton.singleRail_objectivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.PlanSkeleton.singleRail_objectivity_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.PlanSkeleton.singleRail_dilute_breaks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.PlanSkeleton.dualRail_dilute_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.PlanSkeleton.dualRail_leak_breaks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.PlanSkeleton.dualRail_geometry_not_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.QuantumDarwinism.PlanSkeleton.chordDual' depends on axioms: [propext, Classical.choice, Quot.sound]
