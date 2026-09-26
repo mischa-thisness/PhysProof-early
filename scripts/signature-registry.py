@@ -58,13 +58,187 @@ from _atomic_json import write_json  # noqa: E402
 # Signature extraction
 # ============================================================
 
+SIG_STORE_LIMIT = 500
+
+
 def normalize_sig(sig):
-    """Normalize a type signature for comparison."""
-    # Collapse whitespace
+    """Normalize a type signature for comparison.
+
+    Line comments are stripped PER LINE, before whitespace is collapsed. Until
+    s911 the two steps ran the other way round: collapsing first turned the
+    whole multi-line signature into one line, so `--.*` then deleted every
+    binder AND the conclusion after the first inline comment. 1,879 of 10,500
+    tracked signatures (18%) were stored cut short that way, and the drift
+    gate could not see a weakened conclusion in any of them. Found because the
+    Proof Atlas excerpt of `objectivity_geometrically_bounded` ended at
+    `(R E : ℝ)`, silently dropping its confinement premise `hBek` (s910)."""
+    sig = '\n'.join(re.sub(r'--.*', '', line) for line in sig.split('\n'))
     sig = re.sub(r'\s+', ' ', sig).strip()
-    # Remove line comments
-    sig = re.sub(r'--.*', '', sig).strip()
     return sig
+
+
+SELF_TEST_SIG = """theorem demo_bound
+    (R E : ℝ)
+    -- Confinement: a comment between binders.
+    (hBek : N * L ≤ 2 * R * E) :
+    redundancy ≤ 2 * R * E := by"""
+
+
+def _legacy_normalize_sig(sig):
+    """The pre-s911 order (collapse, THEN strip comments). Kept only as the
+    self-test's mutant: it must lose `hBek` and the conclusion."""
+    sig = re.sub(r'\s+', ' ', sig).strip()
+    return re.sub(r'--.*', '', sig).strip()
+
+
+def self_test():
+    ok = True
+    head = SELF_TEST_SIG.split(':= by')[0]
+    got = normalize_sig(head)
+    for needle in ('(hBek : N * L ≤ 2 * R * E)', 'redundancy ≤ 2 * R * E'):
+        if needle not in got:
+            ok = False
+            print(f"  FAIL  normalize_sig dropped {needle!r}: {got!r}")
+    if 'Confinement' in got:
+        ok = False
+        print(f"  FAIL  normalize_sig kept the comment text: {got!r}")
+    legacy = _legacy_normalize_sig(head)
+    if 'hBek' in legacy:
+        ok = False
+        print("  FAIL  mutant control: the legacy order no longer loses hBek, so this fixture proves nothing")
+
+    # Header accumulation (bug 2, s911): the declaration line itself must be
+    # scanned for `:=`, a theorem's proof must never enter its signature, a
+    # structure keeps its fields past a field docstring, `where` inside an
+    # identifier does not cut, and a declaration right after a one-line proof
+    # is still found (the old scanner jumped over it).
+    import tempfile
+    src = """theorem one_liner : 0 < (1 : Nat) := by simp
+theorem next_one (n : Nat) : n = n := rfl
+theorem multi (x : Nat)
+    -- a comment
+    (h : x = x) :
+    x = x := by
+  exact h
+def arms : Nat → Nat
+  | 0 => 1
+  | n + 1 => n
+theorem uses_somewhere_lemma (h : somewhere_x = 1) : True := trivial
+structure Pt where
+  /-- the first coordinate -/
+  x : Nat
+  /-- the second coordinate -/
+  y : Nat
+
+theorem after_structure : True := trivial
+"""
+    with tempfile.TemporaryDirectory() as td:
+        with open(os.path.join(td, 'T.lean'), 'w') as fh:
+            fh.write(src)
+        got_sigs = extract_signatures(td)
+    by_name = {v['name']: v for v in got_sigs.values()}
+    expect = {
+        'one_liner': 'theorem one_liner : 0 < (1 : Nat)',
+        'next_one': 'theorem next_one (n : Nat) : n = n',
+        'multi': 'theorem multi (x : Nat) (h : x = x) : x = x',
+        'arms': 'def arms : Nat → Nat',
+        'uses_somewhere_lemma': 'theorem uses_somewhere_lemma (h : somewhere_x = 1) : True',
+        'after_structure': 'theorem after_structure : True',
+    }
+    for n, want in expect.items():
+        have = by_name.get(n, {}).get('signature')
+        if have != want or not by_name.get(n, {}).get('reached_body'):
+            ok = False
+            print(f"  FAIL  header {n}: want {want!r}, got {have!r} (reached_body={by_name.get(n, {}).get('reached_body')})")
+    pt = by_name.get('Pt', {}).get('signature', '')
+    if not ('x : Nat' in pt and 'y : Nat' in pt and 'coordinate' not in pt):
+        ok = False
+        print(f"  FAIL  structure fields lost or docstrings kept: {pt!r}")
+    print("  signature-registry self-test: " + ("PASS" if ok else "FAIL"))
+    return 0 if ok else 1
+
+
+NEXT_DECL_RE = re.compile(
+    r'\s*(?:@\[|theorem\b|lemma\b|def\b|noncomputable\b|private\b|protected\b|'
+    r'structure\b|class\b|instance\b|abbrev\b|axiom\b|opaque\b|section\b|'
+    r'namespace\b|end\b|open\b|variable\b|#)')
+HEADER_LINE_CAP = 60
+
+
+def strip_comments(line, in_block):
+    """(code, in_block): the line with `/- ... -/` block comments (possibly
+    opened on an earlier line) and `--` line comments removed."""
+    out = []
+    k = 0
+    while k < len(line):
+        if in_block:
+            e = line.find('-/', k)
+            if e < 0:
+                return ''.join(out), True
+            k = e + 2
+            in_block = False
+            continue
+        if line.startswith('/-', k):
+            in_block = True
+            k += 2
+            continue
+        if line.startswith('--', k):
+            break
+        out.append(line[k])
+        k += 1
+    return ''.join(out), in_block
+
+
+def _is_word_at(code, k, word):
+    if not code.startswith(word, k):
+        return False
+    before = code[k - 1] if k > 0 else ' '
+    after = code[k + len(word)] if k + len(word) < len(code) else ' '
+    return not (before.isalnum() or before in "_.'") and not (after.isalnum() or after in "_'")
+
+
+def accumulate_header(lines, i, kind):
+    """(header lines, next index, reached_body) for the declaration starting
+    on line i. Comments are stripped first (`--` and `/- -/`, which may span
+    lines); then a depth-aware scan over ([{⟨ / )]}⟩ stops at the first
+    depth-0 `:=`, at a depth-0 `where`, or before a pattern-matching arm (a
+    line whose code starts with `|` at depth 0) — ON THE DECLARATION LINE TOO.
+    Until s911 the declaration line itself was never scanned, so `theorem foo
+    : P := by simp` stored its proof as its "signature" (~2,400 entries) and a
+    proof edit read as signature drift. Structures and classes keep their
+    fields, so the drift gate sees a field change: they run to a truly blank
+    line or the next top-level declaration (field docstrings do not stop them)."""
+    keep_fields = kind in ('structure', 'class')
+    out = []
+    depth = 0
+    in_block = False
+    j = i
+    while j < len(lines) and j < i + HEADER_LINE_CAP:
+        raw = lines[j]
+        code, in_block_next = strip_comments(raw, in_block)
+        if j > i and not in_block:
+            if keep_fields and not raw.strip():
+                return out, j, True
+            if depth <= 0 and code.strip() and NEXT_DECL_RE.match(code):
+                return out, j, keep_fields
+            if depth <= 0 and not keep_fields and code.lstrip().startswith('|'):
+                return out, j, True
+        in_block = in_block_next
+        k = 0
+        while k < len(code):
+            ch = code[k]
+            if ch in '([{⟨':
+                depth += 1
+            elif ch in ')]}⟩':
+                depth = max(0, depth - 1)
+            elif depth == 0 and not keep_fields:
+                if code.startswith(':=', k) or _is_word_at(code, k, 'where'):
+                    out.append(code[:k])
+                    return out, j + 1, True
+            k += 1
+        out.append(code)
+        j += 1
+    return out, j, False
 
 
 def extract_signatures(lean_dir):
@@ -133,36 +307,7 @@ def extract_signatures(lean_dir):
             name = m.group(5)
             line_num = i + 1
 
-            # Accumulate lines until we hit := or where or next declaration
-            sig_lines = [line]
-            j = i + 1
-            found_body = False
-            paren_depth = 0
-            bracket_depth = 0
-
-            while j < len(lines) and j < i + 30:  # cap at 30 lines
-                l = lines[j]
-                ls = l.strip()
-
-                # Track nesting
-                paren_depth += l.count('(') - l.count(')')
-                bracket_depth += l.count('[') - l.count(']')
-
-                # Check for body start
-                if ':=' in ls or (ls == 'where' and paren_depth <= 0):
-                    # Include up to :=
-                    sig_lines.append(l.split(':=')[0] if ':=' in l else l)
-                    found_body = True
-                    break
-
-                # Check for next top-level declaration
-                if re.match(r'\s*(theorem|lemma|def|noncomputable|structure|class|instance|section|namespace|end|#)', ls):
-                    if paren_depth <= 0 and bracket_depth <= 0:
-                        break
-
-                sig_lines.append(l)
-                j += 1
-
+            sig_lines, j, found_body = accumulate_header(lines, i, kind)
             raw_sig = '\n'.join(sig_lines)
             sig = normalize_sig(raw_sig)
             sig_hash = hashlib.sha256(sig.encode()).hexdigest()[:16]
@@ -172,8 +317,18 @@ def extract_signatures(lean_dir):
                 'line': line_num,
                 'name': name,
                 'kind': kind,
-                'signature': sig[:500],  # truncate very long sigs
-                'hash': sig_hash,
+                'signature': sig[:SIG_STORE_LIMIT],  # truncate very long sigs
+                'hash': sig_hash,  # over the FULL normalized signature
+                # Explicit completeness metadata (s911, carry-forward from s910):
+                # readers such as the Proof Atlas used to infer truncation from
+                # `len(signature) >= 500`, which cannot see a signature that was
+                # cut short for any other reason.
+                'length': len(sig),
+                'truncated': len(sig) > SIG_STORE_LIMIT,
+                # False when accumulation stopped at the 30-line cap or at the
+                # next declaration rather than at `:=` / `where`: the stored
+                # text may then end before the conclusion.
+                'reached_body': found_body,
             }
 
             i = j if found_body else i + 1
@@ -323,7 +478,10 @@ def main():
     parser.add_argument('--snapshot', action='store_true', help='Save current state only')
     parser.add_argument('--summary', action='store_true')
     parser.add_argument('--json', action='store_true')
+    parser.add_argument('--self-test', action='store_true')
     args = parser.parse_args()
+    if args.self_test:
+        return self_test()
 
     current_sigs = extract_signatures(LEAN_DIR)
 

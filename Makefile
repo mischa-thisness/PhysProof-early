@@ -511,6 +511,7 @@ test: test-bound-widening honesty-self-test
 	@python3 scripts/verify-docs-read.py --self-test
 	@python3 scripts/brute-prove.py --self-test
 	@python3 scripts/detect-refuted-called-debt.py --self-test > /dev/null && echo "refuted-debt-prose self-test: all fixtures pass" || { python3 scripts/detect-refuted-called-debt.py --self-test | grep FAIL; exit 1; }
+	@python3 scripts/signature-registry.py --self-test
 	@$(MAKE) docs-gate-selftest --no-print-directory
 	@$(MAKE) rigor-selftest --no-print-directory
 	@bash tests/end-session-proof-delta.sh

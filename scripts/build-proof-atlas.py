@@ -1193,7 +1193,15 @@ def stage7_text(A):
             e = sigs.get(dc.file + "::" + dc.name.rsplit(".", 1)[-1])
         if e is not None and e.get("signature"):
             dc.sig = e["signature"]
-            dc.trunc = len(dc.sig) >= 500
+            # Explicit metadata when the registry carries it (s911): cut at the
+            # store limit, or accumulation never reached `:=` / `where` for a
+            # theorem (30-line cap), both mean the excerpt may omit premises or
+            # the conclusion. Older registries fall back to the length test.
+            if "truncated" in e:
+                dc.trunc = bool(e["truncated"]) or (
+                    e.get("reached_body") is False and e.get("kind") in ("theorem", "lemma"))
+            else:
+                dc.trunc = len(dc.sig) >= 500
             st["signaturesFromRegistry"] += 1
         elif 0 <= dc.sel < len(lines):
             dc.sig, dc.trunc = signature_from_source(lines, dc.sel)
