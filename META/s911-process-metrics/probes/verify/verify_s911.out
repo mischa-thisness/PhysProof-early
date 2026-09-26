@@ -1,0 +1,7 @@
+'vWitness_CapabilitySpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'vWitness_TrivConnectionData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'vWitness_ReflexiveSystem' does not depend on any axioms
+RiemannHypothesis.NontrivialZetaZero.isZero : ∀ (self : RiemannHypothesis.NontrivialZetaZero), riemannZeta self.val = 0
+Axioms.OrthogonalizingEvolution.arises : ∀ (self : Axioms.OrthogonalizingEvolution),
+  Axioms.ArisesFromOrthogonalizingEvolution self.meanEnergyJoules self.durationSeconds
+axiom PhysProof.Axioms.ArisesFromOrthogonalizingEvolution : ℝ → ℝ → Prop

@@ -1,0 +1,180 @@
+/home/mischa/projects/PhysProof/META/s911-borel-mult/probes/verify-kernel-mutant.lean:122:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  E.offDiagOpB (fun t => g t * f t) hmp hbp
+in the target expression
+  inner ℂ x (Tf ((E.offDiagOpB g hmg hbg) y)) = inner ℂ x ((E.offDiagOpB g hmg hbg) y)
+
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+f g : ℝ → ℂ
+Cf Cg Cp : ℝ
+hmf : Measurable f
+hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf
+hmg : Measurable g
+hbg : ∀ (t : ℝ), ‖g t‖ ≤ Cg
+hmp : Measurable fun t => g t * f t
+hbp : ∀ (t : ℝ), ‖g t * f t‖ ≤ Cp
+hCg : 0 ≤ Cg
+sq : ℕ → SimpleFunc ℝ ℂ := fun n => ⋯.approxBounded Cg n
+hsq : sq = fun n => ⋯.approxBounded Cg n
+hs_meas : ∀ (n : ℕ), Measurable ⇑(sq n)
+hs_bdd : ∀ (n : ℕ) (t : ℝ), ‖(sq n) t‖ ≤ Cg
+hs_lim : ∀ (t : ℝ), Tendsto (fun n => (sq n) t) atTop (nhds (g t))
+hp_meas : ∀ (n : ℕ), Measurable fun t => (sq n) t * f t
+hp_bdd : ∀ (n : ℕ) (t : ℝ), ‖(sq n) t * f t‖ ≤ Cg * Cf
+hp_lim : ∀ (t : ℝ), Tendsto (fun n => (sq n) t * f t) atTop (nhds (g t * f t))
+hbp2 : ∀ (t : ℝ), ‖g t * f t‖ ≤ Cg * Cf
+Tf : H →L[ℂ] H := E.offDiagOpB f hmf hbf
+hTf : Tf = E.offDiagOpB f hmf hbf
+y x : H
+hadj : ∀ (v : H), inner ℂ x (Tf v) = inner ℂ ((ContinuousLinearMap.adjoint Tf) x) v
+key :
+  ∀ (n : ℕ),
+    inner ℂ ((ContinuousLinearMap.adjoint Tf) x) ((E.offDiagOpB ⇑(sq n) ⋯ ⋯) y) =
+      inner ℂ x ((E.offDiagOpB (fun t => (sq n) t * f t) ⋯ ⋯) y)
+hR :
+  Tendsto (fun n => inner ℂ x ((E.offDiagOpB (fun t => (sq n) t * f t) ⋯ ⋯) y)) atTop
+    (nhds (inner ℂ x ((E.offDiagOpB (fun t => g t * f t) hmp hbp2) y)))
+hL :
+  Tendsto (fun n => inner ℂ x ((E.offDiagOpB (fun t => (sq n) t * f t) ⋯ ⋯) y)) atTop
+    (nhds (inner ℂ ((ContinuousLinearMap.adjoint Tf) x) ((E.offDiagOpB g hmg hbg) y)))
+hlimeq :
+  inner ℂ ((ContinuousLinearMap.adjoint Tf) x) ((E.offDiagOpB g hmg hbg) y) =
+    inner ℂ x ((E.offDiagOpB (fun t => g t * f t) hmp hbp2) y)
+⊢ inner ℂ x (Tf ((E.offDiagOpB g hmg hbg) y)) = inner ℂ x ((E.offDiagOpB g hmg hbg) y)
+/home/mischa/projects/PhysProof/META/s911-borel-mult/probes/verify-kernel-mutant.lean:168:58: error: Application type mismatch: The argument
+  hbp2
+has type
+  ∀ (t : ℝ), ‖g t * f t‖ ≤ Cg * Cf
+but is expected to have type
+  ∀ (t : ℝ), ‖g t‖ ≤ Cg * Cf
+in the application
+  offDiagOpB_tendsto_weak E hp_meas hp_bdd hmp hbp2
+/home/mischa/projects/PhysProof/META/s911-borel-mult/probes/verify-kernel-mutant.lean:172:41: error: Application type mismatch: The argument
+  hbp2
+has type
+  ∀ (t : ℝ), ‖g t * f t‖ ≤ Cg * Cf
+but is expected to have type
+  ∀ (t : ℝ), ‖g t‖ ≤ ?m.481
+in the application
+  offDiagOpB_congr E rfl hmp hbp hmp hbp2
+/home/mischa/projects/PhysProof/META/s911-borel-mult/probes/verify-kernel-mutant.lean:224:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  E.offDiagOpB (fun t => g t * f t) hmp hbp
+in the target expression
+  inner ℂ x (Tf ((E.offDiagOpB g hmg hbg) y)) =
+    inner ℂ x ((E.offDiagOpB (fun t => g t * (starRingEnd ℂ) (f t)) hmc hbc) y)
+
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+f g : ℝ → ℂ
+Cf Cg Cp : ℝ
+hmf : Measurable f
+hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf
+hmg : Measurable g
+hbg : ∀ (t : ℝ), ‖g t‖ ≤ Cg
+hmp : Measurable fun t => g t * f t
+hbp : ∀ (t : ℝ), ‖g t * f t‖ ≤ Cp
+hmc : Measurable fun t => g t * (starRingEnd ℂ) (f t)
+hbc : ∀ (t : ℝ), ‖g t * (starRingEnd ℂ) (f t)‖ ≤ Cp
+hCg : 0 ≤ Cg
+sq : ℕ → SimpleFunc ℝ ℂ := fun n => ⋯.approxBounded Cg n
+hsq : sq = fun n => ⋯.approxBounded Cg n
+hs_meas : ∀ (n : ℕ), Measurable ⇑(sq n)
+hs_bdd : ∀ (n : ℕ) (t : ℝ), ‖(sq n) t‖ ≤ Cg
+hs_lim : ∀ (t : ℝ), Tendsto (fun n => (sq n) t) atTop (nhds (g t))
+hp_meas : ∀ (n : ℕ), Measurable fun t => (sq n) t * f t
+hp_bdd : ∀ (n : ℕ) (t : ℝ), ‖(sq n) t * f t‖ ≤ Cg * Cf
+hp_lim : ∀ (t : ℝ), Tendsto (fun n => (sq n) t * f t) atTop (nhds (g t * f t))
+hbp2 : ∀ (t : ℝ), ‖g t * f t‖ ≤ Cg * Cf
+Tf : H →L[ℂ] H := E.offDiagOpB f hmf hbf
+hTf : Tf = E.offDiagOpB f hmf hbf
+y x : H
+hadj : ∀ (v : H), inner ℂ x (Tf v) = inner ℂ ((ContinuousLinearMap.adjoint Tf) x) v
+key :
+  ∀ (n : ℕ),
+    inner ℂ ((ContinuousLinearMap.adjoint Tf) x) ((E.offDiagOpB ⇑(sq n) ⋯ ⋯) y) =
+      inner ℂ x ((E.offDiagOpB (fun t => (sq n) t * f t) ⋯ ⋯) y)
+hR :
+  Tendsto (fun n => inner ℂ x ((E.offDiagOpB (fun t => (sq n) t * f t) ⋯ ⋯) y)) atTop
+    (nhds (inner ℂ x ((E.offDiagOpB (fun t => g t * f t) hmp hbp2) y)))
+hL :
+  Tendsto (fun n => inner ℂ x ((E.offDiagOpB (fun t => (sq n) t * f t) ⋯ ⋯) y)) atTop
+    (nhds (inner ℂ ((ContinuousLinearMap.adjoint Tf) x) ((E.offDiagOpB g hmg hbg) y)))
+hlimeq :
+  inner ℂ ((ContinuousLinearMap.adjoint Tf) x) ((E.offDiagOpB g hmg hbg) y) =
+    inner ℂ x ((E.offDiagOpB (fun t => g t * f t) hmp hbp2) y)
+⊢ inner ℂ x (Tf ((E.offDiagOpB g hmg hbg) y)) =
+    inner ℂ x ((E.offDiagOpB (fun t => g t * (starRingEnd ℂ) (f t)) hmc hbc) y)
+/home/mischa/projects/PhysProof/META/s911-borel-mult/probes/verify-kernel-mutant.lean:232:78: error: unsolved goals
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+f g : ℝ → ℂ
+Cf Cg Cp : ℝ
+hmf : Measurable f
+hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf
+hmg : Measurable g
+hbg : ∀ (t : ℝ), ‖g t‖ ≤ Cg
+hmp : Measurable fun t => g t * f t
+hbp : ∀ (t : ℝ), ‖g t * f t‖ ≤ Cp
+hCg : 0 ≤ Cg
+sq : ℕ → SimpleFunc ℝ ℂ := fun n => ⋯.approxBounded Cg n
+hsq : sq = fun n => ⋯.approxBounded Cg n
+hs_meas : ∀ (n : ℕ), Measurable ⇑(sq n)
+hs_bdd : ∀ (n : ℕ) (t : ℝ), ‖(sq n) t‖ ≤ Cg
+hs_lim : ∀ (t : ℝ), Tendsto (fun n => (sq n) t) atTop (nhds (g t))
+hp_meas : ∀ (n : ℕ), Measurable fun t => (sq n) t * f t
+hp_bdd : ∀ (n : ℕ) (t : ℝ), ‖(sq n) t * f t‖ ≤ Cg * Cf
+hp_lim : ∀ (t : ℝ), Tendsto (fun n => (sq n) t * f t) atTop (nhds (g t * f t))
+hbp2 : ∀ (t : ℝ), ‖g t * f t‖ ≤ Cg * Cf
+Tf : H →L[ℂ] H := E.offDiagOpB f hmf hbf
+hTf : Tf = E.offDiagOpB f hmf hbf
+y x : H
+hadj : ∀ (v : H), inner ℂ x (Tf v) = inner ℂ ((ContinuousLinearMap.adjoint Tf) x) v
+key :
+  ∀ (n : ℕ),
+    inner ℂ ((ContinuousLinearMap.adjoint Tf) x) ((E.offDiagOpB ⇑(sq n) ⋯ ⋯) y) =
+      inner ℂ x ((E.offDiagOpB (fun t => (sq n) t * f t) ⋯ ⋯) y)
+hR :
+  Tendsto (fun n => inner ℂ x ((E.offDiagOpB (fun t => (sq n) t * f t) ⋯ ⋯) y)) atTop
+    (nhds (inner ℂ x ((E.offDiagOpB (fun t => g t * f t) hmp hbp2) y)))
+hL :
+  Tendsto (fun n => inner ℂ x ((E.offDiagOpB (fun t => (sq n) t * f t) ⋯ ⋯) y)) atTop
+    (nhds (inner ℂ ((ContinuousLinearMap.adjoint Tf) x) ((E.offDiagOpB g hmg hbg) y)))
+hlimeq :
+  inner ℂ ((ContinuousLinearMap.adjoint Tf) x) ((E.offDiagOpB g hmg hbg) y) =
+    inner ℂ x ((E.offDiagOpB (fun t => g t * f t) hmp hbp2) y)
+⊢ inner ℂ x ((E.offDiagOpB (fun t => g t * f t) hmp hbp2) y) =
+    inner ℂ x ((E.offDiagOpB (fun t => g t * f t) hmp hbp2 + E.offDiagOpB g hmg hbg) y)
+/home/mischa/projects/PhysProof/META/s911-borel-mult/probes/verify-kernel-mutant.lean:320:58: error: Application type mismatch: The argument
+  hbp2
+has type
+  ∀ (t : ℝ), ‖g t * f t‖ ≤ Cg * Cf
+but is expected to have type
+  ∀ (t : ℝ), ‖f t * g t‖ ≤ Cg * Cf
+in the application
+  offDiagOpB_tendsto_weak E hp_meas hp_bdd hmp hbp2
+/home/mischa/projects/PhysProof/META/s911-borel-mult/probes/verify-kernel-mutant.lean:324:41: error: Application type mismatch: The argument
+  hbp2
+has type
+  ∀ (t : ℝ), ‖g t * f t‖ ≤ Cg * Cf
+but is expected to have type
+  ∀ (t : ℝ), ‖f t * g t‖ ≤ ?m.493
+in the application
+  offDiagOpB_congr E rfl hmp hbp hmp hbp2
+'PhysProof.BorelPVM.vk_pos_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.vk_mut_dropf' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.vk_mut_g_only' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.vk_mut_conj' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.vk_mut_extra_sum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.vk_true_order_swap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/home/mischa/projects/PhysProof/META/s911-borel-mult/probes/verify-kernel-mutant.lean:341:0: error: assert_pure_kernel failed: 'PhysProof.BorelPVM.vk_mut_dropf' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/PhysProof/META/s911-borel-mult/probes/verify-kernel-mutant.lean:342:0: error: PhysProof.BorelPVM.vk_mut_dropf contains sorry
+exit=1

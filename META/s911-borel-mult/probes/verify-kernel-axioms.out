@@ -1,0 +1,54 @@
+@PhysProof.BorelPVM.offDiagOpB_mul : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : PhysProof.BorelPVM H) (f g : ℝ → ℂ) {Cf Cg Cp : ℝ} (hmf : Measurable f)
+  (hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf) (hmg : Measurable g) (hbg : ∀ (t : ℝ), ‖g t‖ ≤ Cg) (hmp : Measurable fun t => g t * f t)
+  (hbp : ∀ (t : ℝ), ‖g t * f t‖ ≤ Cp),
+  (E.offDiagOpB f hmf hbf).comp (E.offDiagOpB g hmg hbg) = E.offDiagOpB (fun t => g t * f t) hmp hbp
+'PhysProof.BorelPVM.offDiagIntegralB_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.inner_offDiagOpB_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.integral_scalarPVMMeasureB_tendsto_of_dominated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.offDiagIntegralB_tendsto_of_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_tendsto_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.proj_idemB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.proj_mul_complB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.proj_compl_mulB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_proj_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_proj_right_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_proj_left_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_commutes_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_mul_const_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.MulThroughB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.mulThroughB_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_adjoint_comp_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.norm_offDiagOpB_apply_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_indicator_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+module constants scanned: 124; with non-standard axioms: 0; union of axioms: [Quot.sound, Classical.choice, propext]
+PRIVATE _private.PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus.0.PhysProof.BorelPVM.simpleFunc_boundedB: [propext,
+ Classical.choice,
+ Quot.sound]
+PRIVATE _private.PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus.0.PhysProof.BorelPVM.indicator_splitB: [propext,
+ Classical.choice,
+ Quot.sound]
+PRIVATE _private.PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus.0.PhysProof.BorelPVM.indicator_const_eq_smulB: [propext,
+ Classical.choice,
+ Quot.sound]
+PRIVATE _private.PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus.0.PhysProof.BorelPVM.indicator_mul_measB: [propext,
+ Classical.choice,
+ Quot.sound]
+PRIVATE _private.PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus.0.PhysProof.BorelPVM.indicator_mul_boundB: [propext,
+ Classical.choice,
+ Quot.sound]
+PRIVATE _private.PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus.0.PhysProof.BorelPVM.mul_boundB: [propext,
+ Classical.choice,
+ Quot.sound]
+helper indicator_mul_boundB reachable from gated roots: []
+helper indicator_mul_measB reachable from gated roots: []
+helper indicator_splitB reachable from gated roots: []
+helper indicator_const_eq_smulB reachable from gated roots: []
+helper simpleFunc_boundedB reachable from gated roots: []
+helper mul_boundB reachable from gated roots: []

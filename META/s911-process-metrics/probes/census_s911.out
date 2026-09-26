@@ -1,0 +1,28 @@
+'probeWitness_CapabilitySpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'probeWitness_TrivConnectionData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'probeWitness_ReflexiveSystem' does not depend on any axioms
+structure PhysProof.RiemannHypothesis.NontrivialZetaZero : Type
+number of parameters: 0
+fields:
+  PhysProof.RiemannHypothesis.NontrivialZetaZero.val : ℂ
+  PhysProof.RiemannHypothesis.NontrivialZetaZero.re_pos : 0 < self.val.re
+  PhysProof.RiemannHypothesis.NontrivialZetaZero.re_lt_one : self.val.re < 1
+  PhysProof.RiemannHypothesis.NontrivialZetaZero.isZero : riemannZeta self.val = 0
+constructor:
+  PhysProof.RiemannHypothesis.NontrivialZetaZero.mk (val : ℂ) (re_pos : 0 < val.re) (re_lt_one : val.re < 1)
+    (isZero : riemannZeta val = 0) : RiemannHypothesis.NontrivialZetaZero
+structure PhysProof.Axioms.OrthogonalizingEvolution : Type
+number of parameters: 0
+fields:
+  PhysProof.Axioms.OrthogonalizingEvolution.meanEnergyJoules : ℝ
+  PhysProof.Axioms.OrthogonalizingEvolution.durationSeconds : ℝ
+  PhysProof.Axioms.OrthogonalizingEvolution.meanEnergyJoules_pos : 0 < self.meanEnergyJoules
+  PhysProof.Axioms.OrthogonalizingEvolution.durationSeconds_pos : 0 < self.durationSeconds
+  PhysProof.Axioms.OrthogonalizingEvolution.arises : Axioms.ArisesFromOrthogonalizingEvolution self.meanEnergyJoules
+      self.durationSeconds
+constructor:
+  PhysProof.Axioms.OrthogonalizingEvolution.mk (meanEnergyJoules durationSeconds : ℝ)
+    (meanEnergyJoules_pos : 0 < meanEnergyJoules) (durationSeconds_pos : 0 < durationSeconds)
+    (arises : Axioms.ArisesFromOrthogonalizingEvolution meanEnergyJoules durationSeconds) :
+    Axioms.OrthogonalizingEvolution
+axiom PhysProof.Axioms.ArisesFromOrthogonalizingEvolution : ℝ → ℝ → Prop

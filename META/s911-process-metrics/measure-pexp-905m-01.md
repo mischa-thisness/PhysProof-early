@@ -1,0 +1,10 @@
+# pexp-905m-01 measurement (s911, 2026-09-25)
+
+- Row: .process-experiments.jsonl:89 — metric lei_reader_prose_insider_density, lower better, baseline 9.85, horizon 3 sessions from created_session 905 -> s906..s908.
+- Method: scripts/lei_lib.py journal_insider_tokens (= insider_tokens(strip_markdown_code(text))), pooled = 1000*sum(tokens)/sum(words). Probe: META/s911-process-metrics/probes/pexp905m01_density.py
+- F1 BASELINE REPRODUCED: journals session-890..904.md as they stood in the Mac-seat commit 2303457d0 (the commit that added the row as pexp-905-01) pool to 490 tokens / 49770 words = 9.845 -> 9.85 (probe pexp905m01_baseline.py; same with HEAD lei_lib and 2303457d0 lei_lib). Those 902..904 are the Mac-line journals, now JOURNAL/session-902m..904m.md (+ a merge provenance banner). So the baseline used one journal per session number, from the Mac line; it did NOT include the Linux-line 902..904 (they did not exist on that seat). Current-tree alternatives: 890..904 non-m = 454/46126 = 9.843; 890..901+902m..904m = 496/49956 = 9.929; all 18 = 570/61903 = 9.208.
+- F2 session-908.md absent: `ls JOURNAL/session-908*` -> no matches; JOURNAL/session-909.md:5 "no session-908 journal was present". Horizon journals 906..910 contain no *m files, so the m-exclusion question is moot for the horizon.
+- F3 THE VALUE (s906+s907 pooled): 52 tokens / 6816 words = 7.629 per 1000. Delta vs 9.85 = -2.22 (improved).
+- F4 sensitivity: s906..s910 pooled (906,907,909,910) = 64/10286 = 6.222. Individual: s906 38/4600 = 8.261; s907 14/2216 = 6.318; s909 8/1932 = 4.141; s910 4/1538 = 2.601. (Outside horizon: s905 8.548, s905m 14.559.)
+- F5 caveat: n=2 journals, 6816 words, vs baseline 15 journals / 49770 words; s907 is short (2216 words). s909/s910 were written by a different seat/style (session_id tokens 5 and 0) so their low values are not clean evidence for the visibility intervention.
+- F5 correction: 'different seat/style' for s909/s910 is unverified beyond JOURNAL/session-909.md:112 ('installed Command Line Tools launcher', macOS tooling); treat only as a reason for caution, not a finding.

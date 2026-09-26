@@ -1,0 +1,10 @@
+# build unit findings (s911)
+- F1: worktree /home/mischa/projects/PhysProof/.claude/worktrees/wf_0ec7b620-878-3, branch worktree-wf_0ec7b620-878-3, base 2d6aed402. .lake/packages symlinked, .lake/build reflink-copied.
+- F2: BoundedBorelIntegration imports only BorelPVM + Mathlib (no cycle); it has no @[simp]/instances; provides scalarPVMMeasureB_proj (:1433), proj_subset/proj_commute. Plan: import it.
+- F3: naming decision: one public congruence lemma `offDiagOpB_congr` (design scout name; portmap called it offDiagOpB_congr'), same statement (independent bounds).
+- F4: first full draft written into worktree BorelGradeCalculus.lean (header updated, import BBI added, section "Multiplicativity at Borel grade" inserted before NON-VACUITY, #checks + 22 assert_no_sorry + 22 assert_pure_kernel). Extra beyond scout: offDiagOpB_proj_left_of, offDiagOpB_commutes_proj, offDiagOpB_const (generic hm), norm_offDiagOpB_apply_sq (isometry, first consumer).
+- F5: FIRST module build GREEN (exit 0, "Build completed successfully (2718 jobs)", BorelGradeCalculus built 5.5s). Only warnings in module are 2 pre-existing `show` linter warnings (lines 400, 526, old code). Log: probes/build1.out.
+- F6: #print axioms for all 22 new public decls = [propext, Classical.choice, Quot.sound] (probes/build_axioms.lean, .out).
+- F7: FULL build green in worktree: `bash scripts/lake-build.sh` exit 0, "Build completed successfully (8755 jobs)" (only root PhysProof needed rebuild; log probes/build_full.out).
+- F8: BorelPVM ℂ inhabited + law applies to RMKSpectral.spectralBorelPVM A (probes/build_nonvac.lean, exit 0). Docstring polish edits made after first build; rebuilding.
+- F9: after docstring polish: module rebuild green (probes/build2.out), full build green again (probes/build_full2.out, 8755 jobs). COMMITTED in worktree: ac79be1f9 "s911: Borel-grade multiplicativity of the bounded calculus (offDiagOpB_mul)" (1 file, +860/-1). Not pushed. Pre-commit sorry-db-guard WARNed (.sorry-db not staged; catalogue drift) — left for `make end` per task (touch no other file).

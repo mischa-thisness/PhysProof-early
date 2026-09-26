@@ -1,0 +1,23 @@
+import PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus
+#print axioms PhysProof.BorelPVM.offDiagOpB_mul
+#print axioms PhysProof.BorelPVM.offDiagIntegralB_self
+#print axioms PhysProof.BorelPVM.inner_offDiagOpB_self
+#print axioms PhysProof.BorelPVM.integral_scalarPVMMeasureB_tendsto_of_dominated
+#print axioms PhysProof.BorelPVM.offDiagIntegralB_tendsto_of_dominated
+#print axioms PhysProof.BorelPVM.offDiagOpB_tendsto_weak
+#print axioms PhysProof.BorelPVM.offDiagOpB_congr
+#print axioms PhysProof.BorelPVM.proj_idemB
+#print axioms PhysProof.BorelPVM.proj_mul_complB
+#print axioms PhysProof.BorelPVM.proj_compl_mulB
+#print axioms PhysProof.BorelPVM.offDiagOpB_proj_sandwich
+#print axioms PhysProof.BorelPVM.offDiagOpB_proj_right_of
+#print axioms PhysProof.BorelPVM.offDiagOpB_proj_left_of
+#print axioms PhysProof.BorelPVM.offDiagOpB_commutes_proj
+#print axioms PhysProof.BorelPVM.offDiagOpB_mul_const_indicator
+#print axioms PhysProof.BorelPVM.MulThroughB
+#print axioms PhysProof.BorelPVM.mulThroughB_all
+#print axioms PhysProof.BorelPVM.offDiagOpB_comm
+#print axioms PhysProof.BorelPVM.offDiagOpB_const
+#print axioms PhysProof.BorelPVM.offDiagOpB_adjoint_comp_self
+#print axioms PhysProof.BorelPVM.norm_offDiagOpB_apply_sq
+#print axioms PhysProof.BorelPVM.offDiagOpB_indicator_mul
