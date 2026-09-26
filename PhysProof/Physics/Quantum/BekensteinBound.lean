@@ -154,7 +154,16 @@ and the Bekenstein bound at the Landauer energy and proves the two are simultane
 positive there — i.e. both sides of Wheeler's "It from Bit" conversion are well-defined
 at once. The genuine two-sided constraint (n*T*ln2 <= E and n <= 2*pi*R*E) is *defined*
 as landauerBekensteinConsistent but is not yet proved for any instance; no inequality of
-the form n <= 2*pi*R*E is proved in this file. The companion validation file
+the form n <= 2*pi*R*E is proved in this file. Outside it, the QuantumDarwinism module
+RegionCapacity.lean (s912) derives inequalities of the form N*L <= bekensteinBound R E for
+a one-dimensional resonator model in which E is the computed excitation energy of the
+carriers rather than a chosen value: for dual-rail carriers in every code-space state
+(hBek_dualRail), and for single-rail carriers only in the regime H p <= pi^2*p_1, which is
+the same inequality with R cancelled (hBek_singleRail, singleRail_hBek_all_iff_regime);
+a dilute single-rail record in the same region violates it (singleRail_dilute_breaks), so
+confinement alone does not imply it. It uses them to instantiate the objectivity bound;
+landauerBekensteinConsistent itself remains
+uninstantiated there too. The companion validation file
 BekensteinTest.lean instantiates these results on Event Horizon Telescope mass
 measurements for Sgr A* and M87*, proving that Schwarzschild black holes exactly saturate
 the bound via the algebraic identity bekensteinBound(2M, M) = 4*pi*M^2 = S_BH. The file
