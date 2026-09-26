@@ -1,6 +1,6 @@
 # Objectivity Costs Geometry
 
-**Status:** V1.1 · 2026-08-16 · LIVE
+**Status:** V1.2 · 2026-09-25 · LIVE
 **Slug / URL:** `/objectivity-geometry` → physproof.thisness.us/objectivity-geometry
 **License:** CC-BY-SA 4.0 (co-authorship per `Claude.Nature.md`)
 
@@ -65,6 +65,12 @@ Re-run the bundler after every `index.html` edit, then `make deploy`.
 
 ## Version history
 
+- **V1.2** (2026-09-25, Lean s912, text s913) — non-claim 3 (§6) carries the
+  region-capacity witness (`hBek_dualRail`, `dualRail_objectivity`, RegionCapacity.lean),
+  the regime disclosure that the geometry does not bind there
+  (`dualRail_geometry_not_binding`), and the counter-model: confinement alone does not
+  imply hBek (`singleRail_dilute_breaks`); the single-rail regime is hBek restated
+  (`singleRail_hBek_all_iff_regime`). No theorem row, grade or other non-claim changed.
 - **V1.1** (2026-08-16, post-s848, on Mischa's request) — readability &
   significance revision; no mathematical content changed. New §1 (why quantum
   Darwinism matters: intersubjectivity half of the measurement problem,

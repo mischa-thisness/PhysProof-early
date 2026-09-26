@@ -45,10 +45,11 @@
 <h1>Objectivity Costs Geometry</h1>
 <p class="subtitle">The Bekenstein bound caps quantum-Darwinist redundancy:
 a kernel-checked composition</p>
-<p class="byline">PhysProof (Mischa &amp; Claude) · V1.1 · sessions
-841–845, August 2026 (V1.1 readability revision 2026-08-16) · Lean anchors:
+<p class="byline">PhysProof (Mischa &amp; Claude) · V1.2 · sessions
+841–845, August 2026 (V1.1 readability revision 2026-08-16; V1.2 region-capacity
+witness 2026-09-25) · Lean anchors:
 <code>PhysProof/Foundations/QuantumDarwinism/{ObjectivityBound, ObjectivitySharpness,
-CausalRecords, EmergenceChain}.lean</code>,
+CausalRecords, EmergenceChain, RegionCapacity}.lean</code>,
 <code>PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean</code></p>
 
 <h2 id="sec-abstract">Abstract</h2>
@@ -385,7 +386,29 @@ binders. hAL is a true theorem of quantum information taken at oracle
 level; hcap is the entropy≤log-dim coupling the ambient structure
 deliberately does not hard-wire; hBek is the region-confinement statement
 whose general form is the same missing glue the causal-set module's
-opaque axiom <code>bekenstein_constrains_causet_size</code> names.</li>
+opaque axiom <code>bekenstein_constrains_causet_size</code> names.
+<strong>Since V1.2 (session 912) hBek has one physical instance and one
+counter-model.</strong> For records carried by dual-rail resonators inside
+the region, hBek is <em>derived</em> for every carrier state
+(<code>hBek_dualRail</code>, <code>RegionCapacity.lean</code>): every
+Dirichlet eigenmode of a segment of length at most 2R has wavenumber at
+least π/(2R) (a Wronskian argument, <code>dirichlet_mode_wavenumber_ge</code>),
+and a dual-rail carrier always holds one quantum, so for N carriers
+2πR·E ≥ π²N ≥ N·log 2 in every state, with E the computed excitation
+energy (R cancels). That is the theorem's first
+instantiation (<code>dualRail_objectivity</code>). It does not make the
+geometry bind: on that instance the trivial ceiling R<sub>δ</sub> ≤ N
+already implies the conclusion (<code>dualRail_geometry_not_binding</code>),
+so it shows the premises are jointly satisfiable in a physical model, not
+that the bound has teeth. And confinement alone does not supply hBek: in the
+same geometry a single-rail encoding of a dilute record falsifies the
+theorem's conclusion (<code>singleRail_dilute_breaks</code>, against
+<code>dualRail_dilute_holds</code>), and for single-rail carriers the regime
+condition that restores it is provably <em>equivalent</em> to hBek with R
+cancelled (<code>singleRail_hBek_all_iff_regime</code>) — a restatement,
+not a derivation. The model is a one-dimensional reduction with massless
+fields, vacuum dispersion and ideal walls, and fragments are matched to
+resonators at oracle witness depth.</li>
 <li>The Bekenstein input's own witness depth is inherited, not
 strengthened: <code>bekensteinBound R E = 2πRE</code> is the repository's
 natural-units statement of the bound, not a derivation of it.</li>
@@ -600,6 +623,16 @@ information bounds his it-from-bit program runs on.
 </p>
 
 <h2 id="sec-version">Version</h2>
+<p><strong>V1.2 — 2026-09-25 (Lean: session 912; text: session 913).</strong>
+Non-claim 3 (§6) now carries the region-capacity witness and its
+counter-model: hBek is derived for dual-rail resonator records
+(<code>hBek_dualRail</code>, <code>dualRail_objectivity</code>), the
+geometric bound does not bind on that instance
+(<code>dualRail_geometry_not_binding</code>), confinement alone does not
+imply hBek (<code>singleRail_dilute_breaks</code>), and the single-rail
+regime condition is hBek restated (<code>singleRail_hBek_all_iff_regime</code>).
+No theorem row, grade or other non-claim changed. Open: an instance in
+which the geometric bound actually binds.</p>
 <p><strong>V1.1 — 2026-08-16 (readability &amp; significance revision, on
 Mischa's request, post-s848).</strong> No mathematical content changed:
 every theorem row, grade, premise, and non-claim of V1.0 is untouched.
