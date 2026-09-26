@@ -43,6 +43,27 @@ if grep -q '^\s*minify.*false' "$PROJECT_DIR/dashboard/esbuild.config.mjs" 2>/de
     exit 1
 fi
 
+# BEGIN SOURCE ATLAS PREFLIGHT
+# Validate compiler freshness and the paired axiom census before publishing
+# any code. A previous atlas is not evidence for the current Lean checkout.
+ATLAS_DIR="$PROJECT_DIR/.proof-atlas"
+ATLAS_METRICS_FILE=$(umask 077 && mktemp /tmp/atlas-metrics-XXXXXX.json)
+if ! bash "$PROJECT_DIR/scripts/refresh-dashboard-metrics.sh" "$ATLAS_METRICS_FILE"; then
+    rm -f "$ATLAS_METRICS_FILE"
+    echo "  ❌ Source metrics refresh failed — aborting before atlas construction."
+    exit 1
+fi
+rm -f "$ATLAS_METRICS_FILE"
+echo "-> Checking source-backed Proof Atlas..."
+if ! python3 "$PROJECT_DIR/scripts/build-proof-atlas.py" --out "$ATLAS_DIR" --summary >/tmp/atlas-build.log 2>&1; then
+    echo "  ❌ Atlas preflight failed — build current Lean source before deploying."
+    tail -8 /tmp/atlas-build.log
+    exit 1
+fi
+EXPECTED_ATLAS_HASH=$(python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m.get("hash"); print(m["hash"])' "$ATLAS_DIR/manifest.json")
+tail -3 /tmp/atlas-build.log
+# END SOURCE ATLAS PREFLIGHT
+
 # ── Regenerate paper bundles ──
 # dashboard/src/index.js imports the build-time paper/essay assets that only
 # scripts/bundle-*.js regenerate; `npm run build` bundles whatever stale
@@ -613,15 +634,12 @@ fi
 # gzipped binary (atlas:bin:<hash>), per-continent detail shards
 # (atlas:detail:<hash>:d<k>) and LAST the manifest (atlas:manifest) so a client
 # never sees a manifest pointing at blobs that are not there yet. Wrapped
-# exactly like the decl-index block: a failed build keeps the previously
-# published atlas and never aborts the deploy. --allow-stale: an ilean older
-# than its source (mid-session edits) degrades that module to decl-index-only
-# nodes instead of failing. Hashed blobs carry a 180-day TTL (kv-manifest.txt
+# after strict source preflight above; a failed upload keeps the previous
+# complete atlas but makes deployment fail verification. Hashed blobs carry
+# a 180-day TTL (kv-manifest.txt
 # lists them; the manifest key has none). Contract: dashboard/src/atlas/data/format.js.
 echo "-> Syncing Proof Atlas..."
-ATLAS_DIR="$PROJECT_DIR/.proof-atlas"
-if python3 "$PROJECT_DIR/scripts/build-proof-atlas.py" --out "$ATLAS_DIR" --allow-stale --summary >/tmp/atlas-build.log 2>&1; then
-    tail -3 /tmp/atlas-build.log | sed 's/^/   /'
+if [ -s "$ATLAS_DIR/manifest.json" ]; then
     if [ -s "$ATLAS_DIR/kv-manifest.txt" ] && [ -s "$ATLAS_DIR/manifest.json" ]; then
         ATLAS_PUTS=0
         # Gate the manifest on the blobs actually landing (2026-08-24, heartbeat
@@ -648,10 +666,11 @@ if python3 "$PROJECT_DIR/scripts/build-proof-atlas.py" --out "$ATLAS_DIR" --allo
         echo "   atlas: $ATLAS_PUTS KV puts (hash $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["hash"])' "$ATLAS_DIR/manifest.json" 2>/dev/null))"
     else
         echo "   ⚠ .proof-atlas/kv-manifest.txt or manifest.json missing — atlas not synced"
+        KV_FAIL=$((KV_FAIL + 1))
     fi
 else
-    echo "   ⚠ atlas build failed (see /tmp/atlas-build.log) — keeping the previously published atlas"
-    tail -5 /tmp/atlas-build.log | sed 's/^/     /'
+    echo "   ⚠ preflight atlas missing — keeping the previously published atlas"
+    KV_FAIL=$((KV_FAIL + 1))
 fi
 
 # Sync papers from .papers-db to KV (paper:<path> keys)
@@ -836,9 +855,15 @@ fi
 
 # Sync sorry-db + audit data BEFORE Layer 4 so the API probes validate fresh
 # data, and so the data push completes even when verification will fail the
-# deploy below. push-dashboard stays fail-soft by design (data-only sync).
+# deploy below. Failure to publish current source data fails verification.
 echo "-> Syncing to dashboard..."
-SKIP_BUILD=1 bash "$PROJECT_DIR/scripts/push-dashboard.sh" 2>&1 || echo "   (push-dashboard failed)"
+if ! REQUIRE_DASHBOARD_SYNC=1 SKIP_BUILD=1 bash "$PROJECT_DIR/scripts/push-dashboard.sh" 2>&1; then
+    echo "   ❌ Source data sync failed"
+    PROD_OK=false
+fi
+if [ "$KV_FAIL" -gt 0 ]; then
+    PROD_OK=false
+fi
 
 # Layer 4: API route probes. Layers 1–3 only exercise the HTML shell — the
 # Puppeteer smoke short-circuits /api/* with empty JSON — so a routes.js
@@ -878,12 +903,18 @@ done
 # back 200, gzip-encoded (the Worker stores it pre-compressed and serves it
 # with encodeBody:'manual' because Cloudflare does not compress
 # application/octet-stream) and under the 600 KB budget. Only probed when the
-# manifest says an atlas is published — {"published":false} is a valid state
-# (first deploy, or the build was skipped) and must not fail the deploy.
+# manifest matches the exact preflight payload; an old or missing atlas is
+# not a successful deployment of the current source.
 ATLAS_HASH=$(curl -s --max-time 15 "https://${DOMAIN}/api/atlas/manifest" 2>/dev/null | python3 -c 'import json,sys
 try:
     m=json.load(sys.stdin); print(m.get("hash","") if m.get("published",True) else "")
 except Exception: print("")' 2>/dev/null)
+# BEGIN ATLAS HASH VERIFICATION
+if [ "$ATLAS_HASH" != "$EXPECTED_ATLAS_HASH" ]; then
+    echo "  ❌ Layer 4 (API): atlas hash '${ATLAS_HASH:-missing}' does not match source preflight '$EXPECTED_ATLAS_HASH'"
+    LAYER4_OK=false
+fi
+# END ATLAS HASH VERIFICATION
 if [ -n "$ATLAS_HASH" ]; then
     # Measure the bytes actually delivered, not a header: Cloudflare serves this
     # route WITHOUT content-length (verified in production), so the earlier
@@ -906,7 +937,8 @@ if [ -n "$ATLAS_HASH" ]; then
     fi
     PROBE_COUNT=$((PROBE_COUNT + 1))
 else
-    echo "  ℹ Layer 4 (API): no atlas published yet — bin probe skipped"
+    echo "  ❌ Layer 4 (API): no atlas published — expected $EXPECTED_ATLAS_HASH"
+    LAYER4_OK=false
 fi
 # Latest session route. Keyed on the newest journal that actually EXISTS on
 # disk, not on .session-number.

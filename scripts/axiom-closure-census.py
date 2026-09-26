@@ -15,16 +15,16 @@ The one primitive two honesty questions share, computed ONCE and cached:
     `genuine` to it. This census is the kernel-truth side of that join.
 
 Method (same harness as generate-guards.py's kernel-sorry query): a scratch
-Lean file `import PhysProof`, walks every constant whose user-facing root namespace
-is `PhysProof` (non-internal; private declarations included via
-`privateToUserName?` — a bare `getRoot` check would drop all of them, which
-is exactly the blind spot the s849 first run measured: 64 unresolved names), runs `Lean.collectAxioms`, and prints one TSV row
+Lean file `import PhysProof`, walks every constant declared by a module rooted
+at `PhysProof` (including global names and extensions of other namespaces;
+non-internal, with private names checked via `privateToUserName?`), runs
+`Lean.collectAxioms`, and prints one TSV row
 per declaration whose closure contains anything beyond the three kernel axioms
 (propext, Classical.choice, Quot.sound). Rows carry the declaring module so
 Python-side joins can disambiguate short names by file.
 
 Output: `.axiom-closure-census.json`
-  { generated, lean_max_mtime, scanned, pure, impure_count,
+  { query_scope, generated, lean_max_mtime, scanned, pure, impure_count,
     impure: { "<full.decl.name>": {"module": "...", "axioms": [...]}, ... },
     carriers: { "<axiom full name>": [decl, ...], ... },
     module_totals: { "<module>": {"pure": n, "impure": m}, ... } }
@@ -37,12 +37,15 @@ name. A PURE_NAME row with no module column is NOT attributed to a placeholder
 module: it stays uncounted, and the self-test invariant sum(pure) == pure then
 fails. That is what makes a dropped module column visible.
 
-Sibling `.axiom-closure-pure.json` (gitignored): {lean_max_mtime, pure_names}.
-Its format is unchanged (names only); genuine-closure-check.py and
-build-proof-atlas.py read it.
+Sibling `.axiom-closure-pure.json` (gitignored):
+{query_scope, lean_max_mtime, pure_names}. The names remain a flat list;
+genuine-closure-check.py and build-proof-atlas.py read it. Both files carry
+query_scope = "declaring-module-v1", invalidating older namespace-only scans.
 
 Cache: keyed on the max mtime of PhysProof/**/*.lean (like .kernel-sorry-db).
-A cached census without `module_totals` (written before s905) is a cache miss.
+A cache hit requires both the census and its pure-name sibling to be current
+and internally consistent. A missing or malformed sibling is a cache miss,
+as is a census without `module_totals` (written before s905).
 `--force` re-runs. Requires a successful `lake build` (stale oleans → the
 `lake env lean` call fails; the script then exits 2 without touching the cache).
 
@@ -70,6 +73,7 @@ CENSUS_PATH = os.path.join(PROJECT_DIR, ".axiom-closure-census.json")
 # to distinguish "pure" from "name not found" read both.
 PURE_PATH = os.path.join(PROJECT_DIR, ".axiom-closure-pure.json")
 KERNEL_THREE = {"propext", "Classical.choice", "Quot.sound"}
+QUERY_SCOPE = "declaring-module-v1"
 
 QUERY = r'''import PhysProof
 
@@ -80,19 +84,19 @@ open Lean in
   let scanned ← IO.mkRef (0 : Nat)
   let pure ← IO.mkRef (0 : Nat)
   env.constants.map₁.forM fun name _info => do
-    -- Project-scoped: `PhysProof.*` OR a private name whose user-facing
-    -- form is `PhysProof.*` (mangled `_private.<Module>.0.PhysProof.foo`;
-    -- `getRoot` alone would silently drop every private declaration).
+    -- Scope by provenance: project modules also declare global theorems
+    -- and extend namespaces owned by Mathlib.
+    let modName := match env.getModuleIdxFor? name with
+      | some idx => env.header.moduleNames[idx.toNat]!
+      | none => Name.anonymous
+    unless modName.getRoot == `PhysProof do return
+    -- Keep private declarations while excluding generated internal names.
     let userName := (privateToUserName? name).getD name
-    unless userName.getRoot == `PhysProof do return
     if userName.isInternal then return
     scanned.modify (· + 1)
     let axioms ← Lean.collectAxioms name
     let extra := axioms.filter fun a =>
       !(a == ``propext || a == ``Classical.choice || a == ``Quot.sound)
-    let modName := match env.getModuleIdxFor? name with
-      | some idx => toString (env.header.moduleNames[idx.toNat]!)
-      | none => "?"
     if extra.isEmpty then
       pure.modify (· + 1)
       rows.modify (·.push s!"PURE_NAME\t{name}\t{modName}")
@@ -154,7 +158,8 @@ def run_query(timeout: int):
                          "(stale build / missing .olean?)\n")
         sys.stderr.write((res.stderr or "")[:800] + "\n")
         return None
-    return {"generated": datetime.now(timezone.utc).isoformat(),
+    return {"query_scope": QUERY_SCOPE,
+            "generated": datetime.now(timezone.utc).isoformat(),
             "lean_max_mtime": lean_max_mtime(),
             **parse_query_output(res.stdout)}
 
@@ -238,11 +243,73 @@ def module_totals_violations(census: dict) -> list:
 
 
 def cache_usable(census, cur_mtime: float) -> bool:
-    """A cached census is reused only when it measured THIS tree and carries
-    module_totals. One written before s905 lacks the key and is a cache miss."""
-    return (census is not None
-            and abs(census.get("lean_max_mtime", -1) - cur_mtime) < 1e-6
-            and "module_totals" in census)
+    """Legacy census freshness check; consumers need cache_pair_usable too."""
+    if not isinstance(census, dict) or "module_totals" not in census:
+        return False
+    stamp = census.get("lean_max_mtime")
+    if type(stamp) not in (int, float):
+        return False
+    try:
+        return abs(stamp - cur_mtime) < 1e-6
+    except (TypeError, OverflowError):
+        return False
+
+
+def cache_pair_usable(census, pure, cur_mtime: float) -> bool:
+    """Whether both cache files describe a complete census of this tree.
+
+    The pure sibling is gitignored, so a current tracked census alone cannot
+    establish which declarations are pure. Reject malformed or inconsistent
+    pairs before consumers can turn missing evidence into an uncensused label.
+    """
+    if not cache_usable(census, cur_mtime) or not isinstance(pure, dict):
+        return False
+    if any(c.get("query_scope") != QUERY_SCOPE for c in (census, pure)):
+        return False
+    if (type(pure.get("lean_max_mtime")) not in (int, float)
+            or pure["lean_max_mtime"] != census["lean_max_mtime"]):
+        return False
+
+    def valid_name(name):
+        return isinstance(name, str) and bool(name.strip())
+
+    def valid_names(names):
+        return (isinstance(names, list) and all(valid_name(n) for n in names)
+                and len(names) == len(set(names)))
+
+    if any(type(census.get(k)) is not int or census[k] < 0
+           for k in ("scanned", "pure", "impure_count")):
+        return False
+    names = pure.get("pure_names")
+    impure = census.get("impure")
+    mt = census.get("module_totals")
+    carriers = census.get("carriers")
+    if (not valid_names(names) or len(names) != census["pure"]
+            or not isinstance(impure, dict) or not isinstance(mt, dict)
+            or not isinstance(carriers, dict)):
+        return False
+    if (set(names).intersection(impure)
+            or len(impure) != census["impure_count"]
+            or census["scanned"] != census["pure"] + census["impure_count"]):
+        return False
+    expected_carriers: dict[str, set[str]] = {}
+    for name, rec in impure.items():
+        if (not valid_name(name) or not isinstance(rec, dict)
+                or not valid_name(rec.get("module"))
+                or not valid_names(rec.get("axioms")) or not rec["axioms"]):
+            return False
+        for axiom in rec["axioms"]:
+            expected_carriers.setdefault(axiom, set()).add(name)
+    for module, totals in mt.items():
+        if (not valid_name(module) or not isinstance(totals, dict)
+                or any(type(totals.get(k)) is not int or totals[k] < 0
+                       for k in ("pure", "impure"))):
+            return False
+    if any(not valid_name(ax) or not valid_names(ns) for ax, ns in carriers.items()):
+        return False
+    if {ax: set(ns) for ax, ns in carriers.items()} != expected_carriers:
+        return False
+    return not module_totals_violations(census)
 
 
 def _hermetic_checks() -> list:
@@ -307,13 +374,15 @@ def main() -> int:
                          "compact_simple_classification per docs/AXIOM-LEDGER.md) "
                          "is impure with that axiom; (d) module_totals sum to "
                          "pure and scanned, and each module's impure count "
-                         "matches its impure records; (h) hermetic parser / "
+                         "matches its impure records; (e) a project theorem "
+                         "declared globally (bells_theorem) is censused; "
+                         "(h) hermetic parser / "
                          "invariant / cache-rule fixtures. Exit 1 on any failure.")
     args = ap.parse_args()
 
     census = None if args.force else load_cache()
     cur = lean_max_mtime()
-    if cache_usable(census, cur):
+    if cache_pair_usable(census, None if args.force else load_pure(), cur):
         src = "cached"
     else:
         census = run_query(args.timeout)
@@ -321,7 +390,8 @@ def main() -> int:
             return 2
         pure_names = census.pop("_pure_names", [])
         with open(PURE_PATH, "w") as fh:
-            json.dump({"lean_max_mtime": census["lean_max_mtime"],
+            json.dump({"query_scope": census["query_scope"],
+                       "lean_max_mtime": census["lean_max_mtime"],
                        "pure_names": pure_names}, fh)
         with open(CENSUS_PATH, "w") as fh:
             json.dump(census, fh, indent=1)
@@ -355,6 +425,9 @@ def main() -> int:
                          f"carry compact_simple_classification here")
         # (d) module_totals sum invariants on the LIVE census (s905).
         fails.extend(f"(d) {v}" for v in module_totals_violations(census))
+        anchor_global = "bells_theorem"
+        if anchor_global not in pure_names and anchor_global not in census["impure"]:
+            fails.append(f"(e) global project theorem {anchor_global} not censused")
         # (h) hermetic parser / invariant / cache-rule fixtures.
         fails.extend(_hermetic_checks())
         if fails:
@@ -365,6 +438,7 @@ def main() -> int:
         print(f"axiom-closure-census self-test PASS: kernel-sorry-db ⊆ "
               f"sorryAx carriers ({len(sorry_carriers)}); {anchor_pure} pure; "
               f"{anchor_impure} carries compact_simple_classification; "
+              f"{anchor_global} censused; "
               f"module_totals over {len(mt)} modules sum to pure "
               f"{census['pure']} and scanned {census['scanned']}; "
               f"hermetic fixtures h1-h10 pass")

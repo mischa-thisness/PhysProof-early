@@ -8,7 +8,7 @@ id: plaquette_model
 label: The four-edge second-order model, assembled
 phase: 2
 difficulty: hard
-blocks: general_c1_identification
+blocks: general_c1_assembly
 blockedBy: second_order_product, bracket_extraction
 desc: road-002 U6b-vii — the first half of the general-C1 assembly, and the seam the s898 journal named ("bound the leftovers versus assemble the model"). This is the model half. For a general PlanarConnection and any four genuine edge transports over an eps-by-eps window, the plaquette equals 1 + (sum of four first-order edge terms) + (sum of four Dyson terms + the six cross products) to within the prodErr2 tower's budget. Every input is a landed unit — U6b-i for the two forward edges, U6b-iii for the two starred ones, U6b-ii for the four-factor product, and the two crude Dyson size bounds added with this unit because prodErr2 takes them as inputs and nothing earlier produced them.
 relevance: With this, what remains of the general C1 identification is arithmetic on the model, not analysis of the transports: U6b-iv collapses the second-order part to a bracket plus four transverse-difference leftovers, U4 identifies the first-order part, U6b-vi identifies the bracket. No further estimate of any g is needed.

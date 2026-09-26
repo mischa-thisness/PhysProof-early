@@ -75,14 +75,15 @@ def count_session_proofs():
 
 
 def get_sorry_counts():
-    """Read .sorry-db and return (open, done) counts."""
+    """Read .sorry-db and return (source-backed open work, done) counts."""
     if not SORRY_DB.is_file():
         return 0, 0
     try:
         with open(SORRY_DB) as f:
             db = json.load(f)
         stats = db.get("stats", {})
-        total_open = stats.get("total", 0)
+        # total already excludes permanent admissions, but includes orphan DB rows.
+        total_open = max(0, stats.get("total", 0) - stats.get("orphaned", 0))
         done = stats.get("done", 0)
         return total_open, done
     except Exception:

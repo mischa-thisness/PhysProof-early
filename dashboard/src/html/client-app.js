@@ -2418,63 +2418,53 @@ function vzExperimentRowHtml(e) {
   return h;
 }
 
-// ── Failing benchmark rows: one classifier for every surface (s911) ──
-// Three surfaces used to carry their own hand-typed account of the failing
-// rows, and all three had drifted: the stat-pill tooltip said "5 honestly
-// flagged (1 open lithium-7 tension + 2 planted mutants ...)", which adds up
-// to 3; the instrument panel captioned every non-mutant row as the lithium
-// problem, so the CO-anharmonicity row and the Holometer row were published
-// as primordial lithium; and the falsifiers strip filed the CO row under
-// open physical tension. The kind now comes from the row. A mutant is a row
-// whose source is MutationTest.lean, the same discriminator the Proof Atlas
-// uses (MUTATION_FILE in scripts/build-proof-atlas.py). The three curated
-// rows carry a hand-written note keyed by row name. Any other failing row
-// falls back to its own theory_bound_name, so a new failing row can never
-// inherit another row's story.
-var EB_MUTATION_FILE = 'PhysProof/Validation/MutationTest.lean';
-var EB_FAIL_KINDS = {
-  mutant: { label: 'deliberate mutant &mdash; error-detector control', plural: 'planted mutants the falsifier correctly rejects', singular: 'planted mutant the falsifier correctly rejects', badge: 'falsifier fired &mdash; by design', strip: 'var(--text3)' },
-  tension: { label: 'open physical tension', plural: 'open physical tensions', singular: 'open physical tension', badge: 'open tension &mdash; kept red', strip: 'var(--amber)' },
-  refuted: { label: 'refuted prediction, kept on the books', plural: 'refuted predictions kept on the books', singular: 'refuted prediction kept on the books', badge: 'refuted prediction &mdash; kept red', strip: 'var(--purple)' },
-  model: { label: 'idealised model misses the measurement', plural: 'idealised-model misses', singular: 'idealised-model miss', badge: 'model misses &mdash; kept red', strip: 'var(--cyan)' },
-  outside: { label: 'measured outside the predicted band', plural: 'rows outside their predicted band', singular: 'row outside its predicted band', badge: 'outside the band &mdash; kept red', strip: 'var(--amber)' }
-};
-var EB_FAIL_ORDER = ['mutant', 'tension', 'refuted', 'model', 'outside'];
-var EB_FAIL_NOTES = {
-  bbn_lithium7_observed: { kind: 'tension', story: 'The primordial lithium problem: standard BBN predicts 3&ndash;4&times; more &#8311;Li than metal-poor halo stars show. A genuine open tension in cosmology &mdash; formalized, shown red, not smoothed over.' },
-  hogan_holographic_noise_prediction: { kind: 'refuted', story: 'Hogan&rsquo;s holographic shear-noise model predicts correlated noise at the Planck information bound. The Fermilab Holometer saw none and excludes the model at 4.6&sigma; (Chou et al., PRL 2016). A speculative prediction refuted by experiment, kept on the books rather than deleted. The 4.6 is cited from the paper, not derived here.' },
-  co_vibrational_spacing_ratio: { kind: 'model', story: 'The ideal harmonic oscillator predicts equally spaced vibrational levels, so successive intervals have ratio exactly 1 &mdash; derived here from the oscillator&rsquo;s own eigenstate ladder, not asserted. Carbon monoxide gives 0.9876: the anharmonicity the ideal model omits by construction. The miss is proved in the kernel.' }
-};
-function ebIsMutantRow(e) {
-  if (!e) return false;
-  if (e.source_path) return e.source_path === EB_MUTATION_FILE;
-  return (e.source_file || '') === 'MutationTest.lean';
-}
-function ebFailKind(e) {
-  if (ebIsMutantRow(e)) return 'mutant';
-  var note = e ? EB_FAIL_NOTES[e.name || ''] : null;
-  return note ? note.kind : 'outside';
-}
-function ebFailStory(e) {
-  if (ebIsMutantRow(e)) return 'A deliberately wrong value planted in <a href="/glossary#mutation-testing" target="_blank" style="color:var(--green)">MutationTest.lean</a>. The machinery <em>must</em> reject it &mdash; if this card ever turned green, the falsifier itself would be broken.';
-  var note = e ? EB_FAIL_NOTES[e.name || ''] : null;
-  if (note) return note.story;
-  return 'The measured value lies outside the band predicted by ' + esc((e && e.theory_bound_name) || 'its theory') + '.';
-}
-// Plain text (no entities): the stat-pill tooltip puts this in a title attribute.
-function ebFailSummary(rows) {
-  var counts = {};
-  (rows || []).forEach(function(e) { var k = ebFailKind(e); counts[k] = (counts[k] || 0) + 1; });
-  return EB_FAIL_ORDER.filter(function(k) { return counts[k]; }).map(function(k) {
-    return counts[k] + ' ' + (counts[k] === 1 ? EB_FAIL_KINDS[k].singular : EB_FAIL_KINDS[k].plural);
-  }).join(', ');
-}
-
 // ── Empirical Validation report (rebuilt from scratch, s724) ──
 // The empirical anchor rendered as an instrument panel: verdict facts, the
-// precision ladder, the failing rows told apart by kind (ebFailKind above),
-// per-domain drill-down with band-dot verdict charts, a century timeline,
-// and the strict 1σ bounds cross-check.
+// precision ladder, flagged rows explained from their source provenance,
+// per-domain drill-down with band-dot
+// verdict charts, a century timeline, and the strict 1σ bounds cross-check.
+function experimentFlagInfo(e) {
+  var path = e.source_path || '';
+  var name = e.name || '';
+  if (path === 'PhysProof/Validation/MutationTest.lean') return {
+    kind: 'negative control', color: 'var(--green)', label: 'negative control — falsifier fired',
+    story: 'A deliberately wrong value planted in MutationTest.lean. The source proves rejection by the stated band; this is a negative control for the error detector.'
+  };
+  if (path === 'PhysProof/Validation/COVibrationTest.lean' && name === 'co_vibrational_spacing_ratio') return {
+    kind: 'model mismatch', color: 'var(--amber)', label: 'model mismatch — ideal harmonic spacing',
+    story: 'CO vibrational intervals are anharmonic: their spacing ratio falls outside the ideal harmonic-oscillator band. The source proves that mismatch and brackets the anharmonic deficit.'
+  };
+  if (path === 'PhysProof/Validation/DigitalTest.lean' && name === 'hogan_holographic_noise_prediction') return {
+    kind: 'refuted prediction', color: 'var(--purple)', label: 'refuted prediction — kept on the books',
+    story: 'The Fermilab Holometer null result excludes the encoded Hogan holographic-noise prediction. The prediction is retained beside the measurement so the disagreement stays visible.'
+  };
+  if (path === 'PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean' && name === 'bbn_lithium7_observed') return {
+    kind: 'open tension', color: 'var(--red)', label: 'open tension — primordial lithium',
+    story: 'The primordial lithium problem: standard big-bang nucleosynthesis predicts more lithium-7 than metal-poor halo stars show. The source records this unresolved physical tension.'
+  };
+  return { kind: 'flagged comparison', color: 'var(--amber)', label: 'flagged comparison',
+    story: 'This comparison is marked as failing in the benchmark metadata. Read the linked source for its interpretation.' };
+}
+
+function experimentVerdicts(bundle) {
+  var stats = (bundle && bundle.stats) || {};
+  var rows = (bundle && bundle.experiments) || [];
+  var total = typeof stats.total_experiments === 'number' ? stats.total_experiments : rows.length;
+  var pass = typeof stats.pass_count === 'number' ? stats.pass_count : rows.filter(function(e) { return e.pass === true; }).length;
+  var fail = typeof stats.fail_count === 'number' ? stats.fail_count : rows.filter(function(e) { return e.pass === false; }).length;
+  return { total: total, pass: pass, fail: fail, unscored: Math.max(0, total - pass - fail) };
+}
+
+function experimentFlagSummary(rows) {
+  var counts = {};
+  (rows || []).forEach(function(e) {
+    if (e.pass !== false) return;
+    var kind = experimentFlagInfo(e).kind;
+    counts[kind] = (counts[kind] || 0) + 1;
+  });
+  return Object.keys(counts).map(function(k) { return counts[k] + ' ' + k + (counts[k] === 1 ? '' : 's'); }).join(' + ');
+}
+
 function renderValidationModal() {
   var vModal = document.getElementById('validation-modal');
   if (!vModal) {
@@ -2521,15 +2511,16 @@ function renderValidationModal() {
   var ebBundle = intelData.experiment_benchmark || null;
   var ebS = (ebBundle && ebBundle.stats) || null;
   var ebExps = (ebBundle && ebBundle.experiments) || [];
-  var ebTotal = (ebS && ebS.total_experiments) || ebExps.length;
+  var verdicts = experimentVerdicts(ebBundle);
+  var ebTotal = verdicts.total;
   var domCounts = (ebS && ebS.domains) || {};
   if (!Object.keys(domCounts).length && ebExps.length) {
     domCounts = {}; ebExps.forEach(function(e) { var d = e.domain || 'other'; domCounts[d] = (domCounts[d] || 0) + 1; });
   }
   var domKeys = Object.keys(domCounts).sort(function(a, b) { return (domCounts[b] || 0) - (domCounts[a] || 0); });
   var domainCount = domKeys.length;
-  var ebPass = (ebS && ebS.pass_count) || 0;
-  var ebFail = (ebS && typeof ebS.fail_count === 'number') ? ebS.fail_count : (ebPass ? Math.max(0, ebTotal - ebPass) : 0);
+  var ebPass = verdicts.pass;
+  var ebFail = verdicts.fail;
   var uniqueLabs = (ebS && ebS.unique_labs) || 0;
   var withDoi = (ebS && ebS.with_doi) || 0;
   var sorryFreeExp = (ebS && ebS.sorry_free_experiments) || 0;
@@ -2547,7 +2538,7 @@ function renderValidationModal() {
   html += '<div class="mreport-title" style="color:' + accent + '">Empirical Validation &mdash; where the proofs touch the world</div>';
   html += '<div class="mreport-value vz-hero-val" style="color:' + accent + '">' + ebTotal + ' <span class="mreport-unit">experiments</span>'
     + (vRows.length ? ' <span style="color:var(--text3);font-weight:400">&middot;</span> ' + vPass.length + '/' + vRows.length + ' <span class="mreport-unit">strict bounds</span>' : '') + '</div>';
-  html += '<div class="mreport-subtitle">Every row here is a <strong>Lean theorem</strong> pinning a real measurement inside a proved band &mdash; PDG, CODATA, LIGO, EHT and ' + (uniqueLabs ? (uniqueLabs - 4) + ' more labs' : 'more') + '. This panel asks the question the rest of the dashboard cannot: not &ldquo;did we prove it?&rdquo; but <strong>&ldquo;does the measured world clear what we proved?&rdquo;</strong></div>';
+  html += '<div class="mreport-subtitle">Comparisons extracted from annotated Lean source: measurements, theory identities and negative controls. Each row shows its recorded verdict and source; the strict-bounds cross-check below separately compares bundled measurements with formal bounds.</div>';
   if (generated) html += '<div class="mreport-updated">Updated ' + generated + '</div>';
   html += '</div>';
 
@@ -2601,15 +2592,12 @@ function renderValidationModal() {
   // ── the flagged rows, told honestly ──
   var flagged = ebExps.filter(function(e) { return e.pass === false; });
   if (flagged.length) {
-    html += '<div class="vz-sec"><div class="mreport-section-title" style="color:var(--amber)">What failure looks like &mdash; ' + flagged.length + ' flagged rows, each on purpose</div>';
+    html += '<div class="vz-sec"><div class="mreport-section-title" style="color:var(--amber)">What failure looks like &mdash; ' + flagged.length + ' flagged rows</div>';
     html += '<div class="vz-flagrow">';
     flagged.forEach(function(e) {
-      var isMutant = ebIsMutantRow(e);
-      var fk = EB_FAIL_KINDS[ebFailKind(e)];
-      var badge = isMutant
-        ? '<span class="vz-badge" style="color:var(--green);border-color:var(--green)">&#10003; ' + fk.badge + '</span>'
-        : '<span class="vz-badge" style="color:var(--red);border-color:var(--red)">&#10005; ' + fk.badge + '</span>';
-      var story = ebFailStory(e);
+      var flag = experimentFlagInfo(e);
+      var badge = '<span class="vz-badge" style="color:' + flag.color + ';border-color:' + flag.color + '">' + esc(flag.label) + '</span>';
+      var story = esc(flag.story);
       var nm = e.display_name || e.name || 'experiment';
       html += '<div class="vz-flag-card">';
       html += '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><b style="font-size:10.5px;color:var(--text)">' + esc(nm) + '</b>' + badge + '</div>';
@@ -2622,12 +2610,7 @@ function renderValidationModal() {
       html += '</div>';
     });
     html += '</div>';
-    var nMut = flagged.filter(ebIsMutantRow).length;
-    var nMiss = flagged.length - nMut;
-    html += '<div class="vz-foot">A validation suite in which nothing <em>can</em> fail proves nothing.'
-      + (nMut ? ' The ' + (nMut === 1 ? 'planted mutant proves' : nMut + ' planted mutants prove') + ' the gate rejects wrong numbers.' : '')
-      + (nMiss ? ' The other ' + (nMiss === 1 ? 'row proves' : nMiss + ' rows prove') + ' the project publishes a miss instead of tuning the band.' : '')
-      + ' Widening a band to turn a row green is structurally forbidden (<a href="/glossary#falsifiability" target="_blank" style="color:var(--cyan)">falsifiability</a> is the feature).</div>';
+    html += '<div class="vz-foot">' + esc(experimentFlagSummary(flagged)) + '. Each verdict retains the stated band and source, so the reason for a failed comparison can be inspected.</div>';
     html += '</div>';
   }
 
@@ -6417,7 +6400,6 @@ var NODE_LAYOUT = {
   band_gap:{x:11,y:0}, corr_decay:{x:8,y:0.6},
   gap_undecidability:{x:7.5,y:8},
   ym_mass_gap:{x:3,y:9.5}, spectral_hierarchy:{x:9,y:9.5}, riemann_hypothesis:{x:7,y:9.5},
-  leandojo_audit:{x:5.5,y:10.3},
   clustering:{x:1,y:10.3}, stress_tensor:{x:2.2,y:10.3},
   local_op_assign:{x:3.4,y:10.5}, short_distance:{x:5.5,y:11.2},
   ope:{x:6.7,y:10.3}, finite_mass:{x:4.5,y:11.2},
@@ -6476,13 +6458,12 @@ var FALLBACK_NODES = [
   { id:"transfer", label:"Transfer Matrix", phase:4, status:"planned", difficulty:"hard", blocks:["lattice_gap"], blockedBy:["wilson"], sorry:0, file:"Physics/QFT/Constructive/TransferMatrix.lean", desc:"Connects Euclidean lattice to Hamiltonian", relevance:"Mass gap = -log(lambda1/lambda0).", diffRationale:"Requires lattice Hilbert space.", ref:"Kogut & Susskind (1975)", url:"https://en.wikipedia.org/wiki/Transfer-matrix_method" },
   { id:"lattice_gap", label:"Lattice Mass Gap", phase:4, status:"planned", difficulty:"hard", blocks:["continuum"], blockedBy:["transfer","corr_decay"], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", milestone:true, desc:"Spectral gap of transfer matrix", relevance:"Stepping stone.", diffRationale:"Requires cluster expansions.", ref:"Balaban (1984-1989)", url:"https://en.wikipedia.org/wiki/Lattice_gauge_theory" },
   { id:"continuum", label:"Continuum Limit", phase:4, status:"planned", difficulty:"very-hard", blocks:["ym_mass_gap"], blockedBy:["lattice_gap","os_recon"], sorry:0, file:"Physics/QFT/Constructive/ContinuumLimit.lean", desc:"Lattice spacing a -> 0", relevance:"THE core challenge.", diffRationale:"~500 pages of analysis.", ref:"Balaban (1989)", url:"https://en.wikipedia.org/wiki/Continuum_limit" },
-  { id:"leandojo_audit", label:"LeanDojo Audit", phase:5, status:"done", difficulty:"easy", blocks:["clustering","stress_tensor","local_op_assign","short_distance","ope","finite_mass"], blockedBy:[], sorry:0, file:"Audit/LeanDojo/Comparison.lean", audit:true, desc:"PhysProof vs LeanDojo comparison", relevance:"Identifies 7 gaps.", diffRationale:"Complete.", ref:"LeanDojo (2025)", url:"https://github.com/lean-dojo/LeanMillenniumPrizeProblems" },
-  { id:"clustering", label:"Clustering Property", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Correlation decay from mass gap", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
-  { id:"stress_tensor", label:"Stress-Energy Tensor", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Conserved T_uv", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
-  { id:"local_op_assign", label:"Local Operator Map", phase:5, status:"planned", difficulty:"hard", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Gauge-invariant polynomials to operators", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
-  { id:"short_distance", label:"Short-Distance Agreement", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Match perturbative predictions", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
-  { id:"ope", label:"Operator Product Expansion", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"OPE with finite coefficients", ref:"Wilson (1969)", url:"https://en.wikipedia.org/wiki/Operator_product_expansion" },
-  { id:"finite_mass", label:"Finite Mass (m < \u221e)", phase:5, status:"planned", difficulty:"easy", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Targets/YangMillsMassGap.lean", audit:true, desc:"Mass gap is finite", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
+  { id:"clustering", label:"Clustering Property", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:[], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Correlation decay from mass gap", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
+  { id:"stress_tensor", label:"Stress-Energy Tensor", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:[], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Conserved T_uv", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
+  { id:"local_op_assign", label:"Local Operator Map", phase:5, status:"planned", difficulty:"hard", blocks:["ym_mass_gap"], blockedBy:[], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Gauge-invariant polynomials to operators", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
+  { id:"short_distance", label:"Short-Distance Agreement", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:[], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Match perturbative predictions", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
+  { id:"ope", label:"Operator Product Expansion", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:[], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"OPE with finite coefficients", ref:"Wilson (1969)", url:"https://en.wikipedia.org/wiki/Operator_product_expansion" },
+  { id:"finite_mass", label:"Finite Mass (m < \u221e)", phase:5, status:"planned", difficulty:"easy", blocks:["ym_mass_gap"], blockedBy:[], sorry:0, file:"Targets/YangMillsMassGap.lean", audit:true, desc:"Mass gap is finite", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
   // Split-derived nodes (session 155 refactoring)
   { id:"register_machine", label:"Register Machine", phase:0, status:"done", difficulty:"medium", blocks:["bf_compiler"], blockedBy:["bf_syntax"], sorry:0, file:"Foundations/ItFromBit/RegisterMachine.lean", desc:"Register machine instruction set and fuel-bounded execution", ref:"Boehm (1964)", url:"https://en.wikipedia.org/wiki/Register_machine" },
   { id:"bf_compiler", label:"RM \u2192 BF Compiler", phase:0, status:"done", difficulty:"medium", blocks:["bf_turing_complete"], blockedBy:["register_machine"], sorry:0, file:"Foundations/ItFromBit/Compiler.lean", desc:"Compilation of register machine instructions to Brainfuck code", ref:"Boehm (1964)", url:"https://en.wikipedia.org/wiki/Brainfuck" },
@@ -7954,13 +7935,13 @@ function renderStats() {
   var blockedCount = apiStats.blocked || 0;
   var stuckCount = apiStats.stuck || 0;
   var inProgressCount = apiStats.in_progress || 0;
-  var totalOpen = apiStats.total || 0;
+  var totalOpen = typeof apiStats.open === 'number' ? apiStats.open : (apiStats.total || 0);
   var totalAllSorry = totalOpen + provenCount;
   var pct = totalAllSorry > 0 ? Math.round(provenCount / totalAllSorry * 100) : 0;
 
-  // Session count: highest session ID from journals (handles gaps like missing session-010)
+  // Session odometer, not journal count: identifiers have gaps and variants.
   var sessionsList = appData.sessions || [];
-  var sessionCount = appData.sessionCount || 0;
+  var sessionCount = db.session || 0;
   sessionsList.forEach(function(s) {
     var sid = parseInt(s.session_id || s.id || '0', 10);
     if (sid > sessionCount) sessionCount = sid;
@@ -7970,9 +7951,6 @@ function renderStats() {
   var milestones = 0, milestoneDone = 0;
   NODES.forEach(function(n) { if (n.milestone) { milestones++; if (n.status === "done") milestoneDone++; } });
   var eventCount = (appData.events || []).length;
-
-  // Velocity: average proofs per session
-  var velocity = sessionCount > 0 ? (provenCount / sessionCount).toFixed(1) : '0';
 
   // Current session activity: collect all active work from current session
   var currentActivity = '';
@@ -8032,7 +8010,7 @@ function renderStats() {
   //    done-kind, hatched where discounted), not a flat green fill. Falls back to
   //    the raw display when trust data hasn't loaded yet.
   var twHdr = intelData && intelData.trust_weighted;
-  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;proof-kind&quot;)" title="Finished proofs, honestly discounted: raw done &rarr; trust-weighted &mdash; a proof counts for less when it leans on unproved assumptions. Click for the four-kind breakdown, weights, and trend." style="gap:3px;cursor:pointer">';
+  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;proof-kind&quot;)" title="Tracked sorry closures: the classified historical ledger, not all theorems in the library. Includes genuine, specified and axiom-discharged entries; the weighted figure applies the published trust weights. Click for the breakdown and methodology." style="gap:3px;cursor:pointer">';
   if (twHdr && typeof twHdr.trust_weighted_done === 'number') {
     var twHdrRatio = twHdr.trust_ratio || 0;
     var twHdrPct = (twHdrRatio * 100).toFixed(0);
@@ -8040,7 +8018,7 @@ function renderStats() {
     html += '<div class="pp-stat-value" style="color:var(--green)">' + (twHdr.raw_headline_done || provenCount) + '</div>'
       + '<div class="pp-stat-value" style="color:var(--text3);font-size:13px">&rarr;</div>'
       + '<div class="pp-stat-value" style="color:' + twHdrCol + '">' + twHdr.trust_weighted_done + '</div>'
-      + '<div class="pp-stat-label">proved <span style="font-size:8px;opacity:0.75">(trust-weighted)</span></div>'
+      + '<div class="pp-stat-label">closed <span style="font-size:8px;opacity:0.75">(trust-weighted)</span></div>'
       + '<div class="pp-progress">'
       + '<div class="pp-progress-bar" style="overflow:hidden;padding:0">' + pkTrustBar(twHdr, 8, 'h') + '</div>'
       + '<div class="pp-progress-pct" style="color:' + twHdrCol + '">' + twHdrPct + '%</div>'
@@ -8049,7 +8027,7 @@ function renderStats() {
     html += '<div class="pp-stat-value" style="color:var(--green)">' + provenCount + '</div>'
       + '<div class="pp-stat-value" style="color:var(--text3);font-size:14px">/</div>'
       + '<div class="pp-stat-value" style="color:var(--red)">' + totalAllSorry + '</div>'
-      + '<div class="pp-stat-label">proved <span style="font-size:8px;opacity:0.7">(breakdown)</span></div>'
+      + '<div class="pp-stat-label">closed <span style="font-size:8px;opacity:0.7">(tracked)</span></div>'
       + '<div class="pp-progress">'
       + '<div class="pp-progress-bar"><div class="pp-progress-fill" style="width:' + pct + '%;background:var(--green)"></div></div>'
       + '<div class="pp-progress-pct">' + pct + '%</div>'
@@ -8067,7 +8045,7 @@ function renderStats() {
   if (effData && effData.counts) {
     var twC = effData.counts;
     twAtk = (typeof twC.total_attackable === 'number') ? twC.total_attackable : readyCount;
-    twTotal = twC.total_open || (readyCount + stuckCount + blockedCount);
+    twTotal = typeof twC.total_open === 'number' ? twC.total_open : (readyCount + stuckCount + blockedCount);
     twColor = (twC.red || 0) > 0 ? 'var(--red)' : ((twC.yellow || 0) > 0 ? 'var(--amber)' : 'var(--green)');
   } else {
     twAtk = readyCount;
@@ -8140,14 +8118,14 @@ function renderStats() {
     var valColor = (hasBounds && valPassCount === valTotalCount) ? 'var(--green)' : 'var(--amber)';
     var ebTotal = hasExp ? ebStats.total_experiments : 0;
     var ebDomains = hasExp ? Object.keys(ebStats.domains || {}).length : 0;
-    var ebPass = hasExp ? (ebStats.pass_count || 0) : 0;
-    var ebFailN = hasExp ? Math.max(0, ebTotal - ebPass) : 0;
-    var ebFailRows = ((intelData && intelData.experiment_benchmark && intelData.experiment_benchmark.experiments) || []).filter(function(e) { return e.pass === false; });
-    // Name the kinds only when the shipped rows account for every failing row;
-    // otherwise say how many without a breakdown rather than guess one.
-    var ebFailWhy = (ebFailRows.length === ebFailN && ebFailN > 0) ? ' (' + ebFailSummary(ebFailRows) + ')' : '';
+    var ebVerdicts = experimentVerdicts(intelData && intelData.experiment_benchmark);
+    var ebPass = hasExp ? ebVerdicts.pass : 0;
+    var ebFailN = hasExp ? ebVerdicts.fail : 0;
+    var ebRows = (intelData && intelData.experiment_benchmark && intelData.experiment_benchmark.experiments) || [];
+    var ebFlags = ebRows.filter(function(e) { return e.pass === false; });
+    var ebFlagText = ebFlags.length === ebFailN ? experimentFlagSummary(ebFlags) : '';
     var ttl = [];
-    if (hasExp) ttl.push(ebTotal + ' Lean-theorem experiments across ' + ebDomains + ' domains — ' + ebPass + ' pass' + (ebFailN > 0 ? ', ' + ebFailN + ' honestly flagged' + ebFailWhy : ''));
+    if (hasExp) ttl.push(ebTotal + ' benchmark rows across ' + ebDomains + ' domains — ' + ebPass + ' pass' + (ebFailN > 0 ? ', ' + ebFailN + ' flagged' + (ebFlagText ? ' (' + ebFlagText + ')' : '') : '') + (ebVerdicts.unscored > 0 ? ', ' + ebVerdicts.unscored + ' unscored' : ''));
     if (hasBounds) ttl.push(valPassCount + '/' + valTotalCount + ' strict bounds cleared by measurement at 1σ');
     ttl.push('Spans 15 orders of magnitude in precision. Click for the instrument panel.');
     var vPillVal = '';
@@ -8229,7 +8207,7 @@ function renderStats() {
   var extraHtml = '<div class="pp-stats-extra">';
 
   // 3. Self-referential physics metrics — PHYSICS group (s581).
-  extraHtml += '<span class="pp-stat-grouplabel" title="The project runs its own physics on itself: spectral gap, entropy, energy and redundancy, measured on the proof-dependency graph. All metaphor except energy &mdash; those joules are real. Click any pill for the full report.">physics</span>';
+  extraHtml += '<span class="pp-stat-grouplabel" title="Graph measurements and physical analogies about the project. Energy is a model estimate from assumed power and session duration, not a measured electrical total. Click any pill for the full report.">physics</span>';
   var um = appData && appData.universeMetrics;
   if (um && um.spectral) {
     var sp = um.spectral;
@@ -8271,11 +8249,7 @@ function renderStats() {
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;rigor&quot;)" title="Rigor suite: ' + _rgAct + ' actionable findings (critical + high) across ' + _rg.detector_count + ' detectors that check what typechecking cannot — units, measurement hygiene, empirical discrimination, falsifiability, compiler trust. Click for the per-detector table."><div class="pp-stat-value" style="color:' + _rgCol + ';font-size:13px">' + _rgAct + '<span style="font-size:10px;color:var(--text3)">/' + _rg.detector_count + '</span></div><div class="pp-stat-label">rigor</div></div>';
   }
   var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
-  var activityTime = appData.lastActivity;
   var latestTime = syncTime;
-  if (activityTime && (!syncTime || new Date(activityTime) > new Date(syncTime))) {
-    latestTime = activityTime;
-  }
   var buildStatus = (appData.state && appData.state.build_status) || 'unknown';
   if (buildStatus === 'clean' || buildStatus === 'broken') {
     var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
@@ -8283,7 +8257,7 @@ function renderStats() {
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;build&apos;)" title="Lean lake build verdict: ' + esc(buildStatus) + ' &mdash; did the whole library machine-check last time anyone looked? Click for the full build report." style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px">build <span style="color:' + bsColor + ';font-weight:700">' + bsGlyph + '</span></div></div>';
   }
   if (latestTime) {
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Freshness: newer of the last data push and the last live event &mdash; how old this header&apos;s numbers are. Stale means the site lags the working tree, not that work stopped. Click for the report." style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ ' + relTime(latestTime) + '</div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Last state synchronization. Individual analysis reports carry their own generation times; live events do not refresh those reports. Click for the report." style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ ' + relTime(latestTime) + '</div></div>';
   }
 
   // ── NARRATIVE group (s581): the project's written + reflective record ──
@@ -8321,17 +8295,14 @@ function renderStats() {
     var _plgColor = _plgMean >= 90 ? 'var(--green)' : _plgMean >= 60 ? 'var(--cyan)' : _plgMean >= 30 ? 'var(--amber)' : 'var(--red)';
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;plain-lang&apos;)" style="cursor:pointer" title="Mean self-rated fidelity of ' + _plgVals.length + ' plain-language analogies across the dashboard (90-100 faithful, 60-89 good, 30-59 lossy, 0-29 mnemonic). A low mean means the ideas resist analogy, not weak work &mdash; click for the distribution."><div class="pp-stat-value" style="color:' + _plgColor + '">' + _plgMean + '<span style="font-size:10px;color:var(--text3)">/100</span></div><div class="pp-stat-label">plain-lang</div></div>';
   }
-  // Sessions · velocity · trend — merged (s581): count + cumulative proofs/session +
-  // recent direction from the honest-count history. Replaces the old standalone
-  // "/ session" pill; the arrow honestly reads flat when sessions add no proofs.
-  var _vel = (sessionCount > 0 && provenCount > 0) ? (provenCount / sessionCount).toFixed(1) : null;
+  // Session identifier + recent direction from the tracked-closure history.
+  // Gaps and variant journal IDs make the identifier unsuitable as a journal count.
   var _ptr = recentProofTrend();
-  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;sessions-total&apos;)" title="' + sessionCount + ' work sessions (make session to make end)' + (_vel ? '; ' + _vel + ' honest proofs/session; flat stretches = housekeeping, by design' : '') + (_ptr.arrow ? '; recent ' + _ptr.arrow + (_ptr.delta ? ' ' + (_ptr.delta > 0 ? '+' : '') + _ptr.delta + ' over ' + _ptr.window + ' sessions' : ' flat') : '') + (_emSess ? '; ' + _emSess + ' analyzed (' + _emTrend + ')' : '') + ' — click for the journal index" style="cursor:pointer">'
+  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;sessions-total&apos;)" title="latest session #' + sessionCount + ' (session identifier, not journal count; identifiers may have gaps)' + (_ptr.arrow ? '; recent tracked-closure trend ' + _ptr.arrow + (_ptr.delta ? ' ' + (_ptr.delta > 0 ? '+' : '') + _ptr.delta : ' flat') : '') + (_emSess ? '; ' + _emSess + ' analyzed (' + _emTrend + ')' : '') + ' — click for the journal index" style="cursor:pointer">'
     + '<div class="pp-stat-value" style="color:var(--text2)">' + sessionCount
-    + (_vel ? '<span style="color:var(--text3);font-size:12px;margin:0 3px">·</span><span style="color:var(--cyan);font-size:12px">' + _vel + '</span>' : '')
     + (_ptr.arrow ? '<span style="color:' + _ptr.color + ';font-size:12px;margin-left:1px">' + _ptr.arrow + '</span>' : '')
     + '</div>'
-    + '<div class="pp-stat-label">sessions <span style="font-size:8px;opacity:0.7">/ velocity</span></div>'
+    + '<div class="pp-stat-label">latest session</div>'
     + '</div>';
 
   extraHtml += '</div>';
@@ -8394,6 +8365,9 @@ function mergeApiData(sorrys) {
   });
   var diffOrder = ["trivial","easy","medium","hard","very-hard","millennium"];
   NODES.forEach(function(n) {
+    // Planned fallback targets describe future work. Historical rows for a
+    // deleted file, or other theorems in a shared file, cannot complete them.
+    if (n.status === 'planned') return;
     var fm = fileMap[n.file];
     if (fm) {
       n.sorry = fm.tokens - fm.doneTokens;
@@ -9768,6 +9742,11 @@ function _renderGraphInner(graphEl) {
     NODES.forEach(function(n) {
       if (!n.file) return;
       var mod = n.file.replace(/[.]lean$/, '').split('/').join('.');
+      if (mod.indexOf('PhysProof.') !== 0) mod = 'PhysProof.' + mod;
+      // A future theorem may share a file with its implemented module. Keep
+      // real import edges and the critical spine on the source-backed node.
+      var current = NODE_MAP[moduleToId[mod]];
+      if (current && current.status !== 'planned' && n.status === 'planned') return;
       moduleToId[mod] = n.id;
     });
     var impSeen = {};
@@ -11695,6 +11674,8 @@ function sec_lean_imports(ctx) {
       if (!x.file) return;
       var mm = x.file.replace(/[.]lean$/, '').split('/').join('.');
       if (mm.indexOf('PhysProof.') !== 0) mm = 'PhysProof.' + mm;
+      var current = NODE_MAP[_m2id[mm]];
+      if (current && current.status !== 'planned' && x.status === 'planned') return;
       _m2id[mm] = x.id;
     });
     var _imports = [], _importedBy = [];
@@ -17693,29 +17674,21 @@ function renderFalsifiersView() {
       : total + ' experiments (domain breakdown loading\\u2026)')
     + (typeof passCount === 'number' && typeof failCount === 'number'
         ? ' \\u00b7 <strong style="color:var(--green)">' + passCount + ' pass</strong> / <strong style="color:' + (failCount > 0 ? 'var(--amber)' : 'var(--text3)') + '">' + failCount + ' fail</strong>'
-          + (failCount > 0 && bench && bench.experiments && bench.experiments.filter(function(e) { return e.pass === false; }).length === failCount
-              ? ' <span style="color:var(--text3)">(' + ebFailSummary(bench.experiments.filter(function(e) { return e.pass === false; })) + ' &mdash; told apart below)</span>'
-              : '')
+          + (failCount > 0 ? ' <span style="color:var(--text3)">(see the flagged comparisons below)</span>' : '')
         : '')
     + '<div style="font-size:10px;color:var(--text3);margin-top:6px">Each <code>Validation/*.lean</code> file follows the <code>TestablePrediction</code> scaffold: measurement + theoretical bound + consistency proof + Popper falsifier + cross-reference.</div>'
     + '</div>';
   // ---- s873 (MORE-audit P5.4): currently-in-tension strip -------------------
-  // The failing rows are different kinds of honesty, told apart by
-  // ebFailKind (defined once, above renderValidationModal): the deliberate
-  // mutants the error detectors exist to catch, an open physical tension, a
-  // refuted prediction kept on the books, and an idealised model's miss.
+  // Reuse the provenance-based explanation used by the empirical report.
   var tensionHtml = '';
   if (bench && bench.experiments) {
     var fails = bench.experiments.filter(function(e) { return e.pass === false; });
     if (fails.length) {
-      function tensionKind(e) {
-        var fk = EB_FAIL_KINDS[ebFailKind(e)];
-        return [fk.label, fk.strip];
-      }
-      tensionHtml = '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 8px">Currently in tension \\u00b7 ' + fails.length + '</h2>'
+      tensionHtml = '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 8px">Flagged comparisons \\u00b7 ' + fails.length + '</h2>'
         + '<div style="display:flex;flex-direction:column;gap:6px">'
         + fails.map(function(e) {
-          var tk = tensionKind(e);
+          var flag = experimentFlagInfo(e);
+          var tk = [esc(flag.label), flag.color];
           return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;background:color-mix(in srgb,var(--amber) 6%,var(--bg1));border:1px solid var(--border);border-left:3px solid ' + tk[1] + ';border-radius:6px;padding:8px 12px">'
             + '<span style="font-family:JetBrainsMono,monospace;font-size:11px;color:var(--text)">' + esc(e.name || '') + '</span>'
             + '<span style="font-size:10px;color:' + tk[1] + '">' + tk[0] + '</span>'

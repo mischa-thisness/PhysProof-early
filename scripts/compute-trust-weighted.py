@@ -42,6 +42,7 @@ from datetime import datetime, timezone
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROOF_KIND_SUMMARY = os.path.join(PROJECT_DIR, ".proof-kind-summary.json")
 AXIOM_DISCHARGE_REPORT = os.path.join(PROJECT_DIR, ".axiom-discharge-report.json")
+CONCLUSION_DEFEQ_REPORT = os.path.join(PROJECT_DIR, ".conclusion-defeq-report.json")
 AXIOM_STRATIFICATION = os.path.join(PROJECT_DIR, ".axiom-stratification.json")
 SORRY_DB = os.path.join(PROJECT_DIR, ".sorry-db")
 REPORT_PATH = os.path.join(PROJECT_DIR, ".trust-weighted.json")
@@ -91,6 +92,8 @@ def main():
 
     pk = load_json(PROOF_KIND_SUMMARY)
     ad = load_json(AXIOM_DISCHARGE_REPORT, {"findings": []})
+    conclusion = load_json(CONCLUSION_DEFEQ_REPORT, {"findings": []})
+    db = load_json(SORRY_DB)
     ax = load_json(AXIOM_STRATIFICATION, {"axioms": []})
     if not pk:
         print("ERROR: .proof-kind-summary.json missing — run `make proof-kind` first.",
@@ -104,20 +107,51 @@ def main():
         if "." in a["name"]:
             axiom_level[a["name"].split(".")[-1]] = a["level"]
 
-    # For each axiom-discharged finding, look up the discharged axiom's level.
-    # Fall back to default weight if the axiom isn't classified.
+    # Weight the exact classified cohort, not the independent detector row set.
+    # The classifier includes high-severity conclusion-defeq findings, excludes
+    # stale/specified members, and preserves distinct same-name declarations.
+    cohort = {}
+    for entry in db.get("sorrys", []):
+        if entry.get("kind") == "orphan" or entry.get("status") != "done":
+            continue
+        if entry.get("proof_kind") != "axiom_discharged":
+            continue
+        identity = (entry.get("file", ""), entry.get("decl_name") or entry.get("name", ""), entry.get("line"))
+        cohort[identity] = entry
+    expected = pk.get("counts", {}).get("axiom_discharged", 0)
+    if len(cohort) != expected:
+        raise ValueError(f"Trust cohort mismatch: {len(cohort)} classified members vs {expected} in proof-kind summary; refresh classification first")
+    findings = {}
+    for finding in ad.get("findings", []) + [f for f in conclusion.get("findings", []) if f.get("severity") == "high"]:
+        identity = (finding.get("file", ""), finding.get("theorem", ""), finding.get("line"))
+        findings.setdefault(identity, finding)
+
+    # Unresolved references keep the existing default weight and are named in
+    # the report. Never borrow an unrelated same-name declaration's finding.
     by_level = {}  # level → {count, weight, contribution}
     unknown_axioms = []
     discharged_count = 0
-    for f in ad.get("findings", []):
+    matched_findings = 0
+    for identity, entry in cohort.items():
+        f = findings.get(identity, {})
+        if f:
+            matched_findings += 1
         ax_name = f.get("axiom", "")
-        level = axiom_level.get(ax_name)
-        if level is None and "." in ax_name:
-            level = axiom_level.get(ax_name.split(".")[-1])
+        levels = []
+        for name in ax_name.split("+"):
+            level = axiom_level.get(name)
+            if level is None and "." in name:
+                level = axiom_level.get(name.split(".")[-1])
+            levels.append(level)
+        unresolved = None in levels
+        # An unresolved part contributes the default as ONE candidate. It must
+        # never raise a known refuted/placeholder part's lower trust weight.
+        levels = [-1 if lv is None else lv for lv in levels]
+        level = min(levels, key=lambda lv: WEIGHTS["axiom_discharged_by_level"].get(lv, WEIGHTS["axiom_discharged_default"]))
         # Look up the WEIGHT for this level — default to L4 if unknown
-        if level is None:
-            unknown_axioms.append({"theorem": f["theorem"], "axiom": ax_name})
-            level = -1  # sentinel for "unknown"
+        if unresolved:
+            unknown_axioms.append({"theorem": identity[1], "file": identity[0], "line": identity[2], "axiom": ax_name,
+                                  "reason": "unresolved discharge reference" if f else "no exact detector finding"})
         by_level.setdefault(level, {"count": 0, "weight": None, "contribution": 0.0,
                                      "level_name": ""})
         by_level[level]["count"] += 1
@@ -176,11 +210,8 @@ def main():
             "total_contribution": round(
                 sum(v["contribution"] for v in by_level.values()), 2
             ),
-            # Note: discharged_count from .axiom-discharge-report.json may
-            # include theorems NOT in .sorry-db (silent findings). The
-            # bucket count from .proof-kind-summary.json is the canonical
-            # number; we cap the contribution if the matrix doesn't add up.
-            "discharge_findings_total": discharged_count,
+            "discharge_findings_total": matched_findings,
+            "weighted_members": discharged_count,
         },
     }
 
@@ -207,8 +238,11 @@ def main():
         "unknown_axioms_count": len(unknown_axioms),
         "methodology": (
             "Weights are applied per-bucket using `.proof-kind-summary.json` "
-            "for genuine/specified/vacuous and per-axiom-level using "
-            "`.axiom-stratification.json` for axiom-discharged. The total is "
+            "for genuine/specified/vacuous and the exact deduplicated classified "
+            "sorry-db cohort for axiom-discharged. Direct and high-severity "
+            "conclusion-defeq findings join by file/name/line; unresolved references "
+            "receive the existing default weight and are disclosed. Resolved axiom "
+            "chains use the least-trusted referenced axiom's existing weight. The total is "
             "the sum of contributions: count × weight per bucket. The trust "
             "ratio is trust_weighted_done / raw_headline_done — a value below "
             "1 indicates the kernel-honest count overstates trust because "

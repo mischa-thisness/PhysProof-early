@@ -136,7 +136,7 @@ export const STATUS_PLAIN = {
   OTHER: 'other declaration',
   BEDROCK_STAR: 'bedrock: a Mathlib or Lean constant',
   BEDROCK_PLATE: 'bedrock: a whole library namespace',
-  UNCENSUSED: 'newer than the axiom census',
+  UNCENSUSED: 'not matched to the axiom census — no census evidence available',
 };
 
 // The second (census / statement-health) channel drawn as a ring around each
@@ -146,7 +146,7 @@ export const STATUS_PLAIN = {
 export const RING_CHANNEL = {
   0: { id: 'none', label: 'no ring — measured and well-formed' },
   1: { id: 'faint', label: 'faint ring — counted in the axiom census' },
-  2: { id: 'dashed', label: 'dashed ring — newer than the axiom census, not yet counted' },
+  2: { id: 'dashed', label: 'dashed ring — not matched to the axiom census; no census evidence available' },
   3: { id: 'broken', label: 'broken ring — the statement itself is malformed (a specification, or vacuous)' },
   4: { id: 'heavy', label: 'heavy pale ring — bedrock: Mathlib and Lean core' },
 };

@@ -9,7 +9,7 @@ label: The exact non-commutative second-order product expansion
 phase: 2
 difficulty: medium
 blocks:
-blockedBy: unitary_bundle_lift_statement_audit
+blockedBy: unitarybundlelift_statement_audit_unitarybundlelift
 desc: road-002 U3 — the exact algebraic expansion of (1+X₀)(1+X₁)(1+X₂)(1+X₃) with the commutator sum EXPLICIT, at the identification grade where norm-only prodErr bookkeeping is structurally blind. Statement CORRECTED before execution (s888 audit): the s887 draft omitted the −½ΣXᵢ² diagonal term — O(ε²), not absorbable; the true identity is 1 + ΣX + ½(ΣX)² − ½ΣXᵢ² + ½Σᵢ<ⱼ⁅Xᵢ,Xⱼ⁆ + R₃, proved here EXACTLY (ring-level, then the ½-form over the ℝ-algebra) with ‖R₃‖ ≤ 4M³+M⁴ and the quaternion witness ⁅quatI,quatJ⁆ ≠ 0 riding quat_curvature_ne_zero — the commutator term the −ε²·F identification needs is genuinely nonzero.
 relevance: The bridge between the road-002 tower's norm bookkeeping and the −ε²·F identification: rectHolonomy's four factors are 1+Xᵢ to first order, and F = ∂₁A₂ − ∂₂A₁ + [A₁,A₂] needs the [A₁,A₂] that only an EXACT second-order expansion exposes. Also serves the subdivision-multiplicativity arc (same brick, coarser grade).
 diffRationale: Medium — the identity is noncomm_ring mechanical once STATED correctly; the session's value was the pre-execution statement audit that refuted the drafted form.

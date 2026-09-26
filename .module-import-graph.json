@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-19T23:04:35.148269+00:00",
+  "generated": "2026-09-22T16:14:10.964518+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -36,6 +36,7 @@
     "PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation",
     "PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus",
     "PhysProof.Analysis.UnboundedOperator.Basic",
+    "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
     "PhysProof.Analysis.UnboundedOperator.BorelPVM",
     "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication",
     "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
@@ -669,6 +670,14 @@
     },
     {
       "from": "PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
+      "to": "PhysProof.Analysis.UnboundedOperator.BorelPVM"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -4669,18 +4678,18 @@
     }
   ],
   "stats": {
-    "node_count": 443,
-    "edge_count": 1055,
+    "node_count": 444,
+    "edge_count": 1057,
     "external_count": 314,
-    "total_bytes": 16203656,
-    "avg_bytes_per_module": 36577.1,
-    "root_count": 143,
+    "total_bytes": 16278031,
+    "avg_bytes_per_module": 36662.2,
+    "root_count": 144,
     "leaf_count": 40,
-    "max_fan_in": 169,
+    "max_fan_in": 170,
     "max_fan_out": 18,
     "subareas": {
       "Algebra": 6,
-      "Analysis": 68,
+      "Analysis": 69,
       "Axioms": 1,
       "Bridge": 1,
       "CategoryTheory": 1,
@@ -4700,7 +4709,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        275
+        276
       ],
       [
         "Mathlib",
@@ -4862,7 +4871,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        169
+        170
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -5031,6 +5040,7 @@
     "PhysProof.Analysis.Measure.SignedRiesz",
     "PhysProof.Analysis.PerronFrobenius",
     "PhysProof.Analysis.SpectralGap.CorrelationDecay",
+    "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
     "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
     "PhysProof.Analysis.UnboundedOperator.DiagonalCPTInstance",
     "PhysProof.Analysis.UnboundedOperator.DiagonalGapOnHilbertBasis",

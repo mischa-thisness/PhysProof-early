@@ -7,8 +7,8 @@
 // closure with level + reason, marks cf/ad/ev/uh; click an axiom = static
 // downstream fill + "reaches N statements in K modules") · Position (depth
 // "N steps above bedrock", continent, fan-in/out) · Rests on / Rested on by
-// (clickable, sorted by fan-in) · Provenance (born session, last commit
-// subject, sorry attempt sessions) · Actions: Light ancestry (pulse), full
+// (clickable, sorted by fan-in) · Provenance (file origin estimate, recorded
+// commit date and subject, sorry attempt sessions) · Actions: Light ancestry (pulse), full
 // source viewer, Open in Graph view, Copy link.
 // Module / continent / bedrock focus render their own summaries.
 import { STATUS, KIND, KIND_NAMES, STATUS_NAMES, FLAG, TRUST, NONE_U8, NONE_U16, EMP_ROLE, EMP_ROLE_NAMES, EMP_KLASS_NAMES, EMPQ, EMPX } from '../data/format.js';
@@ -20,9 +20,24 @@ import { sortedNeighbours } from '../graph/traverse.js';
 import { humanise, shortDeclName } from '../labels.js';
 import { word } from './guide.js';
 
-const TRUST_LABEL = { 0: 'kernel-pure', 1: 'L2 Mathlib debt', 2: 'L3 physics standard', 3: 'L4 physics extended', 4: 'L5 placeholder', 5: 'compiler-trusted', 6: 'sorry', 7: 'unstratified', 255: 'not in census' };
+const TRUST_LABEL = { 0: 'kernel-pure', 1: 'L2 Mathlib debt', 2: 'L3 physics standard', 3: 'L4 physics extended', 4: 'L5 placeholder', 5: 'compiler-trusted', 6: 'sorry', 7: 'unstratified', 255: 'not matched to the axiom census' };
 const MARK_LABEL = { cf: 'conditional form (takes its conclusion as a hypothesis)', ad: 'axiom-discharged (body is the axiom it discharges)', ev: 'ex-falso / vacuous', uh: 'unused hypothesis' };
 const PLG_BAND = (c) => (c >= 80 ? 'strong analogy' : c >= 60 ? 'fair analogy' : c >= 40 ? 'loose analogy' : 'weak analogy');
+
+// Shards record [Unix timestamp, session parsed from the commit or 0, subject].
+// MLST is interpolated and cannot supply an exact last-change session.
+export function formatFileCommit(prov) {
+  if (!Array.isArray(prov)) return 'commit provenance not recorded';
+  const timestamp = Number(prov[0]);
+  const date = new Date(timestamp * 1000);
+  const parts = [timestamp > 0 && Number.isFinite(date.getTime())
+    ? date.toISOString().replace('T', ' ').replace(/\.\d{3}Z$/, ' UTC')
+    : 'date not recorded'];
+  const session = Number(prov[1]);
+  if (Number.isInteger(session) && session > 0) parts.push('session ' + session);
+  if (typeof prov[2] === 'string' && prov[2].trim()) parts.push(prov[2].trim());
+  return parts.join(' · ');
+}
 
 // ---- the third channel (s888): "Touches the world". Words for the discrimination classes and the
 // authored plain-language bank keyed by role x class — analogy, self-rated confidence, and where
@@ -274,13 +289,12 @@ export function createInspect(root, atlas, opts) {
     const s8 = sec('Provenance');
     const vdl = el('dl', 'a-kv');
     const vkv = (k, v) => { vdl.appendChild(el('dt', null, k)); vdl.appendChild(el('dd', null, v)); };
-    vkv('born', S.BRTH[i] ? 'session ' + S.BRTH[i] + ' (file’s first commit)' : 'unknown');
-    if (m !== NONE_U16) vkv('file last touched', 'session ' + S.MLST[m]);
+    vkv('file origin estimate', S.BRTH[i] ? 'session ' + S.BRTH[i] : 'unknown');
+    if (m !== NONE_U16) vkv('file last commit', formatFileCommit(md && md.prov));
     if (S.PROV[i]) vkv('sorry closed', 'session ' + S.PROV[i]);
     if (nd && nd.sorry && Array.isArray(nd.sorry.attempts) && nd.sorry.attempts.length) {
       vkv('attempt sessions', nd.sorry.attempts.map((p2) => (Array.isArray(p2) ? 's' + p2[0] + (p2[1] ? ' (' + p2[1] + ')' : '') : String(p2))).join(', '));
     }
-    if (nd && nd.prov) vkv('last commit', String(nd.prov)); else if (md && md.prov) vkv('last commit', String(md.prov));
     s8.appendChild(vdl);
     body.appendChild(s8);
     // actions
@@ -425,7 +439,8 @@ export function createInspect(root, atlas, opts) {
     const tkv = (k, v) => { tdl.appendChild(el('dt', null, k)); tdl.appendChild(el('dd', null, v)); };
     tkv('kernel trust tier', S.MTIR[m] === 0 ? 'pure' : S.MTIR[m] === 1 ? 'compiler-transitive' : S.MTIR[m] === 2 ? 'compiler-direct' : 'unknown');
     if (S.MPHS[m] !== NONE_U8) tkv('dashboard phase', String(S.MPHS[m]));
-    tkv('sessions', 'born ' + S.MBRT[m] + ' · last touched ' + S.MLST[m]);
+    tkv('file origin estimate', S.MBRT[m] ? 'session ' + S.MBRT[m] : 'unknown');
+    tkv('file last commit', formatFileCommit(md && md.prov));
     // module edges
     let outMods = 0; for (let j = S.MEOF[m]; j < S.MEOF[m + 1]; j++) outMods++;
     tkv('imports (by use)', outMods + ' files');

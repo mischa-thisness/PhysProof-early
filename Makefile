@@ -518,6 +518,16 @@ test: test-bound-widening honesty-self-test
 	@bash tests/end-session-deploy-notice.sh
 	@bash tests/emission-compliance-record-guard.sh
 	@python3 tests/test-release-audit.py
+	@python3 tests/test-axiom-census-cache.py
+	@python3 tests/test-atlas-freshness.py
+	@python3 tests/test-atlas-bundle-identity.py
+	@bash tests/deploy-atlas-freshness.sh
+	@python3 tests/header-producers-regression.py
+	@python3 tests/session-vitals-regression.py
+	@python3 tests/push-dashboard-prerequisites.py
+	@node tests/sync-universe-metrics.mjs
+	@node tests/header-stats-regression.mjs
+	@node tests/import-overlay-regression.js
 	@echo ""
 	@echo "Test umbrella green (gate, lifecycle and release-planning checks)"
 

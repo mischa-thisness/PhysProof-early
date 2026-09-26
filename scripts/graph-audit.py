@@ -25,6 +25,10 @@ Checks:
   5. IMPORT MAPPING COVERAGE (warn) — fraction of real import edges whose
      endpoints map to graph nodes via file->module. The Imports overlay depends
      on this; a drop catches a rename that would silently break it.
+  6. SOURCE MODULE COVERAGE (error) — every PhysProof/**/*.lean file has a
+     dashboard node and every source-backed node resolves to a live file.
+     This checks the source tree directly, including isolated modules that
+     an edge-coverage percentage or stale import graph cannot see.
 
 Usage:
   python3 scripts/graph-audit.py [--strict] [--json]
@@ -290,8 +294,36 @@ def check_import_graph_freshness(mg: dict) -> list[tuple[str, str]]:
     return [("info", msg)]
 
 
+def check_source_module_coverage(nodes: list[dict], lean_root: Path | None = None) -> list[tuple[str, str]]:
+    """Require source-backed dashboard coverage across PhysProof/, not fallbacks.
+
+    Multiple conceptual nodes may share a file. The root import aggregator
+    PhysProof.lean is outside this view's PhysProof/**/*.lean module scope.
+    Planned client-only fallback nodes are not part of the source-node cache.
+    """
+    lean_root = lean_root if lean_root is not None else ROOT / "PhysProof"
+    modules = {file_to_module(p.relative_to(lean_root).as_posix())
+               for p in lean_root.rglob("*.lean")}
+    represented = {file_to_module(n["file"]) for n in nodes if n.get("file")}
+    missing = sorted(modules - represented)
+    ghosts = sorted(represented - modules)
+    out: list[tuple[str, str]] = []
+    if missing:
+        out.append(("error", "source module coverage: %d live module(s) have no dashboard node: %s — "
+                    "add source @dashboard metadata and rescan .sorry-db"
+                    % (len(missing), ", ".join(missing))))
+    if ghosts:
+        out.append(("error", "source module coverage: %d node module(s) have no live source file: %s"
+                    % (len(ghosts), ", ".join(ghosts))))
+    if not out:
+        out.append(("info", "source module coverage: all %d PhysProof source modules represented; no ghost files"
+                    % len(modules)))
+    return out
+
+
 def check_atlas_report(atlas_dir: Path, regions_json: Path, client_src: str,
-                       decl_index_path: Path | None = None) -> list[tuple[str, str]]:
+                       decl_index_path: Path | None = None,
+                       narration_path: Path | None = None) -> list[tuple[str, str]]:
     """Proof Atlas (/atlas) artefact health — JSON-based, so it cannot be
     silently vacated by a client refactor (the s764 lesson). Reads
     .proof-atlas/report.json + manifest.json written by
@@ -392,7 +424,7 @@ def check_atlas_report(atlas_dir: Path, regions_json: Path, client_src: str,
             # therefore an ERROR, not a warning: the failure is invisible on
             # the drawing and only a check can see it.
             try:
-                narr_path = ROOT / "scripts" / "atlas-tour-narration.json"
+                narr_path = narration_path if narration_path is not None else ROOT / "scripts" / "atlas-tour-narration.json"
                 if narr_path.exists():
                     narr = (json.loads(narr_path.read_text()) or {}).get("narration") or {}
                     real = set()
@@ -467,6 +499,7 @@ def run_audit() -> list[tuple[str, str]]:
     findings += check_edge_provenance(nodes, node_ids, mg)
     findings += check_empty_overlays(audit, heatmap)
     findings += check_import_mapping(nodes, mg)
+    findings += check_source_module_coverage(nodes)
     findings += check_lens_categorization(shell_src, nodes)
     findings += check_import_graph_freshness(mg)
     findings += check_atlas_report(ATLAS_DIR, ATLAS_REGIONS, _read_text(CLIENT_APP_JS))
@@ -475,6 +508,23 @@ def run_audit() -> list[tuple[str, str]]:
 
 def self_test() -> int:
     """Synthetic shell.js with a dangling milestone id must be flagged."""
+    # A single omitted source file used to pass both count-based freshness and
+    # the 95% drawable-edge threshold. Even an isolated module needs a node.
+    coverage_check = globals().get('check_source_module_coverage')
+    assert callable(coverage_check), 'source-module completeness check is missing'
+    with tempfile.TemporaryDirectory() as td:
+        lean_root = Path(td) / 'PhysProof'
+        (lean_root / 'Analysis').mkdir(parents=True)
+        (lean_root / 'Analysis' / 'A.lean').write_text('')
+        (lean_root / 'Analysis' / 'Isolated.lean').write_text('')
+        good = [{'id': 'a', 'file': 'PhysProof/Analysis/A.lean'},
+                {'id': 'isolated', 'file': 'Analysis/Isolated.lean'}]
+        result = coverage_check(good[:1], lean_root)
+        assert any(l == 'error' and 'PhysProof.Analysis.Isolated' in m for l, m in result), result
+        result = coverage_check(good + [{'id': 'ghost', 'file': 'Analysis/Ghost.lean'}], lean_root)
+        assert any(l == 'error' and 'PhysProof.Analysis.Ghost' in m for l, m in result), result
+        result = coverage_check(good + [{'id': 'same-file', 'file': 'Analysis/A.lean'}], lean_root)
+        assert not any(l == 'error' for l, _ in result), result
     fake_shell = 'var CRITICAL_PATH = ["alive_node","ghost_node"];\nvar _recencyNow = 1;'
     ids = extract_critical_path_ids(fake_shell)
     assert ids == {"alive_node", "ghost_node"}, "extract_critical_path_ids failed: %r" % ids
@@ -520,6 +570,10 @@ def self_test() -> int:
         rj.write_text(json.dumps({"regions": [{"id": "a", "clusters": ["analysis", "other"]}], "extra_rules": []}))
         ad = Path(td) / "atlas"
         ad.mkdir()
+        # Synthetic pathways must be checked against synthetic narration;
+        # the live book's step IDs are unrelated and made this test fail.
+        narration = Path(td) / "narration.json"
+        narration.write_text(json.dumps({"narration": {}}))
         (ad / "report.json").write_text(json.dumps({"joinRate": 0.99}))
         pw_src = fake_ok + "\n" + (
             'var NAMED_PATHWAYS = [\n'
@@ -533,11 +587,11 @@ def self_test() -> int:
             (ad / "manifest.json").write_text(json.dumps(
                 {"counts": {"decls": 1}, "bin": {"gzBytes": 1}, "pathways": pathways}))
         _manifest([{"id": "one", "steps": ["A.lean"]}])
-        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json")
+        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json", narration)
         assert any(l == "error" and "NAMED_PATHWAYS drift" in m for l, m in res), \
             "stale manifest pathways not flagged: %r" % res
         _manifest([{"id": "one", "steps": ["A.lean"]}, {"id": "two", "steps": ["B.lean"]}])
-        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json")
+        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json", narration)
         assert not any(l == "error" for l, _ in res), "false positive on matching pathways: %r" % res
         assert any(l == "info" and "curated pathways match" in m for l, m in res), \
             "matching pathways not reported: %r" % res
@@ -547,18 +601,18 @@ def self_test() -> int:
             {"counts": {"decls": 1}, "bin": {"gzBytes": 1}, "hash": "abc",
              "pathways": [{"id": "one"}, {"id": "two"}],
              "validation": {"roles": {"measurement": 1}, "join": {"experiments": 0.5, "claims": 1.0}, "stale": []}}))
-        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json")
+        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json", narration)
         assert any(l == "warn" and "empirical join rate experiments" in m for l, m in res), \
             "low empirical join rate not flagged: %r" % res
         (ad / "manifest.json").write_text(json.dumps(
             {"counts": {"decls": 1}, "bin": {"gzBytes": 1}, "hash": "abc",
              "pathways": [{"id": "one"}, {"id": "two"}],
              "validation": {"roles": {"measurement": 1}, "join": {"experiments": 1.0, "claims": 1.0}, "stale": []}}))
-        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json")
+        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json", narration)
         assert not any(l == "warn" and "empirical" in m for l, m in res), "false positive on a healthy empirical block: %r" % res
         (ad / "manifest.json").write_text(json.dumps(
             {"counts": {"decls": 1}, "bin": {"gzBytes": 1}, "hash": "abc", "pathways": [{"id": "one"}, {"id": "two"}]}))
-        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json")
+        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json", narration)
         assert (not (ROOT / "data" / "experiment-benchmark.json").exists()) or \
             any(l == "warn" and "no `validation` block" in m for l, m in res), "absent validation block not flagged: %r" % res
         # manifest weight warning is two-sided
@@ -566,7 +620,7 @@ def self_test() -> int:
         (ad / "manifest.json").write_text(json.dumps(
             {"counts": {"decls": 1}, "bin": {"gzBytes": 1},
              "pathways": [{"id": "one"}, {"id": "two"}], "pad": "x" * (130 * 1024)}))
-        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json")
+        res = check_atlas_report(ad, rj, pw_src, Path(td) / "nodi.json", narration)
         assert any(l == "warn" and "blocks the first frame" in m for l, m in res), \
             "oversize manifest not flagged: %r" % res
     print("self-test: PASS")

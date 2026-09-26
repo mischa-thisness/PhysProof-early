@@ -22,15 +22,25 @@ fi
 DASH_URL="${PHYSPROOF_DASH_URL:-}"
 SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"
 
+# Standalone lifecycle callers may omit dashboard configuration. Deployment
+# sets REQUIRE_DASHBOARD_SYNC=1: an optional skip cannot certify publication.
+skip_dashboard_sync() {
+    if [ "${REQUIRE_DASHBOARD_SYNC:-0}" = "1" ]; then
+        echo "ERROR: Required dashboard sync cannot be skipped." >&2
+        exit 1
+    fi
+    exit 0
+}
+
 if [ -z "$DASH_URL" ]; then
     echo "⚠ PHYSPROOF_DASH_URL not set. Skipping dashboard sync."
     echo "  Set it in .env or your shell profile."
-    exit 0
+    skip_dashboard_sync
 fi
 
 if [ -z "$SYNC_KEY" ]; then
     echo "⚠ PHYSPROOF_SYNC_KEY not set. Skipping dashboard sync."
-    exit 0
+    skip_dashboard_sync
 fi
 
 # Reject non-HTTPS URLs to avoid sending SYNC_KEY in plaintext
@@ -38,7 +48,7 @@ case "$DASH_URL" in
     https://*) ;;
     *)
         echo "⚠ PHYSPROOF_DASH_URL must use https://. Skipping."
-        exit 0
+        skip_dashboard_sync
         ;;
 esac
 
@@ -47,10 +57,10 @@ echo "-> Syncing to dashboard..."
 # Gather state (skip lake build if SKIP_BUILD is set — used by post-commit hook)
 BUILD_STATUS="${BUILD_STATUS:-unknown}"
 if [ -z "${SKIP_BUILD:-}" ]; then
-    if bash scripts/lake-build.sh 2>&1 | grep -qE "^error:|: error:"; then
-        BUILD_STATUS="broken"
-    else
+    if bash scripts/lake-build.sh; then
         BUILD_STATUS="clean"
+    else
+        BUILD_STATUS="broken"
     fi
 fi
 
@@ -60,6 +70,12 @@ GIT_HASH=$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 PAYLOAD_FILE=$(umask 077 && mktemp /tmp/physproof-sync-XXXXXX.json)
 CLEANUP_FILES="$PAYLOAD_FILE"
 trap 'rm -f $CLEANUP_FILES' EXIT
+
+# Deployment invokes this same helper before constructing the atlas snapshot.
+UNIVERSE_FILE=$(umask 077 && mktemp /tmp/physproof-universe-XXXXXX.json)
+CLEANUP_FILES="$CLEANUP_FILES $UNIVERSE_FILE"
+bash scripts/refresh-dashboard-metrics.sh "$UNIVERSE_FILE"
+export UNIVERSE_FILE
 
 # Regenerate heartbeats.json from heartbeats.md so the synced payload is fresh
 # (single source of truth; cheap). Non-fatal if the source is absent.
@@ -1133,6 +1149,7 @@ def _git_hash_from_disk():
 
 payload = {
     'sorry_db': sorry_db,
+    'universe_metrics': json.load(open(os.environ['UNIVERSE_FILE'])),
     'audit': audit_db,
     'build_status': _build_status_from_disk(),
     'git_hash': _git_hash_from_disk(),
@@ -1214,6 +1231,7 @@ if [ "$HTTP_CODE" = "200" ]; then
     echo "  ✅ Dashboard synced (${DASH_URL})"
 else
     echo "  ❌ Sync failed (HTTP $HTTP_CODE): $BODY"
+    exit 1
 fi
 
 # Bridge .claude/sessions/ → JOURNAL/ (skip if already done by caller)
@@ -1287,6 +1305,24 @@ def extract_title(content):
             return s[:200]
     return ''
 
+def extract_proved_count(content):
+    # Explicit metadata wins, including zero. Additive lemmas and prose about
+    # earlier proofs are not discharged sorrys.
+    front = re.match(r'\A---\s*\n(.*?)\n---(?:\n|\Z)', content, re.DOTALL)
+    if front:
+        field = re.search(r'^sorrys_proved:\s*(\d+)\s*$', front.group(1), re.MULTILINE)
+        if field:
+            return int(field.group(1))
+    counts = []
+    for section in re.finditer(r'^## (?:Sorry status changes?|What (?:I|we) proved|Results)\s*\n(.*?)(?=\n## |\Z)', content, re.MULTILINE | re.DOTALL):
+        text = section.group(1)
+        explicit = [int(n) for n in re.findall(r'(\d+)\s+sorry(?:s| tokens)?\s+(?:eliminated|proved|resolved)', text)]
+        explicit += [int(n) for n in re.findall(r'(\d+)\s+sorry(?:s)?\s*(?:→|->)\s*0', text)]
+        transitions = len(re.findall(r'(?:\*\*done\*\*|→\s*done\b)', text))
+        counts.append(max([transitions] + explicit))
+    # The same result is often restated in several sections. Never sum them.
+    return max(counts, default=0)
+
 entries = []
 for path in files:
     m = re.search(r'session-(\d+)', path)
@@ -1296,31 +1332,7 @@ for path in files:
     with open(path) as f:
         content = f.read()
     goal = extract_title(content)
-    # Count sorrys proved from multiple formats:
-    #   - '**done**' or '→ done' (old format)
-    #   - 'N sorrys eliminated' or 'N sorry eliminated'
-    #   - 'N sorrys → 0' or 'N sorry tokens eliminated'
-    #   - Individual proof lines with 'proved' or '✓'
-    proved = 0
-    status_section = re.search(r'## Sorry status changes?\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
-    if status_section:
-        text = status_section.group(1)
-        proved += len(re.findall(r'(?:\*\*done\*\*|→\s*done\b)', text))
-        for m2 in re.findall(r'(\d+)\s+sorry(?:s)?\s+eliminated', text):
-            proved += int(m2)
-        for m2 in re.findall(r'(\d+)\s+sorry(?:s)?\s*(?:→|->)\s*0', text):
-            proved += int(m2)
-    # Also check "What I proved" section for individual proof counts
-    proved_section = re.search(r'## What I proved\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
-    if proved_section:
-        text = proved_section.group(1)
-        for m2 in re.findall(r'(\d+)\s+sorry(?:s)?\s+(?:eliminated|proved|resolved)', text):
-            proved += int(m2)
-        # Count individual "- \x60theorem_name\x60" proof lines
-        proved += len(re.findall(r'^\s*-\s+\*\*?\x60[^\x60]+\x60', text, re.MULTILINE))
-    # Deduplicate: if both sections count the same proofs, use max
-    if proved == 0 and 'proved' in content.lower():
-        proved = 1  # At least 1 if the word 'proved' appears
+    proved = extract_proved_count(content)
     # Companion SVG(s). The canonical desktop artwork is session-NNN.svg
     # (docs/SVG-PROTOCOL.md); an optional re-composed portrait twin lives in
     # session-NNN.mobile.svg and ships as `svg_mobile`. Only emit svg_mobile

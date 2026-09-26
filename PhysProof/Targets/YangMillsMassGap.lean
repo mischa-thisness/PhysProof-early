@@ -4,7 +4,7 @@ label: Finite Mass (m < ∞)
 phase: 5
 difficulty: easy
 blocks: ym_mass_gap
-blockedBy: leandojo_audit
+blockedBy:
 desc: Mass gap is finite
 ref: Jaffe & Witten
 url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf

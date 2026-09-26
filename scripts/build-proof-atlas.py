@@ -41,7 +41,7 @@ and the script prints which one ran.
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"
+__version__ = "1.1.2"
 
 import argparse
 import bisect
@@ -405,6 +405,27 @@ def stage1_freshness(A):
             log("build-decl-index.py failed (%d): %s" % (r.returncode, (r.stderr or r.stdout)[-400:]))
             sys.exit(1)
         A.report["stage1"]["declIndexRebuilt"] = True
+    # The tracked census and gitignored pure-name list are one measurement.
+    # A checkout may have the former without the latter. Refresh before the
+    # atlas cache check: otherwise an old payload can hide missing evidence.
+    if not census_mod.cache_pair_usable(census_mod.load_cache(), census_mod.load_pure(), lean_max):
+        if stale or missing:
+            log("census is incomplete or stale and compiler metadata is not current — run scripts/lake-build.sh")
+            sys.exit(3)
+        log("refreshing incomplete or stale axiom census and pure-name list")
+        try:
+            result = subprocess.run(
+                [sys.executable, os.path.join(SCRIPTS_DIR, "axiom-closure-census.py"), "--summary"],
+                cwd=ROOT, capture_output=True, text=True, timeout=960)
+        except (OSError, subprocess.SubprocessError) as exc:
+            log("axiom census refresh failed: %s" % exc)
+            sys.exit(1)
+        if result.returncode != 0 or not census_mod.cache_pair_usable(
+                census_mod.load_cache(), census_mod.load_pure(), lean_max):
+            log("axiom census refresh did not produce a current complete pair: %s" %
+                (result.stderr or result.stdout)[-400:])
+            sys.exit(1)
+        A.report["stage1"]["censusRebuilt"] = True
     # git HEAD is part of the time stage's inputs
     try:
         head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=30).stdout.strip()
@@ -1077,10 +1098,10 @@ def stage6_semantics(A):
     st["genuineByKernelPurity"] = {"%s x %s" % k: v for k, v in sorted(confusion.items())}
     unc = [dc for dc in A.decls if dc.status == STATUS["UNCENSUSED"]]
     st["uncensusedTheoremExamples"] = [dc.name for dc in unc][:15]
-    # the census scans only `PhysProof.*`-rooted names: theorem-like decls outside that root are never
-    # censused (its structural blind spot), the rest are simply newer than the census
-    st["uncensusedOutsideCensusRoot"] = sum(1 for dc in unc if not dc.name.startswith("PhysProof."))
-    st["uncensusedNewerThanCensus"] = sum(1 for dc in unc if dc.name.startswith("PhysProof."))
+    # The census is scoped by declaring module, including global and Mathlib
+    # namespaces. An unmatched name is a join diagnostic, not evidence of age.
+    st["uncensusedOutsidePhysProofNamespace"] = sum(1 for dc in unc if not dc.name.startswith("PhysProof."))
+    st["uncensusedWithinPhysProofNamespace"] = sum(1 for dc in unc if dc.name.startswith("PhysProof."))
     st["uncensusedFiles"] = sorted({dc.file for dc in unc})
     st["unstratifiedAxioms"] = sorted({a for dc in A.decls for a in dc.closure if axiom_trust(a) == TRUST["UNSTRATIFIED"]})[:40]
     A.axiom_trust = axiom_trust
@@ -1230,7 +1251,7 @@ def stage7_text(A):
             M.plain_breaks = collapse_ws(n.get("plain_breaks") or "")
             st["modulePlainFromNarratives"] += 1
         else:
-            text = "\n".join(A.src(M.file)[:400])
+            text = "\n".join(A.src(M.file))
             m = PLAIN_BLOCK_RE.search(text)
             if m and plg is not None:
                 p = plg.parse_lean_plg(m.group(1))
@@ -2650,6 +2671,23 @@ def build_callouts(A, decls_sorted, mods_sorted, pathways, inv_status, display, 
     return out
 
 
+def atlas_bundle_hash(blob, shards):
+    """Immutable identity for binary and region-ordered detail content.
+
+    Shard hashes are output labels, so exclude them from their own digest.
+    Length framing and canonical JSON make the content boundary unambiguous.
+    """
+    digest = hashlib.sha256(b"proof-atlas-bundle-v1\0")
+    digest.update(len(blob).to_bytes(8, "big"))
+    digest.update(blob)
+    for shard in sorted(shards, key=lambda item: item["region"]):
+        content = {key: value for key, value in shard.items() if key != "hash"}
+        data = json.dumps(content, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8")
+        digest.update(len(data).to_bytes(8, "big"))
+        digest.update(data)
+    return digest.hexdigest()[:12]
+
+
 def stage10_write(A, regions_json):
     args = A.args
     out = args.out
@@ -2817,7 +2855,6 @@ def stage10_write(A, regions_json):
         w.add("EMPR", "u8", 1, EMPR); w.add("EMPQ", "u8", 1, EMPQv); w.add("EMPP", "u8", 1, EMPP); w.add("EMPX", "u8", 1, EMPXv)
     w.add_bytes("STRB", strb); w.add("STRO", "u32", 1, stro)
     blob = w.finish()
-    h = w.hash
     gz = gzip.compress(blob, compresslevel=9, mtime=0)
     st["binBytes"] = len(blob)
     st["binGzBytes"] = len(gz)
@@ -2826,23 +2863,13 @@ def stage10_write(A, regions_json):
     if len(gz) > GZ_BUDGET:
         log("HARD FAIL: atlas bin.gz is %d bytes (> %d budget)" % (len(gz), GZ_BUDGET))
         sys.exit(1)
-    # remove previous artefacts with other hashes (keep the dir tidy; deploy uploads by manifest)
-    for fn in os.listdir(out):
-        if (fn.startswith("atlas-") or fn.startswith("detail-")) and h not in fn:
-            try:
-                os.remove(os.path.join(out, fn))
-            except OSError:
-                pass
-    with open(os.path.join(out, "atlas-%s.bin" % h), "wb") as f:
-        f.write(blob)
-    with open(os.path.join(out, "atlas-%s.bin.gz" % h), "wb") as f:
-        f.write(gz)
     # ---- detail shards (one per region)
     inv_status = {v: k for k, v in STATUS.items()}
     name_to_new = {dc.name: i for i, dc in enumerate(decls_sorted)}
     carriers = A.census_carriers
     shard_bytes = []
     detail = []
+    shards = []
     for ri in range(R):
         nodes = {}
         for i, dc in enumerate(decls_sorted):
@@ -2885,7 +2912,24 @@ def stage10_write(A, regions_json):
                                   "plainBreaks": M.plain_breaks, "phase": (M.phase if M.phase != NONE_U8 else None),
                                   "tier": (M.tier if M.tier != NONE_U8 else None), "prov": M.prov,
                                   "milestone": M.milestone}
-        shard = {"schema": "proof-atlas-detail-v1", "hash": h, "region": ri, "nodes": nodes, "modules": modules}
+        shards.append({"schema": "proof-atlas-detail-v1", "region": ri, "nodes": nodes, "modules": modules})
+    # Details can change without changing any binary section. Address the full
+    # immutable bundle so cached source text/provenance cannot survive an edit.
+    h = atlas_bundle_hash(blob, shards)
+    # remove previous artefacts with other hashes (keep the dir tidy; deploy uploads by manifest)
+    for fn in os.listdir(out):
+        if (fn.startswith("atlas-") or fn.startswith("detail-")) and h not in fn:
+            try:
+                os.remove(os.path.join(out, fn))
+            except OSError:
+                pass
+    with open(os.path.join(out, "atlas-%s.bin" % h), "wb") as f:
+        f.write(blob)
+    with open(os.path.join(out, "atlas-%s.bin.gz" % h), "wb") as f:
+        f.write(gz)
+    for shard in shards:
+        ri = shard["region"]
+        shard["hash"] = h
         fn = "detail-%s-d%d.json" % (h, ri)
         data = json.dumps(shard, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8")
         with open(os.path.join(out, fn), "wb") as f:
@@ -3081,8 +3125,8 @@ def print_summary(A):
     else:
         print("  empirical: layer off (no data/experiment-benchmark.json)")
     print("  stale ileans:", s["staleIleans"], "missing:", s["missingIleans"])
-    print("  uncensused theorem-like: %d newer than census + %d outside the census root namespace" %
-          (r["stage6"].get("uncensusedNewerThanCensus", 0), r["stage6"].get("uncensusedOutsideCensusRoot", 0)))
+    print("  uncensused theorem-like: %d within PhysProof namespace + %d outside it (unmatched census names)" %
+          (r["stage6"].get("uncensusedWithinPhysProofNamespace", 0), r["stage6"].get("uncensusedOutsidePhysProofNamespace", 0)))
     print("  layout: %d cells (largest %d), residual pairs < %.0f wu: %d (hard < %.0f wu: %d), star r range %s" %
           (r["stage9"]["cells"], r["stage9"]["largestCell"], 1.5 * S_MIN, r["stage9"].get("residualPairsUnderSoftSpacing", -1),
            S_MIN, r["stage9"].get("residualPairsUnderHardSpacing", -1), r["stage9"]["starRadiusRange"]))

@@ -2214,3 +2214,23 @@ assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_const
 assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_adjoint_comp_self
 assert_pure_kernel PhysProof.BorelPVM.norm_offDiagOpB_apply_sq
 assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_indicator_mul
+
+/- @dashboard
+id: borel_grade_calculus
+label: Bounded Borel spectral calculus
+phase: 1
+difficulty: hard
+blocks:
+blockedBy: borel_pvm
+desc: Constructs the bounded operator for a measurable symbol on a Borel PVM, with the sharp norm bound, adjoint law, complex symbol linearity and multiplicativity, so the bounded Borel calculus is a unital *-homomorphism at this grade.
+relevance: The operator norm is at most any uniform symbol bound. Addition, scaling, subtraction and products of symbols (offDiagOpB_mul, s911) are all respected by the existing operator construction with independent valid bounds, at the grade where spectral_theoremB is proved. Only weak bounded convergence is proved, not strong.
+-/
+
+/- PLAIN
+A spectral filter assigns a gain to each energy channel. A uniform gain limit
+bounds the whole operator, and combining gains before applying the filter
+agrees with combining the resulting outputs for the same spectral measure.
+Filtering by one gain and then another agrees with filtering once by the product
+of the two gains.
+confidence: 92
+-/
