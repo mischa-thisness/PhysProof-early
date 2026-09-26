@@ -45,6 +45,12 @@
             "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/sorry-db-guard.sh\"",
             "timeout": 5,
             "statusMessage": "Checking sorry-db guard..."
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/plg-emit-guard.sh\"",
+            "timeout": 5,
+            "statusMessage": "Checking live-feed gloss..."
           }
         ]
       },
