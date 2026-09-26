@@ -423,8 +423,10 @@ the conditional capstone `physproof_isAware`, and the honest
 `physproof_isAware_unconditional` sorry companion per the session-247
 pattern. Anchors the paper at `Papers/awareness/` (published April 2026,
 live at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness)).
-Strictly weaker than phenomenal-consciousness claims — four negative
-propositions in paper §4 make the non-implications explicit.
+Entails no phenomenal property and claims no rank on a consciousness
+scale (paper V4.0 retired the earlier "strictly weaker" wording; only
+non-entailment was proved) — four negative propositions in paper §4 make
+the non-implications explicit.
 
 ## Dashboard Architecture
 

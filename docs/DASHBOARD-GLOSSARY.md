@@ -85,7 +85,7 @@ Each Triangle has a Tetrahedron extension — a fourth operational vertex that p
 
 **In plain terms.** Think of a checklist a building must pass to be certified "habitable" — it doesn't claim the building is beautiful or beloved, only that four concrete boxes are ticked. **AWARENESS** is exactly that kind of certificate — it makes no consciousness claim at all (proved not to entail any phenomenal property, and satisfiable without one): a system `ε` counts as `IsAware` when all four boxes hold — *A1* it can name itself in its own language, *A2* its Landauer energy floor sits below its Bekenstein ceiling, *A3* it audits its own work and finds at least one genuinely honest proof, and *A4* its predictions match an outside benchmark within tolerance $\varepsilon$. PhysProof itself ticks all four, which is the whole point: the property is structural and checkable, not a claim about feeling. The definitional layer in `Core.lean` carries zero sorrys and zero axioms.
 
-A four-condition structural predicate introduced in the April 2026 paper [*The Participatory Proof*](/awareness). Strictly weaker than phenomenal consciousness. A system $\varepsilon$ satisfies `IsAware ε` iff all four conditions hold:
+A four-condition structural predicate introduced in the April 2026 paper [*The Participatory Proof*](/awareness). It entails no phenomenal property and claims no rank on a consciousness scale: only non-entailment was ever proved, so paper V4.0 retired the earlier "strictly weaker" wording. A system $\varepsilon$ satisfies `IsAware ε` iff all four conditions hold:
 
 - **A1 · alphabetization closure** — the alphabetizer function is itself a term of its own alphabet (there is a code $\ulcorner f \urcorner$ such that `interp ⌜f⌝ (enc p) = f p`)
 - **A2 · thermodynamic grounding** — the system's Landauer floor is below its Bekenstein ceiling (positivity of the information-energy gap)
@@ -553,6 +553,6 @@ The self-referential capstone: the proof that physics is computation is itself a
 
 *Last updated:
 <!-- AUTO-STATE:session -->
-912
+913
 <!-- /AUTO-STATE:session -->
 (refilled by `scripts/update-doc-state.py` on every `make end`).*
