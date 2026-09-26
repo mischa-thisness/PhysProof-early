@@ -55,6 +55,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Dict, Optional, Set, Tuple
@@ -143,20 +144,47 @@ def _covers_whole_file(rel: str, spans) -> bool:
     return reach >= nlines
 
 
+_TRUNC_RE = re.compile(r"showing lines (\d+)-(\d+) of (\d+) total")
+
+
 def scan_transcript(path: Path) -> Tuple[Set[str], Set[str]]:
     """Return (fully_read, partially_read) repo-relative paths.
 
-    Fully read = a bare whole-file Read, OR bounded Reads whose spans tile
-    the entire file (see module docstring, "WHAT COUNTS AS READ").
+    Fully read = a bare whole-file Read that the tool did NOT truncate, OR
+    bounded Reads whose spans tile the entire file (see module docstring,
+    "WHAT COUNTS AS READ").
 
-    Transcript line shape (verified against live transcripts):
+    Transcript line shapes (verified against live transcripts):
       {"type":"assistant","message":{"content":[
-         {"type":"tool_use","name":"Read","input":{"file_path":...}}]}}
+         {"type":"tool_use","id":...,"name":"Read","input":{"file_path":...}}]}}
+      {"type":"attachment","attachment":{"type":"read_truncation_notice",
+         "toolUseID":..., "banner":"[Truncated: PARTIAL view — <path>:
+          showing lines A-B of N total ..."}}
+
+    A bare Read above the tool's token cap returns only its first page and
+    the harness records a read_truncation_notice for that tool_use id. Such a
+    read is a bounded read of lines A-B, not a whole-file read (s913: a bare
+    Read of DASHBOARD-GUIDE.md returned lines 1-527 of 769 and the gate
+    counted it as full).
     """
     full: Set[str] = set()
     bounded: Dict[str, list] = {}
+    bare: Dict[str, str] = {}          # tool_use id -> rel, for bare Reads
+    truncated: Dict[str, Tuple[int, int]] = {}   # tool_use id -> shown span
     with open(path, "r", errors="replace") as fh:
         for line in fh:
+            if "read_truncation_notice" in line:
+                try:
+                    obj = json.loads(line)
+                except Exception:
+                    obj = None
+                att = (obj or {}).get("attachment") or {}
+                if att.get("type") == "read_truncation_notice":
+                    m = _TRUNC_RE.search(str(att.get("banner", "")))
+                    tid = att.get("toolUseID")
+                    if m and tid:
+                        truncated[tid] = (int(m.group(1)), int(m.group(2)))
+                continue
             if '"Read"' not in line:
                 continue
             try:
@@ -176,8 +204,16 @@ def scan_transcript(path: Path) -> Tuple[Set[str], Set[str]]:
                     continue
                 if inp.get("offset") is not None or inp.get("limit") is not None:
                     bounded.setdefault(rel, []).append(_span(inp))
+                elif c.get("id"):
+                    bare[c["id"]] = rel
                 else:
                     full.add(rel)
+    # A bare Read counts as whole-file only if no truncation notice names it.
+    for tid, rel in bare.items():
+        if tid in truncated:
+            bounded.setdefault(rel, []).append(truncated[tid])
+        else:
+            full.add(rel)
     # Bounded reads that together tile the whole file count as full.
     partial: Set[str] = set()
     for rel, spans in bounded.items():
@@ -253,7 +289,26 @@ def _fixture(tmpdir: Path, name: str, reads) -> Path:
     """
     p = tmpdir / name
     with open(p, "w") as fh:
-        for item in reads:
+        for n_item, item in enumerate(reads):
+            if len(item) == 4 and item[0] == "trunc":
+                # A bare Read the tool truncated: tool_use with an id, then the
+                # harness's read_truncation_notice for that id (s913 shape).
+                _, rel, a, b = item
+                tid = f"toolu_fixture_{n_item}"
+                fh.write(json.dumps({
+                    "type": "assistant",
+                    "message": {"content": [
+                        {"type": "tool_use", "id": tid, "name": "Read",
+                         "input": {"file_path": str(PROJECT_ROOT / rel)}}]},
+                }) + "\n")
+                fh.write(json.dumps({
+                    "type": "attachment",
+                    "attachment": {
+                        "type": "read_truncation_notice", "toolUseID": tid,
+                        "banner": f"[Truncated: PARTIAL view — {PROJECT_ROOT / rel}: "
+                                  f"showing lines {a}-{b} of 9999 total (fixture)]"},
+                }) + "\n")
+                continue
             if len(item) == 3:
                 rel, off, lim = item
                 inp = {"file_path": str(PROJECT_ROOT / rel),
@@ -319,6 +374,17 @@ def self_test() -> int:
              [(f0, 1, k - 1), (f0, k + 1, max(1, n0 - k))] + rest_bare,
              "incomplete", 1,
              "tiles with a one-line gap must NOT pass"),
+            # s913: a bare Read the tool truncated at its token cap is a bounded
+            # read of the page it showed. The first case PASSED as "ok" under
+            # the pre-s913 scanner (it saw only the bare tool_use), which is
+            # the planted mutation that proves the notice clause load-bearing.
+            ("truncated-bare",
+             [("trunc", f0, 1, k)] + rest_bare, "incomplete", 1,
+             "a token-capped bare read alone must NOT pass"),
+            ("truncated-then-tiled",
+             [("trunc", f0, 1, k), (f0, k + 1, max(1, n0 - k))] + rest_bare,
+             "ok", 0,
+             "a capped page plus a tile covering the rest must pass"),
         ]
         for name, reads, exp_status, exp_exit, why in cases:
             fx = _fixture(tmp, name + ".jsonl", reads)
