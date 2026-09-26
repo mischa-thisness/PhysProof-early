@@ -79,7 +79,9 @@ The ODE hypothesis quantifies over all `x : ℝ`. A solution on `[0, L]` of
 formula, so stating the equation globally loses no generality.
 -/
 
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 

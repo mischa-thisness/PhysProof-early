@@ -7,7 +7,7 @@ blocks:
 blockedBy: qd_objectivity_bound, qd_diagonal_entropy, qd_diagonal_energy, dirichlet_box, bekenstein_bound, cross_entropy_kl
 domain: quantum_darwinism
 witness_level: intended
-desc: The first use of the objectivity theorem with its confinement premise hBek (N·L ≤ bekensteinBound R E) DERIVED from a physical model instead of assumed or satisfied by a chosen E. Each environment fragment is carried by its own resonator, a segment of length ℓ ≤ 2R inside a region of circumscribing radius R, holding a massless field with ideal Dirichlet walls. The frequency floor |k| ≥ π/ℓ ≥ π/(2R) is the Wronskian theorem of DirichletBox.lean, and E is the COMPUTED vacuum-subtracted excitation energy Σ Re Tr(ρ_k H_k). Two standard photonic encodings of the same resonators give opposite outcomes, kernel-checked. Dual-rail (one quantum in mode a or b): hBek holds for EVERY record distribution and EVERY carrier state, so the objectivity bound fires with no physics hypothesis. Single-rail (0/1 occupation of one mode): hBek holds in the regime H(p) ≤ π²·p₁, and a dilute record makes the objectivity CONCLUSION false inside the model; a Gibbs-corrected form holds for every p.
+desc: The first use of the objectivity theorem with its confinement premise hBek (N·L ≤ bekensteinBound R E) DERIVED from a physical model instead of assumed or satisfied by a chosen E. Each environment fragment is carried by its own resonator, a segment of length ℓ ≤ 2R inside a region of circumscribing radius R, holding a massless field with ideal Dirichlet walls. The frequency floor |k| ≥ π/ℓ ≥ π/(2R) is the Wronskian theorem of DirichletBox.lean, and E is the COMPUTED vacuum-subtracted excitation energy Σ Re Tr(ρ_k H_k). Two standard photonic encodings of the same resonators give opposite outcomes, kernel-checked. Dual-rail (one quantum in mode a or b): hBek holds for EVERY record distribution and EVERY state of the one-quantum code space, so the objectivity bound fires with no hypothesis beyond the model data. Single-rail (0/1 occupation of one mode): hBek holds exactly in the regime H(p) ≤ π²·p₁ (the geometry-free form of hBek itself, singleRail_hBek_all_iff_regime, so this half is a regime restatement, not a derivation), and a dilute record makes the objectivity CONCLUSION false inside the model; a Gibbs-corrected form holds for every p.
 relevance: Answers the s911 priority "develop a concrete physical witness for the objectivity theorem's region-capacity premise". Before this module objectivity_geometrically_bounded had zero instantiations, and the only concrete Bekenstein comparison in the quantum-Darwinism stack chose R = E = 1 (the vacuous-escape shape). Scope, stated as theorems where possible: the witness is at oracle level (fragments identified with resonators by the shared index Fin N); the geometry is a 1-D reduction (ℓ ≤ 2R is a necessary condition of containment); on this instance the geometric bound is NOT binding (dualRail_geometry_not_binding, singleRail_uniform_geometry_not_binding); and it is a regime theorem, not a derivation of the Bekenstein bound.
 diffRationale: Medium. A port of green probes (s911 plan_skeleton + a4 Gibbs): the arithmetic is π² ≥ log 2 with R cancelling, the setup side is casBroadcastSetupH's computed oracles, and the counter-model needs H(p) ≥ 40·e^{-40} > 4π²·e^{-40}. Zero axioms, zero sorry.
 ref: Bekenstein (1981) PRD 23, 287; Casini (2008) CQG 25, 205021; Chuang & Yamamoto (1995) PRA 52, 3489; Knill, Laflamme & Milburn (2001) Nature 409, 46; Zurek (2009) Nat. Phys. 5, 181
@@ -34,8 +34,9 @@ shape, because any Bekenstein inequality holds once E may be picked large
 enough. (Elsewhere, BekensteinTest.lean compares the Schwarzschild entropy with
 bekensteinBound (2M) M, a different setting.) This module
 lands the first use with hBek DERIVED. The model: each of the N environment
-fragments is carried by its own resonator, a segment of length ℓ ≤ 2R (any
-segment inside a ball of radius R is at most a diameter) with ideal Dirichlet
+fragments is carried by its own resonator, a straight segment of length
+ℓ ≤ 2R (a straight segment inside a ball of radius R is at most a diameter)
+with ideal Dirichlet
 walls, holding a massless field (c = 1). Its modes are eigen-ODE data, and the
 frequency floor |k| ≥ π/ℓ ≥ π/(2R) is a theorem (DirichletBox.lean), not a
 listed spectrum. E is never chosen: it is the computed excitation energy above
@@ -52,18 +53,27 @@ the vacuous escape). Two standard photonic
 encodings of the SAME resonators then give opposite, kernel-checked outcomes.
 Dual-rail — one quantum in mode a or mode b of a carrier, levels distinct — has
 the quantum always present, so each carrier's energy is at least π/(2R) in EVERY
-state; R cancels, 2πR·E ≥ π²N ≥ N·log 2 ≥ N·H(p), and dualRail_objectivity fires
-for every record p and every carrier state with no physics hypothesis.
+state of the one-quantum code space (loss to the vacuum is outside the model);
+R cancels, 2πR·E ≥ π²N ≥ N·log 2 ≥ N·H(p), and dualRail_objectivity fires
+for every record p and every code-space state with no hypothesis beyond the
+model data. This is the one genuine derivation of hBek here.
 Single-rail — the 0/1 occupation of one mode — can hide the record in the
 vacuum: its energy in the record state is p₁·Σω, so hBek needs the regime
-H(p) ≤ π²·p₁ (singleRail_objectivity), which the uniform record meets, and the
+H(p) ≤ π²·p₁ (singleRail_objectivity). That regime is not an independent
+physical hypothesis: it is EXACTLY hBek for every single-rail array in the
+region, with R cancelled (singleRail_hBek_all_iff_regime), so the single-rail
+headline is a regime restatement. The uniform record meets it, and the
 dilute record q = e^{-40} breaks the objectivity CONCLUSION inside the model
 (singleRail_dilute_breaks) while the dual-rail encoding on the same geometry and
 the same p satisfies it (dualRail_dilute_holds). The load-bearing physics is
 therefore the every-state 1/ℓ energy floor, not a choice of R or E. A
 Gibbs-variational form (β = 2πR used as an INPUT temperature, analogous to
 Bisognano–Wichmann, not Casini's modular Hamiltonian) covers every p at the
-cost of an explicit additive N·log(1 + e^{-π²}). Scope, stated plainly and, where
+cost of an explicit additive N·log(1 + e^{-π²}); in the dilute regime that
+additive term is almost all of the right-hand side (≈ 5.2·10⁻⁵ per carrier
+against ≈ 8.4·10⁻¹⁷ of Bekenstein budget, 2π²q, at q = e^{-40} on a
+length-R chord),
+so there it is a constant entropy allowance, not geometry. Scope, stated plainly and, where
 possible, as theorems: the identification of fragments with resonators is by
 the shared index Fin N (QDarwinismSetup has no Hamiltonian and no marginals —
 oracle-level witness depth, as for every instance in the tree); the geometry is a
@@ -78,6 +88,19 @@ Dirichlet eigenvalue; a floor over all Fock states and wavepackets (Rayleigh /
 Wirtinger); fragment marginals derived from a constructed global state (needs a
 subset partial trace); the binding regime S(ρ_S) > 2L/(1-δ), which needs a
 multi-bit system; the modular reading of β = 2πR; and the pure GHZ record.
+Model escapes, documented and not formalized: the two load-bearing inputs
+are the vacuum dispersion ω = |k| (c = 1) and the straight Dirichlet segment
+with ℓ ≤ 2R, and each has a physical way out. Slow light: with group speed
+v the floor becomes vπ/ℓ, and at ℓ = 2R the dual-rail hBek (π²v ≥ log 2) is
+spent below v ≈ 0.07c, the uniform single-rail one below v ≈ 0.14c.
+Neumann or periodic walls admit a zero mode (ω = 0, E = 0), so the floor
+fails outright. A meandered or coiled line, or a lumped
+LC element — the actual hardware of circuit-QED rails — evades ℓ ≤ 2R
+entirely, since only a straight segment is bounded by the diameter. Species:
+a d-fold degenerate level lets one carrier hold log d nats at one quantum's
+energy, and the margin is spent once log d > π², at d ≈ 1.9·10⁴; this is the
+standard species objection to the naive bound, and nothing here calls such a
+carrier realizable.
 -/
 
 /- PLAIN
@@ -126,7 +149,9 @@ is a THEOREM and the target fires with nothing left but model data.
   `dualRail_dilute_holds` (contrast), `dualRail_leak_breaks` and
   `singleRail_leak_breaks` (modified model: segments outside the region).
 * §H **Disclosures as theorems.** `dualRail_geometry_not_binding`,
-  `singleRail_uniform_geometry_not_binding`.
+  `singleRail_uniform_geometry_not_binding`, and
+  `singleRail_hBek_all_iff_regime` (the single-rail regime IS `hBek` with
+  `R` cancelled, so only the dual-rail half derives it).
 
 **Accounting.** `E` is the vacuum-subtracted excitation energy of massless
 resonator fields: no rest mass, no zero-point `½ω`. The 1-D Casimir energy
@@ -160,9 +185,10 @@ open scoped BigOperators
 
 /-- **A resonator inside a region of circumscribing radius `R`**: a segment of
     length `ℓ` holding a massless field between ideal Dirichlet walls. The only
-    geometric input is `ℓ ≤ 2R`: any segment contained in a ball of radius `R`
-    is at most a diameter long (a necessary condition of containment; the
-    model is a 1-D reduction). -/
+    geometric input is `ℓ ≤ 2R`: a STRAIGHT segment contained in a ball of
+    radius `R` is at most a diameter long (a necessary condition of
+    containment; the model is a 1-D reduction). A meandered line or a lumped
+    element is not bounded this way; see the model escapes in the NARRATIVE. -/
 structure Resonator (R : ℝ) where
   /-- The segment length. -/
   ℓ : ℝ
@@ -244,8 +270,11 @@ noncomputable def occupationHam (ω : ℝ) :
     EuclideanSpace ℂ (Fin 2) →ₗ[ℂ] EuclideanSpace ℂ (Fin 2) :=
   diagRealOp ![0, ω]
 
-/-- **Single-rail record energy**, computed in the record state `diag p` (each
-    fragment marginal of the broadcast record is `diag p`). Not a chosen `E`. -/
+/-- **Single-rail record energy**, computed in the record state `diag p` on
+    each carrier. `diag p` is the SYSTEM state `ρ_S`; that each fragment
+    marginal equals it is the perfect-broadcast identity, taken at oracle level
+    here (the setup has no marginals; a derived one is an open item). Not a
+    chosen `E`. -/
 noncomputable def singleRailEnergy {N : ℕ} {R : ℝ} (p : FinDist (Fin 2))
     (c : Fin N → SingleRail R) : ℝ :=
   ∑ k, energyExp (diagonalDensityOperator p) (occupationHam (c k).ω)
@@ -257,9 +286,10 @@ theorem singleRailEnergy_eq {N : ℕ} {R : ℝ} (p : FinDist (Fin 2)) (c : Fin N
   simp_rw [energyExp_diagonal, Fin.sum_univ_two]
   simp [Finset.mul_sum]
 
-/-- The record state in which `singleRailEnergy` is evaluated IS the setup's
-    own `ρ_S` field (definitional): the same `p` fixes the entropy and the
-    energy. -/
+/-- The record state in which `singleRailEnergy` is evaluated is the setup's
+    own SYSTEM state `ρ_S` (definitional): the same `p` fixes the entropy and
+    the energy. The identification of each FRAGMENT carrier's state with it is
+    at oracle level. -/
 theorem casBroadcastSetupH_ρ_S (N : ℕ) (p : FinDist (Fin 2)) :
     (casBroadcastSetupH N p).ρ_S = diagonalDensityOperator p :=
   rfl
@@ -346,8 +376,11 @@ theorem hBek_dualRail_casimir {N : ℕ} (R : ℝ) (hR : 0 < R) (c : Fin N → Du
 /-- **hBek for single-rail carriers, in the regime `H p ≤ π²·p₁`.** With `E`
     the record's computed energy `p₁ · Σ ω`, `N · H p ≤ bekensteinBound R E`.
     The regime hypothesis depends on the record alone (not on `R`, `ℓ` or `E`),
-    so it is not `hBek` in disguise; `singleRail_dilute_breaks` shows it is
-    load-bearing. -/
+    but it is not an independent physical hypothesis: it is EXACTLY `hBek` for
+    every single-rail array in the region, with `R` cancelled
+    (`singleRail_hBek_all_iff_regime`). So this theorem restates the regime; the
+    one genuine derivation of `hBek` in this module is `hBek_dualRail`.
+    `singleRail_dilute_breaks` shows the regime is load-bearing. -/
 theorem hBek_singleRail {N : ℕ} (R : ℝ) (hR : 0 < R) (c : Fin N → SingleRail R)
     (p : FinDist (Fin 2)) (hreg : H p ≤ Real.pi ^ 2 * p.prob 1) :
     (N : ℝ) * H p ≤ bekensteinBound R (singleRailEnergy p c) := by
@@ -408,11 +441,13 @@ theorem hBek_singleRail_uniform_casimir {N : ℕ} (R : ℝ) (hR : 0 < R)
 
 /-! ## §D Headlines -/
 
-/-- **HEADLINE — DUAL-RAIL OBJECTIVITY, NO PHYSICS HYPOTHESIS.**
+/-- **HEADLINE — DUAL-RAIL OBJECTIVITY, NO HYPOTHESIS BEYOND THE MODEL DATA.**
 
     For EVERY record distribution `p` (nondegenerate: `0 < H p`, the setup's
     `hsys`), every `δ ∈ [0, 1)`, every array of dual-rail resonators inside a
-    region of radius `R`, and EVERY family of carrier states `ρ`,
+    region of radius `R`, and EVERY family of carrier states `ρ` on the
+    one-quantum code space `span{|1_a⟩, |1_b⟩}` (loss to the vacuum is outside
+    the model),
     `objectivity_geometrically_bounded` fires on `casBroadcastSetupH N p` with
     `E` the computed carrier energy:
 
@@ -427,7 +462,9 @@ theorem hBek_singleRail_uniform_casimir {N : ℕ} (R : ℝ) (hR : 0 < R)
     **Scope.** `E` is the vacuum-subtracted excitation energy of massless fields
     (no rest mass, no zero-point term; Casimir absorbed, `hBek_dualRail_casimir`).
     Fragments are identified with resonators by the shared index `Fin N`
-    (oracle-level witness depth). The geometry is a 1-D reduction. The bound is
+    (oracle-level witness depth). The geometry is a 1-D reduction, and the
+    physics sits in the structure types: straight segments, vacuum dispersion
+    `ω = |k|`, ideal Dirichlet walls (escapes listed in the NARRATIVE). The bound is
     NOT binding here (`dualRail_geometry_not_binding`): this is a regime theorem
     witnessing joint satisfiability, not "Bekenstein proved". Contrast the
     warm-up example in ObjectivityBound.lean, which chooses `R = E = 1`. -/
@@ -621,6 +658,22 @@ theorem chordSingle_ω (R : ℝ) (hR : 0 < R) : (chordSingle R hR).ω = Real.pi 
   change |(sinMode R hR 0).k| = _
   rw [sinMode_abs_k]; push_cast; ring
 
+/-- A resonator on a full diameter, `ℓ = 2R`: the longest straight segment the
+    region holds, hence the weakest in-region carrier. -/
+noncomputable def diameterResonator (R : ℝ) (hR : 0 < R) : Resonator R :=
+  ⟨2 * R, by positivity, le_refl _⟩
+
+/-- A single-rail carrier on the fundamental of a diameter, `ω = π/(2R)`: the
+    smallest frequency the model admits in the region. -/
+noncomputable def diameterSingle (R : ℝ) (hR : 0 < R) : SingleRail R :=
+  { diameterResonator R hR with m := sinMode (2 * R) (by positivity) 0 }
+
+/-- The diameter carrier sits exactly on the confinement floor. -/
+theorem diameterSingle_ω (R : ℝ) (hR : 0 < R) :
+    (diameterSingle R hR).ω = Real.pi / (2 * R) := by
+  change |(sinMode (2 * R) (by positivity) 0).k| = _
+  rw [sinMode_abs_k]; push_cast; ring
+
 -- End-to-end instance: three dual-rail chords in their maximally mixed state,
 -- the uniform record, δ = ½ — the target theorem fires with nothing assumed.
 example : ∀ R (hR : 0 < R),
@@ -737,7 +790,9 @@ theorem dualRail_dilute_holds (N : ℕ) (hN : 1 ≤ N) (R : ℝ) (hR : 0 < R) :
 /-- **Leakage, dual-rail (MODIFIED model: segments of length `100R`, NOT inside
     the region).** Carriers in the record's own uniform state on modes 1 and 2
     of a `100R` segment: the δ = 0 conclusion is FALSE. The threshold is
-    `ℓ > 6π²R / log 2 ≈ 85R`, so `ℓ ≤ 2R` is load-bearing with margin. -/
+    `ℓ > 6π²R / log 2 ≈ 85R`, so what this shows is that SOME length bound is
+    load-bearing; `ℓ ≤ 2R` itself carries ≈ 42× slack, consistent with
+    `dualRail_geometry_not_binding`. -/
 theorem dualRail_leak_breaks (N : ℕ) (hN : 1 ≤ N) (R : ℝ) (hR : 0 < R) :
     ¬ (redundancy (casBroadcastSetupH N uniformTwo) 0 *
         ((1 - 0) * (casBroadcastSetupH N uniformTwo).system_entropy) ≤
@@ -838,6 +893,36 @@ theorem singleRail_uniform_geometry_not_binding (N : ℕ) (hN : 1 ≤ N)
   unfold bekensteinBound
   linarith
 
+/-- `hBek` on `N ≥ 1` diameter carriers forces the single-rail regime: the
+    worst-case array already contains the whole condition. -/
+theorem singleRail_regime_of_hBek_diameter (N : ℕ) (hN : 1 ≤ N) (R : ℝ) (hR : 0 < R)
+    (p : FinDist (Fin 2))
+    (h : (N : ℝ) * H p ≤ bekensteinBound R
+      (singleRailEnergy p (fun _ : Fin N => diameterSingle R hR))) :
+    H p ≤ Real.pi ^ 2 * p.prob 1 := by
+  rw [singleRailEnergy_eq] at h
+  simp_rw [diameterSingle_ω] at h
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h
+  unfold bekensteinBound at h
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
+  have hrhs : 2 * Real.pi * R * (p.prob 1 * ((N : ℝ) * (Real.pi / (2 * R)))) =
+      (Real.pi ^ 2 * p.prob 1) * N := by field_simp
+  rw [hrhs, mul_comm] at h
+  exact le_of_mul_le_mul_right h hNpos
+
+/-- **REGIME DISCLOSURE (single-rail): the regime IS `hBek`, geometry-free.**
+    For `N ≥ 1` carriers, `hBek` holds for EVERY array of single-rail resonators
+    in the region iff `H p ≤ π²·p₁`. So `hBek_singleRail` and
+    `singleRail_objectivity` restate the premise in a form with `R` cancelled;
+    they do not derive it from independent physics. The derivation proper is
+    the dual-rail one, whose every-state floor holds with no condition on `p`. -/
+theorem singleRail_hBek_all_iff_regime (N : ℕ) (hN : 1 ≤ N) (R : ℝ) (hR : 0 < R)
+    (p : FinDist (Fin 2)) :
+    (∀ c : Fin N → SingleRail R, (N : ℝ) * H p ≤ bekensteinBound R (singleRailEnergy p c)) ↔
+      H p ≤ Real.pi ^ 2 * p.prob 1 :=
+  ⟨fun h => singleRail_regime_of_hBek_diameter N hN R hR p (h _),
+   fun hreg c => hBek_singleRail R hR c p hreg⟩
+
 #check @Resonator.floor
 #check @DualRail.energy_ge
 #check @singleRailEnergy_eq
@@ -857,6 +942,7 @@ theorem singleRail_uniform_geometry_not_binding (N : ℕ) (hN : 1 ≤ N)
 #check @singleRail_leak_breaks
 #check @dualRail_geometry_not_binding
 #check @singleRail_uniform_geometry_not_binding
+#check @singleRail_hBek_all_iff_regime
 
 end QuantumDarwinism
 
@@ -885,6 +971,9 @@ assert_no_sorry QuantumDarwinism.dualRail_leak_breaks
 assert_no_sorry QuantumDarwinism.singleRail_leak_breaks
 assert_no_sorry QuantumDarwinism.dualRail_geometry_not_binding
 assert_no_sorry QuantumDarwinism.singleRail_uniform_geometry_not_binding
+assert_no_sorry QuantumDarwinism.singleRail_hBek_all_iff_regime
+assert_no_sorry QuantumDarwinism.diluteDist_not_regime
+assert_no_sorry QuantumDarwinism.gibbs_correction_small
 end PhysProof
 -- ============================================================
 
@@ -908,5 +997,8 @@ assert_pure_kernel dualRail_leak_breaks
 assert_pure_kernel singleRail_leak_breaks
 assert_pure_kernel dualRail_geometry_not_binding
 assert_pure_kernel singleRail_uniform_geometry_not_binding
+assert_pure_kernel singleRail_hBek_all_iff_regime
+assert_pure_kernel diluteDist_not_regime
+assert_pure_kernel gibbs_correction_small
 end PhysProof.QuantumDarwinism
 -- ============================================================

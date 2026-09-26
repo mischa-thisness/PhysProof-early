@@ -816,6 +816,7 @@ assert_no_sorry PhysProof.QuantumDarwinism.dualRail_leak_breaks
 assert_no_sorry PhysProof.QuantumDarwinism.singleRail_leak_breaks
 assert_no_sorry PhysProof.QuantumDarwinism.dualRail_geometry_not_binding
 assert_no_sorry PhysProof.QuantumDarwinism.singleRail_uniform_geometry_not_binding
+assert_no_sorry PhysProof.QuantumDarwinism.singleRail_hBek_all_iff_regime
 assert_pure_kernel PhysProof.dirichlet_mode_quantized
 assert_pure_kernel PhysProof.dirichlet_mode_wavenumber_ge
 assert_pure_kernel PhysProof.QuantumDarwinism.energy_floor_diag
@@ -836,6 +837,7 @@ assert_pure_kernel PhysProof.QuantumDarwinism.dualRail_leak_breaks
 assert_pure_kernel PhysProof.QuantumDarwinism.singleRail_leak_breaks
 assert_pure_kernel PhysProof.QuantumDarwinism.dualRail_geometry_not_binding
 assert_pure_kernel PhysProof.QuantumDarwinism.singleRail_uniform_geometry_not_binding
+assert_pure_kernel PhysProof.QuantumDarwinism.singleRail_hBek_all_iff_regime
 
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):
