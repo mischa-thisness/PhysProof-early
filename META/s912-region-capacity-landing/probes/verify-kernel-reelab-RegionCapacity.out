@@ -1,0 +1,119 @@
+@Resonator.floor : ∀ {R : ℝ} (r : Resonator R) (m : DirichletEigenmode r.ℓ), Real.pi / (2 * R) ≤ |m.k|
+@DualRail.energy_ge : ∀ {R : ℝ} (c : DualRail R) (ρ : DensityOperator (EuclideanSpace ℂ (Fin 2))),
+  Real.pi / (2 * R) ≤ energyExp ρ c.ham
+@singleRailEnergy_eq : ∀ {N : ℕ} {R : ℝ} (p : FinDist (Fin 2)) (c : Fin N → SingleRail R),
+  singleRailEnergy p c = p.prob 1 * ∑ k, (c k).ω
+@hBek_dualRail : ∀ {N : ℕ} (R : ℝ),
+  0 < R →
+    ∀ (c : Fin N → DualRail R) (ρ : Fin N → DensityOperator (EuclideanSpace ℂ (Fin 2))),
+      ↑N * Real.log 2 ≤ bekensteinBound R (dualRailEnergy ρ c)
+@hBek_dualRail_casimir : ∀ {N : ℕ} (R : ℝ),
+  0 < R →
+    ∀ (c : Fin N → DualRail R) (ρ : Fin N → DensityOperator (EuclideanSpace ℂ (Fin 2))),
+      ↑N * Real.log 2 ≤ bekensteinBound R (dualRailEnergy ρ c - ∑ k, Real.pi / (24 * (c k).ℓ))
+@hBek_singleRail_uniform_casimir : ∀ {N : ℕ} (R : ℝ),
+  0 < R →
+    ∀ (c : Fin N → SingleRail R),
+      ↑N * H uniformTwo ≤ bekensteinBound R (singleRailEnergy uniformTwo c - ∑ k, Real.pi / (24 * (c k).ℓ))
+@hBek_singleRail : ∀ {N : ℕ} (R : ℝ),
+  0 < R →
+    ∀ (c : Fin N → SingleRail R) (p : FinDist (Fin 2)),
+      H p ≤ Real.pi ^ 2 * p.prob 1 → ↑N * H p ≤ bekensteinBound R (singleRailEnergy p c)
+dualRail_objectivity : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (p : FinDist (Fin 2)),
+      0 < H p →
+        ∀ (δ : ℝ),
+          0 ≤ δ →
+            δ < 1 →
+              ∀ (R : ℝ),
+                0 < R →
+                  ∀ (c : Fin N → DualRail R) (ρ : Fin N → DensityOperator (EuclideanSpace ℂ (Fin 2))),
+                    redundancy (casBroadcastSetupH N p) δ * ((1 - δ) * (casBroadcastSetupH N p).system_entropy) ≤
+                      2 * bekensteinBound R (dualRailEnergy ρ c)
+singleRail_objectivity : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (p : FinDist (Fin 2)),
+      0 < H p →
+        H p ≤ Real.pi ^ 2 * p.prob 1 →
+          ∀ (δ : ℝ),
+            0 ≤ δ →
+              δ < 1 →
+                ∀ (R : ℝ),
+                  0 < R →
+                    ∀ (c : Fin N → SingleRail R),
+                      redundancy (casBroadcastSetupH N p) δ * ((1 - δ) * (casBroadcastSetupH N p).system_entropy) ≤
+                        2 * bekensteinBound R (singleRailEnergy p c)
+singleRail_objectivity_uniform : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (δ : ℝ),
+      0 ≤ δ →
+        δ < 1 →
+          ∀ (R : ℝ),
+            0 < R →
+              ∀ (c : Fin N → SingleRail R),
+                redundancy (casBroadcastSetupH N uniformTwo) δ *
+                    ((1 - δ) * (casBroadcastSetupH N uniformTwo).system_entropy) ≤
+                  2 * bekensteinBound R (singleRailEnergy uniformTwo c)
+@hBek_singleRail_gibbs : ∀ {N : ℕ} (R : ℝ),
+  0 < R →
+    ∀ (c : Fin N → SingleRail R) (p : FinDist (Fin 2)),
+      ↑N * H p ≤ bekensteinBound R (singleRailEnergy p c) + ↑N * Real.log (1 + Real.exp (-Real.pi ^ 2))
+singleRail_objectivity_corrected : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (p : FinDist (Fin 2)),
+      0 < H p →
+        ∀ (δ : ℝ),
+          0 ≤ δ →
+            δ < 1 →
+              ∀ (R : ℝ),
+                0 < R →
+                  ∀ (c : Fin N → SingleRail R),
+                    redundancy (casBroadcastSetupH N p) δ * ((1 - δ) * (casBroadcastSetupH N p).system_entropy) ≤
+                      2 * (bekensteinBound R (singleRailEnergy p c) + ↑N * Real.log (1 + Real.exp (-Real.pi ^ 2)))
+chordDual : (R : ℝ) → 0 < R → DualRail R
+singleRail_dilute_breaks : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (R : ℝ) (hR : 0 < R),
+      ¬redundancy (casBroadcastSetupH N (diluteDist 40 ⋯)) 0 *
+            ((1 - 0) * (casBroadcastSetupH N (diluteDist 40 ⋯)).system_entropy) ≤
+          2 * bekensteinBound R (singleRailEnergy (diluteDist 40 ⋯) fun x => chordSingle R hR)
+dualRail_dilute_holds : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (R : ℝ) (hR : 0 < R),
+      redundancy (casBroadcastSetupH N (diluteDist 40 ⋯)) 0 *
+          ((1 - 0) * (casBroadcastSetupH N (diluteDist 40 ⋯)).system_entropy) ≤
+        2 *
+          bekensteinBound R
+            (dualRailEnergy (fun x => diagonalDensityOperator (diluteDist 40 ⋯)) fun x => chordDual R hR)
+dualRail_leak_breaks : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (R : ℝ) (hR : 0 < R),
+      ¬redundancy (casBroadcastSetupH N uniformTwo) 0 * ((1 - 0) * (casBroadcastSetupH N uniformTwo).system_entropy) ≤
+          2 *
+            bekensteinBound R
+              (∑ _k,
+                energyExp (diagonalDensityOperator uniformTwo)
+                  (diagRealOp ![|(sinMode (100 * R) ⋯ 0).k|, |(sinMode (100 * R) ⋯ 1).k|]))
+singleRail_leak_breaks : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (R : ℝ) (hR : 0 < R),
+      ¬redundancy (casBroadcastSetupH N uniformTwo) 0 * ((1 - 0) * (casBroadcastSetupH N uniformTwo).system_entropy) ≤
+          2 * bekensteinBound R (singleRailEnergy uniformTwo fun x => chordSingle (40 * R) ⋯)
+dualRail_geometry_not_binding : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (p : FinDist (Fin 2)) (δ : ℝ),
+      0 ≤ δ →
+        ∀ (R : ℝ),
+          0 < R →
+            ∀ (c : Fin N → DualRail R) (ρ : Fin N → DensityOperator (EuclideanSpace ℂ (Fin 2))),
+              ↑N * ((1 - δ) * H p) < 2 * bekensteinBound R (dualRailEnergy ρ c)
+singleRail_uniform_geometry_not_binding : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (δ : ℝ),
+      0 ≤ δ →
+        ∀ (R : ℝ),
+          0 < R →
+            ∀ (c : Fin N → SingleRail R),
+              ↑N * ((1 - δ) * H uniformTwo) < 2 * bekensteinBound R (singleRailEnergy uniformTwo c)
+rc=0

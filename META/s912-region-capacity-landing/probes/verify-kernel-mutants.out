@@ -1,0 +1,72 @@
+/home/mischa/projects/PhysProof/META/s912-region-capacity-landing/probes/verify-kernel-mutants.lean:18:2: error: Type mismatch
+  objectivity_geometrically_bounded hN (casBroadcastSetupH N p) δ hδ1 hH (H p) hH (casBroadcastH_arakiLieb N p)
+    (casBroadcastH_cap N p) (casBroadcastH_ne N hN p δ hδ0) R ?m.54 ?m.55
+has type
+  redundancy (casBroadcastSetupH N p) δ * ((1 - δ) * (casBroadcastSetupH N p).system_entropy) ≤
+    2 * bekensteinBound R ?m.54
+but is expected to have type
+  redundancy (casBroadcastSetupH N p) δ * ((1 - δ) * (casBroadcastSetupH N p).system_entropy) ≤
+    bekensteinBound R (dualRailEnergy ρ c)
+/home/mischa/projects/PhysProof/META/s912-region-capacity-landing/probes/verify-kernel-mutants.lean:32:2: error: Type mismatch
+  objectivity_geometrically_bounded hN (casBroadcastSetupH N p) δ hδ1 hH (H p) hH (casBroadcastH_arakiLieb N p)
+    (casBroadcastH_cap N p) (casBroadcastH_ne N hN p δ hδ0) R ?m.66 ?m.67
+has type
+  redundancy (casBroadcastSetupH N p) δ * ((1 - δ) * (casBroadcastSetupH N p).system_entropy) ≤
+    2 * bekensteinBound R ?m.66
+but is expected to have type
+  redundancy (casBroadcastSetupH N p) δ * ((1 - δ) * (casBroadcastSetupH N p).system_entropy) ≤
+    2 * bekensteinBound (R / 10) (dualRailEnergy ρ c)
+/home/mischa/projects/PhysProof/META/s912-region-capacity-landing/probes/verify-kernel-mutants.lean:46:2: error: Type mismatch
+  objectivity_geometrically_bounded hN (casBroadcastSetupH N p) δ hδ1 hH (H p) hH (casBroadcastH_arakiLieb N p)
+    (casBroadcastH_cap N p) (casBroadcastH_ne N hN p δ hδ0) R ?m.66 ?m.67
+has type
+  redundancy (casBroadcastSetupH N p) δ * ((1 - δ) * (casBroadcastSetupH N p).system_entropy) ≤
+    2 * bekensteinBound R ?m.66
+but is expected to have type
+  redundancy (casBroadcastSetupH N p) δ * ((1 - δ) * (casBroadcastSetupH N p).system_entropy) ≤
+    2 * bekensteinBound (R / 100) (dualRailEnergy ρ c)
+/home/mischa/projects/PhysProof/META/s912-region-capacity-landing/probes/verify-kernel-mutants.lean:67:2: error: linarith failed to find a contradiction
+case h
+N : ℕ
+hN : 1 ≤ N
+p : FinDist (Fin 2)
+hH : 0 < H p
+δ : ℝ
+hδ0 : 0 ≤ δ
+hδ1 : δ < 1
+R : ℝ
+hR : 0 < R
+c : Fin N → DualRail R
+ρ : Fin N → DensityOperator (EuclideanSpace ℂ (Fin 2))
+h1 : ↑N * Real.log 2 ≤ bekensteinBound R (dualRailEnergy ρ c)
+h2 : ↑N * H p ≤ ↑N * Real.log 2
+a✝ : bekensteinBound (R / 100) (dualRailEnergy ρ c) < ↑N * H p
+⊢ False
+failed
+/home/mischa/projects/PhysProof/META/s912-region-capacity-landing/probes/verify-kernel-mutants.lean:76:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  redundancy (casBroadcastSetupH N (diluteDist 40 ⋯)) 0
+in the target expression
+  ¬redundancy (casBroadcastSetupH N uniformTwo) 0 * ((1 - 0) * (casBroadcastSetupH N uniformTwo).system_entropy) ≤
+      2 * bekensteinBound R (singleRailEnergy uniformTwo fun x => chordSingle R hR)
+
+N : ℕ
+hN : 1 ≤ N
+R : ℝ
+hR : 0 < R
+hHpos : 0 < H (diluteDist 40 ⋯)
+⊢ ¬redundancy (casBroadcastSetupH N uniformTwo) 0 * ((1 - 0) * (casBroadcastSetupH N uniformTwo).system_entropy) ≤
+      2 * bekensteinBound R (singleRailEnergy uniformTwo fun x => chordSingle R hR)
+/home/mischa/projects/PhysProof/META/s912-region-capacity-landing/probes/verify-kernel-mutants.lean:120:2: error: linarith failed to find a contradiction
+N : ℕ
+hN : 1 ≤ N
+R : ℝ
+hR : 0 < R
+hHpos : 0 < H uniformTwo
+hNpos : 0 < ↑N
+hrhs : 2 * (2 * Real.pi * R * (1 / 2 * (↑N * (Real.pi / R)))) = 2 * Real.pi ^ 2 * ↑N
+hpi : Real.pi ^ 2 < 9.9225
+hl : 0.6931471803 < Real.log 2
+h : ↑N * ((1 - 0) * Real.log 2) ≤ 2 * Real.pi ^ 2 * ↑N
+⊢ False
+failed
+mutants rc=1

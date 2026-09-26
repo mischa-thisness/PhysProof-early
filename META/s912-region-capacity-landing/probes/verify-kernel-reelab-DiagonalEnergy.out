@@ -1,0 +1,18 @@
+@diagRealOp : {d : ℕ} → (Fin d → ℝ) → EuclideanSpace ℂ (Fin d) →ₗ[ℂ] EuclideanSpace ℂ (Fin d)
+@diagonalOp_eq_diagRealOp : ∀ {d : ℕ} (p : FinDist (Fin d)), diagonalOp p = diagRealOp p.prob
+@energyExp : {d : ℕ} →
+  DensityOperator (EuclideanSpace ℂ (Fin d)) → (EuclideanSpace ℂ (Fin d) →ₗ[ℂ] EuclideanSpace ℂ (Fin d)) → ℝ
+@energyExp_diag : ∀ {d : ℕ} (ρ : DensityOperator (EuclideanSpace ℂ (Fin d))) (h : Fin d → ℝ),
+  energyExp ρ (diagRealOp h) =
+    ∑ i, h i * (inner ℂ ((EuclideanSpace.basisFun (Fin d) ℂ) i) (ρ.op ((EuclideanSpace.basisFun (Fin d) ℂ) i))).re
+@sum_diag_weights : ∀ {d : ℕ} (ρ : DensityOperator (EuclideanSpace ℂ (Fin d))),
+  ∑ i, (inner ℂ ((EuclideanSpace.basisFun (Fin d) ℂ) i) (ρ.op ((EuclideanSpace.basisFun (Fin d) ℂ) i))).re = 1
+@energy_floor_diag : ∀ {d : ℕ} (ρ : DensityOperator (EuclideanSpace ℂ (Fin d))) (h : Fin d → ℝ) (lam : ℝ),
+  (∀ (i : Fin d), lam ≤ h i) → lam ≤ energyExp ρ (diagRealOp h)
+@diagonal_weight : ∀ {d : ℕ} (p : FinDist (Fin d)) (i : Fin d),
+  (inner ℂ ((EuclideanSpace.basisFun (Fin d) ℂ) i)
+        ((diagonalDensityOperator p).op ((EuclideanSpace.basisFun (Fin d) ℂ) i))).re =
+    p.prob i
+@energyExp_diagonal : ∀ {d : ℕ} (p : FinDist (Fin d)) (h : Fin d → ℝ),
+  energyExp (diagonalDensityOperator p) (diagRealOp h) = ∑ i, p.prob i * h i
+rc=0

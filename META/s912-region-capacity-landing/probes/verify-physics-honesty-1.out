@@ -1,0 +1,59 @@
+dualRail_objectivity : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (p : FinDist (Fin 2)),
+      0 < H p →
+        ∀ (δ : ℝ),
+          0 ≤ δ →
+            δ < 1 →
+              ∀ (R : ℝ),
+                0 < R →
+                  ∀ (c : Fin N → DualRail R) (ρ : Fin N → DensityOperator (EuclideanSpace ℂ (Fin 2))),
+                    redundancy (casBroadcastSetupH N p) δ * ((1 - δ) * (casBroadcastSetupH N p).system_entropy) ≤
+                      2 * bekensteinBound R (dualRailEnergy ρ c)
+singleRail_objectivity : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (p : FinDist (Fin 2)),
+      0 < H p →
+        H p ≤ Real.pi ^ 2 * p.prob 1 →
+          ∀ (δ : ℝ),
+            0 ≤ δ →
+              δ < 1 →
+                ∀ (R : ℝ),
+                  0 < R →
+                    ∀ (c : Fin N → SingleRail R),
+                      redundancy (casBroadcastSetupH N p) δ * ((1 - δ) * (casBroadcastSetupH N p).system_entropy) ≤
+                        2 * bekensteinBound R (singleRailEnergy p c)
+@hBek_dualRail : ∀ {N : ℕ} (R : ℝ),
+  0 < R →
+    ∀ (c : Fin N → DualRail R) (ρ : Fin N → DensityOperator (EuclideanSpace ℂ (Fin 2))),
+      ↑N * Real.log 2 ≤ bekensteinBound R (dualRailEnergy ρ c)
+@hBek_singleRail : ∀ {N : ℕ} (R : ℝ),
+  0 < R →
+    ∀ (c : Fin N → SingleRail R) (p : FinDist (Fin 2)),
+      H p ≤ Real.pi ^ 2 * p.prob 1 → ↑N * H p ≤ bekensteinBound R (singleRailEnergy p c)
+DualRail : ℝ → Type
+@DualRail.mk : {R : ℝ} →
+  (toResonator : Resonator R) → (a b : DirichletEigenmode toResonator.ℓ) → |a.k| ≠ |b.k| → DualRail R
+@SingleRail.mk : {R : ℝ} → (toResonator : Resonator R) → DirichletEigenmode toResonator.ℓ → SingleRail R
+@Resonator.mk : {R : ℝ} → (ℓ : ℝ) → 0 < ℓ → ℓ ≤ 2 * R → Resonator R
+@objectivity_geometrically_bounded : ∀ {N : ℕ},
+  0 < N →
+    ∀ (setup : QDarwinismSetup N),
+      ∀ δ < 1,
+        0 < setup.system_entropy →
+          ∀ (L : ℝ),
+            0 < L →
+              (∀ (F : Finset (Fin N)), setup.system_entropy - setup.S_fragment F ≤ setup.S_system_fragment F) →
+                (∀ (F : Finset (Fin N)), setup.S_fragment F ≤ ↑F.card * L) →
+                  (∃ F, fragmentMutualInfo setup F ≥ (1 - δ) * setup.system_entropy) →
+                    ∀ (R E : ℝ),
+                      ↑N * L ≤ bekensteinBound R E →
+                        redundancy setup δ * ((1 - δ) * setup.system_entropy) ≤ 2 * bekensteinBound R E
+'PhysProof.QuantumDarwinism.chordDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.QuantumDarwinism.chordSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.QuantumDarwinism.dualRail_objectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.QuantumDarwinism.singleRail_objectivity_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.QuantumDarwinism.singleRail_dilute_breaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.QuantumDarwinism.dualRail_leak_breaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.QuantumDarwinism.singleRail_leak_breaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.dirichlet_mode_wavenumber_ge' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+- 2026-09-25T19:07:38-06:00 synth: started; plan.md absent, reading scout/skeptic logs
+- synth: re-ran UnbB_selfAdjoint, skeptic_clampBridge_control, UnbB_twoSpellings (rc=0, 0 sorry, all pure kernel); skeptic_clampBridge_mutant rc=1 (9 errors, sorryAx in 3 corollaries)
+- synth: import closure: neither SpectralUniqueness nor BorelGradeCalculus reaches StonesTheorem; SpectralUniqueness reaches SpectralTheorem via BoundedTransformLift. So a new leaf importing both stays BELOW StonesTheorem, provided the clamp Fatou half (StonesTheorem:1585) moves down or is re-proved
+- synth: writing PLAN.md
+- synth: PLAN.md written (186 lines) .done

@@ -1,0 +1,85 @@
+PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean:165:19: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+@system_entropy_le_bekenstein : ∀ {N : ℕ} (setup : QDarwinismSetup N) (R E : ℝ),
+  0 < Module.finrank ℂ setup.H_S →
+    ↑(Module.finrank ℂ setup.H_S) ≤ bekensteinMaxStates R E → setup.system_entropy ≤ bekensteinBound R E
+@minSufficientFraction_ge_inv_card : ∀ {N : ℕ},
+  0 < N →
+    ∀ (setup : QDarwinismSetup N),
+      ∀ δ < 1,
+        0 < setup.system_entropy →
+          fragmentMutualInfo setup ∅ = 0 →
+            (∃ F, fragmentMutualInfo setup F ≥ (1 - δ) * setup.system_entropy) → 1 / ↑N ≤ minSufficientFraction setup δ
+@minSufficientFraction_pos : ∀ {N : ℕ},
+  0 < N →
+    ∀ (setup : QDarwinismSetup N),
+      ∀ δ < 1,
+        0 < setup.system_entropy →
+          fragmentMutualInfo setup ∅ = 0 →
+            (∃ F, fragmentMutualInfo setup F ≥ (1 - δ) * setup.system_entropy) → 0 < minSufficientFraction setup δ
+@redundancy_le_card_env : ∀ {N : ℕ},
+  0 < N →
+    ∀ (setup : QDarwinismSetup N),
+      ∀ δ < 1,
+        0 < setup.system_entropy →
+          fragmentMutualInfo setup ∅ = 0 →
+            (∃ F, fragmentMutualInfo setup F ≥ (1 - δ) * setup.system_entropy) → redundancy setup δ ≤ ↑N
+@sufficient_fragment_card_lower_bound : ∀ {N : ℕ} (setup : QDarwinismSetup N) (δ L : ℝ),
+  (∀ (F : Finset (Fin N)), setup.system_entropy - setup.S_fragment F ≤ setup.S_system_fragment F) →
+    (∀ (F : Finset (Fin N)), setup.S_fragment F ≤ ↑F.card * L) →
+      ∀ {F : Finset (Fin N)},
+        fragmentMutualInfo setup F ≥ (1 - δ) * setup.system_entropy → (1 - δ) * setup.system_entropy ≤ 2 * (↑F.card * L)
+@redundancy_le_of_capacity : ∀ {N : ℕ},
+  0 < N →
+    ∀ (setup : QDarwinismSetup N),
+      ∀ δ < 1,
+        0 < setup.system_entropy →
+          ∀ (L : ℝ),
+            0 < L →
+              (∀ (F : Finset (Fin N)), setup.system_entropy - setup.S_fragment F ≤ setup.S_system_fragment F) →
+                (∀ (F : Finset (Fin N)), setup.S_fragment F ≤ ↑F.card * L) →
+                  (∃ F, fragmentMutualInfo setup F ≥ (1 - δ) * setup.system_entropy) →
+                    redundancy setup δ * ((1 - δ) * setup.system_entropy) ≤ 2 * ↑N * L
+@objectivity_geometrically_bounded : ∀ {N : ℕ},
+  0 < N →
+    ∀ (setup : QDarwinismSetup N),
+      ∀ δ < 1,
+        0 < setup.system_entropy →
+          ∀ (L : ℝ),
+            0 < L →
+              (∀ (F : Finset (Fin N)), setup.system_entropy - setup.S_fragment F ≤ setup.S_system_fragment F) →
+                (∀ (F : Finset (Fin N)), setup.S_fragment F ≤ ↑F.card * L) →
+                  (∃ F, fragmentMutualInfo setup F ≥ (1 - δ) * setup.system_entropy) →
+                    ∀ (R E : ℝ),
+                      ↑N * L ≤ bekensteinBound R E →
+                        redundancy setup δ * ((1 - δ) * setup.system_entropy) ≤ 2 * bekensteinBound R E
+@objectivity_finite_in_bounded_region : ∀ {N : ℕ},
+  0 < N →
+    ∀ (setup : QDarwinismSetup N),
+      ∀ δ < 1,
+        0 < setup.system_entropy →
+          ∀ (L : ℝ),
+            0 < L →
+              (∀ (F : Finset (Fin N)), setup.system_entropy - setup.S_fragment F ≤ setup.S_system_fragment F) →
+                (∀ (F : Finset (Fin N)), setup.S_fragment F ≤ ↑F.card * L) →
+                  (∃ F, fragmentMutualInfo setup F ≥ (1 - δ) * setup.system_entropy) →
+                    ∀ (R E : ℝ),
+                      ↑N * L ≤ bekensteinBound R E →
+                        redundancy setup δ ≤ 4 * Real.pi * R * E / ((1 - δ) * setup.system_entropy)
+broadcastQubitSetup : QDarwinismSetup 2
+broadcastQubit_objectivity_bound : redundancy broadcastQubitSetup (1 / 2) *
+    ((1 - 1 / 2) * broadcastQubitSetup.system_entropy) ≤
+  2 * 2 * vonNeumannEntropy mixedQubit
+broadcastQubit_mutualInfo_of_ne : ∀ (F : Finset (Fin 2)),
+  F ≠ ∅ → F ≠ Finset.univ → fragmentMutualInfo broadcastQubitSetup F = broadcastQubitSetup.system_entropy
+broadcastQubit_minSufficientFraction : minSufficientFraction broadcastQubitSetup (1 / 2) = 1 / 2
+broadcastQubit_redundancy : redundancy broadcastQubitSetup (1 / 2) = 2
+broadcastQubit_singleton_meets_half : ∀ (k : Fin 2),
+  fragmentMutualInfo broadcastQubitSetup {k} ≥ (1 - 1 / 2) * broadcastQubitSetup.system_entropy
+broadcastQubit_strongQD : StrongQuantumDarwinism broadcastQubitSetup (fun k => {k}) (1 / 2) (1 / 2)
+rc=0

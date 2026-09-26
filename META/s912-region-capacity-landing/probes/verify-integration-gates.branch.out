@@ -1,0 +1,73 @@
+===== python3 scripts/check-architecture-layers.py --gate
+architecture-layers GATE: green — 15 upward edge(s), all registered debt
+rc=0
+===== bash scripts/check-orphans.sh
+modules under PhysProof/: 447
+reachable from root:      447
+
+✓ no orphaned modules — every module is reachable from the root build.
+rc=0
+===== python3 scripts/check-admission-tags.py
+check-admission-tags: OK — 32 marked sorrys bound, 65 in-file markers, both directions clean
+rc=0
+===== python3 scripts/detect-phantom-params.py --gate --summary
+phantom-params: 8 sites [0 NEW / 3 gated / 5 by-design] over 235 structures
+rc=0
+===== python3 scripts/detect-construction-tautology.py --gate --summary
+Construction tautologies: 303 (86 undisclosed [1 high] / 217 disclosed; 72% disclosed) — 0 suppressed, 47 unfolding-lemma names excluded
+rc=1
+===== python3 scripts/check-bound-widening.py
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+rc=0
+===== bash scripts/nolint-audit.sh --check
+nolint audit: 19 current, 19 registered
+  No new suppressions
+rc=0
+===== python3 scripts/lint-name-claim.py --summary
+Name-claim findings: 16 (0 high / 8 medium / 8 info) over 447 files
+rc=0
+===== python3 scripts/lint-name-existence.py --summary
+name-existence: 134 critical (45 name, 89 path), 361 advisory, 164 planned, 4 allowlisted (12896 referents checked)
+rc=0
+===== bash scripts/dashboard-yaml-lint.sh
+  WARN  [Foundations/QuantumDarwinism/ObjectivitySharpness.lean]: missing recommended field 'blocks'
+  WARN  [Geometry/FiberBundle/GeneralC1Assembly.lean]: missing recommended field 'blocks'
+  WARN  [Geometry/FiberBundle/MatrixHorizontalLift.lean]: missing recommended field 'blocks'
+  WARN  [Geometry/FiberBundle/UnitaryBundleLift.lean]: missing recommended field 'blocks'
+
+SUMMARY: 447/447 files fully valid
+  Errors:   0
+  Warnings: 9
+rc=0
+===== python3 scripts/check-module-header.py
+    PhysProof/Analysis/Distribution/TemperedDistribution.lean  (first /-! 357, first decl 173)
+    PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean  (first /-! 252, first decl 198)
+    PhysProof/Analysis/Hermitian/CauchyInterlacing.lean  (first /-! 74, first decl 77)
+    PhysProof/Analysis/Matrix/DeterminantDerivative.lean  (first /-! 131, first decl 142)
+    PhysProof/Analysis/PerronFrobenius.lean  (first /-! 160, first decl 126)
+    PhysProof/Analysis/SpectralGap/CorrelationDecay.lean  (first /-! 271, first decl 197)
+
+  report: /tmp/claude-1000/-home-mischa-projects-PhysProof/fd1663bd-e7dd-4899-ae6a-5b0a3e968eef/scratchpad/vi-tree/.module-header-report.json
+rc=0
+===== python3 scripts/detect-docstring-kind-mismatch.py
+kind index built from detector reports: 99 classified declaration(s)
+======================================================================
+docstring proof-kind claims disagreeing with the ledger: 0
+======================================================================
+  (none)
+rc=0
+===== python3 scripts/sorry-doc-audit.py --gate
+sorry-docs GATE: green — 39 sorrys, 32 exempt, 7 NOTE-documented, 0 STATUS-documented, 0 bare.
+rc=0
+===== bash scripts/check-imports.sh --gate
+    PhysProof/Foundations/QuantumDarwinism/Einselection.lean
+    PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean
+    PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean
+    PhysProof/Foundations/PhysicalConstants.lean
+    PhysProof/Foundations/Convention.lean
+    PhysProof/Algebra/LieGroup/Representations.lean
+    PhysProof/Algebra/LieGroup/MatrixLieGroup.lean
+    PhysProof/Algebra/LieGroup/CompactSimple.lean
+rc=1

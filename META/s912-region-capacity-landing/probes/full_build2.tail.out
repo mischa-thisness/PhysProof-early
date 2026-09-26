@@ -1,0 +1,40 @@
+      ¬redundancy (casBroadcastSetupH N uniformTwo) 0 * ((1 - 0) * (casBroadcastSetupH N uniformTwo).system_entropy) ≤
+          2 * bekensteinBound R (singleRailEnergy uniformTwo fun x ↦ chordSingle (40 * R) ⋯)
+info: PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean:858:0: dualRail_geometry_not_binding : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (p : FinDist (Fin 2)) (δ : ℝ),
+      0 ≤ δ →
+        ∀ (R : ℝ),
+          0 < R →
+            ∀ (c : Fin N → DualRail R) (ρ : Fin N → DensityOperator (EuclideanSpace ℂ (Fin 2))),
+              ↑N * ((1 - δ) * H p) < 2 * bekensteinBound R (dualRailEnergy ρ c)
+info: PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean:859:0: singleRail_uniform_geometry_not_binding : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (δ : ℝ),
+      0 ≤ δ →
+        ∀ (R : ℝ),
+          0 < R →
+            ∀ (c : Fin N → SingleRail R),
+              ↑N * ((1 - δ) * H uniformTwo) < 2 * bekensteinBound R (singleRailEnergy uniformTwo c)
+warning: PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean:7:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean:12:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8757/8758] Built PhysProof (27s)
+info: PhysProof.lean:850:0: -- Found 0 errors in 12898 declarations (plus 14524 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8758 jobs).

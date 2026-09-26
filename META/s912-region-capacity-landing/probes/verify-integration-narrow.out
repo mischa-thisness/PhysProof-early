@@ -1,0 +1,17 @@
+dirichlet_mode_quantized : ∀ (L k : ℝ),
+  0 < L →
+    ∀ (f : ℝ → ℝ),
+      ContDiff ℝ 2 f →
+        (∀ (x : ℝ), deriv (deriv f) x = -k ^ 2 * f x) →
+          f 0 = 0 → f L = 0 → (∃ x ∈ Set.Icc 0 L, f x ≠ 0) → ∃ n, n ≠ 0 ∧ k * L = ↑n * Real.pi
+dirichlet_mode_wavenumber_ge : ∀ (L k : ℝ),
+  0 < L →
+    ∀ (f : ℝ → ℝ),
+      ContDiff ℝ 2 f →
+        (∀ (x : ℝ), deriv (deriv f) x = -k ^ 2 * f x) →
+          f 0 = 0 → f L = 0 → (∃ x ∈ Set.Icc 0 L, f x ≠ 0) → Real.pi / L ≤ |k|
+DirichletEigenmode : ℝ → Type
+@DirichletEigenmode.freq_ge : ∀ {L : ℝ}, 0 < L → ∀ (m : DirichletEigenmode L), Real.pi / L ≤ |m.k|
+@DirichletEigenmode.quantized : ∀ {L : ℝ}, 0 < L → ∀ (m : DirichletEigenmode L), ∃ n, n ≠ 0 ∧ m.k * L = ↑n * Real.pi
+sinMode : (L : ℝ) → 0 < L → ℕ → DirichletEigenmode L
+sinMode_abs_k : ∀ (L : ℝ) (hL : 0 < L) (n : ℕ), |(sinMode L hL n).k| = (↑n + 1) * Real.pi / L

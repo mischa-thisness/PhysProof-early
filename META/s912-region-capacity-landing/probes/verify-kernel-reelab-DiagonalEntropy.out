@@ -1,0 +1,26 @@
+@diagonalDensityOperator : {n : ℕ} → FinDist (Fin n) → DensityOperator (EuclideanSpace ℂ (Fin n))
+@vonNeumannEntropy_diagonal : ∀ {n : ℕ} (p : FinDist (Fin n)), vonNeumannEntropy (diagonalDensityOperator p) = H p
+casBroadcastSetupH : (N : ℕ) → FinDist (Fin 2) → QDarwinismSetup N
+casBroadcastH_plateau : ∀ (N : ℕ) (p : FinDist (Fin 2)) (F : Finset (Fin N)),
+  F ≠ ∅ → fragmentMutualInfo (casBroadcastSetupH N p) F = (casBroadcastSetupH N p).system_entropy
+casBroadcastH_arakiLieb : ∀ (N : ℕ) (p : FinDist (Fin 2)) (F : Finset (Fin N)),
+  (casBroadcastSetupH N p).system_entropy - (casBroadcastSetupH N p).S_fragment F ≤
+    (casBroadcastSetupH N p).S_system_fragment F
+casBroadcastH_cap : ∀ (N : ℕ) (p : FinDist (Fin 2)) (F : Finset (Fin N)),
+  (casBroadcastSetupH N p).S_fragment F ≤ ↑F.card * H p
+casBroadcastH_ne : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (p : FinDist (Fin 2)) (δ : ℝ),
+      0 ≤ δ → ∃ F, fragmentMutualInfo (casBroadcastSetupH N p) F ≥ (1 - δ) * (casBroadcastSetupH N p).system_entropy
+casBroadcastH_minSufficientFraction : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (p : FinDist (Fin 2)),
+      0 < H p → ∀ (δ : ℝ), 0 ≤ δ → δ < 1 → minSufficientFraction (casBroadcastSetupH N p) δ = 1 / ↑N
+casBroadcastH_redundancy : ∀ (N : ℕ),
+  1 ≤ N → ∀ (p : FinDist (Fin 2)), 0 < H p → ∀ (δ : ℝ), 0 ≤ δ → δ < 1 → redundancy (casBroadcastSetupH N p) δ = ↑N
+uniformTwo : FinDist (Fin 2)
+H_uniformTwo : H uniformTwo = Real.log 2
+mixedQubit_eq_diagonal : mixedQubit = diagonalDensityOperator uniformTwo
+vonNeumannEntropy_mixedQubit : vonNeumannEntropy mixedQubit = Real.log 2
+broadcastQubitSetup_system_entropy : broadcastQubitSetup.system_entropy = Real.log 2
+rc=0

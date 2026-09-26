@@ -1,0 +1,29 @@
+PhysProof/Physics/Quantum/BekensteinBound.lean:283:50: warning: unused variable `hR`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PhysProof/Physics/Quantum/BekensteinBound.lean:283:63: warning: unused variable `hE`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PhysProof/Physics/Quantum/BekensteinBound.lean:329:52: warning: unused variable `hR`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PhysProof/Physics/Quantum/BekensteinBound.lean:329:65: warning: unused variable `hE`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+bekensteinBound : ℝ → ℝ → ℝ
+bekensteinBound_pos : ∀ (R E : ℝ), 0 < R → 0 < E → 0 < bekensteinBound R E
+bekenstein_constrains_spectrum : ∀ (R E : ℝ),
+  0 < R → 0 < E → ∀ (n : ℕ), ↑n > bekensteinMaxStates R E → ↑n > Real.exp (2 * Real.pi * R * E)
+bekenstein_bounds_finiteSpectrum : ∀ (R E : ℝ),
+  0 < R →
+    0 < E →
+      ∀ (spec : FiniteSpectrum),
+        ↑(List.length spec) ≤ bekensteinMaxStates R E → ↑(List.length spec) ≤ Real.exp (2 * Real.pi * R * E)
+landauer_bekenstein_dual : ∀ (n : ℕ),
+  0 < n →
+    ∀ (R T : ℝ),
+      0 < R →
+        ∀ (hT : 0 < T),
+          have E_landauer := landauerBound n T hT;
+          0 < E_landauer ∧ 0 < bekensteinBound R E_landauer
+rc=0
