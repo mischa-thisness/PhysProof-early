@@ -10,7 +10,7 @@ phase: 1
 difficulty: hard
 blocks:
 blockedBy: spectral_measure
-desc: The Reed-Simon construction of the bounded spectral integral operator (the bounded Borel calculus minus multiplicativity, which is a later unit) from the polarised off-diagonal spectral integral, total on bounded measurable symbols with no sampling rule and no convergence hypothesis. For every bounded measurable f the form B_f(x,y) = ∫ f dμ_{x,y} is proved sesquilinear with Reed-Simon's constant, ‖B_f(x,y)‖ ≤ C ‖x‖ ‖y‖ for any pointwise bound C (simple-function fibre sums + Cauchy-Schwarz over the fibres + dominated convergence), packaged as a continuous sesquilinear map offDiagForm, and represented by Riesz as the bounded operator offDiagOp with ⟪x, offDiagOp f y⟫ = ∫ f dμ_{x,y}, unique with that property (eq_offDiagOp_of_inner), ‖offDiagOp f‖ ≤ C, offDiagOp 1_S = E(S), adjoint = offDiagOp (conj f). Stated at the all-sets ProjectionValuedMeasure grade, the grade integralBounded lives at; the BorelPVM companion is a later unit. Zero sorry, pure kernel.
+desc: The Reed-Simon construction of the bounded spectral integral operator (the bounded Borel calculus; its multiplicativity landed later, as offDiagOp_mul in CalculusIdentification.lean, s906, and at BorelPVM grade as offDiagOpB_mul, s911) from the polarised off-diagonal spectral integral, total on bounded measurable symbols with no sampling rule and no convergence hypothesis. For every bounded measurable f the form B_f(x,y) = ∫ f dμ_{x,y} is proved sesquilinear with Reed-Simon's constant, ‖B_f(x,y)‖ ≤ C ‖x‖ ‖y‖ for any pointwise bound C (simple-function fibre sums + Cauchy-Schwarz over the fibres + dominated convergence), packaged as a continuous sesquilinear map offDiagForm, and represented by Riesz as the bounded operator offDiagOp with ⟪x, offDiagOp f y⟫ = ∫ f dμ_{x,y}, unique with that property (eq_offDiagOp_of_inner), ‖offDiagOp f‖ ≤ C, offDiagOp 1_S = E(S), adjoint = offDiagOp (conj f). Stated at the all-sets ProjectionValuedMeasure grade, the grade integralBounded lives at; the BorelPVM companion is a later unit. Zero sorry, pure kernel.
 relevance: This is a candidate honest replacement, on the road-001 U3a charter road, for the sampling-rule framing of the bounded functional calculus; whether the road retires that framing is a road-record decision, not this module's claim. PVMIntegration's integralBounded binds its body to a step-function convergence axiom whose left-endpoint sampling rule was refuted in s900-s901 (WeightedStepFunRefutation). The Reed-Simon construction needs no sampling rule at all: bounded measurable symbols are uniform limits of simple functions under a fixed ceiling, and everything the operator needs is bookkeeping on the simple functions plus dominated convergence. This module does NOT yet migrate integralBounded's consumers; the bridge theorems and API restatements are the next units.
 diffRationale: The general-f lift of sesquilinearity was the named next brick of the offDiagIntegral docstring. The route that lands the SHARP constant (Reed-Simon's ‖f‖∞ rather than 2‖f‖∞ from the scaling argument on the quadratic bound) goes through an explicit fibre-sum formula for simple functions, a finite Cauchy-Schwarz over the spectral fibres with the total-mass identity Σ ‖E(A_c)x‖² = μ_x(⋃ A_c) ≤ ‖x‖², and Mathlib's StronglyMeasurable.approxBounded with dominated convergence; the instance diamond on the real scalar action of ℂ (s665) had to be routed around at the measure level.
 ref: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean, PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean, PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean, docs/YANG-MILLS-CONSTRUCTION.md
@@ -135,10 +135,10 @@ convergence hypothesis.
 ## Why this matters  This is the Reed-Simon construction of the bounded spectral
 integral operator — the bounded Borel calculus minus multiplicativity — the layer of
 charter Layer 1 that `PVMIntegration.integralBounded` was meant to provide; that
-definition binds a refuted sampling-rule axiom, this one binds nothing.
-## Where it breaks   Nothing here is open, but nothing here is yet consumed: the
-bridge `integralBounded = offDiagOp` on continuous symbols, the restatement of the
-downstream API on `offDiagOp`, and multiplicativity `T_{fg} = T_f T_g` are later units.
+definition bound a refuted sampling-rule axiom and was deleted in s906; this one binds nothing.
+## Where it breaks   Nothing here is open. `CalculusIdentification.lean` identifies this
+operator with `pvmBorelOp` and carries its multiplicativity (`offDiagOp_mul`, s906);
+restating the remaining downstream API on `offDiagOp` is a later unit.
 Provenance: s905, road-001 U3a, charter Layer 1 -/
 
 noncomputable section

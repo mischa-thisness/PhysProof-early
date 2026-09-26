@@ -99,8 +99,9 @@ theory" claim is true and remains an asset.
   closure is part of the YM build queue.
 - The bounded Borel functional calculus `f ↦ ∫ f dE` for bounded
   measurable `f`. **Built, axiom-free:** `pvmBorelOp` at the all-sets
-  grade (s902, including multiplicativity) and `offDiagOpB` at `BorelPVM`
-  grade (`BorelGradeCalculus.lean`, s907–s910). *(Correction, s911: until
+  grade (s902) and `offDiagOpB` at `BorelPVM` grade (`BorelGradeCalculus.lean`,
+  s907–s911), each with multiplicativity (`pvmBorelOp_mul` s902,
+  `offDiagOpB_mul` s911) — a unital `*`-homomorphism at both grades. *(Correction, s911: until
   now this bullet named the kernel-refuted axiom
   `weighted_stepFun_L2_convergence` as the thing to build and called its
   proof "short"; `False` is derivable from it (s800), it was deleted in

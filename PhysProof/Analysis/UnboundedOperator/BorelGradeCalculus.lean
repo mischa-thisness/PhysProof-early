@@ -1997,7 +1997,9 @@ example (E : BorelPVM (⊥ : Submodule ℂ ℂ)) (f g : ℝ → ℂ) {Cf Cg Cp :
 
 /-- **The order mutant is NOT a failing mutant.** `T_f ∘ T_g = T_{f·g}` is also true
 (`ℂ` is commutative), so composition order cannot detect a mis-stated law. The
-conjugation and dropped-factor controls above do. -/
+complex-symbol control above can: a law with `conj g · f` fails it (verified s911 by
+planting that mutant). The dropped-factor example only shows the mutant statement is
+false; its proof never uses `offDiagOpB_mul`, so it is not a control on the law. -/
 example (E : BorelPVM H) (f g : ℝ → ℂ) {Cf Cg Cp : ℝ}
     (hmf : Measurable f) (hbf : ∀ t, ‖f t‖ ≤ Cf)
     (hmg : Measurable g) (hbg : ∀ t, ‖g t‖ ≤ Cg)
@@ -2009,8 +2011,10 @@ example (E : BorelPVM H) (f g : ℝ → ℂ) {Cf Cg Cp : ℝ}
   exact offDiagOpB_congr E (funext fun t => mul_comm (g t) (f t)) _ _ _ _
 
 /-- **Non-vacuity of the law's hypotheses** for an arbitrary `BorelPVM`: they
-instantiate at `f = 1`, `g = 1_S`, and the conclusion there is the nondegenerate
-`T_1 ∘ E(S) = E(S)`. -/
+instantiate at `f = 1`, `g = 1_S`. This checks inhabitation only — at these symbols
+the conclusion also follows from `offDiagOpB_one` without the law. (s911 verification
+probed a non-simple instance separately: at a Dirac `BorelPVM` both sides equal
+`(g a * f a) • 1` for arbitrary bounded measurable `f`, `g`.) -/
 example (E : BorelPVM H) {S : Set ℝ} (hS : MeasurableSet S) :
     (offDiagOpB E (fun _ => (1 : ℂ)) measurable_const
         (fun _ => by simp : ∀ _ : ℝ, ‖(1 : ℂ)‖ ≤ 1)).comp
