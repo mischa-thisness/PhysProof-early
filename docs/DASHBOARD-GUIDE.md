@@ -712,6 +712,15 @@ make end
 | `session-vitals.py` | Session metrics: proofs, agents, sorry trajectory, build status, token efficiency | Called by `emit.sh --stats` |
 | `usage-stats.sh` | Claude API usage query (cookie primary, OAuth fallback) | Called by `emit.sh --stats` |
 
+The vitals build status reads the canonical build wrapper's exit sidecar and
+verified full-build stamp. A newer failed attempt reports `broken`; incomplete
+or malformed evidence, missing build inputs, or source/configuration changes
+after verification report `unknown`. A successful targeted build cannot renew
+whole-library verification, and build age remains the full-build stamp's age.
+An old trace file or legacy `.build-status` text cannot certify success.
+This is an mtime-based check: it cannot reconstruct deleted source files or
+discover a failed invocation whose `LAKE_BUILD_LOG` points elsewhere.
+
 ### emit.sh Subcommands
 
 | Subcommand | Replaces | Purpose |
