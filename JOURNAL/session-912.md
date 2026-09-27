@@ -290,14 +290,12 @@ bound whose premise is derived rather than assumed.
 
 ## What should happen next
 
-1. **Land the Borel-grade unbounded calculus, Units 0–3 of `META/s912-unbounded-scope/PLAN.md`.**
-   New leaf `BorelGradeUnbounded.lean`, importing BorelGradeCalculus + SpectralUniqueness.
-   Place it below StonesTheorem, and move the Fatou half of the clamp domain down from
-   StonesTheorem. Units 1–3 go in one commit so `unbOperatorB` is born identified with
-   `pvmUnbOperator` and the clamp calculus. Re-run the probes after a full build first;
-   use `lake build` in a worktree for the two-file change.
-2. **Probe the Borel-grade support lemma** (resolvent point ⇒ E(band) = 0) before claiming
+1. **Probe the Borel-grade support lemma** (resolvent point ⇒ E(band) = 0) before claiming
    that `mathlib_debt_spectralMeasure_vanishes_off_spectrum` can be discharged.
+   The prerequisite calculus and operator identities landed in the September 27 continuation.
+2. **Scope the Borel-grade Stone forward port and group uniqueness proof.**
+   The bounded and unbounded calculi now supply the operators; the exponential group's
+   generator identification and uniqueness remain unproved steps, not retired axioms.
 3. **Revise the objectivity-geometry paper's non-claim 3** (Papers/objectivity-geometry/index.html
    383–388 and its dashboard mirror). It must carry the new witness AND the counter-model:
    confinement alone does not imply hBek (`singleRail_dilute_breaks`).
@@ -382,3 +380,82 @@ this reader has timestamps, not a complete content inventory: it cannot recover
 deleted-file history or discover failure logs redirected away from the
 canonical wrapper path. Telemetry-producing seats receive the repair when they
 update to this source revision; the newer public atlas data is preserved.
+
+
+## Borel calculus landing continuation — 2026-09-27
+
+The approved unbounded-calculus plan's Units 0–3 are now implemented together.
+`integralBoundedB_eq_offDiagOpB` identifies the two bounded constructions on
+their common class. The new `BorelGradeUnbounded.lean` constructs the operator
+on its genuine square-integrability domain, proves full self-adjointness for
+real measurable symbols, and gives the operator-form spectral theorem and
+`spectral_correspondenceB`. Both state arguments in the off-diagonal identity
+retain their domain hypotheses.
+
+The new operator arrives identified with the all-sets truncation construction,
+the clamp construction, and the concrete maximal diagonal operator. The Fatou
+helper moved below Stone without changing its name or statement. Its energy
+step now uses the clamp isometry and scalar-measure identification, avoiding
+an import cycle. The diagonal natural-number symbol is an explicit model
+with proper domain; the Dirac +1/-1 controls distinguish operators whose
+squared norms alone would hide the sign. No axiom was retired, no sorry was
+added or closed, and no published Stone signature was weakened.
+
+**Validation:** the targeted build passed at 2,973 jobs. The full build passed
+at 8,759 jobs with wrapper exit 0. Root linting found zero errors in 12,962
+declarations plus 14,547 generated declarations, with all six linters passing.
+Headline proofs have both leaf and whole-environment purity guards. All four
+original control proofs compiled; all four planted mutants failed for proof
+reasons (swapped polarization slots, two sign flips, and a halved clamp bound).
+The regression test umbrella passed. All 448 source modules have current
+compiler metadata: zero stale or missing ileans. Reproduction instructions and
+the exact control generator are in `META/s912-unbounded-scope/landing-controls/`.
+
+Independent review found no blocking issue. Initial compilation exposed only
+a missing type-variable scope and explicit consumer import; these were fixed
+before the successful builds. The preexisting session-912 upward import from
+RegionCapacity to DirichletBox was recorded as one explained placement debt,
+with the gate unchanged and its positive/negative self-tests passing. The
+resonator module depends only on Mathlib and Util; no physics assumption was
+introduced to satisfy the information-capacity conclusion.
+
+The source refresh retains the honest header cohort: 649 done, 7 live open,
+32 permanent, with the one orphan separately accounted for. Declaration growth
+is not counted as an admission closure. The fresh kernel census and Atlas are
+regenerated before publication; their live hashes and source revision are
+checked by the publication gates.
+
+The telemetry fix from `1f52934cd` was adopted in the Mac checkout in exactly
+two previously clean files; its 13 regression tests pass and the old full-build
+certificate keeps its real age. No stale canonical-checkout vitals were sent.
+The Linux telemetry producer could not be reached: its Tailscale peer was
+offline, last seen 2026-09-23T13:14:06.1Z. Its code adoption remains unverified.
+Local network settings were restored. The verified proof build lives in an
+isolated checkout, preserving the canonical checkout's pending portability
+work; close-out stages only the isolated task's files.
+
+**What remains:** the Borel-grade Stone forward construction and uniqueness
+of a group from its generator, spectral support on resolvent bands, and any
+public-signature simplification remain separate work. The new calculus is
+prerequisite mathematics for those steps, not a proof that they are finished.
+
+In plain language: finite-cutoff filters converge to a filter that can have
+unlimited gain, but only for states whose output still has finite norm. The
+proof identifies the exact same allowable states and outputs across the old
+and new recipes, including the full adjoint domain. Analogy confidence: 96/100;
+the analogy does not represent the measure-theoretic limit arguments.
+
+The replay follow-up found operational defects: the checker used eight workers
+independently of Lean's thread limit, the wrapper returned success on error,
+and GNU-only fingerprint commands omitted evidence on macOS. The isolated
+wrapper now defaults to one worker, fingerprints split artifacts portably,
+and fails full-mode gates for fresh or cached errors. Thirty fake-checker
+regressions cover these paths. The previously failing module passes serial
+replay; the full-library result is recorded in the landing evidence.
+
+**Final verification:** full serial kernel replay passed across all 449 modules
+(exit 0), superseding the timeout and parallel file-loading failure. The final
+fresh census and its self-tests pass: 20,699 scanned, 19,960 pure, 739 with
+non-kernel dependencies; the new module contributes 60 pure and zero impure
+censused declarations. Strict Atlas generation and the full test umbrella pass.
+The replay uses Lean's own kernel; it is not an independent kernel implementation.

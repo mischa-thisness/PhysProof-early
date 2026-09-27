@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-25T18:30:36.138277",
+  "generated": "2026-09-27T12:54:29.365616",
   "stats": {
     "total_findings": 36,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 444,
+    "files_audited": 448,
     "files_with_findings": 13,
-    "files_clean": 431,
+    "files_clean": 435,
     "integrity_avg": 97
   },
   "findings": [
@@ -17,7 +17,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1893,
+      "line": 1894,
       "declaration": "polyFun"
     },
     {
@@ -588,6 +588,14 @@
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
       "id": "borel_grade_calculus",
       "label": "Bounded Borel spectral calculus",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "id": "borel_grade_unbounded",
+      "label": "Unbounded Borel spectral calculus",
       "phase": 1,
       "integrity": 100,
       "findings": 0
@@ -2093,6 +2101,15 @@
       "auditDate": "2026-03-20"
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEnergy.lean",
+      "id": "qd_diagonal_energy",
+      "label": "Diagonal Energy (Expectation of a Real-Diagonal Hamiltonian)",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
       "id": "qd_diagonal_entropy",
       "label": "Diagonal Entropy (Shannon Bridge)",
@@ -2179,6 +2196,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
+      "id": "qd_region_capacity",
+      "label": "Region Capacity (Confinement Premise Derived)",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
@@ -3327,6 +3353,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/DirichletBox.lean",
+      "id": "dirichlet_box",
+      "label": "Dirichlet Box (Frequency Floor from the Eigen-ODE)",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
       "id": "harmonic_osc",
       "label": "Harmonic Oscillator",
@@ -3451,7 +3486,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-09-25"
+      "auditDate": "2026-09-27"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -3564,7 +3599,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-09-25"
+      "auditDate": "2026-09-27"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

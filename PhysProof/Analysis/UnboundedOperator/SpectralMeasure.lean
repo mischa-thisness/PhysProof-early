@@ -3905,9 +3905,10 @@ That last point is the consistency check the construction needed, and it is also
 sharpest statement of what went wrong with `stepApprox`: a hard truncation converges by
 becoming its target, a domain sampling never is its target anywhere.
 
-Still open in `U4`: closedness and self-adjointness of this operator, and the restatement
-of `PVMRepresents` over it (done s902 as `PVMRepresentsBorel`; the original deleted
-s905). Charter Layer 1. -/
+Self-adjointness for real measurable symbols is proved downstream in
+`BorelGradeUnbounded.pvmUnbOperator_isSelfAdjoint` by identifying this operator with
+the Borel-grade calculus. The representation predicate is `PVMRepresentsBorel`
+(s902; its original predecessor was deleted s905). Charter Layer 1. -/
 
 /-- `μ_{x+y} ≤ 2(μ_x + μ_y)` — the parallelogram law with the `μ_{x−y}` term dropped,
 which is legitimate exactly because these are *positive* measures. This is what makes
@@ -4075,8 +4076,9 @@ taking limits of the corresponding bounded statements along the truncations.
 
 A caveat stated rather than glossed: `pvmUnbOp_symmetric` is **symmetry**, not
 self-adjointness in the unbounded sense. The latter additionally requires the adjoint's
-domain to be no larger than the operator's, which is a genuine further theorem and is not
-proved here. Charter Layer 1. -/
+domain to be no larger than the operator's. That further theorem is proved downstream
+as `ProjectionValuedMeasure.pvmUnbOperator_isSelfAdjoint` in `BorelGradeUnbounded`.
+Charter Layer 1. -/
 
 /-- Truncating a real symbol leaves it real. -/
 theorem symTrunc_conj {f : ℝ → ℂ} (hreal : ∀ t, (starRingEnd ℂ) (f t) = f t) (n : ℕ)

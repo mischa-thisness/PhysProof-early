@@ -128,6 +128,7 @@ import PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal
 import PhysProof.Analysis.UnboundedOperator.DiagonalMassGap
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
+import PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import Mathlib.Util.AssertNoSorry
 
@@ -531,3 +532,40 @@ assert_no_sorry UnboundedOperator.tendsto_clampIntegrals_diagOpMax
 assert_no_sorry UnboundedOperator.diagPVM_representsC_diagOpMax
 end PhysProof
 -- ============================================================
+
+namespace PhysProof
+open UnboundedOperator in
+/-- Every maximal diagonal operator supplies a representation witness.
+The natural-number symbol below gives a concrete unbounded instance. -/
+theorem diag_representsBW (lam : ℕ → ℝ) (hsa : (diagOpMax lam).IsSelfAdjoint) :
+    BoundedTransformLift.RepresentsBW (diagOpMax lam) hsa (diagPVM stdHilbertBasis lam).toBorelPVM :=
+  SpectralMeasure.representsBW_toBorelPVM _ hsa (diagOpMaxSpectralMeasure lam hsa)
+end PhysProof
+
+
+namespace PhysProof
+open UnboundedOperator in
+/-- The fourth spelling (the concrete maximal diagonal operator) is the Borel calculus of its
+diagonal PVM -- by restriction + identification, no Nelson, no diagonal-specific analysis. -/
+theorem diagOpMax_eq_unbOperatorB (lam : ℕ → ℝ) :
+    diagOpMax lam = BorelPVM.unbOperatorB (diagPVM stdHilbertBasis lam).toBorelPVM idℂ idℂ_measurable :=
+  BorelPVM.eq_unbOperatorB_of_representsBW _ (diagOpMax_isSelfAdjoint_direct lam) _
+    (diag_representsBW lam (diagOpMax_isSelfAdjoint_direct lam))
+end PhysProof
+
+assert_pure_kernel PhysProof.diag_representsBW
+assert_pure_kernel PhysProof.diagOpMax_eq_unbOperatorB
+
+namespace PhysProof
+open UnboundedOperator
+
+/-- A representation witness with a proper domain: this control is genuinely unbounded. -/
+example : BoundedTransformLift.RepresentsBW
+    (diagOpMax (fun n : ℕ => (n : ℝ)))
+    (diagOpMax_isSelfAdjoint_direct (fun n : ℕ => (n : ℝ)))
+    (diagPVM stdHilbertBasis (fun n : ℕ => (n : ℝ))).toBorelPVM ∧
+    (diagOpMax (fun n : ℕ => (n : ℝ))).domain ≠ ⊤ :=
+  ⟨diag_representsBW _ (diagOpMax_isSelfAdjoint_direct _),
+    diagOpMax_natCast_domain_ne_top⟩
+
+end PhysProof

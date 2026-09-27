@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-25T19:20:45.308117",
+  "generated": "2026-09-27T13:38:41.028932",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -15777,7 +15777,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_self": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1297,
+      "line": 1299,
       "name": "offDiagIntegralB_self",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_self (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x : H) : offDiagIntegralB E f x x = \u222b t, f t \u2202(scalarPVMMeasureB E x)",
@@ -15788,7 +15788,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::inner_offDiagOpB_self": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1317,
+      "line": 1319,
       "name": "inner_offDiagOpB_self",
       "kind": "theorem",
       "signature": "theorem inner_offDiagOpB_self (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hm : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (x : H) : @inner \u2102 H _ x (offDiagOpB E f hm hb x) = \u222b t, f t \u2202(scalarPVMMeasureB E x)",
@@ -15799,7 +15799,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::integral_scalarPVMMeasureB_tendsto_of_dominated": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1328,
+      "line": 1330,
       "name": "integral_scalarPVMMeasureB_tendsto_of_dominated",
       "kind": "theorem",
       "signature": "theorem integral_scalarPVMMeasureB_tendsto_of_dominated (E : BorelPVM H) (v : H) {g : \u2115 \u2192 \u211d \u2192 \u2102} {G : \u211d \u2192 \u2102} {C : \u211d} (hmeas : \u2200 n, Measurable (g n)) (hbdd : \u2200 n t, \u2016g n t\u2016 \u2264 C) (hlim : \u2200 t, Filter.Tendsto (fun n => g n t) Filter.atTop (nhds (G t))) : Filter.Tendsto (fun n => \u222b t, g n t \u2202(scalarPVMMeasureB E v)) Filter.atTop (nhds (\u222b t, G t \u2202(scalarPVMMeasureB E v)))",
@@ -15810,7 +15810,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_tendsto_of_dominated": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1345,
+      "line": 1347,
       "name": "offDiagIntegralB_tendsto_of_dominated",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_tendsto_of_dominated (E : BorelPVM H) {g : \u2115 \u2192 \u211d \u2192 \u2102} {G : \u211d \u2192 \u2102} {C : \u211d} (hmeas : \u2200 n, Measurable (g n)) (hbdd : \u2200 n t, \u2016g n t\u2016 \u2264 C) (hlim : \u2200 t, Filter.Tendsto (fun n => g n t) Filter.atTop (nhds (G t))) (x y : H) : Filter.Tendsto (fun n => offDiagIntegralB E (g n) x y) Filter.atTop (nhds (offDiagIntegralB E G x y))",
@@ -15821,7 +15821,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_tendsto_weak": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1365,
+      "line": 1367,
       "name": "offDiagOpB_tendsto_weak",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_tendsto_weak (E : BorelPVM H) {g : \u2115 \u2192 \u211d \u2192 \u2102} {G : \u211d \u2192 \u2102} {C : \u211d} (hmeas : \u2200 n, Measurable (g n)) (hbdd : \u2200 n t, \u2016g n t\u2016 \u2264 C) (hmG : Measurable G) (hbG : \u2200 t, \u2016G t\u2016 \u2264 C) (hlim : \u2200 t, Filter.Tendsto (fun n => g n t) Filter.atTop (nhds (G t))) (x y : H) : Filter.Tendsto (fun n => @inner \u2102 H _ x ((offDiagOpB E (g n) (hmeas n) (fun t => hbdd n t)) y)) Filter.atTop (nhds (@inner \u2102 H _ x ((offDiagOpB E G hmG hbG) y)))",
@@ -15832,7 +15832,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_congr": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1383,
+      "line": 1385,
       "name": "offDiagOpB_congr",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_congr (E : BorelPVM H) {f\u2081 f\u2082 : \u211d \u2192 \u2102} (h : f\u2081 = f\u2082) {C\u2081 C\u2082 : \u211d} (m\u2081 : Measurable f\u2081) (b\u2081 : \u2200 t, \u2016f\u2081 t\u2016 \u2264 C\u2081) (m\u2082 : Measurable f\u2082) (b\u2082 : \u2200 t, \u2016f\u2082 t\u2016 \u2264 C\u2082) : offDiagOpB E f\u2081 m\u2081 b\u2081 = offDiagOpB E f\u2082 m\u2082 b\u2082",
@@ -15843,7 +15843,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::proj_idemB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1391,
+      "line": 1393,
       "name": "proj_idemB",
       "kind": "theorem",
       "signature": "theorem proj_idemB (E : BorelPVM H) {S : Set \u211d} (hS : MeasurableSet S) (v : H) : (E.proj S hS).toClm ((E.proj S hS).toClm v) = (E.proj S hS).toClm v",
@@ -15854,7 +15854,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::proj_mul_complB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1396,
+      "line": 1398,
       "name": "proj_mul_complB",
       "kind": "theorem",
       "signature": "theorem proj_mul_complB (E : BorelPVM H) {S : Set \u211d} (hS : MeasurableSet S) (v : H) : (E.proj S hS).toClm ((E.proj S\u1d9c hS.compl).toClm v) = 0",
@@ -15865,7 +15865,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::proj_compl_mulB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1406,
+      "line": 1408,
       "name": "proj_compl_mulB",
       "kind": "theorem",
       "signature": "theorem proj_compl_mulB (E : BorelPVM H) {S : Set \u211d} (hS : MeasurableSet S) (v : H) : (E.proj S\u1d9c hS.compl).toClm ((E.proj S hS).toClm v) = 0",
@@ -15876,7 +15876,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_proj_sandwich": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1424,
+      "line": 1426,
       "name": "offDiagOpB_proj_sandwich",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_proj_sandwich (E : BorelPVM H) (g : \u211d \u2192 \u2102) {C : \u211d} (hm : Measurable g) (hb : \u2200 t, \u2016g t\u2016 \u2264 C) {S : Set \u211d} (hS : MeasurableSet S) (hms : Measurable (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t)) (hbs : \u2200 t, \u2016S.indicator (fun _ => (1 : \u2102)) t * g t\u2016 \u2264 C) : ((E.proj S hS).toClm).comp ((offDiagOpB E g hm hb).comp ((E.proj S hS).toClm)) = offDiagOpB E (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t) hms hbs",
@@ -15887,7 +15887,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::indicator_mul_boundB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1459,
+      "line": 1461,
       "name": "indicator_mul_boundB",
       "kind": "theorem",
       "signature": "private theorem indicator_mul_boundB {S : Set \u211d} {g : \u211d \u2192 \u2102} {C : \u211d} (hC : 0 \u2264 C) (hb : \u2200 t, \u2016g t\u2016 \u2264 C) (t : \u211d) : \u2016S.indicator (fun _ => (1 : \u2102)) t * g t\u2016 \u2264 C",
@@ -15898,7 +15898,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::indicator_mul_measB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1467,
+      "line": 1469,
       "name": "indicator_mul_measB",
       "kind": "theorem",
       "signature": "private theorem indicator_mul_measB {S : Set \u211d} (hS : MeasurableSet S) {g : \u211d \u2192 \u2102} (hm : Measurable g) : Measurable (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t)",
@@ -15909,7 +15909,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::indicator_splitB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1473,
+      "line": 1475,
       "name": "indicator_splitB",
       "kind": "theorem",
       "signature": "private theorem indicator_splitB (S : Set \u211d) (g : \u211d \u2192 \u2102) : (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t + S\u1d9c.indicator (fun _ => (1 : \u2102)) t * g t) = g",
@@ -15920,7 +15920,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_proj_right_of": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1487,
+      "line": 1489,
       "name": "offDiagOpB_proj_right_of",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_proj_right_of (E : BorelPVM H) (g : \u211d \u2192 \u2102) {C : \u211d} (hm : Measurable g) (hb : \u2200 t, \u2016g t\u2016 \u2264 C) {S : Set \u211d} (hS : MeasurableSet S) (hms : Measurable (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t)) (hbs : \u2200 t, \u2016S.indicator (fun _ => (1 : \u2102)) t * g t\u2016 \u2264 C) : (offDiagOpB E g hm hb).comp ((E.proj S hS).toClm) = offDiagOpB E (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t) hms hbs",
@@ -15931,7 +15931,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_proj_left_of": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1541,
+      "line": 1543,
       "name": "offDiagOpB_proj_left_of",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_proj_left_of (E : BorelPVM H) (g : \u211d \u2192 \u2102) {C : \u211d} (hm : Measurable g) (hb : \u2200 t, \u2016g t\u2016 \u2264 C) {S : Set \u211d} (hS : MeasurableSet S) (hms : Measurable (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t)) (hbs : \u2200 t, \u2016S.indicator (fun _ => (1 : \u2102)) t * g t\u2016 \u2264 C) : ((E.proj S hS).toClm).comp (offDiagOpB E g hm hb) = offDiagOpB E (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t) hms hbs",
@@ -15942,7 +15942,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_commutes_proj": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1591,
+      "line": 1593,
       "name": "offDiagOpB_commutes_proj",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_commutes_proj (E : BorelPVM H) (g : \u211d \u2192 \u2102) {C : \u211d} (hm : Measurable g) (hb : \u2200 t, \u2016g t\u2016 \u2264 C) {S : Set \u211d} (hS : MeasurableSet S) : ((E.proj S hS).toClm).comp (offDiagOpB E g hm hb) = (offDiagOpB E g hm hb).comp ((E.proj S hS).toClm)",
@@ -15953,7 +15953,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::indicator_const_eq_smulB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1604,
+      "line": 1606,
       "name": "indicator_const_eq_smulB",
       "kind": "theorem",
       "signature": "private theorem indicator_const_eq_smulB (S : Set \u211d) (c : \u2102) : (fun t => S.indicator (fun _ => c) t) = fun t => c \u2022 (S.indicator (fun _ => (1 : \u2102)) t)",
@@ -15964,7 +15964,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::simpleFunc_boundedB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1612,
+      "line": 1614,
       "name": "simpleFunc_boundedB",
       "kind": "theorem",
       "signature": "private theorem simpleFunc_boundedB (s : SimpleFunc \u211d \u2102) : \u2203 C : \u211d, \u2200 t : \u211d, \u2016s t\u2016 \u2264 C",
@@ -15975,7 +15975,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::mul_boundB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1618,
+      "line": 1620,
       "name": "mul_boundB",
       "kind": "theorem",
       "signature": "private theorem mul_boundB {a b : \u211d \u2192 \u2102} {Ca Cb : \u211d} (hCa : 0 \u2264 Ca) (ha : \u2200 t, \u2016a t\u2016 \u2264 Ca) (hb : \u2200 t, \u2016b t\u2016 \u2264 Cb) (t : \u211d) : \u2016a t * b t\u2016 \u2264 Ca * Cb",
@@ -15986,7 +15986,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_mul_const_indicator": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1628,
+      "line": 1630,
       "name": "offDiagOpB_mul_const_indicator",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_mul_const_indicator (E : BorelPVM H) (f : \u211d \u2192 \u2102) (c : \u2102) {S : Set \u211d} (hS : MeasurableSet S) {Cf Cg Cp : \u211d} (hmf : Measurable f) (hbf : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hmg : Measurable (fun t => S.indicator (fun _ => c) t)) (hbg : \u2200 t, \u2016S.indicator (fun _ => c) t\u2016 \u2264 Cg) (hmp : Measurable (fun t => S.indicator (fun _ => c) t * f t)) (hbp : \u2200 t, \u2016S.indicator (fun _ => c) t * f t\u2016 \u2264 Cp) : (offDiagOpB E f hmf hbf).comp (offDiagOpB E (fun t => S.indicator (fun _ => c) t) hmg hbg) = offDiagOpB E (",
@@ -15997,7 +15997,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::MulThroughB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1666,
+      "line": 1668,
       "name": "MulThroughB",
       "kind": "def",
       "signature": "def MulThroughB (E : BorelPVM H) (s : SimpleFunc \u211d \u2102) : Prop",
@@ -16008,7 +16008,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::mulThroughB_all": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1681,
+      "line": 1683,
       "name": "mulThroughB_all",
       "kind": "theorem",
       "signature": "theorem mulThroughB_all (E : BorelPVM H) (s : SimpleFunc \u211d \u2102) : MulThroughB E s",
@@ -16019,7 +16019,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_mul": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1754,
+      "line": 1756,
       "name": "offDiagOpB_mul",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_mul (E : BorelPVM H) (f g : \u211d \u2192 \u2102) {Cf Cg Cp : \u211d} (hmf : Measurable f) (hbf : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hmg : Measurable g) (hbg : \u2200 t, \u2016g t\u2016 \u2264 Cg) (hmp : Measurable (fun t => g t * f t)) (hbp : \u2200 t, \u2016g t * f t\u2016 \u2264 Cp) : (offDiagOpB E f hmf hbf).comp (offDiagOpB E g hmg hbg) = offDiagOpB E (fun t => g t * f t) hmp hbp",
@@ -16030,7 +16030,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_comm": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1807,
+      "line": 1809,
       "name": "offDiagOpB_comm",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_comm (E : BorelPVM H) (f g : \u211d \u2192 \u2102) {Cf Cg : \u211d} (hmf : Measurable f) (hbf : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hmg : Measurable g) (hbg : \u2200 t, \u2016g t\u2016 \u2264 Cg) : (offDiagOpB E f hmf hbf).comp (offDiagOpB E g hmg hbg) = (offDiagOpB E g hmg hbg).comp (offDiagOpB E f hmf hbf)",
@@ -16041,7 +16041,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_const": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1820,
+      "line": 1822,
       "name": "offDiagOpB_const",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_const (E : BorelPVM H) (c : \u2102) {C : \u211d} (hm : Measurable fun _ : \u211d => c) (hb : \u2200 _t : \u211d, \u2016c\u2016 \u2264 C) : offDiagOpB E (fun _ : \u211d => c) hm hb = c \u2022 (1 : H \u2192L[\u2102] H)",
@@ -16052,7 +16052,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_adjoint_comp_self": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1831,
+      "line": 1833,
       "name": "offDiagOpB_adjoint_comp_self",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_adjoint_comp_self (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C Cp : \u211d} (hm : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (hmp : Measurable fun t => (((\u2016f t\u2016 ^ 2 : \u211d)) : \u2102)) (hbp : \u2200 t, \u2016(((\u2016f t\u2016 ^ 2 : \u211d)) : \u2102)\u2016 \u2264 Cp) : (ContinuousLinearMap.adjoint (offDiagOpB E f hm hb)).comp (offDiagOpB E f hm hb) = offDiagOpB E (fun t => (((\u2016f t\u2016 ^ 2 : \u211d)) : \u2102)) hmp hbp",
@@ -16063,7 +16063,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagOpB_apply_sq": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1848,
+      "line": 1850,
       "name": "norm_offDiagOpB_apply_sq",
       "kind": "theorem",
       "signature": "theorem norm_offDiagOpB_apply_sq (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hm : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (x : H) : \u2016offDiagOpB E f hm hb x\u2016 ^ 2 = \u222b t, \u2016f t\u2016 ^ 2 \u2202(scalarPVMMeasureB E x)",
@@ -16074,12 +16074,650 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_indicator_mul": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1887,
+      "line": 1889,
       "name": "offDiagOpB_indicator_mul",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_indicator_mul (E : BorelPVM H) {S T : Set \u211d} (hS : MeasurableSet S) (hT : MeasurableSet T) : (offDiagOpB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) (indicatorB_one_measurable hS) (indicatorB_one_bdd S)).comp (offDiagOpB E (fun t => T.indicator (fun _ => (1 : \u2102)) t) (indicatorB_one_measurable hT) (indicatorB_one_bdd T)) = (E.proj (S \u2229 T) (hS.inter hT)).toClm",
       "hash": "f5b33d63d652edc7",
       "length": 381,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::inner_eq_offDiagIntegralB_of_diag": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 2120,
+      "name": "inner_eq_offDiagIntegralB_of_diag",
+      "kind": "theorem",
+      "signature": "theorem inner_eq_offDiagIntegralB_of_diag (E : BorelPVM H) (f : \u211d \u2192 \u2102) (A : H \u2192L[\u2102] H) (hdiag : \u2200 v, @inner \u2102 H _ v (A v) = \u222b t, f t \u2202(scalarPVMMeasureB E v)) (x y : H) : @inner \u2102 H _ x (A y) = offDiagIntegralB E f x y",
+      "hash": "d1d2b518fcbde369",
+      "length": 218,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::inner_integralBoundedB_self": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 2131,
+      "name": "inner_integralBoundedB_self",
+      "kind": "theorem",
+      "signature": "theorem inner_integralBoundedB_self (E : BorelPVM H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (huc : UniformContinuous f) (x : H) : @inner \u2102 H _ x (integralBoundedB E f C hC hf huc x) = \u222b t, f t \u2202(scalarPVMMeasureB E x)",
+      "hash": "e168507be66538f6",
+      "length": 233,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::integralBoundedB_eq_offDiagOpB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 2139,
+      "name": "integralBoundedB_eq_offDiagOpB",
+      "kind": "theorem",
+      "signature": "theorem integralBoundedB_eq_offDiagOpB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (huc : UniformContinuous f) : integralBoundedB E f C hC hf huc = offDiagOpB E f huc.continuous.measurable hf",
+      "hash": "53852746cf909050",
+      "length": 219,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::scalarPVMMeasureB_add_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 30,
+      "name": "scalarPVMMeasureB_add_le",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_add_le (E : BorelPVM H) (x y : H) : scalarPVMMeasureB E (x + y) \u2264 (2 : ENNReal) \u2022 (scalarPVMMeasureB E x + scalarPVMMeasureB E y)",
+      "hash": "96c0b18a346501a6",
+      "length": 155,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::scalarPVMMeasureB_zero_state": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 36,
+      "name": "scalarPVMMeasureB_zero_state",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasureB_zero_state (E : BorelPVM H) : scalarPVMMeasureB E (0 : H) = 0",
+      "hash": "c811e967d2f1c230",
+      "length": 87,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbDomainB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 41,
+      "name": "unbDomainB",
+      "kind": "def",
+      "signature": "noncomputable def unbDomainB (E : BorelPVM H) (f : \u211d \u2192 \u2102) : Submodule \u2102 H",
+      "hash": "930a360f2a426786",
+      "length": 73,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::mem_unbDomainB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 58,
+      "name": "mem_unbDomainB",
+      "kind": "theorem",
+      "signature": "theorem mem_unbDomainB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x : H) : x \u2208 unbDomainB E f \u2194 Integrable (fun t => \u2016f t\u2016 ^ 2) (scalarPVMMeasureB E x)",
+      "hash": "9e80169bc082ed64",
+      "length": 138,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::tendsto_tail_integral_measure": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 65,
+      "name": "tendsto_tail_integral_measure",
+      "kind": "theorem",
+      "signature": "theorem tendsto_tail_integral_measure (\u03bc : Measure \u211d) (f : \u211d \u2192 \u2102) (hf : Measurable f) (hint : Integrable (fun t => \u2016f t\u2016 ^ 2) \u03bc) : Tendsto (fun N : \u2115 => \u222b t, ({s : \u211d | (N : \u211d) < \u2016f s\u2016}.indicator (fun s => \u2016f s\u2016 ^ 2)) t \u2202\u03bc) atTop (nhds 0)",
+      "hash": "50fff17c78a896ef",
+      "length": 237,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::cauchySeq_offDiagOpB_symTrunc": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 99,
+      "name": "cauchySeq_offDiagOpB_symTrunc",
+      "kind": "theorem",
+      "signature": "theorem cauchySeq_offDiagOpB_symTrunc (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (x : H) (hint : Integrable (fun t => \u2016f t\u2016 ^ 2) (scalarPVMMeasureB E x)) : CauchySeq (fun n : \u2115 => (offDiagOpB E (symTrunc f n) (symTrunc_measurable hf n) (symTrunc_norm_le f n)) x)",
+      "hash": "7acf451916d6adf4",
+      "length": 268,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbOpB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 164,
+      "name": "unbOpB",
+      "kind": "def",
+      "signature": "noncomputable def unbOpB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (x : H) : H",
+      "hash": "2978cd23ad60d5bb",
+      "length": 85,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::tendsto_unbOpB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 168,
+      "name": "tendsto_unbOpB",
+      "kind": "theorem",
+      "signature": "theorem tendsto_unbOpB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {x : H} (hx : x \u2208 unbDomainB E f) : Tendsto (fun n : \u2115 => (offDiagOpB E (symTrunc f n) (symTrunc_measurable hf n) (symTrunc_norm_le f n)) x) atTop (nhds (unbOpB E f hf x))",
+      "hash": "c0ae5454df416028",
+      "length": 243,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbOpB_add": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 177,
+      "name": "unbOpB_add",
+      "kind": "theorem",
+      "signature": "theorem unbOpB_add (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {x y : H} (hx : x \u2208 unbDomainB E f) (hy : y \u2208 unbDomainB E f) : unbOpB E f hf (x + y) = unbOpB E f hf x + unbOpB E f hf y",
+      "hash": "7637cff38735e112",
+      "length": 189,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbOpB_smul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 185,
+      "name": "unbOpB_smul",
+      "kind": "theorem",
+      "signature": "theorem unbOpB_smul (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (c : \u2102) {x : H} (hx : x \u2208 unbDomainB E f) : unbOpB E f hf (c \u2022 x) = c \u2022 unbOpB E f hf x",
+      "hash": "10fc5d9b84f7a780",
+      "length": 156,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::mem_unbDomainB_of_bounded": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 193,
+      "name": "mem_unbDomainB_of_bounded",
+      "kind": "theorem",
+      "signature": "theorem mem_unbDomainB_of_bounded (E : BorelPVM H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (x : H) : x \u2208 unbDomainB E f",
+      "hash": "49fb96cd55789ae1",
+      "length": 141,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbOpB_eq_offDiagOpB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 202,
+      "name": "unbOpB_eq_offDiagOpB",
+      "kind": "theorem",
+      "signature": "theorem unbOpB_eq_offDiagOpB (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (x : H) : unbOpB E f hf x = (offDiagOpB E f hf hb) x",
+      "hash": "55d756e8f1d68963",
+      "length": 160,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::integrable_of_mem_unbDomainB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 216,
+      "name": "integrable_of_mem_unbDomainB",
+      "kind": "theorem",
+      "signature": "theorem integrable_of_mem_unbDomainB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {x : H} (hx : x \u2208 unbDomainB E f) : Integrable f (scalarPVMMeasureB E x)",
+      "hash": "8ef192a06fba20f0",
+      "length": 158,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::tendsto_integral_symTruncB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 230,
+      "name": "tendsto_integral_symTruncB",
+      "kind": "theorem",
+      "signature": "theorem tendsto_integral_symTruncB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {v : H} (hv : v \u2208 unbDomainB E f) : Tendsto (fun n : \u2115 => \u222b t, symTrunc f n t \u2202(scalarPVMMeasureB E v)) atTop (nhds (\u222b t, f t \u2202(scalarPVMMeasureB E v)))",
+      "hash": "5427101d8ef969fc",
+      "length": 236,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::tendsto_offDiagIntegralB_symTrunc": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 242,
+      "name": "tendsto_offDiagIntegralB_symTrunc",
+      "kind": "theorem",
+      "signature": "theorem tendsto_offDiagIntegralB_symTrunc (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {x y : H} (hx : x \u2208 unbDomainB E f) (hy : y \u2208 unbDomainB E f) : Tendsto (fun n : \u2115 => offDiagIntegralB E (symTrunc f n) y x) atTop (nhds (offDiagIntegralB E f y x))",
+      "hash": "74e750f437f09156",
+      "length": 255,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::inner_unbOpB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 256,
+      "name": "inner_unbOpB",
+      "kind": "theorem",
+      "signature": "theorem inner_unbOpB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {x y : H} (hx : x \u2208 unbDomainB E f) (hy : y \u2208 unbDomainB E f) : @inner \u2102 H _ y (unbOpB E f hf x) = offDiagIntegralB E f y x",
+      "hash": "19109e0a6813ba0a",
+      "length": 193,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::inner_unbOpB_self": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 268,
+      "name": "inner_unbOpB_self",
+      "kind": "theorem",
+      "signature": "theorem inner_unbOpB_self (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {x : H} (hx : x \u2208 unbDomainB E f) : @inner \u2102 H _ x (unbOpB E f hf x) = \u222b t, f t \u2202(scalarPVMMeasureB E x)",
+      "hash": "e7726c48ca7b5b0b",
+      "length": 179,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbOpB_symmetric": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 274,
+      "name": "unbOpB_symmetric",
+      "kind": "theorem",
+      "signature": "theorem unbOpB_symmetric (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (hreal : \u2200 t, (starRingEnd \u2102) (f t) = f t) {x y : H} (hx : x \u2208 unbDomainB E f) (hy : y \u2208 unbDomainB E f) : @inner \u2102 H _ (unbOpB E f hf x) y = @inner \u2102 H _ x (unbOpB E f hf y)",
+      "hash": "70db407e356d36ef",
+      "length": 248,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::proj_mem_unbDomainB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 306,
+      "name": "proj_mem_unbDomainB",
+      "kind": "theorem",
+      "signature": "theorem proj_mem_unbDomainB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (n : \u2115) (x : H) : (E.proj (symBddSet f n) (symBddSet_measurable hf n)).toClm x \u2208 unbDomainB E f",
+      "hash": "feecd81d2f4b6a5a",
+      "length": 172,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::tendsto_proj_of_monotone_univB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 320,
+      "name": "tendsto_proj_of_monotone_univB",
+      "kind": "theorem",
+      "signature": "theorem tendsto_proj_of_monotone_univB (E : BorelPVM H) {A : \u2115 \u2192 Set \u211d} (hA : \u2200 n, MeasurableSet (A n)) (hmono : Monotone A) (hU : (\u22c3 n, A n) = Set.univ) (x : H) : Tendsto (fun n => (E.proj (A n) (hA n)).toClm x) atTop (nhds x)",
+      "hash": "6e5ce3261f094e6b",
+      "length": 227,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbDomainB_dense": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 342,
+      "name": "unbDomainB_dense",
+      "kind": "theorem",
+      "signature": "theorem unbDomainB_dense (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) : Dense ((unbDomainB E f : Submodule \u2102 H) : Set H)",
+      "hash": "1a45e6e9bbf3d8d5",
+      "length": 124,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbOperatorB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 350,
+      "name": "unbOperatorB",
+      "kind": "def",
+      "signature": "noncomputable def unbOperatorB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) : UnboundedOperator H",
+      "hash": "539d2cecc032d956",
+      "length": 101,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::norm_id\u2102_sq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 361,
+      "name": "norm_id\u2102_sq",
+      "kind": "theorem",
+      "signature": "theorem norm_id\u2102_sq (t : \u211d) : \u2016id\u2102 t\u2016 ^ 2 = t ^ 2",
+      "hash": "bc984b3eb600e139",
+      "length": 49,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::id\u2102_real": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 364,
+      "name": "id\u2102_real",
+      "kind": "theorem",
+      "signature": "theorem id\u2102_real (t : \u211d) : (starRingEnd \u2102) (id\u2102 t) = id\u2102 t",
+      "hash": "07dc65727393dc3e",
+      "length": 58,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::eq_unbOperatorB_of_representsBW": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 367,
+      "name": "eq_unbOperatorB_of_representsBW",
+      "kind": "theorem",
+      "signature": "theorem eq_unbOperatorB_of_representsBW (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : BorelPVM H) (hE : BoundedTransformLift.RepresentsBW T hsa E) : T = unbOperatorB E id\u2102 id\u2102_measurable",
+      "hash": "feab34ea016b8357",
+      "length": 195,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::spectral_theoremB_operator": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 401,
+      "name": "spectral_theoremB_operator",
+      "kind": "theorem",
+      "signature": "theorem spectral_theoremB_operator (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] : \u2203! E : BorelPVM H, BoundedTransformLift.RepresentsBW T hsa E \u2227 T = unbOperatorB E id\u2102 id\u2102_measurable",
+      "hash": "8d5ef7792a3cc7cb",
+      "length": 202,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::idOp_eq_unbOperatorB_dirac_one": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 414,
+      "name": "idOp_eq_unbOperatorB_dirac_one",
+      "kind": "theorem",
+      "signature": "theorem idOp_eq_unbOperatorB_dirac_one : UnboundedOperator.idOp (H := H) = unbOperatorB (dirac 1) id\u2102 id\u2102_measurable",
+      "hash": "b124ec8d0a502716",
+      "length": 116,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::idOp_ne_unbOperatorB_dirac_neg": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 421,
+      "name": "idOp_ne_unbOperatorB_dirac_neg",
+      "kind": "theorem",
+      "signature": "theorem idOp_ne_unbOperatorB_dirac_neg [Nontrivial H] : UnboundedOperator.idOp (H := H) \u2260 unbOperatorB (dirac (-1)) id\u2102 id\u2102_measurable",
+      "hash": "5b12249111ecaffe",
+      "length": 134,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbOpB_proj_symBddSet": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 455,
+      "name": "unbOpB_proj_symBddSet",
+      "kind": "theorem",
+      "signature": "theorem unbOpB_proj_symBddSet (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (n : \u2115) (w : H) : unbOpB E f hf ((E.proj (symBddSet f n) (symBddSet_measurable hf n)).toClm w) = offDiagOpB E (symTrunc f n) (symTrunc_measurable hf n) (symTrunc_norm_le f n) w",
+      "hash": "cd534cb8b6d5b5ca",
+      "length": 255,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::mem_unbDomainB_of_adjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 489,
+      "name": "mem_unbDomainB_of_adjoint",
+      "kind": "theorem",
+      "signature": "theorem mem_unbDomainB_of_adjoint (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (hreal : \u2200 t, (starRingEnd \u2102) (f t) = f t) {y z : H} (hz : \u2200 x : H, x \u2208 unbDomainB E f \u2192 @inner \u2102 H _ y (unbOpB E f hf x) = @inner \u2102 H _ z x) : y \u2208 unbDomainB E f",
+      "hash": "d597de01848c7864",
+      "length": 245,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbOperatorB_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 540,
+      "name": "unbOperatorB_isSelfAdjoint",
+      "kind": "theorem",
+      "signature": "theorem unbOperatorB_isSelfAdjoint (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (hreal : \u2200 t, (starRingEnd \u2102) (f t) = f t) : (unbOperatorB E f hf).IsSelfAdjoint",
+      "hash": "5400f4c8947fcb24",
+      "length": 164,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::norm_unbOpB_sq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 564,
+      "name": "norm_unbOpB_sq",
+      "kind": "theorem",
+      "signature": "theorem norm_unbOpB_sq (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {x : H} (hx : x \u2208 unbDomainB E f) : \u2016unbOpB E f hf x\u2016 ^ 2 = \u222b t, \u2016f t\u2016 ^ 2 \u2202(scalarPVMMeasureB E x)",
+      "hash": "2cbf84b49875833e",
+      "length": 171,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::representsBW_unbOperatorB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 581,
+      "name": "representsBW_unbOperatorB",
+      "kind": "theorem",
+      "signature": "theorem representsBW_unbOperatorB (E : BorelPVM H) : BoundedTransformLift.RepresentsBW (unbOperatorB E id\u2102 id\u2102_measurable) (unbOperatorB_isSelfAdjoint E id\u2102 id\u2102_measurable id\u2102_real) E",
+      "hash": "22f3b1b550d858ac",
+      "length": 183,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::representsBW_of_eq_unbOperatorB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 596,
+      "name": "representsBW_of_eq_unbOperatorB",
+      "kind": "theorem",
+      "signature": "theorem representsBW_of_eq_unbOperatorB (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : BorelPVM H) (h : T = unbOperatorB E id\u2102 id\u2102_measurable) : BoundedTransformLift.RepresentsBW T hsa E",
+      "hash": "f9b1b4c3fcce63f6",
+      "length": 194,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::spectral_correspondenceB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 604,
+      "name": "spectral_correspondenceB",
+      "kind": "theorem",
+      "signature": "theorem spectral_correspondenceB [Nontrivial H] : Function.Bijective (fun E : BorelPVM H => (\u27e8unbOperatorB E id\u2102 id\u2102_measurable, unbOperatorB_isSelfAdjoint E id\u2102 id\u2102_measurable id\u2102_real\u27e9 : {T : UnboundedOperator H // T.IsSelfAdjoint}))",
+      "hash": "6ee0ebbd746f9235",
+      "length": 235,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::scalarPVMMeasure_eq_toBorelPVM": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 625,
+      "name": "scalarPVMMeasure_eq_toBorelPVM",
+      "kind": "theorem",
+      "signature": "theorem scalarPVMMeasure_eq_toBorelPVM (E : ProjectionValuedMeasure H) (x : H) : scalarPVMMeasure E x = BorelPVM.scalarPVMMeasureB E.toBorelPVM x",
+      "hash": "adca6e4531aab265",
+      "length": 145,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::offDiagIntegral_eq_toBorelPVM": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 631,
+      "name": "offDiagIntegral_eq_toBorelPVM",
+      "kind": "theorem",
+      "signature": "theorem offDiagIntegral_eq_toBorelPVM (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegral E f x y = BorelPVM.offDiagIntegralB E.toBorelPVM f x y",
+      "hash": "75016aae6d7076a5",
+      "length": 164,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::pvmBorelOp_eq_offDiagOpB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 635,
+      "name": "pvmBorelOp_eq_offDiagOpB",
+      "kind": "theorem",
+      "signature": "theorem pvmBorelOp_eq_offDiagOpB (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) {C : \u211d} (hm : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) : pvmBorelOp E f hm hb = BorelPVM.offDiagOpB E.toBorelPVM f hm hb",
+      "hash": "6226efc91df762aa",
+      "length": 192,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::pvmUnbDomain_eq_unbDomainB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 641,
+      "name": "pvmUnbDomain_eq_unbDomainB",
+      "kind": "theorem",
+      "signature": "theorem pvmUnbDomain_eq_unbDomainB (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) : pvmUnbDomain E f = BorelPVM.unbDomainB E.toBorelPVM f",
+      "hash": "77054d616d480e5d",
+      "length": 134,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::pvmUnbOp_eq_unbOpB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 647,
+      "name": "pvmUnbOp_eq_unbOpB",
+      "kind": "theorem",
+      "signature": "theorem pvmUnbOp_eq_unbOpB (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (x : H) : pvmUnbOp E f hf x = BorelPVM.unbOpB E.toBorelPVM f hf x",
+      "hash": "6808b7f5acd10a40",
+      "length": 156,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::pvmUnbOperator_eq_unbOperatorB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 654,
+      "name": "pvmUnbOperator_eq_unbOperatorB",
+      "kind": "theorem",
+      "signature": "theorem pvmUnbOperator_eq_unbOperatorB (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) : pvmUnbOperator E f hf = BorelPVM.unbOperatorB E.toBorelPVM f hf",
+      "hash": "9fe27d7dd2b4b41c",
+      "length": 168,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::pvmUnbOperator_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 677,
+      "name": "pvmUnbOperator_isSelfAdjoint",
+      "kind": "theorem",
+      "signature": "theorem pvmUnbOperator_isSelfAdjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (hreal : \u2200 t, (starRingEnd \u2102) (f t) = f t) : (pvmUnbOperator E f hf).IsSelfAdjoint",
+      "hash": "cdeb47c7f94ecd30",
+      "length": 183,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::clampIntegral_eq_pvmBorelOp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 699,
+      "name": "clampIntegral_eq_pvmBorelOp",
+      "kind": "theorem",
+      "signature": "theorem clampIntegral_eq_pvmBorelOp (E : ProjectionValuedMeasure H) (N : \u2115) : clampIntegral E N = pvmBorelOp E (clampId N) (clampId_continuous N).measurable (norm_clampId_le N)",
+      "hash": "d3b988f29f68f668",
+      "length": 176,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::norm_clampIntegral_apply_sq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 705,
+      "name": "norm_clampIntegral_apply_sq",
+      "kind": "theorem",
+      "signature": "theorem norm_clampIntegral_apply_sq (E : ProjectionValuedMeasure H) (N : \u2115) (x : H) : \u2016clampIntegral E N x\u2016 ^ 2 = \u222b t, \u2016clampId N t\u2016 ^ 2 \u2202(scalarPVMMeasure E x)",
+      "hash": "be60c86c6789ff5d",
+      "length": 160,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::integrable_sq_of_bddAbove_clampIntegrals": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 722,
+      "name": "integrable_sq_of_bddAbove_clampIntegrals",
+      "kind": "theorem",
+      "signature": "theorem integrable_sq_of_bddAbove_clampIntegrals (E : ProjectionValuedMeasure H) (x : H) (hx : BddAbove (Set.range (fun N : \u2115 => \u2016clampIntegral E N x\u2016))) : Integrable (fun s : \u211d => s ^ 2) (BorelPVM.scalarPVMMeasureB E.toBorelPVM x)",
+      "hash": "96dff339d791674f",
+      "length": 231,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::mem_clampDomain_iff_integrable": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 806,
+      "name": "mem_clampDomain_iff_integrable",
+      "kind": "theorem",
+      "signature": "theorem mem_clampDomain_iff_integrable (E : ProjectionValuedMeasure H) (x : H) : x \u2208 clampDomain E \u2194 Integrable (fun t : \u211d => t ^ 2) (scalarPVMMeasure E x)",
+      "hash": "9a470684a174f001",
+      "length": 155,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::norm_clampId_sub_symTrunc_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 829,
+      "name": "norm_clampId_sub_symTrunc_le",
+      "kind": "theorem",
+      "signature": "theorem norm_clampId_sub_symTrunc_le (N : \u2115) (t : \u211d) : \u2016clampId N t - symTrunc id\u2102 N t\u2016 \u2264 \u2016id\u2102 t\u2016",
+      "hash": "de202c636816d350",
+      "length": 97,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::tendsto_clampIntegral_pvmUnbOp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 841,
+      "name": "tendsto_clampIntegral_pvmUnbOp",
+      "kind": "theorem",
+      "signature": "theorem tendsto_clampIntegral_pvmUnbOp (E : ProjectionValuedMeasure H) {x : H} (hx : x \u2208 pvmUnbDomain E id\u2102) : Tendsto (fun N : \u2115 => clampIntegral E N x) atTop (nhds (pvmUnbOp E id\u2102 id\u2102_measurable x))",
+      "hash": "293211f1562fdccc",
+      "length": 200,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::clampedIntegralUnbounded_eq_pvmUnbOperator": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 891,
+      "name": "clampedIntegralUnbounded_eq_pvmUnbOperator",
+      "kind": "theorem",
+      "signature": "theorem clampedIntegralUnbounded_eq_pvmUnbOperator (E : ProjectionValuedMeasure H) : clampedIntegralUnbounded E = pvmUnbOperator E id\u2102 id\u2102_measurable",
+      "hash": "98010c505832c921",
+      "length": 149,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::pvmRepresentsC_iff_pvmRepresentsBorel": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 918,
+      "name": "pvmRepresentsC_iff_pvmRepresentsBorel",
+      "kind": "theorem",
+      "signature": "theorem pvmRepresentsC_iff_pvmRepresentsBorel (T : UnboundedOperator H) (pvm : ProjectionValuedMeasure H) : PVMRepresentsC T pvm \u2194 PVMRepresentsBorel T pvm",
+      "hash": "3216c836f3241ca7",
+      "length": 155,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::eq_of_pvmRepresentsBorel": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 925,
+      "name": "eq_of_pvmRepresentsBorel",
+      "kind": "theorem",
+      "signature": "theorem eq_of_pvmRepresentsBorel (T : UnboundedOperator H) (pvm : ProjectionValuedMeasure H) (h : PVMRepresentsBorel T pvm) : T = pvm.pvmUnbOperator id\u2102 id\u2102_measurable",
+      "hash": "4fbcf329ae1146e1",
+      "length": 167,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::SpectralMeasure.representsBW_toBorelPVM": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 943,
+      "name": "SpectralMeasure.representsBW_toBorelPVM",
+      "kind": "theorem",
+      "signature": "theorem SpectralMeasure.representsBW_toBorelPVM (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) : BoundedTransformLift.RepresentsBW T hsa E.pvm.toBorelPVM",
+      "hash": "a2b1576dc04fcf52",
+      "length": 184,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::SpectralMeasure.toBorelPVM_eq_lift": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 953,
+      "name": "SpectralMeasure.toBorelPVM_eq_lift",
+      "kind": "theorem",
+      "signature": "theorem SpectralMeasure.toBorelPVM_eq_lift (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H] (E : SpectralMeasure T hsa) : E.pvm.toBorelPVM = BoundedTransformLift.spectralBorelPVMUnbounded T hsa",
+      "hash": "f9ba060ecf6415d7",
+      "length": 209,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::SpectralMeasure.ofBorelCalculus": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 967,
+      "name": "SpectralMeasure.ofBorelCalculus",
+      "kind": "def",
+      "signature": "noncomputable def SpectralMeasure.ofBorelCalculus (E : ProjectionValuedMeasure H) : SpectralMeasure (E.pvmUnbOperator id\u2102 id\u2102_measurable) (ProjectionValuedMeasure.pvmUnbOperator_isSelfAdjoint E id\u2102 id\u2102_measurable BorelPVM.id\u2102_real)",
+      "hash": "9ec2d95b2a11a810",
+      "length": 231,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::SpectralMeasure.representsBorel_of_structure": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 975,
+      "name": "SpectralMeasure.representsBorel_of_structure",
+      "kind": "theorem",
+      "signature": "theorem SpectralMeasure.representsBorel_of_structure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) : E.RepresentsBorel T hsa",
+      "hash": "958ad6026d4127b5",
+      "length": 156,
       "truncated": false,
       "reached_body": true
     },
@@ -19737,7 +20375,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::stdHilbertBasis": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 149,
+      "line": 150,
       "name": "stdHilbertBasis",
       "kind": "def",
       "signature": "noncomputable def stdHilbertBasis : HilbertBasis \u2115 \u2102 DiagH",
@@ -19748,7 +20386,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::stdHilbertBasis_repr_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 152,
+      "line": 153,
       "name": "stdHilbertBasis_repr_apply",
       "kind": "lemma",
       "signature": "@[simp] lemma stdHilbertBasis_repr_apply (x : DiagH) : stdHilbertBasis.repr x = x",
@@ -19759,7 +20397,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::stdHilbertBasis_repr_symm_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 155,
+      "line": 156,
       "name": "stdHilbertBasis_repr_symm_apply",
       "kind": "lemma",
       "signature": "@[simp] lemma stdHilbertBasis_repr_symm_apply (x : DiagH) : stdHilbertBasis.repr.symm x = x",
@@ -19770,7 +20408,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::diagOnBasis_std_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 160,
+      "line": 161,
       "name": "diagOnBasis_std_apply",
       "kind": "lemma",
       "signature": "lemma diagOnBasis_std_apply (c : \u2115 \u2192 \u2102) (M : \u211d) (hM : \u2200 k, \u2016c k\u2016 \u2264 M) (x : DiagH) : diagOnBasis stdHilbertBasis c M hM x = mulLp (E := fun _ : \u2115 => \u2102) c M hM x",
@@ -19781,7 +20419,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::h2R": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 168,
+      "line": 169,
       "name": "h2R",
       "kind": "lemma",
       "signature": "private lemma h2R : (0 : \u211d) < (2 : \u211d\u22650\u221e).toReal",
@@ -19792,7 +20430,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::maxImage": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 172,
+      "line": 173,
       "name": "maxImage",
       "kind": "def",
       "signature": "private def maxImage (lam : \u2115 \u2192 \u211d) (x : DiagH) (hx : x \u2208 maxDomain lam) : DiagH",
@@ -19803,7 +20441,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::maxImage_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 176,
+      "line": 177,
       "name": "maxImage_apply",
       "kind": "lemma",
       "signature": "@[simp] private lemma maxImage_apply (lam : \u2115 \u2192 \u211d) (x : DiagH) (hx : x \u2208 maxDomain lam) (k : \u2115) : (maxImage lam x hx : \u2200 _ : \u2115, \u2102) k = (lam k : \u2102) * (x : \u2200 _ : \u2115, \u2102) k",
@@ -19814,7 +20452,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::maxImage_eq_toFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 181,
+      "line": 182,
       "name": "maxImage_eq_toFun",
       "kind": "lemma",
       "signature": "private lemma maxImage_eq_toFun (lam : \u2115 \u2192 \u211d) (x : DiagH) (hx : x \u2208 (diagOpMax lam).domain) : (diagOpMax lam).toFun \u27e8x, hx\u27e9 = maxImage lam x hx",
@@ -19825,7 +20463,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::diagOnBasis_congr": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 207,
+      "line": 208,
       "name": "diagOnBasis_congr",
       "kind": "lemma",
       "signature": "lemma diagOnBasis_congr (b : HilbertBasis \u03b9 \u2102 H') {c\u2081 c\u2082 : \u03b9 \u2192 \u2102} (hc : c\u2081 = c\u2082) (M\u2081 M\u2082 : \u211d) (h\u2081 : \u2200 i, \u2016c\u2081 i\u2016 \u2264 M\u2081) (h\u2082 : \u2200 i, \u2016c\u2082 i\u2016 \u2264 M\u2082) : diagOnBasis b c\u2081 M\u2081 h\u2081 = diagOnBasis b c\u2082 M\u2082 h\u2082",
@@ -19836,7 +20474,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::clampIntegral_diagPVM'": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 266,
+      "line": 267,
       "name": "clampIntegral_diagPVM'",
       "kind": "lemma",
       "signature": "lemma clampIntegral_diagPVM' {\u03b9 : Type*} [Nonempty \u03b9] {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace \u2102 H'] [CompleteSpace H'] (b : HilbertBasis \u03b9 \u2102 H') (lam : \u03b9 \u2192 \u211d) (N : \u2115) : clampIntegral (diagPVM b lam) N = diagOnBasis b (fun i => clampId N (lam i)) (N : \u211d) (fun i => norm_clampId_le N (lam i))",
@@ -19847,7 +20485,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::clampIntegral_diagPVM": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 277,
+      "line": 278,
       "name": "clampIntegral_diagPVM",
       "kind": "lemma",
       "signature": "lemma clampIntegral_diagPVM (lam : \u2115 \u2192 \u211d) (N : \u2115) : clampIntegral (diagPVM stdHilbertBasis lam) N = diagOnBasis stdHilbertBasis (fun k => clampId N (lam k)) (N : \u211d) (fun k => norm_clampId_le N (lam k))",
@@ -19858,7 +20496,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::diagOpMax_domain_eq_clampedIntegralUnbounded_domain": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 289,
+      "line": 290,
       "name": "diagOpMax_domain_eq_clampedIntegralUnbounded_domain",
       "kind": "theorem",
       "signature": "theorem diagOpMax_domain_eq_clampedIntegralUnbounded_domain (lam : \u2115 \u2192 \u211d) : (((diagOpMax lam).domain : Submodule \u2102 DiagH) : Set DiagH) = (((clampedIntegralUnbounded (diagPVM stdHilbertBasis lam)).domain : Submodule \u2102 DiagH) : Set DiagH)",
@@ -19869,7 +20507,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::tendsto_clampIntegrals_diagOpMax": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 386,
+      "line": 387,
       "name": "tendsto_clampIntegrals_diagOpMax",
       "kind": "theorem",
       "signature": "theorem tendsto_clampIntegrals_diagOpMax (lam : \u2115 \u2192 \u211d) (x : DiagH) (hx : x \u2208 (diagOpMax lam).domain) : Tendsto (fun N : \u2115 => clampIntegral (diagPVM stdHilbertBasis lam) N x) atTop (nhds ((diagOpMax lam).toFun \u27e8x, hx\u27e9))",
@@ -19880,7 +20518,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::diagPVM_representsC_diagOpMax": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 467,
+      "line": 468,
       "name": "diagPVM_representsC_diagOpMax",
       "kind": "theorem",
       "signature": "theorem diagPVM_representsC_diagOpMax (lam : \u2115 \u2192 \u211d) : PVMRepresentsC (diagOpMax lam) (diagPVM stdHilbertBasis lam)",
@@ -19891,12 +20529,34 @@
     },
     "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::diagOpMaxSpectralMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
-      "line": 487,
+      "line": 488,
       "name": "diagOpMaxSpectralMeasure",
       "kind": "def",
       "signature": "noncomputable def diagOpMaxSpectralMeasure (lam : \u2115 \u2192 \u211d) (hsa : (diagOpMax lam).IsSelfAdjoint) : SpectralMeasure (diagOpMax lam) hsa",
       "hash": "2740b61218bd3917",
       "length": 132,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::diag_representsBW": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 540,
+      "name": "diag_representsBW",
+      "kind": "theorem",
+      "signature": "theorem diag_representsBW (lam : \u2115 \u2192 \u211d) (hsa : (diagOpMax lam).IsSelfAdjoint) : BoundedTransformLift.RepresentsBW (diagOpMax lam) hsa (diagPVM stdHilbertBasis lam).toBorelPVM",
+      "hash": "3c749ed63b0a11ee",
+      "length": 174,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean::diagOpMax_eq_unbOperatorB": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+      "line": 550,
+      "name": "diagOpMax_eq_unbOperatorB",
+      "kind": "theorem",
+      "signature": "theorem diagOpMax_eq_unbOperatorB (lam : \u2115 \u2192 \u211d) : diagOpMax lam = BorelPVM.unbOperatorB (diagPVM stdHilbertBasis lam).toBorelPVM id\u2102 id\u2102_measurable",
+      "hash": "7d84342a5b613c48",
+      "length": 147,
       "truncated": false,
       "reached_body": true
     },
@@ -26623,7 +27283,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::scalarPVMMeasure_add_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3915,
+      "line": 3916,
       "name": "scalarPVMMeasure_add_le",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasure_add_le (E : ProjectionValuedMeasure H) (x y : H) : scalarPVMMeasure E (x + y) \u2264 (2 : ENNReal) \u2022 (scalarPVMMeasure E x + scalarPVMMeasure E y)",
@@ -26634,7 +27294,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::pvmUnbDomain": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3922,
+      "line": 3923,
       "name": "pvmUnbDomain",
       "kind": "def",
       "signature": "noncomputable def pvmUnbDomain (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) : Submodule \u2102 H",
@@ -26645,7 +27305,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::mem_pvmUnbDomain": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3940,
+      "line": 3941,
       "name": "mem_pvmUnbDomain",
       "kind": "theorem",
       "signature": "theorem mem_pvmUnbDomain (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) : x \u2208 pvmUnbDomain E f \u2194 Integrable (fun t => \u2016f t\u2016 ^ 2) (scalarPVMMeasure E x)",
@@ -26656,7 +27316,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::exists_tendsto_pvmBorelOp_symTrunc": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3945,
+      "line": 3946,
       "name": "exists_tendsto_pvmBorelOp_symTrunc",
       "kind": "theorem",
       "signature": "theorem exists_tendsto_pvmBorelOp_symTrunc (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {x : H} (hx : x \u2208 pvmUnbDomain E f) : \u2203 l : H, Filter.Tendsto (fun n : \u2115 => (pvmBorelOp E (symTrunc f n) (symTrunc_measurable hf n) (symTrunc_norm_le f n)) x) Filter.atTop (nhds l)",
@@ -26667,7 +27327,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::pvmUnbOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3955,
+      "line": 3956,
       "name": "pvmUnbOp",
       "kind": "def",
       "signature": "noncomputable def pvmUnbOp (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (x : H) : H",
@@ -26678,7 +27338,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::tendsto_pvmUnbOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3961,
+      "line": 3962,
       "name": "tendsto_pvmUnbOp",
       "kind": "theorem",
       "signature": "theorem tendsto_pvmUnbOp (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {x : H} (hx : x \u2208 pvmUnbDomain E f) : Filter.Tendsto (fun n : \u2115 => (pvmBorelOp E (symTrunc f n) (symTrunc_measurable hf n) (symTrunc_norm_le f n)) x) Filter.atTop (nhds (pvmUnbOp E f hf x))",
@@ -26689,7 +27349,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::pvmUnbOp_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3971,
+      "line": 3972,
       "name": "pvmUnbOp_add",
       "kind": "theorem",
       "signature": "theorem pvmUnbOp_add (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {x y : H} (hx : x \u2208 pvmUnbDomain E f) (hy : y \u2208 pvmUnbDomain E f) : pvmUnbOp E f hf (x + y) = pvmUnbOp E f hf x + pvmUnbOp E f hf y",
@@ -26700,7 +27360,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::pvmUnbOp_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3980,
+      "line": 3981,
       "name": "pvmUnbOp_smul",
       "kind": "theorem",
       "signature": "theorem pvmUnbOp_smul (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (c : \u2102) {x : H} (hx : x \u2208 pvmUnbDomain E f) : pvmUnbOp E f hf (c \u2022 x) = c \u2022 pvmUnbOp E f hf x",
@@ -26711,7 +27371,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::mem_pvmUnbDomain_of_bounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3989,
+      "line": 3990,
       "name": "mem_pvmUnbDomain_of_bounded",
       "kind": "theorem",
       "signature": "theorem mem_pvmUnbDomain_of_bounded (E : ProjectionValuedMeasure H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (x : H) : x \u2208 pvmUnbDomain E f",
@@ -26722,7 +27382,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::pvmUnbOp_eq_pvmBorelOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4000,
+      "line": 4001,
       "name": "pvmUnbOp_eq_pvmBorelOp",
       "kind": "theorem",
       "signature": "theorem pvmUnbOp_eq_pvmBorelOp (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (x : H) : pvmUnbOp E f hf x = (pvmBorelOp E f hf hb) x",
@@ -26733,7 +27393,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_symTrunc_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4023,
+      "line": 4024,
       "name": "norm_symTrunc_le",
       "kind": "theorem",
       "signature": "theorem norm_symTrunc_le (f : \u211d \u2192 \u2102) (n : \u2115) (t : \u211d) : \u2016symTrunc f n t\u2016 \u2264 \u2016f t\u2016",
@@ -26744,7 +27404,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::integrable_of_mem_pvmUnbDomain": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4031,
+      "line": 4032,
       "name": "integrable_of_mem_pvmUnbDomain",
       "kind": "theorem",
       "signature": "theorem integrable_of_mem_pvmUnbDomain (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {x : H} (hx : x \u2208 pvmUnbDomain E f) : Integrable f (scalarPVMMeasure E x)",
@@ -26755,7 +27415,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::inner_pvmUnbOp_self": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4046,
+      "line": 4047,
       "name": "inner_pvmUnbOp_self",
       "kind": "theorem",
       "signature": "theorem inner_pvmUnbOp_self (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {x : H} (hx : x \u2208 pvmUnbDomain E f) : @inner \u2102 H _ x (pvmUnbOp E f hf x) = \u222b t, f t \u2202(scalarPVMMeasure E x)",
@@ -26766,7 +27426,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::symTrunc_conj": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4082,
+      "line": 4084,
       "name": "symTrunc_conj",
       "kind": "theorem",
       "signature": "theorem symTrunc_conj {f : \u211d \u2192 \u2102} (hreal : \u2200 t, (starRingEnd \u2102) (f t) = f t) (n : \u2115) (t : \u211d) : (starRingEnd \u2102) (symTrunc f n t) = symTrunc f n t",
@@ -26777,7 +27437,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::pvmUnbOp_symmetric": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4096,
+      "line": 4098,
       "name": "pvmUnbOp_symmetric",
       "kind": "theorem",
       "signature": "theorem pvmUnbOp_symmetric (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (hreal : \u2200 t, (starRingEnd \u2102) (f t) = f t) {x y : H} (hx : x \u2208 pvmUnbDomain E f) (hy : y \u2208 pvmUnbDomain E f) : @inner \u2102 H _ (pvmUnbOp E f hf x) y = @inner \u2102 H _ x (pvmUnbOp E f hf y)",
@@ -26788,7 +27448,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::inner_pvmUnbOp_self_nonneg": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4132,
+      "line": 4134,
       "name": "inner_pvmUnbOp_self_nonneg",
       "kind": "theorem",
       "signature": "theorem inner_pvmUnbOp_self_nonneg (E : ProjectionValuedMeasure H) (g : \u211d \u2192 \u211d) (hg : Measurable (fun t => ((g t : \u211d) : \u2102))) (hpos : \u2200 t, 0 \u2264 g t) {x : H} (hx : x \u2208 pvmUnbDomain E (fun t => ((g t : \u211d) : \u2102))) : 0 \u2264 (@inner \u2102 H _ x (pvmUnbOp E (fun t => ((g t : \u211d) : \u2102)) hg x)).re",
@@ -26799,7 +27459,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::symBddSet": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4167,
+      "line": 4169,
       "name": "symBddSet",
       "kind": "def",
       "signature": "def symBddSet (f : \u211d \u2192 \u2102) (n : \u2115) : Set \u211d",
@@ -26810,7 +27470,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::symBddSet_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4169,
+      "line": 4171,
       "name": "symBddSet_measurable",
       "kind": "theorem",
       "signature": "theorem symBddSet_measurable {f : \u211d \u2192 \u2102} (hf : Measurable f) (n : \u2115) : MeasurableSet (symBddSet f n)",
@@ -26821,7 +27481,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::symBddSet_monotone": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4173,
+      "line": 4175,
       "name": "symBddSet_monotone",
       "kind": "theorem",
       "signature": "theorem symBddSet_monotone (f : \u211d \u2192 \u2102) : Monotone (symBddSet f)",
@@ -26832,7 +27492,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::symBddSet_iUnion": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4178,
+      "line": 4180,
       "name": "symBddSet_iUnion",
       "kind": "theorem",
       "signature": "theorem symBddSet_iUnion (f : \u211d \u2192 \u2102) : (\u22c3 n : \u2115, symBddSet f n) = Set.univ",
@@ -26843,7 +27503,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::proj_mem_pvmUnbDomain": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4185,
+      "line": 4187,
       "name": "proj_mem_pvmUnbDomain",
       "kind": "theorem",
       "signature": "theorem proj_mem_pvmUnbDomain (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (n : \u2115) (x : H) : (E.proj (symBddSet f n)).toClm x \u2208 pvmUnbDomain E f",
@@ -26854,7 +27514,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::pvmUnbDomain_dense": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4199,
+      "line": 4201,
       "name": "pvmUnbDomain_dense",
       "kind": "theorem",
       "signature": "theorem pvmUnbDomain_dense (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) : Dense ((pvmUnbDomain E f : Submodule \u2102 H) : Set H)",
@@ -26865,7 +27525,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::pvmUnbOperator": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4220,
+      "line": 4222,
       "name": "pvmUnbOperator",
       "kind": "def",
       "signature": "noncomputable def pvmUnbOperator (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) : UnboundedOperator H",
@@ -26876,7 +27536,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::pvmUnbOperator_domain": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4229,
+      "line": 4231,
       "name": "pvmUnbOperator_domain",
       "kind": "theorem",
       "signature": "@[simp] theorem pvmUnbOperator_domain (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) : (pvmUnbOperator E f hf).domain = pvmUnbDomain E f",
@@ -26887,7 +27547,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::pvmUnbOperator_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4232,
+      "line": 4234,
       "name": "pvmUnbOperator_apply",
       "kind": "theorem",
       "signature": "@[simp] theorem pvmUnbOperator_apply (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : Measurable f) (x : (pvmUnbOperator E f hf).domain) : (pvmUnbOperator E f hf).toFun x = pvmUnbOp E f hf (x : H)",
@@ -26898,7 +27558,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::simpleSymbol": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4255,
+      "line": 4257,
       "name": "simpleSymbol",
       "kind": "def",
       "signature": "noncomputable def simpleSymbol {\u03b9 : Type*} (s : Finset \u03b9) (c : \u03b9 \u2192 \u2102) (S : \u03b9 \u2192 Set \u211d) : \u211d \u2192 \u2102",
@@ -26909,7 +27569,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::simpleSymbol_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4259,
+      "line": 4261,
       "name": "simpleSymbol_measurable",
       "kind": "theorem",
       "signature": "theorem simpleSymbol_measurable {\u03b9 : Type*} (s : Finset \u03b9) (c : \u03b9 \u2192 \u2102) (S : \u03b9 \u2192 Set \u211d) (hS : \u2200 i, MeasurableSet (S i)) : Measurable (simpleSymbol s c S)",
@@ -26920,7 +27580,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::simpleSymbol_norm_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4265,
+      "line": 4267,
       "name": "simpleSymbol_norm_le",
       "kind": "theorem",
       "signature": "theorem simpleSymbol_norm_le {\u03b9 : Type*} (s : Finset \u03b9) (c : \u03b9 \u2192 \u2102) (S : \u03b9 \u2192 Set \u211d) (t : \u211d) : \u2016simpleSymbol s c S t\u2016 \u2264 \u2211 i \u2208 s, \u2016c i\u2016",
@@ -26931,7 +27591,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::pvmBorelOp_simpleSymbol": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4276,
+      "line": 4278,
       "name": "pvmBorelOp_simpleSymbol",
       "kind": "theorem",
       "signature": "theorem pvmBorelOp_simpleSymbol {\u03b9 : Type*} [DecidableEq \u03b9] (E : ProjectionValuedMeasure H) (s : Finset \u03b9) (c : \u03b9 \u2192 \u2102) (S : \u03b9 \u2192 Set \u211d) (hS : \u2200 i, MeasurableSet (S i)) : pvmBorelOp E (simpleSymbol s c S) (simpleSymbol_measurable s c S hS) (simpleSymbol_norm_le s c S) = \u2211 i \u2208 s, c i \u2022 (E.proj (S i)).toClm",
@@ -26942,7 +27602,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::stepSymbol": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4345,
+      "line": 4347,
       "name": "stepSymbol",
       "kind": "def",
       "signature": "noncomputable def stepSymbol (f : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102",
@@ -26953,7 +27613,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::pvmBorelOp_stepSymbol": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4360,
+      "line": 4362,
       "name": "pvmBorelOp_stepSymbol",
       "kind": "theorem",
       "signature": "theorem pvmBorelOp_stepSymbol (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) : pvmBorelOp E (stepSymbol f n) (simpleSymbol_measurable _ _ _ (fun _ => measurableSet_Ico)) (simpleSymbol_norm_le _ _ _) = stepApprox E f n",
@@ -26964,7 +27624,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::cellL": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4384,
+      "line": 4386,
       "name": "cellL",
       "kind": "def",
       "signature": "noncomputable def cellL (n : \u2115) (k : \u2115) : \u211d",
@@ -26975,7 +27635,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::stepSymbol_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4387,
+      "line": 4389,
       "name": "stepSymbol_apply",
       "kind": "theorem",
       "signature": "theorem stepSymbol_apply (f : \u211d \u2192 \u2102) (n : \u2115) (t : \u211d) : stepSymbol f n t = \u2211 k \u2208 Finset.range (2 * n * 2 ^ n), f (cellL n k) * (Set.Ico (cellL n k) (cellL n k + 1 / (2 ^ n : \u2115))).indicator (fun _ => (1 : \u2102)) t",
@@ -26986,7 +27646,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::cell_disjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4393,
+      "line": 4395,
       "name": "cell_disjoint",
       "kind": "theorem",
       "signature": "theorem cell_disjoint (n : \u2115) {j k : \u2115} (hjk : j \u2260 k) : Disjoint (Set.Ico (cellL n j) (cellL n j + 1 / (2 ^ n : \u2115))) (Set.Ico (cellL n k) (cellL n k + 1 / (2 ^ n : \u2115)))",
@@ -26997,7 +27657,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::stepSymbol_eq_of_mem": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4413,
+      "line": 4415,
       "name": "stepSymbol_eq_of_mem",
       "kind": "theorem",
       "signature": "theorem stepSymbol_eq_of_mem (f : \u211d \u2192 \u2102) (n : \u2115) {k : \u2115} (hk : k \u2208 Finset.range (2 * n * 2 ^ n)) {t : \u211d} (ht : t \u2208 Set.Ico (cellL n k) (cellL n k + 1 / (2 ^ n : \u2115))) : stepSymbol f n t = f (cellL n k)",
@@ -27008,7 +27668,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::exists_cell": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4427,
+      "line": 4429,
       "name": "exists_cell",
       "kind": "theorem",
       "signature": "theorem exists_cell (n : \u2115) {t : \u211d} (ht : t \u2208 Set.Ico (-(n : \u211d)) (n : \u211d)) : \u2203 k \u2208 Finset.range (2 * n * 2 ^ n), t \u2208 Set.Ico (cellL n k) (cellL n k + 1 / (2 ^ n : \u2115))",
@@ -27019,7 +27679,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::stepSymbol_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4465,
+      "line": 4467,
       "name": "stepSymbol_tendsto",
       "kind": "theorem",
       "signature": "theorem stepSymbol_tendsto (f : \u211d \u2192 \u2102) (hc : Continuous f) (t : \u211d) : Filter.Tendsto (fun n => stepSymbol f n t) Filter.atTop (nhds (f t))",
@@ -27030,7 +27690,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::stepSymbol_norm_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4504,
+      "line": 4506,
       "name": "stepSymbol_norm_le",
       "kind": "theorem",
       "signature": "theorem stepSymbol_norm_le {f : \u211d \u2192 \u2102} {C : \u211d} (hC : 0 \u2264 C) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (n : \u2115) (t : \u211d) : \u2016stepSymbol f n t\u2016 \u2264 C",
@@ -27041,7 +27701,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::sum_norm_sq_proj_mono": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4519,
+      "line": 4521,
       "name": "sum_norm_sq_proj_mono",
       "kind": "theorem",
       "signature": "theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H) (n m : \u2115) (hnm : n \u2264 m) (x : H) : Finset.sum (Finset.range (2 * n * 2^n)) (fun k => let ik := (-(n : \u2124) * 2^n + k : \u2124) let int := Ico ((ik : \u211d) / 2^n) ((ik + 1 : \u211d) / 2^n) \u2016(E.proj int).toClm x\u2016^2) \u2264 Finset.sum (Finset.range (2 * m * 2^m)) (fun k => let ik := (-(m : \u2124) * 2^m + k : \u2124) let int := Ico ((ik : \u211d) / 2^m) ((ik + 1 : \u211d) / 2^m) \u2016(E.proj int).toClm x\u2016^2)",
@@ -27052,7 +27712,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::stepApprox_factored": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4541,
+      "line": 4543,
       "name": "stepApprox_factored",
       "kind": "theorem",
       "signature": "theorem stepApprox_factored (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) (x : H) : (stepApprox E f n) x = (stepApprox E f n) ((E.proj (Ico (-(n : \u211d)) n)).toClm x)",
@@ -27063,7 +27723,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_stepApprox_outer_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4587,
+      "line": 4589,
       "name": "norm_stepApprox_outer_le",
       "kind": "theorem",
       "signature": "theorem norm_stepApprox_outer_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (n m : \u2115) (x : H) : \u2016(stepApprox E f m) x - (stepApprox E f m) ((E.proj (Ico (-(n : \u211d)) n)).toClm x)\u2016 \u2264 C * \u2016x - (E.proj (Ico (-(n : \u211d)) n)).toClm x\u2016",
@@ -27074,7 +27734,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean::norm_stepApprox_diff_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 4611,
+      "line": 4613,
       "name": "norm_stepApprox_diff_le",
       "kind": "theorem",
       "signature": "theorem norm_stepApprox_diff_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (n m : \u2115) (x : H) : \u2016(stepApprox E f m) x - (stepApprox E f n) x\u2016 \u2264 C * \u2016x - (E.proj (Ico (-(n : \u211d)) n)).toClm x\u2016 + \u2016(stepApprox E f m) ((E.proj (Ico (-(n : \u211d)) n)).toClm x) - (stepApprox E f n) x\u2016",
@@ -27129,7 +27789,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::SpectralMeasure.RepresentsBorel": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 269,
+      "line": 270,
       "name": "SpectralMeasure.RepresentsBorel",
       "kind": "def",
       "signature": "def SpectralMeasure.RepresentsBorel (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) : Prop",
@@ -27140,7 +27800,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::SpectralMeasure.representsBorel_iff": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 274,
+      "line": 275,
       "name": "SpectralMeasure.representsBorel_iff",
       "kind": "theorem",
       "signature": "theorem SpectralMeasure.representsBorel_iff (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) : E.RepresentsBorel T hsa \u2194 PVMRepresentsBorel T E.pvm",
@@ -27151,7 +27811,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::invBoundedTransformFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 292,
+      "line": 293,
       "name": "invBoundedTransformFun",
       "kind": "def",
       "signature": "def invBoundedTransformFun : \u211d \u2192 \u211d",
@@ -27162,7 +27822,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::pushforwardPVM": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 313,
+      "line": 314,
       "name": "pushforwardPVM",
       "kind": "def",
       "signature": "private def pushforwardPVM (E_B : ProjectionValuedMeasure H) : ProjectionValuedMeasure H",
@@ -27173,7 +27833,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::constructSpectralPVM": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 344,
+      "line": 345,
       "name": "constructSpectralPVM",
       "kind": "def",
       "signature": "private def constructSpectralPVM (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : ProjectionValuedMeasure H",
@@ -27184,7 +27844,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::fwdBoundedTransformFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 399,
+      "line": 400,
       "name": "fwdBoundedTransformFun",
       "kind": "def",
       "signature": "def fwdBoundedTransformFun : \u211d \u2192 \u211d",
@@ -27195,7 +27855,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::fwd_inv_compose_eq_id": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 411,
+      "line": 412,
       "name": "fwd_inv_compose_eq_id",
       "kind": "theorem",
       "signature": "theorem fwd_inv_compose_eq_id (lam : \u211d) : fwdBoundedTransformFun (invBoundedTransformFun lam) = lam",
@@ -27206,7 +27866,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::inv_fwd_compose_eq_id": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 446,
+      "line": 447,
       "name": "inv_fwd_compose_eq_id",
       "kind": "theorem",
       "signature": "theorem inv_fwd_compose_eq_id {t : \u211d} (ht : |t| < 1) : invBoundedTransformFun (fwdBoundedTransformFun t) = t",
@@ -27217,7 +27877,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::invBoundedTransformFun_abs_lt_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 478,
+      "line": 479,
       "name": "invBoundedTransformFun_abs_lt_one",
       "kind": "theorem",
       "signature": "theorem invBoundedTransformFun_abs_lt_one (lam : \u211d) :",
@@ -27228,7 +27888,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::invBoundedTransformFun_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 492,
+      "line": 493,
       "name": "invBoundedTransformFun_zero",
       "kind": "theorem",
       "signature": "private theorem invBoundedTransformFun_zero : invBoundedTransformFun 0 = 0",
@@ -27239,7 +27899,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::invBoundedTransformFun_strictMono": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 505,
+      "line": 506,
       "name": "invBoundedTransformFun_strictMono",
       "kind": "theorem",
       "signature": "theorem invBoundedTransformFun_strictMono : StrictMono invBoundedTransformFun",
@@ -27250,7 +27910,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::invBoundedTransformFun_neg_iff": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 591,
+      "line": 592,
       "name": "invBoundedTransformFun_neg_iff",
       "kind": "theorem",
       "signature": "private theorem invBoundedTransformFun_neg_iff (t : \u211d) : invBoundedTransformFun t < 0 \u2194 t < 0",
@@ -27261,7 +27921,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::invBoundedTransformFun_nonneg_iff": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 604,
+      "line": 605,
       "name": "invBoundedTransformFun_nonneg_iff",
       "kind": "theorem",
       "signature": "private theorem invBoundedTransformFun_nonneg_iff (t : \u211d) : 0 \u2264 invBoundedTransformFun t \u2194 0 \u2264 t",
@@ -27272,7 +27932,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::invBoundedTransformFun_preimage_empty_of_ge_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 610,
+      "line": 611,
       "name": "invBoundedTransformFun_preimage_empty_of_ge_one",
       "kind": "theorem",
       "signature": "private theorem invBoundedTransformFun_preimage_empty_of_ge_one (k : \u2124) (hk : 1 \u2264 k) : invBoundedTransformFun \u207b\u00b9' Ico (k : \u211d) ((k : \u211d) + 1) = \u2205",
@@ -27283,7 +27943,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::invBoundedTransformFun_preimage_empty_of_le_neg_two": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 620,
+      "line": 621,
       "name": "invBoundedTransformFun_preimage_empty_of_le_neg_two",
       "kind": "theorem",
       "signature": "private theorem invBoundedTransformFun_preimage_empty_of_le_neg_two (k : \u2124) (hk : k \u2264 -2) : invBoundedTransformFun \u207b\u00b9' Ico (k : \u211d) ((k : \u211d) + 1) = \u2205",
@@ -27294,7 +27954,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::invBoundedTransformFun_preimage_Ico_neg": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 631,
+      "line": 632,
       "name": "invBoundedTransformFun_preimage_Ico_neg",
       "kind": "theorem",
       "signature": "private theorem invBoundedTransformFun_preimage_Ico_neg : invBoundedTransformFun \u207b\u00b9' Ico (-1 : \u211d) 0 = Iio 0",
@@ -27305,7 +27965,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::invBoundedTransformFun_preimage_Ico_nonneg": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 647,
+      "line": 648,
       "name": "invBoundedTransformFun_preimage_Ico_nonneg",
       "kind": "theorem",
       "signature": "private theorem invBoundedTransformFun_preimage_Ico_nonneg : invBoundedTransformFun \u207b\u00b9' Ico (0 : \u211d) 1 = Ici 0",
@@ -27316,7 +27976,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::id\u2102_comp_invBT_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 711,
+      "line": 712,
       "name": "id\u2102_comp_invBT_bdd",
       "kind": "theorem",
       "signature": "private theorem id\u2102_comp_invBT_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(id\u2102 \u2218 invBoundedTransformFun) t\u2016 \u2264 C",
@@ -27327,7 +27987,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::psi_abs_lt_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 877,
+      "line": 878,
       "name": "psi_abs_lt_one",
       "kind": "theorem",
       "signature": "theorem psi_abs_lt_one (t : \u211d) : |invBoundedTransformFun t| < 1",
@@ -27338,7 +27998,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::preimage_band_empty": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 890,
+      "line": 891,
       "name": "preimage_band_empty",
       "kind": "theorem",
       "signature": "theorem preimage_band_empty (k : \u2124) (hk : k \u2260 0) (hk' : k \u2260 -1) : invBoundedTransformFun \u207b\u00b9' Set.Ico (k : \u211d) ((k : \u211d) + 1) = \u2205",
@@ -27349,7 +28009,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::pushforward_secondMoment_set_eq_univ": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 908,
+      "line": 909,
       "name": "pushforward_secondMoment_set_eq_univ",
       "kind": "theorem",
       "signature": "theorem pushforward_secondMoment_set_eq_univ (E : ProjectionValuedMeasure H) : {x : H | BddAbove (Set.range (fun n : \u2115 => Finset.sum (Finset.Icc (-(n : \u2124)) n) (fun k => (k : \u211d) ^ 2 * Complex.re (@inner \u2102 H _ x ((E.proj (invBoundedTransformFun \u207b\u00b9' Set.Ico (k : \u211d) ((k : \u211d) + 1))).toClm x)))))} = Set.univ",
@@ -27360,7 +28020,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::constructSpectralPVM_domain_scalarMeasure_axiom_yields_false": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 970,
+      "line": 971,
       "name": "constructSpectralPVM_domain_scalarMeasure_axiom_yields_false",
       "kind": "theorem",
       "signature": "theorem constructSpectralPVM_domain_scalarMeasure_axiom_yields_false (h : \u2200 (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint), (T.domain : Set H) = {x : H | BddAbove (Set.range (fun n : \u2115 => Finset.sum (Finset.Icc (-(n : \u2124)) n) (fun k => (k : \u211d) ^ 2 * Complex.re (@inner \u2102 H _ x (((constructSpectralPVM T hsa).proj (Set.Ico (k : \u211d) ((k : \u211d) + 1))).toClm x)))))}) (T\u2080 : UnboundedOperator H) (hsa\u2080 : T\u2080.IsSelfAdjoint) (hproper : (T\u2080.domain : Set H) \u2260 Set.univ) : False",
@@ -27371,7 +28031,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::domain_secondMoment_characterisation_yields_false": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1009,
+      "line": 1010,
       "name": "domain_secondMoment_characterisation_yields_false",
       "kind": "theorem",
       "signature": "theorem domain_secondMoment_characterisation_yields_false (E : \u2200 (T : UnboundedOperator H), T.IsSelfAdjoint \u2192 ProjectionValuedMeasure H) (h : \u2200 (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint), (T.domain : Set H) = {x : H | BddAbove (Set.range (fun n : \u2115 => Finset.sum (Finset.Icc (-(n : \u2124)) n) (fun k => (k : \u211d) ^ 2 * Complex.re (@inner \u2102 H _ x (((pushforwardPVM (E T hsa)).proj (Set.Ico (k : \u211d) ((k : \u211d) + 1))).toClm x)))))}) (T\u2080 : UnboundedOperator H) (hsa\u2080 : T\u2080.IsSelfAdjoint) (hproper : (T\u2080.dom",
@@ -27382,7 +28042,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::OrthogonalProjection.ext_of_diag_inner": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1048,
+      "line": 1049,
       "name": "OrthogonalProjection.ext_of_diag_inner",
       "kind": "theorem",
       "signature": "theorem OrthogonalProjection.ext_of_diag_inner (P\u2081 P\u2082 : OrthogonalProjection H) (h_diag : \u2200 (x : H), @inner \u2102 H _ x (P\u2081.toClm x) = @inner \u2102 H _ x (P\u2082.toClm x)) : P\u2081 = P\u2082",
@@ -27393,7 +28053,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::stepApprox_eq_of_proj_Ico_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1091,
+      "line": 1092,
       "name": "stepApprox_eq_of_proj_Ico_eq",
       "kind": "theorem",
       "signature": "private theorem stepApprox_eq_of_proj_Ico_eq (E\u2081 E\u2082 : ProjectionValuedMeasure H) (h_proj : \u2200 (S : Set \u211d), E\u2081.proj S = E\u2082.proj S) (f : \u211d \u2192 \u2102) (n : \u2115) (x : H) : (E\u2081.stepApprox f n) x = (E\u2082.stepApprox f n) x",
@@ -27404,7 +28064,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::resolventFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1106,
+      "line": 1107,
       "name": "resolventFun",
       "kind": "def",
       "signature": "def resolventFun (z : \u2102) : \u211d \u2192 \u2102",
@@ -27415,7 +28075,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::resolventFun_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1110,
+      "line": 1111,
       "name": "resolventFun_bdd",
       "kind": "theorem",
       "signature": "theorem resolventFun_bdd {z : \u2102} (hz : z.im \u2260 0) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016resolventFun z t\u2016 \u2264 C",
@@ -27426,7 +28086,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::resolventFun_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1126,
+      "line": 1127,
       "name": "resolventFun_continuous",
       "kind": "theorem",
       "signature": "theorem resolventFun_continuous {z : \u2102} (hz : z.im \u2260 0) : Continuous (resolventFun z)",
@@ -27437,7 +28097,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::resolventFun_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1133,
+      "line": 1134,
       "name": "resolventFun_measurable",
       "kind": "theorem",
       "signature": "theorem resolventFun_measurable {z : \u2102} (hz : z.im \u2260 0) : Measurable (resolventFun z)",
@@ -27448,7 +28108,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::tfc": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1156,
+      "line": 1157,
       "name": "tfc",
       "kind": "def",
       "signature": "def tfc (f : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102",
@@ -27459,7 +28119,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::tfc_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1160,
+      "line": 1161,
       "name": "tfc_bdd",
       "kind": "theorem",
       "signature": "theorem tfc_bdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016tfc f n t\u2016 \u2264 C",
@@ -27470,7 +28130,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::tfc_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1169,
+      "line": 1170,
       "name": "tfc_measurable",
       "kind": "theorem",
       "signature": "theorem tfc_measurable (f : \u211d \u2192 \u2102) (n : \u2115) (hf : Measurable f) : Measurable (tfc f n)",
@@ -27481,7 +28141,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::resolventFun_mul_tfc_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1175,
+      "line": 1176,
       "name": "resolventFun_mul_tfc_bdd",
       "kind": "theorem",
       "signature": "private theorem resolventFun_mul_tfc_bdd {z : \u2102} (hz : z.im \u2260 0) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(resolventFun z * tfc id\u2102 n) t\u2016 \u2264 C",
@@ -27492,7 +28152,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::one_plus_z_resolvent_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1180,
+      "line": 1181,
       "name": "one_plus_z_resolvent_bdd",
       "kind": "theorem",
       "signature": "private theorem one_plus_z_resolvent_bdd {z : \u2102} (hz : z.im \u2260 0) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016((1 : \u2102) + z * resolventFun z t)\u2016 \u2264 C",
@@ -27503,7 +28163,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::resolventFun_mul_tfc_eq_at_real": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1199,
+      "line": 1200,
       "name": "resolventFun_mul_tfc_eq_at_real",
       "kind": "theorem",
       "signature": "private theorem resolventFun_mul_tfc_eq_at_real {z : \u2102} (hz : z.im \u2260 0) (n : \u2115) (t : \u211d) (ht : \u2016(t : \u2102)\u2016 \u2264 (n : \u211d)) : (resolventFun z * tfc id\u2102 n) t = 1 + z * resolventFun z t",
@@ -27514,7 +28174,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::resolventFun_mul_tfc_eq_at_int": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1209,
+      "line": 1210,
       "name": "resolventFun_mul_tfc_eq_at_int",
       "kind": "theorem",
       "signature": "private theorem resolventFun_mul_tfc_eq_at_int {z : \u2102} (hz : z.im \u2260 0) (n : \u2115) (k : \u2124) (hk : |k| \u2264 (n : \u2124)) : (resolventFun z * tfc id\u2102 n) (k : \u211d) = 1 + z * resolventFun z (k : \u211d)",
@@ -27525,7 +28185,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::conj_tfc_mul_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1223,
+      "line": 1224,
       "name": "conj_tfc_mul_eq",
       "kind": "theorem",
       "signature": "private theorem conj_tfc_mul_eq (f : \u211d \u2192 \u2102) {m n : \u2115} (hmn : n \u2264 m) : (fun t => starRingEnd \u2102 (tfc f m t)) * tfc f n = (fun t => starRingEnd \u2102 (tfc f n t)) * tfc f n",
@@ -27536,7 +28196,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::stepApprox_add_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1238,
+      "line": 1239,
       "name": "stepApprox_add_smul",
       "kind": "theorem",
       "signature": "private theorem stepApprox_add_smul (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (c : \u2102) (n : \u2115) (x : H) : (E.stepApprox (fun t => f t + c * g t) n) x = (E.stepApprox f n) x + c \u2022 (E.stepApprox g n) x",
@@ -27547,7 +28207,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::stepApprox_product_eq_h": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1255,
+      "line": 1256,
       "name": "stepApprox_product_eq_h",
       "kind": "theorem",
       "signature": "private theorem stepApprox_product_eq_h (E : ProjectionValuedMeasure H) {z : \u2102} (hz : z.im \u2260 0) (n N : \u2115) (hNn : N \u2264 n) (x : H) : (E.stepApprox (resolventFun z * tfc id\u2102 n) N) x = (E.stepApprox (fun t => 1 + z * resolventFun z t) N) x",
@@ -27558,7 +28218,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::integer_grid_bessel": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1315,
+      "line": 1316,
       "name": "integer_grid_bessel",
       "kind": "theorem",
       "signature": "theorem integer_grid_bessel (E : ProjectionValuedMeasure H) (N : \u2115) (x : H) : Finset.sum (Finset.range (2 * N)) (fun k => \u2016(E.proj (Ico ((-(N : \u2124) + k : \u2124) : \u211d) ((-(N : \u2124) + k : \u2124) + 1))).toClm x\u2016 * \u2016(E.proj (Ico ((-(N : \u2124) + k : \u2124) : \u211d) ((-(N : \u2124) + k : \u2124) + 1))).toClm x\u2016) \u2264 \u2016x\u2016 * \u2016x\u2016",
@@ -27569,7 +28229,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::riemannVal_eq_dyadicLeft": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1388,
+      "line": 1389,
       "name": "riemannVal_eq_dyadicLeft",
       "kind": "lemma",
       "signature": "private lemma riemannVal_eq_dyadicLeft (n k : \u2115) : riemannVal n k = ProjectionValuedMeasure.dyadicLeft n k",
@@ -27580,7 +28240,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::riemannVal_succ": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1393,
+      "line": 1394,
       "name": "riemannVal_succ",
       "kind": "lemma",
       "signature": "private lemma riemannVal_succ (n k : \u2115) : riemannVal n (k+1) = riemannVal n k + 1 / (2 : \u211d)^n",
@@ -27591,7 +28251,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::riemannIco": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1403,
+      "line": 1404,
       "name": "riemannIco",
       "kind": "def",
       "signature": "private def riemannIco (n k : \u2115) : Set \u211d",
@@ -27602,7 +28262,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::riemannIco_eq_dyadic": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1406,
+      "line": 1407,
       "name": "riemannIco_eq_dyadic",
       "kind": "lemma",
       "signature": "private lemma riemannIco_eq_dyadic (n k : \u2115) : riemannIco n k = Set.Ico (ProjectionValuedMeasure.dyadicLeft n k) (ProjectionValuedMeasure.dyadicLeft n (k+1))",
@@ -27613,7 +28273,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::riemannIco_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1412,
+      "line": 1413,
       "name": "riemannIco_measurable",
       "kind": "lemma",
       "signature": "private lemma riemannIco_measurable (n k : \u2115) : MeasurableSet (riemannIco n k)",
@@ -27624,7 +28284,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::stepApprox_interval_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1418,
+      "line": 1419,
       "name": "stepApprox_interval_eq",
       "kind": "lemma",
       "signature": "private lemma stepApprox_interval_eq (n k : \u2115) : Set.Ico ((\u2191(-(\u2191n : \u2124) * \u2191(2^n : \u2115) + \u2191k) : \u211d) / (\u2191(2^n : \u2115) : \u211d)) ((\u2191(-(\u2191n : \u2124) * \u2191(2^n : \u2115) + \u2191k) : \u211d) / (\u2191(2^n : \u2115) : \u211d) + 1 / (\u2191(2^n : \u2115) : \u211d)) = riemannIco n k",
@@ -27635,7 +28295,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::inner_diag_proj_eq_norm_sq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1436,
+      "line": 1437,
       "name": "inner_diag_proj_eq_norm_sq",
       "kind": "lemma",
       "signature": "private lemma inner_diag_proj_eq_norm_sq (E : ProjectionValuedMeasure H) (S : Set \u211d) (x : H) : @inner \u2102 H _ x ((E.proj S).toClm x) = ((\u2016(E.proj S).toClm x\u2016 * \u2016(E.proj S).toClm x\u2016 : \u211d) : \u2102)",
@@ -27646,7 +28306,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::inner_stepApprox_real_eq_sum": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1451,
+      "line": 1452,
       "name": "inner_stepApprox_real_eq_sum",
       "kind": "lemma",
       "signature": "private lemma inner_stepApprox_real_eq_sum (E : ProjectionValuedMeasure H) (g : BoundedContinuousFunction \u211d \u211d) (n : \u2115) (x : H) : @inner \u2102 H _ x ((E.stepApprox (fun t => (g t : \u2102)) n) x) = (\u2191((Finset.range (2 * n * 2^n)).sum (fun k => g (riemannVal n k) * (\u2016(E.proj (riemannIco n k)).toClm x\u2016 * \u2016(E.proj (riemannIco n k)).toClm x\u2016))) : \u2102)",
@@ -27657,7 +28317,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::bochnerStepFun_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1493,
+      "line": 1494,
       "name": "bochnerStepFun_measurable",
       "kind": "lemma",
       "signature": "private lemma bochnerStepFun_measurable (g : BoundedContinuousFunction \u211d \u211d) (n : \u2115) : Measurable (bochnerStepFun g n)",
@@ -27668,7 +28328,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::bochnerStepFun_bound": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1502,
+      "line": 1503,
       "name": "bochnerStepFun_bound",
       "kind": "lemma",
       "signature": "private lemma bochnerStepFun_bound (g : BoundedContinuousFunction \u211d \u211d) (n : \u2115) (t : \u211d) :",
@@ -27679,7 +28339,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::integral_bochnerStepFun_eq_sum": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1560,
+      "line": 1561,
       "name": "integral_bochnerStepFun_eq_sum",
       "kind": "lemma",
       "signature": "private lemma integral_bochnerStepFun_eq_sum (E : ProjectionValuedMeasure H) (g : BoundedContinuousFunction \u211d \u211d) (n : \u2115) (x : H) : \u222b t, bochnerStepFun g n t \u2202(ProjectionValuedMeasure.scalarPVMMeasure E x) = (Finset.range (2 * n * 2^n)).sum (fun k => g (riemannVal n k) * (\u2016(E.proj (riemannIco n k)).toClm x\u2016 * \u2016(E.proj (riemannIco n k)).toClm x\u2016))",
@@ -27690,7 +28350,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::bochnerStepFun_of_mem_univ_interval": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1597,
+      "line": 1598,
       "name": "bochnerStepFun_of_mem_univ_interval",
       "kind": "lemma",
       "signature": "private lemma bochnerStepFun_of_mem_univ_interval (g : BoundedContinuousFunction \u211d \u211d) (n : \u2115) (t : \u211d) (ht : t \u2208 Set.Ico (-(n : \u211d)) n) : \u2203 k \u2208 Finset.range (2 * n * 2^n), t \u2208 riemannIco n k \u2227 bochnerStepFun g n t = g (riemannVal n k)",
@@ -27701,7 +28361,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::bochnerStepFun_tendsto_pointwise": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1697,
+      "line": 1698,
       "name": "bochnerStepFun_tendsto_pointwise",
       "kind": "lemma",
       "signature": "private lemma bochnerStepFun_tendsto_pointwise (g : BoundedContinuousFunction \u211d \u211d) (t : \u211d) : Filter.Tendsto (fun n => bochnerStepFun g n t) Filter.atTop (nhds (g t))",
@@ -27712,7 +28372,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::integral_bochnerStepFun_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1767,
+      "line": 1768,
       "name": "integral_bochnerStepFun_tendsto",
       "kind": "lemma",
       "signature": "private lemma integral_bochnerStepFun_tendsto (E : ProjectionValuedMeasure H) (g : BoundedContinuousFunction \u211d \u211d) (x : H) : Filter.Tendsto (fun n => \u222b t, bochnerStepFun g n t \u2202(ProjectionValuedMeasure.scalarPVMMeasure E x)) Filter.atTop (nhds (\u222b t, g t \u2202(ProjectionValuedMeasure.scalarPVMMeasure E x)))",
@@ -27723,7 +28383,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::pvmUnbFunctionalCalculus": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1793,
+      "line": 1794,
       "name": "pvmUnbFunctionalCalculus",
       "kind": "def",
       "signature": "def pvmUnbFunctionalCalculus (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (f : \u211d \u2192 \u2102) (hf_meas : Measurable f) : UnboundedOperator H",
@@ -27734,7 +28394,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::prodInd": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1800,
+      "line": 1801,
       "name": "prodInd",
       "kind": "def",
       "signature": "private def prodInd (f g : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102",
@@ -27745,7 +28405,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::prodInd_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1804,
+      "line": 1805,
       "name": "prodInd_bdd",
       "kind": "theorem",
       "signature": "private theorem prodInd_bdd (f g : \u211d \u2192 \u2102) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016prodInd f g n t\u2016 \u2264 C",
@@ -27756,7 +28416,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::prodInd_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1809,
+      "line": 1810,
       "name": "prodInd_measurable",
       "kind": "theorem",
       "signature": "private theorem prodInd_measurable (f g : \u211d \u2192 \u2102) (n : \u2115) (hf : Measurable f) (hg : Measurable g) : Measurable (prodInd f g n)",
@@ -27767,7 +28427,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::product_tfc_factorization": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1820,
+      "line": 1821,
       "name": "product_tfc_factorization",
       "kind": "theorem",
       "signature": "private theorem product_tfc_factorization (f g : \u211d \u2192 \u2102) (n : \u2115) : tfc f n * tfc g n = prodInd f g n * tfc (f * g) (n * n)",
@@ -27778,7 +28438,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::stepApprox_prodInd_eventually_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1842,
+      "line": 1843,
       "name": "stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
       "signature": "private theorem stepApprox_prodInd_eventually_eq (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (k : \u2115) (x : H) : \u2203 N : \u2115, \u2200 n \u2265 N, (E.stepApprox (prodInd f g n) k) x = (E.stepApprox (fun _ => (1 : \u2102)) k) x",
@@ -27789,7 +28449,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::polyFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1890,
+      "line": 1891,
       "name": "polyFun",
       "kind": "def",
       "signature": "def polyFun (p : \u211d[X]) : \u211d \u2192 \u2102",
@@ -27800,7 +28460,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean::functionalCalculus_polynomial_borel": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1906,
+      "line": 1907,
       "name": "functionalCalculus_polynomial_borel",
       "kind": "theorem",
       "signature": "theorem functionalCalculus_polynomial_borel (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hE : E.RepresentsBorel T hsa) : \u2200 (x : H) (hx_T : x \u2208 T.domain) (hx_FC : x \u2208 (pvmUnbFunctionalCalculus T hsa E id\u2102 id\u2102_measurable).domain) (y : H), @inner \u2102 H _ ((pvmUnbFunctionalCalculus T hsa E id\u2102 id\u2102_measurable).toFun \u27e8x, hx_FC\u27e9) y = @inner \u2102 H _ (T.toFun \u27e8x, hx_T\u27e9) y",
@@ -28042,7 +28702,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::UnitaryOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 189,
+      "line": 190,
       "name": "UnitaryOp",
       "kind": "structure",
       "signature": "structure UnitaryOp (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where toClm : H \u2192L[\u2102] H inner_preserving : \u2200 (x y : H), @inner \u2102 H _ (toClm x) (toClm y) = @inner \u2102 H _ x y surjective : Function.Surjective toClm",
@@ -28053,7 +28713,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::UnitaryOp.ext'": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 203,
+      "line": 204,
       "name": "UnitaryOp.ext'",
       "kind": "theorem",
       "signature": "theorem UnitaryOp.ext' {U V : UnitaryOp H} (h : U.toClm = V.toClm) : U = V",
@@ -28064,7 +28724,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::one": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 209,
+      "line": 210,
       "name": "one",
       "kind": "def",
       "signature": "def one : UnitaryOp H",
@@ -28075,7 +28735,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 215,
+      "line": 216,
       "name": "comp",
       "kind": "def",
       "signature": "def comp (U V : UnitaryOp H) : UnitaryOp H",
@@ -28086,7 +28746,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::norm_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 226,
+      "line": 227,
       "name": "norm_apply",
       "kind": "theorem",
       "signature": "theorem norm_apply (U : UnitaryOp H) (x : H) : \u2016U.toClm x\u2016 = \u2016x\u2016",
@@ -28097,7 +28757,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 236,
+      "line": 237,
       "name": "injective",
       "kind": "theorem",
       "signature": "theorem injective (U : UnitaryOp H) : Function.Injective U.toClm",
@@ -28108,7 +28768,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StronglyContUnitaryGroup": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 252,
+      "line": 253,
       "name": "StronglyContUnitaryGroup",
       "kind": "structure",
       "signature": "structure StronglyContUnitaryGroup (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where U : \u211d \u2192 UnitaryOp H map_zero : U 0 = UnitaryOp.one map_add : \u2200 (s t : \u211d), (U (s + t)).toClm = ((U s).toClm).comp (U t).toClm strong_continuity : \u2200 (x : H), Continuous (fun t => (U t).toClm x)",
@@ -28119,7 +28779,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::generator": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 274,
+      "line": 275,
       "name": "generator",
       "kind": "def",
       "signature": "def generator : UnboundedOperator H",
@@ -28130,7 +28790,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::inner_unitaryGroup_neg": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 574,
+      "line": 575,
       "name": "inner_unitaryGroup_neg",
       "kind": "theorem",
       "signature": "theorem inner_unitaryGroup_neg (G : StronglyContUnitaryGroup H) (t : \u211d) (x y : H) : @inner \u2102 H _ ((G.U t).toClm x) y = @inner \u2102 H _ x ((G.U (-t)).toClm y)",
@@ -28141,7 +28801,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::apply_neg_cancel": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 594,
+      "line": 595,
       "name": "apply_neg_cancel",
       "kind": "theorem",
       "signature": "theorem apply_neg_cancel (G : StronglyContUnitaryGroup H) (t : \u211d) (x : H) : (G.U (-t)).toClm ((G.U t).toClm x) = x",
@@ -28152,7 +28812,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::neg_apply_cancel": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 606,
+      "line": 607,
       "name": "neg_apply_cancel",
       "kind": "theorem",
       "signature": "theorem neg_apply_cancel (G : StronglyContUnitaryGroup H) (t : \u211d) (x : H) : (G.U t).toClm ((G.U (-t)).toClm x) = x",
@@ -28163,7 +28823,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::generator_domain_invariant": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 629,
+      "line": 630,
       "name": "generator_domain_invariant",
       "kind": "theorem",
       "signature": "theorem generator_domain_invariant (G : StronglyContUnitaryGroup H) (s : \u211d) (x : H) (hx : x \u2208 G.generator.domain) : (G.U s).toClm x \u2208 G.generator.domain",
@@ -28174,7 +28834,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::generator_commutes_value": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 657,
+      "line": 658,
       "name": "generator_commutes_value",
       "kind": "theorem",
       "signature": "theorem generator_commutes_value (G : StronglyContUnitaryGroup H) (s : \u211d) (x : G.generator.domain) : G.generator.toFun \u27e8(G.U s).toClm \u2191x, G.generator_domain_invariant s \u2191x x.property\u27e9 = (G.U s).toClm (G.generator.toFun x)",
@@ -28185,7 +28845,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 697,
+      "line": 698,
       "name": "expFun",
       "kind": "def",
       "signature": "def expFun (t : \u211d) : \u211d \u2192 \u2102",
@@ -28196,7 +28856,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 701,
+      "line": 702,
       "name": "expFun_bdd",
       "kind": "theorem",
       "signature": "theorem expFun_bdd (t : \u211d) : \u2203 (C : \u211d), \u2200 (s : \u211d), \u2016expFun t s\u2016 \u2264 C",
@@ -28207,7 +28867,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 710,
+      "line": 711,
       "name": "expFun_measurable",
       "kind": "theorem",
       "signature": "theorem expFun_measurable (t : \u211d) : Measurable (expFun t)",
@@ -28218,7 +28878,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 720,
+      "line": 721,
       "name": "expFun_continuous",
       "kind": "theorem",
       "signature": "theorem expFun_continuous (t : \u211d) : Continuous (expFun t)",
@@ -28229,7 +28889,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun_mul": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 725,
+      "line": 726,
       "name": "expFun_mul",
       "kind": "theorem",
       "signature": "theorem expFun_mul (s t : \u211d) : expFun s * expFun t = expFun (s + t)",
@@ -28240,7 +28900,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 733,
+      "line": 734,
       "name": "expFun_zero",
       "kind": "theorem",
       "signature": "theorem expFun_zero : expFun (0 : \u211d) = fun _ => 1",
@@ -28251,7 +28911,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun_conj": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 738,
+      "line": 739,
       "name": "expFun_conj",
       "kind": "theorem",
       "signature": "theorem expFun_conj (t : \u211d) : starRingEnd \u2102 \u2218 expFun t = expFun (-t)",
@@ -28262,7 +28922,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun_conj_mul": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 748,
+      "line": 749,
       "name": "expFun_conj_mul",
       "kind": "theorem",
       "signature": "theorem expFun_conj_mul (t : \u211d) : (starRingEnd \u2102 \u2218 expFun t) * expFun t = fun _ => 1",
@@ -28273,7 +28933,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 772,
+      "line": 773,
       "name": "spectralUnitaryOp",
       "kind": "def",
       "signature": "def spectralUnitaryOp (E : SpectralMeasure A hsa) (t : \u211d) : H \u2192L[\u2102] H",
@@ -28284,7 +28944,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryOp_inner_preserving": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 784,
+      "line": 785,
       "name": "spectralUnitaryOp_inner_preserving",
       "kind": "theorem",
       "signature": "theorem spectralUnitaryOp_inner_preserving (E : SpectralMeasure A hsa) (t : \u211d) (x y : H) : @inner \u2102 H _ (spectralUnitaryOp E t x) (spectralUnitaryOp E t y) = @inner \u2102 H _ x y",
@@ -28295,7 +28955,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryOp_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 823,
+      "line": 824,
       "name": "spectralUnitaryOp_surjective",
       "kind": "theorem",
       "signature": "theorem spectralUnitaryOp_surjective (E : SpectralMeasure A hsa) (t : \u211d) : Function.Surjective (spectralUnitaryOp E t)",
@@ -28306,7 +28966,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryGroup": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 850,
+      "line": 851,
       "name": "spectralUnitaryGroup",
       "kind": "def",
       "signature": "def spectralUnitaryGroup (E : SpectralMeasure A hsa) (t : \u211d) : UnitaryOp H",
@@ -28317,7 +28977,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryGroup_map_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 864,
+      "line": 865,
       "name": "spectralUnitaryGroup_map_add",
       "kind": "theorem",
       "signature": "theorem spectralUnitaryGroup_map_add (E : SpectralMeasure A hsa) (s t : \u211d) : (spectralUnitaryGroup E (s + t)).toClm = ((spectralUnitaryGroup E s).toClm).comp (spectralUnitaryGroup E t).toClm",
@@ -28328,7 +28988,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryGroup_map_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 888,
+      "line": 889,
       "name": "spectralUnitaryGroup_map_zero",
       "kind": "theorem",
       "signature": "theorem spectralUnitaryGroup_map_zero (E : SpectralMeasure A hsa) : spectralUnitaryGroup E 0 = UnitaryOp.one",
@@ -28339,7 +28999,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::norm_sq_unitaryOp_sub": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 917,
+      "line": 918,
       "name": "norm_sq_unitaryOp_sub",
       "kind": "theorem",
       "signature": "private theorem norm_sq_unitaryOp_sub (E : SpectralMeasure A hsa) (h : \u211d) (x : H) : \u2016(spectralUnitaryGroup E h).toClm x - x\u2016 ^ 2 = 2 * \u2016x\u2016 ^ 2 - 2 * RCLike.re (@inner \u2102 H _ x ((spectralUnitaryGroup E h).toClm x))",
@@ -28350,7 +29010,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryGroup_strong_continuity": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 950,
+      "line": 951,
       "name": "spectralUnitaryGroup_strong_continuity",
       "kind": "theorem",
       "signature": "theorem spectralUnitaryGroup_strong_continuity (E : SpectralMeasure A hsa) (x : H) : Continuous (fun t => (spectralUnitaryGroup E t).toClm x)",
@@ -28361,7 +29021,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryGroup_inner_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1209,
+      "line": 1210,
       "name": "spectralUnitaryGroup_inner_continuous",
       "kind": "theorem",
       "signature": "private theorem spectralUnitaryGroup_inner_continuous (E : SpectralMeasure A hsa) (x y : H) : Continuous (fun t => @inner \u2102 H _ y ((spectralUnitaryGroup E t).toClm x))",
@@ -28372,7 +29032,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StronglyContUnitaryGroup.generator_isSymmetric": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1226,
+      "line": 1227,
       "name": "StronglyContUnitaryGroup.generator_isSymmetric",
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_isSymmetric (G : StronglyContUnitaryGroup H) : (StronglyContUnitaryGroup.generator G).IsSymmetric",
@@ -28383,7 +29043,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::exp_diff_quot_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1287,
+      "line": 1288,
       "name": "exp_diff_quot_tendsto",
       "kind": "theorem",
       "signature": "private theorem exp_diff_quot_tendsto (\u03b1 : \u211d) : Filter.Tendsto (fun t : \u211d => (Complex.exp (Complex.I * (t : \u2102) * (\u03b1 : \u2102)) - 1) / (Complex.I * (t : \u2102))) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds (\u03b1 : \u2102))",
@@ -28394,7 +29054,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::exp_diff_quot_norm_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1345,
+      "line": 1346,
       "name": "exp_diff_quot_norm_le",
       "kind": "theorem",
       "signature": "private theorem exp_diff_quot_norm_le (\u03b1 : \u211d) (t : \u211d) (ht : t \u2260 0) : \u2016(Complex.exp (Complex.I * (t : \u2102) * (\u03b1 : \u2102)) - 1) / (Complex.I * (t : \u2102))\u2016 \u2264 |\u03b1|",
@@ -28405,7 +29065,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stoneQuotFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1412,
+      "line": 1413,
       "name": "stoneQuotFun",
       "kind": "def",
       "signature": "def stoneQuotFun (t : \u211d) : \u211d \u2192 \u2102",
@@ -28416,7 +29076,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stoneQuotFun_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1415,
+      "line": 1416,
       "name": "stoneQuotFun_continuous",
       "kind": "theorem",
       "signature": "theorem stoneQuotFun_continuous (t : \u211d) : Continuous (stoneQuotFun t)",
@@ -28427,7 +29087,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stoneQuotFun_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1421,
+      "line": 1422,
       "name": "stoneQuotFun_bdd",
       "kind": "theorem",
       "signature": "theorem stoneQuotFun_bdd (t : \u211d) : \u2203 (C : \u211d), \u2200 (s : \u211d), \u2016stoneQuotFun t s\u2016 \u2264 C",
@@ -28438,7 +29098,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stoneQuotFun_eq_div": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1440,
+      "line": 1441,
       "name": "stoneQuotFun_eq_div",
       "kind": "theorem",
       "signature": "private theorem stoneQuotFun_eq_div (t s : \u211d) : stoneQuotFun t s = (Complex.exp (Complex.I * (t : \u2102) * (s : \u2102)) - 1) / (Complex.I * (t : \u2102))",
@@ -28449,7 +29109,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stoneQuotFun_norm_le_abs": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1451,
+      "line": 1452,
       "name": "stoneQuotFun_norm_le_abs",
       "kind": "theorem",
       "signature": "theorem stoneQuotFun_norm_le_abs (t s : \u211d) : \u2016stoneQuotFun t s\u2016 \u2264 |s|",
@@ -28460,7 +29120,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stoneQuotFun_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1459,
+      "line": 1460,
       "name": "stoneQuotFun_tendsto",
       "kind": "theorem",
       "signature": "theorem stoneQuotFun_tendsto (s : \u211d) : Filter.Tendsto (fun t : \u211d => stoneQuotFun t s) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds (s : \u2102))",
@@ -28471,7 +29131,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::integralBoundedContinuous_congr_symbol": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1478,
+      "line": 1479,
       "name": "integralBoundedContinuous_congr_symbol",
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_congr_symbol (E : ProjectionValuedMeasure H) {f g : \u211d \u2192 \u2102} (hfg : f = g) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hfc : Continuous f) (hgc : Continuous g) : E.integralBoundedContinuous f hf hfc = E.integralBoundedContinuous g hg hgc",
@@ -28482,7 +29142,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::inner_integralBoundedContinuous_self_eq_integral": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1499,
+      "line": 1500,
       "name": "inner_integralBoundedContinuous_self_eq_integral",
       "kind": "theorem",
       "signature": "theorem inner_integralBoundedContinuous_self_eq_integral (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (v : H) : @inner \u2102 H _ v (E.integralBoundedContinuous f hf_bdd hfc v) = \u222b s, f s \u2202(BorelPVM.scalarPVMMeasureB E.toBorelPVM v)",
@@ -28493,7 +29153,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::norm_sq_integralBoundedContinuous_eq_integral": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1527,
+      "line": 1528,
       "name": "norm_sq_integralBoundedContinuous_eq_integral",
       "kind": "theorem",
       "signature": "theorem norm_sq_integralBoundedContinuous_eq_integral (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (v : H) : \u2016E.integralBoundedContinuous f hf_bdd hfc v\u2016 ^ 2 = \u222b s, \u2016f s\u2016 ^ 2 \u2202(BorelPVM.scalarPVMMeasureB E.toBorelPVM v)",
@@ -28502,20 +29162,9 @@
       "truncated": false,
       "reached_body": true
     },
-    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::integrable_sq_of_bddAbove_clampIntegrals": {
-      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1585,
-      "name": "integrable_sq_of_bddAbove_clampIntegrals",
-      "kind": "theorem",
-      "signature": "theorem integrable_sq_of_bddAbove_clampIntegrals (E : ProjectionValuedMeasure H) (x : H) (hx : BddAbove (Set.range (fun N : \u2115 => \u2016clampIntegral E N x\u2016))) : Integrable (fun s : \u211d => s ^ 2) (BorelPVM.scalarPVMMeasureB E.toBorelPVM x)",
-      "hash": "96dff339d791674f",
-      "length": 231,
-      "truncated": false,
-      "reached_body": true
-    },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::tendsto_integral_sq_sub_clampId": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1671,
+      "line": 1583,
       "name": "tendsto_integral_sq_sub_clampId",
       "kind": "theorem",
       "signature": "theorem tendsto_integral_sq_sub_clampId (E : ProjectionValuedMeasure H) (x : H) (hint : Integrable (fun s : \u211d => s ^ 2) (BorelPVM.scalarPVMMeasureB E.toBorelPVM x)) : Filter.Tendsto (fun N : \u2115 => \u222b s, \u2016(s : \u2102) - clampId N s\u2016 ^ 2 \u2202(BorelPVM.scalarPVMMeasureB E.toBorelPVM x)) Filter.atTop (nhds 0)",
@@ -28526,7 +29175,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stone_quotient_L2_convergence": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1713,
+      "line": 1625,
       "name": "stone_quotient_L2_convergence",
       "kind": "theorem",
       "signature": "theorem stone_quotient_L2_convergence (E : ProjectionValuedMeasure H) (x : H) (hint : Integrable (fun s : \u211d => s ^ 2) (BorelPVM.scalarPVMMeasureB E.toBorelPVM x)) : Filter.Tendsto (fun t : \u211d => \u222b s, \u2016stoneQuotFun t s - (s : \u2102)\u2016 ^ 2 \u2202(BorelPVM.scalarPVMMeasureB E.toBorelPVM x)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds 0)",
@@ -28537,7 +29186,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stone_quotient_eq_integral": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1761,
+      "line": 1673,
       "name": "stone_quotient_eq_integral",
       "kind": "theorem",
       "signature": "theorem stone_quotient_eq_integral (E : SpectralMeasure A hsa) (t : \u211d) (x : H) : ((t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((spectralUnitaryGroup E t).toClm x - x) = E.pvm.integralBoundedContinuous (stoneQuotFun t) (stoneQuotFun_bdd t) (stoneQuotFun_continuous t) x",
@@ -28548,7 +29197,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stone_quotient_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1823,
+      "line": 1735,
       "name": "stone_quotient_tendsto",
       "kind": "theorem",
       "signature": "theorem stone_quotient_tendsto (E : SpectralMeasure A hsa) (x : H) (hx : x \u2208 A.domain) : Filter.Tendsto (fun t : \u211d => ((t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((spectralUnitaryGroup E t).toClm x - x)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds (A.toFun \u27e8x, hx\u27e9))",
@@ -28559,7 +29208,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::adjointDomain_antitone_of_extension": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2024,
+      "line": 1936,
       "name": "adjointDomain_antitone_of_extension",
       "kind": "theorem",
       "signature": "theorem adjointDomain_antitone_of_extension {S T : UnboundedOperator H} (hext : T.IsExtensionOf S) : (T.adjointDomain : Set H) \u2286 (S.adjointDomain : Set H)",
@@ -28570,7 +29219,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectral_stone_quot_conv": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2059,
+      "line": 1971,
       "name": "spectral_stone_quot_conv",
       "kind": "theorem",
       "signature": "theorem spectral_stone_quot_conv (E : SpectralMeasure A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : \u2200 (x : H) (hx : x \u2208 A.domain), \u2203 (y : H), Filter.Tendsto (fun (t : \u211d) => ((\u2191t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((G.U t).toClm x - x)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds y) \u2227 y = A.toFun \u27e8x, hx\u27e9",
@@ -28581,7 +29230,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralGenerator_extends_borel": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2114,
+      "line": 2026,
       "name": "spectralGenerator_extends_borel",
       "kind": "theorem",
       "signature": "theorem spectralGenerator_extends_borel (E : SpectralMeasure A hsa) (hE : E.RepresentsBorel A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) (h_stone_quot_conv : \u2200 (x : H) (hx : x \u2208 A.domain), \u2203 (y : H), Filter.Tendsto (fun (t : \u211d) => ((\u2191t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((G.U t).toClm x - x)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds y) \u2227 y = A.toFun \u27e8x, hx\u27e9) : G.generator.IsExtensionOf A",
@@ -28592,7 +29241,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralGenerator_extends_borel_unconditional": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2156,
+      "line": 2068,
       "name": "spectralGenerator_extends_borel_unconditional",
       "kind": "theorem",
       "signature": "theorem spectralGenerator_extends_borel_unconditional (E : SpectralMeasure A hsa) (hE : E.RepresentsBorel A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : G.generator.IsExtensionOf A",
@@ -28603,7 +29252,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralGenerator_restriction_borel": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2167,
+      "line": 2079,
       "name": "spectralGenerator_restriction_borel",
       "kind": "theorem",
       "signature": "theorem spectralGenerator_restriction_borel (E : SpectralMeasure A hsa) (hE : E.RepresentsBorel A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) (h_stone_quot_conv : \u2200 (x : H) (hx : x \u2208 A.domain), \u2203 (y : H), Filter.Tendsto (fun (t : \u211d) => ((\u2191t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((G.U t).toClm x - x)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds y) \u2227 y = A.toFun \u27e8x, hx\u27e9) : A.IsExtensionOf G.generator",
@@ -28614,7 +29263,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralGenerator_restriction_borel_unconditional": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2226,
+      "line": 2138,
       "name": "spectralGenerator_restriction_borel_unconditional",
       "kind": "theorem",
       "signature": "theorem spectralGenerator_restriction_borel_unconditional (E : SpectralMeasure A hsa) (hE : E.RepresentsBorel A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : A.IsExtensionOf G.generator",
@@ -28625,7 +29274,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_forward_borel": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2239,
+      "line": 2151,
       "name": "stones_theorem_forward_borel",
       "kind": "theorem",
       "signature": "theorem stones_theorem_forward_borel (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint) (E : SpectralMeasure A hsa) (hE : E.RepresentsBorel A hsa) (h_stone_quot_conv : \u2200 (G : StronglyContUnitaryGroup H), (\u2200 t, G.U t = spectralUnitaryGroup E t) \u2192 \u2200 (x : H) (hx : x \u2208 A.domain), \u2203 (y : H), Filter.Tendsto (fun (t : \u211d) => ((\u2191t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((G.U t).toClm x - x)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds y) \u2227 y = A.toFun \u27e8x, hx\u27e9) : \u2203 (G : StronglyContUnitaryGroup H), G.generator.IsExtensionOf A \u2227 ",
@@ -28636,7 +29285,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_forward_borel_unconditional": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2267,
+      "line": 2179,
       "name": "stones_theorem_forward_borel_unconditional",
       "kind": "theorem",
       "signature": "theorem stones_theorem_forward_borel_unconditional (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint) (E : SpectralMeasure A hsa) (hE : E.RepresentsBorel A hsa) : \u2203 (G : StronglyContUnitaryGroup H), G.generator.IsExtensionOf A \u2227 A.IsExtensionOf G.generator",
@@ -28647,7 +29296,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StronglyContUnitaryGroup.generator_shiftByScalarI_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2329,
+      "line": 2241,
       "name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective (G : StronglyContUnitaryGroup H) : Function.Surjective ((G.generator).shiftByScalar (-Complex.I))",
@@ -28658,7 +29307,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2547,
+      "line": 2459,
       "name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective (G : StronglyContUnitaryGroup H) : Function.Surjective ((G.generator).shiftByScalar Complex.I)",
@@ -28669,7 +29318,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_reverse": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2659,
+      "line": 2571,
       "name": "stones_theorem_reverse",
       "kind": "theorem",
       "signature": "theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) : (StronglyContUnitaryGroup.generator G).IsSelfAdjoint",
@@ -28680,7 +29329,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2774,
+      "line": 2686,
       "name": "stones_theorem",
       "kind": "theorem",
       "signature": "theorem stones_theorem (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H) (h_reverse_sa : \u2200 (G : StronglyContUnitaryGroup H), (\u03a6.symm G).val.IsSelfAdjoint) (h_forward_gen : \u2200 (A : { A : UnboundedOperator H // A.IsSelfAdjoint }), (\u03a6 A).generator = A.val) : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H), (\u2200 (G : StronglyContUnitaryGroup H), (\u03a6.symm G).val.IsSelfAdjoint) \u2227 (\u2200 (A : { A : UnboundedOperator H // A.IsSelfAdjoint }), (\u03a6",
@@ -28691,7 +29340,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2852,
+      "line": 2764,
       "name": "StonesBijectionNontrivialProperty",
       "kind": "def",
       "signature": "def StonesBijectionNontrivialProperty (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_hH : \u00ac Subsingleton H) : Prop",
@@ -28702,7 +29351,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3026,
+      "line": 2880,
       "name": "StonesBijectionNontrivialProperty.equiv",
       "kind": "def",
       "signature": "noncomputable def StonesBijectionNontrivialProperty.equiv {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H",
@@ -28713,7 +29362,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_symm_isSelfAdjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3037,
+      "line": 2891,
       "name": "StonesBijectionNontrivialProperty.equiv_symm_isSelfAdjoint",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_symm_isSelfAdjoint {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (G : StronglyContUnitaryGroup H) : (h.equiv.symm G).val.IsSelfAdjoint",
@@ -28724,7 +29373,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_generator": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3048,
+      "line": 2902,
       "name": "StonesBijectionNontrivialProperty.equiv_generator",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_generator {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) : (h.equiv A).generator = A.val",
@@ -28735,7 +29384,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_bijective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3060,
+      "line": 2914,
       "name": "StonesBijectionNontrivialProperty.equiv_bijective",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_bijective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) : Function.Bijective h.equiv",
@@ -28746,7 +29395,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3069,
+      "line": 2923,
       "name": "StonesBijectionNontrivialProperty.equiv_injective",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_injective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) : Function.Injective h.equiv",
@@ -28757,7 +29406,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3078,
+      "line": 2932,
       "name": "StonesBijectionNontrivialProperty.equiv_surjective",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_surjective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) : Function.Surjective h.equiv",
@@ -28768,7 +29417,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_symm_generator_round_trip": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3092,
+      "line": 2946,
       "name": "StonesBijectionNontrivialProperty.equiv_symm_generator_round_trip",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_symm_generator_round_trip {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (G : StronglyContUnitaryGroup H) : (h.equiv (h.equiv.symm G)).generator = (h.equiv.symm G).val",
@@ -28779,7 +29428,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_map_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3104,
+      "line": 2958,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_map_zero",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_map_zero {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) : (h.equiv A).U 0 = UnitaryOp.one",
@@ -28790,7 +29439,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_norm_preserving": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3117,
+      "line": 2971,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_norm_preserving",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_norm_preserving {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (t : \u211d) (x : H) : \u2016((h.equiv A).U t).toClm x\u2016 = \u2016x\u2016",
@@ -28801,7 +29450,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3129,
+      "line": 2983,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_injective",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_injective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (t : \u211d) : Function.Injective ((h.equiv A).U t).toClm",
@@ -28812,7 +29461,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_strong_continuity": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3141,
+      "line": 2995,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_strong_continuity",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_strong_continuity {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (x : H) : Continuous (fun t : \u211d => ((h.equiv A).U t).toClm x)",
@@ -28823,7 +29472,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_map_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3153,
+      "line": 3007,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_map_add",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_map_add {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (s t : \u211d) : ((h.equiv A).U (s + t)).toClm = (((h.equiv A).U s).toClm).comp ((h.equiv A).U t).toClm",
@@ -28834,7 +29483,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::zeroUnboundedOperator_ofSubsingleton": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3163,
+      "line": 3017,
       "name": "zeroUnboundedOperator_ofSubsingleton",
       "kind": "def",
       "signature": "private def zeroUnboundedOperator_ofSubsingleton [Subsingleton H] : UnboundedOperator H",
@@ -28845,7 +29494,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::defaultSelfAdjoint_ofSubsingleton": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3177,
+      "line": 3031,
       "name": "defaultSelfAdjoint_ofSubsingleton",
       "kind": "def",
       "signature": "private def defaultSelfAdjoint_ofSubsingleton [Subsingleton H] : { A : UnboundedOperator H // A.IsSelfAdjoint }",
@@ -28856,7 +29505,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::defaultUnitaryGroup_ofSubsingleton": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3204,
+      "line": 3058,
       "name": "defaultUnitaryGroup_ofSubsingleton",
       "kind": "def",
       "signature": "private def defaultUnitaryGroup_ofSubsingleton [Subsingleton H] : StronglyContUnitaryGroup H",
@@ -28867,7 +29516,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::subsingleton_UnboundedOperator": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3222,
+      "line": 3076,
       "name": "subsingleton_UnboundedOperator",
       "kind": "instance",
       "signature": "private instance subsingleton_UnboundedOperator [Subsingleton H] : Subsingleton (UnboundedOperator H)",
@@ -28878,7 +29527,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::subsingleton_SelfAdjointSubtype": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3250,
+      "line": 3104,
       "name": "subsingleton_SelfAdjointSubtype",
       "kind": "instance",
       "signature": "private instance subsingleton_SelfAdjointSubtype [Subsingleton H] : Subsingleton { A : UnboundedOperator H // A.IsSelfAdjoint }",
@@ -28889,7 +29538,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::subsingleton_UnitaryOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3257,
+      "line": 3111,
       "name": "subsingleton_UnitaryOp",
       "kind": "instance",
       "signature": "private instance subsingleton_UnitaryOp [Subsingleton H] : Subsingleton (UnitaryOp H)",
@@ -28900,7 +29549,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::subsingleton_StronglyContUnitaryGroup": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3269,
+      "line": 3123,
       "name": "subsingleton_StronglyContUnitaryGroup",
       "kind": "instance",
       "signature": "private instance subsingleton_StronglyContUnitaryGroup [Subsingleton H] : Subsingleton (StronglyContUnitaryGroup H)",
@@ -28911,7 +29560,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_unconditional_of_subsingleton": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3290,
+      "line": 3144,
       "name": "stones_theorem_unconditional_of_subsingleton",
       "kind": "theorem",
       "signature": "private theorem stones_theorem_unconditional_of_subsingleton [Subsingleton H] : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H), (\u2200 (G : StronglyContUnitaryGroup H), (\u03a6.symm G).val.IsSelfAdjoint) \u2227 (\u2200 (A : { A : UnboundedOperator H // A.IsSelfAdjoint }), (\u03a6 A).generator = A.val)",
@@ -28922,7 +29571,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_unconditional": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3343,
+      "line": 3197,
       "name": "stones_theorem_unconditional",
       "kind": "theorem",
       "signature": "theorem stones_theorem_unconditional : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H), (\u2200 (G : StronglyContUnitaryGroup H), (\u03a6.symm G).val.IsSelfAdjoint) \u2227 (\u2200 (A : { A : UnboundedOperator H // A.IsSelfAdjoint }), (\u03a6 A).generator = A.val)",

@@ -150,6 +150,7 @@ import PhysProof.Analysis.UnboundedOperator.Spectrum
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Analysis.UnboundedOperator.BorelPVM
 import PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus
+import PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
 import PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Analysis.UnboundedOperator.DyadicFiltration
@@ -850,3 +851,26 @@ assert_pure_kernel PhysProof.QuantumDarwinism.singleRail_hBek_all_iff_regime
 -- Known exceptions are suppressed with @[nolint linterName] at their definition site.
 -- Files using @[nolint sorryInDef/barePropField] must import PhysProof.Linter.
 #lint only vacuousDecl sorryInDef barePropField impossibleInstance synTaut checkUnivs in PhysProof
+
+-- Borel unbounded calculus: audit in the complete environment, including sibling imports.
+assert_pure_kernel PhysProof.BorelPVM.unbOperatorB
+assert_pure_kernel PhysProof.BorelPVM.inner_unbOpB
+assert_pure_kernel PhysProof.BorelPVM.eq_unbOperatorB_of_representsBW
+assert_pure_kernel PhysProof.BorelPVM.spectral_theoremB_operator
+assert_pure_kernel PhysProof.BorelPVM.unbOperatorB_isSelfAdjoint
+assert_pure_kernel PhysProof.BorelPVM.norm_unbOpB_sq
+assert_pure_kernel PhysProof.BorelPVM.spectral_correspondenceB
+assert_pure_kernel PhysProof.BorelPVM.idOp_eq_unbOperatorB_dirac_one
+assert_pure_kernel PhysProof.BorelPVM.idOp_ne_unbOperatorB_dirac_neg
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.pvmUnbOperator_eq_unbOperatorB
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.pvmUnbOperator_isSelfAdjoint
+assert_pure_kernel PhysProof.integrable_sq_of_bddAbove_clampIntegrals
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.clampedIntegralUnbounded_eq_pvmUnbOperator
+assert_pure_kernel PhysProof.pvmRepresentsC_iff_pvmRepresentsBorel
+assert_pure_kernel PhysProof.SpectralMeasure.representsBW_toBorelPVM
+assert_pure_kernel PhysProof.SpectralMeasure.toBorelPVM_eq_lift
+assert_pure_kernel PhysProof.SpectralMeasure.ofBorelCalculus
+assert_pure_kernel PhysProof.SpectralMeasure.representsBorel_of_structure
+assert_pure_kernel PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB
+assert_pure_kernel PhysProof.diagOpMax_eq_unbOperatorB
+assert_pure_kernel PhysProof.diag_representsBW

@@ -168,6 +168,7 @@ stones_theorem_bijection_nontrivial_axiom, an axiom-discharged result, not a sor
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
+import PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
 import Mathlib.MeasureTheory.Integral.ExpDecay
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Util.AssertNoSorry
@@ -1574,95 +1575,6 @@ theorem norm_sq_integralBoundedContinuous_eq_integral
           integral_complex_ofReal
   exact_mod_cast key
 
-/-- **Second-moment integrability on the clamp domain**: if the clamped
-integrals stay norm-bounded at `x` — i.e. `x` lies in the domain of the
-clamp calculus, which through the s771 `SpectralMeasure.represents` field
-IS `D(A)` — then `s ↦ s²` is integrable against the scalar spectral
-measure `μ_x`. The clamped energies
-`∫ ‖clampId N‖² dμ_x = ‖(∫ clampId N dE) x‖²` are uniformly bounded
-(isometry + hypothesis) and `‖clampId N s‖² → s²` pointwise, so Fatou
-bounds the second moment. -/
-theorem integrable_sq_of_bddAbove_clampIntegrals
-    (E : ProjectionValuedMeasure H) (x : H)
-    (hx : BddAbove (Set.range (fun N : ℕ => ‖clampIntegral E N x‖))) :
-    Integrable (fun s : ℝ => s ^ 2)
-      (BorelPVM.scalarPVMMeasureB E.toBorelPVM x) := by
-  obtain ⟨B, hB⟩ := hx
-  have henergy : ∀ N : ℕ,
-      ∫ s, ‖clampId N s‖ ^ 2 ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x)
-        ≤ B ^ 2 := by
-    intro N
-    rw [← norm_sq_integralBoundedContinuous_eq_integral E (clampId N)
-      (clampId_bdd N) (clampId_continuous N) x]
-    exact pow_le_pow_left₀ (norm_nonneg _) (hB ⟨N, rfl⟩) 2
-  have hclamp_int : ∀ N : ℕ,
-      Integrable (fun s : ℝ => ‖clampId N s‖ ^ 2)
-        (BorelPVM.scalarPVMMeasureB E.toBorelPVM x) := by
-    intro N
-    refine (integrable_const ((N : ℝ) ^ 2)).mono'
-      (((clampId_continuous N).norm.pow 2).aestronglyMeasurable) ?_
-    refine Filter.Eventually.of_forall fun s => ?_
-    rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
-    exact pow_le_pow_left₀ (norm_nonneg _) (norm_clampId_le N s) 2
-  have hlin : ∀ N : ℕ,
-      ∫⁻ s, ENNReal.ofReal (‖clampId N s‖ ^ 2)
-          ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x)
-        ≤ ENNReal.ofReal (B ^ 2) := by
-    intro N
-    rw [← ofReal_integral_eq_lintegral_ofReal (hclamp_int N)
-      (Filter.Eventually.of_forall fun s => by positivity)]
-    exact ENNReal.ofReal_le_ofReal (henergy N)
-  have hpt : ∀ s : ℝ, Filter.Tendsto
-      (fun N : ℕ => ENNReal.ofReal (‖clampId N s‖ ^ 2)) Filter.atTop
-      (nhds (ENNReal.ofReal (s ^ 2))) := by
-    intro s
-    apply tendsto_atTop_of_eventually_const (i₀ := ⌈|s|⌉₊)
-    intro N hN
-    have habs : |s| ≤ (N : ℝ) :=
-      le_trans (Nat.le_ceil _) (Nat.cast_le.mpr hN)
-    rw [clampId_of_abs_le N habs, Complex.norm_real, Real.norm_eq_abs,
-      sq_abs]
-  have hmeas : ∀ N : ℕ, Measurable
-      (fun s : ℝ => ENNReal.ofReal (‖clampId N s‖ ^ 2)) := fun N =>
-    (((clampId_continuous N).norm.pow 2).measurable).ennreal_ofReal
-  have hfatou := MeasureTheory.lintegral_liminf_le
-    (μ := BorelPVM.scalarPVMMeasureB E.toBorelPVM x) hmeas
-  have hliminf_pt : (fun s : ℝ => Filter.liminf
-      (fun N : ℕ => ENNReal.ofReal (‖clampId N s‖ ^ 2)) Filter.atTop)
-      = fun s : ℝ => ENNReal.ofReal (s ^ 2) := by
-    funext s
-    exact (hpt s).liminf_eq
-  have hbnd : Filter.liminf (fun N : ℕ =>
-      ∫⁻ s, ENNReal.ofReal (‖clampId N s‖ ^ 2)
-        ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x)) Filter.atTop
-      ≤ ENNReal.ofReal (B ^ 2) := by
-    calc Filter.liminf (fun N : ℕ =>
-        ∫⁻ s, ENNReal.ofReal (‖clampId N s‖ ^ 2)
-          ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x)) Filter.atTop
-        ≤ Filter.liminf (fun _ : ℕ => ENNReal.ofReal (B ^ 2))
-            Filter.atTop :=
-          Filter.liminf_le_liminf (Filter.Eventually.of_forall hlin)
-      _ = ENNReal.ofReal (B ^ 2) := Filter.liminf_const _
-  have hfin : ∫⁻ s, ENNReal.ofReal (s ^ 2)
-      ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x) < ⊤ := by
-    calc ∫⁻ s, ENNReal.ofReal (s ^ 2)
-        ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x)
-        = ∫⁻ s, Filter.liminf
-            (fun N : ℕ => ENNReal.ofReal (‖clampId N s‖ ^ 2))
-            Filter.atTop
-            ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x) := by
-          rw [hliminf_pt]
-      _ ≤ Filter.liminf (fun N : ℕ =>
-            ∫⁻ s, ENNReal.ofReal (‖clampId N s‖ ^ 2)
-              ∂(BorelPVM.scalarPVMMeasureB E.toBorelPVM x))
-            Filter.atTop := hfatou
-      _ ≤ ENNReal.ofReal (B ^ 2) := hbnd
-      _ < ⊤ := ENNReal.ofReal_lt_top
-  refine ⟨(continuous_pow 2).aestronglyMeasurable, ?_⟩
-  rw [MeasureTheory.hasFiniteIntegral_iff_ofReal
-    (Filter.Eventually.of_forall fun s => by positivity)]
-  exact hfin
-
 /-- **The clamp-tail second moments vanish**:
 `∫ ‖s − clampId N s‖² dμ_x → 0` as `N → ∞`, for any state with finite
 second moment. Dominated convergence: the clamp deficit is `≤ |s|`
@@ -2889,17 +2801,15 @@ def StonesBijectionNontrivialProperty
       via Borel functional calculus, and the generator of that group
       agrees with `A`.
 
-    **Why this is a principled Mathlib-debt axiom, not a proof surrogate.**
-    Mathlib v4.30 has `ContinuousFunctionalCalculus` for bounded
-    operators (C*-algebras) but lacks the full **Borel functional
-    calculus for unbounded self-adjoint operators** needed to construct
-    `e^{itA}` when `A` is unbounded. The reverse direction is complete
-    in PhysProof (`stones_theorem_reverse`, ~200 lines, sorry-free). The
-    forward direction's Bochner integral construction is partially
-    proved (`stones_theorem_forward_borel` takes a hypothesis about Stone
-    quotient convergence; `spectralGenerator_extends_borel` is a sorry'd
-    dominated-convergence step). The gap is Mathlib's lack of a
-    `BorelFunctionalCalculus` for unbounded operators.
+    **Remaining construction work.** `BorelGradeUnbounded` now provides the
+    unbounded Borel calculus and self-adjointness, with the clamp and truncation
+    identifications. The reverse direction is `stones_theorem_reverse`.
+    Retiring this axiom still requires the Borel-grade exponential-group
+    construction, its generator identification, and uniqueness of a unitary
+    group from its generator. The latter can be proved by differentiating
+    `‖U(t)x - V(t)x‖²` on the common generator domain and then using density;
+    it does not require another spectral theorem. These are in-house proof
+    tasks, not a wait for an upstream calculus. No axiom is retired here.
 
     **Nontrivial-case gate.** The hypothesis `hH : ¬ Subsingleton H`
     gates the axiom, because the trivial (`Subsingleton H`) case is
@@ -2909,38 +2819,16 @@ def StonesBijectionNontrivialProperty
     *spectral-theoretic content* of the theorem, not the structural
     triviality of the `H = {0}` case.
 
-    **Why iter-12 cannot retire this axiom the way iter-5 retired
-    `jost_point_total_reflection_axiom`.** Iter-5 retired C because
-    the topological half of C's content (`negI_in_identityComponent`)
-    was provable from existing sorry-free infrastructure. Stone's
-    forward direction has *no* parallel sorry-free witness — it IS the
-    Mathlib gap (Borel functional calculus for unbounded self-adjoint
-    operators). So this iter-12 upgrade does *not* retire the axiom;
-    it makes the axiom's conclusion structurally typed as a named
-    property (mirroring iter-6/iter-11) and enables Path β consequences
-    (bijection projection, generator agreement, norm preservation,
-    etc.) to be stated uniformly against the property.
+    **Historical decomposition attempt.** Session 336 considered replacing
+    this bundled axiom with smaller unproved bridges. Merely splitting an
+    axiom would not reduce the trust assumptions. Its description of group
+    uniqueness as essentially Stone's theorem was too strong: the derivative
+    argument above is a separate elementary route, still to be formalized.
 
-    **Session 336 decomposition attempt (POSTMORTEM):** an attempt was
-    made to replace this single axiom with a composition of
-    `spectral_theorem` (existing) + smaller axioms for (a) Stone-quotient
-    dominated convergence and (b) uniqueness of unitary group from
-    generator. The decomposition does not shrink the trust-level depth:
-    showing `Function.Bijective` of the forward map requires *uniqueness*
-    of the unitary group from its generator, which is itself essentially
-    Stone's theorem (forward direction = Hahn-Hellinger spectral theorem
-    + Stone-Bochner construction). The axioms compose at the same trust
-    level, and the resulting proof has more surface area than the single
-    bundled axiom. Until Mathlib ships
-    `UnboundedContinuousFunctionalCalculus.exists_unique_unitary_group`,
-    a decomposed form is NOT preferable to the single axiom.
-
-    **Retirement path.** When Mathlib ships a Borel functional calculus
-    for unbounded self-adjoint operators (tracked upstream as
-    `UnboundedContinuousFunctionalCalculus` or similar), replace this
-    axiom with a direct proof constructing `Φ` from `stones_theorem_forward_borel`
-    and `stones_theorem_reverse` composed with uniqueness of the
-    generator.
+    **Retirement path.** Construct the Borel-grade exponential group using
+    the bounded multiplication and adjoint laws, prove the generator is the
+    operator from `BorelGradeUnbounded`, and prove group uniqueness. Combine
+    those theorems with `stones_theorem_reverse` to construct the bijection.
 
     References:
     - Stone, *Ann. Math.* 33 (1932), 643-648.
@@ -2952,55 +2840,21 @@ axiom stones_theorem_bijection_nontrivial_axiom
     [CompleteSpace H] (_hH : ¬ Subsingleton H) :
     StonesBijectionNontrivialProperty H _hH
 
-/-! ### Session 336 decomposition attempt — POSTMORTEM
+/-! ### Session 336 decomposition attempt — historical correction
 
-An attempt was made to decompose `stones_theorem_bijection_nontrivial_axiom`
-into smaller, more localized axioms. The intended decomposition was:
+Session 336 proposed decomposing `stones_theorem_bijection_nontrivial_axiom`
+into spectral existence, quotient convergence, and group uniqueness axioms.
+The decomposition was not landed because replacing one admission with several
+would not prove the missing mathematics.
 
-* Use existing `spectral_theorem` axiom (gives unique spectral measure
-  `E` for any self-adjoint `A`).
-* Use existing `stones_theorem_reverse` (sorry-free) for the
-  generator-is-self-adjoint direction.
-* Introduce a new smaller axiom `stones_quotient_convergence_axiom` for
-  the dominated-convergence step blocking `stones_theorem_forward_borel`.
-* Introduce a new smaller axiom `stones_unitary_uniqueness_axiom` for
-  the fact that two strongly continuous unitary groups with equal
-  generators are equal.
-* Compose into a real `theorem` for the bijection.
-
-**Why this was abandoned (session 336).** The decomposed form has
-*more axiomatic surface area* than the bundled form, not less:
-
-1. The `stones_unitary_uniqueness_axiom` is essentially Stone's theorem
-   itself in disguise: showing `G₁.generator = G₂.generator → G₁ = G₂`
-   for strongly continuous unitary groups requires either (i) the full
-   spectral / Borel functional calculus to recover `G_i = e^{itA}` from
-   each generator and conclude equality, or (ii) Stone-Hille-Yosida
-   semigroup uniqueness (which Mathlib v4.30 also lacks for unbounded
-   self-adjoint generators).
-
-2. The `stones_quotient_convergence_axiom` is the dominated-convergence
-   step that `stones_theorem_forward_borel` already passes through as a
-   conditional-form hypothesis. Lifting it to an axiom does not shrink
-   the trust-level depth.
-
-3. The bundled axiom `stones_theorem_bijection_nontrivial_axiom` covers
-   exactly the spectral-theoretic content. Splitting it adds bridge
-   plumbing without reducing the upstream Mathlib gap.
-
-**Verdict:** keep the single bundled axiom until Mathlib ships
-`UnboundedContinuousFunctionalCalculus`. The named upstream referent is
-`Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unbounded`
-(does not exist in v4.30; bounded variant lives at
-`Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital`).
-
-Estimated LOC for full retirement once Mathlib catches up:
-* ~80 LOC for the forward direction wiring (`spectralUnitaryGroup` +
-  `spectralGenerator_extends_borel`/`_restriction` composed via
-  `spectral_theorem`'s `∃!` witness).
-* ~40 LOC for the `Equiv` plumbing (`Equiv.ofBijective` after proving
-  injectivity from generator-uniqueness and surjectivity from forward
-  existence).
+The later Borel calculus now supplies the spectral and unbounded-operator
+construction. Group uniqueness does not require the full Stone theorem:
+one can differentiate the squared distance of two trajectories on the common
+generator domain, use self-adjointness to show the derivative vanishes, and
+extend equality by density. This is a proof route, not a theorem supplied by
+this module. The remaining Borel forward port and uniqueness proof are named
+in-house tasks. The old estimate conditioned on a future Mathlib calculus is
+superseded; it was not a verified implementation estimate.
 -/
 
 /-! ### Path β — sub-statements provable from any

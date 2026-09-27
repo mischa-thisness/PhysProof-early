@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-25T19:21:21.649706",
+  "generated": "2026-09-27T13:38:40.380510",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -2138,6 +2138,14 @@
       "plain": {
         "text": "A spectral filter assigns a gain to each energy channel. A uniform gain limit\nbounds the whole operator, and combining gains before applying the filter\nagrees with combining the resulting outputs for the same spectral measure.\nFiltering by one gain and then another agrees with filtering once by the product\nof the two gains.",
         "confidence": 92,
+        "breaks": null,
+        "svg": null
+      }
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean": {
+      "plain": {
+        "text": "An energy filter may amplify high energies without any fixed ceiling. It acts\nonly on states whose amplified output still has finite norm. Increasing finite cutoffs\nconverge to that operator, and the clamp and truncation recipes give the same\nanswer on exactly the same states. Self-adjointness also verifies that the\nadjoint has no extra states hidden outside this domain.",
+        "confidence": 94,
         "breaks": null,
         "svg": null
       }
@@ -22580,7 +22588,7 @@
   "stats": {
     "files_with_references": 276,
     "files_with_narratives": 361,
-    "files_with_plain": 415,
+    "files_with_plain": 416,
     "total_entries": 1319,
     "by_type": {
       "PAPER": 1103,

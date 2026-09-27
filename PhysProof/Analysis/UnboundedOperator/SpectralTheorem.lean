@@ -262,15 +262,16 @@ pure kernel — `assert_pure_kernel` below is the check.
 
 **Non-degeneracy, honestly stated.** The predicate unfolds definitionally to
 `PVMRepresentsBorel T E.pvm` (`representsBorel_iff`), whose model is
-`pvmRepresentsBorel_self`. A model at THIS level — a value of type
-`SpectralMeasure (pvmUnbOperator E idℂ _) hsa` — is not yet available: it
-needs self-adjointness of `pvmUnbOperator` (the open s902 item (a)) and a
-`PVMRepresentsC` tie for it. Named here rather than papered over. -/
+`pvmRepresentsBorel_self`. The downstream `BorelGradeUnbounded` module
+provides the structure-level model `SpectralMeasure.ofBorelCalculus`, using
+self-adjointness and the equality of the clamp and truncation calculi. Its
+`SpectralMeasure.representsBorel_of_structure` proves this predicate for every
+legacy spectral measure without changing the published consumer signatures. -/
 def SpectralMeasure.RepresentsBorel (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) : Prop :=
   PVMRepresentsBorel T E.pvm
 
-/-- The twin is exactly `PVMRepresentsBorel` of the carried PVM. -/
+/-- Definitional unfolding: the twin is `PVMRepresentsBorel` of the carried PVM. -/
 theorem SpectralMeasure.representsBorel_iff (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) :
     E.RepresentsBorel T hsa ↔ PVMRepresentsBorel T E.pvm := Iff.rfl

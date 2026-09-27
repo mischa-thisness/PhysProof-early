@@ -1260,7 +1260,9 @@ measurable symbols, with independent bounds on `f`, `g`, and the product. This i
 twin of the all-sets `ProjectionValuedMeasure.pvmBorelOp_mul` (`SpectralMeasure.lean`),
 proved again at this grade rather than transferred. All-sets PVMs restrict along
 `toBorelPVM`, but no map goes back, so a transfer would cover only restrictions. The PVM
-that `spectral_theoremB` constructs is not known to be one.
+that `spectral_theoremB` constructs is not known to be one. Results do transfer in the
+other direction: restricting an all-sets PVM identifies its operators with the Borel
+ones, as proved in `BorelGradeUnbounded.lean`.
 
 The argument is the all-sets one, step for step. Every projection it forms is on a
 measurable set.
@@ -2111,6 +2113,36 @@ example (E : BorelPVM H) {S : Set ℝ} (hS : MeasurableSet S) :
 #check @norm_offDiagOpB_apply_sq
 #check @offDiagOpB_indicator_mul
 
+/-! ## Agreement with the uniformly continuous step-approximation calculus -/
+
+/-- Polarisation: an operator whose diagonal reads are the Borel diagonal integrals has
+the Borel off-diagonal integrals as its matrix elements. -/
+theorem inner_eq_offDiagIntegralB_of_diag (E : BorelPVM H) (f : ℝ → ℂ) (A : H →L[ℂ] H)
+    (hdiag : ∀ v, @inner ℂ H _ v (A v) = ∫ t, f t ∂(scalarPVMMeasureB E v)) (x y : H) :
+    @inner ℂ H _ x (A y) = offDiagIntegralB E f x y := by
+  simp only [offDiagIntegralB, ← hdiag, map_add, map_sub, map_smul, inner_add_left,
+    inner_add_right, inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right,
+    Complex.conj_I]
+  ring_nf
+  rw [Complex.I_sq]
+  ring
+
+/-- Diagonal read of the stepApprox calculus. -/
+theorem inner_integralBoundedB_self (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ)
+    (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f) (x : H) :
+    @inner ℂ H _ x (integralBoundedB E f C hC hf huc x)
+      = ∫ t, f t ∂(scalarPVMMeasureB E x) :=
+  tendsto_nhds_unique (inner_integralBoundedB_eq_lim E f C hC hf huc x x)
+    (tendsto_pvmSumB_self_integral E f C hC hf huc x)
+
+/-- **The two Borel-grade bounded calculi are one operator** on their common class. -/
+theorem integralBoundedB_eq_offDiagOpB (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ)
+    (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f) :
+    integralBoundedB E f C hC hf huc = offDiagOpB E f huc.continuous.measurable hf :=
+  eq_offDiagOpB_of_inner E f _ hf _
+    (inner_eq_offDiagIntegralB_of_diag E f _ (inner_integralBoundedB_self E f C hC hf huc))
+
+
 end BorelPVM
 
 end PhysProof
@@ -2234,3 +2266,8 @@ Filtering by one gain and then another agrees with filtering once by the product
 of the two gains.
 confidence: 92
 -/
+
+-- The bounded constructions agree without any project axiom.
+assert_pure_kernel PhysProof.BorelPVM.inner_eq_offDiagIntegralB_of_diag
+assert_pure_kernel PhysProof.BorelPVM.inner_integralBoundedB_self
+assert_pure_kernel PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB
