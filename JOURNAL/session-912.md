@@ -573,3 +573,38 @@ uploader stops if private auth-header creation fails. A second defect let
 the shell's `unknown` default hide a verified clean build; the fallback now
 checks build evidence and input freshness while preserving explicit failures.
 Six prerequisite regression tests pass; the real checkout evaluates to clean.
+
+## Reader-feedback revision — 2026-09-27
+
+**Failure observed.** Mischa did not understand the explainer and could not
+see the effect of changing its level. The original handler changed only a
+text block below both diagrams. Live reproduction put that explanation at
+2,191px in a 988px viewport: a successful text mutation was not a visible
+teaching interaction. The prior checks were insufficient for that experience.
+
+**Change.** Move the selected lesson before the plots and bring the selector
+and lesson into view together. Introduce the lowest state, allowed energies
+and a gap before the animation. Add three guided finite-window examples,
+direct explanations of axes and stacked dots, worked certificate numbers,
+and questions covering common misconceptions. Each level changes the lesson,
+diagram headings and relevant labels; the beginner certificate explains its
+energy-floor estimate without leading with a determinant.
+
+**Verification.** All eight chapter/level combinations render distinct
+lessons. At 320px, each selected lesson heading is visible and the page has
+no horizontal overflow. Guided reveals, cutoff reset, keyboard interaction
+and still-frame controls work. JavaScript checks and the dashboard build
+pass; the browser has no script errors. Independent mathematical review
+caught “smallest energy” overlooking the vacuum; the final text says
+“smallest fully revealed positive energy.” The separate certificate example,
+form-domain assumptions, outcome-versus-expectation distinction and proposed
+formalization status remain explicit.
+
+**Limit.** These checks establish behavior and visibility, not successful
+learning. Heartbeat 673 records that distinction. No Lean source or proof
+count changes. The standard production pipeline verifies publication.
+
+In plain language: the page now explains what the map means before asking
+the reader to navigate it, and changing the reading level changes the lesson
+in front of them. Confidence: 96/100. A visible lesson can still be confusing;
+only reader feedback can settle that.

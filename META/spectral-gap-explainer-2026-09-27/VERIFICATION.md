@@ -79,3 +79,27 @@ Six prerequisite tests pass, including repeated actual temporary-file
 creation, failure before network access, and current/stale build cases.
 Shell syntax passes. The real checkout evaluates to `clean` under an
 `unknown` environment default.
+
+## Reader-feedback revision — 2026-09-27
+
+The original level selector changed text below the diagrams: live reproduction
+placed the explanation at 2,191px in a 988px viewport. A DOM text-change check
+had missed this visibility failure. The lesson now precedes the diagrams;
+selection brings it and the control into view together.
+
+- All eight scene/level combinations visibly change lesson and diagram headings.
+- At 320px, all eight selected lesson headings are visible (top ~286px);
+  document width remains 320px.
+- Beginner mode explains plot axes and uses plain-language parameter labels;
+  the determinant readout appears at mathematical levels.
+- Guided examples select 0, 4 and 24 revealed pairs with corresponding prose.
+- Keyboard End sets N=12 and resets the new pair; manual reveal still works
+  while continuous playback is disabled.
+- Certificate examples explain the ~0.92 floor for epsilon=0.5 and why
+  epsilon=2.2 is inconclusive. Independent mathematical review completed.
+- JavaScript syntax, dashboard build and source validation pass. Browser error
+  log is empty. These checks do not establish that a reader has understood.
+- Continuous playback reaches 24 pairs and stops; the coaching text follows
+  the reveal and restores polite announcements on completion.
+- Local dashboard smoke: all hard assertions pass; the existing soft warning
+  about fallback content when D3 is deliberately blocked remains.
