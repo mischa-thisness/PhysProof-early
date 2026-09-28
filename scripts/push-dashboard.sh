@@ -67,12 +67,12 @@ fi
 GIT_HASH=$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 
 # Build payload to temp file to avoid shell quoting issues with large JSON
-PAYLOAD_FILE=$(umask 077 && mktemp /tmp/physproof-sync-XXXXXX.json)
+PAYLOAD_FILE=$(umask 077 && mktemp /tmp/physproof-sync-XXXXXX)
 CLEANUP_FILES="$PAYLOAD_FILE"
 trap 'rm -f $CLEANUP_FILES' EXIT
 
 # Deployment invokes this same helper before constructing the atlas snapshot.
-UNIVERSE_FILE=$(umask 077 && mktemp /tmp/physproof-universe-XXXXXX.json)
+UNIVERSE_FILE=$(umask 077 && mktemp /tmp/physproof-universe-XXXXXX)
 CLEANUP_FILES="$CLEANUP_FILES $UNIVERSE_FILE"
 bash scripts/refresh-dashboard-metrics.sh "$UNIVERSE_FILE"
 export UNIVERSE_FILE
@@ -1124,16 +1124,34 @@ if os.path.isfile('.session-briefing.md'):
 # written by scripts/lake-build.sh and `.build-clean-stamp` only exists after a
 # clean build, so between them the answer is already recorded.
 def _build_status_from_disk():
-    env = os.environ.get('BUILD_STATUS')
-    if env:
+    env = os.environ.get('BUILD_STATUS', '').strip()
+    # The shell's default 'unknown' is not evidence. Preserve explicit error
+    # or in-progress states, but even an explicit 'clean' needs a current stamp.
+    if env not in ('', 'unknown', 'clean'):
         return env
     try:
-        code = open('.last-build-output.exit').read().strip()
-    except Exception:
+        with open('.last-build-output.exit') as result:
+            code = result.read().strip()
+    except OSError:
         return 'unknown'
     if code != '0':
         return 'errors'
-    return 'clean' if os.path.exists('.build-clean-stamp') else 'unknown'
+    try:
+        stamp = os.stat('.build-clean-stamp').st_mtime_ns
+        if not os.path.isdir('PhysProof'):
+            return 'unknown'
+        inputs = [name for name in os.listdir('.')
+                  if name.endswith('.lean') or name.startswith('lakefile.')
+                  or name in ('lean-toolchain', 'lake-manifest.json')]
+        def unreadable(error):
+            raise error
+        for directory, _, names in os.walk('PhysProof', onerror=unreadable):
+            inputs.extend(os.path.join(directory, name) for name in names if name.endswith('.lean'))
+        if any(os.stat(name).st_mtime_ns > stamp for name in inputs):
+            return 'unknown'
+    except OSError:
+        return 'unknown'
+    return 'clean'
 
 def _git_hash_from_disk():
     env = os.environ.get('GIT_HASH')
@@ -1248,7 +1266,7 @@ fi
 echo "-> Pushing session journals..."
 # Use a temp file for the Python script to avoid bash double-quote escaping
 # issues with embedded \\n in curl -w and split() arguments.
-PUSH_SCRIPT=$(umask 077 && mktemp /tmp/physproof-push-XXXXXX.py)
+PUSH_SCRIPT=$(umask 077 && mktemp /tmp/physproof-push-XXXXXX)
 CLEANUP_FILES="$CLEANUP_FILES $PUSH_SCRIPT"
 cat > "$PUSH_SCRIPT" << 'PUSH_PY'
 import json, glob, re, os, subprocess, sys

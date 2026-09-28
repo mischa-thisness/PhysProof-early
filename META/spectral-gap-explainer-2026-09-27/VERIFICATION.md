@@ -64,3 +64,18 @@ These are pre-publication checks. `scripts/deploy-dashboard.sh` additionally
 checks fresh source metrics, Atlas compiler inputs, production rendering and
 live APIs. Deployment output and the live feed record publication results.
 
+## Publication-path repairs
+
+The publication check reproduced two older defects: BSD `mktemp` treated
+suffix-bearing templates as literal filenames, so a later heartbeat sync
+collided; and the shell's `unknown` build-status default masked recorded
+clean-build evidence. Publication scripts now use portable trailing-X
+templates. Heartbeat sync stops before network access if its private header
+file cannot be created or written. Unknown status falls back to build
+evidence, checking that no Lean/build input is newer than the clean stamp.
+Explicit failure states remain failures.
+
+Six prerequisite tests pass, including repeated actual temporary-file
+creation, failure before network access, and current/stale build cases.
+Shell syntax passes. The real checkout evaluates to `clean` under an
+`unknown` environment default.

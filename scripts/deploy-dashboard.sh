@@ -47,7 +47,7 @@ fi
 # Validate compiler freshness and the paired axiom census before publishing
 # any code. A previous atlas is not evidence for the current Lean checkout.
 ATLAS_DIR="$PROJECT_DIR/.proof-atlas"
-ATLAS_METRICS_FILE=$(umask 077 && mktemp /tmp/atlas-metrics-XXXXXX.json)
+ATLAS_METRICS_FILE=$(umask 077 && mktemp /tmp/atlas-metrics-XXXXXX)
 if ! bash "$PROJECT_DIR/scripts/refresh-dashboard-metrics.sh" "$ATLAS_METRICS_FILE"; then
     rm -f "$ATLAS_METRICS_FILE"
     echo "  ❌ Source metrics refresh failed — aborting before atlas construction."
@@ -764,7 +764,7 @@ fi
 
 # Layer 2: Extract and validate client-side JS from live page
 LAYER2_OK=true
-JS_TMP=$(mktemp /tmp/deploy-js-check-XXXXXX.js)
+JS_TMP=$(mktemp /tmp/deploy-js-check-XXXXXX)
 # Capture the exit status with `|| RC=$?`: under set -e a bare invocation
 # aborts the whole script when the extractor sys.exit(1)s (e.g. PROD_HTML
 # empty after a transient edge failure), making the graceful LAYER2_OK=false

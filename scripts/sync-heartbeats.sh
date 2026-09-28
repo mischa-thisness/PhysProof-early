@@ -79,9 +79,16 @@ fi
 
 cd "$PROJECT_DIR"
 
-HDR_FILE="$(umask 077 && mktemp /tmp/physproof-hb-hdr-XXXXXX.txt)"
+if ! HDR_FILE="$(umask 077 && mktemp /tmp/physproof-hb-hdr-XXXXXX)"; then
+    log_result "FAIL header-tempfile"
+    echo "  heartbeats.json sync failed: cannot create private auth headers" >&2
+    exit 1
+fi
 trap 'rm -f "$HDR_FILE"' EXIT
-printf 'X-Sync-Key: %s\n' "$SYNC_KEY" > "$HDR_FILE"
+if ! printf 'X-Sync-Key: %s\n' "$SYNC_KEY" > "$HDR_FILE"; then
+    log_result "FAIL header-write"
+    exit 1
+fi
 
 PAYLOAD_BYTES="$(wc -c < "$HB_FILE" | tr -d ' ')"
 

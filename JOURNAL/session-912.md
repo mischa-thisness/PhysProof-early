@@ -565,3 +565,11 @@ In plain language: two windows can show the same steps while the unseen
 staircases have different bottoms. The second scene shows what an argument
 about the entire staircase would need. Confidence: 94/100. The analogy omits
 domains; the equations and postgraduate text supply the actual assumptions.
+
+**Publication-path findings.** The dedicated heartbeat upload exposed a BSD
+`mktemp` collision caused by suffixes after the random template. The three
+publication scripts now use portable trailing-X templates, and the heartbeat
+uploader stops if private auth-header creation fails. A second defect let
+the shell's `unknown` default hide a verified clean build; the fallback now
+checks build evidence and input freshness while preserving explicit failures.
+Six prerequisite regression tests pass; the real checkout evaluates to clean.
