@@ -2,6 +2,7 @@
 # Exercise the real wrapper with a fake lake; no Lean or network commands run.
 set -euo pipefail
 REPO=$(cd "$(dirname "$0")/.." && pwd)
+BASH_BIN=$(command -v bash)
 CASE_DIR=$(mktemp -d "${TMPDIR:-/tmp}/physproof-envcheck-test.XXXXXX")
 trap 'rm -rf "$CASE_DIR"' EXIT
 mkdir -p "$CASE_DIR/bin" "$CASE_DIR/scripts" \
@@ -20,6 +21,21 @@ printf 'called\n' >> checker-calls
 echo 'Found 12 modules to check'
 case "${FAKE_MODE:-clean}" in
     clean) exit 0 ;;
+    hold)
+        python3 - <<'PY' > checker-fd8
+import os
+try:
+    os.fstat(8)
+except OSError:
+    print("closed")
+else:
+    print("inherited")
+PY
+        for ((i = 0; i < 100; i++)); do
+            [ ! -e checker-release ] || exit 0
+            sleep 0.05
+        done
+        echo 'error: fixture release timed out'; exit 1 ;;
     error) echo 'lean4checker found a problem in Fixture'; echo 'uncaught exception: fixture failure'; exit 1 ;;
     silent) echo 'fixture process stopped'; exit 3 ;;
     text_error) echo 'error: fixture rejection'; exit 0 ;;
@@ -38,7 +54,7 @@ run_expect() {
     local expected=$1
     shift
     local actual=0
-    bash scripts/envcheck.sh "$@" > report 2>&1 || actual=$?
+    "$BASH_BIN" scripts/envcheck.sh "$@" > report 2>&1 || actual=$?
     if [ "$actual" -ne "$expected" ]; then
         cat report
         echo "FAIL: expected exit $expected, got $actual ($*)" >&2
@@ -130,4 +146,93 @@ grep -q TIMEOUT report
 [ ! -f .envcheck-result ]
 run_expect 0 --summary --force
 grep -q TIMEOUT report
+
+# A real async cache miss must launch on a PATH with no setsid. Keep the
+# wrapper and process boundary real; only the expensive lake replay is fake.
+for command in bash cat sed flock python3 rm date grep head sleep nohup stat cut; do
+    ln -s "$(command -v "$command")" "$CASE_DIR/bin/$command"
+done
+export PATH="$CASE_DIR/bin"
+if command -v setsid >/dev/null 2>&1; then
+    echo 'FAIL: async fixture unexpectedly provides setsid' >&2
+    exit 1
+fi
+wait_for_replay() {
+    python3 - "$1" <<'PY'
+from pathlib import Path
+import sys
+import time
+expected = int(sys.argv[1])
+deadline = time.monotonic() + 5
+while time.monotonic() < deadline:
+    calls = Path("checker-calls").read_text().count("called\n")
+    result = Path(".envcheck-result")
+    if calls == expected and result.exists() and not Path(".envcheck.pid").exists():
+        break
+    time.sleep(0.05)
+else:
+    print("FAIL: async replay did not complete", file=sys.stderr)
+    for path in [Path("report"), Path(".envcheck.log")]:
+        if path.is_file():
+            print(path.read_text(), file=sys.stderr)
+    sys.exit(1)
+PY
+}
+call_count() {
+    python3 -c 'from pathlib import Path; print(Path("checker-calls").read_text().count("called\n"))'
+}
+export FAKE_MODE=clean
+before=$(call_count)
+run_expect 0 --async
+wait_for_replay "$((before + 1))"
+grep -q 'CLEAN (12 modules verified)' .envcheck-result
+grep -q 'CLEAN' .envcheck.log
+
+# A cache hit must not launch; --force must reach the detached child and
+# really replay identical artifacts instead of returning that same cache.
+before=$(call_count)
+run_expect 0 --async
+grep -q cached report
+[ "$(call_count)" -eq "$before" ]
+run_expect 0 --async --force
+wait_for_replay "$((before + 1))"
+
+# Hold a session-loop-style fd open while launching. The child must not
+# inherit it, and an in-flight replay must remain distinguishable from CLEAN.
+export FAKE_MODE=hold
+before=$(call_count)
+run_expect 0 --async --force 8>session-loop-lock
+python3 - <<'PY'
+from pathlib import Path
+import time
+deadline = time.monotonic() + 5
+while (not Path("checker-fd8").exists() or not Path("checker-fd8").read_text().strip()) and time.monotonic() < deadline:
+    time.sleep(0.05)
+assert Path("checker-fd8").read_text().strip() == "closed", "child inherited fd 8"
+PY
+run_expect 0 --async --force
+grep -q 'IN PROGRESS' report
+[ "$(call_count)" -eq "$((before + 1))" ]
+: > checker-release
+wait_for_replay "$((before + 1))"
+
+# Retain actual child diagnostics, not only a count from --summary.
+export FAKE_MODE=error
+before=$(call_count)
+run_expect 0 --async --force
+wait_for_replay "$((before + 1))"
+grep -q 'fixture failure' .envcheck.log
+
+# Missing child interpreter is a launch failure, never a successful STARTED
+# status. The already-running parent uses its captured absolute bash path.
+rm "$CASE_DIR/bin/bash"
+before=$(call_count)
+run_expect 1 --async --force
+grep -q 'LAUNCH FAILED' report
+if grep -q 'STARTED IN BACKGROUND' report; then
+    echo 'FAIL: failed launch reported STARTED' >&2
+    exit 1
+fi
+[ "$(call_count)" -eq "$before" ]
+grep -q 'bash' .envcheck.log
 printf 'envcheck wrapper: %s checks passed (fake checker only)\n' "$checks"

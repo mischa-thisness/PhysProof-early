@@ -58,6 +58,7 @@ STAMP_FILE=".lean4checker-stamp"
 RESULT_FILE=".envcheck-result"
 PID_FILE=".envcheck.pid"
 LOCK_FILE=".envcheck.lock"
+ASYNC_LOG=".envcheck.log"
 ENVCHECK_TIMEOUT="${ENVCHECK_TIMEOUT:-900}"
 # Each checker worker loads a large imported environment. LEAN_NUM_THREADS
 # does not control this separate pool; keep its default conservative.
@@ -209,34 +210,49 @@ if $ASYNC_MODE; then
     if replay_running; then
         HOLDER=""
         if [ -f "$PID_FILE" ]; then
-            HOLDER=" (pid $(cat "$PID_FILE" 2>/dev/null), started $(stat -c '%y' "$PID_FILE" 2>/dev/null | cut -d. -f1))"
+            HOLDER=" (pid $(cat "$PID_FILE" 2>/dev/null), started $({ stat -c '%y' "$PID_FILE" 2>/dev/null || stat -t '%Y-%m-%d %H:%M:%S' -f%Sm "$PID_FILE" 2>/dev/null; } | cut -d. -f1))"
         fi
         emit_verdict "Environment replay: IN PROGRESS${HOLDER} — NOT verified this session"
         exit 0
     fi
-    # Detached so it outlives this session start. `setsid` + `nohup`: the
-    # replay routinely outlives the harness's task-reaping window, and it must
-    # not inherit any inherited lock fd (cf. the s786 op-daemon wedge).
-    # --force propagates, or the child would just re-read the cache we are
-    # explicitly bypassing and report a verdict no kernel produced.
-    # s826: `8>&-` added. The comment above has named this requirement since the
-    # s786 op-daemon wedge and the code had never implemented it — the detached
-    # replay inherited fd 8 (`session-loop.sh`'s `exec 8>.session-loop.lock`)
-    # and held the loop lock for the whole ~6-minute replay. Measured in s826:
-    # `lsof .session-loop.lock` named `lean4checker` and its three parents,
-    # PPID-reparented and detached, while a concurrent `session-loop.sh resume`
-    # printed "Another loop iteration is in progress" and exited 0 — the silent
-    # skip the s786 memory describes, from a different spawn.
-    if $FORCE; then
-        nohup setsid bash "$0" --summary --force >/dev/null 2>&1 </dev/null 8>&- &
-    else
-        nohup setsid bash "$0" --summary >/dev/null 2>&1 </dev/null 8>&- &
-    fi
+    # Python detaches portably (macOS has no setsid command) and reports exec
+    # failures before we claim STARTED. Close inherited lock descriptors,
+    # including session-loop's fd 8. Keep full child diagnostics: --summary
+    # would discard the checker's actual rejection text even with a log.
     PREV=$(cached_verdict)
+    PREV_TIME=$(cached_timestamp)
+    if ! ASYNC_PID=$(python3 - "$0" "$FORCE" "$ASYNC_LOG" <<'PY'
+import subprocess
+import sys
+
+log = None
+try:
+    log = open(sys.argv[3], "ab", buffering=0)
+    command = ["bash", sys.argv[1]]
+    if sys.argv[2] == "true":
+        command.append("--force")
+    child = subprocess.Popen(command, stdin=subprocess.DEVNULL,
+                             stdout=log, stderr=subprocess.STDOUT,
+                             start_new_session=True, close_fds=True)
+    print(child.pid)
+except OSError as error:
+    message = f"Environment replay launch failed: {error}\n"
+    sys.stderr.write(message)
+    if log is not None:
+        log.write(message.encode())
+    sys.exit(1)
+finally:
+    if log is not None:
+        log.close()
+PY
+    ); then
+        emit_verdict "Environment replay: LAUNCH FAILED — NOT verified (diagnostics: $ASYNC_LOG)"
+        exit 1
+    fi
     if [ -n "$PREV" ]; then
-        emit_verdict "Environment replay: STARTED IN BACKGROUND (oleans changed) — last completed verdict: $PREV [$(cached_timestamp)]"
+        emit_verdict "Environment replay: STARTED IN BACKGROUND (pid $ASYNC_PID; diagnostics: $ASYNC_LOG) — last completed verdict: $PREV [$PREV_TIME]"
     else
-        emit_verdict "Environment replay: STARTED IN BACKGROUND — no previous verdict on record"
+        emit_verdict "Environment replay: STARTED IN BACKGROUND (pid $ASYNC_PID; diagnostics: $ASYNC_LOG) — no previous verdict on record"
     fi
     exit 0
 fi
