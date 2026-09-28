@@ -238,13 +238,11 @@ TRIAGED_S739 = {
         "TRANSITIVE via WightmanTheory (frontier placeholder, Tier-4 "
         "honest-opaque pattern). No independent defect."),
     "mathlib_debt_spectralMeasure_vanishes_off_spectrum": (
-        "TRANSITIVE via SpectralMeasure. Its own statement is about "
-        "vanishing off the spectrum — which is exactly the tie the "
-        "decorative parameter fails to impose, so this axiom is currently "
-        "carrying by assumption what the type should carry by "
-        "construction. Disposition: the represents field landed s771 — the "
-        "revisit is now unblocked (the axiom may be restatable over the "
-        "tie; queue item, not ceremony scope)."),
+        "TRANSITIVE via SpectralMeasure. Proved in-house 2026-09-27 at the "
+        "original signature using BorelSpectralSupport: the representation "
+        "tie, local resolvent bounds, scalar measure support, and all-sets "
+        "projection monotonicity. The all-sets measure is a GIVEN hypothesis; "
+        "this conditional theorem does not assert its general existence."),
     "constructive_yang_mills_existence_axiom": (
         "TRANSITIVE via WightmanTheory — and the site where the "
         "decorative-parameter defect is most consequential. Its "

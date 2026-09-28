@@ -1,10 +1,10 @@
 {
  "query_scope": "declaring-module-v1",
- "generated": "2026-09-27T19:44:35.961305+00:00",
- "lean_max_mtime": 1790536570.9372685,
- "scanned": 20699,
- "pure": 19960,
- "impure_count": 739,
+ "generated": "2026-09-28T00:15:26.293631+00:00",
+ "lean_max_mtime": 1790553473.7668915,
+ "scanned": 20706,
+ "pure": 19969,
+ "impure_count": 737,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -2920,12 +2920,6 @@
     "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
    ]
   },
-  "PhysProof.bit_implies_it_unconditional": {
-   "module": "PhysProof.Targets.ItFromBitBridge",
-   "axioms": [
-    "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-   ]
-  },
   "PhysProof.bitmap_any_nonzero_tail_eq": {
    "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructure",
    "axioms": [
@@ -3809,12 +3803,6 @@
     "PhysProof.Spin10.instGroup",
     "PhysProof.Spin10.instTopologicalSpace",
     "PhysProof.compact_simple_classification"
-   ]
-  },
-  "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum": {
-   "module": "PhysProof.Targets.ItFromBitBridge",
-   "axioms": [
-    "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum"
    ]
   },
   "PhysProof.mem_gaugeOrbit_iff": {
@@ -7033,10 +7021,6 @@
    "PhysProof.instCompactSimpleLieGroupG\u2082",
    "PhysProof.instGroupG\u2082"
   ],
-  "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum": [
-   "PhysProof.bit_implies_it_unconditional",
-   "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-  ],
   "PhysProof.scan_iter_frame_0._native.native_decide.ax_1_1": [
    "PhysProof.scan_iter_frame_0",
    "PhysProof.scan_iter_frame_phase14"
@@ -7315,6 +7299,10 @@
   },
   "PhysProof.Analysis.UnboundedOperator.BorelPVM": {
    "pure": 91,
+   "impure": 0
+  },
+  "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport": {
+   "pure": 7,
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication": {
@@ -8506,8 +8494,8 @@
    "impure": 0
   },
   "PhysProof.Targets.ItFromBitBridge": {
-   "pure": 13,
-   "impure": 2
+   "pure": 15,
+   "impure": 0
   },
   "PhysProof.Targets.ItFromBitUAT": {
    "pure": 28,

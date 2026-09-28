@@ -757,19 +757,13 @@ def mathlibDebtItems : List String :=
       --     rational Hamiltonian descriptions. Five upstream gaps are
       --     itemized in the axiom docstring.
     "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-      -- Session 258 (name-declared Mathlib debt; ledgered s647).
-      -- The "supp(E) ⊆ σ(T)" half of the spectral theorem for unbounded
-      -- self-adjoint operators: if (a, b) ∩ σ(T) = ∅ then the PVM
-      -- projector vanishes on every S ⊆ (a, b). Reed-Simon Vol. I
-      -- Thm VII.2. Axiom in PhysProof/Targets/ItFromBitBridge.lean
-      -- (~line 359); dual of the `hE_support` hypothesis of
-      -- `it_from_bit_bridge`.
-      -- Charter (in-house) retirement plan:
-      --   * PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
-      --     (EXTEND, +~200 LOC, charter Layer 1): derive the
-      --     off-spectrum vanishing from the in-house resolvent /
-      --     spectral-measure construction (the s635-644 unbounded
-      --     spectrum chapter provides the resolvent machinery).
+      -- Retired in-house 2026-09-27 at the original type; keep the registry
+      -- identifier for tooling continuity. The theorem in ItFromBitBridge
+      -- uses BorelSpectralSupport.lean: bounded-band truncation, the sharp
+      -- shifted norm estimate, the resolvent inverse bound, and scalar
+      -- measure support. The given SpectralMeasure representation supplies
+      -- the operator tie; proj_subset_zero handles arbitrary subsets.
+      -- No all-sets spectral-existence assumption is used to prove support.
     -- Session 711 registry fix: 20 axioms whose own docstrings open
     -- "**Mathlib debt axiom**" (sessions 235/239) but which were never
     -- entered here, so the stratification scanner defaulted them to
@@ -848,7 +842,8 @@ def mathlibDebtItems : List String :=
       --     commuting family of unbounded self-adjoint operators, built
       --     on the in-house s635-644 spectral-measure chapter + Stone
       --     (StonesTheorem.lean). Sister consumer:
-      --     mathlib_debt_spectralMeasure_vanishes_off_spectrum (above).
+      --     mathlib_debt_spectralMeasure_vanishes_off_spectrum (above,
+      --     now a proved support theorem; existence remains separate).
       --     s771 pricing update: the structures now carry clamp-grade
       --     `represents` fields (approved prop-2026-07-27-001), so this
       --     build must also DISCHARGE the ties — the spectralMeasureH /

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-27T19:38:35.811817+00:00",
+  "generated": "2026-09-28T00:00:29.604893+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -39,6 +39,7 @@
     "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
     "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
     "PhysProof.Analysis.UnboundedOperator.BorelPVM",
+    "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport",
     "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication",
     "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
     "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
@@ -699,6 +700,14 @@
     {
       "from": "PhysProof.Analysis.UnboundedOperator.BorelPVM",
       "to": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport",
+      "to": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport",
+      "to": "PhysProof.Analysis.UnboundedOperator.Spectrum"
     },
     {
       "from": "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
@@ -3590,6 +3599,10 @@
     },
     {
       "from": "PhysProof.Targets.ItFromBitBridge",
+      "to": "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport"
+    },
+    {
+      "from": "PhysProof.Targets.ItFromBitBridge",
       "to": "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure"
     },
     {
@@ -4738,18 +4751,18 @@
     }
   ],
   "stats": {
-    "node_count": 448,
-    "edge_count": 1071,
-    "external_count": 315,
-    "total_bytes": 16466237,
-    "avg_bytes_per_module": 36755.0,
+    "node_count": 449,
+    "edge_count": 1074,
+    "external_count": 316,
+    "total_bytes": 16479583,
+    "avg_bytes_per_module": 36702.9,
     "root_count": 143,
     "leaf_count": 40,
     "max_fan_in": 173,
     "max_fan_out": 18,
     "subareas": {
       "Algebra": 6,
-      "Analysis": 70,
+      "Analysis": 71,
       "Axioms": 1,
       "Bridge": 1,
       "CategoryTheory": 1,
@@ -4986,6 +4999,10 @@
         8
       ],
       [
+        "PhysProof.Analysis.UnboundedOperator.Spectrum",
+        7
+      ],
+      [
         "PhysProof.Foundations.ItFromBit.ItFromBit",
         7
       ],
@@ -5003,10 +5020,6 @@
       ],
       [
         "PhysProof.Foundations.InformationTheory.CrossEntropyKL",
-        7
-      ],
-      [
-        "PhysProof.Foundations.Pregeometry.CausalSet",
         7
       ]
     ],

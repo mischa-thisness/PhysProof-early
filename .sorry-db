@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-27T13:38:19.385640",
+  "generated": "2026-09-27T18:00:11.831992",
   "stats": {
     "total": 8,
     "open": 7,
@@ -35535,7 +35535,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 85] [success] \u03b5-ball contradiction",
-      "line": 200,
+      "line": 201,
       "missing_typeclasses": [],
       "name": "theorem spectrum_avoids_gap",
       "reference": "Reed & Simon Vol I, Thm VII.2 (spectrum = support of spectral measure)",
@@ -35584,7 +35584,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 83] [success] structural, depends on spectrum_avoids_gap",
-      "line": 254,
+      "line": 255,
       "missing_typeclasses": [],
       "name": "theorem it_from_bit_bridge",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
@@ -35638,7 +35638,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 678,
+      "line": 673,
       "name": "theorem bit_implies_it_unconditional",
       "kind": "theorem",
       "decl_name": "bit_implies_it_unconditional",
@@ -41450,6 +41450,25 @@
           "type": "source"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean",
+      "id": "borel_spectral_support",
+      "label": "Spectral support from resolvents",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [
+        "bf_bridge"
+      ],
+      "blockedBy": [
+        "borel_grade_unbounded",
+        "spectrum"
+      ],
+      "desc": "Proves that spectral projection vanishes on intervals outside an operator's spectrum, using the bounded resolvent and the genuine Borel integration domain.",
+      "relevance": "Removes the spectral-support assumption used by the reverse It-from-Bit bridge at its original signature. The legacy corollary assumes an existing all-sets spectral measure; it does not construct one or prove the Stone correspondence.",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -55929,7 +55948,7 @@
           "type": "mathlib"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },

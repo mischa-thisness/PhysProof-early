@@ -1,10 +1,10 @@
 {
-  "generated": "2026-09-27T19:38:40.243210+00:00",
+  "generated": "2026-09-28T00:00:34.351264+00:00",
   "axioms": [
     {
       "name": "ArisesFromOrthogonalizingEvolution",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1730,
+      "line": 1725,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Axiom in MathLibDebt infrastructure"
@@ -324,15 +324,7 @@
     {
       "name": "margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1823,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
-    },
-    {
-      "name": "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-      "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 467,
+      "line": 1818,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -1314,7 +1306,6 @@
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
         "relu_discriminatory_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
@@ -1365,7 +1356,6 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
@@ -1483,7 +1473,6 @@
         "FmsMechanismHolds.placeholder",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "su_n_simply_connected_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "PatiSalamSpinIsomorphismHolds.placeholder",
@@ -1669,7 +1658,6 @@
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
         "multivariate_continuous_to_shallow_relu_uat_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
@@ -1722,7 +1710,6 @@
       "axioms_in_closure": [
         "hermitian_eigenvalues₀_continuous",
         "multivariate_continuous_to_shallow_relu_uat_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
@@ -1775,7 +1762,6 @@
       "axioms_in_closure": [
         "hermitian_eigenvalues₀_continuous",
         "multivariate_continuous_to_shallow_relu_uat_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
@@ -1826,7 +1812,6 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
@@ -1914,7 +1899,6 @@
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
         "multivariate_continuous_to_shallow_relu_uat_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
@@ -2017,7 +2001,6 @@
         "strongSubadditivity_axiom",
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
@@ -2117,7 +2100,6 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
@@ -2209,7 +2191,6 @@
         "constructive_yang_mills_existence_axiom",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "[open sorry in os_recon]",
@@ -2957,22 +2938,6 @@
       ]
     },
     {
-      "node_id": "band_gap",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "bf_bridge",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
       "node_id": "bounded_verification_asymmetry",
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
@@ -2998,8 +2963,7 @@
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3007,8 +2971,7 @@
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3016,8 +2979,7 @@
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3025,8 +2987,7 @@
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3034,8 +2995,7 @@
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3043,8 +3003,7 @@
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3052,8 +3011,7 @@
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3061,8 +3019,7 @@
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3070,8 +3027,7 @@
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3104,14 +3060,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "finite_dim_spectral",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
       ]
     },
     {
@@ -3256,8 +3204,7 @@
         "cubitt_perez_wolf_encoding",
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
-        "finite_lattice_gap_decidable_axiom",
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+        "finite_lattice_gap_decidable_axiom"
       ]
     },
     {
@@ -3266,14 +3213,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "sturm_count",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
       ]
     },
     {
@@ -3515,6 +3454,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "band_gap",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "bbn_deuterium_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3552,6 +3497,12 @@
     },
     {
       "node_id": "bell_theorem",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bf_bridge",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -3636,6 +3587,12 @@
     },
     {
       "node_id": "borel_spectral_measure",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "borel_spectral_support",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4044,6 +4001,12 @@
     },
     {
       "node_id": "falsifiability",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "finite_dim_spectral",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4943,6 +4906,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "sturm_count",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "super_dense_coding_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -5148,18 +5117,18 @@
     }
   ],
   "stats": {
-    "total_axioms": 149,
+    "total_axioms": 148,
     "by_level": {
-      "2": 54,
+      "2": 53,
       "3": 22,
       "4": 72,
       "5": 1
     },
-    "avg_trust_level": 2.02,
-    "avg_node_trust_level": 2.02,
-    "avg_axiom_level": 3.13,
-    "nodes_total": 458,
-    "nodes_at_level_0_1": 301,
+    "avg_trust_level": 2.01,
+    "avg_node_trust_level": 2.01,
+    "avg_axiom_level": 3.14,
+    "nodes_total": 459,
+    "nodes_at_level_0_1": 306,
     "nodes_at_level_3_plus": 113
   }
 }

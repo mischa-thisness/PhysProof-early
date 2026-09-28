@@ -131,6 +131,7 @@ import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
+import PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport
 import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
 
 set_option autoImplicit false
@@ -440,36 +441,30 @@ to the other requires *both* directions of Reed-Simon VII.2:
 
 The forward direction is taken as the hypothesis `hE_support` in the
 forward bridge `it_from_bit_bridge`. The reverse direction is the
-content of the axiom below — it is the other half of the spectral
+content of the theorem below — it is the other half of the spectral
 theorem (σ(T) = supp(E)). -/
 
-/-- **Mathlib-debt axiom (session 258):** The spectral measure vanishes
-    off the spectrum.
+/-- **Proved in-house (2026-09-27):** The spectral measure vanishes off the spectrum.
 
-    If no real number in `(a, b)` lies in `σ(T)`, then `E.pvm.proj` is
-    zero on any subset of `(a, b)`.
+If no real number in `(a, b)` lies in `σ(T)`, then `E.pvm.proj` is zero
+on every subset of that interval, including nonmeasurable subsets in this
+legacy all-sets structure. The original session-258 name and type are retained.
 
-    **Mathematical content.** This is the Reed-Simon Vol. I, Thm VII.2
-    identity `supp(E) = σ(T)` in its "⊆" direction: the support of the
-    spectral measure is contained in the spectrum. Combined with
-    `SpectralMeasureSupportsSpectrum` (the other direction), we have
-    the full spectral-theorem bridge.
+The Borel proof uses the bounded resolvent, a sharp bounded-band estimate
+on the true integration domain, and scalar measure support. The structure's
+representation field identifies its operator with the Borel construction;
+all-sets projection monotonicity gives the final subset statement.
 
-    **Why principled.** This is the dual of the `hE_support` hypothesis
-    used by `it_from_bit_bridge` / `spectrum_avoids_gap`. Instead of
-    parameterising each caller with the spectral theorem, we encapsulate
-    this single direction as a principled axiom. When Mathlib gains the
-    full spectral theorem for unbounded self-adjoint operators (work
-    in progress in `Mathlib.Analysis.InnerProductSpace.Spectrum`), this
-    axiom becomes a theorem.
-
-    Reference: Reed & Simon Vol. I, Thm VII.2. -/
-axiom mathlib_debt_spectralMeasure_vanishes_off_spectrum
+This proves `supp(E) ⊆ σ(T)` conditional on the given representation. It does
+not construct an all-sets measure for arbitrary continuous-spectrum operators.
+Reference: Reed & Simon Vol. I, Thm VII.2. -/
+theorem mathlib_debt_spectralMeasure_vanishes_off_spectrum
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (a b : ℝ) (_hab : a < b)
     (_hspec_empty : ∀ r : ℝ, r ∈ Set.Ioo a b → (↑r : ℂ) ∉ T.spectrum) :
-    ∀ S : Set ℝ, S ⊆ Set.Ioo a b → E.pvm.proj S = OrthogonalProjection.zero
+    ∀ S : Set ℝ, S ⊆ Set.Ioo a b → E.pvm.proj S = OrthogonalProjection.zero := by
+  exact E.proj_eq_zero_of_off_spectrum T hsa a b _hspec_empty
 
 /-- **PROVED (session 339):** An excited state above the gap
     gives nonzero projection on `Ici Δ`.
@@ -667,10 +662,10 @@ theorem mathlib_debt_spectralMeasure_Ici_nonzero_of_excited
     1. Take `Δ := (Δ₀ : ℝ)` as the continuous gap.
     2. Show `σ(T) ∩ (0, Δ₀) = ∅`: any rational `q ∈ σ(T) ∩ (0, Δ₀)` would
        give a valid spec `[0, q]` with excited state; applying `hgap`
-       yields `q ≥ Δ₀`, contradicting `q < Δ₀`. (This suffices because
-       σ(T) ∩ (0, Δ₀) contains a rational iff it is nonempty — rational
-       density + the fact that σ(T) is closed would extend it to irrational
-       points too; both are handled by the Mathlib-debt axiom below.)
+       yields `q ≥ Δ₀`, contradicting `q < Δ₀`. The explicit
+       `hrat_in_spec` hypothesis supplies rational spectral points near
+       positive real spectral points; closedness and rational density alone
+       would not justify that step.
     3. Apply `mathlib_debt_spectralMeasure_vanishes_off_spectrum` to
        conclude `E.pvm.proj S = 0` for any `S ⊆ (0, Δ₀)`.
     4. For the nonzero-excited-state clause `E.pvm.proj (Ici Δ₀) ≠ 0`,
@@ -767,3 +762,7 @@ assert_no_sorry mathlib_debt_spectralMeasure_Ici_nonzero_of_excited
 assert_no_sorry bit_implies_it_unconditional
 end PhysProof
 -- ============================================================
+
+-- These closures must remain axiom-free after retiring the support assumption.
+assert_pure_kernel PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum
+assert_pure_kernel PhysProof.bit_implies_it_unconditional

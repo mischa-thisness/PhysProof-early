@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-27T13:38:40.380510",
+  "generated": "2026-09-27T18:00:34.550725",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -2157,6 +2157,14 @@
         "confidence": 78,
         "breaks": "\"No instrument can exist\" is relative to ZFC+CH (Banach\u2013Kuratowski), not engineering; \"surveyable\" stands in for the Borel \u03c3-algebra, whose closure laws have no coastline counterpart.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M10 24 q6 -10 14 -4 t12 2 q6 8 -2 12 q-10 6 -18 0 q-8 -4 -6 -10 z\" stroke=\"var(--red)\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"10\" y1=\"14\" x2=\"36\" y2=\"38\" stroke=\"var(--red)\"/>\n  <line x1=\"36\" y1=\"14\" x2=\"10\" y2=\"38\" stroke=\"var(--red)\"/>\n  <text x=\"6\" y=\"48\" font-size=\"6\" fill=\"var(--red)\" stroke=\"none\">every conceivable region</text>\n  <rect x=\"48\" y=\"16\" width=\"24\" height=\"18\" rx=\"2\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <path d=\"M52 26 L57 31 L68 20\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <text x=\"46\" y=\"44\" font-size=\"6\" fill=\"var(--green)\" stroke=\"none\">surveyable (Borel)</text>\n  <line x1=\"12\" y1=\"60\" x2=\"68\" y2=\"60\" stroke=\"var(--text3)\"/>\n  <text x=\"10\" y=\"72\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">the corrected spec - all any theorem used</text></svg>"
+      }
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean": {
+      "plain": {
+        "text": "A spectral filter cannot find weight in a band outside the operator's spectrum.\nThe proof compares two estimates for a state selected by a narrow band: the\nbounded inverse demands more shifted output than that band permits. The only\npossibility is zero selected state. Measure support joins these local facts\nacross the interval; existing projection laws handle all its subsets.",
+        "confidence": 97,
+        "breaks": null,
+        "svg": null
       }
     },
     "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean": {
@@ -22588,7 +22596,7 @@
   "stats": {
     "files_with_references": 276,
     "files_with_narratives": 361,
-    "files_with_plain": 416,
+    "files_with_plain": 417,
     "total_entries": 1319,
     "by_type": {
       "PAPER": 1103,

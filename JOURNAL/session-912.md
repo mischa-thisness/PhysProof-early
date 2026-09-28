@@ -290,13 +290,12 @@ bound whose premise is derived rather than assumed.
 
 ## What should happen next
 
-1. **Probe the Borel-grade support lemma** (resolvent point ⇒ E(band) = 0) before claiming
-   that `mathlib_debt_spectralMeasure_vanishes_off_spectrum` can be discharged.
-   The prerequisite calculus and operator identities landed in the September 27 continuation.
-2. **Scope the Borel-grade Stone forward port and group uniqueness proof.**
+1. **Scope the Borel-grade Stone forward port and group uniqueness proof.**
+   The spectral-support axiom has now been retired at its original type in the
+   September 27 support continuation below.
    The bounded and unbounded calculi now supply the operators; the exponential group's
    generator identification and uniqueness remain unproved steps, not retired axioms.
-3. **Revise the objectivity-geometry paper's non-claim 3** (Papers/objectivity-geometry/index.html
+2. **Revise the objectivity-geometry paper's non-claim 3** (Papers/objectivity-geometry/index.html
    383–388 and its dashboard mirror). It must carry the new witness AND the counter-model:
    confinement alone does not imply hBek (`singleRail_dilute_breaks`).
 
@@ -459,3 +458,74 @@ fresh census and its self-tests pass: 20,699 scanned, 19,960 pure, 739 with
 non-kernel dependencies; the new module contributes 60 pure and zero impure
 censused declarations. Strict Atlas generation and the full test umbrella pass.
 The replay uses Lean's own kernel; it is not an independent kernel implementation.
+
+
+## Spectral-support retirement continuation — 2026-09-27
+
+**Goal and result.** Prove the original support statement without adding a
+measurability or nontriviality hypothesis. The former
+`mathlib_debt_spectralMeasure_vanishes_off_spectrum` is now a theorem at exactly
+its original public type. `bit_implies_it_unconditional`, its direct consumer,
+now has only standard kernel axioms in its transitive dependency closure.
+Its uniform-gap, rational-spectral approximation and support hypotheses stay
+unchanged. This does not establish a physical mass gap.
+
+**Construction.** `BorelSpectralSupport.lean` first proves domain membership and
+bounded-calculus identification on bounded bands. The shifted output on a
+band of radius ε has norm at most ε times the selected state's norm. The
+bounded resolvent gives the reverse estimate; ε = 1 / (2 * (‖R‖ + 1)) forces
+that state to vanish. Mathlib's scalar measure support lemmas extend local
+zero bands to the interval. The existing representation tie identifies the
+operator, and all-sets projection monotonicity handles arbitrary subsets.
+No existence theorem for all-sets spectral measures is used or asserted.
+
+**Verification and controls.** The targeted build passed at 2,942 jobs.
+The number operator supplies a genuine unbounded positive model: projections
+on every subset of `(0,1)` vanish. Its projection on `{1}` is independently
+proved nonzero, preserving the interval boundary. Target and consumer purity
+guards failed on the parent revision for exactly the named support axiom;
+they pass after replacement. The entire regression umbrella passes.
+An independent review found no blocking issue, statement weakening or cycle.
+The full-library build, final census and publication results are recorded in
+`META/spectral-support-retirement-2026-09-27/README.md` after verification.
+
+**Honest counts.** Source stratification falls from 149 to 148 axioms (one
+Level-2 assumption retired). The tracked-obligation header remains 649 done,
+7 live open and 32 permanent, plus one separately reported orphan. No sorry
+was closed or added; axiom retirement is a distinct kind of progress.
+
+**What worked / did not.** Local band localization avoided constructing an
+additional shifted unbounded operator. `Measure.measure_compl_support`
+reused Mathlib's countable-cover argument rather than duplicating it.
+Initial probes required explicit measurability annotations and indicator
+case splits; no mathematical premise was weakened to repair elaboration.
+A nearby stale explanation claiming closedness plus rational density supplies
+rational spectral points was corrected to name the actual `hrat_in_spec`
+hypothesis. The historical registry identifier remains for tooling continuity.
+
+**Next.** The Borel-grade Stone forward construction and uniqueness of a group
+from its generator remain open follow-on work. The Linux telemetry producer's
+adoption remains unverified because it was offline at the preceding check;
+this proof session does not claim a new remote check.
+
+In plain language: a spectral filter aimed entirely outside the spectrum
+selects no state. A narrow-band estimate and a bounded inverse leave zero as
+the only possible output; measure support extends this across the interval.
+Confidence: 97/100. The analogy omits the exact domain and limiting arguments.
+
+**Final verification.** The full build completed 8,760 jobs with exit 0;
+all six root linters passed. The positive controls compile and the deliberately
+false half-radius mutant is rejected for proof reasons. The fresh closure
+census and its ten hermetic fixtures pass: 20,706 declarations, 19,969 pure,
+737 impure. Both the retired-support theorem and its consumer are pure.
+The historical "genuine" classification is not a purity claim: its separate
+report remains 458 pure, 91 impure and five unresolved out of 554.
+
+The coverage scanner was also repaired to ignore Lean diagnostic strings,
+using the same lexer as stratification. Nine regression cases pass. This
+removes two false axiom entries, distinct from the one mathematical retirement;
+the matrix and stratification now agree at 148. Dependency-based experimental
+coverage is 59/148 (39.9%). The regression umbrella and relevant source/doc
+gates pass. The fresh Atlas covers 449 modules and 11,711 declarations; binary
+roundtrip passes, no compiled inputs are stale, and graph audit has zero errors.
+Its manifest-size and matrix-versus-datum coverage warnings remain visible.

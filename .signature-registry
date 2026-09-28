@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-27T13:38:41.028932",
+  "generated": "2026-09-27T18:00:35.249556",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -17491,6 +17491,83 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean::proj_mem_unbDomainB_of_boundedOn": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean",
+      "line": 24,
+      "name": "proj_mem_unbDomainB_of_boundedOn",
+      "kind": "theorem",
+      "signature": "theorem proj_mem_unbDomainB_of_boundedOn (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {S : Set \u211d} (hS : MeasurableSet S) {C : \u211d} (hb : \u2200 t \u2208 S, \u2016f t\u2016 \u2264 C) (x : H) : (E.proj S hS).toClm x \u2208 unbDomainB E f",
+      "hash": "19db963ba5eaa2a5",
+      "length": 207,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean::unbOpB_proj_of_boundedOn": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean",
+      "line": 37,
+      "name": "unbOpB_proj_of_boundedOn",
+      "kind": "theorem",
+      "signature": "theorem unbOpB_proj_of_boundedOn (E : BorelPVM H) (f : \u211d \u2192 \u2102) (hf : Measurable f) {S : Set \u211d} (hS : MeasurableSet S) {C : \u211d} (hb : \u2200 t \u2208 S, \u2016f t\u2016 \u2264 C) (hbs : \u2200 t, \u2016S.indicator (fun _ => (1 : \u2102)) t * f t\u2016 \u2264 C) (x : H) : unbOpB E f hf ((E.proj S hS).toClm x) = offDiagOpB E (fun t => S.indicator (fun _ => (1 : \u2102)) t * f t) ((measurable_const.indicator hS).mul hf) hbs x",
+      "hash": "98f9a0042c24e9c9",
+      "length": 368,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean::local_band_shift_bound": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean",
+      "line": 70,
+      "name": "local_band_shift_bound",
+      "kind": "theorem",
+      "signature": "theorem local_band_shift_bound (E : BorelPVM H) (r \u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) (x : H) : let S",
+      "hash": "663d4ddab2280b12",
+      "length": 86,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean::local_proj_zero_of_resolvent": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean",
+      "line": 126,
+      "name": "local_proj_zero_of_resolvent",
+      "kind": "theorem",
+      "signature": "theorem local_proj_zero_of_resolvent (E : BorelPVM H) (r : \u211d) (hr : (r : \u2102) \u2208 (unbOperatorB E id\u2102 id\u2102_measurable).resolventSet) : \u2203 \u03b5 : \u211d, 0 < \u03b5 \u2227 (E.proj (Set.Ioo (r - \u03b5) (r + \u03b5)) measurableSet_Ioo).toClm = 0",
+      "hash": "36b9263d9d7ffc3c",
+      "length": 209,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean::proj_eq_zero_of_local_bands": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean",
+      "line": 159,
+      "name": "proj_eq_zero_of_local_bands",
+      "kind": "theorem",
+      "signature": "theorem proj_eq_zero_of_local_bands (E : BorelPVM H) (a b : \u211d) (hlocal : \u2200 r \u2208 Ioo a b, \u2203 \u03b5 : \u211d, 0 < \u03b5 \u2227 E.proj (Ioo (r - \u03b5) (r + \u03b5)) measurableSet_Ioo = OrthogonalProjection.zero) : E.proj (Ioo a b) measurableSet_Ioo = OrthogonalProjection.zero",
+      "hash": "ac48a9dff110885e",
+      "length": 245,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean::proj_Ioo_eq_zero_of_off_spectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean",
+      "line": 194,
+      "name": "proj_Ioo_eq_zero_of_off_spectrum",
+      "kind": "theorem",
+      "signature": "theorem proj_Ioo_eq_zero_of_off_spectrum (E : BorelPVM H) (a b : \u211d) (hspec : \u2200 r \u2208 Set.Ioo a b, (r : \u2102) \u2209 (unbOperatorB E id\u2102 id\u2102_measurable).spectrum) : E.proj (Set.Ioo a b) measurableSet_Ioo = OrthogonalProjection.zero",
+      "hash": "f750855c00b5d5e7",
+      "length": 220,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean::SpectralMeasure.proj_eq_zero_of_off_spectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean",
+      "line": 215,
+      "name": "SpectralMeasure.proj_eq_zero_of_off_spectrum",
+      "kind": "theorem",
+      "signature": "theorem SpectralMeasure.proj_eq_zero_of_off_spectrum (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (a b : \u211d) (hspec : \u2200 r \u2208 Set.Ioo a b, (r : \u2102) \u2209 T.spectrum) (S : Set \u211d) (hS : S \u2286 Set.Ioo a b) : E.pvm.proj S = OrthogonalProjection.zero",
+      "hash": "a1c14d77fc06368a",
+      "length": 268,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean::mulLp_mem\u2113p": {
       "file": "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean",
       "line": 91,
@@ -30297,7 +30374,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::mathlibDebtCount": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1147,
+      "line": 1142,
       "name": "mathlibDebtCount",
       "kind": "def",
       "signature": "def mathlibDebtCount : \u2115",
@@ -30308,7 +30385,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::frontierResearchItems": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1176,
+      "line": 1171,
       "name": "frontierResearchItems",
       "kind": "def",
       "signature": "def frontierResearchItems : List String",
@@ -30319,7 +30396,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::frontierResearchCount": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1418,
+      "line": 1413,
       "name": "frontierResearchCount",
       "kind": "def",
       "signature": "def frontierResearchCount : \u2115",
@@ -30330,7 +30407,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::symMap_descent_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1447,
+      "line": 1442,
       "name": "symMap_descent_injective",
       "kind": "theorem",
       "signature": "theorem symMap_descent_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) (a : \u2a02[\u2102] (_ : Fin n), h) : PhysProof.symMap \u2102 h n a = 0 \u2192 ((addConGen (SymmetricPower.Rel \u2102 (Fin n) h)).mk' a : Sym[\u2102] (Fin n) h) = 0",
@@ -30341,7 +30418,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::elemMap_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1507,
+      "line": 1502,
       "name": "elemMap_injective",
       "kind": "theorem",
       "signature": "theorem elemMap_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (a : \u2a02[\u2102] (_ : Fin n), h) : PhysProof.elemMap \u2102 h n a = 0 \u2192 a = 0",
@@ -30352,7 +30429,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::antiExtLift_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1536,
+      "line": 1531,
       "name": "antiExtLift_injective",
       "kind": "theorem",
       "signature": "theorem antiExtLift_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (x : \u22c0[\u2102]^n h) : PhysProof.antiExtLift \u2102 h n x = 0 \u2192 x = 0",
@@ -30363,7 +30440,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::exterior_gramDet_quadForm_definite": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1571,
+      "line": 1566,
       "name": "exterior_gramDet_quadForm_definite",
       "kind": "theorem",
       "signature": "theorem exterior_gramDet_quadForm_definite (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} {\u03b1 : Type*} [Fintype \u03b1] (f : \u03b1 \u2192 Fin n \u2192 h) (c : \u03b1 \u2192 \u2102) (hQ : (\u2211 i : \u03b1, \u2211 j : \u03b1, starRingEnd \u2102 (c i) * c j * Matrix.det (Matrix.of (fun p q : Fin n => @inner \u2102 h _ (f i p) (f j q)))) = 0) : \u2211 i : \u03b1, c i \u2022 exteriorPower.\u03b9Multi \u2102 n (f i) = 0",
@@ -30374,7 +30451,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::stepFun_tendsto_continuous_of_finite_borel_measure": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1661,
+      "line": 1656,
       "name": "stepFun_tendsto_continuous_of_finite_borel_measure",
       "kind": "theorem",
       "signature": "theorem stepFun_tendsto_continuous_of_finite_borel_measure (\u03bc : MeasureTheory.Measure \u211d) [MeasureTheory.IsFiniteMeasure \u03bc] (f : \u211d \u2192 \u2102) (hf_cont : Continuous f) (_hf_bdd : \u2203 C : \u211d, \u2200 t, \u2016f t\u2016 \u2264 C) : \u2200\u1d50 t \u2202\u03bc, Filter.Tendsto (fun n : \u2115 => f ((\u230at * (2 : \u211d)^n\u230b : \u211d) / (2 : \u211d)^n)) Filter.atTop (nhds (f t))",
@@ -30385,7 +30462,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::OrthogonalizingEvolution": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1777,
+      "line": 1772,
       "name": "OrthogonalizingEvolution",
       "kind": "structure",
       "signature": "structure OrthogonalizingEvolution where meanEnergyJoules : \u211d durationSeconds : \u211d meanEnergyJoules_pos : 0 < meanEnergyJoules durationSeconds_pos : 0 < durationSeconds arises : ArisesFromOrthogonalizingEvolution meanEnergyJoules durationSeconds",
@@ -30396,7 +30473,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::piHbarHalfJouleSeconds": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1800,
+      "line": 1795,
       "name": "piHbarHalfJouleSeconds",
       "kind": "def",
       "signature": "noncomputable def piHbarHalfJouleSeconds : \u211d",
@@ -30407,7 +30484,7 @@
     },
     "PhysProof/Axioms/MathLibDebt.lean::margolus_levitin_bare_positivity_yields_false": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1853,
+      "line": 1848,
       "name": "margolus_levitin_bare_positivity_yields_false",
       "kind": "theorem",
       "signature": "theorem margolus_levitin_bare_positivity_yields_false (h : \u2200 E \u03c4 : \u211d, 0 < E \u2192 0 < \u03c4 \u2192 E * \u03c4 \u2265 piHbarHalfJouleSeconds) : False",
@@ -95868,7 +95945,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::FiniteSpectrumEmbedsInSpectrum": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 150,
+      "line": 151,
       "name": "FiniteSpectrumEmbedsInSpectrum",
       "kind": "def",
       "signature": "def FiniteSpectrumEmbedsInSpectrum (spec : FiniteSpectrum) {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (T : UnboundedOperator H) : Prop",
@@ -95879,7 +95956,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::SpectralMeasureSupportsSpectrum": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 184,
+      "line": 185,
       "name": "SpectralMeasureSupportsSpectrum",
       "kind": "def",
       "signature": "def SpectralMeasureSupportsSpectrum {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} (E : SpectralMeasure T hsa) : Prop",
@@ -95890,7 +95967,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::spectrum_avoids_gap": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 200,
+      "line": 201,
       "name": "spectrum_avoids_gap",
       "kind": "theorem",
       "signature": "theorem spectrum_avoids_gap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 : \u211d) (hgap : HasMassGap T hsa E \u0394) (r : \u211d) (hr_pos : 0 < r) (hr_lt : r < \u0394) (hr_spec : (r : \u2102) \u2208 T.spectrum) (hE_support : SpectralMeasureSupportsSpectrum E) : False",
@@ -95901,7 +95978,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::it_from_bit_bridge": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 254,
+      "line": 255,
       "name": "it_from_bit_bridge",
       "kind": "theorem",
       "signature": "theorem it_from_bit_bridge (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec T) (\u0394 : \u211d) (hgap : HasMassGap T hsa E \u0394) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203 e \u2208 spec, 2 \u2264 e) (h\u0394_large : 1 < \u0394) (hE_support : SpectralMeasureSupportsSpectrum E) : \u2203 \u0394_fin : Nat, FiniteSpectrumHasGap spec \u0394_fin",
@@ -95912,7 +95989,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::SpectralMeasureSupportsSpectrumB": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 307,
+      "line": 308,
       "name": "SpectralMeasureSupportsSpectrumB",
       "kind": "def",
       "signature": "def SpectralMeasureSupportsSpectrumB {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} (E : SpectralMeasureB T hsa) : Prop",
@@ -95923,7 +96000,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::spectrum_avoids_gapB": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 318,
+      "line": 319,
       "name": "spectrum_avoids_gapB",
       "kind": "theorem",
       "signature": "theorem spectrum_avoids_gapB (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasureB T hsa) (\u0394 : \u211d) (hgap : HasMassGapB T hsa E \u0394) (r : \u211d) (hr_pos : 0 < r) (hr_lt : r < \u0394) (hr_spec : (r : \u2102) \u2208 T.spectrum) (hE_support : SpectralMeasureSupportsSpectrumB E) : False",
@@ -95934,7 +96011,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::it_from_bit_bridgeB": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 345,
+      "line": 346,
       "name": "it_from_bit_bridgeB",
       "kind": "theorem",
       "signature": "theorem it_from_bit_bridgeB (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasureB T hsa) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec T) (\u0394 : \u211d) (hgap : HasMassGapB T hsa E \u0394) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203 e \u2208 spec, 2 \u2264 e) (h\u0394_large : 1 < \u0394) (hE_support : SpectralMeasureSupportsSpectrumB E) : \u2203 \u0394_fin : Nat, FiniteSpectrumHasGap spec \u0394_fin",
@@ -95945,7 +96022,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::RationalSpectrum": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 394,
+      "line": 395,
       "name": "RationalSpectrum",
       "kind": "abbrev",
       "signature": "abbrev RationalSpectrum",
@@ -95956,7 +96033,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::RationalSpectrumEmbedsInSpectrum": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 399,
+      "line": 400,
       "name": "RationalSpectrumEmbedsInSpectrum",
       "kind": "def",
       "signature": "def RationalSpectrumEmbedsInSpectrum (spec : RationalSpectrum) {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (T : UnboundedOperator H) : Prop",
@@ -95967,7 +96044,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::RationalSpectrumHasGap": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 412,
+      "line": 413,
       "name": "RationalSpectrumHasGap",
       "kind": "def",
       "signature": "def RationalSpectrumHasGap (spec : RationalSpectrum) (\u0394 : \u211a) : Prop",
@@ -95976,9 +96053,20 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Targets/ItFromBitBridge.lean::mathlib_debt_spectralMeasure_vanishes_off_spectrum": {
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 461,
+      "name": "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
+      "kind": "theorem",
+      "signature": "theorem mathlib_debt_spectralMeasure_vanishes_off_spectrum {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (a b : \u211d) (_hab : a < b) (_hspec_empty : \u2200 r : \u211d, r \u2208 Set.Ioo a b \u2192 (\u2191r : \u2102) \u2209 T.spectrum) : \u2200 S : Set \u211d, S \u2286 Set.Ioo a b \u2192 E.pvm.proj S = OrthogonalProjection.zero",
+      "hash": "941e3cb0cf74d1eb",
+      "length": 378,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Targets/ItFromBitBridge.lean::mathlib_debt_spectralMeasure_Ici_nonzero_of_excited": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 508,
+      "line": 503,
       "name": "mathlib_debt_spectralMeasure_Ici_nonzero_of_excited",
       "kind": "theorem",
       "signature": "theorem mathlib_debt_spectralMeasure_Ici_nonzero_of_excited {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 r : \u211d) (h\u0394_pos : 0 < \u0394) (hr_ge : \u0394 \u2264 r) (hr_spec : (\u2191r : \u2102) \u2208 T.spectrum) (hE_support : SpectralMeasureSupportsSpectrum E) (hgap_below : \u2200 S : Set \u211d, S \u2286 Set.Ioo 0 \u0394 \u2192 E.pvm.proj S = OrthogonalProjection.zero) (hzero : E.pvm.proj (Set.Ici \u0394) = OrthogonalProjection.zero) : False",
@@ -95989,7 +96077,7 @@
     },
     "PhysProof/Targets/ItFromBitBridge.lean::bit_implies_it_unconditional": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 678,
+      "line": 673,
       "name": "bit_implies_it_unconditional",
       "kind": "theorem",
       "signature": "theorem bit_implies_it_unconditional (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hgap : \u2203 \u0394\u2080 : \u211a, 0 < \u0394\u2080 \u2227 \u2200 (spec : RationalSpectrum), (0 : \u211a) \u2208 spec \u2192 (\u2203 e \u2208 spec, e \u2260 0) \u2192 RationalSpectrumEmbedsInSpectrum spec T \u2192 RationalSpectrumHasGap spec \u0394\u2080) (h0_spec : ((0 : \u211d) : \u2102) \u2208 T.spectrum) (hq_excited : \u2203 q : \u211a, 0 < q \u2227 ((\u2191q : \u211d) : \u2102) \u2208 T.spectrum) (hE_support : SpectralMeasureSupportsSpectrum E) (hrat_in_spec : \u2200 r : \u211d, 0 < r \u2192 (\u2191r : \u2102) \u2208 T.spectrum \u2192 \u2203 q : \u211a, 0 ",

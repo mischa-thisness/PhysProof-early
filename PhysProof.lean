@@ -151,6 +151,7 @@ import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Analysis.UnboundedOperator.BorelPVM
 import PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus
 import PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
+import PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport
 import PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Analysis.UnboundedOperator.DyadicFiltration
@@ -874,3 +875,10 @@ assert_pure_kernel PhysProof.SpectralMeasure.representsBorel_of_structure
 assert_pure_kernel PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB
 assert_pure_kernel PhysProof.diagOpMax_eq_unbOperatorB
 assert_pure_kernel PhysProof.diag_representsBW
+
+-- Spectral support retirement: check both the theorem and consumer in the full environment.
+assert_axiom_retired "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+assert_pure_kernel PhysProof.BorelPVM.local_proj_zero_of_resolvent
+assert_pure_kernel PhysProof.SpectralMeasure.proj_eq_zero_of_off_spectrum
+assert_pure_kernel PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum
+assert_pure_kernel PhysProof.bit_implies_it_unconditional
