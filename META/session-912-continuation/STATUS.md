@@ -20,8 +20,10 @@ historical and will not be overwritten.
   record their outcome: both timed out; full replay remains NOT VERIFIED.
 - [x] Regenerate copied compiler metadata rejected by Atlas's timestamp
   freshness gate: full build exit 0, 8760 jobs; zero stale/missing ileans.
-- [ ] Complete the standard deployment gates and record the result.
-- [ ] Commit and push the final journal and validation records.
+- [x] Complete the standard deployment gates and record the result: exit 0,
+  six live API routes verified, live Atlas and theorem detail match locally.
+- [x] Record final build, replay and deployment evidence in the journal and
+  machine-readable validation record.
 
 ## Preserved context
 
@@ -85,6 +87,11 @@ build and a completed replay are separate pieces of evidence.
   files regenerated, zero stale/missing ileans, tested source hashes unchanged.
   The existing scan-check module completed in 3588 seconds. Strict close-out
   guard passed again. Log: `/tmp/physproof-session-912-metadata-build.log`.
+- Standard deployment retry: exit 0; 450 Lean files and 843 journals synced,
+  session 912 verified, six live API routes passed. Atlas hash
+  `7b5b615df0e9`, 11926 nodes, 358919-byte gzip binary. Live node 2268 equals
+  the generated strong-convergence detail. Independent replay remains
+  unverified; publication does not change that verdict.
 
 ## Remaining verification limitation
 

@@ -37,7 +37,7 @@
   "environment_replay_processes_exited": true,
   "environment_replay_artifacts_changed_during_attempts": false,
   "live_heartbeat": {
-    "label": "675",
+    "label": "676",
     "http_status": 200,
     "expected_title_present": true
   },
@@ -47,7 +47,20 @@
     "first_attempt_exit": 2,
     "first_attempt_published_code": false,
     "first_attempt_blocker": "353 ilean timestamps older than fresh checkout sources",
-    "recovery": "normal full wrapper build passed; 353 metadata files regenerated; zero stale or missing ileans; no source, timestamp or gate edits"
+    "recovery": "normal full wrapper build passed; 353 metadata files regenerated; zero stale or missing ileans; no source, timestamp or gate edits",
+    "retry_exit": 0,
+    "verified_live": true,
+    "url": "https://physproof.thisness.us/",
+    "source_commit": "6a9af72e9dfe652d078da62bfeff30ef341de7d7",
+    "atlas_hash": "7b5b615df0e9",
+    "atlas_nodes": 11926,
+    "atlas_binary_gzip_bytes": 358919,
+    "live_api_routes_passed": 6,
+    "lean_files_synced": 450,
+    "journals_synced": 843,
+    "session_912_verified": true,
+    "new_theorem_live_node": 2268,
+    "new_theorem_live_detail_equals_local": true
   },
   "metadata_recovery_build": {
     "exit": 0,

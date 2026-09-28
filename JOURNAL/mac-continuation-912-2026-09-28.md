@@ -13,6 +13,7 @@ session-912 history or allocate a new number.
 Full build, test umbrella, concrete controls and independent code review pass.
 The fresh independent environment replay remains **NOT VERIFIED** after two
 bounded runs timed out; neither created a result cache.
+Standard deployment completed successfully and its live verification passed.
 
 ## What we proved
 
@@ -231,6 +232,22 @@ closures. The saved sample shows ARM64 IR-interpreter execution. The
 interpreter documentation records why the earlier fast substitution was
 removed; no substitute or proof change was made during this rebuild.
 
+The standard deployment retry exited 0 with every gate enabled. It synced
+450 Lean files and 843 session journals, then verified six live API routes,
+session 912 and the 358919-byte compressed Atlas binary. The live Atlas
+manifest matches the generated hash `7b5b615df0e9` (11926 nodes). An
+independent direct HTTP check also confirmed that live detail node 2268
+matches the complete local strong-convergence theorem record, including its
+full statement, operator-norm caveat and empty admission closure. The
+deployed source snapshot was `6a9af72e9`; subsequent close-out edits only
+record these results. Log: `/tmp/physproof-session-912-deploy-retry.log`.
+
+Pre-existing non-blocking coverage warnings remain visible: the narrative
+gate reports coverage gaps and stale underclaims but no overclaims, and
+Atlas reports 58 axioms covered by its dependency matrix without a
+datum-bearing closure. Neither warning is silently converted into evidence
+of empirical grounding. They do not alter the new theorem's verified guards.
+
 ## Files modified
 
 - `PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean`: theorem,
@@ -265,3 +282,9 @@ later metadata rebuild and its expensive bounded scan check. Its expected
 title and `latest_label: "675"` were independently read from the live API
 with direct HTTP 200. Both heartbeat entries and their signals were
 committed as `c3890f003` and pushed while compilation continued.
+
+Heartbeat 676, "Bounded filters, converging outputs", records the verified
+deployment, successful metadata rebuild and unchanged replay limitation.
+The standard bundlers changed only source-mtime comments in 23 generated
+paper assets; executable contents were byte-identical after those comments
+were excluded. That timestamp-only noise was removed from the final diff.
