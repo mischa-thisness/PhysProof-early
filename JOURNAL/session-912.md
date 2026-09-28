@@ -627,6 +627,14 @@ continuation does not retire the Stone bijection axiom.
 Validation: the final full build and the subsequent compiler-metadata rebuild
 both passed (8760 jobs), as did the test umbrella, proof controls and strict
 close-out guard. The metadata rebuild left zero stale or missing ileans.
-Independent environment replay remains **NOT VERIFIED** after bounded
+The initial environment replay attempts were **NOT VERIFIED**: the bounded
 900-second and 1800-second attempts timed out without producing a result
 cache. No admission was retired or reclassified.
+
+On the user's subsequent explicit full-replay request, an unrestricted
+single-worker run completed with exit 0: **CLEAN, all 450 modules** at
+`2026-09-28T22:37:26Z`. The before/after artifact fingerprints matched and
+the subsequent cache lookup confirmed unchanged artifacts. The complete
+receipt is `META/session-912-continuation/full-replay.json`. This uses Lean's
+own kernel, with imported dependencies and existing axioms still trusted;
+it does not rerun native-decision computations or change proof trust grades.

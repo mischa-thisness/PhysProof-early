@@ -11,8 +11,9 @@ session-912 history or allocate a new number.
 
 **Outcome:** one additive theorem proved and one replay-launch defect fixed.
 Full build, test umbrella, concrete controls and independent code review pass.
-The fresh independent environment replay remains **NOT VERIFIED** after two
-bounded runs timed out; neither created a result cache.
+The full project environment replay subsequently passed **450 modules** on
+the user's explicit follow-up request, with exit 0 and a stable artifact
+fingerprint. The two earlier bounded timeouts remain recorded below.
 Standard deployment completed successfully and its live verification passed.
 
 ## What we proved
@@ -169,8 +170,9 @@ exited 0: 39 sorrys, 32 permanent exemptions, 7 NOTE-documented, zero bare.
 
 The final full build exited 0: **8760 jobs**. The root import checks found zero
 errors in **12970 declarations plus 14549 generated declarations**, with all
-six linters passing. The independent replay timed out and is not reported as
-verified. The production module build passed with 2718 jobs
+six linters passing. The initial bounded replay attempts timed out; the
+completed follow-up is recorded at the end of this journal.
+The production module build passed with 2718 jobs
 (exit 0). Focused script
 tests: 37 checks passed; shell syntax and whitespace checks passed. After
 supplying local runtime dependencies, the complete `make test` rerun exited
@@ -199,9 +201,9 @@ Read-only inspection of the pinned checker explains substantial repeated
 work: each selected project module reloads its transitive imports before
 replaying its own declarations. A process sample observed import reads,
 not a launch deadlock. This diagnoses the workload, not a proof of eventual
-success. No third speculative retry, reduced-coverage substitute, timeout
-override or fabricated CLEAN verdict is used. Full independent environment
-replay remains a separate unresolved verification item; ordinary compilation,
+success. At this stage no third speculative retry, reduced-coverage
+substitute, timeout override or fabricated CLEAN verdict was used. Full
+environment replay remained unresolved; ordinary compilation,
 root purity guards and the focused controls passed.
 
 The first standard deployment attempt stopped before publishing code: Atlas
@@ -217,8 +219,8 @@ strict close-out guard passed again and all four tested source hashes are
 unchanged. No source or gate logic was changed for this recovery.
 Regeneration can also rewrite module `.olean`
 and `.c` outputs. The timed-out replay attempts therefore precede this
-artifact rebuild; neither the earlier tree nor the rebuilt tree has a
-completed independent replay verdict.
+artifact rebuild. At that point neither tree had a completed replay verdict;
+the explicit follow-up below verifies the regenerated tree.
 
 The metadata rebuild exposed an expensive pre-existing compilation step:
 `GapCorrectnessStructureScanChecks.lean` completed successfully in 3588
@@ -288,3 +290,35 @@ deployment, successful metadata rebuild and unchanged replay limitation.
 The standard bundlers changed only source-mtime comments in 23 generated
 paper assets; executable contents were byte-identical after those comments
 were excluded. That timestamp-only noise was removed from the final diff.
+
+## User-requested full replay follow-up — 2026-09-28
+
+The user then explicitly requested a full Lean replay. On source commit
+`c7aa7663b59d8e7a3e9d78996b7eb699889b3203`, the canonical wrapper ran with
+`--force`, `ENVCHECK_WORKERS=1`, `ENVCHECK_TIMEOUT=0` and
+`LEAN_NUM_THREADS=4`. The timeout override applies only to this invocation;
+the wrapper's default remains unchanged. No source or build artifacts were
+modified during the run.
+
+The checker completed after approximately 28 minutes, exiting **0** and
+reporting **CLEAN — 450 modules**. At `2026-09-28T22:37:26Z`, the wrapper
+saved the completed verdict under artifact fingerprint
+`487d1390bfc2d20067a69f66cf2be29be93a61c65563bb2da620e2e616b446c1`.
+Its before/after fingerprints matched; a subsequent canonical cache lookup
+confirmed the current artifacts still match. The full receipt, pinned
+checker/toolchain identity and exact output are preserved in
+`META/session-912-continuation/full-replay.json` and `full-replay.txt`.
+
+All 450 source modules have matching compiled artifacts, with no missing or
+orphaned modules. Stored private declarations are included. This is replay
+using Lean's own kernel, not an independent kernel implementation: unsafe
+and partial declarations are skipped, external dependencies supply imported
+environments, and axioms remain assumptions. In particular, native-decision
+computations are not rerun or promoted to pure-kernel proofs, and intentional
+`sorryAx` admissions remain admitted.
+
+**In plain language:** the inspector finished revisiting every project room
+and accepted the eligible work inside. The inspection still relies on the
+building's imported foundations and declared assumptions. Confidence: 94/100;
+the room analogy does not represent declaration dependency order or kernel
+reduction rules.

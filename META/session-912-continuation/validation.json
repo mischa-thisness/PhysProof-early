@@ -19,7 +19,7 @@
   "sorry_documentation_gate_exit": 0,
   "strict_closeout_guard_exit": 0,
   "admission_or_classification_changes": false,
-  "environment_replay": "NOT VERIFIED: both bounded fresh attempts timed out; no completed verdict",
+  "environment_replay": "CLEAN: all 450 project modules; forced one-worker replay completed with no timeout",
   "environment_replay_attempts": [
     {
       "workers": 1,
@@ -32,17 +32,26 @@
       "timeout_seconds": 1800,
       "verdict": "TIMEOUT / NOT VERIFIED",
       "result_cached": false
+    },
+    {
+      "workers": 1,
+      "timeout_seconds": 0,
+      "verdict": "Environment replay: CLEAN (450 modules verified)",
+      "exit_code": 0,
+      "result_cached": true,
+      "completed_at_utc": "2026-09-28T22:37:26Z",
+      "artifact_fingerprint": "487d1390bfc2d20067a69f66cf2be29be93a61c65563bb2da620e2e616b446c1",
+      "receipt": "full-replay.json"
     }
   ],
   "environment_replay_processes_exited": true,
   "environment_replay_artifacts_changed_during_attempts": false,
   "live_heartbeat": {
-    "label": "676",
+    "label": "677",
     "http_status": 200,
     "expected_title_present": true
   },
-  "environment_replay_artifacts_regenerated_after_attempts": true,
-  "environment_replay_current_artifacts": "NOT VERIFIED: metadata recovery rebuild follows the two timed-out attempts",
+  "environment_replay_current_artifacts": "Environment replay: CLEAN (450 modules verified)",
   "deployment": {
     "first_attempt_exit": 2,
     "first_attempt_published_code": false,
@@ -70,5 +79,7 @@
     "regenerated_metadata_files": 353,
     "scan_check_compile_seconds": 3588,
     "source_hashes_unchanged": true
-  }
+  },
+  "environment_replay_artifacts_regenerated_between_attempts": "Metadata recovery rebuild occurred after attempts 1 and 2, before completed attempt 3",
+  "environment_replay_artifacts_regenerated_after_completed_replay": false
 }

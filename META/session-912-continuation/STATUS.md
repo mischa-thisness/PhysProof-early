@@ -17,13 +17,15 @@ historical and will not be overwritten.
 - [x] Review final proof: no actionable findings.
 - [x] Finish full build of the final source: 8760 jobs, exit 0.
 - [x] Run fresh `lean4checker` replay attempts on unchanged artifacts and
-  record their outcome: both timed out; full replay remains NOT VERIFIED.
+  record their outcome: both bounded attempts timed out without a verdict.
 - [x] Regenerate copied compiler metadata rejected by Atlas's timestamp
   freshness gate: full build exit 0, 8760 jobs; zero stale/missing ileans.
 - [x] Complete the standard deployment gates and record the result: exit 0,
   six live API routes verified, live Atlas and theorem detail match locally.
 - [x] Record final build, replay and deployment evidence in the journal and
   machine-readable validation record.
+- [x] Complete the user-requested unrestricted replay on the regenerated
+  artifacts: exit 0, CLEAN, all 450 modules; stable fingerprint confirmed.
 
 ## Preserved context
 
@@ -90,16 +92,24 @@ build and a completed replay are separate pieces of evidence.
 - Standard deployment retry: exit 0; 450 Lean files and 843 journals synced,
   session 912 verified, six live API routes passed. Atlas hash
   `7b5b615df0e9`, 11926 nodes, 358919-byte gzip binary. Live node 2268 equals
-  the generated strong-convergence detail. Independent replay remains
-  unverified; publication does not change that verdict.
+  the generated strong-convergence detail. Replay was still unverified at
+  publication; the subsequent completed run is recorded below.
 
-## Remaining verification limitation
+## Completed replay follow-up and trust scope
 
-Neither bounded attempt completed the independent environment replay. The
-launcher repair is exercised by real detached processes and 37 fixture
-checks; that is not evidence that every compiled declaration replayed.
-The full build and root purity checks passed separately. The replay remains
-unverified and is not converted into a passing gate for publication.
+After the explicit request to perform a full replay, the canonical checker
+ran with `--force`, one worker and `ENVCHECK_TIMEOUT=0`. It exited 0 and
+reported **CLEAN, 450 modules** at `2026-09-28T22:37:26Z`. The wrapper's
+before/after artifact fingerprints matched, and a subsequent cache lookup
+confirmed that the current artifacts still match that completed verdict.
+The earlier timeouts remain historical attempts, not passing results.
+
+The receipt is `full-replay.json`; exact output is `full-replay.txt`.
+All project modules and their stored private declarations were in scope.
+The checker uses Lean's own kernel, skips unsafe/partial declarations and
+loads external dependencies as imports. Existing axioms, including native
+decision axioms and `sorryAx`, remain assumptions. Native computations are
+not rerun, and this result does not change any proof's trust grade.
 
 ## Scope of the proof
 
