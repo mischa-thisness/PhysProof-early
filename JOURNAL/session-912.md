@@ -529,3 +529,39 @@ coverage is 59/148 (39.9%). The regression umbrella and relevant source/doc
 gates pass. The fresh Atlas covers 449 modules and 11,711 declarations; binary
 roundtrip passes, no compiled inputs are stale, and graph audit has zero errors.
 Its manifest-size and matrix-versus-datum coverage warnings remain visible.
+
+## Animated spectral-gap explainer — 2026-09-27
+
+**Question.** How can the dashboard let a visitor experience the mathematical
+surprise before asking them to read an operator-theory statement?
+
+**Construction.** The standalone `/explain/spectral-gap` page reveals two
+different infinite tails behind an identical finite compression, then lets
+the reader explore a sufficient block-form inequality for a gap certificate.
+Four explanation levels run from intuition to postgraduate assumptions.
+Chapter and level links are shareable. Playback is opt-in, with manual
+stepping, keyboard controls and reduced-motion support. The dashboard header,
+Explore menu and welcome card make the page discoverable.
+
+**Trust boundary.** The diagonal pair and certificate remain proposed Lean
+formalizations. Changing the cutoff constructs a fresh pair. The illustrated
+finite window is a basis compression, not the lowest N energy levels. Failure
+of the sufficient inequality is inconclusive. The proved spectral-support
+foundation does not by itself prove the converse from a form bound to a
+spectral gap. No Lean declarations or proof counts change in this publication.
+Heartbeat 672 records the reasoning and an explicit learning falsifier.
+
+**Verification.** The pre-edit production dashboard smoke passed every hard
+assertion, with its existing D3-blocked fallback warning. The production
+page's build, browser and deployment evidence is recorded in
+`META/spectral-gap-explainer-2026-09-27/VERIFICATION.md` as checks complete.
+
+**Next.** Formalize the shared-domain diagonal counterexample and then the
+certificate with genuine premises, including the vacuum decomposition and
+nonzero excited-state witness. Only compiled declarations should become
+new proof nodes or Atlas entries.
+
+In plain language: two windows can show the same steps while the unseen
+staircases have different bottoms. The second scene shows what an argument
+about the entire staircase would need. Confidence: 94/100. The analogy omits
+domains; the equations and postgraduate text supply the actual assumptions.

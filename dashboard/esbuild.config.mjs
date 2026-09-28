@@ -55,7 +55,7 @@ await build({
   outfile: 'dist/index.js',
   charset: 'ascii',
   target: 'es2022',
-  loader: { '.woff2': 'binary' },
+  loader: { '.woff2': 'binary', '.html': 'text' },
   plugins: [atlasVirtualModules],
   // CRITICAL: minify MUST be true. Changing to false breaks the build output
   // format and causes blank pages in production (Session 163 incident).
