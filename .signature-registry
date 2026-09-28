@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-27T18:00:35.249556",
+  "generated": "2026-09-28T11:07:40.531779",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -15018,7 +15018,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB_neg": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 103,
+      "line": 109,
       "name": "scalarPVMMeasureB_neg",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_neg (E : BorelPVM H) (v : H) : scalarPVMMeasureB E (-v) = scalarPVMMeasureB E v",
@@ -15029,7 +15029,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB_I_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 109,
+      "line": 115,
       "name": "scalarPVMMeasureB_I_smul",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_I_smul (E : BorelPVM H) (v : H) : scalarPVMMeasureB E (Complex.I \u2022 v) = scalarPVMMeasureB E v",
@@ -15040,7 +15040,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB_hexagon": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 124,
+      "line": 130,
       "name": "scalarPVMMeasureB_hexagon",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_hexagon (E : BorelPVM H) (a b c : H) : scalarPVMMeasureB E (a + b + c) + scalarPVMMeasureB E (a - c) + scalarPVMMeasureB E (b - c) = scalarPVMMeasureB E (a + b - c) + scalarPVMMeasureB E (a + c) + scalarPVMMeasureB E (b + c)",
@@ -15051,7 +15051,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB_shift_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 146,
+      "line": 152,
       "name": "scalarPVMMeasureB_shift_add",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_shift_add (E : BorelPVM H) (x u v : H) : scalarPVMMeasureB E (x + u + v) + scalarPVMMeasureB E (x - u) + scalarPVMMeasureB E (x - v) = scalarPVMMeasureB E (x - u - v) + scalarPVMMeasureB E (x + u) + scalarPVMMeasureB E (x + v)",
@@ -15062,7 +15062,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::integral_tripleB_of_measure_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 163,
+      "line": 169,
       "name": "integral_tripleB_of_measure_eq",
       "kind": "theorem",
       "signature": "private theorem integral_tripleB_of_measure_eq {f : \u211d \u2192 \u2102} {C : \u211d} (E : BorelPVM H) (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) {p q r p' q' r' : H} (hm : scalarPVMMeasureB E p + scalarPVMMeasureB E q + scalarPVMMeasureB E r = scalarPVMMeasureB E p' + scalarPVMMeasureB E q' + scalarPVMMeasureB E r') : (\u222b t, f t \u2202(scalarPVMMeasureB E p)) + (\u222b t, f t \u2202(scalarPVMMeasureB E q)) + (\u222b t, f t \u2202(scalarPVMMeasureB E r)) = (\u222b t, f t \u2202(scalarPVMMeasureB E p')) + (\u222b t, f t \u2202(scalarPVMMeasureB E q')) ",
@@ -15073,7 +15073,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_add_right_of_bounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 187,
+      "line": 193,
       "name": "offDiagIntegralB_add_right_of_bounded",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_add_right_of_bounded (E : BorelPVM H) (x y\u2081 y\u2082 : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagIntegralB E f x (y\u2081 + y\u2082) = offDiagIntegralB E f x y\u2081 + offDiagIntegralB E f x y\u2082",
@@ -15084,7 +15084,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_add_left_of_bounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 213,
+      "line": 219,
       "name": "offDiagIntegralB_add_left_of_bounded",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_add_left_of_bounded (E : BorelPVM H) (x\u2081 x\u2082 y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagIntegralB E f (x\u2081 + x\u2082) y = offDiagIntegralB E f x\u2081 y + offDiagIntegralB E f x\u2082 y",
@@ -15095,7 +15095,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_zero_right": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 235,
+      "line": 241,
       "name": "offDiagIntegralB_zero_right",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_zero_right (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x : H) : offDiagIntegralB E f x 0 = 0",
@@ -15106,7 +15106,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_zero_left": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 241,
+      "line": 247,
       "name": "offDiagIntegralB_zero_left",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_zero_left (E : BorelPVM H) (f : \u211d \u2192 \u2102) (y : H) : offDiagIntegralB E f 0 y = 0",
@@ -15117,7 +15117,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_neg_right": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 247,
+      "line": 253,
       "name": "offDiagIntegralB_neg_right",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_neg_right (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB E f x (-y) = -offDiagIntegralB E f x y",
@@ -15128,7 +15128,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_neg_left": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 257,
+      "line": 263,
       "name": "offDiagIntegralB_neg_left",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_neg_left (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB E f (-x) y = -offDiagIntegralB E f x y",
@@ -15139,7 +15139,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_I_smul_right": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 267,
+      "line": 273,
       "name": "offDiagIntegralB_I_smul_right",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_I_smul_right (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB E f x (Complex.I \u2022 y) = Complex.I * offDiagIntegralB E f x y",
@@ -15150,7 +15150,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_I_smul_left": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 280,
+      "line": 286,
       "name": "offDiagIntegralB_I_smul_left",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_I_smul_left (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB E f (Complex.I \u2022 x) y = -Complex.I * offDiagIntegralB E f x y",
@@ -15161,7 +15161,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB_real_univ": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 299,
+      "line": 305,
       "name": "scalarPVMMeasureB_real_univ",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_real_univ (E : BorelPVM H) (v : H) : (scalarPVMMeasureB E v).real Set.univ = \u2016v\u2016 ^ 2",
@@ -15172,7 +15172,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_integral_scalarPVMMeasureB_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 306,
+      "line": 312,
       "name": "norm_integral_scalarPVMMeasureB_le",
       "kind": "theorem",
       "signature": "theorem norm_integral_scalarPVMMeasureB_le (E : BorelPVM H) (v : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016\u222b t, f t \u2202(scalarPVMMeasureB E v)\u2016 \u2264 C * \u2016v\u2016 ^ 2",
@@ -15183,7 +15183,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagIntegralB_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 316,
+      "line": 322,
       "name": "norm_offDiagIntegralB_le",
       "kind": "theorem",
       "signature": "theorem norm_offDiagIntegralB_le (E : BorelPVM H) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagIntegralB E f x y\u2016 \u2264 C * (\u2016x\u2016 ^ 2 + \u2016y\u2016 ^ 2)",
@@ -15194,7 +15194,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagRightHomB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 354,
+      "line": 360,
       "name": "offDiagRightHomB",
       "kind": "def",
       "signature": "noncomputable def offDiagRightHomB (E : BorelPVM H) (x : H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : H \u2192+ \u2102",
@@ -15205,7 +15205,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagRightHomB_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 360,
+      "line": 366,
       "name": "offDiagRightHomB_apply",
       "kind": "theorem",
       "signature": "theorem offDiagRightHomB_apply (E : BorelPVM H) (x y : H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagRightHomB E x f hf_meas hf_bdd y = offDiagIntegralB E f x y",
@@ -15216,7 +15216,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_nsmul_right": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 365,
+      "line": 371,
       "name": "offDiagIntegralB_nsmul_right",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_nsmul_right (E : BorelPVM H) (x y : H) (n : \u2115) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagIntegralB E f x (n \u2022 y) = n \u2022 offDiagIntegralB E f x y",
@@ -15227,7 +15227,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagIntegralB_le_of_norm_le_inv": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 371,
+      "line": 377,
       "name": "norm_offDiagIntegralB_le_of_norm_le_inv",
       "kind": "theorem",
       "signature": "theorem norm_offDiagIntegralB_le_of_norm_le_inv (E : BorelPVM H) (x : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (n : \u2115) (hn : 0 < n) (w : H) (hw : \u2016w\u2016 \u2264 1 / n) : \u2016offDiagIntegralB E f x w\u2016 \u2264 C * (\u2016x\u2016 ^ 2 + 1) / n",
@@ -15238,7 +15238,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::continuous_offDiagIntegralB_right": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 397,
+      "line": 403,
       "name": "continuous_offDiagIntegralB_right",
       "kind": "theorem",
       "signature": "theorem continuous_offDiagIntegralB_right (E : BorelPVM H) (x : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : Continuous (fun y => offDiagIntegralB E f x y)",
@@ -15249,7 +15249,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_real_smul_right": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 424,
+      "line": 430,
       "name": "offDiagIntegralB_real_smul_right",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_real_smul_right (E : BorelPVM H) (r : \u211d) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagIntegralB E f x (r \u2022 y) = (r : \u2102) * offDiagIntegralB E f x y",
@@ -15260,7 +15260,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_smul_right_of_bounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 439,
+      "line": 445,
       "name": "offDiagIntegralB_smul_right_of_bounded",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_smul_right_of_bounded (E : BorelPVM H) (c : \u2102) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagIntegralB E f x (c \u2022 y) = c * offDiagIntegralB E f x y",
@@ -15271,7 +15271,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagIntegralB_le_mul": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 461,
+      "line": 467,
       "name": "norm_offDiagIntegralB_le_mul",
       "kind": "theorem",
       "signature": "theorem norm_offDiagIntegralB_le_mul (E : BorelPVM H) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagIntegralB E f x y\u2016 \u2264 2 * C * (\u2016x\u2016 * \u2016y\u2016)",
@@ -15282,7 +15282,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagLeftHomB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 488,
+      "line": 494,
       "name": "offDiagLeftHomB",
       "kind": "def",
       "signature": "noncomputable def offDiagLeftHomB (E : BorelPVM H) (y : H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : H \u2192+ \u2102",
@@ -15293,7 +15293,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagIntegralB_left_le_of_norm_le_inv": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 494,
+      "line": 500,
       "name": "norm_offDiagIntegralB_left_le_of_norm_le_inv",
       "kind": "theorem",
       "signature": "theorem norm_offDiagIntegralB_left_le_of_norm_le_inv (E : BorelPVM H) (y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (n : \u2115) (hn : 0 < n) (w : H) (hw : \u2016w\u2016 \u2264 1 / n) : \u2016offDiagIntegralB E f w y\u2016 \u2264 C * (\u2016y\u2016 ^ 2 + 1) / n",
@@ -15304,7 +15304,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::continuous_offDiagIntegralB_left": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 523,
+      "line": 529,
       "name": "continuous_offDiagIntegralB_left",
       "kind": "theorem",
       "signature": "theorem continuous_offDiagIntegralB_left (E : BorelPVM H) (y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : Continuous (fun x => offDiagIntegralB E f x y)",
@@ -15315,7 +15315,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_real_smul_left": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 551,
+      "line": 557,
       "name": "offDiagIntegralB_real_smul_left",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_real_smul_left (E : BorelPVM H) (r : \u211d) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagIntegralB E f (r \u2022 x) y = (r : \u2102) * offDiagIntegralB E f x y",
@@ -15326,7 +15326,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_conj_smul_left": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 566,
+      "line": 572,
       "name": "offDiagIntegralB_conj_smul_left",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_conj_smul_left (E : BorelPVM H) (c : \u2102) (x y : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagIntegralB E f (c \u2022 x) y = (starRingEnd \u2102) c * offDiagIntegralB E f x y",
@@ -15337,7 +15337,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagRightCLMB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 596,
+      "line": 602,
       "name": "offDiagRightCLMB",
       "kind": "def",
       "signature": "noncomputable def offDiagRightCLMB (E : BorelPVM H) (x : H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : H \u2192L[\u2102] \u2102",
@@ -15348,7 +15348,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagRightCLMB_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 612,
+      "line": 618,
       "name": "offDiagRightCLMB_apply",
       "kind": "theorem",
       "signature": "@[simp] theorem offDiagRightCLMB_apply (E : BorelPVM H) (x y : H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : offDiagRightCLMB E x f hf_meas hf_bdd y = offDiagIntegralB E f x y",
@@ -15359,7 +15359,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagRightCLMB_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 617,
+      "line": 623,
       "name": "norm_offDiagRightCLMB_le",
       "kind": "theorem",
       "signature": "theorem norm_offDiagRightCLMB_le (E : BorelPVM H) (x : H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagRightCLMB E x f hf_meas hf_bdd\u2016 \u2264 2 * C * \u2016x\u2016",
@@ -15370,7 +15370,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagSesqB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 631,
+      "line": 637,
       "name": "offDiagSesqB",
       "kind": "def",
       "signature": "noncomputable def offDiagSesqB (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : H \u2192L\u22c6[\u2102] H \u2192L[\u2102] \u2102",
@@ -15381,7 +15381,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagSesqB_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 653,
+      "line": 659,
       "name": "offDiagSesqB_apply",
       "kind": "theorem",
       "signature": "@[simp] theorem offDiagSesqB_apply (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x y : H) : offDiagSesqB E f hf_meas hf_bdd x y = offDiagIntegralB E f x y",
@@ -15392,7 +15392,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagSesqB_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 658,
+      "line": 664,
       "name": "norm_offDiagSesqB_le",
       "kind": "theorem",
       "signature": "theorem norm_offDiagSesqB_le (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagSesqB E f hf_meas hf_bdd\u2016 \u2264 2 * C",
@@ -15403,7 +15403,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 685,
+      "line": 691,
       "name": "offDiagOpB",
       "kind": "def",
       "signature": "noncomputable def offDiagOpB (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : H \u2192L[\u2102] H",
@@ -15414,7 +15414,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_inner": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 695,
+      "line": 701,
       "name": "offDiagOpB_inner",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_inner (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x y : H) : @inner \u2102 H _ x (offDiagOpB E f hf_meas hf_bdd y) = offDiagIntegralB E f x y",
@@ -15425,7 +15425,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::eq_offDiagOpB_of_inner": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 707,
+      "line": 713,
       "name": "eq_offDiagOpB_of_inner",
       "kind": "theorem",
       "signature": "theorem eq_offDiagOpB_of_inner (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (T : H \u2192L[\u2102] H) (hT : \u2200 x y, @inner \u2102 H _ x (T y) = offDiagIntegralB E f x y) : T = offDiagOpB E f hf_meas hf_bdd",
@@ -15436,7 +15436,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_bound_irrel": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 720,
+      "line": 726,
       "name": "offDiagOpB_bound_irrel",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_bound_irrel (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C C' : \u211d} (hf_meas hf_meas' : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_bdd' : \u2200 t, \u2016f t\u2016 \u2264 C') : offDiagOpB E f hf_meas hf_bdd = offDiagOpB E f hf_meas' hf_bdd'",
@@ -15447,7 +15447,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_neg": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 738,
+      "line": 744,
       "name": "offDiagIntegralB_neg",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_neg (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB E (fun t => -f t) x y = -offDiagIntegralB E f x y",
@@ -15458,7 +15458,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 743,
+      "line": 749,
       "name": "offDiagOpB_zero",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_zero (E : BorelPVM H) {C : \u211d} (hm : Measurable fun _ : \u211d => (0 : \u2102)) (hb : \u2200 _t : \u211d, \u2016(0 : \u2102)\u2016 \u2264 C) : offDiagOpB E (fun _ : \u211d => (0 : \u2102)) hm hb = 0",
@@ -15469,7 +15469,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 754,
+      "line": 760,
       "name": "offDiagOpB_add",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_add (E : BorelPVM H) (f g : \u211d \u2192 \u2102) {Cf Cg Cs : \u211d} (hmf : Measurable f) (hbf : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hmg : Measurable g) (hbg : \u2200 t, \u2016g t\u2016 \u2264 Cg) (hms : Measurable fun t => f t + g t) (hbs : \u2200 t, \u2016f t + g t\u2016 \u2264 Cs) : offDiagOpB E (fun t => f t + g t) hms hbs = offDiagOpB E f hmf hbf + offDiagOpB E g hmg hbg",
@@ -15480,7 +15480,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_const_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 769,
+      "line": 775,
       "name": "offDiagOpB_const_smul",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_const_smul (E : BorelPVM H) (c : \u2102) (f : \u211d \u2192 \u2102) {C Cs : \u211d} (hm : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (hms : Measurable fun t => c \u2022 f t) (hbs : \u2200 t, \u2016c \u2022 f t\u2016 \u2264 Cs) : offDiagOpB E (fun t => c \u2022 f t) hms hbs = c \u2022 offDiagOpB E f hm hb",
@@ -15491,7 +15491,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_neg": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 780,
+      "line": 786,
       "name": "offDiagOpB_neg",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_neg (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C Cn : \u211d} (hm : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (hmn : Measurable fun t => -f t) (hbn : \u2200 t, \u2016-f t\u2016 \u2264 Cn) : offDiagOpB E (fun t => -f t) hmn hbn = -offDiagOpB E f hm hb",
@@ -15502,7 +15502,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_sub": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 792,
+      "line": 798,
       "name": "offDiagOpB_sub",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_sub (E : BorelPVM H) (f g : \u211d \u2192 \u2102) {Cf Cg Cs : \u211d} (hmf : Measurable f) (hbf : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hmg : Measurable g) (hbg : \u2200 t, \u2016g t\u2016 \u2264 Cg) (hms : Measurable fun t => f t - g t) (hbs : \u2200 t, \u2016f t - g t\u2016 \u2264 Cs) : offDiagOpB E (fun t => f t - g t) hms hbs = offDiagOpB E f hmf hbf - offDiagOpB E g hmg hbg",
@@ -15513,7 +15513,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagOpB_apply_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 809,
+      "line": 815,
       "name": "norm_offDiagOpB_apply_le",
       "kind": "theorem",
       "signature": "theorem norm_offDiagOpB_apply_le (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (y : H) : \u2016offDiagOpB E f hf_meas hf_bdd y\u2016 \u2264 2 * C * \u2016y\u2016",
@@ -15524,7 +15524,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagOpB_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 832,
+      "line": 838,
       "name": "norm_offDiagOpB_le",
       "kind": "theorem",
       "signature": "theorem norm_offDiagOpB_le (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagOpB E f hf_meas hf_bdd\u2016 \u2264 2 * C",
@@ -15535,7 +15535,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_indicator": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 844,
+      "line": 850,
       "name": "offDiagOpB_indicator",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_indicator (E : BorelPVM H) {S : Set \u211d} (hS : MeasurableSet S) {C : \u211d} (hm : Measurable fun t => S.indicator (fun _ => (1 : \u2102)) t) (hb : \u2200 t, \u2016S.indicator (fun _ => (1 : \u2102)) t\u2016 \u2264 C) : offDiagOpB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) hm hb = (E.proj S hS).toClm",
@@ -15546,7 +15546,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::indicatorB_one_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 855,
+      "line": 861,
       "name": "indicatorB_one_measurable",
       "kind": "theorem",
       "signature": "theorem indicatorB_one_measurable {S : Set \u211d} (hS : MeasurableSet S) : Measurable fun t => S.indicator (fun _ => (1 : \u2102)) t",
@@ -15557,7 +15557,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::indicatorB_one_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 860,
+      "line": 866,
       "name": "indicatorB_one_bdd",
       "kind": "theorem",
       "signature": "theorem indicatorB_one_bdd (S : Set \u211d) : \u2200 t, \u2016S.indicator (fun _ => (1 : \u2102)) t\u2016 \u2264 1",
@@ -15568,7 +15568,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 868,
+      "line": 874,
       "name": "offDiagOpB_one",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_one (E : BorelPVM H) {C : \u211d} (hm : Measurable fun _ : \u211d => (1 : \u2102)) (hb : \u2200 _t : \u211d, \u2016(1 : \u2102)\u2016 \u2264 C) : offDiagOpB E (fun _ : \u211d => (1 : \u2102)) hm hb = 1",
@@ -15579,7 +15579,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB_unit_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 885,
+      "line": 891,
       "name": "scalarPVMMeasureB_unit_smul",
       "kind": "theorem",
       "signature": "theorem scalarPVMMeasureB_unit_smul (E : BorelPVM H) {c : \u2102} (hc : \u2016c\u2016 = 1) (x : H) : scalarPVMMeasureB E (c \u2022 x) = scalarPVMMeasureB E x",
@@ -15590,7 +15590,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_conj_symm": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 894,
+      "line": 900,
       "name": "offDiagIntegralB_conj_symm",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_conj_symm (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x y : H) : offDiagIntegralB E f y x = (starRingEnd \u2102) (offDiagIntegralB E (fun t => (starRingEnd \u2102) (f t)) x y)",
@@ -15601,7 +15601,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_inner_left": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 920,
+      "line": 926,
       "name": "offDiagOpB_inner_left",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_inner_left (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x y : H) : @inner \u2102 H _ (offDiagOpB E f hf_meas hf_bdd x) y = offDiagIntegralB E (fun t => (starRingEnd \u2102) (f t)) x y",
@@ -15612,7 +15612,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::bddB_conj": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 928,
+      "line": 934,
       "name": "bddB_conj",
       "kind": "theorem",
       "signature": "theorem bddB_conj {f : \u211d \u2192 \u2102} {C : \u211d} (hf : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2200 t, \u2016(starRingEnd \u2102) (f t)\u2016 \u2264 C",
@@ -15623,7 +15623,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::measurableB_conj_comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 933,
+      "line": 939,
       "name": "measurableB_conj_comp",
       "kind": "theorem",
       "signature": "theorem measurableB_conj_comp {f : \u211d \u2192 \u2102} (hf : Measurable f) : Measurable fun t => (starRingEnd \u2102) (f t)",
@@ -15634,7 +15634,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_adjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 940,
+      "line": 946,
       "name": "offDiagOpB_adjoint",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_adjoint (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : ContinuousLinearMap.adjoint (offDiagOpB E f hf_meas hf_bdd) = offDiagOpB E (fun t => (starRingEnd \u2102) (f t)) (measurableB_conj_comp hf_meas) (bddB_conj hf_bdd)",
@@ -15645,7 +15645,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_isSelfAdjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 952,
+      "line": 958,
       "name": "offDiagOpB_isSelfAdjoint",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_isSelfAdjoint (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_real : \u2200 t, (starRingEnd \u2102) (f t) = f t) : IsSelfAdjoint (offDiagOpB E f hf_meas hf_bdd)",
@@ -15656,7 +15656,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::integral_scalarPVMMeasureB_simpleFunc": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 972,
+      "line": 978,
       "name": "integral_scalarPVMMeasureB_simpleFunc",
       "kind": "theorem",
       "signature": "theorem integral_scalarPVMMeasureB_simpleFunc (E : BorelPVM H) (v : H) (s : SimpleFunc \u211d \u2102) : \u222b t, s t \u2202(scalarPVMMeasureB E v) = \u2211 c \u2208 s.range, ((scalarPVMMeasureB E v (s \u207b\u00b9' {c})).toReal : \u2102) * c",
@@ -15667,7 +15667,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_simpleFunc": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 988,
+      "line": 994,
       "name": "offDiagIntegralB_simpleFunc",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_simpleFunc (E : BorelPVM H) (s : SimpleFunc \u211d \u2102) (x y : H) : offDiagIntegralB E s x y = \u2211 c \u2208 s.range, c * @inner \u2102 H _ x ((E.proj (s \u207b\u00b9' {c}) (s.measurableSet_fiber c)).toClm y)",
@@ -15678,7 +15678,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::sum_norm_sq_proj_fiber_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1015,
+      "line": 1021,
       "name": "sum_norm_sq_proj_fiber_le",
       "kind": "theorem",
       "signature": "theorem sum_norm_sq_proj_fiber_le (E : BorelPVM H) (s : SimpleFunc \u211d \u2102) (x : H) : \u2211 c \u2208 s.range, \u2016(E.proj (s \u207b\u00b9' {c}) (s.measurableSet_fiber c)).toClm x\u2016 ^ 2 \u2264 \u2016x\u2016 ^ 2",
@@ -15689,7 +15689,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagIntegralB_simpleFunc_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1046,
+      "line": 1052,
       "name": "norm_offDiagIntegralB_simpleFunc_le",
       "kind": "theorem",
       "signature": "theorem norm_offDiagIntegralB_simpleFunc_le (E : BorelPVM H) (s : SimpleFunc \u211d \u2102) {C : \u211d} (hs : \u2200 t, \u2016s t\u2016 \u2264 C) (x y : H) : \u2016offDiagIntegralB E s x y\u2016 \u2264 C * \u2016x\u2016 * \u2016y\u2016",
@@ -15700,7 +15700,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::tendsto_integral_scalarPVMMeasureB_approxBounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1101,
+      "line": 1107,
       "name": "tendsto_integral_scalarPVMMeasureB_approxBounded",
       "kind": "theorem",
       "signature": "theorem tendsto_integral_scalarPVMMeasureB_approxBounded (E : BorelPVM H) (v : H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : Tendsto (fun n => \u222b t, (hf_meas.stronglyMeasurable.approxBounded C n) t \u2202(scalarPVMMeasureB E v)) atTop (nhds (\u222b t, f t \u2202(scalarPVMMeasureB E v)))",
@@ -15711,7 +15711,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::tendsto_offDiagIntegralB_approxBounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1117,
+      "line": 1123,
       "name": "tendsto_offDiagIntegralB_approxBounded",
       "kind": "theorem",
       "signature": "theorem tendsto_offDiagIntegralB_approxBounded (E : BorelPVM H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x y : H) : Tendsto (fun n => offDiagIntegralB E (hf_meas.stronglyMeasurable.approxBounded C n) x y) atTop (nhds (offDiagIntegralB E f x y))",
@@ -15722,7 +15722,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagIntegralB_le_sharp": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1133,
+      "line": 1139,
       "name": "norm_offDiagIntegralB_le_sharp",
       "kind": "theorem",
       "signature": "theorem norm_offDiagIntegralB_le_sharp (E : BorelPVM H) {f : \u211d \u2192 \u2102} {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (x y : H) : \u2016offDiagIntegralB E f x y\u2016 \u2264 C * \u2016x\u2016 * \u2016y\u2016",
@@ -15733,7 +15733,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagRightCLMB_le_sharp": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1144,
+      "line": 1150,
       "name": "norm_offDiagRightCLMB_le_sharp",
       "kind": "theorem",
       "signature": "theorem norm_offDiagRightCLMB_le_sharp (E : BorelPVM H) (x : H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagRightCLMB E x f hf_meas hf_bdd\u2016 \u2264 C * \u2016x\u2016",
@@ -15744,7 +15744,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagSesqB_le_sharp": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1152,
+      "line": 1158,
       "name": "norm_offDiagSesqB_le_sharp",
       "kind": "theorem",
       "signature": "theorem norm_offDiagSesqB_le_sharp (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagSesqB E f hf_meas hf_bdd\u2016 \u2264 C",
@@ -15755,7 +15755,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagOpB_apply_le_sharp": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1162,
+      "line": 1168,
       "name": "norm_offDiagOpB_apply_le_sharp",
       "kind": "theorem",
       "signature": "theorem norm_offDiagOpB_apply_le_sharp (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) (y : H) : \u2016offDiagOpB E f hf_meas hf_bdd y\u2016 \u2264 C * \u2016y\u2016",
@@ -15766,7 +15766,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagOpB_le_sharp": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1184,
+      "line": 1190,
       "name": "norm_offDiagOpB_le_sharp",
       "kind": "theorem",
       "signature": "theorem norm_offDiagOpB_le_sharp (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hf_meas : Measurable f) (hf_bdd : \u2200 t, \u2016f t\u2016 \u2264 C) : \u2016offDiagOpB E f hf_meas hf_bdd\u2016 \u2264 C",
@@ -15777,7 +15777,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_self": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1299,
+      "line": 1305,
       "name": "offDiagIntegralB_self",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_self (E : BorelPVM H) (f : \u211d \u2192 \u2102) (x : H) : offDiagIntegralB E f x x = \u222b t, f t \u2202(scalarPVMMeasureB E x)",
@@ -15788,7 +15788,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::inner_offDiagOpB_self": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1319,
+      "line": 1325,
       "name": "inner_offDiagOpB_self",
       "kind": "theorem",
       "signature": "theorem inner_offDiagOpB_self (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hm : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (x : H) : @inner \u2102 H _ x (offDiagOpB E f hm hb x) = \u222b t, f t \u2202(scalarPVMMeasureB E x)",
@@ -15799,7 +15799,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::integral_scalarPVMMeasureB_tendsto_of_dominated": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1330,
+      "line": 1336,
       "name": "integral_scalarPVMMeasureB_tendsto_of_dominated",
       "kind": "theorem",
       "signature": "theorem integral_scalarPVMMeasureB_tendsto_of_dominated (E : BorelPVM H) (v : H) {g : \u2115 \u2192 \u211d \u2192 \u2102} {G : \u211d \u2192 \u2102} {C : \u211d} (hmeas : \u2200 n, Measurable (g n)) (hbdd : \u2200 n t, \u2016g n t\u2016 \u2264 C) (hlim : \u2200 t, Filter.Tendsto (fun n => g n t) Filter.atTop (nhds (G t))) : Filter.Tendsto (fun n => \u222b t, g n t \u2202(scalarPVMMeasureB E v)) Filter.atTop (nhds (\u222b t, G t \u2202(scalarPVMMeasureB E v)))",
@@ -15810,7 +15810,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_tendsto_of_dominated": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1347,
+      "line": 1353,
       "name": "offDiagIntegralB_tendsto_of_dominated",
       "kind": "theorem",
       "signature": "theorem offDiagIntegralB_tendsto_of_dominated (E : BorelPVM H) {g : \u2115 \u2192 \u211d \u2192 \u2102} {G : \u211d \u2192 \u2102} {C : \u211d} (hmeas : \u2200 n, Measurable (g n)) (hbdd : \u2200 n t, \u2016g n t\u2016 \u2264 C) (hlim : \u2200 t, Filter.Tendsto (fun n => g n t) Filter.atTop (nhds (G t))) (x y : H) : Filter.Tendsto (fun n => offDiagIntegralB E (g n) x y) Filter.atTop (nhds (offDiagIntegralB E G x y))",
@@ -15821,7 +15821,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_tendsto_weak": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1367,
+      "line": 1373,
       "name": "offDiagOpB_tendsto_weak",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_tendsto_weak (E : BorelPVM H) {g : \u2115 \u2192 \u211d \u2192 \u2102} {G : \u211d \u2192 \u2102} {C : \u211d} (hmeas : \u2200 n, Measurable (g n)) (hbdd : \u2200 n t, \u2016g n t\u2016 \u2264 C) (hmG : Measurable G) (hbG : \u2200 t, \u2016G t\u2016 \u2264 C) (hlim : \u2200 t, Filter.Tendsto (fun n => g n t) Filter.atTop (nhds (G t))) (x y : H) : Filter.Tendsto (fun n => @inner \u2102 H _ x ((offDiagOpB E (g n) (hmeas n) (fun t => hbdd n t)) y)) Filter.atTop (nhds (@inner \u2102 H _ x ((offDiagOpB E G hmG hbG) y)))",
@@ -15832,7 +15832,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_congr": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1385,
+      "line": 1391,
       "name": "offDiagOpB_congr",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_congr (E : BorelPVM H) {f\u2081 f\u2082 : \u211d \u2192 \u2102} (h : f\u2081 = f\u2082) {C\u2081 C\u2082 : \u211d} (m\u2081 : Measurable f\u2081) (b\u2081 : \u2200 t, \u2016f\u2081 t\u2016 \u2264 C\u2081) (m\u2082 : Measurable f\u2082) (b\u2082 : \u2200 t, \u2016f\u2082 t\u2016 \u2264 C\u2082) : offDiagOpB E f\u2081 m\u2081 b\u2081 = offDiagOpB E f\u2082 m\u2082 b\u2082",
@@ -15843,7 +15843,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::proj_idemB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1393,
+      "line": 1399,
       "name": "proj_idemB",
       "kind": "theorem",
       "signature": "theorem proj_idemB (E : BorelPVM H) {S : Set \u211d} (hS : MeasurableSet S) (v : H) : (E.proj S hS).toClm ((E.proj S hS).toClm v) = (E.proj S hS).toClm v",
@@ -15854,7 +15854,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::proj_mul_complB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1398,
+      "line": 1404,
       "name": "proj_mul_complB",
       "kind": "theorem",
       "signature": "theorem proj_mul_complB (E : BorelPVM H) {S : Set \u211d} (hS : MeasurableSet S) (v : H) : (E.proj S hS).toClm ((E.proj S\u1d9c hS.compl).toClm v) = 0",
@@ -15865,7 +15865,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::proj_compl_mulB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1408,
+      "line": 1414,
       "name": "proj_compl_mulB",
       "kind": "theorem",
       "signature": "theorem proj_compl_mulB (E : BorelPVM H) {S : Set \u211d} (hS : MeasurableSet S) (v : H) : (E.proj S\u1d9c hS.compl).toClm ((E.proj S hS).toClm v) = 0",
@@ -15876,7 +15876,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_proj_sandwich": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1426,
+      "line": 1432,
       "name": "offDiagOpB_proj_sandwich",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_proj_sandwich (E : BorelPVM H) (g : \u211d \u2192 \u2102) {C : \u211d} (hm : Measurable g) (hb : \u2200 t, \u2016g t\u2016 \u2264 C) {S : Set \u211d} (hS : MeasurableSet S) (hms : Measurable (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t)) (hbs : \u2200 t, \u2016S.indicator (fun _ => (1 : \u2102)) t * g t\u2016 \u2264 C) : ((E.proj S hS).toClm).comp ((offDiagOpB E g hm hb).comp ((E.proj S hS).toClm)) = offDiagOpB E (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t) hms hbs",
@@ -15887,7 +15887,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::indicator_mul_boundB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1461,
+      "line": 1467,
       "name": "indicator_mul_boundB",
       "kind": "theorem",
       "signature": "private theorem indicator_mul_boundB {S : Set \u211d} {g : \u211d \u2192 \u2102} {C : \u211d} (hC : 0 \u2264 C) (hb : \u2200 t, \u2016g t\u2016 \u2264 C) (t : \u211d) : \u2016S.indicator (fun _ => (1 : \u2102)) t * g t\u2016 \u2264 C",
@@ -15898,7 +15898,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::indicator_mul_measB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1469,
+      "line": 1475,
       "name": "indicator_mul_measB",
       "kind": "theorem",
       "signature": "private theorem indicator_mul_measB {S : Set \u211d} (hS : MeasurableSet S) {g : \u211d \u2192 \u2102} (hm : Measurable g) : Measurable (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t)",
@@ -15909,7 +15909,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::indicator_splitB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1475,
+      "line": 1481,
       "name": "indicator_splitB",
       "kind": "theorem",
       "signature": "private theorem indicator_splitB (S : Set \u211d) (g : \u211d \u2192 \u2102) : (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t + S\u1d9c.indicator (fun _ => (1 : \u2102)) t * g t) = g",
@@ -15920,7 +15920,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_proj_right_of": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1489,
+      "line": 1495,
       "name": "offDiagOpB_proj_right_of",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_proj_right_of (E : BorelPVM H) (g : \u211d \u2192 \u2102) {C : \u211d} (hm : Measurable g) (hb : \u2200 t, \u2016g t\u2016 \u2264 C) {S : Set \u211d} (hS : MeasurableSet S) (hms : Measurable (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t)) (hbs : \u2200 t, \u2016S.indicator (fun _ => (1 : \u2102)) t * g t\u2016 \u2264 C) : (offDiagOpB E g hm hb).comp ((E.proj S hS).toClm) = offDiagOpB E (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t) hms hbs",
@@ -15931,7 +15931,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_proj_left_of": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1543,
+      "line": 1549,
       "name": "offDiagOpB_proj_left_of",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_proj_left_of (E : BorelPVM H) (g : \u211d \u2192 \u2102) {C : \u211d} (hm : Measurable g) (hb : \u2200 t, \u2016g t\u2016 \u2264 C) {S : Set \u211d} (hS : MeasurableSet S) (hms : Measurable (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t)) (hbs : \u2200 t, \u2016S.indicator (fun _ => (1 : \u2102)) t * g t\u2016 \u2264 C) : ((E.proj S hS).toClm).comp (offDiagOpB E g hm hb) = offDiagOpB E (fun t => S.indicator (fun _ => (1 : \u2102)) t * g t) hms hbs",
@@ -15942,7 +15942,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_commutes_proj": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1593,
+      "line": 1599,
       "name": "offDiagOpB_commutes_proj",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_commutes_proj (E : BorelPVM H) (g : \u211d \u2192 \u2102) {C : \u211d} (hm : Measurable g) (hb : \u2200 t, \u2016g t\u2016 \u2264 C) {S : Set \u211d} (hS : MeasurableSet S) : ((E.proj S hS).toClm).comp (offDiagOpB E g hm hb) = (offDiagOpB E g hm hb).comp ((E.proj S hS).toClm)",
@@ -15953,7 +15953,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::indicator_const_eq_smulB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1606,
+      "line": 1612,
       "name": "indicator_const_eq_smulB",
       "kind": "theorem",
       "signature": "private theorem indicator_const_eq_smulB (S : Set \u211d) (c : \u2102) : (fun t => S.indicator (fun _ => c) t) = fun t => c \u2022 (S.indicator (fun _ => (1 : \u2102)) t)",
@@ -15964,7 +15964,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::simpleFunc_boundedB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1614,
+      "line": 1620,
       "name": "simpleFunc_boundedB",
       "kind": "theorem",
       "signature": "private theorem simpleFunc_boundedB (s : SimpleFunc \u211d \u2102) : \u2203 C : \u211d, \u2200 t : \u211d, \u2016s t\u2016 \u2264 C",
@@ -15975,7 +15975,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::mul_boundB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1620,
+      "line": 1626,
       "name": "mul_boundB",
       "kind": "theorem",
       "signature": "private theorem mul_boundB {a b : \u211d \u2192 \u2102} {Ca Cb : \u211d} (hCa : 0 \u2264 Ca) (ha : \u2200 t, \u2016a t\u2016 \u2264 Ca) (hb : \u2200 t, \u2016b t\u2016 \u2264 Cb) (t : \u211d) : \u2016a t * b t\u2016 \u2264 Ca * Cb",
@@ -15986,7 +15986,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_mul_const_indicator": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1630,
+      "line": 1636,
       "name": "offDiagOpB_mul_const_indicator",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_mul_const_indicator (E : BorelPVM H) (f : \u211d \u2192 \u2102) (c : \u2102) {S : Set \u211d} (hS : MeasurableSet S) {Cf Cg Cp : \u211d} (hmf : Measurable f) (hbf : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hmg : Measurable (fun t => S.indicator (fun _ => c) t)) (hbg : \u2200 t, \u2016S.indicator (fun _ => c) t\u2016 \u2264 Cg) (hmp : Measurable (fun t => S.indicator (fun _ => c) t * f t)) (hbp : \u2200 t, \u2016S.indicator (fun _ => c) t * f t\u2016 \u2264 Cp) : (offDiagOpB E f hmf hbf).comp (offDiagOpB E (fun t => S.indicator (fun _ => c) t) hmg hbg) = offDiagOpB E (",
@@ -15997,7 +15997,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::MulThroughB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1668,
+      "line": 1674,
       "name": "MulThroughB",
       "kind": "def",
       "signature": "def MulThroughB (E : BorelPVM H) (s : SimpleFunc \u211d \u2102) : Prop",
@@ -16008,7 +16008,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::mulThroughB_all": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1683,
+      "line": 1689,
       "name": "mulThroughB_all",
       "kind": "theorem",
       "signature": "theorem mulThroughB_all (E : BorelPVM H) (s : SimpleFunc \u211d \u2102) : MulThroughB E s",
@@ -16019,7 +16019,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_mul": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1756,
+      "line": 1762,
       "name": "offDiagOpB_mul",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_mul (E : BorelPVM H) (f g : \u211d \u2192 \u2102) {Cf Cg Cp : \u211d} (hmf : Measurable f) (hbf : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hmg : Measurable g) (hbg : \u2200 t, \u2016g t\u2016 \u2264 Cg) (hmp : Measurable (fun t => g t * f t)) (hbp : \u2200 t, \u2016g t * f t\u2016 \u2264 Cp) : (offDiagOpB E f hmf hbf).comp (offDiagOpB E g hmg hbg) = offDiagOpB E (fun t => g t * f t) hmp hbp",
@@ -16030,7 +16030,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_comm": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1809,
+      "line": 1815,
       "name": "offDiagOpB_comm",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_comm (E : BorelPVM H) (f g : \u211d \u2192 \u2102) {Cf Cg : \u211d} (hmf : Measurable f) (hbf : \u2200 t, \u2016f t\u2016 \u2264 Cf) (hmg : Measurable g) (hbg : \u2200 t, \u2016g t\u2016 \u2264 Cg) : (offDiagOpB E f hmf hbf).comp (offDiagOpB E g hmg hbg) = (offDiagOpB E g hmg hbg).comp (offDiagOpB E f hmf hbf)",
@@ -16041,7 +16041,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_const": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1822,
+      "line": 1828,
       "name": "offDiagOpB_const",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_const (E : BorelPVM H) (c : \u2102) {C : \u211d} (hm : Measurable fun _ : \u211d => c) (hb : \u2200 _t : \u211d, \u2016c\u2016 \u2264 C) : offDiagOpB E (fun _ : \u211d => c) hm hb = c \u2022 (1 : H \u2192L[\u2102] H)",
@@ -16052,7 +16052,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_adjoint_comp_self": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1833,
+      "line": 1839,
       "name": "offDiagOpB_adjoint_comp_self",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_adjoint_comp_self (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C Cp : \u211d} (hm : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (hmp : Measurable fun t => (((\u2016f t\u2016 ^ 2 : \u211d)) : \u2102)) (hbp : \u2200 t, \u2016(((\u2016f t\u2016 ^ 2 : \u211d)) : \u2102)\u2016 \u2264 Cp) : (ContinuousLinearMap.adjoint (offDiagOpB E f hm hb)).comp (offDiagOpB E f hm hb) = offDiagOpB E (fun t => (((\u2016f t\u2016 ^ 2 : \u211d)) : \u2102)) hmp hbp",
@@ -16063,7 +16063,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::norm_offDiagOpB_apply_sq": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1850,
+      "line": 1856,
       "name": "norm_offDiagOpB_apply_sq",
       "kind": "theorem",
       "signature": "theorem norm_offDiagOpB_apply_sq (E : BorelPVM H) (f : \u211d \u2192 \u2102) {C : \u211d} (hm : Measurable f) (hb : \u2200 t, \u2016f t\u2016 \u2264 C) (x : H) : \u2016offDiagOpB E f hm hb x\u2016 ^ 2 = \u222b t, \u2016f t\u2016 ^ 2 \u2202(scalarPVMMeasureB E x)",
@@ -16072,9 +16072,20 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_tendsto_strong": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+      "line": 1905,
+      "name": "offDiagOpB_tendsto_strong",
+      "kind": "theorem",
+      "signature": "theorem offDiagOpB_tendsto_strong (E : BorelPVM H) {g : \u2115 \u2192 \u211d \u2192 \u2102} {G : \u211d \u2192 \u2102} {C : \u211d} (hmeas : \u2200 n, Measurable (g n)) (hbdd : \u2200 n t, \u2016g n t\u2016 \u2264 C) (hmG : Measurable G) (hbG : \u2200 t, \u2016G t\u2016 \u2264 C) (hlim : \u2200 t, Tendsto (fun n => g n t) atTop (nhds (G t))) (x : H) : Tendsto (fun n => offDiagOpB E (g n) (hmeas n) (hbdd n) x) atTop (nhds (offDiagOpB E G hmG hbG x))",
+      "hash": "5de2258f95045f99",
+      "length": 357,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagOpB_indicator_mul": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 1889,
+      "line": 1991,
       "name": "offDiagOpB_indicator_mul",
       "kind": "theorem",
       "signature": "theorem offDiagOpB_indicator_mul (E : BorelPVM H) {S T : Set \u211d} (hS : MeasurableSet S) (hT : MeasurableSet T) : (offDiagOpB E (fun t => S.indicator (fun _ => (1 : \u2102)) t) (indicatorB_one_measurable hS) (indicatorB_one_bdd S)).comp (offDiagOpB E (fun t => T.indicator (fun _ => (1 : \u2102)) t) (indicatorB_one_measurable hT) (indicatorB_one_bdd T)) = (E.proj (S \u2229 T) (hS.inter hT)).toClm",
@@ -16085,7 +16096,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::inner_eq_offDiagIntegralB_of_diag": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 2120,
+      "line": 2222,
       "name": "inner_eq_offDiagIntegralB_of_diag",
       "kind": "theorem",
       "signature": "theorem inner_eq_offDiagIntegralB_of_diag (E : BorelPVM H) (f : \u211d \u2192 \u2102) (A : H \u2192L[\u2102] H) (hdiag : \u2200 v, @inner \u2102 H _ v (A v) = \u222b t, f t \u2202(scalarPVMMeasureB E v)) (x y : H) : @inner \u2102 H _ x (A y) = offDiagIntegralB E f x y",
@@ -16096,7 +16107,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::inner_integralBoundedB_self": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 2131,
+      "line": 2233,
       "name": "inner_integralBoundedB_self",
       "kind": "theorem",
       "signature": "theorem inner_integralBoundedB_self (E : BorelPVM H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (huc : UniformContinuous f) (x : H) : @inner \u2102 H _ x (integralBoundedB E f C hC hf huc x) = \u222b t, f t \u2202(scalarPVMMeasureB E x)",
@@ -16107,7 +16118,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::integralBoundedB_eq_offDiagOpB": {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 2139,
+      "line": 2241,
       "name": "integralBoundedB_eq_offDiagOpB",
       "kind": "theorem",
       "signature": "theorem integralBoundedB_eq_offDiagOpB (E : BorelPVM H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (huc : UniformContinuous f) : integralBoundedB E f C hC hf huc = offDiagOpB E f huc.continuous.measurable hf",

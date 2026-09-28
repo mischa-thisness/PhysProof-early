@@ -608,3 +608,25 @@ In plain language: the page now explains what the map means before asking
 the reader to navigate it, and changing the reading level changes the lesson
 in front of them. Confidence: 96/100. A visible lesson can still be confusing;
 only reader feedback can settle that.
+
+---
+
+## 2026-09-28 Mac continuation
+
+The fresh-build continuation from remote source `b5dbc9c23` is recorded in
+[the dated continuation journal](https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/codex/session-replay-strong-convergence/item/JOURNAL/mac-continuation-912-2026-09-28.md). It adds
+strong bounded convergence for the Borel spectral calculus and repairs the
+portable asynchronous replay launcher. The separate record preserves this
+session's earlier proof and public-explainer history and reports build,
+control and actual-replay evidence distinctly.
+
+The next mathematical step is the Borel exponential group and its strong
+continuity, followed by the generator and uniqueness arguments. This
+continuation does not retire the Stone bijection axiom.
+
+Validation: the final full build and the subsequent compiler-metadata rebuild
+both passed (8760 jobs), as did the test umbrella, proof controls and strict
+close-out guard. The metadata rebuild left zero stale or missing ileans.
+Independent environment replay remains **NOT VERIFIED** after bounded
+900-second and 1800-second attempts timed out without producing a result
+cache. No admission was retired or reclassified.
