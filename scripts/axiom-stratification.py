@@ -32,6 +32,7 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _lean_decl_re import AXIOM_RE, AXIOM_LINE_RE  # noqa: E402
+from _ledger_lists import list_block, entry_lines  # noqa: E402
 
 # String-literal + comment stripper (prop-2026-08-04-001): the axiom census
 # must scan a CODE view of each file, or a multi-line string literal whose
@@ -98,6 +99,36 @@ def _extract_identifier_strings(block, source_name):
     return names
 
 
+def _load_ledger_list(content, name):
+    """Identifier entries of `def <name> : List String := [ ... ]` in the ledger.
+
+    s913: the block is located by `_ledger_lists.list_block`, which skips
+    brackets inside `--`/`/- -/` comments and strings. The former non-greedy
+    regex `\\[(.*?)\\]` ended at the first `]` anywhere — the s913 comment
+    "[Nontrivial H]" at MathLibDebt.lean:279 cut mathlibDebtItems to 5 of its
+    55 entries, silently demoting 42 live debt axioms to level 4/5 and turning
+    the Yang-Mills release audit from BLOCKED (3) into BLOCKED (33); an older
+    `!![...]` comment had been hiding 3 tail entries. The parse is
+    cross-checked against an independent line-oriented count
+    (`_ledger_lists.entry_lines`), and any disagreement is reported loudly."""
+    block = list_block(content, name)
+    if block is None:
+        print(f"  ⚠ {name}: list block not found or never closed in "
+              f"{MATHLIB_DEBT_LEAN} — every entry falls to its default level",
+              file=sys.stderr)
+        return set()
+    names = _extract_identifier_strings(block, name)
+    lines = entry_lines(content, name)
+    if lines is None or set(lines) != names:
+        only_scan = sorted(names - set(lines or []))[:5]
+        only_lines = sorted(set(lines or []) - names)[:5]
+        print(f"  ⚠ {name}: bracket scan read {len(names)} entries but the line "
+              f"count reads {len(lines) if lines is not None else 'none'} "
+              f"(scan only: {only_scan}; lines only: {only_lines}) — check the "
+              f"ledger layout before trusting the levels", file=sys.stderr)
+    return names
+
+
 def load_mathlib_debt_items():
     """Extract the canonical Mathlib-debt axiom names from
     `PhysProof/Axioms/MathLibDebt.lean`'s `mathlibDebtItems` list.
@@ -119,14 +150,7 @@ def load_mathlib_debt_items():
             content = f.read()
     except Exception:
         return set()
-    # Match the `def mathlibDebtItems : List String := [ ... ]` block.
-    m = re.search(
-        r'def\s+mathlibDebtItems\s*:\s*List\s+String\s*:?=\s*\[(.*?)\]',
-        content, re.DOTALL)
-    if not m:
-        return set()
-    block = m.group(1)
-    return _extract_identifier_strings(block, "mathlibDebtItems")
+    return _load_ledger_list(content, "mathlibDebtItems")
 
 
 def load_frontier_research_items():
@@ -154,13 +178,7 @@ def load_frontier_research_items():
             content = f.read()
     except Exception:
         return set()
-    m = re.search(
-        r'def\s+frontierResearchItems\s*:\s*List\s+String\s*:?=\s*\[(.*?)\]',
-        content, re.DOTALL)
-    if not m:
-        return set()
-    block = m.group(1)
-    return _extract_identifier_strings(block, "frontierResearchItems")
+    return _load_ledger_list(content, "frontierResearchItems")
 
 
 def load_refuted_axioms():
