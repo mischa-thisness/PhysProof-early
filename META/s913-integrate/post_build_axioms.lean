@@ -1,0 +1,9 @@
+import PhysProof.Targets.YangMillsMassGap
+import PhysProof.Analysis.UnboundedOperator.StonesTheorem
+#print axioms PhysProof.yang_mills_it_from_bit
+#print axioms PhysProof.yang_mills_it_from_bit_of_hasMassGap
+#print axioms PhysProof.stones_theorem_unconditional
+#print axioms PhysProof.stones_theorem_bijection_nontrivial_axiom
+#print axioms PhysProof.bit_implies_it_of_uniform_gap
+#print axioms PhysProof.BorelPVM.mem_spectrum_unbOperatorB_idℂ_iff
+#print axioms PhysProof.StonesBijectionNontrivialProperty.equiv_bijective

@@ -8,7 +8,7 @@ blockedBy: tight_binding, bloch_theory, bf_bridge
 milestone: true
 desc: HasBandGap := HasMassGap -- the definitional equality that unifies QCD and condensed matter
 relevance: MILESTONE: Band gap IS mass gap. Same predicate, different Hamiltonian. Connects transistors to Yang-Mills.
-diffRationale: FILE IS SORRY-FREE. All 6 declarations proved: ssh_has_band_gap, silicon_has_band_gap, band_gap_it_from_bit, eigenspaceProjection, eigenspaceProjection_ne_zero_of_mem, finiteDimPVM. The SpectralMeasureSupportsSpectrum condition is taken as an explicit hypothesis (matching ItFromBitBridge convention).
+diffRationale: FILE IS SORRY-FREE. All 6 declarations proved: ssh_has_band_gap, silicon_has_band_gap, band_gap_it_from_bit, eigenspaceProjection, eigenspaceProjection_ne_zero_of_mem, finiteDimPVM. The SpectralMeasureSupportsSpectrum condition is taken as an explicit hypothesis (matching ItFromBitBridge convention); since s913 it is a theorem of every spectral measure (spectralMeasure_supportsSpectrum), so the binder can always be discharged.
 ref: Ashcroft & Mermin Ch. 28; Su-Schrieffer-Heeger PRL 42 (1979)
 url: https://en.wikipedia.org/wiki/Band_gap
 links:
@@ -167,7 +167,8 @@ transistors run the proof assistant verifying the mass gap. All six declarations
 fully proved: the SSH band gap theorem, silicon's band gap, eigenspace projection
 idempotency and self-adjointness, the finite-dimensional PVM construction, and the
 ItFromBit bridge theorem (which takes SpectralMeasureSupportsSpectrum as an explicit
-hypothesis, following the convention in ItFromBitBridge.lean). FILE IS SORRY-FREE.
+hypothesis, following the convention in ItFromBitBridge.lean; since s913 that hypothesis
+is a theorem, spectralMeasure_supportsSpectrum). FILE IS SORRY-FREE.
 -/
 
 import PhysProof.Physics.CondensedMatter.BlochTheory

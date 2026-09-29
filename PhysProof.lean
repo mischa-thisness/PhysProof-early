@@ -915,6 +915,45 @@ assert_pure_kernel PhysProof.BorelPVM.inner_unbOpB_y_arbitrary_false
 assert_pure_kernel PhysProof.BorelPVM.representsBW_iff_dom_tie
 assert_pure_kernel PhysProof.tfc_eq_symTrunc
 assert_pure_kernel PhysProof.truncFun_eq_symTrunc
+assert_pure_kernel PhysProof.BoundedTransformLift.resolvent_eq_offDiagOpB_of_representsBW
+assert_pure_kernel PhysProof.BoundedTransformLift.boundedTransformClm_eq_offDiagOpB
+
+-- ============================================================
+-- σ(T) ⊆ supp(E): the support hypothesis is a theorem (s913)
+-- ============================================================
+-- The converse of the vanishing theorem above: a band of spectral projection zero puts
+-- its centre in the resolvent set (BorelGradeUnbounded.lean §12), so the two support
+-- predicates of ItFromBitBridge.lean are theorems of every spectral measure, and the
+-- bridge theorems have companions with `hE_support` discharged.
+assert_pure_kernel PhysProof.BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero
+assert_pure_kernel PhysProof.BorelPVM.mem_spectrum_unbOperatorB_idℂ_iff
+assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_unbOpB
+assert_pure_kernel PhysProof.BorelPVM.unbOpB_offDiagOpB
+assert_pure_kernel PhysProof.spectralMeasure_supportsSpectrum
+assert_pure_kernel PhysProof.spectralMeasureB_supportsSpectrumB
+assert_pure_kernel PhysProof.bit_implies_it_of_uniform_gap
+assert_pure_kernel PhysProof.it_from_bit_bridge_unconditional
+assert_pure_kernel PhysProof.it_from_bit_bridgeB_unconditional
+assert_pure_kernel PhysProof.spectralMeasureB_vanishes_off_spectrum
+assert_pure_kernel PhysProof.numberOperatorMax_spectralMeasure_vanishes_Ioo_zero_one
+
+-- ============================================================
+-- Stone's theorem: the Mathlib-debt axiom of s250 is a theorem (s913)
+-- ============================================================
+-- `stones_theorem_bijection_nontrivial_axiom` (StonesTheorem.lean) was an axiom from
+-- session 250 to session 913. It is now a THEOREM with the same name and statement:
+-- the Borel-grade Stone group ∫ e^{itλ} dE, its generator identified with ∫ λ dE, and
+-- group-from-generator uniqueness (section StonePortB). Same two pins as above, for the
+-- same reason; `stones_theorem_unconditional`, the full bijection, is pure kernel.
+assert_axiom_retired "PhysProof.stones_theorem_bijection_nontrivial_axiom"
+assert_no_sorry PhysProof.stones_theorem_bijection_nontrivial_axiom
+assert_pure_kernel PhysProof.stones_theorem_bijection_nontrivial_axiom
+assert_pure_kernel PhysProof.stones_theorem_unconditional
+assert_pure_kernel PhysProof.stonesEquivB
+assert_pure_kernel PhysProof.BorelPVM.stoneGroupB
+assert_pure_kernel PhysProof.BorelPVM.generator_stoneGroupB
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq
+assert_pure_kernel PhysProof.spectralUnitaryGroup_eq_stoneUnitaryB
 
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):

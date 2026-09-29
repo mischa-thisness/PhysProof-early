@@ -894,6 +894,31 @@ theorem yang_mills_it_from_bit
   exact it_from_bit_bridgeB (qft.energyMomentumOp 0) (qft.momentum_selfAdjoint 0)
     qft.spectralMeasureH spec hembed Δ hgap h0 hexcited hΔ_large hE_support
 
+/-- **It from Bit — Yang-Mills Mass Gap, with the support hypothesis discharged (s913).**
+    `yang_mills_it_from_bit` without `hE_support`: the Borel spectral measure of the
+    theory's own Hamiltonian supports its spectrum by `spectralMeasureB_supportsSpectrumB`
+    (`ItFromBitBridge.lean`, from the converse support lemma of
+    `BorelGradeUnbounded.lean` §12), so the only non-structural premise left is the mass
+    gap itself. This does NOT construct a Yang-Mills theory or a gap: `hgap` is still the
+    hypothesis, and the Clay statement (`yang_mills_existence_and_mass_gap_unconditional`)
+    is untouched. What changed is that the spectral-theory fact the bridge needed is no
+    longer assumed. -/
+theorem yang_mills_it_from_bit_of_hasMassGap
+    (G : Type*) [TopologicalSpace G] [Group G]
+    [CompactSimpleLieGroup G]
+    (H_space : Type*) [NormedAddCommGroup H_space]
+    [InnerProductSpace ℂ H_space] [CompleteSpace H_space]
+    (qft : WightmanTheory (yangMillsFieldContent G) H_space)
+    (Δ : ℝ) (hgap : qft.hasMassGap Δ)
+    (spec : FiniteSpectrum)
+    (hembed : FiniteSpectrumEmbedsInSpectrum spec (qft.energyMomentumOp 0))
+    (h0 : (0 : Nat) ∈ spec)
+    (hexcited : ∃ e ∈ spec, 2 ≤ e)
+    (hΔ_large : 1 < Δ) :
+    ∃ Δ_fin : Nat, FiniteSpectrumHasGap spec Δ_fin :=
+  yang_mills_it_from_bit G H_space qft Δ hgap spec hembed h0 hexcited hΔ_large
+    (spectralMeasureB_supportsSpectrumB qft.spectralMeasureH)
+
 /-! ### Axiom audit trail
 
     These `#print axioms` statements make the axiom dependencies of
@@ -921,6 +946,7 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry yang_mills_it_from_bit
+assert_no_sorry yang_mills_it_from_bit_of_hasMassGap
 assert_no_sorry yang_mills_lattice_mass_gap
 assert_no_sorry yang_mills_3d_mass_gap
 assert_no_sorry yang_mills_3d_mass_gap_unconditional

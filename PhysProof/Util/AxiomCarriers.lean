@@ -538,8 +538,13 @@ elab "assert_axiom_carriers_confined_matching " ax:str " to " ds:ident* : comman
        meaning what they say.{renderNames stale}"
 
 open PhysProof.Util in
-/-- `assert_axiom_retired "Full.Logical.Name"` — the build gate on a **deleted**
-axiom.
+/-- `assert_axiom_retired "Full.Logical.Name"` — the build gate on a **retired**
+axiom: one that was deleted (typically after a kernel refutation, recorded in
+`.refuted-axioms.json` `retired[]`) or one retired by proof, where a theorem now
+carries the same name and statement (s913: `mathlib_debt_spectralMeasure_vanishes_off_spectrum`,
+`stones_theorem_bijection_nontrivial_axiom`). The gate matches `axiomInfo` only, so
+a theorem of the retired name passes; pair it with `assert_pure_kernel` on that
+theorem, which fails if a `sorry` or any other axiom enters its closure.
 
 Fails the build if any axiom matching the pattern is declared in the
 environment, exactly or under Lean's private-name mangling. It is the successor
@@ -604,6 +609,8 @@ elab "assert_axiom_retired " ax:str : command => do
     throwError
       "assert_axiom_retired failed: an axiom matching '{pat}' IS declared in \
        this environment.\n\
-       The registry (.refuted-axioms.json) records this name as retired, so \
-       either the deletion was reverted or a new axiom has taken the retired \
-       name. Neither may pass silently.{renderNames found}"
+       This name was retired, either deleted (refuted axioms are recorded in \
+       .refuted-axioms.json retired[]) or replaced by a theorem of the same \
+       name and statement (retirement by proof, recorded where this assertion \
+       sits in PhysProof.lean). Either the retirement was reverted or a new \
+       axiom has taken the retired name. Neither may pass silently.{renderNames found}"

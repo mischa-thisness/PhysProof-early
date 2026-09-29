@@ -263,34 +263,22 @@ def mathlibDebtItems : List String :=
       --     induction on k via eigenvectorBasis + orthogonal-complement
       --     restriction. Closes via continuity of finite-dim min-max
       --     of continuous family of bounded operators.
-    "stones_theorem_bijection_nontrivial_axiom",
-      -- Stone 1932 / Reed-Simon VIII.8. Forward direction of Stone bijection
-      -- via Borel functional calculus for unbounded self-adjoint operators.
-      -- Closes the ¬ Subsingleton H branch of stones_theorem_unconditional.
-      -- Charter (s397, in-house) retirement plan, RE-PRICED s913:
-      --   * What exists. StonesTheorem.lean carries the unitary→generator
-      --     direction (stones_theorem_reverse) and a forward direction over
-      --     the legacy all-sets SpectralMeasure input
-      --     (stones_theorem_forward_borel_unconditional, s904, whose
-      --     RepresentsBorel binder is a theorem of the structure since s913).
-      --     The unbounded Borel calculus E ↦ ∫ λ dE and the bijection
-      --     BorelPVM ≃ {T // T.IsSelfAdjoint} are in-house since s913
-      --     (BorelGradeUnbounded.lean: spectral_theoremB_operator,
-      --     spectral_correspondenceB, [Nontrivial H] matching this axiom's
-      --     ¬ Subsingleton H gate).
-      --   * What is missing. (i) A Borel-grade Stone forward port: the
-      --     BorelPVM produced by spectral_theoremB_operator cannot be fed to
-      --     the live forward theorem, because no Borel→all-sets constructor
-      --     exists; the port builds U(t) = offDiagOpB E (e^{itλ}) directly,
-      --     with offDiagOpB_mul / offDiagOpB_adjoint for the group law and
-      --     unitarity and dominated convergence for the generator
-      --     = unbOperatorB E idℂ. (ii) Uniqueness of a strongly continuous
-      --     unitary group from its generator (elementary: d/dt‖U₁(t)x −
-      --     U₂(t)x‖² = 0 on D(A); reasoned, not yet kernel-checked).
-      --   * Home. A new leaf above both StonesTheorem.lean and
-      --     BorelGradeUnbounded.lean (import direction forces it: the leaf
-      --     must not import StonesTheorem), ~300-450 LOC, charter Layer 1.
-      --     The trivial branch (Subsingleton H) is already in StonesTheorem.lean.
+    -- RETIRED s913: `stones_theorem_bijection_nontrivial_axiom` (session 250; iter-12
+    -- restated 2026-04-28) — Stone 1932, Reed-Simon Vol. I Thm VIII.8, the nontrivial
+    -- branch of stones_theorem_unconditional — is a THEOREM since s913, same name and
+    -- same statement (`axiom X : T` replaced by `theorem X : T := ...`,
+    -- docs/AXIOM-DISCHARGE-PROTOCOL.md:79), in
+    -- PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean, which now imports
+    -- BorelGradeUnbounded.lean (whose closure does not reach StonesTheorem, so no cycle).
+    -- Route, section StonePortB: the Borel-grade group U_E(t) = offDiagOpB E (e^{it.})
+    -- (BorelPVM.stoneGroupB: group law by offDiagOpB_mul, unitarity by offDiagOpB_adjoint,
+    -- strong continuity by dominated convergence); its generator IS unbOperatorB E id
+    -- (BorelPVM.generator_stoneGroupB: dominated convergence one way, Fatou the other);
+    -- group-from-generator uniqueness by the elementary derivative argument
+    -- (StronglyContUnitaryGroup.eq_of_generator_eq, correcting the s336 postmortem);
+    -- Phi = stonesEquivB, A to the group of THE Borel PVM of A, inverse the generator
+    -- (stones_theorem_reverse). stones_theorem_unconditional is pure kernel. Pinned from
+    -- the root by assert_axiom_retired + assert_pure_kernel (PhysProof.lean).
     -- Session 345 (Stream D): jost_cpt_theorem decomposed into 4 named
     -- sub-axioms tracking the four ingredients of Jost's proof
     -- (forward-tube analyticity, Bargmann-Hall-Wightman, Jost-point
@@ -462,7 +450,8 @@ def mathlibDebtItems : List String :=
       --     spectral identification. The conjectural identification
       --     stays as a separate frontier-research item.
       --   Depends on: stones_theorem_bijection_nontrivial_axiom (above)
-      --   for self-adjointness construction.
+      --   for self-adjointness construction; a theorem since s913, so this
+      --   dependency is met.
     -- stepFun_tendsto_ae_of_finite_borel_measure retired session 402:
     --   FALSE statement (s342 audit): for f = indicator of dyadic rationals,
     --   f(⌊t·2ⁿ⌋/2ⁿ) = 1 always but f(t) = 0 for Lebesgue-a.e. t. The averaged
@@ -681,7 +670,8 @@ def mathlibDebtItems : List String :=
       --     |⟨ψ(0)|ψ(t)⟩| ≥ cos(πEt/(2ℏ)) for every t ≤ πℏ/(2E).
       --   Depends on: stones_theorem_bijection_nontrivial_axiom (above)
       --   for the spectral functional calculus on unbounded SA
-      --   Hamiltonians.
+      --   Hamiltonians; a theorem since s913 (the unbounded calculus itself
+      --   is BorelGradeUnbounded.lean), so this dependency is met.
       --   Consumed by `Foundations.InformationThermodynamics.MargolusLevitin`
       --   to discharge the structural ML inequality powering the Lloyd
       --   ultimate-laptop ceiling.
@@ -735,7 +725,10 @@ def mathlibDebtItems : List String :=
       --   pattern in `Foundations/ComputableAnalysis/CybenkoLemma1.lean`
       --   (named axiom + retirement plan + sanity checks; future-session
       --   discharge to a theorem).
-    -- Session 647 audit additions: three axioms whose own docstrings
+    -- Session 647 audit additions (the audit-execution session labelled
+    -- itself s647 mid-session and closed as JOURNAL/session-648.md, commit
+    -- df4022966; the counter 647 was taken by a sibling session): three
+    -- axioms whose own docstrings
     -- declare them Mathlib debt but which were missing from this ledger
     -- (s646 source audit, consistency finding).
     "transferMatrix_contraction_axiom",

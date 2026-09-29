@@ -105,8 +105,11 @@ theory" claim is true and remains an asset.
   `Equiv` via `Equiv.ofBijective`), and the
   support lemma `supp E ⊆ σ(∫ λ dE)` on intervals, which retired the axiom
   `mathlib_debt_spectralMeasure_vanishes_off_spectrum` (now a theorem of the
-  same statement). The all-sets truncation calculus, the clamp calculus, the
-  diagonal models and Mathlib's CFC are identified with it.
+  same statement), and its converse, so that `σ(∫ λ dE) ∩ ℝ = supp E` at
+  Borel grade (s913 §12; the support predicates of `ItFromBitBridge.lean` are
+  theorems of every spectral measure). The all-sets truncation calculus, the
+  clamp calculus, the diagonal models, Mathlib's CFC, the resolvent and the
+  bounded transform are identified with it.
 - The bounded Borel functional calculus `f ↦ ∫ f dE` for bounded
   measurable `f`. **Built, axiom-free:** `pvmBorelOp` at the all-sets
   grade (s902) and `offDiagOpB` at `BorelPVM` grade (`BorelGradeCalculus.lean`,
@@ -119,6 +122,12 @@ theory" claim is true and remains an asset.
   `retired[]`.)*
 - A clean theory of one-parameter unitary groups + their generators
   (the unbounded analogue of the matrix exponential).
+  **Stone's theorem built (s913):** `StonesTheorem.lean` section
+  `StonePortB` — the Borel-grade group `∫ e^{itλ} dE`, its generator
+  identified with `∫ λ dE`, and group-from-generator uniqueness by the
+  elementary derivative argument — retired
+  `stones_theorem_bijection_nontrivial_axiom` (same name and statement), so
+  `stones_theorem_unconditional` is pure kernel.
 - Analytic vectors, Nelson's theorem (essential self-adjointness from a
   dense set of analytic vectors). This is the standard route to verify
   Wightman's positivity-of-energy axiom. **Scaffold landed s423-426 in
@@ -619,13 +628,14 @@ of the rest of the stack.
 > below. See `docs/STRATEGY.md` § Pillar 1 for the M1–M4 ladder.
 
 1. **Layer 1 closure** — the unbounded-operator spectral theorem landed
-   at Borel grade (s913, `BorelGradeUnbounded.lean`), with the support
-   lemma that retired `vanishes_off_spectrum`. Remaining in Layer 1: the
-   Borel-grade Stone forward port + group-from-generator uniqueness
-   (`stones_theorem_bijection_nontrivial_axiom`), Nelson's theorem
-   (`nelson_analytic_vector_ess_self_adjoint_axiom`), and the clean theory
-   of one-parameter unitary groups the Stone port needs. Highest leverage;
-   underpins everything else.
+   at Borel grade (s913, `BorelGradeUnbounded.lean`) with both halves of
+   the support equation, retiring `vanishes_off_spectrum`; the Borel-grade
+   Stone port and group-from-generator uniqueness landed in the same
+   session, retiring `stones_theorem_bijection_nontrivial_axiom`.
+   Remaining in Layer 1: Nelson's theorem
+   (`nelson_analytic_vector_ess_self_adjoint_axiom`) and
+   `spectralPVM_exists_axiom`, whose all-sets existential is out of reach at
+   any grade. Highest leverage; underpins everything else.
 2. **Layer 6 extensions** — Killing-Cartan factor + faithful
    representation theorem. Unblocks several Tier-3 axioms.
 3. **Layer 2 (Tempered distributions, BHW analyticity)** — entrance to
@@ -777,3 +787,7 @@ follow; this is the contract under which they will be written.
   Borel grade, the support lemma, the retirement of
   `mathlib_debt_spectralMeasure_vanishes_off_spectrum`) and name what remains
   in Layer 1; a `StoneTheorem.lean` typo is corrected to `StonesTheorem.lean`.
+  Later the same session: the converse support lemma (both halves of the
+  support equation), the Borel-grade Stone port with group-from-generator
+  uniqueness, and the retirement of `stones_theorem_bijection_nontrivial_axiom`
+  are recorded in Layer 1 and build-queue item 1.
