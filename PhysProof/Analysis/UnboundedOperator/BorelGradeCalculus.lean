@@ -16,6 +16,9 @@ RVM-cardinal strength, Ulam 1930). `BorelPVM` asks only for measurable sets, and
 grade at which `spectral_theoremB` is **proved** rather than axiomatised. All-sets PVMs
 restrict along `toBorelPVM`; no map goes back. The calculus existed only at the
 over-quantified grade until now — road-2026-08-26-001 unit `U3a-iv-borel-grade`.
+(Results do flow the other way: since s913 the all-sets calculi are identified with the
+Borel ones of the restriction — `pvmBorelOp_eq_offDiagOpB`, `pvmUnbOperator_eq_unbOperatorB`
+in `BorelGradeUnbounded.lean` §7 — so Borel-grade theorems transfer down.)
 
 **The finding worth keeping.** *The bounded Borel calculus was never using the
 over-quantification it was stated over.* The sesquilinear construction evaluates
@@ -1260,7 +1263,10 @@ measurable symbols, with independent bounds on `f`, `g`, and the product. This i
 twin of the all-sets `ProjectionValuedMeasure.pvmBorelOp_mul` (`SpectralMeasure.lean`),
 proved again at this grade rather than transferred. All-sets PVMs restrict along
 `toBorelPVM`, but no map goes back, so a transfer would cover only restrictions. The PVM
-that `spectral_theoremB` constructs is not known to be one.
+that `spectral_theoremB` constructs is not known to be one. (Results do flow the other
+way: since s913 the all-sets calculi are identified with the Borel ones of the
+restriction, `pvmBorelOp_eq_offDiagOpB` / `pvmUnbOperator_eq_unbOperatorB` in
+`BorelGradeUnbounded.lean`, so Borel-grade theorems transfer down to all-sets PVMs.)
 
 The argument is the all-sets one, step for step. Every projection it forms is on a
 measurable set.
@@ -2155,10 +2161,78 @@ theorem integralBoundedB_eq_offDiagOpB (E : BorelPVM H) (f : ℝ → ℂ) (C : �
 
 #check @integralBoundedB_eq_offDiagOpB
 
+/-! ### The approximants, not only the limit
+
+`integralBoundedB_eq_offDiagOpB` identifies the strong LIMIT of the sampling operators
+`BorelPVM.stepApprox E f n` with `offDiagOpB`. The approximants themselves are live objects
+too — `SpectralUniqueness.lean` consumes `stepApprox` directly at some thirty sites — and
+each IS the Borel calculus at the step symbol. The all-sets grade had this
+(`pvmBorelOp_stepSymbol`, `SpectralMeasure.lean`); the Borel grade did not, and a general
+`BorelPVM` has no all-sets parent to transfer it from (the s913 identification sweep,
+finding STEPB-01). The symbol helpers `simpleSymbol` / `stepSymbol` are reused from the
+all-sets file, so no new symbol spelling is introduced. -/
+
+open ProjectionValuedMeasure (simpleSymbol simpleSymbol_measurable simpleSymbol_norm_le
+  stepSymbol) in
+/-- The Borel calculus of a simple symbol `∑ c_i 1_{S_i}` is `∑ c_i E(S_i)`. -/
+theorem offDiagOpB_simpleSymbol {ι : Type*} [DecidableEq ι] (E : BorelPVM H)
+    (s : Finset ι) (c : ι → ℂ) (S : ι → Set ℝ) (hS : ∀ i, MeasurableSet (S i)) :
+    offDiagOpB E (simpleSymbol s c S) (simpleSymbol_measurable s c S hS)
+        (simpleSymbol_norm_le s c S)
+      = ∑ i ∈ s, c i • (E.proj (S i) (hS i)).toClm := by
+  classical
+  induction s using Finset.induction with
+  | empty =>
+      simp only [Finset.sum_empty]
+      have hz : simpleSymbol (∅ : Finset ι) c S = fun _ => (0 : ℂ) := by
+        funext t; simp [simpleSymbol]
+      rw [offDiagOpB_congr E hz _ _ measurable_const
+        (fun t => by simp : ∀ t : ℝ, ‖(0 : ℂ)‖ ≤ (0 : ℝ))]
+      exact offDiagOpB_zero E _ _
+  | insert a s ha ih =>
+      have hmI : Measurable (fun t => (S a).indicator (fun _ => (1 : ℂ)) t) :=
+        measurable_const.indicator (hS a)
+      have hbI : ∀ t, ‖(S a).indicator (fun _ => (1 : ℂ)) t‖ ≤ 1 := indicatorB_one_bdd (S a)
+      have hm1 : Measurable (fun t => c a • (S a).indicator (fun _ => (1 : ℂ)) t) :=
+        hmI.const_smul (c a)
+      have hb1 : ∀ t : ℝ, ‖c a • (S a).indicator (fun _ => (1 : ℂ)) t‖ ≤ ‖c a‖ := fun t => by
+        rw [norm_smul]
+        simpa using mul_le_mul_of_nonneg_left (hbI t) (norm_nonneg (c a))
+      have hms : Measurable (fun t => c a • (S a).indicator (fun _ => (1 : ℂ)) t
+          + simpleSymbol s c S t) := hm1.add (simpleSymbol_measurable s c S hS)
+      have hbs : ∀ t : ℝ, ‖c a • (S a).indicator (fun _ => (1 : ℂ)) t + simpleSymbol s c S t‖
+          ≤ ‖c a‖ + ∑ i ∈ s, ‖c i‖ := fun t =>
+        (norm_add_le _ _).trans (add_le_add (hb1 t) (simpleSymbol_norm_le s c S t))
+      have hsplit : simpleSymbol (insert a s) c S
+          = fun t => c a • (S a).indicator (fun _ => (1 : ℂ)) t + simpleSymbol s c S t := by
+        funext t; simp [simpleSymbol, Finset.sum_insert ha]
+      rw [offDiagOpB_congr E hsplit _ _ hms hbs,
+        offDiagOpB_add E _ _ hm1 hb1 (simpleSymbol_measurable s c S hS)
+          (simpleSymbol_norm_le s c S),
+        offDiagOpB_const_smul E (c a) _ hmI hbI, offDiagOpB_indicator E (hS a), ih,
+        Finset.sum_insert ha]
+
+open ProjectionValuedMeasure (simpleSymbol simpleSymbol_measurable simpleSymbol_norm_le
+  stepSymbol) in
+/-- **The Borel-grade sampling operator is the Borel calculus at the step symbol**: the
+Borel twin of the all-sets `pvmBorelOp_stepSymbol`. -/
+theorem stepApprox_eq_offDiagOpB (E : BorelPVM H) (f : ℝ → ℂ) (n : ℕ) :
+    stepApprox E f n
+      = offDiagOpB E (stepSymbol f n)
+          (simpleSymbol_measurable _ _ _ (fun _ => measurableSet_Ico))
+          (simpleSymbol_norm_le _ _ _) := by
+  unfold stepSymbol
+  rw [offDiagOpB_simpleSymbol]
+  rfl
+
 end BorelPVM
 
 end PhysProof
 
+assert_no_sorry PhysProof.BorelPVM.offDiagOpB_simpleSymbol
+assert_no_sorry PhysProof.BorelPVM.stepApprox_eq_offDiagOpB
+assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_simpleSymbol
+assert_pure_kernel PhysProof.BorelPVM.stepApprox_eq_offDiagOpB
 assert_no_sorry PhysProof.BorelPVM.inner_eq_offDiagIntegralB_of_diag
 assert_no_sorry PhysProof.BorelPVM.inner_integralBoundedB_self
 assert_no_sorry PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB

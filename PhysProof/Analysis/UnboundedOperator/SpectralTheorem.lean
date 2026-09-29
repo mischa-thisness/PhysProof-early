@@ -263,9 +263,14 @@ pure kernel — `assert_pure_kernel` below is the check.
 **Non-degeneracy, honestly stated.** The predicate unfolds definitionally to
 `PVMRepresentsBorel T E.pvm` (`representsBorel_iff`), whose model is
 `pvmRepresentsBorel_self`. A model at THIS level — a value of type
-`SpectralMeasure (pvmUnbOperator E idℂ _) hsa` — is not yet available: it
-needs self-adjointness of `pvmUnbOperator` (the open s902 item (a)) and a
-`PVMRepresentsC` tie for it. Named here rather than papered over. -/
+`SpectralMeasure (pvmUnbOperator E idℂ _) hsa` — is
+`SpectralMeasure.ofBorelCalculus E` (`BorelGradeUnbounded.lean`, s913, a module
+downstream of this one). It needed self-adjointness of `pvmUnbOperator` (s902 item
+(a), closed there as `pvmUnbOperator_isSelfAdjoint`) and a `PVMRepresentsC` tie for it
+(`pvmRepresentsBorel_self` transported by `pvmRepresentsC_iff_pvmRepresentsBorel`). Every
+`SpectralMeasure T hsa` satisfies this predicate
+(`SpectralMeasure.representsBorel_of_structure`, same module). Until s913 this docstring
+recorded the model as unavailable. -/
 def SpectralMeasure.RepresentsBorel (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) : Prop :=
   PVMRepresentsBorel T E.pvm
@@ -1155,6 +1160,15 @@ This definition is definitionally equal to `truncFun`, which the since-deleted
 (SpectralMeasure.lean), the truncation the live `pvmUnbOperator` is built on. -/
 def tfc (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
   fun t => if ‖f t‖ ≤ (n : ℝ) then f t else 0
+
+/-- `tfc` IS `symTrunc`, definitionally — stated as a theorem so the duplicate spelling is
+identified in the kernel rather than only in the docstring above (the s913 identification
+sweep, finding TRUNC-01). -/
+theorem tfc_eq_symTrunc : @tfc = @ProjectionValuedMeasure.symTrunc := rfl
+
+/-- The legacy `truncFun` (`PVMIntegration.lean`) IS `symTrunc`, definitionally. -/
+theorem truncFun_eq_symTrunc :
+    @ProjectionValuedMeasure.truncFun = @ProjectionValuedMeasure.symTrunc := rfl
 
 /-- The truncated function `tfc f n` is bounded by n. -/
 theorem tfc_bdd (f : ℝ → ℂ) (n : ℕ) :

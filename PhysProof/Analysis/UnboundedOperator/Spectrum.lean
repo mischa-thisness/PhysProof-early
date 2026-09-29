@@ -202,6 +202,25 @@ This is a bounded linear operator H → H. -/
 def resolvent (T : UnboundedOperator H) (z : ℂ) (hz : z ∈ T.resolventSet) : H →L[ℂ] H :=
   hz.2.choose
 
+/-- **The resolvent bound.** A point `z` of the resolvent set gives the lower bound
+`‖x‖ ≤ C ‖(T − z) x‖` on the whole domain, with `C = ‖R‖` the norm of the bounded
+inverse the definition of `resolventSet` supplies. This is the quantitative half of
+"`z ∉ σ(T)`": it is what forces a spectral measure to put no mass near `z`
+(`BorelPVM.exists_band_proj_zero_of_mem_resolventSet`, `BorelGradeUnbounded.lean`, s913).
+`HilleYosida.lean`'s `resolvent_left_inverse` states the left-inverse identity it rests on;
+the bound is re-derived here from the definition so that modules below `HilleYosida` can
+use it. -/
+theorem norm_le_of_mem_resolventSet (T : UnboundedOperator H) (z : ℂ)
+    (hz : z ∈ T.resolventSet) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : T.domain, ‖(x : H)‖ ≤ C * ‖T.shiftByScalar z x‖ := by
+  obtain ⟨hbij, R, hR⟩ := hz
+  refine ⟨‖R‖, norm_nonneg _, fun x => ?_⟩
+  obtain ⟨x', hx'1, hx'2⟩ := hR (T.shiftByScalar z x)
+  have hxx : x' = x := hbij.1 hx'1
+  rw [hxx] at hx'2
+  rw [← hx'2]
+  exact R.le_opNorm _
+
 /-- The point spectrum σ_p(T) consists of eigenvalues of T, i.e.,
 those z for which (T - zI)x = 0 has a nonzero solution x ∈ D(T). -/
 def pointSpectrum (T : UnboundedOperator H) : Set ℂ :=

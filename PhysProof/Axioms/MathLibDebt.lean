@@ -267,16 +267,30 @@ def mathlibDebtItems : List String :=
       -- Stone 1932 / Reed-Simon VIII.8. Forward direction of Stone bijection
       -- via Borel functional calculus for unbounded self-adjoint operators.
       -- Closes the ¬ Subsingleton H branch of stones_theorem_unconditional.
-      -- Charter (s397, in-house) retirement plan:
-      --   * PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
-      --     (EXTEND existing, +~250 LOC, charter Layer 1): the existing
-      --     file carries the unitary→generator direction; the missing
-      --     piece is generator→unitary at the bijection level (the
-      --     non-trivial direction is established via PVM functional
-      --     calculus E_T ↦ U(t) = exp(itT) = ∫ exp(itλ) dE_T(λ)).
-      --     Composes Spectral integral (PVMIntegration.lean) +
-      --     unitary group construction. The trivial branch
-      --     (Subsingleton H) is already in StonesTheorem.lean.
+      -- Charter (s397, in-house) retirement plan, RE-PRICED s913:
+      --   * What exists. StonesTheorem.lean carries the unitary→generator
+      --     direction (stones_theorem_reverse) and a forward direction over
+      --     the legacy all-sets SpectralMeasure input
+      --     (stones_theorem_forward_borel_unconditional, s904, whose
+      --     RepresentsBorel binder is a theorem of the structure since s913).
+      --     The unbounded Borel calculus E ↦ ∫ λ dE and the bijection
+      --     BorelPVM ≃ {T // T.IsSelfAdjoint} are in-house since s913
+      --     (BorelGradeUnbounded.lean: spectral_theoremB_operator,
+      --     spectral_correspondenceB, [Nontrivial H] matching this axiom's
+      --     ¬ Subsingleton H gate).
+      --   * What is missing. (i) A Borel-grade Stone forward port: the
+      --     BorelPVM produced by spectral_theoremB_operator cannot be fed to
+      --     the live forward theorem, because no Borel→all-sets constructor
+      --     exists; the port builds U(t) = offDiagOpB E (e^{itλ}) directly,
+      --     with offDiagOpB_mul / offDiagOpB_adjoint for the group law and
+      --     unitarity and dominated convergence for the generator
+      --     = unbOperatorB E idℂ. (ii) Uniqueness of a strongly continuous
+      --     unitary group from its generator (elementary: d/dt‖U₁(t)x −
+      --     U₂(t)x‖² = 0 on D(A); reasoned, not yet kernel-checked).
+      --   * Home. A new leaf above both StonesTheorem.lean and
+      --     BorelGradeUnbounded.lean (import direction forces it: the leaf
+      --     must not import StonesTheorem), ~300-450 LOC, charter Layer 1.
+      --     The trivial branch (Subsingleton H) is already in StonesTheorem.lean.
     -- Session 345 (Stream D): jost_cpt_theorem decomposed into 4 named
     -- sub-axioms tracking the four ingredients of Jost's proof
     -- (forward-tube analyticity, Bargmann-Hall-Wightman, Jost-point
@@ -756,20 +770,18 @@ def mathlibDebtItems : List String :=
       --     and a computable characteristic-polynomial path for
       --     rational Hamiltonian descriptions. Five upstream gaps are
       --     itemized in the axiom docstring.
-    "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-      -- Session 258 (name-declared Mathlib debt; ledgered s647).
-      -- The "supp(E) ⊆ σ(T)" half of the spectral theorem for unbounded
-      -- self-adjoint operators: if (a, b) ∩ σ(T) = ∅ then the PVM
-      -- projector vanishes on every S ⊆ (a, b). Reed-Simon Vol. I
-      -- Thm VII.2. Axiom in PhysProof/Targets/ItFromBitBridge.lean
-      -- (~line 359); dual of the `hE_support` hypothesis of
-      -- `it_from_bit_bridge`.
-      -- Charter (in-house) retirement plan:
-      --   * PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
-      --     (EXTEND, +~200 LOC, charter Layer 1): derive the
-      --     off-spectrum vanishing from the in-house resolvent /
-      --     spectral-measure construction (the s635-644 unbounded
-      --     spectrum chapter provides the resolvent machinery).
+    -- RETIRED s913: `mathlib_debt_spectralMeasure_vanishes_off_spectrum` (session 258,
+    -- ledgered s647) — the "supp(E) ⊆ σ(T)" half of the spectral theorem, Reed-Simon
+    -- Vol. I Thm VII.2 — is a THEOREM since s913, same name and same statement
+    -- (name-preserving retirement, docs/AXIOM-DISCHARGE-PROTOCOL.md), in
+    -- PhysProof/Targets/ItFromBitBridge.lean. Route: transfer the legacy
+    -- all-sets SpectralMeasure down to Borel grade (eq_unbOperatorB_of_spectralMeasure),
+    -- the Borel-grade support lemma + countable cover
+    -- (BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet, BorelGradeUnbounded.lean
+    -- §10, ~250 lines), and the all-sets return by proj_inter. The ledger's s647
+    -- plan named SpectralMeasure.lean at ~200 LOC; the brick landed one module
+    -- lower in the charter's Layer 1 leaf. Pinned from the root by
+    -- assert_axiom_retired + assert_pure_kernel (PhysProof.lean).
     -- Session 711 registry fix: 20 axioms whose own docstrings open
     -- "**Mathlib debt axiom**" (sessions 235/239) but which were never
     -- entered here, so the stratification scanner defaulted them to
@@ -848,7 +860,8 @@ def mathlibDebtItems : List String :=
       --     commuting family of unbounded self-adjoint operators, built
       --     on the in-house s635-644 spectral-measure chapter + Stone
       --     (StonesTheorem.lean). Sister consumer:
-      --     mathlib_debt_spectralMeasure_vanishes_off_spectrum (above).
+      --     mathlib_debt_spectralMeasure_vanishes_off_spectrum (above;
+      --     a theorem since s913, not a ledger entry).
       --     s771 pricing update: the structures now carry clamp-grade
       --     `represents` fields (approved prop-2026-07-27-001), so this
       --     build must also DISCHARGE the ties — the spectralMeasureH /

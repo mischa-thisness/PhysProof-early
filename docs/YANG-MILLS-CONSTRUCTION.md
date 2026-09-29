@@ -83,7 +83,7 @@ measures, trace-class and Hilbert-Schmidt operators.
 `Analysis/SpectralTheory/` already carry: unbounded operators with
 domain tracking; the projection-valued-measure stack
 (`PVMIntegration.lean`); Stone's theorem
-(`Analysis/UnboundedOperator/StoneTheorem.lean`); Hilbert-Schmidt
+(`Analysis/UnboundedOperator/StonesTheorem.lean`); Hilbert-Schmidt
 operators (`Analysis/HilbertSchmidt.lean`); trace-class scaffolding;
 spectral integral as the canonical bridge to the C* functional
 calculus. These are the project's most mature in-house construction —
@@ -93,10 +93,18 @@ theory" claim is true and remains an asset.
 **What we will build.**
 
 - The unbounded-operator spectral theorem in the form
-  `T = ∫ λ dE_T(λ)` for any closed densely-defined self-adjoint `T`.
-  Currently we have the PVM and the integral; the statement that `T`
-  reconstructs from its spectral measure has scaffolding but the full
-  closure is part of the YM build queue.
+  `T = ∫ λ dE_T(λ)` for any densely-defined self-adjoint `T`.
+  **Built, axiom-free, at `BorelPVM` grade (s913,
+  `Analysis/UnboundedOperator/BorelGradeUnbounded.lean`):**
+  `spectral_theoremB_operator` (`∃! E, RepresentsBW T hsa E ∧
+  T = unbOperatorB E idℂ idℂ_measurable`, `[Nontrivial H]`), the unbounded
+  calculus `unbOperatorB E f` for every measurable symbol on
+  `{x | ∫ ‖f‖² dμ_x < ∞}`, self-adjointness for real symbols, the bijection
+  `spectral_correspondenceB : BorelPVM H ≃ {T // T.IsSelfAdjoint}`, and the
+  support lemma `supp E ⊆ σ(∫ λ dE)` on intervals, which retired the axiom
+  `mathlib_debt_spectralMeasure_vanishes_off_spectrum` (now a theorem of the
+  same statement). The all-sets truncation calculus, the clamp calculus, the
+  diagonal models and Mathlib's CFC are identified with it.
 - The bounded Borel functional calculus `f ↦ ∫ f dE` for bounded
   measurable `f`. **Built, axiom-free:** `pvmBorelOp` at the all-sets
   grade (s902) and `offDiagOpB` at `BorelPVM` grade (`BorelGradeCalculus.lean`,
@@ -608,9 +616,14 @@ of the rest of the stack.
 > Layer 13 strong-coupling expansion (M2) ahead of their default positions
 > below. See `docs/STRATEGY.md` § Pillar 1 for the M1–M4 ladder.
 
-1. **Layer 1 closure** — finish the unbounded-operator spectral theorem
-   and the named PVM convergence lemmas. Highest leverage; underpins
-   everything else.
+1. **Layer 1 closure** — the unbounded-operator spectral theorem landed
+   at Borel grade (s913, `BorelGradeUnbounded.lean`), with the support
+   lemma that retired `vanishes_off_spectrum`. Remaining in Layer 1: the
+   Borel-grade Stone forward port + group-from-generator uniqueness
+   (`stones_theorem_bijection_nontrivial_axiom`), Nelson's theorem
+   (`nelson_analytic_vector_ess_self_adjoint_axiom`), and the clean theory
+   of one-parameter unitary groups the Stone port needs. Highest leverage;
+   underpins everything else.
 2. **Layer 6 extensions** — Killing-Cartan factor + faithful
    representation theorem. Unblocks several Tier-3 axioms.
 3. **Layer 2 (Tempered distributions, BHW analyticity)** — entrance to
@@ -756,3 +769,9 @@ follow; this is the contract under which they will be written.
   list named `weighted_stepFun_L2_convergence` as a short proof to write; the
   axiom was kernel-refuted (s800) and deleted (s906), so the bullet now names
   the bounded Borel calculus that replaced it and records the correction.
+- **v1.0.2** (2026-09-29, session 913) — factual update, no change to the
+  commitment, layers, or priority order. Layer 1's spectral-theorem bullet
+  and build-queue item 1 record the s913 landing (the unbounded calculus at
+  Borel grade, the support lemma, the retirement of
+  `mathlib_debt_spectralMeasure_vanishes_off_spectrum`) and name what remains
+  in Layer 1; a `StoneTheorem.lean` typo is corrected to `StonesTheorem.lean`.

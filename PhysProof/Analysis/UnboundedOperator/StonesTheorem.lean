@@ -773,6 +773,21 @@ def spectralUnitaryOp (E : SpectralMeasure A hsa) (t : ℝ) :
     H →L[ℂ] H :=
   E.pvm.integralBoundedContinuous (expFun t) (expFun_bdd t) (expFun_continuous t)
 
+/-- `U(t)` IS the bounded Borel calculus `pvmBorelOp` of `e^{iλt}`: the continuous calculus
+it is built from agrees with `pvmBorelOp` on continuous symbols
+(`pvmBorelOp_eq_integralBoundedContinuous`). The s913 identification sweep found this
+spelling of `∫ e^{iλt} dE` un-named (finding STONE-01). Its Borel-grade half, equality with
+`offDiagOpB` of the restriction, follows by `pvmBorelOp_eq_offDiagOpB` and belongs in the
+Borel-grade Stone port, a module above both this file and `BorelGradeUnbounded.lean`. -/
+theorem spectralUnitaryOp_eq_pvmBorelOp (E : SpectralMeasure A hsa) (t : ℝ) :
+    spectralUnitaryOp E t
+      = ProjectionValuedMeasure.pvmBorelOp E.pvm (expFun t) (expFun_measurable t)
+          (expFun_bdd t).choose_spec := by
+  unfold spectralUnitaryOp
+  rw [ProjectionValuedMeasure.pvmBorelOp_eq_integralBoundedContinuous E.pvm (expFun t)
+    (le_trans (norm_nonneg _) ((expFun_bdd t).choose_spec 0)) (expFun_bdd t).choose_spec
+    (expFun_continuous t) (expFun_bdd t)]
+
 /-- U(t) = ∫ e^{iλt} dE(λ) preserves inner products: ⟨U(t)x, U(t)y⟩ = ⟨x, y⟩.
 
 This is the key unitarity property. It follows from:
@@ -2870,8 +2885,10 @@ def StonesBijectionNontrivialProperty
     `def` for structural consistency with the iter-6 treatment of
     `WightmanReconstructionAntiunitaryProperty` (CPTTheorem.lean) and
     the iter-11 treatment of `OSReconstructionWithMassGapProperty`
-    (Reconstruction.lean). The axiom's content — the Borel functional
-    calculus / Stone forward direction Mathlib gap — is unchanged.
+    (Reconstruction.lean). The axiom's content — the Stone forward
+    direction together with group-from-generator uniqueness — is
+    unchanged; its Borel-calculus input is in-house since s913
+    (`BorelGradeUnbounded.lean`).
 
     Classical result of M.H. Stone, *Ann. Math.* 33 (1932) 643-648.
     Cf. Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I
@@ -2889,17 +2906,27 @@ def StonesBijectionNontrivialProperty
       via Borel functional calculus, and the generator of that group
       agrees with `A`.
 
-    **Why this is a principled Mathlib-debt axiom, not a proof surrogate.**
+    **Why this is a principled debt axiom, not a proof surrogate.**
     Mathlib v4.30 has `ContinuousFunctionalCalculus` for bounded
-    operators (C*-algebras) but lacks the full **Borel functional
-    calculus for unbounded self-adjoint operators** needed to construct
-    `e^{itA}` when `A` is unbounded. The reverse direction is complete
-    in PhysProof (`stones_theorem_reverse`, ~200 lines, sorry-free). The
-    forward direction's Bochner integral construction is partially
-    proved (`stones_theorem_forward_borel` takes a hypothesis about Stone
-    quotient convergence; `spectralGenerator_extends_borel` is a sorry'd
-    dominated-convergence step). The gap is Mathlib's lack of a
-    `BorelFunctionalCalculus` for unbounded operators.
+    operators (C*-algebras) but not the **Borel functional calculus for
+    unbounded self-adjoint operators** needed to construct `e^{itA}` when
+    `A` is unbounded; PhysProof builds it in-house (charter Layer 1). The
+    reverse direction is complete (`stones_theorem_reverse`, ~200 lines,
+    sorry-free). The forward direction is proved over the legacy all-sets
+    `SpectralMeasure` input: `stones_theorem_forward_borel_unconditional`
+    (s904), with the Stone-quotient convergence discharged at the spectral
+    group (`spectral_stone_quot_conv`, from `stone_quotient_tendsto`, the
+    s797/798 arc) and `spectralGenerator_extends_borel_unconditional`
+    sorry-free. The unbounded Borel calculus itself is in-house since s913
+    (`BorelGradeUnbounded.lean`: `BorelPVM.unbOperatorB`,
+    `BorelPVM.spectral_theoremB_operator`, `BorelPVM.spectral_correspondenceB`).
+    What this axiom still stands for is (i) a Borel-grade Stone forward
+    port — the `BorelPVM` that `spectral_theoremB_operator` produces cannot
+    be fed to the live forward theorem, since no Borel→all-sets constructor
+    exists — and (ii) uniqueness of a strongly continuous unitary group
+    from its generator. (Until s913 this paragraph said the dominated-
+    convergence step was sorry'd, false since s797/798, and that the gap
+    was Mathlib's lack of a Borel calculus, false since s913.)
 
     **Nontrivial-case gate.** The hypothesis `hH : ¬ Subsingleton H`
     gates the axiom, because the trivial (`Subsingleton H`) case is
@@ -2912,10 +2939,12 @@ def StonesBijectionNontrivialProperty
     **Why iter-12 cannot retire this axiom the way iter-5 retired
     `jost_point_total_reflection_axiom`.** Iter-5 retired C because
     the topological half of C's content (`negI_in_identityComponent`)
-    was provable from existing sorry-free infrastructure. Stone's
-    forward direction has *no* parallel sorry-free witness — it IS the
-    Mathlib gap (Borel functional calculus for unbounded self-adjoint
-    operators). So this iter-12 upgrade does *not* retire the axiom;
+    was provable from existing sorry-free infrastructure. At iter-12
+    Stone's forward direction had no parallel sorry-free witness. (Since
+    s913 the Borel functional calculus for unbounded self-adjoint
+    operators is in-house, `BorelGradeUnbounded.lean`; what remains is the
+    Borel-grade Stone port and generator uniqueness, not a Mathlib gap.)
+    So this iter-12 upgrade does *not* retire the axiom;
     it makes the axiom's conclusion structurally typed as a named
     property (mirroring iter-6/iter-11) and enables Path β consequences
     (bijection projection, generator agreement, norm preservation,
@@ -2927,20 +2956,28 @@ def StonesBijectionNontrivialProperty
     dominated convergence and (b) uniqueness of unitary group from
     generator. The decomposition does not shrink the trust-level depth:
     showing `Function.Bijective` of the forward map requires *uniqueness*
-    of the unitary group from its generator, which is itself essentially
-    Stone's theorem (forward direction = Hahn-Hellinger spectral theorem
-    + Stone-Bochner construction). The axioms compose at the same trust
-    level, and the resulting proof has more surface area than the single
-    bundled axiom. Until Mathlib ships
-    `UnboundedContinuousFunctionalCalculus.exists_unique_unitary_group`,
-    a decomposed form is NOT preferable to the single axiom.
+    of the unitary group from its generator, which the s336 postmortem
+    judged to be itself essentially Stone's theorem. That judgement is
+    contested (see the postmortem correction below): uniqueness has an
+    elementary derivative argument. The verdict of s336 was to keep the
+    single bundled axiom.
 
-    **Retirement path.** When Mathlib ships a Borel functional calculus
-    for unbounded self-adjoint operators (tracked upstream as
-    `UnboundedContinuousFunctionalCalculus` or similar), replace this
-    axiom with a direct proof constructing `Φ` from `stones_theorem_forward_borel`
-    and `stones_theorem_reverse` composed with uniqueness of the
-    generator.
+    **Retirement path (in-house, charter Layer 1; re-priced s913).** The
+    unbounded Borel functional calculus is in-house since s913
+    (`BorelGradeUnbounded.lean`: `BorelPVM.unbOperatorB`,
+    `BorelPVM.spectral_theoremB_operator`, and
+    `BorelPVM.spectral_correspondenceB` under `[Nontrivial H]`, which
+    matches this axiom's `¬ Subsingleton H` gate by
+    `not_subsingleton_iff_nontrivial`). What remains: (i) a Borel-grade
+    Stone forward port — `U(t) = offDiagOpB E (e^{itλ})` with
+    `offDiagOpB_mul` / `offDiagOpB_adjoint` for the group law and
+    unitarity and dominated convergence for the generator
+    `= BorelPVM.unbOperatorB E idℂ`; and (ii) uniqueness of a strongly
+    continuous unitary group from its generator. Then `Φ` is
+    `Equiv.ofBijective` from the port and `stones_theorem_reverse`. Home: a
+    new leaf above both this file and `BorelGradeUnbounded.lean` (the leaf
+    must not import this file), ~300-450 LOC
+    (`META/s912-unbounded-scope/PLAN.md` §4, "Unit 5+").
 
     References:
     - Stone, *Ann. Math.* 33 (1932), 643-648.
@@ -2971,13 +3008,19 @@ into smaller, more localized axioms. The intended decomposition was:
 **Why this was abandoned (session 336).** The decomposed form has
 *more axiomatic surface area* than the bundled form, not less:
 
-1. The `stones_unitary_uniqueness_axiom` is essentially Stone's theorem
-   itself in disguise: showing `G₁.generator = G₂.generator → G₁ = G₂`
-   for strongly continuous unitary groups requires either (i) the full
-   spectral / Borel functional calculus to recover `G_i = e^{itA}` from
-   each generator and conclude equality, or (ii) Stone-Hille-Yosida
-   semigroup uniqueness (which Mathlib v4.30 also lacks for unbounded
-   self-adjoint generators).
+1. The s336 postmortem held that `stones_unitary_uniqueness_axiom` (never
+   declared) is essentially Stone's theorem in disguise: that showing
+   `G₁.generator = G₂.generator → G₁ = G₂` requires either (i) the full
+   spectral / Borel functional calculus or (ii) Stone-Hille-Yosida
+   semigroup uniqueness. **Correction (s913).** That verdict is contested
+   (audit 2026-09-03 U14__audit-003; `META/s912-unbounded-scope/PLAN.md`
+   §3): uniqueness is elementary. For `x ∈ D(A)`, `w(t) = U₁(t)x − U₂(t)x`
+   stays in `D(A)` (`generator_domain_invariant`) and satisfies
+   `w' = iAw` (`generator_commutes_value` and the group law), so
+   `d/dt‖w(t)‖² = 2 Re⟪w, iAw⟫ = 0` by symmetry of `A`; with `w(0) = 0` the
+   groups agree on the dense `D(A)`, hence everywhere. No functional
+   calculus and no Hille–Yosida. Reasoned, not yet kernel-checked; it is
+   the "Unit 5+" brick, not a Mathlib gap.
 
 2. The `stones_quotient_convergence_axiom` is the dominated-convergence
    step that `stones_theorem_forward_borel` already passes through as a
@@ -2986,15 +3029,19 @@ into smaller, more localized axioms. The intended decomposition was:
 
 3. The bundled axiom `stones_theorem_bijection_nontrivial_axiom` covers
    exactly the spectral-theoretic content. Splitting it adds bridge
-   plumbing without reducing the upstream Mathlib gap.
+   plumbing without reducing what remains to be built. (This sentence said
+   "the upstream Mathlib gap" until s913; there is no upstream gap on this
+   road under the s397 charter.)
 
-**Verdict:** keep the single bundled axiom until Mathlib ships
-`UnboundedContinuousFunctionalCalculus`. The named upstream referent is
-`Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unbounded`
-(does not exist in v4.30; bounded variant lives at
-`Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital`).
+**Verdict (s336, superseded by the charter s397 and by s913):** the single
+bundled axiom stays until the in-house Borel-grade Stone port and generator
+uniqueness land (see the retirement path in the axiom's docstring). The
+unbounded calculus it was waiting for is `BorelGradeUnbounded.lean` (s913),
+not a Mathlib module; the s336 text named
+`Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unbounded` as the
+upstream referent.
 
-Estimated LOC for full retirement once Mathlib catches up:
+Estimated LOC for full retirement (s336 estimate, in-house since s397):
 * ~80 LOC for the forward direction wiring (`spectralUnitaryGroup` +
   `spectralGenerator_extends_borel`/`_restriction` composed via
   `spectral_theorem`'s `∃!` witness).
@@ -3015,8 +3062,9 @@ introduce new axioms.
 
 These mirror the iter-6 / iter-11 Path β blocks for the Wightman
 reconstruction and OS reconstruction properties: a stable property surface
-that survives any eventual axiom retirement (when Mathlib eventually lands
-the unbounded Borel functional calculus, the projections remain valid
+that survives any eventual axiom retirement (the unbounded Borel functional
+calculus is in-house since s913, `BorelGradeUnbounded.lean`; when the
+Borel-grade Stone port retires this axiom, the projections remain valid
 without modification).
 -/
 
@@ -3330,10 +3378,12 @@ private theorem stones_theorem_unconditional_of_subsingleton
     * **Nontrivial case** (`¬ Subsingleton H`): dispatched to the
       principled Mathlib-debt axiom
       `stones_theorem_bijection_nontrivial_axiom`. This axiom
-      encapsulates the Borel functional calculus for unbounded
-      self-adjoint operators — a textbook theorem (Stone 1932; Reed
-      & Simon Vol. I, VIII.8) but one whose full formalization
-      requires infrastructure absent from Mathlib v4.30. The axiom is
+      encapsulates the Stone forward direction and group-from-generator
+      uniqueness — a textbook theorem (Stone 1932; Reed & Simon Vol. I,
+      VIII.8). Its input, the Borel functional calculus for unbounded
+      self-adjoint operators, is in-house since s913
+      (`BorelGradeUnbounded.lean`); the Borel-grade Stone port and
+      generator uniqueness are what remain. The axiom is
       gated on `¬ Subsingleton H` so that it covers only the
       spectral-theoretic content, not the structural triviality of
       the `H = {0}` case.
@@ -3403,5 +3453,6 @@ assert_no_sorry stones_theorem_unconditional  -- session 250: closed via case-sp
 assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarI_surjective
 assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective
 assert_no_sorry exp_diff_quot_norm_le
+assert_no_sorry spectralUnitaryOp_eq_pvmBorelOp  -- s913: STONE-01 identification
 end PhysProof
 -- ============================================================

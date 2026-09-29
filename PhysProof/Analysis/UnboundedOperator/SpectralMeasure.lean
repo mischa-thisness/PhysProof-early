@@ -3157,10 +3157,10 @@ theorem norm_pvmBorelOp_apply_le_of_real (E : ProjectionValuedMeasure H) (f : �
 /-- **Multiplicativity, when one factor is an indicator**:
 `(∫ f dE)(∫ 1_S dE) = ∫ (1_S f) dE`.
 
-`pvmBorelOp_proj_right` read multiplicatively, via `∫ 1_S dE = E(S)`. General
-multiplicativity is still open; this is the case a spectral consumer most often needs,
-because the other factor is usually a spectral projection rather than an arbitrary
-symbol. -/
+`pvmBorelOp_proj_right` read multiplicatively, via `∫ 1_S dE = E(S)`. This is the case a
+spectral consumer most often needs, because the other factor is usually a spectral
+projection rather than an arbitrary symbol. General multiplicativity was proved later in
+this file (`pvmBorelOp_mul`, s902); this docstring called it open until s913. -/
 theorem pvmBorelOp_mul_indicator (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
     {C C₁ : ℝ} (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C) {S : Set ℝ}
     (hS : MeasurableSet S)
@@ -3905,9 +3905,14 @@ That last point is the consistency check the construction needed, and it is also
 sharpest statement of what went wrong with `stepApprox`: a hard truncation converges by
 becoming its target, a domain sampling never is its target anywhere.
 
-Still open in `U4`: closedness and self-adjointness of this operator, and the restatement
-of `PVMRepresents` over it (done s902 as `PVMRepresentsBorel`; the original deleted
-s905). Charter Layer 1. -/
+Self-adjointness of this operator for a real measurable symbol is proved in
+`BorelGradeUnbounded.lean` (`pvmUnbOperator_isSelfAdjoint`, s913), by transfer from the
+Borel-grade `BorelPVM.unbOperatorB_isSelfAdjoint` through `pvmUnbOperator_eq_unbOperatorB`;
+closedness follows as a corollary (`UnboundedOperator.IsSelfAdjoint.isClosed`,
+`Adjoint.lean`) and is not a separate named theorem. For a non-real symbol neither is stated
+anywhere. The restatement of `PVMRepresents` over this operator is `PVMRepresentsBorel`
+(s902; the original deleted s905), and since s913 it is one predicate with the clamp tie
+`PVMRepresentsC` (`pvmRepresentsC_iff_pvmRepresentsBorel`). Charter Layer 1. -/
 
 /-- `μ_{x+y} ≤ 2(μ_x + μ_y)` — the parallelogram law with the `μ_{x−y}` term dropped,
 which is legitimate exactly because these are *positive* measures. This is what makes
@@ -4076,7 +4081,9 @@ taking limits of the corresponding bounded statements along the truncations.
 A caveat stated rather than glossed: `pvmUnbOp_symmetric` is **symmetry**, not
 self-adjointness in the unbounded sense. The latter additionally requires the adjoint's
 domain to be no larger than the operator's, which is a genuine further theorem and is not
-proved here. Charter Layer 1. -/
+proved here; it is proved at Borel grade in `BorelGradeUnbounded.lean`
+(`BorelPVM.mem_unbDomainB_of_adjoint` + `BorelPVM.unbOperatorB_isSelfAdjoint`, s913) and
+transferred to this operator as `pvmUnbOperator_isSelfAdjoint`. Charter Layer 1. -/
 
 /-- Truncating a real symbol leaves it real. -/
 theorem symTrunc_conj {f : ℝ → ℂ} (hreal : ∀ t, (starRingEnd ℂ) (f t) = f t) (n : ℕ)
@@ -4092,7 +4099,8 @@ theorem symTrunc_conj {f : ℝ → ℂ} (hreal : ∀ t, (starRingEnd ℂ) (f t) 
 Each truncation is self-adjoint (`pvmBorelOp_isSelfAdjoint`, since truncating a real
 symbol leaves it real), and both sides converge because both states are in the domain.
 Symmetry is what the spectral consumers cite; *self-adjointness* in the unbounded sense
-additionally requires the adjoint's domain to be no larger, which is not proved here. -/
+additionally requires the adjoint's domain to be no larger, which is not proved in this
+file — it is `pvmUnbOperator_isSelfAdjoint` in `BorelGradeUnbounded.lean` (s913). -/
 theorem pvmUnbOp_symmetric (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
     (hf : Measurable f) (hreal : ∀ t, (starRingEnd ℂ) (f t) = f t)
     {x y : H} (hx : x ∈ pvmUnbDomain E f) (hy : y ∈ pvmUnbDomain E f) :

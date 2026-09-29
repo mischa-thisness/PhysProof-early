@@ -880,6 +880,42 @@ assert_pure_kernel PhysProof.SpectralMeasure.ofBorelCalculus
 assert_pure_kernel PhysProof.pvmUnbFunctionalCalculus_eq_lift
 assert_pure_kernel PhysProof.diagOpMax_eq_unbOperatorB
 
+-- ============================================================
+-- supp(E) ⊆ σ(T): the Mathlib-debt axiom of s258 is a theorem (s913)
+-- ============================================================
+-- `mathlib_debt_spectralMeasure_vanishes_off_spectrum` (ItFromBitBridge.lean) was
+-- an axiom from session 258 to session 913. It is now a THEOREM with the same name
+-- and the same statement, proved from the Borel-grade support lemma
+-- (BorelGradeUnbounded.lean §10) — a name-preserving retirement. Two pins, both of
+-- which only this root can make non-vacuously (an environment scan reads only the
+-- asserting file's imports — the s906 gate-blind-spot finding):
+--   * `assert_axiom_retired` fails if ANY axiom by that name is declared again;
+--   * `assert_pure_kernel` fails unless the theorem's closure is exactly the kernel
+--     three — so neither a reintroduced axiom nor a `sorry` can pass silently.
+-- The s913 identification sweep's additions (diagGapOperator, the operator-level
+-- lift at a bounded symbol, the Borel-grade sampling operators, the Mathlib CFC,
+-- spectralUnitaryOp) and its two negative controls are pinned here too.
+assert_axiom_retired "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+assert_no_sorry PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum
+assert_pure_kernel PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum
+assert_pure_kernel PhysProof.BorelPVM.exists_band_proj_zero_of_mem_resolventSet
+assert_pure_kernel PhysProof.BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet
+assert_pure_kernel PhysProof.UnboundedOperator.norm_le_of_mem_resolventSet
+assert_pure_kernel PhysProof.bit_implies_it_unconditional
+assert_pure_kernel PhysProof.eq_unbOperatorB_of_spectralMeasure
+assert_pure_kernel PhysProof.diagGapOperator_eq_unbOperatorB
+assert_pure_kernel PhysProof.diagOnBasis_eq_offDiagOpB
+assert_pure_kernel PhysProof.BorelPVM.unbOperatorB_eq_ofContinuousLinearMap
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.pvmUnbOperator_eq_ofContinuousLinearMap
+assert_pure_kernel PhysProof.BorelPVM.stepApprox_eq_offDiagOpB
+assert_pure_kernel PhysProof.BorelPVM.cfcApply_eq_offDiagOpB_spectralBorelPVM
+assert_pure_kernel PhysProof.spectralUnitaryOp_eq_pvmBorelOp
+assert_pure_kernel PhysProof.BorelPVM.unbOperatorB_dirac_iIdℂ_not_selfAdjoint
+assert_pure_kernel PhysProof.BorelPVM.inner_unbOpB_y_arbitrary_false
+assert_pure_kernel PhysProof.BorelPVM.representsBW_iff_dom_tie
+assert_pure_kernel PhysProof.tfc_eq_symTrunc
+assert_pure_kernel PhysProof.truncFun_eq_symTrunc
+
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):
 --   vacuousDecl: catches True conclusions, exists-True bodies, True structure fields

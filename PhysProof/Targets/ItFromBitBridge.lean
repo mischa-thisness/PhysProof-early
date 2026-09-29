@@ -93,7 +93,7 @@ This bridge is the formal content of "physics emerges from information."
 /- PLAIN
 Imagine checking whether an empty 'no-go' band of heights sits just above the floor of a staircase. A **coarse ruler** marked only at whole numbers can confirm the band looks clear at its marks but may step right over something hiding between them; a **fine ruler** with marks packed everywhere (the rational numbers) can pin down whether anything truly sits in the band. This file proves both halves of that intuition for the **mass gap** of a quantum operator: a genuinely empty band forces every coarse reading to show it, and enough agreeing fine readings force the band to be genuinely empty.
 confidence: 70
-breaks: Rulers omit the projection-valued spectral measure actually being read, and that the reverse (fine-ruler) direction leans on one explicit documented axiom rather than a full proof.
+breaks: Rulers omit the projection-valued spectral measure actually being read, and the reverse (fine-ruler) direction still takes the forward support fact (every point of the spectrum carries spectral mass nearby) as a hypothesis; only its converse, that spectrum-free bands carry no mass, is proved here (an axiom until s913).
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="28" y1="62" x2="52" y2="62" stroke="var(--text2)"/>
   <line x1="28" y1="42" x2="52" y2="42" stroke="var(--green)" stroke-width="2.4"/>
@@ -132,6 +132,7 @@ import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
+import PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
 
 set_option autoImplicit false
 
@@ -424,7 +425,7 @@ per CLAUDE.md rule 5; the honest replacement is `bit_implies_it_unconditional`
 below (session 258), which strengthens `hgap` to carry a *uniform* `Δ₀` and
 quantifies only over specs with at least one excited state. -/
 
-/-! ### Mathlib-debt axiom for the bit→it bridge (session 258)
+/-! ### The reverse half of σ(T) = supp(E) for the bit→it bridge (axiom s258, theorem s913)
 
 `HasMassGap` is a spectral-measure statement: `E.pvm.proj S = 0` for
 `S ⊆ Ioo 0 Δ`. The hypothesis `hgap` is a spectrum-side statement:
@@ -440,11 +441,12 @@ to the other requires *both* directions of Reed-Simon VII.2:
 
 The forward direction is taken as the hypothesis `hE_support` in the
 forward bridge `it_from_bit_bridge`. The reverse direction is the
-content of the axiom below — it is the other half of the spectral
-theorem (σ(T) = supp(E)). -/
+theorem below — the other half of the spectral theorem (σ(T) = supp(E)).
+It was a Mathlib-debt axiom from session 258 to session 913; it is now
+proved in-house from the Borel-grade unbounded calculus. -/
 
-/-- **Mathlib-debt axiom (session 258):** The spectral measure vanishes
-    off the spectrum.
+/-- **PROVED (session 913) — formerly a Mathlib-debt axiom (session 258):** the
+    spectral measure vanishes off the spectrum.
 
     If no real number in `(a, b)` lies in `σ(T)`, then `E.pvm.proj` is
     zero on any subset of `(a, b)`.
@@ -452,24 +454,48 @@ theorem (σ(T) = supp(E)). -/
     **Mathematical content.** This is the Reed-Simon Vol. I, Thm VII.2
     identity `supp(E) = σ(T)` in its "⊆" direction: the support of the
     spectral measure is contained in the spectrum. Combined with
-    `SpectralMeasureSupportsSpectrum` (the other direction), we have
-    the full spectral-theorem bridge.
+    `SpectralMeasureSupportsSpectrum` (the other direction, still taken
+    as the hypothesis `hE_support` by the callers), it is the full
+    spectral-theorem bridge.
 
-    **Why principled.** This is the dual of the `hE_support` hypothesis
-    used by `it_from_bit_bridge` / `spectrum_avoids_gap`. Instead of
-    parameterising each caller with the spectral theorem, we encapsulate
-    this single direction as a principled axiom. When Mathlib gains the
-    full spectral theorem for unbounded self-adjoint operators (work
-    in progress in `Mathlib.Analysis.InnerProductSpace.Spectrum`), this
-    axiom becomes a theorem.
+    **Proof (s913, charter Layer 1).** Three steps, each at the grade where
+    it is true:
+    1. *Transfer down to Borel grade.* The legacy all-sets `SpectralMeasure`
+       restricts to a Borel PVM whose unbounded calculus IS `T`
+       (`eq_unbOperatorB_of_spectralMeasure`, `BorelGradeUnbounded.lean` §8),
+       so `r ∉ σ(T)` is resolvent-set membership for `∫ λ dE_B`.
+    2. *The support lemma at Borel grade.* A real resolvent point has a band
+       of spectral projection zero around it, and a countable subcover empties
+       `(a, b)` (`BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet`, §10).
+    3. *Return to all sets.* `E((a, b)) = 0` kills every subset of `(a, b)`,
+       measurable or not, by the all-sets `proj_inter`
+       (`ProjectionValuedMeasure.proj_eq_zero_of_subset_of_toBorelPVM`).
+    The statement is unchanged from the axiom, character for character (the
+    retirement is name-preserving per `docs/AXIOM-DISCHARGE-PROTOCOL.md`); the
+    `mathlib_debt_` prefix of the name is historical. `_hab` is not used, as it
+    was not used by the axiom's consumers. `#print axioms` is the kernel three;
+    `assert_axiom_retired` and `assert_pure_kernel` in `PhysProof.lean` pin
+    both facts from the root, where they cannot pass vacuously.
 
     Reference: Reed & Simon Vol. I, Thm VII.2. -/
-axiom mathlib_debt_spectralMeasure_vanishes_off_spectrum
+theorem mathlib_debt_spectralMeasure_vanishes_off_spectrum
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (a b : ℝ) (_hab : a < b)
     (_hspec_empty : ∀ r : ℝ, r ∈ Set.Ioo a b → (↑r : ℂ) ∉ T.spectrum) :
-    ∀ S : Set ℝ, S ⊆ Set.Ioo a b → E.pvm.proj S = OrthogonalProjection.zero
+    ∀ S : Set ℝ, S ⊆ Set.Ioo a b → E.pvm.proj S = OrthogonalProjection.zero := by
+  have hT : T = BorelPVM.unbOperatorB E.pvm.toBorelPVM idℂ idℂ_measurable :=
+    eq_unbOperatorB_of_spectralMeasure T hsa E
+  have hres : ∀ r ∈ Set.Ioo a b,
+      (r : ℂ) ∈ (BorelPVM.unbOperatorB E.pvm.toBorelPVM idℂ idℂ_measurable).resolventSet := by
+    intro r hr
+    have hnot := _hspec_empty r hr
+    rw [hT] at hnot
+    simpa [UnboundedOperator.spectrum] using hnot
+  have hIoo :=
+    BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet E.pvm.toBorelPVM a b hres
+  exact fun S hS =>
+    ProjectionValuedMeasure.proj_eq_zero_of_subset_of_toBorelPVM E.pvm a b hIoo S hS
 
 /-- **PROVED (session 339):** An excited state above the gap
     gives nonzero projection on `Ici Δ`.
@@ -670,7 +696,7 @@ theorem mathlib_debt_spectralMeasure_Ici_nonzero_of_excited
        yields `q ≥ Δ₀`, contradicting `q < Δ₀`. (This suffices because
        σ(T) ∩ (0, Δ₀) contains a rational iff it is nonempty — rational
        density + the fact that σ(T) is closed would extend it to irrational
-       points too; both are handled by the Mathlib-debt axiom below.)
+       points too; both are handled by the vanishing theorem below.)
     3. Apply `mathlib_debt_spectralMeasure_vanishes_off_spectrum` to
        conclude `E.pvm.proj S = 0` for any `S ⊆ (0, Δ₀)`.
     4. For the nonzero-excited-state clause `E.pvm.proj (Ici Δ₀) ≠ 0`,
@@ -765,5 +791,6 @@ assert_no_sorry spectrum_avoids_gap
 assert_no_sorry it_from_bit_bridge
 assert_no_sorry mathlib_debt_spectralMeasure_Ici_nonzero_of_excited
 assert_no_sorry bit_implies_it_unconditional
+assert_no_sorry mathlib_debt_spectralMeasure_vanishes_off_spectrum
 end PhysProof
 -- ============================================================
