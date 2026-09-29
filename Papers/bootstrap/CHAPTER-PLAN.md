@@ -610,6 +610,7 @@ audit returns SHAPED immediately; no retirement-plan diff to walk):**
    the cross-pillar paper-§8 admission (HonestGaps, gray).
 
 **One in-scope L3 axiom — surfacing note (v2 — material correction).**
+*[V0.2 note, 2026-09-29: the axiom named below was retired in session 913 to a theorem of the same name and statement (BorelGradeUnbounded.lean §10 support lemma); see the paper's Version history.]*
 The single canonical-scope axiom (`mathlib_debt_spectralMeasure_vanishes_off_spectrum`
 at `ItFromBitBridge.lean:359`, the Reed-Simon ⊆-direction of
 `supp(E) = σ(T)`) is silent in the SHAPED audit output because
@@ -663,7 +664,8 @@ the intended-depth version is the work named-open here.
    The CPGW trio co-retires as a single Layer-12 build piece
    (`PhysProof/Foundations/ItFromBit/CubittPerezWolf.lean`, ~3,000–5,000
    LOC, 6–12 month horizon). The spectral-measure axiom retires when
-   Mathlib's unbounded spectral theorem stabilizes.
+   Mathlib's unbounded spectral theorem stabilizes. *[V0.2 note: it retired
+   in-house in session 913, not through Mathlib.]*
 4. **The bitmap `native_decide` transitive sorry** (~250 w; new sub-part
    per `predrafting/05-it-from-bit-verification.md`). The
    `gapDetectorUnary_correct` chain uses `native_decide` to discharge a

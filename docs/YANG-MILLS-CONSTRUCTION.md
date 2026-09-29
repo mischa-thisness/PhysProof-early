@@ -100,7 +100,9 @@ theory" claim is true and remains an asset.
   T = unbOperatorB E idℂ idℂ_measurable`, `[Nontrivial H]`), the unbounded
   calculus `unbOperatorB E f` for every measurable symbol on
   `{x | ∫ ‖f‖² dμ_x < ∞}`, self-adjointness for real symbols, the bijection
-  `spectral_correspondenceB : BorelPVM H ≃ {T // T.IsSelfAdjoint}`, and the
+  `spectral_correspondenceB` (a `Function.Bijective` statement for
+  `E ↦ ⟨unbOperatorB E idℂ _, _⟩ : BorelPVM H → {T // T.IsSelfAdjoint}`, an
+  `Equiv` via `Equiv.ofBijective`), and the
   support lemma `supp E ⊆ σ(∫ λ dE)` on intervals, which retired the axiom
   `mathlib_debt_spectralMeasure_vanishes_off_spectrum` (now a theorem of the
   same statement). The all-sets truncation calculus, the clamp calculus, the

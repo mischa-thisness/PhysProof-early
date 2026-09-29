@@ -244,7 +244,16 @@ TRIAGED_S739 = {
         "carrying by assumption what the type should carry by "
         "construction. Disposition: the represents field landed s771 — the "
         "revisit is now unblocked (the axiom may be restatable over the "
-        "tie; queue item, not ceremony scope)."),
+        "tie; queue item, not ceremony scope). s913: RETIRED — now a "
+        "theorem of the same name and statement (ItFromBitBridge.lean), "
+        "proved THROUGH the tie: eq_unbOperatorB_of_spectralMeasure "
+        "(BorelGradeUnbounded §8), the §10 support lemma "
+        "BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet, and the "
+        "all-sets return ProjectionValuedMeasure."
+        "proj_eq_zero_of_subset_of_toBorelPVM. The statement still "
+        "quantifies over all sets via SpectralMeasure (the TRANSITIVE "
+        "diagnosis stands); entry kept dormant so a re-introduction under "
+        "the same name is flagged, as for spectral_theorem_axiom."),
     "constructive_yang_mills_existence_axiom": (
         "TRANSITIVE via WightmanTheory — and the site where the "
         "decorative-parameter defect is most consequential. Its "
