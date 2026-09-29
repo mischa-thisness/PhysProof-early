@@ -8,7 +8,7 @@ blockedBy: spectral_thm
 milestone: true
 desc: Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}
 relevance: Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.
-diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A±i)=H (Bochner integral). 0 sorry tokens (stale "3 sorrys" claim corrected 2026-06-11 audit): inner_continuous is fully proved from strong continuity; spectralGenerator_extends and stones_theorem keep their s209 CONDITIONAL-FORM hypotheses as reduction lemmas, but since s797 the Stone-quotient dominated-convergence hypothesis is DISCHARGED at the spectral group (stone_quotient_L2_convergence + stone_quotient_tendsto, via the clamp calculus and the Borel scalar spectral measure; unconditional corollaries spectralGenerator_extends_unconditional / spectralGenerator_restriction_unconditional / stones_theorem_forward_unconditional, zero new axioms); stones_theorem_unconditional closed s250 via case-split + the Mathlib-debt axiom stones_theorem_bijection_nontrivial_axiom. Strong continuity of spectral unitary group is proved (weak→strong lifting via ‖U(h)x-x‖²=2‖x‖²-2Re⟨x,U(h)x⟩).
+diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A±i)=H (Bochner integral). 0 sorry tokens (stale "3 sorrys" claim corrected 2026-06-11 audit): inner_continuous is fully proved from strong continuity; spectralGenerator_extends and stones_theorem keep their s209 CONDITIONAL-FORM hypotheses as reduction lemmas, but since s797 the Stone-quotient dominated-convergence hypothesis is DISCHARGED at the spectral group (stone_quotient_L2_convergence + stone_quotient_tendsto, via the clamp calculus and the Borel scalar spectral measure; unconditional corollaries spectralGenerator_extends_unconditional / spectralGenerator_restriction_unconditional / stones_theorem_forward_unconditional, zero new axioms); stones_theorem_unconditional closed s250 via case-split + the then-axiom stones_theorem_bijection_nontrivial_axiom; since s913 that name is a theorem (section StonePortB: the Borel-grade group ∫ e^{itλ} dE, generator = ∫ λ dE, group-from-generator uniqueness, the bijection stonesEquivB) and stones_theorem_unconditional is pure kernel. Strong continuity of spectral unitary group is proved (weak→strong lifting via ‖U(h)x-x‖²=2‖x‖²-2Re⟨x,U(h)x⟩).
 integrity: 100
 findings: 0
 contagion: 0
@@ -162,9 +162,11 @@ proof, and inner-product continuity of the spectral unitary group is fully prove
 strong continuity. The remaining honest debt is carried in two other forms: the Stone
 quotient dominated-convergence step and the bijection packaging are CONDITIONAL FORM
 (session 209) -- spectralGenerator_extends_borel and stones_theorem take those steps as
-explicit hypotheses rather than proving them -- and stones_theorem_unconditional is
+explicit hypotheses rather than proving them -- and stones_theorem_unconditional was
 closed (session 250) via a case-split against the Mathlib-debt axiom
-stones_theorem_bijection_nontrivial_axiom, an axiom-discharged result, not a sorry.
+stones_theorem_bijection_nontrivial_axiom. Since session 913 that name is a THEOREM of the
+same statement (section StonePortB, over the in-house unbounded Borel calculus of
+BorelGradeUnbounded.lean), and stones_theorem_unconditional is pure kernel.
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
@@ -2906,7 +2908,8 @@ unbounded Borel calculus; its closure does not reach this file.
   (`StronglyContUnitaryGroup.eq_of_generator_eq`): for `x ∈ D(A)`,
   `w(s) = U₁(s)x − U₂(s)x` has `w' = iAw`, so `⟪w, w⟫' = i⟪w, Aw⟫ − i⟪Aw, w⟫ = 0` by symmetry
   of `A`; `w(0) = 0` and density of `D(A)` finish. No functional calculus, no Hille–Yosida:
-  the s336 postmortem's "uniqueness is Stone's theorem in disguise" was wrong.
+  the s336 postmortem's judgement that uniqueness "is essentially Stone's theorem in
+  disguise" was wrong.
 * **The bijection** (g). `A ↦ stoneGroupB E_A` with `E_A` the Borel PVM of `A`
   (`BoundedTransformLift.spectralBorelPVMUnbounded`), inverse `G ↦ generator G`
   (self-adjoint by `stones_theorem_reverse`); `left_inv` is the generator identification with
@@ -3678,6 +3681,28 @@ theorem spectralUnitaryGroup_eq_stoneUnitaryB (E : SpectralMeasure A hsa) (t : �
     BorelPVM.stoneOpB_eq_offDiagOpB E.pvm.toBorelPVM t (expFun_measurable t)
       (expFun_bdd t).choose_spec]
 
+/-- **The legacy route and the Borel route give the same group** (stone-verify identify lens
+F-I2): the Borel-grade Stone group of the restriction of any legacy spectral measure of `A` IS
+Stone's bijection at `A`. Same generator (`generator_stoneGroupB` and
+`eq_unbOperatorB_of_spectralMeasure`), hence the same group (`eq_of_generator_eq`). -/
+theorem stoneGroupB_toBorelPVM_eq_stonesEquivB [Nontrivial H] (E : SpectralMeasure A hsa) :
+    BorelPVM.stoneGroupB E.pvm.toBorelPVM = stonesEquivB ⟨A, hsa⟩ :=
+  StronglyContUnitaryGroup.eq_of_generator_eq _ _ (by
+    rw [BorelPVM.generator_stoneGroupB, stonesEquivB_generator]
+    exact (eq_unbOperatorB_of_spectralMeasure A hsa E).symm)
+
+/-- Any strongly continuous group carried by the all-sets spectral unitaries of a legacy
+spectral measure of `A`, in particular the forward group of
+`stones_theorem_forward_borel_unconditional`, IS `stonesEquivB ⟨A, hsa⟩`. -/
+theorem eq_stonesEquivB_of_spectralUnitaryGroup [Nontrivial H] (E : SpectralMeasure A hsa)
+    (G : StronglyContUnitaryGroup H) (hG : ∀ t, G.U t = spectralUnitaryGroup E t) :
+    G = stonesEquivB ⟨A, hsa⟩ := by
+  rw [← stoneGroupB_toBorelPVM_eq_stonesEquivB E]
+  apply StronglyContUnitaryGroup.ext_of_U
+  funext t
+  rw [hG t, spectralUnitaryGroup_eq_stoneUnitaryB]
+  rfl
+
 end StonePortB
 
 /-- **PROVED (session 913) — formerly a Mathlib-debt axiom (session 250; iter-12
@@ -3806,7 +3831,10 @@ not a Mathlib module; the s336 text named
 `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unbounded` as the
 upstream referent.
 
-Estimated LOC for full retirement (s336 estimate, in-house since s397):
+Estimated LOC for full retirement (s336 estimate, in-house since s397; historical — the
+retirement landed in s913 as section `StonePortB`, about 820 lines with its docstring,
+including the port's symbol facts, the generator identification, uniqueness and the
+bijection; the s336 estimate did not price the Borel-grade port it needed):
 * ~80 LOC for the forward direction wiring (`spectralUnitaryGroup` +
   `spectralGenerator_extends_borel`/`_restriction` composed via
   `spectral_theorem`'s `∃!` witness).
@@ -4219,6 +4247,8 @@ assert_no_sorry exp_diff_quot_norm_le
 assert_no_sorry spectralUnitaryOp_eq_pvmBorelOp  -- s913: STONE-01 identification
 assert_no_sorry spectralUnitaryOp_eq_offDiagOpB  -- s913: STONE-01, Borel half
 assert_no_sorry spectralUnitaryGroup_eq_stoneUnitaryB
+assert_no_sorry stoneGroupB_toBorelPVM_eq_stonesEquivB
+assert_no_sorry eq_stonesEquivB_of_spectralUnitaryGroup
 assert_no_sorry stones_theorem_bijection_nontrivial_axiom  -- s913: a theorem (name historical)
 assert_no_sorry stonesEquivB
 assert_no_sorry stonesEquivB_generator

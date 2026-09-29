@@ -8,7 +8,7 @@ blockedBy: bf_it_from_bit, spectral_measure
 milestone: true
 desc: Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory). Blocks ym_mass_gap at the import level only — it feeds the yang_mills_it_from_bit corollary, not the gap theorems' proofs.
 relevance: The forward direction: a continuous mass gap implies the BF detector finds a gap in any faithful finite approximation. The reverse holds only under a uniform gap Delta_0 across ALL embeddable rational approximations — a hypothesis quantifying over infinitely many spectra, which no finite set of BF runs can certify — so bits witness the gap but cannot establish it. The formal "It <-> Bit" at the level of spectral theory, asymmetry stated honestly.
-diffRationale: 0 open sorrys. Forward (it_from_bit_bridge) proved. Reverse (bit_implies_it_unconditional, session 258) proved — strengthened signature with uniform Δ₀ and excited-state quantifier. The legacy `bit_implies_it` (weak signature, exfalso-closed via unsatisfiable instantiation at [0]) was removed session 269 as vacuous-exfalso.
+diffRationale: 0 open sorrys. Forward (it_from_bit_bridge) proved. Reverse (bit_implies_it_unconditional, session 258) proved — strengthened signature with uniform Δ₀ and excited-state quantifier. The legacy `bit_implies_it` (weak signature, exfalso-closed via unsatisfiable instantiation at [0]) was removed session 269 as vacuous-exfalso. Since s913 both halves of the support equation are theorems (the vanishing theorem, retired first on the Mac-seat line 2026-09-27 and independently here; spectralMeasure_supportsSpectrum), so the bridge rests on the kernel's three axioms only; hypothesis-free companions (…_unconditional, bit_implies_it_of_uniform_gap) drop the hE_support binder.
 integrity: 100
 findings: 0
 contagion: 0
@@ -93,7 +93,7 @@ This bridge is the formal content of "physics emerges from information."
 /- PLAIN
 Imagine checking whether an empty 'no-go' band of heights sits just above the floor of a staircase. A **coarse ruler** marked only at whole numbers can confirm the band looks clear at its marks but may step right over something hiding between them; a **fine ruler** with marks packed everywhere (the rational numbers) can pin down whether anything truly sits in the band. This file proves both halves of that intuition for the **mass gap** of a quantum operator: a genuinely empty band forces every coarse reading to show it, and enough agreeing fine readings force the band to be genuinely empty.
 confidence: 70
-breaks: Rulers omit the projection-valued spectral measure actually being read, and the reverse (fine-ruler) direction still takes the forward support fact (every point of the spectrum carries spectral mass nearby) as a hypothesis; only its converse, that spectrum-free bands carry no mass, is proved here (an axiom until s913).
+breaks: Rulers omit the projection-valued spectral measure actually being read, and both support facts (every point of the spectrum carries spectral mass nearby; spectrum-free bands carry none) are theorems since s913, while the original bridge theorems keep the support binder for their callers and their companions drop it.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="28" y1="62" x2="52" y2="62" stroke="var(--text2)"/>
   <line x1="28" y1="42" x2="52" y2="42" stroke="var(--green)" stroke-width="2.4"/>
@@ -177,8 +177,10 @@ of σ(T) ∩ ℝ has nonzero E-measure in every open neighborhood.
 
 This is one direction of Reed & Simon Vol. I, Thm VII.2:
   l in sigma(T) implies E((l-e, l+e)) is nonzero for all e > 0
-The converse (zero measure near l forces l out of sigma(T)) is the theorem
-`mathlib_debt_spectralMeasure_vanishes_off_spectrum` below.
+The converse (no spectrum in a band forces zero measure on it: supp E is contained
+in sigma(T)) is the theorem `mathlib_debt_spectralMeasure_vanishes_off_spectrum` below.
+This direction's contrapositive (a band of zero measure puts l in the resolvent set)
+is `BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero`.
 
 This property is guaranteed by the spectral theorem (T = integral l dE(l))
 for any spectral measure of a self-adjoint T, and since s913 it is a theorem:
@@ -889,6 +891,17 @@ theorem it_from_bit_bridgeB_unconditional (T : UnboundedOperator H) (hsa : T.IsS
   it_from_bit_bridgeB T hsa E spec hembed Δ hgap h0 hexcited hΔ_large
     (spectralMeasureB_supportsSpectrumB E)
 
+/-- `mathlib_debt_spectralMeasure_Ici_nonzero_of_excited` without `hE_support`: an excited
+spectral point `r ≥ Δ > 0`, with no mass below `Δ`, forbids a zero projection on `[Δ, ∞)`. -/
+theorem spectralMeasure_Ici_nonzero_of_excited (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (Δ r : ℝ) (hΔ_pos : 0 < Δ)
+    (hr_ge : Δ ≤ r) (hr_spec : (↑r : ℂ) ∈ T.spectrum)
+    (hgap_below : ∀ S : Set ℝ, S ⊆ Set.Ioo 0 Δ →
+      E.pvm.proj S = OrthogonalProjection.zero)
+    (hzero : E.pvm.proj (Set.Ici Δ) = OrthogonalProjection.zero) : False :=
+  mathlib_debt_spectralMeasure_Ici_nonzero_of_excited T hsa E Δ r hΔ_pos hr_ge hr_spec
+    (spectralMeasure_supportsSpectrum E) hgap_below hzero
+
 /-- **The reverse It-from-Bit bridge with the support hypothesis discharged**
 (`bit_implies_it_unconditional` without `hE_support`): a uniform rational gap `Δ₀` over every
 embeddable rational spectrum with an excited state, together with `0 ∈ σ(T)`, a positive
@@ -911,8 +924,7 @@ theorem bit_implies_it_of_uniform_gap (T : UnboundedOperator H) (hsa : T.IsSelfA
     (spectralMeasure_supportsSpectrum E) hrat_in_spec
 
 /-- **Borel-grade twin of the vanishing theorem** (retire lens R6, s913): no spectrum in
-`(a, b)` makes the Borel spectral projection of `(a, b)` zero — with `a = 0`, `b = Δ` this is
-the gap-below conjunct of `BorelPVM.HasGap`. -/
+`(a, b)` makes the Borel spectral projection of `(a, b)` zero. -/
 theorem spectralMeasureB_vanishes_off_spectrum_Ioo (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) (E : SpectralMeasureB T hsa) (a b : ℝ)
     (hspec_empty : ∀ r : ℝ, r ∈ Set.Ioo a b → (↑r : ℂ) ∉ T.spectrum) :
@@ -928,7 +940,8 @@ theorem spectralMeasureB_vanishes_off_spectrum_Ioo (T : UnboundedOperator H)
   exact BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet E.pvm a b hres
 
 /-- The subset form, matching the retired theorem's shape at Borel grade (measurable
-subsets of `(a, b)`). -/
+subsets of `(a, b)`). With `a = 0`, `b = Δ` this is the gap-below conjunct of
+`BorelPVM.HasGap`, the second clause of `HasMassGapB`. -/
 theorem spectralMeasureB_vanishes_off_spectrum (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) (E : SpectralMeasureB T hsa) (a b : ℝ)
     (hspec_empty : ∀ r : ℝ, r ∈ Set.Ioo a b → (↑r : ℂ) ∉ T.spectrum) :
@@ -941,8 +954,10 @@ theorem spectralMeasureB_vanishes_off_spectrum (T : UnboundedOperator H)
 
 Both halves of the support equation, applied to an unbounded self-adjoint operator with an
 actual gap: `N_max = diagOpMax (n ↦ n)` has no spectrum in `(0, 1)`, so its legacy spectral
-measure vanishes there, and it is not the zero measure; `1` is an eigenvalue, so every band
-around `1` carries spectral mass. The discharges have content on a real operator. -/
+measure vanishes there (`numberOperatorMax_spectralMeasure_vanishes_Ioo_zero_one`), and it is
+not the zero measure; `1` is an eigenvalue, so every band around `1` carries spectral mass
+(`numberOperatorMax_spectralMeasure_band_one_ne_zero`). Both discharges have content on a
+real operator. -/
 
 open UnboundedOperator in
 /-- `N_max` has no spectrum in `(0, 1)`. -/
@@ -978,6 +993,23 @@ theorem numberOperatorMax_spectralMeasure_univ_ne_zero :
   simp [OrthogonalProjection.id, OrthogonalProjection.zero] at h1
   exact stdHilbertBasis.orthonormal.ne_zero 0 h1
 
+open UnboundedOperator in
+/-- `1` is in the spectrum of `N_max` (`σ(N_max) = ℕ`). -/
+theorem numberOperatorMax_one_mem_spectrum : ((1 : ℝ) : ℂ) ∈ numberOperatorMax.spectrum := by
+  rw [numberOperatorMax_spectrum_eq]
+  exact ⟨1, by norm_num⟩
+
+open UnboundedOperator in
+/-- The support half on `N_max`: every band around the eigenvalue `1` carries spectral mass
+(`spectralMeasure_supportsSpectrum`). -/
+theorem numberOperatorMax_spectralMeasure_band_one_ne_zero (ε : ℝ) (hε : 0 < ε) :
+    (diagOpMaxSpectralMeasure (fun n : ℕ => (n : ℝ))
+      (diagOpMax_isSelfAdjoint_direct _)).pvm.proj (Set.Ioo (1 - ε) (1 + ε))
+      ≠ OrthogonalProjection.zero :=
+  spectralMeasure_supportsSpectrum
+    (diagOpMaxSpectralMeasure (fun n : ℕ => (n : ℝ)) (diagOpMax_isSelfAdjoint_direct _))
+    1 numberOperatorMax_one_mem_spectrum ε hε
+
 end PhysProof
 
 -- ============================================================
@@ -998,5 +1030,7 @@ assert_no_sorry bit_implies_it_of_uniform_gap
 assert_no_sorry spectralMeasureB_vanishes_off_spectrum
 assert_no_sorry numberOperatorMax_spectralMeasure_vanishes_Ioo_zero_one
 assert_no_sorry numberOperatorMax_spectralMeasure_univ_ne_zero
+assert_no_sorry numberOperatorMax_spectralMeasure_band_one_ne_zero
+assert_no_sorry spectralMeasure_Ici_nonzero_of_excited
 end PhysProof
 -- ============================================================
