@@ -1,0 +1,60 @@
+
+============================================================
+  AXIOM-EXPERIMENT DEPENDENCY MATRIX
+============================================================
+  Axioms:      150
+  Experiments:  139
+  Live cov:    60/150 axioms (40.0%) have experiment coverage
+  Reachable:   88/150 axioms (58.7%) referenced anywhere in Lean source
+  Reserved:    28 axioms used in source but not tied to a benchmark experiment
+  Dead:        62 axioms not referenced anywhere (candidates for deletion)
+
+  By level:
+    0 (kernel      ):   0/  0 covered (0%)
+    1 (mathlib-debt):   0/  2 covered (0.0%)
+    2 (physics     ):  60/147 covered (40.8%)
+    3 (placeholder ):   0/  1 covered (0.0%)
+
+  Top axioms by experiment impact:
+    PhysProof.compact_simple_classification                 -> 19 experiments
+    PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom -> 19 experiments
+    PhysProof.LieGroupRepIsSmooth.placeholder               -> 19 experiments
+    PhysProof.G₂                                            -> 19 experiments
+    PhysProof.E₈                                            -> 19 experiments
+    PhysProof.cameron_martin_withDensity_axiom              -> 19 experiments
+    PhysProof.ReflPos.OSHamiltonian_axiom                   -> 19 experiments
+    PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom -> 19 experiments
+    PhysProof.LieAlgValued1FormIsSmooth.placeholder         -> 19 experiments
+    PhysProof.LieAlgValued2FormIsSmooth.placeholder         -> 19 experiments
+
+  Uncovered physics axioms (87):
+    - PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder (PhysProof/Algebra/LieGroup/CompactSimple.lean:328)
+    - PhysProof.psu_simple_axiom (PhysProof/Algebra/LieGroup/SOConnectivity.lean:2776)
+    - PhysProof.son_simple_axiom (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3164)
+    - PhysProof.instTopologicalSpaceG₂ (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3253)
+    - PhysProof.instGroupG₂ (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3259)
+    - PhysProof.instT2SpaceG₂ (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3264)
+    - PhysProof.instCompactSimpleLieGroupG₂ (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3272)
+    - PhysProof.instTopologicalSpaceE₈ (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3286)
+    - PhysProof.instGroupE₈ (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3291)
+    - PhysProof.instT2SpaceE₈ (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3296)
+    - PhysProof.instCompactSimpleLieGroupE₈ (PhysProof/Algebra/LieGroup/SOConnectivity.lean:3304)
+    - PhysProof.minlos_extension_axiom (PhysProof/Analysis/Measure/Cylindrical.lean:425)
+    - PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom (PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:239)
+    - PhysProof.CybenkoLemma1.relu_discriminatory_axiom (PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean:215)
+    - PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom (PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean:694)
+    ... and 72 more
+
+  Top experiments by axiom dependency count:
+    planck_length_codata                [PASS] depends on 45 axioms
+    holometer_null_result               [PASS] depends on 45 axioms
+    hogan_holographic_noise_prediction  [FAIL] depends on 45 axioms
+    landauer_erasure_berut              [PASS] depends on 43 axioms
+    landauer_erasure_jun                [PASS] depends on 43 axioms
+    z_boson_mass                        [PASS] depends on 27 axioms
+    z_boson_width                       [PASS] depends on 27 axioms
+    tau_lepton_mass                     [PASS] depends on 27 axioms
+    electron_mass                       [PASS] depends on 27 axioms
+    muon_mass                           [PASS] depends on 27 axioms
+
+============================================================

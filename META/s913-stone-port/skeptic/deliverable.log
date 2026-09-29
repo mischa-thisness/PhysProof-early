@@ -1,0 +1,99 @@
+'PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneGroupB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneGroupB_U_toClm_eq_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneGroupB_U_toClm_eq_offDiagOpB'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.norm_stoneGroupB_apply_sub_unbOpB_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.norm_stoneOpB_sub_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneOpB_strong_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB_isSelfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneGroupB_diffQuot_eq_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.tendsto_stoneGroupB_diffQuot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.mem_unbDomainB_idℂ_of_mem_generator_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.toClm_apply_eq_of_generator_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.generator_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.hasDerivAt_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.exists_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stonesEquivB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stonesEquivB_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stonesBijectionNontrivialProperty_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_bijection_nontrivial_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneOpB_dirac_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB_dirac_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.unbOpB_dirac_idℂ_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.generator_dirac_one_ne_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneGroupB_dirac_one_ne_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stonesEquivB_diracOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stonesEquivB_diracOpB_one_ne_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stonesEquivB_not_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stone_map_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PhysProof.stones_theorem_bijection_nontrivial_axiom.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} Complex H] [inst_2 : CompleteSpace.{u_1} H]
+  (_hH : Not (Subsingleton.{u_1 + 1} H)), PhysProof.StonesBijectionNontrivialProperty.{u_1} H _hH
+@PhysProof.stones_theorem_bijection_nontrivial_proved.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} Complex H] [inst_2 : CompleteSpace.{u_1} H]
+  (_hH : Not (Subsingleton.{u_1 + 1} H)), PhysProof.StonesBijectionNontrivialProperty.{u_1} H _hH
+'PhysProof.proved_has_axiom_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PhysProof.stonesEquivB : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → [Nontrivial H] → { A // A.IsSelfAdjoint } ≃ PhysProof.StronglyContUnitaryGroup H
+@PhysProof.stoneSpectralPVMB : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → [Nontrivial H] → { A // A.IsSelfAdjoint } → PhysProof.BorelPVM H
+@PhysProof.BorelPVM.stoneGroupB : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → PhysProof.BorelPVM H → PhysProof.StronglyContUnitaryGroup H
+@PhysProof.BorelPVM.generator_stoneGroupB : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : PhysProof.BorelPVM H),
+  E.stoneGroupB.generator = E.unbOperatorB PhysProof.idℂ PhysProof.idℂ_measurable
+@PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (G₁ G₂ : PhysProof.StronglyContUnitaryGroup H),
+  G₁.generator = G₂.generator → G₁ = G₂
+@PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        (T : PhysProof.UnboundedOperator H) → T.IsSelfAdjoint → [Nontrivial H] → PhysProof.BorelPVM H
+@PhysProof.BoundedTransformLift.representsBW_lift : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : PhysProof.UnboundedOperator H)
+  (hsa : T.IsSelfAdjoint) [inst_3 : Nontrivial H],
+  PhysProof.BoundedTransformLift.RepresentsBW T hsa (PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded T hsa)
+@PhysProof.stones_theorem_reverse : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G : PhysProof.StronglyContUnitaryGroup H), G.generator.IsSelfAdjoint
+'PhysProof.stones_theorem_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BoundedTransformLift.representsBW_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.eq_unbOperatorB_of_representsBW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.generator_isSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB_MUT_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq_MUT_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.eq_of_generator_domain_eq_MUT_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB_dirac_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stonesEquivB_diracOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stonesEquivB_diracOpB_one_ne_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stone_map_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.proved_has_axiom_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.axiom_statement_from_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB_MUT_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq_MUT_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.eq_of_generator_domain_eq_MUT_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB_dirac_apply_MUT_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rc=0

@@ -1,0 +1,15 @@
+BGU direct imports (8):
+  Init
+  PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus
+  PhysProof.Analysis.SpectralTheory.SpectralUniqueness
+  PhysProof.Analysis.UnboundedOperator.SpectralTheorem
+  PhysProof.Analysis.UnboundedOperator.ClampedIntegral
+  PhysProof.Analysis.UnboundedOperator.DiagonalRepresents
+  PhysProof.Util.AssertPureKernel
+  Mathlib.Util.AssertNoSorry
+PhysProof-prefixed direct imports: 6
+AssertPureKernel is a direct PhysProof import: true
+closure contains StonesTheorem: false
+closure contains HilleYosida: false
+AssertPureKernel direct imports: #[Init, Lean.Elab.Command, Lean.Util.CollectAxioms]
+'PhysProof.eq_unbOperatorB_of_spectralMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]

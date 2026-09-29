@@ -1,0 +1,14 @@
+C-01 suggested regex on baseline: parsed 0; three present: [False, False, False]
+C-01 suggested regex on HEAD: parsed 0; three present: [False, False, False]
+-- dryrun unpatched: total 148 by_level {'2': 11, '3': 22, '4': 111, '5': 4} avg_axiom_level 3.73
+    relu_discriminatory_axiom -> (4, 'Unclassified axiom (default level 4)')
+    uniq_through_adapter -> (4, 'Unclassified axiom (default level 4)')
+    minlos_extension_axiom -> (4, 'Unclassified axiom (default level 4)')
+   harness fidelity: unpatched dry run levels == counts/post levels ? True
+fixed loader (HEAD ledger) yields 0 names
+-- dryrun fixedloader: total 148 by_level {'2': 8, '3': 22, '4': 114, '5': 4} avg_axiom_level 3.77
+    relu_discriminatory_axiom -> (4, 'Unclassified axiom (default level 4)')
+    uniq_through_adapter -> (4, 'Unclassified axiom (default level 4)')
+    minlos_extension_axiom -> (4, 'Unclassified axiom (default level 4)')
+levels changed by the fix: 3; three among them: []
+retired name present in dry run? False

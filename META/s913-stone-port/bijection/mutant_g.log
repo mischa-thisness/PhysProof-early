@@ -1,0 +1,30 @@
+'PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneGroupB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneGroupB_U_toClm_eq_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneGroupB_U_toClm_eq_offDiagOpB'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.norm_stoneGroupB_apply_sub_unbOpB_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.norm_stoneOpB_sub_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneOpB_strong_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB_isSelfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneGroupB_diffQuot_eq_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.tendsto_stoneGroupB_diffQuot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.mem_unbDomainB_idℂ_of_mem_generator_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.toClm_apply_eq_of_generator_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.generator_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.hasDerivAt_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.exists_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+META/s913-stone-port/bijection/mutant_g.lean:845:15: error: Type mismatch
+  stonesEquivB_generator A
+has type
+  (stonesEquivB A).generator = ↑A
+but is expected to have type
+  (stonesEquivB A).generator = ↑B
+'PhysProof.stonesBijectionNontrivialProperty_MUTANT' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.stonesBijectionNontrivialProperty_MUTANT_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+DONE: R-01 location; R-02 dead-key analysis (HEAD vs worktree report); R-03 KERNEL-CHECKED theorem + kernel-three + statement unchanged (refprose_01_axioms.lean rc=0); R-04 landing untouched script + in-place-update convention; R-05 in-process lint reproduction (refprose_02_orphan_keys.py) + KNOWN_LEGACY dormant-key house style; R-06 suggested-fix critique. Verdict written.
+NEXT: none — structured output returned.

@@ -1,0 +1,24 @@
+META/s913-support-converse/skeptic/probeB_refute.lean:96:42: error: Application type mismatch: The argument
+  skeptic_numberOperatorMax_band_at_half_eq_zero
+has type
+  (diagOpMaxSpectralMeasure (fun n => ↑n) ⋯).pvm.proj (Set.Ioo (1 / 2 - 1 / 4) (1 / 2 + 1 / 4)) =
+    OrthogonalProjection.zero
+but is expected to have type
+  BorelPVM.proj ?m.38 (Set.Ioo (1 / 2 - 1 / 4) (1 / 2 + 1 / 4)) ⋯ = OrthogonalProjection.zero
+in the application
+  h ?m.38 (1 / 2) (1 / 4)
+    (Mathlib.Meta.NormNum.isNNRat_lt_true
+      (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+      (Mathlib.Meta.NormNum.isNNRat_div
+        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+          (Eq.refl (Nat.mul 1 1)) (Eq.refl 4)))
+      (Eq.refl true))
+    skeptic_numberOperatorMax_band_at_half_eq_zero
+'PhysProof.skeptic_mutantM1_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.skeptic_mutantM2_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.skeptic_P4_no_hε_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.skeptic_mutantM2B_refuted' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+rc=1

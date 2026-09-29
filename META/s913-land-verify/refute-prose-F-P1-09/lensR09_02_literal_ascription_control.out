@@ -1,0 +1,11 @@
+META/s913-land-verify/refute-prose-F-P1-09/lensR09_02_literal_ascription_control.lean:21:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Nontrivial H
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+META/s913-land-verify/refute-prose-F-P1-09/lensR09_02_literal_ascription_control.lean:26:2: error: Type mismatch
+  spectral_correspondenceB
+has type
+  Function.Bijective fun E => ⟨E.unbOperatorB idℂ idℂ_measurable, ⋯⟩
+of sort `Prop` but is expected to have type
+  BorelPVM H ≃ { T // T.IsSelfAdjoint }
+of sort `Type (max 0 u_1)`

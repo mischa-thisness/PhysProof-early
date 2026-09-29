@@ -1,0 +1,25 @@
+META/s913-stone-port/generator/mutant_f.lean:561:16: error: Application type mismatch: The argument
+  mem_unbDomainB_idℂ_of_mem_generator_domain E hx
+has type
+  x ∈ E.unbDomainB idℂ
+but is expected to have type
+  x ∈ (E.unbOperatorB iIdℂ iIdℂ_measurable).domain
+in the application
+  ⟨x, ⋯⟩
+META/s913-stone-port/generator/mutant_f.lean:566:57: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ (E.unbOperatorB iIdℂ iIdℂ_measurable).domain
+but is expected to have type
+  x ∈ E.unbDomainB idℂ
+in the application
+  mem_generator_domain_of_mem_unbDomainB E hx
+META/s913-stone-port/generator/mutant_f.lean:568:90: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ (E.unbOperatorB iIdℂ iIdℂ_measurable).domain
+but is expected to have type
+  x ∈ E.unbDomainB idℂ
+in the application
+  mem_generator_domain_of_mem_unbDomainB E hx
+'PhysProof.BorelPVM.generator_stoneGroupB_mutant_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,55 @@
+genuine-closure-check: 554 genuine-classified done declarations — 458 pure-kernel, 91 carry a non-kernel axiom, 5 unresolved (name→constant)
+  impure by bucket: project-axiom=82, native_decide=9
+  Top axioms reached from 'genuine' proofs:
+      12  _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace
+      11  PhysProof.LieAlgValued2FormIsSmooth.placeholder
+      10  PhysProof.compact_simple_classification
+      10  _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt
+      10  _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add
+      10  _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul
+      10  _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_ιMulti
+       7  _private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simple_axiom
+       7  _private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_fullCheck_00._native.native_decide.ax_1_1
+       7  _private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_fullCheck_01._native.native_decide.ax_1_1
+       7  _private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_fullCheck_10._native.native_decide.ax_1_1
+       7  _private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_fullCheck_11._native.native_decide.ax_1_1
+       7  _private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_tapeCheck_00._native.native_decide.ax_1_1
+       7  _private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_tapeCheck_01._native.native_decide.ax_1_1
+       7  _private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_tapeCheck_10._native.native_decide.ax_1_1
+       7  _private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_tapeCheck_11._native.native_decide.ax_1_1
+       7  _private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_wideTapeCheck_00._native.native_decide.ax_1_1
+       7  _private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_wideTapeCheck_01._native.native_decide.ax_1_1
+       7  _private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_wideTapeCheck_10._native.native_decide.ax_1_1
+       7  _private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_wideTapeCheck_11._native.native_decide.ax_1_1
+       6  PhysProof.LCQFT.CausallyConvexM.placeholder
+       6  PhysProof.LCQFT.PreservesOrientationM.placeholder
+       6  _private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom
+       6  _private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom
+       6  _private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom
+  Findings (first 25):
+    theorem gapDetectorBitmap_correct  (PhysProof/Foundations/ItFromBit/GapCorrectness.lean)  [native_decide]  18 axiom(s)
+    theorem unary_bitmap_agree  (PhysProof/Foundations/ItFromBit/GapCorrectness.lean)  [native_decide]  18 axiom(s)
+    theorem bitmap_nonzero_any_tail  (PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean)  [native_decide]  17 axiom(s)
+    theorem bitmap_nonzero_tail_eq_canonical  (PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean)  [native_decide]  17 axiom(s)
+    def freeScalarField  (PhysProof/Physics/QFT/FreeField/ScalarField.lean)  [project-axiom]  16 axiom(s)
+    theorem OS_reconstruction_unconditional  (PhysProof/Physics/QFT/Axioms/Reconstruction.lean)  [project-axiom]  16 axiom(s)
+    theorem freeScalarField_isWightman  (PhysProof/Physics/QFT/FreeField/ScalarField.lean)  [project-axiom]  16 axiom(s)
+    theorem freeScalarField_massGap  (PhysProof/Physics/QFT/FreeField/ScalarField.lean)  [project-axiom]  16 axiom(s)
+    theorem freeScalarField_twoPoint  (PhysProof/Physics/QFT/FreeField/ScalarField.lean)  [project-axiom]  16 axiom(s)
+    theorem hydrogen_hamiltonian_selfadjoint_unconditional  (PhysProof/Physics/Quantum/SchrodingerEquation.lean)  [project-axiom]  16 axiom(s)
+    theorem bitmapScanLoop_postState  (PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean)  [native_decide]  12 axiom(s)
+    theorem scanBody_inputBuf_ext  (PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean)  [native_decide]  12 axiom(s)
+    theorem scanBody_stateEq  (PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean)  [native_decide]  12 axiom(s)
+    theorem grand_unified_proof_spin10_unconditional  (PhysProof/Targets/GrandUnification.lean)  [project-axiom]  10 axiom(s)
+    theorem grand_unified_proof_spin10  (PhysProof/Targets/GrandUnification.lean)  [project-axiom]  9 axiom(s)
+    theorem mass_gap_universality_unconditional  (PhysProof/Targets/GrandUnification.lean)  [project-axiom]  7 axiom(s)
+    def fermionSectorCore  (PhysProof/Physics/QFT/FreeField/FockSpace.lean)  [project-axiom]  4 axiom(s)
+    def fermionicCreationComponent  (PhysProof/Physics/QFT/FreeField/FockSpace.lean)  [project-axiom]  4 axiom(s)
+    def vacuum  (PhysProof/Physics/QFT/FreeField/FockSpace.lean)  [project-axiom]  4 axiom(s)
+    instance FermionNParticleSpace.instCompleteSpace  (PhysProof/Physics/QFT/FreeField/FockSpace.lean)  [project-axiom]  4 axiom(s)
+    instance FermionNParticleSpace.instInnerProductSpace  (PhysProof/Physics/QFT/FreeField/FockSpace.lean)  [project-axiom]  4 axiom(s)
+    instance FermionNParticleSpace.instNormedAddCommGroup  (PhysProof/Physics/QFT/FreeField/FockSpace.lean)  [project-axiom]  4 axiom(s)
+    instance instCompleteSpace  (PhysProof/Physics/QFT/FreeField/FockSpace.lean)  [project-axiom]  4 axiom(s)
+    instance instNormedAddCommGroup  (PhysProof/Physics/QFT/FreeField/FockSpace.lean)  [project-axiom]  4 axiom(s)
+    theorem car  (PhysProof/Physics/QFT/FreeField/FockSpace.lean)  [project-axiom]  4 axiom(s)
+Report: .genuine-closure-report.json

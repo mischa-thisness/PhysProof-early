@@ -1,0 +1,8 @@
+@mathlib_debt_spectralMeasure_vanishes_off_spectrum : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+  (E : SpectralMeasure T hsa) (a b : ℝ),
+  a < b → (∀ r ∈ Set.Ioo a b, ↑r ∉ T.spectrum) → ∀ S ⊆ Set.Ioo a b, E.pvm.proj S = OrthogonalProjection.zero
+'vanishes_off_spectrum_same_route_no_hab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'vanishes_off_spectrum_no_hab_via_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ProjectionValuedMeasure.proj_empty : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (self : ProjectionValuedMeasure H), self.proj ∅ = OrthogonalProjection.zero

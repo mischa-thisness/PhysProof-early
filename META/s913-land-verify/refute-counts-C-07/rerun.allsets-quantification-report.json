@@ -1,0 +1,94 @@
+{
+  "generated": "2026-09-29T16:53:08.998166+00:00",
+  "positive_controls_present": true,
+  "known_structures": {
+    "ProjectionValuedMeasure": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "reason": "raw Set \u211d domain in a field, \u03c3-additivity law in body, no MeasurableSet witness on the field",
+      "note": "the confirmed instance (SpectralMeasure.lean) \u2014 all-sets proj with proj_inter/proj_iUnion_disjoint over arbitrary sets; superseded additively by BorelPVM (s736 Stage 0)"
+    },
+    "SpectralMeasure": {
+      "file": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean",
+      "reason": "wraps flagged structure ProjectionValuedMeasure",
+      "note": "wrapper: field pvm : ProjectionValuedMeasure (one-hop transitive). s739 TRIAGE AMENDMENT: the all-sets inheritance is real but NOT the binding defect here \u2014 this structure's operator parameters (T, hsa) occur in NO field type, so migrating it to BorelPVM would fix the set-quantification and leave a decorative parameter untouched. Kernel-checked exhibit (s739, retired s771): spectralMeasure_param_decorative / hasMassGap_param_decorative. s771: FIX EXECUTED (approved prop-2026-07-27-001) \u2014 structure moved to ClampedIntegral.lean with a clamp-grade `represents : PVMRepresentsC T pvm` field; \u00a711 now carries the repair exhibits (spectralMeasure_transport_costs_tie, certified_pvm_pins_operator). The all-sets inheritance via pvm remains (BorelPVM migration is the remaining half)."
+    }
+  },
+  "new_structures": {
+    "JointSpectralMeasureB": {
+      "file": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean",
+      "reason": "wraps flagged structure SpectralMeasure"
+    }
+  },
+  "known_axioms": {
+    "spectralPVM_exists_axiom": {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "reason": "statement names flagged structure ProjectionValuedMeasure",
+      "note": "existence over the all-sets structure \u2014 not provable in ZFC as quantified, false under CH at continuous-spectrum instances (s733 \u00a70; docstring carries the finding since s736)"
+    },
+    "freeScalarField_jointSpectralMeasure_axiom": {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "reason": "statement names flagged structure JointSpectralMeasureB",
+      "note": "s797: retyped to JointSpectralMeasureB (Borel grade) \u2014 the all-sets form asserted a CH-unsatisfiable object; remaining debt is exactly the commuting-family joint spectral theorem"
+    }
+  },
+  "new_axioms": {},
+  "triaged_structures": {
+    "JointSpectralMeasure": {
+      "file": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean",
+      "reason": "wraps flagged structure ProjectionValuedMeasure",
+      "note": "TRANSITIVE + DECORATIVE-PARAM. Wraps ProjectionValuedMeasure4 (the 4-interval sibling of the disclosed root). Its operator parameters (P, hsa) occur in no field type \u2014 see jointSpectralMeasure_param_decorative (retired s771). s771: represents-field half EXECUTED \u2014 moved to ClampedIntegral.lean with `represents : \u2200 \u03bc, PVMRepresentsC (P \u03bc) (pvm.marginalPVM \u03bc)` (marginalPVM: PVMIntegration.lean). Borel-4-dim migration remains the open half."
+    },
+    "BerryKeatingOperator": {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "reason": "wraps flagged structure SpectralMeasure",
+      "note": "TRANSITIVE (via SpectralMeasure) and DECISION-GATED: prop-2026-07-23-002 already proposes retargeting its `represents` field to RepresentsC. Note the contrast that makes the finding sharp \u2014 BerryKeatingOperator DOES carry a represents field, so it is the one site in this family that ties its PVM to its operator. Disposition (s771): prop-2026-07-23-002 approved and EXECUTED \u2014 the measurable-grade field is retired by deletion; the tie now lives inside the spectralMeasure field's own type (clamp grade, no PVM debt axioms in the witness shape)."
+    },
+    "WightmanTheory": {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "reason": "wraps flagged structure JointSpectralMeasureB",
+      "note": "TRANSITIVE (2 hops). Fields spectralMeasureH / jointSpectralMeasure carry the wrappers above. No independent over-quantification in the structure itself. Disposition: follows SpectralMeasure's fix; the spectralMeasureH docstring's 'obtained from the spectral theorem' claim is, since s771, ENFORCED by the type: both fields' structures now carry represents ties (prop-2026-07-27-001 executed), so the free-field axioms asserting them assert the ties too."
+    },
+    "WickRotation": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "reason": "wraps flagged structure WightmanTheory",
+      "note": "TRANSITIVE (3 hops, via WightmanTheory). No independent defect. Follows WightmanTheory."
+    }
+  },
+  "triaged_axioms": {
+    "wightman_forward_tube_analyticity_axiom": {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "reason": "statement names flagged structure WightmanTheory",
+      "note": "TRANSITIVE via WightmanTheory. Statement is about analytic continuation of Wightman functions; the spectral typing enters only through the bound theory. No independent defect."
+    },
+    "wightman_reconstruction_antiunitary_axiom": {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "reason": "statement names flagged structure WightmanTheory",
+      "note": "TRANSITIVE via WightmanTheory. Same disposition."
+    },
+    "borchers_wightman_hk_net": {
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "reason": "statement names flagged structure WightmanTheory",
+      "note": "TRANSITIVE via WightmanTheory (HaagKastler bridge). Same."
+    },
+    "borchers_wightman_hk_gap_transfer": {
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "reason": "statement names flagged structure WightmanTheory",
+      "note": "TRANSITIVE via WightmanTheory. Note: this one transfers a GAP claim, so it inherited the decorative-parameter weakening as well as the set-quantification. s771: the decorative-parameter half is repaired (HasMassGap's E now ties its pvm to the operator); the set-quantification inheritance remains."
+    },
+    "WickTwoPointCompatible.placeholder": {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "reason": "statement names flagged structure WightmanTheory",
+      "note": "TRANSITIVE via WightmanTheory (frontier placeholder, Tier-4 honest-opaque pattern). No independent defect."
+    },
+    "constructive_yang_mills_existence_axiom": {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "reason": "statement names flagged structure WightmanTheory",
+      "note": "TRANSITIVE via WightmanTheory \u2014 and the site where the decorative-parameter defect is most consequential. Its conclusion `\u2203 \u0394, 0 < \u0394 \u2227 qft.hasMassGap \u0394` is, by hasMassGap_param_decorative, a claim about whichever PVM the theory happens to carry, NOT about the spectrum of energyMomentumOp 0. Nothing false is proved (it is an axiom), but the axiom is weaker than the Clay statement it is named for. Disposition: level-2, EXECUTED s771 (approved prop-2026-07-27-001) \u2014 SpectralMeasure/JointSpectralMeasure now carry represents ties, so qft.hasMassGap \u0394 speaks about energyMomentumOp 0's spectrum through the field: the axiom's assertion is STRENGTHENED to match the Clay statement it is named for."
+    }
+  },
+  "summary": {
+    "known": 4,
+    "triaged": 10,
+    "new": 1
+  }
+}

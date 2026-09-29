@@ -1,0 +1,8 @@
+=== Pillar 1 — Yang-Mills Mass Gap ===
+Verdict: BLOCKED (3 blocker(s))
+Exit criterion: every scope axiom is L2-L4 with named referent; every YM-scope unconditional companion is status=done OR carries mathlib-blocker tag with named referent
+
+Blockers:
+  [axiom] fermionDualMapExt — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/FockSpace.lean:1734
+  [axiom] fermionDualMapExt_ιMulti — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/FockSpace.lean:1740
+  [mathlib_pr] spectral_theorem_bounded_self_adjoint — drafted in ledger but not yet filed (need status in {filed,in-review,merged}) (~10 sessions)

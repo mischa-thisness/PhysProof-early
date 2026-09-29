@@ -1,0 +1,187 @@
+
+=================================================================
+  AXIOM STRATIFICATION REPORT
+=================================================================
+
+Total axiom declarations found: 148
+
+  Level 2 - Mathlib Debt (11):
+    ArisesFromOrthogonalizingEvolution            Axioms/MathLibDebt.lean
+    IsDefEq                                       Foundations/Metatheory/Soundness.lean
+    IsDefEq.closedN'                              Foundations/Metatheory/Soundness.lean
+    IsDefEq.isType                                Foundations/Metatheory/Soundness.lean
+    IsDefEq.uniq                                  Foundations/Metatheory/Soundness.lean
+    IsDefEq.weakN                                 Foundations/Metatheory/Soundness.lean
+    hermitian_eigenvalues₀_continuous             Foundations/ComputableAnalysis/NeuralGapDetection.lean
+    margolus_levitin_action_lower_bound_axiom     Axioms/MathLibDebt.lean
+    multivariate_continuous_to_shallow_relu_uat_axiom Foundations/ComputableAnalysis/NeuralApproximation.lean
+    stones_theorem_bijection_nontrivial_axiom     Analysis/UnboundedOperator/StonesTheorem.lean
+    typeCheck_sound                               Foundations/Metatheory/Soundness.lean
+
+  Level 3 - Physics Standard (22):
+    E₈                                            Algebra/LieGroup/SOConnectivity.lean
+    G₂                                            Algebra/LieGroup/SOConnectivity.lean
+    OSHamiltonian_axiom                           Analysis/FunctionalIntegral/ReflectionPositivity.lean
+    Spin10                                        Physics/GUT/Spin10Model.lean
+    Spin10.instCompactSimpleLieGroup              Physics/GUT/Spin10Model.lean
+    Spin10.instGroup                              Physics/GUT/Spin10Model.lean
+    Spin10.instTopologicalSpace                   Physics/GUT/Spin10Model.lean
+    compact_simple_classification                 Algebra/LieGroup/CompactSimple.lean
+    inclPS_Spin10                                 Physics/GUT/Spin10Model.lean
+    inclSU5_Spin10                                Physics/GUT/Spin10Model.lean
+    instCompactSimpleLieGroupE₈                   Algebra/LieGroup/SOConnectivity.lean
+    instCompactSimpleLieGroupG₂                   Algebra/LieGroup/SOConnectivity.lean
+    instGroupE₈                                   Algebra/LieGroup/SOConnectivity.lean
+    instGroupG₂                                   Algebra/LieGroup/SOConnectivity.lean
+    instT2SpaceE₈                                 Algebra/LieGroup/SOConnectivity.lean
+    instT2SpaceG₂                                 Algebra/LieGroup/SOConnectivity.lean
+    instTopologicalSpaceE₈                        Algebra/LieGroup/SOConnectivity.lean
+    instTopologicalSpaceG₂                        Algebra/LieGroup/SOConnectivity.lean
+    mathlib_debt_limit_cluster_decomposition      Physics/QFT/Constructive/ThermodynamicLimit.lean
+    mathlib_debt_limit_temperedness               Physics/QFT/Constructive/ThermodynamicLimit.lean
+    order_plus_number_eq_geometry                 Foundations/Pregeometry/CausalSet.lean
+    strongSubadditivity_axiom                     Foundations/QuantumDarwinism/DensityOperator.lean
+
+  Level 4 - Physics Extended (111):
+    BDActionContinuumLimitHolds.placeholder       Foundations/Pregeometry/BenincasaDowkerAction.lean
+    BarrettCraneAmplitudeHolds.placeholder        Foundations/Pregeometry/SpinfoamModel.lean
+    BekensteinVerificationBoundHolds.placeholder  Targets/GrandUnification.lean
+    BitCountDeterminesDimensionHolds.placeholder  Foundations/Pregeometry/DimensionalEmergence.lean
+    BitsToGeometryHolds.placeholder               Targets/PregeometryTarget.lean
+    BondIsBekenstein.placeholder                  Foundations/Pregeometry/TensorNetwork.lean
+    BootstrapHolds.placeholder                    Targets/PregeometryTarget.lean
+    BoussoBoundHolds.placeholder                  Targets/HolographicEntropy.lean
+    CasiniBoundHolds.placeholder                  Targets/HolographicEntropy.lean
+    CausallyConvexM.placeholder                   Physics/QFT/Axioms/LCQFT.lean
+    CdtPhaseStructureHolds.placeholder            Foundations/Pregeometry/CausalDynamicalTriangulations.lean
+    CdtSpectralDimensionReductionHolds.placeholder Foundations/Pregeometry/CausalDynamicalTriangulations.lean
+    CheegerMullerSchraderHolds.placeholder        Foundations/Pregeometry/ReggeCalculus.lean
+    ConnesTraceFormulaHolds.placeholder           Targets/RiemannHypothesis.lean
+    ConstructorRetainsAbility.placeholder         Foundations/ConstructorTheory/Task.lean
+    ContinuumLimitImpliesPoincareHolds.placeholder Physics/QFT/Constructive/SymmetryRecovery.lean
+    EPRLAmplitudeHolds.placeholder                Foundations/Pregeometry/SpinfoamModel.lean
+    ElitzurTheoremHolds.placeholder               Physics/GUT/SymmetryBreaking.lean
+    EntanglementIsGeometryHolds.placeholder       Targets/HolographicEntropy.lean
+    FmsMechanismHolds.placeholder                 Physics/GUT/SymmetryBreaking.lean
+    GeometryToGravityHolds.placeholder            Targets/PregeometryTarget.lean
+    GravityToMatterHolds.placeholder              Targets/PregeometryTarget.lean
+    HartleHawkingNoBoundaryHolds.placeholder      Physics/Quantum/WheelerDeWitt.lean
+    HasCauchySurfaceP.placeholder                 Physics/QFT/Axioms/LCQFT.lean
+    HauptvermutungHolds.placeholder               Foundations/Pregeometry/FaithfulEmbedding.lean
+    HolographicPrincipleHolds.placeholder         Targets/HolographicEntropy.lean
+    IsGloballyHyperbolicP.placeholder             Physics/QFT/Axioms/LCQFT.lean
+    IsPerfectHaPPY.placeholder                    Foundations/Pregeometry/TensorNetwork.lean
+    ItFromBitHandlesContinuousSymmetriesHolds.placeholder Physics/QFT/Constructive/SymmetryRecovery.lean
+    KleitmanRothschildHolds.placeholder           Foundations/Pregeometry/FaithfulEmbedding.lean
+    LawWithoutLawHolds.placeholder                Foundations/Pregeometry/DimensionalEmergence.lean
+    MalamentTheoremHolds.placeholder              Foundations/Pregeometry/FaithfulEmbedding.lean
+    MeraEntanglementAreaLawHolds.placeholder      Foundations/Pregeometry/TensorNetwork.lean
+    MontgomeryPairCorrelationHolds.placeholder    Targets/RiemannHypothesis.lean
+    MyrheimMeyer2dHolds.placeholder               Foundations/Pregeometry/Sprinkling.lean
+    MyrheimMeyerDimensionHolds.placeholder        Foundations/Pregeometry/Sprinkling.lean
+    PageWoottersMechanismHolds.placeholder        Physics/Quantum/WheelerDeWitt.lean
+    PatiSalamSpinIsomorphismHolds.placeholder     Physics/GUT/PatiSalam.lean
+    PregeometryThesisHolds.placeholder            Targets/PregeometryTarget.lean
+    PreservesOrientationM.placeholder             Physics/QFT/Axioms/LCQFT.lean
+    ReggeParallelsWilsonHolds.placeholder         Foundations/Pregeometry/ReggeCalculus.lean
+    RideoutSorkinClassificationHolds.placeholder  Foundations/Pregeometry/ClassicalSequentialGrowth.lean
+    Spin10SpinorAnomalyFreeHolds.placeholder      Physics/GUT/AnomalyCancellation.lean
+    SpinNetworkFromTriangulationHolds.placeholder Foundations/Pregeometry/SpinNetwork.lean
+    SpinNetworkHolonomyHolds.placeholder          Foundations/Pregeometry/SpinNetwork.lean
+    SpinfoamBoundaryHolds.placeholder             Foundations/Pregeometry/SpinfoamModel.lean
+    SpinfoamCompositionHolds.placeholder          Foundations/Pregeometry/SpinfoamModel.lean
+    SpinfoamCosmologicalConstantHolds.placeholder Foundations/Pregeometry/SpinfoamModel.lean
+    SpinfoamPartitionFunctionHolds.placeholder    Foundations/Pregeometry/SpinfoamModel.lean
+    SpinfoamReggeLimitHolds.placeholder           Foundations/Pregeometry/SpinfoamModel.lean
+    SpontaneousDimensionalReductionHolds.placeholder Foundations/Pregeometry/DimensionalEmergence.lean
+    SprinklingExpectedCountHolds.placeholder      Foundations/Pregeometry/Sprinkling.lean
+    UniverseBitCountBoundHolds.placeholder        Targets/PregeometryTarget.lean
+    VerlindeEntropicGravityHolds.placeholder      Physics/Quantum/JacobsonDerivation.lean
+    VolumeOperatorSelfAdjointHolds.placeholder    Foundations/Pregeometry/SpinNetwork.lean
+    WdwVsStoneHolds.placeholder                   Physics/Quantum/WheelerDeWitt.lean
+    WickTwoPointCompatible.placeholder            Physics/QFT/Constructive/WickRotation.lean
+    WilsonActionClassicalLimitHolds.placeholder   Physics/QFT/Constructive/SymmetryRecovery.lean
+    baez_huerta_commutative_axiom                 Physics/GUT/Spin10Model.lean
+    bekenstein_constrains_causet_size             Foundations/Pregeometry/CausalSet.lean
+    berry_keating_operator_existence_axiom        Targets/RiemannHypothesis.lean
+    borchers_wightman_hk_gap_transfer             Physics/QFT/Axioms/HaagKastler.lean
+    borchers_wightman_hk_net                      Physics/QFT/Axioms/HaagKastler.lean
+    bosonGramPerm_cons_laplace                    Physics/QFT/FreeField/FockSpace.lean
+    cameron_martin_withDensity_axiom              Analysis/FunctionalIntegral/GaussianMeasure.lean
+    clebschGordan_equivariant_iso_inhabited_axiom Algebra/LieGroup/SU2Irreps.lean
+    closedN'_through_adapter                      Foundations/Metatheory/Lean4LeanAdapter.lean
+    constructive_yang_mills_existence_axiom       Targets/YangMillsMassGap.lean
+    correspondence_falsifier_axiom_discharged_to_H2 Foundations/Metatheory/SheafOfSorries.lean
+    correspondence_falsifier_specified_to_H1      Foundations/Metatheory/SheafOfSorries.lean
+    cubitt_perez_wolf_encoding                    Targets/SpectralGapUndecidability.lean
+    cubitt_perez_wolf_encoding_computable         Targets/SpectralGapUndecidability.lean
+    cubitt_perez_wolf_encoding_halting            Targets/SpectralGapUndecidability.lean
+    fermionDualMapExt                             Physics/QFT/FreeField/FockSpace.lean
+    fermionDualMapExt_add                         Physics/QFT/FreeField/FockSpace.lean
+    fermionDualMapExt_smul                        Physics/QFT/FreeField/FockSpace.lean
+    fermionDualMapExt_ιMulti                      Physics/QFT/FreeField/FockSpace.lean
+    finite_lattice_gap_decidable_axiom            Targets/SpectralGapUndecidability.lean
+    freeScalarField_covariance_axiom              Physics/QFT/FreeField/ScalarField.lean
+    freeScalarField_energyMomentumOp_axiom        Physics/QFT/FreeField/ScalarField.lean
+    freeScalarField_jointSpectralMeasure_axiom    Physics/QFT/FreeField/ScalarField.lean
+    freeScalarField_locality_axiom                Physics/QFT/FreeField/ScalarField.lean
+    freeScalarField_momentum_selfAdjoint_axiom    Physics/QFT/FreeField/ScalarField.lean
+    freeScalarField_poincareRep_axiom             Physics/QFT/FreeField/ScalarField.lean
+    freeScalarField_poincareRep_domain_axiom      Physics/QFT/FreeField/ScalarField.lean
+    freeScalarField_poincareRep_mul_axiom         Physics/QFT/FreeField/ScalarField.lean
+    freeScalarField_poincareRep_one_axiom         Physics/QFT/FreeField/ScalarField.lean
+    freeScalarField_poincareRep_unitary_axiom     Physics/QFT/FreeField/ScalarField.lean
+    freeScalarField_separable_axiom               Physics/QFT/FreeField/ScalarField.lean
+    freeScalarField_spectralCondition_axiom       Physics/QFT/FreeField/ScalarField.lean
+    freeScalarField_translations_generated_axiom  Physics/QFT/FreeField/ScalarField.lean
+    freeScalarField_vacuum_invariant_axiom        Physics/QFT/FreeField/ScalarField.lean
+    freeScalarField_vacuum_unique_axiom           Physics/QFT/FreeField/ScalarField.lean
+    gaugeElement_inv_continuous_axiom             Geometry/FiberBundle/GaugeTransformation.lean
+    gribov_no_global_gauge_axiom                  Geometry/FiberBundle/GaugeTransformation.lean
+    isType_through_adapter                        Foundations/Metatheory/Lean4LeanAdapter.lean
+    minlos_extension_axiom                        Analysis/Measure/Cylindrical.lean
+    nelson_analytic_vector_ess_self_adjoint_axiom Analysis/UnboundedOperator/AnalyticVector.lean
+    os_reconstruction_with_mass_gap_and_nontriviality_axiom Physics/QFT/Axioms/Reconstruction.lean
+    psu_simple_axiom                              Algebra/LieGroup/SOConnectivity.lean
+    relu_discriminatory_axiom                     Foundations/ComputableAnalysis/CybenkoLemma1.lean
+    son_simple_axiom                              Algebra/LieGroup/SOConnectivity.lean
+    spectralPVM_exists_axiom                      Analysis/SpectralTheory/PVMBridge.lean
+    strong_qd_implies_approx_sbs                  Foundations/QuantumDarwinism/SpectrumBroadcast.lean
+    su_n_simply_connected_axiom                   Algebra/LieGroup/MatrixLieGroup.lean
+    transferMatrix_contraction_axiom              Targets/MassGapFromLattice.lean
+    transferMatrix_spectral_square_root_exists    Physics/QFT/Constructive/TransferMatrix.lean
+    uniq_through_adapter                          Foundations/Metatheory/Lean4LeanAdapter.lean
+    weakN_through_adapter                         Foundations/Metatheory/Lean4LeanAdapter.lean
+    wightman_forward_tube_analyticity_axiom       Physics/QFT/Axioms/CPTTheorem.lean
+    wightman_reconstruction_antiunitary_axiom     Physics/QFT/Axioms/CPTTheorem.lean
+
+  Level 5 - Placeholder (4):
+    KillingFormNegativeDefinite.placeholder       Algebra/LieGroup/CompactSimple.lean
+    LieAlgValued1FormIsSmooth.placeholder         Geometry/FiberBundle/Connection.lean
+    LieAlgValued2FormIsSmooth.placeholder         Geometry/FiberBundle/Curvature.lean
+    LieGroupRepIsSmooth.placeholder               Algebra/LieGroup/Representations.lean
+
+-----------------------------------------------------------------
+  TRUST SCORE DISTRIBUTION (per .sorry-db node)
+-----------------------------------------------------------------
+  Level 1 (Mathlib           ):  305  ##################################################
+  Level 2 (Mathlib Debt      ):   20  ####################
+  Level 3 (Physics Standard  ):   15  ###############
+  Level 4 (Physics Extended  ):   54  ##################################################
+  Level 5 (Placeholder       ):   18  ##################
+  Level 6 (Open Sorry        ):   46  ##############################################
+
+  Average trust level: 2.12
+  Nodes at level 0-1 (fully trusted):  305
+  Nodes at level 3+  (physics axioms): 133
+
+  ATTENTION: Placeholder/sorry axioms found:
+    [PLACEHOLDER] KillingFormNegativeDefinite.placeholder -- Name contains placeholder/stub
+    [PLACEHOLDER] LieGroupRepIsSmooth.placeholder -- Name contains placeholder/stub
+    [PLACEHOLDER] LieAlgValued1FormIsSmooth.placeholder -- Name contains placeholder/stub
+    [PLACEHOLDER] LieAlgValued2FormIsSmooth.placeholder -- Name contains placeholder/stub
+
+=================================================================
+  Output: .axiom-stratification.json
+=================================================================
+

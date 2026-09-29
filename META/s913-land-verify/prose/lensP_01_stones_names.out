@@ -1,0 +1,65 @@
+@PhysProof.stones_theorem_forward_borel_unconditional : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (A : PhysProof.UnboundedOperator H)
+  (hsa : A.IsSelfAdjoint) (E : PhysProof.SpectralMeasure A hsa),
+  PhysProof.SpectralMeasure.RepresentsBorel A hsa E → ∃ G, G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator
+@PhysProof.spectral_stone_quot_conv : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint}
+  (E : PhysProof.SpectralMeasure A hsa) (G : PhysProof.StronglyContUnitaryGroup H),
+  (∀ (t : ℝ), G.U t = PhysProof.spectralUnitaryGroup E t) →
+    ∀ (x : H) (hx : x ∈ A.domain),
+      ∃ y,
+        Filter.Tendsto (fun t => (↑t * Complex.I)⁻¹ • ((G.U t).toClm x - x)) (nhdsWithin 0 {0}ᶜ) (nhds y) ∧
+          y = A.toFun ⟨x, hx⟩
+@PhysProof.stone_quotient_tendsto : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint}
+  (E : PhysProof.SpectralMeasure A hsa) (x : H) (hx : x ∈ A.domain),
+  Filter.Tendsto (fun t => (↑t * Complex.I)⁻¹ • ((PhysProof.spectralUnitaryGroup E t).toClm x - x)) (nhdsWithin 0 {0}ᶜ)
+    (nhds (A.toFun ⟨x, hx⟩))
+@PhysProof.spectralGenerator_extends_borel_unconditional : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {A : PhysProof.UnboundedOperator H}
+  {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa),
+  PhysProof.SpectralMeasure.RepresentsBorel A hsa E →
+    ∀ (G : PhysProof.StronglyContUnitaryGroup H),
+      (∀ (t : ℝ), G.U t = PhysProof.spectralUnitaryGroup E t) → G.generator.IsExtensionOf A
+@PhysProof.StronglyContUnitaryGroup.generator_domain_invariant : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (G : PhysProof.StronglyContUnitaryGroup H) (s : ℝ),
+  ∀ x ∈ G.generator.domain, (G.U s).toClm x ∈ G.generator.domain
+@PhysProof.StronglyContUnitaryGroup.generator_commutes_value : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (G : PhysProof.StronglyContUnitaryGroup H) (s : ℝ)
+  (x : ↥G.generator.domain), G.generator.toFun ⟨(G.U s).toClm ↑x, ⋯⟩ = (G.U s).toClm (G.generator.toFun x)
+@PhysProof.BorelPVM.offDiagOpB_mul : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : PhysProof.BorelPVM H) (f g : ℝ → ℂ) {Cf Cg Cp : ℝ} (hmf : Measurable f)
+  (hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf) (hmg : Measurable g) (hbg : ∀ (t : ℝ), ‖g t‖ ≤ Cg) (hmp : Measurable fun t => g t * f t)
+  (hbp : ∀ (t : ℝ), ‖g t * f t‖ ≤ Cp),
+  (E.offDiagOpB f hmf hbf).comp (E.offDiagOpB g hmg hbg) = E.offDiagOpB (fun t => g t * f t) hmp hbp
+@PhysProof.BorelPVM.offDiagOpB_adjoint : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : PhysProof.BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C),
+  ContinuousLinearMap.adjoint (E.offDiagOpB f hf_meas hf_bdd) = E.offDiagOpB (fun t => (starRingEnd ℂ) (f t)) ⋯ ⋯
+@PhysProof.BorelPVM.unbOperatorB : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → PhysProof.BorelPVM H → (f : ℝ → ℂ) → Measurable f → PhysProof.UnboundedOperator H
+@PhysProof.BorelPVM.spectral_theoremB_operator : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : PhysProof.UnboundedOperator H)
+  (hsa : T.IsSelfAdjoint) [Nontrivial H],
+  ∃! E, PhysProof.BoundedTransformLift.RepresentsBW T hsa E ∧ T = E.unbOperatorB PhysProof.idℂ PhysProof.idℂ_measurable
+@PhysProof.BorelPVM.spectral_correspondenceB : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] [Nontrivial H],
+  Function.Bijective fun E => ⟨E.unbOperatorB PhysProof.idℂ PhysProof.idℂ_measurable, ⋯⟩
+@PhysProof.stones_theorem_reverse : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G : PhysProof.StronglyContUnitaryGroup H), G.generator.IsSelfAdjoint
+@PhysProof.spectralUnitaryOp_eq_pvmBorelOp : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {A : PhysProof.UnboundedOperator H}
+  {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa) (t : ℝ),
+  PhysProof.spectralUnitaryOp E t = E.pvm.pvmBorelOp (PhysProof.expFun t) ⋯ ⋯
+@PhysProof.stones_theorem_bijection_nontrivial_axiom : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (_hH : ¬Subsingleton H),
+  PhysProof.StonesBijectionNontrivialProperty H _hH
+@not_subsingleton_iff_nontrivial : ∀ {α : Type u_1}, ¬Subsingleton α ↔ Nontrivial α
+'PhysProof.stones_theorem_forward_borel_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectral_stone_quot_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGenerator_extends_borel_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralUnitaryOp_eq_pvmBorelOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.spectral_correspondenceB' depends on axioms: [propext, Classical.choice, Quot.sound]

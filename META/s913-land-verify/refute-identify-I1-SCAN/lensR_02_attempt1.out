@@ -1,0 +1,17 @@
+META/s913-land-verify/refute-identify-I1-SCAN/lensR_02_gram_algebra.lean:56:3: error(lean.unknownIdentifier): Unknown identifier `resolventSymbol_uniformContinuous`
+META/s913-land-verify/refute-identify-I1-SCAN/lensR_02_gram_algebra.lean:60:12: error(lean.unknownIdentifier): Unknown identifier `resolventSymbol_norm_le`
+META/s913-land-verify/refute-identify-I1-SCAN/lensR_02_gram_algebra.lean:58:62: error: unsolved goals
+t : ℝ
+⊢ ‖(↑t - Complex.I)⁻¹‖ ≤ 1
+META/s913-land-verify/refute-identify-I1-SCAN/lensR_02_gram_algebra.lean:101:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun t => (1 + ↑t ^ 2)⁻¹
+in the target expression
+  ∀ (t : ℝ), ‖(1 + ↑t ^ 2)⁻¹‖ ≤ 1
+
+⊢ ∀ (t : ℝ), ‖(1 + ↑t ^ 2)⁻¹‖ ≤ 1
+'PhysProof.lensR_gramResolvent_eq_offDiagOpB' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.lensR_gramResolvent_eq_offDiagOpB'' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.lensR_T_comp_gramResolvent_clm_eq_offDiagOpB' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

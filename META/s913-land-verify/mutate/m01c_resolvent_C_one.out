@@ -1,0 +1,29 @@
+META/s913-land-verify/mutate/m01c_resolvent_C_one.lean:22:2: error: Type mismatch
+  ContinuousLinearMap.le_opNorm R ?m.112
+has type
+  ‖R ?m.112‖ ≤ ‖R‖ * ‖?m.112‖
+but is expected to have type
+  ‖R ((T.shiftByScalar z) x)‖ ≤ ‖(T.shiftByScalar z) x‖
+'PhysProof.UnboundedOperator.norm_le_of_mem_resolventSet_m' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.unbOperatorB_eq_ofContinuousLinearMap_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.eq_unbOperatorB_of_dom_tie_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.unbOperatorB_dirac_iIdℂ_not_selfAdjoint_m' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.representsBW_iff_dom_tie_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.inner_unbOpB_y_arbitrary_false_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.norm_unbOpB_idℂ_sub_smul_le_of_band_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.exists_band_proj_zero_of_mem_resolventSet_m' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.proj_Ioo_eq_zero_of_forall_band_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stepApprox_eq_offDiagOpB_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.diagGapOperator_eq_unbOperatorB_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.diagOnBasis_eq_offDiagOpB_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.cfcApply_eq_offDiagOpB_spectralBorelPVM_m' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rc=1

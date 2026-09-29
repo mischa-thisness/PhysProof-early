@@ -1,0 +1,21 @@
+HEAD: C-01 proposed fix regex matches: False
+HEAD: script-regex block ends line 279, parsed 5; actual entries 55 (closing ] at line 1157); C-01 fix regex parses 0; fix==actual: False
+   unparsed by script regex: ['LieAlgValued1FormIsSmooth.placeholder', 'LieAlgValued2FormIsSmooth.placeholder', 'LieGroupRepIsSmooth.placeholder', 'baez_huerta_commutative_axiom', 'berry_keating_operator_existence_axiom', 'borchers_wightman_hk_gap_transfer', 'borchers_wightman_hk_net', 'bosonGramPerm_cons_laplace', 'cameron_martin_withDensity_axiom', 'clebschGordan_equivariant_iso_inhabited_axiom', 'constructive_yang_mills_existence_axiom', 'cubitt_perez_wolf_encoding', 'cubitt_perez_wolf_encoding_computable', 'cubitt_perez_wolf_encoding_halting', 'fermionDualMapExt_add', 'fermionDualMapExt_smul', 'finite_lattice_gap_decidable_axiom', 'freeScalarField_covariance_axiom', 'freeScalarField_energyMomentumOp_axiom', 'freeScalarField_jointSpectralMeasure_axiom', 'freeScalarField_locality_axiom', 'freeScalarField_momentum_selfAdjoint_axiom', 'freeScalarField_poincareRep_axiom', 'freeScalarField_poincareRep_domain_axiom', 'freeScalarField_poincareRep_mul_axiom', 'freeScalarField_poincareRep_one_axiom', 'freeScalarField_poincareRep_unitary_axiom', 'freeScalarField_separable_axiom', 'freeScalarField_spectralCondition_axiom', 'freeScalarField_spectralMeasureH_axiom', 'freeScalarField_translations_generated_axiom', 'freeScalarField_vacuum_invariant_axiom', 'freeScalarField_vacuum_unique_axiom', 'gaugeElement_inv_continuous_axiom', 'margolus_levitin_action_lower_bound_axiom', 'mathlib_debt_limit_kernel_weak_star', 'minlos_extension_axiom', 'nelson_analytic_vector_ess_self_adjoint_axiom', 'os_reconstruction_with_mass_gap_and_nontriviality_axiom', 'pathVelocity_const_coords', 'pathVelocity_coords', 'psu_simple_axiom', 'relu_discriminatory_axiom', 'son_simple_axiom', 'spectralPVM_exists_axiom', 'transferMatrix_contraction_axiom', 'transferMatrix_spectral_square_root_exists', 'uniq_through_adapter', 'wightman_forward_tube_analyticity_axiom', 'wightman_reconstruction_antiunitary_axiom']
+BASELINE: C-01 proposed fix regex matches: False
+BASELINE: script-regex block ends line 1111, parsed 53; actual entries 56 (closing ] at line 1144); C-01 fix regex parses 0; fix==actual: False
+   unparsed by script regex: ['minlos_extension_axiom', 'relu_discriminatory_axiom', 'uniq_through_adapter']
+HEAD with '[Nontrivial H]' -> 'Nontrivial H': block ends line 1124, parsed 52
+axiom blockers post 32, baseline 2, delta 30, baseline-post set()
+delta ⊆ actual HEAD ledger list: True; delta - ledger = set()
+baseline blockers in ledger: set()
+  baseline L2 'Listed in PhysProof.Axioms.mathlibDebtItems (' -> post L4 'Unclassified axiom (default level 4)': 30
+SIMULATED fixed-parser post stratification (42 names restored to L2): rc=1
+=== Pillar 1 — Yang-Mills Mass Gap ===
+Verdict: BLOCKED (3 blocker(s))
+Exit criterion: every scope axiom is L2-L4 with named referent; every YM-scope unconditional companion is status=done OR carries mathlib-blocker tag with named referent
+
+Blockers:
+  [axiom] fermionDualMapExt — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/FockSpace.lean:1734
+  [axiom] fermionDualMapExt_ιMulti — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/FockSpace.lean:1740
+  [mathlib_pr] spectral_theorem_bounded_self_adjoint — drafted in ledger but not yet filed (need status in {filed,in-review,merged}) (~10 sessions)
+

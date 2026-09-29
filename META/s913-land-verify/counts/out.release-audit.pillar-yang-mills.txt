@@ -1,0 +1,38 @@
+=== Pillar 1 — Yang-Mills Mass Gap ===
+Verdict: BLOCKED (33 blocker(s))
+Exit criterion: every scope axiom is L2-L4 with named referent; every YM-scope unconditional companion is status=done OR carries mathlib-blocker tag with named referent
+
+Blockers:
+  [axiom] borchers_wightman_hk_gap_transfer — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/Axioms/HaagKastler.lean:809
+  [axiom] borchers_wightman_hk_net — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/Axioms/HaagKastler.lean:736
+  [axiom] bosonGramPerm_cons_laplace — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/FockSpace.lean:784
+  [axiom] constructive_yang_mills_existence_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Targets/YangMillsMassGap.lean:476
+  [axiom] cubitt_perez_wolf_encoding — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Targets/SpectralGapUndecidability.lean:737
+  [axiom] cubitt_perez_wolf_encoding_computable — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Targets/SpectralGapUndecidability.lean:760
+  [axiom] cubitt_perez_wolf_encoding_halting — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Targets/SpectralGapUndecidability.lean:840
+  [axiom] fermionDualMapExt — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/FockSpace.lean:1734
+  [axiom] fermionDualMapExt_add — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/FockSpace.lean:1746
+  [axiom] fermionDualMapExt_smul — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/FockSpace.lean:1752
+  [axiom] fermionDualMapExt_ιMulti — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/FockSpace.lean:1740
+  [axiom] finite_lattice_gap_decidable_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Targets/SpectralGapUndecidability.lean:1208
+  [axiom] freeScalarField_covariance_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:1112
+  [axiom] freeScalarField_energyMomentumOp_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:834
+  [axiom] freeScalarField_jointSpectralMeasure_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:883
+  [axiom] freeScalarField_locality_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:1168
+  [axiom] freeScalarField_momentum_selfAdjoint_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:839
+  [axiom] freeScalarField_poincareRep_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:796
+  [axiom] freeScalarField_poincareRep_domain_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:955
+  [axiom] freeScalarField_poincareRep_mul_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:800
+  [axiom] freeScalarField_poincareRep_one_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:807
+  [axiom] freeScalarField_poincareRep_unitary_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:811
+  [axiom] freeScalarField_separable_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:791
+  [axiom] freeScalarField_spectralCondition_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:890
+  [axiom] freeScalarField_translations_generated_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:1153
+  [axiom] freeScalarField_vacuum_invariant_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:819
+  [axiom] freeScalarField_vacuum_unique_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/ScalarField.lean:827
+  [axiom] os_reconstruction_with_mass_gap_and_nontriviality_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/Axioms/Reconstruction.lean:1845
+  [axiom] transferMatrix_contraction_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Targets/MassGapFromLattice.lean:1030
+  [axiom] transferMatrix_spectral_square_root_exists — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:549
+  [axiom] wightman_forward_tube_analyticity_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:781
+  [axiom] wightman_reconstruction_antiunitary_axiom — L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/Axioms/CPTTheorem.lean:1270
+  [mathlib_pr] spectral_theorem_bounded_self_adjoint — drafted in ledger but not yet filed (need status in {filed,in-review,merged}) (~10 sessions)

@@ -1,0 +1,9 @@
+baseline C01_verbatim                             parsed   0 three: [False, False, False]
+baseline C01_relaxed_\[\s*\n                      parsed   0 three: [False, False, False]
+baseline C01_alt_strip_comments_then_first_]      parsed  56 three: [True, True, True]
+HEAD     C01_verbatim                             parsed   0 three: [False, False, False]
+HEAD     C01_relaxed_\[\s*\n                      parsed   0 three: [False, False, False]
+HEAD     C01_alt_strip_comments_then_first_]      parsed  55 three: [True, True, True]
+Traceback (most recent call last):
+  File "<stdin>", line 31, in <module>
+AttributeError: 'NoneType' object has no attribute 'group'

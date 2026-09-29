@@ -1,0 +1,18 @@
+/-- The proved statement has the axiom's type, definitionally. -/
+example (hH : ¬ Subsingleton H) : StonesBijectionNontrivialProperty H hH :=
+  stones_theorem_bijection_nontrivial_axiom hH
+
+/-- The round trip on the group side is the identity. -/
+example [Nontrivial H] (G : StronglyContUnitaryGroup H) :
+    stonesEquivB (stonesEquivB.symm G) = G := stonesEquivB.apply_symm_apply G
+
+/-- The round trip on the operator side is the identity. -/
+example [Nontrivial H] (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) :
+    stonesEquivB.symm (stonesEquivB A) = A := stonesEquivB.symm_apply_apply A
+
+/-- Non-degeneracy on `ℂ`: the two distinct groups of the "uniq" unit have distinct
+generators, so the operator side of the bijection has at least two inhabitants. -/
+example : StronglyContUnitaryGroup.phaseGroup.generator ≠
+    StronglyContUnitaryGroup.trivialGroup.generator := fun h =>
+  StronglyContUnitaryGroup.phaseGroup_ne_trivialGroup
+    (StronglyContUnitaryGroup.eq_of_generator_eq _ _ h)

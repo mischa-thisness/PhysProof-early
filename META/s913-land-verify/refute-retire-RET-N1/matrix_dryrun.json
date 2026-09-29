@@ -1,0 +1,4336 @@
+{
+  "generated": "2026-09-29T17:02:14.550937+00:00",
+  "axioms": [
+    {
+      "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 328,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.compact_simple_classification",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 850,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1245,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.LieGroupRepIsSmooth.placeholder",
+      "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+      "line": 212,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.psu_simple_axiom",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 2776,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.son_simple_axiom",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3164,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.G\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3246,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.instTopologicalSpaceG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3253,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.instGroupG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3259,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.instT2SpaceG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3264,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.instCompactSimpleLieGroupG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3272,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.E\u2088",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3279,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.instTopologicalSpaceE\u2088",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3286,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.instGroupE\u2088",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3291,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.instT2SpaceE\u2088",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3296,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.instCompactSimpleLieGroupE\u2088",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3304,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 366,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.cameron_martin_withDensity_axiom",
+      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "line": 823,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.ReflPos.OSHamiltonian_axiom",
+      "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+      "line": 548,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.minlos_extension_axiom",
+      "file": "PhysProof/Analysis/Measure/Cylindrical.lean",
+      "line": 425,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.spectralPVM_exists_axiom",
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 565,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 239,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 2987,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
+      "file": "PhysProof/Axioms/MathLibDebt.lean",
+      "line": 1743,
+      "level": 1,
+      "level_label": "mathlib-debt",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
+      "file": "PhysProof/Axioms/MathLibDebt.lean",
+      "line": 1836,
+      "level": 1,
+      "level_label": "mathlib-debt",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.CybenkoLemma1.relu_discriminatory_axiom",
+      "file": "PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean",
+      "line": 215,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 694,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.hermitian_eigenvalues\u2080_continuous",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+      "line": 187,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder",
+      "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+      "line": 254,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Metatheory.Lean4LeanAdapter.uniq_through_adapter",
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+      "line": 280,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Metatheory.Lean4LeanAdapter.closedN'_through_adapter",
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+      "line": 297,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Metatheory.Lean4LeanAdapter.weakN_through_adapter",
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+      "line": 313,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Metatheory.Lean4LeanAdapter.isType_through_adapter",
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+      "line": 329,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 392,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 440,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Metatheory.IsDefEq",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 180,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Metatheory.IsDefEq.closedN'",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 204,
+      "level": 3,
+      "level_label": "placeholder",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Metatheory.IsDefEq.weakN",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 229,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Metatheory.IsDefEq.isType",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 246,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Metatheory.IsDefEq.uniq",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 280,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Metatheory.typeCheck_sound",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 322,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.BDActionContinuumLimitHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 312,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.CdtPhaseStructureHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 298,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.CdtSpectralDimensionReductionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 321,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.order_plus_number_eq_geometry",
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 314,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.bekenstein_constrains_causet_size",
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 350,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.RideoutSorkinClassificationHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 303,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.SpontaneousDimensionalReductionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 175,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.LawWithoutLawHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 243,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.BitCountDeterminesDimensionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 264,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.HauptvermutungHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 151,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.MalamentTheoremHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 176,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.KleitmanRothschildHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 203,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.CheegerMullerSchraderHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 411,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.ReggeParallelsWilsonHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 430,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.VolumeOperatorSelfAdjointHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 365,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.SpinNetworkFromTriangulationHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 387,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.SpinNetworkHolonomyHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 410,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.SpinfoamBoundaryHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 251,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.BarrettCraneAmplitudeHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 278,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.EPRLAmplitudeHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 303,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.SpinfoamReggeLimitHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 334,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.SpinfoamPartitionFunctionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 365,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.SpinfoamCosmologicalConstantHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 392,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.SpinfoamCompositionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 416,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.SprinklingExpectedCountHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 236,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.MyrheimMeyerDimensionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 296,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.MyrheimMeyer2dHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 306,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.IsPerfectHaPPY.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 208,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.MeraEntanglementAreaLawHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 277,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Pregeometry.BondIsBekenstein.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 325,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 1174,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "dkf_dense_null_accuracy",
+        "dkf_sparse_code_accuracy",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs",
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+      "line": 513,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 183,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 272,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.gaugeElement_inv_continuous_axiom",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 216,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.gribov_no_global_gauge_axiom",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 685,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.Linter.contagion.",
+      "file": "PhysProof/Linter.lean",
+      "line": 206,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 362,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 641,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 130,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.Spin10.instGroup",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 132,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.Spin10.instTopologicalSpace",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 133,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.Spin10.instCompactSimpleLieGroup",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 138,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.inclSU5_Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 214,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.inclPS_Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 226,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.baez_huerta_commutative_axiom",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 268,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.ElitzurTheoremHolds.placeholder",
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 688,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.FmsMechanismHolds.placeholder",
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 713,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.wightman_forward_tube_analyticity_axiom",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 781,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.wightman_reconstruction_antiunitary_axiom",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1270,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.borchers_wightman_hk_net",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 736,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.borchers_wightman_hk_gap_transfer",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 809,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 130,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 139,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.LCQFT.CausallyConvexM.placeholder",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 170,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.LCQFT.PreservesOrientationM.placeholder",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 179,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1845,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.Constructive.WilsonActionClassicalLimitHolds.placeholder",
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 280,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Constructive.ContinuumLimitImpliesPoincareHolds.placeholder",
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 308,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Constructive.ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 533,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 1301,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 1343,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 549,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.WickTwoPointCompatible.placeholder",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 198,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.bosonGramPerm_cons_laplace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 784,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.fermionDualMapExt",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1734,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.fermionDualMapExt_\u03b9Multi",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1740,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.fermionDualMapExt_add",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1746,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.fermionDualMapExt_smul",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1752,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_separable_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 791,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_poincareRep_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 796,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_poincareRep_mul_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 800,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_poincareRep_one_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 807,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_poincareRep_unitary_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 811,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_vacuum_invariant_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 819,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_vacuum_unique_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 827,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_energyMomentumOp_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 834,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 839,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 883,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_spectralCondition_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 890,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_poincareRep_domain_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 955,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_covariance_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1112,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_translations_generated_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1153,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.freeScalarField_locality_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 1168,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.Jacobson.VerlindeEntropicGravityHolds.placeholder",
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 733,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.WheelerDeWitt.WdwVsStoneHolds.placeholder",
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 229,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.WheelerDeWitt.PageWoottersMechanismHolds.placeholder",
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 239,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.WheelerDeWitt.HartleHawkingNoBoundaryHolds.placeholder",
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 272,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 535,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "PhysProof.HolographicEntropy.BoussoBoundHolds.placeholder",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 194,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.HolographicEntropy.CasiniBoundHolds.placeholder",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 224,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.HolographicEntropy.HolographicPrincipleHolds.placeholder",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 254,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.HolographicEntropy.EntanglementIsGeometryHolds.placeholder",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 277,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.transferMatrix_contraction_axiom",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1030,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.PregeometryTarget.PregeometryThesisHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 133,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.PregeometryTarget.BitsToGeometryHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 140,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.PregeometryTarget.GeometryToGravityHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 145,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.PregeometryTarget.GravityToMatterHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 150,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.PregeometryTarget.BootstrapHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 156,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.PregeometryTarget.UniverseBitCountBoundHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 161,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.RiemannHypothesis.berry_keating_operator_existence_axiom",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 463,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.RiemannHypothesis.MontgomeryPairCorrelationHolds.placeholder",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 937,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.RiemannHypothesis.ConnesTraceFormulaHolds.placeholder",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 965,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": []
+    },
+    {
+      "name": "PhysProof.cubitt_perez_wolf_encoding",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 737,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.cubitt_perez_wolf_encoding_computable",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 760,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.cubitt_perez_wolf_encoding_halting",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 840,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.finite_lattice_gap_decidable_axiom",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 1208,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "planck_length_codata"
+      ]
+    },
+    {
+      "name": "PhysProof.constructive_yang_mills_existence_axiom",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 476,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "electron_mass",
+        "hogan_holographic_noise_prediction",
+        "holometer_null_result",
+        "jpsi_mass",
+        "kaon_charged_mass",
+        "landauer_erasure_berut",
+        "landauer_erasure_jun",
+        "muon_lifetime",
+        "muon_mass",
+        "neutron_lifetime",
+        "neutron_mass",
+        "pion_charged_mass",
+        "pion_neutral_mass",
+        "planck_length_codata",
+        "proton_mass",
+        "tau_lepton_mass",
+        "upsilon_mass",
+        "z_boson_mass",
+        "z_boson_width"
+      ]
+    },
+    {
+      "name": "was",
+      "file": "PhysProof/Util/AxiomCarriers.lean",
+      "line": 495,
+      "level": 2,
+      "level_label": "physics",
+      "experiments_depending": [
+        "sat3_median_decisions_n60_a30",
+        "sat3_median_decisions_n60_a426",
+        "sat3_median_decisions_n60_a60",
+        "sat3_median_visits_n60_a426",
+        "sat3_sat_count_n60_a55",
+        "sat3_sat_count_n60_a70",
+        "sat3_sat_fraction_n60_a55",
+        "sat3_scaling_slope_w"
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "name": "awareness_A1_witness_length",
+      "display_name": "AWARENESS A1 \u2014 alphabetization-closure witness length",
+      "file": "PhysProof/Validation/AwarenessTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "awareness_A2_temperature_kelvin",
+      "display_name": "AWARENESS A2 \u2014 substrate temperature (ambient)",
+      "file": "PhysProof/Validation/AwarenessTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "awareness_A3_genuine_fibre_distinct_kinds",
+      "display_name": "AWARENESS A3 \u2014 honest-count classifier distinct buckets",
+      "file": "PhysProof/Validation/AwarenessTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "awareness_A4_error_budget",
+      "display_name": "AWARENESS A4 \u2014 empirical-coupling error budget",
+      "file": "PhysProof/Validation/AwarenessTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "co_vibrational_spacing_ratio",
+      "display_name": "CO vibrational interval ratio dG(3/2)/dG(1/2) (12C16O, X1Sigma+)",
+      "file": "PhysProof/Validation/COVibrationTest.lean",
+      "pass": false,
+      "axioms_required": []
+    },
+    {
+      "name": "hcp_participants",
+      "display_name": "HCP CMC test: participants (S1200, both tasks, both sessions)",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "prior_study_participants_per_task",
+      "display_name": "Stocco et al. 2018 CMC test: participants per task (~25)",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "hcp_repetitionTime_s",
+      "display_name": "HCP task-fMRI repetition time (multiband 8, Siemens 3T)",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mixedCMC_expected_family",
+      "display_name": "Mixed CMC expected posterior, within-family BMS",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mixedCMC_exceedance_family",
+      "display_name": "Mixed CMC exceedance probability, within-family BMS",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mixedCMC_expected_vs_alternatives",
+      "display_name": "Mixed CMC expected posterior vs Hierarchical and Star Procedural (figure value 0.620; text says 65%)",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mixedCMC_exceedance_vs_alternatives",
+      "display_name": "Mixed CMC exceedance probability vs alternatives (p > .99, figure bar at 1)",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "brain_power_W",
+      "display_name": "Human brain resting power consumption (~20 W)",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "brain_neuron_count",
+      "display_name": "Human brain neuron count (isotropic fractionation)",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "cognitive_cycle_s",
+      "display_name": "Common Model cognitive cycle period (consensus ~50 ms, no error bar quoted)",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "landauer_energy_310K_J",
+      "display_name": "Landauer bound kT ln 2 at body temperature 310 K",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "fanCosine_at_2",
+      "display_name": "HDM cue cosine at fan 2 (reported 0.71)",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "fanCosine_at_3",
+      "display_name": "HDM cue cosine at fan 3 (reported 0.58)",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "dkf_sparse_code_accuracy",
+      "display_name": "Sparse-code predictive accuracy (macaque conflict, 1-3 individuals)",
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.QuantumDarwinism.strongSubadditivity_axiom"
+      ]
+    },
+    {
+      "name": "dkf_dense_null_accuracy",
+      "display_name": "Dense shuffled-null predictive accuracy (macaque conflict)",
+      "file": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.QuantumDarwinism.strongSubadditivity_axiom"
+      ]
+    },
+    {
+      "name": "planck_length_codata",
+      "display_name": "Planck length l_P (CODATA 2018)",
+      "file": "PhysProof/Validation/DigitalTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.E\u2088",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.borchers_wightman_hk_gap_transfer",
+        "PhysProof.borchers_wightman_hk_net",
+        "PhysProof.bosonGramPerm_cons_laplace",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.cubitt_perez_wolf_encoding",
+        "PhysProof.cubitt_perez_wolf_encoding_computable",
+        "PhysProof.cubitt_perez_wolf_encoding_halting",
+        "PhysProof.fermionDualMapExt",
+        "PhysProof.fermionDualMapExt_add",
+        "PhysProof.fermionDualMapExt_smul",
+        "PhysProof.fermionDualMapExt_\u03b9Multi",
+        "PhysProof.finite_lattice_gap_decidable_axiom",
+        "PhysProof.freeScalarField_covariance_axiom",
+        "PhysProof.freeScalarField_energyMomentumOp_axiom",
+        "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
+        "PhysProof.freeScalarField_locality_axiom",
+        "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
+        "PhysProof.freeScalarField_poincareRep_axiom",
+        "PhysProof.freeScalarField_poincareRep_domain_axiom",
+        "PhysProof.freeScalarField_poincareRep_mul_axiom",
+        "PhysProof.freeScalarField_poincareRep_one_axiom",
+        "PhysProof.freeScalarField_poincareRep_unitary_axiom",
+        "PhysProof.freeScalarField_separable_axiom",
+        "PhysProof.freeScalarField_spectralCondition_axiom",
+        "PhysProof.freeScalarField_translations_generated_axiom",
+        "PhysProof.freeScalarField_vacuum_invariant_axiom",
+        "PhysProof.freeScalarField_vacuum_unique_axiom",
+        "PhysProof.gaugeElement_inv_continuous_axiom",
+        "PhysProof.gribov_no_global_gauge_axiom",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "PhysProof.spectralPVM_exists_axiom",
+        "PhysProof.transferMatrix_contraction_axiom"
+      ]
+    },
+    {
+      "name": "holometer_null_result",
+      "display_name": "Fermilab Holometer null result (2016)",
+      "file": "PhysProof/Validation/DigitalTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.E\u2088",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.borchers_wightman_hk_gap_transfer",
+        "PhysProof.borchers_wightman_hk_net",
+        "PhysProof.bosonGramPerm_cons_laplace",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.cubitt_perez_wolf_encoding",
+        "PhysProof.cubitt_perez_wolf_encoding_computable",
+        "PhysProof.cubitt_perez_wolf_encoding_halting",
+        "PhysProof.fermionDualMapExt",
+        "PhysProof.fermionDualMapExt_add",
+        "PhysProof.fermionDualMapExt_smul",
+        "PhysProof.fermionDualMapExt_\u03b9Multi",
+        "PhysProof.finite_lattice_gap_decidable_axiom",
+        "PhysProof.freeScalarField_covariance_axiom",
+        "PhysProof.freeScalarField_energyMomentumOp_axiom",
+        "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
+        "PhysProof.freeScalarField_locality_axiom",
+        "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
+        "PhysProof.freeScalarField_poincareRep_axiom",
+        "PhysProof.freeScalarField_poincareRep_domain_axiom",
+        "PhysProof.freeScalarField_poincareRep_mul_axiom",
+        "PhysProof.freeScalarField_poincareRep_one_axiom",
+        "PhysProof.freeScalarField_poincareRep_unitary_axiom",
+        "PhysProof.freeScalarField_separable_axiom",
+        "PhysProof.freeScalarField_spectralCondition_axiom",
+        "PhysProof.freeScalarField_translations_generated_axiom",
+        "PhysProof.freeScalarField_vacuum_invariant_axiom",
+        "PhysProof.freeScalarField_vacuum_unique_axiom",
+        "PhysProof.gaugeElement_inv_continuous_axiom",
+        "PhysProof.gribov_no_global_gauge_axiom",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "PhysProof.spectralPVM_exists_axiom",
+        "PhysProof.transferMatrix_contraction_axiom"
+      ]
+    },
+    {
+      "name": "hogan_holographic_noise_prediction",
+      "display_name": "Hogan holographic shear-noise prediction (normalized; excluded 4.6\u03c3)",
+      "file": "PhysProof/Validation/DigitalTest.lean",
+      "pass": false,
+      "axioms_required": [
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.E\u2088",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.QuantumDarwinism.strongSubadditivity_axiom",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.borchers_wightman_hk_gap_transfer",
+        "PhysProof.borchers_wightman_hk_net",
+        "PhysProof.bosonGramPerm_cons_laplace",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.cubitt_perez_wolf_encoding",
+        "PhysProof.cubitt_perez_wolf_encoding_computable",
+        "PhysProof.cubitt_perez_wolf_encoding_halting",
+        "PhysProof.fermionDualMapExt",
+        "PhysProof.fermionDualMapExt_add",
+        "PhysProof.fermionDualMapExt_smul",
+        "PhysProof.fermionDualMapExt_\u03b9Multi",
+        "PhysProof.finite_lattice_gap_decidable_axiom",
+        "PhysProof.freeScalarField_covariance_axiom",
+        "PhysProof.freeScalarField_energyMomentumOp_axiom",
+        "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
+        "PhysProof.freeScalarField_locality_axiom",
+        "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
+        "PhysProof.freeScalarField_poincareRep_axiom",
+        "PhysProof.freeScalarField_poincareRep_domain_axiom",
+        "PhysProof.freeScalarField_poincareRep_mul_axiom",
+        "PhysProof.freeScalarField_poincareRep_one_axiom",
+        "PhysProof.freeScalarField_poincareRep_unitary_axiom",
+        "PhysProof.freeScalarField_separable_axiom",
+        "PhysProof.freeScalarField_spectralCondition_axiom",
+        "PhysProof.freeScalarField_translations_generated_axiom",
+        "PhysProof.freeScalarField_vacuum_invariant_axiom",
+        "PhysProof.freeScalarField_vacuum_unique_axiom",
+        "PhysProof.gaugeElement_inv_continuous_axiom",
+        "PhysProof.gribov_no_global_gauge_axiom",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "PhysProof.spectralPVM_exists_axiom",
+        "PhysProof.transferMatrix_contraction_axiom"
+      ]
+    },
+    {
+      "name": "expo_attempts_observed",
+      "display_name": "Exposition divergence D_KL(d||a), attempts proxy (observed)",
+      "file": "PhysProof/Validation/ExpositionChannelTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "expo_attempts_shuffled",
+      "display_name": "Exposition divergence under permuted emphasis, attempts proxy (null)",
+      "file": "PhysProof/Validation/ExpositionChannelTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "expo_attempts_flat",
+      "display_name": "Flat-writeup excess log n - H(d), attempts proxy",
+      "file": "PhysProof/Validation/ExpositionChannelTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "expo_prooflen_observed",
+      "display_name": "Exposition divergence D_KL(d||a), prooflen proxy (observed)",
+      "file": "PhysProof/Validation/ExpositionChannelTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "expo_prooflen_shuffled",
+      "display_name": "Exposition divergence under permuted emphasis, prooflen proxy (null)",
+      "file": "PhysProof/Validation/ExpositionChannelTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "expo_prooflen_flat",
+      "display_name": "Flat-writeup excess log n - H(d), prooflen proxy",
+      "file": "PhysProof/Validation/ExpositionChannelTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "alpha_inverse_codata2022",
+      "display_name": "Inverse fine structure constant (CODATA 2022)",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "alpha_inverse_codata2018",
+      "display_name": "Inverse fine structure constant (CODATA 2018)",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "sin2_theta_w",
+      "display_name": "Weak mixing angle sin^2(theta_W) MSbar (PDG 2024)",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "proton_electron_mass_ratio",
+      "display_name": "Proton-to-electron mass ratio (CODATA 2022)",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "rydberg_constant",
+      "display_name": "Rydberg constant R_inf (CODATA 2022)",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "gravitational_constant",
+      "display_name": "Newtonian gravitational constant G (CODATA 2022)",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "proton_charge_radius",
+      "display_name": "Proton charge radius (CODATA 2022)",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "heisenberg_to_sql_ratio_n4",
+      "display_name": "Heisenberg/SQL phase-uncertainty ratio at N=4 photons (1/2)",
+      "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "heisenberg_to_sql_ratio_n3",
+      "display_name": "Heisenberg/SQL phase-uncertainty ratio at N=3 photons (1/\u221a3)",
+      "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "nagata_four_photon_visibility",
+      "display_name": "Nagata 2007 four-entangled-photon NOON visibility V",
+      "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "nagata_phase_sensitivity_multiple",
+      "display_name": "Nagata 2007 phase-sensitivity multiple of SQL",
+      "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "toyabe_info_engine_work_ratio",
+      "display_name": "Toyabe info-to-energy (colloidal Brownian particle, W/kT)",
+      "file": "PhysProof/Validation/InformationEngineTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "koski_set_demon_work_ratio",
+      "display_name": "Koski single-electron Maxwell demon (W/kT)",
+      "file": "PhysProof/Validation/InformationEngineTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "szilard_theoretical_ceiling",
+      "display_name": "Szilard saturation bound ln 2 \u2248 0.693 (theoretical max W/kT per bit)",
+      "file": "PhysProof/Validation/InformationEngineTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "shannon_hartley_v92",
+      "display_name": "V.92 modem throughput / Shannon-Hartley limit (3 kHz, ~50 dB SNR)",
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "holevo_qubit_bound",
+      "display_name": "Classical information per qubit (Holevo bound)",
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "micius_qkd_rate_ratio",
+      "display_name": "Micius satellite QKD rate vs Lo-Chau bound (QBER ~1.1%)",
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "landauer_erasure_berut",
+      "display_name": "Landauer erasure heat (Berut 2012)",
+      "file": "PhysProof/Validation/LandauerTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.E\u2088",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.borchers_wightman_hk_gap_transfer",
+        "PhysProof.borchers_wightman_hk_net",
+        "PhysProof.bosonGramPerm_cons_laplace",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.cubitt_perez_wolf_encoding",
+        "PhysProof.cubitt_perez_wolf_encoding_computable",
+        "PhysProof.cubitt_perez_wolf_encoding_halting",
+        "PhysProof.fermionDualMapExt",
+        "PhysProof.fermionDualMapExt_add",
+        "PhysProof.fermionDualMapExt_smul",
+        "PhysProof.fermionDualMapExt_\u03b9Multi",
+        "PhysProof.finite_lattice_gap_decidable_axiom",
+        "PhysProof.freeScalarField_covariance_axiom",
+        "PhysProof.freeScalarField_energyMomentumOp_axiom",
+        "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
+        "PhysProof.freeScalarField_locality_axiom",
+        "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
+        "PhysProof.freeScalarField_poincareRep_axiom",
+        "PhysProof.freeScalarField_poincareRep_domain_axiom",
+        "PhysProof.freeScalarField_poincareRep_mul_axiom",
+        "PhysProof.freeScalarField_poincareRep_one_axiom",
+        "PhysProof.freeScalarField_poincareRep_unitary_axiom",
+        "PhysProof.freeScalarField_separable_axiom",
+        "PhysProof.freeScalarField_spectralCondition_axiom",
+        "PhysProof.freeScalarField_translations_generated_axiom",
+        "PhysProof.freeScalarField_vacuum_invariant_axiom",
+        "PhysProof.freeScalarField_vacuum_unique_axiom",
+        "PhysProof.gaugeElement_inv_continuous_axiom",
+        "PhysProof.gribov_no_global_gauge_axiom",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "PhysProof.spectralPVM_exists_axiom",
+        "PhysProof.transferMatrix_contraction_axiom"
+      ]
+    },
+    {
+      "name": "landauer_erasure_jun",
+      "display_name": "Landauer erasure heat (Jun 2014)",
+      "file": "PhysProof/Validation/LandauerTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.E\u2088",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.borchers_wightman_hk_gap_transfer",
+        "PhysProof.borchers_wightman_hk_net",
+        "PhysProof.bosonGramPerm_cons_laplace",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.cubitt_perez_wolf_encoding",
+        "PhysProof.cubitt_perez_wolf_encoding_computable",
+        "PhysProof.cubitt_perez_wolf_encoding_halting",
+        "PhysProof.fermionDualMapExt",
+        "PhysProof.fermionDualMapExt_add",
+        "PhysProof.fermionDualMapExt_smul",
+        "PhysProof.fermionDualMapExt_\u03b9Multi",
+        "PhysProof.finite_lattice_gap_decidable_axiom",
+        "PhysProof.freeScalarField_covariance_axiom",
+        "PhysProof.freeScalarField_energyMomentumOp_axiom",
+        "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
+        "PhysProof.freeScalarField_locality_axiom",
+        "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
+        "PhysProof.freeScalarField_poincareRep_axiom",
+        "PhysProof.freeScalarField_poincareRep_domain_axiom",
+        "PhysProof.freeScalarField_poincareRep_mul_axiom",
+        "PhysProof.freeScalarField_poincareRep_one_axiom",
+        "PhysProof.freeScalarField_poincareRep_unitary_axiom",
+        "PhysProof.freeScalarField_separable_axiom",
+        "PhysProof.freeScalarField_spectralCondition_axiom",
+        "PhysProof.freeScalarField_translations_generated_axiom",
+        "PhysProof.freeScalarField_vacuum_invariant_axiom",
+        "PhysProof.freeScalarField_vacuum_unique_axiom",
+        "PhysProof.gaugeElement_inv_continuous_axiom",
+        "PhysProof.gribov_no_global_gauge_axiom",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "PhysProof.spectralPVM_exists_axiom",
+        "PhysProof.transferMatrix_contraction_axiom"
+      ]
+    },
+    {
+      "name": "lot_language_network_sentences_effect",
+      "display_name": "Language network \u2014 sentences > nonword-lists (localizer)",
+      "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "lot_language_network_syllogistic_effect",
+      "display_name": "Language network \u2014 syllogistic Modus Tollens > Modus Ponens",
+      "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "lot_language_network_matrix_effect",
+      "display_name": "Language network \u2014 matrix hard > easy deduction",
+      "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "lot_aphasia_GS_induction_problems",
+      "display_name": "Rule-induction problems solved \u2014 patient G.S. (profound aphasia)",
+      "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "z_mass_mutant_rejected",
+      "display_name": "Z mass mutant (wrong value) correctly rejected",
+      "file": "PhysProof/Validation/MutationTest.lean",
+      "pass": false,
+      "axioms_required": []
+    },
+    {
+      "name": "alpha_inverse_mutant_rejected",
+      "display_name": "alpha^-1 mutant (transposed digits) correctly rejected",
+      "file": "PhysProof/Validation/MutationTest.lean",
+      "pass": false,
+      "axioms_required": []
+    },
+    {
+      "name": "moreva_2014_external_visibility",
+      "display_name": "Moreva 2014 Page-Wootters external-observer visibility",
+      "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "moreva_2014_internal_stationarity_fidelity",
+      "display_name": "Moreva 2014 Page-Wootters internal-observer stationarity fidelity",
+      "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "page_wootters_qm_ceiling",
+      "display_name": "Page-Wootters QM theoretical visibility ceiling = 1",
+      "file": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "z_boson_mass",
+      "display_name": "Z boson mass (PDG 2024)",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+        "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+        "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.ElitzurTheoremHolds.placeholder",
+        "PhysProof.E\u2088",
+        "PhysProof.FmsMechanismHolds.placeholder",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.Spin10",
+        "PhysProof.Spin10.instCompactSimpleLieGroup",
+        "PhysProof.Spin10.instGroup",
+        "PhysProof.Spin10.instTopologicalSpace",
+        "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.baez_huerta_commutative_axiom",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.inclPS_Spin10",
+        "PhysProof.inclSU5_Spin10",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+      ]
+    },
+    {
+      "name": "z_boson_width",
+      "display_name": "Z boson total width (PDG 2024)",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+        "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+        "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.ElitzurTheoremHolds.placeholder",
+        "PhysProof.E\u2088",
+        "PhysProof.FmsMechanismHolds.placeholder",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.Spin10",
+        "PhysProof.Spin10.instCompactSimpleLieGroup",
+        "PhysProof.Spin10.instGroup",
+        "PhysProof.Spin10.instTopologicalSpace",
+        "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.baez_huerta_commutative_axiom",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.inclPS_Spin10",
+        "PhysProof.inclSU5_Spin10",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+      ]
+    },
+    {
+      "name": "tau_lepton_mass",
+      "display_name": "Tau lepton mass (PDG 2024)",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+        "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+        "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.ElitzurTheoremHolds.placeholder",
+        "PhysProof.E\u2088",
+        "PhysProof.FmsMechanismHolds.placeholder",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.Spin10",
+        "PhysProof.Spin10.instCompactSimpleLieGroup",
+        "PhysProof.Spin10.instGroup",
+        "PhysProof.Spin10.instTopologicalSpace",
+        "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.baez_huerta_commutative_axiom",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.inclPS_Spin10",
+        "PhysProof.inclSU5_Spin10",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+      ]
+    },
+    {
+      "name": "electron_mass",
+      "display_name": "Electron mass (CODATA 2022)",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+        "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+        "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.ElitzurTheoremHolds.placeholder",
+        "PhysProof.E\u2088",
+        "PhysProof.FmsMechanismHolds.placeholder",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.Spin10",
+        "PhysProof.Spin10.instCompactSimpleLieGroup",
+        "PhysProof.Spin10.instGroup",
+        "PhysProof.Spin10.instTopologicalSpace",
+        "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.baez_huerta_commutative_axiom",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.inclPS_Spin10",
+        "PhysProof.inclSU5_Spin10",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+      ]
+    },
+    {
+      "name": "muon_mass",
+      "display_name": "Muon mass (PDG 2024)",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+        "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+        "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.ElitzurTheoremHolds.placeholder",
+        "PhysProof.E\u2088",
+        "PhysProof.FmsMechanismHolds.placeholder",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.Spin10",
+        "PhysProof.Spin10.instCompactSimpleLieGroup",
+        "PhysProof.Spin10.instGroup",
+        "PhysProof.Spin10.instTopologicalSpace",
+        "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.baez_huerta_commutative_axiom",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.inclPS_Spin10",
+        "PhysProof.inclSU5_Spin10",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+      ]
+    },
+    {
+      "name": "proton_mass",
+      "display_name": "Proton mass (CODATA 2022)",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+        "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+        "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.ElitzurTheoremHolds.placeholder",
+        "PhysProof.E\u2088",
+        "PhysProof.FmsMechanismHolds.placeholder",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.Spin10",
+        "PhysProof.Spin10.instCompactSimpleLieGroup",
+        "PhysProof.Spin10.instGroup",
+        "PhysProof.Spin10.instTopologicalSpace",
+        "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.baez_huerta_commutative_axiom",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.inclPS_Spin10",
+        "PhysProof.inclSU5_Spin10",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+      ]
+    },
+    {
+      "name": "neutron_mass",
+      "display_name": "Neutron mass (CODATA 2022)",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+        "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+        "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.ElitzurTheoremHolds.placeholder",
+        "PhysProof.E\u2088",
+        "PhysProof.FmsMechanismHolds.placeholder",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.Spin10",
+        "PhysProof.Spin10.instCompactSimpleLieGroup",
+        "PhysProof.Spin10.instGroup",
+        "PhysProof.Spin10.instTopologicalSpace",
+        "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.baez_huerta_commutative_axiom",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.inclPS_Spin10",
+        "PhysProof.inclSU5_Spin10",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+      ]
+    },
+    {
+      "name": "pion_charged_mass",
+      "display_name": "Charged pion mass (PDG 2024)",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+        "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+        "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.ElitzurTheoremHolds.placeholder",
+        "PhysProof.E\u2088",
+        "PhysProof.FmsMechanismHolds.placeholder",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.Spin10",
+        "PhysProof.Spin10.instCompactSimpleLieGroup",
+        "PhysProof.Spin10.instGroup",
+        "PhysProof.Spin10.instTopologicalSpace",
+        "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.baez_huerta_commutative_axiom",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.inclPS_Spin10",
+        "PhysProof.inclSU5_Spin10",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+      ]
+    },
+    {
+      "name": "pion_neutral_mass",
+      "display_name": "Neutral pion mass (PDG 2024)",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+        "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+        "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.ElitzurTheoremHolds.placeholder",
+        "PhysProof.E\u2088",
+        "PhysProof.FmsMechanismHolds.placeholder",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.Spin10",
+        "PhysProof.Spin10.instCompactSimpleLieGroup",
+        "PhysProof.Spin10.instGroup",
+        "PhysProof.Spin10.instTopologicalSpace",
+        "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.baez_huerta_commutative_axiom",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.inclPS_Spin10",
+        "PhysProof.inclSU5_Spin10",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+      ]
+    },
+    {
+      "name": "kaon_charged_mass",
+      "display_name": "Charged kaon mass (PDG 2024)",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+        "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+        "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.ElitzurTheoremHolds.placeholder",
+        "PhysProof.E\u2088",
+        "PhysProof.FmsMechanismHolds.placeholder",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.Spin10",
+        "PhysProof.Spin10.instCompactSimpleLieGroup",
+        "PhysProof.Spin10.instGroup",
+        "PhysProof.Spin10.instTopologicalSpace",
+        "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.baez_huerta_commutative_axiom",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.inclPS_Spin10",
+        "PhysProof.inclSU5_Spin10",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+      ]
+    },
+    {
+      "name": "jpsi_mass",
+      "display_name": "J/psi(1S) mass (PDG 2024)",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+        "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+        "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.ElitzurTheoremHolds.placeholder",
+        "PhysProof.E\u2088",
+        "PhysProof.FmsMechanismHolds.placeholder",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.Spin10",
+        "PhysProof.Spin10.instCompactSimpleLieGroup",
+        "PhysProof.Spin10.instGroup",
+        "PhysProof.Spin10.instTopologicalSpace",
+        "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.baez_huerta_commutative_axiom",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.inclPS_Spin10",
+        "PhysProof.inclSU5_Spin10",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+      ]
+    },
+    {
+      "name": "upsilon_mass",
+      "display_name": "Upsilon(1S) mass (PDG 2024)",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+        "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+        "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.ElitzurTheoremHolds.placeholder",
+        "PhysProof.E\u2088",
+        "PhysProof.FmsMechanismHolds.placeholder",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.Spin10",
+        "PhysProof.Spin10.instCompactSimpleLieGroup",
+        "PhysProof.Spin10.instGroup",
+        "PhysProof.Spin10.instTopologicalSpace",
+        "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.baez_huerta_commutative_axiom",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.inclPS_Spin10",
+        "PhysProof.inclSU5_Spin10",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+      ]
+    },
+    {
+      "name": "neutron_lifetime",
+      "display_name": "Neutron mean lifetime (PDG 2024)",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+        "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+        "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.ElitzurTheoremHolds.placeholder",
+        "PhysProof.E\u2088",
+        "PhysProof.FmsMechanismHolds.placeholder",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.Spin10",
+        "PhysProof.Spin10.instCompactSimpleLieGroup",
+        "PhysProof.Spin10.instGroup",
+        "PhysProof.Spin10.instTopologicalSpace",
+        "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.baez_huerta_commutative_axiom",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.inclPS_Spin10",
+        "PhysProof.inclSU5_Spin10",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+      ]
+    },
+    {
+      "name": "muon_lifetime",
+      "display_name": "Muon mean lifetime (PDG 2024)",
+      "file": "PhysProof/Validation/ParticleZooTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+        "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+        "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+        "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+        "PhysProof.ElitzurTheoremHolds.placeholder",
+        "PhysProof.E\u2088",
+        "PhysProof.FmsMechanismHolds.placeholder",
+        "PhysProof.G\u2082",
+        "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+        "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+        "PhysProof.LieGroupRepIsSmooth.placeholder",
+        "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+        "PhysProof.ReflPos.OSHamiltonian_axiom",
+        "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
+        "PhysProof.Spin10",
+        "PhysProof.Spin10.instCompactSimpleLieGroup",
+        "PhysProof.Spin10.instGroup",
+        "PhysProof.Spin10.instTopologicalSpace",
+        "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
+        "PhysProof.baez_huerta_commutative_axiom",
+        "PhysProof.cameron_martin_withDensity_axiom",
+        "PhysProof.compact_simple_classification",
+        "PhysProof.constructive_yang_mills_existence_axiom",
+        "PhysProof.inclPS_Spin10",
+        "PhysProof.inclSU5_Spin10",
+        "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+      ]
+    },
+    {
+      "name": "firstProof_passing_problems",
+      "display_name": "First Proof second batch: problems with at least one passing grade (of 10)",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "firstProof_min_cost_usd",
+      "display_name": "First Proof second batch: minimum per-submission compute cost (USD)",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "firstProof_max_cost_usd",
+      "display_name": "First Proof second batch: maximum per-submission compute cost (USD)",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_verified_declarations",
+      "display_name": "PhysProof provenance-verified proofs (.sorry-db stats.done, 2026-07-26)",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_published_papers",
+      "display_name": "PhysProof published papers (dashboard routes, 2026-07-26)",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_external_referee_reports",
+      "display_name": "PhysProof external referee reports (2026-07-26)",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_canonicalized_results",
+      "display_name": "PhysProof results incorporated into another library (2026-07-26)",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "buzek_hillery_universal_1to2_ceiling",
+      "display_name": "Bu\u017eek-Hillery 1->2 universal cloning ceiling F = 5/6 \u2248 0.8333",
+      "file": "PhysProof/Validation/QuantumCloningTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "lamas_linares_photon_cloning_fidelity",
+      "display_name": "Lamas-Linares 2002 single-photon parametric cloning (F)",
+      "file": "PhysProof/Validation/QuantumCloningTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "cummins_nmr_cloning_fidelity",
+      "display_name": "Cummins 2002 three-qubit NMR cloning (F at Bu\u017eek-Hillery bound)",
+      "file": "PhysProof/Validation/QuantumCloningTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "sciarrino_1to3_phase_covariant_cloning",
+      "display_name": "Sciarrino 2005 1->3 phase-covariant cloner (F_cov \u2248 5/6)",
+      "file": "PhysProof/Validation/QuantumCloningTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mandelstam_tamm_saturation_coefficient",
+      "display_name": "Mandelstam-Tamm speed-limit coefficient (\u03c4\u00b7\u0394E / \u210f min = \u03c0/2)",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "margolus_levitin_saturation_coefficient",
+      "display_name": "Margolus-Levitin speed-limit coefficient (\u03c4\u00b7<E> / \u210f min = \u03c0/2)",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "lloyd_computation_ceiling_coefficient",
+      "display_name": "Lloyd ultimate-laptop ops/(E\u00b7\u03c4) coefficient (2/\u03c0)",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "sat3_sat_fraction_n60_a55",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 5.5 \u2014 satisfiable fraction",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_sat_count_n60_a55",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 5.5 \u2014 satisfiable instances of 200",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_sat_count_n60_a70",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 7 \u2014 satisfiable instances of 200 (the Popper cell)",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_median_decisions_n60_a30",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 3.0 \u2014 median DPLL decisions",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_median_decisions_n60_a426",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 4.26 \u2014 median DPLL decisions (the hard band)",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_median_decisions_n60_a60",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 6.0 \u2014 median DPLL decisions",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_median_visits_n60_a426",
+      "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 4.26 \u2014 median literal evaluations during search",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sat3_scaling_slope_w",
+      "display_name": "Random 3-SAT (model W), \u03b1 = 4.26, n = 20\u2026100 \u2014 slope of log\u2082(median decisions) per variable",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "pass": true,
+      "axioms_required": [
+        "was"
+      ]
+    },
+    {
+      "name": "sun_landauer_rate_ops_per_second",
+      "display_name": "Sun Landauer compute ceiling (photospheric sink)",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "sun_bekenstein_capacity_bits",
+      "display_name": "Sun Bekenstein information capacity",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "biosphere_neuronal_rate_ops_per_second",
+      "display_name": "Terrestrial biosphere neuronal capacity (upper bracket)",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "biosphere_information_bits",
+      "display_name": "Terrestrial biosphere information content (upper bracket)",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "commodity_laptop_2003_ops_per_second",
+      "display_name": "2003 commodity laptop ops/sec (Moore's law anchor low)",
+      "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "apple_m4_max_2025_ops_per_second",
+      "display_name": "Apple M4 Max 2025 effective ops/sec (Moore's law anchor high)",
+      "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "lloyd_2000_ultimate_ceiling_ops_per_second",
+      "display_name": "Lloyd 2000 ultimate-laptop theoretical ceiling (1 kg / 1 L)",
+      "file": "PhysProof/Validation/UltimateLaptopTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "dafnybench_program_count",
+      "display_name": "DafnyBench \u2014 programs in the benchmark",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "vericoding_spec_count_total",
+      "display_name": "Vericoding benchmark \u2014 specifications, all three languages",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "vericoding_spec_count_dafny",
+      "display_name": "Vericoding benchmark \u2014 Dafny specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "vericoding_spec_count_verus",
+      "display_name": "Vericoding benchmark \u2014 Verus specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "vericoding_spec_count_lean",
+      "display_name": "Vericoding benchmark \u2014 Lean specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "yao_lean_subset_count",
+      "display_name": "Yao 2026 \u2014 Lean specifications in the evaluated subset",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "yao_subset_bignum",
+      "display_name": "Yao 2026 subset \u2014 bignum specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "yao_subset_verified_cogen",
+      "display_name": "Yao 2026 subset \u2014 verified_cogen specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "yao_subset_verina",
+      "display_name": "Yao 2026 subset \u2014 verina specifications",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mips_task_count",
+      "display_name": "MIPS \u2014 algorithmic tasks in the benchmark",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mips_tasks_solved",
+      "display_name": "MIPS \u2014 tasks solved",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "gpt4_tasks_solved",
+      "display_name": "MIPS benchmark \u2014 tasks solved by GPT-4",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mips_only_tasks",
+      "display_name": "MIPS benchmark \u2014 tasks solved by MIPS but not by GPT-4",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "feynman_equation_count",
+      "display_name": "Feynman Symbolic Regression Database \u2014 equations in the main set",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "aifeynman_solved",
+      "display_name": "AI Feynman \u2014 main-set equations recovered",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "eureqa_solved",
+      "display_name": "Eureqa \u2014 main-set equations recovered",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "bonus_count",
+      "display_name": "Feynman Symbolic Regression Database \u2014 equations in the bonus set",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "aifeynman_bonus_solved",
+      "display_name": "AI Feynman \u2014 bonus-set equations recovered",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "eureqa_bonus_solved",
+      "display_name": "Eureqa \u2014 bonus-set equations recovered",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "engels_month_tasks",
+      "display_name": "Engels et al. \u2014 months-of-the-year problems",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "engels_weekday_tasks",
+      "display_name": "Engels et al. \u2014 days-of-the-week problems",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "llama3_month_correct",
+      "display_name": "Engels et al. \u2014 month problems correct, Llama 3",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "llama3_weekday_correct",
+      "display_name": "Engels et al. \u2014 weekday problems correct, Llama 3",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mistral_month_correct",
+      "display_name": "Engels et al. \u2014 month problems correct, Mistral",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "mistral_weekday_correct",
+      "display_name": "Engels et al. \u2014 weekday problems correct, Mistral",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "gpt2_month_correct",
+      "display_name": "Engels et al. \u2014 month problems correct, GPT-2",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "gpt2_weekday_correct",
+      "display_name": "Engels et al. \u2014 weekday problems correct, GPT-2",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "faults_findings_total",
+      "display_name": "Faults in Our Formal Benchmarking \u2014 defect findings raised",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "faults_findings_certified",
+      "display_name": "Faults in Our Formal Benchmarking \u2014 findings certified",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_done_headline",
+      "display_name": "PhysProof headline done count (genuine + specified + axiom-discharged), commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_genuine",
+      "display_name": "PhysProof genuine proofs, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_specified",
+      "display_name": "PhysProof specified (conditional-form) closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_axiom_discharged",
+      "display_name": "PhysProof axiom-discharged closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_vacuous",
+      "display_name": "PhysProof vacuous closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_warrant_empty",
+      "display_name": "PhysProof warrant-empty closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_inhabitation_only",
+      "display_name": "PhysProof inhabitation-only closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_permanent_sorrys",
+      "display_name": "PhysProof permanent-by-design sorrys, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_open_sorrys",
+      "display_name": "PhysProof open sorrys, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    },
+    {
+      "name": "physproof_spec_failures_count",
+      "display_name": "PhysProof spec-level failures among kernel-accepted closures, commit 2a36cb2d5",
+      "file": "PhysProof/Validation/VericodingTest.lean",
+      "pass": true,
+      "axioms_required": []
+    }
+  ],
+  "matrix": {
+    "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder": [],
+    "PhysProof.compact_simple_classification": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.LieGroupRepIsSmooth.placeholder": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.psu_simple_axiom": [],
+    "PhysProof.son_simple_axiom": [],
+    "PhysProof.G\u2082": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.instTopologicalSpaceG\u2082": [],
+    "PhysProof.instGroupG\u2082": [],
+    "PhysProof.instT2SpaceG\u2082": [],
+    "PhysProof.instCompactSimpleLieGroupG\u2082": [],
+    "PhysProof.E\u2088": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.instTopologicalSpaceE\u2088": [],
+    "PhysProof.instGroupE\u2088": [],
+    "PhysProof.instT2SpaceE\u2088": [],
+    "PhysProof.instCompactSimpleLieGroupE\u2088": [],
+    "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "planck_length_codata"
+    ],
+    "PhysProof.cameron_martin_withDensity_axiom": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.ReflPos.OSHamiltonian_axiom": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.minlos_extension_axiom": [],
+    "PhysProof.spectralPVM_exists_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom": [],
+    "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution": [],
+    "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom": [],
+    "PhysProof.CybenkoLemma1.relu_discriminatory_axiom": [],
+    "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom": [],
+    "PhysProof.hermitian_eigenvalues\u2080_continuous": [],
+    "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": [],
+    "PhysProof.Metatheory.Lean4LeanAdapter.uniq_through_adapter": [],
+    "PhysProof.Metatheory.Lean4LeanAdapter.closedN'_through_adapter": [],
+    "PhysProof.Metatheory.Lean4LeanAdapter.weakN_through_adapter": [],
+    "PhysProof.Metatheory.Lean4LeanAdapter.isType_through_adapter": [],
+    "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1": [],
+    "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2": [],
+    "PhysProof.Metatheory.IsDefEq": [],
+    "PhysProof.Metatheory.IsDefEq.closedN'": [],
+    "PhysProof.Metatheory.IsDefEq.weakN": [],
+    "PhysProof.Metatheory.IsDefEq.isType": [],
+    "PhysProof.Metatheory.IsDefEq.uniq": [],
+    "PhysProof.Metatheory.typeCheck_sound": [],
+    "PhysProof.Pregeometry.BDActionContinuumLimitHolds.placeholder": [],
+    "PhysProof.Pregeometry.CdtPhaseStructureHolds.placeholder": [],
+    "PhysProof.Pregeometry.CdtSpectralDimensionReductionHolds.placeholder": [],
+    "PhysProof.Pregeometry.order_plus_number_eq_geometry": [],
+    "PhysProof.Pregeometry.bekenstein_constrains_causet_size": [],
+    "PhysProof.Pregeometry.RideoutSorkinClassificationHolds.placeholder": [],
+    "PhysProof.Pregeometry.SpontaneousDimensionalReductionHolds.placeholder": [],
+    "PhysProof.Pregeometry.LawWithoutLawHolds.placeholder": [],
+    "PhysProof.Pregeometry.BitCountDeterminesDimensionHolds.placeholder": [],
+    "PhysProof.Pregeometry.HauptvermutungHolds.placeholder": [],
+    "PhysProof.Pregeometry.MalamentTheoremHolds.placeholder": [],
+    "PhysProof.Pregeometry.KleitmanRothschildHolds.placeholder": [],
+    "PhysProof.Pregeometry.CheegerMullerSchraderHolds.placeholder": [],
+    "PhysProof.Pregeometry.ReggeParallelsWilsonHolds.placeholder": [],
+    "PhysProof.Pregeometry.VolumeOperatorSelfAdjointHolds.placeholder": [],
+    "PhysProof.Pregeometry.SpinNetworkFromTriangulationHolds.placeholder": [],
+    "PhysProof.Pregeometry.SpinNetworkHolonomyHolds.placeholder": [],
+    "PhysProof.Pregeometry.SpinfoamBoundaryHolds.placeholder": [],
+    "PhysProof.Pregeometry.BarrettCraneAmplitudeHolds.placeholder": [],
+    "PhysProof.Pregeometry.EPRLAmplitudeHolds.placeholder": [],
+    "PhysProof.Pregeometry.SpinfoamReggeLimitHolds.placeholder": [],
+    "PhysProof.Pregeometry.SpinfoamPartitionFunctionHolds.placeholder": [],
+    "PhysProof.Pregeometry.SpinfoamCosmologicalConstantHolds.placeholder": [],
+    "PhysProof.Pregeometry.SpinfoamCompositionHolds.placeholder": [],
+    "PhysProof.Pregeometry.SprinklingExpectedCountHolds.placeholder": [],
+    "PhysProof.Pregeometry.MyrheimMeyerDimensionHolds.placeholder": [],
+    "PhysProof.Pregeometry.MyrheimMeyer2dHolds.placeholder": [],
+    "PhysProof.Pregeometry.IsPerfectHaPPY.placeholder": [],
+    "PhysProof.Pregeometry.MeraEntanglementAreaLawHolds.placeholder": [],
+    "PhysProof.Pregeometry.BondIsBekenstein.placeholder": [],
+    "PhysProof.QuantumDarwinism.strongSubadditivity_axiom": [
+      "dkf_dense_null_accuracy",
+      "dkf_sparse_code_accuracy",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "planck_length_codata"
+    ],
+    "PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs": [],
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.LieAlgValued2FormIsSmooth.placeholder": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.gaugeElement_inv_continuous_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.gribov_no_global_gauge_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.Linter.contagion.": [],
+    "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder": [
+      "electron_mass",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder": [
+      "electron_mass",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.Spin10": [
+      "electron_mass",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.Spin10.instGroup": [
+      "electron_mass",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.Spin10.instTopologicalSpace": [
+      "electron_mass",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.Spin10.instCompactSimpleLieGroup": [
+      "electron_mass",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.inclSU5_Spin10": [
+      "electron_mass",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.inclPS_Spin10": [
+      "electron_mass",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.baez_huerta_commutative_axiom": [
+      "electron_mass",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.ElitzurTheoremHolds.placeholder": [
+      "electron_mass",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.FmsMechanismHolds.placeholder": [
+      "electron_mass",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.wightman_forward_tube_analyticity_axiom": [],
+    "PhysProof.wightman_reconstruction_antiunitary_axiom": [],
+    "PhysProof.borchers_wightman_hk_net": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.borchers_wightman_hk_gap_transfer": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder": [],
+    "PhysProof.LCQFT.HasCauchySurfaceP.placeholder": [],
+    "PhysProof.LCQFT.CausallyConvexM.placeholder": [],
+    "PhysProof.LCQFT.PreservesOrientationM.placeholder": [],
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.Constructive.WilsonActionClassicalLimitHolds.placeholder": [],
+    "PhysProof.Constructive.ContinuumLimitImpliesPoincareHolds.placeholder": [],
+    "PhysProof.Constructive.ItFromBitHandlesContinuousSymmetriesHolds.placeholder": [],
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition": [
+      "electron_mass",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness": [
+      "electron_mass",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.WickTwoPointCompatible.placeholder": [],
+    "PhysProof.bosonGramPerm_cons_laplace": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.fermionDualMapExt": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.fermionDualMapExt_\u03b9Multi": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.fermionDualMapExt_add": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.fermionDualMapExt_smul": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_separable_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_poincareRep_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_poincareRep_mul_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_poincareRep_one_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_poincareRep_unitary_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_vacuum_invariant_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_vacuum_unique_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_energyMomentumOp_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_momentum_selfAdjoint_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_jointSpectralMeasure_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_spectralCondition_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_poincareRep_domain_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_covariance_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_translations_generated_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.freeScalarField_locality_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.Jacobson.VerlindeEntropicGravityHolds.placeholder": [],
+    "PhysProof.WheelerDeWitt.WdwVsStoneHolds.placeholder": [],
+    "PhysProof.WheelerDeWitt.PageWoottersMechanismHolds.placeholder": [],
+    "PhysProof.WheelerDeWitt.HartleHawkingNoBoundaryHolds.placeholder": [],
+    "PhysProof.BekensteinVerificationBoundHolds.placeholder": [
+      "electron_mass",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "PhysProof.HolographicEntropy.BoussoBoundHolds.placeholder": [],
+    "PhysProof.HolographicEntropy.CasiniBoundHolds.placeholder": [],
+    "PhysProof.HolographicEntropy.HolographicPrincipleHolds.placeholder": [],
+    "PhysProof.HolographicEntropy.EntanglementIsGeometryHolds.placeholder": [],
+    "PhysProof.transferMatrix_contraction_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.PregeometryTarget.PregeometryThesisHolds.placeholder": [],
+    "PhysProof.PregeometryTarget.BitsToGeometryHolds.placeholder": [],
+    "PhysProof.PregeometryTarget.GeometryToGravityHolds.placeholder": [],
+    "PhysProof.PregeometryTarget.GravityToMatterHolds.placeholder": [],
+    "PhysProof.PregeometryTarget.BootstrapHolds.placeholder": [],
+    "PhysProof.PregeometryTarget.UniverseBitCountBoundHolds.placeholder": [],
+    "PhysProof.RiemannHypothesis.berry_keating_operator_existence_axiom": [],
+    "PhysProof.RiemannHypothesis.MontgomeryPairCorrelationHolds.placeholder": [],
+    "PhysProof.RiemannHypothesis.ConnesTraceFormulaHolds.placeholder": [],
+    "PhysProof.cubitt_perez_wolf_encoding": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.cubitt_perez_wolf_encoding_computable": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.cubitt_perez_wolf_encoding_halting": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.finite_lattice_gap_decidable_axiom": [
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "planck_length_codata"
+    ],
+    "PhysProof.constructive_yang_mills_existence_axiom": [
+      "electron_mass",
+      "hogan_holographic_noise_prediction",
+      "holometer_null_result",
+      "jpsi_mass",
+      "kaon_charged_mass",
+      "landauer_erasure_berut",
+      "landauer_erasure_jun",
+      "muon_lifetime",
+      "muon_mass",
+      "neutron_lifetime",
+      "neutron_mass",
+      "pion_charged_mass",
+      "pion_neutral_mass",
+      "planck_length_codata",
+      "proton_mass",
+      "tau_lepton_mass",
+      "upsilon_mass",
+      "z_boson_mass",
+      "z_boson_width"
+    ],
+    "was": [
+      "sat3_median_decisions_n60_a30",
+      "sat3_median_decisions_n60_a426",
+      "sat3_median_decisions_n60_a60",
+      "sat3_median_visits_n60_a426",
+      "sat3_sat_count_n60_a55",
+      "sat3_sat_count_n60_a70",
+      "sat3_sat_fraction_n60_a55",
+      "sat3_scaling_slope_w"
+    ]
+  },
+  "stats": {
+    "total_axioms": 150,
+    "total_experiments": 139,
+    "axioms_with_experiment_coverage": 60,
+    "coverage_pct": 40.0,
+    "axioms_with_any_usage": 88,
+    "reachable_coverage_pct": 58.7,
+    "dead_axioms": 62,
+    "reserved_axioms": 28,
+    "by_level": {
+      "kernel": {
+        "count": 0,
+        "covered": 0
+      },
+      "mathlib-debt": {
+        "count": 2,
+        "covered": 0
+      },
+      "physics": {
+        "count": 147,
+        "covered": 60
+      },
+      "placeholder": {
+        "count": 1,
+        "covered": 0
+      }
+    }
+  }
+}

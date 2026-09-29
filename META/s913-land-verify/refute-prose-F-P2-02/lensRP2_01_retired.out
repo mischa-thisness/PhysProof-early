@@ -1,0 +1,19 @@
+theorem PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum.{u_2} : ∀ {H : Type u_2}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : UnboundedOperator H)
+  (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (a b : ℝ),
+  a < b → (∀ r ∈ Set.Ioo a b, ↑r ∉ T.spectrum) → ∀ S ⊆ Set.Ioo a b, E.pvm.proj S = OrthogonalProjection.zero :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T hsa E a b _hab _hspec_empty =>
+  have hT := eq_unbOperatorB_of_spectralMeasure T hsa E;
+  have hres := fun r hr =>
+    have hnot := _hspec_empty r hr;
+    Eq.mp
+      (Eq.trans
+        (congrArg Not (Set.mem_compl_iff._simp_1 (E.pvm.toBorelPVM.unbOperatorB idℂ idℂ_measurable).resolventSet ↑r))
+        Classical.not_not._simp_1)
+      (Eq.mp (congrArg (fun _a => ↑r ∉ _a.spectrum) hT) hnot);
+  have hIoo := BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet E.pvm.toBorelPVM a b hres;
+  fun S hS => ProjectionValuedMeasure.proj_eq_zero_of_subset_of_toBorelPVM E.pvm a b hIoo S hS
+'PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.bit_implies_it_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]

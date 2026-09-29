@@ -1,0 +1,25 @@
+======================================================================
+TRUST-WEIGHTED 'DONE' AGGREGATE
+======================================================================
+
+  Raw headline done:   649
+  Trust-weighted:      590.3
+  Trust ratio:         0.910
+
+──────────────────────────────────────────────────────────────────────
+PER-BUCKET CONTRIBUTION
+──────────────────────────────────────────────────────────────────────
+  Genuine              count=554   weight=1.00   contribution=554.0
+  Specified            count=21    weight=0.30   contribution=6.3
+  Vacuous              count=3     weight=0.00   contribution=0.0
+  Axiom-discharged     count=74    contribution=30.0
+      L-1 Unknown (defaulted to L4) count=4   weight=0.40   contribution=1.6
+      L2 Mathlib Debt           count=1   weight=0.85   contribution=0.85
+      L3 Physics Standard       count=1   weight=0.60   contribution=0.6
+      L4 Physics Extended       count=67  weight=0.40   contribution=26.8
+      L5 Placeholder            count=1   weight=0.15   contribution=0.15
+
+  Unknown axioms (defaulted to L4 weight): 4
+
+======================================================================
+Report: .trust-weighted.json

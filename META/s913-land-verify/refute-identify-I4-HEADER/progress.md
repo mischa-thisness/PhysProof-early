@@ -1,0 +1,11 @@
+# progress (refute-identify-I4-HEADER)
+- DONE: checkpoint init (no prior work); read BGU header :1-175; read identify findings.md/progress.md
+- NEXT: read table.md, lensX_03/04/05 sources+outputs, import_walk.py, lensI_03_imports; count decls/pins; git state
+- DONE: R1 (probe 05 re-run green; 72+40=112 arithmetic fix)
+- NEXT: env-scan probe for 5 modules + tree absence of B19/B20; family grep; re-run 03/04; :8 composition probe
+- DONE: R2 (env scan green; walk path defect noted)
+- NEXT: re-run 03, 04; :8 composition probe; family intra-tree theorems; final verdict
+- DONE: R3 (03/04 re-run green)
+- NEXT: family intra-tree statements; untracked check; :8 composition probe; verdict R4/R5
+- DONE: R4 (:8 composition one-liner green), R5 verdict written
+- DONE: all steps; writing .done

@@ -1,0 +1,79 @@
+META/s913-land-verify/retire/retire_04b_support_mutant.lean:59:35: error: linarith failed to find a contradiction
+case left.h
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+r δ : ℝ
+hδ : 0 < δ
+w : H
+B : Set ℝ := Set.Ioo (r - δ) (r + δ)
+hBdef : B = Set.Ioo (r - δ) (r + δ)
+n : ℕ := ⌈|r| + δ⌉₊
+hndef : n = ⌈|r| + δ⌉₊
+hBn : B ⊆ symBddSet idℂ n
+x : H := (E.proj B ⋯).toClm w
+hxdef : x = (E.proj B ⋯).toClm w
+hAx : (E.proj (symBddSet idℂ n) ⋯).toClm x = x
+hTx : E.unbOpB idℂ idℂ_measurable x = (E.offDiagOpB (symTrunc idℂ n) ⋯ ⋯) x
+g : ℝ → ℂ := fun t => symTrunc idℂ n t - ↑r
+hgdef : g = fun t => symTrunc idℂ n t - ↑r
+hgm : Measurable g
+hgb : ∀ (t : ℝ), ‖g t‖ ≤ ↑n + ‖↑r‖
+hrc : ∀ (_t : ℝ), ‖↑r‖ ≤ ‖↑r‖
+hval : E.unbOpB idℂ idℂ_measurable x - ↑r • x = (E.offDiagOpB g hgm hgb) x
+hsq : ‖(E.offDiagOpB g hgm hgb) x‖ ^ 2 = ∫ (t : ℝ) in B, ‖g t‖ ^ 2 ∂E.scalarPVMMeasureB w
+t : ℝ
+ht : t ∈ B
+htn : ‖idℂ t‖ ≤ ↑n
+hg : g t = ↑(t - r)
+a✝ : t - r < -(δ / 2)
+⊢ False
+failed
+META/s913-land-verify/retire/retire_04b_support_mutant.lean:59:35: error: linarith failed to find a contradiction
+case right.h
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+r δ : ℝ
+hδ : 0 < δ
+w : H
+B : Set ℝ := Set.Ioo (r - δ) (r + δ)
+hBdef : B = Set.Ioo (r - δ) (r + δ)
+n : ℕ := ⌈|r| + δ⌉₊
+hndef : n = ⌈|r| + δ⌉₊
+hBn : B ⊆ symBddSet idℂ n
+x : H := (E.proj B ⋯).toClm w
+hxdef : x = (E.proj B ⋯).toClm w
+hAx : (E.proj (symBddSet idℂ n) ⋯).toClm x = x
+hTx : E.unbOpB idℂ idℂ_measurable x = (E.offDiagOpB (symTrunc idℂ n) ⋯ ⋯) x
+g : ℝ → ℂ := fun t => symTrunc idℂ n t - ↑r
+hgdef : g = fun t => symTrunc idℂ n t - ↑r
+hgm : Measurable g
+hgb : ∀ (t : ℝ), ‖g t‖ ≤ ↑n + ‖↑r‖
+hrc : ∀ (_t : ℝ), ‖↑r‖ ≤ ‖↑r‖
+hval : E.unbOpB idℂ idℂ_measurable x - ↑r • x = (E.offDiagOpB g hgm hgb) x
+hsq : ‖(E.offDiagOpB g hgm hgb) x‖ ^ 2 = ∫ (t : ℝ) in B, ‖g t‖ ^ 2 ∂E.scalarPVMMeasureB w
+t : ℝ
+ht : t ∈ B
+htn : ‖idℂ t‖ ≤ ↑n
+hg : g t = ↑(t - r)
+a✝ : δ / 2 < t - r
+⊢ False
+failed
+'PhysProof.BorelPVM.norm_unbOpB_idℂ_sub_smul_le_of_band_m' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.exists_band_proj_zero_of_mem_resolventSet_m' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.proj_Ioo_eq_zero_of_forall_band_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet_m' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

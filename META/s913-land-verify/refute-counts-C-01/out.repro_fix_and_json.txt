@@ -1,0 +1,28 @@
+== (A) fix-regex variants vs ground truth ==
+[HEAD] mathlibDebtItems       finding-as-written (\[\n ... ^\s*\]\s*$)                     parsed=None == truth(55): False
+[HEAD] mathlibDebtItems       corrected-A (drop the \n after \[)                           parsed=  55 == truth(55): True
+[HEAD] mathlibDebtItems       corrected-B (strip -- comments first, then original regex)   parsed=  55 == truth(55): True
+[HEAD] frontierResearchItems  finding-as-written (\[\n ... ^\s*\]\s*$)                     parsed=None == truth(58): False
+[HEAD] frontierResearchItems  corrected-A (drop the \n after \[)                           parsed=  58 == truth(58): True
+[HEAD] frontierResearchItems  corrected-B (strip -- comments first, then original regex)   parsed=  58 == truth(58): True
+[BASE] mathlibDebtItems       finding-as-written (\[\n ... ^\s*\]\s*$)                     parsed=None == truth(56): False
+[BASE] mathlibDebtItems       corrected-A (drop the \n after \[)                           parsed=  56 == truth(56): True
+[BASE] mathlibDebtItems       corrected-B (strip -- comments first, then original regex)   parsed=  56 == truth(56): True
+[BASE] frontierResearchItems  finding-as-written (\[\n ... ^\s*\]\s*$)                     parsed=None == truth(58): False
+[BASE] frontierResearchItems  corrected-A (drop the \n after \[)                           parsed=  58 == truth(58): True
+[BASE] frontierResearchItems  corrected-B (strip -- comments first, then original regex)   parsed=  58 == truth(58): True
+
+== (B) stratification JSON diff ==
+[baseline(45a20ce86)] generated=2026-09-26T01:21:51.093233+00:00 total=149 by_level={'2': 54, '3': 22, '4': 72, '5': 1} avg=3.13
+[worktree(now)] generated=2026-09-29T16:49:49.349427+00:00 total=148 by_level={'2': 11, '3': 22, '4': 111, '5': 4} avg=3.73
+gone=['mathlib_debt_spectralMeasure_vanishes_off_spectrum'] new=[]
+axioms whose (level, reason) changed: 43
+  transitions: Counter({(2, 4): 39, (2, 5): 3, (2, 2): 1})
+  old reasons: Counter({'Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)': 43})
+  new reasons: Counter({'Unclassified axiom (default level 4)': 39, 'Name contains placeholder/stub': 3, 'Axiom in MathLibDebt infrastructure': 1})
+  names that lost the mathlibDebtItems reason: 43
+  ...of which listed in HEAD ledger mathlibDebtItems: 43
+  HEAD ledger entries not present as live axioms: ['ExteriorPower_normedAddCommGroup_innerProductSpace', 'SymmetricPower_normedAddCommGroup_innerProductSpace', 'freeScalarField_spectralMeasureH_axiom', 'mathlib_debt_limit_kernel_weak_star', 'pathVelocity_const_coords', 'pathVelocity_coords']
+  worktree reasons containing 'mathlibDebtItems': 3
+  baseline reasons containing 'mathlibDebtItems': 47
+  worktree level-2 reasons: Counter({'Lean kernel metatheory (proved in Lean4Lean, axiomatized here)': 6, 'Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)': 3, 'Axiom in MathLibDebt infrastructure': 2})

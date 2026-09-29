@@ -1,0 +1,47 @@
+META/s913-support-converse/skeptic/probeD_builder_mutant_recompile.lean:388:40: error: Application type mismatch: The argument
+  h0
+has type
+  E.proj (Set.Ioo (l + ε) (l + 3 * ε)) ⋯ = OrthogonalProjection.zero
+but is expected to have type
+  E.proj (Set.Ioo (l - ε) (l + ε)) ⋯ = OrthogonalProjection.zero
+in the application
+  @bandInv_left_inverse H inst✝² inst✝¹ inst✝ E l ε hε h0
+META/s913-support-converse/skeptic/probeD_builder_mutant_recompile.lean:393:41: error: Application type mismatch: The argument
+  h0
+has type
+  E.proj (Set.Ioo (l + ε) (l + 3 * ε)) ⋯ = OrthogonalProjection.zero
+but is expected to have type
+  E.proj (Set.Ioo (l - ε) (l + ε)) ⋯ = OrthogonalProjection.zero
+in the application
+  bandInv_right_inverse E l ε hε h0
+META/s913-support-converse/skeptic/probeD_builder_mutant_recompile.lean:417:74: error: Application type mismatch: The argument
+  h0
+has type
+  E.pvm.proj (Set.Ioo (l - ε) (l + ε)) ⋯ = OrthogonalProjection.zero
+but is expected to have type
+  E.pvm.proj (Set.Ioo (l + ε) (l + 3 * ε)) ⋯ = OrthogonalProjection.zero
+in the application
+  BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero E.pvm l ε hε h0
+META/s913-support-converse/skeptic/probeD_builder_mutant_recompile.lean:432:85: error: Application type mismatch: The argument
+  h0'
+has type
+  E.pvm.toBorelPVM.proj (Set.Ioo (l - ε) (l + ε)) ⋯ = OrthogonalProjection.zero
+but is expected to have type
+  E.pvm.toBorelPVM.proj (Set.Ioo (l + ε) (l + 3 * ε)) ⋯ = OrthogonalProjection.zero
+in the application
+  BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero E.pvm.toBorelPVM l ε hε h0'
+META/s913-support-converse/skeptic/probeD_builder_mutant_recompile.lean:447:69: error: Application type mismatch: The argument
+  h0
+has type
+  E.proj (Set.Ioo (l - ε) (l + ε)) ⋯ = OrthogonalProjection.zero
+but is expected to have type
+  E.proj (Set.Ioo (l + ε) (l + 3 * ε)) ⋯ = OrthogonalProjection.zero
+in the application
+  BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero E l ε hε h0
+'PhysProof.BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.mutant_band_moved_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.mutant_drop_h0_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1

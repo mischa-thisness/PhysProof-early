@@ -1,0 +1,12 @@
+META/s913-stone-port/group/mutant_a.lean:64:4: error: Type mismatch
+  Tendsto.pow (Tendsto.norm (Tendsto.sub tendsto_const_nhds (symTrunc_tendsto f t))) 2
+has type
+  Tendsto (fun x => ‖?m.759 - symTrunc f x t‖ ^ 2) atTop (nhds (‖?m.759 - f t‖ ^ 2))
+but is expected to have type
+  Tendsto (fun n => ‖g t - symTrunc f n t‖ ^ 2) atTop (nhds (‖g t + f t‖ ^ 2))
+'PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq_MUTANT' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.mutant_a_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1

@@ -1,0 +1,5 @@
+'PhysProof.lensX_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.lensX_boundedTransformClm_eq_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.lensX_boundedTransform_toClm_eq_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 300 lake env lean -DmaxHeartbeats=500000   1.17s user 0.53s system 109% cpu 1.556 total
+rc=0

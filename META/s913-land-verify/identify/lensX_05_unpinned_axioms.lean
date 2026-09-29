@@ -1,0 +1,43 @@
+/- lensX_05_unpinned_axioms.lean — identify lens I4: header line 165 claims "every declaration's closure is propext, Classical.choice, Quot.sound (pinned below and again in PhysProof.lean)". The pins cover 73 of 112 declarations; this probe prints the axioms of the 40 UNPINNED ones. -/
+import PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
+
+#print axioms PhysProof.BorelPVM.scalarPVMMeasureB_add_le
+#print axioms PhysProof.BorelPVM.scalarPVMMeasureB_zero_state
+#print axioms PhysProof.BorelPVM.mem_unbDomainB
+#print axioms PhysProof.BorelPVM.unbOpB_add
+#print axioms PhysProof.BorelPVM.unbOpB_smul
+#print axioms PhysProof.BorelPVM.mem_unbDomainB_of_bounded
+#print axioms PhysProof.BorelPVM.integrable_of_mem_unbDomainB
+#print axioms PhysProof.BorelPVM.tendsto_integral_symTruncB
+#print axioms PhysProof.BorelPVM.proj_mem_unbDomainB
+#print axioms PhysProof.BorelPVM.norm_idℂ_sq
+#print axioms PhysProof.BorelPVM.idℂ_real
+#print axioms PhysProof.BorelPVM.iIdℂ
+#print axioms PhysProof.BorelPVM.iIdℂ_measurable
+#print axioms PhysProof.BorelPVM.mem_unbDomainB_dirac_iIdℂ
+#print axioms PhysProof.BorelPVM.inner_unbOpB_dirac_iIdℂ
+#print axioms PhysProof.ProjectionValuedMeasure.norm_clampIntegral_apply_sq
+#print axioms PhysProof.ProjectionValuedMeasure.norm_clampId_sub_symTrunc_le
+#print axioms PhysProof.SpectralMeasure.ofBorelCalculus_pvm
+#print axioms PhysProof.BothSlotsControl.lamC
+#print axioms PhysProof.BothSlotsControl.lamC_zero
+#print axioms PhysProof.BothSlotsControl.EC
+#print axioms PhysProof.BothSlotsControl.fsq
+#print axioms PhysProof.BothSlotsControl.fsq_measurable
+#print axioms PhysProof.BothSlotsControl.x0
+#print axioms PhysProof.BothSlotsControl.x0_apply_zero
+#print axioms PhysProof.BothSlotsControl.x0_apply_ne
+#print axioms PhysProof.BothSlotsControl.norm_x0
+#print axioms PhysProof.BothSlotsControl.y_memℓp
+#print axioms PhysProof.BothSlotsControl.yC
+#print axioms PhysProof.BothSlotsControl.yC_apply
+#print axioms PhysProof.BothSlotsControl.EC_proj_apply
+#print axioms PhysProof.BothSlotsControl.EC_proj_x0
+#print axioms PhysProof.BothSlotsControl.scalarPVMMeasureB_EC_x0
+#print axioms PhysProof.BothSlotsControl.x0_mem
+#print axioms PhysProof.BothSlotsControl.inner_yC_x0
+#print axioms PhysProof.BothSlotsControl.not_integrable_fsq
+#print axioms PhysProof.BothSlotsControl.yC_not_mem
+#print axioms PhysProof.BorelPVM.Ioo_subset_symBddSet_idℂ
+#print axioms PhysProof.BorelPVM.proj_symBddSet_proj_of_subset
+#print axioms PhysProof.BorelPVM.proj_mem_unbDomainB_of_subset

@@ -1,0 +1,2 @@
+DONE: R-01..R-09 — locations, git provenance, independent parse repro (HEAD 5/55 @279, baseline 53/56 @1111), fix-regex test (finding regex None; corrected-A/B exact), JSON per-level diff (54->11,72->111,1->4,3.13->3.73,149->148; 43 changed, 42 demoted), script-own-loader import (5, silent, JSON untouched), sibling parser push-dashboard.sh:669-689, gates/consumers/close-out wiring
+NEXT: nothing — .done written; structured verdict returned (refuted=false, severity high, corrected fix)

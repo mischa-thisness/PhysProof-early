@@ -1,0 +1,11 @@
+META/s913-land-verify/mutate/R06_R07_R10_bounded.lean:61:8: warning: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  simp [̵i̵n̵n̵e̵r̵_̵s̵m̵u̵l̵_̵r̵i̵g̵h̵t̵,̵ ̵m̵u̵l̵_̵a̵s̵s̵o̵c̵]̵[̲m̲u̲l̲_̲a̲s̲s̲o̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PhysProof.R06_swap_tie_FALSE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.R07_doubled_FALSE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.R10_step_succ_FALSE' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0

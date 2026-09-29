@@ -1,0 +1,42 @@
+modules loaded: 5065
+module PhysProof.Analysis.UnboundedOperator.StonesTheorem loaded: false
+module PhysProof.Analysis.UnboundedOperator.HilleYosida loaded: false
+module PhysProof.Analysis.UnboundedOperator.CalculusIdentification loaded: false
+module PhysProof.Analysis.UnboundedOperator.OffDiagOperator loaded: false
+module PhysProof.Analysis.UnboundedOperator.DiagonalOperatorSpectrum loaded: false
+module PhysProof.Analysis.UnboundedOperator.Spectrum loaded: true
+module PhysProof.Analysis.SpectralTheory.PVMBridge loaded: true
+module PhysProof.Analysis.SpectralTheory.SpectralUniqueness loaded: true
+absent-expected PhysProof.spectralUnitaryOp present: false
+absent-expected PhysProof.stones_theorem_bijection_nontrivial_axiom present: false
+absent-expected PhysProof.UnboundedOperator.resolvent_left_inverse present: false
+absent-expected PhysProof.UnboundedOperator.closure_diagOp_eq_diagOpMax present: false
+absent-expected PhysProof.UnboundedOperator.diagResolvent present: false
+absent-expected PhysProof.ProjectionValuedMeasure.offDiagOp present: false
+absent-expected PhysProof.ProjectionValuedMeasure.pvmBorelOp_eq_offDiagOp present: false
+present-expected PhysProof.BorelPVM.unbOperatorB present: true
+present-expected PhysProof.diagGapOperator_eq_unbOperatorB present: true
+present-expected PhysProof.diagOnBasis_eq_offDiagOpB present: true
+present-expected PhysProof.eq_unbOperatorB_of_spectralMeasure present: true
+present-expected PhysProof.BorelPVM.unbOperatorB_eq_ofContinuousLinearMap present: true
+present-expected PhysProof.BorelPVM.cfcApply_eq_offDiagOpB_spectralBorelPVM present: true
+present-expected PhysProof.BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet present: true
+present-expected PhysProof.UnboundedOperator.norm_le_of_mem_resolventSet present: true
+present-expected PhysProof.resolventAtI present: true
+present-expected PhysProof.gramResolvent present: true
+present-expected PhysProof.gramSqrt present: true
+present-expected PhysProof.T_comp_gramResolvent_clm present: true
+present-expected PhysProof.boundedTransformClm present: true
+present-expected PhysProof.boundedTransform present: true
+family/B19/B20 identification-shaped names in env: [PhysProof.T_resolventAtI_eq,
+ PhysProof.gramSqrt_eq_cfcApply,
+ PhysProof.boundedTransformClm_eq_self_imp_zero,
+ PhysProof.resolventAtI_eq_boundedTransform_gramSqrt,
+ PhysProof.T_gramResolvent_eq,
+ PhysProof.range_gramSqrt_eq_domain,
+ PhysProof.T_comp_gramResolvent_eq,
+ PhysProof.gramSqrt_eq_cfc_sqrt_one_sub_sq,
+ PhysProof.BoundedTransformLift.exists_gramSqrt_eq_of_integrable,
+ PhysProof.star_resolventAtI_eq_resolventAtNegI,
+ PhysProof.gramSqrt_eq_sqrt_one_sub_boundedTransform_sq,
+ PhysProof.boundedTransformClm_eq_neg_self_imp_zero]

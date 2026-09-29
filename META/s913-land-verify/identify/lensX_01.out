@@ -1,0 +1,60 @@
+@diagGapOperator_eq_unbOperatorB : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {ι : Type u_2} [inst_3 : Nonempty ι] (b : HilbertBasis ι ℂ H) (lam : ι → ℝ) (M : ℝ)
+  (hM : ∀ (i : ι), ‖↑(lam i)‖ ≤ M),
+  UnboundedOperator.diagGapOperator b lam M hM =
+    (UnboundedOperator.diagPVM b lam).toBorelPVM.unbOperatorB idℂ idℂ_measurable
+@BorelPVM.unbOperatorB_eq_ofContinuousLinearMap : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hf : Measurable f)
+  (hb : ∀ (t : ℝ), ‖f t‖ ≤ C), E.unbOperatorB f hf = UnboundedOperator.ofContinuousLinearMap (E.offDiagOpB f hf hb)
+@ProjectionValuedMeasure.pvmUnbOperator_eq_ofContinuousLinearMap : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) {C : ℝ}
+  (hf : Measurable f) (hb : ∀ (t : ℝ), ‖f t‖ ≤ C),
+  E.pvmUnbOperator f hf = UnboundedOperator.ofContinuousLinearMap (E.pvmBorelOp f hf hb)
+@BorelPVM.offDiagOpB_simpleSymbol : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {ι : Type u_2} [DecidableEq ι] (E : BorelPVM H) (s : Finset ι) (c : ι → ℂ) (S : ι → Set ℝ)
+  (hS : ∀ (i : ι), MeasurableSet (S i)),
+  E.offDiagOpB (ProjectionValuedMeasure.simpleSymbol s c S) ⋯ ⋯ = ∑ i ∈ s, c i • (E.proj (S i) ⋯).toClm
+@BorelPVM.stepApprox_eq_offDiagOpB : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) (n : ℕ),
+  E.stepApprox f n = E.offDiagOpB (ProjectionValuedMeasure.stepSymbol f n) ⋯ ⋯
+@spectralUnitaryOp_eq_pvmBorelOp : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {A : UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : SpectralMeasure A hsa) (t : ℝ),
+  spectralUnitaryOp E t = E.pvm.pvmBorelOp (expFun t) ⋯ ⋯
+@diagOnBasis_eq_offDiagOpB : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {ι : Type u_2} [inst_3 : Nonempty ι] (b : HilbertBasis ι ℂ H) (lam : ι → ℝ) (f : ℝ → ℂ)
+  (C : ℝ),
+  0 ≤ C →
+    ∀ (hf : ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f),
+      UnboundedOperator.diagOnBasis b (fun i => f (lam i)) C ⋯ =
+        (UnboundedOperator.diagPVM b lam).toBorelPVM.offDiagOpB f ⋯ hf
+@BorelPVM.cfcApply_eq_offDiagOpB_spectralBorelPVM : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : BoundedSelfAdjoint H) [inst_3 : Nontrivial H]
+  (g : C(ℝ, ℝ)) {C : ℝ} (hb : ∀ (t : ℝ), ‖↑(g t)‖ ≤ C),
+  (T.cfcApply ⇑g).toClm = (RMKSpectral.spectralBorelPVM T).offDiagOpB (fun t => ↑(g t)) ⋯ hb
+tfc_eq_symTrunc : tfc = ProjectionValuedMeasure.symTrunc
+truncFun_eq_symTrunc : ProjectionValuedMeasure.truncFun = ProjectionValuedMeasure.symTrunc
+@eq_unbOperatorB_of_spectralMeasure : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa),
+  T = E.pvm.toBorelPVM.unbOperatorB idℂ idℂ_measurable
+@mathlib_debt_spectralMeasure_vanishes_off_spectrum : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+  (E : SpectralMeasure T hsa) (a b : ℝ),
+  a < b → (∀ r ∈ Set.Ioo a b, ↑r ∉ T.spectrum) → ∀ S ⊆ Set.Ioo a b, E.pvm.proj S = OrthogonalProjection.zero
+'PhysProof.diagGapOperator_eq_unbOperatorB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.unbOperatorB_eq_ofContinuousLinearMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmUnbOperator_eq_ofContinuousLinearMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_simpleSymbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stepApprox_eq_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralUnitaryOp_eq_pvmBorelOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.diagOnBasis_eq_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.cfcApply_eq_offDiagOpB_spectralBorelPVM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.tfc_eq_symTrunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.truncFun_eq_symTrunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.eq_unbOperatorB_of_spectralMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.lensX_spectralUnitaryOp_eq_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.lensX_closure_diagOp_eq_unbOperatorB' depends on axioms: [propext, Classical.choice, Quot.sound]

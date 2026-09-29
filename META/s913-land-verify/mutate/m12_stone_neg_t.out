@@ -1,0 +1,13 @@
+META/s913-land-verify/mutate/m12_stone_neg_t.lean:25:43: error: unsolved goals
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+A : UnboundedOperator H
+hsa : A.IsSelfAdjoint
+E : SpectralMeasure A hsa
+t : ℝ
+⊢ E.pvm.integralBoundedContinuous (expFun t) ⋯ ⋯ = E.pvm.integralBoundedContinuous (expFun (-t)) ⋯ ⋯
+'PhysProof.spectralUnitaryOp_eq_pvmBorelOp_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralUnitaryOp_eq_pvmBorelOp_MUTANT' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+rc=1

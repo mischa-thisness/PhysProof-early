@@ -1,0 +1,120 @@
+{
+  "generated": "2026-09-29T16:47:25.457301+00:00",
+  "raw_headline_done": 649,
+  "trust_weighted_done": 590.3,
+  "trust_ratio": 0.9096,
+  "per_bucket": {
+    "genuine": {
+      "count": 554,
+      "weight": 1.0,
+      "contribution": 554.0
+    },
+    "specified": {
+      "count": 21,
+      "weight": 0.3,
+      "contribution": 6.3
+    },
+    "vacuous": {
+      "count": 3,
+      "weight": 0.0,
+      "contribution": 0.0
+    },
+    "warrant_empty": {
+      "count": 0,
+      "weight": 0.0,
+      "contribution": 0.0
+    },
+    "inhabitation_only": {
+      "count": 7,
+      "weight": 0.0,
+      "contribution": 0.0
+    },
+    "axiom_discharged": {
+      "count": 74,
+      "by_level": {
+        "-1": {
+          "count": 4,
+          "weight": 0.4,
+          "contribution": 1.6,
+          "level_name": "Unknown (defaulted to L4)"
+        },
+        "2": {
+          "count": 1,
+          "weight": 0.85,
+          "contribution": 0.85,
+          "level_name": "Mathlib Debt"
+        },
+        "3": {
+          "count": 1,
+          "weight": 0.6,
+          "contribution": 0.6,
+          "level_name": "Physics Standard"
+        },
+        "4": {
+          "count": 67,
+          "weight": 0.4,
+          "contribution": 26.8,
+          "level_name": "Physics Extended"
+        },
+        "5": {
+          "count": 1,
+          "weight": 0.15,
+          "contribution": 0.15,
+          "level_name": "Placeholder"
+        }
+      },
+      "total_contribution": 30.0,
+      "discharge_findings_total": 73,
+      "weighted_members": 74
+    }
+  },
+  "weights_used": {
+    "genuine": 1.0,
+    "vacuous": 0.0,
+    "warrant_empty": 0.0,
+    "inhabitation_only": 0.0,
+    "specified": 0.3,
+    "axiom_discharged_default": 0.4,
+    "axiom_discharged_by_level": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 0.85,
+      "3": 0.6,
+      "4": 0.4,
+      "5": 0.15,
+      "7": 0.0
+    }
+  },
+  "unknown_axioms_for_discharge": [
+    {
+      "theorem": "killingForm_negative_definite",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1330,
+      "axiom": "",
+      "reason": "no exact detector finding"
+    },
+    {
+      "theorem": "cpt_theorem_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1615,
+      "axiom": "jost_cpt_theorem",
+      "reason": "unresolved discharge reference"
+    },
+    {
+      "theorem": "cpt_implies_equal_masses_unconditional",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1734,
+      "axiom": "jost_cpt_theorem",
+      "reason": "unresolved discharge reference"
+    },
+    {
+      "theorem": "berryKeatingConjecture_unconditional",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 538,
+      "axiom": "berryKeatingOperatorExistenceProperty",
+      "reason": "unresolved discharge reference"
+    }
+  ],
+  "unknown_axioms_count": 4,
+  "methodology": "Weights are applied per-bucket using `.proof-kind-summary.json` for genuine/specified/vacuous and the exact deduplicated classified sorry-db cohort for axiom-discharged. Direct and high-severity conclusion-defeq findings join by file/name/line; unresolved references receive the existing default weight and are disclosed. Resolved axiom chains use the least-trusted referenced axiom's existing weight. The total is the sum of contributions: count \u00d7 weight per bucket. The trust ratio is trust_weighted_done / raw_headline_done \u2014 a value below 1 indicates the kernel-honest count overstates trust because some 'done' entries lean on placeholder or extended physics axioms whose epistemological status is weaker than a Mathlib lemma."
+}

@@ -1,0 +1,63 @@
+'PhysProof.BorelPVM.scalarPVMMeasureB_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.mem_unbDomainB_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_unbOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.unbOpB_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralMeasureB_supportsSpectrumB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralMeasure_supportsSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+META/s913-support-converse/skeptic/probeC_mutants_die.lean:472:18: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+T : UnboundedOperator H
+hsa : T.IsSelfAdjoint
+E : SpectralMeasure T hsa
+l : ℝ
+hl : ↑l ∈ T.spectrum
+ε : ℝ
+hε : E.pvm.proj (Set.Ioo (l - ε) (l + ε)) = OrthogonalProjection.zero
+⊢ False
+META/s913-support-converse/skeptic/probeC_mutants_die.lean:487:18: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+T : UnboundedOperator H
+hsa : T.IsSelfAdjoint
+E : SpectralMeasure T hsa
+l hl : ℝ
+ε : 0 < hl
+hε : E.pvm.proj (Set.Ioo (l - hl) (l + hl)) = OrthogonalProjection.zero
+⊢ False
+META/s913-support-converse/skeptic/probeC_mutants_die.lean:505:74: error: Application type mismatch: The argument
+  h0
+has type
+  E.pvm.proj (Set.Ioo l (l + 2 * ε)) ⋯ = OrthogonalProjection.zero
+but is expected to have type
+  E.pvm.proj (Set.Ioo (l - ε) (l + ε)) ⋯ = OrthogonalProjection.zero
+in the application
+  BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero E.pvm l ε hε h0
+META/s913-support-converse/skeptic/probeC_mutants_die.lean:516:93: error(lean.unknownIdentifier): Unknown identifier `hε`
+META/s913-support-converse/skeptic/probeC_mutants_die.lean:521:37: error(lean.unknownIdentifier): Unknown identifier `hε`
+META/s913-support-converse/skeptic/probeC_mutants_die.lean:522:82: error(lean.unknownIdentifier): Unknown identifier `hε`
+META/s913-support-converse/skeptic/probeC_mutants_die.lean:526:38: error(lean.unknownIdentifier): Unknown identifier `hε`
+'PhysProof.mutantM1_spectralMeasure_supportsSpectrum' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.mutantM2_spectralMeasure_supportsSpectrum' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.mutantM3_spectralMeasureB_supportsSpectrumB' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.mutantM4_mem_resolventSet_of_proj_Ioo_eq_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+rc=1

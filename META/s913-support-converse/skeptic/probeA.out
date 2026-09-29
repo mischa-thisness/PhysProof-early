@@ -1,0 +1,82 @@
+'PhysProof.BorelPVM.scalarPVMMeasureB_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.mem_unbDomainB_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_unbOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.unbOpB_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralMeasureB_supportsSpectrumB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralMeasure_supportsSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : BorelPVM H) (l ε : ℝ),
+  0 < ε →
+    E.proj (Set.Ioo (l - ε) (l + ε)) ⋯ = OrthogonalProjection.zero →
+      ↑l ∈ (E.unbOperatorB idℂ idℂ_measurable).resolventSet
+@spectralMeasureB_supportsSpectrumB : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} (E : SpectralMeasureB T hsa),
+  SpectralMeasureSupportsSpectrumB E
+@spectralMeasure_supportsSpectrum : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} (E : SpectralMeasure T hsa),
+  SpectralMeasureSupportsSpectrum E
+def PhysProof.SpectralMeasureSupportsSpectrum.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → {T : UnboundedOperator H} → {hsa : T.IsSelfAdjoint} → SpectralMeasure T hsa → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {T} {hsa} E =>
+  ∀ (l : ℝ), ↑l ∈ T.spectrum → ∀ (ε : ℝ), 0 < ε → E.pvm.proj (Set.Ioo (l - ε) (l + ε)) ≠ OrthogonalProjection.zero
+def PhysProof.SpectralMeasureSupportsSpectrumB.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        {T : UnboundedOperator H} → {hsa : T.IsSelfAdjoint} → SpectralMeasureB T hsa → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {T} {hsa} E =>
+  ∀ (l : ℝ), ↑l ∈ T.spectrum → ∀ (ε : ℝ), 0 < ε → E.pvm.proj (Set.Ioo (l - ε) (l + ε)) ⋯ ≠ OrthogonalProjection.zero
+def PhysProof.UnboundedOperator.resolventSet.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Set ℂ :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T =>
+  {z | Function.Bijective ⇑(T.shiftByScalar z) ∧ ∃ R, ∀ (y : H), ∃ x, (T.shiftByScalar z) x = y ∧ R y = ↑x}
+META/s913-support-converse/skeptic/probeA_instance_statement_refute.lean:568:7: error: Function expected at
+  diagOpMaxSpectralMeasure
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  (fun n : ℕ => (n : ℝ))
+
+Hint: The identifier `diagOpMaxSpectralMeasure` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+META/s913-support-converse/skeptic/probeA_instance_statement_refute.lean:570:17: error: Application type mismatch: The argument
+  skeptic_one_mem_spectrum_numberOperatorMax
+has type
+  ↑1 ∈ UnboundedOperator.spectrum.{0} UnboundedOperator.numberOperatorMax
+but is expected to have type
+  ↑1 ∈ UnboundedOperator.spectrum.{u_3} ?m.17
+in the application
+  h 1 skeptic_one_mem_spectrum_numberOperatorMax
+META/s913-support-converse/skeptic/probeA_instance_statement_refute.lean:579:7: error: Function expected at
+  diagOpMaxSpectralMeasure
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  (fun n : ℕ => (n : ℝ))
+
+Hint: The identifier `diagOpMaxSpectralMeasure` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+META/s913-support-converse/skeptic/probeA_instance_statement_refute.lean:586:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup DiagH
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+META/s913-support-converse/skeptic/probeA_instance_statement_refute.lean:590:11: error(lean.unknownIdentifier): Unknown identifier `diagOpMaxSpectralMeasure`
+META/s913-support-converse/skeptic/probeA_instance_statement_refute.lean:588:85: error: unsolved goals
+DiagH : Type u_2
+h :
+  ∀ (E : sorry) (l ε : ℝ), sorry = OrthogonalProjection.zero → ↑l ∈ (sorry.unbOperatorB idℂ idℂ_measurable).resolventSet
+E : ?m.55 := sorry
+⊢ False
+'PhysProof.skeptic_numberOperatorMax_band_at_one_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.skeptic_numberOperatorMax_band_at_half_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.skeptic_numberOperatorMax_canonicalB_band_at_one_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+META/s913-support-converse/skeptic/probeA_instance_statement_refute.lean:610:14: error(lean.unknownIdentifier): Unknown constant `PhysProof.skeptic_mutantM1_refuted`
+META/s913-support-converse/skeptic/probeA_instance_statement_refute.lean:611:14: error(lean.unknownIdentifier): Unknown constant `PhysProof.skeptic_mutantM2_refuted`
+META/s913-support-converse/skeptic/probeA_instance_statement_refute.lean:612:14: error(lean.unknownIdentifier): Unknown constant `PhysProof.skeptic_P4_no_hε_refuted`
+rc=1

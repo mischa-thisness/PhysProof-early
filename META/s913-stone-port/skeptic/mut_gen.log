@@ -1,0 +1,51 @@
+'PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneGroupB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneGroupB_U_toClm_eq_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneGroupB_U_toClm_eq_offDiagOpB'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.norm_stoneGroupB_apply_sub_unbOpB_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.norm_stoneOpB_sub_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneOpB_strong_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB_isSelfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneGroupB_diffQuot_eq_offDiagOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.tendsto_stoneGroupB_diffQuot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.mem_unbDomainB_idℂ_of_mem_generator_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.toClm_apply_eq_of_generator_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.generator_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.hasDerivAt_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.exists_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stonesEquivB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stonesEquivB_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stonesBijectionNontrivialProperty_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_bijection_nontrivial_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+META/s913-stone-port/skeptic/mut_gen.lean:929:16: error: Application type mismatch: The argument
+  mem_unbDomainB_idℂ_of_mem_generator_domain E hx
+has type
+  x ∈ E.unbDomainB idℂ
+but is expected to have type
+  x ∈ (E.unbOperatorB (fun t => -↑t) negℂ_measurable).domain
+in the application
+  ⟨x, ⋯⟩
+META/s913-stone-port/skeptic/mut_gen.lean:934:57: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ (E.unbOperatorB (fun t => -↑t) negℂ_measurable).domain
+but is expected to have type
+  x ∈ E.unbDomainB idℂ
+in the application
+  mem_generator_domain_of_mem_unbDomainB E hx
+META/s913-stone-port/skeptic/mut_gen.lean:936:90: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ (E.unbOperatorB (fun t => -↑t) negℂ_measurable).domain
+but is expected to have type
+  x ∈ E.unbDomainB idℂ
+in the application
+  mem_generator_domain_of_mem_unbDomainB E hx
+rc=1

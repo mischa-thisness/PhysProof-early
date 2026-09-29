@@ -1,0 +1,69 @@
+META/s913-integrate/ItFromBitBridge.new.lean:207:15: error(lean.unknownIdentifier): Unknown constant `PhysProof.BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero`
+META/s913-integrate/ItFromBitBridge.new.lean:201:71: error: unsolved goals
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+T : UnboundedOperator H
+hsa : T.IsSelfAdjoint
+E : SpectralMeasure T hsa
+l : ℝ
+hl : ↑l ∈ T.spectrum
+ε : ℝ
+hε : 0 < ε
+h0 : E.pvm.proj (Ioo (l - ε) (l + ε)) = OrthogonalProjection.zero
+hT : T = E.pvm.toBorelPVM.unbOperatorB idℂ idℂ_measurable
+h0' : E.pvm.toBorelPVM.proj (Ioo (l - ε) (l + ε)) ⋯ = OrthogonalProjection.zero
+⊢ False
+META/s913-integrate/ItFromBitBridge.new.lean:297:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+META/s913-integrate/ItFromBitBridge.new.lean:343:15: error(lean.unknownIdentifier): Unknown constant `PhysProof.BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero`
+META/s913-integrate/ItFromBitBridge.new.lean:339:73: error: unsolved goals
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+T : UnboundedOperator H
+hsa : T.IsSelfAdjoint
+E : SpectralMeasureB T hsa
+l : ℝ
+hl : ↑l ∈ T.spectrum
+ε : ℝ
+hε : 0 < ε
+h0 : E.pvm.proj (Ioo (l - ε) (l + ε)) ⋯ = OrthogonalProjection.zero
+hT : T = E.pvm.unbOperatorB idℂ idℂ_measurable
+⊢ False
+META/s913-integrate/ItFromBitBridge.new.lean:394:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+META/s913-integrate/ItFromBitBridge.new.lean:655:14: warning: '·
+  rw [hf0, hf1]
+  rw [Set.disjoint_iff_inter_eq_empty]
+  ext x
+  simp only [Set.mem_inter_iff, Set.mem_Ico, Set.mem_Ioo, Set.mem_empty_iff_false, iff_false]
+  intro hx
+  linarith [hx.1.1, hx.2.2]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s913-integrate/ItFromBitBridge.new.lean:655:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+META/s913-integrate/ItFromBitBridge.new.lean:922:6: warning: unused variable `S`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s913-integrate/ItFromBitBridge.new.lean:976:0: error: spectralMeasure_supportsSpectrum contains sorry
+META/s913-integrate/ItFromBitBridge.new.lean:977:0: error: spectralMeasureB_supportsSpectrumB contains sorry
+META/s913-integrate/ItFromBitBridge.new.lean:978:0: error: spectrum_avoids_gap_unconditional contains sorry
+META/s913-integrate/ItFromBitBridge.new.lean:979:0: error: it_from_bit_bridge_unconditional contains sorry
+META/s913-integrate/ItFromBitBridge.new.lean:980:0: error: spectrum_avoids_gapB_unconditional contains sorry
+META/s913-integrate/ItFromBitBridge.new.lean:981:0: error: it_from_bit_bridgeB_unconditional contains sorry
+META/s913-integrate/ItFromBitBridge.new.lean:982:0: error: bit_implies_it_of_uniform_gap contains sorry

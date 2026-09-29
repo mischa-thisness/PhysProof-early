@@ -1,0 +1,39 @@
+META/s913-land-verify/mutate/m09_diagOnBasis_conj.lean:281:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  diagOnBasis b (fun i => f (lam i)) C ⋯
+in the target expression
+  diagOnBasis b (fun i => (starRingEnd ℂ) (f (lam i))) C ⋯ = (diagPVM b lam).toBorelPVM.offDiagOpB f ⋯ hf
+
+H : Type u_1
+inst✝³ : NormedAddCommGroup H
+inst✝² : InnerProductSpace ℂ H
+inst✝¹ : CompleteSpace H
+ι : Type u_2
+inst✝ : Nonempty ι
+b : HilbertBasis ι ℂ H
+lam : ι → ℝ
+f : ℝ → ℂ
+C : ℝ
+hC : 0 ≤ C
+hf : ∀ (t : ℝ), ‖f t‖ ≤ C
+hfc : Continuous f
+⊢ diagOnBasis b (fun i => (starRingEnd ℂ) (f (lam i))) C ⋯ = (diagPVM b lam).toBorelPVM.offDiagOpB f ⋯ hf
+'PhysProof.UnboundedOperator.norm_le_of_mem_resolventSet_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.unbOperatorB_eq_ofContinuousLinearMap_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.eq_unbOperatorB_of_dom_tie_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.unbOperatorB_dirac_iIdℂ_not_selfAdjoint_m' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.representsBW_iff_dom_tie_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.inner_unbOpB_y_arbitrary_false_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.norm_unbOpB_idℂ_sub_smul_le_of_band_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.exists_band_proj_zero_of_mem_resolventSet_m' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.proj_Ioo_eq_zero_of_forall_band_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stepApprox_eq_offDiagOpB_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.diagGapOperator_eq_unbOperatorB_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.diagOnBasis_eq_offDiagOpB_m' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.cfcApply_eq_offDiagOpB_spectralBorelPVM_m' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rc=1

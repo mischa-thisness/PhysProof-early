@@ -1,0 +1,31 @@
+[HEAD] mathlibDebtItems: def@179 close@1157 truth=55
+    script-regex parsed=5 match-ends-line=279
+    fix-regex    parsed=None match-ends-line=None
+    script misses 50: ['LieAlgValued1FormIsSmooth.placeholder', 'LieAlgValued2FormIsSmooth.placeholder', 'LieGroupRepIsSmooth.placeholder', 'baez_huerta_commutative_axiom', 'berry_keating_operator_existence_axiom', 'borchers_wightman_hk_gap_transfer', 'borchers_wightman_hk_net', 'bosonGramPerm_cons_laplace'] ...
+    script extras 0: []
+    quoted-string lines between def and `]`: 55
+    bare-`]` lines strictly inside block: []
+[HEAD] frontierResearchItems: def@1189 close@1428 truth=58
+    script-regex parsed=58 match-ends-line=1428
+    fix-regex    parsed=None match-ends-line=None
+    script misses 0: []
+    script extras 0: []
+    quoted-string lines between def and `]`: 58
+    bare-`]` lines strictly inside block: []
+[BASE] mathlibDebtItems: def@179 close@1144 truth=56
+    script-regex parsed=53 match-ends-line=1111
+    fix-regex    parsed=None match-ends-line=None
+    script misses 3: ['minlos_extension_axiom', 'relu_discriminatory_axiom', 'uniq_through_adapter']
+    script extras 0: []
+    quoted-string lines between def and `]`: 56
+    bare-`]` lines strictly inside block: []
+[BASE] frontierResearchItems: def@1176 close@1415 truth=58
+    script-regex parsed=58 match-ends-line=1415
+    fix-regex    parsed=None match-ends-line=None
+    script misses 0: []
+    script extras 0: []
+    quoted-string lines between def and `]`: 58
+    bare-`]` lines strictly inside block: []
+HEAD: `]` inside a -- comment within mathlibDebtItems block at lines: [279, 1124]
+    (279, "--     spectral_correspondenceB, [Nontrivial H] matching this axiom's")
+    (1124, '-- countermodel `!![-1,0,-2; 0,-2,0; -2,0,1]`) and both were deleted, ')

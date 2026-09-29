@@ -1,0 +1,12 @@
+META/s913-land-verify/mutate/mutate_00_ctrl.lean:3:0: error: Not a definitional equality: the left-hand side
+  1
+is not definitionally equal to the right-hand side
+  2
+META/s913-land-verify/mutate/mutate_00_ctrl.lean:3:42: error: Type mismatch
+  rfl
+has type
+  ?m.7 = ?m.7
+but is expected to have type
+  1 = 2
+'deliberately_false' depends on axioms: [sorryAx]
+rc=1

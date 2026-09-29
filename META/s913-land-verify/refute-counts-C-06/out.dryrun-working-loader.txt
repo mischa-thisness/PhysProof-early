@@ -1,0 +1,9 @@
+working loader (HEAD) names: 55
+-- dryrun working loader (HEAD): total 148 by_level {'2': 56, '3': 22, '4': 69, '5': 1} avg_axiom_level 3.1 n3p 112
+    relu_discriminatory_axiom -> (2, 'Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)')
+    uniq_through_adapter -> (2, 'Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)')
+    minlos_extension_axiom -> (2, 'Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)')
+   baseline by_level {'2': 54, '3': 22, '4': 72, '5': 1} avg 3.13
+   L2 now, L4 at baseline: ['minlos_extension_axiom', 'relu_discriminatory_axiom', 'uniq_through_adapter']
+   level differs from baseline (excluding retired): [('minlos_extension_axiom', 4, 2), ('relu_discriminatory_axiom', 4, 2), ('uniq_through_adapter', 4, 2)]
+   retired name present? False
