@@ -59,6 +59,13 @@ RESULT_FILE=".envcheck-result"
 PID_FILE=".envcheck.pid"
 LOCK_FILE=".envcheck.lock"
 ENVCHECK_TIMEOUT="${ENVCHECK_TIMEOUT:-900}"
+# Each checker worker loads a large imported environment. LEAN_NUM_THREADS
+# does not control this separate pool; keep its default conservative.
+ENVCHECK_WORKERS="${ENVCHECK_WORKERS:-1}"
+if ! [[ "$ENVCHECK_WORKERS" =~ ^[1-9][0-9]*$ ]]; then
+    echo "ERROR: ENVCHECK_WORKERS must be a positive integer" >&2
+    exit 1
+fi
 
 # ── Install lean4checker if needed ──────────────────────────────────
 install_checker() {
@@ -92,22 +99,63 @@ install_checker() {
 # only; content hashing them would cost more than it saves, and they change
 # so rarely that size+mtime is a sufficient tripwire.
 #
-# LC_ALL=C on both sorts, and it is load-bearing rather than hygiene: `sort`
-# collation is locale-dependent, so the concatenation order of the 370 project
-# oleans — and therefore the hash — differs between an interactive shell
-# (en_US.UTF-8) and a detached or cron child, which inherits a bare env and
-# collates under C. Measured s804 on a byte-identical tree: e6808a29... vs
-# a92d7ffe.... The session loop and every `--async` child run detached, so the
-# writer and the reader of this cache disagreed on essentially every run.
+# Python sorting is locale-independent. Unlike GNU stat/find flags it also
+# works on macOS. Include split server/private artifacts: replay loads these
+# parts as well as exported declarations. The version tag invalidates older
+# fingerprints that silently omitted dependencies or private proof bodies.
 compute_fingerprint() {
-    {
-        echo "$TOOLCHAIN"
-        stat -c '%s %Y' "$CHECKER_BIN" 2>/dev/null || echo "no-checker"
-        find .lake/build/lib/lean -name '*.olean' -print0 2>/dev/null \
-            | LC_ALL=C sort -z | xargs -0 -r cat 2>/dev/null | sha256sum 2>/dev/null || echo "no-project-oleans"
-        find .lake/packages -name '*.olean' -printf '%s %T@ %p\n' 2>/dev/null \
-            | LC_ALL=C sort | sha256sum 2>/dev/null || echo "no-dep-oleans"
-    } 2>/dev/null | sha256sum | cut -d' ' -f1
+    python3 - "$CHECKER_BIN" "$TOOLCHAIN" <<'PY'
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+
+digest = hashlib.sha256()
+def record(value):
+    digest.update(json.dumps(value, ensure_ascii=True, separators=(",", ":")).encode() + b"\n")
+
+def metadata(path):
+    stat = path.stat()
+    return [stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns]
+
+def walk_error(error):
+    raise error
+
+record(["envcheck-fingerprint-v2-split", sys.argv[2]])
+checker = Path(sys.argv[1])
+record(["checker", metadata(checker) if checker.exists() else "missing"])
+for root, content in [(Path(".lake/build/lib/lean"), True), (Path(".lake/packages"), False)]:
+    if not root.is_dir():
+        raise FileNotFoundError(f"Cannot fingerprint missing artifact directory: {root}")
+    files = []
+    seen = set()
+    for directory, dirs, names in os.walk(root, onerror=walk_error, followlinks=True):
+        directory_stat = Path(directory).stat()
+        identity = (directory_stat.st_dev, directory_stat.st_ino)
+        if identity in seen:
+            dirs[:] = []
+            continue
+        seen.add(identity)
+        # Follow linked package roots, but visit any physical directory once.
+        # Sorting before traversal makes alias selection deterministic.
+        dirs.sort()
+        files.extend(Path(directory) / name for name in names
+                     if name.endswith((".olean", ".olean.server", ".olean.private")))
+    if content and not any(path.name.endswith(".olean") for path in files):
+        raise RuntimeError(f"Cannot fingerprint empty project artifacts: {root}")
+    record([str(root), len(files)])
+    for path in sorted(files):
+        if content:
+            file_hash = hashlib.sha256()
+            with path.open("rb") as handle:
+                for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                    file_hash.update(chunk)
+            record([str(path), file_hash.hexdigest()])
+        else:
+            record([str(path), metadata(path)])
+print(digest.hexdigest())
+PY
 }
 
 cached_fingerprint() { sed -n '1p' "$RESULT_FILE" 2>/dev/null || true; }
@@ -135,6 +183,18 @@ emit_verdict() {
     echo "$1"
 }
 
+# Summary callers consume status text, while synchronous integrity gates must
+# fail closed on cached failures as well as failures from a fresh replay.
+verdict_exit() {
+    if $SUMMARY_MODE; then return 0; fi
+    case "$1" in
+        "Environment replay: CLEAN ("*)
+            case "$1" in *"NOT a verdict"*) return 1 ;; esac
+            return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
 # ── --async: never block the caller ──────────────────────────────────
 # The replay is a deep integrity gate, not something a briefing needs
 # synchronously. Cache hit → verdict now. Cache miss → detached replay, and
@@ -143,7 +203,8 @@ if $ASYNC_MODE; then
     FP=$(compute_fingerprint)
     if ! $FORCE && [ "$FP" = "$(cached_fingerprint)" ] && [ -n "$(cached_verdict)" ]; then
         emit_verdict "$(cached_verdict) [cached $(cached_timestamp) — oleans unchanged since]"
-        exit 0
+        verdict_exit "$(cached_verdict)"
+        exit $?
     fi
     if replay_running; then
         HOLDER=""
@@ -224,7 +285,8 @@ if ! $FORCE && [ "$FP" = "$(cached_fingerprint)" ] && [ -n "$(cached_verdict)" ]
     echo ""
     echo "  Re-run the real replay with: make envcheck-force"
     echo ""
-    exit 0
+    verdict_exit "$VERDICT"
+    exit $?
 fi
 
 # ── Take the replay lock ─────────────────────────────────────────────
@@ -249,7 +311,8 @@ if ! flock -n 9; then
                 echo "$VERDICT"; exit 0
             fi
             echo "  $VERDICT"
-            exit 0
+            verdict_exit "$VERDICT"
+            exit $?
         fi
         # Different fingerprint, or it failed to record one — run it ourselves.
     else
@@ -263,7 +326,7 @@ if ! flock -n 9; then
 fi
 
 # ── Run environment replay ──────────────────────────────────────────
-echo "Replaying PhysProof environment through lean4checker (timeout ${ENVCHECK_TIMEOUT}s)..." >&2
+echo "Replaying PhysProof environment through lean4checker (timeout ${ENVCHECK_TIMEOUT}s, workers ${ENVCHECK_WORKERS})..." >&2
 
 # lean4checker checks all .olean files in the search path
 # We point it at PhysProof modules specifically
@@ -281,9 +344,9 @@ REPLAY_EXIT=0
 echo $$ > "$PID_FILE"
 trap 'rm -f "$PID_FILE"' EXIT
 if [ "$ENVCHECK_TIMEOUT" != "0" ] && command -v timeout >/dev/null 2>&1; then
-    REPLAY_OUT=$(timeout -k 30 "$ENVCHECK_TIMEOUT" lake env "$CHECKER_BIN" PhysProof 2>&1) || REPLAY_EXIT=$?
+    REPLAY_OUT=$(timeout -k 30 "$ENVCHECK_TIMEOUT" lake env "$CHECKER_BIN" "--num-workers=$ENVCHECK_WORKERS" PhysProof 2>&1) || REPLAY_EXIT=$?
 else
-    REPLAY_OUT=$(lake env "$CHECKER_BIN" PhysProof 2>&1) || REPLAY_EXIT=$?
+    REPLAY_OUT=$(lake env "$CHECKER_BIN" "--num-workers=$ENVCHECK_WORKERS" PhysProof 2>&1) || REPLAY_EXIT=$?
 fi
 
 # A timeout is NOT a result. Report it as unverified, cache nothing, and let
@@ -336,7 +399,7 @@ fi
 # deepest gate failed with a blank diagnostic. One pattern, defined once.
 REPLAY_ERROR_RE='error|found a problem|uncaught exception'
 ERROR_COUNT=$(echo "$REPLAY_OUT" | grep -cE "$REPLAY_ERROR_RE" 2>/dev/null || true)
-DECL_COUNT=$(echo "$REPLAY_OUT" | grep -oP '\d+ (declarations|modules)' | head -1 || true)
+DECL_COUNT=$(echo "$REPLAY_OUT" | grep -oE '[0-9]+ (declarations|modules)' | head -1 || true)
 DECL_COUNT=${DECL_COUNT:-"? declarations"}
 
 if [ "$REPLAY_EXIT" -eq 0 ] && [ "$ERROR_COUNT" -eq 0 ]; then
@@ -358,7 +421,7 @@ fi
 if ! $TREE_MOVED; then
     {
         echo "$FP"
-        date -Is
+        date -u '+%Y-%m-%dT%H:%M:%SZ'
         echo "$VERDICT"
     } > "$RESULT_FILE" 2>/dev/null || true
 fi
@@ -385,7 +448,7 @@ if [ "$REPLAY_EXIT" -eq 0 ] && [ "$ERROR_COUNT" -eq 0 ]; then
 else
     echo "  !! ERRORS DETECTED ($ERROR_COUNT):"
     echo ""
-    echo "$REPLAY_OUT" | grep -E -A2 "$REPLAY_ERROR_RE" | sed 's/^/    /'
+    { echo "$REPLAY_OUT" | grep -E -A2 "$REPLAY_ERROR_RE" | sed 's/^/    /'; } || true
     # Fail loudly rather than silently when the alternation somehow still
     # matches nothing: a count with no text is the failure mode this fix
     # exists to remove, so never let it recur unannounced.
@@ -400,3 +463,4 @@ else
     fi
 fi
 echo ""
+verdict_exit "$VERDICT"

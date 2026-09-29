@@ -6205,6 +6205,7 @@ var PP_MORE_ROUTES = [
   { href: '/paper-manifests', label: 'Paper manifests (honest debt)', external: true, group: 'honesty', desc: 'Per-paper honest-debt manifests' },
   { href: '/atlas', label: 'Proof Atlas', group: 'physics', desc: 'Every declaration of the Lean source on one GPU map', tip: 'Standalone GPU view: every module and declaration of the Lean source on one polar map' },
   { href: '/chsh', label: 'CHSH explorer', external: true, group: 'physics', desc: 'Drag the angles past the classical bound' },
+  { href: '/explain/spectral-gap', label: 'Spectral gap explainer', external: true, group: 'physics', desc: 'Reveal the infinite tail, then explore a gap certificate: four levels of explanation' },
   { href: '/darwinism', label: 'Quantum Darwinism explorer', external: true, group: 'physics', desc: 'The kernel-graded redundancy simulator' },
   { href: '/growth', label: 'The growing proof (time-lapse)', external: true, group: 'physics', desc: 'The library growing, session by session' },
   { href: '/awareness/live', view: 'awareness-live', label: 'AWARENESS live (A1-A4)', group: 'pulse', desc: 'Four conditions checked against live project data' },
@@ -7099,6 +7100,7 @@ function renderHeader() {
     // does a real navigation. It carries the one icon in the row because it is
     // the one destination that leaves the app shell.
     { href: '/atlas', label: 'Atlas', icon: ATLAS_NAV_ICON, tip: 'Proof Atlas — every module and every declaration of the Lean source on one GPU map' },
+    { href: '/explain/spectral-gap', label: 'Explainer', tip: 'Animated spectral gaps: from intuition to postgraduate mathematics' },
   ];
   var syncHtml = '';
   var isRecent = false;
@@ -7281,6 +7283,7 @@ function initWelcomeCard() {
     + '<div class="welcome-card-prose">A Lean4 formalization of three problems: the <strong>Yang-Mills mass gap</strong> (Clay $1M), Wheeler&#39;s <strong>&quot;It from Bit&quot;</strong>, and the <strong>AWARENESS</strong> structural predicate. Every proof typechecks; the honest-count framework distinguishes genuine work from the rest.</div>'
     + '<div class="welcome-card-actions">'
     + '<a class="welcome-card-action" href="/live">Watch live</a>'
+    + '<a class="welcome-card-action" href="/explain/spectral-gap">Explore a spectral gap</a>'
     + '<button class="welcome-card-action" type="button" id="welcome-cmdk">Search</button>'
     + '</div>'
     + '<div class="kbd-hint-line" style="font-size:10px;color:var(--text3)">Press <kbd style="border:1px solid var(--border2);border-radius:3px;padding:0 3px">/</kbd> any time to search.</div>';
@@ -12751,6 +12754,9 @@ function sec_declarations(ctx) {
   var atlasMod = full.replace(/\\.lean$/, '').split('/').join('.');
   html += '<div style="font-size:9px;color:var(--text3);margin-bottom:4px">' + rows.length + ' declarations — ' + esc(tallyStr)
     + ' · <a href="/atlas?focus=m:' + encodeURIComponent(atlasMod) + '" style="color:var(--purple)" title="See every declaration of this file, with its dependencies, on the Proof Atlas">see these in the Atlas ↗</a></div>';
+  if (full === 'PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean') {
+    html += '<p style="font-size:12px;line-height:1.5"><a href="/explain/spectral-gap?scene=certificate&amp;level=2" style="color:var(--cyan)">Explore spectral gaps in motion ↗</a><br>Connect this proved foundation to a proposed gap certificate. The new certificate is not yet formalized.</p>';
+  }
   html += '<div style="max-height:230px;overflow-y:auto;border:1px solid var(--border);border-radius:4px;padding:2px 0">';
   var lastNs = null;
   rows.forEach(function(d) {

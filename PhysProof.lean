@@ -150,6 +150,7 @@ import PhysProof.Analysis.UnboundedOperator.Spectrum
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Analysis.UnboundedOperator.BorelPVM
 import PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus
+import PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport
 import PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Analysis.UnboundedOperator.DyadicFiltration
@@ -884,7 +885,9 @@ assert_pure_kernel PhysProof.diagOpMax_eq_unbOperatorB
 -- supp(E) ⊆ σ(T): the Mathlib-debt axiom of s258 is a theorem (s913)
 -- ============================================================
 -- `mathlib_debt_spectralMeasure_vanishes_off_spectrum` (ItFromBitBridge.lean) was
--- an axiom from session 258 to session 913. It is now a THEOREM with the same name
+-- an axiom from session 258. The Mac-seat line retired it first, on 2026-09-27
+-- (BorelSpectralSupport.lean; its pins sit after `#lint` below); this line retired it
+-- independently in session 913, and the two lines merged in s913. It is a THEOREM with the same name
 -- and the same statement, proved from the Borel-grade support lemma
 -- (BorelGradeUnbounded.lean §10) — a name-preserving retirement. Two pins, both of
 -- which only this root can make non-vacuously (an environment scan reads only the
@@ -966,3 +969,33 @@ assert_pure_kernel PhysProof.spectralUnitaryGroup_eq_stoneUnitaryB
 -- Known exceptions are suppressed with @[nolint linterName] at their definition site.
 -- Files using @[nolint sorryInDef/barePropField] must import PhysProof.Linter.
 #lint only vacuousDecl sorryInDef barePropField impossibleInstance synTaut checkUnivs in PhysProof
+
+-- Borel unbounded calculus: audit in the complete environment, including sibling imports.
+assert_pure_kernel PhysProof.BorelPVM.unbOperatorB
+assert_pure_kernel PhysProof.BorelPVM.inner_unbOpB
+assert_pure_kernel PhysProof.BorelPVM.eq_unbOperatorB_of_representsBW
+assert_pure_kernel PhysProof.BorelPVM.spectral_theoremB_operator
+assert_pure_kernel PhysProof.BorelPVM.unbOperatorB_isSelfAdjoint
+assert_pure_kernel PhysProof.BorelPVM.norm_unbOpB_sq
+assert_pure_kernel PhysProof.BorelPVM.spectral_correspondenceB
+assert_pure_kernel PhysProof.BorelPVM.idOp_eq_unbOperatorB_dirac_one
+assert_pure_kernel PhysProof.BorelPVM.idOp_ne_unbOperatorB_dirac_neg
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.pvmUnbOperator_eq_unbOperatorB
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.pvmUnbOperator_isSelfAdjoint
+assert_pure_kernel PhysProof.integrable_sq_of_bddAbove_clampIntegrals
+assert_pure_kernel PhysProof.ProjectionValuedMeasure.clampedIntegralUnbounded_eq_pvmUnbOperator
+assert_pure_kernel PhysProof.pvmRepresentsC_iff_pvmRepresentsBorel
+assert_pure_kernel PhysProof.SpectralMeasure.representsBW_toBorelPVM
+assert_pure_kernel PhysProof.SpectralMeasure.toBorelPVM_eq_lift
+assert_pure_kernel PhysProof.SpectralMeasure.ofBorelCalculus
+assert_pure_kernel PhysProof.SpectralMeasure.representsBorel_of_structure
+assert_pure_kernel PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB
+assert_pure_kernel PhysProof.diagOpMax_eq_unbOperatorB
+assert_pure_kernel PhysProof.diagOpMax_representsBW  -- the Mac line pinned this as diag_representsBW; main's name kept at the s913 merge
+
+-- Spectral support retirement: check both the theorem and consumer in the full environment.
+assert_axiom_retired "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+assert_pure_kernel PhysProof.BorelPVM.local_proj_zero_of_resolvent
+assert_pure_kernel PhysProof.SpectralMeasure.proj_eq_zero_of_off_spectrum
+assert_pure_kernel PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum
+assert_pure_kernel PhysProof.bit_implies_it_unconditional

@@ -24,6 +24,7 @@ Usage:
 
 import argparse
 import glob
+import importlib.util
 import json
 import os
 import re
@@ -34,6 +35,16 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _lean_decl_re import AXIOM_RE, MODIFIERS  # noqa: E402
+
+# Use the same code/prose lexer as axiom-stratification.py. Unlike raw
+# delimiter counting, it handles nested comments and multiline diagnostic
+# strings without moving declaration offsets, line numbers, or namespaces.
+_dkte_spec = importlib.util.spec_from_file_location(
+    "_dkte", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         "detect-kernel-trust-extension.py"))
+_dkte = importlib.util.module_from_spec(_dkte_spec)
+_dkte_spec.loader.exec_module(_dkte)
+split_code_and_prose = _dkte.split_code_and_prose
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MATHLIBDEBT_FILE = "PhysProof/Axioms/MathLibDebt.lean"
@@ -60,8 +71,8 @@ def parse_args():
     parser.add_argument("--verbose", action="store_true",
                         help="Verbose progress to stderr")
     parser.add_argument("--self-test", action="store_true",
-                        help="Run inline smoke tests for the regex fallback "
-                             "and exit.")
+                        help="Run inline experiment-parser and axiom-scanner "
+                             "regression tests and exit.")
     return parser.parse_args()
 
 
@@ -70,7 +81,7 @@ def parse_args():
 # ============================================================
 
 def _run_self_test():
-    """Smoke tests for `_regex_extract_experiment_entries`.
+    """Regression tests for experiment parsing and axiom source scanning.
 
     Added in session 269 per session-268 Part-A audit. Verifies that a
     malformed `@experiment` YAML block still produces at least a
@@ -184,15 +195,54 @@ def _run_self_test():
     _assert("PhysProof.GUT" in opened, f"case 8b: {opened}")
     _assert("PhysProof.GUT.Spin10" in opened, f"case 8c: {opened}")
 
-    # Case 9: find_axiom_usage isolates truly-dead axiom.
-    # Build a minimal fixture via monkeypatching is overkill here; skip.
+    # Case 9: census ignores prose while retaining names AND source lines.
+    # The continuation lines below reproduce the diagnostic-string false
+    # positives in Linter.lean and Util/AxiomCarriers.lean.
+    import tempfile
+    from pathlib import Path
+
+    sample = (
+        'namespace PhysProof\n'
+        'axiom before : Nat\n'
+        'def diagnostic := m!"definition body contains `sorry` \\\n'
+        '  axiom contagion. Downstream code inheriting this value gets an \\\n'
+        '  invisible sorry dependency."\n'
+        'def diagnostic2 := "Check spelling, or whether the \\\n'
+        '  axiom was renamed or retired."\n'
+        '/- outer comment with "quoted text"\n'
+        '  /- nested comment -/\n'
+        'axiom hiddenInComment : Nat\n'
+        'namespace Fake\n'
+        '-/\n'
+        '-- /- misleading block opener in line comment\n'
+        'def delimiter := "/- escaped quote \\" -- still a string"\n'
+        '@[irreducible] private axiom after : Nat\n'
+        'end PhysProof\n'
+    )
+    global PROJECT_DIR
+    old_project_dir = PROJECT_DIR
+    try:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            PROJECT_DIR = temp_dir
+            fixture = Path(temp_dir) / 'PhysProof' / 'Fixture.lean'
+            fixture.parent.mkdir()
+            fixture.write_text(sample)
+            found = find_axiom_declarations()
+    finally:
+        PROJECT_DIR = old_project_dir
+    expected = [('PhysProof.before', 2), ('PhysProof.after', 15)]
+    actual = [(a['name'], a['line']) for a in found]
+    _assert(actual == expected, f"case 9 census: {actual!r}, expected {expected!r}")
+    regions = _find_axiom_decl_regions(sample)
+    _assert([(sl, name) for sl, _, name in regions] == [(2, 'before'), (15, 'after')],
+            f"case 9 regions: {regions!r}")
 
     if failures:
         print("SELF-TEST FAILED:", file=sys.stderr)
         for f in failures:
             print(f"  - {f}", file=sys.stderr)
         return 1
-    print("SELF-TEST PASSED (8 cases)", file=sys.stderr)
+    print("SELF-TEST PASSED (9 cases)", file=sys.stderr)
     return 0
 
 
@@ -227,24 +277,9 @@ def find_axiom_declarations(verbose=False):
         except OSError:
             continue
 
+        content, _ = split_code_and_prose(content)
         for m in axiom_re.finditer(content):
             name = m.group("name")
-            # Skip if this is inside a comment block -- check for the
-            # pattern "axiom" appearing inside /- ... -/ or after --
-            line_start = content.rfind('\n', 0, m.start()) + 1
-            line_text = content[line_start:m.end()]
-
-            # Check if inside a block comment
-            # Count /- and -/ before this position
-            prefix = content[:m.start()]
-            open_comments = prefix.count('/-') - prefix.count('-/')
-            if open_comments > 0:
-                continue
-
-            # Check if after -- on the same line
-            line_prefix = content[line_start:m.start()]
-            if '--' in line_prefix:
-                continue
 
             # Compute line number
             line_num = content[:m.start()].count('\n') + 1
@@ -605,8 +640,9 @@ def _find_axiom_decl_regions(content):
     of the axiom's name is treated as part of its declaration, not as
     external usage.
 
-    Skips matches inside block or line comments.
+    Skips matches inside comments and string literals, preserving positions.
     """
+    content, _ = split_code_and_prose(content)
     regions = []
     axiom_re = AXIOM_RE  # canonical census regex — includes `private axiom`
     terminator_re = re.compile(
@@ -615,12 +651,6 @@ def _find_axiom_decl_regions(content):
         r'namespace|section|end|opaque|abbrev)\s'
     )
     for m in axiom_re.finditer(content):
-        prefix = content[:m.start()]
-        if prefix.count('/-') > prefix.count('-/'):
-            continue
-        line_start = content.rfind('\n', 0, m.start()) + 1
-        if '--' in content[line_start:m.start()]:
-            continue
         start_line = content[:m.start()].count('\n') + 1
         rest = content[m.end():]
         end_match = terminator_re.search(rest)

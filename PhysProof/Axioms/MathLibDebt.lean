@@ -763,6 +763,9 @@ def mathlibDebtItems : List String :=
       --     and a computable characteristic-polynomial path for
       --     rational Hamiltonian descriptions. Five upstream gaps are
       --     itemized in the axiom docstring.
+    -- RETIRED 2026-09-27 on the Mac-seat line (BorelSpectralSupport.lean,
+    -- SpectralMeasure.proj_eq_zero_of_off_spectrum) and independently in s913 on
+    -- this line; the lines merged in s913 and both proofs are kept. The s913 note:
     -- RETIRED s913: `mathlib_debt_spectralMeasure_vanishes_off_spectrum` (session 258,
     -- ledgered s647) — the "supp(E) ⊆ σ(T)" half of the spectral theorem, Reed-Simon
     -- Vol. I Thm VII.2 — is a THEOREM since s913, same name and same statement

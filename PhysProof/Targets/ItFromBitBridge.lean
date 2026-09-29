@@ -482,8 +482,17 @@ theorem below — the other half of the spectral theorem (σ(T) = supp(E)).
 It was a Mathlib-debt axiom from session 258 to session 913; it is now
 proved in-house from the Borel-grade unbounded calculus. -/
 
-/-- **PROVED (session 913) — formerly a Mathlib-debt axiom (session 258):** the
+/-- **PROVED — formerly a Mathlib-debt axiom (session 258):** the
     spectral measure vanishes off the spectrum.
+
+    **Provenance.** Retired twice, independently, before the two lines of the
+    repository met: first on 2026-09-27 on the Mac-seat line, by a resolvent bound, a
+    sharp band estimate on the true domain and scalar-measure support
+    (`SpectralMeasure.proj_eq_zero_of_off_spectrum`, `BorelSpectralSupport.lean`); then on
+    2026-09-29 on this line (session 913), by the countable band cover of
+    `BorelGradeUnbounded.lean` §10. The lines merged in s913. The body below is the s913
+    route; the Mac-line theorem is kept and pinned in `PhysProof.lean`, so the fact has two
+    independent kernel-checked proofs.
 
     If no real number in `(a, b)` lies in `σ(T)`, then `E.pvm.proj` is
     zero on any subset of `(a, b)`.

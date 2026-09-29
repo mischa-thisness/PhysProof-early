@@ -31,7 +31,7 @@ would have written.
 > dashboard serves. You can see, at the resolution of individual
 > theorems, exactly what is proved versus what is asserted.
 >
-> <!-- AUTO-STATE:axioms -->149 axioms<!-- /AUTO-STATE:axioms --> classified in the stratification ledger live with epistemic level + named
+> <!-- AUTO-STATE:axioms -->148 axioms<!-- /AUTO-STATE:axioms --> classified in the stratification ledger live with epistemic level + named
 > retirement plan per item. The mass gap retires when its
 > in-house construction-stack closes; the AWARENESS capstone
 > retired its four instance-specific axioms to stub-witness
@@ -127,7 +127,7 @@ about it" framings.
 > modal showing this breakdown live. We refuse the headline
 > count "proofs done."
 >
-> We publish our axioms. <!-- AUTO-STATE:axioms -->149 axioms<!-- /AUTO-STATE:axioms --> classified, each at one of four
+> We publish our axioms. <!-- AUTO-STATE:axioms -->148 axioms<!-- /AUTO-STATE:axioms --> classified, each at one of four
 > epistemic levels, each with a named retirement plan. The
 > Mathlib-debt axiom registry is at
 > `PhysProof/Axioms/MathLibDebt.lean`.

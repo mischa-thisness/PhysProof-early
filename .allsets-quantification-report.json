@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-19T22:51:44.949827+00:00",
+  "generated": "2026-09-28T00:04:19.153510+00:00",
   "positive_controls_present": true,
   "known_structures": {
     "ProjectionValuedMeasure": {
@@ -80,11 +80,6 @@
       "reason": "statement names flagged structure WightmanTheory",
       "note": "TRANSITIVE via WightmanTheory (frontier placeholder, Tier-4 honest-opaque pattern). No independent defect."
     },
-    "mathlib_debt_spectralMeasure_vanishes_off_spectrum": {
-      "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "reason": "statement names flagged structure SpectralMeasure",
-      "note": "TRANSITIVE via SpectralMeasure. Its own statement is about vanishing off the spectrum \u2014 which is exactly the tie the decorative parameter fails to impose, so this axiom is currently carrying by assumption what the type should carry by construction. Disposition: the represents field landed s771 \u2014 the revisit is now unblocked (the axiom may be restatable over the tie; queue item, not ceremony scope)."
-    },
     "constructive_yang_mills_existence_axiom": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
       "reason": "statement names flagged structure WightmanTheory",
@@ -93,7 +88,7 @@
   },
   "summary": {
     "known": 4,
-    "triaged": 11,
+    "triaged": 10,
     "new": 1
   }
 }

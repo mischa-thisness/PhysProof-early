@@ -91,26 +91,49 @@ def get_sorry_counts():
 
 
 def get_build_status():
-    """Check build status from trace file or .build-status."""
-    # Check .build-status file first
-    if BUILD_STATUS_FILE.is_file():
-        try:
-            content = BUILD_STATUS_FILE.read_text().strip()
-            mtime = BUILD_STATUS_FILE.stat().st_mtime
-            age = int(time.time() - mtime)
-            status = "clean" if "clean" in content.lower() or "success" in content.lower() else "broken"
-            return status, age
-        except Exception:
-            pass
-    # Fall back to build trace
-    if BUILD_TRACE.is_file():
-        try:
-            mtime = BUILD_TRACE.stat().st_mtime
-            age = int(time.time() - mtime)
-            return "clean", age
-        except Exception:
-            pass
-    return "unknown", 0
+    """Report verified whole-tree evidence, never infer success from a trace.
+
+    The wrapper removes its exit sidecar when starting and refreshes the clean
+    stamp only after a successful full build. A targeted success cannot renew
+    that certificate; a newer failure or incomplete attempt overrides it.
+    """
+    try:
+        stamp = PROJECT_ROOT / '.build-clean-stamp'
+        verified = stamp.stat().st_mtime if stamp.is_file() else None
+        log = PROJECT_ROOT / '.last-build-output'
+        target = PROJECT_ROOT / '.last-build-output.target'
+        result = PROJECT_ROOT / '.last-build-output.exit'
+        attempts = [p.stat().st_mtime for p in (log, target, result) if p.is_file()]
+        latest = max(attempts, default=0)
+        age = max(0, int(time.time() - latest)) if latest else 0
+        if attempts:
+            if not result.is_file():
+                return 'unknown', age  # running or interrupted: not a success
+            completed = result.stat().st_mtime
+            code = result.read_text().strip()
+            if completed < latest or not re.fullmatch(r'[0-9]+', code) or int(code) > 255:
+                return 'unknown', age
+            if int(code) != 0 and (verified is None or completed >= verified):
+                return 'broken', max(0, int(time.time() - completed))
+        if verified is None:
+            return 'unknown', age
+        age = max(0, int(time.time() - verified))
+        required = [PROJECT_ROOT / name for name in
+                    ('PhysProof.lean', 'lake-manifest.json', 'lean-toolchain')]
+        if (not (PROJECT_ROOT / 'PhysProof').is_dir()
+                or not all(p.is_file() for p in required)
+                or not any((PROJECT_ROOT / name).is_file() for name in
+                           ('lakefile.lean', 'lakefile.toml'))):
+            return 'unknown', age
+        sources = list((PROJECT_ROOT / 'PhysProof').rglob('*.lean'))
+        sources += [PROJECT_ROOT / name for name in
+                    ('PhysProof.lean', 'lakefile.lean', 'lakefile.toml',
+                     'lake-manifest.json', 'lean-toolchain')]
+        if any(p.is_file() and p.stat().st_mtime > verified for p in sources):
+            return 'unknown', age
+        return 'clean', age
+    except (OSError, ValueError):
+        return 'unknown', 0
 
 
 def sum_output_tokens(session_id, main_jsonl):

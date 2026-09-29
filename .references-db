@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-25T19:21:21.649706",
+  "generated": "2026-09-27T18:00:34.550725",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -2142,6 +2142,14 @@
         "svg": null
       }
     },
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean": {
+      "plain": {
+        "text": "An energy filter may amplify high energies without any fixed ceiling. It acts\nonly on states whose amplified output still has finite norm. Increasing finite cutoffs\nconverge to that operator, and the clamp and truncation recipes give the same\nanswer on exactly the same states. Self-adjointness also verifies that the\nadjoint has no extra states hidden outside this domain.",
+        "confidence": 94,
+        "breaks": null,
+        "svg": null
+      }
+    },
     "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean": {
       "narrative": "The all-sets `ProjectionValuedMeasure` structure demands `proj : Set \u211d \u2192\nOrthogonalProjection H` with multiplicativity and \u03c3-additivity quantified over\nARBITRARY sets. Session 733's recon found this is not an innocent generality:\nfor multiplication by the coordinate on L\u00b2[0,1], an all-sets representing PVM\nwould induce a \u03c3-additive total-mass-1 extension of Lebesgue measure to every\nsubset of [0,1] vanishing on singletons \u2014 impossible under CH\n(Banach\u2013Kuratowski 1929), and of real-valued-measurable-cardinal strength in\nZFC (Ulam 1930). The two spectral axioms stated over that structure\n(`spectralPVM_exists_axiom`, `spectral_theorem_axiom`) are therefore not the\ntextbook theorem: they are unprovable-in-ZFC statements wearing its coat.\n\nThis file is Stage 0 of the supersession program\n(`META/spectral-general-case-program-2026-07-23.md`): the ADDITIVE parallel\nstructure `BorelPVM` whose `proj` takes a `MeasurableSet` witness, plus the\nport of the D5 scalar/polarization/complex-measure layer (the ~730-LOC public\ndrawer of `SpectralMeasure.lean`, whose proofs only ever sample measurable\nsets \u2014 which is why they transfer) and the dyadic `stepApprox` (whose `Ico`\ncells carry `measurableSet_Ico` for free). Every all-sets PVM restricts to a\n`BorelPVM` (`ProjectionValuedMeasure.toBorelPVM`), so the diagonal program's\ninstances flow through untouched; by \u00a70 of the program bank NO map goes the\nother way \u2014 an all-sets extension of a Borel PVM cannot exist in general, and\nnone is attempted here.\n\nThe old structure, its axioms, and its consumers are untouched (additive-only\nmandate). Stage 1 constructs the bounded spectral PVM at this grade via\nRiesz\u2013Markov, superseding the existence axiom with a theorem.",
       "plain": {
@@ -2149,6 +2157,14 @@
         "confidence": 78,
         "breaks": "\"No instrument can exist\" is relative to ZFC+CH (Banach\u2013Kuratowski), not engineering; \"surveyable\" stands in for the Borel \u03c3-algebra, whose closure laws have no coastline counterpart.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M10 24 q6 -10 14 -4 t12 2 q6 8 -2 12 q-10 6 -18 0 q-8 -4 -6 -10 z\" stroke=\"var(--red)\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"10\" y1=\"14\" x2=\"36\" y2=\"38\" stroke=\"var(--red)\"/>\n  <line x1=\"36\" y1=\"14\" x2=\"10\" y2=\"38\" stroke=\"var(--red)\"/>\n  <text x=\"6\" y=\"48\" font-size=\"6\" fill=\"var(--red)\" stroke=\"none\">every conceivable region</text>\n  <rect x=\"48\" y=\"16\" width=\"24\" height=\"18\" rx=\"2\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <path d=\"M52 26 L57 31 L68 20\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <text x=\"46\" y=\"44\" font-size=\"6\" fill=\"var(--green)\" stroke=\"none\">surveyable (Borel)</text>\n  <line x1=\"12\" y1=\"60\" x2=\"68\" y2=\"60\" stroke=\"var(--text3)\"/>\n  <text x=\"10\" y=\"72\" font-size=\"7\" fill=\"var(--text3)\" stroke=\"none\">the corrected spec - all any theorem used</text></svg>"
+      }
+    },
+    "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean": {
+      "plain": {
+        "text": "A spectral filter cannot find weight in a band outside the operator's spectrum.\nThe proof compares two estimates for a state selected by a narrow band: the\nbounded inverse demands more shifted output than that band permits. The only\npossibility is zero selected state. Measure support joins these local facts\nacross the interval; existing projection laws handle all its subsets.",
+        "confidence": 97,
+        "breaks": null,
+        "svg": null
       }
     },
     "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean": {
@@ -22580,7 +22596,7 @@
   "stats": {
     "files_with_references": 276,
     "files_with_narratives": 361,
-    "files_with_plain": 415,
+    "files_with_plain": 417,
     "total_entries": 1319,
     "by_type": {
       "PAPER": 1103,

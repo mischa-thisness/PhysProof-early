@@ -284,7 +284,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-25T19:24:05-06:00 -->
+<!-- Last updated: 2026-09-27T18:12:19-06:00 -->
 
 ## Current Project State
 
@@ -320,11 +320,11 @@ Build completed successfully.
        912 sessions
 
 ### Next Priority
-1. **Land the Borel-grade unbounded calculus, Units 0–3 of `META/s912-unbounded-scope/PLAN.md`.**
-   New leaf `BorelGradeUnbounded.lean`, importing BorelGradeCalculus + SpectralUniqueness.
-   Place it below StonesTheorem, and move the Fatou half of the clamp domain down from
-   StonesTheorem. Units 1–3 go in one commit so `unbOperatorB` is born identified with
-   `pvmUnbOperator` and the clamp calculus. Re-run the probes after a full build first;
-   use `lake build` in a worktree for the two-file change.
-2. **Probe the Borel-grade support lemma** (resolvent point ⇒ E(band) = 0) before claiming
+1. **Scope the Borel-grade Stone forward port and group uniqueness proof.**
+   The spectral-support axiom has now been retired at its original type in the
+   September 27 support continuation below.
+   The bounded and unbounded calculi now supply the operators; the exponential group's
+   generator identification and uniqueness remain unproved steps, not retired axioms.
+2. **Revise the objectivity-geometry paper's non-claim 3** (Papers/objectivity-geometry/index.html
+   383–388 and its dashboard mirror). It must carry the new witness AND the counter-model:
 - …(truncated — see latest journal)
