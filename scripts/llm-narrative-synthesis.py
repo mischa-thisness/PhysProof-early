@@ -2,9 +2,10 @@
 """
 llm-narrative-synthesis.py — Deep narrative synthesis across recent sessions.
 
-Feeds the `claude -p` CLI a curated digest (last N journals, last M heartbeats,
-cross-session event patterns, open-sorry state) and asks it to produce a
-long-form thematic synthesis for the next session's BRIEF tier.
+Feeds the `claude -p` CLI a curated digest (last N journals, the commit log since
+the newest journal, last M heartbeats, cross-session event patterns, open-sorry
+state) and asks it to produce a long-form thematic synthesis for the next
+session's BRIEF tier.
 
 Why this exists
 ---------------
@@ -148,6 +149,44 @@ def journal_files(n: int) -> List[Path]:
             pairs.append((int(m.group(1)), f))
     pairs.sort(key=lambda x: x[0])
     return [p for _, p in pairs[-n:]]
+
+
+def commits_since_newest_journal(head: str = "HEAD", max_lines: int = 40) -> str:
+    """Commit subjects from the commit that ADDED the newest journal up to
+    `head`, oldest first (s913). A session that lands work and ends before
+    `make end` writes its journal is visible ONLY here: the s913 briefing,
+    built from journals alone, graded the Borel-grade unbounded calculus
+    "pending, not ignored: no journal records it landed or attempted" while
+    commit 000be0c94 had landed it four days earlier. Keyed on the adding
+    commit, not the last one to touch the file, so a later session editing
+    an old journal cannot hide the commits in between. Returns "" when there
+    is no journal or git is unavailable, and a one-line "none" when nothing
+    was committed after the journal, so the model can tell "nothing landed"
+    from "not looked"."""
+    files = journal_files(1)
+    if not files:
+        return ""
+    rel = files[-1].relative_to(PROJECT_DIR).as_posix()
+
+    def _git(*argv: str) -> str:
+        r = subprocess.run(["git", *argv], cwd=str(PROJECT_DIR), capture_output=True,
+                           text=True, timeout=30, check=False)
+        return r.stdout.strip() if r.returncode == 0 else ""
+
+    try:
+        added = _git("log", "--diff-filter=A", "--format=%H", head, "--", rel).splitlines()
+        base = added[-1] if added else _git("log", "-1", "--format=%H", head, "--", rel)
+        if not base:
+            return ""
+        log = _git("log", "--reverse", "--format=%h %ad %s", "--date=short", f"{base}..{head}")
+    except Exception:
+        return ""
+    lines = [ln for ln in log.splitlines() if ln.strip()]
+    if not lines:
+        return f"- none — nothing committed after {rel} was added"
+    shown = lines[-max_lines:]
+    head_note = [f"- _(+{len(lines) - len(shown)} older commits not shown)_"] if len(lines) > len(shown) else []
+    return "\n".join(head_note + [f"- {ln[:240]}" for ln in shown])
 
 
 def trim_journal(body: str, max_chars: int = 9000) -> str:
@@ -504,6 +543,11 @@ def build_digest(n_journals: int, m_heartbeats: int) -> str:
             if trimmed:
                 chunks.append(f"\n### Session {sess}\n\n{trimmed}")
 
+    commits = commits_since_newest_journal(head=os.environ.get("NARRATIVE_GIT_HEAD", "HEAD"))
+    if commits:
+        chunks.append("\n## Commits since the newest journal was added (oldest→newest; "
+                      "work a session landed but never journaled appears ONLY here)\n\n" + commits)
+
     hb = heartbeat_digest_output(m_heartbeats)
     if hb:
         chunks.append("\n## Heartbeat digest (Claude's own prior voice, most-recent first)\n\n" + hb)
@@ -555,7 +599,7 @@ def build_digest(n_journals: int, m_heartbeats: int) -> str:
         chunks.append("\n## Previous session's narrative (continuity — note what "
                       "resolved, churned, or reversed; do NOT repeat it verbatim. "
                       "You MUST grade its 'build on' recommendations against what "
-                      "the journals show actually happened)\n\n" + prev)
+                      "the journals and the commit log show actually happened)\n\n" + prev)
 
     digest = "\n".join(chunks).strip()
     # Hard cap
@@ -572,8 +616,8 @@ see only their own file. Your unique value is CROSS-SOURCE sight: threads no
 single scanner can see, and contradictions between sources that each look
 fine alone.
 
-The inputs below are: last journals (trimmed), last heartbeats ("to the next
-me"), cross-session event digest, open koans, the sorry-db snapshot, the
+The inputs below are: last journals (trimmed), the commit log since the
+newest journal, last heartbeats ("to the next me"), cross-session event digest, open koans, the sorry-db snapshot, the
 scanner-ranked targets with fatigue flags, the trust-factor distribution,
 live honesty-detector findings, open governance proposals, the
 process-experiment ledger, the session-objective partition (fresh primary vs
@@ -590,8 +634,11 @@ What's the center of gravity? What's settling vs. what's shifting?
 ### Threads across the last 10 sessions
 5-8 bullets. **The FIRST bullet is mandatory calibration**: grade the
 previous narrative's "What this session should build on" against what the
-journals show actually happened — followed / ignored / reversed, with
-citations. (If no previous narrative is provided, say so in one line.)
+journals and the commit log show actually happened — followed / ignored /
+reversed, with citations. (If no previous narrative is provided, say so in
+one line.) A session that ends before writing its journal is visible only in
+the commit log: never call work pending or unattempted when a commit subject
+shows it landed — cite the commit hash instead.
 Remaining bullets are thematic threads with evidence spans. Prioritize
 threads the scanner sections can't see: tone shifts, shape-of-work changes,
 emerging capstones, reversals, and detector findings that rhyme with older
