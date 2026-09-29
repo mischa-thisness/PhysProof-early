@@ -1,0 +1,19 @@
+'PhysProof.BorelPVM.unbOperatorB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.inner_unbOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.unbOperatorB_isSelfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.spectral_theoremB_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.spectral_correspondenceB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.clampedIntegralUnbounded_eq_pvmUnbOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.diagOpMax_eq_unbOperatorB' depends on axioms: [propext, Classical.choice, Quot.sound]
+META/s913-verify/mutate/ctrl_00_instrument.lean:1138:0: error: Not a definitional equality: the left-hand side
+  1
+is not definitionally equal to the right-hand side
+  2
+META/s913-verify/mutate/ctrl_00_instrument.lean:1138:44: error: Type mismatch
+  rfl
+has type
+  ?m.7 = ?m.7
+but is expected to have type
+  1 = 2

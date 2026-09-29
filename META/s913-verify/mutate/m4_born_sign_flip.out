@@ -1,0 +1,12 @@
+META/s913-verify/mutate/m4_born_sign_flip.lean:397:77: error: unsolved goals
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+f : ℝ → ℂ
+hf : Measurable f
+x : H
+hx : x ∈ E.unbDomainB f
+⊢ ∫ (t : ℝ), f t ∂E.scalarPVMMeasureB x = -∫ (t : ℝ), f t ∂E.scalarPVMMeasureB x
+rc=1

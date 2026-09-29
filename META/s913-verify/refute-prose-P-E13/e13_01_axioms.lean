@@ -1,0 +1,14 @@
+import PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
+
+open PhysProof
+
+#check @BorelPVM.spectral_theoremB_operator
+#check @BorelPVM.spectral_correspondenceB
+#print axioms BorelPVM.spectral_theoremB_operator
+#print axioms BorelPVM.spectral_correspondenceB
+#print axioms BorelPVM.unbOperatorB_isSelfAdjoint
+#print axioms BorelPVM.unbOperatorB
+#print axioms ProjectionValuedMeasure.pvmUnbOperator_eq_unbOperatorB
+#print axioms ProjectionValuedMeasure.clampedIntegralUnbounded_eq_unbOperatorB
+#print axioms diagOpMax_eq_unbOperatorB
+#print axioms BorelPVM.integralBoundedB_eq_offDiagOpB

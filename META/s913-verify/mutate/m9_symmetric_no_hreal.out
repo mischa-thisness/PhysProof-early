@@ -1,0 +1,26 @@
+META/s913-verify/mutate/m9_symmetric_no_hreal.lean:414:23: error(lean.unknownIdentifier): Unknown identifier `hreal`
+META/s913-verify/mutate/m9_symmetric_no_hreal.lean:520:53: error: Application type mismatch: The argument
+  idℂ_real
+has type
+  ∀ (t : ℝ), (starRingEnd ℂ) (idℂ t) = idℂ t
+but is expected to have type
+  ?m.134 ∈ E.unbDomainB idℂ
+in the application
+  unbOpB_symmetric E idℂ idℂ_measurable idℂ_real
+META/s913-verify/mutate/m9_symmetric_no_hreal.lean:692:41: error: Application type mismatch: The argument
+  hreal
+has type
+  ∀ (t : ℝ), (starRingEnd ℂ) (f t) = f t
+but is expected to have type
+  ?m.69 ∈ E.unbDomainB f
+in the application
+  unbOpB_symmetric E f hf hreal
+META/s913-verify/mutate/m9_symmetric_no_hreal.lean:738:46: error: Application type mismatch: The argument
+  idℂ_real
+has type
+  ∀ (t : ℝ), (starRingEnd ℂ) (idℂ t) = idℂ t
+but is expected to have type
+  ?m.88 ∈ E.unbDomainB idℂ
+in the application
+  unbOpB_symmetric E idℂ idℂ_measurable idℂ_real
+rc=1

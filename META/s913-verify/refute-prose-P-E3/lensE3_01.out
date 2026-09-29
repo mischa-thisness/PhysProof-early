@@ -1,0 +1,19 @@
+@SpectralMeasure.ofBorelCalculus : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        (E : ProjectionValuedMeasure H) → SpectralMeasure (E.pvmUnbOperator idℂ idℂ_measurable) ⋯
+@ProjectionValuedMeasure.pvmUnbOperator_isSelfAdjoint : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+  (hf : Measurable f), (∀ (t : ℝ), (starRingEnd ℂ) (f t) = f t) → (E.pvmUnbOperator f hf).IsSelfAdjoint
+@pvmRepresentsC_iff_pvmRepresentsBorel : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : UnboundedOperator H) (pvm : ProjectionValuedMeasure H),
+  PVMRepresentsC T pvm ↔ PVMRepresentsBorel T pvm
+'PhysProof.SpectralMeasure.ofBorelCalculus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SpectralMeasure.representsBorel_of_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ProjectionValuedMeasure.pvmUnbOperator_isSelfAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.pvmRepresentsC_iff_pvmRepresentsBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'e3_model_representsBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'e3_model_representsBorel_direct' depends on axioms: [propext, Classical.choice, Quot.sound]

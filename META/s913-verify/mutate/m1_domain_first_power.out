@@ -1,0 +1,58 @@
+META/s913-verify/mutate/m1_domain_first_power.lean:294:90: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ E.unbDomainB f
+but is expected to have type
+  Integrable (fun t => ‖f t‖ ^ 2) (E.scalarPVMMeasureB x)
+in the application
+  cauchySeq_offDiagOpB_symTrunc E f hf x hx
+META/s913-verify/mutate/m1_domain_first_power.lean:318:4: error: Application type mismatch: The argument
+  Measurable.aestronglyMeasurable (Measurable.pow_const (Measurable.norm hf) 2)
+has type
+  AEStronglyMeasurable (fun x => ‖f x‖ ^ 2) ?m.66
+but is expected to have type
+  AEStronglyMeasurable (fun t => ‖f t‖) (E.scalarPVMMeasureB x)
+in the application
+  Integrable.mono' (integrable_const (C ^ 2))
+    (Measurable.aestronglyMeasurable (Measurable.pow_const (Measurable.norm hf) 2))
+META/s913-verify/mutate/m1_domain_first_power.lean:343:72: error: Type mismatch
+  hx
+has type
+  x ∈ E.unbDomainB f
+but is expected to have type
+  Integrable (fun t => ‖f t‖ ^ 2) (E.scalarPVMMeasureB x)
+META/s913-verify/mutate/m1_domain_first_power.lean:441:4: error: Application type mismatch: The argument
+  Measurable.aestronglyMeasurable (Measurable.pow_const (Measurable.norm hf) 2)
+has type
+  AEStronglyMeasurable (fun x => ‖f x‖ ^ 2) ?m.99
+but is expected to have type
+  AEStronglyMeasurable (fun t => ‖f t‖) ((E.scalarPVMMeasureB x).restrict (symBddSet f n))
+in the application
+  Integrable.mono' (integrable_const (↑n ^ 2))
+    (Measurable.aestronglyMeasurable (Measurable.pow_const (Measurable.norm hf) 2))
+META/s913-verify/mutate/m1_domain_first_power.lean:511:4: error: `simp` made no progress
+META/s913-verify/mutate/m1_domain_first_power.lean:670:6: error: Type mismatch
+  Tendsto.pow (Tendsto.comp (Continuous.tendsto continuous_norm (f t)) (symTrunc_tendsto f t)) 2
+has type
+  Tendsto (fun x => ((fun a => ‖a‖) ∘ fun n => symTrunc f n t) x ^ 2) atTop (nhds (‖f t‖ ^ 2))
+but is expected to have type
+  Tendsto (fun n => (fun n t => ‖symTrunc f n t‖ ^ 2) n t) atTop (nhds ‖f t‖)
+META/s913-verify/mutate/m1_domain_first_power.lean:718:73: error: Type mismatch
+  hx
+has type
+  x ∈ E.unbDomainB f
+but is expected to have type
+  Integrable (fun t => ‖f t‖ ^ 2) (E.scalarPVMMeasureB x)
+META/s913-verify/mutate/m1_domain_first_power.lean:733:4: error: `simp` made no progress
+META/s913-verify/mutate/m1_domain_first_power.lean:792:61: error: unsolved goals
+case h
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : ProjectionValuedMeasure H
+f : ℝ → ℂ
+x : H
+⊢ Integrable (fun t => ‖f t‖ ^ 2) (E.toBorelPVM.scalarPVMMeasureB x) ↔
+    Integrable (fun t => ‖f t‖) (E.toBorelPVM.scalarPVMMeasureB x)
+rc=1

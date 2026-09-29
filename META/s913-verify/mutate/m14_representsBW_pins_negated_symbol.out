@@ -1,0 +1,55 @@
+META/s913-verify/mutate/m14_representsBW_pins_negated_symbol.lean:527:16: error: Application type mismatch: The argument
+  (hmem x).mp hx
+has type
+  x ∈ E.unbDomainB idℂ
+but is expected to have type
+  x ∈ (E.unbOperatorB (fun t => -idℂ t) ⋯).domain
+in the application
+  ⟨x, ⋯⟩
+META/s913-verify/mutate/m14_representsBW_pins_negated_symbol.lean:532:29: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ (E.unbOperatorB (fun t => -idℂ t) ⋯).domain
+but is expected to have type
+  x ∈ E.unbDomainB idℂ
+in the application
+  (hmem x).mpr hx
+META/s913-verify/mutate/m14_representsBW_pins_negated_symbol.lean:534:38: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ (E.unbOperatorB (fun t => -idℂ t) ⋯).domain
+but is expected to have type
+  x ∈ E.unbDomainB idℂ
+in the application
+  (hmem x).mpr hx
+META/s913-verify/mutate/m14_representsBW_pins_negated_symbol.lean:544:17: error: Application type mismatch: The argument
+  eq_unbOperatorB_of_representsBW T hsa E hE
+has type
+  T = E.unbOperatorB (fun t => -idℂ t) ⋯
+but is expected to have type
+  T = E.unbOperatorB idℂ idℂ_measurable
+in the application
+  ⟨hE, eq_unbOperatorB_of_representsBW T hsa E hE⟩
+META/s913-verify/mutate/m14_representsBW_pins_negated_symbol.lean:556:2: error: Type mismatch
+  eq_unbOperatorB_of_representsBW UnboundedOperator.idOp UnboundedOperator.idOp_isSelfAdjoint (dirac 1)
+    BoundedTransformLift.representsBW_dirac_one_idOp
+has type
+  UnboundedOperator.idOp = (dirac 1).unbOperatorB (fun t => -idℂ t) ⋯
+but is expected to have type
+  UnboundedOperator.idOp = (dirac 1).unbOperatorB idℂ idℂ_measurable
+META/s913-verify/mutate/m14_representsBW_pins_negated_symbol.lean:763:26: error: Application type mismatch: The argument
+  Eq.symm (eq_unbOperatorB_of_representsBW T hsa E hE)
+has type
+  E.unbOperatorB (fun t => -idℂ t) ⋯ = T
+but is expected to have type
+  ↑((fun E => ⟨E.unbOperatorB idℂ idℂ_measurable, ⋯⟩) E) = ↑⟨T, hsa⟩
+in the application
+  Subtype.ext (Eq.symm (eq_unbOperatorB_of_representsBW T hsa E hE))
+META/s913-verify/mutate/m14_representsBW_pins_negated_symbol.lean:1106:2: error: Type mismatch
+  BorelPVM.eq_unbOperatorB_of_representsBW (diagOpMax lam) (diagOpMax_isSelfAdjoint_direct lam)
+    (diagPVM stdHilbertBasis lam).toBorelPVM (diagOpMax_representsBW lam (diagOpMax_isSelfAdjoint_direct lam))
+has type
+  diagOpMax lam = (diagPVM stdHilbertBasis lam).toBorelPVM.unbOperatorB (fun t => -idℂ t) ⋯
+but is expected to have type
+  diagOpMax lam = (diagPVM stdHilbertBasis lam).toBorelPVM.unbOperatorB idℂ idℂ_measurable
+rc=1

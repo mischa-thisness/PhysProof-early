@@ -1,0 +1,4 @@
+import PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
+#check @PhysProof.UnboundedOperator.resolvent_left_inverse
+#check @PhysProof.UnboundedOperator.diagOpMax_mem_resolventSet
+#check @PhysProof.diagOpMax_mem_resolventSet

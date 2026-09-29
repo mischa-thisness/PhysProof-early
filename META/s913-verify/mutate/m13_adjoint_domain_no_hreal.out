@@ -1,0 +1,10 @@
+META/s913-verify/mutate/m13_adjoint_domain_no_hreal.lean:647:23: error(lean.unknownIdentifier): Unknown identifier `hreal`
+META/s913-verify/mutate/m13_adjoint_domain_no_hreal.lean:700:45: error: Application type mismatch: The argument
+  hreal
+has type
+  ∀ (t : ℝ), (starRingEnd ℂ) (f t) = f t
+but is expected to have type
+  ∀ x ∈ E.unbDomainB f, inner ℂ ?m.118 (E.unbOpB f hf x) = inner ℂ ?m.119 x
+in the application
+  mem_unbDomainB_of_adjoint E f hf hreal
+rc=1

@@ -1,0 +1,8 @@
+META/s913-verify/mutate/m11_isometry_first_power.lean:722:35: error: Type mismatch
+  Tendsto.pow (Tendsto.comp (Continuous.tendsto continuous_norm (f t)) (symTrunc_tendsto f t)) 2
+has type
+  Tendsto (fun x => ((fun a => ‖a‖) ∘ fun n => symTrunc f n t) x ^ 2) atTop (nhds (‖f t‖ ^ 2))
+but is expected to have type
+  Tendsto (fun n => ‖symTrunc f n t‖ ^ 2) atTop (nhds ‖f t‖)
+META/s913-verify/mutate/m11_isometry_first_power.lean:736:4: error: `simp` made no progress
+rc=1

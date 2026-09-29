@@ -1,0 +1,12 @@
+META/s913-verify/mutate/m10_negcontrol_at_dirac_one.lean:573:62: error: Type mismatch
+  congrArg Prod.snd hzx
+has type
+  (↑⟨z, hz⟩, ((dirac 1).unbOperatorB idℂ idℂ_measurable).toFun ⟨z, hz⟩).2 = (x, x).2
+but is expected to have type
+  (dirac (-1)).unbOpB idℂ idℂ_measurable z = x
+META/s913-verify/mutate/m10_negcontrol_at_dirac_one.lean:558:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+rc=1

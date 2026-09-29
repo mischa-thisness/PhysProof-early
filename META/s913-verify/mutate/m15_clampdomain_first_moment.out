@@ -1,0 +1,23 @@
+META/s913-verify/mutate/m15_clampdomain_first_moment.lean:894:4: error: Type mismatch
+  integrable_sq_of_mem_clampDomain E
+has type
+  ?m.32 ∈ E.clampDomain → Integrable (fun t => t ^ 2) (E.scalarPVMMeasure ?m.32)
+but is expected to have type
+  x ∈ E.clampDomain → Integrable (fun t => t) (E.scalarPVMMeasure x)
+META/s913-verify/mutate/m15_clampdomain_first_moment.lean:901:30: error: Application type mismatch: The argument
+  hint
+has type
+  Integrable (fun t => t) (E.scalarPVMMeasure x)
+but is expected to have type
+  Integrable (fun t => t ^ 2) (E.scalarPVMMeasure x)
+in the application
+  integral_mono ?m.168 hint
+META/s913-verify/mutate/m15_clampdomain_first_moment.lean:978:67: error: unsolved goals
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : ProjectionValuedMeasure H
+x : H
+⊢ Integrable (fun t => t) (E.scalarPVMMeasure x) ↔ Integrable (fun t => t ^ 2) (E.scalarPVMMeasure x)
+rc=1

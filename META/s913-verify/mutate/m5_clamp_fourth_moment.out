@@ -1,0 +1,11 @@
+META/s913-verify/mutate/m5_clamp_fourth_moment.lean:876:4: error: 'show' tactic failed, pattern
+  ‖clampId N t‖ ^ 2 = t ^ 2
+is not definitionally equal to target
+  (fun N t => ‖clampId N t‖ ^ 2) N t = t ^ 4
+META/s913-verify/mutate/m5_clamp_fourth_moment.lean:894:4: error: Type mismatch
+  integrable_sq_of_mem_clampDomain E
+has type
+  ?m.51 ∈ E.clampDomain → Integrable (fun t => t ^ 4) (E.scalarPVMMeasure ?m.51)
+but is expected to have type
+  x ∈ E.clampDomain → Integrable (fun t => t ^ 2) (E.scalarPVMMeasure x)
+rc=1

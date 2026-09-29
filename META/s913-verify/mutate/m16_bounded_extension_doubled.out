@@ -1,0 +1,18 @@
+META/s913-verify/mutate/m16_bounded_extension_doubled.lean:327:60: error: unsolved goals
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+f : ℝ → ℂ
+C : ℝ
+hf : Measurable f
+hb : ∀ (t : ℝ), ‖f t‖ ≤ C
+x : H
+N : ℕ
+hN : C ≤ ↑N
+n : ℕ
+hn : n ≥ N
+heq : symTrunc f n = f
+⊢ (E.offDiagOpB f hf hb) x = 2 • (E.offDiagOpB f hf hb) x
+rc=1

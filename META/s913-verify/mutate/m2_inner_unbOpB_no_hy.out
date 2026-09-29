@@ -1,0 +1,73 @@
+META/s913-verify/mutate/m2_inner_unbOpB_no_hy.lean:392:82: error(lean.unknownIdentifier): Unknown identifier `hy`
+META/s913-verify/mutate/m2_inner_unbOpB_no_hy.lean:398:6: error: Function expected at
+  inner_unbOpB E f hf hx
+but this term has type
+  inner ℂ ?m.40 (E.unbOpB f hf x) = E.offDiagIntegralB f ?m.40 x
+
+Note: Expected a function because this term is being applied to the argument
+  hx
+META/s913-verify/mutate/m2_inner_unbOpB_no_hy.lean:397:76: error: unsolved goals
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+f : ℝ → ℂ
+hf : Measurable f
+x : H
+hx : x ∈ E.unbDomainB f
+⊢ inner ℂ x (E.unbOpB f hf x) = ∫ (t : ℝ), f t ∂E.scalarPVMMeasureB x
+META/s913-verify/mutate/m2_inner_unbOpB_no_hy.lean:519:15: error: Function expected at
+  inner_unbOpB E idℂ idℂ_measurable ((hmem y).mp hy)
+but this term has type
+  inner ℂ ?m.122 (E.unbOpB idℂ idℂ_measurable y) = E.offDiagIntegralB idℂ ?m.122 y
+
+Note: Expected a function because this term is being applied to the argument
+  ((hmem x).mp hx)
+META/s913-verify/mutate/m2_inner_unbOpB_no_hy.lean:574:14: error: Function expected at
+  inner_unbOpB (dirac (-1)) idℂ idℂ_measurable hz
+but this term has type
+  inner ℂ ?m.136 ((dirac (-1)).unbOpB idℂ idℂ_measurable z) = (dirac (-1)).offDiagIntegralB idℂ ?m.136 z
+
+Note: Expected a function because this term is being applied to the argument
+  hz
+META/s913-verify/mutate/m2_inner_unbOpB_no_hy.lean:563:86: error: unsolved goals
+H : Type u_1
+inst✝³ : NormedAddCommGroup H
+inst✝² : InnerProductSpace ℂ H
+inst✝¹ : CompleteSpace H
+inst✝ : Nontrivial H
+h : UnboundedOperator.idOp = (dirac (-1)).unbOperatorB idℂ idℂ_measurable
+x : H
+hx0 : x ≠ 0
+hxI : x ∈ UnboundedOperator.idOp.domain
+z : H
+hz : z ∈ ((dirac (-1)).unbOperatorB idℂ idℂ_measurable).domain
+hzx : (↑⟨z, hz⟩, ((dirac (-1)).unbOperatorB idℂ idℂ_measurable).toFun ⟨z, hz⟩) = (x, x)
+hz1 : z = x
+hval : (dirac (-1)).unbOpB idℂ idℂ_measurable z = x
+⊢ False
+META/s913-verify/mutate/m2_inner_unbOpB_no_hy.lean:590:6: error: Function expected at
+  inner_unbOpB (dirac a) idℂ ?m.77 (hD x)
+but this term has type
+  inner ℂ ?m.79 ((dirac a).unbOpB idℂ ?m.77 x) = (dirac a).offDiagIntegralB idℂ ?m.79 x
+
+Note: Expected a function because this term is being applied to the argument
+  (hD y)
+META/s913-verify/mutate/m2_inner_unbOpB_no_hy.lean:585:91: error: unsolved goals
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+a : ℝ
+x y : H
+hD : ∀ (v : H), v ∈ (dirac a).unbDomainB idℂ
+⊢ inner ℂ y ((dirac a).unbOpB idℂ idℂ_measurable x) = ↑a * inner ℂ y x
+META/s913-verify/mutate/m2_inner_unbOpB_no_hy.lean:739:6: error: Function expected at
+  inner_unbOpB E idℂ idℂ_measurable y.property
+but this term has type
+  inner ℂ ?m.100 (E.unbOpB idℂ idℂ_measurable ↑y) = E.offDiagIntegralB idℂ ?m.100 ↑y
+
+Note: Expected a function because this term is being applied to the argument
+  x.2
+rc=1

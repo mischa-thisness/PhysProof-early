@@ -1,0 +1,13 @@
+META/s913-verify/mutate/m12_add_le_coeff_one.lean:149:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 • (E.scalarPVMMeasureB x + E.scalarPVMMeasureB y)
+in the target expression
+  E.scalarPVMMeasureB (x + y) ≤ 1 • (E.scalarPVMMeasureB x + E.scalarPVMMeasureB y)
+
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+x y : H
+⊢ E.scalarPVMMeasureB (x + y) ≤ 1 • (E.scalarPVMMeasureB x + E.scalarPVMMeasureB y)
+rc=1

@@ -1,0 +1,33 @@
+META/s913-verify/mutate/m6_clamp_limit_doubled.lean:972:2: error: Type mismatch: After simplification, term
+  Tendsto.add hdiff hT
+ has type
+  Tendsto (fun x_1 => (E.clampIntegral x_1) x) atTop (nhds (E.pvmUnbOp idℂ idℂ_measurable x))
+but is expected to have type
+  Tendsto (fun N => (E.clampIntegral N) x) atTop (nhds (2 • E.pvmUnbOp idℂ idℂ_measurable x))
+META/s913-verify/mutate/m6_clamp_limit_doubled.lean:985:2: error: unsolved goals
+case h.h.mp
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : ProjectionValuedMeasure H
+hD : ∀ (x : H), x ∈ E.clampDomain ↔ x ∈ E.pvmUnbDomain idℂ
+a b x : H
+hx : x ∈ E.clampedIntegralUnbounded.domain
+hxy : (↑⟨x, hx⟩, E.clampedIntegralUnbounded.toFun ⟨x, hx⟩) = (a, b)
+hx' : x ∈ E.pvmUnbDomain idℂ
+⊢ (x, E.pvmUnbOp idℂ idℂ_measurable x) = (x, 2 • E.pvmUnbOp idℂ idℂ_measurable x)
+META/s913-verify/mutate/m6_clamp_limit_doubled.lean:991:2: error: unsolved goals
+case h.h.mpr
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : ProjectionValuedMeasure H
+hD : ∀ (x : H), x ∈ E.clampDomain ↔ x ∈ E.pvmUnbDomain idℂ
+a b x : H
+hx : x ∈ (E.pvmUnbOperator idℂ idℂ_measurable).domain
+hxy : (↑⟨x, hx⟩, (E.pvmUnbOperator idℂ idℂ_measurable).toFun ⟨x, hx⟩) = (a, b)
+hx' : x ∈ E.clampDomain
+⊢ (x, 2 • E.pvmUnbOp idℂ idℂ_measurable x) = (x, E.pvmUnbOp idℂ idℂ_measurable x)
+rc=1

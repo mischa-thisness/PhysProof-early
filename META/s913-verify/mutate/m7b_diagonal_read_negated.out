@@ -1,0 +1,23 @@
+META/s913-verify/mutate/m7b_diagonal_read_negated.lean:25:4: error: Application type mismatch: The argument
+  tendsto_pvmSumB_self_integral E f C hC hf huc x
+has type
+  Filter.Tendsto (fun n => E.pvmSumB f n x x) Filter.atTop (nhds (∫ (t : ℝ), f t ∂E.scalarPVMMeasureB x))
+but is expected to have type
+  Filter.Tendsto (fun n => E.pvmSumB f n x x) Filter.atTop (nhds (-∫ (t : ℝ), f t ∂E.scalarPVMMeasureB x))
+in the application
+  tendsto_nhds_unique (inner_integralBoundedB_eq_lim E f C hC hf huc x x)
+    (tendsto_pvmSumB_self_integral E f C hC hf huc x)
+META/s913-verify/mutate/m7b_diagonal_read_negated.lean:31:47: error: Application type mismatch: The argument
+  inner_integralBoundedB_self_m E f C hC hf huc
+has type
+  ∀ (x : H), inner ℂ x ((E.integralBoundedB f C hC hf huc) x) = -∫ (t : ℝ), f t ∂E.scalarPVMMeasureB x
+but is expected to have type
+  ∀ (v : H), inner ℂ v ((E.integralBoundedB f C hC hf huc) v) = ∫ (t : ℝ), f t ∂E.scalarPVMMeasureB v
+in the application
+  inner_eq_offDiagIntegralB_of_diag_m E f (E.integralBoundedB f C hC hf huc)
+    (inner_integralBoundedB_self_m E f C hC hf huc)
+'PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB_m' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+rc=1

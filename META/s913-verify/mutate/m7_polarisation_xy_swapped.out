@@ -1,0 +1,34 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+META/s913-verify/mutate/m7_polarisation_xy_swapped.lean:12:55: error: unsolved goals
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+f : ℝ → ℂ
+A : H →L[ℂ] H
+hdiag : ∀ (v : H), inner ℂ v (A v) = ∫ (t : ℝ), f t ∂E.scalarPVMMeasureB v
+x y : H
+⊢ inner ℂ x (A y) = inner ℂ y (A x)
+META/s913-verify/mutate/m7_polarisation_xy_swapped.lean:31:4: error: Application type mismatch: The argument
+  inner_eq_offDiagIntegralB_of_diag_m E f (E.integralBoundedB f C hC hf huc)
+    (inner_integralBoundedB_self_m E f C hC hf huc)
+has type
+  ∀ (x y : H), inner ℂ x ((E.integralBoundedB f C hC hf huc) y) = E.offDiagIntegralB f y x
+but is expected to have type
+  ∀ (x y : H), inner ℂ x ((E.integralBoundedB f C hC hf huc) y) = E.offDiagIntegralB f x y
+in the application
+  eq_offDiagOpB_of_inner E f (Continuous.measurable (UniformContinuous.continuous huc)) hf
+    (E.integralBoundedB f C hC hf huc)
+    (inner_eq_offDiagIntegralB_of_diag_m E f (E.integralBoundedB f C hC hf huc)
+      (inner_integralBoundedB_self_m E f C hC hf huc))
+'PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB_m' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+rc=1

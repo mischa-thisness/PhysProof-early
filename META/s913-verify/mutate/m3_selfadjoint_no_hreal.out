@@ -1,0 +1,31 @@
+META/s913-verify/mutate/m3_selfadjoint_no_hreal.lean:691:41: error(lean.unknownIdentifier): Unknown identifier `hreal`
+META/s913-verify/mutate/m3_selfadjoint_no_hreal.lean:699:45: error(lean.unknownIdentifier): Unknown identifier `hreal`
+META/s913-verify/mutate/m3_selfadjoint_no_hreal.lean:728:7: error: Function expected at
+  unbOperatorB_isSelfAdjoint E idℂ idℂ_measurable
+but this term has type
+  (E.unbOperatorB idℂ idℂ_measurable).IsSelfAdjoint
+
+Note: Expected a function because this term is being applied to the argument
+  idℂ_real
+META/s913-verify/mutate/m3_selfadjoint_no_hreal.lean:752:8: error: Function expected at
+  unbOperatorB_isSelfAdjoint E idℂ idℂ_measurable
+but this term has type
+  (E.unbOperatorB idℂ idℂ_measurable).IsSelfAdjoint
+
+Note: Expected a function because this term is being applied to the argument
+  idℂ_real
+META/s913-verify/mutate/m3_selfadjoint_no_hreal.lean:759:7: error: Function expected at
+  unbOperatorB_isSelfAdjoint E₁ idℂ idℂ_measurable
+but this term has type
+  (E₁.unbOperatorB idℂ idℂ_measurable).IsSelfAdjoint
+
+Note: Expected a function because this term is being applied to the argument
+  idℂ_real
+META/s913-verify/mutate/m3_selfadjoint_no_hreal.lean:831:8: error: Function expected at
+  BorelPVM.unbOperatorB_isSelfAdjoint ?m.37 f hf
+but this term has type
+  (BorelPVM.unbOperatorB ?m.37 f hf).IsSelfAdjoint
+
+Note: Expected a function because this term is being applied to the argument
+  hreal
+rc=1
