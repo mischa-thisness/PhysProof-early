@@ -276,6 +276,34 @@ prioritised (`prop-2026-08-08-003`) approved and unexecuted for ten sessions.
 - [pre-s310] `make end` ignores untracked files — always `git add` new files first.
 - [pre-s310, superseded by s397] Run the autonomous loop until ≥85% budget used or regime=LAND, whichever comes first. Stop on content signals, not time-based cutoffs. **(SUPERSEDED 2026-05-03 s397: loop now runs until token budget genuinely exhausts via rate-limit; regime=LAND is informational and redirects to charter build queue. See "Autonomous loop runs until tokens exhaust" entry above.)**
 
+### Connected records across future agents
+
+- [2026-10-04 s916, direct user instruction] “do all of this and ensure that all future session work carries this forward(Claude Fable will also be working)”. Carry the
+  approved connected journal/heartbeat/live-activity workflow into future Claude
+  Fable and Codex sessions through the shared
+  [SESSION-CONTINUITY contract](docs/SESSION-CONTINUITY.md), both agent entrypoints,
+  startup/briefing/closeout, templates and behavioral checks. Authored capsules
+  are required from session 916. Preserve prior observations; append attributed
+  dated outcomes and evidence. Emit frequent meaningful observable updates,
+  use optional hypotheses only when real, and distinguish source/local/build/
+  replay/publication receipts. Do not manufacture success, predictions or prose
+  to clear numerical quotas. Editorial defects remain specific diagnostics;
+  they are not scientific STUCK events.
+
+  The approved improvements are:
+
+  1. Short journal outcome capsules, proper titles, hidden frontmatter, expandable detail.
+  2. Shared session selection and following one question across sessions.
+  3. Investigation-based live activity with current target, finding, pending check, and freshness.
+  4. Dated resolutions preserving history, with distinct recorded/build/replay/published evidence.
+  5. Meaningful heartbeat reflections linked to later outcomes, with flexible prose.
+  6. Correct carry-forward parsing and explicit decision IDs/outcomes.
+  7. Content diagnostics instead of length, bullet, or prediction quotas; documentation warnings never imply a stuck proof.
+
+  Also improve readable prose, reader focus mode and duplicate-analogy rendering.
+  One coordinator reserves the session number; cooperating agents use the assigned
+  explicit session ID. Create-only records do not make global startup concurrent-safe.
+
 ### Journal and doc quality
 
 - [pre-s310] Always WebSearch for citations in the journal Literature section.

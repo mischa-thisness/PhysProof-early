@@ -10,6 +10,30 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 
 class SyncPrerequisites(unittest.TestCase):
+    def test_session_continuity_requires_a_complete_report_before_sync(self):
+        import json
+        source = (ROOT / 'scripts/push-dashboard.sh').read_text()
+        python = source.split("<<'PYSCRIPT'\n", 1)[1].split('\nPYSCRIPT', 1)[0]
+        functions = [n for n in ast.parse(python).body
+                     if isinstance(n, ast.FunctionDef) and n.name == '_load_session_continuity']
+        self.assertEqual(len(functions), 1, 'sync must validate its continuity report before publishing')
+        namespace = {'json': json}
+        exec(compile(ast.Module(body=functions, type_ignores=[]), '<continuity report>', 'exec'), namespace)
+        load = namespace['_load_session_continuity']
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'report.json'
+            with self.assertRaises(FileNotFoundError): load(path)
+            valid = dict(schema_version=1, generated_at='2026-10-04T22:00:00Z', source_revision='a'*40,
+                         sessions={}, investigations=[], followups=[], decisions=[], warnings=[], events=[])
+            path.write_text(json.dumps(valid))
+            self.assertEqual(load(path), valid)
+            for key, value in [('schema_version', 2), ('sessions', []), ('followups', {}),
+                               ('source_revision', ''), ('generated_at', None), ('events', {})]:
+                invalid = dict(valid, **{key: value}); path.write_text(json.dumps(invalid))
+                with self.subTest(key=key), self.assertRaises(ValueError): load(path)
+            for key in ('sessions', 'investigations', 'decisions', 'followups', 'warnings'):
+                invalid = dict(valid); invalid.pop(key); path.write_text(json.dumps(invalid))
+                with self.subTest(missing=key), self.assertRaises(ValueError): load(path)
     def test_build_status_uses_current_evidence_and_rejects_newer_inputs(self):
         source = (ROOT / 'scripts/push-dashboard.sh').read_text()
         python = source.split("<<'PYSCRIPT'\n", 1)[1].split('\nPYSCRIPT', 1)[0]
@@ -125,7 +149,7 @@ class SyncPrerequisites(unittest.TestCase):
                     'classify-proof-kind.py', 'effort-check.py', 'export-module-import-graph.py',
                     'extract-experiment-benchmark.py', 'axiom-stratification.py',
                     'compute-trust-weighted.py', 'scan-references.py', 'signature-registry.py', 'compute-universe-metrics.py',
-                    'build-decl-index.py', 'build-progress-observatory.py']
+                    'build-decl-index.py', 'build-progress-observatory.py', 'build-session-continuity.py']
         with tempfile.TemporaryDirectory() as tmp:
             for fail in ['', *commands]:
                 log = Path(tmp) / 'calls'; log.write_text('')

@@ -37,7 +37,8 @@
 #
 # Core integrity steps (1-5) track failures via PHASE_FAILURES counter.
 # If any core step fails, the script exits 1 after completing all phases.
-# Other steps (6-10) log warnings but don't block.
+# Editorial evidence/content gates run before Phase A; quantity never gates.
+# Other later steps (6-10) report diagnostics.
 #
 # Usage: make end MSG="session 010: prove spectrum_real"
 #        bash scripts/end-session.sh "session 010: prove spectrum_real"
@@ -71,15 +72,15 @@ PHASE_FAILURES=0
 # Phase E around line 1165; this stays "?" only when Phase E never ran.
 SID="?"
 
-# Ensure session_end event is always emitted, even if a step fails
+# A failed closeout is a lifecycle diagnostic, not a completed session.
 cleanup_on_exit() {
     local exit_code=$?
     if [ $exit_code -ne 0 ]; then
         echo ""
-        echo "!! Pipeline failed (exit $exit_code) — emitting session_end anyway"
+        echo "!! Pipeline failed (exit $exit_code) — closeout remains incomplete"
         local SID
-        SID=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo "?")
-        bash scripts/emit.sh session_end "$SID" "session ended with error (exit $exit_code): $MSG" 2>/dev/null || true
+        SID="${CURRENT_SID:-${PHYSPROOF_SESSION_ID:-unknown}}"
+        bash scripts/emit.sh pipeline_step "session_${SID}_closeout" "closeout incomplete (exit $exit_code): $MSG" 2>/dev/null || true
     fi
 }
 trap cleanup_on_exit EXIT
@@ -109,6 +110,17 @@ if [ -z "${CURRENT_SID:-}" ]; then
     CURRENT_SID=${CURRENT_SID:-0}
 fi
 EXPECTED_JOURNAL="JOURNAL/session-$(printf '%03d' "$CURRENT_SID").md"
+export PHYSPROOF_SESSION_ID="$CURRENT_SID"
+# BEGIN continuity-closeout gate
+# Author/evidence gate BEFORE cleanup, commit, sync or session completion. The
+# backend preserves the legacy exemption and requires authored capsules at 916+.
+# No quantity score or generated summary can satisfy this check.
+if ! python3 scripts/session_helpers.py continuity-check --session "$CURRENT_SID" --phase close; then
+    bash scripts/emit.sh pipeline_step "session_${CURRENT_SID}_editorial" \
+        "Session closeout needs author review: see the named capsule, evidence or journal diagnostic. Research status is unchanged." 2>/dev/null || true
+    exit 1
+fi
+# END continuity-closeout gate
 if [ ! -f "$EXPECTED_JOURNAL" ]; then
     echo ""
     echo "  ⚠ WARNING: No journal found at $EXPECTED_JOURNAL"
@@ -930,7 +942,7 @@ python3 scripts/sync-briefing-doc.py --write 2>/dev/null || echo "  (briefing-do
 
 # 9. Journal completeness validation
 (
-    LATEST=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+    LATEST="$EXPECTED_JOURNAL"
     if [ -z "$LATEST" ]; then
         echo "NO_JOURNAL"
     else
@@ -945,25 +957,10 @@ PID_JOURNAL=$!
 ) > "$TMPDIR_END/sorry-docs" &
 PID_SORRY_DOCS=$!
 
-# 10a. Journal quality scoring (+ the PLG verdict, s890 LEI-B A16)
+# 10a. Named editorial diagnostics. Quantity observations never gate or emit
+# scientific STUCK; the authored-content check ran before any publication.
 (
-    LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
-    if [ -n "$LATEST_J" ]; then
-        python3 scripts/journal-quality.py "$LATEST_J" 2>/dev/null || echo "(journal quality scorer failed)"
-        # The Plain-Language Gloss verdict, REPORTED not enforced. The hard
-        # gate is `make plg-gate`; this line exists because the gate ran
-        # nowhere in the close-out, so a journal could ship with a missing or
-        # malformed gloss and nothing said so until someone ran integrity by
-        # hand. Non-blocking on purpose — the journal is worth more than the
-        # annotation, and a close-out that refuses to commit over a gloss
-        # would teach people to skip the close-out.
-        if python3 scripts/journal-quality.py --plg-gate "$LATEST_J" >/dev/null 2>&1; then
-            echo "  PLG gate: pass"
-        else
-            echo "  PLG gate: FAIL — $(python3 scripts/journal-quality.py --plg-gate "$LATEST_J" 2>&1 | tail -1)"
-        fi
-        python3 scripts/plg-confidence-metric.py --summary 2>/dev/null || true
-    fi
+    python3 scripts/journal-quality.py --diagnose "$EXPECTED_JOURNAL"
 ) > "$TMPDIR_END/journal-quality" &
 PID_JOURNAL_QUALITY=$!
 
@@ -1000,43 +997,6 @@ fi
 JOURNAL_QUALITY_OUT=$(cat "$TMPDIR_END/journal-quality" 2>/dev/null || echo "")
 if [ -n "$JOURNAL_QUALITY_OUT" ]; then
     echo "  $JOURNAL_QUALITY_OUT"
-    # Surface below-floor scores as loud, ACTIONABLE warnings. Floor 95: the
-    # honest target is 100 via real content (calibration in `rated X, actually
-    # Y` form, all canonical headers, ≥5 dash-bullet strategies). A rare,
-    # genuinely-thin session may land in the 80s honestly — that is acceptable;
-    # NEVER fabricate calibration/pattern entries to clear the floor. This gate
-    # diagnoses and warns; it does NOT block (the loop must not deadlock —
-    # feedback_loop_never_stop_early.md).
-    JQ_FLOOR=95
-    JQ_SCORE=$(echo "$JOURNAL_QUALITY_OUT" | grep -oE '[0-9]+/100' | head -1 \
-               | grep -oE '^[0-9]+' || echo 100)
-    if [ "$JQ_SCORE" -lt "$JQ_FLOOR" ] 2>/dev/null; then
-        LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
-        # Live, per-dimension gap report — replaces the old static guess.
-        JQ_DIAGNOSIS=$(python3 scripts/journal-quality.py --diagnose "$LATEST_J" 2>/dev/null || echo "")
-        echo "  ╭─────────────────────────────────────────────────────────────╮"
-        echo "  │  ⚠ JOURNAL BELOW FLOOR ($JQ_SCORE/100; honest target ≥$JQ_FLOOR)"
-        echo "  │  Fix the dimensions below with REAL content (no fabrication),"
-        echo "  │  then re-check: make journal-lint FILE=$LATEST_J"
-        echo "  ╰─────────────────────────────────────────────────────────────╯"
-        if [ -n "$JQ_DIAGNOSIS" ]; then
-            echo "$JQ_DIAGNOSIS"
-        fi
-        # Emit to live feed so the warning stays visible even after end output
-        # rolls — but only ONCE per (journal, score). s713 RSI fix: the same
-        # below-floor warning re-fired every close for weeks (×23 for
-        # session-647 alone), and emission-compliance.py had to blacklist
-        # journal_quality as watchdog noise. The console box above still
-        # prints every time; the feed event dedups on a stamp.
-        JQ_STAMP=".state/cache/jq-warned"
-        JQ_KEY="${LATEST_J}:${JQ_SCORE}"
-        if [ "$(cat "$JQ_STAMP" 2>/dev/null)" != "$JQ_KEY" ]; then
-            ./scripts/emit.sh stuck journal_quality \
-                "JOURNAL BELOW FLOOR ($JQ_SCORE/100, target ≥$JQ_FLOOR) in $LATEST_J. Run 'make journal-lint' for the per-dimension gap list; enrich with real content (no fabrication)." \
-                2>/dev/null || true
-            mkdir -p .state/cache && printf '%s\n' "$JQ_KEY" > "$JQ_STAMP" 2>/dev/null || true
-        fi
-    fi
 fi
 COMPLIANCE_OUT=$(cat "$TMPDIR_END/compliance" 2>/dev/null || echo "")
 if [ -n "$COMPLIANCE_OUT" ]; then
@@ -1715,7 +1675,7 @@ else
                 # but it misses the commit it was staged for — here, a heartbeat
                 # signal index and a process-experiment ledger entry that were
                 # the whole point of the session that wrote them.
-                .heartbeat-signals.json|.process-experiments.jsonl|.plg-confidence.json) : ;;
+                .heartbeat-signals.json|.process-experiments.jsonl|.plg-confidence.json|.session-continuity.json) : ;;
                 *) FOREIGN_ENTRIES="${FOREIGN_ENTRIES}${p}"$'\n' ;;
             esac
         done <<< "$PRE_STAGED"

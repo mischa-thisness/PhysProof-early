@@ -1,5 +1,15 @@
 # PhysProof: Physics, Computation, and Information — Formalized
 
+## Shared session continuity — Claude Fable and Codex
+
+Read [docs/SESSION-CONTINUITY.md](docs/SESSION-CONTINUITY.md) at every session
+start, before dispatch or proof work, alongside DIRECTIVES.md. The user's
+2026-10-04 s916 directive establishes attributed meaningful live updates,
+reflective heartbeats, authored outcome capsules, evidence-backed decision
+followups and immutable history for all future agents. From session 916 run
+`python3 scripts/session-record.py check --session N` before closeout. Quantity
+scores are historical observations, never quality floors.
+
 ## Project Identity
 
 You are building **PhysProof**, a Lean4 library that formalizes the

@@ -1165,6 +1165,24 @@ def _git_hash_from_disk():
     except Exception:
         return 'unknown'
 
+def _load_session_continuity(path='.session-continuity.json'):
+    with open(path) as source:
+        report = json.load(source)
+    if not isinstance(report, dict) or report.get('schema_version') != 1:
+        raise ValueError('Unsupported session continuity schema; refresh before publishing')
+    if not isinstance(report.get('sessions'), dict):
+        raise ValueError('Session continuity requires a session map')
+    for field in ('investigations', 'followups', 'decisions', 'warnings'):
+        if not isinstance(report.get(field), list):
+            raise ValueError('Session continuity requires ' + field)
+    if 'events' in report and not isinstance(report['events'], list):
+        raise ValueError('Invalid continuity event archive')
+    for field in ('source_revision', 'generated_at'):
+        if not isinstance(report.get(field), str) or not report[field].strip():
+            raise ValueError('Session continuity requires ' + field)
+    return report
+
+session_continuity = _load_session_continuity()
 with open('.progress-observatory.json') as progress_file:
     progress_report = json.load(progress_file)
 if progress_report.get('schema_version') != 1:
@@ -1198,6 +1216,7 @@ payload = {
     'lean_file_index': lean_file_index,
     'intelligence': intelligence if intelligence else None,
     'progress': progress_report,
+    'session_continuity': session_continuity,
     'lessons_index': lessons_index,
     'briefing': briefing,
     'briefing_session_id': briefing_session_id,

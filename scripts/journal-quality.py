@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-journal-quality.py — Score journal quality on multiple dimensions.
+journal-quality.py — Named editorial diagnostics and legacy quantity observations.
 
-Distinguishes rich manual journals (session-181: 19KB, genuine analysis)
-from auto-generated stubs (session-187: 3.4KB, placeholder text).
+Current output identifies concrete placeholders, unreviewed drafts and invalid
+plain-language glosses. Length, bullets and prediction counts never gate work.
+The old numeric API below remains report-only for historical consumers.
 
 Dimensions:
   - Content density: bytes per section excluding markdown formatting
@@ -335,6 +336,8 @@ def score_journal(filepath):
 
     return {
         'file': str(filepath),
+        'score_role': 'legacy_quantity_report_only',
+        'diagnostics': content_diagnostics(filepath),
         'total_score': total_score,
         'grade': grade,
         'total_bytes': total_bytes,
@@ -352,95 +355,44 @@ def score_journal(filepath):
 
 
 def format_score(result):
-    """Format a quality score for display."""
-    r = result
-    d = r['dimensions']
-    lines = [
-        f"  {Path(r['file']).name}: {r['total_score']}/100 ({r['grade']}) — {r['total_bytes']:,} bytes, {r['section_count']} sections",
-        f"    density={d['density']['score']}/{d['density']['max']}  "
-        f"specificity={d['specificity']['score']}/{d['specificity']['max']}  "
-        f"strategy={d['strategy_depth']['score']}/{d['strategy_depth']['max']}  "
-        f"lit={d['literature']['score']}/{d['literature']['max']}  "
-        f"cal={d['calibration']['score']}/{d['calibration']['max']}  "
-        f"orig={d['originality']['score']}/{d['originality']['max']}  "
-        f"coverage={d['coverage']['score']}/{d['coverage']['max']}",
-    ]
-    if d['originality'].get('placeholder_pct', 0) > 30:
-        lines.append(f"    WARNING: {d['originality']['placeholder_pct']:.0f}% of sections still have placeholder text")
+    """Current output reports defects; legacy numeric fields are not grades."""
+    issues = diagnose(result)
+    status = 'needs author review' if issues else 'no mechanical content defects detected'
+    lines = [f"  {Path(result['file']).name}: {status}",
+             f"    Observations only: {result['total_bytes']:,} bytes, {result['section_count']} sections; no quantity floor."]
+    lines += [f"    • {issue}" for issue in issues]
     return '\n'.join(lines)
 
 
+def content_diagnostics(filepath):
+    """Concrete defects, not a proxy for research or prose quality.
+
+    Quantity measurements stay available to historical consumers only. Missing
+    author conclusions cannot be inferred from event counts or prose length.
+    """
+    path = Path(filepath)
+    if not path.is_file():
+        return ['missing journal: author the session record before closeout']
+    text = path.read_text(errors='replace')
+    diagnostics = []
+    # Actual template instructions are defects; an honest 'not applicable' or
+    # 'no new pattern' observation is not a placeholder.
+    patterns = [p for p in PLACEHOLDER_PATTERNS if p.startswith(r'\(')]
+    if any(re.search(p, text, re.I) for p in patterns):
+        diagnostics.append('unfilled placeholder: replace template instructions with observed evidence')
+    if re.search(r'Auto-generated:\s*yes|\*\*Unreviewed automatic draft', text, re.I):
+        diagnostics.append('unreviewed automatic draft: an author must verify the observations and outcome')
+    ok, reasons = plg_check(path)
+    if not ok:
+        diagnostics.append('invalid plain-language gloss: ' + '; '.join(reasons))
+    return diagnostics
+
+
 def diagnose(result):
-    """Return a list of actionable gap+fix-hint strings, one per dimension
-    below its max. Empty list means a perfect 100/100. Reuses the existing
-    score_journal() dict — no new scoring logic."""
+    """Specific editorial defects only; never prescribe more words or targets."""
     if result.get('excluded'):
-        return [f"EXCLUDED — banner-marked stub ({result.get('marker', '').strip('*')}); "
-                f"not scored against the standard."]
-    d = result['dimensions']
-    gaps = []
-
-    cov = d['coverage']
-    if cov['score'] < cov['max']:
-        missing = ', '.join(cov.get('missing', [])) or '(unknown)'
-        gaps.append(f"coverage {cov['score']}/{cov['max']} "
-                    f"({cov['sections_found']}/{cov['sections_required']} slots) "
-                    f"→ add missing `##` headers: {missing}")
-
-    cal = d['calibration']
-    if cal['score'] < cal['max']:
-        gaps.append(f"calibration {cal['score']}/{cal['max']} → write Difficulty "
-                    f"calibration as `` - `decl`: rated X, actually Y — reason `` "
-                    f"(~3 genuine entries; one per decl whose difficulty you predicted)")
-
-    strat = d['strategy_depth']
-    if strat['score'] < strat['max']:
-        gaps.append(f"strategy {strat['score']}/{strat['max']} "
-                    f"({strat['strategy_items']} bullets) → add `-` dash bullets "
-                    f">60 chars in 'What worked' / 'Proof patterns discovered' / "
-                    f"'What we proved' (need 5; numbered '1.' lists do not count)")
-
-    lit = d['literature']
-    if lit['score'] < lit['max']:
-        if lit['score'] == 0:
-            gaps.append(f"literature {lit['score']}/{lit['max']} → add a Literature "
-                        f"section with ≥1 citation (a 4-digit year / DOI / arXiv / URL)")
-        else:
-            gaps.append(f"literature {lit['score']}/{lit['max']} → add a citation "
-                        f"marker (year / DOI / arXiv / URL) to the Literature section")
-
-    dens = d['density']
-    if dens['score'] < dens['max']:
-        gaps.append(f"density {dens['score']}/{dens['max']} "
-                    f"({dens['dense_sections']} sections >100 bytes) → expand thin "
-                    f"sections; 10 dense sections max the dimension")
-
-    # s891: `specificity` left the TOTAL in s890 (A13) but stayed in this gap
-    # list, so --diagnose kept reporting it as an "item short of max" and kept
-    # advising the author to raise backtick density — the exact behaviour s890
-    # demoted it for, having measured it anti-correlated with substance on this
-    # corpus. A dimension that cannot change the score is not a gap, and advice
-    # the project has measured as backwards should not be printed as guidance.
-    # It is still computed and still printed in the per-dimension line; what
-    # stops is calling it a gap.
-    #
-    # NOT changed, deliberately: `calibration` scores 0 for a session that
-    # attempted no sorrys, because there is no honest per-decl entry to write —
-    # so a pure non-proof session is docked 10 points for refusing to fabricate
-    # three. That is the same shape as the s308 defect where permanent-by-design
-    # sorrys were flagged RED. The fix (an N/A path out of the denominator) is
-    # score-affecting in the LENIENT direction, and s890 measured the scorer as
-    # already saturated (78% at ceiling over 18 sessions) with "a harder rubric"
-    # named as unauthorized. Making it more generous while it is too generous is
-    # Mischa's call, not a blanket-L2 one. Recorded here rather than acted on.
-
-    orig = d['originality']
-    if orig['score'] < orig['max']:
-        gaps.append(f"originality {orig['score']}/{orig['max']} "
-                    f"({orig['placeholder_pct']}% placeholder) → replace remaining "
-                    f"template placeholder text with real session content")
-
-    return gaps
+        return [f"Excluded historical record: {result.get('marker', '')}"]
+    return content_diagnostics(result['file'])
 
 
 def plg_check(filepath):
@@ -452,7 +404,7 @@ def plg_check(filepath):
     absence; this also names it for --diagnose and the --plg-gate exit path).
     """
     if plg_lib is None:
-        return True, []  # library unavailable — don't manufacture a failure
+        return False, ['plain-language validator unavailable; validity unknown']
     content = Path(filepath).read_text(errors='replace')
     sections = extract_sections(content)
     body = None
@@ -467,26 +419,11 @@ def plg_check(filepath):
 
 
 def format_diagnosis(result):
-    """Format the --diagnose output for a single journal."""
-    name = Path(result['file']).name
-    ok_plg, plg_reasons = plg_check(result['file'])
-    plg_line = None
-    if not ok_plg:
-        plg_line = "    • In plain language (PLG): " + "; ".join(plg_reasons)
-    gaps = diagnose(result)
-    if not gaps and plg_line is None:
-        return f"  {name}: {result.get('total_score', 0)}/100 — clean, no gaps. ✓"
-    n_issues = len(gaps) + (1 if plg_line else 0)
-    lines = [f"  {name}: {result['total_score']}/100 ({result['grade']}) — "
-             f"{n_issues} item(s) short of max:"]
-    lines += [f"    • {g}" for g in gaps]
-    if plg_line:
-        lines.append(plg_line)
-    return '\n'.join(lines)
+    return format_score(result)
 
 
 HISTORY_PATH = Path(__file__).resolve().parent.parent / ".journal-quality.json"
-HISTORY_SCHEMA = 2  # 2 = specificity demoted out of the total (s890)
+HISTORY_SCHEMA = 3  # quantity score retained only for historical compatibility
 
 
 def record_history(result: dict) -> None:
@@ -517,6 +454,7 @@ def record_history(result: dict) -> None:
                if re.fullmatch(r'\d+m?', str(k))}
     dims = result.get("dimensions", {})
     entries[session] = {
+        "score_role": "legacy_quantity_report_only",
         "score": result["total_score"],
         "grade": result["grade"],
         "bytes": result["total_bytes"],
@@ -528,6 +466,7 @@ def record_history(result: dict) -> None:
     }
     scores = [e["score"] for e in entries.values() if isinstance(e.get("score"), int)]
     out = {
+        "score_role": "legacy_quantity_report_only",
         "generated": datetime.now(timezone.utc).isoformat(),
         "schema": HISTORY_SCHEMA,
         "count": len(entries),
@@ -578,22 +517,30 @@ def _lei_for_journal(session: int) -> dict | None:
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Journal quality scorer')
+    parser = argparse.ArgumentParser(description='Journal editorial diagnostics; legacy quantities are report-only')
     parser.add_argument('file', nargs='?', help='Journal file to score')
     parser.add_argument('--all', action='store_true', help='Score all journals')
     parser.add_argument('--summary', action='store_true', help='One-line latest journal')
-    parser.add_argument('--top', type=int, default=0, help='Show top N exemplars')
+    parser.add_argument('--top', type=int, default=0, help='Show N recent diagnostic reports; not a ranking')
     parser.add_argument('--json', action='store_true', help='JSON output')
     parser.add_argument('--diagnose', action='store_true',
                         help='Print actionable per-dimension gaps + fix hints')
     parser.add_argument('--plg-gate', action='store_true',
                         help='Exit 1 if the latest (or given) journal lacks a valid '
                              'Plain-Language Gloss. For make integrity / CI; the '
-                             'autonomous close-out path stays warn-loud, not blocking.')
-    parser.add_argument('--threshold', type=int, default=40, help='Warn below this score')
+                             'close-out uses the complete content gate.')
+    parser.add_argument('--content-gate', action='store_true', help='Fail on placeholders, unreviewed drafts or invalid gloss; never on quantity')
+    parser.add_argument('--record', action='store_true', help='Explicitly record a legacy quantity observation; never a quality verdict')
+    parser.add_argument('--threshold', type=int, default=40, help='Deprecated compatibility option; no quantity floor')
     args = parser.parse_args()
 
     journal_dir = PROJECT_ROOT / "JOURNAL"
+
+    if args.content_gate:
+        target = Path(args.file) if args.file else next(iter(reversed(sorted(journal_dir.glob('session-*.md'), key=_session_key))), None)
+        issues = content_diagnostics(target) if target else ['missing journal']
+        print('Journal content gate: ' + ('; '.join(issues) if issues else 'no mechanical content defects detected'))
+        return sys.exit(1 if issues else 0)
 
     # --plg-gate: HARD gate for the integrity battery. Validates the In-plain-
     # language Plain-Language Gloss on the target journal (latest non-excluded
@@ -650,9 +597,9 @@ def main():
         results = [r for r in results if not r.get('excluded')]
 
         if args.top > 0:
-            results.sort(key=lambda r: -r['total_score'])
+            results.sort(key=lambda r: _session_key(Path(r['file'])), reverse=True)
             results = results[:args.top]
-            print(f"  Top {args.top} journal exemplars:")
+            print(f"  Top {args.top} recent journal diagnostics (not a quality ranking):")
             print(f"  {'='*60}")
             for r in results:
                 print(format_score(r))
@@ -662,12 +609,7 @@ def main():
         else:
             for r in results:
                 print(format_score(r))
-            # Summary stats
-            scores = [r['total_score'] for r in results]
-            if scores:
-                avg = sum(scores) / len(scores)
-                below = sum(1 for s in scores if s < args.threshold)
-                print(f"\n  Average: {avg:.0f}/100 | Below {args.threshold}: {below}/{len(scores)}")
+            # Historical observations are not a quality ranking.
             if excluded:
                 print(f"  Excluded (banner-marked corrupt/missing stubs): "
                       f"{len(excluded)} journals — see "
@@ -691,14 +633,14 @@ def main():
                       "(corrupt/missing) — see META/journal-audit-2026-05-26.md")
             else:
                 r = result
-                print(f"  Journal quality: {r['total_score']}/100 ({r['grade']}) — {Path(r['file']).name}")
+                print(format_score(r))
         else:
             print("  No journals found")
         return
 
     if args.file:
         result = score_journal(args.file)
-        if not result.get('excluded'):
+        if args.record and not result.get('excluded'):
             record_history(result)
         if args.json:
             json.dump(result, sys.stdout, indent=2)
@@ -709,8 +651,7 @@ def main():
                   f"Not scored against quality standard.")
         else:
             print(format_score(result))
-            if result['total_score'] < args.threshold:
-                print(f"\n  BELOW THRESHOLD ({args.threshold}): Consider enriching this journal")
+
         return
 
     parser.print_help()

@@ -48,6 +48,17 @@ case "$PROJECT_DIR" in
         ;;
 esac
 
+# Native Codex and other managed Git worktrees use the common Git directory
+# too. Keep authored event archives beside the canonical session number.
+COMMON_GIT_DIR=$(git -C "$PROJECT_DIR" rev-parse --git-common-dir 2>/dev/null || true)
+if [ -n "$COMMON_GIT_DIR" ]; then
+    case "$COMMON_GIT_DIR" in /*) ;; *) COMMON_GIT_DIR="$PROJECT_DIR/$COMMON_GIT_DIR" ;; esac
+    CANONICAL_GIT_PARENT=$(cd "$COMMON_GIT_DIR/.." 2>/dev/null && pwd -P || true)
+    if [ -n "$CANONICAL_GIT_PARENT" ] && { [ -f "$CANONICAL_GIT_PARENT/lakefile.lean" ] || [ -f "$CANONICAL_GIT_PARENT/lakefile.toml" ]; }; then
+        PROJECT_DIR="$CANONICAL_GIT_PARENT"
+    fi
+fi
+
 QUEUE_FILE="$PROJECT_DIR/.emit-queue"
 ACTIVITY_LOG="$PROJECT_DIR/JOURNAL/activity.log"
 ACTIVITY_LOCK="$PROJECT_DIR/.activity-log.lock"
@@ -216,10 +227,20 @@ flush_queue() {
 
     [ "${#snapshots[@]}" -gt 0 ] || return 0
 
-    # Timestamps are local naive ISO-8601 ("2026-08-23T08:44:31.955587"),
-    # which order lexicographically, so the horizon is a string compare.
-    local cutoff
-    cutoff=$(date -d "$FLUSH_STALE_H hours ago" '+%Y-%m-%dT%H:%M:%S' 2>/dev/null || echo "")
+    # Legacy events use local naive timestamps; identified events use UTC.
+    # Compare each against its own clock basis. Python is portable to macOS,
+    # whose BSD date does not support the former GNU `date -d` expression.
+    local cutoff cutoff_utc selected_cutoff
+    read -r cutoff cutoff_utc < <(python3 - "$FLUSH_STALE_H" <<'PY'
+import sys
+from datetime import datetime, timedelta, timezone
+try:
+    moment = datetime.now(timezone.utc) - timedelta(hours=float(sys.argv[1]))
+    print(moment.astimezone().strftime('%Y-%m-%dT%H:%M:%S'), moment.strftime('%Y-%m-%dT%H:%M:%S'))
+except (ValueError, OverflowError):
+    print(' ')
+PY
+    )
     local t0 now
     t0=$(date +%s)
 
@@ -231,7 +252,8 @@ flush_queue() {
             # Horizon: archive, never replay, day-old events.
             ts=""
             if [[ "$line" =~ \"timestamp\":\ *\"([^\"]+)\" ]]; then ts="${BASH_REMATCH[1]}"; fi
-            if [ -n "$cutoff" ] && [ -n "$ts" ] && [[ "$ts" < "$cutoff" ]]; then
+            case "$ts" in *Z|*+00:00) selected_cutoff="$cutoff_utc" ;; *) selected_cutoff="$cutoff" ;; esac
+            if [ -n "$selected_cutoff" ] && [ -n "$ts" ] && [[ "$ts" < "$selected_cutoff" ]]; then
                 echo "$line" >> "$QUEUE_ARCHIVE"
                 archived=$((archived + 1))
                 continue
@@ -536,6 +558,9 @@ while [ "$_plg_i" -lt "${#_plg_rest[@]}" ]; do
         --plg)        ANALOGY="${_plg_rest[$((_plg_i+1))]:-}"; _plg_i=$((_plg_i+2)) ;;
         --plg-conf)   ANALOGY_CONF="${_plg_rest[$((_plg_i+1))]:-}"; _plg_i=$((_plg_i+2)) ;;
         --plg-breaks) ANALOGY_BREAKS="${_plg_rest[$((_plg_i+1))]:-}"; _plg_i=$((_plg_i+2)) ;;
+        --session|--session-id) PHYSPROOF_SESSION_ID="${_plg_rest[$((_plg_i+1))]:-}"; export PHYSPROOF_SESSION_ID; _plg_i=$((_plg_i+2)) ;;
+        --investigation|--investigation-id) PHYSPROOF_INVESTIGATION_ID="${_plg_rest[$((_plg_i+1))]:-}"; export PHYSPROOF_INVESTIGATION_ID; _plg_i=$((_plg_i+2)) ;;
+        --agent) PHYSPROOF_AGENT="${_plg_rest[$((_plg_i+1))]:-}"; export PHYSPROOF_AGENT; _plg_i=$((_plg_i+2)) ;;
         *) _plg_i=$((_plg_i+1)) ;;
     esac
 done
@@ -665,11 +690,7 @@ if [ -n "$ANALOGY" ]; then
 fi
 log_activity "$(printf '[%s] %s | %s | %s' "$(date '+%H:%M:%S')" "$EVENT_TYPE" "$TARGET" "$LOG_MESSAGE")"
 
-# ── Build payload and push ───────────────────────────────────────────
-if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then
-    exit 0
-fi
-case "$DASH_URL" in https://*) ;; *) exit 0 ;; esac
+# ── Build and archive before any transport decision ──────────────────
 
 GIT_HASH=$(git -C "$PROJECT_DIR" rev-parse --short HEAD 2>/dev/null || echo "")
 BRANCH=$(git -C "$PROJECT_DIR" branch --show-current 2>/dev/null || echo "")
@@ -677,12 +698,12 @@ BRANCH=$(git -C "$PROJECT_DIR" branch --show-current 2>/dev/null || echo "")
 PAYLOAD=$(GIT_HASH="$GIT_HASH" BRANCH="$BRANCH" CHANNEL="$CHANNEL" DEPTH="$DEPTH" \
     ANALOGY="$ANALOGY" ANALOGY_CONF="$ANALOGY_CONF" ANALOGY_BREAKS="$ANALOGY_BREAKS" python3 -c "
 import json, sys, os
-from datetime import datetime
+from datetime import datetime, timezone
 event = {
     'type': sys.argv[1],
     'target': sys.argv[2],
     'message': sys.argv[3],
-    'timestamp': datetime.now().isoformat(),
+    'timestamp': datetime.now(timezone.utc).isoformat(),
     'git_hash': os.environ.get('GIT_HASH', ''),
     'branch': os.environ.get('BRANCH', ''),
     'channel': os.environ.get('CHANNEL', 'activity'),
@@ -703,8 +724,18 @@ print(json.dumps(event))
 " "$EVENT_TYPE" "$TARGET" "$MESSAGE" 2>/dev/null)
 
 if [ -z "$PAYLOAD" ]; then
-    exit 0
+    echo "emit.sh: ERROR — event payload could not be constructed" >&2
+    exit 1
 fi
+
+# The immutable archive is the durable record; queue retries reuse this exact
+# payload and event_id. An unknown author/session stays unassigned.
+if ! PAYLOAD=$(printf '%s' "$PAYLOAD" | python3 "$DIR/session-record.py" --root "$PROJECT_DIR" archive-event); then
+    echo "emit.sh: ERROR — event archive failed; no network delivery attempted" >&2
+    exit 1
+fi
+if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then exit 0; fi
+case "$DASH_URL" in https://*) ;; *) exit 0 ;; esac
 
 # ── Session 614: at-emit richness feedback (non-fatal) ───────────────
 # Pipe the payload through emission-schema.py so the author sees a hint

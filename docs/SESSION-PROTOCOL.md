@@ -3,6 +3,19 @@
 Reference document for session lifecycle, close-out protocol, journal requirements, and workflow automation.
 Read at session start and end.
 
+## Connected record contract (session 916 onward)
+
+All agents, including Claude Fable and Codex, read
+[SESSION-CONTINUITY.md](SESSION-CONTINUITY.md) before work. Startup checks prior
+records advisory; briefing consumes explicit decision outcomes; closeout runs
+`python3 scripts/session-record.py check --session N` and the journal content
+gate before commit/publication. Missing authored capsules, evidence conflicts,
+placeholders and invalid glosses remain visible. No quantity score gates work.
+
+The automatic journal is an unreviewed draft; it cannot author a successful
+outcome or capsule. Journal, heartbeat and live activity have distinct purposes.
+Later outcomes append attributed records rather than rewriting history.
+
 ## Environment Setup
 
 ### lakefile.toml
@@ -77,7 +90,7 @@ make strategies            # show strategy index summary (with effectiveness sco
 make compliance            # emission quality report (activity/thinking/SVG counts vs targets)
 make freshness             # staleness check for indexes, daemons, logs (REPAIR=1 to auto-fix)
 make analytics             # emission trend analysis (proved/session, stuck-to-proved, anomalies)
-make journal-quality       # score journal quality 0-100 (ALL=1 for all journals)
+make journal-quality       # report journal content diagnostics (ALL=1 for all journals)
 make retro                 # retrospective learning loop (prediction accuracy, trends)
 
 # Empirical alignment (session 213+)
@@ -130,7 +143,7 @@ See **[docs/BRIEFING-SYSTEM.md](BRIEFING-SYSTEM.md)** for the full section inven
 The v2 briefing's first 10KB (the BRIEF layer) contains the load-bearing signal — read it before anything else:
 
 1. Heartbeat pointer (orientation into `heartbeats.md` / `Claude.Nature.md` — the heartbeat source of truth since s581)
-2. Strategic carry-forward (deduped directives from last 5 journals)
+2. Authored open/conflicting decisions plus legacy journal suggestions with unknown disposition
 3. Today's plausible plays (3-4 synthesized from budget + state + heartbeat)
 4. Per-target strategy cards (win/loss + blocker + verdict per open sorry)
 5. Top proof targets + effort audit
@@ -154,7 +167,7 @@ Pipeline:
   - **Governance closing (session 311)**: end-of-session governance snapshot, directive audit (honour `DIRECTIVES.md`?), meta-review drift detection; emits `stuck` on directive violations and `insight` on meta-review drift.
 
   Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`) or `--warm` flag.
-- **Phase B (parallel artifacts):** sorry regression guards, CLAUDE.md + README.md update, journal completeness validation, sorry documentation coverage, **journal quality scoring** (0-100 across 7 dimensions), **emission compliance recording** (tracks activity/thinking/SVG event counts vs protocol targets)
+- **Phase B (parallel artifacts):** sorry regression guards, CLAUDE.md + README.md update, journal completeness validation, sorry documentation coverage, **named journal diagnostics** (placeholders, author review, plain-language gloss), **emission compliance recording** (tracks activity/thinking/SVG event counts vs protocol targets)
 - **Phase C (cleanup):** stale worktree removal + orphan branch cleanup + activity log rotation
 - **Phase D (commit):** `git add` + `git commit` + `git push origin main`. **Phantom-session guard (session 247)**: if the journal is a fresh auto-stub and `NEW_PROOFS == 0`, Phase D is SKIPPED (no commit, no push) so the next start-session reuses the session number. Override with `ALLOW_PHANTOM_COMMIT=1`.
 - **Phase E (parallel sync + emit):** dashboard sync, SourceHut sync, session recap emit, proved events, **retrospective recording** (target prediction accuracy, difficulty calibration accuracy)
@@ -187,7 +200,7 @@ The session close-out runs autonomously with retry up to 2 times on failure:
 |------|---------|--------|------------|
 | 1. Integrity audit | `make audit` | Exit 0, no CRITICAL findings | Fix issues, re-run |
 | 2. Build verification | `lake build` | Zero errors | Read errors, fix, rebuild |
-| 3. Journal generation | Write `JOURNAL/session-NNN.md` | File exists, all required sections, no placeholder text | Regenerate missing sections |
+| 3. Journal generation | Write `JOURNAL/session-NNN.md` | Authored outcome capsule, evidence, real journal and valid gloss; no placeholders | Author the missing evidence or content |
 | 4. Run `make end` | `make end MSG="session NNN: ..."` | Exit 0 | Read error, fix, retry |
 | 5. Dashboard stats | `emit.sh --stats` + `push-dashboard.sh` | HTTP 200 | Retry sync |
 | 6. Push origin | `git push origin main` | Exit 0 | Retry |
@@ -202,7 +215,7 @@ Steps 1-3 must complete BEFORE step 4. Step 7 is non-blocking. Step 8 checks bot
 Session NNN Close-Out:
   1. Integrity audit     ✅ (0 critical, 2 medium)
   2. Build verification  ✅ (0 errors, 1571 declarations)
-  3. Session journal     ✅ (JOURNAL/session-NNN.md, all sections filled)
+  3. Session journal     ✅ (JOURNAL/session-NNN.md, authored content and capsule checked)
   4. make end            ✅ (committed + pushed)
   5. Dashboard stats     ✅ (synced, 18KB payload)
   6. Push origin         ✅
@@ -281,13 +294,13 @@ See `docs/LAND-CRITERIA.md` for the full rule. The briefing composer surfaces th
 
 ### Auto-journal generation
 
-In loop mode, `generate-auto-journal.py` produces complete journals from:
+In loop mode, `generate-auto-journal.py` produces unreviewed drafts from:
 1. `.session-start-sorry-db` vs `.sorry-db` → sorry status changes
 2. `JOURNAL/activity.log` → proved/stuck/insight events from this session
 3. `git log` → files modified, commit messages
 4. `.strategy-index.json` → proof patterns and what worked
 
-Fills all 12 required journal sections. Not as rich as human-written journals, but ensures every loop iteration is documented and published to the dashboard.
+For session 916 onward, records observed event claims without inferring success or actual difficulty. The author supplies the real journal, gloss, evidence and immutable capsule before closeout; a draft is not publication readiness.
 
 ### Key files
 
@@ -331,7 +344,7 @@ Fills all 12 required journal sections. Not as rich as human-written journals, b
 | `calibrate-difficulty.py --auto` | Auto-calibrate difficulty from attempt signals | `make end` Phase A | `make auto-calibrate` |
 | `auto-emit-thinking.py` | Auto-generate pivot/stuck/calibration events | `make end` Phase A | (inline) |
 | `emission-analytics.py` | Track proved/session trends, anomaly detection | `make end` Phase A | `make analytics` |
-| `journal-quality.py` | Score journal quality 0-100 across 7 dimensions | `make end` Phase B | `make journal-quality` |
+| `journal-quality.py` | Report named editorial diagnostics; quantities are historical only | `make end` Phase B | `make journal-quality` |
 | `emission-compliance.py` | Track activity/thinking/SVG counts vs protocol | `make end` Phase B | `make compliance` |
 | `retrospective.py` | Meta-learning: target accuracy, difficulty accuracy | `make end` Phase E | `make retro` |
 | `knowledge-query.py` | Unified query across all 6 data stores | (manual) | `make knowledge-query` |
@@ -351,7 +364,7 @@ Fills all 12 required journal sections. Not as rich as human-written journals, b
 
 Every session MUST produce `JOURNAL/session-NNN.md`. Full template: `JOURNAL/TEMPLATE.md`.
 
-Sections are organized in three acts plus a reference appendix. The validator checks for required sections AND detects unfilled placeholder text.
+The three-act arrangement below is a useful reading structure, not a mandatory heading or quantity checklist. From session 916 use SESSION-CONTINUITY.md and the flexible template. The validator checks genuine placeholders and the plain-language gloss; the capsule checker validates authored fields and evidence. Include only applicable sections, and keep a one-target calibration to that target.
 
 **Act 1 — What happened:**
 1. **Goal** — what was targeted, why, and **Outcome:** verdict (N/M proved, K false, J restructured)

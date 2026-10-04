@@ -14,7 +14,9 @@ Usage:
     --new-proofs N --done D --total T                     # Rich session recap for emit
 """
 
+from pathlib import Path
 import argparse
+import subprocess
 import glob
 import json
 import os
@@ -201,75 +203,48 @@ PLACEHOLDER_PATTERNS = [
 
 
 def validate_journal(filepath):
-    """Validate journal completeness against required sections."""
-    if not os.path.exists(filepath):
-        print('NO_JOURNAL')
-        return
+    """Share the real content gate; optional sections do not create defects."""
+    import importlib.util
+    script = Path(__file__).with_name('journal-quality.py')
+    spec = importlib.util.spec_from_file_location('journal_diagnostics', script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    issues = module.content_diagnostics(filepath)
+    for issue in issues:
+        print(issue)
+    if not issues:
+        print('COMPLETE — mechanical content checks passed; author remains responsible for claims')
+    return not issues
 
-    with open(filepath) as f:
-        content = f.read()
 
-    found = []
-    missing = []
-    for section in REQUIRED_SECTIONS:
-        pattern = r'^## ' + re.escape(section)
-        if re.search(pattern, content, re.MULTILINE | re.IGNORECASE):
-            found.append(section)
-        else:
-            matched = False
-            for v in SECTION_VARIANTS.get(section, []):
-                if re.search(r'^## ' + re.escape(v), content, re.MULTILINE | re.IGNORECASE):
-                    found.append(section)
-                    matched = True
-                    break
-            if not matched:
-                missing.append(section)
+def continuity_check(session, phase, root=None):
+    """Shared lifecycle check; reads records and never authors a verdict.
 
-    print(f'{len(found)}/{len(REQUIRED_SECTIONS)} sections present')
-    if missing:
-        print('MISSING: ' + ', '.join(missing))
-
-    # Plain-Language Gloss validity (shared rule, scripts/plg_lib.py). Reports
-    # PLG OK / PLG INVALID so end-session.sh and the integrity battery can
-    # surface a missing analogy or confidence rating.
+    Startup carries unresolved previous-session diagnostics forward without
+    blocking new research. Closeout fails before publication on missing authored
+    capsules (916+) or genuine content/evidence defects.
+    """
+    root = Path(root) if root is not None else Path(__file__).resolve().parents[1]
+    session = int(session)
+    checked_session = max(0, session - 1) if phase == 'open' else session
+    if phase == 'close' and not validate_journal(root / 'JOURNAL' / f'session-{session:03d}.md'):
+        print('Editorial closeout incomplete: repair the named journal defects; research is not classified as stuck.')
+        return 1
+    command = [sys.executable, str(root / 'scripts/session-record.py'), 'check', '--session', str(checked_session)]
     try:
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
-        import plg_lib
-        secs = {}
-        cur = None
-        for line in content.split('\n'):
-            m = re.match(r'^##\s+(.+)', line)
-            if m:
-                cur = m.group(1).strip()
-                secs[cur] = []
-            elif cur is not None:
-                secs[cur].append(line)
-        body = None
-        for head, lines in secs.items():
-            if plg_lib.JOURNAL_HEADING.lower() in head.lower():
-                body = '\n'.join(lines).strip()
-                break
-        if body is None:
-            print("PLG INVALID: no '## In plain language' section")
-        else:
-            ok_plg, reasons = plg_lib.validate_plg(plg_lib.parse_journal_plg(body))
-            print('PLG OK' if ok_plg else 'PLG INVALID: ' + '; '.join(reasons))
-    except Exception:
-        pass
-
-    unfilled = []
-    for pat in PLACEHOLDER_PATTERNS:
-        if re.search(pat, content):
-            unfilled.append(pat.strip(r'\(').split('.')[0][:40])
-    if unfilled:
-        print(f'UNFILLED PLACEHOLDERS: {len(unfilled)} sections still have stub text')
-        for u in unfilled[:5]:
-            print(f'  - {u}')
-
-    if not missing and not unfilled:
-        print('COMPLETE')
-    elif not missing and unfilled:
-        print('HEADERS COMPLETE — fill placeholder sections')
+        result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        print(f'Continuity check unavailable: {exc}')
+        return 0 if phase == 'open' else 1
+    print(result.stdout.strip())
+    if result.stderr.strip():
+        print(result.stderr.strip())
+    if phase == 'open':
+        print('Read docs/SESSION-CONTINUITY.md; carry prior decisions and evidence forward. Author this session\'s capsule before closeout.')
+        return 0
+    if result.returncode:
+        print('Editorial closeout incomplete: author or repair the capsule/evidence; no completion receipt created.')
+    return 0 if result.returncode == 0 else 1
 
 
 # ── Session recap (from end-session.sh L698-732) ─────────────────────
@@ -322,6 +297,10 @@ def main():
     vj = sub.add_parser('validate-journal', help='Check journal completeness')
     vj.add_argument('filepath', help='Path to journal file')
 
+    cc = sub.add_parser('continuity-check', help='Read prior records at open; require authored records at close')
+    cc.add_argument('--session', type=int, required=True)
+    cc.add_argument('--phase', choices=['open', 'close'], required=True)
+
     sr = sub.add_parser('session-recap', help='Rich session recap for emit')
     sr.add_argument('--new-proofs', type=int, required=True)
     sr.add_argument('--done', type=int, required=True)
@@ -337,6 +316,8 @@ def main():
         codebase_audit()
     elif args.command == 'validate-journal':
         validate_journal(args.filepath)
+    elif args.command == 'continuity-check':
+        raise SystemExit(continuity_check(args.session, args.phase))
     elif args.command == 'session-recap':
         session_recap(args.new_proofs, args.done, args.total)
     else:

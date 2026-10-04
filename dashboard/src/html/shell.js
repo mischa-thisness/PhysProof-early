@@ -12,6 +12,7 @@ import { RESPONSIVE_CSS } from '../styles/responsive.js';
 // imported by html/client-app.js, which is the only place that referenced
 // them (verified: each appeared exactly once in shell.js — its own import).
 import { CLIENT_APP_JS } from './client-app.js';
+import { SESSION_CONTINUITY_CSS } from './session-continuity.js';
 import { LEAN_REFS_JS, LEAN_REFS_CSS } from '../lib/lean-refs.js';
 
 // HTML head section (before <style> tag)
@@ -773,6 +774,7 @@ export function buildSpaHtml(opts) {
     // Later in the cascade means it wins at equal specificity without
     // !important. See dashboard/src/styles/responsive.js.
     + RESPONSIVE_CSS + '\n'
+    + SESSION_CONTINUITY_CSS + '\n'
     + '</style>\n'
     + '</head>\n'
     + HTML_BODY;

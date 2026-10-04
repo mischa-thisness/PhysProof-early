@@ -124,6 +124,11 @@ SESSION_ID=$(printf '%03d' $SESSION_NUM)
 SESSION_FILE="JOURNAL/session-${SESSION_ID}.md"
 START_TIME=$(date +%s)
 
+# Shared Claude Fable/Codex continuity contract (s916). This reads the previous
+# capsule and leaves missing legacy/current evidence visible; it authors nothing.
+export PHYSPROOF_SESSION_ID="$SESSION_NUM"
+python3 scripts/session_helpers.py continuity-check --session "$SESSION_NUM" --phase open
+
 # ── Bug E gap detector (session 498, journal audit 2026-05-26) ─────────
 # Detect missing journals in the session-number sequence. Bug E (per
 # META/journal-audit-2026-05-26.md) is the failure mode where the counter

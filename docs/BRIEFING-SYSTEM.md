@@ -5,6 +5,14 @@ Reference document for `scripts/compose-briefing.py` and its synthesis helpers
 Shipped 2026-04-22 (session 267, commit `2f600ff7`). Replaces the inline heredoc
 that lived at `scripts/start-session.sh` lines 626-789.
 
+## Shared continuity (session 916)
+
+The BRIEF layer includes [SESSION-CONTINUITY.md](SESSION-CONTINUITY.md) for
+Claude Fable and Codex and reads immutable decision dispositions through
+`extract-carryforward.py`. Open/conflicting decisions stay visible; resolved ones
+do not become new targets. Legacy prose is labeled disposition unknown;
+retrospective headings are excluded. Missing records never imply success.
+
 ## Why v2
 
 The old briefing was a 23-section flat data panel optimized for a ~200K-context
@@ -201,7 +209,7 @@ scripts/start-session.sh
 
 ## Section ordering (attention economics)
 
-The briefing renders 62 `##` sections in five layers (one section,
+The briefing renders 63 `##` sections in five layers (one section,
 *Statement-level findings*, is conditional and only appears when
 `.statement-findings.json` reports a non-empty list). Numbering matches
 the order produced by `compose()` in `scripts/compose-briefing.py`. The

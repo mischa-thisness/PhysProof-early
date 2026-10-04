@@ -8,6 +8,16 @@
 
 ---
 
+## Connected session records (s916)
+
+Read [docs/SESSION-CONTINUITY.md](docs/SESSION-CONTINUITY.md) at session start.
+The journal explains verified outcomes, heartbeat retains reflection, and
+activity records observable changes. Claude Fable and Codex share explicit
+attribution, immutable records and dated evidence-backed followups. An authored
+capsule is required from session 916; closeout checks actual placeholders and
+gloss defects. Current journal output is diagnostic: no length/prediction/bullet
+floor and no scientific STUCK for editorial advice. Old scores stay historical.
+
 ## Dashboard / JavaScript / HTML Editing
 
 Edit template literals with structural tools (the Edit tool, AST-aware replacement) rather than regex string replacement — regex passes routinely break the build. Full gotcha list (apostrophe escaping, comment separators, LF-in-template-literal, Puppeteer `--use-gl=swiftshader`, template-literal safety) lives in **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)**. Always run `node tests/dashboard-smoke.js` before and after dashboard edits. After edits touching template literals, fetch the deployed page and grep for blank-page / syntax-error symptoms before declaring done.
@@ -123,7 +133,7 @@ For unattended proving sessions:
   during a LAND iteration (`ARGS=--priority` for compact list, `--layer N`
   for one-layer detail).
 
-The loop auto-generates journals (`generate-auto-journal.py`), uses warm-start to skip redundant integrity checks (~10s vs ~90s), and emits 40-50 dashboard events per iteration. See `.session-loop-protocol.md` for the full autonomous protocol.
+The loop generates unreviewed journal drafts (`generate-auto-journal.py`); an author must verify the outcome and supply a capsule. It uses warm-start to skip redundant integrity checks (~10s vs ~90s), and emits 40-50 dashboard events per iteration. See `.session-loop-protocol.md` for the full autonomous protocol.
 
 ## Innovation Tooling (Session 192)
 

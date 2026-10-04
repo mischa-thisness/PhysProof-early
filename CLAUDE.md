@@ -1,5 +1,15 @@
 # PhysProof: Physics, Computation, and Information — Formalized
 
+## Shared session continuity — Claude Fable and Codex
+
+Read [docs/SESSION-CONTINUITY.md](docs/SESSION-CONTINUITY.md) at every session
+start, before dispatch or proof work, alongside DIRECTIVES.md. The user's
+2026-10-04 s916 directive establishes attributed meaningful live updates,
+reflective heartbeats, authored outcome capsules, evidence-backed decision
+followups and immutable history for all future agents. From session 916 run
+`python3 scripts/session-record.py check --session N` before closeout. Quantity
+scores are historical observations, never quality floors.
+
 ## Project Identity
 
 You are building **PhysProof**, a Lean4 library that formalizes the
@@ -284,7 +294,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-04T14:47:21-06:00 -->
+<!-- Last updated: 2026-10-04T17:15:26-06:00 -->
 
 ## Current Project State
 
@@ -317,17 +327,12 @@ Build completed successfully.
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       915 sessions
+       916 sessions
 
 ### Next Priority
-Keep adding historical comparisons only when the source inventory, statement
-context, and census pairing have been checked. A future census format should
-record its source fingerprint at generation so retrospective review is not the
-default. Repairing the older declaration index's section/namespace handling
-would improve other dashboard surfaces, but that broader change is outside
-this feature. The current view has its own conservative resolution path.
-
-### Previous predictions
-
-Session 914 predicted that downstream closure inspection would be metadata
-- …(truncated — see latest journal)
+Use one coordinator to reserve a session number and publish shared state.
+Claude Fable, Codex, and delegated contributors should use that explicit
+session identity and their own author identity, emit meaningful observations,
+and append evidence-backed outcomes to existing decisions. A future session's
+closeout checks its authored capsule rather than inventing one from statistics.
+Length, bullet count, and prediction count do not establish journal quality.

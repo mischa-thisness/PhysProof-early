@@ -340,8 +340,29 @@ def _has_meaningful_work(stats, git, events):
     return False, "no_work_signals"
 
 
+def render_unreviewed_draft(session_num, date_str, events):
+    """Observations for an author, never a proof or publication verdict."""
+    lines = [f'# Session {session_num} — {date_str}', '',
+             '**Unreviewed automatic draft.** Replace this with the authored technical record.', '',
+             '## Goal', '', '(Edit with the session\'s actual objective.)', '',
+             '## Recorded observations', '',
+             'These event messages were reported during the session; they are not independently verified outcomes.']
+    for kind, entries in events.items():
+        for event in entries:
+            if _is_meaningful_event(event):
+                lines.append(f'- {kind} / `{event.get("context", "unknown")}`: {_event_display(event, 240)}')
+    lines += ['', '## Evidence and uncertainty', '',
+              'Author the checked result, its remaining uncertainty and the next decision. Separate source, local check, integrated build, kernel replay and publication evidence.', '',
+              '## In plain language', '', '(Edit with a faithful analogy, its confidence and its limits.)', '',
+              '## What should happen next', '',
+              'Read `docs/SESSION-CONTINUITY.md`. Add the authored capsule with `python3 scripts/session-record.py add --file INPUT.json`, then run '
+              f'`python3 scripts/session-record.py check --session {session_num}`. Record future work as explicit decisions; this draft creates none.', '',
+              'Auto-generated: yes', '']
+    return '\n'.join(lines)
+
+
 def generate_journal(session_num, dry_run=False, allow_empty=False):
-    """Generate a complete session journal from artifacts."""
+    """Draft observed artifacts; an author supplies the conclusion and capsule."""
     session_id = f'{session_num:03d}'
     date_str = datetime.now().strftime('%Y-%m-%d')
     output_path = f'JOURNAL/session-{session_id}.md'
@@ -370,6 +391,19 @@ def generate_journal(session_num, dry_run=False, allow_empty=False):
         return
 
     # Build journal sections
+    if session_num >= 916:
+        content = render_unreviewed_draft(session_num, date_str, events)
+        if dry_run:
+            print(content)
+        else:
+            try:
+                with open(output_path, 'x') as stream:
+                    stream.write(content)
+            except FileExistsError:
+                print(f'Journal {output_path} now exists — preserving the other author\'s record')
+                return
+            print(f'Unreviewed draft written to {output_path}; no authored capsule or success inferred')
+        return
     sections = []
     sections.append(f'# Session {session_id} — {date_str}\n')
 
