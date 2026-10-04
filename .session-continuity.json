@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-04T23:16:35.465470Z",
-  "source_revision": "3a630b6bcd12e49627178334856f5995700f24c7",
+  "generated_at": "2026-10-04T23:28:37.288253Z",
+  "source_revision": "631aefbb923840a360d3ee9c0c7ffa8d7587349e",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -367,9 +367,11 @@
       "recorded_at": "2026-10-04T23:04:41.758892Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/session-continuity-investigation-s916.json",
-      "effective_status": "answered",
+      "effective_status": "verified",
       "conflict": false,
-      "followup_ids": []
+      "followup_ids": [
+        "session-continuity-publication-followup-s916"
+      ]
     }
   ],
   "followups": [
@@ -427,6 +429,72 @@
       "match_status": "unresolved",
       "matched_event_ids": [],
       "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "id": "heartbeat-679-publication-followup-s916",
+      "kind": "followup",
+      "session_id": "916",
+      "investigation_id": "session-continuity",
+      "author": "Codex",
+      "subject": {
+        "kind": "heartbeat",
+        "id": "679"
+      },
+      "status": "verified",
+      "summary": "The publication that was pending in heartbeat 679 was checked on 2026-10-04 at 23:26 UTC. The public application HTML, full continuity report, journal 916 and both artworks, and heartbeat 679 match the local release at 631aefbb923840a360d3ee9c0c7ffa8d7587349e; SourceHut main matched that revision. This verifies these published artifacts, not a new Lean proof or kernel replay. The original reflection remains unchanged.",
+      "evidence": [
+        {
+          "label": "Exact publication receipt",
+          "path": "META/session-continuity-2026-10-04/publication-receipt.json"
+        }
+      ],
+      "schema_version": 1,
+      "recorded_at": "2026-10-04T23:27:06.718113Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/heartbeat-679-publication-followup-s916.json",
+      "subject_key": "{\"id\":\"679\",\"kind\":\"heartbeat\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "id": "session-continuity-publication-followup-s916",
+      "kind": "followup",
+      "session_id": "916",
+      "investigation_id": "session-continuity",
+      "author": "Codex",
+      "subject": {
+        "kind": "investigation",
+        "id": "session-continuity"
+      },
+      "status": "verified",
+      "summary": "The connected journal, heartbeat and activity reader is publicly verified at application revision 631aefbb923840a360d3ee9c0c7ffa8d7587349e. Shared Claude Fable and Codex instructions, briefing decisions and authored-capsule closeout checks are committed. Local behavioral and browser checks passed, and the complete public continuity report matched its generated snapshot. Future authors still own the truth of their claims; the shared lifecycle is coordinated, not safe for simultaneous independent closeouts.",
+      "evidence": [
+        {
+          "label": "Exact publication receipt",
+          "path": "META/session-continuity-2026-10-04/publication-receipt.json"
+        },
+        {
+          "label": "Validation and limitations",
+          "path": "META/session-continuity-2026-10-04/VALIDATION.md"
+        },
+        {
+          "label": "Shared Claude Fable and Codex contract",
+          "path": "docs/SESSION-CONTINUITY.md"
+        }
+      ],
+      "schema_version": 1,
+      "recorded_at": "2026-10-04T23:27:06.792819Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/session-continuity-publication-followup-s916.json",
+      "subject_key": "{\"id\":\"session-continuity\",\"kind\":\"investigation\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "session-continuity-investigation-s916"
+      ],
       "conflict": false
     }
   ],
@@ -597,6 +665,70 @@
       "channel": "metrics",
       "depth": 2,
       "event_id": "16b3dfab-d594-4a45-a11a-9d3379eb54e0",
+      "session_id": "916",
+      "investigation_id": "session-continuity",
+      "agent": "codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "offsite_backup",
+      "message": "off-site light backup FAILED at session end — run scripts/backup-offsite.sh --light",
+      "timestamp": "2026-10-04T23:18:23.595388+00:00",
+      "git_hash": "3a630b6bc",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "7f4aaf28-1d94-42bc-b8f2-51b63aefd68d",
+      "session_id": "916",
+      "investigation_id": "session-continuity",
+      "agent": "codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "complete",
+      "message": "session 916 complete: +0 proofs, 649 done, 303s",
+      "timestamp": "2026-10-04T23:18:24.466280+00:00",
+      "git_hash": "3a630b6bc",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "e6f78180-c985-4a51-92d4-7b943a49346f",
+      "session_id": "916",
+      "investigation_id": "session-continuity",
+      "agent": "codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "session-continuity",
+      "message": "Session 916: source and shared workflow are pushed; deployment is running. Pre-deploy JavaScript validation passed and the continuity report has four authored capsules with no record warnings. Exact public comparison remains pending.",
+      "timestamp": "2026-10-04T23:21:08.319238+00:00",
+      "git_hash": "631aefbb9",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "analogy": "The connected notebook is checked and packed for publication. We still need to open the public copy and compare its pages.",
+      "analogy_conf": 94,
+      "event_id": "ea0572c0-33af-4101-84e5-6f15fc4823d0",
+      "session_id": "916",
+      "investigation_id": "session-continuity",
+      "agent": "codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "session-continuity",
+      "message": "Session 916 is deployed and verified: the public application, continuity report, journal and SVG twins, and heartbeat 679 exactly match release 631aefbb9. The final deployment checks passed. Dated follow-ups now record the publication result without rewriting the earlier pending reflection; no new Lean proof or replay is claimed.",
+      "timestamp": "2026-10-04T23:28:36.230266+00:00",
+      "git_hash": "631aefbb9",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "analogy": "We opened the public notebook and compared the published pages with the checked originals. A dated note can now answer the earlier pending-publication entry.",
+      "analogy_conf": 95,
+      "event_id": "a33136f5-a8bb-4f19-9ca3-8d663b3849a4",
       "session_id": "916",
       "investigation_id": "session-continuity",
       "agent": "codex",

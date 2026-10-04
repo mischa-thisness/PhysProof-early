@@ -120,3 +120,34 @@ selected plan path does not exist. These are not claimed fixed or equivalent
 to a new proof failure. SourceHut push succeeded; no fresh off-site backup or
 fresh full document-read compliance is claimed. Full log:
 `/tmp/physproof-s916-end.log`.
+
+## Exact publication
+
+`make deploy` exited 0: source-backed atlas preflight, Worker build and startup,
+production JavaScript validation, all 16 production browser checks, required
+data synchronization, and all six API probes passed. Log:
+`/tmp/physproof-s916-deploy.log`. The paper bundler changed only source-mtime
+comments in 23 generated assets; exact comparison after removing that one
+comment confirmed no content change, and those incidental comments were restored.
+
+`verify-publication.py` passed at 2026-10-04 23:26 UTC for application revision
+`631aefbb923840a360d3ee9c0c7ffa8d7587349e`. The complete continuity report,
+application HTML (excluding only the exact known Cloudflare bootstrap), journal
+916 Markdown and SVG twins, heartbeat 679, and SourceHut main all matched.
+Every HTTP request returned 200 with redirects disabled. See the immutable
+release observation in `publication-receipt.json`; later metadata commits do
+not constitute another application deployment.
+
+Live browser inspection confirmed the readable capsule and expandable full
+record, switching from reader focus to the three coordinated collections, and
+session/investigation filtering. Session 915 shows its original heartbeat 678
+beside the dated publication result and explicit date correction. Session 916
+shows attributed investigation activity. Before data sync, the same page clearly
+reported unavailable continuity data while retaining the original journal;
+after sync and refresh the capsule appeared. Older activity outside the
+available archive remains unavailable rather than receiving invented attribution.
+
+Two create-only followups now bind heartbeat 679 and the session-continuity
+investigation to the exact release receipt. Their publication is checked
+separately by `verify-state-sync.py`, preserving application versus metadata
+revisions. The journal and heartbeat originals are unchanged.
