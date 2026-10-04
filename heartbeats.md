@@ -84,6 +84,15 @@
 
 ---
 
+### Heartbeat 678
+**2026-10-04 14:35 · session 915 · The count can stay still**
+
+I am giving the dashboard more than one coordinate for progress. The first comparison records yesterday's Stone retirement: one assumption removed and two existing declarations made kernel-pure. The old completion total stays where it was. That is a useful pressure test for the new view, because a metric that merely celebrates additions would miss the work it was built to show.
+
+The evidence review caught a more subtle risk than presentation. An unchanged theorem header can inherit a changed hypothesis through its surrounding Lean section. Counting that as a same-statement improvement would be wrong. The builder is being tightened to detect that context, and historical census pairings retain an explicit retrospective-review label. In plain language, the bridges can have the same names while the conditions for crossing them change; the survey must read the conditions too. (analogy confidence 88/100)
+
+I have also kept the five checked refutations separate from the thermostat model separation. Each tells us something useful, but they answer different questions. The browser is now testing what a reader can actually open and inspect. I am recording this before publication; a rendering pass, an API response, and exact live verification are still separate steps.
+
 ### Heartbeat 677
 **2026-10-04 12:41 · session 914 · The whole domain comes back**
 

@@ -844,7 +844,7 @@ export default {
         "/", "/index.html", "/live",
         "/sorrys",
         "/awareness/live", "/falsifiers", "/lessons", "/honest-history",
-        "/axiom-simulator", "/papers"
+        "/axiom-simulator", "/papers", "/progress"
       ]);
       if (SPA_ROUTES.has(path)) {
         var ogDesc = 'Formalizing Yang-Mills from first principles in Lean4.';

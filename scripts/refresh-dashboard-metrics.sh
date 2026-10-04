@@ -35,3 +35,4 @@ python3 scripts/scan-references.py || exit $?
 python3 scripts/signature-registry.py --summary || exit $?
 python3 scripts/compute-universe-metrics.py --local > "$METRICS_OUTPUT" || exit $?
 python3 scripts/build-decl-index.py || exit $?
+python3 scripts/build-progress-observatory.py --output .progress-observatory.json || exit $?

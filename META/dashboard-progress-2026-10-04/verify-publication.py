@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Verify exact public evidence for this release; write a receipt only on success."""
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+import subprocess
+import tempfile
+from urllib.parse import urlencode
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE = 'https://physproof.thisness.us'
+
+
+def git(*args):
+    return subprocess.check_output(['git', *args], cwd=ROOT, text=True).strip()
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def main():
+    head = git('rev-parse', 'HEAD')
+    checked = []
+    with tempfile.TemporaryDirectory(prefix='progress-publication-') as directory:
+        def get(route):
+            target = Path(directory) / str(len(checked))
+            result = subprocess.run(['curl', '-sS', '--max-time', '60', '--max-redirs', '0',
+                                     '-o', str(target), '-w', '%{http_code}', BASE + route],
+                                    capture_output=True, text=True, check=True)
+            assert result.stdout == '200', (route, result.stdout, result.stderr)
+            checked.append(route)
+            return target.read_bytes()
+
+        report_bytes = get('/api/progress')
+        report = json.loads(report_bytes)
+        local = json.loads((ROOT / '.progress-observatory.json').read_text())
+        assert report == local, 'Published progress report differs from the generated local report'
+        assert report['source_revision'] == head
+        assert all(report[key]['status'] == 'available' for key in
+                   ('dividends', 'landmarks', 'scope_gains', 'reuse', 'frontier', 'dead_ends'))
+        stone = report['dividends']['items'][0]
+        assert len(stone['retired_axioms']) == 1 and len(stone['newly_pure']) == 2
+        assert report['frontier']['movement']['items'][0]['cleared'] == []
+        state = json.loads(get('/api/state'))
+        state_hash = state.get('state', {}).get('git_hash', state.get('git_hash'))
+        assert state_hash and head.startswith(state_hash), (head, state_hash)
+        shell = get('/progress').decode()
+        assert 'What changed in the proof?' in shell and 'data-progress-evidence' in shell
+        get('/explain/spectral-gap')
+
+        entry = json.loads(get('/api/session/915'))['session']
+        exact = {}
+        for field, suffix in [('markdown', '.md'), ('svg', '.svg'), ('svg_mobile', '.mobile.svg')]:
+            expected = (ROOT / ('JOURNAL/session-915' + suffix)).read_text()
+            exact[field] = entry.get(field) == expected
+            assert exact[field], 'Journal mismatch: ' + field
+
+        hearts = json.loads(get('/api/heartbeats'))
+        local_hearts = json.loads((ROOT / 'heartbeats.json').read_text())
+        published_heartbeat = next(e for e in hearts['entries'] if str(e['label']) == '678')
+        expected_heartbeat = next(e for e in local_hearts['entries'] if str(e['label']) == '678')
+        assert published_heartbeat == expected_heartbeat
+        assert str(hearts['latest_label']) == '678'
+
+        source_hashes = {}
+        for name in ('PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean',
+                     'PhysProof/Physics/QFT/FreeField/ScalarField.lean'):
+            body = get('/api/file?' + urlencode({'path': name}))
+            assert body == (ROOT / name).read_bytes(), 'Source bytes differ: ' + name
+            source_hashes[name] = sha(body)
+        remote = git('ls-remote', 'origin', 'refs/heads/main').split()[0]
+        assert remote == head, 'SourceHut main does not match the verified release'
+
+        receipt = dict(verified_at=datetime.now(timezone.utc).isoformat(), commit=head,
+                       sourcehut_main=remote, dashboard_git_hash=state_hash,
+                       progress_report_sha256=sha(report_bytes), progress_report_exact=True,
+                       progress_source_revision=report['source_revision'],
+                       retired_axioms=1, newly_pure_declarations=2,
+                       refutations=5, model_separations=1,
+                       journal_exact_matches=exact, heartbeat_latest='678',
+                       heartbeat_entry_exact=True, source_sha256=source_hashes,
+                       browser_log='/tmp/physproof-s915-progress-browser-live.log',
+                       http=dict(count=len(checked), status=200, redirects_followed=0, routes=checked))
+        (Path(__file__).parent / 'publication-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+        print('PASS publication: exact report/revision, source bytes, journal/SVG twins, heartbeat, SourceHut main, and HTTP status/no redirects')
+
+
+if __name__ == '__main__':
+    main()

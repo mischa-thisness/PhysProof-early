@@ -125,7 +125,7 @@ class SyncPrerequisites(unittest.TestCase):
                     'classify-proof-kind.py', 'effort-check.py', 'export-module-import-graph.py',
                     'extract-experiment-benchmark.py', 'axiom-stratification.py',
                     'compute-trust-weighted.py', 'scan-references.py', 'signature-registry.py', 'compute-universe-metrics.py',
-                    'build-decl-index.py']
+                    'build-decl-index.py', 'build-progress-observatory.py']
         with tempfile.TemporaryDirectory() as tmp:
             for fail in ['', *commands]:
                 log = Path(tmp) / 'calls'; log.write_text('')

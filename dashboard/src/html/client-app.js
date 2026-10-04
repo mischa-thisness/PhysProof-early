@@ -27,8 +27,11 @@
 import { LOGO_SVG, ALFFA_SVG } from '../lib/svg-assets.js';
 import { BUNDLED_DATA, MASSGAP_PIPELINE } from '../lib/bundled-data.js';
 import { ICON_MASS_GAP, ICON_NONLOCALITY, ICON_BEKENSTEIN, ICON_SPECTRAL, ICON_GUT, ICON_DIGITAL } from '../assets/claim-icons.js';
+import { PROGRESS_JS } from './progress.js';
 
 export const CLIENT_APP_JS = `// =====================================================// Focus trap and modal management (accessibility)
+
+${PROGRESS_JS}
 
 function trapFocus(modalEl, triggerEl) {
   var FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
@@ -6045,8 +6048,10 @@ var VIEW_TITLES = {
   'honest-history': 'PhysProof \\u2014 Honest-Count Trajectory',
   'axiom-sim': 'PhysProof \\u2014 Axiom-Discharge Simulator',
   papers: 'PhysProof \\u2014 Papers',
+  progress: 'PhysProof \\u2014 Mathematical Progress',
 };
 var VIEW_IDS = {
+  '/progress': 'progress',
   '/papers': 'papers',
   '/': 'graph',
   '/live': 'live',
@@ -6198,6 +6203,7 @@ var PP_MORE_GROUPS = [
   { key: 'pulse', label: 'Live & Reference' }
 ];
 var PP_MORE_ROUTES = [
+  { href: '/progress', view: 'progress', label: 'Mathematical progress', group: 'honesty', desc: 'Assumptions retired, scope gained, reuse, frontier movement, and verified dead ends' },
   { href: '/sorrys', view: 'sorrys', label: 'Wall of Open Sorrys', group: 'honesty', desc: 'Every open sorry, plus the 26 permanent admissions' },
   { href: '/falsifiers', view: 'falsifiers', label: 'How would PhysProof be wrong?', group: 'honesty', desc: 'The claims, and exactly what would kill them' },
   { href: '/honest-history', view: 'honest-history', label: 'Honest-count history', group: 'honesty', desc: 'The graph that is allowed to go down' },
@@ -7100,7 +7106,7 @@ function renderHeader() {
     // does a real navigation. It carries the one icon in the row because it is
     // the one destination that leaves the app shell.
     { href: '/atlas', label: 'Atlas', icon: ATLAS_NAV_ICON, tip: 'Proof Atlas — every module and every declaration of the Lean source on one GPU map' },
-    { href: '/explain/spectral-gap', label: 'Explainer', tip: 'Animated spectral gaps: from intuition to postgraduate mathematics' },
+    { href: '/progress', label: 'Progress', id: 'progress', tip: 'What stopped being assumed, how results grew, and what they enable' },
   ];
   var syncHtml = '';
   var isRecent = false;
@@ -8311,10 +8317,13 @@ function renderStats() {
   extraHtml += '</div>';
   html += extraHtml;
 
+  html += '<div id="progress-summary">' + renderProgressSummary() + '</div>';
+
   html += '</div>';
 
   var target = document.getElementById('stats-inline') || document.getElementById('stats-row');
   if (target) target.innerHTML = html;
+  initProgressView();
   // The full physics/integrity/narrative extra-metric set shows on every route
   // (the s660 desktop-audit P2 subpage-compaction was reverted by request — the
   // header stats are part of the project's self-referential identity and belong
@@ -18527,7 +18536,7 @@ function navigateTo(viewId) {
     sorrys: '/sorrys',
     'awareness-live': '/awareness/live', falsifiers: '/falsifiers',
     lessons: '/lessons', 'honest-history': '/honest-history',
-    'axiom-sim': '/axiom-simulator', papers: '/papers'
+    'axiom-sim': '/axiom-simulator', papers: '/papers', progress: '/progress'
   };
   history.pushState({ view: viewId }, '', pathMap[viewId]);
   document.title = VIEW_TITLES[viewId] || 'PhysProof';
@@ -21314,7 +21323,7 @@ function refreshFromAPI(apiKey) {
 
 function renderCurrentView() {
   var content = document.getElementById('content');
-  var SCROLLABLE = { sorrys: 1, 'awareness-live': 1, falsifiers: 1, lessons: 1, 'honest-history': 1, 'axiom-sim': 1, papers: 1 };
+  var SCROLLABLE = { sorrys: 1, 'awareness-live': 1, falsifiers: 1, lessons: 1, 'honest-history': 1, 'axiom-sim': 1, papers: 1, progress: 1 };
   // CSS reacts to the current view (the compact graph tier needs a flex column
   // so the SVG can own the remaining height).
   try { document.body.setAttribute('data-view', currentView); } catch (_) {}
@@ -21378,6 +21387,9 @@ function renderCurrentView() {
     renderAxiomSimulatorView();
   } else if (currentView === 'papers') {
     renderPapersView();
+  } else if (currentView === 'progress') {
+    content.innerHTML = renderProgress();
+    initProgressView();
   }
   // A11y: stamp role=button/tabindex onto this view's click-only controls
   // (journal headers, thread bars, ax-rows, lean spans) after it's in the DOM.

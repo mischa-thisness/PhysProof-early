@@ -284,7 +284,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-04T12:46:08-06:00 -->
+<!-- Last updated: 2026-10-04T14:47:21-06:00 -->
 
 ## Current Project State
 
@@ -317,17 +317,17 @@ Build completed successfully.
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       914 sessions
+       915 sessions
 
 ### Next Priority
-Inspect downstream axiom closures to distinguish assumptions removed
-by this retirement from unrelated outstanding analytic or physics premises.
-Any further proof target should be chosen from fresh source evidence.
+Keep adding historical comparisons only when the source inventory, statement
+context, and census pairing have been checked. A future census format should
+record its source fingerprint at generation so retrospective review is not the
+default. Repairing the older declaration index's section/namespace handling
+would improve other dashboard surfaces, but that broader change is outside
+this feature. The current view has its own conservative resolution path.
 
 ### Previous predictions
 
-- Session 913 proposed a general Borel spectral exponential and exact
-  generator equality as the next construction. That route now compiles in
-  the isolated target and reaches the same-signature bijection theorem.
-- The previous release's browser and backup defects were reproducible.
+Session 914 predicted that downstream closure inspection would be metadata
 - …(truncated — see latest journal)

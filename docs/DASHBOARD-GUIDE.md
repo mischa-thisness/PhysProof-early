@@ -182,6 +182,38 @@ The live view (`/live`) shows a narrative banner at the top that auto-generates 
 
 The banner pulses green/amber when a session is active (last event < 5 min old). Implemented in `generateNarrative()` in `shell.js`.
 
+### Mathematical progress observatory
+
+`/progress` complements the proof totals with six evidence-backed views: axiom
+retirement dividends, landmark assumption stacks, reviewed mathematical scope
+gains, compiler-observed reuse, recorded frontier movement, and verified dead
+ends. **Progress** is in the header and More menu; the spectral-gap **Explainer**
+is available in More. The stats strip links to this view.
+
+`data/progress-evidence.json` holds reviewed annotations and historical revision
+references. `scripts/build-progress-observatory.py` joins them to source
+inventories, axiom censuses, compiler use edges, and verification receipts.
+`refresh-dashboard-metrics.sh` regenerates `.progress-observatory.json` before
+sync; `push-dashboard.sh` sends it as a separate versioned payload. The Worker
+stores it under `progress-observatory` and serves it through `/api/progress`.
+Missing or unsupported reports return 503 rather than empty success data.
+
+Dividends compare matching authored declarations with unchanged statement
+signatures in covered modules. Additions, removals, and regressions are separate;
+disappearance alone is never a promotion. Kernel purity describes axiom closure,
+not scientific validity or statement strength. Reuse counts compiler-observed
+declaration consumers, excluding self-edges and unresolved generated helpers;
+directory families provide a browsing aid, not a claim of physical equivalence.
+Frontier cards cover only their listed prerequisites and carry interface limits.
+Refutations and model limitations retain distinct labels.
+
+Source, build, kernel replay, and publication have separate evidence statuses
+and revisions. Unknown or stale evidence remains visible. Historical sources
+link to exact revisions; Atlas links focus current declarations. The view has
+loading, retry, unavailable, and partial-data states and supports narrow screens
+and keyboard navigation. Validate with the progress semantic/API/render/browser
+tests; the existing smoke test mocks API responses and cannot verify live data.
+
 ### Session SVG Gallery
 
 Currently disabled — `renderSvgGallery()` returns `''`, so no thumbnail strip renders. Session companion SVGs render inline in each session's journal entry instead.

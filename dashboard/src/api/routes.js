@@ -54,6 +54,15 @@ var BUILD_API_TYPES = new Set(["build", "lakebuild", "error", "pipeline_step"]);
 
 var apiHeaders = { ...corsHeaders, "Cache-Control": "no-cache, no-store" };
 
+function supportedProgress(report) {
+  return report && report.schema_version === 1
+    && typeof report.source_revision === "string"
+    && report.evidence && typeof report.evidence === "object"
+    && report.methodology && typeof report.methodology === "object"
+    && ["dividends", "landmarks", "scope_gains", "reuse", "frontier", "dead_ends"]
+      .every(key => report[key] && typeof report[key].status === "string" && Array.isArray(report[key].items));
+}
+
 // Read-only data endpoints can be cached briefly. The dashboard polls every 5-30 s
 // and data only changes when push-dashboard.sh writes to KV; a 10 s public cache
 // with stale-while-revalidate keeps repeat fetches cheap without staleness ever
@@ -90,6 +99,15 @@ function checkRateLimit(endpoint) {
 }
 
 export async function handleApiRequest(request, env, path, url) {
+      if (path === "/api/progress") {
+        let report;
+        try { report = await env.PHYSPROOF.get("progress-observatory", "json"); } catch { report = null; }
+        if (!supportedProgress(report)) {
+          return Response.json({ status: "unavailable", error: "Progress evidence has not been published in a supported format." },
+            { status: 503, headers: apiHeaders });
+        }
+        return Response.json(report, { headers: apiHeaders });
+      }
       if (path === "/api/state") {
         const include = url.searchParams.get("include") || "";
         const wantSessions = include.includes("sessions");
@@ -541,6 +559,9 @@ export async function handleApiRequest(request, env, path, url) {
           return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
         }
         const body = JSON.parse(rawBody);
+        if (Object.prototype.hasOwnProperty.call(body, "progress") && !supportedProgress(body.progress)) {
+          return Response.json({ error: "Unsupported progress evidence schema" }, { status: 400, headers: apiHeaders });
+        }
         const state = {
           sorry_db: body.sorry_db,
           audit: body.audit || {},
@@ -576,6 +597,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.mathlib_imports) kvWrites.push(env.PHYSPROOF.put("mathlib-imports", JSON.stringify(body.mathlib_imports)));
         if (body.lean_file_index) kvWrites.push(env.PHYSPROOF.put("lean-file-index", JSON.stringify(body.lean_file_index)));
         if (body.intelligence) kvWrites.push(env.PHYSPROOF.put("intelligence", JSON.stringify(body.intelligence)));
+        if (body.progress) kvWrites.push(env.PHYSPROOF.put("progress-observatory", JSON.stringify(body.progress)));
         if (body.universe_metrics) kvWrites.push(env.PHYSPROOF.put("universe-metrics", JSON.stringify(body.universe_metrics)));
         // s873 (MORE-audit H): durable lessons store — journal insights from
         // .strategy-index.json, its own key so /api/intelligence stays lean.

@@ -1165,6 +1165,11 @@ def _git_hash_from_disk():
     except Exception:
         return 'unknown'
 
+with open('.progress-observatory.json') as progress_file:
+    progress_report = json.load(progress_file)
+if progress_report.get('schema_version') != 1:
+    raise ValueError('Unsupported progress evidence schema; refresh before publishing')
+
 payload = {
     'sorry_db': sorry_db,
     'universe_metrics': json.load(open(os.environ['UNIVERSE_FILE'])),
@@ -1192,6 +1197,7 @@ payload = {
     'heartbeats': heartbeats,
     'lean_file_index': lean_file_index,
     'intelligence': intelligence if intelligence else None,
+    'progress': progress_report,
     'lessons_index': lessons_index,
     'briefing': briefing,
     'briefing_session_id': briefing_session_id,

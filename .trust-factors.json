@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-04T18:45:57.338570+00:00",
+  "generated": "2026-10-04T20:47:11.863638+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -15666,44 +15666,13 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-10-04T18:09:25.820625+00:00",
-    "prev_mean": 54.46,
-    "mean_delta": 0.47,
-    "changed": 29,
+    "prev_generated": "2026-10-04T20:17:25.206893+00:00",
+    "prev_mean": 54.93,
+    "mean_delta": 0.0,
+    "changed": 0,
     "new_declarations": [],
     "removed_declarations": [],
-    "top_movers": [
-      {
-        "name": "wightmanFunction|PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-        "prev": 85.0,
-        "now": 100.0,
-        "delta": 15.0
-      },
-      {
-        "name": "adjointFieldMap_vec|PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-        "prev": 85.0,
-        "now": 100.0,
-        "delta": 15.0
-      },
-      {
-        "name": "adjointFieldMap_vec_spec|PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-        "prev": 85.0,
-        "now": 100.0,
-        "delta": 15.0
-      },
-      {
-        "name": "adjoint|PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-        "prev": 85.0,
-        "now": 100.0,
-        "delta": 15.0
-      },
-      {
-        "name": "generator|PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "prev": 85.0,
-        "now": 100.0,
-        "delta": 15.0
-      }
-    ]
+    "top_movers": []
   },
   "methodology": "Per-declaration composite trust: score = min(100, base \u00d7 \u03a0(penalty factors) + bonus). Multiplicative so a single fraud signal cannot be averaged away. Base from proof_kind (axiom_discharged scaled by the discharged axiom's stratification-level weight); penalties from the honesty detector reports; closure factor REUSES .axiom-stratification.json per-node closures (node-granular \u2014 over-penalizes, never under-penalizes; closure_source records exact/approx/none). Bonuses are additive, bounded, and capped at 100. Stale-provenance entries are excluded. Every score decomposes into the recorded {base, factors, bonus}. See the module docstring's false-positive profile before trusting any single low score."
 }

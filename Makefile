@@ -531,6 +531,9 @@ test: test-bound-widening honesty-self-test
 	@bash tests/envcheck-wrapper-regression.sh
 	@python3 tests/push-dashboard-prerequisites.py
 	@node tests/sync-universe-metrics.mjs
+	@node tests/progress-api.mjs
+	@node tests/progress-rendering.js
+	@python3 tests/test-progress-observatory.py
 	@node tests/header-stats-regression.mjs
 	@node tests/import-overlay-regression.js
 	@echo ""
