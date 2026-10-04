@@ -30,5 +30,24 @@
     "critical": 0,
     "high": 0
   },
-  "publication": "Pending normal session closeout."
+  "publication": {
+    "status": "Verified and live",
+    "proof_commit": "68b72f3cb571d656841874a0f27ce02a756fba39",
+    "receipt": "publication-receipt.json",
+    "deploy_exit": 0,
+    "api_probes_passed": 6,
+    "atlas_hash": "0fc5cc52fd94",
+    "browser": {
+      "exit": 0,
+      "passed": 16,
+      "failed": 0,
+      "soft_warnings": 1,
+      "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "log": "browser-smoke.log"
+    },
+    "limitations": [
+      "Initial browser run could not find cached Chrome; deploy wrapper incorrectly accepted zero tests. Direct installed-Chrome rerun passed.",
+      "Nonblocking off-site memory backup failed because its configured source directory was absent."
+    ]
+  }
 }
