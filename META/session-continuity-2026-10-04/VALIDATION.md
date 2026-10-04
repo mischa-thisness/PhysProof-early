@@ -106,3 +106,17 @@ or independent kernel replay is claimed by this result.
 The managed worktree was archived after reviewed integration. Its two temporary
 dependency symlinks were removed first. The foreign plan and preservation branch
 remain outside the integration; the plan hash still matches the opening value.
+
+Canonical `make end` exited 0 after 303 seconds, committed and pushed
+`3a630b6bcd12e49627178334856f5995700f24c7`, and synchronized 847 journals.
+The new capsule/content gate passed. The old closeout advisory still demanded
+ten creative events and incorrectly printed zero after a GNU-awk-only parse;
+it was removed in favor of the approved meaningful-update guidance. Bash syntax
+and the workflow controls were rerun for that final lifecycle edit.
+
+The closeout also reported existing emission-compliance recording and GNU grep
+portability warnings, plus a nonblocking off-site backup failure because its
+selected plan path does not exist. These are not claimed fixed or equivalent
+to a new proof failure. SourceHut push succeeded; no fresh off-site backup or
+fresh full document-read compliance is claimed. Full log:
+`/tmp/physproof-s916-end.log`.

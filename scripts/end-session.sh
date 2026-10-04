@@ -1003,36 +1003,10 @@ if [ -n "$COMPLIANCE_OUT" ]; then
     echo "  $COMPLIANCE_OUT"
 fi
 
-# Session 269: Creative-event under-emission gate. If the current session
-# landed fewer than 5 manual creative events (strategy / discovery / pivot /
-# stuck / wrong / question / counterexample / pattern / connection /
-# translation / struggle / calibration / difficulty_revision /
-# axiom_alarm / milestone / explain), print a prominent warning so the
-# under-emission is visible at session close, not just in `make compliance`
-# runs days later. Structural events (session_start, build, context, etc.)
-# and metrics events (vitals/limits/sysmetrics) don't count.
-CREATIVE_TYPES='strategy|discovery|pivot|stuck|wrong|question|counterexample|pattern|connection|translation|struggle|calibration|difficulty_revision|axiom_alarm|milestone|explain'
-CREATIVE_COUNT=$(awk -v pat="$CREATIVE_TYPES" '
-    /session_start/ { idx = NR }
-    { lines[NR] = $0 }
-    END {
-        for (i = idx; i <= NR; i++) {
-            if (match(lines[i], /^\[[0-9:]+\]\s+([a-z_]+)\s*\|/, m) && m[1] ~ ("^(" pat ")$")) {
-                n++
-            }
-        }
-        print n + 0
-    }' JOURNAL/activity.log 2>/dev/null || echo 0)
-if [ "${CREATIVE_COUNT:-0}" -lt 5 ]; then
-    echo ""
-    echo "  ╭─────────────────────────────────────────────────────────────╮"
-    echo "  │  ⚠ CREATIVE EMISSIONS LOW: $CREATIVE_COUNT this session (target: 10)"
-    echo "  │  The live feed reads as linear execution, not reasoning."
-    echo "  │  Next session: fire strategy/discovery/pivot/stuck/wrong/"
-    echo "  │  counterexample/connection/pattern/question events as they"
-    echo "  │  happen. See mark-briefing-ingested.sh for the checklist."
-    echo "  ╰─────────────────────────────────────────────────────────────╯"
-fi
+# Session 916: meaningful observable updates, never a creative-event quota.
+# Event counts cannot establish research quality or justify invented findings.
+echo "  Live activity: report questions, checks, findings and changed approaches as they occur."
+echo "  Review attributed evidence and gaps using docs/SESSION-CONTINUITY.md; no event quota."
 
 # 10c. Check session SVG exists (Claude hand-authors — no template fallback)
 LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
