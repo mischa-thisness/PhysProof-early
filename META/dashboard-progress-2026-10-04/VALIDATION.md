@@ -99,3 +99,41 @@ The journal was rechecked before publication. Existing auxiliary warnings remain
 macOS grep/awk portability, a compliance-record parser failure, and the already
 known quota-limited off-site backup path. They do not certify a fresh backup.
 No workaround or fictional read/compliance receipt was written.
+
+## Published result
+
+Deployment from `b40deb8b36ca14c61ba0a4fbf10b8665b7c991ef` completed with
+`make deploy` exit 0. Its production smoke test passed 16 checks; the full
+published Progress browser test separately passed:
+
+```text
+PASS Progress browser (published API): six panels, keyboard details, source
+viewer, desktop/phone More-only Explainer, 320/390/1440 dark/light, actual Atlas
+focus and back navigation
+PASS publication: exact report/revision, source bytes, journal/SVG twins,
+heartbeat, SourceHut main, and HTTP status/no redirects
+```
+
+`publication-receipt.json` records the ten successful HTTP responses and exact
+comparisons at that source revision. The application HTML matches the local
+source output exactly. Cloudflare adds its own browser-check bootstrap immediately
+before the closing body tag: the verifier recognizes only that exact known
+bootstrap structure, records its separate hash, and compares every remaining
+application byte. The raw transport shell is consequently marked non-identical,
+not falsely described as byte-identical. Atlas manifest and decompressed binary
+bytes match local hash `41188dafdb45`.
+
+The published journal markdown and both SVGs match session 915 exactly; heartbeat
+678 is the latest entry and matches the local source extraction. The final
+journal quality is 99/100 and its explicit plain-language gate passes. Desktop
+and 320px phone screenshots of the published page were inspected. The exact
+Stone and ScalarField Lean source bytes also match, without any Lean edits in
+this session.
+
+The managed dashboard worktree was archived with a recoverable native snapshot;
+the app's artifact listing confirms its archived status. The unrelated dirty
+plan remains excluded and its preservation hash is unchanged. Final bookkeeping
+commits contain verification records, generated state, and test-output/verifier
+refinements; the deployed dashboard application remains the verified release
+above. The publication receipt and refreshed source-state revision are kept
+distinct in the dashboard.

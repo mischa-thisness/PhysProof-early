@@ -3575,3 +3575,11 @@
 [14:47:14] pipeline_step | honesty | counts: 554g / 21s / 74a / 3v (+0 silent-axd, 0 stuck)
 [14:47:20] pipeline_step | phase_a | end: scan complete — 8 open, 649 done honest (+0), 663 raw, 7 ready
 [14:47:24] stuck | journal_quality | JOURNAL BELOW FLOOR (93/100, target ≥95) in JOURNAL/session-915.md. Run 'make journal-lint' for the per-dimension gap list; enrich with real content (no fabrication).
+[14:47:49] pipeline_step | phase_d | end: pushed 5d489f720 to Forgejo
+[14:47:49] session_end | 915 | Make mathematical progress visible when the historical proof total does not. 8 open, 649 done
+[14:47:49] context |  | 317514/1000000
+[14:47:50] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 7,   "sorrys_done": 649,   "build_status": "clean",   "build_age_s": 7656,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 3,   "contagion_count": 0,   "sorry_trajectory": [     1,     7,     8,     7   ],   "session_elapsed_min": 21337,   "ts": "2026-10-04T14:47:50" }
+[14:48:39] connection | dashboard-progress-frontier | The Wilson frontier shows two currently cleared recorded prerequisites but zero newly cleared in the reviewed interval. The dead-end view separately counts five kernel refutations and one model separation. A readiness snapshot and a research advance now have different displays. || A trail can already have two bridges without either having been built this week; the map now distinguishes what exists from what changed. (plg 90/100)
+[14:50:26] pipeline_step | offsite_backup | off-site light backup FAILED at session end — run scripts/backup-offsite.sh --light
+[14:50:27] pipeline_step | complete | session 915 complete: +0 proofs, 649 done, 458s
+[15:03:45] milestone | progress-observatory-live | All six progress panels are live. Desktop and phone interactions pass; Explainer is only in More. Exact report, application HTML, Atlas, Lean sources, journal 915, and heartbeat 678 were checked against local evidence. No new theorem or replay is claimed. || The dashboard now shows which supports were removed, which tools were reused, and which roads proved impassable, with a dated receipt for each kind of evidence. (plg 87/100)

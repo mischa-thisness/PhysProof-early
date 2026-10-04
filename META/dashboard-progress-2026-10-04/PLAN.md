@@ -37,7 +37,7 @@ header, stats, and More menu. Preserve existing metrics and navigation.
 - [x] Verification: missing/stale/renamed/deleted-data controls, syntax, browser
   desktop/phone interactions, source links, accessibility, existing test umbrella.
 - [x] Session records: frequent activity, honest journal, heartbeat, SVG twins.
-- [ ] Review, commit/push, deploy, exact live checks, receipt, worktree archive.
+- [x] Review, commit/push, deploy, exact live checks, receipt, worktree archive.
 
 ## Interfaces
 

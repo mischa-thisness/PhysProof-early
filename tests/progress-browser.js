@@ -168,7 +168,7 @@ async function main() {
     await loaded();
     assert.equal(new URL(page.url()).pathname, '/progress');
     assert.deepEqual(errors, [], 'no uncaught client errors');
-    console.log(`PASS Progress browser (${live ? 'published API' : 'local fixtures'}): six panels, keyboard details, source viewer, More-only Explainer, 320/390/1440 dark/light, retry/unknown/empty, actual Atlas focus and back navigation`);
+    console.log(`PASS Progress browser (${live ? 'published API' : 'local fixtures'}): six panels, keyboard details, source viewer, desktop/phone More-only Explainer, 320/390/1440 dark/light, ${live ? '' : 'retry/unknown/empty, '}actual Atlas focus and back navigation`);
   } catch (error) {
     console.error('Client errors:', errors);
     if (page) {

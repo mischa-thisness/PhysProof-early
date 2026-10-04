@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Verify exact public evidence for this release; write a receipt only on success."""
 import hashlib
+import gzip
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 import subprocess
@@ -18,6 +20,16 @@ def git(*args):
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def application_shell(shell):
+    """Remove only Cloudflare's exact known bootstrap, retaining its hash."""
+    bootstrap = '''<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'RAY_ID',t:'TIMESTAMP'};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>'''
+    pattern = re.escape(bootstrap).replace('RAY_ID', '[0-9a-f]+').replace('TIMESTAMP', '[A-Za-z0-9+/=]+')
+    match = re.search(pattern + r'(?=</body>\n</html>\n\Z)', shell)
+    if not match:
+        return shell, None
+    return shell[:match.start()] + shell[match.end():], sha(match.group().encode())
 
 
 def main():
@@ -56,8 +68,18 @@ def main():
             'node', '--input-type=module', '--no-warnings', '-e',
             "import {buildSpaHtml} from './dashboard/src/html/shell.js'; process.stdout.write(buildSpaHtml({ogDescription:process.argv[1]}));",
             description], cwd=ROOT).decode()
-        assert shell == expected_shell, 'Live dashboard shell differs from the exact local source build'
+        app_shell, cloudflare_bootstrap_sha256 = application_shell(shell)
+        assert app_shell == expected_shell, 'Live application shell differs from the exact local source build'
         get('/explain/spectral-gap')
+        atlas = json.loads(get('/api/atlas/manifest'))
+        assert atlas == json.loads((ROOT / '.proof-atlas/manifest.json').read_text())
+        atlas_bytes = get('/api/atlas/bin/' + atlas['hash'])
+        local_atlas = (ROOT / ('.proof-atlas/atlas-' + atlas['hash'] + '.bin')).read_bytes()
+        if local_atlas.startswith(b'\x1f\x8b'):
+            local_atlas = gzip.decompress(local_atlas)
+        if atlas_bytes.startswith(b'\x1f\x8b'):
+            atlas_bytes = gzip.decompress(atlas_bytes)
+        assert atlas_bytes == local_atlas, 'Published Atlas bytes differ'
 
         entry = json.loads(get('/api/session/915'))['session']
         exact = {}
@@ -86,7 +108,12 @@ def main():
                        sourcehut_main=remote, dashboard_git_hash=state_hash,
                        progress_report_sha256=sha(report_bytes), progress_report_exact=True,
                        progress_source_revision=report['source_revision'],
-                       dashboard_shell_exact=True, dashboard_shell_sha256=sha(shell.encode()),
+                       dashboard_shell_exact=shell == expected_shell,
+                       dashboard_shell_sha256=sha(shell.encode()),
+                       application_shell_exact=True, application_shell_sha256=sha(app_shell.encode()),
+                       cloudflare_bootstrap_sha256=cloudflare_bootstrap_sha256,
+                       atlas_hash=atlas['hash'], atlas_manifest_exact=True,
+                       atlas_identity_sha256=sha(atlas_bytes), atlas_bytes_exact=True,
                        retired_axioms=1, newly_pure_declarations=2,
                        refutations=5, model_separations=1,
                        journal_exact_matches=exact, heartbeat_latest='678',
