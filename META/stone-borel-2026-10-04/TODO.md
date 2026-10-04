@@ -18,7 +18,7 @@ or weakened domains may replace the Stone assumption.
 - [x] Independently review changes and integrate isolated proof work.
 - [x] Run targeted checks, complete full Lean build, and verify trust closures.
 - [x] Write journal, heartbeat, and mathematical desktop/mobile artwork.
-- [ ] Commit, push, deploy, verify public content, and archive the worktree.
+- [x] Commit, push, deploy, verify public content, and archive the worktree.
 
 Proof approach: reuse the existing bounded Borel operator laws and unbounded
 operator spectral theorem. Adapt the existing exponential/group, dominated

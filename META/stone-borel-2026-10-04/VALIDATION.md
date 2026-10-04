@@ -1,6 +1,6 @@
 # Session 914 validation record
 
-Status: implementation and integration checks pass; publication is active. This record distinguishes
+Status: implementation, integration, deployment, and exact public-content checks pass. This record distinguishes
 isolated checks, whole-repository verification, and remote publication.
 
 ## Release reliability
@@ -81,7 +81,61 @@ with process exit 0 and `.last-build-output.exit` equal to 0. All nine new
 root pure-kernel assertions and both retirement/dependency guards passed in
 that environment. The root module took 78 seconds. The source audit reports
 all 449 modules reachable and zero severity findings; its 36 unsevered
-axiom-trace records are informational. Push and publication are not yet verified.
+axiom-trace records are informational. Session commit `3af4a3c40` was pushed
+to SourceHut by `make end`; publication verification is recorded separately below.
+
+## Closeout boundaries
+
+`make end` exited 0 and created the session commit. It did not provide a clean
+verdict on every auxiliary measurement: briefing compliance recording failed,
+the existing glossary link checker reported advisory candidates, and macOS
+`grep` rejected an existing `-P` invocation. Its creative-event count of zero
+was also invalid: the script uses GNU awk's three-argument `match`, which the
+installed macOS awk rejects. Direct Python counting found four creative events
+after the second `session_start` (the briefing reset), with further events
+earlier in this same session. The public events API independently contained the
+actual strategy, discovery, explanation, proof, and build updates. These are
+instrumentation limitations, not a claim of complete lifecycle compliance.
+
+The ordinary closeout backup stopped before transfer on the missing allowlisted
+plan. The separate, downloaded-and-hash-verified Drive snapshot above remains
+the evidence for this session's off-site copy; the generic failure message
+does not know about that fallback. The restore choice remains pending.
+
+After commit, all four Lean source hashes still matched the files used by the
+successful full build. The foreign plan retained its original hash, was absent
+from the commit, and its temporary skip-worktree flag was removed. Preservation
+branch `preserve-offdiag-299cd7a2` still points to
+`299cd7a2ae57a0bbd0f6b2f134c6d874065465ea`. The app subsequently confirmed the
+Stone Borel worktree as archived, with its recoverable snapshot retained.
+
+## Publication
+
+`make deploy` exited 0 without skip flags. Live JavaScript syntax passed;
+the repaired mandatory browser gate ran 16 passing assertions and no failing
+assertions, with the deliberately blocked D3 request reported as a soft warning.
+All six deployment API probes passed. The uploader published four changed Lean
+files, the declaration index, Atlas `1128ac5335ed`, 235 paper entries, and the
+845-session journal archive. The journal API confirmed session 914.
+
+The independent follow-up made 12 HTTP checks with redirects disabled and
+verified response content. All four Lean source files match local bytes. The
+journal Markdown and both SVGs match exactly, as does heartbeat 677's title and
+body. The old Stone axiom name is a theorem in the public declaration index and
+is absent from its axiom index. The Atlas manifest matches in full. Its
+1,345,984-byte identity payload and 359,138-byte gzip response both match the
+corresponding local bytes. The first attempt incorrectly compared an identity
+response with a gzip file; header inspection and exact decoded-byte comparison
+identified negotiation as the cause. Explicit `identity` and `gzip` requests
+then both passed. No site change or relaxed content comparison was required.
+
+The live dashboard reported a clean build and commit `3af4a3c40`, matching the
+full SourceHut main SHA at verification. See `publication-receipt.json` for
+timestamps, source hashes, declaration locations, and Atlas hashes. This receipt
+is intentionally committed after the release it identifies. The follow-up
+commit adds verification records, generated closeout snapshots, and a comment
+clarifying the already-tested missing-Puppeteer behavior; it changes no Lean
+source or deployed application behavior.
 
 ## Local raw evidence
 
@@ -95,5 +149,8 @@ axiom-trace records are informational. Push and publication are not yet verified
 - `/tmp/physproof-s914-make-test.log`
 - `/tmp/physproof-s914-make-test-system-chrome.log`
 - `/tmp/physproof-s914-briefing-handshake.log`
+- `/tmp/physproof-s914-end.log`
+- `/tmp/physproof-s914-deploy.log`
+- `/tmp/physproof-s914-publication.log`
 
 Temporary logs are diagnostic evidence, not durable off-site copies.

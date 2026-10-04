@@ -725,7 +725,7 @@ fi
 # Layers 2–4 gate PROD_OK, and PROD_OK gates the EXIT CODE (audit 2026-06-10:
 # pre-fix the script exited 0 on a broken site, so retry_cmd in superend and
 # loop_publish in session-loop recorded success and never retried).
-# If Puppeteer isn't available, the other layers still gate.
+# Missing Puppeteer fails Layer 3; data sync and the remaining checks still run.
 
 echo "-> Post-deploy verification..."
 sleep 5  # Pause for Cloudflare edge propagation (2s was too short, caused false failures)
