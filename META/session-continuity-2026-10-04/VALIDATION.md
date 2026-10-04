@@ -151,3 +151,18 @@ Two create-only followups now bind heartbeat 679 and the session-continuity
 investigation to the exact release receipt. Their publication is checked
 separately by `verify-state-sync.py`, preserving application versus metadata
 revisions. The journal and heartbeat originals are unchanged.
+
+The final state-only sync exited 0. At 23:30 UTC, `verify-state-sync.py` passed
+for source snapshot `89dc79c94a27d80edaf2bf729399596d19abba31`, retaining
+application revision `631aefbb923840a360d3ee9c0c7ffa8d7587349e`. It compared
+the complete report, both new followups, unchanged application HTML, journal,
+artworks, heartbeat and SourceHut main. See `state-sync-receipt.json`.
+The live browser independently showed both new dated outcomes and the final
+attributed milestone. The pinned SourceHut receipt page loaded with the matching
+JSON after its automatic browser challenge; a plain curl request received 418
+and was not treated as evidence of success. No challenge was manually bypassed.
+
+The final archival commit saves these observations and generated sync data. It
+does not relabel either verified revision as the archival commit. The unrelated
+plan remains byte-identical and excluded, the off-diagonal preservation branch
+is unchanged, and the managed worktree is archived.

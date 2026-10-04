@@ -95,7 +95,7 @@ Their persisted identity survives retries. Local activity.log remains compatible
   CLAUDE.md, OPERATIONS.md, SESSION-PROTOCOL and relevant docs. Future work by
   any agent reads the same protocol and uses attributed records. Do not edit
   AUTONOMY.md or historic heartbeats/journals.
-- [ ] Root integration: refresh-dashboard-metrics.sh, push-dashboard.sh,
+- [x] Root integration: refresh-dashboard-metrics.sh, push-dashboard.sh,
   Makefile tests; reviewed records for sessions 913–915 and current session;
   regression umbrella, real browser review, independent code review, scoped
   canonical integration, journal/artwork/heartbeat, commit/push/deploy,
