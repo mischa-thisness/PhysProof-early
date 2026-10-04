@@ -137,3 +137,13 @@ commits contain verification records, generated state, and test-output/verifier
 refinements; the deployed dashboard application remains the verified release
 above. The publication receipt and refreshed source-state revision are kept
 distinct in the dashboard.
+
+The final state-only sync completed with exit 0. `state-sync-receipt.json`
+records a second exact live report comparison: source snapshot
+`62f7ae6e9dba2cb2608f41b3f19f14231afa64a6`, separately verified dashboard
+publication `b40deb8b36ca14c61ba0a4fbf10b8665b7c991ef`. The application HTML
+is unchanged, all six panels remain available, and the publication link now
+points to this session's committed receipt. The UI correctly labels that
+publication evidence as belonging to an earlier revision. The last archival
+commit saves this sync's generated records; it does not claim a new application
+deployment or kernel replay.
