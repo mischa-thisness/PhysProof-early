@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-27T18:00:35.249556",
+  "generated": "2026-10-03T18:27:56.269195",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -28779,7 +28779,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::UnitaryOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 190,
+      "line": 193,
       "name": "UnitaryOp",
       "kind": "structure",
       "signature": "structure UnitaryOp (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where toClm : H \u2192L[\u2102] H inner_preserving : \u2200 (x y : H), @inner \u2102 H _ (toClm x) (toClm y) = @inner \u2102 H _ x y surjective : Function.Surjective toClm",
@@ -28790,7 +28790,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::UnitaryOp.ext'": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 204,
+      "line": 207,
       "name": "UnitaryOp.ext'",
       "kind": "theorem",
       "signature": "theorem UnitaryOp.ext' {U V : UnitaryOp H} (h : U.toClm = V.toClm) : U = V",
@@ -28801,7 +28801,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::one": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 210,
+      "line": 213,
       "name": "one",
       "kind": "def",
       "signature": "def one : UnitaryOp H",
@@ -28812,7 +28812,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 216,
+      "line": 219,
       "name": "comp",
       "kind": "def",
       "signature": "def comp (U V : UnitaryOp H) : UnitaryOp H",
@@ -28823,7 +28823,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::norm_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 227,
+      "line": 230,
       "name": "norm_apply",
       "kind": "theorem",
       "signature": "theorem norm_apply (U : UnitaryOp H) (x : H) : \u2016U.toClm x\u2016 = \u2016x\u2016",
@@ -28834,7 +28834,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 237,
+      "line": 240,
       "name": "injective",
       "kind": "theorem",
       "signature": "theorem injective (U : UnitaryOp H) : Function.Injective U.toClm",
@@ -28845,7 +28845,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StronglyContUnitaryGroup": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 253,
+      "line": 256,
       "name": "StronglyContUnitaryGroup",
       "kind": "structure",
       "signature": "structure StronglyContUnitaryGroup (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where U : \u211d \u2192 UnitaryOp H map_zero : U 0 = UnitaryOp.one map_add : \u2200 (s t : \u211d), (U (s + t)).toClm = ((U s).toClm).comp (U t).toClm strong_continuity : \u2200 (x : H), Continuous (fun t => (U t).toClm x)",
@@ -28856,7 +28856,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::generator": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 275,
+      "line": 278,
       "name": "generator",
       "kind": "def",
       "signature": "def generator : UnboundedOperator H",
@@ -28867,7 +28867,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::inner_unitaryGroup_neg": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 575,
+      "line": 578,
       "name": "inner_unitaryGroup_neg",
       "kind": "theorem",
       "signature": "theorem inner_unitaryGroup_neg (G : StronglyContUnitaryGroup H) (t : \u211d) (x y : H) : @inner \u2102 H _ ((G.U t).toClm x) y = @inner \u2102 H _ x ((G.U (-t)).toClm y)",
@@ -28878,7 +28878,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::apply_neg_cancel": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 595,
+      "line": 598,
       "name": "apply_neg_cancel",
       "kind": "theorem",
       "signature": "theorem apply_neg_cancel (G : StronglyContUnitaryGroup H) (t : \u211d) (x : H) : (G.U (-t)).toClm ((G.U t).toClm x) = x",
@@ -28889,7 +28889,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::neg_apply_cancel": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 607,
+      "line": 610,
       "name": "neg_apply_cancel",
       "kind": "theorem",
       "signature": "theorem neg_apply_cancel (G : StronglyContUnitaryGroup H) (t : \u211d) (x : H) : (G.U t).toClm ((G.U (-t)).toClm x) = x",
@@ -28900,7 +28900,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::generator_domain_invariant": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 630,
+      "line": 633,
       "name": "generator_domain_invariant",
       "kind": "theorem",
       "signature": "theorem generator_domain_invariant (G : StronglyContUnitaryGroup H) (s : \u211d) (x : H) (hx : x \u2208 G.generator.domain) : (G.U s).toClm x \u2208 G.generator.domain",
@@ -28911,7 +28911,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::generator_commutes_value": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 658,
+      "line": 661,
       "name": "generator_commutes_value",
       "kind": "theorem",
       "signature": "theorem generator_commutes_value (G : StronglyContUnitaryGroup H) (s : \u211d) (x : G.generator.domain) : G.generator.toFun \u27e8(G.U s).toClm \u2191x, G.generator_domain_invariant s \u2191x x.property\u27e9 = (G.U s).toClm (G.generator.toFun x)",
@@ -28922,7 +28922,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 698,
+      "line": 701,
       "name": "expFun",
       "kind": "def",
       "signature": "def expFun (t : \u211d) : \u211d \u2192 \u2102",
@@ -28933,7 +28933,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 702,
+      "line": 705,
       "name": "expFun_bdd",
       "kind": "theorem",
       "signature": "theorem expFun_bdd (t : \u211d) : \u2203 (C : \u211d), \u2200 (s : \u211d), \u2016expFun t s\u2016 \u2264 C",
@@ -28944,7 +28944,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 711,
+      "line": 714,
       "name": "expFun_measurable",
       "kind": "theorem",
       "signature": "theorem expFun_measurable (t : \u211d) : Measurable (expFun t)",
@@ -28955,7 +28955,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 721,
+      "line": 724,
       "name": "expFun_continuous",
       "kind": "theorem",
       "signature": "theorem expFun_continuous (t : \u211d) : Continuous (expFun t)",
@@ -28966,7 +28966,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun_mul": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 726,
+      "line": 729,
       "name": "expFun_mul",
       "kind": "theorem",
       "signature": "theorem expFun_mul (s t : \u211d) : expFun s * expFun t = expFun (s + t)",
@@ -28977,7 +28977,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 734,
+      "line": 737,
       "name": "expFun_zero",
       "kind": "theorem",
       "signature": "theorem expFun_zero : expFun (0 : \u211d) = fun _ => 1",
@@ -28988,7 +28988,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun_conj": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 739,
+      "line": 742,
       "name": "expFun_conj",
       "kind": "theorem",
       "signature": "theorem expFun_conj (t : \u211d) : starRingEnd \u2102 \u2218 expFun t = expFun (-t)",
@@ -28999,7 +28999,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expFun_conj_mul": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 749,
+      "line": 752,
       "name": "expFun_conj_mul",
       "kind": "theorem",
       "signature": "theorem expFun_conj_mul (t : \u211d) : (starRingEnd \u2102 \u2218 expFun t) * expFun t = fun _ => 1",
@@ -29010,7 +29010,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 773,
+      "line": 776,
       "name": "spectralUnitaryOp",
       "kind": "def",
       "signature": "def spectralUnitaryOp (E : SpectralMeasure A hsa) (t : \u211d) : H \u2192L[\u2102] H",
@@ -29021,7 +29021,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryOp_inner_preserving": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 785,
+      "line": 788,
       "name": "spectralUnitaryOp_inner_preserving",
       "kind": "theorem",
       "signature": "theorem spectralUnitaryOp_inner_preserving (E : SpectralMeasure A hsa) (t : \u211d) (x y : H) : @inner \u2102 H _ (spectralUnitaryOp E t x) (spectralUnitaryOp E t y) = @inner \u2102 H _ x y",
@@ -29032,7 +29032,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryOp_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 824,
+      "line": 827,
       "name": "spectralUnitaryOp_surjective",
       "kind": "theorem",
       "signature": "theorem spectralUnitaryOp_surjective (E : SpectralMeasure A hsa) (t : \u211d) : Function.Surjective (spectralUnitaryOp E t)",
@@ -29043,7 +29043,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryGroup": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 851,
+      "line": 854,
       "name": "spectralUnitaryGroup",
       "kind": "def",
       "signature": "def spectralUnitaryGroup (E : SpectralMeasure A hsa) (t : \u211d) : UnitaryOp H",
@@ -29054,7 +29054,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryGroup_map_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 865,
+      "line": 868,
       "name": "spectralUnitaryGroup_map_add",
       "kind": "theorem",
       "signature": "theorem spectralUnitaryGroup_map_add (E : SpectralMeasure A hsa) (s t : \u211d) : (spectralUnitaryGroup E (s + t)).toClm = ((spectralUnitaryGroup E s).toClm).comp (spectralUnitaryGroup E t).toClm",
@@ -29065,7 +29065,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryGroup_map_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 889,
+      "line": 892,
       "name": "spectralUnitaryGroup_map_zero",
       "kind": "theorem",
       "signature": "theorem spectralUnitaryGroup_map_zero (E : SpectralMeasure A hsa) : spectralUnitaryGroup E 0 = UnitaryOp.one",
@@ -29076,7 +29076,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::norm_sq_unitaryOp_sub": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 918,
+      "line": 921,
       "name": "norm_sq_unitaryOp_sub",
       "kind": "theorem",
       "signature": "private theorem norm_sq_unitaryOp_sub (E : SpectralMeasure A hsa) (h : \u211d) (x : H) : \u2016(spectralUnitaryGroup E h).toClm x - x\u2016 ^ 2 = 2 * \u2016x\u2016 ^ 2 - 2 * RCLike.re (@inner \u2102 H _ x ((spectralUnitaryGroup E h).toClm x))",
@@ -29087,7 +29087,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryGroup_strong_continuity": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 951,
+      "line": 954,
       "name": "spectralUnitaryGroup_strong_continuity",
       "kind": "theorem",
       "signature": "theorem spectralUnitaryGroup_strong_continuity (E : SpectralMeasure A hsa) (x : H) : Continuous (fun t => (spectralUnitaryGroup E t).toClm x)",
@@ -29098,7 +29098,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralUnitaryGroup_inner_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1210,
+      "line": 1213,
       "name": "spectralUnitaryGroup_inner_continuous",
       "kind": "theorem",
       "signature": "private theorem spectralUnitaryGroup_inner_continuous (E : SpectralMeasure A hsa) (x y : H) : Continuous (fun t => @inner \u2102 H _ y ((spectralUnitaryGroup E t).toClm x))",
@@ -29109,7 +29109,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StronglyContUnitaryGroup.generator_isSymmetric": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1227,
+      "line": 1230,
       "name": "StronglyContUnitaryGroup.generator_isSymmetric",
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_isSymmetric (G : StronglyContUnitaryGroup H) : (StronglyContUnitaryGroup.generator G).IsSymmetric",
@@ -29118,9 +29118,53 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::hasDerivAt_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1292,
+      "name": "hasDerivAt_apply",
+      "kind": "theorem",
+      "signature": "theorem hasDerivAt_apply (G : StronglyContUnitaryGroup H) (x : G.generator.domain) (t : \u211d) : HasDerivAt (fun s : \u211d => (G.U s).toClm (x : H)) (Complex.I \u2022 (G.U t).toClm (G.generator.toFun x)) t",
+      "hash": "4f8edf6af32b7698",
+      "length": 192,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::hasDerivAt_apply_generator": {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1315,
+      "name": "hasDerivAt_apply_generator",
+      "kind": "theorem",
+      "signature": "theorem hasDerivAt_apply_generator (G : StronglyContUnitaryGroup H) (x : G.generator.domain) (t : \u211d) : HasDerivAt (fun s : \u211d => (G.U s).toClm (x : H)) (Complex.I \u2022 G.generator.toFun \u27e8(G.U t).toClm (x : H), G.generator_domain_invariant t x x.property\u27e9) t",
+      "hash": "216c67a06232a5ed",
+      "length": 253,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::eq_of_generator_eq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1331,
+      "name": "eq_of_generator_eq",
+      "kind": "theorem",
+      "signature": "theorem eq_of_generator_eq (G K : StronglyContUnitaryGroup H) (hgen : G.generator = K.generator) : G = K",
+      "hash": "3a0177ede45a7988",
+      "length": 104,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::generator_injective": {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1380,
+      "name": "generator_injective",
+      "kind": "theorem",
+      "signature": "theorem generator_injective : Function.Injective (generator (H := H))",
+      "hash": "0cb3d5ee8d9dadf8",
+      "length": 69,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::exp_diff_quot_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1288,
+      "line": 1398,
       "name": "exp_diff_quot_tendsto",
       "kind": "theorem",
       "signature": "private theorem exp_diff_quot_tendsto (\u03b1 : \u211d) : Filter.Tendsto (fun t : \u211d => (Complex.exp (Complex.I * (t : \u2102) * (\u03b1 : \u2102)) - 1) / (Complex.I * (t : \u2102))) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds (\u03b1 : \u2102))",
@@ -29129,9 +29173,97 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::scalarPhaseGroup": {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1458,
+      "name": "scalarPhaseGroup",
+      "kind": "def",
+      "signature": "private def scalarPhaseGroup (a : \u211d) : StronglyContUnitaryGroup \u2102",
+      "hash": "45d00ebd6a02d27b",
+      "length": 65,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::scalarPhaseGroup_quotient": {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1495,
+      "name": "scalarPhaseGroup_quotient",
+      "kind": "theorem",
+      "signature": "private theorem scalarPhaseGroup_quotient (a : \u211d) (z : \u2102) : Filter.Tendsto (fun t : \u211d => ((t : \u2102) * Complex.I)\u207b\u00b9 \u2022 (((scalarPhaseGroup a).U t).toClm z - z)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds ((a : \u2102) * z))",
+      "hash": "b83d1fb7ce7b6f1f",
+      "length": 209,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::scalarPhaseGroup_mem_domain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1509,
+      "name": "scalarPhaseGroup_mem_domain",
+      "kind": "theorem",
+      "signature": "private theorem scalarPhaseGroup_mem_domain (a : \u211d) (z : \u2102) : z \u2208 (scalarPhaseGroup a).generator.domain",
+      "hash": "73d724eea805f27e",
+      "length": 103,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::scalarPhaseGroup_generator_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1513,
+      "name": "scalarPhaseGroup_generator_apply",
+      "kind": "theorem",
+      "signature": "private theorem scalarPhaseGroup_generator_apply (a : \u211d) (z : \u2102) : (scalarPhaseGroup a).generator.toFun \u27e8z, scalarPhaseGroup_mem_domain a z\u27e9 = (a : \u2102) * z",
+      "hash": "eec40011d44ee676",
+      "length": 154,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::scalarPhaseGroup_domain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1519,
+      "name": "scalarPhaseGroup_domain",
+      "kind": "theorem",
+      "signature": "private theorem scalarPhaseGroup_domain (a : \u211d) : (scalarPhaseGroup a).generator.domain = \u22a4",
+      "hash": "9289450c5fceee46",
+      "length": 91,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::scalarPhaseGroup_zero_ne_one": {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1525,
+      "name": "scalarPhaseGroup_zero_ne_one",
+      "kind": "theorem",
+      "signature": "private theorem scalarPhaseGroup_zero_ne_one : scalarPhaseGroup 0 \u2260 scalarPhaseGroup 1",
+      "hash": "7d28941766c5455a",
+      "length": 86,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne": {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1536,
+      "name": "StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne",
+      "kind": "theorem",
+      "signature": "theorem StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne : \u2203 G K : StronglyContUnitaryGroup \u2102, G.generator.domain = K.generator.domain \u2227 G \u2260 K",
+      "hash": "f505d66def9faeb1",
+      "length": 152,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StronglyContUnitaryGroup.exists_full_domain_nonzero_generator": {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1546,
+      "name": "StronglyContUnitaryGroup.exists_full_domain_nonzero_generator",
+      "kind": "theorem",
+      "signature": "theorem StronglyContUnitaryGroup.exists_full_domain_nonzero_generator : \u2203 (G : StronglyContUnitaryGroup \u2102) (hx : (1 : \u2102) \u2208 G.generator.domain), G.generator.domain = \u22a4 \u2227 G.generator.toFun \u27e81, hx\u27e9 = 1",
+      "hash": "803d749bf330fb1d",
+      "length": 198,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::exp_diff_quot_norm_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1346,
+      "line": 1585,
       "name": "exp_diff_quot_norm_le",
       "kind": "theorem",
       "signature": "private theorem exp_diff_quot_norm_le (\u03b1 : \u211d) (t : \u211d) (ht : t \u2260 0) : \u2016(Complex.exp (Complex.I * (t : \u2102) * (\u03b1 : \u2102)) - 1) / (Complex.I * (t : \u2102))\u2016 \u2264 |\u03b1|",
@@ -29142,7 +29274,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stoneQuotFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1413,
+      "line": 1652,
       "name": "stoneQuotFun",
       "kind": "def",
       "signature": "def stoneQuotFun (t : \u211d) : \u211d \u2192 \u2102",
@@ -29153,7 +29285,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stoneQuotFun_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1416,
+      "line": 1655,
       "name": "stoneQuotFun_continuous",
       "kind": "theorem",
       "signature": "theorem stoneQuotFun_continuous (t : \u211d) : Continuous (stoneQuotFun t)",
@@ -29164,7 +29296,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stoneQuotFun_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1422,
+      "line": 1661,
       "name": "stoneQuotFun_bdd",
       "kind": "theorem",
       "signature": "theorem stoneQuotFun_bdd (t : \u211d) : \u2203 (C : \u211d), \u2200 (s : \u211d), \u2016stoneQuotFun t s\u2016 \u2264 C",
@@ -29175,7 +29307,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stoneQuotFun_eq_div": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1441,
+      "line": 1680,
       "name": "stoneQuotFun_eq_div",
       "kind": "theorem",
       "signature": "private theorem stoneQuotFun_eq_div (t s : \u211d) : stoneQuotFun t s = (Complex.exp (Complex.I * (t : \u2102) * (s : \u2102)) - 1) / (Complex.I * (t : \u2102))",
@@ -29186,7 +29318,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stoneQuotFun_norm_le_abs": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1452,
+      "line": 1691,
       "name": "stoneQuotFun_norm_le_abs",
       "kind": "theorem",
       "signature": "theorem stoneQuotFun_norm_le_abs (t s : \u211d) : \u2016stoneQuotFun t s\u2016 \u2264 |s|",
@@ -29197,7 +29329,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stoneQuotFun_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1460,
+      "line": 1699,
       "name": "stoneQuotFun_tendsto",
       "kind": "theorem",
       "signature": "theorem stoneQuotFun_tendsto (s : \u211d) : Filter.Tendsto (fun t : \u211d => stoneQuotFun t s) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds (s : \u2102))",
@@ -29208,7 +29340,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::integralBoundedContinuous_congr_symbol": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1479,
+      "line": 1718,
       "name": "integralBoundedContinuous_congr_symbol",
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_congr_symbol (E : ProjectionValuedMeasure H) {f g : \u211d \u2192 \u2102} (hfg : f = g) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hfc : Continuous f) (hgc : Continuous g) : E.integralBoundedContinuous f hf hfc = E.integralBoundedContinuous g hg hgc",
@@ -29219,7 +29351,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::inner_integralBoundedContinuous_self_eq_integral": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1500,
+      "line": 1739,
       "name": "inner_integralBoundedContinuous_self_eq_integral",
       "kind": "theorem",
       "signature": "theorem inner_integralBoundedContinuous_self_eq_integral (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (v : H) : @inner \u2102 H _ v (E.integralBoundedContinuous f hf_bdd hfc v) = \u222b s, f s \u2202(BorelPVM.scalarPVMMeasureB E.toBorelPVM v)",
@@ -29230,7 +29362,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::norm_sq_integralBoundedContinuous_eq_integral": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1528,
+      "line": 1767,
       "name": "norm_sq_integralBoundedContinuous_eq_integral",
       "kind": "theorem",
       "signature": "theorem norm_sq_integralBoundedContinuous_eq_integral (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (v : H) : \u2016E.integralBoundedContinuous f hf_bdd hfc v\u2016 ^ 2 = \u222b s, \u2016f s\u2016 ^ 2 \u2202(BorelPVM.scalarPVMMeasureB E.toBorelPVM v)",
@@ -29241,7 +29373,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::tendsto_integral_sq_sub_clampId": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1583,
+      "line": 1822,
       "name": "tendsto_integral_sq_sub_clampId",
       "kind": "theorem",
       "signature": "theorem tendsto_integral_sq_sub_clampId (E : ProjectionValuedMeasure H) (x : H) (hint : Integrable (fun s : \u211d => s ^ 2) (BorelPVM.scalarPVMMeasureB E.toBorelPVM x)) : Filter.Tendsto (fun N : \u2115 => \u222b s, \u2016(s : \u2102) - clampId N s\u2016 ^ 2 \u2202(BorelPVM.scalarPVMMeasureB E.toBorelPVM x)) Filter.atTop (nhds 0)",
@@ -29252,7 +29384,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stone_quotient_L2_convergence": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1625,
+      "line": 1864,
       "name": "stone_quotient_L2_convergence",
       "kind": "theorem",
       "signature": "theorem stone_quotient_L2_convergence (E : ProjectionValuedMeasure H) (x : H) (hint : Integrable (fun s : \u211d => s ^ 2) (BorelPVM.scalarPVMMeasureB E.toBorelPVM x)) : Filter.Tendsto (fun t : \u211d => \u222b s, \u2016stoneQuotFun t s - (s : \u2102)\u2016 ^ 2 \u2202(BorelPVM.scalarPVMMeasureB E.toBorelPVM x)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds 0)",
@@ -29263,7 +29395,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stone_quotient_eq_integral": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1673,
+      "line": 1912,
       "name": "stone_quotient_eq_integral",
       "kind": "theorem",
       "signature": "theorem stone_quotient_eq_integral (E : SpectralMeasure A hsa) (t : \u211d) (x : H) : ((t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((spectralUnitaryGroup E t).toClm x - x) = E.pvm.integralBoundedContinuous (stoneQuotFun t) (stoneQuotFun_bdd t) (stoneQuotFun_continuous t) x",
@@ -29274,7 +29406,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stone_quotient_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1735,
+      "line": 1974,
       "name": "stone_quotient_tendsto",
       "kind": "theorem",
       "signature": "theorem stone_quotient_tendsto (E : SpectralMeasure A hsa) (x : H) (hx : x \u2208 A.domain) : Filter.Tendsto (fun t : \u211d => ((t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((spectralUnitaryGroup E t).toClm x - x)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds (A.toFun \u27e8x, hx\u27e9))",
@@ -29285,7 +29417,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::adjointDomain_antitone_of_extension": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1936,
+      "line": 2175,
       "name": "adjointDomain_antitone_of_extension",
       "kind": "theorem",
       "signature": "theorem adjointDomain_antitone_of_extension {S T : UnboundedOperator H} (hext : T.IsExtensionOf S) : (T.adjointDomain : Set H) \u2286 (S.adjointDomain : Set H)",
@@ -29296,7 +29428,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectral_stone_quot_conv": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1971,
+      "line": 2210,
       "name": "spectral_stone_quot_conv",
       "kind": "theorem",
       "signature": "theorem spectral_stone_quot_conv (E : SpectralMeasure A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : \u2200 (x : H) (hx : x \u2208 A.domain), \u2203 (y : H), Filter.Tendsto (fun (t : \u211d) => ((\u2191t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((G.U t).toClm x - x)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds y) \u2227 y = A.toFun \u27e8x, hx\u27e9",
@@ -29307,7 +29439,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralGenerator_extends_borel": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2026,
+      "line": 2265,
       "name": "spectralGenerator_extends_borel",
       "kind": "theorem",
       "signature": "theorem spectralGenerator_extends_borel (E : SpectralMeasure A hsa) (hE : E.RepresentsBorel A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) (h_stone_quot_conv : \u2200 (x : H) (hx : x \u2208 A.domain), \u2203 (y : H), Filter.Tendsto (fun (t : \u211d) => ((\u2191t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((G.U t).toClm x - x)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds y) \u2227 y = A.toFun \u27e8x, hx\u27e9) : G.generator.IsExtensionOf A",
@@ -29318,7 +29450,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralGenerator_extends_borel_unconditional": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2068,
+      "line": 2307,
       "name": "spectralGenerator_extends_borel_unconditional",
       "kind": "theorem",
       "signature": "theorem spectralGenerator_extends_borel_unconditional (E : SpectralMeasure A hsa) (hE : E.RepresentsBorel A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : G.generator.IsExtensionOf A",
@@ -29329,7 +29461,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralGenerator_restriction_borel": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2079,
+      "line": 2318,
       "name": "spectralGenerator_restriction_borel",
       "kind": "theorem",
       "signature": "theorem spectralGenerator_restriction_borel (E : SpectralMeasure A hsa) (hE : E.RepresentsBorel A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) (h_stone_quot_conv : \u2200 (x : H) (hx : x \u2208 A.domain), \u2203 (y : H), Filter.Tendsto (fun (t : \u211d) => ((\u2191t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((G.U t).toClm x - x)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds y) \u2227 y = A.toFun \u27e8x, hx\u27e9) : A.IsExtensionOf G.generator",
@@ -29340,7 +29472,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::spectralGenerator_restriction_borel_unconditional": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2138,
+      "line": 2377,
       "name": "spectralGenerator_restriction_borel_unconditional",
       "kind": "theorem",
       "signature": "theorem spectralGenerator_restriction_borel_unconditional (E : SpectralMeasure A hsa) (hE : E.RepresentsBorel A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : A.IsExtensionOf G.generator",
@@ -29351,7 +29483,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_forward_borel": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2151,
+      "line": 2390,
       "name": "stones_theorem_forward_borel",
       "kind": "theorem",
       "signature": "theorem stones_theorem_forward_borel (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint) (E : SpectralMeasure A hsa) (hE : E.RepresentsBorel A hsa) (h_stone_quot_conv : \u2200 (G : StronglyContUnitaryGroup H), (\u2200 t, G.U t = spectralUnitaryGroup E t) \u2192 \u2200 (x : H) (hx : x \u2208 A.domain), \u2203 (y : H), Filter.Tendsto (fun (t : \u211d) => ((\u2191t : \u2102) * Complex.I)\u207b\u00b9 \u2022 ((G.U t).toClm x - x)) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds y) \u2227 y = A.toFun \u27e8x, hx\u27e9) : \u2203 (G : StronglyContUnitaryGroup H), G.generator.IsExtensionOf A \u2227 ",
@@ -29362,7 +29494,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_forward_borel_unconditional": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2179,
+      "line": 2418,
       "name": "stones_theorem_forward_borel_unconditional",
       "kind": "theorem",
       "signature": "theorem stones_theorem_forward_borel_unconditional (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint) (E : SpectralMeasure A hsa) (hE : E.RepresentsBorel A hsa) : \u2203 (G : StronglyContUnitaryGroup H), G.generator.IsExtensionOf A \u2227 A.IsExtensionOf G.generator",
@@ -29373,7 +29505,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StronglyContUnitaryGroup.generator_shiftByScalarI_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2241,
+      "line": 2480,
       "name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective (G : StronglyContUnitaryGroup H) : Function.Surjective ((G.generator).shiftByScalar (-Complex.I))",
@@ -29384,7 +29516,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2459,
+      "line": 2698,
       "name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective (G : StronglyContUnitaryGroup H) : Function.Surjective ((G.generator).shiftByScalar Complex.I)",
@@ -29395,7 +29527,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_reverse": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2571,
+      "line": 2810,
       "name": "stones_theorem_reverse",
       "kind": "theorem",
       "signature": "theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) : (StronglyContUnitaryGroup.generator G).IsSelfAdjoint",
@@ -29406,7 +29538,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2686,
+      "line": 2925,
       "name": "stones_theorem",
       "kind": "theorem",
       "signature": "theorem stones_theorem (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H) (h_reverse_sa : \u2200 (G : StronglyContUnitaryGroup H), (\u03a6.symm G).val.IsSelfAdjoint) (h_forward_gen : \u2200 (A : { A : UnboundedOperator H // A.IsSelfAdjoint }), (\u03a6 A).generator = A.val) : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H), (\u2200 (G : StronglyContUnitaryGroup H), (\u03a6.symm G).val.IsSelfAdjoint) \u2227 (\u2200 (A : { A : UnboundedOperator H // A.IsSelfAdjoint }), (\u03a6",
@@ -29417,7 +29549,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2764,
+      "line": 3003,
       "name": "StonesBijectionNontrivialProperty",
       "kind": "def",
       "signature": "def StonesBijectionNontrivialProperty (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_hH : \u00ac Subsingleton H) : Prop",
@@ -29428,7 +29560,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2880,
+      "line": 3121,
       "name": "StonesBijectionNontrivialProperty.equiv",
       "kind": "def",
       "signature": "noncomputable def StonesBijectionNontrivialProperty.equiv {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H",
@@ -29439,7 +29571,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_symm_isSelfAdjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2891,
+      "line": 3132,
       "name": "StonesBijectionNontrivialProperty.equiv_symm_isSelfAdjoint",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_symm_isSelfAdjoint {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (G : StronglyContUnitaryGroup H) : (h.equiv.symm G).val.IsSelfAdjoint",
@@ -29450,7 +29582,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_generator": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2902,
+      "line": 3143,
       "name": "StonesBijectionNontrivialProperty.equiv_generator",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_generator {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) : (h.equiv A).generator = A.val",
@@ -29461,7 +29593,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_bijective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2914,
+      "line": 3155,
       "name": "StonesBijectionNontrivialProperty.equiv_bijective",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_bijective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) : Function.Bijective h.equiv",
@@ -29472,7 +29604,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2923,
+      "line": 3164,
       "name": "StonesBijectionNontrivialProperty.equiv_injective",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_injective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) : Function.Injective h.equiv",
@@ -29483,7 +29615,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2932,
+      "line": 3173,
       "name": "StonesBijectionNontrivialProperty.equiv_surjective",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_surjective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) : Function.Surjective h.equiv",
@@ -29494,7 +29626,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_symm_generator_round_trip": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2946,
+      "line": 3187,
       "name": "StonesBijectionNontrivialProperty.equiv_symm_generator_round_trip",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_symm_generator_round_trip {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (G : StronglyContUnitaryGroup H) : (h.equiv (h.equiv.symm G)).generator = (h.equiv.symm G).val",
@@ -29505,7 +29637,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_map_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2958,
+      "line": 3199,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_map_zero",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_map_zero {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) : (h.equiv A).U 0 = UnitaryOp.one",
@@ -29516,7 +29648,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_norm_preserving": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2971,
+      "line": 3212,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_norm_preserving",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_norm_preserving {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (t : \u211d) (x : H) : \u2016((h.equiv A).U t).toClm x\u2016 = \u2016x\u2016",
@@ -29527,7 +29659,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2983,
+      "line": 3224,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_injective",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_injective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (t : \u211d) : Function.Injective ((h.equiv A).U t).toClm",
@@ -29538,7 +29670,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_strong_continuity": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2995,
+      "line": 3236,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_strong_continuity",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_strong_continuity {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (x : H) : Continuous (fun t : \u211d => ((h.equiv A).U t).toClm x)",
@@ -29549,7 +29681,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StonesBijectionNontrivialProperty.equiv_apply_map_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3007,
+      "line": 3248,
       "name": "StonesBijectionNontrivialProperty.equiv_apply_map_add",
       "kind": "theorem",
       "signature": "theorem StonesBijectionNontrivialProperty.equiv_apply_map_add {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {hH : \u00ac Subsingleton H} (h : StonesBijectionNontrivialProperty H hH) (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) (s t : \u211d) : ((h.equiv A).U (s + t)).toClm = (((h.equiv A).U s).toClm).comp ((h.equiv A).U t).toClm",
@@ -29560,7 +29692,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::zeroUnboundedOperator_ofSubsingleton": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3017,
+      "line": 3258,
       "name": "zeroUnboundedOperator_ofSubsingleton",
       "kind": "def",
       "signature": "private def zeroUnboundedOperator_ofSubsingleton [Subsingleton H] : UnboundedOperator H",
@@ -29571,7 +29703,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::defaultSelfAdjoint_ofSubsingleton": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3031,
+      "line": 3272,
       "name": "defaultSelfAdjoint_ofSubsingleton",
       "kind": "def",
       "signature": "private def defaultSelfAdjoint_ofSubsingleton [Subsingleton H] : { A : UnboundedOperator H // A.IsSelfAdjoint }",
@@ -29582,7 +29714,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::defaultUnitaryGroup_ofSubsingleton": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3058,
+      "line": 3299,
       "name": "defaultUnitaryGroup_ofSubsingleton",
       "kind": "def",
       "signature": "private def defaultUnitaryGroup_ofSubsingleton [Subsingleton H] : StronglyContUnitaryGroup H",
@@ -29593,7 +29725,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::subsingleton_UnboundedOperator": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3076,
+      "line": 3317,
       "name": "subsingleton_UnboundedOperator",
       "kind": "instance",
       "signature": "private instance subsingleton_UnboundedOperator [Subsingleton H] : Subsingleton (UnboundedOperator H)",
@@ -29604,7 +29736,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::subsingleton_SelfAdjointSubtype": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3104,
+      "line": 3345,
       "name": "subsingleton_SelfAdjointSubtype",
       "kind": "instance",
       "signature": "private instance subsingleton_SelfAdjointSubtype [Subsingleton H] : Subsingleton { A : UnboundedOperator H // A.IsSelfAdjoint }",
@@ -29615,7 +29747,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::subsingleton_UnitaryOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3111,
+      "line": 3352,
       "name": "subsingleton_UnitaryOp",
       "kind": "instance",
       "signature": "private instance subsingleton_UnitaryOp [Subsingleton H] : Subsingleton (UnitaryOp H)",
@@ -29626,7 +29758,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::subsingleton_StronglyContUnitaryGroup": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3123,
+      "line": 3364,
       "name": "subsingleton_StronglyContUnitaryGroup",
       "kind": "instance",
       "signature": "private instance subsingleton_StronglyContUnitaryGroup [Subsingleton H] : Subsingleton (StronglyContUnitaryGroup H)",
@@ -29637,7 +29769,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_unconditional_of_subsingleton": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3144,
+      "line": 3385,
       "name": "stones_theorem_unconditional_of_subsingleton",
       "kind": "theorem",
       "signature": "private theorem stones_theorem_unconditional_of_subsingleton [Subsingleton H] : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H), (\u2200 (G : StronglyContUnitaryGroup H), (\u03a6.symm G).val.IsSelfAdjoint) \u2227 (\u2200 (A : { A : UnboundedOperator H // A.IsSelfAdjoint }), (\u03a6 A).generator = A.val)",
@@ -29648,7 +29780,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_unconditional": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3197,
+      "line": 3438,
       "name": "stones_theorem_unconditional",
       "kind": "theorem",
       "signature": "theorem stones_theorem_unconditional : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H), (\u2200 (G : StronglyContUnitaryGroup H), (\u03a6.symm G).val.IsSelfAdjoint) \u2227 (\u2200 (A : { A : UnboundedOperator H // A.IsSelfAdjoint }), (\u03a6 A).generator = A.val)",

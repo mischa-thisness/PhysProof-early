@@ -1,0 +1,34 @@
+{
+  "session": 913,
+  "full_build": {
+    "command": "LEAN_NUM_THREADS=4 LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+    "exit": 0,
+    "jobs": 8760,
+    "raw_log_sha256": "6faaef176a935c811333a1098941b9b26032dcb12e8430711915266070502a1f",
+    "raw_log_local_path": "/Users/m/projects/PhysProof-alpha/.last-build-output",
+    "summary": "full-build-summary.log"
+  },
+  "sources": {
+    "PhysProof.lean": "35ce21d0662238939f2a20404d985164a1f5a4f13026c50f58a7e1eb3322bc90",
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": "23c07aed116fdd284ba6ac347464ac91911bbe301eee6d89a7e5ee413ed727a9"
+  },
+  "target_build": {
+    "exit": 0,
+    "jobs": 2962
+  },
+  "new_public_guards": 6,
+  "new_sorries": 0,
+  "retired_axioms": 0,
+  "unique_generator_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "review": "No blocking findings; generator wording clarified before the full build.",
+  "audit": {
+    "exit": 0,
+    "critical": 0,
+    "high": 0
+  },
+  "publication": "Pending normal session closeout."
+}

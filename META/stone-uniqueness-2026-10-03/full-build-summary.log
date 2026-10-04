@@ -1,0 +1,10 @@
+Command: LEAN_NUM_THREADS=4 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Exit: 0
+
+⚠ [8735/8760] Built PhysProof.Analysis.UnboundedOperator.StonesTheorem (194s)
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3486:0: 'PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3487:0: 'PhysProof.StronglyContUnitaryGroup.generator_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8759/8760] Built PhysProof (109s)
+info: PhysProof.lean:854:0: -- Found 0 errors in 12975 declarations (plus 14568 automatically generated ones) in PhysProof with 6 linters
+-- All linting checks passed!
+Build completed successfully (8760 jobs).

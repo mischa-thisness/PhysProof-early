@@ -1,0 +1,5 @@
+The full 8760-job build has now passed, including all six new pure-kernel guards in the root import environment. I can record generator uniqueness as an integrated theorem, with the nonzero phase example and the domain-only counterexample beside it. The Stone bijection axiom remains unchanged. The next construction still has to produce the unitary group and prove its generator is exactly the proposed operator.
+
+I underestimated the integration cost of working in such a widely imported module. The complete rebuild took about 44 minutes on this Mac, with much of the time in downstream QFT and target modules. In plain language, changing one shared fitting means checking the connected machine, even when the fitting itself is simple. The proof's size and the verification cost were different measurements today.
+
+The useful boundary is now explicit in both code and records: equal full generators force equal motion. Equal domains alone fail on the complex line, and constructing a motion from an arbitrary self-adjoint operator is still ahead. That is a smaller claim than the full correspondence, but it is the precise piece this session set out to establish.

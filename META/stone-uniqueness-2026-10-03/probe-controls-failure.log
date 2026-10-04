@@ -1,0 +1,13 @@
+/tmp/stone-uniqueness-probe.lean:169:8: warning: `ext` did not consume the patterns `z`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/tmp/stone-uniqueness-probe.lean:170:30: error(lean.unknownIdentifier): Unknown identifier `z`
+/tmp/stone-uniqueness-probe.lean:170:61: error(lean.unknownIdentifier): Unknown identifier `z`
+/tmp/stone-uniqueness-probe.lean:217:12: warning: declaration uses `sorry`
+/tmp/stone-uniqueness-probe.lean:211:16: warning: declaration uses `sorry`
+@PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (G K : PhysProof.StronglyContUnitaryGroup H),
+  G.generator = K.generator → G = K
+/tmp/stone-uniqueness-probe.lean:240:0: error: assert_pure_kernel failed: 'PhysProof.StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/tmp/stone-uniqueness-probe.lean:241:0: error: assert_pure_kernel failed: 'PhysProof.StronglyContUnitaryGroup.exists_full_domain_nonzero_generator' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+'PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-25T19:21:30.062373",
+  "generated": "2026-10-03T18:28:09.333924",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -39956,6 +39956,38 @@
       "session": 912,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "Conserved cross-inner product: when two unitary flows share a symmetric",
+      "session": 913,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Dense closed equalizer: prove equality of two continuous maps on a dense",
+      "session": 913,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Dependent operator transport: equality of unbounded operators must transport",
+      "session": 913,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Scalar phase controls: construct rotations directly on `\u2102`, compute their",
+      "session": 913,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u2102"
+      ]
+    },
+    {
+      "description": "Full-environment trust guards: repeat the six module-level pure-kernel",
+      "session": 913,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -44152,6 +44184,51 @@
       "type": "strategy",
       "context": "unbounded_borel_calculus",
       "description": "Scoping the next Layer 1 unit before pricing it: the unbounded functional calculus at the grade where the spectral theorem is proved. Three read-only scouts inventory existing truncation machinery at both grades (three sessions running, the expensive unit was already built one grade over), map the s"
+    },
+    {
+      "type": "strategy",
+      "context": "stone-generator-uniqueness",
+      "description": "Starting the approved uniqueness proof: equal generators should force equal strongly continuous unitary groups. We will verify the common-domain argument, then pin the theorem to the pure kernel and run the full build. || Two motions driven by the same instantaneous rule should never pull apart when"
+    },
+    {
+      "type": "strategy",
+      "context": "stones_thm",
+      "description": "Uniqueness proof: the existing generator already has a dense invariant domain and commutes with its own evolution. I am proving the orbit derivative from its defining limit, then using symmetry to keep the distance between two equal-generator motions at zero. || Two motions with one speed rule start"
+    },
+    {
+      "type": "discovery",
+      "context": "stone-generator-uniqueness",
+      "description": "Independent statement audit confirms the squared-distance proof needs generator symmetry, domain invariance, and density, all already available. The new theorem can avoid the Stone bijection axiom entirely. || The two paths stay together because their separation cannot grow; we do not need to assume"
+    },
+    {
+      "type": "strategy",
+      "context": "stone-uniqueness-controls",
+      "description": "Preparing controls that distinguish the theorem from weaker claims: an identity flow inhabits the setup on a nontrivial Hilbert space, while scalar phase flows can share a full domain and still have different generators. || Two engines can accept the same vehicles yet drive them at different speeds;"
+    },
+    {
+      "type": "discovery",
+      "context": "stones_thm",
+      "description": "The target baseline is green. The proof needs only generator symmetry: full self-adjointness, spectral existence, and the admitted Stone bijection are outside its dependency chain. I am checking the theorem guard before adding the construction. || The one-speed-rule argument can stand on its own; it"
+    },
+    {
+      "type": "discovery",
+      "context": "stones_thm",
+      "description": "The complete uniqueness theorem now passes a Lean probe and the pure-kernel trust guard: equal generators imply equal strongly continuous unitary groups on arbitrary complete complex Hilbert spaces. I am adding concrete phase-motion controls before the full source build. || The proof now certifies t"
+    },
+    {
+      "type": "strategy",
+      "context": "session_913",
+      "description": "session 913: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "pattern",
+      "context": "stone-uniqueness-dense-extension",
+      "description": "After proving agreement on the generator domain, the proof uses a closed equalizer of continuous linear maps and domain density. This avoids extending the unbounded generator to vectors where it is not defined; only the bounded time-evolution maps extend the equality. || Agreement on a dense set of "
+    },
+    {
+      "type": "discovery",
+      "context": "retro:stones_thm",
+      "description": "[auto] Key lemma -- referenced by 18 other sorrys in strategies or blockers"
     }
   ],
   "effectiveness": [
@@ -49684,10 +49761,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5482,
+    "journal_insights": 5487,
     "successful_attempts": 331,
     "failed_attempts": 254,
-    "activity_events": 19,
+    "activity_events": 28,
     "effectiveness_scored": 360
   },
   "by_module": {

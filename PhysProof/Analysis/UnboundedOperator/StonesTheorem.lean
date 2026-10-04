@@ -55,6 +55,8 @@ strongly continuous one-parameter unitary groups.
   was deleted s905, road-001 step A).
 * `PhysProof.stones_theorem_reverse` — every strongly continuous unitary
   group has a self-adjoint generator.
+* `PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq` — equal generators
+  determine equal groups, proved independently of the full Stone bijection.
 * `PhysProof.stones_theorem` — the full bijective correspondence.
 
 ## Physics context
@@ -171,6 +173,7 @@ import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
 import Mathlib.MeasureTheory.Integral.ExpDecay
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration
@@ -1278,6 +1281,113 @@ theorem StronglyContUnitaryGroup.generator_isSymmetric
   simp_rw [hkey] at h1
   exact tendsto_nhds_unique h1 h2
 
+namespace StronglyContUnitaryGroup
+
+/-- A state in the generator domain has a differentiable orbit, with velocity
+`i U(t) A x`. The factor `i` comes from the defining quotient `(U(h)x - x)/(ih)`.
+Only the group law, strong continuity, and that quotient limit are used.
+
+This is the time-evolution equation on the domain of the Hamiltonian; no
+boundedness of the generator is assumed. Reference: Reed & Simon I, VIII.8. -/
+theorem hasDerivAt_apply (G : StronglyContUnitaryGroup H)
+    (x : G.generator.domain) (t : ℝ) :
+    HasDerivAt (fun s : ℝ => (G.U s).toClm (x : H))
+      (Complex.I • (G.U t).toClm (G.generator.toFun x)) t := by
+  apply hasDerivAt_iff_tendsto_slope_zero.mpr
+  have hlim := ((G.U t).toClm.continuous.tendsto _).comp
+    (x.property.choose_spec.const_smul Complex.I)
+  have heq : ∀ s : ℝ,
+      s⁻¹ • ((G.U (t + s)).toClm (x : H) - (G.U t).toClm (x : H)) =
+      (G.U t).toClm (Complex.I • (((s : ℂ) * Complex.I)⁻¹ •
+        ((G.U s).toClm (x : H) - (x : H)))) := by
+    intro s
+    rw [G.map_add, ContinuousLinearMap.comp_apply, ← map_sub]
+    rw [← (G.U t).toClm.map_smul_of_tower]
+    congr 1
+    rw [smul_smul, mul_inv_rev, ← mul_assoc, mul_inv_cancel₀ Complex.I_ne_zero, one_mul]
+    rw [← Complex.ofReal_inv, Complex.coe_smul]
+  simp_rw [heq]
+  simpa only [Function.comp_def, map_smul] using hlim
+
+/-- The orbit derivative is `i A (U(t)x)`, with domain invariance providing the
+domain witness. This form of the evolution equation permits comparison of
+different groups with the same generator. Reference: Reed & Simon I, VIII.8. -/
+theorem hasDerivAt_apply_generator (G : StronglyContUnitaryGroup H)
+    (x : G.generator.domain) (t : ℝ) :
+    HasDerivAt (fun s : ℝ => (G.U s).toClm (x : H))
+      (Complex.I • G.generator.toFun
+        ⟨(G.U t).toClm (x : H), G.generator_domain_invariant t x x.property⟩) t := by
+  rw [G.generator_commutes_value]
+  exact G.hasDerivAt_apply x t
+
+/-- A strongly continuous unitary group is uniquely determined by its generator.
+Equality here includes the exact domains and values of the unbounded operators.
+
+On their common dense domain, symmetry makes `⟨G(t)x, K(t)x⟩` have zero
+derivative. This overlap stays equal to `⟨x,x⟩`; unitarity and the squared-distance
+identity then force the two trajectories to agree. Continuity extends that
+equality to every state. The proof uses neither a spectral construction nor the
+admitted full Stone bijection. Reference: Reed & Simon I, VIII.8, uniqueness. -/
+theorem eq_of_generator_eq (G K : StronglyContUnitaryGroup H)
+    (hgen : G.generator = K.generator) : G = K := by
+  have hvalue {A B : UnboundedOperator H} (h : A = B) (z : H)
+      (hzA : z ∈ A.domain) (hzB : z ∈ B.domain) :
+      A.toFun ⟨z, hzA⟩ = B.toFun ⟨z, hzB⟩ := by
+    subst B
+    rfl
+  have hdom : G.generator.domain = K.generator.domain := congrArg UnboundedOperator.domain hgen
+  have hOnDomain (x : G.generator.domain) (t : ℝ) :
+      (G.U t).toClm (x : H) = (K.U t).toClm (x : H) := by
+    have hxK : (x : H) ∈ K.generator.domain := hdom ▸ x.property
+    have hderiv : ∀ s : ℝ, HasDerivAt
+        (fun r : ℝ => @inner ℂ H _ ((G.U r).toClm (x : H)) ((K.U r).toClm (x : H)))
+        0 s := by
+      intro s
+      have hKmem := K.generator_domain_invariant s x hxK
+      have hGmem : (K.U s).toClm (x : H) ∈ G.generator.domain :=
+        le_of_eq hdom.symm hKmem
+      have hsym := G.generator_isSymmetric
+        ⟨(G.U s).toClm (x : H), G.generator_domain_invariant s x x.property⟩
+        ⟨(K.U s).toClm (x : H), hGmem⟩
+      have hU := G.hasDerivAt_apply_generator x s
+      have hV := K.hasDerivAt_apply_generator ⟨(x : H), hxK⟩ s
+      convert hU.inner ℂ hV using 1
+      rw [inner_smul_right, inner_smul_left, Complex.conj_I, ← hvalue hgen _ hGmem hKmem,
+        hsym]
+      ring
+    have hinner := is_const_of_deriv_eq_zero (fun s => (hderiv s).differentiableAt)
+      (fun s => (hderiv s).deriv) t 0
+    simp only [G.map_zero, K.map_zero, UnitaryOp.one, ContinuousLinearMap.id_apply] at hinner
+    have hnorm : ‖(G.U t).toClm (x : H) - (K.U t).toClm (x : H)‖ ^ 2 = 0 := by
+      rw [norm_sub_sq (𝕜 := ℂ), hinner, (G.U t).norm_apply, (K.U t).norm_apply,
+        inner_self_eq_norm_sq]
+      ring
+    exact sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hnorm))
+  have hU : G.U = K.U := by
+    funext t
+    apply UnitaryOp.ext'
+    ext x
+    exact G.generator.domain_dense.induction
+      (fun z hz => hOnDomain ⟨z, hz⟩ t)
+      (isClosed_eq (G.U t).toClm.continuous (K.U t).toClm.continuous) x
+  cases G
+  cases K
+  cases hU
+  rfl
+
+/-- Taking the generator is injective: the Hamiltonian determines the entire
+strongly continuous unitary evolution. Reference: Reed & Simon I, VIII.8. -/
+theorem generator_injective :
+    Function.Injective (generator (H := H)) :=
+  fun G K h => G.eq_of_generator_eq K h
+
+#check @hasDerivAt_apply
+#check @hasDerivAt_apply_generator
+#check @eq_of_generator_eq
+#check @generator_injective
+
+end StronglyContUnitaryGroup
+
 /-- The exponential difference quotient (e^{iαt} - 1)/(it) converges to α as t → 0.
 
 This is the key pointwise convergence underlying Stone's theorem: the spectral
@@ -1336,6 +1446,135 @@ private theorem exp_diff_quot_tendsto (α : ℝ) :
   -- Step 3: Use congr' to switch from (-I)·(f(t)-1)/t to (f(t)-1)/(it)
   exact hscaled.congr' (eventually_nhdsWithin_of_forall fun t ht =>
     (hfactor t ht).symm)
+
+/-! ### Concrete controls for generator uniqueness
+
+The scalar phase motions on the nontrivial Hilbert space `ℂ` certify that the
+hypotheses are inhabited, check the generator sign, and refute the weakened
+claim that equal domains alone determine the group. These controls are local
+constructions; they do not use the full Stone bijection.
+-/
+
+private def scalarPhaseGroup (a : ℝ) : StronglyContUnitaryGroup ℂ where
+  U t := {
+    toClm := expFun t a • ContinuousLinearMap.id ℂ ℂ
+    inner_preserving := by
+      intro x y
+      change inner ℂ (expFun t a • x) (expFun t a • y) = inner ℂ x y
+      rw [inner_smul_left, inner_smul_right, ← mul_assoc]
+      have h := congr_fun (expFun_conj_mul t) a
+      change starRingEnd ℂ (expFun t a) * expFun t a = 1 at h
+      rw [h, one_mul]
+    surjective := by
+      intro y
+      refine ⟨expFun (-t) a • y, ?_⟩
+      change expFun t a • (expFun (-t) a • y) = y
+      rw [smul_smul]
+      have h := congr_fun (expFun_mul t (-t)) a
+      change expFun t a * expFun (-t) a = expFun (t + -t) a at h
+      rw [h, add_neg_cancel, expFun_zero, one_smul]
+  }
+  map_zero := by
+    apply UnitaryOp.ext'
+    change expFun 0 a • ContinuousLinearMap.id ℂ ℂ = ContinuousLinearMap.id ℂ ℂ
+    rw [expFun_zero, one_smul]
+  map_add s t := by
+    apply ContinuousLinearMap.ext
+    intro z
+    change expFun (s + t) a • z = expFun s a • (expFun t a • z)
+    rw [smul_smul]
+    have h := congr_fun (expFun_mul s t) a
+    change expFun s a * expFun t a = expFun (s + t) a at h
+    rw [h]
+  strong_continuity := by
+    intro z
+    change Continuous (fun t : ℝ => Complex.exp (Complex.I * (t : ℂ) * (a : ℂ)) • z)
+    exact (Complex.continuous_exp.comp
+      ((continuous_const.mul Complex.continuous_ofReal).mul_const (a : ℂ))).smul continuous_const
+
+private theorem scalarPhaseGroup_quotient (a : ℝ) (z : ℂ) :
+    Filter.Tendsto
+      (fun t : ℝ => ((t : ℂ) * Complex.I)⁻¹ •
+        (((scalarPhaseGroup a).U t).toClm z - z))
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds ((a : ℂ) * z)) := by
+  apply ((exp_diff_quot_tendsto a).mul_const z).congr
+  intro t
+  change (Complex.exp (Complex.I * (t : ℂ) * (a : ℂ)) - 1) /
+      (Complex.I * (t : ℂ)) * z =
+    ((t : ℂ) * Complex.I)⁻¹ *
+      (Complex.exp (Complex.I * (t : ℂ) * (a : ℂ)) * z - z)
+  rw [div_eq_mul_inv, mul_comm (t : ℂ) Complex.I]
+  ring
+
+private theorem scalarPhaseGroup_mem_domain (a : ℝ) (z : ℂ) :
+    z ∈ (scalarPhaseGroup a).generator.domain :=
+  ⟨(a : ℂ) * z, scalarPhaseGroup_quotient a z⟩
+
+private theorem scalarPhaseGroup_generator_apply (a : ℝ) (z : ℂ) :
+    (scalarPhaseGroup a).generator.toFun ⟨z, scalarPhaseGroup_mem_domain a z⟩ =
+      (a : ℂ) * z := by
+  exact tendsto_nhds_unique (scalarPhaseGroup_mem_domain a z).choose_spec
+    (scalarPhaseGroup_quotient a z)
+
+private theorem scalarPhaseGroup_domain (a : ℝ) :
+    (scalarPhaseGroup a).generator.domain = ⊤ := by
+  apply top_unique
+  intro z _
+  exact scalarPhaseGroup_mem_domain a z
+
+private theorem scalarPhaseGroup_zero_ne_one : scalarPhaseGroup 0 ≠ scalarPhaseGroup 1 := by
+  intro h
+  have h' := congr_arg (fun G : StronglyContUnitaryGroup ℂ => (G.U Real.pi).toClm 1) h
+  have hexp : Complex.exp (Complex.I * (Real.pi : ℂ)) = -1 := by
+    rw [mul_comm]
+    exact Complex.exp_pi_mul_I
+  norm_num [scalarPhaseGroup, expFun, hexp] at h'
+
+/-- Equal generator domains alone do not determine the motion: the stationary
+and unit-speed scalar phase groups both have domain `ℂ`, but differ at `t = π`.
+This is a concrete control for the value-agreement hypothesis in uniqueness. -/
+theorem StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne :
+    ∃ G K : StronglyContUnitaryGroup ℂ,
+      G.generator.domain = K.generator.domain ∧ G ≠ K := by
+  exact ⟨scalarPhaseGroup 0, scalarPhaseGroup 1,
+    (scalarPhaseGroup_domain 0).trans (scalarPhaseGroup_domain 1).symm,
+    scalarPhaseGroup_zero_ne_one⟩
+
+/-- A nontrivial instance of the uniqueness hypotheses: scalar phase evolution
+on `ℂ` has full generator domain, and its generator sends the vector `1` to `1`.
+The generator sign convention and the nonzero carrier are checked concretely. -/
+theorem StronglyContUnitaryGroup.exists_full_domain_nonzero_generator :
+    ∃ (G : StronglyContUnitaryGroup ℂ) (hx : (1 : ℂ) ∈ G.generator.domain),
+      G.generator.domain = ⊤ ∧ G.generator.toFun ⟨1, hx⟩ = 1 := by
+  refine ⟨scalarPhaseGroup 1, scalarPhaseGroup_mem_domain 1 1, scalarPhaseGroup_domain 1, ?_⟩
+  simpa using scalarPhaseGroup_generator_apply 1 1
+
+example : (scalarPhaseGroup 1).generator.toFun ⟨(1 : ℂ), scalarPhaseGroup_mem_domain 1 1⟩ = 1 := by
+  simpa using scalarPhaseGroup_generator_apply 1 1
+
+-- Positive control: identify an arbitrary evolution from its scalar generator.
+-- This invokes uniqueness on concrete operator data, rather than self-equality.
+example (G : StronglyContUnitaryGroup ℂ) (a : ℝ)
+    (hdom : G.generator.domain = ⊤)
+    (hval : ∀ x : G.generator.domain, G.generator.toFun x = (a : ℂ) * (x : ℂ))
+    (t : ℝ) (z : ℂ) :
+    (G.U t).toClm z = expFun t a * z := by
+  have hgen : G.generator = (scalarPhaseGroup a).generator := by
+    apply UnboundedOperator.ext
+    ext p
+    constructor
+    · rintro ⟨x, rfl⟩
+      refine ⟨⟨(x : ℂ), scalarPhaseGroup_mem_domain a x⟩, ?_⟩
+      simp only [hval, scalarPhaseGroup_generator_apply]
+    · rintro ⟨x, rfl⟩
+      have hx : (x : ℂ) ∈ G.generator.domain := by rw [hdom]; trivial
+      refine ⟨⟨(x : ℂ), hx⟩, ?_⟩
+      congr 1
+      rw [hval]
+      exact (scalarPhaseGroup_generator_apply a x).symm
+  rw [G.eq_of_generator_eq (scalarPhaseGroup a) hgen]
+  rfl
+
 
 /-- The exponential difference quotient is bounded: |(e^{iαt}-1)/(it)| ≤ |α|.
 
@@ -2804,12 +3043,13 @@ def StonesBijectionNontrivialProperty
     **Remaining construction work.** `BorelGradeUnbounded` now provides the
     unbounded Borel calculus and self-adjointness, with the clamp and truncation
     identifications. The reverse direction is `stones_theorem_reverse`.
-    Retiring this axiom still requires the Borel-grade exponential-group
-    construction, its generator identification, and uniqueness of a unitary
-    group from its generator. The latter can be proved by differentiating
-    `‖U(t)x - V(t)x‖²` on the common generator domain and then using density;
-    it does not require another spectral theorem. These are in-house proof
-    tasks, not a wait for an upstream calculus. No axiom is retired here.
+    Uniqueness is proved by `StronglyContUnitaryGroup.eq_of_generator_eq`:
+    the cross-inner-product derivative vanishes on the common generator domain,
+    the squared-distance identity gives equality there, and density extends it
+    to every state. Retiring this axiom still requires the Borel-grade
+    exponential-group construction and its generator identification. These are
+    in-house proof tasks, not a wait for an upstream calculus. No axiom is
+    retired here.
 
     **Nontrivial-case gate.** The hypothesis `hH : ¬ Subsingleton H`
     gates the axiom, because the trivial (`Subsingleton H`) case is
@@ -2823,12 +3063,13 @@ def StonesBijectionNontrivialProperty
     this bundled axiom with smaller unproved bridges. Merely splitting an
     axiom would not reduce the trust assumptions. Its description of group
     uniqueness as essentially Stone's theorem was too strong: the derivative
-    argument above is a separate elementary route, still to be formalized.
+    argument is a separate elementary route, now formalized above.
 
     **Retirement path.** Construct the Borel-grade exponential group using
     the bounded multiplication and adjoint laws, prove the generator is the
-    operator from `BorelGradeUnbounded`, and prove group uniqueness. Combine
-    those theorems with `stones_theorem_reverse` to construct the bijection.
+    operator from `BorelGradeUnbounded`. Combine those theorems with the proved
+    `StronglyContUnitaryGroup.generator_injective` and `stones_theorem_reverse`
+    to construct the bijection.
 
     References:
     - Stone, *Ann. Math.* 33 (1932), 643-648.
@@ -2848,13 +3089,13 @@ The decomposition was not landed because replacing one admission with several
 would not prove the missing mathematics.
 
 The later Borel calculus now supplies the spectral and unbounded-operator
-construction. Group uniqueness does not require the full Stone theorem:
-one can differentiate the squared distance of two trajectories on the common
-generator domain, use self-adjointness to show the derivative vanishes, and
-extend equality by density. This is a proof route, not a theorem supplied by
-this module. The remaining Borel forward port and uniqueness proof are named
-in-house tasks. The old estimate conditioned on a future Mathlib calculus is
-superseded; it was not a verified implementation estimate.
+construction. Group uniqueness is proved independently of the full Stone
+theorem by `StronglyContUnitaryGroup.eq_of_generator_eq`: generator symmetry
+makes the cross-inner-product derivative vanish, the squared-distance identity
+gives equality on the common domain, and density extends it. Self-adjointness
+is stronger than this proof needs. The Borel forward construction and generator
+identification remain in-house tasks. The old estimate conditioned on a future
+Mathlib calculus is superseded; it was not a verified implementation estimate.
 -/
 
 /-! ### Path β — sub-statements provable from any
@@ -3233,6 +3474,19 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
+-- The uniqueness bridge must remain a pure-kernel result, independently of
+-- the spectral construction and of the admitted full Stone bijection.
+#check @StronglyContUnitaryGroup.eq_of_generator_eq
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply_generator
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.generator_injective
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.exists_full_domain_nonzero_generator
+#print axioms StronglyContUnitaryGroup.eq_of_generator_eq
+#print axioms StronglyContUnitaryGroup.generator_injective
+#check @StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne
+#check @StronglyContUnitaryGroup.exists_full_domain_nonzero_generator
 assert_no_sorry StronglyContUnitaryGroup.generator
 assert_no_sorry StronglyContUnitaryGroup.generator_isSymmetric
 -- assert_no_sorry spectralUnitaryGroup_inner_continuous  -- skip reason STALE

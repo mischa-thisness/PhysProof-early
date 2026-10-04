@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-26T01:22:16.443831+00:00",
+  "generated": "2026-10-04T00:29:31.701527+00:00",
   "detectors": [
     {
       "key": "dimensional-homogeneity",
@@ -9,7 +9,7 @@
       "family": "physics",
       "asks": "Are units homogeneous, and do Measurement tags match reality?",
       "present": true,
-      "generated": "2026-09-19T22:51:49.191218+00:00",
+      "generated": "2026-09-27T19:14:43.926131+00:00",
       "counts": {
         "critical": 0,
         "high": 16,
@@ -21,7 +21,7 @@
       "actionable": 16,
       "scope": {
         "metric": "files_scanned",
-        "value": 443
+        "value": 448
       },
       "scale": "severity",
       "native": null
@@ -121,19 +121,19 @@
       "family": "honesty",
       "asks": "Was the correspondence proved, or stipulated and read back?",
       "present": true,
-      "generated": "2026-09-19T22:51:49.064564+00:00",
+      "generated": "2026-09-28T00:04:35.479325+00:00",
       "counts": {
         "critical": 0,
-        "high": 1,
+        "high": 0,
         "medium": 13,
         "low": 72,
-        "informational": 217
+        "informational": 218
       },
       "total": 303,
-      "actionable": 1,
+      "actionable": 0,
       "scope": {
         "metric": "files_scanned",
-        "value": 443
+        "value": 449
       },
       "scale": "severity",
       "native": null
@@ -146,7 +146,7 @@
       "family": "honesty",
       "asks": "Machine-checked, or kernel-checked?",
       "present": true,
-      "generated": "2026-09-19T22:51:52.193264+00:00",
+      "generated": "2026-09-27T19:14:39.984208+00:00",
       "counts": {
         "critical": 0,
         "high": 1,
@@ -158,7 +158,7 @@
       "actionable": 1,
       "scope": {
         "metric": "files_scanned",
-        "value": 443
+        "value": 448
       },
       "scale": "severity",
       "native": null
@@ -255,16 +255,16 @@
   "reports_present": 9,
   "by_severity": {
     "critical": 0,
-    "high": 36,
+    "high": 35,
     "medium": 142,
     "low": 108,
-    "informational": 352
+    "informational": 353
   },
   "total_findings": 638,
-  "actionable": 36,
+  "actionable": 35,
   "families": {
     "physics": 23,
-    "honesty": 13
+    "honesty": 12
   },
   "selftests": {},
   "selftests_passed": null,
@@ -275,13 +275,12 @@
   ],
   "inputs": {
     "oldest_generated": "2026-07-30T01:22:20.023355+00:00",
-    "newest_generated": "2026-09-19T22:51:52.193264+00:00",
+    "newest_generated": "2026-09-28T00:04:35.479325+00:00",
     "files_scanned_min": 342,
-    "files_scanned_max": 443,
-    "live_lean_files": 447,
+    "files_scanned_max": 449,
+    "live_lean_files": 449,
     "stale_detectors": [
       "conjunct-independence",
-      "construction-tautology",
       "dimensional-homogeneity",
       "empirical-slack",
       "kernel-trust",

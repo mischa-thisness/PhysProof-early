@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-27T12:54:29.365616",
+  "generated": "2026-10-03T17:40:44.790369",
   "stats": {
     "total_findings": 36,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 448,
+    "files_audited": 449,
     "files_with_findings": 13,
-    "files_clean": 435,
+    "files_clean": 436,
     "integrity_avg": 97
   },
   "findings": [
@@ -608,6 +608,14 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean",
+      "id": "borel_spectral_support",
+      "label": "Spectral support from resolvents",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean",
@@ -3486,7 +3494,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-09-27"
+      "auditDate": "2026-10-03"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -3599,7 +3607,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-09-27"
+      "auditDate": "2026-10-03"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

@@ -284,7 +284,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-27T18:12:19-06:00 -->
+<!-- Last updated: 2026-10-03T18:32:06-06:00 -->
 
 ## Current Project State
 
@@ -317,14 +317,17 @@ Build completed successfully.
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       912 sessions
+       913 sessions
 
 ### Next Priority
-1. **Scope the Borel-grade Stone forward port and group uniqueness proof.**
-   The spectral-support axiom has now been retired at its original type in the
-   September 27 support continuation below.
-   The bounded and unbounded calculi now supply the operators; the exponential group's
-   generator identification and uniqueness remain unproved steps, not retired axioms.
-2. **Revise the objectivity-geometry paper's non-claim 3** (Papers/objectivity-geometry/index.html
-   383–388 and its dashboard mirror). It must carry the new witness AND the counter-model:
+Build the spectral-exponential group at the existing Borel calculus grade,
+prove strong continuity and identify its generator. Only then use
+`eq_of_generator_eq` to supply the uniqueness part of the full correspondence.
+The exact domain equality is the important obligation; a formula on a smaller
+core is not automatically the required equality of unbounded operators.
+
+### Previous predictions
+
+The earlier suggestion that group uniqueness required essentially the whole
+Stone theorem was too pessimistic. The audited statement separates it from
 - …(truncated — see latest journal)
