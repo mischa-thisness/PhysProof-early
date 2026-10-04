@@ -48,6 +48,15 @@ def main():
         assert state_hash and head.startswith(state_hash), (head, state_hash)
         shell = get('/progress').decode()
         assert 'What changed in the proof?' in shell and 'data-progress-evidence' in shell
+        stats = state.get('state', {}).get('sorry_db', {}).get('stats', {})
+        description = 'Formalizing Yang-Mills from first principles in Lean4.'
+        if stats.get('done', 0) or stats.get('total', 0):
+            description = f"{stats.get('done', 0)} proofs done, {stats.get('total', 0)} open — Formalizing Yang-Mills from first principles."
+        expected_shell = subprocess.check_output([
+            'node', '--input-type=module', '--no-warnings', '-e',
+            "import {buildSpaHtml} from './dashboard/src/html/shell.js'; process.stdout.write(buildSpaHtml({ogDescription:process.argv[1]}));",
+            description], cwd=ROOT).decode()
+        assert shell == expected_shell, 'Live dashboard shell differs from the exact local source build'
         get('/explain/spectral-gap')
 
         entry = json.loads(get('/api/session/915'))['session']
@@ -77,6 +86,7 @@ def main():
                        sourcehut_main=remote, dashboard_git_hash=state_hash,
                        progress_report_sha256=sha(report_bytes), progress_report_exact=True,
                        progress_source_revision=report['source_revision'],
+                       dashboard_shell_exact=True, dashboard_shell_sha256=sha(shell.encode()),
                        retired_axioms=1, newly_pure_declarations=2,
                        refutations=5, model_separations=1,
                        journal_exact_matches=exact, heartbeat_latest='678',

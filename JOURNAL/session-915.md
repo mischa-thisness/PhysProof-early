@@ -13,6 +13,13 @@ assumptions retired, landmark assumptions remaining, mathematical scope gained,
 compiler-observed reuse, recorded frontier movement, and verified dead ends.
 The source, build, kernel replay, and publication receipts remain distinct.
 
+## What we proved
+
+No new Lean theorem was proved in this session. The mathematical results
+below belong to their recorded earlier revisions. This session implements
+and tests how their progress is displayed, without claiming their proofs
+again or changing the historical completion total.
+
 ## What we advanced
 
 The first reviewed comparison covers the Stone correspondence from sessions
@@ -78,8 +85,10 @@ actual archives require an explicitly labeled retrospective pairing review.
 ## Literature
 
 The primary references for this change are the formal source and its archived
-revisions, not a new external survey. `StonesTheorem.lean` at `261de203b` and
-`3af4a3c` supplies the before/after statements. `BorelGradeUnbounded.lean`
+revisions, not a new external survey. The
+[before Stone source](https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/261de203baf0352b53f66c94d376b93de72cc9f9/item/PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean)
+and [after Stone source](https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe/item/PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean)
+supply the before/after statements. `BorelGradeUnbounded.lean`
 supplies the native spectral construction, and the checked counterexamples
 under Analysis supply refutation witnesses. The reviewed evidence file records
 exact file, line, and revision references. The conceptual discipline follows
@@ -111,8 +120,9 @@ The observatory keeps those stories separate while giving each a visible place.
 
 The analogy is structural: assumptions are logical dependencies, not physical
 supports that can be assigned a load rating. Kernel purity does not decide
-whether the chosen model accurately represents physics. (analogy confidence
-87/100)
+whether the chosen model accurately represents physics.
+
+Analogy confidence: 87/100
 
 ## How this connects to the mass gap
 
