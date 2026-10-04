@@ -1,12 +1,12 @@
 {
-  "generated": "2026-10-04T00:31:57.811926+00:00",
+  "generated": "2026-10-04T18:45:59.866272+00:00",
   "stats": {
     "companions_total": 70,
     "by_classification": {
-      "axiom-shim": 28,
+      "axiom-shim": 27,
       "smuggle-only": 10,
+      "specification": 13,
       "type-equivalent": 5,
-      "specification": 12,
       "no-conditional": 15
     },
     "orphan_specified_count": 6
@@ -2018,7 +2018,7 @@
       "conditional": {
         "name": "spectralGenerator_extends_borel",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 2265,
+        "line": 2268,
         "kind": "?",
         "hypotheses": [
           "E",
@@ -2032,7 +2032,7 @@
       "unconditional": {
         "name": "spectralGenerator_extends_borel_unconditional",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 2307,
+        "line": 2310,
         "status": "source-only",
         "tags": [],
         "hypotheses": [
@@ -2064,7 +2064,7 @@
       "conditional": {
         "name": "spectralGenerator_restriction_borel",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 2318,
+        "line": 2321,
         "kind": "?",
         "hypotheses": [
           "E",
@@ -2078,7 +2078,7 @@
       "unconditional": {
         "name": "spectralGenerator_restriction_borel_unconditional",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 2377,
+        "line": 2380,
         "status": "source-only",
         "tags": [],
         "hypotheses": [
@@ -2146,8 +2146,7 @@
         ],
         "witness_axioms": [
           "borchers_wightman_hk_gap_transfer",
-          "borchers_wightman_hk_net",
-          "stones_theorem_bijection_nontrivial_axiom"
+          "borchers_wightman_hk_net"
         ],
         "is_specified_conditional": true,
         "classification": "axiom-shim"
@@ -2267,7 +2266,7 @@
       "conditional": {
         "name": "stones_theorem",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 2925,
+        "line": 2928,
         "kind": "specified",
         "hypotheses": [
           "A",
@@ -2283,7 +2282,7 @@
       "unconditional": {
         "name": "stones_theorem_unconditional",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 3438,
+        "line": 3639,
         "status": "done",
         "tags": [
           "capstone",
@@ -2309,11 +2308,9 @@
           "\u03a6",
           "\u2200"
         ],
-        "witness_axioms": [
-          "stones_theorem_bijection_nontrivial_axiom"
-        ],
+        "witness_axioms": [],
         "is_specified_conditional": true,
-        "classification": "axiom-shim"
+        "classification": "specification"
       },
       "discovery_source": "sorry-db-tag"
     },
@@ -2322,7 +2319,7 @@
       "conditional": {
         "name": "stones_theorem_forward_borel",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 2390,
+        "line": 2393,
         "kind": "?",
         "hypotheses": [
           "A",
@@ -2337,7 +2334,7 @@
       "unconditional": {
         "name": "stones_theorem_forward_borel_unconditional",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 2418,
+        "line": 2421,
         "status": "source-only",
         "tags": [],
         "hypotheses": [

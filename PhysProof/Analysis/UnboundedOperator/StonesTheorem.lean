@@ -8,7 +8,7 @@ blockedBy: spectral_thm
 milestone: true
 desc: Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}
 relevance: Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.
-diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A±i)=H (Bochner integral). 0 sorry tokens (stale "3 sorrys" claim corrected 2026-06-11 audit): inner_continuous is fully proved from strong continuity; spectralGenerator_extends and stones_theorem keep their s209 CONDITIONAL-FORM hypotheses as reduction lemmas, but since s797 the Stone-quotient dominated-convergence hypothesis is DISCHARGED at the spectral group (stone_quotient_L2_convergence + stone_quotient_tendsto, via the clamp calculus and the Borel scalar spectral measure; unconditional corollaries spectralGenerator_extends_unconditional / spectralGenerator_restriction_unconditional / stones_theorem_forward_unconditional, zero new axioms); stones_theorem_unconditional closed s250 via case-split + the Mathlib-debt axiom stones_theorem_bijection_nontrivial_axiom. Strong continuity of spectral unitary group is proved (weak→strong lifting via ‖U(h)x-x‖²=2‖x‖²-2Re⟨x,U(h)x⟩).
+diffRationale: Full Stone correspondence is pure kernel (s914). Native BorelPVM exponential calculus gives the unitary group, scalar L² dominated convergence gives its generator on the entire second-moment domain, and maximal self-adjointness proves exact operator equality. The independent generator uniqueness theorem packages the bijection. The former stones_theorem_bijection_nontrivial_axiom is now a theorem with its original name and statement preserved. Legacy conditional forms remain valid reduction lemmas.
 integrity: 100
 findings: 0
 contagion: 0
@@ -50,14 +50,16 @@ strongly continuous one-parameter unitary groups.
 
 ## Main results
 
-* `PhysProof.stones_theorem_forward_borel` — every self-adjoint A generates
-  a unitary group U(t) = e^{itA} (the measurable-grade `stones_theorem_forward`
-  was deleted s905, road-001 step A).
+* `PhysProof.BorelPVM.unitaryGroup` — native Borel spectral evolution U(t) = e^{itA}.
+* `PhysProof.BorelPVM.unitaryGroup_generator` — exact generator and domain identification.
+* `PhysProof.stones_theorem_forward_nativeBorel` — every self-adjoint operator
+  on a nontrivial Hilbert space generates that evolution.
 * `PhysProof.stones_theorem_reverse` — every strongly continuous unitary
   group has a self-adjoint generator.
 * `PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq` — equal generators
   determine equal groups, proved independently of the full Stone bijection.
-* `PhysProof.stones_theorem` — the full bijective correspondence.
+* `PhysProof.stones_theorem_unconditional` — the full bijective correspondence.
+* `PhysProof.stones_theorem` — the historical conditional-form reduction lemma.
 
 ## Physics context
 
@@ -79,9 +81,12 @@ The theorem also underlies:
 
 Stone's theorem connects the Yang-Mills Hamiltonian (a self-adjoint operator
 whose spectrum encodes the mass gap) to unitary time evolution of the quantum
-field theory. The mass gap Δ > 0 directly controls the decay rate of
-correlations: ‖U(t)ψ - ψ_vac⟨ψ_vac, ψ⟩‖ decays like e^{-Δ|t|}, which is
-the physical manifestation of massive particles.
+field theory. Real-time unitary evolution preserves norms, including the norm
+of an excitation orthogonal to an invariant vacuum. Exponential suppression
+belongs to imaginary-time evolution: if H is nonnegative, the vacuum has energy
+zero, and the spectrum on its orthogonal complement lies in [Δ, ∞), then
+e^{-tH} contracts that subspace by at most e^{-tΔ} for t ≥ 0. This module proves
+the real-time Stone correspondence; it does not assert that imaginary-time bound.
 -/
 
 /- PLAIN
@@ -157,16 +162,14 @@ domain and witnesses surjectivity of Range(A plus or minus iI) = H, which combin
 symmetry forces D(A*) = D(A) through an orthogonality argument. In physics, this theorem
 underlies every quantum system: the Hamiltonian H generates time evolution U(t) =
 e^{-iHt}, and for Yang-Mills specifically, the mass gap Delta > 0 in the Hamiltonian's
-spectrum controls the exponential decay rate of correlations. The file carries zero open
-sorrys (stale narrative corrected, 2026-06-11 audit): the reverse direction
-(stones_theorem_reverse) is entirely sorry-free including the 200-line self-adjointness
-proof, and inner-product continuity of the spectral unitary group is fully proved from
-strong continuity. The remaining honest debt is carried in two other forms: the Stone
-quotient dominated-convergence step and the bijection packaging are CONDITIONAL FORM
-(session 209) -- spectralGenerator_extends_borel and stones_theorem take those steps as
-explicit hypotheses rather than proving them -- and stones_theorem_unconditional is
-closed (session 250) via a case-split against the Mathlib-debt axiom
-stones_theorem_bijection_nontrivial_axiom, an axiom-discharged result, not a sorry.
+spectrum governs imaginary-time suppression above the vacuum; real-time evolution
+preserves norms. The full correspondence is pure kernel since session 914. The native
+BorelPVM construction uses bounded spectral multiplication and adjoints, scalar L²
+dominated convergence, and maximal self-adjointness to identify the full generator
+domain. Independent generator uniqueness then constructs the bijection. The compatibility
+name stones_theorem_bijection_nontrivial_axiom now names a theorem. Historical
+conditional-form lemmas remain as reduction interfaces, while
+stones_theorem_unconditional proves the correspondence without those hypotheses.
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
@@ -2945,7 +2948,7 @@ theorem stones_theorem
   -- SORRY STATUS: conditional form — equivalence Φ is a hypothesis.
   --   REFERENCE: Reed & Simon Vol I, Theorem VIII.8
 
-/-! ### Mathlib-debt axiom and case-split helpers for Stone's theorem
+/-! ### Stone's correspondence and case-split helpers
 
 The theorem `stones_theorem_unconditional` is closed via a case split on
 whether the ambient Hilbert space `H` is a subsingleton.
@@ -2956,10 +2959,250 @@ whether the ambient Hilbert space `H` is a subsingleton.
   singleton types; the equivalence is constructed via
   `Equiv.equivOfSubsingletonOfSubsingleton`.
 
-* **Nontrivial case:** dispatched to the Mathlib-debt axiom
-  `stones_theorem_bijection_nontrivial_axiom` which encapsulates the full
-  Borel functional calculus / spectral theorem content (Stone 1932).
+* **Nontrivial case:** proved by the native Borel spectral construction and
+  generator uniqueness below. The historical name
+  `stones_theorem_bijection_nontrivial_axiom` is retained for compatibility.
 -/
+
+/-! ### Stone's construction directly from a Borel PVM
+
+Only Borel sets are used. The bounded calculus supplies the exponential group;
+its scalar isometry and dominated convergence identify the generator on the
+entire square-integrability domain. Symmetry and self-adjointness give the
+reverse inclusion, so the result is equality of operators, including domains.
+Reference: Stone's theorem, Theorem 1.1 in Linares's spectral theory notes,
+https://w3.impa.br/~linares/teoria-espectral-2020/notes-2020/stone%20theorem.pdf.
+-/
+
+namespace BorelPVM
+
+open Filter
+
+/-- The spectral exponential has modulus one at every real spectral value. -/
+theorem expFun_norm (t s : ℝ) : ‖expFun t s‖ = 1 := by
+  simp [expFun, Complex.norm_exp, Complex.mul_re, Complex.mul_im]
+
+/-- `exp(itA)` constructed from a genuine Borel PVM, with no all-sets extension. -/
+noncomputable def expOp (E : BorelPVM H) (t : ℝ) : H →L[ℂ] H :=
+  offDiagOpB E (expFun t) (expFun_measurable t) (fun s => (expFun_norm t s).le)
+
+theorem expOp_zero (E : BorelPVM H) : expOp E 0 = 1 := by
+  unfold expOp
+  rw [offDiagOpB_congr E expFun_zero _ _ measurable_const (fun _ => le_rfl),
+    offDiagOpB_one]
+
+theorem expOp_comp (E : BorelPVM H) (s t : ℝ) :
+    (expOp E s).comp (expOp E t) = expOp E (s + t) := by
+  have hp : ∀ r, ‖expFun t r * expFun s r‖ ≤ 1 := fun r => by
+    rw [norm_mul, expFun_norm, expFun_norm, one_mul]
+  unfold expOp
+  rw [offDiagOpB_mul E _ _ _ _ _ _ ((expFun_measurable t).mul (expFun_measurable s)) hp]
+  apply offDiagOpB_congr
+  exact (expFun_mul t s).trans (congrArg expFun (add_comm t s))
+
+theorem expOp_adjoint (E : BorelPVM H) (t : ℝ) :
+    ContinuousLinearMap.adjoint (expOp E t) = expOp E (-t) := by
+  unfold expOp
+  rw [offDiagOpB_adjoint]
+  exact offDiagOpB_congr E (expFun_conj t) _ _ _ _
+
+theorem expOp_inner_preserving (E : BorelPVM H) (t : ℝ) (x y : H) :
+    @inner ℂ H _ (expOp E t x) (expOp E t y) = @inner ℂ H _ x y := by
+  rw [← ContinuousLinearMap.adjoint_inner_right, expOp_adjoint]
+  change @inner ℂ H _ x (((expOp E (-t)).comp (expOp E t)) y) = _
+  rw [expOp_comp, neg_add_cancel, expOp_zero]
+  rfl
+
+theorem expOp_surjective (E : BorelPVM H) (t : ℝ) : Function.Surjective (expOp E t) := by
+  intro y
+  refine ⟨expOp E (-t) y, ?_⟩
+  change ((expOp E t).comp (expOp E (-t))) y = y
+  rw [expOp_comp, add_neg_cancel, expOp_zero]
+  rfl
+
+/-- Strong continuity follows from the scalar spectral isometry and the bound
+`|exp(itλ) - exp(isλ)|² ≤ 4`, valid on every vector's finite scalar measure. -/
+theorem expOp_strong_continuity (E : BorelPVM H) (x : H) :
+    Continuous (fun t => expOp E t x) := by
+  rw [continuous_iff_continuousAt]
+  intro a
+  have hL2 : Tendsto (fun t => ∫ r, ‖expFun t r - expFun a r‖ ^ 2
+      ∂(scalarPVMMeasureB E x)) (nhds a) (nhds 0) := by
+    have h := tendsto_integral_filter_of_dominated_convergence
+      (μ := scalarPVMMeasureB E x) (l := nhds a)
+      (F := fun t r => ‖expFun t r - expFun a r‖ ^ 2)
+      (f := fun _ => (0 : ℝ)) (bound := fun _ => (4 : ℝ))
+      (Eventually.of_forall fun t =>
+        (((expFun_measurable t).sub (expFun_measurable a)).norm.pow_const 2).aestronglyMeasurable)
+      (Eventually.of_forall fun t => Eventually.of_forall fun r => by
+        rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
+        have hb : ‖expFun t r - expFun a r‖ ≤ 2 := by
+          simpa only [expFun_norm, one_add_one_eq_two] using norm_sub_le (expFun t r) (expFun a r)
+        nlinarith [norm_nonneg (expFun t r - expFun a r)])
+      (integrable_const 4)
+      (Eventually.of_forall fun r => by
+        have hc : Continuous (fun t : ℝ => expFun t r) := by unfold expFun; fun_prop
+        simpa using (((hc.tendsto a).sub_const (expFun a r)).norm).pow 2)
+    simpa using h
+  have h := offDiagOpB_tendsto_unbOpB_of_L2 E expFun (fun _ => 1)
+    expFun_measurable (fun t r => (expFun_norm t r).le)
+    (expFun a) (expFun_measurable a)
+    (mem_unbDomainB_of_bounded E (expFun_measurable a) (fun r => (expFun_norm a r).le) x) hL2
+  rw [unbOpB_eq_offDiagOpB E (expFun a) (expFun_measurable a)
+    (fun r => (expFun_norm a r).le)] at h
+  exact h
+
+/-- The strongly continuous spectral evolution of a Borel PVM. -/
+noncomputable def unitaryGroup (E : BorelPVM H) : StronglyContUnitaryGroup H where
+  U t := ⟨expOp E t, expOp_inner_preserving E t, expOp_surjective E t⟩
+  map_zero := UnitaryOp.ext' (expOp_zero E)
+  map_add s t := (expOp_comp E s t).symm
+  strong_continuity := expOp_strong_continuity E
+
+#check @unitaryGroup
+
+/-- Scalar dominated convergence for the Stone quotient at Borel grade.
+The majorant is `4λ²`; its integrability is precisely the operator domain. -/
+theorem stoneQuotFun_L2 (E : BorelPVM H) {x : H} (hx : x ∈ unbDomainB E idℂ) :
+    Tendsto (fun t => ∫ s, ‖stoneQuotFun t s - idℂ s‖ ^ 2 ∂(scalarPVMMeasureB E x))
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds 0) := by
+  have hb (t s : ℝ) : ‖stoneQuotFun t s - idℂ s‖ ≤ 2 * |s| := by
+    calc ‖stoneQuotFun t s - idℂ s‖ ≤ ‖stoneQuotFun t s‖ + ‖idℂ s‖ := norm_sub_le _ _
+      _ ≤ |s| + |s| := by
+        simpa [idℂ, Complex.norm_real, Real.norm_eq_abs] using
+          add_le_add (stoneQuotFun_norm_le_abs t s) (le_refl ‖idℂ s‖)
+      _ = 2 * |s| := by ring
+  have hint : Integrable (fun s : ℝ => (2 * |s|) ^ 2) (scalarPVMMeasureB E x) := by
+    have hi : Integrable (fun s : ℝ => s ^ 2) (scalarPVMMeasureB E x) := by
+      simpa only [mem_unbDomainB, norm_idℂ_sq] using hx
+    convert hi.const_mul 4 using 1
+    ext s
+    rw [mul_pow, sq_abs]
+    norm_num
+  have h := tendsto_integral_filter_of_dominated_convergence
+    (μ := scalarPVMMeasureB E x) (l := nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
+    (F := fun t s => ‖stoneQuotFun t s - idℂ s‖ ^ 2)
+    (f := fun _ => (0 : ℝ)) (bound := fun s => (2 * |s|) ^ 2)
+    (Eventually.of_forall fun t =>
+      ((((stoneQuotFun_continuous t).sub Complex.continuous_ofReal).norm.pow 2).aestronglyMeasurable))
+    (Eventually.of_forall fun t => Eventually.of_forall fun s => by
+      rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
+      exact pow_le_pow_left₀ (norm_nonneg _) (hb t s) 2)
+    hint (Eventually.of_forall fun s => by
+      simpa [idℂ] using (((stoneQuotFun_tendsto s).sub_const (s : ℂ)).norm).pow 2)
+  simpa using h
+
+theorem unitaryGroup_quotient_eq (E : BorelPVM H) (t : ℝ) (x : H) :
+    ((t : ℂ) * Complex.I)⁻¹ • (((unitaryGroup E).U t).toClm x - x) =
+      offDiagOpB E (stoneQuotFun t) (stoneQuotFun_continuous t).measurable
+        (stoneQuotFun_bdd t).choose_spec x := by
+  have hd : ∀ s, ‖expFun t s - (1 : ℂ)‖ ≤ 2 := fun s => by
+    simpa only [expFun_norm, norm_one, one_add_one_eq_two] using norm_sub_le (expFun t s) (1 : ℂ)
+  have hq : offDiagOpB E (stoneQuotFun t) (stoneQuotFun_continuous t).measurable
+      (stoneQuotFun_bdd t).choose_spec = ((t : ℂ) * Complex.I)⁻¹ • (expOp E t - 1) := by
+    change offDiagOpB E (fun s => ((t : ℂ) * Complex.I)⁻¹ • (expFun t s - 1)) _ _ = _
+    rw [offDiagOpB_const_smul E _ _ ((expFun_measurable t).sub measurable_const) hd _ _]
+    rw [offDiagOpB_sub E _ _ (expFun_measurable t) (fun s => (expFun_norm t s).le)
+      measurable_const (fun _ => le_rfl) _ hd, offDiagOpB_one]
+    rfl
+  rw [hq]
+  rfl
+
+/-- Difference quotients converge strongly on the full second-moment domain. -/
+theorem unitaryGroup_quotient_tendsto (E : BorelPVM H) {x : H}
+    (hx : x ∈ unbDomainB E idℂ) :
+    Tendsto (fun t : ℝ => ((t : ℂ) * Complex.I)⁻¹ • (((unitaryGroup E).U t).toClm x - x))
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds (unbOpB E idℂ idℂ_measurable x)) := by
+  have h := offDiagOpB_tendsto_unbOpB_of_L2 E stoneQuotFun
+    (fun t => (stoneQuotFun_bdd t).choose) (fun t => (stoneQuotFun_continuous t).measurable)
+    (fun t => (stoneQuotFun_bdd t).choose_spec) idℂ idℂ_measurable hx (stoneQuotFun_L2 E hx)
+  exact h.congr fun t => (unitaryGroup_quotient_eq E t x).symm
+
+end BorelPVM
+
+/-- A self-adjoint operator has no proper symmetric extension. The graph
+argument preserves the entire domain, not just the action on a dense core. -/
+theorem UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension
+    {A B : UnboundedOperator H} (hA : A.IsSelfAdjoint) (hB : B.IsSymmetric)
+    (hext : B.IsExtensionOf A) : B = A := by
+  have hv : ∀ u : A.domain, ∃ hu : (u : H) ∈ B.domain, B.toFun ⟨u, hu⟩ = A.toFun u := by
+    intro u
+    obtain ⟨v, h⟩ := hext ⟨u, rfl⟩
+    have hfst := congrArg Prod.fst h
+    have hsnd := congrArg Prod.snd h
+    rcases v with ⟨v, hv⟩
+    dsimp at hfst hsnd
+    subst v
+    exact ⟨hv, hsnd⟩
+  apply UnboundedOperator.ext
+  apply Set.Subset.antisymm _ hext
+  rintro _ ⟨x, rfl⟩
+  have hxadj : (x : H) ∈ A.adjointDomain := by
+    refine ⟨B.toFun x, fun u => ?_⟩
+    obtain ⟨hu, hval⟩ := hv u
+    rw [← hval]
+    exact (hB x ⟨u, hu⟩).symm
+  have hxA : (x : H) ∈ A.domain := by
+    change (x : H) ∈ (A.domain : Set H)
+    rw [hA.1]
+    exact hxadj
+  refine ⟨⟨x, hxA⟩, Prod.ext rfl ?_⟩
+  apply A.domain_dense.eq_of_inner_left ℂ
+  intro v hvA
+  obtain ⟨hvB, hval⟩ := hv ⟨v, hvA⟩
+  rw [hA.isSymmetric ⟨x, hxA⟩ ⟨v, hvA⟩, ← hval]
+  exact (hB x ⟨v, hvB⟩).symm
+
+namespace BorelPVM
+
+/-- The generator of `∫ exp(itλ) dE` is exactly `∫ λ dE`, including its full
+square-integrability domain. The inclusion from quotient convergence and the
+reverse inclusion from maximal self-adjointness are both proved. -/
+theorem unitaryGroup_generator (E : BorelPVM H) :
+    (unitaryGroup E).generator = unbOperatorB E idℂ idℂ_measurable := by
+  apply (unbOperatorB_isSelfAdjoint E idℂ idℂ_measurable idℂ_real).eq_of_symmetric_extension
+    (unitaryGroup E).generator_isSymmetric
+  rintro _ ⟨x, rfl⟩
+  have hlim := unitaryGroup_quotient_tendsto E x.property
+  have hx : (x : H) ∈ (unitaryGroup E).generator.domain := ⟨_, hlim⟩
+  refine ⟨⟨x, hx⟩, Prod.ext rfl ?_⟩
+  exact tendsto_nhds_unique hx.choose_spec hlim
+
+/-- The generator domain is the genuine finite second-moment domain. -/
+theorem mem_unitaryGroup_generator_domain (E : BorelPVM H) (x : H) :
+    x ∈ (unitaryGroup E).generator.domain ↔
+      Integrable (fun s : ℝ => s ^ 2) (scalarPVMMeasureB E x) := by
+  rw [unitaryGroup_generator]
+  change x ∈ unbDomainB E idℂ ↔ _
+  simp only [mem_unbDomainB, norm_idℂ_sq]
+
+-- Positive control: the Dirac mass at 1 generates the identity operator.
+example : (unitaryGroup (dirac 1 : BorelPVM ℂ)).generator = UnboundedOperator.idOp := by
+  rw [unitaryGroup_generator, ← idOp_eq_unbOperatorB_dirac_one]
+
+-- Negative control: reversing the spectral sign really changes the evolution.
+example : unitaryGroup (dirac 1 : BorelPVM ℂ) ≠ unitaryGroup (dirac (-1)) := by
+  intro h
+  have hg := congrArg StronglyContUnitaryGroup.generator h
+  rw [unitaryGroup_generator, unitaryGroup_generator, ← idOp_eq_unbOperatorB_dirac_one] at hg
+  exact idOp_ne_unbOperatorB_dirac_neg hg
+
+#check @unitaryGroup_generator
+assert_pure_kernel PhysProof.BorelPVM.unitaryGroup
+assert_pure_kernel PhysProof.BorelPVM.unitaryGroup_generator
+assert_pure_kernel PhysProof.BorelPVM.mem_unitaryGroup_generator_domain
+
+end BorelPVM
+
+/-- Every self-adjoint operator on a nontrivial Hilbert space is the exact
+generator of its native Borel spectral evolution. -/
+theorem stones_theorem_forward_nativeBorel [Nontrivial H]
+    (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint) :
+    ∃ G : StronglyContUnitaryGroup H, G.generator = A := by
+  obtain ⟨E, ⟨_, hE⟩, _⟩ := BorelPVM.spectral_theoremB_operator A hsa
+  exact ⟨BorelPVM.unitaryGroup E, (BorelPVM.unitaryGroup_generator E).trans hE.symm⟩
+
+assert_pure_kernel PhysProof.stones_theorem_forward_nativeBorel
 
 /-- **Structural property: Stone's theorem bijection in the nontrivial
     case** (session 346 iter 12, mirroring CPTTheorem.lean's iter-6
@@ -3010,76 +3253,40 @@ def StonesBijectionNontrivialProperty
     (∀ (A : { A : UnboundedOperator H // A.IsSelfAdjoint }),
       (Φ A).generator = A.val)
 
-/-- **Mathlib-debt axiom (session 250; iter-12 restated 2026-04-28):**
-    Stone's theorem bijection in the nontrivial case.
+/-- **Stone's bijection on a nontrivial Hilbert space.**
 
-    **Statement (post-iter-12).**
-    `¬ Subsingleton H → StonesBijectionNontrivialProperty H _hH`. The
-    conclusion is the named property `StonesBijectionNontrivialProperty`,
-    which unfolds to the same bare existential as the iter-1 form. The
-    iter-12 restatement is logically equivalent but typed via the named
-    `def` for structural consistency with the iter-6 treatment of
-    `WightmanReconstructionAntiunitaryProperty` (CPTTheorem.lean) and
-    the iter-11 treatment of `OSReconstructionWithMassGapProperty`
-    (Reconstruction.lean). The axiom's content — the Borel functional
-    calculus / Stone forward direction Mathlib gap — is unchanged.
+The session-250 axiom is retired to a theorem in session 914; its name and
+statement are preserved for consumers. The native Borel spectral theorem and
+`BorelPVM.unitaryGroup_generator` make the generator map surjective onto
+self-adjoint operators, and `StronglyContUnitaryGroup.generator_injective`
+makes it injective. `stones_theorem_reverse` supplies the self-adjointness
+of each generator. The inverse equivalence therefore has the required exact
+generator agreement, including the unbounded operator's domain.
 
-    Classical result of M.H. Stone, *Ann. Math.* 33 (1932) 643-648.
-    Cf. Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I
-    (1980), Theorem VIII.8.
+The `Subsingleton H` case is treated separately below, so the nontrivial
+hypothesis matches the original declaration without restricting the final theorem.
 
-    For a complete complex Hilbert space `H` that is **not** a
-    subsingleton, there is a natural bijection
-    `{A : UnboundedOperator H // A.IsSelfAdjoint} ≃ StronglyContUnitaryGroup H`
-    such that:
-
-    * reverse direction sends `U` to its infinitesimal generator, which
-      is self-adjoint (this piece is proved sorry-free in PhysProof as
-      `stones_theorem_reverse`);
-    * forward direction sends `A` to the group `t ↦ e^{itA}` constructed
-      via Borel functional calculus, and the generator of that group
-      agrees with `A`.
-
-    **Remaining construction work.** `BorelGradeUnbounded` now provides the
-    unbounded Borel calculus and self-adjointness, with the clamp and truncation
-    identifications. The reverse direction is `stones_theorem_reverse`.
-    Uniqueness is proved by `StronglyContUnitaryGroup.eq_of_generator_eq`:
-    the cross-inner-product derivative vanishes on the common generator domain,
-    the squared-distance identity gives equality there, and density extends it
-    to every state. Retiring this axiom still requires the Borel-grade
-    exponential-group construction and its generator identification. These are
-    in-house proof tasks, not a wait for an upstream calculus. No axiom is
-    retired here.
-
-    **Nontrivial-case gate.** The hypothesis `hH : ¬ Subsingleton H`
-    gates the axiom, because the trivial (`Subsingleton H`) case is
-    proved honestly without the axiom (see
-    `stones_theorem_unconditional_of_subsingleton` below). This
-    separation is deliberate: the axiom encapsulates only the
-    *spectral-theoretic content* of the theorem, not the structural
-    triviality of the `H = {0}` case.
-
-    **Historical decomposition attempt.** Session 336 considered replacing
-    this bundled axiom with smaller unproved bridges. Merely splitting an
-    axiom would not reduce the trust assumptions. Its description of group
-    uniqueness as essentially Stone's theorem was too strong: the derivative
-    argument is a separate elementary route, now formalized above.
-
-    **Retirement path.** Construct the Borel-grade exponential group using
-    the bounded multiplication and adjoint laws, prove the generator is the
-    operator from `BorelGradeUnbounded`. Combine those theorems with the proved
-    `StronglyContUnitaryGroup.generator_injective` and `stones_theorem_reverse`
-    to construct the bijection.
-
-    References:
-    - Stone, *Ann. Math.* 33 (1932), 643-648.
-    - Reed & Simon Vol. I, Theorem VIII.8.
-    - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*
-      (Springer 2012), Theorem 6.1. -/
-axiom stones_theorem_bijection_nontrivial_axiom
+References: Stone, *Ann. Math.* 33 (1932), 643-648;
+Reed & Simon Vol. I, Theorem VIII.8; Schmüdgen, Theorem 6.1. -/
+theorem stones_theorem_bijection_nontrivial_axiom
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] (_hH : ¬ Subsingleton H) :
-    StonesBijectionNontrivialProperty H _hH
+    StonesBijectionNontrivialProperty H _hH := by
+  classical
+  letI : Nontrivial H := not_subsingleton_iff_nontrivial.mp _hH
+  let F : StronglyContUnitaryGroup H → {A : UnboundedOperator H // A.IsSelfAdjoint} :=
+    fun G => ⟨G.generator, stones_theorem_reverse G⟩
+  have hF : Function.Bijective F := by
+    constructor
+    · intro G K h
+      exact StronglyContUnitaryGroup.generator_injective (congrArg Subtype.val h)
+    · intro A
+      obtain ⟨G, hG⟩ := stones_theorem_forward_nativeBorel A.val A.property
+      exact ⟨G, Subtype.ext hG⟩
+  let Ψ := Equiv.ofBijective F hF
+  refine ⟨Ψ.symm, fun G => (Ψ G).property, ?_⟩
+  intro A
+  exact congrArg Subtype.val (Ψ.apply_symm_apply A)
 
 /-! ### Session 336 decomposition attempt — historical correction
 
@@ -3093,26 +3300,25 @@ construction. Group uniqueness is proved independently of the full Stone
 theorem by `StronglyContUnitaryGroup.eq_of_generator_eq`: generator symmetry
 makes the cross-inner-product derivative vanish, the squared-distance identity
 gives equality on the common domain, and density extends it. Self-adjointness
-is stronger than this proof needs. The Borel forward construction and generator
-identification remain in-house tasks. The old estimate conditioned on a future
-Mathlib calculus is superseded; it was not a verified implementation estimate.
+is stronger than this proof needs. Session 914 completed the Borel forward
+construction and full generator identification as `BorelPVM.unitaryGroup` and
+`BorelPVM.unitaryGroup_generator`, retiring the bundled axiom to the theorem above.
+The old estimate conditioned on a future Mathlib calculus is superseded.
 -/
 
 /-! ### Path β — sub-statements provable from any
 `StonesBijectionNontrivialProperty` witness
 
 The iter-12 upgrade of `StonesBijectionNontrivialProperty` enables several
-pure-kernel theorems on the data extracted from the property. These are not
-proved against the Mathlib-debt axiom directly; they are proved against any
-`StonesBijectionNontrivialProperty H _hH` witness via existential projection,
-then specialized to the axiom-form output via projection. None of these
+pure-kernel theorems on the data extracted from any
+`StonesBijectionNontrivialProperty H _hH` witness via existential projection.
+The witness itself is now constructed by the theorem above. None of these
 introduce new axioms.
 
 These mirror the iter-6 / iter-11 Path β blocks for the Wightman
 reconstruction and OS reconstruction properties: a stable property surface
-that survives any eventual axiom retirement (when Mathlib eventually lands
-the unbounded Borel functional calculus, the projections remain valid
-without modification).
+that survives axiom retirement: the in-house Borel construction supplies a
+proved witness, and these projections remain valid without modification.
 -/
 
 /-- **Path β: extract the Stone-bijection equivalence** from a
@@ -3412,8 +3618,8 @@ private theorem stones_theorem_unconditional_of_subsingleton
     yields self-adjoint generators and the forward direction agrees
     with the generating operator.
 
-    **Proof architecture (session 250):** case split on whether `H` is a
-    subsingleton.
+    **Proof architecture:** the session-250 case split on whether `H` is a
+    subsingleton is preserved; session 914 proves its formerly admitted branch.
 
     * **Trivial case** (`Subsingleton H`, e.g., `H = {0}`): both sides of
       the bijection are singleton types; construct the equivalence via
@@ -3422,19 +3628,14 @@ private theorem stones_theorem_unconditional_of_subsingleton
       Proved honestly in
       `stones_theorem_unconditional_of_subsingleton` above.
 
-    * **Nontrivial case** (`¬ Subsingleton H`): dispatched to the
-      principled Mathlib-debt axiom
-      `stones_theorem_bijection_nontrivial_axiom`. This axiom
-      encapsulates the Borel functional calculus for unbounded
-      self-adjoint operators — a textbook theorem (Stone 1932; Reed
-      & Simon Vol. I, VIII.8) but one whose full formalization
-      requires infrastructure absent from Mathlib v4.30. The axiom is
-      gated on `¬ Subsingleton H` so that it covers only the
-      spectral-theoretic content, not the structural triviality of
-      the `H = {0}` case.
+    * **Nontrivial case** (`¬ Subsingleton H`): the native Borel spectral
+      construction and exact generator identification give surjectivity of
+      the generator map. Independent generator uniqueness gives injectivity.
+      `stones_theorem_bijection_nontrivial_axiom` retains its historical name
+      but is now the proved equivalence packaging these facts.
 
     Companion to the conditional-form `stones_theorem` above
-    (session 247); closed session 250. -/
+    (session 247); axiom-backed since session 250, pure kernel since session 914. -/
 theorem stones_theorem_unconditional :
     ∃ (Φ : { A : UnboundedOperator H // A.IsSelfAdjoint } ≃
            StronglyContUnitaryGroup H),
@@ -3446,23 +3647,14 @@ theorem stones_theorem_unconditional :
   by_cases hSub : Subsingleton H
   · -- Trivial case: prove honestly.
     exact stones_theorem_unconditional_of_subsingleton
-  · -- Nontrivial case: invoke the principled Mathlib-debt axiom.
+  · -- Nontrivial case: use the proved native Borel correspondence.
     exact stones_theorem_bijection_nontrivial_axiom hSub
-  -- NOTE: honest companion added session 247; closed session 250 via
-  --   case split (Subsingleton H → honest singleton-bijection;
-  --   ¬ Subsingleton H → principled Mathlib-debt axiom encoding the
-  --   Borel functional calculus for unbounded self-adjoint operators).
-  -- CLASSIFICATION: `genuine` proof-kind (case split with axiom inside
-  --   one branch, NOT the "first token is axiom" pattern flagged by
-  --   `detect-axiom-discharge.py`).
   -- REFERENCE: Stone (1932), Reed & Simon Vol. I, Theorem VIII.8.
 
 #print axioms stones_theorem
 #print axioms stones_theorem_unconditional
 
--- Iter-12 path-β axiom hygiene: confirm the structural-typing additions
--- introduce no new axioms beyond the kernel set + the existing
--- stones_theorem_bijection_nontrivial_axiom (when transitively required).
+-- The property projections remain pure kernel after retirement of the axiom.
 #print axioms StonesBijectionNontrivialProperty.equiv_symm_isSelfAdjoint
 #print axioms StonesBijectionNontrivialProperty.equiv_generator
 #print axioms StonesBijectionNontrivialProperty.equiv_bijective
@@ -3475,7 +3667,7 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 -- The uniqueness bridge must remain a pure-kernel result, independently of
--- the spectral construction and of the admitted full Stone bijection.
+-- the spectral construction and of the full Stone bijection.
 #check @StronglyContUnitaryGroup.eq_of_generator_eq
 assert_pure_kernel PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply
 assert_pure_kernel PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply_generator
@@ -3502,7 +3694,7 @@ assert_no_sorry StronglyContUnitaryGroup.generator_isSymmetric
 assert_no_sorry adjointDomain_antitone_of_extension
 assert_no_sorry stones_theorem_reverse  -- SORRY-FREE: symmetry + Ran(A±i)=H
 -- assert_no_sorry stones_theorem  -- skip: needs stones_theorem_forward_borel (spectral calculus)
-assert_no_sorry stones_theorem_unconditional  -- session 250: closed via case-split + Mathlib-debt axiom
+assert_no_sorry stones_theorem_unconditional  -- s914: both branches are proved
 -- Remaining sorrys: NONE (stale "2 tokens" claim corrected 2026-06-11 audit).
 --   inner_continuous is fully proved; spectralGenerator_extends_borel is conditional
 --   form (s209) — the PVM dominated convergence is an explicit hypothesis, not
@@ -3511,5 +3703,11 @@ assert_no_sorry stones_theorem_unconditional  -- session 250: closed via case-sp
 assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarI_surjective
 assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective
 assert_no_sorry exp_diff_quot_norm_le
+assert_pure_kernel PhysProof.BorelPVM.unitaryGroup_generator
+assert_pure_kernel PhysProof.stones_theorem_bijection_nontrivial_axiom
+assert_pure_kernel PhysProof.stones_theorem_unconditional
+assert_pure_kernel PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension
+assert_not_axiom PhysProof.stones_theorem_unconditional uses
+  PhysProof.stones_theorem_bijection_nontrivial_axiom
 end PhysProof
 -- ============================================================

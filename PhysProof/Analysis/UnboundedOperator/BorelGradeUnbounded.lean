@@ -577,6 +577,73 @@ theorem norm_unbOpB_sq (E : BorelPVM H) (f : ℝ → ℂ) (hf : Measurable f)
   rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
   exact pow_le_pow_left₀ (norm_nonneg _) (norm_symTrunc_le f n t) 2
 
+/-- The spectral isometry also compares a bounded symbol with an unbounded one
+on its full square-integrability domain. Passing bounded truncations to the
+limit identifies the actual vector distance, not merely weak convergence. -/
+theorem norm_offDiagOpB_sub_unbOpB_sq (E : BorelPVM H) (g f : ℝ → ℂ) {C : ℝ}
+    (hg : Measurable g) (hgb : ∀ t, ‖g t‖ ≤ C) (hf : Measurable f)
+    {x : H} (hx : x ∈ unbDomainB E f) :
+    ‖offDiagOpB E g hg hgb x - unbOpB E f hf x‖ ^ 2 =
+      ∫ t, ‖g t - f t‖ ^ 2 ∂(scalarPVMMeasureB E x) := by
+  have hd (n : ℕ) : ∀ t, ‖g t - symTrunc f n t‖ ≤ C + (n : ℝ) := fun t =>
+    (norm_sub_le _ _).trans (add_le_add (hgb t) (symTrunc_norm_le f n t))
+  have heq (n : ℕ) :
+      ‖offDiagOpB E g hg hgb x -
+        offDiagOpB E (symTrunc f n) (symTrunc_measurable hf n) (symTrunc_norm_le f n) x‖ ^ 2 =
+      ∫ t, ‖g t - symTrunc f n t‖ ^ 2 ∂(scalarPVMMeasureB E x) := by
+    have h := congrArg (fun T : H →L[ℂ] H => T x)
+      (offDiagOpB_sub E g (symTrunc f n) hg hgb
+        (symTrunc_measurable hf n) (symTrunc_norm_le f n)
+        (hg.sub (symTrunc_measurable hf n)) (hd n))
+    simp only [ContinuousLinearMap.sub_apply] at h
+    rw [← h, norm_offDiagOpB_apply_sq]
+  have hL : Tendsto (fun n : ℕ => ‖offDiagOpB E g hg hgb x -
+      offDiagOpB E (symTrunc f n) (symTrunc_measurable hf n) (symTrunc_norm_le f n) x‖ ^ 2)
+      atTop (nhds (‖offDiagOpB E g hg hgb x - unbOpB E f hf x‖ ^ 2)) :=
+    ((tendsto_const_nhds.sub (tendsto_unbOpB E f hf hx)).norm).pow 2
+  have hint : Integrable (fun t => 2 * (‖g t‖ ^ 2 + ‖f t‖ ^ 2))
+      (scalarPVMMeasureB E x) :=
+    ((mem_unbDomainB_of_bounded E hg hgb x : Integrable _ _).add hx).const_mul 2
+  have hR := tendsto_integral_of_dominated_convergence
+    (μ := scalarPVMMeasureB E x)
+    (F := fun n t => ‖g t - symTrunc f n t‖ ^ 2)
+    (f := fun t => ‖g t - f t‖ ^ 2)
+    (fun t => 2 * (‖g t‖ ^ 2 + ‖f t‖ ^ 2))
+    (fun n => ((hg.sub (symTrunc_measurable hf n)).norm.pow_const 2).aestronglyMeasurable)
+    hint (fun n => Eventually.of_forall fun t => by
+      rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
+      have hb : ‖g t - symTrunc f n t‖ ≤ ‖g t‖ + ‖f t‖ :=
+        (norm_sub_le _ _).trans (add_le_add le_rfl (norm_symTrunc_le f n t))
+      have hs := pow_le_pow_left₀ (norm_nonneg _) hb 2
+      nlinarith [sq_nonneg (‖g t‖ - ‖f t‖)])
+    (Eventually.of_forall fun t =>
+      ((tendsto_const_nhds.sub (symTrunc_tendsto f t)).norm).pow 2)
+  exact tendsto_nhds_unique (hL.congr heq) hR
+
+/-- Scalar `L²` convergence to a possibly unbounded symbol gives strong
+convergence of the bounded spectral integrals on the symbol's domain. -/
+theorem offDiagOpB_tendsto_unbOpB_of_L2 (E : BorelPVM H)
+    {ι : Type*} {l : Filter ι} (g : ι → ℝ → ℂ) (C : ι → ℝ)
+    (hg : ∀ i, Measurable (g i)) (hgb : ∀ i t, ‖g i t‖ ≤ C i)
+    (f : ℝ → ℂ) (hf : Measurable f) {x : H} (hx : x ∈ unbDomainB E f)
+    (hL2 : Tendsto (fun i => ∫ t, ‖g i t - f t‖ ^ 2 ∂(scalarPVMMeasureB E x))
+      l (nhds 0)) :
+    Tendsto (fun i => offDiagOpB E (g i) (hg i) (hgb i) x) l
+      (nhds (unbOpB E f hf x)) := by
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  have h := (Real.continuous_sqrt.tendsto 0).comp hL2
+  simp only [Real.sqrt_zero] at h
+  convert h using 1
+  funext i
+  dsimp only [Function.comp_apply]
+  rw [← norm_offDiagOpB_sub_unbOpB_sq E (g i) f (hg i) (hgb i) hf hx,
+    Real.sqrt_sq (norm_nonneg _)]
+
+#check @norm_offDiagOpB_sub_unbOpB_sq
+#check @offDiagOpB_tendsto_unbOpB_of_L2
+assert_pure_kernel PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq
+assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2
+
 /-- **(6) Every Borel PVM is the spectral measure of its own `∫ λ dE`.** -/
 theorem representsBW_unbOperatorB (E : BorelPVM H) :
     BoundedTransformLift.RepresentsBW (unbOperatorB E idℂ idℂ_measurable)

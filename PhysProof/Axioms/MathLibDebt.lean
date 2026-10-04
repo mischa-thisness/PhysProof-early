@@ -263,20 +263,11 @@ def mathlibDebtItems : List String :=
       --     induction on k via eigenvectorBasis + orthogonal-complement
       --     restriction. Closes via continuity of finite-dim min-max
       --     of continuous family of bounded operators.
-    "stones_theorem_bijection_nontrivial_axiom",
-      -- Stone 1932 / Reed-Simon VIII.8. Forward direction of Stone bijection
-      -- via Borel functional calculus for unbounded self-adjoint operators.
-      -- Closes the ¬ Subsingleton H branch of stones_theorem_unconditional.
-      -- Charter (s397, in-house) retirement plan:
-      --   * PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
-      --     (EXTEND existing, +~250 LOC, charter Layer 1): the existing
-      --     file carries the unitary→generator direction; the missing
-      --     piece is generator→unitary at the bijection level (the
-      --     non-trivial direction is established via PVM functional
-      --     calculus E_T ↦ U(t) = exp(itT) = ∫ exp(itλ) dE_T(λ)).
-      --     Composes Spectral integral (PVMIntegration.lean) +
-      --     unitary group construction. The trivial branch
-      --     (Subsingleton H) is already in StonesTheorem.lean.
+    -- RETIRED s914: `stones_theorem_bijection_nontrivial_axiom` now names
+    -- a pure-kernel theorem with its original statement. Native BorelPVM
+    -- exponential calculus, the full generator/domain identification, and
+    -- independent generator uniqueness construct the Stone equivalence.
+    -- `stones_theorem_unconditional` is consequently pure kernel too.
     -- Session 345 (Stream D): jost_cpt_theorem decomposed into 4 named
     -- sub-axioms tracking the four ingredients of Jost's proof
     -- (forward-tube analyticity, Bargmann-Hall-Wightman, Jost-point
@@ -447,8 +438,9 @@ def mathlibDebtItems : List String :=
       --     the axiom asserts only operator EXISTENCE, not the
       --     spectral identification. The conjectural identification
       --     stays as a separate frontier-research item.
-      --   Depends on: stones_theorem_bijection_nontrivial_axiom (above)
-      --   for self-adjointness construction.
+      --   Stone's correspondence is available as a pure-kernel theorem
+      --   (`stones_theorem_unconditional`, s914); it is no longer an axiom
+      --   dependency of this proposed self-adjointness construction.
     -- stepFun_tendsto_ae_of_finite_borel_measure retired session 402:
     --   FALSE statement (s342 audit): for f = indicator of dyadic rationals,
     --   f(⌊t·2ⁿ⌋/2ⁿ) = 1 always but f(t) = 0 for Lebesgue-a.e. t. The averaged
@@ -665,9 +657,9 @@ def mathlibDebtItems : List String :=
       --     Schwarz on the autocorrelation derivative
       --     d/dt ⟨ψ(0)|ψ(t)⟩; (3) the trigonometric estimate
       --     |⟨ψ(0)|ψ(t)⟩| ≥ cos(πEt/(2ℏ)) for every t ≤ πℏ/(2E).
-      --   Depends on: stones_theorem_bijection_nontrivial_axiom (above)
-      --   for the spectral functional calculus on unbounded SA
-      --   Hamiltonians.
+      --   The needed Stone correspondence and unbounded spectral calculus
+      --   are available as pure-kernel theorems (s914); this part of the
+      --   proposed proof no longer waits on a Stone axiom retirement.
       --   Consumed by `Foundations.InformationThermodynamics.MargolusLevitin`
       --   to discharge the structural ML inequality powering the Lloyd
       --   ultimate-laptop ceiling.

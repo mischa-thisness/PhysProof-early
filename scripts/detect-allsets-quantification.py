@@ -160,8 +160,6 @@ KNOWN_LEGACY = {
         "program territory; kept by design)"),
     "integralBounded_indicatorBdd_tendsto_axiom": (
         "PVM-integration axiom over the all-sets structure (ditto)"),
-    "stones_theorem_bijection_nontrivial_axiom": (
-        "quantifies SpectralMeasure-family data (stretch target only)"),
     "nelson_analytic_vector_ess_self_adjoint_axiom": (
         "names the family via essential-self-adjointness plumbing; "
         "orthogonal to the set-quantification defect itself"),

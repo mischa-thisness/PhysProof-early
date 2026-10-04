@@ -284,7 +284,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-03T18:32:06-06:00 -->
+<!-- Last updated: 2026-10-04T12:46:08-06:00 -->
 
 ## Current Project State
 
@@ -317,17 +317,17 @@ Build completed successfully.
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       913 sessions
+       914 sessions
 
 ### Next Priority
-Build the spectral-exponential group at the existing Borel calculus grade,
-prove strong continuity and identify its generator. Only then use
-`eq_of_generator_eq` to supply the uniqueness part of the full correspondence.
-The exact domain equality is the important obligation; a formula on a smaller
-core is not automatically the required equality of unbounded operators.
+Inspect downstream axiom closures to distinguish assumptions removed
+by this retirement from unrelated outstanding analytic or physics premises.
+Any further proof target should be chosen from fresh source evidence.
 
 ### Previous predictions
 
-The earlier suggestion that group uniqueness required essentially the whole
-Stone theorem was too pessimistic. The audited statement separates it from
+- Session 913 proposed a general Borel spectral exponential and exact
+  generator equality as the next construction. That route now compiles in
+  the isolated target and reaches the same-signature bijection theorem.
+- The previous release's browser and backup defects were reproducible.
 - …(truncated — see latest journal)

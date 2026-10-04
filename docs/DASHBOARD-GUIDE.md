@@ -379,15 +379,44 @@ Run `node tests/dashboard-smoke.js` before and after every dashboard edit. The s
 2. Load `http://localhost:8787/`
 3. Wait 5 seconds for client-side JS rendering
 4. Screenshots to `tests/dashboard-screenshot.png` + narrative/D3/contradiction variants
-5. Run 10 assertions (mix of hard and soft):
+5. Run the main-page and `/atlas` assertions:
    - Page not blank (body text > 100 chars) — HARD
-   - `#app-shell`, `#header`, `#content` visible — SOFT (local wrangler may serve papers index)
-   - Reduced motion CSS — SOFT (not yet implemented)
-   - D3 CDN loaded, fallback content, no d3 errors — SOFT (CDN blocked in headless)
-   - Contradiction detector overlay — SOFT (D3-dependent)
+   - `#app-shell`, `#header`, `#content` visible — HARD by default
+   - No D3-related page errors — HARD
+   - Reduced-motion CSS, D3 script tag and fallback content, all-page-error reporting, contradiction overlay creation/closure — SOFT
+   - `/atlas` root and explanatory text — HARD when the route returns HTTP 200; SOFT when the route is unavailable
+   - No uncaught `/atlas` page errors — HARD; atlas fallback, script tag and WebGL tier — SOFT/report-only
 6. Tear down `wrangler dev`
 
-All soft assertions always pass but report status for monitoring. The test exits 0 if all hard assertions pass.
+Soft assertions report `WARN` when unmet and do not affect the exit code.
+Hard failures report `FAIL`; launch or execution errors report `FATAL`.
+The local-only `--soft` option downgrades the shell visibility and atlas
+root/text checks for wrangler routing quirks. Production verification never
+uses `--soft`. CDN resources and API responses are intercepted by this smoke
+test; the separate deployment API probes verify live data.
+
+**Completed-run gate:** deployment's Layer 3 requires exit 0, at least one
+passing assertion, exactly one successful result for each core shell check,
+and the runner's successful completion summary. Any hard failure, fatal error,
+missing core evidence, incomplete/zero-test run, or unavailable runner/Puppeteer
+dependency fails verification. Intentional soft warnings remain nonblocking.
+A failed browser check still allows later post-deploy probes to run and makes
+the deployment's final verification status fail.
+
+**Browser resolution:** the runner first respects Puppeteer's environment,
+configuration and cache. `PUPPETEER_EXECUTABLE_PATH` takes precedence over a
+configured executable; explicit paths (including invalid ones), browser
+choices such as Firefox, and Chrome version pins are preserved. Only when
+the unpinned default Chrome cache is absent does the runner try Puppeteer's
+installed stable Chrome lookup for the current platform. It does not install
+a browser or retry a launch crash with another executable. If no installed
+Chrome is found, Puppeteer reports its normal missing-browser error.
+
+Test production without starting wrangler:
+`node tests/dashboard-smoke.js --url https://physproof.thisness.us --skip-server`.
+The gate and browser-selection regressions run via
+`python3 tests/deploy-browser-gate.py` and
+`node tests/dashboard-browser-selection.js`, also included in `make test`.
 
 **Puppeteer launch args** (required for Chrome 131+):
 ```javascript

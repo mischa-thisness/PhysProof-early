@@ -8,9 +8,7 @@
 #        files (~/.claude/plans) had ZERO copies anywhere.
 #
 # Destination: the pre-existing, proven `gdrive:` rclone remote (private).
-# The zimaboard Forgejo (192.168.8.126) was unreachable on 2026-06-10;
-# if it comes back, add it as a second git remote too (see
-# docs/DISASTER-RECOVERY.md).
+# Source selection and recovery paths are documented in docs/DISASTER-RECOVERY.md.
 #
 # Usage:
 #   bash scripts/backup-offsite.sh --light   # memory + plans + project docs (~2 MB, seconds)
@@ -23,7 +21,7 @@
 # rotation; copying them to cloud storage widens the blast radius).
 #
 # 2026-09-18 (Cowork session, at Mischa's request): `docs_sync` added to the
-# light path. It mirrors the session-contract docs (CLAUDE.md, AUTONOMY.md,
+# light path. It copies the session-contract docs (CLAUDE.md, AUTONOMY.md,
 # DIRECTIVES.md, PROTOCOLS.md, OPERATIONS.md, ROADMAP.md, README.md,
 # CONTRIBUTING.md, docs/*.md) plus META/claude-project/ to
 # gdrive:PhysProof-Backup/project-docs. That Drive folder is the live source
@@ -32,43 +30,104 @@
 # repo carries. See META/claude-project/README.md for the sync contract.
 set -euo pipefail
 
-PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-REMOTE="gdrive:PhysProof-Backup"
-MEM_DIR="$HOME/.claude/projects/-home-mischa-projects-PhysProof/memory"
-PLANS_DIR="$HOME/.claude/plans"
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+# A managed worktree shares the main checkout's project memory. Git lists the
+# main checkout first; preserve spaces and resolve it before forming the key.
+MAIN_DIR=$(git -C "$PROJECT_DIR" worktree list --porcelain 2>/dev/null | sed -n '1s/^worktree //p') || MAIN_DIR=""
+if [ -n "$MAIN_DIR" ]; then PROJECT_DIR="$(cd "$MAIN_DIR" && pwd -P)"; fi
+PROJECT_KEY=$(printf '%s' "$PROJECT_DIR" | LC_ALL=C sed 's/[^a-zA-Z0-9]/-/g')
+CONFIG_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+PROJECT_CONFIG="$CONFIG_DIR/projects/$PROJECT_KEY"
+REMOTE="${PHYSPROOF_BACKUP_REMOTE:-gdrive:PhysProof-Backup}"
+MEM_DIR="${PHYSPROOF_BACKUP_MEMORY_DIR-$PROJECT_CONFIG/memory}"
+PLANS_FILES="${PHYSPROOF_BACKUP_PLANS_FILES:-}"
+if [ "${PHYSPROOF_BACKUP_PLANS_DIR+x}" = x ]; then
+  PLANS_DIR="$PHYSPROOF_BACKUP_PLANS_DIR"
+elif [ -d "$PROJECT_DIR/.claude/plans" ]; then
+  PLANS_DIR="$PROJECT_DIR/.claude/plans"
+else
+  PLANS_DIR="$CONFIG_DIR/plans"
+  # Global plans can belong to unrelated projects. Require an explicit list;
+  # do not infer ownership from names, keywords, or the current agent's home.
+  PLANS_FILES="${PHYSPROOF_BACKUP_PLANS_FILES:-$PROJECT_CONFIG/backup-plans.list}"
+fi
+MEM_REMOTE="$REMOTE/memory/$PROJECT_KEY"
+PLANS_REMOTE="$REMOTE/plans/$PROJECT_KEY"
 STAMP="$HOME/.cache/physproof-backup-full.stamp"
 KEEP_BUNDLES=4
 MODE="${1:---auto}"
+RCLONE_ARGS=(--contimeout 10s --timeout 30s --retries 2 --low-level-retries 2)
 
 # Top-level files mirrored by docs_sync (docs/*.md and META/claude-project/*.md
 # are added by glob). Keep this list in step with CLAUDE.md § Reference Documents.
 DOCS_TOPLEVEL=(CLAUDE.md AUTONOMY.md DIRECTIVES.md PROTOCOLS.md OPERATIONS.md ROADMAP.md README.md CONTRIBUTING.md)
 
 command -v rclone >/dev/null || { echo "backup-offsite: rclone not installed" >&2; exit 1; }
-rclone listremotes 2>/dev/null | grep -q '^gdrive:$' || { echo "backup-offsite: gdrive remote not configured" >&2; exit 1; }
 
-light_backup() {
-  # Commit any drift in the memory/plans repos so the backup is a clean snapshot.
+preflight_light() {
+  local d plan parent count=0
   for d in "$MEM_DIR" "$PLANS_DIR"; do
-    [ -d "$d/.git" ] || { echo "backup-offsite: $d is not a git repo (run git init per DISASTER-RECOVERY.md)" >&2; continue; }
-    if [ -n "$(git -C "$d" status --porcelain)" ]; then
-      git -C "$d" add -A
-      git -C "$d" -c user.name=mischa -c user.email=mischa@thisness.us \
-        commit -qm "auto-snapshot $(date -Iseconds)" || true
+    if [ -z "$d" ] || [ ! -d "$d" ] || [ ! -r "$d" ]; then
+      echo "backup-offsite: source directory missing or unreadable: $d" >&2
+      return 1
     fi
   done
-  # Sync the directories (including .git history) to the private remote.
-  rclone sync "$MEM_DIR"   "$REMOTE/memory" --exclude '.git/objects/tmp_*' -q
-  rclone sync "$PLANS_DIR" "$REMOTE/plans"  --exclude '.git/objects/tmp_*' -q
-  echo "backup-offsite: light backup done (memory + plans → $REMOTE)"
+  if [ -n "$PLANS_FILES" ]; then
+    if [ ! -f "$PLANS_FILES" ] || [ ! -r "$PLANS_FILES" ]; then
+      echo "backup-offsite: project plans manifest missing or unreadable: $PLANS_FILES" >&2
+      echo "List only this project's relative plan filenames, or set PHYSPROOF_BACKUP_PLANS_DIR to a dedicated directory." >&2
+      return 1
+    fi
+    while IFS= read -r plan || [ -n "$plan" ]; do
+      [ -n "$plan" ] || continue
+      case "$plan" in
+        /*|..|../*|*/../*|*/..) echo "backup-offsite: invalid relative plan path: $plan" >&2; return 1 ;;
+        .env*|*/.env*|.git/*|*/.git/*) echo "backup-offsite: excluded plan path: $plan" >&2; return 1 ;;
+      esac
+      if [ ! -f "$PLANS_DIR/$plan" ] || [ ! -r "$PLANS_DIR/$plan" ]; then
+        echo "backup-offsite: selected plan missing or unreadable: $PLANS_DIR/$plan" >&2
+        return 1
+      fi
+      # Rclone skips symlinked directories too, even with --files-from-raw.
+      # A selected leaf behind one must fail rather than report a partial backup.
+      parent="$plan"
+      while [ "$parent" != . ]; do
+        if [ -L "$PLANS_DIR/$parent" ]; then
+          echo "backup-offsite: selected plan traverses a symlink: $PLANS_DIR/$plan" >&2
+          return 1
+        fi
+        parent=$(dirname "$parent")
+      done
+      count=$((count + 1))
+    done < "$PLANS_FILES"
+    if [ "$count" -eq 0 ]; then
+      echo "backup-offsite: project plans manifest is empty: $PLANS_FILES" >&2
+      return 1
+    fi
+  fi
+}
+
+light_backup() {
+  local plan_args=(--exclude '.git/objects/tmp_*' --exclude '.env*')
+  # Validate every source before copying anything. Backup reads source files;
+  # it never initializes, stages, or commits the user's memory/plans repos.
+  preflight_light
+  if [ -n "$PLANS_FILES" ]; then plan_args=(--files-from-raw "$PLANS_FILES"); fi
+  echo "backup-offsite: memory $MEM_DIR → $MEM_REMOTE"
+  echo "backup-offsite: plans $PLANS_DIR → $PLANS_REMOTE${PLANS_FILES:+ (manifest: $PLANS_FILES)}"
+  # Copy preserves remote-only files; the project key keeps this Mac's MEMORY.md
+  # and any existing .git history separate from the legacy Linux corpus.
+  rclone copy "$MEM_DIR" "$MEM_REMOTE" "${RCLONE_ARGS[@]}" --exclude '.git/objects/tmp_*' --exclude '.env*' -q
+  rclone copy "$PLANS_DIR" "$PLANS_REMOTE" "${RCLONE_ARGS[@]}" "${plan_args[@]}" -q
   docs_sync
+  echo "backup-offsite: light backup done (memory + plans + project docs → $REMOTE)"
 }
 
 docs_sync() {
-  # Mirror the always-load docs to a flat, small Drive folder that the claude.ai
+  # Copy the always-load docs to a flat, small Drive folder that the claude.ai
   # Project syncs from. Staged through a temp dir so rclone never has to walk
-  # the working tree (.lake alone is hundreds of thousands of files). `sync`
-  # (not `copy`) so renamed/deleted docs disappear from the mirror too.
+  # the working tree (.lake alone is hundreds of thousands of files). Remote-only
+  # documents are retained; deleting obsolete copies is a separate operation.
   local stage n
   stage=$(mktemp -d)
   mkdir -p "$stage/docs" "$stage/META/claude-project"
@@ -78,9 +137,11 @@ docs_sync() {
   cp "$PROJECT_DIR"/docs/*.md "$stage/docs/" 2>/dev/null || true
   cp "$PROJECT_DIR"/META/claude-project/*.md "$stage/META/claude-project/" 2>/dev/null || true
   n=$(find "$stage" -type f | wc -l)
-  rclone sync "$stage" "$REMOTE/project-docs" -q
+  local rc=0
+  rclone copy "$stage" "$REMOTE/project-docs" "${RCLONE_ARGS[@]}" -q || rc=$?
   rm -rf "$stage"
-  echo "backup-offsite: docs sync done ($n files → $REMOTE/project-docs)"
+  [ "$rc" -eq 0 ] || return "$rc"
+  echo "backup-offsite: docs copy done ($n files → $REMOTE/project-docs)"
 }
 
 full_backup() {

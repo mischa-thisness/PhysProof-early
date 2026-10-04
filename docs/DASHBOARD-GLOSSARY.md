@@ -553,6 +553,6 @@ The self-referential capstone: the proof that physics is computation is itself a
 
 *Last updated:
 <!-- AUTO-STATE:session -->
-913
+914
 <!-- /AUTO-STATE:session -->
 (refilled by `scripts/update-doc-state.py` on every `make end`).*

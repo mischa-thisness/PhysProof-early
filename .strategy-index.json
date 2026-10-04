@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-03T18:28:09.333924",
+  "generated": "2026-10-04T12:42:21.141370",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -39988,6 +39988,36 @@
       "session": 913,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "Exact distance before convergence: turn a spectral integral's isometry",
+      "session": 914,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Maximal self-adjointness: after constructing one full graph inclusion,",
+      "session": 914,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Invert the generator map: prove injectivity independently, construct every",
+      "session": 914,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Gate positive evidence: a successful release requires completed named",
+      "session": 914,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Verify the stored copy: upload metadata establishes placement and size,",
+      "session": 914,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -44229,6 +44259,51 @@
       "type": "discovery",
       "context": "retro:stones_thm",
       "description": "[auto] Key lemma -- referenced by 18 other sorrys in strategies or blockers"
+    },
+    {
+      "type": "discovery",
+      "context": "stone-uniqueness-published",
+      "description": "The 8760-job build is committed on SourceHut as 68b72f3cb. All six uniqueness and control declarations pass pure-kernel guards. Now checking deployed source, journal, heartbeat, and Atlas against local evidence; the full Stone bijection axiom is unchanged. || The proof has passed inspection and reac"
+    },
+    {
+      "type": "strategy",
+      "context": "stone-uniqueness-publication-check",
+      "description": "Source and Atlas uploads completed; the Atlas hash is 0fc5cc52fd94. Public session 913 matches both local SVGs and the journal exactly, and heartbeat 675 is live. Production browser and API checks are the remaining release checks. || The exhibit is installed, including the proof map; the last pass c"
+    },
+    {
+      "type": "discovery",
+      "context": "stone-publication-browser-gate",
+      "description": "The release wrapper reported zero browser tests as a pass. Raw execution revealed missing cached Chrome before any assertions ran. Installed Chrome is available; rerunning the unchanged smoke suite with its explicit path. Source, journal, heartbeat, and Atlas content checks already passed. || An emp"
+    },
+    {
+      "type": "discovery",
+      "context": "stone-uniqueness-release-verified",
+      "description": "Session 913 is published. Full build: 8760 jobs, six pure-kernel guards. Public source and journal match local bytes; heartbeats 674 and 675 are live. Atlas 0fc5cc52fd94 passed all six API probes. Direct Chrome smoke: 16 passed, 0 failed, 1 soft warning. Stone bijection remains open. || The new uniq"
+    },
+    {
+      "type": "strategy",
+      "context": "stone-borel-correspondence",
+      "description": "Session 914 targets native Borel spectral evolution, exact generator equality, and the Stone bijection axiom. Reuse the existing exponential proof at the correct BorelPVM interface, then apply proved generator injectivity. Browser gate and project-scoped backup fixes proceed independently. || The sp"
+    },
+    {
+      "type": "discovery",
+      "context": "browser-deploy-gate",
+      "description": "The deploy gate accepted a missing Chrome launch as 0 passes and 0 failures. Regression coverage now rejects incomplete, zero-test, and failed runs, while real production smoke auto-discovers installed Chrome: 16 passes, 0 failures, 1 intentional soft warning. || An inspection cannot pass merely bec"
+    },
+    {
+      "type": "strategy",
+      "context": "session_914",
+      "description": "session 914: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "release-checks",
+      "description": "The full regression umbrella passes with installed Chrome. The deployment gate now rejects missing browsers, zero assertions, incomplete runs, and hard failures; 15 gate cases and 9 selection controls pass. Backup source handling passes 14 local transfer tests, while the real rclone client remains q"
+    },
+    {
+      "type": "discovery",
+      "context": "stone-domain-audit",
+      "description": "Independent review confirms the complete original bijection type is preserved and both graph inclusions are proved. The source audit covers all 449 reachable modules with zero severity findings; 36 axiom-trace records are informational. The main-checkout full build is still running. || The review ch"
     }
   ],
   "effectiveness": [
@@ -49761,10 +49836,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5487,
+    "journal_insights": 5492,
     "successful_attempts": 331,
     "failed_attempts": 254,
-    "activity_events": 28,
+    "activity_events": 37,
     "effectiveness_scored": 360
   },
   "by_module": {

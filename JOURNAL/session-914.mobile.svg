@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-labelledby="borel-mobile-title borel-mobile-desc">
+<!-- LAYOUT viewport=mobile canvas=460x820
+Mobile body 15 units at 360/460 renders 11.7px; fine print 11 renders 8.6px.
+(28,42,300,23,"From spectrum")
+(28,72,350,23,"to reversible motion")
+(28,102,330,14,"Stone correspondence · session 914")
+(28,149,250,14,"A STATE HAS SPECTRAL COMPONENTS")
+(52,197,57,16,"λ = −1")
+(52,241,57,16,"λ = ½")
+(52,285,57,16,"λ = 2")
+(213,207,175,15,"Each spectral value")
+(213,231,160,15,"sets a rotation speed.")
+(213,267,160,12,"Illustrative components;")
+(213,288,178,12,"the spectrum can be continuous.")
+(28,346,292,14,"ROTATE WITHOUT CHANGING LENGTH")
+(43,458,66,15,"e^(−it)")
+(190,458,75,15,"e^(it/2)")
+(337,458,66,15,"e^(2it)")
+(28,510,350,16,"U(t) = ∫ e^(itλ) dE(λ)")
+(28,553,275,14,"IDENTIFY THE COMPLETE GENERATOR")
+(54,598,330,22,"A ⊆ gen(U) ⊆ A* = A")
+(28,644,374,15,"The derivative exists exactly when")
+(28,670,363,15,"the spectral second moment is finite.")
+(28,710,360,16,"D(gen U) = {x : ∫ λ² dμₓ &lt; ∞}")
+(45,756,220,14,"KERNEL PROVED")
+(28,792,390,11,"StonesTheorem.lean:3161 · exact generator ↗")
+-->
+<title id="borel-mobile-title">From spectrum to reversible motion</title>
+<desc id="borel-mobile-desc">A native Borel spectral measure constructs unitary motion by rotating spectral components. The full generator has exactly the finite second-moment domain. Symmetry and self-adjointness close both graph inclusions. The correspondence is proved with only standard kernel axioms.</desc>
+<defs><linearGradient id="borel-mobile-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16293e"/><stop offset="1" stop-color="#0c1728"/></linearGradient></defs>
+<rect width="460" height="820" rx="18" fill="url(#borel-mobile-bg)"/>
+<rect x="1" y="1" width="458" height="818" rx="17" fill="none" stroke="#37516a"/>
+<g font-family="system-ui,-apple-system,sans-serif" fill="#f0f4f5">
+<text x="28" y="42" font-size="23" font-style="italic">From spectrum</text><text x="28" y="72" font-size="23" font-style="italic">to reversible motion</text>
+<text x="28" y="102" font-size="14" fill="#b8cbdc">Stone correspondence · session 914</text>
+<path d="M28 122H432" stroke="#476077"/>
+<text x="28" y="149" font-size="14" fill="#b6cddd">A STATE HAS SPECTRAL COMPONENTS</text>
+<path d="M151 175V301" stroke="#8aa2b8"/>
+<g font-size="16"><text x="52" y="197" fill="#78dfce">λ = −1</text><text x="52" y="241" fill="#f6c481">λ = ½</text><text x="52" y="285" fill="#b4b7ff">λ = 2</text></g>
+<circle cx="151" cy="192" r="8" fill="#78dfce"/><circle cx="151" cy="236" r="8" fill="#f6c481"/><circle cx="151" cy="280" r="8" fill="#a5a8ff"/>
+<g font-size="15"><text x="213" y="207">Each spectral value</text><text x="213" y="231">sets a rotation speed.</text></g>
+<g font-size="12" fill="#aec4d7"><text x="213" y="267">Illustrative components;</text><text x="213" y="288">the spectrum can be continuous.</text></g>
+<path d="M28 319H432" stroke="#476077"/>
+<text x="28" y="346" font-size="14" fill="#b6cddd">ROTATE WITHOUT CHANGING LENGTH</text>
+<g stroke="#54708a" fill="#162a3e"><circle cx="80" cy="402" r="36"/><circle cx="230" cy="402" r="36"/><circle cx="380" cy="402" r="36"/></g>
+<g stroke="#48637b" stroke-dasharray="2 4"><path d="M43 402H117M80 365V439"/><path d="M193 402H267M230 365V439"/><path d="M343 402H417M380 365V439"/></g>
+<g stroke-width="3" fill="none"><path d="M116 402A36 36 0 0 1 99.45 432.29L80 402" stroke="#78dfce"/><path d="M266 402A36 36 0 0 0 261.59 384.74L230 402" stroke="#f6c481"/><path d="M416 402A36 36 0 0 0 365.02 369.27L380 402" stroke="#a5a8ff"/></g>
+<g fill="#f0f4f5"><circle cx="80" cy="402" r="3"/><circle cx="230" cy="402" r="3"/><circle cx="380" cy="402" r="3"/></g>
+<g font-size="15"><text x="43" y="458" fill="#78dfce">e^(−it)</text><text x="190" y="458" fill="#f6c481">e^(it/2)</text><text x="337" y="458" fill="#b4b7ff">e^(2it)</text></g>
+<rect x="22" y="482" width="416" height="42" rx="8" fill="#233e4b"/>
+<text x="28" y="510" font-size="16">U(t) = ∫ e^(itλ) dE(λ)</text>
+<text x="28" y="553" font-size="14" fill="#b6cddd">IDENTIFY THE COMPLETE GENERATOR</text>
+<rect x="28" y="573" width="404" height="44" rx="10" fill="#1c3743" stroke="#5eaaa6"/>
+<text x="54" y="598" font-size="22" fill="#9de9d9">A ⊆ gen(U) ⊆ A* = A</text>
+<g font-size="15"><text x="28" y="644">The derivative exists exactly when</text><text x="28" y="670">the spectral second moment is finite.</text></g>
+<text x="28" y="710" font-size="16">D(gen U) = {x : ∫ λ² dμₓ &lt; ∞}</text>
+<rect x="28" y="733" width="181" height="34" rx="17" fill="#194c43" stroke="#73dac3"/>
+<text x="45" y="756" font-size="14" fill="#cdfff0" letter-spacing=".7">KERNEL PROVED</text>
+<text x="28" y="792" font-size="11" font-style="italic" fill="#9cbcff" data-lean-file="PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean" data-lean-line="3161" style="cursor:pointer" text-decoration="underline">StonesTheorem.lean:3161 · exact generator ↗</text>
+</g></svg>

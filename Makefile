@@ -523,6 +523,9 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/test-atlas-freshness.py
 	@python3 tests/test-atlas-bundle-identity.py
 	@bash tests/deploy-atlas-freshness.sh
+	@python3 tests/deploy-browser-gate.py
+	@node tests/dashboard-browser-selection.js
+	@python3 tests/test-backup-offsite.py
 	@python3 tests/header-producers-regression.py
 	@python3 tests/session-vitals-regression.py
 	@bash tests/envcheck-wrapper-regression.sh

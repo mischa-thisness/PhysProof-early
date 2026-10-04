@@ -1,10 +1,10 @@
 {
-  "generated": "2026-10-04T00:28:41.893858+00:00",
+  "generated": "2026-10-04T18:42:54.812017+00:00",
   "axioms": [
     {
       "name": "ArisesFromOrthogonalizingEvolution",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1725,
+      "line": 1717,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Axiom in MathLibDebt infrastructure"
@@ -324,7 +324,7 @@
     {
       "name": "margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1818,
+      "line": 1810,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -373,14 +373,6 @@
       "name": "spectralPVM_exists_axiom",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
       "line": 565,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
-    },
-    {
-      "name": "stones_theorem_bijection_nontrivial_axiom",
-      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3079,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -1247,7 +1239,6 @@
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "transferMatrix_spectral_square_root_exists",
         "OSHamiltonian_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
         "cameron_martin_withDensity_axiom"
       ]
     },
@@ -1271,8 +1262,7 @@
         "[open sorry in os_recon]",
         "transferMatrix_spectral_square_root_exists",
         "OSHamiltonian_axiom",
-        "cameron_martin_withDensity_axiom",
-        "stones_theorem_bijection_nontrivial_axiom"
+        "cameron_martin_withDensity_axiom"
       ]
     },
     {
@@ -1346,7 +1336,6 @@
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
         "constructive_yang_mills_existence_axiom"
       ]
@@ -1396,7 +1385,6 @@
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
         "constructive_yang_mills_existence_axiom"
       ]
@@ -1480,7 +1468,6 @@
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "mathlib_debt_limit_cluster_decomposition",
         "mathlib_debt_limit_temperedness",
-        "stones_theorem_bijection_nontrivial_axiom",
         "LieAlgValued2FormIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
         "LieAlgValued1FormIsSmooth.placeholder",
@@ -1551,8 +1538,7 @@
         "PreservesOrientationM.placeholder",
         "[open sorry in lcqft]",
         "borchers_wightman_hk_net",
-        "borchers_wightman_hk_gap_transfer",
-        "stones_theorem_bijection_nontrivial_axiom"
+        "borchers_wightman_hk_gap_transfer"
       ]
     },
     {
@@ -1579,8 +1565,7 @@
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "transferMatrix_spectral_square_root_exists",
         "OSHamiltonian_axiom",
-        "cameron_martin_withDensity_axiom",
-        "stones_theorem_bijection_nontrivial_axiom"
+        "cameron_martin_withDensity_axiom"
       ]
     },
     {
@@ -1594,8 +1579,7 @@
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "transferMatrix_spectral_square_root_exists",
         "OSHamiltonian_axiom",
-        "cameron_martin_withDensity_axiom",
-        "stones_theorem_bijection_nontrivial_axiom"
+        "cameron_martin_withDensity_axiom"
       ]
     },
     {
@@ -1609,8 +1593,7 @@
         "PreservesOrientationM.placeholder",
         "[open sorry in lcqft]",
         "borchers_wightman_hk_net",
-        "borchers_wightman_hk_gap_transfer",
-        "stones_theorem_bijection_nontrivial_axiom"
+        "borchers_wightman_hk_gap_transfer"
       ]
     },
     {
@@ -1698,7 +1681,6 @@
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
         "constructive_yang_mills_existence_axiom"
       ]
@@ -1750,7 +1732,6 @@
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
         "constructive_yang_mills_existence_axiom"
       ]
@@ -1802,7 +1783,6 @@
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
         "constructive_yang_mills_existence_axiom"
       ]
@@ -1852,7 +1832,6 @@
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
         "constructive_yang_mills_existence_axiom"
       ]
@@ -1865,8 +1844,7 @@
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "[open sorry in os_recon]",
         "OSHamiltonian_axiom",
-        "cameron_martin_withDensity_axiom",
-        "stones_theorem_bijection_nontrivial_axiom"
+        "cameron_martin_withDensity_axiom"
       ]
     },
     {
@@ -1939,7 +1917,6 @@
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
         "constructive_yang_mills_existence_axiom"
       ]
@@ -2038,7 +2015,6 @@
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
         "constructive_yang_mills_existence_axiom",
         "clebschGordan_equivariant_iso_inhabited_axiom"
@@ -2057,8 +2033,7 @@
         "[open sorry in lcqft]",
         "strongSubadditivity_axiom",
         "borchers_wightman_hk_net",
-        "borchers_wightman_hk_gap_transfer",
-        "stones_theorem_bijection_nontrivial_axiom"
+        "borchers_wightman_hk_gap_transfer"
       ]
     },
     {
@@ -2140,7 +2115,6 @@
         "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
         "transferMatrix_spectral_square_root_exists",
         "constructive_yang_mills_existence_axiom"
       ]
@@ -2194,7 +2168,6 @@
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "[open sorry in os_recon]",
-        "stones_theorem_bijection_nontrivial_axiom",
         "LieAlgValued2FormIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
         "LieAlgValued1FormIsSmooth.placeholder",
@@ -2407,8 +2380,7 @@
       "trust_level": 4,
       "trust_name": "Physics Extended",
       "axioms_in_closure": [
-        "ConstructorRetainsAbility.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom"
+        "ConstructorRetainsAbility.placeholder"
       ]
     },
     {
@@ -2495,8 +2467,7 @@
         "fermionDualMapExt",
         "fermionDualMapExt_ιMulti",
         "fermionDualMapExt_add",
-        "fermionDualMapExt_smul",
-        "stones_theorem_bijection_nontrivial_axiom"
+        "fermionDualMapExt_smul"
       ]
     },
     {
@@ -2543,8 +2514,7 @@
       "trust_level": 4,
       "trust_name": "Physics Extended",
       "axioms_in_closure": [
-        "ConstructorRetainsAbility.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom"
+        "ConstructorRetainsAbility.placeholder"
       ]
     },
     {
@@ -2626,8 +2596,7 @@
       "axioms_in_closure": [
         "berry_keating_operator_existence_axiom",
         "MontgomeryPairCorrelationHolds.placeholder",
-        "ConnesTraceFormulaHolds.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom"
+        "ConnesTraceFormulaHolds.placeholder"
       ]
     },
     {
@@ -2755,7 +2724,6 @@
         "bekenstein_constrains_causet_size",
         "clebschGordan_equivariant_iso_inhabited_axiom",
         "LieGroupRepIsSmooth.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom",
         "su_n_simply_connected_axiom"
       ]
     },
@@ -2766,8 +2734,7 @@
       "axioms_in_closure": [
         "WdwVsStoneHolds.placeholder",
         "PageWoottersMechanismHolds.placeholder",
-        "HartleHawkingNoBoundaryHolds.placeholder",
-        "stones_theorem_bijection_nontrivial_axiom"
+        "HartleHawkingNoBoundaryHolds.placeholder"
       ]
     },
     {
@@ -2777,7 +2744,6 @@
       "axioms_in_closure": [
         "WickTwoPointCompatible.placeholder",
         "OSHamiltonian_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
         "cameron_martin_withDensity_axiom"
       ]
     },
@@ -2954,80 +2920,7 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "wightman_forward_tube_analyticity_axiom",
-        "wightman_reconstruction_antiunitary_axiom",
-        "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_bb_bound",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_commensurability_origin",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_desitter_constraints",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_entropy",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_fine_tuning",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_periodicity",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_spectrum",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_test",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
-      "node_id": "cyclic_universe_time_symmetry",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
+        "wightman_reconstruction_antiunitary_axiom"
       ]
     },
     {
@@ -3052,14 +2945,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "nelson_analytic_vector_ess_self_adjoint_axiom"
-      ]
-    },
-    {
-      "node_id": "epstein_glaser",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3106,8 +2991,7 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "borchers_wightman_hk_net",
-        "borchers_wightman_hk_gap_transfer",
-        "stones_theorem_bijection_nontrivial_axiom"
+        "borchers_wightman_hk_gap_transfer"
       ]
     },
     {
@@ -3128,14 +3012,6 @@
       ]
     },
     {
-      "node_id": "mass_gap_def",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
       "node_id": "mass_gap_lattice",
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
@@ -3150,14 +3026,6 @@
       "axioms_in_closure": [
         "ArisesFromOrthogonalizingEvolution",
         "margolus_levitin_action_lower_bound_axiom"
-      ]
-    },
-    {
-      "node_id": "ovd",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3189,14 +3057,6 @@
       ]
     },
     {
-      "node_id": "schrodinger",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
-      ]
-    },
-    {
       "node_id": "spectral_hierarchy",
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
@@ -3205,14 +3065,6 @@
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
         "finite_lattice_gap_decidable_axiom"
-      ]
-    },
-    {
-      "node_id": "stones_thm",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3269,14 +3121,6 @@
       "axioms_in_closure": [
         "ArisesFromOrthogonalizingEvolution",
         "margolus_levitin_action_lower_bound_axiom"
-      ]
-    },
-    {
-      "node_id": "wightman",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "stones_theorem_bijection_nontrivial_axiom"
       ]
     },
     {
@@ -3880,6 +3724,60 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "cyclic_universe_bb_bound",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cyclic_universe_commensurability_origin",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cyclic_universe_desitter_constraints",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cyclic_universe_entropy",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cyclic_universe_fine_tuning",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cyclic_universe_periodicity",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cyclic_universe_spectrum",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cyclic_universe_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cyclic_universe_time_symmetry",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "derivative_extraction",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3983,6 +3881,12 @@
     },
     {
       "node_id": "empirical_discharge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "epstein_glaser",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4414,6 +4318,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "mass_gap_def",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "mass_gap_os",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4541,6 +4451,12 @@
     },
     {
       "node_id": "operator_closure",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "ovd",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4774,6 +4690,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "schrodinger",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "schur_hadamard",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4895,6 +4817,12 @@
     },
     {
       "node_id": "starvation_bound",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "stones_thm",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -5092,6 +5020,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "wightman",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "wilson",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -5117,18 +5051,18 @@
     }
   ],
   "stats": {
-    "total_axioms": 148,
+    "total_axioms": 147,
     "by_level": {
-      "2": 53,
+      "2": 52,
       "3": 22,
       "4": 72,
       "5": 1
     },
-    "avg_trust_level": 2.01,
-    "avg_node_trust_level": 2.01,
-    "avg_axiom_level": 3.14,
+    "avg_trust_level": 1.98,
+    "avg_node_trust_level": 1.98,
+    "avg_axiom_level": 3.15,
     "nodes_total": 459,
-    "nodes_at_level_0_1": 306,
+    "nodes_at_level_0_1": 321,
     "nodes_at_level_3_plus": 113
   }
 }

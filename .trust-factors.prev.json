@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-03T23:21:21.418915+00:00",
+  "generated": "2026-10-04T18:09:25.820625+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -15666,44 +15666,13 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-09-27T19:13:52.424816+00:00",
-    "prev_mean": 54.2,
-    "mean_delta": 0.26,
-    "changed": 15,
+    "prev_generated": "2026-10-04T00:31:54.816746+00:00",
+    "prev_mean": 54.46,
+    "mean_delta": 0.0,
+    "changed": 0,
     "new_declarations": [],
     "removed_declarations": [],
-    "top_movers": [
-      {
-        "name": "RatHermitian.computableEigenvalues|PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-        "prev": 85.0,
-        "now": 100.0,
-        "delta": 15.0
-      },
-      {
-        "name": "bisectLimit_is_eigenvalue|PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-        "prev": 85.0,
-        "now": 100.0,
-        "delta": 15.0
-      },
-      {
-        "name": "bisectNth_converges_to_ith|PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-        "prev": 85.0,
-        "now": 100.0,
-        "delta": 15.0
-      },
-      {
-        "name": "eigenspaceProjection|PhysProof/Physics/CondensedMatter/BandGap.lean",
-        "prev": 85.0,
-        "now": 100.0,
-        "delta": 15.0
-      },
-      {
-        "name": "finiteDimPVM|PhysProof/Physics/CondensedMatter/BandGap.lean",
-        "prev": 85.0,
-        "now": 100.0,
-        "delta": 15.0
-      }
-    ]
+    "top_movers": []
   },
   "methodology": "Per-declaration composite trust: score = min(100, base \u00d7 \u03a0(penalty factors) + bonus). Multiplicative so a single fraud signal cannot be averaged away. Base from proof_kind (axiom_discharged scaled by the discharged axiom's stratification-level weight); penalties from the honesty detector reports; closure factor REUSES .axiom-stratification.json per-node closures (node-granular \u2014 over-penalizes, never under-penalizes; closure_source records exact/approx/none). Bonuses are additive, bounded, and capped at 100. Stale-provenance entries are excluded. Every score decomposes into the recorded {base, factors, bonus}. See the module docstring's false-positive profile before trusting any single low score."
 }
