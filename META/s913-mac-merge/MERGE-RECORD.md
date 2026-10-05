@@ -318,3 +318,27 @@ the browser smoke tests that need the live site (`tests/dashboard-smoke.js`,
    decision), and the three proposal expirations.
 10. **The next heartbeat is 686.** The first commit that touches
     `heartbeats.md` in the main checkout publishes the whole merged list.
+
+## After the merge commit (follow-up commit on the same branch, 2026-10-05)
+
+- `.session-continuity.json` and `.progress-observatory.json` rebuilt at the
+  merge commit (`scripts/build-session-continuity.py`,
+  `scripts/build-progress-observatory.py`; both bind `source_revision` to it).
+  The continuity report now carries this seat's eleven records: 4 session
+  capsules, 3 investigations, 13 follow-ups, 3 decisions, 12 archived events,
+  0 warnings. The six test-event corrections are `unresolved` in it by design:
+  the events they name are in the public feed, not in `JOURNAL/events/`.
+- **A layout defect in the Mac line's `/live` reader, exposed by those records.**
+  With the rebuilt report, `tests/session-continuity-browser.js` failed
+  deterministically (two runs) and passed with the Mac line's report. Measured
+  in the browser: the continuity panel `#sc-current` grew to 718 px with no
+  height bound, the controls section does not shrink (`flex: none`), so the
+  live event feed below it was squeezed to 0 px inside a container with
+  `overflow: hidden`; the "Earlier linked steps" control sat under the footer
+  and could not be clicked. One more dated follow-up on an investigation was
+  enough. Fix in `dashboard/src/html/session-continuity.js`: the panel is
+  bounded (`max-height: 38vh; overflow-y: auto; overscroll-behavior: contain`).
+  The test is unchanged; it passes twice with the rebuilt report and once with
+  the Mac line's, `tests/session-continuity-rendering.js` passes, `make test`
+  is green, the bundle builds and validates. Evidence:
+  `resolve/orchestrator-checks/browser-diag*.out`, `browser-run-*.out`.

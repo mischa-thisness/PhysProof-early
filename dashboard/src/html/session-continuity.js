@@ -16,7 +16,7 @@ export const SESSION_CONTINUITY_CSS = String.raw`
 .sc-live :is(a,button,select,summary):focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
 .sc-live .sc-notice { font-family:var(--sc-prose); font-size:13px; line-height:1.5; margin:8px 0 0; color:var(--text2); }
 .sc-live .sc-warning { border-left:3px solid var(--amber); padding:8px 12px; color:var(--text); background:var(--bg2); }
-.sc-live .sc-current { display:grid; grid-template-columns:1.4fr 1fr; gap:12px 22px; padding:12px 0 0; margin-top:10px; border-top:1px solid var(--border); font-family:var(--sc-prose); font-size:14px; line-height:1.55; }
+.sc-live .sc-current { display:grid; grid-template-columns:1.4fr 1fr; gap:12px 22px; padding:12px 0 0; margin-top:10px; border-top:1px solid var(--border); font-family:var(--sc-prose); font-size:14px; line-height:1.55; max-height:38vh; overflow-y:auto; overscroll-behavior:contain; }
 .sc-live .sc-current h3 { margin:0 0 4px; color:var(--text2); font-size:12px; font-weight:500; text-transform:uppercase; letter-spacing:.06em; }
 .sc-live .sc-current p { margin:0; overflow-wrap:anywhere; }
 .sc-live .sc-update { grid-column:1/-1; font-size:12px; color:var(--text2); }

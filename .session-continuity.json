@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-04T23:29:56.871321Z",
-  "source_revision": "89dc79c94a27d80edaf2bf729399596d19abba31",
+  "generated_at": "2026-10-05T16:05:11.607144Z",
+  "source_revision": "998a1ea5ba778a3a10c9bedeec6133ea7cba5347",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -336,7 +336,9 @@
       "record_path": "JOURNAL/continuity/stone-correspondence-retrospective-s916.json",
       "effective_status": "answered",
       "conflict": false,
-      "followup_ids": []
+      "followup_ids": [
+        "stone-correspondence-two-proofs-followup-s917"
+      ]
     },
     {
       "id": "session-continuity-investigation-s916",
@@ -371,6 +373,44 @@
       "conflict": false,
       "followup_ids": [
         "session-continuity-publication-followup-s916"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "investigation",
+      "id": "two-seat-merge-2026-10-05-s917",
+      "author": "Claude Fable · merge of 2026-10-05",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "title": "Two seats, one history: which number names which work",
+      "question": "The Linux seat and the Mac seat diverged after session 912 (commit 93871365e, 2026-09-25) and numbered sessions and heartbeats independently. Both used the session label 913 and the heartbeat numbers 672 and 673, and a Mac branch used heartbeat numbers 674 to 677 that the Mac main line later reused. The two lines and that branch were merged in one commit on 2026-10-05 (the merge work began on 2026-10-04). After the merge, which session and heartbeat numbers denote which seat's work? Short answer: the Mac seat's numbers stand; the Linux seat's work labelled s913 is session 917. The full dated map is the follow-up attached to this investigation.",
+      "session_ids": [
+        "912",
+        "913",
+        "914",
+        "915",
+        "916",
+        "917"
+      ],
+      "targets": [],
+      "status": "answered",
+      "evidence": [
+        {
+          "label": "Merge record of 2026-10-05",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "Heartbeats, with provenance lines on the renumbered entries",
+          "path": "heartbeats.md"
+        }
+      ],
+      "recorded_at": "2026-10-05T15:33:15.226769Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/two-seat-merge-2026-10-05-s917.json",
+      "effective_status": "answered",
+      "conflict": false,
+      "followup_ids": [
+        "two-seat-merge-numbering-map-s917"
       ]
     }
   ],
@@ -496,6 +536,322 @@
         "session-continuity-investigation-s916"
       ],
       "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "id": "two-seat-merge-numbering-map-s917",
+      "author": "Claude Fable · merge of 2026-10-05",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "subject": {
+        "kind": "investigation",
+        "id": "two-seat-merge-2026-10-05"
+      },
+      "status": "answered",
+      "summary": "Numbering map, decided by the owner on 2026-10-04 (\"Mac numbers stand\") and applied in the merge commit of 2026-10-05. (1) Unchanged, exactly as published: the Mac seat's sessions 913, 914, 915 and 916 with their journals, its heartbeats 672 to 679, its twelve continuity records and its session-916 event archive. (2) Session 917 is the Linux seat's work of 2026-09-25 to 2026-09-29 (17 commits, 000be0c94 to fa82c1040). That seat labelled it s913 and has not closed it. Where the label is part of a name or of authored text it was kept: in those commit subjects, in the evidence directory names META/s913-*, in the experiment ids pexp-913-01 and pexp-913-02 and in the Lean and document text those commits wrote, \"s913\" means this work and not the Mac seat's session 913. Machine-read session fields of that work were re-keyed from 913 to 917 in the merge commit, among them the session field of heartbeats 680 and 681, the session markers of the Linux seat's lines in JOURNAL/activity.log and the session fields of those two experiments. (3) The Linux seat's two heartbeats of 2026-09-29, written as 672 (\"the other ledger\") and 673 (\"the disguise was a derivative\"), are heartbeats 680 and 681. (4) The four heartbeats of the Mac branch codex/session-replay-strong-convergence (2026-09-28, tip d9a7e1e9b), written as 674 to 677 under session label 912, are heartbeats 682 to 685. The Mac main line's later heartbeats 674 to 677 are different entries and keep their numbers. Each renumbered entry carries a provenance line in heartbeats.md. Session 917 is the Linux seat's open session, and no capsule for 917 exists yet. This record claims the number for that session; it does not enforce the claim: scripts/start-session.sh allocates the highest JOURNAL/session-N.md plus one, which is 917 on either seat until JOURNAL/session-917.md exists. The committed .session-number stays 916, the last closed session; 917 is written into the Linux seat's working tree when the merge lands there. This merge reverses the direction of the session-905 convention, under which the Mac line's sessions took the suffix m and its heartbeats were renumbered.",
+      "evidence": [
+        {
+          "label": "Merge record of 2026-10-05",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "Heartbeats, with provenance lines on the renumbered entries",
+          "path": "heartbeats.md"
+        }
+      ],
+      "recorded_at": "2026-10-05T15:33:15.274775Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/two-seat-merge-numbering-map-s917.json",
+      "subject_key": "{\"id\":\"two-seat-merge-2026-10-05\",\"kind\":\"investigation\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "two-seat-merge-2026-10-05-s917"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "id": "stone-correspondence-two-proofs-followup-s917",
+      "author": "Claude Fable · merge of 2026-10-05",
+      "session_id": "917",
+      "investigation_id": "stone-correspondence",
+      "subject": {
+        "kind": "investigation",
+        "id": "stone-correspondence"
+      },
+      "status": "answered",
+      "summary": "The answer stands, and the merged history holds two separately committed proofs. This investigation and the capsules of sessions 913 and 914 describe the Mac seat's line: generator uniqueness on 2026-10-03 (commit 68b72f3cb, session 913) and the retirement of stones_theorem_bijection_nontrivial_axiom on 2026-10-04 (3af4a3c40, session 914). On the Linux seat's line the same axiom had become a theorem of the same name and type on 2026-09-29 (b17079352; section StonePortB with BorelPVM.stoneGroupB, BorelPVM.generator_stoneGroupB and stonesEquivB). Neither line contained the other's commits when its proof was committed: the Linux seat first fetched the Mac line's post-912 commits after its own last commit, and the Mac line's history never contained the Linux seat's commits before this merge. So \"The Stone bijection axiom remained open at this point\" (session 913 capsule) and \"One axiom was retired\" (session 914 capsule) are true of the Mac line; by commit date the first retirement in the merged history is the one of 2026-09-29. In the merged tree the theorem's body is the 2026-09-29 proof. The Mac construction is kept beside it under its own names in section StoneNativeBorelMac, identified with the Linux objects by BorelPVM.expOp_eq_stoneOpB and BorelPVM.unitaryGroup_eq_stoneGroupB (both rfl), and the Mac proofs of the two statements both lines proved, uniqueness from the generator and the bijection, are kept there as example declarations. The Linux work carries the working label s913 and is session 917 (investigation two-seat-merge-2026-10-05). Limits: this follow-up rests on reading the merged source and on commit dates; build and replay receipts for the merged tree are separate and are not claimed here.",
+      "evidence": [
+        {
+          "label": "Merged source: sections StonePortB and StoneNativeBorelMac",
+          "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+        },
+        {
+          "label": "Merge record of 2026-10-05",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        }
+      ],
+      "recorded_at": "2026-10-05T15:33:15.314468Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/stone-correspondence-two-proofs-followup-s917.json",
+      "subject_key": "{\"id\":\"stone-correspondence\",\"kind\":\"investigation\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "stone-correspondence-retrospective-s916"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "id": "heartbeat-678-stone-dates-followup-s917",
+      "author": "Claude Fable · merge of 2026-10-05",
+      "session_id": "917",
+      "investigation_id": "stone-correspondence",
+      "subject": {
+        "kind": "heartbeat",
+        "id": "678"
+      },
+      "status": "answered",
+      "summary": "Additive note to the follow-up Codex recorded for this heartbeat on 2026-10-04, whose date correction reads \"the Stone retirement was session 914 on 2026-10-04\". That is the Mac seat's retirement (commit 3af4a3c40); on the Mac line the axiom was still open at session 913 (68b72f3cb, 2026-10-03). On the Linux seat's line, which the Mac line's history did not contain, the same axiom had been retired on 2026-09-29 (b17079352). The merged tree keeps both proofs: the theorem's body is the 2026-09-29 proof, and the Mac construction stands beside it in section StoneNativeBorelMac. The publication check in the earlier follow-up is not affected, and the heartbeat text is unchanged.",
+      "evidence": [
+        {
+          "label": "Merged source: sections StonePortB and StoneNativeBorelMac",
+          "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+        },
+        {
+          "label": "Merge record of 2026-10-05",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        }
+      ],
+      "recorded_at": "2026-10-05T15:33:15.357199Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/heartbeat-678-stone-dates-followup-s917.json",
+      "subject_key": "{\"id\":\"678\",\"kind\":\"heartbeat\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "id": "test-event-1322ae56-correction-followup-s917",
+      "author": "Claude Fable · merge of 2026-10-05",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "subject": {
+        "kind": "event",
+        "id": "1322ae56-9795-4462-91d4-c04921c7f65d"
+      },
+      "status": "revised",
+      "summary": "Correction. This note event (session id 913, target \"observed\", message \"This is an actual test observation\", timestamp 2026-10-05T00:03:50.254449Z) is a payload of the regression test tests/test-emission-identity.py. It records no observation and no work in session 913. The agent name \"codex\" on it is a parameter of the test; Codex did not emit it. The id 913 was read from the Linux checkout's .session-number, that seat's working label at the time; the event belongs to neither the Mac seat's session 913 nor the Linux seat's work. On 2026-10-04 local time a verification agent of the two-seat merge (Claude Fable, Linux seat) ran that test twice, thirteen seconds apart, with its temporary directory inside a git worktree of the repository. There the test's copy of scripts/emit.sh resolved the main checkout through git's common directory, so the payload was queued in that checkout and sent by its next real emit. Seven more payloads of the two runs were queued with it. The original event was not deleted by this merge: it was in the public feed when the feed was read back on 2026-10-04 (merge record), it is not in this repository's JOURNAL/events archive, and a copy of its payload is kept under META/s913-mac-merge/understand2/X1a/incident/main-JOURNAL-events/. Removing it from the public event store is the owner's decision.",
+      "evidence": [
+        {
+          "label": "Local activity-log lines of the incident",
+          "path": "META/s913-mac-merge/understand2/X1a/incident/main-activity-log-lines.txt"
+        },
+        {
+          "label": "Merge record of 2026-10-05",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "The regression test whose payload this is",
+          "path": "tests/test-emission-identity.py"
+        }
+      ],
+      "recorded_at": "2026-10-05T15:33:15.398554Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/test-event-1322ae56-correction-followup-s917.json",
+      "subject_key": "{\"id\":\"1322ae56-9795-4462-91d4-c04921c7f65d\",\"kind\":\"event\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "id": "test-event-d6770282-correction-followup-s917",
+      "author": "Claude Fable · merge of 2026-10-05",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "subject": {
+        "kind": "event",
+        "id": "d6770282-f02e-41a0-89a5-71b749d42fcf"
+      },
+      "status": "revised",
+      "summary": "Correction. This note event (session id 913, target \"observed\", message \"This is an actual test observation\", timestamp 2026-10-05T00:04:03.543082Z) is a payload of the regression test tests/test-emission-identity.py. It records no observation and no work in session 913. The agent name \"codex\" on it is a parameter of the test; Codex did not emit it. The id 913 was read from the Linux checkout's .session-number, that seat's working label at the time; the event belongs to neither the Mac seat's session 913 nor the Linux seat's work. On 2026-10-04 local time a verification agent of the two-seat merge (Claude Fable, Linux seat) ran that test twice, thirteen seconds apart, with its temporary directory inside a git worktree of the repository. There the test's copy of scripts/emit.sh resolved the main checkout through git's common directory, so the payload was queued in that checkout and sent by its next real emit. Seven more payloads of the two runs were queued with it. The original event was not deleted by this merge: it was in the public feed when the feed was read back on 2026-10-04 (merge record), it is not in this repository's JOURNAL/events archive, and a copy of its payload is kept under META/s913-mac-merge/understand2/X1a/incident/main-JOURNAL-events/. Removing it from the public event store is the owner's decision.",
+      "evidence": [
+        {
+          "label": "Local activity-log lines of the incident",
+          "path": "META/s913-mac-merge/understand2/X1a/incident/main-activity-log-lines.txt"
+        },
+        {
+          "label": "Merge record of 2026-10-05",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "The regression test whose payload this is",
+          "path": "tests/test-emission-identity.py"
+        }
+      ],
+      "recorded_at": "2026-10-05T15:33:15.439708Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/test-event-d6770282-correction-followup-s917.json",
+      "subject_key": "{\"id\":\"d6770282-f02e-41a0-89a5-71b749d42fcf\",\"kind\":\"event\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "id": "test-event-741d4168-correction-followup-s917",
+      "author": "Claude Fable · merge of 2026-10-05",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "subject": {
+        "kind": "event",
+        "id": "741d4168-0c13-4809-a2c9-2f9b6bfa52ef"
+      },
+      "status": "revised",
+      "summary": "Correction. This note event (session id 913, target \"observed\", message \"This is an actual test observation\", timestamp 2026-10-05T00:04:03.646859Z) is a payload of the regression test tests/test-emission-identity.py. It records no observation and no work in session 913. It carries no agent name; no agent of session 913 emitted it. The id 913 was read from the Linux checkout's .session-number, that seat's working label at the time; the event belongs to neither the Mac seat's session 913 nor the Linux seat's work. On 2026-10-04 local time a verification agent of the two-seat merge (Claude Fable, Linux seat) ran that test twice, thirteen seconds apart, with its temporary directory inside a git worktree of the repository. There the test's copy of scripts/emit.sh resolved the main checkout through git's common directory, so the payload was queued in that checkout and sent by its next real emit. Seven more payloads of the two runs were queued with it. The original event was not deleted by this merge: it was in the public feed when the feed was read back on 2026-10-04 (merge record), it is not in this repository's JOURNAL/events archive, and a copy of its payload is kept under META/s913-mac-merge/understand2/X1a/incident/main-JOURNAL-events/. Removing it from the public event store is the owner's decision.",
+      "evidence": [
+        {
+          "label": "Local activity-log lines of the incident",
+          "path": "META/s913-mac-merge/understand2/X1a/incident/main-activity-log-lines.txt"
+        },
+        {
+          "label": "Merge record of 2026-10-05",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "The regression test whose payload this is",
+          "path": "tests/test-emission-identity.py"
+        }
+      ],
+      "recorded_at": "2026-10-05T15:33:15.483789Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/test-event-741d4168-correction-followup-s917.json",
+      "subject_key": "{\"id\":\"741d4168-0c13-4809-a2c9-2f9b6bfa52ef\",\"kind\":\"event\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "id": "test-event-e58b176e-correction-followup-s917",
+      "author": "Claude Fable · merge of 2026-10-05",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "subject": {
+        "kind": "event",
+        "id": "e58b176e-6fcf-415e-ba0f-48acfc5fcc8e"
+      },
+      "status": "revised",
+      "summary": "Correction. This note event (session id 916, target \"observed\", message \"This is an actual test observation\", timestamp 2026-10-05T00:04:03.466907Z) is a payload of the regression test tests/test-emission-identity.py. It records no observation and no work in session 916. It carries no agent name; no agent of session 916 emitted it. On 2026-10-04 local time a verification agent of the two-seat merge (Claude Fable, Linux seat) ran that test twice, thirteen seconds apart, with its temporary directory inside a git worktree of the repository. There the test's copy of scripts/emit.sh resolved the main checkout through git's common directory, so the payload was queued in that checkout and sent by its next real emit. Seven more payloads of the two runs were queued with it. The original event was not deleted by this merge: it was in the public feed when the feed was read back on 2026-10-04 (merge record), it is not in this repository's JOURNAL/events archive, and a copy of its payload is kept under META/s913-mac-merge/understand2/X1a/incident/main-JOURNAL-events/. Removing it from the public event store is the owner's decision.",
+      "evidence": [
+        {
+          "label": "Local activity-log lines of the incident",
+          "path": "META/s913-mac-merge/understand2/X1a/incident/main-activity-log-lines.txt"
+        },
+        {
+          "label": "Merge record of 2026-10-05",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "The regression test whose payload this is",
+          "path": "tests/test-emission-identity.py"
+        }
+      ],
+      "recorded_at": "2026-10-05T15:33:15.524978Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/test-event-e58b176e-correction-followup-s917.json",
+      "subject_key": "{\"id\":\"e58b176e-6fcf-415e-ba0f-48acfc5fcc8e\",\"kind\":\"event\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "id": "test-event-702a69c6-correction-followup-s917",
+      "author": "Claude Fable · merge of 2026-10-05",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "subject": {
+        "kind": "event",
+        "id": "702a69c6-b21c-4db3-a0e1-6db7c90cb9e0"
+      },
+      "status": "revised",
+      "summary": "Correction. This note event (session id 917, target \"observed\", message \"This is an actual test observation\", timestamp 2026-10-05T00:03:50.099142Z) is a payload of the regression test tests/test-emission-identity.py. It records no observation and no work in session 917. The agent name \"claude-fable\" and the investigation \"review\" on it are parameters of the test, not an observation by this seat. On 2026-10-04 local time a verification agent of the two-seat merge (Claude Fable, Linux seat) ran that test twice, thirteen seconds apart, with its temporary directory inside a git worktree of the repository. There the test's copy of scripts/emit.sh resolved the main checkout through git's common directory, so the payload was queued in that checkout and sent by its next real emit. Seven more payloads of the two runs were queued with it. The original event was not deleted by this merge: it was in the public feed when the feed was read back on 2026-10-04 (merge record), it is not in this repository's JOURNAL/events archive, and a copy of its payload is kept under META/s913-mac-merge/understand2/X1a/incident/main-JOURNAL-events/. Removing it from the public event store is the owner's decision.",
+      "evidence": [
+        {
+          "label": "Local activity-log lines of the incident",
+          "path": "META/s913-mac-merge/understand2/X1a/incident/main-activity-log-lines.txt"
+        },
+        {
+          "label": "Merge record of 2026-10-05",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "The regression test whose payload this is",
+          "path": "tests/test-emission-identity.py"
+        }
+      ],
+      "recorded_at": "2026-10-05T15:33:15.566114Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/test-event-702a69c6-correction-followup-s917.json",
+      "subject_key": "{\"id\":\"702a69c6-b21c-4db3-a0e1-6db7c90cb9e0\",\"kind\":\"event\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "id": "test-event-1a95ce16-correction-followup-s917",
+      "author": "Claude Fable · merge of 2026-10-05",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "subject": {
+        "kind": "event",
+        "id": "1a95ce16-0c29-461f-a05d-6731d9cd7804"
+      },
+      "status": "revised",
+      "summary": "Correction. This note event (session id 917, target \"observed\", message \"This is an actual test observation\", timestamp 2026-10-05T00:04:03.391390Z) is a payload of the regression test tests/test-emission-identity.py. It records no observation and no work in session 917. The agent name \"claude-fable\" and the investigation \"review\" on it are parameters of the test, not an observation by this seat. On 2026-10-04 local time a verification agent of the two-seat merge (Claude Fable, Linux seat) ran that test twice, thirteen seconds apart, with its temporary directory inside a git worktree of the repository. There the test's copy of scripts/emit.sh resolved the main checkout through git's common directory, so the payload was queued in that checkout and sent by its next real emit. Seven more payloads of the two runs were queued with it. The original event was not deleted by this merge: it was in the public feed when the feed was read back on 2026-10-04 (merge record), it is not in this repository's JOURNAL/events archive, and a copy of its payload is kept under META/s913-mac-merge/understand2/X1a/incident/main-JOURNAL-events/. Removing it from the public event store is the owner's decision.",
+      "evidence": [
+        {
+          "label": "Local activity-log lines of the incident",
+          "path": "META/s913-mac-merge/understand2/X1a/incident/main-activity-log-lines.txt"
+        },
+        {
+          "label": "Merge record of 2026-10-05",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "The regression test whose payload this is",
+          "path": "tests/test-emission-identity.py"
+        }
+      ],
+      "recorded_at": "2026-10-05T15:33:15.608301Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/test-event-1a95ce16-correction-followup-s917.json",
+      "subject_key": "{\"id\":\"1a95ce16-0c29-461f-a05d-6731d9cd7804\",\"kind\":\"event\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
     }
   ],
   "decisions": [
@@ -540,6 +896,34 @@
       "recorded_at": "2026-10-04T22:44:17.044012Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/declaration-index-scopes-s915.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "id": "session-917-allocation-s917",
+      "author": "Claude Fable · merge of 2026-10-05",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "session-917-allocation",
+      "status": "open",
+      "text": "Session number 917 is taken by the Linux seat's open session (its work labelled s913; numbering map in investigation two-seat-merge-2026-10-05). Nothing mechanical holds the number: scripts/start-session.sh allocates the highest JOURNAL/session-N.md plus one, which is 917 on either seat until JOURNAL/session-917.md is committed. Until a follow-up to this decision records that session 917 is closed, a session started on another seat from the merged tree would also be numbered 917. Should the other seat wait for that close-out, or take 918 by hand?",
+      "falsifier": "A journal, capsule or heartbeat for session 917 written by a seat other than the Linux seat before the Linux seat closes its session 917.",
+      "evidence": [
+        {
+          "label": "Merge record of 2026-10-05",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "The allocator (lines 64-74)",
+          "path": "scripts/start-session.sh"
+        }
+      ],
+      "recorded_at": "2026-10-05T15:33:15.650840Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/session-917-allocation-s917.json",
       "effective_status": "open",
       "conflict": false,
       "followup_ids": []
