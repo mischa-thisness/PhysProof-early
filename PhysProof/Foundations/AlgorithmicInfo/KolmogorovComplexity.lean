@@ -100,18 +100,18 @@ PAPER: Kolmogorov 1965
 
 PAPER: Chaitin 1966
   url: https://doi.org/10.1145/321356.321363
-  doi: 10.1007/978-1-4471-0307-3_9
+  doi: 10.1145/321356.321363
   "On the Length of Programs for Computing Finite Binary Sequences. JACM 13(4): 547-569. Independent co-discoverer; connects to program-size complexity."
 
 TEXTBOOK: Li & Vitanyi, An Introduction to Kolmogorov Complexity and Its Applications (4th ed., 2019)
   url: https://doi.org/10.1007/978-3-030-11298-1
-  doi: 10.1145/262301.1040343
+  doi: 10.1007/978-3-030-11298-1
   "Definition 2.1.2 (Kolmogorov complexity), Theorem 2.1.1 (invariance theorem), Section 2.5 (incomputability of K). The standard reference for algorithmic information theory."
 
-PAPER: Li & Vitanyi (2019), Theorem 2.1.1
+PAPER: Li & Vitanyi 2007, Applications of algorithmic information theory
   url: https://doi.org/10.4249/scholarpedia.2658
   doi: 10.4249/scholarpedia.2658
-  cited_by: 4
+  "Scholarpedia 2(5): 2658. An expository survey; Theorem 2.1.1 itself is in the 2019 textbook entry above, not in this article. (Entry retitled 2026-10-05: it was labelled as the textbook theorem.)"
 -/
 
 /- NARRATIVE

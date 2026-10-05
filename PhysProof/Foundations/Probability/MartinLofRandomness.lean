@@ -113,13 +113,12 @@ PAPER: Martin-Loef 1966
 
 PAPER: Schnorr 1971
   url: https://doi.org/10.1007/BF01694181
-  doi: 10.1007/bfb0112458
-  cited_by: 160
+  doi: 10.1007/BF01694181
   "A Unified Approach to the Definition of Random Sequences. Math. Systems Theory 5(3): 246-258. Proves the equivalence between ML-randomness and Kolmogorov incompressibility (Schnorr's theorem)."
 
 TEXTBOOK: Li & Vitanyi, An Introduction to Kolmogorov Complexity and Its Applications (4th ed., 2019)
   url: https://doi.org/10.1007/978-3-030-11298-1
-  doi: 10.1145/262301.1040343
+  doi: 10.1007/978-3-030-11298-1
   "Section 2.3: Martin-Loef randomness. Definition 2.3.1 (incompressible sequences), Theorem 2.3.1 (ML-random iff incompressible)."
 
 PAPER: Nies & Scholz 2019
@@ -128,10 +127,10 @@ PAPER: Nies & Scholz 2019
   cited_by: 6
   "Martin-Loef Random Quantum States. J. Math. Phys. 60: 092201. Extends ML-randomness to quantum states, connecting to the Born rule."
 
-PAPER: Li & Vitanyi (2019), Theorem 2.3.1 (← direction)
+PAPER: Li & Vitanyi 2007, Applications of algorithmic information theory
   url: https://doi.org/10.4249/scholarpedia.2658
   doi: 10.4249/scholarpedia.2658
-  cited_by: 4
+  "Scholarpedia 2(5): 2658. An expository survey; Theorem 2.3.1 itself is in the 2019 textbook entry above, not in this article. (Entry retitled 2026-10-05: it was labelled as the textbook theorem.)"
 -/
 
 set_option autoImplicit false

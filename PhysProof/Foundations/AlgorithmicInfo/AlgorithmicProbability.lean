@@ -99,36 +99,27 @@ import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 PAPER: Solomonoff 1964
-  url: https://doi.org/10.1016/S0019-9958(64)90131-7
-  doi: 10.3390/a30302555
-  "A Formal Theory of Inductive Inference. Information and Control 7(1): 1-22, 7(2): 224-254. Introduces the universal a priori probability (Solomonoff prior) M(x) = sum 2^{-|p|} over programs producing x."
+  url: https://doi.org/10.1016/S0019-9958(64)90223-2
+  doi: 10.1016/S0019-9958(64)90223-2
+  "A Formal Theory of Inductive Inference. Information and Control 7(1): 1-22, 7(2): 224-254. Introduces the universal a priori probability (Solomonoff prior) M(x) = sum 2^{-|p|} over programs producing x. Part I is the doi above; Part II is doi 10.1016/S0019-9958(64)90131-7. (Record repaired 2026-10-05: the previous doi was an obituary of Ray Solomonoff in Algorithms 3(3).)"
 
 PAPER: Schmidhuber 2000
   url: https://arxiv.org/abs/quant-ph/0011122
-  doi: 10.1016/s0550-3213(00)00188-7
-  arxiv: hep-th/0005248v4
-  abstract: We compute the 4--dimensional cosmological constant in string compactifications in which the Standard Model fields live on a non-supersymmetric brane inside a supersymmetric bulk. The cosmological constant receives contributions only from the vacu...
-  cited_by: 19
-  open_access: https://doi.org/10.1016/S0550-3213(00)00428-4
-  "Algorithmic Theories of Everything. Proposes the universe's history as output of a short program; connects algorithmic probability to physics."
+  arxiv: quant-ph/0011122
+  "Juergen Schmidhuber, Algorithmic Theories of Everything, report IDSIA-20-00 (arXiv preprint, no publisher DOI). Proposes the universe's history as output of a short program; connects algorithmic probability to physics. Sections 1-5 published as Hierarchies of Generalized Kolmogorov Complexities and Nonenumerable Universal Measures Computable in the Limit, Int. J. Found. Comput. Sci. 13(4): 587-612 (2002), doi 10.1142/S0129054102001291. (Record repaired 2026-10-05: the previous doi, arxiv, abstract, cited_by and open_access fields belonged to two Nuclear Physics B papers by Christof Schmidhuber.)"
 
 TEXTBOOK: Li & Vitanyi, An Introduction to Kolmogorov Complexity and Its Applications (4th ed., 2019)
   url: https://doi.org/10.1007/978-3-030-11298-1
-  doi: 10.1145/262301.1040343
+  doi: 10.1007/978-3-030-11298-1
   "Chapter 4: Solomonoff prior definition (Def 4.3.1), dominance theorem (Thm 4.3.3), Kraft inequality, and prefix-free machines."
 
 PAPER: Levin 1974
-  url: https://doi.org/10.1016/S0019-9958(74)80023-9
-  doi: 10.1086/366121
-  arxiv: 1911.05447v1
-  abstract: In this paper we consider Levin's notion of mutual information in infinite 0-1-sequences, as defined in [Leonid Levin. Laws of Information Conservation (Nongrowth) and Aspects of the Foundation of Probability Theory. Problems of information transm...
-  open_access: https://arxiv.org/pdf/1911.05447v1
-  "Laws of Information Conservation and Aspects of the Foundation of Probability Theory. Independent co-discoverer of algorithmic probability."
+  "L. A. Levin, Laws of Information Conservation (Nongrowth) and Aspects of the Foundation of Probability Theory, Problems of Information Transmission 10(3) (1974); no DOI known. Independent co-discoverer of algorithmic probability. (Record repaired 2026-10-05: the previous url, doi, arxiv, abstract and open_access fields pointed at three unrelated works.)"
 
-PAPER: Li & Vitanyi (2019), Theorem 4.3.3
+PAPER: Li & Vitanyi 2007, Applications of algorithmic information theory
   url: https://doi.org/10.4249/scholarpedia.2658
   doi: 10.4249/scholarpedia.2658
-  cited_by: 4
+  "Scholarpedia 2(5): 2658. An expository survey; Theorem 4.3.3 itself is in the 2019 textbook entry above, not in this article. (Entry retitled 2026-10-05: it was labelled as the textbook theorem.)"
 -/
 
 /- NARRATIVE

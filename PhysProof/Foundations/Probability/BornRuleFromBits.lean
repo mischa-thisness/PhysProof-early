@@ -166,9 +166,9 @@ PAPER: Gleason 1957
   "Measures on the Closed Subspaces of a Hilbert Space. J. Math. Mech. 6(6): 885-893. Proves the Born rule is the UNIQUE probability measure consistent with the Hilbert space structure (dim >= 3)."
 
 PAPER: Solomonoff 1964
-  url: https://doi.org/10.1016/S0019-9958(64)90131-7
-  doi: 10.3390/a30302555
-  "A Formal Theory of Inductive Inference. Solomonoff dominance (from AlgorithmicProbability.lean) provides the consistency constraint between Born probabilities and algorithmic probability."
+  url: https://doi.org/10.1016/S0019-9958(64)90223-2
+  doi: 10.1016/S0019-9958(64)90223-2
+  "A Formal Theory of Inductive Inference. Solomonoff dominance (from AlgorithmicProbability.lean) provides the consistency constraint between Born probabilities and algorithmic probability. Part I is the doi above; Part II is doi 10.1016/S0019-9958(64)90131-7. (Record repaired 2026-10-05: the previous doi was an obituary of Ray Solomonoff in Algorithms 3(3).)"
 -/
 
 set_option autoImplicit false
