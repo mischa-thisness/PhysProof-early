@@ -1,0 +1,9 @@
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/H/controls-run/H_codex_NegatedLimit_mutant.lean:44:2: error: Type mismatch: After simplification, term
+  hnorm
+ has type
+  Tendsto (fun x_1 => ‖(E.offDiagOpB (g x_1) ⋯ ⋯) x - (E.offDiagOpB G hmG hbG) x‖) atTop (nhds 0)
+but is expected to have type
+  Tendsto (fun b => ‖(E.offDiagOpB (g b) ⋯ ⋯) x - -(E.offDiagOpB G hmG hbG) x‖) atTop (nhds 0)
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/H/controls-run/H_codex_NegatedLimit_mutant.lean:49:0: error: assert_pure_kernel failed: 'PhysProof.BorelPVM.strongConvergenceExtracted' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+timeout 600 lake env lean -DmaxHeartbeats=500000 $U/$f.lean  1.15s user 0.46s system 102% cpu 1.561 total
+exit=1

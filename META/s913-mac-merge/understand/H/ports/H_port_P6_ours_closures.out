@@ -1,0 +1,24 @@
+'PhysProof.stones_theorem_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_bijection_nontrivial_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stonesEquivB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stonesEquivB_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.generator_stoneGroupB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.integrable_sq_of_bddAbove_clampIntegrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.bit_implies_it_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.diagOpMax_eq_unbOperatorB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.diagOpMax_representsBW' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PhysProof.integrable_sq_of_bddAbove_clampIntegrals : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : PhysProof.ProjectionValuedMeasure H) (x : H),
+  BddAbove (Set.range fun N => ‖(E.clampIntegral N) x‖) →
+    MeasureTheory.Integrable (fun s => s ^ 2) (E.toBorelPVM.scalarPVMMeasureB x)
+@PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : PhysProof.BorelPVM H) (f g : ℝ → ℂ)
+  (hf : Measurable f) {C : ℝ} (hg : Measurable g) (hgb : ∀ (t : ℝ), ‖g t‖ ≤ C) {x : H},
+  x ∈ E.unbDomainB f →
+    ‖(E.offDiagOpB g hg hgb) x - E.unbOpB f hf x‖ ^ 2 = ∫ (t : ℝ), ‖g t - f t‖ ^ 2 ∂E.scalarPVMMeasureB x
+timeout 600 lake env lean -DmaxHeartbeats=500000   1.05s user 0.62s system 109% cpu 1.530 total
+exit=0

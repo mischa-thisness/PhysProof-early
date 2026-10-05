@@ -85,7 +85,7 @@ Only two of these four classes are *work*.
 ### 2a. Mathematical debt — retire by construction (the large majority)
 
 Provable theorems nobody has written in Lean yet. Data cannot help; only proof
-can. Killing–Cartan classification, Stone's theorem bijection, OS reconstruction,
+can. Killing–Cartan classification, OS reconstruction,
 the five `IsDefEq` Lean4Lean ports, E₈/G₂/Spin10 existence, the unbounded
 spectral theorem.
 
@@ -100,7 +100,7 @@ inherited by the two remaining `SpectralTheorem.lean` axioms):
 | `su_n_simply_connected_axiom` | 49 | Layer 6 |
 | `constructSpectralPVM_domain_scalarMeasure_axiom` — **deleted 2026-09-07 (s902) as kernel-refuted (s807: `domain_secondMoment_characterisation_yields_false` derives `False` from it for every PVM assignment); registry `.refuted-axioms.json` `retired[]`. Not a build target** | 46 (at s887) | Layer 1 |
 | `tendsto_product_tfc_axiom` | 46 | Layer 1 |
-| `stones_theorem_bijection_nontrivial_axiom` | 43 | Layer 1 |
+| `stones_theorem_bijection_nontrivial_axiom` — **retired 2026-09-29 by the Linux seat (b17079352, recorded as s917) with a pure-kernel theorem at the same type (`stonesEquivB`); proved independently in the Mac seat's sessions 913–914 (2026-10-03/04, 68b72f3cb and 3af4a3c40) by native Borel spectral evolution and full generator-domain equality** | 43 (at s887; historical) | Layer 1 |
 | `KillingFormNegativeDefinite.placeholder` — **the tree's only L5** | 40 | Layer 6 |
 | `compact_simple_classification` | 40 | Layer 6 |
 | `adjointFieldMap_exists_axiom` — **deleted 2026-09-07 as kernel-refuted (prop-2026-09-04-001); repaired s904 as the structure field `adjoint_vector_exists`, so the 30 nodes now rest on a per-constructor obligation, not an axiom** | 30 (at s887) | Layer 2 |

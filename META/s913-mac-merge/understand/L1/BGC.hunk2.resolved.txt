@@ -1,0 +1,107 @@
+/-! # The two bounded Borel-grade calculi are one operator (s913)
+
+This file's `offDiagOpB` (Riesz, measurable bounded symbols) and
+`BoundedBorelIntegration.lean`'s `integralBoundedB` (strong limit of `stepApprox`
+sampling sums, uniformly continuous bounded symbols) were two spellings of the bounded
+`∫ f dE` at the same grade, never identified. `integralBoundedB` is the one
+`SpectralUniqueness` and `WickRotation` consume. On their common class they agree: the
+diagonal reads of `integralBoundedB` are the Borel diagonal integrals, and polarisation
+plus the uniqueness theorem `eq_offDiagOpB_of_inner` does the rest. So the
+multiplicativity, adjoint law, sharp bound and isometry proved above transfer to the
+operator those consumers use. The route uses the live `stepApprox` only through
+`inner_integralBoundedB_eq_lim`, never the retired `weighted_stepFun_L2_convergence` or
+`integralBounded_indicatorBdd_tendsto` routes. -/
+
+/-- Polarisation: a bounded operator whose diagonal reads are the Borel diagonal
+integrals of `f` has the Borel off-diagonal integrals of `f` as its matrix elements. -/
+theorem inner_eq_offDiagIntegralB_of_diag (E : BorelPVM H) (f : ℝ → ℂ) (A : H →L[ℂ] H)
+    (hdiag : ∀ v, @inner ℂ H _ v (A v) = ∫ t, f t ∂(scalarPVMMeasureB E v)) (x y : H) :
+    @inner ℂ H _ x (A y) = offDiagIntegralB E f x y := by
+  simp only [offDiagIntegralB, ← hdiag, map_add, map_sub, map_smul, inner_add_left,
+    inner_add_right, inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right,
+    Complex.conj_I]
+  ring_nf
+  rw [Complex.I_sq]
+  ring
+
+/-- The diagonal read of the `stepApprox` calculus is the Borel diagonal integral. -/
+theorem inner_integralBoundedB_self (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ)
+    (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f) (x : H) :
+    @inner ℂ H _ x (integralBoundedB E f C hC hf huc x)
+      = ∫ t, f t ∂(scalarPVMMeasureB E x) :=
+  tendsto_nhds_unique (inner_integralBoundedB_eq_lim E f C hC hf huc x x)
+    (tendsto_pvmSumB_self_integral E f C hC hf huc x)
+
+/-- **The two Borel-grade bounded calculi are one operator** on their common class
+(uniformly continuous bounded symbols). -/
+theorem integralBoundedB_eq_offDiagOpB (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ)
+    (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (huc : UniformContinuous f) :
+    integralBoundedB E f C hC hf huc = offDiagOpB E f huc.continuous.measurable hf :=
+  eq_offDiagOpB_of_inner E f _ hf _
+    (inner_eq_offDiagIntegralB_of_diag E f _ (inner_integralBoundedB_self E f C hC hf huc))
+
+#check @integralBoundedB_eq_offDiagOpB
+
+/-! ### The approximants, not only the limit
+
+`integralBoundedB_eq_offDiagOpB` identifies the strong LIMIT of the sampling operators
+`BorelPVM.stepApprox E f n` with `offDiagOpB`. The approximants themselves are live objects
+too — `SpectralUniqueness.lean` consumes `stepApprox` directly at some thirty sites — and
+each IS the Borel calculus at the step symbol. The all-sets grade had this
+(`pvmBorelOp_stepSymbol`, `SpectralMeasure.lean`); the Borel grade did not, and a general
+`BorelPVM` has no all-sets parent to transfer it from (the s913 identification sweep,
+finding STEPB-01). The symbol helpers `simpleSymbol` / `stepSymbol` are reused from the
+all-sets file, so no new symbol spelling is introduced. -/
+
+open ProjectionValuedMeasure (simpleSymbol simpleSymbol_measurable simpleSymbol_norm_le
+  stepSymbol) in
+/-- The Borel calculus of a simple symbol `∑ c_i 1_{S_i}` is `∑ c_i E(S_i)`. -/
+theorem offDiagOpB_simpleSymbol {ι : Type*} [DecidableEq ι] (E : BorelPVM H)
+    (s : Finset ι) (c : ι → ℂ) (S : ι → Set ℝ) (hS : ∀ i, MeasurableSet (S i)) :
+    offDiagOpB E (simpleSymbol s c S) (simpleSymbol_measurable s c S hS)
+        (simpleSymbol_norm_le s c S)
+      = ∑ i ∈ s, c i • (E.proj (S i) (hS i)).toClm := by
+  classical
+  induction s using Finset.induction with
+  | empty =>
+      simp only [Finset.sum_empty]
+      have hz : simpleSymbol (∅ : Finset ι) c S = fun _ => (0 : ℂ) := by
+        funext t; simp [simpleSymbol]
+      rw [offDiagOpB_congr E hz _ _ measurable_const
+        (fun t => by simp : ∀ t : ℝ, ‖(0 : ℂ)‖ ≤ (0 : ℝ))]
+      exact offDiagOpB_zero E _ _
+  | insert a s ha ih =>
+      have hmI : Measurable (fun t => (S a).indicator (fun _ => (1 : ℂ)) t) :=
+        measurable_const.indicator (hS a)
+      have hbI : ∀ t, ‖(S a).indicator (fun _ => (1 : ℂ)) t‖ ≤ 1 := indicatorB_one_bdd (S a)
+      have hm1 : Measurable (fun t => c a • (S a).indicator (fun _ => (1 : ℂ)) t) :=
+        hmI.const_smul (c a)
+      have hb1 : ∀ t : ℝ, ‖c a • (S a).indicator (fun _ => (1 : ℂ)) t‖ ≤ ‖c a‖ := fun t => by
+        rw [norm_smul]
+        simpa using mul_le_mul_of_nonneg_left (hbI t) (norm_nonneg (c a))
+      have hms : Measurable (fun t => c a • (S a).indicator (fun _ => (1 : ℂ)) t
+          + simpleSymbol s c S t) := hm1.add (simpleSymbol_measurable s c S hS)
+      have hbs : ∀ t : ℝ, ‖c a • (S a).indicator (fun _ => (1 : ℂ)) t + simpleSymbol s c S t‖
+          ≤ ‖c a‖ + ∑ i ∈ s, ‖c i‖ := fun t =>
+        (norm_add_le _ _).trans (add_le_add (hb1 t) (simpleSymbol_norm_le s c S t))
+      have hsplit : simpleSymbol (insert a s) c S
+          = fun t => c a • (S a).indicator (fun _ => (1 : ℂ)) t + simpleSymbol s c S t := by
+        funext t; simp [simpleSymbol, Finset.sum_insert ha]
+      rw [offDiagOpB_congr E hsplit _ _ hms hbs,
+        offDiagOpB_add E _ _ hm1 hb1 (simpleSymbol_measurable s c S hS)
+          (simpleSymbol_norm_le s c S),
+        offDiagOpB_const_smul E (c a) _ hmI hbI, offDiagOpB_indicator E (hS a), ih,
+        Finset.sum_insert ha]
+
+open ProjectionValuedMeasure (simpleSymbol simpleSymbol_measurable simpleSymbol_norm_le
+  stepSymbol) in
+/-- **The Borel-grade sampling operator is the Borel calculus at the step symbol**: the
+Borel twin of the all-sets `pvmBorelOp_stepSymbol`. -/
+theorem stepApprox_eq_offDiagOpB (E : BorelPVM H) (f : ℝ → ℂ) (n : ℕ) :
+    stepApprox E f n
+      = offDiagOpB E (stepSymbol f n)
+          (simpleSymbol_measurable _ _ _ (fun _ => measurableSet_Ico))
+          (simpleSymbol_norm_le _ _ _) := by
+  unfold stepSymbol
+  rw [offDiagOpB_simpleSymbol]
+  rfl

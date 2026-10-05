@@ -313,10 +313,19 @@ def validate_event(payload):
     if not event_type:
         return False, [], ["Missing 'type' field"]
 
+    # Identity is optional for historical events, explicit for new emit.sh
+    # payloads. Never derive session/agent from prose or a target spelling.
+    for field in ('event_id', 'session_id', 'investigation_id'):
+        if field in payload and (not isinstance(payload[field], str)
+                                 or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}', payload[field])):
+            errors.append(f"Invalid explicit {field}")
+    if 'agent' in payload and (not isinstance(payload['agent'], str) or not payload['agent'].strip()):
+        errors.append('Invalid explicit agent')
+
     schema = EVENT_SCHEMAS.get(event_type)
     if schema is None:
         warnings.append(f"Unknown event type '{event_type}' -- no schema defined")
-        return True, warnings, []
+        return not errors, warnings, errors
 
     # Session 310: surface deprecation notices to the caller (non-fatal).
     if schema.get('deprecated'):

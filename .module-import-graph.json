@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-26T01:22:16.397067+00:00",
+  "generated": "2026-10-05T16:02:43.595933+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -37,7 +37,9 @@
     "PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus",
     "PhysProof.Analysis.UnboundedOperator.Basic",
     "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
+    "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
     "PhysProof.Analysis.UnboundedOperator.BorelPVM",
+    "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport",
     "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication",
     "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
     "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
@@ -688,8 +690,40 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
+      "to": "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
+      "to": "PhysProof.Analysis.SpectralTheory.SpectralUniqueness"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
+      "to": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
+      "to": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
+      "to": "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Analysis.UnboundedOperator.BorelPVM",
       "to": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport",
+      "to": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport",
+      "to": "PhysProof.Analysis.UnboundedOperator.Spectrum"
     },
     {
       "from": "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
@@ -1026,6 +1060,10 @@
     {
       "from": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
       "to": "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+      "to": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded"
     },
     {
       "from": "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationOnL2",
@@ -3576,6 +3614,14 @@
       "to": "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure"
     },
     {
+      "from": "PhysProof.Targets.ItFromBitBridge",
+      "to": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded"
+    },
+    {
+      "from": "PhysProof.Targets.ItFromBitBridge",
+      "to": "PhysProof.Analysis.UnboundedOperator.DiagonalOperatorSpectrum"
+    },
+    {
       "from": "PhysProof.Targets.ItFromBitUAT",
       "to": "PhysProof.Targets.NeuralVerification"
     },
@@ -4721,18 +4767,18 @@
     }
   ],
   "stats": {
-    "node_count": 447,
-    "edge_count": 1067,
-    "external_count": 315,
-    "total_bytes": 16417432,
-    "avg_bytes_per_module": 36728.0,
+    "node_count": 449,
+    "edge_count": 1078,
+    "external_count": 316,
+    "total_bytes": 16696507,
+    "avg_bytes_per_module": 37186.0,
     "root_count": 144,
     "leaf_count": 40,
-    "max_fan_in": 173,
+    "max_fan_in": 174,
     "max_fan_out": 18,
     "subareas": {
       "Algebra": 6,
-      "Analysis": 69,
+      "Analysis": 71,
       "Axioms": 1,
       "Bridge": 1,
       "CategoryTheory": 1,
@@ -4752,7 +4798,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        279
+        280
       ],
       [
         "Mathlib",
@@ -4914,7 +4960,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        173
+        174
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -4934,7 +4980,7 @@
       ],
       [
         "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
-        17
+        18
       ],
       [
         "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
@@ -4969,6 +5015,10 @@
         8
       ],
       [
+        "PhysProof.Analysis.UnboundedOperator.Spectrum",
+        7
+      ],
+      [
         "PhysProof.Foundations.ItFromBit.ItFromBit",
         7
       ],
@@ -4986,10 +5036,6 @@
       ],
       [
         "PhysProof.Foundations.InformationTheory.CrossEntropyKL",
-        7
-      ],
-      [
-        "PhysProof.Foundations.Pregeometry.CausalSet",
         7
       ]
     ],
@@ -5067,11 +5113,11 @@
         6
       ],
       [
-        "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+        "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
         6
       ],
       [
-        "PhysProof.Foundations.Awareness.Empirical",
+        "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
         6
       ]
     ]
@@ -5083,7 +5129,7 @@
     "PhysProof.Analysis.Measure.SignedRiesz",
     "PhysProof.Analysis.PerronFrobenius",
     "PhysProof.Analysis.SpectralGap.CorrelationDecay",
-    "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
+    "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport",
     "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
     "PhysProof.Analysis.UnboundedOperator.DiagonalCPTInstance",
     "PhysProof.Analysis.UnboundedOperator.DiagonalGapOnHilbertBasis",

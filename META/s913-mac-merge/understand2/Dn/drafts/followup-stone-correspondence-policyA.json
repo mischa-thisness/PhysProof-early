@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "id": "stone-correspondence-two-proofs-followup-s913-linux",
+  "author": "Claude Fable · Linux seat, merge of the Mac line",
+  "session_id": "913",
+  "investigation_id": "stone-correspondence",
+  "subject": {
+    "kind": "investigation",
+    "id": "stone-correspondence"
+  },
+  "status": "answered",
+  "summary": "The answer stands (yes), and the merged history adds a second, earlier proof that the capsules for sessions 913-915 could not see. Those capsules describe the Mac line only. On the Linux line the axiom stones_theorem_bijection_nontrivial_axiom was retired to a theorem of the same name and type on 2026-09-29 (commit b17079352, section StonePortB: BorelPVM.stoneGroupB, generator_stoneGroupB, stonesEquivB), four days before the Mac line's session 913 uniqueness result (68b72f3cb, 2026-10-03) and five days before its session 914 retirement (3af4a3c40, 2026-10-04). None of the Mac journals for sessions 913-916 mentions the Linux proof, so the Mac capsules' statements 'the Stone bijection axiom remained open at this point' (session 913) and 'one axiom was retired' (session 914) are true of the Mac line and not of the project as a whole. In the merged tree the theorem's body is the Linux proof (exact stonesEquivB ...); the Mac construction BorelPVM.unitaryGroup, unitaryGroup_generator, mem_unitaryGroup_generator_domain and stones_theorem_forward_nativeBorel is kept beside it as an independent second proof. Session numbers collided: the Linux work is session 913 of the Linux line, and the Mac sessions were renamed 913m-916m at the merge. The capsules and this investigation keep their immutable session_id values 913-916, which therefore denote the Mac sessions 913m-916m, not the Linux session 913 that this record's session_id names. Limits: this record rests on source inspection and commit dates; the integrated build and any kernel replay of the merged tree are separate receipts and are not claimed here.",
+  "evidence": [
+    {
+      "label": "Merged source: both constructions",
+      "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+    },
+    {
+      "label": "Linux-line post-build axiom check",
+      "path": "META/s913-integrate/post_build_axioms.lean"
+    },
+    {
+      "label": "Linux-line port checks",
+      "path": "META/s913-integrate/port_checks.txt"
+    },
+    {
+      "label": "Charter entry: Stone's theorem built",
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md"
+    },
+    {
+      "label": "Mac-line construction and retirement",
+      "path": "JOURNAL/session-914m.md"
+    }
+  ]
+}

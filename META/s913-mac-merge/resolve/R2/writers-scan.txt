@@ -1,0 +1,670 @@
+======== .allsets-quantification-report.json
+   scripts/detect-allsets-quantification.py (2)  called-from: Makefile
+======== .architecture-layers-baseline.json
+   scripts/check-architecture-layers.py (3)  called-from: Makefile
+======== .audit-db
+   scripts/_session-lib.sh (2)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/audit-scan.sh (2)  called-from: start-session.sh,superend-session.sh,Makefile
+   scripts/axle-audit.py (9)  called-from: Makefile
+   scripts/detect-warrant-empty.py (1)  called-from: Makefile
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/graph-audit.py (1)  called-from: Makefile
+   scripts/mark-briefing-ingested.sh (2)  called-from: start-session.sh
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/start-session.sh (1)  called-from: end-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/status.sh (2)  called-from: Makefile
+   scripts/superend-session.sh (1)  called-from: end-session.sh,Makefile
+======== .auto-emit-state.json
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/auto-emit-thinking.py (2)  called-from: end-session.sh,start-session.sh
+======== .axiom-closure-census.json
+   Makefile (1)  called-from: end-session.sh,start-session.sh,superend-session.sh,session-loop.sh
+   scripts/_session_continuity.py (1)  called-from: -
+   scripts/axiom-closure-census.py (2)  called-from: end-session.sh,start-session.sh,Makefile,push-dashboard.sh
+   scripts/build-progress-observatory.py (3)  called-from: refresh-dashboard-metrics.sh
+   scripts/build-proof-atlas.py (3)  called-from: Makefile,deploy-dashboard.sh
+   scripts/classify-proof-kind.py (4)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/detect-warrant-empty.py (2)  called-from: Makefile
+   scripts/genuine-closure-check.py (3)  called-from: Makefile
+   scripts/push-dashboard.sh (3)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+======== .axiom-dependency-matrix.json
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/axiom-dependency-matrix.py (2)  called-from: end-session.sh,start-session.sh,Makefile,push-dashboard.sh
+   scripts/axiom-impact.py (1)  called-from: -
+   scripts/axiom-target-deps.py (2)  called-from: -
+   scripts/briefing-self-audit.py (1)  called-from: end-session.sh,start-session.sh
+   scripts/build-proof-atlas.py (3)  called-from: Makefile,deploy-dashboard.sh
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/lint-name-existence.py (1)  called-from: Makefile
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/update-doc-state.py (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+======== .axiom-discharge-report.json
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/build-decl-index.py (1)  called-from: refresh-dashboard-metrics.sh,deploy-dashboard.sh
+   scripts/classify-proof-kind.py (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/compose-briefing.py (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/compute-trust-weighted.py (2)  called-from: end-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/detect-axiom-discharge.py (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/detect-conclusion-defeq-axiom.py (2)  called-from: Makefile,refresh-dashboard-metrics.sh
+   scripts/detect-docstring-kind-mismatch.py (1)  called-from: Makefile
+   scripts/detect-witness-depth.py (2)  called-from: end-session.sh,Makefile
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/register-axiom-discharged.py (2)  called-from: Makefile
+   scripts/superend-session.sh (1)  called-from: end-session.sh,Makefile
+   scripts/trust-factor.py (2)  called-from: end-session.sh,start-session.sh,Makefile
+======== .axiom-stratification.json
+   scripts/analytics-audit.sh (1)  called-from: Makefile
+   scripts/audit-state-paths.py (2)  called-from: superend-session.sh,Makefile
+   scripts/axiom-debt.py (4)  called-from: end-session.sh,Makefile
+   scripts/axiom-stratification.py (3)  called-from: end-session.sh,start-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/axiom-target-deps.py (2)  called-from: -
+   scripts/briefing-self-audit.py (1)  called-from: end-session.sh,start-session.sh
+   scripts/build-decl-index.py (2)  called-from: refresh-dashboard-metrics.sh,deploy-dashboard.sh
+   scripts/build-proof-atlas.py (3)  called-from: Makefile,deploy-dashboard.sh
+   scripts/build-queue.py (2)  called-from: Makefile
+   scripts/check-doc-freshness.py (5)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+   scripts/compose-briefing-doctor.py (1)  called-from: start-session.sh,Makefile
+   scripts/compute-trust-weighted.py (2)  called-from: end-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/detect-refuted-called-debt.py (4)  called-from: Makefile
+   scripts/detect-witness-depth.py (1)  called-from: end-session.sh,Makefile
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/genuine-closure-check.py (2)  called-from: Makefile
+   scripts/lint-name-existence.py (1)  called-from: Makefile
+   scripts/paper-numbers.py (2)  called-from: -
+   scripts/proof-chain-lint.py (1)  called-from: start-session.sh,Makefile
+   scripts/push-dashboard.sh (4)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/release-audit.py (3)  called-from: Makefile
+   scripts/render-figure1-gup.py (3)  called-from: -
+   scripts/render-figure1-riemann.py (2)  called-from: -
+   scripts/trust-factor.py (6)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/update-doc-state.py (3)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+======== .blocker-reverify-report.json
+   scripts/blocker-reverify-trigger.py (2)  called-from: end-session.sh,start-session.sh
+   scripts/compose-briefing.py (5)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/start-session.sh (2)  called-from: end-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+======== .briefing-section-manifest.json
+   scripts/briefing-self-audit.py (1)  called-from: end-session.sh,start-session.sh
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/sync-briefing-doc.py (3)  called-from: end-session.sh
+======== .calibration-delta.json
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/calibration-delta.py (2)  called-from: -
+   scripts/compose-briefing.py (5)  called-from: end-session.sh,start-session.sh,session-loop.sh
+======== .claude/skills/papers-index/SKILL.md
+   scripts/paper-manifests.py (1)  called-from: -
+======== .conclusion-defeq-report.json
+   scripts/classify-proof-kind.py (1)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/compute-trust-weighted.py (1)  called-from: end-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/detect-conclusion-defeq-axiom.py (1)  called-from: Makefile,refresh-dashboard-metrics.sh
+   scripts/detect-docstring-kind-mismatch.py (1)  called-from: Makefile
+   scripts/register-axiom-discharged.py (2)  called-from: Makefile
+======== .conditional-form-report.json
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/build-decl-index.py (1)  called-from: refresh-dashboard-metrics.sh,deploy-dashboard.sh
+   scripts/classify-proof-kind.py (3)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/detect-conditional-form.py (2)  called-from: end-session.sh,start-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/detect-docstring-kind-mismatch.py (1)  called-from: Makefile
+   scripts/detect-witness-depth.py (1)  called-from: end-session.sh,Makefile
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/trust-factor.py (2)  called-from: end-session.sh,start-session.sh,Makefile
+======== .construction-tautology-report.json
+   scripts/detect-construction-tautology.py (2)  called-from: Makefile
+   scripts/rigor-summary.py (1)  called-from: end-session.sh
+======== .contagion-db
+   scripts/_session-lib.sh (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/axiom-contagion.py (4)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+   scripts/axiom-dependency-matrix.py (4)  called-from: end-session.sh,start-session.sh,Makefile,push-dashboard.sh
+   scripts/axiom-impact.py (2)  called-from: -
+   scripts/axiom-stratification.py (3)  called-from: end-session.sh,start-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/axiom-target-deps.py (1)  called-from: -
+   scripts/briefing-self-audit.py (1)  called-from: end-session.sh,start-session.sh
+   scripts/compose-briefing.py (2)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/contagion-priority.py (1)  called-from: end-session.sh,start-session.sh,Makefile,push-dashboard.sh
+   scripts/detect-warrant-empty.py (1)  called-from: Makefile
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/freshness-watchdog.py (2)  called-from: start-session.sh,Makefile
+   scripts/generate-guards.py (14)  called-from: end-session.sh,superend-session.sh,Makefile
+   scripts/knowledge-query.py (2)  called-from: Makefile
+   scripts/lint-name-existence.py (1)  called-from: Makefile
+   scripts/next-target.py (3)  called-from: start-session.sh,Makefile
+   scripts/proof-obligations.py (1)  called-from: Makefile
+   scripts/session-vitals.py (2)  called-from: -
+   scripts/superend-session.sh (1)  called-from: end-session.sh,Makefile
+   scripts/triage-statements.py (1)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/trust-factor.py (4)  called-from: end-session.sh,start-session.sh,Makefile
+======== .contagion-heatmap.json
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/contagion-priority.py (1)  called-from: end-session.sh,start-session.sh,Makefile,push-dashboard.sh
+   scripts/graph-audit.py (1)  called-from: Makefile
+   scripts/push-dashboard.sh (3)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+======== .daemon-registry.json
+   scripts/_session-lib.sh (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/daemon-supervisor.py (2)  called-from: Makefile
+   scripts/daemon-watchdog.sh (1)  called-from: -
+   scripts/emit-sysmetrics.py (1)  called-from: superend-session.sh,Makefile
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/freshness-watchdog.py (1)  called-from: start-session.sh,Makefile
+   scripts/push-inverter.sh (2)  called-from: deploy-dashboard.sh
+   scripts/signal-health.py (2)  called-from: -
+   scripts/start-daemons.sh (2)  called-from: start-session.sh,Makefile,session-loop.sh
+======== .degenerate-witness-report.json
+   scripts/briefing-self-audit.py (2)  called-from: end-session.sh,start-session.sh
+   scripts/detect-degenerate-witness.py (2)  called-from: Makefile
+   scripts/llm-narrative-synthesis.py (1)  called-from: -
+   scripts/trust-factor.py (3)  called-from: end-session.sh,start-session.sh,Makefile
+======== .dimensional-consistency-report.json
+   scripts/detect-dimensional-inconsistency.py (2)  called-from: Makefile
+   scripts/rigor-summary.py (1)  called-from: end-session.sh
+======== .directive-audit.json
+   Makefile (1)  called-from: end-session.sh,start-session.sh,superend-session.sh,session-loop.sh
+   scripts/compose-briefing.py (2)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/directive-audit.py (3)  called-from: end-session.sh,Makefile
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/meta-review.py (2)  called-from: end-session.sh,Makefile
+======== .effort-summary.json
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/briefing-self-audit.py (3)  called-from: end-session.sh,start-session.sh
+   scripts/effort-check.py (1)  called-from: end-session.sh,start-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/end-session.sh (2)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/refresh-dashboard-metrics.sh (1)  called-from: push-dashboard.sh,deploy-dashboard.sh
+   scripts/start-session.sh (1)  called-from: end-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+======== .emission-analytics.json
+   scripts/_session-lib.sh (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/analytics-audit.sh (1)  called-from: Makefile
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/emission-analytics.py (1)  called-from: end-session.sh,Makefile
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/freshness-watchdog.py (2)  called-from: start-session.sh,Makefile
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+======== .emission-compliance.json
+   scripts/_session-lib.sh (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/analytics-audit.sh (1)  called-from: Makefile
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/backfill-compliance.py (4)  called-from: -
+   scripts/briefing-self-audit.py (1)  called-from: end-session.sh,start-session.sh
+   scripts/emission-analytics.py (4)  called-from: end-session.sh,Makefile
+   scripts/emission-compliance.py (3)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/freshness-watchdog.py (2)  called-from: start-session.sh,Makefile
+   scripts/knowledge-query.py (1)  called-from: Makefile
+   scripts/mark-briefing-ingested.sh (2)  called-from: start-session.sh
+   scripts/retrospective.py (1)  called-from: end-session.sh,Makefile
+======== .emit-stats-done
+   .claude/hooks/enforce-briefing-ingestion.js (3)  called-from: Makefile
+   .claude/hooks/ensure-daemons.sh (1)  called-from: -
+   .claude/hooks/mid-session-checkpoint.sh (1)  called-from: -
+   scripts/_session-lib.sh (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/budget-guard.py (2)  called-from: -
+   scripts/daemon-watchdog.sh (4)  called-from: -
+   scripts/emit.sh (3)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/freshness-watchdog.py (1)  called-from: start-session.sh,Makefile
+   scripts/governance-state.py (2)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/start-session.sh (1)  called-from: end-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/status.sh (1)  called-from: Makefile
+======== .exfalso-vacuous-report.json
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/build-decl-index.py (1)  called-from: refresh-dashboard-metrics.sh,deploy-dashboard.sh
+   scripts/classify-proof-kind.py (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/compose-briefing.py (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/detect-docstring-kind-mismatch.py (1)  called-from: Makefile
+   scripts/detect-exfalso-vacuous.py (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/superend-session.sh (1)  called-from: end-session.sh,Makefile
+   scripts/trust-factor.py (2)  called-from: end-session.sh,start-session.sh,Makefile
+======== .genuine-closure-report.json
+   scripts/compose-briefing.py (3)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/genuine-closure-check.py (2)  called-from: Makefile
+======== .gitignore
+   .githooks/pre-commit (1)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/_session-lib.sh (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/superend-session.sh (1)  called-from: end-session.sh,Makefile
+======== .governance-state.json
+   scripts/governance-state.py (2)  called-from: end-session.sh,start-session.sh,Makefile
+======== .honesty-self-test.json
+   Makefile (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,session-loop.sh
+   scripts/end-session.sh (3)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/test-honesty-detectors.py (2)  called-from: end-session.sh,Makefile
+======== .journal-quality.json
+   scripts/journal-quality.py (2)  called-from: end-session.sh,Makefile
+======== .kernel-sorry-db
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/axiom-closure-census.py (5)  called-from: end-session.sh,start-session.sh,Makefile,push-dashboard.sh
+   scripts/axiom-contagion.py (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+   scripts/detect-kernel-trust-extension.py (1)  called-from: Makefile
+   scripts/generate-guards.py (5)  called-from: end-session.sh,superend-session.sh,Makefile
+   scripts/meta-orchestrator.py (1)  called-from: -
+======== .kernel-trust-report.json
+   scripts/build-proof-atlas.py (3)  called-from: Makefile,deploy-dashboard.sh
+   scripts/detect-kernel-trust-extension.py (2)  called-from: Makefile
+   scripts/rigor-summary.py (1)  called-from: end-session.sh
+======== .last-build-emit
+   scripts/lake-build.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+======== .mathlib-contributions.json
+   scripts/detect-refuted-called-debt.py (4)  called-from: Makefile
+   scripts/mathlib-contribution-tracker.py (2)  called-from: -
+   scripts/release-audit.py (2)  called-from: Makefile
+   scripts/render-figure1-riemann.py (4)  called-from: -
+======== .mathlib-gaps.json
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/mathlib-blocker-inventory.py (1)  called-from: start-session.sh
+   scripts/mathlib-gaps.py (1)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/meta-orchestrator.py (1)  called-from: -
+   scripts/start-session.sh (1)  called-from: end-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+======== .modesty-audit-report.json
+   scripts/detect-modesty-drift.py (2)  called-from: Makefile
+======== .module-import-graph.json
+   scripts/check-architecture-layers.py (2)  called-from: Makefile
+   scripts/detect-kernel-trust-extension.py (1)  called-from: Makefile
+   scripts/edge-provenance-diff.py (2)  called-from: -
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/export-module-import-graph.py (4)  called-from: end-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/graph-audit.py (4)  called-from: Makefile
+   scripts/paper-manifests.py (2)  called-from: -
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+======== .name-claim-report.json
+   scripts/briefing-self-audit.py (1)  called-from: end-session.sh,start-session.sh
+   scripts/lint-name-claim.py (2)  called-from: Makefile
+   scripts/llm-narrative-synthesis.py (1)  called-from: -
+   scripts/trust-factor.py (3)  called-from: end-session.sh,start-session.sh,Makefile
+======== .name-existence-report.json
+   scripts/lint-name-existence.py (1)  called-from: Makefile
+======== .papers-db
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/build-search-index.py (2)  called-from: superend-session.sh
+   scripts/compose-briefing.py (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/deploy-dashboard.sh (4)  called-from: superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/detect-modesty-drift.py (1)  called-from: Makefile
+   scripts/export-papers-html.py (5)  called-from: Makefile
+   scripts/generate-papers.py (3)  called-from: Makefile
+   scripts/papers-coverage-audit.py (7)  called-from: Makefile
+======== .plg-confidence.json
+   Makefile (1)  called-from: end-session.sh,start-session.sh,superend-session.sh,session-loop.sh
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/plg-confidence-metric.py (3)  called-from: Makefile
+======== .priority-ranking.json
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/briefing-self-audit.py (4)  called-from: end-session.sh,start-session.sh
+   scripts/calibration-delta.py (1)  called-from: -
+   scripts/compose-briefing.py (3)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/contagion-priority.py (1)  called-from: end-session.sh,start-session.sh,Makefile,push-dashboard.sh
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/generate-briefing-svg.py (2)  called-from: start-session.sh
+   scripts/llm-narrative-synthesis.py (3)  called-from: -
+   scripts/mark-briefing-ingested.sh (1)  called-from: start-session.sh
+   scripts/meta-orchestrator.py (5)  called-from: -
+   scripts/parallel-prove.sh (2)  called-from: Makefile
+   scripts/plausible-plays.py (2)  called-from: -
+   scripts/proof-obligations.py (1)  called-from: Makefile
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/smoke-session-svg.py (1)  called-from: end-session.sh,Makefile,session-loop.sh
+   scripts/svg_physics_common.py (1)  called-from: -
+======== .process-experiments.jsonl
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/process-experiment.py (2)  called-from: end-session.sh,Makefile
+======== .progress-observatory.json
+   scripts/_session_continuity.py (1)  called-from: -
+   scripts/build-progress-observatory.py (1)  called-from: refresh-dashboard-metrics.sh
+   scripts/push-dashboard.sh (1)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/refresh-dashboard-metrics.sh (1)  called-from: push-dashboard.sh,deploy-dashboard.sh
+======== .proof-kind-history.jsonl
+   scripts/push-dashboard.sh (4)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+======== .proof-kind-summary.json
+   Makefile (1)  called-from: end-session.sh,start-session.sh,superend-session.sh,session-loop.sh
+   scripts/_session_continuity.py (1)  called-from: -
+   scripts/analytics-audit.sh (1)  called-from: Makefile
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/briefing-self-audit.py (1)  called-from: end-session.sh,start-session.sh
+   scripts/check-doc-freshness.py (1)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+   scripts/check-doc-staleness.py (2)  called-from: end-session.sh,Makefile
+   scripts/classify-proof-kind.py (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/compose-briefing.py (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/compute-trust-weighted.py (4)  called-from: end-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/detect-docstring-kind-mismatch.py (3)  called-from: Makefile
+   scripts/detect-witness-depth.py (1)  called-from: end-session.sh,Makefile
+   scripts/emit-honesty-events.sh (3)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+   scripts/end-session.sh (4)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/governance-state.py (2)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/lint-name-existence.py (1)  called-from: Makefile
+   scripts/meta-review.py (2)  called-from: end-session.sh,Makefile
+   scripts/paper-numbers.py (6)  called-from: -
+   scripts/proof-delta.sh (2)  called-from: end-session.sh,superend-session.sh,Makefile
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/release-audit.py (2)  called-from: Makefile
+   scripts/start-session.sh (1)  called-from: end-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/superend-session.sh (1)  called-from: end-session.sh,Makefile
+   scripts/update-claude-context.sh (1)  called-from: end-session.sh,start-session.sh,superend-session.sh
+   scripts/update-doc-state.py (4)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+======== .proof-kind-summary.prev.json
+   scripts/auto-emit-thinking.py (1)  called-from: end-session.sh,start-session.sh
+   scripts/emit-honesty-events.sh (4)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+======== .proof-metrics-db
+   Makefile (1)  called-from: end-session.sh,start-session.sh,superend-session.sh,session-loop.sh
+   scripts/_session-lib.sh (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/proof-metrics-gate.py (3)  called-from: Makefile
+   scripts/proof-metrics.sh (2)  called-from: start-session.sh,superend-session.sh,Makefile
+   scripts/superend-session.sh (1)  called-from: end-session.sh,Makefile
+======== .proposals.json
+   scripts/_atomic_json.py (1)  called-from: -
+   scripts/blocker-reverify-trigger.py (3)  called-from: end-session.sh,start-session.sh
+   scripts/compose-briefing.py (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/directive-audit.py (1)  called-from: end-session.sh,Makefile
+   scripts/governance-state.py (2)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/llm-narrative-synthesis.py (2)  called-from: -
+   scripts/meta-review.py (2)  called-from: end-session.sh,Makefile
+   scripts/process-experiment.py (2)  called-from: end-session.sh,Makefile
+   scripts/proposal-queue.py (2)  called-from: end-session.sh,start-session.sh,Makefile
+======== .references-db
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/end-session.sh (3)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/evict-stale-narratives.py (2)  called-from: end-session.sh
+   scripts/generate-narratives.py (4)  called-from: superend-session.sh,Makefile
+   scripts/generate-papers.py (1)  called-from: Makefile
+   scripts/narrative-audit.py (4)  called-from: Makefile,deploy-dashboard.sh
+   scripts/next-target.py (2)  called-from: start-session.sh,Makefile
+   scripts/papers-coverage-audit.py (4)  called-from: Makefile
+   scripts/plg-confidence-metric.py (1)  called-from: Makefile
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/scan-references.py (2)  called-from: end-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/superend-session.sh (1)  called-from: end-session.sh,Makefile
+======== .retrospective.json
+   scripts/_atomic_json.py (1)  called-from: -
+   scripts/_session-lib.sh (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/analytics-audit.sh (1)  called-from: Makefile
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/briefing-self-audit.py (1)  called-from: end-session.sh,start-session.sh
+   scripts/emission-analytics.py (3)  called-from: end-session.sh,Makefile
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/freshness-watchdog.py (2)  called-from: start-session.sh,Makefile
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/retrospective.py (2)  called-from: end-session.sh,Makefile
+======== .rigor-suite.json
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/rigor-summary.py (4)  called-from: end-session.sh
+======== .session-continuity.json
+   scripts/_session-lib.sh (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/build-session-continuity.py (1)  called-from: refresh-dashboard-metrics.sh
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/push-dashboard.sh (1)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/refresh-dashboard-metrics.sh (1)  called-from: push-dashboard.sh,deploy-dashboard.sh
+======== .session-number
+   scripts/_session_active.py (2)  called-from: -
+   scripts/_session_continuity.py (1)  called-from: -
+   scripts/archive-stale.sh (1)  called-from: Makefile
+   scripts/attempt-log.py (2)  called-from: end-session.sh,superend-session.sh,Makefile,session-loop.sh
+   scripts/blocker-reverify-trigger.py (2)  called-from: end-session.sh,start-session.sh
+   scripts/brute-prove.py (2)  called-from: Makefile
+   scripts/build-proof-atlas.py (2)  called-from: Makefile,deploy-dashboard.sh
+   scripts/check-doc-freshness.py (5)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+   scripts/check-doc-staleness.py (2)  called-from: end-session.sh,Makefile
+   scripts/compose-briefing.py (3)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/compute-universe-metrics.py (3)  called-from: end-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/deploy-dashboard.sh (3)  called-from: superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/driverless-watchdog.sh (1)  called-from: -
+   scripts/emit-heartbeat.sh (3)  called-from: Makefile
+   scripts/end-session.sh (7)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/graph-audit.py (3)  called-from: Makefile
+   scripts/lei-audit.py (1)  called-from: Makefile
+   scripts/mark-briefing-ingested.sh (3)  called-from: start-session.sh
+   scripts/meta-review.py (1)  called-from: end-session.sh,Makefile
+   scripts/parallel-prove.sh (2)  called-from: Makefile
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/road.py (1)  called-from: Makefile
+   scripts/session-loop.sh (13)  called-from: end-session.sh,Makefile
+   scripts/start-session.sh (1)  called-from: end-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/statement-audit-scaffold.py (1)  called-from: Makefile
+   scripts/temporal-check.sh (3)  called-from: start-session.sh,Makefile
+   scripts/trust-factor.py (4)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/update-doc-state.py (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+======== .signature-drift.json
+   scripts/end-session.sh (3)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/signature-registry.py (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/superend-session.sh (2)  called-from: end-session.sh,Makefile
+======== .signature-registry
+   scripts/_atomic_json.py (1)  called-from: -
+   scripts/_session-lib.sh (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/build-proof-atlas.py (3)  called-from: Makefile,deploy-dashboard.sh
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/signature-registry.py (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/superend-session.sh (1)  called-from: end-session.sh,Makefile
+======== .sketch-db.json
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/briefing-self-audit.py (1)  called-from: end-session.sh,start-session.sh
+   scripts/contagion-priority.py (1)  called-from: end-session.sh,start-session.sh,Makefile,push-dashboard.sh
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/extract-sketches.py (2)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/parallel-prove.sh (1)  called-from: Makefile
+   scripts/proof-obligations.py (1)  called-from: Makefile
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+======== .sorry-db
+   .claude/hooks/sorry-db-guard.sh (3)  called-from: -
+   .githooks/README.md (1)  called-from: end-session.sh,superend-session.sh,push-dashboard.sh
+   .githooks/pre-commit (2)  called-from: end-session.sh,start-session.sh,Makefile
+   Makefile (9)  called-from: end-session.sh,start-session.sh,superend-session.sh,session-loop.sh
+   scripts/_session-lib.sh (8)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/_sorry_classify.py (1)  called-from: -
+   scripts/_sorry_stats.py (2)  called-from: -
+   scripts/analytics-audit.sh (1)  called-from: Makefile
+   scripts/apply-paper-links.py (1)  called-from: -
+   scripts/atlas-tour-narration.json (1)  called-from: -
+   scripts/attempt-log.py (7)  called-from: end-session.sh,superend-session.sh,Makefile,session-loop.sh
+   scripts/audit-state-paths.py (2)  called-from: superend-session.sh,Makefile
+   scripts/auto-emit-thinking.py (3)  called-from: end-session.sh,start-session.sh
+   scripts/axiom-audit.sh (2)  called-from: start-session.sh,superend-session.sh,Makefile
+   scripts/axiom-contagion.py (1)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+   scripts/axiom-dependency-matrix.py (4)  called-from: end-session.sh,start-session.sh,Makefile,push-dashboard.sh
+   scripts/axiom-impact.py (2)  called-from: -
+   scripts/axiom-stratification.py (6)  called-from: end-session.sh,start-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/axiom-target-deps.py (2)  called-from: -
+   scripts/axle-audit.py (6)  called-from: Makefile
+   scripts/axle.py (1)  called-from: Makefile,session-loop.sh
+   scripts/backfill-sorry-from-journals.py (8)  called-from: end-session.sh,Makefile
+   scripts/blocker-reverify-trigger.py (5)  called-from: end-session.sh,start-session.sh
+   scripts/briefing-self-audit.py (4)  called-from: end-session.sh,start-session.sh
+   scripts/brute-prove.py (4)  called-from: Makefile
+   scripts/build-proof-atlas.py (4)  called-from: Makefile,deploy-dashboard.sh
+   scripts/build-queue.py (2)  called-from: Makefile
+   scripts/calibrate-difficulty.py (11)  called-from: end-session.sh,superend-session.sh,Makefile
+   scripts/calibration-delta.py (5)  called-from: -
+   scripts/check-admission-tags.py (10)  called-from: Makefile
+   scripts/check-doc-freshness.py (3)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+   scripts/classify-proof-kind.py (16)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/compose-briefing-doctor.py (2)  called-from: start-session.sh,Makefile
+   scripts/compose-briefing.py (27)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/compute-trust-weighted.py (1)  called-from: end-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/compute-universe-metrics.py (2)  called-from: end-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/contagion-priority.py (1)  called-from: end-session.sh,start-session.sh,Makefile,push-dashboard.sh
+   scripts/deploy-dashboard.sh (1)  called-from: superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/detect-axiom-discharge.py (1)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/detect-conclusion-defeq-axiom.py (3)  called-from: Makefile,refresh-dashboard-metrics.sh
+   scripts/detect-conditional-form.py (2)  called-from: end-session.sh,start-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/detect-degenerate-witness.py (3)  called-from: Makefile
+   scripts/detect-modesty-drift.py (7)  called-from: Makefile
+   scripts/detect-orphan-premise.py (7)  called-from: Makefile
+   scripts/detect-vacuous.py (9)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+   scripts/detect-warrant-empty.py (3)  called-from: Makefile
+   scripts/detect-witness-depth.py (5)  called-from: end-session.sh,Makefile
+   scripts/edge-provenance-diff.py (3)  called-from: -
+   scripts/effort-check.py (4)  called-from: end-session.sh,start-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/effort-rot.py (1)  called-from: Makefile
+   scripts/effort-session-audit.py (11)  called-from: end-session.sh
+   scripts/emit.sh (3)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/end-session.sh (16)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/enrich-references.py (4)  called-from: Makefile
+   scripts/exposition-channel.py (2)  called-from: Makefile
+   scripts/extract-experiment-benchmark.py (3)  called-from: end-session.sh,start-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/extract-growth-history.py (4)  called-from: -
+   scripts/extract-session-errors.py (11)  called-from: end-session.sh
+   scripts/extract-sketches.py (2)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/freshness-watchdog.py (2)  called-from: start-session.sh,Makefile
+   scripts/generate-auto-journal.py (3)  called-from: end-session.sh,session-loop.sh
+   scripts/generate-briefing-svg.py (2)  called-from: start-session.sh
+   scripts/generate-celebration-svg.py (4)  called-from: -
+   scripts/generate-guards.py (11)  called-from: end-session.sh,superend-session.sh,Makefile
+   scripts/generate-journal-stub.sh (1)  called-from: end-session.sh,superend-session.sh
+   scripts/generate-narratives.py (4)  called-from: superend-session.sh,Makefile
+   scripts/generate-papers.py (2)  called-from: Makefile
+   scripts/genuine-closure-check.py (4)  called-from: Makefile
+   scripts/governance-state.py (3)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/graph-audit.py (6)  called-from: Makefile
+   scripts/graph-capacity.py (2)  called-from: -
+   scripts/instance-sorry-audit.py (1)  called-from: end-session.sh,start-session.sh,Makefile,push-dashboard.sh
+   scripts/knowledge-query.py (3)  called-from: Makefile
+   scripts/lift-module-header.py (2)  called-from: Makefile
+   scripts/lint-name-existence.py (1)  called-from: Makefile
+   scripts/llm-narrative-synthesis.py (3)  called-from: -
+   scripts/mark-briefing-ingested.sh (3)  called-from: start-session.sh
+   scripts/mathlib-blocker-inventory.py (2)  called-from: start-session.sh
+   scripts/mathlib-gaps.py (2)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/meta-orchestrator.py (2)  called-from: -
+   scripts/meta-review.py (1)  called-from: end-session.sh,Makefile
+   scripts/narrative-audit.py (4)  called-from: Makefile,deploy-dashboard.sh
+   scripts/next-target.py (4)  called-from: start-session.sh,Makefile
+   scripts/paper-manifests.py (2)  called-from: -
+   scripts/papers-coverage-audit.py (4)  called-from: Makefile
+   scripts/parallel-outcomes.py (4)  called-from: end-session.sh,Makefile
+   scripts/parallel-prove.sh (7)  called-from: Makefile
+   scripts/plausible-plays.py (2)  called-from: -
+   scripts/process-experiment.py (6)  called-from: end-session.sh,Makefile
+   scripts/proof-chain-lint.py (1)  called-from: start-session.sh,Makefile
+   scripts/proof-delta.sh (3)  called-from: end-session.sh,superend-session.sh,Makefile
+   scripts/proof-metrics-gate.py (2)  called-from: Makefile
+   scripts/proof-obligations.py (2)  called-from: Makefile
+   scripts/push-dashboard.sh (4)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/query-history.py (4)  called-from: Makefile
+   scripts/reclassify-unblocked.py (7)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/regime-detect.py (10)  called-from: Makefile,session-loop.sh
+   scripts/register-axiom-discharged.py (7)  called-from: Makefile
+   scripts/release-audit.py (5)  called-from: Makefile
+   scripts/render-figure1-bootstrap.py (2)  called-from: -
+   scripts/render-figure1-gup.py (3)  called-from: -
+   scripts/render-figure1-riemann.py (5)  called-from: -
+   scripts/render-figure1-yang-mills.py (2)  called-from: -
+   scripts/research-target.py (3)  called-from: -
+   scripts/retrospective.py (1)  called-from: end-session.sh,Makefile
+   scripts/session-loop.sh (4)  called-from: end-session.sh,Makefile
+   scripts/session-vitals.py (2)  called-from: -
+   scripts/session_helpers.py (3)  called-from: end-session.sh,start-session.sh
+   scripts/setup-worktree.sh (4)  called-from: -
+   scripts/smoke-session-svg.py (6)  called-from: end-session.sh,Makefile,session-loop.sh
+   scripts/sorry-db-guard.sh (20)  called-from: -
+   scripts/sorry-scan.sh (13)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/start-parallel-session.sh (1)  called-from: Makefile
+   scripts/start-session.sh (5)  called-from: end-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/statement-audit-scaffold.py (3)  called-from: Makefile
+   scripts/status.sh (4)  called-from: Makefile
+   scripts/strategy-card.py (2)  called-from: -
+   scripts/strategy-index.py (3)  called-from: end-session.sh,Makefile
+   scripts/structure-field-audit.py (2)  called-from: end-session.sh,start-session.sh,Makefile,push-dashboard.sh
+   scripts/superend-session.sh (8)  called-from: end-session.sh,Makefile
+   scripts/svg_physics_common.py (3)  called-from: -
+   scripts/target-knowledge.py (3)  called-from: start-session.sh,Makefile
+   scripts/tautology-audit.py (2)  called-from: end-session.sh,start-session.sh,Makefile,push-dashboard.sh
+   scripts/triage-statements.py (2)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/trust-factor.py (4)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/update-claude-context.sh (1)  called-from: end-session.sh,start-session.sh,superend-session.sh
+   scripts/update-doc-state.py (3)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+   scripts/update-sorry.py (5)  called-from: end-session.sh,Makefile,session-loop.sh
+   scripts/vacuous-axiom-audit.py (1)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/validate-deps.py (7)  called-from: start-session.sh,superend-session.sh,Makefile
+   scripts/validate-statements.py (2)  called-from: end-session.sh,Makefile
+======== .sorry-db.prev-briefing
+   scripts/calibration-delta.py (2)  called-from: -
+   scripts/compose-briefing.py (5)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/detect-modesty-drift.py (1)  called-from: Makefile
+======== .statement-validation.json
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/end-session.sh (2)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/meta-orchestrator.py (4)  called-from: -
+   scripts/validate-statements.py (1)  called-from: end-session.sh,Makefile
+======== .strategy-index.json
+   scripts/_atomic_json.py (1)  called-from: -
+   scripts/_session-lib.sh (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/analytics-audit.sh (1)  called-from: Makefile
+   scripts/audit-state-paths.py (2)  called-from: superend-session.sh,Makefile
+   scripts/briefing-self-audit.py (1)  called-from: end-session.sh,start-session.sh
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/freshness-watchdog.py (2)  called-from: start-session.sh,Makefile
+   scripts/generate-auto-journal.py (2)  called-from: end-session.sh,session-loop.sh
+   scripts/knowledge-query.py (2)  called-from: Makefile
+   scripts/parallel-prove.sh (2)  called-from: Makefile
+   scripts/proof-obligations.py (1)  called-from: Makefile
+   scripts/push-dashboard.sh (3)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/strategy-card.py (2)  called-from: -
+   scripts/strategy-index.py (2)  called-from: end-session.sh,Makefile
+======== .sysmetrics.lock
+   scripts/emit-sysmetrics.py (1)  called-from: superend-session.sh,Makefile
+======== .temporal-state.json
+   Makefile (1)  called-from: end-session.sh,start-session.sh,superend-session.sh,session-loop.sh
+   scripts/governance-state.py (3)  called-from: end-session.sh,start-session.sh,Makefile
+   scripts/start-session.sh (2)  called-from: end-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/temporal-check.sh (2)  called-from: start-session.sh,Makefile
+======== .totalised-operator-axiom-report.json
+   scripts/detect-totalised-operator-axiom.py (2)  called-from: Makefile
+======== .triage-report.json
+   scripts/_atomic_json.py (1)  called-from: -
+   scripts/analytics-audit.sh (1)  called-from: Makefile
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/briefing-self-audit.py (1)  called-from: end-session.sh,start-session.sh
+   scripts/contagion-priority.py (1)  called-from: end-session.sh,start-session.sh,Makefile,push-dashboard.sh
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/parallel-prove.sh (1)  called-from: Makefile
+   scripts/proof-obligations.py (1)  called-from: Makefile
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/triage-statements.py (1)  called-from: end-session.sh,start-session.sh,Makefile
+======== .trust-factors.json
+   scripts/compose-briefing.py (2)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/end-session.sh (2)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/llm-narrative-synthesis.py (1)  called-from: -
+   scripts/start-session.sh (2)  called-from: end-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/trust-factor.py (4)  called-from: end-session.sh,start-session.sh,Makefile
+======== .trust-factors.prev.json
+   scripts/trust-factor.py (1)  called-from: end-session.sh,start-session.sh,Makefile
+======== .trust-weighted.json
+   scripts/compute-trust-weighted.py (2)  called-from: end-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+======== .unused-hypothesis-report.json
+   scripts/audit-state-paths.py (1)  called-from: superend-session.sh,Makefile
+   scripts/build-decl-index.py (1)  called-from: refresh-dashboard-metrics.sh,deploy-dashboard.sh
+   scripts/compose-briefing.py (1)  called-from: end-session.sh,start-session.sh,session-loop.sh
+   scripts/detect-unused-hypothesis.py (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/superend-session.sh (1)  called-from: end-session.sh,Makefile
+   scripts/trust-factor.py (3)  called-from: end-session.sh,start-session.sh,Makefile
+======== .warrant-empty-report.json
+   scripts/classify-proof-kind.py (1)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/detect-warrant-empty.py (3)  called-from: Makefile
+   scripts/zero-consumer-scan.py (2)  called-from: -
+======== .witness-depth-report.json
+   scripts/detect-witness-depth.py (2)  called-from: end-session.sh,Makefile
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/trust-factor.py (3)  called-from: end-session.sh,start-session.sh,Makefile
+======== data/experiment-benchmark.json
+   scripts/atlas_format.py (1)  called-from: -
+   scripts/build-proof-atlas.py (6)  called-from: Makefile,deploy-dashboard.sh
+   scripts/check-doc-freshness.py (4)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+   scripts/end-session.sh (1)  called-from: start-session.sh,superend-session.sh,Makefile,push-dashboard.sh,session-loop.sh
+   scripts/extract-experiment-benchmark.py (4)  called-from: end-session.sh,start-session.sh,Makefile,refresh-dashboard-metrics.sh
+   scripts/graph-audit.py (3)  called-from: Makefile
+   scripts/paper-numbers.py (2)  called-from: -
+   scripts/plausible-plays.py (3)  called-from: -
+   scripts/push-dashboard.sh (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile,deploy-dashboard.sh
+   scripts/regime-detect.py (1)  called-from: Makefile,session-loop.sh
+   scripts/update-doc-state.py (2)  called-from: end-session.sh,start-session.sh,superend-session.sh,Makefile
+======== data/progress-evidence.json
+   scripts/build-progress-observatory.py (1)  called-from: refresh-dashboard-metrics.sh

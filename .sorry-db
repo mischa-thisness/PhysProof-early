@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-25T19:21:29.156698",
+  "generated": "2026-10-04T17:29:25.623116",
   "stats": {
     "total": 8,
     "open": 7,
@@ -5213,7 +5213,9 @@
       "blocked_by": [
         "borel_pvm"
       ],
-      "blocks": [],
+      "blocks": [
+        "borel_grade_unbounded"
+      ],
       "attempts": 2,
       "last_attempt": "2026-08-01T20:30:06.570112",
       "last_attempt_notes": "[success] direct:density-law-absorbs-the-pole: CLOSED pure-kernel in one session. The priced truncation ladder was never needed: at sqrt-S-shifted states the \u00a75 density law gives (1-t\u00b2)\u00b7phi(t) = t\u00b7sqrt(1-t\u00b2), bounded continuous, so RMK applies directly; operator side via self-adjoint cfc mover + cfcApply_mul/congr + cutoff strip; polarization free (offDiagIntegralB is defined as the four-diagonal combination; hand-rolled inner_map_polarization for T.toFun compiled first try). \u00a716 of BoundedTransformLift.lean + closure in SpectralUniqueness.lean.",
@@ -5264,7 +5266,9 @@
       "blocked_by": [
         "borel_pvm"
       ],
-      "blocks": [],
+      "blocks": [
+        "borel_grade_unbounded"
+      ],
       "attempts": 7,
       "last_attempt": "2026-08-02T02:55:56.532429",
       "last_attempt_notes": "[success] parallel:r5-full-ladder-stage4-closed: CLOSED pure-kernel, fourth worktree shift, full ladder no fallback: resolvent lower bound (norm-sq splits, cross term dies by symmetry-realness) -> dense range at every nonreal z (annihilator + A1-prime at conj z; no surjectivity needed) -> resolvent agreement (Continuous.ext_on) -> DCT sampled-sum bridge -> the in-house Poisson engine (arctan FTC + intervalIntegral_integral_swap Fubini + 5-case DCT limit + the symmetric-shrink boundary solution: moving-endpoint atoms vanish by summability) -> Measure.ext_of_Icc (the drawer held the key stone) -> diagonal-direct assembly (no polarization needed) -> BorelPVM.ext -> sorry replaced. spectral_theoremB (exists-unique, Stage-5 front theorem) added in the same motion. Probe: dirac 1 = the constructed lift for idOp BY UNIQUENESS \u2014 the s774 counterexample story closes on its positive twin.",
@@ -8033,7 +8037,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 118] [success] THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-      "line": 4519,
+      "line": 4521,
       "missing_typeclasses": [],
       "name": "theorem sum_norm_sq_proj_mono",
       "reference": "",
@@ -8316,7 +8320,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T00:00:00",
       "last_attempt_notes": "[session 157] [success] hypothesis generalization + Finset.sum_congr",
-      "line": 1091,
+      "line": 1092,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_eq_of_proj_Ico_eq",
       "reference": "",
@@ -8364,7 +8368,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] dyadic sample points",
-      "line": 1255,
+      "line": 1256,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_product_eq_h",
       "reference": "",
@@ -8595,7 +8599,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 1842,
+      "line": 1843,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "reference": "",
@@ -9121,7 +9125,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T16:55:12.772135",
       "last_attempt_notes": "",
-      "line": 274,
+      "line": 281,
       "missing_typeclasses": [],
       "name": "def generator",
       "reference": "[Reed & Simon Vol I, Theorem VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -9169,7 +9173,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(t) preserves inner products",
-      "line": 784,
+      "line": 791,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryOp_inner_preserving",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9217,7 +9221,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(-t) is right inverse",
-      "line": 823,
+      "line": 830,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryOp_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9265,7 +9269,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] group law U(s+t) = U(s)U(t)",
-      "line": 864,
+      "line": 871,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_map_add",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9312,7 +9316,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(0) = I",
-      "line": 888,
+      "line": 895,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_map_zero",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9360,7 +9364,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-01T00:00:00",
       "last_attempt_notes": "[session 121] [success] weak\u2192strong: \u2016U(h)x-x\u2016\u00b2 = 2\u2016x\u2016\u00b2 - 2Re\u27e8x,U(h)x\u27e9 \u2192 0. **PROVED.**",
-      "line": 950,
+      "line": 957,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9407,7 +9411,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T15:54:17.866058",
       "last_attempt_notes": "[session 75] [success] (from journal)",
-      "line": 1209,
+      "line": 1216,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_inner_continuous",
       "reference": "Reed & Simon Vol. I, Thm VII.2 + VIII.8",
@@ -9555,7 +9559,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T23:11:26.036160",
       "last_attempt_notes": "",
-      "line": 2329,
+      "line": 2483,
       "missing_typeclasses": [],
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9603,7 +9607,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 94] [success] 65 lines. Time-reversal G'(t)=G(-t), Stone quotient t\u207b\u00b9\u2192-(\u2212t)\u207b\u00b9, domain transfer G'.gen = -G.gen.",
-      "line": 2547,
+      "line": 2701,
       "missing_typeclasses": [],
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9619,7 +9623,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2774,
+      "line": 2928,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -9656,7 +9660,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3343,
+      "line": 3639,
       "name": "theorem stones_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "stones_theorem_unconditional",
@@ -35535,7 +35539,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 85] [success] \u03b5-ball contradiction",
-      "line": 200,
+      "line": 201,
       "missing_typeclasses": [],
       "name": "theorem spectrum_avoids_gap",
       "reference": "Reed & Simon Vol I, Thm VII.2 (spectrum = support of spectral measure)",
@@ -35584,7 +35588,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 83] [success] structural, depends on spectrum_avoids_gap",
-      "line": 254,
+      "line": 255,
       "missing_typeclasses": [],
       "name": "theorem it_from_bit_bridge",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
@@ -35638,7 +35642,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 678,
+      "line": 673,
       "name": "theorem bit_implies_it_unconditional",
       "kind": "theorem",
       "decl_name": "bit_implies_it_unconditional",
@@ -41396,6 +41400,22 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "id": "borel_grade_unbounded",
+      "label": "Unbounded Borel spectral calculus",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "borel_grade_calculus"
+      ],
+      "desc": "Constructs unbounded spectral operators on their genuine square-integrability domains and proves self-adjointness for real measurable symbols, identifying the Borel, all-sets truncation and clamp constructions.",
+      "relevance": "Gives the operator-form spectral theorem and a bijection between Borel PVMs and self-adjoint operators on nontrivial Hilbert spaces. It does not prove the Stone group correspondence or retire the all-sets spectral-existence axiom.",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
       "body": "# Borel-grade projection-valued measures\n\n`BorelPVM H` restricts the `proj` field to measurable sets \u2014 the honest home\nof the spectral theorem. Stage 0 of the spectral general-case program.",
       "id": "borel_pvm",
@@ -41434,6 +41454,25 @@
           "type": "source"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean",
+      "id": "borel_spectral_support",
+      "label": "Spectral support from resolvents",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [
+        "bf_bridge"
+      ],
+      "blockedBy": [
+        "borel_grade_unbounded",
+        "spectrum"
+      ],
+      "desc": "Proves that spectral projection vanishes on intervals outside an operator's spectrum, using the bounded resolvent and the genuine Borel integration domain.",
+      "relevance": "Removes the spectral-support assumption used by the reverse It-from-Bit bridge at its original signature. The legacy corollary assumes an existing all-sets spectral measure; it does not construct one or prove the Stone correspondence.",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -42916,7 +42955,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "body": "# Stone's Theorem: Self-Adjoint Operators and Unitary Groups\n\n## Research by Gemini\n\n**What it is:** It states that there is a strict 1-to-1 correspondence between strongly continuous one-parameter unitary groups $U(t)$ and self-adjoint operators $H$, specifically $U(t) = e^{-itH}$.\n\n**Role in PhysProof:** This formally bridges continuous time evolution in quantum systems with the Hamiltonian (energy) operator. It guarantees that if you have a valid time evolution, you have an observable energy.\n\nThis file states Stone's theorem, which establishes a bijective\ncorrespondence between self-adjoint operators on a Hilbert space and\nstrongly continuous one-parameter unitary groups.\n\n## Main definitions\n\n* `PhysProof.UnitaryOp` \u2014 a unitary operator preserving inner products.\n* `PhysProof.StronglyContUnitaryGroup` \u2014 a strongly continuous\n  one-parameter unitary group U(t) with U(0) = I, U(s+t) = U(s)U(t).\n* `PhysProof.StronglyContUnitaryGroup.generator` \u2014 the infinitesimal\n  generator A where Ax = lim_{t->0} (U(t)x - x)/(it).\n\n## Main results\n\n* `PhysProof.stones_theorem_forward_borel` \u2014 every self-adjoint A generates\n  a unitary group U(t) = e^{itA} (the measurable-grade `stones_theorem_forward`\n  was deleted s905, road-001 step A).\n* `PhysProof.stones_theorem_reverse` \u2014 every strongly continuous unitary\n  group has a self-adjoint generator.\n* `PhysProof.stones_theorem` \u2014 the full bijective correspondence.\n\n## Physics context\n\nStone's theorem is the mathematical foundation of quantum dynamics:\n- The Hamiltonian H (energy observable) is a self-adjoint operator\n- Time evolution is given by U(t) = e^{-iHt} (Schrodinger picture)\n- Stone's theorem guarantees this is a valid unitary evolution\n- Conversely, any unitary evolution comes from a Hamiltonian\n\nThe theorem also underlies:\n- Symmetries in QM (e.g., translations <-> momentum, rotations <-> angular momentum)\n- Noether's theorem in the quantum setting\n- The relationship between observables and symmetry generators\n\n-- gemini-suggest: use the uniqueness part of the `spectral_theorem` to prove that the generator of a unitary group is uniquely determined, which is essential for the bijective correspondence in Stone's theorem.\n-- STATUS: ACCEPTED \u2014 correct strategy pointer.\n\n## Connection to Yang-Mills\n\nStone's theorem connects the Yang-Mills Hamiltonian (a self-adjoint operator\nwhose spectrum encodes the mass gap) to unitary time evolution of the quantum\nfield theory. The mass gap \u0394 > 0 directly controls the decay rate of\ncorrelations: \u2016U(t)\u03c8 - \u03c8_vac\u27e8\u03c8_vac, \u03c8\u27e9\u2016 decays like e^{-\u0394|t|}, which is\nthe physical manifestation of massive particles.",
+      "body": "# Stone's Theorem: Self-Adjoint Operators and Unitary Groups\n\n## Research by Gemini\n\n**What it is:** It states that there is a strict 1-to-1 correspondence between strongly continuous one-parameter unitary groups $U(t)$ and self-adjoint operators $H$, specifically $U(t) = e^{-itH}$.\n\n**Role in PhysProof:** This formally bridges continuous time evolution in quantum systems with the Hamiltonian (energy) operator. It guarantees that if you have a valid time evolution, you have an observable energy.\n\nThis file states Stone's theorem, which establishes a bijective\ncorrespondence between self-adjoint operators on a Hilbert space and\nstrongly continuous one-parameter unitary groups.\n\n## Main definitions\n\n* `PhysProof.UnitaryOp` \u2014 a unitary operator preserving inner products.\n* `PhysProof.StronglyContUnitaryGroup` \u2014 a strongly continuous\n  one-parameter unitary group U(t) with U(0) = I, U(s+t) = U(s)U(t).\n* `PhysProof.StronglyContUnitaryGroup.generator` \u2014 the infinitesimal\n  generator A where Ax = lim_{t->0} (U(t)x - x)/(it).\n\n## Main results\n\n* `PhysProof.BorelPVM.unitaryGroup` \u2014 native Borel spectral evolution U(t) = e^{itA}.\n* `PhysProof.BorelPVM.unitaryGroup_generator` \u2014 exact generator and domain identification.\n* `PhysProof.stones_theorem_forward_nativeBorel` \u2014 every self-adjoint operator\n  on a nontrivial Hilbert space generates that evolution.\n* `PhysProof.stones_theorem_reverse` \u2014 every strongly continuous unitary\n  group has a self-adjoint generator.\n* `PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq` \u2014 equal generators\n  determine equal groups, proved independently of the full Stone bijection.\n* `PhysProof.stones_theorem_unconditional` \u2014 the full bijective correspondence.\n* `PhysProof.stones_theorem` \u2014 the historical conditional-form reduction lemma.\n\n## Physics context\n\nStone's theorem is the mathematical foundation of quantum dynamics:\n- The Hamiltonian H (energy observable) is a self-adjoint operator\n- Time evolution is given by U(t) = e^{-iHt} (Schrodinger picture)\n- Stone's theorem guarantees this is a valid unitary evolution\n- Conversely, any unitary evolution comes from a Hamiltonian\n\nThe theorem also underlies:\n- Symmetries in QM (e.g., translations <-> momentum, rotations <-> angular momentum)\n- Noether's theorem in the quantum setting\n- The relationship between observables and symmetry generators\n\n-- gemini-suggest: use the uniqueness part of the `spectral_theorem` to prove that the generator of a unitary group is uniquely determined, which is essential for the bijective correspondence in Stone's theorem.\n-- STATUS: ACCEPTED \u2014 correct strategy pointer.\n\n## Connection to Yang-Mills\n\nStone's theorem connects the Yang-Mills Hamiltonian (a self-adjoint operator\nwhose spectrum encodes the mass gap) to unitary time evolution of the quantum\nfield theory. Real-time unitary evolution preserves norms, including the norm\nof an excitation orthogonal to an invariant vacuum. Exponential suppression\nbelongs to imaginary-time evolution: if H is nonnegative, the vacuum has energy\nzero, and the spectrum on its orthogonal complement lies in [\u0394, \u221e), then\ne^{-tH} contracts that subspace by at most e^{-t\u0394} for t \u2265 0. This module proves\nthe real-time Stone correspondence; it does not assert that imaginary-time bound.",
       "id": "stones_thm",
       "label": "Stone's Theorem",
       "phase": 1,
@@ -42931,7 +42970,7 @@
       "milestone": true,
       "desc": "Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}",
       "relevance": "Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.",
-      "diffRationale": "Forward direction uses the spectral theorem to define e^{itA} = \u222b e^{it\u03bb} dE(\u03bb). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A\u00b1i)=H (Bochner integral). 0 sorry tokens (stale \"3 sorrys\" claim corrected 2026-06-11 audit): inner_continuous is fully proved from strong continuity; spectralGenerator_extends and stones_theorem keep their s209 CONDITIONAL-FORM hypotheses as reduction lemmas, but since s797 the Stone-quotient dominated-convergence hypothesis is DISCHARGED at the spectral group (stone_quotient_L2_convergence + stone_quotient_tendsto, via the clamp calculus and the Borel scalar spectral measure; unconditional corollaries spectralGenerator_extends_unconditional / spectralGenerator_restriction_unconditional / stones_theorem_forward_unconditional, zero new axioms); stones_theorem_unconditional closed s250 via case-split + the Mathlib-debt axiom stones_theorem_bijection_nontrivial_axiom. Strong continuity of spectral unitary group is proved (weak\u2192strong lifting via \u2016U(h)x-x\u2016\u00b2=2\u2016x\u2016\u00b2-2Re\u27e8x,U(h)x\u27e9).",
+      "diffRationale": "Full Stone correspondence is pure kernel (s914). Native BorelPVM exponential calculus gives the unitary group, scalar L\u00b2 dominated convergence gives its generator on the entire second-moment domain, and maximal self-adjointness proves exact operator equality. The independent generator uniqueness theorem packages the bijection. The former stones_theorem_bijection_nontrivial_axiom is now a theorem with its original name and statement preserved. Legacy conditional forms remain valid reduction lemmas.",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
@@ -42995,7 +43034,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -55913,7 +55952,7 @@
           "type": "mathlib"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },

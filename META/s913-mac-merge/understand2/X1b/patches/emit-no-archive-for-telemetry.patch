@@ -1,0 +1,26 @@
+--- a/scripts/emit.sh	2026-10-04 17:54:13.843160525 -0600
++++ b/scripts/emit.sh	2026-10-04 17:54:13.860352742 -0600
+@@ -730,9 +730,20 @@
+ 
+ # The immutable archive is the durable record; queue retries reuse this exact
+ # payload and event_id. An unknown author/session stays unassigned.
+-if ! PAYLOAD=$(printf '%s' "$PAYLOAD" | python3 "$DIR/session-record.py" --root "$PROJECT_DIR" archive-event); then
+-    echo "emit.sh: ERROR — event archive failed; no network delivery attempted" >&2
+-    exit 1
++#
++# s913 merge (Linux seat): the metrics channel is NOT archived. It is gauge
++# telemetry (context / limits / vitals / sysmetrics / inverter), not an
++# authored observation, and on the Linux seat two daemons emit it about four
++# times a minute (emit-sysmetrics.py -> `emit.sh --stats`, push-inverter.sh).
++# Archiving it wrote ~5,700 create-only JSON files a day into the tracked
++# JOURNAL/events/ tree and pushed every authored event out of the 4000-event
++# window that build-session-continuity.py publishes. Telemetry is still logged
++# to activity.log and still sent; it simply carries no event_id.
++if [ "$CHANNEL" != "metrics" ]; then
++    if ! PAYLOAD=$(printf '%s' "$PAYLOAD" | python3 "$DIR/session-record.py" --root "$PROJECT_DIR" archive-event); then
++        echo "emit.sh: ERROR — event archive failed; no network delivery attempted" >&2
++        exit 1
++    fi
+ fi
+ if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then exit 0; fi
+ case "$DASH_URL" in https://*) ;; *) exit 0 ;; esac

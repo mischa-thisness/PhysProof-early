@@ -15,8 +15,12 @@
 //                                            # papers index instead of the SPA)
 //
 // Requires: npm install (in this directory) to get puppeteer.
+// Browser: normal Puppeteer config/env/cache first; installed stable Chrome is
+// a fallback only for an absent, unpinned default Chrome cache. An explicit
+// PUPPETEER_EXECUTABLE_PATH, configured executable, version, or Firefox wins.
 
 const { spawn } = require('child_process');
+const fs = require('fs');
 const path = require('path');
 
 // ---------------------------------------------------------------------------
@@ -158,7 +162,7 @@ function setupRequestInterception(page) {
     // 2. Launch Puppeteer
     // ------------------------------------------------------------------
     console.log('Launching headless browser ...');
-    browser = await puppeteer.launch({
+    const launchOptions = {
       headless: true,
       args: [
         '--no-sandbox',
@@ -167,7 +171,22 @@ function setupRequestInterception(page) {
         '--disable-gpu',
         '--use-gl=swiftshader',
       ],
-    });
+    };
+    const browserConfig = puppeteer.default.configuration;
+    if (!browserConfig.executablePath && browserConfig.defaultBrowser === 'chrome'
+        && !browserConfig.chrome?.version && !fs.existsSync(puppeteer.executablePath())) {
+      try {
+        // Puppeteer knows the installed stable Chrome path on macOS, Linux,
+        // and Windows. Do not retry a failed launch with a different browser:
+        // an explicit bad path/version or an actual crash must remain visible.
+        launchOptions.executablePath = puppeteer.executablePath('chrome');
+        console.log(`Cached Chrome unavailable; using installed Chrome: ${launchOptions.executablePath}`);
+      } catch {
+        // No system Chrome: let Puppeteer report its normal missing-browser
+        // diagnostic. The deploy gate will reject this nonzero/zero-test run.
+      }
+    }
+    browser = await puppeteer.launch(launchOptions);
     const page = await browser.newPage();
     // Collect uncaught page errors from the very first navigation. This
     // listener used to be registered in section 7b — after goto + the 5 s
@@ -458,8 +477,8 @@ function setupRequestInterception(page) {
     // the page must enter its honest "not published" state without throwing;
     // the same-origin /atlas/atlas.<hash>.js script passes through. Headless
     // Chrome here runs SwiftShader, so a WebGL2 context may or may not exist —
-    // ATLAS-06 only reports the tier. Assertion names deliberately avoid the
-    // three tokens deploy-dashboard.sh Layer 3 greps for the core gate.
+    // ATLAS-06 only reports the tier. The deploy gate rejects hard failures;
+    // checks affected by intentionally blocked CDN/API calls stay soft.
     const atlasErrors = [];
     const atlasErrHandler = (err) => atlasErrors.push(String((err && err.message) || err));
     page.on('pageerror', atlasErrHandler);
@@ -537,9 +556,9 @@ function setupRequestInterception(page) {
     // ------------------------------------------------------------------
     console.log('\n--- Smoke Test Results ---');
     // Hard assertions print FAIL and set the exit code; assertions marked
-    // soft print WARN and never gate. deploy-dashboard.sh Layer 3 greps the
-    // '#app-shell'/'#header'/'#content' lines for the string FAIL, so the
-    // structural checks must stay hard (no --soft) in the deploy invocation.
+    // soft print WARN and never gate. deploy-dashboard.sh Layer 3 requires
+    // these structural PASS lines, the completion summary, and exit 0, so
+    // keep this output contract and run without --soft for deployment.
     let warnCount = 0;
     for (const r of results) {
       const isWarn = !r.pass && r.soft;

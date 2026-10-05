@@ -1,0 +1,123 @@
+....EE.EEEEE..........E
+======================================================================
+ERROR: test_real_914_excludes_completed_predictions (__main__.CarryForwardTests.test_real_914_excludes_completed_predictions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/tests/test-session-workflow.py", line 37, in test_real_914_excludes_completed_predictions
+    items = carry.extract_block((ROOT / 'JOURNAL/session-914.md').read_text())
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/JOURNAL/session-914.md'
+
+======================================================================
+ERROR: test_real_915_includes_prose (__main__.CarryForwardTests.test_real_915_includes_prose)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/tests/test-session-workflow.py", line 42, in test_real_915_includes_prose
+    items = carry.extract_block((ROOT / 'JOURNAL/session-915.md').read_text())
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/JOURNAL/session-915.md'
+
+======================================================================
+ERROR: test_honest_not_applicable_is_not_placeholder (__main__.JournalDiagnosticsTests.test_honest_not_applicable_is_not_placeholder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/tests/test-session-workflow.py", line 131, in test_honest_not_applicable_is_not_placeholder
+    path = self.journal((ROOT / 'JOURNAL/session-913.md').read_text() + '\nNo new patterns this session; the existing argument sufficed.\n')
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/JOURNAL/session-913.md'
+
+======================================================================
+ERROR: test_invalid_gloss_fails_content_gate (__main__.JournalDiagnosticsTests.test_invalid_gloss_fails_content_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/tests/test-session-workflow.py", line 125, in test_invalid_gloss_fails_content_gate
+    path = self.journal((ROOT / 'JOURNAL/session-913.md').read_text().replace('Analogy confidence: 87/100', 'Analogy confidence: 101/100'))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/JOURNAL/session-913.md'
+
+======================================================================
+ERROR: test_one_target_does_not_need_four_calibrations_or_five_bullets (__main__.JournalDiagnosticsTests.test_one_target_does_not_need_four_calibrations_or_five_bullets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/tests/test-session-workflow.py", line 110, in test_one_target_does_not_need_four_calibrations_or_five_bullets
+    text = (ROOT / 'JOURNAL/session-913.md').read_text()
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/JOURNAL/session-913.md'
+
+======================================================================
+ERROR: test_real_placeholder_fails_content_gate (__main__.JournalDiagnosticsTests.test_real_placeholder_fails_content_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/tests/test-session-workflow.py", line 119, in test_real_placeholder_fails_content_gate
+    path = self.journal((ROOT / 'JOURNAL/session-913.md').read_text() + '\n(Edit with actual evidence)\n')
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/JOURNAL/session-913.md'
+
+======================================================================
+ERROR: test_validator_does_not_require_proved_and_advanced (__main__.JournalDiagnosticsTests.test_validator_does_not_require_proved_and_advanced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/tests/test-session-workflow.py", line 135, in test_validator_does_not_require_proved_and_advanced
+    text = (ROOT / 'JOURNAL/session-913.md').read_text()
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/JOURNAL/session-913.md'
+
+======================================================================
+ERROR: test_real_records_drive_briefing_dispositions_and_closeout (__main__.WorkflowLifecycleTests.test_real_records_drive_briefing_dispositions_and_closeout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/tests/test-session-workflow.py", line 187, in test_real_records_drive_briefing_dispositions_and_closeout
+    journal.write_text((ROOT / 'JOURNAL/session-913.md').read_text())
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/merged/JOURNAL/session-913.md'
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.059s
+
+FAILED (errors=8)

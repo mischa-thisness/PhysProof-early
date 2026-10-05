@@ -1,0 +1,926 @@
+{
+ "n_ours": 149,
+ "n_theirs": 57,
+ "n_shared": 54,
+ "identical_full_text": [
+  "PhysProof.BorelPVM.scalarPVMMeasureB_add_le",
+  "PhysProof.BorelPVM.scalarPVMMeasureB_zero_state",
+  "PhysProof.BorelPVM.unbDomainB",
+  "PhysProof.BorelPVM.mem_unbDomainB",
+  "PhysProof.BorelPVM.tendsto_tail_integral_measure",
+  "PhysProof.BorelPVM.cauchySeq_offDiagOpB_symTrunc",
+  "PhysProof.BorelPVM.unbOpB",
+  "PhysProof.BorelPVM.tendsto_unbOpB",
+  "PhysProof.BorelPVM.unbOpB_add",
+  "PhysProof.BorelPVM.unbOpB_smul",
+  "PhysProof.BorelPVM.mem_unbDomainB_of_bounded",
+  "PhysProof.BorelPVM.unbOpB_eq_offDiagOpB",
+  "PhysProof.BorelPVM.integrable_of_mem_unbDomainB",
+  "PhysProof.BorelPVM.tendsto_integral_symTruncB",
+  "PhysProof.BorelPVM.tendsto_offDiagIntegralB_symTrunc",
+  "PhysProof.BorelPVM.inner_unbOpB",
+  "PhysProof.BorelPVM.inner_unbOpB_self",
+  "PhysProof.BorelPVM.unbOpB_symmetric",
+  "PhysProof.BorelPVM.proj_mem_unbDomainB",
+  "PhysProof.BorelPVM.tendsto_proj_of_monotone_univB",
+  "PhysProof.BorelPVM.unbDomainB_dense",
+  "PhysProof.BorelPVM.unbOperatorB",
+  "PhysProof.BorelPVM.norm_idℂ_sq",
+  "PhysProof.BorelPVM.idℂ_real",
+  "PhysProof.BorelPVM.spectral_theoremB_operator",
+  "PhysProof.BorelPVM.idOp_eq_unbOperatorB_dirac_one",
+  "PhysProof.BorelPVM.idOp_ne_unbOperatorB_dirac_neg",
+  "PhysProof.BorelPVM.unbOpB_proj_symBddSet",
+  "PhysProof.BorelPVM.mem_unbDomainB_of_adjoint",
+  "PhysProof.BorelPVM.unbOperatorB_isSelfAdjoint",
+  "PhysProof.BorelPVM.norm_unbOpB_sq",
+  "PhysProof.BorelPVM.representsBW_unbOperatorB",
+  "PhysProof.BorelPVM.representsBW_of_eq_unbOperatorB",
+  "PhysProof.BorelPVM.spectral_correspondenceB",
+  "PhysProof.ProjectionValuedMeasure.scalarPVMMeasure_eq_toBorelPVM",
+  "PhysProof.ProjectionValuedMeasure.offDiagIntegral_eq_toBorelPVM",
+  "PhysProof.ProjectionValuedMeasure.pvmBorelOp_eq_offDiagOpB",
+  "PhysProof.ProjectionValuedMeasure.pvmUnbDomain_eq_unbDomainB",
+  "PhysProof.ProjectionValuedMeasure.pvmUnbOp_eq_unbOpB",
+  "PhysProof.ProjectionValuedMeasure.pvmUnbOperator_eq_unbOperatorB",
+  "PhysProof.ProjectionValuedMeasure.pvmUnbOperator_isSelfAdjoint",
+  "PhysProof.ProjectionValuedMeasure.clampIntegral_eq_pvmBorelOp",
+  "PhysProof.ProjectionValuedMeasure.norm_clampIntegral_apply_sq",
+  "PhysProof.ProjectionValuedMeasure.norm_clampId_sub_symTrunc_le",
+  "PhysProof.ProjectionValuedMeasure.tendsto_clampIntegral_pvmUnbOp",
+  "PhysProof.ProjectionValuedMeasure.clampedIntegralUnbounded_eq_pvmUnbOperator",
+  "PhysProof.pvmRepresentsC_iff_pvmRepresentsBorel",
+  "PhysProof.eq_of_pvmRepresentsBorel",
+  "PhysProof.SpectralMeasure.representsBW_toBorelPVM",
+  "PhysProof.SpectralMeasure.toBorelPVM_eq_lift",
+  "PhysProof.SpectralMeasure.ofBorelCalculus",
+  "PhysProof.SpectralMeasure.representsBorel_of_structure"
+ ],
+ "same_sig_diff_body": [
+  "PhysProof.BorelPVM.eq_unbOperatorB_of_representsBW",
+  "PhysProof.ProjectionValuedMeasure.mem_clampDomain_iff_integrable"
+ ],
+ "diff_sig": [],
+ "ours_only": [
+  "PhysProof.BorelPVM.unbDomainB_eq_top_of_bounded",
+  "PhysProof.BorelPVM.unbOperatorB_eq_ofContinuousLinearMap",
+  "PhysProof.BorelPVM.eq_unbOperatorB_of_dom_tie",
+  "PhysProof.BorelPVM.iIdℂ",
+  "PhysProof.BorelPVM.iIdℂ_measurable",
+  "PhysProof.BorelPVM.iIdℂ_not_real",
+  "PhysProof.BorelPVM.mem_unbDomainB_dirac_iIdℂ",
+  "PhysProof.BorelPVM.inner_unbOpB_dirac_iIdℂ",
+  "PhysProof.BorelPVM.unbOperatorB_dirac_iIdℂ_not_selfAdjoint",
+  "PhysProof.BorelPVM.adjointDomain_dirac_iIdℂ_eq_top",
+  "PhysProof.BorelPVM.representsBW_iff_dom_tie",
+  "PhysProof.BorelPVM.isSelfAdjoint_of_dom_tie",
+  "PhysProof.ProjectionValuedMeasure.pvmUnbOperator_eq_ofContinuousLinearMap",
+  "PhysProof.ProjectionValuedMeasure.integrable_sq_of_mem_clampDomain",
+  "PhysProof.ProjectionValuedMeasure.clampedIntegralUnbounded_eq_unbOperatorB",
+  "PhysProof.eq_unbOperatorB_of_spectralMeasure",
+  "PhysProof.SpectralMeasure.ofBorelCalculus_pvm",
+  "PhysProof.pvmUnbFunctionalCalculus_eq_unbOperatorB",
+  "PhysProof.pvmUnbFunctionalCalculus_eq_lift",
+  "PhysProof.diagOpMax_representsBW",
+  "PhysProof.diagOpMax_eq_unbOperatorB",
+  "PhysProof.diagGapOperator_eq_unbOperatorB",
+  "PhysProof.diagOnBasis_eq_offDiagOpB",
+  "PhysProof.BothSlotsControl.lamC",
+  "PhysProof.BothSlotsControl.lamC_zero",
+  "PhysProof.BothSlotsControl.EC",
+  "PhysProof.BothSlotsControl.fsq",
+  "PhysProof.BothSlotsControl.fsq_measurable",
+  "PhysProof.BothSlotsControl.x0",
+  "PhysProof.BothSlotsControl.x0_apply_zero",
+  "PhysProof.BothSlotsControl.x0_apply_ne",
+  "PhysProof.BothSlotsControl.norm_x0",
+  "PhysProof.BothSlotsControl.y_memℓp",
+  "PhysProof.BothSlotsControl.yC",
+  "PhysProof.BothSlotsControl.yC_apply",
+  "PhysProof.BothSlotsControl.EC_proj_apply",
+  "PhysProof.BothSlotsControl.EC_proj_x0",
+  "PhysProof.BothSlotsControl.scalarPVMMeasureB_EC_x0",
+  "PhysProof.BothSlotsControl.x0_mem",
+  "PhysProof.BothSlotsControl.unbOpB_EC_x0",
+  "PhysProof.BothSlotsControl.inner_yC_x0",
+  "PhysProof.BothSlotsControl.not_integrable_fsq",
+  "PhysProof.BothSlotsControl.offDiagIntegralB_EC_yC_x0",
+  "PhysProof.BothSlotsControl.yC_not_mem",
+  "PhysProof.BorelPVM.inner_unbOpB_y_arbitrary_false",
+  "PhysProof.BorelPVM.inner_unbOpB_y_offdomain_witness",
+  "PhysProof.BorelPVM.scalarPVMMeasureB_eq_zero_of_proj_zero",
+  "PhysProof.BorelPVM.proj_eq_zero_of_forall_measure_zero",
+  "PhysProof.BorelPVM.proj_eq_zero_of_forall_apply",
+  "PhysProof.BorelPVM.Ioo_subset_symBddSet_idℂ",
+  "PhysProof.BorelPVM.proj_symBddSet_proj_of_subset",
+  "PhysProof.BorelPVM.proj_mem_unbDomainB_of_subset",
+  "PhysProof.BorelPVM.norm_unbOpB_idℂ_sub_smul_le_of_band",
+  "PhysProof.BorelPVM.exists_band_proj_zero_of_mem_resolventSet",
+  "PhysProof.BorelPVM.proj_Ioo_eq_zero_of_forall_band",
+  "PhysProof.BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet",
+  "PhysProof.ProjectionValuedMeasure.proj_eq_zero_of_subset_of_toBorelPVM",
+  "PhysProof.BorelPVM.cfcApply_eq_offDiagOpB_spectralBorelPVM",
+  "PhysProof.BoundedTransformLift.resolvent_eq_integralBoundedB_of_representsBW",
+  "PhysProof.BoundedTransformLift.resolvent_eq_integralBoundedB_of_representsBW'",
+  "PhysProof.BoundedTransformLift.resolvent_eq_offDiagOpB_of_representsBW",
+  "PhysProof.BoundedTransformLift.resolvent_eq_offDiagOpB_spectralBorelPVMUnbounded",
+  "PhysProof.BoundedTransformLift.unitClip",
+  "PhysProof.BoundedTransformLift.unitClip_apply_of_abs_le_one",
+  "PhysProof.BoundedTransformLift.norm_unitClip_le_one",
+  "PhysProof.BoundedTransformLift.invBoundedTransformFun_measurable",
+  "PhysProof.BoundedTransformLift.boundedTransformSymbol_measurable",
+  "PhysProof.BoundedTransformLift.norm_boundedTransformSymbol_le_one",
+  "PhysProof.BoundedTransformLift.inner_offDiagOpB_unitClip",
+  "PhysProof.BoundedTransformLift.boundedTransformClm_eq_offDiagOpB",
+  "PhysProof.BoundedTransformLift.boundedTransform_toClm_eq_offDiagOpB",
+  "PhysProof.BorelPVM.mul_bound_of_le",
+  "PhysProof.BorelPVM.indicator_mul_measurable",
+  "PhysProof.BorelPVM.indicator_mul_bound",
+  "PhysProof.BorelPVM.symTrunc_eq_indicator_mul",
+  "PhysProof.BorelPVM.scalarPVMMeasureB_offDiagOpB",
+  "PhysProof.BorelPVM.mem_unbDomainB_offDiagOpB",
+  "PhysProof.BorelPVM.offDiagOpB_mul_symTrunc",
+  "PhysProof.BorelPVM.offDiagOpB_unbOpB",
+  "PhysProof.BorelPVM.unbOpB_offDiagOpB",
+  "PhysProof.BorelPVM.bandInvSym",
+  "PhysProof.BorelPVM.bandInvSym_measurable",
+  "PhysProof.BorelPVM.bandInvSym_norm_le",
+  "PhysProof.BorelPVM.sub_mul_bandInvSym",
+  "PhysProof.BorelPVM.bandInvSym_mul_idℂ",
+  "PhysProof.BorelPVM.bandInvSym_mul_idℂ_norm_le",
+  "PhysProof.BorelPVM.bandInvSym_smul_measurable",
+  "PhysProof.BorelPVM.bandInvSym_smul_norm_le",
+  "PhysProof.BorelPVM.offDiagOpB_bandInvSym_mul_idℂ",
+  "PhysProof.BorelPVM.proj_compl_apply_of_proj_eq_zero",
+  "PhysProof.BorelPVM.mem_unbDomainB_bandInvSym",
+  "PhysProof.BorelPVM.bandInv_left_inverse",
+  "PhysProof.BorelPVM.bandInv_right_inverse",
+  "PhysProof.BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero",
+  "PhysProof.BorelPVM.mem_spectrum_unbOperatorB_idℂ_iff"
+ ],
+ "theirs_only": [
+  "PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq",
+  "PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2",
+  "PhysProof.integrable_sq_of_bddAbove_clampIntegrals"
+ ],
+ "kinds_shared": {
+  "PhysProof.BorelPVM.scalarPVMMeasureB_add_le": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.scalarPVMMeasureB_zero_state": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.unbDomainB": [
+   "def",
+   "def"
+  ],
+  "PhysProof.BorelPVM.mem_unbDomainB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.tendsto_tail_integral_measure": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.cauchySeq_offDiagOpB_symTrunc": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.unbOpB": [
+   "def",
+   "def"
+  ],
+  "PhysProof.BorelPVM.tendsto_unbOpB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.unbOpB_add": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.unbOpB_smul": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.mem_unbDomainB_of_bounded": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.unbOpB_eq_offDiagOpB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.integrable_of_mem_unbDomainB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.tendsto_integral_symTruncB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.tendsto_offDiagIntegralB_symTrunc": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.inner_unbOpB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.inner_unbOpB_self": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.unbOpB_symmetric": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.proj_mem_unbDomainB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.tendsto_proj_of_monotone_univB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.unbDomainB_dense": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.unbOperatorB": [
+   "def",
+   "def"
+  ],
+  "PhysProof.BorelPVM.norm_idℂ_sq": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.idℂ_real": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.eq_unbOperatorB_of_representsBW": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.spectral_theoremB_operator": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.idOp_eq_unbOperatorB_dirac_one": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.idOp_ne_unbOperatorB_dirac_neg": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.unbOpB_proj_symBddSet": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.mem_unbDomainB_of_adjoint": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.unbOperatorB_isSelfAdjoint": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_unbOpB_sq": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.representsBW_unbOperatorB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.representsBW_of_eq_unbOperatorB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.spectral_correspondenceB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.ProjectionValuedMeasure.scalarPVMMeasure_eq_toBorelPVM": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.ProjectionValuedMeasure.offDiagIntegral_eq_toBorelPVM": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.ProjectionValuedMeasure.pvmBorelOp_eq_offDiagOpB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.ProjectionValuedMeasure.pvmUnbDomain_eq_unbDomainB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.ProjectionValuedMeasure.pvmUnbOp_eq_unbOpB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.ProjectionValuedMeasure.pvmUnbOperator_eq_unbOperatorB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.ProjectionValuedMeasure.pvmUnbOperator_isSelfAdjoint": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.ProjectionValuedMeasure.clampIntegral_eq_pvmBorelOp": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.ProjectionValuedMeasure.norm_clampIntegral_apply_sq": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.ProjectionValuedMeasure.mem_clampDomain_iff_integrable": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.ProjectionValuedMeasure.norm_clampId_sub_symTrunc_le": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.ProjectionValuedMeasure.tendsto_clampIntegral_pvmUnbOp": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.ProjectionValuedMeasure.clampedIntegralUnbounded_eq_pvmUnbOperator": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.pvmRepresentsC_iff_pvmRepresentsBorel": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.eq_of_pvmRepresentsBorel": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.SpectralMeasure.representsBW_toBorelPVM": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.SpectralMeasure.toBorelPVM_eq_lift": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.SpectralMeasure.ofBorelCalculus": [
+   "def",
+   "def"
+  ],
+  "PhysProof.SpectralMeasure.representsBorel_of_structure": [
+   "theorem",
+   "theorem"
+  ]
+ },
+ "lines": {
+  "PhysProof.BorelPVM.scalarPVMMeasureB_add_le": {
+   "ours": [
+    211,
+    217
+   ],
+   "theirs": [
+    30,
+    35
+   ]
+  },
+  "PhysProof.BorelPVM.scalarPVMMeasureB_zero_state": {
+   "ours": [
+    218,
+    224
+   ],
+   "theirs": [
+    36,
+    40
+   ]
+  },
+  "PhysProof.BorelPVM.unbDomainB": {
+   "ours": [
+    225,
+    241
+   ],
+   "theirs": [
+    41,
+    57
+   ]
+  },
+  "PhysProof.BorelPVM.mem_unbDomainB": {
+   "ours": [
+    242,
+    249
+   ],
+   "theirs": [
+    58,
+    64
+   ]
+  },
+  "PhysProof.BorelPVM.tendsto_tail_integral_measure": {
+   "ours": [
+    250,
+    284
+   ],
+   "theirs": [
+    65,
+    98
+   ]
+  },
+  "PhysProof.BorelPVM.cauchySeq_offDiagOpB_symTrunc": {
+   "ours": [
+    285,
+    349
+   ],
+   "theirs": [
+    99,
+    163
+   ]
+  },
+  "PhysProof.BorelPVM.unbOpB": {
+   "ours": [
+    350,
+    353
+   ],
+   "theirs": [
+    164,
+    167
+   ]
+  },
+  "PhysProof.BorelPVM.tendsto_unbOpB": {
+   "ours": [
+    354,
+    362
+   ],
+   "theirs": [
+    168,
+    176
+   ]
+  },
+  "PhysProof.BorelPVM.unbOpB_add": {
+   "ours": [
+    363,
+    370
+   ],
+   "theirs": [
+    177,
+    184
+   ]
+  },
+  "PhysProof.BorelPVM.unbOpB_smul": {
+   "ours": [
+    371,
+    379
+   ],
+   "theirs": [
+    185,
+    192
+   ]
+  },
+  "PhysProof.BorelPVM.mem_unbDomainB_of_bounded": {
+   "ours": [
+    380,
+    389
+   ],
+   "theirs": [
+    193,
+    201
+   ]
+  },
+  "PhysProof.BorelPVM.unbOpB_eq_offDiagOpB": {
+   "ours": [
+    390,
+    404
+   ],
+   "theirs": [
+    202,
+    215
+   ]
+  },
+  "PhysProof.BorelPVM.integrable_of_mem_unbDomainB": {
+   "ours": [
+    405,
+    418
+   ],
+   "theirs": [
+    216,
+    229
+   ]
+  },
+  "PhysProof.BorelPVM.tendsto_integral_symTruncB": {
+   "ours": [
+    419,
+    432
+   ],
+   "theirs": [
+    230,
+    241
+   ]
+  },
+  "PhysProof.BorelPVM.tendsto_offDiagIntegralB_symTrunc": {
+   "ours": [
+    433,
+    447
+   ],
+   "theirs": [
+    242,
+    255
+   ]
+  },
+  "PhysProof.BorelPVM.inner_unbOpB": {
+   "ours": [
+    448,
+    459
+   ],
+   "theirs": [
+    256,
+    267
+   ]
+  },
+  "PhysProof.BorelPVM.inner_unbOpB_self": {
+   "ours": [
+    460,
+    465
+   ],
+   "theirs": [
+    268,
+    273
+   ]
+  },
+  "PhysProof.BorelPVM.unbOpB_symmetric": {
+   "ours": [
+    466,
+    498
+   ],
+   "theirs": [
+    274,
+    305
+   ]
+  },
+  "PhysProof.BorelPVM.proj_mem_unbDomainB": {
+   "ours": [
+    499,
+    513
+   ],
+   "theirs": [
+    306,
+    319
+   ]
+  },
+  "PhysProof.BorelPVM.tendsto_proj_of_monotone_univB": {
+   "ours": [
+    514,
+    536
+   ],
+   "theirs": [
+    320,
+    341
+   ]
+  },
+  "PhysProof.BorelPVM.unbDomainB_dense": {
+   "ours": [
+    537,
+    546
+   ],
+   "theirs": [
+    342,
+    349
+   ]
+  },
+  "PhysProof.BorelPVM.unbOperatorB": {
+   "ours": [
+    547,
+    555
+   ],
+   "theirs": [
+    350,
+    360
+   ]
+  },
+  "PhysProof.BorelPVM.norm_idℂ_sq": {
+   "ours": [
+    588,
+    590
+   ],
+   "theirs": [
+    361,
+    363
+   ]
+  },
+  "PhysProof.BorelPVM.idℂ_real": {
+   "ours": [
+    591,
+    599
+   ],
+   "theirs": [
+    364,
+    366
+   ]
+  },
+  "PhysProof.BorelPVM.eq_unbOperatorB_of_representsBW": {
+   "ours": [
+    645,
+    655
+   ],
+   "theirs": [
+    367,
+    400
+   ]
+  },
+  "PhysProof.BorelPVM.spectral_theoremB_operator": {
+   "ours": [
+    656,
+    670
+   ],
+   "theirs": [
+    401,
+    413
+   ]
+  },
+  "PhysProof.BorelPVM.idOp_eq_unbOperatorB_dirac_one": {
+   "ours": [
+    671,
+    678
+   ],
+   "theirs": [
+    414,
+    420
+   ]
+  },
+  "PhysProof.BorelPVM.idOp_ne_unbOperatorB_dirac_neg": {
+   "ours": [
+    679,
+    700
+   ],
+   "theirs": [
+    421,
+    442
+   ]
+  },
+  "PhysProof.BorelPVM.unbOpB_proj_symBddSet": {
+   "ours": [
+    713,
+    749
+   ],
+   "theirs": [
+    455,
+    488
+   ]
+  },
+  "PhysProof.BorelPVM.mem_unbDomainB_of_adjoint": {
+   "ours": [
+    750,
+    802
+   ],
+   "theirs": [
+    489,
+    539
+   ]
+  },
+  "PhysProof.BorelPVM.unbOperatorB_isSelfAdjoint": {
+   "ours": [
+    803,
+    832
+   ],
+   "theirs": [
+    540,
+    563
+   ]
+  },
+  "PhysProof.BorelPVM.norm_unbOpB_sq": {
+   "ours": [
+    904,
+    920
+   ],
+   "theirs": [
+    564,
+    582
+   ]
+  },
+  "PhysProof.BorelPVM.representsBW_unbOperatorB": {
+   "ours": [
+    921,
+    935
+   ],
+   "theirs": [
+    648,
+    662
+   ]
+  },
+  "PhysProof.BorelPVM.representsBW_of_eq_unbOperatorB": {
+   "ours": [
+    936,
+    946
+   ],
+   "theirs": [
+    663,
+    670
+   ]
+  },
+  "PhysProof.BorelPVM.spectral_correspondenceB": {
+   "ours": [
+    974,
+    988
+   ],
+   "theirs": [
+    671,
+    685
+   ]
+  },
+  "PhysProof.ProjectionValuedMeasure.scalarPVMMeasure_eq_toBorelPVM": {
+   "ours": [
+    1000,
+    1005
+   ],
+   "theirs": [
+    692,
+    697
+   ]
+  },
+  "PhysProof.ProjectionValuedMeasure.offDiagIntegral_eq_toBorelPVM": {
+   "ours": [
+    1006,
+    1010
+   ],
+   "theirs": [
+    698,
+    701
+   ]
+  },
+  "PhysProof.ProjectionValuedMeasure.pvmBorelOp_eq_offDiagOpB": {
+   "ours": [
+    1011,
+    1016
+   ],
+   "theirs": [
+    702,
+    707
+   ]
+  },
+  "PhysProof.ProjectionValuedMeasure.pvmUnbDomain_eq_unbDomainB": {
+   "ours": [
+    1017,
+    1022
+   ],
+   "theirs": [
+    708,
+    713
+   ]
+  },
+  "PhysProof.ProjectionValuedMeasure.pvmUnbOp_eq_unbOpB": {
+   "ours": [
+    1023,
+    1029
+   ],
+   "theirs": [
+    714,
+    720
+   ]
+  },
+  "PhysProof.ProjectionValuedMeasure.pvmUnbOperator_eq_unbOperatorB": {
+   "ours": [
+    1030,
+    1053
+   ],
+   "theirs": [
+    721,
+    743
+   ]
+  },
+  "PhysProof.ProjectionValuedMeasure.pvmUnbOperator_isSelfAdjoint": {
+   "ours": [
+    1054,
+    1061
+   ],
+   "theirs": [
+    744,
+    749
+   ]
+  },
+  "PhysProof.ProjectionValuedMeasure.clampIntegral_eq_pvmBorelOp": {
+   "ours": [
+    1077,
+    1082
+   ],
+   "theirs": [
+    766,
+    771
+   ]
+  },
+  "PhysProof.ProjectionValuedMeasure.norm_clampIntegral_apply_sq": {
+   "ours": [
+    1083,
+    1094
+   ],
+   "theirs": [
+    772,
+    775
+   ]
+  },
+  "PhysProof.ProjectionValuedMeasure.mem_clampDomain_iff_integrable": {
+   "ours": [
+    1126,
+    1146
+   ],
+   "theirs": [
+    873,
+    895
+   ]
+  },
+  "PhysProof.ProjectionValuedMeasure.norm_clampId_sub_symTrunc_le": {
+   "ours": [
+    1147,
+    1160
+   ],
+   "theirs": [
+    896,
+    907
+   ]
+  },
+  "PhysProof.ProjectionValuedMeasure.tendsto_clampIntegral_pvmUnbOp": {
+   "ours": [
+    1161,
+    1210
+   ],
+   "theirs": [
+    908,
+    957
+   ]
+  },
+  "PhysProof.ProjectionValuedMeasure.clampedIntegralUnbounded_eq_pvmUnbOperator": {
+   "ours": [
+    1211,
+    1234
+   ],
+   "theirs": [
+    958,
+    979
+   ]
+  },
+  "PhysProof.pvmRepresentsC_iff_pvmRepresentsBorel": {
+   "ours": [
+    1245,
+    1251
+   ],
+   "theirs": [
+    985,
+    991
+   ]
+  },
+  "PhysProof.eq_of_pvmRepresentsBorel": {
+   "ours": [
+    1252,
+    1269
+   ],
+   "theirs": [
+    992,
+    1009
+   ]
+  },
+  "PhysProof.SpectralMeasure.representsBW_toBorelPVM": {
+   "ours": [
+    1270,
+    1282
+   ],
+   "theirs": [
+    1010,
+    1019
+   ]
+  },
+  "PhysProof.SpectralMeasure.toBorelPVM_eq_lift": {
+   "ours": [
+    1291,
+    1301
+   ],
+   "theirs": [
+    1020,
+    1026
+   ]
+  },
+  "PhysProof.SpectralMeasure.ofBorelCalculus": {
+   "ours": [
+    1302,
+    1308
+   ],
+   "theirs": [
+    1034,
+    1041
+   ]
+  },
+  "PhysProof.SpectralMeasure.representsBorel_of_structure": {
+   "ours": [
+    1315,
+    1320
+   ],
+   "theirs": [
+    1042,
+    1045
+   ]
+  }
+ }
+}

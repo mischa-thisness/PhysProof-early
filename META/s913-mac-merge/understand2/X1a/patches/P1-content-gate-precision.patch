@@ -1,0 +1,34 @@
+--- a/scripts/journal-quality.py
++++ b/scripts/journal-quality.py
+@@ -375,12 +375,27 @@
+         return ['missing journal: author the session record before closeout']
+     text = path.read_text(errors='replace')
+     diagnostics = []
++    # A journal that QUOTES a tooling marker is describing the gate, not leaving
++    # a prompt unfilled: fenced blocks and inline code are not authored prose.
++    prose = re.sub(r'(?ms)^[ \t]*(```|~~~).*?^[ \t]*\1[^\n]*$', '', text)
++    prose = re.sub(r'`[^`\n]*`', '', prose)
+     # Actual template instructions are defects; an honest 'not applicable' or
+-    # 'no new pattern' observation is not a placeholder.
+-    patterns = [p for p in PLACEHOLDER_PATTERNS if p.startswith(r'\(')]
+-    if any(re.search(p, text, re.I) for p in patterns):
++    # 'no new pattern' observation is not a placeholder. Template prompts are
++    # copied verbatim, so match their exact capitalised spelling: an ordinary
++    # lower-case parenthetical ("(one paragraph later ...)", "(auto-generated)")
++    # is prose. Measured on the existing corpus: the case-insensitive,
++    # whole-text form rejects session-447 ("... (auto-generated).") and
++    # session-452 (which quotes the stub marker in inline code); every other
++    # verdict over the 843 journals is unchanged.
++    patterns = [r'\(Auto-generated' if p == r'\(auto-generated' else p
++                for p in PLACEHOLDER_PATTERNS if p.startswith(r'\(')]
++    if any(re.search(p, prose) for p in patterns):
+         diagnostics.append('unfilled placeholder: replace template instructions with observed evidence')
+-    if re.search(r'Auto-generated:\s*yes|\*\*Unreviewed automatic draft', text, re.I):
++    # Both generators write the marker on a line of its own (legacy: a list
++    # item; s916 draft: the bold lead sentence). A sentence about the marker
++    # is not the marker.
++    if re.search(r'(?m)^[ \t]*(?:[-*][ \t]+)?Auto-generated:[ \t]*yes[ \t]*$'
++                 r'|^[ \t]*\*\*Unreviewed automatic draft', prose):
+         diagnostics.append('unreviewed automatic draft: an author must verify the observations and outcome')
+     ok, reasons = plg_check(path)
+     if not ok:

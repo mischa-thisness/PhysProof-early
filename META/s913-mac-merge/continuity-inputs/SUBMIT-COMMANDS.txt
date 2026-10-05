@@ -1,0 +1,26 @@
+# Submit commands for the continuity records of the merge (unit R3). NOT run by apply.py.
+# Run from the merge worktree, after: MERGE-RECORD.md is final, heartbeats.md carries the
+# six "Provenance (merged s917, 2026-10-05)" lines, and the Lean files are the merged ones.
+# Evidence files that must exist in the worktree (the tool rejects the add otherwise):
+#   META/s913-mac-merge/MERGE-RECORD.md
+#   META/s913-mac-merge/understand2/X1a/incident/main-activity-log-lines.txt
+#   PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
+#   heartbeats.md
+#   tests/test-emission-identity.py
+# Order matters only for reading: 01 (the investigation) first.
+cd /home/mischa/projects/.physproof-merge-s913
+python3 scripts/session-record.py add --file META/s913-mac-merge/continuity-inputs/01-two-seat-merge-investigation.input.json
+python3 scripts/session-record.py add --file META/s913-mac-merge/continuity-inputs/02-numbering-map-followup.input.json
+python3 scripts/session-record.py add --file META/s913-mac-merge/continuity-inputs/03-stone-correspondence-two-proofs-followup.input.json
+python3 scripts/session-record.py add --file META/s913-mac-merge/continuity-inputs/04-heartbeat-678-stone-dates-followup.input.json
+python3 scripts/session-record.py add --file META/s913-mac-merge/continuity-inputs/a1-test-event-913-1322ae56-correction-followup.input.json
+python3 scripts/session-record.py add --file META/s913-mac-merge/continuity-inputs/a2-test-event-913-d6770282-correction-followup.input.json
+python3 scripts/session-record.py add --file META/s913-mac-merge/continuity-inputs/a3-test-event-913-741d4168-correction-followup.input.json
+python3 scripts/session-record.py add --file META/s913-mac-merge/continuity-inputs/a4-test-event-916-e58b176e-correction-followup.input.json
+python3 scripts/session-record.py add --file META/s913-mac-merge/continuity-inputs/a5-test-event-917-702a69c6-correction-followup.input.json
+python3 scripts/session-record.py add --file META/s913-mac-merge/continuity-inputs/a6-test-event-917-1a95ce16-correction-followup.input.json
+python3 scripts/session-record.py check --session 916   # expect {"ok": true, ...}
+# check --session 917 exits 1 with "Missing authored session capsule for 917" until the
+# session-917 close-out authors its capsule: expected, not a defect of these records.
+python3 scripts/build-session-continuity.py             # rewrites .session-continuity.json
+git add JOURNAL/continuity .session-continuity.json META/s913-mac-merge/continuity-inputs

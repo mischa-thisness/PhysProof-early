@@ -1,0 +1,12 @@
+##### THEIRS2 SHAPE
+--- check --session 913
+{"ok": true, "legacy": false, "session_id": "913", "errors": []}
+rc=0
+--- check --session 916
+{"ok": true, "legacy": false, "session_id": "916", "errors": []}
+rc=0
+--- check --session 917
+{"ok": false, "legacy": false, "session_id": "917", "errors": ["Missing authored session capsule for 917"]}
+rc=1
+Session continuity: 4 capsules, 12 archived events, 0 explicit warnings
+sessions ['913', '914', '915', '916'] events 12

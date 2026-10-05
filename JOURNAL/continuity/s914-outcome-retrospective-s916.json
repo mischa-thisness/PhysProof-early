@@ -1,0 +1,34 @@
+{
+  "id": "s914-outcome-retrospective-s916",
+  "kind": "session",
+  "session_id": "914",
+  "author": "Codex · retrospective capsule recorded in session 916",
+  "title": "The Stone correspondence no longer needs its axiom",
+  "outcome": "The original Stone bijection statement became a theorem, using the Borel construction, its full generator domain, and uniqueness.",
+  "changes": [
+    "One axiom was retired without weakening its declared type.",
+    "The recorded full 8760-job build passed with retirement and pure-kernel guards.",
+    "The later reviewed comparison identifies two existing declarations becoming kernel-pure."
+  ],
+  "uncertainty": "This result does not establish the Yang–Mills mass gap. The build and publication receipts do not constitute a new independent full kernel replay.",
+  "next_decision": "Inspect downstream assumptions separately from compiler-observed reuse, as session 915 does.",
+  "investigation_ids": [
+    "stone-correspondence"
+  ],
+  "evidence": [
+    {
+      "label": "Original session 914 journal",
+      "path": "JOURNAL/session-914.md"
+    },
+    {
+      "label": "Build and publication checks",
+      "path": "META/stone-borel-2026-10-04/VALIDATION.md"
+    },
+    {
+      "label": "Exact publication receipt",
+      "path": "META/stone-borel-2026-10-04/publication-receipt.json"
+    }
+  ],
+  "schema_version": 1,
+  "recorded_at": "2026-10-04T22:44:17.039957Z"
+}

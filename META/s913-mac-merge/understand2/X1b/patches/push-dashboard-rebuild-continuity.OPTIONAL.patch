@@ -1,0 +1,16 @@
+--- a/scripts/push-dashboard.sh	2026-10-04 17:54:13.844160491 -0600
++++ b/scripts/push-dashboard.sh	2026-10-04 17:54:13.861196476 -0600
+@@ -54,6 +54,13 @@
+ 
+ echo "-> Syncing to dashboard..."
+ 
++# s913 merge: publish the authored records of THIS tree. The report is a
++# tracked, generated file that only `make deploy` (refresh-dashboard-metrics.sh)
++# rebuilt, so a close-out data sync sent whichever seat generated it last and
++# omitted a capsule authored minutes earlier. Source-only, no network; a build
++# failure stops the sync (set -e) rather than publishing a stale report.
++python3 scripts/build-session-continuity.py --output .session-continuity.json
++
+ # Gather state (skip lake build if SKIP_BUILD is set — used by post-commit hook)
+ BUILD_STATUS="${BUILD_STATUS:-unknown}"
+ if [ -z "${SKIP_BUILD:-}" ]; then

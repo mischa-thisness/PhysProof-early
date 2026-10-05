@@ -1,0 +1,420 @@
+################################################################################
+# R2 CHECK.out — assembled 2026-10-05T08:32:10-06:00 by unit R2 (Claude Fable). Four parts:
+#  1. apply.py dry run (--out scratch, --worktree read only): its own checks
+#  2. independent_check.py: set comparison re-derived without apply.py code
+#  3. shell-level check of the merged activity.log (git/head/tail/cmp/diff/sed)
+#  4. apply-mode test against a FAKE worktree in the scratchpad (not the merge worktree)
+################################################################################
+
+===== PART 1: python3 apply.py --out SCRATCH/final --worktree /home/mischa/projects/.physproof-merge-s913   (exit 0)
+R2 apply.py   mode: DRY RUN   run at 2026-10-05T08:32:06-06:00
+  main checkout (read only): /home/mischa/projects/PhysProof
+  worktree: /home/mischa/projects/.physproof-merge-s913    out: /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/R2/final
+  BASE 93871365e  OURS fa82c1040  THEIRS2 39e63df19  CODEX d9a7e1e9b   provenance date: 2026-10-05   heartbeat map: {672: 680, 673: 681}
+
+====================================================================================================
+preconditions
+====================================================================================================
+  [OK ] main checkout HEAD == OURS (fa82c1040...): 'fa82c1040671766f7d8db3a61dba8cbed1644aa0'
+  [OK ] ref 93871365e resolves: 0
+  [OK ] ref 39e63df19 resolves: 0
+  [OK ] ref d9a7e1e9b resolves: 0
+  [OK ] merge-base(OURS, THEIRS2) == BASE: '93871365e'
+  in-scope paths now: 88   planned: 88   main checkout dirty tracked paths: 55
+  [OK ] every in-scope path (diff OURS..THEIRS2 ∪ BASE..OURS ∪ BASE..CODEX ∪ main dirty, minus exclusions) is planned: []
+  [OK ] every planned path is in scope now: []
+
+====================================================================================================
+JOURNAL/activity.log   (append-only; merged = THEIRS2 + local block, markers 913 -> 917)
+====================================================================================================
+  lines  BASE 3221  OURS 3221  MAIN 7371  THEIRS2 3637  CODEX 3222
+  [OK ] OURS blob == BASE blob (no committed local change): True
+  [OK ] THEIRS2 starts with BASE byte-for-byte (Mac block is a pure append): True
+  [OK ] MAIN starts with BASE byte-for-byte (local block is a pure append): True
+  [OK ] CODEX content is a prefix of THEIRS2 (CODEX adds no line THEIRS2 lacks): True
+  Mac block: 416 lines (THEIRS2 lines 3222..3637);  local block: 4150 lines (MAIN lines 3222..7371)
+  [OK ] MERGED starts with THEIRS2 byte-for-byte: True
+  [OK ] MERGED line count == THEIRS2 + local block: 7787
+  [OK ] local lines that differ from MAIN == the listed rewrites (same line indices): [64, 65, 66, 71, 72, 73, 74, 78, 79, 80, 81, 82, 83, 84, 85, 93, 97, 98, 99, 103, 3235, 3236, 3237, 3245, 3246, 3247, 3248, 3255, 3256, 3257, 3258, 3259, 3260, 3261, 3262, 3270, 3274, 3275, 3276, 3277]
+  [OK ] in every rewritten line the ONLY changed bytes are the final digit 3 -> 7 of a listed marker token: []
+  [OK ] continuation (non-opener) lines containing '913' (never rewritten; expected none): []
+  rewritten lines: 40   by event type: {'session_start': 6, 'pipeline_step': 8, 'briefing': 20, 'build': 2, 'strategy': 2, 'figure': 2}   marker tokens by form: {'F1 session_913': 28, 'F2 session 913': 15, 'F4 target axle:session/913': 2, 'F3 target==913': 4}
+  local-block lines still containing '913' after the rewrite: 24 (telemetry digits and the authored working label s913 / META/s913-* paths; listed in activity-rewrites.tsv)
+  rewritten lines (merged line no. | MAIN line no. | forms | line after rewrite, first 110 bytes):
+      3702 |   3286 | F1,F2    | [19:42:16] session_start | session_917 | session 917 starting
+      3703 |   3287 | F4       | [19:42:16] pipeline_step | axle:session/917 | AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemm
+      3704 |   3288 | F2       | [19:42:20] pipeline_step | build | session 917: build clean
+      3709 |   3293 | F2       | [19:43:20] pipeline_step | integrity | session 917: all checks complete (0 failures)
+      3710 |   3294 | F1       | [19:43:20] briefing | session_917 | compose start
+      3711 |   3295 | F1       | [19:43:20] briefing | session_917 | warming helpers in parallel (QW-12)
+      3712 |   3296 | F1       | [19:43:22] briefing | session_917 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · hea
+      3716 |   3300 | F1       | [19:44:47] briefing | session_917 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+      3717 |   3301 | F1       | [19:44:47] briefing | session_917 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest ·
+      3718 |   3302 | F1       | [19:44:47] briefing | session_917 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+      3719 |   3303 | F1       | [19:44:57] briefing | session_917 | REFERENCE tier → .session-briefing.reference.md (103KB, lazy)
+      3720 |   3304 | F1       | [19:44:57] briefing | session_917 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+      3721 |   3305 | F1       | [19:44:57] briefing | session_917 | tier: SELF-AUDIT (blind spots · instructions)
+      3722 |   3306 | F1       | [19:44:57] briefing | session_917 | compose complete · 133KB · 45 sections
+      3723 |   3307 | F2       | [19:44:57] pipeline_step | briefing | session 917: briefing written (133KB)
+      3731 |   3315 | F3       | [19:46:06] build | 917 | session start: build clean (40160 lines, 0 sorry)
+      3735 |   3319 | F1,F2    | [19:46:50] strategy | session_917 | session 917: briefing ingested; specific strategy events to follow as work
+      3736 |   3320 | F1,F2    | [19:46:51] session_start | session_917 | briefing ingested — session 917 active
+      3737 |   3321 | F1,F2    | [19:46:52] figure | session_917_briefing | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 122" font-
+      3741 |   3325 | F3       | [19:47:08] session_start | 917 | autonomous loop iteration 3 (make loop-start while s912 resume held the lock;
+      6873 |   6457 | F1,F2    | [10:16:22] session_start | session_917 | session 917 starting
+      6874 |   6458 | F4       | [10:16:23] pipeline_step | axle:session/917 | AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemm
+      6875 |   6459 | F2       | [10:16:35] pipeline_step | build | session 917: build clean
+      6883 |   6467 | F2       | [10:19:05] pipeline_step | integrity | session 917: all checks complete (0 failures)
+      6884 |   6468 | F1       | [10:19:06] briefing | session_917 | compose start
+      6885 |   6469 | F1       | [10:19:06] briefing | session_917 | warming helpers in parallel (QW-12)
+      6886 |   6470 | F1       | [10:19:08] briefing | session_917 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · hea
+      6893 |   6477 | F1       | [10:20:52] briefing | session_917 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+      6894 |   6478 | F1       | [10:20:53] briefing | session_917 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest ·
+      6895 |   6479 | F1       | [10:20:53] briefing | session_917 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+      6896 |   6480 | F1       | [10:21:04] briefing | session_917 | tier: SELF-AUDIT (blind spots · instructions)
+      6897 |   6481 | F1       | [10:21:04] briefing | session_917 | REFERENCE tier → .session-briefing.reference.md (101KB, lazy)
+      6898 |   6482 | F1       | [10:21:04] briefing | session_917 | SELF-AUDIT tier → .session-briefing.self-audit.md (1KB, lazy)
+      6899 |   6483 | F1       | [10:21:04] briefing | session_917 | compose complete · 132KB · 45 sections
+      6900 |   6484 | F2       | [10:21:05] pipeline_step | briefing | session 917: briefing written (132KB)
+      6908 |   6492 | F3       | [10:22:07] build | 917 | session start: build clean (40256 lines, 0 sorry)
+      6912 |   6496 | F1,F2    | [10:22:47] strategy | session_917 | session 917: briefing ingested; specific strategy events to follow as work
+      6913 |   6497 | F1,F2    | [10:22:47] session_start | session_917 | briefing ingested — session 917 active
+      6914 |   6498 | F1,F2    | [10:22:48] figure | session_917_briefing | <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 122" font-
+      6915 |   6499 | F3,F2    | [10:22:49] session_start | 917 | Session 917 resumed after an unclosed s913 conversation (commit 000be0c94 lan
+  [OK ] leaked-test run of 20 contiguous lines (18:03:50 / 18:04:03) found verbatim in the local block: True
+  [OK ] the 18:04:41 queue_flush line (8 sent) follows within 12 lines: True
+  [OK ] leaked-test lines are byte-identical in MERGED: [b'[18:03:50] note | observed | This is an actual test observation', b'[18:03:50] emit_queued | note | dashboard unreachable', b'[18:03:50] note | observed | This is an actual test observation', b'[18:03:50] emit_queued | note | dashboard unreachable', b'[18:03:50] note | observed | This is an actua...
+  [OK ] no leaked-test line is among the rewritten lines: []
+  LEAKED TEST LINES in MERGED: lines 7547..7566 (20 contiguous: 10 note, 8 emit_queued, 2 queue_flush) and line 7568 (the 18:04:41 flush, '8 sent')
+    (MAIN line numbers at this read: 7131..7150 and 7152)
+  [OK ] X1a incident copy (21 lines, 'N:' prefixes stripped) == these 21 MERGED lines, in order: [b'[18:03:50] note | observed | This is an actual test observation', b'[18:03:50] emit_queued | note | dashboard unreachable', b'[18:03:50] note | observed | This is an actual test observation', b'[18:03:50] emit_queued | note | dashboard unreachable', b'[18:03:50] note | observed | This is an actua...
+  local-block lines by inferred session id (re-implementation of scripts/activity_log.py):
+    without the rewrite: {913: 4086, 916: 64}
+    with the rewrite   : {916: 64, 917: 4086}
+  KNOWN ATTRIBUTION DEFECT (not repaired; repairing it would need an inserted or edited line): the first 64 local-block lines (MERGED 3638..3701) precede the local block's first session_start; they are the Linux seat's session-912 close-out tail, and a reader that carries the session id forward (scripts/activity_log.py) attributes them to the Mac block's last session (916).
+
+====================================================================================================
+.proof-kind-history.jsonl   (key = session; union; local 913 -> 917)
+====================================================================================================
+  rows   BASE 332  OURS 332  MAIN 333  THEIRS2 336  CODEX 332
+  [OK ] OURS == BASE: True
+  [OK ] THEIRS2 text reproduces under json.dumps round-trip (writer format): True
+  [OK ] BASE: session keys unique: True
+  [OK ] MAIN: session keys unique: True
+  [OK ] THEIRS2: session keys unique: True
+  [OK ] CODEX: session keys unique: True
+  rows   MERGED 337
+  [OK ] MERGED: session keys unique: 337
+  [OK ] MERGED rows are in the writer's order (N < Nm < N+1): True
+  BASE      332 rows -> identical in MERGED (ignoring the two fields this merge adds: merge_rekey, merge_variants) 332, re-keyed 913->917 0, kept as a variant inside the row with the same key 0, MISSING 0
+  [OK ] every BASE row is present in MERGED exactly once (identical, re-keyed, or variant): []
+  OURS      332 rows -> identical in MERGED (ignoring the two fields this merge adds: merge_rekey, merge_variants) 332, re-keyed 913->917 0, kept as a variant inside the row with the same key 0, MISSING 0
+  [OK ] every OURS row is present in MERGED exactly once (identical, re-keyed, or variant): []
+  THEIRS2   336 rows -> identical in MERGED (ignoring the two fields this merge adds: merge_rekey, merge_variants) 336, re-keyed 913->917 0, kept as a variant inside the row with the same key 0, MISSING 0
+  [OK ] every THEIRS2 row is present in MERGED exactly once (identical, re-keyed, or variant): []
+  MAIN      333 rows -> identical in MERGED (ignoring the two fields this merge adds: merge_rekey, merge_variants) 331, re-keyed 913->917 1, kept as a variant inside the row with the same key 1, MISSING 0
+  [OK ] every MAIN row is present in MERGED exactly once (identical, re-keyed, or variant): []
+  CODEX     332 rows -> identical in MERGED (ignoring the two fields this merge adds: merge_rekey, merge_variants) 331, re-keyed 913->917 0, kept as a variant inside the row with the same key 1, MISSING 0
+  [OK ] every CODEX row is present in MERGED exactly once (identical, re-keyed, or variant): []
+  [OK ] MERGED has no row that is in none of the inputs (other than the re-keyed one): []
+  THEIRS2 rows byte-identical in MERGED: 335 of 336; rows that gained a field: ['912'] (merge_variants only)
+  [OK ] every THEIRS2 row that is not byte-identical differs ONLY by the added merge_variants field: []
+  [OK ] the Mac line's rows for sessions 913..916 are byte-identical to THEIRS2: ['{"session": 913, "date": "2026-10-04T00:42:16.688373+00:00", "raw": 649, "trust_weighted": 597.5, "trust_ratio": 0.9206, "genuine": 554, "specified": 21, "axiom_discharged": 74, "vacuous": 3}', '{"session": 914, "date": "2026-10-04T18:55:11.706548+00:00", "raw": 649, "trust_weighted": 597.5, "trus...
+  RE-KEYED  session 913 (date 2026-09-29T16:21:45.700280+00:00)  ->  session 917; provenance field merge_rekey
+  VARIANTS  session 912: kept value date=2026-09-26T00:33:26.935524+00:00; Linux seat, main checkout working tree (uncommitted): {'date': '2026-09-26T01:39:56.094560+00:00'}; Mac seat, branch codex/session-replay-strong-convergence d9a7e1e9b: {'date': '2026-09-28T18:34:35.574565+00:00'}
+
+====================================================================================================
+.retrospective.json   (sessions[] key = session; union; writer window = last 100)
+====================================================================================================
+  records  BASE 100  OURS 100  MAIN 100  THEIRS2 100  CODEX 100
+  [OK ] OURS == BASE: True
+  [OK ] CODEX == BASE: True
+  records  MERGED 105   (first ['796', '798', '799'] ... last ['905', '911', '912', '913', '914', '915', '916'])
+  only in MAIN  (vs BASE): [912]   dropped by MAIN's window: ['796']
+  only in THEIRS2 (vs BASE): [913, 914, 915, 916]   dropped by THEIRS2's window: ['796', '798', '799', '800']
+  [OK ] MERGED: keys unique: True
+  [OK ] every BASE record is in MERGED exactly once, unchanged: []
+  [OK ] every OURS record is in MERGED exactly once, unchanged: []
+  [OK ] every MAIN record is in MERGED exactly once, unchanged: []
+  [OK ] every THEIRS2 record is in MERGED exactly once, unchanged: []
+  [OK ] every CODEX record is in MERGED exactly once, unchanged: []
+  [OK ] MERGED key set == BASE ∪ MAIN ∪ THEIRS2 key sets: True
+  [OK ] the Mac line's records 913..916 are unchanged from THEIRS2: [{'session': 913, 'timestamp': '2026-10-03T18:33:34.700832', 'target_hit_rate': 0.0, 'targets_predicted': 1, 'targets_proved': 1, 'target_hits': [], 'emission_score': 62, 'journal_score': 92}, {'session': 914, 'timestamp': '2026-10-04T12:47:18.037595', 'target_hit_rate': 0.0, 'targets_predicted': 1,...
+  [OK ] 'updated' is the latest of the three inputs' values: '2026-10-04T17:15:50.831104'
+  note: no record is re-keyed here: the main checkout holds no retrospective record for the working label 913 (its newest is the session-912 record written after BASE).
+
+====================================================================================================
+.proof-metrics-db   (key = timestamp; union; writer window = last 100)
+====================================================================================================
+  records  BASE 100  OURS 100  MAIN 100  THEIRS2 100  CODEX 100
+  [OK ] OURS == BASE: True
+  records  MERGED 107   first 2026-07-29T00:28:25.903717  last 2026-10-04T16:40:11.896115
+  added by MAIN    : ['2026-09-25T19:43:16.128197', '2026-09-29T10:19:01.425509']
+  added by THEIRS2 : ['2026-09-27T13:13:01.367903', '2026-10-03T17:25:19.910586', '2026-10-04T12:13:21.916457', '2026-10-04T14:20:13.251384', '2026-10-04T16:40:11.896115']
+  added by CODEX   : ['2026-09-27T13:13:01.367903']
+  [OK ] every BASE record is in MERGED exactly once, unchanged: []
+  [OK ] every OURS record is in MERGED exactly once, unchanged: []
+  [OK ] every MAIN record is in MERGED exactly once, unchanged: []
+  [OK ] every THEIRS2 record is in MERGED exactly once, unchanged: []
+  [OK ] every CODEX record is in MERGED exactly once, unchanged: []
+  [OK ] MERGED timestamps unique and ascending: True
+  [OK ] MERGED key set == union of the input key sets: True
+  last entry (the one scripts/proof-metrics-gate.py reads): {"timestamp": "2026-10-04T16:40:11.896115", "proved": 14323, "avg_depth": 29, "max_depth": 255, "max_name": "PhysProof.dispatchBlock_matching_decBranch", "noncomputable_defs": 31, "theorems_with_sorry": 39}
+
+====================================================================================================
+.process-experiments.jsonl   (key = id; local records re-keyed 913 -> 917; ids unchanged)
+====================================================================================================
+  rows   BASE 95  OURS 97  MAIN 97  THEIRS2 95  CODEX 95
+  [OK ] THEIRS2 == BASE (the Mac line changed nothing in this store): True
+  [OK ] CODEX == BASE: True
+  [OK ] MAIN text reproduces under the writer's serialisation (json.dumps ensure_ascii=False): True
+  [OK ] MAIN ids unique: True
+  [OK ] every OURS id is in MAIN (MAIN is the same seat's later state): []
+  MAIN vs OURS: identical
+  rows   MERGED 97
+  [OK ] MERGED ids == MAIN ids, same order: True
+  [OK ] every BASE id is in MERGED exactly once: []
+  [OK ] BASE records that OURS left alone are unchanged in MERGED: []
+  [OK ] every THEIRS2 id is in MERGED exactly once: []
+  [OK ] THEIRS2 records that OURS left alone are unchanged in MERGED: []
+  [OK ] every CODEX id is in MERGED exactly once: []
+  [OK ] CODEX records that OURS left alone are unchanged in MERGED: []
+  BASE records the local seat updated in place (its own later measurement, kept): ['pexp-905m-03']
+  [OK ] every OURS record is in MERGED exactly once (identical, or identical after undoing its listed re-key): []
+  [OK ] every MAIN record is in MERGED exactly once (identical, or identical after undoing its listed re-key): []
+  [OK ] no record still carries created_session/measured_session == 913: []
+  [OK ] opaque ids unchanged (pexp-913-01, pexp-913-02 present): True
+  RE-KEYED  pexp-905m-03: measured_session 913 -> 917
+  RE-KEYED  pexp-913-01: created_session 913 -> 917, heartbeat 672 -> 680
+  RE-KEYED  pexp-913-02: created_session 913 -> 917, heartbeat 673 -> 681
+
+====================================================================================================
+.sorry-db   (sorrys[] history key = (file, name): per-field three-way; nodes/stats = THEIRS2's scan)
+====================================================================================================
+  sorry records  BASE 864  OURS 864  MAIN 864  THEIRS2 864
+  nodes          BASE 457  OURS 457  MAIN 458  THEIRS2 459
+  [OK ] OURS == BASE: True
+  [OK ] BASE: (file, name) keys unique: True
+  [OK ] MAIN: (file, name) keys unique: True
+  [OK ] THEIRS2: (file, name) keys unique: True
+  [OK ] record key sets identical on BASE / MAIN / THEIRS2: True
+  fields changed vs BASE   by MAIN: {'blocks': 2}   by THEIRS2: {'line': 18}
+  TAKEN FROM MAIN  PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean :: theorem spectral_existsBW :: blocks: [] -> ['borel_grade_unbounded']
+  TAKEN FROM MAIN  PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean :: theorem spectral_uniqueBW :: blocks: [] -> ['borel_grade_unbounded']
+  [OK ] every (record, field): MERGED holds THEIRS2's change, else MAIN's change, else BASE's value: []
+  [OK ] history fields (status, attempts, attempt_history, last_attempt*, difficulty, proof_kind, provenance) identical on BASE / MAIN / THEIRS2 / MERGED for all records: []
+  [OK ] MERGED nodes, stats, meta, generated == THEIRS2's: True
+  [OK ] stats identical on BASE / MAIN / THEIRS2: True
+  [OK ] MAIN node ids ⊆ THEIRS2 node ids (no node known only to the main checkout): []
+  nodes added on BOTH sides with different text (derived from each side's Lean @dashboard header): ['borel_grade_unbounded']
+    MERGED keeps THEIRS2's node text; MAIN's text is the header of the merged tree's Lean file and is re-derived by scripts/sorry-scan.sh (see REPORT §sorry-db).
+  [OK ] proof-metrics gate invariant on the MERGED pair: last .proof-metrics-db entry theorems_with_sorry == stats.open + stats.permanent: 39
+
+====================================================================================================
+stores whose union is exactly THEIRS2's blob (the main checkout holds nothing THEIRS2 lacks)
+====================================================================================================
+  .journal-quality.json: entries BASE 813  OURS 813  MAIN 813  THEIRS2 816  MERGED 816
+  [OK ] .journal-quality.json: MAIN == BASE (byte-identical): True
+  [OK ] .journal-quality.json: every BASE entry is in THEIRS2 unchanged: []
+    entries added by the Mac line (keys stand): ['913', '914', '915']
+  .emission-compliance.json: records BASE 50  MAIN 50  THEIRS2 50  MERGED 50; last sessions [909, 910, 911, 912]
+  [OK ] .emission-compliance.json: sessions[] identical on BASE / MAIN / THEIRS2 (only 'updated' differs): True
+    'updated': BASE 2026-09-25T19:24:05.293239  MAIN 2026-09-29T10:20:56.989721  THEIRS2 2026-10-04T17:15:22.003870 (kept: THEIRS2's, the latest)
+  .proposals.json: proposals BASE 146  MAIN 146  THEIRS2 146  MERGED 146
+  [OK ] .proposals.json: MAIN == BASE (byte-identical): True
+  [OK ] .proposals.json: same ids in the same order on BASE and THEIRS2: True
+    CHANGED BY THE MAC LINE (kept): prop-2026-08-30-001: {"resolution_note": [null, "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"], "resolved_at": [null, "2026-10-04T00:32:05Z"], "status": ["open", "expired"]}
+    CHANGED BY THE MAC LINE (kept): prop-2026-08-31-001: {"resolution_note": [null, "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"], "resolved_at": [null, "2026-10-04T00:32:05Z"], "status": ["open", "expired"]}
+    CHANGED BY THE MAC LINE (kept): prop-2026-09-01-001: {"resolution_note": [null, "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"], "resolved_at": [null, "2026-10-04T00:32:05Z"], "status": ["open", "expired"]}
+  [OK ] .mathlib-contributions.json: MAIN == BASE (byte-identical; only the Mac line edited it): True
+  [OK ] .architecture-layers-baseline.json: MAIN == BASE (byte-identical; only the Mac line edited it): True
+  [OK ] data/progress-evidence.json: MAIN == OURS blob (no local change; Mac-authored content taken): True
+  [OK ] JOURNAL/TEMPLATE.md: MAIN == OURS blob (no local change; Mac-authored content taken): True
+
+====================================================================================================
+.session-number   (merge commit keeps THEIRS2's blob 916; this script never writes it)
+====================================================================================================
+  BASE b'912\n'  OURS b'912\n'  MAIN b'913\n'  THEIRS2 b'916\n'  CODEX b'912\n'  MERGED (merge commit) b'916\n'
+  [OK ] THEIRS2 .session-number is 916 (the last CLOSED session of the merged history): b'916\n'
+  [OK ] worktree .session-number == THEIRS2's blob (if this fails, restore it with git in the worktree; this script will not write it): b'916\n'
+  MAIN .session-number at this read: b'913\n' (913 = the open local session's working label; 917 = already set by the landing step)
+  [OK ] MAIN .session-number is 913 or 917: True
+  [OK ] 917 == highest plain-numeric journal at THEIRS2 + 1 (what start-session.sh:66-72 would allocate): 917
+  [OK ] no JOURNAL/session-917.md at THEIRS2, OURS or CODEX (the number is free): []
+
+====================================================================================================
+blob-copy rules
+====================================================================================================
+  [OK ] .papers-db: THEIRS2 == BASE (only OURS changed it): True
+  [OK ] .claude/skills/papers-index/SKILL.md: THEIRS2 == BASE (only OURS changed it): True
+  [OK ] Papers/bootstrap/CHAPTER-PLAN.md: THEIRS2 == BASE (only OURS changed it): True
+  [OK ] Papers/bootstrap/drafts/02-contributions.tex: THEIRS2 == BASE (only OURS changed it): True
+  [OK ] Papers/bootstrap/drafts/09-reproducibility.tex: THEIRS2 == BASE (only OURS changed it): True
+  [OK ] Papers/bootstrap/drafts/10-witness-depth-limits.tex: THEIRS2 == BASE (only OURS changed it): True
+  [OK ] Papers/bootstrap/drafts/11-conclusion.tex: THEIRS2 == BASE (only OURS changed it): True
+  [OK ] Papers/bootstrap/index.html: THEIRS2 == BASE (only OURS changed it): True
+  [OK ] Papers/bootstrap/main.tex: THEIRS2 == BASE (only OURS changed it): True
+  [OK ] Papers/modules/PhysProof_Targets_ItFromBitBridge.html: THEIRS2 == BASE (only OURS changed it): True
+  [OK ] Papers/objectivity-geometry/README.md: THEIRS2 == BASE (only OURS changed it): True
+  [OK ] Papers/objectivity-geometry/index.html: THEIRS2 == BASE (only OURS changed it): True
+  [OK ] .allsets-quantification-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .audit-db: OURS == BASE (no committed local version to lose): True
+  [OK ] .axiom-closure-census.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .axiom-dependency-matrix.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .axiom-discharge-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .axiom-stratification.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .blocker-reverify-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .briefing-section-manifest.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .calibration-delta.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .conclusion-defeq-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .conditional-form-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .construction-tautology-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .contagion-db: OURS == BASE (no committed local version to lose): True
+  [OK ] .contagion-heatmap.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .degenerate-witness-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .dimensional-consistency-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .directive-audit.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .effort-summary.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .emission-analytics.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .exfalso-vacuous-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .genuine-closure-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .governance-state.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .honesty-self-test.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .kernel-sorry-db: OURS == BASE (no committed local version to lose): True
+  [OK ] .kernel-trust-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .mathlib-gaps.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .modesty-audit-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .module-import-graph.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .name-claim-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .name-existence-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .plg-confidence.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .priority-ranking.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .progress-observatory.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .proof-kind-summary.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .proof-kind-summary.prev.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .references-db: OURS == BASE (no committed local version to lose): True
+  [OK ] .rigor-suite.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .session-continuity.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .signature-drift.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .signature-registry: OURS == BASE (no committed local version to lose): True
+  [OK ] .sketch-db.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .sorry-db.prev-briefing: OURS == BASE (no committed local version to lose): True
+  [OK ] .statement-validation.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .strategy-index.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .temporal-state.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .totalised-operator-axiom-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .triage-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .trust-factors.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .trust-factors.prev.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .trust-weighted.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .unused-hypothesis-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .warrant-empty-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .witness-depth-report.json: OURS == BASE (no committed local version to lose): True
+  [OK ] data/experiment-benchmark.json: OURS == BASE (no committed local version to lose): True
+  [OK ] .sysmetrics.lock: OURS == BASE: True
+  [OK ] .daemon-registry.json: OURS == BASE: True
+  [OK ] .auto-emit-state.json: OURS == BASE: True
+  [OK ] .emit-stats-done: OURS == BASE: True
+  [OK ] .last-build-emit: OURS == BASE: True
+
+====================================================================================================
+output validity
+====================================================================================================
+  [OK ] .process-experiments.jsonl: every line parses as JSON, file ends with newline (97 rows): True
+  [OK ] .proof-kind-history.jsonl: every line parses as JSON, file ends with newline (337 rows): True
+  [OK ] .proof-metrics-db: parses as JSON: True
+  [OK ] .retrospective.json: parses as JSON: True
+  [OK ] .sorry-db: parses as JSON: True
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+  planned paths: 85 resolved by R2 + 3 listed as not R2's
+  rules: BUILT 6, THEIRS2 blob (CHECK ONLY, never written) 1, OURS blob (RUNTIME) 5, OURS blob (only OURS changed) 12, THEIRS2 blob (union == THEIRS2) 7, THEIRS2 blob (REGENERABLE) 54
+  worktree files that differ from the merged content (10): ['.auto-emit-state.json', '.daemon-registry.json', '.emit-stats-done', '.process-experiments.jsonl', '.proof-kind-history.jsonl', '.proof-metrics-db', '.retrospective.json', '.sorry-db', '.sysmetrics.lock', 'JOURNAL/activity.log']
+  record counts (also COUNTS.tsv):
+    store | unit | BASE | OURS | MAIN_DIRTY | THEIRS2 | CODEX | MERGED | note
+    JOURNAL/activity.log | lines | 3221 | 3221 | 7371 | 3637 | 3222 | 7787 | MERGED = THEIRS2 3637 + local block 4150; 40 lines carry marker rewrites 913->917
+    .proof-kind-history.jsonl | rows (key session) | 332 | 332 | 333 | 336 | 332 | 337 | re-keyed 913->917: 1; same-key variants folded into rows: ['912']
+    .retrospective.json | sessions[] records (key session) | 100 | 100 | 100 | 100 | 100 | 105 | no re-key (no local 913 record exists); past the writer's 100-window, as precedent 8b0a50c80
+    .proof-metrics-db | records (key timestamp) | 100 | 100 | 100 | 100 | 100 | 107 | no session key in this store; past the writer's 100-window, as precedent 8b0a50c80
+    .process-experiments.jsonl | rows (key id) | 95 | 97 | 97 | 95 | 95 | 97 | re-keyed fields: pexp-905m-03 measured_session; pexp-913-01 created_session,heartbeat; pexp-913-02 created_session,heartbeat
+    .sorry-db | sorrys[] records (key file+name) | 864 | 864 | 864 | 864 |  | 864 | fields taken from MAIN: 2; nodes[] 459 = THEIRS2's
+    .journal-quality.json | entries (key session string) | 813 | 813 | 813 | 816 |  | 816 | MERGED = THEIRS2 blob; MAIN == BASE
+    .emission-compliance.json | sessions[] records | 50 | 50 | 50 | 50 |  | 50 | MERGED = THEIRS2 blob; sessions[] identical on all sides
+    .proposals.json | proposals (key id) | 146 | 146 | 146 | 146 |  | 146 | MERGED = THEIRS2 blob; 3 statuses open->expired by the Mac governance run
+  main-checkout dirty paths in R2's scope: 48; of these the merge commit changes 41 (they must be set aside before landing: landing-notes.tsv)
+  checks failed: 0
+  RESULT: ALL CHECKS PASSED
+
+===== PART 2: python3 independent_check.py SCRATCH/final   (exit 0)
+.proof-kind-history.jsonl {'BASE': 332, 'OURS': 332, 'THEIRS2': 336, 'CODEX': 332, 'MAIN': 333} MERGED 337
+  OK   every BASE row present (identical / re-key undone / listed variant): missing 0 duplicated 0 unexplained-extra 0
+  OK   every OURS row present (identical / re-key undone / listed variant): missing 0 duplicated 0 unexplained-extra 0
+  OK   every THEIRS2 row present (identical / re-key undone / listed variant): missing 0 duplicated 0 unexplained-extra 0
+  OK   every CODEX row present (identical / re-key undone / listed variant): missing 0 duplicated 0 unexplained-extra 0
+  OK   every MAIN row present (identical / re-key undone / listed variant): missing 0 duplicated 0 unexplained-extra 0
+  OK   MERGED session keys unique; every MERGED row (transforms undone) comes from an input: missing 0 duplicated 0 unexplained-extra 0
+   Mac 913 row kept: True | local 913 row now keyed 917: True | both 913 facts present once: True
+.retrospective.json {'BASE': 100, 'OURS': 100, 'THEIRS2': 100, 'CODEX': 100, 'MAIN': 100} MERGED 105
+  OK   every BASE record present exactly once, unchanged: missing 0 duplicated 0 unexplained-extra 0
+  OK   every OURS record present exactly once, unchanged: missing 0 duplicated 0 unexplained-extra 0
+  OK   every THEIRS2 record present exactly once, unchanged: missing 0 duplicated 0 unexplained-extra 0
+  OK   every CODEX record present exactly once, unchanged: missing 0 duplicated 0 unexplained-extra 0
+  OK   every MAIN record present exactly once, unchanged: missing 0 duplicated 0 unexplained-extra 0
+  OK   MERGED == set union of inputs (no duplicate key, no extra): missing 0 duplicated 0 unexplained-extra 0
+.proof-metrics-db {'BASE': 100, 'OURS': 100, 'THEIRS2': 100, 'CODEX': 100, 'MAIN': 100} MERGED 107
+  OK   every BASE record present exactly once, unchanged: missing 0 duplicated 0 unexplained-extra 0
+  OK   every OURS record present exactly once, unchanged: missing 0 duplicated 0 unexplained-extra 0
+  OK   every THEIRS2 record present exactly once, unchanged: missing 0 duplicated 0 unexplained-extra 0
+  OK   every CODEX record present exactly once, unchanged: missing 0 duplicated 0 unexplained-extra 0
+  OK   every MAIN record present exactly once, unchanged: missing 0 duplicated 0 unexplained-extra 0
+  OK   MERGED == set union of inputs (no duplicate key, no extra): missing 0 duplicated 0 unexplained-extra 0
+.process-experiments.jsonl {'BASE': 95, 'OURS': 97, 'THEIRS2': 95, 'CODEX': 95, 'MAIN': 97} MERGED 97
+  OK   every OURS record present exactly once (re-key undone): missing 0 duplicated 0 unexplained-extra 0
+  OK   every MAIN record present exactly once (re-key undone): missing 0 duplicated 0 unexplained-extra 0
+   BASE: ids all present: True; records whose content the local seat later updated in place (OURS commit): ['pexp-905m-03']
+   THEIRS2: ids all present: True; records whose content the local seat later updated in place (OURS commit): ['pexp-905m-03']
+   CODEX: ids all present: True; records whose content the local seat later updated in place (OURS commit): ['pexp-905m-03']
+  OK   MERGED ids unique, all from inputs: missing 0 duplicated 0 unexplained-extra 0
+   913 left in created_session/measured_session: []
+.sorry-db sorrys[] {'BASE': 864, 'OURS': 864, 'THEIRS2': 864, 'CODEX': 864, 'MAIN': 864} MERGED 864
+  OK   every BASE record present, identical outside the scan-derived fields line/blocks: missing 0 duplicated 0 unexplained-extra 0
+  OK   every OURS record present, identical outside the scan-derived fields line/blocks: missing 0 duplicated 0 unexplained-extra 0
+  OK   every THEIRS2 record present, identical outside the scan-derived fields line/blocks: missing 0 duplicated 0 unexplained-extra 0
+  OK   every CODEX record present, identical outside the scan-derived fields line/blocks: missing 0 duplicated 0 unexplained-extra 0
+  OK   every MAIN record present, identical outside the scan-derived fields line/blocks: missing 0 duplicated 0 unexplained-extra 0
+RESULT: ALL OK
+
+===== PART 3: bash shell_activity_check.sh dryrun SCRATCH
+# shell-level check of MERGED JOURNAL/activity.log (git, head, tail, cmp, diff, sed only; no apply.py code)
+BASE lines 3221; THEIRS2 lines 3637; MERGED lines 7787; main bytes used (snapshot) 1536065
+cmp: first 3637 MERGED lines == THEIRS2 blob  -> OK
+cmp: first 3221 main lines == BASE blob  -> OK
+local block lines 4150; MERGED tail lines 4150
+lines that differ: 40
+differing local-block line numbers == activity-rewrites.tsv column local_block_line (40 lines)  -> OK
+old/new pairs equal once every 913|917 is masked: 40 of 40
+bytes: local block 793634, MERGED tail 793634 (equal: every rewrite is 3->7 in place)
+leak lines in MERGED (line number, text; first/last of each run and the two lines after):
+  7547	[18:03:50] note | observed | This is an actual test observation
+  7556	[18:03:50] note | observed | This is an actual test observation
+  7557	[18:04:03] note | observed | This is an actual test observation
+  7566	[18:04:03] note | observed | This is an actual test observation
+  7567	[18:04:34] context |  | 454506/1000000
+  7568	[18:04:41] queue_flush | 8 sent, 0 failed, 0 deferred, 0 archived (>24h old)
+
+===== PART 4: python3 apply.py --apply --worktree SCRATCH/fakewt2 --out SCRATCH/applyout3   (fakewt2 = empty dir + .git marker file + .session-number containing 916; exit 0)
+338:  checks failed: 0
+339:  RESULT: ALL CHECKS PASSED
+341:  APPLIED: wrote 84 file(s) into /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/R2/fakewt2:
+files in fake worktree after apply: 86 (84 written + .git marker + .session-number)
+.session-number in fake worktree after apply: 916  (untouched)
+sha256 of each written file == MANIFEST.tsv sha256 column: checked on the first fake run (85 rows, 0 mismatches)
+earlier fake run WITHOUT a .session-number file: exit 1, '[FAIL] worktree .session-number == THEIRS2 blob', 0 files written (fail-closed)
+second --apply into the same fake worktree: wrote 0 file(s) (idempotent when main has not grown)
+
+===== snapshot modes
+python3 apply.py --verify-snapshot dryrun/snapshot-main.json  ->
+0 input(s) changed besides the activity log's growth
+python3 apply.py --tail-since dryrun/snapshot-main.json --log-file COPY --out SCRATCH  -> earlier run: 3 line(s) after the snapshot, 0 marker lines rewritten

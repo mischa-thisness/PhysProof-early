@@ -1,0 +1,12 @@
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/H/controls-run/H_landing_Unit1_mutant.lean:9:79: error: unsolved goals
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+f : ℝ → ℂ
+hf : Measurable f
+x : H
+hx : x ∈ E.unbDomainB f
+⊢ ∫ (t : ℝ), f t ∂E.scalarPVMMeasureB x = -∫ (t : ℝ), f t ∂E.scalarPVMMeasureB x
+exit=1

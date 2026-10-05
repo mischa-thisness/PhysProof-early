@@ -1,0 +1,10 @@
+PROJECT_DIR=/home/mischa/projects/PhysProof
+PROJECT_KEY=-home-mischa-projects-PhysProof
+MEM_DIR=/home/mischa/.claude/projects/-home-mischa-projects-PhysProof/memory
+PLANS_DIR=/home/mischa/.claude/plans
+PLANS_FILES=/home/mischa/.claude/projects/-home-mischa-projects-PhysProof/backup-plans.list
+MEM_REMOTE=gdrive:PhysProof-Backup/memory/-home-mischa-projects-PhysProof
+PLANS_REMOTE=gdrive:PhysProof-Backup/plans/-home-mischa-projects-PhysProof
+backup-offsite: project plans manifest missing or unreadable: /home/mischa/.claude/projects/-home-mischa-projects-PhysProof/backup-plans.list
+List only this project's relative plan filenames, or set PHYSPROOF_BACKUP_PLANS_DIR to a dedicated directory.
+script exit 1

@@ -1,31 +1,28 @@
 {
   "version": 1,
-  "generated_at": "2026-09-26T01:24:04Z",
+  "generated_at": "2026-10-04T23:15:26Z",
   "temporal": {
-    "date": "2026-09-25",
-    "day_of_week": "Friday",
-    "last_session_end": "2026-09-26T00:30:19Z",
-    "hours_since_last_session": 0.0,
-    "gap_class": "active",
-    "session_number": 912
+    "date": "2026-10-04",
+    "day_of_week": "Sunday",
+    "last_session_end": null,
+    "hours_since_last_session": null,
+    "gap_class": "unknown",
+    "session_number": 916
   },
   "budget": {
     "used_pct": 26,
     "secs_remaining": 2794,
-    "source": "live-activity-log",
-    "data_age_seconds": 39
+    "source": "stale-activity-log",
+    "data_age_seconds": 769921
   },
   "regime": {
     "kind": "PROOF",
     "reason": "all-pillars-shaped campaign: pillar=riemann has 1 blocker(s); see release-audit.py --what-blocks riemann"
   },
-  "directives_active": 53,
+  "directives_active": 54,
   "proposals": {
-    "open": 7,
+    "open": 4,
     "open_ids": [
-      "prop-2026-08-30-001",
-      "prop-2026-08-31-001",
-      "prop-2026-09-01-001",
       "prop-2026-09-12-003",
       "prop-2026-09-19-002",
       "prop-2026-09-20-001",
@@ -34,9 +31,9 @@
     "by_status": {
       "approved": 77,
       "withdrawn": 15,
-      "expired": 44,
+      "expired": 47,
       "rejected": 3,
-      "open": 7
+      "open": 4
     }
   },
   "meta_review": {
@@ -44,7 +41,7 @@
     "last_review_session": 911,
     "last_review_date": "2026-09-26T00:21:27Z",
     "next_due_session": 931,
-    "sessions_until_due": 19
+    "sessions_until_due": 15
   },
   "honest_count": {
     "available": true,

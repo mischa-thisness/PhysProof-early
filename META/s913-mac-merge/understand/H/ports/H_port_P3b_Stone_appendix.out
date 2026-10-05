@@ -1,0 +1,28 @@
+@hasDerivAt_apply : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G : StronglyContUnitaryGroup H) (x : ↥G.generator.domain) (t : ℝ),
+  HasDerivAt (fun s => (G.U s).toClm ↑x) (Complex.I • (G.U t).toClm (G.generator.toFun x)) t
+@hasDerivAt_apply_generator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G : StronglyContUnitaryGroup H) (x : ↥G.generator.domain) (t : ℝ),
+  HasDerivAt (fun s => (G.U s).toClm ↑x) (Complex.I • G.generator.toFun ⟨(G.U t).toClm ↑x, ⋯⟩) t
+@eq_of_generator_eq_mac : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G K : StronglyContUnitaryGroup H), G.generator = K.generator → G = K
+@generator_injective_mac : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H], Function.Injective generator
+@unitaryGroup : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BorelPVM H → StronglyContUnitaryGroup H
+@unitaryGroup_generator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H), E.unitaryGroup.generator = E.unbOperatorB idℂ idℂ_measurable
+'_private._stdin.0.PhysProof.scalarPhaseGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.PhysProof.scalarPhaseGroup_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.PhysProof.scalarPhaseGroup_mem_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.PhysProof.scalarPhaseGroup_generator_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private._stdin.0.PhysProof.scalarPhaseGroup_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.PhysProof.scalarPhaseGroup_zero_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.HUnit.expOp_eq_stoneOpB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.HUnit.unitaryGroup_eq_stoneGroupB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.HUnit.unitaryGroup_number_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 600 lake env lean -DmaxHeartbeats=500000   5.83s user 0.55s system 218% cpu 2.928 total
+exit=0

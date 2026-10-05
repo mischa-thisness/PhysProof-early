@@ -1,0 +1,14 @@
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/H/controls-run/H_landing_Unit3_mutant.lean:10:2: error: unsolved goals
+case pos
+N : ℕ
+t : ℝ
+ht : ‖idℂ t‖ ≤ ↑N
+habs : |t| ≤ ↑N
+⊢ 0 ≤ |t| / 2
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/H/controls-run/H_landing_Unit3_mutant.lean:16:4: error: Type mismatch: After simplification, term
+  norm_clampId_le_abs N t
+ has type
+  ‖clampId N t‖ ≤ |t|
+but is expected to have type
+  ‖clampId N t‖ ≤ |t| / 2
+exit=1

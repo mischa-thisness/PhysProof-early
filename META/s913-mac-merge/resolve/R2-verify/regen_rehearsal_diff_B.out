@@ -1,0 +1,99 @@
+#01 .sorry-db: leaves default(apply.py) 42411 regenerated 42411; differing 0; timestamp-only keys []; OTHER differing key paths: 0
+#02 .references-db: leaves default(apply.py) 15166 regenerated 15167; differing 10; timestamp-only keys ['generated']; OTHER differing key paths: 9
+           1 files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/plain/breaks   e.g. default(apply.py)=null regenerated="an equaliser acts on a fixed list of discrete bands, while a spectral
+           1 files/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean/plain/text   e.g. default(apply.py)="A spectral filter assigns a gain to each energy channel. A uniform ga regenerated="A spectral filter assigns a gain to each energy channel. A uniform ga
+           1 files/PhysProof/Physics/CondensedMatter/BandGap.lean/narrative   e.g. default(apply.py)="This file formalizes a striking unification: the band gap that makes  regenerated="This file formalizes a striking unification: the band gap that makes 
+           1 files/PhysProof/Targets/ItFromBitBridge.lean/plain/breaks   e.g. default(apply.py)="Rulers omit the projection-valued spectral measure actually being rea regenerated="Rulers omit the projection-valued spectral measure actually being rea
+           1 files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/plain/confidence   e.g. default(apply.py)=94 regenerated=72
+           1 files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/plain/text   e.g. default(apply.py)="An energy filter may amplify high energies without any fixed ceiling. regenerated="Think of a graphic equaliser that assigns a gain to every frequency b
+           1 stats/files_with_narratives   e.g. default(apply.py)=361 regenerated=362
+           1 files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/narrative   e.g. default(apply.py)="<absent>" regenerated="The bounded Borel calculus at BorelPVM grade was complete by session 
+#03 .audit-db: leaves default(apply.py) 3513 regenerated 3513; differing 12; timestamp-only keys ['generated', 'nodes/[]/auditDate']; OTHER differing key paths: 2
+           5 findings/[]/line   e.g. default(apply.py)=913 regenerated=938
+           4 findings/[]/declaration   e.g. default(apply.py)="yang_mills_it_from_bit" regenerated="yang_mills_it_from_bit_of_hasMassGap"
+#04 .axiom-discharge-report.json: leaves default(apply.py) 393 regenerated 393; differing 3; timestamp-only keys ['generated']; OTHER differing key paths: 2
+           1 findings/[]/axiom_location   e.g. default(apply.py)="PhysProof/Axioms/MathLibDebt.lean:1810" regenerated="PhysProof/Axioms/MathLibDebt.lean:1843"
+           1 total_axioms   e.g. default(apply.py)=149 regenerated=150
+#05 .conditional-form-report.json: leaves default(apply.py) 199 regenerated 199; differing 3; timestamp-only keys ['generated']; OTHER differing key paths: 2
+           1 conditional_form/[]/line   e.g. default(apply.py)=2928 regenerated=2824
+           1 stats/total_theorems   e.g. default(apply.py)=7891 regenerated=8050
+#06 .exfalso-vacuous-report.json: leaves default(apply.py) 9 regenerated 9; differing 1; timestamp-only keys ['generated']; OTHER differing key paths: 0
+#07 .unused-hypothesis-report.json: leaves default(apply.py) 1683 regenerated 1699; differing 271; timestamp-only keys ['generated']; OTHER differing key paths: 10
+          51 findings/[]/line   e.g. default(apply.py)=371 regenerated=382
+          47 findings/[]/name   e.g. default(apply.py)="uniformPLApprox_zero_error_bound" regenerated="uniformPLApprox_one_error_bound"
+          47 findings/[]/proof_preview   e.g. default(apply.py)="by   intro x hx            unfold ReflPos.timeTranslateTestFn at hx   regenerated="by   set tr := R.val 0 0 + R.val 1 1 + R.val 2 2      set a := Real.s
+          43 findings/[]/unused/[]   e.g. default(apply.py)="hL" regenerated="hn"
+          40 findings/[]/file   e.g. default(apply.py)="PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean" regenerated="PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean"
+          36 findings/[]/total_hypotheses   e.g. default(apply.py)=1 regenerated=3
+           2 findings/[]/confidence   e.g. default(apply.py)="<absent>" regenerated="low"
+           2 findings/[]/self_annotated   e.g. default(apply.py)="<absent>" regenerated=false
+#08 .conclusion-defeq-report.json: leaves default(apply.py) 110 regenerated 110; differing 2; timestamp-only keys ['generated']; OTHER differing key paths: 1
+           1 stats/scanned_theorems   e.g. default(apply.py)=7888 regenerated=8047
+#09 .construction-tautology-report.json: leaves default(apply.py) 8086 regenerated 8122; differing 1164; timestamp-only keys ['generated']; OTHER differing key paths: 12
+         320 stats/interface_lemma_examples/[]/owner   e.g. default(apply.py)="RoadStage.remaining" regenerated="PhysProof.Pregeometry.canonicalTriangle"
+         302 stats/interface_lemma_examples/[]/line   e.g. default(apply.py)=611 regenerated=84
+         301 stats/interface_lemma_examples/[]/name   e.g. default(apply.py)="Dimension.zsmul_temperature" regenerated="Dimension.nsmul_time"
+         224 stats/interface_lemma_examples/[]/file   e.g. default(apply.py)="PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean" regenerated="PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lea
+           9 stats/top_files/[]   e.g. default(apply.py)="PhysProof/Targets/ConstructiveProofChain.lean" regenerated="PhysProof/Physics/Quantum/BuzekHillery.lean"
+           1 stats/by_closer/term-rfl   e.g. default(apply.py)=479 regenerated=492
+           1 stats/excluded_interface_lemma   e.g. default(apply.py)=326 regenerated=335
+           1 disclosed/[]/line   e.g. default(apply.py)=275 regenerated=279
+#10 .degenerate-witness-report.json: leaves default(apply.py) 222 regenerated 222; differing 3; timestamp-only keys ['generated']; OTHER differing key paths: 2
+           1 stats/done_theorems_scanned   e.g. default(apply.py)=7806 regenerated=8001
+           1 stats/files_scanned   e.g. default(apply.py)=448 regenerated=449
+#11 .dimensional-consistency-report.json: leaves default(apply.py) 1019 regenerated 1019; differing 3; timestamp-only keys ['generated']; OTHER differing key paths: 2
+           1 stats/statements_scanned   e.g. default(apply.py)=8603 regenerated=8829
+           1 stats/files_scanned   e.g. default(apply.py)=448 regenerated=449
+#12 .totalised-operator-axiom-report.json: leaves default(apply.py) 7 regenerated 7; differing 2; timestamp-only keys ['generated']; OTHER differing key paths: 1
+           1 total_axioms   e.g. default(apply.py)=151 regenerated=150
+#13 .allsets-quantification-report.json: leaves default(apply.py) 49 regenerated 49; differing 1; timestamp-only keys ['generated']; OTHER differing key paths: 0
+#14 .axiom-stratification.json: leaves default(apply.py) 3249 regenerated 3249; differing 611; timestamp-only keys ['generated']; OTHER differing key paths: 15
+         201 trust_scores/[]/axioms_in_closure/[]   e.g. default(apply.py)="<absent>" regenerated="SpinNetworkHolonomyHolds.placeholder"
+         106 axioms/[]/line   e.g. default(apply.py)=229 regenerated=161
+         104 axioms/[]/name   e.g. default(apply.py)="CausallyConvexM.placeholder" regenerated="BootstrapHolds.placeholder"
+          92 axioms/[]/file   e.g. default(apply.py)="PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean" regenerated="PhysProof/Physics/QFT/Axioms/CPTTheorem.lean"
+          50 trust_scores/[]/node_id   e.g. default(apply.py)="representations" regenerated="riemann_hypothesis"
+          35 axioms/[]/reason   e.g. default(apply.py)="Physics extended (some references: lean4lean)" regenerated="Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+           6 axioms/[]/level   e.g. default(apply.py)=4 regenerated=3
+           6 axioms/[]/level_name   e.g. default(apply.py)="Physics Standard" regenerated="Mathlib Debt"
+#15 .axiom-dependency-matrix.json: leaves default(apply.py) 3054 regenerated 3054; differing 3; timestamp-only keys ['generated']; OTHER differing key paths: 1
+           2 axioms/[]/line   e.g. default(apply.py)=1717 regenerated=1750
+#16 .module-import-graph.json: leaves default(apply.py) 2968 regenerated 2977; differing 1913; timestamp-only keys ['generated']; OTHER differing key paths: 12
+         921 edges/[]/to   e.g. default(apply.py)="PhysProof.Physics.GUT.PatiSalam" regenerated="PhysProof.Algebra.LieGroup.CompactSimple"
+         843 edges/[]/from   e.g. default(apply.py)="PhysProof.Validation.ParticlePhysics.CPViolationTest" regenerated="PhysProof.Validation.ParticlePhysics.CPTTest"
+         138 roots/[]   e.g. default(apply.py)="PhysProof.Physics.QFT.Axioms.CausalMixin" regenerated="PhysProof.Physics.QFT.Axioms.CPTTheorem"
+           2 stats/top_fan_in/[]/[]   e.g. default(apply.py)=173 regenerated=174
+           1 stats/root_count   e.g. default(apply.py)=143 regenerated=144
+           1 stats/top_external_imports/[]/[]   e.g. default(apply.py)=279 regenerated=280
+           1 stats/external_count   e.g. default(apply.py)=317 regenerated=316
+           1 stats/top_fan_out/[]/[]   e.g. default(apply.py)="PhysProof.Analysis.UnboundedOperator.DiagonalRepresents" regenerated="PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded"
+#17 .sketch-db.json: leaves default(apply.py) 6 regenerated 6; differing 1; timestamp-only keys ['generated']; OTHER differing key paths: 0
+#18 .statement-validation.json: leaves default(apply.py) 55 regenerated 55; differing 1; timestamp-only keys ['generated']; OTHER differing key paths: 0
+#19 .triage-report.json: leaves default(apply.py) 82 regenerated 82; differing 1; timestamp-only keys ['generated']; OTHER differing key paths: 0
+#20 .mathlib-gaps.json: leaves default(apply.py) 85 regenerated 85; differing 5; timestamp-only keys ['generated']; OTHER differing key paths: 1
+           4 gaps/uncategorized/file_mentions/[]/line   e.g. default(apply.py)=301 regenerated=317
+#21 .effort-summary.json: leaves default(apply.py) 932 regenerated 932; differing 1; timestamp-only keys ['generated_at']; OTHER differing key paths: 0
+#22 data/experiment-benchmark.json: leaves default(apply.py) 6640 regenerated 6640; differing 1; timestamp-only keys ['generated']; OTHER differing key paths: 0
+
+== variant A (after sorry-scan) vs variant B (without it): outputs #02..#22 ==
+  .references-db: non-timestamp leaves differing A vs B: 0 []
+  .audit-db: non-timestamp leaves differing A vs B: 0 []
+  .axiom-discharge-report.json: non-timestamp leaves differing A vs B: 0 []
+  .conditional-form-report.json: non-timestamp leaves differing A vs B: 0 []
+  .exfalso-vacuous-report.json: non-timestamp leaves differing A vs B: 0 []
+  .unused-hypothesis-report.json: non-timestamp leaves differing A vs B: 0 []
+  .conclusion-defeq-report.json: non-timestamp leaves differing A vs B: 0 []
+  .construction-tautology-report.json: non-timestamp leaves differing A vs B: 181 ['stats/interface_lemma_examples/52/owner', 'stats/interface_lemma_examples/210/owner', 'stats/interface_lemma_examples/77/owner']
+  .degenerate-witness-report.json: non-timestamp leaves differing A vs B: 0 []
+  .dimensional-consistency-report.json: non-timestamp leaves differing A vs B: 0 []
+  .totalised-operator-axiom-report.json: non-timestamp leaves differing A vs B: 0 []
+  .allsets-quantification-report.json: non-timestamp leaves differing A vs B: 0 []
+  .axiom-stratification.json: non-timestamp leaves differing A vs B: 0 []
+  .axiom-dependency-matrix.json: non-timestamp leaves differing A vs B: 0 []
+  .module-import-graph.json: non-timestamp leaves differing A vs B: 0 []
+  .sketch-db.json: non-timestamp leaves differing A vs B: 0 []
+  .statement-validation.json: non-timestamp leaves differing A vs B: 0 []
+  .triage-report.json: non-timestamp leaves differing A vs B: 0 []
+  .mathlib-gaps.json: non-timestamp leaves differing A vs B: 0 []
+  .effort-summary.json: non-timestamp leaves differing A vs B: 0 []
+  data/experiment-benchmark.json: non-timestamp leaves differing A vs B: 0 []

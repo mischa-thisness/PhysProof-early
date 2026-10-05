@@ -1,0 +1,171 @@
+R1 apply — APPLY — 2026-10-05T09:24:27-06:00
+repo /home/mischa/projects/PhysProof | out /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/r1/apply-out | merge date 2026-10-05 | linux session 917
+
+== 0. inputs and freshness guards (re-derived now) ==
+  [PASS] BASE    93871365e:heartbeats.md sha256 67a6eaf8b49e5c8b... (2532511 bytes)
+  [PASS] BASE    decodes as UTF-8 losslessly, no CR
+  [PASS] OURS    fa82c1040:heartbeats.md sha256 3e3faf622de4dfd2... (2540949 bytes)
+  [PASS] OURS    decodes as UTF-8 losslessly, no CR
+  [PASS] THEIRS2 39e63df19:heartbeats.md sha256 b40a50bde5a21d29... (2548881 bytes)
+  [PASS] THEIRS2 decodes as UTF-8 losslessly, no CR
+  [PASS] CODEX   d9a7e1e9b:heartbeats.md sha256 f04a2268cc48db25... (2543501 bytes)
+  [PASS] CODEX   decodes as UTF-8 losslessly, no CR
+  [PASS] refs/heads/main carries the pinned heartbeats.md blob b6c458877207
+  [PASS] refs/remotes/sourcehut/main carries the pinned heartbeats.md blob 56e3a204dfa9
+  [PASS] refs/remotes/sourcehut/codex/session-replay-strong-convergence carries the pinned heartbeats.md blob 3bc201bfc79c
+  [PASS] main checkout working file heartbeats.md == committed OURS blob (no uncommitted heartbeat on this seat)
+  [PASS] THEIRS2 scripts/_heartbeat_re.py is the blob that was read (9af534c26934)
+  [PASS] THEIRS2 scripts/extract-heartbeats.py is the blob that was read (03eecaaf87ef)
+  [PASS] THEIRS2 scripts/extract-heartbeat-signals.py is the blob that was read (6983080b821c)
+  [PASS] THEIRS2 scripts/heartbeat-lint.py is the blob that was read (bba05d91f7c9)
+  [PASS] THEIRS2 scripts/plg_lib.py is the blob that was read (c083e5cfad76)
+  NOT CHECKED: the remote sourcehut repository itself (no fetch is made here). If the Mac seat has
+               published a heartbeat 680 since the last fetch, the numbers below collide again.
+
+built: 2569443 bytes, 32639 lines, sha256 6f0e51bed0791587012b4db5672a94fa2bb61b90309489d8ab01203ebb8a7e47
+inserted block: 20562 bytes, 170 lines, placed at line 87 (directly above '### Heartbeat 679')
+  685 <- CODEX 677 | **2026-09-28 16:40 · session 912 · The full replay finished**
+  684 <- CODEX 676 | **2026-09-28 12:40 · session 912 · Bounded filters, converging outputs**
+  683 <- CODEX 675 | **2026-09-28 12:10 · session 912 · The cost of checking the full specification**
+  682 <- CODEX 674 | **2026-09-28 10:42 · session 912 · The filter settles; the inspector is still working**
+  681 <- OURS  673 | **2026-09-29 11:33 · session 917 · the disguise was a derivative**
+  680 <- OURS  672 | **2026-09-29 10:52 · session 917 · the other ledger**
+
+== 1. THEIRS2 is preserved byte-for-byte ==
+  [PASS] merged == THEIRS2[:5624] + INSERT(20562 bytes, 170 lines) + THEIRS2[5624:]
+  [PASS] merged with the inserted block removed has sha256 b40a50bde5a21d29cbf7ac6bd8f731d637e1394317e4cfff91cf7b10baf47dac (= THEIRS2 blob)
+  [PASS] EOF bytes equal THEIRS2's (single final newline; the Mac line's EOF is kept): "nest. I'm trying to be.\n"
+  `diff THEIRS2 merged`: exit 1, hunks ['86a87,256'], '<' lines 0, '>' lines 170, 'No newline' notes 0
+  [PASS] diff shows exactly one hunk 86a87,256: 170 added lines, 0 removed, 0 changed
+
+== 2. entry counts and numbers ==
+  entries: BASE=670 OURS=672 THEIRS2=678 CODEX=676 MERGED=684
+  [PASS] source entry counts equal the pinned counts
+  [PASS] MERGED = THEIRS2 + 6 = 684
+  [PASS] first eight numbers, file order: [685, 684, 683, 682, 681, 680, 679, 678]
+  [PASS] numbers after the six new entries equal THEIRS2's sequence
+  [PASS] duplicate numbers in MERGED [1, 2, 3, 31, 92, 208] == in THEIRS2 [1, 2, 3, 31, 92, 208] == the 6 historical ones
+  [PASS] each of 672..685 occurs exactly once
+  [PASS] max number 685 is the first entry (emit-heartbeat's next label = 686)
+  [PASS] canonical header count == bash/grep header count == 684
+  [PASS] preamble identical in BASE, OURS, THEIRS2, CODEX and MERGED (sha256 b25eaa5a9421f2c0...)
+
+== 3. every body of OURS, THEIRS2 and CODEX appears exactly once in MERGED ==
+  hash = sha256 of the entry text after its header line, ignoring ONLY (a) the provenance line this merge
+  adds (prefix '> **Provenance (merged s917, ', directly under the date line) and (b) the session label on the bold date line.
+  -- STRICT (terminal newlines counted) --
+     OURS    672 entries; body hashes repeated inside the source itself: 0; found exactly once in MERGED: 671; not exactly once: [(1, 0)]
+     (expected single strict miss: OURS' final block #1 ends 'rying to be.\n\n', MERGED's final block ends 'rying to be.\n')
+  [PASS] OURS strict: misses == [(1, 0)]
+     THEIRS2 678 entries; body hashes repeated inside the source itself: 0; found exactly once in MERGED: 678; not exactly once: []
+  [PASS] THEIRS2 strict: misses == []
+     CODEX   676 entries; body hashes repeated inside the source itself: 0; found exactly once in MERGED: 676; not exactly once: []
+  [PASS] CODEX strict: misses == []
+     distinct body hashes in OURS ∪ THEIRS2 ∪ CODEX: 685; MERGED entries: 684; MERGED entries whose body is in no source: []
+  [PASS] strict: union has 685 = MERGED + 1 (the one EOF-newline variant of the final block)
+  -- BODY (terminal newline run not counted) --
+     OURS    672 entries; body hashes repeated inside the source itself: 0; found exactly once in MERGED: 672; not exactly once: []
+  [PASS] OURS: all 672 bodies appear exactly once in MERGED
+     THEIRS2 678 entries; body hashes repeated inside the source itself: 0; found exactly once in MERGED: 678; not exactly once: []
+  [PASS] THEIRS2: all 678 bodies appear exactly once in MERGED
+     CODEX   676 entries; body hashes repeated inside the source itself: 0; found exactly once in MERGED: 676; not exactly once: []
+  [PASS] CODEX: all 676 bodies appear exactly once in MERGED
+     distinct body hashes in OURS ∪ THEIRS2 ∪ CODEX: 684; MERGED entries: 684; MERGED entries whose body is in no source: []
+  [PASS] the union has exactly 684 distinct bodies and MERGED holds each once, nothing else
+  [PASS] that one strict difference is exactly one extra '\n' at EOF in OURS (BASE has it too; the Mac line deleted it)
+
+== 4. the six renumbered entries: what changed, line by line ==
+  685 <- CODEX 677 | header '### Heartbeat 677' -> '### Heartbeat 685' | body lines 24 -> 25 (+1 provenance) | differing source line indexes []
+        strict body sha256 d7e99ec8f52504d3 (source) == d7e99ec8f52504d3 (merged): True
+  [PASS] 685: only the header number and one added provenance line differ from CODEX 677
+  684 <- CODEX 676 | header '### Heartbeat 676' -> '### Heartbeat 684' | body lines 37 -> 38 (+1 provenance) | differing source line indexes []
+        strict body sha256 c42b79b9b035e097 (source) == c42b79b9b035e097 (merged): True
+  [PASS] 684: only the header number and one added provenance line differ from CODEX 676
+  683 <- CODEX 675 | header '### Heartbeat 675' -> '### Heartbeat 683' | body lines 39 -> 40 (+1 provenance) | differing source line indexes []
+        strict body sha256 098cab75401e67ab (source) == 098cab75401e67ab (merged): True
+  [PASS] 683: only the header number and one added provenance line differ from CODEX 675
+  682 <- CODEX 674 | header '### Heartbeat 674' -> '### Heartbeat 682' | body lines 26 -> 27 (+1 provenance) | differing source line indexes []
+        strict body sha256 5730b4390b9a5359 (source) == 5730b4390b9a5359 (merged): True
+  [PASS] 682: only the header number and one added provenance line differ from CODEX 674
+  681 <- OURS 673 | header '### Heartbeat 673' -> '### Heartbeat 681' | body lines 14 -> 15 (+1 provenance) | differing source line indexes [1]
+        date line:  **2026-09-29 11:33 · session 913 · the disguise was a derivative**
+               ->  **2026-09-29 11:33 · session 917 · the disguise was a derivative**
+        strict body sha256 ec2ea813bcb091c4 (source) == ec2ea813bcb091c4 (merged): True
+  [PASS] 681: only the header number, the date-line session label and one added provenance line differ from OURS 673
+  680 <- OURS 672 | header '### Heartbeat 672' -> '### Heartbeat 680' | body lines 30 -> 31 (+1 provenance) | differing source line indexes [1]
+        date line:  **2026-09-29 10:52 · session 913 · the other ledger**
+               ->  **2026-09-29 10:52 · session 917 · the other ledger**
+        strict body sha256 6b55a67ffed526dc (source) == 6b55a67ffed526dc (merged): True
+  [PASS] 680: only the header number, the date-line session label and one added provenance line differ from OURS 672
+  [PASS] date-line labels: 680, 681 carry session 917; 682..685 carry session 912
+
+== 5. every THEIRS2 entry (672..679 and all older) is byte-identical, header included ==
+  [PASS] 678/678 THEIRS2 blocks identical in MERGED
+     679  **2026-10-04 16:49 · session 916 · The next page can answer the previous one**
+     678  **2026-10-04 14:35 · session 915 · The count can stay still**
+     677  **2026-10-04 12:41 · session 914 · The whole domain comes back**
+     676  **2026-10-04 12:23 · session 914 · What the check actually checked**
+     675  **2026-10-03 18:26 · session 913 · The cost of one shared import**
+     674  **2026-10-03 17:35 · session 913 · The domain is only half the rule**
+     673  **2026-09-27 20:45 · session 912 · a control changed; the lesson did not arrive**
+     672  **2026-09-27 19:49 · session 912 · the world outside the window**
+  [PASS] heartbeat 678 still carries `session 915` (needed by tests/session-continuity-browser.js)
+
+== 6. scratch trees (THEIRS2's own parser scripts; outside every git worktree) ==
+  scratch root: /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/r1/scratch2/r1-run-onxtualh
+  [PASS] scripts/_heartbeat_re.py in the scratch tree has the pinned blob id 9af534c26934
+  [PASS] scripts/extract-heartbeats.py in the scratch tree has the pinned blob id 03eecaaf87ef
+  [PASS] scripts/extract-heartbeat-signals.py in the scratch tree has the pinned blob id 6983080b821c
+  [PASS] scripts/heartbeat-lint.py in the scratch tree has the pinned blob id bba05d91f7c9
+  [PASS] scripts/plg_lib.py in the scratch tree has the pinned blob id c083e5cfad76
+
+== 7. scripts/extract-heartbeats.py (dashboard feed) ==
+  MERGED: count 684, latest_label 685, latest {"n": 685, "label": "685", "date": "2026-09-28", "time": "16:40", "session": "912", "title": "The full replay finished", "haiku": ""}
+  THEIRS2: count 678, latest_label 679
+  [PASS] 684 entries, latest label 685
+  [PASS] all 678 THEIRS2 entries are JSON-identical in the merged feed, same order
+  [PASS] entries with session 913: 2 in MERGED, identical to THEIRS2's (labels ['675', '674'])
+  [PASS] entries with session 914: 2 in MERGED, identical to THEIRS2's (labels ['677', '676'])
+  [PASS] entries with session 915: 1 in MERGED, identical to THEIRS2's (labels ['678'])
+  [PASS] entries with session 916: 1 in MERGED, identical to THEIRS2's (labels ['679'])
+  [PASS] feed entry 678: session '915', title 'The count can stay still'
+  [PASS] feed 685 (<- CODEX 677): session '912', date 2026-09-28 16:40, title 'The full replay finished'; date/time/title/svg/haiku/plg equal the source; body_md = provenance line + source body_md
+  [PASS] feed 684 (<- CODEX 676): session '912', date 2026-09-28 12:40, title 'Bounded filters, converging outputs'; date/time/title/svg/haiku/plg equal the source; body_md = provenance line + source body_md
+  [PASS] feed 683 (<- CODEX 675): session '912', date 2026-09-28 12:10, title 'The cost of checking the full specification'; date/time/title/svg/haiku/plg equal the source; body_md = provenance line + source body_md
+  [PASS] feed 682 (<- CODEX 674): session '912', date 2026-09-28 10:42, title 'The filter settles; the inspector is still working'; date/time/title/svg/haiku/plg equal the source; body_md = provenance line + source body_md
+  [PASS] feed 681 (<- OURS 673): session '917', date 2026-09-29 11:33, title 'the disguise was a derivative'; date/time/title/svg/haiku/plg equal the source; body_md = provenance line + source body_md
+  [PASS] feed 680 (<- OURS 672): session '917', date 2026-09-29 10:52, title 'the other ledger'; date/time/title/svg/haiku/plg equal the source; body_md = provenance line + source body_md
+
+== 8. scripts/extract-heartbeat-signals.py (.heartbeat-signals.json) ==
+  [PASS] THEIRS2: its committed .heartbeat-signals.json == regeneration from its heartbeats.md, except generated_at (the file is purely derived)
+  [PASS] OURS: its committed .heartbeat-signals.json == regeneration from its heartbeats.md, except generated_at (the file is purely derived)
+  [PASS] CODEX: its committed .heartbeat-signals.json == regeneration from its heartbeats.md, except generated_at (the file is purely derived)
+  MERGED: total_heartbeats 684, most_recent_number 685, total_words 410165 (THEIRS2 678, 679, 406813)
+  [PASS] 684 entries, most recent 685
+  [PASS] all 678 THEIRS2 signal rows are identical in MERGED except line_start + 170 (the inserted lines)
+  [PASS] signals 685 (<- CODEX 677): session 912; date/title/files_cited/patterns/affect/sections equal the source (the provenance wording adds no affect or pattern token); word_count 154 -> 303
+  [PASS] signals 684 (<- CODEX 676): session 912; date/title/files_cited/patterns/affect/sections equal the source (the provenance wording adds no affect or pattern token); word_count 265 -> 417
+  [PASS] signals 683 (<- CODEX 675): session 912; date/title/files_cited/patterns/affect/sections equal the source (the provenance wording adds no affect or pattern token); word_count 304 -> 457
+  [PASS] signals 682 (<- CODEX 674): session 912; date/title/files_cited/patterns/affect/sections equal the source (the provenance wording adds no affect or pattern token); word_count 200 -> 353
+  [PASS] signals 681 (<- OURS 673): session 917; date/title/files_cited/patterns/affect/sections equal the source (the provenance wording adds no affect or pattern token); word_count 614 -> 798
+  [PASS] signals 680 (<- OURS 672): session 917; date/title/files_cited/patterns/affect/sections equal the source (the provenance wording adds no affect or pattern token); word_count 838 -> 1024
+
+== 9. scripts/heartbeat-lint.py ==
+  MERGED --strict              exit 1 | • bodyless: none (all ≥ 25 prose words) ✓ | • PLG MISSING: 1 entry(ies) at/after #400 lack a valid Plain-Language Gloss (analogy + confidence) — #666 | • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2 | • cross-path count: canonical=bash=684 ✓
+  THEIRS2 --strict             exit 1 | • bodyless: none (all ≥ 25 prose words) ✓ | • PLG MISSING: 2 entry(ies) at/after #400 lack a valid Plain-Language Gloss (analogy + confidence) — #666, #660 | • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2 | • cross-path count: canonical=bash=678 ✓
+  OURS --strict                exit 1 | • bodyless: none (all ≥ 25 prose words) ✓ | • PLG MISSING: 7 entry(ies) at/after #400 lack a valid Plain-Language Gloss (analogy + confidence) — #666, #660, #659, #658, #657, #656, #654 | • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2 | • cross-path count: canonical=bash=672 ✓
+  MERGED --strict --recent 6   exit 0 | • bodyless: none (all ≥ 25 prose words) ✓ | • PLG (≥#400): none missing ✓ [6/6 recent carry a gloss] | • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2 | • cross-path count: canonical=bash=684 ✓
+  MERGED --check               exit 0 | heartbeat-lint: 684 entries, 0% rote, koan backlog 15; 1 PLG-missing
+  THEIRS2 --check              exit 0 | heartbeat-lint: 678 entries, 0% rote, koan backlog 9; 2 PLG-missing
+  [PASS] the six new entries pass the strict lint on their own (--recent 6, exit 0)
+  [PASS] duplicate-number line identical to THEIRS2's (no new duplicate)
+  [PASS] cross-path count: canonical=bash=684
+  default 20-entry window: MERGED exit 1 ['PLG MISSING: 1 entry(ies) at/after #400 lack a valid Plain-Language Gloss (analogy + confidence) — #666'] ; THEIRS2 exit 1 ['PLG MISSING: 2 entry(ies) at/after #400 lack a valid Plain-Language Gloss (analogy + confidence) — #666, #660']
+  [PASS] every strict-lint finding on MERGED is already a finding on THEIRS2's own file; none concerns 672..685
+
+NOTE: this build differs from the unit deliverable /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R1/heartbeats.merged.md in 6 line(s) — expected only when --merge-date / --linux-session differ from the deliverable's (it was built with 2026-10-05 / 917); then exactly the 6 provenance lines (and 2 date lines for another session) differ.
+RESULT: PASS
+worktree heartbeats.md: unmerged, stages 1/2/3 = BASE/OURS/THEIRS2 blobs as pinned
+WROTE /home/mischa/projects/.physproof-merge-s913/heartbeats.md (2569443 bytes, sha256 6f0e51bed0791587012b4db5672a94fa2bb61b90309489d8ab01203ebb8a7e47)
+WROTE /home/mischa/projects/.physproof-merge-s913/.heartbeat-signals.json (286794 bytes, sha256 18d11829de7401e3c52dbc38f6a84a2e2af4ec16d55f50b82ef34c6feacd12ce)
+next (orchestrator, not run here): git -C /home/mischa/projects/.physproof-merge-s913 add -- heartbeats.md .heartbeat-signals.json

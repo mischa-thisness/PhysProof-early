@@ -1,0 +1,23 @@
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L1/probes/probe_C_stones_L2.lean:57:49: error: Application type mismatch: The argument
+  hgb i
+has type
+  ∀ (t : ℝ), ‖g i t‖ ≤ C i
+but is expected to have type
+  Measurable f
+in the application
+  norm_offDiagOpB_sub_unbOpB_sq E (g i) f (hg i) (hgb i)
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L1/probes/probe_C_stones_L2.lean:51:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+@PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2 : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : PhysProof.BorelPVM H) {ι : Type u_2} {l : Filter ι}
+  (g : ι → ℝ → ℂ) (C : ι → ℝ) (hg : ∀ (i : ι), Measurable (g i)) (hgb : ∀ (i : ι) (t : ℝ), ‖g i t‖ ≤ C i) (f : ℝ → ℂ)
+  (hf : Measurable f) {x : H},
+  x ∈ E.unbDomainB f →
+    Filter.Tendsto (fun i => ∫ (t : ℝ), ‖g i t - f t‖ ^ 2 ∂E.scalarPVMMeasureB x) l (nhds 0) →
+      Filter.Tendsto (fun i => (E.offDiagOpB (g i) ⋯ ⋯) x) l (nhds (E.unbOpB f hf x))
+'PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 600 lake env lean -DmaxHeartbeats=500000   21.61s user 0.50s system 100% cpu 22.103 total
+exit=1

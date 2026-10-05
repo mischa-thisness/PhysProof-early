@@ -1,0 +1,26 @@
+case 1: dashboard down
+  ok   exactly FAIL_STREAK=3 pushes attempted
+  ok   all 40 events still queued (3 failed + 37 deferred)
+  ok   nothing archived
+  ok   log names the stop reason
+case 2: dashboard up, ceiling
+  ok   exactly MAX_EVENTS=5 pushes
+  ok   7 deferred to the next invocation
+  ok   backlog drains across invocations (5+5+2)
+case 3: horizon
+  ok   4 day-old events archived
+  ok   only the 3 fresh events pushed
+  ok   queue empty
+case 4: orphan reclaim
+  ok   orphan reclaimed (old name gone)
+  ok   no snapshot left behind
+  ok   orphan's events requeued, not lost
+  ok   held under the fixed-form reclaim name
+  ok   no .r<pid> appended to the old name
+case 6: wall-time budget
+  ok   budget 0 s: no push attempted
+  ok   all 6 deferred
+  ok   log names the budget stop
+case 5: conservation
+  ok   sent(5) + queued(4) + archived(3) == 12
+emit-flush-selftest: all cases pass

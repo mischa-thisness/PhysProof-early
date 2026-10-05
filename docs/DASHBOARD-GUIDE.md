@@ -182,6 +182,38 @@ The live view (`/live`) shows a narrative banner at the top that auto-generates 
 
 The banner pulses green/amber when a session is active (last event < 5 min old). Implemented in `generateNarrative()` in `shell.js`.
 
+### Mathematical progress observatory
+
+`/progress` complements the proof totals with six evidence-backed views: axiom
+retirement dividends, landmark assumption stacks, reviewed mathematical scope
+gains, compiler-observed reuse, recorded frontier movement, and verified dead
+ends. **Progress** is in the header and More menu; the spectral-gap **Explainer**
+is available in More. The stats strip links to this view.
+
+`data/progress-evidence.json` holds reviewed annotations and historical revision
+references. `scripts/build-progress-observatory.py` joins them to source
+inventories, axiom censuses, compiler use edges, and verification receipts.
+`refresh-dashboard-metrics.sh` regenerates `.progress-observatory.json` before
+sync; `push-dashboard.sh` sends it as a separate versioned payload. The Worker
+stores it under `progress-observatory` and serves it through `/api/progress`.
+Missing or unsupported reports return 503 rather than empty success data.
+
+Dividends compare matching authored declarations with unchanged statement
+signatures in covered modules. Additions, removals, and regressions are separate;
+disappearance alone is never a promotion. Kernel purity describes axiom closure,
+not scientific validity or statement strength. Reuse counts compiler-observed
+declaration consumers, excluding self-edges and unresolved generated helpers;
+directory families provide a browsing aid, not a claim of physical equivalence.
+Frontier cards cover only their listed prerequisites and carry interface limits.
+Refutations and model limitations retain distinct labels.
+
+Source, build, kernel replay, and publication have separate evidence statuses
+and revisions. Unknown or stale evidence remains visible. Historical sources
+link to exact revisions; Atlas links focus current declarations. The view has
+loading, retry, unavailable, and partial-data states and supports narrow screens
+and keyboard navigation. Validate with the progress semantic/API/render/browser
+tests; the existing smoke test mocks API responses and cannot verify live data.
+
 ### Session SVG Gallery
 
 Currently disabled — `renderSvgGallery()` returns `''`, so no thumbnail strip renders. Session companion SVGs render inline in each session's journal entry instead.
@@ -379,15 +411,44 @@ Run `node tests/dashboard-smoke.js` before and after every dashboard edit. The s
 2. Load `http://localhost:8787/`
 3. Wait 5 seconds for client-side JS rendering
 4. Screenshots to `tests/dashboard-screenshot.png` + narrative/D3/contradiction variants
-5. Run 10 assertions (mix of hard and soft):
+5. Run the main-page and `/atlas` assertions:
    - Page not blank (body text > 100 chars) — HARD
-   - `#app-shell`, `#header`, `#content` visible — SOFT (local wrangler may serve papers index)
-   - Reduced motion CSS — SOFT (not yet implemented)
-   - D3 CDN loaded, fallback content, no d3 errors — SOFT (CDN blocked in headless)
-   - Contradiction detector overlay — SOFT (D3-dependent)
+   - `#app-shell`, `#header`, `#content` visible — HARD by default
+   - No D3-related page errors — HARD
+   - Reduced-motion CSS, D3 script tag and fallback content, all-page-error reporting, contradiction overlay creation/closure — SOFT
+   - `/atlas` root and explanatory text — HARD when the route returns HTTP 200; SOFT when the route is unavailable
+   - No uncaught `/atlas` page errors — HARD; atlas fallback, script tag and WebGL tier — SOFT/report-only
 6. Tear down `wrangler dev`
 
-All soft assertions always pass but report status for monitoring. The test exits 0 if all hard assertions pass.
+Soft assertions report `WARN` when unmet and do not affect the exit code.
+Hard failures report `FAIL`; launch or execution errors report `FATAL`.
+The local-only `--soft` option downgrades the shell visibility and atlas
+root/text checks for wrangler routing quirks. Production verification never
+uses `--soft`. CDN resources and API responses are intercepted by this smoke
+test; the separate deployment API probes verify live data.
+
+**Completed-run gate:** deployment's Layer 3 requires exit 0, at least one
+passing assertion, exactly one successful result for each core shell check,
+and the runner's successful completion summary. Any hard failure, fatal error,
+missing core evidence, incomplete/zero-test run, or unavailable runner/Puppeteer
+dependency fails verification. Intentional soft warnings remain nonblocking.
+A failed browser check still allows later post-deploy probes to run and makes
+the deployment's final verification status fail.
+
+**Browser resolution:** the runner first respects Puppeteer's environment,
+configuration and cache. `PUPPETEER_EXECUTABLE_PATH` takes precedence over a
+configured executable; explicit paths (including invalid ones), browser
+choices such as Firefox, and Chrome version pins are preserved. Only when
+the unpinned default Chrome cache is absent does the runner try Puppeteer's
+installed stable Chrome lookup for the current platform. It does not install
+a browser or retry a launch crash with another executable. If no installed
+Chrome is found, Puppeteer reports its normal missing-browser error.
+
+Test production without starting wrangler:
+`node tests/dashboard-smoke.js --url https://physproof.thisness.us --skip-server`.
+The gate and browser-selection regressions run via
+`python3 tests/deploy-browser-gate.py` and
+`node tests/dashboard-browser-selection.js`, also included in `make test`.
 
 **Puppeteer launch args** (required for Chrome 131+):
 ```javascript
@@ -711,6 +772,15 @@ make end
 | `emit-sysmetrics.py` | System metrics daemon: CPU, memory, disk I/O, RAPL energy, Lean/lake processes, Claude agents | Background (5s interval) |
 | `session-vitals.py` | Session metrics: proofs, agents, sorry trajectory, build status, token efficiency | Called by `emit.sh --stats` |
 | `usage-stats.sh` | Claude API usage query (cookie primary, OAuth fallback) | Called by `emit.sh --stats` |
+
+The vitals build status reads the canonical build wrapper's exit sidecar and
+verified full-build stamp. A newer failed attempt reports `broken`; incomplete
+or malformed evidence, missing build inputs, or source/configuration changes
+after verification report `unknown`. A successful targeted build cannot renew
+whole-library verification, and build age remains the full-build stamp's age.
+An old trace file or legacy `.build-status` text cannot certify success.
+This is an mtime-based check: it cannot reconstruct deleted source files or
+discover a failed invocation whose `LAKE_BUILD_LOG` points elsewhere.
 
 ### emit.sh Subcommands
 

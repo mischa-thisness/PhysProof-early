@@ -1,0 +1,567 @@
+{
+ "R1": {
+  "resolve": {
+   "unit": "R1",
+   "report_path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R1/REPORT.md",
+   "summary": "The merged heartbeats.md and regenerated .heartbeat-signals.json are built and checked under \"Mac numbers stand\"; the final dry run reports 82 PASS, 0 FAIL. The first run's apply.py was complete but never run; I checked it, fixed three things and produced every deliverable.\n\n**What the merged file is.** THEIRS2's file byte-for-byte plus six entries inserted directly above 679, in file order 685, 684, 683, 682 (CODEX 677, 676, 675, 674), then 681, 680 (OURS 673, 672). It has 684 entries, 32639 lines, sha256 7fa07579e13a520f\u202652cb45704.\n- `diff THEIRS2 merged` shows exactly one hunk, `86a87,256`: 170 added lines, 0 removed, 0 changed. Removing the inserted block gives back the THEIRS2 blob's sha256.\n- Each renumbered entry differs from its source only in the header number and one added provenance line; 680 and 681 also change the date-line label from `session 913` to `session 917`. 682..685 keep `session 912`.\n\n**Body check.** Every body of THEIRS2 (678) and CODEX (676) appears exactly once, strictly. OURS is 671/672 strictly and 672/672 once the terminal newline run is not counted. The one strict miss is the end of the file: OURS and BASE end with a blank line that the Mac line deleted, and the merged file keeps the Mac's ending.\n\n**Parsers (THEIRS2's scripts, run in a scratch tree outside every worktree).**\n- **Feed extractor:** 684 entries, latest label 685; all 678 Mac entries are JSON-identical. Sessions 913\u2013916 contain only the Mac's entries.\n- **Signals extractor:** 684 heartbeats, most recent 685. The Mac's rows are identical except `line_start` + 170, and the provenance wording adds no affect or pattern token.\n- **Lint:** `--strict` exits 1 on the merged file because of the old entry #666. THEIRS2's own file also exits 1 (#666, #660). The six new entries alone pass (`--strict --recent 6`, exit 0).\n- **Browser test:** heartbeat 678 still carries `session 915`. I did not run tests/session-continuity-browser.js itself.\n\n**Cross-references.** Two edits are required, both in `.process-experiments.jsonl`: rows pexp-913-01 and pexp-913-02, `\"heartbeat\": 672/673` \u2192 `680/681`. `apply.py --xrefs` makes them. README.md:182's heartbeat count (678) becomes stale at 684. spectral-gap.html, .session-continuity.json and .strategy-index.json cite the Mac's numbers, which stand. No living file cites CODEX's 674..677.\n\n**What I changed in the first run's apply.py** (original kept as `apply.py.firstrun-2026-10-04.bak`):\n- The default merge date is now the constant 2026-10-05, with a warning if the run-time date differs.\n- One provenance clause claimed more than the sync log shows, so I reworded it to what the log holds (an HTTP 200 sync within a minute).\n- CHECK.out is now written before the apply step.\n\nDeliverables are in /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R1/: heartbeats.merged.md, heartbeat-signals.merged.json, xrefs.tsv, CHECK.out, apply.py, plus dryrun-2026-10-05/ (diff, lint outputs, renumbering table, edited .process-experiments.jsonl). Nothing tracked was written in either checkout.",
+   "apply_command": "python3 /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R1/apply.py --out /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/r1/apply-out --scratch /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/r1/scratch --xrefs --apply --worktree /home/mischa/projects/.physproof-merge-s913",
+   "files_written_by_apply": [
+    "heartbeats.md",
+    ".heartbeat-signals.json",
+    ".process-experiments.jsonl"
+   ],
+   "checks": [
+    {
+     "name": "Freshness guards: four input sha256s, three local refs' heartbeats.md blobs, main checkout working file equals the OURS blob, five parser blob ids",
+     "command": "python3 apply.py --out dryrun-2026-10-05 --scratch <scratchpad>/r1/scratch --xrefs",
+     "result": "PASS (17 guards). The remote itself was not checked: no fetch."
+    },
+    {
+     "name": "THEIRS2 preserved byte-for-byte",
+     "command": "diff THEIRS2.heartbeats.md heartbeats.md (inside apply.py)",
+     "result": "PASS: one hunk 86a87,256; 170 added lines, 0 removed, 0 changed; merged minus the insert has sha256 b40a50bd..., the THEIRS2 blob."
+    },
+    {
+     "name": "Every body of OURS, THEIRS2 and CODEX appears exactly once (hash ignores header line, date-line session label, added provenance line)",
+     "command": "apply.py section 3",
+     "result": "PASS: THEIRS2 678/678 and CODEX 676/676 strict; OURS 671/672 strict (the single miss is the EOF blank line the Mac line deleted) and 672/672 with the terminal newline run not counted; union is 684 distinct bodies, equal to the merged entries."
+    },
+    {
+     "name": "Renumbered entries change only header, session label (680, 681) and one provenance line",
+     "command": "apply.py section 4",
+     "result": "PASS for all six."
+    },
+    {
+     "name": "Numbers unique; newest first",
+     "command": "apply.py section 2",
+     "result": "PASS: 672..685 each once; duplicates are the six historical ones (1, 2, 3, 31, 92, 208), same as THEIRS2; first entry is 685."
+    },
+    {
+     "name": "extract-heartbeats.py --json on the merged file (scratch tree)",
+     "result": "PASS: count 684, latest_label 685; 678 THEIRS2 entries JSON-identical; sessions 913/914/915/916 hold only the Mac's entries; entry 678 has session '915'."
+    },
+    {
+     "name": "extract-heartbeat-signals.py regeneration (scratch tree)",
+     "result": "PASS: total 684, most recent 685; THEIRS2 rows identical except line_start + 170; no new affect or pattern token in the six. The generator reproduces each line's committed file modulo generated_at."
+    },
+    {
+     "name": "heartbeat-lint.py --strict on the merged file",
+     "result": "EXIT 1: PLG MISSING #666. Pre-existing: THEIRS2's own file exits 1 with #666 and #660. `--strict --recent 6` exits 0; cross-path canonical=bash=684."
+    },
+    {
+     "name": "tests/session-continuity-browser.js precondition",
+     "result": "Heartbeat 678 date line unchanged ('session 915'). The test itself was NOT RUN. The worktree copy differs from THEIRS2 in one line of browser launch args, not from this unit."
+    },
+    {
+     "name": "Apply path",
+     "command": "apply.py --apply --worktree <throwaway git init dir in scratchpad>",
+     "result": "PASS: three files written, heartbeats.md byte-equal to the deliverable; junk content was refused and left untouched. The unmerged-file branch (the real worktree state) was NOT exercised; only its precondition was measured (stages 1/2/3 equal the pinned blobs)."
+    },
+    {
+     "name": "xrefs dry run",
+     "command": "apply.py --xrefs",
+     "result": "PASS: pexp-913-01 line 96 672 -> 680 and pexp-913-02 line 97 673 -> 681; 2 lines changed, line count unchanged."
+    }
+   ],
+   "decisions_taken": [
+    "Kept the first run's apply.py after checking it instead of rewriting; the original is saved as apply.py.firstrun-2026-10-04.bak.",
+    "Default merge date is the constant 2026-10-05 (the orchestrator's fixed merge-commit date) instead of the run-time date, so apply reproduces the deliverable byte-for-byte; a warning prints if the local date differs, and --merge-date overrides.",
+    "Reworded one clause in the OURS provenance lines: the first run said the sync log shows the dashboard acknowledged the entry 'under that number', but the log holds only 'OK http=200 bytes=...'. It now says the log holds an HTTP 200 heartbeat sync within a minute of that time.",
+    "Kept the three CODEX read-back clauses after verifying them against the branch's journal lines 274-286 and validation.json; 684 (CODEX 676) carries no such clause because no read-back record exists.",
+    "Provenance tag is 'merged s917, 2026-10-05', following the precedent's 'merged s905, 2026-09-18' shape; each line ends 'Provenance line added by Claude Fable (Linux seat)' per the continuity contract's authorship rule.",
+    "The merged file keeps the Mac line's end of file (single final newline) because 'THEIRS2 byte-for-byte' requires it; OURS' extra blank line at EOF is dropped and reported.",
+    "The .process-experiments.jsonl edits sit behind an explicit --xrefs flag, included in the apply command, so the heartbeat files can be applied alone if another unit owns that file.",
+    "Did not touch 'created_session': 913 in the two process-experiment rows; that is session mapping, not a heartbeat number.",
+    "Did not hand-edit README.md:182's heartbeat count; it is listed in xrefs.tsv as 678 -> 684, to be set by hand or regenerated at close-out.",
+    "Wrote CHECK.out before the apply step so a refused apply still leaves the check record."
+   ],
+   "risks": [
+    "The dashboard's latest heartbeat becomes 685, dated 2026-09-28, not the newest-written entry 679 (2026-10-04). This follows from the instructed layout and the s905 precedent, and becomes visible at the next heartbeat sync; the next real heartbeat (686) restores a truthful top.",
+    "Strict heartbeat lint exits 1 on the merged file (old entry #666), as it does on both parents; any gate that runs it strict stays red.",
+    "No fetch was made. If the Mac seat has published a heartbeat 680 or higher since the last fetch, 680..685 collide; apply.py only checks the local remote-tracking refs.",
+    "The provenance lines are 695-819 characters, longer than the precedent's roughly 430, and each adds 120-146 words to that entry's word_count in the signals file.",
+    "Bodies are untouched, so 680's diagram still says 'session 913' and 681's session arithmetic counts to 913; the provenance lines say so.",
+    "682 and 683's provenance lines cite 'that branch's journal', but JOURNAL/mac-continuation-912-2026-09-28.md is not in the merge worktree as of this run; another unit must bring it for the citation to resolve.",
+    "apply.py's branch for an unmerged worktree heartbeats.md was not executed, only its precondition was measured.",
+    "I read extract-heartbeat-signals.py and heartbeat-lint.py in full this run; for extract-heartbeats.py, _heartbeat_re.py and plg_lib.py I inspected only imports and write paths (blob ids match the first run's pins).",
+    "If the merge commit is not created on 2026-10-05 local time, pass --merge-date; the deliverable file would then differ in the six provenance lines."
+   ],
+   "owner_decisions": [
+    "Accept or shorten the six provenance lines (695-819 characters each, against about 430 in the precedent).",
+    "Accept that the dashboard's 'latest heartbeat' will be 685 (dated 2026-09-28) until heartbeat 686 is written, or write 686 before the next sync."
+   ]
+  }
+ },
+ "R3": {
+  "resolve": {
+   "unit": "R3",
+   "report_path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R3/REPORT.md",
+   "summary": "R3 is complete as a deliverable: both merged journals, seven validated record inputs (plus two alternative sets), LANDING-STEPS.md, apply.py and REPORT.md are in the unit dir. Nothing was applied to the real worktree, submitted, staged or published.\n\n(a) JOURNAL/session-912.md \u2014 `session-912.merged.md`, 693 lines, blob de099ac5. It is the CODEX blob byte for byte (the Mac file as published, 610 lines, plus the branch's 30 appended lines) plus a 53-line dated note by Claude Fable. The note quotes the original three-item \"What should happen next\" list verbatim, names the two Mac commits that rewrote it (6f4e0e1d2 and 32aa06acd, 2026-09-27), and says what became of each item on both lines. build_journals.py asserts at every run that the merged file starts with THEIRS2 and CODEX and that each of the 9 removed BASE lines is quoted. The diffs are in three-way/.\n\n(b) JOURNAL/mac-continuation-912-2026-09-28.md \u2014 `mac-continuation-912-2026-09-28.merged.md`, 326 lines, blob 2721b219: a one-paragraph provenance banner plus the CODEX blob unchanged. The banner says \"merged 2026-10-05\" (hard rule 7), not the 2026-10-04 in the task text.\n\n(c) All 37 Mac files (four journals, eight SVGs, 12 continuity records, 12 events, TEMPLATE.md) are byte-identical to 39e63df19 in both worktree file and index; no action needed.\n\n(d) LANDING-STEPS.md gives the exact move of the untracked Linux art to session-917.svg / session-917.mobile.svg. It must run before the main checkout is moved onto the merge commit, because the merged tree tracks the Mac's files at the same two paths. Both SVGs hard-code \"Session 913\" in a footer (desktop lines 25/77, mobile 28/83); reported, not edited. No script hard-codes the art's name.\n\n(e) Seven default record inputs in records/, author \"Claude Fable \u00b7 merge of 2026-10-05\", session_id 917, none with recorded_at:\n- 01: investigation `two-seat-merge-2026-10-05`\n- 02: numbering-map followup to it\n- 03: Stone two-proofs followup to investigation `stone-correspondence`\n- 04: followup to heartbeat 678\n- 05\u201307: test-event corrections, one per session id (913, 916, 917)\n\nA session capsule cannot be a followup subject in this schema, so the s913/s914 capsules are covered through record 03. All seven adds exit 0 with the Mac line's own tool in a fenced THEIRS2 scratch export. After the adds, `check --session 916` is ok, the report has 0 warnings, and the 12 Mac records are byte-identical. Five negative controls are all rejected. Also validated: a1\u2013a6 (event-id form, use instead of 05\u201307) and an optional spectral-support followup.\n\n(f) build-session-continuity.py reads the records, events, evidence-path existence and `git rev-parse HEAD`, writes only `.session-continuity.json`, and cannot emit or publish (lines quoted in REPORT \u00a76). Expected after the default adds: 4 capsules, 3 investigations, 10 followups, 2 decisions, 12 events, 0 warnings, 19 record files. Measured baseline in the real worktree now: 4/2/4/2/12, 0 warnings.\n\napply.py was dry-run (saved in dryrun-2026-10-05/) and its apply path was exercised only against a fake scratch worktree, not the real one.",
+   "apply_command": "python3 /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R3/apply.py --apply --worktree /home/mischa/projects/.physproof-merge-s913",
+   "files_written_by_apply": [
+    "JOURNAL/session-912.md",
+    "JOURNAL/mac-continuation-912-2026-09-28.md",
+    "META/s913-mac-merge/continuity-inputs/01-two-seat-merge-investigation.input.json",
+    "META/s913-mac-merge/continuity-inputs/02-numbering-map-followup.input.json",
+    "META/s913-mac-merge/continuity-inputs/03-stone-correspondence-two-proofs-followup.input.json",
+    "META/s913-mac-merge/continuity-inputs/04-heartbeat-678-stone-dates-followup.input.json",
+    "META/s913-mac-merge/continuity-inputs/05-test-events-913-correction-followup.input.json",
+    "META/s913-mac-merge/continuity-inputs/06-test-events-916-correction-followup.input.json",
+    "META/s913-mac-merge/continuity-inputs/07-test-events-917-correction-followup.input.json",
+    "META/s913-mac-merge/continuity-inputs/not-default/a1-test-event-913-1322ae56-correction-followup.input.json",
+    "META/s913-mac-merge/continuity-inputs/not-default/a2-test-event-913-d6770282-correction-followup.input.json",
+    "META/s913-mac-merge/continuity-inputs/not-default/a3-test-event-913-741d4168-correction-followup.input.json",
+    "META/s913-mac-merge/continuity-inputs/not-default/a4-test-event-916-e58b176e-correction-followup.input.json",
+    "META/s913-mac-merge/continuity-inputs/not-default/a5-test-event-917-702a69c6-correction-followup.input.json",
+    "META/s913-mac-merge/continuity-inputs/not-default/a6-test-event-917-1a95ce16-correction-followup.input.json",
+    "META/s913-mac-merge/continuity-inputs/optional/o1-spectral-support-two-proofs-followup.input.json",
+    "META/s913-mac-merge/continuity-inputs/SUBMIT-COMMANDS.txt"
+   ],
+   "checks": [
+    {
+     "name": "session-912 three-way shape",
+     "command": "python3 /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R3/build_journals.py --out <unit dir>",
+     "result": "PASS. BASE=OURS 348 lines, THEIRS2 610, CODEX 640, MERGED 693 (blob de099ac5201fe2e941188b5903af842f11e765de). CODEX is THEIRS2 plus a 30-line append; MERGED is CODEX plus a 53-line note; all 9 BASE lines the Mac seat removed are quoted verbatim in the note."
+    },
+    {
+     "name": "continuation journal shape",
+     "command": "same run of build_journals.py",
+     "result": "PASS. Banner (one paragraph plus blank line) followed by the CODEX blob 2efb59cd byte for byte; 326 lines, blob 2721b2197ec180ae6220c0c5adc11d8b497d78d3."
+    },
+    {
+     "name": "(c) Mac journal files byte-identical to 39e63df19",
+     "command": "git rev-parse 39e63df19:<f> vs git hash-object --no-filters <worktree f> vs git rev-parse :<f>; table in checks/c-byte-identity.tsv",
+     "result": "PASS. 37 of 37 identical (4 journals, 8 SVGs, 12 continuity records, 12 events/916 files, TEMPLATE.md); no extra files under JOURNAL/continuity or JOURNAL/events."
+    },
+    {
+     "name": "(d) untracked Linux art equals the S2 backups",
+     "command": "sha256sum of main-checkout JOURNAL/session-913.svg and .mobile.svg vs understand/S2/backup/",
+     "result": "PASS. Identical (d78c4641\u2026 and 8cacfb8a\u2026). Both files contain the footer text \"Session 913\" twice each; reported, not edited."
+    },
+    {
+     "name": "record inputs accepted by the Mac line's tool (default set 01-07)",
+     "command": "python3 validate_records.py (scenario A: fenced THEIRS2 export under the scratchpad, GIT_CEILING_DIRECTORIES set; session-record.py add x7, check, build-session-continuity.py)",
+     "result": "PASS. 7 adds exit 0; check --session 916 ok:true; report 4 capsules / 3 investigations / 10 followups / 2 decisions / 12 events / 0 warnings; no conflict flags; the 12 Mac records byte-identical afterwards. check --session 917 exits 1 with \"Missing authored session capsule for 917\", which is expected until session 917's close-out. Output in validation/A-default-01-07.out."
+    },
+    {
+     "name": "alternative and optional record sets",
+     "command": "validate_records.py scenarios B, C, D",
+     "result": "PASS. B (01-04 + a1-a6): 10 adds exit 0, 13 followups, 0 warnings. C (default + spectral-support o1): 8 adds, 11 followups, 0 warnings. D (ids stripped): 7 adds, tool assigns uuid file names, 0 warnings."
+    },
+    {
+     "name": "controls: event-subject matching if the test payloads were archived",
+     "command": "validate_records.py scenarios E, F (the 8 incident payload copies placed in the scratch event archive)",
+     "result": "E (selector form): 3 ambiguous_subject warnings on 05/06/07. F (event-id form): 0 warnings, each of a1-a6 match_status=identified. The payloads are not in the merged tree's archive, so both forms are warning-free there."
+    },
+    {
+     "name": "validator can fail (negative controls)",
+     "command": "validate_records.py negative_controls; validation/negative-controls.out",
+     "result": "PASS. Duplicate id, missing evidence, affirmative followup without evidence, hidden evidence path and unknown field are each rejected with exit 1."
+    },
+    {
+     "name": "record text facts vs git and the staged worktree",
+     "command": "git log / git show / grep, tabulated in REPORT.md section 5.2",
+     "result": "PASS for every clause checked: 17 Linux commits; axiom-to-theorem transitions at b17079352, 3af4a3c40, 32aa06acd and 460a785f1; exact capsule and heartbeat-678 quotes; StonePortB / StoneNativeBorelMac / the two rfl identifications / the Mac examples in the worktree file; fetch time 2026-09-29 11:34:20. Two clauses are not measured by this unit: public visibility of the six events (rests on the orchestrator's read-back) and the mechanism by which 913 was read (inferred from the test source)."
+    },
+    {
+     "name": "worktree continuity report baseline",
+     "command": "scratch copy of build-session-continuity.py --root <worktree> --output <scratch>",
+     "result": "4 capsules, 2 investigations, 4 followups, 2 decisions, 12 events, 0 warnings; source_revision fa82c1040 (worktree HEAD)."
+    },
+    {
+     "name": "apply.py dry run",
+     "command": "python3 apply.py --out <scratch>/dry ; checks/apply-dryrun.out ; tree saved as dryrun-2026-10-05/",
+     "result": "PASS. Exit 0; its two journals are byte-identical to the unit's merged files; 14 inputs plus SUBMIT-COMMANDS.txt staged. Calls with no arguments, on the main checkout, and on a non-worktree each exit 1 before any write."
+    },
+    {
+     "name": "apply.py apply path",
+     "command": "python3 apply.py --apply --worktree <fake linked worktree of a scratch repo>; checks/apply-path-test.fake-worktree.out",
+     "result": "PASS in the fake worktree: apply, idempotent re-apply, refusal of an unknown journal state, refusal of a main checkout, and --event-form by-id --no-ids. NOT run against the real merge worktree."
+    },
+    {
+     "name": "real worktree and main checkout untouched",
+     "command": "git -C <worktree> status --short (269 entries before and after; no unstaged JOURNAL change)",
+     "result": "PASS. This unit wrote only under META/s913-mac-merge/resolve/R3/ and the scratchpad."
+    }
+   ],
+   "decisions_taken": [
+    "Every text that dates the merge says 2026-10-05 (note header, banner, record author suffix, investigation id two-seat-merge-2026-10-05), following hard rule 7 over the task's literal 'merged 2026-10-04' for the banner. The Mac commit 3af4a3c40 keeps its real date 2026-10-04.",
+    "session-912.md is resolved as the CODEX blob plus one appended, dated, attributed note; the Mac wording is never edited in place. Fleet-1 D's prepared resolution (written for the opposite policy) is not used.",
+    "The numbering map is an investigation plus a followup, because the investigation schema has no answer field; the investigation's question carries a one-sentence answer.",
+    "The s913/s914 capsules are followed up through the stone-correspondence investigation (record 03) and the heartbeat-678 followup (record 04), because the schema does not allow a session capsule as a followup subject.",
+    "Event corrections default to the selector form (one per session id: 05-07), as the task specified and as the Mac seat's own event followup does. The event-id form (a1-a6) is validated and staged under not-default/; apply.py --event-form by-id swaps them.",
+    "The spectral-support followup is kept optional and out of the default set: no Mac continuity record states that retirement one-sidedly (the Mac journal text that does is answered by the session-912 note).",
+    "Inputs carry readable ids (as all twelve Mac records do) and never recorded_at; apply.py --no-ids strips ids so the tool assigns uuids.",
+    "Status 'revised' for the event corrections and 'answered' for the other followups, so no conflict flag arises with Codex's existing 'verified' followup on heartbeat 678.",
+    "Records 03/04 say the Mac line's history never contained the Linux seat's commits (measured), replacing the first run's 'not on the Mac seat's remote' (origin/main does contain them; whether the Mac seat reads origin was not measured).",
+    "The session-917 art stays untracked at landing; committing it belongs to session 917's close-out.",
+    "The first run's drafts are preserved unchanged in firstrun-2026-10-04/; its partial event-record generator was replaced by one generator for all inputs (gen_records.py).",
+    "The apply path was tested against a fake linked worktree of a scratch git repository rather than the real worktree."
+   ],
+   "risks": [
+    "Submission precondition not yet met: records 01 and 02 state that each renumbered heartbeat carries a provenance line in heartbeats.md. The worktree's heartbeats.md is still unmerged (UU) with 0 such lines; R1's heartbeats.merged.md has the 6. Apply R1 before submitting.",
+    "Records are create-only: once added, a wrong sentence can only be followed up, never edited. Review the staged inputs first; MERGE-RECORD.md, which five records cite, still says its final sections are appended at commit time.",
+    "Evidence must be in the merge commit: META/s913-mac-merge/MERGE-RECORD.md and META/s913-mac-merge/understand2/X1a/incident/main-activity-log-lines.txt are currently untracked. If they are not committed, the Mac seat's next report build will warn missing_evidence for these records.",
+    "Selector-form corrections 05 and 07 will probably render as 'Unresolved link' on the public continuity page, because three public events match the 913 selector and two match 917 (inferred from dashboard/src/html/session-continuity.js:213-221; no browser run). The event-id set a1-a6 avoids this but covers only the six events of the orchestrator's read-back.",
+    "Landing order: git will refuse to move the main checkout onto the merge commit while the untracked JOURNAL/session-913.svg and .mobile.svg are there, and a forced checkout would destroy the Linux art. Run the LANDING-STEPS.md move first (inferred from git behaviour; not tested on the live checkout).",
+    "After the move, the session-917 art still shows 'Session 913' in its footer.",
+    "The main checkout's .session-number is still 913, so any emit from it before landing is attributed to what is now the Mac seat's session 913.",
+    "A hook in the main checkout proposed 'Heartbeat 674 (the next global monotonic number)' during this run. After the merge 674 is taken and the next free number is 686; do not write a heartbeat from the main checkout before it has landed the merged heartbeats.md.",
+    "check --session 917 fails until a session-917 capsule is authored; any close-out gate run for 917 before then will report it.",
+    "Disclosure: one git commit in a scratch repository triggered the user's global pre-commit hook (gitleaks plus blocked-string scan, local only), which I had not read before it ran.",
+    "Not checked: any journal linter, test or build on the merged journals or records in the worktree; the public visibility of the leaked events (no network)."
+   ],
+   "owner_decisions": [
+    "Whether to remove the six leaked test events from the public event store. The correction records say this is the owner's decision; nothing was deleted.",
+    "Selector form (05-07, default) or event-id form (a1-a6) for the test-event corrections. Submit one set, never both.",
+    "Whether to also submit the optional spectral-support followup (optional/o1).",
+    "Whether the session-917 art's footer should be changed from 'Session 913' to 917 at that session's close-out."
+   ]
+  }
+ },
+ "R2": {
+  "resolve": {
+   "unit": "R2",
+   "report_path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R2/REPORT.md",
+   "summary": "R2 is complete as a dry run: the apply script builds all 85 merged files in scope and passes every check, but it has not been run against the real merge worktree, and no regenerator or landing step was run.\n\nAll deliverables are in /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R2/: apply.py, TABLE.tsv, CHECK.out, REGENERATE.md, LANDING.md, REPORT.md, plus dryrun/ with the last run's outputs.\n\n**First run's partial work.** Its apply.py ran clean as found (171 checks). I verified its union and activity-log claims with two independent tools and fixed two defects:\n- It built `.session-number` as 917 and would have written it into the worktree. The file is now check-only and never written; a fake-worktree test shows it untouched.\n- The main-checkout line numbers of the leaked lines were printed one short at the upper end.\n\n**Scope: 88 paths** (apply.py re-enumerates at each run and refuses on an unplanned one).\n- 6 built unions: JOURNAL/activity.log, .proof-kind-history.jsonl, .retrospective.json, .proof-metrics-db, .process-experiments.jsonl, .sorry-db\n- 1 check-only: .session-number stays 916\n- 5 runtime files take OURS' blob\n- 12 files changed only by OURS take OURS' blob\n- 7 files take THEIRS2's blob, each guarded: the three history stores (.journal-quality.json, .emission-compliance.json, .proposals.json) against a main-only record, the four hand-authored files against any local change\n- 54 regenerable files take THEIRS2's blob\n- 3 are not R2's (Makefile, .gitignore, the CODEX continuation journal)\n\n**Union results (dry run of 2026-10-05).** Every record of every input is in the merged store exactly once, modulo the listed re-keys; apply.py and independent_check.py agree.\n\n| Store | BASE | OURS | MAIN-DIRTY | THEIRS2 | MERGED |\n|---|---|---|---|---|---|\n| JOURNAL/activity.log (lines) | 3221 | 3221 | 7371 | 3637 | 7787 |\n| .proof-kind-history.jsonl | 332 | 332 | 333 | 336 | 337 |\n| .retrospective.json | 100 | 100 | 100 | 100 | 105 |\n| .proof-metrics-db | 100 | 100 | 100 | 100 | 107 |\n| .process-experiments.jsonl | 95 | 97 | 97 | 95 | 97 |\n| .sorry-db (sorrys[]) | 864 | 864 | 864 | 864 | 864 |\n\n- **Re-keys 913 -> 917:** the local .proof-kind-history row (with a `merge_rekey` field), and in .process-experiments.jsonl `created_session` on pexp-913-01 and pexp-913-02 and `measured_session` on pexp-905m-03. The two pexp-913 records also get heartbeat 672 -> 680 and 673 -> 681. Ids are unchanged.\n- **Mac rows 913..916** in .proof-kind-history.jsonl are byte-identical to THEIRS2. Row 912 gains a `merge_variants` field recording the differing dates from main and CODEX.\n- **.proposals.json** keeps the Mac's three expirations: prop-2026-08-30-001, prop-2026-08-31-001, prop-2026-09-01-001.\n\n**Activity log.** Merged = THEIRS2's 3637 lines plus the local block. Exactly 40 lines are rewritten (49 marker tokens, one byte each, 3 -> 7), at merged lines 3702-3741 and 6873-6915. The leaked test lines are verbatim at merged lines 7547-7566 and 7568 (main checkout lines 7131-7150 and 7152).\n\n**Regeneration.** REGENERATE.md names 22 static stores with exact commands and grep evidence that they cannot emit.\n\n**Landing.** LANDING.md gives the untested steps: 41 dirty main-checkout paths to set aside, the activity-log tail append under `.activity-log.lock`, and `printf '917\\n' > /home/mischa/projects/PhysProof/.session-number` immediately after the fast-forward.",
+   "apply_command": "python3 /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R2/apply.py --apply --worktree /home/mischa/projects/.physproof-merge-s913 --main /home/mischa/projects/PhysProof --out /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R2/apply-run",
+   "files_written_by_apply": [
+    ".auto-emit-state.json",
+    ".daemon-registry.json",
+    ".emit-stats-done",
+    ".sysmetrics.lock",
+    ".process-experiments.jsonl",
+    ".proof-kind-history.jsonl",
+    ".proof-metrics-db",
+    ".retrospective.json",
+    ".sorry-db",
+    "JOURNAL/activity.log"
+   ],
+   "checks": [
+    {
+     "name": "apply.py dry run (all built-in checks)",
+     "command": "python3 apply.py --out SCRATCH/final --worktree /home/mischa/projects/.physproof-merge-s913",
+     "result": "exit 0; 173 OK, 0 FAIL; saved as CHECK.out part 1 and dryrun/CHECK.out"
+    },
+    {
+     "name": "independent union set comparison (no apply.py code)",
+     "command": "python3 independent_check.py SCRATCH/final",
+     "result": "exit 0, ALL OK: every BASE/OURS/THEIRS2/CODEX/MAIN record present exactly once in MERGED for .proof-kind-history.jsonl, .retrospective.json, .proof-metrics-db, .process-experiments.jsonl, .sorry-db (modulo listed re-keys and variants); no extra or duplicate record"
+    },
+    {
+     "name": "activity.log = THEIRS2 + local block with only listed rewrites (shell tools)",
+     "command": "bash shell_activity_check.sh dryrun SCRATCH",
+     "result": "first 3637 merged lines cmp-equal to THEIRS2 blob; local block 4150 lines; 40 differing lines, identical to the listed set; all 40 pairs equal once 913/917 is masked; byte lengths equal"
+    },
+    {
+     "name": "leaked test lines verbatim and located",
+     "result": "20 contiguous lines at MERGED 7547-7566 plus the 18:04:41 flush at 7568; byte-identical to main and equal to X1a's incident copy; none is a rewritten line"
+    },
+    {
+     "name": "write path and .session-number never written (fake worktree in scratchpad)",
+     "command": "python3 apply.py --apply --worktree SCRATCH/fakewt2 --out SCRATCH/applyout3",
+     "result": "wrote 84 files, all sha256 equal to MANIFEST; .session-number stayed 916; with the file absent: exit 1 and 0 files written; second apply wrote 0"
+    },
+    {
+     "name": "snapshot modes",
+     "command": "python3 apply.py --verify-snapshot dryrun/snapshot-main.json ; python3 apply.py --tail-since dryrun/snapshot-main.json --log-file COPY --out SCRATCH",
+     "result": "0 inputs changed besides log growth; a 3-line tail produced, 0 marker lines in it"
+    },
+    {
+     "name": "regenerable and runtime dirty copies hold no history",
+     "command": "python3 regen_audit.py > regen_audit.out",
+     "result": "per file, the values main's dirty copy holds that neither BASE nor THEIRS2 holds are all scan-derived or timestamps (e.g. .audit-db: generated, one auditDate, files_audited 448, files_clean 435; .effort-summary.json: generated_at only)"
+    },
+    {
+     "name": "no tracked file touched",
+     "command": "git status --porcelain on both checkouts (read-only)",
+     "result": "main checkout still 55 dirty tracked paths; merge worktree shows no change from this unit (unit dir is under untracked META/s913-mac-merge/)"
+    },
+    {
+     "name": "apply against the real merge worktree",
+     "result": "NOT RUN (hard rule 1)"
+    },
+    {
+     "name": "regenerators in REGENERATE.md",
+     "result": "NOT RUN; not every line of the 21 generator scripts was read; evidence is a zero-match grep for spawn/network/emit/lake patterns, the root-resolution line, the write site and the lifecycle invocation"
+    },
+    {
+     "name": "landing commands in LANDING.md",
+     "result": "NOT RUN, untested; the claim that git updates a tracked path whose working file is missing is inferred, not tested"
+    }
+   ],
+   "decisions_taken": [
+    "Kept the first run's apply.py design after verifying it with two independent checks; fixed its .session-number write and its off-by-one leak line report rather than rewriting it.",
+    ".session-number is check-only: apply.py asserts the worktree copy is THEIRS2's blob (916) and refuses to write it in any mode; 917 goes into the main checkout's working tree at landing (LANDING.md section 4).",
+    "Classed .audit-db and .effort-summary.json as REGENERABLE although the brief's example list names them as history-bearing: their writers rewrite them whole, and main's dirty copies hold only scan-derived values or a timestamp, so there is no record to union.",
+    ".roads.json is out of scope: identical at BASE, OURS and THEIRS2 and clean in main.",
+    "Activity-log marker forms rewritten 913 -> 917, on event-opener lines only: session_913, 'session 913' in any case, target field exactly 913, target axle:session/913. This includes 'Session 913' inside one authored session_start message (merged line 6915), because the project's reader parses it as a session marker. The working label s913 and META/s913-* paths stay.",
+    "proof-kind-history: the local 913 row is re-keyed to 917 with a merge_rekey field; readers use named fields and the writer round-trips whole rows, so the extra field is tolerated.",
+    "proof-kind-history row 912 (same key, three different dates across committed, main and CODEX): kept the committed BASE/THEIRS2 row and recorded the other two dates in a merge_variants field inside it.",
+    "process-experiments: used a new merge_rekey dict field alongside the existing merge_provenance precedent; heartbeat numbers on the two local records follow the decided 672->680, 673->681 map, overridable with --heartbeat-map.",
+    "pexp-905m-03: the local seat's in-place measurement supersedes BASE's pending version of the same id (the store's own update semantics); its measured_session is re-keyed to 917.",
+    ".retrospective.json and .proof-metrics-db are committed past the writers' 100-record window (105 and 107), following precedent 8b0a50c80; the next write trims them.",
+    ".sorry-db: THEIRS2's file plus the two blocks fields only main changed; nodes[] and stats stay THEIRS2's scan until sorry-scan.sh runs on the merged tree.",
+    "Exception list limited to 22 stores whose generators show zero spawn/network/emit/lake matches and whose inputs are not stale build-derived stores. Excluded signature-registry (running it overwrites the drift baseline), axiom-contagion and detect-witness-depth (they read build-derived inputs), and everything census- or session-dependent.",
+    "Did not repair the attribution of the first 64 local-block lines (merged 3638-3701, the Linux seat's session-912 close-out tail, which a carry-forward reader now assigns to 916): a repair needs an inserted or edited line, which the brief excludes.",
+    "Landing design for activity.log uses the existing .activity-log.lock that emit.sh takes for every append, an atomic rename, and apply.py --tail-since --log-file; documented, not executed."
+   ],
+   "risks": [
+    "Until the session-917 close-out, 54 committed stores describe the Mac tree at 39e63df19, not the merged tree (axiom counts, signature baseline, import graph, name-existence, census). Any publish from tracked copies before then ships Mac-tree numbers under the merged revision.",
+    "The main checkout's .session-number must read 917 before any local close-out: per fleet-2 X1a's simulation (not re-run here) the close gate passes on the Mac's journal and capsule while it reads 913 or 916. Until it is 917 the two running daemons' events are attributed to 913 or 916, both Mac sessions in the merged history.",
+    "Landing is untested. 41 dirty tracked paths in R2's scope block a fast-forward until set aside; activity.log needs the tail appended afterwards or the daemons' post-snapshot lines are lost from the landed file.",
+    "apply.py must be re-run right before the merge commit (the main checkout is live); --verify-snapshot exits 1 if a history input changed after the run.",
+    "The 64 mis-attributed local lines inflate session-916 event counts computed from the merged log.",
+    "The merged .proof-kind-history.jsonl ends with a 917 row dated 2026-09-29, earlier than rows 913-916; charts ordered by row will show that until the first session-917 push replaces it.",
+    "REGENERATE.md item 13 runs scripts/detect-allsets-quantification.py, which is still an unresolved conflict (UU) in the merge worktree, as are heartbeats.md and .heartbeat-signals.json; the regenerators can only run after all units' resolutions are applied.",
+    ".session-continuity.json is taken as THEIRS2's blob and is not rebuilt by make end; if another unit adds JOURNAL/continuity records it goes stale. It is not on R2's exception list because its builder embeds git rev-parse HEAD.",
+    "The heartbeat map 672->680, 673->681 inside the two pexp records must match what the heartbeat unit actually assigns."
+   ],
+   "owner_decisions": [
+    "Confirm that .audit-db and .effort-summary.json are treated as regenerable (THEIRS2's blob now, regenerated at the session-917 close-out) rather than unioned; I found no record in either to union.",
+    "Confirm that 'Session 913' inside the authored session_start message at merged line 6915 should read 'Session 917' (treated as a session marker), or restrict rewrites to the target field and script-generated forms.",
+    "Decide whether the 22 static stores in REGENERATE.md are regenerated in the worktree before the merge commit or all regeneration waits for the session-917 close-out.",
+    "Decide whether the 64 pre-session_start local lines (merged 3638-3701) stay attributed to 916 by carry-forward readers, or a marker line may be inserted before them."
+   ]
+  },
+  "verify": {
+   "unit": "R2",
+   "verdict": "sound-with-fixes",
+   "summary": "What apply.py builds is correct; the defects are in the two runbooks beside it and in one cross-seat gap around 917. Report: /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R2-verify/REPORT.md; fixes in its fix/ directory.\n\nMEASURED on a dry run (exit 0, 173 OK / 0 FAIL) with my own checkers:\n- **Records:** every record of BASE / OURS / THEIRS2 / CODEX / main's working files is in the output exactly once.\n- **Re-keys:** no Mac key is changed; no reader regex resolves any local line to 913..916; ids are untouched.\n- **Activity log:** THEIRS2 is a byte prefix of the merged file. 40 local lines differ, each only in the last digit of a `913`. The 21 leaked lines are byte-identical at merged 7547-7566 and 7568.\n- **Completeness:** 892 paths enumerated; none in R2's remit is outside TABLE.tsv. All 88 rows' blob ids and dirty flags are right.\n- **Runtime class:** right for all five files; no REGENERABLE file holds history.\n- **Schema:** no reader chokes on `merge_rekey` / `merge_variants`.\n- **`.session-number`:** 916 in the merge commit matches the Mac line's own practice.\n\nThree major defects:\n1. **REGENERATE.md row 1** (`sorry-scan.sh` alone) strips `proof_kind` from 39 records and moves `stats.done` 649 -> 663. Measured twice in a network-less sandbox.\n2. **LANDING.md step 3** runs the fast-forward while `.session-number` is still dirty, after the log has been moved aside. The refusal is inferred from git's behaviour, not tested.\n3. **Nothing a script reads reserves 917:** the allocator reads journal names only, so a Mac `make session` after the push allocates 917 too.\n\nEight minor defects cover disclosure, two missing guards in apply.py, and REGENERATE.md wording.\n\nNot done: apply.py was never run with `--apply`; no git write command was run anywhere, so the replacement landing block is untested.",
+   "defects": [
+    {
+     "severity": "major",
+     "what": "REGENERATE.md row 1 (`bash scripts/sorry-scan.sh` alone, before the merge commit) damages `.sorry-db`: it strips classifier-owned fields and inflates the published done count.",
+     "evidence": "MEASURED twice in a sandbox outside every worktree (unshare -r -n; git/curl/lake/lean stubbed, never called): on 39e63df19 with its committed .sorry-db, and on a copy of the merged tree with apply.py's merged .sorry-db. Result both times: `fields LOST by the scan: {'proof_kind': 39}` = `{('proof_kind','permanent'): 32, ('proof_kind','open'): 7}`; `stats.done` 649 -> 663; `stats.done_source` and `stats.done_scanner_raw` removed; the scan prints `published done=663`. `grep proof_kind scripts/sorry-scan.sh` has 0 hits. scripts/sorry-db-guard.sh header: \"NEVER the scan alone, which strips the 26 permanent-by-design proof_kind tags\". REGENERATE.md's own expected value \"done 649\" cannot hold after its command. Files: R2-verify/sorry-scan-alone-on-THEIRS2.out, regen_control_diff.out, regen_rehearsal_diff.out.",
+     "fix": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R2-verify/fix/REGENERATE.fix.md section F1: delete row 1, add `.sorry-db` to the NOT-listed table with the stated reason, replace the 'Expected values' and 'Order dependence' paragraphs, and change TABLE.tsv's `.sorry-db` last column to 'NOT on the exception list'. The other 21 rows give identical output with or without a preceding scan (regen_rehearsal_diff_B.out)."
+    },
+    {
+     "severity": "major",
+     "what": "LANDING.md step 3 cannot run as written: it fast-forwards while `.session-number` is still dirty, after it has already renamed JOURNAL/activity.log away.",
+     "evidence": "MEASURED: main's `.session-number` is dirty (`913`, HEAD `912`); the merge changes the path to `916`; step 2 excludes it from the restore list (`grep -v -x -e 'JOURNAL/activity.log' -e '.session-number'`); the step-3 block has no `mv` for it (the move is only in step 4's prose, after the block). INFERRED, not tested: `git merge --ff-only` refuses to overwrite a locally modified file; the block's remaining lines would then leave a log holding the tail only. Seven dirty paths of other units and the untracked JOURNAL/session-913.svg / .mobile.svg stop the fast-forward the same way if their steps have not run.",
+     "fix": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R2-verify/fix/LANDING.fix.md section L1: replacement block (pre-check of MERGE's changed paths against dirty and untracked files, both moves before the merge, restore on refusal, `printf '917\\n'` directly after the merge, `--tail-since ... --merge-ref MERGE`). UNTESTED."
+    },
+    {
+     "severity": "major",
+     "what": "Cross-unit: nothing a script reads reserves session 917 for the Linux seat. After the push, a `make session` on the Mac seat allocates 917 as well.",
+     "evidence": "MEASURED: scripts/start-session.sh:66-72 allocates 'highest plain-numeric JOURNAL/session-*.md + 1'; it reads neither `.session-number` nor JOURNAL/continuity/. The merge commit has journals to 916, `.session-number` 916, and no JOURNAL/session-917.md (R3's numbering record reserves 917 in prose only). push-dashboard.sh:1001-1029 upserts the `.proof-kind-history.jsonl` row keyed by `.session-number`, so a Mac session 917 would replace the re-keyed row. R2 LANDING.md section 4 says \"NOT a reader: session allocation\"; R2 REPORT.md section 4 says \"917 is free and is what allocation would give\". The collision scenario itself is INFERRED.",
+     "fix": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R2-verify/fix/LANDING.fix.md section L2: add to LANDING.md section 4 and to the merge record the sentence 'No `make session` on the Mac seat until the Linux seat's session-917 close-out commit, which adds JOURNAL/session-917.md, has been pushed and pulled there.' The alternative (a session-917.md placeholder in the merge commit) is the journals unit's and the owner's call."
+    },
+    {
+     "severity": "minor",
+     "what": "activity.log: two of the 49 rewritten tokens are inside the SVG payload of `figure` events, not in a marker field. This is undisclosed and differs from R3, which leaves the session SVGs' 'Session 913' as drawn.",
+     "evidence": "MEASURED: merged lines 3737 and 6914 (`figure | session_913_briefing | <svg ...`): the caption `<text ...>session 913 \u00b7 build CLEAN \u00b7 99% proved</text>` becomes 'session 917 ...'. scripts/activity_log.py:92-96 takes the id from the target first, so the caption rewrite is not needed for attribution. R2 REPORT.md lists 'figure 2' but names only line 6915 as a judgment call.",
+     "fix": "Either apply /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R2-verify/fix/apply.figure-payload.patch (for `figure` events only the target field is rewritten: 40 lines, 47 tokens; dry-run tested, fix/dryrun-patched.stdout), or keep the behaviour and state it in R2 REPORT.md section 3."
+    },
+    {
+     "severity": "minor",
+     "what": "The disclosed 64-line misattribution at the Mac/local seam is understated: it gives Mac session 916 a second `session_end` and one more cognitive event.",
+     "evidence": "MEASURED (verify_attribution.out): merged lines 3638-3701 are attributed to 916 and contain `session_end | 912 | Loop iteration 2. ...` (line 3639), three `pipeline_step` lines and `calibration | loop_iter_3 | [auto] ...` (line 3700). `iter_sessions` sets `end_time` from the last `session_end` in the bucket. `.emission-compliance.json` has no record for 913-916; emission-analytics.py:379-397 runs backfill-compliance.py for gaps (whether it would write those records is not verified).",
+     "fix": "Add the first bullet of /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R2-verify/fix/LANDING.fix.md section L3 to LANDING.md section 6. Optional design change for the orchestrator: place those 64 lines between BASE and the Mac block (their true time and session); no Mac or BASE line changes, but THEIRS2 stops being a byte prefix."
+    },
+    {
+     "severity": "minor",
+     "what": "The 10 leaked test `note` events will be counted as session-917 cognition at the close-out. This consequence is stated nowhere.",
+     "evidence": "MEASURED: merged lines 7547-7566 lie after the last `session_start` (6915). `note` is in MANUAL_ACTIVITY_DEPRECATED, \"Deprecated but still counted\" (emission-compliance.py:77-83). At the snapshot they were 10 of the 21 counted manual-activity events in that window, none with the `||` gloss marker. emission-compliance.py measures the window since the last session_start.",
+     "fix": "Add the second bullet of fix/LANDING.fix.md section L3 to LANDING.md section 6, and put the same sentence in the test-event correction record. The lines themselves stay verbatim."
+    },
+    {
+     "severity": "minor",
+     "what": "`.proof-kind-history.jsonl`: row 912, published identically by both lines, gains a `merge_variants` field (335 of 336 THEIRS2 rows byte-identical, disclosed by R2). The re-keyed 917 row is dated 2026-09-29 and sits after rows dated 2026-10-04.",
+     "evidence": "MEASURED (verify_unions.out): the 912 row differs from THEIRS2 only by the added field; last 8 keys 910..917 carry dates ...,2026-10-04,2026-10-04,2026-09-29. The dashboard treats the last row as current and labels the chart end with its date (client-app.js recentProofTrend, _moreStat, renderHonestHistoryView lastDate). No number changes today: rows 911-917 all read raw 649 / trust 597.5 / ratio 0.9206. Readers use named fields only.",
+     "fix": "Optional: delete apply.py lines 546-552 (the `merge_variants` block) so 336/336 THEIRS2 rows stay byte-identical; the two variant dates are already printed in CHECK.out ('VARIANTS session 912: ...'). Otherwise no change is needed."
+    },
+    {
+     "severity": "minor",
+     "what": "A second apply.py run silently undoes REGENERATE.md, and apply.py never checks staging.",
+     "evidence": "INFERRED from reading apply.py lines 1075-1080: `to_write` is every planned path whose worktree file differs from the merged content, which includes all 54 REGENERABLE paths (THEIRS2 blobs). LANDING.md step 1 tells the operator to re-run apply when `--verify-snapshot` exits 1, which is after regeneration. The comparison is against working files, not the index.",
+     "fix": "Apply /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R2-verify/fix/apply.guards.patch (adds `--only-built`, and a line listing planned paths whose worktree file differs from the index; dry-run tested: 174 OK / 0 FAIL). Add the sentence in fix/LANDING.fix.md section L4."
+    },
+    {
+     "severity": "minor",
+     "what": "`--tail-since` trusts whichever snapshot file it is given. With another run's snapshot, local log lines are lost or repeated without a message.",
+     "evidence": "INFERRED from reading apply.py tail_since (lines 1225-1253): the only check is that the set-aside log starts with the snapshotted bytes; nothing ties the snapshot to the merged log that was committed.",
+     "fix": "Apply fix/apply.guards.patch: `--merge-ref MERGE` refuses unless size(MERGE:JOURNAL/activity.log) == size(THEIRS2 blob) + bytes_used - base_prefix_bytes. Tested read-only against 39e63df19: 'REFUSED ... the committed log has 852178 bytes, the snapshot implies 1667886'."
+    },
+    {
+     "severity": "minor",
+     "what": "REGENERATE.md has four further faults: unstated evidence, an unstated write, a check that cannot work, and an overclaim about the THEIRS2 blobs.",
+     "evidence": "MEASURED: (a) detect-conclusion-defeq-axiom.py:77-80, axiom-stratification.py:46-50 and axiom-dependency-matrix.py:42-46 `exec_module` detect-kernel-trust-extension.py, a script R2 lists as not read through; its module level is clean and its only write is inside main(). (b) Every run creates scripts/__pycache__/ with six .pyc files (absent in the worktree today, gitignored). (c) The `git status --porcelain` post-check cannot isolate the run's changes in a mid-merge worktree. (d) 'THEIRS2's blob = the Mac line's published session-916 close-out value' is false for at least four files: regenerated on 39e63df19 with its own scripts, `.totalised-operator-axiom-report.json` gives total_axioms 149 against 151 committed; nine REGENERABLE blobs equal CODEX's and two equal BASE's. Also the 'blocks ... re-derived anyway' sentence is wrong about sorry-scan.sh:467-474 and 813 (a non-empty value is kept).",
+     "fix": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R2-verify/fix/REGENERATE.fix.md sections F2 to F5 (exact replacement text)."
+    },
+    {
+     "severity": "minor",
+     "what": "apply.py's `.sorry-db` proof leaves out CODEX, the merge's third parent. This is a gap in the check, not in the output.",
+     "evidence": "build_sorry_db reads BASE / OURS / THEIRS2 / MAIN only; the COUNTS.tsv CODEX column is empty. MEASURED by me (verify_unions.out): CODEX has the same 864 keys and changed only 11 `line` values (scanner-derived) against BASE, so nothing is lost.",
+     "fix": "fix/apply.guards.patch adds two checks to build_sorry_db ('CODEX: same (file, name) keys as BASE', 'CODEX changed no sorrys[] field other than `line`'); both OK in fix/dryrun-patched.stdout lines 192-193."
+    }
+   ],
+   "independent_checks": [
+    "Read all 1285 lines of R2's apply.py and confirmed a dry run writes only under --out; ran it dry (--out in R2-verify/dryrun, --full-tree): exit 0, 173 OK / 0 FAIL. apply.py sha256 815feecf... unchanged at the end.",
+    "Own scope enumeration with --no-renames (OURS..THEIRS2, BASE..OURS, BASE..THEIRS2, BASE..CODEX, main dirty, staged, untracked): 892 paths, 88 in TABLE.tsv, none in R2's remit missing. Paths added by THEIRS2 or CODEX that exist untracked in main: only JOURNAL/session-913.svg and .mobile.svg (R3's).",
+    "verify_unions.py (shares no code with R2): record sets of all six built stores and the seven taken-as-THEIRS2 stores recomputed from git show at BASE/OURS/THEIRS2/CODEX and main's working files. Every input record is present once and no extra record exists. The two FAIL lines in verify_unions.out are a bug in my script's reading of the incident file's prefixes; redone by content, OK.",
+    "Activity log, byte level: THEIRS2 is a prefix of MERGED; local block and merged tail have equal length (799860 bytes, 4183 lines at my snapshot); exactly 40 lines differ, every differing byte is the last digit of a `913`; 49 tokens by context. Leaked lines located by content at MAIN 7131-7150 and 7152 = MERGED 7547-7566 and 7568, byte-identical.",
+    "verify_attribution.py: own implementation of scripts/activity_log.py's session inference. The Mac part is attributed identically in THEIRS2 and in MERGED; the local block splits 64 lines to 916 and 4119 to 917; no local event matches session[_\\s]+913..916; the first `session_start | session_917` is merged line 3702.",
+    "verify_order_table.py: each input's record sequence is a subsequence of MERGED for every union store; 88/88 TABLE rows have correct committed blob ids and dirty flags; 79/79 blob-copy outputs equal the named blob; merged .sorry-db differs from THEIRS2's text only by the two `blocks` expansions.",
+    "regen_leafdiff.py: for all 54 REGENERABLE and 5 RUNTIME paths, listed every leaf value main's dirty copy or CODEX holds that neither BASE nor THEIRS2 holds. All are scan-derived (timestamps, counts, line numbers, Lean-header text) or live daemon state.",
+    "Read the writers of the five runtime files and of .audit-db, .effort-summary.json, .emission-analytics.json, .strategy-index.json and .references-db; checked live mtimes in main (only .daemon-registry.json, .emit-stats-done and the log are being rewritten).",
+    "Static scan of the 22 listed generators plus the 6 modules they load, including detect-kernel-trust-extension.py, which three of them exec at import: no process spawn, no network, no emit/lake/git; one write site each. Read the shell skeleton of sorry-scan.sh and audit-scan.sh, and the sorry-scan.sh sections that carry history, guard the done count and write the file.",
+    "CONTROL run: the 22 commands on a scratch export of 39e63df19 outside every worktree, with no network and git/curl/lake/lean stubbed (never called). All exit 0; each wrote its stated file plus .sorry-db.lock, .sorry-db.bak and scripts/__pycache__/*.pyc; 17 reproduce the committed file modulo timestamps.",
+    "REHEARSAL: the same 22 commands on a copy of the merged tree with apply.py's merged stores, once with row 1 and once without. All exit 0; 20 of the 21 remaining outputs are identical in both variants; .construction-tautology-report.json differs run to run (181 `owner` values).",
+    "Readers of the added provenance fields: push-dashboard.sh:995-1040, client-app.js (pkTrendSpark, proofKindHistory, recentProofTrend, _moreStat, renderHonestHistoryView) and process-experiment.py (_next_id, _due, check, record, list). All use named fields; none iterates keys.",
+    ".session-number: read start-session.sh:66-72 and 190, end-session.sh:97-118 and 1320-1345, _session_continuity.py:176-192 and docs/SESSION-CONTINUITY.md at 39e63df19; listed the value committed by each Mac commit BASE..THEIRS2 (N first appears in session N's close-out commit).",
+    "Patches: fix/apply.guards.patch and fix/apply.figure-payload.patch apply cleanly to a copy of R2/apply.py; the patched copy's dry run exits 0 with 174 OK / 0 FAIL, and the five non-log built stores are byte-identical to the unpatched run.",
+    "End state: main checkout HEAD fa82c1040 with 55 dirty tracked files, as at the start; nothing tracked was written in either checkout. One `git status` in the worktree ran without GIT_OPTIONAL_LOCKS=0 (it may have refreshed the index stat cache; no content change)."
+   ]
+  }
+ },
+ "R1-verify (independent skeptic for R1: heartbeats.md + .heartbeat-signals.json under \"Mac numbers stand\")": {
+  "verify": {
+   "unit": "R1-verify (independent skeptic for R1: heartbeats.md + .heartbeat-signals.json under \"Mac numbers stand\")",
+   "verdict": "sound-with-fixes",
+   "summary": "R1's merged heartbeat file survives every byte-level, numbering, parser and apply test I could throw at it; what I found are four minor wording defects in the provenance lines, one minor apply.py default, and one omission in xrefs.tsv. No blocker.\n\nChecked with my own scripts (R1's check code not reused), all MEASURED unless marked:\n\n- **Bytes (items 1-3): not refuted.** Merged minus lines 87..256 equals the THEIRS2 blob byte for byte. The six inserted blocks reverse-transform to exactly CODEX 677, 676, 675, 674 and OURS 673, 672: header number, one added line under the date line, and for 680/681 the label `session 913` -> `session 917`. Top 14 numbers are 685..672, each once; duplicates are THEIRS2's own. One byte of OURS is not carried: its extra final newline at EOF, which \"THEIRS2 byte-exact\" forces.\n- **Parsers and signals (items 5-6): not refuted.** The merged feed has 684 entries, and entries[6:] are JSON-identical to THEIRS2's 678. `heartbeat-signals.merged.json` equals the generator's output, byte-equal except the `generated_at` line. `heartbeat-lint.py --strict` exits 1 on the merged file (`#666`), but it also exits 1 on THEIRS2, OURS and CODEX; the merge adds no finding.\n- **Provenance (item 4): four minor defects.** Every stated number, label and date checks out against the refs and commit dates. The defects are imprecise or fragile wording; a patch for three of them is supplied, and R1's own checks still pass on the patched script (81 PASS / 0 FAIL).\n- **xrefs (item 7): no false edit.** The two `.process-experiments.jsonl` edits are the only living-file references and follow the s905 precedent (647/649/650 -> 662/664/665 at that merge). The two commit subjects that name heartbeats 672/673 are missing from the table.\n- **apply.py (item 8): correct, one minor default.** Run inside a read-only sandbox, a dry run with `--scratch` writes only to `--out` and the scratch dir. The unmerged-worktree branch R1 left untested works on a throwaway copy carrying the real stage blobs: two files without `--xrefs`, three with. Refusals work; the real worktree is untouched.\n\nConfirmed consequence R1 already reported: the feed's `latest` becomes 685 (2026-09-28, session 912) instead of 679 (2026-10-04) at the next heartbeat sync, until heartbeat 686 is written.\n\nTwo things outside R1 for the orchestrator:\n- A PostToolUse hook fired three times in my session suggesting `make heartbeat LABEL=674` against the main checkout. I did not act on it. From the source (not executed), an agent that does would overwrite the published feed with this seat's.\n- The post-commit hook publishes heartbeats on non-merge commits that touch `heartbeats.md`; merge commits do not trigger it (0 names from `git diff-tree` on 8b0a50c80 and 3e520c71e). Keep R1's files inside the merge commit.\n\nNot run: the two JS/Python test files, lei-audit, compose-briefing, check-doc-freshness, verify-paper-quotes; no lake, lean, network or fetch.\n\nReport and evidence: /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R1-verify/REPORT.md",
+   "defects": [
+    {
+     "severity": "minor",
+     "what": "Provenance lines of 680 and 681 are imprecise: \"The Mac seat line independently wrote heartbeats 672\u2013679 for its sessions 912\u2013916\". The Mac line's own sessions are 913\u2013916; its 672 and 673 only carry the label of session 912.",
+     "evidence": "THEIRS2 672 introduced by 47c41d142 (2026-09-27T19:54:56-06:00) and 673 by b5dbc9c23 (2026-09-27T20:50:19-06:00); `.session-number` at both commits = 912, the session the Linux seat closed at the merge base 93871365e. Date lines: `**2026-09-27 19:49 \u00b7 session 912 \u00b7 the world outside the window**`, `**2026-09-27 20:45 \u00b7 session 912 \u00b7 a control changed; the lesson did not arrive**`. The CODEX lines phrase the same fact correctly (\"session label 912 is that branch's own\"). See provenance-evidence.txt.",
+     "fix": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R1-verify/fix-provenance-wording.patch (hunk 2): \"The Mac seat line independently wrote heartbeats 672\u2013679 (672\u2013673 under the label of session 912, 674\u2013679 in its sessions 913\u2013916), and those keep their numbers (owner decision, 2026-10-04). \" Then rebuild with apply.py; the patched dry run is saved as fix-provenance-wording.dryrun.stdout (81 PASS / 0 FAIL)."
+    },
+    {
+     "severity": "minor",
+     "what": "684 (CODEX 676) is the only one of the four CODEX entries with no publication clause, because R1 states there is no read-back record for 676 on the branch. That statement is false: the record exists in the branch's history.",
+     "evidence": "R1 apply.py comment: \"CODEX 676:      no read-back record found on the branch -> no clause\"; R1 REPORT \u00a73: \"no read-back record for 676, so 684 carries no such clause\". But `git show c7aa7663b:META/session-912-continuation/validation.json` has `\"live_heartbeat\": {\"label\": \"676\", \"http_status\": 200, \"expected_title_present\": true}` (commit dated 2026-09-28T12:42:08-06:00; entry stamped 12:40). The tip d9a7e1e9b overwrote it with label 677.",
+     "fix": "fix-provenance-wording.patch (hunk 1): PLAN entry for 676 gets pub=\"; that branch's validation receipt at commit c7aa7663b recorded the public dashboard serving it under that number\", and the comment is corrected."
+    },
+    {
+     "severity": "minor",
+     "what": "Provenance lines of 680 and 681 cite evidence in the present tense that is not in the repository and will rotate away: \"this seat's sync log holds an HTTP 200 heartbeat sync within a minute of that time\".",
+     "evidence": "True today: /home/mischa/projects/PhysProof/.sync-heartbeats.log lines 197-200 = `2026-09-29T16:52:11Z OK http=200 bytes=2666657`, `16:52:22Z`, `17:33:57Z OK http=200 bytes=2670398`, `17:34:07Z`. But the file is gitignored (`.gitignore:153`), exists only in the main checkout, and scripts/sync-heartbeats.sh truncates it at every sync (`tail -n 200 \"$LOGFILE\" > \"$LOGFILE.tmp\" ... && mv`). It has exactly 200 lines now, so after about 197 more syncs the claim is false, and no reader of the repository can check it even today.",
+     "fix": "fix-provenance-wording.patch (hunk 2): \"the Linux seat's local sync log (untracked, it keeps its last 200 lines) recorded an HTTP 200 heartbeat sync at 2026-09-29T16:52:11Z, within a minute of that time\" for 680, and 2026-09-29T17:33:57Z for 681. Also copy the four log lines into the tracked mapping record; they are preserved in R1-verify/provenance-evidence.txt."
+    },
+    {
+     "severity": "minor",
+     "what": "All six provenance lines repeat the s905 precedent's reason \"because every heartbeat parser keys on a unique integer\", which is not literally true.",
+     "evidence": "scripts/heartbeat-lint.py docstring at 39e63df19: \"DUPLICATE n: the ``n`` field is not a primary key today\". The file carries six historical duplicate numbers (lint line `DUPLICATE n: 1\u00d73, 2\u00d73, 3\u00d72, 31\u00d72, 92\u00d72, 208\u00d72`) that extract-heartbeats.py, extract-heartbeat-signals.py and the lint all accept; --strict fails only when distinct duplicates exceed 6. What does need uniqueness: `scHeartbeatFollowups` in dashboard/src/html/session-continuity.js (`unique = entries.filter(label === id).length === 1`) and emit-heartbeat.sh's monotonic check.",
+     "fix": "Optional, not in my patch (kept for consistency with entries 661-665). Exact alternative text: \"because six more duplicate numbers would fail the strict lint and leave the dashboard's follow-up links ambiguous\"."
+    },
+    {
+     "severity": "minor",
+     "what": "apply.py writes outside --out in dry-run mode when --scratch is not given: it creates its four scratch trees with tempfile.mkdtemp(prefix=\"r1-scratch-\") in the system temp dir and never removes them.",
+     "evidence": "apply.py line 672: `scratch_root = Path(tempfile.mkdtemp(prefix=\"r1-scratch-\"))`. In a bwrap sandbox with a read-only root and only --out writable, `apply.py --out DIR` exits 1 with `FileNotFoundError: [Errno 2] No usable temporary directory found in ['/tmp', '/var/tmp', '/usr/tmp', '/']` (apply-dryrun-sandboxed/B.no-scratch.stderr). With `--scratch` the same sandbox run exits 0, 81 PASS / 0 FAIL (A.stdout). Related nit: with a --scratch inside a worktree, the `r1-run-*` directory is created before the refusal.",
+     "fix": "Always run it as R1's own apply line does: `python3 apply.py --out <OUT> --scratch <DIR outside every worktree> [--xrefs] [--apply --worktree /home/mischa/projects/.physproof-merge-s913]`. Or change `ap.add_argument(\"--scratch\", default=None)` to `required=True` and move the inside_git_worktree check above the mkdtemp call."
+    },
+    {
+     "severity": "minor",
+     "what": "xrefs.tsv omits the two immutable commit subjects that name the renumbered Linux-seat heartbeats, and R1's heartbeat-renumbering.json records the branch tip as source_commit for all six entries instead of the introducing commits.",
+     "evidence": "`git log 93871365e..fa82c1040 -- heartbeats.md`: a0d7bbc2f \"heartbeat 672: the other ledger (pexp-913-01 logged)\" and fa82c1040 \"heartbeat 673: the disguise was a derivative (pexp-913-02 logged; pexp-905m-03 recorded 0)\"; the latter is the tip of main. Introducing commits (provenance-evidence.txt): OURS 672 a0d7bbc2f, 673 fa82c1040; CODEX 674 and 675 c3890f003, 676 c7aa7663b, 677 d9a7e1e9b. dryrun-2026-10-05/heartbeat-renumbering.json has source_commit fa82c1040 for both OURS rows and d9a7e1e9b for all four CODEX rows.",
+     "fix": "Add two rows to xrefs.tsv, action `NO EDIT (immutable commit subject)`, who_applies `mapping-record unit`: `a0d7bbc2f subject \"heartbeat 672: ...\" -> merged 680` and `fa82c1040 subject \"heartbeat 673: ...\" -> merged 681`. In the mapping record use the introducing commits listed above."
+    },
+    {
+     "severity": "minor",
+     "what": "Two small inaccuracies in R1's own report and check code.",
+     "evidence": "R1 REPORT \u00a74 says \"82 PASS, 0 FAIL\"; `grep -c '\\[PASS\\]' R1/CHECK.out` gives 81 (82 counts the `RESULT: PASS` line). apply.py check 9 tests the literal \"DUPLICATE n: 1\u00d72, 2\u00d73, 3\u00d73, 31\u00d72, 92\u00d72, 208\u00d72\", which never matches the real line `DUPLICATE n: 1\u00d73, 2\u00d73, 3\u00d72, 31\u00d72, 92\u00d72, 208\u00d72`; the check passes only through its second disjunct (line equal to THEIRS2's).",
+     "fix": "REPORT.md: \"81 PASS\". apply.py: delete the first disjunct of that check, keeping the comparison with THEIRS2's duplicate line."
+    },
+    {
+     "severity": "major",
+     "what": "NOT an R1 defect \u2014 a live fleet hazard seen while verifying. A PostToolUse hook keeps telling agents to write \"Heartbeat 674\" in the main checkout; obeying it would add a seventh Linux-seat entry and, from the source, overwrite the published heartbeat feed.",
+     "evidence": "Hook text received three times in this session: \"Consider writing Heartbeat 674 (the next global monotonic number) \u2026 `make heartbeat LABEL=674 TITLE=\"\u2026\" TEXT=\"\u2026\"` stamps the full date-line and syncs on commit\". INFERRED from source, not executed: emit-heartbeat.sh:283-285 at fa82c1040 `(bash \"$SYNC\" >/dev/null 2>&1 &)`; sync-heartbeats.sh POSTs the whole heartbeats.json; routes.js:526 at 39e63df19 `await env.PHYSPROOF.put(\"heartbeats\", rawBody)` with no regression guard; the main checkout's `.env` is present with both sync keys (existence only, values not read). The live site was not checked (no network).",
+     "fix": "Tell every fleet agent not to act on the heartbeat-checkpoint hook until the merge has landed (afterwards it computes 686). apply.py's guard \"main checkout working file heartbeats.md == committed OURS blob\" stops the apply if an entry was added, but cannot undo the publication."
+    }
+   ],
+   "independent_checks": [
+    "verify_bytes.py (my own, bytes and line lists, no regex split or hash normalisation): 103 ok, 0 defect. Merged minus the 170 inserted lines == THEIRS2 blob; each of the six inserted blocks reverse-transforms byte-exactly to its source block; OURS from `### Heartbeat 671` to EOF == THEIRS2's region plus one final newline; CODEX from `### Heartbeat 673` to EOF == THEIRS2's region exactly; negative control (a 1-bit flip) is caught. My first draft assumed a wrong block layout and reported 26 false defects; I fixed it and validated it against precedent entry 665 before trusting it.",
+    "Numbers: the top 14 headers are 685..672 descending by 1; 672..685 occur once each; duplicate headers and the first non-descending position are THEIRS2's own, shifted by 6.",
+    "run_parsers.py (my own harness; scratch trees under the session scratchpad with no .git ancestor, THEIRS2 script blobs, GIT_CEILING_DIRECTORIES set, PHYSPROOF_* stripped). I read all six scripts in full before running them: _heartbeat_re.py, plg_lib.py, extract-heartbeats.py, extract-heartbeat-signals.py, heartbeat-lint.py, extract-heartbeat-digest.py.",
+    "extract-heartbeats.py --json: 684 entries; entries[6:] JSON-identical to THEIRS2's 678; each new entry differs from its source feed entry only in n/label/body_md (+session for 680/681).",
+    "heartbeat-lint.py --strict: exit 1 on merged (`#666`), THEIRS2 (`#666, #660`), OURS and CODEX alike; `--recent 6` and `--recent 14` on merged exit 0; duplicate and gaps lines identical to THEIRS2's; cross-path canonical=bash=684.",
+    "extract-heartbeat-signals.py on the merged file vs R1's heartbeat-signals.merged.json: JSON-equal ignoring generated_at, and byte-equal on all 13264 lines except line 3. The six new rows differ from the sources' committed rows only in number/session/word_count/line_start.",
+    "The five parser blobs are identical at OURS, THEIRS2, CODEX and in the merge worktree (index and working file).",
+    "Provenance facts re-derived with read-only git commands (provenance-evidence.txt): introducing commit and date for each of the six renumbered entries and for THEIRS2's 672..679; CODEX is not an ancestor of THEIRS2; validation.json `live_heartbeat` at 6a9af72e9 / c7aa7663b / d9a7e1e9b = 675 / 676 / 677; journal lines 274-286; sync log lines 197-200; 336+577 = 913 and 85+828 = 913; `s913` / `session 913` occurrences in OURS 672.",
+    "xrefs: my own grep over fa82c1040, d9a7e1e9b, the merge worktree's tracked files, and the main checkout's dirty and untracked paths. Only `.process-experiments.jsonl` rows 96-97 cite the renumbered Linux entries; the s905 precedent for renumbering that field is confirmed (392f8df2f vs 8b0a50c80).",
+    "apply.py read in full, then dry-run inside `bwrap --ro-bind / /` with only --out and --scratch writable: exit 0, 81 PASS / 0 FAIL, build byte-identical to the deliverable; the --xrefs output differs from the worktree file in exactly lines 96-97.",
+    "apply.py --apply against a throwaway `git init` directory in the scratchpad carrying the real unmerged stage blobs (75578935 / b6c45887 / 56e3a204) and copies of the real conflicted files: without --xrefs exactly heartbeats.md and .heartbeat-signals.json change; with --xrefs also .process-experiments.jsonl; no temp file left; index untouched.",
+    "apply.py refusal paths: unexpected stage blobs -> STOP with the file untouched; --worktree = main checkout -> STOP without --allow-main. Against the REAL merge worktree with the whole root read-only, all guards pass and the first write fails with EROFS; the three worktree files have the same sha256 before and after.",
+    "Proposed wording patch tested: R1's own checks on the patched script give 81 PASS / 0 FAIL, only the provenance lines of 684, 681 and 680 change, and my verify_bytes.py passes on the patched build.",
+    "Hooks: core.hooksPath=.githooks in both checkouts; pre-commit has no heartbeat gate; post-commit syncs heartbeats when `git diff-tree --no-commit-id --name-only -r HEAD` lists heartbeats.md, which prints 0 names for merge commits 8b0a50c80 and 3e520c71e.",
+    "Left untouched, confirmed at the end: the worktree's heartbeats.md and .heartbeat-signals.json are still UU with the same hashes, R1's directory is unmodified, and main / sourcehut/main / the codex branch are still fa82c1040 / 39e63df19 / d9a7e1e9b with the main checkout's heartbeats.md equal to the OURS blob.",
+    "NOT RUN: tests/session-continuity-browser.js, tests/test-heartbeat-publication.py, lei-audit.py, compose-briefing.py, check-doc-freshness.py, verify-paper-quotes.py (read only in part, so not executed); no lake, no lean, no network, no fetch; the live dashboard was not checked."
+   ]
+  }
+ },
+ "R3-verify (independent skeptic for R3: journals and continuity records)": {
+  "verify": {
+   "unit": "R3-verify (independent skeptic for R3: journals and continuity records)",
+   "verdict": "sound-with-fixes",
+   "summary": "The two journal files, the \"no action\" claim, apply.py and the rebuild command are sound; four major defects sit in the record texts and the submit path, and they need fixing before submission because stored records are create-only. Corrected inputs, a generator patch and a read-only pre-submit guard are in /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R3-verify/fixes/; my report is REPORT.md in that unit directory.\n\nWhat survived every attempt to refute it (all MEASURED by my own scripts):\n- **JOURNAL/session-912.md:** the merged file (blob de099ac5, 693 lines) starts byte for byte with the Mac's published file (2fb9328d, 610 lines) and with the CODEX file (6bf02bd4, 640 lines); the tail is exactly the 53-line note. The original local list is restored as a verbatim quotation in the note (11 lines equal BASE lines 293-303), not in place; the Mac wording stands untouched. The note's who/when account matches the per-commit diffs of 6f4e0e1d2 and 32aa06acd.\n- **Continuation journal:** banner plus the CODEX blob (2efb59cd) byte for byte; banner facts hold, and no wording of the other policy remains.\n- **No action:** all 40 Mac JOURNAL delta paths (journals 913-916, 8 SVGs, 12 records, 12 events, TEMPLATE, activity.log) have THEIRS2 blob = worktree file = index entry.\n- **Records:** all seven default inputs, the six by-id alternatives and the optional one are accepted by the Mac validator in a scratch export. The 12 Mac record files stay byte-identical, with 0 warnings and no id collision. The only Mac row that changes is the stone-correspondence investigation's followup_ids; its effective status stays \"answered\".\n- **Facts:** every commit hash and date, the Lean declaration and section names, the heartbeat map and the incident facts check out against git, the staged Lean files, R1's merged heartbeats.md and the X1a incident files.\n- **Rebuild:** the builder and its one import are the THEIRS2 blobs. They do one `git rev-parse HEAD` and one in-tree write, with no emit or network.\n- **LANDING-STEPS.md:** it cannot overwrite the Mac's tracked session-913 art and refuses if run after landing.\n\nNot checked: the live site (no network; I only read the orchestrator's saved read-back), any Lean build (I read the tail of build-3.log, nothing more), a browser rendering of the continuity page, and git's refusal to land over untracked files (INFERRED; I ran no git write command). MERGE-RECORD.md is not final yet, so I checked today's text.\n\nOne dependency: the reworded record 02 is true only if R1 and R2 are applied as delivered. All texts date the merge 2026-10-05, so a commit on another local day falsifies them; the guard checks this.",
+   "defects": [
+    {
+     "severity": "major",
+     "what": "Record 02 claims a reservation that nothing enforces. Its text says \"this record reserves the number until that session's close-out\". The merge commit carries .session-number 916 and no JOURNAL/session-917.md, so the next `make session` on either seat (including the Mac seat after it pulls the merge) allocates 917 again.",
+     "evidence": "MEASURED by reading the worktree: scripts/start-session.sh:68-74 computes the highest plain-numeric JOURNAL/session-N.md plus one; it reads neither .session-number nor continuity records. scripts/session_helpers.py:229 (continuity-check --phase open) checks session N-1 only. Follow-ups are not printed in briefings; open decisions are (scripts/extract-carryforward.py:120-141 pending_decisions, called from compose-briefing.py:2640).",
+     "fix": "Use /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R3-verify/fixes/records/02-numbering-map-followup.input.json, or apply fixes/gen_records.patch in the R3 directory (`patch -p1 < \u2026/R3-verify/fixes/gen_records.patch; python3 gen_records.py`). New sentence: \"This record claims the number for that session; it does not enforce the claim: scripts/start-session.sh allocates the highest JOURNAL/session-N.md plus one, which is 917 on either seat until JOURNAL/session-917.md exists.\" Proposed addition, for the orchestrator to adopt or not: fixes/records/proposed/08-session-917-allocation-decision.input.json, an OPEN decision that both seats' briefings print. The validator accepts it and it lists as pending beside the two Mac decisions (checks/validate/validate-fixed.log). apply.py does not stage a proposed/ directory, so copy it into the staging directory by hand."
+    },
+    {
+     "severity": "major",
+     "what": "The default selector-form correction 07 targets an OPEN session. Its subject {kind: event, session_id: 917, target: observed, type: note} matches any such event of session 917, present or future. The immutable text \"They record no observation and no work in session 917\" would then attach to a genuine event. Record 05 has the same exposure for as long as the main checkout's emits still fall back to session id 913.",
+     "evidence": "MEASURED in scratch (checks/validate/selector-capture.log): after one later note/observed event of session 917 is placed in the scratch archive, test-events-917-correction-followup-s917 becomes match_status=identified with that event and the report carries 0 warnings; the six by-id follow-ups stay unresolved and capture nothing. The orchestrator's saved read-back holds exactly six events with target observed, the six ids of a1-a6. dashboard/src/html/session-continuity.js:213-222 matches by the same selector (source reading; no browser run).",
+     "fix": "Stage the by-id set as the default: `python3 apply.py --apply --worktree /home/mischa/projects/.physproof-merge-s913 --event-form by-id`, after replacing R3/records/alt-event-by-id/a1..a6 with the corrected texts in /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R3-verify/fixes/records/alt-event-by-id/ (or after applying fixes/gen_records.patch and re-running gen_records.py). Do not submit 05-07."
+    },
+    {
+     "severity": "major",
+     "what": "The submit path fails open. The preconditions (heartbeats.md resolved with six provenance lines, MERGE-RECORD final, only one event-correction form) exist only as comments in SUBMIT-COMMANDS.txt, and the tool checks only that evidence paths exist. A premature or double submit creates immutable records.",
+     "evidence": "MEASURED (checks/validate/validate.log). Scenario D: with the worktree's current heartbeats.md (index state UU, 3 conflict-marker lines, 0 lines \"Provenance (merged s917\"), `session-record.py add` accepts 01 and 02 with rc=0. Scenario G: 01-07 plus a1-a6 together, 13 adds accepted, 0 warnings. Scenario E shows the tool does reject when heartbeats.md is absent.",
+     "fix": "Run /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R3-verify/fixes/pre-submit-check.sh ROOT [STAGE_DIR] before the first add and proceed only on \"PRE-SUBMIT: PASS\". It is read-only. It fails on the worktree today with 11 named failures (checks/23_presubmit_real_worktree.out), passes on a scratch tree in the intended state, and fails again after a partial submit (checks/24_presubmit_pass_case.out). The check that MERGE-RECORD.md is final stays manual; the script prints its last headings."
+    },
+    {
+     "severity": "major",
+     "what": "Record 02 says \"The label was not rewritten\", but sibling units of the same merge rewrite it in machine-read fields, including in heartbeats.md, the record's own evidence file.",
+     "evidence": "MEASURED. R1/heartbeats.merged.md lines 213-229: the entries 681 and 680 read \"2026-09-29 11:33 \u00b7 session 917 \u00b7 the disguise was a derivative\" and \"2026-09-29 10:52 \u00b7 session 917 \u00b7 the other ledger\"; at fa82c1040 both say \"session 913\" (checks/17_hb_identity.out). R2/dryrun/activity-rewrites.tsv: 40 activity-log marker lines 913 -> 917, among them all 28 session_913 lines. R2/dryrun/tree/.process-experiments.jsonl: pexp-913-01 and -02 created_session 913 -> 917 and heartbeat 672 -> 680 / 673 -> 681; pexp-905m-03 measured_session 913 -> 917; ids kept.",
+     "fix": "Replacement text, in fixes/records/02-numbering-map-followup.input.json and fixes/gen_records.patch: \"That seat labelled it s913 and has not closed it. Where the label is part of a name or of authored text it was kept: in those commit subjects, in the evidence directory names META/s913-*, in the experiment ids pexp-913-01 and pexp-913-02 and in the Lean and document text those commits wrote, \\\"s913\\\" means this work and not the Mac seat's session 913. Machine-read session fields of that work were re-keyed from 913 to 917 in the merge commit, among them the session field of heartbeats 680 and 681, the session markers of the Linux seat's lines in JOURNAL/activity.log and the session fields of those two experiments.\" This is true only if R1 and R2 are applied as delivered; re-read it at submission."
+    },
+    {
+     "severity": "minor",
+     "what": "Incident wording in the event corrections. (a) a1-a6 say \"Seven more payloads of the same run were queued with it\", which is false: there were two runs. (b) 05-07 say \"re-ran that test\", hiding the same fact. (c) All nine say \"The original event(s) remain part of the record\", copying Codex's phrase, but these events are not in the repository's JOURNAL/events archive, and only six of the eight were in the public read-back.",
+     "evidence": "MEASURED. understand2/X1a/incident/main-activity-log-lines.txt: 4 emit_queued lines stamped 18:03:50 and 4 stamped 18:04:03, then \"[18:04:41] queue_flush | 8 sent\". The payload copies carry timestamps 00:03:50.099-.355Z and 00:04:03.391-.646Z. The worktree's JOURNAL/events holds only the 12 files of 916. The orchestrator's saved read-back (mtime 2026-10-04 18:38:11 -0600) lacks b0282d14\u2026 and 2d878cae\u2026.",
+     "fix": "Texts in /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/R3-verify/fixes/records/ (05-07 and alt-event-by-id/a1-a6). The cause sentence becomes \"\u2026 ran that test twice, thirteen seconds apart, with its temporary directory inside a git worktree of the repository.\" The by-id records say \"Seven more payloads of the two runs were queued with it. The original event was not deleted by this merge: it was in the public feed when the feed was read back on 2026-10-04 (merge record), it is not in this repository's JOURNAL/events archive, and a copy of its payload is kept under META/s913-mac-merge/understand2/X1a/incident/main-JOURNAL-events/.\" The selector records say the same in the plural, with \"six of the eight\"."
+    },
+    {
+     "severity": "minor",
+     "what": "Record 02 states a future state as present: \"917 is written in the Linux seat's working tree\". The record is stamped at submission, before landing.",
+     "evidence": "MEASURED: /home/mischa/projects/PhysProof/.session-number reads 913 today. R2/LANDING.md section 4 writes 917 only immediately after the fast-forward.",
+     "fix": "Fixed text in fixes/records/02-numbering-map-followup.input.json: \"The committed .session-number stays 916, the last closed session; 917 is written into the Linux seat's working tree when the merge lands there.\""
+    },
+    {
+     "severity": "minor",
+     "what": "\"Independent\" overstates what was measured. Record 03 says \"the merged history holds two independent proofs\"; optional record o1 says \"both seats proved independently\".",
+     "evidence": "What was MEASURED: neither history contains the other's commits (merge-base 93871365e); the Linux seat's first fetch of the Mac commits is the reflog entry sourcehut/main@{2026-09-29 11:34:20 -0600}, 16 s after fa82c1040; none of the 17 local commit messages or diffs mentions the Mac work (checks/07_independence.out). Not measured by anyone: whether the Mac seat could read origin (forgejo), which has held the Linux commits since 2026-09-25 20:04:43 and 2026-09-29 11:34:09 (origin/main reflog).",
+     "fix": "In fixes/records and fixes/gen_records.patch: 03 reads \"the merged history holds two separately committed proofs\"; o1 reads \"A second result both seats proved, each without the other line's commits, after session 912:\". The measured basis already follows in both records."
+    },
+    {
+     "severity": "minor",
+     "what": "LANDING-STEPS.md has three gaps. (a) Its last bullet says the 28 session_913 lines of the main activity log are \"not edited\", which contradicts R2's merged log. (b) The only second copy of the Linux art is understand/S2/backup/, which the orchestrator's curation skips, so it disappears with the merge worktree. (c) It names only \"a forced checkout\" as destructive.",
+     "evidence": "MEASURED: `grep -c session_913` on main's JOURNAL/activity.log gives 28; R2 REPORT \u00a73 lists \"session_913 (28)\" among its 40 rewritten lines. resolve/curate_evidence.py has 'backup' in SKIP_DIRS and no '.svg' in KEEP_EXT; my run of it lists 0 S2/backup paths. INFERRED from git's documentation, not tested: `git reset --hard` deletes untracked files that are in the way of tracked ones.",
+     "fix": "(a) Replace the last bullet with: \"- The main checkout's JOURNAL/activity.log holds 28 lines with session_913 markers (MEASURED 2026-10-05). Unit R3 did not edit them; unit R2's merged JOURNAL/activity.log re-keys those markers to 917 (R2 REPORT \u00a73, dryrun/activity-rewrites.tsv: 40 lines) and R2's --tail-since step does the same for lines appended after its snapshot. Authored text using the working label (s913, META/s913-\u2026) is not edited.\" (b) Insert before step 1: `BK=/home/mischa/projects/.physproof-merge-s913-main-backup-art; mkdir -p \"$BK\" && cp -p JOURNAL/session-913.svg JOURNAL/session-913.mobile.svg \"$BK\"/ && sha256sum \"$BK\"/*`. (c) Replace \"a forced checkout would destroy the Linux art\" with \"a forced checkout or `git reset --hard <merge>` would destroy the Linux art (git deletes untracked files that are in the way of tracked ones)\"."
+    }
+   ],
+   "independent_checks": [
+    "scripts/01_blobs.sh: extracted the five blobs myself; git hash-object matches the ref blobs; merged session-912.md starts with THEIRS2 and with CODEX byte for byte, tail == note; continuation journal == banner + CODEX blob; R3's dry-run copies carry the same blob ids (de099ac5, 2721b219).",
+    "scripts/02-04: listed the six Mac commits and two CODEX commits touching JOURNAL/session-912.md, read each commit's removals in the list region, compared the note's 11 quoted lines with BASE lines 293-303 (all equal), and re-measured every commit date, ancestry count (17 / 19 / 6) and the sourcehut and origin reflogs.",
+    "scripts/13_byte_identity.sh: for all 40 JOURNAL paths of the Mac delta plus TEMPLATE.md, THEIRS2 blob == worktree hash-object == index stage 0; nothing extra or missing under JOURNAL/continuity and JOURNAL/events.",
+    "Read docs/SESSION-CONTINUITY.md, scripts/_session_continuity.py (342 lines), session-record.py and build-session-continuity.py at 39e63df19 in full; the worktree copies of all three are the same blobs (scripts/05).",
+    "scripts/11_validate.py: a fresh `git archive 39e63df19` export per scenario, outside every worktree with GIT_CEILING_DIRECTORIES set. Seven scenarios: default 01-07; by-id; with o1; with the worktree's conflicted heartbeats.md; without heartbeats.md; 02 before 01; both event sets. Compared every Mac row of the report before and after.",
+    "scripts/22_selector_capture.py: showed in scratch that selector record 07 becomes 'identified' with a later session-917 note/observed event while the by-id records do not.",
+    "scripts/08-10 and 15: Stone and spectral-support claims against git and the staged Lean files. Axiom/theorem kind and statement text at 93871365e, b17079352^, b17079352, 68b72f3cb, 3af4a3c40^, 3af4a3c40, 32aa06acd, 460a785f1 and the worktree; the property definition is identical everywhere; worktree bodies equal the 2026-09-29 Linux bodies; section and declaration line numbers; both identifications are := rfl; the Mac proofs are kept as examples.",
+    "scripts/12 and 17: heartbeat headers at fa82c1040, 39e63df19 and d9a7e1e9b and in R1's merged file. Mac 672-679 are byte-identical; 680/681 and 682-685 each appear once with one s917 provenance line; found R1's re-key of the session field on 680/681.",
+    "Incident: read understand2/X1a/incident (log lines and 8 payload copies), X1a's report section and the test source; derived which test case produced which payload; read the orchestrator's saved read-back file locally (six target=observed events; window reaches back to 2026-09-19).",
+    "scripts/06 and a read-only run of resolve/curate_evidence.py: every evidence path exists in the worktree, none is a symlink or ignored; MERGE-RECORD.md and the incident log are untracked but on the curation list; the S2 art backups are not.",
+    "Ran R3's apply.py dry run into scratch (outputs byte-identical to R3's merged files and records) and its three refusals (no arguments, main checkout, non-worktree); the worktree's session-912.md is still the THEIRS2 blob afterwards and no staging directory was created.",
+    "scripts/16_art.sh (read-only on the main checkout): sizes, sha256 and blob ids of the two untracked SVGs equal the S2 backups; THEIRS2 tracks different blobs under the same names; no session-917 path exists anywhere; of 571 untracked files only these two collide with tracked paths of THEIRS2 or CODEX.",
+    "Read scripts/start-session.sh:60-125, session_helpers.py continuity_check, extract-carryforward.py pending_decisions, _session-lib.sh git_add_tracked and end-session.sh's SVG and staging guards to test the reservation and close-out claims.",
+    "Built and tested the fixes: gen_records.patch applies cleanly to a scratch copy of R3's generator and reproduces fixes/records; all fixed inputs plus the proposed decision 08 are accepted by the Mac validator with 0 warnings; pre-submit-check.sh fails, passes and fails in the three expected states.",
+    "Confirmed afterwards that the main checkout has no JOURNAL/events directory and no .emit-queue, and that I wrote only under resolve/R3-verify/ and the scratchpad."
+   ]
+  }
+ }
+}

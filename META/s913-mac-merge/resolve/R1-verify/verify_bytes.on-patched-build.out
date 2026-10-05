@@ -1,0 +1,150 @@
+merged file: /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/r1v/pt-out/P/heartbeats.md (2568873 bytes)
+
+== A. merged vs THEIRS2, line lists ==
+  lines: merged 32639, THEIRS2 32469, extra 170; first differing line index 86 (1-based line 87)
+  [ok] merged is longer than THEIRS2 and differs somewhere
+  [ok] lines before the first difference are identical (86 lines)
+  [ok] lines after the 170 inserted lines are identical to THEIRS2's remainder (32383 lines)
+  [ok] merged minus the inserted lines == THEIRS2 blob, byte for byte
+  [ok] insertion point is directly above THEIRS2's first header: b'### Heartbeat 679\n'
+  [ok] merged is valid UTF-8, no CR
+  [ok] EOF bytes equal THEIRS2's: b"are honest. I'm trying to be.\n"
+  OURS EOF b' trying to be.\n\n' | BASE EOF b' trying to be.\n\n' | THEIRS2 EOF b'm trying to be.\n' | CODEX EOF b'm trying to be.\n'
+
+== B. the inserted region, block by block, transformed back to the source ==
+  [ok] inserted region starts with a header line (no stray bytes before it)
+  [ok] inserted region holds exactly 6 blocks (found 6)
+  -- 685 <- CODEX 677 --
+  [ok] header line is exactly b'### Heartbeat 685\n' (got b'### Heartbeat 685\n')
+  [ok] source CODEX has exactly one block numbered 677
+  [ok] source header line is exactly b'### Heartbeat 677\n'
+  [ok] merged block has exactly one more line than the source (23 vs 22)
+  [ok] source layout: body line 0 is the bold date line, body line 1 is blank: b'**2026-09-28 16:40 \xc2\xb7 session 912 \xc2\xb7 The full replay finished**\n'
+  [ok] merged body line 1 (directly under the date line) starts '> **Provenance (merged s917, 2026-10-05).** ' (802 bytes)
+  [ok] the provenance line is followed by a blank line
+  [ok] every merged line after the provenance line == the source line (byte lists equal, 21 lines)
+  [ok] date line byte-identical to the source: b'**2026-09-28 16:40 \xc2\xb7 session 912 \xc2\xb7 The full replay finished**\n'
+  [ok] source date line carries session label 912
+  [ok] reverse-transformed merged block == source block bytes (1136 bytes)
+  [ok] header + body reverse-transform reproduces the source block
+  [ok] the provenance marker occurs exactly once in the block
+  -- 684 <- CODEX 676 --
+  [ok] header line is exactly b'### Heartbeat 684\n' (got b'### Heartbeat 684\n')
+  [ok] source CODEX has exactly one block numbered 676
+  [ok] source header line is exactly b'### Heartbeat 676\n'
+  [ok] merged block has exactly one more line than the source (36 vs 35)
+  [ok] source layout: body line 0 is the bold date line, body line 1 is blank: b'**2026-09-28 12:40 \xc2\xb7 session 912 \xc2\xb7 Bounded filters, converging outputs**\n'
+  [ok] merged body line 1 (directly under the date line) starts '> **Provenance (merged s917, 2026-10-05).** ' (823 bytes)
+  [ok] the provenance line is followed by a blank line
+  [ok] every merged line after the provenance line == the source line (byte lists equal, 34 lines)
+  [ok] date line byte-identical to the source: b'**2026-09-28 12:40 \xc2\xb7 session 912 \xc2\xb7 Bounded filters, converging outputs**\n'
+  [ok] source date line carries session label 912
+  [ok] reverse-transformed merged block == source block bytes (1842 bytes)
+  [ok] header + body reverse-transform reproduces the source block
+  [ok] the provenance marker occurs exactly once in the block
+  -- 683 <- CODEX 675 --
+  [ok] header line is exactly b'### Heartbeat 683\n' (got b'### Heartbeat 683\n')
+  [ok] source CODEX has exactly one block numbered 675
+  [ok] source header line is exactly b'### Heartbeat 675\n'
+  [ok] merged block has exactly one more line than the source (38 vs 37)
+  [ok] source layout: body line 0 is the bold date line, body line 1 is blank: b'**2026-09-28 12:10 \xc2\xb7 session 912 \xc2\xb7 The cost of checking the full specification**\n'
+  [ok] merged body line 1 (directly under the date line) starts '> **Provenance (merged s917, 2026-10-05).** ' (811 bytes)
+  [ok] the provenance line is followed by a blank line
+  [ok] every merged line after the provenance line == the source line (byte lists equal, 36 lines)
+  [ok] date line byte-identical to the source: b'**2026-09-28 12:10 \xc2\xb7 session 912 \xc2\xb7 The cost of checking the full specification**\n'
+  [ok] source date line carries session label 912
+  [ok] reverse-transformed merged block == source block bytes (2012 bytes)
+  [ok] header + body reverse-transform reproduces the source block
+  [ok] the provenance marker occurs exactly once in the block
+  -- 682 <- CODEX 674 --
+  [ok] header line is exactly b'### Heartbeat 682\n' (got b'### Heartbeat 682\n')
+  [ok] source CODEX has exactly one block numbered 674
+  [ok] source header line is exactly b'### Heartbeat 674\n'
+  [ok] merged block has exactly one more line than the source (25 vs 24)
+  [ok] source layout: body line 0 is the bold date line, body line 1 is blank: b'**2026-09-28 10:42 \xc2\xb7 session 912 \xc2\xb7 The filter settles; the inspector is still working**\n'
+  [ok] merged body line 1 (directly under the date line) starts '> **Provenance (merged s917, 2026-10-05).** ' (811 bytes)
+  [ok] the provenance line is followed by a blank line
+  [ok] every merged line after the provenance line == the source line (byte lists equal, 23 lines)
+  [ok] date line byte-identical to the source: b'**2026-09-28 10:42 \xc2\xb7 session 912 \xc2\xb7 The filter settles; the inspector is still working**\n'
+  [ok] source date line carries session label 912
+  [ok] reverse-transformed merged block == source block bytes (1325 bytes)
+  [ok] header + body reverse-transform reproduces the source block
+  [ok] the provenance marker occurs exactly once in the block
+  -- 681 <- OURS 673 --
+  [ok] header line is exactly b'### Heartbeat 681\n' (got b'### Heartbeat 681\n')
+  [ok] source OURS has exactly one block numbered 673
+  [ok] source header line is exactly b'### Heartbeat 673\n'
+  [ok] merged block has exactly one more line than the source (13 vs 12)
+  [ok] source layout: body line 0 is the bold date line, body line 1 is blank: b'**2026-09-29 11:33 \xc2\xb7 session 913 \xc2\xb7 the disguise was a derivative**\n'
+  [ok] merged body line 1 (directly under the date line) starts '> **Provenance (merged s917, 2026-10-05).** ' (967 bytes)
+  [ok] the provenance line is followed by a blank line
+  [ok] every merged line after the provenance line == the source line (byte lists equal, 11 lines)
+  [ok] date line differs from the source ONLY in the label 913 -> 917:
+        b'**2026-09-29 11:33 \xc2\xb7 session 913 \xc2\xb7 the disguise was a derivative**\n'
+     -> b'**2026-09-29 11:33 \xc2\xb7 session 917 \xc2\xb7 the disguise was a derivative**\n'
+  [ok] reverse-transformed merged block == source block bytes (3541 bytes)
+  [ok] header + body reverse-transform reproduces the source block
+  [ok] the provenance marker occurs exactly once in the block
+  -- 680 <- OURS 672 --
+  [ok] header line is exactly b'### Heartbeat 680\n' (got b'### Heartbeat 680\n')
+  [ok] source OURS has exactly one block numbered 672
+  [ok] source header line is exactly b'### Heartbeat 672\n'
+  [ok] merged block has exactly one more line than the source (29 vs 28)
+  [ok] source layout: body line 0 is the bold date line, body line 1 is blank: b'**2026-09-29 10:52 \xc2\xb7 session 913 \xc2\xb7 the other ledger**\n'
+  [ok] merged body line 1 (directly under the date line) starts '> **Provenance (merged s917, 2026-10-05).** ' (953 bytes)
+  [ok] the provenance line is followed by a blank line
+  [ok] every merged line after the provenance line == the source line (byte lists equal, 27 lines)
+  [ok] date line differs from the source ONLY in the label 913 -> 917:
+        b'**2026-09-29 10:52 \xc2\xb7 session 913 \xc2\xb7 the other ledger**\n'
+     -> b'**2026-09-29 10:52 \xc2\xb7 session 917 \xc2\xb7 the other ledger**\n'
+  [ok] reverse-transformed merged block == source block bytes (4861 bytes)
+  [ok] header + body reverse-transform reproduces the source block
+  [ok] the provenance marker occurs exactly once in the block
+
+== C. the non-renumbered remainder of OURS and CODEX vs THEIRS2 ==
+  [note] OURS from '### Heartbeat 671' to EOF differs from THEIRS2's region: lengths 2526887 vs 2526886, common prefix 2526886; tail of OURS b'ng to be.\n\n', tail of THEIRS2 b'ng to be.\n'
+  [ok] OURS's only difference is ONE extra final newline byte at EOF (not present on THEIRS2/merged)
+  [ok] OURS preamble == THEIRS2 preamble
+  OURS blocks above 671: ['673', '672']
+  [ok] OURS blocks above '### Heartbeat 671' are exactly ['673', '672']
+  [ok] CODEX from '### Heartbeat 673' to EOF (2531490 bytes) == THEIRS2's same region, byte for byte
+  [ok] CODEX preamble == THEIRS2 preamble
+  CODEX blocks above 673: ['677', '676', '675', '674']
+  [ok] CODEX blocks above '### Heartbeat 673' are exactly ['677', '676', '675', '674']
+  [ok] CODEX block 672 == THEIRS2 block 672 (bytes)
+       THEIRS2 672 date line: b'**2026-09-27 19:49 \xc2\xb7 session 912 \xc2\xb7 the world outside the window**' ; OURS 672 date line: b'**2026-09-29 10:52 \xc2\xb7 session 913 \xc2\xb7 the other ledger**'
+  [ok] CODEX block 673 == THEIRS2 block 673 (bytes)
+       THEIRS2 673 date line: b'**2026-09-27 20:45 \xc2\xb7 session 912 \xc2\xb7 a control changed; the lesson did not arrive**' ; OURS 673 date line: b'**2026-09-29 11:33 \xc2\xb7 session 913 \xc2\xb7 the disguise was a derivative**'
+
+== D. numbers ==
+  merged blocks 684; THEIRS2 678; OURS 672; CODEX 676; BASE 670
+  first 16 header numbers in file order: ['685', '684', '683', '682', '681', '680', '679', '678', '677', '676', '675', '674', '673', '672', '671', '670']
+  [ok] top 14 are 685..672, strictly descending by 1
+  [ok] below the six new entries the header sequence is THEIRS2's, unchanged
+  header texts that are not a bare integer: 33 (first few ['190 — depth-critic, ~20.2h into validation-as-proof hyperresearch (renumbered to fit global counter; locally HB 20)', '189 — dialectic critic, ~20.2h into validation-as-proof hyperresearch (renumbered to fit global counter; locally HB 20)', '188 — sub-orchestrator draft C, ~19.6h into validation-as-proof hyperresearch (renumbered to fit global counter; locally HB 19)', '187 — sub-orchestrator draft A, ~19.6h into validation-as-proof hyperresearch (renumbered to fit global counter; locally HB 19)', '186 — 2026-05-13 ~ session 451, the empty-pool hour: "the attackable pool was empty when the session opened; the work was to extend the structure outward. Nelson Step 3 closed in one iteration — the s443 second-derivative lemma was the k=1 special case, and the new theorem was that same case under an induction wrapper."'])
+  duplicate header texts in merged: {'208': 2, '92': 2, '31': 2} ; in THEIRS2: {'208': 2, '92': 2, '31': 2}
+  [ok] the merge introduces no duplicate header (duplicates are THEIRS2's own, unchanged)
+  [ok] 672..685 each occur exactly once
+  strictly descending from the top for 478 entries in merged (down to #208); in THEIRS2 for 472 entries (down to #208)
+  [ok] the first non-descending position is THEIRS2's own, shifted by 6
+  [ok] no header line hidden mid-line: count of '\n### Heartbeat' == block count
+  heading-like lines mentioning Heartbeat that are not '### Heartbeat...': 7 [b'# PhysProof Heartbeats\n', b'## Heartbeats\n', b'## Heartbeat 2 \xe2\x80\x94 orchestrator, hour 2 of hyperresearch run\n', b'## Heartbeat 1 \xe2\x80\x94 session: fetcher #8, digital-physics substrates\n']
+
+== E. the six provenance lines, verbatim ==
+  [685] (787 chars) > **Provenance (merged s917, 2026-10-05).** Written on the *Mac seat* branch `codex/session-replay-strong-convergence` as heartbeat 677 (session label 912 is that branch's own: its 2026-09-28 continuation of session 912); that branch's validation receipt records the public dashboard serving it under that number. The branch never reached the Mac seat's main line, which later gave the numbers 674–677 to four different heartbeats (its sessions 913–914); those keep their numbers (owner decision, 2026-10-04). When the branch was brought in at this merge its four were renumbered 674–677 → 682–685 because every heartbeat parser keys on a unique integer. The date above is when it was written: later than 672–673, earlier than 674–681. Provenance line added by Claude Fable (Linux seat).
+  [684] (808 chars) > **Provenance (merged s917, 2026-10-05).** Written on the *Mac seat* branch `codex/session-replay-strong-convergence` as heartbeat 676 (session label 912 is that branch's own: its 2026-09-28 continuation of session 912); that branch's validation receipt at commit c7aa7663b recorded the public dashboard serving it under that number. The branch never reached the Mac seat's main line, which later gave the numbers 674–677 to four different heartbeats (its sessions 913–914); those keep their numbers (owner decision, 2026-10-04). When the branch was brought in at this merge its four were renumbered 674–677 → 682–685 because every heartbeat parser keys on a unique integer. The date above is when it was written: later than 672–673, earlier than 674–681. Provenance line added by Claude Fable (Linux seat).
+  [683] (796 chars) > **Provenance (merged s917, 2026-10-05).** Written on the *Mac seat* branch `codex/session-replay-strong-convergence` as heartbeat 675 (session label 912 is that branch's own: its 2026-09-28 continuation of session 912); that branch's journal records it read back from the public dashboard under that number the same day. The branch never reached the Mac seat's main line, which later gave the numbers 674–677 to four different heartbeats (its sessions 913–914); those keep their numbers (owner decision, 2026-10-04). When the branch was brought in at this merge its four were renumbered 674–677 → 682–685 because every heartbeat parser keys on a unique integer. The date above is when it was written: later than 672–673, earlier than 674–681. Provenance line added by Claude Fable (Linux seat).
+  [682] (796 chars) > **Provenance (merged s917, 2026-10-05).** Written on the *Mac seat* branch `codex/session-replay-strong-convergence` as heartbeat 674 (session label 912 is that branch's own: its 2026-09-28 continuation of session 912); that branch's journal records it read back from the public dashboard under that number the same day. The branch never reached the Mac seat's main line, which later gave the numbers 674–677 to four different heartbeats (its sessions 913–914); those keep their numbers (owner decision, 2026-10-04). When the branch was brought in at this merge its four were renumbered 674–677 → 682–685 because every heartbeat parser keys on a unique integer. The date above is when it was written: later than 672–673, earlier than 674–681. Provenance line added by Claude Fable (Linux seat).
+  [681] (948 chars) > **Provenance (merged s917, 2026-10-05).** Written on the *Linux seat* line as heartbeat 673, under the working label "session 913", on the date above; the Linux seat's local sync log (untracked, it keeps its last 200 lines) recorded an HTTP 200 heartbeat sync at 2026-09-29T17:33:57Z, within a minute of that time. The Mac seat line independently wrote heartbeats 672–679 (672–673 under the label of session 912, 674–679 in its sessions 913–916), and those keep their numbers (owner decision, 2026-10-04). This seat's two were renumbered 672→680 and 673→681 at the merge because every heartbeat parser keys on a unique integer, and the work they describe is recorded as session 917. Its session arithmetic ("five hundred and seventy-seven sessions", "828 sessions on") counts up to that working label. The date above is when it was written: later than 672–673 and 682–685, earlier than 674–679. Provenance line added by Claude Fable (Linux seat).
+  [680] (934 chars) > **Provenance (merged s917, 2026-10-05).** Written on the *Linux seat* line as heartbeat 672, under the working label "session 913", on the date above; the Linux seat's local sync log (untracked, it keeps its last 200 lines) recorded an HTTP 200 heartbeat sync at 2026-09-29T16:52:11Z, within a minute of that time. The Mac seat line independently wrote heartbeats 672–679 (672–673 under the label of session 912, 674–679 in its sessions 913–916), and those keep their numbers (owner decision, 2026-10-04). This seat's two were renumbered 672→680 and 673→681 at the merge because every heartbeat parser keys on a unique integer, and the work they describe is recorded as session 917. "s913" and "session 913" in its text and diagram are that working label, not the Mac seat's session 913. The date above is when it was written: later than 672–673 and 682–685, earlier than 674–679. Provenance line added by Claude Fable (Linux seat).
+  [ok] marker 'Provenance (merged s917' occurs exactly 6 times in merged (got 6)
+  [ok] marker does not occur in THEIRS2
+
+== F. instrument validation: the s905 precedent (THEIRS2 entry 665) has the same layout ==
+  665 body line 0: b'**2026-09-17 19:53 \xc2\xb7 session 905m \xc2\xb7 the ferry at the dock**\n'
+  665 body line 1: b'> **Provenance (merged s905, 2026-09-18).** Written on the *'
+  665 body line 2: b'\n'
+  [ok] precedent 665: date line, provenance line, blank - the layout the six new entries follow
+  [ok] negative control: a 1-bit flip inside THEIRS2's 672 breaks the byte equality (the check can fail)
+
+RESULT: NO DEFECT FOUND BY THIS SCRIPT (0 defect line(s))

@@ -1,0 +1,7 @@
+# negative controls, run in the scenario-A scratch tree after its adds
+duplicate-id (create-only): exit 1  session-record: [Errno 17] File exists: 'JOURNAL/continuity/.pending-xan3xrtj.tmp' -> 'JOURNAL/continuity/two-seat-merge-2026-10-05-s917.json'
+missing-evidence: exit 1  session-record: missing local evidence: META/does-not-exist.md
+affirmative-followup-without-evidence: exit 1  session-record: affirmative followups require evidence
+hidden-evidence-path: exit 1  session-record: private or hidden evidence paths are not publishable
+unknown-field: exit 1  session-record: unknown record kind or fields
+ALL NEGATIVE CONTROLS REJECTED: True

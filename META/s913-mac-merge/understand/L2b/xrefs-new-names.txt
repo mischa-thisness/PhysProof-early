@@ -1,0 +1,188 @@
+main:.signature-registry:28505:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::integrable_sq_of_bddAbove_clampIntegrals": {
+main:.signature-registry:28508:      "name": "integrable_sq_of_bddAbove_clampIntegrals",
+main:.signature-registry:28510:      "signature": "theorem integrable_sq_of_bddAbove_clampIntegrals (E : ProjectionValuedMeasure H) (x : H) (hx : BddAbove (Set.range (fun N : \u2115 => \u2016clampIntegral E N x\u2016))) : Integrable (fun s : \u211d => s ^ 2) (
+main:.signature-registry:91392:    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::timeEvolution_hasDerivAt_apply": {
+main:.signature-registry:91395:      "name": "timeEvolution_hasDerivAt_apply",
+main:.signature-registry:91397:      "signature": "theorem timeEvolution_hasDerivAt_apply (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : HasDerivAt (fun s : \u211d => timeEvolution H_op s \u03c8.1) ((-Complex.I) \u2022 (H_op.op (timeEvolution H
+main:PhysProof.lean:912:assert_pure_kernel PhysProof.spectralUnitaryOp_eq_pvmBorelOp
+main:PhysProof.lean:946:-- group-from-generator uniqueness (section StonePortB). Same two pins as above, for the
+main:PhysProof.lean:952:assert_pure_kernel PhysProof.stonesEquivB
+main:PhysProof.lean:953:assert_pure_kernel PhysProof.BorelPVM.stoneGroupB
+main:PhysProof.lean:954:assert_pure_kernel PhysProof.BorelPVM.generator_stoneGroupB
+main:PhysProof.lean:955:assert_pure_kernel PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq
+main:PhysProof.lean:956:assert_pure_kernel PhysProof.spectralUnitaryGroup_eq_stoneUnitaryB
+main:PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:174:`StonesTheorem`'s `integrable_sq_of_bddAbove_clampIntegrals`, which states the same fact
+main:PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:1091:`StonesTheorem.lean`'s `integrable_sq_of_bddAbove_clampIntegrals` states the same fact at
+main:PhysProof/Axioms/MathLibDebt.lean:273:    -- Route, section StonePortB: the Borel-grade group U_E(t) = offDiagOpB E (e^{it.})
+main:PhysProof/Axioms/MathLibDebt.lean:274:    -- (BorelPVM.stoneGroupB: group law by offDiagOpB_mul, unitarity by offDiagOpB_adjoint,
+main:PhysProof/Axioms/MathLibDebt.lean:276:    -- (BorelPVM.generator_stoneGroupB: dominated convergence one way, Fatou the other);
+main:PhysProof/Axioms/MathLibDebt.lean:278:    -- (StronglyContUnitaryGroup.eq_of_generator_eq, correcting the s336 postmortem);
+main:PhysProof/Axioms/MathLibDebt.lean:279:    -- Phi = stonesEquivB, A to the group of THE Borel PVM of A, inverse the generator
+main:PhysProof/Physics/Quantum/HilbertSpaceQM.lean:529:theorem timeEvolution_hasDerivAt_apply (H_op : Observable H) (ψ : QuantumState H) (t : ℝ) :
+main:PhysProof/Physics/Quantum/HilbertSpaceQM.lean:562:    timeEvolution_hasDerivAt_apply H_op ψ t
+main:PhysProof/Physics/Quantum/HilbertSpaceQM.lean:657:    timeEvolution_hasDerivAt_apply H_op ψ t
+main:PhysProof/Physics/Quantum/HilbertSpaceQM.lean:694:`d/dt(U(t)x) = -i·H·U(t)x` (the derivative from `timeEvolution_hasDerivAt_apply`,
+main:PhysProof/Physics/Quantum/HilbertSpaceQM.lean:1318:assert_no_sorry timeEvolution_hasDerivAt_apply
+main:docs/YANG-MILLS-CONSTRUCTION.md:126:  `StonePortB` — the Borel-grade group `∫ e^{itλ} dE`, its generator
+sourcehut/main:.progress-observatory.json:267:            "name": "PhysProof.BorelPVM.expOp",
+sourcehut/main:.progress-observatory.json:273:              "name": "PhysProof.BorelPVM.expOp",
+sourcehut/main:.progress-observatory.json:280:            "name": "PhysProof.BorelPVM.expOp_adjoint",
+sourcehut/main:.progress-observatory.json:286:              "name": "PhysProof.BorelPVM.expOp_adjoint",
+sourcehut/main:.progress-observatory.json:293:            "name": "PhysProof.BorelPVM.expOp_comp",
+sourcehut/main:.progress-observatory.json:299:              "name": "PhysProof.BorelPVM.expOp_comp",
+sourcehut/main:.progress-observatory.json:306:            "name": "PhysProof.BorelPVM.expOp_inner_preserving",
+sourcehut/main:.progress-observatory.json:312:              "name": "PhysProof.BorelPVM.expOp_inner_preserving",
+sourcehut/main:.progress-observatory.json:319:            "name": "PhysProof.BorelPVM.expOp_strong_continuity",
+sourcehut/main:.progress-observatory.json:325:              "name": "PhysProof.BorelPVM.expOp_strong_continuity",
+sourcehut/main:.progress-observatory.json:332:            "name": "PhysProof.BorelPVM.expOp_surjective",
+sourcehut/main:.progress-observatory.json:338:              "name": "PhysProof.BorelPVM.expOp_surjective",
+sourcehut/main:.progress-observatory.json:345:            "name": "PhysProof.BorelPVM.expOp_zero",
+sourcehut/main:.progress-observatory.json:351:              "name": "PhysProof.BorelPVM.expOp_zero",
+sourcehut/main:.progress-observatory.json:358:            "name": "PhysProof.BorelPVM.mem_unitaryGroup_generator_domain",
+sourcehut/main:.progress-observatory.json:364:              "name": "PhysProof.BorelPVM.mem_unitaryGroup_generator_domain",
+sourcehut/main:.progress-observatory.json:371:            "name": "PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq",
+sourcehut/main:.progress-observatory.json:377:              "name": "PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq",
+sourcehut/main:.progress-observatory.json:384:            "name": "PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2",
+sourcehut/main:.progress-observatory.json:390:              "name": "PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2",
+sourcehut/main:.progress-observatory.json:397:            "name": "PhysProof.BorelPVM.stoneQuotFun_L2",
+sourcehut/main:.progress-observatory.json:403:              "name": "PhysProof.BorelPVM.stoneQuotFun_L2",
+sourcehut/main:.progress-observatory.json:410:            "name": "PhysProof.BorelPVM.unitaryGroup",
+sourcehut/main:.progress-observatory.json:416:              "name": "PhysProof.BorelPVM.unitaryGroup",
+sourcehut/main:.progress-observatory.json:423:            "name": "PhysProof.BorelPVM.unitaryGroup_generator",
+sourcehut/main:.progress-observatory.json:429:              "name": "PhysProof.BorelPVM.unitaryGroup_generator",
+sourcehut/main:.progress-observatory.json:436:            "name": "PhysProof.BorelPVM.unitaryGroup_quotient_eq",
+sourcehut/main:.progress-observatory.json:442:              "name": "PhysProof.BorelPVM.unitaryGroup_quotient_eq",
+sourcehut/main:.progress-observatory.json:449:            "name": "PhysProof.BorelPVM.unitaryGroup_quotient_tendsto",
+sourcehut/main:.progress-observatory.json:455:              "name": "PhysProof.BorelPVM.unitaryGroup_quotient_tendsto",
+sourcehut/main:.progress-observatory.json:462:            "name": "PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension",
+sourcehut/main:.progress-observatory.json:468:              "name": "PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension",
+sourcehut/main:.progress-observatory.json:475:            "name": "PhysProof.stones_theorem_forward_nativeBorel",
+sourcehut/main:.progress-observatory.json:481:              "name": "PhysProof.stones_theorem_forward_nativeBorel",
+sourcehut/main:.progress-observatory.json:869:          "name": "PhysProof.stones_theorem_forward_nativeBorel",
+sourcehut/main:.progress-observatory.json:901:          "name": "PhysProof.BorelPVM.mem_unitaryGroup_generator_domain",
+sourcehut/main:.progress-observatory.json:908:            "name": "PhysProof.BorelPVM.unitaryGroup_generator",
+sourcehut/main:.progress-observatory.json:914:            "name": "PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension",
+sourcehut/main:.progress-observatory.json:1165:                "name": "PhysProof.stones_theorem_forward_nativeBorel",
+sourcehut/main:.signature-registry:16471:    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::norm_offDiagOpB_sub_unbOpB_sq": {
+sourcehut/main:.signature-registry:16474:      "name": "norm_offDiagOpB_sub_unbOpB_sq",
+sourcehut/main:.signature-registry:16476:      "signature": "theorem norm_offDiagOpB_sub_unbOpB_sq (E : BorelPVM H) (g f : \u211d \u2192 \u2102) {C : \u211d} (hg : Measurable g) (hgb : \u2200 t, \u2016g t\u2016 \u2264 C) (hf : Measurable f) {x : H} (hx : x \u2
+sourcehut/main:.signature-registry:16482:    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::offDiagOpB_tendsto_unbOpB_of_L2": {
+sourcehut/main:.signature-registry:16485:      "name": "offDiagOpB_tendsto_unbOpB_of_L2",
+sourcehut/main:.signature-registry:16487:      "signature": "theorem offDiagOpB_tendsto_unbOpB_of_L2 (E : BorelPVM H) {\u03b9 : Type*} {l : Filter \u03b9} (g : \u03b9 \u2192 \u211d \u2192 \u2102) (C : \u03b9 \u2192 \u211d) (hg : \u2200 i, Measurable (g i)) (hg
+sourcehut/main:.signature-registry:16625:    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::integrable_sq_of_bddAbove_clampIntegrals": {
+sourcehut/main:.signature-registry:16628:      "name": "integrable_sq_of_bddAbove_clampIntegrals",
+sourcehut/main:.signature-registry:16630:      "signature": "theorem integrable_sq_of_bddAbove_clampIntegrals (E : ProjectionValuedMeasure H) (x : H) (hx : BddAbove (Set.range (fun N : \u2115 => \u2016clampIntegral E N x\u2016))) : Integrable (fun s : \u211d =
+sourcehut/main:.signature-registry:29143:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::hasDerivAt_apply": {
+sourcehut/main:.signature-registry:29146:      "name": "hasDerivAt_apply",
+sourcehut/main:.signature-registry:29148:      "signature": "theorem hasDerivAt_apply (G : StronglyContUnitaryGroup H) (x : G.generator.domain) (t : \u211d) : HasDerivAt (fun s : \u211d => (G.U s).toClm (x : H)) (Complex.I \u2022 (G.U t).toClm (G.generator.toF
+sourcehut/main:.signature-registry:29154:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::hasDerivAt_apply_generator": {
+sourcehut/main:.signature-registry:29157:      "name": "hasDerivAt_apply_generator",
+sourcehut/main:.signature-registry:29159:      "signature": "theorem hasDerivAt_apply_generator (G : StronglyContUnitaryGroup H) (x : G.generator.domain) (t : \u211d) : HasDerivAt (fun s : \u211d => (G.U s).toClm (x : H)) (Complex.I \u2022 G.generator.toFun \u
+sourcehut/main:.signature-registry:29165:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::eq_of_generator_eq": {
+sourcehut/main:.signature-registry:29168:      "name": "eq_of_generator_eq",
+sourcehut/main:.signature-registry:29170:      "signature": "theorem eq_of_generator_eq (G K : StronglyContUnitaryGroup H) (hgen : G.generator = K.generator) : G = K",
+sourcehut/main:.signature-registry:29176:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::generator_injective": {
+sourcehut/main:.signature-registry:29179:      "name": "generator_injective",
+sourcehut/main:.signature-registry:29181:      "signature": "theorem generator_injective : Function.Injective (generator (H := H))",
+sourcehut/main:.signature-registry:29198:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::scalarPhaseGroup": {
+sourcehut/main:.signature-registry:29201:      "name": "scalarPhaseGroup",
+sourcehut/main:.signature-registry:29203:      "signature": "private def scalarPhaseGroup (a : \u211d) : StronglyContUnitaryGroup \u2102",
+sourcehut/main:.signature-registry:29209:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::scalarPhaseGroup_quotient": {
+sourcehut/main:.signature-registry:29212:      "name": "scalarPhaseGroup_quotient",
+sourcehut/main:.signature-registry:29214:      "signature": "private theorem scalarPhaseGroup_quotient (a : \u211d) (z : \u2102) : Filter.Tendsto (fun t : \u211d => ((t : \u2102) * Complex.I)\u207b\u00b9 \u2022 (((scalarPhaseGroup a).U t).toClm z - z)) (nhdsWi
+sourcehut/main:.signature-registry:29220:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::scalarPhaseGroup_mem_domain": {
+sourcehut/main:.signature-registry:29223:      "name": "scalarPhaseGroup_mem_domain",
+sourcehut/main:.signature-registry:29225:      "signature": "private theorem scalarPhaseGroup_mem_domain (a : \u211d) (z : \u2102) : z \u2208 (scalarPhaseGroup a).generator.domain",
+sourcehut/main:.signature-registry:29231:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::scalarPhaseGroup_generator_apply": {
+sourcehut/main:.signature-registry:29234:      "name": "scalarPhaseGroup_generator_apply",
+sourcehut/main:.signature-registry:29236:      "signature": "private theorem scalarPhaseGroup_generator_apply (a : \u211d) (z : \u2102) : (scalarPhaseGroup a).generator.toFun \u27e8z, scalarPhaseGroup_mem_domain a z\u27e9 = (a : \u2102) * z",
+sourcehut/main:.signature-registry:29242:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::scalarPhaseGroup_domain": {
+sourcehut/main:.signature-registry:29245:      "name": "scalarPhaseGroup_domain",
+sourcehut/main:.signature-registry:29247:      "signature": "private theorem scalarPhaseGroup_domain (a : \u211d) : (scalarPhaseGroup a).generator.domain = \u22a4",
+sourcehut/main:.signature-registry:29253:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::scalarPhaseGroup_zero_ne_one": {
+sourcehut/main:.signature-registry:29256:      "name": "scalarPhaseGroup_zero_ne_one",
+sourcehut/main:.signature-registry:29258:      "signature": "private theorem scalarPhaseGroup_zero_ne_one : scalarPhaseGroup 0 \u2260 scalarPhaseGroup 1",
+sourcehut/main:.signature-registry:29264:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne": {
+sourcehut/main:.signature-registry:29267:      "name": "StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne",
+sourcehut/main:.signature-registry:29269:      "signature": "theorem StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne : \u2203 G K : StronglyContUnitaryGroup \u2102, G.generator.domain = K.generator.domain \u2227 G \u2260 K",
+sourcehut/main:.signature-registry:29275:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::StronglyContUnitaryGroup.exists_full_domain_nonzero_generator": {
+sourcehut/main:.signature-registry:29278:      "name": "StronglyContUnitaryGroup.exists_full_domain_nonzero_generator",
+sourcehut/main:.signature-registry:29280:      "signature": "theorem StronglyContUnitaryGroup.exists_full_domain_nonzero_generator : \u2203 (G : StronglyContUnitaryGroup \u2102) (hx : (1 : \u2102) \u2208 G.generator.domain), G.generator.domain = \u22a4 \u2227 
+sourcehut/main:.signature-registry:29594:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expOp_zero": {
+sourcehut/main:.signature-registry:29597:      "name": "expOp_zero",
+sourcehut/main:.signature-registry:29599:      "signature": "theorem expOp_zero (E : BorelPVM H) : expOp E 0 = 1",
+sourcehut/main:.signature-registry:29605:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expOp_comp": {
+sourcehut/main:.signature-registry:29608:      "name": "expOp_comp",
+sourcehut/main:.signature-registry:29610:      "signature": "theorem expOp_comp (E : BorelPVM H) (s t : \u211d) : (expOp E s).comp (expOp E t) = expOp E (s + t)",
+sourcehut/main:.signature-registry:29616:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expOp_adjoint": {
+sourcehut/main:.signature-registry:29619:      "name": "expOp_adjoint",
+sourcehut/main:.signature-registry:29621:      "signature": "theorem expOp_adjoint (E : BorelPVM H) (t : \u211d) : ContinuousLinearMap.adjoint (expOp E t) = expOp E (-t)",
+sourcehut/main:.signature-registry:29627:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expOp_inner_preserving": {
+sourcehut/main:.signature-registry:29630:      "name": "expOp_inner_preserving",
+sourcehut/main:.signature-registry:29632:      "signature": "theorem expOp_inner_preserving (E : BorelPVM H) (t : \u211d) (x y : H) : @inner \u2102 H _ (expOp E t x) (expOp E t y) = @inner \u2102 H _ x y",
+sourcehut/main:.signature-registry:29638:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expOp_surjective": {
+sourcehut/main:.signature-registry:29641:      "name": "expOp_surjective",
+sourcehut/main:.signature-registry:29643:      "signature": "theorem expOp_surjective (E : BorelPVM H) (t : \u211d) : Function.Surjective (expOp E t)",
+sourcehut/main:.signature-registry:29649:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::expOp_strong_continuity": {
+sourcehut/main:.signature-registry:29652:      "name": "expOp_strong_continuity",
+sourcehut/main:.signature-registry:29654:      "signature": "theorem expOp_strong_continuity (E : BorelPVM H) (x : H) : Continuous (fun t => expOp E t x)",
+sourcehut/main:.signature-registry:29671:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stoneQuotFun_L2": {
+sourcehut/main:.signature-registry:29674:      "name": "stoneQuotFun_L2",
+sourcehut/main:.signature-registry:29676:      "signature": "theorem stoneQuotFun_L2 (E : BorelPVM H) {x : H} (hx : x \u2208 unbDomainB E id\u2102) : Tendsto (fun t => \u222b s, \u2016stoneQuotFun t s - id\u2102 s\u2016 ^ 2 \u2202(scalarPVMMeasureB E x)) (nhds
+sourcehut/main:.signature-registry:29682:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::unitaryGroup_quotient_eq": {
+sourcehut/main:.signature-registry:29685:      "name": "unitaryGroup_quotient_eq",
+sourcehut/main:.signature-registry:29687:      "signature": "theorem unitaryGroup_quotient_eq (E : BorelPVM H) (t : \u211d) (x : H) : ((t : \u2102) * Complex.I)\u207b\u00b9 \u2022 (((unitaryGroup E).U t).toClm x - x) = offDiagOpB E (stoneQuotFun t) (stoneQuotF
+sourcehut/main:.signature-registry:29693:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::unitaryGroup_quotient_tendsto": {
+sourcehut/main:.signature-registry:29696:      "name": "unitaryGroup_quotient_tendsto",
+sourcehut/main:.signature-registry:29698:      "signature": "theorem unitaryGroup_quotient_tendsto (E : BorelPVM H) {x : H} (hx : x \u2208 unbDomainB E id\u2102) : Tendsto (fun t : \u211d => ((t : \u2102) * Complex.I)\u207b\u00b9 \u2022 (((unitaryGroup E).U t)
+sourcehut/main:.signature-registry:29704:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension": {
+sourcehut/main:.signature-registry:29707:      "name": "UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension",
+sourcehut/main:.signature-registry:29709:      "signature": "theorem UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension {A B : UnboundedOperator H} (hA : A.IsSelfAdjoint) (hB : B.IsSymmetric) (hext : B.IsExtensionOf A) : B = A",
+sourcehut/main:.signature-registry:29715:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::unitaryGroup_generator": {
+sourcehut/main:.signature-registry:29718:      "name": "unitaryGroup_generator",
+sourcehut/main:.signature-registry:29720:      "signature": "theorem unitaryGroup_generator (E : BorelPVM H) : (unitaryGroup E).generator = unbOperatorB E id\u2102 id\u2102_measurable",
+sourcehut/main:.signature-registry:29726:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::mem_unitaryGroup_generator_domain": {
+sourcehut/main:.signature-registry:29729:      "name": "mem_unitaryGroup_generator_domain",
+sourcehut/main:.signature-registry:29731:      "signature": "theorem mem_unitaryGroup_generator_domain (E : BorelPVM H) (x : H) : x \u2208 (unitaryGroup E).generator.domain \u2194 Integrable (fun s : \u211d => s ^ 2) (scalarPVMMeasureB E x)",
+sourcehut/main:.signature-registry:29737:    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean::stones_theorem_forward_nativeBorel": {
+sourcehut/main:.signature-registry:29740:      "name": "stones_theorem_forward_nativeBorel",
+sourcehut/main:.signature-registry:29742:      "signature": "theorem stones_theorem_forward_nativeBorel [Nontrivial H] (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint) : \u2203 G : StronglyContUnitaryGroup H, G.generator = A",
+sourcehut/main:.signature-registry:92459:    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean::timeEvolution_hasDerivAt_apply": {
+sourcehut/main:.signature-registry:92462:      "name": "timeEvolution_hasDerivAt_apply",
+sourcehut/main:.signature-registry:92464:      "signature": "theorem timeEvolution_hasDerivAt_apply (H_op : Observable H) (\u03c8 : QuantumState H) (t : \u211d) : HasDerivAt (fun s : \u211d => timeEvolution H_op s \u03c8.1) ((-Complex.I) \u2022 (H_op.op (timeE
+sourcehut/main:.sorry-db:42954:      "body": "# Stone's Theorem: Self-Adjoint Operators and Unitary Groups\n\n## Research by Gemini\n\n**What it is:** It states that there is a strict 1-to-1 correspondence between strongly continuous one-parameter unitary grou
+sourcehut/main:.sorry-db.prev-briefing:42954:      "body": "# Stone's Theorem: Self-Adjoint Operators and Unitary Groups\n\n## Research by Gemini\n\n**What it is:** It states that there is a strict 1-to-1 correspondence between strongly continuous one-paramete
+sourcehut/main:PhysProof.lean:868:assert_pure_kernel PhysProof.integrable_sq_of_bddAbove_clampIntegrals
+sourcehut/main:PhysProof.lean:887:assert_pure_kernel PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply
+sourcehut/main:PhysProof.lean:888:assert_pure_kernel PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply_generator
+sourcehut/main:PhysProof.lean:889:assert_pure_kernel PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq
+sourcehut/main:PhysProof.lean:890:assert_pure_kernel PhysProof.StronglyContUnitaryGroup.generator_injective
+sourcehut/main:PhysProof.lean:891:assert_pure_kernel PhysProof.StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne
+sourcehut/main:PhysProof.lean:892:assert_pure_kernel PhysProof.StronglyContUnitaryGroup.exists_full_domain_nonzero_generator
+sourcehut/main:PhysProof.lean:899:assert_pure_kernel PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq
+sourcehut/main:PhysProof.lean:900:assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2
+sourcehut/main:PhysProof.lean:901:assert_pure_kernel PhysProof.BorelPVM.unitaryGroup
+sourcehut/main:PhysProof.lean:902:assert_pure_kernel PhysProof.BorelPVM.unitaryGroup_generator
+sourcehut/main:PhysProof.lean:903:assert_pure_kernel PhysProof.BorelPVM.mem_unitaryGroup_generator_domain
+sourcehut/main:PhysProof.lean:904:assert_pure_kernel PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension
+sourcehut/main:PhysProof.lean:905:assert_pure_kernel PhysProof.stones_theorem_forward_nativeBorel
+sourcehut/main:PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:583:theorem norm_offDiagOpB_sub_unbOpB_sq (E : BorelPVM H) (g f : ℝ → ℂ) {C : ℝ}
+sourcehut/main:PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:625:theorem offDiagOpB_tendsto_unbOpB_of_L2 (E : BorelPVM H)
+sourcehut/main:PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:639:  rw [← norm_offDiagOpB_sub_unbOpB_sq E (g i) f (hg i) (hgb i) hf hx,
+sourcehut/main:PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:642:#check @norm_offDiagOpB_sub_unbOpB_sq
+sourcehut/main:PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:643:#check @offDiagOpB_tendsto_unbOpB_of_L2
+sourcehut/main:PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:644:assert_pure_kernel PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq
+sourcehut/main:PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:645:assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2
+sourcehut/main:PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:789:theorem integrable_sq_of_bddAbove_clampIntegrals
+sourcehut/main:PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:877:    have h := integrable_sq_of_bddAbove_clampIntegrals E x hx
+sourcehut/main:PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:1060:assert_pure_kernel PhysProof.integrable_sq_of_bddAbove_clampIntegrals
+sourcehut/main:PhysProof/Physics/Quantum/HilbertSpaceQM.lean:529:theorem timeEvolution_hasDerivAt_apply (H_op : Observable H) (ψ : QuantumState H) (t : ℝ) :
+sourcehut/main:PhysProof/Physics/Quantum/HilbertSpaceQM.lean:562:    timeEvolution_hasDerivAt_apply H_op ψ t
+sourcehut/main:PhysProof/Physics/Quantum/HilbertSpaceQM.lean:657:    timeEvolution_hasDerivAt_apply H_op ψ t
+sourcehut/main:PhysProof/Physics/Quantum/HilbertSpaceQM.lean:694:`d/dt(U(t)x) = -i·H·U(t)x` (the derivative from `timeEvolution_hasDerivAt_apply`,
+sourcehut/main:PhysProof/Physics/Quantum/HilbertSpaceQM.lean:1318:assert_no_sorry timeEvolution_hasDerivAt_apply
+sourcehut/main:dashboard/src/html/glossary.js:1147:<p>Stone's theorem states a bijection between self-adjoint operators $H$ and strongly continuous one-parameter unitary groups $U(t) = e^{itH}$. In <code>PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean<
+sourcehut/main:data/progress-evidence.json:176:        "name": "PhysProof.stones_theorem_forward_nativeBorel",
+sourcehut/main:data/progress-evidence.json:205:        "name": "PhysProof.BorelPVM.mem_unitaryGroup_generator_domain",
+sourcehut/main:data/progress-evidence.json:212:          "name": "PhysProof.BorelPVM.unitaryGroup_generator",
+sourcehut/main:data/progress-evidence.json:218:          "name": "PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension",

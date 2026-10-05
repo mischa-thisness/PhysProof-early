@@ -1,0 +1,4 @@
+'strongBoundedConvergence_dirac_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'strongBoundedConvergence_negated_limit_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 600 lake env lean -DmaxHeartbeats=500000   1.00s user 0.49s system 103% cpu 1.443 total
+exit=0

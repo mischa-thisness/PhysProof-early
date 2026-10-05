@@ -51,6 +51,10 @@
    "PhysProof.Physics.Quantum.BekensteinBound"
   ],
   [
+   "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
+   "PhysProof.Physics.Quantum.DirichletBox"
+  ],
+  [
    "PhysProof.Physics.CondensedMatter.BandGap",
    "PhysProof.Targets.ItFromBitBridge"
   ],
@@ -62,5 +66,8 @@
    "PhysProof.Physics.Quantum.BekensteinBound",
    "PhysProof.Targets.DigitalPhysicsBootstrap"
   ]
- ]
+ ],
+ "edge_reasons": {
+  "PhysProof.Foundations.QuantumDarwinism.RegionCapacity -> PhysProof.Physics.Quantum.DirichletBox": "Recorded during the 2026-09-27 s912 continuation: introduced by 149d27f23, before the unbounded-calculus landing. RegionCapacity instantiates its information-capacity premise using the concrete resonator modes and energy floor from DirichletBox. DirichletBox depends only on Mathlib and Util; this is module placement debt, not a cycle or an assumed capacity bound. Retain the actual import as explicit debt until the reusable resonator mathematics can be extracted below Foundations without changing public APIs. No other new upward edge is allowed."
+ }
 }

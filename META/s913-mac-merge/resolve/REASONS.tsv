@@ -1,0 +1,75 @@
+# path-or-prefix<TAB>reason (longest matching prefix wins). Read by resolution_ledger.py.
+PhysProof.lean	main's root + the Mac module's import + the Mac line's root pins (all its ported names) + identification pins + the Codex theorem's pin; not carried: the Mac line's assert_not_axiom guard, whose second argument is a theorem and so could not fail (unit L3a)
+PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean	main's file (superset of the Mac line's 100 declarations, identical text) + the Codex branch's offDiagOpB_tendsto_strong with two docstring sentences reworded (units L1, C)
+PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean	add/add: main's file (54 shared declarations have identical statements) + the Mac line's proper-domain control example + the alias diag_representsBW (units L1, H)
+PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean	the Mac line's module, code untouched, + a provenance section and a corrected dashboard block (unit L3a)
+PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean	main's file: the Mac version imports BorelGradeUnbounded, which imports it on main (import cycle + duplicate declaration); its one new item is carried into BorelGradeUnbounded (units L1, H, L3a)
+PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean	main's file: both sides edited the same two docstrings and main's text is the superset (unit L3b)
+PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean	main's file + one Mac docstring line (unit L3b)
+PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean	main's file + section StoneNativeBorelMac (27 Mac declarations, 2 rfl identifications, the Mac line's two same-statement proofs as examples) + nine prose corrections (units L2a, L2b, H)
+PhysProof/Axioms/MathLibDebt.lean	main's ledger (54 entries) + three comment notes on the Mac line's routes (unit L3b)
+PhysProof/Targets/ItFromBitBridge.lean	main's file + the Mac line's scope caveat and second-proof note + two leaf pins (unit L3a)
+Makefile	git three-way merge of both sides' edits (main: one self-test line; Mac: test steps); checked coherent, no duplicate targets (units X1, X1a, X3n)
+docs/BRIEFING-SYSTEM.md	git three-way merge of both sides' edits; sync-briefing-doc check reports 63 sections in sync (unit Dn)
+docs/DASHBOARD-GLOSSARY.md	conflict was only the AUTO-STATE session number; main's text (AWARENESS wording of 45a20ce86) with the session marker at 916 (unit X2n)
+docs/AXIOM-LEDGER.md	the Mac line's file with the Stone row rewritten to credit both seats by date (unit X2n)
+docs/DISASTER-RECOVERY.md	the Mac line's file + a Linux-seat note (unit X1b)
+dashboard/src/html/glossary.js	git three-way merge (main's AWARENESS wording + the Mac line's entries) with the Stone sentence rewritten to credit both seats and name both routes (unit X2n)
+scripts/detect-allsets-quantification.py	main's file + the Stone registry entry kept dormant with a both-seats note + the Mac route and scope caveat appended to the support note (unit X1)
+scripts/emit.sh	the Mac line's file + two fixes found on the Linux seat: the project-root redirect is limited to a checkout's own script; metrics-channel telemetry is not archived (units X1a, X1b)
+scripts/envcheck.sh	the Codex branch's portable launcher + per-seat worker default (8 on Linux, 1 elsewhere) (units C, X1b)
+tests/envcheck-wrapper-regression.sh	the Codex branch's test (37 checks; must travel with its envcheck.sh) + per-seat worker expectation (units C, X1b, X3n)
+tests/test-emission-identity.py	the Mac line's test + GIT_CEILING_DIRECTORIES so its sandbox cannot reach an enclosing checkout (unit X1a)
+tests/session-continuity-browser.js	the Mac line's test + the Linux Chrome launch flags (it hangs on this builder without them; precedent 3e520c71e) (unit X3n)
+tests/progress-browser.js	the Mac line's test + the same launch flags (unit X3n)
+.gitignore	the Codex branch's blob (adds .envcheck.log, written by its launcher) (unit C)
+META/session-912-continuation/	the Codex branch's evidence directory, verbatim (unit C)
+JOURNAL/mac-continuation-912-2026-09-28.md	the Codex branch's continuation journal + a provenance banner (unit R3)
+JOURNAL/session-912.md	the Mac line's published file + the Codex branch's 30 appended lines + an attributed note restoring the local text the Mac seat rewrote (unit R3)
+heartbeats.md	the Mac line's file byte-for-byte + six renumbered entries above 679: main's 672, 673 as 680, 681 and the Codex branch's 674..677 as 682..685, each with one provenance line; 680 and 681 also carry the session label 917 on their date line (units R1, R1-verify)
+.heartbeat-signals.json	regenerated from the merged heartbeats.md by the repository's extractor (unit R1)
+.allsets-quantification-report.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.audit-db	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.axiom-dependency-matrix.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.axiom-discharge-report.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.axiom-stratification.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.conclusion-defeq-report.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.conditional-form-report.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.construction-tautology-report.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.degenerate-witness-report.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.dimensional-consistency-report.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.effort-summary.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.exfalso-vacuous-report.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.mathlib-gaps.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.module-import-graph.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.references-db	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.sketch-db.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.statement-validation.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.totalised-operator-axiom-report.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.triage-report.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.unused-hypothesis-report.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+data/experiment-benchmark.json	regenerated on the merged tree by its own static generator (no build, no network, no emit; unit R2's list, rehearsed by R2-verify); values compared with both parents in MERGE-RECORD.md
+.honesty-self-test.json	rewritten by `make test` on the merged tree (the only tracked file the test umbrella writes)
+.auto-emit-state.json	runtime file of the Linux seat's daemons: main's committed blob, so landing leaves the live copy in the main checkout alone (unit R2)
+.daemon-registry.json	runtime file of the Linux seat's daemons: main's committed blob, so landing leaves the live copy in the main checkout alone (unit R2)
+.emit-stats-done	runtime file of the Linux seat's daemons: main's committed blob, so landing leaves the live copy in the main checkout alone (unit R2)
+.sysmetrics.lock	runtime file of the Linux seat's daemons: main's committed blob, so landing leaves the live copy in the main checkout alone (unit R2)
+.process-experiments.jsonl	union by id (97 rows): main's two new experiments and its measurement of pexp-905m-03; machine-read session fields re-keyed 913 -> 917, heartbeat fields 672/673 -> 680/681; ids unchanged (units R1, R2)
+.proof-kind-history.jsonl	union by session (337 rows): the Mac line's rows 913..916 byte-identical; the Linux seat's uncommitted session row re-keyed 913 -> 917 with a merge_rekey field; row 912 records the two other dates it was written with (unit R2)
+.proof-metrics-db	union by timestamp (107 records) of BASE, the Mac line and the Linux seat's uncommitted records (unit R2)
+.retrospective.json	union by session (105 records) of BASE, the Mac line and the Linux seat's uncommitted records; no re-key needed (unit R2)
+.sorry-db	the Mac line's file (864 records on every side) with the two `blocks` values only the Linux seat's working copy had; not rescanned: the scan alone strips classifier-owned fields (unit R2, R2-verify)
+JOURNAL/activity.log	append-only union: BASE, then the 64 lines that finish the Linux seat's session-912 close-out (2026-09-25), then the Mac line's block byte-identical, then the Linux seat's uncommitted block with its session markers re-keyed 913 -> 917 (40 lines; SVG payloads untouched); the 21 lines of the 2026-10-04 test leak kept verbatim (unit R2, reorder_activity_tail.py)
+.axiom-closure-census.json	regenerable value: the Codex branch's version (2026-09-28) is superseded by the Mac main line's later close-out value, which is kept; regenerated at the session-917 close-out (unit C, action C8)
+.proof-kind-summary.json	regenerable value: the Codex branch's version (2026-09-28) is superseded by the Mac main line's later close-out value, which is kept; regenerated at the session-917 close-out (unit C, action C8)
+.signature-drift.json	regenerable value: the Codex branch's version (2026-09-28) is superseded by the Mac main line's later close-out value, which is kept; regenerated at the session-917 close-out (unit C, action C8)
+.signature-registry	regenerable value: the Codex branch's version (2026-09-28) is superseded by the Mac main line's later close-out value, which is kept; regenerated at the session-917 close-out (unit C, action C8)
+.trust-weighted.json	regenerable value: the Codex branch's version (2026-09-28) is superseded by the Mac main line's later close-out value, which is kept; regenerated at the session-917 close-out (unit C, action C8)
+CLAUDE.md	regenerable value: the Codex branch's version (2026-09-28) is superseded by the Mac main line's later close-out value, which is kept; regenerated at the session-917 close-out (unit C, action C8)
+OPERATIONS.md	the merged file with its AUTO-STATE markers refilled from the merged tree's state by scripts/update-doc-state.py (17 markers: heartbeats 684, axiom levels L2 55 / L4 69, lean-loc, narrative and reference counts)
+README.md	the merged file with its AUTO-STATE markers refilled from the merged tree's state by scripts/update-doc-state.py (17 markers: heartbeats 684, axiom levels L2 55 / L4 69, lean-loc, narrative and reference counts)
+ROADMAP.md	the merged file with its AUTO-STATE markers refilled from the merged tree's state by scripts/update-doc-state.py (17 markers: heartbeats 684, axiom levels L2 55 / L4 69, lean-loc, narrative and reference counts)
+docs/ARCHITECTURE.md	the merged file with its AUTO-STATE markers refilled from the merged tree's state by scripts/update-doc-state.py (17 markers: heartbeats 684, axiom levels L2 55 / L4 69, lean-loc, narrative and reference counts)
+docs/AUDIT-PROTOCOL.md	the merged file with its AUTO-STATE markers refilled from the merged tree's state by scripts/update-doc-state.py (17 markers: heartbeats 684, axiom levels L2 55 / L4 69, lean-loc, narrative and reference counts)
+JOURNAL/continuity/	new continuity records authored by this seat at the merge (Claude Fable, session 917): numbering map, both seats' Stone proofs by date, six test-event corrections, the open session-917 allocation decision; the Mac line's twelve records are byte-identical (unit R3)
+META/s913-mac-merge/	evidence of this merge: the analysis and verification units' reports, the assembly and apply scripts, ledgers and the merge record (curated; scratch trees and verbatim copies left out)

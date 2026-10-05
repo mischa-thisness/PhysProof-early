@@ -1,0 +1,8 @@
+@offDiagOpB_tendsto_strong : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {g : ℕ → ℝ → ℂ} {G : ℝ → ℂ} {C : ℝ} (hmeas : ∀ (n : ℕ), Measurable (g n))
+  (hbdd : ∀ (n : ℕ) (t : ℝ), ‖g n t‖ ≤ C) (hmG : Measurable G) (hbG : ∀ (t : ℝ), ‖G t‖ ≤ C),
+  (∀ (t : ℝ), Tendsto (fun n => g n t) atTop (nhds (G t))) →
+    ∀ (x : H), Tendsto (fun n => (E.offDiagOpB (g n) ⋯ ⋯) x) atTop (nhds ((E.offDiagOpB G hmG hbG) x))
+'PhysProof.BorelPVM.offDiagOpB_tendsto_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 600 lake env lean -DmaxHeartbeats=500000 $U/probes/$p.lean  1.70s user 0.50s system 119% cpu 1.851 total
+exit=0

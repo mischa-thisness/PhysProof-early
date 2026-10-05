@@ -1,0 +1,12 @@
+@PhysProof.SpectralMeasure.proj_eq_zero_of_off_spectrum : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : PhysProof.UnboundedOperator H)
+  (hsa : T.IsSelfAdjoint) (E : PhysProof.SpectralMeasure T hsa) (a b : ℝ),
+  (∀ r ∈ Ioo a b, ↑r ∉ T.spectrum) → ∀ S ⊆ Ioo a b, E.pvm.proj S = PhysProof.OrthogonalProjection.zero
+'PhysProof.SpectralMeasure.proj_eq_zero_of_off_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.proj_Ioo_eq_zero_of_off_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.local_proj_zero_of_resolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.proj_eq_zero_of_local_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.local_band_shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.unbOpB_proj_of_boundedOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.proj_mem_unbDomainB_of_boundedOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 ELAPSED 4s

@@ -1,0 +1,33 @@
+--- a/scripts/envcheck.sh	2026-10-04 17:53:24.713070269 -0600
++++ b/scripts/envcheck.sh	2026-10-04 17:53:38.450479989 -0600
+@@ -61,8 +61,16 @@
+ ASYNC_LOG=".envcheck.log"
+ ENVCHECK_TIMEOUT="${ENVCHECK_TIMEOUT:-900}"
+ # Each checker worker loads a large imported environment. LEAN_NUM_THREADS
+-# does not control this separate pool; keep its default conservative.
+-ENVCHECK_WORKERS="${ENVCHECK_WORKERS:-1}"
++# does not control this separate pool. The default is per seat: the Mac seat
++# keeps it conservative (1); the Linux seat keeps lean4checker's own default
++# (8), which is what it ran before this flag was passed explicitly and what
++# the 900 s ENVCHECK_TIMEOUT was sized for.
++if [ -z "${ENVCHECK_WORKERS:-}" ]; then
++    case "$(uname -s)" in
++        Linux) ENVCHECK_WORKERS=8 ;;
++        *)     ENVCHECK_WORKERS=1 ;;
++    esac
++fi
+ if ! [[ "$ENVCHECK_WORKERS" =~ ^[1-9][0-9]*$ ]]; then
+     echo "ERROR: ENVCHECK_WORKERS must be a positive integer" >&2
+     exit 1
+--- a/tests/envcheck-wrapper-regression.sh	2026-10-04 17:53:24.714070280 -0600
++++ b/tests/envcheck-wrapper-regression.sh	2026-10-04 17:53:38.450572557 -0600
+@@ -64,7 +64,8 @@
+ }
+ export FAKE_MODE=clean
+ run_expect 0 --force
+-grep -q -- '--num-workers=1' checker-args
++case "$(uname -s)" in Linux) default_workers=8 ;; *) default_workers=1 ;; esac
++grep -q -- "--num-workers=$default_workers" checker-args
+ grep -q '12 modules' report
+ run_expect 0
+ grep -q cached report

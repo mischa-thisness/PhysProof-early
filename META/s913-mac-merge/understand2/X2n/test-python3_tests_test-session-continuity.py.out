@@ -1,0 +1,25 @@
+test_affirmative_followup_requires_evidence (__main__.ContinuityTests.test_affirmative_followup_requires_evidence) ... ok
+test_atomic_concurrent_distinct_records_both_survive (__main__.ContinuityTests.test_atomic_concurrent_distinct_records_both_survive) ... ok
+test_boolean_schema_version_is_not_version_one (__main__.ContinuityTests.test_boolean_schema_version_is_not_version_one) ... ok
+test_builder_does_not_read_through_symlinked_journal (__main__.ContinuityTests.test_builder_does_not_read_through_symlinked_journal) ... ok
+test_compatible_followups_do_not_conflict_merely_because_prose_differs (__main__.ContinuityTests.test_compatible_followups_do_not_conflict_merely_because_prose_differs) ... ok
+test_concurrent_same_id_has_exactly_one_winner (__main__.ContinuityTests.test_concurrent_same_id_has_exactly_one_winner) ... ok
+test_conflicting_capsules_are_visible_not_last_writer_wins (__main__.ContinuityTests.test_conflicting_capsules_are_visible_not_last_writer_wins) ... ok
+test_conflicting_followups_keep_decision_pending (__main__.ContinuityTests.test_conflicting_followups_keep_decision_pending) ... ok
+test_deleted_evidence_preserves_record_but_disables_resolution (__main__.ContinuityTests.test_deleted_evidence_preserves_record_but_disables_resolution) ... ok
+test_duplicate_id_rejects_without_overwrite (__main__.ContinuityTests.test_duplicate_id_rejects_without_overwrite) ... ok
+test_event_fallback_explicit_overrides_and_stable_retry (__main__.ContinuityTests.test_event_fallback_explicit_overrides_and_stable_retry) ... ok
+test_event_id_cannot_be_reused_in_another_session (__main__.ContinuityTests.test_event_id_cannot_be_reused_in_another_session) ... ok
+test_exact_event_selector_cannot_resolve_ambiguous_events (__main__.ContinuityTests.test_exact_event_selector_cannot_resolve_ambiguous_events) ... ok
+test_missing_authored_capsule_is_legacy_only_before_916 (__main__.ContinuityTests.test_missing_authored_capsule_is_legacy_only_before_916) ... ok
+test_new_archived_events_require_explicit_utc_timestamp (__main__.ContinuityTests.test_new_archived_events_require_explicit_utc_timestamp) ... ok
+test_report_preserves_original_event_payloads_exactly (__main__.ContinuityTests.test_report_preserves_original_event_payloads_exactly) ... ok
+test_symlink_record_directory_is_not_followed (__main__.ContinuityTests.test_symlink_record_directory_is_not_followed) ... ok
+test_unassigned_event_does_not_invent_session_from_title (__main__.ContinuityTests.test_unassigned_event_does_not_invent_session_from_title) ... ok
+test_unsafe_ids_paths_urls_and_symlinks_reject (__main__.ContinuityTests.test_unsafe_ids_paths_urls_and_symlinks_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.025s
+
+OK
+exit 0

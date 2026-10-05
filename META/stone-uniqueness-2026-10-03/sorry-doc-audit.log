@@ -1,0 +1,39 @@
+============================================================
+  Sorry Documentation & Noncomputable Audit
+============================================================
+
+### Sorry Documentation
+
+  Total sorrys:       39
+  Exempt (paper-§8):  32  (self-documenting by design; not a coverage numerator)
+  Non-exempt:         7
+
+  ENFORCED convention  `-- SORRY STATUS:`
+    fully documented: 0
+    partially doc'd:  0
+    undocumented:     7
+    coverage:         0% of non-exempt
+
+  STATED convention    `-- NOTE:`  (CLAUDE.md § Sorry Documentation)
+    carry a NOTE:     7  (100% of non-exempt)
+
+  ⚠ CONVENTION DRIFT: 7 sorrys carry the
+    standard CLAUDE.md asks for and 0 carry the field this
+    scanner enforces. The old summary line reported the EXEMPT
+    fraction as "documented" and hid both numbers (s854).
+
+  Undocumented sorrys (top 15):
+
+    PhysProof/Foundations/Metatheory/Soundness.lean:584
+    PhysProof/Geometry/FiberBundle/Connection.lean:1594
+    PhysProof/Geometry/FiberBundle/Connection.lean:1617
+    PhysProof/Physics/QFT/Axioms/LCQFT.lean:600
+    PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2059
+    PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:204
+    PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean:411
+
+### Noncomputable Creep
+
+  Computable-required files checked: 14
+  Violations:                        0
+

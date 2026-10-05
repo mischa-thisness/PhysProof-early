@@ -1,0 +1,8 @@
+@PhysProof.SpectralMeasure.proj_eq_zero_of_off_spectrum : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : PhysProof.UnboundedOperator H)
+  (hsa : T.IsSelfAdjoint) (E : PhysProof.SpectralMeasure T hsa) (a b : ℝ),
+  (∀ r ∈ Ioo a b, ↑r ∉ T.spectrum) → ∀ S ⊆ Ioo a b, E.pvm.proj S = PhysProof.OrthogonalProjection.zero
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L3a/probes/probeH_relations.lean:319:65: warning: unused variable `t`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+EXIT 0 ELAPSED 3s

@@ -1,0 +1,34 @@
+## (a) order preservation
+  .retrospective.json: BASE sequence is a subsequence of MERGED: True
+  .retrospective.json: THEIRS2 sequence is a subsequence of MERGED: True
+  .retrospective.json: CODEX sequence is a subsequence of MERGED: True
+  .retrospective.json: MAIN sequence is a subsequence of MERGED: True
+    THEIRS2 key order tail: [899, 900, 901, 903, '903m', '904m', 905, 911, 913, 914, 915, 916]
+    MERGED  key order tail: [900, 901, 903, '903m', '904m', 905, 911, 912, 913, 914, 915, 916]
+  .proof-metrics-db: BASE sequence is a subsequence of MERGED: True
+  .proof-metrics-db: THEIRS2 sequence is a subsequence of MERGED: True
+  .proof-metrics-db: CODEX sequence is a subsequence of MERGED: True
+  .proof-metrics-db: MAIN sequence is a subsequence of MERGED: True
+  .proof-kind-history.jsonl: BASE key sequence is a subsequence of MERGED keys: True
+  .proof-kind-history.jsonl: THEIRS2 key sequence is a subsequence of MERGED keys: True
+  .proof-kind-history.jsonl: CODEX key sequence is a subsequence of MERGED keys: True
+  .process-experiments.jsonl: BASE id sequence is a subsequence of MERGED ids: True
+  .process-experiments.jsonl: OURS id sequence is a subsequence of MERGED ids: True
+  .process-experiments.jsonl: THEIRS2 id sequence is a subsequence of MERGED ids: True
+  .sorry-db: MERGED sorrys key order == THEIRS2's: True
+  .sorry-db: MERGED vs THEIRS2 text: 60498 vs 60494 lines; differing lines (if equal count): n/a
+    diff lines: ['-      "blocks": [],', '+      "blocks": [', '+        "borel_grade_unbounded"', '+      ],', '-      "blocks": [],', '+      "blocks": [', '+        "borel_grade_unbounded"', '+      ],']
+  .retrospective.json: MERGED ends with newline False, THEIRS2 ends with newline False; indent sample MERGED b'{\n  "sessions": [\n    {\n      "session":' THEIRS2 b'{\n  "sessions": [\n    {\n      "session":'
+  .proof-metrics-db: MERGED ends with newline False, THEIRS2 ends with newline False; indent sample MERGED b'[\n  {\n    "timestamp": "2026-07-29T00:28' THEIRS2 b'[\n  {\n    "timestamp": "2026-07-30T09:26'
+
+## (b) TABLE.tsv blob ids and dirty flags
+  .daemon-registry.json: ids_ok=True flag_ok=True main_hash_same_as_table=False  table=['748806c27f', '748806c27f', '8c55efd432', '748806c27f', 'b2a21f9d41'] now=['748806c27f', '748806c27f', '8c55efd432', '748806c27f', '8fe029ea2c'] flag=DIRTY dirty_now=True
+  .emit-stats-done: ids_ok=True flag_ok=True main_hash_same_as_table=False  table=['d06d1d33b1', 'd06d1d33b1', 'c6abbea26d', 'd06d1d33b1', '4acfcf2574'] now=['d06d1d33b1', 'd06d1d33b1', 'c6abbea26d', 'd06d1d33b1', '9cec128ee9'] flag=DIRTY dirty_now=True
+  JOURNAL/activity.log: ids_ok=True flag_ok=True main_hash_same_as_table=False  table=['8bcf0f8c82', '8bcf0f8c82', '00c15945c1', 'b99ec42182', '6de9f36e2d'] now=['8bcf0f8c82', '8bcf0f8c82', '00c15945c1', 'b99ec42182', '01ec75597c'] flag=DIRTY dirty_now=True
+  rows with wrong committed blob ids or wrong dirty flag: 0 of 88
+
+## (c) dry-run tree (--full-tree) vs the blob each rule names (from MANIFEST.tsv)
+  blob-copy paths checked: 79; mismatches: 0
+
+## (d) merge worktree's current file vs dry-run merged content
+  differ now: ['.auto-emit-state.json', '.daemon-registry.json', '.emit-stats-done', '.process-experiments.jsonl', '.proof-kind-history.jsonl', '.proof-metrics-db', '.retrospective.json', '.sorry-db', '.sysmetrics.lock', 'JOURNAL/activity.log']

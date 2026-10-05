@@ -1,0 +1,44 @@
+$ python3 scripts/session_helpers.py validate-journal JOURNAL/session-913.md
+13/13 sections present
+PLG OK
+COMPLETE
+exit=0
+
+$ python3 scripts/journal-quality.py --diagnose JOURNAL/session-913.md
+  session-913.md: 92/100 (EXCELLENT) — 1 item(s) short of max:
+    • calibration 3/10 → write Difficulty calibration as `` - `decl`: rated X, actually Y — reason `` (~3 genuine entries; one per decl whose difficulty you predicted)
+exit=0
+
+$ python3 scripts/journal-quality.py --plg-gate JOURNAL/session-913.md
+  PLG gate: session-913.md — valid Plain-Language Gloss ✓
+exit=0
+
+$ python3 scripts/heartbeat-lint.py --strict --recent 2
+Heartbeat lint — 674 entries (max #675), last 2 as the content window.
+
+Content (advisory):
+  • template fatigue: 0/2 (0%) use the rote 'noticed/wondering' pairing
+  • process hypothesis+falsifier: 0/2 recent entries name a testable process claim + its falsifier  ← optional, but it turns reflection into predict-then-check (make process-log)
+  • 00:00 backfill stamps: none ✓
+
+Structure:
+  • bodyless: none (all ≥ 25 prose words) ✓
+  • PLG (≥#400): none missing ✓ [2/2 recent carry a gloss]
+  • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2
+  • cross-path count: canonical=bash=674 ✓
+  • sequence gaps (informational): 5, 6, 7, 48, 140, 141, 175, 183, 184, 185
+
+Cross-surface (advisory):
+  • koan backlog: 5 heartbeats since the last distillation (through #670)
+exit=0
+
+$ python3 scripts/smoke-session-svg.py --strict --require-twin --require-sketch JOURNAL/session-913.svg JOURNAL/session-913.mobile.svg
+smoke-session-svg: 2 SVG(s) clean
+exit=0
+
+$ python3 scripts/emission-compliance.py --plg-gate
+  PLG gate: 4/4 cognitive/result events carry a plain-language analogy ✓
+exit=0
+
+$ git diff --check
+exit=0

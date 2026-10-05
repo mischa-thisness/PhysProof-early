@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-26T01:22:19.361962+00:00",
+  "generated": "2026-10-05T16:01:46.911435+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -156,7 +156,7 @@
     {
       "name": "spectralGenerator_extends_borel",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2114,
+      "line": 2165,
       "unused": [
         "hG"
       ],
@@ -1725,7 +1725,7 @@
     {
       "name": "mathlib_debt_spectralMeasure_Ici_nonzero_of_excited",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 508,
+      "line": 591,
       "unused": [
         "h\u0394_pos"
       ],
@@ -1881,7 +1881,7 @@
     {
       "name": "norm_offDiagIntegralB_le_of_norm_le_inv",
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 371,
+      "line": 382,
       "unused": [
         "hw"
       ],
@@ -1893,7 +1893,7 @@
     {
       "name": "norm_offDiagIntegralB_left_le_of_norm_le_inv",
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
-      "line": 494,
+      "line": 505,
       "unused": [
         "hw"
       ],
@@ -1937,6 +1937,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   set N : \u211d := \u2016(1 : \ud835\udd38)\u2016 with hN   set E : \u211d := N * Real.exp m with hEdef   have hNnn : 0 \u2264 N := by rw [hN]; exact norm_nonneg _   have hEnn : 0 \u2264 E := by po"
+    },
+    {
+      "name": "norm_unbOpB_id\u2102_sub_smul_le_of_band",
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 1681,
+      "unused": [
+        "h\u03b4"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set B := Set.Ioo (r - \u03b4) (r + \u03b4) with hBdef   set n : \u2115 := \u2308|r| + \u03b4\u2309\u208a with hndef   have hBn : B \u2286 symBddSet id\u2102 n := Ioo_subset_symBddSet_id\u2102 r \u03b4   set x :"
     },
     {
       "name": "normalized_T_images_orthonormal",
@@ -2037,7 +2049,7 @@
     {
       "name": "preimage_band_empty",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 890,
+      "line": 895,
       "unused": [
         "hk'"
       ],
@@ -2229,7 +2241,7 @@
     {
       "name": "spectrum_avoids_gap",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 200,
+      "line": 222,
       "unused": [
         "hr_lt"
       ],
@@ -2241,7 +2253,7 @@
     {
       "name": "spectrum_avoids_gapB",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 318,
+      "line": 354,
       "unused": [
         "hr_lt"
       ],
@@ -2297,6 +2309,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   set K\u2081 : \u211d := C ^ 2 * nrm * Real.exp C with hK\u2081   set R : \u211d := C * (C * (nrm * Real.exp (C * \u03b5)) * \u03b5) * \u03b5 with hR   have h\u03b52 : (0 : \u211d) \u2264 \u03b5 ^ 2 := sq_nonneg"
+    },
+    {
+      "name": "sub_mul_bandInvSym",
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 2244,
+      "unused": [
+        "h\u03b5"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold bandInvSym   by_cases ht : t \u2208 (Set.Ioo (l - \u03b5) (l + \u03b5))\u1d9c   \u00b7 rw [Set.indicator_of_mem ht, Set.indicator_of_mem ht]     have hne : ((t : \u2102) - (l : \u2102"
     },
     {
       "name": "subadditivity_from_strongSubadditivity",
@@ -2480,10 +2504,10 @@
     }
   ],
   "stats": {
-    "total_findings": 200,
+    "total_findings": 202,
     "findings_with_3plus": 15,
     "high_confidence": 14,
-    "low_confidence": 186,
+    "low_confidence": 188,
     "high_confidence_3plus": 3
   }
 }

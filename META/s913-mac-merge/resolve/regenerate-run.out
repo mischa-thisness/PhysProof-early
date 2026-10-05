@@ -1,0 +1,21 @@
+scan-references                          rc=0     0s  Scanned 449 files, found 1319 references in 276 files, 362 narratives, 417 plain
+audit-scan                               rc=0     2s  Audit database updated: 36 findings across 13 files, 459 nodes
+detect-axiom-discharge                   rc=0     4s  ======================================================================
+detect-conditional-form                  rc=0     2s  ================================================================
+detect-exfalso-vacuous                   rc=0     0s  ======================================================================
+detect-unused-hypothesis                 rc=0     2s  ================================================================
+detect-conclusion-defeq-axiom            rc=0     6s    [high  ] berryKeatingConjecture_unconditional — obtain_rebuild_transitive of b
+detect-construction-tautology            rc=0     4s  
+detect-degenerate-witness                rc=0     2s  ======================================================================
+detect-dimensional-inconsistency         rc=0     3s  ========================================================================
+detect-totalised-operator-axiom          rc=0     7s  ======================================================================
+detect-allsets-quantification            rc=0     1s    Report: .allsets-quantification-report.json
+axiom-stratification                     rc=0     3s  
+axiom-dependency-matrix                  rc=0    31s  ============================================================
+export-module-import-graph               rc=0     0s  module-graph: 449 nodes, 1078 internal edges, 316 external deps, fan-in≤174 fan-
+extract-sketches                         rc=0     1s  
+validate-statements                      rc=0     0s  
+triage-statements                        rc=0     0s  
+mathlib-gaps                             rc=0     0s  Saved to /home/mischa/projects/.physproof-merge-s913/.mathlib-gaps.json
+effort-check                             rc=0     0s  Wrote .effort-summary.json (40 targets · 2 attackable [0R/2Y/0G], 0 fatigued, 32
+extract-experiment-benchmark             rc=0     0s  Wrote /home/mischa/projects/.physproof-merge-s913/data/experiment-benchmark.json

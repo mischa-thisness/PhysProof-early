@@ -1,0 +1,44 @@
+--- a/META/s913-mac-merge/resolve/R1/apply.py	2026-10-05 08:22:15.234039087 -0600
++++ b/META/s913-mac-merge/resolve/R1/apply.py	2026-10-05 08:42:33.511901560 -0600
+@@ -108,20 +108,22 @@
+ # File order, top to bottom. `pub` / `note` are per-entry clauses, each a measured statement:
+ #   CODEX 674, 675: JOURNAL/mac-continuation-912-2026-09-28.md (at d9a7e1e9b) lines 274-286
+ #   CODEX 677:      META/session-912-continuation/validation.json "live_heartbeat": {"label": "677", "http_status": 200}
+-#   CODEX 676:      no read-back record found on the branch -> no clause
++#   CODEX 676:      META/session-912-continuation/validation.json AT COMMIT c7aa7663b "live_heartbeat": {"label": "676", "http_status": 200}
++#                   (overwritten by the 677 receipt at the branch tip)
+ #   OURS 672, 673:  main checkout .sync-heartbeats.log, "2026-09-29T16:52:11Z OK http=200" ... "2026-09-29T17:34:07Z OK http=200"
+ PLAN = [
+     dict(src="CODEX", old=677, new=685,
+          pub="; that branch's validation receipt records the public dashboard serving it under that number"),
+-    dict(src="CODEX", old=676, new=684, pub=""),
++    dict(src="CODEX", old=676, new=684,
++         pub="; that branch's validation receipt at commit c7aa7663b recorded the public dashboard serving it under that number"),
+     dict(src="CODEX", old=675, new=683,
+          pub="; that branch's journal records it read back from the public dashboard under that number the same day"),
+     dict(src="CODEX", old=674, new=682,
+          pub="; that branch's journal records it read back from the public dashboard under that number the same day"),
+-    dict(src="OURS", old=673, new=681,
++    dict(src="OURS", old=673, new=681, sync="2026-09-29T17:33:57Z",
+          note="Its session arithmetic (\"five hundred and seventy-seven sessions\", \"828 sessions on\") "
+               "counts up to that working label."),
+-    dict(src="OURS", old=672, new=680,
++    dict(src="OURS", old=672, new=680, sync="2026-09-29T16:52:11Z",
+          note="\"s913\" and \"session 913\" in its text and diagram are that working label, "
+               "not the Mac seat's session 913."),
+ ]
+@@ -176,10 +178,10 @@
+         return (
+             head
+             + "Written on the *Linux seat* line as heartbeat %d, under the working label \"session %d\", "
+-              "on the date above; this seat's sync log holds an HTTP 200 heartbeat sync within a minute "
+-              "of that time. " % (item["old"], OLD_LINUX_LABEL)
+-            + "The Mac seat line independently wrote heartbeats 672–679 for its sessions 912–916, and those keep "
+-              "their numbers (owner decision, 2026-10-04). "
++              "on the date above; the Linux seat's local sync log (untracked, it keeps its last 200 lines) recorded "
++              "an HTTP 200 heartbeat sync at %s, within a minute of that time. " % (item["old"], OLD_LINUX_LABEL, item["sync"])
++            + "The Mac seat line independently wrote heartbeats 672–679 (672–673 under the label of session 912, "
++              "674–679 in its sessions 913–916), and those keep their numbers (owner decision, 2026-10-04). "
+             + "This seat's two were renumbered 672→680 and 673→681 at the merge because every heartbeat parser "
+               "keys on a unique integer, and the work they describe is recorded as session %d. " % sess
+             + item["note"] + " "

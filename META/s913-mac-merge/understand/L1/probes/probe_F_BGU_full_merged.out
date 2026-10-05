@@ -1,0 +1,20 @@
+@unbOperatorB : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → BorelPVM H → (f : ℝ → ℂ) → Measurable f → UnboundedOperator H
+@inner_unbOpB : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) (hf : Measurable f) {x y : H},
+  x ∈ E.unbDomainB f → y ∈ E.unbDomainB f → inner ℂ y (E.unbOpB f hf x) = E.offDiagIntegralB f y x
+@spectral_theoremB_operator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [Nontrivial H],
+  ∃! E, BoundedTransformLift.RepresentsBW T hsa E ∧ T = E.unbOperatorB idℂ idℂ_measurable
+@spectral_correspondenceB : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] [Nontrivial H], Function.Bijective fun E => ⟨E.unbOperatorB idℂ idℂ_measurable, ⋯⟩
+@ProjectionValuedMeasure.clampedIntegralUnbounded_eq_pvmUnbOperator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H),
+  E.clampedIntegralUnbounded = E.pvmUnbOperator idℂ idℂ_measurable
+@SpectralMeasure.toBorelPVM_eq_lift : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) [inst_3 : Nontrivial H]
+  (E : SpectralMeasure T hsa), E.pvm.toBorelPVM = BoundedTransformLift.spectralBorelPVMUnbounded T hsa
+timeout 600 lake env lean -DmaxHeartbeats=500000   16.20s user 0.71s system 324% cpu 5.202 total
+exit=0

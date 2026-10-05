@@ -1,0 +1,77 @@
+# provenance-evidence.txt — re-derived by R1-verify on 2026-10-05 08:44 MDT (read-only git commands)
+
+## commits that introduced each renumbered entry (first commit on its line whose heartbeats.md has the header)
+OURS 672 introduced by a0d7bbc2f | 2026-09-29T10:52:19-06:00 | mischa <github+mischa@thisness.us> | heartbeat 672: the other ledger (pexp-913-01 logged)
+      date line: **2026-09-29 10:52 · session 913 · the other ledger**
+OURS 673 introduced by fa82c1040 | 2026-09-29T11:34:04-06:00 | mischa <github+mischa@thisness.us> | heartbeat 673: the disguise was a derivative (pexp-913-02 logged; pexp-90
+      date line: **2026-09-29 11:33 · session 913 · the disguise was a derivative**
+CODEX 674 introduced by c3890f003 | 2026-09-28T12:11:17-06:00 | Mischa <mischa@thisness.us> | docs: publish proof progress and unfinished validation honestly
+      date line: **2026-09-28 10:42 · session 912 · The filter settles; the inspector is still working**
+CODEX 675 introduced by c3890f003 | 2026-09-28T12:11:17-06:00 | Mischa <mischa@thisness.us> | docs: publish proof progress and unfinished validation honestly
+      date line: **2026-09-28 12:10 · session 912 · The cost of checking the full specification**
+CODEX 676 introduced by c7aa7663b | 2026-09-28T12:42:08-06:00 | Mischa <mischa@thisness.us> | docs: record verified live deployment and final session evidence
+      date line: **2026-09-28 12:40 · session 912 · Bounded filters, converging outputs**
+CODEX 677 introduced by d9a7e1e9b | 2026-09-28T16:42:23-06:00 | Mischa <mischa@thisness.us> | docs: record completed full Lean replay across 450 modules
+      date line: **2026-09-28 16:40 · session 912 · The full replay finished**
+
+## THEIRS2 entries 672..679: date line and introducing commit
+672 introduced by 47c41d142 | 2026-09-27T19:54:56-06:00 | .session-number there = 912 | **2026-09-27 19:49 · session 912 · the world outside the window**
+673 introduced by b5dbc9c23 | 2026-09-27T20:50:19-06:00 | .session-number there = 912 | **2026-09-27 20:45 · session 912 · a control changed; the lesson did not arrive**
+674 introduced by 68b72f3cb | 2026-10-03T18:33:18-06:00 | .session-number there = 913 | **2026-10-03 17:35 · session 913 · The domain is only half the rule**
+675 introduced by 68b72f3cb | 2026-10-03T18:33:18-06:00 | .session-number there = 913 | **2026-10-03 18:26 · session 913 · The cost of one shared import**
+676 introduced by 3af4a3c40 | 2026-10-04T12:47:05-06:00 | .session-number there = 914 | **2026-10-04 12:23 · session 914 · What the check actually checked**
+677 introduced by 3af4a3c40 | 2026-10-04T12:47:05-06:00 | .session-number there = 914 | **2026-10-04 12:41 · session 914 · The whole domain comes back**
+678 introduced by 5d489f720 | 2026-10-04T14:47:31-06:00 | .session-number there = 915 | **2026-10-04 14:35 · session 915 · The count can stay still**
+679 introduced by 3a630b6bc | 2026-10-04T17:15:35-06:00 | .session-number there = 916 | **2026-10-04 16:49 · session 916 · The next page can answer the previous one**
+
+## CODEX branch ancestry
+d9a7e1e9b is NOT an ancestor of 39e63df19 (the branch never reached the Mac main line)
+merge-base(d9a7e1e9b, 39e63df19) = b5dbc9c23c8b53fa79feb27f6eb27381fcb09473
+
+## CODEX read-back records
+6a9af72e9 (2026-09-28T12:23:52-06:00) validation.json live_heartbeat:  "live_heartbeat": { "label": "675", "http_status": 200, "expected_title_present": true
+c7aa7663b (2026-09-28T12:42:08-06:00) validation.json live_heartbeat:  "live_heartbeat": { "label": "676", "http_status": 200, "expected_title_present": true
+d9a7e1e9b (2026-09-28T16:42:23-06:00) validation.json live_heartbeat:  "live_heartbeat": { "label": "677", "http_status": 200, "expected_title_present": true
+journal at d9a7e1e9b, lines 274-286:
+    `codex/session-replay-strong-convergence` on the SourceHut remote. Heartbeat
+    674, "The filter settles; the inspector is still working", was authored and
+    published while the second replay was pending. A direct request to the live
+    heartbeat API returned HTTP 200, its title and `latest_label: "674"`.
+    That heartbeat records the state at publication; it does not claim a
+    completed replay. The original checkout and its uncommitted work remain
+    untouched by this branch's commits.
+    
+    Heartbeat 675, "The cost of checking the full specification", records the
+    later metadata rebuild and its expensive bounded scan check. Its expected
+    title and `latest_label: "675"` were independently read from the live API
+    with direct HTTP 200. Both heartbeat entries and their signals were
+    committed as `c3890f003` and pushed while compilation continued.
+journal read-back text first present in commit: 6a9af72e9 2026-09-28T12:23:52-06:00
+
+## Linux seat sync log (main checkout, gitignored: .gitignore:153:.sync-heartbeats.log	.sync-heartbeats.log), 200 lines; rotation rule in scripts/sync-heartbeats.sh (fa82c1040): tail -n 200 "$LOGFILE" > "$LOGFILE.tmp" 2>/dev/null && mv "$LOGFILE.tmp" "$LOGFILE" 2>/dev/null || true
+197:2026-09-29T16:52:11Z OK http=200 bytes=2666657
+198:2026-09-29T16:52:22Z OK http=200 bytes=2666657
+199:2026-09-29T17:33:57Z OK http=200 bytes=2670398
+200:2026-09-29T17:34:07Z OK http=200 bytes=2670398
+
+## session arithmetic quoted by the 681 line (OURS 673 body)
+In session 336 somebody tried to take Stone's axiom apart and stopped at o
+five hundred and seventy-seven sessions
+In session 85 an agent split "every spectral point carries spectral mass"
+828 sessions on
+336 + 577 = 913 ; 85 + 828 = 913
+
+## 's913' / 'session 913' occurrences in OURS 672 body (the 680 line's note)
+    **2026-09-29 10:52 · session 913 · the other ledger**
+    ter it started. The conversation that opened s913 landed the unbounded Borel calculu
+     log shows the unbounded calculus landing in session 913 on 25 September. The morning brief
+    stem-ui, sans-serif" font-size="12">What the s913 briefing graded from: two ledgers 
+    ="262" y="94" fill="#79dca7">000be0c94 09-25 s913: unbounded Borel calculus lands</t
+    counts: 's913' x3, 'session 913' x2; inside <svg>: 's913' x2, 'session 913' x1
+
+## s905 precedent: .process-experiments.jsonl heartbeat fields were renumbered at that merge
+    Mac parent 392f8df2f rows pexp-903-01/905-02/905-03 heartbeat 647/649/650 -> merge 8b0a50c80 rows pexp-903m-01/905m-02/905m-03 heartbeat 662/664/665 (MEASURED above in this session)
+
+## post-commit hook vs merge commits
+8b0a50c80: git diff-tree --no-commit-id --name-only -r prints 0 names
+3e520c71e: git diff-tree --no-commit-id --name-only -r prints 0 names

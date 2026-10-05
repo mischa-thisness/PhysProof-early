@@ -1,0 +1,8 @@
+'SupportRetirementControls.number_gap_projection_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportRetirementControls.number_one_projection_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.bit_implies_it_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 600 lake env lean -DmaxHeartbeats=500000 $U/controls-run/$f.lean  1.29s user 0.50s system 108% cpu 1.644 total
+exit=0

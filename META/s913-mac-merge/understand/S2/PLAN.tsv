@@ -1,0 +1,31 @@
+# kind	old (THEIRS path or key)	new (merged path or key)	how
+rename	JOURNAL/session-913.md	JOURNAL/session-913m.md	git mv, then replace content with understand/S2/files/session-913m.md (banner at line 1)
+rename	JOURNAL/session-913.svg	JOURNAL/session-913m.svg	git mv, bytes unchanged (sha256 221caa0f...)
+rename	JOURNAL/session-913.mobile.svg	JOURNAL/session-913m.mobile.svg	git mv, bytes unchanged (sha256 3c4b6aad...)
+rename	JOURNAL/session-914.md	JOURNAL/session-914m.md	git mv, then replace content with understand/S2/files/session-914m.md (banner at line 1)
+rename	JOURNAL/session-914.svg	JOURNAL/session-914m.svg	git mv, bytes unchanged
+rename	JOURNAL/session-914.mobile.svg	JOURNAL/session-914m.mobile.svg	git mv, bytes unchanged
+rename	JOURNAL/session-915.md	JOURNAL/session-915m.md	git mv, then replace content with understand/S2/files/session-915m.md (banner after the YAML frontmatter)
+rename	JOURNAL/session-915.svg	JOURNAL/session-915m.svg	git mv, bytes unchanged
+rename	JOURNAL/session-915.mobile.svg	JOURNAL/session-915m.mobile.svg	git mv, bytes unchanged
+edit	JOURNAL/session-912.md (THEIRS, auto-merged)	JOURNAL/session-912.md	replace with understand/S2/files/session-912.md (= THEIRS + provenance banner before "## Dashboard audit continuation — 2026-09-27")
+keep-local	main checkout UNTRACKED JOURNAL/session-913.svg	JOURNAL/session-913.svg	do not touch; stays local session 913's art (backup: understand/S2/backup/session-913.svg, sha256 d78c4641...)
+keep-local	main checkout UNTRACKED JOURNAL/session-913.mobile.svg	JOURNAL/session-913.mobile.svg	do not touch (backup: understand/S2/backup/session-913.mobile.svg, sha256 8cacfb8a...)
+value	.session-number = 915 (auto-merged from THEIRS)	.session-number = 912 in the merge commit (OURS HEAD blob); main working tree keeps its dirty 913	git checkout --ours equivalent: write "912\n"
+rekey	.proof-kind-history.jsonl {"session": 913}	{"session": "913m"}	understand/S2/files/rekey_stores.py; result on OURS HEAD = files/stores/merged-on-ours-head/.proof-kind-history.jsonl
+rekey	.proof-kind-history.jsonl {"session": 914}	{"session": "914m"}	same
+rekey	.proof-kind-history.jsonl {"session": 915}	{"session": "915m"}	same
+rekey	.retrospective.json sessions[].session 913	"913m"	same script; OURS list kept whole (Mac's rolling-window drop of 796/798/799 NOT taken), 3 Mac records appended
+rekey	.retrospective.json sessions[].session 914	"914m"	same
+rekey	.retrospective.json sessions[].session 915	"915m"	same
+rekey	.journal-quality.json entries["913"]	entries["913m"]	same script; count 813 -> 816
+rekey	.journal-quality.json entries["914"]	entries["914m"]	same
+rekey	.journal-quality.json entries["915"]	entries["915m"]	same
+relabel	JOURNAL/activity.log Mac block (last 364 lines of THEIRS): "| session_91X |", "| 91X |", "session 91X", "JOURNAL/session-91X.md"	session_91Xm / 91Xm / session 91Xm / session-91Xm.md	sed -f understand/S2/files/relabel-activity.sed ; ready-made: files/activity-mac-block.relabelled.log (62 lines differ)
+relabel	heartbeats.md Mac heartbeats dated 2026-10-03/04, label "· session 913 ·" (2), "· session 914 ·" (2), "· session 915 ·" (1)	"· session 913m ·", "· session 914m ·", "· session 915m ·"	with the heartbeat unit's renumbering + provenance line; the two Mac heartbeats labelled "session 912" (2026-09-27) keep "session 912"
+relabel	prose in any PORTED Mac text: "s913", "s914", "s915", "session 913/914/915" meaning the Mac sessions	"s913m", "s914m", "s915m", "session 913m/914m/915m"	precedent: CLAUDE.md "s904m", docs/ARCHITECTURE.md "s904m", glossary.js "Session 904m"
+no-rekey	data/progress-evidence.json, .progress-observatory.json "session": 914 (numeric)	keep numeric 914	progress.js poCount() rejects non-numbers; only the label strings "Session 914 · ..." may be reworded "Session 914m · ..."
+none	.emission-compliance.json	take OURS	Mac added NO session records (both sides end at 912, 50 entries); only "updated" changed
+none	.process-experiments.jsonl	take OURS	Mac changed nothing; pexp-913-01/-02 are local-only ids, no collision
+none	.proof-metrics-db, .audit-db, .effort-summary.json, data/experiment-benchmark.json	state unit	timestamp-keyed or regenerated; no session key
+none	CLAUDE.md "915 sessions", README/ROADMAP AUTO-STATE:session 915	take OURS (912); regenerated at local close-out	AUTO-STATE:session reads .session-number; CLAUDE.md count reads journal filenames (see patches/reader-fixes.patch)

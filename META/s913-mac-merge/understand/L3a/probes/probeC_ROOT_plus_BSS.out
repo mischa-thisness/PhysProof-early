@@ -1,0 +1,5 @@
+@PhysProof.SpectralMeasure.proj_eq_zero_of_off_spectrum : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : PhysProof.UnboundedOperator H)
+  (hsa : T.IsSelfAdjoint) (E : PhysProof.SpectralMeasure T hsa) (a b : ℝ),
+  (∀ r ∈ Ioo a b, ↑r ∉ T.spectrum) → ∀ S ⊆ Ioo a b, E.pvm.proj S = PhysProof.OrthogonalProjection.zero
+EXIT 0 ELAPSED 12s

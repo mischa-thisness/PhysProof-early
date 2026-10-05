@@ -1,0 +1,36 @@
+--- a/scripts/emit.sh
++++ b/scripts/emit.sh
+@@ -50,8 +50,18 @@
+ 
+ # Native Codex and other managed Git worktrees use the common Git directory
+ # too. Keep authored event archives beside the canonical session number.
++#
++# Only a script that IS a checkout's own scripts/emit.sh is redirected. A COPY
++# of this file under a temp directory that merely sits inside a worktree
++# (tests/test-emission-identity.py, tests/emit-flush-selftest.sh when TMPDIR is
++# inside the repository) must stay in its sandbox: redirected, such a copy read
++# the canonical checkout's .env, archived into it and queued into its
++# .emit-queue, and the next real emit flushed the test payloads to production
++# (s913 merge verification, 2026-10-04: eight test events went live that way).
+ COMMON_GIT_DIR=$(git -C "$PROJECT_DIR" rev-parse --git-common-dir 2>/dev/null || true)
+-if [ -n "$COMMON_GIT_DIR" ]; then
++OWN_TOPLEVEL=$(git -C "$PROJECT_DIR" rev-parse --show-toplevel 2>/dev/null || true)
++if [ -n "$COMMON_GIT_DIR" ] && [ -n "$OWN_TOPLEVEL" ] \
++   && [ "$(cd "$OWN_TOPLEVEL" 2>/dev/null && pwd -P)" = "$(cd "$PROJECT_DIR" 2>/dev/null && pwd -P)" ]; then
+     case "$COMMON_GIT_DIR" in /*) ;; *) COMMON_GIT_DIR="$PROJECT_DIR/$COMMON_GIT_DIR" ;; esac
+     CANONICAL_GIT_PARENT=$(cd "$COMMON_GIT_DIR/.." 2>/dev/null && pwd -P || true)
+     if [ -n "$CANONICAL_GIT_PARENT" ] && { [ -f "$CANONICAL_GIT_PARENT/lakefile.lean" ] || [ -f "$CANONICAL_GIT_PARENT/lakefile.toml" ]; }; then
+--- a/tests/test-emission-identity.py
++++ b/tests/test-emission-identity.py
+@@ -19,6 +19,11 @@
+         for name in ('emit.sh','session-record.py','_session_continuity.py'):
+             if (ROOT/'scripts'/name).exists():shutil.copy2(ROOT/'scripts'/name,self.root/'scripts'/name)
+         self.env={k:v for k,v in os.environ.items() if not k.startswith('PHYSPROOF_')}
++        # The sandbox must not be discovered as part of an enclosing checkout:
++        # emit.sh follows the Git common directory to the canonical project, so
++        # with TMPDIR inside a worktree an un-fenced copy writes the real
++        # activity log, archive and queue (and the queue is later flushed live).
++        self.env['GIT_CEILING_DIRECTORIES']=str(self.root.resolve().parent)
+         self.env['PATH']=str(self.root/'bin')+':'+self.env.get('PATH','')
+         self.env['STUB_PAYLOADS']=str(self.root/'sent.jsonl')
+         curl=self.root/'bin/curl'

@@ -520,6 +520,20 @@ proved in-house from the Borel-grade unbounded calculus. -/
     `assert_axiom_retired` and `assert_pure_kernel` in `PhysProof.lean` pin
     both facts from the root, where they cannot pass vacuously.
 
+    **Scope (Mac line, 2026-09-27).** This proves `supp(E) ⊆ σ(T)` conditional
+    on the given representation: `E` is a hypothesis. It does not construct an
+    all-sets measure for arbitrary continuous-spectrum operators.
+
+    **Second proof (Mac line).** The Mac seat retired this axiom independently
+    (commit 32aa06acd, 2026-09-27; this line's proof is 460a785f1, 2026-09-29).
+    `SpectralMeasure.proj_eq_zero_of_off_spectrum` (`BorelSpectralSupport.lean`)
+    is this statement without the redundant `_hab`; its Borel proof uses the
+    bounded resolvent, a sharp bounded-band estimate on the true integration
+    domain, and scalar measure support (`MeasureTheory.Measure.support`, where
+    step 2 above takes a countable subcover). Both proofs are kept, under
+    distinct names; the body below is the §10 route, and this file does not
+    import `BorelSpectralSupport.lean`.
+
     Reference: Reed & Simon Vol. I, Thm VII.2. -/
 theorem mathlib_debt_spectralMeasure_vanishes_off_spectrum
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -991,3 +1005,7 @@ assert_no_sorry numberOperatorMax_spectralMeasure_vanishes_Ioo_zero_one
 assert_no_sorry numberOperatorMax_spectralMeasure_univ_ne_zero
 end PhysProof
 -- ============================================================
+
+-- These closures must remain axiom-free after retiring the support assumption.
+assert_pure_kernel PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum
+assert_pure_kernel PhysProof.bit_implies_it_unconditional

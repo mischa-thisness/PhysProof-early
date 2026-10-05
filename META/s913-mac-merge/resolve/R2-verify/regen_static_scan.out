@@ -1,0 +1,140 @@
+
+##### sorry-scan.sh  (934 lines)  local imports (transitive): []
+      21 PUB            #c # lake-build.sh). The pre-commit hook and the session loop both run scans;
+     146 PUB            #c # REGRESSION" branch cannot be reached. Invisible in git because
+     163 PUB               print(f"ERROR: refusing to scan — restore {db_file} from {db_file}.bak or git, then re-run.", file=sys.stderr)
+     878 WRITE             shutil.copy2(db_file, backup_file)
+     882 WRITE             import tempfile
+     883 WRITE             fd, tmp_file = tempfile.mkstemp(dir='.', suffix='.sorry-db.tmp')
+     885 WRITE             with os.fdopen(fd, 'w') as f:
+     886 WRITE             json.dump(db, f, indent=2)
+     887 WRITE             os.replace(tmp_file, db_file)
+     890 WRITE             os.unlink(tmp_file)
+     903 WRITE             os.replace(backup_file, db_file)
+
+##### scan-references.py  (235 lines)  local imports (transitive): ['plg_lib']
+     227 WRITE             with open(tmp_file, 'w') as f:
+     228 WRITE             json.dump(db, f, indent=2)
+     229 WRITE             os.replace(tmp_file, db_file)
+
+##### audit-scan.sh  (399 lines)  local imports (transitive): []
+     348 WRITE             with open(tmp_file, 'w') as f:
+     349 WRITE             json.dump(db, f, indent=2)
+     350 WRITE             os.replace(tmp_file, db_file)
+
+##### detect-axiom-discharge.py  (322 lines)  local imports (transitive): ['_lean_decl_re']
+     285 WRITE             with open(REPORT_PATH, "w") as fh:
+     286 WRITE             json.dump(report, fh, indent=2)
+
+##### detect-conditional-form.py  (799 lines)  local imports (transitive): ['_lean_decl_re']
+     707 WRITE             with open(REPORT_PATH, "w") as fh:
+     708 WRITE             json.dump(report, fh, indent=2)
+
+##### detect-exfalso-vacuous.py  (263 lines)  local imports (transitive): ['_lean_decl_re']
+     214 WRITE             with open(REPORT_PATH, "w") as fh:
+     215 WRITE             json.dump(report, fh, indent=2)
+
+##### detect-unused-hypothesis.py  (464 lines)  local imports (transitive): []
+     433 WRITE             with open(REPORT_PATH, "w") as fh:
+     434 WRITE             json.dump(report, fh, indent=2)
+
+##### detect-conclusion-defeq-axiom.py  (521 lines)  local imports (transitive): ['_lean_decl_re']
+      61 PROC              import importlib.util as _ilu
+     492 WRITE             with open(REPORT, "w", encoding="utf-8") as fh:
+     493 WRITE             json.dump(report, fh, indent=2, sort_keys=True)
+
+##### detect-construction-tautology.py  (1510 lines)  local imports (transitive): ['_lean_decl_re']
+    1473 WRITE             with open(REPORT_PATH, "w") as fh:
+    1474 WRITE             json.dump(report, fh, indent=2)
+
+##### detect-degenerate-witness.py  (821 lines)  local imports (transitive): ['_lean_decl_re']
+     764 WRITE             with open(REPORT_PATH, "w") as fh:
+     765 WRITE             json.dump(report, fh, indent=2)
+
+##### detect-dimensional-inconsistency.py  (1411 lines)  local imports (transitive): ['_lean_decl_re']
+    1376 WRITE             with open(REPORT_PATH, "w") as fh:
+    1377 WRITE             json.dump(report, fh, indent=2)
+
+##### detect-totalised-operator-axiom.py  (390 lines)  local imports (transitive): ['_lean_decl_re']
+     345 WRITE             with open(REPORT_PATH, "w") as fh:
+     346 WRITE             json.dump(report, fh, indent=2)
+
+##### detect-allsets-quantification.py  (526 lines)  local imports (transitive): ['_lean_decl_re']
+     498 WRITE             REPORT.write_text(json.dumps(report, indent=2))
+
+##### axiom-stratification.py  (750 lines)  local imports (transitive): ['_lean_decl_re', '_ledger_lists']
+      44 PROC           #c # s439 detector-hygiene rule); its module name has dashes, hence importlib.
+      45 PROC              import importlib.util as _ilu  # noqa: E402
+     739 WRITE             with open(OUTPUT, 'w', encoding='utf-8') as f:
+     740 WRITE             json.dump(output, f, indent=2, ensure_ascii=False)
+
+##### axiom-dependency-matrix.py  (1201 lines)  local imports (transitive): ['_lean_decl_re']
+      27 PROC              import importlib.util
+      42 PROC              _dkte_spec = importlib.util.spec_from_file_location(
+      45 PROC              _dkte = importlib.util.module_from_spec(_dkte_spec)
+     201 WRITE             import tempfile
+     225 WRITE             with tempfile.TemporaryDirectory() as temp_dir:
+     228 WRITE             fixture.parent.mkdir()
+     229 WRITE             fixture.write_text(sample)
+    1188 WRITE             json.dump(output, sys.stdout, indent=2)
+    1192 WRITE             with open(outpath, "w") as f:
+    1193 WRITE             json.dump(output, f, indent=2)
+
+##### export-module-import-graph.py  (299 lines)  local imports (transitive): []
+      44 PUB               - Consumed by `push-dashboard.sh` (adds `intelligence.module_graph`).
+     290 WRITE             with open(args.output, "w") as fh:
+     291 WRITE             json.dump(payload, fh, indent=2, default=str)
+
+##### extract-sketches.py  (287 lines)  local imports (transitive): []
+     247 WRITE             with open(OUTPUT_PATH, 'w') as f:
+     248 WRITE             json.dump(report, f, indent=2)
+
+##### validate-statements.py  (496 lines)  local imports (transitive): []
+     444 PROC              "generated": __import__('datetime').datetime.now().isoformat(),
+     455 WRITE             with open(OUTPUT_PATH, 'w') as f:
+     456 WRITE             json.dump(output, f, indent=2)
+
+##### triage-statements.py  (360 lines)  local imports (transitive): ['_atomic_json']
+     298 PROC              "generated": __import__('datetime').datetime.now().isoformat(),
+     307 WRITE             write_json(OUTPUT_PATH, report, indent=2)
+
+##### mathlib-gaps.py  (465 lines)  local imports (transitive): []
+     410 PROC              "generated": __import__('datetime').datetime.now().isoformat(),
+     418 WRITE             with open(OUTPUT_PATH, 'w') as f:
+     419 WRITE             json.dump(output, f, indent=2)
+
+##### effort-check.py  (778 lines)  local imports (transitive): ['_sorry_classify']
+     542 WRITE             def cmd_write_json(args: argparse.Namespace, db: dict) -> int:
+     631 WRITE             with open(out_path, "w") as f:
+     632 WRITE             json.dump(payload, f, indent=2, default=str)
+     767 WRITE             return cmd_write_json(args, db)
+
+##### extract-experiment-benchmark.py  (449 lines)  local imports (transitive): []
+     362 PUB               "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
+     424 WRITE             json.dump(benchmark, sys.stdout, indent=2)
+     429 WRITE             os.makedirs(data_dir, exist_ok=True)
+     431 WRITE             with open(output_path, 'w') as f:
+     432 WRITE             json.dump(benchmark, f, indent=2)
+
+
+================ imported local modules ================
+
+##### _atomic_json.py (49 lines) imported by ['triage-statements.py']
+       8 WRITE             drifted back to open(path, 'w') truncation (.proposals.json,
+      17 WRITE             write_json(path, data, indent=2)
+      23 WRITE             import tempfile
+      26 WRITE             def write_json(path, data, *, indent=2, sort_keys=False, trailing_newline=False) -> None:
+      35 WRITE             fd, tmp = tempfile.mkstemp(
+      39 WRITE             with os.fdopen(fd, "w", encoding="utf-8") as fh:
+      40 WRITE             json.dump(data, fh, indent=indent, sort_keys=sort_keys)
+      43 WRITE             os.replace(tmp, path)
+      46 WRITE             os.unlink(tmp)
+
+##### _lean_decl_re.py (92 lines) imported by ['detect-axiom-discharge.py', 'detect-conditional-form.py', 'detect-exfalso-vacuous.py', 'detect-conclusion-defeq-axiom.py', 'detect-construction-tautology.py', 'detect-degenerate-witness.py', 'detect-dimensional-inconsistency.py', 'detect-totalised-operator-axiom.py', 'detect-allsets-quantification.py', 'axiom-stratification.py', 'axiom-dependency-matrix.py']
+
+##### _ledger_lists.py (134 lines) imported by ['axiom-stratification.py']
+      15 PUB               it was written. scripts/push-dashboard.sh's `_reg_body` had solved the same
+
+##### _sorry_classify.py (308 lines) imported by ['effort-check.py']
+
+##### plg_lib.py (349 lines) imported by ['scan-references.py']

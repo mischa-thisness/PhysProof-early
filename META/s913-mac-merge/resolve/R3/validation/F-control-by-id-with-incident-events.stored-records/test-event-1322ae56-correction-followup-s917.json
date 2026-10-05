@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "id": "test-event-1322ae56-correction-followup-s917",
+  "author": "Claude Fable · merge of 2026-10-05",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "subject": {
+    "kind": "event",
+    "id": "1322ae56-9795-4462-91d4-c04921c7f65d"
+  },
+  "status": "revised",
+  "summary": "Correction. This note event (session id 913, target \"observed\", message \"This is an actual test observation\", timestamp 2026-10-05T00:03:50.254449Z) is a payload of the regression test tests/test-emission-identity.py. It records no observation and no work in session 913. The agent name \"codex\" on it is a parameter of the test; Codex did not emit it. The id 913 was read from the Linux checkout's .session-number, that seat's working label at the time; the event belongs to neither the Mac seat's session 913 nor the Linux seat's work. On 2026-10-04 local time a verification agent of the two-seat merge (Claude Fable, Linux seat) re-ran that test inside a git worktree. There the test's copy of scripts/emit.sh resolved the main checkout through git's common directory, so the payload was queued in that checkout and sent by its next real emit. Seven more payloads of the same run were queued with it. The original event remains part of the record. Removing it from the public event store is the owner's decision.",
+  "evidence": [
+    {
+      "label": "Local activity-log lines of the incident",
+      "path": "META/s913-mac-merge/understand2/X1a/incident/main-activity-log-lines.txt"
+    },
+    {
+      "label": "Merge record of 2026-10-05",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    },
+    {
+      "label": "The regression test whose payload this is",
+      "path": "tests/test-emission-identity.py"
+    }
+  ],
+  "recorded_at": "2026-10-05T14:25:25.192116Z"
+}

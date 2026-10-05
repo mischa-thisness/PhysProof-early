@@ -45,9 +45,10 @@
 #     entirely (emit via emit.sh insight instead).
 #   - New heartbeats prepend to the top of the Heartbeats section, right
 #     after the "Most recent first" caption and the first `---` separator.
-#   - On success, regenerates heartbeats.json and kicks off
-#     scripts/sync-heartbeats.sh in the background to propagate to the
-#     live dashboard /api/heartbeats. Failure to sync is non-fatal.
+#   - Regenerates heartbeats.json and awaits scripts/sync-heartbeats.sh.
+#     Exit 0 means the sync reported POST acknowledgement; public readback
+#     remains a separate check. Failure retains the local heartbeat and
+#     returns the sync's nonzero status (9 if publication is unconfirmed).
 
 set -u
 
@@ -279,10 +280,28 @@ if [ -f "$PROJECT_DIR/scripts/extract-heartbeat-signals.py" ]; then
         || echo "emit-heartbeat: (.heartbeat-signals.json regen failed — non-fatal)"
 fi
 
-# Trigger sync (non-blocking, non-fatal).
-if [ -x "$SYNC" ]; then
-    (bash "$SYNC" >/dev/null 2>&1 &)
-    echo "emit-heartbeat: sync-heartbeats.sh kicked off in background"
-else
-    echo "emit-heartbeat: (sync-heartbeats.sh not found or not executable — skipped)"
+# Await sync: a detached child can disappear with the caller's tool/shell.
+# The existing sync helper also returns 0 for offline/missing-data skips, so
+# require its explicit acknowledgement before reporting publication success.
+if [ ! -f "$SYNC" ]; then
+    echo "emit-heartbeat: sync-heartbeats.sh missing; local heartbeat retained; publication unconfirmed" >&2
+    exit 9
 fi
+SYNC_OUTPUT=$(bash "$SYNC" 2>&1)
+SYNC_STATUS=$?
+if [ "$SYNC_STATUS" -ne 0 ]; then
+    [ -n "$SYNC_OUTPUT" ] && printf '%s\n' "$SYNC_OUTPUT" >&2
+    echo "emit-heartbeat: sync failed (exit $SYNC_STATUS); local heartbeat retained; retry bash scripts/sync-heartbeats.sh" >&2
+    exit "$SYNC_STATUS"
+fi
+case "$SYNC_OUTPUT" in
+    *"heartbeats.json synced to dashboard ("*)
+        printf '%s\n' "$SYNC_OUTPUT"
+        echo "emit-heartbeat: sync acknowledged; public readback not checked"
+        ;;
+    *)
+        [ -n "$SYNC_OUTPUT" ] && printf '%s\n' "$SYNC_OUTPUT" >&2
+        echo "emit-heartbeat: publication unconfirmed (sync returned no acknowledgement); local heartbeat retained; inspect .sync-heartbeats.log and retry bash scripts/sync-heartbeats.sh" >&2
+        exit 9
+        ;;
+esac

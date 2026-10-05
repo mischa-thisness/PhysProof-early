@@ -1,0 +1,4 @@
+'PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq_mac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 600 lake env lean -DmaxHeartbeats=500000 $U/ports/H_port_P1_BGU.lean  1.33s user 0.47s system 106% cpu 1.691 total
+exit=0

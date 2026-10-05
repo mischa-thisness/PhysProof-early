@@ -1,0 +1,6 @@
+'SupportRetirementControls.number_gap_projection_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportRetirementControls.number_one_projection_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.HUnit.vanishes_off_spectrum_mac_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HUnit_local_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 600 lake env lean -DmaxHeartbeats=500000 $U/controls-run/$f.lean  3.19s user 0.51s system 151% cpu 2.440 total
+exit=0

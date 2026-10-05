@@ -1,0 +1,9 @@
+--- a/META/s913-mac-merge/resolve/LAND.sh
++++ b/META/s913-mac-merge/resolve/LAND.sh
+@@
+ EXPECT_MAC=${EXPECT_MAC:-39e63df195091d87b8829e7a62c4c1ccb5e77f15}
++EXPECT_CODEX=${EXPECT_CODEX:-d9a7e1e9bb87492708d08beae483f150e129150b}
+@@  (inside land(), after the EXPECT_MAC ancestry check)
+   git -C "$MAIN" merge-base --is-ancestor "$EXPECT_MAC" "$MSHA" || die "$MERGE does not contain the Mac line $EXPECT_MAC"
++  git -C "$MAIN" merge-base --is-ancestor "$EXPECT_CODEX" "$MSHA" || die "$MERGE does not contain the Codex branch $EXPECT_CODEX (two-parent commit? MERGE_HEAD listed only the Mac line)"
++  [ "$(git -C "$MAIN" rev-list --parents -1 "$MSHA" | wc -w)" = 4 ] || die "$MERGE is not a three-parent commit"

@@ -1,0 +1,8 @@
+python3 tests/test-session-continuity.py | rc=0 | 0.2s | OK
+python3 tests/test-session-workflow.py | rc=1 | 0.2s | FAILED (errors=8)
+python3 tests/test-emission-identity.py | rc=0 | 0.4s | OK
+python3 tests/test-heartbeat-publication.py | rc=0 | 0.7s | OK
+python3 tests/test-continuity-staging.py | rc=0 | 0.1s | OK
+node tests/session-continuity-rendering.js | rc=0 | 0.0s | PASS session continuity rendering: attribution bounds, linked investigations, immutable followups, evidence controls, journal reading, PLG d
+node tests/session-continuity-api.mjs | rc=0 | 0.1s | PASS continuity API: missing/invalid reports, nested safe evidence, pre-write validation, legacy preservation, stable IDs and identity confl
+python3 tests/push-dashboard-prerequisites.py | rc=0 | 0.1s | OK

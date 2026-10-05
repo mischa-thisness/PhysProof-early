@@ -1,0 +1,2511 @@
+⚠ [2322/2529] Replayed PhysProof.Analysis.UnboundedOperator.Basic
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:167:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:168:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:265:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:68:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:70:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:71:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:95:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:108:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2324/2529] Replayed PhysProof.Analysis.UnboundedOperator.Adjoint
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:215:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                    ↓
+  ⏎dense domain). -/⏎⏎-- gemini-suggest: exercise extreme caution when proving equalities involving `adjointDomain` (D(T*)); subtle differences in how the domain is specified can lead to difficult-to-resolve type mismatches in downstream spectral proofs.⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:218:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                             ↓
+  ⏎-- STATUS: ACCEPTED — good warning, keep as documentation.⏎⏎def adjoint (hclosable : T.IsClosable) : UnboundedOperator H where⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:216:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:338:0: @IsSymmetric : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Prop
+info: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:339:0: @IsSelfAdjoint : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Prop
+info: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:627:0: @UnboundedOperator.hellinger_toeplitz : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [CompleteSpace H] (f : H →ₗ[ℂ] H), (∀ (x y : H), ⟪f x, y⟫_ℂ = ⟪x, f y⟫_ℂ) → ∃ C, ∀ (x : H), ‖f x‖ ≤ C * ‖x‖
+info: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:628:0: @UnboundedOperator.IsSelfAdjoint.isClosed : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H}, T.IsSelfAdjoint → T.IsClosed
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:74:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:76:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:77:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:104:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:114:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:116:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2325/2529] Replayed PhysProof.Analysis.UnboundedOperator.Spectrum
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:294:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:336:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+info: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:684:0: @spectrum_real : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H}, T.IsSelfAdjoint → T.spectrum ⊆ {z | z.im = 0}
+info: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:685:0: @resolventSet : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Set ℂ
+info: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:686:0: @spectrum : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Set ℂ
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:706:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+info: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:737:0: @resolvent_identity : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {z w : ℂ} (hz : z ∈ T.resolventSet) (hw : w ∈ T.resolventSet),
+  T.resolvent z hz - T.resolvent w hw = (z - w) • (T.resolvent z hz).comp (T.resolvent w hw)
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:744:2: Try this: intro _hz_not_eigen hdense_neg
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:896:15: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:898:15: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:68:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:70:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:71:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:97:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:108:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2714/2780] Replayed PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:454:38: missing space in the source
+
+This part of the code
+  '2^n),
+'
+should be written as
+  '2 ^ n),'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:455:30: missing space in the source
+
+This part of the code
+  'ℤ)^n + ↑k)'
+should be written as
+  'ℤ) ^ n'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:455:53: missing space in the source
+
+This part of the code
+  'ℝ)^n) ='
+should be written as
+  'ℝ) ^ n)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:456:30: missing space in the source
+
+This part of the code
+  'ℤ)^n + ↑k)'
+should be written as
+  'ℤ) ^ n'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:456:53: missing space in the source
+
+This part of the code
+  'ℝ)^n)) :'
+should be written as
+  'ℝ) ^ n))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:549:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:716:60: This simp argument is unused:
+  hST
+
+Hint: Omit it from the simp argument list.
+  simp_all [hST,̵ ̵h̵S̵T̵.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:921:66: missing space in the source
+
+This part of the code
+  '2^n) :'
+should be written as
+  '2 ^ n)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:949:57: missing space in the source
+
+This part of the code
+  '2^n ≤ k)'
+should be written as
+  '2 ^ n'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:953:59: missing space in the source
+
+This part of the code
+  '2^n) :'
+should be written as
+  '2 ^ n)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:1085:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:1117:35: This simp argument is unused:
+  ENNReal.ofReal_eq_zero
+
+Hint: Omit it from the simp argument list.
+  simp [OrthogonalProjection.zero,̵ ̵E̵N̵N̵R̵e̵a̵l̵.̵o̵f̵R̵e̵a̵l̵_̵e̵q̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:1584:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:2268:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:2421:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:3604:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:3704:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:3932:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:3927:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:3937:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:4190:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:4276:0: `pvmBorelOp_simpleSymbol` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:4513:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:53:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:56:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2717/2780] Replayed PhysProof.Analysis.UnboundedOperator.PVMIntegration
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:99:25: unused variable `hC`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:100:5: unused variable `hf`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:218:8: automatically included section variable(s) unused in theorem `_private.PhysProof.Analysis.UnboundedOperator.PVMIntegration.0.PhysProof.ProjectionValuedMeasure.cauchySeq_of_bounded_dense`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:389:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:467:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:518:57: The following tactic starts with 2 goals and ends with 1 goal, 1 of which is not operated on.
+  exact ⟨k, hk, hk_mem⟩
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:567:38: unused variable `t`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:568:24: This simp argument is unused:
+  norm_one
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵n̵o̵r̵m̵_̵o̵n̵e̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:577:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:631:25: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:622:36: missing space in the source
+
+This part of the code
+  'ℝ)^n) (((j'
+should be written as
+  'ℝ) ^ n)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:622:68: missing space in the source
+
+This part of the code
+  'ℝ)^n)) :'
+should be written as
+  'ℝ) ^ n))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:690:4: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1095:63: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:915:12: This simp argument is unused:
+  Set.Ico_eq_empty_iff
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵S̵e̵t̵.̵I̵c̵o̵_̵e̵q̵_̵e̵m̵p̵t̵y̵_̵i̵f̵f̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:917:4: 'simp [OrthogonalProjection.zero] at hy' is a flexible tactic modifying 'hy'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:917:4: Try this:
+  [apply] simp only [zero_add, mul_one, pow_one, Nat.reduceMul, Nat.cast_one, Int.reduceNeg, Nat.cast_ofNat, neg_mul,
+    one_mul, Int.cast_add, Int.cast_neg, Int.cast_ofNat, Int.cast_natCast, one_div, mul_zero, pow_zero,
+    Finset.range_zero, CharP.cast_eq_zero, neg_zero, div_one, ne_eq, one_ne_zero, not_false_eq_true, div_self,
+    Finset.sum_empty] at hy
+info: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:918:4: 'subst hy' uses 'hy'!
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:851:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:954:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:934:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:959:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:793:32: missing space in the source
+
+This part of the code
+  'ℝ)^k) (((j'
+should be written as
+  'ℝ) ^ k)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:793:64: missing space in the source
+
+This part of the code
+  'ℝ)^k) →'
+should be written as
+  'ℝ) ^ k)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:794:32: missing space in the source
+
+This part of the code
+  'ℝ)^k))
+'
+should be written as
+  'ℝ) ^ k))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1095:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1389:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1417:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1481:17: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1594:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1629:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1706:15: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1263:25: unused variable `hC`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1264:5: unused variable `hf`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1269:4: 'simp [hy0]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1269:16: 'exact cauchySeq_const 0' uses '⊢'!
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1414:50: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1414:64: 'ring_nf' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1430:50: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1430:64: 'ring_nf' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1626:48: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1626:62: 'ring_nf' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1643:48: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1643:62: 'ring_nf' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1414:50: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1414:64: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1430:50: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1430:64: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1626:48: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1626:62: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1643:48: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:1643:62: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2081:8: This simp argument is unused:
+  ContinuousLinearMap.zero_comp
+
+Hint: Omit it from the simp argument list.
+  simp [Set.mem_inter_iff, hS, hT, OrthogonalProjection.id, OrthogonalProjection.zero,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵m̵p̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵z̵e̵r̵o̵_̵c̵o̵m̵p̵]̵C̲o̲n̲t̲i̲n̲u̲o̲u̲s̲L̲i̲n̲e̲a̲r̲M̲a̲p̲.̲c̲o̲m̲p̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2249:10: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2157:41: missing space in the source
+
+This part of the code
+  '2^m)) (fun'
+should be written as
+  '2 ^ m))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2158:37: missing space in the source
+
+This part of the code
+  'ℤ)^m + k'
+should be written as
+  'ℤ) ^ m'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2159:37: missing space in the source
+
+This part of the code
+  'ℝ)^m
+  '
+should be written as
+  'ℝ) ^ m'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2160:33: missing space in the source
+
+This part of the code
+  'val‖^2 *
+'
+should be written as
+  'val‖ ^ 2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2161:36: missing space in the source
+
+This part of the code
+  '1/(2 :'
+should be written as
+  '1 / (2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2161:44: missing space in the source
+
+This part of the code
+  'ℝ)^m))).toClm'
+should be written as
+  'ℝ) ^ m))).toClm'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2162:36: missing space in the source
+
+This part of the code
+  '1/(2 :'
+should be written as
+  '1 / (2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2162:44: missing space in the source
+
+This part of the code
+  'ℝ)^m))).toClm'
+should be written as
+  'ℝ) ^ m))).toClm'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2365:41: missing space in the source
+
+This part of the code
+  '2^m)) (fun'
+should be written as
+  '2 ^ m))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2366:37: missing space in the source
+
+This part of the code
+  'ℤ)^m + k'
+should be written as
+  'ℤ) ^ m'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2367:37: missing space in the source
+
+This part of the code
+  'ℝ)^m
+  '
+should be written as
+  'ℝ) ^ m'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2368:33: missing space in the source
+
+This part of the code
+  'val‖^2 *
+'
+should be written as
+  'val‖ ^ 2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2369:36: missing space in the source
+
+This part of the code
+  '1/(2 :'
+should be written as
+  '1 / (2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2369:44: missing space in the source
+
+This part of the code
+  'ℝ)^m))).toClm'
+should be written as
+  'ℝ) ^ m))).toClm'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2370:36: missing space in the source
+
+This part of the code
+  '1/(2 :'
+should be written as
+  '1 / (2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2370:44: missing space in the source
+
+This part of the code
+  'ℝ)^m))).toClm'
+should be written as
+  'ℝ) ^ m))).toClm'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2465:8: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2597:14: This simp argument is unused:
+  this
+
+Hint: Omit it from the simp argument list.
+  simp [ht,̵ ̵t̵h̵i̵s̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:2752:8: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3028:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3057:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3054:48: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3054:62: 'ring_nf' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3070:48: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3070:62: 'ring_nf' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3054:48: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3054:62: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3070:48: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3070:62: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3155:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3354:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3643:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3810:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3889:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4035:8: unused variable `NN`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4060:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4112:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4119:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4563:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4562:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4584:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4583:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4624:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4654:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4734:8: This simp argument is unused:
+  ContinuousLinearMap.zero_comp
+
+Hint: Omit it from the simp argument list.
+  simp [Set.mem_inter_iff, hS, hT, OrthogonalProjection.id, OrthogonalProjection.zero,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵m̵p̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵z̵e̵r̵o̵_̵c̵o̵m̵p̵]̵C̲o̲n̲t̲i̲n̲u̲o̲u̲s̲L̲i̲n̲e̲a̲r̲M̲a̲p̲.̲c̲o̲m̲p̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4800:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4798:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4847:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4849:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:52:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:54:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:64:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2718/2780] Replayed PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration
+info: PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean:152:0: @lintegral_indicator_scalarPVMMeasure : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (x : H) (a b : ℝ),
+  ∫⁻ (t : ℝ), (Ico a b).indicator (fun x ↦ 1) t ∂E.scalarPVMMeasure x = (E.scalarPVMMeasure x) (Ico a b)
+info: PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean:195:0: @lintegral_simpleFun_scalarPVMMeasure : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (x : H) (n : ℕ) (a : ℕ → ℝ) (c : ℕ → ℝ≥0∞),
+  Monotone a →
+    ∫⁻ (t : ℝ), ∑ k ∈ Finset.range n, c k * (Ico (a k) (a (k + 1))).indicator (fun x ↦ 1) t ∂E.scalarPVMMeasure x =
+      ∑ k ∈ Finset.range n, c k * (E.scalarPVMMeasure x) (Ico (a k) (a (k + 1)))
+info: PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean:279:0: @lintegral_stepFun_eq_sum_scalarPVM : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (y : H) (f : ℝ → ℝ) (n : ℕ),
+  ∫⁻ (t : ℝ), stepFunTrunc f n t ∂E.scalarPVMMeasure y =
+    ∑ k ∈ Finset.range (2 * n * 2 ^ n),
+      ENNReal.ofReal (f (dyadicLeft n k)) * (E.scalarPVMMeasure y) (Ico (dyadicLeft n k) (dyadicLeft n (k + 1)))
+warning: PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean:69:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean:71:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean:72:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean:89:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean:92:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2889/2962] Replayed PhysProof.Analysis.SpectralTheory.PVMBridge
+warning: PhysProof/Analysis/SpectralTheory/PVMBridge.lean:370:5: unused variable `hf`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Analysis/SpectralTheory/PVMBridge.lean:406:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/PVMBridge.lean:1002:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                    ↓
+  ⏎    rw [star_resolventAtI_eq_resolventAtNegI hsa]⏎⏎  -- The domain elements match⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Analysis/SpectralTheory/PVMBridge.lean:1009:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                   ↓
+  ⏎    exact hSy_eq⏎⏎  rw [hdom_eq]⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Analysis/SpectralTheory/PVMBridge.lean:1011:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                 ↓
+  ⏎  rw [hdom_eq]⏎⏎  -- Now need: T(R(-i)(R_i y)) = R_i y - i · R(-i)(R_i y)⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Analysis/SpectralTheory/PVMBridge.lean:1025:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                   ↓
+  ⏎    exact hx'_eq⏎⏎  rw [hcoe_eq]⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Analysis/SpectralTheory/PVMBridge.lean:1968:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/SpectralTheory/PVMBridge.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/PVMBridge.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/PVMBridge.lean:63:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/PVMBridge.lean:65:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/PVMBridge.lean:66:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/PVMBridge.lean:114:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/PVMBridge.lean:120:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2896/2962] Replayed PhysProof.Analysis.UnboundedOperator.ClampedIntegral
+warning: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:603:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:620:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:663:0: clampId : ℕ → ℝ → ℂ
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:664:0: clampId_continuous : ∀ (N : ℕ), Continuous (clampId N)
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:665:0: norm_clampId_le : ∀ (N : ℕ) (t : ℝ), ‖clampId N t‖ ≤ ↑N
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:666:0: norm_clampId_le_abs : ∀ (N : ℕ) (t : ℝ), ‖clampId N t‖ ≤ |t|
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:667:0: clampId_of_abs_le : ∀ (N : ℕ) {t : ℝ}, |t| ≤ ↑N → clampId N t = ↑t
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:668:0: norm_sub_clampId_le_abs : ∀ (N : ℕ) (t : ℝ), ‖↑t - clampId N t‖ ≤ |t|
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:669:0: clampId_conj_mul_re_nonneg : ∀ (n m : ℕ), n ≤ m → ∀ (t : ℝ), 0 ≤ ((starRingEnd ℂ) (clampId n t) * clampId m t).re
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:670:0: clampId_normSq_le_conj_mul_re : ∀ (n m : ℕ),
+  n ≤ m → ∀ (t : ℝ), (clampId n t).re ^ 2 + (clampId n t).im ^ 2 ≤ ((starRingEnd ℂ) (clampId n t) * clampId m t).re
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:671:0: clampId_conj_mul_sub_re_nonneg : ∀ (n m : ℕ),
+  n ≤ m → ∀ (t : ℝ), 0 ≤ (((fun s ↦ (starRingEnd ℂ) (clampId n s)) * (clampId m - clampId n)) t).re
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:672:0: @clampIntegral : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → ProjectionValuedMeasure H → ℕ → H →L[ℂ] H
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:673:0: @norm_sq_le_re_inner_clampIntegral : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) {n m : ℕ},
+  n ≤ m → ∀ (x : H), ‖(E.clampIntegral n) x‖ ^ 2 ≤ RCLike.re (inner ℂ ((E.clampIntegral n) x) ((E.clampIntegral m) x))
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:674:0: @norm_clampIntegral_mono : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) {n m : ℕ},
+  n ≤ m → ∀ (x : H), ‖(E.clampIntegral n) x‖ ≤ ‖(E.clampIntegral m) x‖
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:675:0: @cauchySeq_clampIntegrals : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (x : H),
+  BddAbove (range fun N ↦ ‖(E.clampIntegral N) x‖) → CauchySeq fun N ↦ (E.clampIntegral N) x
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:676:0: @clampDomain : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → ProjectionValuedMeasure H → Submodule ℂ H
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:677:0: @proj_window_mem_clampDomain : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (N : ℕ) (x : H),
+  (E.proj (Ico (-↑N) ↑N)).toClm x ∈ E.clampDomain
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:678:0: @clampDomain_dense : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H), Dense ↑E.clampDomain
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:679:0: @clampLinearMap : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → (E : ProjectionValuedMeasure H) → ↥E.clampDomain →ₗ[ℂ] H
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:680:0: @clampedIntegralUnbounded : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → ProjectionValuedMeasure H → UnboundedOperator H
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:681:0: @mem_clampDomain_iff : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (x : H),
+  x ∈ E.clampedIntegralUnbounded.domain ↔ BddAbove (range fun N ↦ ‖(E.clampIntegral N) x‖)
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:682:0: @clampedIntegralUnbounded_apply_eq_of_tendsto : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (x : H)
+  (hx : x ∈ E.clampedIntegralUnbounded.domain) {l : H},
+  Tendsto (fun N ↦ (E.clampIntegral N) x) atTop (nhds l) → E.clampedIntegralUnbounded.toFun ⟨x, hx⟩ = l
+warning: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:700:8: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:885:0: @SpectralMeasure.RepresentsC : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → (T : UnboundedOperator H) → (hsa : T.IsSelfAdjoint) → SpectralMeasure T hsa → Prop
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:952:0: @clampedIntegralUnbounded_eq_of_representsC : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : UnboundedOperator H)
+  (E₁ E₂ : ProjectionValuedMeasure H),
+  PVMRepresentsC T E₁ →
+    PVMRepresentsC T E₂ →
+      ∀ x ∈ T.domain,
+        ∀ (hxE₁ : x ∈ E₁.clampedIntegralUnbounded.domain) (hxE₂ : x ∈ E₂.clampedIntegralUnbounded.domain),
+          E₁.clampedIntegralUnbounded.toFun ⟨x, hxE₁⟩ = E₂.clampedIntegralUnbounded.toFun ⟨x, hxE₂⟩
+info: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:969:0: @clampedIntegralUnbounded_domain_eq_of_representsC : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : UnboundedOperator H)
+  (E₁ E₂ : ProjectionValuedMeasure H),
+  PVMRepresentsC T E₁ → PVMRepresentsC T E₂ → ↑E₁.clampedIntegralUnbounded.domain = ↑E₂.clampedIntegralUnbounded.domain
+warning: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:77:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:78:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:79:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:91:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:100:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:102:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:103:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:109:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2897/2962] Replayed PhysProof.Analysis.UnboundedOperator.SpectralTheorem
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:516:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:567:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:574:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:596:20: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:934:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1131:38: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1131:38: Try this:
+  [apply] simp only [Complex.ofReal_im, ne_eq]
+info: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1131:44: 'exact hz.symm' uses '⊢'!
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1128:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1173:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1172:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1206:4: 'simp [Complex.sub_im, Complex.ofReal_im] at hcim' is a flexible tactic modifying 'hcim'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1207:4: 'exact hz hcim' uses 'hcim'!
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1550:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1633:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1636:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1788:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1812:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1824:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1883:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1935:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1944:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1959:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1960:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1961:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:36:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:38:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:88:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:89:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:108:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:110:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:162:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:164:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2898/2962] Replayed PhysProof.Analysis.UnboundedOperator.BorelPVM
+info: PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:1203:0: @BorelPVM.scalarPVMMeasureB : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BorelPVM H → H → Measure ℝ
+info: PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:1204:0: @BorelPVM.offDiagComplexMeasureB : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BorelPVM H → H → H → ComplexMeasure ℝ
+info: PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:1205:0: @BorelPVM.offDiagIntegralB : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BorelPVM H → (ℝ → ℂ) → H → H → ℂ
+info: PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:1206:0: @BorelPVM.stepApprox : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BorelPVM H → (ℝ → ℂ) → ℕ → H →L[ℂ] H
+info: PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:1207:0: @ProjectionValuedMeasure.toBorelPVM : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → ProjectionValuedMeasure H → BorelPVM H
+warning: PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:73:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:74:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:75:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:83:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2899/2962] Replayed PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration
+warning: PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean:237:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean:305:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean:491:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean:1458:66: missing space in the source
+
+This part of the code
+  '2^n) :'
+should be written as
+  '2 ^ n)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2900/2962] Replayed PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:402:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:528:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2062:0: @offDiagIntegralB_zero : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (x y : H), E.offDiagIntegralB (fun x ↦ 0) x y = 0
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2063:0: @offDiagIntegralB_smul : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (c : ℂ) (f : ℝ → ℂ) (x y : H),
+  E.offDiagIntegralB (fun t ↦ c • f t) x y = c • E.offDiagIntegralB f x y
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2064:0: @offDiagIntegralB_neg : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) (x y : H),
+  E.offDiagIntegralB (fun t ↦ -f t) x y = -E.offDiagIntegralB f x y
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2065:0: @offDiagIntegralB_add_of_bounded : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f g : ℝ → ℂ) (x y : H) {Cf Cg : ℝ},
+  Measurable f →
+    Measurable g →
+      (∀ (t : ℝ), ‖f t‖ ≤ Cf) →
+        (∀ (t : ℝ), ‖g t‖ ≤ Cg) →
+          E.offDiagIntegralB (fun t ↦ f t + g t) x y = E.offDiagIntegralB f x y + E.offDiagIntegralB g x y
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2066:0: @offDiagIntegralB_sub_of_bounded : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f g : ℝ → ℂ) (x y : H) {Cf Cg : ℝ},
+  Measurable f →
+    Measurable g →
+      (∀ (t : ℝ), ‖f t‖ ≤ Cf) →
+        (∀ (t : ℝ), ‖g t‖ ≤ Cg) →
+          E.offDiagIntegralB (fun t ↦ f t - g t) x y = E.offDiagIntegralB f x y - E.offDiagIntegralB g x y
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2067:0: @offDiagOpB_zero : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {C : ℝ} (hm : Measurable fun x ↦ 0) (hb : ∀ (_t : ℝ), ‖0‖ ≤ C),
+  E.offDiagOpB (fun x ↦ 0) hm hb = 0
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2068:0: @offDiagOpB_add : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f g : ℝ → ℂ) {Cf Cg Cs : ℝ} (hmf : Measurable f)
+  (hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf) (hmg : Measurable g) (hbg : ∀ (t : ℝ), ‖g t‖ ≤ Cg) (hms : Measurable fun t ↦ f t + g t)
+  (hbs : ∀ (t : ℝ), ‖f t + g t‖ ≤ Cs),
+  E.offDiagOpB (fun t ↦ f t + g t) hms hbs = E.offDiagOpB f hmf hbf + E.offDiagOpB g hmg hbg
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2069:0: @offDiagOpB_const_smul : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (c : ℂ) (f : ℝ → ℂ) {C Cs : ℝ} (hm : Measurable f)
+  (hb : ∀ (t : ℝ), ‖f t‖ ≤ C) (hms : Measurable fun t ↦ c • f t) (hbs : ∀ (t : ℝ), ‖c • f t‖ ≤ Cs),
+  E.offDiagOpB (fun t ↦ c • f t) hms hbs = c • E.offDiagOpB f hm hb
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2070:0: @offDiagOpB_neg : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C Cn : ℝ} (hm : Measurable f) (hb : ∀ (t : ℝ), ‖f t‖ ≤ C)
+  (hmn : Measurable fun t ↦ -f t) (hbn : ∀ (t : ℝ), ‖-f t‖ ≤ Cn),
+  E.offDiagOpB (fun t ↦ -f t) hmn hbn = -E.offDiagOpB f hm hb
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2071:0: @offDiagOpB_sub : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f g : ℝ → ℂ) {Cf Cg Cs : ℝ} (hmf : Measurable f)
+  (hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf) (hmg : Measurable g) (hbg : ∀ (t : ℝ), ‖g t‖ ≤ Cg) (hms : Measurable fun t ↦ f t - g t)
+  (hbs : ∀ (t : ℝ), ‖f t - g t‖ ≤ Cs),
+  E.offDiagOpB (fun t ↦ f t - g t) hms hbs = E.offDiagOpB f hmf hbf - E.offDiagOpB g hmg hbg
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2073:0: @integral_scalarPVMMeasureB_simpleFunc : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (v : H) (s : SimpleFunc ℝ ℂ),
+  ∫ (t : ℝ), s t ∂E.scalarPVMMeasureB v = ∑ c ∈ s.range, ↑((E.scalarPVMMeasureB v) (⇑s ⁻¹' {c})).toReal * c
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2074:0: @offDiagIntegralB_simpleFunc : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (s : SimpleFunc ℝ ℂ) (x y : H),
+  E.offDiagIntegralB (⇑s) x y = ∑ c ∈ s.range, c * inner ℂ x ((E.proj (⇑s ⁻¹' {c}) ⋯).toClm y)
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2075:0: @sum_norm_sq_proj_fiber_le : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (s : SimpleFunc ℝ ℂ) (x : H),
+  ∑ c ∈ s.range, ‖(E.proj (⇑s ⁻¹' {c}) ⋯).toClm x‖ ^ 2 ≤ ‖x‖ ^ 2
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2076:0: @norm_offDiagIntegralB_simpleFunc_le : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (s : SimpleFunc ℝ ℂ) {C : ℝ},
+  (∀ (t : ℝ), ‖s t‖ ≤ C) → ∀ (x y : H), ‖E.offDiagIntegralB (⇑s) x y‖ ≤ C * ‖x‖ * ‖y‖
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2077:0: @tendsto_integral_scalarPVMMeasureB_approxBounded : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : BorelPVM H) (v : H) {f : ℝ → ℂ} {C : ℝ}
+  (hf_meas : Measurable f),
+  (∀ (t : ℝ), ‖f t‖ ≤ C) →
+    Tendsto (fun n ↦ ∫ (t : ℝ), (⋯.approxBounded C n) t ∂E.scalarPVMMeasureB v) atTop
+      (nhds (∫ (t : ℝ), f t ∂E.scalarPVMMeasureB v))
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2078:0: @tendsto_offDiagIntegralB_approxBounded : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : BorelPVM H) {f : ℝ → ℂ} {C : ℝ}
+  (hf_meas : Measurable f),
+  (∀ (t : ℝ), ‖f t‖ ≤ C) →
+    ∀ (x y : H),
+      Tendsto (fun n ↦ E.offDiagIntegralB (⇑(⋯.approxBounded C n)) x y) atTop (nhds (E.offDiagIntegralB f x y))
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2079:0: @norm_offDiagIntegralB_le_sharp : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {f : ℝ → ℂ} {C : ℝ},
+  Measurable f → (∀ (t : ℝ), ‖f t‖ ≤ C) → ∀ (x y : H), ‖E.offDiagIntegralB f x y‖ ≤ C * ‖x‖ * ‖y‖
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2080:0: @norm_offDiagRightCLMB_le_sharp : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (x : H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C), ‖E.offDiagRightCLMB x f hf_meas hf_bdd‖ ≤ C * ‖x‖
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2081:0: @norm_offDiagSesqB_le_sharp : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C), ‖E.offDiagSesqB f hf_meas hf_bdd‖ ≤ C
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2082:0: @norm_offDiagOpB_apply_le_sharp : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C) (y : H), ‖(E.offDiagOpB f hf_meas hf_bdd) y‖ ≤ C * ‖y‖
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2083:0: @norm_offDiagOpB_le_sharp : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C), ‖E.offDiagOpB f hf_meas hf_bdd‖ ≤ C
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2085:0: @offDiagRightCLMB : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        BorelPVM H → H → (f : ℝ → ℂ) → {C : ℝ} → Measurable f → (∀ (t : ℝ), ‖f t‖ ≤ C) → H →L[ℂ] ℂ
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2086:0: @offDiagSesqB : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        BorelPVM H → (f : ℝ → ℂ) → {C : ℝ} → Measurable f → (∀ (t : ℝ), ‖f t‖ ≤ C) → H →L⋆[ℂ] H →L[ℂ] ℂ
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2087:0: @offDiagOpB : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        BorelPVM H → (f : ℝ → ℂ) → {C : ℝ} → Measurable f → (∀ (t : ℝ), ‖f t‖ ≤ C) → H →L[ℂ] H
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2088:0: @offDiagOpB_inner : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C) (x y : H), inner ℂ x ((E.offDiagOpB f hf_meas hf_bdd) y) = E.offDiagIntegralB f x y
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2089:0: @eq_offDiagOpB_of_inner : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C) (T : H →L[ℂ] H),
+  (∀ (x y : H), inner ℂ x (T y) = E.offDiagIntegralB f x y) → T = E.offDiagOpB f hf_meas hf_bdd
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2090:0: @norm_offDiagOpB_le : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C), ‖E.offDiagOpB f hf_meas hf_bdd‖ ≤ 2 * C
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2091:0: @offDiagOpB_indicator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {S : Set ℝ} (hS : MeasurableSet S) {C : ℝ}
+  (hm : Measurable fun t ↦ S.indicator (fun x ↦ 1) t) (hb : ∀ (t : ℝ), ‖S.indicator (fun x ↦ 1) t‖ ≤ C),
+  E.offDiagOpB (fun t ↦ S.indicator (fun x ↦ 1) t) hm hb = (E.proj S hS).toClm
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2093:0: @offDiagIntegralB_self : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) (x : H),
+  E.offDiagIntegralB f x x = ∫ (t : ℝ), f t ∂E.scalarPVMMeasureB x
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2094:0: @inner_offDiagOpB_self : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hm : Measurable f) (hb : ∀ (t : ℝ), ‖f t‖ ≤ C)
+  (x : H), inner ℂ x ((E.offDiagOpB f hm hb) x) = ∫ (t : ℝ), f t ∂E.scalarPVMMeasureB x
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2095:0: @integral_scalarPVMMeasureB_tendsto_of_dominated : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : BorelPVM H) (v : H) {g : ℕ → ℝ → ℂ} {G : ℝ → ℂ}
+  {C : ℝ},
+  (∀ (n : ℕ), Measurable (g n)) →
+    (∀ (n : ℕ) (t : ℝ), ‖g n t‖ ≤ C) →
+      (∀ (t : ℝ), Tendsto (fun n ↦ g n t) atTop (nhds (G t))) →
+        Tendsto (fun n ↦ ∫ (t : ℝ), g n t ∂E.scalarPVMMeasureB v) atTop (nhds (∫ (t : ℝ), G t ∂E.scalarPVMMeasureB v))
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2096:0: @offDiagIntegralB_tendsto_of_dominated : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {g : ℕ → ℝ → ℂ} {G : ℝ → ℂ} {C : ℝ},
+  (∀ (n : ℕ), Measurable (g n)) →
+    (∀ (n : ℕ) (t : ℝ), ‖g n t‖ ≤ C) →
+      (∀ (t : ℝ), Tendsto (fun n ↦ g n t) atTop (nhds (G t))) →
+        ∀ (x y : H), Tendsto (fun n ↦ E.offDiagIntegralB (g n) x y) atTop (nhds (E.offDiagIntegralB G x y))
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2097:0: @offDiagOpB_tendsto_weak : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {g : ℕ → ℝ → ℂ} {G : ℝ → ℂ} {C : ℝ} (hmeas : ∀ (n : ℕ), Measurable (g n))
+  (hbdd : ∀ (n : ℕ) (t : ℝ), ‖g n t‖ ≤ C) (hmG : Measurable G) (hbG : ∀ (t : ℝ), ‖G t‖ ≤ C),
+  (∀ (t : ℝ), Tendsto (fun n ↦ g n t) atTop (nhds (G t))) →
+    ∀ (x y : H),
+      Tendsto (fun n ↦ inner ℂ x ((E.offDiagOpB (g n) ⋯ ⋯) y)) atTop (nhds (inner ℂ x ((E.offDiagOpB G hmG hbG) y)))
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2098:0: @offDiagOpB_congr : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {f₁ f₂ : ℝ → ℂ},
+  f₁ = f₂ →
+    ∀ {C₁ C₂ : ℝ} (m₁ : Measurable f₁) (b₁ : ∀ (t : ℝ), ‖f₁ t‖ ≤ C₁) (m₂ : Measurable f₂) (b₂ : ∀ (t : ℝ), ‖f₂ t‖ ≤ C₂),
+      E.offDiagOpB f₁ m₁ b₁ = E.offDiagOpB f₂ m₂ b₂
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2099:0: @proj_idemB : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]
+  (E : BorelPVM H) {S : Set ℝ} (hS : MeasurableSet S) (v : H),
+  (E.proj S hS).toClm ((E.proj S hS).toClm v) = (E.proj S hS).toClm v
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2100:0: @proj_mul_complB : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {S : Set ℝ} (hS : MeasurableSet S) (v : H),
+  (E.proj S hS).toClm ((E.proj Sᶜ ⋯).toClm v) = 0
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2101:0: @proj_compl_mulB : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {S : Set ℝ} (hS : MeasurableSet S) (v : H),
+  (E.proj Sᶜ ⋯).toClm ((E.proj S hS).toClm v) = 0
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2102:0: @offDiagOpB_proj_sandwich : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (g : ℝ → ℂ) {C : ℝ} (hm : Measurable g) (hb : ∀ (t : ℝ), ‖g t‖ ≤ C)
+  {S : Set ℝ} (hS : MeasurableSet S) (hms : Measurable fun t ↦ S.indicator (fun x ↦ 1) t * g t)
+  (hbs : ∀ (t : ℝ), ‖S.indicator (fun x ↦ 1) t * g t‖ ≤ C),
+  (E.proj S hS).toClm.comp ((E.offDiagOpB g hm hb).comp (E.proj S hS).toClm) =
+    E.offDiagOpB (fun t ↦ S.indicator (fun x ↦ 1) t * g t) hms hbs
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2103:0: @offDiagOpB_proj_right_of : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (g : ℝ → ℂ) {C : ℝ} (hm : Measurable g) (hb : ∀ (t : ℝ), ‖g t‖ ≤ C)
+  {S : Set ℝ} (hS : MeasurableSet S) (hms : Measurable fun t ↦ S.indicator (fun x ↦ 1) t * g t)
+  (hbs : ∀ (t : ℝ), ‖S.indicator (fun x ↦ 1) t * g t‖ ≤ C),
+  (E.offDiagOpB g hm hb).comp (E.proj S hS).toClm = E.offDiagOpB (fun t ↦ S.indicator (fun x ↦ 1) t * g t) hms hbs
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2104:0: @offDiagOpB_proj_left_of : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (g : ℝ → ℂ) {C : ℝ} (hm : Measurable g) (hb : ∀ (t : ℝ), ‖g t‖ ≤ C)
+  {S : Set ℝ} (hS : MeasurableSet S) (hms : Measurable fun t ↦ S.indicator (fun x ↦ 1) t * g t)
+  (hbs : ∀ (t : ℝ), ‖S.indicator (fun x ↦ 1) t * g t‖ ≤ C),
+  (E.proj S hS).toClm.comp (E.offDiagOpB g hm hb) = E.offDiagOpB (fun t ↦ S.indicator (fun x ↦ 1) t * g t) hms hbs
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2105:0: @offDiagOpB_commutes_proj : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (g : ℝ → ℂ) {C : ℝ} (hm : Measurable g) (hb : ∀ (t : ℝ), ‖g t‖ ≤ C)
+  {S : Set ℝ} (hS : MeasurableSet S),
+  (E.proj S hS).toClm.comp (E.offDiagOpB g hm hb) = (E.offDiagOpB g hm hb).comp (E.proj S hS).toClm
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2106:0: @offDiagOpB_mul_const_indicator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) (c : ℂ) {S : Set ℝ},
+  MeasurableSet S →
+    ∀ {Cf Cg Cp : ℝ} (hmf : Measurable f) (hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf)
+      (hmg : Measurable fun t ↦ S.indicator (fun x ↦ c) t) (hbg : ∀ (t : ℝ), ‖S.indicator (fun x ↦ c) t‖ ≤ Cg)
+      (hmp : Measurable fun t ↦ S.indicator (fun x ↦ c) t * f t)
+      (hbp : ∀ (t : ℝ), ‖S.indicator (fun x ↦ c) t * f t‖ ≤ Cp),
+      (E.offDiagOpB f hmf hbf).comp (E.offDiagOpB (fun t ↦ S.indicator (fun x ↦ c) t) hmg hbg) =
+        E.offDiagOpB (fun t ↦ S.indicator (fun x ↦ c) t * f t) hmp hbp
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2107:0: @MulThroughB : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BorelPVM H → SimpleFunc ℝ ℂ → Prop
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2108:0: @mulThroughB_all : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (s : SimpleFunc ℝ ℂ), E.MulThroughB s
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2109:0: @offDiagOpB_mul : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f g : ℝ → ℂ) {Cf Cg Cp : ℝ} (hmf : Measurable f)
+  (hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf) (hmg : Measurable g) (hbg : ∀ (t : ℝ), ‖g t‖ ≤ Cg) (hmp : Measurable fun t ↦ g t * f t)
+  (hbp : ∀ (t : ℝ), ‖g t * f t‖ ≤ Cp),
+  (E.offDiagOpB f hmf hbf).comp (E.offDiagOpB g hmg hbg) = E.offDiagOpB (fun t ↦ g t * f t) hmp hbp
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2110:0: @offDiagOpB_comm : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f g : ℝ → ℂ) {Cf Cg : ℝ} (hmf : Measurable f)
+  (hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf) (hmg : Measurable g) (hbg : ∀ (t : ℝ), ‖g t‖ ≤ Cg),
+  (E.offDiagOpB f hmf hbf).comp (E.offDiagOpB g hmg hbg) = (E.offDiagOpB g hmg hbg).comp (E.offDiagOpB f hmf hbf)
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2111:0: @offDiagOpB_const : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (c : ℂ) {C : ℝ} (hm : Measurable fun x ↦ c) (hb : ∀ (_t : ℝ), ‖c‖ ≤ C),
+  E.offDiagOpB (fun x ↦ c) hm hb = c • 1
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2112:0: @offDiagOpB_adjoint_comp_self : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C Cp : ℝ} (hm : Measurable f) (hb : ∀ (t : ℝ), ‖f t‖ ≤ C)
+  (hmp : Measurable fun t ↦ ↑(‖f t‖ ^ 2)) (hbp : ∀ (t : ℝ), ‖↑(‖f t‖ ^ 2)‖ ≤ Cp),
+  (ContinuousLinearMap.adjoint (E.offDiagOpB f hm hb)).comp (E.offDiagOpB f hm hb) =
+    E.offDiagOpB (fun t ↦ ↑(‖f t‖ ^ 2)) hmp hbp
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2113:0: @norm_offDiagOpB_apply_sq : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hm : Measurable f) (hb : ∀ (t : ℝ), ‖f t‖ ≤ C)
+  (x : H), ‖(E.offDiagOpB f hm hb) x‖ ^ 2 = ∫ (t : ℝ), ‖f t‖ ^ 2 ∂E.scalarPVMMeasureB x
+info: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2114:0: @offDiagOpB_indicator_mul : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {S T : Set ℝ} (hS : MeasurableSet S) (hT : MeasurableSet T),
+  (E.offDiagOpB (fun t ↦ S.indicator (fun x ↦ 1) t) ⋯ ⋯).comp (E.offDiagOpB (fun t ↦ T.indicator (fun x ↦ 1) t) ⋯ ⋯) =
+    (E.proj (S ∩ T) ⋯).toClm
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2257:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:2258:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2911/2962] Replayed PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:139:8: automatically included section variable(s) unused in theorem `_private.PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction.0.PhysProof.RMKSpectral.inner_real_smul_right`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:145:8: automatically included section variable(s) unused in theorem `_private.PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction.0.PhysProof.RMKSpectral.inner_real_smul_left`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:368:52: unused variable `t`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:600:0: automatically included section variable(s) unused in theorem `PhysProof.RMKSpectral.diagMass_nonneg`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:680:0: automatically included section variable(s) unused in theorem `PhysProof.RMKSpectral.polarRe_neg_right`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:686:0: automatically included section variable(s) unused in theorem `PhysProof.RMKSpectral.polarRe_zero_right`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:1024:0: automatically included section variable(s) unused in theorem `PhysProof.RMKSpectral.diagMass_empty`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:1435:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:1607:0: automatically included section variable(s) unused in theorem `PhysProof.RMKSpectral.re_inner_cfc_cfc`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:1827:0: automatically included section variable(s) unused in theorem `PhysProof.RMKSpectral.formIntegralOf_coe`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:1831:0: automatically included section variable(s) unused in theorem `PhysProof.RMKSpectral.formIntegralOf_indicator`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:2227:42: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵h̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:2485:0: automatically included section variable(s) unused in theorem `PhysProof.RMKSpectral.orthProj_ext`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:2708:0: automatically included section variable(s) unused in theorem `PhysProof.RMKSpectral.formIntegralOf_symbol_setIntegral`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:2775:37: `innerSL_apply` has been deprecated: Use `innerSL_apply_apply` instead
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:2832:0: automatically included section variable(s) unused in theorem `PhysProof.RMKSpectral.idCut_apply`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:3063:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:3085:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:3451:0: automatically included section variable(s) unused in theorem `PhysProof.RMKSpectral.cfcApply_eq_zero_of_spectrum_zero`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:3542:0: automatically included section variable(s) unused in theorem `PhysProof.RMKSpectral.formIntegralOf_const_mul`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:3565:12: This simp argument is unused:
+  Set.indicator_apply
+
+Hint: Omit it from the simp argument list.
+  simp [S̵e̵t̵.̵i̵n̵d̵i̵c̵a̵t̵o̵r̵_̵a̵p̵p̵l̵y̵,̵ ̵ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:3720:0: @diagMeasure : {H : Type u_3} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BoundedSelfAdjoint H → H → Measure ℝ
+info: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:3721:0: @diagMeasure_integral : ∀ {H : Type u_3} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : BoundedSelfAdjoint H) (v : H) (f : ℝ →C_c ℝ),
+  ∫ (t : ℝ), f t ∂diagMeasure T v = (inner ℂ v ((T.cfcApply ⇑f).toClm v)).re
+info: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:3722:0: @engine_eq : ∀ {μ ρ : Measure ℝ} [IsFiniteMeasure μ] [IsFiniteMeasure ρ],
+  (∀ (f : ℝ →C_c ℝ), ∫ (t : ℝ), f t ∂μ = ∫ (t : ℝ), f t ∂ρ) → μ = ρ
+info: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:3723:0: @diagMeasure_parallelogram : ∀ {H : Type u_3} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : BoundedSelfAdjoint H) [Nontrivial H] (x y : H),
+  diagMeasure T (x + y) + diagMeasure T (x - y) = 2 • diagMeasure T x + 2 • diagMeasure T y
+info: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:3724:0: @diagMeasure_smul : ∀ {H : Type u_3} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : BoundedSelfAdjoint H) [Nontrivial H] (c : ℂ) (v : H),
+  diagMeasure T (c • v) = (‖c‖₊ * ‖c‖₊) • diagMeasure T v
+info: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:3725:0: @polarRe : {H : Type u_3} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BoundedSelfAdjoint H → Set ℝ → H → H → ℝ
+info: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:3726:0: @spectralForm : {H : Type u_3} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BoundedSelfAdjoint H → Set ℝ → H → H → ℂ
+info: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:3727:0: @specProj : {H : Type u_3} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → BoundedSelfAdjoint H → [Nontrivial H] → Set ℝ → H →L[ℂ] H
+info: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:3728:0: @inner_specProj_right : ∀ {H : Type u_3} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : BoundedSelfAdjoint H) [inst_3 : Nontrivial H] (S : Set ℝ) (x y : H),
+  inner ℂ x ((specProj T S) y) = spectralForm T S x y
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:98:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:99:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:111:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2912/2962] Replayed PhysProof.Analysis.SpectralTheory.BoundedTransformLift
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:438:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.diagMeasure_gramSqrt`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:496:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:479:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.diagMeasure_gramSqrt_withDensity`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:510:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:516:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.integral_diagMeasure_gramSqrt`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:516:59: unused variable `hg`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:555:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.energy_identity_on_range`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:600:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.energy_identity_on_range_T`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:625:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.energy_identity`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:636:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.energy_integral_lt_top`:
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:708:51: unused variable `ht`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:775:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.norm_cfcApply_truncGram_sq`:
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:904:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.integrable_truncGram_sq`:
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:915:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.integral_truncGram_sq_mono`:
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:923:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.integral_one_diagMeasure`:
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:934:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.integral_truncGram_sq_le`:
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:996:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.norm_cfcApply_sq`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1016:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.cfcApply_truncGram_sub`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1026:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.norm_sub_cfcApply_truncGram_sq`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1036:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.integral_truncGram_sub_sq_le`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1063:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.norm_sub_cfcApply_truncGram_sq_le`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1074:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.bddAbove_integral_truncGram_sq`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1087:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.cauchySeq_cfcApply_truncGram`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1112:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.exists_limit_cfcApply_truncGram`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1145:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.gramSqrt_cfcApply_truncGram`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1161:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.norm_gramSqrt_cfcApply_truncGram_sub_sq`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1184:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.tendsto_integral_companion_defect`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1240:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.tendsto_gramSqrt_cfcApply_truncGram`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1266:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.exists_gramSqrt_eq_of_integrable`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1307:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.scalarPVMMeasureB_lift_eq_map_diagMeasure`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1316:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.integrable_sq_lift_iff`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1330:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.integrable_fwd_sq_of_mem_domain`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1352:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1389:0: automatically included section variable(s) unused in theorem `PhysProof.BoundedTransformLift.mem_domain_iff_integrable_sq`:
+  [Nontrivial H]
+  [Nontrivial H]
+  [Nontrivial H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial H] [Nontrivial H] [Nontrivial H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1387:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1462:43: unused variable `hsa`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:1594:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:102:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:103:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:113:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2915/2962] Replayed PhysProof.Analysis.UnboundedOperator.BoundedMultiplication
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:38:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:54:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:56:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:57:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:65:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:66:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:67:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:69:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:70:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2916/2962] Replayed PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis
+info: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:138:0: @diagOnBasis : {ι : Type u_3} →
+  [Nonempty ι] →
+    {H : Type u_4} →
+      [inst : NormedAddCommGroup H] →
+        [inst_1 : InnerProductSpace ℂ H] →
+          HilbertBasis ι ℂ H → (c : ι → ℂ) → (M : ℝ) → (∀ (i : ι), ‖c i‖ ≤ M) → H →L[ℂ] H
+info: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:139:0: @diagOnBasis_norm_le : ∀ {ι : Type u_3} [inst : Nonempty ι] {H : Type u_4} [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℂ H] (b : HilbertBasis ι ℂ H) (c : ι → ℂ) (M : ℝ) (hM : ∀ (i : ι), ‖c i‖ ≤ M),
+  ‖diagOnBasis b c M hM‖ ≤ M
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:43:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:44:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:45:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:61:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:63:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:64:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:76:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2917/2962] Replayed PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis
+info: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:215:0: @mulLp_spectrum : ∀ {ι : Type u_2} [inst : Nonempty ι] (c : ι → ℂ) (M : ℝ) (hM : ∀ (i : ι), ‖c i‖ ≤ M),
+  spectrum ℂ (mulLp c M hM) = closure (Set.range c)
+info: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:303:0: @diagOnBasis_spectrum : ∀ {ι : Type u_2} [inst : Nonempty ι] {H : Type u_3} [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℂ H] (b : HilbertBasis ι ℂ H) (c : ι → ℂ) (M : ℝ) (hM : ∀ (i : ι), ‖c i‖ ≤ M),
+  spectrum ℂ (diagOnBasis b c M hM) = closure (Set.range c)
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:48:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:49:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:50:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:68:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:70:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:71:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:81:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2918/2962] Replayed PhysProof.Analysis.UnboundedOperator.DiagonalAdjointOnHilbertBasis
+info: PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean:163:0: @mulLp_adjoint : ∀ {ι : Type u_3} [inst : Nonempty ι] (c : ι → ℂ) (M : ℝ) (hM : ∀ (i : ι), ‖c i‖ ≤ M),
+  ContinuousLinearMap.adjoint (mulLp c M hM) = mulLp (fun i ↦ star (c i)) M ⋯
+info: PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean:164:0: @diagOnBasis_isSelfAdjoint : ∀ {ι : Type u_3} [inst : Nonempty ι] {H : Type u_4} [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℂ H] [inst_3 : CompleteSpace H] (b : HilbertBasis ι ℂ H) (c : ι → ℂ) (M : ℝ)
+  (hM : ∀ (i : ι), ‖c i‖ ≤ M), (∀ (i : ι), star (c i) = c i) → IsSelfAdjoint (diagOnBasis b c M hM)
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean:36:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean:38:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean:54:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean:56:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean:57:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean:66:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2919/2962] Replayed PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:117:0: automatically included section variable(s) unused in theorem `PhysProof.UnboundedOperator.indSymbol_apply_mem`:
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:120:0: automatically included section variable(s) unused in theorem `PhysProof.UnboundedOperator.indSymbol_apply_notMem`:
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:180:0: automatically included section variable(s) unused in theorem `PhysProof.UnboundedOperator.eq_of_repr_eq`:
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:319:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+info: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:484:0: @diagPVM : {ι : Type u_3} →
+  [Nonempty ι] →
+    {H : Type u_4} →
+      [inst : NormedAddCommGroup H] →
+        [inst_1 : InnerProductSpace ℂ H] →
+          [inst_2 : CompleteSpace H] → HilbertBasis ι ℂ H → (ι → ℝ) → ProjectionValuedMeasure H
+info: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:485:0: @diagProj_iUnion_disjoint : ∀ {ι : Type u_3} [inst : Nonempty ι] {H : Type u_4} [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℂ H] [inst_3 : CompleteSpace H] (b : HilbertBasis ι ℂ H) (lam : ι → ℝ) (f : ℕ → Set ℝ),
+  Pairwise (Disjoint on f) →
+    ∀ (x : H),
+      Tendsto (fun n ↦ ∑ k ∈ Finset.range n, (diagProj b lam (f k)).toClm x) atTop
+        (nhds ((diagProj b lam (⋃ k, f k)).toClm x))
+info: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:486:0: @tendsto_mulLp_norm_zero : ∀ {ι : Type u_3} [inst : Nonempty ι] (f₀ : ↥(lp (fun x ↦ ℂ) 2)) (χ : ℕ → ι → ℂ)
+  (hbdd : ∀ (n : ℕ) (i : ι), ‖χ n i‖ ≤ 1),
+  (∀ (i : ι), ∃ N, ∀ n ≥ N, χ n i = 0) → Tendsto (fun n ↦ ‖(mulLp (χ n) 1 ⋯) f₀‖) atTop (nhds 0)
+info: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:487:0: @diagPVM_singleton_repr : ∀ {ι : Type u_3} [inst : Nonempty ι] {H : Type u_4} [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℂ H] [inst_3 : CompleteSpace H] (b : HilbertBasis ι ℂ H) (lam : ι → ℝ) (r : ℝ) (x : H)
+  (i : ι), ↑(b.repr (((diagPVM b lam).proj {r}).toClm x)) i = if lam i = r then ↑(b.repr x) i else 0
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:56:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:57:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:76:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:78:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:79:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:89:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2920/2962] Replayed PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus
+info: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:629:0: stepScalar : (ℝ → ℂ) → ℕ → ℝ → ℂ
+info: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:630:0: stepScalar_eq : ∀ (f : ℝ → ℂ) (n : ℕ) (t : ℝ),
+  stepScalar f n t = if t ∈ Set.Ico (-↑n) ↑n then f (↑⌊t * 2 ^ n⌋ / 2 ^ n) else 0
+info: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:631:0: tendsto_stepScalar : ∀ (f : ℝ → ℂ) {t : ℝ}, ContinuousAt f t → Tendsto (fun n ↦ stepScalar f n t) atTop (nhds (f t))
+info: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:632:0: @tendsto_mulLp_norm_zero_of_pointwise : ∀ {ι : Type u_3} [inst : Nonempty ι] (f₀ : ↥(lp (fun x ↦ ℂ) 2)) (χ : ℕ → ι → ℂ)
+  (B : ℝ) (hbdd : ∀ (n : ℕ) (i : ι), ‖χ n i‖ ≤ B),
+  (∀ (i : ι), Tendsto (fun n ↦ χ n i) atTop (nhds 0)) → Tendsto (fun n ↦ ‖(mulLp (χ n) B ⋯) f₀‖) atTop (nhds 0)
+info: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:633:0: @stepApprox_diagPVM_repr : ∀ {ι : Type u_3} [inst : Nonempty ι] {H : Type u_4} [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℂ H] [inst_3 : CompleteSpace H] (b : HilbertBasis ι ℂ H) (lam : ι → ℝ) (f : ℝ → ℂ) (n : ℕ)
+  (x : H) (i : ι), ↑(b.repr (((diagPVM b lam).stepApprox f n) x)) i = stepScalar f n (lam i) * ↑(b.repr x) i
+info: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:634:0: @integralBoundedContinuous_diagPVM : ∀ {ι : Type u_3} [inst : Nonempty ι] {H : Type u_4} [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℂ H] [inst_3 : CompleteSpace H] (b : HilbertBasis ι ℂ H) (lam : ι → ℝ) (f : ℝ → ℂ) (C : ℝ)
+  (hf : ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f),
+  (diagPVM b lam).integralBoundedContinuous f ⋯ hfc = diagOnBasis b (fun i ↦ f (lam i)) C ⋯
+info: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:635:0: @diagProj_gap_window_zero : ∀ {ι : Type u_3} [inst : Nonempty ι] {H : Type u_4} [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℂ H] [inst_3 : CompleteSpace H] (b : HilbertBasis ι ℂ H) (lam : ι → ℝ) {Δ : ℝ},
+  (∀ (i : ι), lam i ∉ Set.Ioo 0 Δ) → ∀ {S : Set ℝ}, S ⊆ Set.Ioo 0 Δ → (diagPVM b lam).proj S = OrthogonalProjection.zero
+info: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:636:0: @diagProj_mass_present : ∀ {ι : Type u_3} [inst : Nonempty ι] {H : Type u_4} [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℂ H] [inst_3 : CompleteSpace H] (b : HilbertBasis ι ℂ H) (lam : ι → ℝ) {Δ : ℝ},
+  (∃ i, lam i ∈ Set.Ici Δ) → (diagPVM b lam).proj (Set.Ici Δ) ≠ OrthogonalProjection.zero
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:79:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:80:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:81:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:101:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:103:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:104:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean:116:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2921/2962] Replayed PhysProof.Analysis.UnboundedOperator.DiagonalMassGap
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean:193:12: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  simp [Complex.s̵t̵a̵r̵_̵d̵e̵f̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean:335:0: @ofContinuousLinearMap_isSelfAdjoint : ∀ {H : Type u_3} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {f : H →L[ℂ] H}, _root_.IsSelfAdjoint f → (ofContinuousLinearMap f).IsSelfAdjoint
+info: PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean:336:0: @diagPVM_hasMassGap : ∀ {H : Type u_3} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {ι : Type u_4} [inst_3 : Nonempty ι] (b : HilbertBasis ι ℂ H) (lam : ι → ℝ) (M : ℝ)
+  (hM : ∀ (i : ι), ‖↑(lam i)‖ ≤ M) (Δ : ℝ),
+  0 < Δ →
+    (∀ (i : ι), lam i ∉ Set.Ioo 0 Δ) →
+      (∃ i, lam i ∈ Set.Ici Δ) → HasMassGap (diagGapOperator b lam M hM) ⋯ (diagSpectralMeasure b lam M hM) Δ
+info: PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean:337:0: @hasMassGap_exists : ∀ {H : Type u_3} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {ι : Type u_4} [Nonempty ι] (b : HilbertBasis ι ℂ H) (Δ : ℝ),
+  0 < Δ → ∃ T, ∃ (hsa : T.IsSelfAdjoint), ∃ E, HasMassGap T hsa E Δ
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean:60:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean:61:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean:62:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean:84:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean:87:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean:97:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2927/2962] Replayed PhysProof.Analysis.SpectralTheory.SpectralUniqueness
+warning: PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean:237:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean:334:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean:352:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean:1327:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean:1333:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2928/2962] Replayed PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:49:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:44:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:54:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:309:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:392:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:397:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:585:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:588:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:591:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:644:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:666:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:673:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:813:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:904:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:910:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:1008:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:1009:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+✖ [2962/2962] Building PhysProof.Analysis.UnboundedOperator.StonesTheorem (303s)
+trace: .> LEAN_PATH=/Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/packages/Cli/.lake/build/lib/lean:/Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/packages/batteries/.lake/build/lib/lean:/Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/packages/Qq/.lake/build/lib/lean:/Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/packages/aesop/.lake/build/lib/lean:/Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/packages/importGraph/.lake/build/lib/lean:/Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/packages/plausible/.lake/build/lib/lean:/Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/packages/mathlib/.lake/build/lib/lean:/Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/packages/quantumInfo/.lake/build/lib/lean:/Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/build/lib/lean /Users/m/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean -o /Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/build/lib/lean/PhysProof/Analysis/UnboundedOperator/StonesTheorem.olean -i /Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/build/lib/lean/PhysProof/Analysis/UnboundedOperator/StonesTheorem.ilean -c /Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/build/ir/PhysProof/Analysis/UnboundedOperator/StonesTheorem.c --setup /Users/m/.codex/worktrees/stone-generator-uniqueness/PhysProof-alpha/.lake/build/ir/PhysProof/Analysis/UnboundedOperator/StonesTheorem.setup.json --json
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:898:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:1194:13: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:1101:4: Unscoped option maxHeartbeats is not allowed:
+Please scope this to individual declarations, as in
+```
+set_option maxHeartbeats in
+-- comment explaining why this is necessary
+example : ... := ...
+```
+
+Note: This linter can be disabled with `set_option linter.style.setOption false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:1076:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:1600:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:1609:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:1652:8: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:1721:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 6400000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:1985:0: @stone_quotient_L2_convergence : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (x : H),
+  Integrable (fun s ↦ s ^ 2) (E.toBorelPVM.scalarPVMMeasureB x) →
+    Filter.Tendsto (fun t ↦ ∫ (s : ℝ), ‖stoneQuotFun t s - ↑s‖ ^ 2 ∂E.toBorelPVM.scalarPVMMeasureB x)
+      (nhdsWithin 0 {0}ᶜ) (nhds 0)
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:1986:0: @stone_quotient_tendsto : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {A : UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : SpectralMeasure A hsa) (x : H)
+  (hx : x ∈ A.domain),
+  Filter.Tendsto (fun t ↦ (↑t * Complex.I)⁻¹ • ((spectralUnitaryGroup E t).toClm x - x)) (nhdsWithin 0 {0}ᶜ)
+    (nhds (A.toFun ⟨x, hx⟩))
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:1987:0: @spectral_stone_quot_conv : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {A : UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : SpectralMeasure A hsa)
+  (G : StronglyContUnitaryGroup H),
+  (∀ (t : ℝ), G.U t = spectralUnitaryGroup E t) →
+    ∀ (x : H) (hx : x ∈ A.domain),
+      ∃ y,
+        Filter.Tendsto (fun t ↦ (↑t * Complex.I)⁻¹ • ((G.U t).toClm x - x)) (nhdsWithin 0 {0}ᶜ) (nhds y) ∧
+          y = A.toFun ⟨x, hx⟩
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2029:5: unused variable `hG`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2187:0: @spectralGenerator_extends_borel : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {A : UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : SpectralMeasure A hsa),
+  SpectralMeasure.RepresentsBorel A hsa E →
+    ∀ (G : StronglyContUnitaryGroup H),
+      (∀ (t : ℝ), G.U t = spectralUnitaryGroup E t) →
+        (∀ (x : H) (hx : x ∈ A.domain),
+            ∃ y,
+              Filter.Tendsto (fun t ↦ (↑t * Complex.I)⁻¹ • ((G.U t).toClm x - x)) (nhdsWithin 0 {0}ᶜ) (nhds y) ∧
+                y = A.toFun ⟨x, hx⟩) →
+          G.generator.IsExtensionOf A
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2188:0: @spectralGenerator_restriction_borel : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {A : UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : SpectralMeasure A hsa),
+  SpectralMeasure.RepresentsBorel A hsa E →
+    ∀ (G : StronglyContUnitaryGroup H),
+      (∀ (t : ℝ), G.U t = spectralUnitaryGroup E t) →
+        (∀ (x : H) (hx : x ∈ A.domain),
+            ∃ y,
+              Filter.Tendsto (fun t ↦ (↑t * Complex.I)⁻¹ • ((G.U t).toClm x - x)) (nhdsWithin 0 {0}ᶜ) (nhds y) ∧
+                y = A.toFun ⟨x, hx⟩) →
+          A.IsExtensionOf G.generator
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2189:0: @stones_theorem_forward_borel : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint) (E : SpectralMeasure A hsa),
+  SpectralMeasure.RepresentsBorel A hsa E →
+    (∀ (G : StronglyContUnitaryGroup H),
+        (∀ (t : ℝ), G.U t = spectralUnitaryGroup E t) →
+          ∀ (x : H) (hx : x ∈ A.domain),
+            ∃ y,
+              Filter.Tendsto (fun t ↦ (↑t * Complex.I)⁻¹ • ((G.U t).toClm x - x)) (nhdsWithin 0 {0}ᶜ) (nhds y) ∧
+                y = A.toFun ⟨x, hx⟩) →
+      ∃ G, G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2190:0: @stones_theorem_forward_borel_unconditional : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
+  (E : SpectralMeasure A hsa),
+  SpectralMeasure.RepresentsBorel A hsa E → ∃ G, G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2314:69: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2440:4: This simp argument is unused:
+  Submodule.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk,̵
+  ̵ ̵ ̵ ̵ ̵S̵u̵b̵m̵o̵d̵u̵l̵e̵.̵c̵o̵e̵_̵m̵k̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2450:27: This simp argument is unused:
+  neg_sub
+
+Hint: Omit it from the simp argument list.
+  simp only [neg_one_smul, n̵e̵g̵_̵s̵u̵b̵,̵ ̵neg_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2450:36: This simp argument is unused:
+  neg_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [neg_one_smul, neg_sub,̵ ̵n̵e̵g̵_̵n̵e̵g̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2281:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2306:8: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2407:8: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2503:15: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:2506:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3219:0: 'PhysProof.stones_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3220:0: 'PhysProof.stones_theorem_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ stones_theorem_bijection_nontrivial_axiom,
+ Quot.sound]
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3225:0: 'PhysProof.StonesBijectionNontrivialProperty.equiv_symm_isSelfAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3226:0: 'PhysProof.StonesBijectionNontrivialProperty.equiv_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3227:0: 'PhysProof.StonesBijectionNontrivialProperty.equiv_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3228:0: 'PhysProof.StonesBijectionNontrivialProperty.equiv_apply_norm_preserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3229:0: 'PhysProof.StonesBijectionNontrivialProperty.equiv_apply_strong_continuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+error: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3238:8: Unknown constant `PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq`
+error: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3239:19: Unknown constant `PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3248:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3255:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:35:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:73:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:88:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:89:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:108:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:114:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Analysis.UnboundedOperator.StonesTheorem
+error: build failed

@@ -1,0 +1,13 @@
+diff --git a/tests/progress-browser.js b/tests/progress-browser.js
+index 05115ba..fc8319e 100644
+--- a/tests/progress-browser.js
++++ b/tests/progress-browser.js
+@@ -30,7 +30,7 @@ async function main() {
+       worker = spawn(process.execPath, [path.join(root, 'dashboard/node_modules/wrangler/bin/wrangler.js'), 'dev', '--port', '18789'], { cwd: path.join(root, 'dashboard'), stdio: 'ignore', detached: true });
+       await ready(base + '/progress');
+     }
+-    const launch = { headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox'] };
++    const launch = { headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--use-gl=swiftshader'] };
+     const config = puppeteer.default.configuration;
+     if (!config.executablePath && config.defaultBrowser === 'chrome' && !config.chrome?.version && !fs.existsSync(puppeteer.executablePath())) {
+       launch.executablePath = puppeteer.executablePath('chrome');

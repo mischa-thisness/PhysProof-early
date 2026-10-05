@@ -1,0 +1,190 @@
+== worktree file == index blob?
+wt aa0592368b63ee30c933e5f1be41634b5a21c954 index 100644 aa0592368b63ee30c933e5f1be41634b5a21c954 0	PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean
+== section/namespace structure lines
+2949:section StonePortB
+2951:open Filter Topology
+2953:namespace BorelPVM
+2955:open ProjectionValuedMeasure (symTrunc symTrunc_measurable symTrunc_norm_le symTrunc_tendsto
+3469:end BorelPVM
+3471:namespace StronglyContUnitaryGroup
+3654:end StronglyContUnitaryGroup
+3708:end StonePortB
+3760:section StoneChecksB
+3781:end StoneChecksB
+3827:section StoneNativeBorelMac
+3831:namespace StronglyContUnitaryGroup
+3875:end StronglyContUnitaryGroup
+4010:namespace BorelPVM
+4012:open Filter
+4036:end BorelPVM
+4048:namespace BorelPVM
+4050:open Filter
+4192:end BorelPVM
+4227:namespace BorelPVM
+4266:end BorelPVM
+4281:namespace BorelPVM
+4318:end BorelPVM
+4361:namespace StronglyContUnitaryGroup
+4412:end StronglyContUnitaryGroup
+4448:end StoneNativeBorelMac
+4886:end PhysProof
+4890:namespace PhysProof
+4935:end PhysProof
+== key declarations
+11:diffRationale: Full Stone correspondence is pure kernel since s913, by two independent in-house routes kept side by side. Canonical route (s913, 2026-09-29, section StonePortB): the Borel-grade group BorelPVM.stoneGro
+55:* `PhysProof.stonesEquivB` — the bijection itself (s913, section `StonePortB`):
+56:  `A ↦ ∫ e^{itλ} dE_A` (`PhysProof.BorelPVM.stoneGroupB`), inverse `G ↦ G.generator`;
+57:  `PhysProof.BorelPVM.generator_stoneGroupB` identifies the generator with `∫ λ dE`,
+61:* `PhysProof.stones_theorem_bijection_nontrivial_axiom` — the nontrivial-case
+69:* Mac-seat native-Borel route (2026-10-03/04, section `StoneNativeBorelMac`), an
+71:  (identified with `stoneGroupB` by `PhysProof.BorelPVM.unitaryGroup_eq_stoneGroupB`),
+182:canonical route (section StonePortB) builds the group from a Borel PVM through the bounded
+186:bijection as stonesEquivB. The Mac seat reached the same theorem independently (2026-10-03
+187:and 2026-10-04, section StoneNativeBorelMac), identifying the generator by maximal
+189:compatibility name stones_theorem_bijection_nontrivial_axiom, an axiom from session 250,
+2858:* **Nontrivial case:** dispatched to `stones_theorem_bijection_nontrivial_axiom`,
+2860:  `_axiom` suffix of the name is historical): the Borel-grade Stone bijection `stonesEquivB`
+2861:  of section `StonePortB` below. An independent second proof of the same statement, by the
+2863:  `StoneNativeBorelMac`.
+2917:The three s913 units that retire `stones_theorem_bijection_nontrivial_axiom` below, built as
+2926:  (`BorelPVM.stoneGroupB`). The symbol-level norm identity
+2928:* **The generator** (f). `(stoneGroupB E).generator = ∫ λ dE` as unbounded operators
+2929:  (`BorelPVM.generator_stoneGroupB`): on `D_id` the Stone quotient converges by dominated
+2937:* **The bijection** (g). `A ↦ stoneGroupB E_A` with `E_A` the Borel PVM of `A`
+2941:  (`stonesEquivB`).
+2949:section StonePortB
+3158:noncomputable def stoneGroupB (E : BorelPVM H) : StronglyContUnitaryGroup H where
+3167:theorem stoneGroupB_U (E : BorelPVM H) (t : ℝ) : (stoneGroupB E).U t = stoneUnitaryB E t := rfl
+3169:theorem stoneGroupB_U_toClm (E : BorelPVM H) (t : ℝ) :
+3170:    ((stoneGroupB E).U t).toClm = stoneOpB E t := rfl
+3174:theorem stoneGroupB_U_toClm_eq_offDiagOpB (E : BorelPVM H) (t : ℝ) :
+3175:    ((stoneGroupB E).U t).toClm
+3179:theorem stoneGroupB_U_toClm_eq_offDiagOpB' (E : BorelPVM H) (t : ℝ) {C : ℝ}
+3181:    ((stoneGroupB E).U t).toClm = offDiagOpB E (expFun t) hm hb :=
+3187:theorem norm_stoneGroupB_apply_sub_unbOpB_sq (E : BorelPVM H) (f : ℝ → ℂ)
+3189:    ‖((stoneGroupB E).U t).toClm x - unbOpB E f hf x‖ ^ 2
+3195:example (E : BorelPVM H) : (stoneGroupB E).U 0 = UnitaryOp.one := (stoneGroupB E).map_zero
+3198:    ((stoneGroupB E).U (s + t)).toClm
+3199:      = ((stoneGroupB E).U s).toClm.comp ((stoneGroupB E).U t).toClm :=
+3200:  (stoneGroupB E).map_add s t
+3202:example (E : BorelPVM H) (t : ℝ) (x : H) : ‖((stoneGroupB E).U t).toClm x‖ = ‖x‖ :=
+3203:  ((stoneGroupB E).U t).norm_apply x
+3208:    ‖((stoneGroupB E).U t).toClm x - ((stoneGroupB E).U s).toClm x‖ ^ 2
+3210:  have h := norm_stoneGroupB_apply_sub_unbOpB_sq E (expFun s) (expFun_measurable s) t
+3216:The generator of `stoneGroupB E` is the Borel unbounded calculus at the identity symbol:
+3217:`(stoneGroupB E).generator = unbOperatorB E idℂ`. Route:
+3220:  quotient symbol `q_t = (it)⁻¹ (e^{itλ} − 1)` (`stoneGroupB_diffQuot_eq_offDiagOpB`,
+3257:theorem stoneGroupB_diffQuot_eq_offDiagOpB (E : BorelPVM H) (t : ℝ) (x : H) :
+3258:    ((t : ℂ) * Complex.I)⁻¹ • (((stoneGroupB E).U t).toClm x - x)
+3269:  have h1 : ((stoneGroupB E).U t).toClm x - x = offDiagOpB E (fun s => expFun t s - 1) hms hbs x := by
+3270:    rw [stoneGroupB_U_toClm_eq_offDiagOpB,
+3329:theorem tendsto_stoneGroupB_diffQuot (E : BorelPVM H) {x : H} (hx : x ∈ unbDomainB E idℂ) :
+3330:    Tendsto (fun t : ℝ => ((t : ℂ) * Complex.I)⁻¹ • (((stoneGroupB E).U t).toClm x - x))
+3334:      ‖((t : ℂ) * Complex.I)⁻¹ • (((stoneGroupB E).U t).toClm x - x)
+3337:    have heq : ∀ t : ℝ, ‖((t : ℂ) * Complex.I)⁻¹ • (((stoneGroupB E).U t).toClm x - x)
+3340:      rw [stoneGroupB_diffQuot_eq_offDiagOpB,
+3352:    (hx : x ∈ unbDomainB E idℂ) : x ∈ (stoneGroupB E).generator.domain :=
+3353:  ⟨unbOpB E idℂ idℂ_measurable x, tendsto_stoneGroupB_diffQuot E hx⟩
+3356:theorem generator_stoneGroupB_apply (E : BorelPVM H) {x : H}
+3357:    (hx : x ∈ (stoneGroupB E).generator.domain) (hx' : x ∈ unbDomainB E idℂ) :
+3358:    (stoneGroupB E).generator.toFun ⟨x, hx⟩ = unbOpB E idℂ idℂ_measurable x :=
+3359:  tendsto_nhds_unique hx.choose_spec (tendsto_stoneGroupB_diffQuot E hx')
+3374:    (hx : x ∈ (stoneGroupB E).generator.domain) : x ∈ unbDomainB E idℂ := by
+3381:      ‖((tn n : ℂ) * Complex.I)⁻¹ • (((stoneGroupB E).U (tn n)).toClm x - x)‖ ^ 2)
+3386:      ‖((tn n : ℂ) * Complex.I)⁻¹ • (((stoneGroupB E).U (tn n)).toClm x - x)‖ ^ 2
+3388:    rw [stoneGroupB_diffQuot_eq_offDiagOpB, norm_offDiagOpB_apply_sq]
+3420:the identity symbol**: `(stoneGroupB E).generator = ∫ λ dE(λ)`, as unbounded operators
+3423:`generator_stoneGroupB_apply` (uniqueness of limits). -/
+3424:theorem generator_stoneGroupB (E : BorelPVM H) :
+3425:    (stoneGroupB E).generator = unbOperatorB E idℂ idℂ_measurable := by
+3432:    show (x, unbOpB E idℂ idℂ_measurable x) = (x, (stoneGroupB E).generator.toFun ⟨x, hx⟩)
+3433:    rw [generator_stoneGroupB_apply E hx (mem_unbDomainB_idℂ_of_mem_generator_domain E hx)]
+3437:    show (x, (stoneGroupB E).generator.toFun ⟨x, mem_generator_domain_of_mem_unbDomainB E hx⟩)
+3439:    rw [generator_stoneGroupB_apply E _ hx]
+3442:theorem generator_stoneGroupB_domain (E : BorelPVM H) (x : H) :
+3443:    x ∈ (stoneGroupB E).generator.domain ↔
+3450:theorem generator_stoneGroupB_isSelfAdjoint (E : BorelPVM H) :
+3451:    (stoneGroupB E).generator.IsSelfAdjoint := by
+3452:  rw [generator_stoneGroupB]
+3458:example (E : BorelPVM H) : (stoneGroupB E).generator.domain = unbDomainB E idℂ := by
+3459:  rw [generator_stoneGroupB]; rfl
+3463:example (E : BorelPVM H) (s : ℝ) (x : (stoneGroupB E).generator.domain) :
+3464:    (stoneGroupB E).generator.toFun
+3465:        ⟨((stoneGroupB E).U s).toClm ↑x, (stoneGroupB E).generator_domain_invariant s ↑x x.property⟩
+3466:      = ((stoneGroupB E).U s).toClm ((stoneGroupB E).generator.toFun x) :=
+3467:  (stoneGroupB E).generator_commutes_value s x
+3669:theorem generator_stoneGroupB_stoneSpectralPVMB [Nontrivial H]
+3671:    (BorelPVM.stoneGroupB (stoneSpectralPVMB A)).generator = A.val := by
+3672:  rw [BorelPVM.generator_stoneGroupB]
+3677:noncomputable def stonesEquivB [Nontrivial H] :
+3679:  toFun A := BorelPVM.stoneGroupB (stoneSpectralPVMB A)
+3681:  left_inv A := Subtype.ext (generator_stoneGroupB_stoneSpectralPVMB A)
+3683:    (generator_stoneGroupB_stoneSpectralPVMB ⟨G.generator, stones_theorem_reverse G⟩)
+3685:theorem stonesEquivB_apply [Nontrivial H] (A : { A : UnboundedOperator H // A.IsSelfAdjoint }) :
+3686:    stonesEquivB A = BorelPVM.stoneGroupB (stoneSpectralPVMB A) := rfl
+3688:theorem stonesEquivB_symm_apply [Nontrivial H] (G : StronglyContUnitaryGroup H) :
+3689:    (stonesEquivB.symm G).val = G.generator := rfl
+3691:/-- The generator of `stonesEquivB A` is `A`. -/
+3692:theorem stonesEquivB_generator [Nontrivial H]
+3694:    (stonesEquivB A).generator = A.val :=
+3695:  generator_stoneGroupB_stoneSpectralPVMB A
+3708:end StonePortB
+3724:    **Proof (s913, charter Layer 1).** `Φ := stonesEquivB` (section `StonePortB` above):
+3727:    `Φ.symm G`); forward generator agreement is `BorelPVM.generator_stoneGroupB` composed with
+3743:    in section `StonePortB` (s913).
+3750:theorem stones_theorem_bijection_nontrivial_axiom
+3755:  exact ⟨stonesEquivB, fun G => (stonesEquivB.symm G).property,
+3756:    fun A => stonesEquivB_generator A⟩
+3764:  stones_theorem_bijection_nontrivial_axiom hH
+3768:    stonesEquivB (stonesEquivB.symm G) = G := stonesEquivB.apply_symm_apply G
+3772:    stonesEquivB.symm (stonesEquivB A) = A := stonesEquivB.symm_apply_apply A
+3787:retired `stones_theorem_bijection_nontrivial_axiom` independently of section `StonePortB` above.
+3793:  `BorelPVM.stoneGroupB` (`expOp_eq_stoneOpB`, `unitaryGroup_eq_stoneGroupB`, both `rfl`), so the
+3795:  the statements of main's `stoneOpB_*`, `tendsto_stoneGroupB_diffQuot` and
+3796:  `generator_stoneGroupB_domain`. `stoneQuotFun_L2` is main's measure-generic
+3798:  `stoneGroupB_diffQuot_eq_offDiagOpB` with another proof of the symbol bound;
+3800:  `stones_theorem_forward_nativeBorel` is the existential form of `stonesEquivB_generator`.
+3807:  second-moment domain from maximality, where `BorelPVM.generator_stoneGroupB` uses Fatou;
+3823:stones_theorem_bijection_nontrivial_axiom` is not carried: its second argument is a theorem on
+3827:section StoneNativeBorelMac
+4008:`norm_offDiagOpB_sub_unbOpB_sq`; here it follows main's copy (section `StonePortB`). -/
+4285:theorem expOp_eq_stoneOpB (E : BorelPVM H) (t : ℝ) : expOp E t = stoneOpB E t := rfl
+4287:/-- The Mac line's group `unitaryGroup` IS main's `stoneGroupB`. -/
+4288:theorem unitaryGroup_eq_stoneGroupB (E : BorelPVM H) : unitaryGroup E = stoneGroupB E := rfl
+4292:    (unitaryGroup E).generator = unbOperatorB E idℂ idℂ_measurable := generator_stoneGroupB E
+4294:    (stoneGroupB E).generator = unbOperatorB E idℂ idℂ_measurable := unitaryGroup_generator E
+4297:      Integrable (fun s : ℝ => s ^ 2) (scalarPVMMeasureB E x) := generator_stoneGroupB_domain E x
+4301:  tendsto_stoneGroupB_diffQuot E hx
+4311:  rw [unitaryGroup_eq_stoneGroupB, stoneGroupB_diffQuot_eq_offDiagOpB]
+4315:#check @expOp_eq_stoneOpB
+4316:#check @unitaryGroup_eq_stoneGroupB
+4343:    (G : StronglyContUnitaryGroup H) (hG : G.generator = A) : G = stonesEquivB ⟨A, hsa⟩ :=
+4344:  StronglyContUnitaryGroup.eq_of_generator_eq _ _ (hG.trans (stonesEquivB_generator ⟨A, hsa⟩).symm)
+4346:-- An equivalence with the generator-agreement clause is `stonesEquivB`: the `Φ` of
+4350:    (hΦ : ∀ A, (Φ A).generator = A.val) : Φ = stonesEquivB :=
+4352:    ((hΦ A).trans (stonesEquivB_generator A).symm)
+4357:`stones_theorem_bijection_nontrivial_axiom` are the declarations; these are the Mac line's
+4445:assert_pure_kernel PhysProof.BorelPVM.expOp_eq_stoneOpB
+4446:assert_pure_kernel PhysProof.BorelPVM.unitaryGroup_eq_stoneGroupB
+4448:end StoneNativeBorelMac
+4452:An attempt was made to decompose `stones_theorem_bijection_nontrivial_axiom`
+4481:   `StronglyContUnitaryGroup.eq_of_generator_eq` (section `StonePortB`); the Mac
+4484:   `StoneNativeBorelMac`).
+4491:3. The bundled axiom `stones_theorem_bijection_nontrivial_axiom` covers
+4499:uniqueness landed; both did in s913 (section `StonePortB`), and
+4500:`stones_theorem_bijection_nontrivial_axiom` is a theorem. The
+4840:      `stones_theorem_bijection_nontrivial_axiom`, a principled
+4842:      name is historical): the Borel-grade Stone bijection `stonesEquivB`
+4864:    exact stones_theorem_bijection_nontrivial_axiom hSub
+4868:  --   Borel-grade Stone bijection `stonesEquivB` since).
+4878:-- axioms beyond the kernel set (stones_theorem_bijection_nontrivial_axiom is a
+4918:assert_no_sorry stones_theorem_bijection_nontrivial_axiom  -- s913: a theorem (name historical)
+4919:assert_no_sorry stonesEquivB
+4920:assert_no_sorry stonesEquivB_generator
+4922:assert_no_sorry BorelPVM.stoneGroupB
+4923:assert_no_sorry BorelPVM.generator_stoneGroupB
+4924:assert_no_sorry BorelPVM.generator_stoneGroupB_isSelfAdjoint
+4928:assert_pure_kernel PhysProof.stones_theorem_bijection_nontrivial_axiom
+4930:assert_pure_kernel PhysProof.stonesEquivB
+4931:assert_pure_kernel PhysProof.BorelPVM.stoneGroupB
+4932:assert_pure_kernel PhysProof.BorelPVM.generator_stoneGroupB

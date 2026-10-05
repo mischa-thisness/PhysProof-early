@@ -1,0 +1,39 @@
+--- MathLibDebt.ours.lean	2026-10-04 16:43:34.719097058 -0600
++++ MathLibDebt.resolved.lean	2026-10-04 16:45:55.934307860 -0600
+@@ -279,6 +279,11 @@
+     -- Phi = stonesEquivB, A to the group of THE Borel PVM of A, inverse the generator
+     -- (stones_theorem_reverse). stones_theorem_unconditional is pure kernel. Pinned from
+     -- the root by assert_axiom_retired + assert_pure_kernel (PhysProof.lean).
++    -- Mac line (s914m, commit 3af4a3c40), merged 2026-10-04: the same axiom was retired there
++    -- independently, by a native BorelPVM exponential calculus, the full generator and domain
++    -- identification, and an independent generator uniqueness. The name carries the s913
++    -- proof above; the Mac construction is kept beside it in the same file under its own
++    -- names (stones_theorem_forward_nativeBorel). One retirement, two proofs.
+     -- Session 345 (Stream D): jost_cpt_theorem decomposed into 4 named
+     -- sub-axioms tracking the four ingredients of Jost's proof
+     -- (forward-tube analyticity, Bargmann-Hall-Wightman, Jost-point
+@@ -775,6 +780,14 @@
+     -- plan named SpectralMeasure.lean at ~200 LOC; the brick landed one module
+     -- lower in the charter's Layer 1 leaf. Pinned from the root by
+     -- assert_axiom_retired + assert_pure_kernel (PhysProof.lean).
++    -- Mac line (commit 32aa06acd, 2026-09-27), merged 2026-10-04: the same support statement
++    -- was proved there independently, and that proof is kept as
++    -- PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean
++    -- (BorelPVM.proj_Ioo_eq_zero_of_off_spectrum, SpectralMeasure.proj_eq_zero_of_off_spectrum):
++    -- bounded-band truncation, the sharp shifted norm estimate, the resolvent inverse bound,
++    -- and scalar measure support. The name carries the s913 proof above. The Mac line had
++    -- kept the name as a string entry of this list for tooling continuity; the merged list
++    -- follows main and drops it, as both lines did for the Stone entry.
+     -- Session 711 registry fix: 20 axioms whose own docstrings open
+     -- "**Mathlib debt axiom**" (sessions 235/239) but which were never
+     -- entered here, so the stratification scanner defaulted them to
+@@ -854,7 +867,8 @@
+       --     on the in-house s635-644 spectral-measure chapter + Stone
+       --     (StonesTheorem.lean). Sister consumer:
+       --     mathlib_debt_spectralMeasure_vanishes_off_spectrum (above;
+-      --     a theorem since s913, not a ledger entry).
++      --     a theorem since s913, not a ledger entry; that is the support
++      --     half only, existence remains this entry's separate debt).
+       --     s771 pricing update: the structures now carry clamp-grade
+       --     `represents` fields (approved prop-2026-07-27-001), so this
+       --     build must also DISCHARGE the ties — the spectralMeasureH /

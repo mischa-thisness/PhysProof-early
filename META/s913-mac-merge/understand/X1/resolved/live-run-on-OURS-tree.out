@@ -1,0 +1,16 @@
+ALL-SETS QUANTIFICATION LINT
+  known (disclosed legacy family): 2 structures, 2 axioms
+  triaged (s739, disposition recorded): 4 structures, 6 axioms
+  NEW findings: 1 structures, 0 axioms
+  [TRIAGED] JointSpectralMeasure: TRANSITIVE + DECORATIVE-PARAM.
+  [TRIAGED] BerryKeatingOperator: TRANSITIVE (via SpectralMeasure) and DECISION-GATED: prop-2026-07-23-002 already proposes retargeting its `represents` field to RepresentsC.
+  [TRIAGED] WightmanTheory: TRANSITIVE (2 hops).
+  [TRIAGED] WickRotation: TRANSITIVE (3 hops, via WightmanTheory).
+  [TRIAGED] wightman_forward_tube_analyticity_axiom: TRANSITIVE via WightmanTheory.
+  [TRIAGED] wightman_reconstruction_antiunitary_axiom: TRANSITIVE via WightmanTheory.
+  [TRIAGED] borchers_wightman_hk_net: TRANSITIVE via WightmanTheory (HaagKastler bridge).
+  [TRIAGED] borchers_wightman_hk_gap_transfer: TRANSITIVE via WightmanTheory.
+  [TRIAGED] WickTwoPointCompatible.placeholder: TRANSITIVE via WightmanTheory (frontier placeholder, Tier-4 honest-opaque pattern).
+  [TRIAGED] constructive_yang_mills_existence_axiom: TRANSITIVE via WightmanTheory — and the site where the decorative-parameter defect is most consequential.
+  [NEW] JointSpectralMeasureB (PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean): wraps flagged structure SpectralMeasure
+  Report: .allsets-quantification-report.json

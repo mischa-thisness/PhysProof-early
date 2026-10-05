@@ -1,0 +1,104 @@
+scratch root: /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/r1v/run1
+
+== P1. extract-heartbeats.py --json ==
+  [ok] merged: exit 0 
+  [ok] theirs2: exit 0 
+  [ok] ours: exit 0 
+  [ok] codex: exit 0 
+  merged: count 684 latest_label 685 latest {"n": 685, "label": "685", "date": "2026-09-28", "time": "16:40", "session": "912", "title": "The full replay finished", "haiku": ""}
+  theirs2: count 678 latest_label 679 latest {"n": 679, "label": "679", "date": "2026-10-04", "time": "16:49", "session": "916", "title": "The next page can answer the previous one", "haiku": ""}
+  [ok] counts 684 / 678
+  [ok] merged feed entries[6:] are JSON-identical to THEIRS2's 678 feed entries (every field)
+  top entry: n=685 session='912' date=2026-09-28 time=16:40 title='The full replay finished' plg={'confidence': 94, 'breaks': None} svg=0B body_md starts '> **Provenance (merged s917, 2026-10-05).** '
+  top entry: n=684 session='912' date=2026-09-28 time=12:40 title='Bounded filters, converging outputs' plg={'confidence': 95, 'breaks': None} svg=0B body_md starts '> **Provenance (merged s917, 2026-10-05).** '
+  top entry: n=683 session='912' date=2026-09-28 time=12:10 title='The cost of checking the full specification' plg={'confidence': 92, 'breaks': None} svg=0B body_md starts '> **Provenance (merged s917, 2026-10-05).** '
+  top entry: n=682 session='912' date=2026-09-28 time=10:42 title='The filter settles; the inspector is still working' plg={'confidence': 92, 'breaks': None} svg=0B body_md starts '> **Provenance (merged s917, 2026-10-05).** '
+  top entry: n=681 session='917' date=2026-09-29 time=11:33 title='the disguise was a derivative' plg={'confidence': 83, 'breaks': None} svg=0B body_md starts '> **Provenance (merged s917, 2026-10-05).** '
+  top entry: n=680 session='917' date=2026-09-29 time=10:52 title='the other ledger' plg={'confidence': 80, 'breaks': None} svg=1685B body_md starts '> **Provenance (merged s917, 2026-10-05).** '
+  [ok] feed 685 vs codex 677: differing fields ['body_md', 'label', 'n'] (expected ['body_md', 'label', 'n'])
+  [ok] feed 685: body_md == provenance line + blank + source body_md
+  [ok] feed 685: session field '912'
+  [ok] feed 684 vs codex 676: differing fields ['body_md', 'label', 'n'] (expected ['body_md', 'label', 'n'])
+  [ok] feed 684: body_md == provenance line + blank + source body_md
+  [ok] feed 684: session field '912'
+  [ok] feed 683 vs codex 675: differing fields ['body_md', 'label', 'n'] (expected ['body_md', 'label', 'n'])
+  [ok] feed 683: body_md == provenance line + blank + source body_md
+  [ok] feed 683: session field '912'
+  [ok] feed 682 vs codex 674: differing fields ['body_md', 'label', 'n'] (expected ['body_md', 'label', 'n'])
+  [ok] feed 682: body_md == provenance line + blank + source body_md
+  [ok] feed 682: session field '912'
+  [ok] feed 681 vs ours 673: differing fields ['body_md', 'label', 'n', 'session'] (expected ['body_md', 'label', 'n', 'session'])
+  [ok] feed 681: body_md == provenance line + blank + source body_md
+  [ok] feed 681: session field '917'
+  [ok] feed 680 vs ours 672: differing fields ['body_md', 'label', 'n', 'session'] (expected ['body_md', 'label', 'n', 'session'])
+  [ok] feed 680: body_md == provenance line + blank + source body_md
+  [ok] feed 680: session field '917'
+  top-20 feed entries by session: {'912': [685, 684, 683, 682, 673, 672, 671], '917': [681, 680], '916': [679], '915': [678], '914': [677, 676], '913': [675, 674], '911': [670], '908': [669], '906': [668, 667], '905': [666]}
+  THEIRS2 top-14 feed entries by session: {'916': [679], '915': [678], '914': [677, 676], '913': [675, 674], '912': [673, 672, 671], '911': [670], '908': [669], '906': [668, 667], '905': [666]}
+  feed order top 16 (n, date, time): [(685, '2026-09-28', '16:40'), (684, '2026-09-28', '12:40'), (683, '2026-09-28', '12:10'), (682, '2026-09-28', '10:42'), (681, '2026-09-29', '11:33'), (680, '2026-09-29', '10:52'), (679, '2026-10-04', '16:49'), (678, '2026-10-04', '14:35'), (677, '2026-10-04', '12:41'), (676, '2026-10-04', '12:23'), (675, '2026-10-03', '18:26'), (674, '2026-10-03', '17:35'), (673, '2026-09-27', '20:45'), (672, '2026-09-27', '19:49'), (671, '2026-09-25', '18:58'), (670, '2026-09-25', '18:10')]
+  adjacent pairs where the entry listed FIRST is OLDER than the one after it: [((682, '2026-09-28', '10:42'), (681, '2026-09-29', '11:33')), ((680, '2026-09-29', '10:52'), (679, '2026-10-04', '16:49'))]
+  same measure on THEIRS2's top 60: [((661, '2026-09-03', '18:04'), (660, '2026-09-18', '19:11'))]
+
+== P2. heartbeat-lint.py ==
+  merged   --strict               exit 1 | • 00:00 backfill stamps: none ✓ | • bodyless: none (all ≥ 25 prose words) ✓ | • PLG MISSING: 1 entry(ies) at/after #400 lack a valid Plain-Language Gloss (analogy + confidence) — #666 | • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2 | • cross-path count: canonical=bash=684 ✓ | • sequence gaps (informational): 5, 6, 7, 48, 140, 141, 175, 183, 184, 185 | • koan backlog: 15 heartbeats since the last distillation (through #670)  ← time to distill into Claude.Nature.md koans
+  theirs2  --strict               exit 1 | • 00:00 backfill stamps: none ✓ | • bodyless: none (all ≥ 25 prose words) ✓ | • PLG MISSING: 2 entry(ies) at/after #400 lack a valid Plain-Language Gloss (analogy + confidence) — #666, #660 | • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2 | • cross-path count: canonical=bash=678 ✓ | • sequence gaps (informational): 5, 6, 7, 48, 140, 141, 175, 183, 184, 185 | • koan backlog: 9 heartbeats since the last distillation (through #670)  ← time to distill into Claude.Nature.md koans
+  ours     --strict               exit 1 | • 00:00 backfill stamps: none ✓ | • bodyless: none (all ≥ 25 prose words) ✓ | • PLG MISSING: 7 entry(ies) at/after #400 lack a valid Plain-Language Gloss (analogy + confidence) — #666, #660, #659, #658, #657, #656, #654 | • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2 | • cross-path count: canonical=bash=672 ✓ | • sequence gaps (informational): 5, 6, 7, 48, 140, 141, 175, 183, 184, 185 | • koan backlog: 3 heartbeats since the last distillation (through #670)
+  codex    --strict               exit 1 | • 00:00 backfill stamps: none ✓ | • bodyless: none (all ≥ 25 prose words) ✓ | • PLG MISSING: 4 entry(ies) at/after #400 lack a valid Plain-Language Gloss (analogy + confidence) — #666, #660, #659, #658 | • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2 | • cross-path count: canonical=bash=676 ✓ | • sequence gaps (informational): 5, 6, 7, 48, 140, 141, 175, 183, 184, 185 | • koan backlog: 7 heartbeats since the last distillation (through #670)
+  merged   --strict --recent 6    exit 0 | • 00:00 backfill stamps: none ✓ | • bodyless: none (all ≥ 25 prose words) ✓ | • PLG (≥#400): none missing ✓ [6/6 recent carry a gloss] | • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2 | • cross-path count: canonical=bash=684 ✓ | • sequence gaps (informational): 5, 6, 7, 48, 140, 141, 175, 183, 184, 185 | • koan backlog: 15 heartbeats since the last distillation (through #670)  ← time to distill into Claude.Nature.md koans
+  merged   --strict --recent 14   exit 0 | • 00:00 backfill stamps: none ✓ | • bodyless: none (all ≥ 25 prose words) ✓ | • PLG (≥#400): none missing ✓ [14/14 recent carry a gloss] | • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2 | • cross-path count: canonical=bash=684 ✓ | • sequence gaps (informational): 5, 6, 7, 48, 140, 141, 175, 183, 184, 185 | • koan backlog: 15 heartbeats since the last distillation (through #670)  ← time to distill into Claude.Nature.md koans
+  merged   --strict --recent 26   exit 1 | • 00:00 backfill stamps: none ✓ | • bodyless: none (all ≥ 25 prose words) ✓ | • PLG MISSING: 2 entry(ies) at/after #400 lack a valid Plain-Language Gloss (analogy + confidence) — #666, #660 | • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2 | • cross-path count: canonical=bash=684 ✓ | • sequence gaps (informational): 5, 6, 7, 48, 140, 141, 175, 183, 184, 185 | • koan backlog: 15 heartbeats since the last distillation (through #670)  ← time to distill into Claude.Nature.md koans
+  theirs2  --strict --recent 20   exit 1 | • 00:00 backfill stamps: none ✓ | • bodyless: none (all ≥ 25 prose words) ✓ | • PLG MISSING: 2 entry(ies) at/after #400 lack a valid Plain-Language Gloss (analogy + confidence) — #666, #660 | • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2 | • cross-path count: canonical=bash=678 ✓ | • sequence gaps (informational): 5, 6, 7, 48, 140, 141, 175, 183, 184, 185 | • koan backlog: 9 heartbeats since the last distillation (through #670)  ← time to distill into Claude.Nature.md koans
+  merged   --check                exit 0 | heartbeat-lint: 684 entries, 0% rote, koan backlog 15; 1 PLG-missing
+  theirs2  --check                exit 0 | heartbeat-lint: 678 entries, 0% rote, koan backlog 9; 2 PLG-missing
+  strict findings: merged ['400', '666'] (exit 1) ; theirs2 ['400', '660', '666'] (exit 1)
+  [ok] every strict finding on merged is already a strict finding on THEIRS2 (no new finding)
+  [ok] merged --strict --recent 6 exits 0 (the six new entries are structurally clean)
+  [ok] cross-path count canonical=bash=684
+  [ok] duplicate-n line identical to THEIRS2's: ['• DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2']
+  gaps line merged: ['• sequence gaps (informational): 5, 6, 7, 48, 140, 141, 175, 183, 184, 185'] | theirs2: ['• sequence gaps (informational): 5, 6, 7, 48, 140, 141, 175, 183, 184, 185']
+  NOTE strict exit: merged 1, theirs2 1, ours 1, codex 1
+
+== P3. extract-heartbeat-signals.py vs R1's heartbeat-signals.merged.json ==
+  [ok] generator exit 0 
+  generated_at: mine 2026-10-05T14:32:46Z ; R1's 2026-10-05T14:22:16Z
+  [ok] JSON equality ignoring generated_at
+  [ok] top-level key order identical: ['version', 'generated_at', 'total_heartbeats', 'total_words', 'most_recent_number', 'recent_20_aggregate', 'heartbeats']
+  [ok] byte comparison line by line: 13264 lines each; differing lines: [(3, b'  "generated_at": "2026-10-05T14:22:16Z",')] (only the generated_at line may differ)
+  totals: total_heartbeats 684 most_recent_number 685 total_words 410008
+  [ok] R1's file: the 678 THEIRS2 rows equal THEIRS2's COMMITTED rows except line_start + 170
+  row 685: date 2026-09-28 session 912 title 'The full replay finished' words 288 affect ['confirmed', 'accepted'] patterns [] files [] sections ['In plain language'] line_start 87
+  row 684: date 2026-09-28 session 912 title 'Bounded filters, converging outputs' words 385 affect ['confidence', 'dead'] patterns ['PROOF'] files [] sections [] line_start 111
+  row 683: date 2026-09-28 session 912 title 'The cost of checking the full specification' words 442 affect ['confidence', 'tired', 'accepted'] patterns [] files [] sections [] line_start 148
+  row 682: date 2026-09-28 session 912 title 'The filter settles; the inspector is still working' words 338 affect ['tired'] patterns ['PROOF'] files [] sections ['In plain language'] line_start 187
+  row 681: date 2026-09-29 session 917 title 'the disguise was a derivative' words 758 affect ['confidence', 'tired'] patterns ['POSTMORTEM', 'PROOF'] files [] sections ['Hypothesis', 'Falsifier'] line_start 213
+  row 680: date 2026-09-29 session 917 title 'the other ledger' words 984 affect ['confidence'] patterns ['LAND', 'PROOF'] files [] sections ['Hypothesis', 'Falsifier'] line_start 227
+  row 685 vs committed source row 677: differing fields ['number', 'word_count'] ; sections ['In plain language'] -> ['In plain language'] ; words 154 -> 288
+  [ok] row 685: only number/session/word_count/line_start/sections may differ from the source's committed row
+  row 684 vs committed source row 676: differing fields ['line_start', 'number', 'word_count'] ; sections [] -> [] ; words 265 -> 385
+  [ok] row 684: only number/session/word_count/line_start/sections may differ from the source's committed row
+  row 683 vs committed source row 675: differing fields ['line_start', 'number', 'word_count'] ; sections [] -> [] ; words 304 -> 442
+  [ok] row 683: only number/session/word_count/line_start/sections may differ from the source's committed row
+  row 682 vs committed source row 674: differing fields ['line_start', 'number', 'word_count'] ; sections ['In plain language'] -> ['In plain language'] ; words 200 -> 338
+  [ok] row 682: only number/session/word_count/line_start/sections may differ from the source's committed row
+  row 681 vs committed source row 673: differing fields ['line_start', 'number', 'session', 'word_count'] ; sections ['Hypothesis', 'Falsifier'] -> ['Hypothesis', 'Falsifier'] ; words 614 -> 758
+  [ok] row 681: only number/session/word_count/line_start/sections may differ from the source's committed row
+  row 680 vs committed source row 672: differing fields ['line_start', 'number', 'session', 'word_count'] ; sections ['Hypothesis', 'Falsifier'] -> ['Hypothesis', 'Falsifier'] ; words 838 -> 984
+  [ok] row 680: only number/session/word_count/line_start/sections may differ from the source's committed row
+  recent_20_aggregate merged: {"affect_top": [["confidence", 13], ["tired", 6], ["accepted", 3], ["refuted", 2], ["confirmed", 1], ["dead", 1], ["confident", 1], ["surprised", 1]], "pattern_top": [["PROOF", 12], ["LAND", 2], ["POSTMORTEM", 1], ["regime", 1]], "files_top": []}
+  recent_20_aggregate THEIRS2: {"affect_top": [["confidence", 13], ["tired", 4], ["refuted", 4], ["honest", 4], ["accepted", 2], ["confident", 1], ["surprised", 1]], "pattern_top": [["PROOF", 10], ["LAND", 5], ["regime", 1], ["conditional-form", 1], ["honest-count", 1]], "files_top": []}
+
+== P4. extract-heartbeat-digest.py --last 8 on merged ==
+  exit 0; headings: ['### Heartbeat 685 — 2026-09-28 16:40 · session 912 · The full replay finished', '### Heartbeat 684 — 2026-09-28 12:40 · session 912 · Bounded filters, converging outputs', '### Heartbeat 683 — 2026-09-28 12:10 · session 912 · The cost of checking the full specification', '### Heartbeat 682 — 2026-09-28 10:42 · session 912 · The filter settles; the inspector is still working', '### Heartbeat 681 — 2026-09-29 11:33 · session 917 · the disguise was a derivative', '### Heartbeat 680 — 2026-09-29 10:52 · session 917 · the other ledger', '### Heartbeat 679 — 2026-10-04 16:49 · session 916 · The next page can answer the previous one', '### Heartbeat 678 — 2026-10-04 14:35 · session 915 · The count can stay still']
+  [ok] digest renders 8 entries
+
+== P5. files written inside the scratch trees ==
+  merged: new files ['.heartbeat-signals.json']
+  [ok] merged: scripts wrote only their documented outputs
+  theirs2: new files []
+  [ok] theirs2: scripts wrote only their documented outputs
+  ours: new files []
+  [ok] ours: scripts wrote only their documented outputs
+  codex: new files []
+  [ok] codex: scripts wrote only their documented outputs
+
+RESULT: NO DEFECT FOUND BY THIS SCRIPT (0 defect line(s))

@@ -1,0 +1,57 @@
+## dry run 2026-10-05T08:28:57-06:00
+mode: DRY RUN   root: /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/R3/dry
+event-form: selector   ids: supplied in input
+wrote JOURNAL/session-912.md  693 lines  blob de099ac5201fe2e941188b5903af842f11e765de
+wrote JOURNAL/mac-continuation-912-2026-09-28.md  326 lines  blob 2721b2197ec180ae6220c0c5adc11d8b497d78d3
+staged META/s913-mac-merge/continuity-inputs/01-two-seat-merge-investigation.input.json
+staged META/s913-mac-merge/continuity-inputs/02-numbering-map-followup.input.json
+staged META/s913-mac-merge/continuity-inputs/03-stone-correspondence-two-proofs-followup.input.json
+staged META/s913-mac-merge/continuity-inputs/04-heartbeat-678-stone-dates-followup.input.json
+staged META/s913-mac-merge/continuity-inputs/05-test-events-913-correction-followup.input.json
+staged META/s913-mac-merge/continuity-inputs/06-test-events-916-correction-followup.input.json
+staged META/s913-mac-merge/continuity-inputs/07-test-events-917-correction-followup.input.json
+staged META/s913-mac-merge/continuity-inputs/not-default/a1-test-event-913-1322ae56-correction-followup.input.json
+staged META/s913-mac-merge/continuity-inputs/not-default/a2-test-event-913-d6770282-correction-followup.input.json
+staged META/s913-mac-merge/continuity-inputs/not-default/a3-test-event-913-741d4168-correction-followup.input.json
+staged META/s913-mac-merge/continuity-inputs/not-default/a4-test-event-916-e58b176e-correction-followup.input.json
+staged META/s913-mac-merge/continuity-inputs/not-default/a5-test-event-917-702a69c6-correction-followup.input.json
+staged META/s913-mac-merge/continuity-inputs/not-default/a6-test-event-917-1a95ce16-correction-followup.input.json
+staged META/s913-mac-merge/continuity-inputs/optional/o1-spectral-support-two-proofs-followup.input.json
+staged META/s913-mac-merge/continuity-inputs/SUBMIT-COMMANDS.txt (not run)
+
+NOT done by this script (orchestrator):
+  git -C /home/mischa/projects/.physproof-merge-s913 add JOURNAL/session-912.md JOURNAL/mac-continuation-912-2026-09-28.md META/s913-mac-merge/continuity-inputs
+  submit the records (SUBMIT-COMMANDS.txt), rebuild .session-continuity.json, stage both
+  LANDING-STEPS.md (the session-917 art move in the main checkout, BEFORE the merge lands there)
+exit 0
+
+## files written by the dry run
+./APPLY-PLAN.txt
+./JOURNAL/mac-continuation-912-2026-09-28.md
+./JOURNAL/session-912.md
+./META/s913-mac-merge/continuity-inputs/01-two-seat-merge-investigation.input.json
+./META/s913-mac-merge/continuity-inputs/02-numbering-map-followup.input.json
+./META/s913-mac-merge/continuity-inputs/03-stone-correspondence-two-proofs-followup.input.json
+./META/s913-mac-merge/continuity-inputs/04-heartbeat-678-stone-dates-followup.input.json
+./META/s913-mac-merge/continuity-inputs/05-test-events-913-correction-followup.input.json
+./META/s913-mac-merge/continuity-inputs/06-test-events-916-correction-followup.input.json
+./META/s913-mac-merge/continuity-inputs/07-test-events-917-correction-followup.input.json
+./META/s913-mac-merge/continuity-inputs/not-default/a1-test-event-913-1322ae56-correction-followup.input.json
+./META/s913-mac-merge/continuity-inputs/not-default/a2-test-event-913-d6770282-correction-followup.input.json
+./META/s913-mac-merge/continuity-inputs/not-default/a3-test-event-913-741d4168-correction-followup.input.json
+./META/s913-mac-merge/continuity-inputs/not-default/a4-test-event-916-e58b176e-correction-followup.input.json
+./META/s913-mac-merge/continuity-inputs/not-default/a5-test-event-917-702a69c6-correction-followup.input.json
+./META/s913-mac-merge/continuity-inputs/not-default/a6-test-event-917-1a95ce16-correction-followup.input.json
+./META/s913-mac-merge/continuity-inputs/optional/o1-spectral-support-two-proofs-followup.input.json
+./META/s913-mac-merge/continuity-inputs/SUBMIT-COMMANDS.txt
+
+## dry-run journals equal the unit's merged files
+IDENTICAL
+
+## refusals
+dry run needs --out DIR (and no --worktree); nothing written
+exit 1 (no args)
+REFUSE: the main checkout is live; apply only to the merge worktree
+exit 1 (main checkout)
+REFUSE: --worktree is not the top level of a git worktree
+exit 1 (not a worktree)

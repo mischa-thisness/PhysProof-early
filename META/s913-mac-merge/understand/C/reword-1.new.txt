@@ -1,0 +1,5 @@
+measurable symbols to norm convergence of the output at each fixed state. The
+theorem does not assert convergence in operator norm. It is the sequence form of
+the dominated-convergence step behind strong continuity of the Borel-grade Stone
+group; `BorelPVM.stoneOpB_strong_continuity` (`StonesTheorem.lean`) runs that
+argument inline along `nhds s` and does not call this lemma.

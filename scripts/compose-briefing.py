@@ -1070,9 +1070,19 @@ def s_heartbeat_digest() -> str:
 
 
 def s_carryforward() -> str:
-    # Expanded 5/8 -> 10/16 (session 274) -> 20/24 (1M-context audit):
-    # wider directive window so durable carry-forward items don't decay out.
     return run_helper("extract-carryforward.py", "--last", "20", "--top", "24")
+
+
+def s_session_continuity() -> str:
+    """Mandatory shared workflow, with live authored dispositions below it."""
+    return (
+        "Read **docs/SESSION-CONTINUITY.md** before work (Claude Fable and Codex share this contract).\n"
+        "Activity records observable changes; heartbeats retain a changed belief; the journal explains the verified outcome.\n"
+        "Use explicit author/session/investigation IDs. Preserve historical observations; append dated follow-ups with evidence.\n"
+        "At session 916 onward, author a capsule and run `python3 scripts/session-record.py check --session "
+        + str(SESSION_ID) + "`. Do not infer success from a completed lifecycle or create predictions to meet a quota.\n"
+        "Before each update name its verification stage: source, local check, integrated build, kernel replay, or publication.\n"
+    )
 
 
 def s_llm_narrative() -> str:
@@ -2626,7 +2636,8 @@ def compose() -> str:
         ("LLM-synthesized narrative (cross-session threads · texture · tensions)",
          s_llm_narrative())
     )
-    brief_blocks.append(("Strategic carry-forward (what you told yourself to do)", s_carryforward()))
+    brief_blocks.append(("Connected session records — shared standing contract", s_session_continuity()))
+    brief_blocks.append(("Recorded decisions and legacy suggestions", s_carryforward()))
     brief_blocks.append(("Plausible plays (tactical menu — fallbacks if the objective is blocked)", s_plausible_plays()))
     brief_blocks.append(("Per-target strategy cards", s_strategy_cards()))
     brief_blocks.append(("Top proof targets (ranked by impact)", s_top_targets()))

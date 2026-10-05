@@ -1,0 +1,32 @@
+93871365e -> 93871365e:PhysProof/Targets/ItFromBitBridge.lean:467:axiom mathlib_debt_spectralMeasure_vanishes_off_spectrum
+32aa06acd^ -> 32aa06acd^:PhysProof/Targets/ItFromBitBridge.lean:467:axiom mathlib_debt_spectralMeasure_vanishes_off_spectrum
+32aa06acd -> 32aa06acd:PhysProof/Targets/ItFromBitBridge.lean:461:theorem mathlib_debt_spectralMeasure_vanishes_off_spectrum
+460a785f1^ -> 460a785f1^:PhysProof/Targets/ItFromBitBridge.lean:467:axiom mathlib_debt_spectralMeasure_vanishes_off_spectrum
+460a785f1 -> 460a785f1:PhysProof/Targets/ItFromBitBridge.lean:481:theorem mathlib_debt_spectralMeasure_vanishes_off_spectrum
+39e63df19 -> 39e63df19:PhysProof/Targets/ItFromBitBridge.lean:461:theorem mathlib_debt_spectralMeasure_vanishes_off_spectrum
+fa82c1040 -> fa82c1040:PhysProof/Targets/ItFromBitBridge.lean:524:theorem mathlib_debt_spectralMeasure_vanishes_off_spectrum
+--- 93871365e axiom line 467
+   stmt: mathlib_debt_spectralMeasure_vanishes_off_spectrum {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (a b : ℝ) (_hab : a < b) (_hspec_empty : ∀ r : ℝ, r ∈ Set.Ioo a b → (↑r : ℂ) ∉ T.spectrum) : ∀ S : Set ℝ, S ⊆ Set.Ioo a b → E.pvm.proj S = OrthogonalProjection.zero
+   body: ''
+--- 32aa06acd theorem line 461
+   stmt: mathlib_debt_spectralMeasure_vanishes_off_spectrum {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (a b : ℝ) (_hab : a < b) (_hspec_empty : ∀ r : ℝ, r ∈ Set.Ioo a b → (↑r : ℂ) ∉ T.spectrum) : ∀ S : Set ℝ, S ⊆ Set.Ioo a b → E.pvm.proj S = OrthogonalProjection.zero
+   body: '  exact E.proj_eq_zero_of_off_spectrum T hsa a b _hspec_empty'
+--- 460a785f1 theorem line 481
+   stmt: mathlib_debt_spectralMeasure_vanishes_off_spectrum {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (a b : ℝ) (_hab : a < b) (_hspec_empty : ∀ r : ℝ, r ∈ Set.Ioo a b → (↑r : ℂ) ∉ T.spectrum) : ∀ S : Set ℝ, S ⊆ Set.Ioo a b → E.pvm.proj S = OrthogonalProjection.zero
+   body: '  have hT : T = BorelPVM.unbOperatorB E.pvm.toBorelPVM idℂ idℂ_measurable :=\n    eq_unbOperatorB_of_spectralMeasure T hsa E\n  have hres : ∀ r ∈ Set.Ioo a b,\n      (r : ℂ) ∈ (BorelPVM.unbOperatorB E.pvm.toBorelPVM idℂ idℂ_measurable).resolventSet := by\n    intro r hr\n    have hnot := _hspec_empty r hr\n    rw [hT] at hnot\n    simpa [UnboundedOperator.spectrum] using hnot\n  have hIoo :=\n    BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet E.pvm.toBorelPVM a b hres\n  exact fun S hS =>\n    Projec'
+--- 39e63df19 theorem line 461
+   stmt: mathlib_debt_spectralMeasure_vanishes_off_spectrum {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (a b : ℝ) (_hab : a < b) (_hspec_empty : ∀ r : ℝ, r ∈ Set.Ioo a b → (↑r : ℂ) ∉ T.spectrum) : ∀ S : Set ℝ, S ⊆ Set.Ioo a b → E.pvm.proj S = OrthogonalProjection.zero
+   body: '  exact E.proj_eq_zero_of_off_spectrum T hsa a b _hspec_empty'
+--- fa82c1040 theorem line 524
+   stmt: mathlib_debt_spectralMeasure_vanishes_off_spectrum {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (a b : ℝ) (_hab : a < b) (_hspec_empty : ∀ r : ℝ, r ∈ Set.Ioo a b → (↑r : ℂ) ∉ T.spectrum) : ∀ S : Set ℝ, S ⊆ Set.Ioo a b → E.pvm.proj S = OrthogonalProjection.zero
+   body: '  have hT : T = BorelPVM.unbOperatorB E.pvm.toBorelPVM idℂ idℂ_measurable :=\n    eq_unbOperatorB_of_spectralMeasure T hsa E\n  have hres : ∀ r ∈ Set.Ioo a b,\n      (r : ℂ) ∈ (BorelPVM.unbOperatorB E.pvm.toBorelPVM idℂ idℂ_measurable).resolventSet := by\n    intro r hr\n    have hnot := _hspec_empty r hr\n    rw [hT] at hnot\n    simpa [UnboundedOperator.spectrum] using hnot\n  have hIoo :=\n    BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet E.pvm.toBorelPVM a b hres\n  exact fun S hS =>\n    Projec'
+--- WT theorem line 538
+   stmt: mathlib_debt_spectralMeasure_vanishes_off_spectrum {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (a b : ℝ) (_hab : a < b) (_hspec_empty : ∀ r : ℝ, r ∈ Set.Ioo a b → (↑r : ℂ) ∉ T.spectrum) : ∀ S : Set ℝ, S ⊆ Set.Ioo a b → E.pvm.proj S = OrthogonalProjection.zero
+   body: '  have hT : T = BorelPVM.unbOperatorB E.pvm.toBorelPVM idℂ idℂ_measurable :=\n    eq_unbOperatorB_of_spectralMeasure T hsa E\n  have hres : ∀ r ∈ Set.Ioo a b,\n      (r : ℂ) ∈ (BorelPVM.unbOperatorB E.pvm.toBorelPVM idℂ idℂ_measurable).resolventSet := by\n    intro r hr\n    have hnot := _hspec_empty r hr\n    rw [hT] at hnot\n    simpa [UnboundedOperator.spectrum] using hnot\n  have hIoo :=\n    BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet E.pvm.toBorelPVM a b hres\n  exact fun S hS =>\n    Projec'
+93871365e stmt==BASE: True
+32aa06acd stmt==BASE: True
+460a785f1 stmt==BASE: True
+39e63df19 stmt==BASE: True
+fa82c1040 stmt==BASE: True
+WT stmt==BASE: True
+WT body == 460a785f1 body: True | WT body == fa82c1040 body: True | WT body == 32aa06acd body: False

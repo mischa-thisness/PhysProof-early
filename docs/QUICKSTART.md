@@ -44,11 +44,11 @@ dashboard/                      The public-facing live feed (physproof.thisness.
 marker without printing it, so the counts live here in prose instead):
 <!-- AUTO-STATE:experiments -->329<!-- /AUTO-STATE:experiments --> benchmark
 experiments across <!-- AUTO-STATE:validation-files -->78<!-- /AUTO-STATE:validation-files -->
-`Validation/` files · <!-- AUTO-STATE:docs-files -->37<!-- /AUTO-STATE:docs-files -->
+`Validation/` files · <!-- AUTO-STATE:docs-files -->38<!-- /AUTO-STATE:docs-files -->
 reference documents in `docs/` (of which
-<!-- AUTO-STATE:docs-mandated -->41<!-- /AUTO-STATE:docs-mandated --> files are
+<!-- AUTO-STATE:docs-mandated -->42<!-- /AUTO-STATE:docs-mandated --> files are
 on the mandatory session-start reading contract, counting the four root manuals) ·
-<!-- AUTO-STATE:journals -->843<!-- /AUTO-STATE:journals --> session journals ·
+<!-- AUTO-STATE:journals -->847<!-- /AUTO-STATE:journals --> session journals ·
 <!-- AUTO-STATE:papers -->14<!-- /AUTO-STATE:papers --> companion papers.
 
 ---

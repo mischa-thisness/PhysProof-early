@@ -1,0 +1,162 @@
+#### scan-references.py
+164:            with open(filepath) as f:
+225:    # Atomic write via tmpfile + os.replace (same as sorry-scan.sh)
+227:    with open(tmp_file, 'w') as f:
+229:    os.replace(tmp_file, db_file)
+#### detect-axiom-discharge.py
+37:import argparse
+101:            with open(fp, "r", encoding="utf-8") as fh:
+119:        with open(filepath, "r", encoding="utf-8") as fh:
+235:    ap = argparse.ArgumentParser()
+236:    ap.add_argument("--json", action="store_true")
+242:    ap.add_argument("--root", type=str, default=None,
+285:        with open(REPORT_PATH, "w") as fh:
+#### detect-conditional-form.py
+36:import argparse
+74:        with open(filepath, "r", encoding="utf-8") as fh:
+542:        with open(SORRY_DB_PATH, "r") as fh:
+596:        with open(ALLOWLIST_PATH) as fh:
+613:    parser = argparse.ArgumentParser(
+616:    parser.add_argument("--json", action="store_true",
+627:    parser.add_argument("--root", type=str, default=None,
+707:        with open(REPORT_PATH, "w") as fh:
+#### detect-exfalso-vacuous.py
+39:import argparse
+79:        with open(filepath, "r", encoding="utf-8") as fh:
+173:    ap = argparse.ArgumentParser()
+174:    ap.add_argument("--json", action="store_true")
+180:    ap.add_argument("--root", type=str, default=None,
+214:        with open(REPORT_PATH, "w") as fh:
+#### detect-unused-hypothesis.py
+39:import argparse
+97:        with open(filepath, "r", encoding="utf-8") as fh:
+398:    ap = argparse.ArgumentParser()
+399:    ap.add_argument("--json", action="store_true")
+401:    ap.add_argument("--root", type=str, default=None,
+433:        with open(REPORT_PATH, "w") as fh:
+#### detect-conclusion-defeq-axiom.py
+60:import argparse
+126:            with open(path, encoding="utf-8", errors="replace") as fh:
+320:            with open(path, encoding="utf-8", errors="replace") as fh:
+364:        with open(path, encoding="utf-8") as fh:
+372:        with open(SORRY_DB, encoding="utf-8") as fh:
+472:    ap = argparse.ArgumentParser()
+476:    ap.add_argument("--root", default=LEAN_DIR)
+492:    with open(REPORT, "w", encoding="utf-8") as fh:
+#### detect-construction-tautology.py
+248:import argparse
+465:        with open(fp, "r", encoding="utf-8", errors="replace") as fh:
+1439:    ap = argparse.ArgumentParser(
+1442:    ap.add_argument("--json", action="store_true", help="JSON to stdout")
+1451:    ap.add_argument("--root", type=str, default=None,
+1473:        with open(REPORT_PATH, "w") as fh:
+#### detect-degenerate-witness.py
+107:import argparse
+221:        with open(fp, "r", encoding="utf-8", errors="replace") as fh:
+375:        with open(path, "r", encoding="utf-8") as fh:
+568:        with open(path, "r", encoding="utf-8") as fh:
+670:    ap = argparse.ArgumentParser(
+673:    ap.add_argument("--json", action="store_true",
+679:    ap.add_argument("--root", type=str, default=None,
+764:        with open(REPORT_PATH, "w") as fh:
+#### detect-dimensional-inconsistency.py
+217:import argparse
+471:        with open(fp, "r", encoding="utf-8", errors="replace") as fh:
+1350:    ap = argparse.ArgumentParser(
+1354:    ap.add_argument("--json", action="store_true",
+1363:    ap.add_argument("--root", type=str, default=None,
+1376:        with open(REPORT_PATH, "w") as fh:
+#### detect-totalised-operator-axiom.py
+75:import argparse
+156:        with open(fp, "r", encoding="utf-8") as fh:
+286:    ap = argparse.ArgumentParser()
+287:    ap.add_argument("--json", action="store_true")
+293:    ap.add_argument("--root", type=str, default=None,
+345:        with open(REPORT_PATH, "w") as fh:
+#### detect-allsets-quantification.py
+79:import argparse
+334:    src = _strip_comments(path.read_text(encoding="utf-8"))
+443:    ap = argparse.ArgumentParser()
+444:    ap.add_argument("--json", action="store_true")
+498:    REPORT.write_text(json.dumps(report, indent=2))
+#### axiom-stratification.py
+28:import argparse
+149:        with open(MATHLIB_DEBT_LEAN, encoding='utf-8', errors='replace') as f:
+177:        with open(MATHLIB_DEBT_LEAN, encoding='utf-8', errors='replace') as f:
+199:        with open(REFUTED_REGISTRY, encoding='utf-8') as f:
+267:        with open(filepath, encoding='utf-8', errors='replace') as f:
+506:    with open(SORRY_DB, encoding='utf-8') as f:
+516:    with open(CONTAGION_DB, encoding='utf-8') as f:
+668:    parser = argparse.ArgumentParser(description="Classify PhysProof axioms by epistemic level")
+669:    parser.add_argument('--json', action='store_true', help='Suppress stderr summary')
+672:    os.chdir(PROJECT_DIR)
+739:    with open(OUTPUT, 'w', encoding='utf-8') as f:
+#### axiom-dependency-matrix.py
+25:import argparse
+64:    parser = argparse.ArgumentParser(
+69:    parser.add_argument("--json", action="store_true",
+228:            fixture.parent.mkdir()
+229:            fixture.write_text(sample)
+276:            content = open(filepath).read()
+434:            content = open(filepath).read()
+531:    with open(sorry_db_path) as f:
+573:    with open(cdb_path) as f:
+750:            content = open(fp).read()
+1192:        with open(outpath, "w") as f:
+#### export-module-import-graph.py
+54:import argparse
+90:    with open(path, "r", encoding="utf-8", errors="replace") as fh:
+273:    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+276:    ap.add_argument("--no-write", action="store_true", help="skip writing .module-import-graph.json")
+277:    ap.add_argument("--output", default=OUTPUT_PATH, help="output path (default: .module-import-graph.json)")
+290:        with open(args.output, "w") as fh:
+#### extract-sketches.py
+31:import argparse
+55:        with open(filepath, encoding='utf-8', errors='replace') as f:
+124:        with open(filepath, encoding='utf-8', errors='replace') as f:
+195:    parser = argparse.ArgumentParser(description="Extract proof sketch progress")
+197:    parser.add_argument('--json', action='store_true')
+225:        with open(SORRY_DB) as f:
+247:    with open(OUTPUT_PATH, 'w') as f:
+#### validate-statements.py
+25:import argparse
+230:        with open(filepath, encoding='utf-8', errors='replace') as f:
+330:    with open(SORRY_DB_PATH) as f:
+455:    with open(OUTPUT_PATH, 'w') as f:
+465:    parser = argparse.ArgumentParser(
+470:    parser.add_argument('--json', action='store_true',
+#### triage-statements.py
+26:import argparse
+65:    with open(SORRY_DB) as f:
+72:    with open(CONTAGION_DB) as f:
+82:        with open(full_path, encoding='utf-8', errors='replace') as f:
+264:    parser = argparse.ArgumentParser(description="Triage open sorry statements")
+266:    parser.add_argument('--json', action='store_true', help="Machine-readable JSON output")
+#### mathlib-gaps.py
+26:import argparse
+155:            with open(filepath, encoding='utf-8', errors='replace') as f:
+228:    with open(sorry_db_path) as f:
+418:    with open(OUTPUT_PATH, 'w') as f:
+428:    parser = argparse.ArgumentParser(
+433:    parser.add_argument('--json', action='store_true',
+#### effort-check.py
+31:import argparse
+94:    with open(path) as f:
+389:def cmd_target(args: argparse.Namespace, db: dict) -> int:
+423:def cmd_report(args: argparse.Namespace, db: dict) -> int:
+499:def cmd_summary(args: argparse.Namespace, db: dict) -> int:
+542:def cmd_write_json(args: argparse.Namespace, db: dict) -> int:
+631:    with open(out_path, "w") as f:
+640:def cmd_briefing(args: argparse.Namespace, db: dict) -> int:
+742:    p = argparse.ArgumentParser(
+751:    p.add_argument("--json", action="store_true", help="Machine-readable output (with --target)")
+752:    p.add_argument("--write-json", metavar="PATH", default=None,
+#### extract-experiment-benchmark.py
+22:import argparse
+107:        content = open(filepath).read()
+130:        content = open(filepath).read()
+173:    with open(sorry_db_path) as f:
+400:    parser = argparse.ArgumentParser(
+403:    parser.add_argument("--json", action="store_true",
+429:        os.makedirs(data_dir, exist_ok=True)
+431:        with open(output_path, 'w') as f:

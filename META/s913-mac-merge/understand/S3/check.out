@@ -1,0 +1,33 @@
+entries: BASE=670 OURS=672 THEIRS=677 MERGED=679  expected MERGED = BASE+2+7 = 679
+OURS entries (header+body, strict bytes) appearing exactly once in MERGED: 672/672; not-exactly-once: []; identical (header+body) repeats inside OURS itself: []
+THEIRS bodies (header ignored; provenance line dropped; m-suffix undone): multiplicity in MERGED == multiplicity in THEIRS for 677/677; mismatches: []
+body hashes occurring >1 time inside THEIRS itself: 0 (historical; multiplicity preserved)
+pre-BASE entries whose strict bytes differ THEIRS vs OURS: [1]
+   #1: OURS rest ends 'ing to be.\n\n'  THEIRS rest ends 'ying to be.\n'; equal after rstrip-newlines: True
+
+new-entry table (merged#, source, source#, sha256 of normalised body[:16], count in MERGED):
+  680  THEIRS 678  dbf6f0f850f40a4b  merged_count=1  equals_source_hash=True
+  679  THEIRS 677  74fb7591e8f64e5f  merged_count=1  equals_source_hash=True
+  678  THEIRS 676  2851e40cdcfc724d  merged_count=1  equals_source_hash=True
+  677  THEIRS 675  d7fd8d9392e28c03  merged_count=1  equals_source_hash=True
+  676  THEIRS 674  96e8a7519643d369  merged_count=1  equals_source_hash=True
+  675  THEIRS 673  4e3fb3a47dc6fd06  merged_count=1  equals_source_hash=True
+  674  THEIRS 672  9f5b7e0f32377ad3  merged_count=1  equals_source_hash=True
+  673  OURS 673  7285ce5008c7bf0f  merged_count=1  equals_source_hash=True
+  672  OURS 672  2fe70f5ad66af29a  merged_count=1  equals_source_hash=True
+
+Mac date-line edits (the only non-header, non-provenance byte changes):
+  678->680: differing line indexes [1] (len 10 vs 10); **2026-10-04 14:35 · session 915 · The count can stay still**  =>  **2026-10-04 14:35 · session 915m · The count can stay still**
+  677->679: differing line indexes [1] (len 31 vs 31); **2026-10-04 12:41 · session 914 · The whole domain comes back**  =>  **2026-10-04 12:41 · session 914m · The whole domain comes back**
+  676->678: differing line indexes [1] (len 12 vs 12); **2026-10-04 12:23 · session 914 · What the check actually checked**  =>  **2026-10-04 12:23 · session 914m · What the check actually checked**
+  675->677: differing line indexes [1] (len 12 vs 12); **2026-10-03 18:26 · session 913 · The cost of one shared import**  =>  **2026-10-03 18:26 · session 913m · The cost of one shared import**
+  674->676: differing line indexes [1] (len 26 vs 26); **2026-10-03 17:35 · session 913 · The domain is only half the rule**  =>  **2026-10-03 17:35 · session 913m · The domain is only half the rule**
+  673->675: differing line indexes [] (len 18 vs 18); UNCHANGED
+  672->674: differing line indexes [] (len 16 vs 16); UNCHANGED
+
+duplicate numbers in MERGED: 6 distinct [1, 2, 3, 31, 92, 208]; in OURS: [1, 2, 3, 31, 92, 208]
+first 12 numbers in MERGED: [680, 679, 678, 677, 676, 675, 674, 673, 672, 671, 670, 669]; max=680
+sha256 top=047b08333d34b3f2be2c34effb6ab651b4dfe6f376e7b6e06dc08bf684077e73 lines=253
+sha256 full=0340276056e26e4e0866396e8842c739887b6aac4dc18609461dd2d9a61ba0c5 lines=32510
+full == OURS with 7 Mac entries inserted before '### Heartbeat 673': True
+RESULT: PASS

@@ -1,0 +1,11 @@
+--- SpectralTheorem.ours.lean	2026-10-04 16:43:34.744097837 -0600
++++ SpectralTheorem.resolved.lean	2026-10-04 16:45:55.938130809 -0600
+@@ -275,7 +275,7 @@
+     (E : SpectralMeasure T hsa) : Prop :=
+   PVMRepresentsBorel T E.pvm
+ 
+-/-- The twin is exactly `PVMRepresentsBorel` of the carried PVM. -/
++/-- Definitional unfolding: the twin is `PVMRepresentsBorel` of the carried PVM. -/
+ theorem SpectralMeasure.representsBorel_iff (T : UnboundedOperator H)
+     (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) :
+     E.RepresentsBorel T hsa ↔ PVMRepresentsBorel T E.pvm := Iff.rfl

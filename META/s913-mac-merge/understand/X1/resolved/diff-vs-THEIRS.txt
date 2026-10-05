@@ -1,0 +1,36 @@
+162a163,168
+>     "stones_theorem_bijection_nontrivial_axiom": (
+>         "quantifies SpectralMeasure-family data. s913 / s914m: RETIRED on "
+>         "both seats — now a theorem of the same name (StonesTheorem.lean), "
+>         "no axiom remains. The Mac line deleted this entry; it is kept "
+>         "dormant here, as for spectral_theorem_axiom, so a re-introduction "
+>         "under the same name is flagged as known-legacy."),
+239,243c245,266
+<         "TRANSITIVE via SpectralMeasure. Proved in-house 2026-09-27 at the "
+<         "original signature using BorelSpectralSupport: the representation "
+<         "tie, local resolvent bounds, scalar measure support, and all-sets "
+<         "projection monotonicity. The all-sets measure is a GIVEN hypothesis; "
+<         "this conditional theorem does not assert its general existence."),
+---
+>         "TRANSITIVE via SpectralMeasure. Its own statement is about "
+>         "vanishing off the spectrum — which is exactly the tie the "
+>         "decorative parameter fails to impose, so this axiom is currently "
+>         "carrying by assumption what the type should carry by "
+>         "construction. Disposition: the represents field landed s771 — the "
+>         "revisit is now unblocked (the axiom may be restatable over the "
+>         "tie; queue item, not ceremony scope). s913: RETIRED — now a "
+>         "theorem of the same name and statement (ItFromBitBridge.lean), "
+>         "proved THROUGH the tie: eq_unbOperatorB_of_spectralMeasure "
+>         "(BorelGradeUnbounded §8), the §10 support lemma "
+>         "BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet, and the "
+>         "all-sets return ProjectionValuedMeasure."
+>         "proj_eq_zero_of_subset_of_toBorelPVM. The statement still "
+>         "quantifies over all sets via SpectralMeasure (the TRANSITIVE "
+>         "diagnosis stands); entry kept dormant so a re-introduction under "
+>         "the same name is flagged, as for spectral_theorem_axiom. s913m "
+>         "(Mac line, 2026-09-27): the same statement was proved "
+>         "independently at the original signature via BorelSpectralSupport "
+>         "(the representation tie, local resolvent bounds, scalar measure "
+>         "support, and all-sets projection monotonicity). On either route "
+>         "the all-sets measure is a GIVEN hypothesis; this conditional "
+>         "theorem does not assert its general existence."),

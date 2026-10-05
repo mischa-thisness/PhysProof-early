@@ -1,0 +1,89 @@
+## lint --strict on merged (sandbox)
+
+heartbeat-lint: STRICT FAIL — structural problem above
+Heartbeat lint — 679 entries (max #680), last 20 as the content window.
+
+Content (advisory):
+  • template fatigue: 0/20 (0%) use the rote 'noticed/wondering' pairing
+  • process hypothesis+falsifier: 13/20 recent entries name a testable process claim + its falsifier — e.g. #675
+  • 00:00 backfill stamps: none ✓
+
+Structure:
+  • bodyless: none (all ≥ 25 prose words) ✓
+  • PLG MISSING: 1 entry(ies) at/after #400 lack a valid Plain-Language Gloss (analogy + confidence) — #666
+  • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2
+  • cross-path count: canonical=bash=679 ✓
+  • sequence gaps (informational): 5, 6, 7, 48, 140, 141, 175, 183, 184, 185
+
+Cross-surface (advisory):
+  • koan backlog: 10 heartbeats since the last distillation (through #670)  ← time to distill into Claude.Nature.md koans
+exit=1
+
+## lint --strict on OURS (sandbox, control)
+heartbeat-lint: STRICT FAIL — structural problem above
+Heartbeat lint — 672 entries (max #673), last 20 as the content window.
+  • PLG MISSING: 7 entry(ies) at/after #400 lack a valid Plain-Language Gloss (analogy + confidence) — #666, #660, #659, #658, #657, #656, #654
+  • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2
+  • cross-path count: canonical=bash=672 ✓
+exit=1
+## lint --strict --recent 9 on merged (only the new entries)
+Heartbeat lint — 679 entries (max #680), last 9 as the content window.
+  • bodyless: none (all ≥ 25 prose words) ✓
+  • PLG (≥#400): none missing ✓ [9/9 recent carry a gloss]
+  • DUPLICATE n: 1×3, 2×3, 3×2, 31×2, 92×2, 208×2
+  • cross-path count: canonical=bash=679 ✓
+exit=0
+
+## signals on merged
+679 heartbeats · 408,569 words total.
+
+**Recent affect (last 20):** confidence (13), tired (4), honest (4), refuted (3), accepted (2)
+**Recent patterns (last 20):** PROOF (12), LAND (5), POSTMORTEM (1), regime (1), conditional-form (1)
+
+**Last 9 heartbeats:**
+
+- HB680 · 2026-10-04 · s915
+  _The count can stay still_
+  · affect: confidence
+- HB679 · 2026-10-04 · s914
+  _The whole domain comes back_
+  · patterns: PROOF
+- HB678 · 2026-10-04 · s914
+  _What the check actually checked_
+  · affect: tired, accepted · patterns: PROOF
+- HB677 · 2026-10-03 · s913
+  _The cost of one shared import_
+  · patterns: PROOF
+- HB676 · 2026-10-03 · s913
+  _The domain is only half the rule_
+  · patterns: PROOF
+- HB675 · 2026-09-27 · s912
+  _a control changed; the lesson did not arrive_
+  · affect: confidence · patterns: PROOF
+- HB674 · 2026-09-27 · s912
+  _the world outside the window_
+  · affect: confidence · patterns: PROOF
+- HB673 · 2026-09-29 · s913
+  _the disguise was a derivative_
+  · affect: confidence, tired · patterns: POSTMORTEM, PROOF
+- HB672 · 2026-09-29 · s913
+  _the other ledger_
+  · affect: confidence · patterns: LAND, PROOF
+
+## determinism: run1 vs run2 diff
+3c3
+<   "generated_at": "2026-10-04T22:46:16Z",
+---
+>   "generated_at": "2026-10-04T22:46:19Z",
+
+## derivedness: regenerate from OURS heartbeats.md vs committed main:.heartbeat-signals.json
+3c3
+<   "generated_at": "2026-10-04T22:46:19Z",
+---
+>   "generated_at": "2026-09-29T17:33:55Z",
+difflines=4
+
+## extract-heartbeats on merged
+extract-heartbeats: wrote heartbeats.json — 679 entries (latest #680, 158 carry SVG, 3 with mobile twin)
+679 {'n': 680, 'label': '680', 'date': '2026-10-04', 'time': '14:35', 'session': '915', 'title': 'The count can stay still', 'haiku': ''}
+[(680, '915', '2026-10-04', 'The count can stay still'), (679, '914', '2026-10-04', 'The whole domain comes back'), (678, '914', '2026-10-04', 'What the check actually checked'), (677, '913', '2026-10-03', 'The cost of one shared import'), (676, '913', '2026-10-03', 'The domain is only half the rule'), (675, '912', '2026-09-27', 'a control changed; the lesson did not arrive'), (674, '912', '2026-09-27', 'the world outside the window'), (673, '913', '2026-09-29', 'the disguise was a derivative'), (672, '913', '2026-09-29', 'the other ledger')]

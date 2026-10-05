@@ -238,6 +238,8 @@ def compute_trends(db):
         'emission_compliance_trend': direction(compliance_scores),
         'journal_quality_avg': round(avg_journal, 1),
         'journal_quality_trend': direction(journal_scores),
+        'journal_quality_sample_count': len(journal_scores),
+        'journal_quality_role': 'historical_quantity_only',
     }
 
 
@@ -255,8 +257,10 @@ def record_session(session_num):
     compliance_sessions = compliance.get('sessions', [])
     latest_compliance = compliance_sessions[-1] if compliance_sessions else {}
 
-    # Journal quality (run scorer if available)
-    journal_score = 0
+    # s916: preserve existing historical samples; current quantities are not a
+    # quality measurement. New entries carry named editorial diagnostics only.
+    journal_score = None
+    journal_diagnostics = ['missing journal: no editorial check available']
     journal_path = PROJECT_ROOT / 'JOURNAL' / f'session-{session_num:03d}.md'
     if journal_path.is_file():
         try:
@@ -268,9 +272,11 @@ def record_session(session_num):
             jq = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(jq)
             result = jq.score_journal(journal_path)
-            journal_score = result.get('total_score', 0)
-        except Exception:
-            pass
+            if session_num < 916:
+                journal_score = result.get('total_score')
+            journal_diagnostics = result.get('diagnostics', [])
+        except Exception as exc:
+            journal_diagnostics = [f'journal diagnostics unavailable: {exc}']
 
     entry = {
         'session': session_num,
@@ -280,8 +286,11 @@ def record_session(session_num):
         'targets_proved': target_acc['proved'],
         'target_hits': target_acc['hits'],
         'emission_score': latest_compliance.get('score', 0),
-        'journal_score': journal_score,
+        'journal_diagnostics': journal_diagnostics,
+        'journal_measurement': 'editorial_diagnostics_v1',
     }
+    if journal_score is not None:
+        entry['journal_score'] = journal_score
 
     # Avoid duplicates
     db['sessions'] = [s for s in db['sessions'] if s.get('session') != session_num]
@@ -307,7 +316,11 @@ def format_report(db, latest_entry=None, target_acc=None):
         lines.append(f"")
         lines.append(f"  Target selection accuracy: {trends['target_accuracy_avg']:.0%} ({trends['target_accuracy_trend']})")
         lines.append(f"  Emission compliance avg:   {trends['emission_compliance_avg']:.0f}/100 ({trends['emission_compliance_trend']})")
-        lines.append(f"  Journal quality avg:       {trends['journal_quality_avg']:.0f}/100 ({trends['journal_quality_trend']})")
+        if trends['journal_quality_sample_count']:
+            lines.append(f"  Historical journal quantity average: {trends['journal_quality_avg']:.0f}/100 "
+                         f"({trends['journal_quality_sample_count']} legacy samples; not a current quality measure)")
+        else:
+            lines.append('  Journal diagnostics: current sessions have no aggregate quality score')
 
     if latest_entry:
         lines.append(f"\n  This session (#{latest_entry.get('session', '?')}):")

@@ -1,0 +1,16 @@
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/H/controls-run/H_spectral_HalfRadius_mutant.lean:123:2: error: Type mismatch
+  norm_offDiagOpB_apply_le_sharp E (fun a => f a - g a) (Measurable.sub hf hg) hdiff y
+has type
+  ‖(E.offDiagOpB (fun a => f a - g a) ⋯ hdiff) y‖ ≤ ε * ‖y‖
+but is expected to have type
+  ‖(E.offDiagOpB (fun t => f t - g t) ⋯ hdiff) y‖ ≤ ε / 2 * ‖y‖
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/H/controls-run/H_spectral_HalfRadius_mutant.lean:231:0: error: assert_pure_kernel failed: 'PhysProof.BorelPVM.local_proj_zero_of_resolvent' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/H/controls-run/H_spectral_HalfRadius_mutant.lean:232:0: error: assert_pure_kernel failed: 'PhysProof.SpectralMeasure.proj_eq_zero_of_off_spectrum' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/H/controls-run/H_spectral_HalfRadius_mutant.lean:236:0: error: assert_pure_kernel failed: 'PhysProof.BorelPVM.local_band_shift_bound' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/H/controls-run/H_spectral_HalfRadius_mutant.lean:238:0: error: assert_pure_kernel failed: 'PhysProof.BorelPVM.proj_Ioo_eq_zero_of_off_spectrum' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+@PhysProof.SpectralMeasure.proj_eq_zero_of_off_spectrum : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : PhysProof.UnboundedOperator H)
+  (hsa : T.IsSelfAdjoint) (E : PhysProof.SpectralMeasure T hsa) (a b : ℝ),
+  (∀ r ∈ Ioo a b, ↑r ∉ T.spectrum) → ∀ S ⊆ Ioo a b, E.pvm.proj S = PhysProof.OrthogonalProjection.zero
+timeout 600 lake env lean -DmaxHeartbeats=500000 $U/controls-run/$f.lean  2.74s user 0.47s system 147% cpu 2.178 total
+exit=1

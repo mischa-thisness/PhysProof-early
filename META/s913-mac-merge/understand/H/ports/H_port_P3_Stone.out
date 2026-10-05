@@ -1,0 +1,68 @@
+@hasDerivAt_apply : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G : StronglyContUnitaryGroup H) (x : ↥G.generator.domain) (t : ℝ),
+  HasDerivAt (fun s => (G.U s).toClm ↑x) (Complex.I • (G.U t).toClm (G.generator.toFun x)) t
+@hasDerivAt_apply_generator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G : StronglyContUnitaryGroup H) (x : ↥G.generator.domain) (t : ℝ),
+  HasDerivAt (fun s => (G.U s).toClm ↑x) (Complex.I • G.generator.toFun ⟨(G.U t).toClm ↑x, ⋯⟩) t
+@eq_of_generator_eq_mac : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G K : StronglyContUnitaryGroup H), G.generator = K.generator → G = K
+@generator_injective_mac : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H], Function.Injective generator
+@unitaryGroup : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BorelPVM H → StronglyContUnitaryGroup H
+@unitaryGroup_generator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H), E.unitaryGroup.generator = E.unbOperatorB idℂ idℂ_measurable
+'PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq_mac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.generator_injective_mac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.exists_full_domain_nonzero_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.expFun_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.expOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.expOp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.expOp_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.expOp_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.expOp_inner_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.expOp_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.expOp_strong_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.unitaryGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.stoneQuotFun_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.unitaryGroup_quotient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.unitaryGroup_quotient_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.unitaryGroup_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.mem_unitaryGroup_generator_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_forward_nativeBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_bijection_mac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_bijection_nontrivial_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq_mac : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (G K : PhysProof.StronglyContUnitaryGroup H),
+  G.generator = K.generator → G = K
+@PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (G₁ G₂ : PhysProof.StronglyContUnitaryGroup H),
+  G₁.generator = G₂.generator → G₁ = G₂
+@PhysProof.StronglyContUnitaryGroup.generator_injective_mac : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H],
+  Function.Injective PhysProof.StronglyContUnitaryGroup.generator
+@PhysProof.StronglyContUnitaryGroup.generator_injective : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H],
+  Function.Injective PhysProof.StronglyContUnitaryGroup.generator
+@PhysProof.stones_bijection_mac : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (_hH : ¬Subsingleton H), PhysProof.StonesBijectionNontrivialProperty H _hH
+@PhysProof.stones_theorem_bijection_nontrivial_axiom : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (_hH : ¬Subsingleton H),
+  PhysProof.StonesBijectionNontrivialProperty H _hH
+timeout 600 lake env lean -DmaxHeartbeats=500000 $U/ports/H_port_P3_Stone.lea  5.88s user 0.57s system 227% cpu 2.838 total
+exit=0

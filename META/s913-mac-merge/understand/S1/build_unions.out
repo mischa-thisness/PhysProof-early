@@ -1,0 +1,31 @@
+.proof-kind-history.jsonl
+  [OK ] Mac rows that modify a BASE row (must be none): [] (expected [])
+  [OK ] Mac new sessions: [913, 914, 915] (expected [913, 914, 915])
+  [OK ] rows: 336 (expected 336)
+  [OK ] rows absolute: 336 (expected 336)
+  [OK ] every D row present: True (expected True)
+  [OK ] no duplicate session key: 336 (expected 336)
+.retrospective.json
+  [OK ] Mac new sessions: [913, 914, 915] (expected [913, 914, 915])
+  [OK ] Mac/BASE common records identical: True (expected True)
+  [OK ] records: 104 (expected 104)
+  [OK ] local 912 present: True (expected True)
+.proof-metrics-db
+  [OK ] records: 106 (expected 106)
+.journal-quality.json
+  [OK ] main checkout == BASE: True (expected True)
+  [OK ] Mac new entries: ['913', '914', '915'] (expected ['913', '914', '915'])
+  [OK ] Mac/BASE common entries identical: True (expected True)
+  [OK ] entries: 816 (expected 816)
+.proposals.json
+  [OK ] main checkout == BASE: True (expected True)
+  [OK ] ids identical: True (expected True)
+  [OK ] changed ids: ['prop-2026-08-30-001', 'prop-2026-08-31-001', 'prop-2026-09-01-001'] (expected ['prop-2026-08-30-001', 'prop-2026-08-31-001', 'prop-2026-09-01-001'])
+.sorry-db
+  [OK ] sorry records B/D/T: (864, 864, 864) (expected (864, 864, 864))
+  [OK ] records identical modulo line/blocks (D): True (expected True)
+  [OK ] records identical modulo line/blocks (T): True (expected True)
+  [OK ] stats identical B==D==T: True (expected True)
+.emission-compliance.json
+  [OK ] records identical B==D==T: True (expected True)
+ALL CHECKS PASSED

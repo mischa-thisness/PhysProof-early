@@ -1,0 +1,1518 @@
+{
+ "n_ours": 102,
+ "n_theirs": 100,
+ "n_shared": 100,
+ "identical_full_text": [
+  "PhysProof.BorelPVM.scalarPVMMeasureB_neg",
+  "PhysProof.BorelPVM.scalarPVMMeasureB_I_smul",
+  "PhysProof.BorelPVM.scalarPVMMeasureB_hexagon",
+  "PhysProof.BorelPVM.scalarPVMMeasureB_shift_add",
+  "PhysProof.BorelPVM.integral_tripleB_of_measure_eq",
+  "PhysProof.BorelPVM.offDiagIntegralB_add_right_of_bounded",
+  "PhysProof.BorelPVM.offDiagIntegralB_add_left_of_bounded",
+  "PhysProof.BorelPVM.offDiagIntegralB_zero_right",
+  "PhysProof.BorelPVM.offDiagIntegralB_zero_left",
+  "PhysProof.BorelPVM.offDiagIntegralB_neg_right",
+  "PhysProof.BorelPVM.offDiagIntegralB_neg_left",
+  "PhysProof.BorelPVM.offDiagIntegralB_I_smul_right",
+  "PhysProof.BorelPVM.offDiagIntegralB_I_smul_left",
+  "PhysProof.BorelPVM.scalarPVMMeasureB_real_univ",
+  "PhysProof.BorelPVM.norm_integral_scalarPVMMeasureB_le",
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_le",
+  "PhysProof.BorelPVM.offDiagRightHomB",
+  "PhysProof.BorelPVM.offDiagRightHomB_apply",
+  "PhysProof.BorelPVM.offDiagIntegralB_nsmul_right",
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_le_of_norm_le_inv",
+  "PhysProof.BorelPVM.continuous_offDiagIntegralB_right",
+  "PhysProof.BorelPVM.offDiagIntegralB_real_smul_right",
+  "PhysProof.BorelPVM.offDiagIntegralB_smul_right_of_bounded",
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_le_mul",
+  "PhysProof.BorelPVM.offDiagLeftHomB",
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_left_le_of_norm_le_inv",
+  "PhysProof.BorelPVM.continuous_offDiagIntegralB_left",
+  "PhysProof.BorelPVM.offDiagIntegralB_real_smul_left",
+  "PhysProof.BorelPVM.offDiagIntegralB_conj_smul_left",
+  "PhysProof.BorelPVM.offDiagRightCLMB",
+  "PhysProof.BorelPVM.offDiagRightCLMB_apply",
+  "PhysProof.BorelPVM.norm_offDiagRightCLMB_le",
+  "PhysProof.BorelPVM.offDiagSesqB",
+  "PhysProof.BorelPVM.offDiagSesqB_apply",
+  "PhysProof.BorelPVM.norm_offDiagSesqB_le",
+  "PhysProof.BorelPVM.offDiagOpB",
+  "PhysProof.BorelPVM.offDiagOpB_inner",
+  "PhysProof.BorelPVM.eq_offDiagOpB_of_inner",
+  "PhysProof.BorelPVM.offDiagOpB_bound_irrel",
+  "PhysProof.BorelPVM.offDiagIntegralB_neg",
+  "PhysProof.BorelPVM.offDiagOpB_zero",
+  "PhysProof.BorelPVM.offDiagOpB_add",
+  "PhysProof.BorelPVM.offDiagOpB_const_smul",
+  "PhysProof.BorelPVM.offDiagOpB_neg",
+  "PhysProof.BorelPVM.offDiagOpB_sub",
+  "PhysProof.BorelPVM.norm_offDiagOpB_apply_le",
+  "PhysProof.BorelPVM.norm_offDiagOpB_le",
+  "PhysProof.BorelPVM.offDiagOpB_indicator",
+  "PhysProof.BorelPVM.indicatorB_one_measurable",
+  "PhysProof.BorelPVM.indicatorB_one_bdd",
+  "PhysProof.BorelPVM.offDiagOpB_one",
+  "PhysProof.BorelPVM.scalarPVMMeasureB_unit_smul",
+  "PhysProof.BorelPVM.offDiagIntegralB_conj_symm",
+  "PhysProof.BorelPVM.offDiagOpB_inner_left",
+  "PhysProof.BorelPVM.bddB_conj",
+  "PhysProof.BorelPVM.measurableB_conj_comp",
+  "PhysProof.BorelPVM.offDiagOpB_adjoint",
+  "PhysProof.BorelPVM.offDiagOpB_isSelfAdjoint",
+  "PhysProof.BorelPVM.integral_scalarPVMMeasureB_simpleFunc",
+  "PhysProof.BorelPVM.offDiagIntegralB_simpleFunc",
+  "PhysProof.BorelPVM.sum_norm_sq_proj_fiber_le",
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_simpleFunc_le",
+  "PhysProof.BorelPVM.tendsto_integral_scalarPVMMeasureB_approxBounded",
+  "PhysProof.BorelPVM.tendsto_offDiagIntegralB_approxBounded",
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_le_sharp",
+  "PhysProof.BorelPVM.norm_offDiagRightCLMB_le_sharp",
+  "PhysProof.BorelPVM.norm_offDiagSesqB_le_sharp",
+  "PhysProof.BorelPVM.norm_offDiagOpB_apply_le_sharp",
+  "PhysProof.BorelPVM.norm_offDiagOpB_le_sharp",
+  "PhysProof.BorelPVM.offDiagIntegralB_self",
+  "PhysProof.BorelPVM.inner_offDiagOpB_self",
+  "PhysProof.BorelPVM.integral_scalarPVMMeasureB_tendsto_of_dominated",
+  "PhysProof.BorelPVM.offDiagIntegralB_tendsto_of_dominated",
+  "PhysProof.BorelPVM.offDiagOpB_tendsto_weak",
+  "PhysProof.BorelPVM.offDiagOpB_congr",
+  "PhysProof.BorelPVM.proj_idemB",
+  "PhysProof.BorelPVM.proj_mul_complB",
+  "PhysProof.BorelPVM.proj_compl_mulB",
+  "PhysProof.BorelPVM.offDiagOpB_proj_sandwich",
+  "PhysProof.BorelPVM.indicator_mul_boundB",
+  "PhysProof.BorelPVM.indicator_mul_measB",
+  "PhysProof.BorelPVM.indicator_splitB",
+  "PhysProof.BorelPVM.offDiagOpB_proj_right_of",
+  "PhysProof.BorelPVM.offDiagOpB_proj_left_of",
+  "PhysProof.BorelPVM.offDiagOpB_commutes_proj",
+  "PhysProof.BorelPVM.indicator_const_eq_smulB",
+  "PhysProof.BorelPVM.simpleFunc_boundedB",
+  "PhysProof.BorelPVM.mul_boundB",
+  "PhysProof.BorelPVM.offDiagOpB_mul_const_indicator",
+  "PhysProof.BorelPVM.MulThroughB",
+  "PhysProof.BorelPVM.mulThroughB_all",
+  "PhysProof.BorelPVM.offDiagOpB_mul",
+  "PhysProof.BorelPVM.offDiagOpB_comm",
+  "PhysProof.BorelPVM.offDiagOpB_const",
+  "PhysProof.BorelPVM.offDiagOpB_adjoint_comp_self",
+  "PhysProof.BorelPVM.norm_offDiagOpB_apply_sq",
+  "PhysProof.BorelPVM.offDiagOpB_indicator_mul",
+  "PhysProof.BorelPVM.inner_eq_offDiagIntegralB_of_diag",
+  "PhysProof.BorelPVM.inner_integralBoundedB_self",
+  "PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB"
+ ],
+ "same_sig_diff_body": [],
+ "diff_sig": [],
+ "ours_only": [
+  "PhysProof.BorelPVM.offDiagOpB_simpleSymbol",
+  "PhysProof.BorelPVM.stepApprox_eq_offDiagOpB"
+ ],
+ "theirs_only": [],
+ "kinds_shared": {
+  "PhysProof.BorelPVM.scalarPVMMeasureB_neg": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.scalarPVMMeasureB_I_smul": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.scalarPVMMeasureB_hexagon": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.scalarPVMMeasureB_shift_add": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.integral_tripleB_of_measure_eq": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_add_right_of_bounded": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_add_left_of_bounded": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_zero_right": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_zero_left": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_neg_right": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_neg_left": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_I_smul_right": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_I_smul_left": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.scalarPVMMeasureB_real_univ": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_integral_scalarPVMMeasureB_le": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_le": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagRightHomB": [
+   "def",
+   "def"
+  ],
+  "PhysProof.BorelPVM.offDiagRightHomB_apply": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_nsmul_right": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_le_of_norm_le_inv": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.continuous_offDiagIntegralB_right": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_real_smul_right": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_smul_right_of_bounded": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_le_mul": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagLeftHomB": [
+   "def",
+   "def"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_left_le_of_norm_le_inv": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.continuous_offDiagIntegralB_left": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_real_smul_left": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_conj_smul_left": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagRightCLMB": [
+   "def",
+   "def"
+  ],
+  "PhysProof.BorelPVM.offDiagRightCLMB_apply": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagRightCLMB_le": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagSesqB": [
+   "def",
+   "def"
+  ],
+  "PhysProof.BorelPVM.offDiagSesqB_apply": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagSesqB_le": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB": [
+   "def",
+   "def"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_inner": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.eq_offDiagOpB_of_inner": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_bound_irrel": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_neg": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_zero": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_add": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_const_smul": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_neg": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_sub": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagOpB_apply_le": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagOpB_le": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_indicator": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.indicatorB_one_measurable": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.indicatorB_one_bdd": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_one": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.scalarPVMMeasureB_unit_smul": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_conj_symm": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_inner_left": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.bddB_conj": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.measurableB_conj_comp": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_adjoint": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_isSelfAdjoint": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.integral_scalarPVMMeasureB_simpleFunc": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_simpleFunc": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.sum_norm_sq_proj_fiber_le": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_simpleFunc_le": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.tendsto_integral_scalarPVMMeasureB_approxBounded": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.tendsto_offDiagIntegralB_approxBounded": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_le_sharp": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagRightCLMB_le_sharp": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagSesqB_le_sharp": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagOpB_apply_le_sharp": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagOpB_le_sharp": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_self": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.inner_offDiagOpB_self": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.integral_scalarPVMMeasureB_tendsto_of_dominated": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagIntegralB_tendsto_of_dominated": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_tendsto_weak": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_congr": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.proj_idemB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.proj_mul_complB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.proj_compl_mulB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_proj_sandwich": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.indicator_mul_boundB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.indicator_mul_measB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.indicator_splitB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_proj_right_of": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_proj_left_of": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_commutes_proj": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.indicator_const_eq_smulB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.simpleFunc_boundedB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.mul_boundB": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_mul_const_indicator": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.MulThroughB": [
+   "def",
+   "def"
+  ],
+  "PhysProof.BorelPVM.mulThroughB_all": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_mul": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_comm": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_const": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_adjoint_comp_self": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.norm_offDiagOpB_apply_sq": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.offDiagOpB_indicator_mul": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.inner_eq_offDiagIntegralB_of_diag": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.inner_integralBoundedB_self": [
+   "theorem",
+   "theorem"
+  ],
+  "PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB": [
+   "theorem",
+   "theorem"
+  ]
+ },
+ "lines": {
+  "PhysProof.BorelPVM.scalarPVMMeasureB_neg": {
+   "ours": [
+    106,
+    111
+   ],
+   "theirs": [
+    103,
+    108
+   ]
+  },
+  "PhysProof.BorelPVM.scalarPVMMeasureB_I_smul": {
+   "ours": [
+    112,
+    126
+   ],
+   "theirs": [
+    109,
+    123
+   ]
+  },
+  "PhysProof.BorelPVM.scalarPVMMeasureB_hexagon": {
+   "ours": [
+    127,
+    148
+   ],
+   "theirs": [
+    124,
+    145
+   ]
+  },
+  "PhysProof.BorelPVM.scalarPVMMeasureB_shift_add": {
+   "ours": [
+    149,
+    165
+   ],
+   "theirs": [
+    146,
+    162
+   ]
+  },
+  "PhysProof.BorelPVM.integral_tripleB_of_measure_eq": {
+   "ours": [
+    166,
+    189
+   ],
+   "theirs": [
+    163,
+    186
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_add_right_of_bounded": {
+   "ours": [
+    190,
+    215
+   ],
+   "theirs": [
+    187,
+    212
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_add_left_of_bounded": {
+   "ours": [
+    216,
+    237
+   ],
+   "theirs": [
+    213,
+    234
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_zero_right": {
+   "ours": [
+    238,
+    243
+   ],
+   "theirs": [
+    235,
+    240
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_zero_left": {
+   "ours": [
+    244,
+    249
+   ],
+   "theirs": [
+    241,
+    246
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_neg_right": {
+   "ours": [
+    250,
+    259
+   ],
+   "theirs": [
+    247,
+    256
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_neg_left": {
+   "ours": [
+    260,
+    269
+   ],
+   "theirs": [
+    257,
+    266
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_I_smul_right": {
+   "ours": [
+    270,
+    282
+   ],
+   "theirs": [
+    267,
+    279
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_I_smul_left": {
+   "ours": [
+    283,
+    301
+   ],
+   "theirs": [
+    280,
+    298
+   ]
+  },
+  "PhysProof.BorelPVM.scalarPVMMeasureB_real_univ": {
+   "ours": [
+    302,
+    308
+   ],
+   "theirs": [
+    299,
+    305
+   ]
+  },
+  "PhysProof.BorelPVM.norm_integral_scalarPVMMeasureB_le": {
+   "ours": [
+    309,
+    318
+   ],
+   "theirs": [
+    306,
+    315
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_le": {
+   "ours": [
+    319,
+    356
+   ],
+   "theirs": [
+    316,
+    353
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagRightHomB": {
+   "ours": [
+    357,
+    362
+   ],
+   "theirs": [
+    354,
+    359
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagRightHomB_apply": {
+   "ours": [
+    363,
+    367
+   ],
+   "theirs": [
+    360,
+    364
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_nsmul_right": {
+   "ours": [
+    368,
+    373
+   ],
+   "theirs": [
+    365,
+    370
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_le_of_norm_le_inv": {
+   "ours": [
+    374,
+    399
+   ],
+   "theirs": [
+    371,
+    396
+   ]
+  },
+  "PhysProof.BorelPVM.continuous_offDiagIntegralB_right": {
+   "ours": [
+    400,
+    426
+   ],
+   "theirs": [
+    397,
+    423
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_real_smul_right": {
+   "ours": [
+    427,
+    441
+   ],
+   "theirs": [
+    424,
+    438
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_smul_right_of_bounded": {
+   "ours": [
+    442,
+    463
+   ],
+   "theirs": [
+    439,
+    460
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_le_mul": {
+   "ours": [
+    464,
+    490
+   ],
+   "theirs": [
+    461,
+    487
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagLeftHomB": {
+   "ours": [
+    491,
+    496
+   ],
+   "theirs": [
+    488,
+    493
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_left_le_of_norm_le_inv": {
+   "ours": [
+    497,
+    525
+   ],
+   "theirs": [
+    494,
+    522
+   ]
+  },
+  "PhysProof.BorelPVM.continuous_offDiagIntegralB_left": {
+   "ours": [
+    526,
+    553
+   ],
+   "theirs": [
+    523,
+    550
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_real_smul_left": {
+   "ours": [
+    554,
+    568
+   ],
+   "theirs": [
+    551,
+    565
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_conj_smul_left": {
+   "ours": [
+    569,
+    598
+   ],
+   "theirs": [
+    566,
+    595
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagRightCLMB": {
+   "ours": [
+    599,
+    614
+   ],
+   "theirs": [
+    596,
+    611
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagRightCLMB_apply": {
+   "ours": [
+    615,
+    619
+   ],
+   "theirs": [
+    612,
+    616
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagRightCLMB_le": {
+   "ours": [
+    620,
+    633
+   ],
+   "theirs": [
+    617,
+    630
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagSesqB": {
+   "ours": [
+    634,
+    655
+   ],
+   "theirs": [
+    631,
+    652
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagSesqB_apply": {
+   "ours": [
+    656,
+    660
+   ],
+   "theirs": [
+    653,
+    657
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagSesqB_le": {
+   "ours": [
+    661,
+    687
+   ],
+   "theirs": [
+    658,
+    684
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB": {
+   "ours": [
+    688,
+    697
+   ],
+   "theirs": [
+    685,
+    694
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_inner": {
+   "ours": [
+    698,
+    709
+   ],
+   "theirs": [
+    695,
+    706
+   ]
+  },
+  "PhysProof.BorelPVM.eq_offDiagOpB_of_inner": {
+   "ours": [
+    710,
+    722
+   ],
+   "theirs": [
+    707,
+    719
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_bound_irrel": {
+   "ours": [
+    723,
+    740
+   ],
+   "theirs": [
+    720,
+    737
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_neg": {
+   "ours": [
+    741,
+    745
+   ],
+   "theirs": [
+    738,
+    742
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_zero": {
+   "ours": [
+    746,
+    756
+   ],
+   "theirs": [
+    743,
+    753
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_add": {
+   "ours": [
+    757,
+    771
+   ],
+   "theirs": [
+    754,
+    768
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_const_smul": {
+   "ours": [
+    772,
+    782
+   ],
+   "theirs": [
+    769,
+    779
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_neg": {
+   "ours": [
+    783,
+    794
+   ],
+   "theirs": [
+    780,
+    791
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_sub": {
+   "ours": [
+    795,
+    811
+   ],
+   "theirs": [
+    792,
+    808
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagOpB_apply_le": {
+   "ours": [
+    812,
+    834
+   ],
+   "theirs": [
+    809,
+    831
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagOpB_le": {
+   "ours": [
+    835,
+    846
+   ],
+   "theirs": [
+    832,
+    843
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_indicator": {
+   "ours": [
+    847,
+    857
+   ],
+   "theirs": [
+    844,
+    854
+   ]
+  },
+  "PhysProof.BorelPVM.indicatorB_one_measurable": {
+   "ours": [
+    858,
+    862
+   ],
+   "theirs": [
+    855,
+    859
+   ]
+  },
+  "PhysProof.BorelPVM.indicatorB_one_bdd": {
+   "ours": [
+    863,
+    870
+   ],
+   "theirs": [
+    860,
+    867
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_one": {
+   "ours": [
+    871,
+    887
+   ],
+   "theirs": [
+    868,
+    884
+   ]
+  },
+  "PhysProof.BorelPVM.scalarPVMMeasureB_unit_smul": {
+   "ours": [
+    888,
+    896
+   ],
+   "theirs": [
+    885,
+    893
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_conj_symm": {
+   "ours": [
+    897,
+    922
+   ],
+   "theirs": [
+    894,
+    919
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_inner_left": {
+   "ours": [
+    923,
+    930
+   ],
+   "theirs": [
+    920,
+    927
+   ]
+  },
+  "PhysProof.BorelPVM.bddB_conj": {
+   "ours": [
+    931,
+    935
+   ],
+   "theirs": [
+    928,
+    932
+   ]
+  },
+  "PhysProof.BorelPVM.measurableB_conj_comp": {
+   "ours": [
+    936,
+    942
+   ],
+   "theirs": [
+    933,
+    939
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_adjoint": {
+   "ours": [
+    943,
+    954
+   ],
+   "theirs": [
+    940,
+    951
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_isSelfAdjoint": {
+   "ours": [
+    955,
+    966
+   ],
+   "theirs": [
+    952,
+    963
+   ]
+  },
+  "PhysProof.BorelPVM.integral_scalarPVMMeasureB_simpleFunc": {
+   "ours": [
+    975,
+    990
+   ],
+   "theirs": [
+    972,
+    987
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_simpleFunc": {
+   "ours": [
+    991,
+    1017
+   ],
+   "theirs": [
+    988,
+    1014
+   ]
+  },
+  "PhysProof.BorelPVM.sum_norm_sq_proj_fiber_le": {
+   "ours": [
+    1018,
+    1048
+   ],
+   "theirs": [
+    1015,
+    1045
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_simpleFunc_le": {
+   "ours": [
+    1049,
+    1103
+   ],
+   "theirs": [
+    1046,
+    1100
+   ]
+  },
+  "PhysProof.BorelPVM.tendsto_integral_scalarPVMMeasureB_approxBounded": {
+   "ours": [
+    1104,
+    1119
+   ],
+   "theirs": [
+    1101,
+    1116
+   ]
+  },
+  "PhysProof.BorelPVM.tendsto_offDiagIntegralB_approxBounded": {
+   "ours": [
+    1120,
+    1135
+   ],
+   "theirs": [
+    1117,
+    1132
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagIntegralB_le_sharp": {
+   "ours": [
+    1136,
+    1146
+   ],
+   "theirs": [
+    1133,
+    1143
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagRightCLMB_le_sharp": {
+   "ours": [
+    1147,
+    1154
+   ],
+   "theirs": [
+    1144,
+    1151
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagSesqB_le_sharp": {
+   "ours": [
+    1155,
+    1164
+   ],
+   "theirs": [
+    1152,
+    1161
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagOpB_apply_le_sharp": {
+   "ours": [
+    1165,
+    1186
+   ],
+   "theirs": [
+    1162,
+    1183
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagOpB_le_sharp": {
+   "ours": [
+    1187,
+    1194
+   ],
+   "theirs": [
+    1184,
+    1191
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_self": {
+   "ours": [
+    1303,
+    1322
+   ],
+   "theirs": [
+    1299,
+    1318
+   ]
+  },
+  "PhysProof.BorelPVM.inner_offDiagOpB_self": {
+   "ours": [
+    1323,
+    1333
+   ],
+   "theirs": [
+    1319,
+    1329
+   ]
+  },
+  "PhysProof.BorelPVM.integral_scalarPVMMeasureB_tendsto_of_dominated": {
+   "ours": [
+    1334,
+    1350
+   ],
+   "theirs": [
+    1330,
+    1346
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagIntegralB_tendsto_of_dominated": {
+   "ours": [
+    1351,
+    1370
+   ],
+   "theirs": [
+    1347,
+    1366
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_tendsto_weak": {
+   "ours": [
+    1371,
+    1388
+   ],
+   "theirs": [
+    1367,
+    1384
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_congr": {
+   "ours": [
+    1389,
+    1396
+   ],
+   "theirs": [
+    1385,
+    1392
+   ]
+  },
+  "PhysProof.BorelPVM.proj_idemB": {
+   "ours": [
+    1397,
+    1401
+   ],
+   "theirs": [
+    1393,
+    1397
+   ]
+  },
+  "PhysProof.BorelPVM.proj_mul_complB": {
+   "ours": [
+    1402,
+    1411
+   ],
+   "theirs": [
+    1398,
+    1407
+   ]
+  },
+  "PhysProof.BorelPVM.proj_compl_mulB": {
+   "ours": [
+    1412,
+    1429
+   ],
+   "theirs": [
+    1408,
+    1425
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_proj_sandwich": {
+   "ours": [
+    1430,
+    1464
+   ],
+   "theirs": [
+    1426,
+    1460
+   ]
+  },
+  "PhysProof.BorelPVM.indicator_mul_boundB": {
+   "ours": [
+    1465,
+    1472
+   ],
+   "theirs": [
+    1461,
+    1468
+   ]
+  },
+  "PhysProof.BorelPVM.indicator_mul_measB": {
+   "ours": [
+    1473,
+    1478
+   ],
+   "theirs": [
+    1469,
+    1474
+   ]
+  },
+  "PhysProof.BorelPVM.indicator_splitB": {
+   "ours": [
+    1479,
+    1492
+   ],
+   "theirs": [
+    1475,
+    1488
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_proj_right_of": {
+   "ours": [
+    1493,
+    1546
+   ],
+   "theirs": [
+    1489,
+    1542
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_proj_left_of": {
+   "ours": [
+    1547,
+    1596
+   ],
+   "theirs": [
+    1543,
+    1592
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_commutes_proj": {
+   "ours": [
+    1597,
+    1609
+   ],
+   "theirs": [
+    1593,
+    1605
+   ]
+  },
+  "PhysProof.BorelPVM.indicator_const_eq_smulB": {
+   "ours": [
+    1610,
+    1617
+   ],
+   "theirs": [
+    1606,
+    1613
+   ]
+  },
+  "PhysProof.BorelPVM.simpleFunc_boundedB": {
+   "ours": [
+    1618,
+    1623
+   ],
+   "theirs": [
+    1614,
+    1619
+   ]
+  },
+  "PhysProof.BorelPVM.mul_boundB": {
+   "ours": [
+    1624,
+    1633
+   ],
+   "theirs": [
+    1620,
+    1629
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_mul_const_indicator": {
+   "ours": [
+    1634,
+    1671
+   ],
+   "theirs": [
+    1630,
+    1667
+   ]
+  },
+  "PhysProof.BorelPVM.MulThroughB": {
+   "ours": [
+    1672,
+    1686
+   ],
+   "theirs": [
+    1668,
+    1682
+   ]
+  },
+  "PhysProof.BorelPVM.mulThroughB_all": {
+   "ours": [
+    1687,
+    1759
+   ],
+   "theirs": [
+    1683,
+    1755
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_mul": {
+   "ours": [
+    1760,
+    1812
+   ],
+   "theirs": [
+    1756,
+    1808
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_comm": {
+   "ours": [
+    1813,
+    1825
+   ],
+   "theirs": [
+    1809,
+    1821
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_const": {
+   "ours": [
+    1826,
+    1836
+   ],
+   "theirs": [
+    1822,
+    1832
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_adjoint_comp_self": {
+   "ours": [
+    1837,
+    1853
+   ],
+   "theirs": [
+    1833,
+    1849
+   ]
+  },
+  "PhysProof.BorelPVM.norm_offDiagOpB_apply_sq": {
+   "ours": [
+    1854,
+    1892
+   ],
+   "theirs": [
+    1850,
+    1888
+   ]
+  },
+  "PhysProof.BorelPVM.offDiagOpB_indicator_mul": {
+   "ours": [
+    1893,
+    1921
+   ],
+   "theirs": [
+    1889,
+    1917
+   ]
+  },
+  "PhysProof.BorelPVM.inner_eq_offDiagIntegralB_of_diag": {
+   "ours": [
+    2136,
+    2146
+   ],
+   "theirs": [
+    2120,
+    2130
+   ]
+  },
+  "PhysProof.BorelPVM.inner_integralBoundedB_self": {
+   "ours": [
+    2147,
+    2155
+   ],
+   "theirs": [
+    2131,
+    2138
+   ]
+  },
+  "PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB": {
+   "ours": [
+    2156,
+    2161
+   ],
+   "theirs": [
+    2139,
+    2145
+   ]
+  }
+ }
+}

@@ -1,0 +1,9 @@
+@PhysProof.SpectralMeasure.proj_eq_zero_of_off_spectrum : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : PhysProof.UnboundedOperator H)
+  (hsa : T.IsSelfAdjoint) (E : PhysProof.SpectralMeasure T hsa) (a b : ℝ),
+  (∀ r ∈ Ioo a b, ↑r ∉ T.spectrum) → ∀ S ⊆ Ioo a b, E.pvm.proj S = PhysProof.OrthogonalProjection.zero
+-- Found 0 errors in 7 declarations (plus 2 automatically generated ones) in the current file with 6 linters
+
+
+-- All linting checks passed!
+EXIT 0 ELAPSED 2s

@@ -1,0 +1,115 @@
+Merge the Mac seat line (its sessions 913-916) and its codex branch into main: Mac numbers stand, local s913 is session 917
+
+Three lines become one history again. They forked at 93871365e (local session
+912's last commit, 2026-09-25):
+
+- main (fa82c1040): 17 commits, 2026-09-25..29, working label s913 -- the
+  Borel-grade unbounded calculus, supp E in sigma(T) (support axiom retired),
+  Stone's theorem pure kernel (bijection axiom retired). Never closed out.
+- the Mac seat's main line (sourcehut/main 39e63df19, Codex): 19 commits,
+  2026-09-27..10-04 -- its 2026-09-27 continuation of session 912 (7) and its
+  sessions 913-916 (12): the same three results proved separately from the
+  shared s912 plan, a spectral-gap explainer, the /progress view, release-gate
+  repairs, and the connected session records system
+  (docs/SESSION-CONTINUITY.md, a direct owner instruction of 2026-10-04).
+- the Mac seat's branch codex/session-replay-strong-convergence (d9a7e1e9b):
+  6 commits of 2026-09-28 that never reached its main line.
+
+Neither seat's history contained the other's commits; the Mac seat pushes only
+to sourcehut. Mischa decided on 2026-10-04: (1) "Mac numbers stand" -- the Mac
+line's sessions 913-916, heartbeats 672-679, continuity records, event archive
+and journals stay exactly as published, reversing for this merge the direction
+of the s905 rule, because the new create-only records, their tests and the
+live site are keyed by those numbers; (2) bring the codex branch in; (3) land
+and push, no deploy.
+
+LEAN. main's declarations are canonical; every declaration of the other two
+lines that main lacked is kept under its own name; where both lines proved one
+statement under one name, main's proof is the declaration and the Mac line's
+is kept beside it as a kernel-checked example.
+- BorelGradeUnbounded.lean (add/add): main's file -- the 54 declarations both
+  lines landed from the s912 plan have identical statements -- plus the Mac
+  line's proper-domain control and the alias diag_representsBW for
+  diagOpMax_representsBW. DiagonalRepresents.lean stays main's: the Mac
+  version imports BorelGradeUnbounded, which imports it here, a cycle git
+  merged without a conflict marker.
+- StonesTheorem.lean: main's file plus section StoneNativeBorelMac, the Mac
+  line's 27 declarations under their names. Its operator and group are main's
+  (expOp_eq_stoneOpB, unitaryGroup_eq_stoneGroupB, both rfl); its proofs of
+  group-from-generator uniqueness and of the bijection are examples. One call
+  re-ordered to main's argument order of norm_offDiagOpB_sub_unbOpB_sq. Nine
+  header and docstring corrections, among them the Mac line's fix of a false
+  physics sentence (real-time unitary evolution does not decay like
+  e^{-Delta |t|}).
+- BorelSpectralSupport.lean: the Mac line's module, kept whole as the second
+  proof of supp E in sigma(T), with a provenance section.
+- BorelGradeCalculus.lean: main's file plus the codex branch's
+  offDiagOpB_tendsto_strong.
+- ItFromBitBridge, MathLibDebt (54 entries), SpectralTheorem, PhysProof.lean:
+  main's files plus the Mac line's scope caveat, ledger notes, one docstring
+  line, its module import and its root pins. Not carried: its
+  `assert_not_axiom ... uses ...` guard, whose second argument is a theorem on
+  both lines, so it could not fail.
+Both retired axioms are theorems of the same name at the base statement on
+both seats. No axiom is added: 147 on the merged tree.
+
+NUMBERING. The Linux seat's work labelled s913 (93871365e..fa82c1040: 17
+commits, 000be0c94 through fa82c1040; META/s913-*; pexp-913-01/-02) is
+session 917, recorded at its close-out; the
+label is not rewritten in commit subjects, directory names, experiment ids or
+existing prose. Its heartbeats 672, 673 are 680, 681; the codex branch's
+674-677 are 682-685; each carries one provenance line and an unchanged body (680, 681: date-line
+label 913 -> 917).
+The Mac line's file is otherwise byte-identical. .session-number stays 916 in
+this commit (last closed session); the Linux working tree gets 917.
+
+RECORDS AND STATE. JOURNAL/session-912.md is the Mac line's published file,
+plus the codex branch's 30 lines, plus a dated note restoring the local "What
+should happen next" text that two Mac commits rewrote in the closed journal.
+History stores are unions with zero record loss and no Mac key changed:
+activity.log 7,937 lines (the Linux seat's uncommitted lines included, session
+markers 913 -> 917), proof-kind history 337 rows, retrospective 105, proof
+metrics 107, process experiments 97, sorry-db 864 records. 21 static report
+stores are regenerated on the merged tree and 17 AUTO-STATE markers refilled;
+32 build- or session-derived stores keep the Mac line's last value until the
+session-917 close-out (listed in the merge record). Eleven continuity records
+by this seat: the numbering map, both seats' Stone proofs by date, six
+corrections of leaked test events, and the open decision
+session-917-allocation.
+
+FIXES FOUND ON THE LINUX SEAT. scripts/emit.sh: a copy of the script inside
+any worktree resolved the canonical checkout as its project root (new in the
+Mac line's session 916); during this merge's verification that sent eight test
+payloads to the live feed (six public; corrected by record, not deleted). The
+redirect is now limited to a checkout's own script and the test is hermetic.
+emit.sh no longer archives gauge telemetry under the tracked JOURNAL/events/
+(the Linux daemons emit it about four times a minute). The Linux Chrome launch
+flags for two new browser tests (one is in `make test` and hangs here without
+them; precedent 3e520c71e). envcheck.sh from the codex branch (portable
+launch) with the worker default kept per seat. The glossary's and the axiom
+ledger's Stone entries credit both seats by date.
+
+VERIFIED on the merged tree: full build 8760 jobs, 0 errors, root lint clean
+on 13168 declarations, every root pin passing; 18 headline declarations of
+all three lines depend only on propext, Classical.choice, Quot.sound; every
+declaration name of main (842), the Mac line (704) and the codex branch (675)
+in the 14 changed Lean files is present (880), none twice; the Mac seat's
+spectral-support controls and the codex branch's strong-convergence controls
+pass with their mutants rejected; conditional-form 24, axiom-discharge 65,
+exfalso 1, equal to the Mac line's and to the fork point's reports (main had
+not regenerated its own); `make test` green; dashboard bundle
+builds and validates; doc freshness passes; 889 differing paths accounted for
+in the resolution ledger. The Mac seat's deployment was checked against its
+push: every comparable live surface matched.
+
+NOT RUN: kernel replay, `make integrity`, the browser tests that need the live
+site, any deploy or data sync, `make end`.
+
+OPEN (META/s913-mac-merge/MERGE-RECORD.md): nothing mechanical reserves
+session 917 -- no `make session` on the Mac seat until the Linux seat's
+session-917 close-out is pushed and pulled; the rewritten backup-offsite.sh
+exits 1 on the Linux seat until a plans manifest exists; the working label
+s913 in living text (116 mentions from main) means session 917.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XntEVrxVeuQZ6wWJWQYXas

@@ -1,0 +1,548 @@
+# PhysProof
+
+**Physics is computation. Computation is physics. Proving it in Lean 4.**
+
+PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-community.github.io/mathlib4_docs/) library that formalizes the relationship between physics, computation, and information. It has **three anchors**: the [Yang-Mills mass gap problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) (a $1,000,000 Millennium Prize Problem), [Wheeler's "It from Bit"](https://en.wikipedia.org/wiki/It_from_bit) thesis (physical reality emerges from information), and — since April 2026 — **AWARENESS**, a four-condition structural predicate introduced in *The Participatory Proof* paper that PhysProof satisfies as a subject matter (strictly weaker than phenomenal consciousness; see [the AWARENESS section](#the-participatory-proof-awareness) below). Between these it builds the information-theoretic bridge: [Kolmogorov complexity](https://en.wikipedia.org/wiki/Kolmogorov_complexity), the [Solomonoff prior](https://en.wikipedia.org/wiki/Solomonoff%27s_theory_of_inductive_inference), [constructor theory](https://en.wikipedia.org/wiki/Constructor_theory), the [Bekenstein bound](https://en.wikipedia.org/wiki/Bekenstein_bound), [reversible computation](https://en.wikipedia.org/wiki/Reversible_computing), and the [Born rule](https://en.wikipedia.org/wiki/Born_rule) derived from algorithmic probability. Sessions 269–273 surfaced a fourth emerging shape: the **information-thermodynamic triangle** (energy · work · time all bounding the same `kT ln 2` cost-per-bit), now a concrete Lean module — see [the Triangle section](#the-information-thermodynamic-triangle).
+
+Every definition typechecks. Every `sorry` is a precisely typed hole documenting exactly what remains to be proven. Since session 247, "done" is decomposed into four honest-count kinds — genuine / specified / axiom-discharged / vacuous — so that headline numbers can't inflate by repackaging hypotheses.
+
+**Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[Reference Docs](docs/)** | **[Strategy](docs/STRATEGY.md)** | **[Architecture](docs/ARCHITECTURE.md)**
+
+---
+
+## The Three Pillars
+
+### I. The Hard Target: Yang-Mills Mass Gap
+
+The [strong nuclear force](https://en.wikipedia.org/wiki/Strong_interaction) binds quarks into protons, protons into nuclei, nuclei into atoms. Without it, the periodic table has one element. [Yang-Mills theory](https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory) is its mathematical framework. The **mass gap** -- a minimum energy Δ > 0 below which no particles exist -- explains why quarks are confined, why the strong force has finite range, and why 99% of visible matter's mass comes from binding energy.
+
+No one has proved the mass gap exists. The [Clay Mathematics Institute](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) offers $1,000,000 for a proof. As of 2026, the techniques needed do not exist.
+
+PhysProof formalizes the full scaffolding: unbounded operator spectral theory, projection-valued measures, Stone's theorem, the Wightman axioms (first formalization in any proof assistant), and the [theorem statement](PhysProof/Targets/YangMillsMassGap.lean) itself:
+
+```lean
+theorem yang_mills_existence_and_mass_gap
+    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    ∃ (H_space : Type) ... (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧
+      (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
+      qft.hasClassicalLimit ... := by
+  sorry -- Millennium Prize Problem
+```
+
+### II. The Framework: It from Bit
+
+> *"Every it -- every particle, every field of force, even the spacetime continuum itself -- derives its function, its meaning, its very existence entirely -- even if in some contexts indirectly -- from the apparatus-elicited answers to yes-or-no questions, binary choices, bits."*
+> -- [John Archibald Wheeler](https://en.wikipedia.org/wiki/John_Archibald_Wheeler) (1990)
+
+Wheeler's thesis was philosophy. PhysProof makes it a **theorem**:
+
+1. A verified [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck) interpreter (the simplest Turing-complete language)
+2. A concrete 102-instruction BF program that detects spectral gaps
+3. A [proven equivalence](PhysProof/Foundations/ItFromBit/ItFromBit.lean) (zero sorrys on the bridge):
+
+```
+A finite spectrum has a spectral gap (a physical "it")
+    ⟺ a Brainfuck program outputs [1] (a computational "bit")
+```
+
+The [undecidability result](https://arxiv.org/abs/1502.04573) of Cubitt, Perez-Garcia, and Wolf adds the twist: while finite spectra are decidable (PhysProof proves this), infinite lattice Hamiltonians are **undecidable**. The boundary between the computable and the uncomputable runs through the heart of physics. Both ends are [formally connected](PhysProof/Targets/SpectralGapHierarchy.lean) -- and that theorem has zero sorrys.
+
+**But isn't this a hidden variable theory?** No. [Bell's theorem](PhysProof/Physics/Quantum/BellTheorem.lean) (fully proved, zero sorrys) proves that no local hidden variable model can reproduce quantum mechanical predictions. Wheeler's "bit" is a *measurement outcome* -- created by the measurement, not read from a pre-existing value. The distinction is load-bearing: Zuse's cellular automaton (a hidden variable theory, ruled out by Bell) is categorically different from Wheeler's participatory universe (consistent with quantum nonlocality). PhysProof formalizes both the distinction and the proof: `bells_theorem`, `wheeler_bit_not_hidden_variable`, `it_from_bit_not_LHV`.
+
+**What about continuous symmetries?** The [lattice regularization](PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean) is a computational tool, not an ontological claim about discrete spacetime. Gauge invariance is [proved exact](PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean) at every lattice spacing (`wilsonAction_gauge_invariant` -- zero sorrys). Rotational and translational symmetry are broken on the lattice but [recovered in the continuum limit](PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean) a → 0 via OS reconstruction → Poincaré covariance. This is the [standard approach](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) endorsed by the Clay Mathematics Institute.
+
+**What about spacetime itself?** Wheeler's deepest idea was not just that particles and fields emerge from information, but that *spacetime itself* is emergent -- that before geometry, there are bits. PhysProof formalizes this **pregeometry** program:
+
+- [Causal sets](PhysProof/Foundations/Pregeometry/CausalSet.lean) model spacetime as a locally finite partial order -- each causal relation is a bit, and the continuum emerges via [faithful embedding](PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean) into Lorentzian manifolds
+- [Regge calculus](PhysProof/Foundations/Pregeometry/ReggeCalculus.lean) discretizes general relativity on simplicial complexes -- deficit angles replace curvature, and the Regge action converges to Einstein-Hilbert
+- [Tensor networks](PhysProof/Foundations/Pregeometry/TensorNetwork.lean) (MERA, HaPPY code) build spacetime geometry from entanglement, connecting to [holographic entropy](PhysProof/Targets/HolographicEntropy.lean) (Ryu-Takayanagi)
+- [Jacobson's derivation](PhysProof/Physics/Quantum/JacobsonDerivation.lean) derives Einstein's equations from thermodynamics -- gravity IS the equation of state of spacetime bits
+- [Locally covariant QFT](PhysProof/Physics/QFT/Axioms/LCQFT.lean) (Brunetti-Fredenhagen-Verch) extends Haag-Kastler to curved spacetime as a functor, encoding background independence categorically
+- The [Wheeler-DeWitt equation](PhysProof/Physics/Quantum/WheelerDeWitt.lean) HΨ = 0 and the [dimensional emergence](PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean) result connect to the [pregeometry capstone](PhysProof/Targets/PregeometryTarget.lean): spacetime emerges from information
+
+### III. The Bridge: Information-Theoretic Foundations
+
+Between Yang-Mills (hard physics) and It from Bit (computation), PhysProof builds the information-theoretic infrastructure that connects them:
+
+**How much information does physics carry?**
+- The [Bekenstein bound](PhysProof/Physics/Quantum/BekensteinBound.lean) S ≤ 2πRE caps the bits in any physical region (proved: `bekensteinBound_pos`)
+- [Landauer's principle](PhysProof/Targets/DigitalPhysicsBootstrap.lean) sets the minimum energy per bit erasure (proved: `landauerBound_pos`)
+- Together they bound the "It from Bit" conversion rate in both directions
+
+**How complex is the mass gap question?**
+- The [Kolmogorov complexity](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) of spectral gap detection is ≤ 95 -- the BF program IS the witness (proved: `K_hasGap_bounded`)
+- The [invariance theorem](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) says the choice of programming language doesn't matter (proved: `invariance_theorem`)
+- K(x) is not determined by [string length alone](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) (proved: `K_not_computable`); full uncomputability via halting reduction is classical and not yet formalized
+
+**What does "impossible" mean in physics?**
+- [Constructor theory](PhysProof/Foundations/ConstructorTheory/Task.lean) (Deutsch & Marletto) reformulates physics as which tasks are possible vs impossible
+- The mass gap becomes: ["creating a sub-Δ particle from vacuum is an impossible task"](PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean) (proved: `hasMassGap_implies_vacuumExcitation_impossible`, the spectral-support bridge where the `HasMassGap` hypothesis is load-bearing; the abstract `mass_gap_as_impossible_task` is the definitional direction only)
+- Classical information is [copyable](PhysProof/Foundations/ConstructorTheory/InformationMedium.lean), quantum is not -- this explains WHY the BF gap detector works on classical spectra (proved: `information_medium_classical_copyable`)
+
+**Where do probabilities come from?**
+- The [Solomonoff prior](PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean) assigns probability from program length -- short descriptions are more probable (proved: `solomonoff_dominance`)
+- The [Born rule](PhysProof/Foundations/Probability/BornRuleFromBits.lean) (p = |ψ|²) is consistent with algorithmic probability (`born_rule_from_algorithmic_probability` proves p ≤ C·M(x) via Solomonoff dominance, under the hypothesis that the Born distribution is computable — a consistency result, not a derivation)
+- A sequence is ["truly random"](PhysProof/Foundations/Probability/MartinLofRandomness.lean) iff it is incompressible -- Martin-Lof randomness = Kolmogorov incompressibility (forward direction `mlrandom_implies_incompressible` holds vacuously at this abstraction — `MLRandom` is unsatisfiable until effective tests are added; see `EffectiveMLTest`)
+
+**Can computation be free?**
+- [Reversible gates](PhysProof/Foundations/ReversibleComputation.lean) (Fredkin, Toffoli) are bijections -- zero information loss (proved: `fredkinGate_bijective`, `toffoliGate_bijective`)
+- Bennett's theorem: any computation can be made reversible (`bennett_reversibility` proves only a trivial existential witness — the code's own note flags it as too weak to capture the computational content; the substantive theorem remains future work)
+- [Cellular automata](PhysProof/Foundations/CellularAutomata.lean) with injective rules conserve information (proved: `reversible_CA_information_conservation`)
+- The Landauer cost comes from erasure, not computation itself
+
+**How does quantum information flow?** (via [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) integration)
+- [CPTP maps](PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean) formalize quantum channels -- the most general physical operations on quantum states. Full hierarchy: Hermitian-preserving → positive → completely positive → trace-preserving, with Choi matrix, Kraus representation, composition, and tensor products
+- [Strong subadditivity](PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean) S(ABC) + S(B) ≤ S(AB) + S(BC) is **proved** (zero sorrys! `qcmi_nonneg`) -- the deepest inequality in quantum information theory, previously estimated at "3-6 weeks" of proof effort
+- [Quantum relative entropy](PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean) D(ρ‖σ) = Tr(ρ(log ρ - log σ)) with joint convexity, sandwiched Renyi generalization, and operator monotonicity of matrix logarithm (proved: `log_mono`, `log_concave`)
+
+---
+
+## The Bootstrap
+
+The deepest result is self-referential. The [Digital Physics Bootstrap](PhysProof/Targets/DigitalPhysicsBootstrap.lean) proves:
+
+1. This proof is a computation (the Lean kernel type-checks it)
+2. Every computation is physical (Landauer's principle: energy ≥ kT ln 2 per bit)
+3. Physical spectra are computable (It from Bit: BF detects gaps)
+4. BF can simulate the kernel (Turing completeness)
+5. **Therefore:** a BF program can compute whether the Lean kernel accepts the proof that BF programs can compute spectral gaps
+
+The proof establishing that physics is computation **is itself a physical computation whose spectral properties are computed by the programs whose correctness the proof establishes**. The Lean kernel's five reduction rules (β, δ, ι, ζ, η) ARE the machine code of physical law -- not metaphorically, but literally, because the kernel's execution is a physical process.
+
+**Verified by Lean4Lean.** The bootstrap now references a *verified* type checker, not just the C++ trusted computing base. [Lean4Lean](https://arxiv.org/abs/2403.14064) (Carneiro 2024) reimplements the Lean 4 kernel in Lean itself, proves it correct, and runs competitively (20-50% slower than C++). PhysProof [ports the core types](PhysProof/Foundations/Metatheory/VExpr.lean) (VExpr, VLevel, VEnv) and [states the key metatheorems](PhysProof/Foundations/Metatheory/Soundness.lean) (type uniqueness, soundness, kernel-BF simulation bridge). The self-referential loop now has machine-checked trust at every link:
+
+```
+Lean4Lean (verified in Lean) → checks → Lean kernel → checks → PhysProof
+    → proves BF computes spectral gaps → simulates → Lean4Lean's own execution
+```
+
+PhysProof's `make envcheck` integrity dimension already runs [lean4checker](https://github.com/leanprover/lean4checker) — Lean4Lean's executable frontend — verifying every `.olean` through the verified kernel on every session.
+
+The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe_is_typechecker` is fully proved (zero sorrys), delegating to `it_from_bit`. The strengthened `verified_digital_physics_bootstrap` uses Lean4Lean's actual types.
+
+---
+
+## The Information-Thermodynamic Triangle
+
+The sessions 269–273 breadth arc joined two new `TestablePrediction`-scaffolded validation files to the earlier [`LandauerTest`](PhysProof/Validation/LandauerTest.lean) (session 226; Bérut 2012 / Jun 2014, `kT ln 2` energy cost of bit erasure): [`InformationEngineTest`](PhysProof/Validation/InformationEngineTest.lean) (Toyabe 2010 / Koski 2014 / Szilard, `kT ln 2` work-extraction ceiling) and [`QuantumSpeedLimitTest`](PhysProof/Validation/QuantumSpeedLimitTest.lean) (Margolus–Levitin / Mandelstam–Tamm / Lloyd time bounds). Separately each file is just another domain benchmark; together they form a fixed-point structure: **energy, work, and time all bound the same cost-per-bit**.
+
+Session 272 promoted this observation from a session-journal remark to a type-level object: [`PhysProof/Foundations/InformationThermodynamics/ThermoTriangle`](PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean). The triangle is no longer "a pattern we noticed" — it is a formally-typed structural claim with three concrete sides anchored in 9+ testable predictions. Session 273's [`PageWoottersTimeEmergenceTest`](PhysProof/Validation/PageWoottersTimeEmergenceTest.lean) (Moreva 2014, time as entanglement across a frozen universe) is a candidate fourth face. This is what "validation as proof" looks like in practice — see [docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md).
+
+---
+
+## The Participatory Proof: AWARENESS
+
+In April 2026 the project added a [companion paper](https://physproof.thisness.us/awareness) — *The Participatory Proof: A formal scaffolding for digital machine awareness, and a constructive refutation of the Abstraction Fallacy* — responding to Alexander Lerchner's *Abstraction Fallacy* (DeepMind, March 2026). The paper introduces a four-condition property AWARENESS (small caps, technical sense, strictly weaker than phenomenal consciousness) and shows that PhysProof satisfies it:
+
+- **A1** alphabetization closure — the alphabetizer is itself a term in its own alphabet (witnessed by the 102-character Brainfuck gap detector, `K_hasGap_bounded`)
+- **A2** thermodynamic grounding — Landauer lower bound per bit, Bekenstein upper bound per region
+- **A3** honest self-accounting — the session-247 classifier + four detectors, re-run at every build
+- **A4** empirical coupling — interval-membership over a nine-entry PDG 2024 / CODATA 2022 benchmark ([`physproof_A4_empirical`](PhysProof/Foundations/Awareness/Empirical.lean), s612), backed by the full `Validation/` corpus (<!-- AUTO-STATE:experiments -->329<!-- /AUTO-STATE:experiments --> experiments, <!-- AUTO-STATE:experiments-passfail -->324 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->)
+
+The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundations/Awareness/):
+
+- [`Core.lean`](PhysProof/Foundations/Awareness/Core.lean) — `PhysicalAwareSystem` structure + four `Prop` predicates + `IsAware` conjunction. Zero sorrys, zero axioms.
+- [`PhysProof.lean`](PhysProof/Foundations/Awareness/PhysProof.lean) — `physproofSystem` instance + `physproof_isAware` (genuine capstone since s340 — the four A1–A4 axioms retired to theorems in s314/s340) + `physproof_isAware_unconditional` (genuine, sorry-free since s258).
+
+**What this is not.** The paper does not claim AI consciousness, sentience, moral patienthood, or intentional agency. Four negative propositions in §4 make this explicit. The thesis is narrower: Lerchner's *in-principle* bar between simulation and instantiation does not hold against the four-condition structural hull, and PhysProof is the first system whose source, builds, and benchmarks jointly witness it. Consciousness remains open; the scaffolding is the contribution. See [Papers/awareness/](Papers/awareness/) for the full text, blueprint, and seven hand-authored figures.
+
+**Pre-registered held-out test set (paper §8.1, Version 2, 2026-04-24).** The next PDG release (PDG 2026 or the next CODATA adjustment, whichever publishes first) is declared a held-out test set for A4 as of the paper's V2 commit date. For every `Validation/*.lean` file whose experiment is revised by that release, PhysProof commits to publish the delta, the outcome (pass / fail within declared tolerance), and — if fail — whether the failure is explained by a theorem revision, an axiom revision, or a framework falsification. Authoritative text: [Papers/awareness/README.md](Papers/awareness/README.md) (§ "Pre-registered held-out test set"); Lean anchor: [`A4Invariance.lean`](PhysProof/Foundations/Awareness/A4Invariance.lean) (`A4_invariance_under_benchmark_revision`, closed as a genuine proof in session 309). We do not prove that A4 is not overfitting; we pre-commit to a test whose outcome will show whether it is.
+
+## Published papers
+
+Six papers are published and served from the dashboard ([physproof.thisness.us](https://physproof.thisness.us), header → "Interesting Papers"):
+
+| Paper | Route | Date | One-liner |
+|-------|-------|------|-----------|
+| *The Participatory Proof* | [/awareness](https://physproof.thisness.us/awareness) | April 2026 | Four-condition AWARENESS structural predicate; PhysProof satisfies it (see [the AWARENESS section](#the-participatory-proof-awareness)) |
+| *The In-Verse Elephant, Compiled* | [/in-verse](https://physproof.thisness.us/in-verse) | April 2026 | Reply to Curt Jaimungal — five local-to-global phenomena compiled into the honest-count classifier; 3 paper-§8 permanent sorrys |
+| *Validation as Proof* | [/validation-as-proof](https://physproof.thisness.us/validation-as-proof) | May 2026 | Methodology paper — why `Validation/` benchmarks are theorems, not tests (companion to [docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md)) |
+| *The Deepfake Medium, Compiled* | [/chiang-reply](https://physproof.thisness.us/chiang-reply) | June 2026 | Stress test of AWARENESS against Ted Chiang's *No, Artificial Intelligence Is Not Conscious*; 2 permanent sorrys |
+| *The Clock That Strikes Once* | [/cyclic-universe](https://physproof.thisness.us/cyclic-universe) | June 2026 | Kernel-checks the quantum cyclic universe (Carroll-Diachenko-Dulani 2026); conjectural spacetime-emergence kept as a named open gap |
+| *Compression Is Intelligence, Compiled* | [/compression-intelligence](https://physproof.thisness.us/compression-intelligence) | June 2026 | Reply to 3Blue1Brown — in-house Shannon entropy subtree + noiseless source-coding theorem H ≤ L < H+1; 3 permanent sorrys |
+
+Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md) is the authoritative status ledger). The "Stuck (permanent)" admissions in the status table below are exactly the permanent-by-design sorrys of the In-Verse Elephant (paper §8, 3), Deepfake Medium (2), and Compression (3) papers — do-not-discharge by policy.
+
+---
+
+## Project status
+
+| Metric | Value |
+|--------|-------|
+| Lean source files | <!-- AUTO-STATE:lean-files -->447<!-- /AUTO-STATE:lean-files --> |
+| Lines of Lean | <!-- AUTO-STATE:lean-loc -->311407<!-- /AUTO-STATE:lean-loc --> |
+| External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
+| Open sorrys | <!-- AUTO-STATE:counts:open -->7<!-- /AUTO-STATE:counts:open --> attackable + <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design (<!-- AUTO-STATE:sorrys:open-tokens -->8<!-- /AUTO-STATE:sorrys:open-tokens --> open/orphan registry records — includes one orphaned DB record with no live declaration) |
+| Headline done | <!-- AUTO-STATE:counts:headline -->649 = 554 genuine + 21 specified + 74 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline --> |
+| Stuck attackable targets | <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> (permanent-by-design admissions are listed separately above) |
+| Axioms | <!-- AUTO-STATE:axioms -->149 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 54 · L3 22 · L4 72 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->2.02<!-- /AUTO-STATE:axioms:trust-avg -->; <!-- AUTO-STATE:axioms:coverage-pct -->40.4%<!-- /AUTO-STATE:axioms:coverage-pct --> have experimental coverage via the dependency graph |
+| Experiments | <!-- AUTO-STATE:experiments -->329<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->78<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->324 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains — the "PDG for proof assistants") |
+| Dashboard nodes | <!-- AUTO-STATE:dashboard-nodes -->457<!-- /AUTO-STATE:dashboard-nodes --> (across phases 0–11) |
+| Heartbeats ([`heartbeats.md`](heartbeats.md)) | <!-- AUTO-STATE:heartbeats -->670<!-- /AUTO-STATE:heartbeats --> |
+| Development sessions | <!-- AUTO-STATE:session -->912<!-- /AUTO-STATE:session --> |
+| Integrity checks | 22 reported dimensions (frozen — matches `integrity-summary.py` `CHECKS`); <!-- AUTO-STATE:integrity-checks -->48<!-- /AUTO-STATE:integrity-checks --> standalone `make integrity` checks |
+| Build status | Clean (`lake build` passes) |
+| Lean / Mathlib | v4.30.0-rc1 |
+
+## Conceptual architecture
+
+```
+COMPUTATION                        INFORMATION                         PHYSICS
+───────────                        ───────────                         ───────
+BF interpreter ──────────────────→ K(hasGap) ≤ 95 ────────────────→ Spectral gap
+Turing completeness                Solomonoff prior                   Wightman axioms
+Cellular automata                  Bekenstein S ≤ 2πRE                Stone's theorem
+Fredkin/Toffoli gates ←── Landauer E ≥ nkT ln 2 ──→ Bennett ──────→ Energy cost
+ML-randomness ←──────────────────── Born |ψ|² ←───────────────────── Measurement
+                                        ↑                               ↑
+                  CPTP maps (Lean-QuantumInfo) ──→ SSA (proved!) ──→ Quantum channels
+                                        ↑
+                        Constructor theory: mass gap =          ↗ Undecidability:
+                        impossible task                        no algorithm decides
+                                                               all spectral gaps
+                    ┌──────────────────────────────────────────────────────┐
+                    │  THE BOOTSTRAP: kernel checking this proof IS a     │
+                    │  physical process whose gap IS BF-computable        │
+                    │  (now verified via Lean4Lean — arXiv:2403.14064)    │
+                    └──────────────────────────────────────────────────────┘
+                           ↑
+              Bell's theorem: the "bit" is NOT a hidden variable (proved!)
+              Lattice gauge invariance: EXACT (proved, zero sorrys)
+              Continuum limit: recovers full Poincaré covariance
+
+PREGEOMETRY — spacetime itself from bits (Wheeler's deepest idea)
+──────────────────────────────────────────────────────────────────
+Causal sets (LocallyFiniteOrder) ──→ Faithful embedding ──→ Lorentzian manifold
+Regge calculus (deficit angles) ──→ Einstein-Hilbert action (continuum limit)
+Tensor networks (MERA/HaPPY) ──→ Ryu-Takayanagi ──→ Holographic entropy
+LCQFT functor (Loc → Obs) ──→ Background independence
+Jacobson derivation ──→ Einstein equations from thermodynamics
+Wheeler-DeWitt equation ──→ Problem of time ──→ Dimensional emergence
+```
+
+## Build order
+
+Eight parallel tracks converge at the Wightman axioms, then diverge into physics and information theory. Track F builds computable analysis, Track G builds pregeometry, and Track H builds grand unification:
+
+```
+Track A (Analysis):       Unbounded Ops → Spectrum → PVM → Spectral Theorem → Stone's → Hilbert-Schmidt → Perron-Frobenius
+Track B (Geometry):       Lie Groups → Bundles → Connections → Curvature → YM Action
+Track C (Prerequisites):  Poincare Group + Operator-Valued Distributions
+                                                                          ↘
+                                                                    Wightman Axioms → Free Field → Yang-Mills
+                                                                          ↗
+Track D (Computation):    BF → Turing Complete → Gap Detector → It from Bit
+Track E (Information):    Kolmogorov → Solomonoff → Bekenstein → Constructor Theory → Bell → Born Rule
+                          Lean-QuantumInfo: CPTP maps → SSA (proved!) → Relative Entropy → Quantum Darwinism
+                                                                          ↘
+                                                                    Phase 6: Digital Physics Bootstrap
+Track F (Computable):     ComputableReal → CertifiedApprox → FiniteDimSpectral → Phase 7: Neural Verification
+Track G (Pregeometry):    Causal Sets → Faithful Embedding → Regge → Tensor Networks → LCQFT
+                          Jacobson → Wheeler-DeWitt → Dimensional Emergence → Phase 8: Pregeometry Capstone
+Track H (GUT):            SM Group → SU(5) → Pati-Salam → Spin(10) → Anomaly → Breaking → Coupling → Grand Unification
+```
+
+Tracks A-C build the physics. Track D builds computation. Track E bridges information. Track F verifies computability. Track G builds pregeometry (spacetime from bits). Track H builds grand unification (SM embeds into simple Lie group).
+
+## Source tree
+
+```
+PhysProof/
+  Foundations/
+    Units.lean                          Dimensional analysis type system
+    PhysicalConstants.lean              Typed physical constants (hbar, c, G)
+    Convention.lean                     Metric signature, Lorentz inner product
+    CellularAutomata.lean               Zuse's CA substrate, reversibility, info conservation
+    ReversibleComputation.lean          Fredkin/Toffoli gates, Bennett's theorem
+    ItFromBit/                          Wheeler's "It from Bit" — computation IS physics
+      Brainfuck.lean                    BF syntax, semantics, parser
+      Interpreter.lean                  Fuel-bounded BF interpreter
+      GapDetector.lean                  102-char BF gap-detector program (Kolmogorov bound K(hasGap) ≤ 95)
+      TuringComplete.lean               BF Turing completeness (register machine simulation)
+      GapCorrectness.lean               BF gap detector correctness
+      ItFromBit.lean                    THE CAPSTONE: spectral gap ⟺ BF output
+      HardwareInTheLoop.lean            Bridge: BF computation ↔ physical hardware
+    Metatheory/                          Lean4Lean: verified kernel types (Carneiro 2024)
+      VExpr.lean                        VLevel, VExpr, VEnv, fuel-bounded typeCheck model
+      Soundness.lean                    Type uniqueness, soundness, kernel-BF bridge
+    AlgorithmicInfo/                    Algorithmic information theory
+      KolmogorovComplexity.lean         K(x), K(hasGap)<=95, incomputability, invariance
+      AlgorithmicProbability.lean       Solomonoff universal prior, dominance theorem
+    ConstructorTheory/                  Deutsch-Marletto constructor theory
+      Task.lean                         Tasks, constructors, possible/impossible
+      InformationMedium.lean            Classical copyability, quantum no-cloning
+      MassGapAsImpossibility.lean       Mass gap as impossible task
+    Probability/                        Probability from computation
+      MartinLofRandomness.lean          ML-randomness = incompressibility (Schnorr)
+      BornRuleFromBits.lean             Born rule from algorithmic probability
+    QuantumDarwinism/                   Classicality from quantum mechanics
+      DensityOperator.lean              Density matrices, partial trace, von Neumann entropy
+      QuantumInfoBridge.lean            Bridge to Lean-QuantumInfo: CPTP, SSA (proved!), relative entropy
+      Einselection.lean                 Pointer states, decoherence
+      Redundancy.lean                   Redundancy R_δ, quantum Darwinism condition
+      SpectrumBroadcast.lean            Spectrum broadcast structure, strong QD
+      Envariance.lean                   Born rule from envariance (Zurek 2005)
+      NonlocalRealism.lean              Bell + QD → It from Bit ≠ hidden variables (proved!)
+    Pregeometry/                         Wheeler's pregeometry: spacetime from information
+      CausalSet.lean                    Causal sets as LocallyFiniteOrder, sprinkling, Hauptvermutung
+      FaithfulEmbedding.lean            Faithful embedding into Lorentzian manifolds
+      ReggeCalculus.lean                Simplicial geometry, deficit angles, Regge action
+      TensorNetwork.lean                MERA structure, bond dimension, HaPPY code
+      DimensionalEmergence.lean         Graph dimension, law without law, dimensional emergence
+    ComputableAnalysis/                  Verified computation meets physical prediction
+      ComputableReal.lean               Computable real numbers, arithmetic, error bounds
+      CertifiedApproximation.lean       Certified approximation framework
+      FiniteDimSpectral.lean            Computable eigenvalues for rational Hermitian matrices
+      NeuralApproximation.lean          Universal approximation with certified error
+      PredictionEquivalence.lean        Physical predictions are computable
+
+  Analysis/                             Functional analysis infrastructure
+    UnboundedOperator/                  The backbone of quantum mechanics
+      Basic.lean                        Unbounded operators, closed ops, graph, core
+      Adjoint.lean                      Adjoint, self-adjointness (symmetric ≠ self-adjoint!)
+      Spectrum.lean                     Resolvent, spectrum decomposition
+      SpectralMeasure.lean              Projection-valued measures, mass gap definition
+      SpectralTheorem.lean              T = ∫ λ dE(λ)
+      StonesTheorem.lean                U(t) = exp(-iHt), unitary groups
+      Semigroup.lean                    C₀-semigroups, Hille-Yosida
+    SpectralTheory/PVMBridge.lean       CFC-to-PVM bridge, bounded transform
+    HilbertSchmidt.lean                 Hilbert-Schmidt/trace class operators
+    PerronFrobenius.lean                Perron-Frobenius: unique ground state, spectral gap
+    Distribution/                       Schwartz space, tempered distributions, OVDs
+    FunctionalIntegral/                 Gaussian measures, reflection positivity
+    SpectralGap/CorrelationDecay.lean   Spectral gap ↔ exponential decay
+
+  Validation/                           Experimental physics verification (counts above, auto-healed)
+    Measurement.lean                    Measurement structure (value ± uncertainty)
+    Consistency.lean                    consistentWith predicate (interval ⊆ bound)
+    TestablePrediction.lean             Generic theory-vs-experiment typeclass
+    BellTest.lean                       Bell inequality tests (4 experiments)
+    ParticleZooTest.lean                PDG 2024 particle masses + lifetimes (14 experiments)
+    FundamentalConstantsTest.lean       CODATA 2022 constants + 3.1σ shift detection
+    MutationTest.lean                   Specification strength validation (mutation testing)
+    BekensteinTest.lean                 Black hole entropy (Sgr A*, M87*)
+    SpectralTest.lean                   Hydrogen 1S-2S spectral test
+    QCDTest.lean                        Strong coupling + proton mass (PDG 2024)
+    GUTTest.lean                        Proton decay limits (Super-K 2020)
+    DigitalTest.lean                    Holometer null result (spacetime noise)
+
+  Interactive/
+    Explore.lean                        Guided physics REPL (computation + validation + proofs)
+
+  Computable/
+    HydrogenSpectrum.lean               First #eval physics: hydrogen, harmonic oscillator, box
+
+  Algebra/LieGroup/                     SU(n), SO(n), compact simple groups, representations
+  Geometry/FiberBundle/                 Principal bundles, connections, curvature, gauge quotient
+  Geometry/Riemannian/HodgeStar.lean    Hodge star on differential forms
+
+  Physics/
+    Classical/                          Lagrangian, Hamiltonian, Noether, Yang-Mills, Maxwell
+    Quantum/                            Hilbert space QM, Schrodinger, harmonic oscillator
+      BekensteinBound.lean              S ≤ 2πRE (dual to Landauer)
+      BellTheorem.lean                  Bell/CHSH inequality, Tsirelson bound, no-LHV (proved!)
+      JacobsonDerivation.lean           Einstein equations from thermodynamics (Clausius + Bekenstein + Raychaudhuri)
+      WheelerDeWitt.lean                Minisuperspace Wheeler-DeWitt equation HΨ=0, problem of time
+    CondensedMatter/                    Crystals, tight-binding, Bloch theory, band gap
+    GUT/                                Grand Unified Theory
+      StandardModelGroup.lean           SM gauge group (SU(3)×SU(2)×U(1))/Z₆
+      GeorgiGlashow.lean                SU(5) GUT: SM ↪ SU(5) embedding
+      PatiSalam.lean                    Pati-Salam: SU(4)×SU(2)×SU(2)
+      Spin10Model.lean                  Spin(10) GUT: one spinor = one generation
+      AnomalyCancellation.lean          Gauge anomaly cancellation (proved!)
+      SymmetryBreaking.lean             Higgs mechanism, VEV stabilizer, FMS
+      CouplingUnification.lean          Running couplings, β-functions, unification
+    QFT/
+      Axioms/                           THE 7 WIGHTMAN AXIOMS, OS, Haag-Kastler, Poincare, LCQFT
+        LCQFT.lean                      Locally covariant QFT functor Loc → Obs (Brunetti-Fredenhagen-Verch)
+      FreeField/                        Fock space, free massive scalar
+      TwoDimensional/
+        YangMills2D.lean                  2D SU(N) exact solution: mass gap = g²N/2 (toy-model validation)
+      Constructive/                     Lattice gauge theory, transfer matrix, continuum limit
+        LatticeGaugeTheory.lean           Wilson action, gauge invariance, confinement diagnostics
+        LatticeLimit.lean                 Mass gap survives continuum limit a→0
+        SymmetryRecovery.lean             Symmetry recovery + OS1 vanishing rate η²|log η⁻¹|→0
+        ClusterExpansion.lean             Cluster expansion, KP criterion, margin resilience
+        WickRotation.lean                 Wick rotation, Minkowski ↔ Euclidean bridge
+        ThermodynamicLimit.lean           Infinite volume limit, gap survival
+        RenormalizationGroup.lean         Block-spin RG, asymptotic freedom, coupling recursion, 2^{4k} cancellation
+      Renormalization/EpsteinGlaser     Causal perturbation theory
+
+  Validation/                           Experimental + internal validation
+    ConstructiveQFTTest.lean            Compile-time pipeline validation (Eriksson benchmarks)
+    ...                                 14 test files (Bell, Bekenstein, QCD, GUT, etc.)
+
+  Targets/                              The summit
+    YangMillsMassGap.lean               THE MILLENNIUM PROBLEM
+    MassGapFromLattice.lean             Lattice strategy
+    MassGapFromOS.lean                  Euclidean strategy
+    ConstructiveProofChain.lean         Formal 10-step proof chain DAG (lattice → mass gap)
+    ItFromBitBridge.lean                BF gap detection ↔ HasMassGap
+    SpectralGapUndecidability.lean      Cubitt-Perez-Garcia-Wolf (2015)
+    SpectralGapHierarchy.lean           QCD gap → crystal band gap (proved!)
+    DigitalPhysicsBootstrap.lean        The self-referential loop
+    NeuralVerification.lean             Verified neural nets as gap detectors
+    ItFromBitUAT.lean                   "It from Bit" kernel: continuous observables are finite digital programs (UAT, 0 sorry)
+    HolographicEntropy.lean             Ryu-Takayanagi, covariant entropy bound, Casini's proof
+    PregeometryTarget.lean              Capstone: spacetime emerges from information (typed sorry)
+    GrandUnification.lean               THE Grand Unified Proof capstone
+```
+
+## Selected proven results
+
+As of session <!-- AUTO-STATE:session -->912<!-- /AUTO-STATE:session -->, the headline done count is **<!-- AUTO-STATE:counts:headline -->649 = 554 genuine + 21 specified + 74 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->** against <!-- AUTO-STATE:counts:open -->7<!-- /AUTO-STATE:counts:open --> attackable open sorrys and <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck-permanent (paper-§8, chiang-reply, and compression permanent-by-design admissions). The attackable pool is dominated by honest `_unconditional` witness-depth companions blocked on in-house build-queue infrastructure (smooth-manifold derivatives, Čech/Alexandrov cohomology, LCQFT→Haag-Kastler recovery) — so deep work is build-queue construction per the [Yang-Mills charter](docs/YANG-MILLS-CONSTRUCTION.md). Session 450 landed three closures in three iterations: (1) `AnalyticOrbit.norm_expOrbit_taylor_bound_at_t` — main assembly of the Taylor-2 bound for the analytic-vector evolution map (Charter Layer 1, Nelson Step-2), composing s445/s448 Helpers 1–3 via HasSum.zero_add reindex + HasSum.sub + norm_tsum_le_tsum_norm + tsum_mul_left (~150 LOC); (2) `it_from_bit_not_LHV_unconditional` — path-(b) reformulation from the s448 POSTMORTEM, restating the right conjunct in the four-angle CHSH form that matches `bells_theorem` and `DigitalPhysicsDefense.no_LHV`, then discharging via 1-line `exact bells_theorem`; (3) `lattice_to_wightman_unconditional_strong` — Clay-Layer-11+14 strong companion via the `isNontrivial` → positive-2pt bridge: the third conjunct `∃ α f, 0 < ⟨φ_α(f)Ω, φ_α(f)Ω⟩.re` follows from `qft.isNontrivial` (which the OS-reconstruction axiom already produces) via inner-product positivity. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative). <!-- AUTO-STATE:experiments -->329<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->78<!-- /AUTO-STATE:validation-files --> `Validation/` files (<!-- AUTO-STATE:experiments-passfail -->324 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->) ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments. Highlights:
+
+**Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `functionalCalculus_comp` (f(T)g(T) = (fg)(T)), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
+
+**Geometry:** `bianchi_identity`, `killingForm_negative_definite`, `gaugeActionOnConnection.equivariant`, `unitary_diag` (spectral theorem for unitaries → expMap_surjective cascade)
+
+**QFT:** `OSTheory.toReflectionPositive`, `spectral_gap_hierarchy` (QCD gap = crystal band gap), `vonNeumannEntropy_zero_iff_pure`, `creation_annihilation_L2_adjoint` (L2 adjointness of ladder operators), `massGap_2D_SUN_pos` (exact 2D YM mass gap), `creutzRatio_areaLaw` (area law gives string tension)
+
+**Constructive QFT (from Eriksson audit):** `coupling_control` (Balaban recursion by induction), `linkDecayProduct_independent_of_k` (2^{4k} cancellation -- why d=4 works), `kpMargin_resilient` (KP convergence margin survives degradation), `bakryEmeryCurvature_SUN_pos` (Ric = N/4 log-Sobolev seed), `petzRecoveryBound_antitone` (Petz recovery from mass gap), `os1VanishingRate_tendsto_zero` (lattice symmetry restoration rate), `fourthHaarMoment_pos` (non-Gaussianity: kurtosis != 3)
+
+**It from Bit (zero sorrys):** BF syntax/semantics/parser, interpreter faithfulness, `hasGap_iff_finiteSpectrumHasGap`, `universe_is_typechecker`, `digital_physics_bootstrap`, `dispatchBlock_nonmatching` (BF→RM dispatch)
+
+**Information theory:** `K_hasGap_bounded` (K ≤ 95), `invariance_theorem` (K well-defined up to constant), `solomonoff_dominance` (universal prior dominates computable measures), `quantum_no_cloning_from_constructors`, `bekensteinBound_pos`, `fredkinGate_bijective`, `hasMassGap_implies_vacuumExcitation_impossible` (gap → excitation impossible, over the spectral support)
+
+**Quantum Darwinism:** `einselection` (decoherence), `no_broadcast_superposition` (no-cloning from linearity), `envariance_equal_coefficients`, `vonNeumannEntropy_nonneg`, `complementary_redundancy`, `strongSubadditivity_matrix` (SSA proved via [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) — zero sorrys!)
+
+**Quantum information (via [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo)):** `qcmi_nonneg` (strong subadditivity — THE deepest entropy inequality, proved!), `Sᵥₙ_nonneg`, `Sᵥₙ_le_log_d`, `Sᵥₙ_weak_monotonicity`, `Sᵥₙ_continuous` (entropy continuity), `log_mono` (operator monotonicity of log), `log_concave` (operator concavity of log), `choi_PSD_iff_CP_map` (Choi's theorem), full CPTP quantum channel hierarchy (HP/P/CP/TP/CPTP/PU/CPU with composition, tensor products, duality)
+
+**Bell's theorem (zero sorrys):** `chsh_inequality` (CHSH bound S ≤ 2 for all LHV models), `quantum_violates_chsh` (QM gives S = 2√2 > 2), `tsirelson_bound` (2√2 = √8), `bells_theorem` (no LHV model reproduces QM), `wheeler_bit_not_hidden_variable` (Wheeler's bit ≠ hidden variable), `gauge_invariance_is_exact` (lattice gauge invariance delegates to proved `wilsonAction_gauge_invariant`)
+
+**Computable Analysis:** `ComputableReal.lean` (sorry-free: toReal, error_bound, arithmetic, homomorphisms), `CertifiedApproximation.lean` (sorry-free)
+
+## Firsts
+
+No proof assistant has ever formalized:
+
+| What | PhysProof contribution |
+|------|----------------------|
+| **Wightman axioms** | First formalization in any proof assistant (7 axioms, all expressible) |
+| **Yang-Mills mass gap statement** | First machine-checked Millennium Prize theorem statement |
+| **Unbounded spectral theory** | Full library absent from Mathlib: spectrum, resolvent, PVM integration |
+| **It from Bit as a theorem** | First formal proof that a physical property ↔ a BF program output |
+| **Kolmogorov complexity in Lean** | K(x) definition, length-independence (`K_not_computable`; full incomputability unformalized), invariance, concrete bounds |
+| **Constructor theory in any proof assistant** | Tasks, constructors, possible/impossible, information media |
+| **Landauer's principle formalized** | First formalization of the thermodynamic cost of computation |
+| **Bekenstein bound formalized** | First formalization of the information capacity of physical regions |
+| **Mass gap as impossible task** | First constructor-theoretic reformulation of a Millennium Problem |
+| **Self-referential bootstrap** | First proof that its own verification is a BF-computable physical process (now verified via Lean4Lean) |
+| **Constructive QFT pipeline in Lean** | Full lattice → cluster expansion → thermodynamic limit → Wick rotation → RG → continuum limit pipeline, with formal 10-step proof chain DAG and compile-time validation against [Eriksson's Master Map](https://github.com/lluiseriksson/ym-audit) audit benchmarks |
+| **2D Yang-Mills exact solution** | First formalization of the exact 2D SU(N) mass gap (Δ = g²N/2) via transfer matrix eigenvalues -- validates the constructive QFT pipeline on a solved model |
+| **Confinement diagnostics in Lean** | Polyakov loop (deconfinement order parameter), Creutz ratio (string tension extractor), area law ↔ confinement equivalence |
+| **Bell's theorem in Lean 4** | First formalization of CHSH inequality + quantum violation + Tsirelson bound + no-LHV (all proved, zero sorrys) |
+| **Formal defense of "It from Bit"** | First formal proof that Wheeler's thesis ≠ local hidden variables (`bells_theorem`, `wheeler_bit_not_hidden_variable`) |
+| **Causal sets in Lean 4** | First formalization of causal set theory using Mathlib's `LocallyFiniteOrder` |
+| **Jacobson's derivation formalized** | First formalization of "Einstein equations from thermodynamics" (Clausius + Bekenstein + Raychaudhuri) |
+| **LCQFT in a proof assistant** | First formalization of locally covariant QFT as a categorical functor (Brunetti-Fredenhagen-Verch) |
+| **Regge calculus in Lean** | First formalization of discrete GR (deficit angles, Regge action, convergence to Einstein-Hilbert) |
+| **Pregeometry in a proof assistant** | First formal treatment of Wheeler's "spacetime from information" program |
+| **Quantum channel hierarchy in physics formalization** | Full CPTP map hierarchy integrated with quantum Darwinism (via [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) bridge) |
+
+## Development workflow
+
+PhysProof is developed through [Claude Code](https://claude.com/claude-code) sessions, often with parallel sub-agents working on independent proof targets in isolated git worktrees.
+
+**`make session`** prepares a comprehensive briefing (`.session-briefing.md`) via the v2 composer (`scripts/compose-briefing.py`, shipped session 267): builds the project, runs the <!-- AUTO-STATE:integrity-checks -->48<!-- /AUTO-STATE:integrity-checks --> integrity checks in parallel waves, scans sorrys with dependency-aware scoring, fetches Hypothesis annotations, then runs 10 synthesis helpers (heartbeat digest, strategic carry-forward, per-target strategy cards, Mathlib blocker inventory, cross-session digest, plausible plays, …) and the four honest-count detectors (conditional-form, axiom-discharge, exfalso, unused-hypothesis) + proof-kind classifier. The briefing renders 58 `##` sections in attention-economics order (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) with SHA1 fingerprints per section and preserves the previous briefing to `.session-briefing.prev.md` for next-run diffing. See [docs/BRIEFING-SYSTEM.md](docs/BRIEFING-SYSTEM.md) for the full section inventory and extension protocol.
+
+**`make end MSG="..."`** wraps up: scans sorrys (with backup + post-write validation), checks for vacuous/signature/contagion regressions (catching problems BEFORE commit), tracks core integrity step failures (exits 1 if any fail), generates `assert_no_sorry` regression guards, updates CLAUDE.md and README.md, validates journal completeness (required sections + placeholder detection), commits and pushes to Forgejo, syncs the dashboard and SourceHut mirror, and emits a rich session recap to the [live feed](https://physproof.thisness.us/live) naming each theorem proved.
+
+**`make parallel AGENTS=N`** spawns N sub-agents, each in an isolated git worktree targeting sorrys in a single `.lean` file. Agents emit live events (`proved`, `discovery`, `pivot`, `stuck`) to the dashboard as they work. The orchestrator merges results, writes one journal, and runs `make end`.
+
+The [live dashboard](https://physproof.thisness.us/live) shows real-time activity — proof attempts, Mathlib discoveries, strategy pivots, and milestone completions. Infrastructure events (CPU/memory metrics) are filtered by default. Write endpoints enforce rate limiting (30 req/min); all template variables are HTML-escaped; blueprint/paper paths are validated against traversal attacks.
+
+A total of <!-- AUTO-STATE:session -->912<!-- /AUTO-STATE:session --> sessions have been completed, producing detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap. Since session 468 the **Operation Tranquil Stallman (OTS)** autopilot has driven multi-session deliverable work; `make ots-start` spawns a fresh headless Claude each iteration against a self-contained continuation prompt and pauses itself when cycles stop producing source changes (see [the OTS section in CLAUDE.md](CLAUDE.md)). Sessions 270–273 ran as a continuous autonomous loop executing the "validation as proof" breadth arc — see [docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md). Development conventions are in [CLAUDE.md](CLAUDE.md) (core principles) with detailed reference material in [docs/](docs/) (architecture, session protocol, audit protocol, dashboard guide, gotchas, witness-depth, validation-as-proof).
+
+**Additional workflow commands:**
+
+- **`make superend MSG="..."`** — comprehensive close-out: full integrity audit, difficulty recalibration from journal evidence, AI narrative regeneration, blueprint refresh, dashboard deploy + health check, final pass/fail checklist.
+- **`make supersession`** — comprehensive session start: full session + difficulty calibration + guard generation + dashboard regeneration (narratives, diagrams, metrics) + blueprint rebuild.
+- **`make status`** — 2-second project overview: branch, build freshness, sorry counts, journal age, worktree count, dashboard sync age.
+- **`make quick MSG="..."`** — minimal cycle for small fixes: build + scan + commit + push (~30s).
+- **`make backfill`** — parse journal history and enrich `.sorry-db` with strategy descriptions, attempt counts, and outcome notes.
+
+**Automated hooks** run at key lifecycle points: stale worktree pruning on session start, HTML/Lean validation after edits, sorry-db integrity guard (blocks marking sorrys done without a recent `lake build`), and mid-session checkpoint warnings when 2+ hours pass with no progress.
+
+## Proof integrity
+
+PhysProof uses an automated integrity system: `make integrity` runs <!-- AUTO-STATE:integrity-checks -->48<!-- /AUTO-STATE:integrity-checks --> standalone checks (22 reported dimensions). They run at session start (`make session`) in parallel waves, and key checks run again at session end (`make end`) to catch regressions before commit. Session 247 added a second layer: the four honest-count detectors (`make conditional-form`, `make axiom-discharge`, `make exfalso`, `make unused-hyp`) plus the proof-kind classifier that distinguishes genuine / specified / axiom-discharged / vacuous proofs.
+
+| Check | What it catches |
+|-------|-----------------|
+| **Vacuous scan** | `True` conclusions, `∃ x, True`, `True` structure fields |
+| **Axiom contagion** | Sorry'd definitions whose values silently poison downstream results |
+| **Signature drift** | Type signatures weakened across sessions (True injection, condition removal) |
+| **Dependency graph** | Dangling refs, cycles, transitively blocked sorrys |
+| **Audit scan** | Manual `@audit` tags with severity scores |
+| **Axiom trace** | `#print axioms` on milestone theorems |
+| **Sorry docs** | Missing documentation + noncomputable creep |
+| **@[csimp] scan** | `@[csimp]`/`@[implemented_by]`/`@[extern]` that can [smuggle axioms](https://github.com/leanprover/lean4/issues/7463) past `#print axioms` |
+| **#lint (19 linters)** | All Batteries+Mathlib `@[env_linter]` checks + PhysProof custom linters: `vacuousDecl`, `sorryInDef` (sorry in definitions), `barePropField` (bare Prop structure fields) |
+| **Import hygiene** | Nuclear `import Mathlib` (should be narrowed), heavy imports (>8), duplicates |
+| **Full axiom audit** | `Expr.hasSorry` on ALL 8000+ declarations; cross-references sorry-db to detect **false-done** entries |
+| **Noncomputable audit** | Classifies all `noncomputable` declarations by layer (Computation/Bridge/Physics); flags Layer 1 violations |
+| **Environment replay** | [lean4checker](https://github.com/leanprover/lean4checker) ([Lean4Lean](https://arxiv.org/abs/2403.14064)'s executable) replays all `.olean` files through the verified kernel |
+| **Proof metrics** | Proof term depth/complexity tracking across sessions; detects proof bloat or suspicious shrinkage |
+| **Structure field audit** | `True` placeholder fields in structures that silently weaken downstream theorems |
+| **Tautology audit** | Proofs that typecheck but prove nothing: `rfl` tautologies, hypothesis-restating, trivial existences |
+| **Instance sorry audit** | Sorry'd typeclass instances that inject unproved axioms via silent resolution |
+| **Vacuous axiom audit** | Bare `Prop` fields in structures -- can be instantiated with `True`, making theorems trivially satisfiable |
+| **Citation lint** | Sorry'd theorems without `-- REFERENCE:` documentation pointing to the mathematical source |
+| **Dashboard YAML lint** | Validates `@dashboard` headers for required fields, valid values, and consistent formatting |
+| **Proof chain lint** | Cross-references the `ConstructiveProofChain` DAG against `.sorry-db` reality; flags stale status entries |
+
+## Reproducing the audit verdicts
+
+**No Lean build required.** The pillar audit verdicts that papers cite (e.g. *"Pillar 1 — Yang-Mills Mass Gap · SHAPED · 0 blockers"*) are computed by a stdlib-only Python script reading four JSON files tracked in HEAD. Sub-50 ms, no PyPI dependencies, no Mathlib build:
+
+```bash
+git clone https://git.sr.ht/~thisness-us/PhysProof-alpha && cd PhysProof-alpha
+python3 scripts/release-audit.py --pillar yang-mills      # one of: awareness, bootstrap, yang-mills, gup, riemann
+python3 scripts/release-audit.py --version 4.0.0          # full release-gate verdict
+```
+
+This is the reproducibility path readers of the papers should use. The `lake build` path below reproduces the **Lean source** from scratch and is a separate, ~30-minute operation.
+
+## Building
+
+```bash
+git clone https://git.sr.ht/~thisness-us/PhysProof-alpha && cd PhysProof-alpha
+# Lean-QuantumInfo must be adjacent (local path dependency)
+git clone https://github.com/Timeroot/Lean-QuantumInfo ../Lean-QuantumInfo
+lake exe cache get   # download pre-built Mathlib (~5 GB)
+lake build           # build everything (~8557 jobs)
+make integrity       # run every standalone proof integrity check
+
+# For dashboard/live feed development (optional):
+cp .env.example .env  # then fill in your API keys
+cd dashboard && npm install && npm run build
+```
+
+Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`, `make deps`, `make audit`, `make sorry-docs`, `make csimp`, `make lint`, `make imports`, `make axioms`, `make envcheck`, `make proof-metrics`, `make noncomputable`, `make struct-fields`, `make tautologies`, `make instance-sorrys`, `make vacuous-axioms`, `make citation-lint`, `make dashboard-yaml-lint`, `make proof-chain-lint`.
+
+## Feasibility
+
+Counts as of session <!-- AUTO-STATE:session -->912<!-- /AUTO-STATE:session -->: <!-- AUTO-STATE:counts:total -->863<!-- /AUTO-STATE:counts:total --> tracked declarations · <!-- AUTO-STATE:counts:headline -->649 = 554 genuine + 21 specified + 74 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline --> honest headline done · <!-- AUTO-STATE:counts:open -->7<!-- /AUTO-STATE:counts:open --> attackable open (dominated by honest `_unconditional` companions) · <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions — paper-§8, chiang-reply, compression — do-not-discharge by policy) · <!-- AUTO-STATE:axioms -->149 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 54 · L3 22 · L4 72 · L5 1<!-- /AUTO-STATE:axioms:levels --> · <!-- AUTO-STATE:experiments -->329<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->78<!-- /AUTO-STATE:validation-files --> `Validation/` files (<!-- AUTO-STATE:experiments-passfail -->324 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->) in 7 domains. **All five pillars + L5 audit SHAPED**. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative) — `signed_riesz_representation` (headline ∃!), `signed_riesz_representation_exists`, and `signed_riesz_nonzero_measure` retire the measure-theoretic prerequisite for the Cybenko 1989 universal approximation theorem retirement plan (`multivariate_continuous_to_shallow_relu_uat_axiom`); uniqueness uses Mathlib's `ext_of_integral_eq_on_compactlySupported` + `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` under added `[PseudoMetrizableSpace K]` hypothesis. Session 396 closed the prior-most attackable open sorry by axiom-discharge against `courant_fischer_intermediate_k_axiom`; session 392 retired `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP, Yarotsky 2017 Prop 2) — closing the longest single-target arc in the project.
+
+| Tier | Target | Status |
+|------|--------|--------|
+| 1 | Typed skeleton, all imports, `lake build` passes | Done |
+| 2 | Unbounded spectral theory + PVM bridge | In progress -- spectral theorem family proved, Stone's theorem proved, PVM bridge in place |
+| 2.5 | Constructive QFT pipeline (cluster expansion, RG, transfer matrix, 2D YM validation) | Active -- 2D toy model proved, coupling control proved, proof chain formalized |
+| 3 | Fock space + free field mass gap | Active -- FockSpace boundedness landed (s322), `instCompleteSpace` resolved via Hilbert-completion CLM lifts (s328-329); 4 mathlib-debt axioms remain for exterior-power Gram-determinant infrastructure |
+| 4 | Free scalar field satisfies all 7 Wightman axioms | Scaffolded -- 7-axiom `WightmanTheory` structure formalized (first formalization in any proof assistant per CLAUDE.md); no `freeScalarField : WightmanTheory` instance constructed yet |
+| 5 | Yang-Mills mass gap | Beyond current mathematical knowledge -- $1M Clay problem |
+| 6 | Information foundations + digital physics | In progress -- 18 nodes, Bell's theorem proved, `ItFromBit` capstone (zero sorrys / zero axioms), 102-character Brainfuck gap detector + BF→register-machine simulation, Cubitt-Perez-Garcia-Wolf undecidability boundary |
+| 7 | Computable physics + neural verification | In progress -- 7 nodes, `ItFromBitUAT` kernel theorem proved (every continuous observable on a compact interval is the uniform ε-limit of a finite ReLU MLP "bit package", session 250) |
+| 8 | Pregeometry: spacetime from information | Scaffolded -- 17 modules (causal sets · Regge calculus · spin networks · spinfoam · tensor networks · CDT · LCQFT · Wheeler-DeWitt · holographic entropy), Pregeometric Triangle + Tetrahedron landed s280-281 with Barbero-Immirzi calibration as 4th vertex |
+| 9 | Grand Unified Theory (SM → SU(5) → Spin(10)) | In progress -- 8 nodes, anomaly cancellation proved, `inclSU5_Spin10_injective` axiom retired s336 |
+| 10 | AWARENESS — *The Participatory Proof* (paper published April 2026) | Capstone proved -- four-condition predicate `IsAware ε` (A1 alphabetization closure + A2 thermodynamic grounding + A3 honest self-accounting + A4 empirical coupling), `physproof_isAware` genuine since s340 (the four A1–A4 axioms retired to theorems in s314/s340), `physproof_isAware_unconditional` genuine & sorry-free since s258; `Core.lean` zero sorrys / zero axioms |
+| 10b | Triangle families across Foundations subdirectories | 3 of 3 landed -- Info-thermodynamic (s272/s275 Tet) · Holographic (s276/s279 Tet) · Pregeometric (s280/s281 Tet); each is a Triangle of `Validation/` Measurements + a 4th operational vertex |
+| 11 | *In-Verse Elephant* metatheory (paper published April 2026, session 306) | Compiled -- 4 modules in `Foundations/Metatheory/` (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps); 5-to-4 phenomenon-to-bucket correspondence + 4 §4 gap closures over A1-A4; 3 paper-§8 admissions as permanent sorrys (DO NOT DISCHARGE per project policy) |
+| ⊥ | Empirical-grounding layer (cross-phase) | <!-- AUTO-STATE:experiments -->329<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->78<!-- /AUTO-STATE:validation-files --> `Validation/` files in 7 domains: <!-- AUTO-STATE:experiments-domains -->particle_physics 78 · other 74 · information_theory 44 · cosmology_gravity 40 · quantum_gravity 34 · quantum_info 31 · condensed_matter 28<!-- /AUTO-STATE:experiments-domains --> (<!-- AUTO-STATE:experiments-passfail -->324 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->); PDG 2024 + CODATA 2022 + DOI-cited; <!-- AUTO-STATE:axioms:coverage-pct -->40.4%<!-- /AUTO-STATE:axioms:coverage-pct --> of <!-- AUTO-STATE:axioms -->149 axioms<!-- /AUTO-STATE:axioms --> classified have experimental coverage via the dependency graph |
+
+## License
+
+[CC0 1.0 Universal](LICENSE) -- public domain dedication.

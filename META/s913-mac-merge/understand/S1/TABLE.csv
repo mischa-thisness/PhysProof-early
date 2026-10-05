@@ -1,0 +1,79 @@
+path,class,ours_head_vs_base,main_checkout,theirs_vs_base,worktree_now,precedent,recommended_resolution,regenerate_command,notes
+.allsets-quantification-report.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/detect-allsets-quantification.py (make allsets-lint-full),"script is conflicted (scripts unit); D and T agree on counts (known 4, triaged 10, new 1)"
+.architecture-layers-baseline.json,HAND-EDITED,same,clean,CHG,THEIRS,-,THEIRS,none (hand ratchet; gate: make architecture-layers),Mac registered upward edge RegionCapacity -> DirichletBox with written reason; edge exists at BASE (149d27f23) and in OURS (RegionCapacity.lean:171); clean in main checkout
+.audit-db,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,bash scripts/audit-scan.sh (make audit),findings count 36 on all sides
+.auto-emit-state.json,RUNTIME,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD (main checkout keeps its live dirty copy),none,auto-emit-thinking.py cursor state of THIS machine; Mac's cursor is meaningless here
+.axiom-closure-census.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/axiom-closure-census.py --force --summary (make axiom-carriers-force) AFTER full lake build,kernel census: needs oleans of the merged tree; T's was computed on the Mac tree
+.axiom-dependency-matrix.json,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/axiom-dependency-matrix.py (make axiom-matrix),"feeds AUTO-STATE axioms:coverage-pct (B 40.4, T 39.5)"
+.axiom-discharge-report.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/detect-axiom-discharge.py (make axiom-discharge),
+.axiom-stratification.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/axiom-stratification.py (make stratification),PUBLIC COUNT source. OURS changed the parser (2d51f2aca); Mac did not touch the script
+.blocker-reverify-report.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,scripts/blocker-reverify-trigger.py (start-session),timestamp-only delta
+.calibration-delta.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,scripts/calibration-delta.py,timestamp-only delta
+CLAUDE.md,REGENERABLE block,same,clean,CHG,THEIRS,8b0a50c:NEITHER 3e520c7:MAC(default),OURS-HEAD,bash scripts/update-claude-context.sh (make end step 8),T's whole diff is inside the AUTO-GENERATED 'Current Project State' block (lines 287-332): '915 sessions' + Mac's Next Priority. Hand-written part identical
+.claude/skills/papers-index/SKILL.md,HAND-EDITED,CHG,clean,same,OURS,-,OURS-HEAD,none,only OURS changed; already correct in worktree
+.conclusion-defeq-report.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/detect-conclusion-defeq-axiom.py,
+.conditional-form-report.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/detect-conditional-form.py (make conditional-form),conditional_count 24 / done_counted 21 on all sides
+.construction-tautology-report.json,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/detect-construction-tautology.py,
+.contagion-db,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/axiom-contagion.py (make contagion),timestamp-only delta on both sides (milestones 8 identical)
+.contagion-heatmap.json,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/contagion-priority.py,timestamp-only
+.daemon-registry.json,RUNTIME,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD (main checkout keeps its live dirty copy),none,pids of this machine's daemons; rewritten continuously (mtime 2026-10-04 16:44)
+data/experiment-benchmark.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:NEITHER 3e520c7:MAC(default),OURS-HEAD,python3 scripts/extract-experiment-benchmark.py (make benchmark),experiments[] and stats identical B==D==T; only 'generated' differs
+data/progress-evidence.json,HAND-EDITED,same,DIRTY,CHG,THEIRS,-,THEIRS (new file),none,"Mac-authored reviewed annotations; carries integer ""session"": 914 and labels 'Session 914 ...' that mean MAC session 914 -> relabel 914m is a numbering/dashboard-unit follow-up (tests/test-progress-observatory.py may pin it); its commit hashes stay resolvable because history is merged"
+.degenerate-witness-report.json,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/detect-degenerate-witness.py,
+.dimensional-consistency-report.json,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/detect-dimensional-inconsistency.py,
+.directive-audit.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/directive-audit.py,
+.effort-summary.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/effort-check.py (make end),timestamp-only
+.emission-analytics.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/emission-analytics.py (make end),reads this machine's emit log
+.emission-compliance.json,"HISTORY-BEARING (rolling 50, key session)",same,DIRTY,CHG,THEIRS,8b0a50c:NEITHER 3e520c7:MAIN,OURS-HEAD,python3 scripts/emission-compliance.py (make end step 10b),records identical B==D==T; Mac recorded NO 913-915 rows; nothing to union
+.emit-stats-done,RUNTIME,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD (main checkout keeps its live dirty copy),none,session marker
+.exfalso-vacuous-report.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/detect-exfalso-vacuous.py (make exfalso),timestamp-only
+.genuine-closure-report.json,REGENERABLE,same,DIRTY,CHG,THEIRS,-,OURS-HEAD,make genuine-closure-check (needs census => needs build),D and T agree: genuine_done_total 554
+.governance-state.json,RUNTIME/REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD (main checkout keeps its live dirty copy),python3 scripts/governance-state.py,
+.heartbeat-signals.json,OUT OF SCOPE,CHG,DIRTY,CHG,OTHER,8b0a50c:MAIN 3e520c7:MAIN,(heartbeat unit),,
+heartbeats.md,OUT OF SCOPE,CHG,clean,CHG,OTHER,8b0a50c:NEITHER 3e520c7:MAIN,(heartbeat unit),,
+.honesty-self-test.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/test-honesty-detectors.py,timestamp-only
+.journal-quality.json,HISTORY-BEARING (key session string),same,clean,CHG,THEIRS,8b0a50c:NEITHER 3e520c7:MAIN,UNION -> union/.journal-quality.json,python3 scripts/journal-quality.py (make end step 10a) rescoring is possible once JOURNAL/session-913m..915m exist,816 entries; Mac's 913/914/915 re-keyed 913m/914m/915m; clean in main checkout
+.kernel-sorry-db,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,written by axiom-closure-census.py / axiom-contagion.py after build,T differs only in generated + lean_max_mtime (a Mac mtime)
+.kernel-trust-report.json,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/detect-kernel-trust-extension.py (make kernel-trust-full),
+.last-build-emit,RUNTIME,same,DIRTY,same,OURS=THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD (Mac untouched; main checkout keeps dirty copy),none,written by scripts/lake-build.sh
+Makefile,OUT OF SCOPE,CHG,clean,CHG,OTHER,8b0a50c:MAC(default) 3e520c7:NEITHER,(scripts unit),,
+.mathlib-contributions.json,HISTORY-BEARING/HAND-EDITED (tracker entries with history[]),same,clean,CHG,THEIRS,3e520c7:MAIN,HAND -> hand/.mathlib-contributions.json (= THEIRS with note 's914:' relabelled 's914m (Mac seat):'),none,"Mac closed the Stone PENDING-DRAFT entry (axiom now a theorem; true on OURS too, b17079352). Clean in main checkout"
+.mathlib-gaps.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/mathlib-gaps.py (start-session),
+.modesty-audit-report.json,REGENERABLE,same,DIRTY,same,OURS=THEIRS,8b0a50c:MAIN,OURS-HEAD (Mac untouched),python3 scripts/detect-modesty-drift.py,dirty only in main checkout
+.module-import-graph.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAC(default),OURS-HEAD,python3 scripts/export-module-import-graph.py (make end); CAUTION script references emit (2 hits) - read before running in worktree,"B 447 modules/1067 edges, D 448/1073, T 449/1074"
+.name-claim-report.json,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/lint-name-claim.py,
+.name-existence-report.json,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/lint-name-existence.py (make name-exists-lint),T shows critical 15 -> 52 and lean_tokens_indexed 703350 -> 631722: a Mac-environment artefact or real; MUST be re-measured locally on the merged tree
+OPERATIONS.md,REGENERABLE markers (AUTO-STATE),same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/update-doc-state.py (make doc-state),"T's diff = AUTO-STATE values only (lines 175,178); prose identical"
+.papers-db,HISTORY-BEARING,CHG,clean,same,OURS,8b0a50c:MAIN,OURS-HEAD,,only OURS changed; already correct in worktree
+.plg-confidence.json,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/plg-confidence-metric.py,
+.priority-ranking.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/contagion-priority.py (make end),timestamp-only
+.process-experiments.jsonl,HISTORY-BEARING (key id),CHG,clean,same,OURS,8b0a50c:NEITHER 3e520c7:MAIN,OURS-HEAD,,only OURS changed (pexp-913-01/02); Mac logged none; already correct in worktree
+.progress-observatory.json,REGENERABLE,same,DIRTY,CHG,THEIRS,-,THEIRS (new file),"python3 scripts/build-progress-observatory.py (Mac-added script; no Lean, no network; uses git)",source_revision 62f7ae6e pins the Mac tree; regenerate at close-out
+.proof-kind-history.jsonl,"HISTORY-BEARING (key session, upsert)",same,DIRTY,CHG,THEIRS,8b0a50c:NEITHER 3e520c7:NEITHER,UNION -> union/.proof-kind-history.jsonl,appended by scripts/push-dashboard.sh:990-1040 (PUBLISHES - never run in merge),336 rows; COLLISION session 913 on both sides resolved by 913m/914m/915m. Dirty in main checkout: see ff note
+.proof-kind-summary.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/classify-proof-kind.py (make proof-kind),timestamp-only
+.proof-kind-summary.prev.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,end-session.sh,timestamp-only
+.proof-metrics-db,"HISTORY-BEARING (key timestamp, rolling 100)",same,DIRTY,CHG,THEIRS,8b0a50c:NEITHER 3e520c7:MAIN,UNION -> union/.proof-metrics-db,bash scripts/proof-metrics.sh (needs build: lake env lean),106 records; Dirty in main checkout: see ff note
+.proposals.json,HISTORY-BEARING (key id),same,clean,CHG,THEIRS,8b0a50c:NEITHER,THEIRS,none (scripts/proposal-queue.py is the only writer; do not run),146 ids both sides; Mac auto-expired 3 (30-day silence); main checkout == BASE
+README.md,HAND-EDITED + AUTO-STATE markers,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:NEITHER,"HAND -> hand/README.md (OURS-HEAD + Mac's 3 prose edits, OURS-HEAD marker values)",python3 scripts/update-doc-state.py + scripts/update-claude-context.sh at close-out,Mac prose edits: line 176 'raw tokens' -> 'open/orphan registry records'; line 178 'Stuck (permanent)' -> 'Stuck attackable targets'; line 544 hard-coded 28.7% -> AUTO-STATE:axioms:coverage-pct marker. Dirty in main checkout (AUTO-STATE only): see ff note
+.references-db,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAC(default),OURS-HEAD,python3 scripts/scan-references.py (make end step 2),"narrative/plain are parsed from each file's @dashboard block (scan-references.py:178-203), so nothing is stored only here. COLLISION BorelGradeUnbounded.lean entry on both sides resolves itself by whichever header the Lean units keep"
+.retrospective.json,"HISTORY-BEARING (key session, rolling 100)",same,DIRTY,CHG,THEIRS,8b0a50c:NEITHER,UNION -> union/.retrospective.json,python3 scripts/retrospective.py (make end),"104 records; THEIRS lacks local 912 record (written by s912 close-out after its last commit, lives only in MAIN-DIRTY). Dirty in main checkout: see ff note"
+.rigor-suite.json,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/rigor-summary.py (make rigor),
+ROADMAP.md,REGENERABLE markers (AUTO-STATE),same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:NEITHER,OURS-HEAD,python3 scripts/update-doc-state.py,T's diff = AUTO-STATE values only
+.session-number,OUT OF SCOPE (numbering unit),same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:BOTH-EQUAL,OURS-HEAD per both precedents (MAIN),,B 912 / main-dirty 913 / T 915
+.signature-drift.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/signature-registry.py,see sigcheck-merged.sh
+.signature-registry,REGENERABLE (but it is the drift BASELINE),same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD in the commit; drift test via sigcheck-merged.sh against signature-registry.MERGE-BASELINE.json,python3 scripts/signature-registry.py,MAIN-DIRTY baseline is the s913 session-start snapshot (10765 keys); OURS-HEAD tree has 10936; T 10799
+.sketch-db.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/extract-sketches.py,timestamp-only
+.sorry-db,HISTORY-BEARING sorrys[] (key file+name) + REGENERABLE nodes[]/stats,same,DIRTY,CHG,THEIRS,8b0a50c:NEITHER 3e520c7:MAIN,OURS-HEAD,bash scripts/sorry-scan.sh (make scan / make end step 1),"864 records on all sides, identical modulo derived line/blocks; nodes regenerate from @dashboard blocks. No union needed. sorry-db-guard hook exists"
+.sorry-db.prev-briefing,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,compose-briefing.py (start-session),briefing diff snapshot of this machine
+.statement-validation.json,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/validate-statements.py,timestamp-only
+.strategy-index.json,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,end-session.sh (strategy index from JOURNAL + activity log),derived from journals; T +15 insights from Mac journals reappear on regeneration once journals are merged
+.sysmetrics.lock,RUNTIME,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD (main checkout keeps its live dirty copy),none,pid lock of emit-sysmetrics.py on this machine; T's is EMPTY (0 bytes)
+.temporal-state.json,RUNTIME/REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD (main checkout keeps its live dirty copy),bash scripts/temporal-check.sh,
+.totalised-operator-axiom-report.json,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/detect-totalised-operator-axiom.py,timestamp-only
+.triage-report.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/triage-statements.py,timestamp-only
+.trust-factors.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/trust-factor.py,
+.trust-factors.prev.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/trust-factor.py,
+.trust-weighted.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAC(default),OURS-HEAD,python3 scripts/compute-trust-weighted.py (make trust-weighted),timestamp-only
+.unused-hypothesis-report.json,REGENERABLE,same,DIRTY,CHG,THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD,python3 scripts/detect-unused-hypothesis.py,
+.warrant-empty-report.json,REGENERABLE,same,DIRTY,same,OURS=THEIRS,8b0a50c:MAIN 3e520c7:MAIN,OURS-HEAD (Mac untouched),make axiom-carriers THEN python3 scripts/detect-warrant-empty.py,dirty only in main checkout
+.witness-depth-report.json,REGENERABLE,same,clean,CHG,THEIRS,8b0a50c:MAIN,OURS-HEAD,python3 scripts/detect-witness-depth.py,

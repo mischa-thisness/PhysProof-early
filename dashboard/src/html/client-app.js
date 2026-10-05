@@ -27,8 +27,13 @@
 import { LOGO_SVG, ALFFA_SVG } from '../lib/svg-assets.js';
 import { BUNDLED_DATA, MASSGAP_PIPELINE } from '../lib/bundled-data.js';
 import { ICON_MASS_GAP, ICON_NONLOCALITY, ICON_BEKENSTEIN, ICON_SPECTRAL, ICON_GUT, ICON_DIGITAL } from '../assets/claim-icons.js';
+import { PROGRESS_JS } from './progress.js';
+import { SESSION_CONTINUITY_JS } from './session-continuity.js';
 
 export const CLIENT_APP_JS = `// =====================================================// Focus trap and modal management (accessibility)
+
+${PROGRESS_JS}
+${SESSION_CONTINUITY_JS}
 
 function trapFocus(modalEl, triggerEl) {
   var FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
@@ -1970,11 +1975,7 @@ function renderInline(s) {
 
 // Render one session's body (svg + markdown) into a content element.
 function _renderJournalBody(contentEl, sess) {
-  var mdHtml = '';
-  var jsvg = ppSvgSlotsHtml(sess);
-  if (jsvg) mdHtml += '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + jsvg + '</div>';
-  mdHtml += sess.markdown ? renderMd(sess.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(sess.summary || 'No content') + '</div>';
-  contentEl.innerHTML = mdHtml;
+  contentEl.innerHTML = scRenderJournal(sess);
   contentEl.removeAttribute('data-lazy');
 }
 
@@ -2015,7 +2016,7 @@ function renderLazyJournalContent(el) {
   var sess = (appData && appData.sessions || []).find(function(s) {
     return String(s.id || s.session_id || '') === mdKey;
   });
-  if (sess) { _renderJournalBody(contentEl, sess); return; }
+  if (sess && sess.markdown) { _renderJournalBody(contentEl, sess); return; }
   // Not in the last-30 payload — fetch the full entry per-key (s577).
   if (_fetchedSessions[mdKey]) { _renderJournalBody(contentEl, _fetchedSessions[mdKey]); return; }
   fetch('/api/session/' + encodeURIComponent(mdKey))
@@ -3383,10 +3384,10 @@ function renderTheWorkModal(initialTab) {
       html += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:6px">Proved / session &middot; last ' + proved.length + '</div>';
       html += '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:10px">' + sparklineSvg(proved, 600, 70, 'var(--green)') + '</div>';
       var em = sess.map(function(s) { return s.emission_score || 0; });
-      var jn = sess.map(function(s) { return s.journal_score || 0; });
+      var jn = sess.filter(function(s) { return typeof s.journal_score === 'number' && Number.isFinite(s.journal_score); }).map(function(s) { return s.journal_score; });
       html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">';
       html += '<div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">Emission score</div><div style="background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:8px">' + sparklineSvg(em, 280, 44, 'var(--cyan)') + '</div></div>';
-      html += '<div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">Journal score</div><div style="background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:8px">' + sparklineSvg(jn, 280, 44, 'var(--purple)') + '</div></div>';
+      html += '<div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">Legacy editorial score</div><div style="background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:8px">' + (jn.length ? sparklineSvg(jn, 280, 44, 'var(--purple)') : 'No historical numeric samples.') + '</div><p style="font-size:11px;color:var(--text2)">Historical quantity-based samples only; not scientific quality. New diagnostic records are not scored or plotted as zero.</p></div>';
       html += '</div>';
     } else {
       html += '<div style="font-size:11px;color:var(--text3);font-style:italic;padding:8px 4px">Not enough session history for a trend yet.</div>';
@@ -6045,8 +6046,10 @@ var VIEW_TITLES = {
   'honest-history': 'PhysProof \\u2014 Honest-Count Trajectory',
   'axiom-sim': 'PhysProof \\u2014 Axiom-Discharge Simulator',
   papers: 'PhysProof \\u2014 Papers',
+  progress: 'PhysProof \\u2014 Mathematical Progress',
 };
 var VIEW_IDS = {
+  '/progress': 'progress',
   '/papers': 'papers',
   '/': 'graph',
   '/live': 'live',
@@ -6198,6 +6201,7 @@ var PP_MORE_GROUPS = [
   { key: 'pulse', label: 'Live & Reference' }
 ];
 var PP_MORE_ROUTES = [
+  { href: '/progress', view: 'progress', label: 'Mathematical progress', group: 'honesty', desc: 'Assumptions retired, scope gained, reuse, frontier movement, and verified dead ends' },
   { href: '/sorrys', view: 'sorrys', label: 'Wall of Open Sorrys', group: 'honesty', desc: 'Every open sorry, plus the 26 permanent admissions' },
   { href: '/falsifiers', view: 'falsifiers', label: 'How would PhysProof be wrong?', group: 'honesty', desc: 'The claims, and exactly what would kill them' },
   { href: '/honest-history', view: 'honest-history', label: 'Honest-count history', group: 'honesty', desc: 'The graph that is allowed to go down' },
@@ -6205,6 +6209,7 @@ var PP_MORE_ROUTES = [
   { href: '/paper-manifests', label: 'Paper manifests (honest debt)', external: true, group: 'honesty', desc: 'Per-paper honest-debt manifests' },
   { href: '/atlas', label: 'Proof Atlas', group: 'physics', desc: 'Every declaration of the Lean source on one GPU map', tip: 'Standalone GPU view: every module and declaration of the Lean source on one polar map' },
   { href: '/chsh', label: 'CHSH explorer', external: true, group: 'physics', desc: 'Drag the angles past the classical bound' },
+  { href: '/explain/spectral-gap', label: 'Spectral gap explainer', external: true, group: 'physics', desc: 'Reveal the infinite tail, then explore a gap certificate: four levels of explanation' },
   { href: '/darwinism', label: 'Quantum Darwinism explorer', external: true, group: 'physics', desc: 'The kernel-graded redundancy simulator' },
   { href: '/growth', label: 'The growing proof (time-lapse)', external: true, group: 'physics', desc: 'The library growing, session by session' },
   { href: '/awareness/live', view: 'awareness-live', label: 'AWARENESS live (A1-A4)', group: 'pulse', desc: 'Four conditions checked against live project data' },
@@ -7099,6 +7104,7 @@ function renderHeader() {
     // does a real navigation. It carries the one icon in the row because it is
     // the one destination that leaves the app shell.
     { href: '/atlas', label: 'Atlas', icon: ATLAS_NAV_ICON, tip: 'Proof Atlas — every module and every declaration of the Lean source on one GPU map' },
+    { href: '/progress', label: 'Progress', id: 'progress', tip: 'What stopped being assumed, how results grew, and what they enable' },
   ];
   var syncHtml = '';
   var isRecent = false;
@@ -7281,6 +7287,7 @@ function initWelcomeCard() {
     + '<div class="welcome-card-prose">A Lean4 formalization of three problems: the <strong>Yang-Mills mass gap</strong> (Clay $1M), Wheeler&#39;s <strong>&quot;It from Bit&quot;</strong>, and the <strong>AWARENESS</strong> structural predicate. Every proof typechecks; the honest-count framework distinguishes genuine work from the rest.</div>'
     + '<div class="welcome-card-actions">'
     + '<a class="welcome-card-action" href="/live">Watch live</a>'
+    + '<a class="welcome-card-action" href="/explain/spectral-gap">Explore a spectral gap</a>'
     + '<button class="welcome-card-action" type="button" id="welcome-cmdk">Search</button>'
     + '</div>'
     + '<div class="kbd-hint-line" style="font-size:10px;color:var(--text3)">Press <kbd style="border:1px solid var(--border2);border-radius:3px;padding:0 3px">/</kbd> any time to search.</div>';
@@ -8308,10 +8315,13 @@ function renderStats() {
   extraHtml += '</div>';
   html += extraHtml;
 
+  html += '<div id="progress-summary">' + renderProgressSummary() + '</div>';
+
   html += '</div>';
 
   var target = document.getElementById('stats-inline') || document.getElementById('stats-row');
   if (target) target.innerHTML = html;
+  initProgressView();
   // The full physics/integrity/narrative extra-metric set shows on every route
   // (the s660 desktop-audit P2 subpage-compaction was reverted by request — the
   // header stats are part of the project's self-referential identity and belong
@@ -12751,6 +12761,9 @@ function sec_declarations(ctx) {
   var atlasMod = full.replace(/\\.lean$/, '').split('/').join('.');
   html += '<div style="font-size:9px;color:var(--text3);margin-bottom:4px">' + rows.length + ' declarations — ' + esc(tallyStr)
     + ' · <a href="/atlas?focus=m:' + encodeURIComponent(atlasMod) + '" style="color:var(--purple)" title="See every declaration of this file, with its dependencies, on the Proof Atlas">see these in the Atlas ↗</a></div>';
+  if (full === 'PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean') {
+    html += '<p style="font-size:12px;line-height:1.5"><a href="/explain/spectral-gap?scene=certificate&amp;level=2" style="color:var(--cyan)">Explore spectral gaps in motion ↗</a><br>Connect this proved foundation to a proposed gap certificate. The new certificate is not yet formalized.</p>';
+  }
   html += '<div style="max-height:230px;overflow-y:auto;border:1px solid var(--border);border-radius:4px;padding:2px 0">';
   var lastNs = null;
   rows.forEach(function(d) {
@@ -14235,7 +14248,9 @@ function loadLeanFileInto(filePath, jumpToLine) {
 
   // Update URL for a shareable link
   if (history.replaceState) {
-    var hashVal = '?file=' + encodeURIComponent(filePath);
+    var fileParams = new URLSearchParams(currentView === 'live' ? window.location.search : '');
+    fileParams.set('file', filePath);
+    var hashVal = '?' + fileParams.toString();
     if (jumpToLine) hashVal += '#L' + jumpToLine;
     try { history.replaceState(null, '', hashVal); } catch (_) {}
   }
@@ -14404,7 +14419,11 @@ document.addEventListener('keydown', function(e) {
     mutations.forEach(function(m) {
       if (m.attributeName === 'style' && leanModal.style.display === 'none') {
         if (history.replaceState && window.location.search.indexOf('file=') >= 0) {
-          try { history.replaceState(null, '', window.location.pathname); } catch (_) {}
+          try {
+            var remainingParams = new URLSearchParams(window.location.search);
+            remainingParams.delete('file');
+            history.replaceState({view:currentView}, '', window.location.pathname + (remainingParams.toString() ? '?' + remainingParams.toString() : ''));
+          } catch (_) {}
         }
       }
     });
@@ -15290,11 +15309,13 @@ function ppProvedMeta(target, sorrys) {
    collapse. Render-only — the API still stores every event. */
 function ppConnectionKey(e) {
   if (!e || e.type !== 'connection') return null;
+  // Explicit records and linked follow-ups retain their individual identity.
+  if (!e._scSession || e.event_id || scEventFollowups(e)) return null;
   var raw = ((e.target || '') + ' ' + (e.message || '')).toLowerCase();
   // Literal char class only — \w / \s do not survive the HTML_BODY template
   // literal + esbuild pipeline (same stripping noted at formatEventMessage).
   var norm = raw.replace(/[^a-z0-9]+/g, ' ').trim();
-  return norm.slice(0, 160);
+  return e._scSession + ':' + norm.slice(0, 160);
 }
 
 /* === Item 14 (audit Tier 3): depth-aware teaching card for explain ===
@@ -15319,7 +15340,7 @@ function ppExplainLevel(depth) {
   return PP_EXPLAIN_LEVELS[d];
 }
 function ppExplainCard(e) {
-  var msg = (e && e.message) || '';
+  var msg = scEventMessage(e);
   // SVG-bearing explain messages go through the normal SVG render path; the
   // teaching card is for prose. Detect and defer.
   if (msg.indexOf('<svg') >= 0) return null;
@@ -15556,6 +15577,7 @@ function refreshHardNowChip() {
 var PP_THREAD_BREAK_TYPES = { session_end: 1, session_start: 1 };
 function ppThreadKey(e) {
   if (!e) return null;
+  if (!e._scSession) return null;
   if (PP_THREAD_BREAK_TYPES[e.type]) return null;
   // Only cognitive events with a real proof target thread together.
   if (!FEED_COGNITIVE_TYPES[e.type]) return null;
@@ -15566,7 +15588,7 @@ function ppThreadKey(e) {
   // raw build target prefix
   t = t.replace(/^raw:/, '');
   if (!t || t.indexOf('loop_iter') === 0 || t.indexOf('session_') === 0) return null;
-  return t;
+  return e._scSession + ':' + t;
 }
 function ppToggleThread(id) {
   try {
@@ -15579,7 +15601,7 @@ function ppToggleThread(id) {
 }
 
 function formatEventMessage(e) {
-  var msg = e.message || '';
+  var msg = scEventMessage(e);
   // Render inline SVG: if message contains <svg...>, render it as a graphic
   var svgStart = msg.indexOf('<svg');
   if (svgStart >= 0) {
@@ -16280,7 +16302,7 @@ function renderHeartbeatCardHTML(e, isFirst) {
   var haiku = (isFirst && e.haiku) ? '<div class="hb-card-haiku">' + esc(e.haiku) + '</div>' : '';
   var svg = hbSvgHtml(e);
   var body = e.body_md ? '<div class="hb-card-body">' + renderMd(e.body_md) + '</div>' : '';
-  return '<article class="hb-card' + (isFirst ? ' hb-card-latest' : '') + '">' + head + title + haiku + svg + body + '</article>';
+  return '<article class="hb-card' + (isFirst ? ' hb-card-latest' : '') + '" data-sc-heartbeat-session="' + scEsc(e.session_id || e.session) + '">' + head + title + haiku + svg + body + scHeartbeatFollowups(e) + '</article>';
 }
 
 function fetchHeartbeats(cb) {
@@ -16328,14 +16350,14 @@ function hydrateHeartbeatsPanel(d) {
   var scroll = document.getElementById('hb-scroll');
   if (!scroll) return;
   var lastEl = document.getElementById('hb-lastgen');
-  var entries = (d && d.entries) || [];
+  var entries = scFilterHeartbeats((d && d.entries) || []);
   if (lastEl) {
-    var latest = d && d.latest;
+    var latest = entries[0];
     lastEl.textContent = latest ? ('latest #' + esc(latest.label || latest.n)
       + (latest.date ? ' · ' + esc(latest.date) : '')
       + (latest.time ? ' · ' + esc(latest.time) : '')) : '';
   }
-  if (!entries.length) { scroll.innerHTML = '<div class="hb-loading">No heartbeats yet.</div>'; return; }
+  if (!entries.length) { scroll.innerHTML = '<div class="sc-panel-empty">No heartbeat is linked to this selection in the available records. Unassigned reflections remain under All sessions.</div>'; return; }
   // Paginate (mobile-audit perf): rendering all ~350 cards built a 600k-px-tall
   // panel and parsed ~1.3 MB of markdown on every hydrate. Render the newest
   // HB_PAGE; the rest are already in memory and reveal on tap. (#hb-scroll itself
@@ -16353,7 +16375,7 @@ function hydrateHeartbeatsPanel(d) {
 function _hbLoadEarlier() {
   var scroll = document.getElementById('hb-scroll');
   var btn = document.getElementById('hb-load-earlier');
-  var entries = (heartbeatsData && heartbeatsData.entries) || [];
+  var entries = scFilterHeartbeats((heartbeatsData && heartbeatsData.entries) || []);
   if (!scroll || !entries.length) return;
   var HB_PAGE = 24;
   var rest = entries.slice(HB_PAGE).map(function(e){ return renderHeartbeatCardHTML(e, false); }).join('');
@@ -16764,8 +16786,10 @@ function bindLiveSubnav() {
 
 function renderLiveView() {
   if (!appData) return;
+  scCaptureReading();
   var state = appData.state;
-  var events = appData.events || [];
+  SC.allEvents = scAttributeEvents(scMergeEvents(appData.events || [], SC.data && SC.data.events));
+  var events = scFilterEvents(SC.allEvents);
   var sessions = appData.sessions || [];
   var db = (state && state.sorry_db) || { stats: {}, sorrys: [] };
   var sorrys = db.sorrys || [];
@@ -16827,7 +16851,7 @@ function renderLiveView() {
     }
     // Item 14: explain events render through the depth-aware teaching card.
     var explainHtml = (e.type === 'explain') ? ppExplainCard(e) : null;
-    return separator + '<div class="event ev-' + esc(e.type) + (isRawBuild ? ' ev-lakebuild-raw' : '') + (isEureka ? ' ev-eureka-card' : '') + '">'
+    return separator + '<div class="event ev-' + esc(e.type) + (isRawBuild ? ' ev-lakebuild-raw' : '') + (isEureka ? ' ev-eureka-card' : '') + '" data-sc-event-session="' + scEsc(e._scSession) + '" data-sc-attribution="' + scEsc(e._scAttribution) + '">'
       + '<div class="event-top">'
       + '<div class="event-icon">' + (ICONS[e.type] || '\\u00b7') + '</div>'
       + '<div class="event-type" style="color:' + (TYPE_COLORS[e.type] || 'var(--text3)') + '">' + esc(TYPE_LABELS[e.type] || e.type) + (isRawBuild ? ' <span style="opacity:0.5;font-weight:400">raw</span>' : '') + '</div>'
@@ -16849,6 +16873,7 @@ function renderLiveView() {
       + dupBadge
       + '<div class="event-time" title="' + absTime(e.timestamp) + '">' + relTime(e.timestamp) + '</div>'
       + '</div>'
+      + scEventMeta(e)
       + (explainHtml !== null ? '<div class="event-message">' + explainHtml + '</div>'
           : (e.message && e.type !== 'code' && !isRawBuild ? '<div class="event-message">' + (isEureka ? '<em>' : '') + formatEventMessage(e) + (isEureka ? '</em>' : '') + '</div>' : ''))
       + ppPlainCard(e)
@@ -16856,6 +16881,7 @@ function renderLiveView() {
       + (e.type === 'code' && e.message ? '<div class="event-code">' + esc(e.message) + '</div>' : '')
       + (isRawBuild && e.message ? '<details class="event-code-details"><summary style="cursor:pointer;font-size:9px;color:var(--text3);padding:4px 0 2px 26px">build output (' + e.message.split('\\n').length + ' lines)</summary><div class="event-code">' + esc(e.message) + '</div></details>' : '')
       + (e.branch ? '<div class="event-branch">&#9095; ' + esc(e.branch) + ' ' + esc(e.git_hash || '') + '</div>' : '')
+      + scEventFollowups(e)
       + '</div>';
   }
 
@@ -16865,45 +16891,7 @@ function renderLiveView() {
   // tucked into a collapsible body). Suppressed connection repeats are skipped
   // so they never pad a thread.
   function ppRenderEventStream(list) {
-    var out = [];
-    var i = 0;
-    var threadSeq = 0;
-    while (i < list.length) {
-      var e = list[i];
-      var key = ppThreadKey(e);
-      if (!key) { out.push(ppRenderOneEvent(e, i)); i++; continue; }
-      // gather the maximal run sharing this key (skipping suppressed repeats)
-      var run = [{ e: e, idx: i }];
-      var j = i + 1;
-      while (j < list.length && ppThreadKey(list[j]) === key) {
-        run.push({ e: list[j], idx: j });
-        j++;
-      }
-      // Count rows that actually render (suppressed connection repeats vanish).
-      var visible = run.filter(function(r) { return !_connSuppress[r.idx]; });
-      if (visible.length < 2) {
-        // Not a thread — render the visible singleton(s) flat.
-        for (var v = 0; v < run.length; v++) out.push(ppRenderOneEvent(run[v].e, run[v].idx));
-      } else {
-        threadSeq++;
-        var tid = 'thread-' + threadSeq;
-        var head = ppRenderOneEvent(visible[0].e, visible[0].idx);
-        var rest = '';
-        for (var r = 1; r < visible.length; r++) rest += ppRenderOneEvent(visible[r].e, visible[r].idx);
-        var label = visible[0].e.target ? visible[0].e.target.replace(/^retro:/, '').replace(/^raw:/, '') : key;
-        out.push('<div class="thread" id="' + tid + '">'
-          + '<div class="thread-bar" title="Reasoning thread on ' + esc(label) + ' — click to expand the ' + (visible.length - 1) + ' earlier step' + (visible.length - 1 === 1 ? '' : 's') + '" onclick="ppToggleThread(&#39;' + tid + '&#39;)">'
-          + '<span class="thread-chevron">&#9654;</span>'
-          + '<span class="thread-label">' + esc(label) + '</span>'
-          + '<span class="thread-count">' + visible.length + ' steps</span>'
-          + '</div>'
-          + '<div class="thread-head">' + head + '</div>'
-          + '<div class="thread-rest">' + rest + '</div>'
-          + '</div>');
-      }
-      i = j;
-    }
-    return out.join('');
+    return scRenderEventGroups(list, ppRenderOneEvent, ppThreadKey);
   }
 
   // Item 15: warm the intelligence payload so the hard-targets card can upgrade
@@ -16913,7 +16901,8 @@ function renderLiveView() {
   try { if (typeof intelData === 'undefined' || !intelData) loadIntelData(); } catch (_) {}
 
   var content = document.getElementById('content');
-  var html = '<div class="live-container">';
+  var html = '<div class="live-container sc-live' + (SC.reader ? ' sc-reader-focus' : '') + '">';
+  html += scControls(sessions, events);
   // (s851) Tablet segmented control for the three Live panels. The phone drives
   // the same body.mobile-view-* state from the bottom tab bar; the tablet tier
   // had no control at all, which is why its three panels were forced to share
@@ -16933,8 +16922,10 @@ function renderLiveView() {
     + renderJournalHeaderLimits()
     + '<a href="/feed.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>'
 ;
-  html += renderSvgGallery(sessions);
-  html += renderProjectArt(db, sessions, events);
+  if (!SC.session && !SC.investigation && !SC.reader) {
+    html += renderSvgGallery(sessions);
+    html += renderProjectArt(db, sessions, events);
+  }
   // s577: merge the full uncapped index (fetched from /api/sessions) with the
   // last-30 full entries already in appData.sessions, so EVERY journal is
   // browsable — not just the most recent 30 that /api/state ships. Entries from
@@ -16954,8 +16945,14 @@ function renderLiveView() {
   } else {
     _ensureFullSessionIndex();  // kicks off the fetch; a later poll re-renders with the full list
   }
+  Object.keys(SC.data && SC.data.sessions || {}).forEach(function(id) {
+    if (!mergedSessions.some(function(s) { return String(s.id || s.session_id) === id; })) mergedSessions.push({id:id,goal:SC.data.sessions[id].title || ''});
+  });
+  if (SC.session && !mergedSessions.some(function(s) { return String(s.id || s.session_id) === SC.session; })) mergedSessions.push({id:SC.session});
+  mergedSessions = mergedSessions.filter(function(s) { return scSessionAllowed(String(s.id || s.session_id)); });
+  mergedSessions.sort(function(a,b) { return String(a.id || a.session_id).localeCompare(String(b.id || b.session_id), undefined, {numeric:true}); });
   if (mergedSessions.length === 0) {
-    html += '<div class="journal-empty">No sessions recorded yet.<br>Push via <code>POST /api/session</code></div>';
+    html += '<div class="sc-panel-empty">No journal is linked to this selection in the available records.</div>';
   } else {
     var revSessions = mergedSessions.slice().reverse();
     html += revSessions.map(function(s, ri) {
@@ -16967,10 +16964,8 @@ function renderLiveView() {
       // markdown — they fetch per-key on expand (data-lazy path, s577).
       var contentHtml;
       if (isFirst && hasContent) {
-        var openSvg = ppSvgSlotsHtml(s);
         contentHtml = '<div class="journal-content">'
-          + (openSvg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + openSvg + '</div>' : '')
-          + (hasContent ? renderMd(s.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(s.summary || 'No content') + '</div>')
+          + scRenderJournal(s)
           + '</div>';
       } else {
         contentHtml = '<div class="journal-content" data-lazy="' + sid + '"><div style="color:var(--text3);font-size:10px;padding:8px">Loading...</div></div>';
@@ -16979,7 +16974,7 @@ function renderLiveView() {
         + '<div class="journal-entry-header" role="button" tabindex="0" aria-expanded="' + (isFirst ? 'true' : 'false') + '" title="Expand/collapse session journal" onclick="toggleJournal(&#39;' + sid + '&#39;)">'
         + '<span class="journal-chevron">&#9654;</span>'
         + '<span class="journal-id">#' + sid + '</span>'
-        + '<span class="journal-goal-short">' + esc(s.goal || '') + '</span>'
+        + '<span class="journal-goal-short">' + esc(scJournalTitle(s)) + '</span>'
         + '<span class="journal-meta">'
         + '<span>' + relTime(s.timestamp) + '</span>'
         + '</span>'
@@ -16997,7 +16992,7 @@ function renderLiveView() {
   html += '<div class="right-col">';
   html += '<div class="feed">'
     + '<div class="feed-header">'
-    + '<div class="feed-title-block" role="button" tabindex="0" title="Click to read the current session briefing" onclick="openBriefingModal(this)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();openBriefingModal(this);}"><span class="feed-title">Live proof activity</span></div>'
+    + '<div class="feed-title-block" role="button" tabindex="0" title="Click to read the current session briefing" onclick="openBriefingModal(this)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();openBriefingModal(this);}"><span class="feed-title">Recorded activity</span></div>'
     + ppFeedLensPills()
     + (function() {
         var v = appData && appData.sessionVitals;
@@ -17019,8 +17014,8 @@ function renderLiveView() {
     + renderInverterWidget()
     + renderSysmetricsWidget()
     + '<button type="button" id="new-events-badge" role="status" aria-live="polite" aria-atomic="true" style="display:none;position:sticky;top:0;z-index:2;width:100%;border:none;border-bottom:1px solid var(--green);text-align:center;padding:4px;cursor:pointer;font-size:9px;font-weight:600;color:var(--green);background:color-mix(in srgb, var(--green) 8%, var(--bg1));font-family:inherit" onclick="document.getElementById(&#39;event-list&#39;).scrollTop=0;this.style.display=&#39;none&#39;"></button>'
-    + '<div id="event-list" role="log" aria-label="Live proof activity feed" aria-live="polite" aria-relevant="additions">'
-    + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
+    + '<div id="event-list" role="log" aria-label="Recorded activity for selected sessions" aria-live="polite" aria-relevant="additions">'
+    + (evts.length === 0 ? '<div class="sc-panel-empty">No activity matches this selection and lens in the available records.</div>' : '')
     + ppRenderEventStream(evts.slice(0, 1000))
     + '</div>'
     + '</div>';
@@ -17040,13 +17035,16 @@ function renderLiveView() {
 
   // Hydrate the Heartbeats frame (fetch once, render from cache thereafter).
   try { ensureHeartbeats(); } catch (_) {}
+  document.querySelectorAll('.journal-entry.open').forEach(function(el) { renderLazyJournalContent(el); });
+  scRestoreReading();
+  scEnsureContinuity();
 
 
   // Keyboard shortcuts for live feed: j/k navigate events
   if (!window._liveKeyHandler) {
     window._liveKeyHandler = function(e) {
       if (currentView !== 'live') return;
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT' || e.target.tagName === 'BUTTON' || e.target.isContentEditable) return;
       var evList = document.getElementById('event-list');
       if (!evList) return;
       var visible = Array.from(evList.querySelectorAll('.event')).filter(function(el) { return el.style.display !== 'none'; });
@@ -18512,6 +18510,7 @@ function navigateTo(viewId) {
     // Already on live view, just toggle panels
     window.scrollTo(0, 0);
     _syncSubviewControls(mobileSubView);
+    if (scCurrentURL(mobileSubView) !== location.pathname + location.search) history.pushState({view:'live'}, '', scCurrentURL(mobileSubView));
     return;
   }
   currentView = viewId;
@@ -18521,9 +18520,9 @@ function navigateTo(viewId) {
     sorrys: '/sorrys',
     'awareness-live': '/awareness/live', falsifiers: '/falsifiers',
     lessons: '/lessons', 'honest-history': '/honest-history',
-    'axiom-sim': '/axiom-simulator', papers: '/papers'
+    'axiom-sim': '/axiom-simulator', papers: '/papers', progress: '/progress'
   };
-  history.pushState({ view: viewId }, '', pathMap[viewId]);
+  history.pushState({ view: viewId }, '', viewId === 'live' ? scCurrentURL(mobileSubView) : pathMap[viewId]);
   document.title = VIEW_TITLES[viewId] || 'PhysProof';
   resetPollInterval();
   if (viewId === 'live') fetchData(); // immediate refresh when switching to live
@@ -21308,7 +21307,7 @@ function refreshFromAPI(apiKey) {
 
 function renderCurrentView() {
   var content = document.getElementById('content');
-  var SCROLLABLE = { sorrys: 1, 'awareness-live': 1, falsifiers: 1, lessons: 1, 'honest-history': 1, 'axiom-sim': 1, papers: 1 };
+  var SCROLLABLE = { sorrys: 1, 'awareness-live': 1, falsifiers: 1, lessons: 1, 'honest-history': 1, 'axiom-sim': 1, papers: 1, progress: 1 };
   // CSS reacts to the current view (the compact graph tier needs a flex column
   // so the SVG can own the remaining height).
   try { document.body.setAttribute('data-view', currentView); } catch (_) {}
@@ -21372,6 +21371,9 @@ function renderCurrentView() {
     renderAxiomSimulatorView();
   } else if (currentView === 'papers') {
     renderPapersView();
+  } else if (currentView === 'progress') {
+    content.innerHTML = renderProgress();
+    initProgressView();
   }
   // A11y: stamp role=button/tabindex onto this view's click-only controls
   // (journal headers, thread bars, ax-rows, lean spans) after it's in the DOM.
@@ -21380,6 +21382,8 @@ function renderCurrentView() {
 
 // Handle browser back/forward
 window.addEventListener('popstate', function(e) {
+  scCaptureReading();
+  scReadURL();
   var viewId = 'graph';
   if (e.state && e.state.view) {
     viewId = e.state.view;
@@ -21661,13 +21665,16 @@ async function fetchData(retries) {
       appData.lastActivity = newData.lastActivity;
       appData.sysmetrics = newSm || oldSm;
       updateGaugeAgeLabels();
+      if (currentView === 'live') scEnsureContinuity();
       return;
     }
 
     // Incremental event update: if only events changed (not sync/sessions),
     // prepend new events to the existing list instead of full DOM rebuild.
     // This preserves scroll position, filter state, and avoids layout thrashing.
-    if (appData && eventsChanged && !syncChanged && !sessionsChanged && currentView === 'live') {
+    // The continuity reader rebuilds coordinated groups with reading-position
+    // preservation; the old prepend-only path cannot maintain linked threads.
+    if (appData && eventsChanged && !syncChanged && !sessionsChanged && currentView === 'live' && !document.getElementById('session-continuity-controls')) {
       var eventList = document.getElementById('event-list');
       if (eventList && oldEvts.length > 0 && newEvts.length > 0) {
         var oldLatest = oldEvts[oldEvts.length - 1].timestamp || oldEvts[oldEvts.length - 1].received_at;
@@ -22624,14 +22631,15 @@ function drawAnalyticsChart(series) {
 // Determine initial view from URL
 currentView = VIEW_IDS[window.location.pathname] || 'graph';
 document.title = VIEW_TITLES[currentView] || 'PhysProof';
+scReadURL();
 
 // Set mobile sub-view class on initial load
 if (currentView === 'live' && _isCompact()) {
-  document.body.classList.add('mobile-view-live');
+  document.body.classList.add('mobile-view-' + (window._mobileSubView || 'live'));
 }
 
 // Replace initial history state so popstate works correctly
-history.replaceState({ view: currentView }, '', window.location.pathname);
+history.replaceState({ view: currentView }, '', window.location.pathname + (currentView === 'live' ? window.location.search + window.location.hash : ''));
 
 // Initial render with loading state
 renderHeader();

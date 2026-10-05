@@ -1,0 +1,47 @@
+--- src/BorelSpectralSupport.THEIRS.lean	2026-10-04 16:43:43.023350428 -0600
++++ resolved/BorelSpectralSupport.resolved.lean	2026-10-04 16:56:06.161865334 -0600
+@@ -13,6 +13,31 @@
+ The legacy all-sets corollary uses the given `SpectralMeasure` representation
+ tie and projection monotonicity. It constructs no all-sets spectral measure,
+ requires no `Nontrivial H`, and imposes no measurability on its final subset.
++
++## Provenance: the Mac line's proof, kept beside `BorelGradeUnbounded.lean` §10
++
++Two lines of the repository proved `supp E ⊆ σ(∫ λ dE)` independently after
++session 912: this module (Mac seat, commit 32aa06acd, 2026-09-27) and
++`BorelGradeUnbounded.lean` §10 (commit 460a785f1, 2026-09-29). The merge keeps
++both. `mathlib_debt_spectralMeasure_vanishes_off_spectrum` in
++`ItFromBitBridge.lean` is proved from §10 and does not import this module; the
++names here are distinct from §10's, statement for statement:
++
++* `local_band_shift_bound` is `norm_unbOpB_idℂ_sub_smul_le_of_band` (same
++  statement; here via the sharp operator bound, there via an L² integral);
++* `proj_eq_zero_of_local_bands` is `proj_Ioo_eq_zero_of_forall_band` (same
++  statement; here via `MeasureTheory.Measure.support`, there via a countable
++  subcover);
++* `local_proj_zero_of_resolvent`, `proj_Ioo_eq_zero_of_off_spectrum` and
++  `proj_mem_unbDomainB_of_boundedOn` restate
++  `exists_band_proj_zero_of_mem_resolventSet`,
++  `proj_Ioo_eq_zero_of_forall_mem_resolventSet` and
++  `proj_mem_unbDomainB_of_subset` (equivalent, differently spelled);
++* `unbOpB_proj_of_boundedOn` has no twin: it generalises `unbOpB_proj_symBddSet`
++  to any measurable set on which the symbol is bounded, and is the indicator
++  case of the product rule `unbOpB_offDiagOpB`;
++* `SpectralMeasure.proj_eq_zero_of_off_spectrum` is the retired theorem without
++  its redundant `a < b`.
+ -/
+ 
+ open MeasureTheory Filter Set
+@@ -253,10 +278,10 @@
+ label: Spectral support from resolvents
+ phase: 1
+ difficulty: hard
+-blocks: bf_bridge
++blocks:
+ blockedBy: borel_grade_unbounded, spectrum
+ desc: Proves that spectral projection vanishes on intervals outside an operator's spectrum, using the bounded resolvent and the genuine Borel integration domain.
+-relevance: Removes the spectral-support assumption used by the reverse It-from-Bit bridge at its original signature. The legacy corollary assumes an existing all-sets spectral measure; it does not construct one or prove the Stone correspondence.
++relevance: An independent second proof (Mac line, 2026-09-27) of the spectral-support fact that retired the reverse It-from-Bit bridge's axiom at its original signature. In the merged tree that theorem is proved in ItFromBitBridge.lean from BorelGradeUnbounded.lean §10 and does not import this module; the corollary here is the same statement without its redundant a < b. The legacy corollary assumes an existing all-sets spectral measure; it does not construct one or prove the Stone correspondence.
+ -/
+ 
+ /- PLAIN

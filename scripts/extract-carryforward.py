@@ -55,22 +55,17 @@ def session_files(journal_dir: Path, last: int) -> List[Path]:
 
 
 def extract_block(text: str) -> List[str]:
-    """
-    Extract the block after any of SECTION_HEADERS, split into items.
-    Items are either numbered '1. ...' or '- ...'.
-    """
-    lines = text.splitlines()
-    start = None
-    for i, ln in enumerate(lines):
-        stripped = ln.strip()
-        if any(stripped == h or stripped.startswith(h + " ") for h in SECTION_HEADERS):
-            start = i + 1
-            break
-    if start is None:
-        return []
+    """Read future prose/lists, excluding retrospective subsections and code.
 
+    Legacy prose has no disposition identity: these are suggestions to recheck,
+    never assertions that work remains open. New sessions use authored decisions.
+    """
     items: List[str] = []
     current: List[str] = []
+    active = False
+    in_next_section = False
+    fence = None
+    headings = {h.removeprefix('## ').lower() for h in SECTION_HEADERS}
 
     def flush() -> None:
         if current:
@@ -78,11 +73,34 @@ def extract_block(text: str) -> List[str]:
             merged = re.sub(r"\s+", " ", merged)
             if merged:
                 items.append(merged.strip())
+        current.clear()
 
-    for ln in lines[start:]:
+    for ln in text.splitlines():
         stripped = ln.strip()
-        if stripped.startswith("## "):
-            break
+        if stripped.startswith(('```', '~~~')):
+            marker = stripped[:3]
+            if fence is None:
+                flush()
+                fence = marker
+            elif fence == marker:
+                fence = None
+            continue
+        if fence is not None:
+            continue
+        heading = re.match(r'^(#{1,6})\s+(.+?)\s*#*$', stripped)
+        if heading:
+            flush()
+            level, title = len(heading[1]), heading[2].lower().rstrip(':')
+            if level <= 2:
+                in_next_section = title in headings
+                active = in_next_section
+            else:
+                active = in_next_section and title in {
+                    'predictions for next session', 'next decisions', 'next steps',
+                }
+            continue
+        if not active:
+            continue
         m_num = NUMBERED_ITEM.match(ln)
         m_bul = BULLET.match(ln)
         if m_num:
@@ -92,14 +110,38 @@ def extract_block(text: str) -> List[str]:
             flush()
             current = [m_bul.group(1)]
         elif stripped == "":
-            # blank line: item continues if next is indented, else flush
             flush()
-            current = []
         else:
-            if current:
-                current.append(stripped)
+            current.append(stripped)
     flush()
     return items
+
+
+def pending_decisions(report: dict) -> List[Dict]:
+    """Only supported affirmative dispositions leave the pending queue."""
+    return [d for d in report.get('decisions', [])
+            if d.get('conflict') or d.get('effective_status', d.get('status')) not in
+            {'answered', 'resolved', 'verified'}]
+
+
+def continuity_context(root: Path) -> str:
+    """Read immutable records afresh; no cached success or generated decisions."""
+    try:
+        from _session_continuity import build_report
+        report = build_report(root)
+    except (ImportError, OSError, ValueError) as exc:
+        return f'Continuity unavailable: {exc}. Read docs/SESSION-CONTINUITY.md.'
+    lines = ['**Authored decisions (current recorded dispositions)**']
+    for decision in pending_decisions(report):
+        status = ('CONFLICT — recheck evidence' if decision.get('conflict') else
+                  decision.get('effective_status', decision.get('status', 'unknown')))
+        lines.append(f"- [{decision.get('decision_id') or decision.get('id')}] {status}: "
+                     f"{decision['text']} (session {decision['session_id']}, {decision['author']})")
+    if len(lines) == 1:
+        lines.append('No pending authored decisions recorded; this does not mean all research is complete.')
+    for warning in report.get('warnings', []):
+        lines.append(f'- Continuity warning: {warning}')
+    return '\n'.join(lines)
 
 
 def keyword_signature(text: str) -> frozenset:
@@ -158,11 +200,13 @@ def main() -> int:
     # Session 308: 20 → 15 char floor. The hard 20-char filter was silently
     # dropping brief-but-meaningful directives ("Prove X." / "Read Y." /
     # "Re-run Z."). 15 is still strict enough to drop bullet-list boilerplate.
-    ap.add_argument("--min-chars", type=int, default=15,
-                    help="Minimum character length for an item (default: 15, was 20 pre-s308)")
+    ap.add_argument("--min-chars", type=int, default=1,
+                    help="Optional display filter; short decisions are retained by default")
     args = ap.parse_args()
 
     jd = Path(args.journal_dir)
+    print(continuity_context(jd.resolve().parent))
+    print('\n**Legacy journal suggestions — disposition unknown; recheck before acting**')
     if not jd.exists():
         print("_(no JOURNAL/ directory)_")
         return 0
@@ -178,6 +222,10 @@ def main() -> int:
         if not m:
             continue
         session = int(m.group(1))
+        if session >= 916:
+            # Structured decision IDs prevent resolved work from being revived
+            # by fuzzy text matching in a subsequent journal.
+            continue
         try:
             body = f.read_text(encoding="utf-8", errors="replace")
         except Exception:

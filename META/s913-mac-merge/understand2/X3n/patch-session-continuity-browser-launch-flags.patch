@@ -1,0 +1,13 @@
+diff --git a/tests/session-continuity-browser.js b/tests/session-continuity-browser.js
+index 207fe3b..91f5b91 100644
+--- a/tests/session-continuity-browser.js
++++ b/tests/session-continuity-browser.js
+@@ -50,7 +50,7 @@ async function main() {
+     execFileSync(process.execPath, ['esbuild.config.mjs'], { cwd: path.join(root, 'dashboard'), stdio: 'pipe' });
+     worker = spawn(process.execPath, [path.join(root, 'dashboard/node_modules/wrangler/bin/wrangler.js'), 'dev', '--port', port], { cwd: path.join(root, 'dashboard'), stdio: 'ignore', detached: true });
+     await ready();
+-    const launch = { headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox'] };
++    const launch = { headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--use-gl=swiftshader'] };
+     const config = puppeteer.default.configuration;
+     if (!config.executablePath && config.defaultBrowser === 'chrome' && !config.chrome?.version && !fs.existsSync(puppeteer.executablePath())) launch.executablePath = puppeteer.executablePath('chrome');
+     browser = await puppeteer.launch(launch); page = await browser.newPage();

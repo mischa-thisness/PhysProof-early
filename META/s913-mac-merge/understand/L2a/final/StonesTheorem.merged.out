@@ -1,0 +1,132 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+@stone_quotient_L2_convergence : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : ProjectionValuedMeasure H) (x : H),
+  Integrable (fun s => s ^ 2) (E.toBorelPVM.scalarPVMMeasureB x) →
+    Filter.Tendsto (fun t => ∫ (s : ℝ), ‖stoneQuotFun t s - ↑s‖ ^ 2 ∂E.toBorelPVM.scalarPVMMeasureB x)
+      (nhdsWithin 0 {0}ᶜ) (nhds 0)
+@stone_quotient_tendsto : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {A : UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : SpectralMeasure A hsa) (x : H)
+  (hx : x ∈ A.domain),
+  Filter.Tendsto (fun t => (↑t * Complex.I)⁻¹ • ((spectralUnitaryGroup E t).toClm x - x)) (nhdsWithin 0 {0}ᶜ)
+    (nhds (A.toFun ⟨x, hx⟩))
+@spectral_stone_quot_conv : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {A : UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : SpectralMeasure A hsa)
+  (G : StronglyContUnitaryGroup H),
+  (∀ (t : ℝ), G.U t = spectralUnitaryGroup E t) →
+    ∀ (x : H) (hx : x ∈ A.domain),
+      ∃ y,
+        Filter.Tendsto (fun t => (↑t * Complex.I)⁻¹ • ((G.U t).toClm x - x)) (nhdsWithin 0 {0}ᶜ) (nhds y) ∧
+          y = A.toFun ⟨x, hx⟩
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/final/StonesTheorem.merged.lean:2142:5: warning: unused variable `hG`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+@spectralGenerator_extends_borel : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {A : UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : SpectralMeasure A hsa),
+  SpectralMeasure.RepresentsBorel A hsa E →
+    ∀ (G : StronglyContUnitaryGroup H),
+      (∀ (t : ℝ), G.U t = spectralUnitaryGroup E t) →
+        (∀ (x : H) (hx : x ∈ A.domain),
+            ∃ y,
+              Filter.Tendsto (fun t => (↑t * Complex.I)⁻¹ • ((G.U t).toClm x - x)) (nhdsWithin 0 {0}ᶜ) (nhds y) ∧
+                y = A.toFun ⟨x, hx⟩) →
+          G.generator.IsExtensionOf A
+@spectralGenerator_restriction_borel : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {A : UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : SpectralMeasure A hsa),
+  SpectralMeasure.RepresentsBorel A hsa E →
+    ∀ (G : StronglyContUnitaryGroup H),
+      (∀ (t : ℝ), G.U t = spectralUnitaryGroup E t) →
+        (∀ (x : H) (hx : x ∈ A.domain),
+            ∃ y,
+              Filter.Tendsto (fun t => (↑t * Complex.I)⁻¹ • ((G.U t).toClm x - x)) (nhdsWithin 0 {0}ᶜ) (nhds y) ∧
+                y = A.toFun ⟨x, hx⟩) →
+          A.IsExtensionOf G.generator
+@stones_theorem_forward_borel : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint) (E : SpectralMeasure A hsa),
+  SpectralMeasure.RepresentsBorel A hsa E →
+    (∀ (G : StronglyContUnitaryGroup H),
+        (∀ (t : ℝ), G.U t = spectralUnitaryGroup E t) →
+          ∀ (x : H) (hx : x ∈ A.domain),
+            ∃ y,
+              Filter.Tendsto (fun t => (↑t * Complex.I)⁻¹ • ((G.U t).toClm x - x)) (nhdsWithin 0 {0}ᶜ) (nhds y) ∧
+                y = A.toFun ⟨x, hx⟩) →
+      ∃ G, G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator
+@stones_theorem_forward_borel_unconditional : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
+  (E : SpectralMeasure A hsa),
+  SpectralMeasure.RepresentsBorel A hsa E → ∃ G, G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/final/StonesTheorem.merged.lean:2553:4: warning: This simp argument is unused:
+  Submodule.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk,̵
+  ̵ ̵ ̵ ̵ ̵S̵u̵b̵m̵o̵d̵u̵l̵e̵.̵c̵o̵e̵_̵m̵k̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/final/StonesTheorem.merged.lean:2563:27: warning: This simp argument is unused:
+  neg_sub
+
+Hint: Omit it from the simp argument list.
+  simp only [neg_one_smul, n̵e̵g̵_̵s̵u̵b̵,̵ ̵neg_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/final/StonesTheorem.merged.lean:2563:36: warning: This simp argument is unused:
+  neg_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [neg_one_smul, neg_sub,̵ ̵n̵e̵g̵_̵n̵e̵g̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+@hasDerivAt_apply : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G : StronglyContUnitaryGroup H) (x : ↥G.generator.domain) (t : ℝ),
+  HasDerivAt (fun s => (G.U s).toClm ↑x) (Complex.I • (G.U t).toClm (G.generator.toFun x)) t
+@hasDerivAt_apply_generator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G : StronglyContUnitaryGroup H) (x : ↥G.generator.domain) (t : ℝ),
+  HasDerivAt (fun s => (G.U s).toClm ↑x) (Complex.I • G.generator.toFun ⟨(G.U t).toClm ↑x, ⋯⟩) t
+@eq_of_generator_eq : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G₁ G₂ : StronglyContUnitaryGroup H), G₁.generator = G₂.generator → G₁ = G₂
+@generator_injective : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H], Function.Injective generator
+@offDiagOpB_tendsto_unbOpB_of_L2 : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {ι : Type u_3} {l : Filter ι} (g : ι → ℝ → ℂ) (C : ι → ℝ)
+  (hg : ∀ (i : ι), Measurable (g i)) (hgb : ∀ (i : ι) (t : ℝ), ‖g i t‖ ≤ C i) (f : ℝ → ℂ) (hf : Measurable f) {x : H},
+  x ∈ E.unbDomainB f →
+    Tendsto (fun i => ∫ (t : ℝ), ‖g i t - f t‖ ^ 2 ∂E.scalarPVMMeasureB x) l (nhds 0) →
+      Tendsto (fun i => (E.offDiagOpB (g i) ⋯ ⋯) x) l (nhds (E.unbOpB f hf x))
+@unitaryGroup : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BorelPVM H → StronglyContUnitaryGroup H
+@unitaryGroup_generator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H), E.unitaryGroup.generator = E.unbOperatorB idℂ idℂ_measurable
+@expOp_eq_stoneOpB : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (t : ℝ), E.expOp t = E.stoneOpB t
+@unitaryGroup_eq_stoneGroupB : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H), E.unitaryGroup = E.stoneGroupB
+StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne : ∃ G K, G.generator.domain = K.generator.domain ∧ G ≠ K
+StronglyContUnitaryGroup.exists_full_domain_nonzero_generator : ∃ G,
+  ∃ (hx : 1 ∈ G.generator.domain), G.generator.domain = ⊤ ∧ G.generator.toFun ⟨1, hx⟩ = 1
+'PhysProof.stones_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StonesBijectionNontrivialProperty.equiv_symm_isSelfAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StonesBijectionNontrivialProperty.equiv_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StonesBijectionNontrivialProperty.equiv_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StonesBijectionNontrivialProperty.equiv_apply_norm_preserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StonesBijectionNontrivialProperty.equiv_apply_strong_continuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+timeout 600 lake env lean -DmaxHeartbeats=500000   230.94s user 1.18s system 112% cpu 3:26.53 total
+exit=0

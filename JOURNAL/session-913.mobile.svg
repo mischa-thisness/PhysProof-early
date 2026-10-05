@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-labelledby="stone-mobile-title stone-mobile-desc">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale=360/460=0.783; body>=14 gives 10.96px; fine print>=11 gives 8.61px.
+(25,37,254,21,"One infinitesimal law,")
+(25,72,127,21,"one motion.")
+(25,105,270,14,"Stone's generator uniqueness theorem")
+(291,133,88,11,"KERNEL PROVED")
+(25,181,281,16,"1  Match the whole operator")
+(41,226,8,14,"U")
+(41,269,8,14,"V")
+(133,247,36,16,"D(A)")
+(242,226,50,18,"A = B")
+(242,256,90,14,"same domain")
+(25,317,246,16,"2  Keep the pairing fixed")
+(242,357,89,18,"C′(t) = 0")
+(242,388,128,14,"C(t) = ⟨U(t)x, V(t)x⟩")
+(25,449,264,16,"3  The separation is zero")
+(242,490,139,14,"‖U(t)x − V(t)x‖²")
+(242,520,119,18,"= 0 on D(A)")
+(25,585,220,16,"4  Reach every state")
+(242,622,69,18,"xₙ → x")
+(242,652,139,14,"continuity passes")
+(242,675,154,14,"equality to the limit")
+(25,716,280,15,"A shared infinitesimal rule leaves")
+(25,742,322,15,"no room for the motions to drift apart.")
+(25,770,310,12,"Existence and the full bijection remain separate.")
+(25,799,244,12,"Session 913 · StonesTheorem.lean:1331 ↗")
+-->
+<title id="stone-mobile-title">One infinitesimal law, one motion — kernel-proved uniqueness</title>
+<desc id="stone-mobile-desc">Portrait diagram of the kernel-checked uniqueness proof. Cyan and amber distinguish two unitary motions. Their whole generators, including domains, match. Their cross-inner product is constant on the dense generator domain, forcing zero distance there. A sequence in that domain approaches an arbitrary state; continuity passes equality to the limit. Uniqueness is proved; existence and the full Stone bijection remain separate obligations.</desc>
+<defs><linearGradient id="stone-mobile-paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142b3d"/><stop offset="1" stop-color="#101a29"/></linearGradient></defs>
+<rect width="460" height="820" rx="18" fill="#101a29"/>
+<rect x="1" y="1" width="458" height="818" rx="17" fill="url(#stone-mobile-paper)" stroke="#294258"/>
+<g font-family="system-ui, -apple-system, sans-serif" fill="#ecf2f4">
+  <text x="25" y="37" font-size="21" font-style="italic">One infinitesimal law,</text>
+  <text x="25" y="72" font-size="21" font-style="italic">one motion.</text>
+  <text x="25" y="105" font-size="14" fill="#afc7d8">Stone's generator uniqueness theorem</text>
+  <rect x="274" y="114" width="161" height="30" rx="15" fill="#184936" stroke="#79dca7"/>
+  <text x="291" y="133" font-size="11" letter-spacing="0.9" fill="#d5ffe8">KERNEL PROVED</text>
+  <path d="M25 153 H435" stroke="#39566a"/>
+
+  <text x="25" y="181" font-size="16" fill="#d9e8ec">1  Match the whole operator</text>
+  <g fill="none" stroke-linecap="round">
+    <path d="M63 222 H113" stroke="#60dbc9" stroke-width="3"/>
+    <path d="M63 265 H113" stroke="#f5be74" stroke-width="3"/>
+    <path d="M63 222 Q82 221 96 208" stroke="#60dbc9" stroke-width="1.3" opacity="0.55"/>
+    <path d="M63 265 Q82 267 96 280" stroke="#f5be74" stroke-width="1.3" opacity="0.55"/>
+    <path d="M106 216 L114 222 L106 228" stroke="#60dbc9" stroke-width="2"/>
+    <path d="M106 259 L114 265 L106 271" stroke="#f5be74" stroke-width="2"/>
+    <path d="M116 222 Q125 222 125 232 M116 265 Q125 265 125 255" stroke="#acbec9" stroke-width="1.5"/>
+  </g>
+  <circle cx="63" cy="222" r="4" fill="#60dbc9"/><circle cx="63" cy="265" r="4" fill="#f5be74"/>
+  <rect x="126" y="224" width="74" height="39" rx="8" fill="#203c45" stroke="#8bb8c2"/>
+  <text x="41" y="226" font-size="14" fill="#83eadb">U</text>
+  <text x="41" y="269" font-size="14" fill="#ffd092">V</text>
+  <text x="133" y="247" font-size="16" fill="#e6f1f1">D(A)</text>
+  <text x="242" y="226" font-size="18" fill="#e6f1f1">A = B</text>
+  <text x="242" y="256" font-size="14" fill="#b9d0dd">same domain</text>
+  <path d="M25 292 H435" stroke="#345064" stroke-dasharray="3 5"/>
+
+  <text x="25" y="317" font-size="16" fill="#d9e8ec">2  Keep the pairing fixed</text>
+  <g fill="none" stroke-linecap="round">
+    <path d="M43 397 H202 M53 403 V343" stroke="#698597" stroke-width="1.2"/>
+    <path d="M94 353 V395 M135 353 V395 M176 353 V395" stroke="#395a6d" stroke-dasharray="2 4"/>
+    <path d="M53 365 H199" stroke="#60dbc9" stroke-width="4"/>
+    <path d="M53 365 H199" stroke="#f5be74" stroke-width="2" stroke-dasharray="9 10"/>
+  </g>
+  <circle cx="53" cy="365" r="4.5" fill="#e6f1ef"/><circle cx="135" cy="365" r="4.5" fill="#172c3c" stroke="#e6f1ef" stroke-width="1.5"/><circle cx="199" cy="365" r="4.5" fill="#172c3c" stroke="#e6f1ef" stroke-width="1.5"/>
+  <text x="242" y="357" font-size="18" fill="#e6f1f1">C′(t) = 0</text>
+  <text x="242" y="388" font-size="14" fill="#b9d0dd">C(t) = ⟨U(t)x, V(t)x⟩</text>
+  <path d="M25 424 H435" stroke="#345064" stroke-dasharray="3 5"/>
+
+  <text x="25" y="449" font-size="16" fill="#d9e8ec">3  The separation is zero</text>
+  <path d="M52 522 C86 522 85 495 120 495 S160 474 199 474" fill="none" stroke="#60dbc9" stroke-width="6" stroke-linecap="round"/>
+  <path d="M52 522 C86 522 85 495 120 495 S160 474 199 474" fill="none" stroke="#f5be74" stroke-width="2.5" stroke-dasharray="10 9" stroke-linecap="round"/>
+  <g fill="#172c3c" stroke="#e4f0ea" stroke-width="1.7"><circle cx="52" cy="522" r="5.5"/><circle cx="120" cy="495" r="5.5"/><circle cx="199" cy="474" r="5.5"/></g>
+  <path d="M47 534 H57 M47 539 H57" stroke="#aec6d4" stroke-width="1.7"/>
+  <text x="242" y="490" font-size="14" fill="#b9d0dd">‖U(t)x − V(t)x‖²</text>
+  <text x="242" y="520" font-size="18" fill="#e6f1f1">= 0 on D(A)</text>
+  <path d="M25 557 H435" stroke="#345064" stroke-dasharray="3 5"/>
+
+  <text x="25" y="585" font-size="16" fill="#d9e8ec">4  Reach every state</text>
+  <path d="M42 671 L70 608 L191 608 L212 671 Z" fill="#193442" stroke="#516f81" stroke-dasharray="3 5"/>
+  <g fill="#60dbc9" opacity="0.65">
+    <circle cx="72" cy="619" r="2"/><circle cx="95" cy="619" r="2"/><circle cx="118" cy="619" r="2"/><circle cx="141" cy="619" r="2"/><circle cx="164" cy="619" r="2"/>
+    <circle cx="64" cy="634" r="2"/><circle cx="87" cy="634" r="2"/><circle cx="110" cy="634" r="2"/><circle cx="133" cy="634" r="2"/>
+    <circle cx="59" cy="649" r="2"/><circle cx="82" cy="649" r="2"/><circle cx="105" cy="649" r="2"/><circle cx="128" cy="649" r="2"/><circle cx="151" cy="649" r="2"/><circle cx="197" cy="649" r="2"/>
+    <circle cx="51" cy="664" r="2"/><circle cx="74" cy="664" r="2"/><circle cx="97" cy="664" r="2"/><circle cx="120" cy="664" r="2"/><circle cx="143" cy="664" r="2"/><circle cx="166" cy="664" r="2"/><circle cx="201" cy="664" r="2"/>
+  </g>
+  <path d="M63 669 Q107 661 136 646 T177 632" fill="none" stroke="#f5be74" stroke-width="1.8" stroke-dasharray="3 3"/>
+  <g fill="#f5be74"><circle cx="63" cy="669" r="3.5"/><circle cx="106" cy="658" r="3.2"/><circle cx="140" cy="644" r="3"/><circle cx="162" cy="635" r="2.7"/></g>
+  <circle cx="177" cy="632" r="5.5" fill="#ecf2f4"/><circle cx="177" cy="632" r="11" fill="none" stroke="#ecf2f4" opacity="0.65"/>
+  <text x="242" y="622" font-size="18" fill="#e6f1f1">xₙ → x</text>
+  <text x="242" y="652" font-size="14" fill="#b9d0dd">continuity passes</text>
+  <text x="242" y="675" font-size="14" fill="#b9d0dd">equality to the limit</text>
+
+  <rect x="16" y="696" width="428" height="85" rx="12" fill="#203641"/>
+  <text x="25" y="716" font-size="15" fill="#eff6f5">A shared infinitesimal rule leaves</text>
+  <text x="25" y="742" font-size="15" fill="#eff6f5">no room for the motions to drift apart.</text>
+  <text x="25" y="770" font-size="12" fill="#c6d6e0">Existence and the full bijection remain separate.</text>
+  <text x="25" y="799" font-size="12" fill="#8fb4ff" font-style="italic" data-lean-file="PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean" data-lean-line="1331" style="cursor:pointer" text-decoration="underline">Session 913 · StonesTheorem.lean:1331 ↗</text>
+</g>
+</svg>

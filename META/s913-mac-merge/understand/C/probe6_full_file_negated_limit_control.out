@@ -1,0 +1,294 @@
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/C/probe6_full_file_negated_limit_control.lean:1952:2: error: Type mismatch: After simplification, term
+  hnorm
+ has type
+  Tendsto (fun x_1 => ‖(E.offDiagOpB (g x_1) ⋯ ⋯) x - (E.offDiagOpB G hmG hbG) x‖) atTop (nhds 0)
+but is expected to have type
+  Tendsto (fun b => ‖(E.offDiagOpB (g b) ⋯ ⋯) x - -(E.offDiagOpB G hmG hbG) x‖) atTop (nhds 0)
+@offDiagOpB_tendsto_strong : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {g : ℕ → ℝ → ℂ} {G : ℝ → ℂ} {C : ℝ} (hmeas : ∀ (n : ℕ), Measurable (g n))
+  (hbdd : ∀ (n : ℕ) (t : ℝ), ‖g n t‖ ≤ C) (hmG : Measurable G) (hbG : ∀ (t : ℝ), ‖G t‖ ≤ C),
+  (∀ (t : ℝ), Tendsto (fun n => g n t) atTop (nhds (G t))) →
+    ∀ (x : H), Tendsto (fun n => (E.offDiagOpB (g n) ⋯ ⋯) x) atTop (nhds (-(E.offDiagOpB G hmG hbG) x))
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/C/probe6_full_file_negated_limit_control.lean:1973:2: error: Type mismatch: After simplification, term
+  offDiagOpB_tendsto_strong E (fun x => measurable_const)
+    (fun n x =>
+      id
+        (Eq.mpr (id (congrArg (fun _a => _a ≤ 1) (Complex.norm_real ((1 / 2) ^ n))))
+          (Eq.mpr (id (congrArg (fun _a => _a ≤ 1) (Real.norm_eq_abs ((1 / 2) ^ n))))
+            (Eq.mpr
+              (id
+                (congrArg (fun _a => _a ≤ 1)
+                  (abs_of_nonneg
+                    (le_of_lt
+                      (pow_pos
+                        (div_pos
+                          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                            (Eq.refl (Nat.ble 1 1)))
+                          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+                            (Eq.refl (Nat.ble 1 2))))
+                        n)))))
+              (pow_le_one₀
+                (Mathlib.Meta.NormNum.isRat_le_true
+                  (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+                  (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+                    (Mathlib.Meta.NormNum.isNNRat_div
+                      (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                        (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                        (Eq.refl (Nat.mul 1 1)) (Eq.refl 2))))
+                  (Eq.refl true))
+                (Mathlib.Meta.NormNum.isRat_le_true
+                  (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+                    (Mathlib.Meta.NormNum.isNNRat_div
+                      (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                        (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                        (Eq.refl (Nat.mul 1 1)) (Eq.refl 2))))
+                  (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)))
+                  (Eq.refl true)))))))
+    measurable_const (fun x => of_eq_true (Eq.trans (congrFun' (congrArg LE.le norm_zero) 1) zero_le_one._simp_1)) hlim
+    Complex.I
+ has type
+  Tendsto (fun n => (E.offDiagOpB (fun x => ↑((1 / 2) ^ n)) ⋯ ⋯) Complex.I) atTop (nhds (-0))
+but is expected to have type
+  Tendsto (fun n => (E.offDiagOpB (fun x => ↑((1 / 2) ^ n)) ⋯ ⋯) Complex.I) atTop (nhds 0)
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/C/probe6_full_file_negated_limit_control.lean:1987:2: error: Type mismatch: After simplification, term
+  offDiagOpB_tendsto_strong E (fun x => measurable_const)
+    (fun x x_1 =>
+      of_eq_true
+        (Eq.trans
+          (congrFun'
+            (congrArg LE.le (CStarRing.norm_of_mem_unitary (of_eq_true (OneMemClass.one_mem._simp_1 (unitary ℂ))))) 1)
+          (Std.le_refl._simp_1 1)))
+    measurable_const
+    (fun x =>
+      of_eq_true
+        (Eq.trans
+          (congrFun'
+            (congrArg LE.le (CStarRing.norm_of_mem_unitary (of_eq_true (OneMemClass.one_mem._simp_1 (unitary ℂ))))) 1)
+          (Std.le_refl._simp_1 1)))
+    (fun x => tendsto_const_nhds) Complex.I
+ has type
+  Tendsto (fun n => Complex.I) atTop (nhds (-Complex.I))
+but is expected to have type
+  Tendsto (fun _n => Complex.I) atTop (nhds Complex.I)
+@offDiagIntegralB_zero : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (x y : H), E.offDiagIntegralB (fun x => 0) x y = 0
+@offDiagIntegralB_smul : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (c : ℂ) (f : ℝ → ℂ) (x y : H),
+  E.offDiagIntegralB (fun t => c • f t) x y = c • E.offDiagIntegralB f x y
+@offDiagIntegralB_neg : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) (x y : H),
+  E.offDiagIntegralB (fun t => -f t) x y = -E.offDiagIntegralB f x y
+@offDiagIntegralB_add_of_bounded : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f g : ℝ → ℂ) (x y : H) {Cf Cg : ℝ},
+  Measurable f →
+    Measurable g →
+      (∀ (t : ℝ), ‖f t‖ ≤ Cf) →
+        (∀ (t : ℝ), ‖g t‖ ≤ Cg) →
+          E.offDiagIntegralB (fun t => f t + g t) x y = E.offDiagIntegralB f x y + E.offDiagIntegralB g x y
+@offDiagIntegralB_sub_of_bounded : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f g : ℝ → ℂ) (x y : H) {Cf Cg : ℝ},
+  Measurable f →
+    Measurable g →
+      (∀ (t : ℝ), ‖f t‖ ≤ Cf) →
+        (∀ (t : ℝ), ‖g t‖ ≤ Cg) →
+          E.offDiagIntegralB (fun t => f t - g t) x y = E.offDiagIntegralB f x y - E.offDiagIntegralB g x y
+@offDiagOpB_zero : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {C : ℝ} (hm : Measurable fun x => 0) (hb : ∀ (_t : ℝ), ‖0‖ ≤ C),
+  E.offDiagOpB (fun x => 0) hm hb = 0
+@offDiagOpB_add : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f g : ℝ → ℂ) {Cf Cg Cs : ℝ} (hmf : Measurable f)
+  (hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf) (hmg : Measurable g) (hbg : ∀ (t : ℝ), ‖g t‖ ≤ Cg) (hms : Measurable fun t => f t + g t)
+  (hbs : ∀ (t : ℝ), ‖f t + g t‖ ≤ Cs),
+  E.offDiagOpB (fun t => f t + g t) hms hbs = E.offDiagOpB f hmf hbf + E.offDiagOpB g hmg hbg
+@offDiagOpB_const_smul : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (c : ℂ) (f : ℝ → ℂ) {C Cs : ℝ} (hm : Measurable f)
+  (hb : ∀ (t : ℝ), ‖f t‖ ≤ C) (hms : Measurable fun t => c • f t) (hbs : ∀ (t : ℝ), ‖c • f t‖ ≤ Cs),
+  E.offDiagOpB (fun t => c • f t) hms hbs = c • E.offDiagOpB f hm hb
+@offDiagOpB_neg : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C Cn : ℝ} (hm : Measurable f) (hb : ∀ (t : ℝ), ‖f t‖ ≤ C)
+  (hmn : Measurable fun t => -f t) (hbn : ∀ (t : ℝ), ‖-f t‖ ≤ Cn),
+  E.offDiagOpB (fun t => -f t) hmn hbn = -E.offDiagOpB f hm hb
+@offDiagOpB_sub : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f g : ℝ → ℂ) {Cf Cg Cs : ℝ} (hmf : Measurable f)
+  (hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf) (hmg : Measurable g) (hbg : ∀ (t : ℝ), ‖g t‖ ≤ Cg) (hms : Measurable fun t => f t - g t)
+  (hbs : ∀ (t : ℝ), ‖f t - g t‖ ≤ Cs),
+  E.offDiagOpB (fun t => f t - g t) hms hbs = E.offDiagOpB f hmf hbf - E.offDiagOpB g hmg hbg
+@integral_scalarPVMMeasureB_simpleFunc : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (v : H) (s : SimpleFunc ℝ ℂ),
+  ∫ (t : ℝ), s t ∂E.scalarPVMMeasureB v = ∑ c ∈ s.range, ↑((E.scalarPVMMeasureB v) (⇑s ⁻¹' {c})).toReal * c
+@offDiagIntegralB_simpleFunc : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (s : SimpleFunc ℝ ℂ) (x y : H),
+  E.offDiagIntegralB (⇑s) x y = ∑ c ∈ s.range, c * inner ℂ x ((E.proj (⇑s ⁻¹' {c}) ⋯).toClm y)
+@sum_norm_sq_proj_fiber_le : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (s : SimpleFunc ℝ ℂ) (x : H),
+  ∑ c ∈ s.range, ‖(E.proj (⇑s ⁻¹' {c}) ⋯).toClm x‖ ^ 2 ≤ ‖x‖ ^ 2
+@norm_offDiagIntegralB_simpleFunc_le : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (s : SimpleFunc ℝ ℂ) {C : ℝ},
+  (∀ (t : ℝ), ‖s t‖ ≤ C) → ∀ (x y : H), ‖E.offDiagIntegralB (⇑s) x y‖ ≤ C * ‖x‖ * ‖y‖
+@tendsto_integral_scalarPVMMeasureB_approxBounded : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : BorelPVM H) (v : H) {f : ℝ → ℂ} {C : ℝ}
+  (hf_meas : Measurable f),
+  (∀ (t : ℝ), ‖f t‖ ≤ C) →
+    Tendsto (fun n => ∫ (t : ℝ), (⋯.approxBounded C n) t ∂E.scalarPVMMeasureB v) atTop
+      (nhds (∫ (t : ℝ), f t ∂E.scalarPVMMeasureB v))
+@tendsto_offDiagIntegralB_approxBounded : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : BorelPVM H) {f : ℝ → ℂ} {C : ℝ}
+  (hf_meas : Measurable f),
+  (∀ (t : ℝ), ‖f t‖ ≤ C) →
+    ∀ (x y : H),
+      Tendsto (fun n => E.offDiagIntegralB (⇑(⋯.approxBounded C n)) x y) atTop (nhds (E.offDiagIntegralB f x y))
+@norm_offDiagIntegralB_le_sharp : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {f : ℝ → ℂ} {C : ℝ},
+  Measurable f → (∀ (t : ℝ), ‖f t‖ ≤ C) → ∀ (x y : H), ‖E.offDiagIntegralB f x y‖ ≤ C * ‖x‖ * ‖y‖
+@norm_offDiagRightCLMB_le_sharp : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (x : H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C), ‖E.offDiagRightCLMB x f hf_meas hf_bdd‖ ≤ C * ‖x‖
+@norm_offDiagSesqB_le_sharp : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C), ‖E.offDiagSesqB f hf_meas hf_bdd‖ ≤ C
+@norm_offDiagOpB_apply_le_sharp : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C) (y : H), ‖(E.offDiagOpB f hf_meas hf_bdd) y‖ ≤ C * ‖y‖
+@norm_offDiagOpB_le_sharp : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C), ‖E.offDiagOpB f hf_meas hf_bdd‖ ≤ C
+@offDiagRightCLMB : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        BorelPVM H → H → (f : ℝ → ℂ) → {C : ℝ} → Measurable f → (∀ (t : ℝ), ‖f t‖ ≤ C) → H →L[ℂ] ℂ
+@offDiagSesqB : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        BorelPVM H → (f : ℝ → ℂ) → {C : ℝ} → Measurable f → (∀ (t : ℝ), ‖f t‖ ≤ C) → H →L⋆[ℂ] H →L[ℂ] ℂ
+@offDiagOpB : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        BorelPVM H → (f : ℝ → ℂ) → {C : ℝ} → Measurable f → (∀ (t : ℝ), ‖f t‖ ≤ C) → H →L[ℂ] H
+@offDiagOpB_inner : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C) (x y : H), inner ℂ x ((E.offDiagOpB f hf_meas hf_bdd) y) = E.offDiagIntegralB f x y
+@eq_offDiagOpB_of_inner : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C) (T : H →L[ℂ] H),
+  (∀ (x y : H), inner ℂ x (T y) = E.offDiagIntegralB f x y) → T = E.offDiagOpB f hf_meas hf_bdd
+@norm_offDiagOpB_le : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hf_meas : Measurable f)
+  (hf_bdd : ∀ (t : ℝ), ‖f t‖ ≤ C), ‖E.offDiagOpB f hf_meas hf_bdd‖ ≤ 2 * C
+@offDiagOpB_indicator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {S : Set ℝ} (hS : MeasurableSet S) {C : ℝ}
+  (hm : Measurable fun t => S.indicator (fun x => 1) t) (hb : ∀ (t : ℝ), ‖S.indicator (fun x => 1) t‖ ≤ C),
+  E.offDiagOpB (fun t => S.indicator (fun x => 1) t) hm hb = (E.proj S hS).toClm
+@offDiagIntegralB_self : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) (x : H),
+  E.offDiagIntegralB f x x = ∫ (t : ℝ), f t ∂E.scalarPVMMeasureB x
+@inner_offDiagOpB_self : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hm : Measurable f) (hb : ∀ (t : ℝ), ‖f t‖ ≤ C)
+  (x : H), inner ℂ x ((E.offDiagOpB f hm hb) x) = ∫ (t : ℝ), f t ∂E.scalarPVMMeasureB x
+@integral_scalarPVMMeasureB_tendsto_of_dominated : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : BorelPVM H) (v : H) {g : ℕ → ℝ → ℂ} {G : ℝ → ℂ}
+  {C : ℝ},
+  (∀ (n : ℕ), Measurable (g n)) →
+    (∀ (n : ℕ) (t : ℝ), ‖g n t‖ ≤ C) →
+      (∀ (t : ℝ), Tendsto (fun n => g n t) atTop (nhds (G t))) →
+        Tendsto (fun n => ∫ (t : ℝ), g n t ∂E.scalarPVMMeasureB v) atTop (nhds (∫ (t : ℝ), G t ∂E.scalarPVMMeasureB v))
+@offDiagIntegralB_tendsto_of_dominated : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {g : ℕ → ℝ → ℂ} {G : ℝ → ℂ} {C : ℝ},
+  (∀ (n : ℕ), Measurable (g n)) →
+    (∀ (n : ℕ) (t : ℝ), ‖g n t‖ ≤ C) →
+      (∀ (t : ℝ), Tendsto (fun n => g n t) atTop (nhds (G t))) →
+        ∀ (x y : H), Tendsto (fun n => E.offDiagIntegralB (g n) x y) atTop (nhds (E.offDiagIntegralB G x y))
+@offDiagOpB_tendsto_weak : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {g : ℕ → ℝ → ℂ} {G : ℝ → ℂ} {C : ℝ} (hmeas : ∀ (n : ℕ), Measurable (g n))
+  (hbdd : ∀ (n : ℕ) (t : ℝ), ‖g n t‖ ≤ C) (hmG : Measurable G) (hbG : ∀ (t : ℝ), ‖G t‖ ≤ C),
+  (∀ (t : ℝ), Tendsto (fun n => g n t) atTop (nhds (G t))) →
+    ∀ (x y : H),
+      Tendsto (fun n => inner ℂ x ((E.offDiagOpB (g n) ⋯ ⋯) y)) atTop (nhds (inner ℂ x ((E.offDiagOpB G hmG hbG) y)))
+@offDiagOpB_congr : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {f₁ f₂ : ℝ → ℂ},
+  f₁ = f₂ →
+    ∀ {C₁ C₂ : ℝ} (m₁ : Measurable f₁) (b₁ : ∀ (t : ℝ), ‖f₁ t‖ ≤ C₁) (m₂ : Measurable f₂) (b₂ : ∀ (t : ℝ), ‖f₂ t‖ ≤ C₂),
+      E.offDiagOpB f₁ m₁ b₁ = E.offDiagOpB f₂ m₂ b₂
+@proj_idemB : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]
+  (E : BorelPVM H) {S : Set ℝ} (hS : MeasurableSet S) (v : H),
+  (E.proj S hS).toClm ((E.proj S hS).toClm v) = (E.proj S hS).toClm v
+@proj_mul_complB : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {S : Set ℝ} (hS : MeasurableSet S) (v : H),
+  (E.proj S hS).toClm ((E.proj Sᶜ ⋯).toClm v) = 0
+@proj_compl_mulB : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {S : Set ℝ} (hS : MeasurableSet S) (v : H),
+  (E.proj Sᶜ ⋯).toClm ((E.proj S hS).toClm v) = 0
+@offDiagOpB_proj_sandwich : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (g : ℝ → ℂ) {C : ℝ} (hm : Measurable g) (hb : ∀ (t : ℝ), ‖g t‖ ≤ C)
+  {S : Set ℝ} (hS : MeasurableSet S) (hms : Measurable fun t => S.indicator (fun x => 1) t * g t)
+  (hbs : ∀ (t : ℝ), ‖S.indicator (fun x => 1) t * g t‖ ≤ C),
+  (E.proj S hS).toClm.comp ((E.offDiagOpB g hm hb).comp (E.proj S hS).toClm) =
+    E.offDiagOpB (fun t => S.indicator (fun x => 1) t * g t) hms hbs
+@offDiagOpB_proj_right_of : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (g : ℝ → ℂ) {C : ℝ} (hm : Measurable g) (hb : ∀ (t : ℝ), ‖g t‖ ≤ C)
+  {S : Set ℝ} (hS : MeasurableSet S) (hms : Measurable fun t => S.indicator (fun x => 1) t * g t)
+  (hbs : ∀ (t : ℝ), ‖S.indicator (fun x => 1) t * g t‖ ≤ C),
+  (E.offDiagOpB g hm hb).comp (E.proj S hS).toClm = E.offDiagOpB (fun t => S.indicator (fun x => 1) t * g t) hms hbs
+@offDiagOpB_proj_left_of : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (g : ℝ → ℂ) {C : ℝ} (hm : Measurable g) (hb : ∀ (t : ℝ), ‖g t‖ ≤ C)
+  {S : Set ℝ} (hS : MeasurableSet S) (hms : Measurable fun t => S.indicator (fun x => 1) t * g t)
+  (hbs : ∀ (t : ℝ), ‖S.indicator (fun x => 1) t * g t‖ ≤ C),
+  (E.proj S hS).toClm.comp (E.offDiagOpB g hm hb) = E.offDiagOpB (fun t => S.indicator (fun x => 1) t * g t) hms hbs
+@offDiagOpB_commutes_proj : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (g : ℝ → ℂ) {C : ℝ} (hm : Measurable g) (hb : ∀ (t : ℝ), ‖g t‖ ≤ C)
+  {S : Set ℝ} (hS : MeasurableSet S),
+  (E.proj S hS).toClm.comp (E.offDiagOpB g hm hb) = (E.offDiagOpB g hm hb).comp (E.proj S hS).toClm
+@offDiagOpB_mul_const_indicator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) (c : ℂ) {S : Set ℝ},
+  MeasurableSet S →
+    ∀ {Cf Cg Cp : ℝ} (hmf : Measurable f) (hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf)
+      (hmg : Measurable fun t => S.indicator (fun x => c) t) (hbg : ∀ (t : ℝ), ‖S.indicator (fun x => c) t‖ ≤ Cg)
+      (hmp : Measurable fun t => S.indicator (fun x => c) t * f t)
+      (hbp : ∀ (t : ℝ), ‖S.indicator (fun x => c) t * f t‖ ≤ Cp),
+      (E.offDiagOpB f hmf hbf).comp (E.offDiagOpB (fun t => S.indicator (fun x => c) t) hmg hbg) =
+        E.offDiagOpB (fun t => S.indicator (fun x => c) t * f t) hmp hbp
+@MulThroughB : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BorelPVM H → SimpleFunc ℝ ℂ → Prop
+@mulThroughB_all : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (s : SimpleFunc ℝ ℂ), E.MulThroughB s
+@offDiagOpB_mul : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f g : ℝ → ℂ) {Cf Cg Cp : ℝ} (hmf : Measurable f)
+  (hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf) (hmg : Measurable g) (hbg : ∀ (t : ℝ), ‖g t‖ ≤ Cg) (hmp : Measurable fun t => g t * f t)
+  (hbp : ∀ (t : ℝ), ‖g t * f t‖ ≤ Cp),
+  (E.offDiagOpB f hmf hbf).comp (E.offDiagOpB g hmg hbg) = E.offDiagOpB (fun t => g t * f t) hmp hbp
+@offDiagOpB_comm : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f g : ℝ → ℂ) {Cf Cg : ℝ} (hmf : Measurable f)
+  (hbf : ∀ (t : ℝ), ‖f t‖ ≤ Cf) (hmg : Measurable g) (hbg : ∀ (t : ℝ), ‖g t‖ ≤ Cg),
+  (E.offDiagOpB f hmf hbf).comp (E.offDiagOpB g hmg hbg) = (E.offDiagOpB g hmg hbg).comp (E.offDiagOpB f hmf hbf)
+@offDiagOpB_const : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (c : ℂ) {C : ℝ} (hm : Measurable fun x => c) (hb : ∀ (_t : ℝ), ‖c‖ ≤ C),
+  E.offDiagOpB (fun x => c) hm hb = c • 1
+@offDiagOpB_adjoint_comp_self : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C Cp : ℝ} (hm : Measurable f) (hb : ∀ (t : ℝ), ‖f t‖ ≤ C)
+  (hmp : Measurable fun t => ↑(‖f t‖ ^ 2)) (hbp : ∀ (t : ℝ), ‖↑(‖f t‖ ^ 2)‖ ≤ Cp),
+  (ContinuousLinearMap.adjoint (E.offDiagOpB f hm hb)).comp (E.offDiagOpB f hm hb) =
+    E.offDiagOpB (fun t => ↑(‖f t‖ ^ 2)) hmp hbp
+@norm_offDiagOpB_apply_sq : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ} (hm : Measurable f) (hb : ∀ (t : ℝ), ‖f t‖ ≤ C)
+  (x : H), ‖(E.offDiagOpB f hm hb) x‖ ^ 2 = ∫ (t : ℝ), ‖f t‖ ^ 2 ∂E.scalarPVMMeasureB x
+@offDiagOpB_indicator_mul : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {S T : Set ℝ} (hS : MeasurableSet S) (hT : MeasurableSet T),
+  (E.offDiagOpB (fun t => S.indicator (fun x => 1) t) ⋯ ⋯).comp
+      (E.offDiagOpB (fun t => T.indicator (fun x => 1) t) ⋯ ⋯) =
+    (E.proj (S ∩ T) ⋯).toClm
+@integralBoundedB_eq_offDiagOpB : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C) (hf : ∀ (t : ℝ), ‖f t‖ ≤ C)
+  (huc : UniformContinuous f), E.integralBoundedB f C hC hf huc = E.offDiagOpB f ⋯ hf
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/C/probe6_full_file_negated_limit_control.lean:2424:0: error: PhysProof.BorelPVM.offDiagOpB_tendsto_strong contains sorry
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/C/probe6_full_file_negated_limit_control.lean:2448:0: error: assert_pure_kernel failed: 'PhysProof.BorelPVM.offDiagOpB_tendsto_strong' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+timeout 600 lake env lean -DmaxHeartbeats=500000   18.40s user 0.69s system 304% cpu 6.267 total
+exit=1

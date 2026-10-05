@@ -1,0 +1,8 @@
+/-- The Mac seat's exponential operator is main's, definitionally. -/
+theorem expOp_eq_stoneOpB (E : BorelPVM H) (t : ℝ) : expOp E t = stoneOpB E t := rfl
+
+/-- The Mac seat's Borel Stone group is main's: two constructions of `t ↦ ∫ e^{itλ} dE`,
+identified through their common generator `∫ λ dE` and group-from-generator uniqueness. -/
+theorem unitaryGroup_eq_stoneGroupB (E : BorelPVM H) : unitaryGroup E = stoneGroupB E :=
+  StronglyContUnitaryGroup.eq_of_generator_eq _ _
+    ((unitaryGroup_generator E).trans (generator_stoneGroupB E).symm)

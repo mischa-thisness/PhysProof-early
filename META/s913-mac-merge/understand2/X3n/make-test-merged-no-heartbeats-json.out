@@ -1,0 +1,55 @@
+[90m5:59PM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m5:59PM[0m [32mINF[0m [1mscanned ~796 bytes (796 bytes) in 15.8ms[0m
+[90m5:59PM[0m [32mINF[0m [1mno leaks found[0m
+test-bound-widening: /tmp/tmp.QoIHwT8DyR
+
+Case A — widen one bound (expect exit 1):
+  ok   — exit code is 1
+  ok   — names the widened bound
+  ok   — does not flag the tightened bound
+  ok   — does not flag the unchanged bound
+  ok   — reports an upper-bound widening
+
+Case B — tighten one bound only (expect exit 0):
+  ok   — exit code is 0
+  ok   — reports no widenings
+
+Case C — changed bound is not a rational literal (expect exit 2):
+  ok   — exit code is 2
+  ok   — reports a parse error
+  ok   — names the offending bound
+
+Case D — widen theoreticalBound:= and ⊆ Set.Icc forms (expect exit 1):
+  ok   — exit code is 1
+  ok   — names the widened field bound
+  ok   — names the widened subset bound
+  ok   — reports a lower-bound widening
+  ok   — reports an upper-bound widening
+
+Case E — insert an anonymous instance above another (expect exit 0):
+[90m5:59PM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m5:59PM[0m [32mINF[0m [1mscanned ~102 bytes (102 bytes) in 15.4ms[0m
+[90m5:59PM[0m [32mINF[0m [1mno leaks found[0m
+  ok   — exit code is 0
+  ok   — reports no widenings
+
+PASS — all assertions held.
+================================================================
+HONESTY MACHINERY SELF-TEST — 10/10 detectors pass
+================================================================
+  [PASS] conditional-form       flagged=4
+  [PASS] axiom-discharge        flagged=7
+  [PASS] exfalso-vacuous        flagged=4
+  [PASS] vacuous                flagged=38
+  [PASS] unused-hypothesis      flagged=3
+  [PASS] totalised-operator-axiom flagged=2
+  [PASS] tautology              flagged=22
+  [PASS] degenerate-witness     flagged=6
+  [PASS] name-claim             flagged=3
+  [PASS] trust-factor           flagged=5
+================================================================
+Report: .honesty-self-test.json
+  self-test OK
+SELF-TEST FAILURES:
+  - heartbeats-stale: assertion failed. findings=0: []
+make: *** [Makefile:509: test] Error 2

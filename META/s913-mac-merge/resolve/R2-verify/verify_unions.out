@@ -1,0 +1,221 @@
+
+######## JOURNAL/activity.log
+  ok   JOURNAL/activity.log: main working file (my read) == what apply.py's dry run read (sha256)
+  ok   OURS == BASE
+  ok   THEIRS2[:len(BASE)] == BASE bytes
+  ok   MAIN[:len(BASE)] == BASE bytes
+  ok   CODEX is a byte prefix of THEIRS2  :: codex 742838 bytes, lines 3222
+  ok   MERGED[:len(THEIRS2)] == THEIRS2 bytes (no Mac or BASE line altered or reordered)
+  ok   local block and merged tail have equal byte length  :: (799860, 799860)
+  ok   same number of lines, both end with newline  :: (4183, 4183)
+  lines: BASE 3221 THEIRS2 3637 CODEX 3222 MAIN(used) 7404 MERGED 7820; local block 4183; differing lines 40
+  ok   every differing byte is the last digit of a '913' -> '917'  :: []
+  contexts of the rewritten tokens (12 bytes before + token):
+     28  '| session_913'
+     10  '| session 913'
+      2  'e:session/913'
+      2  '] build | 913'
+      2  '� session 913'
+      2  '">session 913'
+      2  'n_start | 913'
+      1  '| Session 913'
+  rewritten lines by event type: {'session_start': 6, 'pipeline_step': 8, 'briefing': 20, 'build': 2, 'strategy': 2, 'figure': 2}
+  rewritten merged line ranges: (3702, 6915)
+  incident copy: 21 lines; first: b'1:[18:03:50] note | observed | This is an actual test observation'
+    incident line number mismatch in MAIN: 1
+    MERGED differs at 417
+    incident line number mismatch in MAIN: 2
+    MERGED differs at 418
+    incident line number mismatch in MAIN: 3
+    MERGED differs at 419
+    incident line number mismatch in MAIN: 4
+    MERGED differs at 420
+    incident line number mismatch in MAIN: 5
+    MERGED differs at 421
+    incident line number mismatch in MAIN: 6
+    MERGED differs at 422
+    incident line number mismatch in MAIN: 7
+    MERGED differs at 423
+    incident line number mismatch in MAIN: 8
+    MERGED differs at 424
+    incident line number mismatch in MAIN: 9
+    MERGED differs at 425
+    incident line number mismatch in MAIN: 10
+    MERGED differs at 426
+    incident line number mismatch in MAIN: 11
+    MERGED differs at 427
+    incident line number mismatch in MAIN: 12
+    MERGED differs at 428
+    incident line number mismatch in MAIN: 13
+    MERGED differs at 429
+    incident line number mismatch in MAIN: 14
+    MERGED differs at 430
+    incident line number mismatch in MAIN: 15
+    MERGED differs at 431
+    incident line number mismatch in MAIN: 16
+    MERGED differs at 432
+    incident line number mismatch in MAIN: 17
+    MERGED differs at 433
+    incident line number mismatch in MAIN: 18
+    MERGED differs at 434
+    incident line number mismatch in MAIN: 19
+    MERGED differs at 435
+    incident line number mismatch in MAIN: 20
+    MERGED differs at 436
+    incident line number mismatch in MAIN: 22
+    MERGED differs at 438
+  FAIL all incident-copy lines (by their MAIN line numbers) are byte-identical in MAIN and in MERGED at the shifted position
+  leaked lines: MAIN 1 .. 22  MERGED [417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 438]
+  FAIL my merged line numbers of the leaked lines == apply.py's  :: [7547, 7548, 7549, 7550, 7551, 7552, 7553, 7554, 7555, 7556, 7557, 7558, 7559, 7560, 7561, 7562, 7563, 7564, 7565, 7566, 7568]
+  ok   no leaked line is among the rewritten lines
+  local-block lines containing 'This is an actual test observation': 10; 'dashboard unreachable': 8
+  merged-tail lines still containing '913': 25 (my-activity-residual-913.txt)
+  Mac block lines matching session[_ ]917: 0
+  local block (MAIN, before rewrite) lines matching session[_\s]+914: 0
+  local block (MAIN, before rewrite) lines matching session[_\s]+915: 0
+  local block (MAIN, before rewrite) lines matching session[_\s]+916: 0
+  local block (MAIN, before rewrite) lines matching session[_\s]+917: 0
+  local block (MAIN, before rewrite) lines matching session[_\s]+918: 0
+
+######## .proof-kind-history.jsonl
+  ok   .proof-kind-history.jsonl: main working file (my read) == what apply.py's dry run read (sha256)
+  ok   MERGED keys unique  :: 337
+  BASE: 332 rows; byte-identical line under the same key in MERGED: 331; not: [('912', '2026-09-26T00:33:26.935524+00:00')]
+  OURS: 332 rows; byte-identical line under the same key in MERGED: 331; not: [('912', '2026-09-26T00:33:26.935524+00:00')]
+  THEIRS2: 336 rows; byte-identical line under the same key in MERGED: 335; not: [('912', '2026-09-26T00:33:26.935524+00:00')]
+  CODEX: 332 rows; byte-identical line under the same key in MERGED: 331; not: [('912', '2026-09-28T18:34:35.574565+00:00')]
+  MAIN: 333 rows; byte-identical line under the same key in MERGED: 331; not: [('912', '2026-09-26T01:39:56.094560+00:00'), ('913', '2026-09-29T16:21:45.700280+00:00')]
+  keys only in MERGED vs all inputs: ['917']  input keys missing in MERGED: []
+  THEIRS2-only keys vs BASE: ['913', '914', '915', '916']  MAIN-only keys vs BASE: ['913'] CODEX-only vs BASE: []
+  ok   MERGED row 913 == THEIRS2 (Mac) row 913
+  ok   MERGED row 917 minus merge_rekey, session set back to 913 == MAIN's local row 913
+  merge_rekey: {"was_session": 913, "by": "Claude Fable", "on": "2026-10-05", "note": "Linux-seat row written under the working label 913 at the date shown; recorded as session 917 (owner decision 2026-10-04: Mac numbers stand; the Linux seat's unclosed session (working label 913, 2026-09-25..29) is recorded as session 917). The session-917 close-out push replaces this row (the store upserts by session)."}
+  MAIN local 913 row date: 2026-09-29T16:21:45.700280+00:00 | THEIRS2 913 date: 2026-10-04T00:42:16.688373+00:00 | THEIRS2 916 date: 2026-10-04T23:29:46.385447+00:00
+  MERGED 912 row extra field: {"by": "Claude Fable", "on": "2026-10-05", "note": "Other checkouts wrote this session key with a different value; this row is the committed/published one (BASE and THEIRS2). Only the listed fields differed.", "variants": [{"source": "Linux seat, main checkout working tree (uncommitted)", "fields": {"date": "2026-09-26T01:39:56.094560+00:00"}}, {"source": "Mac seat, branch codex/session-replay-strong-convergence d9a7e1e9b", "fields": {"date": "2026-09-28T18:34:35.574565+00:00"}}]}
+    912 row BASE vs MERGED(without merge_variants): differing fields {}
+    912 row THEIRS2 vs MERGED(without merge_variants): differing fields {}
+    912 row CODEX vs MERGED(without merge_variants): differing fields {'date': ('2026-09-28T18:34:35.574565+00:00', '2026-09-26T00:33:26.935524+00:00')}
+    912 row MAIN vs MERGED(without merge_variants): differing fields {'date': ('2026-09-26T01:39:56.094560+00:00', '2026-09-26T00:33:26.935524+00:00')}
+  MERGED order of last 8 keys: [910, 911, 912, 913, 914, 915, 916, 917] dates: ['2026-09-19', '2026-09-26', '2026-09-26', '2026-10-04', '2026-10-04', '2026-10-04', '2026-10-04', '2026-09-29']
+  field sets of rows: THEIRS2 916: ['axiom_discharged', 'date', 'genuine', 'raw', 'session', 'specified', 'trust_ratio', 'trust_weighted', 'vacuous']
+                      MERGED 917: ['axiom_discharged', 'date', 'genuine', 'merge_rekey', 'raw', 'session', 'specified', 'trust_ratio', 'trust_weighted', 'vacuous']
+
+######## .process-experiments.jsonl
+  ok   .process-experiments.jsonl: main working file (my read) == what apply.py's dry run read (sha256)
+  ok   THEIRS2 == BASE == CODEX bytes
+  ok   MAIN == OURS bytes
+  ok   same row count  :: (97, 97)
+  rows differing MAIN vs MERGED: 3
+     pexp-905m-03 -> pexp-905m-03 {"measured_session": [913, 917], "merge_rekey": [null, {"by": "Claude Fable", "on": "2026-10-05", "decision": "owner decision 2026-10-04: Mac numbers stand; the Linux seat's unclosed session (working label 913, 2026-09-25..29) is recorded as session 917", "fields": {"measured_session": {"was": 913, "now": 917}}, "unchanged": "the id and the wording inside change/note keep the working label (s913, pexp-913-NN); any earlier merge_provenance text is untouched"}]}
+     pexp-913-01 -> pexp-913-01 {"created_session": [913, 917], "heartbeat": [672, 680], "merge_rekey": [null, {"by": "Claude Fable", "on": "2026-10-05", "decision": "owner decision 2026-10-04: Mac numbers stand; the Linux seat's unclosed session (working label 913, 2026-09-25..29) is recorded as session 917", "fields": {"created_session": {"was": 913, "now": 917}, "heartbeat": {"was": 672, "now": 680}}, "unchanged": "the id and the wording inside change/note keep the working label (s913, pexp-913-NN); any earlier merge_provenance text is untouched"}]}
+     pexp-913-02 -> pexp-913-02 {"created_session": [913, 917], "heartbeat": [673, 681], "merge_rekey": [null, {"by": "Claude Fable", "on": "2026-10-05", "decision": "owner decision 2026-10-04: Mac numbers stand; the Linux seat's unclosed session (working label 913, 2026-09-25..29) is recorded as session 917", "fields": {"created_session": {"was": 913, "now": 917}, "heartbeat": {"was": 673, "now": 681}}, "unchanged": "the id and the wording inside change/note keep the working label (s913, pexp-913-NN); any earlier merge_provenance text is untouched"}]}
+  ok   every BASE/THEIRS2 id present in MERGED
+  BASE records whose MERGED value differs from BASE (apart from merge_rekey): ['pexp-905m-03']
+     pexp-905m-03 {"note": ["Manual metric: count, per session that lands two or more parallel-built modules, the prose passages the orchestrator had to reconcile at integration because an agent described a sibling module it could not see. Baseline 6 from s905 (three in each file). Falsifier per hb 650: the next fleet whose agents write their own sibling references lands with zero reconciliation edits.", "s913 Stone port: four parallel/sequential probe units (group, uniq, generator, bijection) plus the converse-support unit; the orchestrator wrote every cross-module docstring at integration (port section header, retired-theorem docstring, BGU §11b/§12 headers, ItFromBitBridge discharged section) and dropped the agents' module docstrings. Zero passages needed reconciliation. This is a COMPLIANT instance (agents did not write sibling references), so it supports the rule but does not test the falsifier (agents writing their own sibling references and still landing clean). Agents' placement advice ('a new leaf above both') was wrong for an in-place retirement and was not landed as prose."], "measured_session": [null, 917], "verdict": [null, "improved"], "delta": [null, -6.0], "value": [null, 0.0], "status": ["pending", "measured"], "measured_at": [null, "2026-09-29T17:30:11Z"]}
+  top-level fields in MERGED still == 913 or a heartbeat number 672..677: [('pexp-671-01', 'measured_session', 676)]
+  all distinct top-level keys in MERGED: ['baseline', 'change', 'created_at', 'created_session', 'delta', 'direction', 'heartbeat', 'horizon_sessions', 'id', 'mac_line_measurement', 'measured_at', 'measured_session', 'merge_provenance', 'merge_rekey', 'metric', 'note', 'status', 'value', 'verdict']
+  created_session histogram tail: [('903', 1), ('904', 3), ('905', 3), ('911', 1), ('912', 1), ('917', 2)]
+  heartbeat values >= 660: [('pexp-903m-01', 662), ('pexp-904m-01', 663), ('pexp-905m-02', 664), ('pexp-905m-03', 665), ('pexp-911-01', 670), ('pexp-912-01', 671), ('pexp-913-01', 680), ('pexp-913-02', 681)]
+
+######## .retrospective.json
+  ok   .retrospective.json: main working file (my read) == what apply.py's dry run read (sha256)
+  top-level keys: BASE ['difficulty_accuracy', 'sessions', 'target_accuracy', 'updated'] | MAIN ['difficulty_accuracy', 'sessions', 'target_accuracy', 'updated'] | THEIRS2 ['difficulty_accuracy', 'sessions', 'target_accuracy', 'updated'] | MERGED ['difficulty_accuracy', 'sessions', 'target_accuracy', 'updated']
+    difficulty_accuracy: BASE==MAIN True  BASE==THEIRS2 True  MERGED==THEIRS2 True  MERGED==MAIN True 
+    target_accuracy: BASE==MAIN True  BASE==THEIRS2 True  MERGED==THEIRS2 True  MERGED==MAIN True 
+    updated: BASE==MAIN False  BASE==THEIRS2 False  MERGED==THEIRS2 True  MERGED==MAIN False   values B/D/T/M: "2026-09-25T18:21:40.525567" / "2026-09-25T19:24:21.665997" / "2026-10-04T17:15:50.831104" / "2026-10-04T17:15:50.831104"
+  ok   every BASE sessions[] record is in MERGED exactly once (canonical JSON)  :: []
+  ok   every OURS sessions[] record is in MERGED exactly once (canonical JSON)  :: []
+  ok   every THEIRS2 sessions[] record is in MERGED exactly once (canonical JSON)  :: []
+  ok   every CODEX sessions[] record is in MERGED exactly once (canonical JSON)  :: []
+  ok   every MAIN sessions[] record is in MERGED exactly once (canonical JSON)  :: []
+  ok   MERGED has no record absent from every input  :: []
+  MERGED sessions: 105 first [796, 798, 799] last ['904m', 905, 911, 912, 913, 914, 915, 916]
+  MAIN-only (vs BASE) keys: [912]  THEIRS2-only (vs BASE): [913, 914, 915, 916]
+  keys with >1 distinct content across inputs: []
+  any MERGED record with session 913 and its date fields: [(912, {'timestamp': '2026-09-25T19:24:21.665975'}), (913, {'timestamp': '2026-10-03T18:33:34.700832'}), (916, {'timestamp': '2026-10-04T17:15:50.831078'})]
+
+######## .proof-metrics-db
+  ok   .proof-metrics-db: main working file (my read) == what apply.py's dry run read (sha256)
+  type: list len 107 keys of a record: ['avg_depth', 'max_depth', 'max_name', 'noncomputable_defs', 'proved', 'theorems_with_sorry', 'timestamp']
+  ok   every BASE record is in MERGED exactly once  :: []
+  ok   every OURS record is in MERGED exactly once  :: []
+  ok   every THEIRS2 record is in MERGED exactly once  :: []
+  ok   every CODEX record is in MERGED exactly once  :: []
+  ok   every MAIN record is in MERGED exactly once  :: []
+  ok   MERGED has no record absent from every input
+  THEIRS2 records not in BASE: ['2026-09-27T13:13:01.367903', '2026-10-03T17:25:19.910586', '2026-10-04T12:13:21.916457', '2026-10-04T14:20:13.251384', '2026-10-04T16:40:11.896115']
+  CODEX records not in BASE: ['2026-09-27T13:13:01.367903']
+  MAIN records not in BASE: ['2026-09-25T19:43:16.128197', '2026-09-29T10:19:01.425509']
+  ok   MERGED timestamps strictly ascending
+  timestamp formats (distinct lengths / tz suffixes): Counter({(26, '.903717'): 1, (26, '.800380'): 1, (26, '.572116'): 1, (26, '.629795'): 1, (26, '.465178'): 1, (26, '.664611'): 1, (26, '.986622'): 1, (26, '.808590'): 1, (26, '.902577'): 1, (26, '.635138'): 1, (26, '.402241'): 1, (26, '.651849'): 1, (26, '.745023'): 1, (26, '.871454'): 1, (26, '.646561'): 1, (26, '.274918'): 1, (26, '.433600'): 1, (26, '.510420'): 1, (26, '.163932'): 1, (26, '.495719'): 1, (26, '.543191'): 1, (26, '.455831'): 1, (26, '.628439'): 1, (26, '.932890'): 1, (26, '.424785'): 1, (26, '.259107'): 1, (26, '.256620'): 1, (26, '.528700'): 1, (26, '.418031'): 1, (26, '.660679'): 1, (26, '.450112'): 1, (26, '.602037'): 1, (26, '.556338'): 1, (26, '.027184'): 1, (26, '.693482'): 1, (26, '.356315'): 1, (26, '.908157'): 1, (26, '.948171'): 1, (26, '.926096'): 1, (26, '.123910'): 1, (26, '.142115'): 1, (26, '.330909'): 1, (26, '.682228'): 1, (26, '.304329'): 1, (26, '.208910'): 1, (26, '.522292'): 1, (26, '.547795'): 1, (26, '.327638'): 1, (26, '.680070'): 1, (26, '.202477'): 1, (26, '.637778'): 1, (26, '.613034'): 1, (26, '.983430'): 1, (26, '.915447'): 1, (26, '.274913'): 1, (26, '.646961'): 1, (26, '.543964'): 1, (26, '.242034'): 1, (26, '.586667'): 1, (26, '.735493'): 1, (26, '.138802'): 1, (26, '.368123'): 1, (26, '.000163'): 1, (26, '.124238'): 1, (26, '.102974'): 1, (26, '.968510'): 1, (26, '.396508'): 1, (26, '.944932'): 1, (26, '.585068'): 1, (26, '.112963'): 1, (26, '.907872'): 1, (26, '.815593'): 1, (26, '.168733'): 1, (26, '.228288'): 1, (26, '.421916'): 1, (26, '.494702'): 1, (26, '.872382'): 1, (26, '.325739'): 1, (26, '.243619'): 1, (26, '.786883'): 1, (26, '.559584'): 1, (26, '.873909'): 1, (26, '.007910'): 1, (26, '.431593'): 1, (26, '.295735'): 1, (26, '.210855'): 1, (26, '.065046'): 1, (26, '.741933'): 1, (26, '.582616'): 1, (26, '.580925'): 1, (26, '.895627'): 1, (26, '.818671'): 1, (26, '.856895'): 1, (26, '.080380'): 1, (26, '.792489'): 1, (26, '.277353'): 1, (26, '.142804'): 1, (26, '.647853'): 1, (26, '.965835'): 1, (26, '.138637'): 1, (26, '.128197'): 1, (26, '.367903'): 1, (26, '.425509'): 1, (26, '.910586'): 1, (26, '.916457'): 1, (26, '.251384'): 1, (26, '.896115'): 1})
+  last 9 timestamps: ['2026-09-25T17:37:13.965835', '2026-09-25T18:31:15.138637', '2026-09-25T19:43:16.128197', '2026-09-27T13:13:01.367903', '2026-09-29T10:19:01.425509', '2026-10-03T17:25:19.910586', '2026-10-04T12:13:21.916457', '2026-10-04T14:20:13.251384', '2026-10-04T16:40:11.896115']
+  does any record carry a session field? []
+
+######## .sorry-db
+  ok   .sorry-db: main working file (my read) == what apply.py's dry run read (sha256)
+  top-level keys: {'BASE': ['generated', 'meta', 'nodes', 'sorrys', 'stats'], 'MAIN': ['generated', 'meta', 'nodes', 'sorrys', 'stats'], 'THEIRS2': ['generated', 'meta', 'nodes', 'sorrys', 'stats'], 'CODEX': ['generated', 'meta', 'nodes', 'sorrys', 'stats'], 'MERGED': ['generated', 'meta', 'nodes', 'sorrys', 'stats']}
+  BASE: 864 unique keys of 864 records
+  OURS: 864 unique keys of 864 records
+  MAIN: 864 unique keys of 864 records
+  THEIRS2: 864 unique keys of 864 records
+  CODEX: 864 unique keys of 864 records
+  MERGED: 864 unique keys of 864 records
+  ok   MERGED key set == BASE ∪ MAIN ∪ THEIRS2
+  CODEX keys not in MERGED: []  MERGED keys not in CODEX: []
+  MAIN: (record, field) changes vs BASE NOT present in MERGED: 0  by field {}
+  THEIRS2: (record, field) changes vs BASE NOT present in MERGED: 0  by field {}
+  CODEX: (record, field) changes vs BASE NOT present in MERGED: 11  by field {'line': 11}
+       ('def generator', 'line', '274', '275', '281')
+       ('theorem spectralUnitaryOp_inner_preserving', 'line', '784', '785', '791')
+       ('theorem spectralUnitaryOp_surjective', 'line', '823', '824', '830')
+       ('theorem spectralUnitaryGroup_map_add', 'line', '864', '865', '871')
+       ('theorem spectralUnitaryGroup_map_zero', 'line', '888', '889', '895')
+       ('theorem spectralUnitaryGroup_strong_continuity', 'line', '950', '951', '957')
+       ('theorem spectralUnitaryGroup_inner_continuous', 'line', '1209', '1210', '1216')
+       ('theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective', 'line', '2329', '2241', '2483')
+       ('theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective', 'line', '2547', '2459', '2701')
+       ('theorem stones_theorem', 'line', '2774', '2686', '2928')
+       ('theorem stones_theorem_unconditional', 'line', '3343', '3197', '3639')
+  section generated: MERGED==THEIRS2 True  MAIN==BASE False  MAIN==THEIRS2 False  CODEX==BASE False
+  section meta: MERGED==THEIRS2 True  MAIN==BASE True  MAIN==THEIRS2 True  CODEX==BASE True
+  section nodes: MERGED==THEIRS2 True  MAIN==BASE False  MAIN==THEIRS2 False  CODEX==BASE False
+  section stats: MERGED==THEIRS2 True  MAIN==BASE True  MAIN==THEIRS2 True  CODEX==BASE True
+  nodes: BASE 457 MAIN 458 THEIRS2 459 CODEX 459
+  node ids only in MAIN: []  only in THEIRS2: ['borel_spectral_support']  only in CODEX vs THEIRS2: []
+  node ids present on both MAIN and THEIRS2 with different content: 3
+      borel_grade_unbounded ['ref', 'links', 'blockedBy', 'body', 'desc', 'relevance'] MAIN!=BASE THEIRS2!=BASE
+      stones_thm ['axiom_count', 'diffRationale', 'body'] MAIN==BASE THEIRS2!=BASE
+      bf_bridge ['axiom_count'] MAIN==BASE THEIRS2!=BASE
+  stats: BASE {'total': 8, 'open': 7, 'orphaned': 1, 'total_sorry_tokens': 8, 'done': 649, 'done_historical': 821, 'provenance_census': {'present': 666, 'axiomatized': 3, 'vanished': 132, 'missing': 23, 'unverifiable': 0}, 'vacuous': 3, 'ready': 7, 'blocked': 0, 'stuck': 0, 'permanent': 32, 'in_progress': 0, 'phases': {'0': {'open': 0, 'done': 58, 'open_tokens': 0, 'done_tokens': 58}, '1': {'open': 0, 'done': 173, 'open_tokens': 0, 'done_tokens': 173}, '2': {'open': 2, 'done': 148, 'open_tokens': 2, 'done_tokens': 148}, '3': {'open': 1, 'done': 122, 'open_tokens': 1, 'done_tokens': 122}, '4': {'open': 2, 'done': 92, 'open_tokens': 2, 'done_tokens': 92}, '5': {'open': 0, 'done': 10, 'open_tokens': 0, 'done_tokens': 10}, '6': {'open': 1, 'done': 77, 'open_tokens': 1, 'done_tokens': 77}, '7': {'open': 0, 'done': 35, 'open_tokens': 0, 'done_tokens': 35}, '8': {'open': 0, 'done': 31, 'open_tokens': 0, 'done_tokens': 31}, '9': {'open': 1, 'done': 38, 'open_tokens': 1, 'done_tokens': 38}, '10': {'open': 30, 'done': 13, 'open_tokens': 30, 'done_tokens': 13}, '11': {'open': 2, 'done': 4, 'open_tokens': 2, 'done_tokens': 4}}, 'done_scanner_raw': 663, 'done_source': 'classify-proof-kind.py (s837, prop-2026-08-12-011)'} 
+         MAIN {'total': 8, 'open': 7, 'orphaned': 1, 'total_sorry_tokens': 8, 'done': 649, 'done_historical': 821, 'provenance_census': {'present': 666, 'axiomatized': 3, 'vanished': 132, 'missing': 23, 'unverifiable': 0}, 'vacuous': 3, 'ready': 7, 'blocked': 0, 'stuck': 0, 'permanent': 32, 'in_progress': 0, 'phases': {'0': {'open': 0, 'done': 58, 'open_tokens': 0, 'done_tokens': 58}, '1': {'open': 0, 'done': 173, 'open_tokens': 0, 'done_tokens': 173}, '2': {'open': 2, 'done': 148, 'open_tokens': 2, 'done_tokens': 148}, '3': {'open': 1, 'done': 122, 'open_tokens': 1, 'done_tokens': 122}, '4': {'open': 2, 'done': 92, 'open_tokens': 2, 'done_tokens': 92}, '5': {'open': 0, 'done': 10, 'open_tokens': 0, 'done_tokens': 10}, '6': {'open': 1, 'done': 77, 'open_tokens': 1, 'done_tokens': 77}, '7': {'open': 0, 'done': 35, 'open_tokens': 0, 'done_tokens': 35}, '8': {'open': 0, 'done': 31, 'open_tokens': 0, 'done_tokens': 31}, '9': {'open': 1, 'done': 38, 'open_tokens': 1, 'done_tokens': 38}, '10': {'open': 30, 'done': 13, 'open_tokens': 30, 'done_tokens': 13}, '11': {'open': 2, 'done': 4, 'open_tokens': 2, 'done_tokens': 4}}, 'done_scanner_raw': 663, 'done_source': 'classify-proof-kind.py (s837, prop-2026-08-12-011)'} 
+         THEIRS2 {'total': 8, 'open': 7, 'orphaned': 1, 'total_sorry_tokens': 8, 'done': 649, 'done_historical': 821, 'provenance_census': {'present': 666, 'axiomatized': 3, 'vanished': 132, 'missing': 23, 'unverifiable': 0}, 'vacuous': 3, 'ready': 7, 'blocked': 0, 'stuck': 0, 'permanent': 32, 'in_progress': 0, 'phases': {'0': {'open': 0, 'done': 58, 'open_tokens': 0, 'done_tokens': 58}, '1': {'open': 0, 'done': 173, 'open_tokens': 0, 'done_tokens': 173}, '2': {'open': 2, 'done': 148, 'open_tokens': 2, 'done_tokens': 148}, '3': {'open': 1, 'done': 122, 'open_tokens': 1, 'done_tokens': 122}, '4': {'open': 2, 'done': 92, 'open_tokens': 2, 'done_tokens': 92}, '5': {'open': 0, 'done': 10, 'open_tokens': 0, 'done_tokens': 10}, '6': {'open': 1, 'done': 77, 'open_tokens': 1, 'done_tokens': 77}, '7': {'open': 0, 'done': 35, 'open_tokens': 0, 'done_tokens': 35}, '8': {'open': 0, 'done': 31, 'open_tokens': 0, 'done_tokens': 31}, '9': {'open': 1, 'done': 38, 'open_tokens': 1, 'done_tokens': 38}, '10': {'open': 30, 'done': 13, 'open_tokens': 30, 'done_tokens': 13}, '11': {'open': 2, 'done': 4, 'open_tokens': 2, 'done_tokens': 4}}, 'done_scanner_raw': 663, 'done_source': 'classify-proof-kind.py (s837, prop-2026-08-12-011)'} 
+         CODEX {'total': 8, 'open': 7, 'orphaned': 1, 'total_sorry_tokens': 8, 'done': 649, 'done_historical': 821, 'provenance_census': {'present': 666, 'axiomatized': 3, 'vanished': 132, 'missing': 23, 'unverifiable': 0}, 'vacuous': 3, 'ready': 7, 'blocked': 0, 'stuck': 0, 'permanent': 32, 'in_progress': 0, 'phases': {'0': {'open': 0, 'done': 58, 'open_tokens': 0, 'done_tokens': 58}, '1': {'open': 0, 'done': 173, 'open_tokens': 0, 'done_tokens': 173}, '2': {'open': 2, 'done': 148, 'open_tokens': 2, 'done_tokens': 148}, '3': {'open': 1, 'done': 122, 'open_tokens': 1, 'done_tokens': 122}, '4': {'open': 2, 'done': 92, 'open_tokens': 2, 'done_tokens': 92}, '5': {'open': 0, 'done': 10, 'open_tokens': 0, 'done_tokens': 10}, '6': {'open': 1, 'done': 77, 'open_tokens': 1, 'done_tokens': 77}, '7': {'open': 0, 'done': 35, 'open_tokens': 0, 'done_tokens': 35}, '8': {'open': 0, 'done': 31, 'open_tokens': 0, 'done_tokens': 31}, '9': {'open': 1, 'done': 38, 'open_tokens': 1, 'done_tokens': 38}, '10': {'open': 30, 'done': 13, 'open_tokens': 30, 'done_tokens': 13}, '11': {'open': 2, 'done': 4, 'open_tokens': 2, 'done_tokens': 4}}, 'done_scanner_raw': 663, 'done_source': 'classify-proof-kind.py (s837, prop-2026-08-12-011)'}
+  MAIN: session-valued fields in 913..917: [] (n=0)
+  MAIN: attempt_history entries with session in 913..917: 0 []
+  THEIRS2: session-valued fields in 913..917: [] (n=0)
+  THEIRS2: attempt_history entries with session in 913..917: 0 []
+  CODEX: session-valued fields in 913..917: [] (n=0)
+  CODEX: attempt_history entries with session in 913..917: 0 []
+  MERGED: session-valued fields in 913..917: [] (n=0)
+  MERGED: attempt_history entries with session in 913..917: 0 []
+
+######## stores taken as THEIRS2's blob (union == THEIRS2 claim)
+  ok   .journal-quality.json: dry-run tree == THEIRS2 blob
+    OURS==BASE True  MAIN==BASE True  MAIN==OURS True  CODEX==BASE True  CODEX==THEIRS2 False  THEIRS2==BASE False
+  ok   .emission-compliance.json: dry-run tree == THEIRS2 blob
+    OURS==BASE True  MAIN==BASE False  MAIN==OURS False  CODEX==BASE True  CODEX==THEIRS2 False  THEIRS2==BASE False
+      MAIN differs from BASE at top-level key 'updated': BASE "2026-09-25T19:24:05.293239" MAIN "2026-09-29T10:20:56.989721" THEIRS2 "2026-10-04T17:15:22.003870"
+  ok   .proposals.json: dry-run tree == THEIRS2 blob
+    OURS==BASE True  MAIN==BASE True  MAIN==OURS True  CODEX==BASE True  CODEX==THEIRS2 False  THEIRS2==BASE False
+  ok   .mathlib-contributions.json: dry-run tree == THEIRS2 blob
+    OURS==BASE True  MAIN==BASE True  MAIN==OURS True  CODEX==BASE True  CODEX==THEIRS2 False  THEIRS2==BASE False
+  ok   .architecture-layers-baseline.json: dry-run tree == THEIRS2 blob
+    OURS==BASE True  MAIN==BASE True  MAIN==OURS True  CODEX==BASE False  CODEX==THEIRS2 True  THEIRS2==BASE False
+  ok   data/progress-evidence.json: dry-run tree == THEIRS2 blob
+    OURS==BASE True  MAIN==BASE True  MAIN==OURS True  CODEX==BASE True  CODEX==THEIRS2 False  THEIRS2==BASE False
+  ok   JOURNAL/TEMPLATE.md: dry-run tree == THEIRS2 blob
+    OURS==BASE True  MAIN==BASE True  MAIN==OURS True  CODEX==BASE True  CODEX==THEIRS2 False  THEIRS2==BASE False
+
+FAILS: 2
+  - all incident-copy lines (by their MAIN line numbers) are byte-identical in MAIN and in MERGED at the shifted position
+  - my merged line numbers of the leaked lines == apply.py's

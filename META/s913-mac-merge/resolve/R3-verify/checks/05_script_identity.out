@@ -1,0 +1,58 @@
+IDENTICAL scripts/_session_continuity.py theirs2=1524de7cc14a92929d3e1bbf124d44caa37f96af worktree=1524de7cc14a92929d3e1bbf124d44caa37f96af index=[1524de7cc14a92929d3e1bbf124d44caa37f96af stage0 ]
+IDENTICAL scripts/session-record.py theirs2=9d75d67441115f39898313c6e927c7aef1ad779e worktree=9d75d67441115f39898313c6e927c7aef1ad779e index=[9d75d67441115f39898313c6e927c7aef1ad779e stage0 ]
+IDENTICAL scripts/build-session-continuity.py theirs2=df772701b86fb84e145c303c709145deb328c434 worktree=df772701b86fb84e145c303c709145deb328c434 index=[df772701b86fb84e145c303c709145deb328c434 stage0 ]
+DIFFERENT scripts/emit.sh theirs2=5c3c9085871e30fd748dd82ab8c9a14c1bc19f9d worktree=1abbb4826735dcda85f8316e722ff3ae64d5869f index=[5c3c9085871e30fd748dd82ab8c9a14c1bc19f9d stage0 ]
+DIFFERENT tests/test-emission-identity.py theirs2=a783e44246f24e25a0b63ff8679ed023bf194c45 worktree=f58349757721ba155764e0e950081166290242f0 index=[a783e44246f24e25a0b63ff8679ed023bf194c45 stage0 ]
+IDENTICAL docs/SESSION-CONTINUITY.md theirs2=78f5b850438ab3fcc7437df87743cae05e462602 worktree=78f5b850438ab3fcc7437df87743cae05e462602 index=[78f5b850438ab3fcc7437df87743cae05e462602 stage0 ]
+IDENTICAL .session-continuity.json theirs2=352593db3a24b8739b27e0377fe932bd57eb361c worktree=352593db3a24b8739b27e0377fe932bd57eb361c index=[352593db3a24b8739b27e0377fe932bd57eb361c stage0 ]
+IDENTICAL .session-number theirs2=f0a9f26fc86733d8d928cfcad1bac3594bda7294 worktree=f0a9f26fc86733d8d928cfcad1bac3594bda7294 index=[f0a9f26fc86733d8d928cfcad1bac3594bda7294 stage0 ]
+== long lines >400 chars in _session_continuity.py
+== imports / subprocess / network tokens in the three scripts (worktree copies)
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:1:"""Immutable authored research records. No network, inferred verdicts, or history rewrites."""
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:2:from __future__ import annotations
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:4:from collections import defaultdict
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:5:from datetime import datetime, timezone
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:6:import fcntl
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:7:import json
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:8:import os
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:9:from pathlib import Path, PurePosixPath
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:10:import re
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:11:import subprocess
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:12:import tempfile
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:13:from urllib.parse import urlsplit
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:14:import uuid
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:25:    return datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:41:    try:dt=datetime.fromisoformat(value.replace('Z','+00:00'))
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:64:    if u.scheme not in ('https','http') or not u.hostname or u.username or u.password:
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:80:            if p.is_symlink():raise ValueError('evidence paths may not traverse symlinks')
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:143:        if p.is_symlink():raise ValueError('record directories may not traverse symlinks')
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:144:        p.mkdir(exist_ok=True)
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:155:        with os.fdopen(fd,'wb') as out:
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:156:            out.write(data);out.flush();os.fsync(out.fileno())
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:157:        os.chmod(tmp,0o644)
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:158:        os.link(tmp,final)
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:160:            dfd=os.open(directory,os.O_RDONLY);os.fsync(dfd);os.close(dfd)
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:163:        try:os.unlink(tmp)
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:212:    fd=os.open(event_root,os.O_RDONLY)
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:218:            if len(existing)!=1 or path.is_symlink() or path.parent.is_symlink() or json.loads(path.read_text())!=event:
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:238:    if directory.is_symlink() or (root/'JOURNAL').is_symlink():warn('unsafe_directory','Continuity directory has a symlink and was not read.')
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:242:                if p.is_symlink() or p.stat().st_size>MAX_RECORD_BYTES:raise ValueError('unsafe or oversized record')
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:251:    if not event_dir.is_symlink() and not (root/'JOURNAL').is_symlink():
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:255:                if p.is_symlink() or p.parent.is_symlink() or p.stat().st_size>256*1024:raise ValueError('unsafe or oversized event')
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:327:    try:revision=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],stderr=subprocess.DEVNULL,timeout=5).decode().strip()
+/home/mischa/projects/.physproof-merge-s913/scripts/_session_continuity.py:328:    except (OSError,subprocess.SubprocessError):revision='unknown'
+/home/mischa/projects/.physproof-merge-s913/scripts/session-record.py:2:"""Add immutable continuity records, check a session, or archive an emitted event."""
+/home/mischa/projects/.physproof-merge-s913/scripts/session-record.py:3:import argparse
+/home/mischa/projects/.physproof-merge-s913/scripts/session-record.py:4:import json
+/home/mischa/projects/.physproof-merge-s913/scripts/session-record.py:5:from pathlib import Path
+/home/mischa/projects/.physproof-merge-s913/scripts/session-record.py:6:import sys
+/home/mischa/projects/.physproof-merge-s913/scripts/session-record.py:7:from _session_continuity import add_record, archive_event, check_session, prepare_event
+/home/mischa/projects/.physproof-merge-s913/scripts/build-session-continuity.py:3:import argparse
+/home/mischa/projects/.physproof-merge-s913/scripts/build-session-continuity.py:4:import json
+/home/mischa/projects/.physproof-merge-s913/scripts/build-session-continuity.py:5:import os
+/home/mischa/projects/.physproof-merge-s913/scripts/build-session-continuity.py:6:from pathlib import Path
+/home/mischa/projects/.physproof-merge-s913/scripts/build-session-continuity.py:7:import tempfile
+/home/mischa/projects/.physproof-merge-s913/scripts/build-session-continuity.py:8:from _session_continuity import build_report
+/home/mischa/projects/.physproof-merge-s913/scripts/build-session-continuity.py:19:        with os.fdopen(fd,'w') as f:json.dump(report,f,ensure_ascii=False,indent=2);f.write('\n')
+/home/mischa/projects/.physproof-merge-s913/scripts/build-session-continuity.py:20:        os.replace(tmp,output)
+/home/mischa/projects/.physproof-merge-s913/scripts/build-session-continuity.py:22:        if os.path.exists(tmp):os.unlink(tmp)

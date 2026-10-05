@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "id": "test-event-d6770282-correction-followup-s917",
+  "author": "Claude Fable · merge of 2026-10-05",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "subject": {
+    "kind": "event",
+    "id": "d6770282-f02e-41a0-89a5-71b749d42fcf"
+  },
+  "status": "revised",
+  "summary": "Correction. This note event (session id 913, target \"observed\", message \"This is an actual test observation\", timestamp 2026-10-05T00:04:03.543082Z) is a payload of the regression test tests/test-emission-identity.py. It records no observation and no work in session 913. The agent name \"codex\" on it is a parameter of the test; Codex did not emit it. The id 913 was read from the Linux checkout's .session-number, that seat's working label at the time; the event belongs to neither the Mac seat's session 913 nor the Linux seat's work. On 2026-10-04 local time a verification agent of the two-seat merge (Claude Fable, Linux seat) ran that test twice, thirteen seconds apart, with its temporary directory inside a git worktree of the repository. There the test's copy of scripts/emit.sh resolved the main checkout through git's common directory, so the payload was queued in that checkout and sent by its next real emit. Seven more payloads of the two runs were queued with it. The original event was not deleted by this merge: it was in the public feed when the feed was read back on 2026-10-04 (merge record), it is not in this repository's JOURNAL/events archive, and a copy of its payload is kept under META/s913-mac-merge/understand2/X1a/incident/main-JOURNAL-events/. Removing it from the public event store is the owner's decision.",
+  "evidence": [
+    {
+      "label": "Local activity-log lines of the incident",
+      "path": "META/s913-mac-merge/understand2/X1a/incident/main-activity-log-lines.txt"
+    },
+    {
+      "label": "Merge record of 2026-10-05",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    },
+    {
+      "label": "The regression test whose payload this is",
+      "path": "tests/test-emission-identity.py"
+    }
+  ],
+  "recorded_at": "2026-10-05T15:33:15.439708Z"
+}

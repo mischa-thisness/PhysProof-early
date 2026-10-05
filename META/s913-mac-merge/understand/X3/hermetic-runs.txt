@@ -1,0 +1,10 @@
+python3 tests/deploy-browser-gate.py rc=0 t=0.4s :: OK
+node tests/dashboard-browser-selection.js rc=0 t=1.4s :: Browser selection: 9 checks passed (no browser or network).
+python3 tests/test-backup-offsite.py rc=0 t=1.1s :: OK
+python3 tests/session-vitals-regression.py rc=0 t=0.1s :: OK
+bash tests/envcheck-wrapper-regression.sh rc=0 t=1.2s :: envcheck wrapper: 30 checks passed (fake checker only)
+python3 tests/push-dashboard-prerequisites.py rc=0 t=0.1s :: OK
+node tests/progress-api.mjs rc=0 t=0.1s :: PASS progress API: availability, authenticated sync, exact data, schema gate, legacy preservation
+node tests/progress-rendering.js rc=0 t=0.1s :: PASS: Progress rendering, missing evidence, safe references, distinct revisions, and fetch lifecycle
+python3 tests/test-progress-observatory.py rc=0 t=0.2s :: OK
+node tests/header-stats-regression.mjs rc=0 t=0.1s :: PASS activity events cannot make old metric data look freshly synchronized

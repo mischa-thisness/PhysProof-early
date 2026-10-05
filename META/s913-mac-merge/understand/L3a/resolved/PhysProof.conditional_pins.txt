@@ -1,0 +1,16 @@
+# Conditional pin lines for PhysProof.lean. Each line is valid ONLY IF the named unit ports that THEIRS-only
+# declaration into the merged tree UNDER THIS EXACT FULL NAME. If a unit ports it under another name, pin the new name.
+# If a unit does not port it, omit the line (and that omission is then a recorded loss the unit must justify).
+# Insert the surviving lines directly after `assert_pure_kernel PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq`
+# (the last line of the Mac block in PhysProof.resolved.min.lean).
+# format: <pin line>   # owner unit | THEIRS location
+assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2   # L1  | sourcehut/main PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:625
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply   # L2a | sourcehut/main PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:1295
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply_generator   # L2a | StonesTheorem.lean:1318
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne   # L2a | StonesTheorem.lean:1539
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.exists_full_domain_nonzero_generator   # L2a | StonesTheorem.lean:1549
+assert_pure_kernel PhysProof.BorelPVM.unitaryGroup   # L2a | StonesTheorem.lean:3056
+assert_pure_kernel PhysProof.BorelPVM.unitaryGroup_generator   # L2a | StonesTheorem.lean:3161
+assert_pure_kernel PhysProof.BorelPVM.mem_unitaryGroup_generator_domain   # L2a | StonesTheorem.lean:3172
+assert_pure_kernel PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension   # L2a | StonesTheorem.lean:3125
+assert_pure_kernel PhysProof.stones_theorem_forward_nativeBorel   # L2a | StonesTheorem.lean:3199

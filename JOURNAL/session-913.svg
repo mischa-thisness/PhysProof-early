@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="stone-title stone-desc">
+<!-- LAYOUT viewport=desktop canvas=900x300
+(30,29,352,16,"One infinitesimal law, one motion")
+(30,47,389,11,"Stone uniqueness: matching generators means matching their domains too.")
+(757,27,80,10,"KERNEL PROVED")
+(34,79,147,10,"01 / SAME GENERATOR")
+(36,123,6,11,"U")
+(36,166,6,11,"V")
+(139,138,37,12,"D(A), A")
+(34,188,139,11,"A = B, including the domain")
+(250,79,147,10,"02 / CONSERVED PAIRING")
+(293,113,63,12,"C′(t) = 0")
+(250,188,145,11,"C(t) = ⟨U(t)x, V(t)x⟩")
+(466,79,137,10,"03 / ZERO SEPARATION")
+(466,188,170,11,"‖U(t)x − V(t)x‖² = 0")
+(682,79,165,10,"04 / DENSITY + CONTINUITY")
+(837,126,6,11,"x")
+(682,188,161,11,"xₙ → x; pass equality to the limit")
+(30,217,633,12,"If two norm-preserving motions obey the same infinitesimal law, their distance cannot open.")
+(30,252,470,14,"generator(U) = generator(V)  ⇒  U(t) = V(t), for every real t")
+(30,273,501,10,"Kernel-checked uniqueness · existence and the full Stone bijection remain separate obligations")
+(30,295,287,9,"Session 913 · StonesTheorem.lean:1331 · generator uniqueness ↗")
+-->
+<title id="stone-title">One infinitesimal law, one motion — kernel-proved uniqueness</title>
+<desc id="stone-desc">The kernel-checked Stone generator uniqueness proof. Two strongly continuous unitary groups have the same generator, including its domain. On that dense domain, the cross-inner product of their evolving states is constant. Norm preservation then forces their squared distance to zero. Continuity extends equality to all states. Cyan and amber show the two candidate motions. Uniqueness is proved; existence and the full Stone bijection remain separate obligations.</desc>
+<defs>
+  <linearGradient id="stone-paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#13283a"/><stop offset="1" stop-color="#101a29"/></linearGradient>
+  <linearGradient id="stone-band" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#203e45"/><stop offset="1" stop-color="#1b2b41"/></linearGradient>
+  <marker id="stone-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#a9bdcf" stroke-width="1"/></marker>
+</defs>
+<rect width="900" height="300" rx="16" fill="#101a29"/>
+<rect x="1" y="1" width="898" height="298" rx="15" fill="url(#stone-paper)" stroke="#294258"/>
+<path d="M31 59 H869" stroke="#365368" stroke-width="1"/>
+<rect x="740" y="10" width="130" height="26" rx="13" fill="#184936" stroke="#79dca7"/>
+<g font-family="system-ui, -apple-system, sans-serif" fill="#ecf2f4">
+  <text x="30" y="29" font-size="16" font-style="italic">One infinitesimal law, one motion</text>
+  <text x="30" y="47" font-size="11" fill="#afc7d8">Stone uniqueness: matching generators means matching their domains too.</text>
+  <text x="757" y="27" font-size="10" fill="#d5ffe8" letter-spacing="0.7">KERNEL PROVED</text>
+  <rect x="25" y="66" width="850" height="132" rx="10" fill="none" stroke="#516979" opacity="0.65"/>
+  <g stroke="#345064" stroke-width="1"><path d="M233 90 V177"/><path d="M449 90 V177"/><path d="M665 90 V177"/></g>
+
+  <text x="34" y="79" font-size="10" fill="#b9d0dd" letter-spacing="0.7">01 / SAME GENERATOR</text>
+  <g fill="none" stroke-linecap="round">
+    <path d="M53 119 H116" stroke="#60dbc9" stroke-width="2.5"/>
+    <path d="M53 161 H116" stroke="#f5be74" stroke-width="2.5"/>
+    <path d="M53 119 C74 119 88 106 106 105" stroke="#60dbc9" opacity="0.45"/>
+    <path d="M53 161 C74 161 88 176 106 177" stroke="#f5be74" opacity="0.45"/>
+    <path d="M110 114 L116 119 L110 124" stroke="#60dbc9" stroke-width="2"/>
+    <path d="M110 156 L116 161 L110 166" stroke="#f5be74" stroke-width="2"/>
+    <path d="M121 119 Q128 119 128 128 M121 161 Q128 161 128 149" stroke="#9eafbd" stroke-width="1.2"/>
+  </g>
+  <circle cx="53" cy="119" r="3.5" fill="#60dbc9"/>
+  <circle cx="53" cy="161" r="3.5" fill="#f5be74"/>
+  <rect x="129" y="117" width="77" height="39" rx="8" fill="#203c45" stroke="#8bb8c2"/>
+  <text x="36" y="123" font-size="11" fill="#83eadb">U</text>
+  <text x="36" y="166" font-size="11" fill="#ffd092">V</text>
+  <text x="139" y="138" font-size="12" fill="#e6f1f1">D(A), A</text>
+  <text x="34" y="188" font-size="11" fill="#c6d6e0">A = B, including the domain</text>
+
+  <text x="250" y="79" font-size="10" fill="#b9d0dd" letter-spacing="0.7">02 / CONSERVED PAIRING</text>
+  <g fill="none" stroke-linecap="round">
+    <path d="M265 167 H427 M275 173 V119" stroke="#637d8f" stroke-width="1"/>
+    <path d="M310 128 V165 M351 128 V165 M392 128 V165" stroke="#385568" stroke-width="1" stroke-dasharray="2 4"/>
+    <path d="M275 139 H426" stroke="#60dbc9" stroke-width="3"/>
+    <path d="M275 139 H426" stroke="#f5be74" stroke-width="1.5" stroke-dasharray="8 9"/>
+  </g>
+  <circle cx="275" cy="139" r="4" fill="#ebf6f2"/>
+  <circle cx="351" cy="139" r="4" fill="#152d3b" stroke="#e7eee5" stroke-width="1.5"/>
+  <circle cx="426" cy="139" r="4" fill="#152d3b" stroke="#e7eee5" stroke-width="1.5"/>
+  <text x="293" y="113" font-size="12" fill="#e6f1f1">C′(t) = 0</text>
+  <text x="250" y="188" font-size="11" fill="#c6d6e0">C(t) = ⟨U(t)x, V(t)x⟩</text>
+
+  <text x="466" y="79" font-size="10" fill="#b9d0dd" letter-spacing="0.7">03 / ZERO SEPARATION</text>
+  <path d="M486 163 C524 163 526 130 556 130 S597 111 631 111" fill="none" stroke="#60dbc9" stroke-width="5" stroke-linecap="round"/>
+  <path d="M486 163 C524 163 526 130 556 130 S597 111 631 111" fill="none" stroke="#f5be74" stroke-width="2" stroke-dasharray="9 8" stroke-linecap="round"/>
+  <g fill="#142b39" stroke="#e4f0ea" stroke-width="1.5"><circle cx="486" cy="163" r="5"/><circle cx="556" cy="130" r="5"/><circle cx="631" cy="111" r="5"/></g>
+  <path d="M481 173 H491 M481 177 H491 M626 97 H636 M626 101 H636" stroke="#a0bdcb" stroke-width="1.5"/>
+  <text x="466" y="188" font-size="11" fill="#c6d6e0">‖U(t)x − V(t)x‖² = 0</text>
+
+  <text x="682" y="79" font-size="10" fill="#b9d0dd" letter-spacing="0.7">04 / DENSITY + CONTINUITY</text>
+  <path d="M693 164 L717 101 L839 101 L857 164 Z" fill="#193442" stroke="#466679" stroke-dasharray="3 5"/>
+  <g fill="#60dbc9" opacity="0.55">
+    <circle cx="720" cy="111" r="1.7"/><circle cx="742" cy="111" r="1.7"/><circle cx="764" cy="111" r="1.7"/><circle cx="786" cy="111" r="1.7"/><circle cx="808" cy="111" r="1.7"/>
+    <circle cx="713" cy="126" r="1.7"/><circle cx="735" cy="126" r="1.7"/><circle cx="757" cy="126" r="1.7"/><circle cx="779" cy="126" r="1.7"/>
+    <circle cx="708" cy="141" r="1.7"/><circle cx="730" cy="141" r="1.7"/><circle cx="752" cy="141" r="1.7"/><circle cx="774" cy="141" r="1.7"/><circle cx="796" cy="141" r="1.7"/><circle cx="840" cy="141" r="1.7"/>
+    <circle cx="702" cy="156" r="1.7"/><circle cx="724" cy="156" r="1.7"/><circle cx="746" cy="156" r="1.7"/><circle cx="768" cy="156" r="1.7"/><circle cx="790" cy="156" r="1.7"/><circle cx="812" cy="156" r="1.7"/><circle cx="846" cy="156" r="1.7"/>
+  </g>
+  <path d="M713 157 Q753 151 780 137 T821 124" fill="none" stroke="#f5be74" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <g fill="#f5be74"><circle cx="713" cy="157" r="3.2"/><circle cx="755" cy="147" r="3"/><circle cx="786" cy="135" r="2.7"/><circle cx="806" cy="127" r="2.4"/></g>
+  <circle cx="821" cy="124" r="5" fill="#ecf2f4"/>
+  <circle cx="821" cy="124" r="10" fill="none" stroke="#ecf2f4" stroke-width="0.8" opacity="0.55"/>
+  <text x="837" y="126" font-size="11" fill="#eef5f5">x</text>
+  <text x="682" y="188" font-size="11" fill="#c6d6e0">xₙ → x; pass equality to the limit</text>
+
+  <text x="30" y="217" font-size="12" fill="#e0ebe9">If two norm-preserving motions obey the same infinitesimal law, their distance cannot open.</text>
+  <rect x="25" y="236" width="850" height="42" rx="8" fill="url(#stone-band)"/>
+  <text x="30" y="252" font-size="14" fill="#eff6f5">generator(U) = generator(V)  ⇒  U(t) = V(t), for every real t</text>
+  <text x="30" y="273" font-size="10" fill="#bfd0dc">Kernel-checked uniqueness · existence and the full Stone bijection remain separate obligations</text>
+  <text x="30" y="295" font-size="9" fill="#8fb4ff" font-style="italic" data-lean-file="PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean" data-lean-line="1331" style="cursor:pointer" text-decoration="underline">Session 913 · StonesTheorem.lean:1331 · generator uniqueness ↗</text>
+</g>
+</svg>

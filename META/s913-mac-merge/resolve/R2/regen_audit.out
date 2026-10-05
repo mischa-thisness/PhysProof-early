@@ -1,0 +1,149 @@
+.allsets-quantification-report.json	leaves main 49; main-only 1 (non-timestamp 0); by path: /generated x1
+.audit-db	leaves main 1519; main-only 4 (non-timestamp 3); by path: /stats/files_clean x1; /stats/files_audited x1; /nodes[]/auditDate x1; /generated x1
+		/nodes[]/auditDate = "2026-09-29"
+		/stats/files_audited = 448
+		/stats/files_clean = 435
+.axiom-closure-census.json	leaves main 4719; main-only 10 (non-timestamp 9); by path: /impure_count x1; /pure x1; /module_totals/PhysProof.Analysis.UnboundedOperator.StonesTheorem/pure x1; /module_totals/PhysProof.Analysis.UnboundedOperator.Spectrum/pure x1; /scanned x1; /module_totals/PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded/pure x1; /lean_max_mtime x1; /module_totals/PhysProof.Analysis.UnboundedOperator.SpectralTheorem/pure x1
+		/impure_count = 737
+		/lean_max_mtime = 1790699656.2428918
+		/module_totals/PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus/pure = 105
+		/module_totals/PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded/pure = 121
+		/module_totals/PhysProof.Analysis.UnboundedOperator.SpectralTheorem/pure = 76
+		/module_totals/PhysProof.Analysis.UnboundedOperator.Spectrum/pure = 31
+.axiom-dependency-matrix.json	main copy clean or absent (== BASE: True)
+.axiom-discharge-report.json	leaves main 359; main-only 3 (non-timestamp 2); by path: /findings[]/axiom_location x1; /generated x1; /total_axioms x1
+		/findings[]/axiom_location = "PhysProof/Axioms/MathLibDebt.lean:1836"
+		/total_axioms = 150
+.axiom-stratification.json	leaves main 1008; main-only 13 (non-timestamp 12); by path: /axioms[]/line x3; /generated x1; /stats/avg_trust_level x1; /stats/avg_node_trust_level x1; /stats/avg_axiom_level x1; /stats/total_axioms x1; /stats/by_level/2 x1; /stats/nodes_at_level_3_plus x1
+		/axioms[]/line = 1743
+		/axioms[]/line = 1836
+		/axioms[]/line = 2987
+		/stats/avg_axiom_level = 3.1
+		/stats/avg_node_trust_level = 2.01
+		/stats/avg_trust_level = 2.01
+.blocker-reverify-report.json	leaves main 128; main-only 1 (non-timestamp 0); by path: /generated x1
+.briefing-section-manifest.json	main copy clean or absent (== BASE: True)
+.calibration-delta.json	leaves main 8; main-only 1 (non-timestamp 0); by path: /generated x1
+.conclusion-defeq-report.json	leaves main 59; main-only 2 (non-timestamp 1); by path: /generated x1; /stats/scanned_theorems x1
+		/stats/scanned_theorems = 8012
+.conditional-form-report.json	leaves main 124; main-only 3 (non-timestamp 2); by path: /conditional_form[]/line x1; /stats/total_theorems x1; /generated x1
+		/conditional_form[]/line = 2789
+		/stats/total_theorems = 7912
+.construction-tautology-report.json	main copy clean or absent (== BASE: True)
+.contagion-db	leaves main 16; main-only 1 (non-timestamp 0); by path: /generated x1
+.contagion-heatmap.json	main copy clean or absent (== BASE: True)
+.degenerate-witness-report.json	main copy clean or absent (== BASE: True)
+.dimensional-consistency-report.json	main copy clean or absent (== BASE: True)
+.directive-audit.json	leaves main 79; main-only 4 (non-timestamp 3); by path: /results[]/evidence x3; /generated_at x1
+		/results[]/evidence = "2 session_end events \u2014 verify not manual"
+		/results[]/evidence = "4 dashboard commits, 0 deploys detected"
+		/results[]/evidence = "~1.6 SVG/session (6 feed + 10 session artworks over 10 sessions; target 1)"
+.effort-summary.json	leaves main 278; main-only 1 (non-timestamp 0); by path: /generated_at x1
+.emission-analytics.json	leaves main 391; main-only 16 (non-timestamp 15); by path: /trends/cognitive_trend[] x2; /session_stats[]/total_events x2; /session_stats[]/lifecycle_events x2; /trends/latest_cognitive_avg x1; /retrospective/max_session x1; /updated x1; /session_stats[]/cognitive_ratio x1; /trends/latest_signal_avg x1
+		/retrospective/max_session = 912
+		/retrospective/min_session = 798
+		/session_stats[]/auto_events = 3161
+		/session_stats[]/cognitive_ratio = 0.857
+		/session_stats[]/lifecycle_events = 23
+		/session_stats[]/lifecycle_events = 24
+.exfalso-vacuous-report.json	leaves main 9; main-only 1 (non-timestamp 0); by path: /generated x1
+.genuine-closure-report.json	leaves main 508; main-only 35 (non-timestamp 34); by path: /findings[]/levels/_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul x1; /findings[]/levels/_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom x1; /findings[]/line x1; /findings[]/levels/_private.PhysProof.Targets.MassGapFromLattice.0.PhysProof.transferMatrix_contraction_axiom x1; /findings[]/levels/_private.PhysProof.Physics.GUT.Spin10Model.0.PhysProof.baez_huerta_commutative_axiom x1; /findings[]/levels/PhysProof.borchers_wightman_hk_net x1; /findings[]/levels/_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add x1; /findings[]/levels/_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace x1
+		/findings[]/levels/PhysProof.Constructive.transferMatrix_spectral_square_root_exists = 4
+		/findings[]/levels/PhysProof.borchers_wightman_hk_gap_transfer = 4
+		/findings[]/levels/PhysProof.borchers_wightman_hk_net = 4
+		/findings[]/levels/PhysProof.constructive_yang_mills_existence_axiom = 4
+		/findings[]/levels/PhysProof.cubitt_perez_wolf_encoding = 4
+		/findings[]/levels/PhysProof.cubitt_perez_wolf_encoding_computable = 4
+.governance-state.json	leaves main 45; main-only 9 (non-timestamp 7); by path: /meta_review/sessions_until_due x1; /generated_at x1; /temporal/day_of_week x1; /budget/used_pct x1; /temporal/date x1; /temporal/last_session_end x1; /temporal/session_number x1; /budget/data_age_seconds x1
+		/budget/data_age_seconds = 51
+		/budget/secs_remaining = 17504
+		/budget/used_pct = 1
+		/meta_review/sessions_until_due = 18
+		/temporal/date = "2026-09-29"
+		/temporal/day_of_week = "Tuesday"
+.honesty-self-test.json	leaves main 99; main-only 1 (non-timestamp 0); by path: /generated x1
+.kernel-sorry-db	main copy clean or absent (== BASE: True)
+.kernel-trust-report.json	main copy clean or absent (== BASE: True)
+.mathlib-gaps.json	leaves main 79; main-only 1 (non-timestamp 0); by path: /generated x1
+.modesty-audit-report.json	leaves main 314; main-only 187 (non-timestamp 186); by path: /dead_axiom_narration[]/line x73; /dead_axiom_narration[]/context x67; /dead_axiom_narration[]/file x19; /dead_axiom_narration[]/name x9; /allowlisted[]/line x8; /allowlisted[]/context x2; /generated x1; /stats/dead_axiom_findings x1
+		/allowlisted[]/context = "Mathlib gap. 2. The `stones_quotient_convergence_axiom` is the dominated-conve"
+		/allowlisted[]/context = "reation_adjoint_axiom` (s650) and `ccr_axiom` (s651) were found false; `freeScal"
+		/allowlisted[]/line = 1862
+		/allowlisted[]/line = 2191
+		/allowlisted[]/line = 3025
+		/allowlisted[]/line = 5400
+.module-import-graph.json	leaves main 1481; main-only 12 (non-timestamp 11); by path: /stats/top_fan_in[][] x2; /stats/avg_bytes_per_module x1; /stats/max_fan_in x1; /stats/top_fan_out[][] x1; /stats/node_count x1; /roots[] x1; /stats/edge_count x1; /generated x1
+		/roots[] = "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded"
+		/stats/avg_bytes_per_module = 36803.5
+		/stats/edge_count = 1073
+		/stats/max_fan_in = 174
+		/stats/node_count = 448
+		/stats/subareas/Analysis = 70
+.name-claim-report.json	main copy clean or absent (== BASE: True)
+.name-existence-report.json	main copy clean or absent (== BASE: True)
+.plg-confidence.json	main copy clean or absent (== BASE: True)
+.priority-ranking.json	leaves main 48; main-only 1 (non-timestamp 0); by path: /generated x1
+.progress-observatory.json	main copy clean or absent (== BASE: True)
+.proof-kind-summary.json	leaves main 49; main-only 1 (non-timestamp 0); by path: /generated x1
+.proof-kind-summary.prev.json	leaves main 49; main-only 1 (non-timestamp 0); by path: /generated x1
+.references-db	leaves main 9993; main-only 7 (non-timestamp 6); by path: /files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/narrative x1; /stats/files_with_plain x1; /files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/plain/text x1; /stats/files_with_narratives x1; /files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/plain/confidence x1; /generated x1; /files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/plain/breaks x1
+		/files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/narrative = "The bounded Borel calculus at BorelPVM grade was complete by session 911: an operator for\nevery bounded measurable symbol, with the sharp bound, the adjoint l
+		/files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/plain/breaks = "an equaliser acts on a fixed list of discrete bands, while a spectral measure can spread continuously with no bands at all, and self-adjointness is a statement
+		/files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/plain/confidence = 72
+		/files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/plain/text = "Think of a graphic equaliser that assigns a gain to every frequency band. For a bounded\ngain the settings apply to any sound. For a gain that grows without li
+		/stats/files_with_narratives = 362
+		/stats/files_with_plain = 416
+.rigor-suite.json	main copy clean or absent (== BASE: True)
+.session-continuity.json	main copy clean or absent (== BASE: True)
+.signature-drift.json	leaves main 3; main-only 2 (non-timestamp 0); by path: /previous_snapshot x1; /generated x1
+.signature-registry	leaves main 96886; main-only 121 (non-timestamp 120); by path: /signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::pvmRepresentsC_iff_pvmRepresentsBorel/line x1; /signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::clampedIntegralUnbounded_eq_unbOperatorB/name x1; /signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::SpectralMeasure.ofBorelCalculus_pvm/reached_body x1; /signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbOpB_symmetric/line x1; /signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::diagOpMax_eq_unbOperatorB/line x1; /signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::tendsto_tail_integral_measure/line x1; /signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::tendsto_integral_symTruncB/line x1; /signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::pvmUnbFunctionalCalculus_eq_lift/signature x1
+		/signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::inner_eq_offDiagIntegralB_of_diag/line = 2130
+		/signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::inner_integralBoundedB_self/line = 2141
+		/signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::integralBoundedB_eq_offDiagOpB/line = 2150
+		/signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::SpectralMeasure.ofBorelCalculus/line = 1060
+		/signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::SpectralMeasure.ofBorelCalculus_pvm/file = "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean"
+		/signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::SpectralMeasure.ofBorelCalculus_pvm/hash = "85147b06b64b39b0"
+.sketch-db.json	leaves main 6; main-only 1 (non-timestamp 0); by path: /generated x1
+.sorry-db.prev-briefing	leaves main 13100; main-only 8 (non-timestamp 7); by path: /nodes[]/body x1; /nodes[]/ref x1; /nodes[]/desc x1; /nodes[]/relevance x1; /sorrys[]/blocks[] x1; /nodes[]/blockedBy[] x1; /generated x1; /nodes[]/links[]/title x1
+		/nodes[]/blockedBy[] = "spectral_measure_uniqueness"
+		/nodes[]/body = "# The unbounded spectral calculus at Borel grade\n\n`\u222b f dE` for unbounded measurable `f`, on `{x | \u222b \u2016f\u2016\u00b2 d\u03bc_x < \u221e}`, ident
+		/nodes[]/desc = "The unbounded functional calculus f \u21a6 \u222b f dE for every Borel PVM and every measurable symbol, on the genuine domain {x | \u222b \u2016f\u2016\u00b2 d
+		/nodes[]/links[]/title = "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, \u00a7VIII.3"
+		/nodes[]/ref = "META/s912-unbounded-scope/PLAN.md, BorelGradeCalculus.lean, SpectralUniqueness.lean"
+		/nodes[]/relevance = "Charter Layer 1's last open unit (s912 PLAN.md Units 0-3). The spectral theorem at Borel grade was an exists-unique statement about a weak tie; this file makes
+.statement-validation.json	main copy clean or absent (== BASE: True)
+.strategy-index.json	main copy clean or absent (== BASE: True)
+.temporal-state.json	leaves main 13; main-only 10 (non-timestamp 7); by path: /commits_7d x1; /day_of_week x1; /budget_used_pct x1; /date x1; /captured_at x1; /captured_at_human x1; /commits_24h x1; /last_session_end x1
+		/budget_secs_remaining = 17635
+		/budget_used_pct = 0
+		/commits_24h = 0
+		/commits_7d = 31
+		/date = "2026-09-29"
+		/day_of_week = "Tuesday"
+.totalised-operator-axiom-report.json	main copy clean or absent (== BASE: True)
+.triage-report.json	leaves main 49; main-only 1 (non-timestamp 0); by path: /generated x1
+.trust-factors.json	leaves main 1187; main-only 2 (non-timestamp 0); by path: /generated x1; /delta_vs_prev/prev_generated x1
+.trust-factors.prev.json	leaves main 1187; main-only 2 (non-timestamp 0); by path: /delta_vs_prev/prev_generated x1; /generated x1
+.trust-weighted.json	leaves main 74; main-only 1 (non-timestamp 0); by path: /generated x1
+.unused-hypothesis-report.json	leaves main 824; main-only 1 (non-timestamp 0); by path: /generated x1
+.warrant-empty-report.json	leaves main 14; main-only 7 (non-timestamp 5); by path: /tree_lean_max_mtime x1; /census_scanned x1; /generated x1; /census_lean_max_mtime x1; /census_fresh x1; /census_generated x1; /registry_consistency/names_checked x1
+		/census_fresh = true
+		/census_lean_max_mtime = 1790699656.2428918
+		/census_scanned = 20765
+		/registry_consistency/names_checked = 20765
+		/tree_lean_max_mtime = 1790699656.2428918
+.witness-depth-report.json	main copy clean or absent (== BASE: True)
+data/experiment-benchmark.json	leaves main 2952; main-only 1 (non-timestamp 0); by path: /generated x1
+.sysmetrics.lock	leaves main 1; main-only 1 (non-timestamp 1); by path:  x1
+		 = 7194
+.daemon-registry.json	leaves main 8; main-only 6 (non-timestamp 6); by path: /daemons/sysmetrics/heartbeat x1; /daemons/sysmetrics/pid x1; /daemons/inverter/started x1; /daemons/inverter/heartbeat x1; /daemons/inverter/pid x1; /daemons/sysmetrics/started x1
+		/daemons/inverter/heartbeat = 1791210580
+		/daemons/inverter/pid = 7214
+		/daemons/inverter/started = 1791152661
+		/daemons/sysmetrics/heartbeat = 1791210601
+		/daemons/sysmetrics/pid = 7194
+		/daemons/sysmetrics/started = 1791152650
+.auto-emit-state.json	leaves main 131; main-only 2 (non-timestamp 1); by path: /last_check x1; /emitted[] x1
+		/emitted[] = "stuck:SpectralMeasureSupportsSpectrum:session"
+.emit-stats-done	NOT JSON: main 26 bytes: b'2026-10-05T08:30:05-06:00\n'
+.last-build-emit	NOT JSON: main 20 bytes: b'1790703167|pass|full'

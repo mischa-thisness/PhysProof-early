@@ -1,0 +1,13 @@
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L3a/probes/probeD_controls.lean:5:8: error: `PhysProof.BorelPVM.proj_Ioo_eq_zero_of_forall_mem_resolventSet` has already been declared
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L3a/probes/probeD_controls.lean:8:8: warning: declaration uses `sorry`
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L3a/probes/probeD_controls.lean:9:0: error: assert_pure_kernel failed: 'l3a_ctrl_sorry' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L3a/probes/probeD_controls.lean:13:0: error: assert_axiom_retired failed: an axiom matching 'PhysProof.l3a_ctrl_axiom' IS declared in this environment.
+This name was retired, either deleted (refuted axioms are recorded in .refuted-axioms.json retired[]) or replaced by a theorem of the same name and statement (retirement by proof, recorded where this assertion sits in PhysProof.lean). Either the retirement was reverted or a new axiom has taken the retired name. Neither may pass silently.
+  - PhysProof.l3a_ctrl_axiom
+'PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.bit_implies_it_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_bijection_nontrivial_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 1 ELAPSED 4s

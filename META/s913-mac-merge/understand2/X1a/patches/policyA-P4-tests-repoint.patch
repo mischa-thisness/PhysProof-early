@@ -1,0 +1,63 @@
+--- a/tests/test-session-workflow.py
++++ b/tests/test-session-workflow.py
+@@ -34,12 +34,12 @@
+ 
+ class CarryForwardTests(unittest.TestCase):
+     def test_real_914_excludes_completed_predictions(self):
+-        items = carry.extract_block((ROOT / 'JOURNAL/session-914.md').read_text())
++        items = carry.extract_block((ROOT / 'JOURNAL/session-914m.md').read_text())
+         self.assertTrue(any('Inspect downstream' in x for x in items))
+         self.assertFalse(any('now compiles' in x or 'Their local fixes pass' in x for x in items))
+ 
+     def test_real_915_includes_prose(self):
+-        items = carry.extract_block((ROOT / 'JOURNAL/session-915.md').read_text())
++        items = carry.extract_block((ROOT / 'JOURNAL/session-915m.md').read_text())
+         self.assertTrue(any('source fingerprint' in x for x in items))
+         self.assertTrue(any('compiled full name' in x for x in items))
+         self.assertFalse(any('That is what happened' in x for x in items))
+@@ -107,7 +107,7 @@
+         return path
+ 
+     def test_one_target_does_not_need_four_calibrations_or_five_bullets(self):
+-        text = (ROOT / 'JOURNAL/session-913.md').read_text()
++        text = (ROOT / 'JOURNAL/session-913m.md').read_text()
+         path = self.journal(text)
+         before = quality.diagnose(quality.score_journal(path))
+         path.write_text(text.replace('## Difficulty calibration', '## Difficulty calibration\n\n- Extra: rated HARD, actually EASY.\n- Extra two: rated EASY, actually HARD.\n- Extra three: rated HARD, actually MEDIUM.'))
+@@ -116,23 +116,23 @@
+         self.assertFalse(any('need 5' in x or 'expand thin' in x or 'genuine entries' in x for x in before))
+ 
+     def test_real_placeholder_fails_content_gate(self):
+-        path = self.journal((ROOT / 'JOURNAL/session-913.md').read_text() + '\n(Edit with actual evidence)\n')
++        path = self.journal((ROOT / 'JOURNAL/session-913m.md').read_text() + '\n(Edit with actual evidence)\n')
+         result = subprocess.run([sys.executable, str(ROOT / 'scripts/journal-quality.py'), '--content-gate', str(path)], capture_output=True, text=True)
+         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+         self.assertIn('placeholder', result.stdout.lower())
+ 
+     def test_invalid_gloss_fails_content_gate(self):
+-        path = self.journal((ROOT / 'JOURNAL/session-913.md').read_text().replace('Analogy confidence: 87/100', 'Analogy confidence: 101/100'))
++        path = self.journal((ROOT / 'JOURNAL/session-913m.md').read_text().replace('Analogy confidence: 87/100', 'Analogy confidence: 101/100'))
+         result = subprocess.run([sys.executable, str(ROOT / 'scripts/journal-quality.py'), '--content-gate', str(path)], capture_output=True, text=True)
+         self.assertEqual(result.returncode, 1)
+         self.assertIn('gloss', result.stdout.lower())
+ 
+     def test_honest_not_applicable_is_not_placeholder(self):
+-        path = self.journal((ROOT / 'JOURNAL/session-913.md').read_text() + '\nNo new patterns this session; the existing argument sufficed.\n')
++        path = self.journal((ROOT / 'JOURNAL/session-913m.md').read_text() + '\nNo new patterns this session; the existing argument sufficed.\n')
+         self.assertFalse(any('placeholder' in x.lower() for x in quality.diagnose(quality.score_journal(path))))
+ 
+     def test_validator_does_not_require_proved_and_advanced(self):
+-        text = (ROOT / 'JOURNAL/session-913.md').read_text()
++        text = (ROOT / 'JOURNAL/session-913m.md').read_text()
+         text = text.replace("## What we advanced but didn't complete", '## Remaining construction')
+         path = self.journal(text)
+         out = io.StringIO()
+@@ -184,7 +184,7 @@
+             for name in ('session-record.py', '_session_continuity.py', 'extract-carryforward.py'):
+                 shutil.copyfile(ROOT / 'scripts' / name, root / 'scripts' / name)
+             journal = root / 'JOURNAL/session-916.md'
+-            journal.write_text((ROOT / 'JOURNAL/session-913.md').read_text())
++            journal.write_text((ROOT / 'JOURNAL/session-913m.md').read_text())
+             decision = dict(kind='decision', author='Claude Fable', session_id='916',
+                             decision_id='domain', text='Check the whole domain', status='open', evidence=[])
+             continuity.add_record(root, decision)

@@ -1,0 +1,22 @@
+Mac+BASE part (lines 1..3637): attribution identical in THEIRS2 and in MERGED: True
+Mac block lines by session: {912: 104, 913: 147, 914: 58, 915: 55, 916: 52}
+local block lines by session (MERGED): {916: 64, 917: 4119}
+local block lines by session (MAIN as is, before merge): {912: 64, 913: 4119}
+local-block EVENTS attributed to 916: 62  by type: {'pipeline_step': 3, 'session_end': 1, 'context': 18, 'limits': 17, 'vitals': 16, 'emit_queued': 6, 'calibration': 1}
+   line 3638 pipeline_step | phase_d | end: pushed 93871365e to Forgejo
+   line 3639 session_end | 912 | Loop iteration 2. The execution plan came back `primary: null` a fourth time:. 8 open, 649 done
+   line 3681 pipeline_step | complete | session 912 complete: +0 proofs, 649 done, 889s
+   line 3700 calibration | loop_iter_3 | [auto] iteration 2 closed (6 manual cognitive events, floor 10): s912: region-capacity witness landed (objecti
+   line 3701 pipeline_step | regime | PROOF: all-pillars-shaped campaign: pillar=riemann has 1 blocker(s); see release-audit.py --what-blocks rieman
+session_start events in MERGED from the Mac block on: [(3326, 'session_913', 913), (3383, 'session_913', 913), (3473, 'session_914', 914), (3509, 'session_914', 914), (3531, 'session_915', 915), (3586, 'session_916', 916), (3702, 'session_917', 917), (3736, 'session_917', 917), (3741, '917', 917), (6873, 'session_917', 917), (6913, 'session_917', 917), (6915, '917', 917)]
+session_end events in MERGED from the Mac block on (line, target, attributed sid): [(3458, '913', 913), (3522, '914', 914), (3579, '915', 915), (3631, '916', 916), (3639, '912', 916)]
+last session_start in MERGED at line 6915 ; events after it: 900
+  cognitive-type events after it: {'strategy': 3, 'discovery': 2, 'milestone': 3, 'insight': 1, 'counterexample': 1, 'stuck': 1, 'note': 10}
+  'note' events after it: 10  of which the leaked test text: 10
+local-block events whose target/message matches session[_\s]+913: []
+local-block events whose target/message matches session[_\s]+914: []
+local-block events whose target/message matches session[_\s]+915: []
+local-block events whose target/message matches session[_\s]+916: []
+session 913: first 'session_start | session_913' line (generate-auto-journal): 3326; all SESSION_BOUND lines: [3326, 3383]
+session 916: first 'session_start | session_916' line (generate-auto-journal): 3586; all SESSION_BOUND lines: [3586]
+session 917: first 'session_start | session_917' line (generate-auto-journal): 3702; all SESSION_BOUND lines: [3702, 3736, 6873, 6913]

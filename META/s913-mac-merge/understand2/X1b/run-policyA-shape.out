@@ -1,0 +1,29 @@
+##### POLICY-A SHAPE (Mac journals renamed *m.md; continuity records and events NOT re-keyed)
+      1 ERROR: test_real_914_excludes_completed_predictions (__main__.CarryForwardTests.test_real_914_excludes_completed_predictions)
+      1 ERROR: test_real_915_includes_prose (__main__.CarryForwardTests.test_real_915_includes_prose)
+      1 FAILED (failures=1, errors=2)
+      1 FAIL: test_real_records_drive_briefing_dispositions_and_closeout (__main__.WorkflowLifecycleTests.test_real_records_drive_briefing_dispositions_and_closeout)
+      1 FileNotFoundError: [Errno 2] No such file or directory: '/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1b/treeA/JOURNAL/session-914.md'
+      1 FileNotFoundError: [Errno 2] No such file or directory: '/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1b/treeA/JOURNAL/session-915.md'
+      1 Ran 23 tests in 0.155s
+--- check --session 913
+{"ok": true, "legacy": false, "session_id": "913", "errors": []}
+rc=0
+--- check --session 914
+{"ok": false, "legacy": false, "session_id": "914", "errors": ["Session capsule has conflicting claims or missing evidence", "Recorded local evidence is now missing: JOURNAL/session-914.md"]}
+rc=1
+--- check --session 915
+{"ok": false, "legacy": false, "session_id": "915", "errors": ["Session capsule has conflicting claims or missing evidence", "Recorded local evidence is now missing: JOURNAL/session-915.md", "Recorded local evidence is now missing: JOURNAL/session-915.md", "Recorded local evidence is now missing: JOURNAL/session-915.md"]}
+rc=1
+--- check --session 916
+{"ok": false, "legacy": false, "session_id": "916", "errors": ["Session capsule has conflicting claims or missing evidence", "Recorded local evidence is now missing: JOURNAL/session-916.md", "Recorded local evidence is now missing: JOURNAL/session-914.md, JOURNAL/session-915.md"]}
+rc=1
+--- build-session-continuity warnings
+Session continuity: 4 capsules, 12 archived events, 6 explicit warnings
+sessions ['913', '914', '915', '916']
+  missing_evidence 915 Recorded local evidence is now missing: JOURNAL/session-915.md
+  missing_evidence 915 Recorded local evidence is now missing: JOURNAL/session-915.md
+  missing_evidence 914 Recorded local evidence is now missing: JOURNAL/session-914.md
+  missing_evidence 915 Recorded local evidence is now missing: JOURNAL/session-915.md
+  missing_evidence 916 Recorded local evidence is now missing: JOURNAL/session-916.md
+  missing_evidence 916 Recorded local evidence is now missing: JOURNAL/session-914.md, JOURNAL/session-915.md

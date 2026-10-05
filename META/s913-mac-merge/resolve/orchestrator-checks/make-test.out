@@ -1,0 +1,422 @@
+[90m10:02AM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m10:02AM[0m [32mINF[0m [1mscanned ~796 bytes (796 bytes) in 15.5ms[0m
+[90m10:02AM[0m [32mINF[0m [1mno leaks found[0m
+test-bound-widening: /tmp/tmp.G10kLs3lCL
+
+Case A — widen one bound (expect exit 1):
+  ok   — exit code is 1
+  ok   — names the widened bound
+  ok   — does not flag the tightened bound
+  ok   — does not flag the unchanged bound
+  ok   — reports an upper-bound widening
+
+Case B — tighten one bound only (expect exit 0):
+  ok   — exit code is 0
+  ok   — reports no widenings
+
+Case C — changed bound is not a rational literal (expect exit 2):
+  ok   — exit code is 2
+  ok   — reports a parse error
+  ok   — names the offending bound
+
+Case D — widen theoreticalBound:= and ⊆ Set.Icc forms (expect exit 1):
+  ok   — exit code is 1
+  ok   — names the widened field bound
+  ok   — names the widened subset bound
+  ok   — reports a lower-bound widening
+  ok   — reports an upper-bound widening
+
+Case E — insert an anonymous instance above another (expect exit 0):
+[90m10:02AM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m10:02AM[0m [32mINF[0m [1mscanned ~102 bytes (102 bytes) in 15.5ms[0m
+[90m10:02AM[0m [32mINF[0m [1mno leaks found[0m
+  ok   — exit code is 0
+  ok   — reports no widenings
+
+PASS — all assertions held.
+================================================================
+HONESTY MACHINERY SELF-TEST — 10/10 detectors pass
+================================================================
+  [PASS] conditional-form       flagged=4
+  [PASS] axiom-discharge        flagged=7
+  [PASS] exfalso-vacuous        flagged=4
+  [PASS] vacuous                flagged=38
+  [PASS] unused-hypothesis      flagged=3
+  [PASS] totalised-operator-axiom flagged=2
+  [PASS] tautology              flagged=22
+  [PASS] degenerate-witness     flagged=6
+  [PASS] name-claim             flagged=3
+  [PASS] trust-factor           flagged=5
+================================================================
+Report: .honesty-self-test.json
+  self-test OK
+SELF-TEST: 22 fixtures PASS
+SELF-TEST: 6 fixtures PASS
+  PASS  zero-read          status=incomplete   exit=1  (POSITIVE CONTROL: nothing read must NOT pass)
+  PASS  all-read           status=ok           exit=0  (every file fully read must pass)
+  PASS  all-partial        status=incomplete   exit=1  (non-tiling bounded reads must NOT satisfy the contract)
+  PASS  one-short          status=incomplete   exit=1  (39 of 40 must NOT pass)
+  PASS  irrelevant-reads   status=incomplete   exit=1  (reading unmandated files must NOT pass)
+  PASS  tiled-full         status=ok           exit=0  (bounded reads tiling the WHOLE file must pass)
+  PASS  tiled-gap          status=incomplete   exit=1  (tiles with a one-line gap must NOT pass)
+  PASS  truncated-bare     status=incomplete   exit=1  (a token-capped bare read alone must NOT pass)
+  PASS  truncated-then-tiled status=ok           exit=0  (a capped page plus a tile covering the rest must pass)
+  PASS  missing-transcript status=undetermined exit=2  (absent transcript is UNDETERMINED, not compliant)
+  all fixtures pass
+  [PASS] backtick admission (the s901 bug): clean=False expected=False
+  [PASS] straight-quote admission: clean=False expected=False
+  [PASS] curly-quote admission: clean=False expected=False
+  [PASS] sorryAx named directly: clean=False expected=False
+  [PASS] genuinely clean: clean=True expected=True
+  [PASS] compile error: clean=False expected=False
+  [PASS] nonzero exit: clean=False expected=False
+brute-prove self-test: 7/7 passed
+refuted-debt-prose self-test: all fixtures pass
+  signature-registry self-test: PASS
+  pass  list_block reads all five entries past unbalanced brackets in line comments, block comments, a nested block comment and a string
+  pass  entry_lines agrees with list_block
+  pass  mutation control: the pre-s913 regex stops at the first comment bracket
+  pass  an unclosed list returns None, not a truncated block
+  pass  a missing def returns None
+  pass  a second list is read independently
+_ledger_lists self-test: all 6 cases pass
+plg-emit-guard self-test: all 8 cases pass
+  PASS  gate blocks on unmet contract
+  PASS  gate approves on met contract
+  PASS  gate ignores non-dispatch tools
+  PASS  gate fails open on malformed input
+  Docs-contract gate verified in both directions.
+  PASS  detect-dimensional-inconsistency
+  PASS  detect-measurement-hygiene
+  PASS  detect-empirical-slack
+  PASS  detect-unfalsifiable-prediction
+  PASS  detect-construction-tautology
+  PASS  detect-kernel-trust-extension
+  PASS  detect-conjunct-dependence
+  PASS  detect-orphan-premise
+  PASS  detect-phantom-enforcement
+  PASS  detect-unwitnessed-structure
+  PASS  detect-unrealized-clause
+  PASS  detect-warrant-empty
+  All 12 rigor detectors pass their fixtures.
+proof-delta: the arithmetic, through the shipped functions
+  ok   1  zero-proof session (0)
+  ok   2  three-proof session (3)
+  ok   3  honest headline fell (-2)
+  ok   4  absent summary is unavailable, not a number (unavailable)
+  ok   5  non-integer headline is unavailable (unavailable)
+  ok   6  rendering never produces a doubled sign (+3/+0/-2/unavailable)
+proof-delta: host portability of the helpers
+  ok   7  portable mtime/size work here (age 58919s, size 26579B); GNU 'stat -c' alone gives an epoch-sized age
+  ok   7b missing file yields 0, not an error (0)
+proof-delta: mutation control
+  ok   8  post-recount state (no headline_done) declines instead of guessing
+  ok   8b old raw-minus-honest gives 20 where the shipped path gives 0
+proof-delta: wiring of the two close-out scripts
+  ok   9  end-session.sh sources the helper
+  ok   9b end-session.sh takes its baseline from the single-writer field
+  ok   9c end-session.sh has no GNU-only stat -c
+  ok   9d end-session.sh has no hardcoded plus before the delta
+  ok   9  superend-session.sh sources the helper
+  ok   9b superend-session.sh takes its baseline from the single-writer field
+  ok   9c superend-session.sh has no GNU-only stat -c
+  ok   9d superend-session.sh has no hardcoded plus before the delta
+  ok   10  superend: raw delta at 383 < classifier at 569 < honest recompute at 571
+  ok   10b 2 real consumer(s) read the recomputed delta (past line 587, comments excluded)
+
+proof-delta: 20 passed, 0 failed
+extracted 30 lines of end-session.sh between the deploy-notice markers
+[90m10:03AM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m10:03AM[0m [32mINF[0m [1mscanned ~92 bytes (92 bytes) in 15.4ms[0m
+[90m10:03AM[0m [32mINF[0m [1mno leaks found[0m
+Case A: fresh commit touching dashboard/src
+[90m10:03AM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m10:03AM[0m [32mINF[0m [1mscanned ~6 bytes (6 bytes) in 15.5ms[0m
+[90m10:03AM[0m [32mINF[0m [1mno leaks found[0m
+  ok   block exits 0 under set -euo pipefail
+  ok   box printed
+  ok   box names make deploy
+  ok   box names the touched file
+  ok   exactly one pipeline_step deploy_needed emitted
+  ok   emission names the touched file
+    | 
+    |   ════════════════════════════════════════════════════════════
+    |   ⚠  DASHBOARD SOURCE COMMITTED BUT NOT DEPLOYED
+    |   ════════════════════════════════════════════════════════════
+    |        dashboard/src/html/glossary.js
+    | 
+    |      Phase E synced DATA only. The live page still serves the
+    |      previously built bundle. To publish these changes:
+    | 
+    |          make deploy
+    | 
+    |   ════════════════════════════════════════════════════════════
+Case B: fresh commit not touching dashboard/src
+[90m10:03AM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m10:03AM[0m [32mINF[0m [1mscanned ~5 bytes (5 bytes) in 14.8ms[0m
+[90m10:03AM[0m [32mINF[0m [1mno leaks found[0m
+  ok   block exits 0
+  ok   no box
+  ok   no output at all
+  ok   no new emission (still 1)
+Case C: nothing to commit while HEAD touched dashboard/src (s903 defect)
+[90m10:03AM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m10:03AM[0m [32mINF[0m [1mscanned ~6 bytes (6 bytes) in 19ms[0m
+[90m10:03AM[0m [32mINF[0m [1mno leaks found[0m
+  ok   block exits 0
+  ok   no box when Phase D committed nothing
+  ok   no new emission (still 1)
+  ok   planted: HEAD does touch dashboard/src, so an unconditional HEAD read would re-warn
+Case D: dashboard/src commit inside the autonomous loop
+[90m10:03AM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m10:03AM[0m [32mINF[0m [1mscanned ~6 bytes (6 bytes) in 14.9ms[0m
+[90m10:03AM[0m [32mINF[0m [1mno leaks found[0m
+  ok   block exits 0
+  ok   one-line loop note
+  ok   no box inside the loop
+  ok   no emission inside the loop (still 1)
+
+deploy-notice: 18 passed, 0 failed
+Step 1: first close-out records the true window
+    |   Emission: 94/100 (EXCELLENT) | window since session_start at 10:00, past session_end at 10:30 | ratio 100% | 13 activity, 10 thinking, 1 SVG -- gaps: 2 more activity events
+  ok   summary carries window provenance
+  ok   record written with 13 manual events (got 13)
+  ok   record stores window_since
+Step 2: a second close-out measures an EMPTY post-close-out window
+    |   Emission record for session 999 KEPT: existing 94/100 (13 activity, window since session_start at 10:00, past session_end at 10:30) outranks this run's 0/100 (0 activity, window since session_start at 10:35); --force-record replaces it
+    |   Emission: 0/100 (POOR) | window since session_start at 10:35 | ratio 0% | 0 activity, 0 thinking, 0 SVG -- gaps: 15 more activity events, 3 more thinking events, no SVGs ⚠ ratio 0% < 10% floor
+  ok   exit 0
+  ok   says the record was KEPT
+  ok   names both windows' start times
+  ok   names the incoming window too
+  ok   DB still holds the true record (manual_activity=13, score=94)
+  ok   DB score unchanged
+Step 3: a later window with SOME activity (2 < 13) is still outranked
+    |   Emission record for session 999 KEPT: existing 94/100 (13 activity, window since session_start at 10:00, past session_end at 10:30) outranks this run's 18/100 (2 activity, window since session_start at 10:35); --force-record replaces it
+    |   Emission: 18/100 (POOR) | window since session_start at 10:35 | ratio 100% | 2 activity, 2 thinking, 0 SVG -- gaps: 13 more activity events, 1 more thinking events, no SVGs ⚠ 1/1 cognitive events missing a plain-language analogy
+  ok   KEPT again
+  ok   incoming window reported as 2 activity
+  ok   DB manual_activity still 13
+Step 4: --force-record replaces it
+    |   Emission record for session 999 written (window since session_start at 10:35)
+    |   Emission Compliance: Current session
+    |   ==================================================
+  ok   says written
+  ok   DB now holds the forced 2-activity window
+  ok   DB window_since updated
+  ok   report score line carries provenance
+Step 5: a window running past session_end is labelled as such
+    |   Emission: 25/100 (LOW) | window since session_start at 10:35, past session_end at 10:50 | ratio 100% | 3 activity, 3 thinking, 0 SVG -- gaps: 12 more activity events, no SVGs ⚠ 1/1 cognitive events missing a plain-language analogy
+  ok   label names the session_end the window ran past
+Step 6: an empty-activity window with NO prior record is still written (nothing to keep)
+  ok   written
+Guard: the real DB was never touched
+  ok   real .emission-compliance.json checksum unchanged
+
+record-guard: 19 passed, 0 failed
+test_empty_valid_registry_allows_ordinary_planning (__main__.RefutedPlanningTests.test_empty_valid_registry_allows_ordinary_planning) ... ok
+test_filed_ledger_entry_does_not_clear_a_refuted_task (__main__.RefutedPlanningTests.test_filed_ledger_entry_does_not_clear_a_refuted_task) ... ok
+test_live_and_retired_refutations_are_not_construction_tasks (__main__.RefutedPlanningTests.test_live_and_retired_refutations_are_not_construction_tasks) ... ok
+test_qualified_names_match_but_similar_identifiers_do_not (__main__.RefutedPlanningTests.test_qualified_names_match_but_similar_identifiers_do_not) ... ok
+test_replacement_does_not_excuse_refuted_task_name (__main__.RefutedPlanningTests.test_replacement_does_not_excuse_refuted_task_name) ... ok
+test_retired_record_is_passive_even_with_historical_action_text (__main__.RefutedPlanningTests.test_retired_record_is_passive_even_with_historical_action_text) ... ok
+test_unavailable_registry_is_not_a_clean_planning_verdict (__main__.RefutedPlanningTests.test_unavailable_registry_is_not_a_clean_planning_verdict) ... ok
+test_valid_filed_work_still_clears (__main__.RefutedPlanningTests.test_valid_filed_work_still_clears) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+OK
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.012s
+
+OK
+.[atlas] refreshing incomplete or stale axiom census and pure-name list
+.[atlas] refreshing incomplete or stale axiom census and pure-name list
+[atlas] axiom census refresh did not produce a current complete pair: query failed
+.[atlas] refreshing incomplete or stale axiom census and pure-name list
+.[atlas] refreshing incomplete or stale axiom census and pure-name list
+[atlas] axiom census refresh did not produce a current complete pair: query failed
+.[atlas] census is incomplete or stale and compiler metadata is not current — run scripts/lake-build.sh
+..
+----------------------------------------------------------------------
+Ran 7 tests in 0.052s
+
+OK
+cache hit: /tmp/tmpzmjeu2po/out/inputs.sha unchanged (hash old)
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.013s
+
+OK
+Atlas preflight: stale build blocks publication; valid hash retained; no allow-stale override.
+Published atlas: old and missing hashes fail; exact source hash passes.
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.144s
+
+OK
+PASS: installed Chrome is used when the default cached browser is absent
+PASS: a cached browser takes priority over installed Chrome
+PASS: explicit environment executable wins over config
+PASS: configuration executable is preserved
+PASS: missing explicit path is not silently replaced
+PASS: missing configured path is not silently replaced
+PASS: Firefox configuration is not replaced with Chrome
+PASS: an explicit Chrome version pin is preserved
+PASS: no installed browser preserves normal Puppeteer failure diagnostics
+Browser selection: 9 checks passed (no browser or network).
+test_backup_does_not_commit_or_modify_source_repo (__main__.BackupOffsiteTest.test_backup_does_not_commit_or_modify_source_repo) ... ok
+test_config_directory_override (__main__.BackupOffsiteTest.test_config_directory_override) ... ok
+test_docs_only_does_not_require_memory_or_plans (__main__.BackupOffsiteTest.test_docs_only_does_not_require_memory_or_plans) ... ok
+test_explicit_sources_with_spaces (__main__.BackupOffsiteTest.test_explicit_sources_with_spaces) ... ok
+test_invalid_or_empty_manifest_fails_before_any_transfer (__main__.BackupOffsiteTest.test_invalid_or_empty_manifest_fails_before_any_transfer) ... ok
+test_manifest_with_trailing_slash_source_directory (__main__.BackupOffsiteTest.test_manifest_with_trailing_slash_source_directory) ... ok
+test_missing_memory_fails_before_any_transfer (__main__.BackupOffsiteTest.test_missing_memory_fails_before_any_transfer) ... ok
+test_missing_plan_manifest_fails_before_any_transfer (__main__.BackupOffsiteTest.test_missing_plan_manifest_fails_before_any_transfer) ... ok
+test_missing_selected_plan_fails_before_any_transfer (__main__.BackupOffsiteTest.test_missing_selected_plan_fails_before_any_transfer) ... ok
+test_portable_paths_scoped_plans_and_remote_preservation (__main__.BackupOffsiteTest.test_portable_paths_scoped_plans_and_remote_preservation) ... ok
+test_project_local_plans_take_precedence_over_global_plans (__main__.BackupOffsiteTest.test_project_local_plans_take_precedence_over_global_plans) ... ok
+test_remote_error_does_not_report_success (__main__.BackupOffsiteTest.test_remote_error_does_not_report_success) ... ok
+test_symlinked_plan_directory_fails_before_any_transfer (__main__.BackupOffsiteTest.test_symlinked_plan_directory_fails_before_any_transfer) ... ok
+test_worktree_uses_main_checkout_memory (__main__.BackupOffsiteTest.test_worktree_uses_main_checkout_memory) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.841s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.052s
+
+OK
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.005s
+
+OK
+envcheck wrapper: 37 checks passed (fake checker only)
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.070s
+
+OK
+(node:576933) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/projects/.physproof-merge-s913/dashboard/src/api/routes.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/projects/.physproof-merge-s913/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS /api/sync stores the universe snapshot with state, including zero values
+(node:576941) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/projects/.physproof-merge-s913/dashboard/src/api/routes.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/projects/.physproof-merge-s913/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS progress API: availability, authenticated sync, exact data, schema gate, legacy preservation
+PASS: Progress rendering, missing evidence, safe references, distinct revisions, and fetch lifecycle
+test_axiom_header_ends_before_the_next_declaration (__main__.ProgressTests.test_axiom_header_ends_before_the_next_declaration) ... ok
+test_closed_section_context_does_not_leak_to_next_statement (__main__.ProgressTests.test_closed_section_context_does_not_leak_to_next_statement) ... ok
+test_compiler_consumers_ignore_imports_duplicates_and_self (__main__.ProgressTests.test_compiler_consumers_ignore_imports_duplicates_and_self) ... ok
+test_current_pure_name_inventory_rejects_unmeasured_source_name (__main__.ProgressTests.test_current_pure_name_inventory_rejects_unmeasured_source_name) ... ok
+test_deletion_is_never_a_promotion_or_retirement (__main__.ProgressTests.test_deletion_is_never_a_promotion_or_retirement) ... ok
+test_empty_checkout_reports_missing_evidence_without_fake_zeros (__main__.ProgressTests.test_empty_checkout_reports_missing_evidence_without_fake_zeros) ... ok
+test_frontier_new_prerequisite_is_not_cleared (__main__.ProgressTests.test_frontier_new_prerequisite_is_not_cleared) ... ok
+test_historical_reference_preserves_its_revision_and_line (__main__.ProgressTests.test_historical_reference_preserves_its_revision_and_line) ... ok
+test_historical_snapshot_needs_exact_reviewed_pairing (__main__.ProgressTests.test_historical_snapshot_needs_exact_reviewed_pairing) ... ok
+test_include_hypothesis_weakening_changes_statement_fingerprint (__main__.ProgressTests.test_include_hypothesis_weakening_changes_statement_fingerprint) ... ok
+test_inconsistent_census_is_not_complete (__main__.ProgressTests.test_inconsistent_census_is_not_complete) ... ok
+test_linked_cache_requires_matching_source_bytes (__main__.ProgressTests.test_linked_cache_requires_matching_source_bytes) ... ok
+test_missing_census_module_is_unknown_not_pure (__main__.ProgressTests.test_missing_census_module_is_unknown_not_pure) ... ok
+test_missing_compiler_evidence_does_not_mean_zero_consumers (__main__.ProgressTests.test_missing_compiler_evidence_does_not_mean_zero_consumers) ... ok
+test_namespace_sections_do_not_drop_namespace (__main__.ProgressTests.test_namespace_sections_do_not_drop_namespace) ... ok
+test_native_and_sorry_are_not_kernel_axioms (__main__.ProgressTests.test_native_and_sorry_are_not_kernel_axioms) ... ok
+test_noncomputable_section_preserves_namespace (__main__.ProgressTests.test_noncomputable_section_preserves_namespace) ... ok
+test_past_publication_receipt_never_attests_current_head (__main__.ProgressTests.test_past_publication_receipt_never_attests_current_head) ... ok
+test_private_assumption_links_to_its_authored_declaration (__main__.ProgressTests.test_private_assumption_links_to_its_authored_declaration) ... ok
+test_replay_cache_requires_verdict_and_revision_binding (__main__.ProgressTests.test_replay_cache_requires_verdict_and_revision_binding) ... ok
+test_retirement_and_dependent_promotion_are_separate (__main__.ProgressTests.test_retirement_and_dependent_promotion_are_separate) ... ok
+test_reviewed_scope_is_stale_after_source_change_even_with_fresh_census (__main__.ProgressTests.test_reviewed_scope_is_stale_after_source_change_even_with_fresh_census) ... ok
+test_same_name_changed_statement_is_flagged (__main__.ProgressTests.test_same_name_changed_statement_is_flagged) ... ok
+test_source_scanner_ignores_comment_and_string_declarations (__main__.ProgressTests.test_source_scanner_ignores_comment_and_string_declarations) ... ok
+test_tradeoff_does_not_count_as_reduced_assumptions (__main__.ProgressTests.test_tradeoff_does_not_count_as_reduced_assumptions) ... ok
+test_unknown_reuse_seed_is_not_measured_zero (__main__.ProgressTests.test_unknown_reuse_seed_is_not_measured_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.121s
+
+OK
+test_affirmative_followup_requires_evidence (__main__.ContinuityTests.test_affirmative_followup_requires_evidence) ... ok
+test_atomic_concurrent_distinct_records_both_survive (__main__.ContinuityTests.test_atomic_concurrent_distinct_records_both_survive) ... ok
+test_boolean_schema_version_is_not_version_one (__main__.ContinuityTests.test_boolean_schema_version_is_not_version_one) ... ok
+test_builder_does_not_read_through_symlinked_journal (__main__.ContinuityTests.test_builder_does_not_read_through_symlinked_journal) ... ok
+test_compatible_followups_do_not_conflict_merely_because_prose_differs (__main__.ContinuityTests.test_compatible_followups_do_not_conflict_merely_because_prose_differs) ... ok
+test_concurrent_same_id_has_exactly_one_winner (__main__.ContinuityTests.test_concurrent_same_id_has_exactly_one_winner) ... ok
+test_conflicting_capsules_are_visible_not_last_writer_wins (__main__.ContinuityTests.test_conflicting_capsules_are_visible_not_last_writer_wins) ... ok
+test_conflicting_followups_keep_decision_pending (__main__.ContinuityTests.test_conflicting_followups_keep_decision_pending) ... ok
+test_deleted_evidence_preserves_record_but_disables_resolution (__main__.ContinuityTests.test_deleted_evidence_preserves_record_but_disables_resolution) ... ok
+test_duplicate_id_rejects_without_overwrite (__main__.ContinuityTests.test_duplicate_id_rejects_without_overwrite) ... ok
+test_event_fallback_explicit_overrides_and_stable_retry (__main__.ContinuityTests.test_event_fallback_explicit_overrides_and_stable_retry) ... ok
+test_event_id_cannot_be_reused_in_another_session (__main__.ContinuityTests.test_event_id_cannot_be_reused_in_another_session) ... ok
+test_exact_event_selector_cannot_resolve_ambiguous_events (__main__.ContinuityTests.test_exact_event_selector_cannot_resolve_ambiguous_events) ... ok
+test_missing_authored_capsule_is_legacy_only_before_916 (__main__.ContinuityTests.test_missing_authored_capsule_is_legacy_only_before_916) ... ok
+test_new_archived_events_require_explicit_utc_timestamp (__main__.ContinuityTests.test_new_archived_events_require_explicit_utc_timestamp) ... ok
+test_report_preserves_original_event_payloads_exactly (__main__.ContinuityTests.test_report_preserves_original_event_payloads_exactly) ... ok
+test_symlink_record_directory_is_not_followed (__main__.ContinuityTests.test_symlink_record_directory_is_not_followed) ... ok
+test_unassigned_event_does_not_invent_session_from_title (__main__.ContinuityTests.test_unassigned_event_does_not_invent_session_from_title) ... ok
+test_unsafe_ids_paths_urls_and_symlinks_reject (__main__.ContinuityTests.test_unsafe_ids_paths_urls_and_symlinks_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.019s
+
+OK
+test_cli_overrides_environment_attribution (__main__.EmissionIdentityTests.test_cli_overrides_environment_attribution) ... ok
+test_failed_transport_queue_retains_the_archived_identity (__main__.EmissionIdentityTests.test_failed_transport_queue_retains_the_archived_identity) ... ok
+test_offline_event_has_archive_and_explicit_session_fallback (__main__.EmissionIdentityTests.test_offline_event_has_archive_and_explicit_session_fallback) ... ok
+test_queue_horizon_handles_utc_and_legacy_local_timestamps (__main__.EmissionIdentityTests.test_queue_horizon_handles_utc_and_legacy_local_timestamps) ... ok
+test_unassigned_is_not_filled_from_message_or_clock (__main__.EmissionIdentityTests.test_unassigned_is_not_filled_from_message_or_clock) ... ok
+test_unsafe_session_is_rejected_without_escape (__main__.EmissionIdentityTests.test_unsafe_session_is_rejected_without_escape) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.381s
+
+OK
+test_caller_waits_for_sync_acknowledgement (__main__.HeartbeatPublicationTests.test_caller_waits_for_sync_acknowledgement) ... ok
+test_missing_sync_script_is_explicit_failure_with_local_entry (__main__.HeartbeatPublicationTests.test_missing_sync_script_is_explicit_failure_with_local_entry) ... ok
+test_sync_failure_is_awaited_and_propagated_without_losing_entry (__main__.HeartbeatPublicationTests.test_sync_failure_is_awaited_and_propagated_without_losing_entry) ... ok
+test_zero_exit_without_acknowledgement_is_not_publication_success (__main__.HeartbeatPublicationTests.test_zero_exit_without_acknowledgement_is_not_publication_success) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.678s
+
+OK
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.061s
+
+OK
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.237s
+
+OK
+(node:577391) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/projects/.physproof-merge-s913/dashboard/src/api/routes.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/projects/.physproof-merge-s913/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS continuity API: missing/invalid reports, nested safe evidence, pre-write validation, legacy preservation, stable IDs and identity conflicts
+PASS session continuity rendering: attribution bounds, linked investigations, immutable followups, evidence controls, journal reading, PLG deduplication
+PASS session continuity browser: direct link, three coordinated collections, history, linked investigations, original warnings/heartbeat + dated followup, lenses, reader focus, keyboard, 320/390/1440 dark/light, reduced motion, failed/legacy records
+(node:577835) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/projects/.physproof-merge-s913/dashboard/src/html/client-app.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/projects/.physproof-merge-s913/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS header accounts for every failing row by its actual provenance
+PASS each flagged card explains its own source and unknown rows stay unclassified
+PASS missing verdict metadata does not turn unscored rows into failures
+PASS zero failures remain zero when the corpus includes an unscored row
+PASS session odometer is distinct from journal count and survives omitted journals
+PASS activity events cannot make old metric data look freshly synchronized
+Dataset: rendered 2/2 drawable imports; 2 critical segments
+PASS: exact import set, current source links, planned/source priority, inspector links, Target spine, duplicate/missing endpoints, toggle off
+
+Test umbrella green (gate, lifecycle and release-planning checks)
+MAKE_TEST_EXIT=0

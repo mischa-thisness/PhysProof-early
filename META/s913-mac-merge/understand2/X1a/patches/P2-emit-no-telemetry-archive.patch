@@ -1,0 +1,29 @@
+--- a/scripts/emit.sh
++++ b/scripts/emit.sh
+@@ -730,9 +730,23 @@
+ 
+ # The immutable archive is the durable record; queue retries reuse this exact
+ # payload and event_id. An unknown author/session stays unassigned.
+-if ! PAYLOAD=$(printf '%s' "$PAYLOAD" | python3 "$DIR/session-record.py" --root "$PROJECT_DIR" archive-event); then
+-    echo "emit.sh: ERROR — event archive failed; no network delivery attempted" >&2
+-    exit 1
++#
++# Gauge telemetry is NOT archived (s913 merge, Linux seat). The metrics channel
++# (context|limits|sysmetrics|vitals|inverter) is "filtered to the gauges, never
++# the feed" (channel routing above); it is pumped by daemons and hooks, not
++# authored. Measured on the Linux seat at the merge: one session's activity.log
++# held 202 context + 202 limits + 202 vitals lines against 14 authored events,
++# and push-inverter.sh --loop 60 emits `inverter` every minute whether or not a
++# session is open. Archived, each of those is a tracked file under
++# JOURNAL/events/<session>/ that `git add JOURNAL/` commits at close-out, and
++# together they evict authored events from the 4000-event published window.
++# Telemetry still reaches the dashboard gauges below, without an event_id (the
++# worker's legacy path).
++if [ "$CHANNEL" != "metrics" ]; then
++    if ! PAYLOAD=$(printf '%s' "$PAYLOAD" | python3 "$DIR/session-record.py" --root "$PROJECT_DIR" archive-event); then
++        echo "emit.sh: ERROR — event archive failed; no network delivery attempted" >&2
++        exit 1
++    fi
+ fi
+ if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then exit 0; fi
+ case "$DASH_URL" in https://*) ;; *) exit 0 ;; esac

@@ -1,0 +1,3 @@
+@PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (G K : PhysProof.StronglyContUnitaryGroup H),
+  G.generator = K.generator → G = K

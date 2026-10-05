@@ -1,0 +1,16 @@
+# shell-level check of MERGED JOURNAL/activity.log (git, head, tail, cmp, diff, sed only; no apply.py code)
+BASE lines 3221; THEIRS2 lines 3637; MERGED lines 7787; main bytes used (snapshot) 1536065
+cmp: first 3637 MERGED lines == THEIRS2 blob  -> OK
+cmp: first 3221 main lines == BASE blob  -> OK
+local block lines 4150; MERGED tail lines 4150
+lines that differ: 40
+differing local-block line numbers == activity-rewrites.tsv column local_block_line (40 lines)  -> OK
+old/new pairs equal once every 913|917 is masked: 40 of 40
+bytes: local block 793634, MERGED tail 793634 (equal: every rewrite is 3->7 in place)
+leak lines in MERGED (line number, text; first/last of each run and the two lines after):
+  7547	[18:03:50] note | observed | This is an actual test observation
+  7556	[18:03:50] note | observed | This is an actual test observation
+  7557	[18:04:03] note | observed | This is an actual test observation
+  7566	[18:04:03] note | observed | This is an actual test observation
+  7567	[18:04:34] context |  | 454506/1000000
+  7568	[18:04:41] queue_flush | 8 sent, 0 failed, 0 deferred, 0 archived (>24h old)

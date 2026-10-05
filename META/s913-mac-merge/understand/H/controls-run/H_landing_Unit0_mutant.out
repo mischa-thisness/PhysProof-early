@@ -1,0 +1,18 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/H/controls-run/H_landing_Unit0_mutant.lean:9:55: error: unsolved goals
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+f : ℝ → ℂ
+A : H →L[ℂ] H
+hdiag : ∀ (v : H), inner ℂ v (A v) = ∫ (t : ℝ), f t ∂E.scalarPVMMeasureB v
+x y : H
+⊢ inner ℂ x (A y) = inner ℂ y (A x)
+exit=1

@@ -34,6 +34,10 @@ export const SITE_SECTIONS = {
 export const SITE_PAGES = [
   // ---- interactive explorers + reference (satellite chrome, P0) ----------
   {
+    href: '/explain/spectral-gap', label: 'Spectral gap explainer', section: 'explore', darkOnly: true, ownChrome: true,
+    thesis: 'Identical finite windows, different infinite tails: explore the bounds needed to certify a gap, from intuition to postgraduate mathematics. Proposed formalization, with links to proved foundations.',
+  },
+  {
     // darkOnly retired s873 (P5.6): the page palette now derives from the
     // THEME_CSS tokens, so the chrome's theme toggle works here too.
     href: '/chsh', label: 'CHSH explorer', section: 'explore',

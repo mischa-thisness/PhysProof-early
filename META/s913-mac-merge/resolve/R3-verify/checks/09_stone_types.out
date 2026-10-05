@@ -1,0 +1,39 @@
+--- 93871365e: kind=axiom line=2950
+    stmt: stones_theorem_bijection_nontrivial_axiom {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (_hH : ¬ Subsingleton H) : StonesBijectionNontrivialProperty H _hH
+    body: ''
+--- b17079352^: kind=axiom line=2987
+    stmt: stones_theorem_bijection_nontrivial_axiom {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (_hH : ¬ Subsingleton H) : StonesBijectionNontrivialProperty H _hH
+    body: ''
+--- b17079352: kind=theorem line=3723
+    stmt: stones_theorem_bijection_nontrivial_axiom {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (_hH : ¬ Subsingleton H) : StonesBijectionNontrivialProperty H _hH
+    body: '  haveI : Nontrivial H := not_subsingleton_iff_nontrivial.mp _hH\n  exact ⟨stonesEquivB, fun G => (stonesEquivB.symm G).property,\n    fun A => stonesEquivB_generator A⟩'
+--- fa82c1040: kind=theorem line=3723
+    stmt: stones_theorem_bijection_nontrivial_axiom {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (_hH : ¬ Subsingleton H) : StonesBijectionNontrivialProperty H _hH
+    body: '  haveI : Nontrivial H := not_subsingleton_iff_nontrivial.mp _hH\n  exact ⟨stonesEquivB, fun G => (stonesEquivB.symm G).property,\n    fun A => stonesEquivB_generator A⟩'
+--- 3af4a3c40^: kind=axiom line=3079
+    stmt: stones_theorem_bijection_nontrivial_axiom {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (_hH : ¬ Subsingleton H) : StonesBijectionNontrivialProperty H _hH
+    body: ''
+--- 68b72f3cb: kind=axiom line=3079
+    stmt: stones_theorem_bijection_nontrivial_axiom {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (_hH : ¬ Subsingleton H) : StonesBijectionNontrivialProperty H _hH
+    body: ''
+--- 3af4a3c40: kind=theorem line=3271
+    stmt: stones_theorem_bijection_nontrivial_axiom {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (_hH : ¬ Subsingleton H) : StonesBijectionNontrivialProperty H _hH
+    body: '  classical\n  letI : Nontrivial H := not_subsingleton_iff_nontrivial.mp _hH\n  let F : StronglyContUnitaryGroup H → {A : UnboundedOperator H // A.IsSelfAdjoint} :=\n    fun G => ⟨G.generator, stones_theorem_reverse G⟩\n  have hF : Function.Bijective F := by\n    constructor\n    · intro G K h\n      exact StronglyContUnitaryGroup.generator_injective (congrArg Subtype.val h)\n    · intro A\n      obtain ⟨G, hG⟩ := stones_theorem_forward_nativeBorel A.val A.property\n      exact ⟨G, Subtype.ext hG⟩\n  let Ψ := Equiv.ofBijective F hF\n  refine ⟨Ψ.symm, fun G => (Ψ G).property, ?_⟩\n  intro A\n  exact congrArg Subtype.val (Ψ.apply_symm_apply A)'
+--- 39e63df19: kind=theorem line=3271
+    stmt: stones_theorem_bijection_nontrivial_axiom {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (_hH : ¬ Subsingleton H) : StonesBijectionNontrivialProperty H _hH
+    body: '  classical\n  letI : Nontrivial H := not_subsingleton_iff_nontrivial.mp _hH\n  let F : StronglyContUnitaryGroup H → {A : UnboundedOperator H // A.IsSelfAdjoint} :=\n    fun G => ⟨G.generator, stones_theorem_reverse G⟩\n  have hF : Function.Bijective F := by\n    constructor\n    · intro G K h\n      exact StronglyContUnitaryGroup.generator_injective (congrArg Subtype.val h)\n    · intro A\n      obtain ⟨G, hG⟩ := stones_theorem_forward_nativeBorel A.val A.property\n      exact ⟨G, Subtype.ext hG⟩\n  let Ψ := Equiv.ofBijective F hF\n  refine ⟨Ψ.symm, fun G => (Ψ G).property, ?_⟩\n  intro A\n  exact congrArg Subtype.val (Ψ.apply_symm_apply A)'
+--- WORKTREE: kind=theorem line=3750
+    stmt: stones_theorem_bijection_nontrivial_axiom {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (_hH : ¬ Subsingleton H) : StonesBijectionNontrivialProperty H _hH
+    body: '  haveI : Nontrivial H := not_subsingleton_iff_nontrivial.mp _hH\n  exact ⟨stonesEquivB, fun G => (stonesEquivB.symm G).property,\n    fun A => stonesEquivB_generator A⟩'
+
+93871365e statement == BASE axiom statement: True
+b17079352^ statement == BASE axiom statement: True
+b17079352 statement == BASE axiom statement: True
+fa82c1040 statement == BASE axiom statement: True
+3af4a3c40^ statement == BASE axiom statement: True
+68b72f3cb statement == BASE axiom statement: True
+3af4a3c40 statement == BASE axiom statement: True
+39e63df19 statement == BASE axiom statement: True
+WORKTREE statement == BASE axiom statement: True
+worktree body == b17079352 body: True
+worktree body == 3af4a3c40 body: False

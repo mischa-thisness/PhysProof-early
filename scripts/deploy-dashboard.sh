@@ -47,7 +47,7 @@ fi
 # Validate compiler freshness and the paired axiom census before publishing
 # any code. A previous atlas is not evidence for the current Lean checkout.
 ATLAS_DIR="$PROJECT_DIR/.proof-atlas"
-ATLAS_METRICS_FILE=$(umask 077 && mktemp /tmp/atlas-metrics-XXXXXX.json)
+ATLAS_METRICS_FILE=$(umask 077 && mktemp /tmp/atlas-metrics-XXXXXX)
 if ! bash "$PROJECT_DIR/scripts/refresh-dashboard-metrics.sh" "$ATLAS_METRICS_FILE"; then
     rm -f "$ATLAS_METRICS_FILE"
     echo "  ❌ Source metrics refresh failed — aborting before atlas construction."
@@ -725,7 +725,7 @@ fi
 # Layers 2–4 gate PROD_OK, and PROD_OK gates the EXIT CODE (audit 2026-06-10:
 # pre-fix the script exited 0 on a broken site, so retry_cmd in superend and
 # loop_publish in session-loop recorded success and never retried).
-# If Puppeteer isn't available, the other layers still gate.
+# Missing Puppeteer fails Layer 3; data sync and the remaining checks still run.
 
 echo "-> Post-deploy verification..."
 sleep 5  # Pause for Cloudflare edge propagation (2s was too short, caused false failures)
@@ -764,7 +764,7 @@ fi
 
 # Layer 2: Extract and validate client-side JS from live page
 LAYER2_OK=true
-JS_TMP=$(mktemp /tmp/deploy-js-check-XXXXXX.js)
+JS_TMP=$(mktemp /tmp/deploy-js-check-XXXXXX)
 # Capture the exit status with `|| RC=$?`: under set -e a bare invocation
 # aborts the whole script when the extractor sys.exit(1)s (e.g. PROD_HTML
 # empty after a transient edge failure), making the graceful LAYER2_OK=false
@@ -815,42 +815,45 @@ LAYER3_OK=true
 SMOKE_TEST="$PROJECT_DIR/tests/dashboard-smoke.js"
 if [ -f "$SMOKE_TEST" ] && node -e "require('$PROJECT_DIR/tests/node_modules/puppeteer')" 2>/dev/null; then
     echo "  Running Puppeteer smoke test against production..."
-    # `|| PUPPETEER_EXIT=$?`: dashboard-smoke.js exits 1 on ANY failed
-    # assertion, so under set -e a bare assignment aborts the whole script
-    # right here — post-deploy! — making the core-vs-non-core tolerance
-    # logic below dead code, skipping the data sync + Layer 4 probes, and
-    # exiting 1 (documented: pre-deploy failure) instead of 2.
+    # Capture failure without aborting under set -e: this is post-deploy,
+    # so data sync + Layer 4 must still run and the final exit must be 2.
+    # The runner already distinguishes hard failures from soft warnings.
     PUPPETEER_EXIT=0
     PUPPETEER_OUTPUT=$(node "$SMOKE_TEST" --url "https://${DOMAIN}" --skip-server 2>&1) || PUPPETEER_EXIT=$?
 
-    # Count passes and failures (grep -c exits 1 on zero matches → empty var)
-    PASS_COUNT=$(echo "$PUPPETEER_OUTPUT" | grep -c '✓ PASS' || true)
-    FAIL_COUNT=$(echo "$PUPPETEER_OUTPUT" | grep -c '✗ FAIL' || true)
-    PASS_COUNT=${PASS_COUNT:-0}
-    FAIL_COUNT=${FAIL_COUNT:-0}
+    # Positive evidence is required. A launch failure used to pass here as
+    # "0 passed, 0 failed" because its nonzero exit was ignored and no core
+    # FAIL lines existed. Anchors keep diagnostics from posing as results.
+    PASS_COUNT=$(printf '%s\n' "$PUPPETEER_OUTPUT" | grep -c '^  ✓ PASS:' || true)
+    FAIL_COUNT=$(printf '%s\n' "$PUPPETEER_OUTPUT" | grep -c '^  ✗ FAIL:' || true)
+    FATAL_COUNT=$(printf '%s\n' "$PUPPETEER_OUTPUT" | grep -c '^FATAL:' || true)
+    COMPLETE_COUNT=$(printf '%s\n' "$PUPPETEER_OUTPUT" | grep -Ec '^(All assertions passed\.|All hard assertions passed \([0-9]+ soft warnings?\)\.)$' || true)
 
-    # Core checks that MUST pass (page renders, SPA shell exists).
-    # Grep into a variable, then glob-match: the old `grep | grep -q FAIL`
-    # chain could SIGPIPE the first grep under pipefail and silently treat
-    # a GENUINE core-check FAIL as a pass.
+    # Each required assertion must actually PASS once; absence or WARN is
+    # not validation. grep -c consumes all input (no pipefail/SIGPIPE trap).
     CORE_PASS=true
-    for core_check in "app-shell" "#header" "#content"; do
-        CORE_LINES=$(echo "$PUPPETEER_OUTPUT" | grep -- "$core_check" || true)
-        if [[ "$CORE_LINES" == *"FAIL"* ]]; then
+    for core_check in "#app-shell" "#header" "#content"; do
+        CORE_COUNT=$(printf '%s\n' "$PUPPETEER_OUTPUT" | grep -Ec "^  ✓ PASS: ${core_check} exists and is visible [(]" || true)
+        if [ "$CORE_COUNT" -ne 1 ]; then
+            echo "  ❌ Layer 3: missing unique PASS for $core_check"
             CORE_PASS=false
         fi
     done
 
-    if [ "$CORE_PASS" = true ]; then
+    if [ "$PUPPETEER_EXIT" -eq 0 ] && [ "$PASS_COUNT" -gt 0 ] && \
+        [ "$FAIL_COUNT" -eq 0 ] && [ "$FATAL_COUNT" -eq 0 ] && \
+        [ "$COMPLETE_COUNT" -eq 1 ] && [ "$CORE_PASS" = true ]; then
         echo "  ✅ Layer 3 (Puppeteer): $PASS_COUNT passed, $FAIL_COUNT failed (core checks OK)"
     else
-        echo "  ❌ Layer 3 (Puppeteer): CORE CHECKS FAILED ($PASS_COUNT passed, $FAIL_COUNT failed)"
-        echo "$PUPPETEER_OUTPUT" | grep '✗ FAIL' | head -5 || true
+        echo "  ❌ Layer 3 (Puppeteer): verification FAILED (exit $PUPPETEER_EXIT; $PASS_COUNT passed, $FAIL_COUNT failed; completion markers: $COMPLETE_COUNT)"
+        printf '%s\n' "$PUPPETEER_OUTPUT" | tail -12
         LAYER3_OK=false
         PROD_OK=false
     fi
 else
-    echo "  ⚠ Layer 3 (Puppeteer): skipped (puppeteer not installed in tests/)"
+    echo "  ❌ Layer 3 (Puppeteer): required smoke runner or tests/puppeteer dependency unavailable"
+    LAYER3_OK=false
+    PROD_OK=false
 fi
 
 # Sync sorry-db + audit data BEFORE Layer 4 so the API probes validate fresh

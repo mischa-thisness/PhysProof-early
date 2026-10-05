@@ -1,0 +1,107 @@
+--- a/gen_records.py
++++ b/gen_records.py
+@@ -61,17 +61,21 @@
+         '2026-10-05. (1) Unchanged, exactly as published: the Mac seat\'s sessions 913, 914, 915 and 916 with their '
+         'journals, its heartbeats 672 to 679, its twelve continuity records and its session-916 event archive. '
+         '(2) Session 917 is the Linux seat\'s work of 2026-09-25 to 2026-09-29 (17 commits, 000be0c94 to fa82c1040). '
+-        'That seat labelled it s913 while its session was open and never closed it. The label was not rewritten: in '
+-        'those commit subjects, in the evidence directories META/s913-*, in the process experiments pexp-913-01 and '
+-        'pexp-913-02 and in the Lean and document text those commits wrote, "s913" means this work and not the Mac '
+-        'seat\'s session 913. (3) The Linux seat\'s two heartbeats of 2026-09-29, written as 672 ("the other ledger") '
++        'That seat labelled it s913 and has not closed it. Where the label is part of a name or of authored text it '
++        'was kept: in those commit subjects, in the evidence directory names META/s913-*, in the experiment ids '
++        'pexp-913-01 and pexp-913-02 and in the Lean and document text those commits wrote, "s913" means this work '
++        'and not the Mac seat\'s session 913. Machine-read session fields of that work were re-keyed from 913 to 917 '
++        'in the merge commit, among them the session field of heartbeats 680 and 681, the session markers of the '
++        'Linux seat\'s lines in JOURNAL/activity.log and the session fields of those two experiments. (3) The Linux seat\'s two heartbeats of 2026-09-29, written as 672 ("the other ledger") '
+         'and 673 ("the disguise was a derivative"), are heartbeats 680 and 681. (4) The four heartbeats of the Mac '
+         'branch codex/session-replay-strong-convergence (2026-09-28, tip d9a7e1e9b), written as 674 to 677 under '
+         'session label 912, are heartbeats 682 to 685. The Mac main line\'s later heartbeats 674 to 677 are different '
+         'entries and keep their numbers. Each renumbered entry carries a provenance line in heartbeats.md. '
+-        'Session 917 is the Linux seat\'s open session: this record reserves the number until that session\'s '
+-        'close-out, and no capsule for 917 exists yet. The committed .session-number stays 916, the last closed '
+-        'session; 917 is written in the Linux seat\'s working tree. This merge reverses the direction of the '
++        'Session 917 is the Linux seat\'s open session, and no capsule for 917 exists yet. This record claims the '
++        'number for that session; it does not enforce the claim: scripts/start-session.sh allocates the highest '
++        'JOURNAL/session-N.md plus one, which is 917 on either seat until JOURNAL/session-917.md exists. The '
++        'committed .session-number stays 916, the last closed session; 917 is written into the Linux seat\'s working '
++        'tree when the merge lands there. This merge reverses the direction of the '
+         'session-905 convention, under which the Mac line\'s sessions took the suffix m and its heartbeats were '
+         'renumbered.'),
+     evidence=[MR, HB]))
+@@ -81,7 +85,7 @@
+     'followup', 'stone-correspondence-two-proofs-followup-s917', investigation_id='stone-correspondence',
+     subject={'kind': 'investigation', 'id': 'stone-correspondence'}, status='answered',
+     summary=(
+-        'The answer stands, and the merged history holds two independent proofs. This investigation and the capsules '
++        'The answer stands, and the merged history holds two separately committed proofs. This investigation and the capsules '
+         'of sessions 913 and 914 describe the Mac seat\'s line: generator uniqueness on 2026-10-03 (commit 68b72f3cb, '
+         'session 913) and the retirement of stones_theorem_bijection_nontrivial_axiom on 2026-10-04 (3af4a3c40, '
+         'session 914). On the Linux seat\'s line the same axiom had become a theorem of the same name and type on '
+@@ -121,8 +125,8 @@
+     MR,
+     {'label': 'The regression test whose payload this is', 'path': 'tests/test-emission-identity.py'},
+ ]
+-CAUSE = ('On 2026-10-04 local time a verification agent of the two-seat merge (Claude Fable, Linux seat) re-ran that test '
+-         'inside a git worktree. There the test\'s copy of scripts/emit.sh resolved the main checkout through git\'s '
++CAUSE = ('On 2026-10-04 local time a verification agent of the two-seat merge (Claude Fable, Linux seat) ran that test twice, '
++         'thirteen seconds apart, with its temporary directory inside a git worktree of the repository. There the test\'s copy of scripts/emit.sh resolved the main checkout through git\'s '
+          'common directory, so {the_payloads} queued in that checkout and sent by its next real emit. ')
+ ID913 = ('The id 913 was read from the Linux checkout\'s .session-number, that seat\'s working label at the time; '
+          '{they} to neither the Mac seat\'s session 913 nor the Linux seat\'s work. ')
+@@ -140,7 +144,10 @@
+          + CAUSE.format(the_payloads='the payloads were')
+          + 'The local log shows eight payloads queued and then sent in one flush; the payload copies kept beside it carry '
+            'session id 913 four times, 916 twice and 917 twice, and each session id has its own follow-up. The original '
+-           'events remain part of the record. Removing them from the public event store is the owner\'s decision.')
++           'events were not deleted by this merge: six of the eight were in the public feed when it was read back on '
++           '2026-10-04 (merge record), none is in this repository\'s JOURNAL/events archive, and copies of the '
++           'eight payloads are kept under META/s913-mac-merge/understand2/X1a/incident/main-JOURNAL-events/. '
++           'Removing them from the public event store is the owner\'s decision.')
+     write(f'{n}-test-events-{sid}-correction-followup.input.json', base(
+         'followup', f'test-events-{sid}-correction-followup-s917', investigation_id=INV,
+         subject={'kind': 'event', 'session_id': sid, 'target': 'observed', 'type': 'note'},
+@@ -164,8 +171,11 @@
+     s = (f'Correction. This note event (session id {sid}, target "observed", message "This is an actual test '
+          f'observation", timestamp {ts}) is a payload of the regression test tests/test-emission-identity.py. It records '
+          f'no observation and no work in session {sid}. ' + who + CAUSE.format(the_payloads='the payload was')
+-         + 'Seven more payloads of the same run were queued with it. The original event remains part of the record. '
+-           'Removing it from the public event store is the owner\'s decision.')
++         + 'Seven more payloads of the two runs were queued with it. The original event was not deleted by this '
++           'merge: it was in the public feed when the feed was read back on 2026-10-04 (merge record), it is not in '
++           'this repository\'s JOURNAL/events archive, and a copy of its payload is kept under '
++           'META/s913-mac-merge/understand2/X1a/incident/main-JOURNAL-events/. Removing it from the public event '
++           'store is the owner\'s decision.')
+     write(f'alt-event-by-id/a{i}-test-event-{sid}-{eid[:8]}-correction-followup.input.json', base(
+         'followup', f'test-event-{eid[:8]}-correction-followup-s917', investigation_id=INV,
+         subject={'kind': 'event', 'id': eid}, status='revised', summary=s, evidence=EVID))
+@@ -175,7 +185,7 @@
+     'followup', 'spectral-support-two-proofs-followup-s917', investigation_id=INV,
+     subject={'kind': 'investigation', 'id': INV}, status='answered',
+     summary=(
+-        'A second result both seats proved independently after session 912: the retirement of the spectral-support '
++        'A second result both seats proved, each without the other line\'s commits, after session 912: the retirement of the spectral-support '
+         'axiom mathlib_debt_spectralMeasure_vanishes_off_spectrum to a theorem of the same name and statement. The Mac '
+         'seat was first by commit date (32aa06acd, 2026-09-27); the Linux seat followed on 2026-09-29 (460a785f1), '
+         'before it had fetched the Mac line\'s commit. In the merged tree the theorem\'s body is the Linux proof through '
+@@ -189,3 +199,20 @@
+         {'label': 'The Linux seat\'s proof, section 10',
+          'path': 'PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean'},
+         MR]))
++
++# 08 -- PROPOSED by R3-verify: the claim on number 917 as an open decision ------
++# An open decision is printed in every briefing on both seats (scripts/extract-carryforward.py,
++# pending_decisions); a follow-up is not. Submit only if the orchestrator adopts it.
++write('proposed/08-session-917-allocation-decision.input.json', base(
++    'decision', 'session-917-allocation-s917', investigation_id=INV,
++    decision_id='session-917-allocation', status='open',
++    text=(
++        'Session number 917 is taken by the Linux seat\'s open session (its work labelled s913; numbering map in '
++        'investigation two-seat-merge-2026-10-05). Nothing mechanical holds the number: scripts/start-session.sh '
++        'allocates the highest JOURNAL/session-N.md plus one, which is 917 on either seat until '
++        'JOURNAL/session-917.md is committed. Until a follow-up to this decision records that session 917 is closed, '
++        'a session started on another seat from the merged tree would also be numbered 917. Should the other seat '
++        'wait for that close-out, or take 918 by hand?'),
++    falsifier=('A journal, capsule or heartbeat for session 917 written by a seat other than the Linux seat before '
++               'the Linux seat closes its session 917.'),
++    evidence=[MR, {'label': 'The allocator (lines 64-74)', 'path': 'scripts/start-session.sh'}]))

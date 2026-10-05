@@ -1,0 +1,13 @@
+EXPERIMENT: scripts/sorry-scan.sh (39e63df19 version) run ALONE on a scratch export of 39e63df19 (PhysProof/ + its committed .sorry-db), outside every worktree.
+top-level keys before/after: ['generated', 'meta', 'nodes', 'sorrys', 'stats'] ['generated', 'meta', 'nodes', 'sorrys', 'stats']
+stats changed keys: {'done_source': ('classify-proof-kind.py (s837, prop-2026-08-12-011)', None), 'done_scanner_raw': (663, None), 'done': (649, 663)}
+meta before/after equal: True
+records before/after: 864 864  keys equal: True
+fields LOST by the scan (field: records): {'proof_kind': 39}
+  by (field, status): {('proof_kind', 'permanent'): 32, ('proof_kind', 'open'): 7}
+  examples of lost proof_kind: [('theorem sun_alphabetization_closure_open', 'permanent', 'permanent'), ('theorem sun_honest_classifier_absent', 'permanent', 'permanent'), ('theorem sun_empirical_self_coupling_open', 'permanent', 'permanent'), ('theorem smm_convergence_unexhibited', 'permanent', 'permanent')]
+fields changed: {}
+fields gained: {}
+proof_kind present before on statuses: {'done': 824, 'permanent': 32, 'open': 7}
+proof_kind present after  on statuses: {'done': 824}
+nodes equal: True

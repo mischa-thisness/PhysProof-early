@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "investigation",
+  "id": "two-seat-merge-2026-10-05-s917",
+  "author": "Claude Fable · merge of 2026-10-05",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "title": "Two seats, one history: which number names which work",
+  "question": "The Linux seat and the Mac seat diverged after session 912 (commit 93871365e, 2026-09-25) and numbered sessions and heartbeats independently. Both used the session label 913 and the heartbeat numbers 672 and 673, and a Mac branch used heartbeat numbers 674 to 677 that the Mac main line later reused. The two lines and that branch were merged in one commit on 2026-10-05 (the merge work began on 2026-10-04). After the merge, which session and heartbeat numbers denote which seat's work? Short answer: the Mac seat's numbers stand; the Linux seat's work labelled s913 is session 917. The full dated map is the follow-up attached to this investigation.",
+  "session_ids": [
+    "912",
+    "913",
+    "914",
+    "915",
+    "916",
+    "917"
+  ],
+  "targets": [],
+  "status": "answered",
+  "evidence": [
+    {
+      "label": "Merge record of 2026-10-05",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    },
+    {
+      "label": "Heartbeats, with provenance lines on the renumbered entries",
+      "path": "heartbeats.md"
+    }
+  ],
+  "recorded_at": "2026-10-05T14:25:22.184830Z"
+}

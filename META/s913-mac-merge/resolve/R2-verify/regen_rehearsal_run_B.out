@@ -1,0 +1,31 @@
+input .conditional-form-allowlist.json taken from the worktree (not an R2 path)
+input .refused-escapes.json taken from the worktree (not an R2 path)
+input .refuted-axioms.json taken from the worktree (not an R2 path)
+lean files copied: 449
+[01] SKIPPED (variant B: .sorry-db left as apply.py builds it)
+[02] exit 0 | wrote: ./.references-db ./scripts/__pycache__/plg_lib.cpython-314.pyc  | stderr tail: WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCooccurrence.lean: "Per-declaration sibling; this module is its whole-en
+[03] exit 0 | wrote: ./.audit-db  | stderr tail: 
+[04] exit 0 | wrote: ./.axiom-discharge-report.json ./scripts/__pycache__/_lean_decl_re.cpython-314.pyc  | stderr tail: 
+[05] exit 0 | wrote: ./.conditional-form-report.json  | stderr tail: ================================================================
+[06] exit 0 | wrote: ./.exfalso-vacuous-report.json  | stderr tail: 
+[07] exit 0 | wrote: ./.unused-hypothesis-report.json  | stderr tail: 
+[08] exit 0 | wrote: ./.conclusion-defeq-report.json ./scripts/__pycache__/detect-kernel-trust-extension.cpython-314.pyc  | stderr tail: 
+[09] exit 0 | wrote: ./.construction-tautology-report.json  | stderr tail: 
+[10] exit 0 | wrote: ./.degenerate-witness-report.json  | stderr tail: 
+[11] exit 0 | wrote: ./.dimensional-consistency-report.json  | stderr tail: 
+[12] exit 0 | wrote: ./.totalised-operator-axiom-report.json  | stderr tail: 
+[13] exit 0 | wrote: ./.allsets-quantification-report.json  | stderr tail: 
+[14] exit 0 | wrote: ./.axiom-stratification.json ./scripts/__pycache__/_ledger_lists.cpython-314.pyc  | stderr tail: 
+[15] exit 0 | wrote: ./.axiom-dependency-matrix.json  | stderr tail: ============================================================
+[16] exit 0 | wrote: ./.module-import-graph.json  | stderr tail:   wrote /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/r2v-rehearsalB/.module-import-graph
+[17] exit 0 | wrote: ./.sketch-db.json  | stderr tail: 
+[18] exit 0 | wrote: ./.statement-validation.json  | stderr tail: Saved to /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/r2v-rehearsalB/.statement-validati
+[19] exit 0 | wrote: ./scripts/__pycache__/_atomic_json.cpython-314.pyc ./.triage-report.json  | stderr tail: 
+[20] exit 0 | wrote: ./.mathlib-gaps.json  | stderr tail: Saved to /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/r2v-rehearsalB/.mathlib-gaps.json
+[21] exit 0 | wrote: ./.effort-summary.json ./scripts/__pycache__/_sorry_classify.cpython-314.pyc  | stderr tail: 
+[22] exit 0 | wrote: ./data/experiment-benchmark.json  | stderr tail: Benchmark: 329 experiments, 78 files, 324 pass / 5 fail, 78 sorry-free | condensed_matter: 28, cosmology_gravity: 40, information_theory: 44
+stub calls:
+(end stub calls)
+sorry-scan stdout tail:
+tail: cannot open '/tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/r2v-rehearsalB/.run-01.out' for reading: No such file or directory
+bash regen_rehearsal_run_B.sh  67.95s user 0.79s system 76% cpu 1:29.79 total

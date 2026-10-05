@@ -1,0 +1,5 @@
+@PhysProof.BorelPVM.unbOperatorB : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → PhysProof.BorelPVM H → (f : ℝ → ℂ) → Measurable f → PhysProof.UnboundedOperator H
+EXIT 0 ELAPSED 1s

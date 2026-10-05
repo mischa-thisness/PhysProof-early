@@ -1,0 +1,21 @@
+--- a/apply.py
++++ b/apply.py
+@@ -324,11 +324,15 @@
+     lab, p1, p2 = marker_patterns(label)
+     body_at = m.end()
+     spans = []
+-    for mm in p1.finditer(line, body_at):
++    sep = line.find(b" | ", body_at)
++    # R2-verify fix m1: the message of a `figure` event is an SVG document (authored art). The
++    # session-identity readers take the id from the TARGET field first, so only the target is a
++    # marker there; the caption text inside the SVG stays as drawn (as R3 leaves the session SVGs).
++    scan_end = sep if (line[11:body_at] == b"figure | " and sep != -1) else len(line)
++    for mm in p1.finditer(line, body_at, scan_end):
+         spans.append((mm.end() - len(lab), mm.end(), "F1 session_%d" % label))
+-    for mm in p2.finditer(line, body_at):
++    for mm in p2.finditer(line, body_at, scan_end):
+         spans.append((mm.end() - len(lab), mm.end(), "F2 session %d" % label))
+-    sep = line.find(b" | ", body_at)
+     if sep != -1:
+         target = line[body_at:sep]
+         if target == lab:

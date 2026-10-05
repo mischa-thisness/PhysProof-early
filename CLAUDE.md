@@ -1,5 +1,15 @@
 # PhysProof: Physics, Computation, and Information — Formalized
 
+## Shared session continuity — Claude Fable and Codex
+
+Read [docs/SESSION-CONTINUITY.md](docs/SESSION-CONTINUITY.md) at every session
+start, before dispatch or proof work, alongside DIRECTIVES.md. The user's
+2026-10-04 s916 directive establishes attributed meaningful live updates,
+reflective heartbeats, authored outcome capsules, evidence-backed decision
+followups and immutable history for all future agents. From session 916 run
+`python3 scripts/session-record.py check --session N` before closeout. Quantity
+scores are historical observations, never quality floors.
+
 ## Project Identity
 
 You are building **PhysProof**, a Lean4 library that formalizes the
@@ -284,7 +294,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-09-25T19:24:05-06:00 -->
+<!-- Last updated: 2026-10-04T17:15:26-06:00 -->
 
 ## Current Project State
 
@@ -317,14 +327,12 @@ Build completed successfully.
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       912 sessions
+       916 sessions
 
 ### Next Priority
-1. **Land the Borel-grade unbounded calculus, Units 0–3 of `META/s912-unbounded-scope/PLAN.md`.**
-   New leaf `BorelGradeUnbounded.lean`, importing BorelGradeCalculus + SpectralUniqueness.
-   Place it below StonesTheorem, and move the Fatou half of the clamp domain down from
-   StonesTheorem. Units 1–3 go in one commit so `unbOperatorB` is born identified with
-   `pvmUnbOperator` and the clamp calculus. Re-run the probes after a full build first;
-   use `lake build` in a worktree for the two-file change.
-2. **Probe the Borel-grade support lemma** (resolvent point ⇒ E(band) = 0) before claiming
-- …(truncated — see latest journal)
+Use one coordinator to reserve a session number and publish shared state.
+Claude Fable, Codex, and delegated contributors should use that explicit
+session identity and their own author identity, emit meaningful observations,
+and append evidence-backed outcomes to existing decisions. A future session's
+closeout checks its authored capsule rather than inventing one from statistics.
+Length, bullet count, and prediction count do not establish journal quality.

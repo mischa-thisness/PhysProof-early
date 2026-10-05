@@ -1,0 +1,137 @@
+instrument: extracted readers
+  ok   superend mark_phase() extracted
+  ok   superend sync block extracted
+  ok   superend E_srht marking extracted
+  ok   superend ledger row + E_srht label extracted
+  ok   end-session report block extracted
+case 1: remote not configured
+  ok   last line is 'SRHT_FAIL: remote-not-configured'  (got: SRHT_FAIL: remote-not-configured)
+  ok   exit 1 (got 1)
+  ok   exactly one SRHT_FAIL line
+  ok   failure output never says synced / up to date
+  ok   end-session prints the cause tag  (got:   SourceHut: SRHT_FAIL: remote-not-configured)
+  ok   E_srht WARN  (got: WARN)
+  ok   E_srht detail is the cause key  (got: remote-not-configured)
+  ok   ledger row shows the cause key 'remote-not-conf'  (row: ║  [WARN] Push sr.ht mirror        remote-not-configured)
+  ok   ledger row asserts no SSH cause
+  ok   superend console names the tag
+case 2: push lands, mirror verified (decoys present)
+  ok   last line is 'SourceHut synced (verified 6fa046e12)'  (got: SourceHut synced (verified 6fa046e12))
+  ok   exit 0
+  ok   no SRHT_FAIL line on success
+  ok   end-session reports synced
+  ok   E_srht PASS / synced  (got: PASS / synced)
+  ok   superend tee log is complete (nothing after the success line)
+  ok   A main == c3
+case 3: already up to date, still verified
+  ok   last line is 'SourceHut already up to date (verified 6fa046e12)'  (got: SourceHut already up to date (verified 6fa046e12))
+  ok   exit 0
+  ok   no SRHT_FAIL line on success
+  ok   end-session reports synced
+  ok   E_srht PASS / synced  (got: PASS / synced)
+  ok   superend tee log is complete (nothing after the success line)
+case 4: rewind guard refuses a diverged mirror
+  ok   last line is 'SRHT_FAIL: rewind-guard-refused (sourcehut/main not ancestor of main)'  (got: SRHT_FAIL: rewind-guard-refused (sourcehut/main not ancestor of main))
+  ok   exit 1 (got 1)
+  ok   exactly one SRHT_FAIL line
+  ok   failure output never says synced / up to date
+  ok   end-session prints the cause tag  (got:   SourceHut: SRHT_FAIL: rewind-guard-refused (sourcehut/main not ancestor of main))
+  ok   E_srht WARN  (got: WARN)
+  ok   E_srht detail is the cause key  (got: rewind-guard-refused (sourcehut/main not ancestor of main))
+  ok   ledger row shows the cause key 'rewind-guard-re'  (row: ║  [WARN] Push sr.ht mirror        rewind-guard-refused (sou)
+  ok   ledger row asserts no SSH cause
+  ok   superend console names the tag
+  ok   A main untouched (still the side commit)
+  ok   ledger row says rewind-guard-refused
+case 5: FORCE_MIRROR=1 overrides the guard
+  ok   last line is 'SourceHut synced (verified 6fa046e12)'  (got: SourceHut synced (verified 6fa046e12))
+  ok   exit 0
+  ok   no SRHT_FAIL line on success
+  ok   end-session reports synced
+  ok   E_srht PASS / synced  (got: PASS / synced)
+  ok   superend tee log is complete (nothing after the success line)
+  ok   A main rewound to c3
+case 6: push fails (unreachable remote)
+  ok   last line is 'SRHT_FAIL: push rc=128: fatal: *'  (got: SRHT_FAIL: push rc=128: fatal: '/tmp/tmp.fXEtQgHwai/fx/nonexistent.git' does not appear to be a git repository)
+  ok   exit 1 (got 1)
+  ok   exactly one SRHT_FAIL line
+  ok   failure output never says synced / up to date
+  ok   end-session prints the cause tag  (got:   SourceHut: SRHT_FAIL: push rc=128: fatal: '/tmp/tmp.fXEtQgHwai/fx/nonexistent.git' does not appear to be a git repository)
+  ok   E_srht WARN  (got: WARN)
+  ok   E_srht detail is the cause key  (got: push rc=128: fatal: '/tmp/tmp.fXEtQgHwai/fx/nonexistent.git' does not appear to be a git repository)
+  ok   ledger row shows the cause key 'push rc=128: fa'  (row: ║  [WARN] Push sr.ht mirror        push rc=128: fatal: '/tmp)
+  ok   ledger row asserts no SSH cause
+  ok   superend console names the tag
+  ok   SSH-key hint kept as a hint line
+  ok   fetch failure is reported, not swallowed
+case 7: lease rejected (guard used a stale cached ref)
+  ok   last line is 'SRHT_FAIL: push rc=1: ! \[rejected\]* \(stale info\)'  (got: SRHT_FAIL: push rc=1: ! [rejected] 6fa046e1262f3c33b02c61f81c139d5b27c518a3 -> main (stale info))
+  ok   exit 1 (got 1)
+  ok   exactly one SRHT_FAIL line
+  ok   failure output never says synced / up to date
+  ok   end-session prints the cause tag  (got:   SourceHut: SRHT_FAIL: push rc=1: ! [rejected] 6fa046e1262f3c33b02c61f81c139d5b27c518a3 -> main (stale info))
+  ok   E_srht WARN  (got: WARN)
+  ok   E_srht detail is the cause key  (got: push rc=1: ! [rejected] 6fa046e1262f3c33b02c61f81c139d5b27c518a3 -> main (stale info))
+  ok   ledger row shows the cause key 'push rc=1: ! [r'  (row: ║  [WARN] Push sr.ht mirror        push rc=1: ! [rejected] 6)
+  ok   ledger row asserts no SSH cause
+  ok   superend console names the tag
+  ok   A main untouched
+case 8: push reports success but the mirror does not match
+  ok   last line is 'SRHT_FAIL: mirror-mismatch remote=3d1480f4e273afaaf2573485ba24410c44792488 local=6fa046e12'  (got: SRHT_FAIL: mirror-mismatch remote=3d1480f4e273afaaf2573485ba24410c44792488 local=6fa046e12)
+  ok   exit 1 (got 1)
+  ok   exactly one SRHT_FAIL line
+  ok   failure output never says synced / up to date
+  ok   end-session prints the cause tag  (got:   SourceHut: SRHT_FAIL: mirror-mismatch remote=3d1480f4e273afaaf2573485ba24410c44792488 local=6fa046e12)
+  ok   E_srht WARN  (got: WARN)
+  ok   E_srht detail is the cause key  (got: mirror-mismatch remote=3d1480f4e273afaaf2573485ba24410c44792488 local=6fa046e12)
+  ok   ledger row shows the cause key 'mirror-mismatch'  (row: ║  [WARN] Push sr.ht mirror        mirror-mismatch remote=3d)
+  ok   ledger row asserts no SSH cause
+  ok   superend console names the tag
+  ok   the push itself landed (A main == c3)
+case 9: no-op push is verified too
+  ok   last line is 'SRHT_FAIL: mirror-mismatch remote=3d1480f4e273afaaf2573485ba24410c44792488 local=6fa046e12'  (got: SRHT_FAIL: mirror-mismatch remote=3d1480f4e273afaaf2573485ba24410c44792488 local=6fa046e12)
+  ok   exit 1 (got 1)
+  ok   exactly one SRHT_FAIL line
+  ok   failure output never says synced / up to date
+  ok   end-session prints the cause tag  (got:   SourceHut: SRHT_FAIL: mirror-mismatch remote=3d1480f4e273afaaf2573485ba24410c44792488 local=6fa046e12)
+  ok   E_srht WARN  (got: WARN)
+  ok   E_srht detail is the cause key  (got: mirror-mismatch remote=3d1480f4e273afaaf2573485ba24410c44792488 local=6fa046e12)
+  ok   ledger row shows the cause key 'mirror-mismatch'  (row: ║  [WARN] Push sr.ht mirror        mirror-mismatch remote=3d)
+  ok   ledger row asserts no SSH cause
+  ok   superend console names the tag
+case 10: no refs/heads/main on the mirror, decoys AT the local sha
+  ok   last line is 'SRHT_FAIL: mirror-mismatch remote=none local=6fa046e12'  (got: SRHT_FAIL: mirror-mismatch remote=none local=6fa046e12)
+  ok   exit 1 (got 1)
+  ok   exactly one SRHT_FAIL line
+  ok   failure output never says synced / up to date
+  ok   end-session prints the cause tag  (got:   SourceHut: SRHT_FAIL: mirror-mismatch remote=none local=6fa046e12)
+  ok   E_srht WARN  (got: WARN)
+  ok   E_srht detail is the cause key  (got: mirror-mismatch remote=none local=6fa046e12)
+  ok   ledger row shows the cause key 'mirror-mismatch'  (row: ║  [WARN] Push sr.ht mirror        mirror-mismatch remote=no)
+  ok   ledger row asserts no SSH cause
+  ok   superend console names the tag
+case 11: verification unreachable
+  ok   last line is 'SRHT_FAIL: verify-unreachable'  (got: SRHT_FAIL: verify-unreachable)
+  ok   exit 1 (got 1)
+  ok   exactly one SRHT_FAIL line
+  ok   failure output never says synced / up to date
+  ok   end-session prints the cause tag  (got:   SourceHut: SRHT_FAIL: verify-unreachable)
+  ok   E_srht WARN  (got: WARN)
+  ok   E_srht detail is the cause key  (got: verify-unreachable)
+  ok   ledger row shows the cause key 'verify-unreacha'  (row: ║  [WARN] Push sr.ht mirror        verify-unreachable)
+  ok   ledger row asserts no SSH cause
+  ok   superend console names the tag
+  ok   the push itself landed
+case 12: a commit lands on main during the push
+  ok   last line is 'SourceHut synced (verified 6fa046e12)'  (got: SourceHut synced (verified 6fa046e12))
+  ok   exit 0
+  ok   no SRHT_FAIL line on success
+  ok   end-session reports synced
+  ok   E_srht PASS / synced  (got: PASS / synced)
+  ok   superend tee log is complete (nothing after the success line)
+  ok   instrument: the concurrent commit really moved local main
+  ok   A main == the sha that was pushed and verified
+case 13: superend reads the tag even if a line follows it
+  ok   E_srht WARN / stub-cause  (got: WARN / stub-cause)
+
+sourcehut-sync-selftest: all checks pass

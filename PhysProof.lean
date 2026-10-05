@@ -168,6 +168,7 @@ import PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction
 import PhysProof.Analysis.SpectralTheory.BoundedTransformLift
 import PhysProof.Analysis.SpectralTheory.SpectralUniqueness
 import PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
+import PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport
 import PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration
 import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
 
@@ -866,6 +867,7 @@ assert_no_sorry PhysProof.pvmUnbFunctionalCalculus_eq_lift
 assert_no_sorry PhysProof.diagOpMax_eq_unbOperatorB
 
 assert_pure_kernel PhysProof.BorelPVM.integralBoundedB_eq_offDiagOpB
+assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_tendsto_strong
 assert_pure_kernel PhysProof.BorelPVM.unbOperatorB
 assert_pure_kernel PhysProof.BorelPVM.inner_unbOpB
 assert_pure_kernel PhysProof.BorelPVM.spectral_theoremB_operator
@@ -954,6 +956,52 @@ assert_pure_kernel PhysProof.BorelPVM.stoneGroupB
 assert_pure_kernel PhysProof.BorelPVM.generator_stoneGroupB
 assert_pure_kernel PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq
 assert_pure_kernel PhysProof.spectralUnitaryGroup_eq_stoneUnitaryB
+
+-- ============================================================
+-- Mac line (sourcehut/main, 2026-09-27 .. 2026-10-04): the pins its root made
+-- ============================================================
+-- The Mac seat built the same targets on its own line and pinned its own headline
+-- set from this root. Its pins that repeat a line above were dropped at the merge
+-- (20 exact duplicates, including both `assert_axiom_retired` lines); the lines
+-- below are the ones this file did not already carry.
+-- `BorelSpectralSupport.lean` is the Mac line's independent proof of supp(E) ⊆ σ(T):
+-- the statements of BorelGradeUnbounded.lean §10 under distinct names, plus the
+-- retired theorem without its redundant `a < b`. The retired theorem above is
+-- proved from §10; both proofs are pinned.
+-- `diagOpMax_representsBW` is this line's name for the Mac line's `diag_representsBW`
+-- (same statement, same proof term); the Mac name is kept as an alias of it, and both
+-- are pinned.
+-- Not carried: `assert_not_axiom PhysProof.stones_theorem_unconditional uses
+-- PhysProof.stones_theorem_bijection_nontrivial_axiom`. Its second argument is a
+-- theorem on both lines, and `assert_not_axiom` reads axiom closures only, so it
+-- passes whatever the first argument rests on; `assert_axiom_retired` and
+-- `assert_pure_kernel PhysProof.stones_theorem_unconditional` above carry its intent.
+assert_pure_kernel PhysProof.BorelPVM.eq_unbOperatorB_of_representsBW
+assert_pure_kernel PhysProof.BorelPVM.norm_unbOpB_sq
+assert_pure_kernel PhysProof.BorelPVM.idOp_eq_unbOperatorB_dirac_one
+assert_pure_kernel PhysProof.BorelPVM.idOp_ne_unbOperatorB_dirac_neg
+assert_pure_kernel PhysProof.integrable_sq_of_bddAbove_clampIntegrals
+assert_pure_kernel PhysProof.SpectralMeasure.representsBW_toBorelPVM
+assert_pure_kernel PhysProof.SpectralMeasure.representsBorel_of_structure
+assert_pure_kernel PhysProof.diagOpMax_representsBW
+assert_pure_kernel PhysProof.diag_representsBW
+assert_pure_kernel PhysProof.BorelPVM.local_proj_zero_of_resolvent
+assert_pure_kernel PhysProof.SpectralMeasure.proj_eq_zero_of_off_spectrum
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.generator_injective
+assert_pure_kernel PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq
+assert_pure_kernel PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply_generator
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.exists_full_domain_nonzero_generator
+assert_pure_kernel PhysProof.BorelPVM.unitaryGroup
+assert_pure_kernel PhysProof.BorelPVM.unitaryGroup_generator
+assert_pure_kernel PhysProof.BorelPVM.mem_unitaryGroup_generator_domain
+assert_pure_kernel PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension
+assert_pure_kernel PhysProof.stones_theorem_forward_nativeBorel
+-- The Mac line's operator and group ARE this line's (both `rfl`): one object, two names.
+assert_pure_kernel PhysProof.BorelPVM.expOp_eq_stoneOpB
+assert_pure_kernel PhysProof.BorelPVM.unitaryGroup_eq_stoneGroupB
 
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):

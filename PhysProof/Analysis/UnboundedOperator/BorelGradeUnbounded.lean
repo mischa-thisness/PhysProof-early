@@ -1354,6 +1354,30 @@ theorem diagOpMax_eq_unbOperatorB (lam : ℕ → ℝ) :
   BorelPVM.eq_unbOperatorB_of_representsBW _ (diagOpMax_isSelfAdjoint_direct lam) _
     (diagOpMax_representsBW lam (diagOpMax_isSelfAdjoint_direct lam))
 
+open UnboundedOperator in
+/-- POSITIVE CONTROL for §9, ported from the Mac seat (commit 6f4e0e1d2, 2026-09-27), where it closed
+`DiagonalRepresents.lean`: the representation witness is inhabited by an operator with a
+PROPER domain. At the symbol `n ↦ n` the maximal diagonal operator carries the
+`RepresentsBW` tie and its domain is not all of `ℓ²`, so the model the identification is
+exhibited on is unbounded in the kernel's sense, not only in this section's prose. -/
+example : BoundedTransformLift.RepresentsBW
+    (diagOpMax (fun n : ℕ => (n : ℝ)))
+    (diagOpMax_isSelfAdjoint_direct (fun n : ℕ => (n : ℝ)))
+    (diagPVM stdHilbertBasis (fun n : ℕ => (n : ℝ))).toBorelPVM ∧
+    (diagOpMax (fun n : ℕ => (n : ℝ))).domain ≠ ⊤ :=
+  ⟨diagOpMax_representsBW _ (diagOpMax_isSelfAdjoint_direct _),
+    diagOpMax_natCast_domain_ne_top⟩
+
+open UnboundedOperator in
+/-- The Mac seat's name for `diagOpMax_representsBW`: same statement, same proof term, declared
+there in `DiagonalRepresents.lean` (commit 6f4e0e1d2, 2026-09-27) and public under this name
+on the Mac line since then; the two lines were merged on 2026-10-05. Kept as an alias so the name keeps resolving;
+`diagOpMax_representsBW` is the declaration the rest of the library uses. -/
+theorem diag_representsBW (lam : ℕ → ℝ) (hsa : (diagOpMax lam).IsSelfAdjoint) :
+    BoundedTransformLift.RepresentsBW (diagOpMax lam) hsa
+      (diagPVM stdHilbertBasis lam).toBorelPVM :=
+  diagOpMax_representsBW lam hsa
+
 section DiagonalOnBasis
 
 variable {ι : Type*} [Nonempty ι]
@@ -2419,6 +2443,7 @@ assert_no_sorry PhysProof.SpectralMeasure.representsBorel_of_structure
 assert_no_sorry PhysProof.pvmUnbFunctionalCalculus_eq_unbOperatorB
 assert_no_sorry PhysProof.pvmUnbFunctionalCalculus_eq_lift
 assert_no_sorry PhysProof.diagOpMax_representsBW
+assert_no_sorry PhysProof.diag_representsBW
 assert_no_sorry PhysProof.diagOpMax_eq_unbOperatorB
 assert_no_sorry PhysProof.BorelPVM.unbDomainB_eq_top_of_bounded
 assert_no_sorry PhysProof.BorelPVM.unbOperatorB_eq_ofContinuousLinearMap

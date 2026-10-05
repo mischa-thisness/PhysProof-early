@@ -1,0 +1,78 @@
+shell-init: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+chdir: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+== case 1: no .session-number, no vars, type=note
+emit.sh: WARNING — PHYSPROOF_DASH_URL not set; events land in activity.log only.
+emit.sh: WARNING — PHYSPROOF_SYNC_KEY not set; events land in activity.log only.
+emit.sh: (set via .env or environment; this warning prints once per process.)
+rc=0
+== case 2: .session-number=913, no vars (what this seat records today)
+emit.sh: WARNING — PHYSPROOF_DASH_URL not set; events land in activity.log only.
+emit.sh: WARNING — PHYSPROOF_SYNC_KEY not set; events land in activity.log only.
+emit.sh: (set via .env or environment; this warning prints once per process.)
+rc=0
+== case 3: telemetry types (daemon path): context / inverter / limits
+emit.sh: WARNING — PHYSPROOF_DASH_URL not set; events land in activity.log only.
+emit.sh: WARNING — PHYSPROOF_SYNC_KEY not set; events land in activity.log only.
+emit.sh: (set via .env or environment; this warning prints once per process.)
+rc=0
+emit.sh: WARNING — PHYSPROOF_DASH_URL not set; events land in activity.log only.
+emit.sh: WARNING — PHYSPROOF_SYNC_KEY not set; events land in activity.log only.
+emit.sh: (set via .env or environment; this warning prints once per process.)
+rc=0
+emit.sh: WARNING — PHYSPROOF_DASH_URL not set; events land in activity.log only.
+emit.sh: WARNING — PHYSPROOF_SYNC_KEY not set; events land in activity.log only.
+emit.sh: (set via .env or environment; this warning prints once per process.)
+rc=0
+== case 4: explicit identity via env
+emit.sh: WARNING — PHYSPROOF_DASH_URL not set; events land in activity.log only.
+emit.sh: WARNING — PHYSPROOF_SYNC_KEY not set; events land in activity.log only.
+emit.sh: (set via .env or environment; this warning prints once per process.)
+rc=0
+== case 5: flags instead of env
+emit.sh: WARNING — PHYSPROOF_DASH_URL not set; events land in activity.log only.
+emit.sh: WARNING — PHYSPROOF_SYNC_KEY not set; events land in activity.log only.
+emit.sh: (set via .env or environment; this warning prints once per process.)
+rc=0
+== case 6: empty message (old emitter: exit 0)
+emit.sh: WARNING — PHYSPROOF_DASH_URL not set; events land in activity.log only.
+emit.sh: WARNING — PHYSPROOF_SYNC_KEY not set; events land in activity.log only.
+emit.sh: (set via .env or environment; this warning prints once per process.)
+session-record: message must be nonempty bounded text
+emit.sh: ERROR — event archive failed; no network delivery attempted
+rc=1
+== case 7: bad session id in env
+emit.sh: WARNING — PHYSPROOF_DASH_URL not set; events land in activity.log only.
+emit.sh: WARNING — PHYSPROOF_SYNC_KEY not set; events land in activity.log only.
+emit.sh: (set via .env or environment; this warning prints once per process.)
+session-record: session_id must be a safe ASCII identifier
+emit.sh: ERROR — event archive failed; no network delivery attempted
+rc=1
+== case 8: message containing ESC control char
+emit.sh: WARNING — PHYSPROOF_DASH_URL not set; events land in activity.log only.
+emit.sh: WARNING — PHYSPROOF_SYNC_KEY not set; events land in activity.log only.
+emit.sh: (set via .env or environment; this warning prints once per process.)
+session-record: message must be nonempty bounded text
+emit.sh: ERROR — event archive failed; no network delivery attempted
+rc=1
+== archive tree
+JOURNAL/activity.log
+JOURNAL/events/913/53bfa1fe-ae84-4737-8d2d-77a68f39d602.json
+JOURNAL/events/913m/0eddda01-85be-4a9d-91fc-4c0aa0f29a2c.json
+JOURNAL/events/917/251520de-9ac8-42a6-8229-8f4bc88f8f14.json
+JOURNAL/events/_unassigned/19eeff2d-97fd-45f3-8e09-54d7a743a278.json
+== archived payloads
+events/913 {'type': 'strategy', 'channel': 'activity', 'session_id': '913', 'investigation_id': None, 'agent': None, 'attribution': 'explicit', 'timestamp': '2026-10-04T23:54:22.233957+00:00', 'branch': '', 'git_hash': ''}
+events/913m {'type': 'strategy', 'channel': 'activity', 'session_id': '913m', 'investigation_id': None, 'agent': 'Claude Fable', 'attribution': 'explicit', 'timestamp': '2026-10-04T23:54:22.450808+00:00', 'branch': '', 'git_hash': ''}
+events/917 {'type': 'strategy', 'channel': 'activity', 'session_id': '917', 'investigation_id': 'merge-s913', 'agent': 'Claude Fable', 'attribution': 'explicit', 'timestamp': '2026-10-04T23:54:22.373007+00:00', 'branch': '', 'git_hash': ''}
+events/_unassigned {'type': 'note', 'channel': 'activity', 'session_id': None, 'investigation_id': None, 'agent': None, 'attribution': 'unassigned', 'timestamp': '2026-10-04T23:54:22.159927+00:00', 'branch': '', 'git_hash': ''}
+== activity.log
+[17:54:22] note | t1 | hello one
+[17:54:22] strategy | t2 | hello two
+[17:54:22] context |  | 100/1000
+[17:54:22] inverter |  | {"pv":1}
+[17:54:22] limits |  | 5h:1/100/0,7d:1/100/0,ts:1
+[17:54:22] strategy | t4 | hello four
+[17:54:22] strategy | t5 | hello five
+[17:54:22] pipeline_step | t6 | 
+[17:54:22] note | t7 | hello seven
+[17:54:22] note | t8 | esc [1m bold

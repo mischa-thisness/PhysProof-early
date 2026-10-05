@@ -1,0 +1,1503 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-04T22:48:10.659424+00:00",
+  "source_revision": "fa82c1040671766f7d8db3a61dba8cbed1644aa0",
+  "dividends": {
+    "status": "available",
+    "items": [
+      {
+        "id": "stone-914",
+        "label": "Session 914 · Stone correspondence",
+        "session": 914,
+        "before_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
+        "after_revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe",
+        "before_census": ".axiom-closure-census.json",
+        "after_census": ".axiom-closure-census.json",
+        "historical_census_review": {
+          "before_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
+          "after_revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe",
+          "before_source_fingerprint": "5f0078f21601d4cbe5d4cb80a882072e579d18e150d8f322a486efaee10f99e0",
+          "after_source_fingerprint": "a6ff137b802ceee0fa8b99ce540df4be4281aa037c126f9384440a0d6ad8ce0d",
+          "before_census_fingerprint": "e562a07150e5ce201a4a755188a81605b8a63968350b663dc2263ffe68e9b7b8",
+          "after_census_fingerprint": "45e5989c45f6920cc1777b13cf313eb9f4f332820e3f120019cdc1f75f3b83b1",
+          "source": {
+            "name": "Historical census pairing review",
+            "file": "META/dashboard-progress-2026-10-04/EVIDENCE.md",
+            "line": 106
+          },
+          "detail": "Retrospective pairing review: the exact committed censuses were compared with the session 913 and 914 full-build records and checked source receipts. These fingerprints pin the reviewed archive pair; the original census format did not bind a whole-source hash, so this is not a claim of an original cryptographic generation receipt. Both retained Stone statement types were reviewed as unchanged."
+        },
+        "retirement": {
+          "name": "PhysProof.stones_theorem_bijection_nontrivial_axiom",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 3271,
+          "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+        },
+        "retirement_before": {
+          "name": "PhysProof.stones_theorem_bijection_nontrivial_axiom",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 3079,
+          "revision": "261de203baf0352b53f66c94d376b93de72cc9f9"
+        },
+        "promoted_declarations": [
+          {
+            "name": "PhysProof.stones_theorem_bijection_nontrivial_axiom",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3271,
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.stones_theorem_unconditional",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3639,
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          }
+        ],
+        "limits": [
+          "The axiom and its dependent capstone both retain their original declared types. The same-name axiom-to-theorem replacement is one promotion, and the existing dependent theorem is another; new helper declarations are additions, not promotions. This comparison concerns the actual kernel census, not the unchanged historical done total.",
+          "Same authored names in kernel-scanned modules. Generated declarations are excluded. Header and local-context text changes, additions and removals are separate from promotions.",
+          "Historical census/source pairing was reviewed retrospectively and pinned to these hashes; the original census did not record a whole-source fingerprint. The textual signature guard is not elaborated-type equivalence; these milestone types were separately reviewed."
+        ],
+        "retired_axioms": [
+          {
+            "name": "PhysProof.stones_theorem_bijection_nontrivial_axiom",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3271,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          }
+        ],
+        "newly_pure": [
+          {
+            "name": "PhysProof.stones_theorem_bijection_nontrivial_axiom",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3271,
+            "kind": "theorem",
+            "promotion_kind": "axiom_to_theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.stones_theorem_unconditional",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3639,
+            "kind": "theorem",
+            "promotion_kind": "existing_declaration",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          }
+        ],
+        "reduced_assumptions": [
+          {
+            "name": "PhysProof.stones_theorem_bijection_nontrivial_axiom",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3271,
+            "kind": "theorem",
+            "removed": [
+              "PhysProof.stones_theorem_bijection_nontrivial_axiom"
+            ],
+            "added": [],
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.stones_theorem_unconditional",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3639,
+            "kind": "theorem",
+            "removed": [
+              "PhysProof.stones_theorem_bijection_nontrivial_axiom"
+            ],
+            "added": [],
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          }
+        ],
+        "regressions": [],
+        "unknown": [
+          {
+            "name": "PhysProof.OrthogonalProjection.ext_toClm",
+            "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+            "line": 847,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.UnboundedOperator.projExt",
+            "file": "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean",
+            "line": 577,
+            "kind": "lemma",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.circle_star_mul_self",
+            "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+            "line": 123,
+            "kind": "lemma",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.foldl_min_le_init",
+            "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+            "line": 169,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.foldl_min_le_of_mem",
+            "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+            "line": 176,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.foldl_min_mem_or_eq",
+            "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+            "line": 187,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.mkBitmapScanState",
+            "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean",
+            "line": 177,
+            "kind": "def",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.scaled_unitary_ct_mul",
+            "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+            "line": 138,
+            "kind": "lemma",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.scanBody",
+            "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+            "line": 372,
+            "kind": "def",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.toyMeasurement",
+            "file": "PhysProof/Validation/Falsifiability.lean",
+            "line": 147,
+            "kind": "def",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          }
+        ],
+        "assumption_changes": [
+          {
+            "name": "PhysProof.stones_theorem_bijection_nontrivial_axiom",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3271,
+            "kind": "theorem",
+            "removed": [
+              "PhysProof.stones_theorem_bijection_nontrivial_axiom"
+            ],
+            "added": [],
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.stones_theorem_unconditional",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3639,
+            "kind": "theorem",
+            "removed": [
+              "PhysProof.stones_theorem_bijection_nontrivial_axiom"
+            ],
+            "added": [],
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          }
+        ],
+        "statement_changes": [],
+        "introduced": [
+          {
+            "name": "PhysProof.BorelPVM.expFun_norm",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 2982,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.expOp",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 2986,
+            "kind": "def",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.expOp_adjoint",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3003,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.expOp_comp",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 2994,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.expOp_inner_preserving",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3009,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.expOp_strong_continuity",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3025,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.expOp_surjective",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3016,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.expOp_zero",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 2989,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.mem_unitaryGroup_generator_domain",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3172,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq",
+            "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+            "line": 583,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2",
+            "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+            "line": 625,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.stoneQuotFun_L2",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3066,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.unitaryGroup",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3056,
+            "kind": "def",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.unitaryGroup_generator",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3161,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.unitaryGroup_quotient_eq",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3095,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.BorelPVM.unitaryGroup_quotient_tendsto",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3112,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3125,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.stones_theorem_forward_nativeBorel",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3199,
+            "kind": "theorem",
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          }
+        ],
+        "removed": [],
+        "cohort": {
+          "matched": 11361,
+          "before": 11361,
+          "after": 11379,
+          "measured_unchanged_statements": 11351
+        },
+        "status": "available"
+      }
+    ],
+    "limits": []
+  },
+  "landmarks": {
+    "status": "stale",
+    "items": [
+      {
+        "id": "stone",
+        "label": "Stone correspondence",
+        "session": 914,
+        "declaration": {
+          "name": "PhysProof.stones_theorem_unconditional",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 3639
+        },
+        "summary": "Self-adjoint operators correspond bijectively to strongly continuous unitary groups, with exact generator agreement.",
+        "assumption_categories": {},
+        "limits": [
+          "An abstract Hilbert-space theorem. Real-time unitary evolution preserves norm; this does not prove a Yang–Mills mass gap or exponential decay."
+        ],
+        "annotation_status": "stale",
+        "status": "unknown",
+        "kernel_pure": null,
+        "assumption_count": null,
+        "assumptions": []
+      },
+      {
+        "id": "it-from-bit",
+        "label": "Finite It from Bit",
+        "declaration": {
+          "name": "PhysProof.it_from_bit",
+          "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+          "line": 323,
+          "kind": "theorem"
+        },
+        "summary": "For a finite natural-number spectrum and sufficient fuel, the proved Brainfuck program returns one exactly when the stated finite-gap predicate holds.",
+        "assumption_categories": {},
+        "limits": [
+          "Finite, unary-encoded spectra; fuel lower bound remains a hypothesis. It neither decides the general infinite spectral-gap problem nor proves that all physics is computable."
+        ],
+        "annotation_status": "stale",
+        "status": "unknown",
+        "kernel_pure": null,
+        "assumption_count": null,
+        "assumptions": []
+      },
+      {
+        "id": "borel-spectral",
+        "label": "Unbounded Borel spectral theorem",
+        "declaration": {
+          "name": "PhysProof.BorelPVM.spectral_theoremB_operator",
+          "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+          "line": 657,
+          "kind": "theorem"
+        },
+        "summary": "Every self-adjoint operator on a nontrivial complex Hilbert space has a unique Borel spectral representation that recovers the operator.",
+        "assumption_categories": {},
+        "limits": [
+          "A Borel PVM is indexed by measurable sets. No extension to arbitrary subsets of the real line is asserted."
+        ],
+        "annotation_status": "stale",
+        "status": "unknown",
+        "kernel_pure": null,
+        "assumption_count": null,
+        "assumptions": []
+      },
+      {
+        "id": "rich-awareness",
+        "label": "Rich structural AWARENESS",
+        "session": 706,
+        "declaration": {
+          "name": "PhysProof.Awareness.physproof_isAwareRich",
+          "file": "PhysProof/Foundations/Awareness/Rich.lean",
+          "line": 218,
+          "kind": "theorem"
+        },
+        "summary": "The concrete Brainfuck-witnessed system satisfies the four strengthened structural predicates.",
+        "assumption_categories": {},
+        "limits": [
+          "Structural closure, thermodynamic dossier, classifier coverage, and benchmark agreement. No phenomenal consciousness, sentience, moral status, or intentional agency follows; live-pipeline fidelity and the partial-recursive embedding remain separate questions."
+        ],
+        "annotation_status": "stale",
+        "status": "unknown",
+        "kernel_pure": null,
+        "assumption_count": null,
+        "assumptions": []
+      },
+      {
+        "id": "yang-mills",
+        "label": "Yang–Mills mass-gap target",
+        "declaration": {
+          "name": "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "line": 536,
+          "kind": "theorem"
+        },
+        "summary": "The formal target packages a nontrivial Wightman theory, positive mass gap, and classical-limit relation.",
+        "assumption_categories": {
+          "PhysProof.constructive_yang_mills_existence_axiom": "mathematical_debt",
+          "PhysProof.compact_simple_classification": "mathematical_debt"
+        },
+        "limits": [
+          "Axiom-discharged: the constructive-existence axiom contains the desired existence and mass-gap conclusion. This is not a proof of the Clay problem. The compact-simple classification dependency is mathematics, even though the older stratification heuristic labels it Physics Standard."
+        ],
+        "annotation_status": "stale",
+        "status": "unknown",
+        "kernel_pure": null,
+        "assumption_count": null,
+        "assumptions": []
+      },
+      {
+        "id": "free-scalar",
+        "label": "Free scalar Wightman theory",
+        "declaration": {
+          "name": "PhysProof.freeScalarField_isWightman",
+          "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+          "line": 1379,
+          "kind": "theorem"
+        },
+        "summary": "The constructed free-field package satisfies the formal Wightman interface under its explicit project axioms.",
+        "assumption_categories": {
+          "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom": "mathematical_debt",
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom": "mathematical_debt"
+        },
+        "limits": [
+          "Positive mass and the finite-particle common domain are part of the model. Remaining covariance, locality, representation, spectrum, and Fock-space assumptions must stay visible; sorry-free does not mean axiom-free."
+        ],
+        "annotation_status": "stale",
+        "status": "unknown",
+        "kernel_pure": null,
+        "assumption_count": null,
+        "assumptions": []
+      },
+      {
+        "id": "is-ought-admission",
+        "label": "Permanent is–ought admission",
+        "declaration": {
+          "name": "PhysProof.Metatheory.HonestGaps.is_implies_ought_gap",
+          "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+          "line": 144,
+          "kind": "theorem"
+        },
+        "summary": "A permanent marker records a limit the project deliberately leaves admitted.",
+        "assumption_categories": {
+          "sorryAx": "permanent_admission"
+        },
+        "limits": [
+          "The source explicitly discloses that its literal proposition admits degenerate witnesses. The sorry is a policy-protected symbolic marker, not an unsolved formal theorem or a proof that the philosophical gap is unbridgeable."
+        ],
+        "annotation_status": "stale",
+        "status": "unknown",
+        "kernel_pure": null,
+        "assumption_count": null,
+        "assumptions": []
+      }
+    ],
+    "limits": []
+  },
+  "scope_gains": {
+    "status": "stale",
+    "items": [
+      {
+        "id": "native-borel-evolution",
+        "label": "From a supplied spectral witness to a constructed evolution",
+        "session": 914,
+        "comparison_id": "stone-914",
+        "before": "The prior forward theorem required a supplied SpectralMeasure and a proof that it represented the operator at Borel grade.",
+        "after": "For any self-adjoint operator on a nontrivial Hilbert space, the native Borel spectral theorem supplies the witness and constructs its unitary group.",
+        "source": {
+          "name": "PhysProof.stones_theorem_forward_nativeBorel",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 3199,
+          "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+        },
+        "before_source": {
+          "name": "PhysProof.stones_theorem_forward_borel_unconditional",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 2418,
+          "revision": "261de203baf0352b53f66c94d376b93de72cc9f9"
+        },
+        "supporting_sources": [
+          {
+            "name": "PhysProof.BorelPVM.spectral_theoremB_operator",
+            "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+            "line": 401,
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          }
+        ],
+        "limits": [
+          "A discharged witness requirement, not a new finite-to-infinite dimension transition. Both old and new formulations were already abstract Hilbert-space statements."
+        ],
+        "status": "stale"
+      },
+      {
+        "id": "full-generator-domain",
+        "label": "The entire generator domain",
+        "session": 914,
+        "comparison_id": "stone-914",
+        "before": "Difference-quotient convergence identifies the generator on vectors with a finite spectral second moment.",
+        "after": "Maximal self-adjointness supplies the reverse inclusion: the generator is the whole unbounded spectral operator, and its domain is exactly the finite-second-moment domain.",
+        "source": {
+          "name": "PhysProof.BorelPVM.mem_unitaryGroup_generator_domain",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 3172,
+          "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+        },
+        "supporting_sources": [
+          {
+            "name": "PhysProof.BorelPVM.unitaryGroup_generator",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3161,
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          },
+          {
+            "name": "PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension",
+            "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+            "line": 3125,
+            "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+          }
+        ],
+        "limits": [
+          "This card explains the two proved steps of the native-Borel construction. Earlier supplied-witness theorems already proved mutual extensions; it does not claim earlier work only knew equality on a core."
+        ],
+        "status": "stale"
+      },
+      {
+        "id": "rich-witness-grade",
+        "label": "A stronger witness that excludes the thermostat",
+        "session": 706,
+        "before": "The declared structural predicate admits a constant-alphabetizer thermostat witness.",
+        "after": "The rich predicate adds non-degeneracy and concrete thermodynamic, classifier, and benchmark content; the real Brainfuck instance satisfies it and every thermostat extension fails it.",
+        "source": {
+          "name": "PhysProof.Awareness.declared_strictly_below_rich",
+          "file": "PhysProof/Foundations/Awareness/Rich.lean",
+          "line": 281,
+          "kind": "theorem"
+        },
+        "supporting_sources": [
+          {
+            "name": "PhysProof.Awareness.physproof_isAwareRich",
+            "file": "PhysProof/Foundations/Awareness/Rich.lean",
+            "line": 218
+          },
+          {
+            "name": "PhysProof.Awareness.physproof_isAwareRich_to_declared",
+            "file": "PhysProof/Foundations/Awareness/Rich.lean",
+            "line": 229
+          }
+        ],
+        "milestone_revision": "a3d013e38c268e36d62c06d3c22f7faf12c1776e",
+        "limits": [
+          "A proved distinction between two formal structural predicates, not a scale of consciousness. The historical introduction used a larger trust base; the current census determines today's trust status."
+        ],
+        "status": "stale"
+      },
+      {
+        "id": "plaquette-to-rectangles",
+        "label": "One plaquette becomes an actual family of closed loops",
+        "session": 895,
+        "milestone_revision": "f5fc3247c7abfff1adeac96b93a50a53d9c151ff",
+        "before": "The constructed Gibbs expectation handled a four-edge plaquette.",
+        "after": "A finite periodic lattice now carries rectangular I×J closed paths and their integral expectations, with the 1×1 rectangle proved equal to the original plaquette and the empty rectangle normalized to one.",
+        "source": {
+          "name": "PhysProof.LatticeRectangle.wilsonW_one_one",
+          "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+          "line": 205,
+          "kind": "theorem"
+        },
+        "supporting_sources": [
+          {
+            "name": "PhysProof.LatticeRectangle.rectangleLoop_isClosed",
+            "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+            "line": 262
+          },
+          {
+            "name": "PhysProof.LatticeRectangle.wilsonW_zero_zero",
+            "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+            "line": 223
+          }
+        ],
+        "limits": [
+          "A geometric and definitional extension. Positivity, an area law, continuum control, and a Yang–Mills mass gap do not follow from the norm bound or loop construction."
+        ],
+        "status": "stale"
+      },
+      {
+        "id": "calculus-identification",
+        "label": "Two constructions share their proved laws",
+        "session": 906,
+        "before": "The two bounded Borel operator constructions had separately proved properties and no theorem identifying them.",
+        "after": "A single operator identity transfers multiplicativity in one direction and the general complex-symbol adjoint law in the other.",
+        "source": {
+          "name": "PhysProof.ProjectionValuedMeasure.pvmBorelOp_eq_offDiagOp",
+          "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+          "line": 76,
+          "kind": "theorem"
+        },
+        "supporting_sources": [
+          {
+            "name": "PhysProof.ProjectionValuedMeasure.offDiagOp_mul",
+            "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+            "line": 92
+          },
+          {
+            "name": "PhysProof.ProjectionValuedMeasure.pvmBorelOp_adjoint",
+            "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+            "line": 135
+          }
+        ],
+        "milestone_revision": "054b59ccf46b4049aea04be83b0ad7e145b0480e",
+        "limits": [
+          "An identification and reuse milestone, not a larger class of spectral measures. The bounded measurable-symbol hypotheses remain."
+        ],
+        "status": "stale"
+      }
+    ],
+    "limits": []
+  },
+  "reuse": {
+    "status": "stale",
+    "items": [
+      {
+        "declaration": {
+          "name": "PhysProof.gapDetectorUnary_correct",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+          "line": 339,
+          "label": "One certified computation, several consumers",
+          "limits": "Use compiler declaration-use edges to show which consumers actually depend on unary correctness. Bitmap computations have a different trust base.",
+          "kind": "theorem"
+        },
+        "consumer_count": null,
+        "domains": [],
+        "status": "unavailable",
+        "limits": [
+          "Direct compiler constant-use references; deduplicated authored consumers, not imports or a transitive impact estimate."
+        ]
+      },
+      {
+        "declaration": {
+          "name": "PhysProof.it_from_bit",
+          "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+          "line": 323,
+          "label": "Finite computation reaches physics interfaces",
+          "limits": "Consumers inherit the finite-model scope; an import alone is not mathematical use.",
+          "kind": "theorem"
+        },
+        "consumer_count": null,
+        "domains": [],
+        "status": "unavailable",
+        "limits": [
+          "Direct compiler constant-use references; deduplicated authored consumers, not imports or a transitive impact estimate."
+        ]
+      },
+      {
+        "declaration": {
+          "name": "PhysProof.BorelPVM.spectral_theoremB_operator",
+          "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+          "line": 657,
+          "label": "Spectral representation feeds exact time evolution",
+          "limits": "Follow compiler references; proximity in the source tree is not a dependency.",
+          "kind": "theorem"
+        },
+        "consumer_count": null,
+        "domains": [],
+        "status": "unavailable",
+        "limits": [
+          "Direct compiler constant-use references; deduplicated authored consumers, not imports or a transitive impact estimate."
+        ]
+      },
+      {
+        "declaration": {
+          "name": "PhysProof.ProjectionValuedMeasure.pvmBorelOp_eq_offDiagOp",
+          "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+          "line": 76,
+          "label": "An identity makes existing laws reusable",
+          "limits": "The two directions of transferred laws are meaningful uses even within one mathematical family.",
+          "kind": "theorem"
+        },
+        "consumer_count": null,
+        "domains": [],
+        "status": "unavailable",
+        "limits": [
+          "Direct compiler constant-use references; deduplicated authored consumers, not imports or a transitive impact estimate."
+        ]
+      },
+      {
+        "declaration": {
+          "name": "PhysProof.WilsonGibbs.partitionZ_pos",
+          "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+          "line": 94,
+          "label": "A positive normalizer supports genuine expectations",
+          "limits": "Partition-function positivity is distinct from positivity of a signed observable's expectation.",
+          "kind": "theorem"
+        },
+        "consumer_count": null,
+        "domains": [],
+        "status": "unavailable",
+        "limits": [
+          "Direct compiler constant-use references; deduplicated authored consumers, not imports or a transitive impact estimate."
+        ]
+      }
+    ],
+    "limits": [
+      "Coverage and stale compiler inputs are reported; partial counts are lower bounds."
+    ]
+  },
+  "frontier": {
+    "status": "stale",
+    "items": [
+      {
+        "id": "wilson-positive-interface",
+        "label": "A Wilson expectation interface with β > 0",
+        "comparison_id": "stone-914",
+        "target": {
+          "name": "PhysProof.Constructive.WilsonLoopExpectation",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+          "line": 716,
+          "kind": "structure"
+        },
+        "prerequisites": [
+          {
+            "name": "PhysProof.LatticeRectangle.plaqExpectation_pos",
+            "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+            "line": 103,
+            "kind": "theorem",
+            "status": "unknown"
+          },
+          {
+            "name": "PhysProof.WilsonGibbs.haar_point_refutes_positivity",
+            "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
+            "line": 163,
+            "kind": "theorem",
+            "status": "unknown"
+          }
+        ],
+        "relation": "recorded",
+        "source": {
+          "name": "road-2026-08-26-003 / U4b-iii-instance-with-restriction",
+          "file": ".roads.json",
+          "line": 361
+        },
+        "pending_decision": "prop-2026-08-31-001",
+        "limits": [
+          "The registry records an interface-design decision, not a missing positivity proof. Strict positivity is proved for the specified single-plaquette SU(2) construction at β>0 and refuted at β=0; this does not supply positivity for every rectangle or a general WilsonLoopExpectation instance. Movement is compared from before session 914: both recorded prerequisites were already proved then, so this interval has no newly cleared prerequisite for this target."
+        ],
+        "cleared_count": 0,
+        "remaining_count": 0,
+        "unknown_count": 2,
+        "status": "unknown"
+      }
+    ],
+    "limits": [
+      "Cleared means the recorded prerequisite has kernel-pure closure; it says nothing about feasibility or pending design decisions."
+    ],
+    "movement": {
+      "status": "available",
+      "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
+      "to_revision": "fa82c1040671766f7d8db3a61dba8cbed1644aa0",
+      "items": [
+        {
+          "id": "wilson-positive-interface",
+          "label": "A Wilson expectation interface with β > 0",
+          "target": {
+            "name": "PhysProof.Constructive.WilsonLoopExpectation",
+            "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+            "line": 716,
+            "kind": "structure"
+          },
+          "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
+          "to_revision": "fa82c1040671766f7d8db3a61dba8cbed1644aa0",
+          "cleared": [],
+          "became_blocked": [],
+          "unknown": [
+            {
+              "name": "PhysProof.LatticeRectangle.plaqExpectation_pos",
+              "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+              "line": 103
+            },
+            {
+              "name": "PhysProof.WilsonGibbs.haar_point_refutes_positivity",
+              "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
+              "line": 163
+            }
+          ],
+          "introduced": [],
+          "removed": [],
+          "status": "available"
+        }
+      ],
+      "newly_exposed": [],
+      "limits": [
+        "Only explicit reviewed new gaps are listed; lack of a historical snapshot is unknown, not zero movement."
+      ]
+    }
+  },
+  "dead_ends": {
+    "status": "stale",
+    "items": [
+      {
+        "id": "dyadic-borel-sampling",
+        "label": "Fixed dyadic samples do not integrate every Borel symbol",
+        "status": "kernel_refuted",
+        "session": 800,
+        "witness": {
+          "name": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence_refuted",
+          "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+          "line": 2151,
+          "kind": "theorem"
+        },
+        "retired_target": "weighted_stepFun_L2_convergence",
+        "lesson": "At a Dirac spectral mass at 1/3, a bounded measurable symbol can defeat left-endpoint sampling. The project rebuilt the Borel calculus instead of trying to prove the false convergence claim.",
+        "supporting_sources": [
+          {
+            "name": "PhysProof.ProjectionValuedMeasure.stepApproxLimit_not_indicatorCalculus",
+            "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+            "line": 3336
+          }
+        ],
+        "limits": [
+          "A failure of this sampling rule for general bounded measurable symbols. It does not refute the continuous-symbol case, Borel integration, or convergence for an appropriate different construction."
+        ],
+        "verification_status": "stale"
+      },
+      {
+        "id": "general-bisection",
+        "label": "The spectral bisection algorithm needs its matrix hypotheses",
+        "status": "kernel_refuted",
+        "session": 903,
+        "witness": {
+          "name": "PhysProof.bisectLimit_is_eigenvalue_hypothesis_yields_false",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 987,
+          "kind": "theorem"
+        },
+        "retired_target": "bisectLimit_is_eigenvalue_axiom",
+        "lesson": "A rational symmetric 3×3 countermodel makes the algorithm converge to −1, which is not an eigenvalue. The repaired theorem retains unreduced tridiagonality.",
+        "supporting_sources": [
+          {
+            "name": "PhysProof.bisectNth_converges_to_ith_hypothesis_yields_false",
+            "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+            "line": 994
+          },
+          {
+            "name": "PhysProof.sturmCounterexample_not_unreducedTridiagonal",
+            "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+            "line": 1047
+          }
+        ],
+        "limits": [
+          "This refutes the original unguarded algorithm claim. It does not show that spectra of general rational Hermitian matrices cannot be computed by another method."
+        ],
+        "verification_status": "stale"
+      },
+      {
+        "id": "all-threshold-minors",
+        "label": "The proposed all-threshold guard is impossible",
+        "status": "kernel_refuted",
+        "session": 903,
+        "witness": {
+          "name": "PhysProof.hminors_forall_threshold_unsatisfiable",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 1069,
+          "kind": "theorem"
+        },
+        "retired_target": "Require every leading minor to be nonzero at every rational threshold",
+        "lesson": "For a positive-dimensional rational Hermitian matrix, the first leading minor vanishes at its own diagonal entry. This attempted repair would have made the theorem vacuous.",
+        "limits": [
+          "A verified impossible hypothesis, not an unsuccessful proof attempt. It leaves threshold-local nonvanishing hypotheses and the tridiagonal route available."
+        ],
+        "verification_status": "stale"
+      },
+      {
+        "id": "haar-positivity",
+        "label": "Strict Wilson expectation positivity fails at β = 0",
+        "status": "kernel_refuted",
+        "session": 888,
+        "witness": {
+          "name": "PhysProof.WilsonGibbs.haar_point_refutes_positivity",
+          "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
+          "line": 163,
+          "kind": "theorem"
+        },
+        "retired_target": "Strict positivity for every inverse coupling β in the constructed anchor",
+        "lesson": "The SU(2) Haar-point plaquette expectation is exactly zero. The subsequent positive theorem makes β>0 explicit and proves it for the same anchor.",
+        "supporting_sources": [
+          {
+            "name": "PhysProof.LatticeRectangle.su2_anchor_zero_at_haar_positive_beyond",
+            "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+            "line": 159
+          }
+        ],
+        "limits": [
+          "The counterexample is the specified single-plaquette construction at β=0; it does not refute the proved β>0 result or claim an area law."
+        ],
+        "verification_status": "stale"
+      },
+      {
+        "id": "unrestricted-fixed-point",
+        "label": "Arbitrary code transformations need not have a fixed point",
+        "status": "kernel_refuted",
+        "session": 706,
+        "witness": {
+          "name": "PhysProof.Awareness.bf_unrestrictedSRT_false",
+          "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+          "line": 331,
+          "kind": "theorem"
+        },
+        "retired_target": "Unrestricted fixed-code statement over all code-to-code functions",
+        "lesson": "A diagonal transformation flips whether the actual interpreter is silent on a probe, so no code can agree with its transformed code on every input.",
+        "limits": [
+          "The unrestricted quantifier is false. This is not a refutation of the computability-restricted recursion theorem; a suitable partial-recursive embedding remains a separate task."
+        ],
+        "verification_status": "stale"
+      },
+      {
+        "id": "thermostat-grade",
+        "label": "A thermostat separates the two structural grades",
+        "status": "model_limitation",
+        "session": 706,
+        "witness": {
+          "name": "PhysProof.Awareness.declared_strictly_below_rich",
+          "file": "PhysProof/Foundations/Awareness/Rich.lean",
+          "line": 281,
+          "kind": "theorem"
+        },
+        "retired_target": "Treat the declared structural predicate as if it forced the richer witness conditions",
+        "lesson": "A constant-alphabetizer thermostat meets the declared predicate but no extension of that system meets the rich predicate.",
+        "limits": [
+          "A proved model separation, listed separately from a refuted axiom. It makes no claim about real thermostats having or lacking consciousness."
+        ],
+        "verification_status": "stale"
+      }
+    ],
+    "limits": []
+  },
+  "evidence": {
+    "source": {
+      "status": "dirty",
+      "revision": "fa82c1040671766f7d8db3a61dba8cbed1644aa0",
+      "recorded_at": null,
+      "detail": "Working tree differs from this commit.",
+      "lean_source_unchanged": false,
+      "fingerprint": "91e79d88eaefe5650cdc8f71edcb79f9eb4f18c17b70275fbc7cab56bc728c02"
+    },
+    "replay": {
+      "status": "unavailable",
+      "revision": null,
+      "recorded_at": null,
+      "detail": "No completed replay receipt found. A checker installation or build is not a replay verdict."
+    },
+    "publication": {
+      "status": "stale",
+      "revision": "b40deb8b36ca14c61ba0a4fbf10b8665b7c991ef",
+      "recorded_at": "2026-10-04T21:02:25.705697+00:00",
+      "reference": {
+        "file": "META/dashboard-progress-2026-10-04/publication-receipt.json",
+        "line": 1,
+        "name": "Publication receipt"
+      },
+      "detail": "Last separately recorded live verification; generating this payload does not verify its publication."
+    },
+    "build": {
+      "status": "unavailable",
+      "revision": null,
+      "recorded_at": null,
+      "detail": "No successful local build receipt available."
+    }
+  },
+  "methodology": {
+    "kernel_pure": "Only propext, Classical.choice and Quot.sound in the axiom closure. This is not a claim about physical truth, useful hypotheses, or statement quality.",
+    "comparison": "Exact revision snapshots; common authored names in fully scanned modules. Statement text changes, additions, deletions and unknown evidence cannot become promotions.",
+    "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
+    "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
+    "coverage": {
+      "modules_measured": 0,
+      "missing_modules": [
+        "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean"
+      ],
+      "stale_modules": [
+        "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+        "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+        "PhysProof/Algebra/LieGroup/Representations.lean",
+        "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+        "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+        "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+        "PhysProof/Analysis/Distribution/OVDAdjointCounterexample.lean",
+        "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+        "PhysProof/Analysis/Distribution/SchwartzSpace.lean",
+        "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
+        "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+        "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+        "PhysProof/Analysis/Hermitian/CauchyInterlacing.lean",
+        "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+        "PhysProof/Analysis/HilbertSchmidt.lean",
+        "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+        "PhysProof/Analysis/Matrix/KroneckerMulVec.lean",
+        "PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean",
+        "PhysProof/Analysis/Measure/Cylindrical.lean",
+        "PhysProof/Analysis/Measure/SignedRiesz.lean",
+        "PhysProof/Analysis/PerronFrobenius.lean",
+        "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+        "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean",
+        "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean",
+        "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+        "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+        "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+        "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean",
+        "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+        "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+        "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
+        "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+        "PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean",
+        "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+        "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+        "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+        "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+        "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean",
+        "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+        "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean",
+        "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+        "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+        "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean",
+        "PhysProof/Analysis/UnboundedOperator/DiagonalCPTInstance.lean",
+        "PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean",
+        "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean",
+        "PhysProof/Analysis/UnboundedOperator/DiagonalGapOnHilbertBasis.lean",
+        "PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean",
+        "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean",
+        "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+        "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+        "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+        "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean",
+        "PhysProof/Analysis/UnboundedOperator/DiagonalPointSpectrum.lean",
+        "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean",
+        "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+        "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+        "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+        "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
+        "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+        "PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean",
+        "PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean",
+        "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+        "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+        "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean",
+        "PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean",
+        "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
+        "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+        "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+        "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+        "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+        "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+        "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
+        "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean",
+        "PhysProof/Analysis/UnboundedOperator/UnitaryConjugation.lean",
+        "PhysProof/Axioms/MathLibDebt.lean",
+        "PhysProof/Bridge/QuantumInfoBridge.lean",
+        "PhysProof/CategoryTheory/CechSetCohomology.lean",
+        "PhysProof/Combinatorics/MoserSpindle.lean",
+        "PhysProof/Computable/HydrogenSpectrum.lean",
+        "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+        "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+        "PhysProof/Foundations/Awareness/A4Invariance.lean",
+        "PhysProof/Foundations/Awareness/AlphabetRelativity.lean",
+        "PhysProof/Foundations/Awareness/Core.lean",
+        "PhysProof/Foundations/Awareness/Empirical.lean",
+        "PhysProof/Foundations/Awareness/FixedPoint.lean",
+        "PhysProof/Foundations/Awareness/Independence.lean",
+        "PhysProof/Foundations/Awareness/Markers.lean",
+        "PhysProof/Foundations/Awareness/PhysProof.lean",
+        "PhysProof/Foundations/Awareness/Rich.lean",
+        "PhysProof/Foundations/Awareness/RichBenchmark.lean",
+        "PhysProof/Foundations/Awareness/RichClassifier.lean",
+        "PhysProof/Foundations/Awareness/RichWitness.lean",
+        "PhysProof/Foundations/Awareness/Separation.lean",
+        "PhysProof/Foundations/Awareness/Sun.lean",
+        "PhysProof/Foundations/Awareness/Thermo.lean",
+        "PhysProof/Foundations/CellularAutomata.lean",
+        "PhysProof/Foundations/Cognition/A2Constraint.lean",
+        "PhysProof/Foundations/Cognition/AppraisalSurprisal.lean",
+        "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+        "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+        "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
+        "PhysProof/Foundations/Cognition/CommonModel.lean",
+        "PhysProof/Foundations/Cognition/HolographicMemory.lean",
+        "PhysProof/Foundations/Cognition/SuperTuring.lean",
+        "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+        "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
+        "PhysProof/Foundations/Complexity/PolyTime.lean",
+        "PhysProof/Foundations/Complexity/RandomSAT.lean",
+        "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+        "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+        "PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean",
+        "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+        "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+        "PhysProof/Foundations/ComputableAnalysis/NeuralGapAxiomAudit.lean",
+        "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+        "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+        "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
+        "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean",
+        "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+        "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+        "PhysProof/Foundations/ConstructorTheory/Task.lean",
+        "PhysProof/Foundations/Convention.lean",
+        "PhysProof/Foundations/Holography/AreaTheorem.lean",
+        "PhysProof/Foundations/Holography/AreaTheoremGW250114.lean",
+        "PhysProof/Foundations/Holography/BekensteinBousso.lean",
+        "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+        "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+        "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
+        "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+        "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+        "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+        "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+        "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
+        "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean",
+        "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+        "PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean",
+        "PhysProof/Foundations/Interpretability/ClockRepresentation.lean",
+        "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+        "PhysProof/Foundations/Interpretability/HiddenSymmetry.lean",
+        "PhysProof/Foundations/Interpretability/ModularitySignature.lean",
+        "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+        "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+        "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+        "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
+        "PhysProof/Foundations/ItFromBit/Compiler.lean",
+        "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+        "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+        "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean",
+        "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+        "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+        "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+        "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+        "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean",
+        "PhysProof/Foundations/ItFromBit/Interpreter.lean",
+        "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+        "PhysProof/Foundations/ItFromBit/RegisterMachine.lean",
+        "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+        "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
+        "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+        "PhysProof/Foundations/Metatheory/CommonModelCompiled.lean",
+        "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+        "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+        "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+        "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+        "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+        "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+        "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+        "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
+        "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+        "PhysProof/Foundations/Metatheory/Soundness.lean",
+        "PhysProof/Foundations/Metatheory/TaoICM.lean",
+        "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+        "PhysProof/Foundations/Metatheory/VExpr.lean",
+        "PhysProof/Foundations/PhysicalConstants.lean",
+        "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+        "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+        "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+        "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+        "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+        "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+        "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+        "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+        "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+        "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+        "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+        "PhysProof/Foundations/Pregeometry/Triangle.lean",
+        "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
+        "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+        "PhysProof/Foundations/ProofEconomy/ExpositionChannel.lean",
+        "PhysProof/Foundations/ProofEconomy/Goodhart.lean",
+        "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+        "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
+        "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+        "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
+        "PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean",
+        "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+        "PhysProof/Foundations/QuantumDarwinism/DiagonalEnergy.lean",
+        "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+        "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
+        "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean",
+        "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+        "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
+        "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
+        "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+        "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean",
+        "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
+        "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
+        "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+        "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
+        "PhysProof/Foundations/ReversibleComputation.lean",
+        "PhysProof/Foundations/TrianglePattern.lean",
+        "PhysProof/Foundations/Units.lean",
+        "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
+        "PhysProof/Geometry/FiberBundle/BracketExtraction.lean",
+        "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
+        "PhysProof/Geometry/FiberBundle/Connection.lean",
+        "PhysProof/Geometry/FiberBundle/ConnectionKernelAudit.lean",
+        "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
+        "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
+        "PhysProof/Geometry/FiberBundle/Curvature.lean",
+        "PhysProof/Geometry/FiberBundle/DerivativeExtraction.lean",
+        "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+        "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
+        "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+        "PhysProof/Geometry/FiberBundle/GeneralC1Assembly.lean",
+        "PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean",
+        "PhysProof/Geometry/FiberBundle/HolonomyRateSharp.lean",
+        "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+        "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+        "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+        "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+        "PhysProof/Geometry/FiberBundle/LocalTriviality.lean",
+        "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+        "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
+        "PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean",
+        "PhysProof/Geometry/FiberBundle/PlaquetteModel.lean",
+        "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
+        "PhysProof/Geometry/FiberBundle/SecondOrderExpansion.lean",
+        "PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean",
+        "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+        "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+        "PhysProof/Geometry/FiberBundle/UnitaryBundleLiftStatementAudit.lean",
+        "PhysProof/Geometry/Riemannian/HodgeStar.lean",
+        "PhysProof/Interactive/Explore.lean",
+        "PhysProof/Linter.lean",
+        "PhysProof/Mathlib/HilbertTensorProduct.lean",
+        "PhysProof/Mathlib/IteratedTensor.lean",
+        "PhysProof/Mathlib/MatrixMeasurableSpace.lean",
+        "PhysProof/Mathlib/PermanentPosSemidef.lean",
+        "PhysProof/Mathlib/SchurHadamard.lean",
+        "PhysProof/Mathlib/SymMapDescent.lean",
+        "PhysProof/Mathlib/ULiftInnerProduct.lean",
+        "PhysProof/Physics/Classical/Hamiltonian.lean",
+        "PhysProof/Physics/Classical/Lagrangian.lean",
+        "PhysProof/Physics/Classical/Maxwell.lean",
+        "PhysProof/Physics/Classical/Noether.lean",
+        "PhysProof/Physics/Classical/YangMillsClassical.lean",
+        "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
+        "PhysProof/Physics/CondensedMatter/BandGap.lean",
+        "PhysProof/Physics/CondensedMatter/BlochTheory.lean",
+        "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
+        "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+        "PhysProof/Physics/CondensedMatter/TightBinding.lean",
+        "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+        "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+        "PhysProof/Physics/Cosmology/CyclicUniverse/CommensurabilityOrigin.lean",
+        "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+        "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
+        "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+        "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+        "PhysProof/Physics/Cosmology/CyclicUniverse/TimeSymmetry.lean",
+        "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+        "PhysProof/Physics/GUT/CouplingUnification.lean",
+        "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+        "PhysProof/Physics/GUT/PatiSalam.lean",
+        "PhysProof/Physics/GUT/Spin10Model.lean",
+        "PhysProof/Physics/GUT/StandardModelGroup.lean",
+        "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+        "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+        "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+        "PhysProof/Physics/QFT/Axioms/CausalStructure.lean",
+        "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+        "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+        "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
+        "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+        "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+        "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+        "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+        "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+        "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+        "PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean",
+        "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
+        "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
+        "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+        "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+        "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
+        "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+        "PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean",
+        "PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean",
+        "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+        "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+        "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+        "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+        "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+        "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+        "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+        "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+        "PhysProof/Physics/QFT/Constructive/TransferMatrixKernelAudit.lean",
+        "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
+        "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+        "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+        "PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean",
+        "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+        "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+        "PhysProof/Physics/Quantum/BekensteinBound.lean",
+        "PhysProof/Physics/Quantum/BellTheorem.lean",
+        "PhysProof/Physics/Quantum/BuzekHillery.lean",
+        "PhysProof/Physics/Quantum/CloningOptimality.lean",
+        "PhysProof/Physics/Quantum/DirichletBox.lean",
+        "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+        "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+        "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+        "PhysProof/Physics/Quantum/MandelstamTammConstant.lean",
+        "PhysProof/Physics/Quantum/MerminGHZ.lean",
+        "PhysProof/Physics/Quantum/Pauli.lean",
+        "PhysProof/Physics/Quantum/PauliCHSH.lean",
+        "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+        "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+        "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+        "PhysProof/Targets/CapstoneVacuityAudit.lean",
+        "PhysProof/Targets/ConstructiveProofChain.lean",
+        "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+        "PhysProof/Targets/GrandUnification.lean",
+        "PhysProof/Targets/HolographicEntropy.lean",
+        "PhysProof/Targets/HolographicEntropyCone.lean",
+        "PhysProof/Targets/ItFromBitBridge.lean",
+        "PhysProof/Targets/ItFromBitUAT.lean",
+        "PhysProof/Targets/MassGapFromLattice.lean",
+        "PhysProof/Targets/MassGapFromOS.lean",
+        "PhysProof/Targets/NeuralVerification.lean",
+        "PhysProof/Targets/PregeometryTarget.lean",
+        "PhysProof/Targets/RiemannHypothesis.lean",
+        "PhysProof/Targets/SpectralGapHierarchy.lean",
+        "PhysProof/Targets/SpectralGapUndecidability.lean",
+        "PhysProof/Targets/YangMillsMassGap.lean",
+        "PhysProof/Util/AssertNotAxiom.lean",
+        "PhysProof/Util/AssertNotVacuous.lean",
+        "PhysProof/Util/AssertPureKernel.lean",
+        "PhysProof/Util/AxiomCarriers.lean",
+        "PhysProof/Util/AxiomCooccurrence.lean",
+        "PhysProof/Validation/AwarenessTest.lean",
+        "PhysProof/Validation/COVibrationTest.lean",
+        "PhysProof/Validation/CognitiveArchitectureTest.lean",
+        "PhysProof/Validation/CollectiveComputationTest.lean",
+        "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+        "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+        "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+        "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+        "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+        "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+        "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+        "PhysProof/Validation/Consistency.lean",
+        "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+        "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+        "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+        "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+        "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+        "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+        "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+        "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+        "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+        "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+        "PhysProof/Validation/CrossValidation.lean",
+        "PhysProof/Validation/DigitalTest.lean",
+        "PhysProof/Validation/EmpiricalDischarge.lean",
+        "PhysProof/Validation/ExpositionChannelTest.lean",
+        "PhysProof/Validation/Falsifiability.lean",
+        "PhysProof/Validation/FundamentalConstantsTest.lean",
+        "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+        "PhysProof/Validation/InformationEngineTest.lean",
+        "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+        "PhysProof/Validation/LandauerTest.lean",
+        "PhysProof/Validation/LanguageOfThoughtTest.lean",
+        "PhysProof/Validation/Measurement.lean",
+        "PhysProof/Validation/MutationTest.lean",
+        "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+        "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+        "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+        "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+        "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+        "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+        "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+        "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+        "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+        "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+        "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+        "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+        "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+        "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+        "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+        "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
+        "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+        "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+        "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+        "PhysProof/Validation/ParticleZooTest.lean",
+        "PhysProof/Validation/ProofEconomyTest.lean",
+        "PhysProof/Validation/QuantumCloningTest.lean",
+        "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+        "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+        "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+        "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+        "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+        "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+        "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean",
+        "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+        "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+        "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+        "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+        "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+        "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+        "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+        "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+        "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+        "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+        "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+        "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+        "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
+        "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+        "PhysProof/Validation/SATHardnessTest.lean",
+        "PhysProof/Validation/SolarComputeTest.lean",
+        "PhysProof/Validation/TestablePrediction.lean",
+        "PhysProof/Validation/UltimateLaptopTest.lean",
+        "PhysProof/Validation/VericodingTest.lean",
+        "PhysProof/Wheeler/Architecture.lean",
+        "PhysProof/Wheeler/Basic.lean",
+        "PhysProof/Wheeler/Catalogue.lean",
+        "PhysProof/Wheeler/Discreteness.lean",
+        "PhysProof/Wheeler/InformationReduction.lean",
+        "PhysProof/Wheeler/Reversibility.lean",
+        "PhysProof/Wheeler/Simulation.lean",
+        "PhysProof/Wheeler/Thermodynamics.lean",
+        "PhysProof.lean"
+      ],
+      "malformed_modules": [],
+      "excluded_unresolved_consumers": 0
+    },
+    "census_status": "stale",
+    "census_binding": null,
+    "annotation_status": "stale",
+    "annotation_revision": "f9793841f73b70ed30dc529de6ba71920225d125",
+    "fingerprints": {
+      "lean_sources": "91e79d88eaefe5650cdc8f71edcb79f9eb4f18c17b70275fbc7cab56bc728c02",
+      "census": "45e5989c45f6920cc1777b13cf313eb9f4f332820e3f120019cdc1f75f3b83b1",
+      "annotations": "129855112b345067bb11d977d8f873af2e8d56d47be0a669cd77fa42c6259ac8"
+    }
+  }
+}

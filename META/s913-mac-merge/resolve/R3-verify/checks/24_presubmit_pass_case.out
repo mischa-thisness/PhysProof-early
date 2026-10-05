@@ -1,0 +1,17 @@
+--- intended state: rc 0
+OK    heartbeats.md has no conflict markers
+OK    heartbeats.md has 6 s917 provenance lines
+OK    heartbeats 672..685 each present exactly once
+OK    all evidence paths of the staged inputs exist
+OK    JOURNAL/continuity holds the 12 Mac records and nothing else
+OK    one event-correction form staged (selector=3, by-id=0)
+OK    local date is 2026-10-05
+INFO  last headings of MERGE-RECORD.md:
+        85:## Fixes carried with the merge (found by verification on Linux)
+        103:## Incident — test events leaked to the live feed
+        118:## Evidence
+PRE-SUBMIT: PASS
+ 
+--- after a partial submit (one add): rc 1
+FAIL  JOURNAL/continuity holds 13 files (want 12 before the first add)
+PRE-SUBMIT: FAIL — do not run session-record.py add

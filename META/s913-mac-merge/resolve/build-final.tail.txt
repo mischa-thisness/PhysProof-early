@@ -1,0 +1,13 @@
+# tail of the final full build of the merged tree (scripts/lake-build.sh in the merge worktree, 2026-10-05 10:01 MDT); the full log is not committed
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8759/8760] Built PhysProof (27s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/hom
+info: PhysProof.lean:1016:0: -- Found 0 errors in 13168 declarations (plus 14614 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+✔ [8760/8760] Ran PhysProof/PhysProof:default
+Build completed successfully (8760 jobs).
+BUILD_EXIT=0

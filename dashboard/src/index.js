@@ -11,6 +11,7 @@ import { CHSH_HTML } from './html/chsh.js';
 import { DARWINISM_HTML } from './html/darwinism.js';
 import { MANIFESTS_HTML } from './html/manifests.js';
 import { GROWTH_HTML } from './html/growth.js';
+import SPECTRAL_GAP_HTML from './html/spectral-gap.html';
 import { ATLAS_HTML, ATLAS_JS, ATLAS_HASH, ATLAS_SCRIPT_RE, atlasHtmlWithBin } from './atlas/serve.js';
 import { KV_KEYS as ATLAS_KV_KEYS } from './atlas/data/format.js';
 import { corsHeaders } from './api/cors.js';
@@ -265,6 +266,12 @@ export default {
       // inside the in-page modal; cross-origin embedding is still blocked.
       if (path === "/glossary") {
         return new Response(withChrome(withLeanRefs(GLOSSARY_HTML), "/glossary"), { headers: withFramableSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
+      }
+
+      // Interactive research explainer. Its own navigation and proof-status
+      // labels are part of the standalone HTML, bundled from one source file.
+      if (path === "/explain/spectral-gap" || path === "/explain/spectral-gap/") {
+        return new Response(SPECTRAL_GAP_HTML, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
       }
 
       // Proof Atlas — every module and declaration of the Lean source as one
@@ -837,7 +844,7 @@ export default {
         "/", "/index.html", "/live",
         "/sorrys",
         "/awareness/live", "/falsifiers", "/lessons", "/honest-history",
-        "/axiom-simulator", "/papers"
+        "/axiom-simulator", "/papers", "/progress"
       ]);
       if (SPA_ROUTES.has(path)) {
         var ogDesc = 'Formalizing Yang-Mills from first principles in Lean4.';

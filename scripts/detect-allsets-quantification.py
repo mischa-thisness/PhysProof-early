@@ -161,7 +161,11 @@ KNOWN_LEGACY = {
     "integralBounded_indicatorBdd_tendsto_axiom": (
         "PVM-integration axiom over the all-sets structure (ditto)"),
     "stones_theorem_bijection_nontrivial_axiom": (
-        "quantifies SpectralMeasure-family data (stretch target only)"),
+        "quantifies SpectralMeasure-family data. RETIRED on "
+        "both seats (Linux 2026-09-29, Mac 2026-10-04) — now a theorem of the same name (StonesTheorem.lean), "
+        "no axiom remains. The Mac line deleted this entry; it is kept "
+        "dormant here, as for spectral_theorem_axiom, so a re-introduction "
+        "under the same name is flagged as known-legacy."),
     "nelson_analytic_vector_ess_self_adjoint_axiom": (
         "names the family via essential-self-adjointness plumbing; "
         "orthogonal to the set-quantification defect itself"),
@@ -253,7 +257,13 @@ TRIAGED_S739 = {
         "proj_eq_zero_of_subset_of_toBorelPVM. The statement still "
         "quantifies over all sets via SpectralMeasure (the TRANSITIVE "
         "diagnosis stands); entry kept dormant so a re-introduction under "
-        "the same name is flagged, as for spectral_theorem_axiom."),
+        "the same name is flagged, as for spectral_theorem_axiom. Mac line "
+        "(commit 32aa06acd, 2026-09-27): the same statement was proved "
+        "independently at the original signature via BorelSpectralSupport "
+        "(the representation tie, local resolvent bounds, scalar measure "
+        "support, and all-sets projection monotonicity). On either route "
+        "the all-sets measure is a GIVEN hypothesis; this conditional "
+        "theorem does not assert its general existence."),
     "constructive_yang_mills_existence_axiom": (
         "TRANSITIVE via WightmanTheory — and the site where the "
         "decorative-parameter defect is most consequential. Its "

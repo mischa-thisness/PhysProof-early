@@ -1,0 +1,81 @@
+--- a/apply.py
++++ b/apply.py
+@@ -805,6 +805,14 @@
+         raise Refuse(f"{path}: the record key sets differ between BASE / MAIN / THEIRS2 "
+                      f"(only MAIN: {sorted(set(d_by)-set(t_by))[:5]}; only THEIRS2: {sorted(set(t_by)-set(d_by))[:5]}); re-analyse")
+     rep.check("record key sets identical on BASE / MAIN / THEIRS2", True)
++    # R2-verify fix m11: CODEX is the merge's third parent; prove it holds nothing this build drops.
++    Cb = show(repo, CODEX, path)
++    if Cb is not None:
++        c_by = {key(r): r for r in json.loads(Cb)["sorrys"]}
++        rep.check("CODEX: same (file, name) keys as BASE", set(c_by) == set(b_by))
++        rep.check("CODEX changed no sorrys[] field other than `line` (re-derived by the scanner)",
++                  sorted({f for k in c_by if k in b_by for f in set(c_by[k]) | set(b_by[k])
++                          if c_by[k].get(f, "<absent>") != b_by[k].get(f, "<absent>")} - {"line"}), [])
+     res = json.loads(Tb)
+     taken, d_hist, t_hist = [], collections.Counter(), collections.Counter()
+     for r in res["sorrys"]:
+@@ -1063,6 +1071,7 @@
+         main.read(p)                         # snapshot every planned main file
+     man = ["path\trule\tbytes\tlines\tsha256\tmerged_vs_OURS_blob\tmain_working_copy\tworktree_file_now\tlanding"]
+     to_write = []
++    skipped_regen = []
+     for p in sorted(content):
+         b = content[p]
+         ours = show(repo, OURS, p)
+@@ -1077,7 +1086,10 @@
+             cur = open(wf, "rb").read() if os.path.isfile(wf) else None
+             wnow = "absent" if cur is None else ("same" if cur == b else "differs")
+             if cur != b and p not in THEIRS_CHECK_ONLY:
+-                to_write.append(p)
++                if args.only_built and not (p in built or p in RUNTIME_OURS):
++                    skipped_regen.append(p)      # R2-verify fix m6
++                else:
++                    to_write.append(p)
+         else:
+             wnow = "(no --worktree)"
+         if vs_ours == "same":
+@@ -1140,6 +1152,12 @@
+     rep.say(f"  rules: " + ", ".join(f"{k} {v}" for k, v in collections.Counter(rule.values()).items()))
+     if wt:
+         rep.say(f"  worktree files that differ from the merged content ({len(to_write)}): {to_write}")
++        if args.only_built:
++            rep.say(f"  --only-built: {len(skipped_regen)} blob-copy path(s) differ in the worktree and are LEFT ALONE "
++                    f"(regenerated there, or not yet applied): {skipped_regen}")
++        rc_i, idx = git(wt, "diff", "--name-only", "--", *sorted(content), binary=False)
++        rep.say(f"  planned paths whose worktree file differs from the worktree INDEX (not staged yet): "
++                f"{[l for l in idx.splitlines() if l]}")
+     rep.say("  record counts (also COUNTS.tsv):")
+     for c in cnt:
+         rep.say("    " + c.replace("\t", " | "))
+@@ -1233,6 +1251,18 @@
+     print(f"reading {src} ({len(b)} bytes)")
+     if sha256(b[: s["bytes_used"]]) != s["sha256_used"]:
+         raise Refuse("main's activity.log no longer starts with the snapshotted content (rotated or edited)")
++    if args.merge_ref:                                    # R2-verify fix m7
++        rc1, got = git(root, "cat-file", "-s", f"{args.merge_ref}:JOURNAL/activity.log", binary=False)
++        rc2, t_sz = git(root, "cat-file", "-s", f"{THEIRS2}:JOURNAL/activity.log", binary=False)
++        if rc1 or rc2:
++            raise Refuse(f"cannot read JOURNAL/activity.log at {args.merge_ref} or {THEIRS2}")
++        want = int(t_sz) + s["bytes_used"] - s["base_prefix_bytes"]
++        if int(got) != want:
++            raise Refuse(f"this snapshot is not the one {args.merge_ref} was built from: the committed log has "
++                         f"{int(got)} bytes, the snapshot implies {want}. Appending its tail would lose or repeat "
++                         f"{abs(int(got) - want)} bytes of local lines. Use the snapshot of the apply run that was committed.")
++        print(f"snapshot matches {args.merge_ref}: committed log {int(got)} bytes == THEIRS2 {int(t_sz)} + local block "
++              f"{s['bytes_used'] - s['base_prefix_bytes']}")
+     tail = b[s["bytes_used"]:]
+     if tail and not tail.endswith(b"\n"):
+         tail = tail[: tail.rfind(b"\n") + 1]
+@@ -1261,6 +1291,11 @@
+     ap.add_argument("--apply", action="store_true", help="write the merged files into --worktree")
+     ap.add_argument("--stage", action="store_true", help="with --apply: git add the written paths in --worktree")
+     ap.add_argument("--full-tree", action="store_true", help="also materialise the blob-copy files under OUT/tree")
++    ap.add_argument("--only-built", action="store_true",
++                    help="write only the 6 built stores and the 5 runtime blobs; leave every other planned path as "
++                         "it is in the worktree (use for any re-run after REGENERATE.md was executed)")
++    ap.add_argument("--merge-ref", help="with --tail-since: the merge commit; refuse unless its activity.log has "
++                                        "exactly the size this snapshot implies")
+     ap.add_argument("--date", help="date recorded in provenance fields (default: today, local)")
+     ap.add_argument("--heartbeat-map", help="old=new[,old=new] for local heartbeat numbers (default 672=680,673=681)")
+     ap.add_argument("--allow-unplanned", action="store_true", help="do not stop on in-scope paths missing from the plan")

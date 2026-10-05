@@ -1,0 +1,499 @@
+
+=== .allsets-quantification-report.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 11:05
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T17:05:38.886803+00:00"']
+    CODEX: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-28T00:04:19.153510+00:00"']
+
+=== .audit-db  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:16
+    MAIN: 5 leaf values held by neither BASE nor THEIRS2, at 4 key paths
+            2 nodes/[]/auditDate   e.g. ['"2026-09-29"', '"2026-09-29"']
+            1 generated   e.g. ['"2026-09-29T10:16:49.429214"']
+            1 stats/files_audited   e.g. ['448']
+            1 stats/files_clean   e.g. ['435']
+    CODEX: 5 leaf values held by neither BASE nor THEIRS2, at 4 key paths
+            2 nodes/[]/auditDate   e.g. ['"2026-09-27"', '"2026-09-27"']
+            1 generated   e.g. ['"2026-09-27T12:54:29.365616"']
+            1 stats/files_audited   e.g. ['448']
+            1 stats/files_clean   e.g. ['435']
+
+=== .auto-emit-state.json  [RUNTIME]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-29 11:03
+    MAIN: 2 leaf values held by neither BASE nor THEIRS2, at 2 key paths
+            1 emitted/[]   e.g. ['"stuck:SpectralMeasureSupportsSpectrum:session"']
+            1 last_check   e.g. ['"2026-09-29T11:03:23.221888"']
+
+=== .axiom-closure-census.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:44
+    MAIN: 10 leaf values held by neither BASE nor THEIRS2, at 10 key paths
+            1 generated   e.g. ['"2026-09-29T16:44:14.746123+00:00"']
+            1 lean_max_mtime   e.g. ['1790699656.2428918']
+            1 scanned   e.g. ['20765']
+            1 pure   e.g. ['20028']
+            1 impure_count   e.g. ['737']
+            1 module_totals/PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus/pure   e.g. ['105']
+            1 module_totals/PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded/pure   e.g. ['121']
+            1 module_totals/PhysProof.Analysis.UnboundedOperator.SpectralTheorem/pure   e.g. ['76']
+            1 module_totals/PhysProof.Analysis.UnboundedOperator.Spectrum/pure   e.g. ['31']
+            1 module_totals/PhysProof.Analysis.UnboundedOperator.StonesTheorem/pure   e.g. ['120']
+    CODEX: 8 leaf values held by neither BASE nor THEIRS2, at 8 key paths
+            1 generated   e.g. ['"2026-09-28T18:26:55.588083+00:00"']
+            1 lean_max_mtime   e.g. ['1790611355.644487']
+            1 scanned   e.g. ['20707']
+            1 pure   e.g. ['19970']
+            1 impure_count   e.g. ['737']
+            1 module_totals/PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus/pure   e.g. ['104']
+            1 module_totals/PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded/pure   e.g. ['60']
+            1 module_totals/PhysProof.Analysis.UnboundedOperator.StonesTheorem/pure   e.g. ['118']
+
+=== .axiom-dependency-matrix.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-25 19:22
+    CODEX: 11 leaf values held by neither BASE nor THEIRS2, at 9 key paths
+            3 axioms/[]/line   e.g. ['2838', '1725']
+            1 generated   e.g. ['"2026-09-28T00:12:26.314994+00:00"']
+            1 stats/total_axioms   e.g. ['148']
+            1 stats/axioms_with_experiment_coverage   e.g. ['59']
+            1 stats/coverage_pct   e.g. ['39.9']
+            1 stats/axioms_with_any_usage   e.g. ['87']
+            1 stats/reachable_coverage_pct   e.g. ['58.8']
+            1 stats/by_level/physics/count   e.g. ['146']
+            1 stats/by_level/physics/covered   e.g. ['59']
+
+=== .axiom-discharge-report.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:44
+    MAIN: 3 leaf values held by neither BASE nor THEIRS2, at 3 key paths
+            1 generated   e.g. ['"2026-09-29T16:44:53.192515+00:00"']
+            1 total_axioms   e.g. ['150']
+            1 findings/[]/axiom_location   e.g. ['"PhysProof/Axioms/MathLibDebt.lean:1836"']
+    CODEX: 3 leaf values held by neither BASE nor THEIRS2, at 3 key paths
+            1 generated   e.g. ['"2026-09-28T18:34:23.059176+00:00"']
+            1 total_axioms   e.g. ['150']
+            1 findings/[]/axiom_location   e.g. ['"PhysProof/Axioms/MathLibDebt.lean:1818"']
+
+=== .axiom-stratification.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 11:00
+    MAIN: 13 leaf values held by neither BASE nor THEIRS2, at 11 key paths
+            3 axioms/[]/line   e.g. ['1743', '1836']
+            1 generated   e.g. ['"2026-09-29T17:00:04.320949+00:00"']
+            1 stats/total_axioms   e.g. ['148']
+            1 stats/by_level/2   e.g. ['56']
+            1 stats/by_level/4   e.g. ['69']
+            1 stats/avg_trust_level   e.g. ['2.01']
+            1 stats/avg_node_trust_level   e.g. ['2.01']
+            1 stats/avg_axiom_level   e.g. ['3.1']
+            1 stats/nodes_total   e.g. ['458']
+            1 stats/nodes_at_level_0_1   e.g. ['305']
+            1 stats/nodes_at_level_3_plus   e.g. ['112']
+    CODEX: 10 leaf values held by neither BASE nor THEIRS2, at 8 key paths
+            3 axioms/[]/line   e.g. ['1725', '1818']
+            1 generated   e.g. ['"2026-09-28T18:34:35.528975+00:00"']
+            1 stats/total_axioms   e.g. ['148']
+            1 stats/by_level/2   e.g. ['53']
+            1 stats/avg_trust_level   e.g. ['2.01']
+            1 stats/avg_node_trust_level   e.g. ['2.01']
+            1 stats/avg_axiom_level   e.g. ['3.14']
+            1 stats/nodes_at_level_0_1   e.g. ['306']
+
+=== .blocker-reverify-report.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-29 10:16
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T16:16:25Z"']
+
+=== .briefing-section-manifest.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-25 19:24
+
+=== .calibration-delta.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-29 10:19
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T16:19:06Z"']
+
+=== .conclusion-defeq-report.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 11:39
+    MAIN: 2 leaf values held by neither BASE nor THEIRS2, at 2 key paths
+            1 generated   e.g. ['"2026-09-29T17:39:41.077378+00:00"']
+            1 stats/scanned_theorems   e.g. ['8012']
+    CODEX: 4 leaf values held by neither BASE nor THEIRS2, at 4 key paths
+            1 findings/[]/line   e.g. ['3197']
+            1 generated   e.g. ['"2026-09-28T18:34:30.864672+00:00"']
+            1 stats/axioms_known   e.g. ['148']
+            1 stats/scanned_theorems   e.g. ['7861']
+
+=== .conditional-form-report.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:44
+    MAIN: 3 leaf values held by neither BASE nor THEIRS2, at 3 key paths
+            1 generated   e.g. ['"2026-09-29T16:44:48.901706+00:00"']
+            1 conditional_form/[]/line   e.g. ['2789']
+            1 stats/total_theorems   e.g. ['7912']
+    CODEX: 3 leaf values held by neither BASE nor THEIRS2, at 3 key paths
+            1 generated   e.g. ['"2026-09-28T18:34:17.694951+00:00"']
+            1 conditional_form/[]/line   e.g. ['2686']
+            1 stats/total_theorems   e.g. ['7864']
+    THEIRS2 top-level keys that smell like history: ['tautological'] {'tautological': 2}
+
+=== .construction-tautology-report.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 True | main mtime 09-19 16:51
+
+=== .contagion-db  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:16
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T10:16:48.503342"']
+    CODEX: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-27T12:54:33.830973"']
+
+=== .contagion-heatmap.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-25 19:21
+
+=== .daemon-registry.json  [RUNTIME]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 10-05 08:46
+    MAIN: 6 leaf values held by neither BASE nor THEIRS2, at 6 key paths
+            1 daemons/sysmetrics/pid   e.g. ['7194']
+            1 daemons/sysmetrics/started   e.g. ['1791152650']
+            1 daemons/sysmetrics/heartbeat   e.g. ['1791211611']
+            1 daemons/inverter/pid   e.g. ['7214']
+            1 daemons/inverter/started   e.g. ['1791152661']
+            1 daemons/inverter/heartbeat   e.g. ['1791211509']
+
+=== .degenerate-witness-report.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 True | main mtime 09-19 16:51
+
+=== .dimensional-consistency-report.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 True | main mtime 09-19 16:51
+
+=== .directive-audit.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-29 10:19
+    MAIN: 4 leaf values held by neither BASE nor THEIRS2, at 2 key paths
+            3 results/[]/evidence   e.g. ['"2 session_end events — verify not manual"', '"~1.6 SVG/session (6 feed + 10 session artworks over 10 sessions; target 1)"']
+            1 generated_at   e.g. ['"2026-09-29T16:19:06Z"']
+    THEIRS2 top-level keys that smell like history: ['sessions_audited'] {'sessions_audited': 10}
+
+=== .effort-summary.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:21
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated_at   e.g. ['"2026-09-29T16:21:39Z"']
+    CODEX: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated_at   e.g. ['"2026-09-28T18:34:31Z"']
+
+=== .emission-analytics.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-29 10:21
+    MAIN: 16 leaf values held by neither BASE nor THEIRS2, at 13 key paths
+            2 trends/cognitive_trend/[]   e.g. ['0.834', '0.839']
+            2 session_stats/[]/total_events   e.g. ['247', '3192']
+            2 session_stats/[]/lifecycle_events   e.g. ['23', '24']
+            1 updated   e.g. ['"2026-09-29T10:21:02.348429"']
+            1 trends/sessions_analyzed   e.g. ['844']
+            1 trends/signal_trend/[]   e.g. ['0.038']
+            1 trends/latest_signal_avg   e.g. ['0.038']
+            1 trends/latest_cognitive_avg   e.g. ['0.839']
+            1 retrospective/min_session   e.g. ['798']
+            1 retrospective/max_session   e.g. ['912']
+            1 session_stats/[]/signal_ratio   e.g. ['0.036']
+            1 session_stats/[]/auto_events   e.g. ['3161']
+            1 session_stats/[]/cognitive_ratio   e.g. ['0.857']
+    THEIRS2 top-level keys that smell like history: ['trends'] {'trends': 13}
+
+=== .emit-stats-done  [RUNTIME]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 10-05 08:46
+    not JSON; raw: BASE b'2026-09-25T19:23:27-06:00\n' THEIRS2 b'2026-10-04T17:15:52-06:00\n' MAIN b'2026-10-05T08:46:21-06:00\n'
+
+=== .exfalso-vacuous-report.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:44
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T16:44:53.465657+00:00"']
+    CODEX: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-28T18:34:23.376493+00:00"']
+
+=== .genuine-closure-report.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 True | main mtime 09-29 10:44
+    MAIN: 153 leaf values held by neither BASE nor THEIRS2, at 35 key paths
+           12 findings/[]/levels/_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGra   e.g. ['4', '4']
+           10 findings/[]/levels/_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionD   e.g. ['4', '4']
+           10 findings/[]/levels/_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionD   e.g. ['4', '4']
+            7 findings/[]/levels/_private.PhysProof.Algebra.LieGroup.SOConnectivity.0.PhysProof.psu_simp   e.g. ['4', '4']
+            6 findings/[]/levels/_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeSc   e.g. ['4', '4']
+            6 findings/[]/levels/_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeSc   e.g. ['4', '4']
+            6 findings/[]/levels/_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeSc   e.g. ['4', '4']
+            6 findings/[]/levels/_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeSc   e.g. ['4', '4']
+            6 findings/[]/levels/_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeSc   e.g. ['4', '4']
+            6 findings/[]/levels/_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeSc   e.g. ['4', '4']
+            6 findings/[]/levels/_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeSc   e.g. ['4', '4']
+            6 findings/[]/levels/_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeSc   e.g. ['4', '4']
+            6 findings/[]/levels/_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeSc   e.g. ['4', '4']
+            6 findings/[]/levels/_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeSc   e.g. ['4', '4']
+
+=== .governance-state.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-29 10:19
+    MAIN: 9 leaf values held by neither BASE nor THEIRS2, at 9 key paths
+            1 generated_at   e.g. ['"2026-09-29T16:19:06Z"']
+            1 temporal/date   e.g. ['"2026-09-29"']
+            1 temporal/day_of_week   e.g. ['"Tuesday"']
+            1 temporal/last_session_end   e.g. ['"2026-09-29T16:16:23Z"']
+            1 temporal/session_number   e.g. ['913']
+            1 budget/used_pct   e.g. ['1']
+            1 budget/secs_remaining   e.g. ['17504']
+            1 budget/data_age_seconds   e.g. ['51']
+            1 meta_review/sessions_until_due   e.g. ['18']
+
+=== .honesty-self-test.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 11:00
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T17:00:37.140904+00:00"']
+    CODEX: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-28T00:11:51.684831+00:00"']
+    THEIRS2 top-level keys that smell like history: ['methodology'] {'methodology': 363}
+
+=== .kernel-sorry-db  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-21 21:23
+
+=== .kernel-trust-report.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 True | main mtime 09-19 16:51
+    THEIRS2 top-level keys that smell like history: ['methodology'] {'methodology': 5}
+
+=== .last-build-emit  [RUNTIME]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 True | main mtime 09-29 11:32
+    not JSON; raw: BASE b'1790385631|pass|full' THEIRS2 b'1790385631|pass|full' MAIN b'1790703167|pass|full'
+
+=== .mathlib-gaps.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-29 10:16
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T10:16:45.594084"']
+
+=== .modesty-audit-report.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 True | main mtime 09-29 10:47
+    MAIN: 272 leaf values held by neither BASE nor THEIRS2, at 15 key paths
+           79 dead_axiom_narration/[]/line   e.g. ['760', '10']
+           72 dead_axiom_narration/[]/context   e.g. ['"nvergence` -- and `integralBounded_indicatorBdd_tendsto_axiom`. They were the --"', '"axiom. The deleted axiom adjointFieldMap_exists_axiom quantif
+           66 dead_axiom_narration/[]/name   e.g. ['"integralBounded_indicatorBdd_tendsto_axiom"', '"adjointFieldMap_exists_axiom"']
+           36 dead_axiom_narration/[]/file   e.g. ['"PhysProof.lean"', '"PhysProof/Analysis/Distribution/OVDAdjointCounterexample.lean"']
+            8 allowlisted/[]/line   e.g. ['3025', '5400']
+            2 allowlisted/[]/context   e.g. ['"Mathlib gap. 2. The `stones_quotient_convergence_axiom` is the dominated-conve"', '"reation_adjoint_axiom` (s650) and `ccr_axiom` (s651) were found
+            1 generated   e.g. ['"2026-09-29T16:47:33.075075+00:00"']
+            1 stats/files_scanned   e.g. ['608']
+            1 stats/lean_files   e.g. ['449']
+            1 stats/doc_files   e.g. ['159']
+            1 stats/live_axioms   e.g. ['93']
+            1 stats/dead_axiom_findings   e.g. ['98']
+            1 stats/total_findings   e.g. ['100']
+            1 stats/suppressed_by_qualifier   e.g. ['231']
+
+=== .module-import-graph.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:21
+    MAIN: 12 leaf values held by neither BASE nor THEIRS2, at 11 key paths
+            2 stats/top_fan_in/[]/[]   e.g. ['174', '18']
+            1 generated   e.g. ['"2026-09-29T16:21:39.250282+00:00"']
+            1 stats/node_count   e.g. ['448']
+            1 stats/edge_count   e.g. ['1073']
+            1 stats/total_bytes   e.g. ['16487958']
+            1 stats/avg_bytes_per_module   e.g. ['36803.5']
+            1 stats/max_fan_in   e.g. ['174']
+            1 stats/subareas/Analysis   e.g. ['70']
+            1 stats/top_external_imports/[]/[]   e.g. ['280']
+            1 stats/top_fan_out/[]/[]   e.g. ['"PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded"']
+            1 roots/[]   e.g. ['"PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded"']
+    CODEX: 4 leaf values held by neither BASE nor THEIRS2, at 4 key paths
+            1 generated   e.g. ['"2026-09-28T18:34:31.149929+00:00"']
+            1 stats/external_count   e.g. ['316']
+            1 stats/total_bytes   e.g. ['16485150']
+            1 stats/avg_bytes_per_module   e.g. ['36715.3']
+
+=== .name-claim-report.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 True | main mtime 09-19 16:51
+
+=== .name-existence-report.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 True | main mtime 09-19 16:52
+
+=== .plg-confidence.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 True | main mtime 09-19 16:51
+
+=== .priority-ranking.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-29 10:16
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T10:16:44.000288"']
+
+=== .progress-observatory.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime -
+    THEIRS2 top-level keys that smell like history: ['methodology'] {'methodology': 10}
+
+=== .proof-kind-summary.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:44
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T16:44:59.319341+00:00"']
+    CODEX: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-28T18:34:30.972790+00:00"']
+    THEIRS2 top-level keys that smell like history: ['methodology'] {'methodology': 7}
+
+=== .proof-kind-summary.prev.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-29 10:18
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T16:18:54.290737+00:00"']
+    THEIRS2 top-level keys that smell like history: ['methodology'] {'methodology': 7}
+
+=== .references-db  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:21
+    MAIN: 7 leaf values held by neither BASE nor THEIRS2, at 7 key paths
+            1 generated   e.g. ['"2026-09-29T10:21:45.849588"']
+            1 files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/narrative   e.g. ['"The bounded Borel calculus at BorelPVM grade was complete by session 911: an operator for\\nevery bounded measurable symbol, with the sharp bound, 
+            1 files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/plain/text   e.g. ['"Think of a graphic equaliser that assigns a gain to every frequency band. For a bounded\\ngain the settings apply to any sound. For a gain that gro
+            1 files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/plain/confidence   e.g. ['72']
+            1 files/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean/plain/breaks   e.g. ['"an equaliser acts on a fixed list of discrete bands, while a spectral measure can spread continuously with no bands at all, and self-adjointness is
+            1 stats/files_with_narratives   e.g. ['362']
+            1 stats/files_with_plain   e.g. ['416']
+    CODEX: 2 leaf values held by neither BASE nor THEIRS2, at 2 key paths
+            1 generated   e.g. ['"2026-09-28T12:34:35.650879"']
+            1 files/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean/plain/text   e.g. ['"A spectral filter assigns a gain to each energy channel. A uniform gain limit\\nbounds the whole operator, and combining gains before applying the 
+
+=== .rigor-suite.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-25 19:22
+
+=== .session-continuity.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime -
+    THEIRS2 top-level keys that smell like history: ['sessions'] {'sessions': 4}
+
+=== .signature-drift.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:21
+    MAIN: 2 leaf values held by neither BASE nor THEIRS2, at 2 key paths
+            1 generated   e.g. ['"2026-09-29T10:21:46.926487"']
+            1 previous_snapshot   e.g. ['"2026-09-29T10:16:46.038801"']
+    CODEX: 2 leaf values held by neither BASE nor THEIRS2, at 2 key paths
+            1 generated   e.g. ['"2026-09-28T12:34:36.254656"']
+            1 previous_snapshot   e.g. ['"2026-09-28T12:24:52.160774"']
+    THEIRS2 top-level keys that smell like history: ['previous_snapshot'] {'previous_snapshot': 26}
+
+=== .signature-registry  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:21
+    MAIN: 121 leaf values held by neither BASE nor THEIRS2, at 121 key paths
+            1 generated   e.g. ['"2026-09-29T10:21:46.926828"']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::inner_eq_offDiagI   e.g. ['2130']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::inner_integralBou   e.g. ['2141']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::integralBoundedB_   e.g. ['2150']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::scalarPVMMeasure   e.g. ['146']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::scalarPVMMeasure   e.g. ['153']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbDomainB/line   e.g. ['160']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::mem_unbDomainB/l   e.g. ['177']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::tendsto_tail_int   e.g. ['185']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::cauchySeq_offDia   e.g. ['220']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbOpB/line   e.g. ['285']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::tendsto_unbOpB/l   e.g. ['289']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbOpB_add/line   e.g. ['298']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean::unbOpB_smul/line   e.g. ['306']
+    CODEX: 224 leaf values held by neither BASE nor THEIRS2, at 224 key paths
+            1 generated   e.g. ['"2026-09-28T12:34:36.255142"']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB   e.g. ['109']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB   e.g. ['115']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB   e.g. ['130']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::scalarPVMMeasureB   e.g. ['152']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::integral_tripleB_   e.g. ['169']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_   e.g. ['193']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_   e.g. ['219']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_   e.g. ['241']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_   e.g. ['247']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_   e.g. ['253']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_   e.g. ['263']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_   e.g. ['273']
+            1 signatures/PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean::offDiagIntegralB_   e.g. ['286']
+
+=== .sketch-db.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-29 10:16
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T10:16:45.821804"']
+
+=== .sorry-db.prev-briefing  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-29 10:18
+    MAIN: 9 leaf values held by neither BASE nor THEIRS2, at 8 key paths
+            2 sorrys/[]/blocks/[]   e.g. ['"borel_grade_unbounded"', '"borel_grade_unbounded"']
+            1 generated   e.g. ['"2026-09-29T10:16:43.617344"']
+            1 nodes/[]/body   e.g. ['"# The unbounded spectral calculus at Borel grade\\n\\n`∫ f dE` for unbounded measurable `f`, on `{x | ∫ ‖f‖² dμ_x < ∞}`, identified with every\\not
+            1 nodes/[]/blockedBy/[]   e.g. ['"spectral_measure_uniqueness"']
+            1 nodes/[]/desc   e.g. ['"The unbounded functional calculus f ↦ ∫ f dE for every Borel PVM and every measurable symbol, on the genuine domain {x | ∫ ‖f‖² dμ_x < ∞}. Proves t
+            1 nodes/[]/relevance   e.g. ['"Charter Layer 1\'s last open unit (s912 PLAN.md Units 0-3). The spectral theorem at Borel grade was an exists-unique statement about a weak tie; th
+            1 nodes/[]/ref   e.g. ['"META/s912-unbounded-scope/PLAN.md, BorelGradeCalculus.lean, SpectralUniqueness.lean"']
+            1 nodes/[]/links/[]/title   e.g. ['"Reed & Simon, Methods of Modern Mathematical Physics Vol. I, §VIII.3"']
+
+=== .statement-validation.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-25 19:24
+
+=== .strategy-index.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-25 19:21
+
+=== .sysmetrics.lock  [RUNTIME]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 10-04 16:24
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1    e.g. ['7194']
+
+=== .temporal-state.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-29 10:16
+    MAIN: 10 leaf values held by neither BASE nor THEIRS2, at 10 key paths
+            1 captured_at   e.g. ['"2026-09-29T16:16:24Z"']
+            1 captured_at_human   e.g. ['"2026-09-29 10:16:24 MDT"']
+            1 date   e.g. ['"2026-09-29"']
+            1 day_of_week   e.g. ['"Tuesday"']
+            1 last_session_end   e.g. ['"2026-09-29T16:16:23Z"']
+            1 budget_used_pct   e.g. ['0']
+            1 budget_secs_remaining   e.g. ['17635']
+            1 session_number   e.g. ['913']
+            1 commits_24h   e.g. ['0']
+            1 commits_7d   e.g. ['31']
+
+=== .totalised-operator-axiom-report.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 True | main mtime 09-19 16:51
+
+=== .triage-report.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-29 10:16
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T10:16:44.109846"']
+
+=== .trust-factors.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:18
+    MAIN: 2 leaf values held by neither BASE nor THEIRS2, at 2 key paths
+            1 generated   e.g. ['"2026-09-29T16:18:54.613235+00:00"']
+            1 delta_vs_prev/prev_generated   e.g. ['"2026-09-26T01:42:57.879481+00:00"']
+    CODEX: 2 leaf values held by neither BASE nor THEIRS2, at 2 key paths
+            1 generated   e.g. ['"2026-09-27T19:13:52.424816+00:00"']
+            1 delta_vs_prev/prev_generated   e.g. ['"2026-09-26T01:23:57.750033+00:00"']
+    THEIRS2 top-level keys that smell like history: ['delta_vs_prev', 'methodology'] {'delta_vs_prev': 7, 'methodology': 705}
+
+=== .trust-factors.prev.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:18
+    MAIN: 2 leaf values held by neither BASE nor THEIRS2, at 2 key paths
+            1 generated   e.g. ['"2026-09-26T01:42:57.879481+00:00"']
+            1 delta_vs_prev/prev_generated   e.g. ['"2026-09-26T01:23:57.750033+00:00"']
+    CODEX: 2 leaf values held by neither BASE nor THEIRS2, at 2 key paths
+            1 generated   e.g. ['"2026-09-26T01:23:57.750033+00:00"']
+            1 delta_vs_prev/prev_generated   e.g. ['"2026-09-26T00:42:31.608542+00:00"']
+    THEIRS2 top-level keys that smell like history: ['delta_vs_prev', 'methodology'] {'delta_vs_prev': 7, 'methodology': 705}
+
+=== .trust-weighted.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 11:00
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T17:00:14.760850+00:00"']
+    CODEX: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-28T18:34:35.574565+00:00"']
+    THEIRS2 top-level keys that smell like history: ['methodology'] {'methodology': 731}
+
+=== .unused-hypothesis-report.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-29 10:16
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T16:16:51.380942+00:00"']
+
+=== .warrant-empty-report.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 True | main mtime 09-29 10:44
+    MAIN: 7 leaf values held by neither BASE nor THEIRS2, at 7 key paths
+            1 generated   e.g. ['"2026-09-29T16:44:59Z"']
+            1 census_generated   e.g. ['"2026-09-29T16:44:14.746123+00:00"']
+            1 census_scanned   e.g. ['20765']
+            1 census_lean_max_mtime   e.g. ['1790699656.2428918']
+            1 tree_lean_max_mtime   e.g. ['1790699656.2428918']
+            1 census_fresh   e.g. ['true']
+            1 registry_consistency/names_checked   e.g. ['20765']
+
+=== .witness-depth-report.json  [REGENERABLE]
+    OURS==BASE True | MAIN==BASE True | MAIN==THEIRS2 False | CODEX==BASE True | CODEX==THEIRS2 False | main mtime 09-25 19:23
+    THEIRS2 top-level keys that smell like history: ['methodology'] {'methodology': 374}
+
+=== data/experiment-benchmark.json  [REGENERABLE [exception list]]
+    OURS==BASE True | MAIN==BASE False | MAIN==THEIRS2 False | CODEX==BASE False | CODEX==THEIRS2 False | main mtime 09-29 10:21
+    MAIN: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-29T16:21:39.662978+00:00"']
+    CODEX: 1 leaf values held by neither BASE nor THEIRS2, at 1 key paths
+            1 generated   e.g. ['"2026-09-28T18:34:31.400472+00:00"']

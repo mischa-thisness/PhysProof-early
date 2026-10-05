@@ -1,0 +1,41 @@
+PROPOSED (not applied; unit S2 is read-only). Three reader fixes for the case the precedent merges never met:
+the Mac line is numerically AHEAD of this line (914m, 915m > 913).
+
+--- a/scripts/journal_utils.py
++++ b/scripts/journal_utils.py
+@@ def journal_sort_key(path: str) -> tuple[int, int]:
+-    Order by session NUMBER, not by filename: a string sort puts
+-    `session-905m.md` (a merged line's journal, s905) after `session-905.md`
+-    and `session-999.md` after `session-1000.md`. At equal number the plain
+-    `N.md` (this checkout's own session) outranks any suffixed variant
+-    (`Nm.md`, `N-topic.md`). Use `sorted(..., key=journal_sort_key,
+-    reverse=True)[0]` for "the latest journal".
++    Order by session NUMBER, not by filename: a string sort puts
++    `session-905m.md` (a merged line's journal, s905) after `session-905.md`
++    and `session-999.md` after `session-1000.md`. Every plain `N.md` (this
++    line's own session) outranks every suffixed variant (`Nm.md`,
++    `N-topic.md`) WHATEVER its number: at the s913 merge the Mac line was
++    ahead (914m, 915m) and a number-first key made `session-915m.md` "the
++    latest journal" while this line's session 913 was closing. Use
++    `sorted(..., key=journal_sort_key, reverse=True)[0]` for "the latest
++    journal".
+     """
+     m = _JOURNAL_NUM_RE.search(path)
+     if not m:
+         return (-1, 0)
+-    return (int(m.group(1)), 1 if m.group(2) == "" else 0)
++    return (1 if m.group(2) == "" else 0, int(m.group(1)))
+
+--- a/scripts/update-claude-context.sh
++++ b/scripts/update-claude-context.sh
+@@ line 129
+-SESSION_COUNT=$(ls JOURNAL/session-*.md 2>/dev/null | grep -oE '[0-9]+' | sort -n | tail -1 || echo "0")
++SESSION_COUNT=$(ls JOURNAL/session-*.md 2>/dev/null | sed -n 's#.*/session-0*\([0-9][0-9]*\)\.md$#\1#p' | sort -n | tail -1 || echo "0")
+
+--- a/scripts/push-dashboard.sh
++++ b/scripts/push-dashboard.sh
+@@ line 1471
+-LATEST_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sort -V | tail -1 \
+-    | sed -n 's/.*session-\([0-9][0-9]*\)\.md$/\1/p')
++LATEST_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null \
++    | sed -n 's/.*session-0*\([0-9][0-9]*\)\.md$/\1/p' | sort -n | tail -1)

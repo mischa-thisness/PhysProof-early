@@ -1,0 +1,4 @@
+'PhysProof.diag_representsBW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.diagOpMax_eq_unbOperatorB_mac' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 600 lake env lean -DmaxHeartbeats=500000   1.16s user 0.49s system 99% cpu 1.657 total
+exit=0

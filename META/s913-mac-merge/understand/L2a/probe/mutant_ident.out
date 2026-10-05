@@ -1,0 +1,27 @@
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/probe/mutant_ident.lean:8:58: error: Type mismatch
+  rfl
+has type
+  ?m.21 = ?m.21
+but is expected to have type
+  E.stoneOpB 1 = E.stoneOpB 0
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/probe/mutant_ident.lean:14:41: error: Application type mismatch: The argument
+  hgb
+has type
+  ∀ (t : ℝ), ‖g t‖ ≤ C
+but is expected to have type
+  Measurable f
+in the application
+  norm_offDiagOpB_sub_unbOpB_sq E g f hg hgb
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/probe/mutant_ident.lean:14:2: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/probe/mutant_ident.lean:17:102: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.16 = ?m.16
+but is expected to have type
+  G.generator = K.generator
+in the application
+  StronglyContUnitaryGroup.eq_of_generator_eq G K rfl

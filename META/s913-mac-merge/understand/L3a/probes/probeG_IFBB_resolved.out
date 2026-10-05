@@ -1,0 +1,34 @@
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L3a/probes/probeG_IFBB_resolved.lean:301:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L3a/probes/probeG_IFBB_resolved.lean:398:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L3a/probes/probeG_IFBB_resolved.lean:675:14: warning: '·
+  rw [hf0, hf1]
+  rw [Set.disjoint_iff_inter_eq_empty]
+  ext x
+  simp only [Set.mem_inter_iff, Set.mem_Ico, Set.mem_Ioo, Set.mem_empty_iff_false, iff_false]
+  intro hx
+  linarith [hx.1.1, hx.2.2]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L3a/probes/probeG_IFBB_resolved.lean:675:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L3a/probes/probeG_IFBB_resolved.lean:942:6: warning: unused variable `S`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.bit_implies_it_of_uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0 ELAPSED 2s

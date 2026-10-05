@@ -1,0 +1,20 @@
+# ref=bcf4c0c76 overrides={}
+BorelGradeUnbounded: direct PhysProof imports = ['BorelGradeCalculus', 'PhysProof.Analysis.SpectralTheory.SpectralUniqueness']
+BorelGradeCalculus: direct PhysProof imports = ['BorelPVM', 'PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration', 'PhysProof.Util.AssertPureKernel']
+DiagonalRepresents: direct PhysProof imports = ['DiagonalFunctionalCalculus', 'DiagonalOperatorMaximal', 'DiagonalMassGap', 'SpectralTheorem', 'BorelGradeUnbounded', 'ClampedIntegral']
+StonesTheorem: direct PhysProof imports = ['SpectralTheorem', 'BorelGradeUnbounded', 'ClampedIntegral', 'PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration']
+BorelSpectralSupport: direct PhysProof imports = ['BorelGradeUnbounded', 'Spectrum']
+SpectralTheorem: direct PhysProof imports = ['PVMIntegration', 'PVMMeasureIntegration', 'PhysProof.Analysis.SpectralTheory.PVMBridge', 'ClampedIntegral', 'PhysProof.Util.AssertNotAxiom', 'PhysProof.Util.AssertPureKernel']
+# reachability among the six (A -> B means A transitively imports B), with one witness path
+  BorelGradeUnbounded -> BorelGradeCalculus   via BorelGradeUnbounded > BorelGradeCalculus
+  BorelGradeUnbounded -> SpectralTheorem   via BorelGradeUnbounded > SpectralUniqueness > BoundedTransformLift > SpectralTheorem
+  DiagonalRepresents -> BorelGradeUnbounded   via DiagonalRepresents > BorelGradeUnbounded
+  DiagonalRepresents -> BorelGradeCalculus   via DiagonalRepresents > BorelGradeUnbounded > BorelGradeCalculus
+  DiagonalRepresents -> SpectralTheorem   via DiagonalRepresents > SpectralTheorem
+  StonesTheorem -> BorelGradeUnbounded   via StonesTheorem > BorelGradeUnbounded
+  StonesTheorem -> BorelGradeCalculus   via StonesTheorem > BorelGradeUnbounded > BorelGradeCalculus
+  StonesTheorem -> SpectralTheorem   via StonesTheorem > SpectralTheorem
+  BorelSpectralSupport -> BorelGradeUnbounded   via BorelSpectralSupport > BorelGradeUnbounded
+  BorelSpectralSupport -> BorelGradeCalculus   via BorelSpectralSupport > BorelGradeUnbounded > BorelGradeCalculus
+  BorelSpectralSupport -> SpectralTheorem   via BorelSpectralSupport > BorelGradeUnbounded > SpectralUniqueness > BoundedTransformLift > SpectralTheorem
+ACYCLIC (among the six)

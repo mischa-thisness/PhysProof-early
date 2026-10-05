@@ -1,0 +1,116 @@
+#### .sorry-db
+B stats {"total": 8, "open": 7, "orphaned": 1, "total_sorry_tokens": 8, "done": 649, "done_historical": 821, "provenance_census": {"present": 666, "axiomatized": 3, "vanished": 132, "missing": 23, "unverifiable": 0}, "vacuous": 3, "ready": 7, "blocked": 0, "stuck": 0, "permanent": 32, "in_progress": 0, "phases": {"0": {"open": 0, "done": 58, "open_tokens": 0, "done_tokens": 58}, "1": {"open": 0, "done": 173, "open_tokens": 0, "done_tokens": 173}, "2": {"open": 2, "done": 148, "open_tokens": 2, "done_tokens": 148}, "3": {"open": 1, "done": 122, "open_tokens": 1, "done_tokens": 122}, "4": {"open": 2, "done": 92, "open_tokens": 2, "done_tokens": 92}, "5": {"open": 0, "done": 10, "open_tokens": 0, "done
+B meta {"vacuous_count": 0}
+D stats {"total": 8, "open": 7, "orphaned": 1, "total_sorry_tokens": 8, "done": 649, "done_historical": 821, "provenance_census": {"present": 666, "axiomatized": 3, "vanished": 132, "missing": 23, "unverifiable": 0}, "vacuous": 3, "ready": 7, "blocked": 0, "stuck": 0, "permanent": 32, "in_progress": 0, "phases": {"0": {"open": 0, "done": 58, "open_tokens": 0, "done_tokens": 58}, "1": {"open": 0, "done": 173, "open_tokens": 0, "done_tokens": 173}, "2": {"open": 2, "done": 148, "open_tokens": 2, "done_tokens": 148}, "3": {"open": 1, "done": 122, "open_tokens": 1, "done_tokens": 122}, "4": {"open": 2, "done": 92, "open_tokens": 2, "done_tokens": 92}, "5": {"open": 0, "done": 10, "open_tokens": 0, "done
+D meta {"vacuous_count": 0}
+T stats {"total": 8, "open": 7, "orphaned": 1, "total_sorry_tokens": 8, "done": 649, "done_historical": 821, "provenance_census": {"present": 666, "axiomatized": 3, "vanished": 132, "missing": 23, "unverifiable": 0}, "vacuous": 3, "ready": 7, "blocked": 0, "stuck": 0, "permanent": 32, "in_progress": 0, "phases": {"0": {"open": 0, "done": 58, "open_tokens": 0, "done_tokens": 58}, "1": {"open": 0, "done": 173, "open_tokens": 0, "done_tokens": 173}, "2": {"open": 2, "done": 148, "open_tokens": 2, "done_tokens": 148}, "3": {"open": 1, "done": 122, "open_tokens": 1, "done_tokens": 122}, "4": {"open": 2, "done": 92, "open_tokens": 2, "done_tokens": 92}, "5": {"open": 0, "done": 10, "open_tokens": 0, "done
+T meta {"vacuous_count": 0}
+record keys sample ['name', 'file', 'line', 'status', 'difficulty', 'kind', 'attempt_history', 'note', 'attempts', 'last_attempt', 'last_attempt_notes', 'last_attempt_session', 'last_real_attempt_session']
+D added [] removed []
+D changed 2
+   ('PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean', 'theorem spectral_existsBW') {"blocks": [[], ["borel_grade_unbounded"]]}
+   ('PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean', 'theorem spectral_uniqueBW') {"blocks": [[], ["borel_grade_unbounded"]]}
+T added [] removed []
+T changed 18
+   ('PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean', 'theorem sum_norm_sq_proj_mono') {"line": [4519, 4521]}
+   ('PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean', 'theorem stepApprox_eq_of_proj_Ico_eq') {"line": [1091, 1092]}
+   ('PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean', 'theorem stepApprox_product_eq_h') {"line": [1255, 1256]}
+   ('PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean', 'theorem stepApprox_prodInd_eventually_eq') {"line": [1842, 1843]}
+   ('PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean', 'def generator') {"line": [274, 281]}
+   ('PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean', 'theorem spectralUnitaryOp_inner_preserving') {"line": [784, 791]}
+   ('PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean', 'theorem spectralUnitaryOp_surjective') {"line": [823, 830]}
+   ('PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean', 'theorem spectralUnitaryGroup_map_add') {"line": [864, 871]}
+   ('PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean', 'theorem spectralUnitaryGroup_map_zero') {"line": [888, 895]}
+   ('PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean', 'theorem spectralUnitaryGroup_strong_continuity') {"line": [950, 957]}
+   ('PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean', 'theorem spectralUnitaryGroup_inner_continuous') {"line": [1209, 1216]}
+   ('PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean', 'theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective') {"line": [2329, 2483]}
+   ('PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean', 'theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective') {"line": [2547, 2701]}
+   ('PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean', 'theorem stones_theorem') {"line": [2774, 2928]}
+   ('PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean', 'theorem stones_theorem_unconditional') {"line": [3343, 3639]}
+   ('PhysProof/Targets/ItFromBitBridge.lean', 'theorem spectrum_avoids_gap') {"line": [200, 201]}
+   ('PhysProof/Targets/ItFromBitBridge.lean', 'theorem it_from_bit_bridge') {"line": [254, 255]}
+   ('PhysProof/Targets/ItFromBitBridge.lean', 'theorem bit_implies_it_unconditional') {"line": [678, 673]}
+both changed: []
+D nodes added list removed 
+T nodes added list removed 
+nodes type <class 'list'> {'file': 'PhysProof/Algebra/LieGroup/CompactSimple.lean', 'body': '# Compact Simple Lie Groups: Classification\n\nThe classification of compact simple Lie groups is one of the crown jewels of\n19th-20th century mathematics (Killing, Cartan). They fall into four infinite\nfamilies and five exceptional groups.\n\n## Connection to Yang-Mills\n\nThe Yang-Mills mass gap theorem statement quantifies over ALL compact simple\ngauge groups G: "For any compact simple G, there exists a non-trivial quantum\nYang-Mills theory with mass gap." The classification ensures this quantifier\nis well-defined and enumerates precisely the groups A_n = SU(n+1), B_n = SO(2n+1),\nC_n = Sp(2n), D_n = SO(2n), and the five exceptionals G2, F4, E6, E7, E8.\nThe physically relevant cases are SU(2) (weak force), SU(3) (strong force/QCD),\nand various GUT groups (SU(5), SO(10), E6, E8).\n\n## The classification\n\n**Classical series** (matrix groups):\n- An = SU(n+1): n >= 1, dim = n(n+2)\n- Bn = SO(2n+1): n >= 2, dim = n(2n+1)\n- Cn = Sp(2n): n >= 3, dim = n(2n+1)\n- Dn = SO(2n): n >= 4, dim = n(2n-1)\n\n**Exceptional groups**: G2, F4, E6, E7, E8\n\n## Main definitions\n\n* `CompactSimpleLieGroup` -- typeclass for compact simple Lie groups\n* `DynkinDiagram` -- the Dynkin diagram encoding root system structure\n* `RootSystem` -- the abstract root system classifying the Lie algebra\n\n## Physics relevance\n\nThe Standard Model gauge group is SU(3) x SU(2) x U(1).\nGrand unified theories (GUTs) use larger compact simple groups.\nThe Yang-Mills mass gap problem requires a compact simple gauge group.', 'id': 'compact_simple', 'label': 'Compact Simple Groups', 'phase': 2, 'difficulty': 'medium', 'blocks': ['principal_bundle', 'ym_mass_gap'], 'blockedBy': ['matrix_lie'], 'desc': 'Classification of compact simple Lie groups (A-D-E-F-G series)', 'relevance': 'The Yang-Mills theorem statement quantifies over ALL compact simple gauge groups G. The classification (SU, SO, Sp, plus exceptionals G2, F4, E6, E7, E8) is needed to make this quantifier precise.', 'diffRationale': 'The full classification is deep (Killing-Cartan theory), but we only need the statement, not the proof. The exceptional groups can be defined as opaque types satisfying CompactSimpleLieGroup.', 'ref': 'Knapp, Lie Groups Beyond an Introduction, Ch. VI', 'url': 'https://en.wikipedia.org/wiki/Simple_Lie_group', 'integrity': '48', 'findings': '5', 'contagion': '3', 'auditDate': '2026-03-17', 'links': [{'title': 'Wikipedia: Simple Lie group', 'url': 'https://en.wikipedia.org/wiki/Simple_Lie_group', 'type': 'wikipedia'}, {'title': 'Wikipedia: Compact group', 'url': 'https://en.wikipedia.org/wiki/Compact_group', 'type': 'wikipedia'}, {'title': 'Wikipedia: Dynkin diagram', 'url': 'https://en.wikipedia.org/wiki/Dynkin_diagram', 'type': 'wikipedia'}, {'title': 'Wikipedia: Root system', 'url': 'https://en.wikipedia.org/wiki/Root_system', 'type': 'wikipedia'}, {'title': 'Wikipedia: Killing-Cartan classification', 'url': 'https://en.wikipedia.org/wiki/Killing%E2%80%93Cartan_classification', 'type': 'wikipedia'}, {'title': 'nLab: Simple Lie group', 'url': 'https://ncatlab.org/nlab/show/simple+Lie+group', 'type': 'nlab'}, {'title': 'nLab: Dynkin diagram', 'url': 'https://ncatlab.org/nlab/show/Dynkin+diagram', 'type': 'nlab'}, {'title': 'Mathlib: SimpleGroup', 'url': 'https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/SimpleGroup.html', 'type': 'mathlib'}, {'title': 'Adams, Lectures on Lie Groups', 'url': 'https://press.uchicago.edu/ucp/books/book/chicago/L/bo3614673.html', 'type': 'textbook'}, {'title': 'Yokota 2009: Exceptional Lie groups', 'url': 'https://arxiv.org/abs/0902.0431', 'type': 'paper'}, {'title': '2025: Formalizing a classification theorem for low-dimensional solvable Lie algebras in Lean', 'url': 'https://arxiv.org/abs/2505.19975', 'type': 'paper'}], 'axiom_count': 2, 'status': 'done', 'sorry_count': 0}
+D nodes + {'borel_grade_unbounded'} - set()
+T nodes + {'borel_spectral_support', 'borel_grade_unbounded'} - set()
+stats equal B/D/T True True
+#### .retrospective.json
+B 100 first [796, 798] last [901, 903, '903m', '904m', 905, 911] dups 0
+D 100 first [798, 799] last [903, '903m', '904m', 905, 911, 912] dups 0
+T 100 first [800, 801] last ['904m', 905, 911, 913, 914, 915] dups 0
+D added ['912'] dropped ['796'] changed []
+    {"session": 912, "timestamp": "2026-09-25T19:24:21.665975", "target_hit_rate": 0.0, "targets_predicted": 1, "targets_proved": 1, "target_hits": [], "emission_score": 62, "journal_score": 93}
+T added ['913', '914', '915'] dropped ['796', '798', '799'] changed []
+    {"session": 913, "timestamp": "2026-10-03T18:33:34.700832", "target_hit_rate": 0.0, "targets_predicted": 1, "targets_proved": 1, "target_hits": [], "emission_score": 62, "journal_score": 92}
+    {"session": 914, "timestamp": "2026-10-04T12:47:18.037595", "target_hit_rate": 0.0, "targets_predicted": 1, "targets_proved": 1, "target_hits": [], "emission_score": 62, "journal_score": 95}
+    {"session": 915, "timestamp": "2026-10-04T14:47:50.398471", "target_hit_rate": 0.0, "targets_predicted": 1, "targets_proved": 0, "target_hits": [], "emission_score": 62, "journal_score": 93}
+#### .emission-compliance.json
+B 50 first [865, 866] last ['905m', 906, 909, 910, 911, 912] dups 0
+D 50 first [865, 866] last ['905m', 906, 909, 910, 911, 912] dups 0
+T 50 first [865, 866] last ['905m', 906, 909, 910, 911, 912] dups 0
+D added [] dropped [] changed []
+T added [] dropped [] changed []
+#### .proof-metrics-db
+D added [{'timestamp': '2026-09-25T19:43:16.128197', 'proved': 14215, 'avg_depth': 29, 'max_depth': 255, 'max_name': 'PhysProof.dispatchBlock_matching_decBranch', 'noncomputable_defs': 31, 'theorems_with_sorry': 39}, {'timestamp': '2026-09-29T10:19:01.425509', 'proved': 14287, 'avg_depth': 29, 'max_depth': 255, 'max_name': 'PhysProof.dispatchBlock_matching_decBranch', 'noncomputable_defs': 31, 'theorems_with_sorry': 39}] dropped 2
+T added [{'timestamp': '2026-09-27T13:13:01.367903', 'proved': 14282, 'avg_depth': 29, 'max_depth': 255, 'max_name': 'PhysProof.dispatchBlock_matching_decBranch', 'noncomputable_defs': 31, 'theorems_with_sorry': 39}, {'timestamp': '2026-10-03T17:25:19.910586', 'proved': 14292, 'avg_depth': 29, 'max_depth': 255, 'max_name': 'PhysProof.dispatchBlock_matching_decBranch', 'noncomputable_defs': 31, 'theorems_with_sorry': 39}, {'timestamp': '2026-10-04T12:13:21.916457', 'proved': 14299, 'avg_depth': 29, 'max_depth': 255, 'max_name': 'PhysProof.dispatchBlock_matching_decBranch', 'noncomputable_defs': 31, 'theorems_with_sorry': 39}, {'timestamp': '2026-10-04T14:20:13.251384', 'proved': 14323, 'avg_depth': 29, 'max_depth': 255, 'max_name': 'PhysProof.dispatchBlock_matching_decBranch', 'noncomputable_defs': 31, 'theorems_with_sorry': 39}] dropped 4
+#### .journal-quality.json
+T added [('913', {'score': 92, 'grade': 'EXCELLENT', 'bytes': 13504, 'schema': 2, 'dimensions': {'density': 20, 'specificity': 6, 'strategy_depth': 15, 'literature': 10, 'calibration': 3, 'originality': 15, 'coverage': 15}, 'specificity_report_only': 6, 'lei': None}), ('914', {'score': 95, 'grade': 'EXCELLENT', 'bytes': 13849, 'schema': 2, 'dimensions': {'density': 20, 'specificity': 4, 'strategy_depth': 15, 'literature': 10, 'calibration': 6, 'originality': 15, 'coverage': 15}, 'specificity_report_only': 4, 'lei': None}), ('915', {'score': 99, 'grade': 'EXCELLENT', 'bytes': 11695, 'schema': 2, 'dimensions': {'density': 20, 'specificity': 2, 'strategy_depth': 15, 'literature': 10, 'calibration': 9, 'originality': 15, 'coverage': 15}, 'specificity_report_only': 2, 'lei': None})] changed []
+#### .proposals.json
+T changed prop-2026-08-30-001 {"resolution_note": [null, "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"], "resolved_at": [null, "2026-10-04T00:32:05Z"], "status": ["open", "expired"]}
+T changed prop-2026-08-31-001 {"resolution_note": [null, "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"], "resolved_at": [null, "2026-10-04T00:32:05Z"], "status": ["open", "expired"]}
+T changed prop-2026-09-01-001 {"resolution_note": [null, "auto-expired after 30 days of silence (= rejection per AUTONOMY.md)"], "resolved_at": [null, "2026-10-04T00:32:05Z"], "status": ["open", "expired"]}
+D==B True
+#### .references-db
+B {'files_with_references': 276, 'files_with_narratives': 361, 'files_with_plain': 415, 'total_entries': 1319, 'by_type': {'PAPER': 1103, 'TEXTBOOK': 206, 'EXPERIMENT': 3, 'OPEN': 7}}
+D {'files_with_references': 276, 'files_with_narratives': 362, 'files_with_plain': 416, 'total_entries': 1319, 'by_type': {'PAPER': 1103, 'TEXTBOOK': 206, 'EXPERIMENT': 3, 'OPEN': 7}}
+T {'files_with_references': 276, 'files_with_narratives': 361, 'files_with_plain': 417, 'total_entries': 1319, 'by_type': {'PAPER': 1103, 'TEXTBOOK': 206, 'EXPERIMENT': 3, 'OPEN': 7}}
+file entry keys ['references', 'narrative', 'plain']
+D added ['PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean'] removed []
+   D chg PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean {'narrative': ('None', 'The bounded Borel calculus at BorelPVM grade was complete by'), 'plain': ('None', "{'text': 'Think of a graphic equaliser that assigns a gain t")} refs 0 -> 0
+T added ['PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean', 'PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean'] removed []
+   T chg PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean {'narrative': ("Stone's theorem is the mathematical reason quantum mechanics", "Stone's theorem is the mathematical reason quantum mechanics")} refs 7 -> 7
+   T chg PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean {'plain': ('None', "{'text': 'An energy filter may amplify high energies without")} refs 0 -> 0
+   T chg PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean {'plain': ('None', '{\'text\': "A spectral filter cannot find weight in a band out')} refs 0 -> 0
+changed on both: {'PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean'}
+#### .audit-db
+B {'total_findings': 36, 'critical': 0, 'high': 0, 'medium': 0, 'weak': 0, 'low': 0, 'files_audited': 444, 'files_with_findings': 13, 'files_clean': 431, 'integrity_avg': 97} list
+D {'total_findings': 36, 'critical': 0, 'high': 0, 'medium': 0, 'weak': 0, 'low': 0, 'files_audited': 448, 'files_with_findings': 13, 'files_clean': 435, 'integrity_avg': 97} list
+T {'total_findings': 36, 'critical': 0, 'high': 0, 'medium': 0, 'weak': 0, 'low': 0, 'files_audited': 449, 'files_with_findings': 13, 'files_clean': 436, 'integrity_avg': 97} list
+findings equal B==D True B==T False
+#### experiment-benchmark
+experiments equal B==D True B==T True stats eq True True
+#### strategy-index
+{'curated': 0, 'journal_insights': 5482, 'successful_attempts': 331, 'failed_attempts': 254, 'activity_events': 19, 'effectiveness_scored': 360} {'curated': 0, 'journal_insights': 5497, 'successful_attempts': 331, 'failed_attempts': 254, 'activity_events': 40, 'effectiveness_scored': 360}
+#### module-import-graph
+{'B': {'generated': '2026-09-26T01:22:16.397067+00:00', 'schema': 'module-import-graph-v1', 'modules': 447, 'edges': 1067, 'stats': 13, 'roots': 144, 'leaves': 40}, 'D': {'generated': '2026-09-29T16:21:39.250282+00:00', 'schema': 'module-import-graph-v1', 'modules': 448, 'edges': 1073, 'stats': 13, 'roots': 144, 'leaves': 40}, 'T': {'generated': '2026-10-04T21:06:24.751567+00:00', 'schema': 'module-import-graph-v1', 'modules': 449, 'edges': 1074, 'stats': 13, 'roots': 143, 'leaves': 40}}
+.proof-kind-summary.json D~B T~B D~T
+.trust-weighted.json D~B T~B D~T
+.honesty-self-test.json D~B T~B D~T
+.plg-confidence.json D~B T!=B D!=T
+.sketch-db.json D~B T~B D~T
+.triage-report.json D~B T~B D~T
+.statement-validation.json D~B T~B D~T
+.conditional-form-report.json D!=B T!=B D!=T
+.axiom-discharge-report.json D!=B T!=B D!=T
+.exfalso-vacuous-report.json D~B T~B D~T
+.unused-hypothesis-report.json D~B T!=B D!=T
+.priority-ranking.json D~B T~B D~T
+.effort-summary.json D~B T~B D~T
+.mathlib-gaps.json D~B T!=B D!=T
+.directive-audit.json D!=B T!=B D!=T
+.blocker-reverify-report.json D~B T~B D~T
+.calibration-delta.json D~B T~B D~T
+.degenerate-witness-report.json D~B T!=B D!=T
+.dimensional-consistency-report.json D~B T!=B D!=T
+.name-claim-report.json D~B T!=B D!=T
+.contagion-heatmap.json D~B T~B D~T
+.totalised-operator-axiom-report.json D~B T~B D~T
+.emit-stats-done D!=B T!=B D!=T
+.daemon-registry.json D!=B T!=B D!=T
+.temporal-state.json D!=B T!=B D!=T
+.governance-state.json D!=B T!=B D!=T
+.auto-emit-state.json D!=B T!=B D!=T
+.emission-analytics.json D!=B T!=B D!=T

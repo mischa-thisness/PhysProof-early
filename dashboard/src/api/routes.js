@@ -54,6 +54,94 @@ var BUILD_API_TYPES = new Set(["build", "lakebuild", "error", "pipeline_step"]);
 
 var apiHeaders = { ...corsHeaders, "Cache-Control": "no-cache, no-store" };
 
+function supportedProgress(report) {
+  return report && report.schema_version === 1
+    && typeof report.source_revision === "string"
+    && report.evidence && typeof report.evidence === "object"
+    && report.methodology && typeof report.methodology === "object"
+    && ["dividends", "landmarks", "scope_gains", "reuse", "frontier", "dead_ends"]
+      .every(key => report[key] && typeof report[key].status === "string" && Array.isArray(report[key].items));
+}
+
+const continuityId = value => typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(value);
+const continuityObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const continuityText = value => typeof value === 'string' && value.trim().length > 0 && value.length <= 20000;
+const continuityUtc = value => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|\+00:00)$/.test(value)) return false;
+  const millis = Date.parse(value);
+  // Date.parse normalizes February 30 and 24:00; reject impossible dates.
+  return Number.isFinite(millis) && new Date(millis).toISOString().slice(0, 19) === value.slice(0, 19);
+};
+function continuityEvidence(evidence) {
+  return Array.isArray(evidence) && evidence.length <= 100 && evidence.every(e => {
+    if (!continuityObject(e) || !continuityText(e.label) || Object.keys(e).some(k => !['label', 'path', 'url'].includes(k))) return false;
+    if (Object.hasOwn(e, 'path') === Object.hasOwn(e, 'url')) return false;
+    if (e.url !== undefined) {
+      if (typeof e.url !== 'string' || e.url.length > 2048 || /[\s\\\x00-\x1f]/.test(e.url)) return false;
+      try { const u = new URL(e.url); return ['http:', 'https:'].includes(u.protocol) && !!u.hostname && !u.username && !u.password; } catch { return false; }
+    }
+    if (typeof e.path !== 'string' || !e.path || e.path.length > 512 || /[\\%\x00-\x1f]/.test(e.path)) return false;
+    const parts = e.path.split('/');
+    const dotFiles = ['.roads.json', '.proof-kind-summary.json', '.axiom-closure-census.json', '.progress-observatory.json'];
+    if (dotFiles.includes(e.path)) return true;
+    if (parts.some(p => !p || p.startsWith('.'))) return false;
+    return ['JOURNAL', 'META', 'docs', 'PhysProof', 'Papers', 'dashboard', 'scripts', 'tests', 'data'].includes(parts[0])
+      || (parts.length === 1 && /\.(md|lean)$/.test(e.path));
+  });
+}
+function continuityRecord(r, expectedKind) {
+  if (!continuityObject(r) || r.schema_version !== 1 || !continuityId(r.id) || !continuityId(r.session_id)
+      || !continuityText(r.author) || !continuityUtc(r.recorded_at) || !continuityEvidence(r.evidence)
+      || (expectedKind && r.kind !== expectedKind) || (r.investigation_id !== undefined && !continuityId(r.investigation_id))) return false;
+  if (r.record_path !== undefined && r.record_path !== 'JOURNAL/continuity/' + r.id + '.json') return false;
+  if (['evidence_valid', 'conflict'].some(k => r[k] !== undefined && typeof r[k] !== 'boolean')) return false;
+  if (['matched_event_ids', 'matched_record_ids', 'followup_ids'].some(k => r[k] !== undefined && (!Array.isArray(r[k]) || !r[k].every(continuityId)))) return false;
+  if (r.kind === 'session') return ['title', 'outcome', 'uncertainty', 'next_decision'].every(k => continuityText(r[k]))
+    && Array.isArray(r.changes) && r.changes.every(continuityText)
+    && (r.investigation_ids === undefined || (Array.isArray(r.investigation_ids) && r.investigation_ids.every(continuityId)))
+    && (r.records === undefined || (Array.isArray(r.records) && r.records.every(x => x !== r && x?.session_id === r.session_id && !Object.hasOwn(x, 'records') && continuityRecord(x, 'session'))));
+  if (r.kind === 'investigation') return continuityId(r.investigation_id) && continuityText(r.title) && continuityText(r.question)
+    && Array.isArray(r.session_ids) && r.session_ids.every(continuityId) && Array.isArray(r.targets) && r.targets.every(continuityText)
+    && ['open', 'answered', 'resolved', 'revised', 'paused'].includes(r.status);
+  if (r.kind === 'decision') return continuityId(r.decision_id) && continuityText(r.text)
+    && ['open', 'answered', 'resolved', 'revised'].includes(r.status) && (r.falsifier === undefined || continuityText(r.falsifier));
+  if (r.kind !== 'followup' || !continuityText(r.summary) || !['open', 'answered', 'resolved', 'revised', 'verified'].includes(r.status)
+      || (['answered', 'resolved', 'verified'].includes(r.status) && !r.evidence.length)) return false;
+  const s = r.subject;
+  if (!continuityObject(s) || !['event', 'heartbeat', 'decision', 'investigation'].includes(s.kind)) return false;
+  if (Object.hasOwn(s, 'id')) return continuityId(s.id) && Object.keys(s).every(k => ['kind', 'id'].includes(k));
+  return s.kind === 'event' && continuityId(s.session_id) && continuityText(s.target)
+    && (s.type === undefined || continuityText(s.type)) && Object.keys(s).every(k => ['kind', 'session_id', 'target', 'type'].includes(k));
+}
+function continuityEvent(e, requireId = true) {
+  return continuityObject(e) && continuityText(e.type)
+    && (!requireId && e.event_id === undefined || continuityId(e.event_id))
+    && ['session_id', 'investigation_id'].every(k => e[k] === undefined || continuityId(e[k]))
+    && (e.agent === undefined || continuityText(e.agent))
+    && (e.target === undefined || (typeof e.target === 'string' && e.target.length <= 1000))
+    && (e.message === undefined ? !requireId && e.event_id === undefined : typeof e.message === 'string' && e.message.length <= 100000)
+    && (!requireId && e.event_id === undefined ? e.timestamp === undefined || typeof e.timestamp === 'string' : continuityUtc(e.timestamp));
+}
+function supportedContinuity(report) {
+  return continuityObject(report) && report.schema_version === 1 && typeof report.generated_at === 'string'
+    && Number.isFinite(Date.parse(report.generated_at)) && typeof report.source_revision === 'string'
+    && continuityObject(report.sessions) && Object.entries(report.sessions).every(([id, r]) => continuityId(id) && id === r?.session_id && continuityRecord(r, 'session'))
+    && ['investigations', 'followups', 'decisions'].every((k, i) => Array.isArray(report[k]) && report[k].every(r => continuityRecord(r, ['investigation', 'followup', 'decision'][i])))
+    && (report.events === undefined || (Array.isArray(report.events) && report.events.length <= 4000 && report.events.every(e => continuityEvent(e))))
+    && Array.isArray(report.warnings) && report.warnings.every(w => continuityObject(w) && continuityText(w.code) && continuityText(w.message) && Array.isArray(w.record_ids) && w.record_ids.every(continuityId));
+}
+function eventIdentityValue(event) {
+  const canonical = value => Array.isArray(value) ? value.map(canonical) : continuityObject(value)
+    ? Object.fromEntries(Object.keys(value).sort().map(k => [k, canonical(value[k])])) : value;
+  const original = Object.fromEntries(Object.entries(event).filter(([key]) => !['received_at', '_identity_sha256'].includes(key)));
+  return JSON.stringify(canonical(original));
+}
+async function eventIdentityFingerprint(event) {
+  const bytes = new TextEncoder().encode(eventIdentityValue(event));
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+}
+
 // Read-only data endpoints can be cached briefly. The dashboard polls every 5-30 s
 // and data only changes when push-dashboard.sh writes to KV; a 10 s public cache
 // with stale-while-revalidate keeps repeat fetches cheap without staleness ever
@@ -90,6 +178,21 @@ function checkRateLimit(endpoint) {
 }
 
 export async function handleApiRequest(request, env, path, url) {
+      if (path === "/api/session-continuity" && request.method === "GET") {
+        let report;
+        try { report = await env.PHYSPROOF.get("session-continuity", "json"); } catch { report = null; }
+        if (!supportedContinuity(report)) return Response.json({ status: "unavailable", error: "Connected session records have not been published in a supported format." }, { status: 503, headers: apiHeaders });
+        return Response.json(report, { headers: apiHeaders });
+      }
+      if (path === "/api/progress") {
+        let report;
+        try { report = await env.PHYSPROOF.get("progress-observatory", "json"); } catch { report = null; }
+        if (!supportedProgress(report)) {
+          return Response.json({ status: "unavailable", error: "Progress evidence has not been published in a supported format." },
+            { status: 503, headers: apiHeaders });
+        }
+        return Response.json(report, { headers: apiHeaders });
+      }
       if (path === "/api/state") {
         const include = url.searchParams.get("include") || "";
         const wantSessions = include.includes("sessions");
@@ -230,7 +333,12 @@ export async function handleApiRequest(request, env, path, url) {
         if (eventBody.length > 100 * 1024) {
           return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
         }
-        const event = JSON.parse(eventBody);
+        let event;
+        try { event = JSON.parse(eventBody); } catch { return Response.json({ error: "Invalid event JSON" }, { status: 400, headers: apiHeaders }); }
+        if (!continuityEvent(event, false)) return Response.json({ error: "Invalid event identity or attribution" }, { status: 400, headers: apiHeaders });
+        // Identity covers the original payload, before presentation truncation or
+        // hypothesis promotion. A changed suffix must never become a retry.
+        if (event.event_id) event._identity_sha256 = await eventIdentityFingerprint(event);
         event.received_at = new Date().toISOString();
         // Promote [hypothesis]-prefixed insights to their own type
         if (event.type === 'insight' && event.message && event.message.startsWith('[hypothesis]')) {
@@ -341,8 +449,17 @@ export async function handleApiRequest(request, env, path, url) {
         // reader); until then treat the feed as best-effort and prefer
         // batching client-side emits.
         const events = await env.PHYSPROOF.get("events", "json") || [];
-        const dedupKey = event.type + '|' + event.target + '|' + event.message;
-        const recentKeys = new Set(events.slice(-500).map(e => e.type + '|' + e.target + '|' + e.message));
+        if (event.event_id) {
+          const existing = events.find(e => e.event_id === event.event_id);
+          if (existing) {
+            const originalFingerprint = existing._identity_sha256 || await eventIdentityFingerprint(existing);
+            if (originalFingerprint !== event._identity_sha256) return Response.json({ error: "event_id already identifies different content" }, { status: 409, headers: apiHeaders });
+            return Response.json({ ok: true, duplicate: true }, { headers: apiHeaders });
+          }
+        }
+        const eventKey = e => e.event_id ? 'id:' + e.event_id : 'legacy:' + (e.session_id || '') + '|' + e.type + '|' + e.target + '|' + e.message;
+        const dedupKey = eventKey(event);
+        const recentKeys = new Set(events.slice(-500).map(eventKey));
         if (!recentKeys.has(dedupKey)) events.push(event);
         await env.PHYSPROOF.put("events", JSON.stringify(events.slice(-1000)));
         await env.PHYSPROOF.put("last-activity", event.received_at);
@@ -541,6 +658,12 @@ export async function handleApiRequest(request, env, path, url) {
           return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
         }
         const body = JSON.parse(rawBody);
+        if (Object.prototype.hasOwnProperty.call(body, "progress") && !supportedProgress(body.progress)) {
+          return Response.json({ error: "Unsupported progress evidence schema" }, { status: 400, headers: apiHeaders });
+        }
+        if (Object.prototype.hasOwnProperty.call(body, "session_continuity") && !supportedContinuity(body.session_continuity)) {
+          return Response.json({ error: "Unsupported or unsafe session continuity schema" }, { status: 400, headers: apiHeaders });
+        }
         const state = {
           sorry_db: body.sorry_db,
           audit: body.audit || {},
@@ -576,6 +699,8 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.mathlib_imports) kvWrites.push(env.PHYSPROOF.put("mathlib-imports", JSON.stringify(body.mathlib_imports)));
         if (body.lean_file_index) kvWrites.push(env.PHYSPROOF.put("lean-file-index", JSON.stringify(body.lean_file_index)));
         if (body.intelligence) kvWrites.push(env.PHYSPROOF.put("intelligence", JSON.stringify(body.intelligence)));
+        if (body.progress) kvWrites.push(env.PHYSPROOF.put("progress-observatory", JSON.stringify(body.progress)));
+        if (body.session_continuity) kvWrites.push(env.PHYSPROOF.put("session-continuity", JSON.stringify(body.session_continuity)));
         if (body.universe_metrics) kvWrites.push(env.PHYSPROOF.put("universe-metrics", JSON.stringify(body.universe_metrics)));
         // s873 (MORE-audit H): durable lessons store — journal insights from
         // .strategy-index.json, its own key so /api/intelligence stays lean.

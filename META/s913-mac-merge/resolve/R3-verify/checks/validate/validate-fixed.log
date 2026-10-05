@@ -1,0 +1,64 @@
+patch rc=0 patching file gen_records.py 
+patched == fixed: True
+regenerated in scratch rc=0; identical to fixes/records: True
+## scenario FIX-byid+08
+before: Session continuity: 4 capsules, 12 archived events, 0 explicit warnings rc=0
+add 01-two-seat-merge-investigation.input.json: rc=0 out=<tree>/JOURNAL/continuity/two-seat-merge-2026-10-05-s917.json err=
+add 02-numbering-map-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/two-seat-merge-numbering-map-s917.json err=
+add 03-stone-correspondence-two-proofs-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/stone-correspondence-two-proofs-followup-s917.json err=
+add 04-heartbeat-678-stone-dates-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/heartbeat-678-stone-dates-followup-s917.json err=
+add a1-test-event-913-1322ae56-correction-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/test-event-1322ae56-correction-followup-s917.json err=
+add a2-test-event-913-d6770282-correction-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/test-event-d6770282-correction-followup-s917.json err=
+add a3-test-event-913-741d4168-correction-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/test-event-741d4168-correction-followup-s917.json err=
+add a4-test-event-916-e58b176e-correction-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/test-event-e58b176e-correction-followup-s917.json err=
+add a5-test-event-917-702a69c6-correction-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/test-event-702a69c6-correction-followup-s917.json err=
+add a6-test-event-917-1a95ce16-correction-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/test-event-1a95ce16-correction-followup-s917.json err=
+add 08-session-917-allocation-decision.input.json: rc=0 out=<tree>/JOURNAL/continuity/session-917-allocation-s917.json err=
+12 Mac record files byte-identical after adds: True; files now: 23
+after: Session continuity: 4 capsules, 12 archived events, 0 explicit warnings rc=0
+warnings after: []
+check --session 913: rc=0 {"ok": true, "legacy": false, "session_id": "913", "errors": []} 
+check --session 916: rc=0 {"ok": true, "legacy": false, "session_id": "916", "errors": []} 
+check --session 917: rc=1 {"ok": false, "legacy": false, "session_id": "917", "errors": ["Missing authored session capsule for 917"]} 
+MAC ROW CHANGED stone-correspondence-retrospective-s916: {"followup_ids": [[], ["stone-correspondence-two-proofs-followup-s917"]]}
+NEW two-seat-merge-2026-10-05-s917: kind=investigation status=answered eff=answered match=None conflict=False ev_valid=True recorded_at=2026-10-05T14:53:24.580474Z matched_records=None matched_events=None
+NEW two-seat-merge-numbering-map-s917: kind=followup status=answered eff=None match=identified conflict=False ev_valid=True recorded_at=2026-10-05T14:53:24.619658Z matched_records=['two-seat-merge-2026-10-05-s917'] matched_events=[]
+NEW stone-correspondence-two-proofs-followup-s917: kind=followup status=answered eff=None match=identified conflict=False ev_valid=True recorded_at=2026-10-05T14:53:24.658092Z matched_records=['stone-correspondence-retrospective-s916'] matched_events=[]
+NEW heartbeat-678-stone-dates-followup-s917: kind=followup status=answered eff=None match=unresolved conflict=False ev_valid=True recorded_at=2026-10-05T14:53:24.697359Z matched_records=[] matched_events=[]
+NEW test-event-1322ae56-correction-followup-s917: kind=followup status=revised eff=None match=unresolved conflict=False ev_valid=True recorded_at=2026-10-05T14:53:24.735697Z matched_records=[] matched_events=[]
+NEW test-event-d6770282-correction-followup-s917: kind=followup status=revised eff=None match=unresolved conflict=False ev_valid=True recorded_at=2026-10-05T14:53:24.777144Z matched_records=[] matched_events=[]
+NEW test-event-741d4168-correction-followup-s917: kind=followup status=revised eff=None match=unresolved conflict=False ev_valid=True recorded_at=2026-10-05T14:53:24.817074Z matched_records=[] matched_events=[]
+NEW test-event-e58b176e-correction-followup-s917: kind=followup status=revised eff=None match=unresolved conflict=False ev_valid=True recorded_at=2026-10-05T14:53:24.855626Z matched_records=[] matched_events=[]
+NEW test-event-702a69c6-correction-followup-s917: kind=followup status=revised eff=None match=unresolved conflict=False ev_valid=True recorded_at=2026-10-05T14:53:24.894600Z matched_records=[] matched_events=[]
+NEW test-event-1a95ce16-correction-followup-s917: kind=followup status=revised eff=None match=unresolved conflict=False ev_valid=True recorded_at=2026-10-05T14:53:24.934063Z matched_records=[] matched_events=[]
+NEW session-917-allocation-s917: kind=decision status=open eff=open match=None conflict=False ev_valid=True recorded_at=2026-10-05T14:53:24.972071Z matched_records=None matched_events=None
+events 12 -> 12; sessions ['913', '914', '915', '916']
+## scenario FIX-selector+o1+08
+before: Session continuity: 4 capsules, 12 archived events, 0 explicit warnings rc=0
+add 01-two-seat-merge-investigation.input.json: rc=0 out=<tree>/JOURNAL/continuity/two-seat-merge-2026-10-05-s917.json err=
+add 02-numbering-map-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/two-seat-merge-numbering-map-s917.json err=
+add 03-stone-correspondence-two-proofs-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/stone-correspondence-two-proofs-followup-s917.json err=
+add 04-heartbeat-678-stone-dates-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/heartbeat-678-stone-dates-followup-s917.json err=
+add 05-test-events-913-correction-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/test-events-913-correction-followup-s917.json err=
+add 06-test-events-916-correction-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/test-events-916-correction-followup-s917.json err=
+add 07-test-events-917-correction-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/test-events-917-correction-followup-s917.json err=
+add o1-spectral-support-two-proofs-followup.input.json: rc=0 out=<tree>/JOURNAL/continuity/spectral-support-two-proofs-followup-s917.json err=
+add 08-session-917-allocation-decision.input.json: rc=0 out=<tree>/JOURNAL/continuity/session-917-allocation-s917.json err=
+12 Mac record files byte-identical after adds: True; files now: 21
+after: Session continuity: 4 capsules, 12 archived events, 0 explicit warnings rc=0
+warnings after: []
+check --session 913: rc=0 {"ok": true, "legacy": false, "session_id": "913", "errors": []} 
+check --session 916: rc=0 {"ok": true, "legacy": false, "session_id": "916", "errors": []} 
+check --session 917: rc=1 {"ok": false, "legacy": false, "session_id": "917", "errors": ["Missing authored session capsule for 917"]} 
+MAC ROW CHANGED stone-correspondence-retrospective-s916: {"followup_ids": [[], ["stone-correspondence-two-proofs-followup-s917"]]}
+NEW two-seat-merge-2026-10-05-s917: kind=investigation status=answered eff=answered match=None conflict=False ev_valid=True recorded_at=2026-10-05T14:53:25.253017Z matched_records=None matched_events=None
+NEW two-seat-merge-numbering-map-s917: kind=followup status=answered eff=None match=identified conflict=False ev_valid=True recorded_at=2026-10-05T14:53:25.294852Z matched_records=['two-seat-merge-2026-10-05-s917'] matched_events=[]
+NEW stone-correspondence-two-proofs-followup-s917: kind=followup status=answered eff=None match=identified conflict=False ev_valid=True recorded_at=2026-10-05T14:53:25.332664Z matched_records=['stone-correspondence-retrospective-s916'] matched_events=[]
+NEW heartbeat-678-stone-dates-followup-s917: kind=followup status=answered eff=None match=unresolved conflict=False ev_valid=True recorded_at=2026-10-05T14:53:25.372587Z matched_records=[] matched_events=[]
+NEW test-events-913-correction-followup-s917: kind=followup status=revised eff=None match=unresolved conflict=False ev_valid=True recorded_at=2026-10-05T14:53:25.411229Z matched_records=[] matched_events=[]
+NEW test-events-916-correction-followup-s917: kind=followup status=revised eff=None match=unresolved conflict=False ev_valid=True recorded_at=2026-10-05T14:53:25.452738Z matched_records=[] matched_events=[]
+NEW test-events-917-correction-followup-s917: kind=followup status=revised eff=None match=unresolved conflict=False ev_valid=True recorded_at=2026-10-05T14:53:25.490997Z matched_records=[] matched_events=[]
+NEW spectral-support-two-proofs-followup-s917: kind=followup status=answered eff=None match=identified conflict=False ev_valid=True recorded_at=2026-10-05T14:53:25.531400Z matched_records=['two-seat-merge-2026-10-05-s917'] matched_events=[]
+NEW session-917-allocation-s917: kind=decision status=open eff=open match=None conflict=False ev_valid=True recorded_at=2026-10-05T14:53:25.570769Z matched_records=None matched_events=None
+events 12 -> 12; sessions ['913', '914', '915', '916']
+pending decisions after: [["census-source-fingerprints", "open"], ["declaration-index-scopes", "open"], ["session-917-allocation", "open"]]

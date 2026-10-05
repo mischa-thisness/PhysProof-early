@@ -1,0 +1,1241 @@
+{
+ "V": {
+  "unit": "V",
+  "report_path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/V/REPORT.md",
+  "summary": "All MEASURED 2026-10-04 23:47-23:53Z with about 45 GET-only requests, unless marked otherwise.\n\n- App shell: live /live?session=916 (minus Cloudflare bootstrap) has sha 06c9065a..., byte-identical to buildSpaHtml from dashboard/src at 631aefbb9, 89dc79c94 and 39e63df19. It is also identical at 3a630b6bc, since dashboard/ is unchanged across those four commits. Builds from bcf4c0c76 and local main differ, so the check discriminates.\n- Worker code: the worker exposes no revision of its own, so server route code is not byte-verifiable. The two routes that exist only on the Mac line (/api/progress, /api/session-continuity) answer 200.\n- /api/state: git_hash 89dc79c94, lastSync 23:30:06Z. That is one commit behind the tip 39e63df19, which only archives a receipt and was never synced.\n- /api/session-continuity and /api/progress: JSON-equal to the files at 39e63df19 (both bind source_revision 89dc79c94).\n- /api/heartbeats: the 678 entries exactly equal the extraction of heartbeats.md at the tip.\n- /api/session/912..916: exactly the tip's journals, markdown and both SVGs.\n- /api/decl-index: equal to a rebuild from the Mac tree on every field except `prov` (needs the Mac's git log) and the timestamp.\n- Atlas: the manifest self-reports gitHead 631aefbb9; .proof-atlas is untracked, so its content is uncheckable.\n- Mac verifiers: verify-state-sync.py, run unmodified in a scratch export with a no-network git shim, passes with HEAD and remote pinned to 89dc79c94. Its regenerated receipt differs from the committed one only in timestamp and the per-request Cloudflare hash. With the real remote tip it fails only the final ls-remote assert. verify-publication.py cannot pass now because the live report was replaced by the 23:30 sync.\n- Lean file sets: live = Mac tip = merged worktree = union of both seats (450 files). Local main lacks only BorelSpectralSupport.lean and has nothing that live lacks.\n- Declarations: one live name is absent from the merged tree, `PhysProof.diag_representsBW`; fleet-1 L3a/H record this as deliberate.\n- Heartbeats 672/673: the Mac seat's entries are live; this machine's have never been public.\n- Sessions 902-905 and 911: the Mac-seat session-NNNm text is served under the plain id. Root cause, by reading the script: push-dashboard.sh derives the id with `session-(\\d+)`, so the m-file overwrites the plain one. The line is identical on both seats.\n\nINFERRED: the live worker is the Mac line's build from 3a630b6bc..39e63df19 dashboard source.",
+  "verdict": "The Mac seat's deployment is sound and honestly described: every live surface I could compare matches what it pushed, its state-sync receipt reproduces on Linux, and I found no false publication claim. The only gaps are two unreproducible items (the 23:26 report hash and Mac-local logs) and one imprecision: \"application revision 631aefbb9\" is indistinguishable from 3a630b6bc and says nothing about server route code. The merged tree is safe to deploy at the Lean-file level, since it equals the live file set exactly; it adds 175 declarations and drops one duplicate name. Local main must not be deployed before the merge lands: it would remove the progress and continuity routes, drop heartbeats 674-679, replace 672/673, and drop BorelSpectralSupport from the index. The fix to carry depends on the numbering policy. Under policy A, the journal-id regex in push-dashboard.sh must be changed first, or the renames to 913m..916m have no public effect except hiding this machine's session-913 journal. Under policy B nothing live changes meaning. Under either policy, write no heartbeat on this machine until the numbering is settled: the local hook is offering 674, which is already public.",
+  "actions": [
+   {
+    "id": "V-1",
+    "target": "deploy sequencing (this Linux machine)",
+    "action": "Do not run make deploy, make end, push-dashboard.sh or sync-heartbeats from /home/mischa/projects/PhysProof (main fa82c1040) until the merge commit is on main. Deploy only from the merged tree.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "rationale": "A deploy from unmerged main would replace live data with a narrower tree.",
+    "evidence": "Shell from main hashes beca84de... vs live 06c9065a...; routes-tip.txt minus routes-ours.txt = /api/progress, /api/session-continuity, /explain/spectral-gap; main's heartbeats.md has 672 entries vs 678 live, with different 672/673; lean-compare.out: live minus ours = BorelSpectralSupport.lean."
+   },
+   {
+    "id": "V-2",
+    "target": "scripts/push-dashboard.sh (merged tree; line 1371 at 39e63df19, line 1328 at fa82c1040)",
+    "action": "Policy A: before any deploy, replace `m = re.search(r'session-(\\d+)', path)` with `m = re.search(r'session-(\\d+m?)\\.md$', os.path.basename(path))` so suffixed journals publish under their own id. Then check that the client session list and /api/session/<id> render a non-numeric id such as 913m; no such id has ever been served. Policy B: leave the line unchanged for this merge (no new collision arises, since the Linux work closes as 917) and file the 902-905/911 shadowing as a separate owner-approved repair.",
+    "confidence": "medium",
+    "depends_on_policy": "both-differ",
+    "rationale": "The current regex maps session-NNNm.md to id NNN, and sorted order makes the m-file overwrite session-NNN.md. Under policy A the Mac journals would still be served under 913..916 and this machine's 913 journal would be hidden.",
+    "evidence": "Live /api/session/902,903,904,905,911 markdown and both SVGs equal JOURNAL/session-NNNm.* at both OURS and tip; /api/session/902m and /911m return 404; sessions 906 and 910 serve normally. The proposed replacement regex is untested."
+   },
+   {
+    "id": "V-3",
+    "target": "heartbeats.md conflict resolution",
+    "action": "Policy B: keep the Mac entries 672..679 byte-identical to 39e63df19 and renumber main's two entries (672 'the other ledger', 673 'the disguise was a derivative') to 680 and 681; nothing public changes meaning. Policy A: main keeps 672/673 and the Mac's eight entries become 674..681. In the same commit the resolver must then reconcile every Mac artefact that pins the old labels: JOURNAL/continuity/heartbeat-678-publication-followup-s916.json and heartbeat-679-publication-followup-s916.json (ids and subject.id), META/session-continuity-2026-10-04/publication-receipt.json (heartbeat_label '679'), heartbeat-679-body.md, both verify-*.py (hard-coded '679'), and .session-continuity.json (regenerate). Those records are declared create-only in docs/SESSION-CONTINUITY.md line 41, so policy A means either breaking that rule or adding new follow-up records that state the renumbering.",
+    "confidence": "high",
+    "depends_on_policy": "both-differ",
+    "rationale": "Labels 672..679 are public now with the Mac's content, and the continuity system references 678 and 679 by label.",
+    "evidence": "Live /api/heartbeats entries equal the extraction at 39e63df19; diff against main's extraction shows only labels 672 and 673 differ, plus 674..679 live-only."
+   },
+   {
+    "id": "V-4",
+    "target": "post-merge deploy verification",
+    "action": "After the merged tree is deployed, do not expect META/session-continuity-2026-10-04/verify-publication.py or verify-state-sync.py to pass on Linux as written: they call `git ls-remote origin`, and here origin is a forgejo remote, not sourcehut; they also hard-code session 916 and heartbeat 679. Use the GET-only comparisons from this unit instead: (1) /api/state state.git_hash is a prefix of the deployed HEAD; (2) /api/session-continuity and /api/progress JSON-equal the tree's .session-continuity.json and .progress-observatory.json; (3) /api/heartbeats entries equal `python3 scripts/extract-heartbeats.py --json` entries; (4) /live shell minus the Cloudflare bootstrap equals buildSpaHtml from dashboard/src; (5) /api/decl-index `f` lists 450 files including PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "rationale": "The Mac verifiers are bound to the Mac's remote naming and to session 916; the underlying comparisons are portable.",
+    "evidence": "git remote: origin = forgejo, sourcehut = git.sr.ht; verifier source lines 39-44, 57, 65-72."
+   },
+   {
+    "id": "V-5",
+    "target": "Mac receipts and continuity records in the merged tree",
+    "action": "Carry META/session-continuity-2026-10-04/publication-receipt.json, state-sync-receipt.json and JOURNAL/continuity/*.json byte-identical from 39e63df19 under policy B. Under policy A do not edit them in place; add a dated follow-up record describing the re-keying, and regenerate .session-continuity.json with scripts/build-session-continuity.py only after the merge commit exists (its source_revision is HEAD at generation).",
+    "confidence": "medium",
+    "depends_on_policy": "both-differ",
+    "rationale": "The state-sync receipt is a reproduced observation of the live site; editing it would turn evidence into prose.",
+    "evidence": "Counterfactual rerun reproduces state-sync-receipt.json except verified_at and cloudflare_bootstrap_sha256."
+   },
+   {
+    "id": "V-6",
+    "target": "local heartbeat hook on this machine",
+    "action": "Write no heartbeat on this machine until the merge and the policy decision land. The local hook currently proposes 'Heartbeat 674', which is already public as the Mac seat's 2026-10-03 entry 'The domain is only half the rule'. After the merge the next free label is 680 under policy A-as-renumbered-to-681 or 682 depending on the outcome of V-3; recompute it from the merged heartbeats.md.",
+    "confidence": "high",
+    "depends_on_policy": "both-differ",
+    "rationale": "The hook counts from main's heartbeats.md (latest 673) and is blind to the live labels 674..679.",
+    "evidence": "Hook text received during this run; live /api/heartbeats labels 674..679."
+   }
+  ],
+  "findings": [
+   {
+    "severity": "major",
+    "title": "Suffixed journals shadow the plain id on every deploy (push-dashboard.sh id regex)",
+    "detail": "The script takes the id from `re.search(r'session-(\\d+)', path)` over a sorted glob (39e63df19 line 1371; identical at fa82c1040 line 1328). session-902m.md yields id 902 and sorts after session-902.md, so it overwrites it in the bulk push. Live /api/session/902, 903, 904, 905 and 911 serve the Mac-seat session-NNNm text with its provenance banner; this machine's journals for those ids are not public, and /api/session/902m returns 404. Under policy A the same mechanism would publish the Mac's 913m..916m under 913..916 and hide the Linux 913 journal.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "A deploy from unmerged local main would regress the live site",
+    "detail": "Local main lacks the Mac line's dashboard source (routes /api/progress, /api/session-continuity, /explain/spectral-gap), heartbeats 674..679 and BorelSpectralSupport.lean, and carries different entries for heartbeats 672/673. The Lean file bodies in KV are put-only (deploy-dashboard.sh skips deletions), but decl-index, leanFileIndex, heartbeats and the worker are replaced wholesale.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "Live state is one commit behind the pushed tip",
+    "detail": "/api/state git_hash is 89dc79c94 and the continuity and progress reports bind 89dc79c94; the atlas manifest binds 631aefbb9. The tip 39e63df19 only archives state-sync-receipt.json and regenerated report files and was never synced. The Mac's VALIDATION.md says this itself.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "\"Application revision 631aefbb9\" is not distinguishable from 3a630b6bc, and server route code is unverified",
+    "detail": "dashboard/ is byte-identical across 3a630b6bc..39e63df19, so the shell hash 06c9065a... is the same for all four commits. The worker reports no build revision, and neither Mac verifier checks server-side route code. The receipt proves that HEAD was 631aefbb9 and that the served shell equals that tree's shell, nothing more.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "The 23:26 release receipt's report hash is not reproducible from git",
+    "detail": "publication-receipt.json records continuity_report_sha256 1d1b0053... with 11 archived session-916 events. The only committed report with source_revision 631aefbb9 (the blob at 89dc79c94) serialises to b54c5d14... and holds 12 events plus two follow-ups recorded at 23:27:06Z, after the receipt. The report live at 23:26 was regenerated before commit and is preserved nowhere. source_revision is HEAD at generation time, not a digest of the inputs.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "One live declaration name disappears on a merged-tree deploy",
+    "detail": "`PhysProof.diag_representsBW` (Mac DiagonalRepresents.lean:540, with assert_pure_kernel at :556) is in the live decl-index and absent from the merged worktree. Fleet-1 L3a/H record it as a deliberate drop, identical in statement to main's `diagOpMax_representsBW`. At the Mac tip, the only references outside Lean are .signature-registry and META/s912-unbounded-scope files; no journal or heartbeat cites it. Four other live (file, name) pairs only move files.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "The Mac line kept writing under session 912 after the merge base",
+    "detail": "Six Mac commits appended +271/-9 lines to JOURNAL/session-912.md, and its heartbeats 672/673 are labelled session 912 and dated 2026-09-27. The live session 912 is that extended text; main's session-912.md is the base text. This is a seventh shared id beyond 902-905, 911 and 913.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "The Mac state-sync receipt reproduces on Linux",
+    "detail": "verify-state-sync.py, unmodified, in a scratch export with a no-network git shim (HEAD and remote pinned to 89dc79c94), prints PASS. Its regenerated receipt equals the committed one except for verified_at and the per-request Cloudflare bootstrap hash. With the real remote tip, only the final ls-remote assert fails. This pinned-remote run is a counterfactual, labelled as such in the report.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "Live Lean file set equals the Mac tip, the merged tree and the union of both seats",
+    "detail": "450 files in each. Main has 449, lacking only PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean. Neither side deleted a base file. Live named declarations: 11315; main 11448; merged 11485. No main declaration is missing from the merged tree.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "No false publication claim found",
+    "detail": "Reproduced: the 23:30 state-sync pass, the shell hash, journal 916 and both artworks, heartbeat 679, and the continuity report equalling its snapshot. Not checkable: Mac /tmp logs, the make deploy exit status and browser checks, live-browser inspections, and the superseded b40deb8b3 release (its receipt's shell hash 2b015313... does equal my rebuild from bcf4c0c76 dashboard source). 'SourceHut main matched 631aefbb9' was true only at 23:26; the tip has since moved, which is a later state change.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "Session ids 499-572 are live but in neither tree's JOURNAL",
+    "detail": "/api/sessions lists 915 ids (001-916 minus 908). Ids 499-572 have no JOURNAL/session-NNN.md at 39e63df19 or fa82c1040. They are KV-only history that survives because the session store is put-only; no deploy from either tree can recreate them if the KV were reset.",
+    "measured": true
+   }
+  ],
+  "owner_decisions": [
+   "Policy A or B. For the public site, B changes nothing that is live. A changes the meaning of public heartbeat labels 672..679, requires re-keying or annotating create-only continuity records and receipts that pin 678/679 and 913..916, and has no effect on public journal ids unless the push-dashboard.sh id regex is changed first.",
+   "Whether to repair the existing shadowing of sessions 902-905 and 911 (the Mac-seat text is served under the plain ids; this machine's journals for those ids are not public). A repair changes what those five public ids show and makes 'NNNm' ids public for the first time.",
+   "Whether dropping the public name `diag_representsBW` in favour of main's `diagOpMax_representsBW` is acceptable, or whether a one-line alias should keep the Mac name resolvable."
+  ],
+  "uncheckable": [
+   "Server-side Worker route code identity: the worker reports no build revision and only the SPA shell is byte-comparable.",
+   "Atlas content (/api/atlas/bin, detail): .proof-atlas is untracked on the Mac; only the manifest's self-reported gitHead 631aefbb9 was read.",
+   "decl-index `prov` field: it needs the Mac checkout's git log.",
+   "The 23:26 UTC full continuity-report equality (hash 1d1b0053...): the report was overwritten at 23:30 and never committed in that form.",
+   "Mac-local evidence: /tmp/physproof-s916-*.log, the make deploy exit status, the 16 production browser checks, and the live-browser inspections.",
+   "Whether sourcehut main equalled 631aefbb9 at 23:26 and 89dc79c94 at 23:30: no fetch or ls-remote was allowed; history is consistent with it.",
+   "The replacement regex proposed in V-2 and client handling of non-numeric session ids: not tested."
+  ],
+  "artifacts": [
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/V/REPORT.md",
+    "what": "Full report: findings F1-F9, surface table, item 3 lists, item 4 claim verdicts"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/V/live/",
+    "what": "Raw GET bodies and headers for every surface fetched, plus requests.log"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/V/verifier-runs/",
+    "what": "Outputs of the four Mac-verifier runs (A, B, C, and counterfactual D) and the regenerated state-sync receipt"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/V/shim/git",
+    "what": "No-network git shim used to run the Mac verifiers unmodified"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/V/lean-compare.out",
+    "what": "Lean file set differences: live, tip, main, base, merged index and worktree (lists in lean-*.txt)"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/V/decl-live-not-merged.tsv",
+    "what": "Five live (file, name) declarations not at the same place in the merged tree; siblings decl-live-not-ours.tsv, decl-ours-not-live.tsv, decl-merged-not-live.tsv"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/V/routes-tip.txt",
+    "what": "Static route table of the worker at 39e63df19 (routes-ours.txt for main)"
+   }
+  ]
+ },
+ "X2n": {
+  "unit": "X2n",
+  "report_path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/REPORT.md",
+  "summary": "The Mac dashboard code at THEIRS2 merges cleanly and builds on Linux; what needs fixing is content that credits one seat or cites numbers the merge changes.\n\nMEASURED (scratch copy of the merge worktree in the unit dir, plus git queries):\n- DELTA added a session-continuity reader: GET /api/session-continuity (KV key \"session-continuity\"), a `session_continuity` field on POST /api/sync, and validation plus event_id idempotency on POST /api/events. The client is the new dashboard/src/html/session-continuity.js, wired into client-app.js and shell.js on the /live view.\n- Its data is .session-continuity.json, built by scripts/build-session-continuity.py from JOURNAL/continuity/*.json and JOURNAL/events/<session>/*.json, and sent by push-dashboard.sh.\n- No template-literal trap: session-continuity.js is two String.raw literals with 0 `${`; the client-app.js hunks add no regex escapes.\n- Coherence: every Mac-touched dashboard file is staged as THEIRS2's blob; the two paper assets are OURS' blobs. glossary.js is the only two-sided file and differs from THEIRS2 only at line 340 (OURS' AWARENESS wording). No duplicate ids, no lost entries.\n- docs/DASHBOARD-GLOSSARY.md: the only conflict is the AUTO-STATE session number (913 / 912 / 916). The Mac seat added no entries. There is no generator; the doc is kept by hand.\n- Build and validators: esbuild exit 0, gloss.gen.js byte-identical, validate-dashboard-js.js passes, and 8 test files pass (progress x3, session-continuity x3, sync-universe-metrics, header-stats). The glossary patch builds and validates in both policy variants.\n- check-glossary-semantic.py reports 115 findings and exit 1 on the merged files and the same 115 on main's own files, so the merge did not cause them.\n- Content truth: glossary.js:1147 and docs/AXIOM-LEDGER.md:103 present the Mac route and \"session 914\" as the retirement, but in the merged tree the axiom-named theorem's body is main's `stonesEquivB` (L3750). All five Mac names exist in section StoneNativeBorelMac, so fleet-1's name substitution is superseded.\n- Continuity rebuild reproduces the committed report (0 warnings). With the four Mac journals renamed to *m.md it gives 7 missing_evidence warnings and evidence_valid=false on all four capsules.\n\nINFERRED (read, not run):\n- main's current emit.sh payload passes the new /api/events validator.\n- Under policy A the reader would show the Mac capsule keyed \"913\" on the Linux journal #913, and the heartbeat follow-ups keyed \"678\"/\"679\" would attach to different heartbeats after renumbering.\n\nNot run: the four browser tests, tests/push-dashboard-prerequisites.py, and any fetch of the live site.",
+  "verdict": "The dashboard part of the Mac push is sound to carry into main: all code files can stay exactly as staged, and the bundle builds and validates on this machine. Four fixes go with it. (1) Resolve docs/DASHBOARD-GLOSSARY.md with the prepared file. (2) Replace the Stone sentence in glossary.js:1147 and the row at docs/AXIOM-LEDGER.md:103 with the both-seats text, because the merged tree's retirement theorem is main's proof of 2026-09-29 and the Mac's is the independent second route. (3) Regenerate .progress-observatory.json and .session-continuity.json after the merge commit and a green build, before any publish; both currently describe Mac revision 89dc79c94. (4) Re-review data/progress-evidence.json before publishing /progress. Nothing here blocks the merge commit itself. The numbering decision has measured consequences on the dashboard side: policy A conflicts with the new continuity records unless they are superseded, while policy B needs seven paper-asset rewordings and a capsule for session 917. The Lean names and line numbers I cite were read from staged files while the build was still running, so they hold only if that build goes green.",
+  "actions": [
+   {
+    "id": "X2n-A1",
+    "target": "docs/DASHBOARD-GLOSSARY.md",
+    "action": "In the merge worktree, overwrite docs/DASHBOARD-GLOSSARY.md with /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/DASHBOARD-GLOSSARY.resolved.A.md (policy A: byte-identical to main's file, AUTO-STATE session = 913) or DASHBOARD-GLOSSARY.resolved.B.md (policy B: same file with AUTO-STATE session = 916), then git add it.",
+    "confidence": "high",
+    "depends_on_policy": "both-differ",
+    "rationale": "The only conflict is a regenerable AUTO-STATE number refilled by scripts/update-doc-state.py at the next make end. OURS' AWARENESS rewording (45a20ce86) is kept in both files; the Mac seat added no entries to this doc.",
+    "evidence": "Worktree lines 556-562: `<<<<<<< HEAD / 913 / ||||||| 93871365e / 912 / ======= / 916 / >>>>>>> 39e63df19...`. `git diff 93871365e 39e63df19 -- docs/DASHBOARD-GLOSSARY.md` shows only -912/+916. Both resolved files have 0 conflict markers."
+   },
+   {
+    "id": "X2n-A2",
+    "target": "dashboard/src/html/glossary.js (line 1147)",
+    "action": "Keep the staged auto-merge, then replace the single occurrence of the exact text in /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/content-truth/glossary-stone.old.txt with the text in content-truth/glossary-stone.new.A.txt (policy A) or content-truth/glossary-stone.new.B.txt (policy B). Do NOT apply fleet-1 X2-A2; this supersedes it. Then run `node scripts/validate-dashboard-js.js` and `cd dashboard && node esbuild.config.mjs`.",
+    "confidence": "high",
+    "depends_on_policy": "both-differ",
+    "rationale": "The Mac text says `session 914 completes the correspondence ... this retires stones_theorem_bijection_nontrivial_axiom`, but in the merged tree that theorem's body is main's stonesEquivB route (2026-09-29, b17079352). The new text credits both seats by date and names both routes; every name it cites exists in the staged file. The two variants differ only in the session tokens (913 / 914m versus 'closed out as session 917' / 914).",
+    "evidence": "Staged StonesTheorem.lean L3750-3756: `theorem stones_theorem_bijection_nontrivial_axiom ... exact \u27e8stonesEquivB, fun G => (stonesEquivB.symm G).property, fun A => stonesEquivB_generator A\u27e9`. Also L3158 stoneGroupB, L3424 generator_stoneGroupB, L4127 unitaryGroup, L4232 unitaryGroup_generator, L4446 `assert_pure_kernel PhysProof.BorelPVM.unitaryGroup_eq_stoneGroupB`. Both variants: build=0, validate=0 (build-with-glossary-patch-A.out / -B.out)."
+   },
+   {
+    "id": "X2n-A3",
+    "target": "docs/AXIOM-LEDGER.md (line 103)",
+    "action": "Replace the line with the policy-A or policy-B line given under T2 in /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/content-truth/CONTENT-TRUTH.md. Policy A: `| `stones_theorem_bijection_nontrivial_axiom` \u2014 **retired s913 (Linux seat, 2026-09-29, b17079352) by a pure-kernel theorem at the same type (`stonesEquivB`); proved independently in s914m (Mac seat, 2026-10-03/04, 3af4a3c40) by native Borel spectral evolution and full generator-domain equality** | 43 (at s887; historical) | Layer 1 |`. Policy B: the same with `retired 2026-09-29 by the Linux seat (b17079352, closed out as s917) with a pure-kernel theorem at the same type (`stonesEquivB`); proved independently in s914 (Mac seat, ...)`.",
+    "confidence": "high",
+    "depends_on_policy": "both-differ",
+    "rationale": "The staged line is THEIRS2's (`retired s914 ...`) and misdates the retirement; main's side of this line was unchanged since BASE, so the Mac text auto-merged in.",
+    "evidence": "Worktree docs/AXIOM-LEDGER.md:103: `... \u2014 **retired s914 by a pure-kernel theorem at the same type; native Borel spectral evolution and full generator-domain equality complete the correspondence** | 43 (at s887; historical) | Layer 1 |`."
+   },
+   {
+    "id": "X2n-A4",
+    "target": "dashboard/esbuild.config.mjs, dashboard/src/api/routes.js, dashboard/src/html/client-app.js, dashboard/src/html/progress.js, dashboard/src/html/session-continuity.js, dashboard/src/html/shell.js, dashboard/src/index.js, dashboard/src/lib/site-registry.js, dashboard/src/assets/bootstrap-paper.js, dashboard/src/assets/objectivity-geometry-paper.js",
+    "action": "Keep exactly as staged in the merge worktree (the first eight are THEIRS2's blobs, the two paper assets are OURS' blobs). No edits under policy A. Under policy B the two paper assets additionally need X2n-A8.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "rationale": "OURS did not touch the eight Mac-changed files since BASE. The bundle builds and all static validators and unit tests pass on the merged sources.",
+    "evidence": "blob-identity.txt (index blob == THEIRS2 or == OURS per file); build.out `build exit 0`; validate.out `All pre-deploy validation checks passed`; 8 test-*.out files all PASS/OK with exit 0."
+   },
+   {
+    "id": "X2n-A5",
+    "target": "dashboard/src/html/spectral-gap.html (line 112)",
+    "action": "Policy A only: replace `Heartbeats 672\u2013673 follow` with `Heartbeats <N1>\u2013<N2> follow`, where N1 and N2 are the numbers the heartbeats.md resolution assigns to the Mac heartbeats headed `2026-09-27 19:49 \u00b7 session 912 \u00b7 the world outside the window` and `2026-09-27 20:45 \u00b7 session 912 \u00b7 a control changed; the lesson did not arrive` (`674\u2013675` if the Mac block is shifted by +2). Policy B: no change. Under both policies leave lines 108, 111, 114 and 117 as they are.",
+    "confidence": "medium",
+    "depends_on_policy": "A-only",
+    "rationale": "The page cites Mac heartbeats 672/673 (2026-09-27), which collide with main's 672/673 (2026-09-29). `Session 912` on line 111 is accurate under both policies because the Mac seat appended to JOURNAL/session-912.md, which is staged. BorelSpectralSupport.lean is staged at the linked path, so fleet-1's condition on X2-A4 holds.",
+    "evidence": "THEIRS2 heartbeats.md L182-200: `### Heartbeat 673 / **2026-09-27 20:45 \u00b7 session 912 \u00b7 ...` and `### Heartbeat 672 / **2026-09-27 19:49 \u00b7 session 912 \u00b7 ...`. main heartbeats.md L87-101: 673 and 672 dated 2026-09-29, session 913. `git status` in the worktree: `A  PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean`, `M  JOURNAL/session-912.md`."
+   },
+   {
+    "id": "X2n-A6",
+    "target": ".progress-observatory.json, .session-continuity.json",
+    "action": "After the merge commit and a green full build, and before any make sync / make end / deploy, regenerate both from the merged tree root and commit them: `python3 scripts/build-session-continuity.py --output .session-continuity.json` and `python3 scripts/build-progress-observatory.py --output .progress-observatory.json`. Neither publishes. Do not delete either file: push-dashboard.sh raises without them.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "rationale": "Both staged files are THEIRS2's blobs with source_revision 89dc79c94, describing the Mac tree. The observatory carries 49 Mac-line `\"line\": 3xxx` values and the label `Session 914`.",
+    "evidence": "Scratch rebuild of the continuity report: `Session continuity: 4 capsules, 12 archived events, 0 explicit warnings`, differing from the committed file only in generated_at and source_revision. push-dashboard.sh:1168-1185 `_load_session_continuity` raises `Unsupported session continuity schema; refresh before publishing`."
+   },
+   {
+    "id": "X2n-A7",
+    "target": "data/progress-evidence.json",
+    "action": "Keep the staged file at merge time. Before the next publish of /progress, as a reviewed edit (not mechanical), apply T4a-T4g from content-truth/CONTENT-TRUTH.md. (a) Line 8 label -> `Session 914m \u00b7 Stone correspondence (Mac-seat route)` under A, or `Session 914 \u00b7 Stone correspondence (Mac-seat route)` under B; keep every integer `\"session\": 914`. (b) Append the crediting sentence to the `limits` strings on line 54 and in landmarks[0]. (c) Update the unpinned line numbers: landmarks[0] 3639 -> 4851; landmarks[2] and reuse_candidates[2] 401 -> 656. (d) Under A only, line 26 `session 913 and 914` -> `session 913m and 914m`, and line 371 `before session 914` -> `before session 914m`. (e) Leave every ref that carries a `revision` field. Set `reviewed_revision` to the merge commit only after re-reviewing each entry against the merged tree.",
+    "confidence": "medium",
+    "depends_on_policy": "both-differ",
+    "rationale": "This is hand-reviewed editorial evidence. The generator fails closed (all annotation panels 'stale') until reviewed_revision matches the tree, so nothing false is shown meanwhile; a mechanical bump would mark unreviewed claims verified. The comparison is a true history of the Mac line but its label reads as the project's Stone retirement.",
+    "evidence": "data/progress-evidence.json:8 `\"label\": \"Session 914 \u00b7 Stone correspondence\"`, :3 `\"reviewed_revision\": \"f9793841f...\"`. Merged-tree lines measured by grep on staged files: stones_theorem_unconditional L4851, spectral_theoremB_operator L656. progress.js:262 compares `poCount(item.session)` numerically."
+   },
+   {
+    "id": "X2n-A8",
+    "target": "dashboard/src/assets/bootstrap-paper.js, dashboard/src/assets/objectivity-geometry-paper.js (and their Papers/ sources)",
+    "action": "Policy B only: the 6 occurrences of `session 913` in bootstrap-paper.js and the 1 in objectivity-geometry-paper.js refer to the Linux seat's work that would close as 917. Reword them in the Papers/ sources (for example `Version 0.2 \u2014 2026-09-29 (session 913)` -> `(session 917)`) and re-export; do not hand-edit the generated assets. Policy A: no change.",
+    "confidence": "medium",
+    "depends_on_policy": "B-only",
+    "rationale": "Under policy B `session 913` denotes a Mac session (2026-10-03, generator uniqueness), so main's published paper text would misattribute its own retirement.",
+    "evidence": "`grep -o 'session 913'` counts: bootstrap-paper.js 6, objectivity-geometry-paper.js 1, e.g. `Version 0.2 \u2014 2026-09-29 (session 913)` and `retired to a theorem in session 913`."
+   },
+   {
+    "id": "X2n-A9",
+    "target": "JOURNAL/continuity/*.json, JOURNAL/events/916/*.json",
+    "action": "Policy B: leave untouched. Policy A: do not rename or edit these records as part of the dashboard resolution. If the Mac journals are renamed to session-913m..916m.md, the continuity contract (docs/SESSION-CONTINUITY.md: `Never edit or delete stored records`) and the reader must be reconciled first; see owner decision 1.",
+    "confidence": "high",
+    "depends_on_policy": "both-differ",
+    "rationale": "Records are keyed by bare session id and heartbeat number and cite JOURNAL/session-91x.md as evidence; renaming journals alone breaks them.",
+    "evidence": "policyA-sim rebuild: `7 explicit warnings`, evidence_valid `{'913': False, '914': False, '915': False, '916': False}`. Follow-up subjects `{'kind': 'heartbeat', 'id': '678'}` and `'679'`. session-continuity.js `scCapsuleFor(scSid(session))`."
+   },
+   {
+    "id": "X2n-A10",
+    "target": "merged tree (validation, no publish)",
+    "action": "After resolution, from the merged tree root run: `cd dashboard && node esbuild.config.mjs` (confirm `git diff --stat dashboard/src/atlas/data/gloss.gen.js` is empty); `node scripts/validate-dashboard-js.js`; `node tests/progress-api.mjs`; `node tests/progress-rendering.js`; `python3 tests/test-progress-observatory.py`; `node tests/session-continuity-api.mjs`; `node tests/session-continuity-rendering.js`; `python3 tests/test-session-continuity.py`; `node tests/sync-universe-metrics.mjs`; `node tests/header-stats-regression.mjs`. With the owner's go-ahead, also the browser tests this unit did not run: `node tests/session-continuity-browser.js`, `node tests/progress-browser.js`, `node tests/dashboard-smoke.js`. Do not run make deploy, make sync, make end or any emit script as part of validation.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "rationale": "These are the non-publishing checks covering the new pages. tests/dashboard-smoke.js does not visit /progress or the continuity controls, so the dedicated browser tests are the only end-to-end cover.",
+    "evidence": "All ten commands returned exit 0 in the scratch tree (build.out, validate.out, test-*.out)."
+   }
+  ],
+  "findings": [
+   {
+    "severity": "major",
+    "title": "Glossary and axiom ledger present the Mac route and 'session 914' as the Stone retirement",
+    "detail": "glossary.js:1147 (`session 914 completes the correspondence ... this retires stones_theorem_bijection_nontrivial_axiom`) and docs/AXIOM-LEDGER.md:103 (`retired s914`) auto-merged from THEIRS2. In the merged tree the theorem's body is main's stonesEquivB route (StonesTheorem.lean L3750-3756), proved 2026-09-29; the Mac proof (2026-10-03/04) sits beside it in section StoneNativeBorelMac. Publishing unpatched misdates and misattributes the retirement. Exact replacement text for both policies is in content-truth/.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "Policy A conflicts with the new connected-session records",
+    "detail": "Renaming the four Mac journals to *m.md and rebuilding gives 7 missing_evidence warnings and evidence_valid=false on all four capsules (measured in policyA-sim). Read from the code, not run: capsules are looked up by bare session id, so the Mac capsule keyed \"913\" ('One complete generator determines one motion') would render on the Linux journal #913. Heartbeat follow-ups are keyed by number (\"678\", \"679\") and would attach to other heartbeats after renumbering. Events already in the live ring carry session_id \"916\"; a re-keyed archive copy would be flagged 'Conflicting event identity'. The contract says stored records are never edited.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "Committed dashboard data files describe the Mac tree",
+    "detail": ".progress-observatory.json and .session-continuity.json are staged as THEIRS2's blobs with source_revision 89dc79c94 (not even THEIRS2's HEAD). push-dashboard.sh sends them verbatim. They must be regenerated after the merge commit and build, before any sync or deploy.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "Hard-coded 916 threshold for required capsules",
+    "detail": "scripts/_session_continuity.py:336 `legacy=session_id.isdigit() and int(session_id)<916` and session-continuity.js:264 `parseInt(sid,10)>=916`. Under policy A, Linux sessions 913-915 would count as legacy (no capsule required) and \"913m\".isdigit() is False. Under policy B the Linux closeout as 917 requires an authored capsule.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "progress-evidence.json labels and unpinned line numbers are Mac-line",
+    "detail": "Label `Session 914 \u00b7 Stone correspondence`; unpinned lines 3639 (now 4851) and 401 (now 656). The generator fails closed to 'stale' until reviewed_revision matches the tree, so nothing false is displayed in the meantime. Revision-pinned refs are correct at their pinned revision.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "Validator source checks skip the two new client modules",
+    "detail": "validate-dashboard-js.js SOURCE_TARGETS covers shell.js and client-app.js only. session-continuity.js and progress.js (String.raw bodies) are covered only by the V8 parse of the built bundle and their own tests.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "Dashboard code is sound on Linux",
+    "detail": "esbuild exit 0 (dist/index.js 7,611,418 bytes); gloss.gen.js regenerates byte-identical; validate-dashboard-js.js passes; progress-api, progress-rendering, test-progress-observatory (26), session-continuity-api, session-continuity-rendering, test-session-continuity (19), sync-universe-metrics and header-stats-regression all pass. No template-literal trap in the new code.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "The auto-merge lost and duplicated nothing",
+    "detail": "Every Mac-touched dashboard file equals THEIRS2's blob; the two paper assets equal OURS' blobs. glossary.js differs from THEIRS2 only at line 340 (OURS' AWARENESS non-entailment wording). 'Strictly weaker' survives only in two retirement sentences. No duplicate h3 ids.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "The live worker's new /api/events validation accepts main's emit.sh payload",
+    "detail": "main's emit.sh sends type/target/message/timestamp/git_hash/branch/channel/depth with no event_id, session_id or agent. That passes continuityEvent(event,false) provided target is at most 1000 chars and message at most 100000. Such events display as 'Session unassigned' unless bracketed by session_start/session_end anchors. Read from both sources, not exercised against the live endpoint.",
+    "measured": false
+   },
+   {
+    "severity": "info",
+    "title": "check-glossary-semantic.py exits 1 with 115 findings on both main and the merged tree",
+    "detail": "The count is identical on main's own files, so the merge did not introduce it; the resolved .md itself reads 'clean'.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "Mac work under session number 912",
+    "detail": "The Mac seat kept working as 'session 912' on 2026-09-27: +271 lines in JOURNAL/session-912.md and heartbeats 672/673 headed 'session 912'. spectral-gap.html's 'Session 912' and 'Heartbeats 672\u2013673' refer to that work, not to a colliding 913+ session.",
+    "measured": true
+   }
+  ],
+  "owner_decisions": [
+   "Numbering policy as it bears on the connected session records. Under policy A, the Mac seat's twelve JOURNAL/continuity records and twelve JOURNAL/events/916 files are keyed to sessions 913-916 and heartbeats 678/679, and the contract says they are never edited. Choose one: (i) re-key them anyway, a one-time exception that also leaves the live event ring disagreeing with the archive; (ii) keep them and add superseding follow-up records, with a reader change so capsules do not land on the Linux journal #913; or (iii) take policy B, where the records stand untouched and the costs are seven 'session 913' rewordings in two paper assets plus an authored capsule for session 917.",
+   "How /progress should present the Stone retirement that both seats proved. The only comparison in data/progress-evidence.json is the Mac line's (261de203b -> 3af4a3c40). Options: keep it relabelled as the Mac-seat route with a crediting sentence (X2n-A7); add a second reviewed comparison anchored to main's commits (needs a new census pairing); or show both."
+  ],
+  "uncheckable": [
+   "Browser tests not run (wrangler dev + headless Chrome while the lake build is running): tests/session-continuity-browser.js, tests/progress-browser.js, tests/dashboard-smoke.js, tests/import-overlay-regression.js.",
+   "tests/push-dashboard-prerequisites.py not run: it executes push-dashboard.sh against a stubbed curl, which I skipped under hard rule 4.",
+   "The live site was not fetched (this unit grants no HTTP GET), so what is currently deployed, and whether Linux session-913 events already show under the Mac capsule '913', is unverified.",
+   "Lean declaration names and line numbers were read from the staged worktree files while the lake build was still running; this unit did not confirm they compile.",
+   "scripts/build-progress-observatory.py was not re-run at THEIRS2; fleet 1 ran it at THEIRS1 and the script is unchanged in DELTA.",
+   "The exact heartbeat renumbering under policy A belongs to the heartbeats unit; X2n-A5 is parameterised on it."
+  ],
+  "artifacts": [
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/REPORT.md",
+    "what": "Append-only findings N1-N8, verdict per file, and what was not run"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/DASHBOARD-GLOSSARY.resolved.A.md",
+    "what": "Resolved glossary doc for policy A (byte-identical to main's, AUTO-STATE session 913)"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/DASHBOARD-GLOSSARY.resolved.B.md",
+    "what": "Resolved glossary doc for policy B (same content, AUTO-STATE session 916)"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/content-truth/CONTENT-TRUTH.md",
+    "what": "Content-truth table T1-T7 with old text and policy A / policy B replacements"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/content-truth/glossary-stone.old.txt",
+    "what": "Exact substring to replace in glossary.js line 1147 (one occurrence)"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/content-truth/glossary-stone.new.A.txt",
+    "what": "Replacement text, policy A (build and validator tested)"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/content-truth/glossary-stone.new.B.txt",
+    "what": "Replacement text, policy B (build and validator tested)"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/blob-identity.txt",
+    "what": "Per-file identity of staged blobs against THEIRS2 and OURS"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/build.out",
+    "what": "esbuild output on the merged sources; validate.out and the eight test-*.out files sit beside it"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/session-continuity.policyA-rename-only.json",
+    "what": "Continuity report rebuilt with the Mac journals renamed to *m.md (7 warnings); session-continuity.rebuilt.json is the 0-warning baseline"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X2n/tree",
+    "what": "Scratch copy of the merge worktree's dashboard, scripts, tests, docs and data (about 30 MB, node_modules symlinked); untracked, must not be committed"
+   }
+  ]
+ },
+ "Dn": {
+  "unit": "Dn",
+  "report_path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/Dn/REPORT.md",
+  "summary": "MEASURED\n- Instruction files BASE..THEIRS2: only AGENTS.md, CLAUDE.md, DIRECTIVES.md and OPERATIONS.md changed (+69/-13). AUTONOMY.md, PROTOCOLS.md, .claude/**, .codex/** and .githooks/** are unchanged.\n- Hand-authored additions: an identical 10-line \"Shared session continuity \u2014 Claude Fable and Codex\" section at the top of AGENTS.md and CLAUDE.md; DIRECTIVES.md:279-305; OPERATIONS.md:11-19 and :136. The rest is generated (CLAUDE.md state block, OPERATIONS AUTO-STATE).\n- The owner's own words in the repo are one sentence: \"do all of this and ensure that all future session work carries this forward(Claude Fable will also be working)\". The seven-item list beside it is the Mac agent's record. It names no existing rule and no DIRECTIVES entry was marked superseded.\n- 12 statement pairs compared (REPORT \u00a71c). Left contradictory: the \"15 manual activity + 3 thinking + 1 SVG\" target (OPERATIONS.md:46, DIRECTIVES.md:216, emission-compliance.py `MIN_ACTIVITY_EVENTS = 15`) against \"Frequency is not an event quota\". Also unreconciled: the WebSearch-for-Literature directive, a stale carry-forward description in BRIEFING-SYSTEM.md:240, and the s613 heartbeat procedure. Consistent: the 2026-06-18 hypothesis/falsifier directive, PLG gates, \"auto journals are stubs\", the effort protocol.\n- CLAUDE.md regeneration keeps the hand-added top section (it sits above the marker). \"Sessions Completed\" comes from the highest journal filename number (916 under either policy). \"Next Priority\" comes from the highest-numbered journal.\n- Policy A breaks the new continuity system (scratch simulation):\n  - renaming journals 913\u2013916 to m makes `session-record.py check` fail for 913 and 916 on missing evidence;\n  - m-suffixed ids are rejected by the lifecycle (`invalid int value: '913m'`);\n  - once a Linux JOURNAL/session-913.md exists the check passes again, attaching the Mac capsule \"The Stone bijection axiom remained open at this point\" to the Linux session that retired it;\n  - start-session.sh would hand Linux the numbers 913\u2013916 again;\n  - with .session-number=913 the doc-freshness check fails (CLAUDE.md claims 916) and cannot self-heal.\n- Policy B: all 12 records stay valid with 0 warnings; closeout as 917 needs an authored capsule (\"Missing authored session capsule for 917\").\n- Linux portability: tests/test-session-continuity.py 19/19 and tests/test-session-workflow.py 23/23 pass in a scratch export.\n- docs/: the 3-way merged BRIEFING-SYSTEM.md is coherent (sync check \"63 sections\"); DASHBOARD-GLOSSARY.md conflicts only in the AUTO-STATE session marker. The healer would write \"(heartbeat count unavailable)\" into README because heartbeats.json is absent in the worktree, and the freshness check still passes.\n- Hooks: gitleaks found no leaks in the 257 files THEIRS2 adds or changes; the doc-freshness and close-out guards will fire (journals 912\u2013916 staged); no Validation file staged; no scratch module.\n- Followup records drafted for both policies; the draft structure was accepted by `session-record.py add` in scratch copies, then one sentence of each summary was reworded and not re-run. Nothing submitted.\n\nINFERRED\n- Under A, heartbeat followups keyed \"678\"/\"679\" would point at different entries after renumbering.\n- The Mac seat did not know of the Linux Stone proof (its journals 913\u2013916 never mention it).",
+  "verdict": "The document and instruction part of the Mac push is sound to carry into main, with fixes, and it tests clean on Linux, but it is not neutral about the open policy decision. The session-916 continuity system keys immutable records, evidence paths, the event archive and heartbeat followups to the Mac's published numbers 913\u2013916 and 678/679. Under policy A, as measured, it either fails its own checks or silently attaches Mac capsules to the wrong Linux sessions, and the pre-commit doc-freshness guard blocks. Policy A is therefore only workable with code changes or with re-keying records that the contract forbids editing; policy B works with the tree as pushed. Fixes needed under either policy: add the drafted \"Claude Fable\" followup so the Stone record credits both proofs; generate heartbeats.json before the commit; regenerate AUTO-STATE after the merged build; set .session-number before the Linux seat emits anything; and have the owner settle the emission-quota contradiction the new text leaves open. The Mac's claims about its own line spot-checked true; its publication receipts were not re-verified here.",
+  "actions": [
+   {
+    "id": "Dn1",
+    "target": "merge policy (session numbers, heartbeats, continuity records)",
+    "action": "Policy B: leave JOURNAL/session-913..916.{md,svg,mobile.svg}, JOURNAL/continuity/*.json, JOURNAL/events/916/* and Mac heartbeats 672..679 untouched; fleet-1 actions D1 and D3 do NOT apply. Policy A: do not apply D1/D3 as written. First either (a) get owner approval to re-key the 12 records in JOURNAL/continuity (session_id, evidence paths, heartbeat subject ids) and move JOURNAL/events/916 to 916m, or (b) patch scripts/_session_continuity.py check_session, scripts/session_helpers.py continuity_check (`int(session)`), and the numeric-only selection in scripts/start-session.sh:68-74 and scripts/update-claude-context.sh to understand the m suffix. Without one of these the merged tree fails `python3 scripts/session-record.py check --session 913` and `--session 916`.",
+    "confidence": "high",
+    "depends_on_policy": "both-differ",
+    "rationale": "The contract approved on 2026-10-04 makes records immutable and keys them to the Mac's numbers; the session-905 suffix rule predates it.",
+    "evidence": "Scratch treeA: check 913 -> 'Recorded local evidence is now missing: JOURNAL/session-913.md'; check 916m -> 'Missing authored session capsule for 916m'; continuity-check --session 913m -> 'invalid int value'. After adding a Linux session-913.md, check 913 -> ok:true with the Mac capsule."
+   },
+   {
+    "id": "Dn2",
+    "target": ".session-number (merge worktree; currently 916 = THEIRS2 blob)",
+    "action": "Policy B: keep 916 in the merge commit; before the Linux seat emits any event or heartbeat after the merge, the number must read 917 (via `make session` by the single coordinator, or export PHYSPROOF_SESSION_ID=917 and PHYSPROOF_AGENT='Claude Fable'). Policy A: this replaces fleet-1 D7's 'take main's .session-number' \u2014 a value of 913 fails check-doc-freshness against CLAUDE.md '916 sessions', and update-claude-context.sh regenerates 916 from the filename session-916m.md; either commit with SKIP_DOC_FRESHNESS=1 and accept the standing drift, or change update-claude-context.sh's SESSION_COUNT to strictly-numeric journal names.",
+    "confidence": "high",
+    "depends_on_policy": "both-differ",
+    "rationale": "prepare_event falls back to .session-number for attribution; a stale 916 would archive Linux events under JOURNAL/events/916/ as Mac session 916.",
+    "evidence": "scripts/_session_continuity.py prepare_event; scratch run with .session-number=913: 'CLAUDE.md line 329: sessions completed ... claimed 916.0, live 913'."
+   },
+   {
+    "id": "Dn3",
+    "target": "JOURNAL/continuity/ (new record, after the merged build passes)",
+    "action": "Policy B: review, then run `python3 scripts/session-record.py add --file META/s913-mac-merge/understand2/Dn/drafts/followup-stone-correspondence-policyB.json` in the merged tree (id stone-correspondence-two-proofs-followup-s917, author 'Claude Fable \u00b7 Linux seat, merge of the Mac line', session_id 917, subject investigation stone-correspondence, status answered). Policy A: use drafts/followup-stone-correspondence-policyA.json (session_id 913, evidence JOURNAL/session-914m.md) only after Dn1(a) or (b). Do not add a second session capsule for 913 or 914 and do not add a 'revised' followup to heartbeat 678: both raise conflict warnings (session_conflict fails `check`). Before submitting, confirm the five evidence paths exist and the draft's declaration names match the final Lean resolution.",
+    "confidence": "medium",
+    "depends_on_policy": "both-differ",
+    "rationale": "The Mac retrospective capsules are true of the Mac line but say the axiom 'remained open' at its session 913 and was retired at 914; main retired it on 2026-09-29 (b17079352) and the merged body is main's proof. Records are immutable, and followups cannot target a session capsule, so the investigation is the subject.",
+    "evidence": "Scratch treeB: add rc=0, build_report 0 warnings, investigation stays 'answered' with the followup attached (run on the first wording; one summary sentence was reworded afterwards and the add was not re-run). Worktree StonesTheorem.lean:3750-3756 `exact \u27e8stonesEquivB, ...\u27e9`; :4127 unitaryGroup, :4232 unitaryGroup_generator, :4270 stones_theorem_forward_nativeBorel."
+   },
+   {
+    "id": "Dn4",
+    "target": "heartbeats.json (gitignored, absent in the merge worktree)",
+    "action": "After heartbeats.md is resolved and before `git commit`, generate heartbeats.json in the worktree with scripts/extract-heartbeats.py (read its usage first). Then check that README's AUTO-STATE:heartbeats holds a number, not '(heartbeat count unavailable)'.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "rationale": "The doc-freshness guard runs update-doc-state.py and `git add`s the result; with no heartbeats.json it writes the placeholder and check-doc-freshness still passes.",
+    "evidence": "Scratch copy of the worktree: update-doc-state.py changed README heartbeats 678 -> '(heartbeat count unavailable)'; scripts/update-doc-state.py:275-277."
+   },
+   {
+    "id": "Dn5",
+    "target": "AUTO-STATE markers and CLAUDE.md generated block",
+    "action": "Resolve docs/DASHBOARD-GLOSSARY.md lines 556-562 to the value of .session-number chosen in Dn2. Keep THEIRS2's hand-authored top section in CLAUDE.md and AGENTS.md. After the merged build: `make stratification`, `make axiom-matrix`, `python3 scripts/update-doc-state.py`, `BUILD_STATUS=clean bash scripts/update-claude-context.sh`; stage the results. Expect lean-loc 316380, reference-files 278, narrative-files 362 and new axiom counts. Do not hand-pick 147 or 149.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "rationale": "THEIRS2's values describe the Mac tree; the merged tree has different counts.",
+    "evidence": "Scratch heal run: lean-loc 313132 -> 316380, reference-files 277 -> 278, narrative-files 361 -> 362."
+   },
+   {
+    "id": "Dn6",
+    "target": "merge commit procedure (pre-commit)",
+    "action": "Commit without --no-verify. Expect: gitleaks pass; bound check pass (no Validation file staged); sorry-db guard WARN (17 .lean staged); dashboard build gate runs a real build (9 dashboard/src files staged; dashboard/node_modules must be present); doc-freshness and close-out guards fire because JOURNAL/session-912.md (and 913\u2013916 under B) are staged. Preconditions: Dn2, Dn4, Dn5 done; .build-clean-stamp newer than every PhysProof/*.lean; `python3 scripts/prune-stale-oleans.py --count` returns 0 after the build.",
+    "confidence": "medium",
+    "depends_on_policy": "both-differ",
+    "rationale": "Read from .githooks/pre-commit, scripts/doc-freshness-guard.sh and scripts/closeout-build-guard.sh.",
+    "evidence": "`gitleaks detect --no-git` over 257 exported files: 'no leaks found'; `git diff --cached --name-only` in the worktree: 255 paths, journals 912\u2013916, 0 Validation files; check-doc-freshness on a scratch copy of the worktree: pass with 916, fail with 913."
+   },
+   {
+    "id": "Dn7",
+    "target": "CLAUDE.md \u00a7 Reference Documents (Always-load list) and scripts/mandatory_docs.py AGENT_TIER",
+    "action": "Add a one-line entry for docs/SESSION-CONTINUITY.md to the CLAUDE.md Always-load list. Decide whether to add it to AGENT_TIER (AUTONOMY Level 3: propose and wait). Bump the DIRECTIVES.md 'Last updated:' header to 2026-10-04 s916. All three belong in a follow-up commit, not the merge commit.",
+    "confidence": "medium",
+    "depends_on_policy": "none",
+    "rationale": "The doc is mandated by glob and by the top section, but not in the list CLAUDE.md calls the per-file register; parallel proof agents are not told to read it although the contract addresses subagents.",
+    "evidence": "`git grep -l SESSION-CONTINUITY 39e63df19`: no hit in scripts/mandatory_docs.py, scripts/meta-orchestrator.py or docs/PARALLEL-SESSIONS.md; CLAUDE.md:160-190 has no entry."
+   },
+   {
+    "id": "Dn8",
+    "target": "Linux seat closeout of its open session",
+    "action": "Policy B: write JOURNAL/session-917.md with the new JOURNAL/TEMPLATE.md; author a kind=session capsule (session_id 917, author 'Claude Fable', investigation_ids ['stone-correspondence'], evidence including the journal) and add it with session-record.py; run `python3 scripts/session-record.py check --session 917` and `python3 scripts/journal-quality.py --content-gate JOURNAL/session-917.md`; the capsule must state the work dates (2026-09-25 to 2026-10-04) because its number sorts after the Mac's 913\u2013916. Policy A: closeout as 913 is capsule-exempt (legacy < 916) but a Mac capsule for '913' already exists; see Dn1.",
+    "confidence": "medium",
+    "depends_on_policy": "both-differ",
+    "rationale": "end-session.sh:114-123 exits 1 before commit when the capsule or journal gate fails.",
+    "evidence": "Scratch: check --session 917 -> 'Missing authored session capsule for 917'; scripts/session_helpers.py continuity_check."
+   }
+  ],
+  "findings": [
+   {
+    "severity": "blocker",
+    "title": "Policy A is incompatible with the session-916 continuity system as pushed",
+    "detail": "Renaming the Mac journals to 913m\u2013916m makes 8 of 12 immutable records lose their evidence and fails `session-record.py check` for 913 and 916. m-suffixed ids are unsupported: check 913m reports a missing capsule and `session_helpers.py continuity-check --session 913m` dies on int(). start-session.sh would then number Linux sessions 913\u2013916 into the same record keys. The doc-freshness guard blocks the merge commit when .session-number=913 because CLAUDE.md regenerates to 916 from session-916m.md.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "Under policy A a Mac capsule silently attaches to the Linux session that did the opposite",
+    "detail": "Once a Linux JOURNAL/session-913.md exists, the Mac record s913-outcome-retrospective-s916 (session_id '913', evidence JOURNAL/session-913.md) validates again. It would present 'The Stone bijection axiom remained open at this point' as the capsule of the Linux session that retired that axiom. The check returns ok:true; nothing warns.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "Mac retrospective records describe the Stone result one-sidedly",
+    "detail": "The s913/s914 capsules, the stone-correspondence investigation and the heartbeat-678 followup say the axiom was open at session 913 and retired at session 914 on 2026-10-04. Main retired it on 2026-09-29 (b17079352), and the merged theorem body is main's `exact \u27e8stonesEquivB, ...\u27e9`. The statements are true of the Mac line only, and none of the Mac journals 913\u2013916 mentions the Linux proof. The remedy is the drafted additive followup; there is no schema path to annotate a session capsule directly.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "Emission quota left contradictory in docs and code",
+    "detail": "OPERATIONS.md:46 and DIRECTIVES.md:216 still state 'Compliance target: 15 manual activity + 3 thinking + 1 SVG per session', and scripts/emission-compliance.py:166 still has MIN_ACTIVITY_EVENTS = 15. docs/SESSION-CONTINUITY.md:13 says 'Frequency is not an event quota' and commit 631aefbb9 removed the closeout advisory. The recorded directive names length, bullet and prediction quotas only. No older DIRECTIVES entry was marked superseded.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "Doc-freshness guard would commit a degraded README heartbeat count",
+    "detail": "heartbeats.json is gitignored and absent in the merge worktree. update-doc-state.py, run by the guard, replaces the README heartbeat marker with '(heartbeat count unavailable)', stages it, and check-doc-freshness still passes.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "The owner instruction is a single quoted sentence; its scope is the Mac agent's record",
+    "detail": "DIRECTIVES.md:281 quotes only \u201cdo all of this and ensure that all future session work carries this forward(Claude Fable will also be working)\u201d. The seven approved improvements and the operative rules are the Mac agent's account of a conversation the Linux seat cannot inspect. The entry follows the DIRECTIVES format (date, session, 'direct user instruction') but the 'Last updated' header was not bumped.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "CLAUDE.md 'Next Priority' now carries a process paragraph, not a mathematical target",
+    "detail": "It is copied from JOURNAL/session-916.md 'What should happen next'. Under B it is replaced when session-917.md exists. Under A session-916m.md outranks a Linux session-913.md in journal_sort_key, so the Mac paragraph persists. The hand-added top section survives regeneration in both cases.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "SESSION-CONTINUITY.md not registered for parallel agents or in the CLAUDE.md always-load list",
+    "detail": "It is mandated by glob in mandatory_docs.session_tier and surfaced in the briefing. It is absent from AGENT_TIER, meta-orchestrator.py, docs/PARALLEL-SESSIONS.md and the CLAUDE.md Reference Documents list. Nothing under .claude/ or .codex/ sets PHYSPROOF_AGENT or PHYSPROOF_SESSION_ID.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "Stale descriptions remain beside the new text",
+    "detail": "BRIEFING-SYSTEM.md:240 still describes carry-forward as 'ranked by recurrence'. SESSION-PROTOCOL.md:170 and :348 still describe emission compliance against targets. DIRECTIVES.md:317 (s613) still gives the old heartbeat procedure. DIRECTIVES.md:309 'Always WebSearch' stands against the template's tooling exemption.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "New tooling runs clean on Linux",
+    "detail": "tests/test-session-continuity.py 19/19 and tests/test-session-workflow.py 23/23 pass in a scratch export of THEIRS2. `check` is ok for 912 (legacy) and 913\u2013916. sync-briefing-doc.py --check on the merged composer and doc reports 63 sections in sync.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "gitleaks clean on everything THEIRS2 adds or changes",
+    "detail": "257 files (31 MB) exported from 39e63df19 and scanned with the repo's .gitleaks.toml: no leaks found. The hook scans the staged diff, which also holds OURS-side resolutions not covered here.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "Mac session 916 scope and limits",
+    "detail": "No Lean. Published application revision 631aefbb9 (verified 23:26 UTC per its receipt) and a state sync at 89dc79c94; 39e63df19 is archival only. It states it did not do: a Lean build or kernel replay, an off-site backup (failed on a missing plan path), fresh docs-read compliance, or fixes for emission-compliance recording and GNU grep portability warnings. Two decisions from its session 915 remain open: census-source-fingerprints and declaration-index-scopes.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "Local heartbeat hook still suggests label 674",
+    "detail": "The Linux checkout's PostToolUse hook prompted 'Heartbeat 674 (the next global monotonic number)' during this run. After the merge the next free label is above 679 or 681 depending on policy. No heartbeat was written by this unit.",
+    "measured": true
+   }
+  ],
+  "owner_decisions": [
+   "Policy A or B. Measured consequence: the continuity system you approved on 2026-10-04 keys immutable records, evidence paths, the event archive and heartbeat followups to the Mac's numbers 913\u2013916 and 678/679. Policy B works with the tree as pushed. Policy A needs either re-keying records the contract says are never edited, or code changes to teach the lifecycle the m suffix.",
+   "Is the '15 manual activity + 3 thinking + 1 SVG per session' compliance target (OPERATIONS.md:46, DIRECTIVES.md:216, emission-compliance.py) retired by your 2026-10-04 instruction, or does it stand? The recorded directive names only length, bullet and prediction quotas; the new doc says 'Frequency is not an event quota'; the code still scores against 15.",
+   "Does 'do all of this' cover the DIRECTIVES.md:279-305 entry as the Mac agent wrote it, including 'Authored capsules are required from session 916' and 'One coordinator reserves the session number'? The Linux seat can verify only your one quoted sentence.",
+   "Which seat is the coordinator that reserves session numbers from now on? The contract says simultaneous independent sessions must be coordinated explicitly before either writes lifecycle state; the present divergence is the case it describes.",
+   "Approve or reword the drafted 'Claude Fable' followup that records the Linux Stone proof (2026-09-29, b17079352) beside the Mac capsules. It will be published on the dashboard's continuity reader.",
+   "Should docs/SESSION-CONTINUITY.md join the parallel proof agents' reading tier (AGENT_TIER)? AUTONOMY.md makes changes to the always-load list propose-and-wait."
+  ],
+  "uncheckable": [
+   "Public publication receipts (application revision 631aefbb9, heartbeat 679 readback, /api/session-continuity): this unit had no permission for HTTP GETs; only the receipts' internal consistency was read.",
+   "Stale-olean count for the close-out guard: not measured, because it would touch .lake while the build runs.",
+   "Dashboard build gate and bound-widening script: predicted from the staged file list, not run.",
+   "'two existing declarations becoming kernel-pure' (s914 capsule): Mac census comparison, not re-measured for the merged tree.",
+   "The Mac conversation behind 'do all of this' (the seven-item review): not in the repository."
+  ],
+  "artifacts": [
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/Dn/REPORT.md",
+    "what": "Full report: verbatim instruction changes, 12-row table of disagreeing rules, s916 digest, policy A/B simulations, claims table, docs coherence, hook prediction"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/Dn/drafts/followup-stone-correspondence-policyB.json",
+    "what": "Drafted followup record (author Claude Fable, session_id 917) for policy B; not submitted"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/Dn/drafts/followup-stone-correspondence-policyA.json",
+    "what": "Policy A variant (session_id 913, evidence JOURNAL/session-914m.md); usable only after records are re-keyed or the lifecycle is patched"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/Dn/raw/agent-files-base-theirs2.diff",
+    "what": "Verbatim diff BASE..THEIRS2 of AGENTS.md, CLAUDE.md, DIRECTIVES.md, OPERATIONS.md"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/Dn/raw/docs-delta.diff",
+    "what": "Verbatim diff THEIRS1..THEIRS2 of docs/"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/Dn/raw/gitleaks-theirs2.out",
+    "what": "gitleaks output over the 257 files THEIRS2 adds or changes (no leaks); file list in raw/theirs2-changed-files.txt"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/Dn/raw/test-session-continuity.out",
+    "what": "Linux run of the Mac's record tests (19 OK); the workflow tests (23 OK) are in raw/test-session-workflow.out"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/Dn/treeA",
+    "what": "Scratch tree simulating policy A (journals renamed to m); treeB simulates policy B with the drafted followup added; tree is the plain THEIRS2 export"
+   }
+  ]
+ },
+ "X1b": {
+  "unit": "X1b",
+  "report_path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1b/REPORT.md",
+  "summary": "Scope: the 17 emission/briefing/publication/operations scripts, BASE..THEIRS2. OURS changed none of them, so there is no textual conflict; the worktree holds THEIRS2's blob for all 17.\n\nMEASURED:\n- DELTA touched 10 of the 17; the other 7 (sync-heartbeats, deploy-dashboard, envcheck, backup-offsite, session-vitals, axiom-dependency-matrix, build-progress-observatory) plus .gitignore, the envcheck test and .githooks/post-commit are unchanged since THEIRS1. Fleet-1 X1's verdicts on them stand.\n- bash -n and Python parse pass on all; no macOS-only idiom added. The five new Python tests pass on Linux (19+6+4+2+23).\n- emit.sh now writes one create-only JSON file under the tracked JOURNAL/events/ for every emit, telemetry included (offline probe). This machine runs two daemons that emit telemetry about four times a minute.\n- emit.sh now resolves its project root through git's common dir, so an emit from the merge worktree uses the main checkout's .env, .session-number and JOURNAL.\n- Without identity variables this seat's events record session_id \"913\" (from .session-number), no agent, attribution \"explicit\".\n- emit.sh now exits 1 on an empty message, a control character, or a bad session id (was always 0).\n- The post-commit hook does nothing on a two-parent merge commit: its diff-tree command printed 0 lines for both precedent merges. This corrects fleet-1 X1.\n- Policy-A-shaped scratch tree (Mac journals renamed, records not re-keyed): the session 913 check passes on the Mac's capsule, 914\u2013916 fail with missing evidence, and test-session-workflow.py fails. Unrenamed tree: 0 warnings.\n- make end publishes the tracked, Mac-generated .session-continuity.json without rebuilding it; only make deploy rebuilds.\n- backup-offsite.sh exits 1 here before copying anything (plans manifest absent); the nightly timer is live, next run 2026-10-05 00:10 MDT.\n- CODEX envcheck recommendation (C2) still valid: precondition hashes match; CODEX pair passes 37 checks, THEIRS2 pair 30.\n- No fail-closed gate was removed; closeout is stricter. Two advisory journal diagnostics (required-section coverage, literature citation) were dropped beyond the \"length, bullet, or prediction quotas\" the recorded instruction names.\n\nINFERRED:\n- About 5,700 archive files a day on Linux, crowding authored events out of the 4000-event published window.\n- Under Policy A, heartbeat followup records keyed 678/679 would attach to the wrong heartbeats on the live site.\n\nNot run: anything that publishes, the three node tests, the kernel replay.",
+  "verdict": "This part of the Mac push is sound to carry into main on Linux with one required fix and three seat-side precautions. Required: apply emit-no-archive-for-telemetry.patch inside the merge commit, because this machine's telemetry daemons will otherwise start writing roughly four files a minute into the tracked JOURNAL/events/ the moment the merged emit.sh reaches the main checkout. Precautions: pass explicit session and agent identity on every merge-time emit (a bare emit from the worktree publishes with the main checkout's credentials under session 913); create the plans manifest before the 00:10 MDT backup timer or accept that off-site backup stops; take the CODEX envcheck blobs plus the Linux worker-default patch. Everything else is take-theirs: each gate change is stricter or neutral, and the merge commit itself publishes nothing. The policy choice matters more here than fleet 1 could see: the session-916 continuity system hard-codes 916 in five places and keys immutable records and tests to the Mac's journal names and heartbeat labels, so Policy B fits it as shipped, while Policy A requires rewriting 24 records the contract calls immutable, editing a test, and changing the thresholds.",
+  "actions": [
+   {
+    "id": "X1b-A1",
+    "target": "/home/mischa/projects/.physproof-merge-s913/scripts/emit.sh",
+    "action": "Before creating the merge commit, run: git -C /home/mischa/projects/.physproof-merge-s913 apply -p1 /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1b/patches/emit-no-archive-for-telemetry.patch ; then git add scripts/emit.sh. It wraps the archive-event step in `if [ \"$CHANNEL\" != \"metrics\" ]` so context/limits/vitals/sysmetrics/inverter events are logged and sent but not archived. Afterwards run python3 tests/test-emission-identity.py only from a copy outside any git worktree or with GIT_CEILING_DIRECTORIES set (expect 6 tests OK).",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "evidence": "Offline probe X1b/probe-emit.out: context, limits and inverter each created JOURNAL/events/913/<uuid>.json. THEIRS2's own archive holds 1 context and 1 vitals event. Process list: emit-sysmetrics.py --interval 30 (pid 7194) and push-inverter.sh --loop 60 (pid 7214) run from /home/mischa/projects/PhysProof/scripts. JOURNAL/events is tracked and not gitignored. Patched probe X1b/probe-emit.PATCHED.out: no telemetry files; identity test 6/6; git apply --check OK.",
+    "rationale": "The daemons call emit.sh from the main checkout on every cycle, so the fix has to land with the merge, not after it. _session_continuity.build_report publishes only the newest 4000 events / 2 MiB."
+   },
+   {
+    "id": "X1b-A2",
+    "target": "any emit made during or after the merge from this seat (merge worktree or main checkout)",
+    "action": "Never run a bare scripts/emit.sh from /home/mischa/projects/.physproof-merge-s913 or any directory beneath it. If an emit is wanted, pass identity explicitly after the depth argument: scripts/emit.sh <type> <target> \"<message>\" 2 --session <ID> --agent \"Claude Fable\" [--investigation <id>], where <ID> is 917 under Policy B and 913 under Policy A. Each such emit creates JOURNAL/events/<ID>/<uuid>.json in the MAIN checkout, which must then be git-added there.",
+    "confidence": "high",
+    "depends_on_policy": "both-differ",
+    "evidence": "THEIRS2 emit.sh:51-60 sets PROJECT_DIR to the parent of `git rev-parse --git-common-dir` (= /home/mischa/projects/PhysProof for the worktree). Probe: .session-number=913 with no variables gives session_id '913', no agent, attribution 'explicit'; flags `--session 913m --agent \"Claude Fable\"` are honoured.",
+    "rationale": "A bare emit uses the main checkout's .env and files the event under 913, which under Policy B is the Mac's published session."
+   },
+   {
+    "id": "X1b-A3",
+    "target": "merge commit creation and the first later commit touching heartbeats.md",
+    "action": "Create the merge as a true two-parent commit; no hook suppression is needed for it. Do not make any ordinary follow-up commit that touches heartbeats.md in the MAIN checkout, and do not run `make heartbeat`, until the merged heartbeats.md numbering is final: either one POSTs the whole heartbeats.json to /api/heartbeats with the live sync key. In the worktree, make such commits only from a shell with PHYSPROOF_DASH_URL and PHYSPROOF_SYNC_KEY unset; expect .heartbeat-signals.json (tracked) to be rewritten by the hook afterwards.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "evidence": "`git diff-tree --no-commit-id --name-only -r` prints 0 lines for merges 3e520c71e and 8b0a50c80 (with -m heartbeats.md is listed). Worktree has no .env; this shell exports no PHYSPROOF_* variable; main checkout .env has both keys; sync-heartbeats.sh derives PROJECT_DIR from its own path and exits 0 on 'SKIP missing-creds'.",
+    "rationale": "Corrects fleet-1 X1's note that the merge commit fires the heartbeat sync. The publish happens on the next ordinary commit or heartbeat, not on the merge."
+   },
+   {
+    "id": "X1b-A4",
+    "target": "/home/mischa/projects/.physproof-merge-s913/scripts/envcheck.sh, tests/envcheck-wrapper-regression.sh, .gitignore",
+    "action": "Apply fleet-1 action C2 unchanged (its three precondition hashes still match the worktree). Then apply the Linux worker default with: git -C /home/mischa/projects/.physproof-merge-s913 apply -p1 META/s913-mac-merge/understand2/X1b/patches/envcheck-workers-linux.on-CODEX-blobs.patch . If C2 is NOT applied, use fleet-1's META/s913-mac-merge/understand/X1/patches/envcheck-workers-linux.patch instead. Apply exactly one of the two worker patches.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "evidence": "git diff bcf4c0c76 39e63df19 and git diff b5dbc9c23 39e63df19 on the three paths are both empty. Worktree hashes 13414faf\u2026, e2c69ca7\u2026, e9e93293\u2026 equal C2's preconditions. Linux fixture runs: CODEX pair 37 checks, THEIRS2 pair 30, CODEX plus worker patch 37. Fleet-1's patch passes git apply --check on THEIRS2 blobs but needs fuzz on CODEX blobs.",
+    "rationale": "DELTA did not touch these paths, so C2 loses nothing. The worker patch keeps this seat's previous effective 8 workers."
+   },
+   {
+    "id": "X1b-A5",
+    "target": "/home/mischa/.claude/projects/-home-mischa-projects-PhysProof/backup-plans.list (outside the repo)",
+    "action": "Before the merge reaches the main checkout (and before the timer's next run, Mon 2026-10-05 00:10 MDT), create this file with one relative filename per line, chosen by the owner from ~/.claude/plans: cylindrical-merged-verified.lean, cylindrical-skeleton-condensed.lean, cylindrical-skeleton-final.lean, secuirity-and-perfomance-audit-precious-wave.md. Do not edit scripts/backup-offsite.sh. Do not run a backup as part of the merge.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "evidence": "backup-offsite.sh:44-53 and 75-80 at THEIRS2; manifest and PhysProof/.claude/plans absent (ls); physproof-backup.service ExecStart runs the main checkout's script with --auto; end-session.sh calls --light.",
+    "rationale": "Smallest change that keeps both triggers working and leaves the script's fail-closed preflight intact. Alternative for the timer only: a systemd drop-in setting PHYSPROOF_BACKUP_PLANS_DIR=%h/.claude/plans."
+   },
+   {
+    "id": "X1b-A6",
+    "target": "/home/mischa/projects/.physproof-merge-s913/scripts/push-dashboard.sh",
+    "action": "OPTIONAL, recommended: git -C /home/mischa/projects/.physproof-merge-s913 apply -p1 META/s913-mac-merge/understand2/X1b/patches/push-dashboard-rebuild-continuity.OPTIONAL.patch . It adds `python3 scripts/build-session-continuity.py --output .session-continuity.json` right after the \"-> Syncing to dashboard...\" line. If not applied, run that command by hand before every `make end` on this seat and record the gap in the merge message.",
+    "confidence": "medium",
+    "depends_on_policy": "none",
+    "evidence": "refresh-dashboard-metrics.sh is called only at deploy-dashboard.sh:51; end-session.sh:1744 calls push-dashboard.sh directly; no build-session-continuity call in end-session, superend-session or session-loop. Tracked .session-continuity.json at THEIRS2 has source_revision 89dc79c94. git apply --check and bash -n OK; not run end-to-end because the script publishes.",
+    "rationale": "Without it the first close-out from this seat publishes the Mac-generated report and omits the capsule the close-out gate just required."
+   },
+   {
+    "id": "X1b-A7",
+    "target": "the 15 unit scripts other than emit.sh and envcheck.sh",
+    "action": "TAKE-THEIRS: leave the worktree's auto-merged content as is (emit-heartbeat.sh, emission-schema.py, compose-briefing.py, journal-quality.py, retrospective.py, generate-auto-journal.py, extract-carryforward.py, push-dashboard.sh unless A6, refresh-dashboard-metrics.sh, sync-heartbeats.sh, deploy-dashboard.sh, backup-offsite.sh, session-vitals.py, axiom-dependency-matrix.py, build-progress-observatory.py).",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "evidence": "git hash-object of each worktree file equals git rev-parse 39e63df19:FILE (X1b/file-table.out); BASE..OURS numstat empty for all; bash -n / ast.parse OK; five Python tests green on Linux.",
+    "rationale": "One-sided changes; the only OURS-side caller into them (llm-narrative-synthesis.py:954) uses an unchanged positional form."
+   },
+   {
+    "id": "X1b-A8",
+    "target": "scripts/generate-auto-journal.py:394, scripts/retrospective.py:275, scripts/extract-carryforward.py:225, scripts/_session_continuity.py (check_session legacy test), JOURNAL/continuity/*.json, JOURNAL/events/916/*.json, tests/test-session-workflow.py",
+    "action": "Policy B: change nothing; close this seat's work as 917, author a `session` capsule for 917 and put its next steps in `decision` records (journals numbered 916 or higher are skipped by extract-carryforward). Policy A: before landing, (1) change the four `916` thresholds to the first post-merge Linux session number or advance numbering to 917 or higher, (2) decide how the 12 continuity records and 12 archived events are re-keyed (event files must move directory AND change session_id together), (3) update tests/test-session-workflow.py, which opens JOURNAL/session-913.md, 914.md and 915.md by name.",
+    "confidence": "high",
+    "depends_on_policy": "both-differ",
+    "evidence": "X1b/run-policyA-shape.out: check 913 gives ok:true on the Mac capsule; 914/915/916 give ok:false missing evidence; 6 missing_evidence warnings; test-session-workflow FAILED (failures=1, errors=2). X1b/run-T2-shape.out: 0 warnings; check 917 exits 1 'Missing authored session capsule for 917'.",
+    "rationale": "The session-916 system is keyed to the Mac's published numbers in code, records and tests."
+   },
+   {
+    "id": "X1b-A9",
+    "target": "docs/DISASTER-RECOVERY.md (merged; docs unit owns the edit)",
+    "action": "Add a seat note after the opening paragraph stating that on the Linux seat (/home/mischa/projects/PhysProof) `origin` is git@forgejo:mischa/PhysProof.git and physproof-backup.timer is active, so the remotes paragraph and the phrase 'Historical Linux automation' describe the Mac seat only. Leave the 'homelab is decommissioned' sentence for the owner to confirm.",
+    "confidence": "medium",
+    "depends_on_policy": "none",
+    "evidence": "THEIRS2 docs/DISASTER-RECOVERY.md lines 9-13 and 56; `git remote get-url origin` on this machine; `systemctl --user list-timers physproof-backup.timer`.",
+    "rationale": "After the merge it is the only disaster-recovery doc on Linux and two of its statements do not hold here."
+   }
+  ],
+  "findings": [
+   {
+    "severity": "blocker",
+    "title": "Merged emit.sh archives telemetry; this machine's daemons would flood the tracked JOURNAL/events/",
+    "detail": "THEIRS2 emit.sh pipes every event through session-record.py archive-event before any transport decision, for every channel. Probe: context, limits and inverter each created a file. Two daemons here call the main checkout's emit.sh about four times a minute, so files start accumulating as soon as the merge reaches main (about 5,700 a day, inferred from the cadence). The published continuity window is capped at 4000 events / 2 MiB, so authored events would be displaced within a day. Fix: patches/emit-no-archive-for-telemetry.patch, tested offline.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "An emit from the merge worktree acts on the main checkout with live credentials",
+    "detail": "emit.sh:51-60 redirects PROJECT_DIR to the parent of git's common dir. From /home/mischa/projects/.physproof-merge-s913 that is /home/mischa/projects/PhysProof: its .env (sync key), .session-number (913), activity.log, .emit-queue and JOURNAL/events/. BASE redirected only .claude/worktrees paths. All scratch runs in this unit set GIT_CEILING_DIRECTORIES for this reason.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "Policy A does not fit the session-916 continuity system without rewriting immutable records",
+    "detail": "In a Policy-A-shaped scratch tree the Linux session 913 close-out check is satisfied by the Mac's retrospective capsule for 913, whose evidence path then resolves to the Linux journal; 914\u2013916 capsules report missing evidence; test-session-workflow.py fails. Heartbeat followup records are keyed to labels 678 and 679, which Policy A renumbers. Policy B gives 0 warnings on the unrenamed tree.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "backup-offsite.sh exits 1 on this machine after the merge",
+    "detail": "Confirmed by reading THEIRS2 lines 44-53, 67-108, 114: the plans manifest is required and absent, and preflight runs before any copy, so --light, --full and --auto all stop. Timer is live (next 2026-10-05 00:10 MDT) and end-session calls --light. Fleet-1 D's inference is correct. Destinations also move to per-project subfolders and the script no longer commits the memory/plans repos.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "Close-out publishes a stale, Mac-generated continuity report",
+    "detail": ".session-continuity.json is tracked and rebuilt only by refresh-dashboard-metrics.sh, which only deploy-dashboard.sh calls. end-session.sh calls push-dashboard.sh directly, and push-dashboard does not compare source_revision with HEAD. A make end from this seat would publish the report generated at Mac commit 89dc79c94, without the capsule its own gate just required. Optional patch supplied; not run end-to-end.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "The merge commit does not trigger the heartbeat sync (corrects fleet-1 X1)",
+    "detail": "The hook's `git diff-tree --no-commit-id --name-only -r HEAD` prints nothing for a two-parent merge (0 lines on both precedent merges). The sync fires on the first ordinary commit touching heartbeats.md: in the worktree it skips for missing credentials (and still records the hash as synced, worktree-local); in the main checkout it POSTs the full merged heartbeats.json to /api/heartbeats.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "emit.sh can now fail where it always exited 0",
+    "detail": "Exit 1 with no delivery on an empty message, a control character other than newline/tab/CR (probe: ESC), an invalid session id, or a symlinked JOURNAL. The activity.log line is written first. No literal empty-message caller found; callers sampled end in `|| true`, so such a loss would be silent.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "Attribution 'explicit' is recorded for a file fallback",
+    "detail": "prepare_event sets attribution to 'explicit' whenever a session id exists, including when it came from .session-number rather than from the author. No agent is invented; the label overstates the session's provenance.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "Two advisory journal diagnostics removed beyond the quotas the recorded instruction names",
+    "detail": "DIRECTIVES.md at THEIRS2 quotes the owner as \u201cdo all of this and ensure that all future session work carries this forward(Claude Fable will also be working)\u201d and lists item 7, \"Content diagnostics instead of length, bullet, or prediction quotas\". journal-quality.py and validate_journal also stopped reporting missing required sections and a missing literature citation. Neither was ever an exit-code gate (BASE only printed), and close-out is now stricter where it blocks. What 'all of this' covered cannot be checked from the tree.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "docs/DISASTER-RECOVERY.md describes the Mac seat only",
+    "detail": "It states origin and sourcehut are the same sr.ht repository and calls the Linux backup timer historical. Here origin is git@forgejo:mischa/PhysProof.git and the timer is active. Whether the homelab is really decommissioned was not tested.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "All gate changes in the unit are stricter or neutral; no macOS-only idiom added",
+    "detail": "emit-heartbeat returns 9 when publication is unconfirmed; plg_check fails when its library is missing; emission-schema rejects bad identity; push-dashboard hard-fails on a malformed continuity report; generate-auto-journal's draft is create-only. Fleet-1's verdicts on the seven untouched files carry over on identical blobs. Five new Python tests pass on Linux.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "CODEX envcheck recommendation still valid at THEIRS2",
+    "detail": "DELTA did not touch scripts/envcheck.sh, tests/envcheck-wrapper-regression.sh or .gitignore; THEIRS2's blobs are still the exact parents of CODEX's. CODEX pair 37 checks, THEIRS2 pair 30, on Linux with the fake checker.",
+    "measured": true
+   }
+  ],
+  "owner_decisions": [
+   "Policy A or B, with this added cost for A: the session-916 continuity system hard-codes 916 in five places and keys 12 create-only records, 12 archived events, heartbeat followups (678, 679) and a test to the Mac's published numbers. A requires rewriting records the contract says are never edited; B needs no change to them.",
+   "Telemetry archiving: accept the Linux-side patch that stops archiving metrics-channel events (a change to the Mac seat's 'every event is archived' design), or keep the design and stop the two telemetry daemons on this machine.",
+   "Backups: which of the four files in ~/.claude/plans belong to PhysProof (for backup-plans.list), and whether moving the Drive destinations to memory/<key> and plans/<key> and dropping the auto-commit of the memory repo is acceptable on this machine.",
+   "Whether the journal report should again name missing required sections and a missing literature citation; the s916 change dropped both, and the recorded instruction names only length, bullet and prediction quotas.",
+   "Whether the Forgejo/homelab remote is in fact decommissioned; the Mac-written disaster-recovery doc says so, while this machine's origin still points at it."
+  ],
+  "uncheckable": [
+   "What the live site currently serves at /api/heartbeats and /api/session-continuity (this unit was not granted HTTP GETs).",
+   "What the owner actually approved under 'do all of this'; only the Mac seat's own list is in the tree.",
+   "End-to-end behaviour of push-dashboard, deploy and backup (they publish; forbidden). The optional push-dashboard patch was checked only with git apply --check and bash -n.",
+   "envcheck wall-time at 1 worker on this machine (kernel replay forbidden in this phase).",
+   "Whether the Forgejo/homelab host is reachable or decommissioned (no network test made).",
+   "The three node continuity tests (session-continuity-api.mjs, -rendering.js, -browser.js) were not run in this unit.",
+   "Whether any caller interpolates tool output containing control characters into an emit message; only sampled callers were read."
+  ],
+  "artifacts": [
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1b/REPORT.md",
+    "what": "Full report: findings G0\u2013G12, fleet-1 re-check table, per-file verdict table, uncheckable list"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1b/patches/emit-no-archive-for-telemetry.patch",
+    "what": "REQUIRED before landing: stops archiving metrics-channel events; applies cleanly to the worktree"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1b/patches/envcheck-workers-linux.on-CODEX-blobs.patch",
+    "what": "Fleet-1's Linux worker-default patch regenerated against the CODEX envcheck blobs (use after C2)"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1b/patches/push-dashboard-rebuild-continuity.OPTIONAL.patch",
+    "what": "Optional: rebuild .session-continuity.json inside push-dashboard.sh before publishing"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1b/probe-emit.sh",
+    "what": "Offline emitter probe (git discovery blocked, no credentials); outputs in probe-emit.out and probe-emit.PATCHED.out"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1b/run-policyA-shape.out",
+    "what": "Continuity checks and test-session-workflow on a Policy-A-shaped scratch tree (failures); run-T2-shape.out is the unrenamed comparison"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1b/run-python-tests-policyB-shape.out",
+    "what": "The five new Python tests on Linux against THEIRS2 (all OK)"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1b/file-table.out",
+    "what": "Per-file change table across BASE/THEIRS1/THEIRS2/OURS and worktree blob equality"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1b/run-codex-envcheck-regression.out",
+    "what": "CODEX envcheck pair on Linux: 37 checks passed (fake checker)"
+   }
+  ]
+ },
+ "X3n": {
+  "unit": "X3n",
+  "report_path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/REPORT.md",
+  "summary": "MEASURED (run on this Linux machine, in scratch exports made into their own git repos; lake/lean/curl replaced by logging stubs that were never called):\n- Inventory: 20 Mac-changed test files BASE..THEIRS2 (16 new, 4 modified); DELTA adds 8 new + 1 modified. OURS changed no test. Worktree Makefile `test:` = THEIRS2's 8 new DELTA steps + OURS' one `_ledger_lists.py --self-test` line.\n- 17 non-browser Mac tests: all rc=0, each <= 1.0 s (incl. all 7 non-browser DELTA tests and the modified push-dashboard-prerequisites.py).\n- tests/session-continuity-browser.js, which IS wired into `make test` (Makefile:544), FAILS on Linux as written: 30 s navigation timeout at line 90, then the process hangs (killed by my 240 s timeout, twice). Cause: launch args lack --disable-dev-shm-usage --disable-gpu --use-gl=swiftshader (line 53). With the one-line patch: rc=0 in 3.4 s. Same defect and fix as precedent 3e520c71e. Test portability defect, not a dashboard defect.\n- Full `make test` on a copy of the merge worktree + patch: GREEN in 13.7 s when the 4 conflicted files are THEIRS2's blobs; RED at the browser test when they are OURS' blobs (it needs the Mac heartbeat 678 tagged session 915); RED at check-doc-freshness when gitignored heartbeats.json is absent (fresh-worktree artefact, fixed by scripts/extract-heartbeats.py). Only tracked file it rewrites: .honesty-self-test.json. No lake, no curl, no emit.\n- OURS tests that exercise Mac-rewritten scripts and are outside make test: emit-flush-selftest.sh (19 ok) and sourcehut-sync-selftest.sh (121 ok) pass against THEIRS2.\n- Policy (A) simulation (journals 913..916 renamed to ...m): test-session-workflow.py 8 errors of 23, browser test ENOENT; the other six DELTA tests pass. Policy (B): no test change needed.\n- CODEX envcheck matrix: CODEX test + CODEX envcheck.sh 37 checks pass; CODEX test + THEIRS2 envcheck.sh FAILS (\"async replay did not complete\"); THEIRS2 test passes (30) with either script.\n- emit.sh@THEIRS2 lines 51-60 (read): from any git worktree it redirects PROJECT_DIR to the canonical checkout that has a lakefile.\nINFERRED: under (A) a later Linux-authored JOURNAL/session-913.md would not satisfy the content assertions written against the Mac journal; an m-suffixed pre-916 session is not treated as legacy by _session_continuity.py:336.\nNOT RUN (not hermetic): tests/progress-browser.js (live GET, wrangler, .decl-index.json), tests/dashboard-smoke.js, tests/test-briefing-composition.py (background emit.sh + claude -p).\nDeviation disclosed: Chrome's throwaway profile and the tests' tempdirs used /tmp for the browser and make-test runs, because Chrome will not launch with TMPDIR set to the long unit-dir path (my artefact, measured with launch-probe.js). Scratch trees were deleted afterwards; both checkouts verified untouched.",
+  "verdict": "The Mac line's test suite at THEIRS2 is sound to carry into main on Linux with exactly one required code fix: add the standard Linux Chrome launch flags to tests/session-continuity-browser.js (and, for consistency, to the unwired tests/progress-browser.js). Without that fix `make test` on this machine fails and hangs at the new browser step; with it, and with heartbeats.json regenerated and tests/node_modules present, the full umbrella is green in about 14 seconds on a copy of the merged tree. That green result holds only if the resolution keeps the Mac line's session-keyed inputs the tests hardcode (JOURNAL/session-913..915.md as the Mac wrote them, heartbeat 678 tagged session 915, the continuity records) \u2014 which is policy (B) as-is. Under policy (A) two of the new tests break (measured) and must be re-pointed as part of the re-keying. If the CODEX branch is brought in, its envcheck test and its scripts/envcheck.sh must come together.",
+  "actions": [
+   {
+    "id": "A1",
+    "target": "tests/session-continuity-browser.js (line 53) and tests/progress-browser.js (line 33) in the merge worktree",
+    "action": "From /home/mischa/projects/.physproof-merge-s913 run: git apply META/s913-mac-merge/understand2/X3n/patch-linux-launch-flags-both.patch  \u2014 it replaces, in each file, the line `const launch = { headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox'] };` with `const launch = { headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--use-gl=swiftshader'] };`. Stage both files as part of the merge resolution and name the fix in the merge commit message (precedent 3e520c71e).",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "rationale": "session-continuity-browser.js is in `make test` (Makefile:544) and fails then hangs on this builder as written; passes in 3.4 s with the flags. progress-browser.js has the identical line (not wired into make, patch not executed).",
+    "evidence": "runs/browser-asis-run1.out, run2.out (TimeoutError line 90, rc=124); runs/browser-flags-run1.out (PASS, rc=0); `git apply --check` passes against the worktree."
+   },
+   {
+    "id": "A2",
+    "target": "merge worktree, untracked prerequisites for the test run",
+    "action": "Before `make test` in /home/mischa/projects/.physproof-merge-s913: (1) ln -s /home/mischa/projects/PhysProof/tests/node_modules tests/node_modules ; (2) after heartbeats.md is resolved: python3 scripts/extract-heartbeats.py (writes only gitignored heartbeats.json). Never `git add -A` there: the node_modules symlinks are not ignored. Remove tests/node_modules symlink after the run.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "rationale": "Without heartbeats.json make test stops at Makefile:509 (check-doc-freshness self-test); without tests/node_modules the puppeteer tests cannot load.",
+    "evidence": "make-test-merged-no-heartbeats-json.out (rc=2 at 1.1 s); fleet-1 X3 F4/F9."
+   },
+   {
+    "id": "A3",
+    "target": "post-merge test run in the merge worktree",
+    "action": "After conflicts are resolved and A1/A2 are done, with port 18791 free (`ss -ltn | grep ':18791'` prints nothing): env -u PHYSPROOF_DASH_URL -u PHYSPROOF_SYNC_KEY -u TMPDIR WRANGLER_SEND_METRICS=false make test . Expect rc=0 in about 15 s, last line `Test umbrella green (gate, lifecycle and release-planning checks)`. It rewrites the TRACKED file .honesty-self-test.json (commit the regenerated file or `git checkout -- .honesty-self-test.json`), writes ignored dashboard/dist and dashboard/.wrangler and PNGs in /tmp/physproof-session-continuity, starts local wrangler dev and headless Chrome. It does not call lake, curl or emit.sh. Then: bash tests/emit-flush-selftest.sh && bash tests/sourcehut-sync-selftest.sh (temp dirs only; expect `all cases pass` and `all checks pass`).",
+    "confidence": "high",
+    "depends_on_policy": "both-differ",
+    "rationale": "Measured green on a copy of the merged tree with THEIRS2's versions of the four conflicted files. Under (B) this is the expected result; under (A) expect A5's failures until the tests are re-pointed.",
+    "evidence": "make-test-merged-variantT.out (rc=0, 13.7 s); fakebin/CALLS.log never created; git status after run shows only .honesty-self-test.json."
+   },
+   {
+    "id": "A4",
+    "target": "heartbeats.md resolution (constraint from the test suite)",
+    "action": "Whatever the resolution, the resolved heartbeats.md must contain the Mac heartbeat `The count can stay still` still numbered 678 and tagged session 915, and JOURNAL/continuity/heartbeat-678-publication-followup-s916.json must stay as is (subject id '678'); otherwise tests/session-continuity-browser.js fails at line 115 (/yesterday/, /Date correction/). Under (B) keep Mac heartbeats 674..679 with their numbers and session tags and renumber main's 672/673 above 679. Under (A) (Mac heartbeats renumbered or re-tagged) the browser test's lines 19-23 and 106-116 must be re-pointed to the new keys in the same commit.",
+    "confidence": "high",
+    "depends_on_policy": "both-differ",
+    "rationale": "The test joins heartbeat number + session tag to an immutable follow-up record.",
+    "evidence": "make-test-merged-variantO.out: AssertionError at Makefile:545 with OURS' heartbeats.md; record subject printed from JOURNAL/continuity/heartbeat-678-publication-followup-s916.json."
+   },
+   {
+    "id": "A5",
+    "target": "tests/test-session-workflow.py and tests/session-continuity-browser.js under policy (A) only",
+    "action": "If the Mac journals are renamed to session-913m.md..915m.md: in tests/test-session-workflow.py replace every `JOURNAL/session-913.md`, `JOURNAL/session-914.md`, `JOURNAL/session-915.md` (lines 37, 42, 110, 119, 125, 131, 135, 187) with the m-suffixed names; in tests/session-continuity-browser.js change the id lists `['913', '914', '915']` (lines 21, 22), `report.sessions['914']` (19), the deep link `session=914` (90) and the later '913'/'914'/'915' selections and expectations to the re-keyed ids, and regenerate .session-continuity.json with the re-keyed records. Then re-run A3. Under policy (B): no change.",
+    "confidence": "medium",
+    "depends_on_policy": "A-only",
+    "rationale": "Measured: renaming the journals alone gives 8 errors of 23 in test-session-workflow.py and ENOENT in the browser test. The exact re-keyed browser expectations depend on how the continuity records are re-keyed, which I did not simulate.",
+    "evidence": "policyA-journal-rename-runs.txt; runs-policyA-journal-rename/."
+   },
+   {
+    "id": "A6",
+    "target": "CODEX branch: tests/envcheck-wrapper-regression.sh and scripts/envcheck.sh",
+    "action": "If CODEX (d9a7e1e9b) is brought in, take BOTH files from CODEX (commit 18dee3a11) together, then run: bash tests/envcheck-wrapper-regression.sh and expect `envcheck wrapper: 37 checks passed (fake checker only)`. Never take CODEX's test with THEIRS2's envcheck.sh. Without CODEX the expected line is `30 checks passed`.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "rationale": "CODEX test against THEIRS2's script fails; THEIRS2 has not changed either file since the CODEX merge base b5dbc9c23, so a merge moves them together.",
+    "evidence": "envcheck-matrix.txt (4 combinations)."
+   },
+   {
+    "id": "A7",
+    "target": "things NOT to run during merge verification",
+    "action": "Do not run from the merge worktree: tests/test-briefing-composition.py, tests/progress-browser.js, tests/dashboard-smoke.js with --url, or any scripts/emit*.sh; and do not run `make test` from a shell whose TMPDIR points inside a PhysProof checkout.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "rationale": "compose-briefing.py starts scripts/emit.sh in the background and runs claude -p; emit.sh@THEIRS2 lines 51-60 redirect from any worktree to /home/mischa/projects/PhysProof and use its .env; progress-browser.js proxies /api/atlas to the live site.",
+    "evidence": "scripts/emit.sh@39e63df19:51-60; scripts/compose-briefing.py:376-391, 1096; fleet-1 X3 F6."
+   }
+  ],
+  "findings": [
+   {
+    "severity": "major",
+    "title": "New browser test in `make test` fails and hangs on Linux as written",
+    "detail": "tests/session-continuity-browser.js line 53 launches Chrome with only --no-sandbox --disable-setuid-sandbox. On this machine: `TimeoutError: Navigation timeout of 30000 ms exceeded` at line 90, then the process does not exit (killed at 240 s, two runs). With the three missing standard flags it passes in 3.4 s. It is wired into the test umbrella at Makefile:544, so the Mac's own `make test` is red here until patched. Portability defect in the test only.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "DELTA tests are keyed to the Mac line's session numbers, journals and heartbeat 678",
+    "detail": "test-session-workflow.py reads JOURNAL/session-913.md/914/915 with content assertions (e.g. 'Analogy confidence: 87/100'); session-continuity-browser.js reads the same journals, report.sessions['914'], and needs heartbeat 678 tagged session 915. Renaming the journals (policy A) gives 8 errors of 23 and an ENOENT. Using OURS' heartbeats.md makes the browser test fail at line 115. Under policy (B) nothing needs changing.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "CODEX envcheck test is incompatible with THEIRS2's envcheck.sh",
+    "detail": "test@CODEX + script@THEIRS2: rc=1 `FAIL: async replay did not complete`. test@CODEX + script@CODEX: 37 checks pass. THEIRS2's own 30-check test passes with either script. The two files must be taken from CODEX together.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "`make test` is red in a fresh worktree until heartbeats.json exists",
+    "detail": "check-doc-freshness.py --self-test (Makefile:509) fails with `heartbeats-stale: assertion failed. findings=0` when gitignored heartbeats.json is absent; reproduced on the merged copy. `python3 scripts/extract-heartbeats.py` fixes it. Already reported by fleet-1 X3; still true at THEIRS2.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "emit.sh now redirects out of any git worktree to the canonical checkout",
+    "detail": "scripts/emit.sh@39e63df19 lines 51-60 set PROJECT_DIR to the parent of the common git dir when it holds a lakefile. An emit run from the merge worktree would write .emit-queue, JOURNAL/activity.log and JOURNAL/events in /home/mischa/projects/PhysProof and use its .env. tests/test-emission-identity.py stays hermetic only while TMPDIR is outside any PhysProof checkout (default /tmp is fine). Read, not executed against a real checkout.",
+    "measured": false
+   },
+   {
+    "severity": "info",
+    "title": "All other Mac tests pass on Linux",
+    "detail": "17 non-browser Mac-changed tests rc=0 (each <= 1.0 s); full `make test` on a copy of the merged tree with THEIRS2's versions of the four conflicted files plus the patch: rc=0 in 13.7 s; OURS' added `_ledger_lists.py --self-test` step passes there. make test called neither lake nor lean nor curl and modified one tracked file, .honesty-self-test.json.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "OURS tests outside make test still pass against the Mac's rewritten scripts",
+    "detail": "tests/emit-flush-selftest.sh (19 ok) against THEIRS2's emit.sh and tests/sourcehut-sync-selftest.sh (121 ok) against THEIRS2's end-session.sh: both rc=0.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "Continuity backend accepts an m-suffixed session id",
+    "detail": "scripts/_session_continuity.py add_record and check_session accept session_id '913m' (SAFE_ID regex, line 16). Line 336 treats only all-digit ids below 916 as legacy, so an m-suffixed pre-916 session without a capsule would not get the legacy exemption (read from the line, not exercised).",
+    "measured": true
+   }
+  ],
+  "owner_decisions": [
+   "Policy (A) vs (B) has a measured test cost: under (B) the Mac's new tests pass unchanged (after the launch-flag patch); under (A) two tests in `make test` (test-session-workflow.py, session-continuity-browser.js) must be rewritten to the re-keyed journals, sessions and heartbeat numbers in the same merge."
+  ],
+  "uncheckable": [
+   "tests/progress-browser.js: not run \u2014 proxies /api/atlas to the live site, needs wrangler on :18789 and gitignored .decl-index.json; its launch-flag patch is supplied but unexecuted.",
+   "tests/dashboard-smoke.js and tests/dashboard-mobile-audit.js: not run \u2014 need the built bundle and wrangler on :8787 (deploy-pipeline tests).",
+   "tests/test-briefing-composition.py against THEIRS2's compose-briefing.py: not run \u2014 starts scripts/emit.sh in the background and runs claude -p.",
+   "`make test` in the real merge worktree with the final resolution of the four conflicted files: not run (read-only phase); measured only on a copy with THEIRS2's and with OURS' versions of those files.",
+   "Whether the unpatched browser test ever exits after its failure: it had not exited 210 s after printing the error when my timeout killed it.",
+   "Full policy (A) re-keying (records, heartbeats, .session-continuity.json): only the journal rename was simulated."
+  ],
+  "artifacts": [
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/REPORT.md",
+    "what": "Full report: findings F1-F8, results table, final command list"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/patch-linux-launch-flags-both.patch",
+    "what": "git-apply patch adding the standard Linux Chrome flags to tests/session-continuity-browser.js and tests/progress-browser.js (apply --check passes on the worktree)"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/patch-session-continuity-browser-launch-flags.patch",
+    "what": "Same fix, session-continuity-browser.js only (the one executed and verified)"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/patch-progress-browser-launch-flags.patch",
+    "what": "Same fix, progress-browser.js only (not executed)"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/hermetic-runs.txt",
+    "what": "Per-test rc and seconds for the 19 hermetic runs; raw outputs in runs/"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/make-test-merged-variantT.out",
+    "what": "Full green `make test` output on the merged copy (THEIRS2 versions of the conflicted files, patch applied)"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/make-test-merged-variantO.out",
+    "what": "`make test` output failing at the browser test with OURS' heartbeats.md"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/make-test-merged-no-heartbeats-json.out",
+    "what": "`make test` output failing at check-doc-freshness without heartbeats.json"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/policyA-journal-rename-runs.txt",
+    "what": "Results of the DELTA tests with journals renamed to the m suffix; raw outputs in runs-policyA-journal-rename/"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/envcheck-matrix.txt",
+    "what": "CODEX vs THEIRS2 envcheck test/script 4-way matrix; outputs under envcheck/"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/runs/browser-asis-run1.out",
+    "what": "Unpatched browser test failure on Linux (run2 alongside); browser-flags-run1.out is the patched pass"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/run-make-test.sh",
+    "what": "Runner used for scratch `make test` (stubs lake/lean/curl via fakebin/); run-hermetic.sh and run-envcheck-matrix.sh are the other runners"
+   }
+  ]
+ },
+ "X1a": {
+  "unit": "X1a",
+  "report_path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/REPORT.md",
+  "summary": "INCIDENT FIRST (my error): re-running the Mac's tests/test-emission-identity.py with TMPDIR inside my unit directory (which is inside a git worktree of the real repo) made its copied emit.sh redirect to the MAIN checkout. It wrote 8 event files into main, 21 lines into main's activity.log, and queued 8 payloads that the live session's next real emit flushed to production (main activity.log: \"[18:04:41] queue_flush | 8 sent\"). I moved the 8 stray files out of main (evidence in incident/); I did not edit activity.log; I could not check the live site. The cause is a real THEIRS2 defect (emit.sh:51-60, new in the delta), reproduced and fixed in an isolated fake repo.\n\nMEASURED\n- Every lifecycle change is in the session-916 delta. start-session.sh gains one advisory check (lines 129-130). end-session.sh gains a hard gate before Phase A (113-123): journal content check plus capsule check.\n- No blocking gate was removed; 8 advisories were removed or downgraded. The new gates are stricter than before.\n- Linux: bash -n and py_compile clean; no platform-divergent construct in the changed regions; hardlink, directory flock and fsync work on this btrfs. Suites on a THEIRS2 export: continuity 19 OK, workflow 23 OK, staging 2 OK, emission-identity 6 OK (temp dir outside the repo), two node tests PASS on Node 26.10; `session-record.py check --session 916` ok.\n- Allocation is \"highest plain-numeric journal + 1\"; .session-number is never read for it. Simulated: policy A allocates 913 (local session resumed); policy B allocates 917 (local 913 state orphaned unless carried by hand).\n- Policy A with records untouched: the Mac's capsule for \"913\" satisfies the local close gate; a local capsule for 913 blocks it permanently; 8 of 23 workflow tests error. With my re-key script plus test patch everything passes, at the cost of editing 12 records and 12 events the contract calls immutable.\n- Policy B: gate and suites work unchanged, but `make end` with .session-number 913 or 916 passes on the Mac's journal and capsule.\n- Five end-session selectors still use file mtime, so session_end, effort audit and compliance can be keyed to a Mac journal while the gate checked the local one.\n- Linux only: 606 of 620 events in the current local session are telemetry and would each become an archived file; the inverter daemon adds more.\n- Content gate rejects honest prose that quotes its own markers (5 constructed cases; sessions 447 and 452 in the corpus).\n- The worktree Makefile is the clean 3-way merge; the other ten unit files are byte-identical to THEIRS2.\n\nINFERRED\n- That the 8 flushed payloads are visible on the live dashboard.\n- The once-a-minute inverter archive rate (read from code).\n- \"Covered by the owner instruction\" is judged against DIRECTIVES.md's rendering; the approved design review is not in the repo.",
+  "verdict": "The Mac line's lifecycle rewrite is sound to carry into main on this Linux machine and should be taken as merged for all eleven unit files: it runs cleanly here, removes only advisories, and its new close-out gate is honest and stricter than what it replaces. It is not safe to land without three fixes that are Linux- or merge-specific: P6 (emit.sh must not redirect a sandboxed copy into the canonical checkout, plus the test fence), P2 (keep gauge telemetry out of the event archive, otherwise this seat commits hundreds of telemetry files per session), and either P5 or the rule \"write or touch the local journal after landing\" (otherwise the first local close-out can emit session_end under a Mac session id). The larger issue is not in the scripts: the new records are keyed by plain session numbers that both seats used, so the system works unmodified only under policy B; policy A is workable only by editing records the contract calls immutable and patching tests and readers. Under either policy the first local close-out must not run until .session-number, journal and capsule all name the local session, because the gate passes on the other seat's records.",
+  "actions": [
+   {
+    "id": "X1a-1",
+    "target": "/home/mischa/projects/.physproof-merge-s913: scripts/start-session.sh, scripts/end-session.sh, scripts/_session-lib.sh, scripts/session_helpers.py, scripts/session-record.py, scripts/_session_continuity.py, scripts/build-session-continuity.py, Makefile, JOURNAL/TEMPLATE.md, docs/SESSION-CONTINUITY.md, docs/SESSION-PROTOCOL.md",
+    "action": "Keep the auto-merged worktree versions unchanged (ten are byte-identical to 39e63df19; Makefile is the clean 3-way merge of BASE/OURS/THEIRS2). No hand edits beyond the patches named below.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "evidence": "REPORT F0, F6: hash-object of each worktree file equals the 39e63df19 blob; worktree Makefile equals git merge-file output; no duplicate targets; all referenced test files exist.",
+    "rationale": "OURS changed none of these except one Makefile line; no textual or semantic conflict inside the files."
+   },
+   {
+    "id": "X1a-2",
+    "target": "/home/mischa/projects/.physproof-merge-s913/scripts/emit.sh and tests/test-emission-identity.py",
+    "action": "Apply: git -C /home/mischa/projects/.physproof-merge-s913 apply /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/patches/P6-emit-sandbox-guard-and-hermetic-test.patch ; then git add the two files. It makes emit.sh follow the Git common directory only when the script is a checkout's own scripts/emit.sh, and sets GIT_CEILING_DIRECTORIES in the test.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "evidence": "sim/emit-test-hermeticity.out: unpatched, TMPDIR inside a fake worktree -> test fails 5 of 6 and leaks 4 event files, 5 log lines and a queue file into the canonical checkout; patched -> 6 OK, zero leak. sim/emit-redirect-sandbox.out: the worktree's own script still redirects (Mac intent kept). git apply --check OK on the THEIRS2 blobs.",
+    "rationale": "The redirect is new in the delta and caused a real leak to production during this verification."
+   },
+   {
+    "id": "X1a-3",
+    "target": "/home/mischa/projects/.physproof-merge-s913/scripts/emit.sh",
+    "action": "Apply: git -C /home/mischa/projects/.physproof-merge-s913 apply /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/patches/P2-emit-no-telemetry-archive.patch ; then git add scripts/emit.sh. It skips the JOURNAL/events archive for CHANNEL=metrics (context, limits, sysmetrics, vitals, inverter); those events are still delivered to the gauges. Applies cleanly together with P6 (different hunks).",
+    "confidence": "medium",
+    "depends_on_policy": "none",
+    "evidence": "Main activity.log since the last session_start: 202 context + 202 limits + 202 vitals vs 14 other lines. push-inverter.sh --loop 60 is running (pid 7214) and calls emit.sh inverter (push-inverter.sh:221). Sim: 3 inverter emits -> 3 archived files unpatched, 0 patched; note and pipeline_step still archived; tests/test-emission-identity.py 6 OK. Worker accepts id-less events (routes.js:338).",
+    "rationale": "Without it the Linux seat commits hundreds of telemetry files per session and they evict authored events from the 4000-event published window. Touches another unit's file and changes what the Mac archived for context/vitals, hence medium and an owner question."
+   },
+   {
+    "id": "X1a-4",
+    "target": "/home/mischa/projects/.physproof-merge-s913/scripts/end-session.sh",
+    "action": "Recommended: git -C /home/mischa/projects/.physproof-merge-s913 apply /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/patches/P5-end-session-closing-journal.patch ; git add scripts/end-session.sh. It sets CLOSING_JOURNAL right after the gate and uses it (or CURRENT_SID) at the five remaining `ls -t JOURNAL/session-*.md | head -1` selectors. If NOT applied, the mandatory substitute is X1a-9.",
+    "confidence": "medium",
+    "depends_on_policy": "none",
+    "evidence": "Fragment harness with a newer foreign journal: unpatched -> audit/compliance/SVG/session_end all keyed 913 while the gate id was 917; patched -> all 917. With the patch in a full sim tree: workflow 23 OK, staging 2 OK, deploy-notice 18 passed, proof-delta 20 passed. bash -n OK.",
+    "rationale": "The Mac moved three selectors to the gated journal and left five on mtime; landing another seat's journals gives them the newest mtime. Not exercised by a full make end (forbidden), hence medium."
+   },
+   {
+    "id": "X1a-5",
+    "target": "/home/mischa/projects/.physproof-merge-s913/scripts/journal-quality.py",
+    "action": "Optional: git -C /home/mischa/projects/.physproof-merge-s913 apply /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/patches/P1-content-gate-precision.patch ; git add scripts/journal-quality.py. It ignores fenced and inline code, matches template placeholders with their exact capitalisation, and requires the draft marker on a line of its own.",
+    "confidence": "medium",
+    "depends_on_policy": "none",
+    "evidence": "sim/gate-failclosed-tests.out: five honest sentences exit 1 unpatched. runs/P1-corpus-before-after.out: over 843 journals the verdict changes on exactly 2 (session-447, session-452, both false positives); session-911 and session-912 stay flagged; test-session-workflow.py 23 OK.",
+    "rationale": "The journal that records this merge has to describe these gates and would otherwise be blocked for quoting them. It narrows a Mac-authored gate, so it is the owner's call."
+   },
+   {
+    "id": "X1a-6",
+    "target": "Merge procedure inside /home/mischa/projects/.physproof-merge-s913 (until X1a-2 is applied, and for emits even after)",
+    "action": "(1) Run builds there only as LAKE_NO_EMIT=1 bash scripts/lake-build.sh or plain lake build; run no script that calls scripts/emit.sh. (2) When running make test or any test there, keep TMPDIR unset or pointing outside every worktree of the repository (e.g. /tmp). (3) Do not rely on the worktree having no .env: emit.sh at THEIRS2 reads the MAIN checkout's .env.",
+    "confidence": "high",
+    "depends_on_policy": "none",
+    "evidence": "emit.sh:51-60 (absent at BASE). sim/emit-redirect-sandbox.out: a worktree's own emit.sh archives into the canonical checkout under the canonical .session-number. scripts/lake-build.sh:160 honours LAKE_NO_EMIT=1.",
+    "rationale": "Any emit from the merge worktree publishes with main's credentials and creates untracked JOURNAL/events/913/*.json in main before the merge lands."
+   },
+   {
+    "id": "X1a-7",
+    "target": "POLICY B only: main checkout /home/mischa/projects/PhysProof and the merge commit",
+    "action": "(1) Do NOT apply fleet-1 S2 actions S2-A1, S2-A2, S2-A4, the re-key parts of S2-A5, S2-A6 relabel, S2-A7, S2-A10; do not run prepared/policyA-rekey-continuity.py. (2) Merge commit carries .session-number = 916 (the 39e63df19 blob). (3) BEFORE landing, in main: mv JOURNAL/session-913.svg JOURNAL/session-917.svg ; mv JOURNAL/session-913.mobile.svg JOURNAL/session-917.mobile.svg (untracked local art; 39e63df19 tracks those two paths and git refuses to land over them; byte copies exist in understand/S2/backup/). (4) AFTER landing, before any make end: make .session-number read 917 (make session allocates 917, or printf '917\\n' > .session-number). (5) Write JOURNAL/session-917.md without the old template tail lines '(Auto-generated by stub script ...)', author a capsule with session_id \"917\" via python3 scripts/session-record.py add --file INPUT.json, then verify: python3 scripts/session-record.py check --session 917 ; python3 scripts/journal-quality.py --content-gate JOURNAL/session-917.md. (6) Never run make end while .session-number is 913 or 916.",
+    "confidence": "high",
+    "depends_on_policy": "B-only",
+    "evidence": "sim/alloc-sim.out: policy B allocates 917, then 918. sim/policyB-continuity.out: with .session-number 916 or 913 the gate exits 0 on the Mac's journal and capsule; with 917 it exits 1 (no journal), 1 (no capsule), 0 (both). Suites 19/23/2 OK unchanged. Main has untracked session-913.svg and .mobile.svg; both paths are tracked in 39e63df19.",
+    "rationale": "Under B nothing immutable is edited and no reader patch is needed for 913-916, but the scripts do not carry the local in-flight work over; it must be relabelled 917 by hand."
+   },
+   {
+    "id": "X1a-8",
+    "target": "POLICY A only: merge worktree /home/mischa/projects/.physproof-merge-s913",
+    "action": "(1) Apply fleet-1 S2's plan and extend it to session 916: git mv JOURNAL/session-916.md, .svg, .mobile.svg to session-916m.* with a provenance banner like the others. (2) Run: python3 /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/prepared/policyA-rekey-continuity.py --root /home/mischa/projects/.physproof-merge-s913 (dry run, expect 27 lines), then again with --apply; git add JOURNAL/continuity JOURNAL/events. (3) git apply understand2/X1a/patches/policyA-P4-tests-repoint.patch. (4) Apply S2's understand/S2/patches/reader-fixes.patch. (5) Change the two heartbeat followups' subject ids (678, 679) to whatever numbers the heartbeat unit assigns. (6) Regenerate the tracked report: python3 scripts/build-session-continuity.py --output .session-continuity.json. (7) .session-number in the commit = 912 (S2-A4). (8) Decide the capsule threshold: as shipped, plain 913-915 are exempt in four places (_session_continuity.py:336, generate-auto-journal.py `session_num >= 916`, retrospective.py `session_num < 916`, dashboard/src/html/session-continuity.js:264).",
+    "confidence": "medium",
+    "depends_on_policy": "A-only",
+    "evidence": "sim/policyA1-continuity.out and policyA1-tests.out (records untouched: wrong-capsule pass, own-capsule permanent block, 8 test errors, 7 published missing-evidence warnings). sim/policyA2-continuity.out (re-keyed: 0 warnings, 913m-916m ok). With S2 banners + re-key + P4: suites 19/23/2 OK. sim/alloc-sim.out: the policy-A listing allocates 913, which is also what the Mac seat computes after pulling.",
+    "rationale": "Policy A is only coherent if the Mac's records and event archive are re-keyed, which edits files docs/SESSION-CONTINUITY.md:44-45 declares immutable; the dashboard-side handling of 913m ids was not verified by this unit."
+   },
+   {
+    "id": "X1a-9",
+    "target": "main checkout, after the merge lands, before the first local make end (both policies; mandatory if X1a-4 is not applied)",
+    "action": "Write the local session journal after landing, or run touch JOURNAL/session-NNN.md on it (NNN = 913 under A, 917 under B) immediately before make end, and confirm: ls -t JOURNAL/session-*.md | head -1 prints that file. Also keep the literal string 'Auto-generated: yes' out of that journal entirely (end-session.sh:1402 greps it unanchored for the phantom-session guard).",
+    "confidence": "high",
+    "depends_on_policy": "both-differ",
+    "evidence": "sim/mtime-selector.out: local journal older than the landing -> latest is session-913m.md (A) or session-913.md (B), SID 913, while the gate id is 913 (A) or 917 (B). end-session.sh:763, 969, 1012, 1321, 1730.",
+    "rationale": "Landed journals get the landing time as mtime; session_end, the effort audit, the compliance record and the retrospective follow mtime."
+   }
+  ],
+  "findings": [
+   {
+    "severity": "blocker",
+    "title": "This unit leaked 8 test events to the production dashboard and wrote into the main checkout",
+    "detail": "At 18:03:50 and 18:04:03 local I ran tests/test-emission-identity.py with TMPDIR inside my unit directory, which is inside a git worktree of the real repo. The copied emit.sh (emit.sh:51-60) resolved the MAIN checkout as project root: it created 8 untracked files under /home/mischa/projects/PhysProof/JOURNAL/events/{913,916,917}/, appended 21 lines to main's tracked JOURNAL/activity.log, and queued 8 payloads in main's .emit-queue. The test's stub curl sent nothing itself, but main's log then shows '[18:04:41] queue_flush | 8 sent, 0 failed', i.e. the live session's next real emit flushed them. All 8 are type note, target 'observed', message 'This is an actual test observation', timestamps 2026-10-05T00:03:50Z-00:04:03Z; session ids 917 (2, agent claude-fable, investigation review), 916 (2), 913 (4, two with agent codex). Event ids are listed in REPORT.md. Remediated: the 8 files were verified by content, copied to incident/ and removed from main; JOURNAL/events no longer exists there. Not remediated: the activity.log lines (tracked, concurrently appended) and the published events. Publication is inferred from the flush line; I had no permission to read the live site. An mtime scan found no other file changed in either checkout.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "emit.sh now redirects any copy or worktree to the main checkout (new in the delta)",
+    "detail": "emit.sh:51-60 at 39e63df19 sets PROJECT_DIR to the parent of `git rev-parse --git-common-dir` when it has a lakefile; BASE only redirected .claude/worktrees/*. Consequences: (1) tests/test-emission-identity.py and tests/emit-flush-selftest.sh are hermetic only when the temp dir is outside every worktree, despite the docstring 'never send a live event'; (2) any emit from the merge worktree (for example scripts/lake-build.sh without LAKE_NO_EMIT=1) reads main's .env, publishes with main's credentials and archives into main's JOURNAL/events/<main .session-number>/. Fleet-1 X1's 'no .env in the merge worktree, nothing published' no longer holds for emit.sh. Reproduced in a fake repo plus fake worktree; fixed by P6.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "The new records assume plain session numbers are globally unique; policy A conflicts with that",
+    "detail": "The Mac authored capsules with session_id \"913\", \"914\", \"915\", \"916\" citing JOURNAL/session-913.md..916.md. Under policy A with records untouched: before local journals exist, check 913-916 all fail and 7 missing-evidence warnings would be published; once a local JOURNAL/session-913.md exists, the local close gate exits 0 on the Mac capsule 's913-outcome-retrospective-s916' ('One complete generator determines one motion') whose evidence path now resolves to the local journal; if the local seat adds its own capsule for 913 the gate exits 1 permanently (session_conflict cannot be cleared); 8 of 23 tests in tests/test-session-workflow.py error; journal_sort_key still returns session-916m.md as latest. The same policy-A listing makes the Mac seat's next make session allocate 913, backwards onto numbers it has published. Re-keying (prepared script) fixes the mechanics but edits 12 records and 12 events declared immutable and leaves plain 913-915 exempt from the capsule requirement.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "Under policy B the close gate passes on the Mac's records until .session-number is 917",
+    "detail": "The gate identifies the session only by .session-number. Simulated with the THEIRS2 records: .session-number 916 (the blob the merge worktree carries) or 913 (main's dirty working-tree value) -> continuity-check --phase close exits 0 on the Mac's journal and capsule, so a local close-out would commit and emit under the Mac's session. With 917: exit 1 without a journal, exit 1 without a capsule, exit 0 with both. make session allocates 917 but does not carry the local in-flight state over: 28 session_913 lines in main's activity.log, pexp-913-01/-02, heartbeats 672/673, and two untracked local art files whose paths THEIRS2 tracks (git will refuse to land over them). 9 of 17 local commit subjects and 99 added Lean lines say s913.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "On the Linux seat the event archive would be mostly telemetry",
+    "detail": "emit.sh:733 archives every event as a JSON file under JOURNAL/events/<session>/, a directory that git_add_tracked stages wholesale at close-out. In main's activity.log since the last session_start there are 202 context, 202 limits and 202 vitals lines against 14 authored or lifecycle lines. push-inverter.sh --loop 60 is running now from the main checkout and calls emit.sh inverter each cycle; a sim tree confirmed one file per inverter emit. build_report publishes only the newest 4000 events or 2 MB, so telemetry would push authored events out of the published window. The Mac's own archive has 12 files for session 916. The once-a-minute rate is read from code; inverter events are not logged to activity.log, so it was not observed.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "Gate id and emitted session id can differ at the first post-merge close-out",
+    "detail": "end-session.sh at 39e63df19 gates on JOURNAL/session-<.session-number>.md (112-123) and uses that file for journal validation (945, 963), but the effort audit (763), compliance record (969), SVG check (1012), agent archive (1195), stub and phantom guards (1321-1451) and the SID for session_end, retrospective and loop state (1730) still take the most recently modified journal. Landed Mac journals get the landing time as mtime. Harness result: gate id 917, everything else 913. Fleet-1 S2 reported the mtime issue for THEIRS1; at THEIRS2 it is a split inside one script.",
+    "measured": true
+   },
+   {
+    "severity": "major",
+    "title": "Content gate blocks honest prose that mentions its own markers; and the local journal habit trips it legitimately",
+    "detail": "content_diagnostics (journal-quality.py:367-388) matches 15 placeholder patterns case-insensitively and the draft markers anywhere in the text. Exit 1 on: a sentence quoting `Auto-generated: yes` in inline code; a sentence naming **Unreviewed automatic draft.**; '(auto-generated by the stub script)'; '(one paragraph of bookkeeping later ...)'; '(edit with care: ...)'. In the corpus session-447 and session-452 are rejected for this. Separately and correctly, the Linux seat's last two journals (session-911.md:360, session-912.md:344) still carry the old template tail '(Auto-generated by stub script ...)' and would be blocked. The gate applies to every session number, legacy included, and now blocks on an invalid plain-language gloss, which BASE reported without blocking on purpose.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "One unreadable record blocks every close-out on the checkout, with no repair path inside the contract",
+    "detail": "check_session treats any invalid_record or unsafe_directory warning as an error for every session (_session_continuity.py:340-341). Measured: a record file containing git conflict markers (what an add/add of the same record id from two seats produces) or a schema_version 2 record makes check --session 912 (legacy) exit 1. docs/SESSION-CONTINUITY.md:44-45 forbids editing or deleting stored records. A record whose evidence file is missing on this machine blocks only its own session id.",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "The one-coordinator contract is documentation only",
+    "detail": "start-session.sh has no fetch, ls-remote or lock; allocation is deterministic from the local journal listing, so two seats starting from the same commit get the same number. In code, only per-checkout protections exist: create-only record files and a directory flock for event ids. After such a collision the new system adds a permanent session_conflict (different record ids) or an unreadable record that blocks all close-outs (same id).",
+    "measured": true
+   },
+   {
+    "severity": "minor",
+    "title": "Event-count advisory removed while the numeric emission targets still stand",
+    "detail": "Commit 631aefbb9 deleted the 'CREATIVE EMISSIONS LOW' close-out box. DIRECTIVES.md@39e63df19 item 7 (line 301) names 'length, bullet, or prediction quotas'; an event count is covered only by the paraphrase 'numerical quotas' (289-290). Un-superseded at THEIRS2: OPERATIONS.md:46 'Compliance target: 15 manual activity + 3 thinking + 1 SVG per session', DIRECTIVES.md:216 and :360; emission-compliance.py still scores counts at close-out. The only verbatim owner words recorded are line 281; the approved design review is not in the repository.",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "No blocking gate was removed in session 916",
+    "detail": "Removed or downgraded, all previously advisory: journal score floor box and stuck event; creative-emission box; required-section listing; automatic score history (.journal-quality.json now needs --record, which nothing passes); retrospective journal_score for sessions >= 916; plg-confidence summary line in close-out; session_end on a failed close-out (now a pipeline_step); BELOW THRESHOLD and ranking output. New or strengthened: journal content gate, capsule gate, validator-unavailable now fails, emit exits 1 if the archive write fails. These enforce DIRECTIVES.md:274-275 (write real journals; auto-generated journals are stubs).",
+    "measured": true
+   },
+   {
+    "severity": "info",
+    "title": "Autonomous loop: the auto-journal fallback is now a guaranteed stop",
+    "detail": "session-loop.sh:637-652 (unchanged) still generates a journal when none exists; at THEIRS2 that output carries the draft marker and placeholders, the close gate rejects it, and session-loop.sh:714-721 stops the loop fail-closed. Consistent with the s815 directive's stop condition 'a fail-closed gate fires' (DIRECTIVES.md:248). Derived from reading the three scripts and running the gate on generator-shaped text; the loop itself was not run.",
+    "measured": false
+   },
+   {
+    "severity": "info",
+    "title": "Linux portability and test results",
+    "detail": "No sed -i, date, stat, readlink, grep -P, mktemp, flock, timeout, setsid or hash-tool call in the changed regions; the delta removed a gawk-only three-argument match(). Python backend primitives verified on btrfs. On a THEIRS2 export: test-session-continuity 19 OK, test-session-workflow 23 OK, test-continuity-staging 2 OK, test-emission-identity 6 OK (temp dir outside the repo), session-continuity-api.mjs and session-continuity-rendering.js PASS on Node v26.10.0. Not run: session-continuity-browser.js, test-heartbeat-publication.py. This machine's PostToolUse hook is currently prompting for 'Heartbeat 674', a number the Mac line already published.",
+    "measured": true
+   }
+  ],
+  "owner_decisions": [
+   "The 8 test events I leaked to the live dashboard (type note, target 'observed', message 'This is an actual test observation', sessions 913/916/917, 2026-10-05T00:03:50Z-00:04:03Z; ids in REPORT.md): delete them from the event store, or leave them with a correction? And should the 21 matching lines stay in main's JOURNAL/activity.log?",
+   "Policy A or B (already open). Evidence from this unit: the new continuity records, their published capsules and the tests naming JOURNAL/session-913..915.md work unmodified only under B. A needs 12 records and 12 events edited against the contract's immutability rule, a test patch and reader patches, and leaves the Mac seat's next allocation at 913. B leaves the label 's913' in 9 local commit subjects, 99 added Lean lines and 6 META directory names referring to work that closes as session 917.",
+   "Should gauge telemetry (context, limits, vitals, sysmetrics, inverter) be part of the immutable event archive? As shipped it is, and on this seat it is about 98 percent of events; patch P2 excludes it.",
+   "Should editorial defects (placeholder, draft marker, invalid plain-language gloss) block close-out for every session, as implemented, or only be reported, as the s890 decision had it? If they block, is P1's narrowing of the matcher acceptable?",
+   "Per-session emission targets: OPERATIONS.md:46 and DIRECTIVES.md:216/360 still state numeric targets while the close-out advisory that surfaced them was removed. Which stands?",
+   "Session-number reservation across the two seats: add a start-of-session check against the fetched remotes (a network dependency and a new blocking gate), give one seat its own number space, or keep reconciling at each merge?",
+   "Policy A only: should the Linux seat's sessions 913-915 need capsules? As shipped the requirement starts at plain 916."
+  ],
+  "uncheckable": [
+   "Whether the 8 leaked events are visible on https://physproof.thisness.us (this unit had no permission for outside network access).",
+   "A real make session or make end run (forbidden); only extracted fragments, the Python gate and the Mac's fragment tests were executed.",
+   "Whether the inverter fetch currently succeeds, i.e. the actual per-minute archive rate.",
+   "tests/session-continuity-browser.js and tests/test-heartbeat-publication.py on Linux (left to the dashboard and emission units; I ran no further emission-path test outside a fenced sandbox after the incident).",
+   "The design review the owner approved on 2026-10-04; it is not in the repository, so authorisation was judged against DIRECTIVES.md's rendering of it.",
+   "Dashboard-side behaviour for re-keyed ids such as 913m (only the id regex and one parseInt site were read).",
+   "Whether OURS' scripts/verify-docs-read.py will require the new docs/SESSION-CONTINUITY.md (not traced)."
+  ],
+  "artifacts": [
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/REPORT.md",
+    "what": "Full report: incident, behavioural changes, Linux safety, gate table, both policy simulations, concurrency, per-file verdicts"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/patches/P6-emit-sandbox-guard-and-hermetic-test.patch",
+    "what": "emit.sh: redirect to the canonical checkout only for a checkout's own script; test fenced with GIT_CEILING_DIRECTORIES"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/patches/P2-emit-no-telemetry-archive.patch",
+    "what": "emit.sh: metrics-channel events are not written to JOURNAL/events"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/patches/P5-end-session-closing-journal.patch",
+    "what": "end-session.sh: five mtime-based journal selectors replaced by the gated journal"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/patches/P1-content-gate-precision.patch",
+    "what": "journal-quality.py: content gate ignores quoted markers and lower-case parentheticals (optional)"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/patches/policyA-P4-tests-repoint.patch",
+    "what": "Policy A only: tests/test-session-workflow.py reads session-913m/914m/915m"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/prepared/policyA-rekey-continuity.py",
+    "what": "Policy A only: re-keys the Mac continuity records and event archive to 913m-916m (dry run by default)"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/patched-files/",
+    "what": "The four files with P1+P2+P5+P6 applied, plus the policy-A test file"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/sim/",
+    "what": "alloc-sim.sh (start-session.sh lines 64-125 verbatim) and outputs: allocation, policy A1/A2/B gate runs, mtime selectors, gate fail-closed tests, emit redirect sandbox, test hermeticity"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/runs/",
+    "what": "Test and gate outputs on the THEIRS2 export; corpus scan before and after P1"
+   },
+   {
+    "path": "/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X1a/incident/",
+    "what": "The 8 stray event files moved out of the main checkout and the activity.log lines the leaked run produced"
+   }
+  ]
+ }
+}

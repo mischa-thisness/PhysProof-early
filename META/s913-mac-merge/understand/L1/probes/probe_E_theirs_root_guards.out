@@ -1,0 +1,4 @@
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L1/probes/probe_E_theirs_root_guards.lean:27:19: error(lean.unknownIdentifier): Unknown constant `PhysProof.diag_representsBW`
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L1/probes/probe_E_theirs_root_guards.lean:29:19: error(lean.unknownIdentifier): Unknown constant `PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2`
+timeout 600 lake env lean -DmaxHeartbeats=500000 $U/probes/$p.lean  0.99s user 0.63s system 112% cpu 1.443 total
+exit=1

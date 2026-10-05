@@ -1,0 +1,11 @@
+######## variant=codex (codex = CODEX script + CODEX test; theirs = THEIRS script + THEIRS test; cross = THEIRS script + CODEX test [negative control])
+envcheck wrapper: 37 checks passed (fake checker only)
+exit=0
+######## variant=theirs (codex = CODEX script + CODEX test; theirs = THEIRS script + THEIRS test; cross = THEIRS script + CODEX test [negative control])
+envcheck wrapper: 30 checks passed (fake checker only)
+exit=0
+######## variant=cross (codex = CODEX script + CODEX test; theirs = THEIRS script + THEIRS test; cross = THEIRS script + CODEX test [negative control])
+FAIL: async replay did not complete
+Environment replay: STARTED IN BACKGROUND — no previous verdict on record
+
+exit=1

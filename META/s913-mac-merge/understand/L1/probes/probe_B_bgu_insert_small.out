@@ -1,0 +1,11 @@
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L1/probes/probe_B_bgu_insert_small.lean:41:59: error: Type mismatch
+  diagOpMax_natCast_domain_ne_top
+has type
+  (diagOpMax fun k => ↑k).domain ≠ ⊤
+but is expected to have type
+  (diagOpMax fun n => ↑n).domain = ⊤
+'PhysProof.L1probe_diagOpMax_proper_domain_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.diagOpMax_representsBW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.diagOpMax_eq_unbOperatorB' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 600 lake env lean -DmaxHeartbeats=500000   1.06s user 0.43s system 104% cpu 1.426 total
+exit=1

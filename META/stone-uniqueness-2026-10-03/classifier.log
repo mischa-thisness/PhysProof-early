@@ -1,0 +1,23 @@
+REPAIRED: .sorry-db stats.done 663 -> 649 (classifier is the single writer of the headline since s837; the scanner's census is blind to contradictory-axiom carriers). Scanner raw value preserved as stats.done_scanner_raw. Duplicates skipped this run: 0
+======================================================================
+PROOF-KIND CLASSIFICATION
+======================================================================
+  Total declarations:    863
+  Headline "done":       649
+
+  Genuine (real work):   554
+  Specified (conditional-form):   21
+  Axiom-discharged:      74
+  Vacuous:               3
+  Warrant-empty:         0  (closure carries a kernel-refuted axiom)
+  Inhabitation-only:     7  (constant witness, unfalsifiable statement)
+  Stale (no live proof): 158
+  Stuck:                 0
+  Other:                 32
+
+  Honest adjustment: 98 of the 'done' count is not a real proof
+    (21 repackage hypotheses, 74 invoke an axiom, 3 tagged-tautology)
+  s888 D3 exclusion: 0 warrant-empty + 7 inhabitation-only held out of the headline (genuine in FORM, excluded by warrant/witness)
+  Stale exclusion: 158 former 'done' entries have no live proof in the tree
+    (declaration vanished, file deleted, or converted to an axiom)
+======================================================================

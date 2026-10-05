@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "id": "two-seat-merge-numbering-map-s917",
+  "author": "Claude Fable · merge of 2026-10-05",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "subject": {
+    "kind": "investigation",
+    "id": "two-seat-merge-2026-10-05"
+  },
+  "status": "answered",
+  "summary": "Numbering map, decided by the owner on 2026-10-04 (\"Mac numbers stand\") and applied in the merge commit of 2026-10-05. (1) Unchanged, exactly as published: the Mac seat's sessions 913, 914, 915 and 916 with their journals, its heartbeats 672 to 679, its twelve continuity records and its session-916 event archive. (2) Session 917 is the Linux seat's work of 2026-09-25 to 2026-09-29 (17 commits, 000be0c94 to fa82c1040). That seat labelled it s913 while its session was open and never closed it. The label was not rewritten: in those commit subjects, in the evidence directories META/s913-*, in the process experiments pexp-913-01 and pexp-913-02 and in the Lean and document text those commits wrote, \"s913\" means this work and not the Mac seat's session 913. (3) The Linux seat's two heartbeats of 2026-09-29, written as 672 (\"the other ledger\") and 673 (\"the disguise was a derivative\"), are heartbeats 680 and 681. (4) The four heartbeats of the Mac branch codex/session-replay-strong-convergence (2026-09-28, tip d9a7e1e9b), written as 674 to 677 under session label 912, are heartbeats 682 to 685. The Mac main line's later heartbeats 674 to 677 are different entries and keep their numbers. Each renumbered entry carries a provenance line in heartbeats.md. Session 917 is the Linux seat's open session: this record reserves the number until that session's close-out, and no capsule for 917 exists yet. The committed .session-number stays 916, the last closed session; 917 is written in the Linux seat's working tree. This merge reverses the direction of the session-905 convention, under which the Mac line's sessions took the suffix m and its heartbeats were renumbered.",
+  "evidence": [
+    {
+      "label": "Merge record of 2026-10-05",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    },
+    {
+      "label": "Heartbeats, with provenance lines on the renumbered entries",
+      "path": "heartbeats.md"
+    }
+  ],
+  "recorded_at": "2026-10-05T14:25:24.582409Z"
+}

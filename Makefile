@@ -524,10 +524,25 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/test-atlas-freshness.py
 	@python3 tests/test-atlas-bundle-identity.py
 	@bash tests/deploy-atlas-freshness.sh
+	@python3 tests/deploy-browser-gate.py
+	@node tests/dashboard-browser-selection.js
+	@python3 tests/test-backup-offsite.py
 	@python3 tests/header-producers-regression.py
 	@python3 tests/session-vitals-regression.py
+	@bash tests/envcheck-wrapper-regression.sh
 	@python3 tests/push-dashboard-prerequisites.py
 	@node tests/sync-universe-metrics.mjs
+	@node tests/progress-api.mjs
+	@node tests/progress-rendering.js
+	@python3 tests/test-progress-observatory.py
+	@python3 tests/test-session-continuity.py
+	@python3 tests/test-emission-identity.py
+	@python3 tests/test-heartbeat-publication.py
+	@python3 tests/test-continuity-staging.py
+	@python3 tests/test-session-workflow.py
+	@node tests/session-continuity-api.mjs
+	@node tests/session-continuity-rendering.js
+	@node tests/session-continuity-browser.js
 	@node tests/header-stats-regression.mjs
 	@node tests/import-overlay-regression.js
 	@echo ""

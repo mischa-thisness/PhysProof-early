@@ -1,0 +1,18 @@
+@norm_offDiagOpB_sub_unbOpB_sq : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) (g f : ℝ → ℂ) {C : ℝ} (hg : Measurable g) (hgb : ∀ (t : ℝ), ‖g t‖ ≤ C)
+  (hf : Measurable f) {x : H},
+  x ∈ E.unbDomainB f →
+    ‖(E.offDiagOpB g hg hgb) x - E.unbOpB f hf x‖ ^ 2 = ∫ (t : ℝ), ‖g t - f t‖ ^ 2 ∂E.scalarPVMMeasureB x
+@offDiagOpB_tendsto_unbOpB_of_L2 : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H) {ι : Type u_3} {l : Filter ι} (g : ι → ℝ → ℂ) (C : ι → ℝ)
+  (hg : ∀ (i : ι), Measurable (g i)) (hgb : ∀ (i : ι) (t : ℝ), ‖g i t‖ ≤ C i) (f : ℝ → ℂ) (hf : Measurable f) {x : H},
+  x ∈ E.unbDomainB f →
+    Tendsto (fun i => ∫ (t : ℝ), ‖g i t - f t‖ ^ 2 ∂E.scalarPVMMeasureB x) l (nhds 0) →
+      Tendsto (fun i => (E.offDiagOpB (g i) ⋯ ⋯) x) l (nhds (E.unbOpB f hf x))
+'PhysProof.BorelPVM.norm_offDiagOpB_sub_unbOpB_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L1/probes/probe_V_verbatim.lean:112:8: error: `PhysProof.diagOpMax_eq_unbOperatorB` has already been declared
+'PhysProof.diag_representsBW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.diagOpMax_eq_unbOperatorB' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 600 lake env lean -DmaxHeartbeats=500000   1.51s user 0.47s system 108% cpu 1.821 total
+exit=1

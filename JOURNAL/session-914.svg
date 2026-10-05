@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="borel-title borel-desc">
+<!-- LAYOUT viewport=desktop canvas=900x300
+(30,29,361,16,"From spectrum to reversible motion")
+(30,47,436,11,"Stone correspondence: the complete generator returns, including its domain.")
+(750,27,80,10,"KERNEL PROVED")
+(34,79,138,10,"SPECTRAL COMPONENTS")
+(70,114,42,12,"λ = −1")
+(70,146,42,12,"λ = ½")
+(70,178,42,12,"λ = 2")
+(300,79,177,10,"EACH COMPONENT ROTATES")
+(316,177,56,11,"e^(−it)")
+(422,177,56,11,"e^(it/2)")
+(529,177,56,11,"e^(2it)")
+(640,79,177,10,"THE WHOLE GENERATOR")
+(661,115,136,15,"A ⊆ gen(U) ⊆ A*")
+(681,150,103,16,"A = A*")
+(641,183,156,11,"Self-adjointness closes both inclusions.")
+(30,216,640,12,"Rotate every spectral component; the finite second moment tells us when the derivative exists.")
+(30,253,640,14,"U(t) = ∫ e^(itλ) dE(λ)   ·   D(gen U) = {x : ∫ λ² dμₓ &lt; ∞}")
+(30,273,585,10,"Native Borel calculus · exact generator equality · same-signature Stone axiom retired")
+(30,295,452,9,"Session 914 · StonesTheorem.lean:3161 · full generator identification ↗")
+-->
+<title id="borel-title">From spectrum to reversible motion</title>
+<desc id="borel-desc">Three illustrative spectral components rotate at their respective spectral speeds. The construction applies to arbitrary Borel spectral measures, including continuous spectra. Dominated convergence identifies the generator on the finite second-moment domain. Symmetry and self-adjointness rule out a larger domain. Together with generator uniqueness, this completes Stone's correspondence with only standard kernel axioms.</desc>
+<defs>
+<linearGradient id="borel-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16293e"/><stop offset="1" stop-color="#0c1728"/></linearGradient>
+<linearGradient id="borel-light"><stop stop-color="#67dfce" stop-opacity=".25"/><stop offset="1" stop-color="#67dfce" stop-opacity="0"/></linearGradient>
+<marker id="borel-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#b6c9d8"/></marker>
+</defs>
+<rect width="900" height="300" rx="16" fill="url(#borel-bg)"/>
+<rect x="1" y="1" width="898" height="298" rx="15" fill="none" stroke="#37516a"/>
+<path d="M30 58H870" stroke="#3a5066"/>
+<rect x="734" y="10" width="136" height="26" rx="13" fill="#194c43" stroke="#73dac3"/>
+<g font-family="system-ui,-apple-system,sans-serif" fill="#f0f4f5">
+<text x="30" y="29" font-size="16" font-style="italic">From spectrum to reversible motion</text>
+<text x="30" y="47" font-size="11" fill="#b8cbdc">Stone correspondence: the complete generator returns, including its domain.</text>
+<text x="750" y="27" font-size="10" fill="#cdfff0" letter-spacing=".7">KERNEL PROVED</text>
+<g font-size="10" fill="#b6cddd" letter-spacing=".8"><text x="34" y="79">SPECTRAL COMPONENTS</text><text x="300" y="79">EACH COMPONENT ROTATES</text><text x="640" y="79">THE WHOLE GENERATOR</text></g>
+<path d="M139 97V190" stroke="#8aa2b8" stroke-width="1.3"/>
+<path d="M147 110C213 110 240 130 310 130M147 142C245 142 310 130 418 130M147 174C285 174 390 130 526 130" fill="none" stroke-width="1.4" stroke-dasharray="3 5" opacity=".6"/>
+<path d="M147 110C213 110 240 130 310 130" fill="none" stroke="#78dfce" opacity=".65"/>
+<path d="M147 142C245 142 310 130 418 130" fill="none" stroke="#f6c481" opacity=".65"/>
+<path d="M147 174C285 174 390 130 526 130" fill="none" stroke="#a5a8ff" opacity=".65"/>
+<g font-size="12"><text x="70" y="114" fill="#78dfce">λ = −1</text><text x="70" y="146" fill="#f6c481">λ = ½</text><text x="70" y="178" fill="#b4b7ff">λ = 2</text></g>
+<circle cx="139" cy="110" r="6" fill="#78dfce"/><circle cx="139" cy="142" r="6" fill="#f6c481"/><circle cx="139" cy="174" r="6" fill="#a5a8ff"/>
+<g stroke="#54708a" fill="#162a3e"><circle cx="340" cy="130" r="30"/><circle cx="448" cy="130" r="30"/><circle cx="556" cy="130" r="30"/></g>
+<g stroke="#48637b" stroke-dasharray="2 4"><path d="M309 130H371M340 99V161"/><path d="M417 130H479M448 99V161"/><path d="M525 130H587M556 99V161"/></g>
+<path d="M370 130A30 30 0 0 1 356.21 155.24" fill="none" stroke="#78dfce" stroke-width="3"/>
+<path d="M478 130A30 30 0 0 0 474.33 115.62" fill="none" stroke="#f6c481" stroke-width="3"/>
+<path d="M586 130A30 30 0 0 0 543.52 102.72" fill="none" stroke="#a5a8ff" stroke-width="3"/>
+<g stroke-width="2.5"><path d="M340 130L356.21 155.24" stroke="#78dfce"/><path d="M448 130L474.33 115.62" stroke="#f6c481"/><path d="M556 130L543.52 102.72" stroke="#a5a8ff"/></g>
+<g fill="#eef6f7"><circle cx="340" cy="130" r="3"/><circle cx="448" cy="130" r="3"/><circle cx="556" cy="130" r="3"/></g>
+<g font-size="11"><text x="316" y="177" fill="#78dfce">e^(−it)</text><text x="422" y="177" fill="#f6c481">e^(it/2)</text><text x="529" y="177" fill="#b4b7ff">e^(2it)</text></g>
+<rect x="635" y="94" width="230" height="70" rx="12" fill="#1c3743" stroke="#5eaaa6"/>
+<text x="661" y="115" font-size="15">A ⊆ gen(U) ⊆ A*</text>
+<path d="M657 132H842" stroke="#456a76"/>
+<text x="681" y="150" font-size="16" fill="#9de9d9">A = A*</text>
+<text x="641" y="183" font-size="11" fill="#b8cbdc">Self-adjointness closes both inclusions.</text>
+<text x="30" y="216" font-size="12" fill="#e3eeef">Rotate every spectral component; the finite second moment tells us when the derivative exists.</text>
+<rect x="24" y="237" width="852" height="41" rx="8" fill="#233e4b"/>
+<text x="30" y="253" font-size="14">U(t) = ∫ e^(itλ) dE(λ)   ·   D(gen U) = {x : ∫ λ² dμₓ &lt; ∞}</text>
+<text x="30" y="273" font-size="10" fill="#b8cbdc">Native Borel calculus · exact generator equality · same-signature Stone axiom retired</text>
+<text x="30" y="295" font-size="9" font-style="italic" fill="#9cbcff" data-lean-file="PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean" data-lean-line="3161" style="cursor:pointer" text-decoration="underline">Session 914 · StonesTheorem.lean:3161 · full generator identification ↗</text>
+</g></svg>

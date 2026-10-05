@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "id": "heartbeat-678-stone-dates-followup-s917",
+  "author": "Claude Fable · merge of 2026-10-05",
+  "session_id": "917",
+  "investigation_id": "stone-correspondence",
+  "subject": {
+    "kind": "heartbeat",
+    "id": "678"
+  },
+  "status": "answered",
+  "summary": "Additive note to the follow-up Codex recorded for this heartbeat on 2026-10-04, whose date correction reads \"the Stone retirement was session 914 on 2026-10-04\". That is the Mac seat's retirement (commit 3af4a3c40); on the Mac line the axiom was still open at session 913 (68b72f3cb, 2026-10-03). On the Linux seat's line, which the Mac line's history did not contain, the same axiom had been retired on 2026-09-29 (b17079352). The merged tree keeps both proofs: the theorem's body is the 2026-09-29 proof, and the Mac construction stands beside it in section StoneNativeBorelMac. The publication check in the earlier follow-up is not affected, and the heartbeat text is unchanged.",
+  "evidence": [
+    {
+      "label": "Merged source: sections StonePortB and StoneNativeBorelMac",
+      "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+    },
+    {
+      "label": "Merge record of 2026-10-05",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    }
+  ],
+  "recorded_at": "2026-10-05T14:25:24.653645Z"
+}

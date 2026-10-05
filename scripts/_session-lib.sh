@@ -96,7 +96,7 @@ EOF
     local db_files=(.sorry-db .audit-db .contagion-db .signature-registry
                     .proof-metrics-db .strategy-index.json .emit-stats-done
                     .emission-compliance.json .emission-analytics.json
-                    .retrospective.json .daemon-registry.json)
+                    .retrospective.json .daemon-registry.json .session-continuity.json)
     for f in "${db_files[@]}"; do
         [ -f "$PROJECT_DIR/$f" ] && git add "$PROJECT_DIR/$f" 2>/dev/null || true
     done

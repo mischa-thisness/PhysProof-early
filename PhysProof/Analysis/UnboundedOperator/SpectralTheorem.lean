@@ -275,7 +275,7 @@ def SpectralMeasure.RepresentsBorel (T : UnboundedOperator H) (hsa : T.IsSelfAdj
     (E : SpectralMeasure T hsa) : Prop :=
   PVMRepresentsBorel T E.pvm
 
-/-- The twin is exactly `PVMRepresentsBorel` of the carried PVM. -/
+/-- Definitional unfolding: the twin is `PVMRepresentsBorel` of the carried PVM. -/
 theorem SpectralMeasure.representsBorel_iff (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) :
     E.RepresentsBorel T hsa ↔ PVMRepresentsBorel T E.pvm := Iff.rfl

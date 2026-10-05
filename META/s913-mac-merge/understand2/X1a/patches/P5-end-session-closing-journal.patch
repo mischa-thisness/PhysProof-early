@@ -1,0 +1,63 @@
+--- a/scripts/end-session.sh
++++ b/scripts/end-session.sh
+@@ -121,6 +121,15 @@
+     exit 1
+ fi
+ # END continuity-closeout gate
++# The gate above passed on JOURNAL/session-$CURRENT_SID.md, so that file exists.
++# Every later step of this close-out names THAT journal, not "the most recently
++# modified journal" (EXPECTED_JOURNAL is reassigned in Phase C, hence the
++# separate name). Until the s913 merge five selectors below still used
++# `ls -t | head -1`: landing another seat's journals gives them the landing time
++# as mtime, so the effort audit, compliance record, SVG check, session_end
++# event and retrospective were keyed to the other seat's session while the gate
++# had checked this one.
++CLOSING_JOURNAL="$EXPECTED_JOURNAL"
+ if [ ! -f "$EXPECTED_JOURNAL" ]; then
+     echo ""
+     echo "  ⚠ WARNING: No journal found at $EXPECTED_JOURNAL"
+@@ -760,7 +769,7 @@
+ # Blocks `make end` if any target was touched this session without an
+ # attempt_history entry. Override with EFFORT_AUDIT_SKIP=1 for emergencies.
+ # See docs/EFFORT-PROTOCOL.md.
+-SESSION_NUM_FOR_AUDIT=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo "")
++SESSION_NUM_FOR_AUDIT="$CURRENT_SID"
+ if [ -n "$SESSION_NUM_FOR_AUDIT" ]; then
+     # Separate assignment from exit-code capture: under `set -e`, we need
+     # the `&& / ||` construct so a non-zero audit exit doesn't abort the script.
+@@ -966,7 +975,7 @@
+ 
+ # 10b. Emission compliance recording
+ (
+-    SID_NUM=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo "0")
++    SID_NUM="$CURRENT_SID"
+     python3 scripts/emission-compliance.py --record "$SID_NUM" --summary 2>/dev/null || echo "(compliance recording failed)"
+ ) > "$TMPDIR_END/compliance" &
+ PID_COMPLIANCE=$!
+@@ -1009,7 +1018,7 @@
+ echo "  Review attributed evidence and gaps using docs/SESSION-CONTINUITY.md; no event quota."
+ 
+ # 10c. Check session SVG exists (Claude hand-authors — no template fallback)
+-LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
++LATEST_J="$CLOSING_JOURNAL"
+ SVG_MISSING=0
+ if [ -n "$LATEST_J" ]; then
+     LATEST_SVG="${LATEST_J%.md}.svg"
+@@ -1192,7 +1201,7 @@
+         SHOULD_ARCHIVE=true
+     fi
+     if [ "$SHOULD_ARCHIVE" = true ]; then
+-        SID=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo 0)
++        SID="$CURRENT_SID"
+         ARCHIVE_DIR=".proof-agents/archive/session-${SID}"
+         mkdir -p "$ARCHIVE_DIR"
+         mv .proof-agents/agent-*.md "$ARCHIVE_DIR/" 2>/dev/null || true
+@@ -1318,7 +1327,7 @@
+ fi
+ 
+ # Journal stub generation if needed
+-LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
++LATEST_JOURNAL="$CLOSING_JOURNAL"
+ if [ -n "$LATEST_JOURNAL" ]; then
+     LATEST_SID_RAW=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "0")
+     LATEST_SID=$((10#$LATEST_SID_RAW))

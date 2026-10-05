@@ -1,0 +1,167 @@
+== StonesBijectionNontrivialProperty def text hash per revision
+655754d534c7a2de9f6f32daa8f6dc8655b6b22c  93871365e
+655754d534c7a2de9f6f32daa8f6dc8655b6b22c  b17079352
+655754d534c7a2de9f6f32daa8f6dc8655b6b22c  3af4a3c40
+655754d534c7a2de9f6f32daa8f6dc8655b6b22c  39e63df19
+655754d534c7a2de9f6f32daa8f6dc8655b6b22c  WORKTREE
+def StonesBijectionNontrivialProperty
+    (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (_hH : ¬ Subsingleton H) : Prop :=
+  ∃ (Φ : { A : UnboundedOperator H // A.IsSelfAdjoint } ≃
+         StronglyContUnitaryGroup H),
+    (∀ (G : StronglyContUnitaryGroup H),
+      (Φ.symm G).val.IsSelfAdjoint) ∧
+    (∀ (A : { A : UnboundedOperator H // A.IsSelfAdjoint }),
+      (Φ A).generator = A.val)
+
+== in b17079352: section and decl presence
+2922:section StonePortB
+2926:namespace BorelPVM
+3131:noncomputable def stoneGroupB (E : BorelPVM H) : StronglyContUnitaryGroup H where
+3397:theorem generator_stoneGroupB (E : BorelPVM H) :
+3442:end BorelPVM
+3650:noncomputable def stonesEquivB [Nontrivial H] :
+3681:end StonePortB
+== in b17079352^: any StonePortB?
+0
+== in 3af4a3c40 / 68b72f3cb: Mac decls
+58:* `PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq` — equal generators
+1331:theorem eq_of_generator_eq (G K : StronglyContUnitaryGroup H)
+1380:theorem generator_injective :
+1382:  fun G K h => G.eq_of_generator_eq K h
+1386:#check @eq_of_generator_eq
+1334:theorem eq_of_generator_eq (G K : StronglyContUnitaryGroup H)
+1383:theorem generator_injective :
+2986:noncomputable def expOp (E : BorelPVM H) (t : ℝ) : H →L[ℂ] H :=
+3056:noncomputable def unitaryGroup (E : BorelPVM H) : StronglyContUnitaryGroup H where
+3199:theorem stones_theorem_forward_nativeBorel [Nontrivial H]
+== worktree lines 4320-4448
+-- `hasDerivAt_apply` has the statement of main's `hasDerivAt_orbit`.
+example (G : StronglyContUnitaryGroup H) (x : G.generator.domain) (t : ℝ) :
+    HasDerivAt (fun s : ℝ => (G.U s).toClm (x : H))
+      (Complex.I • (G.U t).toClm (G.generator.toFun x)) t := G.hasDerivAt_orbit x t
+
+-- The Mac line's scalar phase controls are main's `trivialGroup` and `phaseGroup`.
+example : scalarPhaseGroup 0 = StronglyContUnitaryGroup.trivialGroup := by
+  apply StronglyContUnitaryGroup.ext_of_U
+  funext t
+  apply UnitaryOp.ext'
+  ext
+  simp [scalarPhaseGroup, StronglyContUnitaryGroup.trivialGroup, UnitaryOp.one, expFun]
+example : scalarPhaseGroup 1 = StronglyContUnitaryGroup.phaseGroup := by
+  apply StronglyContUnitaryGroup.ext_of_U
+  funext t
+  apply UnitaryOp.ext'
+  ext
+  simp [scalarPhaseGroup, StronglyContUnitaryGroup.phaseGroup,
+    StronglyContUnitaryGroup.phaseUnitary, expFun, mul_comm]
+
+-- Any group with generator `A` is the value of main's bijection at `A`; in particular the
+-- witness of `stones_theorem_forward_nativeBorel` is.
+example [Nontrivial H] (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
+    (G : StronglyContUnitaryGroup H) (hG : G.generator = A) : G = stonesEquivB ⟨A, hsa⟩ :=
+  StronglyContUnitaryGroup.eq_of_generator_eq _ _ (hG.trans (stonesEquivB_generator ⟨A, hsa⟩).symm)
+
+-- An equivalence with the generator-agreement clause is `stonesEquivB`: the `Φ` of
+-- `StonesBijectionNontrivialProperty` is unique, so both lines' proofs build the same map.
+example [Nontrivial H]
+    (Φ : { A : UnboundedOperator H // A.IsSelfAdjoint } ≃ StronglyContUnitaryGroup H)
+    (hΦ : ∀ A, (Φ A).generator = A.val) : Φ = stonesEquivB :=
+  Equiv.ext fun A => StronglyContUnitaryGroup.eq_of_generator_eq _ _
+    ((hΦ A).trans (stonesEquivB_generator A).symm)
+
+/-! ### The Mac line's proofs of the two statements both lines proved
+
+Kept as `example`s: main's `StronglyContUnitaryGroup.eq_of_generator_eq` and
+`stones_theorem_bijection_nontrivial_axiom` are the declarations; these are the Mac line's
+derivations of the same statements (uniqueness through the cross overlap `⟪G(t)x, K(t)x⟫`; the
+bijection through `Equiv.ofBijective` on the generator map). -/
+
+namespace StronglyContUnitaryGroup
+
+
+example (G K : StronglyContUnitaryGroup H)
+    (hgen : G.generator = K.generator) : G = K := by
+  have hvalue {A B : UnboundedOperator H} (h : A = B) (z : H)
+      (hzA : z ∈ A.domain) (hzB : z ∈ B.domain) :
+      A.toFun ⟨z, hzA⟩ = B.toFun ⟨z, hzB⟩ := by
+    subst B
+    rfl
+  have hdom : G.generator.domain = K.generator.domain := congrArg UnboundedOperator.domain hgen
+  have hOnDomain (x : G.generator.domain) (t : ℝ) :
+      (G.U t).toClm (x : H) = (K.U t).toClm (x : H) := by
+    have hxK : (x : H) ∈ K.generator.domain := hdom ▸ x.property
+    have hderiv : ∀ s : ℝ, HasDerivAt
+        (fun r : ℝ => @inner ℂ H _ ((G.U r).toClm (x : H)) ((K.U r).toClm (x : H)))
+        0 s := by
+      intro s
+      have hKmem := K.generator_domain_invariant s x hxK
+      have hGmem : (K.U s).toClm (x : H) ∈ G.generator.domain :=
+        le_of_eq hdom.symm hKmem
+      have hsym := G.generator_isSymmetric
+        ⟨(G.U s).toClm (x : H), G.generator_domain_invariant s x x.property⟩
+        ⟨(K.U s).toClm (x : H), hGmem⟩
+      have hU := G.hasDerivAt_apply_generator x s
+      have hV := K.hasDerivAt_apply_generator ⟨(x : H), hxK⟩ s
+      convert hU.inner ℂ hV using 1
+      rw [inner_smul_right, inner_smul_left, Complex.conj_I, ← hvalue hgen _ hGmem hKmem,
+        hsym]
+      ring
+    have hinner := is_const_of_deriv_eq_zero (fun s => (hderiv s).differentiableAt)
+      (fun s => (hderiv s).deriv) t 0
+    simp only [G.map_zero, K.map_zero, UnitaryOp.one, ContinuousLinearMap.id_apply] at hinner
+    have hnorm : ‖(G.U t).toClm (x : H) - (K.U t).toClm (x : H)‖ ^ 2 = 0 := by
+      rw [norm_sub_sq (𝕜 := ℂ), hinner, (G.U t).norm_apply, (K.U t).norm_apply,
+        inner_self_eq_norm_sq]
+      ring
+    exact sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hnorm))
+  have hU : G.U = K.U := by
+    funext t
+    apply UnitaryOp.ext'
+    ext x
+    exact G.generator.domain_dense.induction
+      (fun z hz => hOnDomain ⟨z, hz⟩ t)
+      (isClosed_eq (G.U t).toClm.continuous (K.U t).toClm.continuous) x
+  cases G
+  cases K
+  cases hU
+  rfl
+
+
+end StronglyContUnitaryGroup
+
+example
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (_hH : ¬ Subsingleton H) :
+    StonesBijectionNontrivialProperty H _hH := by
+  classical
+  letI : Nontrivial H := not_subsingleton_iff_nontrivial.mp _hH
+  let F : StronglyContUnitaryGroup H → {A : UnboundedOperator H // A.IsSelfAdjoint} :=
+    fun G => ⟨G.generator, stones_theorem_reverse G⟩
+  have hF : Function.Bijective F := by
+    constructor
+    · intro G K h
+      exact StronglyContUnitaryGroup.generator_injective (congrArg Subtype.val h)
+    · intro A
+      obtain ⟨G, hG⟩ := stones_theorem_forward_nativeBorel A.val A.property
+      exact ⟨G, Subtype.ext hG⟩
+  let Ψ := Equiv.ofBijective F hF
+  refine ⟨Ψ.symm, fun G => (Ψ G).property, ?_⟩
+  intro A
+  exact congrArg Subtype.val (Ψ.apply_symm_apply A)
+
+
+/-! ### Guards for the Mac line's declarations -/
+
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply_generator
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.generator_injective
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne
+assert_pure_kernel PhysProof.StronglyContUnitaryGroup.exists_full_domain_nonzero_generator
+#check @StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne
+#check @StronglyContUnitaryGroup.exists_full_domain_nonzero_generator
+assert_pure_kernel PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension
+assert_pure_kernel PhysProof.BorelPVM.expOp_eq_stoneOpB
+assert_pure_kernel PhysProof.BorelPVM.unitaryGroup_eq_stoneGroupB
+
+end StoneNativeBorelMac

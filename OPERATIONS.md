@@ -8,6 +8,16 @@
 
 ---
 
+## Connected session records (s916)
+
+Read [docs/SESSION-CONTINUITY.md](docs/SESSION-CONTINUITY.md) at session start.
+The journal explains verified outcomes, heartbeat retains reflection, and
+activity records observable changes. Claude Fable and Codex share explicit
+attribution, immutable records and dated evidence-backed followups. An authored
+capsule is required from session 916; closeout checks actual placeholders and
+gloss defects. Current journal output is diagnostic: no length/prediction/bullet
+floor and no scientific STUCK for editorial advice. Old scores stay historical.
+
 ## Dashboard / JavaScript / HTML Editing
 
 Edit template literals with structural tools (the Edit tool, AST-aware replacement) rather than regex string replacement — regex passes routinely break the build. Full gotcha list (apostrophe escaping, comment separators, LF-in-template-literal, Puppeteer `--use-gl=swiftshader`, template-literal safety) lives in **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)**. Always run `node tests/dashboard-smoke.js` before and after dashboard edits. After edits touching template literals, fetch the deployed page and grep for blank-page / syntax-error symptoms before declaring done.
@@ -123,7 +133,7 @@ For unattended proving sessions:
   during a LAND iteration (`ARGS=--priority` for compact list, `--layer N`
   for one-layer detail).
 
-The loop auto-generates journals (`generate-auto-journal.py`), uses warm-start to skip redundant integrity checks (~10s vs ~90s), and emits 40-50 dashboard events per iteration. See `.session-loop-protocol.md` for the full autonomous protocol.
+The loop generates unreviewed journal drafts (`generate-auto-journal.py`); an author must verify the outcome and supply a capsule. It uses warm-start to skip redundant integrity checks (~10s vs ~90s), and emits 40-50 dashboard events per iteration. See `.session-loop-protocol.md` for the full autonomous protocol.
 
 ## Innovation Tooling (Session 192)
 
@@ -172,10 +182,10 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 
 **Live counts — source of truth, regenerate via `make honesty` + `make axiom-matrix`.** Do not hardcode these here; they drift every session. Per-session closure history lives in `JOURNAL/`, not in this manual.
 - **Headline done** = genuine + specified (conditional-form) + axiom-discharged + vacuous, tracked in `.proof-kind-summary.json` and mirrored into CLAUDE.md § Current Project State. The attackable pool is routed live by `scripts/_sorry_classify.py`; the permanent paper-§8 admissions stay out of it.
-- **Axiom total + stratification** (L2 mathlib-debt · L3 physics-standard · L4 physics-extended · L5 placeholder, plus the per-node trust-weighted average against the ≥ 2.20 target) tracked in `.axiom-stratification.json` (`make stratification`). Live: <!-- AUTO-STATE:axioms -->149 axioms<!-- /AUTO-STATE:axioms --> at <!-- AUTO-STATE:axioms:levels -->L2 54 · L3 22 · L4 72 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->2.02<!-- /AUTO-STATE:axioms:trust-avg -->. L4 carries the frontier-research items tagged with DOI/arXiv handles (the s341–342 `frontierResearchItems` mechanism distinguishes deferred research-frontier physics from removable placeholders).
+- **Axiom total + stratification** (L2 mathlib-debt · L3 physics-standard · L4 physics-extended · L5 placeholder, plus the per-node trust-weighted average against the ≥ 2.20 target) tracked in `.axiom-stratification.json` (`make stratification`). Live: <!-- AUTO-STATE:axioms -->147 axioms<!-- /AUTO-STATE:axioms --> at <!-- AUTO-STATE:axioms:levels -->L2 55 · L3 22 · L4 69 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->1.97<!-- /AUTO-STATE:axioms:trust-avg -->. L4 carries the frontier-research items tagged with DOI/arXiv handles (the s341–342 `frontierResearchItems` mechanism distinguishes deferred research-frontier physics from removable placeholders).
   - **L5 = 0 is the campaign target, not a standing fact.** This note asserted "L5 placeholder is held at 0" through s788, by which time it was false. A non-zero L5 means one of two things, and they need opposite responses: a genuinely removable placeholder, or a *ledger omission* — a properly-cited debt axiom that happens to match the `opaque P : Prop; axiom P.placeholder : P` shape and was never registered in `frontierResearchItems` / `mathlibDebtItems` (`scripts/axiom-stratification.py`, the two ledger checks that run before the name heuristic). The current single entry, `KillingFormNegativeDefinite.placeholder`, is the second kind: s648 created it by *removing* a degenerate-witness fake proof, so the level rose as the tree got more honest. Check the ledgers before reading L5 as a regression.
 - **Dashboard node total** tracked in `.axiom-stratification.json` `stats.nodes_total`.
-- **Axiom experimental coverage** (<!-- AUTO-STATE:axioms:coverage-pct -->40.4%<!-- /AUTO-STATE:axioms:coverage-pct --> of axioms via the dependency graph) tracked by `make axiom-matrix`. The session-270 scanner fix eliminated 51 phantom edges that had inflated this to 71.1 %; the lower figure is the *honest* one — a credibility upgrade, not a regression.
+- **Axiom experimental coverage** (<!-- AUTO-STATE:axioms:coverage-pct -->39.5%<!-- /AUTO-STATE:axioms:coverage-pct --> of axioms via the dependency graph) tracked by `make axiom-matrix`. The session-270 scanner fix eliminated 51 phantom edges that had inflated this to 71.1 %; the lower figure is the *honest* one — a credibility upgrade, not a regression.
 - Briefing shows: trust-level histogram, conditional-form warning, axiom-experiment coverage %, domain breakdown.
 
 ## Lifecycle Wiring (Session 311)

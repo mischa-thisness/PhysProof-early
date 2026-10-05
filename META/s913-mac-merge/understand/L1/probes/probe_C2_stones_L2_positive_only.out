@@ -1,0 +1,10 @@
+@PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2 : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (E : PhysProof.BorelPVM H) {ι : Type u_2} {l : Filter ι}
+  (g : ι → ℝ → ℂ) (C : ι → ℝ) (hg : ∀ (i : ι), Measurable (g i)) (hgb : ∀ (i : ι) (t : ℝ), ‖g i t‖ ≤ C i) (f : ℝ → ℂ)
+  (hf : Measurable f) {x : H},
+  x ∈ E.unbDomainB f →
+    Filter.Tendsto (fun i => ∫ (t : ℝ), ‖g i t - f t‖ ^ 2 ∂E.scalarPVMMeasureB x) l (nhds 0) →
+      Filter.Tendsto (fun i => (E.offDiagOpB (g i) ⋯ ⋯) x) l (nhds (E.unbOpB f hf x))
+'PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 600 lake env lean -DmaxHeartbeats=500000 $U/probes/$p.lean  0.98s user 0.48s system 105% cpu 1.379 total
+exit=0

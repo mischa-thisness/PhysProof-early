@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-26T01:22:15.620440+00:00",
+  "generated": "2026-10-05T16:02:43.525084+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -328,37 +328,9 @@
       "experiments_depending": []
     },
     {
-      "name": "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
-      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2950,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "electron_mass",
-        "hogan_holographic_noise_prediction",
-        "holometer_null_result",
-        "jpsi_mass",
-        "kaon_charged_mass",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "muon_lifetime",
-        "muon_mass",
-        "neutron_lifetime",
-        "neutron_mass",
-        "pion_charged_mass",
-        "pion_neutral_mass",
-        "planck_length_codata",
-        "proton_mass",
-        "tau_lepton_mass",
-        "upsilon_mass",
-        "z_boson_mass",
-        "z_boson_width"
-      ]
-    },
-    {
       "name": "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1730,
+      "line": 1750,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -366,7 +338,7 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1823,
+      "line": 1843,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -463,8 +435,8 @@
       "name": "PhysProof.Metatheory.IsDefEq.closedN'",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
       "line": 204,
-      "level": 3,
-      "level_label": "placeholder",
+      "level": 2,
+      "level_label": "physics",
       "experiments_depending": []
     },
     {
@@ -844,14 +816,6 @@
         "landauer_erasure_jun",
         "planck_length_codata"
       ]
-    },
-    {
-      "name": "PhysProof.Linter.contagion.",
-      "file": "PhysProof/Linter.lean",
-      "line": 206,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
     },
     {
       "name": "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
@@ -1684,34 +1648,6 @@
       "experiments_depending": []
     },
     {
-      "name": "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-      "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 467,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "electron_mass",
-        "hogan_holographic_noise_prediction",
-        "holometer_null_result",
-        "jpsi_mass",
-        "kaon_charged_mass",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "muon_lifetime",
-        "muon_mass",
-        "neutron_lifetime",
-        "neutron_mass",
-        "pion_charged_mass",
-        "pion_neutral_mass",
-        "planck_length_codata",
-        "proton_mass",
-        "tau_lepton_mass",
-        "upsilon_mass",
-        "z_boson_mass",
-        "z_boson_width"
-      ]
-    },
-    {
       "name": "PhysProof.transferMatrix_contraction_axiom",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
       "line": 1030,
@@ -1880,23 +1816,6 @@
         "z_boson_mass",
         "z_boson_width"
       ]
-    },
-    {
-      "name": "was",
-      "file": "PhysProof/Util/AxiomCarriers.lean",
-      "line": 495,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "sat3_median_decisions_n60_a30",
-        "sat3_median_decisions_n60_a426",
-        "sat3_median_decisions_n60_a60",
-        "sat3_median_visits_n60_a426",
-        "sat3_sat_count_n60_a55",
-        "sat3_sat_count_n60_a70",
-        "sat3_sat_fraction_n60_a55",
-        "sat3_scaling_slope_w"
-      ]
     }
   ],
   "experiments": [
@@ -2060,7 +1979,6 @@
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.borchers_wightman_hk_gap_transfer",
         "PhysProof.borchers_wightman_hk_net",
         "PhysProof.bosonGramPerm_cons_laplace",
@@ -2092,7 +2010,6 @@
         "PhysProof.freeScalarField_vacuum_unique_axiom",
         "PhysProof.gaugeElement_inv_continuous_axiom",
         "PhysProof.gribov_no_global_gauge_axiom",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "PhysProof.spectralPVM_exists_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
@@ -2114,7 +2031,6 @@
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.borchers_wightman_hk_gap_transfer",
         "PhysProof.borchers_wightman_hk_net",
         "PhysProof.bosonGramPerm_cons_laplace",
@@ -2146,7 +2062,6 @@
         "PhysProof.freeScalarField_vacuum_unique_axiom",
         "PhysProof.gaugeElement_inv_continuous_axiom",
         "PhysProof.gribov_no_global_gauge_axiom",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "PhysProof.spectralPVM_exists_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
@@ -2168,7 +2083,6 @@
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.borchers_wightman_hk_gap_transfer",
         "PhysProof.borchers_wightman_hk_net",
         "PhysProof.bosonGramPerm_cons_laplace",
@@ -2200,7 +2114,6 @@
         "PhysProof.freeScalarField_vacuum_unique_axiom",
         "PhysProof.gaugeElement_inv_continuous_axiom",
         "PhysProof.gribov_no_global_gauge_axiom",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "PhysProof.spectralPVM_exists_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
@@ -2381,7 +2294,6 @@
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.borchers_wightman_hk_gap_transfer",
         "PhysProof.borchers_wightman_hk_net",
         "PhysProof.bosonGramPerm_cons_laplace",
@@ -2413,7 +2325,6 @@
         "PhysProof.freeScalarField_vacuum_unique_axiom",
         "PhysProof.gaugeElement_inv_continuous_axiom",
         "PhysProof.gribov_no_global_gauge_axiom",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "PhysProof.spectralPVM_exists_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
@@ -2433,7 +2344,6 @@
         "PhysProof.LieGroupRepIsSmooth.placeholder",
         "PhysProof.ReflPos.OSHamiltonian_axiom",
         "PhysProof.SpecialUnitaryGroup.su_n_simply_connected_axiom",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.borchers_wightman_hk_gap_transfer",
         "PhysProof.borchers_wightman_hk_net",
         "PhysProof.bosonGramPerm_cons_laplace",
@@ -2465,7 +2375,6 @@
         "PhysProof.freeScalarField_vacuum_unique_axiom",
         "PhysProof.gaugeElement_inv_continuous_axiom",
         "PhysProof.gribov_no_global_gauge_axiom",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "PhysProof.spectralPVM_exists_axiom",
         "PhysProof.transferMatrix_contraction_axiom"
@@ -2559,14 +2468,12 @@
         "PhysProof.Spin10.instGroup",
         "PhysProof.Spin10.instTopologicalSpace",
         "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
@@ -2595,14 +2502,12 @@
         "PhysProof.Spin10.instGroup",
         "PhysProof.Spin10.instTopologicalSpace",
         "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
@@ -2631,14 +2536,12 @@
         "PhysProof.Spin10.instGroup",
         "PhysProof.Spin10.instTopologicalSpace",
         "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
@@ -2667,14 +2570,12 @@
         "PhysProof.Spin10.instGroup",
         "PhysProof.Spin10.instTopologicalSpace",
         "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
@@ -2703,14 +2604,12 @@
         "PhysProof.Spin10.instGroup",
         "PhysProof.Spin10.instTopologicalSpace",
         "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
@@ -2739,14 +2638,12 @@
         "PhysProof.Spin10.instGroup",
         "PhysProof.Spin10.instTopologicalSpace",
         "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
@@ -2775,14 +2672,12 @@
         "PhysProof.Spin10.instGroup",
         "PhysProof.Spin10.instTopologicalSpace",
         "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
@@ -2811,14 +2706,12 @@
         "PhysProof.Spin10.instGroup",
         "PhysProof.Spin10.instTopologicalSpace",
         "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
@@ -2847,14 +2740,12 @@
         "PhysProof.Spin10.instGroup",
         "PhysProof.Spin10.instTopologicalSpace",
         "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
@@ -2883,14 +2774,12 @@
         "PhysProof.Spin10.instGroup",
         "PhysProof.Spin10.instTopologicalSpace",
         "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
@@ -2919,14 +2808,12 @@
         "PhysProof.Spin10.instGroup",
         "PhysProof.Spin10.instTopologicalSpace",
         "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
@@ -2955,14 +2842,12 @@
         "PhysProof.Spin10.instGroup",
         "PhysProof.Spin10.instTopologicalSpace",
         "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
@@ -2991,14 +2876,12 @@
         "PhysProof.Spin10.instGroup",
         "PhysProof.Spin10.instTopologicalSpace",
         "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
@@ -3027,14 +2910,12 @@
         "PhysProof.Spin10.instGroup",
         "PhysProof.Spin10.instTopologicalSpace",
         "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
-        "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom",
         "PhysProof.baez_huerta_commutative_axiom",
         "PhysProof.cameron_martin_withDensity_axiom",
         "PhysProof.compact_simple_classification",
         "PhysProof.constructive_yang_mills_existence_axiom",
         "PhysProof.inclPS_Spin10",
         "PhysProof.inclSU5_Spin10",
-        "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
       ]
     },
@@ -3141,72 +3022,56 @@
       "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 5.5 \u2014 satisfiable fraction",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
       "pass": true,
-      "axioms_required": [
-        "was"
-      ]
+      "axioms_required": []
     },
     {
       "name": "sat3_sat_count_n60_a55",
       "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 5.5 \u2014 satisfiable instances of 200",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
       "pass": true,
-      "axioms_required": [
-        "was"
-      ]
+      "axioms_required": []
     },
     {
       "name": "sat3_sat_count_n60_a70",
       "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 7 \u2014 satisfiable instances of 200 (the Popper cell)",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
       "pass": true,
-      "axioms_required": [
-        "was"
-      ]
+      "axioms_required": []
     },
     {
       "name": "sat3_median_decisions_n60_a30",
       "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 3.0 \u2014 median DPLL decisions",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
       "pass": true,
-      "axioms_required": [
-        "was"
-      ]
+      "axioms_required": []
     },
     {
       "name": "sat3_median_decisions_n60_a426",
       "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 4.26 \u2014 median DPLL decisions (the hard band)",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
       "pass": true,
-      "axioms_required": [
-        "was"
-      ]
+      "axioms_required": []
     },
     {
       "name": "sat3_median_decisions_n60_a60",
       "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 6.0 \u2014 median DPLL decisions",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
       "pass": true,
-      "axioms_required": [
-        "was"
-      ]
+      "axioms_required": []
     },
     {
       "name": "sat3_median_visits_n60_a426",
       "display_name": "Random 3-SAT (model W), n = 60, \u03b1 = 4.26 \u2014 median literal evaluations during search",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
       "pass": true,
-      "axioms_required": [
-        "was"
-      ]
+      "axioms_required": []
     },
     {
       "name": "sat3_scaling_slope_w",
       "display_name": "Random 3-SAT (model W), \u03b1 = 4.26, n = 20\u2026100 \u2014 slope of log\u2082(median decisions) per variable",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
       "pass": true,
-      "axioms_required": [
-        "was"
-      ]
+      "axioms_required": []
     },
     {
       "name": "sun_landauer_rate_ops_per_second",
@@ -3704,27 +3569,6 @@
       "planck_length_codata"
     ],
     "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom": [],
-    "PhysProof.UnitaryOp.stones_theorem_bijection_nontrivial_axiom": [
-      "electron_mass",
-      "hogan_holographic_noise_prediction",
-      "holometer_null_result",
-      "jpsi_mass",
-      "kaon_charged_mass",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "muon_lifetime",
-      "muon_mass",
-      "neutron_lifetime",
-      "neutron_mass",
-      "pion_charged_mass",
-      "pion_neutral_mass",
-      "planck_length_codata",
-      "proton_mass",
-      "tau_lepton_mass",
-      "upsilon_mass",
-      "z_boson_mass",
-      "z_boson_width"
-    ],
     "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution": [],
     "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom": [],
     "PhysProof.CybenkoLemma1.relu_discriminatory_axiom": [],
@@ -3837,7 +3681,6 @@
       "landauer_erasure_jun",
       "planck_length_codata"
     ],
-    "PhysProof.Linter.contagion.": [],
     "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder": [
       "electron_mass",
       "jpsi_mass",
@@ -4276,27 +4119,6 @@
     "PhysProof.HolographicEntropy.CasiniBoundHolds.placeholder": [],
     "PhysProof.HolographicEntropy.HolographicPrincipleHolds.placeholder": [],
     "PhysProof.HolographicEntropy.EntanglementIsGeometryHolds.placeholder": [],
-    "PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum": [
-      "electron_mass",
-      "hogan_holographic_noise_prediction",
-      "holometer_null_result",
-      "jpsi_mass",
-      "kaon_charged_mass",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "muon_lifetime",
-      "muon_mass",
-      "neutron_lifetime",
-      "neutron_mass",
-      "pion_charged_mass",
-      "pion_neutral_mass",
-      "planck_length_codata",
-      "proton_mass",
-      "tau_lepton_mass",
-      "upsilon_mass",
-      "z_boson_mass",
-      "z_boson_width"
-    ],
     "PhysProof.transferMatrix_contraction_axiom": [
       "hogan_holographic_noise_prediction",
       "holometer_null_result",
@@ -4361,26 +4183,16 @@
       "upsilon_mass",
       "z_boson_mass",
       "z_boson_width"
-    ],
-    "was": [
-      "sat3_median_decisions_n60_a30",
-      "sat3_median_decisions_n60_a426",
-      "sat3_median_decisions_n60_a60",
-      "sat3_median_visits_n60_a426",
-      "sat3_sat_count_n60_a55",
-      "sat3_sat_count_n60_a70",
-      "sat3_sat_fraction_n60_a55",
-      "sat3_scaling_slope_w"
     ]
   },
   "stats": {
-    "total_axioms": 151,
+    "total_axioms": 147,
     "total_experiments": 139,
-    "axioms_with_experiment_coverage": 61,
-    "coverage_pct": 40.4,
-    "axioms_with_any_usage": 89,
-    "reachable_coverage_pct": 58.9,
-    "dead_axioms": 62,
+    "axioms_with_experiment_coverage": 58,
+    "coverage_pct": 39.5,
+    "axioms_with_any_usage": 86,
+    "reachable_coverage_pct": 58.5,
+    "dead_axioms": 61,
     "reserved_axioms": 28,
     "by_level": {
       "kernel": {
@@ -4392,11 +4204,11 @@
         "covered": 0
       },
       "physics": {
-        "count": 148,
-        "covered": 61
+        "count": 145,
+        "covered": 58
       },
       "placeholder": {
-        "count": 1,
+        "count": 0,
         "covered": 0
       }
     }

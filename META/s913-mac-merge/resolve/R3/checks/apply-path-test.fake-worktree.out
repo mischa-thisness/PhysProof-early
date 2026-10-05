@@ -1,0 +1,44 @@
+## apply-path test in a FAKE linked worktree (scratch repo, 2026-10-05T08:29:09-06:00)
+# 1. apply
+mode: APPLY   root: /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/R3/fake/wt
+event-form: selector   ids: supplied in input
+JOURNAL/session-912.md: before = THEIRS2 blob (as staged by the merge)
+JOURNAL/mac-continuation-912-2026-09-28.md: before = absent
+wrote JOURNAL/session-912.md  693 lines  blob de099ac5201fe2e941188b5903af842f11e765de
+wrote JOURNAL/mac-continuation-912-2026-09-28.md  326 lines  blob 2721b2197ec180ae6220c0c5adc11d8b497d78d3
+
+NOT done by this script (orchestrator):
+  git -C /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/R3/fake/wt add JOURNAL/session-912.md JOURNAL/mac-continuation-912-2026-09-28.md META/s913-mac-merge/continuity-inputs
+  submit the records (SUBMIT-COMMANDS.txt), rebuild .session-continuity.json, stage both
+  LANDING-STEPS.md (the session-917 art move in the main checkout, BEFORE the merge lands there)
+exit 0
+ M JOURNAL/session-912.md
+?? JOURNAL/mac-continuation-912-2026-09-28.md
+?? META/
+journals IDENTICAL to the unit's merged files
+# 2. apply again (idempotent)
+JOURNAL/session-912.md: before = already the R3 merged file
+JOURNAL/mac-continuation-912-2026-09-28.md: before = already the R3 merged file
+exit 0
+# 3. unknown state is refused
+REFUSE: JOURNAL/session-912.md in the worktree is blob e588eedab5333e608bd17b0e59120fe2f43e0f3b, not one of ['2fb9328d40c02df0682af9e23f4cde273cd2d5e7', '6bf02bd484c44783cd9e544528ccfd5e3bf49d66', 'de
+exit 1
+# 4. the fake repo's MAIN checkout is refused
+REFUSE: --worktree is a main checkout, not a linked worktree
+exit 1
+# 5. by-id form and --no-ids (dry)
+mode: DRY RUN   root: /tmp/claude-1000/-home-mischa-projects-PhysProof/56d83e35-9b1e-40dd-9338-9d018650731e/scratchpad/R3/dry2
+event-form: by-id   ids: stripped (tool assigns uuid)
+01-two-seat-merge-investigation.input.json
+02-numbering-map-followup.input.json
+03-stone-correspondence-two-proofs-followup.input.json
+04-heartbeat-678-stone-dates-followup.input.json
+a1-test-event-913-1322ae56-correction-followup.input.json
+a2-test-event-913-d6770282-correction-followup.input.json
+a3-test-event-913-741d4168-correction-followup.input.json
+a4-test-event-916-e58b176e-correction-followup.input.json
+a5-test-event-917-702a69c6-correction-followup.input.json
+a6-test-event-917-1a95ce16-correction-followup.input.json
+not-default
+optional
+0

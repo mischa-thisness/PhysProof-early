@@ -1,0 +1,10 @@
+Client errors: []
+page unavailable
+TimeoutError: Navigation timeout of 30000 ms exceeded
+    at new Deferred (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/util/Deferred.js:60:34)
+    at Deferred.create (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/util/Deferred.js:21:16)
+    at new LifecycleWatcher (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/cdp/LifecycleWatcher.js:69:60)
+    at CdpFrame.goto (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/cdp/Frame.js:149:29)
+    at CdpFrame.<anonymous> (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/util/decorators.js:109:27)
+    at CdpPage.goto (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/api/Page.js:574:43)
+    at main (/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand2/X3n/tree/tests/session-continuity-browser.js:90:16)

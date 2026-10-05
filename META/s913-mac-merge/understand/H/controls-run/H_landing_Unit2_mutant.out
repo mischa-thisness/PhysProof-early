@@ -1,0 +1,13 @@
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/H/controls-run/H_landing_Unit2_mutant.lean:16:2: error: Type mismatch
+  tendsto_integral_of_dominated_convergence (fun t => ‖f t‖ ^ 2)
+    (fun n => Measurable.aestronglyMeasurable (Measurable.pow_const (Measurable.norm (symTrunc_measurable hf n)) 2))
+    hint (fun n => Eventually.of_forall fun t => ?m.260)
+    (Eventually.of_forall fun t =>
+      Tendsto.pow (Tendsto.comp (Continuous.tendsto continuous_norm (f t)) (symTrunc_tendsto f t)) 2)
+has type
+  Tendsto (fun n => ∫ (a : ℝ), ‖symTrunc f n a‖ ^ 2 ∂E.scalarPVMMeasureB x) atTop
+    (nhds (∫ (a : ℝ), ‖f a‖ ^ 2 ∂E.scalarPVMMeasureB x))
+but is expected to have type
+  Tendsto (fun n => ∫ (t : ℝ), ‖symTrunc f n t‖ ^ 2 ∂E.scalarPVMMeasureB x) atTop
+    (nhds (-∫ (t : ℝ), ‖f t‖ ^ 2 ∂E.scalarPVMMeasureB x))
+exit=1

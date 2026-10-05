@@ -1,0 +1,396 @@
+{
+ "F2": {
+  "unit": "F2 \u2014 completeness and leftovers in the staged tree",
+  "verdict": "ready-with-fixes",
+  "summary": "The staged tree is complete and clean; the one thing that must be fixed before committing is the parent list. MERGE_HEAD holds only 39e63df19, so a plain `git commit` yields a two-parent commit without the Codex branch's history, and LAND.sh would land and push it unchecked.\n\nNothing is lost: all 6,978 index paths cover every path of the three parents, and my independently derived ledger matches RESOLUTION-LEDGER.tsv exactly (835 novel blobs, all classed `hand` with a reason; 0 class mismatches). No rejected-numbering leftovers or conflict markers exist outside META/. Session identity is consistent under the decided numbering: `.session-number` is 916, the session reader attributes the merged activity log cleanly (912 through 917, one transition each), and the continuity tool passes for 916.\n\nThe other six defects are minor: commit hygiene, evidence timing, and wording. I also rehearsed the pre-commit hook's close-out guards, which will fire because journals are staged; on a scratch export the doc self-heal is a no-op and freshness passes.\n\nReport and patch are in /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/final-review/F2/ (REPORT.md, LAND-codex-parent-guard.patch).\n\nDisclosure: my first two `git status` calls ran without GIT_OPTIONAL_LOCKS=0 and may have refreshed the index stat cache (content unchanged).",
+  "defects": [
+   {
+    "severity": "major",
+    "where": "Commit step: /home/mischa/projects/PhysProof/.git/worktrees/-physproof-merge-s913/MERGE_HEAD; and LAND.sh land() ancestry checks",
+    "what": "The three-parent commit is not set up. MERGE_HEAD lists only the Mac line, so a plain `git commit -F COMMIT-MSG.txt` gives parents fa82c1040 + 39e63df19 only. d9a7e1e9b would not be an ancestor, against owner decision 2 and the commit message. LAND.sh checks ancestry of EXPECT_HEAD and EXPECT_MAC only, so the two-parent commit would land and be pushed.",
+    "evidence": "MEASURED: `cat $(git rev-parse --git-dir)/MERGE_HEAD` prints one line, 39e63df195091d87b8829e7a62c4c1ccb5e77f15; MERGE_MODE is no-ff. LAND.sh has `EXPECT_HEAD` and `EXPECT_MAC` and no reference to d9a7e1e9b (grep). d9a7e1e9b is reachable only from refs/remotes/sourcehut/codex/session-replay-strong-convergence. F3's report also notes 'd9a7e1e9b not yet added'.",
+    "fix": "Before committing: printf '%s\\n' d9a7e1e9bb87492708d08beae483f150e129150b >> \"$(git -C /home/mischa/projects/.physproof-merge-s913 rev-parse --git-dir)/MERGE_HEAD\" ; then `git commit -F META/s913-mac-merge/resolve/COMMIT-MSG.txt` (no -a) ; then require `git rev-list --parents -1 HEAD | wc -w` = 4 and `git merge-base --is-ancestor d9a7e1e9b HEAD`. Add the guard to LAND.sh: /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/final-review/F2/LAND-codex-parent-guard.patch"
+   },
+   {
+    "severity": "minor",
+    "where": "Commit step (worktree /home/mischa/projects/.physproof-merge-s913)",
+    "what": "The commit must be index-only. The worktree now differs from the index in two runtime files and holds 5,916 untracked files, so `git commit -a` or `git add -u/-A` would commit content the ledger says is main's blob. Separately, the pre-commit hook's doc-freshness-guard fires on this commit and re-stages whatever update-doc-state.py changes at that moment.",
+    "evidence": "MEASURED: `git status --short` shows ` M .daemon-registry.json` and ` M .sysmetrics.lock` (ledger class kept-main: 'main's committed blob'); 5,916 untracked incl. `dashboard/node_modules`. `.githooks/pre-commit` calls scripts/doc-freshness-guard.sh, which triggers on staged `JOURNAL/session-[0-9]+.md` (912\u2013916 are staged) and runs `git add -- \"$f\"` on healed files. Rehearsed on a scratch export with the worktree's heartbeats.json: 'No AUTO-STATE markers needed updating', freshness passes.",
+    "fix": "Commit with exactly `git commit -F META/s913-mac-merge/resolve/COMMIT-MSG.txt` (no -a, no pathspec, no prior git add). Immediately after: `git diff --cached --quiet HEAD` must succeed and `git diff --name-only HEAD` must print only .daemon-registry.json and .sysmetrics.lock; `git show --stat --format= HEAD -- README.md ROADMAP.md CLAUDE.md docs/ | tail -1` should match the pre-commit `git diff --cached --stat fa82c1040 -- <same paths>`."
+   },
+   {
+    "severity": "minor",
+    "where": "META/s913-mac-merge/MERGE-RECORD.md line 204 ('Tests: make test ends \"Test umbrella green\"') vs resolve/orchestrator-checks/make-test.out",
+    "what": "The `make test` evidence predates the final staged tree: the eleven s917 continuity records were added about three minutes after the run.",
+    "evidence": "MEASURED mtimes: make-test.out 2026-10-05 09:30:38; JOURNAL/continuity/*-s917.json 09:33:15; pre-submit-check.out (09:33:06) says 'JOURNAL/continuity holds the 12 Mac records and nothing else'. INFERRED harmless: tests/test-session-continuity.py, test-continuity-staging.py and test-session-workflow.py build temp roots, and session-continuity-browser.js reads the unchanged .session-continuity.json.",
+    "fix": "Re-run `make test` once on the final staged tree before committing, or append to MERGE-RECORD.md line 208: 'The test umbrella ran at 09:30 MDT, before the eleven continuity records of this seat were added at 09:33; the continuity tests use temporary roots and do not read them.'"
+   },
+   {
+    "severity": "minor",
+    "where": "META/s913-mac-merge/resolve/build-3.log (untracked) vs MERGE-RECORD.md lines 175-177",
+    "what": "No raw build output is staged; the headline build claim rests on untracked logs. COMMIT-MSG.txt and LAND.sh are likewise untracked.",
+    "evidence": "MEASURED: `git ls-files --error-unmatch META/s913-mac-merge/resolve/build-3.log` fails. The file exists on disk (4.8 MB, 2026-10-05 08:24:45) and ends 'Build completed successfully (8760 jobs).' / 'BUILD_EXIT=0'. No tracked Lean, lakefile or toolchain file is newer than it. Staged files containing '8760' are prose only.",
+    "fix": "tail -40 META/s913-mac-merge/resolve/build-3.log > META/s913-mac-merge/resolve/build-3.tail.txt && git add META/s913-mac-merge/resolve/build-3.tail.txt (plus a ledger row), or add to MERGE-RECORD.md: 'The build logs (resolve/build-*.log, 4.8 MB each) are not committed.'"
+   },
+   {
+    "severity": "minor",
+    "where": "META/s913-mac-merge/resolve/RESOLUTION-LEDGER.tsv row heartbeats.md; COMMIT-MSG.txt NUMBERING paragraph",
+    "what": "The reason understates the change to entries 680 and 681: besides the provenance line, their date line was re-labelled session 913 -> 917.",
+    "evidence": "MEASURED by per-entry diff against fa82c1040: `-**2026-09-29 10:52 \u00b7 session 913 \u00b7 the other ledger**` / `+**2026-09-29 10:52 \u00b7 session 917 \u00b7 the other ledger**` (same for 681). Bodies are otherwise identical; Codex entries 682\u2013685 change only the heading and gain the provenance line. MERGE-RECORD.md line 133 does say '680 and 681 carry the session label 917'.",
+    "fix": "Ledger reason: '... each with one provenance line; 680 and 681 also carry the session label 917 on their date line (unit R1)'. COMMIT-MSG: 'each carries one provenance line and an unchanged body (680, 681: date-line label 913 -> 917)'."
+   },
+   {
+    "severity": "minor",
+    "where": ".retrospective.json (staged)",
+    "what": "The union exceeds the store's own 100-session cap: it re-adds four records the Mac writer had rotated out.",
+    "evidence": "MEASURED: staged sessions = 105; BASE, OURS and THEIRS each hold exactly 100. New versus THEIRS: 796, 798, 799, 800, 912. scripts/retrospective.py:298 reads `db['sessions'] = db['sessions'][-100:]  # Keep last 100`. The next writer trims again, so this is harmless but not a steady state.",
+    "fix": "Accept and add to MERGE-RECORD.md 'History stores': '.retrospective.json holds 105 records, above the writer's cap of 100 (retrospective.py:298); the next close-out trims the oldest.'"
+   },
+   {
+    "severity": "minor",
+    "where": "48 staged files under META/s913-mac-merge/ (e.g. resolve/RECORDS-RESULTS.json, resolve/R2-verify/REPORT.md, resolve/R3/REPORT.md, resolve/R1/CHECK.final-2026-10-05.out)",
+    "what": "Committed evidence carries absolute /tmp scratch paths that will not exist after this session (tmpfs).",
+    "evidence": "MEASURED: `grep -rlI '/tmp/'` over the staged evidence finds 48 files, with 59 occurrences of /tmp/claude-1000. No living (non-META) file added or modified by the merge contains /tmp/claude- or the worktree's absolute path. No credential-like string was found by my patterns.",
+    "fix": "Add one sentence to MERGE-RECORD.md 'Evidence': 'Paths under /tmp/claude-1000/\u2026 in the unit reports are session scratch and were not kept; everything cited as evidence is under META/s913-mac-merge/.'"
+   }
+  ],
+  "checked_and_sound": [
+   "1. Nothing lost (MEASURED, own script over `git ls-files -s` and `git ls-tree -r`): 0 paths present at OURS, THEIRS2 or CODEX are absent from the index (6,978 entries, 0 unmerged); 0 BASE paths are absent.",
+   "1. Ledger re-derived independently: 835 index blobs equal none of the three parents; all 835 are in RESOLUTION-LEDGER.tsv as `hand` with a non-empty reason; 0 hand rows are not novel; 0 class mismatches for one-sided-main (617), one-sided-mac (190+6), kept-main (6) and codex (12); 0 paths differing from OURS are missing from the ledger. The 889 figure in MERGE-RECORD reproduces.",
+   "1. Both-sides-changed paths resolved to one side: only SpectralMeasure.lean (=OURS, kept-main, reason given). All 39 Codex-changed paths are accounted for (12 =codex, 6 =theirs with reason, 21 hand).",
+   "1. Hand rows spot-checked by diffing against the named parent (about 30): .sorry-db (two `blocks` values only), .proof-kind-history.jsonl, .process-experiments.jsonl, .retrospective.json, Makefile (+1 line), OPERATIONS.md, README.md, ROADMAP.md, docs/ARCHITECTURE.md, docs/AUDIT-PROTOCOL.md, docs/AXIOM-LEDGER.md, docs/DASHBOARD-GLOSSARY.md, docs/DISASTER-RECOVERY.md, glossary.js, SpectralTheorem.lean, three tests, envcheck.sh and its test, emit.sh, detect-allsets-quantification.py, mac-continuation journal, session-912.md, heartbeats.md. Reasons are true apart from the heartbeats wording defect.",
+   "1. activity.log structure: first 3,221 lines equal BASE; the Mac block's 416 lines are contiguous and byte-identical at 3286\u20133701; 7,937 lines total; 0 deletions versus THEIRS and versus OURS.",
+   "1. Declaration names: every name declared at OURS, THEIRS2 and CODEX in the 14 changed Lean files exists in the staged tree (regex-level; the only misses are prose false positives). The comment-insensitive `axiom` name set of the index equals OURS (229 regex hits, identical list).",
+   "2. Leftovers: 0 hits for 912m\u2013916m, MacNativeBorelStone, eq_of_generator_eq_overlap, stones_theorem_bijection_nontrivial_nativeBorel, session-913m, s913m, s914m, TODO-merge, FIXME-merge, 'TO FILL' in any staged file outside META/ (hits exist only in META/s913-mac-merge evidence).",
+   "2. Conflict markers: 0 lines starting with <<<<<<<, >>>>>>> or ||||||| anywhere in the index (binary included); `=======` lines occur only in files byte-identical to a parent (old journals, .contagion-report.txt).",
+   "3. Eleven s917 continuity records: all 28 evidence paths exist in the index; ids are unique; file stem equals id; session_id is 917. The only non-existent paths mentioned in text are the forward references JOURNAL/session-917.md and session-N.md.",
+   "3. Six heartbeat provenance lines are present (680\u2013685); bodies are identical to the source entries.",
+   "3. MERGE-RECORD.md: every repository path it cites exists in the staged tree, including resolve/R1/CHECK.final-2026-10-05.out, resolve/decl-ledger.json, resolve/orchestrator-checks/headline_axioms.lean, continuity-inputs/, and understand2/X1a/incident/ (8 event files plus the log lines staged).",
+   "3. Merge-authored lines of living hand-resolved files: every backticked or <code> declaration name resolves to a declaration in the staged Lean tree (flagged items were section names, attribute commands, Mathlib names or names of deleted declarations cited as deleted); every cited file path exists.",
+   "3. Lean imports: 450 Lean files, 0 import lines naming a missing PhysProof module, 0 modules imported by nobody. Makefile: 204 script/test references, the only missing one is the doc example scripts/foo.py; no duplicate targets. The 27 script-to-script references to missing files are all absent at BASE, OURS and THEIRS too (pre-existing, mostly scripts/archive).",
+   "3. Syntax of everything the merge adds or modifies: 238 JSON, 2 JSONL, 87 Python (ast.parse), 45 shell (bash -n) and 18 JS (node --check) files all parse.",
+   "4. Index hygiene: one symlink (META/s911-process-metrics/probes/verify/PhysProof, present at OURS), no gitlinks. No mode differs from the parent a blob came from; no scripts/, tests/ or .githooks/ path has a mode disagreeing with any parent. The only new non-executable .sh (tests/envcheck-wrapper-regression.sh) is invoked via `bash` in the Makefile.",
+   "4. Files over 1 MB new versus OURS (9, largest 5.93 MB): .signature-registry 5.93, .sorry-db 3.22, .sorry-db.prev-briefing 3.22, heartbeats.md 2.57, .references-db 2.33, client-app.js 1.75, .strategy-index.json 1.74, activity.log 1.67, glossary.js 1.34. New blobs total 39 MB; staged merge evidence is 756 files, 6.7 MB.",
+   "4. Ignored-but-staged: 37 files, none added by this merge (all tracked at OURS). CRLF: only META/s913-mac-merge/understand/S1/TABLE.csv. No tmp, scratch, .bak, .orig, .rej, __pycache__ or .DS_Store names added.",
+   "4. Credentials: my grep for key-variable values, Bearer tokens, private-key headers and token URLs over all added or modified files found nothing; the orchestrator's gitleaks run (09:34) reports no leaks.",
+   "5. .session-number is 916. scripts/activity_log.py on the scratch export attributes sessions 911, 912, 913 (147 events), 914, 915, 916 and 917 (4,229 events) with exactly one transition each (917 starts at line 3702). The leaked test lines 7547\u20137566 do not shift attribution; the two remaining 'session 913' strings in the Linux block are inside SVG payloads and are ignored by the reader.",
+   "5. .proof-kind-history.jsonl: 337 rows, no duplicate session, Mac rows 913\u2013916 unchanged, Linux row keyed 917 with merge_rekey. .process-experiments.jsonl: 97 rows, unique ids, no machine-read session field equals 913 for Linux work (created_session 917, heartbeats 680/681). .retrospective.json has no duplicate session.",
+   "5. heartbeats.md: 672\u2013685 each exactly once; 684 `### Heartbeat` entries match the AUTO-STATE count (count of entries, not highest number); labels are 672\u2013673 session 912, 674\u2013679 sessions 913\u2013916, 680\u2013681 session 917, 682\u2013685 session 912.",
+   "5. Continuity tool on the scratch export: `session-record.py check --session 916` gives ok true, exit 0 (913 also ok); `--session 917` gives 'Missing authored session capsule for 917', exit 1, as expected for an open session. build_report: 0 warnings, 0 duplicate ids, sessions 913\u2013916, 3 investigations, 13 follow-ups, 3 decisions, 12 events (all session 916).",
+   "Pre-commit hook rehearsal: the close-out guards will fire because journals are staged. In the worktree there are 0 scratch or probe modules under PhysProof/, 0 source-less artifacts in .lake/build/lib/lean and ir, and .build-clean-stamp (08:24) is newer than every Lean file. On scratch, update-doc-state.py is a no-op and check-doc-freshness.py passes.",
+   "Post-commit hook: on a merge commit `git diff-tree --no-commit-id --name-only -r` prints nothing (measured on existing merge d2ef7d65b), so committing does not trigger the heartbeat or Nature sync; a fast-forward does not run post-commit.",
+   "MERGE-RECORD's list of 32 'still the Mac line's value' stores: all 32 staged blobs equal THEIRS2 (two of them also equal OURS). Its counts reproduce: activity.log 7,937, proof-kind 337, retrospective 105, proof-metrics 107, experiments 97, sorry-db 864.",
+   "Landing overlap with the main checkout (read-only): the only untracked files in main that the merge would overwrite are JOURNAL/session-913.svg and session-913.mobile.svg (LAND.sh step 2 moves them); main's six dirty doc files differ from HEAD only in AUTO-STATE markers."
+  ],
+  "not_checked": [
+   "RISK 1 \u2014 Kernel replay (envcheck / lean4checker) and `make integrity` were not run on the merged tree by anyone (MERGE-RECORD 'Not run'). The build and 18 headline axiom closures are the only kernel-level evidence; I ran no lake or lean and did not re-verify the build beyond log tail and mtime ordering.",
+   "RISK 2 \u2014 Whether the Lean files were edited between the start and end of build-3; whether headline_axioms.out (2026-10-04 18:49) still holds for the final Lean tree, since it predates build-3 (08:24) and I did not diff the Lean tree between those times.",
+   "RISK 3 \u2014 Daemon state: F3 reports main's daemons were replaced by one running from the worktree. I only observed its footprint (two unstaged runtime files). The effect on JOURNAL/activity.log in main, LAND.sh's tail re-key and the snapshot is F3's unit and not verified here.",
+   "RISK 4 \u2014 The actual `git commit` under commit.gpgsign=true with the full pre-commit chain (gitleaks, bound-widening, sorry-db-guard, dashboard build, doc-freshness, close-out guard) was not rehearsed end to end; I rehearsed only the doc-freshness and close-out legs. The dashboard-build evidence dates from 2026-10-04 18:50, before glossary.js could have been last edited (not checked).",
+   "RISK 5 \u2014 Push acceptance by forgejo (origin) and sourcehut: no network. Largest new blob is 5.93 MB. The pre-existing case-colliding pair META/s912-unbounded-scope/PLAN.md and plan.md (in all three parents) is a hazard for checkout on the Mac's file system (inferred, not tested). 7 pre-existing paths contain a newline (.proof-agents/archive/session-313\\n0/).",
+   "RISK 6 \u2014 Whether the live dashboard attaches the six test-event correction follow-ups to the public events: in the builder's report they are `match_status: unresolved` because the events are not in JOURNAL/events (R3 reports this as by design). No deploy is planned, so they are not public until one happens.",
+   "RISK 7 \u2014 Regenerated stores: I did not re-run the 21 static generators or the heartbeat-signals extractor to confirm the staged blobs are what they produce; I checked only that they parse and that the AUTO-STATE refill is idempotent.",
+   "RISK 8 \u2014 The 766 evidence rows were checked as a class (present, parse, no secrets, no conflict markers), not read; 'curated' was not audited against what was left out (5,916 untracked files remain in the worktree and will be lost if it is removed).",
+   "RISK 9 \u2014 Semantic correctness of one-sided Mac files on the Linux seat (190 paths taken as they are), e.g. backup-offsite.sh exiting 1 and end-session.sh selectors; listed as open items in MERGE-RECORD, not tested here.",
+   "RISK 10 \u2014 The 144 's913' mentions in living text (paper assets say 'proved session 913') were not rewritten; I confirmed only that they exist as MERGE-RECORD item 4 says, not the count.",
+   "Browser smoke tests needing the live site, any deploy or data sync, and `make end` were not run by anyone (per MERGE-RECORD)."
+  ]
+ },
+ "F3": {
+  "unit": "F3 \u2014 LANDING AND AFTER",
+  "verdict": "ready-with-fixes",
+  "summary": "The landing design is sound, but do not run it as drafted: one live incident and five major gaps need fixing first. All LAND.sh fixes are in /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/final-review/F3/LAND.sh.patch (full file: LAND.patched.sh, `bash -n` clean, NOT executed). Full report with the rehearsal recipe: .../final-review/F3/REPORT.md.\n\nMost urgent, MEASURED at 09:39:48 today: a Claude Stop hook from a session working in the merge worktree killed main's two daemons and started emit-sysmetrics from the worktree (pid 514430). By 09:45 main's watchdog had flipped it back. The worktree is left with two unstaged tracked modifications (.daemon-registry.json, .sysmetrics.lock). This recurs on every Stop in the worktree.\n\nOther things to fix before commit, land and push:\n- MERGE_HEAD lists only 39e63df19, so a plain commit now gives a two-parent M, and LAND.sh would not notice.\n- Nothing checks that sourcehut/main is still 39e63df19; the last fetch was 2026-10-04 17:41.\n- land resets 46 dirty files without re-verifying the snapshot, and takes the lock only after that reset.\n- The nightly backup will exit 1 before copying anything once the merge lands; the weekly bundle is due tonight.\n\nVerified sound: the in-the-way computation, the refusal/restore path, the tail append (the 64-line reorder does not break either check), the pre-commit and post-commit outcomes for M and F, the olean copy, and the post-landing emit behaviour. I ran no lake, no network and no repository script in either checkout; two doc scripts ran on an index export under the scratchpad, since removed.\n\nRehearsal (after M and F exist, before land), with R=/home/mischa/projects/.physproof-land-rehearsal and P=the patched script:\n1. `git clone -q /home/mischa/projects/PhysProof $R/clone && git -C $R/clone branch -f s913-merge-mac origin/s913-merge-mac`\n2. `( cd /home/mischa/projects/PhysProof && git diff --name-only -z HEAD | tar --null -T - -cf - ) | tar -xf - -C $R/clone`, then copy the two session-913 svg files into $R/clone/JOURNAL/. Expect 55 dirty tracked files.\n3. Refusal: `touch $R/clone/JOURNAL/activity.log; MAIN=$R/clone BK=$R/bk1 LAND_TEST_BEFORE_FF='echo blocker > \"$MAIN/JOURNAL/session-914.md\"' bash $P land`. Expect \"fast-forward refused\", exit 1, HEAD still fa82c1040, .session-number 913, and `( cd $R/clone && tar -df $R/bk1/main-dirty-tracked.tar )` silent.\n4. Success: remove the blocker, touch the log, `MAIN=$R/clone BK=$R/bk2 bash $P land`. Expect HEAD equal to the worktree's, .session-number 917, and `git -C $R/clone show HEAD:JOURNAL/activity.log | cat - $R/bk2/activity.log.tail | cmp - $R/clone/JOURNAL/activity.log` silent.\n5. Run it a third time with BK=$R/bk3: expect STOP at the HEAD check and no bk3. Then `rm -rf $R`.",
+  "defects": [
+   {
+    "severity": "blocker",
+    "where": "Procedure, before step (a); merge worktree /home/mischa/projects/.physproof-merge-s913 and .claude/hooks/ensure-daemons.sh line 16",
+    "what": "Claude Stop hooks of sessions working in the merge worktree run daemon-watchdog.sh / start-daemons.sh from the worktree. Because the worktree's .emit-stats-done and registry heartbeat are always stale, this kills the main checkout's metrics daemons and starts emit-sysmetrics from the worktree. The worktree daemon runs merged code, appends to main's activity.log and publishes with main's .env via the emit.sh redirect, and dirties two tracked files in the worktree. Main's timer watchdog later flips it back, so the daemons ping-pong between checkouts.",
+    "evidence": "MEASURED 09:41: pgrep showed only `514430 python3 /home/mischa/projects/.physproof-merge-s913/scripts/emit-sysmetrics.py --interval 30` (started 09:39:48, parent systemd --user); pids 7194 and 7214 gone; no push-inverter process. Worktree .daemon-watchdog-stamp mtime 09:39:48.07; worktree .emit-stats-done mtime 09:25:55; worktree has no .env. `git status` in the worktree: ` M .daemon-registry.json`, ` M .sysmetrics.lock`. MEASURED 09:45:29: daemons back under main (521618, 521638). Mechanism read in ensure-daemons.sh (`cd \"$(git rev-parse --show-toplevel)\"`), daemon-watchdog.sh (STALE_S 300) and start-daemons.sh line 196-198 (`alive but heartbeat stale \u2014 restarting`).",
+    "fix": "Before committing M:\n1. `touch -d 2037-01-01 /home/mischa/projects/.physproof-merge-s913/.daemon-watchdog-stamp` (ignored file; ensure-daemons.sh then exits at its 120 s throttle).\n2. `pgrep -af 'physproof-merge-s913/scripts/(emit-sysmetrics|push-inverter)'` and kill any hit.\n3. `git -C /home/mischa/projects/.physproof-merge-s913 checkout -- .daemon-registry.json .sysmetrics.lock`\n4. `bash /home/mischa/projects/PhysProof/scripts/start-daemons.sh`\n5. Confirm `git -C /home/mischa/projects/.physproof-merge-s913 status --porcelain --untracked-files=no` is empty before F and before land (LAND.patched.sh refuses otherwise).\nFollow-up in a separate commit: ensure-daemons.sh line 16 -> `cd \"$(dirname \"$(git rev-parse --path-format=absolute --git-common-dir)\")\" 2>/dev/null || exit 0`"
+   },
+   {
+    "severity": "major",
+    "where": "Step (a), worktree git dir MERGE_HEAD; LAND.sh lines 42-43",
+    "what": "MERGE_HEAD currently lists only 39e63df19. A plain `git commit` now produces a two-parent merge without the codex branch as a parent. LAND.sh checks only EXPECT_HEAD and EXPECT_MAC ancestry, so it would land that commit.",
+    "evidence": "MEASURED: `cat /home/mischa/projects/PhysProof/.git/worktrees/-physproof-merge-s913/MERGE_HEAD` prints one line, 39e63df195091d87b8829e7a62c4c1ccb5e77f15. MERGE_MODE is `no-ff`. merge-base(39e63df19, d9a7e1e9b) = b5dbc9c23 and merge-base(fa82c1040, d9a7e1e9b) = 93871365e, so no parent would be reduced. Scratch-repo test: appending a second sha to MERGE_HEAD and running `git commit` gave `parents: 65baeec 9a216b4 2d5dc93`.",
+    "fix": "Before committing: `git -C /home/mischa/projects/.physproof-merge-s913 rev-parse d9a7e1e9b >> /home/mischa/projects/PhysProof/.git/worktrees/-physproof-merge-s913/MERGE_HEAD`. After committing: `git -C /home/mischa/projects/.physproof-merge-s913 log -1 --format=%P` must print fa82c1040\u2026, 39e63df19\u2026, d9a7e1e9b\u2026 in that order. LAND.sh.patch adds `EXPECT_CODEX` and `git merge-base --is-ancestor \"$EXPECT_CODEX\" \"$MSHA\" || die`."
+   },
+   {
+    "severity": "major",
+    "where": "Before step (a) and LAND.sh push() lines 122-132",
+    "what": "No step verifies that the remotes are still at the tips the merge was built on. If the Mac seat pushed to sourcehut after the last local fetch (for example opening its own session 917), M is built on a stale tip. `git push origin main` succeeds, `git push sourcehut main` is rejected, and pipefail + set -e stop the script with origin already updated and no summary. Session number 917 would also collide.",
+    "evidence": "MEASURED: /home/mischa/projects/PhysProof/.git/FETCH_HEAD mtime 2026-10-04 17:41; local refs origin/main fa82c1040, sourcehut/main 39e63df19. LAND.sh lines 127-128 push origin first, with `| tail -2` under `set -euo pipefail`; there is no ls-remote before the pushes. No network call was made by this review.",
+    "fix": "Before committing M: `git ls-remote sourcehut refs/heads/main` must print 39e63df195091d87b8829e7a62c4c1ccb5e77f15 and `git ls-remote origin refs/heads/main` must print fa82c1040671766f7d8db3a61dba8cbed1644aa0; otherwise stop and re-merge. LAND.sh.patch rewrites push(): it reads both remote tips and dies with nothing pushed unless each equals its expected value (or H on a re-run), pushes sourcehut first and then origin with `\"$H:refs/heads/main\"`, and dies unless both tips equal H afterwards."
+   },
+   {
+    "severity": "major",
+    "where": "LAND.sh land, between line 46 and line 74",
+    "what": "`git checkout HEAD -- <46 static paths>` discards the dirty copies on the assumption that the merge folded them in. That is true only if they are byte-identical to what apply.py read at 09:25:55. land never re-verifies, so a later write to .sorry-db, .proof-kind-history.jsonl, .retrospective.json, .proof-metrics-db or .process-experiments.jsonl would drop out of the tree and survive only in the tar.",
+    "evidence": "LAND.sh has no call to `apply.py --verify-snapshot`; R2/LANDING.md section 1 requires it only before the merge commit. MEASURED now by re-hashing all 85 snapshot entries: only .daemon-registry.json and .emit-stats-done differ (runtime), and activity.log grew by 37 lines with its prefix sha intact. So today it is safe; the script does not prove it at run time.",
+    "fix": "LAND.sh.patch: before mkdir BK, `vs=$(python3 \"$U/apply.py\" --main \"$MAIN\" --verify-snapshot \"$SNAP\" 2>&1) || { say \"$vs\"; die \"a history-bearing file in $MAIN changed after the merge was built; nothing was touched\"; }`"
+   },
+   {
+    "severity": "major",
+    "where": "LAND.sh lines 73-80",
+    "what": "The 46 static dirty copies are reset to HEAD before the lock is taken. If `flock -w 30 9` times out, `die` exits with those 46 files reset and not restored; restore() is defined only later and is called only on a refused fast-forward. The die message does not say so.",
+    "evidence": "LAND.sh line 74 `( cd \"$MAIN\" && xargs -d '\\n' -a \"$BK/static.txt\" git checkout HEAD -- )` precedes line 80 `flock -w 30 9 || die \"could not take $MAIN/.activity-log.lock\"`. restore() is at lines 84-90.",
+    "fix": "LAND.sh.patch moves `exec 9>>\"$MAIN/.activity-log.lock\"; flock -w 30 9 || die \u2026` (and the quiet-window wait) to before the static reset, so a lock failure leaves everything but the art move untouched."
+   },
+   {
+    "severity": "major",
+    "where": "After landing: physproof-backup.service -> staged scripts/backup-offsite.sh lines 46-53, 67-80, 114",
+    "what": "On this seat the rewritten backup exits 1 before copying anything: memory corpus, plans, project-docs sync and the weekly git bundle all stop. The weekly bundle is due at the next timer run, tonight at 00:46.",
+    "evidence": "MEASURED: /home/mischa/projects/PhysProof/.claude/plans does not exist, so PLANS_FILES resolves to ~/.claude/projects/-home-mischa-projects-PhysProof/backup-plans.list, which is missing. preflight_light then prints `project plans manifest missing or unreadable` and returns 1 under `set -euo pipefail`; it is the first statement of light_backup, and `--auto` calls light_backup before full_backup. ~/.cache/physproof-backup-full.stamp = 1790634269, 6.72 days before now (1791215087). The pre-merge script succeeded at 08:16 today (journalctl). The merge record lists this as an open item.",
+    "fix": "Owner action outside the repo, before tonight's run. Either create ~/.claude/projects/-home-mischa-projects-PhysProof/backup-plans.list with this project's plan file names from ~/.claude/plans (one per line; 4 files are there). Or keep the previous whole-directory behaviour: `systemctl --user edit physproof-backup.service` and add\n[Service]\nEnvironment=PHYSPROOF_BACKUP_PLANS_DIR=/home/mischa/.claude/plans\nThen run `bash /home/mischa/projects/PhysProof/scripts/backup-offsite.sh --light; echo $?` once after landing. Note that memory now uploads to gdrive:PhysProof-Backup/memory/-home-mischa-projects-PhysProof and the script no longer auto-commits the memory/plans repos."
+   },
+   {
+    "severity": "minor",
+    "where": "LAND.sh lines 49-50",
+    "what": "GNU tar exits 1 (\"file changed as we read it\") if JOURNAL/activity.log is appended during the backup. set -e then aborts with $BK already created, so the re-run stops on \"BK exists\". Also `git diff --name-only` C-quotes unusual names, which tar -T would not find (none exist today).",
+    "evidence": "LAND.sh line 50 `( cd \"$MAIN\" && tar -cf \"$BK/main-dirty-tracked.tar\" -T \"$BK/dirty-tracked.txt\" )` under `set -euo pipefail`. The log is appended about every 65 s (12 bursts in 13 min, MEASURED). All 55 dirty entries are `:100644 100644 M` with plain names (MEASURED).",
+    "fix": "LAND.sh.patch: `git -C \"$MAIN\" -c core.quotepath=off diff --name-only HEAD`; `( cd \"$MAIN\" && tar -cf \u2026 ) || [ $? -eq 1 ] || die \"backup tar failed\"`; then die unless `tar -tf | wc -l` equals the dirty-list line count."
+   },
+   {
+    "severity": "minor",
+    "where": "LAND.sh line 96 and header lines 9-10",
+    "what": "`apply.py --tail-since` is called without `--main \"$MAIN\"`, so in a rehearsal its git calls (cat-file of the merge ref and THEIRS2) go to the real checkout (DEFAULT_MAIN), not the scratch clone. The header advertises a `SKIP_LOCK=0` variable that does not exist.",
+    "evidence": "R2/apply.py line 1250 `root = os.path.abspath(args.main)`, line 1259 `git(root, \"cat-file\", \"-s\", f\"{args.merge_ref}:JOURNAL/activity.log\")`, line 1292 default `/home/mischa/projects/PhysProof`. LAND.sh line 96 passes only --tail-since, --merge-ref, --log-file, --out.",
+    "fix": "LAND.sh.patch: `python3 \"$U/apply.py\" --main \"$MAIN\" --tail-since \"$SNAP\" --merge-ref \"$MSHA\" --log-file \"$BK/activity.log.set-aside\" --out \"$BK\"`; header corrected."
+   },
+   {
+    "severity": "minor",
+    "where": "LAND.sh lines 79-103 (locked section)",
+    "what": "Appenders wait only 5 s for the lock and then append unserialized. If that happens before git's check, the fast-forward is refused (restore handles it). If it happens between git's check and its write of JOURNAL/activity.log, the line is silently lost. If it happens after the write, the line lands before the tail, out of order. In addition, the set-aside `mv` is atomic only if $BK is on the same filesystem as the checkout.",
+    "evidence": "Main's scripts/emit.sh lines 60-66: `flock -w 5 9 \u2026 || echo \"\u2026 appending unserialized\"` then `printf '%s\\n' \"$1\" >> \"$ACTIVITY_LOG\"`. Scratch-repo test: a fragment at the absent tracked path gives `error: Your local changes to the following files would be overwritten by merge`, exit 1.",
+    "fix": "LAND.sh.patch: wait until 3-20 s after the log's last mtime before taking the lock; require `stat -c %d \"$BK\"` to equal that of `$MAIN/JOURNAL`; print the locked-section duration; after landing, cmp the first N bytes of the landed log against `$MSHA:JOURNAL/activity.log` and warn on mismatch. If the printed duration exceeds 5 s, diff $BK/activity.log.set-aside against the landed log by hand."
+   },
+   {
+    "severity": "minor",
+    "where": "LAND.sh oleans(), lines 109-116",
+    "what": "No guard that the worktree build matches its sources, that neither checkout has uncommitted Lean changes, or that no lake process is running while .lake/build is swapped. After the copy, 46 of 450 ir/*.setup.json files carry worktree absolute paths.",
+    "evidence": "oleans() checks only that the directory exists and that the two HEADs are equal. MEASURED: 46 traces in the worktree build mention physproof-merge-s913, 404 do not. The setup.json paths are not part of the trace hash: 404 traces carrying main's paths were replayed, not rebuilt, in the worktree (last build log: 0 Built lines).",
+    "fix": "LAND.sh.patch adds: die if `git status --porcelain --untracked-files=no -- PhysProof PhysProof.lean lakefile.lean lake-manifest.json lean-toolchain` is non-empty in either checkout; die unless $WT/.build-clean-stamp exists and no .lean under $WT is newer; `! pgrep -u \"$USER\" -x lake >/dev/null || die`. The stale setup.json paths need no action; Lake rewrites them on the next build of those modules."
+   },
+   {
+    "severity": "minor",
+    "where": "LAND.sh lines 82-95 (.session-number window)",
+    "what": "From git's write of .session-number (916, early in the checkout) until line 95 writes 917, a non-metrics event emitted through the freshly landed emit.sh would be archived create-only under JOURNAL/events/916/, the Mac seat's closed session.",
+    "evidence": "Staged scripts/_session_continuity.py lines 182-186 take the session id from .session-number when PHYSPROOF_SESSION_ID is unset; line 221 files the event under JOURNAL/events/<session_id>/. `git show :.session-number` = 916. The window is roughly the checkout duration; daemons emit only metrics-channel types, which are not archived.",
+    "fix": "No script change. Keep the peer session quiet during land, and afterwards run `git -C /home/mischa/projects/PhysProof status --porcelain -- JOURNAL/events`: any untracked file under JOURNAL/events/916/ must be moved to JOURNAL/events/917/ with its session_id field corrected before close-out."
+   },
+   {
+    "severity": "minor",
+    "where": "/home/mischa/projects/PhysProof/JOURNAL/activity.log line 7546; .claude/hooks/auto-emit-build.sh",
+    "what": "A false build-failure event was appended to main's log and sent to the live feed during review: `[09:34:24] build | / | 1 error(s): `. It lies after the snapshot offset, so the tail append carries it into the landed log. After landing, any such hook-emitted `build` event is also archived as a file under JOURNAL/events/917/.",
+    "evidence": "MEASURED: `grep -n 'build |' \u2026/activity.log` shows line 7546; the snapshot covers 7521 lines. INFERRED source: auto-emit-build.sh fires on any Bash command whose text contains `lake build`, greps the output for `.lean:N:N: error` or `Build completed successfully`, takes the target from the word after `lake build`, and calls ./scripts/emit.sh build. No JOURNAL/events directory exists in main, so main's old emit.sh sent it.",
+    "fix": "During M, F, land, oleans and push, do not type the phrase `lake build` in any Bash command (for example when grepping or tailing $BK/post-landing-build.out). Optionally mention the false 09:34:24 build event in the correction note of step (f). The line itself stays; the log is append-only."
+   }
+  ],
+  "checked_and_sound": [
+   "Main checkout state (MEASURED): HEAD fa82c1040 on main; 55 dirty tracked files, all type M, identical to main-checkout-dirty-files.txt; 0 staged; no deletions, type changes or odd names.",
+   "In-the-way computation simulated against the staged tree (MEASURED): the only untracked files in the way are the two session-913 svg, which step 2 moves first; 48 dirty paths in the way (46 static + activity.log + .session-number); 7 dirty paths untouched by the merge; the merge deletes nothing (919 A + 124 M); no directory/file collisions.",
+   "Case collision META/s912-unbounded-scope/PLAN.md vs plan.md exists on all three parents already, so the merge adds no new one.",
+   "Real-loss check of the 46 reset paths: every R2 path is REGENERABLE or a history store that CHECK.out (0 failed checks) shows folded in. The non-R2 paths README.md, ROADMAP.md and four docs/*.md differ locally only in AUTO-STATE marker values; .heartbeat-signals.json differs only in generated_at. Nothing hand-written is lost.",
+   "git behaviour in a scratch repo outside all worktrees (MEASURED): `merge --ff-only` proceeds when dirty tracked files are moved away and leaves unrelated dirty files alone; an untracked blocker, or a fragment at the absent tracked path, refuses with exit 1 and changes nothing.",
+   "Restore path on a refused fast-forward is complete: session number moved back, set-aside log copied back with any fragment appended, 46 static copies re-extracted from the tar. Idempotence: a second run after success stops at the HEAD check; after a refusal it stops at \"BK exists\".",
+   "Tail append (MEASURED): sha256 of main's log prefix (1564368 bytes) matches the snapshot; staged log is 1674115 bytes = THEIRS2 852178 + local block 821937, so --merge-ref holds. reorder_activity_tail.py is size- and multiset-preserving and never touches main's file, so it breaks neither check.",
+   "Lock (read): main's pre-merge emit.sh takes `flock -w 5` on the same .activity-log.lock for every append and opens the log per line; there is no post-merge hook, so nothing under LAND's lock calls emit.sh.",
+   "Pre-commit at M, predicted from the staged scripts: on an index export under the scratchpad, update-doc-state.py --dry-run printed \"No AUTO-STATE markers needed updating\" and check-doc-freshness.py passed for the 22 docs and the 3 dashboard files. Closeout guard: 0 scratch-named modules, 0 source-less artifacts (logic replicated read-only), stamp newer than all Lean sources. sorry-db guard exits 0 because .sorry-db is staged. No PhysProof/Validation file changed. The dashboard gate will run node validation and `npm run build` (node_modules symlink present).",
+   "Pre-commit at F: only two JSON files are staged, so the journal-triggered and dashboard-triggered guards do not fire.",
+   "Post-commit: `git diff-tree --no-commit-id --name-only -r HEAD` prints nothing on a three-parent merge (MEASURED in scratch), so M triggers no sync; F touches neither Claude.Nature.md nor heartbeats.md. The fast-forward on main fires no hook, so heartbeats 680-685 are not synced by landing.",
+   "Commit signing (INFERRED from `gpg-connect-agent keyinfo`): keys are unprotected, so non-interactive signing should work; main's recent commits show %G? = G.",
+   "Olean copy validity (MEASURED): same btrfs filesystem, no symlinks under .lake/build; 404 of 450 worktree traces are byte-identical to main's and still carry main's absolute paths, and 659 replayed log lines carry a third worktree's path, so Lake's up-to-date check is path-independent; lakefile, manifest and toolchain are unchanged by the merge; every merged .lean has an olean.",
+   "scripts/lake-build.sh with LAKE_NO_EMIT=1 (read): writes only .last-build-output, its .target and .exit sidecars, .lake-build.lock, and .build-clean-stamp on a successful full build; no activity lines.",
+   "After landing: emit-sysmetrics.py, push-inverter.sh, daemon-watchdog.sh, start-daemons.sh and all .claude/hooks are unchanged by the merge. What changes for them is emit.sh and session-vitals.py (build status reads \"unknown\" until the oleans step's full build refreshes the stamp).",
+   "Staged emit.sh: the archive call is guarded by `[ \"$CHANNEL\" != \"metrics\" ]` and context|limits|sysmetrics|vitals|inverter route to metrics, so telemetry creates no file under JOURNAL/events/. An emit without identity variables takes session_id from .session-number (917 after landing), attribution \"explicit\", no agent.",
+   "The deployed (Mac-line) worker accepts id-less telemetry: routes.js `continuityEvent(event, false)`; main's .emit-stats-done was advancing at 09:42, which the script does only on successful delivery.",
+   "Push: both pushes are fast-forwards against the last-fetched tips (origin/main fa82c1040, sourcehut/main 39e63df19, both ancestors by construction); no pre-push hook in .githooks; no CI manifest (.build.yml, .builds, .forgejo, .github/workflows) in the tree.",
+   "Correction note (f): type `note` is outside plg-emit-guard's list, so no --plg-conf is needed. Accepted form, from the main checkout after landing: `cd /home/mischa/projects/PhysProof && [ ! -s .emit-queue ] && PHYSPROOF_SESSION_ID=917 PHYSPROOF_AGENT=\"Claude Fable\" bash scripts/emit.sh note \"test-events-correction\" \"$MSG\"`, with MSG one line of at most 600 characters. It writes one activity.log line, JOURNAL/events/917/<uuid>.json and one POST; on a failed POST it writes .emit-queue and an emit_queued line. Sending it from main after landing is appropriate, because only then does main have the archiving, attributing emit.sh.",
+   "Mac seat on next pull (read): the envcheck worker default is per `uname` (Mac keeps 1); the emit.sh redirect fence uses only git rev-parse and `pwd -P`; metrics events stop being archived there too; the queue-flush horizon uses python instead of GNU date."
+  ],
+  "not_checked": [
+   "LAND.patched.sh was not executed; only `bash -n` passed. The rehearsal recipe in REPORT.md is untested.",
+   "Remote state: no ls-remote or fetch was run, so whether sourcehut/main is still 39e63df19 and origin/main still fa82c1040 is unknown.",
+   "No lake build was run, so whether the post-copy confirmation build in main is a true no-op is inferred from trace evidence, not observed.",
+   "gitleaks, check-bound-widening.py, sorry-db-guard.sh, validate-dashboard-js.js and `npm run build` were not run by me; their outcomes are predicted from reading and from the orchestrator's stated results.",
+   "Actual gpg signing in the worktree was not exercised.",
+   "macOS behaviour of the two browser tests with the added flags (--disable-dev-shm-usage --disable-gpu --use-gl=swiftshader) and of tests/envcheck-wrapper-regression.sh, which symlinks `flock` from PATH, was not verified.",
+   "Server-side constraints on Forgejo or sourcehut (branch protection, signature requirements) are not visible from the repo and were not checked.",
+   "Which session's Stop hook started the worktree daemon at 09:39:48, and which command produced the false 09:34:24 build event, were not identified; the mechanisms were.",
+   "COMMIT-MSG.txt was only skimmed for claims touching this unit (activity.log 7,937 lines is consistent); its other claims belong to other units.",
+   "end-session.sh, start-session.sh and push-dashboard.sh behaviour at the session-917 close-out was not reviewed.",
+   "Whether the dashboard renders gauge timestamps correctly now that telemetry payloads are UTC with +00:00 rather than local-naive was not checked."
+  ]
+ },
+ "F1": {
+  "unit": "F1 \u2014 prose and claims (merge-authored text, MERGE-RECORD.md, COMMIT-MSG.txt, s917 continuity records)",
+  "verdict": "ready-with-fixes",
+  "summary": "The staged tree's own facts hold, but the permanent record has three sentences that need changing before commit. Two are contradicted by their own evidence, and one class of newly authored text contradicts the numbering decision. Fifteen further items are imprecisions. Full report: /home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/resolve/final-review/F1/REPORT.md.\n\n- **\"Never public\" is contradicted.** MERGE-RECORD.md says the Linux seat's heartbeats 672/673 were never public, in the same paragraph that quotes HTTP 200 responses to the heartbeat sync on 2026-09-29. That sync is a POST of the payload to /api/heartbeats.\n- **\"Against both parents\" is not what was measured.** Main's committed detector reports at fa82c1040 are byte-identical to the fork point's, generated before any of its 17 commits. No detector was run on main's tree. The merged-tree values themselves are correct.\n- **New text uses the retired label.** The merge wrote \"pure kernel since session 913\" twice in StonesTheorem.lean (lines 181 and 4850) and ten more `s913` mentions. In the merged numbering, session 913 is the Mac's 2026-10-03 session, and the Linux proof is session 917. MERGE-RECORD open item 4 does not mention these.\n\nAll fixes to MERGE-RECORD.md and COMMIT-MSG.txt are text-only. Fixes inside .lean files are comment-only but change file hashes, so they need a rebuild; each has a no-rebuild alternative via MERGE-RECORD item 4. I wrote no patch files; exact replacement text is in each defect.\n\nCOMMIT-MSG.txt and LAND.sh are untracked, not in the index. No s917 record carries the \"never public\" claim, so no create-only record needs touching.",
+  "defects": [
+   {
+    "severity": "major",
+    "where": "META/s913-mac-merge/MERGE-RECORD.md:139-140",
+    "what": "\"the Linux seat's 672/673 were never public\" is contradicted by the sync log quoted in the same paragraph.",
+    "evidence": "MEASURED. /home/mischa/projects/PhysProof/.sync-heartbeats.log lines 197-200: `2026-09-29T16:52:11Z OK http=200 bytes=2666657` ... `2026-09-29T17:33:57Z OK http=200 bytes=2670398`. scripts/sync-heartbeats.sh at fa82c1040, lines 90-99: `curl -sS -X POST \"${DASH_URL}/api/heartbeats\" --data-binary @\"$HB_FILE\"`, then `log_result \"OK http=200 bytes=$PAYLOAD_BYTES\"`. The dashboard accepted the Linux payload within a minute of each of its 672 and 673. The claim appears only in MERGE-RECORD.md (git grep over the s917 records, heartbeats.md and COMMIT-MSG finds no other instance).",
+    "fix": "Replace the sentence \"Mac's published feed at the merge held its own 672\u2013679; the Linux seat's 672/673 were never public.\" with: \"Each of those is a POST of the heartbeats payload to `/api/heartbeats` that the dashboard accepted, within a minute of the Linux seat's 672 and 673, so the two were in all likelihood served under those numbers from 2026-09-29 until the Mac seat's next heartbeat sync (2026-10-03); no read-back was taken then and none is possible now. The Mac seat's published feed at the merge held its own 672\u2013679.\""
+   },
+   {
+    "severity": "major",
+    "where": "META/s913-mac-merge/MERGE-RECORD.md:198-203 and resolve/COMMIT-MSG.txt:95-96",
+    "what": "\"Detectors regenerated on the merged tree, against both parents\" / \"identical to both parents\": the main-side figures are the fork point's stale reports, not a measurement of main's tree.",
+    "evidence": "MEASURED. `git diff --name-only 93871365e fa82c1040 --` over .conditional-form-report.json, .axiom-discharge-report.json, .exfalso-vacuous-report.json, .conclusion-defeq-report.json, .unused-hypothesis-report.json, .degenerate-witness-report.json, .audit-db, .module-import-graph.json and .axiom-stratification.json prints nothing. Main's reports are generated 2026-09-26T01:21-01:23Z, before all 17 commits; its stratification still says total_axioms 149. The only regeneration on a parent in the evidence is resolve/R2-verify/regen_control_run.out, on 39e63df19. Merged-tree values recomputed from staged files are correct: 24 / undisclosed 0; 65; 1 / high 0; high 9; 202; mode A 5, B 25, critical 0; audit 36; 449 modules, 1078 edges.",
+    "fix": "MERGE-RECORD: replace \"against both parents\" with \"against the report files each parent has committed (the Mac line's regenerate identically on its own tree, `resolve/R2-verify/regen_control_diff.out`; `main`'s are the fork point's, generated 2026-09-26Z before its 17 commits, and no detector was run on `main`'s tree)\". COMMIT-MSG: replace \"identical to both parents\" with \"equal to the Mac line's and to the fork point's reports (main had not regenerated its own)\"."
+   },
+   {
+    "severity": "major",
+    "where": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:181 and :4850 (also :11, :54, :55, :62); PhysProof/Axioms/MathLibDebt.lean:284, :788; scripts/emit.sh:60, :744; MERGE-RECORD.md open item 4",
+    "what": "Text authored by this merge uses the retired label as a session number, and open item 4 is silent about it.",
+    "evidence": "MEASURED. Lines 181 (\"The full correspondence is pure kernel since session 913.\", in the NARRATIVE block) and 4850 (\"pure kernel since session 913.\") are on none of the three parents. In the merged numbering, session 913 is the Mac's 2026-10-03 session (68b72f3cb, uniqueness only); the Linux proof is session 917. `git grep -o s913` outside META/, JOURNAL/ and heartbeats.md: main 116, merged tree 137; the merge adds StonesTheorem.lean +6, MathLibDebt.lean +2, emit.sh +2. Item 4 counts only main's mentions and says they \"were not rewritten\". The glossary and AXIOM-LEDGER rows from the same merge do say \"recorded as session 917\".",
+    "fix": "Without a rebuild (do in any case): replace MERGE-RECORD item 4 with the text given in the s913-count defect below. With a rebuild: line 181 -> \"The full correspondence is pure kernel since 2026-09-29 (Linux seat, working label s913, recorded as session 917).\"; line 4850 -> \"(session 247); axiom-backed since session 250, pure kernel since 2026-09-29 (working label s913, recorded as session 917). -/\"."
+   },
+   {
+    "severity": "minor",
+    "where": "MERGE-RECORD.md:14, :18-19; COMMIT-MSG.txt:10-11",
+    "what": "\"proved independently\" and \"Neither seat could see the other's work\" are stronger than what was measured.",
+    "evidence": "MEASURED. merge-base is 93871365e and neither side contains the other's commits. The main-checkout reflog of sourcehut/main shows no fetch between the push of 93871365e (2026-09-25 19:35:27) and `fetch -q sourcehut: fast-forward` to b5dbc9c23 at 2026-09-29 11:34:20, 16 s after main's last commit (11:34:04). sourcehut/main never held a Linux commit after 93871365e. Both lines worked from META/s912-unbounded-scope/PLAN.md at the fork point, which names all three targets, sketches the Stone port (lines 139-142) and gives the elementary uniqueness argument (line 126).",
+    "fix": "Record :18-19 -> \"Neither seat had the other's commits while it worked: the Mac seat pushes only to `sourcehut`, the Linux seat pushed nothing there after the fork point, and its first fetch of the Mac line (`sourcehut/main` reflog, 2026-09-29 11:34:20) came 16 seconds after its last commit;\". Record :14 and COMMIT-MSG :10-11 -> \"the same three results proved separately from the shared s912 plan\". Leave the Lean docstrings that say \"independent(ly)\"; the record then defines the word."
+   },
+   {
+    "severity": "minor",
+    "where": "MERGE-RECORD.md:14; COMMIT-MSG.txt:9-10",
+    "what": "\"19 commits ... its sessions 913\u2013916\" misattributes 7 commits and two of the three results.",
+    "evidence": "MEASURED. Seven of the 19 (1f52934cd .. b5dbc9c23) are dated 2026-09-27, made while the Mac's .session-number was 912; its heartbeats 672/673 carry \"session 912\" (resolve/R1-verify/provenance-evidence.txt). They include 6f4e0e1d2 (calculus) and 32aa06acd (support). Sessions 913\u2013916 are the 12 commits of 2026-10-03/04.",
+    "fix": "\"19 commits, 2026-09-27 .. 10-04: its 2026-09-27 continuation of session 912 (7 commits) and its sessions 913\u2013916 (12 commits)\" in both files."
+   },
+   {
+    "severity": "minor",
+    "where": "dashboard/src/html/glossary.js:1147; docs/AXIOM-LEDGER.md:103",
+    "what": "The Mac Stone proof is attributed to \"session 914, 2026-10-03/04\" and to 3af4a3c40 alone.",
+    "evidence": "MEASURED. 68b72f3cb (2026-10-03, \"session 913: prove Stone generator uniqueness\") and 3af4a3c40 (2026-10-04, \"session 914: prove Stone correspondence from Borel calculus\"). 2026-10-03 is session 913.",
+    "fix": "Glossary: \"The Mac seat (sessions 913\u2013914, 2026-10-03/04)\". Ledger: \"proved independently in the Mac seat's sessions 913\u2013914 (2026-10-03/04, 68b72f3cb and 3af4a3c40)\". After the glossary edit, re-run the dashboard bundle build and scripts/validate-dashboard-js.js."
+   },
+   {
+    "severity": "minor",
+    "where": "MERGE-RECORD.md:40; COMMIT-MSG.txt:55",
+    "what": "\"commits `000be0c94..fa82c1040`\" is a git range of 16 commits that excludes 000be0c94.",
+    "evidence": "MEASURED. `git rev-list --count 93871365e..fa82c1040` = 17; 000be0c94 is the first of them.",
+    "fix": "\"`93871365e..fa82c1040` (17 commits, 000be0c94 through fa82c1040)\"."
+   },
+   {
+    "severity": "minor",
+    "where": "scripts/emit.sh:60 and :748",
+    "what": "Two comment figures disagree with their sources: \"eight test events went live\" and \"against 14 authored events\".",
+    "evidence": "MEASURED. resolve/R3/checks/incident-payload-copies.tsv: 8 payloads, in_public_readback True for 6, False for 2 (b0282d14, 2d878cae). understand2/X1a/REPORT.md:61: \"14 authored/lifecycle lines since its last session_start\".",
+    "fix": "Line 60: \"(s913 merge verification, 2026-10-04: eight test payloads were flushed to production that way, six of them public).\" Line 748: \"against 14 authored or lifecycle lines,\"."
+   },
+   {
+    "severity": "minor",
+    "where": "MERGE-RECORD.md:213-217; COMMIT-MSG.txt:97-98",
+    "what": "The resolution-ledger figures are right for the 889 differing paths but do not match the ledger file's own class counts.",
+    "evidence": "MEASURED. RESOLUTION-LEDGER.tsv has 1666 rows; class `hand` has 835. The union of the three diffs against the fork point is 889; 617 / 190 / 58 / 12 / 6 / 6 recomputed; every class agrees with the staged blob (0 mismatches). The other 777 rows are files the merge adds: 766 under META/s913-mac-merge/ and 11 s917 records, all classed `hand`.",
+    "fix": "Append to the record bullet: \"The ledger has 1,666 rows: these 889 and the 777 files the merge itself adds (766 evidence files, 11 continuity records), which it also classes `hand`.\""
+   },
+   {
+    "severity": "minor",
+    "where": "MERGE-RECORD.md:246-249 (open item 4); COMMIT-MSG.txt:107-108",
+    "what": "\"144 mentions in 31 files of main (Lean comments 92, paper sources 17, scripts 12, docs 8)\" is not reproducible and does not sum.",
+    "evidence": "MEASURED. `git grep -o s913` excluding META, JOURNAL, heartbeats.md on fa82c1040: 116 in 21 files (Lean 92, scripts 12, docs 8, Papers 1, .process-experiments.jsonl 3). With `[sS]913|[Ss]ession[ -]913`: 155 in 32 files. 92+17+12+8 = 129. Merged tree, strict pattern: 137 in 26 files (Lean 100, scripts 16).",
+    "fix": "Replace the item 4 body with: \"`s913` (and, in four places of StonesTheorem.lean, 'session 913') in living text means the Linux seat's work that is session 917. `git grep -o s913` outside META/, JOURNAL/ and heartbeats.md finds 116 on `main` (Lean 92, scripts 12, docs 8, others 4) and 137 on the merged tree: the merge itself wrote ten more in the Stone header and docstrings, the debt ledger notes and `scripts/emit.sh`, and two spelled 'session 913' (StonesTheorem.lean:181, :4850). None was rewritten; a relabel pass is a separate, reviewable change.\" COMMIT-MSG: \"137 mentions of s913 in living text mean session 917\"."
+   },
+   {
+    "severity": "minor",
+    "where": "MERGE-RECORD.md:163-165",
+    "what": "The list of stores \"still the Mac line's last committed value\" reads as exhaustive but omits three.",
+    "evidence": "MEASURED. All 32 listed paths have staged blob == 39e63df19 blob. `.emission-compliance.json`, `.journal-quality.json` and `.mathlib-contributions.json` also equal the Mac blob, differ from main's, are ledger class one-sided-mac, and are not in the list.",
+    "fix": "Append: \"Also at the Mac line's value, as one-sided histories: `.emission-compliance.json`, `.journal-quality.json`, `.mathlib-contributions.json`.\""
+   },
+   {
+    "severity": "minor",
+    "where": "MERGE-RECORD.md:173 heading and :187-190",
+    "what": "The heading dates all verification to 2026-10-05, but several items were measured on 2026-10-04, one before two Lean files last changed.",
+    "evidence": "MEASURED. headline_axioms.out mtime 2026-10-04 18:49 (its own header says 2026-10-04); dashboard-build.out and dashboard-validate.out 18:50. BorelGradeUnbounded.lean and MathLibDebt.lean mtime 2026-10-05 08:20:07; build-3.log 08:24:45 rebuilt them (8760 jobs, 0 errors in 13168 declarations).",
+    "fix": "Heading: \"## Verification (measured on the merged tree in the worktree, 2026-10-04 and 2026-10-05)\". Axiom-closure bullet, add: \"(run 2026-10-04 18:49 against the second build; the same closures are pinned by `assert_pure_kernel` in the final build of 2026-10-05)\"."
+   },
+   {
+    "severity": "minor",
+    "where": "MERGE-RECORD.md:191-194; COMMIT-MSG.txt:93-95",
+    "what": "\"Controls of the other seat, re-run here ... both report `passed: true`\" has no saved evidence.",
+    "evidence": "MEASURED. No runner output from a merged-tree run exists under resolve/. The staged META/session-912-continuation/proof-controls.json is byte-identical to d9a7e1e9b's own receipt, so it cannot show a re-run. understand/H/controls-run holds unit H's pre-merge runs only.",
+    "fix": "Save the two runner outputs under resolve/orchestrator-checks/ and cite them; or reword to \"re-run by the orchestrator on the merged tree (output not saved; the Codex receipt regenerated byte-identically)\"."
+   },
+   {
+    "severity": "minor",
+    "where": "MERGE-RECORD.md:45-46",
+    "what": "\"`.session-number` is ... 917 in the Linux seat's working tree\" is not yet true.",
+    "evidence": "MEASURED 2026-10-05: /home/mischa/projects/PhysProof/.session-number contains 913. LAND.sh:95 writes 917 at landing.",
+    "fix": "\"`.session-number` is 916 in the merge commit (the last closed session of the merged history) and becomes 917 in the Linux seat's working tree when the merge lands there (LAND.sh).\""
+   },
+   {
+    "severity": "minor",
+    "where": "MERGE-RECORD.md:159-160",
+    "what": "\"three expirations of 2026-10-04\" is a UTC date in a record otherwise kept in MDT.",
+    "evidence": "MEASURED. Staged .proposals.json: all three have resolved_at 2026-10-04T00:32:05Z, which is 2026-10-03 18:32 MDT (the Mac's session 913).",
+    "fix": "\"keeps the Mac line's three expirations (resolved_at 2026-10-04T00:32:05Z, 2026-10-03 local)\"."
+   },
+   {
+    "severity": "minor",
+    "where": "MERGE-RECORD.md:265-267 (open item 8)",
+    "what": "The branch `preserve-offdiag-299cd7a2` is said to be named in the Mac line's journals; it is not.",
+    "evidence": "MEASURED. `git grep preserve-offdiag` finds only META/stone-borel-2026-10-04/VALIDATION.md:108 and META/stone-uniqueness-2026-10-03/TODO.md:39. JOURNAL/session-913.md:227 and session-915.md:176 name the dirty PLAN.md and an unnamed \"preservation branch\".",
+    "fix": "\"(named in the Mac line's journals 913 and 915 and in `META/stone-borel-2026-10-04/VALIDATION.md`, not reachable from here)\"."
+   },
+   {
+    "severity": "minor",
+    "where": "StonesTheorem.lean:3801, :3818; BorelSpectralSupport.lean:26-27; BorelGradeUnbounded.lean:1373-1374",
+    "what": "Four small overstatements in merge-authored Lean docstrings; worth fixing only if a rebuild is done for the session-913 lines anyway.",
+    "evidence": "MEASURED. (a) \"Each identification is checked below\": the six expOp_* / stoneOpB_* pairs have no example; their statements match by inspection. (b) \"the one edit to the Mac text in this section\": two Mac theorems were also turned into examples. (c) \"same statement\": local_band_shift_bound uses `let S`, `let y` binders; norm_unbOpB_id\u2102_sub_smul_le_of_band is inlined. (d) \"public under this name until the two lines were merged\": the name is still kept.",
+    "fix": "(a) \"Each identification other than the `expOp_*` lemmas (immediate from `expOp_eq_stoneOpB`) is checked below.\" (b) \"the one edit to a Mac proof in this section\". (c) \"(same statement up to its `let` binders; here via the sharp operator bound, there via an L\u00b2 integral)\". (d) \"public under this name on the Mac line since then\"."
+   },
+   {
+    "severity": "minor",
+    "where": "docs/DISASTER-RECOVERY.md:24",
+    "what": "\"a fetch from it succeeded on 2026-10-04\" cannot be verified from repository state.",
+    "evidence": "MEASURED. `git reflog show origin/main` ends at `fa82c1040 ... 2026-09-29 11:34:09: update by push`. .git/FETCH_HEAD (mtime 2026-10-04 17:41) was written by the sourcehut fetch. A fetch that found nothing new leaves no trace, so this is unverifiable, not refuted.",
+    "fix": "Replace \"and a fetch from it succeeded on 2026-10-04\" with \"and its last recorded update there is the push of fa82c1040 on 2026-09-29\", unless the fetch output was saved, in which case cite it."
+   }
+  ],
+  "checked_and_sound": [
+   "Fork point 93871365e (merge-base), 17 / 19 / 6 commit counts, date ranges, and every commit hash and date cited in merge-authored text, including the heartbeat-introducing commits a0d7bbc2f, fa82c1040, c3890f003, c7aa7663b, d9a7e1e9b.",
+   "Which commit introduced what: 460a785f1 adds BorelGradeUnbounded \u00a710; 6f4e0e1d2, 32aa06acd, 68b72f3cb, 3af4a3c40 and b17079352 match what the prose attributes to them.",
+   "StonesTheorem.lean: 0 sorry tokens and 0 axiom declarations after comment stripping; every declaration and section named in merge-authored prose exists in the staged file.",
+   "StonesTheorem.lean section StoneNativeBorelMac holds exactly 27 Mac declarations plus the two rfl identifications; each 'is / has the statement of' claim matches an example or theorem in the file, apart from the expOp_* overstatement reported.",
+   "The Mac bijection proof is kept as an example of type StonesBijectionNontrivialProperty, the retired name's statement; the assert_not_axiom explanation matches PhysProof/Util/AssertNotAxiom.lean:84-90.",
+   "BorelGradeUnbounded.lean: 54 names shared by main and the Mac line with identical statement text, 52 with identical proof text (recomputed; the two differing are eq_unbOperatorB_of_representsBW and mem_clampDomain_iff_integrable).",
+   "The alias diag_representsBW has the same statement and proof term as the Mac's; the control example is the Mac's closing example of DiagonalRepresents.lean.",
+   "DiagonalRepresents.lean: staged equals main's, main did not change it since the fork, the Mac version imports BorelGradeUnbounded and staged BorelGradeUnbounded imports DiagonalRepresents, so the cycle claim holds.",
+   "BorelSpectralSupport provenance pairings against staged BorelGradeUnbounded \u00a710 signatures (apart from the let-binder nit); ItFromBitBridge scope and second-proof paragraphs, including that the file does not import BorelSpectralSupport and the body is the \u00a710 route.",
+   "MathLibDebt.lean: 54 entries staged (main 54, Mac 55, Codex 56); the Mac line kept the vanishes name as a string entry and both lines dropped the Stone entry; the three Mac-line notes match.",
+   "PhysProof.lean pin block: exactly 20 Mac pins duplicate a main pin, including both assert_axiom_retired lines; all 22 other Mac pins except the dropped assert_not_axiom are carried; no main pin is missing.",
+   "Axioms: staged stratification by_level 55/22/69/1 = 147; the comment-stripped axiom declaration set equals main's; exactly stones_theorem_bijection_nontrivial_axiom and mathlib_debt_spectralMeasure_vanishes_off_spectrum retired since the fork; 450 Lean files.",
+   "headline_axioms.out lists 18 declarations, all on propext, Classical.choice, Quot.sound; decl-ledger.json gives 842 / 704 / 675 / 880 with 0 missing, 0 duplicated and 2 new (arithmetic cross-checked: 842 + 27 + 1 + 7 + 1 + 2 = 880).",
+   "JOURNAL/activity.log: 7,937 lines = BASE 3,221 + 64 + Mac block 416 (byte-identical at lines 3286-3701) + 4,236; exactly 40 lines differ from the live log at the same offsets; the leak's ten note lines at 7547-7566 and the flush at 7568.",
+   "History stores: proof-kind history 337, retrospective 105, proof metrics 107, process experiments 97, sorry-db 864; .proposals.json equals the Mac blob with the three named proposals expired.",
+   "heartbeats.md: text before 685 and from 679 onward is byte-equal to the Mac file; the six inserted entries are 685..680; the Mac's 674-677 are different entries from the Codex 674-677; 684 numbered entries matches the README AUTO-STATE marker.",
+   "Mac journals 913-916, their art, TEMPLATE.md, the twelve Mac continuity records and the twelve session-916 event files are unchanged against 39e63df19; session-912.md's Codex addition is 30 lines.",
+   "Eleven JOURNAL/continuity/*-s917.json records: every key of the matching continuity-inputs/*.input.json is present and equal, only `recorded_at` is added, no input is unused, and every evidence path is in the index.",
+   "Incident paragraph: timestamps, 8 event files, 21 log lines, 8 payloads flushed ('8 sent' at 18:04:41), six public with session ids 913, 916, 917.",
+   "docs/DISASTER-RECOVERY.md Linux note: origin is git@forgejo:mischa/PhysProof.git; physproof-backup.timer is active; backup-offsite.sh preflight returns 1 before any rclone copy when the manifest is absent; the manifest and .claude/plans are absent on the Linux seat.",
+   "scripts/detect-allsets-quantification.py notes (the Mac line deleted the Stone entry, main kept it); BorelGradeCalculus rewording (stoneOpB_strong_continuity runs along nhds s and does not call offDiagOpB_tendsto_strong); emit.sh channel-routing quote at line 609.",
+   "Open items 1, 2, 5, 6, 9, 10: start-session.sh allocates highest journal + 1; OPERATIONS.md:46 and emission-compliance.py:166 still say 15; docs/SESSION-CONTINUITY.md:13 quote; progress-evidence.json label; the RegionCapacity edge and its reason text; next heartbeat 686.",
+   "COMMIT-MSG.txt agrees with MERGE-RECORD.md wherever both state a figure; 3e520c71e exists as the earlier Mac-seat merge; LAND.sh's '55 dirty tracked files and two untracked art files' matches the main checkout now.",
+   "The worktree equals the index for every tracked file except .daemon-registry.json and .sysmetrics.lock, so the files read are the staged content."
+  ],
+  "not_checked": [
+   "The owner's words and the three decisions of 2026-10-04: no transcript was read.",
+   "Unit V's live-site comparison and any /api read-back: no network.",
+   "Build, lint and `make test` results beyond reading the saved logs (build-3.log, make-test.out): nothing was run.",
+   "The count 'nine header and docstring corrections' in StonesTheorem.lean, and the physics of the corrected e^{-\u0394|t|} sentence.",
+   "Open item 7: the journal gate's rejection of the old stub tail, push-dashboard.sh not rebuilding .session-continuity.json, and 'five selectors' in end-session.sh (seven `ls -t JOURNAL/session-*.md` sites seen, not classified).",
+   "The strict heartbeat-lint statement for entry 666: read only in R1/REPORT.md; the R1-verify parser outputs are untracked.",
+   "The 'via the sharp operator bound / via an L\u00b2 integral' and 'uses Fatou / from maximality' descriptions of proof routes: only names and statements were compared, not proof bodies.",
+   "Mac-side facts not reachable from this machine: what the MacBook holds, and whether the Mac seat could reach the forgejo remote.",
+   "The six heartbeat provenance lines, the note in JOURNAL/session-912.md and the Codex journal banner: out of scope, verified by other units.",
+   "LAND.sh behaviour: read, not rehearsed. It checks ancestry of main and the Mac tip but not of the Codex tip d9a7e1e9b; that belongs to another unit."
+  ]
+ }
+}

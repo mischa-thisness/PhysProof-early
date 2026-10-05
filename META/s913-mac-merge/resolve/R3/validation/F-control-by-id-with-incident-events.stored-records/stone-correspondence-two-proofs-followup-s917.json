@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "id": "stone-correspondence-two-proofs-followup-s917",
+  "author": "Claude Fable · merge of 2026-10-05",
+  "session_id": "917",
+  "investigation_id": "stone-correspondence",
+  "subject": {
+    "kind": "investigation",
+    "id": "stone-correspondence"
+  },
+  "status": "answered",
+  "summary": "The answer stands, and the merged history holds two independent proofs. This investigation and the capsules of sessions 913 and 914 describe the Mac seat's line: generator uniqueness on 2026-10-03 (commit 68b72f3cb, session 913) and the retirement of stones_theorem_bijection_nontrivial_axiom on 2026-10-04 (3af4a3c40, session 914). On the Linux seat's line the same axiom had become a theorem of the same name and type on 2026-09-29 (b17079352; section StonePortB with BorelPVM.stoneGroupB, BorelPVM.generator_stoneGroupB and stonesEquivB). Neither line contained the other's commits when its proof was committed: the Linux seat first fetched the Mac line's post-912 commits after its own last commit, and the Mac line's history never contained the Linux seat's commits before this merge. So \"The Stone bijection axiom remained open at this point\" (session 913 capsule) and \"One axiom was retired\" (session 914 capsule) are true of the Mac line; by commit date the first retirement in the merged history is the one of 2026-09-29. In the merged tree the theorem's body is the 2026-09-29 proof. The Mac construction is kept beside it under its own names in section StoneNativeBorelMac, identified with the Linux objects by BorelPVM.expOp_eq_stoneOpB and BorelPVM.unitaryGroup_eq_stoneGroupB (both rfl), and the Mac proofs of the two statements both lines proved, uniqueness from the generator and the bijection, are kept there as example declarations. The Linux work carries the working label s913 and is session 917 (investigation two-seat-merge-2026-10-05). Limits: this follow-up rests on reading the merged source and on commit dates; build and replay receipts for the merged tree are separate and are not claimed here.",
+  "evidence": [
+    {
+      "label": "Merged source: sections StonePortB and StoneNativeBorelMac",
+      "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+    },
+    {
+      "label": "Merge record of 2026-10-05",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    }
+  ],
+  "recorded_at": "2026-10-05T14:25:25.114955Z"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "id": "session-917-allocation-s917",
+  "author": "Claude Fable · merge of 2026-10-05",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "decision_id": "session-917-allocation",
+  "status": "open",
+  "text": "Session number 917 is taken by the Linux seat's open session (its work labelled s913; numbering map in investigation two-seat-merge-2026-10-05). Nothing mechanical holds the number: scripts/start-session.sh allocates the highest JOURNAL/session-N.md plus one, which is 917 on either seat until JOURNAL/session-917.md is committed. Until a follow-up to this decision records that session 917 is closed, a session started on another seat from the merged tree would also be numbered 917. Should the other seat wait for that close-out, or take 918 by hand?",
+  "falsifier": "A journal, capsule or heartbeat for session 917 written by a seat other than the Linux seat before the Linux seat closes its session 917.",
+  "evidence": [
+    {
+      "label": "Merge record of 2026-10-05",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    },
+    {
+      "label": "The allocator (lines 64-74)",
+      "path": "scripts/start-session.sh"
+    }
+  ],
+  "recorded_at": "2026-10-05T15:33:15.650840Z"
+}

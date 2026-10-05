@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "id": "spectral-support-two-proofs-followup-s917",
+  "author": "Claude Fable · merge of 2026-10-05",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "subject": {
+    "kind": "investigation",
+    "id": "two-seat-merge-2026-10-05"
+  },
+  "status": "answered",
+  "summary": "A second result both seats proved, each without the other line's commits, after session 912: the retirement of the spectral-support axiom mathlib_debt_spectralMeasure_vanishes_off_spectrum to a theorem of the same name and statement. The Mac seat was first by commit date (32aa06acd, 2026-09-27); the Linux seat followed on 2026-09-29 (460a785f1), before it had fetched the Mac line's commit. In the merged tree the theorem's body is the Linux proof through BorelGradeUnbounded.lean section 10, and the Mac proof is kept as the module BorelSpectralSupport.lean under its own names. Limits: source reading and commit dates only; build and replay receipts for the merged tree are separate.",
+  "evidence": [
+    {
+      "label": "Merged theorem and its two-proof note",
+      "path": "PhysProof/Targets/ItFromBitBridge.lean"
+    },
+    {
+      "label": "The Mac seat's proof, kept as a module",
+      "path": "PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean"
+    },
+    {
+      "label": "The Linux seat's proof, section 10",
+      "path": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean"
+    },
+    {
+      "label": "Merge record of 2026-10-05",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    }
+  ]
+}

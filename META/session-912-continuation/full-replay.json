@@ -1,0 +1,40 @@
+{
+  "observed_at_utc": "2026-09-28T22:16:51.896701+00:00",
+  "source_commit": "c7aa7663b59d8e7a3e9d78996b7eb699889b3203",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "checker_commit": "91a7f0e8e9dffe927089f5a6edcfeeb8a0e07709",
+  "checker_sha256": "5f96693dbd31d52e412eb8c68c2528e5160c02dbc9b773be42897791b4880e16",
+  "workers": 1,
+  "timeout_seconds": 0,
+  "forced": true,
+  "project_modules": 450,
+  "source_hashes_match_validated_build": true,
+  "sha256": {
+    "PhysProof.lean": "583256d72ed98653346acf82f04ba11afe96524ebc0d6b1b213ac8a669e67b0c",
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean": "74d3705cb2ab66a0a73324faaed0c135e87a1aaf48a4889335387542018b725a",
+    "scripts/envcheck.sh": "9e03c1251f48af5a933e13c95744301d02d221c0d2ecbcbdbba7683bf2c2d71f",
+    "tests/envcheck-wrapper-regression.sh": "a5f1d251a99b436e8865029e659754b7f6f74d83da3675febf9c88391dcfab4d"
+  },
+  "checker_pid": 43317,
+  "status": "CLEAN",
+  "exit_code": 0,
+  "completed_at_utc": "2026-09-28T22:37:26Z",
+  "artifact_fingerprint": "487d1390bfc2d20067a69f66cf2be29be93a61c65563bb2da620e2e616b446c1",
+  "verdict": "Environment replay: CLEAN (450 modules verified)",
+  "artifacts_unchanged_during_replay": true,
+  "subsequent_cache_lookup_matches": true,
+  "private_declarations_in_scope": true,
+  "missing_modules": 0,
+  "orphaned_modules": 0,
+  "duration_approx_minutes": 28,
+  "trust_scope": {
+    "kernel": "Lean own kernel; not an independent implementation",
+    "unsafe_and_partial_declarations": "skipped",
+    "external_dependencies": "loaded as imported environments, not independently replayed",
+    "axioms_including_sorryAx": "retained as assumptions",
+    "native_decide_computations": "not rerun; native axioms retain compiler trust"
+  },
+  "output_file": "full-replay.txt",
+  "output_normalization": "Trailing blank lines removed; diagnostic text unchanged",
+  "raw_output_sha256": "574ae8e5495dccbbc404d90d05963725b2730e9c7648724e1ec4608aa9fe0bed"
+}

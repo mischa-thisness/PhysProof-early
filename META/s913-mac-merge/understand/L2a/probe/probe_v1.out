@@ -1,0 +1,74 @@
+@hasDerivAt_apply : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G : StronglyContUnitaryGroup H) (x : ↥G.generator.domain) (t : ℝ),
+  HasDerivAt (fun s => (G.U s).toClm ↑x) (Complex.I • (G.U t).toClm (G.generator.toFun x)) t
+@hasDerivAt_apply_generator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G : StronglyContUnitaryGroup H) (x : ↥G.generator.domain) (t : ℝ),
+  HasDerivAt (fun s => (G.U s).toClm ↑x) (Complex.I • G.generator.toFun ⟨(G.U t).toClm ↑x, ⋯⟩) t
+@eq_of_generator_eq : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G₁ G₂ : StronglyContUnitaryGroup H), G₁.generator = G₂.generator → G₁ = G₂
+@generator_injective : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H], Function.Injective generator
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/probe/probe_v1.lean:279:69: error: unexpected token 'end'; expected ']'
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/probe/probe_v1.lean:279:55: error: Application type mismatch: The argument
+  hgb i
+has type
+  ∀ (t : ℝ), ‖g i t‖ ≤ C i
+but is expected to have type
+  Measurable f
+in the application
+  norm_offDiagOpB_sub_unbOpB_sq E (g i) f (hg i) (hgb i)
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/probe/probe_v1.lean:272:34: error: unsolved goals
+case h.e'_3.h
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+ι : Type u_2
+l : Filter ι
+g : ι → ℝ → ℂ
+C : ι → ℝ
+hg : ∀ (i : ι), Measurable (g i)
+hgb : ∀ (i : ι) (t : ℝ), ‖g i t‖ ≤ C i
+f : ℝ → ℂ
+hf : Measurable f
+x : H
+hx : x ∈ E.unbDomainB f
+hL2 : Tendsto (fun i => ∫ (t : ℝ), ‖g i t - f t‖ ^ 2 ∂E.scalarPVMMeasureB x) l (nhds 0)
+h : Tendsto ((fun x => √x) ∘ fun i => ∫ (t : ℝ), ‖g i t - f t‖ ^ 2 ∂E.scalarPVMMeasureB x) l (nhds 0)
+i : ι
+⊢ ‖(E.offDiagOpB (g i) ⋯ ⋯) x - E.unbOpB f hf x‖ = √(∫ (t : ℝ), ‖g i t - f t‖ ^ 2 ∂E.scalarPVMMeasureB x)
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/probe/probe_v1.lean:287:0: error: unexpected identifier; expected command
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/probe/probe_v1.lean:291:26: error: unexpected token ','; expected identifier
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/probe/probe_v1.lean:291:35: error: unexpected token; expected ':'
+@unitaryGroup : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BorelPVM H → StronglyContUnitaryGroup H
+@unitaryGroup_generator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (E : BorelPVM H), E.unitaryGroup.generator = E.unbOperatorB idℂ idℂ_measurable
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/probe/probe_v1.lean:509:0: error: assert_pure_kernel failed: 'PhysProof.BorelPVM.unitaryGroup' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/probe/probe_v1.lean:510:0: error: assert_pure_kernel failed: 'PhysProof.BorelPVM.unitaryGroup_generator' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/probe/probe_v1.lean:511:0: error: assert_pure_kernel failed: 'PhysProof.BorelPVM.mem_unitaryGroup_generator_domain' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/.physproof-merge-s913/META/s913-mac-merge/understand/L2a/probe/probe_v1.lean:523:0: error: assert_pure_kernel failed: 'PhysProof.stones_theorem_forward_nativeBorel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+'PhysProof.BorelPVM.unitaryGroup' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.unitaryGroup_generator' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.BorelPVM.mem_unitaryGroup_generator_domain' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.stones_theorem_forward_nativeBorel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.hasDerivAt_apply_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.exists_generator_domain_eq_and_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.StronglyContUnitaryGroup.exists_full_domain_nonzero_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorelPVM.offDiagOpB_tendsto_unbOpB_of_L2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+timeout 600 lake env lean -DmaxHeartbeats=500000   6.10s user 0.59s system 216% cpu 3.095 total

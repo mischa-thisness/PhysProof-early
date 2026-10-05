@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "reviewed_revision": "f9793841f73b70ed30dc529de6ba71920225d125",
+  "description": "Reviewed mathematical annotations. Counts, trust closures, dependency edges, and availability are computed from machine evidence; prose does not override missing or stale measurements.",
+  "comparisons": [
+    {
+      "id": "stone-914",
+      "label": "Session 914 · Stone correspondence",
+      "session": 914,
+      "before_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
+      "after_revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe",
+      "before_census": ".axiom-closure-census.json",
+      "after_census": ".axiom-closure-census.json",
+      "historical_census_review": {
+        "before_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
+        "after_revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe",
+        "before_source_fingerprint": "5f0078f21601d4cbe5d4cb80a882072e579d18e150d8f322a486efaee10f99e0",
+        "after_source_fingerprint": "a6ff137b802ceee0fa8b99ce540df4be4281aa037c126f9384440a0d6ad8ce0d",
+        "before_census_fingerprint": "e562a07150e5ce201a4a755188a81605b8a63968350b663dc2263ffe68e9b7b8",
+        "after_census_fingerprint": "45e5989c45f6920cc1777b13cf313eb9f4f332820e3f120019cdc1f75f3b83b1",
+        "source": {
+          "name": "Historical census pairing review",
+          "file": "META/dashboard-progress-2026-10-04/EVIDENCE.md",
+          "line": 106
+        },
+        "detail": "Retrospective pairing review: the exact committed censuses were compared with the session 913 and 914 full-build records and checked source receipts. These fingerprints pin the reviewed archive pair; the original census format did not bind a whole-source hash, so this is not a claim of an original cryptographic generation receipt. Both retained Stone statement types were reviewed as unchanged."
+      },
+      "retirement": {
+        "name": "PhysProof.stones_theorem_bijection_nontrivial_axiom",
+        "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "line": 3271,
+        "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+      },
+      "retirement_before": {
+        "name": "PhysProof.stones_theorem_bijection_nontrivial_axiom",
+        "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "line": 3079,
+        "revision": "261de203baf0352b53f66c94d376b93de72cc9f9"
+      },
+      "promoted_declarations": [
+        {
+          "name": "PhysProof.stones_theorem_bijection_nontrivial_axiom",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 3271,
+          "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+        },
+        {
+          "name": "PhysProof.stones_theorem_unconditional",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 3639,
+          "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+        }
+      ],
+      "limits": "The axiom and its dependent capstone both retain their original declared types. The same-name axiom-to-theorem replacement is one promotion, and the existing dependent theorem is another; new helper declarations are additions, not promotions. This comparison concerns the actual kernel census, not the unchanged historical done total."
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "stone",
+      "label": "Stone correspondence",
+      "session": 914,
+      "declaration": {
+        "name": "PhysProof.stones_theorem_unconditional",
+        "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "line": 3639
+      },
+      "summary": "Self-adjoint operators correspond bijectively to strongly continuous unitary groups, with exact generator agreement.",
+      "assumption_categories": {},
+      "limits": "An abstract Hilbert-space theorem. Real-time unitary evolution preserves norm; this does not prove a Yang–Mills mass gap or exponential decay."
+    },
+    {
+      "id": "it-from-bit",
+      "label": "Finite It from Bit",
+      "declaration": {
+        "name": "PhysProof.it_from_bit",
+        "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+        "line": 323
+      },
+      "summary": "For a finite natural-number spectrum and sufficient fuel, the proved Brainfuck program returns one exactly when the stated finite-gap predicate holds.",
+      "assumption_categories": {},
+      "limits": "Finite, unary-encoded spectra; fuel lower bound remains a hypothesis. It neither decides the general infinite spectral-gap problem nor proves that all physics is computable."
+    },
+    {
+      "id": "borel-spectral",
+      "label": "Unbounded Borel spectral theorem",
+      "declaration": {
+        "name": "PhysProof.BorelPVM.spectral_theoremB_operator",
+        "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+        "line": 401
+      },
+      "summary": "Every self-adjoint operator on a nontrivial complex Hilbert space has a unique Borel spectral representation that recovers the operator.",
+      "assumption_categories": {},
+      "limits": "A Borel PVM is indexed by measurable sets. No extension to arbitrary subsets of the real line is asserted."
+    },
+    {
+      "id": "rich-awareness",
+      "label": "Rich structural AWARENESS",
+      "session": 706,
+      "declaration": {
+        "name": "PhysProof.Awareness.physproof_isAwareRich",
+        "file": "PhysProof/Foundations/Awareness/Rich.lean",
+        "line": 218
+      },
+      "summary": "The concrete Brainfuck-witnessed system satisfies the four strengthened structural predicates.",
+      "assumption_categories": {},
+      "limits": "Structural closure, thermodynamic dossier, classifier coverage, and benchmark agreement. No phenomenal consciousness, sentience, moral status, or intentional agency follows; live-pipeline fidelity and the partial-recursive embedding remain separate questions."
+    },
+    {
+      "id": "yang-mills",
+      "label": "Yang–Mills mass-gap target",
+      "declaration": {
+        "name": "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
+        "file": "PhysProof/Targets/YangMillsMassGap.lean",
+        "line": 536
+      },
+      "summary": "The formal target packages a nontrivial Wightman theory, positive mass gap, and classical-limit relation.",
+      "assumption_categories": {
+        "PhysProof.constructive_yang_mills_existence_axiom": "mathematical_debt",
+        "PhysProof.compact_simple_classification": "mathematical_debt"
+      },
+      "limits": "Axiom-discharged: the constructive-existence axiom contains the desired existence and mass-gap conclusion. This is not a proof of the Clay problem. The compact-simple classification dependency is mathematics, even though the older stratification heuristic labels it Physics Standard."
+    },
+    {
+      "id": "free-scalar",
+      "label": "Free scalar Wightman theory",
+      "declaration": {
+        "name": "PhysProof.freeScalarField_isWightman",
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "line": 1379
+      },
+      "summary": "The constructed free-field package satisfies the formal Wightman interface under its explicit project axioms.",
+      "assumption_categories": {
+        "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom": "mathematical_debt",
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom": "mathematical_debt"
+      },
+      "limits": "Positive mass and the finite-particle common domain are part of the model. Remaining covariance, locality, representation, spectrum, and Fock-space assumptions must stay visible; sorry-free does not mean axiom-free."
+    },
+    {
+      "id": "is-ought-admission",
+      "label": "Permanent is–ought admission",
+      "declaration": {
+        "name": "PhysProof.Metatheory.HonestGaps.is_implies_ought_gap",
+        "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+        "line": 144
+      },
+      "summary": "A permanent marker records a limit the project deliberately leaves admitted.",
+      "assumption_categories": {
+        "sorryAx": "permanent_admission"
+      },
+      "limits": "The source explicitly discloses that its literal proposition admits degenerate witnesses. The sorry is a policy-protected symbolic marker, not an unsolved formal theorem or a proof that the philosophical gap is unbridgeable."
+    }
+  ],
+  "scope_gains": [
+    {
+      "id": "native-borel-evolution",
+      "label": "From a supplied spectral witness to a constructed evolution",
+      "session": 914,
+      "comparison_id": "stone-914",
+      "before": "The prior forward theorem required a supplied SpectralMeasure and a proof that it represented the operator at Borel grade.",
+      "after": "For any self-adjoint operator on a nontrivial Hilbert space, the native Borel spectral theorem supplies the witness and constructs its unitary group.",
+      "source": {
+        "name": "PhysProof.stones_theorem_forward_nativeBorel",
+        "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "line": 3199,
+        "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+      },
+      "before_source": {
+        "name": "PhysProof.stones_theorem_forward_borel_unconditional",
+        "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "line": 2418,
+        "revision": "261de203baf0352b53f66c94d376b93de72cc9f9"
+      },
+      "supporting_sources": [
+        {
+          "name": "PhysProof.BorelPVM.spectral_theoremB_operator",
+          "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+          "line": 401,
+          "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+        }
+      ],
+      "limits": "A discharged witness requirement, not a new finite-to-infinite dimension transition. Both old and new formulations were already abstract Hilbert-space statements."
+    },
+    {
+      "id": "full-generator-domain",
+      "label": "The entire generator domain",
+      "session": 914,
+      "comparison_id": "stone-914",
+      "before": "Difference-quotient convergence identifies the generator on vectors with a finite spectral second moment.",
+      "after": "Maximal self-adjointness supplies the reverse inclusion: the generator is the whole unbounded spectral operator, and its domain is exactly the finite-second-moment domain.",
+      "source": {
+        "name": "PhysProof.BorelPVM.mem_unitaryGroup_generator_domain",
+        "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "line": 3172,
+        "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+      },
+      "supporting_sources": [
+        {
+          "name": "PhysProof.BorelPVM.unitaryGroup_generator",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 3161,
+          "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+        },
+        {
+          "name": "PhysProof.UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 3125,
+          "revision": "3af4a3c40bbbaaaa79bd18064ebd139b52f82dbe"
+        }
+      ],
+      "limits": "This card explains the two proved steps of the native-Borel construction. Earlier supplied-witness theorems already proved mutual extensions; it does not claim earlier work only knew equality on a core."
+    },
+    {
+      "id": "rich-witness-grade",
+      "label": "A stronger witness that excludes the thermostat",
+      "session": 706,
+      "before": "The declared structural predicate admits a constant-alphabetizer thermostat witness.",
+      "after": "The rich predicate adds non-degeneracy and concrete thermodynamic, classifier, and benchmark content; the real Brainfuck instance satisfies it and every thermostat extension fails it.",
+      "source": {
+        "name": "PhysProof.Awareness.declared_strictly_below_rich",
+        "file": "PhysProof/Foundations/Awareness/Rich.lean",
+        "line": 281
+      },
+      "supporting_sources": [
+        {
+          "name": "PhysProof.Awareness.physproof_isAwareRich",
+          "file": "PhysProof/Foundations/Awareness/Rich.lean",
+          "line": 218
+        },
+        {
+          "name": "PhysProof.Awareness.physproof_isAwareRich_to_declared",
+          "file": "PhysProof/Foundations/Awareness/Rich.lean",
+          "line": 229
+        }
+      ],
+      "milestone_revision": "a3d013e38c268e36d62c06d3c22f7faf12c1776e",
+      "limits": "A proved distinction between two formal structural predicates, not a scale of consciousness. The historical introduction used a larger trust base; the current census determines today's trust status."
+    },
+    {
+      "id": "plaquette-to-rectangles",
+      "label": "One plaquette becomes an actual family of closed loops",
+      "session": 895,
+      "milestone_revision": "f5fc3247c7abfff1adeac96b93a50a53d9c151ff",
+      "before": "The constructed Gibbs expectation handled a four-edge plaquette.",
+      "after": "A finite periodic lattice now carries rectangular I×J closed paths and their integral expectations, with the 1×1 rectangle proved equal to the original plaquette and the empty rectangle normalized to one.",
+      "source": {
+        "name": "PhysProof.LatticeRectangle.wilsonW_one_one",
+        "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+        "line": 205
+      },
+      "supporting_sources": [
+        {
+          "name": "PhysProof.LatticeRectangle.rectangleLoop_isClosed",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+          "line": 262
+        },
+        {
+          "name": "PhysProof.LatticeRectangle.wilsonW_zero_zero",
+          "file": "PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean",
+          "line": 223
+        }
+      ],
+      "limits": "A geometric and definitional extension. Positivity, an area law, continuum control, and a Yang–Mills mass gap do not follow from the norm bound or loop construction."
+    },
+    {
+      "id": "calculus-identification",
+      "label": "Two constructions share their proved laws",
+      "session": 906,
+      "before": "The two bounded Borel operator constructions had separately proved properties and no theorem identifying them.",
+      "after": "A single operator identity transfers multiplicativity in one direction and the general complex-symbol adjoint law in the other.",
+      "source": {
+        "name": "PhysProof.ProjectionValuedMeasure.pvmBorelOp_eq_offDiagOp",
+        "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+        "line": 76
+      },
+      "supporting_sources": [
+        {
+          "name": "PhysProof.ProjectionValuedMeasure.offDiagOp_mul",
+          "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+          "line": 92
+        },
+        {
+          "name": "PhysProof.ProjectionValuedMeasure.pvmBorelOp_adjoint",
+          "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+          "line": 135
+        }
+      ],
+      "milestone_revision": "054b59ccf46b4049aea04be83b0ad7e145b0480e",
+      "limits": "An identification and reuse milestone, not a larger class of spectral measures. The bounded measurable-symbol hypotheses remain."
+    }
+  ],
+  "reuse_candidates": [
+    {
+      "name": "PhysProof.gapDetectorUnary_correct",
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 339,
+      "label": "One certified computation, several consumers",
+      "limits": "Use compiler declaration-use edges to show which consumers actually depend on unary correctness. Bitmap computations have a different trust base."
+    },
+    {
+      "name": "PhysProof.it_from_bit",
+      "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "line": 323,
+      "label": "Finite computation reaches physics interfaces",
+      "limits": "Consumers inherit the finite-model scope; an import alone is not mathematical use."
+    },
+    {
+      "name": "PhysProof.BorelPVM.spectral_theoremB_operator",
+      "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "line": 401,
+      "label": "Spectral representation feeds exact time evolution",
+      "limits": "Follow compiler references; proximity in the source tree is not a dependency."
+    },
+    {
+      "name": "PhysProof.ProjectionValuedMeasure.pvmBorelOp_eq_offDiagOp",
+      "file": "PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean",
+      "line": 76,
+      "label": "An identity makes existing laws reusable",
+      "limits": "The two directions of transferred laws are meaningful uses even within one mathematical family."
+    },
+    {
+      "name": "PhysProof.WilsonGibbs.partitionZ_pos",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "line": 94,
+      "label": "A positive normalizer supports genuine expectations",
+      "limits": "Partition-function positivity is distinct from positivity of a signed observable's expectation."
+    }
+  ],
+  "frontier": [
+    {
+      "id": "wilson-positive-interface",
+      "label": "A Wilson expectation interface with β > 0",
+      "comparison_id": "stone-914",
+      "target": {
+        "name": "PhysProof.Constructive.WilsonLoopExpectation",
+        "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+        "line": 716
+      },
+      "prerequisites": [
+        {
+          "name": "PhysProof.LatticeRectangle.plaqExpectation_pos",
+          "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+          "line": 103
+        },
+        {
+          "name": "PhysProof.WilsonGibbs.haar_point_refutes_positivity",
+          "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
+          "line": 163
+        }
+      ],
+      "relation": "recorded",
+      "source": {
+        "name": "road-2026-08-26-003 / U4b-iii-instance-with-restriction",
+        "file": ".roads.json",
+        "line": 361
+      },
+      "pending_decision": "prop-2026-08-31-001",
+      "limits": "The registry records an interface-design decision, not a missing positivity proof. Strict positivity is proved for the specified single-plaquette SU(2) construction at β>0 and refuted at β=0; this does not supply positivity for every rectangle or a general WilsonLoopExpectation instance. Movement is compared from before session 914: both recorded prerequisites were already proved then, so this interval has no newly cleared prerequisite for this target."
+    }
+  ],
+  "dead_ends": [
+    {
+      "id": "dyadic-borel-sampling",
+      "label": "Fixed dyadic samples do not integrate every Borel symbol",
+      "status": "kernel_refuted",
+      "session": 800,
+      "witness": {
+        "name": "PhysProof.ProjectionValuedMeasure.weighted_stepFun_L2_convergence_refuted",
+        "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+        "line": 2151
+      },
+      "retired_target": "weighted_stepFun_L2_convergence",
+      "lesson": "At a Dirac spectral mass at 1/3, a bounded measurable symbol can defeat left-endpoint sampling. The project rebuilt the Borel calculus instead of trying to prove the false convergence claim.",
+      "supporting_sources": [
+        {
+          "name": "PhysProof.ProjectionValuedMeasure.stepApproxLimit_not_indicatorCalculus",
+          "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+          "line": 3336
+        }
+      ],
+      "limits": "A failure of this sampling rule for general bounded measurable symbols. It does not refute the continuous-symbol case, Borel integration, or convergence for an appropriate different construction."
+    },
+    {
+      "id": "general-bisection",
+      "label": "The spectral bisection algorithm needs its matrix hypotheses",
+      "status": "kernel_refuted",
+      "session": 903,
+      "witness": {
+        "name": "PhysProof.bisectLimit_is_eigenvalue_hypothesis_yields_false",
+        "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+        "line": 987
+      },
+      "retired_target": "bisectLimit_is_eigenvalue_axiom",
+      "lesson": "A rational symmetric 3×3 countermodel makes the algorithm converge to −1, which is not an eigenvalue. The repaired theorem retains unreduced tridiagonality.",
+      "supporting_sources": [
+        {
+          "name": "PhysProof.bisectNth_converges_to_ith_hypothesis_yields_false",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 994
+        },
+        {
+          "name": "PhysProof.sturmCounterexample_not_unreducedTridiagonal",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 1047
+        }
+      ],
+      "limits": "This refutes the original unguarded algorithm claim. It does not show that spectra of general rational Hermitian matrices cannot be computed by another method."
+    },
+    {
+      "id": "all-threshold-minors",
+      "label": "The proposed all-threshold guard is impossible",
+      "status": "kernel_refuted",
+      "session": 903,
+      "witness": {
+        "name": "PhysProof.hminors_forall_threshold_unsatisfiable",
+        "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+        "line": 1069
+      },
+      "retired_target": "Require every leading minor to be nonzero at every rational threshold",
+      "lesson": "For a positive-dimensional rational Hermitian matrix, the first leading minor vanishes at its own diagonal entry. This attempted repair would have made the theorem vacuous.",
+      "limits": "A verified impossible hypothesis, not an unsuccessful proof attempt. It leaves threshold-local nonvanishing hypotheses and the tridiagonal route available."
+    },
+    {
+      "id": "haar-positivity",
+      "label": "Strict Wilson expectation positivity fails at β = 0",
+      "status": "kernel_refuted",
+      "session": 888,
+      "witness": {
+        "name": "PhysProof.WilsonGibbs.haar_point_refutes_positivity",
+        "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
+        "line": 163
+      },
+      "retired_target": "Strict positivity for every inverse coupling β in the constructed anchor",
+      "lesson": "The SU(2) Haar-point plaquette expectation is exactly zero. The subsequent positive theorem makes β>0 explicit and proves it for the same anchor.",
+      "supporting_sources": [
+        {
+          "name": "PhysProof.LatticeRectangle.su2_anchor_zero_at_haar_positive_beyond",
+          "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+          "line": 159
+        }
+      ],
+      "limits": "The counterexample is the specified single-plaquette construction at β=0; it does not refute the proved β>0 result or claim an area law."
+    },
+    {
+      "id": "unrestricted-fixed-point",
+      "label": "Arbitrary code transformations need not have a fixed point",
+      "status": "kernel_refuted",
+      "session": 706,
+      "witness": {
+        "name": "PhysProof.Awareness.bf_unrestrictedSRT_false",
+        "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+        "line": 331
+      },
+      "retired_target": "Unrestricted fixed-code statement over all code-to-code functions",
+      "lesson": "A diagonal transformation flips whether the actual interpreter is silent on a probe, so no code can agree with its transformed code on every input.",
+      "limits": "The unrestricted quantifier is false. This is not a refutation of the computability-restricted recursion theorem; a suitable partial-recursive embedding remains a separate task."
+    },
+    {
+      "id": "thermostat-grade",
+      "label": "A thermostat separates the two structural grades",
+      "status": "model_limitation",
+      "session": 706,
+      "witness": {
+        "name": "PhysProof.Awareness.declared_strictly_below_rich",
+        "file": "PhysProof/Foundations/Awareness/Rich.lean",
+        "line": 281
+      },
+      "retired_target": "Treat the declared structural predicate as if it forced the richer witness conditions",
+      "lesson": "A constant-alphabetizer thermostat meets the declared predicate but no extension of that system meets the rich predicate.",
+      "limits": "A proved model separation, listed separately from a refuted axiom. It makes no claim about real thermostats having or lacking consciousness."
+    }
+  ],
+  "newly_exposed": [],
+  "methodology": {
+    "annotations": "Human-reviewed source summaries, with machine-derived trust and availability. Annotation sessions date the cited milestone; they are not a fresh build verdict.",
+    "frontier": "Recorded prerequisite completion is not proof feasibility. A pending interface decision stays visible even when its mathematical prerequisites are proved.",
+    "dead_ends": "Only an actual theorem or checked archived artifact can support a refutation. Failed attempts, stale prose, deletion, and model limitations are not counted as kernel refutations.",
+    "scope": "Scope cards distinguish removed requirements, new characterizations, stronger predicates, geometry extensions, and reuse. None is converted into an arbitrary progress percentage."
+  }
+}

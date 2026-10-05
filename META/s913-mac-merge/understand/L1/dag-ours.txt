@@ -1,0 +1,17 @@
+# ref=fa82c1040 overrides={}
+BorelGradeUnbounded: direct PhysProof imports = ['BorelGradeCalculus', 'PhysProof.Analysis.SpectralTheory.SpectralUniqueness', 'SpectralTheorem', 'ClampedIntegral', 'DiagonalRepresents', 'PhysProof.Util.AssertPureKernel']
+BorelGradeCalculus: direct PhysProof imports = ['BorelPVM', 'PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration', 'PhysProof.Util.AssertPureKernel']
+DiagonalRepresents: direct PhysProof imports = ['DiagonalFunctionalCalculus', 'DiagonalOperatorMaximal', 'DiagonalMassGap', 'SpectralTheorem', 'ClampedIntegral']
+StonesTheorem: direct PhysProof imports = ['SpectralTheorem', 'ClampedIntegral', 'PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration', 'BorelGradeUnbounded']
+BorelSpectralSupport: ABSENT
+SpectralTheorem: direct PhysProof imports = ['PVMIntegration', 'PVMMeasureIntegration', 'PhysProof.Analysis.SpectralTheory.PVMBridge', 'ClampedIntegral', 'PhysProof.Util.AssertNotAxiom', 'PhysProof.Util.AssertPureKernel']
+# reachability among the six (A -> B means A transitively imports B), with one witness path
+  BorelGradeUnbounded -> BorelGradeCalculus   via BorelGradeUnbounded > BorelGradeCalculus
+  BorelGradeUnbounded -> DiagonalRepresents   via BorelGradeUnbounded > DiagonalRepresents
+  BorelGradeUnbounded -> SpectralTheorem   via BorelGradeUnbounded > SpectralTheorem
+  DiagonalRepresents -> SpectralTheorem   via DiagonalRepresents > SpectralTheorem
+  StonesTheorem -> BorelGradeUnbounded   via StonesTheorem > BorelGradeUnbounded
+  StonesTheorem -> BorelGradeCalculus   via StonesTheorem > BorelGradeUnbounded > BorelGradeCalculus
+  StonesTheorem -> DiagonalRepresents   via StonesTheorem > BorelGradeUnbounded > DiagonalRepresents
+  StonesTheorem -> SpectralTheorem   via StonesTheorem > SpectralTheorem
+ACYCLIC (among the six)
