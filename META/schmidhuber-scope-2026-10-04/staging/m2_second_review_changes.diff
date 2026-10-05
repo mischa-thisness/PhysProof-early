@@ -1,0 +1,139 @@
+--- /home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m2_kolmogorov_uncomputable_pre_second_review.lean	2026-10-05 10:33:29.479869749 -0600
++++ /home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean	2026-10-05 10:47:03.019820745 -0600
+@@ -7,7 +7,7 @@
+ blockedBy: kolmogorov_complexity
+ witness_level: intended
+ domain: information_theory
+-desc: One result family, for ONE concrete machine — Mathlib's numbering of Nat.Partrec.Code run on input 0, with the INDEX as the program. The numbering is not shown to be an additively optimal universal machine, so this is the least-index complexity of one numbering, not Kolmogorov complexity up to an additive constant. Four parts. (A) UNCOMPUTABLE — Kc x is the least index of a program printing x; no_computable_unbounded_lower_bound is the Berry / Kleene argument (Kleene's second recursion theorem, Nat.Partrec.Code.fixed_point₂), proved once; Kc_not_computable and bitLen_Kc_not_computable are instances with Computable in the type; no_computable_finder_within_computable_slack and no_computable_finder_within_additive_bits: no computable procedure returns, for every datum, a program within any computable slack of the least index, in particular within k bits of the minimum bit length; a finder without minimality IS computable (computable_finder_exists). (B) APPROXIMABLE FROM ABOVE, NO COMPUTABLE STOPPING RULE — KcFuel t x, the least index printing x with evaln fuel t (fuel, not a step count: fuel_one_prints_everything), is primitive recursive (KcFuel_primrec), non-increasing in the fuel and eventually equal to Kc (KcFuel_eventually_eq), so Kc is upper semicomputable (Kc_upperSemicomputable; the definition is not satisfied by every function: halting_indicator_not_upperSemicomputable); generic_modulus_iff_computable: for any computable non-increasing approximation of any f, a computable modulus exists iff permanence is decidable iff f is computable; its instances no_computable_boredom_time_any_observer, permanent_not_re / not_permanent_re, no_computable_patience, plateau_before_progress and late_interest are the uncomputability of Kc restated, not further results. (C) THE FUEL-CHARGED COST IS COMPUTABLE — fuelCost t x = bitLen (KcFuel t x) + bitLen t; KT is DEFINED as a bounded search, so KT_computable holds by construction and the content is KT_le (a fuel whose own bit length exceeds the cost at fuel 0 cannot win, so the bounded search loses nothing); KT_isLeast: KT x is the least element of the set of costs over ALL fuels; min_fuelCost_computable states the result without the definition. (D) THE IN-TREE K — K_not_computable_of_simulates: every in-tree UniversalInterpreter that computably simulates Code under an injective data coding has uncomputable kolmogorovComplexity (stated on ℕ through the coding, because the tree has no Primcodable (List UInt8) instance); general_interpreter_mutant_false: for an arbitrary in-tree UniversalInterpreter the claim is FALSE (the structure has no universality field); K_codeInterp_off_image: the in-tree K of the bridged interpreter is 0 off the unary image. Textbook mathematics, new to this tree, not first in Lean.
++desc: One result family, for ONE concrete machine — Mathlib's numbering of Nat.Partrec.Code run on input 0, with the INDEX as the program. The numbering is not shown to be an additively optimal universal machine, so this is the least-index complexity of one numbering, not Kolmogorov complexity up to an additive constant. Headline theorems: no_computable_unbounded_lower_bound, no_computable_finder_within_additive_bits, K_not_computable_of_simulates. Four parts. (A) UNCOMPUTABLE — Kc x is the least index of a program printing x; no_computable_unbounded_lower_bound is the Berry / Kleene argument (Kleene's second recursion theorem, Nat.Partrec.Code.fixed_point₂), proved once; Kc_not_computable and bitLen_Kc_not_computable are instances with Computable in the type; no_computable_finder_within_computable_slack and no_computable_finder_within_additive_bits: no computable procedure returns, for every datum, a program within any computable slack of the least index, in particular within k bits of the minimum bit length; a finder without minimality IS computable (computable_finder_exists). (B) APPROXIMABLE FROM ABOVE, NO COMPUTABLE STOPPING RULE — KcFuel t x, the least index printing x with evaln fuel t, capped by the constant-code index (fuel, not a step count: fuel_one_prints_everything), is primitive recursive (KcFuel_primrec), non-increasing in the fuel and eventually equal to Kc (KcFuel_eventually_eq), so Kc is upper semicomputable (Kc_upperSemicomputable; the definition is not satisfied by every function: halting_indicator_not_upperSemicomputable); generic_modulus_iff_computable: for any computable non-increasing approximation of any f, a computable modulus exists iff permanence is decidable iff f is computable; its instances no_computable_boredom_time_any_observer, permanent_not_re, no_computable_patience, plateau_before_progress and late_interest are the uncomputability of Kc restated, not further results; the positive companions not_permanent_re (the negation is r.e.) and permanent_decidable_per_datum are elementary and do not use it. (C) THE FUEL-CHARGED COST IS COMPUTABLE — fuelCost t x = bitLen (KcFuel t x) + bitLen t; KT is DEFINED as a bounded search, so KT_computable holds by construction and the content is KT_le (a fuel whose own bit length exceeds the cost at fuel 0 cannot win, so the bounded search loses nothing); KT_isLeast: KT x is the least element of the set of costs over ALL fuels; min_fuelCost_computable states the result without the definition. (D) THE IN-TREE K — K_not_computable_of_simulates: every in-tree UniversalInterpreter that computably simulates Code under an injective data coding has uncomputable kolmogorovComplexity (stated on ℕ through the coding, because the tree has no Primcodable (List UInt8) instance); general_interpreter_mutant_false: for an arbitrary in-tree UniversalInterpreter the claim is FALSE (the structure has no universality field); K_codeInterp_off_image: the in-tree K of the bridged interpreter is 0 off the unary image. Textbook mathematics, new to this tree, not first in Lean.
+ relevance: Schmidhuber's 2009 paper says in its Introduction that "there is no general way of finding the shortest program computing any given data" and lists "(2) a computable measure of the compressor's progress" among the crucial ingredients of its framework. Part A compiles the first of these two sentences, with Computable in the type, for one numbering; the in-tree K_not_computable (Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) has no computability notion in its statement and its docstring names the full theorem an open target. Parts B and C bracket the second sentence: the uncharged ideal is approachable from above but has no computable stopping rule, and the long version's own resource charge (eq. (4), here with evaln fuel in place of running time) makes the cost computable.
+ diffRationale: Medium. One genuine argument — Kleene's second recursion theorem (Nat.Partrec.Code.fixed_point₂) plus pigeonhole on an injective function — is used once; every uncomputability and undecidability statement about Kc, KcFuel and the in-tree kolmogorovComplexity is derived from it (a least-search turns a slack bound into an unbounded lower bound; a generic limit lemma turns uncomputability into no computable modulus and undecidable permanence). The positive half is Primrec bookkeeping (primrec_evaln, Primrec.list_findIdx) with evaln_mono and evaln_complete; Part C is a bounded search; the two counter-models are short (idInterp; the halting indicator, which uses Mathlib's ComputablePred.halting_problem_not_re as a black box). Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded.
+ ref: Schmidhuber, "Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), doi:10.11499/sicejl.48.21, Sections 1 and 6; long version "Driven by Compression Progress", arXiv:0812.4360, Appendix A.3-A.4, eqs. (3)-(4); Li & Vitányi, An Introduction to Kolmogorov Complexity and its Applications (2nd edition), Springer (1997), the paper's ref. 25 (not consulted at source)
+@@ -40,9 +40,9 @@
+ Mathlib's `evaln`, which is fuel: it bounds the size of every input a
+ sub-program is run on and the depth of `prec` / `rfind'` unfolding, while
+ `pair` and `comp` recurse at the same fuel (read off the definition of `evaln`
+-in Mathlib's `Computability/PartrecCode.lean`). With fuel 1 some program
+-already prints every datum (`fuel_one_prints_everything`), so fuel is not a
+-count of steps. The numbering is NOT shown to be an additively optimal
++in Mathlib's `Computability/PartrecCode.lean`). With fuel 1 every datum
++already has a program that prints it (`fuel_one_prints_everything`), so fuel
++is not a count of steps. The numbering is NOT shown to be an additively optimal
+ universal machine. The result is therefore "the least-index complexity of one
+ concrete numbering is uncomputable", not a statement about Kolmogorov
+ complexity up to an additive constant.
+@@ -80,9 +80,10 @@
+ recursively enumerable uniformly in (fuel, datum), while its negation is, and
+ for each single datum it is decidable (`permanent_decidable_per_datum`); no
+ computable waiting rule certifies permanence; zero interest now does not
+-exclude progress later; and progress occurs at arbitrarily late fuel. These
+-statements are ONE result, the uncomputability of `Kc` pushed through the
+-generic lemma, and they are counted once with Part A.
++exclude progress later; and progress occurs at arbitrarily late fuel. The
++negative statements here are ONE result, the uncomputability of `Kc` pushed
++through the generic lemma, and they are counted once with Part A; the two
++positive ones (the r.e. negation, the per-datum decider) are elementary.
+ 
+ PART C, THE FUEL-CHARGED COST IS COMPUTABLE (`KT_le`, `KT_isLeast`,
+ `min_fuelCost_computable`, `KT_computable`). The long version of the paper
+@@ -128,9 +129,9 @@
+ time-charged complexity is the classical fact about Levin's Kt (not consulted
+ at source). Machine-checked proofs of the uncomputability of Kolmogorov
+ complexity are reported in other systems: in HOL4, Catt and Norrish, "On
+-the Formalisation of Kolmogorov Complexity" (CPP 2021; abstract page fetched
++the Formalisation of Kolmogorov Complexity" (CPP; abstract page fetched
+ during scoping, proof source not consulted at source); in Coq, Forster, Kunze
+-and Lauermann, "Synthetic Kolmogorov Complexity in Coq" (ITP 2022; abstract
++and Lauermann, "Synthetic Kolmogorov Complexity in Coq" (ITP; abstract
+ page fetched during scoping, proof source not consulted at source); and in
+ Lean 4 a package listed on Reservoir, AlexeyMilovanov/kolmogorov_complexity,
+ which lists uncomputability results for natural-number complexity (listing
+@@ -174,7 +175,7 @@
+ best price can be worked out by a finite search, because a booking that is long
+ enough costs too much to be the best deal.
+ confidence: 74
+-breaks: "kitchen hours" are evaln fuel, a bound on the size of the inputs a sub-recipe is run on and on the depth of prec / rfind' unfolding, not minutes of work — with fuel 1 some recipe already delivers every dish; "no rule" means no single computable rule for all dishes at once, whereas for each single dish the day it comes right is a fixed fact; the catalogue is one particular numbering, not shown to be the most economical one, so the "first recipe" is a least index and not Kolmogorov complexity up to a constant; the silly fallback recipe is charged no kitchen time; and "this recipe" hides Kleene's recursion theorem, which is the real mathematics that makes the self-reference legitimate.
++breaks: "kitchen hours" are evaln fuel, a bound on the size of the inputs a sub-recipe is run on and on the depth of prec / rfind' unfolding, not minutes of work — with fuel 1 every dish already has a recipe that delivers it; "no rule" means no single computable rule for all dishes at once, whereas for each single dish the day it comes right is a fixed fact; the catalogue is one particular numbering, not shown to be the most economical one, so the "first recipe" is a least index and not Kolmogorov complexity up to a constant; the silly fallback recipe is charged no kitchen time; and "this recipe" hides Kleene's recursion theorem, which is the real mathematics that makes the self-reference legitimate.
+ <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+   <line x1="10" y1="8" x2="10" y2="70" stroke="var(--text3)"/>
+   <line x1="10" y1="70" x2="74" y2="70" stroke="var(--text3)"/>
+@@ -236,13 +237,14 @@
+ rule, and charging the bits of the fuel makes the cost computable again.
+ ## Main definitions  `Kc`, `bitLen`, `KcFuel`, `interest`, `UpperSemicomputable`,
+ `fuelCost`, `KT`, `codeInterp`, `idInterp`
+-## Main results      `no_computable_unbounded_lower_bound` (the one fixed-point argument);
++## Main results      Headline: `no_computable_unbounded_lower_bound` (the one fixed-point argument),
++`no_computable_finder_within_additive_bits`, `K_not_computable_of_simulates`. Also:
+ `Kc_not_computable`, `bitLen_Kc_not_computable` (derived from it);
+-`no_computable_finder_within_computable_slack`, `no_computable_finder_within_additive_bits`;
++`no_computable_finder_within_computable_slack`;
+ `KcFuel_primrec`, `KcFuel_eventually_eq`, `Kc_upperSemicomputable`;
+ `generic_modulus_iff_computable` and its instances `no_computable_boredom_time_any_observer`,
+-`permanent_not_re`, `not_permanent_re`, `no_computable_patience`, `plateau_before_progress`,
+-`late_interest`; `KT_le`, `KT_isLeast`, `min_fuelCost_computable`; `K_not_computable_of_simulates`,
++`permanent_not_re` (beside the elementary positive fact `not_permanent_re`),
++`no_computable_patience`, `plateau_before_progress`, `late_interest`; `KT_le`, `KT_isLeast`, `min_fuelCost_computable`;
+ `general_interpreter_mutant_false`, `K_codeInterp_off_image`.
+ ## Why this matters  Schmidhuber (2009) says in its Introduction that "there is
+ no general way of finding the shortest program computing any given data" and
+@@ -391,7 +393,12 @@
+     cannot be unbounded: by Kleene's second recursion theorem
+     (`Nat.Partrec.Code.fixed_point₂`) some code `c` searches for the first `x`
+     with `encode c < L x` and prints it, so `Kc x ≤ encode c < L x ≤ Kc x`.
+-    Textbook (Kolmogorov, Chaitin; not consulted at source). The three
++    The machine is Mathlib's `Nat.Partrec.Code` numbering run on input 0,
++    with the index as the program: `Kc` is the least-index complexity of
++    that one numbering, which is not shown to be additively optimal, so this
++    is not a theorem about Kolmogorov complexity up to a constant; no running
++    time or fuel enters. Textbook (Kolmogorov, Chaitin; not consulted at
++    source). The three
+     hypotheses are jointly unsatisfiable (that is the theorem) and each is
+     needed: dropping any one leaves a model (examples after
+     `computable_finder_exists`). Every uncomputability and undecidability
+@@ -526,7 +533,11 @@
+     constant `k`, no computable `g` returns for every datum a program whose bit
+     length is within `k` bits of the minimum over all programs for that datum
+     (`bitLen_Kc_is_min`). The instance `t n = 2 ^ (k + 1) * (n + 1)` of
+-    `no_computable_finder_within_computable_slack`. -/
++    `no_computable_finder_within_computable_slack`. Programs are indices in
++    Mathlib's `Nat.Partrec.Code` numbering run on input 0 and "bits" is
++    `bitLen` of an index, so the minimum is taken in one numbering, which is
++    not shown to be additively optimal; it is not Kolmogorov complexity up to
++    a constant, and no running time or fuel enters. -/
+ theorem no_computable_finder_within_additive_bits (k : ℕ) :
+     ¬ ∃ g : ℕ → ℕ, Computable g ∧
+       ∀ x, x ∈ eval (ofNat Code (g x)) 0 ∧ bitLen (g x) ≤ bitLen (Kc x) + k := by
+@@ -696,9 +707,9 @@
+       omega
+     omega
+ 
+-/-- Thin (name-trap check): with fuel `1` some program already prints EVERY
+-    datum (its `pair`-decomposition tree; such programs have unbounded size
+-    and run to completion). So `evaln`'s first argument is not a step count,
++/-- Thin (name-trap check): with fuel `1` EVERY datum already has a program
++    that prints it (its `pair`-decomposition tree; such programs have
++    unbounded size and run to completion). So `evaln`'s first argument is not a step count,
+     and from fuel `1` on the fallback clause of `printsWithinFuel` is no
+     longer needed for `KcFuel` to be well defined. Whether the fallback index
+     can still be the one selected at positive fuel is not checked. -/
+@@ -807,7 +818,7 @@
+     intro x
+     rw [Nat.rfind_dom]
+     obtain ⟨s, hs⟩ := hstab x
+-    exact ⟨s, by simpa using hs, fun _ => trivial⟩
++    exact ⟨s, by simpa using hs, fun _ => Part.some_dom _⟩
+   refine ⟨fun x =>
+       (Nat.rfind (fun s => (Part.some (@decide _ (inst (s, x))) : Part Bool))).get (hdomx x),
+     (Partrec.rfind hp).of_eq_tot (fun x => Part.get_mem (hdomx x)), fun x t ht => ?_⟩
+@@ -1355,7 +1366,10 @@
+     in-tree `UniversalInterpreter` structure carries no such field, so it has
+     to be assumed. Stated on `ℕ → ℕ` through the coding `d`, because the tree
+     has no `Primcodable (List UInt8)` instance and `Computable` cannot be
+-    stated on byte strings directly; sizes are program indices of `U`. -/
++    stated on byte strings directly; sizes are program indices of `U`, so the
++    complexity is the least-index complexity of `U`, and no additive
++    optimality of `U` or of the `Code` numbering is assumed or shown; no
++    running time or fuel enters. -/
+ theorem K_not_computable_of_simulates (U : UniversalInterpreter)
+     (d : ℕ → List UInt8) (hd : Function.Injective d)
+     (s : ℕ → ℕ) (hs : Computable s)

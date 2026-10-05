@@ -1,0 +1,18 @@
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m2_second_review_mutant_tmp.lean:320:2: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m2_second_review_mutant_tmp.lean:326:40: error: Application type mismatch: The argument
+  Eq.symm Kc_zero
+has type
+  1 = Kc 0
+but is expected to have type
+  0 = Kc ?m.27
+in the application
+  Eq.trans h (Eq.symm Kc_zero)
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m2_second_review_mutant_tmp.lean:326:59: error: Expected type must not contain metavariables
+  ¬1 = ?m.27
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m2_second_review_mutant_tmp.lean:1504:60: error: unsolved goals
+⊢ 1 = 0
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m2_second_review_mutant_tmp.lean:1529:0: error: Kc_zero contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m2_second_review_mutant_tmp.lean:1530:0: error: Kc_one_pos contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m2_second_review_mutant_tmp.lean:1616:0: error: assert_pure_kernel failed: 'PhysProof.KolmogorovUncomputable.Kc_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m2_second_review_mutant_tmp.lean:1617:0: error: assert_pure_kernel failed: 'PhysProof.KolmogorovUncomputable.Kc_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).

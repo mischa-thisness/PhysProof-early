@@ -1,0 +1,32 @@
+$ bash scripts/test-bound-widening.sh
+test-bound-widening: /tmp/tmp.7rJ7iPiQjo
+
+Case A — widen one bound (expect exit 1):
+  ok   — exit code is 1
+  ok   — names the widened bound
+  ok   — does not flag the tightened bound
+  ok   — does not flag the unchanged bound
+  ok   — reports an upper-bound widening
+
+Case B — tighten one bound only (expect exit 0):
+  ok   — exit code is 0
+  ok   — reports no widenings
+
+Case C — changed bound is not a rational literal (expect exit 2):
+  ok   — exit code is 2
+  ok   — reports a parse error
+  ok   — names the offending bound
+
+Case D — widen theoreticalBound:= and ⊆ Set.Icc forms (expect exit 1):
+  ok   — exit code is 1
+  ok   — names the widened field bound
+  ok   — names the widened subset bound
+  ok   — reports a lower-bound widening
+  ok   — reports an upper-bound widening
+
+Case E — insert an anonymous instance above another (expect exit 0):
+  ok   — exit code is 0
+  ok   — reports no widenings
+
+PASS — all assertions held.
+[exit 0]

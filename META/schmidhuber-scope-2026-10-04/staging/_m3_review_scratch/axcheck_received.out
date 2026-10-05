@@ -1,0 +1,79 @@
+bayesSurprise_mixJoint : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  bayesSurprise (mixJoint w K) x = infoGain w K x h
+H_mixJoint : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1), H (mixJoint w K) = H w + ∑ θ, w.prob θ * H (K θ)
+expected_bayesSurprise_eq_mutualInfo : ∀ (d : FinDist (?m.1 × ?m.2)),
+  ∑ a, d.fst.prob a * bayesSurprise d a = mutualInfo d
+klDivD_eq_zero_iff_of_ac : ∀ (p q : FinDist ?m.1),
+  (∀ (i : ?m.1), q.prob i = 0 → p.prob i = 0) → (klDivD p q = 0 ↔ p = q)
+mutualInfo_eq_zero_iff_indep : ∀ (d : FinDist (?m.1 × ?m.2)), mutualInfo d = 0 ↔ d = d.fst.prod d.snd
+boring_iff_live_hypotheses_agree : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  mutualInfo (mixJoint w K) = 0 ↔ ∀ (θ θ' : ?m.2), 0 < w.prob θ → 0 < w.prob θ' → K θ = K θ'
+interesting_iff_live_hypotheses_disagree : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  0 < mutualInfo (mixJoint w K) ↔ ∃ θ θ', 0 < w.prob θ ∧ 0 < w.prob θ' ∧ K θ ≠ K θ'
+boring_for_every_observer_iff : ∀ (p : FinDist ?m.1),
+  (∀ (d : FinDist (?m.1 × ?m.1)), d.fst = p → mutualInfo d = 0) ↔ H p = 0
+reveal_surprise_minus_model_cost : ∀ (p : FinDist ?m.1) (x : ?m.1),
+  0 < p.prob x → bayesSurprise (reveal p) x - infoContent (reveal p).snd x = 0
+def|PhysProof.InformationTheory.Bayes.bayesSurprise|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+def|PhysProof.InformationTheory.Bayes.bayesUpdate|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+def|PhysProof.InformationTheory.Bayes.condSnd|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+def|PhysProof.InformationTheory.Bayes.evidence|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+def|PhysProof.InformationTheory.Bayes.infoGain|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+def|PhysProof.InformationTheory.Bayes.mixJoint|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+def|PhysProof.InformationTheory.Bayes.reveal|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.H_fst_mixJoint_eq_mutualInfo_add_condEntropy|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.H_mixJoint|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.bayesSurprise_all_zero_iff_indep|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.bayesSurprise_all_zero_iff_mutualInfo_zero|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.bayesSurprise_eq_zero_iff|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.bayesSurprise_mixJoint_of_not_pos|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.bayesSurprise_mixJoint|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.bayesSurprise_nonneg|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.bayesSurprise_prod|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.bayesSurprise_reveal_eq_model_cost|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.bayesSurprise_reveal|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.bayesUpdate._proof_1|inNs=true|aux=true|doc=false|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.bayesUpdate._proof_2|inNs=true|aux=true|doc=false|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.bayesUpdate_const|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.bayesUpdate_eq_prior_of_const_on_support|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.boring_for_every_observer_iff|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.boring_for_every_observer_of_H_zero|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.boring_iff_live_hypotheses_agree|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.condSnd._proof_1|inNs=true|aux=true|doc=false|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.condSnd._proof_2|inNs=true|aux=true|doc=false|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.condSnd_mixJoint|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.evidence_bayesUpdate_pos|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.evidence_le_one|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.evidence_nonneg|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.exists_evidence_pos|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.expected_bayesSurprise_eq_mutualInfo._simp_1_1|inNs=true|aux=true|doc=false|axioms=[propext]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.expected_bayesSurprise_eq_mutualInfo._simp_1_2|inNs=true|aux=true|doc=false|axioms=[propext]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.expected_bayesSurprise_eq_mutualInfo._simp_1_3|inNs=true|aux=true|doc=false|axioms=[propext]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.expected_bayesSurprise_eq_mutualInfo._simp_1_4|inNs=true|aux=true|doc=false|axioms=[propext]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.expected_bayesSurprise_eq_mutualInfo._simp_1_5|inNs=true|aux=true|doc=false|axioms=[propext]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.expected_bayesSurprise_eq_mutualInfo._simp_1_6|inNs=true|aux=true|doc=false|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.expected_bayesSurprise_eq_mutualInfo._simp_1_7|inNs=true|aux=true|doc=false|axioms=[propext]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.expected_bayesSurprise_eq_mutualInfo|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.expected_infoContent_eq_expected_bayesSurprise_add_condEntropy|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.expected_infoGain_eq_mutualInfo|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.fst_mixJoint_prob|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.fst_reveal|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.infoGain_eq_zero_iff|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.infoGain_nonneg|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.interesting_iff_live_hypotheses_disagree|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.klDivD_eq_zero_iff_of_ac|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.mixJoint._proof_1|inNs=true|aux=true|doc=false|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.mixJoint._proof_2|inNs=true|aux=true|doc=false|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.mutualInfo_eq_zero_iff_indep|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.mutualInfo_mixJoint_const|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.mutualInfo_mixJoint_of_one_live|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.mutualInfo_reveal|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.pos_of_bayesUpdate_pos|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.predictive_surprise_zero_of_product_law|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.reveal_prob|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.reveal_prod_hypothesis_info_vs_predictive_surprise|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.reveal_surprise_minus_model_cost|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.reveal_two_part_code_length|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.snd_mixJoint|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+theorem|PhysProof.InformationTheory.Bayes.snd_reveal|inNs=true|aux=false|doc=true|axioms=[propext, Classical.choice, Quot.sound]|extra=[]
+SUMMARY publicTheorems=42 publicDefs=7 nonStandardAxiomDecls=0 outsideNamespace=0 publicWithoutDocstring=0 totalConstants=62

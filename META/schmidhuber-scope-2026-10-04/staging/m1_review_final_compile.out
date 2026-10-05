@@ -1,0 +1,18 @@
+totalProgress_eq_marginalCost_add_endpoints : ∀ (C : ℕ → ℕ → ?m.1) (n : ℕ),
+  totalProgress C n = ∑ t ∈ range n, marginalCost C t + C 0 0 - C n n
+compare_schedules : ∀ (C D : ℕ → ℕ → ?m.1) (n : ℕ),
+  D 0 0 = C 0 0 →
+    D n n = C n n → totalProgress D n - totalProgress C n = ∑ t ∈ range n, (marginalCost D t - marginalCost C t)
+procrastination_gap : ∀ (C : ℕ → ℕ → ?m.1) (n : ℕ),
+  totalProgress (lazySchedule C n) n - totalProgress C n = ∑ t ∈ range n, (C 0 (t + 1) - C 0 t - marginalCost C t)
+discount_reverses_for_every_gamma : ∀ (γ : ℝ),
+  0 < γ →
+    γ < 1 →
+      ∃ n C,
+        (∀ (s t : ℕ), 0 ≤ C s t) ∧
+          (∀ t < n, marginalCost C t ≤ C 0 (t + 1) - C 0 t) ∧
+            totalProgress C n < totalProgress (lazySchedule C n) n ∧
+              discountedProgress γ (lazySchedule C n) n < discountedProgress γ C n
+interestingness_pos_iff_neg_constant : ∀ (c : ℝ) (L : ℕ → ℝ) (t : ℕ),
+  L (t + 1) < L t → (0 < c * L (t + 1) - c * L t ↔ c < 0)
+EXIT 0 ELAPSED 3s (prescribed command)

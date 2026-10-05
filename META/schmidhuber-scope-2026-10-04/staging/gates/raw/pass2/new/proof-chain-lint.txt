@@ -1,0 +1,32 @@
+$ python3 scripts/proof-chain-lint.py
+=== Proof Chain Lint (14 steps) ===
+
+No mismatches found.
+
+ADVISORIES (3) — sorry-free and genuine, but axiom-backed:
+------------------------------------------------------------------------
+  Lattice Gauge Theory (Physics.QFT.Constructive.LatticeGaugeTheory)
+    `proved` via genuine `wilsonAction_gauge_invariant`, but the node's axiom closure holds 1: transferMatrix_spectral_square_root_exists
+  Cluster Expansion (Physics.QFT.Constructive.ClusterExpansion)
+    status `partial` while `cluster_expansion_convergence` is genuine, the file is sorry-free and the axiom closure is empty — confirm the modesty is about unproved CONTENT, not stale bookkeeping
+  Bakry-Emery Curvature (Algebra.LieGroup.MatrixLieGroup)
+    `proved` via genuine `bakryEmeryCurvature_SUN`, but the node's axiom closure holds 1: su_n_simply_connected_axiom
+
+CONSISTENT (14):
+  Lattice Gauge Theory
+  Transfer Matrix
+  Cluster Expansion
+  Thermodynamic Limit
+  Renormalization Group
+  Continuum Limit
+  Wick Rotation
+  OS Reconstruction
+  Non-Triviality
+  Mass Gap
+  2D Yang-Mills Validation
+  Bakry-Emery Curvature
+  KP Margin
+  Split Property + Petz Recovery
+
+Total: 0 mismatches, 14 consistent, 3 advisory
+[exit 0]

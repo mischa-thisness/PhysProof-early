@@ -1,0 +1,23 @@
+'PhysProof.SchmidhuberScope.C15.finiteSpectrumHasGap_closed_form' depends on axioms: [propext, Quot.sound]
+'PhysProof.SchmidhuberScope.C15.hasGap_eq_gapFromPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C15.bfRun_addTail' depends on axioms: [propext, Quot.sound]
+30
+102
+'PhysProof.SchmidhuberScope.C15.finiteSpectrumHasGap_closed_form' depends on axioms: [propext, Quot.sound]
+'PhysProof.SchmidhuberScope.C15.hasGap_eq_gapFromPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C15.bfRun_inputBuf_nil' depends on axioms: [propext, Quot.sound]
+'PhysProof.SchmidhuberScope.C15.bfExecOne_addTail' depends on axioms: [propext, Quot.sound]
+'PhysProof.SchmidhuberScope.C15.bfRun_addTail' depends on axioms: [propext, Quot.sound]
+'PhysProof.SchmidhuberScope.C15.shortGapDetector_correct_on_shortTapes' depends on axioms: [propext]
+'PhysProof.SchmidhuberScope.C15.shortGapDetector_fourTapes' depends on axioms: [propext]
+'PhysProof.SchmidhuberScope.C15.shortGapDetector_correct_of_vals' depends on axioms: [propext, Quot.sound]
+'PhysProof.SchmidhuberScope.C15.shortGapDetector_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C15.it_from_bit_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C15.it_from_bit_short_fuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C15.shortGapDetector_iff_gapDetectorUnaryAST' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SchmidhuberScope.C15.shortGapDetector_wrong_off_alphabet' depends on axioms: [propext]
+'PhysProof.SchmidhuberScope.C15.shortGapDetector_fuel_200_insufficient' does not depend on any axioms
+'PhysProof.SchmidhuberScope.C15.it_from_bit_short_both_verdicts' does not depend on any axioms
+timeout 300 lake env lean -DmaxHeartbeats=500000 -DautoImplicit=false    3.84s user 0.44s system 153% cpu 2.788 total

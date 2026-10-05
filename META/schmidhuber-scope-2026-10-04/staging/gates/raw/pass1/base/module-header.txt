@@ -1,0 +1,833 @@
+$ python3 scripts/check-module-header.py --verbose --limit 1000
+check-module-header — LEI A5 module-header convention (report-only)
+  population: 449 .lean files under /tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/gatetree_base/PhysProof
+  classification:
+    ABSENT             44  (9.8%)
+    PRESENT_LATE      296  (65.9%)
+    PRESENT_PARTIAL   106  (23.6%)
+    CONFORMING          3  (0.7%)
+  position of the first /-!:
+    header_preamble     251
+    after_first_decl     61
+    header               49
+    after_imports        44
+    absent               44
+  of the 300 in header position, 109 open `# Title` (a module header) and 191 open `##…`/nothing (a section header that merely sits early)
+  a further 6 files DO have a `# Title` module doc but something is in front of it (the lift's easiest cases); 58 titles are a dotted module path, not words
+  median line 143 (absolute) / 11 lines after the last import
+  sections present, of 405 files with a /-!:
+    title               115
+    one_line_answer       3
+    main_definitions     31
+    main_results         20
+    why_matters           3
+    where_breaks          3
+    Provenance:           3
+  @dashboard --- body carries exposition in 291 files (A5's lift population)
+
+  cross-check against the LEI audit's published numbers:
+    [DRIFT] population of .lean files: audit 399, measured 449
+        tree grew since the audit run; every other number moves with it
+    [CONFIRMED] files whose first /-! is within line 40: audit 1, measured 2
+        TRUE BUT MISLEADING as stated ('only 1 file OPENS with a /-!'): absolute line 40 is unreachable because @dashboard/NARRATIVE/PLAIN blocks sit above the imports in 442 files. Measured relative to the imports, 94 files carry the /-! within 5 lines of the last import.
+    [CONFIRMED] median line of the first /-!: audit 143, measured 143
+        the median OFFSET after the last import is 11 lines — the absolute median is dominated by the pre-import comment bulk
+    [CONFIRMED] files with no /-! at all: audit 42, measured 44
+        A5's author-fresh population
+    [REFUTED] files carrying exposition in the @dashboard --- body: audit 270, measured 291
+        A5's lift-not-author population
+    [PARTIAL] files matching the template's LITERAL position (after imports AND before @dashboard): audit None, measured 4
+        a /-! is a Lean COMMAND, so the grammar forbids it above an import (measured: 0 files have one there); @dashboard sits above the imports in 442 files, so the literal ordering needs @dashboard moved too — which A5 does not propose
+
+  ABSENT — 44 files, first 44:
+    PhysProof/Analysis/Distribution/OVDAdjointCounterexample.lean  (first /-! None, first decl 135)
+    PhysProof/Analysis/Distribution/SchwartzSpace.lean  (first /-! None, first decl 131)
+    PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean  (first /-! None, first decl 177)
+    PhysProof/Analysis/HilbertSchmidt.lean  (first /-! None, first decl 178)
+    PhysProof/Analysis/Matrix/KroneckerMulVec.lean  (first /-! None, first decl 59)
+    PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean  (first /-! None, first decl 57)
+    PhysProof/Analysis/UnboundedOperator/Adjoint.lean  (first /-! None, first decl 185)
+    PhysProof/Analysis/UnboundedOperator/Basic.lean  (first /-! None, first decl 169)
+    PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean  (first /-! None, first decl 91)
+    PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean  (first /-! None, first decl 76)
+    PhysProof/Analysis/UnboundedOperator/DiagonalGapOnHilbertBasis.lean  (first /-! None, first decl 82)
+    PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean  (first /-! None, first decl 98)
+    PhysProof/Analysis/UnboundedOperator/HilleYosida.lean  (first /-! None, first decl 136)
+    PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean  (first /-! None, first decl None)
+    PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean  (first /-! None, first decl 136)
+    PhysProof/Analysis/UnboundedOperator/Semigroup.lean  (first /-! None, first decl 181)
+    PhysProof/Analysis/UnboundedOperator/Spectrum.lean  (first /-! None, first decl 172)
+    PhysProof/Foundations/ComputableAnalysis/NeuralGapAxiomAudit.lean  (first /-! None, first decl None)
+    PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean  (first /-! None, first decl 120)
+    PhysProof/Geometry/FiberBundle/BracketExtraction.lean  (first /-! None, first decl 73)
+    PhysProof/Geometry/FiberBundle/ConnectionKernelAudit.lean  (first /-! None, first decl None)
+    PhysProof/Geometry/FiberBundle/DerivativeExtraction.lean  (first /-! None, first decl 57)
+    PhysProof/Geometry/FiberBundle/GaugeQuotient.lean  (first /-! None, first decl 122)
+    PhysProof/Geometry/FiberBundle/SecondOrderExpansion.lean  (first /-! None, first decl 56)
+    PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean  (first /-! None, first decl 70)
+    PhysProof/Mathlib/MatrixMeasurableSpace.lean  (first /-! None, first decl 41)
+    PhysProof/Physics/CondensedMatter/BlochTheory.lean  (first /-! None, first decl 174)
+    PhysProof/Physics/CondensedMatter/CrystalLattice.lean  (first /-! None, first decl 168)
+    PhysProof/Physics/CondensedMatter/TightBinding.lean  (first /-! None, first decl 185)
+    PhysProof/Physics/QFT/Axioms/CausalStructure.lean  (first /-! None, first decl 126)
+    PhysProof/Physics/QFT/Constructive/LatticeLimit.lean  (first /-! None, first decl 112)
+    PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean  (first /-! None, first decl 60)
+    PhysProof/Physics/QFT/Constructive/TransferMatrixKernelAudit.lean  (first /-! None, first decl None)
+    PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean  (first /-! None, first decl 49)
+    PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean  (first /-! None, first decl 155)
+    PhysProof/Physics/Quantum/Pauli.lean  (first /-! None, first decl 101)
+    PhysProof/Targets/CapstoneVacuityAudit.lean  (first /-! None, first decl None)
+    PhysProof/Targets/ItFromBitUAT.lean  (first /-! None, first decl 162)
+    PhysProof/Targets/SpectralGapHierarchy.lean  (first /-! None, first decl 167)
+    PhysProof/Util/AssertNotAxiom.lean  (first /-! None, first decl 98)
+    PhysProof/Util/AssertNotVacuous.lean  (first /-! None, first decl 89)
+    PhysProof/Util/AssertPureKernel.lean  (first /-! None, first decl None)
+    PhysProof/Util/AxiomCarriers.lean  (first /-! None, first decl 147)
+    PhysProof/Util/AxiomCooccurrence.lean  (first /-! None, first decl 127)
+  PRESENT_LATE — 296 files, first 296:
+    PhysProof/Algebra/LieGroup/CompactSimple.lean  (first /-! 225, first decl 245)
+    PhysProof/Algebra/LieGroup/MatrixLieGroup.lean  (first /-! 141, first decl 145)
+    PhysProof/Algebra/LieGroup/Representations.lean  (first /-! 152, first decl 232)
+    PhysProof/Algebra/LieGroup/SOConnectivity.lean  (first /-! 85, first decl 115)
+    PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean  (first /-! 77, first decl 92)
+    PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean  (first /-! 272, first decl 178)
+    PhysProof/Analysis/Distribution/TemperedDistribution.lean  (first /-! 357, first decl 173)
+    PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean  (first /-! 252, first decl 198)
+    PhysProof/Analysis/Hermitian/CauchyInterlacing.lean  (first /-! 74, first decl 77)
+    PhysProof/Analysis/Matrix/DeterminantDerivative.lean  (first /-! 131, first decl 142)
+    PhysProof/Analysis/PerronFrobenius.lean  (first /-! 160, first decl 126)
+    PhysProof/Analysis/SpectralGap/CorrelationDecay.lean  (first /-! 271, first decl 197)
+    PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean  (first /-! 94, first decl 105)
+    PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean  (first /-! 57, first decl 68)
+    PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean  (first /-! 129, first decl 143)
+    PhysProof/Analysis/SpectralTheory/PVMBridge.lean  (first /-! 382, first decl 219)
+    PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean  (first /-! 167, first decl 131)
+    PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean  (first /-! 89, first decl 101)
+    PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean  (first /-! 108, first decl 189)
+    PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean  (first /-! 97, first decl 105)
+    PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean  (first /-! 112, first decl 120)
+    PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean  (first /-! 146, first decl 150)
+    PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean  (first /-! 206, first decl 211)
+    PhysProof/Analysis/UnboundedOperator/BorelPVM.lean  (first /-! 335, first decl 120)
+    PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean  (first /-! 127, first decl 135)
+    PhysProof/Analysis/UnboundedOperator/Closure.lean  (first /-! 90, first decl 94)
+    PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean  (first /-! 114, first decl 119)
+    PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean  (first /-! 85, first decl 91)
+    PhysProof/Analysis/UnboundedOperator/DiagonalCPTInstance.lean  (first /-! 127, first decl 135)
+    PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean  (first /-! 83, first decl 88)
+    PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean  (first /-! 133, first decl 146)
+    PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean  (first /-! 118, first decl 122)
+    PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean  (first /-! 109, first decl 107)
+    PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean  (first /-! 81, first decl 85)
+    PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean  (first /-! 123, first decl 130)
+    PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean  (first /-! 108, first decl 114)
+    PhysProof/Analysis/UnboundedOperator/DiagonalPointSpectrum.lean  (first /-! 125, first decl 140)
+    PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean  (first /-! 143, first decl 149)
+    PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean  (first /-! 95, first decl 101)
+    PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean  (first /-! 228, first decl 238)
+    PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean  (first /-! 256, first decl 261)
+    PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean  (first /-! 94, first decl 98)
+    PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean  (first /-! 98, first decl 105)
+    PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean  (first /-! 1852, first decl 98)
+    PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean  (first /-! 87, first decl 96)
+    PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean  (first /-! 94, first decl 444)
+    PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean  (first /-! 252, first decl 149)
+    PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean  (first /-! 748, first decl 198)
+    PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean  (first /-! 1421, first decl 216)
+    PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean  (first /-! 81, first decl 88)
+    PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean  (first /-! 79, first decl 89)
+    PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean  (first /-! 107, first decl 113)
+    PhysProof/Analysis/UnboundedOperator/UnitaryConjugation.lean  (first /-! 104, first decl 110)
+    PhysProof/Axioms/MathLibDebt.lean  (first /-! 170, first decl 179)
+    PhysProof/Bridge/QuantumInfoBridge.lean  (first /-! 150, first decl 169)
+    PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean  (first /-! 165, first decl 197)
+    PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean  (first /-! 144, first decl 159)
+    PhysProof/Foundations/CellularAutomata.lean  (first /-! 148, first decl 161)
+    PhysProof/Foundations/Cognition/A2Constraint.lean  (first /-! 64, first decl 74)
+    PhysProof/Foundations/Cognition/AppraisalSurprisal.lean  (first /-! 73, first decl 82)
+    PhysProof/Foundations/Cognition/BisimUndecidable.lean  (first /-! 66, first decl 76)
+    PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean  (first /-! 107, first decl 123)
+    PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean  (first /-! 148, first decl 169)
+    PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean  (first /-! 109, first decl 127)
+    PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean  (first /-! 101, first decl 113)
+    PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean  (first /-! 104, first decl 205)
+    PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean  (first /-! 123, first decl 131)
+    PhysProof/Foundations/ComputableAnalysis/SturmCount.lean  (first /-! 352, first decl 81)
+    PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean  (first /-! 177, first decl 198)
+    PhysProof/Foundations/ConstructorTheory/InformationMedium.lean  (first /-! 149, first decl 168)
+    PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean  (first /-! 145, first decl 155)
+    PhysProof/Foundations/ConstructorTheory/Task.lean  (first /-! 144, first decl 158)
+    PhysProof/Foundations/Convention.lean  (first /-! 122, first decl 150)
+    PhysProof/Foundations/Holography/AreaTheorem.lean  (first /-! 142, first decl 153)
+    PhysProof/Foundations/Holography/AreaTheoremGW250114.lean  (first /-! 124, first decl 134)
+    PhysProof/Foundations/Holography/BekensteinBousso.lean  (first /-! 172, first decl 189)
+    PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean  (first /-! 219, first decl 120)
+    PhysProof/Foundations/InformationTheory/JointDistribution.lean  (first /-! 103, first decl 109)
+    PhysProof/Foundations/InformationTheory/LossUniqueness.lean  (first /-! 339, first decl 132)
+    PhysProof/Foundations/InformationTheory/ShannonEntropy.lean  (first /-! 261, first decl 108)
+    PhysProof/Foundations/InformationTheory/SourceCoding.lean  (first /-! 248, first decl 114)
+    PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean  (first /-! 170, first decl 176)
+    PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean  (first /-! 186, first decl 208)
+    PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean  (first /-! 195, first decl 198)
+    PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean  (first /-! 166, first decl 181)
+    PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean  (first /-! 203, first decl 221)
+    PhysProof/Foundations/ItFromBit/Brainfuck.lean  (first /-! 162, first decl 260)
+    PhysProof/Foundations/ItFromBit/Compiler.lean  (first /-! 125, first decl 132)
+    PhysProof/Foundations/ItFromBit/GapCorrectness.lean  (first /-! 163, first decl 169)
+    PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean  (first /-! 95, first decl 151)
+    PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean  (first /-! 87, first decl 127)
+    PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean  (first /-! 93, first decl 144)
+    PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean  (first /-! 92, first decl 125)
+    PhysProof/Foundations/ItFromBit/GapDetector.lean  (first /-! 171, first decl 175)
+    PhysProof/Foundations/ItFromBit/Interpreter.lean  (first /-! 129, first decl 138)
+    PhysProof/Foundations/ItFromBit/ItFromBit.lean  (first /-! 141, first decl 154)
+    PhysProof/Foundations/ItFromBit/RegisterMachine.lean  (first /-! 124, first decl 144)
+    PhysProof/Foundations/ItFromBit/TuringComplete.lean  (first /-! 171, first decl 181)
+    PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean  (first /-! 140, first decl 155)
+    PhysProof/Foundations/Metatheory/Soundness.lean  (first /-! 146, first decl 184)
+    PhysProof/Foundations/Metatheory/VExpr.lean  (first /-! 148, first decl 215)
+    PhysProof/Foundations/PhysicalConstants.lean  (first /-! 146, first decl 152)
+    PhysProof/Foundations/Pregeometry/Triangle.lean  (first /-! 148, first decl 165)
+    PhysProof/Foundations/Probability/BornRuleFromBits.lean  (first /-! 180, first decl 195)
+    PhysProof/Foundations/Probability/MartinLofRandomness.lean  (first /-! 141, first decl 150)
+    PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean  (first /-! 110, first decl 119)
+    PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean  (first /-! 92, first decl 98)
+    PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean  (first /-! 138, first decl 174)
+    PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean  (first /-! 170, first decl 182)
+    PhysProof/Foundations/QuantumDarwinism/DiagonalEnergy.lean  (first /-! 87, first decl 93)
+    PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean  (first /-! 110, first decl 114)
+    PhysProof/Foundations/QuantumDarwinism/Einselection.lean  (first /-! 175, first decl 189)
+    PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean  (first /-! 93, first decl 103)
+    PhysProof/Foundations/QuantumDarwinism/Envariance.lean  (first /-! 180, first decl 191)
+    PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean  (first /-! 87, first decl 126)
+    PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean  (first /-! 104, first decl 125)
+    PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean  (first /-! 112, first decl 144)
+    PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean  (first /-! 129, first decl 182)
+    PhysProof/Foundations/QuantumDarwinism/Redundancy.lean  (first /-! 166, first decl 202)
+    PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean  (first /-! 184, first decl 192)
+    PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean  (first /-! 173, first decl 193)
+    PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean  (first /-! 100, first decl 117)
+    PhysProof/Foundations/ReversibleComputation.lean  (first /-! 146, first decl 165)
+    PhysProof/Foundations/TrianglePattern.lean  (first /-! 48, first decl 121)
+    PhysProof/Foundations/Units.lean  (first /-! 498, first decl 125)
+    PhysProof/Geometry/FiberBundle/AssociatedBundle.lean  (first /-! 152, first decl 164)
+    PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean  (first /-! 94, first decl 106)
+    PhysProof/Geometry/FiberBundle/Connection.lean  (first /-! 143, first decl 155)
+    PhysProof/Geometry/FiberBundle/CrossChartLift.lean  (first /-! 108, first decl 120)
+    PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean  (first /-! 73, first decl 78)
+    PhysProof/Geometry/FiberBundle/Curvature.lean  (first /-! 171, first decl 183)
+    PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean  (first /-! 98, first decl 107)
+    PhysProof/Geometry/FiberBundle/GaugeTransformation.lean  (first /-! 145, first decl 150)
+    PhysProof/Geometry/FiberBundle/GeneralC1Assembly.lean  (first /-! 81, first decl 91)
+    PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean  (first /-! 106, first decl 116)
+    PhysProof/Geometry/FiberBundle/HolonomyRateSharp.lean  (first /-! 58, first decl 64)
+    PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean  (first /-! 99, first decl 120)
+    PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean  (first /-! 293, first decl 164)
+    PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean  (first /-! 152, first decl 164)
+    PhysProof/Geometry/FiberBundle/KillingForm.lean  (first /-! 111, first decl 115)
+    PhysProof/Geometry/FiberBundle/LocalTriviality.lean  (first /-! 270, first decl 298)
+    PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean  (first /-! 234, first decl 148)
+    PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean  (first /-! 228, first decl 123)
+    PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean  (first /-! 105, first decl 62)
+    PhysProof/Geometry/FiberBundle/PlaquetteModel.lean  (first /-! 60, first decl 63)
+    PhysProof/Geometry/FiberBundle/PrincipalBundle.lean  (first /-! 193, first decl 172)
+    PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean  (first /-! 201, first decl 65)
+    PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean  (first /-! 119, first decl 126)
+    PhysProof/Geometry/FiberBundle/UnitaryBundleLiftStatementAudit.lean  (first /-! 79, first decl 90)
+    PhysProof/Geometry/Riemannian/HodgeStar.lean  (first /-! 172, first decl 169)
+    PhysProof/Mathlib/HilbertTensorProduct.lean  (first /-! 128, first decl 153)
+    PhysProof/Mathlib/SymMapDescent.lean  (first /-! 98, first decl 104)
+    PhysProof/Physics/Classical/Hamiltonian.lean  (first /-! 161, first decl 169)
+    PhysProof/Physics/Classical/Lagrangian.lean  (first /-! 150, first decl 155)
+    PhysProof/Physics/Classical/Maxwell.lean  (first /-! 145, first decl 148)
+    PhysProof/Physics/Classical/Noether.lean  (first /-! 157, first decl 167)
+    PhysProof/Physics/Classical/YangMillsClassical.lean  (first /-! 210, first decl 218)
+    PhysProof/Physics/CondensedMatter/BCSGapRatio.lean  (first /-! 165, first decl 82)
+    PhysProof/Physics/CondensedMatter/BandGap.lean  (first /-! 193, first decl 206)
+    PhysProof/Physics/CondensedMatter/JosephsonRelation.lean  (first /-! 93, first decl 100)
+    PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean  (first /-! 134, first decl 101)
+    PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean  (first /-! 116, first decl 106)
+    PhysProof/Physics/Cosmology/CyclicUniverse/CommensurabilityOrigin.lean  (first /-! 98, first decl 104)
+    PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean  (first /-! 160, first decl 92)
+    PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean  (first /-! 86, first decl 100)
+    PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean  (first /-! 78, first decl 82)
+    PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean  (first /-! 118, first decl 104)
+    PhysProof/Physics/Cosmology/CyclicUniverse/TimeSymmetry.lean  (first /-! 139, first decl 90)
+    PhysProof/Physics/GUT/AnomalyCancellation.lean  (first /-! 151, first decl 177)
+    PhysProof/Physics/GUT/CouplingUnification.lean  (first /-! 144, first decl 165)
+    PhysProof/Physics/GUT/GeorgiGlashow.lean  (first /-! 146, first decl 123)
+    PhysProof/Physics/GUT/PatiSalam.lean  (first /-! 113, first decl 126)
+    PhysProof/Physics/GUT/Spin10Model.lean  (first /-! 110, first decl 150)
+    PhysProof/Physics/GUT/StandardModelGroup.lean  (first /-! 110, first decl 129)
+    PhysProof/Physics/GUT/SymmetryBreaking.lean  (first /-! 130, first decl 146)
+    PhysProof/Physics/QFT/Axioms/CausalMixin.lean  (first /-! 120, first decl 127)
+    PhysProof/Physics/QFT/Axioms/HaagKastler.lean  (first /-! 196, first decl 213)
+    PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean  (first /-! 215, first decl 109)
+    PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean  (first /-! 165, first decl 178)
+    PhysProof/Physics/QFT/Axioms/PoincareGroup.lean  (first /-! 148, first decl 130)
+    PhysProof/Physics/QFT/Axioms/Reconstruction.lean  (first /-! 218, first decl 211)
+    PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean  (first /-! 284, first decl 293)
+    PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean  (first /-! 170, first decl 200)
+    PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean  (first /-! 382, first decl 175)
+    PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean  (first /-! 114, first decl 81)
+    PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean  (first /-! 172, first decl 73)
+    PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean  (first /-! 48, first decl 56)
+    PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean  (first /-! 604, first decl 245)
+    PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean  (first /-! 109, first decl 118)
+    PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean  (first /-! 89, first decl 96)
+    PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean  (first /-! 73, first decl 79)
+    PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean  (first /-! 64, first decl 69)
+    PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean  (first /-! 86, first decl 94)
+    PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean  (first /-! 70, first decl 72)
+    PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean  (first /-! 454, first decl 155)
+    PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean  (first /-! 149, first decl 157)
+    PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean  (first /-! 168, first decl 191)
+    PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean  (first /-! 146, first decl 137)
+    PhysProof/Physics/QFT/Constructive/TransferMatrix.lean  (first /-! 374, first decl 136)
+    PhysProof/Physics/QFT/Constructive/WickRotation.lean  (first /-! 180, first decl 218)
+    PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean  (first /-! 53, first decl 63)
+    PhysProof/Physics/QFT/FreeField/FockSpace.lean  (first /-! 206, first decl 255)
+    PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean  (first /-! 99, first decl None)
+    PhysProof/Physics/QFT/FreeField/ScalarField.lean  (first /-! 256, first decl 261)
+    PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean  (first /-! 152, first decl 174)
+    PhysProof/Physics/Quantum/BekensteinBound.lean  (first /-! 183, first decl 203)
+    PhysProof/Physics/Quantum/BellTheorem.lean  (first /-! 123, first decl 134)
+    PhysProof/Physics/Quantum/BuzekHillery.lean  (first /-! 150, first decl 129)
+    PhysProof/Physics/Quantum/CloningOptimality.lean  (first /-! 123, first decl 110)
+    PhysProof/Physics/Quantum/DirichletBox.lean  (first /-! 92, first decl 96)
+    PhysProof/Physics/Quantum/HarmonicOscillator.lean  (first /-! 213, first decl 221)
+    PhysProof/Physics/Quantum/HilbertSpaceQM.lean  (first /-! 132, first decl 138)
+    PhysProof/Physics/Quantum/MandelstamTammConstant.lean  (first /-! 145, first decl 101)
+    PhysProof/Physics/Quantum/MerminGHZ.lean  (first /-! 86, first decl 75)
+    PhysProof/Physics/Quantum/SchrodingerEquation.lean  (first /-! 157, first decl 174)
+    PhysProof/Physics/Quantum/TsirelsonBound.lean  (first /-! 99, first decl 76)
+    PhysProof/Targets/ConstructiveProofChain.lean  (first /-! 155, first decl 219)
+    PhysProof/Targets/DigitalPhysicsBootstrap.lean  (first /-! 252, first decl 346)
+    PhysProof/Targets/GrandUnification.lean  (first /-! 117, first decl 139)
+    PhysProof/Targets/ItFromBitBridge.lean  (first /-! 157, first decl 152)
+    PhysProof/Targets/MassGapFromLattice.lean  (first /-! 213, first decl 216)
+    PhysProof/Targets/MassGapFromOS.lean  (first /-! 167, first decl 182)
+    PhysProof/Targets/NeuralVerification.lean  (first /-! 169, first decl 215)
+    PhysProof/Targets/RiemannHypothesis.lean  (first /-! 324, first decl 199)
+    PhysProof/Targets/SpectralGapUndecidability.lean  (first /-! 234, first decl 250)
+    PhysProof/Targets/YangMillsMassGap.lean  (first /-! 211, first decl 223)
+    PhysProof/Validation/AwarenessTest.lean  (first /-! 184, first decl 193)
+    PhysProof/Validation/CollectiveComputationTest.lean  (first /-! 159, first decl 169)
+    PhysProof/Validation/CondensedMatter/CasimirQHETest.lean  (first /-! 162, first decl 168)
+    PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean  (first /-! 224, first decl 236)
+    PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean  (first /-! 318, first decl 327)
+    PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean  (first /-! 217, first decl 223)
+    PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean  (first /-! 232, first decl 240)
+    PhysProof/Validation/CondensedMatter/JosephsonTest.lean  (first /-! 199, first decl 205)
+    PhysProof/Validation/CondensedMatter/SuperconductorTest.lean  (first /-! 188, first decl 194)
+    PhysProof/Validation/Consistency.lean  (first /-! 99, first decl 113)
+    PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean  (first /-! 196, first decl 205)
+    PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean  (first /-! 221, first decl 227)
+    PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean  (first /-! 149, first decl 154)
+    PhysProof/Validation/CosmologyGravity/CMBTest.lean  (first /-! 209, first decl 159)
+    PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean  (first /-! 170, first decl 176)
+    PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean  (first /-! 190, first decl 155)
+    PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean  (first /-! 357, first decl 217)
+    PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean  (first /-! 193, first decl 198)
+    PhysProof/Validation/CrossValidation.lean  (first /-! 122, first decl 140)
+    PhysProof/Validation/DigitalTest.lean  (first /-! 226, first decl 153)
+    PhysProof/Validation/Falsifiability.lean  (first /-! 101, first decl 125)
+    PhysProof/Validation/FundamentalConstantsTest.lean  (first /-! 202, first decl 208)
+    PhysProof/Validation/HeisenbergMetrologyTest.lean  (first /-! 289, first decl 299)
+    PhysProof/Validation/InformationEngineTest.lean  (first /-! 221, first decl 227)
+    PhysProof/Validation/InformationTheoryBenchmarksTest.lean  (first /-! 227, first decl 244)
+    PhysProof/Validation/LandauerTest.lean  (first /-! 193, first decl 166)
+    PhysProof/Validation/Measurement.lean  (first /-! 127, first decl 143)
+    PhysProof/Validation/MutationTest.lean  (first /-! 155, first decl 160)
+    PhysProof/Validation/PageWoottersTimeEmergenceTest.lean  (first /-! 210, first decl 218)
+    PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean  (first /-! 195, first decl 218)
+    PhysProof/Validation/ParticlePhysics/BellTest.lean  (first /-! 199, first decl 205)
+    PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean  (first /-! 162, first decl 166)
+    PhysProof/Validation/ParticlePhysics/CPViolationTest.lean  (first /-! 182, first decl 197)
+    PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean  (first /-! 176, first decl 225)
+    PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean  (first /-! 148, first decl 155)
+    PhysProof/Validation/ParticlePhysics/GUTTest.lean  (first /-! 330, first decl 156)
+    PhysProof/Validation/ParticlePhysics/GlueballTest.lean  (first /-! 200, first decl 212)
+    PhysProof/Validation/ParticlePhysics/HiggsTest.lean  (first /-! 191, first decl 139)
+    PhysProof/Validation/ParticlePhysics/LambShiftTest.lean  (first /-! 160, first decl 166)
+    PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean  (first /-! 143, first decl 148)
+    PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean  (first /-! 201, first decl 153)
+    PhysProof/Validation/ParticlePhysics/QCDTest.lean  (first /-! 225, first decl 163)
+    PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean  (first /-! 182, first decl 203)
+    PhysProof/Validation/ParticlePhysics/SpectralTest.lean  (first /-! 167, first decl 191)
+    PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean  (first /-! 157, first decl 161)
+    PhysProof/Validation/ParticlePhysics/WBosonTest.lean  (first /-! 223, first decl 156)
+    PhysProof/Validation/ParticleZooTest.lean  (first /-! 292, first decl 298)
+    PhysProof/Validation/QuantumCloningTest.lean  (first /-! 300, first decl 311)
+    PhysProof/Validation/QuantumGravity/BekensteinTest.lean  (first /-! 173, first decl 183)
+    PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean  (first /-! 186, first decl 189)
+    PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean  (first /-! 220, first decl 227)
+    PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean  (first /-! 194, first decl 200)
+    PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean  (first /-! 160, first decl 166)
+    PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean  (first /-! 207, first decl 214)
+    PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean  (first /-! 169, first decl 179)
+    PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean  (first /-! 192, first decl 199)
+    PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean  (first /-! 229, first decl 238)
+    PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean  (first /-! 192, first decl 205)
+    PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean  (first /-! 208, first decl 215)
+    PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean  (first /-! 212, first decl 219)
+    PhysProof/Validation/QuantumInfo/HOMDipTest.lean  (first /-! 171, first decl 178)
+    PhysProof/Validation/QuantumInfo/MerminGHZTest.lean  (first /-! 187, first decl 194)
+    PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean  (first /-! 248, first decl 259)
+    PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean  (first /-! 120, first decl 130)
+    PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean  (first /-! 204, first decl 210)
+    PhysProof/Validation/QuantumInfo/TeleportationTest.lean  (first /-! 202, first decl 144)
+    PhysProof/Validation/QuantumSpeedLimitTest.lean  (first /-! 197, first decl 203)
+    PhysProof/Validation/SolarComputeTest.lean  (first /-! 161, first decl 166)
+    PhysProof/Validation/TestablePrediction.lean  (first /-! 114, first decl 132)
+    PhysProof/Validation/UltimateLaptopTest.lean  (first /-! 183, first decl 190)
+
+  ABSENT         PhysProof/Analysis/Distribution/OVDAdjointCounterexample.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/Distribution/SchwartzSpace.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/HilbertSchmidt.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/Matrix/KroneckerMulVec.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/UnboundedOperator/Adjoint.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/UnboundedOperator/Basic.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/UnboundedOperator/DiagonalGapOnHilbertBasis.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/UnboundedOperator/HilleYosida.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/UnboundedOperator/Semigroup.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Analysis/UnboundedOperator/Spectrum.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Foundations/ComputableAnalysis/NeuralGapAxiomAudit.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Geometry/FiberBundle/BracketExtraction.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Geometry/FiberBundle/ConnectionKernelAudit.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Geometry/FiberBundle/DerivativeExtraction.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Geometry/FiberBundle/GaugeQuotient.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Geometry/FiberBundle/SecondOrderExpansion.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Mathlib/MatrixMeasurableSpace.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Physics/CondensedMatter/BlochTheory.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Physics/CondensedMatter/CrystalLattice.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Physics/CondensedMatter/TightBinding.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Physics/QFT/Axioms/CausalStructure.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Physics/QFT/Constructive/LatticeLimit.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Physics/QFT/Constructive/TransferMatrixKernelAudit.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Physics/Quantum/Pauli.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Targets/CapstoneVacuityAudit.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Targets/ItFromBitUAT.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Targets/SpectralGapHierarchy.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Util/AssertNotAxiom.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Util/AssertNotVacuous.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Util/AssertPureKernel.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Util/AxiomCarriers.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  ABSENT         PhysProof/Util/AxiomCooccurrence.lean  pos=absent missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Algebra/LieGroup/CompactSimple.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Algebra/LieGroup/MatrixLieGroup.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Algebra/LieGroup/Representations.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Algebra/LieGroup/SOConnectivity.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/Distribution/TemperedDistribution.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/Hermitian/CauchyInterlacing.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/Matrix/DeterminantDerivative.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/PerronFrobenius.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/SpectralGap/CorrelationDecay.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/SpectralTheory/PVMBridge.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/AntiunitaryFunctionalCalculus.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/BorelPVM.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/Closure.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/DiagonalCPTInstance.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/DiagonalPointSpectrum.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Analysis/UnboundedOperator/UnitaryConjugation.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Axioms/MathLibDebt.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Bridge/QuantumInfoBridge.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/CellularAutomata.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/Cognition/A2Constraint.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/Cognition/AppraisalSurprisal.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/Cognition/BisimUndecidable.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ComputableAnalysis/SturmCount.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ConstructorTheory/InformationMedium.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ConstructorTheory/Task.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/Convention.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/Holography/AreaTheorem.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/Holography/AreaTheoremGW250114.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/Holography/BekensteinBousso.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/InformationTheory/JointDistribution.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/InformationTheory/LossUniqueness.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/InformationTheory/ShannonEntropy.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/InformationTheory/SourceCoding.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ItFromBit/Brainfuck.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ItFromBit/Compiler.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ItFromBit/GapCorrectness.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean  pos=after_imports missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean  pos=after_imports missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean  pos=after_imports missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean  pos=after_imports missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ItFromBit/GapDetector.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ItFromBit/Interpreter.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ItFromBit/ItFromBit.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ItFromBit/RegisterMachine.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ItFromBit/TuringComplete.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/Metatheory/Soundness.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/Metatheory/VExpr.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/PhysicalConstants.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/Pregeometry/Triangle.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/Probability/BornRuleFromBits.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/Probability/MartinLofRandomness.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/DiagonalEnergy.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/Einselection.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/Envariance.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean  pos=after_imports missing=one_line_answer,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/Redundancy.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/ReversibleComputation.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/TrianglePattern.lean  pos=after_imports missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Foundations/Units.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/AssociatedBundle.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/Connection.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/CrossChartLift.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/Curvature.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/GaugeTransformation.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/GeneralC1Assembly.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/HolonomyRateSharp.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/KillingForm.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/LocalTriviality.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/PlaquetteModel.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/PrincipalBundle.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/FiberBundle/UnitaryBundleLiftStatementAudit.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Geometry/Riemannian/HodgeStar.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Mathlib/HilbertTensorProduct.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Mathlib/SymMapDescent.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Classical/Hamiltonian.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Classical/Lagrangian.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Classical/Maxwell.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Classical/Noether.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Classical/YangMillsClassical.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/CondensedMatter/BCSGapRatio.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/CondensedMatter/BandGap.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/CondensedMatter/JosephsonRelation.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Cosmology/CyclicUniverse/CommensurabilityOrigin.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Cosmology/CyclicUniverse/TimeSymmetry.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/GUT/AnomalyCancellation.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/GUT/CouplingUnification.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/GUT/GeorgiGlashow.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/GUT/PatiSalam.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/GUT/Spin10Model.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/GUT/StandardModelGroup.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/GUT/SymmetryBreaking.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Axioms/CausalMixin.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Axioms/HaagKastler.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Axioms/PoincareGroup.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Axioms/Reconstruction.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/TransferMatrix.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/WickRotation.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/FreeField/FockSpace.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/FreeField/ScalarField.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Quantum/BekensteinBound.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Quantum/BellTheorem.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Quantum/BuzekHillery.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Quantum/CloningOptimality.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Quantum/DirichletBox.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Quantum/HarmonicOscillator.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Quantum/HilbertSpaceQM.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Quantum/MandelstamTammConstant.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Quantum/MerminGHZ.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Quantum/SchrodingerEquation.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Physics/Quantum/TsirelsonBound.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Targets/ConstructiveProofChain.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Targets/DigitalPhysicsBootstrap.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Targets/GrandUnification.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Targets/ItFromBitBridge.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Targets/MassGapFromLattice.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Targets/MassGapFromOS.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Targets/NeuralVerification.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Targets/RiemannHypothesis.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Targets/SpectralGapUndecidability.lean  pos=after_imports missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Targets/YangMillsMassGap.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/AwarenessTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CollectiveComputationTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CondensedMatter/CasimirQHETest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CondensedMatter/JosephsonTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CondensedMatter/SuperconductorTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/Consistency.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CosmologyGravity/CMBTest.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/CrossValidation.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/DigitalTest.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/Falsifiability.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/FundamentalConstantsTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/HeisenbergMetrologyTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/InformationEngineTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/InformationTheoryBenchmarksTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/LandauerTest.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/Measurement.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/MutationTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/PageWoottersTimeEmergenceTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/BellTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/CPViolationTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/GUTTest.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/GlueballTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/HiggsTest.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/LambShiftTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/QCDTest.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/SpectralTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticlePhysics/WBosonTest.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/ParticleZooTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumCloningTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumGravity/BekensteinTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumInfo/HOMDipTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumInfo/MerminGHZTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumInfo/TeleportationTest.lean  pos=after_first_decl missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/QuantumSpeedLimitTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/SolarComputeTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/TestablePrediction.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_LATE   PhysProof/Validation/UltimateLaptopTest.lean  pos=header_preamble missing=title,one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Algebra/LieGroup/SU2Irreps.lean  pos=header missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Analysis/Measure/Cylindrical.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Analysis/Measure/SignedRiesz.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/CategoryTheory/CechSetCohomology.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Combinatorics/MoserSpindle.lean  pos=header_preamble missing=one_line_answer,main_definitions,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Computable/HydrogenSpectrum.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/A4Invariance.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/AlphabetRelativity.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/Core.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/Empirical.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/FixedPoint.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/Independence.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/Markers.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/PhysProof.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/Rich.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/RichBenchmark.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/RichClassifier.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/RichWitness.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/Separation.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/Sun.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Awareness/Thermo.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Cognition/AwarenessBridge.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Cognition/CognitiveCycle.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Cognition/CommonModel.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Cognition/HolographicMemory.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Cognition/SuperTuring.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean  pos=header_preamble missing=one_line_answer,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean  pos=header_preamble missing=one_line_answer,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Complexity/PolyTime.lean  pos=header_preamble missing=one_line_answer,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Complexity/RandomSAT.lean  pos=header_preamble missing=one_line_answer,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/InformationTheory/SparseSubframe.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean  pos=header_preamble missing=one_line_answer,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Interpretability/HiddenSymmetry.lean  pos=header_preamble missing=one_line_answer,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Interpretability/ModularitySignature.lean  pos=header_preamble missing=one_line_answer,main_definitions,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Interpretability/ParetoMDL.lean  pos=header_preamble missing=one_line_answer,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean  pos=header_preamble missing=one_line_answer,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Metatheory/ChiangTest.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Metatheory/CommonModelCompiled.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Metatheory/CompressionIntelligence.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Metatheory/GlobalWorkspace.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Metatheory/HonestGaps.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Metatheory/LanguageOfThought.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Metatheory/LiveImportHollow.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Metatheory/PvsNPCompiled.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Metatheory/SheafOfSorries.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Metatheory/TaoICM.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Metatheory/TegmarkIPAM.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean  pos=header missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean  pos=header missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Pregeometry/CausalSet.lean  pos=header missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean  pos=header missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean  pos=header missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Pregeometry/ReggeCalculus.lean  pos=header missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Pregeometry/SpinNetwork.lean  pos=header missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Pregeometry/SpinfoamModel.lean  pos=header missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Pregeometry/Sprinkling.lean  pos=header missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/Pregeometry/TensorNetwork.lean  pos=header missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/ProofEconomy/ExpositionChannel.lean  pos=header_preamble missing=one_line_answer,main_definitions,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/ProofEconomy/Goodhart.lean  pos=header_preamble missing=one_line_answer,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/ProofEconomy/LiveRoad.lean  pos=header_preamble missing=one_line_answer,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Foundations/ProofEconomy/Pipeline.lean  pos=header_preamble missing=one_line_answer,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Interactive/Explore.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Linter.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Mathlib/IteratedTensor.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Mathlib/PermanentPosSemidef.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Mathlib/SchurHadamard.lean  pos=header missing=one_line_answer,main_definitions,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Mathlib/ULiftInnerProduct.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Physics/QFT/Axioms/CPTTheorem.lean  pos=header missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Physics/QFT/Axioms/LCQFT.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Physics/Quantum/JacobsonDerivation.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Physics/Quantum/PauliCHSH.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Physics/Quantum/WheelerDeWitt.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Targets/HolographicEntropy.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Targets/HolographicEntropyCone.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Targets/PregeometryTarget.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/COVibrationTest.lean  pos=header_preamble missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/CognitiveArchitectureTest.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean  pos=header_preamble missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/EmpiricalDischarge.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/ExpositionChannelTest.lean  pos=header_preamble missing=one_line_answer,main_definitions,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/LanguageOfThoughtTest.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/ParticlePhysics/CPTTest.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/ProofEconomyTest.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean  pos=header_preamble missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean  pos=header_preamble missing=one_line_answer,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/QuantumSpeedLimitDatumTest.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/SATHardnessTest.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Validation/VericodingTest.lean  pos=header_preamble missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Wheeler/Architecture.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Wheeler/Basic.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Wheeler/Catalogue.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Wheeler/Discreteness.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Wheeler/InformationReduction.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Wheeler/Reversibility.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Wheeler/Simulation.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+  PRESENT_PARTIAL PhysProof/Wheeler/Thermodynamics.lean  pos=header missing=one_line_answer,main_definitions,main_results,why_matters,where_breaks
+
+  report: /tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/gatetree_base/.module-header-report.json
+[exit 0]

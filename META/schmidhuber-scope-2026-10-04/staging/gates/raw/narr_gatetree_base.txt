@@ -1,0 +1,94 @@
+Narrative audit — 459 nodes, 403 with a narrative carrying a checkable status claim.
+
+COVERAGE — 46 node(s) with NO narrative:
+  ✗ cauchy_interlacing  PhysProof/Analysis/Hermitian/CauchyInterlacing.lean
+  ✗ unitary_group_compact  PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean
+  ✗ cylindrical_measure  PhysProof/Analysis/Measure/Cylindrical.lean
+  ✗ borel_grade_calculus  PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean
+  ✗ borel_spectral_support  PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean
+  ✗ calculus_identification  PhysProof/Analysis/UnboundedOperator/CalculusIdentification.lean
+  ✗ a2_constraint_adl  PhysProof/Foundations/Cognition/A2Constraint.lean
+  ✗ sigma_appraisal_surprisal  PhysProof/Foundations/Cognition/AppraisalSurprisal.lean
+  ✗ cogarch_bisim_undecidable  PhysProof/Foundations/Cognition/BisimUndecidable.lean
+  ✗ sturm_count  PhysProof/Foundations/ComputableAnalysis/SturmCount.lean
+  ✗ bracket_extraction  PhysProof/Geometry/FiberBundle/BracketExtraction.lean
+  ✗ bundle_horizontal_lift  PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean
+  ✗ cross_chart_lift  PhysProof/Geometry/FiberBundle/CrossChartLift.lean
+  ✗ cubic_rate_refuted  PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean
+  ✗ derivative_extraction  PhysProof/Geometry/FiberBundle/DerivativeExtraction.lean
+  ✗ general_c1_assembly  PhysProof/Geometry/FiberBundle/GeneralC1Assembly.lean
+  ✗ holonomy_identification  PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean
+  ✗ holonomy_rate_sharp  PhysProof/Geometry/FiberBundle/HolonomyRateSharp.lean
+  ✗ horizontal_lift_gap  PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean
+  ✗ horizontal_velocity  PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean
+  ✗ parallel_transport_along  PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean
+  ✗ planar_connection_c1  PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean
+  ✗ plaquette_model  PhysProof/Geometry/FiberBundle/PlaquetteModel.lean
+  ✗ second_order_expansion  PhysProof/Geometry/FiberBundle/SecondOrderExpansion.lean
+  ✗ second_order_product  PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean
+  ✗ second_order_transport  PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean
+  ✗ unitarybundlelift_statement_audit_unitarybundlelift  PhysProof/Geometry/FiberBundle/UnitaryBundleLiftStatementAudit.lean
+  ✗ matrix_measurable_space  PhysProof/Mathlib/MatrixMeasurableSpace.lean
+  ✗ gibbs_density_integral  PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean
+  ✗ haar_moment_derivative  PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean
+  ✗ haar_point_expectation  PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean
+  ✗ lattice_limit_statement_audit  PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean
+  ✗ lattice_rectangle  PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean
+  ✗ loop_observable_nondegenerate  PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean
+  ✗ plaquette_expectation  PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean
+  ✗ plaquette_positivity  PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean
+  ✗ rectangle_expectation  PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean
+  ✗ rectangle_haar_point  PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean
+  ✗ wilson_configuration  PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean
+  ✗ wilson_gibbs_measure  PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean
+  ✗ co_vibration_test  PhysProof/Validation/COVibrationTest.lean
+  ✗ gw250114_ringdown_test  PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean
+  ✗ cpt_test  PhysProof/Validation/ParticlePhysics/CPTTest.lean
+  ✗ hydrogen_spectrum_test  PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean
+  ✗ sorkin_three_slit_test  PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean
+  ✗ quantum_speed_limit_datum_test  PhysProof/Validation/QuantumSpeedLimitDatumTest.lean
+
+DRIFT — 9 narrative claim(s) disagree with the file (0 OVERCLAIM):
+  · stale: PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean
+      narrative says 197 sorry(s), file has 0   [references-db(lean)]
+  · stale: PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean
+      narrative says 1 sorry(s), file has 0   [references-db(lean)]
+  · stale: PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean
+      narrative says 23 axiom(s), file has 0   [references-db(lean)]
+  · stale: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean
+      narrative says 7 sorry(s), file has 0   [references-db(lean)]
+  · stale: PhysProof/Targets/MassGapFromLattice.lean
+      narrative says 7 sorry(s), file has 0   [references-db(lean)]
+  · stale: PhysProof/Targets/SpectralGapUndecidability.lean
+      narrative says 3 sorry(s), file has 0   [references-db(lean)]
+  · stale: PhysProof/Util/AxiomCarriers.lean
+      narrative says 2 axiom(s), file has 0   [references-db(lean)]
+  · stale: PhysProof/Util/AxiomCooccurrence.lean
+      narrative says 2 axiom(s), file has 0   [references-db(lean)]
+  · stale: PhysProof/Validation/VericodingTest.lean
+      narrative says 79 axiom(s), file has 0   [references-db(lean)]
+
+PLAIN LANGUAGE — 417/449 node files carry an analogy; 32 missing:
+  ✗ unitary_group_compact  PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean
+  ✗ bounded_borel_integration  PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean
+  ✗ spectral_measure_uniqueness  PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean
+  ✗ bracket_extraction  PhysProof/Geometry/FiberBundle/BracketExtraction.lean
+  ✗ bundle_horizontal_lift  PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean
+  ✗ cross_chart_lift  PhysProof/Geometry/FiberBundle/CrossChartLift.lean
+  ✗ cubic_rate_refuted  PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean
+  ✗ derivative_extraction  PhysProof/Geometry/FiberBundle/DerivativeExtraction.lean
+  ✗ general_c1_assembly  PhysProof/Geometry/FiberBundle/GeneralC1Assembly.lean
+  ✗ holonomy_identification  PhysProof/Geometry/FiberBundle/HolonomyIdentification.lean
+  ✗ holonomy_rate_sharp  PhysProof/Geometry/FiberBundle/HolonomyRateSharp.lean
+  ✗ horizontal_lift_gap  PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean
+  ✗ parallel_transport_along  PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean
+  ✗ planar_connection_c1  PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean
+  ✗ plaquette_model  PhysProof/Geometry/FiberBundle/PlaquetteModel.lean
+  ✗ second_order_expansion  PhysProof/Geometry/FiberBundle/SecondOrderExpansion.lean
+  ✗ second_order_product  PhysProof/Geometry/FiberBundle/SecondOrderProduct.lean
+  ✗ second_order_transport  PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean
+  ✗ unitarybundlelift_statement_audit_unitarybundlelift  PhysProof/Geometry/FiberBundle/UnitaryBundleLiftStatementAudit.lean
+  ✗ matrix_measurable_space  PhysProof/Mathlib/MatrixMeasurableSpace.lean
+  … (+12 more)
+  metaphor SVG (advisory ramp): 391/449 have a theme-aware SVG; 26 text-only (hand-author a /- PLAIN -/ <svg> to close)
+[exit 0]

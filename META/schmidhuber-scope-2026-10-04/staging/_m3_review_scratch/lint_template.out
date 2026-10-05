@@ -1,0 +1,8 @@
+identification_lower_bound : ∀ (k : ℕ) (learn : (Fin k → Bool) → ?m.1),
+  Function.Surjective learn → Fintype.card ?m.1 ≤ 2 ^ k
+identification_bits : ∀ (k : ℕ) (learn : (Fin k → Bool) → ?m.1),
+  Function.Surjective learn → Nat.log 2 (Fintype.card ?m.1) ≤ k
+goldilocks_window : ∀ (n : ℕ), 2 ≤ n → circleBits n < tableBits n
+goldilocks_width : ∀ (n : ℕ), tableBits n = circleBits n + n * (n - 1) * Nat.clog 2 n
+revealedFraction_tendsto_one : ∀ (b : ℝ), 1 < b → Filter.Tendsto (revealedFraction b) Filter.atTop (nhds 1)
+eureka_exists : ∀ (b : ℝ), 1 < b → ∀ α < 1, ∃ m, α < revealedFraction b m

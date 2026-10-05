@@ -1,0 +1,53 @@
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant2_observer_iff_H1.lean:851:4: error: Tactic `assumption` failed
+
+case mp
+X : Type u_1
+inst✝ : Fintype X
+p : FinDist X
+h : ∀ (d : FinDist (X × X)), d.fst = p → mutualInfo d = 0
+h1 : H p = 0
+⊢ H p = 1
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant2_observer_iff_H1.lean:853:48: error: Application type mismatch: The argument
+  h
+has type
+  H p = 1
+but is expected to have type
+  H p = 0
+in the application
+  boring_for_every_observer_of_H_zero p h
+bayesSurprise_mixJoint : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  bayesSurprise (mixJoint w K) x = infoGain w K x h
+H_mixJoint : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1), H (mixJoint w K) = H w + ∑ θ, w.prob θ * H (K θ)
+expected_bayesSurprise_eq_mutualInfo : ∀ (d : FinDist (?m.1 × ?m.2)),
+  ∑ a, d.fst.prob a * bayesSurprise d a = mutualInfo d
+klDivD_eq_zero_iff_of_ac : ∀ (p q : FinDist ?m.1),
+  (∀ (i : ?m.1), q.prob i = 0 → p.prob i = 0) → (klDivD p q = 0 ↔ p = q)
+mutualInfo_eq_zero_iff_indep : ∀ (d : FinDist (?m.1 × ?m.2)), mutualInfo d = 0 ↔ d = d.fst.prod d.snd
+boring_iff_live_hypotheses_agree : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  mutualInfo (mixJoint w K) = 0 ↔ ∀ (θ θ' : ?m.2), 0 < w.prob θ → 0 < w.prob θ' → K θ = K θ'
+interesting_iff_live_hypotheses_disagree : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  0 < mutualInfo (mixJoint w K) ↔ ∃ θ θ', 0 < w.prob θ ∧ 0 < w.prob θ' ∧ K θ ≠ K θ'
+boring_for_every_observer_iff : ∀ (p : FinDist ?m.1),
+  (∀ (d : FinDist (?m.1 × ?m.1)), d.fst = p → mutualInfo d = 0) ↔ H p = 1
+reveal_surprise_minus_model_cost : ∀ (p : FinDist ?m.1) (x : ?m.1),
+  0 < p.prob x → bayesSurprise (reveal p) x - infoContent (reveal p).snd x = 0
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant2_observer_iff_H1.lean:1010:51: error: Application type mismatch: The argument
+  H_dirac true
+has type
+  H (dirac true) = 0
+but is expected to have type
+  H (dirac true) = 1
+in the application
+  (boring_for_every_observer_iff (dirac true)).mpr (H_dirac true)
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant2_observer_iff_H1.lean:1021:2: error: linarith failed to find a contradiction
+X : Type u_1
+Θ : Type u_2
+inst✝¹ : Fintype X
+inst✝ : Fintype Θ
+h : ∀ (d : FinDist (Bool × Bool)), d.fst = uniformDist Bool → mutualInfo d = 0
+h1 : log ↑2 = 1
+this : 0 < log ↑2
+⊢ False
+failed
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant2_observer_iff_H1.lean:1072:0: error: boring_for_every_observer_iff contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant2_observer_iff_H1.lean:1121:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.Bayes.boring_for_every_observer_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).

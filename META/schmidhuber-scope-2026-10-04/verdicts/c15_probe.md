@@ -1,0 +1,9 @@
+# c15 probe checkpoint (2026-10-04)
+- Read Interpreter.lean (bfExecOne :134, bfRun :166, bfRunOnInput :177), GapDetector.lean (encodeUnary :217, encodeUnary_mem_val :237), ItFromBit.lean (:234, it_from_bit :323), FuelBoundedAgreeBF.lean (:361).
+- Plan for the OPEN part: generic lemma bfRun_addTail (a run halting with nonempty inputBuf is unchanged by appending input), then 16 four-cell tapes by decide +kernel with leftover-input check. probes/c15.lean written, first compile pending.
+- Compile 1: general half (carried over) green; bfRun_addTail zero case and a namespace miss (PhysProof.Interpretability.bfRunOnInput_of_eq_some_of_le) failed. Compile 3: exit 0, no error, no sorry. Output saved probes/c15.out.
+- PROVED (kernel, axioms within propext/Classical.choice/Quot.sound): bfRun_inputBuf_nil, bfExecOne_addTail, bfRun_addTail (generic tail independence, any program: [propext, Quot.sound]); shortGapDetector_fourTapes (16 tapes, decide +kernel, [propext]); shortGapDetector_correct_of_vals [propext, Quot.sound]; shortGapDetector_correct, it_from_bit_short, it_from_bit_short_fuel (all fuel >= 2000), shortGapDetector_iff_gapDetectorUnaryAST: standard three.
+- Counterexample search: {1,2} hypothesis of target 1 is necessary: shortGapDetector_wrong_off_alphabet ([3,1,1] prints 1, predicate false), kernel-checked. Fuel 200 on encodeUnary [0,2] returns none (kernel-checked). Non-vacuity: both verdicts occur (it_from_bit_short_both_verdicts).
+- Statement unchanged from the candidate sketch. New defs: gapFromPrefix, shortGapDetector, addTail, shortTapes, fourTapes, flatCount.
+- NOT proved / not claimed: minimality of 30 or of fuel 2000; instruction counts 30/102 are #eval of flatCount, not kernel theorems; the off-alphabet behaviour means the short program is NOT equivalent to gapDetectorUnaryAST on arbitrary byte tapes (not checked what the 102 program does off-alphabet).
+DONE

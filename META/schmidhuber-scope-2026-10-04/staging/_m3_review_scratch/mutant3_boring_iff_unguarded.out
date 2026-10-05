@@ -1,0 +1,102 @@
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:707:20: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case mp
+X : Type u_1
+Θ : Type u_2
+inst✝¹ : Fintype X
+inst✝ : Fintype Θ
+w : FinDist Θ
+K : Θ → FinDist X
+h : mixJoint w K = (mixJoint w K).fst.prod (mixJoint w K).snd
+θ θ' : Θ
+hθ : 0 < w.prob θ
+⊢ K θ = K θ'
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:720:60: error: Function expected at
+  h θ θ₀ hθ
+but this term has type
+  K θ = K θ₀
+
+Note: Expected a function because this term is being applied to the argument
+  hθ₀
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:755:55: error: Application type mismatch: The argument
+  hall
+has type
+  ∀ (θ θ' : Θ), 0 < w.prob θ → 0 < w.prob θ' → K θ = K θ'
+but is expected to have type
+  ∀ (θ θ' : Θ), 0 < w.prob θ → K θ = K θ'
+in the application
+  (boring_iff_live_hypotheses_agree w K).mpr hall
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:759:20: error: Function expected at
+  (boring_iff_live_hypotheses_agree w K).mp (Eq.symm h0) θ θ' hθ
+but this term has type
+  K θ = K θ'
+
+Note: Expected a function because this term is being applied to the argument
+  hθ'
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:768:56: error: Application type mismatch: The argument
+  fun x x_1 x_2 x_3 => rfl
+has type
+  ∀ (x x_1 : Θ) (x_2 : 0 < w.prob x) (x_3 : ?m.28 x x_1 x_2), ?m.30 x x_1 x_2 x_3 = ?m.30 x x_1 x_2 x_3
+but is expected to have type
+  ∀ (θ θ' : Θ), 0 < w.prob θ → k = k
+in the application
+  (boring_iff_live_hypotheses_agree w fun x => k).mpr fun x x_1 x_2 x_3 => rfl
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:778:4: error: Application type mismatch: The argument
+  fun θ θ' hθ hθ' => ?m.33
+has type
+  (θ θ' : Θ) → (hθ : 0 < w.prob θ) → (hθ' : ?m.34 θ θ' hθ) → ?m.35 θ θ' hθ hθ'
+but is expected to have type
+  ∀ (θ θ' : Θ), 0 < w.prob θ → K θ = K θ'
+in the application
+  (boring_iff_live_hypotheses_agree w K).mpr fun θ θ' hθ hθ' => ?m.33
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:778:31: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ?m.35 _a θ' hθ hθ'
+Error: Application type mismatch: The argument
+  hθ
+has type
+  0 < w.prob θ
+but is expected to have type
+  0 < w.prob _a
+in the application
+  ?m.35 _a θ' hθ
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X : Type u_1
+Θ : Type u_2
+inst✝¹ : Fintype X
+inst✝ : Fintype Θ
+w : FinDist Θ
+K : Θ → FinDist X
+θ₀ : Θ
+hone : ∀ (θ : Θ), 0 < w.prob θ → θ = θ₀
+θ θ' : Θ
+hθ : 0 < w.prob θ
+hθ' : ?m.34 θ θ' hθ
+⊢ ?m.35 θ θ' hθ hθ'
+bayesSurprise_mixJoint : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  bayesSurprise (mixJoint w K) x = infoGain w K x h
+H_mixJoint : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1), H (mixJoint w K) = H w + ∑ θ, w.prob θ * H (K θ)
+expected_bayesSurprise_eq_mutualInfo : ∀ (d : FinDist (?m.1 × ?m.2)),
+  ∑ a, d.fst.prob a * bayesSurprise d a = mutualInfo d
+klDivD_eq_zero_iff_of_ac : ∀ (p q : FinDist ?m.1),
+  (∀ (i : ?m.1), q.prob i = 0 → p.prob i = 0) → (klDivD p q = 0 ↔ p = q)
+mutualInfo_eq_zero_iff_indep : ∀ (d : FinDist (?m.1 × ?m.2)), mutualInfo d = 0 ↔ d = d.fst.prod d.snd
+boring_iff_live_hypotheses_agree : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  mutualInfo (mixJoint w K) = 0 ↔ ∀ (θ θ' : ?m.2), 0 < w.prob θ → K θ = K θ'
+interesting_iff_live_hypotheses_disagree : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  0 < mutualInfo (mixJoint w K) ↔ ∃ θ θ', 0 < w.prob θ ∧ 0 < w.prob θ' ∧ K θ ≠ K θ'
+boring_for_every_observer_iff : ∀ (p : FinDist ?m.1),
+  (∀ (d : FinDist (?m.1 × ?m.1)), d.fst = p → mutualInfo d = 0) ↔ H p = 0
+reveal_surprise_minus_model_cost : ∀ (p : FinDist ?m.1) (x : ?m.1),
+  0 < p.prob x → bayesSurprise (reveal p) x - infoContent (reveal p).snd x = 0
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:1063:0: error: boring_iff_live_hypotheses_agree contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:1064:0: error: interesting_iff_live_hypotheses_disagree contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:1065:0: error: mutualInfo_mixJoint_const contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:1066:0: error: mutualInfo_mixJoint_of_one_live contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:1112:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.Bayes.boring_iff_live_hypotheses_agree' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:1113:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.Bayes.interesting_iff_live_hypotheses_disagree' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:1114:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.Bayes.mutualInfo_mixJoint_const' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant3_boring_iff_unguarded.lean:1115:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.Bayes.mutualInfo_mixJoint_of_one_live' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).

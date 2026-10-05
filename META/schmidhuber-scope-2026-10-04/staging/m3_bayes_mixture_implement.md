@@ -1,0 +1,9 @@
+# m3 BayesMixture implement checkpoint (2026-10-05)
+
+- M0: read house template (StarvationBound.lean), verdicts c07/c09 skeptic + fidelity, critic CP5 + Step 3, probes c07, c07_skeptic_local, c09 (via critic_03 superset), merged_02, shannon_01; lit records for Lindley 1956 (prior_art.md:138-141,173), Schmidhuber 2009 (citation_hygiene.md:5-13), Storck 1995 (citation_hygiene.md:105; formal_framework.md:309-313), Sun-Gomez-Schmidhuber 2011 (prior_art.md:57-64).
+- M0: id bayes_mixture is free (git grep '^id: bayes' empty); no in-tree mixJoint/bayesUpdate/bayesSurprise/evidence/reveal/condSnd/infoGain defs.
+- M1: staged file written; first compile exit 0 (about 2 s), 0 errors, 0 warnings. Temporary #print axioms pass: 42 of 42 theorems = [propext, Classical.choice, Quot.sound] (output kept in m3_bayes_mixture_axioms_pass.out).
+- M2: #print axioms lines removed; prose edits (a NARRATIVE line no longer starts with the word import; Storck wording). Final compile exit 0, 0 errors/warnings (m3_bayes_mixture_final_compile.out). Guards: 42 assert_no_sorry + 45 assert_pure_kernel (42 theorems + defs mixJoint, bayesUpdate, condSnd).
+- M3: new relative to probes: infoGain_eq_zero_iff (12 lines, from bayesSurprise_eq_zero_iff + bayesSurprise_mixJoint; the c07 skeptic listed it as uncompiled); reveal_prod_hypothesis_info_vs_predictive_surprise generalises the probe memoriser lemma from uniform x uniform to any p x q and drops its existential; bayesSurprise_prod reproved through bayesSurprise_eq_zero_iff.
+- Left out: reward ladder / predictionGain / surprisal def (later module), c08 chain, noiseOrBias + noise_* witnesses, kl_direction_trap, coin_learner_surprised, card bounds (max_surprise_forces_card, one_hypothesis_bored, mutualInfo_le_log_card_*), bayesSurprise_le_surprisal, surprise_range_any_law, infoGain_prefers_learnable_to_noise, mutants, infoGain_eq_surprisal_iff + unguarded control.
+DONE

@@ -1,0 +1,43 @@
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c06.lean:73:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.crossEntropy_eq_H_add_kl_of_ac`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c06.lean:131:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.total_reward_eq`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c06.lean:187:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.stepReward_of_no_update`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c06.lean:352:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'PhysProof.InformationTheory.stepReward_eq_kl_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.stepReward_eq_kl_drop_of_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.stepReward_ml' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.reward_not_monotone_in_improvement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.reward_not_monotone_in_kl_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.total_reward_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.total_reward_le_static_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.total_reward_eq_static_regret_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.total_reward_sub_of_same_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.stepReward_of_no_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.stepReward_ml_fails_without_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.stepReward_ml_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.static_regret_iff_fails_without_full_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.stepReward_of_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 300 lake env lean -DmaxHeartbeats=500000 -DautoImplicit=false    2.94s user 0.51s system 194% cpu 1.779 total
+exit=0

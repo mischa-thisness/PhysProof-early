@@ -1,0 +1,15 @@
+bfRun_addTail : ∀ (t : List UInt8) (n : ℕ) (prog : List BFInstruction) (s s' : BFState),
+  bfRun prog s n = some s' → s'.inputBuf ≠ [] → bfRun prog (addTail s t) n = some (addTail s' t)
+hasGap_eq_gapFromPrefix2 : ∀ (spec : FiniteSpectrum), hasGap spec = gapFromPrefix2 (encodeUnary spec)
+tinyGapDetector_correct_of_vals_fuel : ∀ (enc : List UInt8),
+  (∀ v ∈ enc, v = 1 ∨ v = 2) →
+    ∀ (fuel : ℕ), 19 ≤ fuel → bfRunOnInput tinyGapDetector enc fuel = some [if gapFromPrefix2 enc = true then 1 else 0]
+it_from_bit_tiny : ∀ (spec : FiniteSpectrum),
+  (∃ Δ, FiniteSpectrumHasGap spec Δ) ↔ bfRunOnInput tinyGapDetector (encodeUnary spec) 100 = some [1]
+it_from_bit_tiny_fuel_sharp : ∀ (fuel : ℕ),
+  (∀ (spec : FiniteSpectrum),
+      (∃ Δ, FiniteSpectrumHasGap spec Δ) ↔ bfRunOnInput tinyGapDetector (encodeUnary spec) fuel = some [1]) ↔
+    19 ≤ fuel
+tinyGapDetector_differs_off_image : bfRunOnInput tinyGapDetector [2, 1] 100 = some [1] ∧
+  bfRunOnInput gapDetectorUnaryAST [2, 1] 1250 = some [0]
+[exit 0]

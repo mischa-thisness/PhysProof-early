@@ -1,0 +1,98 @@
+totalProgress_eq_marginalCost_add_endpoints : ∀ (C : ℕ → ℕ → ?m.1) (n : ℕ),
+  totalProgress C n = ∑ t ∈ range n, marginalCost C t + C 0 0 - C n n
+compare_schedules : ∀ (C D : ℕ → ℕ → ?m.1) (n : ℕ),
+  D 0 0 = C 0 0 →
+    D n n = C n n → totalProgress D n - totalProgress C n = ∑ t ∈ range n, (marginalCost D t - marginalCost C t)
+procrastination_gap : ∀ (C : ℕ → ℕ → ?m.1) (n : ℕ),
+  totalProgress (lazySchedule C n) n - totalProgress C n = ∑ t ∈ range n, (C 0 (t + 1) - C 0 t - marginalCost C t)
+discount_reverses_for_every_gamma : ∀ (γ : ℝ),
+  0 < γ →
+    γ < 1 →
+      ∃ n C,
+        (∀ (s t : ℕ), 0 ≤ C s t) ∧
+          (∀ t < n, marginalCost C t ≤ C 0 (t + 1) - C 0 t) ∧
+            discountedProgress γ (lazySchedule C n) n < discountedProgress γ C n
+interestingness_pos_iff_neg_constant : ∀ (c : ℝ) (L : ℕ → ℝ) (t : ℕ),
+  L (t + 1) < L t → (0 < c * L (t + 1) - c * L t ↔ c < 0)
+'PhysProof.InformationTheory.CompressionProgress.totalProgress_eq_marginalCost_add_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.totalProgress_fixed_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.constant_predictor_earns_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.compare_schedules' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.lazySchedule_zero_zero' depends on axioms: [propext]
+'PhysProof.InformationTheory.CompressionProgress.lazySchedule_final' depends on axioms: [propext]
+'PhysProof.InformationTheory.CompressionProgress.lazySchedule_marginalCost' depends on axioms: [propext]
+'PhysProof.InformationTheory.CompressionProgress.lazySchedule_totalProgress' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.procrastination_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.addCode_marginalCost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.totalProgress_addCode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.procrastination_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.procrastination_strict_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.worse_online_earns_more' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.sandbagging_fixed_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.switchCode_stepReward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.discountedProgress_switchCode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.discounted_switch_deferral_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.undiscounted_switch_deferral_pays' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.deferral_stops_paying' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.switch_deferral_stops_paying' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.discountedProgress_lazySchedule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.discount_reverses_for_every_gamma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.discount_reverses_every_gamma_horizon_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.beauty_sign_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.interestingness_pos_iff_neg_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.printed_sign_interest_nonneg_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.repaired_sign_interest_nonneg_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CompressionProgress.hasDerivAt_const_mul_intCast_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0

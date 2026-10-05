@@ -1,0 +1,8 @@
+@LandauerAccounted.real_bound : ∀ {P : PhysicalSystem} {T : ThermoAccounting P},
+  LandauerAccounted T → ↑kB_J_per_K * ↑T.temperature_K * Real.log 2 ≤ ↑T.energyPerErasure_J
+landauerCeiling : ℝ → ℝ → ℝ → ℝ
+landauerBound : ℕ → (T : ℝ) → 0 < T → ℝ
+PowerBudget.overHorizon : PowerBudget → (t_s : ℚ) → 0 < t_s → EnergyBudget
+mlrandom_false : ∀ (s : InfSequence), ¬MLRandom s
+'landauerBound_SI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'landauerCeiling_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

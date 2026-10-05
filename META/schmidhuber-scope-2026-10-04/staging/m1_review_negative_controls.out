@@ -1,0 +1,32 @@
+totalProgress_eq_marginalCost_add_endpoints : ∀ (C : ℕ → ℕ → ?m.1) (n : ℕ),
+  totalProgress C n = ∑ t ∈ range n, marginalCost C t + C 0 0 - C n n
+compare_schedules : ∀ (C D : ℕ → ℕ → ?m.1) (n : ℕ),
+  D 0 0 = C 0 0 →
+    D n n = C n n → totalProgress D n - totalProgress C n = ∑ t ∈ range n, (marginalCost D t - marginalCost C t)
+procrastination_gap : ∀ (C : ℕ → ℕ → ?m.1) (n : ℕ),
+  totalProgress (lazySchedule C n) n - totalProgress C n = ∑ t ∈ range n, (C 0 (t + 1) - C 0 t - marginalCost C t)
+discount_reverses_for_every_gamma : ∀ (γ : ℝ),
+  0 < γ →
+    γ < 1 →
+      ∃ n C,
+        (∀ (s t : ℕ), 0 ≤ C s t) ∧
+          (∀ t < n, marginalCost C t ≤ C 0 (t + 1) - C 0 t) ∧
+            totalProgress C n < totalProgress (lazySchedule C n) n ∧
+              discountedProgress γ (lazySchedule C n) n < discountedProgress γ C n
+interestingness_pos_iff_neg_constant : ∀ (c : ℝ) (L : ℕ → ℝ) (t : ℕ),
+  L (t + 1) < L t → (0 < c * L (t + 1) - c * L t ↔ c < 0)
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m1_review_negative_controls.lean:926:85: error: unsolved goals
+⊢ False
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m1_review_negative_controls.lean:932:90: error: unsolved goals
+⊢ False
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m1_review_negative_controls.lean:934:35: warning: This simp argument is unused:
+  Finset.sum_range_succ
+
+Hint: Omit it from the simp argument list.
+  simp [totalProgress, stepReward,̵ ̵F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵r̵a̵n̵g̵e̵_̵s̵u̵c̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m1_review_negative_controls.lean:937:8: warning: declaration uses `sorry`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m1_review_negative_controls.lean:938:0: error: nc_sorry contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m1_review_negative_controls.lean:939:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.CompressionProgress.nc_sorry' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+EXIT 1 (expected nonzero)

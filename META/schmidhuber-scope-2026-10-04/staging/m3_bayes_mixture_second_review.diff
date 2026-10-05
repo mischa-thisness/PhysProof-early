@@ -1,0 +1,57 @@
+11c11
+< relevance: Schmidhuber's 2009 paper names, in S4.3, a curiosity reward measured as the relative entropy between a learner's prior and posterior. This module compiles the hypothesis-space reading of that sentence over FinDist and proves the standard facts a later curiosity-reward module will import instead of re-declaring (three scoping probes each carried their own copy of these definitions). It also gives the paper's S3.5 "two extreme examples" one condition on that reading: the expected Bayesian reward vanishes exactly when the live hypotheses agree, which covers a learner with nothing left to distinguish and a channel that distinguishes nothing. Reuses H_eq_expected_surprisal, infoContent, mutualInfo, mutualInfo_eq_klDivD_prod, mutualInfo_nonneg, mutualInfo_le_H_left, H_prod, H_dirac, klDivD_self and klDivD_nonneg_of_absolutelyContinuous from Foundations/InformationTheory; no in-tree statement is re-proved (the in-tree mutualInfo_prod is the product case of mutualInfo_eq_zero_iff_indep and is not re-derived here).
+---
+> relevance: Schmidhuber's 2009 paper names, in S4.3, a curiosity reward measured as the relative entropy between a learner's prior and posterior. This module compiles the hypothesis-space reading of that sentence over FinDist and proves the standard facts a later curiosity-reward module will import instead of re-declaring (three scoping probes each carried their own copy of these definitions). It also gives the paper's S3.5 "two extreme examples" one condition on that reading: the expected Bayesian reward vanishes exactly when the live hypotheses agree, which covers a learner with nothing left to distinguish and a channel that distinguishes nothing. Reuses H_eq_expected_surprisal, infoContent, mutualInfo, mutualInfo_eq_klDivD_prod, mutualInfo_nonneg, mutualInfo_le_H_left, H_prod, H_dirac, klDivD_self, klDivD_nonneg_of_absolutelyContinuous, sub_le_mul_log_div and sub_lt_mul_log_div from Foundations/InformationTheory (plus FinDist basics such as dirac, prod and exists_pos); no in-tree definition is re-declared. Two results overlap in-tree statements: klDivD_eq_zero_iff_of_ac generalises the in-tree klDivD_eq_zero_iff (full support of q replaced by absolute continuity), and the right-to-left half of mutualInfo_eq_zero_iff_indep has the content of the in-tree mutualInfo_prod, re-derived here through the row-wise zero set rather than by calling that lemma.
+107,109c107,109
+< Kullback-Leibler divergence to the 1950s and cite Lindley for it. The name
+< "Bayesian surprise" for the divergence of posterior from prior follows Itti
+< and Baldi, whom S4.3 also mentions (not consulted at source). Mutual
+---
+> Kullback-Leibler divergence to the 1950s, citing Lindley and one other
+> work. The name "Bayesian surprise" for the divergence of posterior from prior
+> follows Itti and Baldi, whom S4.3 also mentions (not consulted at source). Mutual
+144,146c144,147
+< thread") will be "surprised" by every clue, on average as much as any
+< detective looking at the same clues can be, but the surprise is exactly the
+< cost of writing down which invented suspect it was, so nothing is gained.
+---
+> thread") will be "surprised" by every clue it was not already certain of, on
+> average as much as any detective looking at the same clues can be, but the
+> surprise is exactly the cost of writing down which invented suspect it was, so
+> nothing is gained.
+193c194
+<   "States the expected information gain as the mutual information between hypothesis and observation (there conditioned on history and action), and dates the measuring of learning progress by Kullback-Leibler divergence to the 1950s, citing Lindley. Read as the arXiv v1 text; venue not checked."
+---
+>   "States the expected information gain as the mutual information between hypothesis and observation (there conditioned on history and action), and dates the measuring of learning progress by Kullback-Leibler divergence to the 1950s, citing Lindley and one other work. Read as the arXiv v1 text; venue not checked."
+551,554c552,557
+<     only where `p` does, then `D_KL(p‖q) = 0` iff `p = q`. The in-tree
+<     `klDivD_eq_zero_iff` asks for full support of `q`, which a prior with a ruled-out
+<     hypothesis does not have; this is the form a posterior-against-prior statement
+<     needs. -/
+---
+>     only where `p` does, then `D_KL(p‖q) = 0` iff `p = q`. This is a general fact
+>     about `FinDist` that mentions no prior, likelihood or posterior; it sits in
+>     namespace `Bayes` only because this module keeps one namespace. It generalises
+>     the in-tree `klDivD_eq_zero_iff`, whose hypothesis is full support of `q`. A
+>     prior with a ruled-out hypothesis does not have full support, so this is the
+>     form a posterior-against-prior statement needs. -/
+659c662,664
+<     support hypothesis. The `→` direction is the equality case of Gibbs
+---
+>     support hypothesis. This is a general fact about joint `FinDist`s, with no
+>     Bayesian content in the statement; it sits in namespace `Bayes` only because this
+>     module keeps one namespace. The `→` direction is the equality case of Gibbs
+744,746c749,751
+< /-- **Interesting iff two live hypotheses disagree.** The positive half of
+<     `boring_iff_live_hypotheses_agree` (its contrapositive plus `mutualInfo_nonneg`):
+<     the expected Bayesian reward is strictly positive iff two hypotheses of positive
+---
+> /-- Thin: **interesting iff two live hypotheses disagree**, the positive half of
+>     `boring_iff_live_hypotheses_agree` (its contrapositive plus `mutualInfo_nonneg`).
+>     The expected Bayesian reward is strictly positive iff two hypotheses of positive
+837c842,844
+< /-- **Boredom is observer-independent iff `H p = 0`.** An outcome law `p` on `X` has
+---
+> /-- Small, two in-file lemmas (`mutualInfo_reveal` and
+>     `boring_for_every_observer_of_H_zero`): **boredom is observer-independent iff
+>     `H p = 0`.** An outcome law `p` on `X` has

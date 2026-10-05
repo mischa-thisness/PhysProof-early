@@ -1,0 +1,27 @@
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/critic_04_progress_from_counts.lean:73:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.crossEntropy_eq_H_add_kl_of_ac`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/critic_04_progress_from_counts.lean:131:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.total_reward_eq`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/critic_04_progress_from_counts.lean:187:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.stepReward_of_no_update`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/critic_04_progress_from_counts.lean:352:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'PhysProof.InformationTheory.stepReward_eq_sum_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.stepReward_depends_only_on_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.stepReward_counts_matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

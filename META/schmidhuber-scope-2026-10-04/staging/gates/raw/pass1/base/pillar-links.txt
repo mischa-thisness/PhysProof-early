@@ -1,0 +1,11 @@
+$ python3 scripts/check-pillar-links.py
+Pillar-link reconciliation (UI PILLAR_LINKS  vs  pillar-criteria.json)
+
+  yang-mills: 11 UI prefix(es), 10 criteria scope_path(s) — OK
+  bootstrap: 8 UI prefix(es), 5 criteria scope_path(s) — OK
+  gup: 3 UI prefix(es), 2 criteria scope_path(s) — OK
+  riemann: 4 UI prefix(es), 1 criteria scope_path(s) — OK
+  signed-riesz: no criteria entry by design (theorem-short) — 1 prefix(es) OK
+
+All pillar links reconcile with criteria (or are documented UI-only). ✓
+[exit 0]

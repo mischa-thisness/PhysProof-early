@@ -1,0 +1,12 @@
+'PhysProof.InformationTheory.infoGain_sub_predictiveInfo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.expected_reward_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.expected_klPostTo_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.infoGain_not_additive_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.predictiveInfo_eq_expected_logLoss_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.expected_logLoss_saving_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.predictiveInfo_const_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.netGain_eq_totalGain_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.totalGain_le_prior_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 300 lake env lean -DmaxHeartbeats=500000 -DautoImplicit=false    3.85s user 0.48s system 227% cpu 1.905 total

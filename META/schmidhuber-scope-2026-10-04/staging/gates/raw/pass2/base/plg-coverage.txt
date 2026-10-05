@@ -1,0 +1,16 @@
+$ python3 scripts/plg-confidence-metric.py
+  wrote .plg-confidence.json: 1471 analogies, mean 78.7/100
+[exit 0]
+$ python3 scripts/narrative-audit.py --plg-summary
+  PLG: 417/449 node files have a plain-language analogy — 32 gap(s); 26 text-only (no metaphor SVG)
+[exit 0]
+$ python3 scripts/heartbeat-lint.py --check
+heartbeat-lint: 684 entries, 0% rote, koan backlog 15; 1 PLG-missing
+[exit 0]
+$ python3 scripts/emission-compliance.py --summary
+  Emission: 90/100 (EXCELLENT) | window since session_start at 10:22 | ratio 95% | 20 activity, 7 thinking, 0 SVG -- gaps: no SVGs
+[exit 0]
+$ LATEST=$(ls -t JOURNAL/session-*.md | head -1); echo $LATEST; python3 scripts/journal-quality.py --plg-gate "$LATEST"
+JOURNAL/session-001.md
+  PLG gate: session-001.md — valid Plain-Language Gloss ✓
+[exit 0]

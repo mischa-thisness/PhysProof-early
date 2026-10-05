@@ -1,0 +1,96 @@
+bayesSurprise_mixJoint : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  bayesSurprise (mixJoint w K) x = infoGain w K x h
+H_mixJoint : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1), H (mixJoint w K) = H w + ∑ θ, w.prob θ * H (K θ)
+expected_bayesSurprise_eq_mutualInfo : ∀ (d : FinDist (?m.1 × ?m.2)),
+  ∑ a, d.fst.prob a * bayesSurprise d a = mutualInfo d
+klDivD_eq_zero_iff_of_ac : ∀ (p q : FinDist ?m.1),
+  (∀ (i : ?m.1), q.prob i = 0 → p.prob i = 0) → (klDivD p q = 0 ↔ p = q)
+mutualInfo_eq_zero_iff_indep : ∀ (d : FinDist (?m.1 × ?m.2)), mutualInfo d = 0 ↔ d = d.fst.prod d.snd
+boring_iff_live_hypotheses_agree : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  mutualInfo (mixJoint w K) = 0 ↔ ∀ (θ θ' : ?m.2), 0 < w.prob θ → 0 < w.prob θ' → K θ = K θ'
+interesting_iff_live_hypotheses_disagree : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  0 < mutualInfo (mixJoint w K) ↔ ∃ θ θ', 0 < w.prob θ ∧ 0 < w.prob θ' ∧ K θ ≠ K θ'
+boring_for_every_observer_iff : ∀ (p : FinDist ?m.1),
+  (∀ (d : FinDist (?m.1 × ?m.1)), d.fst = p → mutualInfo d = 0) ↔ H p = 0
+reveal_surprise_minus_model_cost : ∀ (p : FinDist ?m.1) (x : ?m.1),
+  0 < p.prob x → bayesSurprise (reveal p) x - infoContent (reveal p).snd x = 0
+'PhysProof.InformationTheory.Bayes.evidence_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.evidence_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.snd_mixJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.fst_mixJoint_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.exists_evidence_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.pos_of_bayesUpdate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.evidence_bayesUpdate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.infoGain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.bayesUpdate_eq_prior_of_const_on_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.bayesUpdate_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.bayesSurprise_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.condSnd_mixJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.bayesSurprise_mixJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.bayesSurprise_mixJoint_of_not_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.H_mixJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.H_fst_mixJoint_eq_mutualInfo_add_condEntropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.expected_bayesSurprise_eq_mutualInfo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.expected_infoGain_eq_mutualInfo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.expected_infoContent_eq_expected_bayesSurprise_add_condEntropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.klDivD_eq_zero_iff_of_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.bayesSurprise_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.bayesSurprise_all_zero_iff_mutualInfo_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.bayesSurprise_all_zero_iff_indep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.mutualInfo_eq_zero_iff_indep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.infoGain_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.boring_iff_live_hypotheses_agree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.interesting_iff_live_hypotheses_disagree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.mutualInfo_mixJoint_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.mutualInfo_mixJoint_of_one_live' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.reveal_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.fst_reveal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.snd_reveal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.mutualInfo_reveal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.boring_for_every_observer_of_H_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.boring_for_every_observer_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.bayesSurprise_reveal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.bayesSurprise_reveal_eq_model_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.reveal_two_part_code_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.reveal_surprise_minus_model_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.bayesSurprise_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.Bayes.predictive_surprise_zero_of_product_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.Bayes.reveal_prod_hypothesis_info_vs_predictive_surprise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

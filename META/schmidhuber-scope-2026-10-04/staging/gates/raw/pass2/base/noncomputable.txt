@@ -1,0 +1,363 @@
+$ python3 scripts/noncomputable-audit.py
+============================================================
+  PhysProof Noncomputable Audit
+  'Favor constructive bits!'
+============================================================
+
+  Total noncomputable declarations: 1137
+
+  Layer breakdown:
+    ✓ Layer 1 (Computation (MUST be computable)): 0
+    ⚠ Layer 2 (Information Bridge (SHOULD favor computable)): 90
+    ✓ Layer 3 (Physics (expected noncomputable)): 1047
+
+  Reason breakdown:
+     988  Analysis types (ℝ, ℂ, norms, integrals)
+     127  Transitive (from dependencies)
+      10  Classical.choice / dec usage
+       8  Potentially removable type alias
+       2  Instance (inherits from base type)
+       2  Sorry'd dependency
+
+------------------------------------------------------------
+  CONSTRUCTIVE OPPORTUNITIES (Layer 2 — Information Bridge)
+  These work but could favor constructive approaches
+------------------------------------------------------------
+    Targets/DigitalPhysicsBootstrap.lean:467  def landauerBound
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:362  def cybenkoSlope
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:366  def cybenkoSlopeDelta
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:373  def cybenkoMLP
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:382  def cybenkoPL
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:398  def cybenkoSegment
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:504  def cybenkoW₁
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:507  def cybenkoB₁
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:513  def cybenkoW₂
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:520  def cybenkoB₂
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:946  def spectralGapMatrix
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/SpectralGapUndecidability.lean:338  def LatticeHamiltonianDesc.interaction
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/SpectralGapUndecidability.lean:386  def embedBondInteraction
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/SpectralGapUndecidability.lean:482  def LatticeHamiltonianDesc.finiteVolumeHamiltonian
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/SpectralGapUndecidability.lean:522  def LatticeHamiltonianDesc.finiteVolumeGap
+      Reason: Uses Classical.choice/dec directly
+      Suggestion: Layer 2 — uses Classical.choice. Consider providing explicit Decidable instances.
+
+    Physics/Quantum/BekensteinBound.lean:203  def bekensteinBound
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Physics/Quantum/BekensteinBound.lean:256  def bekensteinMaxStates
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/BroadcastCircuit.lean:127  def qubitBasis
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/BroadcastCircuit.lean:139  def envPair
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/BroadcastCircuit.lean:144  def ghzBranch
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/BroadcastCircuit.lean:152  def ghzVec
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/BroadcastCircuit.lean:214  def ghzDensity
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/BroadcastCircuit.lean:323  def ghzEnvMixture
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/ClassicalBroadcast.lean:174  def casBroadcastSetup
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:218  def pureStateDensity
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:284  def vonNeumannEntropy
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:446  def partialTraceRight
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:573  def DensityOperator.traceRight
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:638  def partialTraceLeft
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:753  def DensityOperator.traceLeft
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:990  def trivialTripartiteEntropy
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DiagonalEnergy.lean:93  def diagRealOp
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DiagonalEnergy.lean:122  def energyExp
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DiagonalEntropy.lean:114  def diagonalOp
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DiagonalEntropy.lean:157  def diagonalDensityOperator
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DiagonalEntropy.lean:251  def casBroadcastSetupH
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DiagonalEntropy.lean:379  def uniformTwo
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Einselection.lean:491  def partialTraceE
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Einselection.lean:531  def envSlice
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Einselection.lean:551  def reducedDensityOp
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Einselection.lean:612  def predictabilitySieveEntropy
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/EmergenceChain.lean:168  def flatVacuumData
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/EmergenceChain.lean:185  def flatChainProbe
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Envariance.lean:230  def SchmidtDecomposition.toState
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Envariance.lean:283  def uniformSchmidtDecomposition
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Envariance.lean:327  def tensorToLinearMap
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Envariance.lean:527  def pureStateProjector
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Envariance.lean:534  def reducedDensityE
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/ObjectivityBound.lean:426  def mixedQubit
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/ObjectivityBound.lean:469  def broadcastQubitSetup
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/ObjectivityBound.lean:512  def broadcastQubitPure
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/ObjectivitySharpness.lean:340  def mixedTwoQubit
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/ObjectivitySharpness.lean:401  def bellPairSetup
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/ObjectivitySharpness.lean:438  def bellPairPure
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/QuantumInfoBridge.lean:218  def densityOperator_equiv_MState
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Redundancy.lean:273  def minSufficientFraction
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Redundancy.lean:288  def redundancy
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:215  def SingleRail.ω
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:240  def DualRail.ham
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:269  def occupationHam
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:278  def singleRailEnergy
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:298  def dualRailEnergy
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:537  def gibbsTwo
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:634  def chordResonator
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:638  def chordSingle
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:643  def chordDual
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:663  def diameterResonator
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:668  def diameterSingle
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:698  def diluteDist
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/SpectrumBroadcast.lean:257  def measOutcomeProb
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/SpectrumBroadcast.lean:302  def classicalCorrelation
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/SpectrumBroadcast.lean:352  def quantumDiscord
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/SynergyBroadcast.lean:117  def synergyBroadcastSetup
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/SynergyBroadcast.lean:262  def synergyBroadcastZeroPure
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/Probability/BornRuleFromBits.lean:195  def bornProbability
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/AlgorithmicInfo/AlgorithmicProbability.lean:393  def solomonoffPrior
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+
+------------------------------------------------------------
+  POTENTIALLY REMOVABLE (Layer 3 — type aliases)
+------------------------------------------------------------
+    Targets/MassGapFromOS.lean:462  def ymOSTheory
+    Foundations/Pregeometry/BenincasaDowkerAction.lean:136  def orderIntervalCount
+    Foundations/Pregeometry/DimensionalEmergence.lean:110  def graphBallSize
+    Foundations/Pregeometry/SpinNetwork.lean:167  def SpinNetwork.valence
+    Foundations/Pregeometry/SpinNetwork.lean:172  def SpinNetwork.incidentSpins
+    Foundations/Pregeometry/TensorNetwork.lean:135  def TensorNetwork.totalBondDim
+    Analysis/FunctionalIntegral/ReflectionPositivity.lean:475  def OSHilbertSpace
+    Algebra/LieGroup/CompactSimple.lean:873  def lieDim
+
+------------------------------------------------------------
+  Top 15 files by noncomputable count
+------------------------------------------------------------
+     49  Physics/QFT/FreeField/FockSpace.lean
+     29  Foundations/ComputableAnalysis/NeuralApproximation.lean
+     24  Analysis/SpectralTheory/RMKSpectralConstruction.lean
+     23  Analysis/UnboundedOperator/AnalyticVector.lean
+     20  Analysis/UnboundedOperator/SpectralMeasure.lean
+     19  Physics/QFT/Axioms/PoincareGroup.lean
+     18  Analysis/UnboundedOperator/PVMIntegration.lean
+     17  Targets/MassGapFromLattice.lean
+     16  Physics/QFT/FreeField/ScalarField.lean
+     15  Mathlib/IteratedTensor.lean
+     15  Geometry/FiberBundle/Curvature.lean
+     14  Analysis/SpectralTheory/PVMBridge.lean
+     14  Analysis/Measure/SignedRiesz.lean
+     14  Analysis/FunctionalIntegral/ReflectionPositivity.lean
+     13  Analysis/UnboundedOperator/SpectralTheorem.lean
+
+============================================================
+[exit 0]

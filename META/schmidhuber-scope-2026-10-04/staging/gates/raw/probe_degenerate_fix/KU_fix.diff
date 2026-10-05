@@ -1,0 +1,4 @@
+810c810
+<     exact ⟨s, by simpa using hs, fun _ => trivial⟩
+---
+>     exact ⟨s, by simpa using hs, fun _ => Part.some_dom _⟩

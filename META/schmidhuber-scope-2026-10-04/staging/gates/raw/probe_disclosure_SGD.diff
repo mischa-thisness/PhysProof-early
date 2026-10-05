@@ -1,0 +1,20 @@
+757c757
+< /-- The two proof-scaffolding tables have 7 and 8 entries. -/
+---
+> /-- Bookkeeping read back by `decide`: the two proof-scaffolding tables have 7 and 8 entries. -/
+762a763
+> -- Definitional checks, evaluated by `decide`:
+763a765
+> -- Definitional check, evaluated by `decide`:
+766a769
+> -- Definitional check, evaluated by `decide`:
+822c825,826
+<     detector prints 0 on it (`tinyGapDetector_differs_off_image`). -/
+---
+>     detector prints 0 on it (`tinyGapDetector_differs_off_image`).
+>     A definitional check, evaluated by `decide`. -/
+827c831,832
+<     Recorded so the prose above is checked; no convention is preferred here. -/
+---
+>     Recorded so the prose above is checked; no convention is preferred here.
+>     Definitional: the lengths are read back by `decide`. -/

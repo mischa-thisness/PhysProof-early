@@ -1,0 +1,27 @@
+$ python3 scripts/validate-deps.py
+============================================================
+  Dependency Graph Validation
+  864 entries — CLEAN: 0 actionable, 3288 info (category-label refs, by convention)
+============================================================
+
+
+### Dangling References (3288)
+
+   instance inst_CompactSimpleLieGroup.blocked_by references 'matrix_lie' — not found
+   instance inst_CompactSimpleLieGroup.blocks references 'digital_physics' — not found
+   instance inst_CompactSimpleLieGroup.blocks references 'principal_bundle' — not found
+   instance inst_CompactSimpleLieGroup.blocks references 'ym_mass_gap' — not found
+   theorem liealgebra_simple.blocked_by references 'matrix_lie' — not found
+   theorem liealgebra_simple.blocks references 'digital_physics' — not found
+   theorem liealgebra_simple.blocks references 'principal_bundle' — not found
+   theorem liealgebra_simple.blocks references 'ym_mass_gap' — not found
+   theorem killingForm_negative_definite.blocked_by references 'matrix_lie' — not found
+   theorem killingForm_negative_definite.blocks references 'digital_physics' — not found
+   theorem killingForm_negative_definite.blocks references 'principal_bundle' — not found
+   theorem killingForm_negative_definite.blocks references 'ym_mass_gap' — not found
+   theorem center_finite.blocked_by references 'matrix_lie' — not found
+   theorem center_finite.blocks references 'digital_physics' — not found
+   theorem center_finite.blocks references 'principal_bundle' — not found
+  ... and 3273 more
+
+[exit 0]

@@ -1,0 +1,41 @@
+bfRun_addTail : ∀ (t : List UInt8) (n : ℕ) (prog : List BFInstruction) (s s' : BFState),
+  bfRun prog s n = some s' → s'.inputBuf ≠ [] → bfRun prog (addTail s t) n = some (addTail s' t)
+hasGap_eq_gapFromPrefix2 : ∀ (spec : FiniteSpectrum), hasGap spec = gapFromPrefix2 (encodeUnary spec)
+tinyGapDetector_correct_of_vals : ∀ (enc : List UInt8),
+  (∀ v ∈ enc, v = 1 ∨ v = 2) → bfRunOnInput tinyGapDetector enc 100 = some [if gapFromPrefix2 enc = true then 1 else 0]
+it_from_bit_tiny : ∀ (spec : FiniteSpectrum),
+  (∃ Δ, FiniteSpectrumHasGap spec Δ) ↔ bfRunOnInput tinyGapDetector (encodeUnary spec) 100 = some [1]
+tinyGapDetector_differs_off_image : bfRunOnInput tinyGapDetector [2, 1] 100 = some [1] ∧
+  bfRunOnInput gapDetectorUnaryAST [2, 1] 1250 = some [0]
+'PhysProof.ItFromBit.ShortGapDetector.bfExecOne_inputBuf_nil' depends on axioms: [propext, Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.bfRun_inputBuf_nil' depends on axioms: [propext, Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.bfExecOne_addTail' depends on axioms: [propext, Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.bfRun_addTail' depends on axioms: [propext, Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.gapDetectorDirect_iff' depends on axioms: [propext, Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.encodeUnary_length_cons' depends on axioms: [propext, Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.exists_ge_two_of_three_le_length' depends on axioms: [propext, Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.one_mem_of_length_two' depends on axioms: [propext, Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.hasGap_eq_gapFromPrefix2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.two_one_not_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_on_tapesUpToTwo' depends on axioms: [propext]
+'PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_on_tapesOfThree' depends on axioms: [propext]
+'PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_correct_of_vals' depends on axioms: [propext, Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.it_from_bit_tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.it_from_bit_tiny_fuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_agrees_on_encodings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_differs_off_image' does not depend on any axioms
+'PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_differs_off_image_fuel' depends on axioms: [propext, Quot.sound]
+'PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_both_verdicts' does not depend on any axioms
+'PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_fuel_eighteen_insufficient' does not depend on any axioms
+'PhysProof.ItFromBit.ShortGapDetector.flatCount_tinyGapDetector' depends on axioms: [propext]
+'PhysProof.ItFromBit.ShortGapDetector.flatCount_gapDetectorUnaryAST' depends on axioms: [propext]
+'PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_rendered_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

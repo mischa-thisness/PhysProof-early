@@ -570,6 +570,20 @@ import PhysProof.Foundations.Complexity.RandomSAT
 import PhysProof.Foundations.Complexity.PhysicalSearchBudget
 import PhysProof.Validation.SATHardnessTest
 import PhysProof.Foundations.Metatheory.PvsNPCompiled
+
+-- Foundations: compression progress (Phase 10 — Juergen Schmidhuber, "Simple
+-- Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness,
+-- Attention, Curiosity, Creativity, Art, Science, Music, Jokes", J. SICE 48(1)
+-- 21-32 (2009), doi:10.11499/sicejl.48.21). Uncomputability of least-index
+-- Kolmogorov complexity for Mathlib's Code numbering with no computable
+-- stopping rule for its fuel-bounded approximation; the first in-tree Bayesian
+-- layer (expected surprise = mutual information, Lindley 1956); the accounting
+-- identity of compression-progress reward; a shorter It-from-Bit gap detector
+-- correct on unary encodings. Scoping evidence: META/schmidhuber-scope-2026-10-04/.
+import PhysProof.Foundations.InformationTheory.CompressionProgress
+import PhysProof.Foundations.AlgorithmicInfo.KolmogorovUncomputable
+import PhysProof.Foundations.InformationTheory.BayesMixture
+import PhysProof.Foundations.ItFromBit.ShortGapDetector
 import PhysProof.Interactive.Explore
 
 -- ============================================================

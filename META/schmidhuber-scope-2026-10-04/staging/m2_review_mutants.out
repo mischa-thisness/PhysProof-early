@@ -1,0 +1,21 @@
+m2_review_mutants.lean:1702:8: warning: declaration uses `sorry`
+m2_review_mutants.lean:1703:0: error: mutant_sorry contains sorry
+m2_review_mutants.lean:1704:0: error: assert_pure_kernel failed: 'PhysProof.KolmogorovUncomputable.mutant_sorry' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+m2_review_mutants.lean:1706:25: error: Tactic `decide` failed for proposition
+  Kc 0 = 1
+because its `Decidable` instance
+  instDecidableEqNat (Kc 0) 1
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+  match h : (Kc 0).beq 1 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+m2_review_mutants.lean:1709:64: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  a ≥ 0
+  a - c ≥ 0
+where
+ a := ↑b
+ c := ↑(L b)

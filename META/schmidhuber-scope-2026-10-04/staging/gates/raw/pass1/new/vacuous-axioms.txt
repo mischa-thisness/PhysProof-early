@@ -1,0 +1,17 @@
+$ python3 scripts/vacuous-axiom-audit.py
+============================================================
+  Vacuous Axiom Audit (18th integrity dimension)
+============================================================
+
+  [HIGH] structure SheafOfSorriesAgenda (PhysProof/Foundations/Metatheory/SheafOfSorries.lean:493)
+    3 bare Prop fields / 5 total fields
+      L499: H0_claim : Prop := H0GlobalSections graph classify
+      L501: H1_claim : Prop := H1CechBlocked graph classify
+      L503: H2_claim : Prop := H2CechCornucopia graph classify
+
+------------------------------------------------------------
+  Total: 1 structures, 3 bare Prop + 0 forall Prop fields
+  Severity: 1 high
+  Tainted done: 3 proofs in affected files
+============================================================
+[exit 1]

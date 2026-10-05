@@ -1,0 +1,16 @@
+$ bash scripts/csimp-scan.sh
+==============================================================
+  Compiler-Trust Scan — where machine-checked stops meaning
+  kernel-checked
+==============================================================
+
+  No @[csimp] / @[implemented_by] / @[extern] escape sites. ✓
+
+  registered with a reason : 2
+  UNREGISTERED             : 0
+  native_decide uses       : 38
+
+  Comments and docstrings are blanked before scanning, and both
+  `@[attr ...]` and `attribute [attr ...] name` are recognised —
+  the shell version this replaced did neither (session 853).
+[exit 0]

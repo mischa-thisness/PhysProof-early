@@ -1,0 +1,32 @@
+-- ===== REVIEW-ONLY META CHECK (temporary; not part of the staged module) =====
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let ns : Name := `PhysProof.InformationTheory.Bayes
+  let std : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let mut lines : Array String := #[]
+  let mut nThm := 0
+  let mut nDef := 0
+  let mut nBad := 0
+  let mut nOutside := 0
+  let mut nNoDoc := 0
+  for (n, ci) in env.constants.map₂.toList do
+    let kind := match ci with
+      | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .opaqueInfo _ => "OPAQUE"
+      | .axiomInfo _ => "AXIOM" | .inductInfo _ => "inductive" | .ctorInfo _ => "ctor"
+      | .recInfo _ => "rec" | .quotInfo _ => "quot"
+    let inNs := ns.isPrefixOf n
+    let aux := n.isInternalDetail
+    let axs ← collectAxioms n
+    let extra := axs.toList.filter (fun a => !std.contains a)
+    let doc ← findDocString? env n
+    if !inNs then nOutside := nOutside + 1
+    if !extra.isEmpty then nBad := nBad + 1
+    if inNs && !aux then
+      if kind == "theorem" then nThm := nThm + 1
+      if kind == "def" then nDef := nDef + 1
+      if doc.isNone then nNoDoc := nNoDoc + 1
+    lines := lines.push s!"{kind}|{n}|inNs={inNs}|aux={aux}|doc={doc.isSome}|axioms={axs.toList}|extra={extra}"
+  let sorted := lines.qsort (· < ·)
+  for l in sorted do logInfo l
+  logInfo s!"SUMMARY publicTheorems={nThm} publicDefs={nDef} nonStandardAxiomDecls={nBad} outsideNamespace={nOutside} publicWithoutDocstring={nNoDoc} totalConstants={lines.size}"

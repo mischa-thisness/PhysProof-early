@@ -1,0 +1,35 @@
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c06_skeptic_attacks.lean:73:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.crossEntropy_eq_H_add_kl_of_ac`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c06_skeptic_attacks.lean:131:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.total_reward_eq`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c06_skeptic_attacks.lean:187:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.stepReward_of_no_update`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c06_skeptic_attacks.lean:352:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'PhysProof.InformationTheory.telescoping_any_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.stepReward_ne_history_times_kl_posterior_prior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.reward_negative_while_models_differ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.static_regret_bound_fails_without_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.total_reward_le_static_regret_of_ac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.stepReward_genuine_ml' depends on axioms: [propext, Classical.choice, Quot.sound]

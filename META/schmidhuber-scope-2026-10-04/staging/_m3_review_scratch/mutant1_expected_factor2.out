@@ -1,0 +1,75 @@
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:491:9: error: typeclass instance problem is stuck
+  AddCommMonoid ?m.50
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:519:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * mutualInfo ?d
+in the target expression
+  (∑ x, evidence w K x * if h : 0 < evidence w K x then infoGain w K x h else 0) = mutualInfo (mixJoint w K)
+
+X : Type u_1
+Θ : Type u_2
+inst✝¹ : Fintype X
+inst✝ : Fintype Θ
+w : FinDist Θ
+K : Θ → FinDist X
+⊢ (∑ x, evidence w K x * if h : 0 < evidence w K x then infoGain w K x h else 0) = mutualInfo (mixJoint w K)
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:540:4: error: Type mismatch
+  expected_bayesSurprise_eq_mutualInfo (mixJoint w K)
+has type
+  ∑ a, (mixJoint w K).fst.prob a * bayesSurprise (mixJoint w K) a = 2 * mutualInfo (mixJoint w K)
+but is expected to have type
+  ∑ x, evidence w K x * bayesSurprise (mixJoint w K) x = mutualInfo (mixJoint w K)
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:625:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * mutualInfo ?d
+in the target expression
+  (∀ (a : α), bayesSurprise d a = 0) ↔ mutualInfo d = 0
+
+α : Type u_3
+β : Type u_4
+inst✝¹ : Fintype α
+inst✝ : Fintype β
+d : FinDist (α × β)
+⊢ (∀ (a : α), bayesSurprise d a = 0) ↔ mutualInfo d = 0
+bayesSurprise_mixJoint : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  bayesSurprise (mixJoint w K) x = infoGain w K x h
+H_mixJoint : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1), H (mixJoint w K) = H w + ∑ θ, w.prob θ * H (K θ)
+expected_bayesSurprise_eq_mutualInfo : ∀ (d : FinDist (?m.1 × ?m.2)),
+  ∑ a, d.fst.prob a * bayesSurprise d a = 2 * mutualInfo d
+klDivD_eq_zero_iff_of_ac : ∀ (p q : FinDist ?m.1),
+  (∀ (i : ?m.1), q.prob i = 0 → p.prob i = 0) → (klDivD p q = 0 ↔ p = q)
+mutualInfo_eq_zero_iff_indep : ∀ (d : FinDist (?m.1 × ?m.2)), mutualInfo d = 0 ↔ d = d.fst.prod d.snd
+boring_iff_live_hypotheses_agree : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  mutualInfo (mixJoint w K) = 0 ↔ ∀ (θ θ' : ?m.2), 0 < w.prob θ → 0 < w.prob θ' → K θ = K θ'
+interesting_iff_live_hypotheses_disagree : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  0 < mutualInfo (mixJoint w K) ↔ ∃ θ θ', 0 < w.prob θ ∧ 0 < w.prob θ' ∧ K θ ≠ K θ'
+boring_for_every_observer_iff : ∀ (p : FinDist ?m.1),
+  (∀ (d : FinDist (?m.1 × ?m.1)), d.fst = p → mutualInfo d = 0) ↔ H p = 0
+reveal_surprise_minus_model_cost : ∀ (p : FinDist ?m.1) (x : ?m.1),
+  0 < p.prob x → bayesSurprise (reveal p) x - infoContent (reveal p).snd x = 0
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1004:20: error: unsolved goals
+X : Type u_1
+Θ : Type u_2
+inst✝¹ : Fintype X
+inst✝ : Fintype Θ
+⊢ 2 * log 2 = log 2
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1054:0: error: expected_bayesSurprise_eq_mutualInfo contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1055:0: error: expected_infoGain_eq_mutualInfo contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1056:0: error: expected_infoContent_eq_expected_bayesSurprise_add_condEntropy contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1059:0: error: bayesSurprise_all_zero_iff_mutualInfo_zero contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1061:0: error: mutualInfo_eq_zero_iff_indep contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1063:0: error: boring_iff_live_hypotheses_agree contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1064:0: error: interesting_iff_live_hypotheses_disagree contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1065:0: error: mutualInfo_mixJoint_const contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1066:0: error: mutualInfo_mixJoint_of_one_live contains sorry
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1103:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.Bayes.expected_bayesSurprise_eq_mutualInfo' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1104:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.Bayes.expected_infoGain_eq_mutualInfo' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1105:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.Bayes.expected_infoContent_eq_expected_bayesSurprise_add_condEntropy' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1108:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.Bayes.bayesSurprise_all_zero_iff_mutualInfo_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1110:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.Bayes.mutualInfo_eq_zero_iff_indep' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1112:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.Bayes.boring_iff_live_hypotheses_agree' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1113:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.Bayes.interesting_iff_live_hypotheses_disagree' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1114:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.Bayes.mutualInfo_mixJoint_const' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/_m3_review_scratch/mutant1_expected_factor2.lean:1115:0: error: assert_pure_kernel failed: 'PhysProof.InformationTheory.Bayes.mutualInfo_mixJoint_of_one_live' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).

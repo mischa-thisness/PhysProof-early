@@ -1,0 +1,20 @@
+$ python3 scripts/trust-factor.py --summary
+TRUST-FACTOR SUMMARY
+  declarations scored : 706 (+158 stale excluded)
+  mean / median       : 54.93 / 45.0
+  below 50            : 375 (done-only: 335)
+  decile histogram    : [81, 114, 71, 11, 98, 1, 29, 12, 31, 258]  [▃▄▂ ▃ ▁ ▁█]
+  delta vs prev       : mean +0.0; 0 changed, 0 new, 0 removed
+  ten lowest (done):
+       0.0  Wightman_to_OS  ← base(proof_kind=inhabitation_only)
+       0.0  geometry_to_gravity_unconditional  ← base(proof_kind=inhabitation_only)
+       0.0  gluonRep_dim  ← base(proof_kind=vacuous)
+       0.0  gravity_to_matter_unconditional  ← base(proof_kind=inhabitation_only)
+       0.0  quantumDiscord_nonneg  ← base(proof_kind=vacuous)
+       1.6  killingForm_negative_definite  ← axiom_closure_min_level
+       4.1  OS_massGap_implies_Wightman_massGap  ← axiom_closure_min_level
+       4.1  OS_reconstruction  ← axiom_closure_min_level
+       4.1  gribov_no_global_gauge  ← axiom_closure_min_level
+       4.1  neural_extends_bf_gap_detection  ← axiom_closure_min_level
+  report: .trust-factors.json
+[exit 0]

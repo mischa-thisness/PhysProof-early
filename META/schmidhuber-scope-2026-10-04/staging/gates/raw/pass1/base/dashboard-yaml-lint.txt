@@ -1,0 +1,20 @@
+$ bash scripts/dashboard-yaml-lint.sh
+=== Dashboard YAML Lint (449 files) ===
+
+WARNINGS (10):
+--------
+  WARN  [Analysis/Hermitian/CauchyInterlacing.lean]: missing recommended field 'ref'
+  WARN  [Analysis/Matrix/DeterminantDerivative.lean]: missing recommended field 'blocks'
+  WARN  [Analysis/UnboundedOperator/BorelGradeCalculus.lean]: missing recommended field 'ref'
+  WARN  [Analysis/UnboundedOperator/BorelSpectralSupport.lean]: missing recommended field 'ref'
+  WARN  [Analysis/UnboundedOperator/CalculusIdentification.lean]: missing recommended field 'ref'
+  WARN  [Foundations/ComputableAnalysis/SturmCount.lean]: missing recommended field 'ref'
+  WARN  [Foundations/QuantumDarwinism/ObjectivitySharpness.lean]: missing recommended field 'blocks'
+  WARN  [Geometry/FiberBundle/GeneralC1Assembly.lean]: missing recommended field 'blocks'
+  WARN  [Geometry/FiberBundle/MatrixHorizontalLift.lean]: missing recommended field 'blocks'
+  WARN  [Geometry/FiberBundle/UnitaryBundleLift.lean]: missing recommended field 'blocks'
+
+SUMMARY: 449/449 files fully valid
+  Errors:   0
+  Warnings: 10
+[exit 0]

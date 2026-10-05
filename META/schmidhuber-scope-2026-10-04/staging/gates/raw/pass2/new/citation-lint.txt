@@ -1,0 +1,41 @@
+$ bash scripts/citation-lint.sh
+=== Citation Lint ===
+
+Sorry tokens scanned: 63
+  With REFERENCE:     11 (17%)
+  With SORRY STATUS:  0 (0%)
+  Missing citation:   52
+
+FILES WITH UNCITED SORRYS:
+-
+
+8 uncited in PhysProof/Foundations/Metatheory/CompressionIntelligence.lean
+4 uncited in PhysProof/Foundations/Metatheory/LanguageOfThought.lean
+4 uncited in PhysProof/Foundations/Metatheory/HonestGaps.lean
+3 uncited in PhysProof/Foundations/Metatheory/TegmarkIPAM.lean
+3 uncited in PhysProof/Foundations/Metatheory/ChiangTest.lean
+3 uncited in PhysProof/Foundations/Cognition/AwarenessBridge.lean
+3 uncited in PhysProof/Foundations/Awareness/Sun.lean
+2 uncited in PhysProof/Geometry/FiberBundle/Connection.lean
+2 uncited in PhysProof/Foundations/Metatheory/SheafOfSorries.lean
+2 uncited in PhysProof/Foundations/Metatheory/GlobalWorkspace.lean
+2 uncited in PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean
+1 uncited in PhysProof/Util/AssertNotVacuous.lean
+1 uncited in PhysProof/Targets/YangMillsMassGap.lean
+1 uncited in PhysProof/Physics/Quantum/HarmonicOscillator.lean
+1 uncited in PhysProof/Physics/QFT/Constructive/WickRotation.lean
+1 uncited in PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean
+1 uncited in PhysProof/Physics/QFT/Constructive/LatticeLimit.lean
+1 uncited in PhysProof/Physics/QFT/Axioms/LCQFT.lean
+1 uncited in PhysProof/Physics/QFT/Axioms/HaagKastler.lean
+1 uncited in PhysProof/Linter.lean
+1 uncited in PhysProof/Interactive/Explore.lean
+1 uncited in PhysProof/Foundations/ProofEconomy/LiveRoad.lean
+1 uncited in PhysProof/Foundations/Metatheory/Soundness.lean
+1 uncited in PhysProof/Foundations/Metatheory/PvsNPCompiled.lean
+1 uncited in PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean
+1 uncited in PhysProof/Foundations/ConstructorTheory/InformationMedium.lean
+1 uncited in PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean
+
+WARNING: Citation coverage below 50%
+[exit 0]

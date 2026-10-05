@@ -1,0 +1,12 @@
+META/schmidhuber-scope-2026-10-04/probes/algoinfo_01_checks.lean:54:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'PhysProof.SchmidhuberScope.K_le_compressor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.effectiveMLRandom_of_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.not_effectiveMLRandom_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.badPF_prior_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.K_lt_card' depends on axioms: [propext, Classical.choice, Quot.sound]

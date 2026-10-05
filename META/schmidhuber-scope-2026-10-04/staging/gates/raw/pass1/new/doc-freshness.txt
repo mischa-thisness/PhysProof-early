@@ -1,0 +1,27 @@
+$ python3 scripts/check-doc-freshness.py
+CLAUDE.md: fresh
+README.md: fresh
+ROADMAP.md: fresh
+AUTONOMY.md: fresh
+DIRECTIVES.md: fresh
+PROTOCOLS.md: fresh
+OPERATIONS.md: fresh
+CONTRIBUTING.md: fresh
+docs/ARCHITECTURE.md: fresh
+docs/SESSION-PROTOCOL.md: fresh
+docs/VALIDATION-AS-PROOF.md: fresh
+docs/STRATEGY.md: fresh
+docs/AUDIT-PROTOCOL.md: fresh
+docs/QUICKSTART.md: fresh
+docs/WITNESS-DEPTH.md: fresh
+docs/FRONTIER-RESEARCH.md: fresh
+docs/DASHBOARD-GUIDE.md: fresh
+docs/DASHBOARD-GLOSSARY.md: fresh
+docs/PITCHES.md: fresh
+dashboard/src/html/client-app.js: fresh
+dashboard/src/html/glossary.js: fresh
+dashboard/src/lib/bundled-data.js: fresh
+
+{scanned: 22} of 22 listed doc files
+All doc files pass numeric-freshness check
+[exit 0]

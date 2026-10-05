@@ -1,0 +1,104 @@
+$ bash scripts/check-imports.sh
+============================================================
+  Import Hygiene Check
+============================================================
+
+  Files scanned: 453
+  Total imports: 2051
+  Average imports/file: 4
+
+  !! Nuclear imports ('import Mathlib' — imports entire library):
+    PhysProof/Targets/YangMillsMassGap.lean:198:import Mathlib
+    PhysProof/Targets/RiemannHypothesis.lean:154:import Mathlib
+    PhysProof/Targets/MassGapFromOS.lean:157:import Mathlib
+    PhysProof/Targets/MassGapFromLattice.lean:198:import Mathlib
+    PhysProof/Targets/GrandUnification.lean:98:import Mathlib
+    PhysProof/Physics/Quantum/SchrodingerEquation.lean:144:import Mathlib
+    PhysProof/Physics/Quantum/HilbertSpaceQM.lean:125:import Mathlib
+    PhysProof/Physics/Quantum/HarmonicOscillator.lean:207:import Mathlib
+    PhysProof/Physics/QFT/FreeField/ScalarField.lean:245:import Mathlib
+    PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean:81:import Mathlib
+    PhysProof/Physics/QFT/FreeField/FockSpace.lean:192:import Mathlib
+    PhysProof/Physics/QFT/Constructive/WickRotation.lean:168:import Mathlib
+    PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:270:import Mathlib
+    PhysProof/Physics/QFT/Axioms/Reconstruction.lean:198:import Mathlib
+    PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean:159:import Mathlib
+    PhysProof/Physics/QFT/Axioms/HaagKastler.lean:186:import Mathlib
+    PhysProof/Physics/GUT/SymmetryBreaking.lean:119:import Mathlib
+    PhysProof/Physics/GUT/StandardModelGroup.lean:97:import Mathlib
+    PhysProof/Physics/GUT/Spin10Model.lean:98:import Mathlib
+    PhysProof/Physics/GUT/PatiSalam.lean:103:import Mathlib
+    PhysProof/Physics/GUT/GeorgiGlashow.lean:110:import Mathlib
+    PhysProof/Physics/GUT/CouplingUnification.lean:133:import Mathlib
+    PhysProof/Physics/GUT/AnomalyCancellation.lean:140:import Mathlib
+    PhysProof/Physics/Classical/YangMillsClassical.lean:203:import Mathlib
+    PhysProof/Physics/Classical/Noether.lean:150:import Mathlib
+    PhysProof/Physics/Classical/Maxwell.lean:138:import Mathlib
+    PhysProof/Physics/Classical/Lagrangian.lean:144:import Mathlib
+    PhysProof/Physics/Classical/Hamiltonian.lean:155:import Mathlib
+    PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:88:import Mathlib
+    PhysProof/Geometry/FiberBundle/KillingForm.lean:104:import Mathlib
+    PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:73:import Mathlib
+    PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean:89:import Mathlib
+    PhysProof/Geometry/FiberBundle/Curvature.lean:101:import Mathlib
+    PhysProof/Geometry/FiberBundle/Connection.lean:136:import Mathlib
+    PhysProof/Geometry/FiberBundle/AssociatedBundle.lean:88:import Mathlib
+    PhysProof/Foundations/Units.lean:79:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean:90:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:85:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean:102:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean:92:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/Envariance.lean:113:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean:82:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/Einselection.lean:104:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean:96:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean:79:import Mathlib
+    PhysProof/Foundations/PhysicalConstants.lean:117:import Mathlib
+    PhysProof/Foundations/Convention.lean:76:import Mathlib
+    PhysProof/Algebra/LieGroup/Representations.lean:66:import Mathlib
+    PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:134:import Mathlib
+    PhysProof/Algebra/LieGroup/CompactSimple.lean:91:import Mathlib
+  These should be narrowed to specific submodules.
+
+  Heavy import files (>8 imports):
+
+    PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: 16 imports
+    PhysProof/Analysis/HilbertSchmidt.lean: 12 imports
+    PhysProof/Analysis/Measure/Cylindrical.lean: 13 imports
+    PhysProof/Analysis/Measure/SignedRiesz.lean: 14 imports
+    PhysProof/Analysis/SpectralTheory/PVMBridge.lean: 11 imports
+    PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean: 10 imports
+    PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: 12 imports
+    PhysProof/Analysis/UnboundedOperator/HilleYosida.lean: 9 imports
+    PhysProof/Analysis/UnboundedOperator/Semigroup.lean: 10 imports
+    PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean: 16 imports
+    PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean: 10 imports
+    PhysProof/Axioms/MathLibDebt.lean: 9 imports
+    PhysProof/Foundations/Awareness/Rich.lean: 9 imports
+    PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean: 11 imports
+    PhysProof/Foundations/Interpretability/ModularitySignature.lean: 9 imports
+    PhysProof/Foundations/Metatheory/TegmarkIPAM.lean: 10 imports
+    PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: 10 imports
+    PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean: 17 imports
+    PhysProof/Interactive/Explore.lean: 10 imports
+    PhysProof/Physics/CondensedMatter/BandGap.lean: 10 imports
+    PhysProof/Physics/QFT/Axioms/PoincareGroup.lean: 9 imports
+    PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean: 11 imports
+    PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean: 11 imports
+    PhysProof/Physics/QFT/Constructive/TransferMatrix.lean: 10 imports
+    PhysProof/Physics/QFT/Constructive/WickRotation.lean: 9 imports
+    PhysProof/Targets/ConstructiveProofChain.lean: 10 imports
+    PhysProof/Targets/DigitalPhysicsBootstrap.lean: 9 imports
+    PhysProof/Targets/GrandUnification.lean: 14 imports
+    PhysProof/Targets/MassGapFromLattice.lean: 10 imports
+    PhysProof/Targets/PregeometryTarget.lean: 19 imports
+    PhysProof/Targets/SpectralGapUndecidability.lean: 9 imports
+    PhysProof/Targets/YangMillsMassGap.lean: 10 imports
+    PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean: 9 imports
+    PhysProof/Wheeler/Catalogue.lean: 9 imports
+
+  Import check complete.
+[exit 0]
+$ bash scripts/check-imports.sh --gate
+imports GATE: green — 50 nuclear imports, at baseline.
+[exit 0]

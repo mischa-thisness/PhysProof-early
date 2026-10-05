@@ -1,0 +1,46 @@
+'PhysProof.SchmidhuberScope.C14.residualBitsSaved_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C14.residualBitsSaved_zero_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SchmidhuberScope.C14.mercury_gt_15_false_without_positivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SchmidhuberScope.C14.antitone_false_without_residual_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SchmidhuberScope.C14.mercuryGR_residual_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C14.mercury_discovery_lt_16_bits_every_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SchmidhuberScope.C14.mercury_discovery_bits_bracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SchmidhuberScope.C14.mercury_gt_16_mutant_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C14.mercury_saving_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C14.mercury_coarse_half_bit_attained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SchmidhuberScope.C14.two_part_progress_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C14.hulse_taylor_saving_lt_9_bits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SchmidhuberScope.C14.gr_ledger_lt_24_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C14.mercury_discovery_gt_15_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C14.mercury_discovery_lt_16_bits_at_sigma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SchmidhuberScope.C14.mercury_discovery_le_half_bit_coarse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SchmidhuberScope.C14.residualBitsSaved_antitone_in_resolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SchmidhuberScope.C14.gr_two_part_progress_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C14.mercury_discovery_is_observer_relative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SchmidhuberScope.C14.progress_without_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C14.consistency_without_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchmidhuberScope.C14.gr_ledger_gt_23_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 300 lake env lean -DmaxHeartbeats=500000 -DautoImplicit=false    8.84s user 0.87s system 245% cpu 3.947 total
+exit=0

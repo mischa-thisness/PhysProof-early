@@ -1,0 +1,57 @@
+META/schmidhuber-scope-2026-10-04/probes/design_bayesian_core_03_prequential.lean:74:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.crossEntropy_eq_H_add_kl_of_ac`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/schmidhuber-scope-2026-10-04/probes/design_bayesian_core_03_prequential.lean:132:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.total_reward_eq`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/schmidhuber-scope-2026-10-04/probes/design_bayesian_core_03_prequential.lean:188:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.stepReward_of_no_update`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/schmidhuber-scope-2026-10-04/probes/design_bayesian_core_03_prequential.lean:277:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.lik_nonneg`:
+  [Fintype Θ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Θ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/schmidhuber-scope-2026-10-04/probes/design_bayesian_core_03_prequential.lean:278:25: warning: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/schmidhuber-scope-2026-10-04/probes/design_bayesian_core_03_prequential.lean:281:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.lik_pos`:
+  [Fintype Θ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Θ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/schmidhuber-scope-2026-10-04/probes/design_bayesian_core_03_prequential.lean:283:22: warning: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'PhysProof.InformationTheory.bayes_total_reward_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.reward_not_monotone_in_improvement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.bayes_lifetime_curiosity_le_of_type' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.bayes_lifetime_curiosity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.online_loss_bayesLearner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.stepReward_ml' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.total_reward_eq_static_regret_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.total_reward_le_cost_add_misfit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.klDivD_mixture_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.mixture_pointwise_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.total_reward_sub_of_same_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.netInfoGain_le_total_reward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.stepReward_eq_kl_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.total_reward_le_static_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.stepReward_of_no_update' depends on axioms: [propext, Classical.choice, Quot.sound]

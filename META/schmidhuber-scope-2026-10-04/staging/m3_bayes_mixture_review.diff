@@ -1,0 +1,557 @@
+--- /home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m3_bayes_mixture_as_implemented.lean	2026-10-05 09:36:11.105679627 -0600
++++ /home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/PhysProof/Foundations/InformationTheory/BayesMixture.lean	2026-10-05 09:54:49.712892638 -0600
+@@ -7,8 +7,8 @@
+ blockedBy: shannon_entropy, cross_entropy_kl, info_joint_distribution
+ witness_level: intended
+ domain: information_theory
+-desc: The first Bayesian layer over the in-house finite-distribution (FinDist) subtree, as infrastructure. ONE definition set — mixJoint (joint of observation and hypothesis from a prior w and a likelihood K), evidence, bayesUpdate (posterior), infoGain (KL of posterior against prior), and the total joint form condSnd / bayesSurprise, with bayesSurprise_mixJoint identifying the two forms — and the textbook facts about it. H_mixJoint is the entropy chain rule for a channel joint; expected_bayesSurprise_eq_mutualInfo says the evidence-weighted mean of KL(posterior ‖ prior) is the mutual information (Lindley 1956, Definition 2); klDivD_eq_zero_iff_of_ac is the equality case of Gibbs under absolute continuity; mutualInfo_eq_zero_iff_indep and boring_iff_live_hypotheses_agree give Lindley's Theorem 1 in finite form: the expected reward is zero exactly when every hypothesis the prior has not ruled out predicts the same outcome law, and interesting_iff_live_hypotheses_disagree is the positive half. boring_for_every_observer_iff: an outcome law p has zero mutual information under every joint with that marginal iff H p = 0. The reveal lemmas (one point-mass hypothesis per outcome) carry the model-cost accounting: that observer's surprise equals the cost of naming its hypothesis, so surprise minus model cost is zero, and on a product law its predictive surprise is zero. Everything is finite, textbook, and stated under the agent's own mixture.
+-relevance: Schmidhuber's 2009 paper names, in S4.3, a curiosity reward measured as the relative entropy between a learner's prior and posterior. This module compiles the hypothesis-space reading of that sentence over FinDist and proves the standard facts a later curiosity-reward module will import instead of re-declaring (three scoping probes each carried their own copy of these definitions). It also gives the paper's S3.5 "two extreme examples" one condition on that reading: the expected Bayesian reward vanishes exactly when the live hypotheses agree, which covers a learner with nothing left to distinguish and a channel that distinguishes nothing. Reuses H_eq_expected_surprisal, infoContent, mutualInfo, mutualInfo_eq_klDivD_prod, mutualInfo_prod, mutualInfo_le_H_left and klDivD_nonneg_of_absolutelyContinuous from Foundations/InformationTheory.
++desc: The first Bayesian layer in this tree over the in-house finite-distribution (FinDist) subtree, as infrastructure. ONE definition set — mixJoint (joint of observation and hypothesis from a prior w and a likelihood K), evidence, bayesUpdate (posterior), infoGain (KL of posterior against prior), and the total joint form condSnd / bayesSurprise, with bayesSurprise_mixJoint identifying the two forms — and the textbook facts about it. H_mixJoint is the entropy chain rule for a channel joint; expected_bayesSurprise_eq_mutualInfo says the evidence-weighted mean of KL(posterior ‖ prior) is the mutual information (Lindley 1956, Definition 2); klDivD_eq_zero_iff_of_ac is the equality case of Gibbs under absolute continuity; mutualInfo_eq_zero_iff_indep and boring_iff_live_hypotheses_agree give Lindley's Theorem 1 in finite form: the expected reward is zero exactly when every hypothesis the prior has not ruled out predicts the same outcome law, and interesting_iff_live_hypotheses_disagree is the positive half. boring_for_every_observer_iff: an outcome law p on X has zero mutual information under every joint on X × X with that outcome marginal iff H p = 0 (the right-to-left half holds for any hypothesis type). The reveal lemmas (one point-mass hypothesis per outcome) carry the model-cost accounting: that observer's surprise equals the cost of naming its hypothesis, so surprise minus model cost is zero, and on a product law its predictive surprise is zero. Everything is finite, textbook, and stated under the agent's own mixture.
++relevance: Schmidhuber's 2009 paper names, in S4.3, a curiosity reward measured as the relative entropy between a learner's prior and posterior. This module compiles the hypothesis-space reading of that sentence over FinDist and proves the standard facts a later curiosity-reward module will import instead of re-declaring (three scoping probes each carried their own copy of these definitions). It also gives the paper's S3.5 "two extreme examples" one condition on that reading: the expected Bayesian reward vanishes exactly when the live hypotheses agree, which covers a learner with nothing left to distinguish and a channel that distinguishes nothing. Reuses H_eq_expected_surprisal, infoContent, mutualInfo, mutualInfo_eq_klDivD_prod, mutualInfo_nonneg, mutualInfo_le_H_left, H_prod, H_dirac, klDivD_self and klDivD_nonneg_of_absolutelyContinuous from Foundations/InformationTheory; no in-tree statement is re-proved (the in-tree mutualInfo_prod is the product case of mutualInfo_eq_zero_iff_indep and is not re-derived here).
+ diffRationale: Easy. The chain rule is Real.negMulLog_mul plus Fintype.sum_prod_type_right; the expected-KL identity is the in-tree mutualInfo_eq_klDivD_prod read row by row; the equality case of Gibbs is the in-tree strict per-symbol slack sub_lt_mul_log_div with the zero rows handled by absolute continuity; the live-hypotheses iff is independence plus cancellation on the prior's support. Several identities are definitional (mutualInfo is DEFINED in tree as H fst + H snd - H joint) or bookkeeping and their docstrings say so. Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded.
+ ref: Schmidhuber, "Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), S3.5 and S4.3; Lindley, "On a Measure of the Information Provided by an Experiment", The Annals of Mathematical Statistics 27(4), 986-1005 (1956), Definition 2 and Theorem 1
+ url: https://doi.org/10.11499/sicejl.48.21
+@@ -24,7 +24,8 @@
+ predictor's surprise / information gain, this time measured as the
+ Kullback-Leibler distance between the learning predictor's subjective
+ probability distributions before and after new observations - the relative
+-entropy between its prior and posterior." This module compiles one reading of
++entropy between its prior and posterior." (Quotations of the paper in this
++file omit its numeric reference markers.) This module compiles one reading of
+ that sentence over the in-house finite distributions, and proves the textbook
+ facts about it. It is infrastructure: one definition set for later modules to
+ reuse, where three scoping probes each carried their own copy.
+@@ -43,11 +44,14 @@
+ TEXTBOOK IDENTITIES. `H_mixJoint` is the entropy chain rule for a channel
+ joint. `expected_bayesSurprise_eq_mutualInfo` says that the evidence-weighted
+ mean of the reward is the mutual information between outcome and hypothesis;
+-this is Lindley 1956, Definition 2, whose forms (8) and (10) are exactly the
+-two sides. `expected_infoGain_eq_mutualInfo` is the same statement in channel
+-form. Because `mutualInfo` is DEFINED in tree as H fst + H snd - H joint, the
+-decomposition `H_fst_mixJoint_eq_mutualInfo_add_condEntropy` is that
+-definition plus the chain rule and is labelled definitional;
++this is Lindley 1956, Definition 2: his form (8) is the left side, and his
++symmetric form (10) is the right side once the in-tree
++`mutualInfo_eq_klDivD_prod` rewrites the entropy-defined `mutualInfo` as a
++divergence from the product of the marginals. `expected_infoGain_eq_mutualInfo`
++is the same statement in channel form. Because `mutualInfo` is DEFINED in tree
++as H fst + H snd - H joint, the decomposition
++`H_fst_mixJoint_eq_mutualInfo_add_condEntropy` is that definition plus the
++chain rule and is labelled definitional;
+ `expected_infoContent_eq_expected_bayesSurprise_add_condEntropy` restates it
+ literally in terms of the pointwise surprisal and the pointwise reward.
+ 
+@@ -67,33 +71,46 @@
+ not allow for further compression progress." On the S4.3 reading compiled
+ here both extremes fall under the one condition above: a learner with a single
+ live hypothesis (`mutualInfo_mixJoint_of_one_live`) and a channel whose law
+-ignores the hypothesis (`mutualInfo_mixJoint_const`) are the two ways the live
+-hypotheses can agree. This is a scope condition on the S4.3 reading. It is not
+-a counter-model to S3.5, whose notion of boring is defined by compression
+-progress and is not formalised in this file.
++ignores the hypothesis (`mutualInfo_mixJoint_const`) are two instances of the
++live hypotheses agreeing. They do not exhaust the condition (several live
++hypotheses may share one law while a hypothesis of zero prior weight differs),
++and reading "stays in the dark" as "one live hypothesis" is this module's
++Bayesian reading, not a statement about a compressor. This is a scope
++condition on the S4.3 reading. It is not a counter-model to S3.5, whose notion
++of boring is defined by compression progress and is not formalised in this
++file.
+ 
+ OBSERVER DEPENDENCE AND ITS PRICE. `boring_for_every_observer_iff`: an outcome
+-law `p` has zero mutual information under every joint with first marginal `p`
+-if and only if `H p = 0`. For any other law some observer has positive
+-expected reward; the witness is `reveal p`, the observer with one point-mass
+-hypothesis per outcome, for which `mutualInfo_reveal` gives `H p`. Two
++law `p` on `X` has zero mutual information under every joint on `X × X` with
++first marginal `p` if and only if `H p = 0` (the right-to-left half,
++`boring_for_every_observer_of_H_zero`, holds for any hypothesis type). For any
++other law some observer has positive expected reward; the witness is
++`reveal p`, the observer with one point-mass hypothesis per outcome, for which
++`mutualInfo_reveal` gives `H p`. Two
+ accounting lemmas say what that reward is worth. `bayesSurprise_reveal_eq_model_cost`
+ and `reveal_surprise_minus_model_cost`: the reveal observer's surprise at `x`
+ equals the cost of naming the hypothesis `x` under its prior, so surprise minus
+-model cost is zero. `predictive_surprise_zero_of_product_law` and
+-`reveal_prod_hypothesis_info_vs_predictive_surprise`: if S4.3's distributions
+-"before and after" are read as predictive laws for the next outcome, the
+-reveal observer of a product law has predictive surprise zero at every first
+-outcome while its hypothesis-space information is `H p + H q`.
++model cost is zero. `reveal_prod_hypothesis_info_vs_predictive_surprise`: if
++S4.3's distributions "before and after" are read as predictive laws for the
++next outcome, the reveal observer of a product law has predictive surprise
++zero at every first outcome while its hypothesis-space information is
++`H p + H q`. (`predictive_surprise_zero_of_product_law` is the same zero for
++any observer whose pair law is a product; it is `bayesSurprise_prod` after one
++rewrite, because the predictive reading depends on the pair law alone.)
+ 
+ ATTRIBUTION. Everything here is textbook. Expected KL of posterior against
+ prior equals mutual information, and it is zero if and only if the outcome law
+ does not depend on the hypothesis: Lindley 1956, Definition 2 and Theorem 1.
+-The same identity is stated by Sun, Gomez and Schmidhuber (arXiv:1103.5708),
+-who trace it to Lindley. Mutual information zero if and only if independent,
+-and I(X;X) = H(X), are standard (Cover and Thomas, Elements of Information
+-Theory; not consulted at source). The contribution is a kernel-checked finite
+-statement with no full-support hypothesis.
++The same identity (expected information gain as the mutual information between
++hypothesis and observation) is stated by Sun, Gomez and Schmidhuber
++(arXiv:1103.5708), who date the measuring of learning progress by
++Kullback-Leibler divergence to the 1950s and cite Lindley for it. The name
++"Bayesian surprise" for the divergence of posterior from prior follows Itti
++and Baldi, whom S4.3 also mentions (not consulted at source). Mutual
++information zero if and only if independent, and I(X;X) = H(X), are standard
++(Cover and Thomas, Elements of Information Theory; not consulted at source).
++What this module adds is a kernel-checked finite statement of these facts with
++no full-support hypothesis; it adds no mathematics.
+ 
+ WHAT IS NOT CLAIMED. (1) No novelty and no correction of the paper. (2) Every
+ expectation is under the agent's own mixture, with weights `evidence w K x`;
+@@ -101,15 +118,15 @@
+ (3) The 1995 paper that S4.3 cites (Storck, Hochreiter and Schmidhuber)
+ uses, among its progress measures, a Kullback-Leibler distance between
+ successive estimates of a transition row; this module formalises the
+-posterior-against-prior reading
+-over a hypothesis class, which is one reading of the 2009 sentence, and the
+-predictive companion lemma is included because the sentence admits both.
+-(4) Nothing here is about compression progress, sequences of observations, or
+-control; one observation, finite spaces, natural logarithms throughout.
+-(5) `H p = 0` is not unfolded to "p is a point mass" in this file. (6) The
+-in-tree `klDivD` is a raw sum that returns a finite number off absolute
+-continuity; every use here is on the absolutely continuous side
+-(posterior against prior), where it is the true divergence.
++posterior-against-prior reading over a hypothesis class, which is one reading
++of the 2009 sentence, and the predictive companion lemma is included because
++the sentence admits both. (4) Nothing here is about compression progress,
++sequences of observations, or control; one observation, finite spaces, natural
++logarithms throughout. (5) `H p = 0` is not unfolded to "p is a point mass" in
++this file. (6) The in-tree `klDivD` is a raw sum that returns a finite number
++off absolute continuity; every use here is on the absolutely continuous side
++(posterior against prior, or a joint against the product of its marginals),
++where it is the true divergence.
+ -/
+ 
+ /- PLAIN
+@@ -124,9 +141,9 @@
+ who has already narrowed the list to one name, and a pile of clues that has
+ nothing to do with who did it. The file also keeps the books on a cheat. A
+ detective who invents one suspect per possible clue ("whoever leaves a red
+-thread") will be maximally "surprised" by every clue, but the surprise is
+-exactly the cost of writing down which invented suspect it was, so nothing is
+-gained.
++thread") will be "surprised" by every clue, on average as much as any
++detective looking at the same clues can be, but the surprise is exactly the
++cost of writing down which invented suspect it was, so nothing is gained.
+ confidence: 78
+ breaks: the detective's average is taken over clues as the detective's own hunches predict them, not over what the world actually sends, so the picture says nothing about a detective whose suspect list is wrong; and "reshuffling beliefs" here is one specific number (Kullback-Leibler divergence of the new hunches from the old), not any informal sense of surprise or of the paper's compression progress.
+ <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+@@ -165,15 +182,15 @@
+ PAPER: Lindley, "On a Measure of the Information Provided by an Experiment", The Annals of Mathematical Statistics 27(4), 986-1005 (1956)
+   url: https://doi.org/10.1214/aoms/1177728069
+   doi: 10.1214/aoms/1177728069
+-  "Definition 2, forms (8) and (10): expected posterior-against-prior information equals the symmetric double sum — `expected_bayesSurprise_eq_mutualInfo`. Theorem 1: 'I(E) ≥ 0, with equality if, and only if, p(x|θ) does not depend on θ, except possibly in a null set for θ' — `boring_iff_live_hypotheses_agree`. Read through OCR of the scanned PDF; glyph errors possible."
++  "Definition 2, forms (8) and (10): expected posterior-against-prior information equals the symmetric double sum — `expected_bayesSurprise_eq_mutualInfo` (with the in-tree `mutualInfo_eq_klDivD_prod` for form (10)). Theorem 1: 'I(E) ≥ 0, with equality if, and only if, p(x|θ) does not depend on θ, except possibly in a null set for θ' — `boring_iff_live_hypotheses_agree`. Read through OCR of the scanned PDF; glyph errors possible."
+ 
+-PAPER: Storck, Hochreiter, Schmidhuber, "Reinforcement Driven Information Acquisition in Nondeterministic Environments", Proc. ICANN'95, vol. 2, pages 159-164. EC2 & CIE, Paris, 1995
++PAPER: Storck, Hochreiter, Schmidhuber, "Reinforcement Driven Information Acquisition in Nondeterministic Environments", Proc. ICANN'95, vol. 2, pages 159-164, EC2 & CIE, Paris (1995)
+   url: https://people.idsia.ch/~juergen/icann95new.pdf
+-  "The 1995 work S4.3 cites. Its Kullback-Leibler variant is between successive estimates of a transition row, not a posterior over a hypothesis class; this module formalises the latter reading. No DOI found; none asserted."
++  "The 1995 work S4.3 cites (author copy; the venue line is the paper's own footnote). Its Kullback-Leibler variant is between successive estimates of a transition row, not a posterior over a hypothesis class; this module formalises the latter reading. No DOI found; none asserted."
+ 
+ PAPER: Sun, Gomez, Schmidhuber, "Planning to Be Surprised: Optimal Bayesian Exploration in Dynamic Environments", arXiv:1103.5708 (2011)
+   url: https://arxiv.org/abs/1103.5708
+-  "States the expected information gain as the mutual information between hypothesis and observation and traces KL-based learning progress to Lindley; venue not checked."
++  "States the expected information gain as the mutual information between hypothesis and observation (there conditioned on history and action), and dates the measuring of learning progress by Kullback-Leibler divergence to the 1950s, citing Lindley. Read as the arXiv v1 text; venue not checked."
+ -/
+ 
+ import Mathlib.Util.AssertNoSorry
+@@ -263,13 +280,13 @@
+   calc evidence w K x ≤ ∑ θ, w.prob θ * 1 :=
+         Finset.sum_le_sum fun θ _ =>
+           mul_le_mul_of_nonneg_left ((K θ).prob_le_one x) (w.nonneg θ)
+-    _ = 1 := by simp [w.sum_one]
++    _ = 1 := by simp only [mul_one]; exact w.sum_one
+ 
+ /-- Bookkeeping: the hypothesis marginal of the channel joint is the prior. -/
+ @[simp] theorem snd_mixJoint (w : FinDist Θ) (K : Θ → FinDist X) :
+     (mixJoint w K).snd = w := by
+   refine FinDist.ext fun θ => ?_
+-  show ∑ x, w.prob θ * (K θ).prob x = w.prob θ
++  change ∑ x, w.prob θ * (K θ).prob x = w.prob θ
+   rw [← Finset.mul_sum, (K θ).sum_one, mul_one]
+ 
+ /-- Definitional (`rfl`): the outcome marginal of the channel joint is the evidence. -/
+@@ -331,7 +348,7 @@
+ theorem infoGain_nonneg (w : FinDist Θ) (K : Θ → FinDist X) (x : X)
+     (h : 0 < evidence w K x) : 0 ≤ infoGain w K x h := by
+   refine klDivD_nonneg_of_absolutelyContinuous _ _ fun θ hθ => ?_
+-  show w.prob θ * (K θ).prob x / evidence w K x = 0
++  change w.prob θ * (K θ).prob x / evidence w K x = 0
+   rw [hθ, zero_mul, zero_div]
+ 
+ /-- Thin: if the likelihood OF THIS outcome is the same number on the prior's
+@@ -350,11 +367,11 @@
+     rw [Finset.sum_congr rfl this, ← Finset.sum_mul, w.sum_one, one_mul]
+   have hcpos : 0 < c := hev ▸ h
+   refine FinDist.ext fun θ => ?_
+-  show w.prob θ * (K θ).prob x / evidence w K x = w.prob θ
++  change w.prob θ * (K θ).prob x / evidence w K x = w.prob θ
+   rw [hev]
+   rcases (w.nonneg θ).eq_or_lt with h0 | hp
+   · rw [← h0, zero_mul, zero_div]
+-  · rw [hc θ hp]; field_simp
++  · rw [hc θ hp]; exact mul_div_cancel_right₀ _ hcpos.ne'
+ 
+ /-- Thin, special case of `bayesUpdate_eq_prior_of_const_on_support`: a likelihood
+     that ignores the hypothesis leaves the prior unchanged. -/
+@@ -392,7 +409,7 @@
+   · rw [dif_pos h]
+     refine klDivD_nonneg_of_absolutelyContinuous _ _ fun b hb => ?_
+     have hab : d.prob (a, b) = 0 := le_antisymm (hb ▸ d.prob_le_snd a b) (d.nonneg _)
+-    show d.prob (a, b) / d.fst.prob a = 0
++    change d.prob (a, b) / d.fst.prob a = 0
+     rw [hab, zero_div]
+   · rw [dif_neg h]
+ 
+@@ -415,7 +432,7 @@
+   have hpos : 0 < (mixJoint w K).fst.prob x := (fst_mixJoint_prob w K x).symm ▸ h
+   unfold bayesSurprise infoGain
+   rw [dif_pos hpos, snd_mixJoint]
+-  congr 1
++  exact congrArg (fun q => klDivD q w) (condSnd_mixJoint w K x h)
+ 
+ /-- Definitional: at zero evidence the joint form is `0` by its convention (the
+     channel form is not defined there). -/
+@@ -480,11 +497,10 @@
+     unfold klDivD
+     rw [Finset.mul_sum]
+     refine Finset.sum_congr rfl fun b _ => ?_
+-    show d.fst.prob a * (d.prob (a, b) / d.fst.prob a
++    change d.fst.prob a * (d.prob (a, b) / d.fst.prob a
+         * Real.log (d.prob (a, b) / d.fst.prob a / d.snd.prob b))
+       = d.prob (a, b) * Real.log (d.prob (a, b) / (d.fst.prob a * d.snd.prob b))
+-    rw [div_div]
+-    field_simp
++    rw [div_div, ← mul_assoc, mul_div_cancel₀ _ h.ne']
+   · rw [dif_neg h]
+     have h0 : d.fst.prob a = 0 := le_antisymm (not_lt.mp h) (d.fst.nonneg a)
+     rw [mul_zero]
+@@ -544,15 +560,15 @@
+         0 ≤ p.prob i * Real.log (p.prob i / q.prob i) - (p.prob i - q.prob i) := by
+       intro i _
+       rcases (q.nonneg i).eq_or_lt with hqi | hqi
+-      · rw [← hqi, hac i hqi.symm]; simp
++      · rw [← hqi, hac i hqi.symm]; simp only [zero_mul, sub_self, le_refl]
+       · exact sub_nonneg.mpr (sub_le_mul_log_div (p.nonneg i) hqi)
+     have hslack : ∑ i, (p.prob i * Real.log (p.prob i / q.prob i)
+         - (p.prob i - q.prob i)) = 0 := by
+       rw [Finset.sum_sub_distrib]
+       have h1 : ∑ i, (p.prob i - q.prob i) = 0 := by
+-        rw [Finset.sum_sub_distrib, p.sum_one, q.sum_one]; norm_num
++        rw [Finset.sum_sub_distrib, p.sum_one, q.sum_one, sub_self]
+       have h2 : ∑ i, p.prob i * Real.log (p.prob i / q.prob i) = 0 := h0
+-      rw [h1, h2]; norm_num
++      rw [h1, h2, sub_self]
+     have hall := (Finset.sum_eq_zero_iff_of_nonneg hnn).mp hslack
+     refine FinDist.ext fun i => ?_
+     have hi := hall i (Finset.mem_univ i)
+@@ -582,7 +598,7 @@
+     have hac : ∀ b, d.snd.prob b = 0 → (condSnd d a h).prob b = 0 := by
+       intro b hb
+       have hab : d.prob (a, b) = 0 := le_antisymm (hb ▸ d.prob_le_snd a b) (d.nonneg _)
+-      show d.prob (a, b) / d.fst.prob a = 0
++      change d.prob (a, b) / d.fst.prob a = 0
+       rw [hab, zero_div]
+     rw [klDivD_eq_zero_iff_of_ac _ _ hac]
+     constructor
+@@ -593,7 +609,7 @@
+       rw [hb]; ring
+     · intro hrow
+       refine FinDist.ext fun b => ?_
+-      show d.prob (a, b) / d.fst.prob a = d.snd.prob b
++      change d.prob (a, b) / d.fst.prob a = d.snd.prob b
+       rw [div_eq_iff h.ne', hrow b]; ring
+   · rw [dif_neg h]
+     have h0 : d.fst.prob a = 0 := le_antisymm (not_lt.mp h) (d.fst.nonneg a)
+@@ -635,24 +651,28 @@
+   · intro h a
+     rw [bayesSurprise_eq_zero_iff]
+     intro b
+-    have hb := congrArg (fun q => q.prob (a, b)) h
+-    simpa [FinDist.prod_prob] using hb
++    have hb : d.prob (a, b) = (d.fst.prod d.snd).prob (a, b) :=
++      congrArg (fun q => q.prob (a, b)) h
++    rwa [FinDist.prod_prob] at hb
+ 
+ /-- **Mutual information is zero iff the joint is independent** (textbook). No
+-    support hypothesis. The `←` direction is the in-tree `mutualInfo_prod`; the `→`
+-    direction is the equality case of Gibbs. -/
++    support hypothesis. The `→` direction is the equality case of Gibbs
++    (`klDivD_eq_zero_iff_of_ac`, row by row). The `←` direction is the statement of
++    the in-tree `mutualInfo_prod`; the proof here does not call that lemma, both
++    directions go through the row-wise zero set `bayesSurprise_eq_zero_iff`. -/
+ theorem mutualInfo_eq_zero_iff_indep (d : FinDist (α × β)) :
+     mutualInfo d = 0 ↔ d = d.fst.prod d.snd :=
+   (bayesSurprise_all_zero_iff_mutualInfo_zero d).symm.trans (bayesSurprise_all_zero_iff_indep d)
+ 
+ end Joint
+ 
+-/-- **Pointwise zero set, channel form.** The information gain of outcome `x` is zero
+-    iff every hypothesis of positive prior weight gives `x` the same likelihood as
+-    the mixture does. Constancy at the ONE outcome `x` suffices, so a likelihood may
+-    depend on the hypothesis and still have zero gain at a particular outcome; the
+-    global statement is `boring_iff_live_hypotheses_agree`. Elementary consequence of
+-    `bayesSurprise_eq_zero_iff`. -/
++/-- Thin corollary of `bayesSurprise_eq_zero_iff` (**pointwise zero set, channel
++    form**): the information gain of outcome `x` is zero iff every hypothesis of
++    positive prior weight gives `x` the same likelihood as the mixture does.
++    Constancy at the ONE outcome `x` suffices, so a likelihood may depend on the
++    hypothesis and still have zero gain at a particular outcome; the global statement
++    is `boring_iff_live_hypotheses_agree`. Not in the scoping probes (the c07 skeptic
++    listed this converse as uncompiled); assembled here from kernel-checked pieces. -/
+ theorem infoGain_eq_zero_iff (w : FinDist Θ) (K : Θ → FinDist X) (x : X)
+     (h : 0 < evidence w K x) :
+     infoGain w K x h = 0 ↔ ∀ θ, 0 < w.prob θ → (K θ).prob x = evidence w K x := by
+@@ -666,7 +686,7 @@
+     exact mul_left_cancel₀ hθ.ne' h3
+   · intro hc θ
+     rw [snd_mixJoint]
+-    show w.prob θ * (K θ).prob x = evidence w K x * w.prob θ
++    change w.prob θ * (K θ).prob x = evidence w K x * w.prob θ
+     rcases (w.nonneg θ).eq_or_lt with h0 | hp
+     · rw [← h0]; ring
+     · rw [hc θ hp]; ring
+@@ -680,7 +700,9 @@
+     S3.5's "two extreme examples": one live hypothesis
+     (`mutualInfo_mixJoint_of_one_live`) and a law that ignores the hypothesis
+     (`mutualInfo_mixJoint_const`). A scope condition on that reading; the
+-    expectation is under the agent's own mixture, for one observation. -/
++    expectation is under the agent's own mixture, for one observation. In the name,
++    "boring" abbreviates "zero expected Bayesian reward"; it is not the paper's
++    compression-progress notion of boring, which this file does not formalise. -/
+ theorem boring_iff_live_hypotheses_agree (w : FinDist Θ) (K : Θ → FinDist X) :
+     mutualInfo (mixJoint w K) = 0 ↔
+       ∀ θ θ', 0 < w.prob θ → 0 < w.prob θ' → K θ = K θ' := by
+@@ -714,7 +736,7 @@
+     refine FinDist.ext fun p => ?_
+     obtain ⟨x, θ⟩ := p
+     rw [FinDist.prod_prob, snd_mixJoint, hev x]
+-    show w.prob θ * (K θ).prob x = (K θ₀).prob x * w.prob θ
++    change w.prob θ * (K θ).prob x = (K θ₀).prob x * w.prob θ
+     rcases (w.nonneg θ).eq_or_lt with h0 | hp
+     · rw [← h0]; ring
+     · rw [hK θ hp]; ring
+@@ -741,18 +763,19 @@
+     · exact absurd ((boring_iff_live_hypotheses_agree w K).mp h0.symm θ θ' hθ hθ') hne
+     · exact hpos
+ 
+-/-- Thin corollary (first of the two ways the live hypotheses can agree): a
+-    likelihood that ignores the hypothesis has zero expected Bayesian reward under
+-    every prior. The Bayesian reading of the white-noise extreme of S3.5; the
+-    statement says "hypothesis-independent law", not "uniform". -/
++/-- Thin corollary (one instance of the live hypotheses agreeing): a likelihood that
++    ignores the hypothesis has zero expected Bayesian reward under every prior. The
++    Bayesian reading of the white-noise extreme of S3.5; the statement says
++    "hypothesis-independent law", not "uniform", and `k` may be any law. -/
+ theorem mutualInfo_mixJoint_const (w : FinDist Θ) (k : FinDist X) :
+     mutualInfo (mixJoint w (fun _ => k)) = 0 :=
+   (boring_iff_live_hypotheses_agree w (fun _ => k)).mpr (fun _ _ _ _ => rfl)
+ 
+-/-- Thin corollary (second way): a prior with a single live hypothesis has zero
+-    expected Bayesian reward on every channel, noisy or not. The Bayesian reading of
+-    "nothing left to learn"; it is a statement about the prior, not about a
+-    compressor. -/
++/-- Thin corollary (another instance): a prior with a single live hypothesis has zero
++    expected Bayesian reward on every channel, noisy or not. This module's Bayesian
++    reading of the dark-room extreme of S3.5 (a learner with nothing left to
++    distinguish); it is a statement about the prior, not about a compressor, and
++    the paper's own wording is about compression progress. -/
+ theorem mutualInfo_mixJoint_of_one_live (w : FinDist Θ) (K : Θ → FinDist X) (θ₀ : Θ)
+     (hone : ∀ θ, 0 < w.prob θ → θ = θ₀) : mutualInfo (mixJoint w K) = 0 :=
+   (boring_iff_live_hypotheses_agree w K).mpr
+@@ -772,14 +795,21 @@
+ /-- Bookkeeping: the reveal joint lives on the diagonal. -/
+ theorem reveal_prob [DecidableEq X] (p : FinDist X) (x θ : X) :
+     (reveal p).prob (x, θ) = if x = θ then p.prob θ else 0 := by
+-  show p.prob θ * (dirac θ).prob x = _
+-  rw [dirac_prob]; split <;> simp
++  change p.prob θ * (dirac θ).prob x = _
++  rw [dirac_prob]
++  by_cases h : x = θ
++  · rw [if_pos h, if_pos h, mul_one]
++  · rw [if_neg h, if_neg h, mul_zero]
+ 
+ /-- Bookkeeping: the outcome marginal of the reveal observer is `p`. -/
+ theorem fst_reveal [DecidableEq X] (p : FinDist X) : (reveal p).fst = p := by
+   refine FinDist.ext fun x => ?_
+-  show ∑ θ, p.prob θ * (dirac θ).prob x = p.prob x
+-  simp [dirac_prob]
++  change ∑ θ, p.prob θ * (dirac θ).prob x = p.prob x
++  rw [Finset.sum_eq_single x]
++  · rw [dirac_prob, if_pos rfl, mul_one]
++  · intro θ _ hθ
++    rw [dirac_prob, if_neg (Ne.symm hθ), mul_zero]
++  · intro hx; exact absurd (Finset.mem_univ x) hx
+ 
+ /-- Bookkeeping: the prior of the reveal observer is `p`. -/
+ theorem snd_reveal [DecidableEq X] (p : FinDist X) : (reveal p).snd = p := snd_mixJoint _ _
+@@ -804,14 +834,20 @@
+   rw [hd, h] at h1
+   exact le_antisymm h1 (mutualInfo_nonneg d)
+ 
+-/-- **Boredom is observer-independent iff `H p = 0`.** An outcome law `p` has zero
+-    mutual information under EVERY joint with outcome marginal `p` iff its entropy is
+-    zero. For any other law, uniform or not, the reveal observer has expected reward
+-    `H p > 0` while the product observer has `0`; what the reveal observer's reward is
+-    worth is the subject of `reveal_surprise_minus_model_cost` and
++/-- **Boredom is observer-independent iff `H p = 0`.** An outcome law `p` on `X` has
++    zero mutual information under EVERY joint on `X × X` with outcome marginal `p` iff
++    its entropy is zero. The quantifier ranges over hypothesis spaces of the same type
++    `X`, which is enough to host the reveal observer; the `←` half over an arbitrary
++    hypothesis type is `boring_for_every_observer_of_H_zero`. For any other law,
++    uniform or not, the reveal observer has expected reward `H p > 0`
++    (`mutualInfo_reveal`, in-tree `H_nonneg`) while the product observer has `0`
++    (in-tree `mutualInfo_prod`); what the reveal observer's reward is worth is the
++    subject of `reveal_surprise_minus_model_cost` and
+     `reveal_prod_hypothesis_info_vs_predictive_surprise`. The observers quantified
+     over share only the marginal law `p`. `H p = 0` is not unfolded to "point mass"
+-    here. -/
++    here, so the headline says "iff `H p = 0`", not "iff deterministic". As in
++    `boring_iff_live_hypotheses_agree`, "boring" in the name abbreviates "zero expected
++    Bayesian reward" and an "observer" is a joint law with outcome marginal `p`. -/
+ theorem boring_for_every_observer_iff (p : FinDist X) :
+     (∀ d : FinDist (X × X), d.fst = p → mutualInfo d = 0) ↔ H p = 0 := by
+   classical
+@@ -824,28 +860,28 @@
+ 
+ variable [DecidableEq X]
+ 
+-/-- Small computation: the reveal observer's Bayesian surprise at outcome `x` is the
+-    full surprisal `-log p(x)` (in-tree `infoContent`); its posterior is the point
+-    mass at `x`. -/
++/-- Thin (a small computation): the reveal observer's Bayesian surprise at outcome `x`
++    is the full surprisal `-log p(x)` (in-tree `infoContent`); its posterior is the
++    point mass at `x`. -/
+ theorem bayesSurprise_reveal (p : FinDist X) (x : X) (hx : 0 < p.prob x) :
+     bayesSurprise (reveal p) x = infoContent p x := by
+-  show bayesSurprise (reveal p) x = - Real.log (p.prob x)
++  change bayesSurprise (reveal p) x = - Real.log (p.prob x)
+   have hpos : 0 < (reveal p).fst.prob x := by rw [fst_reveal]; exact hx
+   unfold bayesSurprise
+   rw [dif_pos hpos]
+   have hpost : condSnd (reveal p) x hpos = dirac x := by
+     refine FinDist.ext fun θ => ?_
+-    show (reveal p).prob (x, θ) / (reveal p).fst.prob x = (dirac x).prob θ
++    change (reveal p).prob (x, θ) / (reveal p).fst.prob x = (dirac x).prob θ
+     rw [reveal_prob, fst_reveal, dirac_prob]
+     by_cases h : x = θ
+-    · subst h; simp [hx.ne']
++    · subst h; rw [if_pos rfl, if_pos rfl, div_self hx.ne']
+     · have h' : ¬ θ = x := fun e => h e.symm
+-      simp [h, h']
++      rw [if_neg h, if_neg h', zero_div]
+   rw [hpost, snd_reveal]
+   unfold klDivD
+   rw [Finset.sum_eq_single x]
+-  · simp [Real.log_inv]
+-  · intro b _ hb; simp [hb]
++  · rw [dirac_prob, if_pos rfl, one_mul, one_div, Real.log_inv]
++  · intro b _ hb; rw [dirac_prob, if_neg hb, zero_mul]
+   · intro h; exact absurd (Finset.mem_univ x) h
+ 
+ /-- Bookkeeping: the reveal observer's surprise at `x` IS the cost of naming the
+@@ -862,7 +898,10 @@
+     infoContent (reveal p).fst x
+       = infoContent (reveal p).snd x + infoContent (dirac x) x := by
+   rw [fst_reveal, snd_reveal]
+-  simp [infoContent]
++  have h1 : infoContent (dirac x) x = 0 := by
++    unfold infoContent
++    rw [dirac_prob, if_pos rfl, Real.log_one, neg_zero]
++  rw [h1, add_zero]
+ 
+ /-- Bookkeeping: **surprise minus model cost is zero** for the reveal observer, at
+     every outcome of positive probability. A restatement of
+@@ -893,20 +932,24 @@
+   intro b
+   rw [FinDist.fst_prod, FinDist.snd_prod, FinDist.prod_prob]
+ 
+-/-- Thin: **predictive reading.** Any observer, with any hypothesis space `Θ` and any
+-    joint, whose law on the pair `(x₁, x₂)` is a product has zero predictive surprise
+-    at every first outcome. -/
++/-- Thin, one rewrite from `bayesSurprise_prod` (**predictive reading**): any observer,
++    with any hypothesis space `Θ` and any joint, whose law on the pair `(x₁, x₂)` is a
++    product has zero predictive surprise at every first outcome. The hypothesis `hD`
++    does all the work: the observer `D` and its hypothesis space enter the conclusion
++    only through the pair marginal `D.fst`, which is the point of the predictive
++    reading and also why this adds nothing to `bayesSurprise_prod`. -/
+ theorem predictive_surprise_zero_of_product_law (p : FinDist α) (q : FinDist β)
+     (D : FinDist ((α × β) × Θ)) (hD : D.fst = p.prod q) (x₁ : α) :
+     bayesSurprise D.fst x₁ = 0 := by
+   rw [hD]; exact bayesSurprise_prod p q x₁
+ 
+-/-- **One observer, two readings.** The reveal observer of a product law `p ⊗ q` has
+-    hypothesis-space information `H p + H q` (the most any observer of that law can
+-    have, by the in-tree `mutualInfo_le_H_left`) and predictive surprise exactly zero
+-    at every first outcome. The positive reward of the reveal observer exists only on
+-    the hypothesis-space reading of S4.3. Small: `mutualInfo_reveal`, the in-tree
+-    `H_prod`, and `bayesSurprise_prod`. -/
++/-- Thin (**one observer, two readings**): the reveal observer of a product law
++    `p ⊗ q` has hypothesis-space information `H p + H q` (the most any observer of
++    that law can have, by the in-tree `mutualInfo_le_H_left` and `H_prod`) and
++    predictive surprise exactly zero at every first outcome. So the reveal observer's
++    positive reward appears on the hypothesis-space reading of S4.3 and not on the
++    predictive one. A conjunction of `mutualInfo_reveal` with the in-tree `H_prod`,
++    and of `fst_reveal` with `bayesSurprise_prod`. -/
+ theorem reveal_prod_hypothesis_info_vs_predictive_surprise [DecidableEq α] [DecidableEq β]
+     (p : FinDist α) (q : FinDist β) :
+     mutualInfo (reveal (p.prod q)) = H p + H q ∧
+@@ -948,6 +991,27 @@
+ example (K : Unit → FinDist Bool) (w : FinDist Unit) : mutualInfo (mixJoint w K) = 0 :=
+   mutualInfo_mixJoint_of_one_live w K () (fun _ _ => rfl)
+ 
++/-- Concrete instance (control): the guard `0 < w.prob θ` in
++    `boring_iff_live_hypotheses_agree` is load-bearing. With all prior weight on one
++    hypothesis the expected reward is zero although the two likelihoods differ, so
++    the iff with the guard removed would be false. -/
++example : mutualInfo (mixJoint (dirac true) (fun b : Bool => dirac b)) = 0
++    ∧ (dirac false : FinDist Bool) ≠ dirac true := by
++  refine ⟨mutualInfo_mixJoint_of_one_live _ _ true fun θ hθ => ?_, fun h => ?_⟩
++  · by_contra hne
++    rw [dirac_prob, if_neg hne] at hθ
++    exact lt_irrefl _ hθ
++  · have h1 := congrArg (fun q => q.prob true) h
++    simp [dirac_prob] at h1
++
++/-- Concrete instance: the expectation identity is not `0 = 0` in general. For the
++    reveal observer of a fair coin both sides are `log 2`. -/
++example :
++    ∑ a, (reveal (uniformDist Bool)).fst.prob a * bayesSurprise (reveal (uniformDist Bool)) a
++      = Real.log 2 := by
++  rw [expected_bayesSurprise_eq_mutualInfo, mutualInfo_reveal, H_uniform_eq_log_card,
++    Fintype.card_bool, Nat.cast_ofNat]
++
+ /-- Concrete instance: a constant outcome is boring for every observer. -/
+ example (d : FinDist (Bool × Bool)) (hd : d.fst = dirac true) : mutualInfo d = 0 :=
+   (boring_for_every_observer_iff (dirac true)).mpr (H_dirac true) d hd
+@@ -971,7 +1035,7 @@
+   obtain ⟨h1, h2⟩ := reveal_prod_hypothesis_info_vs_predictive_surprise
+     (uniformDist Bool) (uniformDist Bool)
+   refine ⟨?_, h2⟩
+-  rw [h1, H_uniform_eq_log_card, Fintype.card_bool]; norm_num; ring
++  rw [h1, H_uniform_eq_log_card, Fintype.card_bool, Nat.cast_ofNat]; ring
+ 
+ end PhysProof.InformationTheory.Bayes
+ 
+@@ -1021,8 +1085,12 @@
+ assert_no_sorry predictive_surprise_zero_of_product_law
+ assert_no_sorry reveal_prod_hypothesis_info_vs_predictive_surprise
+ assert_pure_kernel mixJoint
++assert_pure_kernel evidence
+ assert_pure_kernel bayesUpdate
++assert_pure_kernel infoGain
+ assert_pure_kernel condSnd
++assert_pure_kernel bayesSurprise
++assert_pure_kernel reveal
+ assert_pure_kernel evidence_nonneg
+ assert_pure_kernel evidence_le_one
+ assert_pure_kernel snd_mixJoint

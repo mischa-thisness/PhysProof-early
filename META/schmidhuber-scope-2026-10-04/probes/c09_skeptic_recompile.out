@@ -1,0 +1,21 @@
+'SchmidhuberScope.C09.mutualInfo_reveal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.noise_boredom_is_model_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.mutualInfo_le_log_card_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.mutualInfo_eq_zero_of_card_fst_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.no_separation_at_card_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.noise_boredom_is_model_relative_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.noiseOrBias_mutualInfo_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.bayesSurprise_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.noise_bayesSurprise_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.noise_expected_surprise_pos_under_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SchmidhuberScope.C09.bayesSurprise_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.expected_bayesSurprise_eq_mutualInfo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.bayes_boring_iff_mutualInfo_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.kl_direction_trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.bayesSurprise_reveal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.bayesSurprise_reveal_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.noise_boredom_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C09.noiseOrBias_fst_ne_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 300 lake env lean -DmaxHeartbeats=500000 -DautoImplicit=false    2.64s user 0.51s system 177% cpu 1.773 total

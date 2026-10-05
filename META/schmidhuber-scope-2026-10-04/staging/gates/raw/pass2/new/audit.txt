@@ -1,0 +1,21 @@
+$ bash scripts/audit-scan.sh
+Audit database updated: 36 findings across 13 files, 463 nodes
+[exit 0]
+$ bash scripts/audit-scan.sh --stats
+==================================================
+  PhysProof Audit Summary
+==================================================
+  Files scanned:       453
+  Files with findings: 13
+  Files clean:         440
+  Average integrity:   97%
+--------------------------------------------------
+  Total findings:      36
+    CRITICAL:          0
+    HIGH:              0
+    MEDIUM:            0
+    WEAK:              0
+    LOW:               0
+    (unsevered):       36  — axiom-trace records, informational by design
+==================================================
+[exit 0]

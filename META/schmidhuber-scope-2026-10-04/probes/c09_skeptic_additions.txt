@@ -1,0 +1,393 @@
+
+/-! # Skeptic additions for c09 (2026-10-04).  NOT library code.
+
+Everything above this line is a verbatim copy of `c09.lean` lines 1-377 (the prober's file,
+minus its `#print axioms` block), so the statements attacked are the statements as they stand.
+Everything below is the skeptic's. -/
+
+namespace SchmidhuberScope.C09Skeptic
+
+open PhysProof.InformationTheory
+open SchmidhuberScope.C09
+open Real Finset
+open scoped BigOperators
+
+/-! ## S1. The `[DecidableEq X]` binder and the `Type` universe are not needed -/
+
+theorem noise_boredom_no_deceq (X : Type*) [Fintype X] [Nonempty X] :
+    ∃ d₁ d₂ : FinDist (X × X), d₁.fst = uniformDist X ∧ d₂.fst = uniformDist X ∧
+      mutualInfo d₁ = 0 ∧ mutualInfo d₂ = Real.log (Fintype.card X) := by
+  classical
+  refine ⟨(uniformDist X).prod (uniformDist X), reveal (uniformDist X),
+    FinDist.fst_prod _ _, fst_reveal _, mutualInfo_prod _ _, ?_⟩
+  rw [mutualInfo_reveal, H_uniform_eq_log_card]
+
+/-! ## S2. Uniformity ("noise") plays no role: the same two observers exist for EVERY law -/
+
+theorem surprise_range_any_law {X : Type*} [Fintype X] (p : FinDist X) :
+    ∃ d₁ d₂ : FinDist (X × X), d₁.fst = p ∧ d₂.fst = p ∧
+      mutualInfo d₁ = 0 ∧ mutualInfo d₂ = H p := by
+  classical
+  exact ⟨p.prod p, reveal p, FinDist.fst_prod _ _, fst_reveal _, mutualInfo_prod _ _,
+    mutualInfo_reveal p⟩
+
+/-! ## S3. The sharp statement: a law is boring for EVERY observer iff it is deterministic -/
+
+/-- Bayes-boredom is observer-independent exactly for zero-entropy observation laws
+    (the dark room).  Everything else, noise or not, is observer-relative. -/
+theorem boring_for_every_observer_iff {X : Type*} [Fintype X] (p : FinDist X) :
+    (∀ d : FinDist (X × X), d.fst = p → mutualInfo d = 0) ↔ H p = 0 := by
+  classical
+  constructor
+  · intro h
+    have h1 := h (reveal p) (fst_reveal p)
+    rwa [mutualInfo_reveal] at h1
+  · intro h d hd
+    have h1 := mutualInfo_le_H_left d
+    rw [hd, h] at h1
+    exact le_antisymm h1 (mutualInfo_nonneg d)
+
+/-- The `←` half holds over every hypothesis space, not only `Θ = X`. -/
+theorem boring_for_every_observer_of_H_zero {X Θ : Type*} [Fintype X] [Fintype Θ]
+    (p : FinDist X) (h : H p = 0) (d : FinDist (X × Θ)) (hd : d.fst = p) :
+    mutualInfo d = 0 := by
+  have h1 := mutualInfo_le_H_left d
+  rw [hd, h] at h1
+  exact le_antisymm h1 (mutualInfo_nonneg d)
+
+/-- Dark room: every observer is bored (one-hot observation law). -/
+theorem dark_room_boring_for_every_observer {X Θ : Type*} [Fintype X] [Fintype Θ]
+    [DecidableEq X] (x₀ : X) (d : FinDist (X × Θ)) (hd : d.fst = dirac x₀) :
+    mutualInfo d = 0 :=
+  boring_for_every_observer_of_H_zero (dirac x₀) (H_dirac x₀) d hd
+
+/-! ## S4. The hypothesis-count price: the dual bound the prober's file omits -/
+
+section Price
+variable {α β : Type*} [Fintype α] [Fintype β]
+
+theorem mutualInfo_le_log_card_snd (d : FinDist (α × β)) :
+    mutualInfo d ≤ Real.log (Fintype.card β) :=
+  (mutualInfo_le_H_right d).trans (H_le_log_card d.snd)
+
+/-- Any observer attaining the maximal surprise `log |X|` needs at least `|X|` hypotheses:
+    the memoriser is FORCED, not merely one available witness. -/
+theorem max_surprise_forces_card (d : FinDist (α × β))
+    (h : mutualInfo d = Real.log (Fintype.card α)) :
+    Fintype.card α ≤ Fintype.card β := by
+  have h1 := mutualInfo_le_log_card_snd d
+  rw [h] at h1
+  have hα : (0 : ℝ) < Fintype.card α := by exact_mod_cast d.fst.card_pos
+  have hβ : (0 : ℝ) < Fintype.card β := by exact_mod_cast d.snd.card_pos
+  have h2 : (Fintype.card α : ℝ) ≤ Fintype.card β := (Real.log_le_log_iff hα hβ).mp h1
+  exact_mod_cast h2
+
+/-- A one-hypothesis observer is bored by everything. -/
+theorem one_hypothesis_bored (d : FinDist (α × β)) (h : Fintype.card β = 1) :
+    mutualInfo d = 0 := by
+  have h1 := mutualInfo_le_log_card_snd d
+  rw [h, Nat.cast_one, Real.log_one] at h1
+  exact le_antisymm h1 (mutualInfo_nonneg d)
+
+/-! ## S6. Pointwise upper bound: Bayesian surprise never exceeds Shannon surprisal -/
+
+theorem bayesSurprise_le_surprisal (d : FinDist (α × β)) (a : α) (h : 0 < d.fst.prob a) :
+    bayesSurprise d a ≤ - Real.log (d.fst.prob a) := by
+  unfold bayesSurprise
+  rw [dif_pos h]
+  unfold klDivD
+  have key : ∀ b ∈ (Finset.univ : Finset β),
+      (condSnd d a h).prob b * Real.log ((condSnd d a h).prob b / d.snd.prob b)
+        ≤ (condSnd d a h).prob b * (- Real.log (d.fst.prob a)) := by
+    intro b _
+    show d.prob (a, b) / d.fst.prob a
+          * Real.log (d.prob (a, b) / d.fst.prob a / d.snd.prob b)
+        ≤ d.prob (a, b) / d.fst.prob a * (- Real.log (d.fst.prob a))
+    rcases (d.nonneg (a, b)).eq_or_lt with h0 | hpos
+    · rw [← h0]; simp
+    · have hs : 0 < d.snd.prob b := lt_of_lt_of_le hpos (d.prob_le_snd a b)
+      refine mul_le_mul_of_nonneg_left ?_ (div_nonneg hpos.le h.le)
+      rw [← Real.log_inv]
+      refine Real.log_le_log (by positivity) ?_
+      rw [div_div, div_le_iff₀ (mul_pos h hs), ← mul_assoc, inv_mul_cancel₀ h.ne', one_mul]
+      exact d.prob_le_snd a b
+  calc ∑ b, (condSnd d a h).prob b * Real.log ((condSnd d a h).prob b / d.snd.prob b)
+      ≤ ∑ b, (condSnd d a h).prob b * (- Real.log (d.fst.prob a)) := Finset.sum_le_sum key
+    _ = - Real.log (d.fst.prob a) := by
+        rw [← Finset.sum_mul, (condSnd d a h).sum_one, one_mul]
+
+/-! ## S7. Equality case of Gibbs under absolute continuity; pointwise and global iff -/
+
+theorem klDivD_eq_zero_iff_of_ac (p q : FinDist α)
+    (hac : ∀ i, q.prob i = 0 → p.prob i = 0) : klDivD p q = 0 ↔ p = q := by
+  constructor
+  · intro h0
+    have hnn : ∀ i ∈ (Finset.univ : Finset α),
+        0 ≤ p.prob i * Real.log (p.prob i / q.prob i) - (p.prob i - q.prob i) := by
+      intro i _
+      rcases (q.nonneg i).eq_or_lt with hqi | hqi
+      · rw [← hqi, hac i hqi.symm]; simp
+      · exact sub_nonneg.mpr (sub_le_mul_log_div (p.nonneg i) hqi)
+    have hslack : ∑ i, (p.prob i * Real.log (p.prob i / q.prob i)
+        - (p.prob i - q.prob i)) = 0 := by
+      rw [Finset.sum_sub_distrib]
+      have h1 : ∑ i, (p.prob i - q.prob i) = 0 := by
+        rw [Finset.sum_sub_distrib, p.sum_one, q.sum_one]; norm_num
+      have h2 : ∑ i, p.prob i * Real.log (p.prob i / q.prob i) = 0 := h0
+      rw [h1, h2]; norm_num
+    have hall := (Finset.sum_eq_zero_iff_of_nonneg hnn).mp hslack
+    refine FinDist.ext fun i => ?_
+    have hi := hall i (Finset.mem_univ i)
+    rcases (q.nonneg i).eq_or_lt with hqi | hqi
+    · rw [← hqi, hac i hqi.symm]
+    · have hiq : p.prob i * Real.log (p.prob i / q.prob i) = p.prob i - q.prob i := by
+        linarith [hi]
+      rcases (p.nonneg i).eq_or_lt with hpi | hpi
+      · exfalso
+        rw [← hpi] at hiq
+        simp only [zero_mul, zero_sub] at hiq
+        linarith
+      · by_contra hne
+        exact absurd hiq (ne_of_gt (by linarith [sub_lt_mul_log_div hpi hqi hne]))
+  · rintro rfl
+    exact klDivD_self p
+
+/-- **Pointwise characterisation** (subsumes `bayesSurprise_prod`, `noise_bayesSurprise_pos`
+    and the prober's iff): observation `a` is Bayes-boring iff row `a` of the joint is the
+    product of the marginals.  No positivity hypothesis: the zero-evidence convention agrees. -/
+theorem bayesSurprise_eq_zero_iff (d : FinDist (α × β)) (a : α) :
+    bayesSurprise d a = 0 ↔ ∀ b, d.prob (a, b) = d.fst.prob a * d.snd.prob b := by
+  unfold bayesSurprise
+  by_cases h : 0 < d.fst.prob a
+  · rw [dif_pos h]
+    have hac : ∀ b, d.snd.prob b = 0 → (condSnd d a h).prob b = 0 := by
+      intro b hb
+      have hab : d.prob (a, b) = 0 := le_antisymm (hb ▸ d.prob_le_snd a b) (d.nonneg _)
+      show d.prob (a, b) / d.fst.prob a = 0
+      rw [hab, zero_div]
+    rw [klDivD_eq_zero_iff_of_ac _ _ hac]
+    constructor
+    · intro heq b
+      have hb := congrArg (fun q => q.prob b) heq
+      change d.prob (a, b) / d.fst.prob a = d.snd.prob b at hb
+      rw [div_eq_iff h.ne'] at hb
+      rw [hb]; ring
+    · intro hrow
+      refine FinDist.ext fun b => ?_
+      show d.prob (a, b) / d.fst.prob a = d.snd.prob b
+      rw [div_eq_iff h.ne', hrow b]; ring
+  · rw [dif_neg h]
+    have h0 : d.fst.prob a = 0 := le_antisymm (not_lt.mp h) (d.fst.nonneg a)
+    refine ⟨fun _ b => ?_, fun _ => rfl⟩
+    have hb : d.prob (a, b) = 0 := le_antisymm (h0 ▸ d.prob_le_fst a b) (d.nonneg _)
+    rw [hb, h0, zero_mul]
+
+/-- The third equivalent the prober's iff leaves out: independence. -/
+theorem bayes_boring_iff_indep (d : FinDist (α × β)) :
+    (∀ a, bayesSurprise d a = 0) ↔ d = d.fst.prod d.snd := by
+  constructor
+  · intro h
+    refine FinDist.ext fun x => ?_
+    obtain ⟨a, b⟩ := x
+    rw [FinDist.prod_prob]
+    exact (bayesSurprise_eq_zero_iff d a).mp (h a) b
+  · intro h a
+    rw [bayesSurprise_eq_zero_iff]
+    intro b
+    have hb := congrArg (fun q => q.prob (a, b)) h
+    simpa [FinDist.prod_prob] using hb
+
+theorem mutualInfo_eq_zero_iff_indep (d : FinDist (α × β)) :
+    mutualInfo d = 0 ↔ d = d.fst.prod d.snd :=
+  (bayes_boring_iff_mutualInfo_zero d).symm.trans (bayes_boring_iff_indep d)
+
+end Price
+
+/-! ## S5. The memoriser's surprise IS the cost of naming its hypothesis -/
+
+section Reveal
+variable {X : Type*} [Fintype X] [DecidableEq X]
+
+/-- In the reveal world the Bayesian surprise at `x` equals `-log prior(θ = x)`. -/
+theorem bayesSurprise_reveal_eq_model_cost (p : FinDist X) (x : X) (hx : 0 < p.prob x) :
+    bayesSurprise (reveal p) x = - Real.log ((reveal p).snd.prob x) := by
+  rw [bayesSurprise_reveal p x hx, snd_reveal]
+
+/-- Two-part accounting: code length before = (name the hypothesis) + (residual given it).
+    The residual is zero, the naming cost is the whole surprisal: NET saving zero. -/
+theorem reveal_two_part_no_net_saving (p : FinDist X) (x : X) :
+    - Real.log ((reveal p).fst.prob x)
+      = - Real.log ((reveal p).snd.prob x) + - Real.log ((dirac x).prob x) := by
+  rw [fst_reveal, snd_reveal]
+  simp
+
+/-- So: surprise minus hypothesis-naming cost is zero at every outcome. -/
+theorem reveal_surprise_minus_model_cost (p : FinDist X) (x : X) (hx : 0 < p.prob x) :
+    bayesSurprise (reveal p) x - (- Real.log ((reveal p).snd.prob x)) = 0 := by
+  rw [bayesSurprise_reveal_eq_model_cost p x hx]; ring
+
+/-- The reveal observer attains the pointwise upper bound of S6 with equality. -/
+theorem reveal_attains_surprisal (p : FinDist X) (x : X) (hx : 0 < p.prob x) :
+    bayesSurprise (reveal p) x = - Real.log ((reveal p).fst.prob x) := by
+  rw [bayesSurprise_reveal p x hx, fst_reveal]
+
+end Reveal
+
+/-! ## S8. The general coin learner: "has not ruled out a biased coin" at ANY prior weight -/
+
+section Coin
+variable {Θ : Type*} [Fintype Θ]
+
+theorem fst_mixJoint_prob {X : Type*} [Fintype X] (w : FinDist Θ) (K : Θ → FinDist X) (x : X) :
+    (mixJoint w K).fst.prob x = ∑ θ, w.prob θ * (K θ).prob x := rfl
+
+/-- Any Bayesian coin learner whose prior supports two hypotheses with different biases is
+    strictly surprised by BOTH outcomes.  Holds at every prior weight, so (posterior weights
+    staying positive) at every step of a sequence, not just at the first flip with prior 1/2. -/
+theorem coin_learner_surprised (w : FinDist Θ) (K : Θ → FinDist Bool) (θ₁ θ₂ : Θ)
+    (h1 : 0 < w.prob θ₁) (h2 : 0 < w.prob θ₂) (hK : K θ₁ ≠ K θ₂) (o : Bool) :
+    0 < bayesSurprise (mixJoint w K) o := by
+  refine lt_of_le_of_ne (bayesSurprise_nonneg _ _) fun h0 => hK ?_
+  have hrow := (bayesSurprise_eq_zero_iff (mixJoint w K) o).mp h0.symm
+  rw [snd_mixJoint] at hrow
+  have e1 : (K θ₁).prob o = (mixJoint w K).fst.prob o := by
+    have := hrow θ₁
+    change w.prob θ₁ * (K θ₁).prob o = (mixJoint w K).fst.prob o * w.prob θ₁ at this
+    have h' : w.prob θ₁ * (K θ₁).prob o = w.prob θ₁ * (mixJoint w K).fst.prob o := by
+      rw [this]; ring
+    exact mul_left_cancel₀ h1.ne' h'
+  have e2 : (K θ₂).prob o = (mixJoint w K).fst.prob o := by
+    have := hrow θ₂
+    change w.prob θ₂ * (K θ₂).prob o = (mixJoint w K).fst.prob o * w.prob θ₂ at this
+    have h' : w.prob θ₂ * (K θ₂).prob o = w.prob θ₂ * (mixJoint w K).fst.prob o := by
+      rw [this]; ring
+    exact mul_left_cancel₀ h2.ne' h'
+  have e : (K θ₁).prob o = (K θ₂).prob o := e1.trans e2.symm
+  have s1 := (K θ₁).sum_one
+  have s2 := (K θ₂).sum_one
+  rw [Fintype.sum_bool] at s1 s2
+  refine FinDist.ext fun b => ?_
+  cases o <;> cases b <;> linarith
+
+/-- The prober's `noiseOrBias` is the instance `w = (1/2, 1/2)`, biases `1/2` and `3/4`;
+    here is a different instance (prior 999/1000 on "fair") to show the weight is immaterial
+    as long as it is not 0 or 1.  Non-vacuity witness for `coin_learner_surprised`. -/
+noncomputable def skewPrior : FinDist Bool where
+  prob := fun b => if b then 1 / 1000 else 999 / 1000
+  nonneg := fun b => by cases b <;> norm_num
+  sum_one := by rw [Fintype.sum_bool]; norm_num
+
+noncomputable def biasedCoin : FinDist Bool where
+  prob := fun b => if b then 1 / 4 else 3 / 4
+  nonneg := fun b => by cases b <;> norm_num
+  sum_one := by rw [Fintype.sum_bool]; norm_num
+
+example (o : Bool) :
+    0 < bayesSurprise (mixJoint skewPrior (fun h => if h then biasedCoin else fairCoin)) o := by
+  refine coin_learner_surprised _ _ false true ?_ ?_ ?_ o
+  · show (0 : ℝ) < if false then 1 / 1000 else 999 / 1000
+    norm_num
+  · show (0 : ℝ) < if true then 1 / 1000 else 999 / 1000
+    norm_num
+  · intro h
+    have h1 := congrArg (fun q => q.prob true) h
+    simp only [Bool.false_eq_true, if_false, if_true] at h1
+    change (1 : ℝ) / 2 = if true then 1 / 4 else 3 / 4 at h1
+    norm_num at h1
+
+end Coin
+
+/-! ## S9. The space ambiguity in S4.3: hypothesis-space KL versus predictive KL
+
+S4.3 reads "the Kullback-Leibler distance between the learning predictor's subjective
+probability distributions before and after new observations".  If those distributions are the
+PREDICTIVE laws for the next observation (not the posterior over hypotheses), the change on
+seeing `x₁` is `KL(P(x₂ | x₁) ‖ P(x₂)) = bayesSurprise (law of (x₁, x₂)) x₁`, a function of the
+observer's sequence law alone.  For i.i.d. uniform noise that is zero for EVERY observer,
+whatever its hypothesis class.  So the two-observer separation exists only on the
+hypothesis-space reading. -/
+
+section Predictive
+variable {X : Type*} [Fintype X]
+
+/-- Any observer (any hypothesis space `Θ`, any joint) whose law on the pair `(x₁, x₂)` is a
+    product has zero predictive surprise at every first observation. -/
+theorem predictive_surprise_zero_of_product_law {Θ : Type*} [Fintype Θ]
+    (p q : FinDist X) (D : FinDist ((X × X) × Θ)) (hD : D.fst = p.prod q) (x₁ : X) :
+    bayesSurprise D.fst x₁ = 0 := by
+  rw [hD]; exact bayesSurprise_prod p q x₁
+
+/-- The memoriser on length-2 noise: hypothesis-space information `2 log |X|`, the maximum,
+    and exactly zero change in its predictive distribution.  One observer, two verdicts,
+    depending only on which space S4.3's KL is taken over. -/
+theorem memoriser_hyp_surprise_max_predictive_surprise_zero [Nonempty X] [DecidableEq X] :
+    ∃ D : FinDist ((X × X) × (X × X)),
+      D.fst = (uniformDist X).prod (uniformDist X) ∧
+      mutualInfo D = 2 * Real.log (Fintype.card X) ∧
+      ∀ x₁, bayesSurprise D.fst x₁ = 0 := by
+  refine ⟨reveal ((uniformDist X).prod (uniformDist X)), fst_reveal _, ?_, fun x₁ => ?_⟩
+  · rw [mutualInfo_reveal, H_prod, H_uniform_eq_log_card]; ring
+  · rw [fst_reveal]; exact bayesSurprise_prod _ _ x₁
+
+end Predictive
+
+/-! ## S10. Mutant controls (each must be FALSE; proved false here) -/
+
+/-- Mutant A: "noise is Bayes-boring for every observer".  False on `Bool`. -/
+theorem mutant_noise_boring_for_all_false :
+    ¬ (∀ d : FinDist (Bool × Bool), d.fst = uniformDist Bool → mutualInfo d = 0) := by
+  intro h
+  have h1 := (boring_for_every_observer_iff (uniformDist Bool)).mp h
+  rw [H_uniform_eq_log_card, Fintype.card_bool] at h1
+  have : (0 : ℝ) < Real.log (2 : ℕ) := Real.log_pos (by norm_num)
+  linarith
+
+/-- Mutant B: "the in-tree `klDivD` is nonnegative with no support hypothesis".  False. -/
+theorem mutant_klDivD_nonneg_unconditional_false :
+    ¬ (∀ p q : FinDist Bool, 0 ≤ klDivD p q) := by
+  intro h
+  have h1 := kl_direction_trap.2
+  have h2 := h (uniformDist Bool) (dirac false)
+  linarith
+
+/-- Mutant C: "a surprised observer exists at every hypothesis count".  False at count 1
+    (so the separation needs at least two hypotheses as well as at least two outcomes). -/
+theorem mutant_surprise_with_one_hypothesis_false :
+    ¬ (∃ d : FinDist (Bool × Unit), 0 < mutualInfo d) := by
+  rintro ⟨d, hd⟩
+  have := one_hypothesis_bored d (by simp)
+  linarith
+
+/-- `uniformDist Bool` and the in-tree `fairCoin` are the same distribution (the prober
+    left this unproved). -/
+theorem uniformDist_bool_eq_fairCoin : uniformDist Bool = fairCoin := by
+  refine FinDist.ext fun b => ?_
+  show (1 : ℝ) / (Fintype.card Bool) = 1 / 2
+  rw [Fintype.card_bool]; norm_num
+
+end SchmidhuberScope.C09Skeptic
+
+#print axioms SchmidhuberScope.C09Skeptic.noise_boredom_no_deceq
+#print axioms SchmidhuberScope.C09Skeptic.surprise_range_any_law
+#print axioms SchmidhuberScope.C09Skeptic.boring_for_every_observer_iff
+#print axioms SchmidhuberScope.C09Skeptic.boring_for_every_observer_of_H_zero
+#print axioms SchmidhuberScope.C09Skeptic.dark_room_boring_for_every_observer
+#print axioms SchmidhuberScope.C09Skeptic.mutualInfo_le_log_card_snd
+#print axioms SchmidhuberScope.C09Skeptic.max_surprise_forces_card
+#print axioms SchmidhuberScope.C09Skeptic.one_hypothesis_bored
+#print axioms SchmidhuberScope.C09Skeptic.bayesSurprise_le_surprisal
+#print axioms SchmidhuberScope.C09Skeptic.klDivD_eq_zero_iff_of_ac
+#print axioms SchmidhuberScope.C09Skeptic.bayesSurprise_eq_zero_iff
+#print axioms SchmidhuberScope.C09Skeptic.bayes_boring_iff_indep
+#print axioms SchmidhuberScope.C09Skeptic.mutualInfo_eq_zero_iff_indep
+#print axioms SchmidhuberScope.C09Skeptic.bayesSurprise_reveal_eq_model_cost
+#print axioms SchmidhuberScope.C09Skeptic.reveal_two_part_no_net_saving
+#print axioms SchmidhuberScope.C09Skeptic.reveal_surprise_minus_model_cost
+#print axioms SchmidhuberScope.C09Skeptic.reveal_attains_surprisal
+#print axioms SchmidhuberScope.C09Skeptic.coin_learner_surprised
+#print axioms SchmidhuberScope.C09Skeptic.predictive_surprise_zero_of_product_law
+#print axioms SchmidhuberScope.C09Skeptic.memoriser_hyp_surprise_max_predictive_surprise_zero
+#print axioms SchmidhuberScope.C09Skeptic.mutant_noise_boring_for_all_false
+#print axioms SchmidhuberScope.C09Skeptic.mutant_klDivD_nonneg_unconditional_false
+#print axioms SchmidhuberScope.C09Skeptic.mutant_surprise_with_one_hypothesis_false
+#print axioms SchmidhuberScope.C09Skeptic.uniformDist_bool_eq_fairCoin

@@ -1,0 +1,27 @@
+'SchmidhuberScope.C10.any_finite_beauty_ranking_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C10.beauty_order_not_determined_by_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C10.any_codeLength_trajectory_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C10.beauty_order_stable_beyond_sim_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C10.order_observer_free_outside_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C10.K_eq_of_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C10.order_reverses_inside_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C10.order_agrees_outside_band_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C10.exists_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C10.order_observer_free_outside_band_strong' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SchmidhuberScope.C10.beauty_order_stable_beyond_sim_const_strong' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SchmidhuberScope.C10.ranking_fails_with_duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C10.canSimulate_petInterp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C10.any_finite_beauty_ranking_realizable_banded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SchmidhuberScope.C10.any_codeLength_trajectory_realizable_banded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SchmidhuberScope.C10.trajectory_bounded_of_uniform_sim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C10.bit_order_reverses_inside_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidhuberScope.C10.bit_order_agrees_outside_band_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+timeout 300 lake env lean -DmaxHeartbeats=500000 -DautoImplicit=false    4.83s user 0.62s system 239% cpu 2.273 total

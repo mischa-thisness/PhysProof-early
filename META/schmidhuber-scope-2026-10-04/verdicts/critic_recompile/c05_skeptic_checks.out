@@ -1,0 +1,78 @@
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c05_skeptic_checks.lean:90:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.crossEntropy_eq_H_add_kl_of_ac`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c05_skeptic_checks.lean:148:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.total_reward_eq`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c05_skeptic_checks.lean:204:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.stepReward_of_no_update`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c05_skeptic_checks.lean:293:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.lik_nonneg`:
+  [Fintype Θ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Θ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c05_skeptic_checks.lean:294:25: warning: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c05_skeptic_checks.lean:297:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.lik_pos`:
+  [Fintype Θ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Θ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c05_skeptic_checks.lean:299:22: warning: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c05_skeptic_checks.lean:554:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.lik_factor_pos`:
+  [Fintype Θ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Θ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c05_skeptic_checks.lean:702:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c05_skeptic_checks.lean:759:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c05_skeptic_checks.lean:789:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.sk_bayesLearner_indep`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c05_skeptic_checks.lean:796:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.sk_ledger_theta_part`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c05_skeptic_checks.lean:832:0: warning: automatically included section variable(s) unused in theorem `PhysProof.InformationTheory.sk_final_full`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/probes/c05_skeptic_checks.lean:909:54: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'PhysProof.InformationTheory.sk_bayesLearner_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.sk_ledger_theta_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.sk_ledger_theta_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.sk_lifetime_le_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.sk_total_zero_of_degenerate_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.sk_type_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
